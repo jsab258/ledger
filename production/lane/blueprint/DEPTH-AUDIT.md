@@ -79,3 +79,55 @@ How deep the economy really was on 27 Nov, when his questions drilled into it (1
 | Total | 14 | | 23 | |
 
 The lesson the audit takes from it: an area looked deep while its parts had names and drafts, and was shallow wherever a player's ordinary question (can I buy it, where does the money go, what stops me) landed on nothing. Criteria (b), (d) and (e) caught it; (f) did not.
+
+## 2. The gaps, ranked by whether they change how the game is built
+
+### Where the gaps came from and what the re-check did
+
+- Lists re-checked (step 5, every gap, old and new, against the rules by meaning: the rule that answers it named, or none): the 28 Nov drill's 20 build-shaping and 33 content gaps; CHECK2-DEPTH's 25 build-shaping gaps; both runs' content lists (run A 24, run B 31); this job's blind drill on 18 areas (85 gaps: 26 build-shaping, 59 content). Files: depth/STEP5-RECHECK-B.md (build-shaping) and depth/STEP5-RECHECK-C.md (content).
+- Build-shaping: 78 checked; 27 kept, 11 struck (answered: FOUNDATION B.5 now holds Frank's asking and seen-with, B.6 the district key and B.3 the reading's record; STAGES.csv is the stage list; CONTRADICTIONS X-2 one wash figure; 4c what runs after the close), 24 downgraded to content, 16 merged into another gap. Content: 142 checked; 109 kept, 31 struck, 2 raised to build-shaping (DC-19, D4-15, below).
+- As the 28 Nov drill found (9 of 20 struck or downgraded), most claimed depth gaps were already answered by a general rule; this time 51 of 78.
+
+### Build-shaping, ranked (shared data first, then systems, then what a stage must build)
+
+Rank, gap, the rule that half-answers it today, and the pass that designs it. "2b.x" is designed in this job (section 3 and the review); item 4 and others are later queue items.
+
+| Rank | Gap (ids) | Stage first needed | Half-answered by | Pass |
+|---|---|---|---|---|
+| 1 | No district key on the Hook's own placed records; saves without content versions (CK-01; R23) | 1 | FOUNDATION B.6 (levels and the key, struck as a design gap; still to write into the chapters) | 2b.1 |
+| 2 | Law 4's ledger of obligations has no record (D4-88; G04, R14, R17) | 1 | Law 4's text; B.5's mapping of paid silences onto "the obligations ledger" | 2b.18 (new, small, designed here) |
+| 3 | Ground undefined; a rival's base cannot be lost (CK-14, CK-23; R19) | 3 (patch ids are stage 1 data) | RT2-07 to RT2-09; map.json's posts and bases | 2b.2 |
+| 4 | Purchase, the paper gate and nominee, the bank loan and the bank taking a part (DR-17, CK-05, D4-87; D4-15 raised) | 1 (the count) and 3 | his decisions 1 to 5 | 2b.3 |
+| 5 | Receipts never stood at what the payer could pay (CK-20) | 1 | B.1 (a purse holds an amount) for cash only | 2b.4 |
+| 6 | Regard and trusted both model goodwill, unreconciled (D4-07) | 1 | B.2 regard, B.3 trusted | 2b.5 |
+| 7 | The three routes as ruled; route names in job data (CK-08, D4-22 merged) | 1 | law 7; FOUNDATION C.3 | 2b.7 |
+| 8 | Which speakers get written answers by act and state (CK-15; R01) | 1 | law 8; R01 | 2b.8 |
+| 9 | An agreement in talk becomes a stop in the other person's routine (CK-11; R17) | 1 | law 5 (a missed due act is noticed) | 2b.12 |
+| 10 | Holding a person: rooms, the walk, tries, guard, the end (CK-10; R12) | 2 | G17's ruled core; R12's condition "held" | 2b.10 |
+| 11 | Inquiries never ask who gains; the county court decides nothing; the insurer's learner row (CK-22, CK-24, CK-21) | 2 | J9.3, CS-27; R13, R14 (candidates); P6.2 to P6.4 (draft) | 2b.13 |
+| 12 | Taught skills and practice: no record, no reader (CK-16; D4-33, D4-38 merged) | 3 | his ruling of 23 Nov; CS-24's cap | 2b.11 |
+| 13 | Common cause with a rival; no vacuum when a rival falls (DR-03, DR-04) | 3 | G08's faction ladder; RT2-05; crew v2 R2.2 (draft) | 2b.17 |
+| 14 | No count field for rounds on the thing record (D4-01) | 3 | B.1's amount, cash only | item 4 (things) |
+| 15 | A burnt building's state on the plot record (D4-80) | 2 | law 2's damage ladder; R19 | item 4 (property) |
+| 16 | Fire: ignition, spread by material, adjacency and wind; the brigade (D4-78, with D4-79 and D4-81 merged) | 2 | G18's ruled core (advisors 374, 375); CS-22 | item 4 (things and justice: G18 names police and justice as its designer); large; named in the queue's notes so it is not lost |
+| 17 | Customs, the Harbour Board and dockers as powers (DR-08) | 3 | R13 (candidate); CONTRADICTIONS X-4 | item 4 (docks) |
+| 18 | The simulated post against the authored crisis per post (D4-28, C-337) | 3 | RT2-09; the lane outranks the blueprint | item 4 (crew and rivals) |
+| 19 | A person's own move between Frank's visits (D4-93) | 2 | law 3; 2.17's fold rule; G10 | item 4 (people) |
+| 20 | No Ledger page for what he owns and holds (DR-20) | 3 | FOUNDATION D (every line a holding) | item 4 (the Ledger), after 2b.18 |
+| 21 | The brain level per tier (D4-95) | 1 | canon's moat (models classify, never adjudicate) | item 4 (people) with item 9; his open pick (RULINGS 24 Nov), not re-asked here |
+| 22 | The clock against the story's slowed authored rides (DC-19, raised; C-343) | 1 | RT-18; CLK-06 | item 7 (story engine), or item 3 if a ruling settles it first; the lane's own scenes decide which |
+| 23 | Holdings off the walked map (D4-16) | 3 | OUT-05; G21 (places beyond the map by letters); his decision 1 ("invest, buy and expand") | 2b.3 designs the shape; whether he may buy off the map is a scope pick: a line for the advisor in the end row (recommended: off-map holdings as simple facts by letter and weekly money, by depth follows play) |
+
+D4-15 (no sink for late money, nothing after the ending) was raised from content and merged into rank 4 and 2b.9 (wants with every holding; after the close the rules run on).
+
+New build-shaping gaps no queue item covered: one, the obligations record (rank 2), given row 2b.18 in DESIGN-QUEUE.md and designed in this job because it is small and 2b.3, 2b.6, 2b.12 and 2b.17 write onto it. Fire (rank 16) is inside item 4's scope by G18's own "designed by" line and is named in the queue's notes; no new brief is needed.
+
+### Content-only, to the loops by the cut-off rule
+
+109 content gaps survive the re-check (depth/STEP5-RECHECK-C.md, with each gap's destination): data rows 32; item 4's passes fill 26 as they write their areas; the loops 21; item 4b's figures 14; the story lane 11; item 5 3; items 6 and 7 2. Named for the loops and the story lane:
+- D8 a death: flowers, a funeral, a tea (content; whether the detective attends is her temper, G16; tea, never drink; the coroner's times unverified).
+- D9 pastimes as calls and a stance, no minigame; the sample line "you owe me nothing, I'll take the frame" is struck (canon bans gambling spoken of; no money in the snooker hall, his ruling of 24 Nov); the rod at the chandler's added to its list. D4-50 (how a snooker frame is played) is content under this.
+- Both runs' content lists (run A 24, run B 31), re-checked in STEP5-RECHECK-C (RA and RB rows).
+- Route leads per job for the ghost, the talker and the schemer (the story lane: one authored lead per route per job, a cost).
+- D5's offline line set for the story lane: written answers by act and state for every scene, beat, job giver and sit-down, and templated answers for ordinary townspeople where an act changes state (2b.8); the line count is owed by the lane.
+- The story lane's 11 (STEP5-RECHECK-C, destination "story lane"): the rival's former partner's revenge trigger, a confession's decision lines, a fare's line per tail result, Sheila's trust signs, Ledger warnings and offers per route, the yard's quiet route, Ron's lessons as a job card, the told close against a later deed, post-close lines per principal, the licence's charge trigger (C-340).
