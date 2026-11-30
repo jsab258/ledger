@@ -16618,6 +16618,91 @@
     "weather": {
      "type": "object",
      "properties": {
+      "bright_spell": {
+       "type": "object",
+       "properties": {
+        "chance_per_rain_to_dry_change": {
+         "type": "number"
+        },
+        "chosen": {
+         "type": "boolean"
+        },
+        "chosen_note": {
+         "type": "string"
+        },
+        "crowd_factor": {
+         "type": "number"
+        },
+        "drying_mult": {
+         "type": "number"
+        },
+        "expected_per_week_note": {
+         "type": "string"
+        },
+        "exposure_note": {
+         "type": "string"
+        },
+        "glare_on_wet": {
+         "type": "boolean"
+        },
+        "glare_sight_cut": {
+         "type": "object",
+         "properties": {
+          "sight_factor_toward_sun": {
+           "type": "number"
+          },
+          "within_deg_of_sun": {
+           "type": "integer"
+          }
+         }
+        },
+        "id": {
+         "type": "string"
+        },
+        "key_light_mult_over_overcast": {
+         "type": "number"
+        },
+        "label": {
+         "type": "string"
+        },
+        "length_game_minutes": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         }
+        },
+        "max_per_game_day": {
+         "type": "integer"
+        },
+        "opens_only_when": {
+         "type": "string"
+        },
+        "same_seed_same_spell": {
+         "type": "boolean"
+        },
+        "shadow_softness": {
+         "type": "number"
+        },
+        "sight_factor": {
+         "type": "number"
+        },
+        "src": {
+         "type": "string"
+        },
+        "sun_disc": {
+         "type": "boolean"
+        },
+        "sun_elevation": {
+         "type": "string"
+        },
+        "voices_factor": {
+         "type": "number"
+        },
+        "wetness_floor": {
+         "type": "string"
+        }
+       }
+      },
       "day_types": {
        "type": "object",
        "properties": {
@@ -16841,6 +16926,9 @@
        }
       },
       "src": {
+       "type": "string"
+      },
+      "sunshine_rule": {
        "type": "string"
       },
       "weights_by_period": {

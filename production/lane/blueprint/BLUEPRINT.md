@@ -100,7 +100,7 @@ New in keeper run 7 (25 Nov), from the combat pass, the reality check, the what-
 - R18 the lead's line dropped (24 Nov): LH-13 and CS-17 read a blow on a woman or anyone over sixty one step heavier in the town's eyes, never a refused input. Recommended: keep.
 - R19 killing a constable, the long heat (24 Nov, advisor 369): LH-07 widens the remand road to every killing charge, so a killing of anyone keeps a way back as his 25 Nov ruling requires. Recommended: keep.
 - R20 Quay Street lamps (24 Nov, advisor 371) and the late-1991 fare tariff (advisor 372): the 34 m comes from a 2020 paper describing the 1977 code (the code itself unreached), the 80p a mile from a national mean of Nov 1991. Recommended: keep both; photo counts and the loops confirm or correct.
-- R21 three weathers (5 Oct): the blind fifty list misses sea fog off the docks. Recommended: keep three, mist folded in.
+- R21 three weathers: answered by his pick of 25 Nov 20:19: no fog; three weathers (dry overcast, drizzle, rain), with render haze inside them (light-weather.json fog_density, kept); since 30 Nov 13:53 a rare bright spell after rain sits on the same wetness value (2.1.4).
 - Smaller decisions within canon the combat pass took (shove into a wall stays serious; the quay edge kills by drowning, not the fall; burns and scalds and hostages as shields out; every animal safe): recommended keep (combat/RULINGS-TO-REVISIT.md).
 
 New in keeper run 8 (25 Nov evening); the ruling stands until he answers:

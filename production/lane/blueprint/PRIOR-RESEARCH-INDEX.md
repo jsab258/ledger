@@ -531,7 +531,7 @@ Not listed, because his newer word already settles them or the research does not
 KCD2 and GTA V are installed on his PC now; Sleeping Dogs, GTA IV and RDR2 follow. Played and measured on screen from the outside (no game files), these settle what the old research left as file-read leads or never reached. Each names the part it serves.
 
 KCD2 (installed):
-- How long a stranger takes to recognise the player, and how night and fog change it (the 4 s, minus 0.7 and minus 0.5 are file-read leads): 2.2.3, 1.4.2, 1.1.5.
+- How long a stranger takes to recognise the player, and how night changes it (the 4 s and minus 0.7 are file-read leads; fog struck 25 Nov, no fog weather): 2.2.3, 1.4.2, 1.1.5.
 - Hints on hesitation: after how many seconds a prompt appears and how long it stays (10, 20, 30 s and 10 s are leads): 6.5.
 - The real minutes of a game day (KCD2's own figure is not public): 7.13, context only now.
 - Crowd lines: how many different lines a passer-by has for one situation and how soon one repeats (5 variants, 32 s are leads): 3.6.4, 2.12.4.

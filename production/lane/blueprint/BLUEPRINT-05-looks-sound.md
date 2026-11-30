@@ -150,7 +150,7 @@ Buildings and ground.
 
 ### 5.3.3 Wet street
 
-- How it works: The wet street is dark, glistening, mirroring sky and buildings, with puddles as water (ruling 3 Oct); the weather is dry overcast, drizzle or rain, with one wetness value driving look, hearing and who is out. A wet road takes about 3 to 14 hours to dry and puddles days, with rain on about 12 days a month; it is never sunshine in the friends' build.
+- How it works: The wet street is dark, glistening, mirroring sky and buildings, with puddles as water (ruling 3 Oct); the weather is dry overcast, drizzle or rain, with one wetness value driving look, hearing and who is out. A wet road takes about 3 to 14 hours to dry and puddles days, with rain on about 12 days a month; grey is the base, and after rain a rare short bright spell of low autumn sun lights the wet street and brick (glare, reflections, drying; 2.1.4, his ruling of 30 Nov 13:53, replacing 5 Oct's 'never sunshine').
 - Standard: Ruling 3 Oct bars for the wet street Test: the gate
 - Source: RULINGS 3 Oct (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 3 Oct, 5 Oct; DESIGN §6; LIGHT-WEATHER-VALUES-2026-11-17; PARTS-TREE 5.3.3
 - Status: outside. Coverage row: 5.3.3.
@@ -172,10 +172,11 @@ Light and grade.
 
 ### 5.4.1 Day exposure and sky
 
-- How it works: By day the exposure stays one stop darker, never brightened again, and the sky is a photograph. In the lamp numbers the exposure pin is 4.0 by day and 0.4 by night. Grey range only (dry overcast, drizzle, rain), no sunshine in the friends' build, and sunset around 16:00 in mid-November.
+- How it works: By day the exposure stays one stop darker, never brightened again, and the sky is a photograph. In the lamp numbers the exposure pin is 4.0 by day and 0.4 by night. Grey is the base (dry overcast, drizzle, rain) and the one-stop-darker exposure holds on grey days; a rare short bright spell after rain (2.1.4) brings a low autumn sun on wet streets and brick, with its own exposure so glare reads as glare, never a brightened grey day; sunset around 16:00 in mid-November.
 - Standard: Ruling 29 Oct; D40 Test: checked against real values
 - Source: RULINGS 29 Oct, 15 Sep (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 29 Oct, 15 Sep, 5 Oct; D40; LIGHT-WEATHER-VALUES-2026-11-17; PARTS-TREE 5.4.1
 - Status: outside. Coverage row: 5.4.1.
+- Week inputs (30 Nov, item 3): his ruling of 30 Nov 13:53 (advisor 410) replaces 5 Oct's 'never sunshine': grey the base; rare, short bright spells of low autumn sun after rain on wet streets and brick (glare, reflections, drying), on the same wetness value as 2.1.4's weathers; warmer, more colourful nights (5.4.2). The PC session reads his FPS page's code for the look and saves a note to the research library this week; stage 1 reuses what fits. Tried in stage 1's browser build; stage 1's finish pictures add three views: a grey day, a bright spell after rain, a night (item 14). Values: light-weather.json weather.bright_spell (chosen). Stage 1.
 - Prior research: game-design/research/art-direction.md: noon sun 58.9 degrees at midsummer, 35.5 at the equinox, 12.1 at midwinter (54.5 N), about 1,403 sunshine hours a year; overcast sky 3 times brighter at the zenith than the horizon; research/photoreal-on-a-budget: sky first, soft fill, tonemapping.
 - Data (run 5): exact values in production/lane/blueprint/data/light-weather.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 
@@ -185,6 +186,7 @@ Light and grade.
 - Standard: Ruling 1 Oct; ER-NIGHT-01 brightness floor Test: H: darkest-spot screenshots; the gate at night
 - Source: RULINGS 1 Oct; DESIGN §6 (his ruling or canon). Designed in: RULINGS 1 Oct, 7 Oct; DESIGN §6 ER-NIGHT-01; LIGHT-WEATHER-VALUES-2026-11-17; PARTS-TREE 5.4.2 Reality check (RESEARCH L2): the lux figures are the period's own BS 5489-3:1989 classes (kept in the 1992 reprint), Fotios and Robbins 2020 Table 1, table layout flattened, values aligned by order; the S1 class (15 and 5) is the 2003 code, not 1989. Lamp spacing is separate (4.1.1).
 - Status: ruled (his ruling or canon). Coverage row: 5.4.2.
+- Week inputs (30 Nov, item 3): his ruling of 30 Nov 13:53: nights warmer and more colourful, within 1 Oct's pools of lamp light: lit shop windows and signs (the shop tubes and room tungsten already in light-weather.json's night values), warm interiors seen through windows, colour from signs on wet ground; still never one orange wash, still darkness between the pools. Stage 1 (the night view among stage 1's three finish pictures).
 - Prior research: research/evening-light-1990 and archived DECISIONS 4 Nov: real night photographs 3.0 to 5.2 stops from pool to gap; the readable-night fix took the near-black share from 66% to 45%; sodium 589 nm (see 4.7).
 - Data (run 5): exact values in production/lane/blueprint/data/light-weather.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 

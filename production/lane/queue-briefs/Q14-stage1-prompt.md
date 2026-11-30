@@ -87,3 +87,5 @@ Cloud items in queue order, with their brief files (for <next> and <next file>):
 - 10: the measure, production/lane/queue-briefs/Q10-the-measure.md
 - 14: stage 1's finish check and the stage 1 prompt, production/lane/queue-briefs/Q14-stage1-prompt.md
 This is the last cloud item. If it is ticked, there is no next item: do not fire; write in the end row that the design queue is finished and the stage 1 prompt is ready for the builder.
+
+Added by item 3 (30 Nov): stage 1's finish pictures add three views (a grey day, a bright spell after rain, a night), from his look ruling of 30 Nov 13:53 (advisor 410); see DESIGN-QUEUE.md's notes and blueprint 2.1.4, 5.4.1, 5.4.2.

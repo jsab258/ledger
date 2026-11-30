@@ -123,7 +123,7 @@ How the GAP count fell: first mapping 96 GAPs (a strict Sonnet mapper against th
 | M355 | Changing the light | blind check | CS-07, CS-12: bulb broken, switch flicked, a torch shows its carrier |
 | M356 | Breakable props | blind check | CS-07, CS-06: glass cuts by the edge rule; a chair breaks after 2 blows |
 | M357 | Narrow spaces | blind check | CS-03: walls and low ceilings shorten a long swing |
-| M358 | Weather in a fight | blind check | CS-07, CS-12: wet cobbles slip 1 in 20; rain masks noise; fog is not written |
+| M358 | Weather in a fight | blind check | CS-07, CS-12: wet cobbles slip 1 in 20; rain masks noise; fog is not written (fog struck by his pick of 25 Nov 20:19, 30 Nov) |
 | M409 | Allowed improvised weapons | blind check | CS-06: anything graspable that the props list marks; never a bottle or drink item |
 
 ## Guns

@@ -515,7 +515,7 @@
   "fixed_key_light": {
    "sun_disc": false,
    "sun_intensity_by_day": 3,
-   "note": "no moving sun (RULINGS 7 Oct) and never sunshine (5 Oct): the sun_intensity 3 of overcast_day is a fixed soft key from one fixed direction, azimuth 200 degrees, elevation 25 degrees (chosen); elevation of the real sun only drives the curves above",
+   "note": "no moving sun (RULINGS 7 Oct) and the grey base (5 Oct; the rare bright spell after rain has its own key in weather.bright_spell, 30 Nov): the sun_intensity 3 of overcast_day is a fixed soft key from one fixed direction, azimuth 200 degrees, elevation 25 degrees (chosen); elevation of the real sun only drives the curves above",
    "chosen": true,
    "source_angle_deg": 30,
    "shadow_softness": 1.0,
@@ -7121,7 +7121,8 @@
  "weather": {
   "id": "weather",
   "src": "2.1.4, 4.8; RULINGS 5 Oct, 7 Oct",
-  "never_sunshine": true,
+  "never_sunshine": false,
+  "sunshine_rule": "grey the base; rare short bright spells of low autumn sun after rain (his ruling of 30 Nov 13:53, advisor 410, replacing 5 Oct's 'never sunshine'); see bright_spell",
   "profiles": [
    {
     "id": "dry_overcast",
@@ -7317,6 +7318,37 @@
    "opening_wetness": 0.8,
    "opening_note": "Monday 15 Oct opens in drizzle with a wet street, as the prototype's startsRain 0.28, startsMist 0.35, startsWet 0.8",
    "same_seed_same_weather": true
+  },
+  "bright_spell": {
+   "id": "bright_spell",
+   "src": "2.1.4, 5.4.1, 5.3.3; RULINGS on wip 5 Oct line as amended 30 Nov 13:53 (advisor 410)",
+   "label": "bright spell after rain",
+   "opens_only_when": "a rain or drizzle spell gives way to dry_overcast, by day, between sunrise and sunset from sun_anchors",
+   "chance_per_rain_to_dry_change": 0.12,
+   "length_game_minutes": [
+    10,
+    30
+   ],
+   "max_per_game_day": 1,
+   "expected_per_week_note": "about one to three a week at the November weights (chosen; to be measured on the stage 1 build weather log)",
+   "sun_disc": true,
+   "sun_elevation": "the real elevation for the date and the hour the spell opens, from sun_anchors and elevation_keys (low autumn sun), held fixed for the spell: no moving sun (RULINGS 7 Oct)",
+   "key_light_mult_over_overcast": 3.0,
+   "shadow_softness": 0.35,
+   "glare_on_wet": true,
+   "drying_mult": 2.0,
+   "wetness_floor": "wet_road.damp_floor",
+   "crowd_factor": 1.0,
+   "voices_factor": 1.0,
+   "sight_factor": 1.0,
+   "glare_sight_cut": {
+    "within_deg_of_sun": 30,
+    "sight_factor_toward_sun": 0.5
+   },
+   "exposure_note": "its own exposure so glare reads as glare; the one-stop-darker pin of 29 Oct holds on grey days",
+   "same_seed_same_spell": true,
+   "chosen": true,
+   "chosen_note": "every figure here chosen, not sourced or measured; stage 1 tries it in the browser build and the PC FPS-page look note may replace the light values"
   },
   "wet_road": {
    "id": "wet_road",

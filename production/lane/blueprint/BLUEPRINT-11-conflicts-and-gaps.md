@@ -1168,7 +1168,7 @@ Not counted as a gap: the checklist check's note that OUT-08 reads wider than it
 - 2.12.4: Position read from where Frank stands in a room (head of the room against the back) is missing (BLIND 45). BUILD; and the other signs of rising (doors held, eyes dropped) are made after the first loops (BLIND 47; CONTENT).
 - 2.7.3: Shop credit (a tick book that stops serving him; Frank as lender) has no part (BLIND 26). BUILD. A protected shopkeeper's small favour is CONTENT (BLIND 27). The washing share is in conflict (C-332; FIFTY 40, CONTENT: a number).
 - 2.1.1: Work idles (the newsagent sorting bundles on the step) are not named (BLIND 18); a working crane and a cargo-ship timetable row are CONTENT (BLIND 42, 4.2.3); dockers asking a stranger who he is are CONTENT (BLIND 43).
-- 4.1.1: There is no fog weather: sea fog that cuts what witnesses see is missing; his 5 Oct ruling names three weathers (BLIND 35). Keep unless he wants fog.
+- 4.1.1: There is no fog weather (BLIND 35). Answered 30 Nov: no fog, his pick of 25 Nov 20:19 and his 5 Oct ruling (R21, three weathers); not a gap.
 - 7.15: A closing tally of deeds in the Ledger at the end is not designed (hype/SUMMARY.md; CONTENT).
 - 7.16: Snooker hall, quay fishing and pigeon loft have no place, hours or design (hype/SUMMARY.md; CONTENT); the sceptics list 'things to do' as the game's likeliest loss, so these count towards it.
 - 2.12.2: No honest-firm story path: an honest run stops at rung 2 (ruled) and the Straight Life ending covers it, but the story does not push on the way; his 25 Nov ruling says the no-crime run's story waits for release (hype/STEAM-REVIEWS.md 5; CONTENT).

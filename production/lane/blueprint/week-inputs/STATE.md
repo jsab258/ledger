@@ -6,9 +6,10 @@ Newest allowance reading: 11% at 16:08 (the whole account's), under the week's l
 
 ## Done
 - Step 1 hospital (1.3.9, CS-15, 7.11, R14, C-352, X-34).
+- Step 2 fog and the look ruling of 30 Nov 13:53 (CS-12, 2.2.3, 4.1.1 gap, R21, CENSUS, index; 2.1.4, 4.8, 5.3.3, 5.4.1, 5.4.2; light-weather.json bright_spell; schemas.json; queue note and Q14 line for the three finish views; advisor 411 note in the queue).
 
 ## Next
-- Step 2 fog.
+- Step 3 pad.
 
 ## Files written
-- BLUEPRINT-01-hands.md, combat/COMBAT-SYSTEM.md, BLUEPRINT.md, BLUEPRINT-11-conflicts-and-gaps.md, BLUEPRINT-07-shape.md, BLUEPRINT-CHANGELOG.md
+- BLUEPRINT-01-hands.md, combat/COMBAT-SYSTEM.md, BLUEPRINT.md, BLUEPRINT-11-conflicts-and-gaps.md, BLUEPRINT-07-shape.md, BLUEPRINT-CHANGELOG.md, BLUEPRINT-02-town.md, BLUEPRINT-04-place.md, BLUEPRINT-05-looks-sound.md, combat/CENSUS.md, PRIOR-RESEARCH-INDEX.md, data/light-weather.json, data/schemas.json, DESIGN-QUEUE.md, queue-briefs/Q14-stage1-prompt.md
