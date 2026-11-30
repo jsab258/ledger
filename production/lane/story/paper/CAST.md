@@ -122,7 +122,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
   - "Leave him. He can ask." (scene 17)
 - What she calls Frank: "Mr Nowak"; "Frankie" is the fourth rung and she says it first, at the chained gate (scene 21).
 - Data id: maureen_jensen.
-- Path notes: ally, her men stand his posts and are gone in one morning at the fourth rung. Rival, the wall he breaks at the Landing: it is her van driver who fires the one shot there, and she sends him across the water next morning and counts it ("That was never ordered", scene 17). Where she is Frank's ally the load is Danny's and so is the lad who fires. Alone or honest, she taxes, poaches and waits. She cannot die (maureen_jensen.json has can_die false, by the data's own cover rule); a gate with nobody at it is her fear.
+- Path notes: ally, her men stand his posts and are gone in one morning at the fourth rung. Rival, the wall he breaks at the Landing: it is her van driver who fires the one shot there, and she sends him across the water next morning and counts it ("That was never ordered", scene 17). Where she is Frank's ally the load is Danny's and so is the lad who fires. Alone or honest, she taxes, poaches and waits. She can be hurt or killed like anyone (his ruling of 24 November as BLUEPRINT-11 records it; BLUEPRINT-12's card rules: no guard on one person's harm); dead, Stathers sits for her (S45, S46, S59). The data file's can_die false is a builder fix listed in BLUEPRINT-11. A gate with nobody at it is her fear.
 
 ### DS Carol Ellis
 

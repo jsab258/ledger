@@ -36,9 +36,9 @@ SPINE-CARDS.md (production/lane/story/paper/):
 - S59 to S61: Ron by path, including the bond broken and Ron dead; S60's "Ron drives in every case" bounded to while he lives.
 - The checks: the gun line, reachability with played or lapsed, Ron included in "absent, hostile or dead".
 
-The frame (production/lane/story/frame/STORY-FRAME-2026-11-26.md): an amendment note; the one page (the turn and the loss, with the bond and the amends); Ron's one deed (only if the bond holds) and his path line ("He lives on every path" struck); the sit-down's "died of his age" now "of his chest"; the night between (the bond's read; the paragraph for the line on Frank); "Ron lives on every path" struck; what is lost (the old hand, the naming, the amends); the hospital guard struck; the week table's Landing row; section 9's decision 3 marked replaced (kept as history).
+The frame (production/lane/story/frame/STORY-FRAME-2026-11-26.md): an amendment note; the one page (the turn and the loss, with the bond and the amends); Ron's one deed (only if the bond holds) and his path line ("He lives on every path" struck); the sit-down's "died of his age" now "of his chest"; the night between (the bond's read; the paragraph for the line on Frank); "Ron lives on every path" struck; what is lost (the old hand, the naming, the amends); the hospital guard struck; the week table's Landing row; section 6's chairs paragraph ("Ron lives" struck, after the review); Act III's Ron by the three outcomes and section 8's closes brought into line with S59 to S61 (after the review); section 9's decision 3 marked replaced (kept as history).
 
-Also: SYSTEMS-THE-STORY-NEEDS.md row 33 (the bond has no stand-in and no guard); CAST.md (Ron's path notes; the old man's Landing beat conditional on his closing first, his death of his chest); CAST-CHANGES.md C1 withdrawn (can_die stays true; Ron not covered) and W5; PAPER-BRIEF.md decision 3 marked replaced; LOG.md, two lines.
+Also: SYSTEMS-THE-STORY-NEEDS.md row 33, retitled "Two chairs and the bond" (no stand-in and no guard); CAST.md (Ron's path notes; the old man's Landing beat conditional on his closing first, his death of his chest; the Widow can be hurt or killed like anyone, her data's can_die false a builder fix in BLUEPRINT-11, after the review); CAST-CHANGES.md C1 withdrawn (can_die stays true; Ron not covered) and W5; PAPER-BRIEF.md decision 3 marked replaced; LOG.md, two lines.
 
 D15 confirmed, no card change: S01 opens at 9.10 with control at 0:20; F1 (scene 01) gives the first choice and deed at about 2:30 real (the call taken or let go; the town says either), so F1 is the scene that carries 7.1's "a choice and a deed within 20 minutes" before Ron's ask (the BUILD-PLAN asks the story pass to name it); S02's ask is at twenty to ten that night (12.5 game hours, 25 real minutes, plus the first hour's 2.5 to 3.5 minutes of stopped talk: about real minute 28, inside "about 28 to 31"); S03 after ten; S04 and S05 Tuesday morning, the debt book in his hands. BUILD-PLAN's stage order already starts S04 from S02 and S03 from S05 home.
 
@@ -54,7 +54,7 @@ Adopted beside the scenes in production/lane/story/paper/scenes/HEADERS.md: 23 h
 - L18: the free half three ways (the pen, with D13's amends; a bought way; the bond broken).
 - L21 to L23: Ron by path (five states at the Kingdom), Ron dead; L22's pen-path variant needs a twin after an amends.
 - D15's timing noted in L01 to L04.
-What the headers keep from the check: the chairs for the book (L04) and the law (L13); Danny dead (L05, L06, L20); Sheila gone (L09); the Widow dead (L11, L16); decision 36's lines by reading in its five scenes (L10, L11, L14, L15, L19); the missing routes (L11 schemer, L15 ghost, L17 ghost, L19 ghost and schemer); the constable on the way down (L03); evening decision 5 at the wash (L09); the friend rule with D8 at the Kingdom (L21). Where a header leans on a rule item 7 adopts (the tip rule, the inspector two deep, the reach rule, C-336, C-343), it says so and is provisional.
+What the headers keep from the check: the chairs for the book (L04) and the law (L13); Danny dead (L05, L06, L20); Sheila gone (L09); the Widow dead (L11, L16; she can die, by his ruling of 24 November as BLUEPRINT-11 line 1137 records it, and CAST.md now says so); decision 36's lines by reading in its five scenes (L10, L11, L14, L15, L19); the missing routes (L11 schemer, L15 ghost, L17 ghost, L19 ghost and schemer); the constable on the way down (L03); evening decision 5 at the wash (L09); the friend rule with D8 at the Kingdom (L21). Where a header leans on a rule item 7 adopts (the tip rule, the inspector two deep, the reach rule, C-336, C-343), it says so and is provisional.
 
 ## 3. Owed lines (step 3), for the lane's line-writing (content, lane-costed)
 
@@ -82,12 +82,13 @@ Key scenes (the brief's list):
 - OL-19, L19 (D14): the revolver variant's two lines said of the Landing's wound where the old man was not the one hit.
 - OL-20, L19 (missing schemer): a Fewson Frank spared or turned stands off.
 - OL-21, L21: Danny on the top line and never turned: the top-line twin of the third-line variant.
-- OL-22, L21 (D13): after an amends, Ron names one building on the walk home ("He signed for it" path).
+- OL-22, L21 (D13): after an amends, Ron, holding the door, names the building across the street ("He signed for it" path).
 - OL-23, L21 (D12): the bond broke and the line fell on Frank: Ron on the door, silent, Frank's own date on the counter (Sheila's paper).
 - OL-24, L22: Ron dead: Frank drives car two to the gate with the friend who counts him; the friend names the gate, or nobody does.
 - OL-25, L22 (D13): the "Frank signed in week five" variant's twin after an amends (the gate the last of a week of buildings, not the first).
 - OL-26, L17 (D14): the Widow's torch line said of whoever was hit, if Frank went by him; the go-between's lines (missing ghost).
 - OL-27, F7 (sleeping wake): the Man in Black at the flat door at one on Garbutt's Monday.
+- OL-27b, L17 (D14): Grace's line for the old man's things when they come from his room, not the infirmary.
 
 Signs (3.1.5 widened; the rules are item 7's, the lines the lane's):
 - OL-28, D8 and N1: a courtship the close does not read (any woman outside canon's four, Ellis included), shown in character before Act III by the woman herself; for Ellis a courted version of her "I write everything down; that's what you're paying for" (frame); for any other, one line of her own (BLUEPRINT-03 3.2.8, point 14).
@@ -101,7 +102,7 @@ Lines addressed to item 6 by items 4 and 5 (the blueprint names the story lane):
 - OL-34, BLUEPRINT-06 (7.18 rule 4): the key-fact lines, one person's line each in the first five hours (the watch, wait until, skip, Leave, the map key and the rest).
 - OL-35, every key scene (BLUEPRINT-12, M3-11): one "already said" variant per fact the scene's written lines treat as news.
 
-Counted: 35 entries; OL-03, OL-06, OL-09, OL-12 and OL-18 are decision 36's five scenes; OL-14, OL-15, OL-22 and OL-25 are D13's; OL-28 is the D8 sign and N1's; OL-29 is N8's. OL-32 to OL-35 are families whose line counts are in their own files, not counted here.
+Counted: 36 entries; OL-03, OL-06, OL-09, OL-12 and OL-18 are decision 36's five scenes; OL-14, OL-15, OL-22 and OL-25 are D13's; OL-28 is the D8 sign and N1's; OL-29 is N8's. OL-32 to OL-35 are families whose line counts are in their own files, not counted here.
 
 ## 4. The fresh review (step 4)
 
@@ -109,8 +110,9 @@ Counted: 35 entries; OL-03, OL-06, OL-09, OL-12 and OL-18 are decision 36's five
 
 ## 5. Questions his rulings leave open (provisional readings, for the advisor)
 
-- Q-A, the bought Ellis on the line-on-Frank path: D12 says the line falls on Frank; the lane's cheaper ways were Ron's to allow. Reading carried (provisional): her bribe rule still runs, so a bought Ellis (paid before the search, or £800 that night) loses this line and is owed £100 every Friday; Wardell and Agar's brief are not offered (no statement of Ron's to lose). Recommended: keep (it is her canon rule, read for this night, and a guilty verdict always leaves a way back, 25 Nov); the other reading is that nothing can lift the line on Frank.
-- Q-B, the gate at the Straight Life: D13 makes Ron quiet on every path, with the amends on the pen path; the lane's Straight Life has Ron name the gate as its last word on every path. Reading carried (provisional): the gate stays his one word on every path (it is the close's last word, not a return of the naming), and on the pen path after an amends it is the last of a week of buildings. Recommended: keep; the other reading is that the gate is named only on the pen path after an amends.
+- Q-A, the bought Ellis on the line-on-Frank path: D12 says the line falls on Frank; the lane's cheaper ways were Ron's to allow (on the bond-held path only after the pen, the ferry rank or the watch). Reading carried (provisional): her bribe rule still runs, so a bought Ellis (paid before the search, or £800 that night) loses this line, needing no allowance from Ron since nothing is done in his name, and is owed £100 every Friday; a missed Friday ends it (RULINGS, 24 Nov) and her small notebook comes to the counter at five (scene 20's bought variant); Wardell and Agar's brief are not offered (no statement of Ron's to lose). Recommended: keep (it is her canon rule, read for this night, and a guilty verdict always leaves a way back, 25 Nov); the other reading is that nothing can lift the line on Frank.
+- Q-B, the gate at the Straight Life: D13 makes Ron quiet on every path, with the amends on the pen path; the lane's Straight Life has Ron name the gate as its last word on every path. Reading carried (provisional): the gate stays his one word on every path (it is the close's last word, not a return of the naming), and on the pen path after an amends it is the last of a week of buildings. Recommended: keep; the other reading is that the gate is named only on the pen path after an amends. The same reading covers the Kingdom's one building on the bought path (S59, S50, scene 21, the frame's Kingdom: Ron kept out a cheaper way, with the pen and the watch, names the ice house): carried as the close's last word, not a return of the naming; recommended: keep.
+- Q-C, Ron left on the pen (HEADERS L11): the bond's betrayals include "a man left on the quay". Reading carried (provisional): staying away from the pen is not a betrayal by itself, since Ron stands the call out and is on the door by ten, unharmed (S30's own line), so the bond can still hold. Recommended: keep; the other reading is that doing nothing at the pen is leaving a man on the quay and breaks the bond.
 
 ## 6. Owed card changes not from D12 to D15 (left for the lane's next card pass)
 

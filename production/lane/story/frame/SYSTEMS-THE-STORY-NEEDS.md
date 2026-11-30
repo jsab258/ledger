@@ -45,7 +45,7 @@ For the keeper: fold this in as parts or gaps. Nothing here is decided until the
 | 30 | The ending's town voices, read from the record | PARTLY | 3.1.4 ("a short close in the town") |
 | 31 | Side stories tied to returns | PARTLY | 3.3 |
 | 32 | The world ending, shown weekly in play | MISSING | the scheme's end is backstory only |
-| 33 | The three chairs (fallback carriers) | PARTLY | RT2-05 (role fallbacks for rival heads) |
+| 33 | Two chairs and the bond (fallback carriers) | PARTLY | RT2-05 (role fallbacks for rival heads) |
 
 | 34 | The outfit and the arrangement (asks on nights 1, 3, 5, 7; kept or ended; the old firm's end) | IN | 2.9.1, 2.9.2 |
 | 35 | The office search with a night's notice | IN | 2.6.9 |
@@ -164,7 +164,7 @@ Has: about 25 side stories, found on foot, ending in something the town knows; t
 ### 32. The world ending, shown weekly in play: MISSING
 The scheme's end is backstory. The frame puts it in Tom's hands each week (collecting from laid-off men; the old firm on the morning boat; the pen picking fewer; the timber ship's last hour; the last late boat; picking a man from the pen; the old gate chained on Saturday 1 December, PROPOSED). Needs: the pen's count falling by week as world state, the timber ship and the late boat as scheduled world events, the chained gate as a dated change, each with its moment of play.
 
-### 33. The three chairs: PARTLY
+### 33. Two chairs and the bond: PARTLY
 Has: RT2-05 gives a rival head's lieutenant his ladder at the same rung. Needs: the same for the opponent's place in the spine (Craig Fewson as the man on the quay), the bond's place, and the book's place (if Sheila has left, the book and the pen lie on the counter). The bond has no stand-in and no guard (his ruling of 29 November, replacing "the most loyal man takes the fall if Ron is gone" and the question whether a rival's harm to Ron stops at the hospital): Ron walks in only if the bond holds; otherwise, or if Ron is dead, the line falls on Frank himself. The blueprint reads the bond as a state at the search (3.1.2).
 
 ### 34 to 45. Already in the blueprint
