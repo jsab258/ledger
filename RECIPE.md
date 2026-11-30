@@ -279,3 +279,12 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: about 1.5 hours of session time with two helper sessions (estimate was 7 to 9).
 - Failed or thin: the heuristics papers were read only through summaries; no primary source on testers per round or severity scales was reached; all run hours are first values until the first run.
 - Evidence: production/lane/blueprint/reviews/EXPERIENCE-ADOPT-REVIEW-2026-12.md; production/lane/blueprint/experience/EXPERIENCE-BOTS-v2-2026-12.md.
+
+## The written story carried new rulings without touching its scenes (30 Nov 2026)
+- Made: the story's cards, frame and cast notes amended for four new owner rulings (a conditional sacrifice with no stand-in, a recovery by amends, a fixed event whose victim follows play, the first hour's timing); one header beside each of 23 written scenes (when ready, chairs, variants, fallbacks, missing routes); a list of every line the new paths need.
+- Method: carry the rulings in their settled wording into every planning file, never into the written scenes; put each new path in a header that says which path the written scene already plays; strike any guard that fixes one person's fate; write a general lapse rule into the card format instead of special cases; list owed lines rather than writing them; carry any reading the rulings leave open as provisional with a recommendation.
+- Tools: the rulings, the checks of the drafts, the blueprint's adopted rules, an exact-replace script, one fresh reviewer and a fresh re-check.
+- Target and check: no line older than the rulings left in the planning files; every header consistent with its scene; owed lines complete for the named scenes. The first review failed (5 must-fixes: copies of old lines missed in the frame and two cards, one header against its scene, one cast line against an older ruling); the re-check passed.
+- Cost: about 2 hours of session time, with two reviewer sessions run by the night job (estimate 5 to 6).
+- What failed and why: the first pass amended the cards thoroughly but missed duplicate statements of the same rule in the long frame; search every file for each old sentence's ideas, not only its words. This session could not launch its own reviewer and had to hand off.
+- Evidence: production/lane/story/STORY-ADOPT-2026-12.md; production/lane/story/adopt-2026-12/REVIEW.md.

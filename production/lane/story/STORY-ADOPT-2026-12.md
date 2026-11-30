@@ -106,7 +106,19 @@ Counted: 36 entries; OL-03, OL-06, OL-09, OL-12 and OL-18 are decision 36's five
 
 ## 4. The fresh review (step 4)
 
-(Written after the review.)
+Review (adopt-2026-12/REVIEW.md): a fresh Opus 5.5 session, blind to the drafts' reasoning, checked the lane against D12 to D15, canon and RULINGS on wip, CONTRADICTIONS 7 and the blueprint's bond and card rules (Check A), and the headers against the 23 scenes, the Frank-written texts and CHECK-KEY-SCENES (Check B). Verdict: FAIL, with 5 must-fixes and 14 should-fixes. What held: the scenes untouched; D15's timing; D12 to D14 carried in the cards, the frame's main lines, the cast files and the brief; Q-A and Q-B fair readings.
+
+Must-fixes, and what changed:
+- M1, the frame's director section still said "the third is never empty ... Ron lives": replaced with the cards' chairs sentence.
+- M2, the frame's closes and its Act III line on Ron had not been carried (the brief names the closes): brought into line with S59 to S61 (Ron by path, the bond broken, the amends, Ron dead, the provisional readings).
+- M3, S36 and S39 hung Ron's donkey jacket on its hook on every path, an every-path walk-in: held to the paths where he walked in or is dead.
+- M4, L15 made a free Ron silent on the line-on-Frank path against the scene's own "Fridays": he holds the lamp and says it, as the scene has it.
+- M5, CAST.md said the Widow cannot die, against his ruling of 24 November as BLUEPRINT-11 records it: struck; she can die, Stathers sits for her, her data's can_die false is the builder's fix.
+Should-fixes: all fourteen taken (S28's arm, F4 and L10 with Ron hit, F7's fallback, the Landing as the sleeping-wake exception, L14's hospital, L17's narration and label, L19 and L20's lines on the line-on-Frank path, the Kingdom's amends at the door, the frame's door and coat, row 33's title, Q-A's whole reading, Q-B widened, Q-C added).
+
+Re-check (REVIEW.md, "Re-check"): a second fresh Opus 5.5 session judging from the files, not the state note. Verdict: PASS; every must-fix settled, twelve should-fixes settled and two partly. After it: S38 and L14 now carry the missed Friday (S4); L15 says how the Frank-written yard's "since the station" reads where Ron never went to the station (N-a, the text untouched); S10 (the Landing's exception against BLUEPRINT-07 line 251's sleep stop and FAIL-FORWARD B-04) goes to item 7 in the queue note, and N-b (the old firm's man's can_die false in CAST-CHANGES C21, against canon's "if play has not killed him first") to the builder's fix list in the queue note.
+
+The item is ticked on this pass.
 
 ## 5. Questions his rulings leave open (provisional readings, for the advisor)
 
