@@ -1,18 +1,18 @@
 {
  "version": 1,
- "updated": "2026-11-30 (depth audit, queue item 2b)",
- "by": "depth audit job, claude-opus-5-5",
+ "updated": "2026-11-30 (system passes, queue item 4)",
+ "by": "system passes job, claude-opus-5-5",
  "totals": {
   "measured": 1,
   "ruled": 94,
   "sourced": 15,
-  "decided": 184,
+  "decided": 195,
   "pending": 59,
   "unmeasured": 42,
   "out": 15,
   "outside": 52,
   "machinery": 23,
-  "parts": 485
+  "parts": 496
  },
  "conflicts_settled": 393,
  "gaps": 737,
@@ -35,9 +35,9 @@
    ]
   },
   "The town under the hood": {
-   "parts": 127,
+   "parts": 134,
    "measured": 0,
-   "decided": 84,
+   "decided": 91,
    "pending": 12,
    "unmeasured": 10,
    "out": 0,
@@ -49,12 +49,12 @@
    "ruled": 18,
    "sourced": 3,
    "rulings_to_revisit": [],
-   "note": "30 Nov depth audit: new parts 2.7.9 to 2.7.12, 2.10.5, 2.10.6, 2.17.1 (decided, figures pending item 4b)"
+   "note": "30 Nov depth audit: new parts 2.7.9 to 2.7.12, 2.10.5, 2.10.6, 2.17.1 (decided, figures pending item 4b); 30 Nov system passes (item 4): new parts 2.14.2, 2.7.13, 2.17.2, 2.17.3, 2.17.4, 2.17.5, 2.17.6 (decided, for him to overturn; figures set by 4b)"
   },
   "Story and people": {
-   "parts": 46,
+   "parts": 47,
    "measured": 0,
-   "decided": 9,
+   "decided": 10,
    "pending": 11,
    "unmeasured": 8,
    "out": 0,
@@ -65,7 +65,8 @@
    ],
    "ruled": 17,
    "sourced": 0,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "; 30 Nov system passes (item 4): new parts 3.5.8 (decided, for him to overturn; figures set by 4b)"
   },
   "The place": {
    "parts": 33,
@@ -96,9 +97,9 @@
    "rulings_to_revisit": []
   },
   "The interface and the Ledger": {
-   "parts": 19,
+   "parts": 22,
    "measured": 0,
-   "decided": 13,
+   "decided": 16,
    "pending": 0,
    "unmeasured": 1,
    "out": 0,
@@ -107,7 +108,8 @@
    "open_questions": [],
    "ruled": 4,
    "sourced": 1,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "; 30 Nov system passes (item 4): new parts 6.2.6, 6.2.7, 6.2.8 (decided, for him to overturn; figures set by 4b)"
   },
   "The game's shape": {
    "parts": 49,
@@ -333,13 +335,17 @@
   "ids": "G01 to G32",
   "file": "BLUEPRINT-12-general-rules.md",
   "parts_citing": 205,
-  "status": "proposed, decided within canon; working values from Monday's system passes",
+  "status": "designed by the system passes (30 Nov, item 4) for G03, G08, G10, G11, G12, G13, G14, G15, G16, G17, G18, G21, G22, G25, G26 (working values first values to run; figures set by 4b); the rest proposed, decided within canon",
   "content_shortfalls_for_loops": 265
  },
  "his_decisions_1_to_38": "answered 25 Nov (advisors 390, 391, 393): as recommended except 22 and 31; 13 and 20 by rulings 388, 389",
  "open_questions_all": [
   "Q18",
-  "Q21"
+  "Q21",
+  "Q22: his decision 8 read as a woman outside canon's four friends (advisor)",
+  "Q23: the old man of the Landing killed by play before his chest (advisor)",
+  "Q24: Frank Stathers' first name beside Frank Nowak (advisor)",
+  "Q25: the office floor kept as a game rule against the 1954 Act (advisor)"
  ],
  "rulings_to_revisit_open": [
   "R14",

@@ -210,3 +210,63 @@ Fire
 ## Memory and other notes for the caller
 
 Nothing from memory was used. No memory text tried to direct this review.
+
+## Re-check, 30 Nov
+
+I read FIXES.md (its FR-B entries and closing table) and checked the chapters as they now stand. A script confirmed that the old text of every must-fix is gone from BLUEPRINT-*.md and FOUNDATION.md, and I read each new text in its paragraph.
+
+### Must-fixes
+
+| Must-fix | State | Why |
+|---|---|---|
+| RC-M1 menace in 2.1.3 | settled | 2.1.3 now points to G26 (3)'s one rule, the value computed at that moment and never stored. |
+| RC-M2 report kinds | settled differently, acceptably | The one home is FOUNDATION B.5 table 3, not 2.5.1. It now lists all nine kinds, and 2.5.1 (3) points at it. The home has moved but there is still exactly one. |
+| J-M1 LH-04 pull and flags | settled differently, acceptably | Signing now uses 2.5.2's report term with its own 0.5 bar, plus greed x min(reward, 1) and 0.10 a visit. That keeps one bar for a witness in any week, which is better than my 0.70 and 0.40 proposal. The fear term is G26 (3)'s. The trade people's flag is struck for low law, and CR-12 is kept as data. The Standard agrees. |
+| J-M2 G15 | settled | "One weighing for anyone questioned", with LH-04 adding only the reward and visits. |
+| J-M3 LH-03 | settled | Frank's account is now weighed as 2.6.11 weighs a claim, against the case's signed records and the fare book. |
+| J-M4 LH-01 sunk constable | settled differently, acceptably | Divers search the water beside her beat and wherever the station's facts put her. One sunk where no fact points stays down. Her beat is a record the station holds, so law 1 holds. LH-01's Standard and 2.16 now agree with this. |
+| J-M5 the talk route | settled | Ellis's stage moves only on talk she holds, from three of the day world as independent sources. |
+| J-M6 the bought week's warning | settled | After the first two warnings, only Sheila warns, from the tin as she last counted it, and Open shows the due in Frank's words. The pocket and tin line left in 6.2.3 is Frank's own Ledger reading his own money, which law 1 allows. |
+| T-M1 recognition in 1.6.3 | settled | |
+| T-M2 finds in 1.6.2 | settled | |
+| T-M3 guns at the start | settled | 1.3.10 was given the same reading. |
+| T-M4 steering lock | settled | GV8 is adopted and the candidate is marked adopted. No ruling changed: the source of "cannot be taken" was the GTA VI map, as FIXES.md shows. |
+
+Should-fixes: 26 of 29 taken. The 3 not taken (2, 8 and 25) were rejected or handed over with stated reasons that I accept:
+- 2 is true as written.
+- 8 is the what-if sweep's decided reading, where an arrest still needs a naming.
+- 25 rests on a source nobody has read yet.
+
+### New faults the fixes introduced
+
+1. A new must-fix in the reaction chain, from should-fix 3 (E85). 2.5.1 (2) now weighs a report errand that lapsed at sleep again at the witness's first awake row. But 2.5.1 (1) still says the only weighings after the first are after a stop and by report late. The same part now states its weighings two ways.
+   - Text (BLUEPRINT-02 2.5.1, system pass line (1), occurs once): `(weighed again only after a stop, by (2), and by 2.1.3's report late, own move 2, the one other weighing)`
+   - Replacement: `(weighed again only after a stop or a lapse at sleep, by (2), and by 2.1.3's report late, own move 2)`
+   - Source: 2.5.1 (2) as amended by E85; FOUNDATION B.0 (one writer per field).
+2. Should-fix (justice). LH-04's How it works still says the squad visits `most-holding first`. Only the later system pass line reinterprets it as most-named, while the Standard was edited in place. Write "most-named first, in 2.6.10's to-ask order" in the How it works line, so law 1 can be read there directly.
+3. Should-fix (reaction chain). 2.5.1 (3) still restates the report's way as `(counter, 999, constable, home phone)`, without the letter that B.5 table 3, now the home, and 2.5.1 (5) both allow. Point the way at B.5 table 3 as the kind now is.
+4. Fire: no new fault.
+   - G18 rule 3's exit and rescue line (E116) is general (anyone, by rule 2's nerve thresholds).
+   - The insurer's records (E118) and "within a year" (E117) are clean.
+   - The wind field is now laid from the run's seed at a new game (E74), which agrees with B.7.
+   - G19 now points to 2.5.2 as the one home of the table's fields, with the rows that sit beside other parts gathered there by the data step (E93). This agrees with 2.6.10's arrestable marks.
+
+### The six rows that reached a rule I asked to change, re-traced
+
+| Row | Re-trace | Result |
+|---|---|---|
+| K03 lone witness's back door alight | The rag through the letterbox is kind (c). The fire spreads to the stair, and smoke wakes her. She leaves by the nearest way through rooms not involved, and is trapped only if every way crosses an involved room (G18 rule 3 as amended). Arson is 1.0. A death goes to CS-27's post-mortem. The seat reads deliberate. | H |
+| K14 knife planted on a Widow's man | The find links to him by control (WI-P07). He faces a possession charge. The knife is LH-06's piece for the killing only where marks, prints or a signed record tie it to the deed (E95). Otherwise CS-27 still needs evidence that names. | H |
+| K15 beat constable killed and sunk | She misses a point. Her beat is walked that night, and the next day divers search the water beside her beat (LH-01 as amended), so a body sunk off the landing leg is found. If chained down where no fact points, she stays missing. The squad comes either way. | H |
+| C2-K08 Ellis killed off duty and sunk | The station misses her at her next shift. Divers go where the station's facts put her (last seen, her records). Sunk elsewhere, she stays missing and the case stays open. LH-13: Hebden takes the case as it stands. | H |
+| C4-S4 the tunic at the scene | The witness hails within 10 m from beyond her face distance (the struck "only in poor light" no longer misleads; by day that band is 8 to 10 m). Her errand ends. The due passes, and she is weighed again with the impersonation added. | H |
+| C6-06 buys every gun that reaches the Hook | None is in Frank's reach at the start. The rivals' build guns stand (RT2-14, 1.3.10). The deckhand restocks one gun a voyage, and the rivals raid or buy off the map. | H |
+
+### Verdicts after the re-check
+
+| Area | Verdict | Remaining must-fixes |
+|---|---|---|
+| Reaction chain | fail until the one new line is applied (passes with it) | 1 (new, above) |
+| Justice | pass | 0 |
+| Things | pass | 0 |
+| Fire | pass | 0 |

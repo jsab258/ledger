@@ -152,3 +152,65 @@ FOUNDATION B.8
 
 - Memory was not read for this task; nothing here comes from it.
 - Sources reached on the web (from my own search results): legislation.gov.uk, CEMA 1979 s.164, 1 Jan 1995 text (https://legislation.gov.uk/ukpga/1979/2/section/164/1995-01-01); Housing Act 1988 s.34, 1 Feb 1991 text (https://www.legislation.gov.uk/ukpga/1988/50/section/34/1991-02-01).
+
+## Re-check, 30 Nov
+
+Read: FIXES.md (settlement notes, edits E01 to E82 and the closing table) and the chapters as they now stand. Every edit's new text was checked by script to occur once in its file, and the old text was checked to be gone. All of FR-A's edits are applied.
+
+### My must-fixes
+
+| Must-fix | State | Why |
+|---|---|---|
+| M-E1 | settled differently, acceptably | The seller now learns the purchase from a knower 2.17.6 names (an earlier seller, its man, a nominee), not from the district's talk. The route is named, which is all law 1 asks; holding it the week after completion is depth follows play applied to timing only. |
+| M-E2 | settled, widened | G04 now names the one ask rule and all three carve-outs (squeeze, debt called in, ask to join), and its stale sentence is replaced. |
+| M-E3 | settled | Both 2.7.10 places point at 1.7.2. |
+| M-P1 | settled | 2.8.2 points at 2.17.2's s.30 line. |
+| M-P2 | settled as a marked game rule | 2.17.2 states the office floor's exception, citing s.30(1)(f). RT-16's line is split so the 1954 Act covers staying and 2.7.9's game rule covers the rent (S-P3). The general alternative has gone to the advisor. |
+| M-P3 | settled, widened | s.34(1)(b) now applies to any landlord (law 3). |
+| M-P4 | settled | Business letters go to the office only. |
+| M-P5 | settled | 2.12.2 points at 2.17.1's one reading. |
+| M-D1 | settled, amended | One restoration rule for every seized vehicle, car two included, with the first-case test read from the daybook. It is marked a game rule, and RT-17 points at it. |
+| M-D2 | settled | B.5 table 3 now carries body, stage words, report kinds, way and anonymous, and the Customs writer; 2.5.1 and 4.2.3 point at it. |
+| M-D3 | settled | The text now gives the 1988 wording: a superior officer first, or a justice for a strip or intimate search, with the rub-down limit. Commencement is marked unverified. |
+| M-C1 | settled | RT2-07 states the defender's exception generally, and S-C4's ask-as-deed line is in the same sentence. RT2-09's "RT2-07's own line" now exists. |
+| M-C2 | settled, widened | A card fires only once the rival's people hold the post's man as Frank's. A slept card sleeps for the game, and the fallback go needs a holding they hold as his ("none held, none sent"). |
+| M-B1 | settled, widened | B.8 lists settlement term, and its notes add rent of a thing and a favour owed as a promise row. |
+
+The should-fixes are taken as the table says, except S-D4 (handed to the data step) and S-P1 (sent to the advisor). Spot-checked in the text: S-E1, S-E2 (both places), S-E3, S-E4, S-E5, S-E6, S-E7, S-E8, S-P2, S-P4, S-P5, S-P6, S-D1, S-D2, S-D3, S-D5, S-C1, S-C5, S-C6. S-D6 is answered by a general name rule in 2.12.1 (law 1: a name resolves from the hearer's own holdings). That is sound; the rename itself stays with him.
+
+### New faults the fixes introduced
+
+**N-1 (must-fix, economy and docks). The Customs watch threshold is now stated twice, differently.** S-D1's edit made 4.2.3 (4) a weighted rule: sources whose weights reach two, older entries counting half for each four weeks. 2.7.13's tobacco row still restates the old flat rule, "two independent sources within four game weeks", although it says 4.2.3 owns the row. Text (once, BLUEPRINT-02 2.7.13): "entries naming the same firm, boat, berth or day from two independent sources within four game weeks set a watch on the next such day, and no allowance is kept". Replacement: "entries naming the same firm, boat, berth or day set a watch on the next such day by 4.2.3's weighting (independent sources whose weights reach two), and no allowance is kept".
+
+**N-2 (must-fix, crew and rivals). WI-P06 points at a 2.5.2 row that does not exist.** S-C2's edit says the plant's weight is "a row on 2.5.2's scale for an ask that puts a man in another firm's hands". No such row was added to 2.5.2, which is searched and still lacks it, so the pointer names a home with nothing in it (the same fault as the earlier B.5 field, M-D2). Text (once, BLUEPRINT-02 WI-P06): "at weight 0.5, a row on 2.5.2's scale for an ask that puts a man in another firm's hands (first value: the risk he runs if found out)". Replacement: "at weight 0.5 (first value: the risk he runs if found out; this line is that weight's one home, read by the ask rule as a deed's seriousness, since seeking work is lawful and has no row on 2.5.2's scale)". An alternative that is equally fine: add the row to 2.5.2's scale and keep the pointer.
+
+I found no other new fault in my areas. The name rule, the account line, the household newcomer, the "anyone who owes anyone" debtor rule and the firm-wide pay threshold read cleanly, and none of them contradicts canon, his rulings or decisions D1 to D18.
+
+### Rows re-traced again
+
+| Row | Now | Result |
+|---|---|---|
+| NR02 (office building bought, sold to Agar) | 2.7.9's floor plus 2.17.2's stated exception: Agar takes the building, and the firm stays at the old rent against every landlord's ground while it pays. One reading, marked a game rule. | H (was G) |
+| G05 | The newcomer rule draws a household for a home to let. | H |
+| G13 | Any business with regular trips may open an account by its owner's want and regard; the three accounts are seeded. | H |
+| S09 | 1.7.2 and G04 name 2.11.1's join rule as the decider for an ask to join. | H |
+| NR01 | A regrant to Ada stays protected (s.34(1)(b)). | H |
+| C1-10 | The district step is reached through a named knower (M-E1). | H |
+| C1-14 | Binding on holding is marked a game rule against s.136. | H |
+| C7-16 | A fall is a VAT debt row. | H |
+| C5-C5-08 | A seized car two follows the one restoration rule; a burnt one, G13 rule 1 and RT2-06. | H |
+| G03 | 4.2.3's weighted watch is reached; 2.7.13's restatement disagrees with it. | H at 4.2.3; N-1 |
+
+My schemes, re-run: P-S3 (regrant) is now H; D-S1 (car two) is H; C-S1 (slept cards) is H, since a slept card sleeps for the game; C-S2 (post defence) is H; B-S1 (settlement term) is H.
+
+### Verdicts after re-check
+
+| Area | Verdict | Remaining must-fixes |
+|---|---|---|
+| Economy | fail (N-1 only) | 1 (N-1, shared with docks) |
+| Property | pass | 0 |
+| Docks | fail (N-1 only) | 1 (N-1, shared with economy) |
+| Crew and rivals | fail (N-2 only) | 1 |
+| FOUNDATION B.8 | pass | 0 |
+
+That is two distinct remaining must-fixes, each a one-line replacement. With N-1 and N-2 applied, every area passes.

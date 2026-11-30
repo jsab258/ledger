@@ -164,3 +164,63 @@ The story
 13. A faithful Ron player keeps all five lessons, never lies at lesson five, never strikes him, leaves Ron on Mickey's wage paid by Sheila. At the search Ron holds one L07 mark (plateau), so trusted is below 0.5 and he does not walk in, against canon: fail until S-1.
 14. A clean-firm player who wins Sheila only by holding back at the count: no label row, no trusted mark, no "Frank": fail until S-2.
 15. A pure talker drives F1 on the first morning and expects Pauline's count to be the deed said to his face: the drive takes about a game hour, Julie's 9.20 boat is gone and the state cannot be met: fail until S-3 makes the gap honest and the story pass states the clock.
+
+## Re-check, 30 Nov
+
+Read for this re-check: FIXES.md (sections 2 to 4 and the settlement table) and the chapters as they now stand at every place my findings quoted, with the parts around them (2.1.3, WI-P01, 2.12.2, 2.14.2, G26 (1), (3), (4), RT-04, 3.1.2, 3.1.6, 3.2.7, 3.5.8, 6.2.6 to 6.2.8, 7.17, RT-14, FOUNDATION B.6).
+
+### Must-fixes
+
+| Finding | Now | Result |
+|---|---|---|
+| P-1 regard step | G26 (4) reads "trusted + generous - cruel - feared labels, a feared label below 0 read as 0" | settled. 2.1.3's Tadeusz now loses regard by each squeeze (L04: 0.05 x 1 x (0.6 + 0.8 x grudge)), so its example and the fold rule agree |
+| P-2 menace in 2.1.3 | 2.1.3 points at G26 (3)'s one menace rule; G26 (3) also settles should-fix 2 (menace reads the value, never the counted word) | settled |
+| P-3 WI-P01 counts | the driver, Pauline and the town-wide "regard falls a band" are struck for the general rule and G07's tie scope | settled (Pauline folded in as well, which I accept: RT2-06's unpaid-wages rule still governs her leaving for wages) |
+| P-4 2.14.2 standard | names the bond's chair as the one seat without an heir | settled |
+| T-1 disclosure goodwill | G26 (1) points at 2.4.1's asker-as-held line | settled |
+| T-2 rung 2 gate | 2.12.2 makes RT-04's Act II state the gate, third car and recruit rung 2's growth | settled differently but acceptably: RT-04 is named the one home rather than 2.12.2 restating it, which is the better direction |
+| L-1 missed due | 6.2.7 and its standard show a miss once Frank holds it | settled |
+| L-2 Ron driving | "Car one: Kevin days, half the takings" | settled differently and better: my own wording kept car two, which Frank takes (CAST, SPINE-CARDS F1) |
+| S-1 bond bar | the bond reads lessons kept (at least one, the rest kept or answered) and no betrayal unanswered, "never from a reading's level" | settled. Lesson five plays on every path (SPINE-CARDS fail-safes), so a faithful player always has a kept lesson |
+| S-2 Sheila's trust rows | label rows only; the hold back moves regard | settled; FIXES' owed candidate row (the morning account confirmed) is the people pass's and does not reopen this |
+| S-3 F1 clock | the caveat now covers the talker's drive and 7.1's driven-F1 line | settled as an honest open point owed to the story pass, as proposed |
+
+### Should-fixes
+
+Taken and checked in the text: 1 (grief where no killer is held), 2 (the value), 4 (a relayed claim held against whoever he holds started it), 6 (L14 only where public), 7 (B.6 counts promoted people), 8 (a visit in custody, on remand or in hospital is a call), 10 (7.17's line dated), 11 (67 hard, both places). Handed on: 5 (accepted: G11 (1)'s voice holdings cover it as a reading), 12 (style sweep). Rejected for now: 9 (FIXES could not find the text; it is in 3.2.8 point 9, "his decision 16 of 28 or 29 Nov" after "Her kin's word works only through what they tell her"; minor, left as a should-fix).
+
+Still open, should-fix 3 (talk): RT-14 says "without one a hearer of law 0.5 or more doubts, first value" while 2.4.1's test has Doreen (law 0.7) believe a card-less "CID, love". FIXES recommends reading "doubts" as a G03 weight. Proposed exact edit in BLUEPRINT-06-interface.md, text (occurs once) `without one a hearer of law 0.5 or more doubts, first value`, replacement `without one a hearer of law 0.5 or more weighs the claim lower by G03, a doubt and never a refusal on its own, first value`. Kept as a should-fix, as first filed: the test can still be met by fit, so nothing is broken outright.
+
+### New faults from the fixes
+
+None found in my areas. Checked in particular: G26 (4)'s feared term does not reach watchers of a stranger's beating (its scope is deeds done to the holder or his tie), so G26's own docker example stands; a negative feared label (L05, L06) reads as 0, so running from a fight never raises regard; 2.12.2's new gate leaves "an honest firm stops at rung 2" and RT-04's standard consistent; 3.2.7's custody visit as a call sits inside 2.14.2's one social visit a day and the one-day set gap; the 6.2.8 change agrees with its own standard and with its "story Frank started" line. Courting, which passed, is unchanged except 3.2.7's visit line, which it gains from.
+
+### Rows re-traced
+
+| Row | Before | Now |
+|---|---|---|
+| C7-12 Sheila's name the slow way | S H H H | H H H H: step 1 the hold back moves regard (G07), not trusted (3.1.6 now says so); trusted from L09 and L08 reaches the first step at 0.67; the second step needs a third row, as the S-2 note says |
+| C7-01 refuses on Sunday, buys nothing | H S H H | H H H H: the second Friday's count is RT-04's Act II state, and 2.12.2 gates rung 2 on it |
+| C4-S5 "CID, love" at Doreen's door | H H S H H | H H S H H: the goodwill term now has one home (T-1), but step 3 still meets RT-14's card-less doubt against the test (should-fix 3, above) |
+| C5-14 Sheila struck, then her house burnt | H S H H H | H H H H H: the blow lowers her regard by G26 (4); WI-P01's way back (amends, regard back at her start) now means something |
+
+### My failing schemes
+
+| Scheme | Now |
+|---|---|
+| 1 restrained beatings to keep a man folding | pass: regard falls by each blow, he stops folding and his own moves start |
+| 4 card-less CID at a law-0.7 door | pass on the rules (one goodwill term); the test's wording still owes should-fix 3 |
+| 10 the Ledger writes a miss nobody told him | pass: the line waits until Ron, or whoever expected the payment, tells him |
+| 13 the faithful Ron player paid by Sheila | pass: lessons kept and no betrayal, Ron walks in |
+| 14 Sheila won only by hold-backs | pass as a rule: hold-backs move her regard, and no step is promised for them; trust comes from confidences, promises and dues on the day |
+| 15 the pure talker drives F1 | open, honestly marked: 3.5.8 and 7.1 say the driven F1 holds only once the story pass states its clock (owed, not a rule fault) |
+
+### Verdict, re-check
+
+| Area | Verdict | Remaining must-fixes |
+|---|---|---|
+| People | pass | 0 |
+| Talk and claims | pass (should-fix 3 open) | 0 |
+| Courting | pass | 0 |
+| The Ledger | pass | 0 |
+| The story | pass (F1's clock owed to the story pass) | 0 |

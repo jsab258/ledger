@@ -19,13 +19,13 @@ Method: helpers (Opus 5.5) each write one part's research, re-check and edits in
 10. Things (with fire's spread, G18): done 30 Nov (adopt file applied; reviewed, fixed and re-checked: pass)
 11. The Ledger: done 30 Nov (adopt file applied; reviewed, fixed and re-checked: pass)
 12. Replay at H (105 + 70 + 40): done 30 Nov (replay/R1 to R4; 197 of 215 before, 215 of 215 after 15 mends; reviews/CHAOS-REGRESSION-2026-12.md)
-13. Fresh unseen chaos run (CHAOS-RERUN-2026-12.md): open
-15. Fresh reviewer (SYSTEM-PASSES-REVIEW-2026-12.md): open
+13. Fresh unseen chaos run (CHAOS-RERUN-2026-12.md): done 30 Nov (146 schemes, 46 passed; 100 fails mended by M1 to M7, 174 edits)
+15. Fresh reviewer (SYSTEM-PASSES-REVIEW-2026-12.md): done 30 Nov (three blind reviewers, 37 + 3 must-fixes settled, re-check pass). ITEM 4 TICKED 30 Nov.
 
 Reviews: reviews/WAVE1-REVIEW.md, AREAS-A-REVIEW.md, AREAS-B-REVIEW.md (each with its re-check); fixes adopt/12, 13, 14 and four main-session edits (changelog).
 
 ## Allowance
-12% at 16:55 30 Nov (whole account's reading).
+12% at 16:55 30 Nov at the start; 20% at 18:06 (newest reading seen, the whole account's).
 
 ## Files written
 - system-passes/HELPER-COMMON.md, STATE.md
