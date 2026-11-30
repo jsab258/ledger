@@ -720,6 +720,17 @@ OFF_MAP = [
     dict(id='infirmary', name='the Infirmary', district='the_exchange', via='edge_north', src='prototype (out along the west road); 4.3.8', chosen=True),
     dict(id='licensing', name="the council's licensing committee", district='the_exchange', via='edge_north', src='RT2-18'),
 ]
+DISTRICT_DEFAULT = 'the_hook'
+DISTRICTS = [
+    dict(id='the_hook', name='the Hook', what="the old port, with its docks; Mickey's, the player's minicab office", state='walked', edges=[], landmark='the ferry landing',
+         src="canon (one map, seven districts; the docks are the Hook's working waterfront, his ruling of 19 Nov, L1); BLUEPRINT.md map line; depth audit 2b.1"),
+    dict(id='copper_row', name='Copper Row', what='the market quarter', state='soft_edge', edges=['edge_north'], landmark='the market hall', src='canon; 4.1.4; atlas-01; depth audit 2b.1'),
+    dict(id='the_exchange', name='the Exchange', what='offices and lawyers', state='soft_edge', edges=['edge_north'], landmark='the police station and the council offices', src='canon; 4.1.4; atlas-01 E2; depth audit 2b.1'),
+    dict(id='the_parade', name='the Parade', what='nightlife', state='soft_edge', edges=['edge_north'], landmark='the Tivoli', src='canon; 4.1.4; atlas-01; depth audit 2b.1'),
+    dict(id='fairview', name='Fairview', what='the residential hills', state='soft_edge', edges=['edge_west'], landmark='Fairview chapel up the hill', src='canon; 4.1.4; atlas-01; depth audit 2b.1'),
+    dict(id='ironside', name='Ironside', what='the industrial district', state='soft_edge', edges=['edge_west'], landmark='the retort works', src='canon; 4.1.4; atlas-01; depth audit 2b.1'),
+    dict(id='gullwing', name='Gullwing', what='the faded resort waterfront', state='soft_edge', edges=['edge_north'], landmark='the Winter Rooms on the front', src='canon; 4.1.4; atlas-01; depth audit 2b.1'),
+]
 OPEN.append('The chandler\'s shop stands on Quay Street (the built east_chandler bay, ruling 3 Oct); G1 and 4.3.3 put "the chandler\'s" on the quay road at 190 to 230 with the boxing club behind. Here that quay road plot is the chandler\'s store (a warehouse) beside the boxing club\'s hall.')
 OPEN.append('Added to the built street: the builder\'s store at 14 Quay Street (the top of the west side, which the scene file leaves empty) and the bus stop on the west pavement at street x 30 (from the prototype). Both are the map\'s choices, not the built street\'s.')
 OPEN.append('The parade\'s yard gates open on the yards\' lane, which runs behind the yards; G1 lists "the parade\'s back doors and yard gates" on Back Parade\'s south side, but Back Parade passes the top of the parade, not behind it.')
@@ -1001,6 +1012,7 @@ MAP = dict(
     clock=dict(realSecondsPerGameHour=120),
     frame=dict(units='metres', origin='the ferry landing (0, 0)', x='east', y='north', z='ground level above the quay road', bearing='compass degrees, 0 north, 90 east; a door\'s facing is the way it faces out',
                src='FIT-G1; 4.2.1'),
+    district_default=DISTRICT_DEFAULT, districts=DISTRICTS,
     sources=['BLUEPRINT-04 FIT-G1, 4.1.1 to 4.1.5, 4.2.1 to 4.2.4, 4.3, 4.4', 'production/lane/design-proof/DEFINITIONS-2026-11-21.md G1, G3, G5, G10',
              'production/specs/vignette-scene.json and terrace-fronts.md (Quay Street as built)', 'production/cloud-week/2d/fascias (the grocer\'s fanlight 11)',
              'production/specs/hook-cast.json (Rita\'s in bay 2, the rank)', 'tools/lane/prototype/project/src/game/tune/way.js (names and landmark wording only)',

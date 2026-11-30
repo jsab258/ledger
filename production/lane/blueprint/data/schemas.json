@@ -121,6 +121,50 @@
       }
      }
     },
+    "district_default": {
+     "type": "string"
+    },
+    "districts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "edges": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "id": {
+        "type": "string"
+       },
+       "landmark": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "src": {
+        "type": "string"
+       },
+       "state": {
+        "type": "string"
+       },
+       "what": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "edges",
+       "id",
+       "landmark",
+       "name",
+       "src",
+       "state",
+       "what"
+      ]
+     }
+    },
     "doors": {
      "type": "array",
      "items": {
@@ -1466,6 +1510,8 @@
     "cab_ranks",
     "chosen_values",
     "clock",
+    "district_default",
+    "districts",
     "doors",
     "file",
     "fishing_spots",
@@ -6049,6 +6095,9 @@
           }
          }
         },
+        "lays_hands_on_note": {
+         "type": "string"
+        },
         "next_stage_waits_for_sign_shown": {
          "type": "boolean"
         },
@@ -6071,9 +6120,6 @@
            "type": "integer"
           }
          }
-        },
-        "lays_hands_on_note": {
-         "type": "string"
         }
        }
       },
@@ -15950,6 +15996,41 @@
       "lux_under_lamp_src": {
        "type": "string"
       },
+      "period_lighting_classes": {
+       "type": "object",
+       "properties": {
+        "3/1": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "3/2": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "3/3": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "code": {
+         "type": "string"
+        },
+        "note": {
+         "type": "string"
+        },
+        "source": {
+         "type": "string"
+        },
+        "unit": {
+         "type": "string"
+        }
+       }
+      },
       "pool_lumens": {
        "type": "integer"
       },
@@ -15978,6 +16059,23 @@
       },
       "positions": {
        "type": "string"
+      },
+      "real_spacing_check": {
+       "type": "object",
+       "properties": {
+        "period_code": {
+         "type": "string"
+        },
+        "photo_counts": {
+         "type": "string"
+        },
+        "source": {
+         "type": "string"
+        },
+        "state": {
+         "type": "string"
+        }
+       }
       },
       "src": {
        "type": "string"
@@ -20178,6 +20276,16 @@
             "choice"
            ],
            "x-note-wave2": "route (a way through: road, water, foot, cab) and choice (a decision, not a lock) added by wave 2; how holds the words"
+          },
+          "style": {
+           "type": "string",
+           "enum": [
+            "ghost",
+            "talker",
+            "schemer",
+            "force"
+           ],
+           "x-note-depth-2b7": "the route this way belongs to, by his ruling as the story lane stores it (STORY-ENGINE-PASS-2026-11-28.md section 7): ghost (unseen: stealth, absence, a go-between), talker (talk, promise, menace in words), schemer (cunning: a setup, a plant, playing one side off); force always open, never counted among the three (G25)"
           }
          }
         },
@@ -20188,6 +20296,15 @@
          "string",
          "null"
         ]
+       },
+       "state": {
+        "type": "string",
+        "pattern": "^[a-z0-9_.:-]+$",
+        "x-note-depth-2b7": "the world state that meets the step, never a method (G25; FOUNDATION C.3): any hand that brings it about meets the step"
+       },
+       "needs_face": {
+        "type": "boolean",
+        "x-note-depth-2b7": "true where the step needs Frank's face (the sit-down, the inspector, Ellis reading the line, Danny on the quay); said in the Ledger before the week (G25)"
        }
       }
      }
@@ -20222,11 +20339,50 @@
     },
     "src": {
      "type": "string"
+    },
+    "leads": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "style",
+       "by",
+       "words"
+      ],
+      "properties": {
+       "style": {
+        "type": "string",
+        "enum": [
+         "ghost",
+         "talker",
+         "schemer"
+        ]
+       },
+       "by": {
+        "type": "string",
+        "pattern": "^[a-z0-9_.:-]+$",
+        "x-note": "the person in the town who suggests it (a people/<id>.json id)"
+       },
+       "words": {
+        "type": "string",
+        "x-note": "the suggestion as said; TO WRITE (story lane) until written"
+       },
+       "traces": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "x-note-depth-2b7": "one authored lead per route, reaching Frank only as a person's suggestion in talk; story-lane content (G25)"
     }
    },
    "x-rules": [
     "every step \"at\" is a places.json or rooms.json id",
-    "every break-in step has three keys"
+    "every break-in step has three keys",
+    "depth audit 2b.7: over all its steps a job's keys carry at least one ghost, one talker and one schemer style; force is not counted; checked once the story lane has tagged the job, reported as a count until then",
+    "depth audit 2b.7: every job has one lead per route (ghost, talker, schemer) and every step a state"
    ]
   },
   "fares.json": {

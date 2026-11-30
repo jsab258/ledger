@@ -200,6 +200,7 @@ The cab and other cars: at AAA quality as the end state, never a driving game.
 - Status: decided. Coverage row: GV-01.
 - Data (run 5): exact values in production/lane/blueprint/data/rooms.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G13, G17.
+- Depth audit (30 Nov, 2b.10): a held man may be put in the boot to carry him (his decision 1 of 25 Nov; G17), in the boot's one body place (vehicles.json), and only while the car is driven or the holder stands by it; the night is spent in a locked room, never the boot, and walking away from a car with a man in its boot is answered in the holder's own words, not done. Opening the boot on him is seen like any act, and a stop with cause finds him. C-401's slot count stays open. Law 3, with law 2; Rules: G17, G13; stage 2.
 
 ### GV-03 The passenger who knows the way
 
@@ -358,6 +359,7 @@ Fists first, things to hand, carried weapons, guns rare and last; the whole stre
 - Source: DECIDED by the combat pass 25 Nov, ready for review (production/lane/blueprint/combat/COMBAT-SYSTEM.md CS-19), for him to overturn; combat/RESEARCH.md (OAPA 1861, CJA 1988 s.39, Police Act 1964 s.51); his rulings 3 Oct and 24 Nov
 - Status: decided. Coverage row: none yet.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G17.
+- Depth audit (30 Nov, 2b.10): holding a man (G17) is charged by what was done. Keeping him in a locked room against his will is false imprisonment, taking him away by force kidnapping (both common-law offences in 1990; not read at source, so no penalty is stated). Holding him and threatening to kill, injure or keep holding him to make someone else act is hostage-taking under the Taking of Hostages Act 1982 s.1: life on indictment; proceedings need the Attorney General's consent (s.2(1)), a simple fact never played as a scene (STEP2-SOURCES Q1: https://www.legislation.gov.uk/ukpga/1982/28/section/1/enacted and /section/2/enacted, read 30 Nov 2026). A held constable is grave whatever the purpose. Like any charge here it needs a witness or the held man's own statement, and the threat never stops a constable. Law 3; Rules: G17, G15; stage 2.
 
 ### CS-20 Revenge and the man who comes back
 
@@ -418,6 +420,7 @@ Fists first, things to hand, carried weapons, guns rare and last; the whole stre
 
 - How it works: Frank rises mainly in position (crew, name, weapons, the menace the town has seen); skills are taught by those who trust him and kept if lost (Ron teaches the slip and counter window, the pin and the choke; the boxing club teaches guard and wind); hand skills improve quietly with practice, at most a quarter better (a wider counter window, less wind per blow, a firmer grab). No numbers shown, no skill tree. Sparring at the club or with Ron is practice without hospital (blows at a third of force, no knock-out past a count). This marks his 12 Oct line 'never gets better at fighting' as replaced by the later ruling.
 - Standard: At most a quarter better; no skill tree. Test: B (owed): simulator with Frank's defence and wind at 1.25 times shows the gain stays inside a quarter
+- Depth audit (30 Nov, 2b.11): the lessons, practice and the cap are one record designed in 7.7's depth audit line. Lessons only from a teacher whose reading of Frank holds trusted, never for money, a favour or fear; Ron teaches the slip and counter, the pin and the choke, Sid Bulmer at the club guard and wind; each lesson a first step kept for good, practice (a fight or spar using that verb, once a game day) small further steps, all together at most a quarter better. The fight model reads the learner row's value for the counter window, the late guard, wind per blow, the pin's hold and the choke's time. Law 3; Rules: G26, G07; stage 3.
 - Source: DECIDED by the combat pass 25 Nov, ready for review (production/lane/blueprint/combat/COMBAT-SYSTEM.md CS-24), for him to overturn; RULINGS 23 Nov (growth); his design 30 Oct
 - Status: decided. Coverage row: none yet.
 
@@ -441,6 +444,7 @@ Fists first, things to hand, carried weapons, guns rare and last; the whole stre
 - How it works: A body found, a man dead in hospital after a fight or a man missing long enough to be reported starts an inquiry by the local CID (DS Ellis's office): the scene, the body, statements from whoever the record says saw anything, the dead man's ties. It needs what any charge needs: a witness who tells, evidence that names (CS-16) or a confession; without them it stays open. A bought Ellis slows it, steers it to another suspect if one fits, and stops short of covering a killing the town saw. Frank may be leaned on if talk points at him. A constable killed by anyone is the long heat. What the story does when a principal dies is the story pass's, a gap.
 - Standard: No charge without a witness, evidence or confession; always recoverable. Test: S: golden rows for a body found with no witness, with one witness, and with a print on file
 - Source: DECIDED by the combat pass 25 Nov, ready for review (production/lane/blueprint/combat/COMBAT-SYSTEM.md CS-27), for him to overturn; his ruling of 24 Nov (long heat; Ellis bribable); the 1990 police research
+- Depth audit (30 Nov, 2b.13): the inquiry also reads who gains. From facts the town and the records hold (R05), never the code's own knowledge, it names the dead or missing man's heir, the next holder of anything he held (a post, a round, a tenancy, a stall, a trade on the ranks; RT2-09, 2.15.3), anyone who owed him, and his trade rivals, and visits them as it visits those he owed and those who threatened him (justice v2 J9.3 takes the same terms at its adoption). Gaining is a reason to ask, never a charge: a man who gains from two such deaths or disappearances is a lead at fit strength (G03), and a charge still needs a witness, evidence or a confession. Frank, as the next holder of a rival's post or of a rival firm's fares, is read by the same rule, and so is a held man not home by morning (G17). Law 1, with law 3; Rules: G15, G03, G08, R12 and R14 (heirs and next holders; candidates); stage 2.
 - Status: decided. Coverage row: none yet.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G16.
 

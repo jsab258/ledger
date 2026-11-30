@@ -1,18 +1,18 @@
 {
  "version": 1,
- "updated": "2026-11-25 (keeper run 8, evening)",
- "by": "blueprint keeper, claude-opus-5-5",
+ "updated": "2026-11-30 (depth audit, queue item 2b)",
+ "by": "depth audit job, claude-opus-5-5",
  "totals": {
   "measured": 1,
   "ruled": 94,
   "sourced": 15,
-  "decided": 177,
+  "decided": 184,
   "pending": 59,
   "unmeasured": 42,
   "out": 15,
   "outside": 52,
   "machinery": 23,
-  "parts": 478
+  "parts": 485
  },
  "conflicts_settled": 393,
  "gaps": 737,
@@ -35,9 +35,9 @@
    ]
   },
   "The town under the hood": {
-   "parts": 120,
+   "parts": 127,
    "measured": 0,
-   "decided": 77,
+   "decided": 84,
    "pending": 12,
    "unmeasured": 10,
    "out": 0,
@@ -48,7 +48,8 @@
    ],
    "ruled": 18,
    "sourced": 3,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "30 Nov depth audit: new parts 2.7.9 to 2.7.12, 2.10.5, 2.10.6, 2.17.1 (decided, figures pending item 4b)"
   },
   "Story and people": {
    "parts": 46,

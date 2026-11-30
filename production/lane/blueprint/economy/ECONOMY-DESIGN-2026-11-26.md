@@ -164,7 +164,7 @@ For each: what it pays, what it costs, and what it does to prices, mood and loya
 - Source: decision of 24 Nov.
 
 ### EC-11 Ellis's price
-- How it works: about £800 from cash buys her; £100 a week keeps her; a missed week ends it for good and her case jumps.
+- How it works: about £800 from cash buys her; £100 a week keeps her; a missed week ends it for good and her case jumps. Her stages while bought: BLUEPRINT-02 2.6.5 and RT-13 (depth audit 30 Nov, 2b.13).
 - Standard: she can be afforded only from Act II's later weeks by a player with a full night who saves for her; never twice.
 - Test: B: the racketeer buys her in week 6 (run); a missed retainer week unbuys her (to add as a seeded case; the run's racketeer never misses).
 - Source: decision of 24 Nov; PRICES-WAGES-1990 section 4 (sergeant's scale). Choice 2.

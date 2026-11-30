@@ -158,7 +158,7 @@ Played test
 Data tests
 - D6.1 Every person is level 1, 2 or 3; level 3 people are never saved.
 - D6.2 No person who holds anything or is held by anyone is ever removed; a level 2 person after seven days with no open matter is at the soft edge, still present in the save.
-- D6.3 Every placed record has a district that exists in districts.json; no rule text contains a count the district rows hold.
+- D6.3 Every placed record has a district (its own field, or map.json's district_default when it names none) that is a row of map.json's districts list; no district field is null; the list holds canon's seven, the_hook walked and six soft_edge; every district a soft edge offers is a row; no rule text contains a count the district's records hold.
 - D6.4 Residents made by cast.json's seeded pass are byte-identical from the same seed.
 
 Rule tests
@@ -194,6 +194,35 @@ Played test
   - each copy's outcome, deed for deed, equals the single Hook's (districts do not leak into each other except where routines cross).
 - R8.2 Seven weeks. The Soak runs the Hook for seven game weeks of seeded deeds; deeds stay near 10,000 and holdings near 80,000 (each within 25%, company deeds included), both growing linearly with deeds made; nothing is pruned; and the save loads in under the restart bar (law 5: any restart at most 2 minutes, of which load is a part, measured).
 - R8.3 The measured figures replace FOUNDATION B.6's estimates in 8.1.1's budget table at the first PC build; a measured figure over budget is a finding, not a silent change of the budget.
+
+## 9. The ledger of obligations (G04)
+
+Data tests
+- D9.1 Every obligation has an id, a kind from the list, at least two parties none of which is "none", terms for at least one party, a state, and a made_by that names an existing deed or "build" with a src.
+- D9.2 No field of an obligation changes without a change-log entry from the exchange rules citing a deed or a party's condition as cause (history alone from the deed writer).
+- D9.3 Every row with a due has a party owed, or a named expecter, whose routine reaches the due; a row with no due has late 0.
+- D9.4 A row's record, where present, is an existing thing that is a record (R05); a destroyed record leaves the row standing with record none.
+- D9.5 Every money term met has its cash or book movement and its flow (D1.9's total holds).
+- D9.6 No two rows share kind, parties and made_by; timetables.json and the jobs give amounts and ladders only by obligation id; no row has the firm as security.
+- D9.7 No player-facing string shows a party's willingness, temper or a count of late dues (with D3.3's search).
+
+Rule tests
+- R9.1 A threat is not an obligation. Frank tells the grocer "pay by Friday or else": the grocer holds a threat deed; no row. The grocer yields by 2.17's fold rule: a protection row, the grocer owing pence each Friday, Frank owing a deed (answering trouble at the shop), made_by the yielding.
+- R9.2 Due and missed (R17). Friday 11:00 to 12:00, the agent at the counter, the £18 not paid: at 12:00 the row is missed, late 1, and the agent holds a missed deed; on Monday he says the arrears (RT-16). Paid on Tuesday: open again, late 0. Unpaid three Fridays: RT-16's third step, the office kept.
+- R9.3 Burning the book (BR04, T7). Frank burns Mickey's debt book: the five rows stand with record none; Darren still holds his £22; a debtor whose temper favours it denies the debt when asked (2.8.2); no county court route remains for any of the five.
+- R9.4 A party's condition (R14, R12). Darren held in custody: his debt waits. Darren dead: it passes to his named heir on the same terms, binding once the heir holds it. No living party holds it and no record survives: it ends.
+- R9.5 A sold right. Frank buys a debt owed to the caff for its sum: the parties change by the sale deed; the debtor still owes the caff until he holds the change, then owes Frank.
+- R9.6 A kept silence (F19). Frank pays a witness £10 to keep quiet about deed X: a kept silence row. Asked by the police, she keeps quiet by the disclosure rule; the same witness with a tie of 0.7 to the victim tells; the row is missed when she tells, and Frank learns of it only by the knowing rules.
+- R9.7 An appointment (2b.12). Frank agrees with Lee: the caff, Thursday 10:00. Lee's routine gains the stop; Frank absent: the row is missed and Lee holds the missed deed; his regard falls by a small cause (balance).
+- R9.8 A loan and its part (2b.3). A loan against the second car, repaid weekly: on the ladder's last missed step the car's owner field moves to the lender by the exchange rules, with its way back named (R19); a row naming the firm as security is refused.
+- R9.9 Across saves and versions (R23). Every row is identical after save and load at random minutes and after a data version change: terms kept as agreed.
+
+Played test
+- P9.1 The debts on the Open page. Extends S03.
+  Start: "S03" after Sheila shows Mickey's debt book.
+  Does: Opens the Ledger's Open page; settles Darren's page by any of the job's keys; on a second branch burns the book in the yard that night, then plays to the next evening.
+  Must happen: Open names each debt with a person and a landmark and the rent's Friday, in words; after Darren's page is settled it is gone from Open and the others stay; after the burning Open still lists what Frank recalls, and within a game day a debtor says to his face that there is no book now; no number but money in words appears.
+  Leaves: "P9.1 debts". Proves: B.8, R14, T7, 6.2.3.
 
 ## What these checks do not prove
 

@@ -56,7 +56,7 @@ All 32 and all 23 placed once, and RANKING.md's law column now agrees rule for r
 
 Conventions (from check 2's districts merge, which this design adopts whole):
 - One coordinate frame for the town: metres from the ferry landing, x east, y north (map.json frame). A district added later moves no position.
-- Every placed record carries `district` (a row of districts.json: canon's seven, the Hook walked, the other six soft edge). Counts a rule uses come from the district's own row, never from a number in the rule's text. "The Hook" in a rule reads "the district it runs in" unless canon or a ruling names the Hook.
+- Every placed record carries `district` (a row of map.json's districts list: canon's seven, the Hook walked, the other six soft edge; a record with no district field is in map.json's district_default, the_hook; depth audit 2b.1). Counts a rule uses come from the district's own row, never from a number in the rule's text. "The Hook" in a rule reads "the district it runs in" unless canon or a ruling names the Hook.
 - Ids are strings, unique town-wide, stable across saves and versions (F1.01: each thing its own id, never a shared kind id).
 - Time is one integer: game minutes since the run began (int32 lasts four thousand game years).
 - One writer per field. Each field below names the one system allowed to change it; every other system reads. A field written by two systems is a fault the data checks catch.
@@ -172,6 +172,8 @@ Rule (check 2's G4 with the research's labels):
 6. A word counts for that person at 0.5. G26 says what each word opens; menace still meets nerve (it works when feared is at or above his nerve).
 7. No dead end (law 6): whatever the readings, three ways always remain with anyone: money for a small act by the fold rule (G04), a go-between he reads better (decision 33), and the ghost route, which needs no reading.
 
+Depth audit (30 Nov, 2b.5): rule 6's menace line and how regard (B.2) relates to trusted are settled in BLUEPRINT-12 G26 (gap D4-07): menace in every formula is 0.3 + 0.5 x feared; regard is the one goodwill term; trusted is read only where someone relies on Frank's word.
+
 Groups and places are summed when a rule asks (the director choosing a beat, a crewman's words "the quay thinks you're soft", Frank's own reading at the back of the Ledger in his words); never stored, never a number. Frank's own page reads Frank's guesses of other people's holdings, not their real values (law 1: Frank does not see minds).
 
 Cost. Per person 24 bytes of cache; per deed 5 bytes of labels; per holding 3 bytes for the answered flag and date. Time: a reading is recomputed only when the person gains or loses a holding about Frank, over his holdings about Frank (a few hundred at most); the two-week fade is checked once a game day per person.
@@ -269,7 +271,7 @@ Independent seers count once (R03). Every weigher (a hearer, a rival, the police
 
 The record (R22). Every change the Core makes is written to a change log: sequence, minute, rule id, cause (a deed id or an input id), the record and field changed. Replay needs only the save, the seed and the recorded inputs (keys, picks, typed lines and the talk cassette), which travel with the save. The test builds keep the full change log; the release build keeps the inputs and the last seven game days of the log, enough for the divergence log R18 asks. The world can be asked who holds a fact, by subject, place and time, with how and how sure, from the holdings index; this is how the AI tester prints a chain of sightings (ER-EYES-05) and how the director asks.
 
-How the Core maps on. MemoryStore's events (time, kind, importance, text; 112 bytes plus text, measured) become holdings, the text a version over a deed id. Gossip's Rumor (copied Fact, origin, teller, confidence, hops, rung, indelible) becomes a holding pointing at the deed with the same values; Indelible becomes "this deed kind never cools". Rumor.Sensitive (the night circle) becomes a holding term; a person's Suppressed topics and Leashed flag become obligations (G04: a paid or promised silence) or hooks (G05) on the obligations ledger, read by the passing test; DiscreditFactor becomes the lowered confidence G03's weighing writes. Their values are unchanged, so the gossip golden rows that pin them hold. TownWeek's single deed slot (one-sim finding 7: a second deed erased the first's witnesses) becomes the table.
+How the Core maps on. MemoryStore's events (time, kind, importance, text; 112 bytes plus text, measured) become holdings, the text a version over a deed id. Gossip's Rumor (copied Fact, origin, teller, confidence, hops, rung, indelible) becomes a holding pointing at the deed with the same values; Indelible becomes "this deed kind never cools". Rumor.Sensitive (the night circle) becomes a holding term; a person's Suppressed topics and Leashed flag become obligations (G04: a paid or promised silence) or hooks (G05) on the obligations ledger (B.8: a kept silence or bribe row), read by the passing test; DiscreditFactor becomes the lowered confidence G03's weighing writes. Their values are unchanged, so the gossip golden rows that pin them hold. TownWeek's single deed slot (one-sim finding 7: a second deed erased the first's witnesses) becomes the table.
 
 Cost. A deed about 70 bytes with labels; a holding 20 bytes packed in the save (in memory as C# objects up to three times that, to be measured). At 200 recorded deeds a game day (company deeds counted within it, by their rate rule), seven weeks is about 10,000 deeds (0.7 MB). Holders per deed average about 8: a few first hand, and talk that reaches about five of nine principals on a deed's first day and then stops (2.4.1) and cools by kind (2.4.2). So about 80,000 holdings (1.6 MB packed) by week 7: about 68,000 with the 119 named (about 570 each, 11.4 kB) and about 12,000 with about 500 kept people (about 24 each). These are budgets checked by measurement, never caps that delete: memory is permanent, and a person over budget is a finding. Writing a deed is one append; holdings are written only when sight, sound, talk or reading already runs.
 
@@ -311,6 +313,54 @@ The town tick runs every 12 real seconds; at 119 plus 500 people that is well un
 - A live line may be worded afresh on replay but carries the same act (R01). The divergence log names the first change-log entry where two runs part.
 - The goldens: today's 102,960 rows (267 rules) and the port's 102,949 checked rows stay the reference. See C.4 for what changes.
 
+### B.8 The ledger of obligations (law 4, G04)
+
+Added by the depth audit, 30 Nov (2b.18, gap D4-88): law 4 names one ledger of obligations and B.5 maps paid silences onto it, but B.1 to B.7 gave it no record. Built from law 4, G04, R14, R17, B.1's party and B.5's deeds; no outside source is claimed. Rules: G04, R14, R17 (law 5, cited), R05, R12, R19, R23. Stage 1 (the record and the kinds stage 1 uses: debt, lease, protection, promise, bribe, kept silence); the other kinds arrive with the passes that write them.
+
+Record: one row per obligation (life: the run; ended rows stay, since what was owed and met is a fact people hold).
+
+| Field | Type | Writer | Notes |
+|---|---|---|---|
+| obligation_id | string | the exchange rules (R14) at the making act, or build | never reused |
+| kind | debt, loan, lease, share, nominee holding, protection, promise, kept silence, appointment, alliance term, bribe | the making act | a wage or retainer is a debt with a weekly due; rent is a lease; the kinds table gives each kind's making acts and its default on_fall |
+| parties | two or more: a party (B.1: person, business, public body or estate; never none) and its side (owes, is owed, both) | exchange rules only | a firm or institution is one named party acting through its head or a named officer (the bank's manager, the Widow for her firm) |
+| terms | per party: money (pence, once or at each due, and how paid: notes or through the book), goods (kind and count, or thing ids), a deed (an act kind with its place and target: be at the rank at 18:00, stand at the dock gate, look away from a named matter), a silence (a deed or subject, and from whom) | exchange rules | |
+| due | a minute; a weekday and hour, repeating; or none | exchange rules | read by R17's due-time rule |
+| security | what is lost on breach: a thing or holding (thing id, a share, a lease), a stated step (notice to quit, the truce rung), or none (only word and regard) | exchange rules | the bank takes parts, never the firm (RULINGS 25 to 28 Nov) |
+| on_fall | per party: waits, passes to a named heir on the same terms, or closes (R14) | the kinds table's default unless the terms say otherwise | |
+| record | the thing id of its written record (a debt book page, a lease, a share certificate, a loan letter) or none (spoken) | exchange rules; the thing's destruction is B.1's | written passes with its record, spoken only to those who heard (R14); a county court hears only a debt with a record |
+| made_by | the deed id of the stated act (B.5: promise, payment, gift, ask and the RT-14 talk acts), or build with a src | exchange rules | |
+| state | open, met, missed, ended (by a party's condition, R12, or by the terms) | exchange rules only | |
+| late | dues missed in a row, and the minute of the last | exchange rules | the kind's ladder reads it (RT-16 for a lease) |
+| history | deed ids: each due met, each due missed, each change of party | deed writer | never free text |
+
+Who holds it as fact (law 1) is read, never stored: the parties hold the making deed by being there or by its record; anyone else holds it through holdings of made_by or of a history deed (B.5, table 2), at the strength he came by it. A rumoured debt is a told holding like any other. A party is bound by a change (a debt sold, an heir) once he holds it (R14).
+
+Rules.
+- Made only by a stated act. A threat alone makes no row: "pay by Friday or else" is a deed the hearer holds; only his yielding by 2.17's fold rule makes the protection row (he owes pence each Friday; Frank owes a deed, answering trouble at the shop). A kept silence is a row only when keeping was asked and agreed for something given or promised; a telling "in confidence" with nothing given stays a term on the holding (B.5), not a row.
+- Changed only by a stated act or a party's condition (R14): payment, goods handed over, the deed done, release by the side owed, sale or inheritance of the right, a court, or a party's condition (R12) applying on_fall. What no living party holds, with no record left, ends.
+- Due and missed (R17, law 5). At a due with the terms unmet the exchange rules set missed and add to late; the due-time rule writes a missed deed, held by whoever expected the act when his routine reaches the moment (the agent at the counter, the man at the post). What follows reads the creditor's temper and the kind's ladder (RT-16 for a lease, 2.8.2 for a debt, G04 for a bribe), never a timer of its own. A repeating row whose arrears are paid returns to open with late 0; a one-off row goes to met. A breach with no due (a promise broken, a silence told) is missed when the breaking deed happens; the side owed learns it only by the knowing rules.
+- Books hold, they do not decide (R05, T7): Mickey's debt book is a record whose holdings name the debt rows. Burnt, its rows stand with record none, the debtors still hold their debts, a debtor may deny by his temper (2.8.2), and the court route closes.
+- Money terms move cash things or book entries (B.1, R10). A paper deal paid in notes is still a book entry against the wash limit, and the seller holds "paid in notes" (2b.3 writes this).
+- A kept silence is weighed, never a flag (F19): each time the keeper is asked, the disclosure rule weighs the row's terms against his ties and temper; the row makes keeping likelier and never forbids telling.
+- No number on screen: Open names what is owed in words, as the Ledger already does; nothing shows a party's willingness, temper or a count of late dues.
+
+Writers: the exchange rules only, for every field but history (the deed writer). They act on stated acts from talk (RT-14's promise, agree, ask, pay), the hands (money or goods handed over), the squeeze fold rule (2.17), the bribe rules (2.5.2, 2.6.8), R17's due-time rule (which writes only the missed deed) and R12's condition rule (which writes only the person's condition), and on build's starting rows.
+
+Readers: the Ledger's Open page (6.2.3: the rows Frank is a party to or holds, each with a person and a landmark); the people pass (the fold rule; a met obligation a small warm cause and one missed against a man a cold cause, G07; "a bought man asks again by greed", G04); the economy (each money term met is a flow, D1.9's total; the wash limit); the police (a bribe row is what a bought officer weighs: a bought Ellis whose week is missed is ended for good, never bought twice, read from history; 2.6.8, CS-27); the story (law 7: a beat's condition may query rows, as Ron's road reads whether Frank paid); the gossip passing test (B.5's Suppressed and Leashed); routines (an appointment row adds a stop, 2b.12).
+
+Starting rows (build, obligations.json): Mickey's debt book's five debts (156 pounds, rooms.json; jobs debt_darren and its four fellows) and the rent (a lease: Mickey's firm owes £18 each Friday to Agar & Co's agent, timetables.json), plus whatever arrangements the story lane and the people pass give Mickey's estate, passing by R14. The jobs and timetables then name the obligation id instead of repeating amounts and ladders (one home per fact; the data pass).
+
+What later passes write onto it:
+- 2b.3: loan rows (the bank or a lender and Frank or the firm; the sum and weekly repayment in pence; due weekly; security a named part, a car, a licence or a front, each with its way back, R19, never the firm; record the loan letter); nominee holding rows (the nominee owner of record by B.1's owner field, Frank who paid; terms: the nominee acts on Frank's word for a fee; security none, so the nominee's own temper is the risk); share and lease rows (BF21: whoever holds premises may let them, with consent where the lease asks); purchases paid in notes carry "paid in notes" in the terms.
+- 2b.6: kept silence rows only, for silences asked and agreed for something given or promised; "kept for" without an exchange stays the telling's term on the holding (B.5).
+- 2b.12: appointment rows (both parties, terms each "be at this landmark", due the agreed minute); the other person's routine reads open rows for a stop, and the one who came holds the missed deed.
+- 2b.17: alliance term rows between two heads standing for their firms (terms: keep off each other's ground, a share of a take, act together against a named third, pass word; due none or weekly; security the truce rung on B.2's faction ladder, which falls on a breach the other head holds).
+
+Cost. A row about 64 bytes plus 4 a history deed. Today's starting rows about 6; by week 7 about 500 in all (a protection round, appointments that end within a day, bribes, kept silences, loans), about 40 kB in the save as changes. Time: rows with a due sit in one queue ordered by next due minute; a tick pops only the dues reached; nothing scans the table. First values, unverified until measured.
+
+Growth. A row's places are its parties' and its terms' places, each with its district; the record is town-wide, so a debt owed across districts needs no change.
+
 ## C. Hand-over lines for the passes that follow
 
 C.1 The reaction chain (seen, told, reported, interviewed). It takes the holdings table as the only memory, the sight and sound map as the only writer of "saw" and "heard", the telling's terms and keep term (check 2's held facts rule 2) as the only gate on "told", and the case table as the only police state. It must design the walk to tell (2.5.1) as a holding that ends in a report row, the interview (2.6.11, N11) as G03 weighing a claimed deed against the officer's holdings with origins counted once (R03), and LH-03's door to door as the case's to-ask list read from first_hand and crowd_seen. It inherits one-sim finding 6 (the hour's order) and must state its step in R18's fixed list.
@@ -342,9 +392,10 @@ C.4 Machinery. Core changes: MemoryStore and Rumor onto holdings with the same v
 | 3.6.6, 3.6.8, RT-14 | The act menu and claim builder read Frank's holdings and offer every RT-14 act by pad (A.2) |
 | 4.1.1, 4.4, 5.4.2 | Quay Street's columns set to his two at about 34 m in map.json; the other roads' spacing and the dock road's column height and lamp checked against B.4's table; the night look checked against the lux field's pool-to-gap ratio (3.0 to 5.2 stops) |
 | 6.2, Ledger L1 to L7 | Every Ledger line is one of Frank's holdings rendered in his words; the Ledger is a thing and a record (T7, R05) |
+| 6.2.3, 2.8.2, RT-16, 2.17, 2.5.2, 2.6.8, G04 | Debts, rent, protection, bribes and paid silences are rows of the obligations record (B.8); Open lists the rows Frank is party to or holds; RT-16's ladder and 2.8.2's partial payment read state and late |
 | 8.1.1 | The budget table of B.6 replaces the per-person estimates; measured at the first PC build |
 | 8.11.3, 9.13, chapter 10 | Saves as deltas with the content version and districts present (R23); the record and replay of R22; the divergence log of R18 |
-| TECH-PLAN and data/schemas.json | New files: districts.json, things.json (kinds, things, containers, cash), role-kits.json, trace-kinds.json, label-table.json, noise-sources (as thing kinds), dogs (as a people kind), price boards per business; map.json lamp columns gain district, state and owner; ties.json gains kind, sub, direction, compat; people records gain condition (R12) and band; map.json lamps corrected |
+| TECH-PLAN and data/schemas.json | New files: obligations.json (B.8's starting rows), things.json (kinds, things, containers, cash), role-kits.json, trace-kinds.json, label-table.json, noise-sources (as thing kinds), dogs (as a people kind), price boards per business; map.json gains district_default (the_hook) and a districts list of canon's seven (no districts.json: one home per fact, depth audit 2b.1); map.json lamp columns gain state and owner, and a district only where off the default; ties.json gains kind, sub, direction, compat; people records gain condition (R12) and band; map.json lamps corrected |
 | BLUEPRINT-11 | Gaps closed for G08, G12, G13, G26 data shapes; gaps left open: the watcher numbers' measuring in KCD2 and RDR2, the 1990 lamp per road, the measured costs |
 
 ## E. What is unverified
