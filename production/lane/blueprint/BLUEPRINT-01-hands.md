@@ -143,6 +143,7 @@ The cab and other cars: at AAA quality as the end state, never a driving game.
 - Source: canon content rule; DESIGN §5 (his ruling or canon). Designed in: Canon content rule (his pick 18 Nov 22:07); DESIGN §5 ER-DRIVE-03 to -05, -10; DESCRIPTION-COPY-2 §11; DEFINITIONS pass 3 §P04, §G2
 - Status: ruled (his ruling or canon). Coverage row: 1.2.5.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G19.
+- Experience pass (item 5, 30 Nov), reading the hands after a strike (FAIL-FORWARD-AUDIT P-01 as rewritten by CHECK3-EXPERIENCE X-28; 7.18 rule 6): the 2 s choice is read from what the player's hands do, never from a prompt the game answers for him: throttle held past the person for the 2 s is driving off; anything else (braking, letting go) lets the car roll to a stop at the scene, and that is stopping. A prompt left unanswered is then the gentler act, and the game never brakes or steers for him. Law 8, with law 6. Stage 1 (fares). Measured: 7.18 EX-07 (the clumsy bot answers half its prompts late).
 
 ### 1.2.6 Tailing and being tailed by car
 
@@ -344,6 +345,7 @@ Fists first, things to hand, carried weapons, guns rare and last; the whole stre
 - Week inputs (30 Nov, item 3), a hospital stay is a wait (CHECK3-EXPERIENCE X-34): a stay in hospital is a wait like any other (7.11) and always stops for what the town has for him: a card or appointment whose window opens sends its carrier to the ward or calls the ward, and Frank may leave on his own feet with his hurt showing and its effects running (one arm, slow grip, marks). Game days pass only while nothing calls, so a week-one lost fight never costs the most scripted week's beats; the injury record (1.3.11, CS-18) still sets how long the hurt lasts. Law 5 and law 6 (fail forward). Rules: G28; 7.11. Stage 1 (S01 to S09: the first week's fights). Source: his pick of 25 Nov 20:19; CHECK3-EXPERIENCE-2026-11-29 X-34; CONTRADICTIONS 5.
 - Studies: FF-01 failure costs game hours and standing, never replayed minutes; FF-07. None measured.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G07.
+- Experience pass (item 5, 30 Nov): checked against CHECK3-EXPERIENCE X-34: the bill is struck and a stay is a wait that stops for what the town has for him (item 3's line above stands); measured by 7.18 EX-07 (no spine card lapses during a stay without its carrier reaching the ward). Law 5, law 6. Stage 1.
 
 ### CS-16 Bodies and evidence, 1990
 
@@ -556,6 +558,7 @@ Fists first, things to hand, carried weapons, guns rare and last; the whole stre
 - Story needs (frame, 24 Nov): finishing a downed man, worked example 3 reworded to the finishing decision unless a kick is added (SYSTEMS-THE-STORY-NEEDS S46). Covered by the part; the frame's example needs rewording (see CONFLICT).
 - Story conflict C-341 (run 5): The part has no kick input and finishing with fists means hospital, while the frame's worked example 3 has Frank "put the boot in" to a downed taxman. Until designed, the part stands; the need is a gap for the design proof.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G24.
+- Experience pass (item 5, 30 Nov), no finishing mid-fight (FAIL-FORWARD-AUDIT P-06 as rewritten by CHECK3-EXPERIENCE X-28; 7.18 rule 6): while anyone else is standing, Frank does not strike a man past the cue; the blow goes to the next man or nowhere, and the 2 s hold and the second ask are offered only in the quiet, with nobody else standing, as above. Stopping stays one press. A stray press can never make a killing in the flow of a fight. Law 8, with law 6. Rules: G24. Stage 1 (S08's first fight). Measured: 7.18 EX-07.
 
 ### RT2-12 The rare fatal fall
 

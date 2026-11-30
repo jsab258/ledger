@@ -111,6 +111,7 @@ Frank's notebook of people and events: the one place he sees where he stands.
 - Data (run 5): exact values in production/lane/blueprint/data/ledger-texts.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G04, G24.
 - System pass (item 4, the Ledger), repeated dues fold into one line (CHECK3-MONEY M-35; the experience audit's R-03 shape, with CHECK3-EXPERIENCE X-30). Law 5 (with 4). Rules: R17, G04, G24. A standing due (a loan's Friday, a car on terms, a post's envelope, a bought officer's week, the rent) is written as its own line the first two times it falls. After that, the dues of one kind that fall on one day fold into one line in Frank's words ("The bank and the cars, Fridays, as usual"), and any of them steps out into its own line again, said the day before, when it is new, changed, late or missed, or when what Frank holds will not cover it (pocket and tin as last counted for a cash due; the book's sums Sheila last told him for a book due). Never a total. A matter brought by a holding (2.7.12), including one that comes by letter from a business off the walked map (his ruling of 30 Nov 16:25, advisor 413), is an Open line until dealt with or let go. Stage 3 (S26 the firm grows). Sources: CHECK3-MONEY M-35; CHECK3-EXPERIENCE X-30; FAIL-FORWARD-AUDIT R-03 (to be adopted whole by item 5); his decision 4 of 28 or 29 Nov (2.7.12).
+- Experience pass (item 5, 30 Nov), optional aims become facts (FAIL-FORWARD-AUDIT W-02, rule 11, kept low by CHECK3-EXPERIENCE X-33): an optional aim the player has not moved toward in two game weeks leaves Open and stands in the person's People entry as a fact in Frank's words ('Tharratt: four cars and he'd talk'); it returns to Open the moment its condition is met. Spine aims and dated duties never move. Every dated duty and standing payment is on Open with its day and said by a person before its day, the first two times and then only when what Frank holds will not cover it (7.18 rule 8, with this part's folded dues). Law 1. Stage 2.
 
 ### 6.2.4 Money in words
 
@@ -150,6 +151,7 @@ Frank's notebook of people and events: the one place he sees where he stands.
 - Source: Ledger v2 L2 (Arrangements row, read 30 Nov 2026); FOUNDATION B.8 (2b.18); CHECK3-EXPERIENCE X-30; FAIL-FORWARD-AUDIT rule 9 (for item 5). Designed in: system pass item 4, the Ledger.
 - Status: decided (system pass 30 Nov, for him to overturn). Coverage row: none yet.
 - Law: 4 (with 1). Rules: G04, R14, R17, G24. Stage: 2.
+- Experience pass (item 5, 30 Nov), the count as a standing arrangement (FAIL-FORWARD-AUDIT R-01 as simplified by CHECK3-EXPERIENCE X-31; 7.18 rule 9): with 'less a margin' struck (2.7.3), from Frank's second count the count stands here as a standing arrangement: Sheila says once that she will put through what is safe on the days he does not come, and the line reads 'Sheila: puts through what's safe when you're not in'. The count stays where he goes to push or hold back (his decision 5). A standing payment may be carried by a trusted man, but the payee may refuse a carrier by temper (law 3; a bought detective takes no envelope from a third man), and a carrier's failure reaches Frank the same day. Law 4, with law 3. Stage 1 for the count; stage 2 for carriers. Measured: 7.18 EX-05.
 
 ### 6.2.8 Claims about secrets (Ledger L7)
 
@@ -212,6 +214,7 @@ Hints on first need or hesitation, each once; the interface appears piece by pie
 - Source: DESIGN §15 (no reference figure yet). Designed in: DESIGN §15 Teaching, ER-FIRST-03; ONE-SHOT-PROMPT §4; DESCRIPTION-2 §3; PARTS-TREE 6.5
 - Status: unmeasured. Coverage row: 6.5.
 - Data (run 5): exact values in production/lane/blueprint/data/ui-text.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
+- Experience pass (item 5, 30 Nov), every key fact twice and a re-hint after disuse (FAIL-FORWARD-AUDIT C-03, C-07, rule 4; CHECK3-EXPERIENCE X-27; 7.18 rule 4): the key facts (Tab or the pad's lines, Leave, the watch, wait until, skip, Open, the map key, hints again) each have, besides the hint, one person's line in the first five hours showing them in use ('Look at your watch, love, it's gone ten'; 'If you're stopping, wait in the car'), lines owed by the story lane. A verb's hint may fire once more on hesitation when the verb has not been used for a game week, still never on the clock and never two within 12 s. Washing is said at the first count that needs it (2.7.3, 6.2.4). Law 8, with law 1. Stage 1. Measured: 7.18 EX-02, EX-03.
 
 ## 6.6 Controls
 
@@ -227,6 +230,7 @@ Keyboard with mouse and a pad each drive everything; rebinding.
 - His ruling of 24 Nov: camera re-centre and crouch are in; gyro aiming and scopes are out (gap: no wording or test yet for the re-centre or crouch keys).
 - Checklist (23 Nov, top twenty no. 17; A03.15, A03.16, A40.04): missing: the click or press that closes a menu, input held through loading or the ferry shot, and input queued during a pause must all do nothing on return to play, with a test. Gap for the design proof; status unchanged.
 - Data (run 5): exact values in production/lane/blueprint/data/ui-text.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
+- Experience pass (item 5, 30 Nov), stray keys (FAIL-FORWARD-AUDIT P-07, rule 12, smaller by CHECK3-EXPERIENCE X-33): the Ledger already cannot open while running, fighting or driving (Ledger v2 L5.3); while a chase or fight is live, the map key, and the Ledger key pressed standing still, need a short hold (6.6's hold length); a tap does nothing. Esc pauses everywhere (6.4). Law 8. Stage 1. Measured: 7.18 EX-07.
 
 ## 6.7 Talk screen
 
@@ -243,6 +247,7 @@ Typing, suggested lines, the game's own decision lines, Leave always there.
 - Status: decided. Coverage row: 6.7.
 - Depth audit (30 Nov, 2b.8): the talk screen carries the act menu (3.6.6): the acts that fit the moment among the suggested lines, each opening the Ledger's claim builder (Ledger v2 L5.4, widened to RT-14's ten acts) for any noun Frank holds; on a pad the menu is shown at once, on a keyboard with Tab. Offline or spent (3.6.7, 8.6.1), the typing box is not shown, the menu stays and the written floor answers (3.6.6); a reply merely late gives way to the written line for that reply only (3.6.6) and the typing box stays; the small sign is the same as today (3.6.1). No number, meter or odds on the menu: a claim marked true is offered only where Frank holds it in ink or pencil, which is the only hint (law 1: Frank does not see minds). Free wording adds colour, never power: a typed line and a built line with the same act and nouns have the same outcome. Law 8. Rules: G24, R20, R01 (fallback clause); RT-14. Stage 1.
 - Data (run 5): exact values in production/lane/blueprint/data/lines/ (data build wave 2, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
+- Experience pass (item 5, 30 Nov), not understood, never reversed; retraction in talk (FAIL-FORWARD-AUDIT P-05, rule 10, as rewritten by CHECK3-EXPERIENCE X-32; research: Mehta, Dow, Mateas and MacIntyre, AAMAS 2007, players' strong negative reactions to reversals of meaning): a typed line in which the reader finds two conflicting acts is answered as not understood, in character ('You what?'), and nothing enters anyone's memory (R20: a typed line is at most one act). No confirm is shown before remembered acts; the next line can take a remembered act back ('I didn't mean that'), which the hearer holds as a retraction, as a person would, weighed by his temper and what the act cost him meanwhile. Law 8, with law 1. Stage 1. Measured: 7.18 EX-10 (the judge reads memory from the log).
 
 ### RT-14 Typed-talk interpretation
 
@@ -282,6 +287,7 @@ Addresses, house numbers, street-name plates, passengers' 'left here', asking a 
 - Depth audit (30 Nov, 2b.11): in a chase or a fare on a street he knows (7.7's record), Frank's own landmark line may name, once, a lane or yard on it he has himself been through; never one he has not, never a marker. Law 1. Rules: G24, G32. Stage 3.
 - Data (run 5): exact values in production/lane/blueprint/data/places.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G24.
+- Experience pass (item 5, 30 Nov), the way is always offered, by night as by day (FAIL-FORWARD-AUDIT C-02, rule 3; CHECK3-EXPERIENCE X-27; 7.18 rule 3): GD-02 allows 0 to 2 people in a frame on quiet nights, so the three-minute help comes from the nearest of: a person in sight; a voice from a lit window or a doorway; Pauline on the radio when he is in a car; and, failing all, Frank's own line naming the water and the nearest landmark he knows, again at three and six minutes. Window and doorway lines are owed by the story lane. Law 8. Stage 1. Measured: 7.18 EX-02 (each place reached within 2 minutes of the offer, CHECK3-EXPERIENCE X-03).
 
 ## 6.10 Letters and papers in hand
 

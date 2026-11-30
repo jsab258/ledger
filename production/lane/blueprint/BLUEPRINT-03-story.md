@@ -520,6 +520,7 @@ Talk content and its system; the moat, never the main thing.
 - Source: RULINGS 24 Sep (his ruling or canon). Designed in: ONE-SHOT-PROMPT s.34; COPY-2 s.28; DESIGN s.11 (ER-TALK-07); PRIVACY-CHECK-2026-11-21; RULINGS 24 Sep
 - Status: ruled (his ruling or canon). Coverage row: 3.6.7.
 - Data (run 5): exact values in production/lane/blueprint/data/ui-text.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
+- Experience pass (item 5, 30 Nov), the choice can be changed (CHECK3-EXPERIENCE X-36): online or offline talk is a setting, changeable from the pause menu at any time and taking effect at the next talk; turning live talk on sends nothing typed before the switch. The notice says so in one line ('You can change this at any time from the pause menu.'). Law 8. Stage 1. Measured: 7.18 EX-10.
 
 ### 3.6.8 How the player speaks
 

@@ -53,7 +53,7 @@ The prior research inventory (production/lane/blueprint/PRIOR-RESEARCH-INDEX.md)
 | BLUEPRINT-04-place.md | The place | 33 | 0 | 7 | 0 | 7 | 1 | 0 | 0 | 18 | 0 |
 | BLUEPRINT-05-looks-sound.md | How it looks and sounds | 39 | 0 | 7 | 0 | 1 | 0 | 8 | 0 | 23 | 0 |
 | BLUEPRINT-06-interface.md | The interface and the Ledger | 19 | 0 | 4 | 1 | 13 | 0 | 1 | 0 | 0 | 0 |
-| BLUEPRINT-07-shape.md | The game's shape | 49 | 0 | 16 | 0 | 9 | 8 | 3 | 13 | 0 | 0 |
+| BLUEPRINT-07-shape.md | The game's shape | 50 | 0 | 16 | 0 | 10 | 8 | 3 | 13 | 0 | 0 |
 | BLUEPRINT-08-technical.md | Technical | 25 | 0 | 5 | 10 | 4 | 1 | 0 | 0 | 5 | 0 |
 | BLUEPRINT-09-machinery.md | The machinery | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
 | BLUEPRINT-10-shipping.md | Shipping | 13 | 0 | 5 | 1 | 1 | 0 | 0 | 1 | 5 | 0 |
