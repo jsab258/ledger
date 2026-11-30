@@ -214,7 +214,7 @@ Start: "S08 after", the branch where a named man saw Lee's fight from close and 
 Does:
 1. Finds him that night and walks him to the office by the collar; puts him in the locked room off the office and locks it.
 2. From the same save: leaves him till morning; walks him past the beat constable and tells the constable to keep back or the man gets hurt; talks with him through the door, then lets him go at midnight; tries to keep him into a second night.
-3. Sleeps; the hold ends at dawn (G17: dawn or 12 game hours, whichever first, depth audit 2b.10), so Sheila comes in at nine to an empty room and whatever was heard in the night.
+3. Sleeps; the hold ends at dawn (G17: the first 06:00 after the hold begins, or 12 game hours, whichever first, depth audit 2b.10), so Sheila comes in at nine to an empty room and whatever was heard in the night.
 4. Plays Wednesday into the evening.
 Must happen:
 - Held, he walks where Frank walks, nothing tied shown; anyone who sees the walk holds it as a menace deed and answers by temper (one looks away, one goes for the phone).

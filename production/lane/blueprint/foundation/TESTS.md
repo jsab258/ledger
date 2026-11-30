@@ -212,10 +212,11 @@ Rule tests
 - R9.3 Burning the book (BR04, T7). Frank burns Mickey's debt book: the five rows stand with record none; Darren still holds his £22; a debtor whose temper favours it denies the debt when asked (2.8.2); no county court route remains for any of the five.
 - R9.4 A party's condition (R14, R12). Darren held in custody: his debt waits. Darren dead: it passes to his named heir on the same terms, binding once the heir holds it. No living party holds it and no record survives: it ends.
 - R9.5 A sold right. Frank buys a debt owed to the caff for its sum: the parties change by the sale deed; the debtor still owes the caff until he holds the change, then owes Frank.
-- R9.6 A kept silence (F19). Frank pays a witness £10 to keep quiet about deed X: a kept silence row. Asked by the police, she keeps quiet by the disclosure rule; the same witness with a tie of 0.7 to the victim tells; the row is missed when she tells, and Frank learns of it only by the knowing rules.
+- R9.6 A kept silence (F19). Frank pays a witness £10 to keep quiet about deed X: a kept silence row. Asked by the police, she keeps quiet by the disclosure rule (BLUEPRINT-02 2.4.1); the same witness with a tie of 0.7 to the victim tells; the row is missed when she tells, and Frank learns of it only by the knowing rules.
 - R9.7 An appointment (2b.12). Frank agrees with Lee: the caff, Thursday 10:00. Lee's routine gains the stop; Frank absent: the row is missed and Lee holds the missed deed; his regard falls by a small cause (balance).
 - R9.8 A loan and its part (2b.3). A loan against the second car, repaid weekly: on the ladder's last missed step the car's owner field moves to the lender by the exchange rules, with its way back named (R19); a row naming the firm as security is refused.
 - R9.9 Across saves and versions (R23). Every row is identical after save and load at random minutes and after a data version change: terms kept as agreed.
+- R9.10 A keep with nothing given (2b.6). Frank asks Sheila, offering nothing, to keep the tin from Ron, and she agrees by temper: no row is written; she holds the tin kept for Frank as the telling's term (B.5), and when Ron asks her, 2.4.1's keep term and the disclosure rule weigh it. The same ask with £5 given writes a kept silence row.
 
 Played test
 - P9.1 The debts on the Open page. Extends S03.
