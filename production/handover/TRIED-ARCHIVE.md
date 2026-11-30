@@ -222,3 +222,4 @@ hair colour 2 of 2; worn paint 2 of 2; the office and sit on by default 2 of 2; 
 ## Moved from the handover, 25 Nov 14:05
 - 25 Nov 09:05: in the hidden pane 4x3 sheets are unreadable (page 480x273) and screenshots taken at once or scaled came back black; one frame, 2 s wait, full size works.
 - 25 Nov 07:32: a run script with $ErrorActionPreference Stop died on taskkill's stderr before restoring the shipped talk program (restored by hand, hash checked). 08:15: joined a transcript's "reply" and "rest" for recordings; "reply" is already whole (rest repeats its tail).
+- 25 Nov 11:33 (moved from the handover 30 Nov 16:59): GamesMediaLA uploads carry advert pods every two or three seeks (five in 12 min); set aside for Santosx07's. 10:57: the motion scan stalls when the player drops its source hidden; fixed with the player's own seek and play calls.
