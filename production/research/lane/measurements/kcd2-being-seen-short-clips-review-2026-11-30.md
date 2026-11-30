@@ -1,5 +1,7 @@
 VERDICT: NOT SOLID (alarm to first challenge)
 
+Built on: kcd2-being-seen-short-clips-2026-11-30.md (the note it reviews) and kcd2-being-seen-part4-2026-11-25.md (the first sample); its frames on the game-inputs drive.
+
 Frames looked at: all 21 in the five clip folders (small, about 400 px wide; hare colour is readable only roughly). The ibyJamin frames in wMk2tFAd26E were not re-read; that sample is taken as the note states it.
 
 1. Frame match. Most frames show what the note says: Ko3ifaKDBJM 11.0 orange with the "Steal food" prompt, 11.5 two bakers facing him, 12.0 "Hey! That's our food!", 14.0 a guard in the doorway, 16.5 red, 18.5 a guard running with two red marks, 20.0 "Mercy! I surrender". pmWPl64nqhg 6.5 red with "Hey! What do you th..." at the right edge, 9.0 sword out, 14.5 the fine talk, 60.0 "You were seen by a witness", 61.0 "A thief! Catch him!", 66.5 a guard approaching, 68.5 guard at hand. J6DfNCJ9XyQ 8.0 (guard already there) and GiU9-GTBpjU 31.0 (punishment wheel) are rightly unusable. Mismatches: pmWPl64nqhg/6.0-behind-bailiff.jpg shows no readable behaviour icon (page overlay covers it), so "not yet alarmed" at 6.0 is inferred. pmWPl64nqhg 61.0, 66.5, 68.5 (.png) show no yellow time label that this review could read.

@@ -1,5 +1,5 @@
 {
-  "updated": "Tuesday 24 November 2026, 16:43",
+  "updated": "Monday 30 November 2026, 14:33",
   "here": 2,
   "friends_eta": "around January",
   "friends_eta_note": "if phase 1 passes in the next week or two; low confidence",
@@ -178,7 +178,7 @@
         7.7
       ],
       "began": "2026-11-09",
-      "actual_w": 2.1
+      "actual_w": 3.0
     },
     {
       "n": 3,
@@ -449,7 +449,7 @@
   "studies": {
     "done": 16,
     "total": 16,
-    "order": "2026-11-23.md",
+    "order": "2026-11-30.md",
     "list": [
       {
         "n": 1,
@@ -551,8 +551,8 @@
   },
   "carried": [],
   "line2027": {
-    "as_of": "Tuesday 24 November",
-    "behind_w": 0.5,
+    "as_of": "Monday 30 November",
+    "behind_w": 1.4,
     "how": "Each phase's weeks so far against the top of the plan's own estimate (PLAN.md, adopted 5 October); a positive number is weeks behind. Measured on the calendar, re-measured each Monday."
   },
   "forecast": {

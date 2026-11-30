@@ -336,6 +336,15 @@ figcaption{font-size:14px;color:var(--muted)}
 .live .lt{font:400 12.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
 #liveAllow{justify-self:start;font:700 14px/1 var(--display);padding:0 12px;border:1px solid var(--line);color:var(--line);background:transparent;min-height:40px;cursor:pointer}
 .stages .stop-n{color:var(--line)}
+.checklist{display:grid;gap:18px}
+.checklist h3{margin:0 0 6px;font:700 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.checklist ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.checklist li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:14.5px}
+.checklist .ck{font:700 11px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase;text-align:center;border:1px solid var(--rule);padding:0 4px;white-space:nowrap}
+.checklist .ck.done{border-color:var(--ok);color:var(--ok)}
+.checklist .ck.running{background:var(--line);border-color:var(--line);color:var(--paper)}
+.checklist .ck.next{border-style:dashed;color:var(--muted)}
+.checklist .when{color:var(--muted);font-size:13px}
 .srows{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,1.1fr) 40px;gap:8px 10px;align-items:center;font-size:14px}
 .srows .bar{height:10px;background:var(--track);position:relative;overflow:hidden}
 .srows .bar i{position:absolute;inset:0 auto 0 0;background:var(--line)}
@@ -392,8 +401,13 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
     <ol class="route stages" id="stages"></ol>
   </section>
 
+  <details class="fold" id="foldCheck">
+  <summary><span id="checkSum">Checklist to the one-shot</span></summary>
+  <div class="fold-body"><div class="checklist" id="checklist"></div></div>
+  </details>
+
   <section class="col" aria-labelledby="h-days" id="daysSec">
-    <div class="sec-head"><h2 id="h-days">The next two weeks</h2></div>
+    <div class="sec-head"><h2 id="h-days">Day by day to the one-shot</h2></div>
     <div class="legend" id="whoLegend" aria-hidden="true"></div>
     <div class="days" id="days"></div>
   </section>
@@ -412,7 +426,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
     <div id="protoTicket"></div><ol id="protoRoute"></ol><div id="t1"></div><div id="panel"></div><ul id="beside"></ul>
   </div>
 
-  <details class="fold" id="foldTracks">
+  <details class="fold" id="foldTracks" hidden>
   <summary><span>Unreal, phase by phase</span></summary>
   <div class="fold-body">
     <section class="col" aria-labelledby="h-line">
@@ -438,7 +452,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
   </div>
   </details>
 
-  <details class="fold" id="foldRoad">
+  <details class="fold" id="foldRoad" hidden>
   <summary><span>The road to release</span></summary>
   <div class="fold-body">
   <div class="ticket" id="ticket" aria-label="The release date and where the game is now"><div class="field"><span class="label">Now</span><span class="v">Loading...</span></div></div>
@@ -473,7 +487,7 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
   </details>
 
   <details class="fold" id="foldStreet">
-  <summary><span>Quay Street, day by day</span></summary>
+  <summary><span>Quay Street in Unreal (paused)</span></summary>
   <div class="fold-body">
   <section class="street" aria-labelledby="h-street">
     <h2 id="h-street">Quay Street, day by day</h2>
@@ -1232,6 +1246,14 @@ footer{border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:va
       w.append(ul); box.append(w);
     }
 
+
+    const CK = {done: "Done", running: "Running", next: "Next"};
+    const cl = $("checklist"); if (cl){ cl.replaceChildren(); let nd = 0, nt = 0;
+      for (const g of (P.checklist || [])){ const sec = el("section"); sec.append(el("h3", null, g.group)); const ul = el("ul");
+        for (const it of g.items){ nt++; if (it.state === "done") nd++; const li = el("li"); li.append(el("span", "ck " + it.state, CK[it.state] || it.state));
+          const t = el("span", null, it.t); if (it.when){ t.append(document.createTextNode(" "), el("span", "when", "\u00b7 " + it.when)); } li.append(t); ul.append(li); }
+        sec.append(ul); cl.append(sec); }
+      $("checkSum").textContent = "Checklist to the one-shot \u00b7 " + nd + " of " + nt + " done"; }
     const rk = $("risks"); rk.replaceChildren(); for (const x of (P.risks || [])) rk.append(el("li", null, x));
     const wl = $("waiting"); wl.replaceChildren();
     for (const x of (P.waiting || [])){ const li = el("li"); li.append(el("span", null, x.what), el("span", "u", x.until)); wl.append(li); }

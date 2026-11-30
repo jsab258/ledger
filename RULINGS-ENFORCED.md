@@ -1,6 +1,6 @@
 # RULINGS-ENFORCED: rulings a check tool enforces
 
-His binding rulings that a check tool already enforces, moved word for word from RULINGS.md (advisor 367, his pick A, 24 Nov); each names its check in brackets. Same standing as RULINGS.md; the later stands; canon.md outranks them. Read when working in a line's area; the keeper reads both files. Cap 900 words.
+His binding rulings that a check tool already enforces, moved word for word from RULINGS.md (advisor 367, his pick A, 24 Nov); each names its check in brackets. Same standing as RULINGS.md; the later stands; canon.md outranks them. Read when working in a line's area; the keeper reads both files. Cap 1,150 words.
 
 ## How the work runs
 
@@ -10,6 +10,9 @@ His binding rulings that a check tool already enforces, moved word for word from
 - 3, 4, 11 Nov: one session at a time (this week's lane aside), switched by its history's size at an item's end, never started by him or a session; permissions never bypassed. [check: tools/fresh_gate.py, tools/history_check.py, tools/settings_check.py]
 - 25 Oct: His progress page (https://claude.ai/artifact/EEcWMTp5E9VqKrQsC8KBdk) is current every night, with each morning's three pictures. A boss falls at its goal or by his ruling. [check: tools/ci-checks.sh, tools/morning_pictures.py, tools/progress_page.py]
 - 2 Nov, his page: "LEDGER: Needs you" (https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8). 8 Nov: story drafts and small canon details judged built, in the game; items at most twice daily unless blocking. 17 Nov: items tagged ACTION, DECISION or REVIEW; places as he sees them; an ACTION item names its reason (sign-in, purchase, taste, his-setting) and routes tried. [check: tools/needs_you_page.py, tools/page_read_hook.py]
+- 11 Nov: efficiency first, never at quality's cost. Unasked improvements daily (DAILY file by 19:00); the allowance fully used, no extra money; records and process under ~15% of spend; small pictures for first reviews; startup files edited at most daily. [check: tools/token_audit.py]
+- 6 Nov: up to four helpers, reviewers included, six when behind (9 Nov). 9 Nov: round the clock; only Unreal and heavy local jobs pause for the night's build and walk. [check: tools/pace_line.py, tools/token_measures.py]
+- 7, 10 Nov: an hourly-checked line, 0% at Monday 13:00 to 90% next Monday 07:00. 3-6 ahead: two helpers max; over 6: no new token-heavy work or helpers (his priorities, card and processor jobs excepted); behind: full pace; Mon 07:00-13:00 full pace, the last 10% shared. 30 Nov: idle runs spend nothing at any stop; at a weekly stop the keeper's one final run to 93%. [check: tools/fresh_gate.py, tools/lane/item_tags.py, tools/pace_line.py, tools/push_guard.py]
 
 ## Sources, licences and money
 
@@ -28,6 +31,7 @@ His binding rulings that a check tool already enforces, moved word for word from
 ## Talk and AI
 
 - Street lines: own for Ron, Darren, Father Walsh and June; Sheila, Alison and Ada keep the shared ones; neighbours' talk at most every 45 s. 30 Sep: only regulars who knew Mickey describe him, in the two approved lines. 29 Sep: the town's news: one sample stands; ten more wait until he meets it in the game. [check: tools/ci-checks.sh, tools/port_own_lines.py]
+- 24 Sep: Everything the town says unprompted is written ahead, generated and checked once; live talk only when the player starts it. 25 Sep: a character says only what the simulation knows; the claim check is a net, not a wall. [check: ledger/CoreTests/Program.cs, tools/dialogue-verify.py]
 
 ## Disk, git and backup
 
@@ -35,3 +39,8 @@ His binding rulings that a check tool already enforces, moved word for word from
 - 29 Oct: Claude deletes without asking what it made itself that nothing uses, one DECISIONS.md line each, never a page item (16 Nov: guarded; run outputs expire in 14 days). His yes for anything of his, page-approved, bought or downloaded at his request, or unmakeable; never deleted either: what the game or a build uses, what the backup holds. When in doubt, it is his. [check: tools/needs_you_page.py, tools/retention.py]
 - 3 Oct: never MetaHuman files in git; the Dropbox backup never deletes or overwrites; 19 Nov: nor raw Mixamo files, history included. [check: tools/backup-to-dropbox.py, tools/git-size-guard.py, tools/push_guard.py]
 - 6 Oct: Packaged builds only for a step's evidence, nightly if wip moved, or main; no second cook; rest Monday. [check: tools/nightly_package.py]
+
+## People and the story
+
+- D25: Everyone perceives, remembers and gossips. half-recognition, lying and having heard of Frank show in posture first. [check: ledger/CoreTests/Program.cs, tools/port-golden-check.sh]
+- 30 Sep: A witness's story is only as sure as the witness was: a noise or a shape is suspicion, never "he did it". 28 Sep: Frank's reading of the ending's cost comes from what he saw and heard, never the true state. [check: ledger/CoreTests/Program.cs]

@@ -92,7 +92,13 @@ canon lines it changes, and canon cites the record at those lines.
   three rivals). Ada was never a teacher (Jafar, 2026-09-28).
 - The story frame (Jafar, 24 November 2026, advisor 348): the main opponent is
   Danny Cammack, who once drove Mickey's own car (car two, the key he never
-  gave back); the big loss is Ron going inside unless Frank pays to stop it;
+  gave back); the big loss: Ron walks in at the night between only if the bond
+  holds (Frank kept faith: lessons, no betrayal), else, or with Ron dead, the
+  line falls on Frank himself, no stand-in (Jafar, 29 November 2026); Ron goes
+  quiet after it on every path, and if Frank took the pen for him, an amends
+  lets him name the buildings again in the last week; the Landing's first gun
+  fires on every path, who is hit following the night, and the old man still
+  dies of his chest before Grace's (29 November);
   the ending counts Ron and Sheila as friends too; Mickey's envelope holds a
   copy of the night's fares.
 - What the town calls you reads out your standing: the new owner, then Nowak, then

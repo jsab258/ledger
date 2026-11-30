@@ -2,7 +2,7 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-11-30 13:52 (the hourly run; the gate said GO, last Stopped 25 Nov 19:08)
+**Started:** 2026-11-30 14:18 (the hourly run; the gate said GO, last Stopped 30 Nov 14:16)
 
 **Next due:** the hourly start. Last row 14:03 (allowance 3% about 14:00, line 0.5%); page read 14:20: verdicts after 2026-11-30T12:35 UTC (none since), advisor after 2026-11-30T14:00:00+01:00 (none since); last ack 410 at 14:22.
 **Uncommitted:** nothing of this session's after its commit; the office-print PNGs and the untracked voice files are not this session's, left alone.
@@ -10,7 +10,7 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
-**The goal:** his order of 23 November (production/orders/2026-11-23.md) until he adopts the order of 30 November (production/orders/2026-11-30.md, saved 14:00 from the advisor's order row; page item adopt-order-2026-11-30 open, with the keep-or-drop line on live talk's note). On his tap: set this line to the new order, then its section 1 first (n30-1: records of advisors 395-408 into RULINGS, CLAUDE.md and canon; NOTEBOOK-ADD and RECIPE from lane-2026-11), then n30-2 to n30-6. Line 0 to 90% from Mon 30 Nov 13:00 to Mon 7 Dec 07:00; `python tools/pace_line.py`.
+**The goal:** his order of 30 November (production/orders/2026-11-30.md), adopted by his tap at 14:09 (n30-6 kept, as recommended); section 1 first (n30-1), then n30-2 to n30-6, then its waiting list. Line 0 to 90% from Mon 30 Nov 13:00 to Mon 7 Dec 07:00; `python tools/pace_line.py`.
 
 ## Standing ways of working (carry across every rewrite)
 - **The night (advisor 42 and 44, 9 Nov):** round the clock; during the night's build and walk only work touching Unreal and heavy local jobs pause; never stop for the night. Space checked before the night build by 23:30.
