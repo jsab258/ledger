@@ -93,7 +93,7 @@ All open items were answered on his decisions page of 24 Nov (RULINGS on wip), a
 New: none. His mixed lines of 1 Oct now hold outside the key scenes only, by his own choice of 24 Nov evening (C-349).
 
 New in keeper run 7 (25 Nov), from the combat pass, the reality check, the what-if sweep, the temper and brain jobs and the hype study; each ruling stands until he answers:
-- R14 the hospital (his combat design of 12 Oct, Frank wakes to the bill) against 1.3.9's "days, never money": the pass keeps the bill in CS-15. Recommended: change the blueprint to a small bill from the price list, so a loss costs a little money as well as days.
+- R14 the hospital: answered by his pick of 25 Nov 20:19: a hospital stay costs days, never money (1.3.9 and CS-15 carry it; C-352 reversed; week inputs fold, 30 Nov).
 - R15 a knife from a fight's start (25 Nov, advisor 374): in the simulation a careful Frank with a knife wins about 99% of decided fights against one unarmed man, a townsman's knife against unarmed Frank about 47%, about 9 deaths in 100 knife fights (leads from combat/SIM, not measured). Recommended: keep; the swap test is owed.
 - R16 pulling a driver out (25 Nov, advisor 378) against the combat pass's Out list and the hype study's advice to leave it out: Recommended: keep the ruling, design the consequences in the car parts (CS-28, 1.2.3, 1.2.10), and keep the pitch off any rampage claim.
 - R17 robbery anywhere from the start (25 Nov, advisor 378): the bank has no walked interior and holds the only CCTV (D7). Recommended: keep the ruling with the bank a soft-edge place at release (Q21); and let the people pass run the money bot on early, uncapped hold-ups against the 18 pound rent, as the ruling asks.

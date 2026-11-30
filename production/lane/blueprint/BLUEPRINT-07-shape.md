@@ -238,6 +238,7 @@ No stats, no difficulty ladder: assists only (seeing assist, hints, aim of drivi
 
 - How it works: Nothing forces Frank out, sleeping is a skip never a need, and waiting is a key that offers 'wait until' each known appointment (the landing at ten, Ada's pot at nine, the shift at half past five). A wait or a sleep always stops for what the town has for him, a man at the door, a message or a constable. No lateness fail inside a window of at least 2 game hours; under the ruled clock every timed step is known at least 5 game hours (10 real min, two walking crossings where it was one) before it opens (recomputed for the 48-minute day, his ruling of 24 Nov).
 - Standard: ER-JOB-04; never force waiting (Study 17) Test: S: the week of waits
+- Week inputs (30 Nov, item 3): a hospital stay is a wait under this part (1.3.9, CHECK3-EXPERIENCE X-34): it stops for a card or appointment in its window, the carrier comes to the ward or calls it, and Frank may leave hurt. Law 5, law 6. Stage 1.
 - Depth audit (30 Nov, 2b.12): the known appointments "wait until" offers are the appointment obligations a talk agreed (6.2.3's depth audit line): each with its person, landmark and window, kept or missed at the window's end by law 5's rule. Law 5; Rules: G04; R17 absorbed; stage 1.
 - Source: DESIGN §4, §6 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §4 (ER-JOB-04), §6; GAME-DESCRIPTION-COPY-2 §34; DEFINITIONS CLK-04
 - Status: decided. Coverage row: 7.11. Conflicts settled: C-307.
