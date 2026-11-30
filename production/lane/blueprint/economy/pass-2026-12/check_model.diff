@@ -1,0 +1,310 @@
+--- money_rerun.py	2026-11-29 08:58:59.477896425 +0000
++++ check_model.py	2026-11-29 09:09:11.590903034 +0000
+@@ -15,6 +15,21 @@
+ import statistics
+ 
+ WEEKS = 26
++# Checker's switches (job 17). All False/default reproduces the re-run exactly.
++CFG = dict(
++    fix_terms=False,        # C1: third car's deposit taken once, not twice
++    fix_other_rate=False,   # C2: other firm's repayment sized at the rate it is charged
++    learners_early=False,   # C3: E7 learners from the first repeat, not only after week 7
++    widow_tax=False,        # C4: economy design 5.8, £5 a car from five cars until a post answers it
++    keys_delay=0,           # C5: EV1.1, keys about two weeks after the price is agreed
++    credit_paid=False,      # C6: a held share credited at what was paid, not at its slice of the whole
++    rung3_paper=False,      # C7: 2.12.2, the solicitor opens at rung 3: written shares and purchases need rung 3
++    mickey_weeks=0,         # C8: EV3.1, the manager reads the book's last eight weeks (Mickey's weeks before Frank's)
++    mickey_clean=0.0,
++    hist_min=4,
++    deposit_biz=None,       # part (d): deposit share on a going business (None: the re-run's fifth)
++    share_mult=20,          # P2's share price multiple
++)
+ STORY_WEEKS = 7          # the story: about seven game weeks from 15 Oct 1990
+ 
+ # ---------------------------------------------------------------- figures
+@@ -104,7 +119,7 @@
+ 
+ 
+ # ---------------------------------------------------------------- styles
+-STYLES = ['honest', 'racketeer', 'mix', 'lazy', 'builder', 'greedy', 'hoarder']
++STYLES = ['honest', 'racketeer', 'mix', 'lazy', 'builder', 'greedy', 'hoarder', 'focused']
+ STYLE_NOTES = {
+     'honest': "economy design: fares, gentle debts, cars on terms, fronts bought clean; no night money after the debts",
+     'racketeer': "economy design: every lever, Ellis bought, handshake shares",
+@@ -113,6 +128,7 @@
+     'builder': "chaos test's patient player: mix's income, every pound into fronts, the count taken in full",
+     'greedy': "chaos test's greedy exploiter: the round squeezed at £30 a shop, the count pushed",
+     'hoarder': "chaos test's hoarder: mix's income, buys nothing past running costs",
++    'focused': "checker's front-builder with focus: builder's income, a handshake share of the tea room as the first front, no lease, the first whole business the bank will finance",
+ }
+ 
+ 
+@@ -176,7 +192,7 @@
+ 
+     def wash_limit(self, drivers_takings, frank_fares):
+         lim = 7 * COUNT_DAY + WASH_DRIVERS * drivers_takings + WASH_FRANK * frank_fares
+-        lim += sum(self.front_column(f) for f in self.fronts)
++        lim += sum(self.front_column(f) for f in self.fronts if f.get('from_week', 0) <= self.cur_week)
+         if self.other_firm:   # its cars' fares count as drivers' fares
+             lim += WASH_DRIVERS * 4 * CAR_GOOD
+         if self.ellis == 'investigating':
+@@ -187,14 +203,14 @@
+         h = self.clean_hist[-n:]
+         return sum(h) / len(h) if h else 0.0
+ 
+-    def add_loan(self, what, principal, rate, repay):
++    def add_loan(self, what, principal, rate, repay, start=0):
+         if principal > 0 and repay > 0:
+-            self.loans.append(dict(what=what, balance=principal, rate=rate, repay=repay))
++            self.loans.append(dict(what=what, balance=principal, rate=rate, repay=repay, start=start))
+ 
+     def service_loans(self):
+         paid = 0.0
+         for L in self.loans:
+-            if L['balance'] <= 0:
++            if L['balance'] <= 0 or L.get('start', 0) > self.cur_week:
+                 continue
+             interest = L['balance'] * L['rate'] / 52
+             pay = min(L['repay'], L['balance'] + interest)
+@@ -217,8 +233,13 @@
+         deposit = price * (1 - share)
+         repay = annuity_week(price * share, rate, years)
+         ok_deposit = self.book >= deposit + 50
+-        ok_service = (len(self.clean_hist) >= 4 and
+-                      repay <= self.tune['service_share'] * self.avg_clean())
++        hist = [CFG['mickey_clean']] * CFG['mickey_weeks'] + self.clean_hist
++        h8 = hist[-8:]
++        avg8 = sum(h8) / len(h8) if h8 else 0.0
++        ok_service = (len(hist) >= CFG['hist_min'] and
++                      repay <= self.tune['service_share'] * avg8)
++        if CFG['rung3_paper'] and self.rung < 3:
++            ok_service = False
+         if self.baseline:     # version 2: no loan, outright only from the book
+             return self.book >= price + 50, price, 0.0
+         return ok_deposit and ok_service, deposit, repay
+@@ -231,13 +252,18 @@
+         repay = annuity_week(loan, t['mortgage_rate'], t['mortgage_years'])
+         ok = (self.book >= deposit + 50 and loan <= t['income_multiple'] * annual_income
+               and len(self.clean_hist) >= 4)
++        if CFG['rung3_paper'] and self.rung < 3:
++            ok = False
+         if self.baseline:
+             return self.book >= price + 50, price, 0.0
+         return ok, deposit, repay
+ 
+     def buy_front_share(self, trade, share, written, week):
+-        price = SHOPS[trade]['margin'] * share * SHARE_YEARS
++        price = SHOPS[trade]['margin'] * share * CFG['share_mult']
+         pot = 'book' if written else 'tin_or_book'
++        if written and CFG['rung3_paper'] and self.rung < 3:
++            written = False          # no solicitor before rung 3: the same share on a handshake
++            pot = 'tin_or_book'
+         if written and self.book >= price + 30:
+             self.book -= price
+         elif not written and self.tin - self.reserve >= price + 20:
+@@ -247,7 +273,7 @@
+         else:
+             return False
+         self.fronts.append(dict(trade=trade, share=share, written=written, whole=False,
+-                                freehold=False, repay=0.0))
++                                freehold=False, repay=0.0, paid=price, from_week=0))
+         self.assets.append(dict(what=f'{trade} share', value=price))
+         self.log.append((week, f"{'written' if written else 'handshake'} share {share:.2f} of the {trade} £{price:.0f} ({pot})"))
+         self.note_first('share', week)
+@@ -256,20 +282,30 @@
+     def buy_business(self, trade, week):
+         full = business_price(trade, self.tune)
+         held = sum(f['share'] for f in self.fronts if f['trade'] == trade and not f['whole'])
+-        price = full * (1 - held)          # an existing share is credited (EV1.2 on the usual week)
++        paid = sum(f.get('paid', 0) for f in self.fronts if f['trade'] == trade and not f['whole'])
++        if CFG['credit_paid']:
++            price = full - paid
++        else:
++            price = full * (1 - held)          # an existing share is credited (EV1.2 on the usual week)
++        bshare = self.tune['biz_loan_share'] if CFG['deposit_biz'] is None else 1 - CFG['deposit_biz']
+         ok, deposit, repay = self.can_buy_on_loan(price, self.tune['loan_years_shop'],
+                                                   rate=self.tune['biz_loan_rate'],
+-                                                  share=self.tune['biz_loan_share'], week=week)
++                                                  share=bshare, week=week)
+         if not ok:
+             return False
+         self.book -= deposit
+-        # an existing share in this trade is bought out with the rest
+-        self.fronts = [f for f in self.fronts if f['trade'] != trade]
++        keys = week + CFG['keys_delay']
++        # an existing share in this trade is bought out with the rest (it pays its cut until the keys)
++        for f in self.fronts:
++            if f['trade'] == trade and not f['whole']:
++                f['until_week'] = keys
+         self.fronts.append(dict(trade=trade, share=1.0, written=True, whole=True,
+-                                freehold=False, repay=0.0))
++                                freehold=False, repay=0.0, from_week=keys))
+         self.assets = [a for a in self.assets if a['what'] != f'{trade} share']
+         self.assets.append(dict(what=trade, value=full))
+-        self.add_loan(trade, price - deposit, self.tune['biz_loan_rate'], repay)
++        self.add_loan(trade, price - deposit, self.tune['biz_loan_rate'], repay, start=keys)
++        self.note_first('agreed', week)
++        self.note_first('keys', keys)
+         how = 'outright' if repay == 0 else f'£{deposit:.0f} down, £{repay:.0f} a week to the bank'
+         extra = f" (his {held:.2f} share credited)" if held else ''
+         self.log.append((week, f"bought the {trade} (business, leasehold) £{full:.0f}{extra}, paid £{price:.0f}: {how}"))
+@@ -294,6 +330,7 @@
+         how = 'outright' if repay == 0 else f'£{deposit:.0f} down, £{repay:.0f} a week'
+         self.log.append((week, f"bought the empty unit's freehold £{price:,}: {how}"))
+         self.note_first('building', week)
++        self.note_first('agreed', week)
+         return True
+ 
+     def buy_block(self, week):
+@@ -308,6 +345,7 @@
+         self.lets += [25, 25, 28]      # two flats at £25 (prices file s.3) and the shop below
+         self.log.append((week, f"bought a parade block (shop and two flats) £{price:,}: £{deposit:.0f} down, £{repay:.0f} a week"))
+         self.note_first('block', week)
++        self.note_first('agreed', week)
+         return True
+ 
+     def buy_house(self, week):
+@@ -323,6 +361,7 @@
+         how = 'outright' if repay == 0 else f'£{deposit:.0f} down, £{repay:.0f} a week mortgage'
+         self.log.append((week, f"bought a terrace £{price}: {how}"))
+         self.note_first('house', week)
++        self.note_first('agreed', week)
+         return True
+ 
+     def buy_other_firm(self, week):
+@@ -337,12 +376,15 @@
+         self.assets.append(dict(what='other firm', value=price))
+         self.log.append((week, f"bought the other cab firm £{price}: £{deposit:.0f} down, £{repay:.0f} a week"))
+         self.note_first('other_firm', week)
++        self.note_first('agreed', week)
+         return True
+ 
+     # -------- the week
+     def week(self, w):
+         st = self.style
+         after = w > STORY_WEEKS
++        self.cur_week = w
++        self.fronts = [f for f in self.fronts if f.get('until_week', 999) > w]
+         book_in = tin_in = book_out = tin_out = 0.0
+         income_before = 0.0           # MP-02: income before outgoings, one-offs out
+         opening = self.book + self.tin
+@@ -352,7 +394,9 @@
+             self.rung = 2
+             if st != 'lazy':
+                 self.terms.append(TERMS_WEEKS)     # the third car on terms (OSP s32)
+-                self.book -= TERMS_DOWN; book_out += TERMS_DOWN
++                if not CFG['fix_terms']:
++                    self.book -= TERMS_DOWN
++                book_out += TERMS_DOWN
+         if self.rung >= 2 and st not in ('lazy',):
+             self.good_rank = True
+         if (self.rung == 2 and st not in ('honest', 'lazy') and self.fronts and self.round_shops
+@@ -392,6 +436,8 @@
+         # ---- fronts (EV6.1): whole = its profit to the book; share = its cut
+         for f in self.fronts:
+             s = SHOPS[f['trade']]
++            if f.get('from_week', 0) > w:
++                continue
+             if f['whole']:
+                 prof = self.jitter(s['margin'])
+                 book_in += prof; income_before += prof
+@@ -437,7 +483,7 @@
+             if w >= 3 and self.round_shops == 0:
+                 self.round_shops, self.rounds = 8, 1
+                 if st == 'greedy':
+-                    self.round_rate = 30
++                    self.round_rate = CFG.get('greedy_rate', 30)
+             if w >= 5 and self.rounds == 1 and st == 'racketeer':
+                 self.round_shops += 6; self.rounds = 2
+             if w >= 5 and self.rounds == 1 and st == 'greedy':
+@@ -446,13 +492,15 @@
+                 night += LOAN_BOOK_CAP * LOAN_RATE * (0.75 if w > 6 else 1.0)
+             if w >= 2:   # lifts once Rita opens (rung 2), a fifth less each extra piece
+                 lifts = 100 * (0.97 ** max(0, w - STORY_WEEKS))   # E7 buyers learn after the story
++                if CFG['learners_early']:
++                    lifts = 100 * (0.9 ** (w - 2))   # E7: the buyers' rate falls a tenth each week the same kind arrives
+                 night += lifts
+                 tin_out += 25
+-        if st in ('mix', 'builder', 'hoarder'):
++        if st in ('mix', 'builder', 'hoarder', 'focused'):
+             self.tobacco_cases = 1 if w >= 2 else 0
+             if w >= 3 and self.round_shops == 0:
+                 self.round_shops, self.rounds = 4, 1
+-            if w >= 2 and st != 'builder':
++            if w >= 2 and st not in ('builder', 'focused'):
+                 night += 20      # a little lending, net
+         # tobacco: after the story the gate officer learns (E7): one case less each 4 weeks
+         cases = self.tobacco_cases
+@@ -473,10 +521,12 @@
+         income_before += night
+         # cash outgoings: posts, Ellis
+         tin_out += self.posts * POST_WAGE
++        if CFG['widow_tax'] and self.cars() >= 5 and not self.posts:
++            tin_out += 5 * self.cars()        # economy design 5.8: until a post answers it
+         if self.ellis == 'bought':
+             tin_out += ELLIS_WEEK
+         # arrests for the greedy: a week's night halved and the brief's fee
+-        if st == 'greedy' and w in (6, 9):
++        if st == 'greedy' and w in CFG.get('greedy_arrests', (6, 9)):
+             self.arrests += 1
+             tin_out += night / 2 + 100
+ 
+@@ -487,7 +537,7 @@
+             self.tin = 0.0
+ 
+         # ---- Ellis (EC-11, 2.6): investigating in Act II for styles with night work
+-        if st in ('racketeer', 'greedy', 'mix', 'builder') and w >= 5 and self.ellis == 'none':
++        if st in ('racketeer', 'greedy', 'mix', 'builder', 'focused') and w >= 5 and self.ellis == 'none':
+             self.ellis = 'investigating'
+         if st in ('racketeer', 'greedy') and w >= 4 and self.ellis != 'bought':
+             self.reserve = ELLIS_PRICE
+@@ -497,7 +547,7 @@
+                 self.log.append((w, "bought DS Ellis £800 from the tin"))
+         if st == 'greedy' and w >= 6 and self.ellis != 'bought':
+             self.ellis = 'investigating'
+-        if after and st in ('mix', 'builder') and w >= 12:
++        if after and st in ('mix', 'builder', 'focused') and w >= 12 and not CFG.get('ellis_holds'):
+             self.ellis = 'none'      # NF09: her stage holds without new facts; heat lifts
+ 
+         # ---- the count (EV5): take it, push it, hold back
+@@ -541,8 +591,11 @@
+         for trade, key in (('tea room', 'can_shop_small'), ('caff', 'can_shop_caff')):
+             full = business_price(trade, t)
+             held = sum(f['share'] for f in self.fronts if f['trade'] == trade and not f['whole'])
+-            ok, _, _ = self.can_buy_on_loan(full * (1 - held), t['loan_years_shop'],
+-                                            rate=t['biz_loan_rate'], share=t['biz_loan_share'])
++            paid = sum(f.get('paid', 0) for f in self.fronts if f['trade'] == trade and not f['whole'])
++            price = full - paid if CFG['credit_paid'] else full * (1 - held)
++            bshare = t['biz_loan_share'] if CFG['deposit_biz'] is None else 1 - CFG['deposit_biz']
++            ok, _, _ = self.can_buy_on_loan(price, t['loan_years_shop'],
++                                            rate=t['biz_loan_rate'], share=bshare)
+             if ok:
+                 self.note_first(key, w)
+         ok, _, _ = self.can_buy_on_loan(PRICES['unit_freehold'], t['loan_years_bldg'])
+@@ -586,6 +639,9 @@
+         elif st == 'honest':
+             if w >= 4 and not self.fronts:
+                 self.buy_front_share('launderette', 0.25, True, w)
++        elif st == 'focused':
++            if w >= 3 and not self.fronts:
++                self.buy_front_share('tea room', 0.25, False, w)
+         # a lease (P2) of the empty unit, the first paper deal
+         if (st in ('builder', 'honest') and not self.lease and not hasattr(self, 'building_repay') and w >= 4
+                 and self.book >= PRICES['lease_deposit'] + 300):
+@@ -610,8 +666,16 @@
+             'mix': ['caff', 'building', 'house', 'other_firm', 'block'],
+             'racketeer': ['other_firm', 'caff', 'building', 'house', 'chip shop', 'block'],
+             'greedy': ['other_firm', 'caff', 'building', 'house', 'chip shop', 'block'],
++            'focused': ['FIRST', 'building', 'chip shop', 'house', 'block', 'other_firm'],
+         }[st]
++        if st == 'focused' and not any(f['whole'] for f in self.fronts):
++            for t in ('tea room', 'launderette', 'caff'):
++                if self.buy_business(t, w):
++                    return
++            return
+         for want in order:
++            if want == 'FIRST':
++                continue
+             if want in SHOPS:
+                 if any(f['trade'] == want and f['whole'] for f in self.fronts):
+                     continue
