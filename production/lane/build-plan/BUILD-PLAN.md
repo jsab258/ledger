@@ -14,11 +14,11 @@ The three stages (each playable from the ferry and checked before the next):
 
 | Stage | What you can play | Stories | Build hours (estimate) |
 |---|---|---|---|
-| 1 The foundation | The first hour and the first evening: ferry to Wednesday night | S01 to S09 plus 6 new (N01 to N06), guards S37 to S41 | 41 to 64 |
+| 1 The foundation | The first hour and the first evening: ferry to Wednesday night | S01 to S09 plus 6 new (N01 to N06), guards S37 to S41 | 55 to 86 (with the experience bots built once, 14 to 22) |
 | 2 A week that holds | The rest of week one and week two: witnesses, police, break-ins, fights, injury, chases, two lives on one night, DS Ellis | S10 to S24 plus 9 new (N07 to N15), guards | 51 to 84 |
 | 3 The rise and the end | Crew, the firm, three rivals, guns, the sit-down, the inspection week and the three endings | S25 to S36 plus 5 new (N16 to N20), guards | 40 to 65 |
 
-In all 61 stories (41 old, 20 new), about 130 to 210 build hours with each stage's check and the re-run of earlier stages' stories, against about 45 builder hours a week.
+In all 61 stories (41 old, 20 new), about 144 to 232 build hours (estimates; the experience bots' 14 to 22 added by queue item 5) with each stage's check and the re-run of earlier stages' stories, against about 45 builder hours a week.
 
 What must be designed before stage 1 starts (your order: all three stages' design first): Part B's foundation (the eight laws written down, the shared data every rule writes onto), the depth audit, this week's rulings folded in, the eight area passes, the economy pass, the experience pass, the story passes, the outside readings folded in, the brain test re-run and the measure. All of it is in the one queue, in order, each ticked only with its evidence.
 
@@ -87,13 +87,13 @@ Finish line (fixed now; all must pass, else no-go):
 2. The guards S37 to S41 over all of them.
 3. Signature moments that stage 1 can show: SM-01 (the coat; the counter lift and the coat slot are built light in stage 1 so it is played, never set) and the others STAGES.csv marks stage 1, each 10 seeds, 9 to pass.
 4. His 7.1 bars for the first hour (control within 1.5 min, a verb with the hands within 3, a choice and a deed within 20, no 60 s without a choice or control, something new every 3 min, 13 activities by minute 30, a deed said to his face by minute 30), and a lint that every clock time a scene names is reachable at 120 s a game hour.
-5. The experience measures (section 6; blueprint 7.18 EX-01 to EX-10, each as marked for stage 1) taken by the newcomer (three arms and its variants), the clumsy bot and refusers A and B (blueprint/experience/EXPERIENCE-BOTS-v2-2026-12.md), three seeds an arm, every seed passing: a stage failing any of them does not pass. Among them: the newcomer says 6.2.4's three points after its first count, or stage 1 fails.
+5. The experience measures (section 6; blueprint 7.18 EX-01 to EX-10, each as marked for stage 1) taken by the newcomer (three arms and its variants), the clumsy bot and refusers A and B (blueprint/experience/EXPERIENCE-BOTS-v2-2026-12.md), three seeds an arm, every seed passing: a stage failing any of them does not pass. Among them: after its first count, a fresh reader given only the newcomer run's transcript states 6.2.4's three points, or stage 1 fails (7.18 EX-03).
 6. The chaos-play check (section 7): seven temperaments, 15 invented schemes each for stage 1 (105), plus the paper-chaos and blind-chaos regression table replayed for every scheme stage 1's rules can reach; nothing breaks; at least 85% handled by the rules with no special case; no lasting easy win.
 7. The style bots: the ghost (N06), played as one whole run by pad alone (his ruling asks for one whole run per style by pad); N02 proves every act by pad; three seeds a stage.
 8. The blind questions for this span: the shortfall questions whose parts STAGES.csv places in stage 1, re-asked against the build, and 40 fresh blind questions on the first hour and first evening; pass mark: at least 90% answered well or partly by the built game, none contradicted.
 9. A fresh reviewer's pass on the stage: no open must-fix.
 
-Hours (estimate): 15 stories at 75 to 120 min = 19 to 30 h (including reworking S01 to S06 under the new timing, the name and the 120 s clock); plumbing 4 h; the foundation and stage 1's light rules 10 to 16 h; the finish-line runs and fixes 8 to 14 h. In all 41 to 64 h.
+Hours (estimate): 15 stories at 75 to 120 min = 19 to 30 h (including reworking S01 to S06 under the new timing, the name and the 120 s clock); plumbing 4 h; the foundation and stage 1's light rules 10 to 16 h; the finish-line runs and fixes 8 to 14 h; the experience bots, door and judge built once 14 to 22 h (EXPERIENCE-BOTS-v2 section 4.2), their runs unattended. In all 55 to 86 h.
 
 ## 3. Stage 2: a week that holds
 

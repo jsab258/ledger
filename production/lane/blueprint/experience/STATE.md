@@ -11,8 +11,11 @@ Done:
 - Step 5: experience/EXPERIENCE-BOTS-v2-2026-12.md; the PC handover line in DESIGN-QUEUE notes; 7.1's stale priest's-house fare corrected to the lane's F1.
 - Step 6: experience/FAIL-FORWARD-D12-D14-2026-12.md; the story lane's line in DESIGN-QUEUE notes.
 
-Next: step 7, the fresh reviewer, then the tick, the PC rows (11, 12, 13), RECIPE lines and the end row.
+- Step 7: fresh reviewer (Opus 5.5): eight must-fixes and twelve should-fixes settled, re-check passed (reviews/EXPERIENCE-ADOPT-REVIEW-2026-12.md).
+- Item 5 ticked; items 12 and 13 ticked for the PC; item 11's note written (waits on STATUS.md's step-length row).
+
+Next: nothing; the item is closed. Next unticked cloud item: 6, production/lane/queue-briefs/Q06-key-scenes.md (the advisor fires it).
 
 Found on starting: item 3 already put X-34 into 1.3.9 and 7.11 and X-35 into RT2-20 (and 3.6.8); 7.1 already carries D15; 4b set 6.2.4's newcomer measure; item 4 put X-30's folded dues into 6.2.3 and X-31 into 2.7.3. This item checks those and does not redo them.
 
-Files written: experience/HEURISTICS-RESEARCH-2026-12.md, experience/EXPERIENCE-BOTS-v2-2026-12.md, experience/FAIL-FORWARD-D12-D14-2026-12.md, experience/STATE.md; blueprint 7.18 and lines in chapters 1, 3, 6, 7, 12; BUILD-PLAN section 6 and finish lines; DESIGN-QUEUE notes.
+Files written: reviews/EXPERIENCE-ADOPT-REVIEW-2026-12.md, experience/HEURISTICS-RESEARCH-2026-12.md, experience/EXPERIENCE-BOTS-v2-2026-12.md, experience/FAIL-FORWARD-D12-D14-2026-12.md, experience/STATE.md; blueprint 7.18 and lines in chapters 1, 3, 6, 7, 12; BUILD-PLAN section 6 and finish lines; DESIGN-QUEUE notes.
