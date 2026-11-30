@@ -2,11 +2,11 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-11-30 16:52 (the hourly run; the gate said GO, last Stopped 30 Nov 16:08)
+**Started:** 2026-11-30 17:37 (the hourly run; the gate said GO, last Stopped 30 Nov 16:59)
 
-**Next due:** the hourly start. Last row 16:59 (12% at 16:55, line 2.2%: over 6, the whole account's); page read 16:55: verdicts after 2026-11-30T13:48 UTC, advisor after 2026-11-30T16:30:00+01:00 (412, 413 acknowledged).
-**Uncommitted:** nothing of this session's; the office-print PNGs and the untracked voice files are not this session's, left alone.
-**Stopped:** 2026-11-30 16:59 (the allowance over 6 ahead of the line; page read, advisors 412-413 recorded, hourly row written; work commit on wip)
+**Next due:** the hourly start. Last row 18:07 (20% at 18:06, line 2.8%: +17.2, under the new +25 limit, the whole account's); page read 18:00: verdicts after 2026-11-30T17:00 UTC, advisor after 2026-11-30T17:15:00+01:00 (414 acknowledged 17:45).
+**Uncommitted:** nothing of this session's; the office-print PNGs and the untracked voice and approval files are not this session's, left alone.
+**Stopped:** 2026-11-30 18:06 (history check OVER at the end of n30-3; advisor 414 in force, n30-3 done, card item on his page, hourly row written; work commit on wip)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -38,6 +38,7 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - 14:18 run: his adoption tap read (n30-6 kept). n30-1 DONE (RULINGS, canon, CLAUDE.md, RECIPE.md; six enforced lines moved to RULINGS-ENFORCED.md); five ci failures cleared; wip ce16a4118.
 
 - 14:48 run: n30-4 DONE (production/research/token-audit/MONDAY-AUDIT-2026-11-30.md, fresh review pass with fixes, corrected for advisor 411; reports row 14:55). n30-6 DONE (production/research/voice-latency/N30-6-STAGE1-TALK-MODEL-2026-11-30.md). n30-3 stage A: card RX 6700 10 GB, driver 32.0.21045.29003 (17 Nov); kimodo.cpp built from source with Vulkan (P1-P4 pass, production/research/motion-amd/RESULT-STAGE-A-2026-11-30.md). Advisor 411 in RULINGS (no freeze date) and RULINGS-ENFORCED (allowance is the whole account's; cap 1,175). ci 110/110; wip 6280faea4.
+- 17:37 run: advisor 414 (his ruling 17:12, 'let it run ahead'): RULINGS-ENFORCED's over-6 line replaced (line +25, no new token-heavy work above it, all stop at 88% before Mon 07:00); pace_line.py and fresh_gate.py moved to +25 and 88% (self-tests pass). n30-3 DONE: stage B (production/research/motion-amd/RESULT-STAGE-B-2026-11-30.md); his page item card-motion-2026-11-30 (DECISION, money, three 2560x1440 animated pictures) open for his pick. ci 110/110.
 
 ## In flight
 - Being seen candidates: production/research/lane/measurements/kcd2-being-seen-clip-candidates-2026-11-30.md (15 rows, none watched; best by title XSnIwzwYnnw 38 s vertical, uWHLPbs9a_0, wSOpgl3TSgQ, then MZFFTPF68z8, XLw-KDTKEFk, C4jtPFpZgqE, b8qYOqM0LwA). Shorts open as watch?v=<id> in the pane (the shorts URL hits the consent page). 14:42: an inline 1 s contact sheet of XSnIwzwYnnw broke after eight frames (the pane dropped the 1600x900 viewport and the long await closed the target): use frame_sheet.js's sheet() in batches of 12, viewport set again before each screenshot.
@@ -45,16 +46,17 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - His FPS page (advisor 410, https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA): reading needs an attended session or the advisor's copy; a look note before stage 1's look work.
 
 ## Next, in order
-0. Read his page and the advisor channel (filters as above). Check pace first: over 6 ahead means no new token-heavy work or helpers; the reading is the whole account's (advisor 411).
-1. n30-3 stage B (advisor 413: the three clips as films on his page, stick figure now, Tom after P5, P6's numbers before and after, faults by eye, what hundreds would take), P5 and P6 of production/research/motion-amd/PASS-LINE-2026-11-30.md: the clips are GLBs on SOMA's 30-joint skeleton in F:/LedgerTools/tool-dev/runs/kimodo-amd-2026-11-30/ (folders p3, p2, p1b; p1 is the failed wording; bones Hips, Spine1, Spine2, Chest, Neck1, Neck2, Head, Jaw ...; Z-up after Blender's glTF import, 1.55 m tall). Retarget onto F:/LedgerTools/bodies/standard-2026-11-16/tom/tom_standard_body.fbx (MetaHuman skeleton) in headless Blender (portable 5.2 under F:/LedgerTools/blender52) by a bone map, export FBX, then a Kiln motion module fix job (F:/LedgerTools/tool-dev/motionsmith/README.md; checks.json; raw bars foot slide 3 cm, floor 2 cm). No ready AMD-friendly retargeter found (motion-amd/KIMODO-CPP-NOTES, question 6). Then the money item on his page (the his-page skill): per tool one line from motion-amd/NVIDIA-ONLY-CLAIMS-NOTES (Altercode and MotionSmith Pro V2 truly need CUDA; MIA MotionForge says Vulkan; HY-Motion too big locally, Lite unverified on AMD; Audio2Face CUDA; UE 5.8 DX12 freeze on 9070 XT still open, -d3d11 the workaround; ROCm 10.2 lists the RX 9070 on Windows), the verdict, and the day-one test (advisor 404 point 5). Run kmd-generate with ggml's DLL folder (build/kimodo/bin/Release) on PATH, else 0xC0000135.
-2. n30-2 being seen (due Wed 2 Dec 12:00): from the candidate file, scan each likely-uncut clip whole at 0.5 s (frame_sheet.js scanHare), frame the step before the alarm, time alarm to first spoken challenge; two more clean samples make five; a fresh small-reviewer checks; STATUS.md; then crowd reactions, chases on foot, on foot. API credit (month 12 Nov to 12 Dec, about US$13 used): spend on n30-2's captions (audit change 3: at least US$60 by 7 Dec).
-3. Daily: DAILY-2026-11-30 by 19:00 (production/research/token-audit/, the 25 Nov form, credit left shown); morning pictures tomorrow 07:30; hourly rows; each run opens its item in the time log before its first step (audit change 2).
-4. n30-5, then the waiting list. If he types "RDR2 drill starting" or "done": tools/drills/rdr2_record.py start or stop. Marvelous stays open. History rewrite HELD for his word.
+0. Read his page and the advisor channel (filters as above). Pace (advisor 414): up to the line plus 25 full work; above it no new token-heavy work; every session stops at 88% before Mon 07:00; the reading is the whole account's. If he has picked on card-motion-2026-11-30: close it (needs_you_page.py --close), DECISIONS entry, publish, items collection state done.
+1. n30-2 being seen (due Wed 2 Dec 12:00): from the candidate file, scan each likely-uncut clip whole at 0.5 s (frame_sheet.js scanHare), frame the step before the alarm, time alarm to first spoken challenge; two more clean samples make five; a fresh small-reviewer checks; STATUS.md; then crowd reactions, chases on foot, on foot. API credit (month 12 Nov to 12 Dec, about US$13 used): spend on n30-2's captions (audit change 3: at least US$60 by 7 Dec).
+2. Daily: DAILY-2026-11-30 by 19:00 (production/research/token-audit/, the 25 Nov form, credit left shown); morning pictures tomorrow 07:30; hourly rows; each run opens its item in the time log before its first step (audit change 2).
+3. n30-5, then the waiting list. If he types "RDR2 drill starting" or "done": tools/drills/rdr2_record.py start or stop. Marvelous stays open. History rewrite HELD for his word.
+4. Left from n30-3, for the waiting list, not this week: the motion module's cleaned FBX lands wrong on Tom in Blender (its own rest pose); its ue_check round trip in Unreal answers it, held with Unreal (21 Nov). The crouch clip needs a longer clip or a new wording to stand up.
 
 ## Footage tools
 All in tools/drills/frame_sheet.js (sheet, SAVED EVIDENCE to F:/LedgerTools/game-inputs/footage/<id>/, RED SCAN for RDR2, HARE BOX SCAN for KCD2), each with its known faults. Stamp every time from Get-Date. Storyboard sprites for colour cues only; leg crops every 0.1 s read cadence.
 
 ## Tried and failed, and why (newest; older in TRIED-ARCHIVE.md)
+- 30 Nov 17:50: Tom after the motion module's clean-up as a film, two tries (the action put straight on Tom; then moved by rest offsets in world rotations): both lean him backwards, because the module's FBX carries its own rest pose. Not tried a third time. Also: Blender's FBX import resets the scene to the file's frame rate (25), so set 30 again after each import before exporting.
 - 25 Nov 17:25-18:22: one PC thief playthrough (ibyJamin Parts 3-5, about 5.6 h) gave one being-seen sample: its time goes to quests, fights and travel. Red or orange runs are mostly fights (enemy marks on the compass) and lamp or fire light; look at each. A 1 s alarm can fall between 4 s steps: use 2 s. Part 3 streamed at about 1 frame a second (Parts 4-5 at 3-5).
 
 ## Kept as they are

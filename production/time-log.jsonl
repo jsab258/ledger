@@ -1170,3 +1170,5 @@
 {"event": "stop", "at": "2026-11-30T14:56:25", "note": "done; production/research/token-audit/MONDAY-AUDIT-2026-11-30.md, reviewed pass with fixes"}
 {"event": "start", "at": "2026-11-30T14:56:31", "task": "n30-3 graphics card and motion check: card read, kimodo.cpp research", "phase": "1", "kind": "production"}
 {"event": "stop", "at": "2026-11-30T15:11:34", "note": "stage A: P1-P4 pass; production/research/motion-amd/RESULT-STAGE-A-2026-11-30.md"}
+{"event": "start", "at": "2026-11-30T17:39:50", "task": "n30-3 stage B: kimodo on Tom's body, films", "phase": "5", "kind": "production"}
+{"event": "stop", "at": "2026-11-30T17:57:54", "note": "done; evidence production/research/motion-amd/RESULT-STAGE-B-2026-11-30.md"}

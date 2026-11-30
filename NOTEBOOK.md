@@ -3223,3 +3223,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.4 h of session time, two reader helpers.
 - Failed and why: the first run failed with a missing-DLL error (the port's libraries not on the path); one prompt that named another body lying on the ground made the actor lie down: describe only the actor's own body.
 - Evidence: production/research/motion-amd/RESULT-STAGE-A-2026-11-30.md.
+
+## 2026-11-30: retargeting generated motion onto a game skeleton without a vendor tool (n30-3) [ANY]
+- Made: three generated clips moved from a 30-joint research skeleton onto the game's 341-bone body, checked, cleaned and filmed.
+- Method: a bone map of the main bones only; per bone a fixed offset from the source frame to the target's, the rest poses matched by swinging each limb bone's direction (child joint to joint) onto the target's, while spine, neck and head keep the target's own rest curve; the root moves by the leg-length ratio; solve the target chain by matrices per frame instead of a scene update per bone; judge flips by the turn between frames (q and -q are the same turn), knees and elbows by which side of the limb line the joint lies; then the physics clean-up's own checks before and after.
+- Tools: headless Blender (glTF and FBX importers, Workbench renders, its own video writer), the motion module's fix jobs, PIL for sheets and animated pictures.
+- Target and check: no flipped limb (pass, 3 of 3); raw feet slide 3 cm and floor 2 cm (failed on 3 of 3), the module's bars after clean-up (passed, 3 of 3); end pose (failed 2 of 3, in the generated motion).
+- Cost: about 0.5 h of session time, no helpers.
+- Failed and why: an FBX import reset the scene's frame rate to the file's, so the first export ran 20% slow; check the frame rate after every import. Moving a cleaned clip onto the skinned body by rest offsets failed twice because the cleaning tool writes its own rest pose: calibrate on a shared frame or round-trip in the engine.
+- Evidence: production/research/motion-amd/RESULT-STAGE-B-2026-11-30.md.

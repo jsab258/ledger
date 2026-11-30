@@ -7,8 +7,9 @@
 
 A straight line from 0% at Monday's 13:00 reset to 90% at the next Monday's 07:00, the last 10% kept for Monday morning.
 The reading comes from the session's usage tool (Weekly all models), which a script cannot read. Up to 3 points ahead:
-carry on. 3 to 6 ahead: at most two helpers. More than 6 ahead: finish the item in hand, start no new session until
-back on the line. Behind it: full pace within his rules. Monday 07:00 to 13:00: full pace.
+full work up to the line plus 25 (his ruling of 30 Nov 17:12, advisor 414, replacing 7 and 10 Nov's +3 and +6). More
+than 25 ahead: no new token-heavy work (card and processor jobs excepted). At 88% before Monday 07:00 every session
+stops: the last part of the week stays his. Behind it: full pace within his rules. Monday 07:00 to 13:00: full pace.
 """
 import datetime
 import json
@@ -16,7 +17,7 @@ import os
 import sys
 
 # THE LAST READING, FOR THE GATE (the advisor's message 114, 12 Nov): tools/fresh_gate.py reads it without tokens and
-# stands an hourly run aside while the week is more than 6 points ahead. Local state, not a record (gitignored).
+# stands an hourly run aside while the week is more than 25 points ahead (advisor 414; 6 until 30 Nov). Local state, not a record (gitignored).
 STATE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "production", "handover", "pace-state.json")
 
 WEEK_HOURS = 6 * 24 + 18  # Monday 13:00 to the next Monday 07:00
@@ -122,6 +123,12 @@ def non_fable(percent, fable, shape=None):
     return percent - float(shape.get("fable_share_per_pct", 0.46)) * fable
 
 
+# HIS RULING OF 30 NOV 17:12 (advisor 414): 'let it run ahead': the PC runs to the line plus 25, as the cloud jobs do;
+# every session stops at 88% before Monday 07:00.
+AHEAD_LIMIT = 25.0
+STOP_88 = 88.0
+
+
 def verdict(now, percent, shape=None, fable=None):
     line = line_at(now, shape)
     ahead = percent - line
@@ -154,12 +161,12 @@ def verdict(now, percent, shape=None, fable=None):
         return "pace: %.0f%% against the line's %.1f%%, %+.1f points; ceiling %.1f%%; %s" % (percent, line, ahead, ceiling, what)
     if line >= 90.0 and not double_for(now, read_shape() if shape is None else shape):
         what = "full pace: Monday morning, the last 10% shared with him"
-    elif ahead > 6:
-        what = "more than 6 ahead: finish the item in hand, start no new session until back on the line"
-    elif ahead > 3:
-        what = "3 to 6 ahead: at most two helpers"
+    elif percent >= STOP_88:
+        what = "AT 88%: every session stops before Monday 07:00; the rest of the week is his"
+    elif ahead > AHEAD_LIMIT:
+        what = "more than 25 ahead: no new token-heavy work (card and processor jobs excepted); finish the item in hand"
     elif ahead > 0:
-        what = "up to 3 ahead: carry on"
+        what = "up to 25 ahead: full work, helpers as the order allows"
     else:
         what = "behind the line: full pace within his rules"
     return "pace: %.0f%% against the line's %.1f%%, %+.1f points; %s" % (percent, line, ahead, what)
@@ -193,9 +200,10 @@ def selftest():
         ("Monday 07:00, 90", abs(line_at(datetime.datetime(2026, 11, 9, 7, 0)) - 90) < 0.01, True),
         ("Monday 12:00 stays 90", abs(line_at(datetime.datetime(2026, 11, 9, 12, 0)) - 90) < 0.01, True),
         ("behind", "behind" in verdict(fri, 50), True),
-        ("2 ahead", "carry on" in verdict(fri, 60), True),
-        ("5 ahead", "two helpers" in verdict(fri, 63), True),
-        ("8 ahead", "no new session" in verdict(fri, 66), True),
+        ("2 ahead", "full work" in verdict(fri, 60), True),
+        ("20 ahead: full work (advisor 414)", "full work" in verdict(fri, 78), True),
+        ("27 ahead: no new token-heavy work", "token-heavy" in verdict(fri, 85), True),
+        ("88% before Monday 07:00: stop", "AT 88%" in verdict(datetime.datetime(2026, 11, 8, 20, 0), 88), True),
         ("Monday morning, whatever the reading", "full pace" in verdict(datetime.datetime(2026, 11, 9, 8, 0), 99), True),
     ]
     off = {"active": False, "monday": "2026-11-16"}

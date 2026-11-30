@@ -241,7 +241,7 @@ def last_turn_minutes(now_ts, logs=LOGS, leave_out=(), own=None, with_log=False,
 
 # FAR AHEAD OF THE LINE, NO SESSION (the advisor's message 114, 12 Nov): from 20:50 to 00:37 on 11 Nov sixteen
 # quarter-hour runs started a session only to read the page, find the week more than 6 points ahead, write a row and
-# stop, US$0.40 to 1.40 each. A clean stop with the last reading (tools/pace_line.py, pace-state.json) over +6 now
+# stop, US$0.40 to 1.40 each. A clean stop with the last reading (tools/pace_line.py, pace-state.json) over the limit (+25 since advisor 414) now
 # waits here, free, until the line catches up (90 points in 162 hours, about 0.56 an hour), but never more than
 # AHEAD_MAX_WAIT_MIN after the stop: the gate cannot see his page, so his answers wait at most that long.
 # A priority item or a card or processor job of his ("priority_waiting": true in pace-state.json) always goes.
@@ -258,7 +258,7 @@ def last_turn_minutes(now_ts, logs=LOGS, leave_out=(), own=None, with_log=False,
 # and nothing may use that. So the hold now ends at most 30 minutes after the stop, and an unread row waits no longer.
 PACE_STATE = os.path.join(ROOT, "production", "handover", "pace-state.json")
 PRIORITY_MARK = os.path.join(ROOT, "production", "handover", "priority-open.json")
-AHEAD_LIMIT = 6.0
+AHEAD_LIMIT = 25.0  # his ruling of 30 Nov 17:12 (advisor 414): the line plus 25, was 6
 LINE_PER_HOUR = 90.0 / 162.0
 AHEAD_MAX_WAIT_MIN = 30
 # A STATED QUIET SPELL (advisor 160, 14 November; production/research/token-audit/QUIET-STARTS-2026-11-14.md): between
@@ -536,20 +536,20 @@ def selftest():
         ("after Monday's 13:00, the walk not reported, 02:15: WAIT", decide(datetime.datetime(2026, 11, 10, 2, 15), h, 400), "WAIT the night's walk"),
         ("after Monday's 13:00, 00:15 still works: GO", decide(datetime.datetime(2026, 11, 10, 0, 15), h, 40), "GO"),
         ("no lines: WAIT", decide(d, "nothing", 40), "WAIT"),
-        ("far ahead after a clean stop: WAIT (advisor 114)", decide(d, hs, 40, pace=pace_at(d, 8.0)), "WAIT the week was"),
-        ("6 ahead: GO", decide(d, hs, 40, pace=pace_at(d, 6.0)), "GO"),
-        ("far ahead, his priority waiting: GO", decide(d, hs, 40, pace=pace_at(d, 9.0, True)), "GO"),
-        ("far ahead, a job running: GO", decide(d, hs, 40, job_running=True, pace=pace_at(d, 9.0)), "GO"),
-        ("far ahead, not stopped: the old rules", decide(d, r, 5, pace=pace_at(d, 9.0)), "WAIT a session wrote"),
-        ("far ahead, 29 min after the stop: WAIT (his 13 Nov cap)", decide(d + datetime.timedelta(minutes=29), hs, 29, pace=pace_at(d, 12.0)), "WAIT the week was"),
-        ("far ahead, 30 min after the stop: GO (his 13 Nov cap, not 120)", decide(d + datetime.timedelta(minutes=30), hs, 30, pace=pace_at(d, 12.0)), "GO"),
-        ("far ahead, 2 h after the stop: GO", decide(d + datetime.timedelta(hours=2), hs, 160, pace=pace_at(d, 12.0)), "GO"),
-        ("the WAIT names the 30-minute cap", "%s" % ("at most 30 min" in decide(d, hs, 40, pace=pace_at(d, 12.0))), "True"),
-        ("6.1 ahead: WAIT before the line catches up (10 min of 10.8)", decide(d + datetime.timedelta(minutes=10), hs, 10, pace=pace_at(d, 6.1)), "WAIT the week was"),
-        ("6.1 ahead: GO once it has (11 min), before the cap", decide(d + datetime.timedelta(minutes=11), hs, 11, pace=pace_at(d, 6.1)), "GO"),
-        ("7 ahead (1.8 h to catch up): WAIT at 20 min", decide(d + datetime.timedelta(minutes=20), hs, 20, pace=pace_at(d, 7.0)), "WAIT the week was"),
-        ("7 ahead: GO at the cap, 30 min, long before the line", decide(d + datetime.timedelta(minutes=30), hs, 30, pace=pace_at(d, 7.0)), "GO"),
-        ("an old reading (over 3 h before the stop): GO", decide(d, hs, 40, pace=pace_at(d - datetime.timedelta(hours=5), 9.0)), "GO"),
+        ("far ahead after a clean stop: WAIT (advisor 114)", decide(d, hs, 40, pace=pace_at(d, 27)), "WAIT the week was"),
+        ("25 ahead: GO", decide(d, hs, 40, pace=pace_at(d, 25)), "GO"),
+        ("far ahead, his priority waiting: GO", decide(d, hs, 40, pace=pace_at(d, 28, True)), "GO"),
+        ("far ahead, a job running: GO", decide(d, hs, 40, job_running=True, pace=pace_at(d, 28)), "GO"),
+        ("far ahead, not stopped: the old rules", decide(d, r, 5, pace=pace_at(d, 28)), "WAIT a session wrote"),
+        ("far ahead, 29 min after the stop: WAIT (his 13 Nov cap)", decide(d + datetime.timedelta(minutes=29), hs, 29, pace=pace_at(d, 31)), "WAIT the week was"),
+        ("far ahead, 30 min after the stop: GO (his 13 Nov cap, not 120)", decide(d + datetime.timedelta(minutes=30), hs, 30, pace=pace_at(d, 31)), "GO"),
+        ("far ahead, 2 h after the stop: GO", decide(d + datetime.timedelta(hours=2), hs, 160, pace=pace_at(d, 31)), "GO"),
+        ("the WAIT names the 30-minute cap", "%s" % ("at most 30 min" in decide(d, hs, 40, pace=pace_at(d, 31))), "True"),
+        ("25.1 ahead: WAIT before the line catches up (10 min of 10.8)", decide(d + datetime.timedelta(minutes=10), hs, 10, pace=pace_at(d, 25.1)), "WAIT the week was"),
+        ("25.1 ahead: GO once it has (11 min), before the cap", decide(d + datetime.timedelta(minutes=11), hs, 11, pace=pace_at(d, 25.1)), "GO"),
+        ("26 ahead (1.8 h to catch up): WAIT at 20 min", decide(d + datetime.timedelta(minutes=20), hs, 20, pace=pace_at(d, 26)), "WAIT the week was"),
+        ("26 ahead: GO at the cap, 30 min, long before the line", decide(d + datetime.timedelta(minutes=30), hs, 30, pace=pace_at(d, 26)), "GO"),
+        ("an old reading (over 3 h before the stop): GO", decide(d, hs, 40, pace=pace_at(d - datetime.timedelta(hours=5), 28)), "GO"),
     ]
     # The project's own activity, from logs made here: an idle log the app keeps appending untimed bookkeeping to
     # (13:15's fault) must not count; a real turn must; this run's own log and a left-out log must not.
@@ -655,7 +655,7 @@ def selftest():
     pf = os.path.join(tmp, "pace.json")
     mk = os.path.join(tmp, "priority-open.json")
     with open(pf, "w", encoding="utf-8") as fh:
-        json.dump({"at": "2026-11-04 12:15", "percent": 55, "ahead": 9.6}, fh)
+        json.dump({"at": "2026-11-04 12:15", "percent": 55, "ahead": 28.6}, fh)
     no_mark = decide(d, hs, 40, pace=read_pace(pf, mk))
     set_mark(["119"], mk)
     with_mark = decide(d, hs, 40, pace=read_pace(pf, mk))
