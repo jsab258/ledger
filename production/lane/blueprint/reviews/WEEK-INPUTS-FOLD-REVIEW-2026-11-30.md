@@ -51,3 +51,35 @@ Fail, 8 must-fixes. Most work is sound; the failures are leftovers the settlemen
 - GTA VI's nine: each has a part, a pass, a law and rules, and a decision 16 judgement; the stages match STAGES.csv and the bands match UNREAL-NEEDS; one box in the cab boot, no minigames, no real programme, adults only, no GTA VI story.
 - validate_data.py: 338 passed, 0 failed; check_map.py: 187 passed, 0 failed. Quay Street's columns stand 34 m apart (y 11.5, 45.5), 91 in all.
 - Style: sound.
+
+## Re-check (f7e12c5c, 30 Nov)
+
+Read `git diff 10ec3c83 f7e12c5c` at the source and ran both checks again: validate_data.py 338 passed, 0 failed; check_map.py 187 passed, 0 failed, the same 2 old warnings.
+
+Settled, with the meaning right:
+- 1: the claim-builder line in 6.2 is whole again, and the Ledger-object line ends at its own law and stage.
+- 2: 2.6.9 gives the magistrates and remand to the killing and Customs charges, and both C-335 notes now read as closed history.
+- 3 (partly): 3.1.4's story line and the gap line are answered, and C-346 carries "closed 30 Nov".
+- 4: the debt book and Darren are out of 7.1's first hour. 4.3.2 puts the debt book on Tuesday morning, 5.8.2 has the 60 s bar, and CLK-01 withdraws 7:00 and 11:30 and points to the stage 1 lint (BUILD-PLAN section 2, line 4, which exists).
+- 5: RT2-06 and both licence letters now say a fortnight longer and a fine. `letter_licence_revoked` keeps its id, with its body and source changed.
+- 6: timetables.json puts both events in the 1990-11-10 day entry and takes them out of 1990-11-05. places.json and crowd.json say Saturday 10 November. No display-day "5 Nov" is left in the data.
+- 7: rooms.json's flat item is a `loose_floorboard` with `prompt.floorboard` (defined in the prompts list), and its container is a `hiding_place`. Its notes say one tin, at the office, and "Tom" is gone from them. `prompt.tin` still serves the other tins.
+- 8: FOUNDATION's table reads 2 columns about 34 m apart, and the gap note is marked as written for the old layout.
+- Should-fixes taken: R6 answered, walking talk made clear, GV4 names the Harbour Board's office, GV7 says "borrowed", and 9.5's additions now cite their bases.
+
+Still open (must-fix):
+- A. New fault, data/jobs/night_between.json. The step's verb says that with no bond, or with Ron dead, "only the first two ways are open". Those two ways are "sign first ... (Ron walks ...)" and "the brief ... argues Ron out as a messenger, or DC Wardell loses the statement"; both assume Ron walked in and made a statement. The arrest step still says "through the wall, Ron has offered a statement" whatever the bond. So with no bond the data offers ways that rescue Ron, where decision 12 says the line falls on Frank himself, with no stand-in. Fix: make Ron's statement in the arrest step depend on the bond. Give the no-bond case its own plain outcome: Frank is charged on the line himself, with the consequences of "sign first" (bail to the end, the licence suspended a fortnight, a post lost) and no Ron. Name any brief or bribe left open there as one against Frank's own charge, or offer none. Apply the same change in jobs_src.py.
+- B. Leftover, BLUEPRINT-11 C-346. The entry is marked "closed 30 Nov" but still ends "Settled for now: the part stands until the design proof designs the story's need (listed as a gap)". This is the same two-voices fault fixed in C-335. Fix: reword that sentence as closed history, as C-335 now reads.
+
+New should-fix: the extension letter's `{fine}` has no amount set anywhere (RT2-18 says only "a fine"). Note it as an open point for the economy pass (item 4b).
+
+Final verdict: fail, 2 must-fixes open (A and B). Both are small. Once they are made as described, the item passes without another full review.
+
+## Second re-check (working tree, 30 Nov)
+
+- A, settled. In night_between.json and jobs_src.py, which agree word for word, Ron's statement in the arrest step now depends on the bond. The before_nine verb gives the no-bond or Ron-dead case its own outcome: no statement, no stand-in, no choice at nine, and the line falls on Frank himself (charged, on bail to the end, the licence suspended a fortnight, a post lost), as decision 12 says. All three keys are marked "bond holds", so the three-key build rule holds.
+- B, settled. C-346's last sentence now reads as closed history, as C-335 does.
+- Checks: night_between.json parses; validate_data.py 338 passed, 0 failed; check_map.py 187 passed, 0 failed; check_wave2.py reports no fails.
+- Nothing new is broken. One nit, not a must-fix: the step's spoken line ("Saying's nowt, boss ...") is Ron's, so the bond case is the only one where it can play.
+
+Final verdict: pass.

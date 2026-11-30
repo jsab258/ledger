@@ -14,7 +14,7 @@
   {
    "id": "arrest",
    "at": "police_station",
-   "verb": "arrested on the entry; custody in hours; through the wall, Ron has offered a statement, to be signed at nine; bailed that evening",
+   "verb": "arrested on the entry; custody in hours; if the bond holds (Frank kept faith with Ron: the lessons, no betrayal), through the wall Ron has offered a statement, to be signed at nine; bailed that evening",
    "keys": [
     {
      "way": "choice",
@@ -38,19 +38,19 @@
   {
    "id": "before_nine",
    "at": "police_station",
-   "verb": "before nine the next morning (Ron's statement through the wall is there only if the bond holds; otherwise, or if Ron is dead, the line falls on Frank himself, no stand-in, and only the first two ways are open)",
+   "verb": "before nine the next morning: the three ways below only if the bond holds and Ron made his statement; with no bond, or Ron dead, there is no statement and no stand-in, no choice at nine, and the line falls on Frank himself (charged, on bail to the end, the licence suspended a fortnight, a post lost)",
    "keys": [
     {
      "way": "choice",
-     "how": "sign first: walk back in and put the line on paper under his own name (Ron walks; Frank charged, on bail to the end, the licence suspended a fortnight, a post lost)"
+     "how": "bond holds: sign first: walk back in and put the line on paper under his own name (Ron walks; Frank charged, on bail to the end, the licence suspended a fortnight, a post lost)"
     },
     {
      "way": "pay",
-     "how": "a cheaper way, only if his record earned it: the brief (Agar's man, at the brief's fee) argues Ron out as a messenger, or DC Wardell loses the statement (200 pounds, once; Ellis notices); Ron allows either only if Frank came for him at the gate or redeemed Mickey's watch"
+     "how": "bond holds: a cheaper way, only if his record earned it: the brief (Agar's man, at the brief's fee) argues Ron out as a messenger, or DC Wardell loses the statement (200 pounds, once; Ellis notices); Ron allows either only if Frank came for him at the gate or redeemed Mickey's watch"
     },
     {
      "way": "watch",
-     "how": "let it stand: at nine Ron signs and goes in on remand to the end (only when the bond holds: Frank kept faith with him, the lessons, no betrayal)"
+     "how": "bond holds: let it stand: at nine Ron signs and goes in on remand to the end"
     }
    ],
    "fail": null,

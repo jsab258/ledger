@@ -78,4 +78,10 @@ Each is a candidate for its owning pass, written as a line in the part named, ju
 
 ## 4. Fresh review
 
-(Filled in below after the reviewer's pass.)
+Reviewer: a fresh Opus 5.5 session that had not seen the drafts, checking the diff at the source against canon and RULINGS on wip, JAFAR-DECISIONS, CONTRADICTIONS.md, CHECK3-EXPERIENCE, STAGES.csv and UNREAL-NEEDS.md. Full text: production/lane/blueprint/reviews/WEEK-INPUTS-FOLD-REVIEW-2026-11-30.md.
+
+- First pass: fail, 8 must-fixes (6.2's claim-builder line split; 2.6.9's court rule and the C-335 notes; three friendship gap lines; old first-hour timings in 7.1, 4.3.2, 5.8.2 and CLK-01; RT2-06 and the licence letters still revoking for good; the display day left in timetables.json's day entries, places.json and crowd.json; a second tin in rooms.json; FOUNDATION's lamp table and a light-weather note). All settled in f7e12c5c, with the should-fixes taken where they fit (R6 answered, GV4's office, GV7's van, typing on foot, 9.5's sources, night_between's bond).
+- Re-check: 2 still open (night_between.json's no-bond case offered ways to rescue Ron; C-346's last sentence). Both settled: Ron's statement now depends on the bond and the no-bond case has its own outcome (the line falls on Frank, no stand-in, no choice at nine); C-346 reads as closed history.
+- Second re-check: pass. Checks: validate_data.py 338 passed, 0 failed; check_map.py 187 passed, 0 failed; check_wave2.py no fails.
+
+Left open, by design: coverage.json and PARTS-TREE.json still say "never sunshine" (historical records of earlier passes, not the blueprint); the extension letter's fine has no amount (item 4b's figures); the GTA VI candidates' ids GV1 to GV9 are not the existing parts GV-01 to GV-06 (read the hyphen).
