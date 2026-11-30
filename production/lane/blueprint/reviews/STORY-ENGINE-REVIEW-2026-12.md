@@ -162,3 +162,10 @@ Re-walked:
 - R4 (made here) remanded through Act III as PT19, Frank agrees a sale of Mickey's to the Widow at a legal visit in week 7, asked twice: breaks against the ruling. Under W it is "not the walk-out", so the counter at five and the close are read for a firm he has sold, while RULINGS and BLUEPRINT-02 line 911 make that sale the walk-out ending. Must-fix 5.
 
 No other new contradiction found with canon.md, RULINGS.md, JAFAR-DECISIONS (D10, D12, D14 checked), the frame, SPINE-CARDS or HEADERS. No em-dashes, italics or American spellings in the settled lines.
+
+## Second settlement (1 December 2026, the item 7 session)
+
+- Must-fix 5 (re-check): a sale agreed and signed through the solicitor at a legal visit, asked twice, is now the walk-out ending as he ruled on 25 November and BLUEPRINT-02's sale line has it: its full close and credits play from where Frank is, without the boat (the solicitor's envelope and the sign coming down standing for the landing; the landing's people read from ties where they would be that morning), then the title screen with the save kept (D10). Changed in W ("Not offered") and 3.1.4's walk-out line; rule 20 now reads "the boat is not offered, and a sale through the solicitor is the walk-out". R4 re-walked: the sale ends the game by the walk-out; no break.
+- Must-fix 1's remainder (R3): rule 7's shown act now follows 7.18 rule 1's carrier clause: the card calls Frank to the office inside the Thursday, and where he does not or cannot come, the constable comes to where Frank is (the ward, the cells or another door) and asks him for the sheets himself. R3 re-walked: the constable asks at the Widow's door; the leak is watched; S35 wakes; no break.
+- BLUEPRINT-11 line 349's C-340 summary now matches BLUEPRINT-02 (any charge on the operator; a firm driver only for a deed done driving a firm car for hire).
+- Rule 6: "burnt or taken" now reads "burnt or sunk", a taken book read where its taker holds it (rule 18).

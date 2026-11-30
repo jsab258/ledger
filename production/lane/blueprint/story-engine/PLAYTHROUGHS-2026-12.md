@@ -81,6 +81,10 @@ The review (reviews/STORY-ENGINE-REVIEW-2026-12.md) found two runs broken and tw
 ### R2 (the reviewer's) Honest, no person tips, the records call due on a Saturday
 - First replay broke: the data check let a start order put the records call on the Saturday of week 5. Under the settled check that order is refused in data; every legal order, under any reorder, reaches the records by Thursday, and the shown act makes the leak watched. Q1 no.
 
+### R3 and R4 (the re-check's), re-walked after the second settlement
+- R3: Frank sleeps at the Widow's all of week 5; nobody tips. The constable, the card's call unanswered, comes to the Widow's door and asks Frank for the week-one sheets himself (rule 7 with 7.18 rule 1); the leak is watched; S35 wakes. Q1 no.
+- R4: remanded through Act III, Frank agrees a sale of Mickey's to the Widow at a legal visit, asked twice: the walk-out ending plays from the visiting room, without the boat, then the title screen with the save kept (W; D10). Q1 no.
+
 ## 5. Summary
 
 All twenty PT runs, the ten N runs, the three new runs and the review's R1 and R2 reach a close with no stuck state. Three breaks or gaps were found in this re-run and mended at the rule before the runs were re-played: PT5's burnt book (rule 18, re-settled after review to the lane's L13), PT12's ghost at Grace's (rule 19), PT19's last day on remand (rule 20); N12's recorded break was the lane's own state, and rule 21 now keeps the lane's funeral (section 4). The review's runs R1 and R2, and the turn's timing in PT1 and PT8, are mended by rules 6, 7 and 18 as settled (section 4). The breaks the checks found are mended by rules already adopted: PT2 (FX3, 2.10.6), PT5's inspector (FX5, rule 11), PT8 (3.1.1's second-Friday state), PT15 (2.10.5), N2 (row 29, W), N4 (rule 4), N10 (rule 15); the two unfair runs by 3.1.5's widened signs (N1, N8). Every mend is a general rule; none names a player.
