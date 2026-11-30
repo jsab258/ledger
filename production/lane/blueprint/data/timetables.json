@@ -1628,8 +1628,6 @@
    "week": 4,
    "act": "II",
    "events": [
-    "bonfire_night_bonfire",
-    "bonfire_night_display",
     "berths_3_4_close"
    ],
    "recurring": [
@@ -1698,7 +1696,9 @@
    "week": 4,
    "act": "II",
    "events": [
-    "poll_tax_march"
+    "poll_tax_march",
+    "bonfire_night_bonfire",
+    "bonfire_night_display"
    ],
    "recurring": [
     "wages_shops",

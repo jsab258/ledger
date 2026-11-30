@@ -2362,14 +2362,14 @@
    "landmark": "the waste ground behind the Basin Top warehouses, reached from the warehouse row",
    "who_works": [],
    "tom_can": [
-    "stand with the street at the bonfire (Mon 5 Nov, 18:30 to 22:00; adults only)"
+    "stand with the street at the bonfire (Sat 10 Nov, 18:30 to 22:00; adults only)"
    ],
    "access": "public",
    "x": 440.0,
    "y": 312.0,
    "chosen": true,
    "src": "2.1.6 (Bonfire Night); brief; map free ground x 290 to 480, y 302 to 320",
-   "hours_note": "No hours except the dated evening of Monday 5 November."
+   "hours_note": "No hours except the dated evening of Saturday 10 November, the town's display (2.1.6; moved from Monday 5 November, 30 Nov)."
   },
   {
    "id": "fireworks_quay",
@@ -2383,14 +2383,14 @@
    "landmark": "the quay's edge east of Quay Street's foot",
    "who_works": [],
    "tom_can": [
-    "watch the display (Mon 5 Nov, 19:30 to 20:00; adults only)"
+    "watch the display (Sat 10 Nov, 19:30 to 20:00; adults only)"
    ],
    "access": "public",
    "x": 190.0,
    "y": -6.9,
    "chosen": true,
    "src": "2.1.6 ('a display on the quay, adults only'); map quay edge",
-   "hours_note": "The display itself is on the quay (the blueprint); the bonfire is on the waste ground (brief): both on the evening of Monday 5 November."
+   "hours_note": "The display itself is on the quay (the blueprint); the bonfire is on the waste ground (brief): both on the evening of Saturday 10 November, the town's display (2.1.6; moved from Monday 5 November, 30 Nov)."
   },
   {
    "id": "edge_north",

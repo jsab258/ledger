@@ -177,6 +177,10 @@
  },
  "new_prompts_needed": [
   {
+   "id": "prompt.floorboard",
+   "text": "Lift the loose floorboard"
+  },
+  {
    "id": "prompt.inner_door",
    "text": "Try the inner office door"
   },
@@ -2205,14 +2209,14 @@
     },
     {
      "id": "floorboard_tin",
-     "kind": "tin",
+     "kind": "loose_floorboard",
      "x": 129.825,
      "y": 9.3,
      "w": 0.35,
      "d": 0.3,
-     "prompt": "prompt.tin",
+     "prompt": "prompt.floorboard",
      "usable": true,
-     "note": "a tin under the floorboards by the bed (Tom's own stash)",
+     "note": "a loose floorboard by the bed: a hiding place (G14), found as stashes are; the one tin is at the office (CONTRADICTIONS X-1, 30 Nov; id kept)",
      "local": [
       4.2,
       4.7
@@ -2277,7 +2281,7 @@
    "containers": [
     {
      "id": "c_flat_floorboard_tin",
-     "kind": "tin",
+     "kind": "hiding_place",
      "at": "floorboard_tin",
      "search_s": 2,
      "search_s_dark_no_torch": 4,
@@ -2290,7 +2294,7 @@
      ],
      "key_holder": "Tom Nowak",
      "ordinary": false,
-     "note": "Tom's own savings tin; starts empty with his 23.50 pounds in the pocket; the player puts money in",
+     "note": "the space under Frank's loose floorboard, a hiding place, not a tin (CONTRADICTIONS X-1); starts empty with his 23.50 pounds in the pocket; the player hides what he likes there",
      "player_stash": true,
      "room": "flat_bedroom"
     },
@@ -2396,7 +2400,7 @@
      ]
     }
    },
-   "src": "4.3.2; RULINGS 4.3.2 (tin under the floorboards); prototype ROOMS.flat (bed, bag)",
+   "src": "4.3.2 (a loose floorboard; CONTRADICTIONS X-1, 30 Nov); prototype ROOMS.flat (bed, bag)",
    "reverb_id": "room_flat",
    "break_in_target": false,
    "hours": "places.json:toms_flat",
@@ -17565,7 +17569,7 @@
   "owner warning timing: 5 s, 15 s, act by 30 s",
   "boot: 7 slots, constable search 3 s, per-car default contents",
   "every cash figure and goods value in a container, every key holder's hiding place and the back-way routines",
-  "the night-money tin on a shelf in the inner office (decision 24 Nov); the flat's tin under the floorboards is Tom's own stash",
+  "the night-money tin on a shelf in the inner office (decision 24 Nov); the flat has a loose floorboard, a hiding place, not a second tin (CONTRADICTIONS X-1, 30 Nov)",
   "the debt book in Sheila's desk; the real book and the revolver in the inner office desk's bottom right drawer (decision 24 Nov, RT2-14), the safe holds cash only",
   "four homes chosen for break-ins: 12 North Road, 9 Chapel Lane, 3 Cold Store Road, and 6 Quay Street (the cottage the map names as a break-in room)",
   "inner door ids (i_...) and the generic inner-stair ids",
@@ -17588,7 +17592,7 @@
   "Two pawns (Rita's on Quay Street, Wayne Harrison's on North Road) are both built, as the map's open point says.",
   "The old spec had Sheila at a desk in the back room; she now keeps the counter and the back room is the kettle room and the tin (mickeys-office.json mark note, 29 Oct); the inner office is Mickey's own (27 Oct).",
   "Yards (Mickey's, Iveson's) have room_kind null and reverb_id null: open air uses the street bed; sounds.json has no yard kind (ask whether back_room should serve).",
-  "Tin: RULINGS 4.3.2 says a tin under the floorboards in the flat; 2.7.2 says the night-money tin is at the office. Both are built (office tin = night money; flat tin = Tom's own stash) and prompt.tin serves both.",
+  "Tin: settled 30 Nov (CONTRADICTIONS X-1): one tin, at the office (2.7.2); the flat's floorboard is a hiding place with prompt.floorboard. Earlier note: RULINGS 4.3.2 was read as a tin under the floorboards; both were built and prompt.tin serves both.",
   "Real-time figures: none derive from game time in this file; hours are game clock times.",
   "Rung labels say \"Tom\" as a designer label (rung 3 is called by the lead's first name: Frank since 24 Nov); they are not shown to the player."
  ]

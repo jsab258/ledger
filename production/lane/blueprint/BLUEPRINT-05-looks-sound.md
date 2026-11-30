@@ -345,7 +345,7 @@ The camera system and the few short scenes.
 
 ### 5.8.2 Cut scenes
 
-- How it works: Cut scenes are few, short and skippable. Every scene is skippable and at most 60 s, under 5% of the first hour is watched, and no stretch passes 3.5 min without control. The only one specified is the ferry shot, about 20 s, which ends by itself or at once if skipped. The description says no long cutscenes and no watched opening.
+- How it works: Cut scenes are few, short and skippable. Every scene is skippable and at most 60 s, under 5% of the first hour is watched, and no 60 s passes without a choice or control (his decision 15 of 29 Nov). The only one specified is the ferry shot, about 20 s, which ends by itself or at once if skipped. The description says no long cutscenes and no watched opening.
 - Standard: Every scene skippable and at most 60 s (ER-FIRST-02); few short skippable cutscenes (23 Sep) Test: S: skip works; length measured
 - Source: RULINGS 23 Sep; DESIGN §15 (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 23 Sep (genre); DESIGN §15 ER-FIRST-02; ONE-SHOT-PROMPT S01; DESCRIPTION-2 §3; PARTS-TREE 5.8.2
 - Status: outside. Coverage row: 5.8.2.

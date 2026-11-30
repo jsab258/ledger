@@ -1198,7 +1198,7 @@
    "body": [
     "Dear Mr {surname},",
     "The Licensing Committee has decided to suspend your private hire operator's licence for two weeks from {date}. During the suspension no vehicle operated from your premises may carry a booked fare.",
-    "Any vehicle found carrying a booked fare during the suspension will be stopped. A second such stop will lead to the licence being revoked.",
+    "Any vehicle found carrying a booked fare during the suspension will be stopped. A second such stop will lead to the suspension being extended by a further fortnight and a fine.",
     "Yours faithfully,",
     "Clerk to the Committee"
    ],
@@ -1223,7 +1223,7 @@
    "title": "Your licence",
    "body": [
     "Dear Mr {surname},",
-    "A vehicle operated from your premises was stopped on {date} carrying a booked fare during the period of suspension. The Committee has therefore revoked your private hire operator's licence.",
+    "A vehicle operated from your premises was stopped on {date} carrying a booked fare during the period of suspension. The Committee has therefore extended the suspension of your private hire operator's licence by a further fortnight and imposed a fine of {fine}.",
     "Yours faithfully,",
     "Clerk to the Committee"
    ],
@@ -1231,7 +1231,7 @@
    "day": "on the second stop",
    "goes_in_ledger": true,
    "typeface": "courier_prime",
-   "src": "RT2-18 (a second such stop revokes the licence for good)",
+   "src": "RT2-18 (a second such stop: a fortnight longer and a fine, never for good; CONTRADICTIONS E-3; id kept, 30 Nov)",
    "trigger": "a second stop during suspension",
    "letterhead": [
     "MERIDIAN BOROUGH COUNCIL",

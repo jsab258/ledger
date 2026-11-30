@@ -141,7 +141,7 @@ Rooms where jobs and stories go; every interior designed and photoreal (D14).
 
 ### 4.3.2 The flat above
 
-- How it works: The flat is up the stair from the office: Sheila shows it at about minute 4:30 of the first hour, with the fare book, the locked inner door and the debt book. Frank sleeps there; sleeping skips the night, is never a need, and the game saves. Rent of £18 falls on Friday. Named only; not designed beyond: what makes it Frank's rather than Mickey's, and what is in each room.
+- How it works: The flat is up the stair from the office: Sheila shows it in the first hour, on the story lane's timing (his decision 15 of 29 Nov), with the fare book and the locked inner door; the debt book comes on Tuesday morning. Frank sleeps there; sleeping skips the night, is never a need, and the game saves. Rent of £18 falls on Friday. Named only; not designed beyond: what makes it Frank's rather than Mickey's, and what is in each room.
 - Standard: Every visual judged against the Hook sheet and KCD2 frames, photographs win on shape and material, measured values and the Hook sheet on colour (R7, his ruling of 24 Nov); yes only for 2026-grade work Test: the gate
 - Source: RULINGS 21 Sep, 1 Oct (the look); CLAUDE.md gate (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: COPY-2 s.4, s.6; DESIGN s.6, s.9; RULINGS 'The look and the street' (21 Sep, 1 Oct, 3 Oct); CLAUDE.md gate; colour rule: his ruling of 24 Nov (RULINGS on wip, his decisions page) (R7)
 - Status: outside. Coverage row: 4.3.2. Conflicts settled: C-291.

@@ -6947,7 +6947,7 @@
     "chosen_note": "inverse-square with cosine and a smoothstep edge from 22 to 46 degrees; the edge shape is chosen"
    }
   ],
-  "gap_note": "at 5 m (mid-gap between lamps 10 m apart) the ground sits at the cone edge, so the gap is lit by the fill alone; pool to gap is measured in the night view, nothing changed on this note (review correction)",
+  "gap_note": "(written when Quay Street had lamps 10 m apart; with two columns about 34 m apart, 30 Nov, the mid-gap is about 17 m from either lamp and lit by the fill alone, darker than before) at 5 m from a lamp the ground sits at the cone edge, so the gap is lit by the fill alone; pool to gap is measured in the night view, nothing changed on this note (review correction)",
   "real_spacing_check": {
    "period_code": "BS 5489-3:1977 (the code side streets lit between 1977 and 1989 were laid out under; the 1989 edition set no spacing), group B5/6 (residential roads, 5 to 6 m mounting height): target spacing 34 m, plus or minus 10% (31 to 37 m)",
    "source": "Fotios and Robbins, Research note: Describing average illuminance for P-class roads, Lighting Research and Technology 52(8), 2020, describing the 1977 code; read 24 Nov 2026 (reality-check/RESEARCH.md L1)",

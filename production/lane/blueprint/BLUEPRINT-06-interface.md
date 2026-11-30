@@ -56,9 +56,8 @@ The minimal screen.
 
 Frank's notebook of people and events: the one place he sees where he stands.
 
-- Week inputs (30 Nov, item 3), the claim builder for pad players (CONTRADICTIONS X-7; blind chaos BF13; his pad ruling of 25 Nov 22:21, RULINGS on wip advisor 399): a claim builder on the pad: one person and one deed from the Ledger's people and deed list, marked true or invented; it feeds letters, sold facts, planted stories and rumours alike, so a pad player can make every claim a typist can.
+- Week inputs (30 Nov, item 3), the claim builder for pad players (CONTRADICTIONS X-7; blind chaos BF13; his pad ruling of 25 Nov 22:21, RULINGS on wip advisor 399): a claim builder on the pad: one person and one deed from the Ledger's people and deed list, marked true or invented; it feeds letters, sold facts, planted stories and rumours alike, so a pad player can make every claim a typist can. It is the same builder as 3.6.6's act menu (Ledger v2 L5.4), one builder, not two; true is offered only for what Frank holds in ink or pencil. Law 8. Rules: G24, G29. Stage 1 (the builder in talk); letters and planted stories at the stages STAGES.csv gives them.
 - Week inputs (30 Nov, item 3), the Ledger as an object (CONTRADICTIONS X-11; law 2, one life for every object; G13; blind chaos BF17): the Ledger is an object: lost, taken, thrown or burnt like any book. Frank starts a new one at once, keeping the Open page and the people he can recall; a finder reads it only as far as his shorthand allows. Law 2. Rules: G13. Stage 2 (searches and arrests take it, J2, R11).
- It is the same builder as 3.6.6's act menu (Ledger v2 L5.4), one builder, not two; true is offered only for what Frank holds in ink or pencil. Law 8. Rules: G24, G29. Stage 1 (the builder in talk); letters and planted stories at the stages STAGES.csv gives them.
 
 
 ### 6.2.1 People

@@ -38,7 +38,7 @@
   {
    "id": "before_nine",
    "at": "police_station",
-   "verb": "before nine the next morning",
+   "verb": "before nine the next morning (Ron's statement through the wall is there only if the bond holds; otherwise, or if Ron is dead, the line falls on Frank himself, no stand-in, and only the first two ways are open)",
    "keys": [
     {
      "way": "choice",
@@ -50,7 +50,7 @@
     },
     {
      "way": "watch",
-     "how": "let it stand: at nine Ron signs and goes in on remand to the end; only if the bond holds (Frank kept faith with him: the lessons, no betrayal); with no bond, or if Ron is dead, there is no statement through the wall and the line falls on Frank himself, no stand-in"
+     "how": "let it stand: at nine Ron signs and goes in on remand to the end (only when the bond holds: Frank kept faith with him, the lessons, no betrayal)"
     }
    ],
    "fail": null,

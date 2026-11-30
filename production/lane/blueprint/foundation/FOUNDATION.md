@@ -205,7 +205,7 @@ The real 1990 street, and what the map data holds. Residential roads were lit to
 
 | Road | Columns in data | Spacing in data | Against the code |
 |---|---|---|---|
-| Quay Street | 4 | about 12.5 m, alternating sides | his ruling of 24 Nov: about 34 m apart, checked by photo count; 4.1.1 reads that as two on its 48 m street; the data is stale |
+| Quay Street | 2 | about 34 m, east then west | his ruling of 24 Nov: about 34 m apart, checked by photo count; the data corrected 30 Nov (queue item 3) |
 | Quay Road, North Road, Chapel Lane, Coldstore Road | 18, 11, 8, 13 | 30 to 31.8 m between nearest columns | inside or just under 34 m less 10% depending on how staggered spacing is read; unverified |
 | Dock Road, Basin Road, Basin Top, Warehouse Row | 9, 9, 6, 9 | 40 to 41.6 m | longer than B5/6; if these are district roads (B8, 8 m columns) the spacing varied with width and the 5 m column is the wrong height; unverified |
 | Ginnel, yards' lane | 3, 2 | ginnel one at each end and one at the Chapel Lane crossing; the lane one at each end | no code figure found |

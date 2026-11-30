@@ -1525,7 +1525,7 @@
    "place": "bonfire_ground",
    "from": "18:30",
    "to": "22:00",
-   "days": "5 Nov 1990",
+   "days": "10 Nov 1990",
    "trades": [
     "shopper",
     "retired",
@@ -1533,7 +1533,7 @@
     "office",
     "shop_staff"
    ],
-   "src": "places.json bonfire_ground (440, 312), Mon 5 Nov 18:30 to 22:00, adults only; chosen counts",
+   "src": "places.json bonfire_ground (440, 312), Sat 10 Nov 18:30 to 22:00 (moved from Mon 5 Nov, 30 Nov), adults only; chosen counts",
    "provisional": true,
    "frame_min": 8,
    "frame_max": 18,
@@ -1551,7 +1551,7 @@
    "place": "fireworks_quay",
    "from": "19:15",
    "to": "20:15",
-   "days": "5 Nov 1990",
+   "days": "10 Nov 1990",
    "trades": [
     "shopper",
     "retired",
