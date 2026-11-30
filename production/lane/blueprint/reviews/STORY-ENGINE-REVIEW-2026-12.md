@@ -119,3 +119,46 @@ Should-fixes:
 18. The display date's one line goes into the end row when the item closes (carried in STATE.md); PT18's run line now says the close is told by whoever holds his deeds by week 4.
 
 Re-walked (PLAYTHROUGHS-2026-12.md section 4 and N12): PT1, PT8, N12, R1, R2: none breaks under the settled rules.
+
+## Re-check (30 November 2026, a fresh Opus 5.5 session)
+
+Verdict: FAIL. Still must-fix: must-fix 5, whose settling makes a sale signed from inside "not the walk-out", against his ruling of 25 November (RULINGS on wip: "Leaving Meridian or selling Mickey's: a short walk-out ending, chosen deliberately, asked twice") and BLUEPRINT-02's sale line (line 911: "taken it is the walk-out ending").
+
+Read on lane-2026-11 at 2e65aff2, from the files, not the Settlement: BLUEPRINT-03 3.1.2, 3.1.3, 3.1.4, 3.1.5 and 3.1.7 in full; BLUEPRINT-02 2.6.5's item 7 line, LH-07's item 7 line, C-340 and the sale line (911); BLUEPRINT-07 7.4 and 7.18 rule 1; BLUEPRINT-11 C-340; BLUEPRINT-12 G22; W, PLAYTHROUGHS and STATE.md; against canon.md and RULINGS.md on wip (read only), JAFAR-DECISIONS D1 to D18, SPINE-CARDS (fail-safes, calendar, S33 to S38, S46) and HEADERS L13, L14, L17 to L23.
+
+Must-fixes:
+1. Partly settled, the rest a should-fix. Rule 7 now keeps both guarantees (a holder, and a leak shown before the turn by the constable asking Pauline for the week-one sheets), "seen or not" and "told to him within the game hour" are gone, and it serves S33's fallback. Left: "it waits for Frank to be at the office" reads against 7.18 rule 1's own carrier clause; where Frank is kept from the office through the Thursday (in hospital from the Landing as N13 allows, or sleeping elsewhere, run R3 below), the act never plays, S35 lapses and the search plays on an unwatched tip. Fix: by 7.18 rule 1, the constable comes to where Frank is (the ward, the cells or another door included) and asks him for the sheets himself.
+2. Settled. "By the Thursday of game week 5" in rule 6, rule 7 (b), the Standard's lint and 2.6.5, with the check run under every reorder the list allows; this matches S35 and the calendar (week 5 is 12 to 18 November, the search Friday 16). 3.1.2's story-needs line keeps the frame's "by the end of week five" for the turn itself, which is the lane's own fail-safe wording and no contradiction.
+3. Settled. Rule 21 keeps the old man's funeral as Garbutt's Monday whenever he dies before it, of his chest or by play, as S46, the frame and L17 have it and D14 allows; G22's line says the same; N12's mend is struck. The provisional question goes to the lane as a question, not an overrule.
+4. Settled. Rule 18 now reads L13: with the book burnt or sunk, the missing book is a book with a page out, and the arrest, the cells and the night between play, the line falling by the bond (D12); "and handling" only where the office was not cleared.
+5. Not settled. The boat's bar is settled (held, remanded or in hospital he cannot reach it). The sale part now contradicts his ruling and BLUEPRINT-02 line 911: W line 8 and 3.1.4 say a sale signed from inside, asked twice, "is an ordinary sale, not the walk-out", and the game goes on to the counter at five with Mickey's no longer his (run R4 below). Fix: a sale agreed and signed through the solicitor at a legal visit, asked twice, is the walk-out ending as ruled: its full close and credits play from where he is, without the boat (the solicitor's envelope and the sign coming down standing for the landing; the landing's people read from ties as on the free road), then the title screen with the save kept (D10); say the same in 3.1.4, and make rule 20's "the walk-out is not offered" read "the boat is not offered".
+
+Should-fixes:
+1. Settled: rule 9 lifts the highest rival one rung a game day, each lift said within a game day.
+2. Settled: 7.4 reads "game week 6 (Act II's fifth week)", in step with 3.1.2's "the act's last week".
+3. Settled: rule 9 reads "and sends nobody to (rule 19)".
+4. Settled: "guaranteed once a cause exists" in 3.1.2 and 7.4; 3.1.2 line 45 lists the frame's and the checks' wording for the lane.
+5. Settled: rule 12 says two deaths in one chair inside two game weeks send the man by letter in place of the second-deep man.
+6. Settled: a bought Ellis keeps her chair, list and case, the search and the counter at five, in rule 6 and 2.6.5.
+7. Settled in rule 18 ("burnt or sunk"; a taken book read where its taker holds it). Nit: rule 6 still says "a burnt or taken book is itself what the call finds"; make it "a burnt or sunk book", a taken one sought where its taker holds it.
+8. Settled: the shown act serves S33's fallback.
+9. Settled: the licence's signs are shown but kept out of the ending part of Frank's reading.
+10. Settled: the rackets sign comes when the third principal holds one as fact.
+11. Settled: a static lint and a seeded bot test, each named.
+12. Partly settled: C-340 in BLUEPRINT-02 now names the rule and the decider (Ron's landing charge suspends nothing), but BLUEPRINT-11's C-340 index line (349) still says "a charge on the operator or a firm driver lets the council suspend"; bring it into line.
+13. Settled: "his decision 15 of 25 November".
+14. Settled: rule 11 and 3.1.3's economy line carry one wording.
+15. Settled: Danny's word read from the ladder, never a rung above; "Mickey" named.
+16. Settled: the constable reads him by the identification ladder; known, arrest at the brow and play goes on.
+17. Settled: "whatever his weeks came to".
+18. Settled as the fix asked: the display date's line is carried in STATE.md for the end row; PT18's run line is mended.
+
+Re-walked:
+- PT1 honest builder: holds. No holder tips; the records call falls by the Thursday under every legal order; the constable's ask is played at the counter with Frank called there; S35 on the Thursday evening, the search on Friday 16 November; the bond holds; signing first suspends the licence to Friday 30 November (C-340).
+- N12 old man killed in week 2: holds. Someone else is hit at the Landing (D14); his funeral is Garbutt's Monday (rule 21, S46, L17); the torch comes from his room.
+- R1 book and carbons burnt, office cleared: holds. The missing book is a confession (L13); arrest, cells and the night between play; the line by the bond; week one's morning falls; at five Frank's choice beside her charge sheet.
+- R2 honest, records call on a Saturday: holds. That start order is refused in data; every legal order reaches the records by the Thursday.
+- R3 (made here) Frank sleeps at the Widow's all of week 5 and never answers a call to the office; nobody on S35's list tips: holds only if rule 7 is read with 7.18 rule 1's carrier clause (the constable comes to his door and asks him); read as written ("waits for Frank to be at the office") the ask never plays, S35 lapses and the search (L13: arrested where he is found) plays on an unwatched tip. Should-fix under must-fix 1.
+- R4 (made here) remanded through Act III as PT19, Frank agrees a sale of Mickey's to the Widow at a legal visit in week 7, asked twice: breaks against the ruling. Under W it is "not the walk-out", so the counter at five and the close are read for a firm he has sold, while RULINGS and BLUEPRINT-02 line 911 make that sale the walk-out ending. Must-fix 5.
+
+No other new contradiction found with canon.md, RULINGS.md, JAFAR-DECISIONS (D10, D12, D14 checked), the frame, SPINE-CARDS or HEADERS. No em-dashes, italics or American spellings in the settled lines.
