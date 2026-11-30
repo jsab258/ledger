@@ -139,11 +139,66 @@ Rule: questions written first; primary sources only, read in full by this sessio
 
 ## 3. Routing (step 3)
 
-(written in step 3)
+Owners: the story lane (card and line rewrites are lane content, costed by the lane); the justice part (BLUEPRINT-02 2.6) and the economy part (BLUEPRINT-02 2.7, economy/), where the change is rule-level and the research settles it; him, for story, scope, people and money picks only (section 4). The content rule is fixed. Rows answered in section 1 (OR-01 to OR-03, OR-21, OR-22, OR-25, OR-26, OR-28, OR-29, OR-34, OR-42, OR-43, OR-45) need no routing; each is closed by the part named there.
+
+### Written into the blueprint by this item (rule-level, settled by the research)
+
+- BLUEPRINT-02 2.6.9, new line (OR-30, R2, R9): the arrest at the office search on the ground of the line's kind (a cover fare or a blank: false accounting, Theft Act 1968 s.17; a true line: suspicion of the duty offence, CEMA s.170(2)); a duty charge brought by Customs by the Commissioners' order through the duty officer on call.
+- BLUEPRINT-02 2.6.11, new line (OR-13, R7): no tape in 1990; the interview room as far as practicable, never the public front office; the caution before any question to a man who owns up, a volunteer included, and the duty solicitor offered; a volunteer free to sit in the front office and leave; the self-written statement's opening.
+- BLUEPRINT-CHANGELOG: one line for both.
+
+### Routed, with owner and the fix
+
+| No. | Owner | The fix (what the owner does) |
+|---|---|---|
+| OR-04 | rejected | The lane already plays one dawn in week 3 (S20's four simulated mornings, F3 and S21's fifth); week 7 owns five played mornings. The pack's summary was looser than the lane. No change. |
+| OR-05 | the story lane | Keep the three things (S41, S42, S43), each optional with its fail line, and tie them in time so the player cannot sweep the board cheaply: S42's night at the lease file and S43's Thursday night drive fall on nights the yard (S44, the week's heavy card) and the pacing rules already crowd, so two of three is the likely haul and all three costs a night of sleep or a man. The cut to one or two is his (P4). |
+| OR-06 | the story lane | Trim the Widow's gangland one-liners in her paper lines (CAST, side cards); keep scene 17's lines, which the strongest reading praises. Lean on her fear of a gate with nobody at it. |
+| OR-07 | the story lane | Agar's voice made brisk provincial commercial law, colder, less "one would"; scene 17's "One is not certain the committee can renew" and "One would expect any tenancy to be put in writing" rewritten in the lane's next line pass (scene 17 is a Frank-written scene, but these are Agar's lines, not Frank's). Texture without new people: a conveyancing practice thinning with the port, the cold-store road his way out (CAST, Agar). |
+| OR-08 | him (P1); then the story lane | The lane carries the recommended trade pending his word. |
+| OR-09 | him (P2); then the story lane | The lane carries the recommended grounding pending his word. |
+| OR-10 | the story lane | Danby's one line, his want and a tie to the spine (CAST-CHANGES A9 already owes the line). His trade can never be spoken (no children: CAST, Danby), so the tie is through the warehouse row he walks and Alison, the other friend. Rejected: cutting him from the ending (canon's four friends; D8). |
+| OR-11 | the story lane | One moment, early, of Danny's competence with Mickey's car or a word of feeling for Mickey (optional; S06 or S14). |
+| OR-12 | rejected | His rulings make Ellis bribable and courtable; the lane joins it to "moves only on paper" through her notebook (CAST, Ellis). |
+| OR-13 | the story lane, under 2.6.11's new line | Scene 14 and S37: Ellis cautions Ron before she reads him the entry and offers the duty solicitor (he refuses it in his own words); the interview room being painted stays as the reason, but the statement is taken in the custody area, not through the public front office; Ron, a volunteer, may sit the night on the front-office bench (lawful, R7); at nine Ellis lays the statement for signing at the custody desk, and Frank is there because he asked to see her (she wants his name on paper, which is her character). Rejected: the readers' tape interview room (not required in 1990, R7) and "I MAKE THIS STATEMENT OF MY OWN FREE WILL" as pre-PACE (it is PACE's own opening in Code C, R7, 1985 text unread). The caution's 1990 words are owed once read from the PC (section 2, unreached 3). |
+| OR-14 | the story lane, under 2.6.9's new line | Keep the Customs duty officer rung at home (consistent with s.145 and PACE applied to Customs, R2); his line names the charge (P6). The readers' claim that Customs did not charge at police stations has no source. |
+| OR-15 | the economy part and the story lane | The inspection's cause made legible: Mickey's is VAT-registered from its bigger years and was never cancelled, and the visit follows the change of owner (S47's letter says so in Hebblewhite's words: a new proprietor, the registration to be reviewed). Data: a fact on the firm's record (VAT-registered, since when) in the economy's firm row. Rejected: the threshold crossing inside seven weeks (impossible by the 1990 tests, R6) and the Inland Revenue (nothing supports it; Customs ties Act III to the Landing's duty case through one body). Pending: the 1990 rules on cancellation and a new owner (section 2, unreached 6); if they argue against, the advisor brings it back. |
+| OR-16 | settled; rent to him (P5) | Tariff kept (R1: nothing argues against his ruling; 80p is its minimum short hop). Ellis's £800 kept (R3: two to two and a half weeks of a sergeant's pay; reachable by a growing firm in week 5). The £14 pawn kept (R8). The rent: P5. |
+| OR-17 | the story lane | Night one shows what the carbon serves, in the lane's own grammar of things seen: following the van (scene 03's option) ends at the dark warehouse with its doors open long enough to show cased cigarettes in a foreign hand, or the old firm's man pays Ron's cut in a carton of the same (tobacco is allowed); the line the man reads ("boarding house, cold-store road, 2.10") is then legibly the route a van with no lights must avoid. Canon's envelope stays a copy of the night's fares. Pending: the charge's name (P6). |
+| OR-18 | the story lane | F5 bears on the dilemma: fetched by Frank, tonight's red-book line reads F.N. (S38 already writes it), and that line counts with the pen-and-watch conditions as standing with Ron for a cheaper way ("Then that one's yours" opens "If it's you that's found it. I'd hear you."). A card rule, the lane's to word; no ruling changes. |
+| OR-19 | the story lane | An earlier sign of the watch: Ron's bare wrist in lesson one or lesson five (scene 07 or 12), and his "Mickey liked to be early" said once before the night, against a clock; Hal Metcalfe, who "knows who pawned the watch" (CAST), can say it at Rita's in week 4 or 5 if asked. The 2 am knock stays; it is then a lead, not a guess. |
+| OR-20 | the story lane | Plant the leads before the night: the fuse box under car two's dash shown in a lesson (Ron: "Mickey's tail lamp's on its own fuse"), and Wardell seen smoking on the station's back step on the hour in week 5 (the leak's day, S35). |
+| OR-23 | the story lane, pending research | Keep Saturday 10 November (D11; CONTRADICTIONS 4a) until a 1990 local paper's notice is read from the PC (P7). |
+| OR-24 | the story lane | Brenda's line kept, with the plant: Ron's magnetic L-plate left on the boot after the night between, seen in S39's empty-door drive, so "With an L on it" reads as Frank's grief, not a law slip. |
+| OR-27 | the story lane (next playthrough pass) | Rejected as a fault (reachable on paper, PT1); the lane walks the Kingdom's better turn to the close as a named run so the claim has a run behind it. |
+| OR-30 | the justice part (written above) and the story lane | S36's "Arrested for false accounting" reads by the line's kind (2.6.9's new line). The rest rejected: the fail-safes are his light spine and D14; a drifter's run is PT8. One addition for the lane: at Grace's (S46) a drifter may keep his coat on and leave, and the room says so to his face, so he is summoned, never seated. |
+| OR-31 | the blueprint (stage 1 build note) | G01's working values for rumour (FX4), already carried by item 7; no new rule. |
+| OR-32 | the blueprint, BLUEPRINT-06 (talk) | One line owed by the talk part's next pass: when a hearer agrees to terms with a condition in them, he says the terms back in plain words before the agreement is remembered (the agreement is the act; the condition is its term). Within 6.x's "only a plain yes is taken". |
+| OR-33 | rejected | The lane's scene 04 has no timer. |
+| OR-35 | rejected | His rulings settle it (section 1). |
+| OR-36 | the story lane (next playthrough pass) | The honest firm's Act III mornings walked as a named run, beside PT1. |
+| OR-37 | the story lane | A ghost route at the yard: knowing the night (Julie's or Ada's call, or the drivers' talk), Frank empties the yard before the lift (cars parked out of the Hook, the gate key off Kevin's fob), and Fewson's tenner buys nothing; the town tells it as Frank's. A card field (Routes), already owed by item 7. |
+| OR-38 | the story lane | The sign that her favours are debts, before S45: her first look (S16) prices a small kindness at the gate ("That's one"), so the haddock's price later is known. |
+| OR-39 | him (P3); then the story lane | The five Frank-written scenes are his kept texts. |
+| OR-40 | the story lane | One or two speakers at Grace's given a messier, ordinary rhythm (Garbutt's go-between, Grace herself), so the sharp lines cut harder; Frank's lines untouched (P3). |
+| OR-41 | rejected | Taste; Frank is an authored lead with mixed lines (RULINGS 1 Oct). |
+| OR-44 | the story lane and place | Shown, never said: the Hook's people skew old (the casting's ages already run 18 to 90 with no children), the closed school is the only school, and empty terraced houses with their windows boarded stand on the rows; no line ever names children or families. Within the content rule (canon). |
+| OR-46 | the story lane | S57's ally version kept brisk. |
+| item 7's funeral gap | the story lane | Carried from item 7 (his only if he disagrees): one line for why an early death's funeral waits for Garbutt's Monday (the body held at the coroner's while the Landing's matter runs). |
 
 ## 4. His picks, for the advisor's page (step 4)
 
-(written in step 4)
+Never sent to him from here. Each is one line with a recommendation, for the advisor to put on his page; the item carries on with the recommended option marked pending his word.
+
+- P1 (people, OR-08). Garbutt's trade: a haulage broker on the dock road whose lorries carry for all three firms (stalemate is his order book; a winner brings its own lorries), a scrap factor, or a ward councillor? Recommended: the haulage broker.
+- P2 (people, tone, OR-09). The Man in Black: keep him as written, ground him as a known local fixture (a retired coffin bearer the Hook knows by sight, his marks said to the man beside him rather than to the room), or cut him? Recommended: ground him.
+- P3 (his kept scenes, OR-39). Frank's self-explaining lines in the kept scenes 14 and 17 ("Nobody came down to that boat for me, Ron. Five weeks I've wanted somebody to." and the "twenty-three fifty and nobody" speech at Grace's): keep, or let the story lane cut each by half, keeping "I'd an arm that wouldn't ask"? Recommended: cut by half.
+- P4 (story shape, OR-05). Week 6's three things for Grace's: keep three, each optional and tied in time by the lane; cut Danny's man (two left); or one contested prize? Recommended: keep three, tied in time.
+- P5 (money, OR-16, R8). The office and flat at £18 a week, below England's 1990 council rent for a home alone (£23.36): keep it as Mickey's old lease, with Agar's letters naming the new rent at the lease's renewal, or raise it to about £25? Recommended: keep £18 as the old lease. His ruling stands meanwhile.
+- P6 (story wording, OR-14, OR-17, R2). Ron's and Frank's charge: keep "conspiring to evade the duty", or use the 1990 charge's own words, "knowingly concerned in the fraudulent evasion of duty" (CEMA 1979 s.170(2))? Recommended: the 1990 words.
+- P7 (carried from item 7, his only if he disagrees, OR-23). The display on Saturday 10 November, the night before Remembrance Sunday, against the readers' 3 or 5 November, still unread at source: keep Saturday 10 November until a 1990 local paper is read from the PC? Recommended: keep.
+
+Not his (each answered by his rulings or decided within them, so not for his page): the tariff (kept, R1), Ellis's £800 (R3), the Landing's gun (D14), Ron's walk-in and silence (D12, D13), the friends' rule (D8), who can die (canon; his decision 8 of 25 Nov), the content rule (fixed).
 
 ## 5. Fresh review (step 5)
 
