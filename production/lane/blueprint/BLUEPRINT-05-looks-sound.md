@@ -276,6 +276,8 @@ The street heard; sound carries the town's eyes. CC0 only (D26).
 
 Spoken lines.
 
+- Week inputs (30 Nov, item 3): speaking into a microphone comes later, with the voices in the loops (his pick of 25 Nov 20:19; RULINGS on wip speech line); it is designed and built with the voice work, never in stages 1 to 3 (3.6.8; FOUNDATION C13, deferred; UNREAL-NEEDS C13).
+
 
 ### 5.6.1 Cast voices
 

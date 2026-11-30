@@ -238,6 +238,7 @@ No stats, no difficulty ladder: assists only (seeing assist, hints, aim of drivi
 
 - How it works: Nothing forces Frank out, sleeping is a skip never a need, and waiting is a key that offers 'wait until' each known appointment (the landing at ten, Ada's pot at nine, the shift at half past five). A wait or a sleep always stops for what the town has for him, a man at the door, a message or a constable. No lateness fail inside a window of at least 2 game hours; under the ruled clock every timed step is known at least 5 game hours (10 real min, two walking crossings where it was one) before it opens (recomputed for the 48-minute day, his ruling of 24 Nov).
 - Standard: ER-JOB-04; never force waiting (Study 17) Test: S: the week of waits
+- Week inputs (30 Nov, item 3): an open free-text box (on a pad or a keyboard) and any open standing talk freeze every timer, windows and waits included (3.6.8; law 8); talk on the move keeps RT2-20 and offers suggested lines only. Stage 1.
 - Week inputs (30 Nov, item 3): a hospital stay is a wait under this part (1.3.9, CHECK3-EXPERIENCE X-34): it stops for a card or appointment in its window, the carrier comes to the ward or calls it, and Frank may leave hurt. Law 5, law 6. Stage 1.
 - Depth audit (30 Nov, 2b.12): the known appointments "wait until" offers are the appointment obligations a talk agreed (6.2.3's depth audit line): each with its person, landmark and window, kept or missed at the window's end by law 5's rule. Law 5; Rules: G04; R17 absorbed; stage 1.
 - Source: DESIGN §4, §6 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §4 (ER-JOB-04), §6; GAME-DESCRIPTION-COPY-2 §34; DEFINITIONS CLK-04
@@ -305,7 +306,7 @@ How fast a game hour passes in real time.
 
 ### RT2-20 The clock in moving talk
 
-- How it works: The clock stops in talk only when Frank is standing and the talk screen is up. Talk staged while walking or driving (a fare's talk, a sit-down in the cab, a witness walked with) runs the clock at its rate and the world goes on: lines show as subtitles, choices as suggested lines, and Frank or the car keeps moving. A witness stopped with 'Oi!' and talked to is standing talk, so the clock and her walk stop. Pass: clock read before and after every talk.
+- How it works: The clock stops in talk only when Frank is standing and the talk screen is up. Talk staged while walking or driving (a fare's talk, a sit-down in the cab, a witness walked with) runs the clock at its rate and the world goes on: lines show as subtitles, choices as suggested lines, and Frank or the car keeps moving. A witness stopped with 'Oi!' and talked to is standing talk, so the clock and her walk stop. Pass: clock read before and after every talk. Week inputs (30 Nov, item 3): in moving talk the typing box does not open while the car moves; suggested lines are picked with keys or buttons the drive leaves free, and to type the player stops the car himself, which makes it standing talk (3.6.8; CHECK3-EXPERIENCE X-35).
 - Standard: see DEFINITIONS-2026-11-21.md, design pass 3 (run 4), RT2-20 Test: B (bot), as written under RT2-20
 - Source: design pass 3, RT2-20 (DECIDED by the design proof, for him to overturn). Designed in: DEFINITIONS RT2-20; GAME-DESCRIPTION-COPY-2 §28; RT-18
 - Status: decided. Coverage row: RT2-20. Conflicts settled: C-151.

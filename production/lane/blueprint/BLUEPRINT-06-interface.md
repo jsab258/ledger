@@ -56,6 +56,8 @@ The minimal screen.
 
 Frank's notebook of people and events: the one place he sees where he stands.
 
+- Week inputs (30 Nov, item 3), the claim builder for pad players (CONTRADICTIONS X-7; blind chaos BF13; his pad ruling of 25 Nov 22:21, RULINGS on wip advisor 399): a claim builder on the pad: one person and one deed from the Ledger's people and deed list, marked true or invented; it feeds letters, sold facts, planted stories and rumours alike, so a pad player can make every claim a typist can. It is the same builder as 3.6.6's act menu (Ledger v2 L5.4), one builder, not two; true is offered only for what Frank holds in ink or pencil. Law 8. Rules: G24, G29. Stage 1 (the builder in talk); letters and planted stories at the stages STAGES.csv gives them.
+
 
 ### 6.2.1 People
 
@@ -191,7 +193,7 @@ Typing, suggested lines, the game's own decision lines, Leave always there.
 
 ### 6.7 Talk screen
 
-- How it works: The player types or picks suggested lines (Tab on a keyboard, shown at once on a pad; about 4 words each); every decision is the game's own yes or no, only a plain yes is taken, and what cannot be undone asks twice. Typing never moves Frank, the clock stops in talk, Leave is always offered, and no talk scene runs 60 s without a choice or control. Each typed line is read into at most one of RT-14's ten acts (question, agree, refuse, offer, threat, promise, claim, insult, small talk, leave) with its nouns, the same shape the act menu builds, so typists and pad players make the same acts (3.6.6's act menu, the pad ruling of 25 Nov 22:21); whatever its form (repeated, very long, in another language, nonsense) it is answered in character, in English, by the speaker's temper, each person's patience runs out by temper and ends the talk, and the oddity is remembered like any act (R20, absorbed).
+- How it works: The player types or picks suggested lines (Tab on a keyboard, shown at once on a pad; about 4 words each); every decision is the game's own yes or no, only a plain yes is taken, and what cannot be undone asks twice. Typing never moves Frank, the clock stops in talk (an open typing box, on a pad or a keyboard, freezes every timer: 3.6.8), Leave is always offered, and no talk scene runs 60 s without a choice or control. Each typed line is read into at most one of RT-14's ten acts (question, agree, refuse, offer, threat, promise, claim, insult, small talk, leave) with its nouns, the same shape the act menu builds, so typists and pad players make the same acts (3.6.6's act menu, the pad ruling of 25 Nov 22:21); whatever its form (repeated, very long, in another language, nonsense) it is answered in character, in English, by the speaker's temper, each person's patience runs out by temper and ends the talk, and the oddity is remembered like any act (R20, absorbed).
 - Standard: ER-TALK-03, 05, 06 Test: S: typing never moves Frank; Leave always offered
 - Source: DESIGN §11 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §11 ER-TALK-03, ER-TALK-05, ER-TALK-06; DEFINITIONS-2026-11-21 §RT-14; RULINGS 1 Oct; PARTS-TREE 6.7
 - Status: decided. Coverage row: 6.7.
