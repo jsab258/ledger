@@ -169,3 +169,20 @@ No other new contradiction found with canon.md, RULINGS.md, JAFAR-DECISIONS (D10
 - Must-fix 1's remainder (R3): rule 7's shown act now follows 7.18 rule 1's carrier clause: the card calls Frank to the office inside the Thursday, and where he does not or cannot come, the constable comes to where Frank is (the ward, the cells or another door) and asks him for the sheets himself. R3 re-walked: the constable asks at the Widow's door; the leak is watched; S35 wakes; no break.
 - BLUEPRINT-11 line 349's C-340 summary now matches BLUEPRINT-02 (any charge on the operator; a firm driver only for a deed done driving a firm car for hire).
 - Rule 6: "burnt or taken" now reads "burnt or sunk", a taken book read where its taker holds it (rule 18).
+
+## Third check (30 November 2026, a fresh Opus 5.5 session)
+
+Verdict: PASS. Must-fix 5's sale part and the three small points are settled; no new contradiction found.
+
+Read on lane-2026-11 at 9dd134d9, from the files, not the Second settlement: W-THE-WALK-OUT-2026-12.md in full; BLUEPRINT-03 3.1.4's walk-out line and 3.1.7 rules 6, 7 and 20; BLUEPRINT-07 7.18 rule 1; BLUEPRINT-02 C-340 (line 1507) and the sale line (911); BLUEPRINT-11's C-340 line (349); against RULINGS.md and canon.md on wip (read only), SPINE-CARDS and scenes/HEADERS (searched for the walk-out, the sale and the turn; L23's note keeping Burn Both's last boat apart).
+
+- Must-fix 5, the sale: settled. W's "Not offered", 3.1.4 and rule 20 now agree that a sale agreed and signed through the solicitor at a legal visit, asked twice, is the walk-out ending, with its full close and credits from where he is, without the boat, then the title screen with the save kept (D10). This matches his ruling of 25 Nov ("Leaving Meridian or selling Mickey's: a short walk-out ending, chosen deliberately, asked twice") and BLUEPRINT-02 line 911 ("taken it is the walk-out ending"). The boat stays closed while he is held, remanded or in hospital, which is reach, not a cap. Rule 20 reads "the boat is not offered, and a sale through the solicitor is the walk-out".
+- Must-fix 1's remainder (R3): settled. Rule 7's shown act now follows 7.18 rule 1 as written there (call him inside the window; if he does not come and the carrier can move, the carrier comes to where he is): the constable comes to the ward, the cells or another door and asks Frank for the sheets himself.
+- BLUEPRINT-11's C-340 line: settled. It now says any charge on the operator, and on a firm driver only for a deed done driving a firm car for hire, at most a fortnight, "the licence stands" read as not revoked, as BLUEPRINT-02's C-340 text has it.
+- Rule 6's book: settled. It reads "a burnt or sunk book", a taken book read where its taker holds it (rule 18), in step with rule 18.
+
+Re-walked:
+- R3, Frank at the Widow's all of week 5, nobody on S35's list tips: the records call falls by the Thursday; the card calls him to the office; he does not come; the constable comes to the Widow's door and asks him for the week-one sheets; the leak is watched; S35 wakes; the search on Friday 16 November. Holds.
+- R4, remanded through Act III as PT19, a sale of Mickey's to the Widow agreed at a legal visit in week 7, asked twice (the buyer's paper; the solicitor's question): the sale is the walk-out; the solicitor brings the paper and the envelope to the visiting room, the sign comes down on Quay Street, the landing's people are read from ties where they would be that morning, then the close, credits and title screen with the save kept. Holds against the ruling and line 911.
+
+Nit, not failing: W's general "The close" section still words its example and its "no return" reason for the boat road ("a man on the morning boat", "because Frank has left it"); when the lane adopts the scene, let the close's reason read "because the game has ended by his choice" so it covers the sale from inside too. No em-dashes, italics or American spellings in the changed lines.
