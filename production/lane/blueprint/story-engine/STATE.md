@@ -5,8 +5,8 @@ Started 30 Nov 2026 23:07 (Swiss time) by a night cloud job (Opus 5.5). Brief: p
 Allowance at start: 33% at 22:53 (newest reading, the whole account's).
 
 Steps:
-1. Engine rules into BLUEPRINT-03 (3.1) and BLUEPRINT-12 (G22, G30): in hand.
-2. The G30 calendar and the display date read at source: next.
+1. Engine rules into BLUEPRINT-03 (3.1.7, 3.1.2, 3.1.3, 3.1.5) and BLUEPRINT-12 (G22), with BLUEPRINT-02 (C-340, LH-07, 2.6.5), BLUEPRINT-07 (7.4, 7.11, C-343), BLUEPRINT-11, the frame and HEADERS L06: done 1 Dec.
+2. The G30 calendar and the display date read at source: in hand.
 3. W, the walk-out: open.
 4. The PT and N playthroughs re-run: open.
 5. Fresh review: open (run by the night job).

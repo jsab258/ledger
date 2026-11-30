@@ -4,6 +4,8 @@ Written 24 November 2026; revised the same day for phase 2 (the story on paper) 
 
 Amended 30 November 2026 (design queue item 6) for his rulings of 29 November: Ron walks in at the night between only if the bond holds, else the line falls on Frank, no stand-in; Ron's amends after the pen; the Landing's gun on every path with who is hit following the night; the first hour on the lane's timing. The older lines they replace are kept in section 9 as history, marked replaced.
 
+Amended 1 December 2026 (design queue item 7): section 6's sentence on the slowed clock for authored rides is struck (C-343; blueprint 7.13's RT-18 line and 3.1.7). The engine rules under the cards are blueprint 3.1.7.
+
 ## For Jafar: the story on one page
 
 What Frank wants. Frank Nowak steps off the ferry with £23.50 and a dead uncle's cab office. On his first night he tells Ron: by Christmas every night fare, every door and every quay on the Hook goes through Mickey's, and when people say Mickey's they will mean him. He wants to be somebody, fast.
@@ -402,7 +404,7 @@ PROPOSED; not yet in the blueprint. A small scheduler over a pool of authored be
 
 Each beat is a card (paper/SPINE-CARDS.md): its conditions in world state, its weight, a shape card of seven fields (opening, turn, ending, action, place, company, mood), who can carry it and a fallback, and the sign shown before it lands.
 
-- Pacing. After Act I something reaches Frank at least once in every fifteen game hours (thirty real minutes). Act II runs in at least four stages of at most five game days (four real hours), each ending in a change he can see on the board. At most one heavy beat a game week, a rest or a funny beat after each, and at least two and a half game days (two real hours) between two heavy beats. A slow player's gaps fill with side stories. On an authored ride the game clock slows to the pace of the talk.
+- Pacing. After Act I something reaches Frank at least once in every fifteen game hours (thirty real minutes). Act II runs in at least four stages of at most five game days (four real hours), each ending in a change he can see on the board. At most one heavy beat a game week, a rest or a funny beat after each, and at least two and a half game days (two real hours) between two heavy beats. A slow player's gaps fill with side stories. (Struck 1 Dec 2026 by design queue item 7, C-343: no special clock; an authored ride is moving talk under the blueprint's RT2-20, the clock running at its rate; where a scene needs time to stand still the car stops and the talk becomes standing talk.)
 - The week's aim. The Ledger always holds the week's aim in its speaker's words and, beneath it, one named next thing (who, where, what for). No markers.
 - No repeats. Neighbouring beats differ on at least three of the seven shape fields; no beat plays twice.
 - Late, absent, or the carrier is gone. Every main beat has a second way in: the old firm's man brings the ask to the door; if car three sits a day, Danny moves it and tells it his way. The simulation may take away only who is alive, who knows what, who is where, who will talk, and how the law stands.

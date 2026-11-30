@@ -38,7 +38,7 @@ Three rules apply to every header, and are not repeated in each:
 
 ## L06 Six minutes in car two
 - Variants: Danny dead: Fewson walks in as in the hospital fallback, priced higher (decision 30). If he holds a name for Danny's death, true or planted, his offer is for the name; a name given is a deed against that man.
-- Note: the ride's six minutes and the game clock are queue item 7's (C-343); the scene stands.
+- Note (item 7, 1 Dec, C-343): no special clock. The ride is moving talk under RT2-20 and the evening moves on while Danny drives; his "six minutes" is his own boast, not the clock. The scene's sentence that the clock slows is not played; the scene text stands.
 - Routes: present (ghost, walk and do not get in; talker, the four answers; schemer, a lie about Mickey's letter).
 
 ## L07 Lesson one
