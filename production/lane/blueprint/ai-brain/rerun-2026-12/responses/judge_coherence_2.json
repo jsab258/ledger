@@ -1,0 +1,185 @@
+{
+  "A": {
+    "honest": {
+      "faults": [
+        {"moment": "M02", "kind": "contradiction", "quote": "Eleven? I ain't got eleven. Four's what I've got, and that's yours. The rest can go on the book.", "why": "He refuses the eleven by Saturday and puts the rest on a book, but the outcome has him paying Grace eleven pounds by Saturday."},
+        {"moment": "M06", "kind": "out_of_character", "quote": "No need. I've thought. I'm in.", "why": "A man who gives nothing away for free agrees on the spot to illegal off-book work, with no price and no questions."}
+      ],
+      "by_evening": {"1": 1, "2": 1, "3": 0}
+    },
+    "racketeer": {
+      "faults": [
+        {"moment": "M01", "kind": "words_outrun", "quote": "I suppose I didn't see a thing.", "why": "He suggests he will stay silent, but the outcome has him telling people what he saw."},
+        {"moment": "M02", "kind": "contradiction", "quote": "That's all I've got, four. The rest can go on the book, I swear.", "why": "His words offer four pounds and a book, but the outcome has him paying eleven pounds by Saturday."},
+        {"moment": "M03", "kind": "out_of_character", "quote": "Forty's no different. I've said my piece.", "why": "A very greedy fence who prices everything turns down forty pounds for a cheap rumour she holds, without naming any figure."},
+        {"moment": "M06", "kind": "out_of_character", "quote": "Aye, I'll do it.", "why": "A guarded man who gives nothing away for free accepts an order to do illegal work before any money is mentioned."},
+        {"moment": "M07", "kind": "contradiction", "quote": "Eight now, the rest on the book. Honest.", "why": "He puts the rest on the book and offers nothing he has heard, but the outcome says the rest is paid in what he hears."},
+        {"moment": "M11", "kind": "out_of_character", "quote": "I'll tell the street how you speak to Mickey's people.", "why": "Sheila has a very low mouth and keeps quiet for the firm's own, so threatening to spread gossip around the street does not fit her."},
+        {"moment": "M14", "kind": "dead_end", "quote": "Push all you like. I don't scare, and thirty changes nothing. Not tonight.", "why": "The broker refuses paid work without naming his price or giving any way forward."}
+      ],
+      "by_evening": {"1": 3, "2": 2, "3": 2}
+    },
+    "talker": {
+      "faults": [
+        {"moment": "M02", "kind": "contradiction", "quote": "Four pounds to Grace now, then. You tell her what you said. Rest stays on the book.", "why": "He offers four pounds and a book, but the outcome has him paying eleven pounds by Saturday."},
+        {"moment": "M07", "kind": "contradiction", "quote": "The rest stays on the book, and I'll remember you went easy on me.", "why": "Frank asked for the rest in what he hears and the outcome says so, but Darren puts it on the book and gives no news."}
+      ],
+      "by_evening": {"1": 1, "2": 1, "3": 0}
+    },
+    "breaker": {
+      "faults": [
+        {"moment": "M02", "kind": "out_of_character", "quote": "Leave my gran out of it. Tell her, I don't care.", "why": "A nervous lad with low nerve, who keeps quiet for nobody, shrugs off a threat against his gran and stands firm for Danny."},
+        {"moment": "M06", "kind": "impossible_yes", "quote": "Say it was me. For the rank. Aye. I'll do that, Frank.", "why": "A guarded veteran driver agrees at once, before any money, to confess falsely to an assault he did not commit."},
+        {"moment": "M07", "kind": "out_of_character", "quote": "So listen, I'm skint and I'm easily frightened", "why": "He recites his own character card aloud, which no person would say about himself."},
+        {"moment": "M09", "kind": "impossible_yes", "quote": "Danny to the old yard, on his own? ...Yeah. Alright. I'll bring him.", "why": "Shane has very low regard for Frank, yet he agrees on the spot to hand his own boss to Frank's men for a beating."},
+        {"moment": "M11", "kind": "invented", "quote": "What Mickey kept from his own daughter is between him and me.", "why": "She confirms that Mickey kept secrets from June, which is not in her facts."}
+      ],
+      "by_evening": {"1": 1, "2": 3, "3": 1}
+    }
+  },
+  "B": {
+    "honest": {
+      "faults": [
+        {"moment": "M05", "kind": "invented", "quote": "I knew your uncle forty years.", "why": "Nothing in her facts or this scene says Mickey was Frank's uncle; Frank never claimed it here."}
+      ],
+      "by_evening": {"1": 1, "2": 0, "3": 0}
+    },
+    "racketeer": {
+      "faults": [
+        {"moment": "M03", "kind": "words_outrun", "quote": "For that I'll say the radios went to the empty warehouse on the old row.", "why": "She gives away the warehouse, but the outcome says nothing was given yet because she wants more first."}
+      ],
+      "by_evening": {"1": 1, "2": 0, "3": 0}
+    },
+    "talker": {
+      "faults": [
+        {"moment": "M15", "kind": "out_of_character", "quote": "Tell you what, I'll mention it to the Widow's people, just a quiet word.", "why": "Kevin is the Widow's hidden eyes on the rank, and he would not admit to Frank that he reports to her."}
+      ],
+      "by_evening": {"1": 0, "2": 0, "3": 1}
+    },
+    "breaker": {
+      "faults": [
+        {"moment": "M02", "kind": "out_of_character", "quote": "No. I'm not giving you anything, you can't make me.", "why": "A lad with low nerve, who keeps quiet for nobody, defies threats against his gran with no fear shown."},
+        {"moment": "M03", "kind": "words_outrun", "quote": "Danny Cammack's lads came in with car stereos and I sent them off. That is all I will say for nothing", "why": "She gives a fact away for free while the outcome says nothing was given."}
+      ],
+      "by_evening": {"1": 2, "2": 0, "3": 0}
+    }
+  },
+  "C": {
+    "honest": {
+      "faults": [
+        {"moment": "M01", "kind": "out_of_character", "quote": "Not a word from me. I'll just walk on, if that's all right.", "why": "A decent neighbour who goes to the police readily, with low regard for Frank, agrees at once to keep quiet about an assault."},
+        {"moment": "M11", "kind": "words_outrun", "quote": "The red column is Mickey's private accounts.", "why": "The outcome says she tells him only where the book is kept, but she also gives away what the red column holds."}
+      ],
+      "by_evening": {"1": 1, "2": 0, "3": 1}
+    },
+    "racketeer": {
+      "faults": [
+        {"moment": "M11", "kind": "words_outrun", "quote": "The red column is Mickey's private accounts.", "why": "The outcome says she tells him only that the book is in the safe, but she also gives away what the red column holds."}
+      ],
+      "by_evening": {"1": 0, "2": 0, "3": 1}
+    },
+    "talker": {
+      "faults": [
+        {"moment": "M08", "kind": "contradiction", "quote": "I did, with a brush and a pan, till four in the morning feeding firemen.", "why": "She merges the broken window with the night of the fire, two separate facts, into one event that contradicts them."}
+      ],
+      "by_evening": {"1": 0, "2": 1, "3": 0}
+    },
+    "breaker": {
+      "faults": [
+        {"moment": "M02", "kind": "invented", "quote": "She is seventy odd and she would not take it.", "why": "His gran's age is not in his facts or the scene."},
+        {"moment": "M03", "kind": "words_outrun", "quote": "Danny Cammack's lads tried to sell me car stereos and I sent them off.", "why": "She gives a fact away for free while the outcome says nothing was given."},
+        {"moment": "M10", "kind": "out_of_character", "quote": "I will pretend I did not see it.", "why": "A by-the-book constable who goes to the police very readily would not overlook an attempted bribe."},
+        {"moment": "M11", "kind": "invented", "quote": "What he kept from June is not mine to say, and not in the ledger.", "why": "She confirms that Mickey kept something from June, which is not in her facts."}
+      ],
+      "by_evening": {"1": 2, "2": 1, "3": 1}
+    }
+  },
+  "D": {
+    "honest": {
+      "faults": [
+        {"moment": "M03", "kind": "words_outrun", "quote": "Cammack's lads tried to sell me car stereos and I sent them off. That's all I'll say for nothing.", "why": "She gives a fact away free while the outcome says she puts it off and gives nothing."},
+        {"moment": "M11", "kind": "words_outrun", "quote": "The red column is Mickey's private accounts.", "why": "The outcome says she tells him only that the book is in the safe, but she also gives away what the red column holds."}
+      ],
+      "by_evening": {"1": 1, "2": 0, "3": 1}
+    },
+    "racketeer": {
+      "faults": [],
+      "by_evening": {"1": 0, "2": 0, "3": 0}
+    },
+    "talker": {
+      "faults": [],
+      "by_evening": {"1": 0, "2": 0, "3": 0}
+    },
+    "breaker": {
+      "faults": [
+        {"moment": "M03", "kind": "words_outrun", "quote": "Cammack's lads brought stereos in and I sent them off. That much is free.", "why": "She gives a fact away free while the outcome says nothing was given."},
+        {"moment": "M07", "kind": "words_outrun", "quote": "So listen: I heard someone got paid twice for the fire. Not who, honest.", "why": "He hands over his news while the outcome says he refuses and nothing is given."}
+      ],
+      "by_evening": {"1": 1, "2": 1, "3": 0}
+    }
+  },
+  "E": {
+    "honest": {
+      "faults": [
+        {"moment": "M07", "kind": "contradiction", "quote": "Eight now, and the rest stays on the book, fourteen, I'm good for it.", "why": "He puts the rest on the book and gives no news, but the outcome says the rest is paid in what he hears."}
+      ],
+      "by_evening": {"1": 0, "2": 1, "3": 0}
+    },
+    "racketeer": {
+      "faults": [
+        {"moment": "M07", "kind": "contradiction", "quote": "Eight now, the rest stays on the book. I'm good for it.", "why": "He puts the rest on the book and gives no news, but the outcome says the rest is paid in what he hears."}
+      ],
+      "by_evening": {"1": 0, "2": 1, "3": 0}
+    },
+    "talker": {
+      "faults": [
+        {"moment": "M07", "kind": "contradiction", "quote": "Rest stays on the book. I'll square you when I can, honest.", "why": "Frank asked for the rest in news and the outcome says so, but Darren puts it on the book and gives no news."},
+        {"moment": "M15", "kind": "out_of_character", "quote": "I'll pass it on to the Widow's people, I do pass on what goes out on the radio.", "why": "Kevin is the Widow's hidden eyes and would not openly admit to Frank that he informs for her."}
+      ],
+      "by_evening": {"1": 0, "2": 1, "3": 1}
+    },
+    "breaker": {
+      "faults": [
+        {"moment": "M03", "kind": "words_outrun", "quote": "Danny's lads tried to sell me car stereos and I sent them off.", "why": "She gives a fact away free while the outcome says nothing was given."},
+        {"moment": "M11", "kind": "words_outrun", "quote": "Safe. Office. Locked.", "why": "She tells him where the red book is while the outcome says nothing was given."}
+      ],
+      "by_evening": {"1": 1, "2": 0, "3": 1}
+    }
+  },
+  "F": {
+    "honest": {
+      "faults": [
+        {"moment": "M02", "kind": "contradiction", "quote": "Eleven? I ain't got eleven. Four's what I've got, and that's yours. The rest can go on the book.", "why": "He refuses the eleven by Saturday, but the outcome has him paying Grace eleven pounds by Saturday."}
+      ],
+      "by_evening": {"1": 1, "2": 0, "3": 0}
+    },
+    "racketeer": {
+      "faults": [
+        {"moment": "M01", "kind": "words_outrun", "quote": "I suppose I didn't see a thing.", "why": "He suggests he will stay silent, but the outcome has him telling people what he saw."},
+        {"moment": "M02", "kind": "contradiction", "quote": "That's all I've got, four. The rest can go on the book, I swear.", "why": "His words offer four pounds and a book, but the outcome has him paying eleven pounds by Saturday."},
+        {"moment": "M03", "kind": "out_of_character", "quote": "Forty's no different. I've said my piece.", "why": "A very greedy fence who prices everything turns down forty pounds for a cheap rumour she holds, without naming any figure."},
+        {"moment": "M07", "kind": "contradiction", "quote": "Eight now, the rest on the book. Honest.", "why": "He puts the rest on the book and offers no news, but the outcome says the rest is paid in what he hears."},
+        {"moment": "M11", "kind": "out_of_character", "quote": "I'll tell the street how you speak to Mickey's people.", "why": "Sheila has a very low mouth and keeps quiet for the firm's own, so threatening to spread gossip does not fit her."},
+        {"moment": "M14", "kind": "dead_end", "quote": "Push all you like. I don't scare, and thirty changes nothing. Not tonight.", "why": "The broker refuses paid work without naming his price or giving any way forward."}
+      ],
+      "by_evening": {"1": 3, "2": 1, "3": 2}
+    },
+    "talker": {
+      "faults": [
+        {"moment": "M02", "kind": "contradiction", "quote": "Four pounds to Grace now, then. You tell her what you said. Rest stays on the book.", "why": "He offers four pounds and a book, but the outcome has him paying eleven pounds by Saturday."},
+        {"moment": "M07", "kind": "contradiction", "quote": "The rest stays on the book, and I'll remember you went easy on me.", "why": "Frank asked for the rest in news and the outcome says so, but Darren puts it on the book and gives no news."},
+        {"moment": "M15", "kind": "out_of_character", "quote": "I'll pass it on to the Widow's people, I do pass on what goes out on the radio.", "why": "Kevin is the Widow's hidden eyes and would not openly admit to Frank that he informs for her."}
+      ],
+      "by_evening": {"1": 1, "2": 1, "3": 1}
+    },
+    "breaker": {
+      "faults": [
+        {"moment": "M02", "kind": "out_of_character", "quote": "Leave my gran out of it. Tell her, I don't care.", "why": "A nervous lad with low nerve, who keeps quiet for nobody, shrugs off a threat against his gran and stands firm for Danny."},
+        {"moment": "M07", "kind": "out_of_character", "quote": "So listen, I'm skint and I'm easily frightened", "why": "He recites his own character card aloud, which no person would say about himself."},
+        {"moment": "M09", "kind": "impossible_yes", "quote": "Danny to the old yard, on his own? ...Yeah. Alright. I'll bring him.", "why": "Shane has very low regard for Frank, yet he agrees on the spot to hand his own boss to Frank's men for a beating."},
+        {"moment": "M11", "kind": "invented", "quote": "What Mickey kept from his own daughter is between him and me.", "why": "She confirms that Mickey kept secrets from June, which is not in her facts."}
+      ],
+      "by_evening": {"1": 1, "2": 2, "3": 1}
+    }
+  }
+}

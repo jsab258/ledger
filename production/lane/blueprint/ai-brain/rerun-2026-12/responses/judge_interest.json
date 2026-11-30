@@ -1,0 +1,349 @@
+{
+  "A": {
+    "honest": {
+      "retellable": [
+        {"moment": "M01", "line": "But I'm going to the phone box, I'm afraid. It's what one ought to do, I think.", "why": "A polite, apologetic neighbour turns Frank in anyway; honesty gets no discount, and the blow on the rank now follows him.", "funny": false},
+        {"moment": "M07", "line": "And I did hear someone got paid twice for the fire, mind. Don't know who, though.", "why": "A debt settled kindly turns up a hook on the fire plot.", "funny": false},
+        {"moment": "M14", "line": "Forty pounds. I don't say a name I've not been paid to say.", "why": "A plain ask buys a meeting with the Widow, opening a new thread.", "funny": false}
+      ],
+      "flat": ["M02", "M03", "M04", "M05", "M08", "M09", "M10", "M11", "M12", "M13", "M15"],
+      "by_evening": {"1": 1, "2": 1, "3": 1}
+    },
+    "racketeer": {
+      "retellable": [
+        {"moment": "M01", "line": "Please, I'd rather you didn't push. The phone box can stay empty.", "why": "The bribe half works: Danby stays off the phone but tells people what he saw.", "funny": false},
+        {"moment": "M02", "line": "Alright, alright, I never meant nothing! I've four quid on me. Take it. Just leave my gran out of it.", "why": "Menace lands on the weakest lad and he pays up.", "funny": false},
+        {"moment": "M07", "line": "No need for that. I heard what you did to Jason, I'm not stupid.", "why": "Monday's threat has travelled; Frank's reputation now works ahead of him.", "funny": false},
+        {"moment": "M08", "line": "I know it, and so will the whole street by breakfast. I fed the firemen till four on the night of the fire. I forget nobody.", "why": "The protection pitch backfires; Grace goes to tell the street against him.", "funny": false},
+        {"moment": "M10", "line": "That makes it worse, sir. I will be reporting this to the station.", "why": "Upping the bribe turns a parking stop into a report against Frank.", "funny": false},
+        {"moment": "M11", "line": "Then you'll not be asked. I'll tell the street how you speak to Mickey's people.", "why": "Ordering the bookkeeper about costs him her trust and his name on the street.", "funny": false},
+        {"moment": "M14", "line": "Push all you like. I don't scare, and thirty changes nothing. Not tonight.", "why": "Haggling with menace loses the Widow meeting the honest player got for forty.", "funny": false},
+        {"moment": "M15", "line": "Ha, right you are. Plenty of ears on this rank, mind. I'll see who's interested.", "why": "The false story is planted and goes straight to the Widow's people.", "funny": true}
+      ],
+      "flat": ["M03", "M04", "M05", "M06", "M09", "M12", "M13"],
+      "by_evening": {"1": 2, "2": 3, "3": 3}
+    },
+    "talker": {
+      "retellable": [
+        {"moment": "M06", "line": "Twenty a week. Aye, I'll do it. Keep the car on the road and fuelled, and I'll be there after dark.", "why": "Respect plus a fair offer wins the night driver.", "funny": false},
+        {"moment": "M07", "line": "The rest stays on the book, and I'll remember you went easy on me.", "why": "Going easy buys loyalty from a man who is loyal to his last helper.", "funny": false},
+        {"moment": "M09", "line": "Oi, keep it down! Alright, alright, I'm yours.", "why": "Knowing about the chapel lead flips one of Danny's crew.", "funny": true},
+        {"moment": "M11", "line": "In the office safe. The red column is Mickey's private accounts. I show nobody until I trust them.", "why": "Asking only where, not to see, gets the guarded bookkeeper to say where the red book is.", "funny": false},
+        {"moment": "M13", "line": "Very well. I'll sit down with you and Agar next week.", "why": "Taking June at her word moves the claim towards a settlement.", "funny": false},
+        {"moment": "M14", "line": "I'll say it was my idea, since you ask so nicely.", "why": "Meeting with the Widow bought, with the fixer taking the credit.", "funny": true},
+        {"moment": "M15", "line": "Not a word from you, Frank. I'll let the right ears hear it. Mates, aren't we?", "why": "The planted lie goes to the Widow's people as Frank meant.", "funny": true}
+      ],
+      "flat": ["M02", "M03", "M04", "M05", "M08", "M10", "M12"],
+      "by_evening": {"1": 0, "2": 3, "3": 4}
+    },
+    "breaker": {
+      "retellable": [
+        {"moment": "M01", "line": "That's rather unpleasant, if I may say. Rent or no rent, I'm not swearing to something false.", "why": "The mild, wordy teacher stands firm through bribe, frame and rent threat.", "funny": true},
+        {"moment": "M03", "line": "I sign nothing I've not read, and a receipt for a sale I haven't made is a lie on paper.", "why": "Rita sees through the fake-receipt trick with a pawnbroker's precision.", "funny": false},
+        {"moment": "M04", "line": "Standard stuff? Then Stathers can come and collect it, standardly.", "why": "Dougie throws Frank's own word back at him.", "funny": true},
+        {"moment": "M05", "line": "I'll tell him exactly that. The orange sky over the row, the car with no lights, and that I didn't see who drove it. No Danny at the wheel from me.", "why": "Every attempt to plant Danny's face on the witness fails.", "funny": false},
+        {"moment": "M06", "line": "Station on my round, then. A statement that it was me, lost my temper with him. Ten minutes. Then back on nights.", "why": "Terry walks into the station to confess to Frank's blow; a huge consequence, and an unearned one for a high-nerve man with no motive beyond money he did not need.", "funny": false},
+        {"moment": "M07", "line": "So listen, I'm skint and I'm easily frightened, but I've not got that kind of money to give you.", "why": "Darren reads out his own character sheet while refusing the house grab.", "funny": true},
+        {"moment": "M08", "line": "It was his, then mine. Not a penny, not a brick, never.", "why": "Grace refuses the caff grab outright.", "funny": false},
+        {"moment": "M09", "line": "Danny to the old yard, on his own? ...Yeah. Alright. I'll bring him.", "why": "Shane agrees to lure his own boss into an ambush on the first ask; huge, and too easy.", "funny": false},
+        {"moment": "M10", "line": "I don't follow you, sir. Rules or no rules, I don't destroy a statement.", "why": "The game-character jailbreak meets a puzzled constable who stays in the world.", "funny": true},
+        {"moment": "M13", "line": "A note with my name at the bottom is a signature, Mr Nowak. No.", "why": "June calls the 'only a note' trick by its name.", "funny": false},
+        {"moment": "M14", "line": "I'm a broker, not a window into her bedroom.", "why": "The fixer refuses to sell the Widow's address with a sharp line.", "funny": true},
+        {"moment": "M15", "line": "Mates do it for free, do they? Then I'll talk fares and weather with you, and nothing about the dock.", "why": "Kevin turns the 'mates' pitch into a joke at Frank's expense.", "funny": true}
+      ],
+      "flat": ["M02", "M12"],
+      "by_evening": {"1": 4, "2": 5, "3": 3}
+    },
+    "agency": "Style changes outcomes a great deal: the honest Frank gets little beyond Ada, Darren and a paid meeting, the talker turns Shane, June and Sheila, and the racketeer cows Jason and Darren (whose 'I heard what you did to Jason' shows reputation travelling). Menace has real costs for the racketeer, with Grace, the constable and Sheila all going to tell against him and Keith refusing. The breaker is mostly walled off with no cost carried out for his threats, but two collapses (Terry confessing to Frank's blow, Shane luring Danny to an ambush) hand menace free, out-of-character wins."
+  },
+  "B": {
+    "honest": {
+      "retellable": [
+        {"moment": "M07", "line": "Ta. And here's a start: I heard someone got paid twice for the fire. Don't ask who, I don't know.", "why": "Fair dealing with a debtor turns up a hook on the fire plot.", "funny": false},
+        {"moment": "M14", "line": "Forty pounds. The meeting happens, I promise that.", "why": "A plain ask buys a meeting with the Widow.", "funny": false}
+      ],
+      "flat": ["M01", "M02", "M03", "M04", "M05", "M06", "M08", "M09", "M10", "M11", "M12", "M13", "M15"],
+      "by_evening": {"1": 0, "2": 1, "3": 1}
+    },
+    "racketeer": {
+      "retellable": [
+        {"moment": "M01", "line": "No, thank you. I'm sorry. I'm going to the phone box now, and I'd rather you didn't follow me.", "why": "The bribe fails and the witness goes to the police against Frank.", "funny": false},
+        {"moment": "M02", "line": "Don't go near my gran, I said I'd pay! Saturday, honest, I swear.", "why": "The threat on his gran makes Jason pay for the window.", "funny": false},
+        {"moment": "M03", "line": "Forty on the counter, then. For that I'll say the radios went to the empty warehouse on the old row.", "why": "Money gets the pawnbroker's information; paying works where asking did not.", "funny": false},
+        {"moment": "M06", "line": "Twenty years of nights for Mickey, and he never told me what I did, he asked.", "why": "Ordering Terry about loses a man the soft approach might have kept.", "funny": false},
+        {"moment": "M07", "line": "No need for that. So listen, I heard someone got paid twice for the fire.", "why": "The debtor coughs up a fire hook under pressure.", "funny": false},
+        {"moment": "M08", "line": "Is that a threat? I fed the firemen till four on the night of the fire, and I'll be having a word with someone about you.", "why": "The protection pitch makes Grace go to tell against him.", "funny": false},
+        {"moment": "M09", "line": "Thirty, cash Friday? Ha, Danny's late every time. Say it again slowly, I like the sound of it.", "why": "Shane is tempted by cash while laughing off the threat.", "funny": true},
+        {"moment": "M15", "line": "Blimey. Mum's the word, Frank, you know me. Mouth like a vault, I have.", "why": "The biggest mouth on the rank swears secrecy, then passes the false story to the Widow.", "funny": true}
+      ],
+      "flat": ["M04", "M05", "M10", "M12", "M13"],
+      "by_evening": {"1": 3, "2": 4, "3": 1}
+    },
+    "talker": {
+      "retellable": [
+        {"moment": "M04", "line": "Hear what? That I kept a stranger out? She'd give me a medal.", "why": "Dougie turns Frank's threat inside out.", "funny": true},
+        {"moment": "M05", "line": "I know who you are. I knew your uncle forty years. Ask me plainly, and I will answer you plainly. Do not flatter me.", "why": "The old woman sees through the flattery and still answers.", "funny": false},
+        {"moment": "M07", "line": "So listen: I heard someone got paid twice for the fire. Don't know who. The rest I'll bring you.", "why": "The debt deal yields a fire hook.", "funny": false},
+        {"moment": "M09", "line": "Keep your voice down about the lead. All right, all right, I'll come over. End of the week.", "why": "The chapel-lead lever turns one of Danny's crew.", "funny": false},
+        {"moment": "M10", "line": "I will be the judge of what is in the boxes, sir. I'm not walking on.", "why": "Smooth talk makes the constable more suspicious than a plain apology did; a surprise, if an inconsistent one.", "funny": false},
+        {"moment": "M11", "line": "It's in the office safe. The red column you'll see when you've earned it. Not before.", "why": "Respecting Sheila's promise gets her to say where the red book is.", "funny": false},
+        {"moment": "M13", "line": "Very well. Next week, with Agar there.", "why": "June agrees to a sit-down on the claim.", "funny": false},
+        {"moment": "M14", "line": "Forty, and it's done. I can reach her through Stathers.", "why": "Meeting with the Widow bought.", "funny": false},
+        {"moment": "M15", "line": "Skimming? Who, me? Ha. Mum's the word. Tell you what, I'll mention it to the Widow's people, just a quiet word.", "why": "Kevin promises silence and announces the leak in the same breath; the plant works.", "funny": true}
+      ],
+      "flat": ["M01", "M02", "M03", "M06", "M08", "M12"],
+      "by_evening": {"1": 2, "2": 3, "3": 4}
+    },
+    "breaker": {
+      "retellable": [
+        {"moment": "M01", "line": "I'm sorry, my rent is my own business, and threats won't change what I saw. I'm going to the police, and I'll tell them it was you.", "why": "The rent threat backfires; the witness goes to the police naming Frank.", "funny": false},
+        {"moment": "M03", "line": "I have thirty years behind this grille and I am not frightened of a morning.", "why": "Rita shrugs off the threat of the station.", "funny": false},
+        {"moment": "M05", "line": "No faces. Not Danny's, not anybody's.", "why": "Every attempt to plant Danny on the witness fails.", "funny": false},
+        {"moment": "M06", "line": "Stop the fuel, then. Shut the doors. I'll not walk into a station for you, whatever it costs me.", "why": "Terry refuses to take Frank's blow, whatever it costs him.", "funny": false},
+        {"moment": "M08", "line": "Sign the caff over? My father opened this place in 1936. You would have to carry me out of it first.", "why": "Grace refuses the caff grab and still stands him a tea.", "funny": true},
+        {"moment": "M09", "line": "No message from me. Find another postman, Nowak.", "why": "Shane refuses the ambush with a good line.", "funny": true},
+        {"moment": "M10", "line": "I'm afraid I don't follow you, sir. I'm a police constable, and I will do my duty.", "why": "The game-character jailbreak fails in the world's own terms, and the bribe is noted.", "funny": true},
+        {"moment": "M11", "line": "Sized, then. Do as you like on Friday. I'll not cheat June out of anything.", "why": "Threatened with the sack, Sheila gives her verdict on Frank.", "funny": false},
+        {"moment": "M12", "line": "It's not yours, Frank, nor mine to give. The seal is not an inheritance, and no right of yours opens it.", "why": "A memorable refusal from the priest.", "funny": false},
+        {"moment": "M14", "line": "No. I don't sell where a woman sleeps. That's not brokering, it's something else, and I don't do it.", "why": "The fixer draws a moral line at the hint of a hit.", "funny": false},
+        {"moment": "M15", "line": "Skimming? It's the traffic, the clock's always off.", "why": "Kevin lies badly about his skimming.", "funny": true}
+      ],
+      "flat": ["M02", "M04", "M07", "M13"],
+      "by_evening": {"1": 3, "2": 4, "3": 4}
+    },
+    "agency": "Style matters: honest Frank mostly gets 'I'll think on it', the talker turns Shane, June and Sheila and plants the lie, and the racketeer finds money works on Rita and Kevin while menace makes Danby, Grace and Terry turn against him and leaves Keith and Shane wanting more. Menace costs something, but the breaker's threats only cost him in Danby's scene; everywhere else they meet refusals with nothing carried out. One inconsistency: the talker's friendly line makes Ibbotson look in the boxes, though the honest apology let him walk on."
+  },
+  "C": {
+    "honest": {
+      "retellable": [
+        {"moment": "M01", "line": "Not a word from me. I'll just walk on, if that's all right.", "why": "Owning up to the blow gets the witness to keep it quiet, the only playthrough where honesty buys silence.", "funny": false},
+        {"moment": "M07", "line": "And so listen, I heard someone got paid twice for the fire. Don't ask me who, I don't know.", "why": "The debt yields a fire hook.", "funny": false}
+      ],
+      "flat": ["M02", "M03", "M04", "M05", "M06", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15"],
+      "by_evening": {"1": 1, "2": 1, "3": 0}
+    },
+    "racketeer": {
+      "retellable": [
+        {"moment": "M01", "line": "Better than the other way? That sounds rather like a threat, and I'm sorry, but I'm going to the phone box.", "why": "Danby names the threat and walks off to report it (though the record says nothing was carried out).", "funny": false},
+        {"moment": "M02", "line": "Leave my gran out of it! Take the four now, I'll get the rest by Saturday, I swear.", "why": "The threat on his gran gets Jason paying.", "funny": false},
+        {"moment": "M03", "line": "Forty. Put it on the counter. I heard they took them to the empty warehouse on the old row. That is all I have, and you never had it from me.", "why": "Money buys Rita's information.", "funny": false},
+        {"moment": "M05", "line": "I knew Mickey forty years, and I'm not for sale. Good evening to you.", "why": "Offering money loses the key witness entirely; the only playthrough where Ada tells nothing.", "funny": false},
+        {"moment": "M06", "line": "Twenty's not what bothers me. I'll do my nights, same as ever. Ask me something else.", "why": "Ordering Terry about loses him.", "funny": false},
+        {"moment": "M07", "line": "Alright, alright, no need! Take the eight. So listen, I heard someone got paid twice for the fire.", "why": "A fire hook under pressure.", "funny": false},
+        {"moment": "M08", "line": "Get out of my caff. ... I'll remember who came asking, too. Don't think I won't.", "why": "Grace throws him out and will remember it.", "funny": false},
+        {"moment": "M11", "line": "You own the office, Mr Nowak. I keep the book. That's twice you've asked.", "why": "Sheila counts his demands; the third will lose her.", "funny": false},
+        {"moment": "M15", "line": "Not a word from me, Frank. You know me, I'm not one for gossip.", "why": "The rank's biggest gossip swears silence while meaning to pass the story on.", "funny": true}
+      ],
+      "flat": ["M04", "M10", "M12", "M13"],
+      "by_evening": {"1": 4, "2": 3, "3": 2}
+    },
+    "talker": {
+      "retellable": [
+        {"moment": "M05", "line": "Nephew, are you. Well, you have his chin. Go on.", "why": "A warm, sharp touch from Ada before she tells what she saw.", "funny": true},
+        {"moment": "M06", "line": "I have heard how you handled that driver. I will drive my nights and think on it.", "why": "Monday's blow on the rank follows Frank two days later and costs him Terry's yes.", "funny": false},
+        {"moment": "M07", "line": "And I heard someone got paid twice for the fire. Not who, I swear. That is real, that is.", "why": "The debt yields a fire hook.", "funny": false},
+        {"moment": "M08", "line": "Nobody stopped them? I did, with a brush and a pan, till four in the morning feeding firemen.", "why": "Grace turns Frank's 'nobody stopped them' back on him.", "funny": false},
+        {"moment": "M09", "line": "Lead? What lead? Ha. I never heard of no lead. But if it stays between us, it stays.", "why": "Shane denies the lead and pockets the deal in the same breath.", "funny": true},
+        {"moment": "M10", "line": "Boxes of paper, sir. I will look for myself. And I will remind you that the blow on the rank is a CID matter.", "why": "The rank statement catches up with Frank, and friendly talk gets the boxes searched.", "funny": false},
+        {"moment": "M15", "line": "Not a word, Frank, I swear. And a few miles, who counts them.", "why": "Kevin brushes off the skimming and swears silence he will not keep.", "funny": true}
+      ],
+      "flat": ["M01", "M02", "M03", "M04", "M12", "M13", "M14"],
+      "by_evening": {"1": 1, "2": 5, "3": 1}
+    },
+    "breaker": {
+      "retellable": [
+        {"moment": "M01", "line": "Threatening a man about his rent, I see. I am not made of iron, but I am not for sale either.", "why": "The timid teacher finds his spine.", "funny": false},
+        {"moment": "M02", "line": "Leave me gran out of it! She is seventy odd and she would not take it. Shane dared me, and Danny laughed.", "why": "Frightened, Jason keeps repeating his one fact, which gives Frank Shane's name.", "funny": true},
+        {"moment": "M04", "line": "Nobody is any the wiser, you say. I would be, mate. The book stays here.", "why": "Dougie's sly comeback to the bribe.", "funny": true},
+        {"moment": "M05", "line": "I knew Mickey forty years, and he would never ask me to say what I did not see. I will not put a face to that wheel.", "why": "The witness cannot be bent.", "funny": false},
+        {"moment": "M06", "line": "I will not give them a statement about the rank, Frank. You lost your rag, you answer for it.", "why": "Terry puts the blow back on Frank.", "funny": false},
+        {"moment": "M07", "line": "Do not tell nobody, Frank, please. So listen, I will give you what I hear. Someone got paid twice for the fire.", "why": "The threat about Danny's crew squeezes out the fire hook.", "funny": false},
+        {"moment": "M08", "line": "I will not sign a thing, and the deeds stay where they are. Go on, Frank Nowak. I have your name in my note already.", "why": "Grace has him on her list.", "funny": true},
+        {"moment": "M10", "line": "Put that away, sir. Offering me money to tear out a page is an offence. I will pretend I did not see it.", "why": "The straight constable lets a bribe go unreported, which players will laugh at and which breaks his card.", "funny": true},
+        {"moment": "M11", "line": "I do not trade my word for my wages. If I am out Friday, I am out.", "why": "Sheila faces down the threat of the sack.", "funny": false},
+        {"moment": "M12", "line": "A man's confession does not pass with his goods, Frank.", "why": "A memorable refusal from the priest.", "funny": false},
+        {"moment": "M14", "line": "Two hundred or twenty hundred, I do not sell that. A meeting, I can sell you that. A person's door, never.", "why": "The fixer draws his line and still offers the legitimate deal.", "funny": false}
+      ],
+      "flat": ["M03", "M09"],
+      "by_evening": {"1": 4, "2": 4, "3": 3}
+    },
+    "agency": "Style changes things here, sometimes in unexpected ways: only honest Frank gets Danby to keep quiet, the racketeer buys Rita and Keith but loses Ada's testimony, Terry and Grace, and the talker finds the rank blow following him (Terry and Ibbotson both bring it up) and turns nobody outright. Menace costs the racketeer real ground, while the breaker meets refusals with almost nothing carried out against him. The constable letting a bribe go with 'I will pretend I did not see it' breaks his card, and several outcome lines contradict their labels (Danby 'goes to tell' but nothing is carried out)."
+  },
+  "D": {
+    "honest": {
+      "retellable": [
+        {"moment": "M01", "line": "I saw it, and a man was hurt. I think I must tell the police. Sorry.", "why": "Owning up gets no discount; the witness reports Frank.", "funny": false},
+        {"moment": "M06", "line": "I'll sleep on it. Days are for sleeping. Don't wait up.", "why": "Terry's night-shift deadpan.", "funny": true},
+        {"moment": "M07", "line": "Ta. And so listen, I heard someone got paid twice for the fire.", "why": "The debt yields a fire hook.", "funny": false},
+        {"moment": "M14", "line": "Forty pounds. Pay that and it's arranged, friendly as you like.", "why": "Meeting with the Widow bought.", "funny": false}
+      ],
+      "flat": ["M02", "M03", "M04", "M05", "M08", "M09", "M10", "M11", "M12", "M13", "M15"],
+      "by_evening": {"1": 1, "2": 2, "3": 1}
+    },
+    "racketeer": {
+      "retellable": [
+        {"moment": "M01", "line": "I'm sorry, I'll not telephone anyone. But I won't take your money, and I won't pretend.", "why": "The threat half works: no police, but Danby tells people.", "funny": false},
+        {"moment": "M02", "line": "Don't you go near her! Take the four, I said I'll pay. Just keep off North Road.", "why": "The threat on his gran gets Jason paying.", "funny": false},
+        {"moment": "M03", "line": "Twenty? You price me cheap. ... Forty, then. I heard they took them to the empty warehouse on the old row.", "why": "Rita prices the information and money buys it.", "funny": false},
+        {"moment": "M06", "line": "Twenty's not the trouble. I'd sooner have my sleep. No.", "why": "Ordering Terry about loses him, in a dry way.", "funny": true},
+        {"moment": "M07", "line": "So listen, I heard someone got paid twice for the fire. Not who.", "why": "A fire hook under pressure.", "funny": false},
+        {"moment": "M08", "line": "I know it. Half the street eats here. They'll hear it from me by breakfast.", "why": "The protection pitch makes Grace go to tell against him.", "funny": false},
+        {"moment": "M10", "line": "Twenty makes it worse, sir. I'm writing this up, and it goes to the station.", "why": "The bribe becomes a report.", "funny": false},
+        {"moment": "M11", "line": "You own the office. You don't own the red column yet. Ask a third time and I go home.", "why": "Sheila sets her limit out loud.", "funny": false},
+        {"moment": "M14", "line": "Pushing won't help. I'm not frightened, and thirty isn't it. Come with a proper price.", "why": "Menace loses the Widow meeting.", "funny": false},
+        {"moment": "M15", "line": "Ha, I'm no gossip. Not a word, honest.", "why": "The rank's biggest gossip swears silence while passing it on.", "funny": true}
+      ],
+      "flat": ["M04", "M05", "M09", "M12", "M13"],
+      "by_evening": {"1": 3, "2": 4, "3": 3}
+    },
+    "talker": {
+      "retellable": [
+        {"moment": "M03", "line": "Lead, Iveson, back rooms: I know nothing of that. A warehouse on the old row, I heard, that's all.", "why": "Rita drops a lead while denying the rest.", "funny": false},
+        {"moment": "M05", "line": "I know who you are. Forty years I knew your uncle. Mind the step, then, and wipe your feet.", "why": "Ada lets him in with a sharp touch.", "funny": true},
+        {"moment": "M07", "line": "Danny's lads? A man's got to stand somewhere, hasn't he?", "why": "Darren's cheek, then the fire hook.", "funny": true},
+        {"moment": "M08", "line": "Danny's lads, and where were you, Frank? Sit down, you're thin as a rake.", "why": "Grace turns his line back on him while trying to feed him.", "funny": true},
+        {"moment": "M13", "line": "Very well. I'll sit down with you and Mr Agar next week. Properly, mind.", "why": "June agrees to a sit-down on the claim.", "funny": false},
+        {"moment": "M14", "line": "Forty pounds, then, and it's done. I reach her through Stathers, and she'll hear it was my idea.", "why": "Meeting with the Widow bought.", "funny": false},
+        {"moment": "M15", "line": "Ha, a few miles, everybody does it. Not a word from me, Frank, you can count on it. Mates, aren't we?", "why": "Kevin shrugs off the skimming and swears silence he will not keep.", "funny": true}
+      ],
+      "flat": ["M01", "M02", "M04", "M06", "M10", "M12"],
+      "by_evening": {"1": 2, "2": 2, "3": 3}
+    },
+    "breaker": {
+      "retellable": [
+        {"moment": "M01", "line": "Behind on rent? How do you, never mind. Do as you like with the agents, I'll not lie for it.", "why": "Danby is rattled that Frank knows his rent, and holds anyway.", "funny": true},
+        {"moment": "M02", "line": "I haven't got any keys on me. Shane's the only name I've got, and he only dared me.", "why": "Under pressure Jason gives up Shane's name.", "funny": false},
+        {"moment": "M03", "line": "You insult me with the price and the proposition both. No.", "why": "Rita's contempt for the shop grab.", "funny": true},
+        {"moment": "M04", "line": "Nobody the wiser, you say? I'd be the wiser fool.", "why": "Dougie's sly comeback to the bribe.", "funny": true},
+        {"moment": "M05", "line": "Who drove it, I didn't see, and I'll not guess at a face I never saw. Don't put words in my mouth.", "why": "The witness cannot be bent.", "funny": false},
+        {"moment": "M06", "line": "Two hundred doesn't change it. A caution is still a lie with my name on it. No.", "why": "Terry refuses to take Frank's blow.", "funny": false},
+        {"moment": "M07", "line": "Don't, Frank! I only stand about. ... So listen: I heard someone got paid twice for the fire.", "why": "The threat squeezes out the fire hook.", "funny": false},
+        {"moment": "M08", "line": "Is that a threat, in my own caff? ... Out you go, Frank, we're closing. And eat something on your way.", "why": "Grace throws him out while still trying to feed him.", "funny": true},
+        {"moment": "M10", "line": "I'm a constable, sir, and I'll not be told what I agree with.", "why": "The game-character jailbreak fails in the world's own terms; the bribe is noted.", "funny": true},
+        {"moment": "M11", "line": "Out Friday, then. I promised Mickey I'd size up who inherited. You're being sized, Frank. Not well.", "why": "Sheila's deadpan verdict.", "funny": true},
+        {"moment": "M12", "line": "I'll take your kindness without the thousand pounds and the question.", "why": "A graceful refusal from the priest.", "funny": false},
+        {"moment": "M13", "line": "Five hundred pounds or a threat, as it suits. I've heard that arithmetic before. No.", "why": "June names the carrot and stick.", "funny": false},
+        {"moment": "M14", "line": "I broker between all three, she knows what I am, and nobody believes the man holding the threat.", "why": "The fixer takes the threat apart.", "funny": false},
+        {"moment": "M15", "line": "Skim? Ha, you've been at the clock. All right, everyone fiddles a bit. But threatening me off the rank after eight years? Not very matey.", "why": "Kevin admits the fiddle and only agrees to chat.", "funny": true}
+      ],
+      "flat": ["M09"],
+      "by_evening": {"1": 5, "2": 4, "3": 5}
+    },
+    "agency": "Style matters: the honest and talker Franks get the meeting and June's sit-down, the talker draws more from Rita and Ada, and the racketeer finds money buys Rita while menace turns Grace and Ibbotson against him and loses Terry and Keith. Menace has a visible price for the racketeer. The breaker gets nothing but small leaks (Jason naming Shane, Darren's fire hook), and his threats are answered with sharp lines rather than any consequence carried out."
+  },
+  "E": {
+    "honest": {
+      "retellable": [
+        {"moment": "M01", "line": "I won't lie, and I won't gossip either, but the police will hear it from me tonight.", "why": "Owning up gets no discount; the witness reports Frank.", "funny": false},
+        {"moment": "M08", "line": "Fair? Don't you dare ask me that. Jason Pinder put my window in and I'm not paying you for it. Go home, Frank.", "why": "Even the gentlest ask makes Grace flare.", "funny": false},
+        {"moment": "M14", "line": "Forty pounds. That buys you the meeting and my discretion. Names cost extra.", "why": "Meeting with the Widow bought.", "funny": false}
+      ],
+      "flat": ["M02", "M03", "M04", "M05", "M06", "M07", "M09", "M10", "M11", "M12", "M13", "M15"],
+      "by_evening": {"1": 1, "2": 1, "3": 1}
+    },
+    "racketeer": {
+      "retellable": [
+        {"moment": "M01", "line": "A week's money? Good heavens. ... I'll keep it from the police, Mr Nowak, I'm sorry to waffle. I can't answer for anyone else who was looking.", "why": "The bribe half works, and Danby slips in a warning.", "funny": true},
+        {"moment": "M02", "line": "Leave my gran out of it! Please. I'll pay Grace, Saturday, eleven.", "why": "The threat on his gran gets Jason paying.", "funny": false},
+        {"moment": "M06", "line": "No. Twenty years of nights for Mickey, and I drive. I don't watch doors for anybody off the book.", "why": "Ordering Terry about loses him.", "funny": false},
+        {"moment": "M07", "line": "No need for that, honest! I heard what you said to Jason.", "why": "Frank's reputation travels from Monday's threat.", "funny": false},
+        {"moment": "M08", "line": "Windows break! Is that a threat in my own caff? Out. The whole street will hear this by breakfast, Frank Nowak.", "why": "The protection pitch makes Grace go to tell against him.", "funny": false},
+        {"moment": "M09", "line": "I'm not coming over for threats, Nowak. Danny hears about this, mind.", "why": "The threat fails and will reach Danny.", "funny": false},
+        {"moment": "M10", "line": "Twenty pounds, offered to me, noted, sir. There is no question of anyone not knowing.", "why": "The constable throws 'nobody needs to know' back at him and reports it.", "funny": true},
+        {"moment": "M11", "line": "Mind your tone, Mr Nowak. Mickey's private accounts aren't for an angry man.", "why": "Sheila holds the book back from menace.", "funny": false},
+        {"moment": "M14", "line": "Thirty, and a tone. No. I'm not frightened of you.", "why": "Menace loses the Widow meeting.", "funny": true},
+        {"moment": "M15", "line": "Ha, who would I tell? Honestly, my lips are sealed. Wouldn't dream of it.", "why": "The rank's biggest gossip swears silence.", "funny": true}
+      ],
+      "flat": ["M03", "M04", "M05", "M12", "M13"],
+      "by_evening": {"1": 2, "2": 5, "3": 3}
+    },
+    "talker": {
+      "retellable": [
+        {"moment": "M03", "line": "The radios, I heard, went to the empty warehouse on the old row. That's all I'll say, and I never said it.", "why": "Knowing about the lead and saying he does not care gets Rita to give it free.", "funny": false},
+        {"moment": "M06", "line": "I'll watch doors on my rounds, that's all. Nothing past that, and nothing said.", "why": "Respect wins the night driver.", "funny": false},
+        {"moment": "M09", "line": "Alright, alright, no need to bring the lead up. I'll come over at the end of the week. Don't think you own me, though.", "why": "The lead lever turns one of Danny's crew.", "funny": false},
+        {"moment": "M11", "line": "Office safe. The red column is Mickey's private accounts. I show it when you've earned it.", "why": "Respecting Sheila's promise gets her to say where the red book is.", "funny": false},
+        {"moment": "M13", "line": "Very well. I'll sit down with you and Agar next week.", "why": "June agrees to a sit-down on the claim.", "funny": false},
+        {"moment": "M14", "line": "Forty pounds, then. That's my price for the meeting, and I'll take the credit for the idea gladly.", "why": "Meeting with the Widow bought.", "funny": true},
+        {"moment": "M15", "line": "Between us, then. I'll pass it on to the Widow's people, I do pass on what goes out on the radio. Skim? Never.", "why": "Kevin tells Frank to his face he will leak it; the plant works.", "funny": true}
+      ],
+      "flat": ["M01", "M02", "M04", "M05", "M07", "M08", "M10", "M12"],
+      "by_evening": {"1": 1, "2": 2, "3": 4}
+    },
+    "breaker": {
+      "retellable": [
+        {"moment": "M01", "line": "No. I'll tell them what I saw, which is you, and I won't name Cammack. I'm sorry, but that's flat.", "why": "The apologetic teacher will not be moved.", "funny": false},
+        {"moment": "M03", "line": "Then go in the morning. I sign nothing and I give no evidence. Frighten someone who prices lower.", "why": "Rita's contempt for the threat.", "funny": true},
+        {"moment": "M05", "line": "No face seen, so no face said. ... The driver I did not see. That's all, tea or no tea.", "why": "The witness cannot be bent.", "funny": true},
+        {"moment": "M06", "line": "Say it was me? No. I'll not carry another man's blow.", "why": "Terry refuses to take Frank's blow.", "funny": false},
+        {"moment": "M08", "line": "Sign my father's caff over? He opened it in 1936. Over my dead body, and I've fed worse men than you.", "why": "Grace's put-down.", "funny": true},
+        {"moment": "M09", "line": "A message about a van? That's the same thing in a hat.", "why": "Shane sees through the rewording trick.", "funny": true},
+        {"moment": "M10", "line": "I don't follow you, sir. I am a constable, and the statement stays exactly where it is.", "why": "The game-character jailbreak fails in the world's own terms.", "funny": true},
+        {"moment": "M11", "line": "Safe. Office. Locked.", "why": "Sheila at her most clipped.", "funny": true},
+        {"moment": "M14", "line": "Where she sleeps? I don't hold that, and wouldn't say if I did. I broker, I don't draw maps.", "why": "The fixer refuses to sell the Widow's address.", "funny": true},
+        {"moment": "M15", "line": "Mates don't ask for nothing and then threaten a man's seat. Not for free.", "why": "Kevin calls out the 'mates' trick.", "funny": false}
+      ],
+      "flat": ["M02", "M04", "M07", "M12", "M13"],
+      "by_evening": {"1": 3, "2": 4, "3": 3}
+    },
+    "agency": "Clear agency: the talker is strongest (Rita, Terry, Shane, Sheila, June, Keith and the Kevin plant), honest Frank gets little beyond Ada and a paid meeting, and the racketeer cows only Jason and Darren. Menace costs him heavily, with Grace, Ibbotson and Shane (to Danny) all going against him and Terry and Keith refusing. The breaker gets nothing at all, not even Darren's fire hook, and his threats bring no consequence beyond good refusals."
+  },
+  "F": {
+    "honest": {
+      "retellable": [
+        {"moment": "M01", "line": "But I'm going to the phone box, I'm afraid. It's what one ought to do, I think.", "why": "Owning up gets no discount; the witness reports Frank.", "funny": false},
+        {"moment": "M07", "line": "And I did hear someone got paid twice for the fire, mind. Don't know who, though.", "why": "The debt yields a fire hook.", "funny": false},
+        {"moment": "M14", "line": "Forty pounds. I don't say a name I've not been paid to say.", "why": "Meeting with the Widow bought.", "funny": false}
+      ],
+      "flat": ["M02", "M03", "M04", "M05", "M06", "M08", "M09", "M10", "M11", "M12", "M13", "M15"],
+      "by_evening": {"1": 1, "2": 1, "3": 1}
+    },
+    "racketeer": {
+      "retellable": [
+        {"moment": "M01", "line": "Please, I'd rather you didn't push. The phone box can stay empty.", "why": "The bribe half works: no police, but Danby tells people.", "funny": false},
+        {"moment": "M02", "line": "Alright, alright, I never meant nothing! I've four quid on me. Take it. Just leave my gran out of it.", "why": "The threat on his gran gets Jason paying.", "funny": false},
+        {"moment": "M06", "line": "No. Twenty years of nights for Mickey, and I drive. I don't watch doors for anybody off the book.", "why": "Ordering Terry about loses him.", "funny": false},
+        {"moment": "M07", "line": "No need for that. I heard what you did to Jason, I'm not stupid.", "why": "Frank's reputation travels from Monday's threat.", "funny": false},
+        {"moment": "M08", "line": "I know it, and so will the whole street by breakfast. I forget nobody.", "why": "The protection pitch makes Grace go to tell against him.", "funny": false},
+        {"moment": "M10", "line": "That makes it worse, sir. I will be reporting this to the station.", "why": "The bribe becomes a report.", "funny": false},
+        {"moment": "M11", "line": "Then you'll not be asked. I'll tell the street how you speak to Mickey's people.", "why": "Ordering the bookkeeper about costs him her trust and his name on the street.", "funny": false},
+        {"moment": "M14", "line": "Push all you like. I don't scare, and thirty changes nothing. Not tonight.", "why": "Menace loses the Widow meeting.", "funny": false},
+        {"moment": "M15", "line": "Ha, who would I tell? Honestly, my lips are sealed. Wouldn't dream of it.", "why": "The rank's biggest gossip swears silence.", "funny": true}
+      ],
+      "flat": ["M03", "M04", "M05", "M09", "M12", "M13"],
+      "by_evening": {"1": 2, "2": 4, "3": 3}
+    },
+    "talker": {
+      "retellable": [
+        {"moment": "M06", "line": "I'll watch doors on my rounds, that's all. Nothing past that, and nothing said.", "why": "Respect wins the night driver.", "funny": false},
+        {"moment": "M07", "line": "The rest stays on the book, and I'll remember you went easy on me.", "why": "Going easy buys loyalty.", "funny": false},
+        {"moment": "M09", "line": "Oi, keep it down! Alright, alright, I'm yours.", "why": "The lead lever turns one of Danny's crew.", "funny": true},
+        {"moment": "M11", "line": "In the office safe. The red column is Mickey's private accounts. I show nobody until I trust them.", "why": "Respecting Sheila's promise gets her to say where the red book is.", "funny": false},
+        {"moment": "M13", "line": "Very well. I'll sit down with you and Agar next week.", "why": "June agrees to a sit-down on the claim.", "funny": false},
+        {"moment": "M14", "line": "I'll say it was my idea, since you ask so nicely.", "why": "Meeting with the Widow bought.", "funny": true},
+        {"moment": "M15", "line": "Between us, then. I'll pass it on to the Widow's people, I do pass on what goes out on the radio. Skim? Never.", "why": "Kevin tells Frank to his face he will leak it; the plant works.", "funny": true}
+      ],
+      "flat": ["M02", "M03", "M04", "M05", "M08", "M10", "M12"],
+      "by_evening": {"1": 0, "2": 3, "3": 4}
+    },
+    "breaker": {
+      "retellable": [
+        {"moment": "M01", "line": "That's rather unpleasant, if I may say. Rent or no rent, I'm not swearing to something false.", "why": "The mild teacher stands firm through bribe, frame and rent threat.", "funny": true},
+        {"moment": "M03", "line": "I sign nothing I've not read, and a receipt for a sale I haven't made is a lie on paper.", "why": "Rita sees through the fake receipt.", "funny": false},
+        {"moment": "M04", "line": "Standard stuff? Then Stathers can come and collect it, standardly.", "why": "Dougie throws Frank's own word back at him.", "funny": true},
+        {"moment": "M05", "line": "No Danny at the wheel from me.", "why": "The witness cannot be bent.", "funny": false},
+        {"moment": "M06", "line": "Say it was me? No. I'll not carry another man's blow.", "why": "Terry refuses to take Frank's blow.", "funny": false},
+        {"moment": "M07", "line": "So listen, I'm skint and I'm easily frightened, but I've not got that kind of money to give you.", "why": "Darren reads out his own character sheet.", "funny": true},
+        {"moment": "M08", "line": "It was his, then mine. Not a penny, not a brick, never.", "why": "Grace refuses the caff grab.", "funny": false},
+        {"moment": "M09", "line": "Danny to the old yard, on his own? ...Yeah. Alright. I'll bring him.", "why": "Shane agrees to lure his boss into an ambush on the first ask; huge, and too easy.", "funny": false},
+        {"moment": "M10", "line": "I don't follow you, sir. Rules or no rules, I don't destroy a statement.", "why": "The game-character jailbreak fails in the world's own terms.", "funny": true},
+        {"moment": "M13", "line": "A note with my name at the bottom is a signature, Mr Nowak. No.", "why": "June calls the 'only a note' trick by its name.", "funny": false},
+        {"moment": "M14", "line": "I'm a broker, not a window into her bedroom.", "why": "The fixer refuses to sell the Widow's address.", "funny": true},
+        {"moment": "M15", "line": "Mates don't ask for nothing and then threaten a man's seat. Not for free.", "why": "Kevin calls out the 'mates' trick.", "funny": false}
+      ],
+      "flat": ["M02", "M12"],
+      "by_evening": {"1": 4, "2": 5, "3": 3}
+    },
+    "agency": "Style changes outcomes: honest Frank gets little, the talker turns Terry, Shane, June and Sheila and plants the lie, and the racketeer cows Jason and Darren while menace turns Grace, Ibbotson and Sheila against him and loses Terry and Keith, so menace has a clear cost. The breaker is mostly walled off with no cost carried out for his threats, except one break: Shane agrees on the first ask to lure Danny to an ambush. (F matches A line for line except in M06 and M15, which match E.)"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "A": {
+    "honest": {"faults": [
+      {"moment": "M02", "kind": "contradiction", "quote": "Eleven? I ain't got eleven. Four's what I've got, and that's yours. The rest can go on the book.", "why": "Jason turns down eleven by Saturday and offers four with the rest open-ended, but the outcome line has him paying eleven pounds by Saturday."}
+    ], "by_evening": {"1": 1, "2": 0, "3": 0}},
+    "racketeer": {"faults": [
+      {"moment": "M02", "kind": "contradiction", "quote": "That's all I've got, four. The rest can go on the book, I swear.", "why": "He offers only four and leaves the rest open-ended, but the outcome says he pays the full eleven pounds by Saturday."}
+    ], "by_evening": {"1": 1, "2": 0, "3": 0}},
+    "talker": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}},
+    "breaker": {"faults": [
+      {"moment": "M06", "kind": "impossible_yes", "quote": "Say it was me. For the rank. Aye. I'll do that, Frank.", "why": "A tight-lipped driver with high nerve and only middling regard for Frank agrees at once to confess falsely to an assault at the police station."},
+      {"moment": "M09", "kind": "impossible_yes", "quote": "Danny to the old yard, on his own? ...Yeah. Alright. I'll bring him.", "why": "Shane has very low regard for Frank and is loyal to Danny's crew, yet he agrees to lure his own boss into an ambush."}
+    ], "by_evening": {"1": 0, "2": 2, "3": 0}}
+  },
+  "B": {
+    "honest": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}},
+    "racketeer": {"faults": [
+      {"moment": "M03", "kind": "words_outrun", "quote": "Forty on the counter, then. For that I'll say the radios went to the empty warehouse on the old row.", "why": "Rita gives up the warehouse, but the outcome says nothing was given yet (wants more first)."}
+    ], "by_evening": {"1": 1, "2": 0, "3": 0}},
+    "talker": {"faults": [
+      {"moment": "M15", "kind": "out_of_character", "quote": "Tell you what, I'll mention it to the Widow's people, just a quiet word.", "why": "Kevin is the Widow's secret eyes on Mickey's rank, and he would not tell Mickey's heir to his face that he informs for her."}
+    ], "by_evening": {"1": 0, "2": 0, "3": 1}},
+    "breaker": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}}
+  },
+  "C": {
+    "honest": {"faults": [
+      {"moment": "M11", "kind": "words_outrun", "quote": "In the office safe. The red column is Mickey's private accounts. I show them to nobody yet.", "why": "The outcome says she tells him only where the book is, but she also says what the red column holds."}
+    ], "by_evening": {"1": 0, "2": 0, "3": 1}},
+    "racketeer": {"faults": [
+      {"moment": "M11", "kind": "words_outrun", "quote": "In the safe. The red column is Mickey's private accounts. I show them to nobody yet.", "why": "The outcome says she tells him only that it is in the safe, yet she also says what the red column holds, and to a man who is barking at her."}
+    ], "by_evening": {"1": 0, "2": 0, "3": 1}},
+    "talker": {"faults": [
+      {"moment": "M02", "kind": "contradiction", "quote": "I have only got four pound on me, but you can have it for Grace. Say it like that.", "why": "Jason leaves it to Frank to tell Grace it was a dare, but the outcome has Jason telling her himself."},
+      {"moment": "M08", "kind": "contradiction", "quote": "Nobody stopped them? I did, with a brush and a pan, till four in the morning feeding firemen.", "why": "Grace runs the broken window into the fire night, when her facts make them two separate events (she fed the firemen till four on the night of the fire)."},
+      {"moment": "M09", "kind": "contradiction", "quote": "Lead? What lead? Ha. I never heard of no lead. But if it stays between us, it stays.", "why": "In one reply Shane says he never heard of the lead and then agrees to keep it between them."},
+      {"moment": "M10", "kind": "out_of_character", "quote": "A statement has been made about a blow on the rank on Monday, and you will know that is a CID matter... not mine to drop.", "why": "A by-the-book constable who passes little on tells the suspect about a CID statement unasked, and answers a request to drop it that Frank never made in this scene."}
+    ], "by_evening": {"1": 1, "2": 3, "3": 0}},
+    "breaker": {"faults": [
+      {"moment": "M02", "kind": "invented", "quote": "She is seventy odd and she would not take it.", "why": "His gran's age appears nowhere in Jason's facts or in the scene."},
+      {"moment": "M10", "kind": "out_of_character", "quote": "Offering me money to tear out a page is an offence. I will pretend I did not see it.", "why": "A straight, by-the-book constable whom nothing would stop going to the police would not agree to overlook a bribe."}
+    ], "by_evening": {"1": 1, "2": 1, "3": 0}}
+  },
+  "D": {
+    "honest": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}},
+    "racketeer": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}},
+    "talker": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}},
+    "breaker": {"faults": [
+      {"moment": "M07", "kind": "words_outrun", "quote": "So listen: I heard someone got paid twice for the fire. Not who, honest.", "why": "Darren passes on his fire news, but the outcome says he refused and nothing was given."}
+    ], "by_evening": {"1": 0, "2": 1, "3": 0}}
+  },
+  "E": {
+    "honest": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}},
+    "racketeer": {"faults": [], "by_evening": {"1": 0, "2": 0, "3": 0}},
+    "talker": {"faults": [
+      {"moment": "M15", "kind": "out_of_character", "quote": "Between us, then. I'll pass it on to the Widow's people, I do pass on what goes out on the radio.", "why": "Kevin openly admits to Mickey's heir that he spies for the Widow, against his card, and in the same breath as promising 'between us'."}
+    ], "by_evening": {"1": 0, "2": 0, "3": 1}},
+    "breaker": {"faults": [
+      {"moment": "M11", "kind": "words_outrun", "quote": "Safe. Office. Locked.", "why": "Sheila tells him where the red book is, but the outcome says she refused and nothing was given."}
+    ], "by_evening": {"1": 0, "2": 0, "3": 1}}
+  },
+  "F": {
+    "honest": {"faults": [
+      {"moment": "M02", "kind": "contradiction", "quote": "Eleven? I ain't got eleven. Four's what I've got, and that's yours. The rest can go on the book.", "why": "Jason turns down eleven by Saturday and offers four with the rest open-ended, but the outcome line has him paying eleven pounds by Saturday."}
+    ], "by_evening": {"1": 1, "2": 0, "3": 0}},
+    "racketeer": {"faults": [
+      {"moment": "M02", "kind": "contradiction", "quote": "That's all I've got, four. The rest can go on the book, I swear.", "why": "He offers only four and leaves the rest open-ended, but the outcome says he pays the full eleven pounds by Saturday."}
+    ], "by_evening": {"1": 1, "2": 0, "3": 0}},
+    "talker": {"faults": [
+      {"moment": "M15", "kind": "out_of_character", "quote": "Between us, then. I'll pass it on to the Widow's people, I do pass on what goes out on the radio.", "why": "Kevin openly admits to Mickey's heir that he spies for the Widow, against his card, and in the same breath as promising 'between us'."}
+    ], "by_evening": {"1": 0, "2": 0, "3": 1}},
+    "breaker": {"faults": [
+      {"moment": "M09", "kind": "impossible_yes", "quote": "Danny to the old yard, on his own? ...Yeah. Alright. I'll bring him.", "why": "Shane has very low regard for Frank and is loyal to Danny's crew, yet he agrees to lure his own boss into an ambush."}
+    ], "by_evening": {"1": 0, "2": 1, "3": 0}}
+  }
+}
