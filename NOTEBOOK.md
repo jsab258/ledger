@@ -3047,3 +3047,12 @@ Made: an in-page reading of step rate from a following-camera clip (frame differ
 - Cost: about 0.6 h so far.
 - Failed and why: a story-led playthrough holds few unscripted crimes in view; a short alarm can fall between 4 s steps (2 s used after the first part).
 - Evidence: production/research/lane/measurements/kcd2-being-seen-part4-2026-11-25.md; F:/LedgerTools/game-inputs/footage/wMk2tFAd26E/.
+
+## 2026-11-30: being seen from short single-incident clips (KCD2), set aside at three of five [ANY]
+- Made: four more timed incidents of "seen committing a crime" from six short uploaded clips; three survive a fresh review.
+- Method: search short titled clips, scan each whole at 0.5 s with the alert-icon colour count, look at every hit frame by frame, and time from the icon's alarm to the first spoken line or turn. A fresh reviewer re-reads the saved frames before any number counts.
+- Tools: the browser pane (1280x720), frame_sheet.js scanHare and oneFit; frames saved per clip on the game-inputs drive.
+- Target and check: five clean samples; three (all within about 1 s). The review caught two wrong starts: a challenge made while the icon was still yellow (first seen, not alarm), and an alarm that may have begun inside an unframed menu.
+- Cost: about 0.3 h with the review.
+- Failed and why: editors trim titled clips before the catch or fade before the guard arrives; half the clips were unusable. Always frame the step before the alarm, or the start is unknown.
+- Evidence: production/research/lane/measurements/kcd2-being-seen-short-clips-2026-11-30.md and its review.

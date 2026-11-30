@@ -2,15 +2,15 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-11-25 17:22 (the hourly run)
+**Started:** 2026-11-30 13:52 (the hourly run; the gate said GO, last Stopped 25 Nov 19:08)
 
-**Next due:** 2026-11-30 13:00 (weekly stop at 90%, read 18:23 25 Nov; production/weekly-stop.json). Last row 18:26; page read 18:20: verdicts after 2026-11-25T12:58 UTC (none since), advisor after 2026-11-25T17:25:00+01:00 (none since); last ack 395 at 17:26.
-**Uncommitted:** nothing of this session's; the office-print PNGs and three Kiln notes are not this session's, left alone.
-**Stopped:** 2026-11-25 18:29 (the 17:22 run: weekly stop at 90%, read 18:23; advisor 395 acted on; KCD2 being seen one uncut sample; everything pushed; nothing running)
+**Next due:** the hourly start. Last row 14:03 (allowance 3% about 14:00, line 0.5%); page read 14:20: verdicts after 2026-11-30T12:35 UTC (none since), advisor after 2026-11-30T14:00:00+01:00 (none since); last ack 410 at 14:22.
+**Uncommitted:** nothing of this session's after its commit; the office-print PNGs and the untracked voice files are not this session's, left alone.
+**Stopped:** 2026-11-30 14:16 (history check OVER; being seen set aside at three of five; committed on wip, NOT pushed: ci failed=5, see In flight)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
-**The goal:** his order of 23 November (production/orders/2026-11-23.md, adopted by his tap 23 Nov 08:12 Swiss; runs to Mon 30 Nov 13:00). The measuring block (n23-1) leads; the normal line 0 to 90% by Mon 30 Nov 07:00 (week-shape.json inactive); `python tools/pace_line.py`.
+**The goal:** his order of 23 November (production/orders/2026-11-23.md) until he adopts the order of 30 November (production/orders/2026-11-30.md, saved 14:00 from the advisor's order row; page item adopt-order-2026-11-30 open, with the keep-or-drop line on live talk's note). On his tap: set this line to the new order, then its section 1 first (n30-1: records of advisors 395-408 into RULINGS, CLAUDE.md and canon; NOTEBOOK-ADD and RECIPE from lane-2026-11), then n30-2 to n30-6. Line 0 to 90% from Mon 30 Nov 13:00 to Mon 7 Dec 07:00; `python tools/pace_line.py`.
 
 ## Standing ways of working (carry across every rewrite)
 - **The night (advisor 42 and 44, 9 Nov):** round the clock; during the night's build and walk only work touching Unreal and heavy local jobs pause; never stop for the night. Space checked before the night build by 23:30.
@@ -33,20 +33,21 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Measuring block in every row (advisors 292, 295):** read from measurements/STATUS.md (per aspect and game: planned, logged, state, open question); weekly points per measured hour, expected finish (estimate marked). Mafia is never a reference.
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
-## Done today
-- 17:22 run: advisor 395 recorded and acked 17:26 (three build stages in playing order replace the one-shot; measuring only the five deciding rows; being seen next). KCD2 being seen: ibyJamin Parts 4, 5, 3 scanned whole (about 5.6 h of footage): one uncut sample (Part 4 at 2,572 s: hare red about 1 s, challenge within 1 s, clear about 16 s after; kcd2-being-seen-part4-2026-11-25.md, evidence on F: game-inputs/footage/wMk2tFAd26E). Pushed. Allowance 90% at 18:23: the weekly stop taken (stop file, last row 18:26 with every measuring row's state, page item weekly-stop-2026-11-25: switch the hourly task off until Monday 13:00).
-- 15:52 run: advisors 393, 394; chases on foot L.A. Noire and Sleeping Dogs 5 of 5 each.
+## Done today (30 Nov)
+- 13:52 run: weekly-stop item closed on his Done tap (12:34 UTC); production/weekly-stop.json deleted; the order of 30 Nov saved and raised on his page (republished v196); advisors 396-409 and the order row acknowledged (their records wait for his adoption tap, as 408 says); advisor 410 (his look ruling, 13:53) recorded in RULINGS and DECISIONS the same day, the lapsed stop-at-90% line removed (4,896 words); hourly row 14:03.
+- KCD2 being seen from short clips: six clips read at 0.5 s; fresh review NOT SOLID; restated: alarm to first challenge three clean samples within about 1 s (pmWPl64nqhg x2, ibyJamin), a lead, two more owed; guard at hand 3.5 and 8.5 s, a lead (kcd2-being-seen-short-clips-2026-11-30.md and its review; STATUS.md; NOTEBOOK).
 
 ## In flight
-- Nothing running; the browser pane holds Part 3 (QwbRkSwrQAk), viewport back to desktop.
+- Nothing running. ci-checks ended failed=5 (order-ledger, progress-page, page-answers-fresh, research-rules, branch-check: nine branches over a week neither archived nor held, oneshot-* among them), so nothing was pushed. Read each failure's line first; most look like week-turn staleness (progress page and page read-back not refreshed since 25 Nov; the order ledger waiting on the new order's adoption). Fix them, then push wip.
+- His FPS page (advisor 410, https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA): reading it needs a person's approval in a scheduled run; read it in an attended session or ask the advisor for its code; a look note to the research library before stage 1's look work.
 
-## Next, in order (from Mon 30 Nov 13:00, after the reset)
-0. Read his page (the weekly-stop item: close it once the task is on again), the advisor channel, and Monday's order (advisor 395: Mon 07:00 the full build plan and foundation pass by a cloud job if 4% or more was left; the PC's part comes with the new order). The stop file lapses by itself at 13:00 (nightly_walk.py); delete it then.
-1. **Measuring, only the five deciding rows (advisor 395):** being seen first. KCD2 needs four more uncut samples: short single-incident clips from other players (search YouTube inside the pane, ytInitialData videoRenderer: "kingdom come deliverance 2 caught stealing", "caught lockpicking", "trespassing guard"), each read uncut by eye around the incident at 1 s with the hare box scan (scanHareP in the note's method: frame_sheet.js scanHare plus the parchment share; set the viewport to 1280x720 first, a hidden pane reports zero width; screenshots twice). Then crowd reactions from the same clips (who turns, how far, how long until they settle).
-2. Chases on foot: Sleeping Dogs edges at 1 s for samples 1-4 and the loss rule (search 'Sleeping Dogs mission failed lost'); then GTA V by a shape method (wanted on foot in free roam, a cop's first run to lost or caught).
-3. On foot: step length (a side-on stretch, heel gap over height); the second game's walk from RDR2 or Sleeping Dogs footage.
-4. Crowd counts stay a lead. Photo counts (advisor 370) and the 1990 sources (headlamp reach, BS 5489-3:1989, our car braking) are leads for the loops now.
-5. If he types "RDR2 drill starting": `python tools/drills/rdr2_record.py start` in the background; "RDR2 drill done": the same with stop (advisor 361). n23-4 voice trial waits for the loops (advisor 381). Marvelous stays open. No Unreal work until the browser prototype is done (advisor 288). History rewrite HELD for his word. Progress page daily (progress.json only).
+## Next, in order
+0. Read his page and the advisor channel (filters as above). If he tapped adopt: goal line, n30-1 first.
+1. Clear the five ci failures and push wip (gate the push on failed=none).
+2. Daily items owed: progress page (progress.json only), page read-back (page_answers.py --index), DAILY by 19:00; Monday's audit (n30-4) is in the new order.
+3. Being seen (n30-2): two more uncut KCD2 incidents with the red and the first line both framed at 0.5 s, the step before the alarm framed too. Searches tried: caught stealing, caught lockpicking, caught pickpocketing, guard caught me (mostly guides). Next: wlYAJNV8GMg (DragonsDream, 12:18 compilation, only stretches uncut by eye), wryQXck-_KM (Quite_Gamer, 22:36), tv1sKUNzw3g (Die Bliksem EP79, 58:20, scan at 2 s). Then crowd reactions from the same clips. Adverts: click the player's Skip (find "Skip"), often twice.
+4. Chases on foot: Sleeping Dogs edges at 1 s for samples 1-4 and the loss rule; then GTA V by a shape method. On foot: step length, a second game's walk.
+5. n30-3 graphics card and motion check (advisor 404 v11) once the order is adopted. If he types "RDR2 drill starting" or "done": tools/drills/rdr2_record.py start or stop. Marvelous stays open. History rewrite HELD for his word.
 
 ## Footage tools
 All in tools/drills/frame_sheet.js (sheet, SAVED EVIDENCE to F:/LedgerTools/game-inputs/footage/<id>/, RED SCAN for RDR2, HARE BOX SCAN for KCD2), each with its known faults. Stamp every time from Get-Date. Storyboard sprites for colour cues only; leg crops every 0.1 s read cadence.
