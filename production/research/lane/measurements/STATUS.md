@@ -114,3 +114,4 @@ Friday 27 Nov at the five-sample rule (estimate): about 134 hours were left this
 | Extra rows (MEASUREMENTS-NEEDED section A, listening) | various | 16.5 | 0 | not started | - |
 
 Mafia DE: set aside for every aspect (his ruling). The feel sheets on the cloud lane's branch still list it; their corrected copies wait to be committed there (a commit to that branch from this session was refused on 21 Nov).
+- 30 Nov 19:01 (Street life Q3): four more clips read and set aside (cut per victim or no crowd); a second title list (crowd-reaction-clip-candidates-2-2026-11-30.md) has no clean one-deed clip; still one lead (RDR2 spread). Open question: a busy-place single deed with 30 s after it in KCD2 or GTA V.

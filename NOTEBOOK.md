@@ -3241,3 +3241,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.5 h session, two small reviews.
 - Failed and why: vertical shorts and face cameras cover the icon; search titles say nothing about cuts; a crop guessed from a scaled screenshot read the wrong place (screenshot coordinates are half the canvas's).
 - Evidence: production/research/lane/measurements/kcd2-being-seen-samples-4-5-2026-11-30.md; SLEEPING-DOGS-FOOT-CHASE-2026-11-25.md's second fix part.
+
+## 2026-11-30 19:01 Finding crowd-reaction footage by title (LEDGER/GENRE)
+- Made: two candidate lists and four clip reads for crowd spread and settle (n30-2).
+- Method: a cheap reader lists clips by search titles; the session reads a 12-frame coarse sheet over each clip before any fine read, and drops a clip at the first sheet when the place changes between cells (cut) or holds only one or two people (no crowd).
+- Tools: built-in browser pane, frame_sheet.js sheet(), a Sonnet research-reader.
+- Target and check: one small deed in a busy place with 30 s uncut after it; not met (GENRE: 'punching people' and 'harassing' clips are edited per victim and shot where few people stand).
+- Cost: about 0.3 h session, one small reader.
+- Failed and why: titles never say whether a clip is cut or crowded; a 15 s duration means an advert or a short: check the duration before sheeting.
+- Evidence: production/research/lane/measurements/crowd-reactions-first-reads-2026-11-30.md, crowd-reaction-clip-candidates-2-2026-11-30.md.
+- Tag: GENRE.
