@@ -1,4 +1,4 @@
-# Guards for the 74 ways (pre-mortem of 21 Nov), checked 23 Nov 2026
+# Guards for the pre-mortem ways (74 of 21 Nov, checked 23 Nov; updated 30 Nov 2026)
 
 Checked on Mon 23 Nov from 13:23 Swiss time against the files on lane-2026-11 and wip, every LEDGER scheduled task's stored prompt, the newest 60 reports rows and 30 advisor rows. The weekly pre-mortem keeps this file current.
 
@@ -114,3 +114,58 @@ The guards are placed so that none needs a new start or a new schedule. Every cl
 | Prompt edits A1 to A8 (only if edits ask approval) | up to 8, once |
 | His questions (repository, the cab port, the canon line) | 3 answers, once |
 | Recurring from these guards | 0 a week |
+
+
+## Update of 30 Nov 2026 (weekly pre-mortem, PREMORTEM-2026-11-30.md)
+
+Checked 30 Nov from 14:15 Swiss time against lane-2026-11 and wip, every LEDGER scheduled task's stored prompt, the newest 80 reports rows and advisor rows 324 to 410. A fresh Opus checker verified the states below (about 70 claims; seven corrected).
+
+### Changes to the 21 Nov ways
+
+| Way | Change since 23 Nov | State | Date |
+|---|---|---|---|
+| 6, 7, 8, 9 Giant prompt and one-shot | The one-shot and giant prompt were dropped for three stages (advisor 395), but both reminders are still armed (3 Dec 18:00, 7 Dec 13:05); now way N1 | none | today |
+| 24, 25, 28 Story approval | Story v3's delivery date passed; his pick of 25 Nov 22:16: no taste check by him; the order still waits on "his story yes" (N10) | partial | today |
+| 29 Tests pass while thin | Checkers proven: 29% sure catches on fresh faults; the go still rests on them (N5) | partial | 3 Dec |
+| 43 Lane paused | Holds | guarded | 7 Dec |
+| 44 Stale task prompts | Worse: the launch check still lists his 30 minutes; checkers, story and design-proof briefs still say 95% | none | today |
+| 45 Reminder chains | The cloud hourly is disabled (24 Nov); the hourly runs as a send_later chain in his desktop session; no watchdog task | none | today |
+| 47 Lapsed stops in briefs | Repeats: 88% (job runner), 90% (queue, order), 95% (old briefs); he caught it himself on 24 Nov | none | today |
+| 48 week-shape.json | Inactive, per the order | guarded | done |
+| 52, 53, 54 Rulebooks | main's CLAUDE.md (999 words) still differs from wip's and lane's; RULINGS on wip 4,899 words, no conflict markers on wip; lane's CLAUDE.md still says "look up how Mafia or Kingdom Come II does it" (way 58) | partial | 4 Dec |
+| 50 Efficiency review | Did not run 25 to 30 Nov (the 90% pause); updated 30 Nov 13:10, enabled, next run 30 Nov 19:40; still judges the builder only | partial | 30 Nov |
+| 62 Old forecast shown | The order promises stage 1 from Thu 3 Dec against 83 to 104 queue hours (N2) | none | today |
+
+### Ways added 30 Nov
+
+| Way | Guard (in place, or to add) | Owner | State | Date |
+|---|---|---|---|---|
+| N1 Dropped one-shot tasks still fire | To add: disable or rewrite both reminders in stage terms; each Sunday every enabled task's prompt checked against RULINGS | Adv | none | today |
+| N2 Dates against hours | To add: one real stage 1 date to him; re-forecast after each queue item from start and end readings | Adv | none | today |
+| N3 Lenses never reach the work | To add: an 18-line lens card in the job runner's standing rules, the keeper prompt and the advisor's pre-send check | Adv | none | 1 Dec |
+| N4 No launcher for stage 1 | To add: queue item 15, launch stage 1 (model, runner, budget, pace stop) | Adv | none | 2 Dec |
+| N5 Go on weak checkers; bots unowned | Partial: fresh reviewer per stage. To add: planted faults and a catch-rate floor in Q14; bots and chaos players as a costed PC item | Cld (Q14); Bld | partial | 3 Dec |
+| N6 Rulings unrecorded on wip | Partial: queue item 13, undated, waiting on his tap. To add: written today without the tap; every brief's exception widened to JAFAR-DECISIONS and advisors 405 to 410 | Bld; Adv | partial | today |
+| N7 Design never closes | Partial: content gaps go to the loops. To add: a freeze date (his question 1) | His | his | 4 Dec |
+| N8 Fun, look, sound missing from finish lines; 30 Nov look ruling uncarried | Partial: experience measures (blocked or lost only). To add: the look ruling and three views in Q03 and Q14; a PC item to read his FPS page | Adv | partial | 2 Dec |
+| N9 AAA half last, untested | His ruling holds Unreal back. To add: his question 2 (a small weekly Unreal test) | His | his | 4 Dec |
+| N10 Story gate he declined | To add: struck from the order and the reminders | Adv | none | today |
+| N11 Wrong kind of source | Partial: the five-sample rule (counts samples, not source kind). To add: a source-kind column; item 10 reports the sourced share; the lamp clash a queue row | Cld; Bld | partial | 4 Dec |
+| N12 Words unowned | To add: a content line with hours in each stage | Adv | none | 3 Dec |
+| N13 His tap and his desktop | Partial: n30-5 frees the weekly stop next week. To add: records without the tap; a cloud check that the hourly chain is alive | Adv | partial | 1 Dec |
+| N14 Untested limits | Partial: n30-3 tests the graphics card claims. To add: lens 9 in every brief | All; Adv | partial | 1 Dec |
+| N15 GTA VI cannot reach the design | To add: the GTA VI check's files on lane-2026-11; his play notes into the catalogue | Adv | none | 1 Dec |
+| N16 Stop lines disagree | To add: one stop line in RULINGS; briefs point to it | Adv | none | 1 Dec |
+| N17 Two writers on the blueprint | To add: the keeper idles while a queue job holds the blueprint | Adv | none | 1 Dec |
+| N18 Ticks too fast | Partial: fresh reviewer from the same job. To add: a separate sampled audit per tick | Cld | partial | 4 Dec |
+| N19 Frank Stathers clash | To add: settled in one line (story pick) | Adv | none | 2 Dec |
+| N20 Existing work set aside | Partial: the reuse column (11 of 20 wrong). To add: stage 1 names its map source | Cld (item 3) | partial | 2 Dec |
+| N21 Idle capacity; US$193 credit to 11 Dec | Partial: the order spends the credit on n30-2 and the catalogue. To add: what idle days and the second account carry | Adv | partial | 4 Dec |
+| N22 Voices unconvincing, deferred | To add: a dated speech-model scan on the credit | Cld | none | 11 Dec |
+| N23 No per-job pace stop | To add: the pace line in every brief | Adv | none | 1 Dec |
+| N24 23 Nov guard texts never set | To add: each set or dropped with a date | Adv | none | 1 Dec |
+| N25 Each catch widens scope with no cost line | Partial: depth follows play. To add: a cost per added rule | Adv | partial | 4 Dec |
+| N26 Half-researched options to him | To add: lens 11 in briefs | Adv | none | 1 Dec |
+| N27 One route assumed | To add: lens 12 in briefs | Adv | none | 1 Dec |
+| N28 Lessons written late | Partial: the notebook rule of 26 Nov. To add: a same-day check at the 21:00 backstop | Adv | partial | 1 Dec |
+| N31 Keeper and efficiency review idle 25 to 30 Nov | Both updated 30 Nov 13:10 and enabled; next runs 30 Nov 19:40 and 1 Dec 10:23. To add: confirm both ran | Adv | set | 1 Dec |
