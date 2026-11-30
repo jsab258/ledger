@@ -5,7 +5,7 @@ Written 1 December 2026 by design queue item 7 (the story engine pass), from the
 - Where it sits: any week, any act, by Frank's choice; never the default and never a fallback. It is not a card the director picks: it plays only on the player's two answers.
 - What wakes it: either road, each asked twice. The boat: Frank says he is going (first ask), then buys a single at the ticket window for the next morning boat and walks up the brow (second ask). The sale: Frank agrees a sale of Mickey's as a going firm (the cars, the licence, the rank, the name over the door) with a buyer who will pay for it under 2.7.9 (Danny or his chair's holder, the Widow, Agar & Co, or the other cab firm), and signs at the solicitor's (first ask: the buyer's paper laid on the counter; second ask: the solicitor's "You understand this is the whole of it, Mr Nowak?"). A signed sale ends the game the same way: he takes the next morning boat.
 - Who must be present: Karen Grummitt at the ticket window; Gordon Leckenby at the brow. At the office, whoever asks first: Sheila, else Pauline, else Ron, else nobody (then the first ask is the town's: Gordon's "Single, is it?" counts as the first, and the brow as the second). On the landing, up to five people read from ties (below). Fallback: if Gordon or Karen is absent, dead or gone, whoever holds the brow or the window that morning by routine (G22); the boat sails whoever takes the tickets. Second fallback: none needed; the boat is a timetable.
-- Not offered: while Frank is held, remanded or in hospital (he cannot reach the boat, and the buyers and the solicitor will not deal with a man inside: people acting in character, never a cap); and never in the middle of a heavy card.
+- Not offered: the boat while Frank is held, remanded or in hospital, since he cannot reach it (from hospital he may first discharge himself, 7.11); and neither road in the middle of a heavy card. Held, he may still agree a sale through his solicitor at a legal visit (LH-07), asked twice as on the free road (the buyer's paper; the solicitor's question), each buyer deciding by his own dials and 2.7.9. A sale signed from inside is an ordinary sale, not the walk-out: the game goes on to the close read at five, or the walk-out follows if he is freed and takes the boat (settled after review, MF5).
 
 Frank is trying to leave with his own name and nothing of Mickey's. He gives up the town, and everything it would have called him, to stop being asked.
 
@@ -13,7 +13,7 @@ Frank is trying to leave with his own name and nothing of Mickey's. He gives up 
 
 The ferry landing, ten past nine in the morning, the hour he came. Grey, dry, the stones dark from the night. The boat's ramp is down on the floating stage; Gordon is at the top of the brow taking tickets back. The chalk board beside him says 9.20, as it did.
 
-In Frank's hands: one suitcase, the one he came with. In his pocket: whatever six weeks came to, or a solicitor's envelope if he sold.
+In Frank's hands: one suitcase, the one he came with. In his pocket: whatever his weeks came to, or a solicitor's envelope if he sold.
 
 Up Quay Street, over the doorway at the quay end, the sign. If he sold, a man is already on a ladder under it; if he only left, it says MICKEY'S and the car on the rank has its engine running.
 
@@ -64,7 +64,7 @@ Then the landing, read from ties (G31: up to five, chosen by depth of tie, each 
 - RON (alive, free and on the firm; at the head of the landing with car two): You came with one suitcase. (A while.) Somebody'll have to tell Pauline.
 - PAULINE (on the air, heard from the car's open window): All cars. Car two's at the landing. No fare. (A pause.) Just at the landing.
 - ADA (at her window, if she ever gave him tea): She raises her cup to the glass and does not come down.
-- DANNY (if he holds car two's key, or bought the firm): He sits on the bonnet of car two with the brass key on one finger. "Mind the step, Frankie. That's what the old man used to say." He has never called him Frankie before, and the town will know he meant it as a joke.
+- DANNY (if he holds car two's key, or bought the firm): He sits on the bonnet of car two with the brass key on one finger. "Mind the step. That's what Mickey used to say." He ends it with the name he calls Frank by the ladder as he holds it (the new owner, Nowak, Frank or Frankie; canon: the gate is knowing, not liking), never a rung above it.
 - ALISON or DANBY (a friend who counts him by 3.2.5): stands at the rail of the wall and lifts a hand once; or, if the friendship broke, is not there, and the player sees the place on the wall where they would have stood.
 - ELLIS (if she holds a case on him): a plain car at the top of the street, engine off. She writes something down.
 
@@ -101,7 +101,7 @@ The town keeps no state after this ending, since play does not resume; what it w
 - Ron inside: Father Walsh carries one line out from the visiting room, said at the landing: "He says mind the step."
 - Sheila gone: Pauline asks the first ask, and the office is closed when he passes it.
 - The old man from the landing alive: he is under the overhang with his pencil torch, switched off in daylight, and says nothing.
-- Hunted (a manhunt running): a constable at the landing by routine looks at him and at the boat, and the close is told in rumour ("went on the morning boat with half the station looking for him"); the case stays open in the close.
+- Hunted (a manhunt running): a constable at the landing by routine reads him by the identification ladder and acts by the ordinary rules (2.6.5, 2.6.2). Where the constable knows him or his description fits, the walk-out is stopped by arrest at the brow and play goes on (7.9); where he does not, Frank boards, and the close is told in rumour ("went on the morning boat with half the station looking for him"), the case open in the close (should-fix 16).
 - Act III under way (the inspector's week): Hebblewhite's last morning is read as not produced; the close names it ("Customs never did get week one").
 - Week one (the first days): few hold any deed of his; the landing is Gordon and Karen, and the close is guesses (his decision 38): "Mickey's nephew. Came on a Monday, went on a Monday."
 

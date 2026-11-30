@@ -86,3 +86,36 @@ Sources, in authority order: canon.md and RULINGS.md on wip (read only, by git s
 - N12 old man killed in week 2: holds under the lane with no mend; rule 21 is the contradiction (must-fix 3).
 - R1 (made here) burns the book and carbons in week 3 and clears the office: breaks under rule 18 (must-fix 4).
 - R2 (made here) honest, no person tips, Ellis's records call on Saturday of week 5: breaks (must-fix 2).
+
+## Settlement (1 December 2026, the item 7 session)
+
+Every must-fix settled against its source, and all eighteen should-fixes taken (each clearly right on its source). What changed, item by item:
+
+Must-fixes:
+1. Rule 7 (BLUEPRINT-03 3.1.7): the order (a) then (b) kept; added that a tip not watched by Frank is shown to him before the turn wakes by (b)'s act, Ellis's constable at the counter asking Pauline for the week-one sheets while Frank is there, the act waiting for him at the office (called under 7.18 rule 1) inside the Thursday; "seen or not" and "or told to him within the game hour" struck.
+2. "By the Thursday of game week 5" in rule 6, rule 7, 3.1.7's lint and BLUEPRINT-02 2.6.5's item 7 line; the data check now tests the start order under every reorder the list allows (a report row may bring a place forward but never pushes the booking records past that Thursday). PT1 and PT8 re-walked on the latest legal day, and R2 (PLAYTHROUGHS section 4).
+3. Rule 21 rewritten: the old man's funeral is Garbutt's Monday whenever he dies before it, of his chest or by play, as S46, the frame and L17 have it; nothing moves it. A funeral's day as data stays for other deaths only. N12 re-walked as no break under S46; its mend struck. Provisional, a line for the advisor and the story lane: whether a five-week gap reads true for 1990 (recommended: keep the lane's line, the lane to say in a line why the funeral waits). G22's item 7 line and PLAYTHROUGHS' summary reworded to match.
+4. Rule 18 takes the lane's L13: with the day book burnt or sunk, Ellis reads what survives and what the leak gave her, and the missing book is itself a book with a page out, a confession; the arrest, the cells and the night between play on that, the line on Ron if the bond holds, else on Frank (D12); "and handling" is added only where the office was not cleared. R1 re-walked: no break.
+5. W's "Not offered": the boat stays closed while he is held, remanded or in hospital (he cannot reach it; from hospital he may discharge himself); a sale may be agreed through the solicitor at a legal visit, asked twice, each buyer by his own dials and 2.7.9, and a sale signed from inside is an ordinary sale, not the walk-out. 3.1.4's walk-out line says the same.
+
+Should-fixes:
+1. Rule 9: the docks' want lifts the highest rival one rung a game day, each lift said within a game day (2.10.1); "a defied threat each game day" struck.
+2. 7.4: "four game days before the end of game week 6 (Act II's fifth week)".
+3. Rule 9: "and sends nobody to (rule 19)".
+4. 3.1.2 and 7.4: "guaranteed once a cause exists"; 3.1.2's story needs line lists the frame's and the checks' wording for the lane's next card pass.
+5. Rule 12: two deaths in one chair inside two game weeks send the next holder by letter in place of the second-deep man.
+6. Rule 6 and 2.6.5: a bought Ellis keeps her chair, her list and her case; the search and the counter at five stay hers.
+7. Rule 18: "burnt or sunk"; a taken book is read where its taker holds it.
+8. Rule 7: the same shown act serves S33's fallback when no leak was watched that week.
+9. 3.1.5: the licence's signs are shown as a risk to the firm's weeks but kept out of the ending part of Frank's reading, since nothing revokes the licence for good.
+10. 3.1.5: the rackets sign comes when the third of the nine principals holds one as fact.
+11. 3.1.5: two tests named, a static lint over RT2-04's factors and a seeded bot test that each sign reached Frank before its factor decided.
+12. RT2-18's C-340 line: suspension on any charge on the operator, and on a firm driver only for a deed done driving a firm car for hire (Ron's landing charge suspends nothing), decided by the council's licensing officer by that rule.
+13. LH-07's item 7 line: "his decision 15 of 25 November".
+14. Rule 11 and 3.1.3's economy line: one wording (anything not sent reads thin at best, and falls where nothing of it exists; the remaining items asked by letter).
+15. W: Danny's line uses the name he calls Frank by the ladder as he holds it, never a rung above; "the old man" made "Mickey".
+16. W's hunted variant: the constable reads him by the identification ladder and acts by the ordinary rules; where he knows him, arrest at the brow and play goes on.
+17. W: "whatever his weeks came to".
+18. The display date's one line goes into the end row when the item closes (carried in STATE.md); PT18's run line now says the close is told by whoever holds his deeds by week 4.
+
+Re-walked (PLAYTHROUGHS-2026-12.md section 4 and N12): PT1, PT8, N12, R1, R2: none breaks under the settled rules.
