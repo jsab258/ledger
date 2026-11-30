@@ -66,7 +66,7 @@ LOAN_BOOK_CAP, LOAN_RATE = 200, 0.20   # D: EC-08
 ELLIS_PRICE, ELLIS_WEEK = 800, 100     # R: his ruling of 24 Nov
 POST_WAGE = 40             # D: 5.8
 BRIEF_WEEK = 50            # D: prices file s.6
-DEBT_BOOK = 156            # D/lane: S04, five debts
+DEBT_BOOK = 126            # D/lane: S04 £156, five debts; Wayne Harrison's £30 is in goods (S05), so £126 can come as money
 WIDOW_TAX = 5              # D/lane: S16, five pound a car a week from five cars until answered
 COUNT_DAY = 10             # B: the wash, £10 a day
 WASH_DRIVERS, WASH_FRANK = 0.10, 0.25  # B: lowered from NUMBERS-RUN M4's 40% and 80% so the limit binds for night work (D3, M-25)
@@ -307,8 +307,13 @@ class Firm:
         self.note_first('share', week)
         return True
 
+    def parade_step(self, offmap):
+        # EV1.2 (M-21): each whole sale to one buyer in a district raises the next owner's asking a tenth
+        n = sum(1 for f in self.fronts if f['whole'] and f['offmap'] == offmap)
+        return 1.1 ** n
+
     def buy_business(self, trade, week, offmap=False):
-        full = business_price(trade)
+        full = int(round(business_price(trade) * self.parade_step(offmap), -2))
         paid = sum(f['paid'] for f in self.fronts if f['trade'] == trade and not f['whole'] and not f['offmap'])
         price = full - (0 if offmap else paid)       # credited at what was paid (= its slice, P1)
         ok, deposit, repay, rate = self.loan_terms(price, 'business')
@@ -435,7 +440,7 @@ class Firm:
                 sb['open'] = True
                 sb['level'] = min(1.0, sb['level'] + 0.1) if sb['level'] else 0.5
                 s = SHOPS[sb['trade']]
-                money = self.jitter(s['margin'] - s['takings'] * (1 - sb['level']) * 0.5)
+                money = self.jitter(s['margin'] * sb['level'])   # P3.1: trades from half its usual week, rising
                 book_in += money; income += money
             book_out += PRICES['lease_rent']
         for r in self.lets:
@@ -471,7 +476,7 @@ class Firm:
         if w <= 2 and st != 'lazy':
             book_in += DEBT_BOOK / 2 if st != 'honest' else 50     # the firm's receivables (P2)
         if st in ('racketeer', 'greedy'):
-            self.tobacco_cases = 4 if self.posts else 2
+            self.tobacco_cases = (4 if self.posts else 2) if w >= 2 else 0   # no night money before week 2 (2.9.1, S19)
             if w >= 3 and not self.round:
                 self.round = self.make_round(ROUND_ORDER)
                 self.rounds = 1
@@ -606,7 +611,8 @@ class Firm:
         if (st in ('honest',) and not self.lease and w >= 4 and self.book >= PRICES['lease_deposit'] + 300):
             self.lease = True; self.book -= PRICES['lease_deposit']; self.lets.append(PRICES['let_on'])
             self.log.append((w, "took the empty unit's lease and let it on"))
-        if (st in ('racketeer', 'mix', 'greedy') and not self.lease and w >= 5 and self.book >= 500):
+        if (st in ('racketeer', 'mix', 'greedy') and not self.lease and not getattr(self, 'has_freehold', False)
+                and w >= 5 and self.book >= 500):
             self.lease = True; self.book -= PRICES['lease_deposit']; self.lets.append(PRICES['let_on'])
             self.log.append((w, "took the empty unit's lease and let it on"))
         # the schemer's way at the count (2.7.3): idle tin buys handshake shares, each raising the limit
@@ -645,7 +651,7 @@ class Firm:
             if want == 'building':
                 if getattr(self, 'has_freehold', False):
                     continue
-                if self.buy_premises('freehold', PRICES['unit_freehold'], w, [28]) and self.lease:
+                if self.buy_premises('freehold', PRICES['unit_freehold'], w, [] if self.lease else [28]) and self.lease:
                     self.lease = False
                 break
             if want == 'block':
@@ -673,7 +679,7 @@ def wants_visible(f, w):
     if f.cars() < 6: out.append(('another car on terms', TERMS_DOWN + TERMS_WEEK * TERMS_WEEKS, 'terms'))
     for t in ('tea room', 'launderette', 'caff', 'chip shop'):
         if not any(x['trade'] == t and x['whole'] for x in f.fronts):
-            out.append((f'the {t}, whole', business_price(t), 'business'))
+            out.append((f'the {t}, whole', round(business_price(t) * f.parade_step(False), -2), 'business'))
     if not getattr(f, 'has_freehold', False): out.append(("the empty unit's freehold", PRICES['unit_freehold'], 'premises'))
     if not getattr(f, 'has_block', False): out.append(('a parade block with two flats', PRICES['block'], 'premises'))
     if not f.house: out.append(('a terrace of his own', PRICES['house'], 'house'))
@@ -773,22 +779,16 @@ def deterministic():
     fo = summary['focused'][0]
     print(f"\nFocused builder: first deal week {fo.firsts.get('agreed', '-')}, keys week {fo.firsts.get('keys', '-')} "
           f"(Act II is weeks 2 to 6)")
-    b = summary['builder'][0]
-    on = b.onmap_income - b.onmap_paid
-    off = b.offmap_income - b.offmap_paid
-    caff = business_price('caff')
-    on_whole = [x for x in b.fronts if x['whole'] and not x['offmap']]
-    off_whole = [x for x in b.fronts if x['offmap']]
-    if on_whole and off_whole:
-        on_weeks = sum(WEEKS + 1 - x['from_week'] for x in on_whole)
-        off_weeks = sum(WEEKS + 1 - x['from_week'] for x in off_whole)
-        on_price = sum(business_price(x['trade']) for x in on_whole) / len(on_whole)
-        print(f"Off-map check (2.7.12): on-map wholes net £{on/on_weeks:.1f} a holding-week on £{on_price:,.0f} "
-              f"(per £100 of price a week £{on/on_weeks/on_price*100:.3f}); "
-              f"off-map net £{off/off_weeks:.1f} on £{caff:,} (per £100 of price a week £{off/off_weeks/caff*100:.3f}) -> "
-              f"{'holds' if off/off_weeks/caff <= on/on_weeks/on_price else 'FAILS'}")
-    else:
-        print("Off-map check: the builder holds no off-map business by week 26 (no comparison)")
+    m = SHOPS['caff']['margin']
+    on_net = m - HIT_CHANCE * (HIT_REPAIR + 60)
+    off_net = m * (1 - OFFMAP_SKIM)
+    print(f"Off-map check (2.7.12), like for like, a caff held whole, before its share of matters (the same on and off): "
+          f"on the map £{on_net:.2f} a week (margin £{m} less expected rival hits £{HIT_CHANCE*(HIT_REPAIR+60):.2f}); "
+          f"off the map £{off_net:.2f} (less its man's unwatched skim £{m*OFFMAP_SKIM:.2f}); on the same price -> "
+          f"{'holds' if off_net <= on_net else 'FAILS'}: the off-map skim is larger than the on-map hit risk")
+    bf = summary['builder'][0]
+    print(f"  the builder holds {sum(1 for x in bf.fronts if x['offmap'])} off-map business(es) by week 26; "
+          f"off-map net £{bf.offmap_income - bf.offmap_paid:,.0f} over its weeks")
     mid = statistics.median(ROUTES.values())
     top = max(ROUTES, key=ROUTES.get)
     print(f"\nT3 (not computed by this model, M-03; the design's effort table): middle £{mid:.0f} an hour, "
@@ -801,6 +801,7 @@ def noisy(seeds):
           "rival hits drawn")
     q = lambda xs, p: sorted(xs)[int(p * (len(xs) - 1))]
     greedy_ahead = {5: 0, 7: 0, 13: 0, 26: 0}
+    plain_ahead = {7: 0, 8: 0, 10: 0, 13: 0, 26: 0}
     for st in STYLES:
         agreed, w7, w26, t1f, t2f, neg, gd = [], [], [], 0, 0, 0, 0
         worths = []
@@ -812,19 +813,22 @@ def noisy(seeds):
             t1f += bool(t['T1s_fail_weeks']); t2f += bool(t['T2s_fail_weeks'])
             neg += t['min_book'] < 0
             gd += not t['gd07']
-            worths.append([r['pworth'] for r in rows])
+            worths.append(([r['pworth'] for r in rows], [r['worth'] for r in rows]))
         if st == 'racketeer':
             fair = worths
         if st == 'greedy':
             for wk in greedy_ahead:
-                greedy_ahead[wk] = sum(1 for g, fr in zip(worths, fair) if g[wk - 1] >= fr[wk - 1])
+                greedy_ahead[wk] = sum(1 for g, fr in zip(worths, fair) if g[0][wk - 1] >= fr[0][wk - 1])
+            for wk in plain_ahead:
+                plain_ahead[wk] = sum(1 for g, fr in zip(worths, fair) if g[1][wk - 1] >= fr[1][wk - 1])
         inside = sum(1 for a in agreed if a in ACT2_WEEKS)
         print(f"{st:>9}: first deal median {statistics.median(agreed) if min(agreed) < 99 else 'never'} "
               f"(10th-90th {q(agreed,.1)}-{q(agreed,.9)}; 99 never), inside Act II {inside}/{seeds}; "
               f"worth w7 {fmt(q(w7,.1))}-{fmt(q(w7,.9))}, w26 {fmt(q(w26,.1))}-{fmt(q(w26,.9))}; "
               f"T1s fail {t1f}, T2s fail {t2f}, book below nothing {neg}, GD-07 fails {gd}")
     print("Greed check, runs where the greedy is worth at least the fair round: "
-          + ", ".join(f"week {k} {v}/{seeds}" for k, v in greedy_ahead.items()))
+          + ", ".join(f"week {k} {v}/{seeds}" for k, v in greedy_ahead.items())
+          + "; on plain worth (Ellis's price not counted): " + ", ".join(f"week {k} {v}/{seeds}" for k, v in plain_ahead.items()))
 
 
 def main():

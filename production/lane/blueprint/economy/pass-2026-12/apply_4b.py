@@ -1,4 +1,5 @@
 # apply_4b.py: writes the economy pass's lines into the blueprint (run once from the repository root).
+# Note: run once on 30 Nov 2026; the review settlement then corrected several of these lines in place in the blueprint (see reviews/ECONOMY-REVIEW-2026-12.md), so the blueprint, not this script, is the home of their text.
 import re, sys, json
 
 SRC = "Source: economy/ECONOMY-PASS-2026-12.md and economy/pass-2026-12/money-figures.json (30 Nov 2026), its run economy_pass.py"

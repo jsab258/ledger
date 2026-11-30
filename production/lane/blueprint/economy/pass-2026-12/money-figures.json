@@ -191,7 +191,7 @@
    "what": "EC-05's bearing line",
    "value": "a quarter of a shop's margin (fishmonger £18, grocer £21, newsagent £24, launderette £24, caff £26, chip shop £34, ironmonger £12, tea room £11, pawn £44)",
    "status": "BALANCE",
-   "basis": "was 60%, under which £40 was no squeeze for seven of nine shops (M-04); a quarter leaves the fair £5 to £15 inside every shop's line",
+   "basis": "was 60%, under which £40 was no squeeze for seven of nine shops (M-04); the fair rate is set at or under each shop's own line (the tea room at most £11, the ironmonger at most £12; the run asks £10 of every shop on a round)",
    "parts": "EC-05, 2.17, 2.7.5"
   },
   {
@@ -213,7 +213,7 @@
   {
    "id": "protection_fair",
    "what": "Protection, the fair rate",
-   "value": "£5 to £15 a shop a week by what it bears (the run uses £10); the man keeps a quarter",
+   "value": "£5 to £15 a shop a week, never over that shop's bearing line (the run uses £10); the man keeps a quarter",
    "status": "DESIGN",
    "basis": "EC-06",
    "parts": "EC-06, 2.17"
@@ -325,7 +325,7 @@
   {
    "id": "debts",
    "what": "The inherited debt book",
-   "value": "£156, five names (Darren £22; Lee £15; Julie £9, Dennis Iveson £80 and Wayne Harrison £30 in goods)",
+   "value": "£156, five names (Darren £22, Lee £15, Julie £9, Dennis Iveson £80, Wayne Harrison £30 in goods); the run takes £126 as money",
    "status": "DESIGN",
    "basis": "the lane's S03 to S05 (outranks helper files, D11)",
    "parts": "2.8.1"
@@ -340,10 +340,18 @@
   },
   {
    "id": "shop_staff",
-   "what": "Shop or caff pay",
-   "value": "about £90 to £120 a week",
+   "what": "Caff pay, the floor",
+   "value": "about £91 a week (£2.33 an hour for 39 hours)",
    "status": "SOURCED",
-   "basis": "wages council catering minimum £2.33 an hour in 1990, about £91 for 39 hours (https://api.parliament.uk/historic-hansard/commons/1990/oct/22/wages-councils, an MP's figure); women's manual week £143 (Nov 1990 answer)",
+   "basis": "wages council catering minimum in 1990 (https://api.parliament.uk/historic-hansard/commons/1990/oct/22/wages-councils, an MP's figure)",
+   "parts": "2.7.5 data"
+  },
+  {
+   "id": "shop_staff_top",
+   "what": "Shop or caff pay, the top of the band",
+   "value": "about £120 a week",
+   "status": "BALANCE",
+   "basis": "set under the women's manual week of £143.40 (https://api.parliament.uk/historic-hansard/written-answers/1990/nov/01/earnings, SOURCED); no 1990 shop rate read",
    "parts": "2.7.5 data"
   },
   {
@@ -372,10 +380,18 @@
   },
   {
    "id": "fines",
-   "what": "Magistrates' fines by seriousness step",
-   "value": "level 1 £50, level 2 £100, level 3 £400, level 4 £1,000, level 5 £2,000 at most; a guilty plea's fine half the cap of its level, a contested one three quarters, plus £25 costs",
+   "what": "The standard scale of fines (caps)",
+   "value": "level 1 £50, level 2 £100, level 3 £400, level 4 £1,000, level 5 £2,000 at most",
    "status": "SOURCED",
-   "basis": "Criminal Justice Act 1982 s.37 standard scale as at 1 Feb 1991 (legislation.gov.uk point-in-time, amounts from SI 1984/447); the halves and costs are BALANCE",
+   "basis": "Criminal Justice Act 1982 s.37 as at 1 Feb 1991 (https://www.legislation.gov.uk/ukpga/1982/48/part/III/crossheading/introduction-of-standard-scale-of-fines/1991-02-01/data.pdf; amounts from SI 1984/447)",
+   "parts": "J-steps, 2.6"
+  },
+  {
+   "id": "fine_steps",
+   "what": "A fine within its level",
+   "value": "a guilty plea half its level's cap, a contested one three quarters, plus £25 costs",
+   "status": "BALANCE",
+   "basis": "a game rule inside the sourced caps",
    "parts": "J-steps, 2.6"
   },
   {
@@ -388,10 +404,18 @@
   },
   {
    "id": "pound",
-   "what": "A car in the pound",
-   "value": "£80 to remove, then £5 a day kept",
+   "what": "A car in the pound: removal",
+   "value": "£80",
    "status": "SOURCED",
-   "basis": "removal £80 from 1 Jun 1990 (SI 1990/955, legislation.gov.uk); the daily storage sum was not read (BALANCE)",
+   "basis": "removal £80 from 1 Jun 1990 (https://www.legislation.gov.uk/uksi/1990/955/made/data.html)",
+   "parts": "things, 2.6"
+  },
+  {
+   "id": "pound_day",
+   "what": "A car in the pound: kept",
+   "value": "£5 a day",
+   "status": "BALANCE",
+   "basis": "the 1990 daily storage sum was not read",
    "parts": "things, 2.6"
   },
   {
