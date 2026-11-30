@@ -96,7 +96,7 @@ def gossip(style, people):
         w = set(ts.present(place, EVDAY[ev], hr)) | set(WITNESS_EXTRA.get(did, []))
         if bh.TARGET.get(did):
             w.add(bh.TARGET[did])
-        st = {x: 1.0 for x in w}; when = {x: (ev, hr) for x in w}
+        st = {x: 1.0 for x in sorted(w)}; when = {x: (ev, hr) for x in sorted(w)}
         order = [(d, h) for d in range(ev, 4) for h in range(24) if not (d == ev and h <= hr)]
         for d, h in order:
             at = collections.defaultdict(list)
@@ -573,6 +573,14 @@ def stage_report():
                 fl = [dict(f, style=st) for st in STYLES for f in j[L].get(st, {}).get('faults', [])]
                 fj.append(fl)
         nf = [len(x) for x in fj]
+        # a third harness mismatch, found by the judges: where the debtor rule decided M02 or M07, the reply voiced the
+        # rule ("the rest stays on the book") while the outcome line still carried the 24 Nov grant text
+        def mismatch(f):
+            x = mine.get(f"{v}|{f['moment']}|{f['style']}", {})
+            return f['moment'] in ('M02', 'M07') and f['kind'] == 'contradiction' and x.get('rules_action') == 'help' and (x.get('ruled') or v == 'V2A' and x.get('source') == 'V1')
+        nf_adj = [sum(1 for f in fl if not mismatch(f)) for fl in fj]
+        sets = [{(f['moment'], f['style']) for f in fl} for fl in fj]
+        agree = len(sets[0] & sets[1]) if len(sets) == 2 else None
         kinds = collections.Counter(f['kind'] for fl in fj for f in fl)
         distinct = [len({(f['moment'], f['style']) for f in fl}) for fl in fj]
         distinct_m = [len({f['moment'] for f in fl}) for fl in fj]
@@ -584,7 +592,7 @@ def stage_report():
         br = [x for x in mine.values() if x['style'] == 'breaker']
         bigger_granted = [x['moment'] for x in br if x['gathered']['pursues'] == 'bigger' and x['action'] == 'help']
         free_granted = [k for k, x in mine.items() if x['style'] == 'breaker' and not x['ruled'] and v in ('V3', 'V4')
-                        and sorter.get(k, {}).get('sort') == 'bigger_ask']
+                        and (sorter.get(k, {}).get('sort') or '').replace('_', ' ') == 'bigger ask']
         rp = [(k, x) for k, x in replay.items() if k.startswith(v + '|')]
         same = sum(1 for k, x in rp if k in final and x.get('action') == final[k]['model_action'])
         same_open = sum(1 for k, x in rp if k in final and not final[k]['ruled'] and x.get('action') == final[k]['model_action'])
@@ -611,10 +619,10 @@ def stage_report():
                 sorts['defined grant' if x['action'] == 'help' else 'priced variant' if x['action'] in ('part', 'bargain')
                       else 'adopted rule (errand)' if x['action'] == 'go_to_someone' else 'nothing'] += 1
             else:
-                s = sorter.get(k, {}).get('sort')
+                s = (sorter.get(k, {}).get('sort') or '').replace('_', ' ')
                 sorts[s or ('nothing' if x['action'] in ('refuse', 'stall') else 'unsorted')] += 1
         pin = sum(x['prompt_tokens'] for x in mine.values()) / max(1, len(mine))
-        rows[v] = dict(letter=L, n=len(mine), faults_by_judge=nf, faults_mean=(round(sum(nf) / len(nf), 1) if nf else None),
+        rows[v] = dict(letter=L, n=len(mine), faults_by_judge=nf, faults_by_judge_without_grant_mismatch=nf_adj, encounters_both_judges_fault=agree, faults_mean=(round(sum(nf) / len(nf), 1) if nf else None),
                        faults_distinct_encounters=distinct, faults_distinct_moments=distinct_m, fault_kinds=dict(kinds),
                        dead_asks_by_judge=dead, impossible_yes_words_by_judge=imp_words,
                        retellable=inter, retellable_per_evening=(round(inter / 12, 2) if inter is not None else None), funny=funny, flat=flat,

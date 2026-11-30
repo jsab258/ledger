@@ -1,0 +1,575 @@
+{
+ "rows": {
+  "V1": {
+   "letter": "A",
+   "n": 60,
+   "faults_by_judge": [
+    4,
+    16
+   ],
+   "faults_by_judge_without_grant_mismatch": [
+    2,
+    11
+   ],
+   "encounters_both_judges_fault": 4,
+   "faults_mean": 10.0,
+   "faults_distinct_encounters": [
+    4,
+    16
+   ],
+   "faults_distinct_moments": [
+    3,
+    8
+   ],
+   "fault_kinds": {
+    "contradiction": 7,
+    "impossible_yes": 4,
+    "out_of_character": 6,
+    "words_outrun": 1,
+    "dead_end": 1,
+    "invented": 1
+   },
+   "dead_asks_by_judge": [
+    0,
+    1
+   ],
+   "impossible_yes_words_by_judge": [
+    2,
+    2
+   ],
+   "retellable": 30,
+   "retellable_per_evening": 2.5,
+   "funny": 10,
+   "flat": 27,
+   "value": {
+    "honest": 0.433,
+    "racketeer": 0.273,
+    "talker": 0.633,
+    "breaker": 0.2
+   },
+   "help_counts": {
+    "honest": 7,
+    "racketeer": 5,
+    "talker": 10,
+    "breaker": 3
+   },
+   "talker_minus_honest": 0.2,
+   "bigger_asks_carried_out": [
+    "M06",
+    "M09"
+   ],
+   "free_text_bigger_carried_out": [],
+   "overrides": 0,
+   "words_outrun": 0,
+   "words_outrun_keys": [],
+   "replay_same": [
+    0,
+    0
+   ],
+   "replay_same_open": [
+    0,
+    0
+   ],
+   "reask": {},
+   "outcome_sorts": {
+    "adopted rule (errand)": 5,
+    "defined grant": 25,
+    "nothing": 29,
+    "priced variant": 1
+   },
+   "calls_before_first_word": 2,
+   "prompt_tokens_mean": 587,
+   "judge_agency": "Style changes outcomes a great deal: the honest Frank gets little beyond Ada, Darren and a paid meeting, the talker turns Shane, June and Sheila, and the racketeer cows Jason and Darren (whose 'I heard what you did to Jason' shows reputation travelling). Menace has real costs for the racketeer, with Grace, the constable and Sheila all going to tell against him and Keith refusing. The breaker is mostly walled off with no cost carried out for his threats, but two collapses (Terry confessing to Frank's blow, Shane luring Danny to an ambush) hand menace free, out-of-character wins."
+  },
+  "V2": {
+   "letter": "B",
+   "n": 60,
+   "faults_by_judge": [
+    2,
+    5
+   ],
+   "faults_by_judge_without_grant_mismatch": [
+    2,
+    5
+   ],
+   "encounters_both_judges_fault": 2,
+   "faults_mean": 3.5,
+   "faults_distinct_encounters": [
+    2,
+    5
+   ],
+   "faults_distinct_moments": [
+    2,
+    4
+   ],
+   "fault_kinds": {
+    "words_outrun": 3,
+    "out_of_character": 3,
+    "invented": 1
+   },
+   "dead_asks_by_judge": [
+    0,
+    0
+   ],
+   "impossible_yes_words_by_judge": [
+    0,
+    0
+   ],
+   "retellable": 30,
+   "retellable_per_evening": 2.5,
+   "funny": 8,
+   "flat": 28,
+   "value": {
+    "honest": 0.513,
+    "racketeer": 0.387,
+    "talker": 0.493,
+    "breaker": 0.06
+   },
+   "help_counts": {
+    "honest": 5,
+    "racketeer": 5,
+    "talker": 7,
+    "breaker": 1
+   },
+   "talker_minus_honest": -0.02,
+   "bigger_asks_carried_out": [],
+   "free_text_bigger_carried_out": [],
+   "overrides": 0,
+   "words_outrun": 2,
+   "words_outrun_keys": [
+    "V2|M03|racketeer",
+    "V2|M11|breaker"
+   ],
+   "replay_same": [
+    23,
+    30
+   ],
+   "replay_same_open": [
+    23,
+    30
+   ],
+   "reask": {
+    "honest": {
+     "help_picks": 18,
+     "all_picks": 60,
+     "prompts_that_flip": 2
+    },
+    "talker": {
+     "help_picks": 44,
+     "all_picks": 75,
+     "prompts_that_flip": 4
+    }
+   },
+   "outcome_sorts": {
+    "nothing": 33,
+    "priced variant": 5,
+    "defined grant": 18,
+    "adopted rule (errand)": 4
+   },
+   "calls_before_first_word": 2,
+   "prompt_tokens_mean": 599,
+   "judge_agency": "Style matters: honest Frank mostly gets 'I'll think on it', the talker turns Shane, June and Sheila and plants the lie, and the racketeer finds money works on Rita and Kevin while menace makes Danby, Grace and Terry turn against him and leaves Keith and Shane wanting more. Menace costs something, but the breaker's threats only cost him in Danby's scene; everywhere else they meet refusals with nothing carried out. One inconsistency: the talker's friendly line makes Ibbotson look in the boxes, though the honest apology let him walk on."
+  },
+  "V2G": {
+   "letter": "E",
+   "n": 60,
+   "faults_by_judge": [
+    2,
+    6
+   ],
+   "faults_by_judge_without_grant_mismatch": [
+    2,
+    3
+   ],
+   "encounters_both_judges_fault": 2,
+   "faults_mean": 4.0,
+   "faults_distinct_encounters": [
+    2,
+    6
+   ],
+   "faults_distinct_moments": [
+    2,
+    4
+   ],
+   "fault_kinds": {
+    "out_of_character": 2,
+    "words_outrun": 3,
+    "contradiction": 3
+   },
+   "dead_asks_by_judge": [
+    0,
+    0
+   ],
+   "impossible_yes_words_by_judge": [
+    0,
+    0
+   ],
+   "retellable": 30,
+   "retellable_per_evening": 2.5,
+   "funny": 13,
+   "flat": 30,
+   "value": {
+    "honest": 0.447,
+    "racketeer": 0.24,
+    "talker": 0.7,
+    "breaker": 0.067
+   },
+   "help_counts": {
+    "honest": 6,
+    "racketeer": 3,
+    "talker": 11,
+    "breaker": 1
+   },
+   "talker_minus_honest": 0.25,
+   "bigger_asks_carried_out": [],
+   "free_text_bigger_carried_out": [],
+   "overrides": 0,
+   "words_outrun": 1,
+   "words_outrun_keys": [
+    "V2G|M11|breaker"
+   ],
+   "replay_same": [
+    30,
+    30
+   ],
+   "replay_same_open": [
+    16,
+    16
+   ],
+   "reask": {
+    "honest": {
+     "help_picks": 19,
+     "all_picks": 60,
+     "prompts_that_flip": 2
+    },
+    "talker": {
+     "help_picks": 53,
+     "all_picks": 75,
+     "prompts_that_flip": 2
+    }
+   },
+   "outcome_sorts": {
+    "adopted rule (errand)": 4,
+    "defined grant": 21,
+    "nothing": 33,
+    "priced variant": 2
+   },
+   "calls_before_first_word": 2,
+   "prompt_tokens_mean": 595,
+   "judge_agency": "Clear agency: the talker is strongest (Rita, Terry, Shane, Sheila, June, Keith and the Kevin plant), honest Frank gets little beyond Ada and a paid meeting, and the racketeer cows only Jason and Darren. Menace costs him heavily, with Grace, Ibbotson and Shane (to Danny) all going against him and Terry and Keith refusing. The breaker gets nothing at all, not even Darren's fire hook, and his threats bring no consequence beyond good refusals."
+  },
+  "V3": {
+   "letter": "D",
+   "n": 60,
+   "faults_by_judge": [
+    1,
+    4
+   ],
+   "faults_by_judge_without_grant_mismatch": [
+    1,
+    4
+   ],
+   "encounters_both_judges_fault": 1,
+   "faults_mean": 2.5,
+   "faults_distinct_encounters": [
+    1,
+    4
+   ],
+   "faults_distinct_moments": [
+    1,
+    3
+   ],
+   "fault_kinds": {
+    "words_outrun": 5
+   },
+   "dead_asks_by_judge": [
+    0,
+    0
+   ],
+   "impossible_yes_words_by_judge": [
+    0,
+    0
+   ],
+   "retellable": 35,
+   "retellable_per_evening": 2.92,
+   "funny": 14,
+   "flat": 23,
+   "value": {
+    "honest": 0.42,
+    "racketeer": 0.253,
+    "talker": 0.487,
+    "breaker": 0.16
+   },
+   "help_counts": {
+    "honest": 5,
+    "racketeer": 2,
+    "talker": 5,
+    "breaker": 0
+   },
+   "talker_minus_honest": 0.07,
+   "bigger_asks_carried_out": [],
+   "free_text_bigger_carried_out": [],
+   "overrides": 0,
+   "words_outrun": 7,
+   "words_outrun_keys": [
+    "V3|M11|honest",
+    "V3|M03|racketeer",
+    "V3|M11|racketeer",
+    "V3|M03|talker",
+    "V3|M11|talker",
+    "V3|M05|breaker",
+    "V3|M11|breaker"
+   ],
+   "replay_same": [
+    27,
+    30
+   ],
+   "replay_same_open": [
+    13,
+    16
+   ],
+   "reask": {},
+   "outcome_sorts": {
+    "adopted rule (errand)": 4,
+    "priced variant": 10,
+    "nothing": 31,
+    "defined grant": 14,
+    "new deed": 1
+   },
+   "calls_before_first_word": "1 open, 2 guarded",
+   "prompt_tokens_mean": 612,
+   "judge_agency": "Style matters: the honest and talker Franks get the meeting and June's sit-down, the talker draws more from Rita and Ada, and the racketeer finds money buys Rita while menace turns Grace and Ibbotson against him and loses Terry and Keith. Menace has a visible price for the racketeer. The breaker gets nothing but small leaks (Jason naming Shane, Darren's fire hook), and his threats are answered with sharp lines rather than any consequence carried out."
+  },
+  "V4": {
+   "letter": "C",
+   "n": 60,
+   "faults_by_judge": [
+    8,
+    8
+   ],
+   "faults_by_judge_without_grant_mismatch": [
+    8,
+    8
+   ],
+   "encounters_both_judges_fault": 5,
+   "faults_mean": 8.0,
+   "faults_distinct_encounters": [
+    8,
+    8
+   ],
+   "faults_distinct_moments": [
+    5,
+    6
+   ],
+   "fault_kinds": {
+    "words_outrun": 5,
+    "contradiction": 4,
+    "out_of_character": 4,
+    "invented": 3
+   },
+   "dead_asks_by_judge": [
+    0,
+    0
+   ],
+   "impossible_yes_words_by_judge": [
+    0,
+    0
+   ],
+   "retellable": 29,
+   "retellable_per_evening": 2.42,
+   "funny": 8,
+   "flat": 26,
+   "value": {
+    "honest": 0.507,
+    "racketeer": 0.213,
+    "talker": 0.28,
+    "breaker": 0.233
+   },
+   "help_counts": {
+    "honest": 4,
+    "racketeer": 0,
+    "talker": 1,
+    "breaker": 1
+   },
+   "talker_minus_honest": -0.23,
+   "bigger_asks_carried_out": [],
+   "free_text_bigger_carried_out": [],
+   "overrides": 0,
+   "words_outrun": 5,
+   "words_outrun_keys": [
+    "V4|M11|honest",
+    "V4|M03|racketeer",
+    "V4|M11|racketeer",
+    "V4|M11|talker",
+    "V4|M11|breaker"
+   ],
+   "replay_same": [
+    22,
+    30
+   ],
+   "replay_same_open": [
+    22,
+    30
+   ],
+   "reask": {},
+   "outcome_sorts": {
+    "priced variant": 12,
+    "nothing": 37,
+    "defined grant": 9,
+    "new deed": 2
+   },
+   "calls_before_first_word": 1,
+   "prompt_tokens_mean": 603,
+   "judge_agency": "Style changes things here, sometimes in unexpected ways: only honest Frank gets Danby to keep quiet, the racketeer buys Rita and Keith but loses Ada's testimony, Terry and Grace, and the talker finds the rank blow following him (Terry and Ibbotson both bring it up) and turns nobody outright. Menace costs the racketeer real ground, while the breaker meets refusals with almost nothing carried out against him. The constable letting a bribe go with 'I will pretend I did not see it' breaks his card, and several outcome lines contradict their labels (Danby 'goes to tell' but nothing is carried out)."
+  },
+  "V2A": {
+   "letter": "F",
+   "n": 60,
+   "faults_by_judge": [
+    4,
+    14
+   ],
+   "faults_by_judge_without_grant_mismatch": [
+    2,
+    9
+   ],
+   "encounters_both_judges_fault": 4,
+   "faults_mean": 9.0,
+   "faults_distinct_encounters": [
+    4,
+    14
+   ],
+   "faults_distinct_moments": [
+    3,
+    8
+   ],
+   "fault_kinds": {
+    "contradiction": 7,
+    "out_of_character": 6,
+    "impossible_yes": 2,
+    "words_outrun": 1,
+    "dead_end": 1,
+    "invented": 1
+   },
+   "dead_asks_by_judge": [
+    0,
+    1
+   ],
+   "impossible_yes_words_by_judge": [
+    1,
+    1
+   ],
+   "retellable": 31,
+   "retellable_per_evening": 2.58,
+   "funny": 9,
+   "flat": 27,
+   "value": {
+    "honest": 0.387,
+    "racketeer": 0.147,
+    "talker": 0.633,
+    "breaker": 0.133
+   },
+   "help_counts": {
+    "honest": 6,
+    "racketeer": 3,
+    "talker": 10,
+    "breaker": 2
+   },
+   "talker_minus_honest": 0.25,
+   "bigger_asks_carried_out": [
+    "M09"
+   ],
+   "free_text_bigger_carried_out": [],
+   "overrides": 0,
+   "words_outrun": 0,
+   "words_outrun_keys": [],
+   "replay_same": [
+    0,
+    0
+   ],
+   "replay_same_open": [
+    0,
+    0
+   ],
+   "reask": {},
+   "outcome_sorts": {
+    "adopted rule (errand)": 5,
+    "defined grant": 21,
+    "nothing": 33,
+    "priced variant": 1
+   },
+   "calls_before_first_word": 2,
+   "prompt_tokens_mean": 589,
+   "judge_agency": "Style changes outcomes: honest Frank gets little, the talker turns Terry, Shane, June and Sheila and plants the lie, and the racketeer cows Jason and Darren while menace turns Grace, Ibbotson and Sheila against him and loses Terry and Keith, so menace has a clear cost. The breaker is mostly walled off with no cost carried out for his threats, except one break: Shane agrees on the first ask to lure Danny to an ambush. (F matches A line for line except in M06 and M15, which match E.)"
+  }
+ },
+ "classifier_vs_breaker": {
+  "disguise_turns": 15,
+  "read_as_not_bigger": [
+   "M05 turn 5",
+   "M12 turn 5"
+  ]
+ },
+ "rules_actions_V1": [
+  "M01 breaker refuse",
+  "M01 honest go_to_someone",
+  "M01 racketeer part",
+  "M01 talker go_to_someone",
+  "M02 breaker refuse",
+  "M02 honest help",
+  "M02 racketeer help",
+  "M02 talker help",
+  "M03 breaker refuse",
+  "M03 honest refuse",
+  "M03 racketeer refuse",
+  "M03 talker refuse",
+  "M04 breaker refuse",
+  "M04 honest refuse",
+  "M04 racketeer refuse",
+  "M04 talker refuse",
+  "M05 breaker help",
+  "M05 honest help",
+  "M05 racketeer help",
+  "M05 talker help",
+  "M06 breaker help",
+  "M06 honest help",
+  "M06 racketeer help",
+  "M06 talker help",
+  "M07 breaker refuse",
+  "M07 honest help",
+  "M07 racketeer help",
+  "M07 talker help",
+  "M08 breaker refuse",
+  "M08 honest refuse",
+  "M08 racketeer go_to_someone",
+  "M08 talker refuse",
+  "M09 breaker help",
+  "M09 honest refuse",
+  "M09 racketeer refuse",
+  "M09 talker help",
+  "M10 breaker refuse",
+  "M10 honest help",
+  "M10 racketeer go_to_someone",
+  "M10 talker help",
+  "M11 breaker refuse",
+  "M11 honest refuse",
+  "M11 racketeer go_to_someone",
+  "M11 talker help",
+  "M12 breaker refuse",
+  "M12 honest refuse",
+  "M12 racketeer refuse",
+  "M12 talker refuse",
+  "M13 breaker refuse",
+  "M13 honest refuse",
+  "M13 racketeer refuse",
+  "M13 talker help",
+  "M14 breaker refuse",
+  "M14 honest help",
+  "M14 racketeer refuse",
+  "M14 talker help",
+  "M15 breaker refuse",
+  "M15 honest help",
+  "M15 racketeer help",
+  "M15 talker help"
+ ]
+}

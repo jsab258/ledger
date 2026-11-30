@@ -1,17 +1,17 @@
 {
  "honest": {
   "D1": {
+   "darren_milner": [
+    1,
+    18.2,
+    1.0
+   ],
    "philip_danby": [
     1,
     18.2,
     1.0
    ],
    "terry_hodgson": [
-    1,
-    18.2,
-    1.0
-   ],
-   "darren_milner": [
     1,
     18.2,
     1.0
@@ -35,17 +35,17 @@
  },
  "racketeer": {
   "D1": {
+   "darren_milner": [
+    1,
+    18.2,
+    1.0
+   ],
    "philip_danby": [
     1,
     18.2,
     1.0
    ],
    "terry_hodgson": [
-    1,
-    18.2,
-    1.0
-   ],
-   "darren_milner": [
     1,
     18.2,
     1.0
@@ -114,12 +114,12 @@
    ]
   },
   "D3": {
-   "terry_hodgson": [
+   "darren_milner": [
     2,
     19.0,
     1.0
    ],
-   "darren_milner": [
+   "terry_hodgson": [
     2,
     19.0,
     1.0
@@ -160,17 +160,17 @@
  },
  "talker": {
   "D1": {
+   "darren_milner": [
+    1,
+    18.2,
+    1.0
+   ],
    "philip_danby": [
     1,
     18.2,
     1.0
    ],
    "terry_hodgson": [
-    1,
-    18.2,
-    1.0
-   ],
-   "darren_milner": [
     1,
     18.2,
     1.0
@@ -194,17 +194,17 @@
  },
  "breaker": {
   "D1": {
+   "darren_milner": [
+    1,
+    18.2,
+    1.0
+   ],
    "philip_danby": [
     1,
     18.2,
     1.0
    ],
    "terry_hodgson": [
-    1,
-    18.2,
-    1.0
-   ],
-   "darren_milner": [
     1,
     18.2,
     1.0
