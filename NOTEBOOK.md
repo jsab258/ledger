@@ -3261,3 +3261,14 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: by-eye leg phase at thumbnail size contradicts itself; the spread signal breaks on dark backgrounds; ambient city sound drowns steps. Pick quiet country walks for audio.
 - Evidence: production/research/lane/measurements/walk-clip-candidates-2026-11-30.md.
 - Tag: ANY.
+
+
+## 2026-11-30 20:42 Reviewing a footage measure and when to stop reading frames (ANY)
+- Made: a fresh small review of a walk-cadence lead; one more round of crowd-reaction clips (six set aside); a 1/30 s leg sheet tried and dropped.
+- Method: give the reviewer the note, the method file and the tool's code, not the conclusion; ask it to recompute the numbers and to say what would most raise the verdict. Autocorrelation that keeps the top lags must prefer the shortest strong peak, or a stride reads as a step. Fix any exclusion rule (noisy stretches) before reading, not after. Stop frame reading where the subject drifts out of a fixed crop or the limbs merge at the source's size: track the crop or find a larger source instead.
+- Tools: small-reviewer helper; built-in browser pane, frame_sheet.js sheet() and legs(); the video site's results page, which renders only after a screenshot brings the pane forward.
+- Target and check: the order's "leads on two games"; met for on foot, not yet for crowd reactions.
+- Cost: about 0.4 h session, one small reviewer (about 0.01 h).
+- Failed and why: title searches for one deed in a busy place return shorts, montages and other games; the fixed leg crop lost the walker within half a second.
+- Evidence: production/research/lane/measurements/rdr2-cadence-review-2026-11-30.md, walk-clip-candidates-2026-11-30.md, crowd-reactions-first-reads-2026-11-30.md.
+- Tag: ANY.

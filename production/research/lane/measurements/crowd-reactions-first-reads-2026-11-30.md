@@ -25,3 +25,17 @@ Next: a Sonnet reader's second candidate list (crowd-reaction-clip-candidates-2-
 | y7FkpRSylps (KCD2, flogged in public) | the player read 15 s (an advert or a cut short); not read further | set aside for now |
 
 State at 19:00 Swiss: the second candidate list (titles only) gave no clean one-deed, busy-place clip with 30 s uncut after it in any game. The row keeps one lead (RDR2 spread). Allowance at +23.7 on the line, close to +25: footage scanning paused until the line catches up; next clips to try then: nRW7RziC3rI (GTA V shoves with a gun), cMTRezMjasc (KCD2 short, a punch and a group chase in Kuttenberg), IW5Jn711VKo (RDR2 short, bystanders step in).
+
+
+## Third read, 30 Nov 20:30-20:40 Swiss (built-in pane, frames only, muted)
+| Clip | What it shows | Use |
+|---|---|---|
+| nRW7RziC3rI (GTA V, shoving people with a gun, 215 s) | first person, one pedestrian per cut, sparse streets, armed throughout | set aside (cut per victim, armed menace, no crowd) |
+| cMTRezMjasc (KCD2 short, "Bandits go to Kuttenberg", 88 s, vertical) | an edited comedy short with title overlays: a bandit fight at the gate, cuts between scenes | set aside (montage, combat, no settle) |
+| IW5Jn711VKo (RDR2 short, shove a woman, 17 s, vertical) | a shove on a station platform; one nearby man walks in and squares up; cuts at about 5-6.5, 8-9.5 and 9.5-11 s | weak RDR2 note on non-lethal spread (one bystander within a few metres steps in); no timing across the cuts; adds nothing for the second game |
+| 3cVgma09Z68 (KCD2 short, "Town Goes Wild", 86 s) | night, a village edge, a scuffle between other characters, streamer commentary, a handful of people | set aside (dark, no busy place, no deed by the player) |
+| YH8wGvoP4-w (GTA V, NPC fight, 156 s) | third person, apparently uncut: strangers brawl on a road bridge, drivers leave their cars and join over about 100 s (32 s one down, 44 s two walk in, 48-154 s more by the cars) | set aside like EgQvOX_OxuM: a traffic brawl, not a street crowd, PC with mods not stated |
+| b8qYOqM0LwA (KCD2, failed pickpockets, re-checked from the being-seen notes) | victims alone; no bystanders gather | no use for spread |
+
+Method note: YouTube's results page renders in the pane only after a screenshot brings it forward (javascript alone saw an empty page three times). Title searches give mostly shorts, montages and GTA VI. State at 20:40: the row still has one lead (RDR2 spread in one room). The second game's lead was not found by title search in three rounds.
+- Next, a different method: a long uncut no-commentary walk through a busy KCD2 town (Kuttenberg market) or GTA V downtown in which the player commits one small deed, found by YouTube's long-video filter (over 20 minutes) with "no commentary" in the title, sheeted coarsely for a crowd, then finely around the deed.
