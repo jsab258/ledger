@@ -22,7 +22,7 @@
   "rule": "Tom's own words, elided first person past, as in the prototype ('Came off the ferry with one suitcase'); third person only in the truth wording. Only what Tom saw, heard or was told. Never another mind, never a number about reputation, never a meter, gauge, colour or icon.",
   "entry_words_at_most": 22,
   "job_line_words_at_most": 30,
-  "placeholders": "{name} is what Tom calls the person now (a description until the name is learned); {zone} the street or lane; {place} a map place name; {thing}, {weapon}, {what}, {dest}, {text} filled by the act"
+  "placeholders": "{name} is what Frank calls the person now (a description until the name is learned); {zone} the street or lane; {place} a map place name; {thing}, {weapon}, {what}, {dest}, {text} filled by the act"
  },
  "clock_figures": [
   {

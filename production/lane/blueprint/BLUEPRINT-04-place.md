@@ -88,7 +88,7 @@ The Hook's working waterfront (canon, 19 Nov).
 ### 4.2.1 Ferry landing and quay
 
 - How it works: Frank arrives by the Meridian Ferry at about twenty to four on Monday 15 October under a grey sky: a 20 s skippable shot, then control on the gangway, the quay people look at him, and a hint names the way to Quay Street if he stands 4 s. The ferry landing is the plan's origin (0,0); the landing and its rank run 0 to 30 m along the 540 m, 9 m quay road with the quay edge on its south side. The landing's window is 22:00 to 01:00 (the outfit's envelope goes here, and a man says 'Mickey's?'). Dock water: quay edges and ladders (see 4.2.4).
-- Answered 24 Nov (Q12): his first hour is restaged as designed (DESIGN section 15), this arrival included. Frank may fish off the quay (Q13; three fishing places in map.json); swimming is out (Q19).
+- Answered 24 Nov (Q12): his first hour is restaged as designed (DESIGN section 15), this arrival included; its minute stamps are replaced by his decision 15 of 29 Nov (the story lane's timing, every 7.1 bar kept). Frank may fish off the quay (Q13; three fishing places in map.json); swimming is out (Q19).
 - Standard: Every visual judged against the Hook sheet and KCD2 frames, photographs win on shape and material, measured values and the Hook sheet on colour (R7, his ruling of 24 Nov); yes only for 2026-grade work Test: the gate
 - Source: RULINGS 21 Sep, 1 Oct (the look); CLAUDE.md gate (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: COPY-2 s.1, s.4; DESIGN s.15; DEFINITIONS G1, G10; RULINGS 'The look and the street' (21 Sep, 1 Oct, 3 Oct); CLAUDE.md gate; colour rule: his ruling of 24 Nov (RULINGS on wip, his decisions page) (R7); Q12, Q13, Q19: his ruling of 24 Nov (RULINGS on wip, his decisions page)
 - Status: outside. Coverage row: 4.2.1. Conflicts settled: C-291.
@@ -145,7 +145,7 @@ Rooms where jobs and stories go; every interior designed and photoreal (D14).
 - Standard: Every visual judged against the Hook sheet and KCD2 frames, photographs win on shape and material, measured values and the Hook sheet on colour (R7, his ruling of 24 Nov); yes only for 2026-grade work Test: the gate
 - Source: RULINGS 21 Sep, 1 Oct (the look); CLAUDE.md gate (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: COPY-2 s.4, s.6; DESIGN s.6, s.9; RULINGS 'The look and the street' (21 Sep, 1 Oct, 3 Oct); CLAUDE.md gate; colour rule: his ruling of 24 Nov (RULINGS on wip, his decisions page) (R7)
 - Status: outside. Coverage row: 4.3.2. Conflicts settled: C-291.
-- Home as play (catalogue 23 Nov, rank 20; seen in 1 game): The flat: kettle, wireless, letters on the mat, a tin under the floorboards, photographs and letters, never children. Not yet: the flat is named only; things to use there are for the design proof to place. Feature only; no timing; the part's status is unchanged.
+- Home as play (catalogue 23 Nov, rank 20; seen in 1 game): The flat: kettle, wireless, letters on the mat, a loose floorboard (a hiding place, G14; the one tin is at the office, CONTRADICTIONS X-1), photographs and letters, never children. Not yet: the flat is named only; things to use there are for the design proof to place. Feature only; no timing; the part's status is unchanged.
 - Data (run 5): exact values in production/lane/blueprint/data/rooms.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G13.
 

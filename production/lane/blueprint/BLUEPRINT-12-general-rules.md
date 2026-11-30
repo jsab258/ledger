@@ -367,7 +367,7 @@ His answers of 25 Nov (advisors 390, 391, 393, RULINGS on wip): all 38 stand as 
 | 18 | The dole, poll tax, bailiffs | letters and one bailiff's knock as a happening | 3.7 | G21 |
 | 19 | New places asked for | none; each find moves to a place that exists | 4.1.2 | G21 |
 | 20 | Marriage | no (advisor 389); courting to walking out | 3.2.8 | G06 |
-| 21 | The other cab firm reacts to being undercut | yes, its owner and drivers as people | 2.9.1 | G20 |
+| 21 | The other cab firm reacts to being undercut | yes, its owner and drivers as people | 2.15.3, EC-04 | G20 |
 | 22 | Set roof routes for chases | no (his answer, not the recommended yes) | 1.5.1, 1.1.8 | G14 |
 | 23 | The Christmas lights switched on | one dated happening inside the seven weeks | 3.7, 7.13 | G23 |
 | 24 | An innocent man charged for Frank's deed | yes; the street reads Frank by whether he lets it stand | 2.6.9 | G15 |
@@ -375,7 +375,7 @@ His answers of 25 Nov (advisors 390, 391, 393, RULINGS on wip): all 38 stand as 
 | 26 | Play settings | warnings before violent scenes; a pinned goals line, off by default; a sound guide to a waving fare, optional | 6.9, AX-01 | G24 |
 | 27 | What Mickey left | one written thread inside the ruled facts of his death, a month's mind | 3.1.6 | G22 |
 | 28 | Every ending reachable honest or non-violent | yes, through the fallbacks; the honest firm still stops at rung 2 | 3.1.4 | G22 |
-| 29 | Joining a rival | no ending of its own; leads to the walk-out or the inside ending | 3.1.4 | G22 |
+| 29 | Joining a rival | no ending of its own; leads to the walk-out, if he chooses it, or to the ordinary close read from the save | 3.1.4 | G22 |
 | 30 | Danny Cammack dies early | a named second, two deep, priced higher | 3.1.2, 2.10.6 | G10 |
 | 31 | Ellis befriended or courted | courtable by the romance rule (his answer, not the recommended no), she stays the bent detective | 2.6.5, 3.2.8 | G06 |
 | 32 | An old gang's locked door | one small side story | 3.3 | G22 |

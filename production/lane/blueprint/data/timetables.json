@@ -16,7 +16,7 @@
  ],
  "open_points": [
   "Market: the paper (letters-and-print.json issue_02) prints the Copper Row market on Tuesday, Friday and Saturday; the ruled calendar (2.1.6) and G9 say Thursday. Thursday wins; fix the paper line. The map has no market square: the ruled market stays in Copper Row (off the map) and a small row of pitches is chosen for the quay road's north pavement (places.json market_stalls_quay).",
-  "Bonfire Night: the blueprint says a display on the quay, adults only; the brief wants a bonfire on waste ground. Both are built on Monday 5 Nov: bonfire 18:30 to 22:00 on the waste ground behind Basin Top (chosen, free ground), display 19:30 to 20:00 on the quay.",
+  "Bonfire Night: the blueprint says a display on the quay, adults only; the brief wants a bonfire on waste ground. Both are built on the town's display day, Saturday 10 Nov, the Saturday after Bonfire Night (the story lane's date, CONTRADICTIONS 4a, 30 Nov; earlier Monday 5 Nov): bonfire 18:30 to 22:00 on the waste ground behind Basin Top (chosen, free ground), display 19:30 to 20:00 on the quay.",
   "Remembrance Sunday: 11 Nov 1990 is a Sunday (checked). Kept at the chapel, service 10:30, silence 11:00 (times chosen).",
   "Christmas lies outside the seven-week calendar (it ends Sun 2 Dec); Christmas Day, Tuesday 25 Dec 1990, applies only once the clock has run on after the ending. Its rules are chosen.",
   "Match Saturdays follow the paper's results: home 27 Oct, 10 Nov, 1 Dec; away 20 Oct, 3 Nov, 17 Nov and (chosen) 24 Nov. The paper has Northwold Rangers at Ropewalk Park on both 10 Nov and 1 Dec, and Easterby United at home on 13 Oct; the 24 Nov ground is not stated. G9's doubling 'at 15:00 and 17:00 for half an hour' is read as the half hours before kick-off and after the final whistle (chosen). The paper should state 24 Nov's ground.",
@@ -754,15 +754,15 @@
  "special_days": [
   {
    "id": "bonfire_night",
-   "date": "1990-11-05",
-   "weekday": "mon",
+   "date": "1990-11-10",
+   "weekday": "sat",
    "week": 4,
    "events": [
     "bonfire_night_bonfire",
     "bonfire_night_display"
    ],
    "adults_only": true,
-   "chosen": "bonfire on the waste ground behind Basin Top; the blueprint's display on the quay stays; both Monday evening"
+   "chosen": "bonfire on the waste ground behind Basin Top; the blueprint's display on the quay stays; both on the Saturday evening of the town's display, 10 Nov (2.1.6 and the story lane, CONTRADICTIONS 4a; id kept)"
   },
   {
    "id": "remembrance_sunday",
@@ -1153,7 +1153,7 @@
    "src": "paper issue_05, issue_07 (reopened on time at 6 pm)"
   },
   {
-   "date": "1990-11-05",
+   "date": "1990-11-10",
    "id": "bonfire_night_bonfire",
    "kind": "dated_evening",
    "place": "bonfire_ground",
@@ -1169,7 +1169,7 @@
    "real_time": "3.5 game hours = 7 real minutes"
   },
   {
-   "date": "1990-11-05",
+   "date": "1990-11-10",
    "id": "bonfire_night_display",
    "kind": "dated_evening",
    "place": "fireworks_quay",
@@ -1180,7 +1180,7 @@
     "viewing": "the quay road from x 130 to 250",
     "no_children": true
    },
-   "src": "2.1.6 (a display on the quay, adults only)",
+   "src": "2.1.6 (the town's display on the quay, adults only, Saturday 10 November)",
    "chosen": true,
    "real_time": "30 game minutes = 1 real minute"
   },

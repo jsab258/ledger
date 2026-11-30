@@ -108,7 +108,7 @@ J("the_landing", "break_in", "ron_kirby", 2, 3, "The Landing",
    S("wrong", "ferry_landing", "one thing always goes wrong; the car brought round by a man with four lessons", ["Ron at the wheel", "Frank at the wheel", "on foot by the yards' lane"], None, TW),
    S("hold", "post_landing", "a man standing there in the morning", ["Ron", "a crewman with nerve", "Danny's man (if allied)"], None, TW)],
   {"to": "tin", "band": "the load: tobacco 100 pounds a case off the boat (economy EC-07); the landing's nights after"},
-  TW, "STORY-FRAME 5 The midpoint; timetables bonfire_night_display (5 Nov, the display on the quay)", "Danny's name on the town's telling (STORY-FRAME 3)",
+  TW, "STORY-FRAME 5 The midpoint; timetables bonfire_night_display (Saturday 10 Nov, the town's display on the quay)", "Danny's name on the town's telling (STORY-FRAME 3)",
   when="Frank at the third rung, or any rival at threat, or end of game week four; never before the end of week three", people=["ron_kirby", "maureen_jensen", "steve_brannigan", "mark_billany", "danny_cammack"])
 
 # ---------------- Act IIb: the three crises
@@ -281,9 +281,9 @@ J("protection_round", "collection", "ron_kirby", 2, 2, "The first round",
 J("night_between", "sit_down", "carol_ellis", 2, 3, "The night between",
   ["That you, boss? Say nowt."],
   [S("arrest", "police_station", "arrested on the entry; custody in hours; through the wall, Ron has offered a statement, to be signed at nine; bailed that evening", ["say nothing", "say what the line said", "ask for a brief"], None, "That you, boss? Say nowt."),
-   S("before_nine", "police_station", "before nine the next morning", ["sign first: walk back in and put the line on paper under his own name (Ron walks; Frank charged, on bail to the end, the licence suspended a fortnight, a post lost)", "a cheaper way, only if his record earned it: the brief (Agar's man, at the brief's fee) argues Ron out as a messenger, or DC Wardell loses the statement (200 pounds, once; Ellis notices); Ron allows either only if Frank came for him at the gate or redeemed Mickey's watch", "let it stand: at nine Ron signs, and goes in on remand to the end"], None, "Saying's nowt, boss. You've a firm to stand in. I've a door.")],
+   S("before_nine", "police_station", "before nine the next morning", ["sign first: walk back in and put the line on paper under his own name (Ron walks; Frank charged, on bail to the end, the licence suspended a fortnight, a post lost)", "a cheaper way, only if his record earned it: the brief (Agar's man, at the brief's fee) argues Ron out as a messenger, or DC Wardell loses the statement (200 pounds, once; Ellis notices); Ron allows either only if Frank came for him at the gate or redeemed Mickey's watch", "let it stand: at nine Ron signs and goes in on remand to the end; only if the bond holds (Frank kept faith with him: the lessons, no betrayal); with no bond, or if Ron is dead, there is no statement through the wall and the line falls on Frank himself, no stand-in"], None, "Saying's nowt, boss. You've a firm to stand in. I've a door.")],
   {"to": "tin", "pence": 0, "cost_band": [20000, 20000], "note": "Wardell's price 200 pounds once (economy); the brief's fee (economy)"},
-  TW, "STORY-FRAME 5 The night between (decision of 24 Nov: Ron goes inside unless Frank pays to stop it); RT2-05 (if Ron is gone, the most loyal man stands in)", "Act III's charge or Ron's absence",
+  TW, "STORY-FRAME 5 The night between; his ruling of 29 Nov (JAFAR-DECISIONS item 12, replacing the 24 Nov every-path rule): Ron walks in only if the bond holds, otherwise or if Ron is dead the line falls on Frank himself, no stand-in (CONTRADICTIONS 7)", "Act III's charge or Ron's absence",
   people=["ron_kirby", "carol_ellis", "graham_wardell", "anthony_raine", "sgt_bellwood"])
 J("the_yard", "fight", "frank_nowak", 2, 3, "The yard",
   [TW], [S("fight", "mickeys_yard", "men he made, cast from everybody he beat, shamed or let down, in by a gate somebody had a key to; the hardest fight costs him the arm either way", ["stand at the yard gate", "hold the back fence", "go out into the yards' lane to meet them"], None, TW),

@@ -43,7 +43,7 @@ out = {
     "people": people,
     "open_points": [
         "The story lane's CAST.md and CAST-CHANGES.md had not landed when this file was made; every name marked proposed by the frame, and every invented one, is open to them.",
-        "Frank Stathers (frame, proposed) is renamed Vic Stathers here so that the lead is the only Frank; the story lane should confirm or choose another.",
+        "Frank Stathers keeps his name (story lane CAST-CHANGES R4, K5: the gate line in scene 08; everyone else says Stathers); the earlier Vic is undone (CONTRADICTIONS 1b, 30 Nov).",
         "Wave 1 placeholders replaced here: the cold-store manager 'Norman' becomes Eric Tharratt (frame); the Harbour Board 'clerk Susan' is Christine Pickering (canon regular, side story 20; Susan Coverdale is the customs officer); the bought officers' prototype hints PC Harker and DC Pollitt become the frame's PC Trevor Garton and DC Graham Wardell; Portside Cars' owner Len Wardle becomes Clive Ackroyd so he is not mistaken for DC Wardell.",
         "Prototype card texts that named a real police force or city (Humberside CID, Hull vowels) are scrubbed to CID and northern vowels.",
         "After the fresh review: can_die follows Frank's line (RT-09, RT2-05): false for every woman, anyone of sixty or over and the priest, true for everyone else, each with a fallback_role. Agar and Iveson (62, approved sheets) are therefore covered: RT2-05's 'rival head' and Iveson fallbacks cannot fire by Frank's hand; the keeper should note it in the blueprint.",

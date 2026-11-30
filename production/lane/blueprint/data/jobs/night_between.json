@@ -50,7 +50,7 @@
     },
     {
      "way": "watch",
-     "how": "let it stand: at nine Ron signs, and goes in on remand to the end"
+     "how": "let it stand: at nine Ron signs and goes in on remand to the end; only if the bond holds (Frank kept faith with him: the lessons, no betrayal); with no bond, or if Ron is dead, there is no statement through the wall and the line falls on Frank himself, no stand-in"
     }
    ],
    "fail": null,
@@ -81,5 +81,5 @@
  "clock": {
   "realSecondsPerGameHour": 120
  },
- "src": "STORY-FRAME 5 The night between (decision of 24 Nov: Ron goes inside unless Frank pays to stop it); RT2-05 (if Ron is gone, the most loyal man stands in)"
+ "src": "STORY-FRAME 5 The night between; his ruling of 29 Nov (JAFAR-DECISIONS item 12, replacing the 24 Nov every-path rule): Ron walks in only if the bond holds, otherwise or if Ron is dead the line falls on Frank himself, no stand-in (CONTRADICTIONS 7)"
 }

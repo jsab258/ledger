@@ -439,14 +439,14 @@ add(id="arvids_ozols", n="Arvids Ozols", a=58, s="m", k="minor", cid=None, calle
               speak="Formal English, long pauses, a sailor's courtesy.", life="Aboard his ship at the basin wall.", rivals="None. He wants an hour of moving."),
     src="STORY-FRAME 4 item 17 (proposed); ship's berth provisional (the map has no ship berth: fishing_basin_north stands in)",
     rt="daily|00:00 fishing_basin_north aboard; 21:00 rank_mickeys his cab to nowhere; 22:00 fishing_basin_north aboard")
-add(id="stathers", n="Vic Stathers", a=46, s="m", k="rival_man", cid=None, called="Stathers", inv="frame", proto=None, v=None,
+add(id="stathers", n="Frank Stathers", a=46, s="m", k="rival_man", cid=None, called="Stathers", inv="frame", proto=None, v=None,
     r="The Widow's lieutenant at the dock gate", home="d_cs_17", die=True, fb="the Widow takes the gate herself; her next man is Mark Billany",
     t=(0.75, 0.7, 0.1), quiet=True, fight="big_man",
     look=L(1.86, 0.85, 0, "short", "#3a3a3a", "donkey", "#1c1f26", "#3c4350", "trousers", "#2a2a2a"),
     card=dict(who="Stathers, 46, the Widow's man at the dock gate. Picks the pen at six. Offers Ron his old place in front of Frank.",
               speak="Flat, slow, 'Mrs Jensen says'.", life="17 Cold Store Road; the gate from half past five.",
               rivals="The Widow's lieutenant: takes her ladder at the same rung if she falls (RT2-05)."),
-    src="STORY-FRAME 4 item 18 names him Frank Stathers (proposed); first name changed here to Vic because the lead is now Frank (decision of 24 Nov); for the story lane to confirm",
+    src="STORY-FRAME 4 item 18 names him Frank Stathers; the story lane keeps the name on purpose (CAST-CHANGES R4 and K5: 'There's one Frank on this gate, and he was here first.'; everyone else says Stathers); the data's Vic undone 30 Nov (CONTRADICTIONS 1b, queue item 3)",
     rt="mon-sat|00:00 d_cs_17 asleep; 05:30 dock_gate the pen; 09:00 widow_base the office below hers; 13:00 dock_gate the hut and the tax; 18:00 d_cs_17 home"
        "/sun|00:00 d_cs_17 asleep; 10:00 chapel Mass, behind her; 11:15 d_cs_17 home")
 add(id="mark_billany", n="Mark Billany", a=31, s="m", k="rival_man", cid=None, called="Billany", inv="frame", proto=None, v=None,
