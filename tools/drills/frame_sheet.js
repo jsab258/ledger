@@ -174,3 +174,25 @@ window.mscan = async (t0, t1, step) => {
   }
   window.ms.done = true;
 };
+
+// VERTICAL AND QUAD SHEETS (30 Nov 2026, 18:20): vsheet(ts) draws up to 16 frames, 8 x 2 cells of 200 x 355 for
+// vertical shorts (videoHeight > videoWidth), else 4 x 3 cells of 400 x 225; quad(ts) draws 4 frames at 800 x 450,
+// readable subtitles and notice lines (use it on every hare hit). Both set window.vdone when drawn; take the
+// screenshot after about 1 s a frame. A page load (navigate) drops them: paste again after each navigation.
+// Known faults: vertical streamer layouts put a face camera over the hare (wSOpgl3TSgQ); Shorts often hide cuts.
+(() => {
+  const mk = () => { let c = document.getElementById('lsheet'); if (!c) { c = document.createElement('canvas'); c.id = 'lsheet'; document.documentElement.appendChild(c); }
+    c.width = 1600; c.height = 900; c.style.cssText = 'position:fixed;left:0;top:0;width:1600px;height:900px;z-index:2147483647;background:#000';
+    const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1600, 900); return g; };
+  const seekTo = async (v, t) => { v.currentTime = t; await Promise.race([new Promise((r) => v.addEventListener('seeked', r, { once: true })), new Promise((r) => setTimeout(r, 5000))]);
+    for (let k = 0; k < 25 && v.readyState < 3; k++) await new Promise((r) => setTimeout(r, 200)); await new Promise((r) => setTimeout(r, 300)); };
+  window.vsheet = async (ts) => { const v = document.querySelector('video'); v.muted = true; v.pause(); const g = mk(); const vert = v.videoHeight > v.videoWidth; window.vdone = false;
+    for (let i = 0; i < ts.length; i++) { await seekTo(v, ts[i]); g.fillStyle = '#ff0'; g.font = 'bold 22px sans-serif';
+      if (vert) { const x = (i % 8) * 200, y = Math.floor(i / 8) * 450; g.drawImage(v, x, y, 200, 355); g.fillText(ts[i].toFixed(1), x + 4, y + 380); }
+      else { const x = (i % 4) * 400, y = Math.floor(i / 4) * 300; g.drawImage(v, x, y, 400, 225); g.fillText(ts[i].toFixed(1), x + 4, y + 250); } }
+    window.vdone = true; };
+  window.quad = async (ts) => { const v = document.querySelector('video'); v.muted = true; v.pause(); const g = mk(); window.vdone = false;
+    for (let i = 0; i < ts.length; i++) { await seekTo(v, ts[i]); const x = (i % 2) * 800, y = Math.floor(i / 2) * 450; g.drawImage(v, x, y, 800, 450);
+      g.fillStyle = '#ff0'; g.font = 'bold 26px sans-serif'; g.fillText(ts[i].toFixed(1), x + 6, y + 440); }
+    window.vdone = true; };
+})();

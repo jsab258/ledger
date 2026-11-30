@@ -3232,3 +3232,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.5 h of session time, no helpers.
 - Failed and why: an FBX import reset the scene's frame rate to the file's, so the first export ran 20% slow; check the frame rate after every import. Moving a cleaned clip onto the skinned body by rest offsets failed twice because the cleaning tool writes its own rest pose: calibrate on a shared frame or round-trip in the engine.
 - Evidence: production/research/motion-amd/RESULT-STAGE-B-2026-11-30.md.
+
+## 2026-11-30: timing a reaction from short uploaded clips of another game (n30-2) [ANY]
+- Made: four more uncut "caught, then challenged" incidents from one 272 s clip, after three candidates set aside; five 1 s chase edges re-read.
+- Method: a colour-count scan of the game's own alarm icon over the whole clip at 0.5 s finds every alarm without watching; each hit then read by eye in four large frames (alarm, line absent, line present, continuous shot); only then the time between. Clips titled for one incident were mostly cut, dialogue, or a streamer layout hiding the icon: a compilation of short failures with the interface kept was the richest source.
+- Tools: the built-in browser pane, page scripts drawing frames into a canvas (tools/drills/frame_sheet.js vsheet, quad, scanHare), a fresh Sonnet reviewer on the saved sheets.
+- Target and check: five uncut samples of alarm to first spoken challenge (met, seven; reviewer SOLID WITH NOTES); edge rule the same across five chases.
+- Cost: about 0.5 h session, two small reviews.
+- Failed and why: vertical shorts and face cameras cover the icon; search titles say nothing about cuts; a crop guessed from a scaled screenshot read the wrong place (screenshot coordinates are half the canvas's).
+- Evidence: production/research/lane/measurements/kcd2-being-seen-samples-4-5-2026-11-30.md; SLEEPING-DOGS-FOOT-CHASE-2026-11-25.md's second fix part.

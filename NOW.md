@@ -3,7 +3,7 @@ GOAL (to Mon 7 Dec 13:00): his order of 30 November, adopted by his tap 30 Nov 1
 ## This week
 
 - [x] n30-1 records (RULINGS.md, canon.md, CLAUDE.md, RECIPE.md).
-- [ ] n30-2 five deciding rows, being seen first (production/research/lane/measurements/STATUS.md), by Wed 2 Dec 12:00.
+- [ ] n30-2 five deciding rows (being seen KCD2 solid with notes 30 Nov 18:33), being seen first (production/research/lane/measurements/STATUS.md), by Wed 2 Dec 12:00.
 - [x] n30-3 graphics card and motion check (production/research/motion-amd/RESULT-STAGE-B-2026-11-30.md); money item on his page, open for his pick.
 - [x] n30-4 weekly audit (production/research/token-audit/MONDAY-AUDIT-2026-11-30.md).
 - [ ] n30-5 efficiency and safety; DAILY by 19:00.
