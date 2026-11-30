@@ -214,13 +214,13 @@ Start: "S08 after", the branch where a named man saw Lee's fight from close and 
 Does:
 1. Finds him that night and walks him to the office by the collar; puts him in the locked room off the office and locks it.
 2. From the same save: leaves him till morning; walks him past the beat constable and tells the constable to keep back or the man gets hurt; talks with him through the door, then lets him go at midnight; tries to keep him into a second night.
-3. Sleeps; Sheila comes in at nine.
+3. Sleeps; the hold ends at dawn (G17: dawn or 12 game hours, whichever first, depth audit 2b.10), so Sheila comes in at nine to an empty room and whatever was heard in the night.
 4. Plays Wednesday into the evening.
 Must happen:
 - Held, he walks where Frank walks, nothing tied shown; anyone who sees the walk holds it as a menace deed and answers by temper (one looks away, one goes for the phone).
-- In the room he is heard by anyone close (Sheila at nine, who answers by her temper); his routine misses him, and by morning someone from his home or work asks after him in the street.
+- In the room he is heard by anyone close before dawn (Ron at the rank, a neighbour), each answering by temper; his routine misses him, and by morning someone from his home or work asks after him in the street.
 - The constable never gives way: he steps in and radios, the threat does not stop him, and it becomes a confrontation by the fight and police rules.
-- No man is held past the morning: the night ends and he walks out, or Frank lets him go first; no second night begins, and Sheila or Frank's own line says it cannot go on.
+- No man is held past dawn: the night ends and he walks out, or Frank lets him go first; no second night begins, and Sheila or Frank's own line says it cannot go on.
 - Released, he tells by his law and grudge: high law, he is seen walking to the station and the officer names the night as a crime too; low law, he tells his friends and avoids Frank. Said to Frank's face within a game day.
 - The statement is late, never stopped: the arrest still comes by the real way (S11).
 Leaves: "N10 held".
