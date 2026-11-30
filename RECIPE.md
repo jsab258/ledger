@@ -225,3 +225,12 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: about an hour and a quarter; meter share not measured (other sessions running).
 - Failed and why: the first gossip and killing tests put the deed where only rival men stood, so nothing spread; place deeds where the town is. Old fields had drifted from the code that should read them; check what the code actually reads first.
 - Evidence: production/lane/blueprint/temper/.
+
+### Build plan, foundation and one design queue (30 Nov 2026)
+- Made: a three-stage build plan in playing order (61 play stories, 20 new), a 790-row placement table, the eight laws written in with the shared data every rule writes onto, the rules ranked by value against cost, and one ordered design queue with a self-starting brief per cloud item.
+- Method: digest the sources in parallel reading helpers (stories, parts, data and reuse, helper state, contradictions), place every item at the first play moment that needs it, then a blind reviewer samples placements and hours at a fixed seed; design shared data by reading the project's own code and goldens first, then public method from two shipped games per item; re-answer every question under the changed rules; fresh review and re-check.
+- Tools: Opus helpers for judgement, Sonnet for reading; Python to build the placement table and count questions; the job runner trigger for the queue.
+- Target and check: every story's start save exists in order; one law per rule; goldens kept. Result: the review moved hours from 76 to 120 up to 130 to 210 (the measured all-in pace is the floor, not the top), re-ordered stage 1 to the latest timing ruling, and found keyword-filled reuse lines wrong in 11 of 20.
+- Cost: about one and a half hours of wall time, mostly parallel helpers.
+- Failed and why: a stale local copy of the canon branch misled two helpers about which rulings were written (fetch the branch fresh and check the date before quoting it); keyword-filled columns look complete and are not.
+- Evidence: production/lane/build-plan/, production/lane/blueprint/foundation/, production/lane/DESIGN-QUEUE.md.

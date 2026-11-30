@@ -102,3 +102,18 @@ Data and rule tests are real: almost every rule test names its inputs and its ex
 Played tests follow the one-shot prompt's form (a named save, real key or pad input, played twice, a named save left) and are judged by what a player sees or hears: people crossing the road, a line said to Frank's face, a window lighting, the Ledger in pencil, no number or icon. Two lapses: P1.1 judges by the role kit, which a player cannot see, and P7.1 expects identical wording against B.7. Levels of detail and scale have no played test; for scale that is right, and R6.1's promoted witness met again could be a played test cheaply.
 
 Sources: [GamesRadar+, KCD2 NPCs scavenging](https://gamesradar.com/games/rpg/kingdom-come-deliverance-2-just-got-even-better-to-me-after-watching-this-video-showing-npcs-scavenging-and-a-dev-explaining-nobles-might-ignore-cheap-items-but-beggars-will-pick-them-up); [The Sims Wiki, Love](https://www.thesimswiki.com/wiki/Love); [CK2 dev diary 18, page 7](https://admin-forum.paradoxplaza.com/forum/developer-diary/ck2-dev-diary-18-optimization-and-modding.962057/page-7). All read 30 Nov 2026.
+
+## Re-check after amendment, 30 Nov
+
+Only the six must-fixes were re-checked, against the amended FOUNDATION.md, TESTS.md and RANKING.md.
+
+1. One rule, one law: settled. A script comparing A.3 with RANKING's law column finds all 56 rules (C13 included) under the same single law in both files.
+2. Law 2 and the seeds: settled. Law 2 now limits chance in play to the violent end and puts the town's variety on the fixed build seed; law 5 and B.7 name the two seeds (build seed in the content, run seed in the save). A small wording gap remains: law 2 leaves out G30's new-game draw, which B.7 allows. It does no harm because that draw is made once at a new game and is never part of a rule's outcome.
+3. Sound through walls: settled. B.4 keeps the Core's 22 dB for a wall (about 0.15 of reach) and 8 dB for an open door, which really is half the reach. WI-P09's quarter is marked superseded, so the AudibleRadius and Heard goldens hold.
+4. Sight tests against the Core: settled. B.4 now scales by the Core's light factor. R1.3 (14.2 m), R4.1 (face at 6 m, not at 7 m; recognition at 19 m, not at 20 m), R4.3 (a familiar constable at 15 m, a stranger at 6 m) and R4.7 (12 m) all fall inside the Core's bands as recomputed here.
+5. Cash amount: settled. The thing record now has amount in pence, form and noted serials, written by the exchange and act rules, with split, join and mix rules and the purse (B.1, Cash).
+6. Memory budget: settled. 80,000 holdings at 20 bytes is 1.6 MB packed. That fits the new budgets: 119 level 1 people at about 11.4 kB of holdings each plus 500 level 2 people at 0.8 kB each. R8.1 and R8.2 now test the same figures, the company deed has a rate rule, and the budgets are checked by measurement rather than by caps that delete.
+
+Should-fix items not re-checked here, except one the amendment itself lists as not done: RANKING has no stage 2 and stage 3 columns.
+
+Final verdict: pass.

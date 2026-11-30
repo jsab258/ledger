@@ -15,24 +15,30 @@ Data tests
 - D1.6 A kept thing's history lists only deed ids that exist and touched it, in order; a plain thing has no history.
 - D1.7 No field "stolen" or "hot" exists on any record.
 - D1.8 Every trace names a deed and a life rule from trace-kinds.json.
+- D1.9 Every cash thing has an amount in whole pence above 0 and a form; noted serials appear only on cash a police or bank act noted; the sum of all cash things plus cash records equals the flows ledger's total.
+- D1.10 Every container has a where in the same chain as a thing; no container is inside itself, directly or through others.
 
 Rule tests
 - R1.1 Owner fallback. A cup with no owner in Grace's caff: owner read as the caff's owner. Expected: Grace's business.
 - R1.2 Stolen by derivation. Ron's coat (one mark) moved to Frank by a take deed with no exchange: stolen true; moved by a gift deed from Ron: stolen false.
-- R1.3 Recognition (the research's test 1). Noon, Quay Street. Ron's sister (kin, 0.7) passes Frank wearing the coat at 15 m: holds "Frank had Ron's coat". A stranger at 5 m: holds nothing about the coat. Night, under a lamp at light 0.7, the sister at 15 m (mark band 18 x 0.7 = 12.6 m): holds nothing.
+- R1.3 Recognition (the research's test 1). Noon, Quay Street. Ron's sister (kin, 0.7) passes Frank wearing the coat at 15 m: holds "Frank had Ron's coat". A stranger at 5 m: holds nothing about the coat. Night, under a lamp at light 0.7, the sister at 15 m (mark band 18 x the Core's light factor 0.786 = 14.2 m): holds nothing; at 13 m she holds it.
 - R1.4 A plain carton (no marks) taken unseen and sold at the caff: no holding ever ties it to the shop; the shop's count shows a loss when its owner's routine counts stock.
 - R1.5 Owner notices a loss only on visit. Mickey's cash box taken at 14:00; Sheila's routine opens the drawer at 17:00. Expected: no holding before 17:00; at 17:00 Sheila holds "found: the box is missing", report kind "saw a thing missing", nobody named.
 - R1.6 Hot. A watch with two marks owned by a docker, offered to Rita's back room in the Hook: hot (the owner's workmates pass the parade). The same watch with its marks filed off (T8): not hot to anyone but the man who filed it.
 - R1.7 Cash (R10). £20 from a till carried together: owner the shop. Spent at the grocer: carries nothing.
 - R1.8 Trace life. A shoe mark on open ground at 22:00, rain at 01:00: gone at 01:00. A dropped glove: present a week later.
 - R1.9 Chain. A knife taken from Frank at an arrest into the station store and later handed back: history shows three deeds; owner unchanged throughout.
+- R1.11 Cash. Darren's purse holds £14 against a £22 debt: fronted up, £14 moves, a new cash thing with Mickey's as owner, and £8 stays on the book. Frank lifts £5 of the till's £40: two cash things, £35 and £5, both the grocer's. The £5 put in Frank's own coat with his £10: one £15, Frank's, carrying nothing of the grocer's. A police-noted £10 note mixed the same way keeps its serial. The grocer's evening count against his till roll writes "short by £5".
+- R1.12 Gift by a non-owner. Wayne sells Ron's radio to the caff: where and holder change, owner stays Ron; Grace holds "bought it from Wayne".
+- R1.13 Prints. Frank forces the office drawer bare-handed: a print trace on the drawer front. Wiped (5 s, seen by anyone in sight): gone. Not wiped: a scene search lifts it; it names nobody until the police hold Frank's prints from an arrest, then it names him.
+- R1.14 Role kit, exactly. Lee's minted things on a Tuesday evening equal his role kit (docker, poor band) by kind and count; a crowd docker searched and promoted gets the docker kit from his seed, the same on every run.
 - R1.10 The dead owner (research test 3). Mick's watch owned by his estate passes to his widow by the kin rule; save and load at a random minute: id, owner and where unchanged.
 
 Played tests
 - P1.1 What a downed man carries. Extends N04.
   Start: "S08 after", Lee down by the docks.
   Does: Kneels at Lee (E) and searches; takes each thing in turn; opens the Ledger's People page; on a second branch searches a stranger from the crowd knocked down in the same fight.
-  Must happen: Lee's finds are exactly his role kit for a Tuesday evening, each shown with its owner ("Lee Drewery's door key"); the stranger's finds fit a docker's kit and the stranger is afterwards seen at a home and a routine place the next day (promoted, B.6); nothing found is a thing Lee's role does not carry.
+  Must happen: each find shows with its owner ("Lee Drewery's door key") and nothing shown is out of place for a docker on a Tuesday evening (the exact match is R1.14); the stranger's finds likewise, and the stranger is seen next day at a home and a routine place (promoted, B.6).
   Leaves: "P1.1 searched". Proves: B.1 role kits, R11, G13.
 - P1.2 Ron's coat on Quay Street. Extends S06.
   Start: "S05 home", Tuesday morning.
@@ -51,7 +57,7 @@ Data tests
 
 Rule tests
 - R2.1 Forming. Two strangers idle at the caff 10:00 to 11:00 on six days in two weeks: a regular row at 0.2 each way; the same hours at the dock shift: a workmate row at most 0.4 (balance).
-- R2.2 Fading. A friend row at 0.7 built 0.5, no meeting for three game weeks: 0.55. A kin row: unchanged. A heavy cause: never cools.
+- R2.2 Fading. A friend row at 0.7 built 0.5, no meeting for three whole game weeks: a loss of 0.05 at the end of each, 0.55. A kin row: unchanged. A heavy cause: never cools.
 - R2.3 Killer of kin. Lee Drewery killed by Ian: every kin and household row to Lee gains a heavy cause against Ian that never cools; no person without such a row gains one (decision 37).
 - R2.4 Wake (research test 1). Lee's month's mind: mourners are exactly the rows of kin, friend, workmate, crew or neighbour 0.5 or more to Lee or his family whose routine allows the hour.
 - R2.5 Shared grievance (research test 2). Frank cheats Darren and beats Ian; both regulars at the caff at 10:00; after talk passes each holds the other's deed and each row gains a middling "shared grievance" cause.
@@ -77,7 +83,7 @@ Rule tests
 - R3.1 Docks and street (research test 1). One seeded week: Frank beats a docker in front of three dockers; pays a widow's coal on his street. The three: feared 0.5 or more, generous under 0.5. The widow's neighbours: generous and trusted 0.5 or more. A docker who lives on the street: both.
 - R3.2 Told against seen. A cruel label 2 held first hand: weight 1.0; held three hops out: 0.8³ = 0.51 (with the holder's feeling to the victim at 0, multiplier 1).
 - R3.3 Heaviest plus a third. Marks on feared of 1.0, 0.5 and 0.4: value 1.0 held at 1. Marks of 0.4, 0.3, 0.3: 0.6.
-- R3.4 Fading (research test 2). A shop girl with one told mark hears nothing new for two game weeks: the mark halves; at 0.1 it goes. The beaten docker's first-hand mark never changes. Holds after save and load at random minutes.
+- R3.4 Fading (research test 2). A shop assistant with one told mark hears nothing new for two game weeks: the mark halves; at 0.1 it goes. The beaten docker's first-hand mark never changes. Holds after save and load at random minutes.
 - R3.5 A threat not kept (research test 3). "Pay by Friday or else", nothing on Friday: Darren's feared falls; it falls for those Darren tells and only for them.
 - R3.6 Amends. Frank sends Lee £10 and an apology in front of the same dockers: Lee's cruel mark is answered (halved); two quiet weeks later forgiven (a quarter); Lee's holding of the beating is still there.
 - R3.7 The victim weighed by the holder. The same beating held first hand by Lee's friend (feeling 0.5) and by a man who despises Lee (feeling minus 0.5): cruel weights 1.5 and 0.5.
@@ -100,13 +106,16 @@ Data tests
 - D4.5 Report, not fail, while open: each road's column spacing against BS 5489-3:1977 B5/6 (34 m, 30.6 to 37.4 m), and Quay Street's count against his ruling (two). Becomes a failing check when the map is corrected.
 
 Rule tests
-- R4.1 Two lamps (research test 1). Two 35 W SOX columns 34 m apart at 5 m: under the lamp, midway and average fall inside class 3/3 to 3/2; pool to gap within 3.0 to 5.2 stops; a watcher at the lamp names Frank's face at 8 m under it but only his shape midway.
-- R4.2 Through a wall (research test 2). A drawer forced in a back room, door shut, neighbour through a party wall at night: heard only if the path through the graph with the wall's quarter is within the 10 m reach; never by straight line; opening the yard door lets the yard's watcher hear it.
-- R4.3 Glimpses (research test 3). Three glances of 0.3 s, three seconds apart, at 20 m under a lamp: no face; one look of 1.2 s: the face.
+- R4.1 Two lamps (research test 1). Two 35 W SOX columns 34 m apart at 5 m: under the lamp, midway and average fall inside class 3/3 to 3/2; pool to gap within 3.0 to 5.2 stops. A stranger at the lamp reads Frank's face at 6 m under it (light 0.7, face band 6.3 m) and not at 7 m; with Frank midway, 17 m off in light 0.25, he gets nothing (shape band 14.6 m); a watcher who knows Frank recognises him under the lamp at 19 m, not at 20 m.
+- R4.2 Through a wall (research test 2). A drawer forced in a back room, door shut, neighbour through a party wall at 3 am (ambient 15 dB): heard only if the path distance through the graph is within AudibleRadius(loudness less 22 dB, 15), the Core's own function and golden rows; never by straight line through a second wall (another 22 dB); opening the yard door (8 dB) lets the yard's watcher hear it.
+- R4.3 Glimpses (research test 3). A constable who knows Frank glances three times for 0.3 s, three seconds apart, at 15 m under a lamp: no recognition (the timer falls between); one look of 1.2 s: he names Frank. A stranger the same way at 6 m: no face, then the face.
 - R4.4 The narrowing view. A man standing still 1 m to the side of a watcher's shoulder at 30 m: not seen; walking there: seen by the rear or edge sense as movement only (a shape, never a face).
 - R4.5 A broken lamp. Lamp qs_1 broken: the light value under it falls to the gap's; the face band there shrinks accordingly; mended after three game days (T4) it returns.
 - R4.6 Rain. The same look in rain uses the sight factor 0.82; the same shout in rain is heard at the reduced reach (tune.json).
-- R4.7 Deterministic errors. A coat seen at light 0.25 at 16 m is held as "dark" every run; at light 1.0 it is held by its colour.
+- R4.7 Deterministic errors. A coat seen at light 0.25 at 12 m (a shape, inside 14.6 m; no mark, outside 7.5 m) is held as "dark" every run; at light 1.0 at 12 m (inside the 18 m mark band) it is held by its colour.
+- R4.9 Noise from things. A radio on in the next room (a source on) raises the floor there, so a drawer forced under it is not heard by the sleeper who would hear it with the radio off. A shop's alarm bell set off by a forced door is a sound event each tick until switched off or its run ends, and brings those in reach to look.
+- R4.10 A car at night. Frank sits in a parked car under a lamp, dome light off: a passer at 5 m gets a shape at most; dome light on: his face at 5 m.
+- R4.11 A dog. A stranger in a yard at 02:00 sets the yard's dog barking; the sleeper next door wakes by the bark's loudness and looks out; the dog holds nothing anyone can be told and is never in a case's reports.
 - R4.8 No telepathy. A constable who sees Frank tells nobody until talk, a whistle, the phone box or the radio carries it; a second constable 50 m away holds nothing until then.
 
 Played test
@@ -160,6 +169,7 @@ Rule tests
 
 ## 7. Determinism (law 5, R18)
 
+- R7.0 Two seeds. Two new games with the same build seed give the same town (people, homes, kits, residents) byte for byte; two different run seeds differ only in G30's variation and violent-end draws.
 - R7.1 Same save, same acts, same world. From each named save S01 to S09 and N01 to N06, replay the recorded inputs twice: the change logs are identical, entry for entry, and the save files are byte-identical.
 - R7.2 Three engines. The same seeded week in the C# Core, the browser build (one-sim) and the Unreal port gives the same digest of the town (the one-sim's engines_agree check, widened to holdings, ties, readings and things).
 - R7.3 A reload never rerolls. A fight's blow resolved after a save and again after loading that save lands in the same zone with the same result.
@@ -171,18 +181,18 @@ Played test
 - P7.1 Twice the same. Extends S09 (which already plays every story twice).
   Start: "S08 after".
   Does: Plays Wednesday by pad alone (N02's rule), saves at a random minute, quits, continues, plays on to Thursday 09:00; then repeats with the same inputs.
-  Must happen: both runs show the same people in the same places at Thursday 09:00, the same lines said to Frank's face, the same Ledger pages and the same money in words; after Continue he stands where he was at the same game minute with every Ledger line as before.
+  Must happen: both runs show the same people in the same places at Thursday 09:00, the same acts and facts said to Frank's face (live wording may differ; with the talk cassette played, the same words), the same Ledger pages and the same money in words; after Continue he stands where he was at the same game minute with every Ledger line as before.
   Leaves: "P7.1 twice". Proves: law 5, R18, 2.3.1.
 
 ## 8. Scale: ten times the people
 
 - R8.1 Ten times. Build a test town of ten copies of the Hook's people (1,190 level 1, 3,000 level 2), each copy in its own stub district, with the same seeded week of deeds per copy. Pass if, on the reference machine and the C# Core:
-  - memory per level 1 person stays at or under 12 kB and per level 2 person at or under 0.8 kB (FOUNDATION B.6);
+  - packed memory per level 1 person stays at a mean of 20 kB or under with none over 64 kB, and per level 2 person at a mean of 1.6 kB or under (FOUNDATION B.6); in-memory size is reported beside it, at most three times the packed figure;
   - mean town-tick time per level 1 person stays at or under 5 µs and per level 2 at or under 1 µs, and the per-person figure at ten times is within 25% of the figure at one time;
   - per deed, memory stays at or under 70 bytes plus 20 bytes a holder;
   - the frame's people update near Frank stays inside 3.5 ms, since a watcher's search is local (100 m cells);
   - each copy's outcome, deed for deed, equals the single Hook's (districts do not leak into each other except where routines cross).
-- R8.2 Seven weeks. The Soak runs the Hook for seven game weeks of seeded deeds; holdings and deeds grow linearly with deeds made, nothing is pruned, and the save loads in under the restart bar (law 5: any restart at most 2 minutes, of which load is a part, measured).
+- R8.2 Seven weeks. The Soak runs the Hook for seven game weeks of seeded deeds; deeds stay near 10,000 and holdings near 80,000 (each within 25%, company deeds included), both growing linearly with deeds made; nothing is pruned; and the save loads in under the restart bar (law 5: any restart at most 2 minutes, of which load is a part, measured).
 - R8.3 The measured figures replace FOUNDATION B.6's estimates in 8.1.1's budget table at the first PC build; a measured figure over budget is a finding, not a silent change of the budget.
 
 ## What these checks do not prove
