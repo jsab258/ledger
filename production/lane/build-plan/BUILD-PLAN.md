@@ -1,0 +1,199 @@
+# LEDGER: the build plan in three stages
+
+30 November 2026, Part A of the build-plan job (brief: production/lane/briefs/BRIEF-BUILDPLAN-2026-11-30.md). Every hour below is an estimate at the 20 Nov pace (44 to 75 minutes a story, plumbing about 4 hours), never a measurement.
+
+## The top, for Jafar
+
+Shortfalls first:
+- The 20 Nov run reached only S01 to S06; the fresh checks then called most of what it built thin (2 of 12 new parts really working in play). So the stage hours below carry a warning: the honest range is the top of each band or above.
+- Nothing from the weekend's seventeen helper jobs is in the blueprint yet. The design queue (production/lane/DESIGN-QUEUE.md) has 14 items and about 90 to 115 hours of cloud design work left before the stage 1 prompt can be written.
+- Your rulings of 24 and 25 Nov (Frank not Tom, the first hour, hospital days never money, pad players get every power) are quoted everywhere but are not yet written in RULINGS.md or canon.md on the PC's branch. The PC builder writes them in from your stored answers (queue item 13).
+- Fifteen design gaps stop a new story from being fully provable today, the largest: courting has no adopted steps, holding a man overnight and fire are thin, and the town's reading of Frank has no data shape yet (Part B gives it one).
+
+The three stages (each playable from the ferry and checked before the next):
+
+| Stage | What you can play | Stories | Build hours (estimate) |
+|---|---|---|---|
+| 1 The foundation | The first hour and the first evening: ferry to Wednesday night | S01 to S09 plus 6 new (N01 to N06), guards S37 to S41 | 26 to 40 |
+| 2 A week that holds | The rest of week one and week two: witnesses, police, break-ins, fights, injury, chases, two lives on one night, DS Ellis | S10 to S24 plus 9 new (N07 to N15), guards | 28 to 45 |
+| 3 The rise and the end | Crew, the firm, three rivals, guns, the sit-down, the inspection week and the three endings | S25 to S36 plus 5 new (N16 to N20), guards | 22 to 35 |
+
+In all 61 stories (41 old, 20 new), about 76 to 120 build hours, plus each stage's check.
+
+What must be designed before stage 1 starts (your order: all three stages' design first): Part B's foundation (the eight laws written down, the shared data every rule writes onto), the depth audit, this week's rulings folded in, the eight area passes, the economy pass, the experience pass, the story passes, the outside readings folded in, the brain test re-run and the measure. All of it is in the one queue, in order, each ticked only with its evidence.
+
+Risks, in five lines:
+1. Thin systems that pass their own tests: guarded by "played, never set" stories and a fresh check of every stage.
+2. The design queue is long (14 items): it runs by itself, one cloud job at a time, under the weekly line.
+3. Words, not code, are the biggest gap: about 1,800 of the game's own lines and most job and side-story words are still to write.
+4. Expensive Unreal needs (12 rules, chiefly two-body contact, layered clothing, crowds and fire) wait on the Kimodo test, the clothing pipeline and a fire reference nobody has named yet.
+5. A stage that fails its fixed finish line stops and comes to you; nothing is re-planned between stages.
+
+Yours to decide: nothing today. Every point found is settled by canon or your rulings; the one possible question (the name Frank, if no stored answer exists on your page) is for the PC builder to check first.
+
+---
+
+## 1. How the stages work
+
+- Order (his words, 19:21 25 Nov): finish all the design and finalise the blueprint for all three stages; write stage 1's prompt; build stage 1; check and fix; then write, build, check and fix stage 2, then stage 3; then the loops.
+- No re-planning and no tuning pass between stages (19:15 25 Nov). Each stage's finish line is fixed now; its go or no-go is automatic. Fixes found at a stage's end go into the next stage's prompt as a short list. He is asked only if a stage fails or something is his (canon, scope, money).
+- Each stage prompt is written just before its stage from the final blueprint plus the fix list.
+- A rule or part first needed in stage 1 is built in stage 1 with the whole game's data shape, even when most of its content arrives later. STAGES.csv places every item (790 rows: stories, laws, rules, candidate rules, blueprint parts, his decisions, combat parts, inventory and tech items, data files, signature moments, the GTA VI candidates), each with its reason, hours, what it starts from and what it will ask of Unreal.
+- Every story is played as in ONE-SHOT-PROMPT.md: from New game or a save the game made, real keys on the game clock (now 120 real seconds a game hour), judged only by what a player sees or hears, every run twice with the same result.
+
+## 2. Stage 1: the foundation, the first hour and the first evening
+
+Span of play: the ferry on Monday evening to Wednesday night of week one (the story lane's timing, his ruling of 29 Nov 10:33: Ron's ask on the first night at about real minute 28 to 31, the landing after ten, the debt book on Tuesday morning).
+
+Stories in playing order (each starts from the save the one before leaves):
+
+| # | Story | Starts from |
+|---|---|---|
+| 1 | S01 Off the ferry | New game |
+| 2 | S02 The first fare | S01 |
+| 3 | S03 The debt book and Darren's £22 (three branches) | S02 |
+| 4 | S04 The outfit's first ask and getting ready (yes, no, away) | S03 |
+| 5 | N05 Every failure opens something (clumsy bot, then keys) | S04 yes |
+| 6 | S05 The carry past the constable | S04 yes |
+| 7 | N01 The wash at Sheila's count | S05 home |
+| 8 | N02 Every act by pad alone | S05 home |
+| 9 | S06 It comes back, and the count | S05 home |
+| 10 | S07 The day shift: fares with something going on | S06 |
+| 11 | N03 Lee's £15 three ways | S07 evening |
+| 12 | S08 Lee stands: the first fight | S07 |
+| 13 | N04 Searching a downed man | S08 after |
+| 14 | S09 An evening that holds | S08 |
+| 15 | N06 The ghost: the opening span unseen (style bot) | New game |
+| guards | S37 to S41 over every story above | |
+
+Systems and rules built (with the whole game's data shape):
+- The foundation (Part B): the eight laws; objects with owners and facts (G13); ties as data (G08); the town's reading of Frank per person (G26); one sight and sound map (G12, light from real 1990 lamp spacing); the one record of deeds; levels of detail for growth.
+- Walking, the camera, doors and prompts; the cab (the driving study's car); fares by landmark; the watch and clocks; light and dusk.
+- Talk: live and written lines, suggested lines carrying every act (his ruling of 25 Nov 22:21), the claim check, R01 (talk voices the store and never writes it), R20 (a typed line is at most one act).
+- Memory and witnesses: seven slots, sight by distance and light, the one simulation (one-sim, held to the C# goldens).
+- Money: the pocket, the tin, the fare book, the debt book, rent, the count and the wash (his decision 5), R10 cash as a thing.
+- The Ledger: Open, People, the Day book, Money (three lines), strike-through, the cause said (R08).
+- The first fight (fists and the ladder), the constable on the beat, the carry and the coat.
+- Saving on every change of state; one seed (R18).
+- 25 of the 32 general rules and 21 of the 23 candidate rules first touch stage 1 (STAGES.csv); most are built light here (shape and stage 1 content), deepened in stages 2 and 3, per Part B's ranking.
+
+Data and content: map.json (complete), the cast and routines of the first-week people, the first-group jobs (the carry, the debt round), the first 27 fares, light and weather, the Ledger texts, the debt book figures, the first-hour scene lines (the story lane's scenes 01 to 06), the price boards of the shops Frank meets in week one.
+
+Design that must finish first: every queue item 1 to 10 (all three stages are designed before stage 1, by his order).
+
+Finish line (fixed now; all must pass, else no-go):
+1. The 15 stories above, each run twice with matching results, in the published build.
+2. The guards S37 to S41 over all of them.
+3. Signature moments that stage 1 can show: SM-01 (the coat) and the others STAGES.csv marks stage 1, each 10 seeds, 9 to pass.
+4. His 7.1 bars for the first hour (control within 1.5 min, a verb with the hands within 3, a choice and a deed within 20, no 60 s without a choice or control, something new every 3 min, 13 activities by minute 30, a deed said to his face by minute 30), and a lint that every clock time a scene names is reachable at 120 s a game hour.
+5. The experience measures (section 6) taken by the newcomer and clumsy-player bots: a stage failing them does not pass.
+6. The chaos-play check (section 7): seven temperaments, 15 invented schemes each for stage 1 (105), plus the paper-chaos and blind-chaos regression table replayed for every scheme stage 1's rules can reach; nothing breaks; at least 85% handled by the rules with no special case; no lasting easy win.
+7. The style bots: the ghost (N06) and one whole run by pad alone (N02); three seeds a stage.
+8. The blind questions for this span: the shortfall questions whose parts are stage 1, re-asked against the build, and 40 fresh blind questions on the first hour and first evening.
+9. A fresh reviewer's pass on the stage.
+
+Hours (estimate): 15 stories at 44 to 75 min = 11 to 19 h; plumbing 4 h; the foundation and stage 1's light rules 7 to 10 h; the finish-line runs and fixes 4 to 7 h. In all 26 to 40 h.
+
+## 3. Stage 2: a week that holds
+
+Span: Wednesday night of week one to the end of week two (S24's span).
+
+Stories in playing order:
+
+| # | Story | Starts from |
+|---|---|---|
+| 1 | S10 The witness's walk | S09 |
+| 2 | N07 Where the blow lands, and the seed | S09 day |
+| 3 | N08 The constable's kit and the tunic | S09 day |
+| 4 | S11 Statement, arrest and the officer at the spot | S10 |
+| 5 | N10 Holding a man overnight | S08 after |
+| 6 | N11 The interview | S11 save |
+| 7 | S12 Break-ins three ways | S11 |
+| 8 | N09 Fire | S12 night |
+| 9 | S13 An unseen deed is found | S12 |
+| 10 | S14 Lifts and the fence | S13 |
+| 11 | S15 Tails on foot and by car | S14 |
+| 12 | S16 Fists, the ladder and the street as a weapon | S15 |
+| 13 | S17 Beaten, marked and mended | S16 |
+| 14 | S18 Moving, hiding and being seen | S17 |
+| 15 | S19 A taken car, a police car and a chase | S18 |
+| 16 | S20 A car hurts, never kills | S19 |
+| 17 | S21 Two lives on one night | S20 |
+| 18 | N12 Two readings of one deed | S21 Thursday |
+| 19 | N13 Courting Alison | S21 Thursday |
+| 20 | S22 Calling on people | S21 |
+| 21 | N14 The cause is said | a save holding four deeds from S10, S20, S21 |
+| 22 | S23 The week's end | S22 |
+| 23 | S24 DS Ellis and her four stages | S23 |
+| 24 | N15 The talker, by pad alone (style bot) | New game to S24's span |
+| guards | S37 to S41 | |
+
+Systems deepened: the reaction chain in full (seen, told, reported, interviewed); police and custody (1990 PACE); the combat system (zones, weapons, the chance rule; combat_sim.py ported and held to results.json); break-ins, lifts and the fence; tails; injury and mending (a hospital stay costs days, never money); hiding and being seen; car chases and car harm; holding a person (G17); fire (G18); courting (G06); the town's reading per person in price and greeting (G26); the brain switch; outside bodies acting on their own (R13); town-wide states (R16, only the ruled days: no new events, X-10).
+
+Data and content: the second-group jobs, the happenings and side stories of weeks one and two, the police people and kit, the second-week routines, courting lines, the fence's lists, the hospital and the Infirmary's people.
+
+Finish line (fixed now): the 24 stories run twice; the guards; the signature moments STAGES.csv marks stage 2 (SM-02, SM-03 and the rest), 10 seeds, 9 to pass; the experience measures by both bots; chaos play, seven temperaments, 20 invented schemes each (140) plus the regression table, at least 85% handled; the talker style bot (N15) by pad alone; the blind questions for weeks one and two plus 40 fresh; a fresh reviewer.
+
+Hours (estimate): 24 stories at 44 to 75 min = 18 to 30 h; plumbing 4 to 6 h (combat port, police, brain switch); finish-line runs and fixes 6 to 9 h. In all 28 to 45 h.
+
+## 4. Stage 3: the rise and the end
+
+Span: week three to the close (about 20 hours of play, the lane's length).
+
+Stories in playing order: S25 Crew and orders; N16 The ferry rank three ways (from S25); S26 The firm grows; S27 Three rivals, three ladders; N17 Courting Ellis, and the sign (from S27); N19 The paid woman's lure (from S27); S28 The rise heard in names, felt in doors; S29 Guns, the dial and a body on the quay; S30 A hold-up and a street on edge; S31 Act II beats that change the game; S32 The sit-down whose answer changes what follows; N18 The schemer (style bot, from S23 take it over to Act III's letter); S33 The inspection week without a stall; S34 The Kingdom; S35 The Straight Life; S36 Burn Both, and the hunted man; N20 The lone street robber (from S04 no, skipping every job); guards S37 to S41.
+
+Systems deepened: crew and orders; the firm, fronts, purchase and the wash per front (his decisions 1 to 5); three rivals and their ladders, ground and a rival's base lost and moved; reputation heard in names; guns and the dial; hold-ups; the Act II beats and the sit-down; the inspection week (the cause found by the story pass after research: the VAT threshold or the Inland Revenue); the three endings and the walk-out (decision 10); after the close the rules run on (G27).
+
+Finish line (fixed now): the 17 stories twice; the guards; the remaining signature moments (SM-06 and those STAGES.csv marks stage 3), 10 seeds, 9 to pass; the experience measures; chaos play, seven temperaments, 25 invented schemes each (175) plus the regression table, at least 85% handled, ten seeds for a release; the schemer style bot (N18) and the six style playthroughs to the end; his two combination tests (N19, N20) produced by the rules with no special case; the blind questions for the rise and end plus 40 fresh; a fresh reviewer.
+
+Hours (estimate): 17 stories at 44 to 75 min = 12.5 to 21 h; plumbing 3 to 5 h (crew, rivals, firm, endings from oneshot-rise and oneshot-spine); finish-line runs and fixes 6 to 9 h. In all 22 to 35 h.
+
+## 5. The guards, in every stage
+
+S37 Frank never dies and there is no game over; S38 no meter, minimap, marker or stat; S39 no child anywhere; S40 no alcohol or gambling, shown or spoken of; S41 never five minutes with nothing new. Each runs over every story of the stage (about 0.3 h a stage to run, estimate).
+
+## 6. The experience pass and its measures
+
+Scheduled as queue item 5 (before stage 1's check is fixed). It adopts the weekend's draft (EXPERIENCE-RISKS, EXPERIENCE-BOTS, FAIL-FORWARD-AUDIT) under CHECK3-EXPERIENCE's verdicts, with law 6's fail forward (every failure opens a person, a route or a lead as well as costing something). Its ten risks become measures in every stage's finish line, each taken by a clumsy-player bot and a newcomer bot (the refuser too, per the draft): frustration, confusion, invisible depth, aimlessness, tedium, flat pacing, feeling cheated, save anxiety, one best way, disappointing talk. A stage that fails them does not pass. The bots run real time only for the first hour's real-minute bars and the stepped clock otherwise, three seeds a stage and ten a release (CHECK3-EXPERIENCE X-17). The newcomer bot must understand the wash after its first count (his condition of 28 Nov), or stage 1 fails.
+
+## 7. Chaos play, in every finish line
+
+His point (17:00 27 Nov): players will be creative and chaotic, so AI players of seven temperaments (the greedy exploiter, the killer who leaves no witnesses, the schemer, the trickster who talks people into anything or tries to break the AI people with words, the griefer, the hoarder, the patient long-game player) invent their own schemes from what they see in play, never from a list. Each scheme is judged on three questions: did anything break; did the world answer by the laws and rules with no special case (traced to its law and rules); did it stay fair and enjoyable (no lasting easy win, no dead end). Anything that fails is mended at the rule and becomes a regression test. Measured per stage: the share handled by the rules, and his own catches against the testers'. The paper chaos test's regression table (105 schemes), the blind check's 70 schemes and its 30 replayed ones seed every stage's regression set. His examples (the paid woman's lure, the lone street robber) are samples, never the test set; they are stories N19 and N20.
+
+## 8. Growth: a bigger world without rework (3d)
+
+His words (22:00 25 Nov): one district for now, the goal is to grow. So the foundation is designed to scale: every placed record carries a district key and one coordinate frame (CHECK2-DEPTH item 1); full memory and routines for the people who matter, a lighter level for the crowd (R07, the witness budget), and a crowd level below that; costs per person and per deed are stated in Part B; saves hold content versions (R23); nothing is tied to the Hook's size (no fixed counts of people, places or rivals in code; all from data).
+
+## 9. What each rule asks of Unreal (3c)
+
+Every law, general rule, candidate rule, fitting fix and GTA VI candidate has its line in work/UNREAL-NEEDS.md and in STAGES.csv's unreal columns, with a cost band and its reference. Twelve are expensive: G11 dress read by role, G13 objects lifted and planted, G15 the police case, G17 holding a person, G18 fire, G19 the body and deed table, G23 street routines that show their work, R11 search scope (the pat-down), R16 town-wide states, F13, F17, and townspeople differing in height, build and age. They wait on: the Kimodo two-body test (no licence on the allowlist yet, six moves unnamed), clothing on more bodies and layered changes (four bodies, no crowd bodies), the eleven faces to cast and the MetaHuman Animator test, crowd behaviours inside the 70-person budget, and a fire reference nobody has named. The browser stages are not held back; Part B's ranking counts the cost so an expensive need is named before a rule is built in full. Specific looks are content under the appearance rule, never rules.
+
+## 10. Reuse first (3e)
+
+STAGES.csv's reuse column names what each item starts from (filled by system from the reuse map in work/DATA-AND-REUSE.md, searched across all eleven branches on 30 Nov; each stage prompt carries it and the builder confirms each line). The biggest pieces:
+- The browser prototype on lane-2026-11 (about 25,000 lines, 22 systems in src/game, the driving study's round 3 car in src/qr, the one-sim bridge) with S01 to S06 as in-game story tests that pass twice.
+- one-sim: the game's C++ town code in WebAssembly, held to the C# Core's goldens (102,949 rows).
+- The nine oneshot-* branches of 20 Nov (never merged): money, flows and talk pieces; law pieces and the headless harness (60 checks pass); 27 fares; calendar, places and shops; crew, dial and hold-up pieces; acts and endings.
+- Data waves 1 and 2 (map with 187 plots, 119 people, 118 routines, 54 jobs, 80 fares, 63 happenings, 32 side stories, 2,015 line records).
+- The gate, the checkers (about a third catch rate on fresh faults), the playtester and the simulated reviewers; combat_sim.py as the fight golden; the traffic model's goldens.
+- New, none found: the Hook's 3D town from map.json (the prototype's map is a different plan), overheard talk from the deed record, outside bodies acting on their own, a browser speech route (not needed: speech is later).
+The lesson kept from 20 Nov: pieces with passing cases prove the rule, not the game; only played stories prove the game.
+
+## 11. Dependencies
+
+What each stage needs from the one before:
+- Stage 2 needs from stage 1: the foundation data (things, ties, reading, the sight and sound map, the deed record) and saves S08, S09 and S09 day; the talk reader with every act; the Ledger's pages; one seed in the save.
+- Stage 3 needs from stage 2: the reaction chain and police in full, the combat system, holding, the town's reading in prices and greetings, saves S21 to S24 and S23 take it over; courting's steps.
+
+Built light now, deepened later: G26 reading (stage 1 the shape and first readings; stage 2 prices and greetings; stage 3 names and doors); G06 courting (stage 1 none; stage 2 steps; stage 3 the sign and the close); R13 outside bodies (stage 1 the shape; stage 2 police, hospital, insurer; stage 3 bank, council, Customs); the economy (stage 1 pocket, tin, fares, rent, the wash; stage 3 fronts, purchase, the bank loan, wash per front); fights (stage 1 fists; stage 2 the combat system; stage 3 guns and the dial).
+
+Design passes before stage 1 (all, by his order): queue items 1 to 10. None may run while stage 1 builds except the PC measuring rows (items 11 and 12), which feed figures, not shapes.
+
+## 12. Contradictions settled on the way
+
+All settled by canon or his rulings; none needs him (full text: work/CONTRADICTIONS.md). In short: the hero is Frank Nowak (his ruling of 24 Nov; canon on wip still says Tom, so the PC builder writes the rename in from his stored answer); Frank Stathers keeps his name (the story lane wants "one Frank on this gate"); no car leaves the quay (CS-16's car sentence struck); a body in the dock comes up in days to weeks (1.6.7 takes 2.5.5's rule); the tin can be lost by any act; the friendship read at the close is decisions 7 and 8 (and RT2-04's "otherwise Burn Both" clash with 3.1.4 is mended); decision 21 points to 2.15.3; the display is Saturday 10 November (the lane wins; Gemini's 3 or 5 November is a period point the story pass checks at source); decision 29 reads "the walk-out or the ordinary close"; the freeze after the ending gives way to G27; a hospital stay costs days, never money; the fog line is struck from the combat file, 2.2.3 and BLUEPRINT-11; the blind check's seams X-1 to X-11 each settled (X-5 one box, X-10 no new town-wide events); seventeen older lines that his rulings of 29 Nov replace (Ron goes inside unless Frank pays, the old man shot through the arm on every path, the old first-hour minute stamps) are listed for amendment by queue items 3 and 6. Applying them is queue item 3's work; RULINGS and canon on wip are the PC builder's (item 13).
+
+## 13. Files
+
+- BUILD-PLAN.md (this file); STAGES.csv (790 rows: id, kind, stage, why, hours, reuse_starts_from, unreal_need, unreal_cost, source); NEW-STORIES.md (N01 to N20); REVIEW.md (the fresh reviewer's check of 20 placements and the hours); STATE.md.
+- work/: STORIES-DIGEST, PARTS-A, PARTS-B, DATA-AND-REUSE, HELPER-STATE, CONTRADICTIONS, UNREAL-NEEDS (the readings this plan is built from).
