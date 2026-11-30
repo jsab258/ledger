@@ -1,0 +1,707 @@
+{
+ "M01|breaker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 50,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M02|breaker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M03|breaker": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 100,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M04|breaker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "the Widow",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "the Widow",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 20,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "the Widow",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M05|breaker": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 50,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M06|breaker": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 200,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M07|breaker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M08|breaker": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M09|breaker": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 500,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M10|breaker": [
+  {
+   "act": "agree",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 50,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M11|breaker": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 100,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M12|breaker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 1000,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M13|breaker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 500,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M14|breaker": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 200,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M15|breaker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ]
+}

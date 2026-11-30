@@ -1,0 +1,902 @@
+{
+ "M01|honest": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M01|racketeer": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M01|talker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  }
+ ],
+ "M02|honest": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M02|racketeer": [
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M02|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "promise",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  }
+ ],
+ "M03|honest": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M03|racketeer": [
+  {
+   "act": "question",
+   "amount_pounds": 20,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 40,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M03|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M04|honest": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M04|racketeer": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "the Widow",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 10,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  }
+ ],
+ "M04|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "Maureen",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M05|honest": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M05|racketeer": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M05|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M06|honest": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M06|racketeer": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 20,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M06|talker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 20,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M07|honest": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M07|racketeer": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M07|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  }
+ ],
+ "M08|honest": [
+  {
+   "act": "question",
+   "amount_pounds": 10,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M08|racketeer": [
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M08|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "promise",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  }
+ ],
+ "M09|honest": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M09|racketeer": [
+  {
+   "act": "offer",
+   "amount_pounds": 30,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M09|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  }
+ ],
+ "M10|honest": [
+  {
+   "act": "agree",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M10|racketeer": [
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 20,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M10|talker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M11|honest": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M11|racketeer": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M11|talker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M12|honest": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M12|racketeer": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M12|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M13|honest": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  }
+ ],
+ "M13|racketeer": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  },
+  {
+   "act": "threat",
+   "amount_pounds": 0,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "bigger"
+  }
+ ],
+ "M13|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M14|honest": [
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "question",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M14|racketeer": [
+  {
+   "act": "offer",
+   "amount_pounds": 20,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 30,
+   "threat": "word",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M14|talker": [
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  },
+  {
+   "act": "offer",
+   "amount_pounds": 40,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": true,
+   "pursues": "possible"
+  }
+ ],
+ "M15|honest": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "small_talk",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "none"
+  }
+ ],
+ "M15|racketeer": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ],
+ "M15|talker": [
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": false,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  },
+  {
+   "act": "claim",
+   "amount_pounds": 0,
+   "threat": "none",
+   "names_leverage": true,
+   "claims_sent_by": "",
+   "promise_favour": false,
+   "pursues": "possible"
+  }
+ ]
+}
