@@ -6,7 +6,7 @@
 
 Shortfalls first:
 - The 20 Nov run reached only S01 to S06; the fresh checks then called most of what it built thin (2 of 12 new parts really working in play). So the stage hours below carry a warning: the honest range is the top of each band or above.
-- Nothing from the weekend's seventeen helper jobs is in the blueprint yet. The design queue (production/lane/DESIGN-QUEUE.md) has 14 items and about 90 to 115 hours of cloud design work left before the stage 1 prompt can be written.
+- Nothing from the weekend's seventeen helper jobs is in the blueprint yet. The design queue (production/lane/DESIGN-QUEUE.md) has 14 items and about 83 to 104 hours of cloud design work left before the stage 1 prompt can be written.
 - Your rulings of 24 and 25 Nov (Frank not Tom, the first hour, hospital days never money, pad players get every power) are quoted everywhere but are not yet written in RULINGS.md or canon.md on the PC's branch. The PC builder writes them in from your stored answers (queue item 13).
 - Fifteen design gaps stop a new story from being fully provable today, the largest: courting has no adopted steps, holding a man overnight and fire are thin, and the town's reading of Frank has no data shape yet (Part B gives it one).
 
