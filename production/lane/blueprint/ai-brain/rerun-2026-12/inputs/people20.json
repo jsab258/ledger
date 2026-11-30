@@ -1,0 +1,31 @@
+{
+ "people": [
+  "philip_danby",
+  "jason_pinder",
+  "rita_welburn",
+  "dougie_saltmarsh",
+  "ada_vane",
+  "terry_hodgson",
+  "darren_milner",
+  "grace_rinaldi",
+  "shane_boddy",
+  "pc_ibbotson",
+  "sheila_dunn",
+  "brendan_walsh",
+  "june_suddaby",
+  "keith_garbutt",
+  "kevin_needham",
+  "albert_suggitt",
+  "lily_tang",
+  "peter_tang",
+  "shaun_hewson",
+  "sylvia_rennison"
+ ],
+ "filled_by_nearness_to_franks_path": {
+  "albert_suggitt": 18,
+  "lily_tang": 18,
+  "peter_tang": 18,
+  "shaun_hewson": 18,
+  "sylvia_rennison": 18
+ }
+}
