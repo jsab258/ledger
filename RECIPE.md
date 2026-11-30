@@ -288,3 +288,12 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: about 2 hours of session time, with two reviewer sessions run by the night job (estimate 5 to 6).
 - What failed and why: the first pass amended the cards thoroughly but missed duplicate statements of the same rule in the long frame; search every file for each old sentence's ideas, not only its words. This session could not launch its own reviewer and had to hand off.
 - Evidence: production/lane/story/STORY-ADOPT-2026-12.md; production/lane/story/adopt-2026-12/REVIEW.md.
+
+## The story engine pass (design queue item 7, 1 Dec 2026)
+- Made: the general rules under an authored spine of story cards (card fields, the director's choice order, fallbacks two deep, "played or lapsed", hand-overs said aloud, a slow routine for the investigator, the tip's order, how the middle act ends, signs for every ending factor), an optional leave-the-game ending, and a paper re-run of 35 whole-story playthroughs.
+- Method: adopt only what a fresh check of the draft kept, rule by rule, against the story's own cards and the owner's rulings (the cards win over helper drafts); play every playthrough again on paper against the amended rules; mend each break at a general rule, never for one player, then re-play; one fresh reviewer, then re-checks until it passes.
+- Tools: git, Python for date arithmetic and exact text edits, a web search (page fetches refused in the job).
+- Target and check: every rule the brief named adopted as its check amended it; no playthrough breaks; fresh review passes. Passed on the third round (FAIL with 5 must-fixes; FAIL with 1; PASS).
+- Cost: about 3 hours of session time plus three reviewer sessions (the estimate was 5 to 6 hours).
+- What failed and why: the first draft let the turn's tip go unwatched and could put the investigator's call after the dated search (a data check that tested only the start order, not reorders); a rule moved a funeral the story's own cards had already fixed (a blueprint rule must not overrule the story lane); a bookless path left no arrest (the story's own header already answered it); a sale from inside was made "not the ending" against a standing ruling. Lesson: read the story's headers and the rulings line for every edge case before writing a mend.
+- Evidence: production/lane/blueprint/reviews/STORY-ENGINE-REVIEW-2026-12.md.

@@ -1,4 +1,4 @@
-# Queue item 7, the story engine pass: state
+# Queue item 7, the story engine pass: state (CLOSED, ticked 1 Dec 2026)
 
 Started 30 Nov 2026 23:07 (Swiss time) by a night cloud job (Opus 5.5). Brief: production/lane/queue-briefs/Q07-story-engine.md, with the night overrides (no fire; stop at 80% on the account-wide reading; no Agent tool, so the fresh reviewer is run by the night job).
 
@@ -9,7 +9,7 @@ Steps:
 2. The G30 calendar (BLUEPRINT-12 G30) and the display date (story-engine/DISPLAY-DATE-RESEARCH-2026-12.md: unread at source, fetches refused in this session; the lane kept; one line for the advisor and item 8): done 1 Dec.
 3. W, the walk-out (story-engine/W-THE-WALK-OUT-2026-12.md; 3.1.4, 7.15): done 1 Dec.
 4. The PT and N playthroughs re-run (story-engine/PLAYTHROUGHS-2026-12.md; four mends as 3.1.7 rules 18 to 21): done 1 Dec.
-5. Fresh review: done (reviews/STORY-ENGINE-REVIEW-2026-12.md, FAIL, 5 must-fixes, 18 should-fixes); all settled (its Settlement section). AWAITING RE-CHECK by a fresh reviewer against the same sources, the Settlement and the Second settlement sections (re-check 1 found must-fix 5 open; settled 1 Dec). Not ticked; no end row yet. For the end row: the display date's one line for the advisor and item 8 (should-fix 18), and rule 21's provisional question for the advisor and the story lane.
+5. Fresh review: first review FAIL (5 must-fixes, 18 should-fixes), re-check FAIL (1), third check PASS (reviews/STORY-ENGINE-REVIEW-2026-12.md). Item 7 TICKED 1 Dec. Closed.
 
 Files written or changed: BLUEPRINT-03 (3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.1.7), BLUEPRINT-12 (G22, G30), BLUEPRINT-02 (2.6.5, LH-07, RT2-18), BLUEPRINT-07 (7.4, 7.11, RT-18, 7.15), BLUEPRINT-11 (C-336, C-340, C-343), BLUEPRINT-CHANGELOG; story-engine/STATE.md, DISPLAY-DATE-RESEARCH-2026-12.md, W-THE-WALK-OUT-2026-12.md, PLAYTHROUGHS-2026-12.md; the lane: frame/STORY-FRAME-2026-11-26.md (C-343 struck, note), paper/scenes/HEADERS.md (L06), paper/LOG.md.
 
