@@ -223,3 +223,7 @@ hair colour 2 of 2; worn paint 2 of 2; the office and sit on by default 2 of 2; 
 - 25 Nov 09:05: in the hidden pane 4x3 sheets are unreadable (page 480x273) and screenshots taken at once or scaled came back black; one frame, 2 s wait, full size works.
 - 25 Nov 07:32: a run script with $ErrorActionPreference Stop died on taskkill's stderr before restoring the shipped talk program (restored by hand, hash checked). 08:15: joined a transcript's "reply" and "rest" for recordings; "reply" is already whole (rest repeats its tail).
 - 25 Nov 11:33 (moved from the handover 30 Nov 16:59): GamesMediaLA uploads carry advert pods every two or three seeks (five in 12 min); set aside for Santosx07's. 10:57: the motion scan stalls when the player drops its source hidden; fixed with the player's own seek and play calls.
+
+- 30 Nov 19:10-19:24, RDR2 cadence: leg sheets by eye contradict each other; the ankle-spread signal breaks on dark backgrounds; city footstep audio scatters; quiet country audio worked.
+- 30 Nov 18:15-18:50: title-picked KCD2 shorts mostly fail as being-seen samples; compilations of short failures with the interface kept work. Spree and manhunt clips give no settle.
+- 30 Nov 17:50: Tom after the motion module's clean-up, two tries, both lean him backwards (the module's FBX carries its own rest pose). Blender's FBX import resets the frame rate to 25: set 30 again before exporting.

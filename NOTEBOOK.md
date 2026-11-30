@@ -3322,3 +3322,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: nothing this time; four earlier tries were lost to an unlogged message.
 - Evidence: production/research/bulk-api/details-rows/ranking-2026-11-30.md, rank-answer-bt.jsonl.
 - Tag: ANY.
+
+## 2026-11-30 22:23, a derived figure from two samples runs low; check it against direct measures
+- Made: a first value for an adult man's walking step length, about 0.78 m (0.72-0.82), to stand until it is measured in the engine.
+- Method: when a quantity is derived by dividing two published means (speed over cadence), check whether both come from the same people; if not, set the result beside any direct measures and take the middle they agree on, keeping the derived figure as one end.
+- Tools: a reading helper (open papers, Europe PMC), a fresh small reviewer.
+- Target and check: a sourced value with links and dates; the reviewer re-read the sources and the arithmetic.
+- Cost: about 0.2 h session, two helpers.
+- Failed and why: the first proposal (0.72 m) divided speed and cadence from different samples (4,029 and 285 men), so it ran low against the direct step measures; PubMed and publishers' pages were unreachable behind verification screens.
+- Evidence: production/research/lane/measurements/step-length-sources-2026-11-30.md, step-length-review-2026-11-30.md.
+- Tag: ANY.

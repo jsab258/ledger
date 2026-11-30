@@ -2,11 +2,11 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-11-30 20:52 (the hourly run; the gate said GO, last Stopped 30 Nov 20:42)
+**Started:** 2026-11-30 22:18 (the hourly run; the gate said GO, last Stopped 30 Nov 22:16)
 
-**Next due:** the hourly start. Row 20:30 (30% at 20:22, no line ceiling since advisor 415). Page read about 20:36 (last before the stop): verdicts after 2026-11-30T19:20 UTC none; advisor after 2026-11-30T20:27:30+01:00 none (last ack 2026-11-30-2027-eff).
-**Uncommitted:** the time log lines only; the office-print PNGs and the untracked voice and approval files are not this session's, left alone.
-**Stopped:** 2026-11-30 20:42 (history near its point after the pace ruling, the card item and an n30-2 round; pieces finished and committed; next steps below)
+**Next due:** the hourly start. Row 22:09 (32% at 22:07). Page read 22:08: verdicts after 2026-11-30T19:50 UTC none; advisor after 2026-11-30T20:54:00+01:00 none (last ack 2026-11-30-2058-416). Space for the night build checked 22:12: GO (C 80 GB, F 23 GB).
+**Uncommitted:** none of this session's; the office-print PNGs, needs-you/files.json and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-11-30 22:30 (advisor 417 done; the builder's items rest until their dated steps, as at 22:16; next steps below)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -34,32 +34,32 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
 ## Done today (30 Nov)
-- Earlier runs: order of 30 Nov adopted 14:09; n30-1, n30-3, n30-4, n30-6 DONE (evidence in the order's ledger). n30-5: DAILY-2026-11-30 written; backup online-only HELD after research (DECISIONS 18:58); API credit plan (production/research/bulk-api/CREDIT-PLAN-2026-11-30.md). n30-2: KCD2 being seen SOLID WITH NOTES; Sleeping Dogs chase length SOLID WITH NOTES; crowd reactions one RDR2 lead (saloon gunshot, room empty in about 7-10 s).
-- This run (20:22-20:42): advisor 415 (his 19:42 ruling) enforced: no line ceiling, no slowing, all LEDGER work stops at 80% until the Monday 13:00 reset; pace_line.py and fresh_gate.py changed (self-tests 44 and 91 pass), RULINGS-ENFORCED and HOURLY-TASK rewritten, DECISIONS 20:26; committed eada7f7aa. His card pick (no card) closed: page republished (now empty), items doc done. Advisor 415 and the efficiency review acknowledged; faster hand-overs (start within 2 min of a stop, Monday 13:01 start) on the order's waiting list as item 11, a schedule change only he can make.
-- n30-2 on foot: fresh small review (rdr2-cadence-review-2026-11-30.md): RDR2 LEAD about 1.85 steps a second, not solid. With GTA V solid that meets "leads on two games"; step length still open.
-- n30-2 crowd reactions: six more clips set aside (nRW7RziC3rI, cMTRezMjasc, IW5Jn711VKo, 3cVgma09Z68, YH8wGvoP4-w; b8qYOqM0LwA re-checked); still one lead (RDR2). Notes in crowd-reactions-first-reads-2026-11-30.md and STATUS.md; NOTEBOOK 20:42.
-- Rows on his page 20:30.
+- Earlier runs: order of 30 Nov adopted 14:09; n30-1, n30-3, n30-4, n30-6 DONE. n30-5: DAILY-2026-11-30, backup online-only HELD (DECISIONS 18:58), API credit plan. n30-2: being seen solid with notes; chases two games; cadence a lead; crowd reactions a failed capability (DECISIONS 21:12); step length unread.
+- This run (22:07-22:16): n30-5 job 2 DONE: the ranking ran in one Sonnet call with thinking off (US$0.11); a fresh small reviewer passed it with fixes (11 overstated game counts, ranking-review-2026-11-30.md); thirteen new details added to CATALOGUE.md's next tier, the twenty unchanged (DECISIONS 22:16). tools/api_batch.py now records the service's HTTP code and message. n30-2's final state written into the order's ledger line (kept open to Wed 2 Dec 12:00). Commit ed3b9babe pushed with failed=none.
+
+- Run 22:18: advisor 417 acted on: (2) the economy pass recorded in DECISIONS 22:19 as his to overturn; (1) the deciding rows' finish-line section written into the measuring status (being seen solid; chases and walk pace leads on two games; crowd reactions a one-game lead, a failed capability; step length a first value of about 0.78 m (0.72-0.82) from Murtagh 2021, Schantz 2022 and Lordall 2024, review fixes applied, notes step-length-sources-2026-11-30.md, fresh small review step-length-review-2026-11-30.md). Ack on the page 22:20.
 
 ## In flight
-- Nothing running; no helpers. His page has no open items.
-- His FPS page (advisor 410, https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA): a look note before stage 1's look work.
+- Nothing running; no helpers; no background jobs. Hourly row next due by 23:09.
+- His FPS page (advisor 410, https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA): a look note before stage 1's look work. 22:20: reading it from an hourly run was refused ("needs a person's approval"); read it in a session he has opened, not from a scheduled run.
 
 ## Next, in order
-0. Read his page and the advisor channel (filters as above). Pace (advisor 415): full pace, no line ceiling; past 70% say so in the row; at 80% all work stops until Mon 13:00 (the gate holds starts itself once pace_line.py has written a reading of 80 or more).
-1. n30-2 (due Wed 2 Dec 12:00): crowd reactions' second game (KCD2 or GTA V). Title search failed three rounds; the different method next: YouTube's long-video filter (over 20 min, sp=EgIYAg%253D%253D) with "no commentary" for a busy KCD2 town (Kuttenberg market) or GTA V downtown in which the player commits one small deed; coarse sheet for a crowd, fine around the deed; spread (who looks or gathers, how far) and settle (back to routine). Then RDR2 EVqoYv4U2IA (90 min) for settle. Then the measure's tick in the design queue (production/lane/DESIGN-QUEUE.md on origin/lane-2026-11, item 11 is ours).
-2. n30-2 on foot, if time: step length (ground covered against steps) for GTA V or RDR2.
-3. n30-5: the API credit by CREDIT-PLAN-2026-11-30.md: job 1 Tue 1 Dec, job 2 Tue to Thu.
-4. Daily: morning pictures 07:30; DAILY-2026-12-01 by 19:00 (add a fresh start's read tokens and cache rewrites beside idle_gaps, as the efficiency review asks); hourly rows; time log per item.
+0. Read his page and the advisor channel (filters as above; last ack 2026-11-30-2220-417 at 22:10+01:00, verdicts read to 2026-11-30T21:08 UTC); act on anything new at once. Pace (advisor 415): full pace; past 70% say so in the row; at 80% all work stops until Mon 13:00.
+1. Night: nothing touching Unreal 01:15 to 04:30. Morning pictures by 07:30 (the three views, beside yesterday's).
+2. n30-5: DAILY-2026-12-01 by 19:00 (a fresh start's read tokens and cache rewrites beside idle_gaps). Credit job 3 only when the story pass asks; job 4 from Thu 3 Dec (claim check and talk bench on stage 1's build). Job 1 stays held (no texts).
+3. n30-2: on Wed 2 Dec by 12:00 mark the ledger line done-short or carried, as the order's ledger allows, from the state line already written; no fourth search method.
+4. The waiting list stays for the next order (DECISIONS 22:20) unless spare allowance before the 7 Dec reset funds it (RULINGS 21 Nov) or the advisor writes 'now'.
 
 ## Footage tools
 All in tools/drills/frame_sheet.js (paste after each navigation; the pane is about 800 px wide, so draw the canvas at width 100vw). YouTube's results page renders only after a screenshot brings the pane forward; javascript alone sees it empty. Stamp every time from Get-Date.
 
 ## Tried and failed, and why (newest; older in TRIED-ARCHIVE.md)
+- 30 Nov 21:24-21:40, details ranking on Sonnet 5.5: tries 1-2 (max_tokens 9,000 then 24,000) came back empty, every token spent thinking (US$0.48); tries 3-4 guessed thinking settings ('disabled', 'enabled' with a budget) and were refused by the service at no cost; the right setting was in the tool's comment, missed because the tool was not searched first; a fifth run with it was refused by the permission guard.
+- 30 Nov 21:00-21:12, written pointers (two readers): no timestamped crowd clip (Reddit unreachable to the fetch tool; articles show stills); no method-shown walk speed, no side-on walk, heights only community estimates.
+- 30 Nov 20:53-21:00, long-video method for crowd reactions: long 'no commentary' videos are deed-free walks or mission playthroughs; coarse sheets cannot find a deed's minute; the one crime video was edited.
+- 30 Nov 21:22, the reader's web fetch returns summaries, never verbatim text; curl plus a standard-library parser gave all 22 lists verbatim.
 - 30 Nov 20:40, RDR2 cadence by 1/30 s leg sheet (49tod2eEQBA 900 s): the walker drifts out of the fixed crop in half a second and the legs merge from behind at 720p; the leg sheet's known fault, not a new method; no more frame reading here without a tracked crop or a larger source.
 - 30 Nov 20:30-20:40, crowd clips by title (shorts, montages, NPC brawls in traffic, armed shoves): cut per victim, edited, dark or no crowd. Three rounds; next is the long-video method above.
-- 30 Nov 19:10-19:24, RDR2 cadence: leg sheets by eye contradict each other; the ankle-spread signal breaks on dark backgrounds; city footstep audio scatters; quiet country audio worked.
-- 30 Nov 18:15-18:50: title-picked KCD2 shorts mostly fail as being-seen samples; compilations of short failures with the interface kept work. Spree and manhunt clips give no settle.
-- 30 Nov 17:50: Tom after the motion module's clean-up, two tries, both lean him backwards (the module's FBX carries its own rest pose). Blender's FBX import resets the frame rate to 25: set 30 again before exporting.
 
 ## Kept as they are
 - Waiting list for the next order: production/orders/2026-11-16.md section 3.

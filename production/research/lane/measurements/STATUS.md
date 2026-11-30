@@ -81,6 +81,13 @@ Friday 27 Nov at the five-sample rule (estimate): about 134 hours were left this
 - Before advisor 341: decides rows only about 29 h at the strict rule (drills about 4.5 h, footage about 24 h); about 6.5 h as leads. Every other row as a lead: about 6.5 h more (about 97 h if held to the strict rule; more than Monday's 105 h split implied, since three of the four drill games became footage).
 - At about 7 measuring hours a day the decides rows take about 4 working days; Fri 27 Nov is in reach for them if footage reading starts today, the fists drill waiting on his recorder item.
 
+## The order's finish line for the deciding rows (advisor 417, 30 Nov 2026 22:10; written 22:22 Swiss)
+The deciding rows pass on the 30 Nov order's finish line as they stand (the advisor's call; failed capabilities named plainly):
+- Being seen: solid (KCD2 with notes, 30 Nov 18:33; RDR2 riding-off median, 24 Nov 20:25).
+- Chases on foot and the walk's pace: leads on two games (Sleeping Dogs chase length solid with notes, L.A. Noire a lead; GTA V cadence solid, a second game's walk a lead).
+- Crowd reactions: a one-game lead (RDR2); not found in a second game after three methods (title search, long uncut videos, written pointers), a failed capability (DECISIONS 30 Nov 21:12).
+- The walk's step length: a first value from sourced real-world gait figures, about 0.78 m for an adult man at usual outdoor pace (range 0.72-0.82 m). The low end, 0.72 m, is derived: Murtagh 2021's outdoor usual speed for men, 1.37 m/s, over its usual cadence, 113.7 steps a minute, from different samples (4,029 and 285 men, some older), so it runs low; Schantz 2022's Stockholm commuters, 0.82 m (its step definition inferred, unverified), Lordall 2024's stride-to-height ratio and Bohannon's speeds (read from a reproduced table, unverified) point to 0.75-0.80 m (step-length-sources-2026-11-30.md, read 30 Nov; fresh review PASS WITH FIXES, fixes applied, step-length-review-2026-11-30.md). Beside GTA V's cadence of about 2.0 steps a second that is about 1.56 m/s (1.44-1.64), above the 1.3-1.5 m/s set for townspeople, a point for the Unreal phase. To be measured in the Unreal phase.
+
 ## The cheap-reader trial (n23-2, 23 Nov 2026 14:00-14:55 Swiss)
 - Run: the 43 saved G5 frame sheets (F:/LedgerTools/game-inputs/footage), one prompt (per timed cell: white stars, grey stars, stars shown) to Opus, Sonnet and Haiku 5.5 on the API credit; US$3.83 in all (US$1.74, then US$2.08 to rerun 69 answers the models had left empty by thinking through a 1,500-token allowance; 6,000 now). 1,710 cells.
 - Agreement with Opus: Sonnet 73% white, 78% grey; Haiku 76% white, 63% grey. Neither passes.
