@@ -3205,3 +3205,21 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.1 h of helper time.
 - Failed and why: an inline contact sheet drawn in one long page script stopped after eight frames when the pane changed width; draw in batches of 12 and set the viewport before each screenshot.
 - Evidence: production/research/lane/measurements/kcd2-being-seen-clip-candidates-2026-11-30.md.
+
+## 2026-11-30: a weekly audit in the judgement-first form (n30-4) [ANY]
+- Made: the week's audit: a judgement, five pass or fail tests, last week's changes judged, his taps with what asked each, at most three new changes each with a number to judge next week.
+- Method: numbers from the session logs (cost by day, kind, item), the order ledger, the measuring status and the page's verdicts by date filter; written, then one fresh reviewer checks every number against its source before it reaches him.
+- Tools: token_audit.py, timelog.py week, git log, the page's database by filtered query; small-reviewer helper.
+- Target and check: every number traced or marked not measured; the reviewer passed it with ten fixes (a spend file misread, a pace sum, an untraced comparison, two changes whose triggers clashed with the order).
+- Cost: about 0.3 h, helper 1 min.
+- Failed and why: three statements read as fact were inference (who used the allowance, hours per number, a spend total carried from a handover); a time log that misses most steps cannot carry any per-piece figure, so open the task before the first step.
+- Evidence: production/research/token-audit/MONDAY-AUDIT-2026-11-30.md; F:/LedgerTools/gate/new/monday-audit-2026-11-30-review.json.
+
+## 2026-11-30: text-to-motion on a non-NVIDIA card, built from source (n30-3) [ANY]
+- Made: three 5 s motion clips from text on a 10 GB AMD card, from a C++ port of the model built with its Vulkan backend.
+- Method: set the pass line first; build every dependency from its maker's source in a project folder instead of installing an SDK system-wide; take the smallest text-encoder quantisation that fits the card; verify downloaded weights against the publisher's manifest; judge each clip on a stick-figure contact sheet (front and side, 8 frames).
+- Tools: CMake and MSVC from the Build Tools, Khronos headers and loader, Google's shaderc, the port's own exporter, headless Blender, matplotlib.
+- Target and check: builds, runs on the card in memory, under 3 minutes a clip, reads as asked: all passed (14 s a clip, 2.6 GB peak).
+- Cost: about 0.4 h of session time, two reader helpers.
+- Failed and why: the first run failed with a missing-DLL error (the port's libraries not on the path); one prompt that named another body lying on the ground made the actor lie down: describe only the actor's own body.
+- Evidence: production/research/motion-amd/RESULT-STAGE-A-2026-11-30.md.
