@@ -3196,3 +3196,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.6 h.
 - Failed and why: the first draft ran 71 words over; a long shell heredoc broke on quotes and an empty cat waited on input for two minutes: write scripts to a file, never pipe nothing into cat.
 - Evidence: DECISIONS.md, 30 Nov 14:40; RULINGS.md.
+
+## 2026-11-30: finding short single-incident clips by a cheap reader (n30-2) [ANY]
+- Made: 15 candidate short clips of being seen committing a crime, found by a Sonnet reader from titles only.
+- Method: search the video site itself (open-web search returns guides and press), in several languages; prefer Shorts (one incident by format); mark every field not read as not read, never guessed.
+- Tools: research-reader helper (WebSearch, WebFetch).
+- Target and check: 10-15 candidates; 15 found, none confirmed: Shorts pages redirect a fetch to a consent page, so length and timing wait for the browser pane (open a Short as watch?v=<id>).
+- Cost: about 0.1 h of helper time.
+- Failed and why: an inline contact sheet drawn in one long page script stopped after eight frames when the pane changed width; draw in batches of 12 and set the viewport before each screenshot.
+- Evidence: production/research/lane/measurements/kcd2-being-seen-clip-candidates-2026-11-30.md.

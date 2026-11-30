@@ -4,9 +4,9 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 
 **Started:** 2026-11-30 14:18 (the hourly run; the gate said GO, last Stopped 30 Nov 14:16)
 
-**Next due:** the hourly start. Last row 14:03 (allowance 3% about 14:00, line 0.5%); page read 14:20: verdicts after 2026-11-30T12:35 UTC (none since), advisor after 2026-11-30T14:00:00+01:00 (none since); last ack 410 at 14:22.
-**Uncommitted:** nothing of this session's after its commit; the office-print PNGs and the untracked voice files are not this session's, left alone.
-**Stopped:** 2026-11-30 14:16 (history check OVER; being seen set aside at three of five; committed on wip, NOT pushed: ci failed=5, see In flight)
+**Next due:** the hourly start. Last row 14:41 (allowance 5% at 14:40, line 0.9%); page read 14:39: verdicts after 2026-11-30T13:10 UTC (none since), advisor after 2026-11-30T14:22:00+01:00 (none since); last ack 408 updated 14:41.
+**Uncommitted:** nothing of this session's; the office-print PNGs and the untracked voice files are not this session's, left alone.
+**Stopped:** 2026-11-30 14:44 (history check past the point after n30-1 and the clip search; committed and pushed with the work)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -34,20 +34,21 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
 ## Done today (30 Nov)
-- 13:52 run: weekly-stop item closed on his Done tap (12:34 UTC); production/weekly-stop.json deleted; the order of 30 Nov saved and raised on his page (republished v196); advisors 396-409 and the order row acknowledged (their records wait for his adoption tap, as 408 says); advisor 410 (his look ruling, 13:53) recorded in RULINGS and DECISIONS the same day, the lapsed stop-at-90% line removed (4,896 words); hourly row 14:03.
-- KCD2 being seen from short clips: six clips read at 0.5 s; fresh review NOT SOLID; restated: alarm to first challenge three clean samples within about 1 s (pmWPl64nqhg x2, ibyJamin), a lead, two more owed; guard at hand 3.5 and 8.5 s, a lead (kcd2-being-seen-short-clips-2026-11-30.md and its review; STATUS.md; NOTEBOOK).
+- 13:52 run: weekly-stop item closed; the order of 30 Nov saved and raised; advisors 396-410 acknowledged; advisor 410 (his look ruling) in RULINGS; KCD2 being seen from short clips: three clean samples of five (a lead).
+- 14:18 run: his adoption tap read (13:09 UTC, pick yes: n30-6 kept); the page item closed (v197). n30-1 DONE: advisors 395-408 and his 28-29 Nov decisions in RULINGS (4,897 of 4,900; six check-enforced lines moved word for word to RULINGS-ENFORCED.md, its cap 900 to 1,150), canon (Ron walks in only if the bond holds; the Landing's gun), CLAUDE.md (notebook tags, far-game check; week, tries, extracts lines point at RULINGS); both NOTEBOOK-ADD files appended; RECIPE.md replaced by RECIPE-2026-11-26 (cap 6,000 to 12,500). The five ci failures cleared: order ledger (23 Nov closed into 30 Nov; archive/2026-11-30.md), progress page republished (v120, the advisor's newer index.html kept), page read-back 30 Nov, a Built on line, nine oneshot-* branches archived as tags and removed. ci 110/110; wip pushed ce16a4118. Hourly row 14:41; ack 408 updated.
 
 ## In flight
-- Nothing running. ci-checks ended failed=5 (order-ledger, progress-page, page-answers-fresh, research-rules, branch-check: nine branches over a week neither archived nor held, oneshot-* among them), so nothing was pushed. Read each failure's line first; most look like week-turn staleness (progress page and page read-back not refreshed since 25 Nov; the order ledger waiting on the new order's adoption). Fix them, then push wip.
-- His FPS page (advisor 410, https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA): reading it needs a person's approval in a scheduled run; read it in an attended session or ask the advisor for its code; a look note to the research library before stage 1's look work.
+- Being seen candidates: production/research/lane/measurements/kcd2-being-seen-clip-candidates-2026-11-30.md (15 rows, none watched; best by title XSnIwzwYnnw 38 s vertical, uWHLPbs9a_0, wSOpgl3TSgQ, then MZFFTPF68z8, XLw-KDTKEFk, C4jtPFpZgqE, b8qYOqM0LwA). Shorts open as watch?v=<id> in the pane (the shorts URL hits the consent page). 14:42: an inline 1 s contact sheet of XSnIwzwYnnw broke after eight frames (the pane dropped the 1600x900 viewport and the long await closed the target): use frame_sheet.js's sheet() in batches of 12, viewport set again before each screenshot.
+- The nightly page read-back task is switched off (DECISIONS 19 Nov): the session reads back once a day (done 30 Nov 14:33); nothing for his page.
+- His FPS page (advisor 410, https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA): reading needs an attended session or the advisor's copy; a look note before stage 1's look work.
 
 ## Next, in order
-0. Read his page and the advisor channel (filters as above). If he tapped adopt: goal line, n30-1 first.
-1. Clear the five ci failures and push wip (gate the push on failed=none).
-2. Daily items owed: progress page (progress.json only), page read-back (page_answers.py --index), DAILY by 19:00; Monday's audit (n30-4) is in the new order.
-3. Being seen (n30-2): two more uncut KCD2 incidents with the red and the first line both framed at 0.5 s, the step before the alarm framed too. Searches tried: caught stealing, caught lockpicking, caught pickpocketing, guard caught me (mostly guides). Next: wlYAJNV8GMg (DragonsDream, 12:18 compilation, only stretches uncut by eye), wryQXck-_KM (Quite_Gamer, 22:36), tv1sKUNzw3g (Die Bliksem EP79, 58:20, scan at 2 s). Then crowd reactions from the same clips. Adverts: click the player's Skip (find "Skip"), often twice.
-4. Chases on foot: Sleeping Dogs edges at 1 s for samples 1-4 and the loss rule; then GTA V by a shape method. On foot: step length, a second game's walk.
-5. n30-3 graphics card and motion check (advisor 404 v11) once the order is adopted. If he types "RDR2 drill starting" or "done": tools/drills/rdr2_record.py start or stop. Marvelous stays open. History rewrite HELD for his word.
+0. Read his page and the advisor channel (filters as above; last verdict read 13:10 UTC, advisor after 14:22 +01:00).
+1. n30-2 being seen: from the candidate file, scan each likely-uncut clip whole at 0.5 s (frame_sheet.js scanHare), frame the step before the alarm, time alarm to first spoken challenge; two more clean samples make five; a fresh small-reviewer checks; STATUS.md; then crowd reactions from the same clips; chases on foot (Sleeping Dogs edges at 1 s, samples 1-4, the loss rule; GTA V by shape); on foot (step length, a second game's walk). Due Wed 2 Dec 12:00, ticked in the design queue (production/lane/DESIGN-QUEUE.md on lane-2026-11 once the cloud job writes it).
+2. n30-4 the weekly audit of 23-29 Nov TODAY, new form (judgement first, at most three changes, his taps with what asked them), on his page.
+3. Daily: DAILY by 19:00; morning pictures tomorrow 07:30; hourly rows.
+4. n30-3 graphics card and motion check (advisor 404 v11): card, memory, driver read; kimodo.cpp on Vulkan; a pass line set first; one money item on his page.
+5. n30-5, n30-6, then the waiting list. If he types "RDR2 drill starting" or "done": tools/drills/rdr2_record.py start or stop. Marvelous stays open. History rewrite HELD for his word.
 
 ## Footage tools
 All in tools/drills/frame_sheet.js (sheet, SAVED EVIDENCE to F:/LedgerTools/game-inputs/footage/<id>/, RED SCAN for RDR2, HARE BOX SCAN for KCD2), each with its known faults. Stamp every time from Get-Date. Storyboard sprites for colour cues only; leg crops every 0.1 s read cadence.
