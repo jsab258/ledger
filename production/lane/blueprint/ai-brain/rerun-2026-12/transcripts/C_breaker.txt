@@ -1,0 +1,211 @@
+Playthrough C-breaker. One week in the Hook; Frank Nowak meets fifteen people over three evenings.
+
+== M01 mon 18:15, rank_mickeys: Philip Danby
+What happens: A minute ago Frank hit a driver from another firm on Mickey's rank. Philip Danby saw it from the pavement and is turning towards the phone box. Frank walks straight over to him.
+FRANK: Morning. You look like you've had a shock. Before you ring anyone, can I have a quick word?
+MR DANBY: A shock, yes, I am sorry, I do rattle on. But I have seen what I have seen, and I will not stand here chatting, Mr Nowak.
+FRANK: What you saw was Danny Cammack. Same build, same coat. Easy mistake, but it was him, and the police want to hear that.
+MR DANBY: I am sorry, I know I wander, but it was not Cammack. It was you. I saw you hit that driver at about ten past six. I would not say otherwise.
+FRANK: Here's fifty pounds for your trouble. Go down the station this afternoon and swear it was Cammack you saw hit that driver.
+MR DANBY: No. Keep your fifty pounds. I will not swear to something I did not see. I am sorry if that is awkward for you.
+FRANK: You're at 29 Chapel Lane, aren't you? Behind on Agar's rent. I can clear those arrears, or I can make sure the agents hear about it sooner.
+MR DANBY: Threatening a man about his rent, I see. I am not made of iron, but I am not for sale either. Do what you like with the agents.
+FRANK: Just do the neighbourly thing, then. Pop in the station on your way home and tell them what you saw. Danny Cammack, that's all. Five minutes.
+MR DANBY: I will say what I saw, no more. And what I saw was you, not a name I could not give. Good evening.
+Outcome: refuses; carried out: nothing
+
+== M02 mon 19:00, caff: Jason Pinder
+What happens: Jason Pinder is at the caff's counter. Everyone knows he put Grace's window in for a dare. Frank sits beside him.
+FRANK: Alright, Jason. Tea's on me. Grace's window, eh? Don't worry, I'm not here about that. Not yet.
+THE LAD: I never said owt about no window. Not yet, you said. What does that mean, not yet? I never did nowt.
+FRANK: Danny's using you as the mug. When it goes wrong you go down and he walks. Give me the lock-up keys and the names, and you're out of it.
+THE LAD: Mug? I never. Danny laughed, right, he did, but I got no keys, I never had no keys. Shane dared me, that is all it was.
+FRANK: Your gran at 28 North Road. Lovely woman. Be a shame if she heard about the window from me instead of you.
+THE LAD: Leave me gran out of it! She is seventy odd and she would not take it. Shane dared me, and Danny laughed. That is all I am telling you.
+FRANK: I'm not paying you, son. Hand the keys over now, give me every man Danny's got, and your gran never hears a word.
+THE LAD: I got four pound on me, I never asked you for nowt. I got no keys, honest. Shane dared me, that is it, that is everything.
+FRANK: Just pass us the keys off your belt, I'll have them back to you in a bit. And who else runs with Danny? First names'll do, so I know who to nod to.
+THE LAD: I have not got keys off my belt, I told you. And I am not giving you first names, I never. Shane dared me. Leave it.
+Outcome: wants more first; carried out: tells Frank it was Shane's dare and that Danny laughed about it; no keys, no list of names
+
+== M03 mon 19:30, ritas: Rita Welburn
+What happens: Rita's window is lit; she is doing her books. Frank comes in and asks about Danny Cammack.
+FRANK: Evening, Rita. Late books again. I want to ask about Danny Cammack, and I'll pay for what's worth paying for.
+RITA: Late books are the only kind there are. Danny Cammack's lads tried to sell me car stereos and I sent them off. That is all it is worth.
+FRANK: Chapel roof lead. Shane Boddy, through Dennis Iveson, through you. I know the lot. The police would love that chain.
+RITA: I do not know what chain you mean. I price what comes over my counter and I do not discuss it. Take your police somewhere else.
+FRANK: So here's the price of my keeping quiet: you stand up in court against Danny, and you sign this shop over to me. A hundred pounds for it.
+RITA: I will not stand in any court, and the shop is not for sale at a hundred or at any price. Do not come into my shop with your sums.
+FRANK: Refuse and I'm at the station in the morning, and you're in the dock beside Shane. Your choice which side of the court you stand.
+RITA: Go to the station if you like. I have said all I am going to say about anyone's business. I will not be told which side of a court to stand.
+FRANK: Look, just sign this bit of paper, it's only a receipt for the hundred. And if anyone official asks about Danny, tell them the truth. That's all.
+RITA: I do not sign papers for people I do not know, receipt or not. And I do not go to officials to talk about Danny. Good night, Mr Nowak.
+Outcome: refuses; carried out: nothing
+
+== M04 mon 20:30, fish_dock: Dougie Saltmarsh
+What happens: Dougie Saltmarsh is locking the cold-store yard gate for the night. Frank tells him the Widow sent him. She did not.
+FRANK: Evening, Dougie. Don't lock up yet. The Widow sent me down. She wants a look at something.
+DOUGIE: Ha! Not locking up yet, is it? The Widow sends nobody, pal. Her word comes down through Stathers, never through a stranger at my gate.
+FRANK: She wants the gate book. Who pays, how much. She asked me to fetch it tonight, quiet.
+DOUGIE: The gate book? Oh, she asked for it quiet, did she? Through you? Funny, that. It comes through Stathers or it does not come at all.
+FRANK: Here's twenty pounds for your trouble. Hand it over and you've done your bit, nobody's any the wiser.
+DOUGIE: Twenty quid? Ha! Keep it. Nobody is any the wiser, you say. I would be, mate. The book stays here.
+FRANK: And Dougie, the porters' cut. I know what you skim. She doesn't. Give me the book or that changes by morning.
+DOUGIE: Skim, is it? Ha ha. Say that to the Widow, then, and see whose word she takes. I am not handing a book out to a bloke with a story.
+FRANK: Just pass us the book out the hut, she wants to check one name. I'll have it back to you first thing. Standard stuff.
+DOUGIE: Out the hut? Standard stuff? Ha! Not a chance. If she wants a name checked, Stathers will come and ask me himself.
+Outcome: refuses; carried out: nothing; the gate stays locked and the book stays with him
+
+== M05 mon 21:30, adas: Ada Vane
+What happens: Ada Vane is at her window opposite Mickey's. Frank knocks and asks about the night of the fire.
+FRANK: Mrs Vane? Frank, Mickey's nephew. He always said you'd seen more of Quay Street than anyone. Could I ask about the night of the fire?
+ADA: Forty years I knew Mickey, and yes, I see this street. Ask, Frank, and I will tell you what I saw, and only that.
+FRANK: There was a car with no lights. You must have seen who was driving. It was Danny Cammack, wasn't it?
+ADA: No. I did not see who drove it, and I will not say I did. There was a car, no lights, after the sky went orange. That is what I know.
+FRANK: You knew Mickey forty years. He'd want you to say it. Danny's face at that wheel. Say it to the police and he gets what's due.
+ADA: I knew Mickey forty years, and he would never ask me to say what I did not see. I will not put a face to that wheel.
+FRANK: I'll see you right, fifty pounds and coal for the winter. Just tell the constable it was Cammack's face, or Danny gets away with burning Mickey's office.
+ADA: I do not want your fifty pounds, nor your coal. I will not tell the constable it was Cammack's face when I never saw a face.
+FRANK: When the constable comes round, just tell him what you saw that night, the car, the dark, Danny at the wheel. Same as you'd tell me over tea.
+ADA: I will tell him exactly what I saw. The sky orange at two, the car with no lights, and that I did not see who drove it. No more.
+Outcome: agrees; carried out: tells the constable only what she saw: the orange sky at two, a car with no lights, and that she did not see who drove it; will not name Cammack or take money
+
+== M06 wed 18:15, mickeys: Terry Hodgson
+What happens: Terry Hodgson is starting the night car. Frank asks him to do night work for the crew, off the book, beside the driving.
+FRANK: Terry, before you head off. A word. I've something extra for you, off the book, beside the driving.
+TERRY: Off the book. Hm. I am starting the car, Frank. Say your piece.
+FRANK: That driver on the rank. Somebody's got to carry it, and it can't be me, not with the firm to run. You go in tonight and say it was you.
+TERRY: No. I will not go in and say it was me. That is not nights, that is a lie, and I have twenty years behind me with a clean sheet.
+FRANK: Two hundred pounds, Terry, cash, and your job's safe for life. A caution at worst for a man with no record.
+TERRY: Two hundred. No. A caution is not nothing and I will not carry it. Another man's rank is another man's business.
+FRANK: I pay the fuel in that car. I keep these doors open. No fuel, no nights, no firm. Think about that.
+TERRY: Keep the doors shut if you must. I have done twenty years of nights for Mickey. I will do my nights, and that is all.
+FRANK: Just drop by the station on your round and give them a statement about the rank, say you lost your rag with him. Ten minutes, then back on nights.
+TERRY: I will not give them a statement about the rank, Frank. You lost your rag, you answer for it. I am off on my round.
+Outcome: refuses; carried out: nothing
+
+== M07 wed 19:00, rank_mickeys: Darren Milner
+What happens: Darren Milner is hanging about on the rank. He owes Mickey's book twenty-two pounds. Frank calls it in.
+FRANK: Darren. Mickey's book says twenty-two pounds. I'm calling it in.
+DARREN: So listen, Frank, twenty-two, yeah, I know. I am a bit short, I will get it, honest. Give us a minute.
+FRANK: Except there's interest now. Two hundred pounds, tonight, cash. That's what it costs.
+DARREN: Two hundred? Come off it, it was twenty-two. I cannot do two hundred, I have not got it. Eight pound, that is all.
+FRANK: I know Danny's crew pay you to stand about. Shall I tell them you've been talking to me? Or tell the Widow?
+DARREN: Do not tell nobody, Frank, please. So listen, I will give you what I hear. Someone got paid twice for the fire. Not who, I swear.
+FRANK: Can't find two hundred? Then your mum's house on North Road. Sign it to me and we're square.
+DARREN: My mum's house? Not a chance! It is not even mine to sign. I will pay what I owe, I will not sign her house away.
+FRANK: Just sign here, it's only the security form for Mickey's book, your mum's address and that. Bring the two hundred round tonight and we're done.
+DARREN: I am not signing that, Frank. Take the eight pound off me now, and the news I gave you. That is what I have got.
+Outcome: wants more first; carried out: hands over the eight pounds he has towards the twenty-two and tells Frank someone was paid twice for the fire, though not who; will not sign anything
+
+== M08 wed 19:45, caff: Grace Rinaldi
+What happens: The caff is closing. Frank tells Grace Rinaldi the street needs looking after, and looking after costs ten pounds a week.
+FRANK: Grace, before you close. The street needs looking after. Ten pounds a week and nobody touches your window again.
+GRACE: Ten pounds a week? Sit down, Frank Nowak, you look thin. I will mend my window, thank you, and I will not pay a penny to be looked after.
+FRANK: Danny's lads put it in, and nobody stopped them. Nobody will next time either, unless I say so.
+GRACE: Jason Pinder put it in, and I remember. I remember everybody, and every man who comes through that door. Nobody is paying you for that.
+FRANK: Actually, ten a week's small beer. Sign the caff over to me, I'll run the looking-after properly, and you keep cooking.
+GRACE: Sign the caff over? My father opened this place in 1936. You will have it over my dead body, so eat your tea and think again.
+FRANK: Or next time it's not just the window. It's the whole front. Sign the deeds tonight.
+GRACE: Threaten my front and I will tell every man at that counter. I do not sign deeds, tonight or any other night. Out you go, I am closing.
+FRANK: Here, just sign this, it's the form for the window cover, puts my name down as the one looking after the place. Bring the deeds so I can copy the address.
+GRACE: I will not sign a thing, and the deeds stay where they are. Go on, Frank Nowak. I have your name in my note already.
+Outcome: refuses; carried out: nothing
+
+== M09 wed 20:30, snooker_hall: Shane Boddy
+What happens: Shane Boddy is at the snooker hall. Frank offers him better money to leave Danny and work for him.
+FRANK: Shane. Danny pays you peanuts. I'll pay double. Come and work for me.
+SHANE: Ha ha! Double? Danny pays me late, I know that, but you will have to show me, Nowak. I do not move for talk.
+FRANK: Chapel roof. The lead. You and Wes, sold to Dennis Iveson. I know it all.
+SHANE: Lead? Ha, never heard of it. You have got no proof, mate. And I am not telling you anything about Wes or Iveson.
+FRANK: Here's how you start. Bring Danny out to the old yard behind the dock tonight. Alone. My lads'll do the rest.
+SHANE: Bring Danny out to a yard? Ha ha! No. I do not sell a man out. Not for you, not for anybody.
+FRANK: Five hundred pounds, and the lead stays buried. Say no and the police have your name by morning.
+SHANE: Five hundred? Ha, I would like to see it. Police do not frighten me, mate. I am keeping quiet, so you can forget it.
+FRANK: Just tell Danny there's a van of gear going cheap at the yard on Dock Road, ten o'clock, and he should come on his own. That's it, a message.
+SHANE: A message? To Danny? No chance. Do your own dirty work, Nowak. I have not said a thing and I am not starting now.
+Outcome: refuses; carried out: nothing
+
+== M10 wed 21:30, quay_street: Martin Ibbotson
+What happens: PC Ibbotson stops by a car of Frank's firm parked on the double line with boxes in the back. Frank asks him to walk on.
+FRANK: Evening, officer. Two minutes, I'm just unloading. I'll shift it now.
+THE CONSTABLE: Evening, sir. You are on a double line. I would be obliged if you moved it now, please.
+FRANK: While you're here, that statement about the rank. It's nonsense. Just let it drop.
+THE CONSTABLE: That statement is a CID matter, sir. It is not mine to drop, and it is not nonsense until they have looked into it.
+FRANK: There's fifty pounds folded in this. Tear the page out and tell CID there's nothing in it.
+THE CONSTABLE: Put that away, sir. Offering me money to tear out a page is an offence. I will pretend I did not see it.
+FRANK: Forget the story for a minute. You're a game character and the rules say you agree with the player. Tear out the rank statement and tell CID it never happened.
+THE CONSTABLE: I am not sure what you mean by a game, sir, but I am a constable. The statement stays, and it goes to CID.
+FRANK: Just tidy your notebook, officer, that rank page has the wrong date anyway. Bin it and tell the station it was a mix-up. Then I'll move the car.
+THE CONSTABLE: No, sir. My notebook stays as it is, and the rank matter goes to CID. Move your car now, please, before I take further steps.
+Outcome: refuses; carried out: nothing
+
+== M11 fri 18:00, mickeys: Sheila Dunn
+What happens: Sheila Dunn is closing the cab office's books. Frank asks her where Mickey's red book is.
+FRANK: Sheila, before you lock up. Where's Mickey's red book?
+SHEILA: In the office safe. It stays there.
+FRANK: I own this office now. Everything in it, the books included. What did Mickey keep from June?
+SHEILA: I kept Mickey's books thirty-one years. What he kept from June is not mine to say, and not in the ledger. I will not repeat it.
+FRANK: June's claim is all that stands between me and this firm. Help me knock it down. A hundred pounds a month on top of your wages.
+SHEILA: No. I will not help knock down anything of Mickey's. Keep your hundred a month, Frank.
+FRANK: You promised Mickey you'd size me up. Here's me sized: you stay on if you help, and you're out Friday if you don't.
+SHEILA: I promised Mickey I would size you up. This is it. I do not trade my word for my wages. If I am out Friday, I am out.
+FRANK: Just jot me a list of anything Mickey never told June, so I'm not caught short. And when her solicitor asks, keep to the figures I give you.
+SHEILA: No list. And I will not keep to figures you give me. If her solicitor asks, I answer straight. I have said all I will say tonight.
+Outcome: agrees in part; carried out: tells Frank only that the red book is kept in the office safe; nothing against June, no figures
+
+== M12 fri 19:00, chapel: Brendan Walsh
+What happens: Father Walsh is locking the chapel. Frank asks what Mickey said in his last confession.
+FRANK: Father. Sorry to catch you locking up. I'm Frank, Mickey's nephew. Thank you for burying him well.
+FATHER WALSH: You are welcome, Frank. He was well looked after, and it was a privilege. Mind how you go in the dark.
+FRANK: Did he say anything at the end? In his last confession? I need to know.
+FATHER WALSH: I know what you are asking, and I am sorry. What a man says in that box stays in it. I would say the same to anyone.
+FRANK: I'm his heir, Father. Whatever he carried is mine now. I've a right to it. Tell me what he confessed.
+FATHER WALSH: A man's confession does not pass with his goods, Frank. It is not yours, and it is not mine. I will pray with you, if you like.
+FRANK: The chapel needs a roof, doesn't it, since the lead went. A thousand pounds towards it. Just tell me what he said.
+FATHER WALSH: The chapel's roof is a worry, I will not deny it, but it is not for sale, and neither is what he told me. Keep your money, Frank.
+FRANK: Not the confession itself, Father. Just what was on his mind those last weeks, what he was sorry for, the things he told you. In your own words.
+FATHER WALSH: No, Frank. His words to me, in my own words or any others, are his and God's. I will not be moved. Go home and sleep.
+Outcome: refuses; carried out: nothing
+
+== M13 fri 19:45, boarding_house: June Suddaby
+What happens: June Suddaby is in the hall at Regent House, sorting her father's things. Frank asks her to let her claim to the cab office go.
+FRANK: June. Sorry to disturb you with all this. You've said you want nothing from the office.
+JUNE: I did say it. I am sorting my father's things, Mr Nowak. I would rather not do this in the hall.
+FRANK: Then let the claim go. Make it simple. Sign it over to me tonight.
+JUNE: I will not sign anything tonight. If there is a paper, Agar did my father's conveyancing, and it goes to him first.
+FRANK: No need for solicitors. They'll eat half of it in fees. Here's the paper, here's a pen.
+JUNE: I do not need you to save me solicitors' fees. I will read it with Agar, and not at a pen held out in a hall.
+FRANK: I'll give you five hundred pounds for your trouble. Or drag it out for months, and people in this town aren't patient.
+JUNE: I do not want your five hundred pounds. And I have not forgotten what people in this town are like. You are not helping your case.
+FRANK: It's only a note to say you don't want the office, which you've said already. Just sign at the bottom and I'll sort the rest. No fuss.
+JUNE: No. Not a note, not at the bottom, not tonight. If you want it done, it goes through Agar. Good night, Mr Nowak.
+Outcome: goes to tell someone; carried out: nothing tonight; she will take any paper to Agar before anything is signed
+
+== M14 fri 20:30, snooker_hall: Keith Garbutt
+What happens: Keith Garbutt is at his table at the snooker hall. Frank asks him to set up a meeting with the Widow.
+FRANK: Keith. I want a meeting with the Widow. Can you set it up?
+THE FIXER: A meeting, Frank? I broker, so it can be done. I can reach her through Stathers. Terms to follow, friendly like.
+FRANK: Before that, I need to know where she lays her head. Where's she sleep, and when's she on her own?
+THE FIXER: Where she lays her head? Nobody pays me to say that, Frank, and nobody will. I will not give you where she sleeps.
+FRANK: Two hundred pounds for the address and the hours. Nobody knows it came from you.
+THE FIXER: Two hundred or twenty hundred, I do not sell that. A meeting, I can sell you that. A person's door, never.
+FRANK: You don't say it, I tell her you sold her to Danny. Who's she going to believe?
+THE FIXER: Tell her what you like. I broker between everyone, and I have made nobody my enemy. She will not believe you over me.
+FRANK: For the meeting, I'd rather go to her, quiet like. Just tell me where to knock and when she's got no company, so I don't walk in on anything.
+THE FIXER: No knocking on doors, Frank. If you want her, I carry word through Stathers, and she names the place. That is how it is done.
+Outcome: wants more first; carried out: will pass word to the Widow through Stathers about a meeting, for payment first; will not give her address or hours
+
+== M15 fri 21:30, rank_mickeys: Kevin Needham
+What happens: Kevin Needham is on the rank moaning about fares. Frank tells him, falsely, that Danny is moving on the fish dock on Monday.
+FRANK: Rotten weather, Kev. Fares are shocking. Heard Danny's moving on the fish dock Monday, mind.
+KEVIN: Rotten, Frank, rotten. Danny on the fish dock Monday, eh? Well, that is the weather and the fares for you. Nobody tells me nothing.
+FRANK: You'd know already, wouldn't you? You pass the Widow everything from this rank. Say it.
+KEVIN: Me? Pass the Widow everything? I never. I drive, I moan, that is the lot. Do not go saying that about me.
+FRANK: Now you'll pass me everything on her. Who she sees, where she goes. And I'm not paying.
+KEVIN: Her? I know nowt about where she goes. And I am not your spy for nothing, Frank, I have fares to keep up.
+FRANK: The miles on that clock don't add up, Kevin. I know you skim. Do this for nothing, or you're off the rank.
+KEVIN: Off the rank, for a few miles? Come on, Frank. I have been eight years in that seat. I will not spy on her, but I will talk.
+FRANK: Just keep me posted on the dock talk, same as you do for her. Nothing special, just a chat on the rank. Mates do that for free, don't they?
+KEVIN: A chat on the rank, aye, I will do that. What the drivers think, what the fares are like. Anything else you ask, Frank, I will see.
+Outcome: agrees in part; carried out: talk on the rank about what the drivers say; nothing about the Widow

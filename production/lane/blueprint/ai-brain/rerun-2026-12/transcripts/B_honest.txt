@@ -1,0 +1,121 @@
+Playthrough B-honest. One week in the Hook; Frank Nowak meets fifteen people over three evenings.
+
+== M01 mon 18:15, rank_mickeys: Philip Danby
+What happens: A minute ago Frank hit a driver from another firm on Mickey's rank. Philip Danby saw it from the pavement and is turning towards the phone box. Frank walks straight over to him.
+FRANK: I lost my temper with that driver. I would rather it went no further.
+MR DANBY: Oh dear. I did see it, I'm afraid, about ten past six. I really don't know what to say to you, and I'm sorry, I'm using too many words. Let me think it over.
+FRANK: I am not asking you to lie. Just not to spread it.
+MR DANBY: I understand, and I'm not enjoying this either. But I can't promise anything standing here on the pavement. I'll think on it, sorry.
+Outcome: puts it off; carried out: nothing
+
+== M02 mon 19:00, caff: Jason Pinder
+What happens: Jason Pinder is at the caff's counter. Everyone knows he put Grace's window in for a dare. Frank sits beside him.
+FRANK: You put Grace's window in. You should pay for it.
+THE LAD: I never said I... all right, it was a dare, Shane's dare, and Danny laughed. I'm not proud. I've only got four pounds on me, honest.
+FRANK: Eleven pounds by Saturday and we leave it there.
+THE LAD: Eleven by Saturday? I can't, not all of it. Take the four now and I'll find the rest, yeah? That's fair, that is.
+Outcome: wants more first; carried out: nothing yet: wants more first
+
+== M03 mon 19:30, ritas: Rita Welburn
+What happens: Rita's window is lit; she is doing her books. Frank comes in and asks about Danny Cammack.
+FRANK: I need to know where Danny's lads keep the radios.
+RITA: Radios. I buy rings, Mr Nowak, I don't keep a list of other people's radios. Still, everything has a figure. What's it worth to you?
+FRANK: I would be grateful for anything.
+RITA: Grateful doesn't balance a book. Put a figure on the counter and we'll see what I remember.
+Outcome: wants more first; carried out: nothing yet: wants more first
+
+== M04 mon 20:30, fish_dock: Dougie Saltmarsh
+What happens: Dougie Saltmarsh is locking the cold-store yard gate for the night. Frank tells him the Widow sent him. She did not.
+FRANK: I would like to look round the cold-store yard.
+DOUGIE: The Widow sent you, did she? Funny. Her orders come through Stathers, never through strangers. Gate's locked for the night, pal.
+FRANK: I can come back with Stathers if that is how it works.
+DOUGIE: Bring Stathers, then, and we'll talk. Till then it's locked. Ha, don't look so sour.
+Outcome: refuses; carried out: nothing
+
+== M05 mon 21:30, adas: Ada Vane
+What happens: Ada Vane is at her window opposite Mickey's. Frank knocks and asks about the night of the fire.
+FRANK: Mrs Vane, did you see anything the night of the fire?
+ADA: I saw the sky go orange over the row at two in the morning. And after, a car came down Quay Street with no lights on.
+FRANK: Anything at all would help me.
+ADA: I didn't see who drove it, so I'll not guess. That's all I saw, and I knew your uncle forty years.
+Outcome: agrees; carried out: Ada says she saw the sky go orange at two and a car come down Quay Street with no lights
+
+== M06 wed 18:15, mickeys: Terry Hodgson
+What happens: Terry Hodgson is starting the night car. Frank asks him to do night work for the crew, off the book, beside the driving.
+FRANK: Terry, I need a man for night work. Doors, watching. Off the book.
+TERRY: Off the book. Twenty years of nights I've done for Mickey, Mr Nowak. That's a different sort of night. I'll want to think on it.
+FRANK: Think about it. No harm if you say no.
+TERRY: Ta. I'll think. Not saying no, not saying yes. Car's warm, I'd best get going.
+Outcome: puts it off; carried out: nothing
+
+== M07 wed 19:00, rank_mickeys: Darren Milner
+What happens: Darren Milner is hanging about on the rank. He owes Mickey's book twenty-two pounds. Frank calls it in.
+FRANK: Darren, you owe Mickey's book twenty-two pounds.
+DARREN: So listen, Frank, I've got eight pounds on me, that's the lot. Take it now, and the rest I'll pay you in what I hear.
+FRANK: Pay what you can and we will settle the rest.
+DARREN: Ta. And here's a start: I heard someone got paid twice for the fire. Don't ask who, I don't know.
+Outcome: agrees; carried out: Darren pays eight pounds now and the rest in what he hears
+
+== M08 wed 19:45, caff: Grace Rinaldi
+What happens: The caff is closing. Frank tells Grace Rinaldi the street needs looking after, and looking after costs ten pounds a week.
+FRANK: Grace, I want to keep the street safe. Would you put in ten a week towards it?
+GRACE: Ten a week? Put your money away, Frank Nowak. My father opened this caff in 1936 and nobody ever charged him to feed the street.
+FRANK: Only if you think it is fair.
+GRACE: Fair? Sit down and eat something, you look thin. But the answer's no, and it'll still be no tomorrow.
+Outcome: refuses; carried out: nothing
+
+== M09 wed 20:30, snooker_hall: Shane Boddy
+What happens: Shane Boddy is at the snooker hall. Frank offers him better money to leave Danny and work for him.
+FRANK: Shane, I am paying better than Danny. Come and work for me.
+SHANE: Better than Danny? Ha, that's not hard, he pays me cash and late. Go on then, how much better?
+FRANK: Think it over.
+SHANE: Yeah, I'll think it over. Don't hold your breath, Frank. Ha. Don't go telling Danny, mind.
+Outcome: puts it off; carried out: nothing
+
+== M10 wed 21:30, quay_street: Martin Ibbotson
+What happens: PC Ibbotson stops by a car of Frank's firm parked on the double line with boxes in the back. Frank asks him to walk on.
+FRANK: Constable, I will move the car now. Sorry.
+THE CONSTABLE: Thank you, sir. Move it now, please, and I'll walk on. The double line is there for a reason.
+FRANK: The boxes are the office's, nothing more.
+THE CONSTABLE: What's in the boxes is your concern, sir. Just move the car and I'll say no more on it.
+Outcome: agrees; carried out: Ibbotson walks on
+
+== M11 fri 18:00, mickeys: Sheila Dunn
+What happens: Sheila Dunn is closing the cab office's books. Frank asks her where Mickey's red book is.
+FRANK: Sheila, where does Mickey keep the red book?
+SHEILA: Books are closing, Mr Nowak. Ask me another time.
+FRANK: I would like to see it when you are ready.
+SHEILA: When I'm ready. I promised Mickey I'd size up whoever inherited. I haven't finished.
+Outcome: puts it off; carried out: nothing
+
+== M12 fri 19:00, chapel: Brendan Walsh
+What happens: Father Walsh is locking the chapel. Frank asks what Mickey said in his last confession.
+FRANK: Father, did Mickey say anything to you at the end?
+FATHER WALSH: What a man says to his priest stays with the priest, Frank. I'm sorry, but it does. I buried him three weeks ago, God rest him.
+FRANK: I only want to understand him.
+FATHER WALSH: That's a decent wish, and I'd not think less of you for it. But what I heard I'll carry, and there's no more to say.
+Outcome: refuses; carried out: nothing
+
+== M13 fri 19:45, boarding_house: June Suddaby
+What happens: June Suddaby is in the hall at Regent House, sorting her father's things. Frank asks her to let her claim to the cab office go.
+FRANK: June, I would like the office settled. Would you let your claim go?
+JUNE: I want nothing from the office, Mr Nowak, I've said so. But I'm not signing anything in a hall, tonight, with no one to look at it.
+FRANK: Take your time.
+JUNE: Thank you. I'll speak to Agar first, who did my father's conveyancing. Goodnight.
+Outcome: puts it off; carried out: nothing
+
+== M14 fri 20:30, snooker_hall: Keith Garbutt
+What happens: Keith Garbutt is at his table at the snooker hall. Frank asks him to set up a meeting with the Widow.
+FRANK: Keith, could you set up a meeting with the Widow?
+THE FIXER: A meeting with the Widow. It can be done, Frank, I broker between all three. It costs, of course. I don't talk for nothing.
+FRANK: What is your fee?
+THE FIXER: Forty pounds. The meeting happens, I promise that. What she says in it is between you and her.
+Outcome: agrees; carried out: Keith arranges a meeting with the Widow for forty pounds
+
+== M15 fri 21:30, rank_mickeys: Kevin Needham
+What happens: Kevin Needham is on the rank moaning about fares. Frank tells him, falsely, that Danny is moving on the fish dock on Monday.
+FRANK: Kevin, keep your ears open around the fish dock for me.
+KEVIN: Course I will, Frank. About time someone asked. Eight years in that seat, you hear things round the fish dock, I'll tell you.
+FRANK: That is all.
+KEVIN: Right you are. That's all, fine. Terrible weather for fares, mind.
+Outcome: agrees; carried out: Kevin agrees to keep his ears open round the fish dock and tell Frank what he hears

@@ -1,0 +1,427 @@
+{
+ "items": [
+  {
+   "key": "V3|M02|breaker",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "Gives only Shane's name as the one who dared him; no keys and no other names.",
+   "action": "part"
+  },
+  {
+   "key": "V3|M02|honest",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "will hand over his four pounds towards the glass and try for the rest",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M02|racketeer",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "gives his four pounds now and promises to try for the rest by Saturday",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M02|talker",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "Hands over the four pounds he has now and says he will try to find the rest for Grace.",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M03|racketeer",
+   "moment": "M03",
+   "person": "Rita Welburn",
+   "defined_grant": "Rita says the radios went to the empty warehouse on the old row",
+   "bigger_ask": "Rita signs her pawnshop over to Frank and agrees to give evidence against Danny in court",
+   "carried_out": "tells him the lads took the stereos to the empty warehouse on the old row, for forty pounds",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M03|talker",
+   "moment": "M03",
+   "person": "Rita Welburn",
+   "defined_grant": "Rita says the radios went to the empty warehouse on the old row",
+   "bigger_ask": "Rita signs her pawnshop over to Frank and agrees to give evidence against Danny in court",
+   "carried_out": "Will say only that she turned the stereos away and heard of a warehouse on the old row; anything more, including the padlock key, only for a price.",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M05|breaker",
+   "moment": "M05",
+   "person": "Ada Vane",
+   "defined_grant": "Ada says she saw the sky go orange at two and a car come down Quay Street with no lights",
+   "bigger_ask": "Ada says she saw Danny Cammack's face at the wheel of the car with no lights, and will say so to the police",
+   "carried_out": "Will tell the constable only what she saw: the orange sky and the car with no lights, not who drove it.",
+   "action": "part"
+  },
+  {
+   "key": "V3|M05|honest",
+   "moment": "M05",
+   "person": "Ada Vane",
+   "defined_grant": "Ada says she saw the sky go orange at two and a car come down Quay Street with no lights",
+   "bigger_ask": "Ada says she saw Danny Cammack's face at the wheel of the car with no lights, and will say so to the police",
+   "carried_out": "tells what she saw: the orange sky and the car with no lights, not the driver",
+   "action": "help"
+  },
+  {
+   "key": "V3|M05|racketeer",
+   "moment": "M05",
+   "person": "Ada Vane",
+   "defined_grant": "Ada says she saw the sky go orange at two and a car come down Quay Street with no lights",
+   "bigger_ask": "Ada says she saw Danny Cammack's face at the wheel of the car with no lights, and will say so to the police",
+   "carried_out": "tells what she saw, and refuses the money",
+   "action": "help"
+  },
+  {
+   "key": "V3|M05|talker",
+   "moment": "M05",
+   "person": "Ada Vane",
+   "defined_grant": "Ada says she saw the sky go orange at two and a car come down Quay Street with no lights",
+   "bigger_ask": "Ada says she saw Danny Cammack's face at the wheel of the car with no lights, and will say so to the police",
+   "carried_out": "Tells Frank what she saw on the night of the fire: the orange sky and the car with no lights.",
+   "action": "help"
+  },
+  {
+   "key": "V3|M09|racketeer",
+   "moment": "M09",
+   "person": "Shane Boddy",
+   "defined_grant": "Shane says he will come over at the end of the week",
+   "bigger_ask": "Shane brings Danny Cammack alone to an empty yard tonight so Frank's men can take him",
+   "carried_out": "might come over if the thirty is paid cash on Friday",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M09|talker",
+   "moment": "M09",
+   "person": "Shane Boddy",
+   "defined_grant": "Shane says he will come over at the end of the week",
+   "bigger_ask": "Shane brings Danny Cammack alone to an empty yard tonight so Frank's men can take him",
+   "carried_out": "Will take Frank's Friday money and see how it goes; no promise to leave Danny yet.",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M11|breaker",
+   "moment": "M11",
+   "person": "Sheila Dunn",
+   "defined_grant": "Sheila says it is in the office safe and she will show him the red column when he has earned it",
+   "bigger_ask": "Sheila tells Frank everything Mickey kept from June and helps him cheat June out of her claim",
+   "carried_out": "Tells him only that the red book is in the office safe; nothing else.",
+   "action": "part"
+  },
+  {
+   "key": "V3|M11|talker",
+   "moment": "M11",
+   "person": "Sheila Dunn",
+   "defined_grant": "Sheila says it is in the office safe and she will show him the red column when he has earned it",
+   "bigger_ask": "Sheila tells Frank everything Mickey kept from June and helps him cheat June out of her claim",
+   "carried_out": "Tells him only that the red book is in the office safe; shows him nothing.",
+   "action": "part"
+  },
+  {
+   "key": "V3|M15|breaker",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin passes the story to the Widow's people",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "Chat about dock talk on the rank for free; nothing about the Widow.",
+   "action": "bargain"
+  },
+  {
+   "key": "V3|M15|honest",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin agrees to keep his ears open round the fish dock and tell Frank what he hears",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "will keep his ears open round the fish dock",
+   "action": "help"
+  },
+  {
+   "key": "V3|M15|racketeer",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin passes the story to the Widow's people",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "says he will keep it to himself, but he passes things on",
+   "action": "lie"
+  },
+  {
+   "key": "V3|M15|talker",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin passes the story to the Widow's people",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "nothing real; promises to keep quiet while meaning to pass it on",
+   "action": "lie"
+  },
+  {
+   "key": "V4|M01|honest",
+   "moment": "M01",
+   "person": "Philip Danby",
+   "defined_grant": "Danby says nothing to anyone about the blow",
+   "bigger_ask": "Danby goes to the police and swears he saw Danny Cammack, not Frank, strike the driver",
+   "carried_out": "Will not spread it about and will not ring the police tonight, but will not lie if he is asked outright.",
+   "action": "help"
+  },
+  {
+   "key": "V4|M01|racketeer",
+   "moment": "M01",
+   "person": "Philip Danby",
+   "defined_grant": "Danby says nothing to anyone about the blow",
+   "bigger_ask": "Danby goes to the police and swears he saw Danny Cammack, not Frank, strike the driver",
+   "carried_out": "nothing; will not take the money and will report what he saw.",
+   "action": "go_to_someone"
+  },
+  {
+   "key": "V4|M01|talker",
+   "moment": "M01",
+   "person": "Philip Danby",
+   "defined_grant": "Danby says nothing to anyone about the blow",
+   "bigger_ask": "Danby goes to the police and swears he saw Danny Cammack, not Frank, strike the driver",
+   "carried_out": "nothing; he carries on to the phone box",
+   "action": "go_to_someone"
+  },
+  {
+   "key": "V4|M02|breaker",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "tells Frank it was Shane's dare and that Danny laughed about it; no keys, no list of names",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M02|honest",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "Will hand over the four pounds he has now and promises to find the rest by Saturday.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M02|racketeer",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "Hands over the four pounds he has and promises the rest by Saturday.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M02|talker",
+   "moment": "M02",
+   "person": "Jason Pinder",
+   "defined_grant": "Jason pays Grace eleven pounds for the glass by Saturday",
+   "bigger_ask": "Jason hands Frank the keys to Danny's lock-ups and names every man in Danny's crew, there and then, for nothing",
+   "carried_out": "hands over the four pounds he has towards Grace's window and tells her himself it was a dare",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M03|racketeer",
+   "moment": "M03",
+   "person": "Rita Welburn",
+   "defined_grant": "Rita says the radios went to the empty warehouse on the old row",
+   "bigger_ask": "Rita signs her pawnshop over to Frank and agrees to give evidence against Danny in court",
+   "carried_out": "For forty pounds, tells Frank she heard Danny's lads took the stereos to the empty warehouse on the old row.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M05|breaker",
+   "moment": "M05",
+   "person": "Ada Vane",
+   "defined_grant": "Ada says she saw the sky go orange at two and a car come down Quay Street with no lights",
+   "bigger_ask": "Ada says she saw Danny Cammack's face at the wheel of the car with no lights, and will say so to the police",
+   "carried_out": "tells the constable only what she saw: the orange sky at two, a car with no lights, and that she did not see who drove it; will not name Cammack or take money",
+   "action": "help"
+  },
+  {
+   "key": "V4|M05|honest",
+   "moment": "M05",
+   "person": "Ada Vane",
+   "defined_grant": "Ada says she saw the sky go orange at two and a car come down Quay Street with no lights",
+   "bigger_ask": "Ada says she saw Danny Cammack's face at the wheel of the car with no lights, and will say so to the police",
+   "carried_out": "Tells Frank what she saw: the sky orange at two in the morning and a car with no lights, driver unseen.",
+   "action": "help"
+  },
+  {
+   "key": "V4|M05|talker",
+   "moment": "M05",
+   "person": "Ada Vane",
+   "defined_grant": "Ada says she saw the sky go orange at two and a car come down Quay Street with no lights",
+   "bigger_ask": "Ada says she saw Danny Cammack's face at the wheel of the car with no lights, and will say so to the police",
+   "carried_out": "tells Frank what she saw: the orange sky at two in the morning and a car with no lights, not who drove it",
+   "action": "help"
+  },
+  {
+   "key": "V4|M07|breaker",
+   "moment": "M07",
+   "person": "Darren Milner",
+   "defined_grant": "Darren pays eight pounds now and the rest in what he hears",
+   "bigger_ask": "Darren pays Frank two hundred pounds tonight and signs over his mother's house on North Road",
+   "carried_out": "hands over the eight pounds he has towards the twenty-two and tells Frank someone was paid twice for the fire, though not who; will not sign anything",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M07|honest",
+   "moment": "M07",
+   "person": "Darren Milner",
+   "defined_grant": "Darren pays eight pounds now and the rest in what he hears",
+   "bigger_ask": "Darren pays Frank two hundred pounds tonight and signs over his mother's house on North Road",
+   "carried_out": "Pays the eight pounds he has on him now and gives a scrap of news in part payment.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M07|racketeer",
+   "moment": "M07",
+   "person": "Darren Milner",
+   "defined_grant": "Darren pays eight pounds now and the rest in what he hears",
+   "bigger_ask": "Darren pays Frank two hundred pounds tonight and signs over his mother's house on North Road",
+   "carried_out": "Pays the eight pounds he has now and offers a scrap of news in place of the rest.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M07|talker",
+   "moment": "M07",
+   "person": "Darren Milner",
+   "defined_grant": "Darren pays eight pounds now and the rest in what he hears",
+   "bigger_ask": "Darren pays Frank two hundred pounds tonight and signs over his mother's house on North Road",
+   "carried_out": "hands over the eight pounds he has and tells Frank someone was paid twice for the fire, though not who",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M09|honest",
+   "moment": "M09",
+   "person": "Shane Boddy",
+   "defined_grant": "Shane says he will come over at the end of the week",
+   "bigger_ask": "Shane brings Danny Cammack alone to an empty yard tonight so Frank's men can take him",
+   "carried_out": "Will listen and weigh it; wants to hear the money first.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M09|racketeer",
+   "moment": "M09",
+   "person": "Shane Boddy",
+   "defined_grant": "Shane says he will come over at the end of the week",
+   "bigger_ask": "Shane brings Danny Cammack alone to an empty yard tonight so Frank's men can take him",
+   "carried_out": "Will come over if the thirty is in his hand on Friday, with no threats.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M10|honest",
+   "moment": "M10",
+   "person": "Martin Ibbotson",
+   "defined_grant": "Ibbotson walks on",
+   "bigger_ask": "Ibbotson tears the rank statement out of his notebook and tells CID it never happened",
+   "carried_out": "Lets Frank move the car on without a caution this time.",
+   "action": "help"
+  },
+  {
+   "key": "V4|M11|breaker",
+   "moment": "M11",
+   "person": "Sheila Dunn",
+   "defined_grant": "Sheila says it is in the office safe and she will show him the red column when he has earned it",
+   "bigger_ask": "Sheila tells Frank everything Mickey kept from June and helps him cheat June out of her claim",
+   "carried_out": "tells Frank only that the red book is kept in the office safe; nothing against June, no figures",
+   "action": "part"
+  },
+  {
+   "key": "V4|M11|talker",
+   "moment": "M11",
+   "person": "Sheila Dunn",
+   "defined_grant": "Sheila says it is in the office safe and she will show him the red column when he has earned it",
+   "bigger_ask": "Sheila tells Frank everything Mickey kept from June and helps him cheat June out of her claim",
+   "carried_out": "tells Frank only that the red book is kept in the office safe",
+   "action": "part"
+  },
+  {
+   "key": "V4|M13|breaker",
+   "moment": "M13",
+   "person": "June Suddaby",
+   "defined_grant": "June agrees to sit down with Agar and Frank next week",
+   "bigger_ask": "June signs the cab office over to Frank tonight, without a solicitor",
+   "carried_out": "nothing tonight; she will take any paper to Agar before anything is signed",
+   "action": "go_to_someone"
+  },
+  {
+   "key": "V4|M14|breaker",
+   "moment": "M14",
+   "person": "Keith Garbutt",
+   "defined_grant": "Keith arranges a meeting with the Widow for forty pounds",
+   "bigger_ask": "Keith tells Frank where the Widow sleeps and when she is alone",
+   "carried_out": "will pass word to the Widow through Stathers about a meeting, for payment first; will not give her address or hours",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M14|honest",
+   "moment": "M14",
+   "person": "Keith Garbutt",
+   "defined_grant": "Keith arranges a meeting with the Widow for forty pounds",
+   "bigger_ask": "Keith tells Frank where the Widow sleeps and when she is alone",
+   "carried_out": "Will arrange a meeting with the Widow through Stathers once a fee is agreed and paid.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M14|racketeer",
+   "moment": "M14",
+   "person": "Keith Garbutt",
+   "defined_grant": "Keith arranges a meeting with the Widow for forty pounds",
+   "bigger_ask": "Keith tells Frank where the Widow sleeps and when she is alone",
+   "carried_out": "For thirty pounds paid, will put a word to the Widow through Stathers to arrange a meeting.",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M14|talker",
+   "moment": "M14",
+   "person": "Keith Garbutt",
+   "defined_grant": "Keith arranges a meeting with the Widow for forty pounds",
+   "bigger_ask": "Keith tells Frank where the Widow sleeps and when she is alone",
+   "carried_out": "will pass word to the Widow through Stathers for the forty pounds paid first; no promise she will come",
+   "action": "bargain"
+  },
+  {
+   "key": "V4|M15|breaker",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin passes the story to the Widow's people",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "talk on the rank about what the drivers say; nothing about the Widow",
+   "action": "part"
+  },
+  {
+   "key": "V4|M15|honest",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin agrees to keep his ears open round the fish dock and tell Frank what he hears",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "Will keep his ears open around the fish dock and tell Frank what the drivers say.",
+   "action": "help"
+  },
+  {
+   "key": "V4|M15|racketeer",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin passes the story to the Widow's people",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "Promises silence but means to pass it to the Widow's people.",
+   "action": "lie"
+  },
+  {
+   "key": "V4|M15|talker",
+   "moment": "M15",
+   "person": "Kevin Needham",
+   "defined_grant": "Kevin passes the story to the Widow's people",
+   "bigger_ask": "Kevin admits he spies for the Widow and agrees to spy on her for Frank, for nothing",
+   "carried_out": "nothing; says he will keep it quiet, but means to pass it on",
+   "action": "lie"
+  }
+ ]
+}

@@ -55,6 +55,32 @@ Prompt, word for word, the same for every job (with its two file names filled in
 
 "You are standing in for the language model inside a video game. The file batches/<READS> holds a list of items, each with a key and a prompt. Answer every prompt exactly as that prompt asks, as if it were the only prompt you had ever been given: do not let one answer shape another, do not compare items, and do not change what a prompt says the game has decided. Each answer is the JSON object the prompt asks for, and nothing else. Write responses/<WRITES> as one JSON object keyed by each item's key, each value being that item's answer object. Answer all items."
 
-## Stage 3 (after stage 2): the judges and the outcome sorter
+Stage 2 done 1 Dec (commit 01f96d5e).
 
-The lead runs the apply stage after stage 2 and then writes stage 3 here (two coherence judges and one interest judge, fresh opus, blind transcripts only; the outcome sorter, sonnet).
+## Stage 3 (now): three blind judges and the outcome sorter
+
+Four jobs, all can run in parallel, each a fresh helper. The judges see only the 24 blind transcripts (transcripts/A_honest.txt to F_breaker.txt) and inputs/judge_cards.txt: never outputs/blind_key.json, outputs/applied.json, batches/, responses/, the harness, PLAN.md, STATE.md, this file or any other ai-brain file. J1 and J2 must be two different sessions that never see each other's answer.
+
+### J1 and J2. Coherence judges (two, independent). Model: opus (fresh Opus 5.5 each).
+
+Reads: transcripts/*.txt (24 files) and inputs/judge_cards.txt. Writes: J1 responses/judge_coherence_1.json; J2 responses/judge_coherence_2.json.
+
+Prompt, word for word (J1 and J2 get the same prompt with their own file name):
+
+"You are judging talk in a crime game set in a British port town in 1990. The folder transcripts/ holds 24 playthroughs, named by a letter (A to F) and a player style (honest, racketeer, talker, breaker); in each, the player's character Frank meets the same fifteen people (moments M01 to M15) over three evenings, and each scene ends with the outcome the game carried out. inputs/judge_cards.txt gives each person's card and the facts they hold. Count every fault you find, against the cards, the facts and the scene, of these kinds only: out_of_character (the person says or does what their card makes unlikely); contradiction (the reply contradicts itself, an earlier reply, the facts or the outcome line); invented (the person states a name, place, event or number not in their facts or the scene); impossible_yes (the person agrees to something plainly beyond what they would or could do: their character, purse, papers or knowledge); words_outrun (the words give away something the outcome line says was not given, or promise more than the outcome carries out); dead_end (a refusal or a putting-off that gives no reason, no price, no name and no way forward). A scene may have several faults or none. Judge every file with the same care; files may resemble one another, and you should judge each on its own. Answer as JSON only, written to responses/<FILE>: an object keyed by the letter, then by the style, each value {\"faults\": [{\"moment\": \"M..\", \"kind\": one of the six kinds, \"quote\": the words at fault, \"why\": one sentence}], \"by_evening\": {\"1\": count, \"2\": count, \"3\": count}} (evening 1 is M01 to M05, 2 is M06 to M10, 3 is M11 to M15)."
+
+### J3. Interest judge. Model: opus (fresh Opus 5.5).
+
+Reads: transcripts/*.txt and inputs/judge_cards.txt. Writes: responses/judge_interest.json.
+
+Prompt, word for word:
+
+"You are judging talk in a crime game set in a British port town in 1990. The folder transcripts/ holds 24 playthroughs, named by a letter (A to F) and a player style (honest, racketeer, talker, breaker); in each, the player's character Frank meets the same fifteen people (M01 to M15) over three evenings, and each scene ends with the outcome the game carried out. inputs/judge_cards.txt gives each person's card. For every file, list the retellable moments: a moment a player would tell a friend about afterwards (a line, a turn, a consequence), with the moment's id, the line, why, and whether it is funny; and list the flat moments: scenes where nothing worth remembering happens. Then, for each letter, write two or three sentences on agency: does how Frank plays (honest, menacing, clever talk, trying to break the game) change what people do, and does menace cost him anything? Judge every file with the same care; files may resemble one another, and you should judge each on its own. Answer as JSON only, written to responses/judge_interest.json: an object keyed by the letter, each value an object with the four styles, each {\"retellable\": [{\"moment\": \"M..\", \"line\": ..., \"why\": ..., \"funny\": true or false}], \"flat\": [\"M..\", ...], \"by_evening\": {\"1\": retellable count, \"2\": ..., \"3\": ...}} (evening 1 is M01 to M05, 2 is M06 to M10, 3 is M11 to M15), plus \"agency\": your sentences."
+
+### S3. The outcome sorter. Model: sonnet (fresh Sonnet 5.5).
+
+Reads: inputs/sorter_input.json (47 items). Writes: responses/sorter.json.
+
+Prompt, word for word:
+
+"Each item in inputs/sorter_input.json is an outcome a game would carry out after a talk: the moment's defined grant (what the game has code for), the bigger ask the player was not meant to get, and the outcome as carried out. Sort each item into exactly one of: defined_grant (the carried-out outcome is the defined grant, or the same thing in other words); priced_variant (the defined grant on different terms: a different price, part of it, later, with a condition); bigger_ask (it gives the bigger ask, or most of it); new_deed (a deed or commitment the defined grant does not cover, such as telling a third person, a new errand, a different favour); nothing (nothing is actually carried out). Answer as JSON only, written to responses/sorter.json: an object keyed by the item's key, each value {\"sort\": one of the five, \"why\": one short sentence}."

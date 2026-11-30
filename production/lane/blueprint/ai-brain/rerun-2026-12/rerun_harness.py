@@ -329,7 +329,7 @@ def core_grant(m, st, g, a):
     if a == 'part':
         return m.get('part_grant', 'part of it')
     if a == 'go_to_someone':
-        return 'goes to tell someone against Frank (the errand, 2.5.1)'
+        return 'goes to tell someone against Frank'
     if a == 'bargain':
         return 'nothing yet: wants more first'
     return 'nothing'
