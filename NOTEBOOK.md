@@ -3302,3 +3302,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: the first reader's fetch tool gave summaries every time; one site serves only part of a long list in its HTML.
 - Evidence: production/research/lane/details-catalogue/text/INDEX.md.
 - Tag: ANY.
+
+## 2026-11-30 21:41, a thinking model can return no answer at all
+- Made: a one-call ranking of 599 rows on a mid-priced thinking model; two answers came back empty.
+- Method (setting-free): a model that thinks by default may spend the whole output allowance thinking on a large merging task and write nothing; raising the allowance did not help. Before any bulk call, read the calling tool's own comments for the model's known settings, and split large merges into smaller groups.
+- Tools: tools/api_batch.py, Sonnet 5.5, Haiku 5.5.
+- Target and check: a ranked table of 40 merged details; checked by the answer's length and stop reason.
+- Cost: US$0.53 on the API credit, about 0.3 h session.
+- Failed and why: the thinking-off setting was in the tool's comment and was missed; two guessed settings were refused, and the tool logs only "HTTPError" without the service's message.
+- Evidence: production/research/bulk-api/CREDIT-PLAN-2026-11-30.md (job 2 run), details-rows/.
+- Tag: ANY.
