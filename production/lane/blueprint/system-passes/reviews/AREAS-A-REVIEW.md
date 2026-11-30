@@ -146,3 +146,52 @@ Property
 - 1 December 1990 was a Saturday, as 4.2.3 says.
 
 Sources this review used from the web (its own search, 30 Nov 2026): [PACE 1984 s.54 as enacted](https://legislation.gov.uk/ukpga/1984/60/section/54/enacted?view=plain).
+
+## Re-check, 30 Nov
+
+Read: system-passes/adopt/13-areas-a-fixes.md in full (its answers, edits F01 to F41 and closing table), checked against the chapters as they stand after commit 61816b37 (every NEW text of F01 to F41 is present in BLUEPRINT-02 or -04; no OLD left standing), with the main session's insurer edit (2.17.4 and the 2b.13 learner row: a second claim goes to the police by the loss adjuster's report, as G18 says). Searched the chapters for leftovers of the replaced wording ("What police keep", "gate officer", "after a set number of runs", "floor the economy run", "Ron's charge", "when the man calls", "man's envelope"). No em-dashes in BLUEPRINT-02 or -04. No web use in this re-check (the PACE s.54 reading above still stands, and F04 now matches it).
+
+| Must-fix | Now | Note |
+|---|---|---|
+| E1 2.7.13's gate officer | settled | Row reads the daybook only, with "no gate officer and no count of runs"; it matches 4.2.3 and 2.12.2. |
+| E2 learners remember the firm | settled | As proposed; 4.2.3's pointer brought to the same words (F03). |
+| E3 PACE s.54 | settled, better than proposed | s.54(3) to (5) stated correctly, (5)'s exceptions added, the 1991 text noted, cash-as-personal-effect left open and the cash line called a game rule. Dropping my "(C-434)" was right: C-434 is the solicitor's fee, my error. |
+| E4 the night and Sunday rate | settled | As proposed. |
+| E5 the wash floor | settled differently, acceptably | The column now scales with real turnover by kind of trade, with no floor per share. That closes the token-share scheme more cleanly than my "floor times the share", and the £60 survives only as a first value for a middling front held whole. Decision 3 holds (each front raises the wash, by size and share). |
+| E6 off-map money path | settled, one residue open | One path (a cheque by letter, never in person, nothing to the tin, the wash through Sheila's count) is written in 2.7.12's economy line and in 2.17.6. Two older lines still say the money may come "by its man's envelope": see R1. |
+| E7 off-map safe haven | settled differently, acceptably | My "a fifth less" was a rate of its own; rejecting it as a special case is right under the brief. In its place: general risks (letters are papers a search finds, an unwatched man can skim, a rival or Ellis who holds the holding as Frank's can lean on him by RT2-09's go rule, resolved as a simple fact), no rung or ground (2b.1), and 4b's check run with the risks counted, moving general levers only. Together these answer the scheme: the walked town is the only place the firm rises, and off the map is not risk-free. Resolving the go by the man's nerve and no played place follows depth follows play (decision 16) and his ruling. |
+| C1 week 5 regardless | settled | Applied in four places (the card, the fallback holding, the go source in (2), the Test); the ladder shapes how, not whether. The cap of one go per holding per fortnight still holds. S30b's own pressure condition is rightly passed to the story lane. |
+| D1 the charge on both paths | settled | As proposed; "the ways to lift it"; DK-06 re-cut for TESTS.md. |
+| D2 Customs and the one search rule | settled | Covers every Customs search; RT-17's table renamed "What a search keeps"; no other part quotes the old name. |
+| P1 burnt plot price | settled | As proposed, with the Test showing both buyers pay the same. |
+
+Should-fixes: all 13 answered; the wording of each was checked in the chapters. S-P2 is kept as a marked game rule instead of my proposal-form wording; that is fair, since my wording had no source either. The main session's insurer edit (second claim to the police by the adjuster's report, as G18 says) agrees with 2.17.4 and the 2b.13 row; no conflict found.
+
+New faults introduced: none in the edited lines. Schemes re-run on the new text:
+- Token handshake shares: each adds a token sum.
+- Every pound off the map: no rung or ground, and risks by the general rules.
+- Rivals held below pressure in week 5: every card still fires.
+- Ron dead before the night between: the charge falls on Frank by the same road.
+- A Customs search of the cab: one table.
+- Burn unseen, then buy the shell: the old price less the rebuild, for anyone.
+
+All pass, except the residue below.
+
+### Remaining must-fix
+
+R1 (economy, from E6). Two older lines still allow the off-map week to come in person, against the one path now ruled in 2.7.12's economy line and 2.17.6 ("a cheque by letter, never in person").
+- Text 1 (BLUEPRINT-02 2.7.12, Holdings off the walked map, depth audit line): "its weekly money (arriving by its man's envelope or by letter on its day, moved only by causes its letters say)"
+- Replacement 1: "its weekly money (a cheque posted by its man on its day, never in person, 2.17.6; moved only by causes its letters say)"
+- Text 2 (BLUEPRINT-06, the Holdings page, item (d)): "its weekly money as it arrived (by its man's envelope or by letter on its day, 2.7.12)"
+- Replacement 2: "its weekly money as it arrived (a cheque by letter on its day, 2.7.12, 2.17.6)"
+- Problem: a man's envelope is the in-person carry E6 removed (a walked visitor in the Hook and a second money path). Both lines now contradict the settled rule. Each text occurs once.
+- Source: his ruling of 30 Nov 16:25 (advisor 413: "a letter and weekly money"); 2.7.12's economy line (F17, F18); 2.17.6's system pass line (1).
+
+### Verdicts after the re-check
+
+| Area | Verdict | Remaining must-fixes |
+|---|---|---|
+| Economy | fail until R1 is applied (two one-phrase replacements); pass once it is | 1 |
+| Crew and rivals | pass | 0 |
+| Docks | pass | 0 |
+| Property | pass | 0 |

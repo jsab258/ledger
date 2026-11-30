@@ -171,3 +171,54 @@ Part 3:
 ## Must-fix count
 
 Part 1: 7. Part 2: 5. Part 3: 4. Total 16.
+
+## Re-check, 30 Nov
+
+What I re-read: the chapters as they now stand (BLUEPRINT-02, -03, -07, -12), after adopt/12 (the wave 1 fixes) and the area fixes adopt/13 and adopt/14. Every NEW text of adopt/12 is in its chapter word for word, once. Of the adopt/13 and adopt/14 edits, only two touch these parts. One is G13's blocked way, which now defers to 2.1.3's rule and the errand's next way, so the two parts agree. The other is the justice tips line in 2.6.10, which agrees with the new 2.5.1 (5). No other edit there changed text in the three parts. I ran the content and style screen again on the changed lines: no em-dashes, no italics, nothing banned.
+
+### Verdicts
+
+- Part 1, the reaction chain: PASS. All 7 must-fixes settled.
+- Part 2, people: PASS. All 5 must-fixes settled.
+- Part 3, story routes: FAIL. 3 of 4 settled; M3-1 settled differently, and its fix brings in one new must-fix (N3-1).
+
+### The 16 must-fixes
+
+| Item | Result | Note |
+|---|---|---|
+| M1-1 walk changes when Frank looks | settled differently, acceptable | The floor now holds for every walking report or tell, seen or not. The walk plus the making at the target fill it, so things are not slowed (law 2). |
+| M1-2 CR-12 misses Mickey's people | settled | Keeps-quiet-for owner whatever the tie kind, plus crew rows, plus Frank once held to be the new owner (law 1). |
+| M1-3 hearsay into a signed record | settled | Fixed in 2.6.11 and in G16's line, which said the same. |
+| M1-4 unbacked claim caught by talk | settled | The denial is a lead; only a signed record catches the claim. |
+| M1-5 two shouts | settled | An Oi! only pauses; a report is reweighed after every stop; a tell walks on (S1-1 too). |
+| M1-6 Frank cannot report | settled | Anyone may report by an act; a false report is a claimed deed weighed by G03; agrees with the justice tips line. |
+| M1-7 teller walks to the real tie | settled | Goes where he holds the tie to be usually found, else the tie's home. |
+| M2-1 residents' own lines | settled | 2.1.1 and 2.14.1 both carry about five of their own after the first loops. |
+| M2-2 police read crowd_seen | settled | RT2-10 and G12 now agree with the chain and law 1. |
+| M2-3 grief before the news | settled | The heavy cause is written only once the death is held; until then the kin misses him by R17. |
+| M2-4 stand-in and heir unknowing | settled | Each acts only once he holds the absence; until then the seat goes undone; the Standard says it. |
+| M2-5 blocking cancels a report | settled | A person on an errand takes the next way by R06. |
+| M3-1 pure ghost misses 7.1's bar | settled differently, but brings in N3-1 | My Brenda staging was rejected on the lane's own reading (her line is her street telling). That is fair: the lane outranks me, and a general rule is better. The general rule as written makes every holder name every deed to Frank's face. See N3-1. |
+| M3-2 money not marked | settled | Every debt sum is marked as the lane's and set by 4b; the terms carry no figure. |
+| M3-3 Stathers always pays | settled | He decides by G10; does nothing for a debtor not his; the same in 3.5.2 and G25. |
+| M3-4 witness who may not have seen | settled | Whoever the sight map gave the run says it, else the constable by R08. |
+
+### New must-fix
+
+N3-1. Every holder must name every deed to Frank's face (BLUEPRINT-07 7.1, system pass line, and 3.5.8 by reference).
+- Text: "the first time such a holder, free to act (can_act), is in calling range of Frank and has not yet said it to him, his next line names it, in his own line where written, else a shared line by his reading of Frank (2.12.4)."
+- Problem: As a general rule this forces every holder of any deed of Frank's to name it to his face at the first meeting. That covers a frightened witness of a wounding, a man who holds it in confidence (a keep term), and a crew man of Mickey's. It overrides R02 ("every telling the teller's choice"), 2.4.1's keep terms and 2.5.2. In 2.5.2, the witness may want Frank not to know she saw; this rule hands Frank a free list of who saw what. It breaks law 3 (people act by their own temper) and turns law 1's telling rule into a compulsion. The bar only needs the rule to fire on the opening's paths, where Pauline and Sheila expected the act and have nothing to fear from saying it.
+- Source: FOUNDATION A.1 laws 1 and 3; questions/angles/RULES-R01-R23.md R02; BLUEPRINT-02 2.4.1 (keep term), 2.5.2.
+- Replacement: "the first time such a holder, free to act (can_act), is in calling range of Frank and has not yet said it to him, he names it in his next line only where his own telling rule allows (R02: his mouth and keep terms, his fear by 2.5.2's menace, his regard), in his own line where written, else a shared line by his reading of Frank (2.12.4); for F1 left unsaid, Pauline and Sheila, who expected the act and hold nothing to fear in saying it, pass that test on every seed, which the ghost bot checks; if a seed ever fails it, the owed line is written into S01's walk-round."
+
+### Should-fixes from the fixes (none blocking)
+
+- R1. The 15-minute floor now covers a report to a constable within 2 m, so regression case RC-08 (the case opened in the same tick) no longer holds as written. Re-cut it when TESTS takes it: the report ends when the floor has run, then the next police step opens the case.
+- R2. 2.6.3 copies a statement "from the witness's own holding of the deed". Frank's false report (M1-6 fix) has no such holding. Add: "a reporter's claimed deed is copied as his claim, happened false (B.5)".
+- R3. The general debt card's schemer reads "a third party the debtor's own ties give (... he holds a tie of 0.3 or more to)". Write "whom Frank holds to be tied to him" (law 1: Frank can use only a tie he knows of).
+- R4. The minding job's schemer cites G10 (rivals and crew) for Dawn and the agents. Cite G23 and 2.14 (their routines and tempers) instead.
+- Aside, outside these parts: the courting pass's line in BLUEPRINT-03 (line 217) says "no drink or betting anywhere". It is a statement of the rule in design text, not content, but the content gate's word list may flag it. Reword to "nothing the content rule forbids".
+
+### Remaining must-fix count
+
+Part 1: 0. Part 2: 0. Part 3: 1 (N3-1).

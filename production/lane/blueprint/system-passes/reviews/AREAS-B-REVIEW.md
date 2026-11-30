@@ -182,3 +182,55 @@ The Ledger:
 Courting: 2. Justice: 5. Things with fire: 6. The Ledger: 3. Total 16.
 
 Search used for this review (results only; none fetched): the PACE Code D 1986 search returned [CPS](https://www.cps.gov.uk/node/5750), [Revised PACE Code D](https://assets.publishing.service.gov.uk/media/65295156697260000dccf7f2/Revised_PACE_Code_D.pdf), [SI 2002/615](https://www.legislation.gov.uk/uksi/2002/615/made/data.html) and later Codes. None was the 1986 text, so every point above on Code D is marked unverified.
+
+## Re-check, 30 Nov
+
+Re-checked against the chapters as they stand after commit 61816b37: BLUEPRINT-02, -03, -06, -12 and FOUNDATION B.1, with adopt/14-areas-b-fixes.md's closing table read as a map only. I judged the chapter text, not the helper's account of it. No web use this round.
+
+### The 16 must-fixes
+
+Courting
+- MC-1 (numbering): settled. 3.2.5 and 3.2.8 point 2 now cite "his decision 8 of 28 or 29 Nov; BLUEPRINT-12's decisions table row 9, advisor 383". The sources line reads "D7, D8". Other numbered decisions in the four areas name their list.
+- MC-2 (an outing's result; presents): settled differently but acceptably. Point 5 now gives every outing one of three results read from the save (none failed: well; one failed: plain; two or more: badly). Point 7 rejects my suggestion that a present stand in for the true claim, and that is the better choice: a present now never changes an outing's reading and counts toward a draw only where her own list names such a gift. This follows point 3's "nothing is bought" and C-5 more closely than my replacement did.
+
+Justice
+- MJ-1 (the yard): settled. 2.6.2's line states s.1(1), (4) and (5) correctly, and SJ-2's blade (s.1(8A), CJA 1988) is added.
+- MJ-2 (s.18): settled. Both 2.6.10's justice line and 2.6.9's things line use one wording: an arrestable offence (PACE s.24). G19's table marks the deeds, and theft, deception, blackmail, wounding, arson and criminal damage and taking a car are in, while common assault, impersonation in talk, the Bail Act offence and carrying a weapon or blade are out. That matches s.24 as enacted, as far as my knowledge goes.
+- MJ-3 (refused parade): settled differently but acceptably. The order is a group identification, then a confrontation, with the refusal recorded. My half-confidence weight for the confrontation was dropped as a special weight, and the same pick rule reads all three. Refusing now gains him nothing, which is what the fix needed. The order is marked unverified.
+- MJ-4 (Sheila's due): settled. It reads "Ellis, or Sheila if she holds the arrangement", with the cover test as 6.2.3's.
+- MJ-5 (the Ledger at an arrest): settled. One wording sits in BLUEPRINT-06 6.2: kept only on grounds, the bearing pages copied, and the copy held with the custody record as leads only. The justice line (what comes back) and G13 rule 3 repeat it.
+
+Things with fire
+- MT-1 (arson figure): settled. G18 rule 6 reads 2.5.2's arson rows and writes no weight of its own. 2.5.2's row now covers a building the fire reaches.
+- MT-2 (real organisations): settled. G13 rule 2 reads "the telephone company's" and "the post office's", with the names owed by the brand bible. The one remaining "Royal Mail" is in the letter rule's source citation (a research file's bulletin), not game content, which is acceptable.
+- MT-3 (the officer and history): settled. Rule 7 reads "only from the traces there and what people there tell him ... never from a thing's history". Things missing from the debris now means things that leave remains, or that the occupier or a neighbour says were there. The justice line is aligned.
+- MT-4 (the Ledger after a loss): settled. It points to 6.2's one wording.
+- MT-5 (blocked way): settled. G14 rule 3 is now a pointer to 2.1.3's people line, with the wave 1 errand fix. Sheila's hour is struck as a special case.
+- MT-6 (insured fires): settled differently but acceptably, and more widely than I asked. Rule 7 makes another fire within the year at premises of the same occupier or owner a doubtful sign. On top of that, the loss adjuster is now a learner on his own holdings: two fires a year apart that share a person, or a second claim by one policyholder, become his report to the police by the chain, "whatever the brigade read". 2.17.4 and 2.17's learner row follow it. One stale clause was left behind (NJ-1 below).
+
+The Ledger
+- ML-1 (6.2.8 and G03): settled. How it works now separates a claim about the hearer's own secret (true or false to him; false is a lie caught) from a third party's secret he cannot check. The Standard is limited to the same source and the same fit. SL-1's word-yield line is named.
+- ML-2 (the copy): settled. It is leads only, never a find, a signed record or an admission, so it neither lifts Ellis's stage nor catches a lie.
+- ML-3 (money examples): settled. 6.2.4 and 6.2.7 carry "sums ... illustrations, every sum set by 4b", and 6.2.6 now holds no sum.
+
+### A new fault: one remaining must-fix
+
+NJ-1. A stale clause contradicts the line it sits in (BLUEPRINT-12, the justice line on the fire inquiry, placed at the end of G18).
+- Text: "a second claim on the same premises or holder within a year goes to the police unless read accidental (2.17's insurer row), joining that case."
+- Problem: The same line's next sentence, and 2.17.4 and 2.17's learner row (the main session's edit), now say a second claim goes to the police "whatever the brigade read". As it stands, the line both exempts and does not exempt a fire read accidental, and that exemption is the hole MT-6 closed.
+- Source: the same line ("he delays and makes it a report to the police ... whatever the brigade read"); BLUEPRINT-02 2.17.4 and 2.17's learner row as now written.
+- Replacement: "a second claim on the same premises or by the same policyholder within a year goes to the police whatever the brigade read (2.17's insurer row, by the loss adjuster's report below), joining that case."
+
+### New should-fixes (not blocking)
+
+- 3.2.8 point 8 lists the causes of cooling but not "an outing gone badly", which point 5 now calls a cooling mark. Add it to point 8's list, and say whether a single fright at a plain outing cools her by itself (point 8 says it does) or only counts as the one failed term.
+- 6.2.8: a true claim about the hearer's own secret is now named only as "true or false to him". Add "a true one is then weighed by how the speaker could know it, as below", so the hook (RT-07) clearly runs through the source test.
+
+### Verdicts after re-check
+
+- Area 8, courting: PASS. 0 must-fixes remain.
+- Area 9, justice: FAIL. 1 must-fix remains (NJ-1, a one-clause edit).
+- Area 10, things with fire: PASS. 0 must-fixes remain (MT-6 is settled in the things text; NJ-1 sits in justice's line).
+- Area 11, the Ledger: PASS. 0 must-fixes remain.
+
+1 must-fix remains in total. No other new fault was found. The new text has no em-dash, italics, American spelling, real brand in game content, number on screen or content-rule breach.
