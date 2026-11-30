@@ -83,6 +83,7 @@ From the advisor rows' his_answer fields (advisors 324 to 410). Types T16 to T22
 | 27 Nov 13:21 | every "NVIDIA only" so far had a workaround: test each claim | T19 | No |
 | 27 Nov 16:34 | everything before stage 1 planned and run on its own, nothing forgotten | T11 | No |
 | 27 Nov 17:16 | explore the economy further, at a higher level | T18 | No |
+| 27 Nov 17:20 to 17:26 | the economy shallow (no purchase, no paper gate, the wash in three figures, nothing for money past rung 2), found only because his questions drilled into it; logged by the depth audit, production/lane/blueprint/DEPTH-AUDIT.md | T18 | No |
 | 30 Nov 13:4x | does a British port town read as depressing beside GTA VI's sunshine, over thirty hours | T20 | No |
 | 30 Nov 13:53 | reuse the look of his FPS page made on Fable 5.2 | T12 | No |
 
