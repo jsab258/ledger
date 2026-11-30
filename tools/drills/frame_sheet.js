@@ -224,3 +224,20 @@ window.gait = async (t0, dur, fps=15, cx=0.5, cw=0.22, y0=0.74, y1=0.83) => {
     const col=new Array(sw).fill(0); for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const p=(y*sw+x)*4; if(d[p]+d[p+1]+d[p+2]<150) col[x]++;}
     const xs=col.map((c,x)=>c>sh*0.3?x:-1).filter(x=>x>=0); out.push([+v.currentTime.toFixed(3), xs.length?xs[xs.length-1]-xs[0]:-1]); }
   window._g=out; return out.length; };
+
+// FOOTSTEP AUDIO (30 Nov 2026): steps(t0, dur) plays the video from t0 for dur seconds with its sound routed through a
+// 1.5 kHz high-pass into an analyser only (nothing reaches the speakers) and records the level every ~10 ms in
+// window._s; acf(window._s) returns the strongest lags 0.3-1.4 s (a step's period) with their height against the mean.
+// Works on quiet walks (country roads); city ambience drowns the steps (scattered lags). A lag at 0.30 is the search's
+// edge: not counted. Redefine both after each navigation (the AudioContext binds to one video element).
+window.steps = async (t0, dur) => {
+  const v=document.querySelector('video');
+  if(!window._ac){ window._ac=new AudioContext(); window._src=window._ac.createMediaElementSource(v); window._hp=window._ac.createBiquadFilter(); window._hp.type='highpass'; window._hp.frequency.value=1500; window._an=window._ac.createAnalyser(); window._an.fftSize=512; window._src.connect(window._hp); window._hp.connect(window._an); }
+  await window._ac.resume();
+  v.currentTime=t0; await new Promise(r=>v.addEventListener('seeked',r,{once:true})); v.muted=false; v.volume=1; v.playbackRate=1; await v.play();
+  const buf=new Float32Array(512); const out=[]; const tEnd=t0+dur;
+  while(v.currentTime<tEnd){ window._an.getFloatTimeDomainData(buf); let s=0; for(const x of buf) s+=x*x; out.push([+v.currentTime.toFixed(3), Math.sqrt(s/512)]); await new Promise(r=>setTimeout(r,10)); }
+  v.pause(); window._s=out; return out.length; };
+window.acf = (s) => { const dt=(s[s.length-1][0]-s[0][0])/(s.length-1); let e=s.map(r=>r[1]); const m=e.reduce((a,b)=>a+b)/e.length; e=e.map(x=>x-m);
+  const res=[]; for(let lag=Math.round(0.3/dt); lag<=Math.round(1.4/dt); lag++){ let c=0,n=0; for(let i=0;i+lag<e.length;i++){c+=e[i]*e[i+lag];n++;} res.push([+(lag*dt).toFixed(3), c/n]); }
+  const z=res.reduce((a,b)=>a+Math.abs(b[1]),0)/res.length; return [...res].sort((a,b)=>b[1]-a[1]).slice(0,3).map(b=>[b[0], +(b[1]/z).toFixed(2)]); };

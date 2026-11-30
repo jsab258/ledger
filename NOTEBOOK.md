@@ -3251,3 +3251,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: titles never say whether a clip is cut or crowded; a 15 s duration means an advert or a short: check the duration before sheeting.
 - Evidence: production/research/lane/measurements/crowd-reactions-first-reads-2026-11-30.md, crowd-reaction-clip-candidates-2-2026-11-30.md.
 - Tag: GENRE.
+
+## 2026-11-30 19:18 Walk cadence from public footage (ANY)
+- Made: an RDR2 walk-cadence lead from a no-commentary walking tour (n30-2 on foot).
+- Method: find long uncut walks by the video site's own results page (search-engine readers found none); read cadence three ways: leg crops every 0.06-0.1 s, the ankle-height spread of dark columns per frame, and footstep sound through a high-pass filter with autocorrelation; count only what two methods agree on.
+- Tools: built-in browser pane, frame_sheet.js legs() and gait(), Web Audio analyser (not routed to the speakers).
+- Target and check: five agreeing stretches; met on one only.
+- Cost: about 0.5 h session, one small reader.
+- Failed and why: by-eye leg phase at thumbnail size contradicts itself; the spread signal breaks on dark backgrounds; ambient city sound drowns steps. Pick quiet country walks for audio.
+- Evidence: production/research/lane/measurements/walk-clip-candidates-2026-11-30.md.
+- Tag: ANY.
