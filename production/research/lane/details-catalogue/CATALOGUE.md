@@ -37,6 +37,16 @@ Built on: NOTES-A (GTA VI world and systems, RDR2, KCD2), NOTES-B (GTA V, GTA IV
 - Period-correct signs and shop names, checked by date (Yakuza, NOTES-B and NOTES-C): the canon gate's job already.
 - Self-healing schedules after interference (KCD2, NOTES-C): a simulation rule.
 
+### Added from the 599-row pass (30 Nov 2026; game counts as corrected by the review)
+From the 22 lists read in full (text/INDEX.md), turned into rows and ranked on the API credit (production/research/bulk-api/details-rows/ranking-2026-11-30.md), checked by a fresh reviewer against the rows (ranking-review-2026-11-30.md, PASS WITH FIXES: 11 game counts overstated, none of them in the twenty's marks). Cross-game first; one-game rows are weaker evidence.
+- Eavesdropping is noticed: talk goes quiet when the player lingers, and it is told later (GTA V, GTA VI; rows 151, 307).
+- Rain, fog and dark change grip, sight and what others can see of the player (GTA V, KCD2; rows 113, 190, 412).
+- Rain washes stains and leaves puddles (three games; overlaps the twenty's 6 and 7 in part).
+- Traffic follows the hour and the day: busy at shift change, quiet on a Sunday (GTA VI, GTA V; rows 343, 189).
+- Old cars wear: hard cold starts, squeals, ticking as they cool, fuel (GTA V, GTA VI; rows 249, 239, 194, 344).
+- Hair and stubble grow over days and are remarked on (GTA V, GTA VI; rows 257, 226, 282, 324; the twenty's 20 names shaving only).
+- One game only (GTA V unless named): people put out by what the player did to their things say so later (rows 124, 125, 255, 219); walkers keep to crossings and hurry when a car cuts in (152, 153); a blocked street brings horns and shouts (233); regulars have their own manner, glance back and nod, and a stranger tells a small story (108, 163, 168); people phone, smoke, eat and sit in set places (150, 152; phone, smoking, eating only); the car radio names its station (186, 183); the car's inside light comes on at night when a door opens (182, 223); the answering machine's greeting changes, and a caller rung twice snaps (126, 127, 238, 247, 255; overlaps the twenty's 20); fitness and food show in the body (GTA VI; 271, 272, 277).
+
 ## The common kinds (question 3)
 Across the seven games the details players repeat fall into six kinds: the body shows the day; people notice the player (clothes, stare, deeds); the world keeps marks (wear, damage, news); animals live on their own; time of day and weather change people; and small stories placed by hand. Two kinds are LEDGER's own centre and only partly met by the bar: news carried person to person (shown in one KCD2 video among the lists read; Sleeping Dogs and GTA V carry recent deeds into talk and calls, not by a chain of tellers) and absence noticed (none found in the lists read).
 

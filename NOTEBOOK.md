@@ -3312,3 +3312,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: the thinking-off setting was in the tool's comment and was missed; two guessed settings were refused, and the tool logs only "HTTPError" without the service's message.
 - Evidence: production/research/bulk-api/CREDIT-PLAN-2026-11-30.md (job 2 run), details-rows/.
 - Tag: ANY.
+
+## 2026-11-30 22:10, the known setting worked first time; keep the service's words
+- Made: the 599-row ranking in one call, thinking switched off by the setting the calling tool's own comment named; 3,915 words out, ended normally.
+- Method (setting-free): when a call fails, keep the service's error message in the record, not only its kind; most wrong-setting failures name the right field in that message. Search the tool's own notes before guessing a setting.
+- Tools: tools/api_batch.py (now records the HTTP code and message), Sonnet 5.5.
+- Target and check: a ranked merged table; stop reason end_turn, answer length, then a fresh reviewer against the rows.
+- Cost: US$0.11 on the API credit, about 0.1 h session.
+- Failed and why: nothing this time; four earlier tries were lost to an unlogged message.
+- Evidence: production/research/bulk-api/details-rows/ranking-2026-11-30.md, rank-answer-bt.jsonl.
+- Tag: ANY.

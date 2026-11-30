@@ -27,6 +27,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -155,6 +156,20 @@ def http(method, url, key, body=None):
     return raw
 
 
+def error_text(e):
+    """The failure's kind plus the service's own message (30 Nov: four tries were spent on settings the service named
+    in its answer, which was logged only as "HTTPError"). The service's error body never holds the key."""
+    kind = type(e).__name__
+    if isinstance(e, urllib.error.HTTPError):
+        try:
+            body = json.loads(e.read().decode("utf-8", "replace"))
+            msg = (body.get("error") or {}).get("message") or ""
+        except Exception:
+            msg = ""
+        return ("%s %s: %s" % (kind, e.code, msg[:300])).rstrip(": ")
+    return kind
+
+
 def params(r):
     p = {"model": r["model"], "max_tokens": int(r["max_tokens"]), "messages": r["messages"]}
     if r.get("system"):
@@ -271,7 +286,7 @@ def main(argv):
             try:
                 answers.append(answer_of(r["id"], r["model"], json.loads(http("POST", API, key, params(r)))))
             except Exception as e:  # one failed call is written as such; the rest go on
-                answers.append(answer_of(r["id"], r["model"], None, error=type(e).__name__))
+                answers.append(answer_of(r["id"], r["model"], None, error=error_text(e)))
     usd = sum(real_cost(a["model"], a["input_tokens"], a["output_tokens"], batch) for a in answers)
     write_answers(out, answers)
     log_spend(what, usd, len(answers), "api_batch.py (real tokens%s)" % (", batch price" if batch else ""))

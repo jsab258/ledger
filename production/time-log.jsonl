@@ -1195,3 +1195,5 @@
 {"event": "stop", "at": "2026-11-30T21:24:00", "note": ""}
 {"event": "start", "at": "2026-11-30T21:24:00", "task": "n30-5 job 2: rows done, ranking failed (four tries)", "phase": "2", "kind": "production"}
 {"event": "stop", "at": "2026-11-30T21:41:00", "note": ""}
+{"event": "start", "at": "2026-11-30T22:07:00", "task": "n30-5", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-11-30T22:18:00", "note": "details ranking run, review, catalogue next tier, api_batch error text"}
