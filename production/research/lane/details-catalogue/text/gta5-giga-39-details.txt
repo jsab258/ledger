@@ -1,44 +1,105 @@
 URL: https://www.giga.de/games/selbst-nach-ueber-10-jahren-gta-5-diese-39-details-fallen-den-meisten-spielern-bis-heute-nicht-auf--01J5QJC99DJ90T10TWK6HXA8CG
-Date read: 30 November 2026
-Title: Selbst nach ueber 10 Jahren: GTA 5 - Diese 39 Details fallen den meisten Spielern bis heute nicht auf (Giga, from URL)
-fetch gave a summary, not the full text (English condensation under the German headings)
-
-1. "Amandas Unfall": Running over Michaels wife Amanda produces different reactions from the two of them, and later you receive an angry letter from her with her hospital bill.
-2. "Du verlierst Benzin": A sports car that fires exhaust backward can ignite the fuel trail you leave behind.
-3. "Bleibende Schaeden": After waking up in the hospital following a collapse, you keep your bruises and scars for a while.
-4. "Verheiratete Frauen warten auf dich": A picture of Amanda appears further down on the HushSmush website.
-5. "Innenbeleuchtung an": Breaking into a car or opening its front doors in the dark turns on the interior light.
-6. "Klickreiz hoch": In-game, the internet click icon is a middle finger instead of a pointing finger.
-7. "Jagdtrophaeen, nein danke": Sending a photo of your hunting trophy to contacts usually gets unhappy responses, though they vary.
-8. "Shitty Hair": Lamar mocks Franklin's haircut when they first meet, and comments again if you meet him later with a new hairstyle.
-9. "Wie war das Interview?": If you return to the clothing store from the "Liveinvader" mission, the clerk asks how the interview went.
-10. "Nasse Hose": You get wet only as far as you walk into the water, so at minimum your trousers get soaked.
-11. "Doktor Sorge": Michael talks about events from the missions with his therapist, Dr. Friedlander, including encounters with sex workers and running over pedestrians.
-12. "Why does it always rain on me?": When it rains in Los Santos, people shield themselves with their hands, newspapers, or briefcases and run for cover.
-13. "I want to make you sweat": After running for a while, characters start sweating, and dark patches appear under their arms.
-14. "Schwanzvergleich an der Ampel": If you rev your sports car beside another one at a red light, its driver challenges you to a race and burns out when the light turns green.
-15. "Stau-Sau": If you block the road, the stuck drivers honk and start insulting you. The article notes that this is punishable in Germany, and that the trick doesn't always work.
-16. "Tu was fuer dein Geld": Street musicians only allow photos after you've tipped them, and they'll stop posing to answer a phone call.
-17. "Taxi-Dieb": If you cut in line at the airport taxi rank, the people waiting get angry and may drag you out of the car to beat you up. The taxi drivers don't care who pays them.
-18. "...was ist denn noch?": If you call the same number again and again in quick succession, the person answers that you just spoke.
-19. "Abkuehlender Motor": After a drive and parking, you can hear the engine ticking as it cools.
-20. "Fuer einen guten Zweck": Photographing topless women, such as at the Vinewood party, gets you called a creep, and they may set their boyfriend on you.
-21. "Trevor mag sein Radio": If you're with Trevor and request music, he gets angry and switches the station back.
-22. "Schickes Auto, schickes Auto, alles klar?": Heavily tuned cars draw compliments, and people may take a photo of them with their phones.
-23. "Kein Empfang": Driving into a tunnel cuts your GPS signal.
-24. "Flippi-Floppi": Flip-flops really do flop, as they're the only shoes in GTA 5 that aren't fixed to your character's soles.
-25. "Wer zuerst kommt...": When you enter a store, you may find a robber already in the middle of holding it up, and you have to decide what to do.
-26. "Stop following me!": If you follow a woman through the city, she gets nervous, keeps looking over her shoulder, and speeds up.
-27. "Hallo! Ihr sprecht mit dem AB": Some characters' voicemail greetings change depending on where they are or what they're doing.
-28. "Blutschwall!!!": Doing a burnout in a car or on a motorcycle while a corpse lies under it produces a large wave of blood.
-29. "Alt und rostig": Old cars are harder to start, have squeaky brakes with longer stopping distances, and sometimes squealing drive belts.
-30. "Mondsuechtig": The moon's phases change over days and weeks, so its light in areas without artificial lighting varies from day to day.
-31. "Niemals zurueck sehen": Pressing the look-back button in a car makes your character glance into the rear-view mirror.
-32. "Wie im Film...": When you return to the Ammu-Nation store where you got your first weapons, the clerk recalls that conversation as something out of a movie.
-33. "Officer am Boden": If you shoot an officer in the leg during a firefight and another officer is nearby, that colleague pulls him into cover.
-34. "Angry Birds": Birds that get caught in the rotors or engines of your plane or helicopter always die.
-35. "Michaels Auto": If you take Michael's car while playing as Trevor or Franklin, Michael calls you in a rage and yells at you.
-36. "Wash me!": A car gets dirtier the longer you drive it, faster when driving off-road, and passersby may comment on its state.
-37. "Dreitagebart": If your character doesn't shave, stubble grows into a three-day beard and then an unkempt full beard. The same applies to bald heads.
-38. "iPhone, Android oder Windows Phone": Each protagonist has a different phone that imitates a real platform: Trevor a Windows Phone clone, Michael an iPhone-like device, Franklin an Android phone.
-39. "I want to get high": When Franklin gets high, he becomes calm and reflective, and his belief that he has no real friends grows stronger. [content rule: not for LEDGER]
+read 30 November 2026 (curl, verbatim text)
+Selbst nach über 10 Jahren GTA 5: Diese 39 Details fallen den meisten Spielern bis heute nicht auf
+GTA 5 ist inzwischen mehr als 10 Jahre alt, beliebt ist Rockstars Open-World-Hit aber auch heute noch. Das liegt unter anderem daran, dass Rockstar die Welt so unglaublich akribisch gestaltet hat – unter anderem mit diesen 39 genialen Details.
+Wie aus unserer Umfrage zu den Next-Gen-Versionen von GTA 5 hervorgegangen ist, konnte das Gangster-Epos sowohl Spieler auf alten und neuen Konsolen sowie PCs begeistern. Für alle Fans haben wir hier noch einmal die versteckten Details in GTA 5 aufgeführt. Viel Spaß beim Suchen.
+Details in GTA 5, die ihr sicher noch nicht bemerkt habt
+Es handelt sich bei den nachfolgenden Seiten nicht etwa um versteckte Easter Eggs für GTA 5. Vielmehr sind es kleine Zeichen dafür, wie detailverliebt Rockstar an die Entwicklung des fünften Teils des Gangsterepos‘ rangegangen ist. Darunter befinden sich teilweise witzige, teilweise auch einfach realistische Dinge, die einem beim normalen Durchspielen vermutlich niemals aufgefallen wären.
+Derer gibt es mehr als 100, wir haben eine Auswahl getroffen und freuen uns, wenn ihr uns eigene Erfahrungen und Details in den Kommentaren mitteilt.
+Nun keine lange Rede mehr, sondern Bilder und mehr GTA 5.
+Zugegeben, wir haben diese Dinge nicht alle selbst entdeckt. Der Dank gebührt den Communities von Reddit und vielen weiteren. Wir haben sie lediglich mit einigen passenden Screenshots versehen.
+Details in GTA 5: Amandas Unfall
+Habt ihr „aus Versehen“ Michaels Frau Amanda überfahren, reagieren die Beiden mit unterschiedlichen Dialogen darauf. Zusätzlich erhaltet ihr später im Spiel einen wütenden Brief von Amanda mitsamt der Rechnung für ihren Krankenhausaufenthalt.
+Du verlierst Benzin
+Zieht ihr eine Benzinspur hinter euch her und sitzt zufälligerweise in einem Wagen, der nach hinten „rausfeuert“ (Sportwagen), besteht die Chance, dass ihr die Benzinspur entzündet.
+Bleibende Schäden
+Ihr wurdet erwischt. Wacht ihr nach einem Kollaps im Krankenhaus auf, behaltet ihr für einige Zeit alle Blessuren und Narben, die ihr kurz vor dem temporären Ableben erhalten habt.
+Verheiratete Frauen warten auf dich
+Auf der Internetseite HushSmush findet sich weiter unten ein Bild von Michaels Frau Amanda.
+„Es ist kein Fremdgehen, wenn es niemand herausfindet.“
+Ihr habt es soeben herausgefunden.
+Innenbeleuchtung an
+Knackt ihr einen Wagen oder öffnet die Fronttüren bei einhergender Dunkelheit, geht die Innenbeleuchtung an.
+Das war's.
+Klickreiz hoch
+Anstelle des Zeigefingers im Internet, wie wir ihn kennen, stellt ein Klick bei GTA 5 einen Mittelfinger dar.
+Ob das den Klickreiz erhöhen soll?
+Jagdtrophäen, nein danke
+Habt ihr voller Stolz Wild erlegt und schickt ein Foto davon an Kontakte in eurem Telefonbuch, reagieren diese ziemlich unterschiedlich darauf. Die meisten Reaktionen sind allerdings alles andere als erfreut. Vielleicht habt ihr den einen oder anderen Tierfreund unter euren Kontakten.
+Shitty Hair
+Beim ersten Treffen Franklins mit Lamar, verliert dieser verächtliche Bemerkungen über dessen Haarschnitt. Trefft ihr den zwielichtigen Gesellen später mit neuer Haarpracht, hat dieser auch dazu einen Kommentar parat.
+Wie war das Interview?
+Kehrt ihr später im Spiel in den Laden zurück, in dem ihr für die Mission „Liveinvader“ Klamotten gekauft habt, wird euch der Verkäufer fragen, wie das Interview verlaufen ist.
+Nasse Hose
+Geht ihr ins Wasser, werdeet ihr nass. Soweit, so gut. Aber Rockstar macht euch nur so weit nass, wie ihr auch ins Wasser gegangen seid. Solange ihr als nicht im Schlüpfer einen Strandspaziergang unternehmt, kriegt ihr bestimmt eine nasse Hose - mindestens.
+Doktor Sorge
+Mit fortschreitendem Spielverlauf erzählt Michael seinem Therapeuten, Dr. Friedlander, von den erlebten Geschehnissen aus den Missionen. Aber auch Tête- -Têtes mit Prostituierten oder das Überfahren von Fußgängern wird in den Sitzungen zum Gespräch gebracht.
+Why does it always rain on me?
+Fängt es in Los Santos an zu regnen, halten sich die Leute die Hände, Zeitungen oder Aktentaschen über den Kopf und flüchten sich zum nächsten Unterstand.
+Lieber im Wagen bleiben und besseres Wetter abwarten.
+I want to make you sweat
+Rennt ihr über eine gewisse Zeit über und strengt euch an, fangen die Charaktere an zu schwitzen. Zunehmend bilden sich dann Schweißflecken unter den Achseln.
+Warum duschen, wenn man auch Deo nehmen kann?
+Schwanzvergleich an der Ampel
+Steht ihr mit einem Sportwagen an der Ampel neben einem anderen Flitzer und lasst den Motor aufheulen, wird euch der andere Fahrer zu einem Rennen fordern. Mit einem Burnout und quitschenden Reifen düst er dann ab, sobald die Ampel auf Grün springt.
+Stau-Sau
+Blockiert ihr mit einem Fahrzeug die Straße, fangen die gestauten Autos an zu hupen und die Fahrer beginnen, euch zu beleidigen.
+In Deutschland ist das strafbar - sowohl arge Beleidigungen als auch das willentliche Verursachen von Staus.
+(Dieser Trick funktioniert nicht immer...)
+Tu was für dein Geld
+Die diversen Straßenmusiker folgen einem strengen Kodex. Fotos von ihnen sind nur erlaubt, wenn ihr zuvor ein Trinkgeld gegeben habt.
+Erhält ein Straßenkünstler einen Anruf, lässt er auch schon einmal seine „Pose“ fahren und geht ran.
+Taxi-Dieb
+Drängelt ihr euch am Taxistand am Flughafen vor die anderen Wartenden, werden diese sauer und versuchen eventuell, euch aus dem Wagen zu zerren und zu verprügeln.
+Den Taxifahrern hingegen ist es relativ egal, wer sie am Ende bezahlt.
+...was ist denn noch?
+Ruft ihr in kurzer Folge ein und dieselbe Telefonnummer an, antworten die Kontaktierten, dass ihr doch gerade erst miteinander gesprochen hättet.
+Abkühlender Motor
+Seid ihr eine Strecke lang mit einem Wagen gefahren und parkt ihn dann, könnt ihr noch einige Zeit das Abkühlen des Motors hören.
+Ihr habt euch das „Ting, ting, ting“ also nicht bloß eingebildet.
+Für einen guten Zweck
+Fotografiert ihr barbrüstige Frauen, wie zum Beispiel bei den Parties im Vinewood-Anwesen, beschimpfen sie euch als Widerling und hetzen eventuell auch noch ihren Freund auf euch.
+Trevor mag sein Radio
+Seid ihr mit Trevor unterwegs, äußert ihr besser keine Musikwünsche. Tut ihr es doch, wird Trevor sauer und ändert den Radiosender schlichtweg zurück.
+Schickes Auto, schickes Auto, alles klar?
+Habt ihr besonders viel Geld in das Tuning eines Wagens gesteckt, werden das die Leute bemerken. Sie machen Komplimente zum Auto und nehmen eventuell sogar ein Foto mit ihrem Handy auf.
+Kein Empfang
+Fahrt ihr in einen Tunnel hinein, habt ihr kein GPS-Empfang. Klare Sache, oder?
+Flippi-Floppi
+Flip-Flops „floppen“ tatsächlich. Sie sind die einzigen Schuhe in GTA 5, die nicht an eurer Fußsohle „festgetackert“ sind.
+Wer zuerst kommt...
+Betretet ihr einen beliebigen Laden, besteht die Chance, dass ihr auf einen Ladenräuber trefft, der gerade dabei ist, den Shop zu überfallen.
+Was tut ihr?
+Stop following me!
+Verfolgt ihr irgendeiner Frau durch die Stadt, wird sie irgendwann nervös, schaut öfter über die Schulter und beschleunigt ihren Schritt. Ob sie was im Schilde führt? Schnell hinterher!
+Hallo! Ihr sprecht mit dem AB
+Der Anrufbeantworterspruch einiger Charaktere ändert sich im Laufe des Spiels, je nachdem wo sich der Charakter gerade befindet oder was er gerade tut.
+Blutschwall!!!
+Macht ihr einen Burnout mit einem Auto oder einem Motorrad, während eine Leiche unter diesem Gefährt liegt, ergibt sich eine riesige Blutwelle. Spritzig! Aber krank...
+Alt und rostig
+Alte Autos lassen sich nicht nur schwerer starten, sie haben auch überaus quietschende Bremsen mit längerem Bremsweg und mitunter heulende Keilriemen.
+Mondsüchtig
+Im Laufe der Tage und Wochen ändern sich auch die Mondphasen. Das resultiert darin, dass der Mond an verschiedenen Tagen unterschiedliches Licht an Orten spendet, an denen es keine künstlichen Lichtquellen gibt.
+Niemals zurück sehen
+Drückt ihr im Auto die Taste zum Zurücksehen, wirft euer Charakter einen Blick in den Rückspiegel.
+Wie im Film...
+Kehrt ihr im späteren Spielverlauf zurück in den Ammu Nation-Store, in dem ihr zu Beginn eure ersten Waffen erhalten habt, spricht euch der Verkäufer darauf an, wie cool das Gespräch damals war. „Like something out of a movie.“
+Officer am Boden
+Schießt ihr in einem Feuergefecht mit der Polizei einem Beamten ins Bein und ist ein weiterer Kollege in der unmittelbaren Nähe, wird ihn dieser in Deckung ziehen. Wer solche Feinde hat...
+Angry Birds
+Vögel können euch zwar nicht so gefährlich werden wie in Indiana Jones and the Last Crusade, aber dennoch endet eine Konfrontation mit eurem Flugzeug oder Hubschrauber stets tödlich für sie. Sie werden von Rotoren oder Triebwerken angesogen und zu Federkissen verarbeitet - ohne Bezug.
+Michaels Auto
+Nehmt ihr euch als Trevor oder Franklin Michaels Wagen, ruft dieser euch wutentbrannt an und schreit euch voll.
+Wash me!
+Je länger ihr mit einem Auto fahrt, desto dreckiger wird es. Dieser Vorgang wird Offroad natürlich noch beschleunigt. Einige Passanten werden euch dann auf den Zustand eures Wagens ansprechen.
+Dreitagebart
+Rasiert ihr euch nicht regelmäßig, könnt ihr im Laufe der Zeit Stoppeln, einen Dreitagebart und schließlich einen ungepflegten Vollbart bei euren Charakteren betrachten. Dasselbe gilt für Glatzen.
+iPhone, Android oder Windows Phone
+Trevor, Michael und Franklin besitzen jeder ein unterschiedliches Smartphone. Dabei imitieren die Handys Android-, iOS- und Windows-Phone-Geräte. Trevor besitzt den Klon vom Windows Phone, Michael ein iPhone-Verschnitt und Franklin nutzt ein Android-Phone.
+I want to get high
+Wenn ihr als Franklin spielt und high werdet, wird er ruhig, reflektiert sich selbst sehr stark und verstärkt seine Überzeugung, dass er eigentlich gar keine echten Freunde besitzt.
+Vor GTA 6 lohnt sich ein letzter Trip nach Los Santos – allein wegen dieser Easter Eggs
+GTA 6: Alle 61 Cheats für PS5 & Xbox und ihre Freischaltbedingungen
+Black Friday 2026: Die GIGA Wunschliste mit den besten Angeboten bei Amazon
+GTA 6 ohne Prostituierte – warum Rockstar das Feature nach 25 Jahren gestrichen hat
+GTA 6: Trophäen-Leitfaden & Roadmap für alle Erfolge & Achievements

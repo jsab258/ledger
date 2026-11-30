@@ -1,20 +1,52 @@
 URL: https://gamingbolt.com/?p=609968
-Date read: 30 November 2026
-Title: 15 details about Kingdom Come: Deliverance 2 (GamingBolt, 28 Jan 2025 per earlier note, preview-based; exact title not echoed by the fetch)
-fetch gave a summary, not the full text
-
-1. Working Your Way Back up: The sequel picks up right after the first game, but Henry's skills and levels reset, so he must rebuild and reacquire armor and weapons.
-2. Flashbacks to the First Game: Opening hours include flashbacks and tutorials, so newcomers can jump in without playing the original.
-3. Thinking About Your Responses: Dialogue choices depend on reading the situation, your reputation, and your clothing. Wrong answers can still open other options, and skill checks allow persuasion attempts.
-4. Wayfarers While Fast-Traveling: Random encounters return when fast-traveling, which carry risks and sometimes rewards.
-5. The Importance of Clothing: Appearance affects how people treat Henry. Fine clothes help with nobles, but they offer no combat protection. Blood and dirt can make people wary.
-6. How Blacksmithing Works: Blacksmithing returns after being cut from the original. It involves heating, hammering, and quenching metal, and sharpening with a grindstone. It's a main route to the best weapons.
-7. More Weapon Slots: The sequel adds weapon slots so players can quickly switch weapon types in combat.
-8. Lethal Consequences: Decisions have short- and long-term effects. Players can sometimes return to earlier locations to repair relationships.
-9. Crimes and Punishment: Crimes can lead to stocks or execution. Branding lowers trust but can grant certain buffs.
-10. Reactive World Examples: NPCs react to repeated questions, crimes prompt manhunts, and NPC fights can break out.
-11. Outside Interference in Fights: Small fights can escalate as others join, and passing caravans can affect battles, which can be used to clear bandit camps.
-12. VRR Support: Consoles offer Fidelity and Performance modes, plus a Pro mode on PS5 Pro. All three consoles support Variable Refresh Rate.
-13. Multiple Playstyles: Players can be thieves, smooth talkers, or woodland survivors who hunt, gather herbs, and sell crafted items.
-14. Multiple Endings: Choices lead to multiple endings, including an evil outcome, according to design lead Prokop Jirsa.
-15. Day 0 Patch: Previews reported bugs, and a day-one patch was expected, with more fixes possibly coming near launch.
+read 30 November 2026 (curl, verbatim text)
+Kingdom Come: Deliverance 2 – 15 New Details You Should Know About It
+Article, Feature
+Kingdom Come: Deliverance 2 – 15 New Details You Should Know About It
+Bold and expansive yet delivering the most realistic medieval world - here's what you should know about one of 2025's most anticipated sequel.
+Posted By Ravi Sinha | On 28th, Jan. 2025
+Upcoming RPG, Kingdom Come: Deliverance 2 is only a few weeks away and, by all accounts, looks to be one of the biggest games of the year in sheer scale. With Henry’s journey spanning two large maps and leap-frogging its predecessor in fidelity, a fresh round of previews has outlined even more information. Without further ado, here are 15 things you should know before picking the game up. It’s out on February 4th for Xbox Series X/S, PS5, and PC.
+Working Your Way Back up
+Kingdom Come: Deliverance 2 directly follows the first game’s events, with Henry and Hans on the road together. However, as is usually the case with some sequels, Henry will undergo a reset of sorts in skills, levels, and whatnot and must work his way back up from the bottom. It also means reacquiring armor and weapons to prepare for upcoming battles.
+Flashbacks to the First Game
+It was previously stated that you don’t need to play the last game to enjoy Kingdom Come: Deliverance 2, though older fans need not worry in acclimatizing with it. How does it bring newcomers into the fold? During the opening hours, Henry experiences flashbacks to the first game’s story alongside tutorials to explain all the mechanics. How extensive these will be remains to be, but it should be enough for what’s to come.
+Thinking About Your Responses
+Dialogue systems in a role-playing game, especially one as intricate as this, open up all kinds of potential branching paths. However, you’ll need to actually have a read on situations and choose the appropriate responses. Other factors like reputation, clothing (which we’ll get into), and more also play a part, but even if you choose the incorrect response, other options may open up. You still have skill checks and whatnot, which means it’s possible to try (and even fail) to persuade people, but once again, it’s all about Henry’s standing in the world and how closely you read between the lines.
+Wayfarers While Fast-Traveling
+Remember the random encounters that could result from fast-travelling in the first game? They return, per True Achievements’ preview and carry risks, though whether any new Wayfarers have been added remains to be seen. Either way, it’s a reminder to try and go everywhere on your own rather than relying on fast travel (though there may be benefits to some Wayfarers, whether it’s reputation gains, unique fights or money).
+The Importance of Clothing
+Clothes maketh the man, as they say, and it’s especially applicable in Kingdom Come: Deliverance 2. Despite their heroics in the first game, no one pays any heed to Henry or Hans after they’re stripped of their knightly armor in the beginning. Likewise, if you’re dirty or covered in blood, people may be more averse towards you. Dressing fancy is ideal when speaking to higher-class individuals but remember that those fancy threads will mean nothing in combat. And while indulging in bloodbaths isn’t always the solution, it can serve to intimidate individuals.
+How Blacksmithing Works
+Blacksmithing is finally introduced after being cut from the original, and it’s extensive. YouTuber ESO outlined the process, which initially involves crafting recipes and gathering materials. The process requires heating the metal base by moving it back and forth on the coals, hammering it in spots on the anvil several times, reheating, and quenching it in water. The grindstone can sharpen a blade with the tilting angle determining the maximum sharpness, which leads to more damage. Blacksmithing is seemingly the route to obtaining the best weapons, so it’s worth dabbling into (and making Martin proud).
+More Weapon Slots
+With weapons receiving more unique properties and moves, the option to quickly swap between during combat is essential. Thankfully, as per AltChar’s preview, there are more weapon slots in the sequel to facilitate this. After all, who knows if you need to suddenly switch to a two-handed weapon for some added power or even a sword and shield for more defense?
+Lethal Consequences
+As noted several times since its reveal, your decisions have short and long-term consequences. Some things could be set in stone, but it’s also interesting to hear that you can return to previous locations where problems occurred and try to smooth things over (perhaps while better dressed). Of course, as PC Gamer’s preview noted, you may also run into situations where it’s ideal to side with Cuman warriors, who Henry opposed in the first game, over the citizenry in a small fight. However, you might choose the latter if your armor and weaponry are up to the task.
+Crimes and Punishment
+If you’re caught for any crime, Henry may be locked in the stocks or even executed. You could be branded, which ensures less trust from people, though different buffs can be obtained in this fashion. There’s an element of risk vs. reward if you pursue less noble pursuits.
+Reactive World Examples
+Even more notable is just how reactive the world can be. Ask someone the same question, and they might get annoyed. Commit a crime, and people will search for you. Fights may break out between NPCs. There are several examples to glean, and depending on how you approach the world, different things can occur.
+Outside Interference in Fights
+That also applies to random occurrences, with PC Gamer noting how fights can start small and grow into large skirmishes as different people join either side. Caravans may also pass by and interfere in whatever’s going on (which can be used to your advantage if there’s a particular bandit camp you want to wipe out). Coupled with everything else, it really lends a greater sense of emergent gameplay.
+VRR Support
+Kingdom Come: Deliverance 2 is confirmed to feature Fidelity and Performance modes on consoles at launch alongside a Pro mode for PS5 Pro. While FSR is used for upscaling resolutions on Xbox Series X and PS5 (with PS5 Pro relying on PSSR), El Analista De Bits confirms that all three consoles support Variable Refresh Rate.
+Multiple Playstyles
+One common sentiment across multiple previews is that you’re free to role-play as your version of Henry, and the various systems facilitate that. Being a thief means engaging with lockpicking and searching through pockets when stealing while also dealing with possible witnesses (including dogs who may be alerted by your presence). You can rely on smooth-talking through situations or retreat to the woods, living off its animals and plants while using the herbs to craft items (which can then be sold). It’s all up to you, main quest be damned.
+Multiple Endings
+All those decisions you made don’t exist in a vacuum – they’ll ultimately lead to one of multiple endings, as confirmed by design lead Prokop Jirsa in an IGN livestream from November 2024. One such ending could also be an evil outcome, with Jirsa teasing possible villainous avenues for Henry based on your choices. Either way, it’s your decision, so be careful not to sway too far towards the Dark Side.
+Day 0 Patch
+Though Kingdom Come: Deliverance 2 was delayed by a few months for more polish, recent previews have reported some bugs. According to VGC, there will be a day 0 patch to address various issues, though it wouldn’t be surprising for another patch to drop close to launch with even more fixes.
+Keep On Reading!
+Rockstar Games Might be Open to Red Dead Redemption Film or TV Adaptation – Rumor
+Rockstar Games is reportedly eying a licensing fee of at least $100 million for companies that want to make an...
+Gothic 3 Classic is Out Now on PlayStation, Xbox
+The console release of the classic RPG brings in a host of modern features, like control schemes, updated visu...
+Halo Battle Royale’s Concept Art Was Actually for a Canceled Transformers Project – Rumor
+The concept art makes a lot more sense for Transformers than it does for Halo with its dilapidated and reclaim...
+GTA 6 is “The Great Pyramids of Game Development”, Says Naughty Dog Director
+In a social media post, Mark Richard Davies said that when discussing GTA 6 centuries into the future, many wi...
+“Cyberpunk 2 is Canceled” Jokes Creative Director After Playing GTA 6
+After the joke, Igor Sarzyński spoke about how CD Projekt RED is doing its own thing that will offer a unique...
+Grand Theft Auto 6 Easter Egg Sends Players Back to the 1980s
+The Easter egg in question revolves around flipping a series of switches and pressing buttons in sequences ref...
+View More

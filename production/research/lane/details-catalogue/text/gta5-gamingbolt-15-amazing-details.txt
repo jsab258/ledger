@@ -1,6 +1,25 @@
 URL: https://gamingbolt.com/15-amazing-details-you-probably-missed-in-gta-5
-Date read: 30 November 2026
-Title: 15 Amazing Details You Probably Missed In GTA 5 (GamingBolt; search result gives August 2018)
-fetch gave a summary, not the full text; and only item 1 of 15 came through (later items are on paged URLs /2 to /9, not fetched)
-
-1. Wet Clothes: Many games make characters' clothes wet after they jump into water, but GTA 5 goes further. When a character leaves the water, the wetness covers only the part of the clothing that was submerged, stopping at the point where they entered the water.
+read 30 November 2026 (curl, verbatim text)
+15 Amazing Details You Probably Missed In GTA 5
+Feature, Slider
+15 Amazing Details You Probably Missed In GTA 5
+The city of Los Santos is packed full of details.
+Posted By Shubhankar Parijat | On 15th, Aug. 2018
+Grand Theft Auto V’s success knows no bounds. Even though it’s a five year old game, it continues to sell like peanuts, having crossed 90 million copies sold quite recently- and perhaps there’s a very good reason for that. Because other than the fact that, with its single player and online component combined it’s an infinitely replayable game, there’s also something else to consider. That Rockstar have crammed Los Santos full of a ridiculous level of detail, the kind you don’t often see in other games. These details help bring this world to life like no other, pulling players into a deeply immersive experience, and shining bright in the background where, in all likeliness, many might not even notice them.
+In this feature, we’re going to take a look at fifteen such tiny yet incredible details. Let’s jump right in, shall we?
+WET CLOTHES
+Characters getting their clothes wet when they jump into water bodies isn’t anything that wows us anymore. We’ve seen it in a great number of video games- but GTA 5 takes it all one step further. If you enter a water body with a character and then get out, you will, of course, notice that their clothes are wet. What you will also notice, though, is that their clothes will only be wet till they point they went into the water.
+Keep On Reading!
+GTA 6 Showcases a World Where “Everyone’s Been Driven to a Kind of Madness,” Says Rockstar
+In Leonida, where everyone seems "two bits of bad luck away from losing it," the developer wants players to co...
+GTA 6 on PS5, PS5 Pro and Xbox Series X – What Does More Power Actually Buy You?
+Between 30 frames per second on the Pro and some unlocked frame rate shenanigans on Series X, there's a lot to...
+Project Helix Was Originally a Full Gaming PC With No Paid Multiplayer – Rumor
+Under Phil Spencer and Sarah Bond, Helix would reportedly allow access to any storefront and function similarl...
+GTA 6 is “Stunning”, Says Former Rockstar Environment Artist, But He Prefers RDR 2’s Rivers
+David O'Reilly said in a new YouTube video that he is quite happy to see what his former colleagues at Rocksta...
+GTA 6 – 15 Amazing Details You Missed
+Rockstar cooked, and we’re thrilled to be getting these little tastes of everything Leonida has to offer us ...
+GTA 6 Hacker Released on License Following Sentencing For 7 Years in Prison
+Arion Kurtaj was released with a warning from the judge that he shouldn't "let this happen again" following a ...
+View More

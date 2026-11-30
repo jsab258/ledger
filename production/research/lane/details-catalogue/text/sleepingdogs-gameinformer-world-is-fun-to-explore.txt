@@ -1,20 +1,32 @@
 URL: https://gameinformer.com/b/news/archive/2012/08/31/here-39-s-why-sleeping-dogs-39-world-is-fun-to-explore
-Date read: 30 November 2026
-Title: Here's Why Sleeping Dogs' World Is Fun To Explore (Game Informer, 31 Aug 2012, Andrew Reiner)
-fetch gave a summary, not the full text (sidebar and boilerplate omitted)
-
-Introduction: Reiner, a longtime fan of open-world games, went into Sleeping Dogs expecting combat to be its main draw after reading mixed reviews. He found the grappling system fun, especially near props like fish tanks and furnaces, but said the city of Hong Kong mattered more. He liked having a new open world after spending so long in recreations of Los Angeles and New York City, and he said the game rewards players who explore instead of following missions.
-
-Hidden Boxes Contain Loot: Unlike many open-world games where hidden collectibles only offer a sense of discovery, the boxes hidden in Sleeping Dogs contain clothing and cash. Some outfits give practical bonuses, such as making it easier to lose the police or increasing melee damage.
-
-Men with Mysterious Metal Briefcases: These thugs are carrying something suspicious and have to be taken down. Reiner's favorite approach is to use the briefcase against them.
-
-Gang Busts: Exploring can lead to gang hideouts, forcing the player to fight or flee. After defeating everyone, the player can hack the gang's surveillance system and call in an arrest from their home television. Reiner also kept one briefcase as a weapon and a trophy he carries around.
-
-Health Shrines: Shrines scattered across Hong Kong each add a 10 percent health bonus once five are found. Reiner recommends tracking them down before taking on the fight club side missions.
-
-Rampaging: Police in Hong Kong largely ignore violent behavior. Reiner shows a video of himself attacking three people without drawing any attention, even from passing drivers who ran them over.
-
-Jade Statues: There are 12 jade statues to find. Each one unlocks new combo moves that the player learns at the Martial Arts Club.
-
-Littering: Food and drinks consumed in the game leave behind discarded items like soup bowls and teacups, which shopkeepers want returned. Reiner calls it a minor detail but says he loves it.
+read 30 November 2026 (curl, verbatim text)
+Here's Why Sleeping Dogs' World Is Fun To Explore
+Here's Why Sleeping Dogs' World Is Fun To Explore
+My favorite game of this console generation is still Grand Theft Auto IV. I lose myself in open worlds, especially those with fast cars and soaring cityscapes. For these reasons, Sleeping Dogs has been on my radar for quite some time. After reading mixed reviews for the game, I went into it expecting combat to be the main attraction. Grappling enemies and dragging them over to environment props is certainly fun – especially when fish tanks, furnaces, and gates are nearby – but this ability is taking a back seat to the world itself. I'm having a great time steering clear of missions to explore Hong Kong. After spending hundreds of hours in various recreations of Los Angeles and New York City, it's nice to be in a new location. And I'm not just sightseeing. The game rewards players well for exploring the world. Here's how:
+Hidden Boxes Contain Loot
+Grand Theft Auto toyed with the idea of rewards being delivered to a safe house for every 10 packages found, but most collectibles hidden in open worlds don't reward players with more than the satisfaction of finding something. Sleeping Dogs' hidden boxes contain clothing and cash. Some of the garments offer bonuses like the ability to shake cops easier, or a percentage bump to melee damage.
+Men with Mysterious Metal Briefcases...
+...are clearly up to something, and must be taken out. My favorite technique: Beat them with their own briefcase.
+Gang Busts
+One of the side activities in the game is tied to exploration. If you stumble upon a gang hideout, you'll be forced to take them down or flee. Once all of the gang members are knocked out, you can hack their surveillance system and then call in an arrest from your home television. Also, you can see I still have that guy's briefcase. It can be used as a weapon, or in my case, as a trophy that I proudly carry everywhere.
+Health Shrines
+In addition to lockboxes, health shrines are hidden throughout Hong Kong. For every five stations that are found, a 10-percent health bonus is added. If you plan on completing the fight club side missions, you should track down as many of these as you can.
+Rampaging
+Cops don't pay much attention to Hong Kong's crazy people. As you can see in the video, I assaulted three people and no one took notice – not even the drivers who clearly killed them.
+Jade Statues
+Every jade statue rewards the player with new combo moves that must be learned at the Martial Arts Club. There are 12 statues to track down.
+Littering
+All food items consumed in the game are discarded on the floor. This includes soup bowls and tea cups that shops clearly want back. This is a small thing to look forward to, but I love it!
+Popular Content
+The Big List Of Upcoming Video Game Remakes
+Nintendo Switch Online: Every NES, SNES, Game Boy, N64, Sega Genesis, And GBA Game
+The Top 10 Open World Games To Play Right Now
+Hollow Knight Developer Team Cherry To Air Special Presentation Featuring Silksong DLC News And More
+New Mario Kart World Update Adds 8 More Tracks, Two New Knockout Tour Routes, And More
+Grand Theft Auto VI’s Breakout Star is Cool Dog – Here’s How to Meet Them
+Holiday Gift Guide 2026
+Is Your DualSense Running Low Playing GTA VI?
+Warhammer 40,000: Dawn of War IV Review – Strategically Sound
+How Nintendo Recovered After Stumbling In The Streetpass
+Make Your Commute Count
+Bad signal or dead zones? Download your issues before you leave and read anywhere.

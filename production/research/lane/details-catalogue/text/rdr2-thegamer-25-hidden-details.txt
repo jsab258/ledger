@@ -1,15 +1,35 @@
 URL: https://www.thegamer.com/hidden-details-red-dead-redemption-2-fans-missed/
-Date read: 30 November 2026
-Title: hidden details in Red Dead Redemption 2 that fans missed (25-item list; exact page title not echoed by the fetch)
-fetch gave a summary, not the full text; and only items 25 to 16 came through (items 15 to 1 missing)
-
-25. The Moon and Its Phases: The moon follows a lunar cycle alongside the day/night cycle, so you can ride under a new, half, or full moon.
-24. The Demise of Big Foot: Bones north of Strawberry appear to be the remains of a very large humanoid.
-23. Another Doomed Flying Machine: A crashed airship lies in the wilderness, echoing the flying-machine inventor from the first game.
-22. The Woman Chained in an Outhouse: On the Braithwaite estate, a chained woman in an outhouse lunges at Arthur when he looks inside.
-21. The Bandana: Wearing a bandana during crimes shortens the time spent on the Wanted meter.
-20. Newspapers Tell Your Stories: Saint Denis newspapers report on the gang's actions, including the player's own.
-19. NPCs Break Wind: Some non-playable characters occasionally pass gas when you stand near them.
-18. Lawmen Clean Up Your Mess: After a shootout, lawmen collect the bodies and take them back to town on horseback, which you can watch with binoculars.
-17. Pet the Pets: You can pet local dogs and cats. Micah's kicking of the camp dog is a memorable contrast.
-16. Spot-On Animal Behavior: Opossums play dead when approached, but the targeting reticle turns red, revealing they're alive.
+read 30 November 2026 (curl, verbatim text)
+25 Hidden Details About Red Dead Redemption 2 (That Most Fans Missed)
+It has been almost three months since Red Dead Redemption 2 released and people are still having so much fun with its gameplay (I'm one of those people) as it has become a video game that is practically impossible to put down. There is so much to do in this open-world game and the story is top notch. Red Dead Redemption 2 is a prequel to the first game, telling the tale of what exactly happened to John Marston's old gang, and we play most of the narrative through the eyes of Arthur Morgan, right-hand man for leader Dutch van der Linde. Alongside Morgan, we travel through the bittersweet narrative with a fresh pair of eyes, falling in love with the setting all over again.
+However, Red Dead Redemption 2 is about so much more than its story. I can't believe I'm saying this, but I feel like the story of the game is overshadowed by how much detail was put into making it. There are so many nuances to the game, Easter eggs to find, activities you can engage in, and mind-boggling features to discover that the narrative's excellence takes second place to the game's craftsmanship as a whole. Don't believe me? Well, if you don't have the time or inclination (as of yet) to play Red Dead Redemption 2, you should take a gander at this list here. But seriously, consider checking out the game on your own if you haven't already since it is really fantastic. Read on if you want to become astounded by the hidden details of Red Dead Redemption 2 that you may not have noticed.
+25 The Moon And Its Phases
+While riding on your horse through the expansive wilderness, you obviously must have noticed the day/night cycle that takes place. However, only an extremely observant eye will have noticed that the moon follows the lunar cycle as well.
+That's right, Rockstar Games thought to include the different phases of the moon. Now, you and Arthur Morgan can ride into the night with a half-moon, new moon, or full moon at your backs. Talk about an attention to detail.
+24 The Demise Of Big Foot
+One of the great things about Red Dead Redemption 2 is how many simple secrets are available to players if they explore. If you search the area north of Strawberry, you will find a collection of bones.
+These bones clearly depict a humanoid creature, but it is far larger than your average human. We are led to believe that we have discovered the skeletal remains of Big Foot. This find is purely just around for the curious wanderer who happens to walk by.
+23 Another Doomed Flying Machine
+In the first Red Dead game, John Marston meets a man who wants to fly, and as a result, he creates a gliding airship, takes off, and plummets to the ground.
+In the prequel, Arthur Morgan can meet the remains of another enterprising man who had an abrupt encounter with the ground as well. This crashed airship just rests innocuously by itself, waiting for the exploring player to stumble upon it. Finding this guy made me reminisce about the first game so hard.
+22 The Woman Chained In An Outhouse
+When I was just wandering around the Braithwaite estate, I heard howls and strange mutterings coming from an outhouse. On a closer look at the thing, I realized that chains were wrapped around it.
+I warily peered inside, but Arthur Morgan leapt backwards when the woman who was locked inside screeched and tried to grab him. Looks like the Braithwaites are keeping some hidden information indeed.
+21 The Bandana Does Help Obscure Your Identity
+When I first started playing Red Dead Redemption 2, I thought the bandana was a useless piece of equipment. Even though I wore it during crimes, lawmen still seemed to know that it was Arthur Morgan who committed them.
+Later, I learned that wearing my bandana actually shortens the time on the “Wanted” meter. For those who don't know, the Wanted meter appears after lawmen have identified a crime and are searching for the culprit. Low honor players know exactly what I'm talking about.
+20 Newspapers Tell Your Stories
+The average Red Dead player probably does not realize that giving the local Saint Denis Times a peek is a worthwhile task as the game's newspapers show how the outside world looks upon the Van der Linde Gang's doings.
+Events that players took part in get written about, and it's interesting to read about them from a remote perspective. It is also a testament to the amount of detail developers put in this game if they have dynamic newspapers.
+19 NPCs Break Wind
+If Rockstar set developers to work on male horse parts, you just know that they also set them to work on other bodily functions. Case in point, if you hover around certain non-playable characters, they will occasionally let loose with a fart.
+Sphincter sirens are a normal part of everyday life, so when they are included in a video game, they make the world feel ten times more real. Who would have thought that passing gas could be used so precisely and elegantly?
+18 Lawmen Clean Up Your Mess
+Have you ever stuck around the scene of a crime after you've wreaked all your havoc? You should definitely give it a try, just so you can see how much detail Rockstar crammed into this game.
+If you escape to a certain distance and use your binoculars to observe where you left a couple of casualties after a shoot-out, you will see some lawmen approaching the area. These lawmen will then pick up the remains and cart them back to town on their horses.
+17 Pet The Pets
+Aside from his acting like a miscreant, I first knew Micah Bell was reprehensible when I saw him kick the camp dog.
+That especially hurt for two reasons: one, Arthur Morgan can't just end Micah right after that, even though I really wanted to, and second, I had spent so much time petting local dogs and cats that Micah's actions seemed to erase all the time I had spent giving them a pat – by the way, you can give every dog in this game a good ol' pat.
+16 Spot-On Animal Behavior
+If you want to know how much time and energy Rockstar Games put into Red Dead Redemption 2, you need look no further than opossums. Most animals will flee from you if they see your character approaching, but not the opossum.
+Like its real-life counterpart, the opossum will act deceased in the hopes that you will leave it alone. You can walk up to the supposed stiff body of this opossum, but your targeting reticle will turn red, indicating that it is still alive.

@@ -1,21 +1,26 @@
 URL: https://kotaku.com/15-small-things-gta-iv-does-better-than-gta-v-1753859687
-Date read: 30 November 2026
-Title: 15 Small Things GTA IV Does Better Than GTA V (Kotaku; from the CrowbCat comparison video; title from URL)
-fetch gave a summary, not the full text (short entries)
-
-1. Police aren't automatically hostile: In GTA IV, police don't treat your character as a threat just for being present. Their hostility depends on what you actually do.
-2. More involved fistfights: GTA IV allows longer, more detailed brawls with NPCs. NPCs also tolerate more before they respond aggressively.
-3. Location-based damage reactions: NPCs respond dynamically to where they are shot. The article links a separate video that explains the technology behind this.
-4. More realistic car physics: Vehicle handling and crash behavior are more realistic in GTA IV. The article notes that some of the driving differences were intentional.
-5. NPCs are less hostile without reason: Pedestrians in GTA IV don't become aggressive toward you for no clear reason, unlike in GTA V.
-6. Disarming and knocking items away: You can shoot weapons out of people's hands, and you can generally knock objects out of their grip.
-7. Easier carjacking: In GTA IV, pointing a gun at a driver is an easier way to carjack a vehicle.
-8. Usable junk: You can pick up miscellaneous objects and use them for something, rather than treating them as purely decorative.
-9. More reactions to vehicles: NPCs respond in more ways when a car tries to run them over.
-10. Climbing: Your character can climb objects and structures in GTA IV.
-11. Reactive environments: The environment in GTA IV responds more to explosions, scratches, and other damage.
-12. Detailed water physics: Water behaves in a more detailed way in GTA IV.
-13. Weather affects your character: Your character reacts to the weather in GTA IV.
-14. Non-lethal police intervention: In GTA IV, cops can stop crimes without killing anyone.
-15. More interiors: GTA IV has many more enterable interior spaces than GTA V.
-Closing note: GTA V has its own innovations that may outweigh these details, and it focused on different features.
+read 30 November 2026 (curl, verbatim text)
+15 Small Things GTA IV Does Better Than GTA V - Kotaku
+Grand Theft Auto
+Grand Theft Auto games are all about attention to detail. A million little things come together to form the massive simulations we’ve come to know and love—and it’s fascinating to look at what, specifically, goes into defining a GTA space.
+CrowbCat has a comparison video that pits GTA V against GTA IV, and in doing so, finds that the more modern game actually falls short in a lot of different, easy-to-miss ways:
+A few things showcased in this video:
+The police in GTA IV aren’t automatically hostile to your mere existence
+In GTA IV, you can get into more involved fistfights with NPCs. NPCs also have more tolerance, period.
+In GTA IV, NPCs react dynamically to where, specifically, they are shot. (If you want a more detailed look at the tech behind that, watch this.)
+The car physics are more realistic in GTA IV in terms of handling, and also in terms of how the cars crash.
+NPCs aren’t giant assholes to you just because in GTA IV.
+You can shoot guns out of people’s hands in GTA IV—and, in general, knock things out of people’s hands.
+You can carjack by pointing a gun at someone in GTA IV more easily.
+You can pick up random junk in GTA IV and actually use it in some way—it’s not just decoration.
+People in GTA IV react to cars trying to run them over in more ways.
+You can climb things in GTA IV.
+The environment in GTA IV is more reactive to explosions, scratches, etc.
+The water physics are more detailed in GTA IV.
+Your character reacts to the weather in GTA IV.
+Cops stop crimes without actually murdering anyone in GTA IV.
+There are way more interiors in GTA IV.
+Of course, it’s worth noting that GTA V probably has a number of its own innovations that trump GTA IV’s simulation, too—instead of focusing on the specific things shown in this video, GTA V fleshed other things out, instead. Still, it’s fascinating to look at all these smaller details and how they play out in their respective games anyway. If nobody had pointed some of this stuff out to me, I probably wouldn’t have noticed! Some of these changes were intentional, too—the driving/car handling in GTA IV in particular.
+🕹️ Level up your inbox
+Don’t miss the latest reviews, news and tips. Sign up for our free newsletter.
+You May Also Like

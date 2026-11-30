@@ -1,19 +1,48 @@
 URL: https://techradar.com/gaming/five-big-new-details-about-grand-theft-auto-6-map-size-confirmed-170-animal-species-revealed-a-wild-new-dynamic-weather-system-and-more
-Date read: 30 November 2026
-Title: Five big new details about Grand Theft Auto 6: map size confirmed, 170 animal species revealed, a wild new dynamic weather system and more (TechRadar; 1 Oct 2026 per earlier note; title from URL)
-fetch gave a fuller text than the other pages (headed sections, wording close to the page) but the tool does not guarantee it is verbatim
-
-## 1. A bigger, better map
-Rockstar's world spans six main regions: Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, and Mount Kalaha National Park. Aaron Garbut, co-studio head at Rockstar North, says it is the largest world the studio has made "by some degree." The map is about twice the size of GTA 5's, and it is denser, more populated, and more interactive. Garbut says the team focused on details like rooftops, alleys, and building interiors, and that the world feels "a cohesive whole."
-
-## 2. An improved weather system
-GTA 6 uses a re-engineered, dynamic, and localized weather system. Conditions range from hot, sunny days to rain showers and lightning storms. Puddles stay on the ground after rain stops, realistic rainbows can appear, and lighting changes with the situation. Rockstar's VP of art for lighting and rendering, Owen Shepherd, says the system was rebuilt to be "much more localized and persistent." The game also features fully dynamic cloudscapes that move across the map, from clear Miami winter skies to towering storm clouds over Florida summers and autumns.
-
-## 3. Many more animals
-Like Red Dead Redemption 2, GTA 6 includes a wide range of animals, including dogs that players can pet. Rockstar has confirmed 170 species. Many are native to Leonida and have never appeared in a Rockstar game, including more than 60 bird types, over 30 land mammals, and various fish and reptiles. Flamingos, pelicans, and alligators are among the confirmed creatures. Michael Kane, Rockstar's VP of dynamic art, says the team modeled Florida's ecosystem across urban, rural, aquatic, and wetland habitats such as the swamps and Everglades, with animals researched for accuracy and animated to move realistically.
-
-## 4. More authentic NPCs and fashion
-GTA 6 features a large number of handcrafted non-player characters (NPCs), with over 600,000 animations combined. Rockstar previously said it created a Los Angeles-based team focused solely on NPCs. Kane describes the effort as a "huge artist-driven" project to make characters feel authentic and to make the Leonida map visually diverse. NPCs vary in height, skin tone, body type, and individual features. Rockstar also paid close attention to culturally appropriate tattoos, hair, and fashion. The game includes its largest-ever range of clothing and accessories, with realistic materials, weathering, and fit that reflect each character's background. Shoes, sneakers, watches, sunglasses, and hats are chosen for their cultural meaning.
-
-## 5. Robberies and the wanted system
-Players can control either Lucia or Jason, including during heists and robberies. Alongside the six-star Wanted system, a new "Heat" system lets police collect information about the protagonist you aren't controlling, including their clothing, hairstyle, and vehicle. Changing appearance or abandoning the vehicle can help you lose the police, and separating the two protagonists can split police attention. However, if you get arrested, a "Busted" screen appears even if your partner escapes, so escape plans matter.
+read 30 November 2026 (curl, verbatim text)
+Five big new details about Grand Theft Auto 6: map size confirmed, 170 animal species revealed, a wild new dynamic weather system, and more | TechRadarTech RadarTech Radar ProTech Radar GamingTech Radar
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Threads
+Email
+Instagram
+New details about Grand Theft Auto 6 have emerged ahead of the game's launch, courtesy of an exclusive cover story by Game Informer, confirming even more gameplay features and immersive systems that will bring Leonida and Vice City to life.
+There's a lot to unpack, from an expansive open world to an array of side activities to engage with, and the ability to post on social media and doomscroll, but I've put together the top five things that stood out.
+1. A map bigger and better than ever before
+GTA 6's world, which consists of six primary regions including Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, and Mount Kalaha National Park, all culminates in a massive open world that Rockstar Games has ever created "by some degree," according to Rockstar North co-studio head Aaron Garbut.
+Essentially, it's twice as big as GTA 5's world, and is more dense, populated, and interactive.
+"This new world is different," Garbut said. "We obsessed about every part – the rooftops, the alleys, the internals and everything in between to the point we hit a critical mass with the numbers of our interiors, and you start to feel the buildings are more real inside and out. This world is a cohesive whole with the density of content and a hand-crafted quality to every bit."
+2. An improved weather system
+GTA 6 will bring realism to the next level and offer a brand new "re-engineered" dynamic and localized weather system, and players will experience everything from hot, sunny weather to rain showers, lightning storms, and more. Puddles will also remain on the ground after the rain passes, realistic rainbows will appear in the sky, and lighting will change depending on the situation.
+"We have re-engineered our weather system to make everything much more localized and persistent, and really wanted the world to feel dynamically solid and achieve a sense of scale we haven't felt before," said Rockstar's VP of art for lighting and rendering, Owen Shepherd.
+"The world features new fully dynamic cloudscapes that roll across the map; these give us a broad spectrum of weather from the clear blue skies of a Miami winter to the vertiginous cumulonimbus clouds with sporadic lighting that you see most afternoons in the Floridian summer and autumn."
+3. Sooo many animals
+Similar to Red Dead Redemption 2, GTA 6 will feature a wide variety of animals, including dogs you can pet, with Rockstar confirming 170 animal species in total.
+Many of these are Leonida-native species that have never appeared in a Rockstar Games title, including over 60 bird types, more than 30 land mammals, various fish, reptiles, and more.
+Rockstar vice president of dynamic art Michael Kane revealed that the game will feature creatures like flamingos, pelicans, and alligators; these are just a few of what players will encounter.
+"Florida has a diverse animal ecosystem that we wanted to faithfully include across the different biomes in Leonida – urban and rural environs, aquatic life both inland and ocean, and the wetland habitats like the swamps and Everglades," Kane said. "The animal art and population teams are incredibly passionate about delivering animals that are accurately researched and look visually correct in every respect, alongside the supporting movement and animation to bring them to life."
+4. More authentic NPCs and a passion for fashion
+As we've seen from the trailers and gameplay presentation, GTA 6 will have a ridiculous number of handcrafted non-player characters (NPCs)— with over 600,000 animations combined—and will bring a new sense of realism to Vice City.
+Rockstar has previously confirmed that the studio established a new Los Angeles-based team of writers, directors, and producers to focus solely on realizing non-player characters; according to Kane in Game Informer's interview, it was a "huge artist-driven effort" to make them "authentic and representative in service to both the story requirements and so that the entire Leonida map feels visually diverse and believable."
+NPCs will now have different heights, skin and body types, individual features, with Kane adding that Rockstar "paid a crazy amount of attention" to making culturally correct tattoo styles that fit Leonida's diverse communities and regions, with hair and fashion also being heavily considered.
+"We’ve been able to really go hard on that with creating the biggest range of garments and accessories we’ve ever made – supported with rich, realistic materials," Kane said.
+"That surfacing includes color, patterns and branding that are both area-appropriate, but also tied to context (states of dirt/weathering and fitment) for the characters themselves and their social situation and how they inhabit Leonida. Shoes, sneakers, and colorways that we know carry cultural weight as items – likewise watches, sunglasses, or hats."
+5. Robberies and the wanted system
+As we've seen in the gameplay footage, players can take control of either Lucia or Jason. This applies across the game, including for heists and robberies.
+However, alongside a six-star Wanted system, Rockstar has introduced a new "Heat" system that means cops can gather information on the co-protagonist's appearance, including their clothes, hairstyle, and the vehicle they're driving.
+Changing Lucia and Jason's appearance and ditching their vehicle can help players lose cops, but separating the pair can give them a better advantage by splitting the cops' attention.
+However, getting arrested will result in a "Busted" screen even if the other protagonist gets away, so players need to think carefully about their escape plans.
+Follow TechRadar on Google News and add us as a preferred source to get our expert news, reviews, and opinion in your feeds. Make sure to click the Follow button!
+➡️ Read our full guide to the best gaming consoles 1. Best overall: PlayStation 5 Slim 2. Best budget: Xbox Series S 3. Best handheld: Nintendo Switch 2 4. Most powerful: PlayStation 5 Pro
+Demi is a freelance games journalist who helps cover gaming news at TechRadar. She's been a games writer for five years and has written for outlets such as GameSpot, NME, and GamesRadar, covering news, features, and reviews. Outside of writing, she plays a lot of RPGs and talks far too much about Star Wars on X.
+You must confirm your public display name before commenting
+Please logout and then login again, you will then be prompted to enter your display name.
+1 Last chance: get the greatest cheap wired earbuds I’ve ever tested at a record-low price before Cyber Monday ends
+2 Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more
+3 How to watch Family Guy: The Peter Clause online from anywhere – stream the Christmas special now
+4 Get this Dell XPS 13 Cyber Monday deal for under $500 before it sells out again
+5 This telescope costs more than my first car — but it's on my Christmas list anyway
