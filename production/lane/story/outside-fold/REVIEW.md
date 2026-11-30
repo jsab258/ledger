@@ -77,3 +77,23 @@ S10. Section 1, OR-23 and section 4, P7, cite D11 for Saturday 10 November. D11 
 ## What stands
 
 The triage is thorough: 47 rows, and every fault in both readings is found except M4's sub-fault. The rejections are sound. The tariff, pay, threshold and false accounting readings match their sources. The picks are for him only where they are people, money, his kept scenes or the story's shape. The finish line's research points (tariff, Customs charging, sergeant's pay, display date, minicab ranks) are read at source or marked unread with what to read from the PC.
+
+## Settlement (the fold session, 1 Dec 2026)
+
+Every must-fix settled as stated; every should-fix taken. No new page fetches were made; the refused ones were not retried. The reviewer's own sources (HC Deb 11 May 1989; SI 1991/2687 on a secondary copy; Statewatch on the old caution, already item 4's) are cited as the reviewer's readings.
+
+- M1: settled. Section 2's R6 point and OR-15 now call "registered in its bigger years, kept on, the visit following the change of owner" a game choice on unread law; FA 1990 s.10 is dropped as support and named as the one point read that argues against it (the transferee test); unreached 6 adds the two deciding points (taking over the old registration number; a visit on a death or change of owner). The 2.7.3 debt row's assumption is noted. "Not the threshold crossing" and "not the Inland Revenue" stand.
+- M2: settled. The R7 rows, the R7 point, section 3's summary, the 2.6.11 line and the changelog now give the duty to tape-record as SI 1991/2687 from 1 January 1992 in the areas its Schedule names (secondary copy, official text unread), after s.60(1)(b)'s commencement on 29 November 1991 (SI 1991/2686, a commencement order).
+- M3: settled. The 2.6.11 line, the R7 point and OR-13 cite the item 4 line's 1990 caution (and scene 13); "owed" dropped; the caution's words struck from unreached 3, the 1985 Code's paragraph 12, Annex D and volunteer paragraph kept as unread.
+- M4: settled. New triage row OR-48 (G2 s1) and its routing; the 2.6.9 line now has the charge at nine follow the case's records (duty charge where the records tie Frank to the loads; otherwise false accounting for a false or blank line, or bail pending inquiries with no duty charge for a true line), within decision 12; s.145 marked as the 1992 text with the 1990 wording inferred.
+- M5: settled. "Not a Judges' Rules relic" dropped; the rejection rests on the opening still being used in PACE's Code C (2012), its origin and the 1985 text unread.
+- S1: taken. No tape is a stated game choice in the 2.6.11 line, the R7 point and OR-13, citing HC Deb 11 May 1989.
+- S2: taken. R3's point quotes the table's weeks (worth at weeks 3 and 7, gross at week 6) and marks week 5 as interpolated.
+- S3: taken. OR-30's rejection rests on canon's story frame, D12 and D14, the fail-safes as the lane's way of carrying them.
+- S4: taken. P3 names all four lines and says the recommendation keeps the plaster line, which reading 1 would cut.
+- S5: taken. OR-14 routes one line to the lane: the duty officer puts the statement's points to Ron, or takes his own, before charging.
+- S6: taken. OR-13 has Ellis arrest Ron and bail him to return at nine, which keeps the bench and the night; marked as the lane's choice.
+- S7: taken. R2's row gives SI 1987/439's title and says it amends the 1985 principal Order, from its own article 3 as the tool read it; the 1985 Order unread.
+- S8: taken. New row OR-49 (taste) with its routing: the lessons fold not needed (one played dawn); home life with the texture and P1, no magistrate wife recommended.
+- S9: taken. P6 framed as a choice between two charges that may both stand, the s.170(2) words recommended because read.
+- S10: taken. OR-23 and P7 say "the lane's calendar, kept over the readers by D11".

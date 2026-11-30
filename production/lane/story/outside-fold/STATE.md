@@ -2,7 +2,7 @@
 
 - Started 30 Nov 23:45 (Swiss), cloud job, Opus 5.5. Start row: 2026-11-30-2345-start-q8.
 - Done: step 1 (triage, fold section 1); step 2 (research R1 to R9, section 2; four fetches refused, listed as unread); step 3 (routing, section 3; two justice lines written into BLUEPRINT-02 2.6.9 and 2.6.11, one changelog line); step 4 (seven picks for him as lines, section 4).
-- State: AWAITING FRESH REVIEW (step 5). Not ticked; no end row written. The night job runs the reviewer and returns its must-fixes to this session.
+- State: AWAITING RE-CHECK. First fresh review (REVIEW.md) FAIL, 5 must-fixes and 10 should-fixes, all settled 1 Dec (REVIEW.md, Settlement; fold section 5). Not ticked; no end row written. The re-check reads REVIEW.md's must-fixes against the settled fold and the two BLUEPRINT-02 lines.
 - Newest allowance reading: 34% at 23:38 (the whole account's), read 1 Dec before step 3.
 - Files written: production/lane/story/OUTSIDE-READINGS-FOLD-2026-12.md; production/lane/blueprint/BLUEPRINT-02-town.md (two lines beginning "Outside readings fold (item 8, 1 Dec)", in 2.6.9 and 2.6.11); production/lane/blueprint/BLUEPRINT-CHANGELOG.md (one line); this file.
 - Estimate: the brief's 4 to 5 h; about 1.5 h of session time so far (an estimate).
