@@ -16,7 +16,7 @@
 Against ECONOMY-DESIGN-2026-11-26 (EC-01 to EC-12), PRICES-WAGES-1990, the 300-run economy run of 24 Nov (economy_run.py), the AAA study MONEY-AND-PROGRESSION and the Money page in BLUEPRINT-06 (6.2.4):
 
 1. The tariff: EC-01's 80p plus £1.10 a mile is replaced by his ruling of 24 Nov (60p plus 80p a mile, a quarter more at night and on Sundays) in ECONOMY-DESIGN, PRICES-WAGES and fares.json; the void test figures (a 1.5-mile ride at £2.45 and £3.06) become £1.80 and £2.25.
-2. A car's week comes from the ride mix (rides a week times a £3.20 mean fare), not from the old wage's £85 to £95; the drivers' half on a dead rank stays over EC-02's £60 line.
+2. A car's week comes from the ride mix (rides a week times a £3.20 mean fare), not from the old wage's £85 to £95; the drivers' half on a dead rank stays over EC-02's £60 line in the deterministic run (with noise it dips under in some weeks; section 6).
 3. Purchase is in (his decision 2): the run of 24 Nov had no purchase, no bank and no nominee; this model buys shares, whole businesses, premises, a house, the other firm and a business off the walked map, on book money and the bank (his decision 3).
 4. One price basis for shares and wholes (CHECK3-MONEY M-08): a share is its fraction of the whole's price.
 5. Act I's runs pay nothing (the story lane: S03, S04); the first wash is in week 2 or 3 (S19).

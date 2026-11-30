@@ -1,17 +1,15 @@
 # Economy pass (queue item 4b): state
 
-Started 30 Nov 2026, 20:47 Swiss time, session on lane-2026-11 (from 5dc34a7a). Brief: production/lane/queue-briefs/Q04b-economy-pass.md with the advisor's job text (advisor 413 ruling applied, item 4's and the menders' 4b lists, item 3's licence fine, budget ruling of 30 Nov 19:42: stop only at 80% on the account-wide reading).
+Started 30 Nov 2026, 20:47 Swiss time; finished the same evening. Item 4b ticked in DESIGN-QUEUE.md.
 
-Newest allowance reading at start: 30% at 20:22 (the whole account's).
+Newest allowance reading seen: 30% at 20:59 (the whole account's).
 
-## Done
-- Step 2 research, first round: five helper files in research/ (R-A tariffs, rents, police pay; R-B pawn, fences, cash, tobacco; R-C prices, wages, takings; R-D loan guarantee scheme and bank; R-E other games' money). Committed fa447683.
-- Read: CHECK3-MONEY in full; adopt/04-economy; BLUEPRINT-02 2.7 to 2.7.13, 2.9.1, 2.12.2, 2.17; 3.4.1; SPINE-CARDS S03, S04, S19; ECONOMY-DESIGN section 0 to 6; the re-run code and the checker's switches (reproduced: corrections table matches CHECK3 exactly).
+## Done (all steps)
+- Step 2 research: research/R-A to R-E (five helpers), plus the 1990 standard scale, the pound's removal sum and s.46 read by a page reader.
+- Steps 3 to 5: economy_pass.py with its deterministic and 300-seed output (sha1 6b03f2f2 for the 300-seed file).
+- Steps 6 to 9: money-figures.json (83 figures) and figures-table.md (make_figures.py); ECONOMY-PASS-2026-12.md; blueprint lines (BLUEPRINT-02 money parts, 2.9.1, RT2-18, 2.17; BLUEPRINT-03 3.4.1; BLUEPRINT-06 6.2.4), statuses (2.7.3, GD-07, FIT-G8, FIT-F24 decided), changelog; old tariff corrected in ECONOMY-DESIGN, PRICES-WAGES, SUMMARY, data/fares.json.
+- Step 10: fresh Opus reviewer from a clean clone; four must-fixes and seventeen should-fixes settled; re-check passed. reviews/ECONOMY-REVIEW-2026-12.md.
 
 ## Next
-- Step 3 to 5: build economy_pass.py (checker's corrections on, one price basis, Act I runs unpaid, car week from the ride mix, EC-05 and the fold rule modelled, T1s/T2s, 15% down over seven years, off-map holdings) and run it deterministic and over 300 seeds.
-- Steps 6 to 9: figures table (every 4b sum sourced or a balance figure), ECONOMY-PASS-2026-12.md, blueprint lines (BLUEPRINT-02 money parts, BLUEPRINT-06 Money page), tariff corrected in ECONOMY-DESIGN, PRICES-WAGES and fares.json.
-- Step 10: fresh Opus reviewer from a clean clone; ECONOMY-REVIEW-2026-12.md; tick; RECIPE lines; end row.
-
-## Files written
-- research/R-A to R-E (helpers), money_rerun.py (extracted unchanged from the re-run), check_model.py and the checker's runners (rebuilt from CHECK3-MONEY's appendix).
+- Nothing in this item. Next unticked cloud item: 5, the experience pass (queue-briefs/Q05-experience-pass.md); the advisor fires it.
+- For the advisor: EC-06's restated standard (ECONOMY-PASS section 11, item 4), the Money page's three lines (item 2).

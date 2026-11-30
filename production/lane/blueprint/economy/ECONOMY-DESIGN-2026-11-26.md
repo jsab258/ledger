@@ -137,7 +137,7 @@ For each: what it pays, what it costs, and what it does to prices, mood and loya
 
 ### EC-06 Protection
 - How it works: £5 to £15 a shop a week by what it can bear; the man on the round keeps a quarter; asking past what it can bear raises its board, thins its trade, may send the owner to the police by temper, and after three weeks he refuses and tells.
-- Standard: the round never pays more than twice the middle repeatable lever an hour at the fair rate; squeezing the street never ends the story richer than the fair round.
+- Standard: the round never pays more than twice the middle repeatable lever an hour at the fair rate; squeezing the street never leaves the player better placed than the fair round at the story's end, counting what his money has bought (a bought officer at her price), and never richer in plain money after the close (restated by the economy pass 4b, 30 Nov 2026, with its reason in ECONOMY-PASS-2026-12 section 4).
 - Test: B: the dominance check at £10 (run: £177 to £182 an hour against a middle of £182); the greed check at £40 (run: week 7 £224 against £785).
 - Source: this pass.
 
