@@ -10,7 +10,7 @@ Legend: [x] ticked with evidence; [ ] open; [!] failed or set aside (see note). 
 
 | # | Item | Owner | Inputs | Finish line | Evidence | Est. h | State |
 |---|---|---|---|---|---|---|---|
-| 1 | Part A, the build plan | cloud | the brief; blueprint; ONE-SHOT-PROMPT; helper/ | three stages placed, new stories, STAGES.csv, fresh review settled | production/lane/build-plan/REVIEW.md | done today | [ ] |
+| 1 | Part A, the build plan | cloud | the brief; blueprint; ONE-SHOT-PROMPT; helper/ | three stages placed, new stories, STAGES.csv, fresh review settled | production/lane/build-plan/REVIEW.md | done today | [x] 30 Nov |
 | 2 | Part B, the foundation pass | cloud | foundation research; the laws; G01 to G32, R01 to R23; data; one-sim goldens | eight laws written; rules ranked; shared data designed with tests; questions re-answered; fresh review | production/lane/blueprint/foundation/REVIEW.md | done today | [ ] |
 | 2b | The depth audit | cloud | helper/depth-audit run-a and run-b, check-2/CHECK2-DEPTH, IMPLICATION-DRILL, DEPTH-RESEARCH-*; paper-chaos fix groups | DEPTH-AUDIT.md (six criteria for every area, with evidence; gaps ranked); the economy depth gap logged in HIS-CATCHES.md; each build-shaping gap re-checked by meaning and given its own pass below (2b.1 to 2b.16); fresh reviewer | production/lane/blueprint/DEPTH-AUDIT.md and reviews/DEPTH-AUDIT-REVIEW-2026-12.md | 12 to 16 | [ ] |
 | 2b.1 | District key, one coordinate frame, saves with content versions | cloud (in 2b) | CHECK2-DEPTH (d)1 | adopted into BLUEPRINT-08 and BLUEPRINT.md | in 2b's review | in 2b | [ ] |
@@ -41,7 +41,7 @@ Legend: [x] ticked with evidence; [ ] open; [!] failed or set aside (see note). 
 | 10 | The measure | cloud | all questions; the shortfall list; his two combination tests; six style bots on paper | shortfall questions re-run; 40 fresh blind questions; the playthrough by six styles; the two combination tests pass with no special case | production/lane/blueprint/questions/MEASURE-2026-12.md | 6 to 8 | [ ] |
 | 11 | PC: the five deciding rows measured in the installed games (being seen first, then crowd reactions, crowd counts, a second game's walk) | PC | the measuring lane's rows | five rows solid | the PC's measuring file | PC time | [ ] |
 | 12 | PC: the graphics card and motion check (advisor 404) | PC | advisor 404 | done | the PC's file | PC time | [ ] |
-| 13 | PC: this week's decisions recorded (advisor rows 395 to 405); his rulings of 24 and 25 Nov and of 28 and 29 Nov written into RULINGS.md and canon.md on wip from his stored answers (Frank not Tom; Q12; Q19; R14; the 20:19 picks; 22:21 pad; decisions 1 to 18); DECISIONS.md entries for his 27 Nov decisions (depth follows play; every business its own board) | PC | work/CONTRADICTIONS.md; JAFAR-DECISIONS-28-29-NOV.md | RULINGS, canon and the blueprint agree on wip and lane | RULINGS.md on wip | PC time | [ ] |
+| 13 | PC: this week's decisions recorded (advisor rows 395 to 405); written into RULINGS.md on wip from his stored answers what is missing there (canon and RULINGS on wip already carry Frank, his 24 Nov rulings and advisors 383 to 395): his picks of 25 Nov 20:19 (hospital days never money; the fog line struck; speech later), the 22:21 pad ruling, and his decisions of 28 and 29 Nov (JAFAR-DECISIONS items 1 to 18); DECISIONS.md entries for his 27 Nov decisions (depth follows play; every business its own board) | PC | work/CONTRADICTIONS.md; JAFAR-DECISIONS-28-29-NOV.md | RULINGS, canon and the blueprint agree on wip and lane | RULINGS.md on wip | PC time | [ ] |
 | 14 | Stage 1's finish check fixed in advance, then the stage 1 prompt, reviewed fresh | cloud | BUILD-PLAN.md section 2; all ticks above; the fix list | the finish check written (stories, guards, signature moments, 7.1 bars, experience measures, the chaos-play check with seven temperaments and 15 invented schemes each, regression table, style bots, blind questions); the prompt written and reviewed | production/lane/STAGE-1-PROMPT.md and its review | 3 to 4 | [ ] |
 
 Totals (estimate): cloud items 2b to 10 and 14, about 83 to 104 hours; Parts A and B done in today's job.
@@ -51,5 +51,8 @@ Under item 14 (his point, 17:00 27 Nov): the chaos-play check in the built game,
 Not in this queue (by the cut-off rule): content-only gaps go to the loops (production/lane/build-plan/work/HELPER-STATE.md lists them: D8, D9, both depth runs' content lists, route leads per job, owed lines).
 
 ## Notes
+
+- Item 14 needs every item above it ticked, PC items 11 to 13 included. The job that ticks the last open item above 14 (cloud or PC) fires item 14's brief; if a PC item is last, the advisor fires it.
+- A cloud job that stops at the weekly line does not fire the next one. After the Monday 13:00 reset the advisor re-fires the stopped item's brief (it resumes from its folder's STATE.md).
 
 - The GTA VI check's own files (211 things against 1,774 questions) were not in any folder the build-plan job could reach; only the outcome and the nine fitting gaps are in the brief. The advisor holds them; item 3 works from the nine.

@@ -4,7 +4,11 @@
 
 Authority order used: canon.md; his rulings (RULINGS.md, then JAFAR-DECISIONS-28-29-NOV.md, which is newer and outranks the older lines it names); the story lane's files; the blueprint (chapters 01 to 12, data/, combat/); helper files. Within one rank the newer source wins.
 
-## A finding that bears on every item
+## Correction (the build-plan job, 30 Nov, after the fresh review)
+
+This helper read canon.md and RULINGS.md from a stale local copy, not the wip branch as it stands (30 Nov 04:24). On wip, canon and RULINGS already carry the rename to Frank Nowak, his 24 Nov rulings and advisors 383 to 395. What is truly missing on wip: his picks of 25 Nov 20:19 (hospital days never money, the fog line, speech later), the 22:21 pad ruling, his 27 Nov decisions and his rulings of 28 and 29 Nov. Every settlement below stands; only the finding that follows is narrowed to that list.
+
+## A finding that bears on every item (narrowed by the correction above)
 
 RULINGS.md and canon.md as they stand on wip-ref (last touched 24 Nov 13:10) hold none of the rulings of 24 and 25 November that the blueprint cites as "RULINGS on wip, his decisions page": not the rename to Frank, not Q12, Q19 or R14, not the evening picks of 25 Nov 20:19. DECISIONS.md on wip-ref has nothing after 25 Nov 14:45 about them either. The blueprint, the story lane's binding brief (story/paper/PAPER-BRIEF.md), the keeper log and the build-plan brief all quote them consistently, with advisor numbers and times. So I treat them as his rulings (answers stored on his page), but they are not yet written where CLAUDE.md says rulings live. The PC builder's first job from this file is to copy every one of them into RULINGS.md on wip, each from its stored answer on his page (RULINGS 4 Nov: an answer counts with his_answer or the advisor quoting his pick and time; a canon change needs his_answer itself). Only a ruling with no stored answer goes back to him.
 

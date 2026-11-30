@@ -74,3 +74,16 @@ What I would put instead (estimates, not measured): stories at 75 to 120 minutes
 - The rulings not written on the PC's branch: partly wrong (must-fix 8).
 - "21 of the 23 candidate rules": the CSV has 24 candidate-rule rows (21 in stage 1). "22 systems in src/game": the log says 21. Small, but every number in the top should come from the files.
 - "Yours to decide: nothing today" holds: nothing found here needs him; all of the above is settled by his rulings or is the plan's own consistency.
+
+## Settled (the build-plan job, 30 Nov)
+
+All eight must-fixes taken into BUILD-PLAN.md and STAGES.csv the same day:
+1. Stage 1 re-ordered: S01, S02, S04, N05, S05, S03, N01, N02, S06, S07, N03, S08, N04, S09, N06. The story pass (queue item 6) rewrites S03's and S04's Start lines and names the first-evening scene that carries "a choice and a deed within 20 minutes"; the finish line checks the bar.
+2. S13's third run moves to stage 3 after S29; CS-16 set to stage 3.
+3. CS-33, 1.6.2, WI-P05, R04, WI-P03 and G29 brought to stage 1, light.
+4. The counter lift (1.6.13) and the coat slot (GV-02) built light in stage 1 so SM-01 is played; SM-09 moved to stage 3. Also GV1 to stage 1 light, 4.5.2 to the Unreal track, 1.6.15 to stage 1 light, TP-R marked ruled; the five ids with two stages given one.
+5. Thresholds frozen as numbers when queue item 14 is written, before any building; blind questions pass at 90% answered well or partly with none contradicted; the reviewer passes with no open must-fix; at most two fix rounds, together no more than a quarter of the stage's hours, then no-go and to him.
+6. Stages 2 and 3 re-run every earlier stage's stories twice in their finish line; the hours carry it.
+7. Hours re-stated on 75 minutes a story as the floor: stage 1 41 to 64 h, stage 2 51 to 84 h, stage 3 40 to 65 h, about 130 to 210 h in all (the reviewer's figures).
+8. The top corrected: Frank is already in canon and RULINGS on wip; queue item 13 narrowed to what is missing there.
+Also: stage 2's start column copied from the stories' own Start lines; stage 3's span starts in week two; N06 is the whole pad run; the 11 wrong reuse lines in the sample corrected and the column marked as a first pointer that each stage prompt has the builder confirm; SM-02's "S13" corrected to S08; the top's counts taken from the files. The helpers' first readings of canon and RULINGS used a stale copy of the wip branch; the settlements in work/CONTRADICTIONS.md are unaffected (each rests on his rulings as quoted), and its note on the missing rulings is corrected at its top.
