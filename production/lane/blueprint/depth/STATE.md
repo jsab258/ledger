@@ -4,10 +4,9 @@ Started 30 Nov 2026 14:17 by the job runner (brief production/lane/queue-briefs/
 
 Newest allowance reading: 3% about 14:00 30 Nov (builder row); the week's line about 90%.
 
-Done: step 3 (DEPTH-AUDIT.md section 1, the table of 39 areas); step 4 (STEP4-DRILL-PART1 and -PART2); step 5 (STEP5-RECHECK-B and -C). Earlier: step 1 (STEP1-CHECK2-REVIEW.md: no verdict overturned; 6 must-fixes, 10 should-fixes, set as starting states); step 2 (STEP2-SOURCES.md: the 1982 Act, Rent Act 1977, Housing Act 1988, wound reporting, underletting, SI 1990/1359, the runs' 31 web sources (24 reached), map.json read).
+Done: all twelve steps. Item 2b and sub-items 2b.1 to 2b.18 ticked in DESIGN-QUEUE.md (30 Nov). Evidence: DEPTH-AUDIT.md; reviews/DEPTH-AUDIT-REVIEW-2026-12.md (pass; parts 1 and 2 and the re-check beside it).
 Running: nothing.
-Next: step 6, the gaps ranked and the queue rows; then 7 (HIS-CATCHES), 8 (2b.17), 9 (adoption 2b.1 to 2b.16 and 2b.18).
+Next: queue item 3 (this week's inputs folded in), fired by this job.
+Size: the item was about as big as its brief said; it ran in about 3 hours of session time with about twenty helpers (an estimate).
 
-Areas added in step 3 beyond CHECK2-DEPTH's 33 (from the blueprint groups and Part A's systems): P1 the place and the map (BLUEPRINT-04); P2 seeing and hearing (the sight and sound map, the seven slots, the ladder); P3 things (objects with owners and facts, evidence, bodies, G13); P4 fire (G18); P5 outside bodies (bank, council, insurer, hospital, Customs, R13); P6 people's minds (the five temper dials, the brain level 2.14).
-
-Files written: this file; STEP1-CHECK2-REVIEW.md; STEP2-SOURCES.md.
+Files written: STATE.md; STEP1-CHECK2-REVIEW.md; STEP2-SOURCES.md; STEP4-DRILL-PART1.md, STEP4-DRILL-PART2.md; STEP5-RECHECK-B.md, STEP5-RECHECK-C.md; adopt/BRIEF.md and A1 to A9 (the edits applied); ../DEPTH-AUDIT.md; ../reviews/DEPTH-AUDIT-REVIEW-PART1.md, -PART2.md, DEPTH-AUDIT-RECHECK.md, DEPTH-AUDIT-REVIEW-2026-12.md. Changed: BLUEPRINT.md, BLUEPRINT-01, -02, -03, -06, -07, -08, -09, -11, -12, the changelog and status; foundation/FOUNDATION.md (B.8) and TESTS.md; data map.json, places.json, schemas.json, tools/build_map.py, tools/make_schemas.py; economy/ECONOMY-DESIGN-2026-11-26.md; build-plan/NEW-STORIES.md (N10); premortem/HIS-CATCHES.md; DESIGN-QUEUE.md; RECIPE.md.
