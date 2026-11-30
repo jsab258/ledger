@@ -39,3 +39,16 @@ State at 19:00 Swiss: the second candidate list (titles only) gave no clean one-
 
 Method note: YouTube's results page renders in the pane only after a screenshot brings it forward (javascript alone saw an empty page three times). Title searches give mostly shorts, montages and GTA VI. State at 20:40: the row still has one lead (RDR2 spread in one room). The second game's lead was not found by title search in three rounds.
 - Next, a different method: a long uncut no-commentary walk through a busy KCD2 town (Kuttenberg market) or GTA V downtown in which the player commits one small deed, found by YouTube's long-video filter (over 20 minutes) with "no commentary" in the title, sheeted coarsely for a crowd, then finely around the deed.
+
+## Round 4, long-video method (30 Nov 20:53-21:00, Swiss)
+YouTube's long filter (over 20 min) with "no commentary"; coarse sheets of 12 frames across each video.
+
+| Video | What it is | Verdict |
+|---|---|---|
+| bpUqHy0kF14 (KCD2, "most wanted", 35 min) | edited with subtitles and voice; rural, a burglary at night, inventory screens | set aside: cut, no crowd |
+| vAk51fS9z0E (GTA V, one hour free roam, 70 min) | hills, countryside, a motorbike at night, a rural bar | set aside: no city, no deed |
+| 2CDo9lWS7Dg (KCD2 Kuttenberg longplay #25, 117 min, 480p) | quest dialogue, a square at 686 s, cellars, a torchlit night | set aside: no deed in 12 frames; 2 h at 10-minute spacing is too sparse to find one |
+| EVqoYv4U2IA (RDR2 Annesburg lawmen, 92 min) | a fixed shootout against lawmen, wanted from start to end | set aside: no townsfolk, no settle |
+| Result lists (KCD2 crime and guards; GTA V downtown on foot) | ambient walks without deeds, GTA VI, other games | no candidate |
+
+State at 21:00: still one lead (RDR2 spread in one room). The long-video method failed its first round: long uncut videos are either deed-free walks or missions, and coarse sheets cannot find a deed's minute. Next try, a different method: a longplay's chapter list or timestamped comments naming a deed in town (a fistfight, a theft, a pickpocket caught), then a fine sheet there.

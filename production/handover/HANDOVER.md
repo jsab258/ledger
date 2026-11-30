@@ -2,7 +2,7 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-11-30 20:22 (the hourly run; the gate said GO, last Stopped 30 Nov 19:37)
+**Started:** 2026-11-30 20:52 (the hourly run; the gate said GO, last Stopped 30 Nov 20:42)
 
 **Next due:** the hourly start. Row 20:30 (30% at 20:22, no line ceiling since advisor 415). Page read about 20:36 (last before the stop): verdicts after 2026-11-30T19:20 UTC none; advisor after 2026-11-30T20:27:30+01:00 none (last ack 2026-11-30-2027-eff).
 **Uncommitted:** the time log lines only; the office-print PNGs and the untracked voice and approval files are not this session's, left alone.

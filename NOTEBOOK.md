@@ -3272,3 +3272,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: title searches for one deed in a busy place return shorts, montages and other games; the fixed leg crop lost the walker within half a second.
 - Evidence: production/research/lane/measurements/rdr2-cadence-review-2026-11-30.md, walk-clip-candidates-2026-11-30.md, crowd-reactions-first-reads-2026-11-30.md.
 - Tag: ANY.
+
+## 2026-11-30 21:00, finding one event inside long footage (n30-2, crowd reactions)
+- Made: a fourth search round for a second game's crowd-reaction sample; nothing usable.
+- Method (setting-free): to find a rare event (one deed in a busy place) in other people's footage, a long uncut video helps only if something points to the event's minute; coarse sheets of 12 frames over one to two hours land on dialogue and travel, almost never on a minute-long event. Find a pointer first (chapters, timestamped comments, a title naming the event), then sheet finely around it.
+- Tools: YouTube's long-video filter; tools/drills/frame_sheet.js in the built-in browser.
+- Target and check: a single deed with 30 s of crowd after it, uncut; checked by eye on the sheets.
+- Cost: about 0.15 h session.
+- Failed and why: long "no commentary" videos split into deed-free ambient walks and mission playthroughs; the one crime video was edited.
+- Evidence: production/research/lane/measurements/crowd-reactions-first-reads-2026-11-30.md (round 4).
+- Tag: ANY.

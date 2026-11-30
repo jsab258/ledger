@@ -98,7 +98,8 @@ canon lines it changes, and canon cites the record at those lines.
   quiet after it on every path, and if Frank took the pen for him, an amends
   lets him name the buildings again in the last week; the Landing's first gun
   fires on every path, who is hit following the night, and the old man still
-  dies of his chest before Grace's (29 November);
+  dies of his chest before Grace's, if play has not killed him first
+  (29 November; advisor 416, 30 November);
   the ending counts Ron and Sheila as friends too; Mickey's envelope holds a
   copy of the night's fares.
 - What the town calls you reads out your standing: the new owner, then Nowak, then
