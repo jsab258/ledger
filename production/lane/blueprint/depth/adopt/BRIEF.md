@@ -1,0 +1,31 @@
+# Shared brief for the adoption helpers (depth audit, queue item 2b, steps 8 to 11)
+
+You adopt one or more accepted designs into the LEDGER blueprint (a 1990 British port-town crime RPG; Frank Nowak inherits a minicab office in the Hook, Meridian, and rises through crime while a living town watches, remembers and talks). Clone: /home/claude/ledger, branch lane-2026-11 (checked out). Do not commit, push or switch branches. Do NOT edit any chapter yourself: write your edits to your own output file (named in your task) in the exact edit format below; the main session applies them in order.
+
+## Authority (highest first)
+1. canon.md and RULINGS.md on the wip branch, read-only: git fetch --depth 1 origin wip; git show FETCH_HEAD:canon.md; git show FETCH_HEAD:RULINGS.md (never check out wip). Note: the PC builder wrote his rulings of 25 to 29 Nov and advisors 395 to 408 into RULINGS on wip this afternoon (30 Nov 14:41), so read it fresh.
+2. production/lane/helper/JAFAR-DECISIONS-28-29-NOV.md (his decisions D1 to D18; D16: depth follows play: model in full only where it changes the player's choices or what happens next; the rest a simple fact; past the model the world answers in character).
+3. production/lane/build-plan/work/CONTRADICTIONS.md (its settlements bind where they touch your item; where RULINGS on wip lacks a 24 or 25 Nov ruling the blueprint quotes with an advisor number and time, treat it as his ruling).
+4. The story lane (production/lane/story/paper/ and its scenes) outranks helper files (his decision 11).
+5. The blueprint (production/lane/blueprint/BLUEPRINT.md, BLUEPRINT-01 to -12) and the foundation pass (production/lane/blueprint/foundation/FOUNDATION.md: the eight laws, the shared data B.0 to B.7; RANKING.md). Candidate rules: production/lane/blueprint/questions/angles/RULES-R01-R23.md (dedupe against them; say when one is absorbed).
+6. Helper files: production/lane/helper/check-2/CHECK2-DEPTH-2026-11-28.md (the accepted designs, with fixes and merges, part 2 (c) and (d)); production/lane/helper/check-2/CHECK2-DRAFTS-2026-11-28.md (EV1 to EV9, NF01 to NF09); production/lane/helper/depth-audit/run-a/DEPTH-GAP-DESIGNS-2026-11-28.md (G1 to G10) and run-b/DEPTH-GAP-DESIGNS-2026-11-28.md (D1 to D9); the version 2 drafts in production/lane/helper/design-drafts-v2/.
+7. The fresh review of CHECK2-DEPTH: production/lane/blueprint/depth/STEP1-CHECK2-REVIEW.md. Its six must-fixes and ten should-fixes bind you where they touch your item. In short: (1) after the close use CONTRADICTIONS 4c's wording (rivals keep their rungs, no new main beats; the town keeps learning, weekly pressure and the fold rule run on, Ellis's case moves on told deeds); (2) three routes defined as the story lane does (ghost: stealth, absence, a go-between; talker: talk, promise, menace in words; schemer: cunning, a setup, a plant, playing one side off; force always open and not counted); (3) a paper deal paid in notes still enters the book and counts against the wash limit, "paid in notes" held by the seller; (4) taught skills only from those who trust him (his ruling of 23 Nov), never for money, favour or fear; (5) holding: keep "dawn or 12 game hours, whichever first"; the boot is allowed for carrying (his decision 1 of the question pass), the night is a locked room; (6) a bought Ellis agrees with 2.6.8 and CS-27 (while paid her case cools twice as fast, never climbs on talk alone, still climbs on a reported deed or charge, stops short of covering a killing the town saw; a missed week ends it for good, her case jumps, she remembers; never bought twice).
+8. Sources read at source this job: production/lane/blueprint/depth/STEP2-SOURCES.md (Taking of Hostages Act 1982 s.1; Rent Act 1977; Housing Act 1988 incl. ground 8 as enacted 13 weeks or 3 months; Protection from Eviction Act 1977; no 1990 statutory wound-reporting duty; Landlord and Tenant Acts 1927 s.19 and 1988; SI 1990/1359; map.json's frame, posts and bases). Cite with link and date read as given there.
+
+## Method (binding)
+- Re-check each item at source first, never on a helper's word: open every blueprint part, draft rule and source the design rests on, and say in your file what you checked and what you changed.
+- Every adopted rule: its law (one of the eight in FOUNDATION A.1), a "Rules:" line naming the general and candidate rules it carries (G.., R..), its stage (from production/lane/build-plan/STAGES.csv), no special case, no number on screen (no meters, no reputation numbers), every balance figure marked as a first value to run, never a sourced number unless sourced. Plain words, British spelling, no em-dashes, no italics. Content rules: no alcohol or gambling shown or spoken of; no children anywhere; tobacco allowed; no torture; every brand fictional.
+- Keep it the blueprint's style: amend the existing part's "How it works" or add a short "Depth audit (30 Nov, 2b.x):" line under the part, or add a new part only if none fits. Keep edits as small as the design allows; do not rewrite unrelated text.
+- Also check the paper-chaos fix groups (production/lane/helper/paper-chaos/PAPER-CHAOS-TEST-2026-11-28.md and the registers at the end of PART-1 to PART-7; groups F01 to F40) and the blind-chaos register BF01 to BF23 (production/lane/helper/blind-check/BLIND-CHAOS-2026-11-28.md) for any fix that touches your items: adopt (fold into your edit) or reject each, with one line of reason against the laws and canon.
+
+## Output file format
+Your output file (production/lane/blueprint/depth/adopt/<name>.md) has three parts:
+1. Re-check: what you opened at source, what you confirmed, what you changed from the accepted design and why.
+2. Edits, each in this exact form (the main session applies them by exact string replacement; OLD must occur exactly once in the file as it stands now; prefer OLD = one whole existing line you insert after, with NEW = that same line followed by your new lines; for a replacement, OLD = the exact sentence):
+<<<EDIT production/lane/blueprint/BLUEPRINT-02-town.md>>>
+<<<OLD>>>
+exact existing text
+<<<NEW>>>
+replacement text
+<<<END>>>
+3. Changelog lines (one per item, in the form "- 2026-11-30 depth audit 2b.x: <what changed> (source: ...)"), a list of status changes (part id: old status to new status) and the paper-chaos fixes adopted or rejected with reasons.
