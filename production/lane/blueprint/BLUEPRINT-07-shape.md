@@ -391,7 +391,7 @@ What happens when the story ends: the close, credits, and whether play continues
 
 ### 7.15 After the ending
 
-- How it works: When the story ends, a short close in the town (who is where, who calls him what) plays, then the credits, then play returns in the town at the ending's state within 10 s, or the player can quit to the title. No new main beats, no new game plus; the Ledger's last page says so. The clock runs on, side stories stay open, fares, happenings, rent and the dial run as before, and rivals stay where they were.
+- How it works: When the story ends, a short close in the town (who is where, who calls him what) plays, then the credits, then play returns in the town at the ending's state within 10 s, or the player can quit to the title. The walk-out is the exception: after its full close and the credits the game goes to the title screen with every save kept, and Continue loads the last save before the first ask (his decision 10; 3.1.4; story-engine/W-THE-WALK-OUT-2026-12.md). No new main beats, no new game plus; the Ledger's last page says so. The clock runs on, side stories stay open, fares, happenings, rent and the dial run as before, and rivals stay where they were.
 - Standard: Optional presentation after the ending (ruling 23 Sep floor) Test: S: the close plays, credits roll, the player returns to a stated place; addendum rules ER-AFTER-01
 - Source: ruling 23 Sep (his ruling or canon). Designed in: DESIGN-ADDENDUM §A7 (ER-AFTER-01); GAME-DESCRIPTION-COPY-2 §33; DEFINITIONS RT2-21; RULINGS 23 Sep
 - Status: ruled (his ruling or canon). Coverage row: 7.15.
