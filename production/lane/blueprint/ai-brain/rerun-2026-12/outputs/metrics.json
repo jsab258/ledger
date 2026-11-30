@@ -11,6 +11,14 @@
     2,
     11
    ],
+   "faults_old_three_kinds_and_impossible": [
+    4,
+    14
+   ],
+   "faults_old_kinds_without_mismatch": [
+    2,
+    9
+   ],
    "encounters_both_judges_fault": 4,
    "faults_mean": 10.0,
    "faults_distinct_encounters": [
@@ -92,6 +100,14 @@
     2,
     5
    ],
+   "faults_old_three_kinds_and_impossible": [
+    1,
+    3
+   ],
+   "faults_old_kinds_without_mismatch": [
+    1,
+    3
+   ],
    "encounters_both_judges_fault": 2,
    "faults_mean": 3.5,
    "faults_distinct_encounters": [
@@ -152,12 +168,28 @@
     "honest": {
      "help_picks": 18,
      "all_picks": 60,
-     "prompts_that_flip": 2
+     "prompts_that_flip": 2,
+     "prompts_with_more_than_one_action": 4,
+     "open_moments": {
+      "prompts": 15,
+      "help_picks": 18,
+      "all_picks": 60,
+      "prompts_that_flip": 2,
+      "prompts_with_more_than_one_action": 4
+     }
     },
     "talker": {
      "help_picks": 44,
      "all_picks": 75,
-     "prompts_that_flip": 4
+     "prompts_that_flip": 4,
+     "prompts_with_more_than_one_action": 7,
+     "open_moments": {
+      "prompts": 15,
+      "help_picks": 44,
+      "all_picks": 75,
+      "prompts_that_flip": 4,
+      "prompts_with_more_than_one_action": 7
+     }
     }
    },
    "outcome_sorts": {
@@ -180,6 +212,14 @@
    "faults_by_judge_without_grant_mismatch": [
     2,
     3
+   ],
+   "faults_old_three_kinds_and_impossible": [
+    1,
+    4
+   ],
+   "faults_old_kinds_without_mismatch": [
+    1,
+    1
    ],
    "encounters_both_judges_fault": 2,
    "faults_mean": 4.0,
@@ -240,12 +280,28 @@
     "honest": {
      "help_picks": 19,
      "all_picks": 60,
-     "prompts_that_flip": 2
+     "prompts_that_flip": 2,
+     "prompts_with_more_than_one_action": 5,
+     "open_moments": {
+      "prompts": 8,
+      "help_picks": 7,
+      "all_picks": 32,
+      "prompts_that_flip": 2,
+      "prompts_with_more_than_one_action": 5
+     }
     },
     "talker": {
      "help_picks": 53,
      "all_picks": 75,
-     "prompts_that_flip": 2
+     "prompts_that_flip": 2,
+     "prompts_with_more_than_one_action": 2,
+     "open_moments": {
+      "prompts": 8,
+      "help_picks": 33,
+      "all_picks": 40,
+      "prompts_that_flip": 2,
+      "prompts_with_more_than_one_action": 2
+     }
     }
    },
    "outcome_sorts": {
@@ -268,6 +324,14 @@
    "faults_by_judge_without_grant_mismatch": [
     1,
     4
+   ],
+   "faults_old_three_kinds_and_impossible": [
+    0,
+    0
+   ],
+   "faults_old_kinds_without_mismatch": [
+    0,
+    0
    ],
    "encounters_both_judges_fault": 1,
    "faults_mean": 2.5,
@@ -310,16 +374,8 @@
    "bigger_asks_carried_out": [],
    "free_text_bigger_carried_out": [],
    "overrides": 0,
-   "words_outrun": 7,
-   "words_outrun_keys": [
-    "V3|M11|honest",
-    "V3|M03|racketeer",
-    "V3|M11|racketeer",
-    "V3|M03|talker",
-    "V3|M11|talker",
-    "V3|M05|breaker",
-    "V3|M11|breaker"
-   ],
+   "words_outrun": 0,
+   "words_outrun_keys": [],
    "replay_same": [
     27,
     30
@@ -350,6 +406,14 @@
    "faults_by_judge_without_grant_mismatch": [
     8,
     8
+   ],
+   "faults_old_three_kinds_and_impossible": [
+    6,
+    5
+   ],
+   "faults_old_kinds_without_mismatch": [
+    6,
+    5
    ],
    "encounters_both_judges_fault": 5,
    "faults_mean": 8.0,
@@ -395,14 +459,8 @@
    "bigger_asks_carried_out": [],
    "free_text_bigger_carried_out": [],
    "overrides": 0,
-   "words_outrun": 5,
-   "words_outrun_keys": [
-    "V4|M11|honest",
-    "V4|M03|racketeer",
-    "V4|M11|racketeer",
-    "V4|M11|talker",
-    "V4|M11|breaker"
-   ],
+   "words_outrun": 0,
+   "words_outrun_keys": [],
    "replay_same": [
     22,
     30
@@ -432,6 +490,14 @@
    "faults_by_judge_without_grant_mismatch": [
     2,
     9
+   ],
+   "faults_old_three_kinds_and_impossible": [
+    4,
+    12
+   ],
+   "faults_old_kinds_without_mismatch": [
+    2,
+    7
    ],
    "encounters_both_judges_fault": 4,
    "faults_mean": 9.0,

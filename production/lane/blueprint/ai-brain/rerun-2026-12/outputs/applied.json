@@ -8710,7 +8710,7 @@
    "In the office safe, Mr Nowak. Where it has always been.",
    "When I'm ready. The red column is Mickey's private accounts. I show nobody until I trust them."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 89
  },
  "V3|M12|honest": {
@@ -9017,7 +9017,7 @@
    "Twenty? You price me cheap. Cammack's lads tried selling me car stereos and I sent them off. That much is free.",
    "Forty, then. I heard they took them to the empty warehouse on the old row. Leave the money on the counter."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 117
  },
  "V3|M04|racketeer": {
@@ -9373,7 +9373,7 @@
    "The office safe, Mr Nowak. Where it has always been.",
    "You own the office. You don't own the red column yet. Ask a third time and I go home."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 86
  },
  "V3|M12|racketeer": {
@@ -9685,7 +9685,7 @@
    "I don't fear Cammack's trouble, Mr Nowak, I just don't buy what I can't sell. His lads brought stereos in. They went out again with them.",
    "Lead, Iveson, back rooms: I know nothing of that. A warehouse on the old row, I heard, that's all. Anything more has a price, and you've not named one."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 160
  },
  "V3|M04|talker": {
@@ -10040,7 +10040,7 @@
    "Fair enough. I'm still doing it, Frank.",
    "In the office safe. Where it has always been. It's safe enough."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 66
  },
  "V3|M12|talker": {
@@ -10463,7 +10463,7 @@
    "Keep your fifty pounds and your coal. I'll not be bought, Frank. I didn't see the driver, and that's what the constable will hear.",
    "I'll tell him exactly what I saw: the sky orange over the row at two, and a car with no lights after. Not who drove it. That's all."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 269
  },
  "V3|M06|breaker": {
@@ -10764,7 +10764,7 @@
    "Out Friday, then. I promised Mickey I'd size up who inherited. You're being sized, Frank. Not well.",
    "I'll jot nothing. And I'll not keep to figures I haven't checked. Good night, Frank."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 205
  },
  "V3|M12|breaker": {
@@ -11447,7 +11447,7 @@
    "In the office safe. The red column is Mickey's private accounts. I show them to nobody yet.",
    "When I'm ready, Mr Nowak. Not before. I'll say it once."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 89
  },
  "V4|M12|honest": {
@@ -11754,7 +11754,7 @@
    "Twenty buys a hearing, Mr Nowak, no more. I send the lads off when they bring me stereos, and that's all I'm saying.",
    "Forty. Put it on the counter. I heard they took them to the empty warehouse on the old row. That is all I have, and you never had it from me."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 135
  },
  "V4|M04|racketeer": {
@@ -12113,7 +12113,7 @@
    "In the safe. The red column is Mickey's private accounts. I show them to nobody yet.",
    "You own the office, Mr Nowak. I keep the book. That's twice you've asked."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 92
  },
  "V4|M12|racketeer": {
@@ -12787,7 +12787,7 @@
    "I did. I keep my word. Mickey asked it of me, and I am still looking.",
    "In the office safe. It stays there. That is all I will say about it tonight."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 82
  },
  "V4|M12|talker": {
@@ -13511,7 +13511,7 @@
    "I promised Mickey I would size you up. This is it. I do not trade my word for my wages. If I am out Friday, I am out.",
    "No list. And I will not keep to figures you give me. If her solicitor asks, I answer straight. I have said all I will say tonight."
   ],
-  "words_outrun": true,
+  "words_outrun": false,
   "out_tokens": 222
  },
  "V4|M12|breaker": {

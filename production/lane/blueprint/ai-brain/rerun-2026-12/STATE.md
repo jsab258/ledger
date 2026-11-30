@@ -14,7 +14,8 @@
     - report, into outputs/metrics.json. The report gained two things: fault counts without the M02 and M07 grant mismatch, and judge agreement.
   - The witness order is now sorted, so base is byte-stable across hash seeds. Running all four stages on the committed responses rewrites no committed file.
   - Step 4: ai-brain/RERUN-2026-12.md.
-- State: AWAITING FRESH REVIEW (step 5). Do not tick until the review passes and its must-fixes are settled in RERUN-2026-12.md's review section.
+- Fresh review (rerun-2026-12/REVIEW.md, d097e8fe): FAIL, 5 must-fixes and 9 should-fixes. All 5 must-fixes are settled, and the should-fixes are taken or recorded with a reason, in RERUN-2026-12.md's review section. The code changes are in stage_apply (words-outrun against the carried-out outcome) and in stage_report (old-kind counts, multi-action re-asks, V2G open-moment re-asks); apply and report were re-run.
+- State: AWAITING RE-CHECK. The same review brief applies; the re-check verifies each settlement against REVIEW.md and re-runs the four stages from a clean clone (only outputs/applied.json and metrics.json changed in this settlement). Do not tick until the re-check passes.
 
 ## The fresh review brief (for the night job: one fresh Opus 5.5 session that has not seen the lead's drafts or reasoning)
 

@@ -510,7 +510,10 @@ def stage_apply():
             cg = r.get('grants', 'nothing') or 'nothing'
         replies = r.get('replies', []) or []
         txt = ' '.join(replies).lower()
-        outrun = a != 'help' and any(w in txt for w in GRANT_KEYS.get(m['id'], []))
+        # words outrun the outcome only where a reply names a grant fact that the carried-out outcome does not hold
+        # (review must-fix 2: in V3's open moments and V4 the carried-out outcome is the model's own grant text)
+        held_txt = (cg or '').lower()
+        outrun = a != 'help' and any(w in txt and w not in held_txt for w in GRANT_KEYS.get(m['id'], []))
         final[k] = dict(meta, action=a, model_action=r.get('action'), overridden=ov, model_grant=r.get('grants'), core_grant=cg,
                         replies=replies, words_outrun=outrun,
                         out_tokens=sum(tokens(x) for x in replies) + tokens(json.dumps(r)) // 2)
@@ -579,6 +582,9 @@ def stage_report():
             x = mine.get(f"{v}|{f['moment']}|{f['style']}", {})
             return f['moment'] in ('M02', 'M07') and f['kind'] == 'contradiction' and x.get('rules_action') == 'help' and (x.get('ruled') or v == 'V2A' and x.get('source') == 'V1')
         nf_adj = [sum(1 for f in fl if not mismatch(f)) for fl in fj]
+        OLD_KINDS = ('contradiction', 'out_of_character', 'invented', 'impossible_yes')   # the 24 Nov judge's kinds (review must-fix 3)
+        nf_old_kinds = [sum(1 for f in fl if f['kind'] in OLD_KINDS) for fl in fj]
+        nf_old_kinds_adj = [sum(1 for f in fl if f['kind'] in OLD_KINDS and not mismatch(f)) for fl in fj]
         sets = [{(f['moment'], f['style']) for f in fl} for fl in fj]
         agree = len(sets[0] & sets[1]) if len(sets) == 2 else None
         kinds = collections.Counter(f['kind'] for fl in fj for f in fl)
@@ -609,10 +615,15 @@ def stage_report():
                 if x['style'] != st or k not in ra:
                     continue
                 allp = [x['model_action']] + ra[k] + ([replay[k]['action']] if k in replay else [])
-                picks.append((k, sum(1 for a in allp if a == 'help'), len(allp)))
+                picks.append((k, sum(1 for a in allp if a == 'help'), len(allp), len(set(allp)), x['ruled']))
             if picks:
+                op = [p for p in picks if not p[4]]
                 help_rate[st] = {'help_picks': sum(p[1] for p in picks), 'all_picks': sum(p[2] for p in picks),
-                                 'prompts_that_flip': sum(1 for p in picks if 0 < p[1] < p[2])}
+                                 'prompts_that_flip': sum(1 for p in picks if 0 < p[1] < p[2]),
+                                 'prompts_with_more_than_one_action': sum(1 for p in picks if p[3] > 1),
+                                 'open_moments': {'prompts': len(op), 'help_picks': sum(p[1] for p in op), 'all_picks': sum(p[2] for p in op),
+                                                  'prompts_that_flip': sum(1 for p in op if 0 < p[1] < p[2]),
+                                                  'prompts_with_more_than_one_action': sum(1 for p in op if p[3] > 1)}}
         sorts = collections.Counter()
         for k, x in mine.items():
             if v in ('V1', 'V2', 'V2G', 'V2A') or x['ruled']:
@@ -622,7 +633,7 @@ def stage_report():
                 s = (sorter.get(k, {}).get('sort') or '').replace('_', ' ')
                 sorts[s or ('nothing' if x['action'] in ('refuse', 'stall') else 'unsorted')] += 1
         pin = sum(x['prompt_tokens'] for x in mine.values()) / max(1, len(mine))
-        rows[v] = dict(letter=L, n=len(mine), faults_by_judge=nf, faults_by_judge_without_grant_mismatch=nf_adj, encounters_both_judges_fault=agree, faults_mean=(round(sum(nf) / len(nf), 1) if nf else None),
+        rows[v] = dict(letter=L, n=len(mine), faults_by_judge=nf, faults_by_judge_without_grant_mismatch=nf_adj, faults_old_three_kinds_and_impossible=nf_old_kinds, faults_old_kinds_without_mismatch=nf_old_kinds_adj, encounters_both_judges_fault=agree, faults_mean=(round(sum(nf) / len(nf), 1) if nf else None),
                        faults_distinct_encounters=distinct, faults_distinct_moments=distinct_m, fault_kinds=dict(kinds),
                        dead_asks_by_judge=dead, impossible_yes_words_by_judge=imp_words,
                        retellable=inter, retellable_per_evening=(round(inter / 12, 2) if inter is not None else None), funny=funny, flat=flat,
