@@ -1,0 +1,120 @@
+id,kind,kit_role,band,level,brain_tier,fallback_role_today (to become seats)
+ada_vane,principal,pensioner,poor,1,core,
+ahmed_rashid,minor,shopkeeper,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+aidan_keogh,minor,professional,comfortable,1,minor,
+alan_sowerby,minor,office_clerk,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+albert_suggitt,regular,pensioner,poor,1,supporting,
+alf_garside,minor,dock_hand,common,1,minor,guns come the other three ways (RT2-05)
+alison_sedman,principal,reporter,common,1,core,
+anthony_raine,minor,professional,comfortable,1,minor,"the role passes to another of the same trade, or the thread closes"
+arthur_brigham,minor,shopkeeper,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+arvids_ozols,minor,seaman,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+barry_coult,rival_man,crew_man,common,1,supporting,his head's next man
+bernard_gill,minor,trader,common,1,minor,cars come from a man selling one (RT2-05)
+beryl_wood,minor,laundry_worker,poor,1,minor,
+bill_huxtable,minor,dock_hand,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+brenda_laverack,regular,food_keeper,common,1,supporting,
+brendan_walsh,principal,cleric,poor,1,core,
+carol_ellis,principal,detective,common,1,core,
+christine_pickering,regular,office_clerk,common,1,supporting,
+clive_ackroyd,minor,cab_driver,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+colin_mastin,regular,dock_hand,common,1,supporting,"the role passes to another, or the thread closes"
+craig_fewson,rival_man,crew_man,common,1,supporting,the oldest of Danny's men takes the ladder
+cyril_pashby,minor,pensioner,poor,1,minor,
+danny_cammack,principal,head,comfortable,1,core,"Craig Fewson takes his ladder at the same rung, his key and his grudge"
+darren_milner,principal,casual,poor,1,core,"his tips come through Pauline's radio talk and the caff, his debt closed"
+dawn_pybus,regular,office_clerk,common,1,supporting,
+dennis_iveson,regular,trader,comfortable,1,supporting,
+derek_hebblewhite,officer,customs_officer,common,1,supporting,another VAT officer sent from town; the inspection runs on (STORY-FRAME 5 Act III never depends on one killable person)
+dobson,minor,food_keeper,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+doreen_harland,regular,laundry_worker,poor,1,supporting,
+dorothy_kirkup,minor,pensioner,poor,1,minor,
+dougie_saltmarsh,rival_man,crew_man,common,1,supporting,his head's next man
+douglas_fenwick,officer,customs_officer,common,1,supporting,another officer from the station
+eddie_birtwhistle,minor,dock_hand,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+edith_stockill,regular,office_clerk,common,1,supporting,
+edna_coulson,minor,night_worker,poor,1,minor,
+eileen_crabtree,minor,tradesman,common,1,minor,
+eric_tharratt,minor,manager,comfortable,1,minor,"Malcolm Ruddock, his deputy, holds the contract (RT2-05)"
+ernest_shillito,minor,shopkeeper,common,1,minor,
+frank_nowak,principal,authored,authored,1,player,
+gary_mawer,regular,tradesman,common,1,supporting,"the role passes to another, or the thread closes"
+geoffrey_agar,principal,head,comfortable,1,core,
+george_cammidge,minor,shopkeeper,common,1,minor,
+gerald_thwaite,minor,pensioner,common,1,minor,
+gordon_leckenby,regular,dock_hand,common,1,supporting,"the role passes to another, or the thread closes"
+grace_rinaldi,regular,food_keeper,common,1,supporting,
+graham_wardell,officer,detective,common,1,supporting,another officer from the station
+hal_metcalfe,regular,shopkeeper,common,1,supporting,
+harold_stead,minor,pensioner,poor,1,minor,
+harry_holt,minor,trader,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+ian_megginson,regular,tradesman,common,1,supporting,"the role passes to another, or the thread closes"
+irene_lowther,regular,laundry_worker,poor,1,supporting,
+janet_lumb,minor,night_worker,poor,1,minor,
+jason_pinder,rival_man,crew_man,common,1,supporting,his head's next man
+jimmy_raw,minor,dock_hand,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+joe_cairns,minor,shopkeeper,common,1,minor,
+joyce_ellerby,minor,food_keeper,common,1,minor,
+julie_kettlewell,regular,casual,poor,1,supporting,
+june_suddaby,principal,visitor,common,1,core,
+karen_grummitt,regular,office_clerk,common,1,supporting,
+kathleen_moran,minor,household_help,poor,1,minor,
+keith_garbutt,principal,head,comfortable,1,core,no reads and no truce
+ken_swales,minor,dock_hand,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+kenny_varley,rival_man,crew_man,common,1,supporting,his head's next man
+kevin_needham,firm,cab_driver,common,1,supporting,a car short until a driver is hired
+kieran_rourke,regular,customs_officer,common,1,supporting,"the role passes to another, or the thread closes"
+lee_drewery,regular,casual,poor,1,supporting,"the role passes to another, or the thread closes"
+leonard_askew,minor,office_clerk,common,1,minor,letters by post (RT2-05)
+leslie_cotterill,regular,tradesman,common,1,supporting,"the role passes to another, or the thread closes"
+lily_tang,regular,food_keeper,common,1,supporting,
+maggie_firth,minor,food_keeper,common,1,minor,
+malcolm_ruddock,minor,manager,comfortable,1,minor,"the role passes to another of the same trade, or the thread closes"
+mandy_calvert,regular,pawn_counter,common,1,supporting,
+margaret_lofthouse,minor,office_clerk,common,1,minor,
+mark_billany,rival_man,crew_man,common,1,supporting,his head's next man
+maureen_jensen,principal,head,comfortable,1,core,
+neil_screeton,minor,dock_hand,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+neville_kaye,minor,trader,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+nora_cronin,regular,household_help,poor,1,supporting,
+norman_dent,regular,night_worker,poor,1,supporting,"the role passes to another, or the thread closes"
+old_firm_man,minor,crew_man,common,1,minor,the landing stands empty until the highest rival fills it (STORY-FRAME 5 Act IIa)
+pat_stainton,regular,laundry_worker,poor,1,supporting,
+pauline_kitching,firm,dispatcher,common,1,supporting,
+pc_ackrill,officer,constable,common,1,supporting,another officer from the station
+pc_haigh,officer,constable,common,1,supporting,a constable from town
+pc_ibbotson,officer,constable,common,1,supporting,the second constable takes his beat from the next night (RT2-05)
+peart,minor,shopkeeper,common,1,minor,
+peter_tang,regular,food_keeper,common,1,supporting,Lily keeps the takeaway; Mickey's Friday ends (side story 4)
+phil_rawling,minor,tradesman,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+philip_danby,principal,visitor,poor,1,core,that friendship ends
+ray_spink,rival_man,crew_man,common,1,supporting,his head's next man
+rita_welburn,regular,pawn_counter,comfortable,1,supporting,
+rodney_usher,minor,dock_hand,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+ron_kirby,principal,cab_driver,common,1,core,Ron's asks come by the old firm's man at the office door (RT2-05)
+sandra_newbould,minor,night_worker,poor,1,minor,
+sgt_bellwood,officer,custody_sergeant,common,1,supporting,another custody sergeant from town
+shane_boddy,rival_man,crew_man,common,1,supporting,his head's next man
+shaun_hewson,regular,tradesman,common,1,supporting,"the role passes to another, or the thread closes"
+sheila_dunn,principal,bookkeeper,common,1,core,
+sid_bulmer,minor,trader,common,1,minor,
+simon_ombler,rival_man,professional,comfortable,1,supporting,the agents' senior partner's letters come by post
+stan_pickles,minor,tradesman,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+stanley_hirst,regular,pawn_counter,common,1,supporting,
+stathers,rival_man,crew_man,common,1,supporting,the Widow takes the gate herself; her next man is Mark Billany
+steve_brannigan,rival_man,crew_man,common,1,supporting,his head's next man
+susan_coverdale,regular,customs_officer,common,1,supporting,
+sylvia_rennison,regular,shopkeeper,common,1,supporting,
+tadeusz_wrona,minor,shopkeeper,common,1,minor,
+ted_tindall,minor,seaman,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+terence_bould,minor,seaman,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+terry_hodgson,firm,cab_driver,common,1,supporting,a car short until a driver is hired
+tony_marsden,minor,seaman,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+tracey_scarth,regular,laundry_worker,poor,1,supporting,
+trevor_garton,officer,constable,common,1,supporting,the second constable
+victor_tasker,minor,manager,comfortable,1,minor,
+vince_lazenby,minor,shopkeeper,common,1,minor,"the role passes to another of the same trade, or the thread closes"
+wayne_harrison,regular,pawn_counter,common,1,supporting,"the role passes to another, or the thread closes"
+wes_akers,rival_man,crew_man,common,1,supporting,his head's next man
+wilf_hardcastle,minor,pensioner,poor,1,minor,
+winifred_duggleby,regular,pensioner,poor,1,supporting,

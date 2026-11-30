@@ -1,0 +1,25 @@
+55 people along Quay Street; 41 hold at least one of the week's deeds.
+distinct readings (five values): 36; distinct sets of words at 0.5 or more: 10
+    7 read Frank as: feared, trusted, cruel, generous
+    7 read Frank as: feared, cruel, generous
+    5 read Frank as: generous
+    5 read Frank as: feared
+    5 read Frank as: nothing yet (every word under 0.5)
+    4 read Frank as: feared, generous
+    4 read Frank as: cruel, generous
+    2 read Frank as: feared, cruel
+    1 read Frank as: feared, trusted, generous
+    1 read Frank as: feared, trusted
+side by side (feared trusted quiet cruel generous; deeds held as index:confidence):
+  ada_vane           0.50 0.50 0.00 1.00 1.00   0:1.0 1:1.0 3:1.0 4:1.0 5:1.0 6:1.0
+  peart              0.56 0.50 0.00 1.00 1.00   0:1.0 1:1.0 3:1.0 4:0.64 5:1.0 6:1.0
+  rita_welburn       0.84 0.50 0.00 1.00 1.00   0:1.0 1:1.0 2:0.512 3:1.0 4:1.0 6:1.0
+  wayne_harrison     0.88 0.40 0.00 1.00 1.00   0:1.0 1:1.0 2:0.64 3:0.8 4:1.0 6:1.0
+  lee_drewery        0.77 0.32 0.00 0.80 0.64   0:0.8 1:0.64 2:1.0 3:0.64 4:0.8 5:1.0 6:0.8
+  ron_kirby          0.80 0.40 0.00 1.00 0.64   0:1.0 1:0.64 2:0.8 3:0.8 4:1.0 5:0.8 6:1.0
+  sheila_dunn        0.80 0.40 0.00 1.00 0.41   0:1.0 1:0.41 2:0.8 3:0.8 4:1.0 5:0.8 6:1.0
+  darren_milner      0.53 0.40 0.00 0.80 0.80   0:0.8 1:0.8 2:0.8 3:0.8 4:1.0 5:1.0 6:0.8
+  brenda_laverack    0.85 0.26 0.00 1.00 0.64   0:1.0 1:0.64 3:0.512 4:0.64 6:1.0
+  kevin_needham      0.87 0.32 0.00 1.00 0.64   0:1.0 1:0.64 2:1.0 3:0.64 4:1.0 5:0.8 6:1.0
+  mandy_calvert      0.88 0.50 0.00 1.00 1.00   0:1.0 1:1.0 2:0.64 3:1.0 4:1.0 6:1.0
+  tadeusz_wrona      0.00 0.00 0.00 0.00 0.00   

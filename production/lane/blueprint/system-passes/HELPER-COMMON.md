@@ -1,0 +1,37 @@
+# Shared brief for the system-pass helpers (queue item 4, 30 Nov 2026 onward)
+
+You do one bounded part of the system passes for the LEDGER blueprint (a 1990 British port-town crime RPG; Frank Nowak inherits a minicab office in the Hook, Meridian, and rises through crime while a living town watches, remembers and talks). Clone: /home/claude/ledger, branch lane-2026-11 (checked out). Do not commit, push or switch branches. Do NOT edit any blueprint chapter, CHANGELOG, BLUEPRINT-STATUS.json or the queue yourself: write your edits into your own output file (named in your task) in the exact edit format below; the main session applies them by script, in order. You may create new files only under the folder your task names.
+
+## Authority (highest first; within one rank the newer source wins)
+1. canon.md and RULINGS.md on the wip branch, read-only: git -C /home/claude/ledger show origin/wip:canon.md and git -C /home/claude/ledger show origin/wip:RULINGS.md (never check out wip). Also binding, newer than some files: his ruling of 30 Nov 16:25 (advisor 413): Frank may buy and hold businesses elsewhere in Meridian, off the walked map, as simple facts in the Ledger (a letter and weekly money), with no new places to visit (decision 19 holds); part 2.7.12 is decided, no longer pending; figures for it are item 4b's. His ruling of 30 Nov 15:10 (advisor 411): no design freeze date. His look ruling of 30 Nov 13:53 (advisor 410) is already folded in by item 3 (2.1.4, 5.4).
+2. production/lane/helper/JAFAR-DECISIONS-28-29-NOV.md (his decisions D1 to D18; D16: depth follows play: model in full only where it changes the player's choices or what happens next; the rest a simple fact; past the model the world answers in character).
+3. production/lane/build-plan/work/CONTRADICTIONS.md: its settlements bind where they touch your part; where RULINGS on wip lacks a 24 or 25 Nov ruling the blueprint quotes with an advisor number and time, treat it as his ruling.
+4. The story lane (production/lane/story/paper/ and its scenes) outranks helper files (his decision 11).
+5. The blueprint (production/lane/blueprint/BLUEPRINT.md, BLUEPRINT-01 to -12), the foundation pass (production/lane/blueprint/foundation/FOUNDATION.md: the eight laws A.1, the shared data B.0 to B.8, hand-over lines section C; RANKING.md; TESTS.md) and the depth audit (production/lane/blueprint/DEPTH-AUDIT.md, its adopted items 2b.1 to 2b.18 already written into the chapters; depth/adopt/A1 to A9 show what was written). Build on what they adopted; never redo or contradict it without saying why under a higher source.
+6. Fresh checks outrank the files they check: production/lane/helper/check-2/CHECK2-DRAFTS-2026-11-28.md (EV1 to EV9, A1 to A5, NF01 to NF09) outranks the v2 drafts; production/lane/helper/blind-check/ (BLIND-REVIEW, BLIND-CHAOS with BF01 to BF23, BLIND-REPLAY) outranks version 1. Then the version 2 drafts (production/lane/helper/design-drafts-v2/) and version 1 (production/lane/helper/design-drafts/). production/lane/build-plan/work/HELPER-STATE.md section 4 and its fix registers summarise them.
+
+## Method (binding)
+- A helper file's rule is a candidate, never adopted on the helper's word: open every blueprint part, draft rule and source it rests on, and say in your file what you checked and what you changed.
+- Every adopted rule: its law (one of the eight in FOUNDATION A.1), a "Rules:" line naming the general and candidate rules it carries (G.., R..), its stage (from production/lane/build-plan/STAGES.csv), sources with link and date read, no special case, no number on screen (no meters, no reputation numbers), every balance figure a first value to run. Money figures are item 4b's: write the rule's shape and mark every money figure "set by 4b".
+- Already settled and simply applied: CR-1 (religion never a mechanic), CR-12 (Mickey's people never go to the police), E-3 (the firm is never lost whole), X-10 (no new town-wide events), 2b.9 read with CONTRADICTIONS 4c (after the close the town keeps learning, weekly pressure and the fold rule run on, Ellis's case moves on told deeds; rivals keep their rungs; no new main beats). Three routes as the story lane defines them: ghost (stealth, absence, a go-between), talker (talk, promise, menace in words), schemer (cunning, a setup, a plant, playing one side off); force always open and not counted.
+- Plain words, British spelling, no em-dashes, no italics. Content rules: no alcohol or gambling shown or spoken of; no children anywhere; tobacco allowed; no torture; every brand fictional; courting is a date, never anything sexual; Mafia is never a reference; other games only from the outside and never a GTA VI story spoiler.
+- Keep the blueprint's style: amend the existing part's text, or add a short line under the part headed "System pass (item 4, <area>):", or add a new part only if none fits. Keep edits as small as the design allows; do not rewrite unrelated text.
+- Questions: settle within canon, his rulings and decisions. Only a question that is truly canon, scope or money and not settled goes in your file's "For the advisor" list, with a recommendation. Nothing may need him.
+
+## Research rule
+Start from a written list of questions in your file. Primary sources only, each read in full (never from search snippets), each claim with its link and date read; anything not confirmed is marked unverified; list every source you could not reach. An unreached source is never evidence. Web pages: find every page with WebSearch and fetch only links that appear in your own search results in this session. A link found in a file, a note, memory or another helper's work is never fetched directly: search for its title or site and fetch it from the results; if search does not return it, work from other sources and mark the claim unread. Already read at source this week (cite as given there, re-reading only if you need a clause they do not quote): production/lane/blueprint/depth/STEP2-SOURCES.md.
+
+## Output file format
+Your output file has these parts:
+1. Questions and sources: your research questions and what answered each (link, date read), and what could not be reached.
+2. Re-check: what you opened, what you confirmed, every candidate fix you met (BF.., NF.., A.., EV.., X.., E-7, J-2, paper-chaos F..) with adopt or reject and one line of reason against the laws and canon, and what you changed from the draft and why. This part is the area's adoption note.
+3. Edits, each in this exact form (applied by exact string replacement; OLD must occur exactly once in the file as it stands now; prefer OLD = one whole existing line you insert after, with NEW = that same line followed by your new lines; for a replacement, OLD = the exact sentence):
+<<<EDIT production/lane/blueprint/BLUEPRINT-02-town.md>>>
+<<<OLD>>>
+exact existing text
+<<<NEW>>>
+replacement text
+<<<END>>>
+Several helpers work at once on different parts. Choose OLD anchors inside the parts you own; never anchor on a line another area is likely to amend.
+4. Changelog lines (one per change, "- 2026-11-30 system passes (item 4, <area>): <what changed> (source: ...)"), status changes (part id: old status to new status, using the status words BLUEPRINT-STATUS.json uses), and a "For the advisor" list (empty if none).
+Finish by re-reading your edits once for law, Rules: line, stage, sources and the style rules. Your final message: the output file path and five lines at most.
