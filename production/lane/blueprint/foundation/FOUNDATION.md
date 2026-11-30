@@ -82,7 +82,7 @@ Records.
 |---|---|---|---|---|
 | Thing | thing_id | string | build, or the Core when play makes one | never reused |
 | | kind | kinds-table id | build | the kinds table says size class (pocket, coat, one hand, two hands, body, car), value band default and whether the kind is tracked |
-| | owner | party | exchange rules only (law 4: sale, gift, inheritance by R14, seizure by a court) | party = person, business, public body (the council, British Telecom, the Royal Mail), estate of a dead person, or none; empty means the owner of the place it sits in (F1.02) |
+| | owner | party | exchange rules only (law 4: sale, gift, inheritance by R14, seizure by a court) | party = person, business, public body (the council, the telephone company, the post office; their fictional names owed by the brand bible), estate of a dead person, or none; empty means the owner of the place it sits in (F1.02) |
 | | where | one of: carried(person, slot), in(container), at(district, node, x, y), water(district, x, y), destroyed(deed) | act rules only (take, put down, hide, plant, give, search, throw, burn) | one field, so a search reads one chain (1.6.9, T1); slots: hand, coat one, coat two, worn, holdall, pocket |
 | | marks | 0 to 3 mark ids | build, or the act that marks it (a dent, initials scratched, a serial filed off) | G11's mark slots; zero marks is a plain thing |
 | | value_band | low, middling, dear | build (price book) | |
