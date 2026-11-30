@@ -7,9 +7,9 @@
 
 A straight line from 0% at Monday's 13:00 reset to 90% at the next Monday's 07:00, the last 10% kept for Monday morning.
 The reading comes from the session's usage tool (Weekly all models), which a script cannot read. Up to 3 points ahead:
-full work up to the line plus 25 (his ruling of 30 Nov 17:12, advisor 414, replacing 7 and 10 Nov's +3 and +6). More
-than 25 ahead: no new token-heavy work (card and processor jobs excepted). At 88% before Monday 07:00 every session
-stops: the last part of the week stays his. Behind it: full pace within his rules. Monday 07:00 to 13:00: full pace.
+since his ruling of 30 Nov 19:42 (advisor 415, replacing 414's line plus 25 and 88%): full pace with no line-based
+ceiling and no slowing; the line is shown for information only. Past 70% the row says so; at 80% all LEDGER work
+stops until the Monday 13:00 reset (tools/fresh_gate.py holds the hourly start).
 """
 import datetime
 import json
@@ -125,8 +125,10 @@ def non_fable(percent, fable, shape=None):
 
 # HIS RULING OF 30 NOV 17:12 (advisor 414): 'let it run ahead': the PC runs to the line plus 25, as the cloud jobs do;
 # every session stops at 88% before Monday 07:00.
-AHEAD_LIMIT = 25.0
-STOP_88 = 88.0
+AHEAD_LIMIT = 25.0   # void since advisor 415 (30 Nov 19:42); kept for old readers
+STOP_88 = 88.0       # void since advisor 415
+STOP_80 = 80.0       # his ruling of 30 Nov 19:42 (advisor 415): all LEDGER work stops at 80% until the Monday reset
+SAY_70 = 70.0        # the row says plainly when the reading passes 70%
 
 
 def verdict(now, percent, shape=None, fable=None):
@@ -159,16 +161,16 @@ def verdict(now, percent, shape=None, fable=None):
         what = ("ABOVE THE CEILING: the lane stops first; still above at the next row, start nothing new"
                 if percent > ceiling else "under the ceiling: Kiln first, work within his rules")
         return "pace: %.0f%% against the line's %.1f%%, %+.1f points; ceiling %.1f%%; %s" % (percent, line, ahead, ceiling, what)
-    if line >= 90.0 and not double_for(now, read_shape() if shape is None else shape):
-        what = "full pace: Monday morning, the last 10% shared with him"
-    elif percent >= STOP_88:
-        what = "AT 88%: every session stops before Monday 07:00; the rest of the week is his"
-    elif ahead > AHEAD_LIMIT:
-        what = "more than 25 ahead: no new token-heavy work (card and processor jobs excepted); finish the item in hand"
+    # HIS RULING OF 30 NOV 19:42 (advisor 415): no line ceiling, no helper cap for pace, no slowing; all LEDGER work
+    # stops at 80% until the Monday 13:00 reset; the row says so when the reading passes 70% and when it reaches 80%.
+    if percent >= STOP_80:
+        what = "AT 80%: all LEDGER work stops until the Monday 13:00 reset (advisor 415); say so in the row"
+    elif percent > SAY_70:
+        what = "past 70%: full pace, say so in the row; all work stops at 80% (advisor 415)"
     elif ahead > 0:
-        what = "up to 25 ahead: full work, helpers as the order allows"
+        what = "full pace, no line ceiling (advisor 415); stop at 80%"
     else:
-        what = "behind the line: full pace within his rules"
+        what = "behind the line: full pace (advisor 415); stop at 80%"
     return "pace: %.0f%% against the line's %.1f%%, %+.1f points; %s" % (percent, line, ahead, what)
 
 
@@ -200,11 +202,11 @@ def selftest():
         ("Monday 07:00, 90", abs(line_at(datetime.datetime(2026, 11, 9, 7, 0)) - 90) < 0.01, True),
         ("Monday 12:00 stays 90", abs(line_at(datetime.datetime(2026, 11, 9, 12, 0)) - 90) < 0.01, True),
         ("behind", "behind" in verdict(fri, 50), True),
-        ("2 ahead", "full work" in verdict(fri, 60), True),
-        ("20 ahead: full work (advisor 414)", "full work" in verdict(fri, 78), True),
-        ("27 ahead: no new token-heavy work", "token-heavy" in verdict(fri, 85), True),
-        ("88% before Monday 07:00: stop", "AT 88%" in verdict(datetime.datetime(2026, 11, 8, 20, 0), 88), True),
-        ("Monday morning, whatever the reading", "full pace" in verdict(datetime.datetime(2026, 11, 9, 8, 0), 99), True),
+        ("2 ahead", "full pace" in verdict(fri, 60), True),
+        ("415: 30 ahead at 65%: full pace, no ceiling", "no line ceiling" in verdict(datetime.datetime(2026, 11, 3, 13, 0), 65), True),
+        ("415: 71% says past 70", "past 70%" in verdict(fri, 71), True),
+        ("415: 80% stops", "AT 80%" in verdict(fri, 80), True),
+        ("415: Monday morning at 85% still stopped", "AT 80%" in verdict(datetime.datetime(2026, 11, 9, 8, 0), 85), True),
     ]
     off = {"active": False, "monday": "2026-11-16"}
     on = {"active": True, "monday": "2026-11-16"}
