@@ -1,0 +1,12 @@
+warm (takes the lessons):
+  end of week 1: trusted 0.50, counts False (the first run counted it at 0.5 from one mild mark)
+  first holds trusted: week 2 Tue (day 8), value 0.67; inside the window: True
+  at the search: trusted 0.67, counts True
+plain (refuses the lessons, keeps his terms with a debtor, which the rank tells Ron):
+  end of week 1: trusted 0.50, counts False (the first run counted it at 0.5 from one mild mark)
+  first holds trusted: week 2 Fri (day 11), value 0.63; inside the window: True
+  at the search: trusted 0.63, counts True
+cold (refuses the lessons, keeps no word but wages):
+  end of week 1: trusted 0.50, counts False (the first run counted it at 0.5 from one mild mark)
+  first holds trusted: week 5 Fri (day 32) evening, after the search, value 0.67; inside the window: False
+  at the search: trusted 0.50, counts False

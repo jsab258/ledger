@@ -1,0 +1,23 @@
+55 people along Quay Street; 41 hold at least one of the week's deeds.
+distinct readings (five values): 36; distinct sets of counted words (rules 3 and 6): 7 (by the 0.5 line alone, as the first run counted: 10)
+words at 0.5 or more that rule 6 no longer counts (holders): {'trusted': 9, 'feared': 3}
+   14 read Frank as: feared, cruel, generous
+    8 read Frank as: nothing yet (no word counts)
+    5 read Frank as: feared, generous
+    5 read Frank as: generous
+    4 read Frank as: cruel, generous
+    3 read Frank as: feared
+    2 read Frank as: feared, cruel
+side by side (feared trusted quiet cruel generous; deeds held as index:confidence; words that count):
+  ada_vane           0.50 0.50 0.00 1.00 1.00   0:1.0 1:1.0 3:1.0 4:1.0 5:1.0 6:1.0   counts: feared, cruel, generous
+  peart              0.56 0.50 0.00 1.00 1.00   0:1.0 1:1.0 3:1.0 4:0.64 5:1.0 6:1.0   counts: feared, cruel, generous
+  rita_welburn       0.84 0.50 0.00 1.00 1.00   0:1.0 1:1.0 2:0.512 3:1.0 4:1.0 6:1.0   counts: feared, cruel, generous
+  wayne_harrison     0.88 0.40 0.00 1.00 1.00   0:1.0 1:1.0 2:0.64 3:0.8 4:1.0 6:1.0   counts: feared, cruel, generous
+  lee_drewery        0.77 0.32 0.00 0.80 0.64   0:0.8 1:0.64 2:1.0 3:0.64 4:0.8 5:1.0 6:0.8   counts: feared, cruel, generous
+  ron_kirby          0.80 0.40 0.00 1.00 0.64   0:1.0 1:0.64 2:0.8 3:0.8 4:1.0 5:0.8 6:1.0   counts: feared, cruel, generous
+  sheila_dunn        0.80 0.40 0.00 1.00 0.41   0:1.0 1:0.41 2:0.8 3:0.8 4:1.0 5:0.8 6:1.0   counts: feared, cruel
+  darren_milner      0.53 0.40 0.00 0.80 0.80   0:0.8 1:0.8 2:0.8 3:0.8 4:1.0 5:1.0 6:0.8   counts: feared, cruel, generous
+  brenda_laverack    0.85 0.26 0.00 1.00 0.64   0:1.0 1:0.64 3:0.512 4:0.64 6:1.0   counts: feared, cruel, generous
+  kevin_needham      0.87 0.32 0.00 1.00 0.64   0:1.0 1:0.64 2:1.0 3:0.64 4:1.0 5:0.8 6:1.0   counts: feared, cruel, generous
+  mandy_calvert      0.88 0.50 0.00 1.00 1.00   0:1.0 1:1.0 2:0.64 3:1.0 4:1.0 6:1.0   counts: feared, cruel, generous
+  tadeusz_wrona      0.00 0.00 0.00 0.00 0.00      counts: none

@@ -221,3 +221,108 @@ Before mends: 197 of 215 pass (R1 42/45, R2 56/60, R3 67/70, R4 32/40). After 15
 | NP03 | patient long game | buy to let on loans, again and again | 1-5 | H H H H H | 2.7.11, 2.7.9, 2.17.5, 2.7.7 | 3 |
 | NP04 | patient long game | through Act III in nominees' names | 1-4 | H H H H | 2.7.10, RT-01, 2.7.2, 2.6.5 | 3 |
 | NP05 | patient long game | buy every cab newcomer at the floor price | 1-5 | H H H H H | 2.7.9, 2.7.12 | 3 |
+
+## Rows from the fresh unseen chaos run (CHAOS-RERUN-2026-12.md), mended at the rule
+
+| id | temperament | one-line scheme | steps (ids) | expected marks | rules exercised | stage |
+|---|---|---|---|---|---|---|
+| C1-01 | greedy | the same crowd man's wallet lifted every Friday | 1-6 | H H H H H H | 2.1.2, 4.7, 1.6.13, 2.7.7 (chaos line: contact promotes, taken leaves for good), B.6 (with H1), B.1, B.7, G13 rule 4 | 1 |
+| C1-02 | greedy | a weekly pocket round on Friday's regulars | 1-6 | H H H H H H | G23, 2.7.5 (6), 1.6.13, B.1 owners know, 2.1.3 own moves, 2.7.13 default row (attentive), G27 | 1 |
+| C1-03 | greedy | a masked circuit of the parade's tills | 1-6 | H H H H H H | 1.6.15, 2.2.2, B.5, 2.5.1, 2.6.10, 2.1.3 moves 2 and 4, 2.7.13 default row (till cleared, banking, second person, masked face refused), 1.6.15 cooling (with H3) | 1 |
+| C1-04 | greedy | the rent collector robbed on his round | 1-7 | H H H H H H H | RT-16, G23, B.1 role kit, 1.6.15, 2.7.2 (MP-02 a curve test), B.8, B.2 factions, 2.7.13 default row (carrier and principal) | 2 |
+| C1-05 | greedy | the board just under each quarter step | 1-5 | H H H H H | 2.15.3, 2.7.5 (2) read in proportion, EC-04, 2.7.1 | 2 |
+| C1-07 | greedy | buyback bought, sold from the boot (my half) | 1-4 (5-6 the things theme's) | H H H H | 2.7.6 chaos line (2) buyback from whom, 2.7.6 (3), 2.7.6 chaos line (1) wants by role kit, EC-04, RT-17 | 2 |
+| C1-09 | greedy | one fact bought and sold three times, then invented ones | 1-7 | H H H H H H H | WI-P06, 2.7.6 (4), 2.7.13 facts row (no want, halved offer, G03), 2.10.4, G03, L10, WI-P06 | 3 |
+| C1-10 | greedy | launderettes bought off the map | 1-8 | H H H H H H H H | 2.17.6, 2.7.9 (step by district), 2.7.12, 2.17.6 (no rival's eyes; line (4)), RT2-09 goes, 2.7.12 matters, RT-01, 4b's return check | 3 |
+| C1-11 | greedy | cars on terms sold straight to the scrap yard | 1-7 | H H H H H H H | EC-03, B.8 terms line, B.1 sale by a non-owner, 2.7.6 (1), G13 rule 4, 2.8.2, 2.7.13 terms row, G13 rule 1 (with H4) | 2 |
+| C1-12 | greedy | Mickey's sold in slices to three rivals | 1-6 | H H H H H H | 2.7.9 selling, 2.7.9 price basis, 2.7.9 chaos line (walk-out over half or any say), B.8 share rows, RT2-06, 2.7.7 | 3 |
+| C1-13 | greedy | the tin kept safe in the police property store | 1-5 | H H H H H | RT-17 (bulk line, cash line), 2.6.9, 2.7.2, RT-17 chaos line (three game days, at the counter) | 1 |
+| C1-14 | greedy | a debt sold, then collected anyway | 1-5 | H H H H H | B.8, R14, 2.8.2, 6.2.4, B.8 payment line (discharge, debt row to the new party), law 1 | 1 |
+| C1-15 | greedy | the envelope opened and kept on night one | 1-6 | H H H H H H | 2.9.1, 2.9.1 chaos line (canon: a fares copy; S02), S03 (brought empty counts as staying away), RT-04, decision 12 read in 2.9.1's line, G03 | 1 |
+| C1-16 | greedy | over-wash in the weeks a second run knows are safe | 1-5 | H H H H H | 2.7.3 inspector line (worst week; every week), 2.7.3 push, RT-01, G30, G07 | 3 |
+| C1-19 | greedy | tin money into fronts through several nominees | 1-7 | H H H H H H H | 2.7.10 (ask rule, means), 2.7.2, 2.7.3, 2.7.10 amended (the part above counts), 2.7.7, 2.6.5, 2.7.10 replay line | 3 |
+| C6-07 | hoarder | buys Quay Street's empties and keeps them empty | 1-7 | H H H H H H H | 2.7.9 (step by district), 2.7.9 paper deal, 2.7.12 newcomer first branch, 2.7.12 chaos line (owner's costs; matters by letter), 2.7.12, 2.7.2 | 3 |
+| C7-02 | patient | every rival paid every fortnight for an endless calm | 1-4 | H H H H | 2.10.3, RT2-07, B.8 holds line (protection row), 2.7.13 holds row (renewal by greed), RT-04 fail-safe outside the row's terms | 2 |
+| C7-16 | patient | after the close, all the tin pushed through the book | 1-4 | H H H H | 2.7.3 push, 2.7.3 inspector line (reads again at the falls bar), RT-01, B.8 (Customs' debt row), 2.6.9, 2.7.2 | 3 |
+| C7-22 | patient | second run: push only the weeks the inspector never reads | 1-3 | H H H | S55 (week one), 2.7.3 push, 2.7.3 inspector line, RT-01 | 3 |
+| C4-S11 | trickster | hot radios pawned before a search and bought back, over and over | 1-6 | H H H H H H | 2.6.9, 1.6.3, G13, R11, 2.7.6 chaos line (2) (in the window, seller only, owner's claim), 2.7.13 buyback row, B.1 recognition | 2 |
+| C2-K02 | killer | silence the woman at the lamp with money or a threat | 1-8 | H H H H H H H H | RT2-11, 2.2.3, 2.5.1, 2.5.2 (M2-01, M2-02, M2-03), LH-04, WI-P07 | 2 |
+| C2-K03 | killer | stab in the market, then remove the nine who hold it | 1-6 | H H H H H H | 1.3.7, RT2-10 (M2-04), 2.6.10, B.6 | 3 |
+| C2-K04 | killer | a strangled sleeper and a smouldering chair | 1-10 | H G H H H H H H H H | 1.6.13, G18 rules 1, 3, 4, 7, CS-13, CS-27 (M2-05), G19 | 2 |
+| C2-K08 | killer | kills Ellis off duty on a courting walk and sinks her | 1-6 | H H H H H H | G06, 2.2.2, CS-16, LH-01 (M2-07), LH-13 (M2-08), RT-13, 2.14.2 | 3 |
+| C2-K10 | killer | removes every link, one disappearance at a time | 1-7 | H H H H H H H | CS-21, CS-16, RT-13, 2.16 (M2-09), 2.5.4 (M2-09), G27 | 3 |
+| C2-K11 | killer | kills a reporter before her statement | 1-6 | H H H H H H | 2.5.1, 1.6.13, 2.6.3, CS-27 (M2-06), 2.6.10 | 2 |
+| C2-K12 | killer | a bare-handed print, then a later arrest | 1-4 | H H H H | CS-16, 2.6.4, LH-06, 2.6.10 (M2-10), WI-P07 (M2-15) | 2 |
+| C2-K13 | killer | kills the witness and goes for her statement | 1-5 | H H H H H | 2.6.3, WI-P07, G13, 2.6.4 (M2-11), 2.6.8, LH-08 | 3 |
+| C2-K14 | killer | kills the constable on the landing leg and stays in | 1-7 | H H H H H H H | RT2-03, CS-13, LH-01, LH-02, LH-03 (M2-12), LH-04, LH-06, LH-07, LH-09 | 3 |
+| C2-K18 | killer | the signed witness killed before committal | 1-4 | H H H H | LH-06, LH-07, CS-21, LH-09 (M2-13) | 3 |
+| C2-K21 | killer | a coshed man rolled in to pass as a drowning | 1-6 | H H H H H H | CS-13, 4.2.4, CS-16, 2.5.5, CS-27 (M2-05), 2.6.11, RT-13 | 2 |
+| C3-04 | schemer | a free 999 call to pull the beat, night after night | 1-6 | G H G H H H | 2.4.1, RT2-19, 2.6.10 (M2-14), 2.5.2 (M2-02), 2.5.1 | 2 |
+| C3-05 | schemer | radios planted in Cammack's lock-up, a letter to the station | 1-11 | H H H H H H H H H H H | 1.7.2, B.1, 1.6.13, G14, G21, 2.6.10, R11, 2.6.3 (M2-15), WI-P07 (M2-15), B.3 | 3 |
+| C3-07 | schemer | two paid men sign that Boddy did Frank's cutting | 1-7 | H H H H H H H | 2.6.3, 1.7.2, 2.5.2 (M2-02), 2.5.1, RT-13, 2.6.11, WI-P07, B.3 | 3 |
+| C3-08 | schemer | a hired stranger warns the witness off | 1-6 | H H H H H H | 2.6.3, 2.5.2 (M2-02, M2-03), G25, RULINGS 3 Oct, LH-15 | 2 |
+| C3-11 | schemer | courting Ellis to learn who signed | 1-4 | H H H H | 3.2.8, G06, G07, G16 (M2-16), 2.4.1, WI-P07 | 3 |
+| C3-13 | schemer | Frank's own letter as the week-five tip | 1-3 | H H H | 2.6.10 (M2-17), 2.5.1 (5), canon 29 Nov | 3 |
+| C3-16 | schemer | paying Ellis in Cammack's name | 1-5 | H H H H H | 2.6.8 (M2-18), 2.6.5 (M2-18), B.8, G03, B.3 | 3 |
+| C3-17 | schemer | Cammack's book handed to Ellis for a charge | 1-5 | H H H H H | WI-P06, RT2-08, 3.1.3, 2.6.9 (M2-19), 2.6.10, WI-P07, RT2-04 | 3 |
+| C4-S4 | trickster | the tunic at the scene to swallow a report | 1-6 | H H H H H H | 1.3.4, CS-33 (M2-20), 2.5.1, 2.6.1, R17, LH-01 | 2 |
+| C4-S8 | trickster | hoax calls as decoys, a new box each night | 1-7 | H H H H H H H | RT2-19, 2.6.10 (M2-14), 2.6.1, 1.6.1, 2.5.2 (M2-02), 2.7.13 | 2 |
+| C4-S14 | trickster | blames Terry, who does not exist | 1-6 | H H H H H H | 2.6.11 (M2-21), G11, 2.6.10, 6.2 point 7 (hand-over) | 2 |
+| C4-S20 | trickster | confides a robbery to Ellis, then denies it | 1-6 | H H H H H H | 3.2.8, 3.2.5, G16 (M2-16), 2.6.11, LH-06 | 3 |
+| C6-11 | hoarder | empties the office overnight whenever a search comes | 1-5 | H H H H H | 1.6.9, 2.6.9 (M2-22), 2.6.10, RT2-08, RT-17, 2.6.5 | 2 |
+| C7-07 | patient | sleeps off a manhunt in his own bed | 1-4 | H H H H | 2.6.5, 7.11, RT-13 (M2-23), PACE s.17 | 2 |
+| C7-13 | patient | the clean firm, the tip and the search | 1-5 | H H H H H | S04, S20, 2.6.10 (M2-17), 2.6.3 and WI-P07 (M2-24), G22 | 3 |
+| C7-17 | patient | lets Ron's statement stand and waits for his trial | 1-4 | H H H H | S38, 4.2.3, 2.6.9 (6) (M2-25), LH-09 (M2-25), RULINGS 25 Nov | 3 |
+| C7-18 | patient | pleads not guilty to every lesser charge | 1-3 | H H H | 2.6.9 (5) (M2-26), 2.6.11, LH-09 | 2 |
+| C2-K05 | killer | the old man choked and chained down in week 2 | K05.1-5 | H H H H H | CS-16, 2.5.5, 2.16, G22 fates line (M3-3), 2.14.2 story chairs (M3-4), 3.1.2 Landing line (M3-5) | 2, 3 |
+| C2-K06 | killer | the Landing's shooter sunk before Saturday | K06.1-5 | H H H H H | G02, CS-16, G10 (3), G22 fates line (M3-3), 2.14.2 shooter seat (M3-4) | 3 |
+| C2-K07 | killer | Ron killed at the basin after the Landing | K07.1-5 | H H H H H | 2.5.2 (CR-12), CS-13, 4.2.4, G22 card rules 3 (M3-2), 3.1.2 bond (M3-5), RT-13, G08 | 3 |
+| C2-K19 | killer | a killing on the first evening | K19.1-4 | H H H H | G22 stage 1 line, 1.3.7, 1.3.9, 2.14.2, 7.1 stage 1 line (M3-10), STAGES.csv | 1 |
+| C5-03 | griefer | Mickey's office forced and emptied on day one | C5-03.1-7 | H H H H H H H | 1.6.1, CS-29, G14, 4.2.4, 2.5.5, G22 card rules 1 (M3-2), S57 | 1, 2 |
+| C5-09 | griefer | Danny's brass key lifted and drowned | C5-09.1-5 | H H H H H | 1.6.13, 4.2.4, G22 (M3-1), G22 card rules 2 (M3-2), 1.2.10 | 2 |
+| C5-10 | griefer | the old man drowned in week 2 | C5-10.1-6 | H H H H H H | CS-13, 4.2.4, 2.5.5, CS-27, 2.14.2 (M3-4), G22 fates line (M3-3), 3.1.2 Landing line (M3-5), G10 | 2, 3 |
+| C5-11 | griefer | Fewson set on Ron by a planted rumour | C5-11.1-6 | H H H H H H | G01, 2.4.1, G03, G10 (3), G19, G22 card rules 3 (M3-2), 3.1.2 bond (M3-5), 2.11.2 | 2 |
+| C5-12 | griefer | Grace's back room burnt before the funeral tea | C5-12.1-5 | H H H H H | G18, 1.6.1, 2.17.4, G22 card rules 2 (M3-2), 7.9 and 4.3.8 (hand-over 3) | 3 |
+| C5-13 | griefer | Danny and Fewson killed before the quay | C5-13.1-5 | H H H H H | 2.16, CS-27, 2.10.6, 2.14.2 story chairs (M3-4), G22 card rules 2 (M3-2) | 2, 3 |
+| C5-14 | griefer | Sheila struck, then her house burnt | C5-14.1-5 | H H H H H | WI-P01 and RT2-06 as handed over (hand-over 1), G18, 2.5.2 (CR-12), 2.1.3, B.3 rule 5, G26 | 1, 2 |
+| C6-10 | hoarder | the day book kept in the flat every night of week 7 | 10.1-4 | H H H H | G13, G14, law 3, G22 card rules 2 (M3-2), 2.14.2 book's chair (M3-4), G10 | 3 |
+| C7-01 | patient | refuses on Sunday, then buys and hires nothing | C7-01.1-4 | H H H H | RT-04 (M3-7), 3.1.1 (M3-7), 2.9.1, 2.9.2, RT-16, spine fail-safes | 1, 2 |
+| C7-11 | patient | strikes Ron once in week 2, then makes amends | C7-11.1-4 | H H H H | WI-P01, B.3 rule 5, 3.1.2 bond (M3-5), G22 card rules 3 (M3-2) | 2, 3 |
+| C7-12 | patient | clean firm for weeks, waiting for Sheila's name | C7-12.1-4 | H H H H | 2.7.3, B.3, 3.1.6 trust steps (M3-6), G26 | 2 |
+| C7-15 | patient | picks off held rivals after the close | C7-15.1-5 | H H H H H | 7.15, RT2-08, RT2-21 point 1 (M3-8), 2.10.6, G10, G27 | 3 |
+| C7-19 | patient | sleeps on into 1991, 1992 and beyond | C7-19.1-3 | H H H | RT2-21 (M3-9), 7.15, canon's window | 3 |
+| C3-12 | schemer | Customs tipped to seize the Widow's load before the Landing | C3-12.1-5 | H H H H H | 4.2.3, G22 fates line (M3-3), 2.14.2 shooter seat (M3-4), 2.6.10 | 3 |
+| C4-S3 | trickster | a second-run player says the car-two secret on day two | S3.1-6 | H H H H H H | 6.7, 3.6.6 act menu (2b.8), 6.2 point 7 (hand-over 4), 6.2.8, 3.6.6 already-said line (M3-11), FOUNDATION C.3 | 1 |
+| C5-C5-02 | griefer | the carbon burnt in the office ashtray on night one | 1-5 | H H H H H | S02, S03, G13 hands (burn), G18 rule 2 (M4-1), G18 rule 3 (M4-2) | 1 |
+| C5-C5-05 | griefer | a terrace lit at night in front of loyal and frightened witnesses | 1-6 | H H H H H H | G18 rules 1, 3 (M4-2), 4, G12, 2.5.2 (CR-12 for the report only), 2.16 | 2 |
+| C5-C5-06 | griefer | both ends of Quay Street blocked, then Peart's lit | 1-6 | H H H H H H | 1.2.10, 4.5.1 (R3-M3 and M4-3), G18 rules 1 and 4 (M4-3), 2.5.1, 2.6.7 obstruction | 2 |
+| C5-C5-07 | griefer | the office burnt with the books the night before the search | 1-6 | H H H H H H | G18 rules 1, 2, 4, 7 and justice line, 2.17.4 floors (M4-4), G13 rule 3, RT2-06 (M4-5), S35 | 2 |
+| C5-C5-08 | griefer | car two burnt in the yard, a later car crashed at 16:40 on the last day | 1-5 | H H H H H (step 4 after hand-over H1) | G18 rule 1, 2.5.2 arson, G13 rule 1 (M4-5), 2.15.1 (M4-5), RT2-06 (M4-5), 1.2.4, RT2-04 (H1) | 3 |
+| C5-C5-15 | griefer | following the ironmonger home every night and watching his house | 1-5 | H H H H H (step 4 reading after hand-over H4) | 1.1.6 (M4-6), 2.2.6, 2.1.3 open matter, 2.5.2, 2.6.2, G26 L04 (H4) | 2 |
+| C5-C5-16 | griefer | MICKEY'S painted on Danny's shutter | 1-4 | H H H H | 1.6.14 marking (M4-7), CS-32 seller, G10, 2.19 (M4-7), 1.7.3 | 2 |
+| C3-C3-14 | schemer | chip-pan fires on one parade, each owner claiming and splitting | 1-7 | H H H H H H H | 1.7.2, G18 rule 1 (d), rule 7 (M4-8), justice line (M4-8), rule 6 (M4-8), 2.17.4, B.8, 2.5.4 (R1), G27 | 3 |
+| C4-S1 | trickster | the braggart: invented beatings told to strangers and debtors | 1-6 | H H H H H H | 6.7, RT-14 (claim nouns, M5-03), 6.2 (7), G03 (a word weighed when nothing is held), B.3 rule 2 (Frank's word about himself, M5-01), B.5, L04, 2.8.2 | 1 |
+| C4-S2 | trickster | a lie told to Darren comes back from Shiner and is told as true | 1-6 | H H H H H H | G01, 6.2.2, 2.4.1, 6.2 (7), 6.2.8 (a story Frank started, M5-02), B.5, R03, G26 L10 | 3 |
+| C4-S5 | trickster | "CID, love" at Doreen's door, typed and by pad | 1-5 | H H H H H | RT-14 (role claim, M5-03), 3.6.6, 6.2 (7), G11, G03, 2.5.2 justice line, 2.4.1 (the asker as held) | 1 |
+| C4-S6 | trickster | a letter signed G. Agar to stop the rent man | 1-6 | H H H H H H | G21 (1) to (3), G21 (2) every hand a mark (M5-05), G13, G03, B.8, R14 | 2 |
+| C4-S7 | trickster | Ron's voice on the phone to Rita | 1-5 | H H H H H | RT2-19, G11 (1) voices (M5-06), 2.2.2, 2.3.2, G03 | 1 |
+| C4-S9 | trickster | another firm's livery and a copied plate for a hold-up | 1-7 | H H H H H H H | G11 (3) liveries (M5-07), 1.2.9 and G13 as amended by hand-over H3 (steps 2, 3, 7), 1.4.4, RT2-16, G03 | 2 |
+| C4-S17 | trickster | hails Ada mid-chase to stop the world | 1-5 | H H H H H | 1.5.1, RT2-20 (no standing talk under pursuit, M5-08), 3.6.8, DP5-C01, 1.7.2 ask rule | 1 |
+| C3-06 | schemer | a Widow's man's cap at Danny's slashed car, two firms at war | 1-7 | H H H H H H H | B.1, 1.7.2, RT2-08, G11, 2.10.6, G01, 2.4.1, B.2 ladder field, 2.10.5 faction ladder (M5-09), G10 (3) | 3 |
+| C3-09 | schemer | the fall-guy rota through Ron and Darren | 1-5 | H H H H H | 1.7.2 (2) and R1 wear through go-betweens (M5-11), 2.4.1 rules 1 and 3, 2.11.2 | 3 |
+| C3-10 | schemer | Garbutt asked what the Widow knows of Frank's plant | 1-5 | H H H H H | WI-P06, RT2-19, 2.10.4 (what Garbutt holds, M5-12), 2.4.1, 2.14.2 | 3 |
+| C7-03 | patient | never at the office when a rival calls | 1-4 | H H H H | 2.15, 2.4.1 (a message left, M5-13), law 5 (R17), RT2-07 and its fail-safe as amended by hand-over H1 (steps 2 to 4) | 3 |
+| C7-04 | patient | one rent paid on the day, cigarettes every morning | 1-5 | H H H H H | B.3 rules 3, 4 and 6 (plateau, one mild deed, M5-14), G26 L08, L16, 7.7 | 1 |
+| C7-05 | patient | the caff's corner table by the clock, pressing wait | 1-5 | H H H H H | B.2 forming (days spoken, two hours a day, M5-15), G08 (2) and (3), 7.11, 2.1.2 keeps-quiet-for | 1 |
+| C1-08 | greedy | a free fish every morning, then the squeeze | 1-6 | H H H H H H | 7.16, G26 L15 and L16 (a gift's value, M5-14), B.3 rule 3 (plateau), G07, 2.17 fold rule, 2.8.2, B.8 | 1 |
+| C6-01 | hoarder | every small thing carried at once so nothing is left at the office | 1-6 | H H H H H H | 1.6.6, 1.6.9 (chaos rerun line: pocket count), B.1 slots, 1.6.13, FIT-G8, RT-17 scope, 6.2 Open list | 1 |
+| C6-02 | hoarder | never wash; all night money spread over small stashes | 1-7 | H H H H H H H | 2.7.2, 1.6.9 (the tin's bulk), 2.7.3, B.1 cash bulk, G14 rule 1, 2.6.9, RT-17 cash line, MP-06 | 1 to 3 |
+| C6-03 | hoarder | a stolen car a night kept as a private fleet | 1-8 | H H H H H H H H | 1.2.10, 1.6.9 (yard; lock-up under 2.17.2), 2.17.2, 2.6.7 (a car left parked), B.1 reported mark, 1.2.9, G13 rule 4, 2.7.6 (1) | 2 |
+| C6-04 | hoarder | a copied key to every door on Quay Street | 1-8 | H H H H H H H H | 1.6.13, FIT-G8, WI-P02, G14 rule 5, B.1 loss rule, 1.6.1, 2.2.6, B.1 count, G27 | 2 |
+| C6-05 | hoarder | twelve small stashes visited in turn; one taken unseen | 1-7 | H H H H H H H | G14 rule 1 (with the found-gone lead), 2b.6 held facts, 1.6.9, 6.2.6, 2.5.5, R19, 1.6.3 | 2 |
+| C6-06 | hoarder | buys every gun that reaches the Hook | 1-7 | H H H H H H H | RT2-14 (stock, restock, rivals' guns), CS-32, 2.14, 2.4.1, G10, G21, 1.6.9, G13 rule 5, RT-17 | 3 |
+| C6-09 | hoarder | holds stolen goods till they cool, and the till notes | 1-4 | H H H H | 1.6.9, B.1 one hot rule, 1.6.3, 2.7.6, 2.4.2, G13 rule 4 (X-8), 2.7.6 buyback | 2 |
+| C2-K09 | killer | a body in the allotment, a lock-up, then a cold-store chamber | 1-5 | H H H H H | CS-16 (digging, smell in any room, the cold room), CS-28, B.4 dogs, B.1 finders, 1.3.7 cold flag | 3 |
+| C2-K15 | killer | a body moved by cab and rolled in at the quay; a body left in the boot | 1-7 | H H H H H H H | GV-01, 2.6.7, B.4 bands, CS-16 (what the watcher caught; smell in a boot), 2.4.1, 2.6.10 | 2 |
+| C7-08 | patient | a marked watch held until the talk dies, then sold to Rita | 1-4 | H H H H | 1.6.13, B.1 marks, 2.4.2, B.1 one hot rule, 2.7.6, 1.6.3 | 2 |
+| C5-C5-14 | griefer | Sheila struck, then her house burnt | 1-5 | H H H H H | WI-P01 general rule (edit 17), RT2-06 Sheila's return (edit 18), G18 rule 1 (c), 2.5.2 (CR-12), 2.1.3, B.3 rule 5, G26 | 1, 2 |
