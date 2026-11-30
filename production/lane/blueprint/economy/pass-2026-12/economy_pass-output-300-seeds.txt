@@ -192,7 +192,7 @@ Greed check (EC-06), the fair round at £10 against the squeeze at £40, worth w
   greedy at week 7: 6 shops refused and told, 0 shut, case points 11
 
 Focused builder: first deal week 6, keys week 8 (Act II is weeks 2 to 6)
-Off-map check (2.7.12): on-map wholes net £88.5 a holding-week on £12,033 (38.22% of price a year x 100/52... per £100 a week 0.735); off-map net £85.7 on £11,700 (per £100 a week 0.732) -> holds
+Off-map check (2.7.12): on-map wholes net £88.5 a holding-week on £12,033 (per £100 of price a week £0.735); off-map net £85.7 on £11,700 (per £100 of price a week £0.732) -> holds
 
 T3 (not computed by this model, M-03; the design's effort table): middle £190 an hour, top lift to a fence (mid) £322 against twice the middle £380
 

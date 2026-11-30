@@ -1,0 +1,646 @@
+{
+ "file": "money-figures.json",
+ "made": "30 Nov 2026, economy pass (item 4b)",
+ "figures": [
+  {
+   "id": "tariff",
+   "what": "The firm's starting board (fare)",
+   "value": "60p, then 80p a mile; a quarter more 22:00 to 06:00 and Sundays",
+   "status": "RULED",
+   "basis": "his ruling of 24 Nov (advisor 372); the quarter more is the economy design's (DESIGN). Checked against: ITS Leeds working paper 382, mean fares Nov 1991 across England and Wales districts, 2 miles £2.12 to £2.49, 4 miles £3.69 to £4.22 (3.4.1's dated basis, about 80p a mile and a 55p to 75p flag); London from 8 Jun 1990 £1.00 minimum (40p hire charge) then 20p per 340.5 yards, about £1.03 a mile (https://api.parliament.uk/historic-hansard/written-answers/1990/may/18/london-taxi-fares, SOURCED, London only); a 1991 Sefton card at about 80p a mile (one blog, UNVERIFIED). Sources do not argue against the ruling: keep",
+   "parts": "3.4.1, 2.15.3, EC-01"
+  },
+  {
+   "id": "mean_fare",
+   "what": "Mean fare a ride",
+   "value": "£3.20",
+   "status": "BALANCE",
+   "basis": "derived: 3 miles (3.4.1's 2 to 4) at the tariff, 27% of rides at the quarter more (fares.json: 12 of 80 rides start 22:00 to 06:00, plus Sundays about 12%)",
+   "parts": "EC-02, 3.4.1"
+  },
+  {
+   "id": "car_week",
+   "what": "A car's week (takings before the half)",
+   "value": "40 rides on a dead rank (about £128), 65 on a good rank from rung 2 (about £208), 12 more with the cold-store contract (about £38)",
+   "status": "BALANCE",
+   "basis": "rides a week are not sourced (no 1990 driver's week found, R-A Q3); set so a driver's half stays over EC-02's £60 line on a dead rank; replaces EC-02's £130 / £210 / £40 by the ride mix (M-15)",
+   "parts": "EC-02, 2.7.1, 3.4.1, GD-07"
+  },
+  {
+   "id": "frank_rides",
+   "what": "Frank's own fares",
+   "value": "about 18 a week in Act I's first two weeks, 9 later; the lazy player 4 or 5",
+   "status": "BALANCE",
+   "basis": "at least 7 in week one (RULED, 24 Nov)",
+   "parts": "3.4.1, MP-04"
+  },
+  {
+   "id": "car_costs",
+   "what": "Fuel, cover and repairs a car a week",
+   "value": "£46 (£26, £12, £8)",
+   "status": "DESIGN",
+   "basis": "petrol £1.86 a gallon Oct 1989 (https://api.parliament.uk/historic-hansard/written-answers/1990/feb/13/petrol-prices, SOURCED); cover and repairs judgement",
+   "parts": "EC-02, 2.7.4"
+  },
+  {
+   "id": "terms",
+   "what": "A car on terms",
+   "value": "£90 down, £22 a week for a year",
+   "status": "DESIGN",
+   "basis": "EC-03",
+   "parts": "EC-03"
+  },
+  {
+   "id": "tired_car",
+   "what": "A tired saloon at the lot",
+   "value": "£600 to £1,200",
+   "status": "DESIGN",
+   "basis": "no 1990 used-car price reached (R-C)",
+   "parts": "2.7.8"
+  },
+  {
+   "id": "rent",
+   "what": "Office and flat",
+   "value": "£18 every Friday",
+   "status": "RULED",
+   "basis": "his ruling (2.7.4, 6.2.4); no 1990 northern office rent found (R-A Q4), so the second reading's 'too low' cannot be tested: kept",
+   "parts": "2.7.4, RT-16"
+  },
+  {
+   "id": "office_running",
+   "what": "Office running",
+   "value": "£12 a week",
+   "status": "DESIGN",
+   "basis": "radio licence £120 a year (cab research S11)",
+   "parts": "2.7.4"
+  },
+  {
+   "id": "driver_line",
+   "what": "A driver leaves",
+   "value": "his half under £60 two weeks running",
+   "status": "DESIGN",
+   "basis": "EC-02",
+   "parts": "EC-02, 2.15.1"
+  },
+  {
+   "id": "wash_limit",
+   "what": "The count's limit (the one wash rule)",
+   "value": "£10 a day, plus 10% of the drivers' fares and 25% of Frank's own since the last count, plus each front's column times the share held",
+   "status": "BALANCE",
+   "basis": "lowered from NUMBERS-RUN M4's 40% and 80%, at which the limit never bound after week 3 (CHECK3-MONEY M-25), so that night money needs fronts and his decision 3's growth loop works; S19's 'Thirty-five I can do' fits",
+   "parts": "2.7.3, RT-01, 2.17, FIT-F24"
+  },
+  {
+   "id": "wash_columns",
+   "what": "Each trade's wash column (share of its real takings)",
+   "value": "launderette 40%, caff and tea room 25%, chip shop 20%, fishmonger, ironmonger and pawn 10%, grocer and newsagent 8%",
+   "status": "BALANCE",
+   "basis": "ordered by input share (cheap inputs hide more); not supported by Arif v HMRC (M-14); called balance figures",
+   "parts": "2.7.3, EC-04 data"
+  },
+  {
+   "id": "heat",
+   "what": "Heat on the count",
+   "value": "three quarters of the limit while Ellis is at investigating or later or a Customs letter is out; £10 a day only while the licence is suspended",
+   "status": "BALANCE",
+   "basis": "2.7.3",
+   "parts": "2.7.3"
+  },
+  {
+   "id": "pauline_count",
+   "what": "Pauline's safe amount",
+   "value": "half the limit",
+   "status": "BALANCE",
+   "basis": "WI-P02 first value kept",
+   "parts": "WI-P02, 2.7.3"
+  },
+  {
+   "id": "payer_ceiling",
+   "what": "Each payer's ceiling (2.7.7)",
+   "value": "fares as driven; a front's cut at its share of the usual week; rent at the premises' market rent (a shop unit £25 to £35, a flat £25); a sale at the price book; a nominee at his means band's weekly money times 52",
+   "status": "BALANCE",
+   "basis": "2.7.7 names each payer; the bands are data (people)",
+   "parts": "2.7.7"
+  },
+  {
+   "id": "vat_row",
+   "what": "Customs' debt row for weeks over",
+   "value": "15% of the sum put through over the limit, plus a penalty of the same again",
+   "status": "BALANCE",
+   "basis": "VAT at 15% in 1990 (prices file s.6, SOURCED earlier); the penalty is a game rule (1990 assessment powers not read)",
+   "parts": "2.7.3"
+  },
+  {
+   "id": "cash_line",
+   "what": "The search's cash line (RT-17)",
+   "value": "cash past last week's book takings plus £20 is held against a receipt",
+   "status": "BALANCE",
+   "basis": "a game rule inside PACE s.54's shape (item 4)",
+   "parts": "RT-17, WI-P03"
+  },
+  {
+   "id": "bulk",
+   "what": "Cash bulk lines",
+   "value": "a pocket thing to £300; a coat thing to £3,000; a two-hand thing to £30,000; each further £30,000 one more",
+   "status": "BALANCE",
+   "basis": "RT-17, things M6",
+   "parts": "RT-17, things"
+  },
+  {
+   "id": "receipt_days",
+   "what": "A search with no arrest: the receipt's day",
+   "value": "three game days",
+   "status": "BALANCE",
+   "basis": "M1",
+   "parts": "RT-17"
+  },
+  {
+   "id": "cheque_card",
+   "what": "Cheque guarantee card",
+   "value": "£50 on most cards; £100 and £250 cards new",
+   "status": "SOURCED",
+   "basis": "Levi and others, 1991 report: most cards £50, £100 and £250 'recently introduced'; 36 million cards in 1990 (https://popcenter.asu.edu/sites/default/files/problems/credit_card_fraud/PDFs/Levi_etal_1991.pdf, R-B)",
+   "parts": "2.7.5"
+  },
+  {
+   "id": "cash_pay",
+   "what": "Wages paid in cash",
+   "value": "about two in five wage payments (1986)",
+   "status": "SOURCED",
+   "basis": "https://api.parliament.uk/historic-hansard/commons/1986/feb/11/wages-bill (39%; no 1990 figure)",
+   "parts": "2.7.5"
+  },
+  {
+   "id": "demand_other",
+   "what": "Demand rule, the other way",
+   "value": "a fifth of trade per quarter a board stands over its starting price, in proportion",
+   "status": "BALANCE",
+   "basis": "2.7.5; worked check re-run: a ring at double keeps a fifth",
+   "parts": "2.7.5"
+  },
+  {
+   "id": "demand_sellers",
+   "what": "Demand rule, the sellers",
+   "value": "a tenth of trade per tenth over or under the cheapest seller, in proportion",
+   "status": "BALANCE",
+   "basis": "2.7.5; worked check: a quarter over a rival keeps about three fifths",
+   "parts": "2.7.5"
+  },
+  {
+   "id": "bearing",
+   "what": "EC-05's bearing line",
+   "value": "a quarter of a shop's margin (fishmonger £18, grocer £21, newsagent £24, launderette £24, caff £26, chip shop £34, ironmonger £12, tea room £11, pawn £44)",
+   "status": "BALANCE",
+   "basis": "was 60%, under which £40 was no squeeze for seven of nine shops (M-04); a quarter leaves the fair £5 to £15 inside every shop's line",
+   "parts": "EC-05, 2.17, 2.7.5"
+  },
+  {
+   "id": "board_cap",
+   "what": "A squeezed board",
+   "value": "half the excess over the line goes on the board, at most a quarter over",
+   "status": "DESIGN",
+   "basis": "EC-05",
+   "parts": "EC-05"
+  },
+  {
+   "id": "closure",
+   "what": "Squeezed closure",
+   "value": "six squeezed weeks in all",
+   "status": "BALANCE",
+   "basis": "2.7.5 (4)",
+   "parts": "2.7.5"
+  },
+  {
+   "id": "protection_fair",
+   "what": "Protection, the fair rate",
+   "value": "£5 to £15 a shop a week by what it bears (the run uses £10); the man keeps a quarter",
+   "status": "DESIGN",
+   "basis": "EC-06",
+   "parts": "EC-06, 2.17"
+  },
+  {
+   "id": "fold_share",
+   "what": "Owners who fold to a squeeze",
+   "value": "about half at a middling menace",
+   "status": "BALANCE",
+   "basis": "2.17's fold rule (nerve under 0.4 + 0.3 x menace - 0.1 x grudge) on a spread of nerve",
+   "parts": "2.17"
+  },
+  {
+   "id": "squeeze_case",
+   "what": "A squeezed round's case points",
+   "value": "one a week while any shop on it is squeezed, one for each owner who tells",
+   "status": "DESIGN",
+   "basis": "economy design 5.7; three case points to a stage (justice pass stand-in)",
+   "parts": "2.6, 2.17"
+  },
+  {
+   "id": "haggle",
+   "what": "Haggling",
+   "value": "three offers at most; standing moves the opening, never a hidden discount",
+   "status": "DESIGN",
+   "basis": "2.7.5 (5)",
+   "parts": "2.7.5"
+  },
+  {
+   "id": "fence_rate",
+   "what": "A fence's rate",
+   "value": "about a third of retail (0.2 jewellery to 0.4 a video recorder), a fifth less for each further piece the same week; the buyers' rate a tenth lower for each week the same kind arrives",
+   "status": "DESIGN",
+   "basis": "CLOUD-FIGURES B3 (later studies); no 1990 British fence fraction found (R-B Q2)",
+   "parts": "2.7.6, 2.7.13"
+  },
+  {
+   "id": "scrap_yard",
+   "what": "Scrap yard, a whole car",
+   "value": "a fifth of its value",
+   "status": "BALANCE",
+   "basis": "2.7.6 (1)",
+   "parts": "2.7.6"
+  },
+  {
+   "id": "buyback",
+   "what": "Buy-back",
+   "value": "7 game days, price plus a quarter",
+   "status": "RULED",
+   "basis": "his ruling of 24 Nov",
+   "parts": "2.7.6, EC-10"
+  },
+  {
+   "id": "pawn_limit",
+   "what": "Pawn: small pledges",
+   "value": "a pledge for £25 or less, unredeemed after six months, passes to the pawnbroker; larger ones are sold after notice, any surplus to the owner",
+   "status": "SOURCED",
+   "basis": "Consumer Credit Act 1974 s.120 (£15 as enacted, £25 from SI 1983/1571, £75 from 1998: legislation.gov.uk, R-B); s.116 six months",
+   "parts": "2.7.6, 4.3"
+  },
+  {
+   "id": "pawn_loan",
+   "what": "Pawn: a loan on a pledge",
+   "value": "about a third of second-hand value at about 6% a month",
+   "status": "UNVERIFIED",
+   "basis": "no 1990 rate found; 2010 rates 5% to 12% a month (Bristol PFRC, R-B) bracket it; the second reading's '£14 pawn' is one loan on one pledge, fine under the £25 line",
+   "parts": "2.7.6"
+  },
+  {
+   "id": "cigarettes",
+   "what": "20 cigarettes",
+   "value": "about £1.70",
+   "status": "SOURCED",
+   "basis": "161p on 12 Feb 1990 (https://api.parliament.uk/historic-hansard/written-answers/1990/feb/14, prices file) plus 10p in the March 1990 Budget (R-B)",
+   "parts": "2.7.8, EC-07"
+  },
+  {
+   "id": "tobacco_case",
+   "what": "A case of smuggled tobacco",
+   "value": "£100 off the boat, £160 sold on (a fence's rate for packs 30% to 47% of retail)",
+   "status": "DESIGN",
+   "basis": "EC-07; no 1990 smuggling price found (R-B Q4)",
+   "parts": "EC-07, 4.2.3"
+  },
+  {
+   "id": "night_cut",
+   "what": "A man's night cut",
+   "value": "£10 to £40 a job",
+   "status": "DESIGN",
+   "basis": "2.7.8",
+   "parts": "2.11.4, crew"
+  },
+  {
+   "id": "post_wage",
+   "what": "A man posted (retainer)",
+   "value": "£40 a week from the tin",
+   "status": "DESIGN",
+   "basis": "5.8; a part-time wage beside the £227 manual week (https://api.parliament.uk/historic-hansard/written-answers/1990/nov/01/earnings, SOURCED)",
+   "parts": "crew, RT2-09"
+  },
+  {
+   "id": "widow_tax",
+   "what": "The Widow's tax",
+   "value": "£5 a car a week from five cars until a post answers it",
+   "status": "DESIGN",
+   "basis": "lane S16, economy design 5.8",
+   "parts": "2.10, RT2-09"
+  },
+  {
+   "id": "debts",
+   "what": "The inherited debt book",
+   "value": "£156, five names (Darren £22; Lee £15; Julie £9, Dennis Iveson £80 and Wayne Harrison £30 in goods)",
+   "status": "DESIGN",
+   "basis": "the lane's S03 to S05 (outranks helper files, D11)",
+   "parts": "2.8.1"
+  },
+  {
+   "id": "act1_runs",
+   "what": "The outfit's runs in Act I",
+   "value": "pay Frank nothing (the envelope holds a carbon; 'Mickey's account. No charge.')",
+   "status": "RULED",
+   "basis": "the lane wins (his decision 11): S03, S04; canon on wip",
+   "parts": "2.9.1, S19"
+  },
+  {
+   "id": "shop_staff",
+   "what": "Shop or caff pay",
+   "value": "about £90 to £120 a week",
+   "status": "SOURCED",
+   "basis": "wages council catering minimum £2.33 an hour in 1990, about £91 for 39 hours (https://api.parliament.uk/historic-hansard/commons/1990/oct/22/wages-councils, an MP's figure); women's manual week £143 (Nov 1990 answer)",
+   "parts": "2.7.5 data"
+  },
+  {
+   "id": "ellis",
+   "what": "DS Ellis",
+   "value": "about £800, then £100 a week",
+   "status": "RULED",
+   "basis": "his ruling of 24 Nov; about two to two and a half weeks of a sergeant's 1990 pay (£17,346 to £20,896 a year from Sep 1990: https://api.parliament.uk/historic-hansard/written-answers/1991/apr/29/police-incomes, SOURCED)",
+   "parts": "EC-11, 2.6.8"
+  },
+  {
+   "id": "constable_bribe",
+   "what": "A bought constable",
+   "value": "£50 to look away once, £200 to lose a statement once",
+   "status": "DESIGN",
+   "basis": "a constable's week £209 to £349 in 1990 (same answer)",
+   "parts": "2.6.8"
+  },
+  {
+   "id": "lh05",
+   "what": "The rival head's ask in the squad's week",
+   "value": "£200",
+   "status": "DESIGN",
+   "basis": "LH-05; every non-lazy style holds it by week 5 in the run",
+   "parts": "LH-05"
+  },
+  {
+   "id": "fines",
+   "what": "Magistrates' fines by seriousness step",
+   "value": "level 1 £50, level 2 £100, level 3 £400, level 4 £1,000, level 5 £2,000 at most; a guilty plea's fine half the cap of its level, a contested one three quarters, plus £25 costs",
+   "status": "SOURCED",
+   "basis": "Criminal Justice Act 1982 s.37 standard scale as at 1 Feb 1991 (legislation.gov.uk point-in-time, amounts from SI 1984/447); the halves and costs are BALANCE",
+   "parts": "J-steps, 2.6"
+  },
+  {
+   "id": "licence_fine",
+   "what": "The licence letter's fine (RT2-18)",
+   "value": "£200",
+   "status": "BALANCE",
+   "basis": "within level 3 (£400 at most in 1990); the private hire offence's level under the 1976 Act s.46 was not confirmed at source (UNVERIFIED)",
+   "parts": "RT2-18"
+  },
+  {
+   "id": "pound",
+   "what": "A car in the pound",
+   "value": "£80 to remove, then £5 a day kept",
+   "status": "SOURCED",
+   "basis": "removal £80 from 1 Jun 1990 (SI 1990/955, legislation.gov.uk); the daily storage sum was not read (BALANCE)",
+   "parts": "things, 2.6"
+  },
+  {
+   "id": "compound",
+   "what": "Customs' compound and restoration",
+   "value": "compound £100 per case of goods; car two restored next day for £150",
+   "status": "BALANCE",
+   "basis": "CEMA s.152 powers (docks pass); no 1990 sum read",
+   "parts": "4.2.3, RT2-06"
+  },
+  {
+   "id": "patch_up",
+   "what": "A patch-up (the retired doctor)",
+   "value": "£20 and the same days",
+   "status": "DESIGN",
+   "basis": "2.7.8; hospital costs days, never money (his rule)",
+   "parts": "2.7.8, justice"
+  },
+  {
+   "id": "brief",
+   "what": "A solicitor's brief on call",
+   "value": "£50 a week; a piece of work (reading an off-map holding's books, a letter) £25",
+   "status": "DESIGN",
+   "basis": "prices file s.6; the piece is BALANCE",
+   "parts": "2.12.2, 2.17.6"
+  },
+  {
+   "id": "fixer",
+   "what": "The Fixer's settling price",
+   "value": "£50, the second time £100, no third",
+   "status": "BALANCE",
+   "basis": "crew pass",
+   "parts": "crew"
+  },
+  {
+   "id": "hold_renewal",
+   "what": "A rival's paid hold renewed",
+   "value": "a tenth dearer each renewal",
+   "status": "BALANCE",
+   "basis": "2.7.13 (3)",
+   "parts": "2.7.13"
+  },
+  {
+   "id": "radio_set",
+   "what": "A base radio set replaced",
+   "value": "£350, delivered next day",
+   "status": "BALANCE",
+   "basis": "M4 (no 1990 dealer price read)",
+   "parts": "RT2-06"
+  },
+  {
+   "id": "lockup",
+   "what": "A lock-up let",
+   "value": "£3 a week",
+   "status": "BALANCE",
+   "basis": "M6",
+   "parts": "things"
+  },
+  {
+   "id": "insurer_threshold",
+   "what": "A loss that brings the insurer",
+   "value": "over £200",
+   "status": "BALANCE",
+   "basis": "docks pass",
+   "parts": "4.2.3, 2.17.4"
+  },
+  {
+   "id": "theft_bands",
+   "what": "Theft by value for seriousness",
+   "value": "under £50 low, £50 to £500 middle, over £500 high",
+   "status": "BALANCE",
+   "basis": "justice pass",
+   "parts": "2.5.2, justice"
+  },
+  {
+   "id": "business_price",
+   "what": "A business, whole",
+   "value": "a year of its owner's take (margin plus draw): tea room £7,000, ironmonger £8,200, fishmonger £9,900, launderette £10,600, grocer £10,700, newsagent £10,800, caff £11,700, chip shop £13,800, pawn £16,400",
+   "status": "BALANCE",
+   "basis": "no 1990 sale price or multiple found (R-C Q4); UCB v Pinder's net profit x 7 for a restaurant was found too high (CHECK3 M-10)",
+   "parts": "2.7.9, EC-04 data"
+  },
+  {
+   "id": "share_price",
+   "what": "A share",
+   "value": "its fraction of the whole's price (one basis, M-08); credited at what was paid",
+   "status": "BALANCE",
+   "basis": "replaces P2's twenty weeks of cut",
+   "parts": "2.7.9, 2.17"
+  },
+  {
+   "id": "parade_step",
+   "what": "Each sale to one buyer in a district",
+   "value": "raises the next owner's asking a tenth",
+   "status": "BALANCE",
+   "basis": "EV1.2",
+   "parts": "2.7.9"
+  },
+  {
+   "id": "keys",
+   "what": "From an agreed price to the keys",
+   "value": "two game weeks",
+   "status": "BALANCE",
+   "basis": "EV1.1",
+   "parts": "2.7.9"
+  },
+  {
+   "id": "law_gate",
+   "what": "Notes offered: the law dial gate",
+   "value": "0.4",
+   "status": "BALANCE",
+   "basis": "2.7.9",
+   "parts": "2.7.9"
+  },
+  {
+   "id": "notes_fact",
+   "what": "Notes over this are a fact the inspector can ask about",
+   "value": "£1,000",
+   "status": "BALANCE",
+   "basis": "property P2.4",
+   "parts": "2.7.9"
+  },
+  {
+   "id": "nominee_weight",
+   "what": "A nominee's signature in the ask rule",
+   "value": "a lawful favour (0.1) for a share, lease or car; 0.2 for a building or a whole business",
+   "status": "BALANCE",
+   "basis": "1.7.2's deed table",
+   "parts": "2.7.10"
+  },
+  {
+   "id": "biz_loan",
+   "what": "A going business on a guaranteed loan",
+   "value": "15% down, the rest over seven years at 18.75% (base 14% plus 3, plus the guarantee's 2.5% on its 70%)",
+   "status": "BALANCE",
+   "basis": "base 14% (https://api.parliament.uk/historic-hansard/written-answers/1990/oct/15/interest-rates); small firms 2.91% over base June 1991 (https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1993/bank-lending-to-small-businesses.pdf); 70% guaranteed, 2.5% premium, two to seven years, max £100,000 from Apr 1989, retail and taxi inside in 1990 (Hansard, R-D, CHECK3 M-11, M-12): SOURCED; the 15% deposit and lending to buy a going concern UNVERIFIED (R-D Q2, Q3 not answered)",
+   "parts": "2.7.11"
+  },
+  {
+   "id": "prem_loan",
+   "what": "Premises on a loan",
+   "value": "a third down, 15 years at 17%",
+   "status": "BALANCE",
+   "basis": "lenders two thirds to three quarters on shops (CHECK3 M-10, UCB v Pinder 75% the most uninsured)",
+   "parts": "2.7.11"
+  },
+  {
+   "id": "mortgage",
+   "what": "A house",
+   "value": "a quarter down, 25 years at 15%, the loan at most three times a year's book income",
+   "status": "BALANCE",
+   "basis": "building society rate 15.24% Apr 1990 (https://api.parliament.uk/historic-hansard/written_answers/1994/feb/23/mortgage-interest-rates, SOURCED); 75% advanced North 1988 (SOURCED); the multiple UNVERIFIED (R-D Q6)",
+   "parts": "2.7.11"
+  },
+  {
+   "id": "bank_reads",
+   "what": "The manager reads",
+   "value": "the book's last eight weeks (Mickey's before Frank's); a repayment at most a third of their average clean week",
+   "status": "BALANCE",
+   "basis": "EV3.1",
+   "parts": "2.7.11"
+  },
+  {
+   "id": "bank_arrears",
+   "what": "The bank's take-back",
+   "value": "a letter at one missed Friday, its solicitor's at two, the part taken at three; redeemed within four game weeks for the arrears plus £25 a letter",
+   "status": "BALANCE",
+   "basis": "2.7.11",
+   "parts": "2.7.11"
+  },
+  {
+   "id": "matters",
+   "what": "Matters from holdings",
+   "value": "one a week plus one for each three holdings past the first; letting one go costs half that holding's week, then its man's regard",
+   "status": "BALANCE",
+   "basis": "2.7.12 (the run uses £25 a matter)",
+   "parts": "2.7.12"
+  },
+  {
+   "id": "newcomer",
+   "what": "The newcomer rule's time",
+   "value": "four game weeks; two for premises at or under their usual rent",
+   "status": "BALANCE",
+   "basis": "2.7.12",
+   "parts": "2.7.12"
+  },
+  {
+   "id": "offmap",
+   "what": "A holding off the walked map",
+   "value": "the same price basis and week as its trade on the map; its man skims a tenth while unwatched; matters by letter; no rival hits",
+   "status": "BALANCE",
+   "basis": "advisor 413 (RULED shape); the run checks it pays no more per pound of price than an on-map holding (2.7.12)",
+   "parts": "2.7.12, 2.17.6"
+  },
+  {
+   "id": "started",
+   "what": "A business started on a lease (P3.1)",
+   "value": "£100 deposit, £25 a week, about £600 of second-hand kit; opens in a week at half its usual week, a tenth more each week",
+   "status": "BALANCE",
+   "basis": "property P3.1",
+   "parts": "2.17.3"
+  },
+  {
+   "id": "empty_rate",
+   "what": "Premises held empty",
+   "value": "the business rate and upkeep as one weekly line, about a fifth of the premises' rent",
+   "status": "BALANCE",
+   "basis": "LGFA 1988 s.45 shape (item 4)",
+   "parts": "2.7.12"
+  },
+  {
+   "id": "learner_steps",
+   "what": "Learners' steps (2.7.13)",
+   "value": "buyers a tenth a week; a gap halves what a learner holds each four game weeks; a shop's guard step one per taking held",
+   "status": "BALANCE",
+   "basis": "2.7.13; from the first repeat (M-09)",
+   "parts": "2.7.13"
+  },
+  {
+   "id": "house_price",
+   "what": "A Hook terrace",
+   "value": "about £20,000",
+   "status": "BALANCE",
+   "basis": "lower quarter of 1990 northern sales: under £20,000 were 29% of North and 22% of Yorkshire and Humberside transactions (https://api.parliament.uk/historic-hansard/written-answers/1991/may/13/housing-statistics, SOURCED)",
+   "parts": "2.7.8, 2.7.9"
+  },
+  {
+   "id": "freehold",
+   "what": "The empty parade unit's freehold",
+   "value": "£13,000; a parade block with two flats £36,000",
+   "status": "BALANCE",
+   "basis": "about nine years' purchase of a £28 rent; North secondary shop yields 8.9% to 9.6% in 1994 to 1995 (Hillier Parker, CHECK3 M-10)",
+   "parts": "2.7.9"
+  },
+  {
+   "id": "other_firm",
+   "what": "The other cab firm, whole",
+   "value": "£15,000",
+   "status": "BALANCE",
+   "basis": "its week times a year plus cars",
+   "parts": "2.15.3, 2.7.12"
+  },
+  {
+   "id": "dropped_wants",
+   "what": "Unpriced wants (M-23)",
+   "value": "a street collection and a man to stand at each holding leave the money tests; standing bought in the street is priced in talk by the giver",
+   "status": "BALANCE",
+   "basis": "M-23: price or drop",
+   "parts": "GD-07"
+  }
+ ]
+}

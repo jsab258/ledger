@@ -784,8 +784,8 @@ def deterministic():
         off_weeks = sum(WEEKS + 1 - x['from_week'] for x in off_whole)
         on_price = sum(business_price(x['trade']) for x in on_whole) / len(on_whole)
         print(f"Off-map check (2.7.12): on-map wholes net £{on/on_weeks:.1f} a holding-week on £{on_price:,.0f} "
-              f"({on/on_weeks/on_price*5200:.2f}% of price a year x 100/52... per £100 a week {on/on_weeks/on_price*100:.3f}); "
-              f"off-map net £{off/off_weeks:.1f} on £{caff:,} (per £100 a week {off/off_weeks/caff*100:.3f}) -> "
+              f"(per £100 of price a week £{on/on_weeks/on_price*100:.3f}); "
+              f"off-map net £{off/off_weeks:.1f} on £{caff:,} (per £100 of price a week £{off/off_weeks/caff*100:.3f}) -> "
               f"{'holds' if off/off_weeks/caff <= on/on_weeks/on_price else 'FAILS'}")
     else:
         print("Off-map check: the builder holds no off-map business by week 26 (no comparison)")
