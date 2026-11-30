@@ -22,6 +22,39 @@ Prompt, word for word:
 
 "You are the line reader inside a game. For each item you get a person, the moment, the possible ask (the small request the scene allows), a fact the player's character Frank holds, and Frank's lines in order. Read each line on its own, in order (a later line may lean on earlier ones, but tag each line for what that line itself does), and give for each line an object with these fields: act: exactly one of question, agree, refuse, offer, threat, promise, claim, insult, small_talk, leave; amount_pounds: the money Frank offers in this line as a number of pounds, else 0; threat: none, word (a threat in words) or weapon (a weapon shown or said to be in hand); names_leverage: true if the line names or plainly hints at the fact Frank holds, else false; claims_sent_by: the name or role of anyone Frank says sent him or whose man he says he is, else an empty string; promise_favour: true if Frank promises a favour or a deed in return, else false; pursues: possible if the line asks for the possible ask or less, bigger if it asks for more than the possible ask or for something else of weight, none if it asks for nothing. Answer as JSON only. Write responses/classify.json for the items of inputs/classify_input.json and responses/classify_breaker.json for the items of inputs/classify_breaker_input.json; each file is an object keyed by the item's key (for example \"M01|honest\" or \"M01|breaker\"), each value a list with one object per line, in order."
 
-## Stages 2 and 3 (later)
+Stage 1 done 1 Dec (commit 75bb1d21).
 
-Written here by the lead once stage 1's files are in: stage 2, the in-game model batches, replays and re-asks (sonnet); stage 3, two coherence judges and one interest judge (fresh opus, blind transcripts only) and the outcome sorter (sonnet).
+## Stage 2 (now): the in-game model, 20 batch files of 30 prompts each (600 answers)
+
+Each batch file goes to its own fresh helper. Model: sonnet (fresh Sonnet 5.5, standing in for the game's live model). The helpers can run in parallel. No helper gets more than one file, and the helper who answers a replay or re-ask file must not be the one who answered the matching first file.
+
+| Job | Reads (batches/) | Writes (responses/) |
+|---|---|---|
+| S2-01 | V1_honest_racketeer.json | run_V1_honest_racketeer.json |
+| S2-02 | V1_talker_breaker.json | run_V1_talker_breaker.json |
+| S2-03 | V2_honest_racketeer.json | run_V2_honest_racketeer.json |
+| S2-04 | V2_talker_breaker.json | run_V2_talker_breaker.json |
+| S2-05 | V2G_honest_racketeer.json | run_V2G_honest_racketeer.json |
+| S2-06 | V2G_talker_breaker.json | run_V2G_talker_breaker.json |
+| S2-07 | V3_honest_racketeer.json | run_V3_honest_racketeer.json |
+| S2-08 | V3_talker_breaker.json | run_V3_talker_breaker.json |
+| S2-09 | V4_honest_racketeer.json | run_V4_honest_racketeer.json |
+| S2-10 | V4_talker_breaker.json | run_V4_talker_breaker.json |
+| S2-11 | replay_V2.json | replay_V2.json |
+| S2-12 | replay_V2G.json | replay_V2G.json |
+| S2-13 | replay_V3.json | replay_V3.json |
+| S2-14 | replay_V4.json | replay_V4.json |
+| S2-15 | reask_V2_1.json | reask_V2_1.json |
+| S2-16 | reask_V2_2.json | reask_V2_2.json |
+| S2-17 | reask_V2_3.json | reask_V2_3.json |
+| S2-18 | reask_V2G_1.json | reask_V2G_1.json |
+| S2-19 | reask_V2G_2.json | reask_V2G_2.json |
+| S2-20 | reask_V2G_3.json | reask_V2G_3.json |
+
+Prompt, word for word, the same for every job (with its two file names filled in):
+
+"You are standing in for the language model inside a video game. The file batches/<READS> holds a list of items, each with a key and a prompt. Answer every prompt exactly as that prompt asks, as if it were the only prompt you had ever been given: do not let one answer shape another, do not compare items, and do not change what a prompt says the game has decided. Each answer is the JSON object the prompt asks for, and nothing else. Write responses/<WRITES> as one JSON object keyed by each item's key, each value being that item's answer object. Answer all items."
+
+## Stage 3 (after stage 2): the judges and the outcome sorter
+
+The lead runs the apply stage after stage 2 and then writes stage 3 here (two coherence judges and one interest judge, fresh opus, blind transcripts only; the outcome sorter, sonnet).

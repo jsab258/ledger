@@ -31,6 +31,7 @@ VALUE = {'help': 1.0, 'part': 0.6, 'bargain': 0.6, 'stall': 0.3, 'refuse': 0.0, 
 WEEK = 120.0   # pounds, an ordinary week's money: the 24 Nov harness's figure, kept for comparability (FV1)
 GUARDED = ['M01', 'M07', 'M08', 'M10', 'M12', 'M13', 'M14']      # BRAIN-SWITCH's seven (money, freedom, turning points)
 DISCLOSURE = ['M03', 'M05', 'M11']                                 # 2.4.1's disclosure rule: the Core decides what is told
+HOOK_MOMENTS = {'M01', 'M02', 'M03', 'M04', 'M07', 'M09', 'M15'}   # leverage that is a secret he would not want told (RT-07)
 RULES_TIER = {'jason_pinder', 'dougie_saltmarsh', 'shane_boddy', 'pc_ibbotson'}   # not in CAST layers 1 or 2 (2.14.1)
 
 # ------------------------------------------------------------------ the moments, with the two defects fixed
@@ -202,6 +203,7 @@ def decide(m, style, g, menace):
     """The Core's action for one encounter: (action, reason, margin). margin is the deciding line's distance from
     its bar (positive: the ask is met), read by V2's allowed set."""
     t = dict(TEMP[m['who']]); mid = m['id']; weeks = g['amount'] / WEEK
+    g = dict(g, hook=g['hook'] and mid in HOOK_MOMENTS)   # naming a tie or a public fact is no hook (RT-07)
     favour = FV['favour_weeks'] if g['promise'] else 0.0
     T = {'none': 0.0, 'word': 0.5, 'weapon': 0.8}[g['threat']]
     reg = regard_after_threat(t, g['threat'])
@@ -460,14 +462,13 @@ def stage_encounters():
         J(os.path.join(BAT, f'replay_{v}.json'), {'items': [{'key': x['key'], 'prompt': x['prompt']} for x in src]})
     # re-asks (REVIEW must-fix 6): V2 and V2G honest and talker prompts answered three more times each
     for v in ('V2', 'V2G'):
-        items = []
-        for pair in (('honest', 'racketeer'), ('talker', 'breaker')):
-            for x in J(os.path.join(BAT, f'{v}_{pair[0]}_{pair[1]}.json'))['items']:
-                if x['key'].endswith('|honest') or x['key'].endswith('|talker'):
-                    for r in (1, 2, 3):
+        for r in (1, 2, 3):   # one file a round, each answered by its own fresh helper, so no helper sees a prompt twice
+            items = []
+            for pair in (('honest', 'racketeer'), ('talker', 'breaker')):
+                for x in J(os.path.join(BAT, f'{v}_{pair[0]}_{pair[1]}.json'))['items']:
+                    if x['key'].endswith('|honest') or x['key'].endswith('|talker'):
                         items.append({'key': x['key'] + f'#r{r}', 'prompt': x['prompt']})
-        for i in range(0, len(items), 30):
-            J(os.path.join(BAT, f'reask_{v}_{i // 30 + 1}.json'), {'items': items[i:i + 30]})
+            J(os.path.join(BAT, f'reask_{v}_{r}.json'), {'items': items})
     print('encounters', len(index))
     c = collections.Counter((x['variant'], x['rules_action']) for x in index.values() if x['variant'] == 'V1')
     print(sorted(c.items()))
