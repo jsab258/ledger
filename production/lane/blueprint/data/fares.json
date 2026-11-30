@@ -14,7 +14,7 @@
  "rules": {
   "offer": "Pauline calls the fares Frank is offered; each is a named person going where their routine takes them at that hour (routines.json). A fare lasts 1 to 2 real minutes.",
   "wrinkles": "Every fare after the first teaching fare carries one of seven wrinkles: talker, parcel, tail, runner, wait, hurry, face; never the same wrinkle twice running (7.14) and no fare person rides with the same lines twice in a playthrough (FIT-G7). The fare picker enforces 'twice running'; this file gives each ride its wrinkle.",
-  "pay": "80p flag fall plus 1.10 pounds a mile, a quarter more after 22:00 and on Sunday (economy); drivers keep half of their own fares (choice 1, economy).",
+  "pay": "60p flag fall plus 80p a mile, a quarter more after 22:00 and on Sunday (his ruling of 24 Nov, advisor 372; corrected by the economy pass 4b, 30 Nov 2026); drivers keep half of their own fares (his pick of 24 Nov).",
   "second_ride": "The second ride is offered only once its offered_when holds: changed by what Frank has done."
  },
  "counts": {

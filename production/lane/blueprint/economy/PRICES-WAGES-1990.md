@@ -38,7 +38,7 @@ Regional note: Meridian is a northern English port town (a Humber town in the ol
 
 | Item | Game figure | Label and source |
 |---|---|---|
-| The firm's fare | 80p to start, then £1.10 a mile; nights (22:00 to 06:00) and Sundays a quarter more | DERIVED: a 1990 survey priced a 2.5-mile daytime taxi trip at £3.00 to £3.70, about £1.20 to £1.50 a mile (research/cab-office-1990, S9); London cabs from 8 Jun 1990 about £1.04 a mile after a £1.00 start (CLOUD-FIGURES B1). Private hire fares were unregulated (cab research S8), so the firm sets its own and is a little under a hackney. A Hook fare of 1 to 2.5 miles comes to £1.90 to £3.55; the typical fare the run uses is £3.00. This settles NUMBERS-RUN M1 (2.50 to 3.50). |
+| The firm's fare | 60p to start, then 80p a mile; nights (22:00 to 06:00) and Sundays a quarter more (corrected by the economy pass 4b, 30 Nov 2026, to his ruling of 24 Nov, advisor 372) | RULED; checked against ITS Leeds working paper 382 (England and Wales mean fares Nov 1991, about 80p a mile) and London's 1990 tariff (about £1.03 a mile, HC Deb 18 May 1990). The older derivation it replaces: a 1990 survey priced a 2.5-mile daytime taxi trip at £3.00 to £3.70, about £1.20 to £1.50 a mile (research/cab-office-1990, S9); London cabs from 8 Jun 1990 about £1.04 a mile after a £1.00 start (CLOUD-FIGURES B1). Private hire fares were unregulated (cab research S8), so the firm sets its own and is a little under a hackney. A Hook fare of 1 to 2.5 miles comes to £1.90 to £3.55; the typical fare the run uses is £3.00. This settles NUMBERS-RUN M1 (2.50 to 3.50). |
 | A car's week on a dead firm's rank (takings before the split) | £130 | INFERRED from the design's £85 to £95 a week to the book (FIT-G8), restated as takings under the split in section 4 |
 | A car's week on a good rank, from rung 2 | £210, plus £40 with the cold-store contract | INFERRED, same way, from the design's £110 to £140 (tuned in the run, ECONOMY-DESIGN section 7) |
 | Fuel, a car a week | £26 | DERIVED: about 400 miles at 30 mpg is 13 gallons at £2.00 |
@@ -112,7 +112,7 @@ All INFERRED: takings a week, then stock and costs as a share, rent, staff and t
 ## 7. Where this file differs from earlier figures
 
 - Diesel: CLOUD-FIGURES B1's "about 45p a litre" (a recollection in a 2025 article) is replaced by Hansard's 35.7p to 37.3p for 1989. Hansard wins: dated and official.
-- The fare: the design's "80p plus distance" keeps its 80p and gets £1.10 a mile. FIT F24's 1.30 a fare (a London figure per mile, read as a whole fare) is dropped; NUMBERS-RUN M1 asked for 2.50 to 3.50 and this gives it.
+- The fare: corrected 30 Nov 2026 to his ruling of 24 Nov (60p plus 80p a mile); earlier this file kept the design's 80p and added £1.10 a mile. FIT F24's 1.30 a fare (a London figure per mile, read as a whole fare) is dropped; NUMBERS-RUN M1 asked for 2.50 to 3.50 and this gives it.
 - The driver's pay: the design pays a flat £90 a week. The real 1990 trade paid by takings (the agent's settle or the principal's split, cab research S12 to S14). The run uses a half split, which gives the book about the same as the design in Act I; it is the owner's choice 1 in the design file.
 - Ellis: BLUEPRINT-04 4.3.7 says Ellis is not among the officers who can be bought, and BLUEPRINT-02 2.6.8 names only two constables; the decision of 24 Nov says she can be bought at a high price. The newer decision wins; the keeper should change both rows.
 

@@ -1,5 +1,7 @@
 # The town's economy, 1990: design pass
 
+Note, 30 Nov 2026: the economy pass (item 4b) supersedes this file's figures where they differ: economy/ECONOMY-PASS-2026-12.md and pass-2026-12/money-figures.json (the tariff below is corrected; EC-02's car week now comes from the ride mix, EC-05's bearing line is a quarter of a margin, Act I's runs pay nothing, shares and wholes are priced on one basis).
+
 Design pass of 24 Nov 2026 (due Thu 26 Nov 12:00), lane-2026-11, Opus 5.5. Prices and wages in PRICES-WAGES-1990.md beside this file; the money run in economy_run.py (run: `python economy_run.py --seeds 300`); the owner's open choices in section 9. Third person throughout.
 
 ## 0. What this rests on, and where it disagrees
@@ -39,7 +41,7 @@ Out (cash only, RT-17): men's night cuts (£10 to £40); men posted at rung 4 (�
 
 ## 4. The firm
 
-How it works: a car's takings are split half to the driver and half to the book (choice 1). A dead firm's rank gives £130 a week a car, a good rank from rung 2 £210, the cold-store contract (rung 3) £40 more. The book pays fuel (about 13 gallons a week at £2.00), cover and repairs. A driver whose half falls under £60 for two weeks, or who is frightened, leaves (2.15.1, RT2-06). More cars come on terms: about £90 down and £22 a week for a year; a missed week is a letter, two and the car goes back. The fare: 80p, then £1.10 a mile, a quarter more at night and on Sunday; a Hook fare is £1.90 to £3.55, typically £3.
+How it works: a car's takings are split half to the driver and half to the book (choice 1). A dead firm's rank gives £130 a week a car, a good rank from rung 2 £210, the cold-store contract (rung 3) £40 more. The book pays fuel (about 13 gallons a week at £2.00), cover and repairs. A driver whose half falls under £60 for two weeks, or who is frightened, leaves (2.15.1, RT2-06). More cars come on terms: about £90 down and £22 a week for a year; a missed week is a letter, two and the car goes back. The fare: 60p, then 80p a mile, a quarter more at night and on Sunday (corrected by the economy pass 4b, 30 Nov 2026, to his ruling of 24 Nov, advisor 372); a fare of 2 to 4 miles is £2.20 to £3.80 by day, typically £3.
 
 | Week | Book from one car on a dead rank | On a good rank | With the contract |
 |---|---|---|---|
@@ -104,9 +106,9 @@ For each: what it pays, what it costs, and what it does to prices, mood and loya
 ## 6. Rules the one-shot can check (blueprint format)
 
 ### EC-01 The fare
-- How it works: 80p, then £1.10 a mile; a quarter more 22:00 to 06:00 and on Sunday. A Hook fare of 1 to 2.5 miles is £1.90 to £3.55. At least 7 fares are offered in week one.
+- How it works: 60p, then 80p a mile; a quarter more 22:00 to 06:00 and on Sunday (corrected by the economy pass 4b, 30 Nov 2026, to his ruling of 24 Nov, advisor 372). A fare is a ride of about 2 to 4 miles, £2.20 to £3.80 by day, mean £3.20 with the night and Sunday rides (3.4.1). At least 7 fares are offered in week one.
 - Standard: a week-one fares-only player pays Friday's £18 from fares alone (ER-MONEY-03).
-- Test: B: the fares-only bot, week one, rent paid from fares; the fare for a 1.5-mile trip at 14:00 is £2.45, at 23:00 £3.06 (the 80p included in the quarter).
+- Test: B: the fares-only bot, week one, rent paid from fares; the fare for a 3-mile trip at 14:00 is £3.00, at 23:00 £3.75 (the 60p included in the quarter); the old 1.5-mile figures are void.
 - Source: PRICES-WAGES-1990 section 2 (cab research S9, CLOUD-FIGURES B1); NUMBERS-RUN M1.
 
 ### EC-02 A car's takings and its split
