@@ -196,3 +196,31 @@ window.mscan = async (t0, t1, step) => {
       g.fillStyle = '#ff0'; g.font = 'bold 26px sans-serif'; g.fillText(ts[i].toFixed(1), x + 6, y + 440); }
     window.vdone = true; };
 })();
+
+// LEGS AND GAIT (30 Nov 2026, RDR2 walk cadence on 49tod2eEQBA): legs(t0, step, n, cx, cy, cw, ch) draws n crops
+// (fractions of the frame: centre cx, cy, size cw, ch) into an 8 x 3 grid after sheet() made the canvas; with step 0.06
+// it shows heel lifts. gait(t0, dur, fps, cx, cw, y0, y1) needs no screenshot: per frame, the spread of dark columns in
+// an ankle-height band; its peaks repeat once a stride (two steps) when the walker is seen from behind. Known faults:
+// a dark background in the band (shadow, kerb, railings) swamps it; the walker drifts out of a fixed crop; check the
+// peaks against one leg sheet before counting.
+window.legs = async (t0, step, n, cx=0.5, cy=0.62, cw=0.22, ch=0.42) => {
+  const v = document.querySelector('video'); v.muted = true; v.pause();
+  const c = document.getElementById('lsheet'); const g = c.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,1600,900);
+  const W=v.videoWidth,H=v.videoHeight; const sx=(cx-cw/2)*W, sy=(cy-ch/2)*H, sw=cw*W, sh=ch*H;
+  for (let i=0;i<n;i++){ v.currentTime=t0+i*step; await new Promise(r=>v.addEventListener('seeked',r,{once:true}));
+    for (let k=0;k<40&&v.readyState<2;k++) await new Promise(r=>setTimeout(r,150));
+    await new Promise(r=>setTimeout(r,250));
+    const x=(i%8)*200, y=Math.floor(i/8)*300; g.drawImage(v,sx,sy,sw,sh,x,y,200,300);
+    g.fillStyle='#ff0'; g.font='bold 18px sans-serif'; g.fillText(v.currentTime.toFixed(2),x+4,y+18); }
+  return 'done';
+};
+window.gait = async (t0, dur, fps=15, cx=0.5, cw=0.22, y0=0.74, y1=0.83) => {
+  const v=document.querySelector('video'); v.pause(); const W=v.videoWidth,H=v.videoHeight;
+  const cv=document.createElement('canvas'); const sw=Math.round(cw*W), sh=Math.round((y1-y0)*H); cv.width=sw; cv.height=sh;
+  const g=cv.getContext('2d',{willReadFrequently:true}); const out=[];
+  for(let i=0;i<dur*fps;i++){ v.currentTime=t0+i/fps; await new Promise(r=>v.addEventListener('seeked',r,{once:true}));
+    for(let k=0;k<40&&v.readyState<2;k++) await new Promise(r=>setTimeout(r,100));
+    g.drawImage(v,(cx-cw/2)*W,y0*H,sw,sh,0,0,sw,sh); const d=g.getImageData(0,0,sw,sh).data;
+    const col=new Array(sw).fill(0); for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const p=(y*sw+x)*4; if(d[p]+d[p+1]+d[p+2]<150) col[x]++;}
+    const xs=col.map((c,x)=>c>sh*0.3?x:-1).filter(x=>x>=0); out.push([+v.currentTime.toFixed(3), xs.length?xs[xs.length-1]-xs[0]:-1]); }
+  window._g=out; return out.length; };
