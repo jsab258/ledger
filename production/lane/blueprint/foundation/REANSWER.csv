@@ -1,0 +1,238 @@
+id,rule,old verdict,new verdict,changed,answer,what is still missing
+N-GTA06,G12,partly,partly,no,"The car interior is a node with glass openings and sight scales by light (B.4), so a constable can see in; blood is a trace kind (B.1).",What the patrol does on seeing blood and a passenger in pain (police pass). [later pass]
+N-GTA14,G08,partly,partly,no,"Lift and theft are deed kinds and a bystander is a person with ties and nerve; the chase is read from what he holds (B.2, B.5).",A snatch-and-run verb and a bystander chase rule. [later pass]
+N-GTA15,G12,partly,answered well,yes,"Owner and cleaner each hold the slots they caught, errors come from light and distance and are deterministic, and the station keeps each signed account as a record (B.4, B.5).",
+N-GTA16,G08,partly,partly,no,"The brother is a kin tie row to the keeper and a watcher in the back room with his own holdings; stepping in is the research read rule, not set out here (B.2).",What a relative does when he steps in (G08 stepping-in rule written out). [later pass]
+N-GTA23,G13,missing,answered well,yes,A body is a thing in the boot container; blood is a trace with a life; a mechanic whose routine reaches the car is a finder and writes a found holding (B.1).,
+N-GTA30,G12,partly,partly,no,Sound events carry noise from acts to listeners by path and openings (B.4); neighbours at windows are watchers; an alarm bell is not a source.,"Noise from a thing (alarm bell) and the roof entry route. [foundation gap, fix now]"
+N-GTA47,G12,partly,partly,no,Headlamps are light sources computed while moving and the light value is read at the target (B.4); headlamps off as a control is not stated.,Lamps off as a driver choice; the rival driver spotting the tail and changing route. [later pass]
+N-GTA51,G13,missing,missing,no,The foundation says nothing of fares reacting to a chase.,Passenger reaction rule. [content]
+N-ROL03,G13,partly,answered well,yes,"A viewer who is kin or friend of the owner (the dead man, owner now his estate) and sees a marked coat within 18 m writes a held fact (B.1); a plain coat with no mark is not known.",
+N-ROL08,G08,partly,partly,no,Rent is an obligation between named people (law 4); no landlady exists in the data.,A landlady person and her routine. [content]
+N-ROL12,G08,partly,partly,no,"Greetings read the five words (D, 2.12.4) so being seen at the chapel can earn a greeting; attending a service is not an act here.",A service as a place-and-hour event. [content]
+N-ROL28,G08,missing,missing,no,Nothing in the foundation places a grave or an anniversary.,"Calendar date, place and visitor routine. [content]"
+N-ROL29,G13,partly,partly,no,A diary is a thing and a record that holds; reading writes holdings with origins from the record (B.5); reading across several evenings is not stated.,Read in sessions; the content of the diaries. [content]
+N-ROL40,G13,missing,missing,no,Nobody enters the flat in the data; the container and finder rules would carry it once a landlady exists.,A landlady with a routine; letters as records. [content]
+N-ROL44,G08,missing,partly,yes,"Ties are directed rows between any two named people, so crew-to-crew grudges can exist with causes that never cool when heavy (B.2); settling one is not a rule.",Rule for Frank settling a grudge and others watching; crew-to-crew rows in the build data. [later pass]
+N-ROL50,G08,missing,missing,no,No wake or hosted gathering in the foundation.,Wake event and who comes. [content]
+N-LOC11,G12,contradictory,contradictory,no,Light-weather.json has three weathers and no fog (B.4) while the combat pass halves sight in fog; the foundation does not settle it.,"A ruling: fog in or out. [foundation gap, fix now]"
+N-LOC23,G13,missing,partly,yes,An owner notices a missing thing when his routine visits the spot and it is gone (B.1); a washing line and a sheet are not placed.,"Washing line, sheet as a tracked kind, neighbour remark. [content]"
+N-LOC37,G13,missing,partly,yes,Stolen is derived from holder against owner and exchange deeds (B.1) so a stall-holder can be read as trading in hot goods; no stall data.,Stall stock and a stallholder who asks nothing. [content]
+N-LOC38,G13,partly,partly,no,"A fence reads a marked thing as hot by what he believes; a neighbour trader holding the sale as a company or deed could mark Frank (B.1, B.5); the market buyer is not written.",Market as a buyer; neighbour marking a seller. [content]
+N-LOC46,G08,partly,partly,no,Who came is a set of company deeds held by those who saw (B.5); a funeral is not an event here.,Funeral event and attendance routine. [content]
+N-LOC47,G08,partly,partly,no,"Entry by standing, dress or introduction is not in this design; no wedding.",Calendar event. [content]
+N-LOC49,G12,partly,partly,no,Sound events have reach and rain cuts them (B.4); fireworks as a masking source are not.,"Fireworks noise source; the bonfire on the waste ground. [foundation gap, fix now]"
+N-LOC50,G08,missing,missing,no,Nothing placed for a lights switch-on.,Calendar event. [content]
+N-LOC53,G12,missing,partly,yes,A lamp or power cut removes light tiles and a dark node cuts what watchers catch (B.4); the power cut itself as a town event is not set out here.,The power cut event and its trigger (R16 states table). [later pass]
+N-NOV03,G13,missing,partly,yes,"Plant is an act that writes where, search finds what is in scope, and the accused may differ from the actor (B.1, B.5); the tip-off to a search cause is not set out.",Tip as cause for a search (reaction chain). [later pass]
+N-NOV26,G13,partly,partly,no,Cash left in a drawer is a thing with an owner and finders; a crewman who takes it commits a theft deed and Frank learns when his routine reaches the drawer (B.1); the test as a deliberate act is not.,Testing as an act; a watch that sees it. [later pass]
+N-NOV27,G08,partly,partly,no,"Ties to the target are data now (B.2), so the sent man can read them; no rule reads them yet.",Rule weighing the sent man tie to the target. [later pass]
+N-NOV40,G13,partly,partly,no,An owner who sees a marked thing in a window within 18 m writes a held fact (B.1); what he then does is the reaction chain.,"His reaction (confront, report). [later pass]"
+N-NOV42,G13,missing,partly,yes,"Plant is an act and the accused can differ from the actor (B.1, B.5); the leverage of a councillor is story.","Councillor, driver and the leverage beat. [content]"
+N-NOV43,G08,missing,partly,yes,Crew and courting rows can exist between crew and shared grievance is written by talk (B.2); a falling out and spite are not rules.,Falling-out cause and the spite telling. [later pass]
+N-DET19,G13,missing,missing,no,Papers are things and records but a police pound and forged papers are not written.,Pound place and forged paper act. [content]
+N-DET28,G13,missing,partly,yes,Give is an act moving a thing to a carrier and a search finds what is in its scope (B.1); the passer-by telling is his own holding.,Whether the passer-by tells (people pass). [later pass]
+N-DET37,G13,missing,partly,yes,"Plant is an act; the call-box tip is a telling deed; accused may differ (B.1, B.5).",Tip as search cause. [later pass]
+N-DET45,G12,partly,partly,no,Sight rules cover a watcher in a car; police tailing Frank is not set out.,Police tail behaviour. [later pass]
+N-SCH09,G13,missing,missing,no,"A photograph would be a thing and a record, but no camera act or councillor exists.",Camera act; councillor. [content]
+N-SCH17,G08,missing,partly,yes,The rival ladder has a truce rung on faction rows (B.2); Frank as a broker is not an act.,Broker act and cut. [later pass]
+N-SCH21,G08,partly,partly,no,Company deeds seen by rival men carry the meeting (B.5); staging the meeting is not an act.,Stage act. [later pass]
+N-SCH23,G08,missing,partly,yes,"A promise broken lowers trusted for every holder of the deed, and told marks carry it to his men (B.3); the pact itself is not written.",Pacts with a rival. [content]
+N-SCH30,G13,missing,missing,no,Records change only by their keeper (B.5); Frank cannot write or forge one.,Forge act. [later pass]
+N-SCH39,G08,missing,partly,yes,Rows between crew can carry dislikes (B.2); the build rows and a betrayal rule are not.,Crew dislike rows; the grassing rule. [later pass]
+N-ROM02,G13,partly,partly,no,"The owner recognises only marked things (B.1); flowers are scenery, so she would not know them.",Whether such flowers are tracked. [content]
+N-ROM11,G08,missing,partly,yes,Harm to someone she is tied to weighs more in her reading of Frank (B.3 rule 2) once she holds the deed; how she hears is talk along tie rows (B.2).,Courting effects of the reading. [later pass]
+N-ROM12,G08,missing,partly,yes,A courting row can exist between the driver and her (B.2); jealousy is not a rule.,Jealousy and Frank response. [later pass]
+N-ROM17,G13,partly,partly,no,A marked chain seen on another person within 18 m by its owner writes a held fact (B.1); her reaction is the reaction chain.,Her reaction; whether the chain has a mark. [later pass]
+N-ROM19,G13,missing,missing,no,The flat has no occupants besides Frank in the data.,A stay as a routine; finders. [content]
+N-ROM20,G13,partly,partly,no,Blood is a trace kind (B.1); a shirt in a basket and a person who washes it are not stated.,Laundry as a container and a finder. [content]
+N-ROM24,G08,partly,partly,no,The chain of deeds can reach her by telling (B.5); comforting is not an act.,Comfort act. [later pass]
+N-ROM33,G13,missing,missing,no,"Letters would be things and records, but none are in the data.",Content. [content]
+N-ROM42,G08,missing,missing,no,Nothing for a crewman marriage quarrel.,Household quarrel event. [content]
+N-ROM44,G08,missing,partly,yes,"Spouse rows exist and ties break in play (law 3, B.2); taking sides is not an act.",Side-taking effects. [later pass]
+N-ROM45,G08,missing,partly,yes,Courting rows can cross factions (B.2); letting it go is not a rule.,Decision and consequence. [later pass]
+N-ROM49,G08,partly,partly,no,A person in hospital is a stated condition (C.2); visiting hours are not set out.,Staying past hours. [content]
+N-ROM51,G08,partly,partly,no,Unchanged: funeral and rival kin attendance are events not set out.,Event. [content]
+N-ROM52,G08,partly,partly,no,"Company deeds seen by viewers are what gossip reads, thick at three in two weeks (B.5); lessons are not an act.",Lessons. [content]
+N-ROM53,G13,partly,partly,no,"A key is a thing, given by an act, and a record in a locked container is found by whoever reaches it (B.1, B.5); the girlfriend routine is not.",Her routine and reaction. [content]
+N-SPE08,G13,partly,partly,no,"Plates are marks and a sale is an exchange act; the station is a holder (B.1, B.5); selling a car to a dealer is not an act.",Car sale act; clerk noticing a repeat. [later pass]
+N-SPE18,G13,contradictory,partly,yes,"Lift is on the act list (B.5), settling that lifting exists; a shouted false alarm has no rule beyond noise.",False alarm rule; lift limits. [later pass]
+N-SPE22,G12,partly,partly,no,A car interior is a node kind with glass openings (B.4); the light value inside is not stated.,"Interior light inside a car. [foundation gap, fix now]"
+N-BRE12,G13,partly,partly,no,A body is a size class and a carried thing; a carpet roll is not a container kind.,Carpet as a container. [content]
+N-BRE13,G13,partly,partly,no,A body can sit in a cab container; whether a fare notices is not stated.,Fare noticing a body. [later pass]
+N-BRE14,G13,missing,partly,yes,Sale is an exchange act and the dealer is a finder by routine; traces in a boot have lives (B.1).,Car sale act; dealer routine. [later pass]
+N-BRE32,G13,missing,missing,no,No florist; nothing in the foundation.,Content. [content]
+N-BRE37,G12,partly,partly,no,A timer rises while a target is seen and falls half as fast (B.4); a watcher noticed after a set time is not stated.,Noticing rule for a loiterer. [later pass]
+N-BRE40,G13,missing,missing,no,Nothing for a washroom or taking clothes left lying.,Content and a pick-up rule. [content]
+N-BRE44,G13,missing,partly,yes,A thing can be put at a place and stay there (B.1); nailing and a passer-by taking it down are not.,Nail act; pick-up routines. [content]
+N-BRE45,G13,partly,partly,no,Unchanged: no trolley kind and no walker-in-road rule.,Kind and rule. [content]
+N-BRE48,G08,missing,missing,no,Nothing in the foundation.,Content. [content]
+N-STR12,G13,partly,partly,no,A sign is a thing owned by the firm and its text is checked against its place (law 2); fixing it elsewhere is not an act.,Fix-up act. [later pass]
+N-STR14,G08,partly,partly,no,Noise reach is set (B.4); no procession on the road.,Procession and insult reading. [content]
+N-STR38,G12,missing,missing,no,Sound events come from acts; a continuing noise from a thing (alarm) has no source record.,"Thing noise sources. [foundation gap, fix now]"
+N-STR43,G12,partly,partly,no,Unchanged: casing and cover are not set out here.,Van as cover. [later pass]
+N-STR46,G08,contradictory,contradictory,no,Harbour deaths: the two blueprint lines still disagree; the foundation adds only a water place (B.1).,"A ruling on water. [foundation gap, fix now]"
+N-STR49,G13,partly,partly,no,A marked watch seen within 18 m by its owner is recognised (B.1); a gift by a non-owner and how it counts as an exchange deed is not stated.,"State that a gift or sale by a non-owner moves possession only. [foundation gap, fix now]"
+N-EXP03,G13,partly,partly,no,Unchanged: no gate routine names who waves a van through.,Gate routine. [content]
+N-EXP06,G08,missing,missing,no,No such place.,Content. [content]
+N-EXP13,G13,partly,partly,no,"A paper is a record that holds, with errors kept (B.5); collecting issues and a changed story are not stated.",Editions as records. [content]
+N-EXP16,G13,missing,missing,no,Text a thing carries lives in data (law 2); the tide itself is not.,Tide level and slipway. [content]
+N-EXP17,G13,missing,partly,yes,A listed hiding place is a container and a thing there carries its deeds if kept (B.1); tracing the hider needs a seen placing.,Allotment wall hiding place. [content]
+N-EXP21,G12,missing,missing,no,Sight caps at 35 m for a target; a high view is not set out.,Elevated viewpoint. [content]
+N-EXP24,G13,missing,missing,no,No walkable cell.,Content. [content]
+N-EXP27,G13,missing,missing,no,Showing a found object in talk is a talk act not set out.,Show-thing talk act. [later pass]
+N-EXP32,G13,missing,partly,yes,"A chalked number is text a thing carries, checked against its place (law 2); the schedule and the wall are content.",Content. [content]
+N-EXP45,G13,missing,partly,yes,Printed text on a thing lives in data (law 2); matchbooks are not placed.,Content. [content]
+N-EXP50,G13,missing,partly,yes,"Text on a thing and a hiding place are covered (law 2, B.1); the map and shed are not.",Content. [content]
+N-EXP51,G13,missing,missing,no,Nothing placed.,Content. [content]
+N-BUS02,G13,missing,missing,no,Papers are things; driver licences as data are not.,Licence records. [content]
+N-BUS13,G13,partly,partly,no,A mark can be changed by an act and a sale is exchange (B.1); the dealer buying is not.,Dealer buying. [later pass]
+N-BUS15,G13,partly,partly,no,Unchanged: no plate count file.,Licensing file. [content]
+N-BUS17,G13,missing,missing,no,Nothing for forging.,Forge act. [content]
+N-BUS19,G13,partly,partly,no,"A wages book is a record that holds, errors kept (B.5); how half passes through it is not.",Wages routing. [later pass]
+N-BUS20,G13,partly,partly,no,Clean money gates big purchases (law 4); the count and a driver counting runs are not.,Count rule. [later pass]
+N-BUS34,G13,partly,partly,no,Unchanged: selling through the cab office is not named.,Route. [content]
+N-BUS35,G13,missing,missing,no,Nothing.,Content. [content]
+N-BUS40,G13,partly,partly,no,A case report of kind named by another and an accused apart from the actor are stated (B.5); the fence arrest and trade are not.,Fence arrest beat. [later pass]
+N-BUS46,G08,partly,partly,no,Company deeds record who sat with whom; the dinner is not an event.,Dinner event. [content]
+N-BUS47,G08,partly,partly,no,Unchanged: turnout as a reading is not stated.,Turnout rule. [content]
+N-STE02,G12,partly,partly,no,Noise by path through openings is set (B.4); masking by running water is not.,"Masking noise from things. [foundation gap, fix now]"
+N-STE09,G12,partly,partly,no,Noise from a thing switched on is not a source (B.4).,"Thing noise sources. [foundation gap, fix now]"
+N-STE21,G13,partly,partly,no,Unchanged: no skip place.,Skip. [content]
+N-STE22,G13,partly,partly,no,Unchanged: a car sitting lower is not modelled.,Weight cue. [content]
+N-STE23,G13,partly,partly,no,Unchanged: a person set on a bench is not an act.,Act. [later pass]
+N-STE25,G13,partly,partly,no,Trace kinds list no prints and no wiping act (B.1).,"Prints and wiping in the trace-kinds table. [foundation gap, fix now]"
+N-STE29,G08,partly,partly,no,Who attends is a set of company deeds held by watchers (B.5); the funeral is not an event.,Funeral event. [content]
+N-STE32,G13,contradictory,partly,yes,Lift is on the act list (B.5); a postman bag is not a container kind.,Bag as a container; lift limits. [content]
+N-STE41,G12,partly,partly,no,Unchanged: a car alarm is not a source.,"Alarm as a noise source; the doorman choice. [foundation gap, fix now]"
+N-STE43,G12,partly,partly,no,Lamp state is summed at run time and headlamps move (B.4); a sweeping dock light is not.,Moving light source. [content]
+N-STE44,G12,partly,partly,no,Unchanged: shoes off is not a state.,State. [later pass]
+N-STE50,G13,contradictory,partly,yes,Lift and plant are on the act list (B.5); a rolled note in a pocket is a lift then a plant.,Note-plant limits. [later pass]
+W-Q040,G13,missing,partly,yes,Plant is an act that writes where; a search finds what is in scope (B.1); what the police then do is the reaction chain.,Search cause from a tip; the detective weighing. [later pass]
+W-Q085,G08,missing,missing,no,Nothing in the foundation.,Story. [content]
+W-Q111,G12,partly,partly,no,Unchanged: a struck witness resuming her walk is not written.,Rule. [later pass]
+W-Q119,G13,contradictory,partly,yes,"Lift and give are acts and the owner knows his thing (B.1, B.5); returning is give.",Reaction of the owner. [later pass]
+W-Q134,G13,partly,partly,no,Burn writes destroyed(deed) (B.1); wiping a weapon is not.,"Wiping. [foundation gap, fix now]"
+W-Q135,G13,contradictory,contradictory,no,A body or thing in water is a where entry (B.1); the old contradiction about surfacing stays.,"A ruling on surfacing. [foundation gap, fix now]"
+W-Q136,G13,partly,partly,no,"Turned earth lasts two weeks and a smell starts after four days (B.1), a lock-up is a container; the skip is not a place.",Skip. [content]
+W-Q138,G13,partly,partly,no,Blood is a trace with a life and the boot a container (B.1); cleaning a boot and who sees it are not.,Cleaning rule. [later pass]
+W-Q142,G13,partly,answered well,yes,"Give is an act moving a thing between carriers (B.1); a crewman acts on what he then carries by his own rules (B.2, law 3).",
+W-Q143,G12,partly,answered well,yes,"A wall or shut door passes a quarter of the reach and an open door half, by path through the graph (B.4).",
+W-Q155,G13,partly,partly,no,Unchanged: fares offered while wanted is not written.,Rule. [later pass]
+W-Q174,G13,partly,partly,no,A gun in an office container is found by a search in scope with chain of custody (B.1); whether it means arrest is police.,Arrest rule. [later pass]
+B-02,G12,partly,partly,no,"The actor as held can be a mark set, so a changed coat no longer matches (B.5); hesitation is wording.",Hesitation wording. [later pass]
+B-05,G12,missing,answered well,yes,"Details can be wrong or borrowed in the version a witness holds and errors come from light and distance, never a roll (B.4, B.5).",
+B-34,G12,partly,partly,no,Daylight follows the hourly curve (B.4); a low sun is not shown.,Sun content. [content]
+B-35,G12,contradictory,contradictory,no,Still the same: no fog weather yet the combat pass has one.,"A ruling on fog. [foundation gap, fix now]"
+B-36,G12,partly,partly,no,Not a foundation matter.,Art. [content]
+B-42,G13,partly,partly,no,"A timetable is text a thing carries, in data (law 2); ships are not scheduled.",Ship schedule. [content]
+B-48,G08,partly,partly,no,Heavy causes never cool and friends join by ties (B.2); returning weeks later is not.,Return pool. [later pass]
+T-FN08,G12,partly,partly,no,Net curtains and glass are openings with sight factors (B.4); what she does is the reaction chain.,Her report. [later pass]
+T-CC02,G08,partly,partly,no,Friend and workmate rows decide who joins (B.2); the office fight is not written.,Fight rule. [later pass]
+T-CC04,G12,partly,partly,no,Unchanged: following home is not a rule.,Rule. [later pass]
+T-CC08,G08,missing,partly,yes,Shared grievance writes a cause between two people who each hold a deed by Frank and talk (B.2); whether they act together is not.,Joint action. [later pass]
+T-CC15,G12,partly,answered well,yes,"Sight passes glass from the lit side to the dark side and net curtains from the dark side only, within 35 m and by light (B.4).",
+T-CC18,G12,partly,partly,no,Unchanged: suspicion from repeated turns is not stated.,Rule. [later pass]
+T-CC20,G12,partly,partly,no,A noise event draws a look at reach (B.4); an alarm as a source and growing wise are not.,"Alarm source; wising up. [foundation gap, fix now]"
+H-16,G12,partly,answered well,yes,"Net curtains pass sight from the dark side only, so a neighbour behind them sees out and is not seen (B.4).",
+S-39,G13,partly,answered well,yes,"Shoe marks last until the next rain on open ground and glass until swept (B.1); a downpour and the hour cut what is found, and sight by light does the rest (B.4).",
+WG-GH02,G26,missing,partly,yes,"A stranger reads Frank at 0 on every word (B.3 rule 3); an unseen deed gives no mark, so only the firm shows.",Whether quiet needs an unseen-deed route. [later pass]
+WG-GH05,G26,partly,partly,no,Marks of a deed by Frank man count (B.3 rule 1) so crew who see hold fear or trust; who runs the day is not here.,Day-to-day running. [later pass]
+WG-GH08,G13,missing,partly,yes,"Plant is an act, the accused differs from the actor (B.1, B.5); weeks after is case stages.",Case aftermath. [later pass]
+WG-PT02,G26,missing,partly,yes,Refusing a fight in front of watchers lowers feared and a kept promise raises trusted (B.3); no soft or dangerous word beyond these five.,Label rows tuned in temper_sim. [later pass]
+WG-PT05,G26,missing,answered well,yes,"A threat not carried out lowers feared in front of watchers, and menace works only when feared is at or above nerve (B.3 rule 6).",
+WG-PT06,G08,partly,answered well,yes,"Whatever the readings, money for a small act, a go-between or the ghost route always remain (B.3 rule 7).",
+WG-PT08,G26,missing,partly,yes,Generous is a word and goods given raise it (B.3); what it does to prices is G26 text outside this file.,Effect of generous on prices. [later pass]
+WG-PT09,G26,partly,answered well,yes,"Running before watchers lowers feared, and each watcher holds it at his strength (B.3).",
+WG-BR07,G26,partly,partly,no,"Cruel is weighed more where the holder likes the victim (B.3); crew turning is G07 regard, not here.",Crew turning rule. [later pass]
+WG-ST03,G13,partly,partly,no,"Traces have lives and are found by routine; plant and accused differ (B.1, B.5).",Blame outcome. [later pass]
+WG-ST08,G12,partly,partly,no,"Light, rain and short days feed sight and the light table (B.4); fog contradiction stays.","Fog ruling. [foundation gap, fix now]"
+WG-GH14,G26,partly,partly,no,Unchanged: silence is no deed so it writes no mark (B.3); how rivals read it is not stated.,Reading of silence. [later pass]
+WG-GH17,G08,partly,partly,no,A radio call is a sound event overheard by listeners in reach (B.4); drivers as eyes are rows and holdings.,Driver talk timing. [later pass]
+WG-GH24,G26,missing,partly,yes,Quiet is a word raised by no fuss and no face (B.3); what it opens is outside this file.,Effect of quiet on confidences. [later pass]
+WG-PT13,G26,partly,partly,no,Unchanged: job mix by reading is not set out.,Job mix rule. [later pass]
+WG-PT16,G26,partly,partly,no,Told marks carry feared at 0.8 a hop so a reading can spread with no example (B.3); the round rules are elsewhere.,Round rules. [later pass]
+WG-PT22,G26,partly,answered well,yes,The ghost route needs no reading and a go-between he reads better is always left (B.3 rule 7).,
+WG-BR08,G26,partly,partly,no,"Amends set an old mark answered, then a quarter after two quiet weeks, nothing deleted (B.3 rule 5); what cruel locks out is not here.",Cruel lock-outs. [later pass]
+WG-BR27,G26,missing,partly,yes,A go-between he reads better exists (B.3 rule 7); no rule names the honest ones.,Honest speaker rule. [later pass]
+WG-ST15,G13,partly,partly,no,His own things have him as owner and finders by routine (B.1); stealing from his firm is a theft deed.,Rule. [later pass]
+WG-ST18,G12,partly,partly,no,Watchers are people; dogs are not in the sight map (B.4).,"Animals as watchers. [foundation gap, fix now]"
+WG-ST20,G26,missing,partly,yes,Quiet is a word (B.3); what it opens on talking routes is outside this file.,Effect of quiet. [later pass]
+WG-ST23,G26,partly,partly,no,Unchanged: growth by practice is not in the foundation.,Skill growth. [later pass]
+WG-ST25,G12,missing,missing,no,No lit cigarette or smoking spot; smell is a trace kind only (B.1).,Smoke cue. [content]
+WG-ST26,G13,missing,partly,yes,Plant is an act and the accused may differ; the detective weighs claims by origins counted once (B.5).,Detective weighing. [later pass]
+WG-SC04,G13,missing,partly,yes,A frame is a claimed deed (happened false) that a true deed can meet and catch (B.5).,Story weeks. [later pass]
+WG-SC05,G26,missing,partly,yes,"A lie found out lowers trusted for its holders, told on at 0.8 a hop; owning a lie early counts as amends (B.3).",How a liar reading changes weighing. [later pass]
+WG-SC15,G08,missing,partly,yes,Rows between crew can carry causes (B.2); setting them against each other is not an act.,Act and cost. [later pass]
+WG-SC22,G26,partly,partly,no,A told mark counts at its strength so a rumour can build feared (B.3); who spreads it and a lie as a claimed deed are in B.5.,Rumour as a player act. [later pass]
+WG-HB04,G26,missing,partly,yes,"Trusted and generous are words and feared another, read per person (B.3); what a firm may ask is not here.",Asks by reading. [later pass]
+WG-HB16,G26,missing,partly,yes,Soft is feared low (B.3); rivals reading it is not stated.,Rival reading. [later pass]
+WG-CO12,G26,partly,partly,no,"Readings differ by person, and a test needs three distinct readings along a street (C.2).",Consistency judged. [later pass]
+WG-CO15,G13,partly,answered well,yes,"Returning a stolen thing is a give; the owner knows it; goods given with nothing asked raise generous and an amends deed sets the old mark answered (B.1, B.3).",
+WG-CO19,G26,missing,partly,yes,The five words are held independently so feared and trusted can both be high (B.3); beats using both are story.,Beat content. [later pass]
+WG-SY02,G26,missing,partly,yes,Words are separate so fear and trust differ (B.3); what fear cannot buy is not listed.,List of what each opens. [later pass]
+WG-SY12,G26,missing,partly,yes,A reading at the back of the Ledger tells him how the town reads him (B.3); a weak build is a test outcome.,Tuning. [later pass]
+WG-SY13,G26,partly,answered well,yes,"Values clamp 0 to 1, nothing is deleted, amends win back, and three ways always remain (B.3 rules 3, 5, 7).",
+WG-SY25,G13,partly,partly,no,Burn is an act; borrowing a van is a loan; forging is not.,Forge act. [later pass]
+WG-SR17,G26,missing,missing,no,Nothing in the foundation changes Frank lines.,Frank voice rule. [later pass]
+WG-SR23,G26,missing,partly,yes,A beat condition is a query over readings reaching 0.5 (C.3); mercy beats are not cast.,Mercy beat. [later pass]
+WG-LT01,G26,partly,partly,no,"Greetings read the five words (D, 2.12.4); a street-wide feared against trusted look is not set out.",Street look. [later pass]
+WG-LT08,G26,missing,partly,yes,Told marks halve over two weeks without a new holding (B.3 rule 4); first-hand ones do not and nothing says speech shows it.,Visible effect. [later pass]
+WG-LT14,G26,missing,partly,yes,A bribe is a payment deed seen by watchers but the label table has no row for it (B.3).,Label rows for bribes. [later pass]
+WG-CH24,G26,partly,answered well,yes,"Amends halve the old mark at once, and two quiet weeks make it a quarter; told marks halve in two weeks and first-hand never fade (B.3).",
+B1-A2-10,G13,partly,partly,no,Custody is a container and a weak link is nameable (B.1); a bought officer limit is G16.,Constable promise limit. [later pass]
+B1-A3-03,G12,partly,answered well,yes,"A lie the Core chose is a claimed deed (happened false) that a true deed can meet, which is how it is known (B.5).",
+B1-C-01,G08,partly,partly,no,Ties now carry kind and strength per row (B.2); fear of Danny and the build rows are owed.,Build ties for Danny. [later pass]
+B1-C-02,G26,partly,partly,no,"Her regard is a tie to Frank moved by G07 and what she tells follows her holdings (B.2, B.5).",Her telling. [later pass]
+B1-C-03,G08,partly,partly,no,"Ties have kind (friend, workmate) and strength (B.2); the build kinds for ties.json are owed.",Build kinds. [later pass]
+B1-C-05,G26,partly,partly,no,Readings per person decide who would speak up (B.3); lying for him is temper.,Lie rule. [later pass]
+B1-C-07,G08,partly,partly,no,Debts are G04 and not covered here.,Debt rows. [later pass]
+B1-C-08,G08,partly,partly,no,Kin rows exist (B.2); no family is in the data.,Family content. [content]
+B1-C-10,G08,partly,partly,no,Rows carry rival kind and causes that never cool when heavy (B.2); the build data names few dislikes.,Build rows. [later pass]
+B1-A4-10,G13,answered well,answered well,no,Unchanged: the dealer holds what the save holds; a reload never rerolls (B.7).,
+B1-A5-01,G12,answered well,answered well,no,Unchanged: unseen people keep the same rules (law 3).,
+B1-A5-02,G12,partly,partly,no,Same save and same acts give the same world (B.7); street scenes by a director are not covered.,Director scenes. [later pass]
+B1-A5-05,G12,partly,partly,no,Cases hold any deed and a to-ask list from first_hand (B.5); whether Ellis takes a fight between others is not stated.,Police interest rule. [later pass]
+B1-A5-07,G12,answered well,answered well,no,"Unchanged: standing talk stops the clock, walking talk runs the town by the same rules.",
+B1-A5-09,G12,partly,partly,no,Reports include a thing seen disturbed (B.5); a constable at a gate is not set out.,Beat rule. [later pass]
+B1-A6-02,G13,partly,partly,no,Unchanged: debtors and the book are not covered.,Debt rule. [later pass]
+B2-A1-02,R05,partly,answered well,yes,The record keeps what its keeper wrote and Ron word is a claim weighed against it (B.5).,
+B2-A1-09,R05,partly,partly,no,The record keeps the error and the dispute is weighed (B.5); correcting is the keeper act.,Keeper correction act. [later pass]
+B2-A1-10,G08,partly,partly,no,An estate can own a thing (B.1); passing a debt is not stated.,Debt passing. [later pass]
+B2-C-08,R05,partly,partly,no,The pocketbook is a record written at stated acts (B.5); the acts are 2.6.3.,Write-name rule. [later pass]
+B2-A5-02,R22,partly,answered well,yes,"Replay needs the save, the seed and the recorded inputs, which travel with the save (B.5, R22).",
+B2-A5-03,R22,partly,answered well,yes,"Every change in the log names its rule id and cause (B.5, R22).",
+B2-A5-08,R22,partly,answered well,yes,"The old save replays with recorded inputs and the divergence log names the first parting (B.5, B.7).",
+B2-A5-10,R22,partly,answered well,yes,"The holdings index answers who holds a fact by subject, place and time, with how and how sure (B.5).",
+B3-A1-02,G26,partly,answered well,yes,First-hand marks never fade; told marks halve after two weeks with nothing new (B.3 rule 4).,
+B3-A1-04,G26,partly,partly,no,Told deeds reach other debtors and raise feared; each yield lowering nerve is the temper model.,Temper link. [later pass]
+B3-A1-08,G08,partly,partly,no,Shared grievance joins people hurt by the same actor (B.2); the police feedback is not stated.,Police feedback. [later pass]
+B3-A1-10,G26,partly,answered well,yes,"First-hand marks stay, told marks halve and fade after two quiet weeks (B.3 rule 4).",
+B3-A3-02,G26,partly,partly,no,Seizure by a court is an owner change (B.1); how it reads against heavies is not.,Court seizure. [content]
+B3-A3-10,G13,partly,partly,no,Records hold errors and lies and a chain exists (B.5); no insurance form exists.,Form content. [content]
+B3-C-10,G12,partly,partly,no,A power cut removes lamp tiles (B.4); other effects need R16 state table.,R16 state table. [later pass]
+B3-A4-09,G12,answered well,answered well,no,Unchanged: no dice; the change log now records it (B.5).,
+B3-A5-02,G26,partly,partly,no,"The threat is a held deed, first-hand marks never fade (B.3); a live reply tone is not checked against holdings.",Tone check. [later pass]
+B4-A2-04,G12,out,out,no,Out by his decision: no listening devices.,
+B4-A2-09,G12,partly,answered well,yes,Within speech range a listener catches words and writes a heard holding; beyond it only that talking happened (B.4).,
+B4-AC-04,G26,partly,partly,no,Fail forward gives a person or lead (law 6); the offers reading is not.,Offers rule. [later pass]
+B4-AC-06,G26,partly,partly,no,Told marks and arrest are deeds held by witnesses; standing effect is the label table.,Effect. [later pass]
+B4-A4-10,R10,answered well,answered well,no,Unchanged: a written line covers a late reply.,
+B4-A5-01,G12,partly,partly,no,A routine is regular presence which a watcher can hold (B.5); waiting for him is not.,Habit rule. [later pass]
+B4-A5-07,G26,partly,partly,no,Every expected act has a due time and is noticed when it does not come (law 5); the debtor response is not.,Response. [later pass]
+B5-A1-01,R10,partly,partly,no,"Cash in a stated place is a tracked thing (B.1); a lifted sum merging in a purse is R10, not stated here.","R10 stated: counted or notes. [foundation gap, fix now]"
+B5-A1-02,R10,partly,partly,no,The foundation does not state a cash count against the book.,"R10 stated. [foundation gap, fix now]"
+B5-A1-03,R10,partly,partly,no,A thing at a place can be put down and stay there (B.1); cash as a dropped thing and a pick-up by Ron are not stated.,"R10 stated; pick-up rule. [foundation gap, fix now]"
+B5-A1-04,R10,partly,answered well,yes,"Notes are not traced in the Hook (B.1, T8) so exact notes cannot tie to Frank.",
+B5-A1-06,R10,partly,partly,no,Things carry up to three marks (B.1); a bundle of notes untraced (T8).,"Cash marking. [foundation gap, fix now]"
+B5-A1-08,R10,partly,partly,no,Listed hiding places are containers (B.1); a board in his own office is not listed.,Hiding place content. [content]
+B5-A1-09,R10,partly,partly,no,Cash is not stated beyond a place; spent money is not tracked.,"R10 stated. [foundation gap, fix now]"
+B5-C-09,G26,partly,partly,no,Readings are per person by word (B.3); what honest dealing opens is outside this file.,Opens. [later pass]
+B5-A6-01,G13,partly,partly,no,Opening a boot is an act seen by the sight map (B.4); off-duty constable behaviour is G16.,G16. [later pass]
+B5-A6-07,G12,partly,answered well,yes,The debtor is a watcher like any person and sees the constable by the same distances and light (B.4).,
+K1-09,G08,partly,partly,no,A witnessed act is held by customers (B.5); taking her side is the stepping-in read rule.,Rule. [later pass]
+K2-05,G08,partly,partly,no,Told versions are weaker (law 1); his action is temper.,Action. [later pass]
+K3-09,G13,partly,partly,no,A passenger holds the sighting (B.5); how an account becomes search cause is police.,Search cause. [later pass]
+K4-07,G26,partly,answered well,yes,Those who saw it keep it first hand for good and told marks halve and fade (B.3 rule 4).,
+K4-12,G26,partly,partly,no,Failure opens a person or lead (law 6); Ron response is not.,Response. [later pass]
+K5-05,R07,partly,answered well,yes,"Past six watchers the rest fold into a crowd version and up to three are promoted, recorded as crowd_seen (B.6).",
