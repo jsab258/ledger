@@ -297,3 +297,13 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: about 3 hours of session time plus three reviewer sessions (the estimate was 5 to 6 hours).
 - What failed and why: the first draft let the turn's tip go unwatched and could put the investigator's call after the dated search (a data check that tested only the start order, not reorders); a rule moved a funeral the story's own cards had already fixed (a blueprint rule must not overrule the story lane); a bookless path left no arrest (the story's own header already answered it); a sale from inside was made "not the ending" against a standing ruling. Lesson: read the story's headers and the rulings line for every edge case before writing a mend.
 - Evidence: production/lane/blueprint/reviews/STORY-ENGINE-REVIEW-2026-12.md.
+
+## Outside story readings folded in (design queue item 8, 1 Dec 2026)
+
+- Made: a fold of two outside model readings of a story pack into the design: every fault sorted (fix, research, owner's pick), checked against the current story files, then routed with an owner or rejected with a reason; two rule lines written where the research settled them; seven one-line picks for the owner.
+- Method: triage first against the live files, not the pack the readers saw (several faults came from a summary looser than the cards); write the research questions before searching; take earlier items' sourced readings rather than re-reading; read primary law and official answers in full; mark every unreached or refused source and list it for the local machine; send only story, scope, people and money picks to the owner, each with a recommendation, and carry on with the recommended option.
+- Tools: web search, then fetch only addresses the search returned; the repository's lane files; one fresh reviewer and one re-checker (run by the night job).
+- Target and check: every fault answered, routed or rejected; research points read at source; fresh review PASS.
+- Cost: about 2 h of session time plus two reviewer sessions (estimate 4 to 5 h).
+- What failed and why: four page fetches refused by the permission check (not retried, listed as unread); the first review failed on five points: a conclusion leaned on a source that argued against it, a commencement order was read as the requirement itself, a sourced line already in the design was called unread, one sub-fault of a reader was missed, and a claim went beyond its source. Lesson: before citing a law for a conclusion, ask whether the same text cuts the other way; search the design for an earlier sourced line before marking a point unread.
+- Evidence: production/lane/story/OUTSIDE-READINGS-FOLD-2026-12.md.
