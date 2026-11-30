@@ -6885,7 +6885,7 @@
   "height_m": 4.83,
   "cone_inner_deg": 22,
   "cone_outer_deg": 46,
-  "positions": "production/lane/blueprint/data/map.json lamp_columns (93 columns, each 35 W low-pressure sodium, 5.0 m column, lamp 4.83 m); Quay Street has four, about 10 m apart, alternating sides (4.4)",
+  "positions": "production/lane/blueprint/data/map.json lamp_columns (91 columns, each 35 W low-pressure sodium, 5.0 m column, lamp 4.83 m); Quay Street has two, about 34 m apart by the period code, east then west (4.4; his ruling of 24 Nov, advisor 371; map corrected 30 Nov)",
   "pool_radius_on_ground_m": {
    "inner": 1.95,
    "outer": 5.0,
@@ -6951,7 +6951,7 @@
   "real_spacing_check": {
    "period_code": "BS 5489-3:1977 (the code side streets lit between 1977 and 1989 were laid out under; the 1989 edition set no spacing), group B5/6 (residential roads, 5 to 6 m mounting height): target spacing 34 m, plus or minus 10% (31 to 37 m)",
    "source": "Fotios and Robbins, Research note: Describing average illuminance for P-class roads, Lighting Research and Technology 52(8), 2020, describing the 1977 code; read 24 Nov 2026 (reality-check/RESEARCH.md L1)",
-   "state": "the map's 30 to 32 m on the residential roads sits at or just under the band; Quay Street's columns alternate sides 10 m apart along the street (20 m on each side), far tighter; dock roads at 40 m are unchecked (group B8 spacing varied with road width, not reached); the code's rule on one side or staggered placing was not reached. Positions unchanged pending his answer (reality-check SUMMARY Q1).",
+   "state": "the map's 30 to 32 m on the residential roads sits at or just under the band; Quay Street now has two columns about 34 m apart (his ruling of 24 Nov, advisor 371; map corrected 30 Nov, queue item 3), inside the band; dock roads at 40 m are unchecked (group B8 spacing varied with road width, not reached); the code's rule on one side or staggered placing was not reached. Quay Street answered by his ruling of 24 Nov; the other roads' positions unchanged.",
    "photo_counts": "owed from the PC: dated 1988 to 1992 photographs of northern port terraces counted for columns per street length (the cloud cannot view images)"
   },
   "period_lighting_classes": {

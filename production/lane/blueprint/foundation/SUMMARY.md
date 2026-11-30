@@ -5,7 +5,7 @@
 Shortfalls first:
 - Of the 237 questions that sit under the shared-data rules, 34 are now answered well (5 before), 171 partly, 27 missing, 4 still contradictory. Most of the partly ones wait on the people pass (tie kinds and the town's reading per person in content) and the reaction chain; 22 needed a foundation fix and those were made after the review.
 - Every balance figure in the foundation is a first value to measure, not a sourced number; the 1990 lamp spacing on the dock roads and real costs per person on the game's own town code are unverified.
-- The map data still disagrees with his ruling on Quay Street's lamps (four columns about 12.5 m apart against two about 34 m apart); reported for the map's next correction.
+- The map data disagreed with his ruling on Quay Street's lamps (four columns about 12.5 m apart against two about 34 m apart); corrected 30 Nov by queue item 3 (build_map.py, map.json, check_map.py: two columns at street x 7 east and 41 west).
 
 What changed:
 - The eight laws are written in for the first time (FOUNDATION.md section A), with "depth follows play" beside them: 1 knowing (words make nothing true), 2 things, 3 people, 4 exchange, 5 time (one seed, so the same save and the same acts give the same world), 6 recovery (fail forward), 7 story reads the world, 8 the player acts only through what he can do and say (every act reachable from suggested lines, so a pad player has a typist's powers). Every one of the 56 rules sits under exactly one law.

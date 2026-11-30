@@ -546,11 +546,12 @@ def pt(id, kind, x, y, **kw):
     return d
 
 LAMPS = []
-# Quay Street's four concrete columns, as built (4.1.1): street x 8 east, 18 west, 28 east, 38 west, setback 0.6 m from the kerb
-for i, (sx, side) in enumerate([(8, 'east'), (18, 'west'), (28, 'east'), (38, 'west')]):
+# Quay Street's two concrete columns by the period code, about 34 m apart (his ruling of 24 Nov, advisor 371; RULINGS on wip 22 Oct line):
+# street x 7 east and 41 west, setback 0.6 m from the kerb. The earlier four (12.5 m apart, lamp_qs_3 and lamp_qs_4) are retired (week inputs fold, 30 Nov).
+for i, (sx, side) in enumerate([(7, 'east'), (41, 'west')]):
     x = 120 + (3.0 + KERB_W + 0.6) * (1 if side == 'east' else -1)
     LAMPS.append(pt('lamp_qs_%d' % (i + 1), 'lamp_column', x, qy(sx), road='quay_street', model='lamp_post_C', height_m=5.0, lamp='35 W low-pressure sodium',
-                    src='4.1.1; 4.4; vignette-scene.json lighting'))
+                    src='4.1.1; 4.4; his ruling of 24 Nov (advisor 371): two columns about 34 m apart by the period code'))
 chosen('Lamp columns off Quay Street: concrete, the same model, every 30 m staggered on drivable roads (40 m on Dock Road, Warehouse Row, Basin Road and Basin Top), one at each end of the ginnel and the yards\' lane and one at the ginnel\'s Chapel Lane crossing')
 
 def stagger_lamps(r, spacing):

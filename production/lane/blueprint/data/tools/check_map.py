@@ -47,8 +47,8 @@ check(all(abs(min(x for x, y in p['outline']) - 125.125) < 0.01 for p in east) a
 check(qs['length_m'] == 48.0 and qs['front_to_front_m'] == 10.25 and qs['bay_m'] == 6.0 and qs['kerb_upstand_m'] == 0.115,
       'Quay Street as built: 48 m, 10.25 m front to front, 6 m bays, 115 mm kerb')
 qlamps = sorted([l for l in M['lamp_columns'] if l['road'] == 'quay_street'], key=lambda l: l['y'])
-check([round(l['y'] - 4.5) for l in qlamps] == [8, 18, 28, 38] and [l['x'] > 120 for l in qlamps] == [True, False, True, False],
-      "Quay Street's four lamp columns at street x 8 east, 18 west, 28 east, 38 west")
+check([round(l['y'] - 4.5) for l in qlamps] == [7, 41] and [l['x'] > 120 for l in qlamps] == [True, False],
+      "Quay Street's two lamp columns about 34 m apart by the period code (his ruling of 24 Nov, advisor 371): street x 7 east, 41 west")
 fp = M['footprint']
 check(fp['x'] == [-80, 540] and fp['y'] == [0, 400], 'footprint x -80 to 540, y 0 to 400 (about 620 by 400 m)')
 
