@@ -61,3 +61,39 @@ S12. HEADERS L17: where the old man was not hit, also name the scene's narration
 S13. SPINE-CARDS F7, Fallback: "Ron inside, Frank reaches across himself for each gear." Add Ron dead or not with him.
 
 S14. frame/SYSTEMS-THE-STORY-NEEDS.md row 33 and its table row keep the title "The three chairs"; the row now says the bond has no stand-in. Fix: "Two chairs and the bond".
+
+## Re-check
+
+Re-checker: a fresh Opus 5.5 session, 30 November 2026, judging from the files at 1a24dc35 (the settling commit), not from STATE.md. Read: the current text at each named place, the sources each item cites, canon.md and RULINGS.md on wip (read only), JAFAR-DECISIONS D8 and D12 to D15, the scenes behind L15, L17, L19, L20 and L21 and their Frank-written texts, BLUEPRINT-11 line 1137, BLUEPRINT-07's sleep-stop line and FAIL-FORWARD-D12-D14 B-04.
+
+Verdict: PASS. All five must-fixes are settled; no must-fix remains. Twelve should-fixes are settled and two partly (S4, S10); two small new points are listed below as should-fix.
+
+Scenes and Frank-written texts: untouched. Over the item 6 commits (9bcf1d07 to 1a24dc35) the only file changed under paper/scenes/ is HEADERS.md, and nothing under paper/frank-written/.
+Canon and rulings: no new contradiction found with canon.md's story frame lines on wip (Ron walks in only if the bond holds; quiet after, amends on the pen path; the gun on every path; the old man of his chest, if play has not killed him first), RULINGS line 13 (Ellis £800 then £100, a missed week ends it; the over-sixties and women line dropped), or D8 and D12 to D15.
+
+Must-fix:
+- M1 settled. Frame section 6: "the third is never empty" and "Ron lives" gone; the paragraph now carries SPINE-CARDS' chairs sentence word for word in substance (no chair, no guard, walk-in only if the bond holds, else or dead the line on Frank, no stand-in). No other "Ron lives" left in the frame; STORY-ADOPT section 1 records the strike.
+- M2 settled. Act III's Ron sentence now runs by inside (the visit), free three ways (at his back, silent; naming after an amends on the pen path) and dead. Section 8: the Kingdom has went in, signed, signed with an amends, bought (marked provisional), bond broken (silent, Frank's own date) and dead, matching S59 and L21; the Straight Life has Ron while he lives, let out at eight, the gate's provisional reading and Ron dead, matching S60; Burn Both has Ron "if he is alive and free", with inside and dead.
+- M3 settled. S36 holds the jacket on its hook to the bond-held path, with Ron on the door in it, or not there, where it broke (matches L13). S39 holds it to Ron walked in or dead, with the bond-broke case on the door.
+- M4 settled. L15 now has a free Ron still on the firm hold the lamp and say "Fridays" on the line-on-Frank path, as scene 15 (lines 57, 81 to 83) and the Frank-written text (lines 47, 75 to 77) have it.
+- M5 settled. CAST.md's Widow row strikes "She cannot die", says she can be hurt or killed like anyone with Stathers sitting for her, and names the data's can_die false as the builder fix BLUEPRINT-11 line 1137 records (checked: line 1137 lists the Widow, against his ruling of 24 November). STORY-ADOPT section 2 notes it.
+
+Should-fix:
+- S1 settled. Q-B widened to the Kingdom's one building; marked provisional in S50, S59, L21 and the frame's Kingdom.
+- S2 settled. S59, L21, the frame and OL-22 now have Ron, holding the door, name the building across the street, which fits scene 21's "He signed for it" (Ron on the door, "holding the door") and S50's naming from the first drive of week 7.
+- S3 settled. Q-C added with both readings and a recommendation; L11 marked provisional. Its ground holds: S30 line 472, Ron left alone "is on the door by ten, wet and unhurt".
+- S4 partly settled. Q-A now says the bought Ellis needs no allowance from Ron on this path and that a missed Friday ends it (RULINGS line 13; scene 20's bought variant), which is what the advisor needs. S38 and L14, which the review named beside Q-A, still say only "owed £100 every Friday" without the missed Friday; minor, they defer to her rule.
+- S5 settled. L19 plays the "Frank signed" line, which is in scene 19 (line 36).
+- S6 settled. L20 plays "Then your own stands" and the "Or" line, and "Mr Kirby" is not said, which also covers scene 20's "Mine." / "Mr Kirby's." at line 105.
+- S7 settled. L14: in hospital he cannot walk in and the line falls on Frank, citing 3.1.2.
+- S8 settled. F4 and L10: Ron hit, Frank takes the wheel and Ron rides in the back, else the first man drives.
+- S9 settled. S28: the arm strapped only if he was hit at the Landing.
+- S10 partly settled. The fail-safes now make the Landing the exception, playing by S24's absent line (S24's fail line agrees, and the review offered this choice). But BLUEPRINT-07 line 251 says every heavy card also wakes where Frank sleeps, with a lint for any that does not, and FAIL-FORWARD B-04 keeps that; the exception is not recorded there. Should-fix: note the Landing as the named exception in the queue note for item 7 (or in 7.11), so the lint does not fail it.
+- S11 settled. The frame's "loses its door" and the coat on its hook are held to Ron in or dead, with the bond-broke case on the door.
+- S12 settled. L17 names the narration (scene 17 line 13) and Grace's label line (line 72; Frank-written 83) as not played where the old man was not hit; the room line is owed as OL-27b, counted (36 entries).
+- S13 settled. F7's fallback reads "Ron inside, dead or not with him".
+- S14 settled. Row 33 and its heading retitled "Two chairs and the bond". (The blank line after row 33 in the table was there before the settling.)
+
+New points (should-fix, not must-fix):
+- N-a. L15 on the line-on-Frank path: the Frank-written text says Ron "has not said a sentence to Frank since the station" and "Fridays" is "the first since the station that was not 'Boss'". Where the bond broke, Ron never went to the station. The header should say how that narration reads on this path (since the search, or the station line not played).
+- N-b. Not from the settling: CAST-CHANGES C21 keeps the old firm's man at can_die false by the data's age-60 cover rule, the same rule M5 struck for the Widow, while canon on wip says he dies of his chest "if play has not killed him first". Worth a line for the builder fix list beside BLUEPRINT-11's.
