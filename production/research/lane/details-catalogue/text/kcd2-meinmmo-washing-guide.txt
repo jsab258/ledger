@@ -1,0 +1,11 @@
+URL: https://mein-mmo.de/en/kingdom-come-deliverance-2-washing-how-heinrich-and-his-clothes-get-clean-again,1227188
+Date read: 30 November 2026
+Title: Kingdom Come: Deliverance 2: Waschen - So wird Heinrich und seine Kleidung wieder sauber (MeinMMO, 13 Feb 2025, by Johanna). A guide on one topic, not a list of N details.
+fetch gave a summary, not the full text
+
+Introduction: Heinrich and his clothing both need washing once they get dirty. If he goes too long without washing, or runs around dirty or bloodied, NPCs react. They tell him he stinks, and Heinrich's Charisma drops.
+Stinker debuff: Stinking gives the "Stinker" debuff, which makes him easier to spot while sneaking. Enemies won't hear him, but they can smell him. There is no general hygiene bar. When the Stinker debuff is active, it appears next to the health bar. A piece of clothing's cleanliness can be checked in its item description.
+Washing clothes at the laundry: You need a piece of soap, which you can buy at bathhouses or inns or craft with alchemy (2 thistles, 1 dandelion, 1 charcoal). One bar of soap cleans all your clothing at once, not just what Heinrich is wearing. A laundry is recognised by a jetty with a stone beside it; stand at the jetty, look down at the water, select the option.
+Trough: Free, but it only removes coarse dirt and blood. Every settlement has a trough, usually beside a house.
+Laundry (as a wash place for Heinrich): Gives a quick basic wash. Stand at a jetty and look into the water to get the option.
+Bathhouse: Three options: (1) Heinrich bathes, the clothes he is wearing get cleaned. (2) As 1, plus his injuries are healed. (3) As 2, plus company from a woman, which gives the buff "Schoene Erinnerungen" (Beautiful Memories), temporarily raising Strength, Agility and Vitality by one point each. [option 3: not for LEDGER, content]

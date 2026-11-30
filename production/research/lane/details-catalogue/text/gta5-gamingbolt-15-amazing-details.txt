@@ -1,0 +1,6 @@
+URL: https://gamingbolt.com/15-amazing-details-you-probably-missed-in-gta-5
+Date read: 30 November 2026
+Title: 15 Amazing Details You Probably Missed In GTA 5 (GamingBolt; search result gives August 2018)
+fetch gave a summary, not the full text; and only item 1 of 15 came through (later items are on paged URLs /2 to /9, not fetched)
+
+1. Wet Clothes: Many games make characters' clothes wet after they jump into water, but GTA 5 goes further. When a character leaves the water, the wetness covers only the part of the clothing that was submerged, stopping at the point where they entered the water.

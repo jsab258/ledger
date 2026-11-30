@@ -52,3 +52,7 @@ Verdict LEAD, about 1.8-1.9 steps a second (plus or minus 10%), not solid. The m
 
 ## Frame-read attempt, 30 Nov 20:40 Swiss (the reviewer's suggestion)
 49tod2eEQBA: Arthur seen from behind, walking, at 900, 1,200, 1,500 and 1,700 s (coarse sheet). A 1/30 s leg sheet at 900.00-900.73 (crop centre 0.43, 0.84, size 0.14 x 0.30): the right heel lifts about 900.13-900.23, but from 900.47 the walker drifts to the crop's edge and the two legs merge from behind at 1280x720, so no second heel strike can be placed. Not counted. This is the leg sheet's known fault (the same method as the 19:00 sheet), not a new method; no further frame reading on this fault without a tracked crop (the crop following the walker) or a larger source. Row state: on foot has GTA V solid (about 2.0 steps a second) and RDR2 a reviewed LEAD (about 1.85), which meets n30-2's "leads on two games"; step length stays open.
+
+
+## Step length, side-on search, 30 Nov 21:15 Swiss
+Step length needs a side-on walk (stride against body height) or a speed divided by the cadence. Two GTA V animation videos checked by coarse sheets: Yd0NvaKleu0 (Michael, Trevor, Franklin side by side, 58 s) is filmed from behind; gCjMf7rmdSg (every walking style, 12 min) is front three-quarter on a beach through a menu mod, so the stride is foreshortened. Neither gives step length. A reading helper is collecting published walk speeds, character heights and side-on pointers (walk-speed-pointers-2026-11-30.md).

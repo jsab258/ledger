@@ -1,0 +1,72 @@
+URL: https://www.gtabase.com/articles/gta-6/gta-6-previews-recap-all-new-gameplay-features-revealed
+Date read: 30 November 2026
+Title: GTA 6 previews recap: all new gameplay features revealed (GTABase; 31 Aug 2026 per earlier note; title from URL)
+fetch gave a summary, not the full text (condensed, ten sections)
+
+1. Release Date, Story, & Protagonists
+- The game is listed for November 19, 2026, and follows two playable protagonists, Jason and Lucia, who are fugitives in Vice City. Rockstar reportedly considered four protagonists before settling on two.
+- The story is set in the present day, with chapters that open up the map. Story choices and themes of hope, sacrifice, and relationship survival are included, and Lucia's ankle monitor is part of the plot.
+- The campaign is said to be about the length of RDR2. Rob Nelson reportedly finished an 80-hour playthrough, including side content.
+- Missions are described as less restrictive in how they can be approached than in GTA V and RDR2.
+
+2. Protagonist Relationship & Mechanics
+- Romance is optional and affects narrative options, not gameplay stats. A visible status tracker unlocks interactions like holding hands and kissing, and neglect can damage the relationship.
+- The characters can be asked to join each other for activities such as exploring, dating, gym sessions, or robberies. Bond strength affects story segments.
+- Players can switch between the characters at any time, as in GTA V. Contextual interactions include holding doors, daily texts, and seat switching.
+- During chases, a passenger can give instructions to the driver. If one character is Wasted during a shared job, both are out. Time spent together improves coordination during robberies.
+
+3. Character Progression, Fitness, & Appearance
+- Eating and exercise change the character's body. Tracked stats include Health, Cardio, Fitness, Stamina, Strength, Calories, and Body Fat.
+- Gyms use timing-based minigames with controller triggers. Strength gains require three consecutive days of training. Food, drinks, and painkillers have varying effects, with diminishing returns from repeated painkiller use.
+- Drive-thrus let players order without leaving their vehicles.
+- Hair doesn't grow automatically, unlike RDR2. Styles require salon visits, and players can pick up items such as an NPC's sunglasses.
+
+4. Map Scale, World, & World Interaction
+- The map is about three times the playable area of RDR2. Vice City is about twice the size of GTA V's Los Santos, and Leonida has roughly 11 times GTA V's urban land area.
+- The game starts in the Leonida Keys near Jason's house. Roads are about 15% narrower than in GTA V.
+- Many interiors are accessible, and story locations stay open afterward. Notable places include a military base, a zoo, pawn shops, and hotels.
+- Safehouses unlock only through story progress, while garages can be bought for extra vehicle storage.
+- The pause map uses satellite-style imagery with fog of war, and the game includes realistic physics, environmental wear, and multiple fast-travel options.
+- The HUD can be hidden entirely, and jumping into water allows mid-air control.
+
+5. NPC Design, AI, & Reactive World
+- NPCs are individually art-directed and vary in height, build, and age. The game has over 600,000 NPC animations, compared with about 55,000 in GTA V.
+- Greet, Taunt, Defuse, and Provoke dialogue options are available. NPCs react to being stared at or followed, eavesdrop-proof conversations, and may carry concealed weapons.
+- Pedestrians comment on outfits, random events occur, and players can ask permission before petting dogs.
+- Social media livestreams can reveal real-time events that players can visit in person.
+
+6. Police, Wanted System, & Criminal Profile
+- Wanted levels are triggered only by witnesses, victim reports, or security systems. Police build suspect profiles covering appearance, outfit, weapons, and vehicle, and a HUD shows what they know.
+- Six stars return. Police search "Heat Areas" until they cool down. Cops don't normally appear on the radar during pursuits, and hollow stars indicate unidentified suspects.
+- Evasion methods include changing outfits or hair, dropping identified weapons or vehicles, wearing masks, splitting up as a couple (which lowers the wanted level by one star), and using unassuming vehicles to pass roadblocks.
+- The Criminal Profile replaces RDR2's honor system. It tracks how professional or violent crimes are, can be improved by shooting police tyres instead of killing, and can become permanently "shattered" through extreme violence.
+
+7. Robberies, Economy, & Fencing
+- Money matters more. Some missions require funds, and cash is lost if the character is Wasted or Busted. Cash must be deposited into a shared joint account at ATMs.
+- Every store in Leonida can be robbed, stealthily or by force. Larger bags increase carrying capacity, but vehicle storage sets the limit.
+- Safes can be blasted (reducing payout) or cracked slowly while police arrive. Banks may yield marked bills.
+- Stolen goods must be sold to fences, who also sell leads on high-value thefts.
+
+8. Vehicles, Driving Mechanics, & Theft
+- Hundreds of vehicles are available, including boats, scooters, and off-road vehicles. Handling is heavier than in GTA V, and fuel and electric charging matter.
+- A vehicle interaction menu controls doors, trunks, and hoods. Car theft depends on security tiers, from slim jims for older cars to key cloners or hacking tools for modern ones.
+- Carjacking includes a quick-time event as passengers resist. The WAINK phone scanner checks vehicles.
+- Garages expand storage beyond three cars. Damaged stolen cars sell for less, and high-end cars may have trackers that must be removed at fences.
+- Other features include vehicle delivery by scooter, impound recovery, trunk weapon storage, Pay & Spray, and mod shops with nitrous.
+
+9. Combat, Weapons, & Inventory Management
+- The infinite weapon wheel is removed. Characters carry two concealed handguns and two visible long guns.
+- Weapons stored at Ammu-Nation lockers or in vehicles are never permanently lost.
+- Open-carrying long guns makes NPCs nervous and attracts police.
+- Non-lethal options include intimidation, disarming, suppression fire, and shooting limbs. Crosshairs change color to show the effect.
+- Focus slows the action and highlights escape routes and police. Vehicle focus can target weak points.
+- Lucia uses kickboxing and MMA, while Jason uses a rougher street-fighting style.
+
+10. Activities, Smartphones, & Miscellaneous Features
+- Activities include pool, mini-golf, kayaking, zoo visits, scuba diving, hunting, fishing, and shipwreck treasure hunting. Full tennis, surfing, and skateboarding are excluded.
+- Animals can be studied and logged in a checklist, similar to RDR2.
+- The phone appears as a zoom on the character's hands rather than as a HUD overlay. Apps include social media, banking, fitness tracking, and Scooter Bros for vehicle delivery.
+- The Ryde Me taxi app provides fast travel. Protagonists can't publicly post photos because of their fugitive status.
+- Satire avoids short-lived political memes, COVID-19, and recent presidents to stay timeless.
+- The game has no first-person mode except for some aiming. It targets 1440p and 30 FPS on PS5 and Xbox Series X/S, with DualSense haptics and adaptive triggers.
+- Accessibility options are extensive. Photo Mode is included, but a full Rockstar Editor isn't planned for launch. Radio includes podcasts and a copyright-free music toggle.

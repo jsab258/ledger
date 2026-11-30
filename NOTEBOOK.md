@@ -3282,3 +3282,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: long "no commentary" videos split into deed-free ambient walks and mission playthroughs; the one crime video was edited.
 - Evidence: production/research/lane/measurements/crowd-reactions-first-reads-2026-11-30.md (round 4).
 - Tag: ANY.
+
+## 2026-11-30 21:25, written pointers to rare game moments rarely exist (n30-2)
+- Made: two reading helpers searched the written web for pointers to (a) one deed in a busy place with the crowd's reaction, (b) a game's walking speed and side-on walking footage; both found none usable.
+- Method (setting-free): before footage hunts, check whether anyone has written the moment's time or the figure down; when the main discussion site refuses automated reading, written pointers mostly vanish, and articles show stills, not clips.
+- Tools: research-reader helpers (web search and fetch).
+- Target and check: a URL with a time; a speed with its method shown.
+- Cost: about 0.05 h session, two Sonnet readers (about 2.5 min of their time together).
+- Failed and why: the forum where players post such clips was unreachable to the fetch tool; community figures came without methods; heights were estimates.
+- Evidence: production/research/lane/measurements/crowd-reaction-pointers-2026-11-30.md, walk-speed-pointers-2026-11-30.md.
+- Tag: ANY.

@@ -1,0 +1,72 @@
+URL: https://www.gamepressure.com/editorials/amazing-details-of-grand-theft-auto-v-you-wont-believe-whats-in-t/z7133
+Date read: 30 November 2026
+Title: Amazing details of Grand Theft Auto V - you won't believe what's in the game (Gamepressure; by Michael Grygorcewicz; built on a Reddit user Stix147's Imgur album)
+fetch gave a long section-by-section rendering, close to full but paraphrased by the tool, not guaranteed verbatim. Sections, not numbered items.
+
+### Introduction: Why GTA V Stands Out
+The article argues that the Grand Theft Auto series has kept its top spot among open-world games through a mix of storytelling, mission design, side activities, and city atmosphere. Its author believes the decisive factor is the attention to detail in GTA V, which he says is rare in competing titles. He focuses on small touches such as blood washed away by rain or light reflections that appear only in third-person view, rather than texture quality or city size. He credits a Reddit user, Stix147, whose Imgur album documenting these details helped him write the piece.
+
+### Hello? (The Cell Phone)
+The phone is the protagonists' basic tool. It lets them accept jobs and contact people, check their bank accounts, trade stocks, and browse social media, which reflects the state of the game world. When the phone is held up, the screen in the lower-right corner shows the same image as the device in the character's hand. The phone also has vertical and horizontal orientations and gives off a faint light in the dark that lights up the protagonist's face.
+Unusual actions can trigger messages or calls from characters who are not currently active in the story. Firing rockets at a character's house can prompt a call, while stealing their car or setting off explosives in their yard only brings a threatening message. If an event such as a crash or an assault interrupts a call during mission briefing, the contact later sends a text with the details, along with a note of annoyance. People also get irritated if you call them again right after they have hung up.
+When a character steals a car, they put the phone in a pocket, complete the theft, and take the phone out again once seated in the vehicle.
+
+### Is This the Police?
+Police respond to more than the most serious crimes. They also notice behavior such as driving under the influence. The screen blur caused by drugs or alcohol varies depending on the substance taken. At night, officers use flashlights, and they also use them from their patrol cars to scan the area.
+Police react to other offenders as well as the player, and civilians can also draw their attention. If a driver runs over a body lying on the road, a police chase may follow. Officers always secure a body they find on the road and direct traffic around it with hand signals.
+Firefighters are harder to encounter, usually appearing when a fire breaks out. They fight flames with their engine when they can, but when the vehicle cannot get close enough, they leave it and tackle the fire on foot. If the player tries to steal a fire engine while a firefighter is inside, the firefighter begs for their life and points to the importance of their job.
+
+### I'd Like to Report Shooting and Assault
+Combat offers many small details. When aiming through a scope, the protagonist narrows their eyes. This detail was never meant for the player to see, since aiming through a scope switches the view to first person. The way a character holds a gun also changes depending on whether it has a scope. When a gun runs out of ammunition, the protagonist's frustration shows on their face as they keep pulling the trigger.
+Fuel canisters are dangerous. If fire reaches a canister the character is holding, it explodes, disappears from the inventory, and can kill the character.
+The aftermath contains further details. Sand scattered at bullet impact points varies by weapon, with a pistol producing less than a shotgun. When a driver is killed, they may die with a foot still on the accelerator, sending the car on an uncontrolled run until it hits something solid. Loaded weapons dropped by slain enemies can accidentally fire after they hit the ground.
+Melee combat is also detailed. Striking a solid object with a blade or blunt weapon at the wrong angle makes the character's hand vibrate and cause pain. A well-placed blow, including a punch, can knock off a target's hat or glasses. Buff opponents are tougher and more dangerous, while dog owners may find their pets joining the fight.
+
+### It Happened on a Street Full of People
+Pedestrians perform predefined behaviors when left undisturbed, and those behaviors depend on the city region. A rural resident may wipe sweat from their forehead while walking, something city dwellers rarely do.
+NPCs talk on phones, smoke, use tablets, eat, and drink. They may do these things while walking, sitting on benches or chairs, or sitting in cars, and their postures differ by gender. Eavesdropping on phone calls can backfire, because a passerby who notices the player may tell the person on the line about them.
+Pedestrian crossings show considerable care in design. NPCs stop at red lights, look around for danger, and check before moving again. If the light turns red while they are in the middle of the road, they speed up. They also speed up if a car passes in front of them while they are on the crossing.
+The game's physics affect female characters' breasts, which is visible when women walk and, less obviously, when they drive. NPC drivers sometimes behave differently when shot. The passenger may shove the body away to take the wheel and try to escape. Sometimes the body drags the passenger along, which adds two bodies to the road.
+NPCs also trip. If they fall near a railing or other solid object, they grab it to keep their balance. If they fall down a mountain slope and hit their head, they clutch their head after regaining balance and curl up.
+Corpses have subtle details too. A character who burned to death leaves smoke rising from the body, which can continue for some time after the fire is out. Bodies thrown into water float lifelessly for a while before sinking.
+
+### Many People Were Injured
+Violence provokes a range of reactions from pedestrians. When the player kills someone, some bystanders panic and run, while others approach to look.
+Other reactions are less dramatic. NPCs comment on the player's car and may photograph it if it is high-end. A dirty or damaged car earns no compliments. An airplane taking off from a road, however, is guaranteed to draw attention and photos regardless of the vehicle's condition.
+When the player walks past NPCs on the sidewalk, they glance at the protagonist, who glances back. If the player follows a single NPC for a while, that person first mentions being stalked and eventually turns violent. If the player is armed, the NPC leaves the area quickly and/or calls the police.
+NPCs remember the player. Returning to a store you just robbed means the cashier recognizes you immediately. At Michael's property, the pool cleaner pauses work when the gangster swims over to him, so as not to disturb his boss. Chop, the dog, will happily fetch a thrown grenade.
+Players can use the interaction button, which is by default the right d-pad arrow or the E key, to speak with passersby. Most civilians offer a brief greeting, while some tell their life stories. After several attempts to talk, the protagonist gets bored and becomes less polite. The button also works near a corpse, where the protagonist comments on the death and may apologize if he caused it.
+
+### There's a Lot of Blood
+Blood is common in action games, but GTA V handles it in distinctive ways. A gunshot wound begins as a small spot that grows over time and gradually stains the character's clothing. Knife wounds produce much more blood, which also stains the blade.
+A character with low health leaves red marks as they move. Those marks depend on the surface. Concrete shows puddles, while sand absorbs the liquid and is stained. Rain washes the stains away and cleans the surface.
+
+### The Suspect Escaped Wearing Flip-Flops
+Franklin, Trevor, and Michael accumulate many outfits, and their appearance changes with their wardrobe. Some clothing has special properties. Electronic devices on the belts of police officers and paramedics bounce as they move.
+Running for long distances leaves sweat stains on the backs of thin fabrics such as T-shirts, though not on heavy jackets. The stains dry after a period of inactivity. Wet shoes make a squeaking sound after a character leaves the water.
+Flip-flops receive particular attention. When a character walks in them, the back of the sandal briefly separates from the foot before snapping back into place. The effect lasts only a split second and is easy to miss.
+
+### He Stole a Car and Drove Away
+Franklin is the best car thief of the three. Trevor and Michael mostly use brute force to break into parked cars, while Franklin uses lock picks. In danger, however, he smashes the window with his elbow instead.
+When a driver is still inside, the situation affects behavior. With three or more stars of police pursuit, a character becomes far more likely to act aggressively, both verbally and physically, toward the vehicle's owner. At night, opening a car door turns on the interior lights.
+Inside the car, characters sometimes bob their heads to the radio's music. NPCs do this too, and there are separate animations for male and female characters.
+The dashboard instruments are fully functional, including the fuel gauge. A stray bullet that punctures the tank makes gasoline visibly drain away. The radio shows the station name and the song playing. When it rains, the sound is partly muffled inside the car.
+Wrong-way driving draws warnings. Oncoming drivers flash their headlights before the chicken run starts. Weekends bring much heavier traffic, so drivers should attempt wrong-way driving on a weekday.
+Vehicle handling depends on many factors, including car type, damage, and weather. Rain makes vehicles harder to control. Motorcycles slow noticeably when carrying a passenger. A heavy object such as an NPC or lamppost that falls on the roof affects the suspension. Convertibles leave occupants exposed to gas or pepper spray, so a car with a solid roof is safer for dangerous rides.
+After a drive, a parked car makes the sound of an engine cooling down. Some cars shoot real flames from their exhausts, which can ignite objects such as gasoline trails. A sinking car stays afloat at first because trapped air keeps it up. As water floods the interior, it submerges and sinks. Larger air volume means slower sinking, so an ambulance takes longer to go under than a typical sedan.
+
+### Oh No, He's Coming Back!
+Near certain buildings, the player hears sounds such as church bells near parishes and school bells near schools. Clocks inside buildings and shops always show the correct time, matching the phone.
+Many objects can be damaged. Most are ordinary, such as signposts, railings, and poles, but some are unusual. The barrel held by the woodcutter statue near Paleto Bay leaks water when shot. Ordinary barrels behave differently in water: a sealed barrel floats, while an open one sinks.
+Shooting bubblegum vending machines in Los Santos scatters gum around them. Sprinklers switch on each morning. Insecticide lamps produce a flash and a sound when a bug dies, and some lamps respond to photocells.
+Helicopter propellers can kill birds. Damaging the tail rotor may not bring the helicopter down immediately, but it prevents climbing, limiting the aircraft to horizontal flight. Standing near the nozzle of a running jet engine produces a dramatic effect that illustrates how thrust works.
+Freefall has its own rules. If a character enters freefall facing down, they cannot open the parachute. Turning the character around restores access to it. Enemy bullets that hit a deployed parachute can slightly alter its flight direction.
+Fall damage depends on the altitude and on how the character lands, not just the height. Landing on the knees causes much less injury than landing on the whole body.
+Radio reception is not guaranteed. In rural areas, a station may fall out of range entirely, or its signal may weaken or become distorted.
+
+### I Don't Wanna Die on Such a Lovely Day!
+Third-person camera work is treated as a literal camera, so light reflections appear only in third-person view. In first person, tinted shades or a helmet visor change the screen color. The tint fades over time as the protagonist adjusts.
+Weather produces visual details. During storms, sea waves are more prominent than on sunny days. Heavy rain makes water pour from some rooftops. Raindrops are easier to see at night when they are backlit. Muscles on protagonists and NPCs look more defined when they are moving.
+
+### Heeeelp! (Conclusion)
+The author admits he has covered only a fraction of the game's details and skipped specific quests and the detailed side activities. He argues that GTA V is enormous not just in map size or content, but because of the small details players often miss. He sees this as evidence of the effort put in by Rockstar North's programmers, artists, and others. He considers the game a timeless classic whose sales have stayed strong years after release, and he says no other game he knows is as full of detail.

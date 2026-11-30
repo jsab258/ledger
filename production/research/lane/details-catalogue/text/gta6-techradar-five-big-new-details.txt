@@ -1,0 +1,19 @@
+URL: https://techradar.com/gaming/five-big-new-details-about-grand-theft-auto-6-map-size-confirmed-170-animal-species-revealed-a-wild-new-dynamic-weather-system-and-more
+Date read: 30 November 2026
+Title: Five big new details about Grand Theft Auto 6: map size confirmed, 170 animal species revealed, a wild new dynamic weather system and more (TechRadar; 1 Oct 2026 per earlier note; title from URL)
+fetch gave a fuller text than the other pages (headed sections, wording close to the page) but the tool does not guarantee it is verbatim
+
+## 1. A bigger, better map
+Rockstar's world spans six main regions: Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, and Mount Kalaha National Park. Aaron Garbut, co-studio head at Rockstar North, says it is the largest world the studio has made "by some degree." The map is about twice the size of GTA 5's, and it is denser, more populated, and more interactive. Garbut says the team focused on details like rooftops, alleys, and building interiors, and that the world feels "a cohesive whole."
+
+## 2. An improved weather system
+GTA 6 uses a re-engineered, dynamic, and localized weather system. Conditions range from hot, sunny days to rain showers and lightning storms. Puddles stay on the ground after rain stops, realistic rainbows can appear, and lighting changes with the situation. Rockstar's VP of art for lighting and rendering, Owen Shepherd, says the system was rebuilt to be "much more localized and persistent." The game also features fully dynamic cloudscapes that move across the map, from clear Miami winter skies to towering storm clouds over Florida summers and autumns.
+
+## 3. Many more animals
+Like Red Dead Redemption 2, GTA 6 includes a wide range of animals, including dogs that players can pet. Rockstar has confirmed 170 species. Many are native to Leonida and have never appeared in a Rockstar game, including more than 60 bird types, over 30 land mammals, and various fish and reptiles. Flamingos, pelicans, and alligators are among the confirmed creatures. Michael Kane, Rockstar's VP of dynamic art, says the team modeled Florida's ecosystem across urban, rural, aquatic, and wetland habitats such as the swamps and Everglades, with animals researched for accuracy and animated to move realistically.
+
+## 4. More authentic NPCs and fashion
+GTA 6 features a large number of handcrafted non-player characters (NPCs), with over 600,000 animations combined. Rockstar previously said it created a Los Angeles-based team focused solely on NPCs. Kane describes the effort as a "huge artist-driven" project to make characters feel authentic and to make the Leonida map visually diverse. NPCs vary in height, skin tone, body type, and individual features. Rockstar also paid close attention to culturally appropriate tattoos, hair, and fashion. The game includes its largest-ever range of clothing and accessories, with realistic materials, weathering, and fit that reflect each character's background. Shoes, sneakers, watches, sunglasses, and hats are chosen for their cultural meaning.
+
+## 5. Robberies and the wanted system
+Players can control either Lucia or Jason, including during heists and robberies. Alongside the six-star Wanted system, a new "Heat" system lets police collect information about the protagonist you aren't controlling, including their clothing, hairstyle, and vehicle. Changing appearance or abandoning the vehicle can help you lose the police, and separating the two protagonists can split police attention. However, if you get arrested, a "Busted" screen appears even if your partner escapes, so escape plans matter.

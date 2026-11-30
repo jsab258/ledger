@@ -1,0 +1,21 @@
+URL: https://www.videogamer.com/news/gta-6-trailer-2-breakdown-every-detail-exposed
+Date read: 30 November 2026
+Title: GTA 6 trailer 2 breakdown: every detail exposed (VideoGamer; published 6 May 2025, updated later; title from URL)
+fetch gave a summary, not the full text (sections 1 to 6 are the list; the page's related-news section is omitted here)
+
+1. Ray-Tracing in GTA 6: The article says Trailer 2 shows heavy ray-tracing across Vice City. Reflections appear in nearly every shot, with car windows and vehicle sides mirroring their surroundings. The game also appears to use a form of Rockstar's ray-traced global illumination, which was added to the PC version of GTA V. Shadows seem to benefit from ray-tracing too, but smaller objects in cutscenes, such as a keyboard moved by a prison guard, don't cast realistic shadows.
+
+2. Platform Used for Trailer 2: According to Rockstar Games, the trailer is entirely gameplay footage running on a PS5. Rockstar didn't specify a PS5 Pro. No PC version has been announced.
+
+3. Missions and Story: Trailer 2 showcases many new missions. One is a take on the Fast and Furious 5 vault heist, where a bank vault is tied to the back of a car as Lucia and Jason speed through Vice City. Another mission has the protagonists fighting on a plane's landing gear as it flies over the city. The story follows Lucia and Jason returning to crime after Lucia's prison term. They rob banks and stores while police close in. The official synopsis reads: "Jason and Lucia have always known the deck is stacked against them," before describing a failed easy score that pulls them into a criminal conspiracy across the state of Leonida.
+
+4. Character Backgrounds (Rockstar's website):
+- Jason Duval: Grew up around grifters and crooks. After a stint in the Army, he returned to the Keys and worked for local drug runners. The background suggests he may be ready for a change.
+- Lucia Caminos: Her father trained her to fight from childhood. She fought for her family, which landed her in Leonida Penitentiary, and got out through luck. She now plans carefully and wants the good life her mother has long dreamed of.
+- Cal Hampton: Jason's friend and an associate of Brian's. Cal prefers staying home, monitoring Coast Guard communications, drinking beer, and browsing private browser tabs.
+- Boobie Ike: A Vice City legend who built a legitimate business empire covering real estate, a strip club, and a recording studio. He is friendly but becomes serious when business comes up.
+- Dre'quan Priest: Known as more of a hustler than a gangster. He dealt on the streets to get by, but his real goal was breaking into music, as reflected in his label, Raw Records.
+
+5. Open-World Activities: The trailer shows several open-world activities. Players can rob stores across Vice City for cash and work out at various locations. One clip shows Jason weightlifting at the beach, drawing stares from passersby, and another shows Lucia at a punching bag. As in other modern GTA games, players can spend money at local clubs to watch performers.
+
+6. Song List: The article notes that these songs appear in Trailer 2 but may not appear in the final game: "Child Support" by Zenglen & 5 Etwal; "Everybody Have Fun Tonight" by Wang Chung; "Talkin' to Myself Again" by Tammy Wynette; "Hot Together" by The Pointer Sisters.
