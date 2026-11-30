@@ -6,7 +6,7 @@ Written 24 November 2026 by the lane's lead, before any helper ran, from the adv
 
 1. The lead is FRANK NOWAK: Polish father, a post-war settler; British mother, Mickey's sister; Mickey is Michael Suddaby. The town's name ladder: the new owner, Nowak, Frank, Frankie. Nobody ever says Tom or Tommy, in any line, anywhere. Frank everywhere you write; the internal id may stay "tom".
 2. The main opponent is Danny Cammack. Canon gains: he once drove Mickey's own car (car two) and never gave the key back.
-3. The big loss: Ron goes inside unless Frank pays to stop it. Ron never dies. The loss must land harder (section 3 below).
+3. The big loss: Ron goes inside unless Frank pays to stop it. Ron never dies. The loss must land harder (section 3 below). (Replaced 29 November by his ruling: Ron walks in only if the bond holds, else, or with Ron dead, the line falls on Frank, no stand-in; Ron can be hurt or killed like anyone; an amends after the pen. This brief is kept as the record of 24 November.)
 4. The ending counts Ron and Sheila as friends too (beside Alison and Danby). Mickey's envelope holds a carbon copy of the night's fares.
 5. Structure stays: a living town and a crime empire with a light written spine on top, never a fixed mission line. Cast in three layers: core about six, supporting 20 to 30, residents 200 to 300 (residents added after the first loops; name none of them now beyond those already written).
 6. A game day is 48 real minutes (a game hour is 2 real minutes; a game week about 5.6 real hours; about 7 game weeks). Scenes are keyed to world state and game time, never to real time.
