@@ -142,10 +142,9 @@
    "line": "6 Nov: up to four helpers, reviewers",
    "by": [
     "tools/token_measures.py::HELPERS OVER CAP",
-    "tools/pace_line.py::3 to 6 ahead: at most two helpers",
     "advisor:watchdog"
    ],
-   "note": "token_measures.py --helpers counts helpers running at once from the session logs; the pace line states the cap"
+   "note": "token_measures.py --helpers counts helpers running at once from the session logs; the pace line states the cap; since advisor 415 the pace line states no helper cap (pace_line entry dropped 1 Dec)"
   },
   {
    "line": "9 Nov, a clear winner on look and cost",
@@ -163,17 +162,17 @@
    "note": "caps; the Monday file's presence by 12:50 (token_audit.py --monday-due); notebook lines are judgement; the monthly cold re-run of one skill (18 Nov, advisor 218): monday-audit checks the month has one"
   },
   {
-   "line": "7, 10 Nov: an hourly-checked line, 0% at",
+   "line": "7, 10 Nov: a line, 0% at",
    "by": [
-    "tools/pace_line.py::more than 6 ahead: finish the item in hand",
+    "tools/pace_line.py::STOP_80 = 85.0",
     "tools/pace_line.py::FIRST_LEG_TOP = 99.0",
-    "tools/fresh_gate.py::WAIT the week was",
+    "tools/fresh_gate.py::STOP_PCT = 85.0",
     "advisor:watchdog",
     "tools/push_guard.py",
     "tools/pace_line.py::245: 98% asks for the reset",
     "tools/lane/item_tags.py::its own meter spent"
    ],
-   "note": "the lane: its task instructions, the watchdog's Lane rows, the push guard on what reaches wip; reset at 98-99% (17 Nov 21:12, advisor 210): pace_line's first leg tops at 99, the advisor's watchdog step 6b alerts at 98 Fable 40% this week (18 Nov, advisor 228): each hourly row names the Fable helpers and the week's Fable share (get_usage Weekly Fable); the advisor watchdog reads the rows. Fable 40% (backstop 21:35, built 18 Nov 22:45): pace_line.py N --fable F stores the reading; the Agent hook refuses a model-fable helper at 40% or more; selftests. One ceiling (advisor 237, 19 Nov 00:25): week-shape.json post_reset_top 99 and ceiling_margin 25; pace_line.py prints the ceiling and ABOVE/under in each row and stores ahead as percent - ceiling + 6, so tools/fresh_gate.py holds an hourly start only while above it; selftest 24/24. 19 Nov 11:09/11:41 (advisor 245, replacing 244's 70%): no Fable cap; tools/pace_line.py warns at 95% of Fable's own meter and asks for the 'Press a Fable reset now' ACTION item at 98%; tools/lane/item_tags.py refuses a Fable helper only when its meter is spent."
+   "note": "the lane: its task instructions, the watchdog's Lane rows, the push guard on what reaches wip; reset at 98-99% (17 Nov 21:12, advisor 210): pace_line's first leg tops at 99, the advisor's watchdog step 6b alerts at 98 Fable 40% this week (18 Nov, advisor 228): each hourly row names the Fable helpers and the week's Fable share (get_usage Weekly Fable); the advisor watchdog reads the rows. Fable 40% (backstop 21:35, built 18 Nov 22:45): pace_line.py N --fable F stores the reading; the Agent hook refuses a model-fable helper at 40% or more; selftests. One ceiling (advisor 237, 19 Nov 00:25): week-shape.json post_reset_top 99 and ceiling_margin 25; pace_line.py prints the ceiling and ABOVE/under in each row and stores ahead as percent - ceiling + 6, so tools/fresh_gate.py holds an hourly start only while above it; selftest 24/24. 19 Nov 11:09/11:41 (advisor 245, replacing 244's 70%): no Fable cap; tools/pace_line.py warns at 95% of Fable's own meter and asks for the 'Press a Fable reset now' ACTION item at 98%; tools/lane/item_tags.py refuses a Fable helper only when its meter is spent. 1 Dec (advisor 419): the stop at 85% held by pace_line STOP_80 and fresh_gate STOP_PCT; the old ahead-of-line strings left with advisor 415."
   },
   {
    "line": "13 Nov: Kiln serves LEDGER: each piece names",
@@ -183,7 +182,7 @@
     "monday-audit",
     "tools/research_rules_check.py::researchRules FAIL"
    ],
-   "note": "token_measures.py --kiln-share counts each step by order item (token_audit.is_kiln; untimed steps by what they touch) against week-shape.json's kiln_share (70% the week of 16 Nov, else 15%; advisor 218). The three proofs before props, vehicles or buildings modules (18 Nov): monday-audit checks no such module started before them. 19 Nov (advisor 241 points 3-4): share 70% kept after 23 Nov, checked by the Monday audit's Kiln share; Kiln's origins and licence are never raised: the Monday audit's brief skips them (judgement, no automatic check: a word screen would also catch Kiln's own design notes).; 20 Nov (advisor 277): Kiln, hair and the crowd pause after the Marvelous export until the browser evening holds: the Monday audit line and the order enforce it; 21 Nov (advisor 297): no Unreal work until the prototype is done: research_rules_check (in ci) fails on any commit touching ue-probe since the ruling entered RULINGS (21 Nov 10:24) while its words stand; the Monday audit checks no Unreal step or ue-probe commit landed; 23 Nov Kiln mission critical, Fable leads on resuming: settings_check and the monday-audit read the Kiln builder model"
+   "note": "token_measures.py --kiln-share counts each step by order item (token_audit.is_kiln; untimed steps by what they touch) against week-shape.json's kiln_share (70% the week of 16 Nov, else 15%; advisor 218). The three proofs before props, vehicles or buildings modules (18 Nov): monday-audit checks no such module started before them. 19 Nov (advisor 241 points 3-4): share 70% kept after 23 Nov, checked by the Monday audit's Kiln share; Kiln's origins and licence are never raised: the Monday audit's brief skips them (judgement, no automatic check: a word screen would also catch Kiln's own design notes).; 20 Nov (advisor 277): Kiln, hair and the crowd pause after the Marvelous export until the browser evening holds: the Monday audit line and the order enforce it; 21 Nov (advisor 297): no Unreal work until the prototype is done: research_rules_check (in ci) fails on any commit touching ue-probe since the ruling entered RULINGS (21 Nov 10:24) while its words stand; the Monday audit checks no Unreal step or ue-probe commit landed; 23 Nov Kiln mission critical, Fable leads on resuming: settings_check and the monday-audit read the Kiln builder model 30 Nov (advisor 418): no weekly Unreal test, motion and Unreal after stage 3 and the loops: the Monday audit checks no order item schedules Unreal or motion work before then."
   },
   {
    "line": "8 Nov, models: helpers are the project's agents",
@@ -635,7 +634,7 @@
     "monday-audit",
     "tools/needs_you_page.py::asks him to play or test the prototype before the one-shot has run"
    ],
-   "note": "advisors 219, 224: a changelog check refusing a round entry that names no real-game item, design question or study finding is to be added to the prototype source project (tools/lane/prototype) when its next round lands; until then Monday's audit Play builds (advisor 233): Monday audit checks every publish to him has a gate pass and known-issues note, and packaged builds he plays the clumsy-player pass. 19 Nov (advisors 253, 254): the allowance order by tools/pace_line.py (week-shape prototype_first); the daily publish by tools/progress_page.py --check in ci. 20 Nov (advisor 262): feel on measured numbers and one shared colour grade are not polish; a feel-in-numbers check (each camera, movement, sound, controller or motion value in a publish names its measured source) is to be added to the publish gate in the prototype project at its next round; until then Monday's audit checks it.; 20 Nov (advisor 279): the giant prompt's rewrite and the one-shot's rerun wait for DESIGN-COMPLETE.md's design gate and his yes on the measured story: enforced by the advisor's launch check and a Monday audit line 21 Nov, advisor 287: the clock (60 s a game hour) is held by the design proof's clock rows and the prototype's clock test. 21 Nov (advisor 290): the one-shot starts only on a complete blueprint (every measurement, the design gate, his yes on the story, the seven preparation items): the giant prompt task checks this gate first; the advisor's launch check and the Monday audit back it.; 21 Nov 21:43 (advisor 298): he plays only after the one-shot: needs_you_page refuses an open item asking him to play or test the prototype while no one-shot report (production/lane/one-shot/REPORT-*.md) exists; the Monday audit checks it. Live voices (advisor 299): the blueprint keeper's voice entry (owed: no blueprint keeper exists yet) and the Monday audit; 23 Nov loops (few, large, measured; a gain under the minimum ends the area, one question to him): the monday-audit checks each loop report names its class, budget, before-and-after score and feature census"
+   "note": "advisors 219, 224: a changelog check refusing a round entry that names no real-game item, design question or study finding is to be added to the prototype source project (tools/lane/prototype) when its next round lands; until then Monday's audit Play builds (advisor 233): Monday audit checks every publish to him has a gate pass and known-issues note, and packaged builds he plays the clumsy-player pass. 19 Nov (advisors 253, 254): the allowance order by tools/pace_line.py (week-shape prototype_first); the daily publish by tools/progress_page.py --check in ci. 20 Nov (advisor 262): feel on measured numbers and one shared colour grade are not polish; a feel-in-numbers check (each camera, movement, sound, controller or motion value in a publish names its measured source) is to be added to the publish gate in the prototype project at its next round; until then Monday's audit checks it.; 20 Nov (advisor 279): the giant prompt's rewrite and the one-shot's rerun wait for DESIGN-COMPLETE.md's design gate and his yes on the measured story: enforced by the advisor's launch check and a Monday audit line 21 Nov, advisor 287: the clock (60 s a game hour) is held by the design proof's clock rows and the prototype's clock test. 21 Nov (advisor 290): the one-shot starts only on a complete blueprint (every measurement, the design gate, his yes on the story, the seven preparation items): the giant prompt task checks this gate first; the advisor's launch check and the Monday audit back it.; 21 Nov 21:43 (advisor 298): he plays only after the one-shot: needs_you_page refuses an open item asking him to play or test the prototype while no one-shot report (production/lane/one-shot/REPORT-*.md) exists; the Monday audit checks it. Live voices (advisor 299): the blueprint keeper's voice entry (owed: no blueprint keeper exists yet) and the Monday audit; 23 Nov loops (few, large, measured; a gain under the minimum ends the area, one question to him): the monday-audit checks each loop report names its class, budget, before-and-after score and feature census 30 Nov (advisor 418): the writing lane, Fable-written finish check and prompt with an Opus review, and the prompt's clean pause at the week's stop (85% from 1 Dec, advisor 419): the advisor's launch check and the Monday audit read the stage prompt for all three."
   },
   {
    "line": "19 Nov: one parts tree holds the whole game",
@@ -659,28 +658,28 @@
    "note": "advisor 365, 24 Nov: the brain-level test runs in the cloud lane (production/lane/blueprint/ai-brain/); the Monday audit checks no design change lands before his decision on its result"
   },
   {
-   "line": "24 Nov, killing a constable (his pick A",
+   "line": "24 Nov, killing a constable (369): the l",
    "by": [
     "monday-audit"
    ],
    "note": "design, judgement: the Monday audit checks the lane's LONG-HEAT design against it (recoverable, no dead end; bribery rare, costly, risky)"
   },
   {
-   "line": "25 Nov (advisor 384): arrest brings a sh",
+   "line": "25 Nov (384): arrest brings a short play",
    "by": [
     "monday-audit"
    ],
    "note": "design is Monday's police pass (cloud lane); the Monday audit checks the police pass carries the interview and its lie rule"
   },
   {
-   "line": "25-27 Nov (advisors 379, 405): the Unreal phase opens",
+   "line": "25-27 Nov (379, 405): the Unreal phase opens",
    "by": [
     "monday-audit"
    ],
    "note": "advisor 379, 25 Nov: the animation lab test opens the Unreal phase (his pick B, not now); the Monday audit checks it stands first in the blueprint's technical chapter and that no Unreal animation work starts before it 30 Nov: widened by advisor 405 (every route, one judge; motion then a Kiln module)."
   },
   {
-   "line": "25 Nov (advisor 399): pad players have typists' powers",
+   "line": "25 Nov (399): pad players have typists' powers",
    "by": [
     "monday-audit"
    ],

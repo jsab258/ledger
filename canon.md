@@ -88,7 +88,7 @@ canon lines it changes, and canon cites the record at those lines.
 - Detective: DS Carol Ellis. Day-life ring: Darren Milner (25, the street hustler),
   Ada, June Suddaby (Mickey's estranged daughter), Father Brendan Walsh (the
   Irish-born parish priest), Alison Sedman (journalist love interest), Philip
-  Danby (teacher love interest), the Fixer, Keith Garbutt (broker between all
+  Danby (teacher, a friend, never a love interest: Jafar, 30 November 2026), the Fixer, Keith Garbutt (broker between all
   three rivals). Ada was never a teacher (Jafar, 2026-09-28).
 - The story frame (Jafar, 24 November 2026, advisor 348): the main opponent is
   Danny Cammack, who once drove Mickey's own car (car two, the key he never

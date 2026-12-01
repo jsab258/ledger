@@ -2,11 +2,11 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-11-30 22:18 (the hourly run; the gate said GO, last Stopped 30 Nov 22:16)
+**Started:** 2026-12-01 11:37 (the hourly run; the gate said GO, last Stopped 11:22)
 
-**Next due:** the hourly start. Row 22:09 (32% at 22:07). Page read 22:08: verdicts after 2026-11-30T19:50 UTC none; advisor after 2026-11-30T20:54:00+01:00 none (last ack 2026-11-30-2058-416). Space for the night build checked 22:12: GO (C 80 GB, F 23 GB).
+**Next due:** the hourly start. Row 11:50 (72% at 11:48, stop at 85% since advisor 419); next row due by 12:50. Page read 11:40: verdicts after 2026-11-30T21:08 UTC none; advisor 419 acked 11:50 (last ack 2026-12-01-1150-419, at 11:50+01:00); open items none. Space 07:17: GO (C 80.8 GB, F 23.8 GB). Morning pictures for 1 Dec are in. The advisor's cloud jobs (w1, q10c) write their own rows.
 **Uncommitted:** none of this session's; the office-print PNGs, needs-you/files.json and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-11-30 22:30 (advisor 417 done; the builder's items rest until their dated steps, as at 22:16; next steps below)
+**Stopped:** 2026-12-01 11:52 (run 11:37: advisor 419 done but its item 2, which is blocked by the refused page read; allowance 72% at 11:48, stop 85%; history UNDER; row 11:50 written, next due by 12:50; nothing due before n30-5's daily by 19:00)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -33,18 +33,17 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Measuring block in every row (advisors 292, 295):** read from measurements/STATUS.md (per aspect and game: planned, logged, state, open question); weekly points per measured hour, expected finish (estimate marked). Mafia is never a reference.
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
-## Done today (30 Nov)
-- Earlier runs: order of 30 Nov adopted 14:09; n30-1, n30-3, n30-4, n30-6 DONE. n30-5: DAILY-2026-11-30, backup online-only HELD (DECISIONS 18:58), API credit plan. n30-2: being seen solid with notes; chases two games; cadence a lead; crowd reactions a failed capability (DECISIONS 21:12); step length unread.
-- This run (22:07-22:16): n30-5 job 2 DONE: the ranking ran in one Sonnet call with thinking off (US$0.11); a fresh small reviewer passed it with fixes (11 overstated game counts, ranking-review-2026-11-30.md); thirteen new details added to CATALOGUE.md's next tier, the twenty unchanged (DECISIONS 22:16). tools/api_batch.py now records the service's HTTP code and message. n30-2's final state written into the order's ledger line (kept open to Wed 2 Dec 12:00). Commit ed3b9babe pushed with failed=none.
-
-- Run 22:18: advisor 417 acted on: (2) the economy pass recorded in DECISIONS 22:19 as his to overturn; (1) the deciding rows' finish-line section written into the measuring status (being seen solid; chases and walk pace leads on two games; crowd reactions a one-game lead, a failed capability; step length a first value of about 0.78 m (0.72-0.82) from Murtagh 2021, Schantz 2022 and Lordall 2024, review fixes applied, notes step-length-sources-2026-11-30.md, fresh small review step-length-review-2026-11-30.md). Ack on the page 22:20.
+## Done (30 Nov to 1 Dec)
+- 30 Nov: order adopted 14:09; n30-1, n30-3, n30-4, n30-6 DONE; n30-5 job 2 DONE (ranking US$0.11, thirteen new details in CATALOGUE's next tier); n30-2's deciding rows written at the finish line (advisor 417; step length about 0.78 m). Details in DECISIONS 18:58 to 22:23.
+- 1 Dec 07:09-07:15: advisor 418 acted on: his four picks of 30 Nov into RULINGS (writing lane; Fable-written stage 1 check and prompt, Opus review; clean pause at 80%; no weekly Unreal test, motion and Unreal after stage 3 and the loops), cap held by wording; canon's Danby a friend; enforcer keys repointed; stage 1's writing job is the advisor's cloud job; ack 07:15 (DECISIONS 07:12).
+- 1 Dec 11:40-11:55: advisor 419: stop raised to 85% (RULINGS, RULINGS-ENFORCED, pace_line, fresh_gate; self-tests pass); FPS page read refused again (error passed on, 419 says stop there); research re-reads written, ten notes and two indexes in production/research/lane-rereads-2026-12-01/ (fetch digests only; SI 1985/1800, Code C 1985 and pre-1991 texts still unreached); NOW.md lists every open item. Ack 2026-12-01-1150-419.
 
 ## In flight
-- Nothing running; no helpers; no background jobs. Hourly row next due by 23:09.
-- His FPS page (advisor 410, https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA): a look note before stage 1's look work. 22:20: reading it from an hourly run was refused ("needs a person's approval"); read it in a session he has opened, not from a scheduled run.
+- Nothing running of this session's; no helpers; no background jobs.
+- His FPS page (advisors 410, 419): the read from an hourly run is refused again 1 Dec 11:45; 419 says the advisor finds another way; nothing more from the PC until it does.
 
 ## Next, in order
-0. Read his page and the advisor channel (filters as above; last ack 2026-11-30-2220-417 at 22:10+01:00, verdicts read to 2026-11-30T21:08 UTC); act on anything new at once. Pace (advisor 415): full pace; past 70% say so in the row; at 80% all work stops until Mon 13:00.
+0. Read his page and the advisor channel (filters as above; last ack 2026-12-01-0715-418 at 07:15+01:00, verdicts read to 2026-11-30T21:08 UTC; four old rulings_check faults on the 7, 10 Nov pace line's enforcer remain, not this run's); act on anything new at once. Pace (advisor 415): full pace; past 70% say so in the row; at 80% all work stops until Mon 13:00.
 1. Night: nothing touching Unreal 01:15 to 04:30. Morning pictures by 07:30 (the three views, beside yesterday's).
 2. n30-5: DAILY-2026-12-01 by 19:00 (a fresh start's read tokens and cache rewrites beside idle_gaps). Credit job 3 only when the story pass asks; job 4 from Thu 3 Dec (claim check and talk bench on stage 1's build). Job 1 stays held (no texts).
 3. n30-2: on Wed 2 Dec by 12:00 mark the ledger line done-short or carried, as the order's ledger allows, from the state line already written; no fourth search method.

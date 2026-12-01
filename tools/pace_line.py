@@ -8,7 +8,7 @@
 A straight line from 0% at Monday's 13:00 reset to 90% at the next Monday's 07:00, the last 10% kept for Monday morning.
 The reading comes from the session's usage tool (Weekly all models), which a script cannot read. Up to 3 points ahead:
 since his ruling of 30 Nov 19:42 (advisor 415, replacing 414's line plus 25 and 88%): full pace with no line-based
-ceiling and no slowing; the line is shown for information only. Past 70% the row says so; at 80% all LEDGER work
+ceiling and no slowing; the line is shown for information only. Past 70% the row says so; at 85% (advisor 419) all LEDGER work
 stops until the Monday 13:00 reset (tools/fresh_gate.py holds the hourly start).
 """
 import datetime
@@ -127,7 +127,7 @@ def non_fable(percent, fable, shape=None):
 # every session stops at 88% before Monday 07:00.
 AHEAD_LIMIT = 25.0   # void since advisor 415 (30 Nov 19:42); kept for old readers
 STOP_88 = 88.0       # void since advisor 415
-STOP_80 = 80.0       # his ruling of 30 Nov 19:42 (advisor 415): all LEDGER work stops at 80% until the Monday reset
+STOP_80 = 85.0       # his ruling of 30 Nov 19:42 (advisor 415), raised to 85% 1 Dec 11:37 (advisor 419); the name kept for its callers
 SAY_70 = 70.0        # the row says plainly when the reading passes 70%
 
 
@@ -162,15 +162,15 @@ def verdict(now, percent, shape=None, fable=None):
                 if percent > ceiling else "under the ceiling: Kiln first, work within his rules")
         return "pace: %.0f%% against the line's %.1f%%, %+.1f points; ceiling %.1f%%; %s" % (percent, line, ahead, ceiling, what)
     # HIS RULING OF 30 NOV 19:42 (advisor 415): no line ceiling, no helper cap for pace, no slowing; all LEDGER work
-    # stops at 80% until the Monday 13:00 reset; the row says so when the reading passes 70% and when it reaches 80%.
+    # stops at 85% until the Monday 13:00 reset; the row says so when the reading passes 70% and when it reaches 85%.
     if percent >= STOP_80:
-        what = "AT 80%: all LEDGER work stops until the Monday 13:00 reset (advisor 415); say so in the row"
+        what = "AT 85%: all LEDGER work stops until the Monday 13:00 reset (advisors 415, 419); say so in the row"
     elif percent > SAY_70:
-        what = "past 70%: full pace, say so in the row; all work stops at 80% (advisor 415)"
+        what = "past 70%: full pace, say so in the row; all work stops at 85% (advisors 415, 419)"
     elif ahead > 0:
-        what = "full pace, no line ceiling (advisor 415); stop at 80%"
+        what = "full pace, no line ceiling (advisor 415); stop at 85%"
     else:
-        what = "behind the line: full pace (advisor 415); stop at 80%"
+        what = "behind the line: full pace (advisor 415); stop at 85%"
     return "pace: %.0f%% against the line's %.1f%%, %+.1f points; %s" % (percent, line, ahead, what)
 
 
@@ -205,8 +205,9 @@ def selftest():
         ("2 ahead", "full pace" in verdict(fri, 60), True),
         ("415: 30 ahead at 65%: full pace, no ceiling", "no line ceiling" in verdict(datetime.datetime(2026, 11, 3, 13, 0), 65), True),
         ("415: 71% says past 70", "past 70%" in verdict(fri, 71), True),
-        ("415: 80% stops", "AT 80%" in verdict(fri, 80), True),
-        ("415: Monday morning at 85% still stopped", "AT 80%" in verdict(datetime.datetime(2026, 11, 9, 8, 0), 85), True),
+        ("419: 85% stops", "AT 85%" in verdict(fri, 85), True),
+        ("419: 80% no longer stops", "AT 85%" in verdict(fri, 80), False),
+        ("415: Monday morning at 88% still stopped", "AT 85%" in verdict(datetime.datetime(2026, 11, 9, 8, 0), 88), True),
     ]
     off = {"active": False, "monday": "2026-11-16"}
     on = {"active": True, "monday": "2026-11-16"}

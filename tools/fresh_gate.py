@@ -259,7 +259,7 @@ def last_turn_minutes(now_ts, logs=LOGS, leave_out=(), own=None, with_log=False,
 PACE_STATE = os.path.join(ROOT, "production", "handover", "pace-state.json")
 PRIORITY_MARK = os.path.join(ROOT, "production", "handover", "priority-open.json")
 AHEAD_LIMIT = 25.0  # void since his ruling of 30 Nov 19:42 (advisor 415): no line ceiling; kept for old readers
-STOP_PCT = 80.0     # his ruling of 30 Nov 19:42 (advisor 415): all LEDGER work stops at 80% until the Monday reset
+STOP_PCT = 85.0     # his ruling of 30 Nov 19:42 (advisor 415), raised 1 Dec 11:37 (advisor 419): all LEDGER work stops at 85% until the Monday reset
 LINE_PER_HOUR = 90.0 / 162.0
 AHEAD_MAX_WAIT_MIN = 30
 # A STATED QUIET SPELL (advisor 160, 14 November; production/research/token-audit/QUIET-STARTS-2026-11-14.md): between
@@ -538,12 +538,12 @@ def selftest():
         ("no lines: WAIT", decide(d, "nothing", 40), "WAIT"),
         ("advisor 415: 55% far ahead of any line after a clean stop: GO", decide(d, hs, 40, pace=pace_at(d, 30, pct=55)), "GO"),
         ("advisor 415: 79.9%: GO", decide(d, hs, 40, pace=pace_at(d, 40, pct=79.9)), "GO"),
-        ("advisor 415: 80% after a clean stop: WAIT to the reset", decide(d, hs, 40, pace=pace_at(d, 40, pct=80)), "WAIT the week read 80%"),
-        ("advisor 415: the WAIT names Monday 13:00", "%s" % ("Mon 09 Nov 13:00" in decide(d, hs, 40, pace=pace_at(d, 40, pct=80))), "True"),
-        ("advisor 415: 80%, two days later: still WAIT (no 30-min cap)", decide(d + datetime.timedelta(days=2), hs, 2880, pace=pace_at(d, 40, pct=80)), "WAIT the week read"),
-        ("advisor 415: 80%, his priority mark: still WAIT (all work stops)", decide(d, hs, 40, pace=pace_at(d, 40, True, pct=85)), "WAIT the week read"),
-        ("advisor 415: 80%, after the Monday reset: GO", decide(datetime.datetime(2026, 11, 9, 13, 5), hs, 7000, pace=pace_at(d, 40, pct=80)), "GO"),
-        ("advisor 415: 80%, not stopped: the old rules", decide(d, r, 5, pace=pace_at(d, 40, pct=80)), "WAIT a session wrote"),
+        ("advisor 419: 85% after a clean stop: WAIT to the reset", decide(d, hs, 40, pace=pace_at(d, 40, pct=85)), "WAIT the week read 85%"),
+        ("advisor 415: the WAIT names Monday 13:00", "%s" % ("Mon 09 Nov 13:00" in decide(d, hs, 40, pace=pace_at(d, 40, pct=85))), "True"),
+        ("advisor 419: 85%, two days later: still WAIT (no 30-min cap)", decide(d + datetime.timedelta(days=2), hs, 2880, pace=pace_at(d, 40, pct=85)), "WAIT the week read"),
+        ("advisor 419: 85%, his priority mark: still WAIT (all work stops)", decide(d, hs, 40, pace=pace_at(d, 40, True, pct=90)), "WAIT the week read"),
+        ("advisor 419: 85%, after the Monday reset: GO", decide(datetime.datetime(2026, 11, 9, 13, 5), hs, 7000, pace=pace_at(d, 40, pct=85)), "GO"),
+        ("advisor 419: 85%, not stopped: the old rules", decide(d, r, 5, pace=pace_at(d, 40, pct=85)), "WAIT a session wrote"),
         ("advisor 415: an old state without percent: GO", decide(d, hs, 40, pace=pace_at(d, 30)), "GO"),
         ("advisor 415: reset seen from Monday 12:59 is that day", "%s" % (next_reset(datetime.datetime(2026, 11, 9, 12, 59)) == datetime.datetime(2026, 11, 9, 13, 0)), "True"),
         ("advisor 415: reset seen from Monday 13:00 is next week", "%s" % (next_reset(datetime.datetime(2026, 11, 9, 13, 0)) == datetime.datetime(2026, 11, 16, 13, 0)), "True"),
@@ -648,7 +648,7 @@ def selftest():
             hold = WALK_HOLD_FROM <= m < WALK_HOLD_UNTIL and not rep
             if got.startswith("WAIT") != hold:
                 night_bad.append("%02d:%02d" % (m // 60, m % 60))
-    # The priority mark (advisor 126); since advisor 415 a reading under 80% never holds, mark or not.
+    # The priority mark (advisor 126); since advisor 415 (419: 85%) a reading under the stop never holds, mark or not.
     pf = os.path.join(tmp, "pace.json")
     mk = os.path.join(tmp, "priority-open.json")
     with open(pf, "w", encoding="utf-8") as fh:

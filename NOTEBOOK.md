@@ -3332,3 +3332,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: the first proposal (0.72 m) divided speed and cadence from different samples (4,029 and 285 men), so it ran low against the direct step measures; PubMed and publishers' pages were unreachable behind verification screens.
 - Evidence: production/research/lane/measurements/step-length-sources-2026-11-30.md, step-length-review-2026-11-30.md.
 - Tag: ANY.
+
+## 2026-12-01 12:00, a fetch tool digest is not a full read; list what stays unverified
+- Made: four dated notes re-reading the period law and utility facts behind game rules (gas supply, detention limits, bail grounds, radio licence).
+- Method: give a reader a written list of questions, primary texts first (enacted legislation, parliamentary answers, regulator pages); every claim marked read at source, digest, or snippet only; unreached pages listed with their error.
+- Tools: a research reader with web search and the fetch tool.
+- Target and check: each rule's fact read at its primary source; the index states what is still unverified.
+- Cost: about 0.05 h session, one helper for 2 minutes.
+- Failed and why: the fetch tool hands back a digest with quotes near 125 characters, never full text, so "read in full" is not met through it; a binary PDF came back undecodable; a large PDF exceeded the 10 MB limit. A plain HTTP download parsed locally gives the verbatim text where the method allows it.
+- Evidence: production/research/lane-rereads-2026-12-01/INDEX-A.md.
+- Tag: ANY.
