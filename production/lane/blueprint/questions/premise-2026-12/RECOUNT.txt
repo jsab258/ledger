@@ -1,0 +1,11 @@
+| Reading | Questions | Counted | Well | Partly | Missing or contradictory | Out by his ruling (not counted) |
+|---|---|---|---|---|---|---|
+| strict | all | 1586 | 899 (58.8%) | 598 (39.1%) | 33 (2.2%) | 56 |
+| strict | without premise-out | 1573 | 897 (59.1%) | 588 (38.8%) | 32 (2.1%) | 56 |
+| lenient | all | 1586 | 1078 (71.2%) | 429 (28.3%) | 7 (0.5%) | 72 |
+| lenient | without premise-out | 1573 | 1074 (71.6%) | 421 (28.0%) | 6 (0.4%) | 72 |
+
+| blind10 | 11/40 = 27.5% | 6/40 = 15.0% | 11/40 = 27.5% | 6/40 = 15.0% |
+| blind10b1 | 6/40 = 15.0% | 5/40 = 12.5% | 6/40 = 15.0% | 5/40 = 12.5% |
+| blind10b2 | 6/40 = 15.0% | 3/40 = 7.5% | 6/39 = 15.4% | 3/39 = 7.7% |
+premise out 14 ['N-BRE05', 'N-BRE27', 'N-BRE30', 'N-EXP01', 'N-EXP18', 'N-EXP44', 'N-GTA30', 'N-SPE26', 'N-STE01', 'N-STE19', 'N-STR28', 'W-Q199', 'blind10b2-BQ15', 'N-STR20']
