@@ -1,0 +1,279 @@
+{
+ "unit": "own-pc_ibbotson",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.stranger",
+   "text": "Can I help, sir? You're reading door numbers.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger on his beat, looking for a door"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.owner",
+   "text": "Number one, sir. I was sorry about Mr Suddaby.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting once he knows who he is"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.owner",
+   "text": "Mr Kirby's stayed on, sir. I'm glad of that.",
+   "standing": [
+    "owner"
+   ],
+   "for": "passing the rank"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.neutral",
+   "text": "I tried your door at half past six, sir. Secure.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "on the beat; he tries Mickey's door at the start of the early turn"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.afraid",
+   "text": "Keep two paces off, sir, if you would. Thank you.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "wary of him after violence"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.angry",
+   "text": "You've made me paperwork, sir. I shan't thank you.",
+   "regard": [
+    "angry"
+   ],
+   "for": "after reports that name him"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.appearance",
+   "text": "That's blood on your cuff, sir. Is it yours?",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is bloodied"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.appearance",
+   "text": "Mr Suddaby's coat, sir. I knew it before I knew you.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is in Mickey's coat"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "I set my watch by Mr Kirby's engine, sir.",
+   "standing": [
+    "owner"
+   ],
+   "for": "car two on the rank; Ron's ten minutes"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "Wednesdays the bin lorry has Quay Street till nine, sir.",
+   "for": "the street; bin day"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "Ladder on the footway at number seven. I've spoken to him twice.",
+   "time": [
+    "morning"
+   ],
+   "for": "Shaun's ladder at the empty unit"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "The Mariner's boarded, sir. I still try the door.",
+   "for": "his beat; the boarded building on the north road"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "at_work",
+   "text": "Half past. Quay Street foot. Nothing. Write nothing.",
+   "for": "to himself, standing at the foot of Quay Street"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "in_rain",
+   "text": "Rain keeps a beat quiet, sir. I don't mind it.",
+   "weather": [
+    "rain"
+   ],
+   "for": "raining on the beat"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "bumped",
+   "text": "My fault, sir. I was reading a number plate.",
+   "for": "he walks into him"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "I'm told a cab reversed down the tenfoot, sir. I'm glad I was only told.",
+   "standing": [
+    "owner"
+   ],
+   "for": "within a day of the tenfoot backwards (deed F1, done); he was told, not there"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "A man was knocked down here, sir. I'm told you stood nearest.",
+   "deed": "fight",
+   "for": "a fight he was told of"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "Calling in Mickey's debts, sir? See it stops at calling.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "payment",
+   "for": "the debt book being collected"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "You let a debt stand, sir. That gets noticed too.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "mercy",
+   "for": "a debt let stand"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "crime_face",
+   "text": "In front of me, sir. I can't not have seen it.",
+   "for": "a deed in his sight"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "crime_noise",
+   "text": "I heard it, sir. Wait here. I'd sooner look than guess.",
+   "for": "a noise off the beat; he goes to look"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Number one wants a keyholder, sir. Our card still says Mr Suddaby.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the station's keyholder card for Mickey's door"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Your name for my book, sir. And spell the surname.",
+   "for": "a name taken, where a challenge finds no grounds to search"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "refuse",
+   "text": "Put that away, sir. Holding it out is an offence.",
+   "for": "a note offered to him"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "refuse",
+   "text": "The fire's a CID matter, sir. I wouldn't know.",
+   "for": "asked about the warehouse fire"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "refuse",
+   "text": "A statement's been made, sir. By whom, I can't say.",
+   "for": "asked who reported him"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "gossip",
+   "text": "White hatchback meets every boat, sir. No roof sign. I've its number.",
+   "for": "holds: the unsigned car taking the boat's fares; seen, no name"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "gossip",
+   "text": "Darren Milner's on your rank by dinner time, sir. Waiting, he says.",
+   "standing": [
+    "owner"
+   ],
+   "for": "holds: where Darren stands most days"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "gossip",
+   "text": "That timber ship's held for a debt, sir. Not her master's.",
+   "for": "holds: the ship at the basin wall"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "farewell",
+   "text": "Good day, sir. I'm on till two. PC Ackrill after.",
+   "for": "a talk ends; the early turn"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Just a moment, sir. Stay there. I'll come to you.",
+   "for": "the stop: called out from a distance, before he acts"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "A word, sir. You're a long way from a front door.",
+   "for": "the stop: a word; found where he should not be, no grounds to search yet"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Your coat hangs heavy on one side, sir. What's under it?",
+   "for": "the stop: what is under the coat"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "PC Ibbotson, sir, from the town station. I'm searching you for stolen goods.",
+   "for": "the stop: said before the search (his name, his station, what he looks for)"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Arms out, sir. Any blade or point, say so now.",
+   "for": "the stop: searching"
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "farewell",
+   "text": "That's all, sir. I'm obliged. Mind how you go.",
+   "for": "the stop: letting him go, nothing found or talked round"
+  }
+ ]
+}

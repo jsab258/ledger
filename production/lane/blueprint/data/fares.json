@@ -30,7 +30,7 @@
    "wait": 10,
    "tail": 3
   },
-  "rides_with_words": 17
+  "rides_with_words": 31
  },
  "open_points": [
   "Lines for most rides are TO WRITE for the story lane; the 14 prototype rides keep their words (renamed for the lead).",
@@ -54,10 +54,23 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "The priest's house on Chapel Lane. You'll know it by the slippers on the step.",
       "Your uncle drove me this road a hundred times. He never once let me pay.",
-      "Sit up straight in that seat. The street is looking at who is in it."
+      "Sit up straight in that seat. The street is looking at who is in it.",
+      "You'll take {amount} from me, son. I lost that argument a hundred times. I mean to win one.",
+      "Your uncle's in the chapel yard, the new end. Come up in daylight and I'll show you.",
+      "The man who let me pay. I slept the sounder for it."
      ],
-     "src": "tools/lane/prototype/project/src/game/tune/fares.js priest (the first teaching fare)"
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js priest (the first teaching fare)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "brendan_walsh.2",
@@ -95,8 +108,12 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "Fish dock, love. I like my haddock before the whole dock's had its thumbs in it.",
       "Iveson's lad chains the crane gap at five sharp, every night since the fire. Before that anybody could walk in.",
-      "Not that I'd know what anybody wanted in a scrap yard."
+      "Not that I'd know what anybody wanted in a scrap yard.",
+      "That's {amount}, love, and keep the coppers. Anything else I owe you, I'll pay in news.",
+      "Here'll do. Now let's see how many of my boxes have grown legs this morning.",
+      "Out before the gulls and never a moan. I've told my whole queue."
      ],
      "src": "tools/lane/prototype/project/src/game/tune/fares.js brenda_dawn",
      "fitted_from": {
@@ -104,7 +121,16 @@
       "to": "fish_dock",
       "hours": "05:00-08:00",
       "days": "mon-sat"
-     }
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "brenda_laverack.2",
@@ -142,8 +168,12 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "Number five, Cold Store Road, when you're ready. No hurry on my account. Lovely clean car.",
       "The cold store wants a firm that turns up. The one they have is late every other morning.",
-      "Ask at the Harbour Office. It is their contract to give."
+      "Ask at the Harbour Office. It is their contract to give.",
+      "There's {amount}. And if that contract should come your way, you will remember who mentioned it.",
+      "Mr Tharratt runs the shift. I only hold the keys. All of them, as it happens.",
+      "I've said nothing to Mr Tharratt about our little talk. Naturally."
      ],
      "src": "tools/lane/prototype/project/src/game/tune/fares.js shift (three off the packing shift, spoken for by the deputy)",
      "fitted_from": {
@@ -151,7 +181,16 @@
       "to": "boarding_house",
       "hours": "17:30-18:30",
       "days": "mon-fri"
-     }
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "malcolm_ruddock.2",
@@ -231,10 +270,23 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "The burned warehouse, please. Take your time. I was hoping it would be you.",
       "You are Mickey Suddaby's nephew. Did he ever say what he saw, the night of the fire?",
-      "He was on the rank that night. Everybody says so, and nobody says what he saw."
+      "He was on the rank that night. Everybody says so, and nobody says what he saw.",
+      "That's {amount}, out of my own purse. My editor wouldn't sign for this road.",
+      "If anything comes back to you, I take my tea at Rinaldi's. I'm easy to find.",
+      "I always ask twice. Did Mickey ever say what he saw?"
      ],
-     "src": "tools/lane/prototype/project/src/game/tune/fares.js alison_fire; STORY-FRAME 5 Act I (Alison's fare to the warehouse row)"
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js alison_fire; STORY-FRAME 5 Act I (Alison's fare to the warehouse row)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "alison_sedman.2",
@@ -272,9 +324,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "You are from Mickey's. Good. Mickey used to take a thing round for me."
+      "Regent House, on the quay. Neville Kaye, marine paint. Rust never has a bad year, thank God.",
+      "You are from Mickey's. Good. Mickey used to take a thing round for me.",
+      "I call on forty towns. Thirty-nine are the same town. Yours is the other one.",
+      "Call it {amount}, and something for the errand. Mickey never asked what was in it. Lovely man.",
+      "It's on your back seat, address on the label. Any time tonight. No message. There never is.",
+      "Squire. Did my little errand get there? Don't tell me. Just nod."
      ],
-     "src": "tools/lane/prototype/project/src/game/tune/fares.js parcel (a gentleman at the station)"
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js parcel (a gentleman at the station)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "neville_kaye.2",
@@ -353,9 +419,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "Pull in past the door. Keep the engine running. Two minutes."
+      "Ten North Road, if you'd be so kind. By way of Dock Road. I've left something on my desk.",
+      "Pull in past the door. Keep the engine running. Two minutes.",
+      "You saw a man fetch his flask. If anybody should ask. Not that they will.",
+      "I make it {amount}. And this is for your patience. Dock Road needn't go in the book, need it?",
+      "Usher, Harbour Board, back office. I know what's due in and when. People find that useful. Goodnight.",
+      "If you ever want a boat's time, I'm cheaper than being surprised."
      ],
-     "src": "tools/lane/prototype/project/src/game/tune/fares.js wait"
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js wait",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "rodney_usher.2",
@@ -393,11 +473,24 @@
       "offered_when": "a Tuesday after dark, Wayne at Rita's side door (a scene: his routine is set aside for the ride)"
      },
      "lines": [
+      "Don't ask where yet. Just get us pointing at the quay and look bored.",
       "See Metcalfe's van? Stay behind it. Not close. I want to know where he goes of a night.",
-      "There. The smoke house door. Every Tuesday, I knew it."
+      "There. The smoke house door. Every Tuesday, I knew it.",
+      "What is it, {amount}? There, cash. Don't tell your book. It'll get ideas.",
+      "Now I know something Rita doesn't. First time for everything.",
+      "Tuesday never happened. Unless you want a radio. Then it happened lovely."
      ],
      "src": "tools/lane/prototype/project/src/game/tune/fares.js tail_hal",
-     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "wayne_harrison.2",
@@ -435,10 +528,23 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "Warehouse row, the number one end. I've a bike. I just fancied a bit of company first.",
       "Nights on the row, you see who comes. A van at number nine, two in the morning, Tuesdays and Fridays.",
-      "I write nothing down. I am paid to watch warehouses, not people."
+      "I write nothing down. I am paid to watch warehouses, not people.",
+      "Is it {amount}? Fair enough. Worth it for the talk. I'll not hear a voice now till seven.",
+      "Forget the van, if you like. I only said it because somebody was listening.",
+      "You drove me. I looked for your lights last night. Nothing came."
      ],
-     "src": "tools/lane/prototype/project/src/game/tune/fares.js norman_night"
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js norman_night",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "norman_dent.2",
@@ -477,10 +583,24 @@
       "offered_when": "a night call to casualty (a scene: his routine is set aside for the ride)"
      },
      "lines": [
-      "I stitch what comes to my door and I ask nothing. Fifteen pounds, and I remember every face."
+      "The Infirmary, the casualty porch. I sent them a man tonight. I want to see what they've made of him.",
+      "I stitch what comes to my door and I ask nothing. Fifteen pounds, and I remember every face.",
+      "They call it retired. It's the same work in worse light, and nobody sends a nurse.",
+      "There's your {amount}. I don't haggle. Nobody haggles with me either, at the hours they knock.",
+      "Don't come to my door, if you can help it. If you can't, knock twice and hold still.",
+      "The cab driver. I remember faces. I'd prefer to know yours socially."
      ],
      "src": "tools/lane/prototype/project/src/game/tune/fares.js doctor_night",
-     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "aidan_keogh.2",
@@ -559,10 +679,23 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "The bus stop on Quay Street. You came off the boat with one suitcase. I meet every boat.",
       "Mr Agar asks after the firm. He takes an interest in who holds a private-hire licence on the Hook.",
-      "It was only a remark, Mr Nowak."
+      "It was only a remark, Mr Nowak.",
+      "You will find that is {amount}, to the penny. I never tip. In my work one neither gives nor takes.",
+      "I shall say the car was clean and the driver civil. If I am asked.",
+      "You're still here. I notice who never gets back on the boat."
      ],
-     "src": "tools/lane/prototype/project/src/game/tune/fares.js susan_face (rung 2)"
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js susan_face (rung 2)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "susan_coverdale.2",
@@ -601,8 +734,12 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "Mornin'. Fish dock. I like to be at the pen before the pen is.",
       "Your day driver pays at the gate now, same as the rest. Mrs Jensen's man takes it off them in the hut.",
-      "You did not hear that from me."
+      "You did not hear that from me.",
+      "Here's your {amount}. Tell Ron Kirby that Bill said mornin'. He'll know which.",
+      "Drop me here. Turn up at the pen in a cab and you're not picked for a month.",
+      "It's you. You still never heard it from me."
      ],
      "src": "tools/lane/prototype/project/src/game/tune/fares.js kevin_gate (rung 2)",
      "fitted_from": {
@@ -610,7 +747,16 @@
       "to": "dock_gate",
       "hours": "05:00-05:45",
       "days": "mon-sat"
-     }
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "bill_huxtable.2",
@@ -648,9 +794,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "The Infirmary, lad, for my chest. Ebb's running, if you want to know. Nobody ever does.",
+      "There's been a car in your wake since Chapel Lane. I don't like how he keeps station.",
+      "Ease her down and see if he comes past. If he won't, he's yours. Same as a boat.",
+      "There's {amount}. I never owed a man a penny, afloat or ashore, and I'll not start in a cab.",
+      "An hour blowing down a tube, now. I'd sooner take a pilot out in a gale.",
+      "There you are, lad. Who was that astern of you? Did you ever find out?"
      ],
-     "src": "invented fare person"
+     "src": "invented fare person",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "harold_stead.2",
@@ -688,9 +848,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "My sister's, dear, in town. Wednesdays. I go for her sake, not his.",
+      "My sister's husband salts his dinner before he tastes it. Thirty years. I've said nothing.",
+      "Between you and me, the doctor at the end house took his plate down and never stopped. People knock late.",
+      "Here's {amount}. Don't tell my sister what it cost. She thinks I come on the bus.",
+      "Wish me luck. Three hours, and he's had all week to think of things to say.",
+      "My Wednesday driver. Between you and me, dear, you were the best of that day."
      ],
-     "src": "invented"
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "dorothy_kirkup.2",
@@ -728,9 +902,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Infirmary, casualty door. It's gone half eight and I'm on at nine. Don't spare it.",
+      "Handover's nine sharp. If I'm not there, the lates can't leave, and one of them has a bus.",
+      "You can go faster than that. I've seen what happens when people do. Go faster anyway.",
+      "Take {amount} out of that and keep the rest. I've no time to be given change.",
+      "That's me till seven. If you pass a woman asleep standing up at the bus stop, wave.",
+      "You drove me in. I don't say thanks on the way in. Consider it said."
      ],
-     "src": "invented"
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "sandra_newbould.2",
@@ -768,9 +956,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Fish dock. Four o'clock, and the fish still aboard. Quick as you can.",
+      "Sale's at six. What's not on the dock by then goes for fish meal. Pennies.",
+      "Haddock quota's cut again. I can catch them. I'm just not allowed to land them.",
+      "It's {amount}, is it? Cash, today. Ask me again when the quota's gone.",
+      "Three boats still land here. The ministry would be happier with two.",
+      "Mondays, Wednesdays, Fridays, four o'clock. While they leave me a quota."
      ],
-     "src": "invented"
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "tony_marsden.2",
@@ -809,9 +1011,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "The Exchange, please. The side entrance, where the cleaners go in. We are not permitted the front.",
+      "Four floors of offices. I know every man in that building by his waste-paper basket.",
+      "Stop at the pillar box, please. Leave the engine going. If I'm given time to think, I shan't post it.",
+      "I have {amount} ready in my glove. I do not rummage in a cab.",
+      "Well, it's posted. I feel sick. That generally means it was the right thing.",
+      "They have not answered my letter yet. I am being extremely dignified about it."
      ],
-     "src": "invented"
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "janet_lumb.2",
@@ -976,9 +1192,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Ferry landing, the pilot launch. Half five already. Go.",
+      "Ship anchored off, waiting for me. Miss the tide and she sits there twelve hours.",
+      "Launch leaves at six with me or without. It has never once left without.",
+      "Whatever it comes to. I claim it all back off the Board. Some firm ought to have that account.",
+      "If they ring for Tindall at any hour, send whoever's awake. I tip for awake.",
+      "Can't stop. There's always a ship, and I'm always ten minutes behind her."
      ],
-     "src": "invented"
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "ted_tindall.2",
@@ -1057,9 +1287,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "To nowhere, please. One hour."
+      "To nowhere, please. One hour.",
+      "It does not matter which road. Only that it moves. My ship has forgotten how.",
+      "Here, please. Stop, but do not switch off. I wish to hear an engine working.",
+      "I regret I have no English money. I have the ship's store. Sprats, in oil. Honest fish.",
+      "Thank you. You keep a steady course. Tomorrow, the same, if you permit.",
+      "On the second meeting one gives a name. Ozols. Master of that ship. For now."
      ],
-     "src": "STORY-FRAME 4 item 17 (paid in tinned fish)"
+     "src": "STORY-FRAME 4 item 17 (paid in tinned fish)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "arvids_ozols.2",
@@ -1181,8 +1425,12 @@
       "offered_when": "first ride"
      },
      "lines": [
+      "Quay Street. The office. There's a drawer of his I haven't done.",
       "Thank you for the lift. I meant what I said. I want nothing from it.",
-      "But whatever you turn that office into, do it with your eyes open. He never did."
+      "But whatever you turn that office into, do it with your eyes open. He never did.",
+      "I pay my fare. Take the {amount}. And put it in the book like anybody else's.",
+      "I won't be long. I never take my coat off in there.",
+      "That drawer's done. There was nothing in it for either of us."
      ],
      "src": "prototype fares.js (June's lift)",
      "fitted_from": {
@@ -1190,7 +1438,16 @@
       "to": "ferry_landing",
       "hours": "10:00-12:00",
       "days": "mon-sat"
-     }
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "june_suddaby.2",
@@ -1269,7 +1526,12 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Two, Quay Street. Mrs Vane expects me at a quarter past nine. I have never been late.",
+      "Mrs Vane sees the whole street from that window. She repeats one part in ten. That part is correct.",
+      "Forty years a shipping clerk. A manifest never gossiped. I cannot say as much for Chapel Lane.",
+      "That is {amount}. The same as every morning. I keep a note of it, from habit.",
+      "Thank you. Prompt, and no conversation I had to repair. I shall ask for you.",
+      "I have you down as punctual and discreet. Do not make me amend it."
      ],
      "src": "side story 24",
      "fitted_from": {
@@ -1277,7 +1539,16 @@
       "to": "newsagent",
       "hours": "09:00-10:00",
       "days": "mon-sat"
-     }
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "edith_stockill.2",
@@ -1357,9 +1628,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Laverack's, Quay Street. Yes, I could walk. Not with this, and not past every window on the quay.",
+      "It stays on my knee, thank you. And you needn't look at it in your mirror.",
+      "Miss Suddaby breakfasts at eight and says thank you. Some I could name do neither.",
+      "So that is {amount} to be driven round one corner. I shall pay it. I shan't forget it.",
+      "The fish shop door, and not a yard past it. You brought a landlady to buy fish. Nothing else.",
+      "The fish shop. Fish was all that was bought. I trust we agree."
      ],
-     "src": "side story 27"
+     "src": "side story 27",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "sylvia_rennison.2",
@@ -1398,9 +1683,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Rita's, Quay Street. Not directly. Is that a difficult instruction?",
+      "Is there a car behind us? Don't turn round. Is there?",
+      "Take the next turning. Any turning. Now, is he still there?",
+      "You'll say {amount}. And what's the charge for not asking me who that was? Nothing? Good.",
+      "Mondays I call on Rita. Everybody knows it. So why follow a man where everybody knows he's going?",
+      "You drove me on Monday. Has anybody asked you about it? Who?"
      ],
-     "src": "side story 26"
+     "src": "side story 26",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "hal_metcalfe.2",
@@ -1438,9 +1737,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "North Road, please, number nine. Home. It has been a long day of other people's forms.",
+      "Every yard and berth on the Hook has a file at our counter. Few ask. One remembers who.",
+      "You'd be surprised who says please at a counter. It's rarely the ones in good coats.",
+      "There is {amount}. The extra is because you were civil. I like to mark it when people are.",
+      "I'm at the Board's counter nine till half past four. People forget we're allowed to help.",
+      "I've a form for most things. Not for thanking a driver. So, thank you."
      ],
-     "src": "side story 20"
+     "src": "side story 20",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "christine_pickering.2",
@@ -1478,7 +1791,12 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Chapel Lane, twenty-nine. I'd walk, only there's a sack of leeks. Sorry. You didn't ask.",
+      "I've a plot up there. Mostly I stand about on it. The standing about's coming on well.",
+      "Actually, the corner will do. It's awkward to turn at mine. Well, it isn't, very. But the corner.",
+      "I've nothing on me. I knew at the gate and couldn't find the sentence. It's in a jar indoors. Wait.",
+      "Right. This is me. Thank you. Goodnight. Sorry.",
+      "About the other evening. I've thought of little else. That tells you about my evenings."
      ],
      "src": "STORY-FRAME 4 item 10",
      "fitted_from": {
@@ -1486,7 +1804,16 @@
       "to": "d_cl_29",
       "hours": "17:30-18:00",
       "days": "mon-sat"
-     }
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "philip_danby.2",
@@ -1524,9 +1851,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "The laundry, love, sharp as you like. It's gone quarter past five and that boiler won't light itself.",
+      "No steam by six and the whole shift stands idle. Not in my time it hasn't, and not today.",
+      "That collar's been washed in a sink. I can tell from here. Fetch it in, I'll put it right.",
+      "Here you are, {amount}. Mind, it's damp. Everything I own's been through that laundry.",
+      "Boiler. If that window's steamed by six, I've won again.",
+      "You never fetched that shirt in, love. I'm still looking at the collar."
      ],
-     "src": "side stories 9, 10"
+     "src": "side stories 9, 10",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "doreen_harland.2",
@@ -1646,9 +1987,23 @@
       "offered_when": "first ride"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Town, please. I'll say where when we're nearer. It's not secrecy. It's habit.",
+      "There goes the pager. Pull in at the box, would you? Leave her running. Three minutes.",
+      "Sorry about that. Somebody asking what somebody else would take. I only carry the question.",
+      "Let's say {amount}, and ten per cent. A tip's an opinion. A percentage is arithmetic.",
+      "This'll do me. You waited and you didn't fidget. I'll remember the car.",
+      "We've not been introduced. Leave it like that a while. I know the car."
      ],
-     "src": "2.10.4"
+     "src": "2.10.4",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "keith_garbutt.2",
@@ -1686,10 +2041,24 @@
       "offered_when": "with her posters (side story 14)"
      },
      "lines": [
-      "TO WRITE (story lane)"
+      "Town, please, the Exchange end. Posters across the back seat. The paste I'll hold.",
+      "The parcel's not posters. It's other people's worries, and it stays tied. Don't take offence.",
+      "Your window's the best pitch on Quay Street. Somebody keeps peeling me off. I've more paste than they've patience.",
+      "I've {amount} here. I don't grudge a fare. A fare you get something for.",
+      "Thursdays, half seven, the chapel hall. Come, or send your big man off the door. He'd fill two chairs.",
+      "You never did say which side you're on. I'm patient. Ask the council."
      ],
      "src": "side story 14",
-     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
     },
     {
      "id": "margaret_lofthouse.2",

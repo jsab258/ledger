@@ -1,0 +1,526 @@
+{
+ "unit": "own-pauline_kitching",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.stranger",
+   "text": "If it's about Mickey, love, you want Sheila. I only do cars.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "at the counter, a stranger in black, Monday morning"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.stranger",
+   "text": "With you in a minute, love. I've only the two hands.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "at the counter, telephone in one hand, microphone in the other"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "Morning. Sheila's counting, so say it to me.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "morning"
+   ],
+   "for": "at the counter while Sheila cashes up"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "You're car two in my book. Till somebody rules me a column.",
+   "standing": [
+    "owner"
+   ],
+   "for": "at the counter; how she has him written down"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "Car two, I can see you through the glass. Wave if you're working.",
+   "standing": [
+    "owner"
+   ],
+   "for": "over the radio, when he sits in car two on the rank"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "Car one, two minutes. No, that was for the telephone. You, I'll get to.",
+   "standing": [
+    "owner"
+   ],
+   "for": "at the counter, the radio and the telephone both going"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "I've a bus to catch. After me it's Terry and the dark.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening"
+   ],
+   "for": "at the counter as she packs up; not the late nights"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.afraid",
+   "text": "Car's on the rank. Book's on the counter. I'll not turn round.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "at her desk, afraid of him"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.angry",
+   "text": "I'm speaking to the cars. You can wait like a fare.",
+   "regard": [
+    "angry"
+   ],
+   "for": "at the radio, angry with him"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.angry",
+   "text": "I've not finished being cross. Stand over there while I do.",
+   "regard": [
+    "angry"
+   ],
+   "for": "at the counter, angry with him"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.appearance",
+   "text": "You're dripping. Stand off the day book, it's the only dry thing in here.",
+   "regard": [
+    "appearance"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "he comes in wet"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.appearance",
+   "text": "That's his coat. Well. It wanted wearing.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "he comes in wearing Mickey's coat"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.appearance",
+   "text": "Is that blood yours? Sit down. I'll not log a faint.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he comes in bloodied"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.neutral",
+   "text": "Yes, love. Car, kettle or Sheila?",
+   "regard": [
+    "neutral"
+   ],
+   "for": "at the counter, nothing held either way"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "everyday",
+   "text": "Sixty pence to sit down. They still ask if that's each.",
+   "for": "a remark on fares, at the desk"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "everyday",
+   "text": "Quarter past eight is when Brenda hoses her step. The clock only agrees.",
+   "for": "a remark on the street; the fish shop's step"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "at_work",
+   "text": "Top sheet stops in the book. Every other night the pink walks. I only tear.",
+   "for": "to herself at the duplicate pad"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "in_rain",
+   "text": "Rain goes in the margin, with the time. It explains a full sheet.",
+   "weather": [
+    "rain"
+   ],
+   "for": "at the desk, rain on the office window"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "bumped",
+   "text": "Steady. I get twenty minutes off that set and you've had one.",
+   "for": "on her noon cigarette by the rank"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "after_deed",
+   "text": "You went out at ten. I don't ask why. I write when.",
+   "deed": "carry",
+   "for": "after he carried the envelope to the landing"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "after_deed",
+   "text": "Nineteen year I've had callers swear they're stood outside. You're no better at it than them.",
+   "deed": "lie",
+   "for": "after a lie she holds, the fare in the book among them"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "after_deed",
+   "text": "Two have rung up about what you did. Neither wanted a car.",
+   "for": "any deed the town has by telephone"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "crime_face",
+   "text": "Through my own window, that was. I'll be looking at the set from now on.",
+   "for": "a deed of his seen from her desk"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "crime_noise",
+   "text": "Heard, not seen. I'll put the time and a question mark.",
+   "for": "a deed heard from the desk or over the set"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "ask",
+   "text": "When I call car two, answer me. I'll not talk to an empty car.",
+   "standing": [
+    "owner"
+   ],
+   "for": "what she wants of him on the radio"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "ask",
+   "text": "Somebody wants putting on that phone at night. I've a bed of my own.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the night telephone; she has stopped late for the ask nights"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "ask",
+   "text": "Say it's you when you ring in, love. I know this town by voice. Not yours yet.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the telephone; she knows every regular by voice"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "refuse",
+   "text": "There's two cars, and you're one of them. So no.",
+   "standing": [
+    "owner"
+   ],
+   "for": "asked for a car she has not got"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "refuse",
+   "text": "I write where they went, love. I don't read it out.",
+   "for": "asked where a fare was taken"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "Mickey stopped Julie Kettlewell's cars in August. For nine pound. I'd have sent one.",
+   "for": "Julie Kettlewell; she took the calls herself"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "Kevin'll tell you the bridge was solid. It's always solid for Kevin.",
+   "for": "Kevin's long way round; she doubts, she has not counted"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "That white hatchback has the boat's fares now. Him that owns it drove our car two nine year.",
+   "for": "the hatchback at the landing; she can see the boat from her chair"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "The log for the night of the fire says Terry, the ferry, one o'clock. Nothing else. Not my hand.",
+   "for": "the warehouse fire; she holds the log, she was not on that night"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "farewell",
+   "text": "That's you out, and I've the time. Ta-ra, love.",
+   "for": "a talk ends at the counter"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "farewell",
+   "text": "Mind the bucket going out. It's all that holds that door.",
+   "for": "a talk ends; the office door"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "farewell",
+   "text": "Go careful. I've only the one owner on the sheet.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a talk ends, kindly"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one, Kevin. Lady stood at {landmark} with a case. Two minutes, and try to mean it.",
+   "standing": [
+    "stranger",
+    "owner"
+   ],
+   "time": [
+    "morning",
+    "afternoon"
+   ],
+   "for": "template: a fare offered to Kevin by landmark, overheard"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car two. One waiting at {landmark}. I've said two minutes, so that's your problem now.",
+   "standing": [
+    "owner"
+   ],
+   "for": "template: a fare offered to him in car two, by landmark"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car two, if you're free. One at {landmark}, says they've been waiting since before they rang.",
+   "standing": [
+    "owner"
+   ],
+   "for": "template: a fare offered to him in car two, by landmark"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car two, {landmark} again. That's twice. I don't do three. I do car one.",
+   "standing": [
+    "owner"
+   ],
+   "for": "template: the second time of asking, to him"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one, Kevin, second time of asking. There's no third. There's the book.",
+   "standing": [
+    "stranger",
+    "owner"
+   ],
+   "time": [
+    "morning",
+    "afternoon"
+   ],
+   "for": "the second time of asking, to Kevin"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car two's let that one go. Fare's walking. I've written walked, and the time.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a fare let go"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Never mind, car two. Your fare's got into a white hatchback. Logged, with the colour.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a fare let go near the landing"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car two has it. Logged. I've told them two minutes and my clock's running.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a fare taken"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car two's taken it, new owner driving. That's every column filled. I could frame it.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a fare taken, for car one to hear"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Eighteen hundred. Car one's Kevin out, Terry in. Same car, half the conversation. Logged.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening"
+   ],
+   "for": "logging the six o'clock change; both call signs"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one, Kevin. Nine twelve. Boat's in and a white hatchback's had two of mine. Where are you?",
+   "standing": [
+    "stranger"
+   ],
+   "time": [
+    "morning"
+   ],
+   "for": "Monday, heard on the walk up from the boat"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one's Kevin till six and Terry after, car two. I say the name to know who to blame.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the call signs, told to him once"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Seventeen twenty. Lamps are on. Car one, so should yours be. Logged.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "afternoon",
+    "evening"
+   ],
+   "for": "logging the lamps at dusk, to Kevin"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one, Terry. Last boat's on the stage. Landing first, then you can sit.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "the last boat in; nights she is on late"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Last boat's away, car one. I can see her lights. It's all telephone now.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "the last boat gone; nights she is on late"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one. It's raining. The telephone told me before the window did.",
+   "standing": [
+    "stranger",
+    "owner"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "rain starts while she is on the set"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Say again, car two. All I got was wipers.",
+   "standing": [
+    "owner"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "rain, to him in car two"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one, Terry. New owner's first night. Drive as if he's listening. He is.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "Monday, the first night"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car one, Terry. Late night tonight. I'm on this set till the pink's torn out.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "Monday, the first night; she stops on for the ask"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.pauline_air",
+   "text": "Car two, first night out. Night rate's from ten, and they'll all swear it's five to.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "Monday, the first night, to him in car two"
+  }
+ ]
+}

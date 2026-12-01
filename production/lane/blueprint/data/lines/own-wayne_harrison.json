@@ -5,19 +5,645 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/wayne_harrison.json (card: who, speak)"
+  "people/wayne_harrison.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Wayne Harrison's own street lines: once a day each (3.6.3). 60 needed, 0 written.",
+ "note": "Wayne Harrison's own street lines: once a day each (3.6.3). 60 needed, 44 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "wayne_harrison.own.to_write",
    "who": "wayne_harrison",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 60 own street lines, about 7 words each, in the voice of the card (people/wayne_harrison.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/wayne_harrison.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_stranger.01",
+   "who": "wayne_harrison",
+   "situation": "greeting.stranger",
+   "text": "Front door, sell your watch. Back door, buy somebody else's.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger outside the pawn"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_stranger.02",
+   "who": "wayne_harrison",
+   "situation": "greeting.stranger",
+   "text": "You look short of a radio. Most are.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger; his patter"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_owner.01",
+   "who": "wayne_harrison",
+   "situation": "greeting.owner",
+   "text": "Before you start, I know what's in that book.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting once he knows the owner; his 30 pounds on the book"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_owner.02",
+   "who": "wayne_harrison",
+   "situation": "greeting.owner",
+   "text": "Every set on the Hook hears your cabs. I sold half of them.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the owner comes by; the office radio is heard on every set"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_regard_afraid.01",
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.afraid",
+   "text": "Can't stop. Rita wants me. Rita always wants me.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of Frank; an excuse on the move"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_regard_afraid.02",
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.afraid",
+   "text": "Hello! Lovely. Both hands full, look. Another time.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of Frank; carrying something, as ever"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_regard_angry.01",
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.angry",
+   "text": "Shop's shut. To you. New policy, just in.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with Frank"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_regard_angry.02",
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.angry",
+   "text": "Mind your pockets, everybody. Here's Mickey's.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ],
+    "deed": "threat"
+   },
+   "for": "angry after being squeezed for the thirty; said for the street to hear"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_regard_appearance.01",
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.appearance",
+   "text": "Good suit. When it's done with funerals, we take suits.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank in the black funeral suit"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_regard_appearance.02",
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.appearance",
+   "text": "That eye wants dark glasses. Two pound, out the back.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank marked about the face"
+  },
+  {
+   "id": "wayne_harrison.s1.greeting_regard_neutral.01",
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.neutral",
+   "text": "Everything's cheap today and nothing's guaranteed.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "an ordinary day at the pawn"
+  },
+  {
+   "id": "wayne_harrison.s1.everyday.01",
+   "who": "wayne_harrison",
+   "situation": "everyday",
+   "text": "Three wedding rings in before dinner. That's the docks.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "afternoon",
+     "evening"
+    ]
+   },
+   "for": "trade at the pawn since the docks went"
+  },
+  {
+   "id": "wayne_harrison.s1.everyday.02",
+   "who": "wayne_harrison",
+   "situation": "everyday",
+   "text": "Poll tax bill's come. I asked Rita what she'd lend on it.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "prices, October 1990"
+  },
+  {
+   "id": "wayne_harrison.s1.everyday.03",
+   "who": "wayne_harrison",
+   "situation": "everyday",
+   "text": "Snooker hall's warm. The back room isn't. That's my evenings.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "where he is after a quarter to six"
+  },
+  {
+   "id": "wayne_harrison.s1.at_work.01",
+   "who": "wayne_harrison",
+   "situation": "at_work",
+   "text": "Works. Works. Works if you hold the aerial. Works.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, trying a mended set in the back room"
+  },
+  {
+   "id": "wayne_harrison.s1.at_work.02",
+   "who": "wayne_harrison",
+   "situation": "at_work",
+   "text": "Who pawns a toaster? Who comes back for one?",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, shifting the stock"
+  },
+  {
+   "id": "wayne_harrison.s1.in_rain.01",
+   "who": "wayne_harrison",
+   "situation": "in_rain",
+   "text": "Rain's good for trade. They shelter, then buy out of shame.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "rain, on the pawn's step"
+  },
+  {
+   "id": "wayne_harrison.s1.in_rain.02",
+   "who": "wayne_harrison",
+   "situation": "in_rain",
+   "text": "This set's not waterproof. Nor am I, and I cost more.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "caught in rain carrying a set"
+  },
+  {
+   "id": "wayne_harrison.s1.bumped.01",
+   "who": "wayne_harrison",
+   "situation": "bumped",
+   "text": "Mind! That's a telly. Was a telly.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into him; he is always carrying something"
+  },
+  {
+   "id": "wayne_harrison.s1.after_deed.01",
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Timed on the air, I hear. I've a stopwatch runs slow. Three pound.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "drive"
+   },
+   "for": "the day of F1 (Pauline's count on the open channel), held from the street's telling"
+  },
+  {
+   "id": "wayne_harrison.s1.after_deed.02",
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Mickey's runs the Hook. I've had that in twice today. Second-hand already.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "boast"
+   },
+   "for": "Frank's speech on the rank, come round from Darren"
+  },
+  {
+   "id": "wayne_harrison.s1.after_deed.03",
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Bare hands? I can do you better than hands. Cash, no receipt.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "fight"
+   },
+   "for": "after a fight of Frank's he has heard of (his card: finds a man a cosh or a knife)"
+  },
+  {
+   "id": "wayne_harrison.s1.after_deed.04",
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Struck a debt out, I hear. Do thirties qualify?",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "Frank struck out another debtor's line; his own 30 pounds still stands"
+  },
+  {
+   "id": "wayne_harrison.s1.crime_face.01",
+   "who": "wayne_harrison",
+   "situation": "crime_face",
+   "text": "What's it worth to you that I never saw that?",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he sees a deed of Frank's and knows the face"
+  },
+  {
+   "id": "wayne_harrison.s1.crime_face.02",
+   "who": "wayne_harrison",
+   "situation": "crime_face",
+   "text": "Carry on. I'm back room. I see nowt for a living.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he sees a deed of Frank's and wants no part of it"
+  },
+  {
+   "id": "wayne_harrison.s1.crime_noise.01",
+   "who": "wayne_harrison",
+   "situation": "crime_noise",
+   "text": "Whatever that was, it'll be in by Friday with a story.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed heard from the pawn, not seen"
+  },
+  {
+   "id": "wayne_harrison.s1.ask.01",
+   "who": "wayne_harrison",
+   "situation": "ask",
+   "text": "Your cab radios crackle. Fiver a set and they'd sing.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "he wants the office's repair work (his card: fixes radios)"
+  },
+  {
+   "id": "wayne_harrison.s1.ask.02",
+   "who": "wayne_harrison",
+   "situation": "ask",
+   "text": "Something not in the window? Ask for me. Not Rita.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he wants Frank's back-room custom for himself"
+  },
+  {
+   "id": "wayne_harrison.s1.refuse.01",
+   "who": "wayne_harrison",
+   "situation": "refuse",
+   "text": "Don't ask me, I just shift the boxes. Ask the boxes.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "turning down a question about the back room's goods"
+  },
+  {
+   "id": "wayne_harrison.s1.refuse.02",
+   "who": "wayne_harrison",
+   "situation": "refuse",
+   "text": "Not without Rita says. She owns the room, the stock and, till Friday, me.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "turning Frank down"
+  },
+  {
+   "id": "wayne_harrison.s1.gossip.01",
+   "who": "wayne_harrison",
+   "situation": "gossip",
+   "text": "No. 4? Insurance. I reckon. Everybody reckons, they just reckon quieter.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "his view of the warehouse fire; a guess, held as a guess"
+  },
+  {
+   "id": "wayne_harrison.s1.gossip.02",
+   "who": "wayne_harrison",
+   "situation": "gossip",
+   "text": "Hal Metcalfe calls Mondays. Never buys, never sells, stays an hour.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Hal Metcalfe at Rita's; seen himself"
+  },
+  {
+   "id": "wayne_harrison.s1.gossip.03",
+   "who": "wayne_harrison",
+   "situation": "gossip",
+   "text": "Cammack's lads brought car stereos to the back. What Rita said was short.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Cammack's crew and Rita; seen himself"
+  },
+  {
+   "id": "wayne_harrison.s1.farewell.01",
+   "who": "wayne_harrison",
+   "situation": "farewell",
+   "text": "Back door, if it's business. Knock like you mean it.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; he trades at the back"
+  },
+  {
+   "id": "wayne_harrison.s1.farewell.02",
+   "who": "wayne_harrison",
+   "situation": "farewell",
+   "text": "Right. This won't carry itself.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; back to work"
+  },
+  {
+   "id": "wayne_harrison.s1.farewell.03",
+   "who": "wayne_harrison",
+   "situation": "farewell",
+   "text": "Ta-ra. No refunds.",
+   "once": "day",
+   "words": 3,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.01",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Thirty? Mickey and me had an understanding. He understood I'd not got it.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 1 of 8: asked for it the first time"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.02",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "There's {amount}. All real. I don't stock the other kind.",
+   "once": "day",
+   "words": 10,
+   "tokens": [
+    "amount"
+   ],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 2 of 8: pays part in cash; template, {amount} is what he had on him"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.03",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "There. Thirty. First time I've paid full price for anything.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 3 of 8: pays in full"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.04",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Fifteen Friday, when Rita pays me. Fifteen the Friday after. I'd shake, but my hands are full.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 4 of 8: asks for time with a sum and a day"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.05",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "No. And don't look at me like that. You can't pawn a debt. I've asked.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 5 of 8: refuses"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.06",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Come round the back. Colour portable, fourteen inch, works off a coat hanger. Call it the thirty.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 6 of 8: offers goods from the back room instead of money"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.07",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Struck through, I hear. Nobody gives thirty pound away. What's it going to cost me?",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "debt 7 of 8: he has heard his line was struck through"
+  },
+  {
+   "id": "wayne_harrison.s1.debt.08",
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Not the hands, they mend sets. Friday, the lot, and something off the shelf for your trouble.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-wayne_harrison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "threat"
+   },
+   "for": "debt 8 of 8: after a hard look or a shove on the step; he folds"
   }
  ]
 }

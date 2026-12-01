@@ -5,19 +5,382 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/dawn_pybus.json (card: who, speak)"
+  "people/dawn_pybus.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Dawn Pybus's own street lines: once a day each (3.6.3). 30 needed, 0 written.",
+ "note": "Dawn Pybus's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "dawn_pybus.own.to_write",
    "who": "dawn_pybus",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 30 own street lines, about 7 words each, in the voice of the card (people/dawn_pybus.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/dawn_pybus.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "dawn_pybus.s1.greeting_stranger.01",
+   "who": "dawn_pybus",
+   "situation": "greeting.stranger",
+   "text": "Sorry. You're not number six, are you? Nobody ever is.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger on her rent round"
+  },
+  {
+   "id": "dawn_pybus.s1.greeting_owner.01",
+   "who": "dawn_pybus",
+   "situation": "greeting.owner",
+   "text": "Sorry about your uncle. Eighteen pound, Friday at eleven. Sorry, I have to say both.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting once she knows who he is"
+  },
+  {
+   "id": "dawn_pybus.s1.greeting_owner.02",
+   "who": "dawn_pybus",
+   "situation": "greeting.owner",
+   "text": "D.P. in your rent book. That's me. Dawn.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "on Quay Street"
+  },
+  {
+   "id": "dawn_pybus.s1.greeting_regard_neutral.01",
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.neutral",
+   "text": "I'm not here for you till Friday. You can breathe.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "on her Quay Street round, Monday to Thursday"
+  },
+  {
+   "id": "dawn_pybus.s1.greeting_regard_afraid.01",
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll do your side of the street last. Or tomorrow.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him"
+  },
+  {
+   "id": "dawn_pybus.s1.greeting_regard_angry.01",
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.angry",
+   "text": "I've said sorry to you once. That's your lot.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with him"
+  },
+  {
+   "id": "dawn_pybus.s1.greeting_regard_appearance.01",
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.appearance",
+   "text": "Oh. You're bleeding. I'll not write that down. Sorry.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is bloodied"
+  },
+  {
+   "id": "dawn_pybus.s1.everyday.01",
+   "who": "dawn_pybus",
+   "situation": "everyday",
+   "text": "I only collect it. Mr Askew counts it. Mr Agar I've never seen.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "her work"
+  },
+  {
+   "id": "dawn_pybus.s1.everyday.02",
+   "who": "dawn_pybus",
+   "situation": "everyday",
+   "text": "Folk see a clipboard and think poll tax. It's only rent.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the doors, this year"
+  },
+  {
+   "id": "dawn_pybus.s1.at_work.01",
+   "who": "dawn_pybus",
+   "situation": "at_work",
+   "text": "Number four, not in. Number six, not in. Number two, watching through the net.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "to herself, on Quay Street's west side"
+  },
+  {
+   "id": "dawn_pybus.s1.at_work.02",
+   "who": "dawn_pybus",
+   "situation": "at_work",
+   "text": "Sorry. Sorry. Sorry. Why am I saying it to a door?",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself, at a door nobody answers"
+  },
+  {
+   "id": "dawn_pybus.s1.in_rain.01",
+   "who": "dawn_pybus",
+   "situation": "in_rain",
+   "text": "Book's wet. Half of Chapel Lane's run into the other half.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "raining on her round"
+  },
+  {
+   "id": "dawn_pybus.s1.bumped.01",
+   "who": "dawn_pybus",
+   "situation": "bumped",
+   "text": "Sorry! That was you, wasn't it. Sorry anyway.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he walks into her"
+  },
+  {
+   "id": "dawn_pybus.s1.after_deed.01",
+   "who": "dawn_pybus",
+   "situation": "after_deed",
+   "text": "You gave somebody time, I heard. I'm not allowed to.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "mercy"
+   },
+   "for": "a debt let stand"
+  },
+  {
+   "id": "dawn_pybus.s1.crime_face.01",
+   "who": "dawn_pybus",
+   "situation": "crime_face",
+   "text": "I wasn't here. I'm writing myself down as not in.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed seen on her round"
+  },
+  {
+   "id": "dawn_pybus.s1.ask.01",
+   "who": "dawn_pybus",
+   "situation": "ask",
+   "text": "By eleven, Friday. Mr Askew looks at his watch. Then at me.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the rent, Friday at the counter"
+  },
+  {
+   "id": "dawn_pybus.s1.refuse.01",
+   "who": "dawn_pybus",
+   "situation": "refuse",
+   "text": "I can't give you till Monday. I can't give anybody anything.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "asked for time on the rent"
+  },
+  {
+   "id": "dawn_pybus.s1.refuse.02",
+   "who": "dawn_pybus",
+   "situation": "refuse",
+   "text": "I can't say what anybody pays. That book's about all they've got.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked what somebody's rent is"
+  },
+  {
+   "id": "dawn_pybus.s1.gossip.01",
+   "who": "dawn_pybus",
+   "situation": "gossip",
+   "text": "Same landlord's name on more books every month. I write them out.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: Agar's agents buying up the street"
+  },
+  {
+   "id": "dawn_pybus.s1.gossip.02",
+   "who": "dawn_pybus",
+   "situation": "gossip",
+   "text": "Julie Kettlewell's on my Chapel Lane book. I've stopped knocking loud.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: Julie short of her rent"
+  },
+  {
+   "id": "dawn_pybus.s1.gossip.03",
+   "who": "dawn_pybus",
+   "situation": "gossip",
+   "text": "Sheila's paid Mickey's rent three weeks from a tin. Never late.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "week one; holds: the three weeks since Mickey died"
+  },
+  {
+   "id": "dawn_pybus.s1.farewell.01",
+   "who": "dawn_pybus",
+   "situation": "farewell",
+   "text": "Right. I'll leave you be. It's more than the landlord will.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "a talk ends"
+  },
+  {
+   "id": "dawn_pybus.s1.farewell.02",
+   "who": "dawn_pybus",
+   "situation": "farewell",
+   "text": "I'd best get on. Four more doors to not answer.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends on her round"
+  },
+  {
+   "id": "dawn_pybus.s1.farewell.03",
+   "who": "dawn_pybus",
+   "situation": "farewell",
+   "text": "Sorry to have kept you. I haven't, have I. Sorry.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dawn_pybus.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
   }
  ]
 }

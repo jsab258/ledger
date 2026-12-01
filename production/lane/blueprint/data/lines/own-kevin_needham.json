@@ -5,19 +5,565 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/kevin_needham.json (card: who, speak)"
+  "people/kevin_needham.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Kevin Needham's own street lines: once a day each (3.6.3). 60 needed, 0 written.",
+ "note": "Kevin Needham's own street lines: once a day each (3.6.3). 60 needed, 36 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "kevin_needham.own.to_write",
    "who": "kevin_needham",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 60 own street lines, about 7 words each, in the voice of the card (people/kevin_needham.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/kevin_needham.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "kevin_needham.s1.greeting_stranger.01",
+   "who": "kevin_needham",
+   "situation": "greeting.stranger",
+   "text": "There's two drivers at Mickey's. I'm the one that's awake.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "in car one on the rank, to a man he takes for a fare"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_stranger.02",
+   "who": "kevin_needham",
+   "situation": "greeting.stranger",
+   "text": "Chapel yard, in that tie? I wait five minutes free. After that, take your time.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "Monday, a stranger in a black suit and tie"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_owner.01",
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "So it's you. Kevin. Car one. I'm the one she's always shouting for.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the first time they meet"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_owner.02",
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "You'll have heard I talk. I do. It gets a shift over.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "on the rank"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_owner.03",
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "Forty-one doors, I hear. Mine's out past the station, so don't count me.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "from the day after the speech on the rank"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_owner.04",
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "What's it to be, then? Same as Mickey, or have you ideas?",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "on the rank; he wants to know, and not only for himself"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_owner.05",
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "Rent's due Friday. So you'll be wanting me busy. First time anybody has.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "on the rank, week one"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_regard_afraid.01",
+   "who": "kevin_needham",
+   "situation": "greeting.regard.afraid",
+   "text": "I've said nothing to nobody. Ask anybody. No, don't ask anybody.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_regard_angry.01",
+   "who": "kevin_needham",
+   "situation": "greeting.regard.angry",
+   "text": "You'll get driving off me today. You'll not get talk.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with him"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_regard_angry.02",
+   "who": "kevin_needham",
+   "situation": "greeting.regard.angry",
+   "text": "I'd to hear it off Brenda Laverack. I work here.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry: news of the firm reached him from the street"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_regard_appearance.01",
+   "who": "kevin_needham",
+   "situation": "greeting.regard.appearance",
+   "text": "You're wet through. Not in mine, I've just done the seats.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "he comes to the car wet"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_regard_appearance.02",
+   "who": "kevin_needham",
+   "situation": "greeting.regard.appearance",
+   "text": "Whose is that on your shirt? No. Don't say. I'd only repeat it.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he comes to the car bloodied"
+  },
+  {
+   "id": "kevin_needham.s1.greeting_regard_neutral.01",
+   "who": "kevin_needham",
+   "situation": "greeting.regard.neutral",
+   "text": "All right? I'm between fares. I'm mostly between fares.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "on the rank, nothing held either way"
+  },
+  {
+   "id": "kevin_needham.s1.everyday.01",
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "Petrol's two pound a gallon. Eighty pence a mile. Somebody's doing that sum and it isn't me.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a moan on prices"
+  },
+  {
+   "id": "kevin_needham.s1.everyday.02",
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "There's a quick way to Fairview and a way that's moving. I take the one that's moving.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a remark on his routes"
+  },
+  {
+   "id": "kevin_needham.s1.everyday.03",
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "Half of nothing's nothing. I've been sat here an hour proving it.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a moan on the rank; the driver's half"
+  },
+  {
+   "id": "kevin_needham.s1.everyday.04",
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "Dry till dinner, they said. They say it from indoors.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a moan on the weather, dry"
+  },
+  {
+   "id": "kevin_needham.s1.at_work.01",
+   "who": "kevin_needham",
+   "situation": "at_work",
+   "text": "Fairview and back. Six mile. Call it seven, for the bridge.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, filling in car one's log"
+  },
+  {
+   "id": "kevin_needham.s1.in_rain.01",
+   "who": "kevin_needham",
+   "situation": "in_rain",
+   "text": "These wipers only do the bit you're not looking through.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "in car one, rain"
+  },
+  {
+   "id": "kevin_needham.s1.bumped.01",
+   "who": "kevin_needham",
+   "situation": "bumped",
+   "text": "Oi. A whole empty rank and you walk into me.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "walked into, stood by car one"
+  },
+  {
+   "id": "kevin_needham.s1.after_deed.01",
+   "who": "kevin_needham",
+   "situation": "after_deed",
+   "text": "You took it down the landing, then. I only know what I'm told. I'm told plenty.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "carry"
+   },
+   "for": "after he carried the envelope to the landing"
+  },
+  {
+   "id": "kevin_needham.s1.after_deed.02",
+   "who": "kevin_needham",
+   "situation": "after_deed",
+   "text": "I've heard it three ways already, and I'd only got as far as the caff.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "any deed the street is telling"
+  },
+  {
+   "id": "kevin_needham.s1.after_deed.03",
+   "who": "kevin_needham",
+   "situation": "after_deed",
+   "text": "Paid up, did they? Then it's my turn. I'm joking. Half joking.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "payment"
+   },
+   "for": "after a debtor pays the office"
+  },
+  {
+   "id": "kevin_needham.s1.crime_face.01",
+   "who": "kevin_needham",
+   "situation": "crime_face",
+   "text": "I saw that. I wish I hadn't. I'm no good with things I've seen.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed of his seen from the car"
+  },
+  {
+   "id": "kevin_needham.s1.crime_noise.01",
+   "who": "kevin_needham",
+   "situation": "crime_noise",
+   "text": "What was that? No. Don't tell me. Tell me after.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed heard from the rank"
+  },
+  {
+   "id": "kevin_needham.s1.ask.01",
+   "who": "kevin_needham",
+   "situation": "ask",
+   "text": "Are you keeping it open? Say it straight. There's nothing else going for a driver.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "he fears the office will shut"
+  },
+  {
+   "id": "kevin_needham.s1.ask.02",
+   "who": "kevin_needham",
+   "situation": "ask",
+   "text": "Mickey went through my log of a Friday. You'll be wanting to do the same.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "car one's log; he wants to be asked"
+  },
+  {
+   "id": "kevin_needham.s1.ask.03",
+   "who": "kevin_needham",
+   "situation": "ask",
+   "text": "Same half I started on. I'm not asking. I'm mentioning.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "his pay"
+  },
+  {
+   "id": "kevin_needham.s1.refuse.01",
+   "who": "kevin_needham",
+   "situation": "refuse",
+   "text": "I'm on my dinner. Half twelve to quarter to two. Mickey never touched it.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "afternoon"
+    ]
+   },
+   "for": "asked for anything on his break at the caff"
+  },
+  {
+   "id": "kevin_needham.s1.refuse.02",
+   "who": "kevin_needham",
+   "situation": "refuse",
+   "text": "Lend you car one? She's set for me. Seat, mirrors, ashtray. No.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "asked for car one"
+  },
+  {
+   "id": "kevin_needham.s1.gossip.01",
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "Terry had a van go by him Monday night, no lights. Cold-store road. He told me, so it's told.",
+   "once": "day",
+   "words": 19,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Tuesday on, if the envelope reached the landing on Monday; second hand from Terry"
+  },
+  {
+   "id": "kevin_needham.s1.gossip.02",
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "I've driven Agar's clerk more than once. Counts his change twice and keeps all of it.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Agar's clerk; first hand"
+  },
+  {
+   "id": "kevin_needham.s1.gossip.03",
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "I was in bed the night the warehouse burned. Terry had the car. I pass it on.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the warehouse fire; all he holds is who had the night car"
+  },
+  {
+   "id": "kevin_needham.s1.gossip.04",
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "I do Mrs Jensen's account runs. She's never once queried a mile.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the Widow; he speaks well of her, and does not say why"
+  },
+  {
+   "id": "kevin_needham.s1.farewell.01",
+   "who": "kevin_needham",
+   "situation": "farewell",
+   "text": "Go on, then. I'm not going anywhere. That's the complaint.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends on the rank"
+  },
+  {
+   "id": "kevin_needham.s1.farewell.02",
+   "who": "kevin_needham",
+   "situation": "farewell",
+   "text": "Right. If Pauline asks, I was working.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
   }
  ]
 }

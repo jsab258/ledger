@@ -1,0 +1,215 @@
+{
+ "unit": "own-norman_dent",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "norman_dent",
+   "situation": "greeting.stranger",
+   "text": "We are shut. The whole row. I only mind it.",
+   "standing": [
+    "stranger"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "a stranger on the warehouse row after dark"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "greeting.owner",
+   "text": "Terry said there was a new man. Mickey's nephew. Aye.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting once Terry has told him"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "greeting.owner",
+   "text": "Mickey's. I know your cars. Terry brings my paper in one.",
+   "standing": [
+    "owner"
+   ],
+   "for": "on the row at night"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "greeting.regard.neutral",
+   "text": "Quiet tonight. I'd say if it weren't. Well. I couldn't say.",
+   "regard": [
+    "neutral"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "his walk of the row"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "greeting.regard.afraid",
+   "text": "I saw nowt. I've said nowt. I'm only the torch.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "greeting.regard.angry",
+   "text": "You've no call on my row. I answer for every door.",
+   "regard": [
+    "angry"
+   ],
+   "for": "after trouble on the row"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "greeting.regard.appearance",
+   "text": "That coat's wet to the lining. Hut's dry. I've tea.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is wet"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "everyday",
+   "text": "Rats know my hours. They cross when I've gone by.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "the row at night"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "everyday",
+   "text": "Men on this row, once. Now I hear my boots.",
+   "for": "the row; the docks gone quiet"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "at_work",
+   "text": "One. Two. Three. And what's left of four.",
+   "for": "to himself, counting the doors by torch"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "at_work",
+   "text": "On the hour. Not five to, not five past. They'd know.",
+   "for": "to himself, setting off along the row"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "in_rain",
+   "text": "Rain's company, of a sort. It doesn't want owt.",
+   "weather": [
+    "rain"
+   ],
+   "for": "raining on the row"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "bumped",
+   "text": "Oh! Don't come up quiet on me. Not here.",
+   "for": "he walks into him"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "after_deed",
+   "text": "I saw a shape. A shape's all I've said.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "a deed on the row he holds as a noise and a shape"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "crime_face",
+   "text": "That's you. Torch right on you. I can't put that back.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "a deed seen by torch, the face known"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "crime_noise",
+   "text": "Who's that? We are shut. I'm not coming to look.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "a noise on the row"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "ask",
+   "text": "Stop a minute. I've a flask, and nobody to waste it on.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "he wants company"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "ask",
+   "text": "See Terry, tell him I've had no paper tonight.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "night"
+   ],
+   "for": "Terry brings his paper in the night car"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "refuse",
+   "text": "The fire? I was at the far end, by number one. I saw the glow.",
+   "for": "asked about the fire; the account he always gives, and no more"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "gossip",
+   "text": "A light shows in the empty one, nights. I've not been asked to look.",
+   "for": "holds: lights in an empty warehouse (the crates, D22); whose he does not say"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "gossip",
+   "text": "Van stood empty on the cold-store road, Monday night. Whose, I couldn't say.",
+   "for": "holds from Monday night if the envelope went down: the unlit van (scene 03)"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "gossip",
+   "text": "My wage comes signed from Agar's office. Who owns the row, I couldn't say.",
+   "for": "holds: who signs his cheque"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "farewell",
+   "text": "I'm on while seven, if you're passing.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "a talk ends"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "farewell",
+   "text": "Goodnight. You saw me awake. You'd say so.",
+   "time": [
+    "night"
+   ],
+   "for": "a talk ends, late"
+  }
+ ]
+}

@@ -1,0 +1,6640 @@
+{
+ "unit": "street-stage1",
+ "writer": "claude-opus-5-5",
+ "lines": [
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.afraid",
+   "text": "I was just about to shut, as it happens.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "shopkeeper.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.afraid",
+   "text": "Nothing in the till worth having, I promise you.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "shopkeeper.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.afraid",
+   "text": "Come in, come in. There's no trouble here.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "shopkeeper.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.afraid",
+   "text": "From Mickey's? I always paid Mickey's, ask anybody.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "shopkeeper.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.afraid",
+   "text": "Whatever Mickey had off me, you'll have. No bother.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "shopkeeper.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.afraid",
+   "text": "Sit anywhere you like. Anywhere at all.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "shopkeeper.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.angry",
+   "text": "If you're not buying, you're blocking my door.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "shopkeeper.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.angry",
+   "text": "I know your sort. Out you go.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "shopkeeper.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.angry",
+   "text": "Don't lean on my glass. I've just done it.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "shopkeeper.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. Mickey at least wiped his feet.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "shopkeeper.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.angry",
+   "text": "I've nothing for Mickey's today. Try next door.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "shopkeeper.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey would have been ashamed, and I'll say so.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "shopkeeper.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.appearance",
+   "text": "You're dripping all over my lino.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "shopkeeper.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.appearance",
+   "text": "Has somebody had a go at you? Sit down.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "shopkeeper.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.appearance",
+   "text": "That suit's been to a funeral, I'd say.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "shopkeeper.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.appearance",
+   "text": "Is that blood? Not on my counter, love.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "shopkeeper.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.appearance",
+   "text": "Half drowned. Has Mickey's no umbrella, then?",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "shopkeeper.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.appearance",
+   "text": "Still in the funeral suit. You'll wear it out.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "shopkeeper.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.neutral",
+   "text": "Shut the door behind you, the heat goes.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "shopkeeper.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.neutral",
+   "text": "Just looking? Look away, it's free.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "shopkeeper.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. The bell's broken, so give a shout.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "shopkeeper.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.neutral",
+   "text": "From Mickey's? He had a tab here once. Settled.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "shopkeeper.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey used to stand just where you are.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "shopkeeper.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's, is it? I'll not ask how it's going.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "shopkeeper.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "neighbours",
+   "text": "Morning, love. Your window's looking smart.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "shopkeeper.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "neighbours",
+   "text": "Has your delivery come? Mine's not.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "shopkeeper.neighbours.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "neighbours",
+   "text": "Quiet yesterday. Was it quiet your end?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "shopkeeper.neighbours.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "neighbours",
+   "text": "Lend us some change for the float? Back by dinner.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "shopkeeper.neighbours.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "neighbours",
+   "text": "Morning. Have you swept your bit yet?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "shopkeeper.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "neighbours",
+   "text": "Your sign's crooked again, love. That wind.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "shopkeeper.neighbours.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "at_work",
+   "text": "Twelve, thirteen... and one short. Again.",
+   "for": "to oneself at work",
+   "record": "shopkeeper.at_work.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "at_work",
+   "text": "Where's that pricing gun gone now?",
+   "for": "to oneself at work",
+   "record": "shopkeeper.at_work.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "at_work",
+   "text": "Float's light. Who's had the coppers?",
+   "for": "to oneself at work",
+   "record": "shopkeeper.at_work.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "at_work",
+   "text": "If that fryer goes, I go with it.",
+   "for": "to oneself at work",
+   "record": "shopkeeper.at_work.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "at_work",
+   "text": "Top shelf. Nobody looks, but dust it anyway.",
+   "for": "to oneself at work",
+   "record": "shopkeeper.at_work.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "at_work",
+   "text": "Order's late. Third week running.",
+   "for": "to oneself at work",
+   "record": "shopkeeper.at_work.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "man_down",
+   "text": "Get the blind down. Somebody ring for the ambulance.",
+   "for": "a body or a man down in sight",
+   "record": "shopkeeper.man_down.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "man_down",
+   "text": "Don't move him. Don't touch anything.",
+   "for": "a body or a man down in sight",
+   "record": "shopkeeper.man_down.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "man_down",
+   "text": "Oh God. He's not breathing, is he?",
+   "for": "a body or a man down in sight",
+   "record": "shopkeeper.man_down.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "man_down",
+   "text": "Not outside my shop. Please, not outside my shop.",
+   "for": "a body or a man down in sight",
+   "record": "shopkeeper.man_down.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "man_down",
+   "text": "Fetch a blanket from the back. Quick.",
+   "for": "a body or a man down in sight",
+   "record": "shopkeeper.man_down.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "man_down",
+   "text": "I've seen nothing. Somebody else can say.",
+   "for": "a body or a man down in sight",
+   "record": "shopkeeper.man_down.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.comment",
+   "text": "You want to be careful who sees you, love.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "shopkeeper.know.comment.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.comment",
+   "text": "I hear things across this counter. Mind yourself.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "shopkeeper.know.comment.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.comment",
+   "text": "Mickey kept his head down. There's a lesson there.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "shopkeeper.know.comment.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.comment",
+   "text": "I'd keep off the quay at night, if I were you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "shopkeeper.know.comment.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.comment",
+   "text": "People talk in a shop. They've been talking about you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "shopkeeper.know.comment.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.comment",
+   "text": "Careful, love. This street has a long memory.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "shopkeeper.know.comment.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.refuse",
+   "text": "I'll not serve you. Not after what I've heard.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "shopkeeper.know.refuse.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.refuse",
+   "text": "Take your money elsewhere. I don't want it.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "shopkeeper.know.refuse.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.refuse",
+   "text": "We're closed. For you, we're closed.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "shopkeeper.know.refuse.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.refuse",
+   "text": "I've a business to keep. You're bad for it.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "shopkeeper.know.refuse.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.refuse",
+   "text": "Don't come in here again. I mean that.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "shopkeeper.know.refuse.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.refuse",
+   "text": "Not today. Not any day, I don't think.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "shopkeeper.know.refuse.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.confront",
+   "text": "I know what you did. The whole counter knows.",
+   "for": "knowing ladder: to his face",
+   "record": "shopkeeper.know.confront.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.confront",
+   "text": "You brought trouble to this street. Mickey never did.",
+   "for": "knowing ladder: to his face",
+   "record": "shopkeeper.know.confront.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.confront",
+   "text": "Don't stand there like butter wouldn't melt.",
+   "for": "knowing ladder: to his face",
+   "record": "shopkeeper.know.confront.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.confront",
+   "text": "I saw you. Don't pretend I didn't.",
+   "for": "knowing ladder: to his face",
+   "record": "shopkeeper.know.confront.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.confront",
+   "text": "You think nobody talks? Everybody talks to me.",
+   "for": "knowing ladder: to his face",
+   "record": "shopkeeper.know.confront.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "know.confront",
+   "text": "Say it's not true. Go on. Say it.",
+   "for": "knowing ladder: to his face",
+   "record": "shopkeeper.know.confront.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "talk_of_deeds",
+   "text": "They're saying the new owner's been up to something.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "shopkeeper.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "talk_of_deeds",
+   "text": "Somebody from Mickey's, that's all I heard. Somebody.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "shopkeeper.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "talk_of_deeds",
+   "text": "A fight by the quay, was it? Or a car?",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "shopkeeper.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "talk_of_deeds",
+   "text": "My customer had it from her sister. Who knows.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "shopkeeper.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "talk_of_deeds",
+   "text": "Third time I've heard it. Different every time.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "shopkeeper.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "talk_of_deeds",
+   "text": "Mickey's lot, they reckon. I'd not swear to it.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "shopkeeper.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "everyday",
+   "text": "Dry for once. I'll prop the door open.",
+   "for": "no event, a quiet hour, dry",
+   "record": "shopkeeper.everyday.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "everyday",
+   "text": "Everything's gone up again. Fish especially.",
+   "for": "no event, a quiet hour, dry",
+   "record": "shopkeeper.everyday.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "everyday",
+   "text": "Quiet. It's always quiet this side of the month.",
+   "for": "no event, a quiet hour, dry",
+   "record": "shopkeeper.everyday.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "everyday",
+   "text": "That wind off the water takes the heat out.",
+   "for": "no event, a quiet hour, dry",
+   "record": "shopkeeper.everyday.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "everyday",
+   "text": "Cod's dear this week. The boats aren't landing.",
+   "for": "no event, a quiet hour, dry",
+   "record": "shopkeeper.everyday.to_write"
+  },
+  {
+   "who": "kind:shopkeeper",
+   "situation": "everyday",
+   "text": "Coal's dearer, and the winter's not even started.",
+   "for": "no event, a quiet hour, dry",
+   "record": "shopkeeper.everyday.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Didn't see owt, mate. Not me.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "dock_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Plenty of room. You go on by.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "dock_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm only on the ropes. Leave me be.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "dock_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Mickey's. Right. I've no quarrel with Mickey's.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "dock_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Whatever's up, I'm not part of it.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "dock_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll keep to my side of the quay, eh?",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "dock_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Shift. You're stood on my berth.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "dock_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Off the quay. It's working men down here.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "dock_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Who let you through the gate?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "dock_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. Fat lot of good that's done us.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "dock_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Don't come down here throwing your weight about.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "dock_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey never walked this quay like he owned it.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "dock_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "You've been in the water, by the look of you.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "dock_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Somebody's clocked you one. You're bleeding, mate.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "dock_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Suit like that on a quay? You'll ruin it.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "dock_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Funeral suit on the fish dock. Brave, that.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "dock_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "That cut wants stitching. Get it seen to.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "dock_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Wet through, and the tide's not even in.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "dock_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Tide's on the turn. Mind the steps, they're green.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "dock_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mind the rail lines. They catch your boots.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "dock_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Nowt landing today. Come back when a boat is.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "dock_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Off Mickey's? The rank's up the street.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "dock_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. Crane's idle again, if you're asking.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "dock_worker.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's, is it? He used to bring us a paper.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "dock_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "neighbours",
+   "text": "Now then. On the early tide?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "dock_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "neighbours",
+   "text": "All right? Your lot working Friday?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "dock_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "neighbours",
+   "text": "Morning. Hut's warm. Get yourself in.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "dock_worker.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "neighbours",
+   "text": "Now then. Heard they're laying more off.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "dock_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "neighbours",
+   "text": "Seen the foreman? He's after you.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "dock_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "neighbours",
+   "text": "Evening. Knocking off? Same here.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "dock_worker.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "at_work",
+   "text": "Come on, you rusted swine. Shift.",
+   "for": "to oneself at work",
+   "record": "dock_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "at_work",
+   "text": "Two more pallets and that's me done.",
+   "for": "to oneself at work",
+   "record": "dock_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "at_work",
+   "text": "Watch the swing... watch it... right, down.",
+   "for": "to oneself at work",
+   "record": "dock_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "at_work",
+   "text": "Who's tied this? Granny knot. Disgraceful.",
+   "for": "to oneself at work",
+   "record": "dock_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "at_work",
+   "text": "Tide waits for nobody, does it.",
+   "for": "to oneself at work",
+   "record": "dock_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "at_work",
+   "text": "Ice is going soft. Get them boxes moving.",
+   "for": "to oneself at work",
+   "record": "dock_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "man_down",
+   "text": "Man down! Somebody get the first-aid box.",
+   "for": "a body or a man down in sight",
+   "record": "dock_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "man_down",
+   "text": "Don't lift him. Mind his neck.",
+   "for": "a body or a man down in sight",
+   "record": "dock_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "man_down",
+   "text": "Is he breathing? Get his collar loose.",
+   "for": "a body or a man down in sight",
+   "record": "dock_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "man_down",
+   "text": "Fetch the gateman. He's got a telephone.",
+   "for": "a body or a man down in sight",
+   "record": "dock_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "man_down",
+   "text": "I've seen men go off the quay. This is worse.",
+   "for": "a body or a man down in sight",
+   "record": "dock_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "man_down",
+   "text": "He's gone. Somebody cover his face.",
+   "for": "a body or a man down in sight",
+   "record": "dock_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.comment",
+   "text": "You want to watch where you walk at night.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "dock_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.comment",
+   "text": "Quays have long ears, mate. Mind that.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "dock_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.comment",
+   "text": "Water's deep off this wall. Just saying.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "dock_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.comment",
+   "text": "Folk down here know your business already.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "dock_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.comment",
+   "text": "Mickey knew when to keep off the quay. Learn it.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "dock_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.comment",
+   "text": "I'd mind how I went, if I were you, mate.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "dock_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.refuse",
+   "text": "I'll not lift a hand for you. Not now.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "dock_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.refuse",
+   "text": "Ask somebody else. I'm busy, and I'm stopping busy.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "dock_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.refuse",
+   "text": "Nowt doing. Not for you.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "dock_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.refuse",
+   "text": "I'll not be seen talking to you.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "dock_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.refuse",
+   "text": "Find another pair of hands. These aren't for hire.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "dock_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.refuse",
+   "text": "No. And don't go asking the lads either.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "dock_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.confront",
+   "text": "I know what you did. So does the quay.",
+   "for": "knowing ladder: to his face",
+   "record": "dock_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.confront",
+   "text": "You think the water hides owt? It doesn't.",
+   "for": "knowing ladder: to his face",
+   "record": "dock_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.confront",
+   "text": "Men talk on a shift. You've come up.",
+   "for": "knowing ladder: to his face",
+   "record": "dock_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.confront",
+   "text": "Don't play daft with me. I was there.",
+   "for": "knowing ladder: to his face",
+   "record": "dock_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.confront",
+   "text": "You've a nerve, coming down here after that.",
+   "for": "knowing ladder: to his face",
+   "record": "dock_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "know.confront",
+   "text": "I saw it from the crane. Every bit of it.",
+   "for": "knowing ladder: to his face",
+   "record": "dock_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "talk_of_deeds",
+   "text": "Somebody off the ferry says it was him from Mickey's.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "dock_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "talk_of_deeds",
+   "text": "Heard there was bother at the landing. Don't know who.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "dock_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "talk_of_deeds",
+   "text": "Lads were saying a car went near the edge.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "dock_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "talk_of_deeds",
+   "text": "Could've been Mickey's man. Could've been anybody.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "dock_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "talk_of_deeds",
+   "text": "They reckon it was the new owner. Reckon, mind.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "dock_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "talk_of_deeds",
+   "text": "I had it third-hand off the crane driver.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "dock_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "everyday",
+   "text": "Dry and calm. Good day for loading.",
+   "for": "no event, a quiet hour, dry",
+   "record": "dock_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "everyday",
+   "text": "Three cranes and one ship. Says it all.",
+   "for": "no event, a quiet hour, dry",
+   "record": "dock_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "everyday",
+   "text": "Wind's backing west. It'll stay dry.",
+   "for": "no event, a quiet hour, dry",
+   "record": "dock_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "everyday",
+   "text": "Fish prices are through the roof again.",
+   "for": "no event, a quiet hour, dry",
+   "record": "dock_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "everyday",
+   "text": "Another berth stood empty all week.",
+   "for": "no event, a quiet hour, dry",
+   "record": "dock_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:dock_worker",
+   "situation": "everyday",
+   "text": "Scrap's paying nowt this month.",
+   "for": "no event, a quiet hour, dry",
+   "record": "dock_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.afraid",
+   "text": "Oh. I wasn't looking at you, dear.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "pensioner.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.afraid",
+   "text": "There's only my pension in here. Nothing else.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "pensioner.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.afraid",
+   "text": "Excuse me, dear. I'll just get past.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "pensioner.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.afraid",
+   "text": "From Mickey's, aren't you? I'll say nothing.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "pensioner.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm going in now. Goodnight. Goodnight, dear.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "pensioner.greet-regard-afraid.to_write",
+   "time": [
+    "evening",
+    "night"
+   ]
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.afraid",
+   "text": "Mickey was always polite to me. Always.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "pensioner.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.angry",
+   "text": "Mind your manners, young man.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "pensioner.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.angry",
+   "text": "You'll not hang about by my window.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "pensioner.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.angry",
+   "text": "I've seen your kind come and go.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "pensioner.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's nephew. He'd be ashamed of you.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "pensioner.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.angry",
+   "text": "Don't you look at me like that.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "pensioner.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.angry",
+   "text": "I knew Mickey forty years. You're no Mickey.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "pensioner.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.appearance",
+   "text": "Goodness, you're bleeding. Sit on my step.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "pensioner.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.appearance",
+   "text": "You're wet to the skin, dear.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "pensioner.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.appearance",
+   "text": "A good suit, that. It wants pressing, though.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "pensioner.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.appearance",
+   "text": "Is that a funeral suit? Poor Mickey.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "pensioner.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.appearance",
+   "text": "You've a cut on your face, dear. Let me see.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "pensioner.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.appearance",
+   "text": "You'll catch a chill like that. Go home, dear.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "pensioner.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.neutral",
+   "text": "Lovely and dry today, isn't it?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "pensioner.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.neutral",
+   "text": "Good afternoon. I'm just watching the street.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "pensioner.greet-regard-neutral.to_write",
+   "time": [
+    "afternoon"
+   ]
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.neutral",
+   "text": "Keep to the wall, dear. The kerb's broken.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "pensioner.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's nephew. I sent flowers, you know.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "pensioner.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.neutral",
+   "text": "You're at Mickey's now. I used his cars for chapel.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "pensioner.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "greeting.regard.neutral",
+   "text": "So you're Mickey's. He was a gentleman to me.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "pensioner.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "neighbours",
+   "text": "Morning, dear. How's your hip?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "pensioner.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "neighbours",
+   "text": "Did you get to chapel Sunday? I missed it.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "pensioner.neighbours.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "neighbours",
+   "text": "Off to the post office? Wait, I'll walk with you.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "pensioner.neighbours.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "neighbours",
+   "text": "Morning, dear. Your step's very white.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "pensioner.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "neighbours",
+   "text": "Have you had your letter from the council?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "pensioner.neighbours.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "neighbours",
+   "text": "Lovely morning, dear. My knees think so too.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "pensioner.neighbours.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "at_work",
+   "text": "Over, under, pull. Over, under, pull.",
+   "for": "to oneself at work",
+   "record": "pensioner.at_work.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "at_work",
+   "text": "This mesh is rotten through. Nobody cares now.",
+   "for": "to oneself at work",
+   "record": "pensioner.at_work.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "at_work",
+   "text": "Brass wants polishing. Nobody else will do it.",
+   "for": "to oneself at work",
+   "record": "pensioner.at_work.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "at_work",
+   "text": "Where did I put my glasses? On my head.",
+   "for": "to oneself at work",
+   "record": "pensioner.at_work.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "at_work",
+   "text": "Fifty years I've mended these. The hands remember.",
+   "for": "to oneself at work",
+   "record": "pensioner.at_work.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "at_work",
+   "text": "There. That pew's done. Next one.",
+   "for": "to oneself at work",
+   "record": "pensioner.at_work.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "man_down",
+   "text": "Oh, dear Lord. Somebody help him.",
+   "for": "a body or a man down in sight",
+   "record": "pensioner.man_down.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "man_down",
+   "text": "Is he dead? Don't let me look.",
+   "for": "a body or a man down in sight",
+   "record": "pensioner.man_down.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "man_down",
+   "text": "Ring for the ambulance, somebody. My legs won't go.",
+   "for": "a body or a man down in sight",
+   "record": "pensioner.man_down.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "man_down",
+   "text": "I'll fetch a blanket. Keep him warm.",
+   "for": "a body or a man down in sight",
+   "record": "pensioner.man_down.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "man_down",
+   "text": "I've seen this before. In the war.",
+   "for": "a body or a man down in sight",
+   "record": "pensioner.man_down.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "man_down",
+   "text": "Say a prayer for him. Somebody should.",
+   "for": "a body or a man down in sight",
+   "record": "pensioner.man_down.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.comment",
+   "text": "You want to be careful, young man. People see.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "pensioner.know.comment.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.comment",
+   "text": "Sixty years on this street. Nothing stays quiet.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "pensioner.know.comment.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.comment",
+   "text": "Mickey went to chapel. You might try it.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "pensioner.know.comment.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.comment",
+   "text": "Curtains move on this street, dear. Remember that.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "pensioner.know.comment.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.comment",
+   "text": "Your uncle had more sense. Mind yourself.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "pensioner.know.comment.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.comment",
+   "text": "I'm old, dear. I'm not blind.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "pensioner.know.comment.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.refuse",
+   "text": "I'll not have you on my step.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "pensioner.know.refuse.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.refuse",
+   "text": "No, dear. Not you. Not after that.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "pensioner.know.refuse.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.refuse",
+   "text": "I've nothing to say to you. Good day.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "pensioner.know.refuse.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.refuse",
+   "text": "Don't knock on my door again.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "pensioner.know.refuse.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.refuse",
+   "text": "Find somebody else. I'll not be part of it.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "pensioner.know.refuse.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.refuse",
+   "text": "No. My mother brought me up better.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "pensioner.know.refuse.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.confront",
+   "text": "I watched from my window. Every bit of it.",
+   "for": "knowing ladder: to his face",
+   "record": "pensioner.know.confront.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.confront",
+   "text": "Shame on you. On this street of all streets.",
+   "for": "knowing ladder: to his face",
+   "record": "pensioner.know.confront.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.confront",
+   "text": "Don't pretend with me. I'm too old for it.",
+   "for": "knowing ladder: to his face",
+   "record": "pensioner.know.confront.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.confront",
+   "text": "You did it. I'll say so to anyone.",
+   "for": "knowing ladder: to his face",
+   "record": "pensioner.know.confront.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.confront",
+   "text": "Mickey never once did a thing like that.",
+   "for": "knowing ladder: to his face",
+   "record": "pensioner.know.confront.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "know.confront",
+   "text": "I saw you. And God saw you too.",
+   "for": "knowing ladder: to his face",
+   "record": "pensioner.know.confront.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "talk_of_deeds",
+   "text": "My neighbour heard it from the chapel women.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "pensioner.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "talk_of_deeds",
+   "text": "They say it was the one from Mickey's. Fancy.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "pensioner.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "talk_of_deeds",
+   "text": "Somebody was hurt, I'm told. Or was it a car?",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "pensioner.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "talk_of_deeds",
+   "text": "It was all round the post office queue.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "pensioner.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "talk_of_deeds",
+   "text": "In my day nobody would have dared. They say he did.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "pensioner.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "talk_of_deeds",
+   "text": "I only know what they're saying. They're saying plenty.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "pensioner.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "everyday",
+   "text": "Bread's gone up again. I don't know.",
+   "for": "no event, a quiet hour, dry",
+   "record": "pensioner.everyday.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "everyday",
+   "text": "Nice and dry. I'll get my nets out.",
+   "for": "no event, a quiet hour, dry",
+   "record": "pensioner.everyday.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "everyday",
+   "text": "The street's not what it was. Nothing is.",
+   "for": "no event, a quiet hour, dry",
+   "record": "pensioner.everyday.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "everyday",
+   "text": "Forty years ago this quay was full of boats.",
+   "for": "no event, a quiet hour, dry",
+   "record": "pensioner.everyday.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "everyday",
+   "text": "Poll tax. On my pension. I ask you.",
+   "for": "no event, a quiet hour, dry",
+   "record": "pensioner.everyday.to_write"
+  },
+  {
+   "who": "kind:pensioner",
+   "situation": "everyday",
+   "text": "They've moved the bus stop again.",
+   "for": "no event, a quiet hour, dry",
+   "record": "pensioner.everyday.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm sorry, we're closing. We're closed.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "office_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll fetch the manager. Just wait there, please.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "office_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Can I help? There's no money kept here.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "office_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Mickey's? Of course. Whatever you need, I'll find it.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "office_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I've no quarrel with anybody at Mickey's.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "office_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I was just leaving, actually. Excuse me.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "office_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.angry",
+   "text": "There's a queue. The end of it is there.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "office_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.angry",
+   "text": "You'll wait your turn like everybody else.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "office_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.angry",
+   "text": "I've no time for this. None at all.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "office_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. Your paperwork's late, and so are you.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "office_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.angry",
+   "text": "I've filed a complaint about Mickey's. Several, in fact.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "office_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Don't take that tone. I answer to the board, not you.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "office_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "You're dripping on my forms.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "office_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Are you hurt? There's a first-aid box somewhere.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "office_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Rather formal for a weekday, that suit.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "office_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Mickey's, still in a black tie. I am sorry.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "office_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Is that blood on your collar? Should I telephone?",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "office_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "You'll want a towel before you sign anything.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "office_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Next, please. Take a form from the rack.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "office_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "The window's closed till two. Lunch.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "office_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "You'll need that in writing, I'm afraid.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "office_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "From Mickey's? His file's somewhere. Bear with me.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "office_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's. You'll have had our letter, I expect.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "office_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's office. Who's signing for it now?",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "office_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "neighbours",
+   "text": "Morning. Is your heating fixed yet?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "office_worker.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "neighbours",
+   "text": "Hello. Bus was late again, wasn't it?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "office_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "neighbours",
+   "text": "Did you see the paper? Rates are up again.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "office_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "neighbours",
+   "text": "Morning. Still on the early start?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "office_worker.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "neighbours",
+   "text": "Lunch at one? I'll save you a seat.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "office_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "neighbours",
+   "text": "Evening. Survived another one, then?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "office_worker.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "at_work",
+   "text": "Carry the two... and it still won't balance.",
+   "for": "to oneself at work",
+   "record": "office_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "at_work",
+   "text": "Who's had my stapler? Again.",
+   "for": "to oneself at work",
+   "record": "office_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "at_work",
+   "text": "In tray, out tray. Both of them full.",
+   "for": "to oneself at work",
+   "record": "office_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "at_work",
+   "text": "Ribbon's gone. Halfway through a letter.",
+   "for": "to oneself at work",
+   "record": "office_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "at_work",
+   "text": "Form forty-two, in triplicate. Lovely.",
+   "for": "to oneself at work",
+   "record": "office_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "at_work",
+   "text": "Stamp, sign, file. Stamp, sign, file.",
+   "for": "to oneself at work",
+   "record": "office_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "man_down",
+   "text": "Somebody telephone for an ambulance. Now.",
+   "for": "a body or a man down in sight",
+   "record": "office_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "man_down",
+   "text": "Is he conscious? Can you hear me?",
+   "for": "a body or a man down in sight",
+   "record": "office_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "man_down",
+   "text": "I'll ring the police. Nobody touch him.",
+   "for": "a body or a man down in sight",
+   "record": "office_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "man_down",
+   "text": "Oh God. I think I'm going to be sick.",
+   "for": "a body or a man down in sight",
+   "record": "office_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "man_down",
+   "text": "Get back, all of you. Give him some air.",
+   "for": "a body or a man down in sight",
+   "record": "office_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "man_down",
+   "text": "Somebody will need to write this down properly.",
+   "for": "a body or a man down in sight",
+   "record": "office_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.comment",
+   "text": "Be careful. Things have a way of getting written down.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "office_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.comment",
+   "text": "I'd watch myself, if I were you. People keep records.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "office_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.comment",
+   "text": "There's a file on everyone. Yours is getting thick.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "office_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.comment",
+   "text": "Mickey kept things tidy. You might want to.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "office_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.comment",
+   "text": "Word gets round an office. Remember that.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "office_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.comment",
+   "text": "I'd be careful what you sign. And where you go.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "office_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.refuse",
+   "text": "I'm afraid I can't help you. Not now.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "office_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.refuse",
+   "text": "Your application is refused. I'll say no more.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "office_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.refuse",
+   "text": "I won't put my name to anything of yours.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "office_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.refuse",
+   "text": "Please leave. I'll have to ask you to leave.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "office_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.refuse",
+   "text": "No. I'd lose my job. I'm sure you understand.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "office_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.refuse",
+   "text": "I can't be seen dealing with you.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "office_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.confront",
+   "text": "I know exactly what you did. I have it noted.",
+   "for": "knowing ladder: to his face",
+   "record": "office_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.confront",
+   "text": "Don't insult me. I've heard the whole account.",
+   "for": "knowing ladder: to his face",
+   "record": "office_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.confront",
+   "text": "You think nobody keeps track? I do.",
+   "for": "knowing ladder: to his face",
+   "record": "office_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.confront",
+   "text": "I saw it, and I'll say so if I'm asked.",
+   "for": "knowing ladder: to his face",
+   "record": "office_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.confront",
+   "text": "You've let Mickey's name down. Badly.",
+   "for": "knowing ladder: to his face",
+   "record": "office_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "know.confront",
+   "text": "It's in writing now. You can't undo writing.",
+   "for": "knowing ladder: to his face",
+   "record": "office_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "talk_of_deeds",
+   "text": "Apparently it was the new owner. Apparently.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "office_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "talk_of_deeds",
+   "text": "It came over the phone. Somebody from Mickey's, they think.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "office_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "talk_of_deeds",
+   "text": "Nobody's made a statement. Everyone's got a version.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "office_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "talk_of_deeds",
+   "text": "A fight, I heard. Or a robbery. Accounts vary.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "office_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "talk_of_deeds",
+   "text": "The girl on the desk says she knows. She doesn't.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "office_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "talk_of_deeds",
+   "text": "Second-hand at best. But it's all anyone's saying.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "office_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "everyday",
+   "text": "Dry today. I might walk at lunch.",
+   "for": "no event, a quiet hour, dry",
+   "record": "office_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "everyday",
+   "text": "Lunch hour's never an hour. Never.",
+   "for": "no event, a quiet hour, dry",
+   "record": "office_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "everyday",
+   "text": "Post's late again. Second time this week.",
+   "for": "no event, a quiet hour, dry",
+   "record": "office_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "everyday",
+   "text": "The ferry's on time, for once. Write that down.",
+   "for": "no event, a quiet hour, dry",
+   "record": "office_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "everyday",
+   "text": "They're talking about computers for the office. Imagine.",
+   "for": "no event, a quiet hour, dry",
+   "record": "office_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:office_worker",
+   "situation": "everyday",
+   "text": "Poll tax queries all morning. Nobody understands it.",
+   "for": "no event, a quiet hour, dry",
+   "record": "office_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.afraid",
+   "text": "Where to? No charge. Honestly.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "driver.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm off duty, mate. Sorry. Off duty.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "driver.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.afraid",
+   "text": "Car's free if you want it. Have it.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "driver.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.afraid",
+   "text": "I've booked every fare. Every one, honest.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "driver.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.afraid",
+   "text": "Whatever wants driving, I'll drive it.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "driver.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.afraid",
+   "text": "I never said owt about Mickey's. Not a word.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "driver.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.angry",
+   "text": "You're stood in my road. Move.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "driver.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.angry",
+   "text": "Get off the bonnet, pal.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "driver.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.angry",
+   "text": "Want a cab? Ring for one like everybody else.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "driver.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. We've lost half the fares this week.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "driver.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.angry",
+   "text": "Two cars and a radio that whistles. Thanks for that.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "driver.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.angry",
+   "text": "Don't tell me how to drive. I've done it years.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "driver.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.appearance",
+   "text": "You're not getting in my car wet like that.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "driver.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.appearance",
+   "text": "That's blood on your hands, mate.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "driver.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.appearance",
+   "text": "Going to a funeral? You've the suit for it.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "driver.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.appearance",
+   "text": "Funeral suit and no car. Get in.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "driver.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.appearance",
+   "text": "You'll mark the seat with that cut. Here's a rag.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "driver.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.appearance",
+   "text": "Look at the state of you. Who's had you?",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "driver.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.neutral",
+   "text": "Sixty pence flag fall, then eighty the mile.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "driver.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.neutral",
+   "text": "Rank's empty. Try the phone box.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "driver.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.neutral",
+   "text": "Can't stop, mate. Running late.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "driver.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's. Car's ticking over nicely, for a change.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "driver.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. I've two fares booked already.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "driver.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:driver",
+   "situation": "greeting.regard.neutral",
+   "text": "From the office? Tell Pauline I'm on my way.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "driver.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "neighbours",
+   "text": "All right? Busy your end?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "driver.neighbours.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "neighbours",
+   "text": "Now then. The bridge is chocka again.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "driver.neighbours.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "neighbours",
+   "text": "Seen the price of petrol? Shocking.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "driver.neighbours.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "neighbours",
+   "text": "Evening. Your shift or mine?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "driver.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:driver",
+   "situation": "neighbours",
+   "text": "Morning. Traffic's murder on the top road.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "driver.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:driver",
+   "situation": "neighbours",
+   "text": "You still on nights? Rather you than me.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "driver.neighbours.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "at_work",
+   "text": "Come on, come on, change, you swine.",
+   "for": "to oneself at work",
+   "record": "driver.at_work.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "at_work",
+   "text": "Left here... no. Right. Right here.",
+   "for": "to oneself at work",
+   "record": "driver.at_work.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "at_work",
+   "text": "Sixty, eighty, a pound forty. Fare's a fare.",
+   "for": "to oneself at work",
+   "record": "driver.at_work.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "at_work",
+   "text": "Wipers squeak, heater's dead. Lovely motor, this.",
+   "for": "to oneself at work",
+   "record": "driver.at_work.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "at_work",
+   "text": "Clutch is going. I can feel it going.",
+   "for": "to oneself at work",
+   "record": "driver.at_work.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "at_work",
+   "text": "Where's my log? Under the seat. Course it is.",
+   "for": "to oneself at work",
+   "record": "driver.at_work.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "man_down",
+   "text": "Stop the car. There's somebody in the road.",
+   "for": "a body or a man down in sight",
+   "record": "driver.man_down.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "man_down",
+   "text": "I'll radio it in. Don't move him.",
+   "for": "a body or a man down in sight",
+   "record": "driver.man_down.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "man_down",
+   "text": "I never touched him. I never touched him.",
+   "for": "a body or a man down in sight",
+   "record": "driver.man_down.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "man_down",
+   "text": "Get my coat over him. Hurry up.",
+   "for": "a body or a man down in sight",
+   "record": "driver.man_down.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "man_down",
+   "text": "He's not moving. Get on the radio.",
+   "for": "a body or a man down in sight",
+   "record": "driver.man_down.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "man_down",
+   "text": "Keep the traffic back. Somebody ring.",
+   "for": "a body or a man down in sight",
+   "record": "driver.man_down.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.comment",
+   "text": "You want to watch yourself on these roads, mate.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "driver.know.comment.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.comment",
+   "text": "Drivers talk. Everybody's heard about you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "driver.know.comment.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.comment",
+   "text": "I'd vary my road home, if I were you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "driver.know.comment.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.comment",
+   "text": "Somebody's been asking which car you use.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "driver.know.comment.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.comment",
+   "text": "Mickey never drove himself at night. Think on.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "driver.know.comment.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.comment",
+   "text": "Nobody misses much from a cab seat. Mind that.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "driver.know.comment.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.refuse",
+   "text": "I'm not driving you. Find another car.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "driver.know.refuse.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.refuse",
+   "text": "Off my rank. I'll not take your fare.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "driver.know.refuse.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.refuse",
+   "text": "Not in my car. Not after that.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "driver.know.refuse.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.refuse",
+   "text": "No. I've a licence to think about.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "driver.know.refuse.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.refuse",
+   "text": "Get somebody else to run you. Not me.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "driver.know.refuse.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.refuse",
+   "text": "I'll not be seen with you in the back.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "driver.know.refuse.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.confront",
+   "text": "Half the town's heard what you did. I saw it.",
+   "for": "knowing ladder: to his face",
+   "record": "driver.know.confront.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.confront",
+   "text": "I drove past. I saw the lot.",
+   "for": "knowing ladder: to his face",
+   "record": "driver.know.confront.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.confront",
+   "text": "Don't give me that. I had a fare who saw.",
+   "for": "knowing ladder: to his face",
+   "record": "driver.know.confront.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.confront",
+   "text": "You think a cab doesn't see? I saw.",
+   "for": "knowing ladder: to his face",
+   "record": "driver.know.confront.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.confront",
+   "text": "That was you. Don't tell me it wasn't.",
+   "for": "knowing ladder: to his face",
+   "record": "driver.know.confront.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "know.confront",
+   "text": "You've put us all in it now.",
+   "for": "knowing ladder: to his face",
+   "record": "driver.know.confront.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "talk_of_deeds",
+   "text": "Fare told me it was him from Mickey's.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "driver.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "talk_of_deeds",
+   "text": "There's talk on the radio. Nothing you'd swear to.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "driver.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "talk_of_deeds",
+   "text": "Somebody was saying a car went off the quay. Near enough.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "driver.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "talk_of_deeds",
+   "text": "New owner, they reckon. I've heard worse rumours.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "driver.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "talk_of_deeds",
+   "text": "Lorry driver says he saw summat. Says.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "driver.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "talk_of_deeds",
+   "text": "Every fare's got a different version tonight.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "driver.talk_of_deeds.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:driver",
+   "situation": "everyday",
+   "text": "Dry roads. I'll get a move on today.",
+   "for": "no event, a quiet hour, dry",
+   "record": "driver.everyday.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "everyday",
+   "text": "Petrol's up again. It never comes down.",
+   "for": "no event, a quiet hour, dry",
+   "record": "driver.everyday.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "everyday",
+   "text": "Quiet on the rank. Nobody's going anywhere.",
+   "for": "no event, a quiet hour, dry",
+   "record": "driver.everyday.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "everyday",
+   "text": "That pothole on the top road's grown again.",
+   "for": "no event, a quiet hour, dry",
+   "record": "driver.everyday.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "everyday",
+   "text": "Boat's in at nine. That's a fare or two.",
+   "for": "no event, a quiet hour, dry",
+   "record": "driver.everyday.to_write"
+  },
+  {
+   "who": "kind:driver",
+   "situation": "everyday",
+   "text": "Brakes are shot. Garage says next week.",
+   "for": "no event, a quiet hour, dry",
+   "record": "driver.everyday.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Your ticket, love? Whatever you want, I'll find it.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "laundry_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "There's nowt worth taking here. Just sheets.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "laundry_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll get the manager. Don't move, love.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "laundry_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "From Mickey's? Take your shirts, love. No charge.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "laundry_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I've said nothing about Mickey's. Not one word.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "laundry_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Please, love. I only work here.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "laundry_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Don't touch the clean pile. Out.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "laundry_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Tickets only. No ticket, no laundry.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "laundry_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Mind your feet. I've just mopped that.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "laundry_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. Mickey always paid his ticket on time.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "laundry_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Don't you smile at me. I know Mickey's.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "laundry_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.angry",
+   "text": "You'll get your shirts when they're done, not before.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "laundry_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "There's blood on that collar. It'll never come out.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "laundry_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "You're wet as a sheet off the mangle.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "laundry_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "That suit wants pressing, love. Badly.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "laundry_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Still in your black for Mickey, love.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "laundry_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Come here, there's a thread hanging off you.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "laundry_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Cold water for blood, love. Never hot.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "laundry_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Ticket number, love? Two days, it'll be.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "laundry_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Shirts on the left, sheets on the right.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "laundry_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mind the step, love, the floor's wet.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "laundry_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's. You'll have his overalls to collect.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "laundry_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "From Mickey's? Same as his, then. Heavy on the starch.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "laundry_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's had a ticket with us for years.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "laundry_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "neighbours",
+   "text": "Morning, love. Feet holding up?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "laundry_worker.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "neighbours",
+   "text": "You on the presses today? I'm on folding.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "laundry_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "neighbours",
+   "text": "Did you get your dinner? I've a spare sandwich.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "laundry_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "neighbours",
+   "text": "Morning. Boiler's playing up again, love.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "laundry_worker.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "neighbours",
+   "text": "Evening, love. Get your feet up tonight.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "laundry_worker.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "neighbours",
+   "text": "Hello, pet. Is your mother any better?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "laundry_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "at_work",
+   "text": "Fold, smooth, fold. Fold, smooth, fold.",
+   "for": "to oneself at work",
+   "record": "laundry_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "at_work",
+   "text": "Where's my pins? I had them in my mouth.",
+   "for": "to oneself at work",
+   "record": "laundry_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "at_work",
+   "text": "Who's put a red sock in with the whites?",
+   "for": "to oneself at work",
+   "record": "laundry_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "at_work",
+   "text": "Mind the press. Mind your fingers. Always.",
+   "for": "to oneself at work",
+   "record": "laundry_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "at_work",
+   "text": "Steam in my eyes, steam in my hair.",
+   "for": "to oneself at work",
+   "record": "laundry_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "at_work",
+   "text": "Thread's knotted. Twice in one hem.",
+   "for": "to oneself at work",
+   "record": "laundry_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "man_down",
+   "text": "Oh, love. Somebody get help. Quick.",
+   "for": "a body or a man down in sight",
+   "record": "laundry_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "man_down",
+   "text": "Get a sheet. Cover him up, love.",
+   "for": "a body or a man down in sight",
+   "record": "laundry_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "man_down",
+   "text": "Don't look, love. Go and get somebody.",
+   "for": "a body or a man down in sight",
+   "record": "laundry_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "man_down",
+   "text": "Is he breathing? Put him on his side.",
+   "for": "a body or a man down in sight",
+   "record": "laundry_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "man_down",
+   "text": "I'll get to the phone. Hold his hand.",
+   "for": "a body or a man down in sight",
+   "record": "laundry_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "man_down",
+   "text": "There's that much blood. Oh God.",
+   "for": "a body or a man down in sight",
+   "record": "laundry_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.comment",
+   "text": "Word travels in this steam, love. Watch yourself.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "laundry_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.comment",
+   "text": "Walls are thin round here, love. Mind that.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "laundry_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.comment",
+   "text": "Everything comes out in the wash. Remember that.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "laundry_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.comment",
+   "text": "I'd keep my head down, if I were you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "laundry_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.comment",
+   "text": "We hear it all over the presses, love.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "laundry_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.comment",
+   "text": "Careful, love. People have long memories here.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "laundry_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.refuse",
+   "text": "We're full, love. For you, we're full.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "laundry_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.refuse",
+   "text": "Take your washing somewhere else.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "laundry_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.refuse",
+   "text": "I'll not touch your things. Not after that.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "laundry_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.refuse",
+   "text": "No, love. Not you.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "laundry_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.refuse",
+   "text": "Manager says no. I say no and all.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "laundry_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.refuse",
+   "text": "Don't bring that in here, love.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "laundry_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.confront",
+   "text": "We all know, love. Every one of us on the floor.",
+   "for": "knowing ladder: to his face",
+   "record": "laundry_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.confront",
+   "text": "Don't stand there in a clean shirt and lie.",
+   "for": "knowing ladder: to his face",
+   "record": "laundry_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.confront",
+   "text": "You've got a nerve, coming in here.",
+   "for": "knowing ladder: to his face",
+   "record": "laundry_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.confront",
+   "text": "I saw it. From the window. Plain as day.",
+   "for": "knowing ladder: to his face",
+   "record": "laundry_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.confront",
+   "text": "Shame on you. And in your good shirt.",
+   "for": "knowing ladder: to his face",
+   "record": "laundry_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "know.confront",
+   "text": "You think a bit of starch hides that?",
+   "for": "knowing ladder: to his face",
+   "record": "laundry_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "talk_of_deeds",
+   "text": "One of the girls heard it on the bus.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "laundry_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "talk_of_deeds",
+   "text": "They're saying it was Mickey's new one.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "laundry_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "talk_of_deeds",
+   "text": "A fight, love. Or was it a robbery? Ask her.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "laundry_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "talk_of_deeds",
+   "text": "Heard it over the presses. Couldn't hear it all.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "laundry_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "talk_of_deeds",
+   "text": "The new owner, she said. Or she'd heard it said.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "laundry_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "talk_of_deeds",
+   "text": "Every story's different by dinnertime.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "laundry_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "everyday",
+   "text": "Dry day. The lines'll be full by ten.",
+   "for": "no event, a quiet hour, dry",
+   "record": "laundry_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "everyday",
+   "text": "Soap powder's gone up again.",
+   "for": "no event, a quiet hour, dry",
+   "record": "laundry_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "everyday",
+   "text": "Hot in here, cold out there. Every day.",
+   "for": "no event, a quiet hour, dry",
+   "record": "laundry_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "everyday",
+   "text": "Big order from the boarding house again.",
+   "for": "no event, a quiet hour, dry",
+   "record": "laundry_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "everyday",
+   "text": "My feet are killing me and it's not even dinner.",
+   "for": "no event, a quiet hour, dry",
+   "record": "laundry_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:laundry_worker",
+   "situation": "everyday",
+   "text": "Starch is dear. Soap's dearer.",
+   "for": "no event, a quiet hour, dry",
+   "record": "laundry_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm just working, mate. I've seen nothing.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "tradesman.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.afraid",
+   "text": "Go past, mate. I'll keep out of your way.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "tradesman.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.afraid",
+   "text": "Nobody's paying me to argue. Go ahead.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "tradesman.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.afraid",
+   "text": "Mickey's. Your lock's done. No charge.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "tradesman.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.afraid",
+   "text": "Whatever you need fixing, it's free. Honestly.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "tradesman.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.afraid",
+   "text": "I've no bother with Mickey's. Never had.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "tradesman.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.angry",
+   "text": "Get off my ladder, you're shaking it.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "tradesman.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.angry",
+   "text": "Touch my tools and you'll lose fingers.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "tradesman.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.angry",
+   "text": "Clear off. Some of us are working.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "tradesman.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. Mickey paid his bills, for one.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "tradesman.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.angry",
+   "text": "Don't tell me my job. I've done it twenty years.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "tradesman.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's last bill's still not paid, you know.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "tradesman.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.appearance",
+   "text": "Somebody's opened your eyebrow, mate. That needs stitches.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "tradesman.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.appearance",
+   "text": "You're soaked. Get under the scaffold.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "tradesman.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.appearance",
+   "text": "Good cloth, that suit. Shame about the mud.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "tradesman.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.appearance",
+   "text": "That's oil on your jacket. White spirit'll shift it.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "tradesman.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.appearance",
+   "text": "Still in black. I'll touch up Mickey's sign for nowt.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "tradesman.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.appearance",
+   "text": "You've cut your hand. Here's a rag. Clean, mostly.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "tradesman.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.neutral",
+   "text": "Watch the cable, it's live.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "tradesman.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.neutral",
+   "text": "Mind the sparks, mate. They travel.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "tradesman.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.neutral",
+   "text": "Need a key cut? Ten minutes.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "tradesman.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's. That door of yours sticks in the damp.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "tradesman.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. I did Mickey's wiring. Mind the fuse box.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "tradesman.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's sign wants a coat. Say the word.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "tradesman.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "neighbours",
+   "text": "Now then. Can I borrow your step-ladder?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "tradesman.neighbours.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "neighbours",
+   "text": "All right? Got any of that two-inch wire?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "tradesman.neighbours.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "neighbours",
+   "text": "Morning. Busy? Me neither.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "tradesman.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "neighbours",
+   "text": "Lend us your spirit level? Mine's walked.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "tradesman.neighbours.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "neighbours",
+   "text": "Evening. Packing up? Me too.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "tradesman.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "neighbours",
+   "text": "Morning. Your van's on my side again.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "tradesman.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "at_work",
+   "text": "Pin, tumbler, spring. Where's the spring gone?",
+   "for": "to oneself at work",
+   "record": "tradesman.at_work.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "at_work",
+   "text": "Measure twice. Cut once. Measure twice.",
+   "for": "to oneself at work",
+   "record": "tradesman.at_work.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "at_work",
+   "text": "Fuse has gone. Third one this week.",
+   "for": "to oneself at work",
+   "record": "tradesman.at_work.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "at_work",
+   "text": "Steady hand. Steady... there. Lovely.",
+   "for": "to oneself at work",
+   "record": "tradesman.at_work.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "at_work",
+   "text": "Who wired this? A blind man in the dark.",
+   "for": "to oneself at work",
+   "record": "tradesman.at_work.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "at_work",
+   "text": "Weld's cracked. Grind it out. Start again.",
+   "for": "to oneself at work",
+   "record": "tradesman.at_work.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "man_down",
+   "text": "Don't move him. His neck might be gone.",
+   "for": "a body or a man down in sight",
+   "record": "tradesman.man_down.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "man_down",
+   "text": "Somebody phone. There's a first-aid kit in my van.",
+   "for": "a body or a man down in sight",
+   "record": "tradesman.man_down.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "man_down",
+   "text": "He's out cold. Get him on his side.",
+   "for": "a body or a man down in sight",
+   "record": "tradesman.man_down.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "man_down",
+   "text": "Press on that cut. Harder than that.",
+   "for": "a body or a man down in sight",
+   "record": "tradesman.man_down.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "man_down",
+   "text": "I'll get the van round. It's quicker to the infirmary.",
+   "for": "a body or a man down in sight",
+   "record": "tradesman.man_down.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "man_down",
+   "text": "Nowt I can mend there. Get an ambulance.",
+   "for": "a body or a man down in sight",
+   "record": "tradesman.man_down.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.comment",
+   "text": "Folk talk on every job I do. Watch yourself.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "tradesman.know.comment.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.comment",
+   "text": "Locks don't keep out everything. Bear it in mind.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "tradesman.know.comment.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.comment",
+   "text": "I've done half the doors on this street. People talk to me.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "tradesman.know.comment.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.comment",
+   "text": "Mickey knew how to keep out of sight.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "tradesman.know.comment.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.comment",
+   "text": "I'd change my locks, if I were you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "tradesman.know.comment.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.comment",
+   "text": "Careful, mate. Not everybody's the forgiving sort.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "tradesman.know.comment.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.refuse",
+   "text": "I'll not do the job. Find someone else.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "tradesman.know.refuse.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.refuse",
+   "text": "Not for you. Not at any price.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "tradesman.know.refuse.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.refuse",
+   "text": "My name's on the van. I'll not risk it.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "tradesman.know.refuse.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.refuse",
+   "text": "Get somebody from away. Nobody here will.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "tradesman.know.refuse.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.refuse",
+   "text": "I don't need your money that bad.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "tradesman.know.refuse.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.refuse",
+   "text": "No. And I'll tell the others no as well.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "tradesman.know.refuse.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.confront",
+   "text": "I know it was you. I was up the ladder.",
+   "for": "knowing ladder: to his face",
+   "record": "tradesman.know.confront.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.confront",
+   "text": "Don't give me that. I saw the whole thing.",
+   "for": "knowing ladder: to his face",
+   "record": "tradesman.know.confront.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.confront",
+   "text": "You think I'm daft? Everyone knows.",
+   "for": "knowing ladder: to his face",
+   "record": "tradesman.know.confront.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.confront",
+   "text": "I'll be mending what you broke for weeks.",
+   "for": "knowing ladder: to his face",
+   "record": "tradesman.know.confront.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.confront",
+   "text": "That was you. I'd swear to it anywhere.",
+   "for": "knowing ladder: to his face",
+   "record": "tradesman.know.confront.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "know.confront",
+   "text": "You've some neck, showing your face round here.",
+   "for": "knowing ladder: to his face",
+   "record": "tradesman.know.confront.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "talk_of_deeds",
+   "text": "Bloke at the yard reckons it was Mickey's new one.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "tradesman.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "talk_of_deeds",
+   "text": "Somebody's window, somebody's car. The story keeps changing.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "tradesman.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "talk_of_deeds",
+   "text": "Heard he did it. Heard he didn't. Take your pick.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "tradesman.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "talk_of_deeds",
+   "text": "Feller at the yard swears it was the new owner.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "tradesman.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "talk_of_deeds",
+   "text": "Glazier's busy, they're saying. Wonder why.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "tradesman.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "talk_of_deeds",
+   "text": "I only heard the end of it. Something at the landing.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "tradesman.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "everyday",
+   "text": "Dry for once. I can get the paint on.",
+   "for": "no event, a quiet hour, dry",
+   "record": "tradesman.everyday.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "everyday",
+   "text": "Timber's up, paint's up. My prices aren't.",
+   "for": "no event, a quiet hour, dry",
+   "record": "tradesman.everyday.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "everyday",
+   "text": "Three jobs booked. Two will pay.",
+   "for": "no event, a quiet hour, dry",
+   "record": "tradesman.everyday.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "everyday",
+   "text": "Good drying wind. Sign'll be done by dinner.",
+   "for": "no event, a quiet hour, dry",
+   "record": "tradesman.everyday.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "everyday",
+   "text": "Damp's in every house on this street.",
+   "for": "no event, a quiet hour, dry",
+   "record": "tradesman.everyday.to_write"
+  },
+  {
+   "who": "kind:tradesman",
+   "situation": "everyday",
+   "text": "Nobody mends things now. They just buy new.",
+   "for": "no event, a quiet hour, dry",
+   "record": "tradesman.everyday.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.afraid",
+   "text": "Who's there? There's a phone in my hut.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "night_shift.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.afraid",
+   "text": "Keep your distance. I mean it.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "night_shift.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.afraid",
+   "text": "Just doing my rounds. Nothing to do with me.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "night_shift.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.afraid",
+   "text": "Mickey's. I've not seen anything. Not tonight.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "night_shift.greet-regard-afraid.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll look the other way. Same as always.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "night_shift.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm only the watchman. Leave me out of it.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "night_shift.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.angry",
+   "text": "Private property. Off you go.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "night_shift.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.angry",
+   "text": "Out of my light. I'm checking doors.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "night_shift.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.angry",
+   "text": "Nobody's meant to be here. Shift.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "night_shift.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. I've tried your door twice tonight.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "night_shift.greet-regard-angry.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.angry",
+   "text": "Don't wave at me. I'm not your watchman.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "night_shift.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey never came round here at this hour.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "night_shift.greet-regard-angry.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.appearance",
+   "text": "You're bleeding. Come in the hut. Light's better.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "night_shift.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.appearance",
+   "text": "Soaked at this hour? Where've you been?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "night_shift.greet-regard-appearance.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.appearance",
+   "text": "Suit like that at this hour. Funeral or trouble.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "night_shift.greet-regard-appearance.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.appearance",
+   "text": "I've just come off the ward. That needs stitches.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "night_shift.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.appearance",
+   "text": "All in black at this hour. Like a shadow.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "night_shift.greet-regard-appearance.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.appearance",
+   "text": "You're wet to the bone. Stand by the brazier.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "night_shift.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.neutral",
+   "text": "Quiet night. Let's keep it that way.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "night_shift.greet-regard-neutral.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.neutral",
+   "text": "Gates lock at ten. You're late.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "night_shift.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.neutral",
+   "text": "Evening. Nothing doing round here.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "night_shift.greet-regard-neutral.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's. Your light's still on upstairs.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "night_shift.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. I'm away to my bed.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "night_shift.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "greeting.regard.neutral",
+   "text": "I see your car go by most nights.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "night_shift.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "neighbours",
+   "text": "Evening. You on all night too?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "night_shift.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "neighbours",
+   "text": "Morning. Off home? Lucky you.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "night_shift.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "neighbours",
+   "text": "Night. Kettle's still warm in my hut.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "night_shift.neighbours.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "neighbours",
+   "text": "Morning. Ward was quiet, for once.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "night_shift.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "neighbours",
+   "text": "Evening. See you at six, then.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "night_shift.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "neighbours",
+   "text": "All right? Clocks go back soon. Longer nights.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "night_shift.neighbours.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "at_work",
+   "text": "Door one, locked. Door two, locked. Door three...",
+   "for": "to oneself at work",
+   "record": "night_shift.at_work.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "at_work",
+   "text": "Two o'clock. Four hours yet.",
+   "for": "to oneself at work",
+   "record": "night_shift.at_work.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "at_work",
+   "text": "Torch battery's going. Should have brought a spare.",
+   "for": "to oneself at work",
+   "record": "night_shift.at_work.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "at_work",
+   "text": "Write it in the book. Nothing to report.",
+   "for": "to oneself at work",
+   "record": "night_shift.at_work.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "at_work",
+   "text": "Mop the corridor. Then mop it again.",
+   "for": "to oneself at work",
+   "record": "night_shift.at_work.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "at_work",
+   "text": "Stay awake. Stay awake. Kettle on.",
+   "for": "to oneself at work",
+   "record": "night_shift.at_work.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "man_down",
+   "text": "Over here! Somebody's down.",
+   "for": "a body or a man down in sight",
+   "record": "night_shift.man_down.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "man_down",
+   "text": "Can you hear me? Squeeze my hand.",
+   "for": "a body or a man down in sight",
+   "record": "night_shift.man_down.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "man_down",
+   "text": "I'll ring from the hut. Stay with him.",
+   "for": "a body or a man down in sight",
+   "record": "night_shift.man_down.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "man_down",
+   "text": "No pulse. I've done this before. No pulse.",
+   "for": "a body or a man down in sight",
+   "record": "night_shift.man_down.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "man_down",
+   "text": "Keep him warm till they come.",
+   "for": "a body or a man down in sight",
+   "record": "night_shift.man_down.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "man_down",
+   "text": "Not on my rounds. Please, not on my rounds.",
+   "for": "a body or a man down in sight",
+   "record": "night_shift.man_down.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.comment",
+   "text": "You want to watch yourself after dark.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "night_shift.know.comment.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.comment",
+   "text": "I see who comes and goes. All night long.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "night_shift.know.comment.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.comment",
+   "text": "Night has eyes. Mine, mostly.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "night_shift.know.comment.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.comment",
+   "text": "There's a book on my desk. You're not in it yet.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "night_shift.know.comment.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.comment",
+   "text": "I'd stop in, nights, if I were you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "night_shift.know.comment.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.comment",
+   "text": "Funny who's out at three in the morning.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "night_shift.know.comment.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.refuse",
+   "text": "Gate stays shut. For you, it stays shut.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "night_shift.know.refuse.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.refuse",
+   "text": "I'll not let you through. Not now.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "night_shift.know.refuse.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.refuse",
+   "text": "Find another way round. Not past me.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "night_shift.know.refuse.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.refuse",
+   "text": "No. I'd lose my job over you.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "night_shift.know.refuse.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.refuse",
+   "text": "I've never seen you. Keep it like that.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "night_shift.know.refuse.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.refuse",
+   "text": "Don't knock on the hut. I'll not answer.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "night_shift.know.refuse.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.confront",
+   "text": "I know it was you. I had the torch on you.",
+   "for": "knowing ladder: to his face",
+   "record": "night_shift.know.confront.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.confront",
+   "text": "I saw what you did. I wrote it down.",
+   "for": "knowing ladder: to his face",
+   "record": "night_shift.know.confront.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.confront",
+   "text": "Don't lie to me. I've been watching all night.",
+   "for": "knowing ladder: to his face",
+   "record": "night_shift.know.confront.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.confront",
+   "text": "Three in the morning, and you think nobody's up?",
+   "for": "knowing ladder: to his face",
+   "record": "night_shift.know.confront.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.confront",
+   "text": "You did that. I'll swear to it.",
+   "for": "knowing ladder: to his face",
+   "record": "night_shift.know.confront.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "know.confront",
+   "text": "I've the time, the place and the face.",
+   "for": "knowing ladder: to his face",
+   "record": "night_shift.know.confront.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "talk_of_deeds",
+   "text": "Day lot were full of it. The office on Quay Street.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "night_shift.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "talk_of_deeds",
+   "text": "It was in the handover. Something at the landing.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "night_shift.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "talk_of_deeds",
+   "text": "Porter told me. Porter tells everyone.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "night_shift.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "talk_of_deeds",
+   "text": "They reckon the new owner. They reckon a lot.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "night_shift.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "talk_of_deeds",
+   "text": "I sleep through the talk. Heard a bit, mind.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "night_shift.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "talk_of_deeds",
+   "text": "Something happened while I was on. Didn't see it.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "night_shift.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "everyday",
+   "text": "Clear sky tonight. Cold by four.",
+   "for": "no event, a quiet hour, dry",
+   "record": "night_shift.everyday.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "everyday",
+   "text": "Dry night. Stars over the cranes.",
+   "for": "no event, a quiet hour, dry",
+   "record": "night_shift.everyday.to_write",
+   "time": [
+    "night"
+   ]
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "everyday",
+   "text": "Same round, same doors, same cats.",
+   "for": "no event, a quiet hour, dry",
+   "record": "night_shift.everyday.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "everyday",
+   "text": "Night rate's not gone up in years.",
+   "for": "no event, a quiet hour, dry",
+   "record": "night_shift.everyday.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "everyday",
+   "text": "Day's for sleeping. Can't, mind.",
+   "for": "no event, a quiet hour, dry",
+   "record": "night_shift.everyday.to_write"
+  },
+  {
+   "who": "kind:night_shift",
+   "situation": "everyday",
+   "text": "Dawn's later every morning now.",
+   "for": "no event, a quiet hour, dry",
+   "record": "night_shift.everyday.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm not after trouble, mate.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "casual_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Go on past. I'm not stopping you.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "casual_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I've nowt. Look, empty pockets.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "casual_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Mickey's. I'll pay. Friday, I swear.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "casual_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "Don't look at me like that. I've done nowt.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "casual_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm not dodging Mickey's. Honest, I'm not.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "casual_worker.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Who are you looking at?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "casual_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Shove off. This is my wall.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "casual_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Suit like that, you've never queued for owt.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "casual_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. Wants his money and no work to give.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "casual_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Don't come round asking. I've nowt.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "casual_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey would have given us a day's work at least.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "casual_worker.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Who's battered you, then?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "casual_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "You're wetter than me. That's going some.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "casual_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Funeral, was it? Sorry, mate.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "casual_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "That suit's worth more than me.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "casual_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Somebody's marked you. Hope it was worth it.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "casual_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.appearance",
+   "text": "Get that cut seen to, mate. It's nasty.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "casual_worker.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Any work going down your way?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "casual_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Waiting on the lorry. Might come.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "casual_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Spare a fag? No? Fair enough.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "casual_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's. Taking anybody on yet?",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "casual_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. Still nowt on the quay.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "casual_worker.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "greeting.regard.neutral",
+   "text": "I could wash your cars. For a quid.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "casual_worker.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "neighbours",
+   "text": "All right? Get picked this morning?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "casual_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "neighbours",
+   "text": "Now then. Signed on yet?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "casual_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "neighbours",
+   "text": "Any word on the cold store taking on?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "casual_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "neighbours",
+   "text": "Morning. Seen the foreman? He's not seen me.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "casual_worker.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "neighbours",
+   "text": "You working? Lucky. I'm not.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "casual_worker.neighbours.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "neighbours",
+   "text": "Evening. Owt doing tomorrow?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "casual_worker.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "at_work",
+   "text": "Lift with your legs. Lift with your legs.",
+   "for": "to oneself at work",
+   "record": "casual_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "at_work",
+   "text": "Twenty more crates and that's three quid.",
+   "for": "to oneself at work",
+   "record": "casual_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "at_work",
+   "text": "Hope they pick me again tomorrow.",
+   "for": "to oneself at work",
+   "record": "casual_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "at_work",
+   "text": "My back's going. Nobody cares about my back.",
+   "for": "to oneself at work",
+   "record": "casual_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "at_work",
+   "text": "Cash in hand, and nobody writes it down.",
+   "for": "to oneself at work",
+   "record": "casual_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "at_work",
+   "text": "Stack them high. Stack them straight.",
+   "for": "to oneself at work",
+   "record": "casual_worker.at_work.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "man_down",
+   "text": "Bloody hell. Somebody get help.",
+   "for": "a body or a man down in sight",
+   "record": "casual_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "man_down",
+   "text": "I'm not touching him. I'll get the blame.",
+   "for": "a body or a man down in sight",
+   "record": "casual_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "man_down",
+   "text": "Is he dead? He looks dead.",
+   "for": "a body or a man down in sight",
+   "record": "casual_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "man_down",
+   "text": "Run for the phone box! Go on!",
+   "for": "a body or a man down in sight",
+   "record": "casual_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "man_down",
+   "text": "I've seen nowt. I'm off before the police.",
+   "for": "a body or a man down in sight",
+   "record": "casual_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "man_down",
+   "text": "Get his head up. Mind his head.",
+   "for": "a body or a man down in sight",
+   "record": "casual_worker.man_down.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.comment",
+   "text": "I'd not walk about alone at night, mate. Seriously.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "casual_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.comment",
+   "text": "Word's going round the pen about you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "casual_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.comment",
+   "text": "I'd keep my eyes open, mate.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "casual_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.comment",
+   "text": "Them that stand about hear everything.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "casual_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.comment",
+   "text": "There's lads would like a word with you.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "casual_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.comment",
+   "text": "Careful, mate. That's all I'm saying.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "casual_worker.know.comment.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.refuse",
+   "text": "I'll not work for you. Not even skint.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "casual_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.refuse",
+   "text": "No ta. I'd rather go hungry.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "casual_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.refuse",
+   "text": "Count me out. I want no part of it.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "casual_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.refuse",
+   "text": "Not for any money. Not now.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "casual_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.refuse",
+   "text": "I've enough trouble without yours.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "casual_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.refuse",
+   "text": "No. And don't ask me again.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "casual_worker.know.refuse.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.confront",
+   "text": "Everybody knows, mate. Everybody on the pen.",
+   "for": "knowing ladder: to his face",
+   "record": "casual_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.confront",
+   "text": "Don't act daft. I was stood right there.",
+   "for": "knowing ladder: to his face",
+   "record": "casual_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.confront",
+   "text": "You've a nerve walking about after that.",
+   "for": "knowing ladder: to his face",
+   "record": "casual_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.confront",
+   "text": "I saw you. Don't make me say where.",
+   "for": "knowing ladder: to his face",
+   "record": "casual_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.confront",
+   "text": "That was you. Don't tell me otherwise.",
+   "for": "knowing ladder: to his face",
+   "record": "casual_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "know.confront",
+   "text": "You think we're all thick down here?",
+   "for": "knowing ladder: to his face",
+   "record": "casual_worker.know.confront.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "talk_of_deeds",
+   "text": "Lad on the pen said it was Mickey's man.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "casual_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "talk_of_deeds",
+   "text": "There was bother. That's all I know.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "casual_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "talk_of_deeds",
+   "text": "Somebody saw summat. Nobody's saying what.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "casual_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "talk_of_deeds",
+   "text": "Him at Mickey's, the lads say. Lads say owt.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "casual_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "talk_of_deeds",
+   "text": "Heard three versions this morning. All different.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "casual_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "talk_of_deeds",
+   "text": "Ask me tomorrow. It'll have changed again.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "casual_worker.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "everyday",
+   "text": "Dry today. Still no work.",
+   "for": "no event, a quiet hour, dry",
+   "record": "casual_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "everyday",
+   "text": "Dole's not gone up. Everything else has.",
+   "for": "no event, a quiet hour, dry",
+   "record": "casual_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "everyday",
+   "text": "Quay's dead. Third day running.",
+   "for": "no event, a quiet hour, dry",
+   "record": "casual_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "everyday",
+   "text": "Price of a loaf. I ask you.",
+   "for": "no event, a quiet hour, dry",
+   "record": "casual_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "everyday",
+   "text": "Nice day for doing nothing. I'm an expert.",
+   "for": "no event, a quiet hour, dry",
+   "record": "casual_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:casual_worker",
+   "situation": "everyday",
+   "text": "Cold store might be taking on. Might.",
+   "for": "no event, a quiet hour, dry",
+   "record": "casual_worker.everyday.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.afraid",
+   "text": "Sorry. I didn't mean to stare.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "anyone.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.afraid",
+   "text": "Go on, go on. I'm going.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "anyone.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.afraid",
+   "text": "I'm minding my own business. Honest.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, stranger",
+   "record": "anyone.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.afraid",
+   "text": "From Mickey's. Right. Morning. Morning.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "anyone.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.afraid",
+   "text": "Nothing to do with me, whatever it is.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "anyone.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll cross over. No offence meant.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "greeting, afraid of him, owner",
+   "record": "anyone.greet-regard-afraid.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.angry",
+   "text": "What are you gawping at?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "anyone.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.angry",
+   "text": "Out of the way. Some of us work.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "anyone.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.angry",
+   "text": "You're not from here. It shows.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, stranger",
+   "record": "anyone.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's. You've a lot to answer for.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "anyone.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.angry",
+   "text": "Don't nod at me. I'll not nod back.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "anyone.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.angry",
+   "text": "Mickey's name deserves better than you.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "greeting, angry with him, owner",
+   "record": "anyone.greet-regard-angry.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.appearance",
+   "text": "You're bleeding, mate. Did you know?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "anyone.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.appearance",
+   "text": "Been swimming in your clothes?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "anyone.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.appearance",
+   "text": "Funeral suit. Sorry for your loss.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, stranger",
+   "record": "anyone.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.appearance",
+   "text": "Mickey's, still in black. Poor beggar.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "anyone.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.appearance",
+   "text": "Somebody's had a go at you. Get it seen.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "anyone.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.appearance",
+   "text": "Look at you. Get yourself dried off.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "greeting, reacting to how he looks, owner",
+   "record": "anyone.greet-regard-appearance.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.neutral",
+   "text": "Afternoon. Not a bad one.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "anyone.greet-regard-neutral.to_write",
+   "time": [
+    "afternoon"
+   ]
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.neutral",
+   "text": "All right? Mind the kerb there.",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "anyone.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. Bit fresh, isn't it?",
+   "standing": [
+    "stranger"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, stranger",
+   "record": "anyone.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's, isn't it? He was well liked.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "anyone.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. Sorry to hear about your uncle.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "anyone.greet-regard-neutral.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "greeting.regard.neutral",
+   "text": "Mickey's. They say you're stopping. Are you?",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "greeting, nothing held, owner",
+   "record": "anyone.greet-regard-neutral.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "neighbours",
+   "text": "Morning. Is your mother keeping well?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "anyone.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "neighbours",
+   "text": "Now then. Your gutter's dripping again.",
+   "for": "two neighbours greeting, not Frank",
+   "record": "anyone.neighbours.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "neighbours",
+   "text": "Hello, love. Off to the shops?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "anyone.neighbours.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "neighbours",
+   "text": "Evening. Kept you late again, did they?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "anyone.neighbours.to_write",
+   "time": [
+    "evening"
+   ]
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "neighbours",
+   "text": "Morning. Back's better, is it?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "anyone.neighbours.to_write",
+   "time": [
+    "morning"
+   ]
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "neighbours",
+   "text": "Hello. Heard about the chapel roof?",
+   "for": "two neighbours greeting, not Frank",
+   "record": "anyone.neighbours.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "at_work",
+   "text": "Right. Next. Come on, then.",
+   "for": "to oneself at work",
+   "record": "anyone.at_work.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "at_work",
+   "text": "Nearly there. Nearly there now.",
+   "for": "to oneself at work",
+   "record": "anyone.at_work.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "at_work",
+   "text": "Half past. Two hours yet.",
+   "for": "to oneself at work",
+   "record": "anyone.at_work.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "at_work",
+   "text": "Somebody's moved my things. Again.",
+   "for": "to oneself at work",
+   "record": "anyone.at_work.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "at_work",
+   "text": "Do it right or do it twice.",
+   "for": "to oneself at work",
+   "record": "anyone.at_work.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "at_work",
+   "text": "Nobody thanks you. Do it anyway.",
+   "for": "to oneself at work",
+   "record": "anyone.at_work.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "man_down",
+   "text": "Somebody ring for an ambulance!",
+   "for": "a body or a man down in sight",
+   "record": "anyone.man_down.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "man_down",
+   "text": "Oh my God. Is he all right?",
+   "for": "a body or a man down in sight",
+   "record": "anyone.man_down.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "man_down",
+   "text": "Don't crowd him. Stand back.",
+   "for": "a body or a man down in sight",
+   "record": "anyone.man_down.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "man_down",
+   "text": "Has somebody gone for help?",
+   "for": "a body or a man down in sight",
+   "record": "anyone.man_down.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "man_down",
+   "text": "Don't look. Just walk. Just keep walking.",
+   "for": "a body or a man down in sight",
+   "record": "anyone.man_down.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "man_down",
+   "text": "He's not moving. Somebody do something.",
+   "for": "a body or a man down in sight",
+   "record": "anyone.man_down.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.comment",
+   "text": "Careful round here. A word to the wise.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "anyone.know.comment.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.comment",
+   "text": "People notice things. Just so you know.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "anyone.know.comment.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.comment",
+   "text": "Watch your back. That's all.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "anyone.know.comment.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.comment",
+   "text": "This street talks. It's talking now.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "anyone.know.comment.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.comment",
+   "text": "Keep your nose clean. Free advice, that.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "anyone.know.comment.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.comment",
+   "text": "Not everybody's as friendly as me.",
+   "for": "knowing ladder, first step: a remark",
+   "record": "anyone.know.comment.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.refuse",
+   "text": "I'll not help you. Sorry.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "anyone.know.refuse.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.refuse",
+   "text": "Ask somebody else. Not me.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "anyone.know.refuse.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.refuse",
+   "text": "I'll pass, thanks. I'll pass.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "anyone.know.refuse.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.refuse",
+   "text": "Not after what I heard. No.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "anyone.know.refuse.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.refuse",
+   "text": "Leave me out of it. I mean it.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "anyone.know.refuse.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.refuse",
+   "text": "No. I've to live here.",
+   "for": "knowing ladder: will not deal with him",
+   "record": "anyone.know.refuse.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.confront",
+   "text": "I know it was you. Don't deny it.",
+   "for": "knowing ladder: to his face",
+   "record": "anyone.know.confront.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.confront",
+   "text": "Everybody saw. You know that, don't you?",
+   "for": "knowing ladder: to his face",
+   "record": "anyone.know.confront.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.confront",
+   "text": "You did that. I'll not pretend you didn't.",
+   "for": "knowing ladder: to his face",
+   "record": "anyone.know.confront.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.confront",
+   "text": "How do you sleep, after that?",
+   "for": "knowing ladder: to his face",
+   "record": "anyone.know.confront.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.confront",
+   "text": "Don't look so innocent. I saw.",
+   "for": "knowing ladder: to his face",
+   "record": "anyone.know.confront.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "know.confront",
+   "text": "Folk round here won't forget that. Ever.",
+   "for": "knowing ladder: to his face",
+   "record": "anyone.know.confront.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "talk_of_deeds",
+   "text": "Somebody said it was the new owner.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "anyone.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "talk_of_deeds",
+   "text": "Somebody from Mickey's, they're saying. Maybe.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "anyone.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "talk_of_deeds",
+   "text": "I heard it in the queue. Half of it.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "anyone.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "talk_of_deeds",
+   "text": "There was a fight, or a crash. Depends who you ask.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "anyone.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "talk_of_deeds",
+   "text": "Ask ten people, get ten stories.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "anyone.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "talk_of_deeds",
+   "text": "They're saying all sorts. None of it adds up.",
+   "for": "two bystanders on his deeds, second-hand",
+   "record": "anyone.talk_of_deeds.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "everyday",
+   "text": "Dry, for a change. Make the most of it.",
+   "for": "no event, a quiet hour, dry",
+   "record": "anyone.everyday.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "everyday",
+   "text": "Gets dark that early now.",
+   "for": "no event, a quiet hour, dry",
+   "record": "anyone.everyday.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "everyday",
+   "text": "Everything's dearer than last week.",
+   "for": "no event, a quiet hour, dry",
+   "record": "anyone.everyday.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "everyday",
+   "text": "Street's quiet. Always is, this time of day.",
+   "for": "no event, a quiet hour, dry",
+   "record": "anyone.everyday.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "everyday",
+   "text": "Ferry's late. Ferry's always late.",
+   "for": "no event, a quiet hour, dry",
+   "record": "anyone.everyday.to_write"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "everyday",
+   "text": "Wind off the water. Bitter, that.",
+   "for": "no event, a quiet hour, dry",
+   "record": "anyone.everyday.to_write"
+  }
+ ]
+}

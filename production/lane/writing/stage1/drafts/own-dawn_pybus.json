@@ -1,0 +1,196 @@
+{
+ "unit": "own-dawn_pybus",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "dawn_pybus",
+   "situation": "greeting.stranger",
+   "text": "Sorry. You're not number six, are you? Nobody ever is.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger on her rent round"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "greeting.owner",
+   "text": "Sorry about your uncle. Eighteen pound, Friday at eleven. Sorry, I have to say both.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting once she knows who he is"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "greeting.owner",
+   "text": "D.P. in your rent book. That's me. Dawn.",
+   "standing": [
+    "owner"
+   ],
+   "for": "on Quay Street"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.neutral",
+   "text": "I'm not here for you till Friday. You can breathe.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "neutral"
+   ],
+   "for": "on her Quay Street round, Monday to Thursday"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll do your side of the street last. Or tomorrow.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.angry",
+   "text": "I've said sorry to you once. That's your lot.",
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with him"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "greeting.regard.appearance",
+   "text": "Oh. You're bleeding. I'll not write that down. Sorry.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is bloodied"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "everyday",
+   "text": "I only collect it. Mr Askew counts it. Mr Agar I've never seen.",
+   "for": "her work"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "everyday",
+   "text": "Folk see a clipboard and think poll tax. It's only rent.",
+   "for": "the doors, this year"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "at_work",
+   "text": "Number four, not in. Number six, not in. Number two, watching through the net.",
+   "time": [
+    "morning"
+   ],
+   "for": "to herself, on Quay Street's west side"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "at_work",
+   "text": "Sorry. Sorry. Sorry. Why am I saying it to a door?",
+   "for": "to herself, at a door nobody answers"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "in_rain",
+   "text": "Book's wet. Half of Chapel Lane's run into the other half.",
+   "weather": [
+    "rain"
+   ],
+   "for": "raining on her round"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "bumped",
+   "text": "Sorry! That was you, wasn't it. Sorry anyway.",
+   "for": "he walks into her"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "after_deed",
+   "text": "You gave somebody time, I heard. I'm not allowed to.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "mercy",
+   "for": "a debt let stand"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "crime_face",
+   "text": "I wasn't here. I'm writing myself down as not in.",
+   "for": "a deed seen on her round"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "ask",
+   "text": "By eleven, Friday. Mr Askew looks at his watch. Then at me.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the rent, Friday at the counter"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "refuse",
+   "text": "I can't give you till Monday. I can't give anybody anything.",
+   "standing": [
+    "owner"
+   ],
+   "for": "asked for time on the rent"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "refuse",
+   "text": "I can't say what anybody pays. That book's about all they've got.",
+   "for": "asked what somebody's rent is"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "gossip",
+   "text": "Same landlord's name on more books every month. I write them out.",
+   "for": "holds: Agar's agents buying up the street"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "gossip",
+   "text": "Julie Kettlewell's on my Chapel Lane book. I've stopped knocking loud.",
+   "for": "holds: Julie short of her rent"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "gossip",
+   "text": "Sheila's paid Mickey's rent three weeks from a tin. Never late.",
+   "standing": [
+    "owner"
+   ],
+   "for": "week one; holds: the three weeks since Mickey died"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "farewell",
+   "text": "Right. I'll leave you be. It's more than the landlord will.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a talk ends"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "farewell",
+   "text": "I'd best get on. Four more doors to not answer.",
+   "for": "a talk ends on her round"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "farewell",
+   "text": "Sorry to have kept you. I haven't, have I. Sorry.",
+   "for": "a talk ends"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "unit": "own-shaun_hewson",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "shaun_hewson",
+   "situation": "greeting.owner",
+   "text": "Both halves. I've not forgot. I counted the letters.",
+   "standing": [
+    "owner"
+   ],
+   "for": "after Monday, when he was given the whole name off the pavement"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "greeting.owner",
+   "text": "Seven letters over your door. Only the Y's still trying.",
+   "standing": [
+    "owner"
+   ],
+   "for": "from the ladder; Mickey's sign"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.neutral",
+   "text": "Stand there a second. Is that level? Be honest.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "from the ladder, setting out a line"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.afraid",
+   "text": "I put up what I'm told. Then I come down.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.angry",
+   "text": "Carry on. I'll spell you wrong on your own board.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with him"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.appearance",
+   "text": "That red's not paint. I know my reds.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is bloodied"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.appearance",
+   "text": "Mickey's coat. Old board, fresh coat. I know the job.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is in Mickey's coat"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Chandler's has the best S on the Hook. Nobody's dared touch it.",
+   "for": "the parade's lettering"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Peart's apostrophe was done in a hurry. I see it every morning.",
+   "for": "the parade's lettering"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Gordon chalks that board like a man in mittens. I've offered.",
+   "for": "the chalk board at the landing"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Your envelope was typed. Nobody types good news.",
+   "standing": [
+    "owner"
+   ],
+   "for": "what he noticed on Monday morning"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "at_work",
+   "text": "Thick down, thin up. Don't breathe on the curve.",
+   "for": "to himself, lettering"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "at_work",
+   "text": "Out goes another name. One coat never hides them.",
+   "time": [
+    "morning"
+   ],
+   "for": "to himself, painting out the name over the empty unit"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "in_rain",
+   "text": "Can't letter in the wet. Stood here, paid by nobody.",
+   "weather": [
+    "rain"
+   ],
+   "for": "rained off the ladder"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "bumped",
+   "text": "Hey up! Full pot, that. I'm thinking of your shoulders.",
+   "for": "he walks into the ladder"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "after_deed",
+   "text": "Next time you come up like that, shout. I'll hold the pot.",
+   "standing": [
+    "owner"
+   ],
+   "for": "within a day of the drive up Quay Street (deed F1, done)"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "crime_face",
+   "text": "I see the lot from up here. You, plain as block capitals.",
+   "for": "a deed seen from the ladder"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "ask",
+   "text": "Your board's Friday. Have a think what it's to say.",
+   "standing": [
+    "owner"
+   ],
+   "for": "week one, before Friday: his boards reach Mickey's bay then (D06)"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "refuse",
+   "text": "Not cheap and not quick. Pick neither.",
+   "for": "asked for a rush or a price"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "gossip",
+   "text": "Agar's clerk pays me to paint names out. Never to put one up.",
+   "for": "holds: who pays him to paint names out"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "gossip",
+   "text": "Cammack paid cash for the video shop's pink sign. Cash, and pink.",
+   "for": "holds: Cammack's cash job"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "gossip",
+   "text": "The four on that warehouse was mine. Somebody redid it a fortnight before the fire.",
+   "for": "holds: the number on the burned warehouse's door, repainted before the fire"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "farewell",
+   "text": "Mind the drips, going under.",
+   "for": "a talk ends under the ladder"
+  },
+  {
+   "who": "shaun_hewson",
+   "situation": "farewell",
+   "text": "Friday, mind. Have your spelling ready.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a talk ends; week one, before Friday"
+  }
+ ]
+}

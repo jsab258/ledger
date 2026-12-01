@@ -1,0 +1,978 @@
+{
+ "unit": "fares-stage1",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "brendan_walsh",
+   "situation": "fare.in",
+   "text": "The priest's house on Chapel Lane. You'll know it by the slippers on the step.",
+   "for": "brendan_walsh.1 in"
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "fare.ride",
+   "text": "Your uncle drove me this road a hundred times. He never once let me pay.",
+   "for": "brendan_walsh.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "fare.ride",
+   "text": "Sit up straight in that seat. The street is looking at who is in it.",
+   "for": "brendan_walsh.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "fare.pay",
+   "text": "You'll take {amount} from me, son. I lost that argument a hundred times. I mean to win one.",
+   "for": "brendan_walsh.1 pay"
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "fare.out",
+   "text": "Your uncle's in the chapel yard, the new end. Come up in daylight and I'll show you.",
+   "for": "brendan_walsh.1 out"
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "fare.after",
+   "text": "The man who let me pay. I slept the sounder for it.",
+   "for": "brendan_walsh.1 after"
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "fare.in",
+   "text": "Fish dock, love. I like my haddock before the whole dock's had its thumbs in it.",
+   "for": "brenda_laverack.1 in"
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "fare.ride",
+   "text": "Iveson's lad chains the crane gap at five sharp, every night since the fire. Before that anybody could walk in.",
+   "for": "brenda_laverack.1 ride (the talker; kept from fares.json)"
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "fare.ride",
+   "text": "Not that I'd know what anybody wanted in a scrap yard.",
+   "for": "brenda_laverack.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "fare.pay",
+   "text": "That's {amount}, love, and keep the coppers. Anything else I owe you, I'll pay in news.",
+   "for": "brenda_laverack.1 pay"
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "fare.out",
+   "text": "Here'll do. Now let's see how many of my boxes have grown legs this morning.",
+   "for": "brenda_laverack.1 out"
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "fare.after",
+   "text": "Out before the gulls and never a moan. I've told my whole queue.",
+   "for": "brenda_laverack.1 after"
+  },
+  {
+   "who": "malcolm_ruddock",
+   "situation": "fare.in",
+   "text": "Number five, Cold Store Road, when you're ready. No hurry on my account. Lovely clean car.",
+   "for": "malcolm_ruddock.1 in"
+  },
+  {
+   "who": "malcolm_ruddock",
+   "situation": "fare.ride",
+   "text": "The cold store wants a firm that turns up. The one they have is late every other morning.",
+   "for": "malcolm_ruddock.1 ride (the talker; kept from fares.json)"
+  },
+  {
+   "who": "malcolm_ruddock",
+   "situation": "fare.ride",
+   "text": "Ask at the Harbour Office. It is their contract to give.",
+   "for": "malcolm_ruddock.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "malcolm_ruddock",
+   "situation": "fare.pay",
+   "text": "There's {amount}. And if that contract should come your way, you will remember who mentioned it.",
+   "for": "malcolm_ruddock.1 pay"
+  },
+  {
+   "who": "malcolm_ruddock",
+   "situation": "fare.out",
+   "text": "Mr Tharratt runs the shift. I only hold the keys. All of them, as it happens.",
+   "for": "malcolm_ruddock.1 out"
+  },
+  {
+   "who": "malcolm_ruddock",
+   "situation": "fare.after",
+   "text": "I've said nothing to Mr Tharratt about our little talk. Naturally.",
+   "for": "malcolm_ruddock.1 after"
+  },
+  {
+   "who": "alison_sedman",
+   "situation": "fare.in",
+   "text": "The burned warehouse, please. Take your time. I was hoping it would be you.",
+   "for": "alison_sedman.1 in"
+  },
+  {
+   "who": "alison_sedman",
+   "situation": "fare.ride",
+   "text": "You are Mickey Suddaby's nephew. Did he ever say what he saw, the night of the fire?",
+   "for": "alison_sedman.1 ride (the face; kept from fares.json)"
+  },
+  {
+   "who": "alison_sedman",
+   "situation": "fare.ride",
+   "text": "He was on the rank that night. Everybody says so, and nobody says what he saw.",
+   "for": "alison_sedman.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "alison_sedman",
+   "situation": "fare.pay",
+   "text": "That's {amount}, out of my own purse. My editor wouldn't sign for this road.",
+   "for": "alison_sedman.1 pay"
+  },
+  {
+   "who": "alison_sedman",
+   "situation": "fare.out",
+   "text": "If anything comes back to you, I take my tea at Rinaldi's. I'm easy to find.",
+   "for": "alison_sedman.1 out"
+  },
+  {
+   "who": "alison_sedman",
+   "situation": "fare.after",
+   "text": "I always ask twice. Did Mickey ever say what he saw?",
+   "for": "alison_sedman.1 after"
+  },
+  {
+   "who": "neville_kaye",
+   "situation": "fare.in",
+   "text": "Regent House, on the quay. Neville Kaye, marine paint. Rust never has a bad year, thank God.",
+   "for": "neville_kaye.1 in"
+  },
+  {
+   "who": "neville_kaye",
+   "situation": "fare.ride",
+   "text": "You are from Mickey's. Good. Mickey used to take a thing round for me.",
+   "for": "neville_kaye.1 ride (the parcel; kept from fares.json)"
+  },
+  {
+   "who": "neville_kaye",
+   "situation": "fare.ride",
+   "text": "I call on forty towns. Thirty-nine are the same town. Yours is the other one.",
+   "for": "neville_kaye.1 ride"
+  },
+  {
+   "who": "neville_kaye",
+   "situation": "fare.pay",
+   "text": "Call it {amount}, and something for the errand. Mickey never asked what was in it. Lovely man.",
+   "for": "neville_kaye.1 pay"
+  },
+  {
+   "who": "neville_kaye",
+   "situation": "fare.out",
+   "text": "It's on your back seat, address on the label. Any time tonight. No message. There never is.",
+   "for": "neville_kaye.1 out (the parcel left with him)"
+  },
+  {
+   "who": "neville_kaye",
+   "situation": "fare.after",
+   "text": "Squire. Did my little errand get there? Don't tell me. Just nod.",
+   "for": "neville_kaye.1 after"
+  },
+  {
+   "who": "rodney_usher",
+   "situation": "fare.in",
+   "text": "Ten North Road, if you'd be so kind. By way of Dock Road. I've left something on my desk.",
+   "for": "rodney_usher.1 in"
+  },
+  {
+   "who": "rodney_usher",
+   "situation": "fare.ride",
+   "text": "Pull in past the door. Keep the engine running. Two minutes.",
+   "for": "rodney_usher.1 ride (the wait, at the Harbour Board door; kept from fares.json)"
+  },
+  {
+   "who": "rodney_usher",
+   "situation": "fare.ride",
+   "text": "You saw a man fetch his flask. If anybody should ask. Not that they will.",
+   "for": "rodney_usher.1 ride (after the wait)"
+  },
+  {
+   "who": "rodney_usher",
+   "situation": "fare.pay",
+   "text": "I make it {amount}. And this is for your patience. Dock Road needn't go in the book, need it?",
+   "for": "rodney_usher.1 pay"
+  },
+  {
+   "who": "rodney_usher",
+   "situation": "fare.out",
+   "text": "Usher, Harbour Board, back office. I know what's due in and when. People find that useful. Goodnight.",
+   "for": "rodney_usher.1 out"
+  },
+  {
+   "who": "rodney_usher",
+   "situation": "fare.after",
+   "text": "If you ever want a boat's time, I'm cheaper than being surprised.",
+   "for": "rodney_usher.1 after"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "fare.in",
+   "text": "Warehouse row, the number one end. I've a bike. I just fancied a bit of company first.",
+   "for": "norman_dent.1 in"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "fare.ride",
+   "text": "Nights on the row, you see who comes. A van at number nine, two in the morning, Tuesdays and Fridays.",
+   "for": "norman_dent.1 ride (the talker; kept from fares.json)"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "fare.ride",
+   "text": "I write nothing down. I am paid to watch warehouses, not people.",
+   "for": "norman_dent.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "fare.pay",
+   "text": "Is it {amount}? Fair enough. Worth it for the talk. I'll not hear a voice now till seven.",
+   "for": "norman_dent.1 pay"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "fare.out",
+   "text": "Forget the van, if you like. I only said it because somebody was listening.",
+   "for": "norman_dent.1 out"
+  },
+  {
+   "who": "norman_dent",
+   "situation": "fare.after",
+   "text": "You drove me. I looked for your lights last night. Nothing came.",
+   "for": "norman_dent.1 after"
+  },
+  {
+   "who": "susan_coverdale",
+   "situation": "fare.in",
+   "text": "The bus stop on Quay Street. You came off the boat with one suitcase. I meet every boat.",
+   "for": "susan_coverdale.1 in"
+  },
+  {
+   "who": "susan_coverdale",
+   "situation": "fare.ride",
+   "text": "Mr Agar asks after the firm. He takes an interest in who holds a private-hire licence on the Hook.",
+   "for": "susan_coverdale.1 ride (the face; kept from fares.json)"
+  },
+  {
+   "who": "susan_coverdale",
+   "situation": "fare.ride",
+   "text": "It was only a remark, Mr Nowak.",
+   "for": "susan_coverdale.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "susan_coverdale",
+   "situation": "fare.pay",
+   "text": "You will find that is {amount}, to the penny. I never tip. In my work one neither gives nor takes.",
+   "for": "susan_coverdale.1 pay"
+  },
+  {
+   "who": "susan_coverdale",
+   "situation": "fare.out",
+   "text": "I shall say the car was clean and the driver civil. If I am asked.",
+   "for": "susan_coverdale.1 out"
+  },
+  {
+   "who": "susan_coverdale",
+   "situation": "fare.after",
+   "text": "You're still here. I notice who never gets back on the boat.",
+   "for": "susan_coverdale.1 after"
+  },
+  {
+   "who": "bill_huxtable",
+   "situation": "fare.in",
+   "text": "Mornin'. Fish dock. I like to be at the pen before the pen is.",
+   "for": "bill_huxtable.1 in"
+  },
+  {
+   "who": "bill_huxtable",
+   "situation": "fare.ride",
+   "text": "Your day driver pays at the gate now, same as the rest. Mrs Jensen's man takes it off them in the hut.",
+   "for": "bill_huxtable.1 ride (the talker; kept from fares.json)"
+  },
+  {
+   "who": "bill_huxtable",
+   "situation": "fare.ride",
+   "text": "You did not hear that from me.",
+   "for": "bill_huxtable.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "bill_huxtable",
+   "situation": "fare.pay",
+   "text": "Here's your {amount}. Tell Ron Kirby that Bill said mornin'. He'll know which.",
+   "for": "bill_huxtable.1 pay"
+  },
+  {
+   "who": "bill_huxtable",
+   "situation": "fare.out",
+   "text": "Drop me here. Turn up at the pen in a cab and you're not picked for a month.",
+   "for": "bill_huxtable.1 out"
+  },
+  {
+   "who": "bill_huxtable",
+   "situation": "fare.after",
+   "text": "It's you. You still never heard it from me.",
+   "for": "bill_huxtable.1 after"
+  },
+  {
+   "who": "harold_stead",
+   "situation": "fare.in",
+   "text": "The Infirmary, lad, for my chest. Ebb's running, if you want to know. Nobody ever does.",
+   "for": "harold_stead.1 in"
+  },
+  {
+   "who": "harold_stead",
+   "situation": "fare.ride",
+   "text": "There's been a car in your wake since Chapel Lane. I don't like how he keeps station.",
+   "for": "harold_stead.1 ride (the tail, a car behind the cab)"
+  },
+  {
+   "who": "harold_stead",
+   "situation": "fare.ride",
+   "text": "Ease her down and see if he comes past. If he won't, he's yours. Same as a boat.",
+   "for": "harold_stead.1 ride (the tail)"
+  },
+  {
+   "who": "harold_stead",
+   "situation": "fare.pay",
+   "text": "There's {amount}. I never owed a man a penny, afloat or ashore, and I'll not start in a cab.",
+   "for": "harold_stead.1 pay"
+  },
+  {
+   "who": "harold_stead",
+   "situation": "fare.out",
+   "text": "An hour blowing down a tube, now. I'd sooner take a pilot out in a gale.",
+   "for": "harold_stead.1 out"
+  },
+  {
+   "who": "harold_stead",
+   "situation": "fare.after",
+   "text": "There you are, lad. Who was that astern of you? Did you ever find out?",
+   "for": "harold_stead.1 after"
+  },
+  {
+   "who": "dorothy_kirkup",
+   "situation": "fare.in",
+   "text": "My sister's, dear, in town. Wednesdays. I go for her sake, not his.",
+   "for": "dorothy_kirkup.1 in"
+  },
+  {
+   "who": "dorothy_kirkup",
+   "situation": "fare.ride",
+   "text": "My sister's husband salts his dinner before he tastes it. Thirty years. I've said nothing.",
+   "for": "dorothy_kirkup.1 ride"
+  },
+  {
+   "who": "dorothy_kirkup",
+   "situation": "fare.ride",
+   "text": "Between you and me, the doctor at the end house took his plate down and never stopped. People knock late.",
+   "for": "dorothy_kirkup.1 ride (the talker, on the doctor at 23 Chapel Lane)"
+  },
+  {
+   "who": "dorothy_kirkup",
+   "situation": "fare.pay",
+   "text": "Here's {amount}. Don't tell my sister what it cost. She thinks I come on the bus.",
+   "for": "dorothy_kirkup.1 pay"
+  },
+  {
+   "who": "dorothy_kirkup",
+   "situation": "fare.out",
+   "text": "Wish me luck. Three hours, and he's had all week to think of things to say.",
+   "for": "dorothy_kirkup.1 out"
+  },
+  {
+   "who": "dorothy_kirkup",
+   "situation": "fare.after",
+   "text": "My Wednesday driver. Between you and me, dear, you were the best of that day.",
+   "for": "dorothy_kirkup.1 after"
+  },
+  {
+   "who": "sandra_newbould",
+   "situation": "fare.in",
+   "text": "Infirmary, casualty door. It's gone half eight and I'm on at nine. Don't spare it.",
+   "for": "sandra_newbould.1 in"
+  },
+  {
+   "who": "sandra_newbould",
+   "situation": "fare.ride",
+   "text": "Handover's nine sharp. If I'm not there, the lates can't leave, and one of them has a bus.",
+   "for": "sandra_newbould.1 ride (the hurry)"
+  },
+  {
+   "who": "sandra_newbould",
+   "situation": "fare.ride",
+   "text": "You can go faster than that. I've seen what happens when people do. Go faster anyway.",
+   "for": "sandra_newbould.1 ride (the hurry)"
+  },
+  {
+   "who": "sandra_newbould",
+   "situation": "fare.pay",
+   "text": "Take {amount} out of that and keep the rest. I've no time to be given change.",
+   "for": "sandra_newbould.1 pay"
+  },
+  {
+   "who": "sandra_newbould",
+   "situation": "fare.out",
+   "text": "That's me till seven. If you pass a woman asleep standing up at the bus stop, wave.",
+   "for": "sandra_newbould.1 out"
+  },
+  {
+   "who": "sandra_newbould",
+   "situation": "fare.after",
+   "text": "You drove me in. I don't say thanks on the way in. Consider it said.",
+   "for": "sandra_newbould.1 after"
+  },
+  {
+   "who": "tony_marsden",
+   "situation": "fare.in",
+   "text": "Fish dock. Four o'clock, and the fish still aboard. Quick as you can.",
+   "for": "tony_marsden.1 in"
+  },
+  {
+   "who": "tony_marsden",
+   "situation": "fare.ride",
+   "text": "Sale's at six. What's not on the dock by then goes for fish meal. Pennies.",
+   "for": "tony_marsden.1 ride (the hurry)"
+  },
+  {
+   "who": "tony_marsden",
+   "situation": "fare.ride",
+   "text": "Haddock quota's cut again. I can catch them. I'm just not allowed to land them.",
+   "for": "tony_marsden.1 ride"
+  },
+  {
+   "who": "tony_marsden",
+   "situation": "fare.pay",
+   "text": "It's {amount}, is it? Cash, today. Ask me again when the quota's gone.",
+   "for": "tony_marsden.1 pay"
+  },
+  {
+   "who": "tony_marsden",
+   "situation": "fare.out",
+   "text": "Three boats still land here. The ministry would be happier with two.",
+   "for": "tony_marsden.1 out"
+  },
+  {
+   "who": "tony_marsden",
+   "situation": "fare.after",
+   "text": "Mondays, Wednesdays, Fridays, four o'clock. While they leave me a quota.",
+   "for": "tony_marsden.1 after"
+  },
+  {
+   "who": "janet_lumb",
+   "situation": "fare.in",
+   "text": "The Exchange, please. The side entrance, where the cleaners go in. We are not permitted the front.",
+   "for": "janet_lumb.1 in"
+  },
+  {
+   "who": "janet_lumb",
+   "situation": "fare.ride",
+   "text": "Four floors of offices. I know every man in that building by his waste-paper basket.",
+   "for": "janet_lumb.1 ride"
+  },
+  {
+   "who": "janet_lumb",
+   "situation": "fare.ride",
+   "text": "Stop at the pillar box, please. Leave the engine going. If I'm given time to think, I shan't post it.",
+   "for": "janet_lumb.1 ride (the wait, at a pillar box)"
+  },
+  {
+   "who": "janet_lumb",
+   "situation": "fare.pay",
+   "text": "I have {amount} ready in my glove. I do not rummage in a cab.",
+   "for": "janet_lumb.1 pay"
+  },
+  {
+   "who": "janet_lumb",
+   "situation": "fare.out",
+   "text": "Well, it's posted. I feel sick. That generally means it was the right thing.",
+   "for": "janet_lumb.1 out"
+  },
+  {
+   "who": "janet_lumb",
+   "situation": "fare.after",
+   "text": "They have not answered my letter yet. I am being extremely dignified about it.",
+   "for": "janet_lumb.1 after"
+  },
+  {
+   "who": "ted_tindall",
+   "situation": "fare.in",
+   "text": "Ferry landing, the pilot launch. Half five already. Go.",
+   "for": "ted_tindall.1 in"
+  },
+  {
+   "who": "ted_tindall",
+   "situation": "fare.ride",
+   "text": "Ship anchored off, waiting for me. Miss the tide and she sits there twelve hours.",
+   "for": "ted_tindall.1 ride (the hurry)"
+  },
+  {
+   "who": "ted_tindall",
+   "situation": "fare.ride",
+   "text": "Launch leaves at six with me or without. It has never once left without.",
+   "for": "ted_tindall.1 ride (the hurry)"
+  },
+  {
+   "who": "ted_tindall",
+   "situation": "fare.pay",
+   "text": "Whatever it comes to. I claim it all back off the Board. Some firm ought to have that account.",
+   "for": "ted_tindall.1 pay"
+  },
+  {
+   "who": "ted_tindall",
+   "situation": "fare.out",
+   "text": "If they ring for Tindall at any hour, send whoever's awake. I tip for awake.",
+   "for": "ted_tindall.1 out"
+  },
+  {
+   "who": "ted_tindall",
+   "situation": "fare.after",
+   "text": "Can't stop. There's always a ship, and I'm always ten minutes behind her.",
+   "for": "ted_tindall.1 after"
+  },
+  {
+   "who": "arvids_ozols",
+   "situation": "fare.in",
+   "text": "To nowhere, please. One hour.",
+   "for": "arvids_ozols.1 in (kept from fares.json)"
+  },
+  {
+   "who": "arvids_ozols",
+   "situation": "fare.ride",
+   "text": "It does not matter which road. Only that it moves. My ship has forgotten how.",
+   "for": "arvids_ozols.1 ride"
+  },
+  {
+   "who": "arvids_ozols",
+   "situation": "fare.ride",
+   "text": "Here, please. Stop, but do not switch off. I wish to hear an engine working.",
+   "for": "arvids_ozols.1 ride (the wait)"
+  },
+  {
+   "who": "arvids_ozols",
+   "situation": "fare.pay",
+   "text": "I regret I have no English money. I have the ship's store. Sprats, in oil. Honest fish.",
+   "for": "arvids_ozols.1 pay (paid in tinned fish)"
+  },
+  {
+   "who": "arvids_ozols",
+   "situation": "fare.out",
+   "text": "Thank you. You keep a steady course. Tomorrow, the same, if you permit.",
+   "for": "arvids_ozols.1 out"
+  },
+  {
+   "who": "arvids_ozols",
+   "situation": "fare.after",
+   "text": "On the second meeting one gives a name. Ozols. Master of that ship. For now.",
+   "for": "arvids_ozols.1 after"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "fare.in",
+   "text": "Quay Street. The office. There's a drawer of his I haven't done.",
+   "for": "june_suddaby.1 in"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "fare.ride",
+   "text": "Thank you for the lift. I meant what I said. I want nothing from it.",
+   "for": "june_suddaby.1 ride (kept from fares.json)"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "fare.ride",
+   "text": "But whatever you turn that office into, do it with your eyes open. He never did.",
+   "for": "june_suddaby.1 ride (the talker; kept from fares.json)"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "fare.pay",
+   "text": "I pay my fare. Take the {amount}. And put it in the book like anybody else's.",
+   "for": "june_suddaby.1 pay"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "fare.out",
+   "text": "I won't be long. I never take my coat off in there.",
+   "for": "june_suddaby.1 out"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "fare.after",
+   "text": "That drawer's done. There was nothing in it for either of us.",
+   "for": "june_suddaby.1 after"
+  },
+  {
+   "who": "edith_stockill",
+   "situation": "fare.in",
+   "text": "Two, Quay Street. Mrs Vane expects me at a quarter past nine. I have never been late.",
+   "for": "edith_stockill.1 in"
+  },
+  {
+   "who": "edith_stockill",
+   "situation": "fare.ride",
+   "text": "Mrs Vane sees the whole street from that window. She repeats one part in ten. That part is correct.",
+   "for": "edith_stockill.1 ride (the talker, on Ada)"
+  },
+  {
+   "who": "edith_stockill",
+   "situation": "fare.ride",
+   "text": "Forty years a shipping clerk. A manifest never gossiped. I cannot say as much for Chapel Lane.",
+   "for": "edith_stockill.1 ride"
+  },
+  {
+   "who": "edith_stockill",
+   "situation": "fare.pay",
+   "text": "That is {amount}. The same as every morning. I keep a note of it, from habit.",
+   "for": "edith_stockill.1 pay"
+  },
+  {
+   "who": "edith_stockill",
+   "situation": "fare.out",
+   "text": "Thank you. Prompt, and no conversation I had to repair. I shall ask for you.",
+   "for": "edith_stockill.1 out"
+  },
+  {
+   "who": "edith_stockill",
+   "situation": "fare.after",
+   "text": "I have you down as punctual and discreet. Do not make me amend it.",
+   "for": "edith_stockill.1 after"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "fare.in",
+   "text": "Laverack's, Quay Street. Yes, I could walk. Not with this, and not past every window on the quay.",
+   "for": "sylvia_rennison.1 in"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "fare.ride",
+   "text": "It stays on my knee, thank you. And you needn't look at it in your mirror.",
+   "for": "sylvia_rennison.1 ride (the parcel)"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "fare.ride",
+   "text": "Miss Suddaby breakfasts at eight and says thank you. Some I could name do neither.",
+   "for": "sylvia_rennison.1 ride"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "fare.pay",
+   "text": "So that is {amount} to be driven round one corner. I shall pay it. I shan't forget it.",
+   "for": "sylvia_rennison.1 pay"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "fare.out",
+   "text": "The fish shop door, and not a yard past it. You brought a landlady to buy fish. Nothing else.",
+   "for": "sylvia_rennison.1 out"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "fare.after",
+   "text": "The fish shop. Fish was all that was bought. I trust we agree.",
+   "for": "sylvia_rennison.1 after"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "fare.in",
+   "text": "Rita's, Quay Street. Not directly. Is that a difficult instruction?",
+   "for": "hal_metcalfe.1 in"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "fare.ride",
+   "text": "Is there a car behind us? Don't turn round. Is there?",
+   "for": "hal_metcalfe.1 ride (the tail, he thinks he is followed)"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "fare.ride",
+   "text": "Take the next turning. Any turning. Now, is he still there?",
+   "for": "hal_metcalfe.1 ride (the tail)"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "fare.pay",
+   "text": "You'll say {amount}. And what's the charge for not asking me who that was? Nothing? Good.",
+   "for": "hal_metcalfe.1 pay"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "fare.out",
+   "text": "Mondays I call on Rita. Everybody knows it. So why follow a man where everybody knows he's going?",
+   "for": "hal_metcalfe.1 out"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "fare.after",
+   "text": "You drove me on Monday. Has anybody asked you about it? Who?",
+   "for": "hal_metcalfe.1 after"
+  },
+  {
+   "who": "christine_pickering",
+   "situation": "fare.in",
+   "text": "North Road, please, number nine. Home. It has been a long day of other people's forms.",
+   "for": "christine_pickering.1 in"
+  },
+  {
+   "who": "christine_pickering",
+   "situation": "fare.ride",
+   "text": "Every yard and berth on the Hook has a file at our counter. Few ask. One remembers who.",
+   "for": "christine_pickering.1 ride (the talker, on the Board's files)"
+  },
+  {
+   "who": "christine_pickering",
+   "situation": "fare.ride",
+   "text": "You'd be surprised who says please at a counter. It's rarely the ones in good coats.",
+   "for": "christine_pickering.1 ride"
+  },
+  {
+   "who": "christine_pickering",
+   "situation": "fare.pay",
+   "text": "There is {amount}. The extra is because you were civil. I like to mark it when people are.",
+   "for": "christine_pickering.1 pay"
+  },
+  {
+   "who": "christine_pickering",
+   "situation": "fare.out",
+   "text": "I'm at the Board's counter nine till half past four. People forget we're allowed to help.",
+   "for": "christine_pickering.1 out"
+  },
+  {
+   "who": "christine_pickering",
+   "situation": "fare.after",
+   "text": "I've a form for most things. Not for thanking a driver. So, thank you.",
+   "for": "christine_pickering.1 after"
+  },
+  {
+   "who": "philip_danby",
+   "situation": "fare.in",
+   "text": "Chapel Lane, twenty-nine. I'd walk, only there's a sack of leeks. Sorry. You didn't ask.",
+   "for": "philip_danby.1 in"
+  },
+  {
+   "who": "philip_danby",
+   "situation": "fare.ride",
+   "text": "I've a plot up there. Mostly I stand about on it. The standing about's coming on well.",
+   "for": "philip_danby.1 ride"
+  },
+  {
+   "who": "philip_danby",
+   "situation": "fare.ride",
+   "text": "Actually, the corner will do. It's awkward to turn at mine. Well, it isn't, very. But the corner.",
+   "for": "philip_danby.1 ride (the runner, before)"
+  },
+  {
+   "who": "philip_danby",
+   "situation": "fare.pay",
+   "text": "I've nothing on me. I knew at the gate and couldn't find the sentence. It's in a jar indoors. Wait.",
+   "for": "philip_danby.1 pay (the runner, if caught)"
+  },
+  {
+   "who": "philip_danby",
+   "situation": "fare.out",
+   "text": "Right. This is me. Thank you. Goodnight. Sorry.",
+   "for": "philip_danby.1 out (at the kerb, as he goes without paying)"
+  },
+  {
+   "who": "philip_danby",
+   "situation": "fare.after",
+   "text": "About the other evening. I've thought of little else. That tells you about my evenings.",
+   "for": "philip_danby.1 after"
+  },
+  {
+   "who": "doreen_harland",
+   "situation": "fare.in",
+   "text": "The laundry, love, sharp as you like. It's gone quarter past five and that boiler won't light itself.",
+   "for": "doreen_harland.1 in"
+  },
+  {
+   "who": "doreen_harland",
+   "situation": "fare.ride",
+   "text": "No steam by six and the whole shift stands idle. Not in my time it hasn't, and not today.",
+   "for": "doreen_harland.1 ride (the hurry)"
+  },
+  {
+   "who": "doreen_harland",
+   "situation": "fare.ride",
+   "text": "That collar's been washed in a sink. I can tell from here. Fetch it in, I'll put it right.",
+   "for": "doreen_harland.1 ride"
+  },
+  {
+   "who": "doreen_harland",
+   "situation": "fare.pay",
+   "text": "Here you are, {amount}. Mind, it's damp. Everything I own's been through that laundry.",
+   "for": "doreen_harland.1 pay"
+  },
+  {
+   "who": "doreen_harland",
+   "situation": "fare.out",
+   "text": "Boiler. If that window's steamed by six, I've won again.",
+   "for": "doreen_harland.1 out"
+  },
+  {
+   "who": "doreen_harland",
+   "situation": "fare.after",
+   "text": "You never fetched that shirt in, love. I'm still looking at the collar.",
+   "for": "doreen_harland.1 after"
+  },
+  {
+   "who": "keith_garbutt",
+   "situation": "fare.in",
+   "text": "Town, please. I'll say where when we're nearer. It's not secrecy. It's habit.",
+   "for": "keith_garbutt.1 in"
+  },
+  {
+   "who": "keith_garbutt",
+   "situation": "fare.ride",
+   "text": "There goes the pager. Pull in at the box, would you? Leave her running. Three minutes.",
+   "for": "keith_garbutt.1 ride (the wait, at a phone box)"
+  },
+  {
+   "who": "keith_garbutt",
+   "situation": "fare.ride",
+   "text": "Sorry about that. Somebody asking what somebody else would take. I only carry the question.",
+   "for": "keith_garbutt.1 ride (after the wait)"
+  },
+  {
+   "who": "keith_garbutt",
+   "situation": "fare.pay",
+   "text": "Let's say {amount}, and ten per cent. A tip's an opinion. A percentage is arithmetic.",
+   "for": "keith_garbutt.1 pay"
+  },
+  {
+   "who": "keith_garbutt",
+   "situation": "fare.out",
+   "text": "This'll do me. You waited and you didn't fidget. I'll remember the car.",
+   "for": "keith_garbutt.1 out"
+  },
+  {
+   "who": "keith_garbutt",
+   "situation": "fare.after",
+   "text": "We've not been introduced. Leave it like that a while. I know the car.",
+   "for": "keith_garbutt.1 after"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "fare.in",
+   "text": "Don't ask where yet. Just get us pointing at the quay and look bored.",
+   "for": "wayne_harrison.1 in"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "fare.ride",
+   "text": "See Metcalfe's van? Stay behind it. Not close. I want to know where he goes of a night.",
+   "for": "wayne_harrison.1 ride (the tail; kept from fares.json)"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "fare.ride",
+   "text": "There. The smoke house door. Every Tuesday, I knew it.",
+   "for": "wayne_harrison.1 ride (the tail; kept from fares.json)"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "fare.pay",
+   "text": "What is it, {amount}? There, cash. Don't tell your book. It'll get ideas.",
+   "for": "wayne_harrison.1 pay"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "fare.out",
+   "text": "Now I know something Rita doesn't. First time for everything.",
+   "for": "wayne_harrison.1 out"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "fare.after",
+   "text": "Tuesday never happened. Unless you want a radio. Then it happened lovely.",
+   "for": "wayne_harrison.1 after"
+  },
+  {
+   "who": "margaret_lofthouse",
+   "situation": "fare.in",
+   "text": "Town, please, the Exchange end. Posters across the back seat. The paste I'll hold.",
+   "for": "margaret_lofthouse.1 in"
+  },
+  {
+   "who": "margaret_lofthouse",
+   "situation": "fare.ride",
+   "text": "The parcel's not posters. It's other people's worries, and it stays tied. Don't take offence.",
+   "for": "margaret_lofthouse.1 ride (the parcel)"
+  },
+  {
+   "who": "margaret_lofthouse",
+   "situation": "fare.ride",
+   "text": "Your window's the best pitch on Quay Street. Somebody keeps peeling me off. I've more paste than they've patience.",
+   "for": "margaret_lofthouse.1 ride"
+  },
+  {
+   "who": "margaret_lofthouse",
+   "situation": "fare.pay",
+   "text": "I've {amount} here. I don't grudge a fare. A fare you get something for.",
+   "for": "margaret_lofthouse.1 pay"
+  },
+  {
+   "who": "margaret_lofthouse",
+   "situation": "fare.out",
+   "text": "Thursdays, half seven, the chapel hall. Come, or send your big man off the door. He'd fill two chairs.",
+   "for": "margaret_lofthouse.1 out"
+  },
+  {
+   "who": "margaret_lofthouse",
+   "situation": "fare.after",
+   "text": "You never did say which side you're on. I'm patient. Ask the council.",
+   "for": "margaret_lofthouse.1 after"
+  },
+  {
+   "who": "aidan_keogh",
+   "situation": "fare.in",
+   "text": "The Infirmary, the casualty porch. I sent them a man tonight. I want to see what they've made of him.",
+   "for": "aidan_keogh.1 in"
+  },
+  {
+   "who": "aidan_keogh",
+   "situation": "fare.ride",
+   "text": "I stitch what comes to my door and I ask nothing. Fifteen pounds, and I remember every face.",
+   "for": "aidan_keogh.1 ride (the talker; kept from fares.json)"
+  },
+  {
+   "who": "aidan_keogh",
+   "situation": "fare.ride",
+   "text": "They call it retired. It's the same work in worse light, and nobody sends a nurse.",
+   "for": "aidan_keogh.1 ride"
+  },
+  {
+   "who": "aidan_keogh",
+   "situation": "fare.pay",
+   "text": "There's your {amount}. I don't haggle. Nobody haggles with me either, at the hours they knock.",
+   "for": "aidan_keogh.1 pay"
+  },
+  {
+   "who": "aidan_keogh",
+   "situation": "fare.out",
+   "text": "Don't come to my door, if you can help it. If you can't, knock twice and hold still.",
+   "for": "aidan_keogh.1 out"
+  },
+  {
+   "who": "aidan_keogh",
+   "situation": "fare.after",
+   "text": "The cab driver. I remember faces. I'd prefer to know yours socially.",
+   "for": "aidan_keogh.1 after"
+  }
+ ]
+}

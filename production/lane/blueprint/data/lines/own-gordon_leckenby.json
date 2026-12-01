@@ -5,19 +5,373 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/gordon_leckenby.json (card: who, speak)"
+  "people/gordon_leckenby.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Gordon Leckenby's own street lines: once a day each (3.6.3). 30 needed, 0 written.",
+ "note": "Gordon Leckenby's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "gordon_leckenby.own.to_write",
    "who": "gordon_leckenby",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 30 own street lines, about 7 words each, in the voice of the card (people/gordon_leckenby.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/gordon_leckenby.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "gordon_leckenby.s1.greeting_stranger.01",
+   "who": "gordon_leckenby",
+   "situation": "greeting.stranger",
+   "text": "Tickets at the window. Weather's free.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger at the head of the brow"
+  },
+  {
+   "id": "gordon_leckenby.s1.greeting_owner.01",
+   "who": "gordon_leckenby",
+   "situation": "greeting.owner",
+   "text": "Mickey's nephew. Found the door, then. I'd have told you.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the next time he comes down to the landing"
+  },
+  {
+   "id": "gordon_leckenby.s1.greeting_regard_neutral.01",
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.neutral",
+   "text": "Back-end wind, that. Doesn't go round you, goes through.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "on the landing"
+  },
+  {
+   "id": "gordon_leckenby.s1.greeting_regard_afraid.01",
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.afraid",
+   "text": "I work the boat. I've no quarrel ashore.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him"
+  },
+  {
+   "id": "gordon_leckenby.s1.greeting_regard_angry.01",
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.angry",
+   "text": "I've nothing to say to you. Not even what it's doing out.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with him"
+  },
+  {
+   "id": "gordon_leckenby.s1.greeting_regard_appearance.01",
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.appearance",
+   "text": "Wet top down, that's rain. Bottom up's the river. You're rain.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is wet"
+  },
+  {
+   "id": "gordon_leckenby.s1.everyday.01",
+   "who": "gordon_leckenby",
+   "situation": "everyday",
+   "text": "Glass is dropping. You hear it in the brow.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the weather, on the landing"
+  },
+  {
+   "id": "gordon_leckenby.s1.everyday.02",
+   "who": "gordon_leckenby",
+   "situation": "everyday",
+   "text": "Fret on the far bank. You lose the other side.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "the weather, looking over the water"
+  },
+  {
+   "id": "gordon_leckenby.s1.everyday.03",
+   "who": "gordon_leckenby",
+   "situation": "everyday",
+   "text": "Tide's making. Brow'll be flat by dinner, steep again by tea.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "the tide at the floating stage"
+  },
+  {
+   "id": "gordon_leckenby.s1.at_work.01",
+   "who": "gordon_leckenby",
+   "situation": "at_work",
+   "text": "Twenty past, the chalk says. So twenty past it is.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, at the sailing board"
+  },
+  {
+   "id": "gordon_leckenby.s1.at_work.02",
+   "who": "gordon_leckenby",
+   "situation": "at_work",
+   "text": "Stern rope, head rope, brow. Same as yesterday. Different sky.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, tying up"
+  },
+  {
+   "id": "gordon_leckenby.s1.in_rain.01",
+   "who": "gordon_leckenby",
+   "situation": "in_rain",
+   "text": "Only the edge of it, this. The middle's still over the water.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "raining on the landing"
+  },
+  {
+   "id": "gordon_leckenby.s1.bumped.01",
+   "who": "gordon_leckenby",
+   "situation": "bumped",
+   "text": "Hold up. You've not got your land legs back.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he walks into him"
+  },
+  {
+   "id": "gordon_leckenby.s1.after_deed.01",
+   "who": "gordon_leckenby",
+   "situation": "after_deed",
+   "text": "First boat talked about you all the way over. Not the weather.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the morning after any deed the boat queue has"
+  },
+  {
+   "id": "gordon_leckenby.s1.after_deed.02",
+   "who": "gordon_leckenby",
+   "situation": "after_deed",
+   "text": "I held her for your fare. Don't tell the company.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "within a day of the drive to the 9.20 (deed F1, done): he held the stern rope"
+  },
+  {
+   "id": "gordon_leckenby.s1.crime_face.01",
+   "who": "gordon_leckenby",
+   "situation": "crime_face",
+   "text": "From the brow you see the whole quay. I was on the brow.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed seen from the landing"
+  },
+  {
+   "id": "gordon_leckenby.s1.crime_noise.01",
+   "who": "gordon_leckenby",
+   "situation": "crime_noise",
+   "text": "That weren't the fenders.",
+   "once": "day",
+   "words": 4,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise from the quay"
+  },
+  {
+   "id": "gordon_leckenby.s1.ask.01",
+   "who": "gordon_leckenby",
+   "situation": "ask",
+   "text": "Parcel for Mickey's. In his own hand. Been over the water and back.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the returned parcel he holds (D15), once he has been to the landing twice"
+  },
+  {
+   "id": "gordon_leckenby.s1.ask.02",
+   "who": "gordon_leckenby",
+   "situation": "ask",
+   "text": "If you're meeting boats, be here when she ties up. Not after.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the boat's fares, lost to the car at the kerb"
+  },
+  {
+   "id": "gordon_leckenby.s1.refuse.01",
+   "who": "gordon_leckenby",
+   "situation": "refuse",
+   "text": "Who meets the last boat's not weather. I've nowt to say.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked about the last boat and the men who meet it"
+  },
+  {
+   "id": "gordon_leckenby.s1.gossip.01",
+   "who": "gordon_leckenby",
+   "situation": "gossip",
+   "text": "Karen at the window's never used a ticket. She will. First fine day.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: the ticket clerk wants off the Hook"
+  },
+  {
+   "id": "gordon_leckenby.s1.gossip.02",
+   "who": "gordon_leckenby",
+   "situation": "gossip",
+   "text": "Darren Milner works the boat queue about eleven, Tuesdays. Never gets on.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: where Darren stands"
+  },
+  {
+   "id": "gordon_leckenby.s1.farewell.01",
+   "who": "gordon_leckenby",
+   "situation": "farewell",
+   "text": "Go on up. Wind's behind you.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
+  },
+  {
+   "id": "gordon_leckenby.s1.farewell.02",
+   "who": "gordon_leckenby",
+   "situation": "farewell",
+   "text": "You know the way. You never did want telling.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-gordon_leckenby.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "a talk ends; he would not be told the way on Monday"
   }
  ]
 }

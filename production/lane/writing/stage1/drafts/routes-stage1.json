@@ -1,0 +1,842 @@
+{
+ "unit": "routes-stage1",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "ron_kirby",
+   "situation": "story.lead",
+   "text": "I only keep her warm, boss. Julie's walked since August. She'll walk this.",
+   "time": [
+    "morning"
+   ],
+   "for": "card 1 F1 Real ones: ghost lead (leave it; Julie walks)"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.lead",
+   "text": "Car two's warm and going nowhere. So's Julie, in the rows. Say the word and I'll tell her two minutes.",
+   "time": [
+    "morning"
+   ],
+   "for": "card 1 F1 Real ones: talker lead (take car two in words)"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "story.lead",
+   "text": "She sails at twenty past. Mind, a stern rope's been known to stick. For them that ask.",
+   "standing": [
+    "stranger"
+   ],
+   "time": [
+    "morning"
+   ],
+   "for": "card 1 F1 Real ones: schemer lead (ask him to hold the boat); said at the brow as Frank lands"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.lead",
+   "text": "Ron's after you. If you've gone up, you've gone up. It was every other night with Mickey, whatever it was.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "card 2 the ask: ghost lead (be away; it comes again on Wednesday)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.lead",
+   "text": "Yes or no, boss. Say it to me and it's said. I'll not carry a maybe.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "card 2 the ask: talker lead (answer to his face)"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.lead",
+   "text": "So listen. That flap's only tucked. I'd want to see what I was saying yes to.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "card 2 the ask: schemer lead (look inside, then yes)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.lead",
+   "text": "There's the lane behind the yards, boss. No lamps. Wait in a doorway while the bobby walks it.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "cards 3 and 9 the carry, nights one and three: ghost lead (the yards' lane)"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.lead",
+   "text": "Night bobby's Haigh. He shouts, you stop, you're walking home. He only searches what shows. Ask me how I know.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "cards 3 and 9 the carry, nights one and three: talker lead (the lit quay, a claim to the constable)"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.lead",
+   "text": "One for the last boat, car two. Nobody ever asked a cab what it was doing at a landing.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "cards 3 and 9 the carry, nights one and three: schemer lead (a booked fare to the last boat as cover)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.lead",
+   "text": "Darren's on the rank by half twelve. I can ask him on my own. He knows who for.",
+   "for": "card 5 Darren's 22 pounds: ghost lead (Ron collects alone)"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.lead",
+   "text": "Darren Milner's never had twenty-two pounds. He has ears. Ask him what he'll pay in, and when.",
+   "for": "card 5 Darren's 22 pounds: talker lead (front him up, take what he hears, or terms)"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "story.lead",
+   "text": "Darren Milner will tell you your own business back, slightly wrong. Whatever he's given, he carries.",
+   "for": "card 5 Darren's 22 pounds: schemer lead (a story carried for part of the debt)"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "story.lead",
+   "text": "Darren Milner knows whose locks I've changed before I've sent the bill. Tell him a thing and it's delivered.",
+   "for": "card 5 Darren's 22 pounds: schemer lead, the second voice (June or Ian)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.lead",
+   "text": "I know Lee Drewery's door. I can fill it. You needn't be stood there.",
+   "for": "card 6 Lee's 15 pounds: ghost lead (Ron fills the doorway alone)"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.lead",
+   "text": "Lee Drewery stands for what he owes. Ask him in fives, on Fridays, where the dockers can hear him.",
+   "for": "card 6 Lee's 15 pounds: talker lead (terms to his face at the rank)"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.lead",
+   "text": "So listen. Lee runs word to Stathers at the dock gate. Stathers'd pay it sooner than lose him.",
+   "for": "card 6 Lee's 15 pounds: schemer lead (Stathers told, and pays to keep his man)"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.lead",
+   "text": "Sheila will count without you, love. She doesn't need an audience. You get told after what went through the book.",
+   "for": "card 7 the count: ghost lead (never come; Sheila settles the safe sum)"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.lead",
+   "text": "I'll name what the book will stand. You may say less. You may say more, the once.",
+   "for": "card 7 the count: talker lead (take it, hold back, or push)"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.lead",
+   "text": "Sheila counts what's in the tin. Only what's in the tin. I'm saying nothing. I'm a driver.",
+   "for": "card 7 the count: schemer lead (notes kept out of the tin)"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.lead",
+   "text": "Bag goes on the counter, she counts the bag. I've never seen her count a pocket.",
+   "for": "card 7 the count: schemer lead, the second voice (Kevin or Terry)"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.lead",
+   "text": "Let him run. He rang from somewhere, and it's in my book. Ron can knock on it after dark.",
+   "for": "card 8 the day shift's runner: ghost lead (send Ron or a driver to the booked address)"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.lead",
+   "text": "They bolt at the kerb. Go straight after, not round the car. Get his collar and he's all conversation.",
+   "for": "card 8 the day shift's runner: talker lead (the collar, then words)"
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.lead",
+   "text": "Ran off without paying? Tell his landlady, love. Or tell me. Same thing, only I'm quicker.",
+   "for": "card 8 the day shift's runner: schemer lead (his landlady or the caff told)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.lead",
+   "text": "A door's my trade, boss. Send me. Or sit across from hers in the car. Folk know the car.",
+   "for": "card 10 the minding job at Julie's door: ghost lead (send Ron, or the cab outside)"
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.lead",
+   "text": "You needn't say owt. But he's never once been spoken to on my step. I'd like to hear it.",
+   "for": "card 10 the minding job at Julie's door: talker lead (stand and say a word to the rent man)"
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.lead",
+   "text": "Julie's rent man answers to Dawn Pybus's office. Dawn's on my step at nine. She carries what she's told.",
+   "for": "card 10 the minding job at Julie's door: schemer lead (a word to Dawn Pybus before six)"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.lead",
+   "text": "He left a place, an hour and no name. Not going? Say so. He'll call back, and I'll tell him.",
+   "for": "card 11 Sheila's message: ghost lead (word sent back, or let it lapse)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.lead",
+   "text": "Man wants a word at Rinaldi's. I'd go and hear it. Hearing's free.",
+   "for": "card 11 Sheila's message: talker lead (go and meet him)"
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.lead",
+   "text": "Look at him through Grace's window before you sit down. Tell me his coat and I'll tell you his name.",
+   "for": "card 11 Sheila's message: schemer lead (watch the caff first, learn who he is)"
+  },
+  {
+   "who": "old_firm_man",
+   "situation": "story.route",
+   "text": "It's the right envelope. It's the wrong hand.",
+   "time": [
+    "night"
+   ],
+   "for": "card 3: the old firm's man to a go-between carrying a yes, as he takes it"
+  },
+  {
+   "who": "old_firm_man",
+   "situation": "story.route",
+   "text": "Take him that back. Mickey carried his own.",
+   "time": [
+    "night"
+   ],
+   "for": "card 3: the old firm's man to a go-between, handing back the empty envelope"
+  },
+  {
+   "who": "old_firm_man",
+   "situation": "story.route",
+   "text": "Wednesday. Tell him I said him.",
+   "time": [
+    "night"
+   ],
+   "for": "card 3: the old firm's man to a go-between, sending him off (night one; Friday on night three)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "He took it. Read it by torch, sent the van off, give it me back. Wednesday, he says. You.",
+   "deed": "carry",
+   "for": "card 3: the go-between's report at the office next morning, Ron (night one; Friday on night three)"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.route",
+   "text": "Gave it him. He read our whole night by torch like a final demand. Wednesday, he says, and you.",
+   "deed": "carry",
+   "for": "card 3: the go-between's report at the office next morning, Kevin (night one; Friday on night three)"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.route",
+   "text": "Done. He read it and sent a van off. Wants you Wednesday. I didn't ask.",
+   "deed": "carry",
+   "for": "card 3: the go-between's report at the office next morning, Terry (night one; Friday on night three)"
+  },
+  {
+   "who": "old_firm_man",
+   "situation": "story.route",
+   "text": "You sent a man last time. Mickey never sent. Mickey's?",
+   "time": [
+    "night"
+   ],
+   "for": "cards 3 and 9: the man's opener on the next ask night when Frank sent someone last time and now comes himself"
+  },
+  {
+   "who": "old_firm_man",
+   "situation": "story.route",
+   "text": "Twice he's sent. I've still not seen what he looks like.",
+   "time": [
+    "night"
+   ],
+   "for": "card 9: the man's opener to a go-between on night three, a go-between having come on night one too"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.route",
+   "text": "He's not stood there tonight. I am. Mickey's?",
+   "time": [
+    "night"
+   ],
+   "for": "cards 3 and 9 fallback: the old firm's van man takes the envelope when the old man is hurt or held (no people id) (speaker: the old firm's van man at the landing, no name)"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.route",
+   "text": "I'll read it in the van. He's the one with the torch.",
+   "time": [
+    "night"
+   ],
+   "for": "cards 3 and 9 fallback: the old firm's van man, the envelope in his hand (speaker: the old firm's van man at the landing, no name)"
+  },
+  {
+   "who": "old_firm_man",
+   "situation": "story.route",
+   "text": "Twice missed, Ron. I'll ask you now. He can hear it off you.",
+   "time": [
+    "night"
+   ],
+   "for": "card 9: the man's word to Ron after a second missed night"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "He's stopped asking for you, boss. He asks me now. Twice missed, and he counts.",
+   "for": "card 9: Ron carrying the man's word, opening the asks on nights 5 and 7"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "Same wall as Monday, boss. Any road you come back, it's past me.",
+   "time": [
+    "night"
+   ],
+   "for": "card 9: Ron at the wall on Wednesday as Frank goes down (only where Monday's carry was made)"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "I'll have that back. It wants carrying again Friday.",
+   "time": [
+    "night"
+   ],
+   "for": "card 9: Ron at the wall on Wednesday, taking the empty envelope"
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.route",
+   "text": "Now then. Last night's envelope. There's a sheet in it with this office's fares on, in a woman's hand.",
+   "time": [
+    "morning"
+   ],
+   "deed": "search",
+   "for": "card 3 failure, stood and searched: PC Haigh's call at the office about the kept envelope"
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.route",
+   "text": "It's in my pocketbook, and it stops at the station a week. If it's the firm's, come and say so.",
+   "time": [
+    "morning"
+   ],
+   "deed": "search",
+   "for": "card 3 failure: PC Haigh's call at the office, the week and the way back"
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.route",
+   "text": "Mr Suddaby walked that quay at ten for years and I never had cause. Somebody here's given me cause.",
+   "time": [
+    "morning"
+   ],
+   "deed": "search",
+   "for": "card 3 failure: PC Haigh's call at the office, going"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.route",
+   "text": "A week, love. It's the pink off my day book. Show him the white it came off and it's ours.",
+   "time": [
+    "morning"
+   ],
+   "deed": "search",
+   "for": "card 3 failure: Sheila at her counter after PC Haigh's call (said to Frank, never to the constable)"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "story.route",
+   "text": "I can't hold a boat. I can be slow with a rope. From the ticket window it looks the same.",
+   "time": [
+    "morning"
+   ],
+   "for": "card 1 F1 schemer: Gordon asked to hold the 9.20 a minute, agreeing"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "story.route",
+   "text": "Twenty past is twenty past. Tide'll not wait on Mickey's, and no more will the company.",
+   "time": [
+    "morning"
+   ],
+   "for": "card 1 F1 schemer: Gordon asked to hold the 9.20 a minute, refusing"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "story.route",
+   "text": "That's a minute Mickey's owes me. I'll say when I want it.",
+   "time": [
+    "morning"
+   ],
+   "for": "card 1 F1 schemer: Gordon with the rope in his hands as Julie boards"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "Twenty-two pound, Darren. It's his book now. He's read your page.",
+   "for": "card 5 ghost: Ron collecting from Darren alone, at the rank"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "Money, or what you've heard. If it's heard, say it slow. I've to carry it.",
+   "for": "card 5 ghost: Ron collecting from Darren alone, taking it in what he hears"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "Fifteen pound, Lee. I'm stood here for the boss. I've nowhere else to be.",
+   "for": "card 6 ghost: Ron collecting from Lee alone, in the doorway"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "Your dad stood the pen next to me. He'd have paid before it came to his door.",
+   "for": "card 6 ghost: Ron collecting from Lee alone, the second line"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.route",
+   "text": "You sent Ron. For twenty-two pound. That's a crane to lift a fish box. I'm flattered.",
+   "for": "card 5 ghost: Darren's next-day version, to Frank's face"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.route",
+   "text": "Mickey's sent Ron Kirby for my twenty-two pound. New owner never showed. Long arm. Stops indoors.",
+   "for": "card 5 ghost: Darren's next-day version, told at the caff and the rank"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.route",
+   "text": "Ron filled my doorway yesterday, on your say. I'd have stood for it to your face.",
+   "for": "card 6 ghost: Lee's next-day version, to Frank's face"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "Saw Darren, boss. Nowt in his pockets. He's given me a thing he heard. It's yours to price.",
+   "for": "card 5 ghost: Ron's report to Frank, Darren"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.route",
+   "text": "Lee turned his pocket out. It's on Sheila's counter. For the rest I've his word. I'd take it.",
+   "for": "card 6 ghost: Ron's report to Frank, Lee"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.route",
+   "text": "Caff by ten, boat queue by eleven, and it never came from you. What's it worth off the twenty-two?",
+   "for": "card 5 schemer: Darren agreeing to carry a story for part of his debt"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.route",
+   "text": "If it's not true, don't tell me. I say a thing better when I believe it.",
+   "for": "card 5 schemer: Darren agreeing to carry a story, the second line"
+  },
+  {
+   "who": "stathers",
+   "situation": "story.route",
+   "text": "Drewery stands my pen. I'll not have him called off it for fifteen pound. Here. I'll have a receipt.",
+   "deed": "payment",
+   "for": "card 6 schemer: Stathers at the gate, paying Lee's debt"
+  },
+  {
+   "who": "stathers",
+   "situation": "story.route",
+   "text": "Mrs Jensen says a man's debts are his own. Drewery's hers at six. The fifteen's yours to chase.",
+   "for": "card 6 schemer failure: Stathers at the gate, refusing"
+  },
+  {
+   "who": "stathers",
+   "situation": "story.route",
+   "text": "You've told me and I've heard it. That's all you've bought.",
+   "for": "card 6 schemer failure: Stathers holds the telling and does nothing"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.route",
+   "text": "It's paid. Stathers. Nobody asked me. You'd have taken Fridays off me. He'll take mornings.",
+   "deed": "payment",
+   "for": "card 6 schemer: Lee naming Stathers as the payer"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.route",
+   "text": "Drewery, L. Fifteen pounds, paid in full. By the hand of F. Stathers. I write whose hand, love.",
+   "deed": "payment",
+   "for": "card 6 schemer: Sheila's book line for a third-party payment, read back"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.route",
+   "text": "So you say. It came out of his pocket, and the book only knows pockets.",
+   "deed": "payment",
+   "for": "card 6 schemer: Sheila weighing Frank's claim that the payment was his doing"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "story.route",
+   "text": "A lodger of mine, running from a cab? Not from this address. Leave it with me until Friday.",
+   "for": "card 8 schemer: the runner's landlady told he runs from fares (Mrs Rennison, where he lodges at Regent House)"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "story.route",
+   "text": "He'll pay you, or he'll find his key doesn't fit. I've said as much to better men.",
+   "for": "card 8 schemer: the runner's landlady, the second line"
+  },
+  {
+   "who": "kind:fare_person",
+   "situation": "story.route",
+   "text": "I've got it! Other pocket. It's always been in the other pocket.",
+   "for": "card 8 talker: the runner, a hand on his collar"
+  },
+  {
+   "who": "kind:fare_person",
+   "situation": "story.route",
+   "text": "Mickey's, at my door, for one fare? Here. Tell them I was coming in with it.",
+   "deed": "payment",
+   "for": "card 8 ghost: the runner at the booked address, to Ron or a driver"
+  },
+  {
+   "who": "kind:fare_person",
+   "situation": "story.route",
+   "text": "Here. All of it. You'd no call to tell her. I've to eat my breakfast at that table.",
+   "deed": "payment",
+   "for": "card 8 schemer: the runner paying up after his landlady's word"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "story.route",
+   "text": "Oh. Right. I'll tell Mr Askew what you've said, word for word. Sorry. I only carry the book.",
+   "for": "card 10 schemer: Dawn Pybus told before six that Julie is under Mickey's eye"
+  },
+  {
+   "who": "dawn_pybus",
+   "situation": "story.route",
+   "text": "Who walks up with him at six isn't mine to say. But he'll have heard before he sets off. Sorry.",
+   "for": "card 10 schemer: Dawn Pybus warned before six, the second line"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.route",
+   "text": "Keep Haigh at the rank end? I can talk to a bobby all night. It's stopping I've never managed.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "card 3 second schemer way: Darren asked to keep the constable talking (waits on the justice pass's stop rule)"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.route",
+   "text": "Mr Haigh! Just the man. My pager keeps going off and nobody's ringing it. Is that a police matter?",
+   "time": [
+    "night"
+   ],
+   "for": "card 3 second schemer way: Darren hailing PC Haigh at the rank end"
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.route",
+   "text": "Now then, Darren. You're up late for a man with nowhere to be.",
+   "time": [
+    "night"
+   ],
+   "for": "card 3 second schemer way: PC Haigh's small talk, stopping for Darren"
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.route",
+   "text": "It's not the walking gets your knees on nights. It's the standing about being talked at.",
+   "time": [
+    "night"
+   ],
+   "for": "card 3 second schemer way: PC Haigh's small talk, the second line"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Wait while I get this sash up. There. You're lost. Make for {landmark}.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a sash pushed up"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "I've only come out with the milk bottles, love. It's {landmark} you want.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a woman putting out milk bottles"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Twice past my step, and I've only smoked the one. Aim for {landmark}.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a man on a step with a cigarette"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Up here, love. Don't jump, I never sleep. Get yourself to {landmark}.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a lit upstairs window"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "I'd walk you, but I'm due on shift. Head for {landmark} and ask again.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a man leaving his door for a shift"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Tibby! Not you, love, the cat. You're lost, though. Try {landmark}.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a woman calling the cat in"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "I'm locking up, so I'll say it once. Find {landmark} and start from there.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a doorway being locked for the night"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Who's that on my step? Oh. Only lost. Go as far as {landmark}, then ask.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a door opened on the chain"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Three times you've been past. It's better than the television. You want {landmark}.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a curtain held back at a lit window"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Some of us are in bed. If I say {landmark}, will you stop walking up and down?",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a bedroom window thrown open"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "Stand in the light where I can see you. Aye, lost. You want to reach {landmark}.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a man in a lit doorway"
+  },
+  {
+   "who": "kind:anyone",
+   "situation": "story.window_way",
+   "text": "I thought you were our Alan in from his shift. He knows his way. Start from {landmark}.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-33, 7.18 rule 3: the way offered by night, template; the opening is a door opened to footsteps"
+  },
+  {
+   "who": "frank",
+   "situation": "story.self_way",
+   "text": "Same lamp twice. Water's downhill, and I know {landmark}. Start from there and count.",
+   "for": "OL-33, 7.18 rule 3: Frank to himself at three minutes, nobody near; template, {landmark} the nearest he knows"
+  },
+  {
+   "who": "frank",
+   "situation": "story.self_way",
+   "text": "I'll not ask. The water's at the bottom of every street here. Then {landmark}. Then I know where I am.",
+   "for": "OL-33, 7.18 rule 3: Frank to himself at three minutes, nobody near; template"
+  },
+  {
+   "who": "frank",
+   "situation": "story.self_way",
+   "text": "Three times past that door. Stop. Water first, downhill. Then {landmark}. Then count the doors.",
+   "for": "OL-33, 7.18 rule 3: Frank to himself at six minutes, still lost; template"
+  },
+  {
+   "who": "frank",
+   "situation": "story.self_way",
+   "text": "I can hear the water. I can find {landmark}. That's two fixed. A street's only what's between them.",
+   "for": "OL-33, 7.18 rule 3: Frank to himself at six minutes, still lost; template"
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.key_fact",
+   "text": "Ask me, promise me, lie to me, love. I'll remember which you did.",
+   "for": "OL-34 key fact: talking, what he can say to people"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.key_fact",
+   "text": "Don't just nod at me. Ask me a thing. Offer me a thing. I've a price for either.",
+   "for": "OL-34 key fact: talking, what he can say to people"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.key_fact",
+   "text": "Walk off when you've had enough. Mickey did. Middle of a sentence. I finished it to the windscreen.",
+   "for": "OL-34 key fact: walking out of a talk"
+  },
+  {
+   "who": "june_suddaby",
+   "situation": "story.key_fact",
+   "text": "You can go whenever you like. You don't have to finish. I never did, here.",
+   "for": "OL-34 key fact: walking out of a talk"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.key_fact",
+   "text": "Look at your wrist, love, not at me. I only give the time to cars.",
+   "for": "OL-34 key fact: the watch"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.key_fact",
+   "text": "After ten, I said. You've a watch on, boss. Mickey went by his.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-34 key fact: the watch; Monday night, before the carry"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.key_fact",
+   "text": "Darren's on that rank at half twelve, never before. Sit down till half twelve, love. You're wearing my lino.",
+   "time": [
+    "morning"
+   ],
+   "for": "OL-34 key fact: waiting until a time; Tuesday, the debt book"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.key_fact",
+   "text": "You're early, love. He said the hour, not before it. Sit till then. I'll fetch you a tea.",
+   "for": "OL-34 key fact: waiting until a time; a meeting at the caff"
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.key_fact",
+   "text": "Get your head down, boss. It'll be morning the next you know. Owt wants you, it'll knock.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-34 key fact: sleeping through to morning"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.key_fact",
+   "text": "Go to bed. I'll have the street till six. Pauline'll give it you back at seven.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "OL-34 key fact: sleeping through to morning"
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.key_fact",
+   "text": "Write it in that notebook, love. Who wants what, and by when. I'll not be your memory as well.",
+   "for": "OL-34 key fact: the things waiting on him, in his notebook"
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.key_fact",
+   "text": "You've a notebook, I've seen it. Who owes, who's waiting, what day. Am I in it? What day am I?",
+   "for": "OL-34 key fact: the things waiting on him, in his notebook"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.key_fact",
+   "text": "Give us your map. See, nowt on it you've not walked. I'll tell you the rest, I'm not busy.",
+   "for": "OL-34 key fact: the map"
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.key_fact",
+   "text": "Have you your map? Put your finger where I say. There. Now you'll not need telling twice.",
+   "for": "OL-34 key fact: the map"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.key_fact",
+   "text": "Gone out of your head? Ask me again, love. I've told men everything twice since I could reach the urn.",
+   "for": "OL-34 key fact: asking again for help"
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.key_fact",
+   "text": "If you've lost it, say so on the set and I'll say it again. That's what a set's for.",
+   "for": "OL-34 key fact: asking again for help; in a car, on the radio"
+  }
+ ]
+}

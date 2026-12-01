@@ -5,19 +5,543 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/pc_ibbotson.json (card: who, speak)"
+  "people/pc_ibbotson.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Martin Ibbotson's own street lines: once a day each (3.6.3). 60 needed, 0 written.",
+ "note": "Martin Ibbotson's own street lines: once a day each (3.6.3). 60 needed, 36 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "pc_ibbotson.own.to_write",
    "who": "pc_ibbotson",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 60 own street lines, about 7 words each, in the voice of the card (people/pc_ibbotson.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/pc_ibbotson.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_stranger.01",
+   "who": "pc_ibbotson",
+   "situation": "greeting.stranger",
+   "text": "Can I help, sir? You're reading door numbers.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger on his beat, looking for a door"
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_owner.01",
+   "who": "pc_ibbotson",
+   "situation": "greeting.owner",
+   "text": "Number one, sir. I was sorry about Mr Suddaby.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting once he knows who he is"
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_owner.02",
+   "who": "pc_ibbotson",
+   "situation": "greeting.owner",
+   "text": "Mr Kirby's stayed on, sir. I'm glad of that.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "passing the rank"
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_regard_neutral.01",
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.neutral",
+   "text": "I tried your door at half past six, sir. Secure.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "on the beat; he tries Mickey's door at the start of the early turn"
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_regard_afraid.01",
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.afraid",
+   "text": "Keep two paces off, sir, if you would. Thank you.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "wary of him after violence"
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_regard_angry.01",
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.angry",
+   "text": "You've made me paperwork, sir. I shan't thank you.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "after reports that name him"
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_regard_appearance.01",
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.appearance",
+   "text": "That's blood on your cuff, sir. Is it yours?",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is bloodied"
+  },
+  {
+   "id": "pc_ibbotson.s1.greeting_regard_appearance.02",
+   "who": "pc_ibbotson",
+   "situation": "greeting.regard.appearance",
+   "text": "Mr Suddaby's coat, sir. I knew it before I knew you.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is in Mickey's coat"
+  },
+  {
+   "id": "pc_ibbotson.s1.everyday.01",
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "I set my watch by Mr Kirby's engine, sir.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "car two on the rank; Ron's ten minutes"
+  },
+  {
+   "id": "pc_ibbotson.s1.everyday.02",
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "Wednesdays the bin lorry has Quay Street till nine, sir.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the street; bin day"
+  },
+  {
+   "id": "pc_ibbotson.s1.everyday.03",
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "Ladder on the footway at number seven. I've spoken to him twice.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "Shaun's ladder at the empty unit"
+  },
+  {
+   "id": "pc_ibbotson.s1.everyday.04",
+   "who": "pc_ibbotson",
+   "situation": "everyday",
+   "text": "The Mariner's boarded, sir. I still try the door.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "his beat; the boarded building on the north road"
+  },
+  {
+   "id": "pc_ibbotson.s1.at_work.01",
+   "who": "pc_ibbotson",
+   "situation": "at_work",
+   "text": "Half past. Quay Street foot. Nothing. Write nothing.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, standing at the foot of Quay Street"
+  },
+  {
+   "id": "pc_ibbotson.s1.in_rain.01",
+   "who": "pc_ibbotson",
+   "situation": "in_rain",
+   "text": "Rain keeps a beat quiet, sir. I don't mind it.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "raining on the beat"
+  },
+  {
+   "id": "pc_ibbotson.s1.bumped.01",
+   "who": "pc_ibbotson",
+   "situation": "bumped",
+   "text": "My fault, sir. I was reading a number plate.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he walks into him"
+  },
+  {
+   "id": "pc_ibbotson.s1.after_deed.01",
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "I'm told a cab reversed down the tenfoot, sir. I'm glad I was only told.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "within a day of the tenfoot backwards (deed F1, done); he was told, not there"
+  },
+  {
+   "id": "pc_ibbotson.s1.after_deed.02",
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "A man was knocked down here, sir. I'm told you stood nearest.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "fight"
+   },
+   "for": "a fight he was told of"
+  },
+  {
+   "id": "pc_ibbotson.s1.after_deed.03",
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "Calling in Mickey's debts, sir? See it stops at calling.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "payment"
+   },
+   "for": "the debt book being collected"
+  },
+  {
+   "id": "pc_ibbotson.s1.after_deed.04",
+   "who": "pc_ibbotson",
+   "situation": "after_deed",
+   "text": "You let a debt stand, sir. That gets noticed too.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "mercy"
+   },
+   "for": "a debt let stand"
+  },
+  {
+   "id": "pc_ibbotson.s1.crime_face.01",
+   "who": "pc_ibbotson",
+   "situation": "crime_face",
+   "text": "In front of me, sir. I can't not have seen it.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed in his sight"
+  },
+  {
+   "id": "pc_ibbotson.s1.crime_noise.01",
+   "who": "pc_ibbotson",
+   "situation": "crime_noise",
+   "text": "I heard it, sir. Wait here. I'd sooner look than guess.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise off the beat; he goes to look"
+  },
+  {
+   "id": "pc_ibbotson.s1.ask.01",
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Number one wants a keyholder, sir. Our card still says Mr Suddaby.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the station's keyholder card for Mickey's door"
+  },
+  {
+   "id": "pc_ibbotson.s1.ask.02",
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Your name for my book, sir. And spell the surname.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a name taken, where a challenge finds no grounds to search"
+  },
+  {
+   "id": "pc_ibbotson.s1.refuse.01",
+   "who": "pc_ibbotson",
+   "situation": "refuse",
+   "text": "Put that away, sir. Holding it out is an offence.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a note offered to him"
+  },
+  {
+   "id": "pc_ibbotson.s1.refuse.02",
+   "who": "pc_ibbotson",
+   "situation": "refuse",
+   "text": "The fire's a CID matter, sir. I wouldn't know.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked about the warehouse fire"
+  },
+  {
+   "id": "pc_ibbotson.s1.refuse.03",
+   "who": "pc_ibbotson",
+   "situation": "refuse",
+   "text": "A statement's been made, sir. By whom, I can't say.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked who reported him"
+  },
+  {
+   "id": "pc_ibbotson.s1.gossip.01",
+   "who": "pc_ibbotson",
+   "situation": "gossip",
+   "text": "White hatchback meets every boat, sir. No roof sign. I've its number.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: the unsigned car taking the boat's fares; seen, no name"
+  },
+  {
+   "id": "pc_ibbotson.s1.gossip.02",
+   "who": "pc_ibbotson",
+   "situation": "gossip",
+   "text": "Darren Milner's on your rank by dinner time, sir. Waiting, he says.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "holds: where Darren stands most days"
+  },
+  {
+   "id": "pc_ibbotson.s1.gossip.03",
+   "who": "pc_ibbotson",
+   "situation": "gossip",
+   "text": "That timber ship's held for a debt, sir. Not her master's.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: the ship at the basin wall"
+  },
+  {
+   "id": "pc_ibbotson.s1.farewell.01",
+   "who": "pc_ibbotson",
+   "situation": "farewell",
+   "text": "Good day, sir. I'm on till two. PC Ackrill after.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; the early turn"
+  },
+  {
+   "id": "pc_ibbotson.s1.ask.03",
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Just a moment, sir. Stay there. I'll come to you.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the stop: called out from a distance, before he acts"
+  },
+  {
+   "id": "pc_ibbotson.s1.ask.04",
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "A word, sir. You're a long way from a front door.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the stop: a word; found where he should not be, no grounds to search yet"
+  },
+  {
+   "id": "pc_ibbotson.s1.ask.05",
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Your coat hangs heavy on one side, sir. What's under it?",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the stop: what is under the coat"
+  },
+  {
+   "id": "pc_ibbotson.s1.ask.06",
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "PC Ibbotson, sir, from the town station. I'm searching you for stolen goods.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the stop: said before the search (his name, his station, what he looks for)"
+  },
+  {
+   "id": "pc_ibbotson.s1.ask.07",
+   "who": "pc_ibbotson",
+   "situation": "ask",
+   "text": "Arms out, sir. Any blade or point, say so now.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the stop: searching"
+  },
+  {
+   "id": "pc_ibbotson.s1.farewell.02",
+   "who": "pc_ibbotson",
+   "situation": "farewell",
+   "text": "That's all, sir. I'm obliged. Mind how you go.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pc_ibbotson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the stop: letting him go, nothing found or talked round"
   }
  ]
 }

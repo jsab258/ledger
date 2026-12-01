@@ -104,7 +104,8 @@
   "rival_head": "Danny, the Widow, Agar (authored scenes)",
   "fare_person": "fares.json people",
   "giver": "a side story's giver",
-  "anyone": "any speaker"
+  "anyone": "any speaker",
+  "van_man": "the old firm's van man at the landing (no name, no cast voice; plain text)"
  },
  "regards": [
   "afraid",
@@ -124,7 +125,7 @@
  "situations": [
   {
    "situation": "after_deed",
-   "lines": 104,
+   "lines": 154,
    "live_when": "within a game day of a deed the speaker holds"
   },
   {
@@ -134,22 +135,22 @@
   },
   {
    "situation": "at_work",
-   "lines": 10,
+   "lines": 102,
    "live_when": "the speaker at a work row of his routine"
   },
   {
    "situation": "bumped",
-   "lines": 114,
+   "lines": 135,
    "live_when": "Frank walks into the speaker"
   },
   {
    "situation": "crime_face",
-   "lines": 104,
+   "lines": 125,
    "live_when": "a deed seen with a face known"
   },
   {
    "situation": "crime_noise",
-   "lines": 104,
+   "lines": 122,
    "live_when": "a deed heard, not seen"
   },
   {
@@ -194,12 +195,12 @@
   },
   {
    "situation": "everyday",
-   "lines": 10,
+   "lines": 125,
    "live_when": "any hour, no event (the floor that keeps 14 situations live)"
   },
   {
    "situation": "farewell",
-   "lines": 107,
+   "lines": 156,
    "live_when": "a talk ends"
   },
   {
@@ -219,62 +220,62 @@
   },
   {
    "situation": "greeting.owner",
-   "lines": 103,
+   "lines": 147,
    "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
   },
   {
    "situation": "greeting.regard.afraid",
-   "lines": 10,
+   "lines": 92,
    "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
   },
   {
    "situation": "greeting.regard.angry",
-   "lines": 10,
+   "lines": 95,
    "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
   },
   {
    "situation": "greeting.regard.appearance",
-   "lines": 10,
+   "lines": 103,
    "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
   },
   {
    "situation": "greeting.regard.neutral",
-   "lines": 10,
+   "lines": 90,
    "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
   },
   {
    "situation": "greeting.stranger",
-   "lines": 104,
+   "lines": 130,
    "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
   },
   {
    "situation": "in_rain",
-   "lines": 117,
+   "lines": 139,
    "live_when": "raining"
   },
   {
    "situation": "know.comment",
-   "lines": 10,
+   "lines": 70,
    "live_when": "the knowing ladder (2.4.3): the step matches what the speaker holds"
   },
   {
    "situation": "know.confront",
-   "lines": 10,
+   "lines": 70,
    "live_when": "the knowing ladder (2.4.3): the step matches what the speaker holds"
   },
   {
    "situation": "know.refuse",
-   "lines": 10,
+   "lines": 70,
    "live_when": "the knowing ladder (2.4.3): the step matches what the speaker holds"
   },
   {
    "situation": "man_down",
-   "lines": 10,
+   "lines": 70,
    "live_when": "a body or a man down within sight"
   },
   {
    "situation": "neighbours",
-   "lines": 10,
+   "lines": 70,
    "live_when": "two speakers within 7 m who know each other"
   },
   {
@@ -314,7 +315,7 @@
   },
   {
    "situation": "story.name_said",
-   "lines": 1,
+   "lines": 9,
    "live_when": "authored scenes (the story lane)"
   },
   {
@@ -329,7 +330,7 @@
   },
   {
    "situation": "story.pauline_air",
-   "lines": 1,
+   "lines": 21,
    "live_when": "authored scenes (the story lane)"
   },
   {
@@ -414,13 +415,103 @@
   },
   {
    "situation": "talk_of_deeds",
-   "lines": 10,
+   "lines": 70,
    "live_when": "bystanders within 7 m of each other, a deed of his in their memory"
   },
   {
    "situation": "voice.ron",
    "lines": 16,
    "live_when": "authored moments only"
+  },
+  {
+   "situation": "ask",
+   "lines": 42,
+   "live_when": "the person's own ask of Frank, from their card"
+  },
+  {
+   "situation": "debt",
+   "lines": 35,
+   "live_when": "a debtor's own words about their debt (OL-31)"
+  },
+  {
+   "situation": "gossip",
+   "lines": 67,
+   "live_when": "the person passes on something they hold, at the strength they hold it"
+  },
+  {
+   "situation": "own",
+   "lines": 55,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "refuse",
+   "lines": 41,
+   "live_when": "the person turns Frank down"
+  },
+  {
+   "situation": "story.L01",
+   "lines": 7,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.L02",
+   "lines": 5,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.L03",
+   "lines": 11,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.L04",
+   "lines": 17,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.ada_window",
+   "lines": 6,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.claim",
+   "lines": 5,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.fail_forward",
+   "lines": 11,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.key_fact",
+   "lines": 16,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.lead",
+   "lines": 29,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.route",
+   "lines": 49,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.self_way",
+   "lines": 4,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.the_count",
+   "lines": 15,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.window_way",
+   "lines": 12,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
   }
  ]
 }

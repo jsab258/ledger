@@ -1,0 +1,193 @@
+{
+ "unit": "own-hal_metcalfe",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "hal_metcalfe",
+   "situation": "greeting.stranger",
+   "text": "Good morning. Were you sent, or are you browsing?",
+   "standing": [
+    "stranger"
+   ],
+   "time": [
+    "morning"
+   ],
+   "for": "a stranger in his doorway; most who come are sent"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "greeting.owner",
+   "text": "The new owner. I'd heard. What had you heard about me?",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting in the shop"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.afraid",
+   "text": "I've a poor memory for faces. Shall we leave it at that?",
+   "regard": [
+    "afraid"
+   ],
+   "for": "he fears Frank and offers to forget"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.angry",
+   "text": "Was there something? No. I didn't think there was.",
+   "regard": [
+    "angry"
+   ],
+   "for": "he is angry with Frank and will not serve him"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.appearance",
+   "text": "There's blood on your collar. Had you noticed? Others will.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank is bloodied"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.neutral",
+   "text": "Good afternoon. The tray's as you see it. Always is.",
+   "regard": [
+    "neutral"
+   ],
+   "time": [
+    "afternoon"
+   ],
+   "for": "at the one tray in his window"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "everyday",
+   "text": "Bought and sold, the window says. The first word's true.",
+   "for": "the coin shop that sells no coins"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "everyday",
+   "text": "I take my tea up the street. Grace's is all ears.",
+   "for": "why he walks past the caff next door to the Copper Kettle at half twelve"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "at_work",
+   "text": "Back door bolted? Bolted. Good.",
+   "for": "to himself, checking the alley door"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "in_rain",
+   "text": "Rain. Good. It keeps people from looking in.",
+   "weather": [
+    "rain"
+   ],
+   "for": "at his window in the rain"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "bumped",
+   "text": "Was the pavement not wide enough for you?",
+   "for": "Frank walks into him on the quay"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "after_deed",
+   "text": "Forty-one doors, I'm told. Which number was mine?",
+   "standing": [
+    "owner"
+   ],
+   "deed": "boast",
+   "for": "from Tuesday, after Monday night's speech got round"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "after_deed",
+   "text": "The parade will have it tomorrow. I had it today.",
+   "for": "any deed he holds; he hears a day before the street"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "crime_face",
+   "text": "I didn't see that. Remember, later, that I didn't.",
+   "for": "he saw Frank do it and knows him; he never goes to the police"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "crime_noise",
+   "text": "Did you hear something? No. Nor did I.",
+   "for": "a noise on the quay"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "ask",
+   "text": "Come on a Monday. Bring a paper. I'll say what's said.",
+   "standing": [
+    "owner"
+   ],
+   "for": "his Mondays; what the street says of the new owner, a day early"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "refuse",
+   "text": "The fire? I've no opinion. I'll say it again. No opinion.",
+   "for": "Frank asks about the warehouse fire"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "refuse",
+   "text": "The back door's for people I've never met. You, I've met.",
+   "for": "Frank asks to come by the alley door, or what is left there"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "refuse",
+   "text": "Who pawned what? What makes you think I'd know?",
+   "for": "Frank asks who pledged the watch at Rita's"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "gossip",
+   "text": "A watch in Rita's window. I know who brought it. Do you?",
+   "standing": [
+    "owner"
+   ],
+   "for": "Mickey's watch; he knows who pledged it and does not say"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "gossip",
+   "text": "Mickey's daughter takes tea alone at the Copper Kettle. Daily.",
+   "standing": [
+    "owner"
+   ],
+   "for": "about June Suddaby, whom he sees there every dinner time"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "farewell",
+   "text": "If you're asked, we talked about coins.",
+   "for": "a talk ends in the shop"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "farewell",
+   "text": "Close the door gently. The bell's the loudest thing I own.",
+   "for": "a talk ends; Frank leaves the shop"
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "farewell",
+   "text": "Good afternoon. Monday, if you've a mind.",
+   "time": [
+    "afternoon"
+   ],
+   "for": "a talk ends; his Mondays stand open"
+  }
+ ]
+}

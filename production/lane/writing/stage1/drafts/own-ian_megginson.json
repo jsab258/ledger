@@ -1,0 +1,181 @@
+{
+ "unit": "own-ian_megginson",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "ian_megginson",
+   "situation": "greeting.stranger",
+   "text": "Locked out, or want something opening? I do both.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger near his bench or his bike"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "greeting.owner",
+   "text": "I told your uncle about that front lock. Now I've told you.",
+   "standing": [
+    "owner"
+   ],
+   "for": "passing Mickey's door"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "greeting.regard.neutral",
+   "text": "Nothing broken? Give it time.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "passing with the tool bag"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "greeting.regard.afraid",
+   "text": "Only tools in the bag. My name's punched in every one.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "greeting.regard.angry",
+   "text": "I'll still do your lock right. Just not say good morning.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with him"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "greeting.regard.appearance",
+   "text": "That knuckle's split. You'll not turn a key tomorrow.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is bloodied"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "everyday",
+   "text": "Les Cotterill asks whose door it is. I ask which lock.",
+   "for": "his trade; the other locksmith at the yard"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "everyday",
+   "text": "Three levers, this whole street. Rita's is five. She knows why.",
+   "for": "the locks of Quay Street"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "everyday",
+   "text": "Nobody's bought a better lock this year. That tells you the year.",
+   "for": "prices and the street"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "at_work",
+   "text": "Up you come. One more. There. Three levers, like I said.",
+   "for": "to himself, at a lock"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "in_rain",
+   "text": "Doors swell in this. Three to free by Friday.",
+   "weather": [
+    "rain"
+   ],
+   "for": "raining"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "bumped",
+   "text": "Mind the bag. There's files in there would open your leg.",
+   "for": "he walks into him"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "after_deed",
+   "text": "Somebody's got in somewhere. Who's not my business. How is.",
+   "deed": "search",
+   "for": "a break-in he has heard of"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "crime_face",
+   "text": "I look at hands, in this trade. I'll know yours.",
+   "for": "a deed seen"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "crime_noise",
+   "text": "I know that sound. Something opened that didn't want opening.",
+   "for": "a noise heard"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "ask",
+   "text": "Let me change that front lock. At cost. It offends me.",
+   "standing": [
+    "owner"
+   ],
+   "for": "Mickey's front door"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "refuse",
+   "text": "I don't say whose keys I've cut. You'll be glad, one day.",
+   "for": "asked who has a key to something"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "refuse",
+   "text": "I'll not fit a cheap one. I'd have to walk past it.",
+   "for": "asked for the cheapest lock"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "New padlock on the net store. Not mine. Better than mine.",
+   "for": "holds: the Widow's net store on the quay"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "Les Cotterill cut Danny Cammack a key once. He's not been easy since.",
+   "for": "holds: a key cut for Danny; for what, he does not know"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "Dennis Iveson pays out of his coat all day. It never runs dry.",
+   "for": "holds: Iveson has money (his bench is in Iveson's yard)"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "Your front lock's been tried. Fresh scratches. A hairpin, and no patience.",
+   "standing": [
+    "owner"
+   ],
+   "for": "holds from Tuesday: the scratched lock (D03's sign)"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "farewell",
+   "text": "Sundays I'm on the allotment. Locks keep till Monday. Mostly.",
+   "for": "a talk ends"
+  },
+  {
+   "who": "ian_megginson",
+   "situation": "farewell",
+   "text": "If it sticks, don't force it. I'm at Iveson's yard.",
+   "for": "a talk ends"
+  }
+ ]
+}

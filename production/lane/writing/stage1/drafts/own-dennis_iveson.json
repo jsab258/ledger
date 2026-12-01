@@ -1,0 +1,236 @@
+{
+ "unit": "own-dennis_iveson",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "dennis_iveson",
+   "situation": "greeting.stranger",
+   "text": "Scales are honest. Dog isn't. What've you brought?",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger at the yard gate"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "greeting.owner",
+   "text": "Ha! Mickey's nephew. Eighty pound walks slow, doesn't it?",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting once he knows the owner; his 80 pounds on the book"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.afraid",
+   "text": "Steady. I'm sixty-two and the dog's deaf. We're no bother.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of Frank"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.angry",
+   "text": "I weigh things for a living. I've weighed you. Light.",
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with Frank"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.appearance",
+   "text": "A suit in a scrap yard. Either I'm being bought or buried.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank in the black funeral suit"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.appearance",
+   "text": "You're rusting. Stand still long enough and I'll weigh you in.",
+   "regard": [
+    "appearance"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "Frank soaked"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.neutral",
+   "text": "Come to sell or come to argue? I've time for both.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "an ordinary day in the yard"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "everyday",
+   "text": "I buy what the docks throw away. Lately that's the docks.",
+   "for": "work; his card's saying"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "everyday",
+   "text": "Forty year in scrap. It all comes to me in the end.",
+   "for": "work and the street"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "at_work",
+   "text": "Lead's lead. I don't ask it which roof.",
+   "for": "to himself at the scales (his card: buys anything)"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "at_work",
+   "text": "A ship's bell. Somebody's sold me a ship's bell. Where's the ship?",
+   "for": "to himself, sorting the yard"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "in_rain",
+   "text": "Dog won't come out in it. Lad won't go in. Wrong way round.",
+   "weather": [
+    "rain"
+   ],
+   "for": "rain in the yard; the lad is his yard hand"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "bumped",
+   "text": "Whoa! I'm not scrap. Not till I say.",
+   "for": "Frank walks into him"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "after_deed",
+   "text": "Mickey's car, backwards, down a tenfoot. Bend her next time. I pay cash.",
+   "deed": "drive",
+   "for": "the day of F1, held from the street's telling"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "after_deed",
+   "text": "By Christmas, I'm told. I've a yard full of what men meant by Christmas.",
+   "deed": "boast",
+   "for": "Frank's speech on the rank, come round from Darren"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "after_deed",
+   "text": "Forgave a debt, I hear. That word'll cost you more than the debt did.",
+   "deed": "mercy",
+   "for": "Frank struck out another debtor's line"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "crime_face",
+   "text": "I see everything that's not nailed down. That included.",
+   "for": "he sees a deed of Frank's and knows the face"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "crime_noise",
+   "text": "Good hinges on that door, by the sound. Pity.",
+   "for": "a door forced somewhere near, heard and not seen"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "ask",
+   "text": "When one of them cabs dies, and one will, she comes to me.",
+   "standing": [
+    "owner"
+   ],
+   "for": "he wants first refusal on the office's cars as scrap"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "refuse",
+   "text": "Ha. No. I sell to anyone. Favours are a different trade.",
+   "for": "turning Frank down"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "gossip",
+   "text": "Cammack's playing at it. Loud motor, new shoes. I've outlasted better.",
+   "for": "about Danny Cammack; his own opinion"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "gossip",
+   "text": "Iron out of No. 4, inside the week, cheap. The feller selling wore a tie.",
+   "regard": [
+    "likes"
+   ],
+   "for": "his piece of the warehouse fire, first hand: he bought it (the seller was Agar's clerk, not named); only at ease with Frank"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "farewell",
+   "text": "Fetch me something heavy next time.",
+   "for": "a talk ends"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "farewell",
+   "text": "Shut the gate behind you. That dog's a wanderer.",
+   "for": "a talk ends in the yard"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Ha! The eighty. Mickey'd ask, have a cup of tea, and go home without it. I miss him.",
+   "for": "debt 1 of 8: asked for it the first time"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "{amount}. That's what's in the pocket. The rest is in iron, and iron's slow.",
+   "for": "debt 2 of 8: pays part; template, {amount} is what he chose to have on him"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "There's your eighty. The lad pays me back a fiver a Friday. He'll know whose it was.",
+   "for": "debt 3 of 8: pays in full, and says where it will come from (his yard hand's wages)"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Friday week. The whole eighty, one lump. I'm good for it. Ask anybody I owe.",
+   "for": "debt 4 of 8: asks for time with a sum and a day"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "No. You asked nicely. Nobody ever had eighty pound off me asking nicely.",
+   "for": "debt 5 of 8: refuses"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Money's dull. Battery for car two, near new. Save Ron running her every morning.",
+   "for": "debt 6 of 8: offers scrap parts instead of money"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Eighty pound, struck out, the lad tells me. Either you can't count or you want something. Which?",
+   "deed": "mercy",
+   "for": "debt 7 of 8: he has heard his line was struck through"
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "No need for a face like that. You'll get it. I'll remember how you asked, mind.",
+   "deed": "threat",
+   "for": "debt 8 of 8: after a hard look or a shove; he pays, and keeps it in mind"
+  }
+ ]
+}

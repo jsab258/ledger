@@ -1,0 +1,301 @@
+{
+ "unit": "own-terry_hodgson",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.stranger",
+   "text": "Cab, or conversation? Conversation's days.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "at his window on the rank, after six"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.stranger",
+   "text": "Boat's that way. Town's this. I go to both.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "on the rank at night, to a man he takes for a fare"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Now then. You'll be him. Terry. Nights.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the first time they meet"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Kevin's told me your morning. Twice.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "evening"
+   ],
+   "for": "Monday evening, after the six o'clock change"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Still up? You'll see what you own, then. It's mostly lamps.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "night"
+   ],
+   "for": "on the rank, late"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Bag's on the counter. Sheila counts. I don't watch.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "morning"
+   ],
+   "for": "the morning change, his night bag"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll stop in the car. Say it through the glass.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.angry",
+   "text": "Nights is mine. You've days to make a mess of.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with him"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.appearance",
+   "text": "Wet. Sit on the paper. I've read it.",
+   "regard": [
+    "appearance"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "he comes to the car wet"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.appearance",
+   "text": "That wants a stitch. Infirmary's the top road. I'll not ask.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he comes to the car bloodied"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.appearance",
+   "text": "That coat's been down this street before. Not on you.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is in Mickey's coat, at night"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.neutral",
+   "text": "Evening. Nothing to tell. There generally isn't.",
+   "regard": [
+    "neutral"
+   ],
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "on the rank, nothing held either way"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "everyday",
+   "text": "Rate goes up at ten. Manners don't.",
+   "for": "a remark on night fares"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "everyday",
+   "text": "Gulls at four. Milk float at half five. That's my clock.",
+   "for": "a remark on his hours"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "everyday",
+   "text": "Every day driver I've followed left me his ashtray. Kevin leaves two.",
+   "for": "a remark on sharing car one"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "at_work",
+   "text": "Mickey's. You've got the driver. Where are you stood?",
+   "for": "on the set at night, answering the telephone himself"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "at_work",
+   "text": "Flask. Paper. Set's on. Right.",
+   "for": "to himself, settling in at six"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "in_rain",
+   "text": "You can watch it come down through that lamp. Passes an hour.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "on the rank under the lamp, rain"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "bumped",
+   "text": "I'm awake. Whatever I look.",
+   "for": "walked into, out of the car"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "after_deed",
+   "text": "You walked it down, I hear. I'll say what I said to Mickey. Nothing.",
+   "deed": "carry",
+   "for": "after he carried the envelope to the landing"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "after_deed",
+   "text": "I heard about it off Kevin. So I've halved it.",
+   "for": "any deed, got second hand at the change"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "crime_face",
+   "text": "Saw that. Ask me at six and I didn't.",
+   "for": "a deed of his seen from the car at night"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "crime_noise",
+   "text": "Heard that. Sound carries at night. Could be anywhere.",
+   "for": "a deed heard from the rank"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "ask",
+   "text": "I'm paid of a Friday. Leave that be and we'll get on.",
+   "standing": [
+    "owner"
+   ],
+   "for": "his pay day"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "ask",
+   "text": "Your two minutes. It's four from the cold stores, whoever's counting.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the minutes Pauline now promises"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "ask",
+   "text": "Driving's in my half. What I see isn't. Think on.",
+   "standing": [
+    "owner"
+   ],
+   "for": "what he sees at night has a price"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "I drove him. I didn't look at him.",
+   "for": "asked about a fare"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "Not on the set. Half the Hook's got one.",
+   "for": "asked anything over the radio"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "I've forgotten that address. I was asked to.",
+   "for": "asked where he took a man home"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "I drive what's on the sheet. That isn't on it.",
+   "for": "asked to carry or do something off the book"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Van went by me on the cold-store road Monday night. Ten past ten. No lights.",
+   "for": "Tuesday on, if the envelope reached the landing on Monday; first hand"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Every other night at ten, Mickey walked down this street. Which way he turned, I never looked.",
+   "for": "Mickey; what he saw from the rank, and no more"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Norman Dent watches the warehouse row. He gets my Pilot when I've done with it.",
+   "for": "Norman Dent, the night watchman"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Night of the fire I'd a fare to the ferry at one. The other car was out.",
+   "for": "the warehouse fire; his own account, and no more"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "farewell",
+   "text": "I'm here till six. Then I'm not.",
+   "for": "a talk ends"
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "farewell",
+   "text": "It's dark from here to Rita's window. Walk in the road.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "a talk ends on the rank at night"
+  }
+ ]
+}

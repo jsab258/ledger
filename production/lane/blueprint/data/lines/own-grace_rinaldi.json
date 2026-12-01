@@ -5,19 +5,548 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/grace_rinaldi.json (card: who, speak)"
+  "people/grace_rinaldi.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Grace Rinaldi's own street lines: once a day each (3.6.3). 60 needed, 0 written.",
+ "note": "Grace Rinaldi's own street lines: once a day each (3.6.3). 60 needed, 36 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "grace_rinaldi.own.to_write",
    "who": "grace_rinaldi",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 60 own street lines, about 7 words each, in the voice of the card (people/grace_rinaldi.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/grace_rinaldi.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_stranger.01",
+   "who": "grace_rinaldi",
+   "situation": "greeting.stranger",
+   "text": "You've a boat face on you, love. Tea.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "Frank just off the ferry, before she knows whose he is"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_stranger.02",
+   "who": "grace_rinaldi",
+   "situation": "greeting.stranger",
+   "text": "New face. Tea's thirty pence, and it's proper tea.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger at her counter"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_owner.01",
+   "who": "grace_rinaldi",
+   "situation": "greeting.owner",
+   "text": "Shaun gave me your name. I'll use it when I know you.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "from Monday dinner time, once Shaun has told it at her counter"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_owner.02",
+   "who": "grace_rinaldi",
+   "situation": "greeting.owner",
+   "text": "Mickey's nephew. Sit. I feed first and ask after.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting at the caff"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_regard_afraid.01",
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.afraid",
+   "text": "You don't frighten me. You worry me, which is worse.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "what she has heard of Frank would frighten most"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_regard_angry.01",
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.angry",
+   "text": "You're barred. I said a week. I can count.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "Frank comes back while barred"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_regard_appearance.01",
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.appearance",
+   "text": "Sit down before you fall down. Tea's on.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank is bloodied or done in; the casting sheet's own line"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_regard_appearance.02",
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.appearance",
+   "text": "Still in the black. I'm sorry for your uncle, love.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank is in the funeral suit"
+  },
+  {
+   "id": "grace_rinaldi.s1.greeting_regard_neutral.01",
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. Urn's hot, tea's fresh, and I'm civil till ten.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ],
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "at her counter"
+  },
+  {
+   "id": "grace_rinaldi.s1.everyday.01",
+   "who": "grace_rinaldi",
+   "situation": "everyday",
+   "text": "Rinaldi's since thirty-six. My father's name, my tea.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about the caff, her Italian father's before her"
+  },
+  {
+   "id": "grace_rinaldi.s1.everyday.02",
+   "who": "grace_rinaldi",
+   "situation": "everyday",
+   "text": "Rovers drew, one all. Equaliser three minutes from time.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "week one: the result still chalked on her board"
+  },
+  {
+   "id": "grace_rinaldi.s1.everyday.03",
+   "who": "grace_rinaldi",
+   "situation": "everyday",
+   "text": "Half the street breakfasts here. I hear the other half discussed.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the caff is where people talk"
+  },
+  {
+   "id": "grace_rinaldi.s1.at_work.01",
+   "who": "grace_rinaldi",
+   "situation": "at_work",
+   "text": "That pot's stewed. Tip it. I'll not serve stewed.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself at the urn"
+  },
+  {
+   "id": "grace_rinaldi.s1.at_work.02",
+   "who": "grace_rinaldi",
+   "situation": "at_work",
+   "text": "Julie's cup wants topping up. When she's not looking.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "to herself; Julie Kettlewell makes one tea last (Monday, Wednesday, Friday)"
+  },
+  {
+   "id": "grace_rinaldi.s1.in_rain.01",
+   "who": "grace_rinaldi",
+   "situation": "in_rain",
+   "text": "Rain out, steam in. Pick one and shut the door.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "Frank stands in her doorway in the rain"
+  },
+  {
+   "id": "grace_rinaldi.s1.bumped.01",
+   "who": "grace_rinaldi",
+   "situation": "bumped",
+   "text": "Steady. You nearly wore somebody's dinner.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into her between the tables"
+  },
+  {
+   "id": "grace_rinaldi.s1.after_deed.01",
+   "who": "grace_rinaldi",
+   "situation": "after_deed",
+   "text": "Run the Hook by Christmas? Have a breakfast first.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "boast"
+   },
+   "for": "from Tuesday: Darren told Monday night's speech at her counter"
+  },
+  {
+   "id": "grace_rinaldi.s1.after_deed.02",
+   "who": "grace_rinaldi",
+   "situation": "after_deed",
+   "text": "That was kindly done. Tea's on me. Don't argue.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "Frank let somebody off, and she has heard"
+  },
+  {
+   "id": "grace_rinaldi.s1.after_deed.03",
+   "who": "grace_rinaldi",
+   "situation": "after_deed",
+   "text": "My nine o'clock mentioned you. He never mentions anybody.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "carry"
+   },
+   "for": "the morning after the envelope: the old man from the landing takes his tea in her corner"
+  },
+  {
+   "id": "grace_rinaldi.s1.crime_face.01",
+   "who": "grace_rinaldi",
+   "situation": "crime_face",
+   "text": "I've eyes. Barred, a week. Mickey's nephew or not.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "she saw Frank do it; she bars him on the spot"
+  },
+  {
+   "id": "grace_rinaldi.s1.crime_noise.01",
+   "who": "grace_rinaldi",
+   "situation": "crime_noise",
+   "text": "Stay sat. It'll come in for a tea soon enough.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise outside, said to her tables; the news always reaches the caff"
+  },
+  {
+   "id": "grace_rinaldi.s1.ask.01",
+   "who": "grace_rinaldi",
+   "situation": "ask",
+   "text": "Whatever you do with that office, Ron Kirby keeps his breakfast.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "she wants Ron kept on"
+  },
+  {
+   "id": "grace_rinaldi.s1.ask.02",
+   "who": "grace_rinaldi",
+   "situation": "ask",
+   "text": "Jumble sale Saturday, for the chapel roof. Twenty pence. You'll come.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "week one, before Saturday 20 October"
+  },
+  {
+   "id": "grace_rinaldi.s1.refuse.01",
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "Not a cup, not a crumb, till your week's up.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks to be served while barred"
+  },
+  {
+   "id": "grace_rinaldi.s1.refuse.02",
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "Shut at three. Dobson's opens at five, top of the parade.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "afternoon"
+    ]
+   },
+   "for": "Monday to Thursday after three: asked where a man can eat, she names the chip shop"
+  },
+  {
+   "id": "grace_rinaldi.s1.refuse.03",
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "Barred? Then it's the Copper Kettle. Lace curtains. Serves you right.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked where a barred man eats, she names the tea room"
+  },
+  {
+   "id": "grace_rinaldi.s1.refuse.04",
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "What's said over my tea stays in the cup.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks what was said at her tables"
+  },
+  {
+   "id": "grace_rinaldi.s1.gossip.01",
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Him from the landing has my corner. Never given a name.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about the old firm's man, who takes one tea there at nine"
+  },
+  {
+   "id": "grace_rinaldi.s1.gossip.02",
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Darren Milner's tea, ten o'clock. Paying's never come up.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Darren, who owes the office twenty-two pounds"
+  },
+  {
+   "id": "grace_rinaldi.s1.gossip.03",
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Mrs Jensen's foreman has the window table. Agar's clerk's never set foot.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the rivals, as her tables show them"
+  },
+  {
+   "id": "grace_rinaldi.s1.gossip.04",
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "I fed the firemen till four. One said it burned too clean.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the fire, what she holds"
+  },
+  {
+   "id": "grace_rinaldi.s1.gossip.05",
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Detective, one o'clock, bacon sandwich. Eighty-five pence buys him an hour's listening.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about DC Wardell, who eats there every weekday at one"
+  },
+  {
+   "id": "grace_rinaldi.s1.gossip.06",
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Keith Garbutt. Half ten, back table. Say good morning, no more.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "answers who Frank should get to know"
+  },
+  {
+   "id": "grace_rinaldi.s1.farewell.01",
+   "who": "grace_rinaldi",
+   "situation": "farewell",
+   "text": "Eat something tonight. I'll know if you haven't.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends at the caff"
+  },
+  {
+   "id": "grace_rinaldi.s1.farewell.02",
+   "who": "grace_rinaldi",
+   "situation": "farewell",
+   "text": "Go on, then. And mind who you sit with.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; her tables are watched"
+  },
+  {
+   "id": "grace_rinaldi.s1.farewell.03",
+   "who": "grace_rinaldi",
+   "situation": "farewell",
+   "text": "Six tomorrow. Earlier, if you see the light on.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends as she shuts, Monday to Friday; she opens at six"
   }
  ]
 }

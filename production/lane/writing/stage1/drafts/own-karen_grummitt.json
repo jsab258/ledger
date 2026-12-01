@@ -1,0 +1,183 @@
+{
+ "unit": "own-karen_grummitt",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "karen_grummitt",
+   "situation": "greeting.stranger",
+   "text": "Single or return? Think about it. Most don't.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger at the ticket window"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "greeting.owner",
+   "text": "You came over on a single. I notice singles.",
+   "standing": [
+    "owner"
+   ],
+   "for": "at the ticket window, once she knows who he is"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "greeting.owner",
+   "text": "Your uncle came down every other night. Never bought a ticket.",
+   "standing": [
+    "owner"
+   ],
+   "for": "at the ticket window"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.neutral",
+   "text": "Same boats, same faces. You're the only new thing this week.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "at the ticket window, week one"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.afraid",
+   "text": "Window's shutting. Come back when there's a queue.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him; she wants people about"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.angry",
+   "text": "Exact money or go without. I've no change for you.",
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with him"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.appearance",
+   "text": "That's my ledge you're raining on. It was dry.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is wet"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "everyday",
+   "text": "I've sold more ways out than anybody. Still sat here.",
+   "for": "her work; the Hook"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "everyday",
+   "text": "Returns, mostly. Even leaving the Hook's only for the day.",
+   "for": "her work; the Hook"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "everyday",
+   "text": "They ask me for a cab. I used to say Mickey's.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the boat's fares and the empty rank"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "at_work",
+   "text": "Float's right. It's always right. Nothing else here is.",
+   "for": "to herself, cashing up"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "in_rain",
+   "text": "Dry on the other side. I sell the tickets, I'd know.",
+   "weather": [
+    "rain"
+   ],
+   "for": "raining on the landing"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "after_deed",
+   "text": "My queue was on about you. I don't listen for nothing.",
+   "for": "a deed the boat queue has"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "crime_face",
+   "text": "Well. That's worth something. Depends who asks, and what with.",
+   "for": "a deed seen from the window"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "crime_noise",
+   "text": "I heard nothing. I'd the shutter down.",
+   "for": "a noise on the landing"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "ask",
+   "text": "Some of what I see's free. The rest is priced, like fish.",
+   "for": "she wants paying for what she tells"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "ask",
+   "text": "If I ring for a car and a case, keep me out of your book.",
+   "standing": [
+    "owner"
+   ],
+   "for": "she owes a fortnight at Regent House and wants out"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "refuse",
+   "text": "Not for that. Try me Friday, when it's gone off.",
+   "for": "offered too little for what she holds"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "A man's stood under my overhang since before I was born. Never sails.",
+   "for": "holds: the man by the ticket window on boat nights"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "Mickey's daughter came over for the funeral. Still not bought a ticket back.",
+   "standing": [
+    "owner"
+   ],
+   "for": "holds: June at Regent House"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "Mrs Jensen's van meets the last boat. Brannigan drives. Used to drive bread.",
+   "for": "holds: the Widow's men meeting the last boat"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "Lad on my landing never came home Monday. Mrs Rennison's counting his breakfasts.",
+   "for": "holds from Tuesday if the envelope went down: the lodger not home (scene 03)"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "farewell",
+   "text": "If you go over, go single. Take it from me.",
+   "for": "a talk ends at the window"
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "farewell",
+   "text": "Back to watching the water go the other way.",
+   "for": "a talk ends at the window"
+  }
+ ]
+}

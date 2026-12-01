@@ -1,0 +1,323 @@
+{
+ "unit": "own-wayne_harrison",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.stranger",
+   "text": "Front door, sell your watch. Back door, buy somebody else's.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger outside the pawn"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.stranger",
+   "text": "You look short of a radio. Most are.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger; his patter"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.owner",
+   "text": "Before you start, I know what's in that book.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting once he knows the owner; his 30 pounds on the book"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.owner",
+   "text": "Every set on the Hook hears your cabs. I sold half of them.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the owner comes by; the office radio is heard on every set"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.afraid",
+   "text": "Can't stop. Rita wants me. Rita always wants me.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of Frank; an excuse on the move"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.afraid",
+   "text": "Hello! Lovely. Both hands full, look. Another time.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of Frank; carrying something, as ever"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.angry",
+   "text": "Shop's shut. To you. New policy, just in.",
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with Frank"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.angry",
+   "text": "Mind your pockets, everybody. Here's Mickey's.",
+   "regard": [
+    "angry"
+   ],
+   "deed": "threat",
+   "for": "angry after being squeezed for the thirty; said for the street to hear"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.appearance",
+   "text": "Good suit. When it's done with funerals, we take suits.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank in the black funeral suit"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.appearance",
+   "text": "That eye wants dark glasses. Two pound, out the back.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank marked about the face"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "greeting.regard.neutral",
+   "text": "Everything's cheap today and nothing's guaranteed.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "an ordinary day at the pawn"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "everyday",
+   "text": "Three wedding rings in before dinner. That's the docks.",
+   "time": [
+    "afternoon",
+    "evening"
+   ],
+   "for": "trade at the pawn since the docks went"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "everyday",
+   "text": "Poll tax bill's come. I asked Rita what she'd lend on it.",
+   "for": "prices, October 1990"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "everyday",
+   "text": "Snooker hall's warm. The back room isn't. That's my evenings.",
+   "for": "where he is after a quarter to six"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "at_work",
+   "text": "Works. Works. Works if you hold the aerial. Works.",
+   "for": "to himself, trying a mended set in the back room"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "at_work",
+   "text": "Who pawns a toaster? Who comes back for one?",
+   "for": "to himself, shifting the stock"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "in_rain",
+   "text": "Rain's good for trade. They shelter, then buy out of shame.",
+   "weather": [
+    "rain"
+   ],
+   "for": "rain, on the pawn's step"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "in_rain",
+   "text": "This set's not waterproof. Nor am I, and I cost more.",
+   "weather": [
+    "rain"
+   ],
+   "for": "caught in rain carrying a set"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "bumped",
+   "text": "Mind! That's a telly. Was a telly.",
+   "for": "Frank walks into him; he is always carrying something"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Timed on the air, I hear. I've a stopwatch runs slow. Three pound.",
+   "deed": "drive",
+   "for": "the day of F1 (Pauline's count on the open channel), held from the street's telling"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Mickey's runs the Hook. I've had that in twice today. Second-hand already.",
+   "deed": "boast",
+   "for": "Frank's speech on the rank, come round from Darren"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Bare hands? I can do you better than hands. Cash, no receipt.",
+   "deed": "fight",
+   "for": "after a fight of Frank's he has heard of (his card: finds a man a cosh or a knife)"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "after_deed",
+   "text": "Struck a debt out, I hear. Do thirties qualify?",
+   "deed": "mercy",
+   "for": "Frank struck out another debtor's line; his own 30 pounds still stands"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "crime_face",
+   "text": "What's it worth to you that I never saw that?",
+   "for": "he sees a deed of Frank's and knows the face"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "crime_face",
+   "text": "Carry on. I'm back room. I see nowt for a living.",
+   "for": "he sees a deed of Frank's and wants no part of it"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "crime_noise",
+   "text": "Whatever that was, it'll be in by Friday with a story.",
+   "for": "a deed heard from the pawn, not seen"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "ask",
+   "text": "Your cab radios crackle. Fiver a set and they'd sing.",
+   "standing": [
+    "owner"
+   ],
+   "for": "he wants the office's repair work (his card: fixes radios)"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "ask",
+   "text": "Something not in the window? Ask for me. Not Rita.",
+   "for": "he wants Frank's back-room custom for himself"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "refuse",
+   "text": "Don't ask me, I just shift the boxes. Ask the boxes.",
+   "for": "turning down a question about the back room's goods"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "refuse",
+   "text": "Not without Rita says. She owns the room, the stock and, till Friday, me.",
+   "for": "turning Frank down"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "gossip",
+   "text": "No. 4? Insurance. I reckon. Everybody reckons, they just reckon quieter.",
+   "for": "his view of the warehouse fire; a guess, held as a guess"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "gossip",
+   "text": "Hal Metcalfe calls Mondays. Never buys, never sells, stays an hour.",
+   "for": "about Hal Metcalfe at Rita's; seen himself"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "gossip",
+   "text": "Cammack's lads brought car stereos to the back. What Rita said was short.",
+   "for": "about Cammack's crew and Rita; seen himself"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "farewell",
+   "text": "Back door, if it's business. Knock like you mean it.",
+   "for": "a talk ends; he trades at the back"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "farewell",
+   "text": "Right. This won't carry itself.",
+   "for": "a talk ends; back to work"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "farewell",
+   "text": "Ta-ra. No refunds.",
+   "for": "a talk ends"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Thirty? Mickey and me had an understanding. He understood I'd not got it.",
+   "for": "debt 1 of 8: asked for it the first time"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "There's {amount}. All real. I don't stock the other kind.",
+   "for": "debt 2 of 8: pays part in cash; template, {amount} is what he had on him"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "There. Thirty. First time I've paid full price for anything.",
+   "for": "debt 3 of 8: pays in full"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Fifteen Friday, when Rita pays me. Fifteen the Friday after. I'd shake, but my hands are full.",
+   "for": "debt 4 of 8: asks for time with a sum and a day"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "No. And don't look at me like that. You can't pawn a debt. I've asked.",
+   "for": "debt 5 of 8: refuses"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Come round the back. Colour portable, fourteen inch, works off a coat hanger. Call it the thirty.",
+   "for": "debt 6 of 8: offers goods from the back room instead of money"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Struck through, I hear. Nobody gives thirty pound away. What's it going to cost me?",
+   "deed": "mercy",
+   "for": "debt 7 of 8: he has heard his line was struck through"
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "debt",
+   "text": "Not the hands, they mend sets. Friday, the lot, and something off the shelf for your trouble.",
+   "deed": "threat",
+   "for": "debt 8 of 8: after a hard look or a shove on the step; he folds"
+  }
+ ]
+}

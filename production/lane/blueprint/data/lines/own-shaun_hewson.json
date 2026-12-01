@@ -5,19 +5,379 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/shaun_hewson.json (card: who, speak)"
+  "people/shaun_hewson.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Shaun Hewson's own street lines: once a day each (3.6.3). 30 needed, 0 written.",
+ "note": "Shaun Hewson's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "shaun_hewson.own.to_write",
    "who": "shaun_hewson",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 30 own street lines, about 7 words each, in the voice of the card (people/shaun_hewson.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/shaun_hewson.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "shaun_hewson.s1.greeting_owner.01",
+   "who": "shaun_hewson",
+   "situation": "greeting.owner",
+   "text": "Both halves. I've not forgot. I counted the letters.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "after Monday, when he was given the whole name off the pavement"
+  },
+  {
+   "id": "shaun_hewson.s1.greeting_owner.02",
+   "who": "shaun_hewson",
+   "situation": "greeting.owner",
+   "text": "Seven letters over your door. Only the Y's still trying.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "from the ladder; Mickey's sign"
+  },
+  {
+   "id": "shaun_hewson.s1.greeting_regard_neutral.01",
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.neutral",
+   "text": "Stand there a second. Is that level? Be honest.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "from the ladder, setting out a line"
+  },
+  {
+   "id": "shaun_hewson.s1.greeting_regard_afraid.01",
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.afraid",
+   "text": "I put up what I'm told. Then I come down.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him"
+  },
+  {
+   "id": "shaun_hewson.s1.greeting_regard_angry.01",
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.angry",
+   "text": "Carry on. I'll spell you wrong on your own board.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with him"
+  },
+  {
+   "id": "shaun_hewson.s1.greeting_regard_appearance.01",
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.appearance",
+   "text": "That red's not paint. I know my reds.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is bloodied"
+  },
+  {
+   "id": "shaun_hewson.s1.greeting_regard_appearance.02",
+   "who": "shaun_hewson",
+   "situation": "greeting.regard.appearance",
+   "text": "Mickey's coat. Old board, fresh coat. I know the job.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is in Mickey's coat"
+  },
+  {
+   "id": "shaun_hewson.s1.everyday.01",
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Chandler's has the best S on the Hook. Nobody's dared touch it.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the parade's lettering"
+  },
+  {
+   "id": "shaun_hewson.s1.everyday.02",
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Peart's apostrophe was done in a hurry. I see it every morning.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the parade's lettering"
+  },
+  {
+   "id": "shaun_hewson.s1.everyday.03",
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Gordon chalks that board like a man in mittens. I've offered.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the chalk board at the landing"
+  },
+  {
+   "id": "shaun_hewson.s1.everyday.04",
+   "who": "shaun_hewson",
+   "situation": "everyday",
+   "text": "Your envelope was typed. Nobody types good news.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "what he noticed on Monday morning"
+  },
+  {
+   "id": "shaun_hewson.s1.at_work.01",
+   "who": "shaun_hewson",
+   "situation": "at_work",
+   "text": "Thick down, thin up. Don't breathe on the curve.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, lettering"
+  },
+  {
+   "id": "shaun_hewson.s1.at_work.02",
+   "who": "shaun_hewson",
+   "situation": "at_work",
+   "text": "Out goes another name. One coat never hides them.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "to himself, painting out the name over the empty unit"
+  },
+  {
+   "id": "shaun_hewson.s1.in_rain.01",
+   "who": "shaun_hewson",
+   "situation": "in_rain",
+   "text": "Can't letter in the wet. Stood here, paid by nobody.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "rained off the ladder"
+  },
+  {
+   "id": "shaun_hewson.s1.bumped.01",
+   "who": "shaun_hewson",
+   "situation": "bumped",
+   "text": "Hey up! Full pot, that. I'm thinking of your shoulders.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he walks into the ladder"
+  },
+  {
+   "id": "shaun_hewson.s1.after_deed.01",
+   "who": "shaun_hewson",
+   "situation": "after_deed",
+   "text": "Next time you come up like that, shout. I'll hold the pot.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "within a day of the drive up Quay Street (deed F1, done)"
+  },
+  {
+   "id": "shaun_hewson.s1.crime_face.01",
+   "who": "shaun_hewson",
+   "situation": "crime_face",
+   "text": "I see the lot from up here. You, plain as block capitals.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed seen from the ladder"
+  },
+  {
+   "id": "shaun_hewson.s1.ask.01",
+   "who": "shaun_hewson",
+   "situation": "ask",
+   "text": "Your board's Friday. Have a think what it's to say.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "week one, before Friday: his boards reach Mickey's bay then (D06)"
+  },
+  {
+   "id": "shaun_hewson.s1.refuse.01",
+   "who": "shaun_hewson",
+   "situation": "refuse",
+   "text": "Not cheap and not quick. Pick neither.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked for a rush or a price"
+  },
+  {
+   "id": "shaun_hewson.s1.gossip.01",
+   "who": "shaun_hewson",
+   "situation": "gossip",
+   "text": "Agar's clerk pays me to paint names out. Never to put one up.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: who pays him to paint names out"
+  },
+  {
+   "id": "shaun_hewson.s1.gossip.02",
+   "who": "shaun_hewson",
+   "situation": "gossip",
+   "text": "Cammack paid cash for the video shop's pink sign. Cash, and pink.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: Cammack's cash job"
+  },
+  {
+   "id": "shaun_hewson.s1.gossip.03",
+   "who": "shaun_hewson",
+   "situation": "gossip",
+   "text": "The four on that warehouse was mine. Somebody redid it a fortnight before the fire.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: the number on the burned warehouse's door, repainted before the fire"
+  },
+  {
+   "id": "shaun_hewson.s1.farewell.01",
+   "who": "shaun_hewson",
+   "situation": "farewell",
+   "text": "Mind the drips, going under.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends under the ladder"
+  },
+  {
+   "id": "shaun_hewson.s1.farewell.02",
+   "who": "shaun_hewson",
+   "situation": "farewell",
+   "text": "Friday, mind. Have your spelling ready.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-shaun_hewson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "a talk ends; week one, before Friday"
   }
  ]
 }

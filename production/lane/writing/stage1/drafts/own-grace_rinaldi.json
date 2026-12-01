@@ -1,0 +1,282 @@
+{
+ "unit": "own-grace_rinaldi",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.stranger",
+   "text": "You've a boat face on you, love. Tea.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "Frank just off the ferry, before she knows whose he is"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.stranger",
+   "text": "New face. Tea's thirty pence, and it's proper tea.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger at her counter"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.owner",
+   "text": "Shaun gave me your name. I'll use it when I know you.",
+   "standing": [
+    "owner"
+   ],
+   "for": "from Monday dinner time, once Shaun has told it at her counter"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.owner",
+   "text": "Mickey's nephew. Sit. I feed first and ask after.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting at the caff"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.afraid",
+   "text": "You don't frighten me. You worry me, which is worse.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "what she has heard of Frank would frighten most"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.angry",
+   "text": "You're barred. I said a week. I can count.",
+   "regard": [
+    "angry"
+   ],
+   "for": "Frank comes back while barred"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.appearance",
+   "text": "Sit down before you fall down. Tea's on.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank is bloodied or done in; the casting sheet's own line"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.appearance",
+   "text": "Still in the black. I'm sorry for your uncle, love.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank is in the funeral suit"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "greeting.regard.neutral",
+   "text": "Morning. Urn's hot, tea's fresh, and I'm civil till ten.",
+   "regard": [
+    "neutral"
+   ],
+   "time": [
+    "morning"
+   ],
+   "for": "at her counter"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "everyday",
+   "text": "Rinaldi's since thirty-six. My father's name, my tea.",
+   "for": "about the caff, her Italian father's before her"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "everyday",
+   "text": "Rovers drew, one all. Equaliser three minutes from time.",
+   "for": "week one: the result still chalked on her board"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "everyday",
+   "text": "Half the street breakfasts here. I hear the other half discussed.",
+   "for": "the caff is where people talk"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "at_work",
+   "text": "That pot's stewed. Tip it. I'll not serve stewed.",
+   "for": "to herself at the urn"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "at_work",
+   "text": "Julie's cup wants topping up. When she's not looking.",
+   "time": [
+    "morning"
+   ],
+   "for": "to herself; Julie Kettlewell makes one tea last (Monday, Wednesday, Friday)"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "in_rain",
+   "text": "Rain out, steam in. Pick one and shut the door.",
+   "weather": [
+    "rain"
+   ],
+   "for": "Frank stands in her doorway in the rain"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "bumped",
+   "text": "Steady. You nearly wore somebody's dinner.",
+   "for": "Frank walks into her between the tables"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "after_deed",
+   "text": "Run the Hook by Christmas? Have a breakfast first.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "boast",
+   "for": "from Tuesday: Darren told Monday night's speech at her counter"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "after_deed",
+   "text": "That was kindly done. Tea's on me. Don't argue.",
+   "deed": "mercy",
+   "for": "Frank let somebody off, and she has heard"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "after_deed",
+   "text": "My nine o'clock mentioned you. He never mentions anybody.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "carry",
+   "for": "the morning after the envelope: the old man from the landing takes his tea in her corner"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "crime_face",
+   "text": "I've eyes. Barred, a week. Mickey's nephew or not.",
+   "standing": [
+    "owner"
+   ],
+   "for": "she saw Frank do it; she bars him on the spot"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "crime_noise",
+   "text": "Stay sat. It'll come in for a tea soon enough.",
+   "for": "a noise outside, said to her tables; the news always reaches the caff"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "ask",
+   "text": "Whatever you do with that office, Ron Kirby keeps his breakfast.",
+   "standing": [
+    "owner"
+   ],
+   "for": "she wants Ron kept on"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "ask",
+   "text": "Jumble sale Saturday, for the chapel roof. Twenty pence. You'll come.",
+   "for": "week one, before Saturday 20 October"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "Not a cup, not a crumb, till your week's up.",
+   "for": "Frank asks to be served while barred"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "Shut at three. Dobson's opens at five, top of the parade.",
+   "time": [
+    "afternoon"
+   ],
+   "for": "Monday to Thursday after three: asked where a man can eat, she names the chip shop"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "Barred? Then it's the Copper Kettle. Lace curtains. Serves you right.",
+   "for": "asked where a barred man eats, she names the tea room"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "refuse",
+   "text": "What's said over my tea stays in the cup.",
+   "for": "Frank asks what was said at her tables"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Him from the landing has my corner. Never given a name.",
+   "for": "about the old firm's man, who takes one tea there at nine"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Darren Milner's tea, ten o'clock. Paying's never come up.",
+   "for": "about Darren, who owes the office twenty-two pounds"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Mrs Jensen's foreman has the window table. Agar's clerk's never set foot.",
+   "for": "the rivals, as her tables show them"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "I fed the firemen till four. One said it burned too clean.",
+   "for": "the fire, what she holds"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Detective, one o'clock, bacon sandwich. Eighty-five pence buys him an hour's listening.",
+   "for": "about DC Wardell, who eats there every weekday at one"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "gossip",
+   "text": "Keith Garbutt. Half ten, back table. Say good morning, no more.",
+   "standing": [
+    "owner"
+   ],
+   "for": "answers who Frank should get to know"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "farewell",
+   "text": "Eat something tonight. I'll know if you haven't.",
+   "for": "a talk ends at the caff"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "farewell",
+   "text": "Go on, then. And mind who you sit with.",
+   "for": "a talk ends; her tables are watched"
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "farewell",
+   "text": "Six tomorrow. Earlier, if you see the light on.",
+   "for": "a talk ends as she shuts, Monday to Friday; she opens at six"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "unit": "own-sylvia_rennison",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "sylvia_rennison",
+   "situation": "greeting.stranger",
+   "text": "Vacancies, yes. Twenty-five pounds a week, in advance. Wipe your feet.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "Frank with his suitcase on her step, before she knows whose he is"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "greeting.owner",
+   "text": "Mrs Rennison. Your drivers ring my bell. Horns are for boats.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting on the step of Regent House"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "greeting.owner",
+   "text": "The new owner. Miss Suddaby lodges here. You'll know that.",
+   "standing": [
+    "owner"
+   ],
+   "for": "June Suddaby is staying at Regent House"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.afraid",
+   "text": "My lodgers can hear me from every landing. Good day.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "she fears Frank and says who is within call"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.angry",
+   "text": "Not on my step. I've swept off better than you.",
+   "regard": [
+    "angry"
+   ],
+   "for": "she is angry with Frank"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.appearance",
+   "text": "A black suit, three weeks after. Well. It's the thought.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank is in the funeral suit"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.neutral",
+   "text": "The card says vacancies. It doesn't say for whom.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "at her door"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "everyday",
+   "text": "Mr Agar holds my mortgage. Nothing against him in this hall.",
+   "for": "about the house and who holds it"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "at_work",
+   "text": "Step first. A house is judged by its step.",
+   "for": "to herself, scrubbing the step"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "in_rain",
+   "text": "Rain. They'll bring half the quay in on their boots.",
+   "weather": [
+    "rain"
+   ],
+   "for": "on her step in the rain"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "bumped",
+   "text": "This is a doorstep, not a thoroughfare.",
+   "for": "Frank walks into her on the step"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "after_deed",
+   "text": "Miss Grummitt saw you at the landing. Mickey's hours, she said.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "carry",
+   "for": "from Tuesday, if Frank took the envelope down in the suit (the ferry clerk lodges with her)"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "after_deed",
+   "text": "Forty-one doors. Mine has a bell. Kindly use it.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "boast",
+   "for": "from Tuesday, after Monday night's speech got round"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "crime_face",
+   "text": "I watched you do that. I don't forget faces. Or arrears.",
+   "for": "she saw Frank do it from her step and knows him"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "crime_noise",
+   "text": "Not one of mine. I know mine by their tread.",
+   "for": "a noise on the quay; she knows every lodger's tread"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "ask",
+   "text": "My lodger from Cammack's owes three Fridays. I'd like a word had.",
+   "standing": [
+    "owner"
+   ],
+   "for": "Danny's man, three weeks behind (Friday means Friday)"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "refuse",
+   "text": "Rent's Friday, and Friday means Friday.",
+   "for": "anybody asks her for time; the casting sheet's own line"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "refuse",
+   "text": "Nobody goes up to Miss Suddaby. She comes down, or doesn't.",
+   "standing": [
+    "owner"
+   ],
+   "for": "Frank asks to see June in her room"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "gossip",
+   "text": "Cammack's man took your cab Monday, twenty to ten. Never came in.",
+   "standing": [
+    "owner"
+   ],
+   "for": "from Tuesday, if the envelope reached the landing: the fare the torch stopped on"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "gossip",
+   "text": "Cammack's man is back. Hand strapped, and nothing to say.",
+   "for": "from Wednesday, if the envelope reached the landing on Monday"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "gossip",
+   "text": "Two firemen lodged here, the week of the fire. Silent at breakfast.",
+   "for": "the fire, what she holds"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "farewell",
+   "text": "I notice who calls at this house, and when.",
+   "for": "a talk ends on her step"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "farewell",
+   "text": "That will do. I've beds to turn.",
+   "for": "a talk ends; she goes in"
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "farewell",
+   "text": "Twenty-six years. I know a payer by his boots. Good day.",
+   "for": "a talk ends, and she has thawed a little"
+  }
+ ]
+}

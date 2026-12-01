@@ -5,19 +5,567 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/terry_hodgson.json (card: who, speak)"
+  "people/terry_hodgson.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Terry Hodgson's own street lines: once a day each (3.6.3). 60 needed, 0 written.",
+ "note": "Terry Hodgson's own street lines: once a day each (3.6.3). 60 needed, 36 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "terry_hodgson.own.to_write",
    "who": "terry_hodgson",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 60 own street lines, about 7 words each, in the voice of the card (people/terry_hodgson.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/terry_hodgson.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_stranger.01",
+   "who": "terry_hodgson",
+   "situation": "greeting.stranger",
+   "text": "Cab, or conversation? Conversation's days.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "at his window on the rank, after six"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_stranger.02",
+   "who": "terry_hodgson",
+   "situation": "greeting.stranger",
+   "text": "Boat's that way. Town's this. I go to both.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "on the rank at night, to a man he takes for a fare"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_owner.01",
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Now then. You'll be him. Terry. Nights.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the first time they meet"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_owner.02",
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Kevin's told me your morning. Twice.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "evening"
+    ]
+   },
+   "for": "Monday evening, after the six o'clock change"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_owner.03",
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Still up? You'll see what you own, then. It's mostly lamps.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "night"
+    ]
+   },
+   "for": "on the rank, late"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_owner.04",
+   "who": "terry_hodgson",
+   "situation": "greeting.owner",
+   "text": "Bag's on the counter. Sheila counts. I don't watch.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "the morning change, his night bag"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_regard_afraid.01",
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll stop in the car. Say it through the glass.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_regard_angry.01",
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.angry",
+   "text": "Nights is mine. You've days to make a mess of.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with him"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_regard_appearance.01",
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.appearance",
+   "text": "Wet. Sit on the paper. I've read it.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "he comes to the car wet"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_regard_appearance.02",
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.appearance",
+   "text": "That wants a stitch. Infirmary's the top road. I'll not ask.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he comes to the car bloodied"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_regard_appearance.03",
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.appearance",
+   "text": "That coat's been down this street before. Not on you.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is in Mickey's coat, at night"
+  },
+  {
+   "id": "terry_hodgson.s1.greeting_regard_neutral.01",
+   "who": "terry_hodgson",
+   "situation": "greeting.regard.neutral",
+   "text": "Evening. Nothing to tell. There generally isn't.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ],
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "on the rank, nothing held either way"
+  },
+  {
+   "id": "terry_hodgson.s1.everyday.01",
+   "who": "terry_hodgson",
+   "situation": "everyday",
+   "text": "Rate goes up at ten. Manners don't.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a remark on night fares"
+  },
+  {
+   "id": "terry_hodgson.s1.everyday.02",
+   "who": "terry_hodgson",
+   "situation": "everyday",
+   "text": "Gulls at four. Milk float at half five. That's my clock.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a remark on his hours"
+  },
+  {
+   "id": "terry_hodgson.s1.everyday.03",
+   "who": "terry_hodgson",
+   "situation": "everyday",
+   "text": "Every day driver I've followed left me his ashtray. Kevin leaves two.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a remark on sharing car one"
+  },
+  {
+   "id": "terry_hodgson.s1.at_work.01",
+   "who": "terry_hodgson",
+   "situation": "at_work",
+   "text": "Mickey's. You've got the driver. Where are you stood?",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "on the set at night, answering the telephone himself"
+  },
+  {
+   "id": "terry_hodgson.s1.at_work.02",
+   "who": "terry_hodgson",
+   "situation": "at_work",
+   "text": "Flask. Paper. Set's on. Right.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, settling in at six"
+  },
+  {
+   "id": "terry_hodgson.s1.in_rain.01",
+   "who": "terry_hodgson",
+   "situation": "in_rain",
+   "text": "You can watch it come down through that lamp. Passes an hour.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "on the rank under the lamp, rain"
+  },
+  {
+   "id": "terry_hodgson.s1.bumped.01",
+   "who": "terry_hodgson",
+   "situation": "bumped",
+   "text": "I'm awake. Whatever I look.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "walked into, out of the car"
+  },
+  {
+   "id": "terry_hodgson.s1.after_deed.01",
+   "who": "terry_hodgson",
+   "situation": "after_deed",
+   "text": "You walked it down, I hear. I'll say what I said to Mickey. Nothing.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "carry"
+   },
+   "for": "after he carried the envelope to the landing"
+  },
+  {
+   "id": "terry_hodgson.s1.after_deed.02",
+   "who": "terry_hodgson",
+   "situation": "after_deed",
+   "text": "I heard about it off Kevin. So I've halved it.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "any deed, got second hand at the change"
+  },
+  {
+   "id": "terry_hodgson.s1.crime_face.01",
+   "who": "terry_hodgson",
+   "situation": "crime_face",
+   "text": "Saw that. Ask me at six and I didn't.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed of his seen from the car at night"
+  },
+  {
+   "id": "terry_hodgson.s1.crime_noise.01",
+   "who": "terry_hodgson",
+   "situation": "crime_noise",
+   "text": "Heard that. Sound carries at night. Could be anywhere.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed heard from the rank"
+  },
+  {
+   "id": "terry_hodgson.s1.ask.01",
+   "who": "terry_hodgson",
+   "situation": "ask",
+   "text": "I'm paid of a Friday. Leave that be and we'll get on.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "his pay day"
+  },
+  {
+   "id": "terry_hodgson.s1.ask.02",
+   "who": "terry_hodgson",
+   "situation": "ask",
+   "text": "Your two minutes. It's four from the cold stores, whoever's counting.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the minutes Pauline now promises"
+  },
+  {
+   "id": "terry_hodgson.s1.ask.03",
+   "who": "terry_hodgson",
+   "situation": "ask",
+   "text": "Driving's in my half. What I see isn't. Think on.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "what he sees at night has a price"
+  },
+  {
+   "id": "terry_hodgson.s1.refuse.01",
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "I drove him. I didn't look at him.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked about a fare"
+  },
+  {
+   "id": "terry_hodgson.s1.refuse.02",
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "Not on the set. Half the Hook's got one.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked anything over the radio"
+  },
+  {
+   "id": "terry_hodgson.s1.refuse.03",
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "I've forgotten that address. I was asked to.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked where he took a man home"
+  },
+  {
+   "id": "terry_hodgson.s1.refuse.04",
+   "who": "terry_hodgson",
+   "situation": "refuse",
+   "text": "I drive what's on the sheet. That isn't on it.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked to carry or do something off the book"
+  },
+  {
+   "id": "terry_hodgson.s1.gossip.01",
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Van went by me on the cold-store road Monday night. Ten past ten. No lights.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Tuesday on, if the envelope reached the landing on Monday; first hand"
+  },
+  {
+   "id": "terry_hodgson.s1.gossip.02",
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Every other night at ten, Mickey walked down this street. Which way he turned, I never looked.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Mickey; what he saw from the rank, and no more"
+  },
+  {
+   "id": "terry_hodgson.s1.gossip.03",
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Norman Dent watches the warehouse row. He gets my Pilot when I've done with it.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Norman Dent, the night watchman"
+  },
+  {
+   "id": "terry_hodgson.s1.gossip.04",
+   "who": "terry_hodgson",
+   "situation": "gossip",
+   "text": "Night of the fire I'd a fare to the ferry at one. The other car was out.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the warehouse fire; his own account, and no more"
+  },
+  {
+   "id": "terry_hodgson.s1.farewell.01",
+   "who": "terry_hodgson",
+   "situation": "farewell",
+   "text": "I'm here till six. Then I'm not.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
+  },
+  {
+   "id": "terry_hodgson.s1.farewell.02",
+   "who": "terry_hodgson",
+   "situation": "farewell",
+   "text": "It's dark from here to Rita's window. Walk in the road.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-terry_hodgson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a talk ends on the rank at night"
   }
  ]
 }

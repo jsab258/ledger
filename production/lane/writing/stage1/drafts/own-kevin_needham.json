@@ -1,0 +1,293 @@
+{
+ "unit": "own-kevin_needham",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.stranger",
+   "text": "There's two drivers at Mickey's. I'm the one that's awake.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "in car one on the rank, to a man he takes for a fare"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.stranger",
+   "text": "Chapel yard, in that tie? I wait five minutes free. After that, take your time.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "Monday, a stranger in a black suit and tie"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "So it's you. Kevin. Car one. I'm the one she's always shouting for.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the first time they meet"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "You'll have heard I talk. I do. It gets a shift over.",
+   "standing": [
+    "owner"
+   ],
+   "for": "on the rank"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "Forty-one doors, I hear. Mine's out past the station, so don't count me.",
+   "standing": [
+    "owner"
+   ],
+   "for": "from the day after the speech on the rank"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "What's it to be, then? Same as Mickey, or have you ideas?",
+   "standing": [
+    "owner"
+   ],
+   "for": "on the rank; he wants to know, and not only for himself"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.owner",
+   "text": "Rent's due Friday. So you'll be wanting me busy. First time anybody has.",
+   "standing": [
+    "owner"
+   ],
+   "for": "on the rank, week one"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.regard.afraid",
+   "text": "I've said nothing to nobody. Ask anybody. No, don't ask anybody.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.regard.angry",
+   "text": "You'll get driving off me today. You'll not get talk.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with him"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.regard.angry",
+   "text": "I'd to hear it off Brenda Laverack. I work here.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "angry"
+   ],
+   "for": "angry: news of the firm reached him from the street"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.regard.appearance",
+   "text": "You're wet through. Not in mine, I've just done the seats.",
+   "regard": [
+    "appearance"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "he comes to the car wet"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.regard.appearance",
+   "text": "Whose is that on your shirt? No. Don't say. I'd only repeat it.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he comes to the car bloodied"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "greeting.regard.neutral",
+   "text": "All right? I'm between fares. I'm mostly between fares.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "on the rank, nothing held either way"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "Petrol's two pound a gallon. Eighty pence a mile. Somebody's doing that sum and it isn't me.",
+   "for": "a moan on prices"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "There's a quick way to Fairview and a way that's moving. I take the one that's moving.",
+   "for": "a remark on his routes"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "Half of nothing's nothing. I've been sat here an hour proving it.",
+   "for": "a moan on the rank; the driver's half"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "everyday",
+   "text": "Dry till dinner, they said. They say it from indoors.",
+   "for": "a moan on the weather, dry"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "at_work",
+   "text": "Fairview and back. Six mile. Call it seven, for the bridge.",
+   "for": "to himself, filling in car one's log"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "in_rain",
+   "text": "These wipers only do the bit you're not looking through.",
+   "weather": [
+    "rain"
+   ],
+   "for": "in car one, rain"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "bumped",
+   "text": "Oi. A whole empty rank and you walk into me.",
+   "for": "walked into, stood by car one"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "after_deed",
+   "text": "You took it down the landing, then. I only know what I'm told. I'm told plenty.",
+   "deed": "carry",
+   "for": "after he carried the envelope to the landing"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "after_deed",
+   "text": "I've heard it three ways already, and I'd only got as far as the caff.",
+   "for": "any deed the street is telling"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "after_deed",
+   "text": "Paid up, did they? Then it's my turn. I'm joking. Half joking.",
+   "deed": "payment",
+   "for": "after a debtor pays the office"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "crime_face",
+   "text": "I saw that. I wish I hadn't. I'm no good with things I've seen.",
+   "for": "a deed of his seen from the car"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "crime_noise",
+   "text": "What was that? No. Don't tell me. Tell me after.",
+   "for": "a deed heard from the rank"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "ask",
+   "text": "Are you keeping it open? Say it straight. There's nothing else going for a driver.",
+   "standing": [
+    "owner"
+   ],
+   "for": "he fears the office will shut"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "ask",
+   "text": "Mickey went through my log of a Friday. You'll be wanting to do the same.",
+   "standing": [
+    "owner"
+   ],
+   "for": "car one's log; he wants to be asked"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "ask",
+   "text": "Same half I started on. I'm not asking. I'm mentioning.",
+   "standing": [
+    "owner"
+   ],
+   "for": "his pay"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "refuse",
+   "text": "I'm on my dinner. Half twelve to quarter to two. Mickey never touched it.",
+   "time": [
+    "afternoon"
+   ],
+   "for": "asked for anything on his break at the caff"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "refuse",
+   "text": "Lend you car one? She's set for me. Seat, mirrors, ashtray. No.",
+   "standing": [
+    "owner"
+   ],
+   "for": "asked for car one"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "Terry had a van go by him Monday night, no lights. Cold-store road. He told me, so it's told.",
+   "for": "Tuesday on, if the envelope reached the landing on Monday; second hand from Terry"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "I've driven Agar's clerk more than once. Counts his change twice and keeps all of it.",
+   "for": "Agar's clerk; first hand"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "I was in bed the night the warehouse burned. Terry had the car. I pass it on.",
+   "for": "the warehouse fire; all he holds is who had the night car"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "gossip",
+   "text": "I do Mrs Jensen's account runs. She's never once queried a mile.",
+   "for": "the Widow; he speaks well of her, and does not say why"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "farewell",
+   "text": "Go on, then. I'm not going anywhere. That's the complaint.",
+   "for": "a talk ends on the rank"
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "farewell",
+   "text": "Right. If Pauline asks, I was working.",
+   "for": "a talk ends"
+  }
+ ]
+}

@@ -5,19 +5,573 @@
   "realSecondsPerGameHour": 120
  },
  "sources": [
-  "people/pauline_kitching.json (card: who, speak)"
+  "people/pauline_kitching.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
  ],
  "open_points": [],
- "note": "Pauline Kitching's own street lines: once a day each (3.6.3). 60 needed, 0 written.",
+ "note": "Pauline Kitching's own street lines: once a day each (3.6.3). 60 needed, 36 written (stage 1 by job w1).",
  "lines": [
   {
    "id": "pauline_kitching.own.to_write",
    "who": "pauline_kitching",
    "situation": "own",
    "once": "day",
-   "text": "TO WRITE (story lane): 60 own street lines, about 7 words each, in the voice of the card (people/pauline_kitching.json). Situations from line-situations.json (greetings by rung and by regard, everyday remarks, the knowing ladder, farewells); at least three closing lines. Everyday remarks of his own are owed even where situational lines exist. Names him: the new owner (rung 1), Mr Nowak or Nowak (2), Frank (3), Frank or Mr Nowak (4, the port's man); Sheila withholds his name until she trusts him; Ron says boss; only the Widow, Danny and Ron once say Frankie; nobody says Tom.",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/pauline_kitching.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
    "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
-   "words": 95
+   "words": 44
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_stranger.01",
+   "who": "pauline_kitching",
+   "situation": "greeting.stranger",
+   "text": "If it's about Mickey, love, you want Sheila. I only do cars.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "at the counter, a stranger in black, Monday morning"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_stranger.02",
+   "who": "pauline_kitching",
+   "situation": "greeting.stranger",
+   "text": "With you in a minute, love. I've only the two hands.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "at the counter, telephone in one hand, microphone in the other"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_owner.01",
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "Morning. Sheila's counting, so say it to me.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "at the counter while Sheila cashes up"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_owner.02",
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "You're car two in my book. Till somebody rules me a column.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "at the counter; how she has him written down"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_owner.03",
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "Car two, I can see you through the glass. Wave if you're working.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "over the radio, when he sits in car two on the rank"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_owner.04",
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "Car one, two minutes. No, that was for the telephone. You, I'll get to.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "at the counter, the radio and the telephone both going"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_owner.05",
+   "who": "pauline_kitching",
+   "situation": "greeting.owner",
+   "text": "I've a bus to catch. After me it's Terry and the dark.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "evening"
+    ]
+   },
+   "for": "at the counter as she packs up; not the late nights"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_regard_afraid.01",
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.afraid",
+   "text": "Car's on the rank. Book's on the counter. I'll not turn round.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "at her desk, afraid of him"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_regard_angry.01",
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.angry",
+   "text": "I'm speaking to the cars. You can wait like a fare.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "at the radio, angry with him"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_regard_angry.02",
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.angry",
+   "text": "I've not finished being cross. Stand over there while I do.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "at the counter, angry with him"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_regard_appearance.01",
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.appearance",
+   "text": "You're dripping. Stand off the day book, it's the only dry thing in here.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "he comes in wet"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_regard_appearance.02",
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.appearance",
+   "text": "That's his coat. Well. It wanted wearing.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he comes in wearing Mickey's coat"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_regard_appearance.03",
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.appearance",
+   "text": "Is that blood yours? Sit down. I'll not log a faint.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he comes in bloodied"
+  },
+  {
+   "id": "pauline_kitching.s1.greeting_regard_neutral.01",
+   "who": "pauline_kitching",
+   "situation": "greeting.regard.neutral",
+   "text": "Yes, love. Car, kettle or Sheila?",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "at the counter, nothing held either way"
+  },
+  {
+   "id": "pauline_kitching.s1.everyday.01",
+   "who": "pauline_kitching",
+   "situation": "everyday",
+   "text": "Sixty pence to sit down. They still ask if that's each.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a remark on fares, at the desk"
+  },
+  {
+   "id": "pauline_kitching.s1.everyday.02",
+   "who": "pauline_kitching",
+   "situation": "everyday",
+   "text": "Quarter past eight is when Brenda hoses her step. The clock only agrees.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a remark on the street; the fish shop's step"
+  },
+  {
+   "id": "pauline_kitching.s1.at_work.01",
+   "who": "pauline_kitching",
+   "situation": "at_work",
+   "text": "Top sheet stops in the book. Every other night the pink walks. I only tear.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself at the duplicate pad"
+  },
+  {
+   "id": "pauline_kitching.s1.in_rain.01",
+   "who": "pauline_kitching",
+   "situation": "in_rain",
+   "text": "Rain goes in the margin, with the time. It explains a full sheet.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "at the desk, rain on the office window"
+  },
+  {
+   "id": "pauline_kitching.s1.bumped.01",
+   "who": "pauline_kitching",
+   "situation": "bumped",
+   "text": "Steady. I get twenty minutes off that set and you've had one.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "on her noon cigarette by the rank"
+  },
+  {
+   "id": "pauline_kitching.s1.after_deed.01",
+   "who": "pauline_kitching",
+   "situation": "after_deed",
+   "text": "You went out at ten. I don't ask why. I write when.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "carry"
+   },
+   "for": "after he carried the envelope to the landing"
+  },
+  {
+   "id": "pauline_kitching.s1.after_deed.02",
+   "who": "pauline_kitching",
+   "situation": "after_deed",
+   "text": "Nineteen year I've had callers swear they're stood outside. You're no better at it than them.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "lie"
+   },
+   "for": "after a lie she holds, the fare in the book among them"
+  },
+  {
+   "id": "pauline_kitching.s1.after_deed.03",
+   "who": "pauline_kitching",
+   "situation": "after_deed",
+   "text": "Two have rung up about what you did. Neither wanted a car.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "any deed the town has by telephone"
+  },
+  {
+   "id": "pauline_kitching.s1.crime_face.01",
+   "who": "pauline_kitching",
+   "situation": "crime_face",
+   "text": "Through my own window, that was. I'll be looking at the set from now on.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed of his seen from her desk"
+  },
+  {
+   "id": "pauline_kitching.s1.crime_noise.01",
+   "who": "pauline_kitching",
+   "situation": "crime_noise",
+   "text": "Heard, not seen. I'll put the time and a question mark.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed heard from the desk or over the set"
+  },
+  {
+   "id": "pauline_kitching.s1.ask.01",
+   "who": "pauline_kitching",
+   "situation": "ask",
+   "text": "When I call car two, answer me. I'll not talk to an empty car.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "what she wants of him on the radio"
+  },
+  {
+   "id": "pauline_kitching.s1.ask.02",
+   "who": "pauline_kitching",
+   "situation": "ask",
+   "text": "Somebody wants putting on that phone at night. I've a bed of my own.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the night telephone; she has stopped late for the ask nights"
+  },
+  {
+   "id": "pauline_kitching.s1.ask.03",
+   "who": "pauline_kitching",
+   "situation": "ask",
+   "text": "Say it's you when you ring in, love. I know this town by voice. Not yours yet.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the telephone; she knows every regular by voice"
+  },
+  {
+   "id": "pauline_kitching.s1.refuse.01",
+   "who": "pauline_kitching",
+   "situation": "refuse",
+   "text": "There's two cars, and you're one of them. So no.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "asked for a car she has not got"
+  },
+  {
+   "id": "pauline_kitching.s1.refuse.02",
+   "who": "pauline_kitching",
+   "situation": "refuse",
+   "text": "I write where they went, love. I don't read it out.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked where a fare was taken"
+  },
+  {
+   "id": "pauline_kitching.s1.gossip.01",
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "Mickey stopped Julie Kettlewell's cars in August. For nine pound. I'd have sent one.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Julie Kettlewell; she took the calls herself"
+  },
+  {
+   "id": "pauline_kitching.s1.gossip.02",
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "Kevin'll tell you the bridge was solid. It's always solid for Kevin.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Kevin's long way round; she doubts, she has not counted"
+  },
+  {
+   "id": "pauline_kitching.s1.gossip.03",
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "That white hatchback has the boat's fares now. Him that owns it drove our car two nine year.",
+   "once": "day",
+   "words": 18,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the hatchback at the landing; she can see the boat from her chair"
+  },
+  {
+   "id": "pauline_kitching.s1.gossip.04",
+   "who": "pauline_kitching",
+   "situation": "gossip",
+   "text": "The log for the night of the fire says Terry, the ferry, one o'clock. Nothing else. Not my hand.",
+   "once": "day",
+   "words": 19,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the warehouse fire; she holds the log, she was not on that night"
+  },
+  {
+   "id": "pauline_kitching.s1.farewell.01",
+   "who": "pauline_kitching",
+   "situation": "farewell",
+   "text": "That's you out, and I've the time. Ta-ra, love.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends at the counter"
+  },
+  {
+   "id": "pauline_kitching.s1.farewell.02",
+   "who": "pauline_kitching",
+   "situation": "farewell",
+   "text": "Mind the bucket going out. It's all that holds that door.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; the office door"
+  },
+  {
+   "id": "pauline_kitching.s1.farewell.03",
+   "who": "pauline_kitching",
+   "situation": "farewell",
+   "text": "Go careful. I've only the one owner on the sheet.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-pauline_kitching.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "a talk ends, kindly"
   }
  ]
 }

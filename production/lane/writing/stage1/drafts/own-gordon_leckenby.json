@@ -1,0 +1,189 @@
+{
+ "unit": "own-gordon_leckenby",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "gordon_leckenby",
+   "situation": "greeting.stranger",
+   "text": "Tickets at the window. Weather's free.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger at the head of the brow"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "greeting.owner",
+   "text": "Mickey's nephew. Found the door, then. I'd have told you.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the next time he comes down to the landing"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.neutral",
+   "text": "Back-end wind, that. Doesn't go round you, goes through.",
+   "regard": [
+    "neutral"
+   ],
+   "for": "on the landing"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.afraid",
+   "text": "I work the boat. I've no quarrel ashore.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of him"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.angry",
+   "text": "I've nothing to say to you. Not even what it's doing out.",
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with him"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "greeting.regard.appearance",
+   "text": "Wet top down, that's rain. Bottom up's the river. You're rain.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is wet"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "everyday",
+   "text": "Glass is dropping. You hear it in the brow.",
+   "for": "the weather, on the landing"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "everyday",
+   "text": "Fret on the far bank. You lose the other side.",
+   "time": [
+    "morning"
+   ],
+   "for": "the weather, looking over the water"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "everyday",
+   "text": "Tide's making. Brow'll be flat by dinner, steep again by tea.",
+   "time": [
+    "morning"
+   ],
+   "for": "the tide at the floating stage"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "at_work",
+   "text": "Twenty past, the chalk says. So twenty past it is.",
+   "for": "to himself, at the sailing board"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "at_work",
+   "text": "Stern rope, head rope, brow. Same as yesterday. Different sky.",
+   "for": "to himself, tying up"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "in_rain",
+   "text": "Only the edge of it, this. The middle's still over the water.",
+   "weather": [
+    "rain"
+   ],
+   "for": "raining on the landing"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "bumped",
+   "text": "Hold up. You've not got your land legs back.",
+   "for": "he walks into him"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "after_deed",
+   "text": "First boat talked about you all the way over. Not the weather.",
+   "for": "the morning after any deed the boat queue has"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "after_deed",
+   "text": "I held her for your fare. Don't tell the company.",
+   "standing": [
+    "owner"
+   ],
+   "for": "within a day of the drive to the 9.20 (deed F1, done): he held the stern rope"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "crime_face",
+   "text": "From the brow you see the whole quay. I was on the brow.",
+   "for": "a deed seen from the landing"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "crime_noise",
+   "text": "That weren't the fenders.",
+   "for": "a noise from the quay"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "ask",
+   "text": "Parcel for Mickey's. In his own hand. Been over the water and back.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the returned parcel he holds (D15), once he has been to the landing twice"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "ask",
+   "text": "If you're meeting boats, be here when she ties up. Not after.",
+   "standing": [
+    "owner"
+   ],
+   "for": "the boat's fares, lost to the car at the kerb"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "refuse",
+   "text": "Who meets the last boat's not weather. I've nowt to say.",
+   "for": "asked about the last boat and the men who meet it"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "gossip",
+   "text": "Karen at the window's never used a ticket. She will. First fine day.",
+   "for": "holds: the ticket clerk wants off the Hook"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "gossip",
+   "text": "Darren Milner works the boat queue about eleven, Tuesdays. Never gets on.",
+   "for": "holds: where Darren stands"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "farewell",
+   "text": "Go on up. Wind's behind you.",
+   "for": "a talk ends"
+  },
+  {
+   "who": "gordon_leckenby",
+   "situation": "farewell",
+   "text": "You know the way. You never did want telling.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a talk ends; he would not be told the way on Monday"
+  }
+ ]
+}

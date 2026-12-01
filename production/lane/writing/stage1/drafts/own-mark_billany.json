@@ -1,0 +1,200 @@
+{
+ "unit": "own-mark_billany",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "mark_billany",
+   "situation": "greeting.stranger",
+   "text": "Whose are you, then?",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger at the gate or on the ferry rank"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "greeting.owner",
+   "text": "Mickey's, then. I'd heard a suit. Nobody said black.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting once he knows who he is"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "greeting.owner",
+   "text": "So you're what Mickey left. She'll want to know what you're like.",
+   "standing": [
+    "owner"
+   ],
+   "for": "on the ferry rank"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "greeting.regard.neutral",
+   "text": "Afternoon. Nothing owing, nothing said.",
+   "regard": [
+    "neutral"
+   ],
+   "time": [
+    "afternoon"
+   ],
+   "for": "on the ferry rank"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "greeting.regard.afraid",
+   "text": "All right. I'm stood where I'm paid to stand.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "after he has been hit or faced down"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "greeting.regard.angry",
+   "text": "I'll not say it to you. I'll say it to her.",
+   "regard": [
+    "angry"
+   ],
+   "for": "holding a grudge"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "greeting.regard.appearance",
+   "text": "Mickey's coat. He told her no in that for thirty year. Politely.",
+   "standing": [
+    "owner"
+   ],
+   "regard": [
+    "appearance"
+   ],
+   "for": "he is in Mickey's coat"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "everyday",
+   "text": "Fourteen stood the pen this morning. I count them. Something to count.",
+   "for": "the dock gate; the call at six"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "everyday",
+   "text": "Dinner's two fifty at Rinaldi's. I've never been asked for it.",
+   "for": "prices; his dinner at the caff"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "at_work",
+   "text": "Fiver off the blue one. That's us straight till Monday.",
+   "for": "to himself, taking the week's tax off a cab"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "at_work",
+   "text": "Two paid, one owing, and Mickey's, which I'm told doesn't count.",
+   "for": "to himself, counting the rank"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "in_rain",
+   "text": "Rain. Only thing here I've not been told to charge for.",
+   "weather": [
+    "rain"
+   ],
+   "for": "raining on the rank or at the gate"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "bumped",
+   "text": "Now you've walked into the one man here who'd mention it.",
+   "for": "he walks into him"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "after_deed",
+   "text": "Heard you've been collecting. That's my trade. I like watching a beginner.",
+   "standing": [
+    "owner"
+   ],
+   "deed": "payment",
+   "for": "a debt collected"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "after_deed",
+   "text": "They say you can use your hands. Good. So can the gate.",
+   "deed": "fight",
+   "for": "a fight he was told of"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "crime_face",
+   "text": "That's seen. She'll have it by five.",
+   "for": "a deed seen; he reports at the net store at five"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "crime_noise",
+   "text": "Not my side of the gate, that. Not my money either.",
+   "for": "a noise heard from the gate or the rank"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "ask",
+   "text": "Five pound a car a week, this rank. I've not seen yours to ask.",
+   "standing": [
+    "owner"
+   ],
+   "time": [
+    "afternoon"
+   ],
+   "for": "the Widow's tax on the ferry rank"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "refuse",
+   "text": "Favours get written down, with her. Ask anybody she's done one.",
+   "for": "asked for a favour"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "refuse",
+   "text": "Mrs Jensen's not in to you. Nor anybody. That's what I'm for.",
+   "for": "asked to see the Widow"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "gossip",
+   "text": "Your day driver eats where we eat. Friendly feller.",
+   "standing": [
+    "owner"
+   ],
+   "for": "holds: Kevin at the caff with the Widow's men"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "gossip",
+   "text": "Ron Kirby stood our pen before he stood your door. He'll not have said.",
+   "standing": [
+    "owner"
+   ],
+   "for": "holds: Ron and the dock gate"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "farewell",
+   "text": "I'll know your cars when I see them. Go on.",
+   "standing": [
+    "owner"
+   ],
+   "for": "a talk ends"
+  },
+  {
+   "who": "mark_billany",
+   "situation": "farewell",
+   "text": "Mind where you stand on this quay. It's all somebody's.",
+   "for": "a talk ends"
+  }
+ ]
+}

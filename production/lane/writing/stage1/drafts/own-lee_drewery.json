@@ -1,0 +1,367 @@
+{
+ "unit": "own-lee_drewery",
+ "writer": "claude-fable-5-2",
+ "lines": [
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.stranger",
+   "text": "If you're hiring, I'm Lee. If you're not, I'm busy.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger on the quay or the fish dock"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.stranger",
+   "text": "Mind your shoes. That's not rain you're stood in.",
+   "standing": [
+    "stranger"
+   ],
+   "for": "a stranger at the fish dock, among the boxes and the ice"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.owner",
+   "text": "Lee Drewery. Fifteen pound, in your book. Saves you looking.",
+   "standing": [
+    "owner"
+   ],
+   "for": "first meeting once he knows the owner; his 15 pounds still on the book"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.owner",
+   "text": "That's your bollard I sit on. Mickey never charged.",
+   "standing": [
+    "owner"
+   ],
+   "for": "at Mickey's rank at dinner time, sat on the bollard"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll shift off the bollard. Have it. It's warm.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of Frank; sat on a bollard at the rank or the quay's edge"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.regard.afraid",
+   "text": "I've seen your hands. I don't need telling twice.",
+   "regard": [
+    "afraid"
+   ],
+   "for": "afraid of Frank after blows he saw or took"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.regard.angry",
+   "text": "Quay's long enough for two. Use the other end.",
+   "regard": [
+    "angry"
+   ],
+   "for": "angry with Frank"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.regard.angry",
+   "text": "Come to see how it's mending? Have a good look.",
+   "regard": [
+    "angry"
+   ],
+   "deed": "fight",
+   "for": "the day after Frank put him down; his marks showing"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.regard.appearance",
+   "text": "That suit. Who's died? Oh. Aye. Sorry.",
+   "regard": [
+    "appearance"
+   ],
+   "for": "Frank in the black funeral suit"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.regard.appearance",
+   "text": "Wetter than the fish. And they're used to it.",
+   "regard": [
+    "appearance"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "Frank soaked"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "greeting.regard.neutral",
+   "text": "Not picked this morning. How's yours going?",
+   "regard": [
+    "neutral"
+   ],
+   "time": [
+    "morning",
+    "afternoon"
+   ],
+   "for": "an ordinary day he was not picked"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "everyday",
+   "text": "Timber ship's still on the wall. Gulls have stopped looking.",
+   "for": "the timber ship held at the wall (game weeks 1 to 4)"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "everyday",
+   "text": "Dad was a docker till eighty-nine. I'm whatever's wanted at six.",
+   "for": "work, said flat; his card's father"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "everyday",
+   "text": "Fish and chips if I'm picked. Chips if I'm not.",
+   "for": "prices and his day"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "at_work",
+   "text": "Haddock's dear, Brenda says. Not at this end of it.",
+   "for": "to himself, shifting fish boxes"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "at_work",
+   "text": "Stand straight. Look keen. Not too keen.",
+   "time": [
+    "morning"
+   ],
+   "for": "to himself, waiting to be picked at six"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "in_rain",
+   "text": "Soaked by seven, not picked. Could've been dry and not picked.",
+   "time": [
+    "morning",
+    "afternoon"
+   ],
+   "weather": [
+    "rain"
+   ],
+   "for": "rain on a day he was not picked"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "in_rain",
+   "text": "Boxes weigh double wet. Pay doesn't.",
+   "weather": [
+    "rain"
+   ],
+   "for": "rain at the fish dock"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "bumped",
+   "text": "You walk like a foreman. Straight through.",
+   "for": "Frank walks into him"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "bumped",
+   "text": "Careful. I bruise, and I'm on show at six.",
+   "for": "Frank walks into him; he is looked over at six each morning"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "Backwards down the tenfoot. I can't get my bike down it forwards.",
+   "deed": "drive",
+   "for": "the day of F1 (car two reversed down the tenfoot), held from the street's telling"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "Saw that from the bollard. So did Ron. Ron said nowt. That's worse.",
+   "deed": "shove",
+   "for": "a shove or blows on Mickey's rank that he watched from the bollard"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "You counted forty-one doors. The one that counts is a gate.",
+   "deed": "boast",
+   "for": "Frank's speech on the rank (forty-one doors), come round to him from Darren; he means the dock gate"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "You let a debt go. I'm not asking for mine.",
+   "deed": "mercy",
+   "for": "Frank struck out another debtor's line; his own 15 pounds still stands"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "crime_face",
+   "text": "I know you. Mickey's. I'll not shout it, nor forget it.",
+   "standing": [
+    "owner"
+   ],
+   "for": "he sees a deed of Frank's and knows the face"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "crime_noise",
+   "text": "That wasn't a box going over. Boxes don't shout.",
+   "for": "a deed heard from the fish dock or the quay, not seen"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "ask",
+   "text": "Any work going, I'll do it. Carry, sweep, mind a door. I can stand.",
+   "standing": [
+    "owner"
+   ],
+   "for": "he wants work (his card: he stands at six hoping to be picked)"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "ask",
+   "text": "Your cars want washing. Fifty pence each. I bring my own bucket.",
+   "standing": [
+    "owner"
+   ],
+   "for": "he wants any paid job off the office"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "refuse",
+   "text": "No. I'm seen doing that, I'm not picked. Simple.",
+   "for": "turning down a job or a favour the quay would see"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "refuse",
+   "text": "Ask Ron. If Ron says do it, I'll think about it.",
+   "for": "turning Frank down; careful with Ron"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "gossip",
+   "text": "Three weeks Ron sat in that car with the engine going. Nobody laughed. Not at Ron.",
+   "for": "about Ron Kirby and car two since Mickey died; seen himself"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "gossip",
+   "text": "Morning after the fire they had me shifting boxes out of No. 3. Nobody said why No. 3.",
+   "regard": [
+    "likes"
+   ],
+   "for": "his piece of the warehouse fire, first hand; only once Frank has been straight with him"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "gossip",
+   "text": "Rita prices everything. Sit on her step long enough, she prices you.",
+   "for": "about Rita Welburn; he sits on her step after closing"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "farewell",
+   "text": "You know where I sit.",
+   "for": "a talk ends; he does not hide from the office"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "farewell",
+   "text": "Six comes early. I'll be there either way.",
+   "time": [
+    "evening",
+    "night"
+   ],
+   "for": "a talk ends late in the day"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "farewell",
+   "text": "Owt wants lifting, shout.",
+   "for": "a talk ends civilly"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "It's fifteen. I've never said it wasn't, and I've never crossed the road.",
+   "for": "debt 1 of 8: asked for it the first time"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "There's {amount}. That's my pocket emptied. You've my word for the rest.",
+   "for": "debt 2 of 8: pays part; template, {amount} is what his pocket held"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Fifteen. All there. Now strike it through where I can watch.",
+   "for": "debt 3 of 8: pays in full"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Five tonight. Five each Friday till it's done. Two Fridays. You'll not have to come looking.",
+   "for": "debt 4 of 8: time with a sum and a day; the talk way's terms"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "It's not there to give. I'm not running. What's left is up to you.",
+   "for": "debt 5 of 8: refuses"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Let me work it off. Three days' lifting, your hours. You keep the wage.",
+   "for": "debt 6 of 8: offers work instead of money"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Mine's struck through, they say. I stood for that fifteen. Now I owe you and can't count it.",
+   "deed": "mercy",
+   "for": "debt 7 of 8: he has heard his line was struck through"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "I get looked over at six every morning by harder than you. I'm still stood here.",
+   "deed": "threat",
+   "for": "debt 8 of 8: after a hard look or a shove; the force way, he stands"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Face'll mend by Friday. What the quay saw you do won't.",
+   "deed": "fight",
+   "for": "the force way, next day: he stood and was hurt"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "You've said it once. Here's your money. Now there's no call to say it twice.",
+   "deed": "threat",
+   "for": "the cunning way: a fact he would not want told (his word carried to Stathers for the Widow, or the easier money Cammack's lads offered him), put to him quietly; he pays"
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "You've been paid. So who told you? I'd like to thank him.",
+   "deed": "threat",
+   "for": "the cunning way, next day: cold, and asks who told"
+  }
+ ]
+}
