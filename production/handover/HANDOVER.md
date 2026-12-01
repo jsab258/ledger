@@ -2,11 +2,11 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-01 13:32 (the hourly run; the gate said GO, last Stopped 13:30)
+**Started:** 2026-12-01 14:07 (the hourly run; the gate said GO, last Stopped 13:53)
 
-**Next due:** the hourly start. Rows 13:01 and 13:30 (75% at 12:53, stop at 85%); next row due by 14:30. Page read 13:22: verdicts after 2026-11-30T21:08 UTC none; advisor none after 421 (12:40+01:00), ack 2026-12-01-1330-421 at 13:30+01:00; open items none. Space 12:31: GO (C 78.8 GB, F 23.8 GB). Morning pictures for 1 Dec are in. The advisor's cloud jobs (w1, q10c, story) write their own rows.
-**Uncommitted:** this session's time corrections in DECISIONS, NOW and NOTEBOOK (12:40 stamped ahead of the clock, set to 12:30 from Get-Date); commit them with the next work commit. The office-print PNGs, needs-you/files.json and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-01 13:30 (run 12:52: advisor 421's code read refused every minute 13:00-13:30 for lack of a person's approval; stopped as 421 says; no new taps or advisor messages; allowance 75%)
+**Next due:** the hourly start. Row 2026-12-01-1338-hourly (76% at 13:35, stop at 85%); next row due by 14:40. Page read 13:34: verdicts after 2026-11-30T21:08 UTC none; Page read 14:10: verdicts none new; advisor 423 (gunfight pass, his yes 13:56) recorded as the order's waiting-list item 13 and in DECISIONS 14:12, ack 2026-12-01-1412-423 at 14:12+01:00; open items none. Space 13:37: C 73.2 GB, F 22.1 GB. Morning pictures for 1 Dec are in.
+**Uncommitted:** nothing of this session's (advisor 423's record committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-01 14:14 (run 14:07: advisor 423 recorded to the waiting list; verdicts none new; nothing on the order can move before Wed 2 Dec and no fallback work over 75%, so stopped with history UNDER; next row due by 14:40)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -35,8 +35,9 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 
 ## Done (30 Nov to 1 Dec)
 - 30 Nov: order adopted 14:09; n30-1, n30-3, n30-4, n30-6 DONE; n30-5 job 2 DONE (ranking US$0.11, thirteen new details in CATALOGUE's next tier); n30-2's deciding rows written at the finish line (advisor 417; step length about 0.78 m). Details in DECISIONS 18:58 to 22:23.
-- 1 Dec 07:09-07:15: advisor 418 acted on: his four picks of 30 Nov into RULINGS (writing lane; Fable-written stage 1 check and prompt, Opus review; clean pause at 80%; no weekly Unreal test, motion and Unreal after stage 3 and the loops), cap held by wording; canon's Danby a friend; enforcer keys repointed; stage 1's writing job is the advisor's cloud job; ack 07:15 (DECISIONS 07:12).
+- 1 Dec 07:09-07:15: advisor 418 acted on: his four picks of 30 Nov into RULINGS, canon's Danby a friend, enforcer keys repointed (DECISIONS 07:12).
 - 1 Dec 12:23-12:33: advisor 420: his pass-mark pick (strict under 5% on fresh blind questions, lenient beside) and verb book into RULINGS (cap held: 21 Nov story-bar line, stopped drape methods, parts tree's enforcer words dropped); his overnight picks, 10b's points, Frank Stathers kept (replaces 408/416(3)) in DECISIONS; stage 1's one-shot after the Mon 7 Dec 13:00 reset in NOW; enforcer notes added. 419(2) closed by the advisor.
+- 1 Dec 13:32-13:42: n30-5 DAILY for 1 Dec (production/research/token-audit/DAILY-2026-12-01.md), the order's waiting list item 12 (cheaper waiting runs), row 13:38; pushed 19d6b4bfd.
 - 1 Dec 11:40-11:55: advisor 419: stop raised to 85% (RULINGS, RULINGS-ENFORCED, pace_line, fresh_gate; self-tests pass); FPS page read refused again (error passed on, 419 says stop there); research re-reads written, ten notes and two indexes in production/research/lane-rereads-2026-12-01/ (fetch digests only; SI 1985/1800, Code C 1985 and pre-1991 texts still unreached); NOW.md lists every open item. Ack 2026-12-01-1150-419.
 
 ## In flight
@@ -46,7 +47,7 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 0. Advisor 421's FPS code read: tried 13:00-13:30 by the run of 12:52, refused every minute ('needs a person's approval, and nobody has opened this scheduled run'); row 2026-12-01-1330-fps-code, ack 2026-12-01-1330-421 at 13:30+01:00. The advisor tells him. Try again only if the advisor writes a new time or he opens a run himself; then the code note as 421 lists (full HTML of https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp and https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA to F:/LedgerTools, production/research/saltline-look/SALTLINE-CODE-NOTE-2026-12-01.md).
 0b. Read his page and the advisor channel (filters as above; verdicts read to 2026-11-30T21:08 UTC); act on anything new at once. Past 70%: say so in the row; at 85% all work stops until Mon 13:00.
 1. Night: nothing touching Unreal 01:15 to 04:30. Morning pictures by 07:30 (the three views, beside yesterday's).
-2. n30-5: DAILY-2026-12-01 by 19:00 (a fresh start's read tokens and cache rewrites beside idle_gaps). Credit job 3 only when the story pass asks; job 4 from Thu 3 Dec (claim check and talk bench on stage 1's build). Job 1 stays held (no texts).
+2. n30-5: DAILY-2026-12-01 DONE 13:37 (day so far; gate-only runs US$22.69 vs working US$12.64, waiting-list item 12). DAILY-2026-12-02 by 19:00 tomorrow (same tools; tools/handover_cost.py for the start's cost). Credit job 3 only when the story pass asks; job 4 from Thu 3 Dec (claim check and talk bench on stage 1's build). Job 1 stays held (no texts). Spare allowance: keep it for Wed/Thu items; no fallback work while over 75%.
 3. n30-2: on Wed 2 Dec by 12:00 mark the ledger line done-short or carried, as the order's ledger allows, from the state line already written; no fourth search method.
 4. The waiting list stays for the next order (DECISIONS 22:20) unless spare allowance before the 7 Dec reset funds it (RULINGS 21 Nov) or the advisor writes 'now'.
 
