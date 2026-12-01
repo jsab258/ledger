@@ -3343,7 +3343,7 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Evidence: production/research/lane-rereads-2026-12-01/INDEX-A.md.
 - Tag: ANY.
 
-## 2026-12-01 12:40, rewriting a checked JSON file keeps its layout
+## 2026-12-01 12:30, rewriting a checked JSON file keeps its layout
 - Made: two notes added to the rulings' enforcer file.
 - Method: load, change, write back with the file's own indent, then a diff stat before anything else.
 - Tools: Python's json module, git diff --stat.
@@ -3351,4 +3351,14 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.02 h.
 - Failed and why: indent was guessed from a two-space pattern; the file uses one space.
 - Evidence: production/rulings-enforcers.json in this commit.
+- Tag: ANY.
+
+## 2026-12-01 13:37, what a waiting run costs
+- Made: the day's token measures with the start's cost split out.
+- Method: count the runs that only checked whether to start, and price each one's loaded context; compare with the runs that worked.
+- Tools: tools/handover_cost.py, tools/idle_gaps.py, tools/token_audit.py.
+- Target and check: the order's ask, a fresh start's read tokens and cache rewrites beside the idle minutes.
+- Cost: 0.2 h.
+- Failed: nothing; the finding was that a polling start loads the whole start-up context (about 100,000 tokens, written to the cache anew) before it can decide to wait, so frequent polling can cost more than the work.
+- Evidence: production/research/token-audit/DAILY-2026-12-01.md
 - Tag: ANY.
