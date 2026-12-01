@@ -141,7 +141,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
   - "The same way twice, Mr Nowak. I'll say that for you." (scene 22)
 - What she calls Frank: "Mr Nowak", always; she says it right from the first.
 - Data id: carol_ellis.
-- Path notes: she can be bought once, only with exactly £800 in cash in Frank's hand that night (not from the tin), then £100 every Friday ("A hundred, Fridays. I write everything down; that's what you're paying for."). A missed week ends it, her case jumps, and she is never bought twice. Bought, she writes every envelope in a notebook of her own, and the notebook is the case.
+- Path notes: she can be bought at any time, with about £800 in cash in the hand where nobody else sees (money in the tin buys nothing until it is carried); on the night between, if she was not bought before the search, only with £800 in cash in Frank's hand that night. Then £100 every Friday ("A hundred, Fridays. I write everything down; that's what you're paying for."). A missed week ends it, her case jumps, and she is never bought twice. Bought, she writes every envelope in a notebook of her own, and the notebook is the case.
 
 ## Layer 2: supporting (29, and Mickey)
 

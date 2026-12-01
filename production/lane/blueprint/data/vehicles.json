@@ -460,10 +460,11 @@
    "new_colour_src": "proto cars.js ('dark blue'); mapped to the colour id navy",
    "days": 1,
    "days_chosen": true,
-   "effect": "earlier sightings no longer name the car (GV-02)"
+   "effect": "beats later matches by colour or roof sign, for every witness and anyone told alike; never a tie already made and never a plate the station has noted (G13 rule 4, item 10b)"
   },
   "new_plates": {
-   "clears_noted_plate_for_witnesses_who_have_not_told": true,
+   "clears_noted_plate_for_witnesses_who_have_not_told": false,
+   "beats": "later matches by plate only; the station keeps every noted plate for good (RT2-16; G13 rule 4, item 10b)",
    "price_pounds": null,
    "price_note": "no source gives a price; the art/economy keeper decides"
   },
@@ -631,9 +632,10 @@
   "start_contents_note": "every boot starts empty; GV-01 names only what Tom may put there"
  },
  "taking_a_car": {
-  "src": "1.2.10",
-  "only_parked": true,
-  "never_with_someone_in_it": true,
+  "src": "1.2.10, as followed up by item 10b (1 Dec 2026): every vehicle, parked or with someone in it",
+  "only_parked": false,
+  "never_with_someone_in_it": false,
+  "with_someone_in_it": "the person at the wheel is pulled out once the vehicle is stopped (1.2.10; his ruling of 25 Nov, advisor 378): loud, reported, robbery of the vehicle; the driver may act first by nerve",
   "by_force_only": true,
   "no_minigame": true,
   "forced_entry_real_s": 6,
@@ -641,15 +643,19 @@
   "owner_reports_when_he_finds_it_gone": true,
   "then_known_to_police": true,
   "taken_car_has_no_roof_sign": true,
-  "steering_lock_cars_cannot_be_taken": true,
+  "steering_lock_cars_cannot_be_taken": false,
+  "steering_lock_adds_real_s": 6,
+  "steering_lock_snap_heard_at_force_reach": true,
+  "steering_lock_src": "GV8, adopted 30 Nov (1.2.10)",
   "steering_lock_rule": "chosen: private cars (not service vehicles) first registered F, G or H carry a steering lock (a flag on every car record); older ones do not",
   "steering_lock_chosen": true,
   "never_a_moving_car": true,
-  "service_vehicles_exempt": "police cars, the ambulance, vans, lorries and the milk float carry no steering lock flag and can never be taken (they are not in the parked-car kit); the Widow's van and Cammack's car are hit by damage only (RT2-08), never taken"
+  "moving_vehicle_stopped_first": "a moving vehicle is stopped first (a person in its path, AI drivers always braking for people; a car across its lane; or at rest of its own accord), then its driver is pulled out (1.2.10, item 10b)",
+  "service_vehicles_exempt": "none: police cars, the ambulance, vans, lorries and the milk float are taken by the same rule (1.2.10, item 10b); a police car taken is police kit (CS-33); the bus and the ferry are scenery (RULINGS 23 Sep); the Widow's van and Cammack's car can be taken like any vehicle, and men sent at them stay RT2-08's damage"
  },
  "witness_slot_for_the_car": {
   "src": "GV-02; 1.2.9; RT2-16",
-  "sheds": "the second car, the roof sign off, new plates or a respray, only for witnesses who have not yet told anyone; gossip already carried is never undone",
+  "sheds": "later matches only, slot by slot (the second car, the roof sign off, new plates, a respray), for a witness and anyone he told alike; never a tie already made, told or not, and never a plate the station has noted (G13 rule 4, GV-02; item 10b)",
   "noted_plate": "a witness notes the plate as a mark; the police keep every plate noted for good; while its deed is hot the car is stopped on sight",
   "plate_read_within_m": 18,
   "plate_read_min_light": 0.7

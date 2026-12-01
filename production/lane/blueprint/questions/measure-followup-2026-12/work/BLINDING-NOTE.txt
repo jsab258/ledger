@@ -1,0 +1,1 @@
+Blind set written at 06:40 was read by the integrating session before any mend, so it was discarded unused; the re-measure uses a fresh writer whose file the integrator does not open until both judges finish.

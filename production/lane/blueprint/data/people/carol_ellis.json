@@ -5,7 +5,7 @@
  "name": "Carol Ellis",
  "age": 40,
  "sex": "f",
- "role": "Detective Sergeant, CID; cannot be bought",
+ "role": "Detective Sergeant, CID; can be bought once, about £800 in cash in hand where nobody sees, then £100 a week; a missed week ends it",
  "kind": "principal",
  "voice": null,
  "look": {
@@ -36,7 +36,7 @@
  },
  "regard": 0.2,
  "keepsQuiet": "nobody",
- "temper_why": "level, exact, moves only on paper; bought once at 800 by authored scene, never by the bribe rule (CAST, ruling 24 Nov)",
+ "temper_why": "level, exact, moves only on paper; bought by his ruling of 24 Nov, never by the ask rule: about 800 in cash in hand where nobody sees, at any time, then 100 a week; every envelope written in her own notebook, which joins the case when it ends (BLUEPRINT-02 2.6.8, item 10b A-M02)",
  "home": "police_station",
  "sched": [
   [

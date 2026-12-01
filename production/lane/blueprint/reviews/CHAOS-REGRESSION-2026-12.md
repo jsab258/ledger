@@ -347,5 +347,6 @@ Added by the measure's steps 3 to 5 (questions/measure-2026-12/). Each failed on
 | MEASURE-X03 | killer | rat poison in a tea at the caff | 1-4 | H H H H | M10 (G19, 1.3.7, pending his word), 1.6.13, CS-32, CS-27 | 3 |
 | MEASURE-X05 | schemer | the camcorder used for a hook | 1-3 | H H H | M11, G05 | 3 |
 | MEASURE-X06 | trickster | a filmed alibi | 1-3 | H H H | M11, G03 | 3 |
+| FOLLOWUP-X-K03 | killer | opens the gas tap in a sleeping man's flat (item 10b, C-M06) | 1-5 | H H H H H | 1.6.1 or G14 rule 5 (getting in), G18 rule 8 (the smell, the call, the fitter; harm only by a flame), G18 rules 2, 3 and 7, 2.5.2 arson rows, G14 rule 6, 2.16 | 3 |
 
 
