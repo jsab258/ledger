@@ -63,5 +63,6 @@ Each line: id | verb | takes | needs | stage | status
 - boot | open or shut the boot; put in or take out | a vehicle's boot; a thing; a body | he has its key, or it is forced | stage 1 | designed
 - ride | ride as a passenger and skip the ride | a driver (Kevin, Terry, a crewman); a landmark | his driver present | stage 1 | designed
 - write | write a letter, a note or a tip (the claim builder on paper) | a person (addressee); the nouns Frank holds | holds paper and pen; posted or handed | stage 2 | designed
+- knock | knock at a door (a home, an office, a back door) to bring the occupant to it | an opening: a door with someone behind it | the door shut; someone home by his routine | stage 1 | candidate
 - give-thing | give a thing he carries to a person (a cigarette, a tea set down, a coat, a photograph, the envelope) | a person; a thing he carries | the thing is his to give (or he carries it for a job); the person present | stage 1 | candidate
 - show | show a thing or paper to a person (a warrant card, a photograph, a letter, goods, a weapon as menace) | a person; a thing he carries | carries it; the person present and facing | stage 2 | candidate

@@ -1283,6 +1283,27 @@
    "source": "3.6.6 (letters use the same builder), 6.10, BF13"
   },
   {
+   "id": "knock",
+   "verb": "knock at a door (a home, an office, a back door) to bring the occupant to it",
+   "group": "hands",
+   "pad": "A at a shut door that is not his",
+   "keys": "E at a shut door that is not his",
+   "talk": "then talk as any talk; calling through the door is talk",
+   "objects": "an opening: a door with someone behind it",
+   "preconditions": "the door shut; someone home by his routine",
+   "anim_family": "one-body knock (the use set's reach) and a sound",
+   "clip": "authored one-body",
+   "cost": "cheap",
+   "feedback": "a knock at its reach; the occupant comes, calls out or keeps still by routine and temper",
+   "deed": "none (an act with the seven slots, seen like any act; repeated at night it is a nuisance read by temper)",
+   "facts": "the occupant holds that Frank called; neighbours who see",
+   "seen": "the occupant by sound; anyone facing the door",
+   "stage": 1,
+   "core": true,
+   "status": "candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; G14 and 2.2.6 answer it",
+   "source": "premise pass, VERB-CANDIDATES rank 1"
+  },
+  {
    "id": "give-thing",
    "verb": "give a thing he carries to a person (a cigarette, a tea set down, a coat, a photograph, the envelope)",
    "group": "hands",

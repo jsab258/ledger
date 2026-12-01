@@ -442,6 +442,15 @@
 - On screen: the thing gone where it went.
 - Writes (law 1): deed getting rid of evidence (seen or not); facts the thing's new place. Seen or heard by: anyone with sight.
 
+### knock at a door (a home, an office, a back door) to bring the occupant to it (stage 1 core)
+
+- Id: knock. Stage 1. Status: candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; G14 and 2.2.6 answer it. Source: premise pass, VERB-CANDIDATES rank 1.
+- Input: pad A at a shut door that is not his; keys E at a shut door that is not his; talk: then talk as any talk; calling through the door is talk.
+- Takes: an opening: a door with someone behind it. Needs: the door shut; someone home by his routine.
+- Animation family: one-body knock (the use set's reach) and a sound (authored one-body; Unreal band cheap).
+- On screen: a knock at its reach; the occupant comes, calls out or keeps still by routine and temper.
+- Writes (law 1): deed none (an act with the seven slots, seen like any act; repeated at night it is a nuisance read by temper); facts the occupant holds that Frank called; neighbours who see. Seen or heard by: the occupant by sound; anyone facing the door.
+
 ### give a thing he carries to a person (a cigarette, a tea set down, a coat, a photograph, the envelope) (stage 1 core)
 
 - Id: give-thing. Stage 1. Status: candidate (C01), adopted for stage 1: S05's carry hands over the envelope and G07 names a cigarette as a kindness. Source: his catch of 1 Dec 07:16; G04, G07, RT-14 offer.

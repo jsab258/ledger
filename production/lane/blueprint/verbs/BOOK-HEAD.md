@@ -20,7 +20,7 @@ Under 6.6 (every key rebindable; holds can be toggles; keyboard alone and the tw
 
 ## The stage 1 core
 
-The smallest set that plays S01 to S09 and N01 to N06 with every style by pad alone (48 rows, ten of them the talk acts): walk, crouch, vault, sit, smoke, wait, hide, follow, flee, chase; manners; horn; the ten talk acts; ring; order; use; lock; force; search; take; drop; put; carry; give (money); give a thing (candidate C01, adopted: S05's carry hands over the envelope, and G07 names a cigarette offered as a kindness); buy and sell; read; coat; break; the thing-acts table (the rows S01 to S05 use); throw; strike; guard; grab; yield; help up; drive; get in and out; the boot.
+The smallest set that plays S01 to S09 and N01 to N06 with every style by pad alone (49 rows, ten of them the talk acts): walk, crouch, vault, sit, smoke, wait, hide, follow, flee, chase; manners; horn; the ten talk acts; ring; order; use; lock; force; search; take; drop; put; carry; give (money); give a thing (candidate C01, adopted: S05's carry hands over the envelope, and G07 names a cigarette offered as a kindness); knock at a door (candidate C03, adopted after the premise pass: stage 1's lines stand Frank at three women's doors); buy and sell; read; coat; break; the thing-acts table (the rows S01 to S05 use); throw; strike; guard; grab; yield; help up; drive; get in and out; the boot.
 
 Story by story (what each needs from the book):
 
@@ -31,7 +31,7 @@ Story by story (what each needs from the book):
 | S04 Ron's ask, getting ready | talk acts (agree, refuse, leave), coat (the dark coat), take and put (two coat things), order (Ron with me) |
 | N05 Every failure opens something | flee, yield, talk acts, the boot, search (the fail paths of S04 and S05) |
 | S05 The carry past the constable | carry, give a thing (the envelope at the landing), hide, crouch, follow, manners, talk acts (claim to the constable), drop (getting rid) |
-| S03 The debt book, Darren's £22 | read (the book), talk acts (ask, threaten, promise, offer), take (what he pays), manners (hard look), grab (rung 4 branch) |
+| S03 The debt book, Darren's £22 | read (the book), knock (a debtor's door), talk acts (ask, threaten, promise, offer), take (what he pays), manners (hard look), grab (rung 4 branch) |
 | N01 The wash at Sheila's count | give (money), put (the tin), take, read (the fare book), talk acts |
 | N02 Every act by pad alone | every core verb once, by pad |
 | S06 It comes back, and the count | talk acts, give, put, read |
@@ -52,6 +52,6 @@ A new verb enters the book only with: the questions or stories that need it (the
 
 ## Counts
 
-63 rows: 52 designed in stage 1, 8 designed in stage 2, 1 designed in stage 3, and 2 candidates (C01 give a thing, adopted for stage 1; C02 show, stage 2). Stage 1 core: 48. Unreal bands: see each row; the expensive families are the fight set, grabs and the two-body sets (search a person, help up, drag, lift, hold) and the coat change (CLO layers), which stage 1 builds light in the browser.
+64 rows: 52 designed in stage 1, 8 designed in stage 2, 1 designed in stage 3, and 3 candidates (C01 give a thing and C03 knock at a door, adopted for stage 1; C02 show, stage 2). Stage 1 core: 49. The premise pass (questions/PREMISE-PASS-2026-12.md) found three designed acts missing from the first draft (sleep and 'wait until', 7.11; outings asked in talk, 3.2.8; burial, CS-16) and added them to their rows; the other missing acts are ranked in VERB-CANDIDATES.md. Unreal bands: see each row; the expensive families are the fight set, grabs and the two-body sets (search a person, help up, drag, lift, hold) and the coat change (CLO layers), which stage 1 builds light in the browser.
 
 ## The verbs

@@ -135,3 +135,7 @@ All 6 are now rows S-01, S-06, S-28, S-30, S-35 and S-39, folded into G13, G16, 
 - Not changed: no blueprint chapter or data file was edited. This pass only proposes. Monday's system passes decide within canon and his rulings, and he rules on the 32 decisions.
 - Helpers: 11 Sonnet question writers, 1 Sonnet classifier, 3 Opus question writers, 9 Opus answerers, 1 Opus writer and 1 Opus judge for the final check, and 1 fresh Opus reviewer of these files.
 - Allowance: 85% at 11:03 at the start. That was the newest reading; no newer one was found at the end. Model: Opus 5.5.
+
+## The premise test, first lens from 1 Dec 2026
+
+Every question pass from item 10c on starts with the premise test (build-plan/BUILD-PLAN.md section 1): write the question's premise as Frank's acts and objects, check it against blueprint/VERB-BOOK.md; holds, holds with a named candidate verb, or premise out (counts neither way; the world's answer in character is written; the act goes to VERB-CANDIDATES.md). The first run of it over every answered question is questions/PREMISE-PASS-2026-12.md. Judges' prompt: questions/premise-2026-12/PROMPT-premise.md.

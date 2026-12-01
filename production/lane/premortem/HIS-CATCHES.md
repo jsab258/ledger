@@ -89,6 +89,14 @@ From the advisor rows' his_answer fields (advisors 324 to 410). Types T16 to T22
 
 Score since the last run: 24 catches; sessions first on none, partly on 3, he alone on 21. Fifteen are types already on file (T4, T5, T9, T11 to T15).
 
+## Since the last run (30 Nov 14:20 onward)
+
+Type T23 added 1 Dec: premise never tested (a question judged on what happens once Frank acts, never on whether he can act at all).
+
+| Date | His words or gist | Type | Found first by a session? |
+|---|---|---|---|
+| 1 Dec 07:16 | the question passes test what happens once Frank does something, but never whether he can do it at all ("can Frank offer a nervous witness a cigarette?" judged answered with no "give a thing" act designed; "Frank loses his cap escaping over a bridge" judged answered though nothing lets clothes come off); decide what can be done in the game; questions whose premise cannot happen are not relevant; "maybe we start with the minimum and then add more and more possible actions". Answered by item 10c: the verb book (blueprint/VERB-BOOK.md), the premise pass (blueprint/questions/PREMISE-PASS-2026-12.md) and the premise test as the first lens of every question pass | T23 premise never tested | No |
+
 ## Would this week's three passes have found them? (the method tested, 30 Nov)
 
 With the eight lenses of 23 Nov alone, about 8 of the 24 (the T12, T13, T14 and T9 ones). With lenses 9 to 17, most of the rest would have been asked, but only once a week, while he catches daily: the 23 Nov full run never happened (budget stop), and no lens was in any working brief. That is the main miss, recorded as T21. Lenses added 30 Nov, used in every pass this week:
@@ -103,3 +111,4 @@ With the eight lenses of 23 Nov alone, about 8 of the 24 (the T12, T13, T14 and 
 16. What was learnt or decided and not written down the same day?
 17. Does the design ever end: does scope grow faster than it closes, with a date or a limit?
 18. Where do the lenses live: does the work itself apply them, every day, or only this weekly file?
+19. Can it happen at all: is every question's, beat's and rule's premise an act in the verb book (blueprint/VERB-BOOK.md), or is the act a named candidate? (his catch of 1 Dec)
