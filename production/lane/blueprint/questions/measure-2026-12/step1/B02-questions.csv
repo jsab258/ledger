@@ -1,0 +1,103 @@
+id,question,lens
+N-GTA36,"Can Frank hold up a security van on the dock road with a crew of three, and will each crew member behave differently under pressure?",GTA veteran
+N-ROL06,"What happens if Frank turns up to a funeral for a local docker in a bright shirt, and do the mourners remember it?",KCD2 and RDR2 roleplayer
+N-ROL12,"Can Frank go to the Sunday service at the local church and sit at the back, and does the vicar greet him by name the next time he passes?",KCD2 and RDR2 roleplayer
+N-ROL17,"Can Frank return a lost wallet to a stranger at the bus station without taking the cash, and does that stranger spread the word?",KCD2 and RDR2 roleplayer
+N-ROL18,Can Frank refuse a bribe from a rival and have the whole street know he is a man who cannot be bought?,KCD2 and RDR2 roleplayer
+N-ROL20,"What happens if Frank breaks a promise to a driver to cover his Christmas shift, does the driver tell the other drivers and does loyalty drop across the office?",KCD2 and RDR2 roleplayer ; also asked as N-ROM43 (romance and family)
+N-ROL22,"Can Frank tell a rival gang man to his face in the street that he will meet him at the cranes at midnight, and does the man turn up with others?",KCD2 and RDR2 roleplayer
+N-ROL24,"Can Frank walk away from an insult in the cafe in front of his crew, and do they read it as wisdom or as weakness?",KCD2 and RDR2 roleplayer
+N-ROL26,"Can Frank take the blame in front of the police for something a young driver did, and does that driver's loyalty turn to devotion?",KCD2 and RDR2 roleplayer
+N-ROL40,Can Frank leave the flat unlocked while he works and come back to find his landlady has tidied up and read his letters?,KCD2 and RDR2 roleplayer
+N-ROL48,"Can Frank buy a bunch of flowers from the stall by the bus station and give them to a widow whose husband died owing money to him, and does she cancel her fear of him?",KCD2 and RDR2 roleplayer
+N-ROL50,"Can Frank have a quiet wake for a dead driver in the back room of the office with tea, sandwiches and the man's family, and have the district talk about it for weeks?",KCD2 and RDR2 roleplayer
+N-LOC28,"Can Frank refuse to pick up a fare because the street is known for trouble, and does the caller go to a rival firm and tell people Mickey's is unreliable?",1990 port-town local
+N-LOC30,Can Frank take a cab fare to the hospital in the middle of the night and be asked by the nurse to wait outside for a man who may not come out?,1990 port-town local
+N-LOC53,Can Frank watch a power cut take out the whole terrace one winter evening and use the dark to slip into a house without being seen by the street?,1990 port-town local
+N-NOV06,"Can Frank feed a piece of false information to only one member of his crew, and work out who the informer is by seeing whether the police act on it?","crime novelist ; also asked as N-DET09 (retired 1990 detective), N-SCH13 (social schemer)"
+N-NOV07,"If Frank finds out which driver is informing, can he keep him on and feed the police lies through him instead of getting rid of him?",crime novelist
+N-NOV24,"Can Frank look after the wife of a crew member who is on remand, paying her rent, so that the man stays loyal inside?",crime novelist
+N-NOV25,"What happens if Frank stops paying that wife's rent, and does the man in prison hear about it from visitors?",crime novelist
+N-NOV26,Can Frank test a new recruit by leaving cash in the office drawer and watching whether he takes any?,crime novelist
+N-NOV27,"Can Frank order one of his crew to beat up someone the crew member grew up with, and will he refuse, warn the target, or do it and resent Frank?",crime novelist
+N-NOV28,"What happens if Frank's most trusted man is quietly approached by a rival who offers him more money, and can Frank notice the signs?",crime novelist
+N-NOV29,"Can Frank arrange to meet a rival in a quiet lock-up to make peace, and set up an ambush there instead?",crime novelist
+N-NOV30,"If Frank breaks a truce he made in front of witnesses, does the rest of the Hook's underworld stop trusting his word?",crime novelist
+N-NOV35,"Can Frank arrange for a rival to be seen near a warehouse just before Frank's men rob it, using a fake phone call to lure him there?",crime novelist ; also asked as N-SCH12 (social schemer)
+N-NOV39,"Can Frank discover that a quiet old man on the estate was once a notorious armed robber, and recruit him for advice on a job?",crime novelist
+N-NOV43,What happens if two of Frank's crew fall out over a woman and one starts telling outsiders Frank's business out of spite?,crime novelist
+N-NOV44,"Can Frank put a crew member he no longer trusts on a job with a planted weakness, so that he gets caught instead of Frank?",crime novelist
+N-NOV49,"Can Frank take the blame for something a loyal crew member did, doing a short stretch on remand, and come out with that man's loyalty for life?",crime novelist
+N-SCH04,"Can Frank do a local landlord a favour, like moving a troublesome tenant on, and later call in that debt by asking him to give Frank a false alibi?",social schemer
+N-SCH07,"What happens if Frank recruits a rival's best driver by offering better pay, and does the rival notice the driver is missing from his rank?",social schemer ; also asked as N-BUS30 (business and cab trade)
+N-SCH17,"Can Frank broker a truce between two rival gangs, take a cut for keeping the peace, and then quietly break it when it suits him?",social schemer
+N-SCH21,"Can Frank set up a meeting between a rival boss and the bent detective in his own office, then let the rival's men see them leaving together?",social schemer
+N-SCH22,"Can Frank recruit a disgruntled dock worker who was sacked by a rival's foreman, using only what he heard in gossip about the sacking?",social schemer
+N-SCH23,"What happens if Frank double-crosses an ally in front of the ally's own men, and does the ally lose their respect as well as Frank's friendship?",social schemer
+N-SCH27,"Can Frank get a well-liked old docker to vouch for him in conversation, and does that change how others in the Hook treat Frank?",social schemer
+N-SCH31,"Can Frank offer a rival's lieutenant a share of the business if he hands over his boss, and will the lieutenant weigh his loyalty against the offer?",social schemer
+N-SCH32,"Can Frank be betrayed by someone he thought was a friend, for example a driver who has been paid to tell a rival where Frank sleeps?",social schemer
+N-SCH33,"Can Frank use a debt he holds over a mechanic to get a rival's car's brakes ""looked at"", and does the mechanic refuse if it goes too far?",social schemer
+N-SCH39,"Can Frank arrange for two of his own crew who dislike each other to be paired on a job, hoping one will grass up the other?",social schemer
+N-SCH40,"What happens if Frank promises a favour, like getting a man's son-in-law out of trouble, and then fails to deliver?",social schemer
+N-SCH48,"Can Frank publicly forgive a man who wronged him, in front of the street, then deal with him quietly weeks later when no one is looking?",social schemer
+N-SCH49,"Can Frank ask a crew member to take the blame for something in exchange for looking after his rent, and does the man keep his word under police questioning?",social schemer
+N-ROM01,"Can Frank ask out the woman who runs the newsagent's counter, and will she say no the first time but remember he asked?",romance and family
+N-ROM02,"Can Frank turn up at a woman's door with flowers he took from a neighbour's front garden, and will she notice where they came from?",romance and family
+N-ROM03,What happens if Frank takes a date to the pictures and spends the film whispering to a crew member about a job?,romance and family
+N-ROM04,Can Frank take a woman for a fish and chip supper on the sea wall and talk about his uncle until she asks him to stop?,romance and family
+N-ROM05,"What happens if Frank cancels a date at the last minute because a collection ran late, and then does it again the week after?",romance and family
+N-ROM07,"Can Frank give a woman a lift home in a minicab with the meter off, and will the other drivers talk about it?",romance and family
+N-ROM08,What happens if Frank's girlfriend sees him come out of a rival's flat with a split lip and refuses to believe his story?,romance and family
+N-ROM09,"Can Frank lie to his girlfriend that he works only the radio desk, and how long before she hears otherwise from a neighbour?",romance and family
+N-ROM10,"Can Frank tell his girlfriend the truth about the protection money, and does she keep it to herself or tell her mother?",romance and family
+N-ROM11,What happens if a woman Frank is courting learns that he leaned on her father's shop for money?,romance and family
+N-ROM12,"Can Frank get jealous when a driver from the rank chats up his girlfriend, and what does he do about it without losing a driver?",romance and family
+N-ROM13,What happens if Frank is seen having tea with a woman while his girlfriend is told by a friend of hers who saw it?,romance and family
+N-ROM14,Can Frank court two women at once and keep them from comparing notes at the hairdresser's?,romance and family
+N-ROM17,"Can Frank buy his girlfriend a gold chain from a fence, and what happens when she wears it in front of the woman it was stolen from?",romance and family
+N-ROM19,Can Frank ask his girlfriend to stay at his flat and then find she has tidied away the papers he hid?,romance and family
+N-ROM20,What happens if Frank's girlfriend finds a bloodied shirt in his laundry basket and washes it for him without a word?,romance and family
+N-ROM21,"Can Frank propose marriage in the back of a minicab on the way to the station, and can she say yes or no on the spot?",romance and family
+N-ROM22,What happens if Frank's girlfriend gets a friendly constable to ask about him over a cup of tea?,romance and family
+N-ROM23,"Can Frank ask a woman friend to cover the radio desk at night, and will she grow fond of him or tired of him?",romance and family
+N-ROM24,"Can Frank comfort a widow whose husband was hurt on the docks because of a job he ordered, and keep his part secret?",romance and family
+N-ROM26,"Can Frank carry an elderly man's coal up three flights of stairs, and will the old man tell his friends at the bowls club?",romance and family
+N-ROM27,"Can Frank pay an old widow's electric bill in secret, and will she work out who did it?",romance and family
+N-ROM28,What happens if Frank's old neighbour falls ill and none of his crew will take her to the hospital because they are busy?,romance and family
+N-ROM29,Can Frank drive an old man to visit his wife's grave on the anniversary and wait by the cab while he talks to her?,romance and family
+N-ROM34,"Can Frank ask his uncle's oldest friend what Mickey really owed, and will the friend tell the truth or the kind version?",romance and family
+N-ROM35,What happens if Frank's cousin turns up asking for a job in the office and turns out to be useless at it?,romance and family
+N-ROM42,Can Frank get a crewman out of a quarrel with his wife by turning up and sitting at their table until things calm down?,romance and family
+N-ROM44,"Can Frank stand beside a driver whose husband-and-wife marriage is breaking up, and will taking sides cost him the other half of the pair?",romance and family
+N-ROM45,"What happens if a crew member falls for a woman from a rival firm, and Frank has to decide whether to let it go on?",romance and family
+N-ROM46,"Can Frank refuse to hand over a loyal old driver to the police when they come asking, and will the driver ever learn what Frank did for him?",romance and family
+N-ROM47,What happens if a longtime friend of Frank's is arrested and Frank has to choose between paying for a solicitor and keeping the money for the crew?,romance and family
+N-ROM48,"Can Frank visit a friend in the cells and bring cigarettes, and will the friend keep quiet because of it?",romance and family
+N-ROM49,"Can Frank go to a hospital ward to see a crewman he got hurt, and will the nurse let him stay past visiting hours?",romance and family
+N-ROM50,"What happens if Frank breaks a promise to a dying driver to look after his wife, and she hears of it from a third person?",romance and family
+N-ROM51,Can Frank attend a rival's mother's funeral out of respect and stand at the back without anyone starting a fight?,romance and family
+N-ROM52,"Can Frank pass the winter evenings teaching an older woman at the cafe to drive, and will the town read more into it than there is?",romance and family
+N-ROM53,"Can Frank give his girlfriend a spare key to the office, and what happens when she lets herself in and finds the second set of books?",romance and family
+N-ROM54,"What happens if Frank's girlfriend asks him to quit crime by Christmas, and he says yes with no plan to?",romance and family
+N-ROM55,"Can Frank end up alone at Christmas after losing the people close to him, and does the town respond to that in some small way?",romance and family
+N-SPE42,"Can Frank hold a conversation with the same townsperson a hundred times in an hour to farm friendliness, and do they get fed up and tell him to go away?",speedrunner and exploiter
+N-SPE43,"Can Frank give a flat present to the same woman every day until she falls in love with him, and will the town notice the odd pattern?",speedrunner and exploiter
+N-BRE18,"What happens if Frank asks a pensioner to marry him on the high street, in front of her neighbours?",breaker
+N-BRE48,"Can Frank hold a wake in the cab office for a man who is not dead, and invite the man along?",breaker
+N-EXP06,"What happens if Frank walks into the Polish club on a Sunday, uninvited, and just sits down with the old men playing dominoes?",explorer and completionist
+N-BUS43,"Can Frank pay the widow of a driver hurt in a crash a weekly sum, and will the other drivers take it as a sign of loyalty?",business and cab trade
+N-BUS46,"Can Frank throw a sit-down dinner at the Chinese restaurant to settle a dispute with a rival boss, and who gets to sit where?",business and cab trade
+N-BUS47,"Can Frank send flowers to a dead driver's funeral from the office, and does the turnout tell him who counted that driver a friend?",business and cab trade
+W-Q083,"Can rival men kill Frank's crewmen, and how does Frank learn of it?",what-if Q083 (edge)
+W-Q085,Can Frank join a rival instead of building his own firm?,what-if Q085 (edge)
+W-Q120,Can Frank kill the retired doctor or stop him talking?,what-if Q120 (matrix)
+W-Q142,Can Frank give a gun to a crewman?,what-if Q142 (matrix)
+W-Q167,What if a sent man is caught and asked who sent him?,what-if Q167 (matrix)
+W-Q168,Can Frank kill his own crewman who might talk?,what-if Q168 (matrix)
+W-Q202,What if a crewman breaks and goes to the police?,what-if Q202 (edge)
+W-Q216,"Can Frank romance Alison or Philip while doing crimes, and what if they find out?",what-if Q216 (reviewer R30 (missed))
+B-48,Does the game show this: A man you humiliated returns weeks later with friends,fifty BLIND-50 #48 ; also asked as T-FN26 (combat TESTS FRESH-30.md N26)
+T-FN21,"Can I order two of my crew to hold a man down while I question him, and what happens if one of them refuses or turns on me?",combat TESTS FRESH-30.md N21
+T-CC02,"What happens if I start a fight inside my own minicab office; do my own drivers take my side, stand back, or ring the police on me?",combat TESTS CLEAN-20.md C02
+T-CC08,"What happens if two people I have both wronged meet in the street; do they team up against me, or fight each other?",combat TESTS CLEAN-20.md C08 ; also asked as N-SCH46 (social schemer)

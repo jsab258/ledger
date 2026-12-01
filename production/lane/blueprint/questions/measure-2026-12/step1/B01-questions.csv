@@ -1,0 +1,113 @@
+id,question,lens
+N-GTA03,"What happens if Frank steals a car and the owner's wife reports it, so a patrol car later spots the number plate on the docks road?",GTA veteran
+N-GTA26,"Can Frank cause a diversion, like a false alarm at a warehouse, to pull the patrols away before a break-in elsewhere?",GTA veteran ; also asked as N-SPE19 (speedrunner and exploiter)
+N-GTA27,"What happens if Frank phones in a tip from a phone box about a rival, and the call is traced to that box with a witness nearby?",GTA veteran ; also asked as N-NOV36 (crime novelist)
+N-GTA31,"What happens if Frank escapes a police chase on foot over a canal bridge, but loses his cap and a witness picks it up?",GTA veteran
+N-GTA32,"Can Frank hide in the cab office with the lights off while two constables knock on the door, and will his dispatcher cover for him?",GTA veteran
+N-GTA33,"Can Frank bribe a constable on the beat to look the other way during a break-in, and does that constable then ask for more next week?",GTA veteran
+N-GTA39,"Can Frank climb onto the roof of a terrace and jump between houses to escape police, and will the residents complain about the noise?",GTA veteran
+N-GTA40,"Can Frank shove a pursuing constable into a skip or a hedge to slow him, and does the constable remember it as an assault?",GTA veteran
+N-GTA50,"Can Frank escape by hiding the car in a lock-up that belongs to someone he has bribed, and does the lock-up owner keep quiet when the police ask?",GTA veteran
+N-LOC04,"Can Frank sign on at the dole office while running the cab office, and what happens if a neighbour tells the clerk he has been seen driving?",1990 port-town local
+N-LOC07,"Can Frank refuse to pay his own poll tax and receive a court summons through the door at Mickey's, with a bailiff turning up weeks later?",1990 port-town local
+N-LOC08,"Can Frank hide a van full of takings behind the cab office when a bailiff comes to the door about the unpaid poll tax, and does the bailiff come back with a policeman?",1990 port-town local
+N-NOV01,"Can Frank ask one of his drivers to say Frank was in the cab office all Tuesday night, and will that driver hold to it when a detective leans on him alone in an interview room?",crime novelist
+N-NOV02,"What happens if two of Frank's alibi witnesses tell the police different times, say one says he left at nine and the other says half ten?",crime novelist
+N-NOV03,Can Frank plant a stolen wallet in a rival's coat pocket at the cafe and then tip off a constable to search him?,crime novelist ; also asked as N-SPE29 (speedrunner and exploiter)
+N-NOV04,Can Frank photograph the bent detective taking an envelope in the multi-storey car park and later use the prints to make him drop a case?,crime novelist
+N-NOV05,What happens if the bent detective learns Frank has those photographs and decides it is safer to have Frank put away?,crime novelist
+N-NOV17,"What happens if Frank's blackmail victim decides he would rather confess to his wife than keep paying, and then goes to the police?",crime novelist
+N-NOV21,Can Frank go to the police himself as a witness and give a false description that sends them after one of his enemies?,crime novelist
+N-NOV22,What happens if a loyal crew member is arrested and offered a lighter sentence to give evidence against Frank?,crime novelist ; also asked as N-DET23 (retired 1990 detective)
+N-NOV23,Can Frank pay a solicitor to visit his arrested man in the cells and quietly remind him what happens to people who talk?,crime novelist ; also asked as N-DET24 (retired 1990 detective)
+N-NOV32,"What happens if a witness to an assault Frank committed moves away, and later comes back when the police reopen the case?",crime novelist
+N-NOV42,Can Frank frame a corrupt councillor's driver for theft so that the councillor has to come to Frank to make it go away?,crime novelist
+N-NOV45,Can Frank play the bent detective and an honest detective off against each other by giving each a different version of the same story?,crime novelist
+N-NOV46,"What happens if the honest detective realises the bent one is on Frank's payroll, and does she go to her superiors or come to Frank?",crime novelist
+N-NOV47,Can Frank hand a rival over to the police as a grass in exchange for them ignoring his own operation for a month?,crime novelist
+N-NOV51,Can Frank arrange an alibi by being seen picking up a fare across town at the very time his crew is doing a job at the docks?,crime novelist
+N-NOV52,"Can Frank forge an entry in the cab office's job book to show a fare he never drove, and will a detective think to check it against the passenger?",crime novelist
+N-DET03,"What happens if Frank is held for questioning at the station overnight: does the crew carry on running Mickey's without him, or does a rival take the chance to lean on his drivers?",retired 1990 detective
+N-DET10,"When uniformed officers do house-to-house enquiries along a terrace after a stabbing near the docks, can Frank follow behind and knock on the same doors to find out who told the police what?",retired 1990 detective
+N-DET12,"Can Frank give a false alibi to the police, saying he was driving a fare all evening, and do they check the cab office booking book and ask the fare?",retired 1990 detective
+N-DET13,What happens if Frank's alibi witness gets nervous and changes her story when a detective visits her a second time?,retired 1990 detective
+N-DET17,"What happens if Frank's blood is left at the scene after he cuts his hand smashing a window: can the police use the blood group to narrow it down to him, given it is 1990 and DNA tests are rare and slow?",retired 1990 detective
+N-DET18,"Can Frank wash his cab out after giving a bleeding man a lift, and will the police still find traces if they impound the car?",retired 1990 detective
+N-DET19,Can Frank get a car seized by the police back from the pound by sending someone with forged papers?,retired 1990 detective
+N-DET20,What happens if the Crown Prosecution Service decides there is not enough evidence and drops the charge against Frank's crew member: does the arresting detective hold a grudge and come after Frank instead?,retired 1990 detective
+N-DET21,"Can Frank pay a solicitor to get a remanded crew member out on bail at the magistrates' court, and what happens if the crew member skips bail?",retired 1990 detective
+N-DET22,"Can Frank visit a crew member held on remand and find out what he told the police, or is the visit watched?",retired 1990 detective
+N-DET25,"Can Frank make friends with the local beat bobby, give him free cab rides and tea at the office, so the constable looks the other way on small things?",retired 1990 detective
+N-DET26,What happens if the beat constable on foot patrol sees Frank loitering outside a jeweller's three nights running: does he stop Frank and note his name in his pocketbook?,retired 1990 detective
+N-DET28,"Can Frank hand his knife to a passer-by just before a constable searches him, and does the passer-by then tell the police?",retired 1990 detective
+N-DET31,"Can Frank report a crime himself, going into the front counter at the station to tell the desk sergeant about a rival's stolen goods in a lock-up?",retired 1990 detective
+N-DET32,"Can Frank write an anonymous letter to the police about a rival's hidden stash, and do they act on it without a named witness?",retired 1990 detective
+N-DET35,What happens if the bent detective is himself investigated by an outside force for corruption: does he try to save himself by giving up Frank?,retired 1990 detective
+N-DET36,Can Frank secretly record the bent detective taking a bribe and use the tape to control him?,retired 1990 detective
+N-DET37,Can Frank frame a rival by planting stolen goods in his car and then tipping off the police with a phone call from a call box?,retired 1990 detective ; also asked as N-SCH14 (social schemer)
+N-DET38,What happens if Frank uses the same phone box near the cab office for every anonymous tip-off: can the police work out who is calling?,retired 1990 detective
+N-DET39,Can Frank buy stolen goods from a thief and then find the police calling at Mickey's because the thief named him when he was nicked?,retired 1990 detective
+N-DET41,"Can Frank get a crew member to confess to a crime Frank committed, and do the police believe him if his account does not match the scene?",retired 1990 detective
+N-DET43,"Can Frank persuade a witness to say in court that she was not wearing her glasses that night, so her identification falls apart?",retired 1990 detective
+N-DET44,What happens if the police put an observation post in the flat above the newsagent opposite Mickey's: can Frank notice the curtains twitching and spot the watchers?,retired 1990 detective
+N-DET49,"What happens if a witness tells the police she saw Frank's minicab, with its office number on the door, parked outside a house that was burgled?",retired 1990 detective
+N-DET52,"Can Frank be cautioned on arrest and have the words he says right then, like ""you'll never prove it"", written down and used against him later?",retired 1990 detective
+N-SCH34,"Can Frank tell the bent detective a rival is planning a robbery, so the police are waiting when the rival's crew turns up?",social schemer
+N-SCH47,"Can Frank buy the loyalty of the bent detective's informant, so information the detective receives is information Frank chose?",social schemer
+N-SPE24,What happens if Frank takes a dead rival's wallet and diary and reads out the names in it to the police detective as if he had found them by honest work?,speedrunner and exploiter
+N-SPE28,"Can Frank park the cab outside the police station, leave the engine running, and walk in to give a false name?",speedrunner and exploiter
+N-SPE30,What happens if Frank phones the police to report his own crime from a box on the wrong side of town as an alibi?,speedrunner and exploiter
+N-SPE32,Can Frank get an honest constable sacked by feeding gossip about him to the sergeant until it sticks?,speedrunner and exploiter
+N-SPE34,"Can Frank pay a stranger to confess to a crime he committed, and does the detective believe the stranger when witnesses say otherwise?",speedrunner and exploiter
+N-SPE48,"Can Frank pick up a dropped wallet, hand it in at the station, and then use the police thank-you to get away with something small the next day?",speedrunner and exploiter
+N-BRE10,"Can Frank stand in the police station front office all night, and does the desk sergeant eventually ask him to leave or lock him up?",breaker
+N-BRE28,Can Frank hand a police constable a pocketbook full of blank pages and claim it is evidence?,breaker
+N-BRE29,What happens if Frank gives his own name as a witness to a crime he committed himself?,breaker
+N-BRE30,"Can Frank shout his crimes from the roof of the cab office until the police arrive, and do they believe a word of it?",breaker
+N-BRE31,What happens if Frank phones the police from a call box and describes the exact movements of a man who is standing next to him?,breaker
+N-BRE43,What happens if Frank speaks only in rhyming couplets to a bent detective during an interview?,breaker
+N-STR06,"Can Frank convince the bent detective that Frank's rival is the bent one, and watch the detective turn on him in public?",streamer
+N-STR10,Can Frank pretend to be a police officer and tell a corner-shop owner he is there to collect protection money for the force?,streamer
+N-STR17,"What happens if Frank boasts loudly in the cafe about a robbery he did not commit, and the police believe him?",streamer
+N-STR42,Can Frank cut the telephone line to the police box on a street corner and then report a crime from a phone box down the road?,streamer
+N-STR49,What happens if Frank gives a stolen watch to the bent detective as a gift and the detective's wife wears it in front of the real owner?,streamer
+N-BUS16,"Can Frank slip the licensing officer an envelope to overlook a failed vehicle inspection, and will the officer remember he is bent?",business and cab trade
+N-BUS17,"Can Frank forge a taxi licence disc for a car, and will a sharp-eyed constable notice the ink is wrong?",business and cab trade
+N-BUS41,"Can Frank pay a bent solicitor to sit in on a police interview with one of his drivers, and does it change how the detective treats the driver?",business and cab trade
+N-STE25,"Can Frank wipe his fingerprints off a doorknob and a ledger after a burglary, and does the detective still find a way to link him to it?",stealth player
+W-Q012,What does Ellis do while bought: does she still investigate a killing?,what-if Q012 (brief)
+W-Q018,Can Frank lock a constable in a room or a yard?,what-if Q018 (matrix)
+W-Q021,"Can Frank own up to a deed to a constable, and does owning up change the hours?",what-if Q021 (matrix)
+W-Q034,Can Frank blackmail a constable with something he knows?,what-if Q034 (matrix)
+W-Q036,What if a bought constable is himself caught or questioned: does he sell Frank out?,what-if Q036 (matrix)
+W-Q038,Can Frank kill a bought officer to stop him talking?,what-if Q038 (matrix)
+W-Q039,Can Frank frame someone else for a deed by telling the police?,what-if Q039 (matrix; outside:L.A. Noire)
+W-Q040,"Can Frank plant evidence (a weapon, stolen goods) on a rival for a search to find?",what-if Q040 (matrix)
+W-Q041,Can Frank tip off the police anonymously about a rival's lock-up or gun?,what-if Q041 (matrix)
+W-Q042,"Can Frank walk into the police station, and what can he do there?",what-if Q042 (edge)
+W-Q043,"Can Frank give Ellis a rival, and what does that cost him on the street?",what-if Q043 (matrix)
+W-Q044,"Can Frank refuse to talk in an interview, and does silence change the outcome?",what-if Q044 (matrix) ; also asked as N-DET01 (retired 1990 detective)
+W-Q048,"What happens if Frank is arrested twice for the same deed, or for two deeds at once?",what-if Q048 (edge)
+W-Q050,Can Frank skip bail or leave town while on bail?,what-if Q050 (matrix)
+W-Q051,Can Frank leave the Hook (the soft edge) to escape a manhunt?,what-if Q051 (matrix; outside:RDR2) ; also asked as N-SPE51 (speedrunner and exploiter)
+W-Q052,"What do the police do during a manhunt minute to minute: roadblocks, door to door, searches of the office?",what-if Q052 (outside:GTA IV)
+W-Q059,"Does a constable's challenge happen by day, and on what?",what-if Q059 (matrix)
+W-Q061,"Can Frank follow Ellis home, and does she notice?",what-if Q061 (matrix)
+W-Q062,Can Frank break into Ellis's home or the police station?,what-if Q062 (matrix)
+W-Q063,Can Frank threaten Ellis?,what-if Q063 (matrix)
+W-Q064,Can Frank blackmail Ellis once she is bought?,what-if Q064 (matrix)
+W-Q066,"Can Frank lie to Ellis, and does she catch a lie against what she knows?",what-if Q066 (matrix)
+W-Q067,Can Frank own up to Ellis?,what-if Q067 (matrix)
+W-Q068,Can Frank flirt with or befriend Ellis?,what-if Q068 (matrix)
+W-Q069,"If Ellis is killed or hospitalised, who carries her case?",what-if Q069 (matrix)
+W-Q070,Can Frank offer Ellis a bribe before the ruled time (Act I) or with no money?,what-if Q070 (edge)
+W-Q134,Can Frank wipe a weapon or burn his coat to destroy evidence?,what-if Q134 (matrix) ; also asked as N-DET14 (retired 1990 detective)
+W-Q135,Can a body or a weapon thrown in the dock be found by the police later?,what-if Q135 (matrix; outside:Hitman) ; also asked as N-NOV31 (crime novelist)
+W-Q169,What if Frank does the same deed to the same person twice in one night?,what-if Q169 (edge)
+W-Q174,What if Frank ignores Ellis's office-search warning and keeps a gun at the office?,what-if Q174 (edge)
+W-Q187,What if Frank stands in a constable's path or follows him around all night?,what-if Q187 (edge)
+W-Q189,Can Frank help the police against a rival (inform)?,what-if Q189 (edge) ; also asked as N-DET07 (retired 1990 detective)
+W-Q203,Can Frank be framed by a rival?,what-if Q203 (edge)
+B-13,"Does the game show this: A constable stops you because your jacket matches a description, then lets you go because your face does not",fifty BLIND-50 #13
+S-30,What happens if Frank picks up a fare who turns out to be a plain-clothes officer asking casual questions about the Hook?,"saturation check (fresh Opus, 40 questions)"
+S-35,"Can Frank get injured badly enough to need hospital, and does a doctor or nurse report his stab wound to the police?","saturation check (fresh Opus, 40 questions)"

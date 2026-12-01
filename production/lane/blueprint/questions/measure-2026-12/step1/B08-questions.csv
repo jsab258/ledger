@@ -1,0 +1,97 @@
+id,question,lens
+B2-A6-02,A player tells a landlady he has to collect his daughter from school.,hunt angle: Absent things asked for
+B3-A1-02,"Does fear of Frank on Quay Street fade by itself if he does nothing frightening for two weeks, or does it stay at its peak for good?",hunt angle: Balance and feedback loops
+B3-A1-03,"By week four Frank is earning so much from fares that the debts hardly matter; does anything in the town push back, such as rivals, the taxman or Ron asking for more, or does he just get richer?",hunt angle: Balance and feedback loops
+B3-A1-04,"When a debtor pays Frank early because he is scared, does that debtor's regard for Frank go down, and does it make the next debtor pay faster or slower?",hunt angle: Balance and feedback loops
+B3-A1-05,"Is there a cap on how much regard Frank can gain from one favour, so that doing ten small favours for Ada cannot make her worship him?",hunt angle: Balance and feedback loops
+B3-A1-06,"If Darren tells three people what he saw at the dock gate, and each of them tells three more, does the same story reach Frank's ears many times and count as many separate sources?",hunt angle: Balance and feedback loops
+B3-A1-08,"When Frank collects hard from three debtors in one week, do they and their friends turn on him together, and does that feed back into the police hearing about it?",hunt angle: Balance and feedback loops
+B3-A1-09,"If Mickey's yard is making money, does a rich firm draw more trouble from local crooks, and does that cost Frank enough to bring the balance back?",hunt angle: Balance and feedback loops
+B3-A1-10,"After a long quiet stretch with no jobs and no fares, do the town's feelings about Frank drift back towards neutral, or does the last thing he did stay on him for the whole 7 weeks?",hunt angle: Balance and feedback loops
+B5-A1-01,"If a pickpocket lifts the day's takings from Frank's coat on Quay Street, is that cash a thing that now sits in the thief's pocket and can be found again?",hunt angle: Cash as a thing against a balance as a record
+B5-A1-02,"Frank counts the takings in Mickey's office and comes up forty pounds short of what the fare book says. Does the game know the notes are missing, or only that the numbers disagree?",hunt angle: Cash as a thing against a balance as a record
+B5-A1-03,"Frank drops a roll of notes in the yard by the dock gate and walks off. Can Ron pick it up and keep it, and does he remember where it came from?",hunt angle: Cash as a thing against a balance as a record
+B5-A1-04,Frank pays DS Ellis's man a bribe in notes and the police later recover them from a cell search. Can they tie those exact notes back to Frank?,hunt angle: Cash as a thing against a balance as a record
+B5-A1-05,"Frank pays money into the bank instead of carrying it. Can a thief on the Hook steal that money, or is it only a record the bank holds?",hunt angle: Cash as a thing against a balance as a record
+B5-A1-06,"Can Frank mark a bundle of notes, say by folding a corner, so he can tell later that Darren has spent his own money and not Frank's?",hunt angle: Cash as a thing against a balance as a record
+B5-A1-08,Frank hides the takings under a loose board in the office and then forgets which board. Can the money still be found by someone searching the room?,hunt angle: Cash as a thing against a balance as a record
+B5-A1-09,"A pickpocket is caught with Frank's coat money on him, but he has already spent half of it. Does the game treat the spent half as gone for good?",hunt angle: Cash as a thing against a balance as a record
+B3-A4-01,"If I start two new games and make exactly the same choices in the first hour, will I get the same fares and the same strangers in the cab, or different ones?",hunt angle: Chance
+B3-A4-02,Where does chance live in the game: is each random roll drawn from one seeded source that is saved with the game?,hunt angle: Chance
+B3-A4-04,"Is the seed recorded in the save file, so that a tester can replay a run and see where two runs first differ?",hunt angle: Chance
+B3-A4-05,"Does the AI talk with people use chance, and if I type the same words to Pauline twice from the same save, will she answer with the same meaning?",hunt angle: Chance
+B3-A4-06,"Does weather or a late bus on Quay Street come from the same seeded chance as the people, or from something separate?",hunt angle: Chance
+B3-A4-08,"Can a fare's destination and tip be drawn from chance, and can chance ever deal a fare that breaks a rule, such as a child?",hunt angle: Chance
+B1-C-01,"Who in the Hook is close to Danny Cammack, and who is afraid of him?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-02,"Does Ada like Frank, and has she told anyone what she thinks of him?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-03,"Frank wants a quiet word with Darren. Who is Darren's closest friend, and would that friend tell him I asked?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-04,"If Frank is seen with Sheila at the tea room, will the town start to talk about the two of them?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-05,Who would speak up for Frank if the police came asking about him?,"hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-06,"Could Frank start a romance with Rita, and what would other people in the Hook think?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-07,"Does Ron owe anyone money, and who would he go to for help?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-08,"Who is June's family, and does anyone in town hold a grudge against them?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-09,Frank is thinking of befriending DS Ellis. Is there anybody who would turn against Frank for it?,"hunt angle: Character web, status and the interpersonal circumplex (control)"
+B1-C-10,"Which two people in the Hook cannot stand each other, and can Frank play them off?","hunt angle: Character web, status and the interpersonal circumplex (control)"
+B3-A3-01,"Frank takes a debtor to the county court instead of sending a heavy; how long does that take in 1990, and does the game show the summons, the hearing and the judgment as paper?",hunt angle: Civil and official paperwork
+B3-A3-02,"Once Frank wins a county court judgment against a debtor, can bailiffs take goods, and how do they differ from Frank's own heavies in how people react?",hunt angle: Civil and official paperwork
+B3-A3-03,"An insurer's assessor questions a cab fire claimed the week after the firm missed a payment; what does he ask for, and how does he decide whether to pay?",hunt angle: Civil and official paperwork
+B3-A3-04,"Does Mickey's firm need a council licence for its minicabs and drivers in 1990, and what happens if Frank lets one lapse?",hunt angle: Civil and official paperwork
+B3-A3-05,"If the bank sends a letter about the overdraft on the firm's account, does it arrive by post on a set day, and can Frank ignore it?",hunt angle: Civil and official paperwork
+B3-A3-06,"Can Frank ask the vehicle licensing office by post who owns a car that was parked at the dock gate, and how long does the answer take?",hunt angle: Civil and official paperwork
+B3-A3-08,"If Frank pays drivers cash in hand and the tax office writes to ask, does anyone in the town have to speak to them?",hunt angle: Civil and official paperwork
+B3-A3-09,"Is a debt collector who threatens a debtor at home treated differently from a lawful collector with a court order, and where is the line in the rules?",hunt angle: Civil and official paperwork
+B3-A3-10,"If Frank tries to forge a signature on an insurance form and the assessor spots it, does the police ever hear, and does the form stay on record?",hunt angle: Civil and official paperwork
+B5-A6-01,Frank has stolen goods in the boot when a fare turns out to be an off-duty constable. What does the constable do and say?,hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-02,Frank is mid-collection from Ron when Ron's own creditor arrives. Whose debt gets paid first?,hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-03,"Frank is injured and in the Infirmary when a fare booking he accepted comes due. Does the booking lapse, and does the customer remember?",hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-04,Frank is carrying a bribe in notes when DS Ellis stops his car for a routine check. What is found?,hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-05,Frank is mid-conversation with Sheila when Darren walks into the tea room and Sheila owes Darren a favour. Does Sheila change what she says?,hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-07,Frank is being followed by a constable while collecting a debt at the dock gate. Does the debtor see the constable too?,hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-08,"Frank is late for a collection because a fare ran long, and the debtor has already paid someone else. How does the game sort out who is owed?",hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-09,Frank has a bloodstained coat from a fight and then picks up a fare who is a nurse from the Infirmary. Does she notice?,hunt angle: Combinatorial pairs of Frank's states with other people's states
+B5-A6-10,"Frank is cornered by two people at once, one who wants the ledger and one who wants him to stay straight. How does the game choose who speaks first?",hunt angle: Combinatorial pairs of Frank's states with other people's states
+B2-C-05,What does a constable do on finding a bundle of cash in the boot of the cab?,"hunt angle: Decision tables for police acts (arrest, charge, bail, search) (control)"
+B2-C-08,When does a constable write a name in his notebook and when does he let it go?,"hunt angle: Decision tables for police acts (arrest, charge, bail, search) (control)"
+B2-C-10,"In the interview room, what decides whether Frank is cautioned and offered a solicitor?","hunt angle: Decision tables for police acts (arrest, charge, bail, search) (control)"
+B2-A2-02,The model refuses to voice a threat the rules call for during a collection from Darren; what does Darren say or do instead?,hunt angle: Degraded talk
+B2-A2-08,"The connection comes back after dropping mid-sentence in a talk with Sheila; does she repeat herself, carry on or forget?",hunt angle: Degraded talk
+B2-A2-10,A player types a long message while the model is offline; is it kept and answered later or lost?,hunt angle: Degraded talk
+B4-AC-02,"I keep failing to pay off Ron's debt on time. What actually happens to Frank, since he cannot die?",hunt angle: Fairness and punishment (control)
+B4-AC-04,"If I fail every job for the crooks, do I end up with fewer options or just a harder town?",hunt angle: Fairness and punishment (control)
+B4-AC-06,"If I get arrested and spend a night in a cell at the police station, how does that affect my standing afterwards?",hunt angle: Fairness and punishment (control)
+B4-AC-07,"Can I lose the minicab firm to the creditors, and what does Frank do then?",hunt angle: Fairness and punishment (control)
+B4-AC-09,"Does the game warn me before I make a mistake that cannot be undone, or do I find out only later?",hunt angle: Fairness and punishment (control)
+B4-A5-01,A rival notices Frank collects from the same shop on Quay Street every Thursday. Will he wait there for Frank one Thursday?,hunt angle: Frank under the same rules
+B4-A5-07,"If Frank skips the same Thursday collection three weeks running, does the debtor notice and change his behaviour?",hunt angle: Frank under the same rules
+B4-A5-08,"After a beating, can Frank still walk into the Infirmary unaided, and does anyone treat him differently?",hunt angle: Frank under the same rules
+B4-A5-09,"Does Frank have his own routine that other characters can learn, such as being in Mickey's office at nine each morning?",hunt angle: Frank under the same rules
+B4-A1-05,"If I tell Sheila in the tea room that Darren will betray her next week because I saw it last time, can Frank say that without having learnt it?",hunt angle: Frank's knowledge against the player's
+B4-A1-07,"If I type a line where Frank mentions a debt he has not yet found in the ledger, does the town treat him as having a source, or as having a slip of the tongue?",hunt angle: Frank's knowledge against the player's
+B4-A1-08,Can a roleplayer have Frank say 'I know you were at the ferry landing at midnight' when nobody has told him and he was not there?,hunt angle: Frank's knowledge against the player's
+B4-A1-09,"If I type Danny Cammack's home address on a second run before Frank has ever been given it, does Danny hear it as something odd?",hunt angle: Frank's knowledge against the player's
+B4-A2-01,"A witness sees a break-in at the dock gate and tries to ring the police from the phone box on Quay Street, but the line is engaged. What happens next?",hunt angle: Information channels and their speed
+B4-A2-02,"If I post a threatening letter first class to a debtor, how many days does it take to arrive, and what if he has already left town?",hunt angle: Information channels and their speed
+B4-A2-06,"Can Frank intercept a letter before the debtor reads it, for instance by getting to the door first?",hunt angle: Information channels and their speed
+B4-A2-08,"How does news of Mickey's death reach someone out of town who has no phone, and how long does it take?",hunt angle: Information channels and their speed
+B4-A2-09,"Can someone ring Mickey's office and be overheard by Darren in the yard, and does the game count that as Darren learning the call?",hunt angle: Information channels and their speed
+B4-A2-10,"If a message is sent to DS Ellis at the police station by a note left at the counter, when does Ellis actually read it?",hunt angle: Information channels and their speed
+B5-A2-01,"Two crimes happen on the Hook in one night, a break-in at the yard and a fight at the ferry landing, and there is one patrol car. Which does it go to, and does the other get ignored?",hunt angle: Institutions with budgets and limits
+B5-A2-04,"Does DS Ellis have a limited number of hours in a week, so that he cannot interview every witness to a minor theft?",hunt angle: Institutions with budgets and limits
+B5-A2-05,"The bank manager is asked to lend Frank money while Frank's firm is already in debt. Does the bank refuse because of its own risk, or because of something it knows about him?",hunt angle: Institutions with budgets and limits
+B5-A2-08,"The paper's editor hears a rumour on press day, with no time to check it. Does she print it, hold it a week, or drop it?",hunt angle: Institutions with budgets and limits
+B5-A2-09,"Can the infirmary only treat so many people at once, so that a hurt man from a fight is turned away or made to wait?",hunt angle: Institutions with budgets and limits
+B5-A2-10,"If the police are stretched thin across a busy week, do small crimes stop being investigated while big ones still are?",hunt angle: Institutions with budgets and limits
+B2-A4-04,"Frank quits in the middle of a talk with Sheila; when he comes back, does she remember half a conversation?",hunt angle: Interruption
+B2-A4-07,"The game crashes while DS Ellis is in the interview room with Frank; is the interview resumed, restarted or ended?",hunt angle: Interruption
+B4-A6-01,"If Frank convinces the shop owner on Quay Street that a rival owes him money, will the rival be chased for it the next week?",hunt angle: Lasting memory poisoning and its spread
+B4-A6-02,Frank tells a nervous witness she saw a blue car when it was green. Will she repeat the blue car to the police?,hunt angle: Lasting memory poisoning and its spread
+B4-A6-03,"Does a false story I plant with Sheila spread to Rita and June through gossip, and how much does it change as it goes?",hunt angle: Lasting memory poisoning and its spread
+B4-A6-05,"Can the person who was lied about find out where the rumour began, and come after Frank?",hunt angle: Lasting memory poisoning and its spread
+B4-A6-06,"If I plant a lie and then tell the truth to the same person a week later, does the lie go away, or does it linger?",hunt angle: Lasting memory poisoning and its spread
+B4-A6-07,"Can I plant a false memory in someone with a long-standing grudge against Frank, or does he simply refuse to believe it?",hunt angle: Lasting memory poisoning and its spread
+B4-A6-08,"If I tell Father Walsh a false confession detail, does it ever reach anyone else?",hunt angle: Lasting memory poisoning and its spread
+B4-A6-09,Does a false belief make people act differently even when it contradicts what they saw with their own eyes?,hunt angle: Lasting memory poisoning and its spread
+B4-A6-10,"If a lie I planted makes Darren hit the wrong man, who is blamed by the town?",hunt angle: Lasting memory poisoning and its spread
+B2-A1-01,Danny Cammack says he has bought Frank's debt from the bank and turns up at Mickey's yard to collect it; who does the town treat as the creditor now?,hunt angle: Ledger edge cases
+B2-A1-02,Ron swears he paid Mickey half of what he owed in cab rides and nobody wrote it down; does the ledger still show the full amount?,hunt angle: Ledger edge cases
+B2-A1-03,"Sheila hands over part of what she owes in cash on Quay Street with no one watching; if she later says she paid in full, what does the game hold?",hunt angle: Ledger edge cases

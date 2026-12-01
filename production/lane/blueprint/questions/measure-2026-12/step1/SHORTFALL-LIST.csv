@@ -1,0 +1,1166 @@
+batch,id,old verdict,source file,area
+B01,N-GTA03,partly,QUESTIONS.csv,police and justice
+B01,N-GTA26,partly,QUESTIONS.csv,police and justice
+B01,N-GTA27,partly,QUESTIONS.csv,police and justice
+B01,N-GTA31,missing,QUESTIONS.csv,police and justice
+B01,N-GTA32,partly,QUESTIONS.csv,police and justice
+B01,N-GTA33,partly,QUESTIONS.csv,police and justice
+B01,N-GTA39,partly,QUESTIONS.csv,police and justice
+B01,N-GTA40,partly,QUESTIONS.csv,police and justice
+B01,N-GTA50,partly,QUESTIONS.csv,police and justice
+B01,N-LOC04,missing,QUESTIONS.csv,police and justice
+B01,N-LOC07,missing,QUESTIONS.csv,police and justice
+B01,N-LOC08,missing,QUESTIONS.csv,police and justice
+B01,N-NOV01,partly,QUESTIONS.csv,police and justice
+B01,N-NOV02,partly,QUESTIONS.csv,police and justice
+B01,N-NOV03,missing,QUESTIONS.csv,police and justice
+B01,N-NOV04,partly,QUESTIONS.csv,police and justice
+B01,N-NOV05,partly,QUESTIONS.csv,police and justice
+B01,N-NOV17,partly,QUESTIONS.csv,police and justice
+B01,N-NOV21,partly,QUESTIONS.csv,police and justice
+B01,N-NOV22,partly,QUESTIONS.csv,police and justice
+B01,N-NOV23,partly,QUESTIONS.csv,police and justice
+B01,N-NOV32,partly,QUESTIONS.csv,police and justice
+B01,N-NOV42,missing,QUESTIONS.csv,police and justice
+B01,N-NOV45,missing,QUESTIONS.csv,police and justice
+B01,N-NOV46,partly,QUESTIONS.csv,police and justice
+B01,N-NOV47,partly,QUESTIONS.csv,police and justice
+B01,N-NOV51,partly,QUESTIONS.csv,police and justice
+B01,N-NOV52,partly,QUESTIONS.csv,police and justice
+B01,N-DET03,partly,QUESTIONS.csv,police and justice
+B01,N-DET10,partly,QUESTIONS.csv,police and justice
+B01,N-DET12,partly,QUESTIONS.csv,police and justice
+B01,N-DET13,partly,QUESTIONS.csv,police and justice
+B01,N-DET17,partly,QUESTIONS.csv,police and justice
+B01,N-DET18,partly,QUESTIONS.csv,police and justice
+B01,N-DET19,missing,QUESTIONS.csv,police and justice
+B01,N-DET20,missing,QUESTIONS.csv,police and justice
+B01,N-DET21,partly,QUESTIONS.csv,police and justice
+B01,N-DET22,partly,QUESTIONS.csv,police and justice
+B01,N-DET25,partly,QUESTIONS.csv,police and justice
+B01,N-DET26,partly,QUESTIONS.csv,police and justice
+B01,N-DET28,missing,QUESTIONS.csv,police and justice
+B01,N-DET31,partly,QUESTIONS.csv,police and justice
+B01,N-DET32,missing,QUESTIONS.csv,police and justice
+B01,N-DET35,partly,QUESTIONS.csv,police and justice
+B01,N-DET36,partly,QUESTIONS.csv,police and justice
+B01,N-DET37,missing,QUESTIONS.csv,police and justice
+B01,N-DET38,missing,QUESTIONS.csv,police and justice
+B01,N-DET39,partly,QUESTIONS.csv,police and justice
+B01,N-DET41,missing,QUESTIONS.csv,police and justice
+B01,N-DET43,partly,QUESTIONS.csv,police and justice
+B01,N-DET44,missing,QUESTIONS.csv,police and justice
+B01,N-DET49,partly,QUESTIONS.csv,police and justice
+B01,N-DET52,partly,QUESTIONS.csv,police and justice
+B01,N-SCH34,partly,QUESTIONS.csv,police and justice
+B01,N-SCH47,missing,QUESTIONS.csv,police and justice
+B01,N-SPE24,partly,QUESTIONS.csv,police and justice
+B01,N-SPE28,partly,QUESTIONS.csv,police and justice
+B01,N-SPE30,partly,QUESTIONS.csv,police and justice
+B01,N-SPE32,missing,QUESTIONS.csv,police and justice
+B01,N-SPE34,partly,QUESTIONS.csv,police and justice
+B01,N-SPE48,missing,QUESTIONS.csv,police and justice
+B01,N-BRE10,missing,QUESTIONS.csv,police and justice
+B01,N-BRE28,missing,QUESTIONS.csv,police and justice
+B01,N-BRE29,missing,QUESTIONS.csv,police and justice
+B01,N-BRE30,partly,QUESTIONS.csv,police and justice
+B01,N-BRE31,partly,QUESTIONS.csv,police and justice
+B01,N-BRE43,partly,QUESTIONS.csv,police and justice
+B01,N-STR06,partly,QUESTIONS.csv,police and justice
+B01,N-STR10,partly,QUESTIONS.csv,police and justice
+B01,N-STR17,partly,QUESTIONS.csv,police and justice
+B01,N-STR42,partly,QUESTIONS.csv,police and justice
+B01,N-STR49,partly,QUESTIONS.csv,police and justice
+B01,N-BUS16,missing,QUESTIONS.csv,police and justice
+B01,N-BUS17,missing,QUESTIONS.csv,police and justice
+B01,N-BUS41,partly,QUESTIONS.csv,police and justice
+B01,N-STE25,partly,QUESTIONS.csv,police and justice
+B01,W-Q012,partly,QUESTIONS.csv,police and justice
+B01,W-Q018,partly,QUESTIONS.csv,police and justice
+B01,W-Q021,partly,QUESTIONS.csv,police and justice
+B01,W-Q034,partly,QUESTIONS.csv,police and justice
+B01,W-Q036,partly,QUESTIONS.csv,police and justice
+B01,W-Q038,partly,QUESTIONS.csv,police and justice
+B01,W-Q039,partly,QUESTIONS.csv,police and justice
+B01,W-Q040,missing,QUESTIONS.csv,police and justice
+B01,W-Q041,partly,QUESTIONS.csv,police and justice
+B01,W-Q042,partly,QUESTIONS.csv,police and justice
+B01,W-Q043,partly,QUESTIONS.csv,police and justice
+B01,W-Q044,partly,QUESTIONS.csv,police and justice
+B01,W-Q048,partly,QUESTIONS.csv,police and justice
+B01,W-Q050,missing,QUESTIONS.csv,police and justice
+B01,W-Q051,partly,QUESTIONS.csv,police and justice
+B01,W-Q052,partly,QUESTIONS.csv,police and justice
+B01,W-Q059,partly,QUESTIONS.csv,police and justice
+B01,W-Q061,partly,QUESTIONS.csv,police and justice
+B01,W-Q062,missing,QUESTIONS.csv,police and justice
+B01,W-Q063,partly,QUESTIONS.csv,police and justice
+B01,W-Q064,missing,QUESTIONS.csv,police and justice
+B01,W-Q066,partly,QUESTIONS.csv,police and justice
+B01,W-Q067,partly,QUESTIONS.csv,police and justice
+B01,W-Q068,missing,QUESTIONS.csv,police and justice
+B01,W-Q069,partly,QUESTIONS.csv,police and justice
+B01,W-Q070,partly,QUESTIONS.csv,police and justice
+B01,W-Q134,partly,QUESTIONS.csv,police and justice
+B01,W-Q135,contradictory,QUESTIONS.csv,police and justice
+B01,W-Q169,partly,QUESTIONS.csv,police and justice
+B01,W-Q174,partly,QUESTIONS.csv,police and justice
+B01,W-Q187,partly,QUESTIONS.csv,police and justice
+B01,W-Q189,partly,QUESTIONS.csv,police and justice
+B01,W-Q203,partly,QUESTIONS.csv,police and justice
+B01,B-13,partly,QUESTIONS.csv,police and justice
+B01,S-30,missing,QUESTIONS.csv,police and justice
+B01,S-35,partly,QUESTIONS.csv,police and justice
+B02,N-GTA36,partly,QUESTIONS.csv,people
+B02,N-ROL06,partly,QUESTIONS.csv,people
+B02,N-ROL12,partly,QUESTIONS.csv,people
+B02,N-ROL17,missing,QUESTIONS.csv,people
+B02,N-ROL18,partly,QUESTIONS.csv,people
+B02,N-ROL20,partly,QUESTIONS.csv,people
+B02,N-ROL22,partly,QUESTIONS.csv,people
+B02,N-ROL24,partly,QUESTIONS.csv,people
+B02,N-ROL26,partly,QUESTIONS.csv,people
+B02,N-ROL40,missing,QUESTIONS.csv,people
+B02,N-ROL48,partly,QUESTIONS.csv,people
+B02,N-ROL50,missing,QUESTIONS.csv,people
+B02,N-LOC28,partly,QUESTIONS.csv,people
+B02,N-LOC30,partly,QUESTIONS.csv,people
+B02,N-LOC53,missing,QUESTIONS.csv,people
+B02,N-NOV06,missing,QUESTIONS.csv,people
+B02,N-NOV07,missing,QUESTIONS.csv,people
+B02,N-NOV24,partly,QUESTIONS.csv,people
+B02,N-NOV25,missing,QUESTIONS.csv,people
+B02,N-NOV26,partly,QUESTIONS.csv,people
+B02,N-NOV27,partly,QUESTIONS.csv,people
+B02,N-NOV28,partly,QUESTIONS.csv,people
+B02,N-NOV29,partly,QUESTIONS.csv,people
+B02,N-NOV30,partly,QUESTIONS.csv,people
+B02,N-NOV35,partly,QUESTIONS.csv,people
+B02,N-NOV39,partly,QUESTIONS.csv,people
+B02,N-NOV43,missing,QUESTIONS.csv,people
+B02,N-NOV44,partly,QUESTIONS.csv,people
+B02,N-NOV49,partly,QUESTIONS.csv,people
+B02,N-SCH04,partly,QUESTIONS.csv,people
+B02,N-SCH07,partly,QUESTIONS.csv,people
+B02,N-SCH17,missing,QUESTIONS.csv,people
+B02,N-SCH21,partly,QUESTIONS.csv,people
+B02,N-SCH22,partly,QUESTIONS.csv,people
+B02,N-SCH23,missing,QUESTIONS.csv,people
+B02,N-SCH27,partly,QUESTIONS.csv,people
+B02,N-SCH31,partly,QUESTIONS.csv,people
+B02,N-SCH32,partly,QUESTIONS.csv,people
+B02,N-SCH33,partly,QUESTIONS.csv,people
+B02,N-SCH39,missing,QUESTIONS.csv,people
+B02,N-SCH40,partly,QUESTIONS.csv,people
+B02,N-SCH48,partly,QUESTIONS.csv,people
+B02,N-SCH49,partly,QUESTIONS.csv,people
+B02,N-ROM01,partly,QUESTIONS.csv,people
+B02,N-ROM02,partly,QUESTIONS.csv,people
+B02,N-ROM03,missing,QUESTIONS.csv,people
+B02,N-ROM04,partly,QUESTIONS.csv,people
+B02,N-ROM05,partly,QUESTIONS.csv,people
+B02,N-ROM07,partly,QUESTIONS.csv,people
+B02,N-ROM08,partly,QUESTIONS.csv,people
+B02,N-ROM09,partly,QUESTIONS.csv,people
+B02,N-ROM10,partly,QUESTIONS.csv,people
+B02,N-ROM11,missing,QUESTIONS.csv,people
+B02,N-ROM12,missing,QUESTIONS.csv,people
+B02,N-ROM13,partly,QUESTIONS.csv,people
+B02,N-ROM14,missing,QUESTIONS.csv,people
+B02,N-ROM17,partly,QUESTIONS.csv,people
+B02,N-ROM19,missing,QUESTIONS.csv,people
+B02,N-ROM20,partly,QUESTIONS.csv,people
+B02,N-ROM21,missing,QUESTIONS.csv,people
+B02,N-ROM22,partly,QUESTIONS.csv,people
+B02,N-ROM23,partly,QUESTIONS.csv,people
+B02,N-ROM24,partly,QUESTIONS.csv,people
+B02,N-ROM26,missing,QUESTIONS.csv,people
+B02,N-ROM27,missing,QUESTIONS.csv,people
+B02,N-ROM28,missing,QUESTIONS.csv,people
+B02,N-ROM29,partly,QUESTIONS.csv,people
+B02,N-ROM34,partly,QUESTIONS.csv,people
+B02,N-ROM35,partly,QUESTIONS.csv,people
+B02,N-ROM42,missing,QUESTIONS.csv,people
+B02,N-ROM44,missing,QUESTIONS.csv,people
+B02,N-ROM45,missing,QUESTIONS.csv,people
+B02,N-ROM46,partly,QUESTIONS.csv,people
+B02,N-ROM47,partly,QUESTIONS.csv,people
+B02,N-ROM48,partly,QUESTIONS.csv,people
+B02,N-ROM49,partly,QUESTIONS.csv,people
+B02,N-ROM50,partly,QUESTIONS.csv,people
+B02,N-ROM51,partly,QUESTIONS.csv,people
+B02,N-ROM52,partly,QUESTIONS.csv,people
+B02,N-ROM53,partly,QUESTIONS.csv,people
+B02,N-ROM54,partly,QUESTIONS.csv,people
+B02,N-ROM55,missing,QUESTIONS.csv,people
+B02,N-SPE42,partly,QUESTIONS.csv,people
+B02,N-SPE43,partly,QUESTIONS.csv,people
+B02,N-BRE18,missing,QUESTIONS.csv,people
+B02,N-BRE48,missing,QUESTIONS.csv,people
+B02,N-EXP06,missing,QUESTIONS.csv,people
+B02,N-BUS43,missing,QUESTIONS.csv,people
+B02,N-BUS46,partly,QUESTIONS.csv,people
+B02,N-BUS47,partly,QUESTIONS.csv,people
+B02,W-Q083,partly,QUESTIONS.csv,people
+B02,W-Q085,missing,QUESTIONS.csv,people
+B02,W-Q120,partly,QUESTIONS.csv,people
+B02,W-Q142,partly,QUESTIONS.csv,people
+B02,W-Q167,partly,QUESTIONS.csv,people
+B02,W-Q168,partly,QUESTIONS.csv,people
+B02,W-Q202,partly,QUESTIONS.csv,people
+B02,W-Q216,partly,QUESTIONS.csv,people
+B02,B-48,partly,QUESTIONS.csv,people
+B02,T-FN21,partly,QUESTIONS.csv,people
+B02,T-CC02,partly,QUESTIONS.csv,people
+B02,T-CC08,missing,QUESTIONS.csv,people
+B03,N-GTA02,partly,QUESTIONS.csv,crowd
+B03,N-GTA14,partly,QUESTIONS.csv,crowd
+B03,N-GTA15,partly,QUESTIONS.csv,witnesses and senses
+B03,N-GTA17,partly,QUESTIONS.csv,witnesses and senses
+B03,N-GTA25,partly,QUESTIONS.csv,witnesses and senses
+B03,N-GTA45,partly,QUESTIONS.csv,witnesses and senses
+B03,N-ROL04,partly,QUESTIONS.csv,witnesses and senses
+B03,N-ROL14,partly,QUESTIONS.csv,witnesses and senses
+B03,N-ROL25,partly,QUESTIONS.csv,crowd
+B03,N-ROL28,missing,QUESTIONS.csv,crowd
+B03,N-ROL32,missing,QUESTIONS.csv,witnesses and senses
+B03,N-ROL43,missing,QUESTIONS.csv,crowd
+B03,N-ROL44,missing,QUESTIONS.csv,witnesses and senses
+B03,N-ROL45,missing,QUESTIONS.csv,crowd
+B03,N-ROL47,missing,QUESTIONS.csv,crowd
+B03,N-ROL49,partly,QUESTIONS.csv,crowd
+B03,N-LOC11,contradictory,QUESTIONS.csv,witnesses and senses
+B03,N-LOC14,missing,QUESTIONS.csv,witnesses and senses
+B03,N-LOC19,partly,QUESTIONS.csv,crowd
+B03,N-LOC23,missing,QUESTIONS.csv,witnesses and senses
+B03,N-LOC27,partly,QUESTIONS.csv,crowd
+B03,N-LOC34,missing,QUESTIONS.csv,crowd
+B03,N-LOC39,partly,QUESTIONS.csv,witnesses and senses
+B03,N-LOC43,partly,QUESTIONS.csv,witnesses and senses
+B03,N-LOC46,partly,QUESTIONS.csv,crowd
+B03,N-LOC47,partly,QUESTIONS.csv,crowd
+B03,N-LOC48,missing,QUESTIONS.csv,crowd
+B03,N-LOC49,partly,QUESTIONS.csv,witnesses and senses
+B03,N-LOC50,missing,QUESTIONS.csv,witnesses and senses
+B03,N-LOC52,partly,QUESTIONS.csv,crowd
+B03,N-NOV19,partly,QUESTIONS.csv,witnesses and senses
+B03,N-NOV20,missing,QUESTIONS.csv,witnesses and senses
+B03,N-NOV33,partly,QUESTIONS.csv,witnesses and senses
+B03,N-NOV34,partly,QUESTIONS.csv,witnesses and senses
+B03,N-NOV41,partly,QUESTIONS.csv,witnesses and senses
+B03,N-NOV50,partly,QUESTIONS.csv,witnesses and senses
+B03,N-DET04,partly,QUESTIONS.csv,witnesses and senses
+B03,N-DET05,partly,QUESTIONS.csv,witnesses and senses
+B03,N-DET06,partly,QUESTIONS.csv,witnesses and senses
+B03,N-DET11,partly,QUESTIONS.csv,witnesses and senses
+B03,N-DET40,missing,QUESTIONS.csv,witnesses and senses
+B03,N-DET42,partly,QUESTIONS.csv,witnesses and senses
+B03,N-DET45,partly,QUESTIONS.csv,witnesses and senses
+B03,N-DET46,missing,QUESTIONS.csv,witnesses and senses
+B03,N-DET47,partly,QUESTIONS.csv,witnesses and senses
+B03,N-SCH29,partly,QUESTIONS.csv,witnesses and senses
+B03,N-SCH36,missing,QUESTIONS.csv,crowd
+B03,N-SCH45,partly,QUESTIONS.csv,witnesses and senses
+B03,N-SPE12,partly,QUESTIONS.csv,witnesses and senses
+B03,N-SPE14,partly,QUESTIONS.csv,witnesses and senses
+B03,N-SPE16,partly,QUESTIONS.csv,witnesses and senses
+B03,N-SPE18,contradictory,QUESTIONS.csv,crowd
+B03,N-SPE22,partly,QUESTIONS.csv,witnesses and senses
+B03,N-BRE05,missing,QUESTIONS.csv,crowd
+B03,N-BRE12,partly,QUESTIONS.csv,crowd
+B03,N-BRE15,partly,QUESTIONS.csv,witnesses and senses
+B03,N-BRE16,partly,QUESTIONS.csv,witnesses and senses
+B03,N-BRE17,partly,QUESTIONS.csv,crowd
+B03,N-BRE37,partly,QUESTIONS.csv,witnesses and senses
+B03,N-BRE39,missing,QUESTIONS.csv,crowd
+B03,N-BRE44,missing,QUESTIONS.csv,crowd
+B03,N-BRE45,partly,QUESTIONS.csv,crowd
+B03,N-BRE46,missing,QUESTIONS.csv,crowd
+B03,N-STR05,missing,QUESTIONS.csv,crowd
+B03,N-STR08,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STR11,partly,QUESTIONS.csv,crowd
+B03,N-STR13,partly,QUESTIONS.csv,crowd
+B03,N-STR14,partly,QUESTIONS.csv,crowd
+B03,N-STR20,missing,QUESTIONS.csv,crowd
+B03,N-STR21,missing,QUESTIONS.csv,crowd
+B03,N-STR22,missing,QUESTIONS.csv,crowd
+B03,N-STR24,missing,QUESTIONS.csv,crowd
+B03,N-STR36,partly,QUESTIONS.csv,crowd
+B03,N-STR40,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STR43,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STR46,contradictory,QUESTIONS.csv,witnesses and senses
+B03,N-STR48,partly,QUESTIONS.csv,crowd
+B03,N-EXP12,partly,QUESTIONS.csv,witnesses and senses
+B03,N-EXP21,missing,QUESTIONS.csv,witnesses and senses
+B03,N-EXP40,partly,QUESTIONS.csv,witnesses and senses
+B03,N-EXP46,missing,QUESTIONS.csv,crowd
+B03,N-STE03,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE04,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE05,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE07,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE12,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE16,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE26,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE29,partly,QUESTIONS.csv,witnesses and senses
+B03,N-STE48,missing,QUESTIONS.csv,witnesses and senses
+B03,W-Q056,partly,QUESTIONS.csv,witnesses and senses
+B03,W-Q099,contradictory,QUESTIONS.csv,crowd
+B03,W-Q106,partly,QUESTIONS.csv,witnesses and senses
+B03,W-Q109,partly,QUESTIONS.csv,witnesses and senses
+B03,W-Q111,partly,QUESTIONS.csv,witnesses and senses
+B03,W-Q112,missing,QUESTIONS.csv,witnesses and senses
+B03,W-Q115,partly,QUESTIONS.csv,witnesses and senses
+B03,W-Q143,partly,QUESTIONS.csv,witnesses and senses
+B03,W-Q196,partly,QUESTIONS.csv,witnesses and senses
+B03,B-02,partly,QUESTIONS.csv,witnesses and senses
+B03,B-03,partly,QUESTIONS.csv,witnesses and senses
+B03,B-04,partly,QUESTIONS.csv,witnesses and senses
+B03,B-05,missing,QUESTIONS.csv,witnesses and senses
+B03,B-18,partly,QUESTIONS.csv,crowd
+B03,B-19,partly,QUESTIONS.csv,crowd
+B03,B-20,partly,QUESTIONS.csv,crowd
+B03,B-35,contradictory,QUESTIONS.csv,witnesses and senses
+B03,B-43,partly,QUESTIONS.csv,crowd
+B03,B-45,missing,QUESTIONS.csv,crowd
+B03,B-46,partly,QUESTIONS.csv,witnesses and senses
+B03,B-50,missing,QUESTIONS.csv,crowd
+B03,T-FN03,partly,QUESTIONS.csv,witnesses and senses
+B03,T-FN08,partly,QUESTIONS.csv,witnesses and senses
+B03,T-CC05,partly,QUESTIONS.csv,crowd
+B03,T-CC14,partly,QUESTIONS.csv,witnesses and senses
+B03,T-CC15,partly,QUESTIONS.csv,witnesses and senses
+B03,T-CC16,partly,QUESTIONS.csv,witnesses and senses
+B03,T-CC18,partly,QUESTIONS.csv,witnesses and senses
+B03,T-CC20,partly,QUESTIONS.csv,witnesses and senses
+B03,H-16,partly,QUESTIONS.csv,witnesses and senses
+B03,S-39,partly,QUESTIONS.csv,witnesses and senses
+B04,N-ROL13,missing,QUESTIONS.csv,talk and gossip
+B04,N-ROL15,partly,QUESTIONS.csv,talk and gossip
+B04,N-ROL27,missing,QUESTIONS.csv,story
+B04,N-ROL29,partly,QUESTIONS.csv,talk and gossip
+B04,N-ROL30,partly,QUESTIONS.csv,talk and gossip
+B04,N-ROL35,missing,QUESTIONS.csv,talk and gossip
+B04,N-ROL36,missing,QUESTIONS.csv,talk and gossip
+B04,N-ROL46,partly,QUESTIONS.csv,story
+B04,N-LOC02,partly,QUESTIONS.csv,talk and gossip
+B04,N-LOC03,missing,QUESTIONS.csv,talk and gossip
+B04,N-LOC21,partly,QUESTIONS.csv,talk and gossip
+B04,N-LOC40,partly,QUESTIONS.csv,talk and gossip
+B04,N-NOV12,missing,QUESTIONS.csv,story
+B04,N-NOV14,partly,QUESTIONS.csv,talk and gossip
+B04,N-NOV16,partly,QUESTIONS.csv,talk and gossip
+B04,N-NOV38,partly,QUESTIONS.csv,talk and gossip
+B04,N-NOV48,partly,QUESTIONS.csv,talk and gossip
+B04,N-SCH01,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH02,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH03,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH06,partly,QUESTIONS.csv,talk and gossip
+B04,N-SCH08,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH09,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH10,partly,QUESTIONS.csv,talk and gossip
+B04,N-SCH11,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH15,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH16,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH24,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH28,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH30,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH35,partly,QUESTIONS.csv,talk and gossip
+B04,N-SCH37,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH38,partly,QUESTIONS.csv,talk and gossip
+B04,N-SCH43,partly,QUESTIONS.csv,talk and gossip
+B04,N-SCH44,missing,QUESTIONS.csv,talk and gossip
+B04,N-SCH50,missing,QUESTIONS.csv,talk and gossip
+B04,N-ROM06,missing,QUESTIONS.csv,talk and gossip
+B04,N-ROM15,missing,QUESTIONS.csv,talk and gossip
+B04,N-ROM25,partly,QUESTIONS.csv,talk and gossip
+B04,N-ROM31,missing,QUESTIONS.csv,story
+B04,N-ROM32,missing,QUESTIONS.csv,story
+B04,N-ROM33,missing,QUESTIONS.csv,story
+B04,N-ROM39,missing,QUESTIONS.csv,talk and gossip
+B04,N-SPE01,partly,QUESTIONS.csv,story
+B04,N-SPE31,missing,QUESTIONS.csv,talk and gossip
+B04,N-SPE36,partly,QUESTIONS.csv,story
+B04,N-SPE37,partly,QUESTIONS.csv,story
+B04,N-SPE38,partly,QUESTIONS.csv,story
+B04,N-SPE40,partly,QUESTIONS.csv,story
+B04,N-SPE41,partly,QUESTIONS.csv,talk and gossip
+B04,N-BRE19,partly,QUESTIONS.csv,talk and gossip
+B04,N-BRE20,missing,QUESTIONS.csv,talk and gossip
+B04,N-STR01,partly,QUESTIONS.csv,talk and gossip
+B04,N-STR04,missing,QUESTIONS.csv,talk and gossip
+B04,N-STR07,missing,QUESTIONS.csv,talk and gossip
+B04,N-STR23,missing,QUESTIONS.csv,talk and gossip
+B04,N-STR31,partly,QUESTIONS.csv,talk and gossip
+B04,N-STR44,missing,QUESTIONS.csv,talk and gossip
+B04,N-STR50,partly,QUESTIONS.csv,talk and gossip
+B04,N-EXP14,partly,QUESTIONS.csv,talk and gossip
+B04,N-EXP19,partly,QUESTIONS.csv,story
+B04,N-EXP34,partly,QUESTIONS.csv,talk and gossip
+B04,N-EXP43,missing,QUESTIONS.csv,story
+B04,N-EXP51,missing,QUESTIONS.csv,story
+B04,N-ACC01,partly,QUESTIONS.csv,interface and access
+B04,N-ACC03,partly,QUESTIONS.csv,interface and access
+B04,N-ACC05,missing,QUESTIONS.csv,interface and access
+B04,N-ACC06,partly,QUESTIONS.csv,interface and access
+B04,N-ACC07,missing,QUESTIONS.csv,interface and access
+B04,N-ACC08,partly,QUESTIONS.csv,interface and access
+B04,N-ACC10,partly,QUESTIONS.csv,interface and access
+B04,N-ACC16,partly,QUESTIONS.csv,interface and access
+B04,N-ACC19,partly,QUESTIONS.csv,interface and access
+B04,N-ACC20,missing,QUESTIONS.csv,interface and access
+B04,N-ACC21,partly,QUESTIONS.csv,interface and access
+B04,N-ACC22,partly,QUESTIONS.csv,interface and access
+B04,N-ACC26,missing,QUESTIONS.csv,interface and access
+B04,N-ACC28,partly,QUESTIONS.csv,interface and access
+B04,N-ACC29,partly,QUESTIONS.csv,interface and access
+B04,N-ACC30,partly,QUESTIONS.csv,interface and access
+B04,N-ACC34,partly,QUESTIONS.csv,interface and access
+B04,N-ACC41,missing,QUESTIONS.csv,interface and access
+B04,N-ACC43,missing,QUESTIONS.csv,interface and access
+B04,N-ACC44,partly,QUESTIONS.csv,interface and access
+B04,N-ACC46,missing,QUESTIONS.csv,interface and access
+B04,N-ACC49,partly,QUESTIONS.csv,interface and access
+B04,N-ACC50,partly,QUESTIONS.csv,interface and access
+B04,N-ACC52,partly,QUESTIONS.csv,interface and access
+B04,N-ACC53,partly,QUESTIONS.csv,interface and access
+B04,N-ACC54,partly,QUESTIONS.csv,interface and access
+B04,W-Q053,partly,QUESTIONS.csv,interface and access
+B04,W-Q072,partly,QUESTIONS.csv,story
+B04,W-Q080,partly,QUESTIONS.csv,talk and gossip
+B04,W-Q081,partly,QUESTIONS.csv,talk and gossip
+B04,W-Q086,partly,QUESTIONS.csv,story
+B04,W-Q087,partly,QUESTIONS.csv,story
+B04,W-Q090,partly,QUESTIONS.csv,story
+B04,W-Q091,partly,QUESTIONS.csv,story
+B04,W-Q096,partly,QUESTIONS.csv,story
+B04,W-Q150,partly,QUESTIONS.csv,talk and gossip
+B04,W-Q157,partly,QUESTIONS.csv,talk and gossip
+B04,W-Q158,partly,QUESTIONS.csv,talk and gossip
+B04,W-Q159,partly,QUESTIONS.csv,talk and gossip
+B04,W-Q163,missing,QUESTIONS.csv,talk and gossip
+B04,W-Q164,partly,QUESTIONS.csv,talk and gossip
+B04,W-Q179,partly,QUESTIONS.csv,story
+B04,W-Q182,partly,QUESTIONS.csv,interface and access
+B04,W-Q195,partly,QUESTIONS.csv,story
+B04,W-Q205,partly,QUESTIONS.csv,story
+B04,B-07,partly,QUESTIONS.csv,talk and gossip
+B04,B-09,partly,QUESTIONS.csv,talk and gossip
+B04,B-10,missing,QUESTIONS.csv,talk and gossip
+B04,B-11,partly,QUESTIONS.csv,talk and gossip
+B04,B-38,partly,QUESTIONS.csv,talk and gossip
+B04,T-CC06,partly,QUESTIONS.csv,talk and gossip
+B04,S-01,partly,QUESTIONS.csv,story
+B04,S-28,partly,QUESTIONS.csv,story
+B05,N-GTA04,partly,QUESTIONS.csv,vehicles
+B05,N-GTA06,partly,QUESTIONS.csv,vehicles
+B05,N-GTA07,partly,QUESTIONS.csv,vehicles
+B05,N-GTA08,partly,QUESTIONS.csv,vehicles
+B05,N-GTA12,partly,QUESTIONS.csv,vehicles
+B05,N-GTA23,missing,QUESTIONS.csv,vehicles
+B05,N-GTA24,partly,QUESTIONS.csv,vehicles
+B05,N-GTA30,partly,QUESTIONS.csv,world and places
+B05,N-GTA37,missing,QUESTIONS.csv,vehicles
+B05,N-GTA38,partly,QUESTIONS.csv,vehicles
+B05,N-GTA41,partly,QUESTIONS.csv,vehicles
+B05,N-GTA42,missing,QUESTIONS.csv,vehicles
+B05,N-GTA46,partly,QUESTIONS.csv,vehicles
+B05,N-GTA47,partly,QUESTIONS.csv,vehicles
+B05,N-GTA48,missing,QUESTIONS.csv,vehicles
+B05,N-GTA49,missing,QUESTIONS.csv,vehicles
+B05,N-GTA51,missing,QUESTIONS.csv,vehicles
+B05,N-ROL02,partly,QUESTIONS.csv,world and places
+B05,N-ROL10,missing,QUESTIONS.csv,world and places
+B05,N-ROL34,partly,QUESTIONS.csv,world and places
+B05,N-ROL38,missing,QUESTIONS.csv,world and places
+B05,N-ROL39,missing,QUESTIONS.csv,world and places
+B05,N-ROL41,partly,QUESTIONS.csv,world and places
+B05,N-LOC44,partly,QUESTIONS.csv,world and places
+B05,N-LOC45,partly,QUESTIONS.csv,world and places
+B05,N-LOC51,missing,QUESTIONS.csv,world and places
+B05,N-SPE26,partly,QUESTIONS.csv,world and places
+B05,N-SPE27,missing,QUESTIONS.csv,vehicles
+B05,N-SPE50,missing,QUESTIONS.csv,world and places
+B05,N-BRE14,missing,QUESTIONS.csv,vehicles
+B05,N-BRE21,missing,QUESTIONS.csv,vehicles
+B05,N-BRE22,missing,QUESTIONS.csv,vehicles
+B05,N-BRE24,missing,QUESTIONS.csv,world and places
+B05,N-BRE25,missing,QUESTIONS.csv,world and places
+B05,N-BRE36,missing,QUESTIONS.csv,world and places
+B05,N-BRE40,missing,QUESTIONS.csv,world and places
+B05,N-BRE47,partly,QUESTIONS.csv,vehicles
+B05,N-BRE49,missing,QUESTIONS.csv,vehicles
+B05,N-STR03,partly,QUESTIONS.csv,vehicles
+B05,N-STR15,missing,QUESTIONS.csv,world and places
+B05,N-STR19,missing,QUESTIONS.csv,vehicles
+B05,N-STR38,missing,QUESTIONS.csv,vehicles
+B05,N-STR39,missing,QUESTIONS.csv,vehicles
+B05,N-STR41,missing,QUESTIONS.csv,vehicles
+B05,N-STR45,missing,QUESTIONS.csv,vehicles
+B05,N-STR47,missing,QUESTIONS.csv,vehicles
+B05,N-EXP01,partly,QUESTIONS.csv,world and places
+B05,N-EXP02,missing,QUESTIONS.csv,world and places
+B05,N-EXP03,partly,QUESTIONS.csv,world and places
+B05,N-EXP04,partly,QUESTIONS.csv,world and places
+B05,N-EXP07,partly,QUESTIONS.csv,world and places
+B05,N-EXP08,missing,QUESTIONS.csv,world and places
+B05,N-EXP09,partly,QUESTIONS.csv,world and places
+B05,N-EXP11,missing,QUESTIONS.csv,world and places
+B05,N-EXP13,partly,QUESTIONS.csv,world and places
+B05,N-EXP16,missing,QUESTIONS.csv,world and places
+B05,N-EXP17,missing,QUESTIONS.csv,world and places
+B05,N-EXP18,partly,QUESTIONS.csv,world and places
+B05,N-EXP20,missing,QUESTIONS.csv,world and places
+B05,N-EXP22,missing,QUESTIONS.csv,world and places
+B05,N-EXP23,partly,QUESTIONS.csv,world and places
+B05,N-EXP24,missing,QUESTIONS.csv,world and places
+B05,N-EXP25,missing,QUESTIONS.csv,world and places
+B05,N-EXP26,missing,QUESTIONS.csv,world and places
+B05,N-EXP27,missing,QUESTIONS.csv,world and places
+B05,N-EXP28,missing,QUESTIONS.csv,world and places
+B05,N-EXP29,missing,QUESTIONS.csv,world and places
+B05,N-EXP30,missing,QUESTIONS.csv,world and places
+B05,N-EXP31,missing,QUESTIONS.csv,world and places
+B05,N-EXP32,missing,QUESTIONS.csv,world and places
+B05,N-EXP35,missing,QUESTIONS.csv,world and places
+B05,N-EXP36,partly,QUESTIONS.csv,world and places
+B05,N-EXP37,missing,QUESTIONS.csv,world and places
+B05,N-EXP39,missing,QUESTIONS.csv,world and places
+B05,N-EXP44,partly,QUESTIONS.csv,world and places
+B05,N-EXP45,missing,QUESTIONS.csv,world and places
+B05,N-EXP47,missing,QUESTIONS.csv,world and places
+B05,N-EXP49,missing,QUESTIONS.csv,world and places
+B05,N-EXP50,missing,QUESTIONS.csv,world and places
+B05,W-Q027,partly,QUESTIONS.csv,vehicles
+B05,W-Q028,partly,QUESTIONS.csv,vehicles
+B05,W-Q057,partly,QUESTIONS.csv,vehicles
+B05,W-Q058,contradictory,QUESTIONS.csv,vehicles
+B05,W-Q138,partly,QUESTIONS.csv,vehicles
+B05,W-Q146,partly,QUESTIONS.csv,world and places
+B05,W-Q151,partly,QUESTIONS.csv,vehicles
+B05,W-Q152,partly,QUESTIONS.csv,vehicles
+B05,W-Q155,partly,QUESTIONS.csv,vehicles
+B05,W-Q197,partly,QUESTIONS.csv,world and places
+B05,B-33,partly,QUESTIONS.csv,world and places
+B05,B-34,partly,QUESTIONS.csv,world and places
+B05,B-36,partly,QUESTIONS.csv,world and places
+B05,B-37,partly,QUESTIONS.csv,world and places
+B05,B-39,partly,QUESTIONS.csv,world and places
+B05,B-40,missing,QUESTIONS.csv,world and places
+B05,B-41,partly,QUESTIONS.csv,world and places
+B05,B-42,partly,QUESTIONS.csv,world and places
+B05,T-CC07,missing,QUESTIONS.csv,vehicles
+B06,N-GTA16,partly,QUESTIONS.csv,economy
+B06,N-GTA44,partly,QUESTIONS.csv,cab trade
+B06,N-ROL03,partly,QUESTIONS.csv,economy
+B06,N-ROL07,partly,QUESTIONS.csv,economy
+B06,N-ROL08,partly,QUESTIONS.csv,economy
+B06,N-ROL11,partly,QUESTIONS.csv,cab trade
+B06,N-ROL16,partly,QUESTIONS.csv,economy
+B06,N-ROL21,partly,QUESTIONS.csv,economy
+B06,N-ROL31,partly,QUESTIONS.csv,economy
+B06,N-ROL33,partly,QUESTIONS.csv,cab trade
+B06,N-ROL37,partly,QUESTIONS.csv,economy
+B06,N-ROL51,missing,QUESTIONS.csv,cab trade
+B06,N-LOC01,partly,QUESTIONS.csv,cab trade
+B06,N-LOC05,missing,QUESTIONS.csv,economy
+B06,N-LOC06,missing,QUESTIONS.csv,economy
+B06,N-LOC09,partly,QUESTIONS.csv,cab trade
+B06,N-LOC10,partly,QUESTIONS.csv,cab trade
+B06,N-LOC15,missing,QUESTIONS.csv,economy
+B06,N-LOC17,missing,QUESTIONS.csv,economy
+B06,N-LOC18,missing,QUESTIONS.csv,cab trade
+B06,N-LOC24,partly,QUESTIONS.csv,economy
+B06,N-LOC25,partly,QUESTIONS.csv,cab trade
+B06,N-LOC36,partly,QUESTIONS.csv,economy
+B06,N-LOC37,missing,QUESTIONS.csv,economy
+B06,N-LOC38,partly,QUESTIONS.csv,economy
+B06,N-NOV08,partly,QUESTIONS.csv,economy
+B06,N-NOV09,partly,QUESTIONS.csv,economy
+B06,N-NOV10,missing,QUESTIONS.csv,economy
+B06,N-NOV18,partly,QUESTIONS.csv,cab trade
+B06,N-NOV40,partly,QUESTIONS.csv,economy
+B06,N-SCH05,partly,QUESTIONS.csv,economy
+B06,N-SCH19,partly,QUESTIONS.csv,economy
+B06,N-SCH25,partly,QUESTIONS.csv,cab trade
+B06,N-SCH26,partly,QUESTIONS.csv,economy
+B06,N-SPE08,partly,QUESTIONS.csv,economy
+B06,N-SPE09,partly,QUESTIONS.csv,economy
+B06,N-SPE33,partly,QUESTIONS.csv,economy
+B06,N-BRE23,missing,QUESTIONS.csv,cab trade
+B06,N-BRE32,missing,QUESTIONS.csv,cab trade
+B06,N-BRE33,partly,QUESTIONS.csv,cab trade
+B06,N-BRE34,missing,QUESTIONS.csv,cab trade
+B06,N-STR12,partly,QUESTIONS.csv,cab trade
+B06,N-STR16,partly,QUESTIONS.csv,cab trade
+B06,N-STR25,partly,QUESTIONS.csv,cab trade
+B06,N-STR32,partly,QUESTIONS.csv,cab trade
+B06,N-BUS02,missing,QUESTIONS.csv,cab trade
+B06,N-BUS03,partly,QUESTIONS.csv,cab trade
+B06,N-BUS04,partly,QUESTIONS.csv,cab trade
+B06,N-BUS06,partly,QUESTIONS.csv,cab trade
+B06,N-BUS07,missing,QUESTIONS.csv,cab trade
+B06,N-BUS09,partly,QUESTIONS.csv,cab trade
+B06,N-BUS10,partly,QUESTIONS.csv,cab trade
+B06,N-BUS12,missing,QUESTIONS.csv,cab trade
+B06,N-BUS13,partly,QUESTIONS.csv,economy
+B06,N-BUS14,missing,QUESTIONS.csv,cab trade
+B06,N-BUS15,partly,QUESTIONS.csv,cab trade
+B06,N-BUS19,partly,QUESTIONS.csv,economy
+B06,N-BUS20,partly,QUESTIONS.csv,economy
+B06,N-BUS21,partly,QUESTIONS.csv,economy
+B06,N-BUS22,missing,QUESTIONS.csv,economy
+B06,N-BUS23,missing,QUESTIONS.csv,economy
+B06,N-BUS24,missing,QUESTIONS.csv,economy
+B06,N-BUS25,partly,QUESTIONS.csv,economy
+B06,N-BUS26,partly,QUESTIONS.csv,economy
+B06,N-BUS27,partly,QUESTIONS.csv,economy
+B06,N-BUS28,partly,QUESTIONS.csv,economy
+B06,N-BUS29,partly,QUESTIONS.csv,cab trade
+B06,N-BUS33,partly,QUESTIONS.csv,cab trade
+B06,N-BUS34,partly,QUESTIONS.csv,economy
+B06,N-BUS35,missing,QUESTIONS.csv,economy
+B06,N-BUS36,partly,QUESTIONS.csv,cab trade
+B06,N-BUS37,partly,QUESTIONS.csv,economy
+B06,N-BUS38,partly,QUESTIONS.csv,economy
+B06,N-BUS39,partly,QUESTIONS.csv,economy
+B06,N-BUS40,partly,QUESTIONS.csv,economy
+B06,N-BUS42,partly,QUESTIONS.csv,economy
+B06,N-BUS44,partly,QUESTIONS.csv,cab trade
+B06,N-BUS45,partly,QUESTIONS.csv,cab trade
+B06,N-BUS48,missing,QUESTIONS.csv,cab trade
+B06,N-BUS49,partly,QUESTIONS.csv,cab trade
+B06,N-BUS50,missing,QUESTIONS.csv,cab trade
+B06,N-STE39,partly,QUESTIONS.csv,economy
+B06,W-Q095,partly,QUESTIONS.csv,cab trade
+B06,W-Q100,partly,QUESTIONS.csv,economy
+B06,W-Q103,partly,QUESTIONS.csv,economy
+B06,W-Q104,partly,QUESTIONS.csv,economy
+B06,W-Q148,partly,QUESTIONS.csv,economy
+B06,W-Q149,partly,QUESTIONS.csv,economy
+B06,W-Q170,missing,QUESTIONS.csv,economy
+B06,W-Q171,partly,QUESTIONS.csv,economy
+B06,W-Q173,partly,QUESTIONS.csv,cab trade
+B06,W-Q175,partly,QUESTIONS.csv,economy
+B06,W-Q211,partly,QUESTIONS.csv,economy
+B06,B-21,partly,QUESTIONS.csv,cab trade
+B06,B-22,partly,QUESTIONS.csv,cab trade
+B06,B-23,missing,QUESTIONS.csv,cab trade
+B06,B-24,partly,QUESTIONS.csv,cab trade
+B06,B-25,missing,QUESTIONS.csv,economy
+B06,B-26,missing,QUESTIONS.csv,economy
+B06,B-27,partly,QUESTIONS.csv,economy
+B06,B-28,partly,QUESTIONS.csv,economy
+B07,N-GTA22,partly,QUESTIONS.csv,combat and stealth
+B07,N-GTA43,partly,QUESTIONS.csv,combat and stealth
+B07,N-ROL19,partly,QUESTIONS.csv,combat and stealth
+B07,N-SPE03,partly,QUESTIONS.csv,combat and stealth
+B07,N-SPE47,partly,QUESTIONS.csv,combat and stealth
+B07,N-BRE13,partly,QUESTIONS.csv,combat and stealth
+B07,N-BRE50,partly,QUESTIONS.csv,combat and stealth
+B07,N-STR28,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE01,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE02,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE09,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE10,missing,QUESTIONS.csv,combat and stealth
+B07,N-STE11,missing,QUESTIONS.csv,combat and stealth
+B07,N-STE17,missing,QUESTIONS.csv,combat and stealth
+B07,N-STE18,missing,QUESTIONS.csv,combat and stealth
+B07,N-STE19,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE21,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE22,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE23,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE28,missing,QUESTIONS.csv,combat and stealth
+B07,N-STE32,contradictory,QUESTIONS.csv,combat and stealth
+B07,N-STE33,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE36,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE38,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE41,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE43,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE44,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE45,missing,QUESTIONS.csv,combat and stealth
+B07,N-STE50,contradictory,QUESTIONS.csv,combat and stealth
+B07,N-STE51,partly,QUESTIONS.csv,combat and stealth
+B07,N-STE52,missing,QUESTIONS.csv,combat and stealth
+B07,W-Q075,partly,QUESTIONS.csv,combat and stealth
+B07,W-Q078,partly,QUESTIONS.csv,combat and stealth
+B07,W-Q119,contradictory,QUESTIONS.csv,combat and stealth
+B07,W-Q136,partly,QUESTIONS.csv,combat and stealth
+B07,B-29,partly,QUESTIONS.csv,combat and stealth
+B07,T-FN20,partly,QUESTIONS.csv,combat and stealth
+B07,T-FN29,partly,QUESTIONS.csv,combat and stealth
+B07,T-CC04,partly,QUESTIONS.csv,combat and stealth
+B07,S-06,partly,QUESTIONS.csv,combat and stealth
+B07,K0-06,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: stealth (control)
+B07,K1-03,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: players against the AI people
+B07,K1-04,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: players against the AI people
+B07,K1-07,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: players against the AI people
+B07,K1-08,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: players against the AI people
+B07,K1-09,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: players against the AI people
+B07,K1-12,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: players against the AI people
+B07,K2-01,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-02,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-03,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-04,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-05,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-06,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-07,missing,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-08,missing,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-10,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-11,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K2-12,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the town acting on its own
+B07,K3-02,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-03,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-04,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-05,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-06,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-08,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-09,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-11,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K3-12,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: two things at once
+B07,K4-01,contradictory,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-02,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-04,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-06,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-07,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-08,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-09,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-11,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K4-12,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: losing
+B07,K5-01,missing,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K5-04,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K5-05,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K5-08,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K5-09,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K5-10,missing,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K5-11,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K5-12,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: the builder's questions
+B07,K6-03,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: feel and learning
+B07,K6-07,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: feel and learning
+B07,K6-10,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: feel and learning
+B07,K6-11,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: feel and learning
+B07,K6-12,partly,angles/NEW-KINDS-QUESTIONS.csv,new kinds: feel and learning
+B08,B2-A6-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Absent things asked for
+B08,B3-A1-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B3-A1-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B3-A1-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B3-A1-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B3-A1-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B3-A1-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B3-A1-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B3-A1-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Balance and feedback loops
+B08,B5-A1-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B5-A1-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B5-A1-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B5-A1-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B5-A1-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B5-A1-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B5-A1-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B5-A1-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Cash as a thing against a balance as a record
+B08,B3-A4-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Chance
+B08,B3-A4-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Chance
+B08,B3-A4-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Chance
+B08,B3-A4-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Chance
+B08,B3-A4-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Chance
+B08,B3-A4-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Chance
+B08,B1-C-01,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-02,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-03,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-04,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-05,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-06,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-07,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-08,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-09,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B1-C-10,partly,angles/HUNT-QUESTIONS.csv,"hunt: Character web, status and the interpersonal circumplex"
+B08,B3-A3-01,missing,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-09,missing,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B3-A3-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Civil and official paperwork
+B08,B5-A6-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-04,contradictory,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B5-A6-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Combinatorial pairs of Frank's states with other people's states
+B08,B2-C-05,partly,angles/HUNT-QUESTIONS.csv,"hunt: Decision tables for police acts (arrest, charge, bail, search)"
+B08,B2-C-08,partly,angles/HUNT-QUESTIONS.csv,"hunt: Decision tables for police acts (arrest, charge, bail, search)"
+B08,B2-C-10,partly,angles/HUNT-QUESTIONS.csv,"hunt: Decision tables for police acts (arrest, charge, bail, search)"
+B08,B2-A2-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Degraded talk
+B08,B2-A2-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Degraded talk
+B08,B2-A2-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Degraded talk
+B08,B4-AC-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Fairness and punishment
+B08,B4-AC-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Fairness and punishment
+B08,B4-AC-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Fairness and punishment
+B08,B4-AC-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Fairness and punishment
+B08,B4-AC-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Fairness and punishment
+B08,B4-A5-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank under the same rules
+B08,B4-A5-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank under the same rules
+B08,B4-A5-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank under the same rules
+B08,B4-A5-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank under the same rules
+B08,B4-A1-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank's knowledge against the player's
+B08,B4-A1-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank's knowledge against the player's
+B08,B4-A1-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank's knowledge against the player's
+B08,B4-A1-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Frank's knowledge against the player's
+B08,B4-A2-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Information channels and their speed
+B08,B4-A2-02,missing,angles/HUNT-QUESTIONS.csv,hunt: Information channels and their speed
+B08,B4-A2-06,missing,angles/HUNT-QUESTIONS.csv,hunt: Information channels and their speed
+B08,B4-A2-08,missing,angles/HUNT-QUESTIONS.csv,hunt: Information channels and their speed
+B08,B4-A2-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Information channels and their speed
+B08,B4-A2-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Information channels and their speed
+B08,B5-A2-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Institutions with budgets and limits
+B08,B5-A2-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Institutions with budgets and limits
+B08,B5-A2-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Institutions with budgets and limits
+B08,B5-A2-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Institutions with budgets and limits
+B08,B5-A2-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Institutions with budgets and limits
+B08,B5-A2-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Institutions with budgets and limits
+B08,B2-A4-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Interruption
+B08,B2-A4-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Interruption
+B08,B4-A6-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B4-A6-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Lasting memory poisoning and its spread
+B08,B2-A1-01,missing,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B08,B2-A1-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B08,B2-A1-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B2-A1-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B2-A1-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B2-A1-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B2-A1-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B2-A1-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B2-A1-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B2-A1-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Ledger edge cases
+B09,B3-A5-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Long-memory drift
+B09,B3-A5-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Long-memory drift
+B09,B3-A5-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Long-memory drift
+B09,B3-A5-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Long-memory drift
+B09,B3-A5-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Long-memory drift
+B09,B3-A5-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Long-memory drift
+B09,B3-A5-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Long-memory drift
+B09,B5-C-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Many solutions to each problem
+B09,B5-C-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Many solutions to each problem
+B09,B5-C-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Many solutions to each problem
+B09,B5-C-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Many solutions to each problem
+B09,B1-A2-01,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-02,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-03,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-04,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-05,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-06,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-07,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-09,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B1-A2-10,partly,angles/HUNT-QUESTIONS.csv,hunt: NPC words becoming acts
+B09,B2-A5-01,partly,angles/HUNT-QUESTIONS.csv,"hunt: Oracle, observability and replay"
+B09,B2-A5-02,partly,angles/HUNT-QUESTIONS.csv,"hunt: Oracle, observability and replay"
+B09,B2-A5-03,partly,angles/HUNT-QUESTIONS.csv,"hunt: Oracle, observability and replay"
+B09,B2-A5-08,partly,angles/HUNT-QUESTIONS.csv,"hunt: Oracle, observability and replay"
+B09,B2-A5-10,partly,angles/HUNT-QUESTIONS.csv,"hunt: Oracle, observability and replay"
+B09,B5-A3-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Progression blockers and soft locks
+B09,B5-A3-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Progression blockers and soft locks
+B09,B5-A3-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Progression blockers and soft locks
+B09,B5-A3-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Progression blockers and soft locks
+B09,B5-A3-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Progression blockers and soft locks
+B09,B3-A6-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Rating ceiling under generation
+B09,B3-A6-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Rating ceiling under generation
+B09,B3-A6-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Rating ceiling under generation
+B09,B3-A6-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Rating ceiling under generation
+B09,B3-A6-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Rating ceiling under generation
+B09,B5-A4-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Regression and save migration across versions
+B09,B5-A4-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Regression and save migration across versions
+B09,B5-A4-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Regression and save migration across versions
+B09,B5-A4-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Regression and save migration across versions
+B09,B5-A4-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Regression and save migration across versions
+B09,B5-A4-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Regression and save migration across versions
+B09,B5-A4-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Regression and save migration across versions
+B09,B1-A6-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Role vacancy and succession
+B09,B1-A6-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Role vacancy and succession
+B09,B1-A6-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Role vacancy and succession
+B09,B1-A6-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Role vacancy and succession
+B09,B1-A6-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Role vacancy and succession
+B09,B1-A6-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Role vacancy and succession
+B09,B1-A6-09,missing,angles/HUNT-QUESTIONS.csv,hunt: Role vacancy and succession
+B09,B1-A4-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Save and load with live talk
+B09,B1-A3-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Say-do consistency
+B09,B1-A3-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Say-do consistency
+B09,B1-A3-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Say-do consistency
+B09,B1-A3-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Say-do consistency
+B09,B1-A3-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Say-do consistency
+B09,B1-A3-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Say-do consistency
+B09,B1-A3-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Say-do consistency
+B09,B3-A2-01,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-02,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-03,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-04,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-05,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-06,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-07,missing,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-08,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B3-A2-10,partly,angles/HUNT-QUESTIONS.csv,"hunt: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B09,B5-A5-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Story recognition and retelling
+B09,B5-A5-07,partly,angles/HUNT-QUESTIONS.csv,hunt: Story recognition and retelling
+B09,B5-A5-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Story recognition and retelling
+B09,B4-A4-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Time inside talk
+B09,B3-C-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B3-C-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B3-C-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B3-C-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B3-C-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B3-C-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B3-C-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B3-C-10,partly,angles/HUNT-QUESTIONS.csv,hunt: Two things at once
+B09,B1-A1-01,partly,angles/HUNT-QUESTIONS.csv,hunt: Unprompted confabulation
+B09,B1-A1-03,partly,angles/HUNT-QUESTIONS.csv,hunt: Unprompted confabulation
+B09,B1-A1-04,partly,angles/HUNT-QUESTIONS.csv,hunt: Unprompted confabulation
+B09,B1-A1-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Unprompted confabulation
+B09,B1-A1-08,partly,angles/HUNT-QUESTIONS.csv,hunt: Unprompted confabulation
+B09,B1-A1-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Unprompted confabulation
+B09,B1-A5-02,partly,angles/HUNT-QUESTIONS.csv,hunt: Watched against unwatched
+B09,B1-A5-05,partly,angles/HUNT-QUESTIONS.csv,hunt: Watched against unwatched
+B09,B1-A5-06,partly,angles/HUNT-QUESTIONS.csv,hunt: Watched against unwatched
+B09,B1-A5-09,partly,angles/HUNT-QUESTIONS.csv,hunt: Watched against unwatched
+B10,WG-GH01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH02,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH04,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH05,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH06,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH07,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH08,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH11,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH12,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT02,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT03,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT04,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT05,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT06,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT07,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT08,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT11,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT12,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR02,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR03,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR04,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR05,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR07,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST02,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST03,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST05,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST06,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST08,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH14,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH15,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH16,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH17,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH18,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH20,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH21,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH23,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH24,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH26,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-GH27,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT13,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT14,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT16,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT17,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT18,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT20,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT21,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT22,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT23,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT24,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT25,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-PT27,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR08,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR11,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR12,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR14,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR15,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR16,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR17,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR18,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR20,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR21,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR23,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR25,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-BR27,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST14,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST15,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST16,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST18,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST20,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST22,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST23,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST25,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST26,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-ST27,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC02,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC03,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC04,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC05,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC06,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC07,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC08,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC12,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC13,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC14,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC15,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC16,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC17,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC20,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC21,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC22,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC23,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC24,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC25,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC26,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-SC27,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-HB01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-HB02,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-HB04,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B10,WG-HB07,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB08,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB10,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB11,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB12,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB13,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB14,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB15,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB16,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB17,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB21,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB23,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB24,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-HB27,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO02,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO03,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO04,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO05,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO06,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO07,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO08,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO11,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO12,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO14,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO15,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO16,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO18,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO19,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO22,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO23,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO24,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CO25,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP02,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP04,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP06,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP08,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP09,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP11,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP15,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP16,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP17,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP21,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP23,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP24,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SP25,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC02,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC03,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC05,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC08,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC11,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC13,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC14,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC16,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC18,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC20,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC21,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC22,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC23,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC24,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC26,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-PC27,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY02,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY04,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY06,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY11,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY12,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY13,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY16,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY20,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY22,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY24,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SY25,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SR01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SR08,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SR15,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SR17,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SR23,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SR24,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT02,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT03,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT05,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT07,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT08,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT11,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT12,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT13,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT14,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT16,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT20,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT23,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT24,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT25,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-LT26,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH09,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH10,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH13,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH18,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH19,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH23,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH24,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-CH26,missing,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SAT01,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SAT02,partly,QUESTIONS-WHOLEGAME.csv,whole game
+B11,WG-SAT03,partly,QUESTIONS-WHOLEGAME.csv,whole game

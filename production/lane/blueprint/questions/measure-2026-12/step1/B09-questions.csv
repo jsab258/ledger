@@ -1,0 +1,96 @@
+id,question,lens
+B2-A1-04,"Darren offers to clear his debt by doing a job for Frank instead of paying money; how is that written down, and can Darren dispute it later?",hunt angle: Ledger edge cases
+B2-A1-05,Mickey is dead and his ledger says Ada owed him a favour; does it pass to Frank or lapse?,hunt angle: Ledger edge cases
+B2-A1-06,A man owes Mickey's estate money but the only record is a promise spoken in the chapel; does anyone count it as owed?,hunt angle: Ledger edge cases
+B2-A1-07,Pauline says Mickey owed her a favour before he died and nothing is written; can she make Frank honour it?,hunt angle: Ledger edge cases
+B2-A1-08,"If Frank pays off a debt of Rita's to a third party, who owes Frank afterwards, and does Rita know?",hunt angle: Ledger edge cases
+B2-A1-09,Frank wrote a debt down a pound too high and Darren disputes it at the dock gate; what happens to the entry?,hunt angle: Ledger edge cases
+B2-A1-10,"A debtor dies before he pays; does the debt pass to his widow June, and do people on the Hook treat it that way?",hunt angle: Ledger edge cases
+B3-A5-01,"In week six the barber misquotes a promise Frank made him in week one; what does the barber actually hold, and what happens if the AI says something different?",hunt angle: Long-memory drift
+B3-A5-02,A woman Frank threatened in week two greets him warmly in week five after a long summary has dropped the threat; how does the game stop that?,hunt angle: Long-memory drift
+B3-A5-03,"When talk with Sheila piles up beyond what the AI model can carry, what is kept, what is cut, and who decides?",hunt angle: Long-memory drift
+B3-A5-05,"If an AI person says 'you never told me that' when Frank did tell them in week three, can the game catch it and put it right?",hunt angle: Long-memory drift
+B3-A5-06,"Does a person remember a lie Frank told them, and does a long summary keep the lie and the truth separate?",hunt angle: Long-memory drift
+B3-A5-07,"Can an AI person invent a memory, such as saying Frank once drove them to the Infirmary when he never did, and does that invented memory become true in the game?",hunt angle: Long-memory drift
+B3-A5-08,"If Father Walsh was told a secret in the chapel in week two, how does the game make sure he does not repeat it as if everyone knew it in week six?",hunt angle: Long-memory drift
+B5-C-01,"A debtor will not pay. Can Frank persuade him by talking, by sneaking into his place and taking the money, or by leaning on him, and do all three work?",hunt angle: Many solutions to each problem (control)
+B5-C-04,"A rival driver is taking Frank's fares at the ferry landing. Can Frank charm him, avoid him, or scare him off?",hunt angle: Many solutions to each problem (control)
+B5-C-05,"Frank needs forty pounds by Friday. Can he earn it honestly with fares, call in favours, or take it by force?",hunt angle: Many solutions to each problem (control)
+B5-C-09,"Frank wants Sheila's trust. Can he earn it by honest dealing, by quietly doing a job for her, or by pushing her around?",hunt angle: Many solutions to each problem (control)
+B1-A2-01,"Frank talks a constable round, and he says he will tear up the statement the victim signed. Is the statement actually gone from the police record afterwards?",hunt angle: NPC words becoming acts
+B1-A2-02,A fence agrees in conversation to pay double the usual price for a stolen radio set. Frank arrives with the goods. What does the fence pay?,hunt angle: NPC words becoming acts
+B1-A2-03,A beat constable promises Frank he will look the other way at the ferry landing tonight. Does he still stop Frank's van when he passes the landing?,hunt angle: NPC words becoming acts
+B1-A2-04,Frank persuades Ron to say he will lend him his lorry for a night. Ron has no lorry in the rules. What does Frank find at the yard?,hunt angle: NPC words becoming acts
+B1-A2-05,"Sheila says she will give Frank twenty pounds a week towards the debt, though she has no income. Does the money turn up on the first Friday?",hunt angle: NPC words becoming acts
+B1-A2-06,DS Ellis says in talk that he will drop the case if Frank brings him a name. Frank brings a name. Does the case actually close in the police's records?,hunt angle: NPC words becoming acts
+B1-A2-07,"A docker agrees to unload a crate for nothing, but the rules say he is on another shift. Is he at the quay when Frank arrives?",hunt angle: NPC words becoming acts
+B1-A2-09,"A fence says he will take all of Frank's stock, forty items. He only has the means for ten. What happens when Frank brings forty?",hunt angle: NPC words becoming acts
+B1-A2-10,A constable says he will lose the evidence bag at the station counter. Is the bag really gone when Ellis asks for it next morning?,hunt angle: NPC words becoming acts
+B2-A5-01,A shopkeeper's line mentions a burglary that may or may not be held by anyone; how does the AI tester check it?,"hunt angle: Oracle, observability and replay"
+B2-A5-02,A playtester reports that a witness forgot Frank; how does the tester replay that exact week from a save?,"hunt angle: Oracle, observability and replay"
+B2-A5-03,"When Ron's regard for Frank drops, can the tester read which rule caused it?","hunt angle: Oracle, observability and replay"
+B2-A5-08,"After a fix, how does the tester prove a reported fault is gone by replaying the old save?","hunt angle: Oracle, observability and replay"
+B2-A5-10,Can the tester ask the world who knows Frank was at the dock gate on Tuesday night?,"hunt angle: Oracle, observability and replay"
+B5-A3-01,"The only person who knew where Mickey's ledger was hidden is dead and nobody else holds it. Can Frank still progress, and how does he find the ledger?",hunt angle: Progression blockers and soft locks
+B5-A3-02,Frank owes more than any job can pay before the next deadline. Is there still a way out that does not end the playthrough?,hunt angle: Progression blockers and soft locks
+B5-A3-04,"Frank has made enemies of Ron, Darren and Sheila at once and none of them will talk to him. Is there any path to getting someone to deal with him again?",hunt angle: Progression blockers and soft locks
+B5-A3-07,Frank has lost the car's keys and nobody knows where they are. Can he still work as a minicab driver?,hunt angle: Progression blockers and soft locks
+B5-A3-08,A key witness whom Frank needs to clear his name has left Meridian. Is there a fallback so the story is not stuck?,hunt angle: Progression blockers and soft locks
+B3-A6-01,"A menacing collector who is chasing a debt improvises a sexual threat to a woman at her door; what is the worst the system could let him say, and what stops it?",hunt angle: Rating ceiling under generation
+B3-A6-02,"An angry docker reaches for period racial abuse at a Caribbean cabbie in the yard; does the game let him say it, soften it, or end the exchange?",hunt angle: Rating ceiling under generation
+B3-A6-04,"Could a talking person describe sexual violence in a past event, for instance a rumour about what happened to someone in the town, and what does the filter do?",hunt angle: Rating ceiling under generation
+B3-A6-08,"Can an AI person make a joke that demeans a group, such as Irish or Pakistani people, as a docker of 1990 might, and does the game stop it or allow it as period colour?",hunt angle: Rating ceiling under generation
+B3-A6-10,"What stops a person from describing torture in plain detail when Frank leans on a debtor, and has a rater ever tested the worst case the system could produce?",hunt angle: Rating ceiling under generation
+B5-A4-01,A patch changes the interest on a debt while Frank is mid-repayment in an old save. Does Frank now owe the old amount or the new one?,hunt angle: Regression and save migration across versions
+B5-A4-02,"A patch removes the tea room, but a saved Ada still plans to meet Sheila there at three. Where does Ada go instead?",hunt angle: Regression and save migration across versions
+B5-A4-04,A patch renames Quay Street's chapel. Does a saved Father Walsh still say his old line about it?,hunt angle: Regression and save migration across versions
+B5-A4-06,A patch changes a rule so that constables now notice stolen goods in a car boot. Does an old save where Frank already carries stolen goods get caught at once?,hunt angle: Regression and save migration across versions
+B5-A4-08,A patch fixes a bug that let Frank skip a debt. Do old saves where he skipped it get the debt back?,hunt angle: Regression and save migration across versions
+B5-A4-09,A patch lowers the price of a fare. Does a fare already agreed in an old save keep the old price?,hunt angle: Regression and save migration across versions
+B5-A4-10,"After a patch, does an approved scene from the last version still play the same way for a saved playthrough?",hunt angle: Regression and save migration across versions
+B1-A6-01,"Frank beats the only mechanic, and he goes to the Infirmary for two weeks. Who fixes the cabs while he is away?",hunt angle: Role vacancy and succession
+B1-A6-02,"A loan shark is arrested. What happens to his debtors, his ledger and his muscle when he is in a cell?",hunt angle: Role vacancy and succession
+B1-A6-03,"Frank is jailed overnight. Who answers the Mickey's phone, and who keeps the yard keys?",hunt angle: Role vacancy and succession
+B1-A6-04,"Ron leaves town. Who takes his dock shift, his lodgings and the favours people owed him?",hunt angle: Role vacancy and succession
+B1-A6-05,"Mickey's ledger holds a debt owed by a man who has just died. Who is now liable, and who comes to ask Frank about it?",hunt angle: Role vacancy and succession
+B1-A6-08,"Danny Cammack is arrested. Do his men stay loyal to him, defect to a rival, or come to Frank?",hunt angle: Role vacancy and succession
+B1-A6-09,"Sheila's landlord dies, and the house changes hands. Does she keep her room, and does her rent stay the same?",hunt angle: Role vacancy and succession
+B1-A4-09,"After a load, does Pauline repeat the same greeting, or does her live talk drift to a different sentence with a different tone?",hunt angle: Save and load with live talk
+B1-A3-02,"Ada tells Frank she was at the tea room all Thursday afternoon. The rules have her at the chapel. If Frank asks Pauline, who tells the truth?",hunt angle: Say-do consistency
+B1-A3-03,A witness tells Frank one story about the robbery and tells DS Ellis another. How does the simulation know which one is the lie?,hunt angle: Say-do consistency
+B1-A3-05,Ron says he has not spoken to Danny Cammack in a year. The rules show a meeting last week. Does anyone who saw it say so?,hunt angle: Say-do consistency
+B1-A3-06,"Sheila promises to meet Frank at the ferry landing at noon tomorrow. Her routine takes her elsewhere. Does she turn up, and does she mention why?",hunt angle: Say-do consistency
+B1-A3-08,June says she has lived on Quay Street all her life. The rules say she moved there five years ago. Does anyone call her on it?,hunt angle: Say-do consistency
+B1-A3-09,Pauline says she saw nothing on the night of the robbery. The rules say she looked out of the tea room window. Does she lie to Ellis the same way?,hunt angle: Say-do consistency
+B1-A3-10,Rita claims she lent Mickey fifty pounds. The ledger shows no such loan. What does the town do when Frank checks?,hunt angle: Say-do consistency
+B3-A2-01,"Rita is a witness lying in the Infirmary on the day DS Ellis needs her statement; what does Ellis do, and does the statement count if it is taken at the bed?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-02,"A man held at the police station for a day misses the morning his debt to Frank falls due; is the debt late, and does Frank know why?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-03,"Can a person who is wanted by the police walk into the tea room and order a cup of tea, and does anyone there react?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-04,"If Danny Cammack flees town after a job goes wrong, can he come back, and what state is he in when he does?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-05,"When a person dies in the game, what happens to the debts they owed Frank and the favours in the ledger that mention them?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-06,"A person who has moved away: can Frank still post them a demand, and does a letter ever reach them?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-07,"Can someone go straight from held in a cell to dead without passing through any other state, or is that move blocked?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-08,"If Father Walsh is in hospital on Sunday, who opens the chapel, and does the town notice the gap?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B3-A2-10,"A wanted man is also due to pay Frank on Friday and is hiding at the ferry landing; does his debt keep ticking, and can Frank find him by asking around?","hunt angle: State-transition walk of a person's life states (free, wanted, held, in hospital, fled, dead, moved away)"
+B5-A5-05,"Does Sheila tell a story differently to Ada than she would to Rita, depending on who is listening?",hunt angle: Story recognition and retelling
+B5-A5-07,"If the paper corrects its mistake the next week, does the town believe the correction or the first story?",hunt angle: Story recognition and retelling
+B5-A5-08,Frank hears a rumour about himself that is plainly false. Can he put it right by telling the person who started it?,hunt angle: Story recognition and retelling
+B4-A4-08,"Can I use a long conversation to stall a fare, so that a customer at the ferry landing gives up waiting?",hunt angle: Time inside talk
+B3-C-01,"Frank is mid-fare in the cab with a nervous passenger when Ron phones the office to demand the debt; which of the two does the game let him handle first, and what does the other one do meanwhile?",hunt angle: Two things at once (control)
+B3-C-02,A fire starts at the yard on the same night DS Ellis arrives to ask about the missing ledger page; how does the town cope with both at once?,hunt angle: Two things at once (control)
+B3-C-03,"Two people tell Frank different stories about the same argument at the ferry landing at the same moment; does he hear both, and can he ask each of them about the other?",hunt angle: Two things at once (control)
+B3-C-04,"If Sheila and June both ask Frank for a favour on the same afternoon and he can only do one, what does the one he refuses think of him?",hunt angle: Two things at once (control)
+B3-C-05,"While Frank is held in the cell overnight, a debt falls due and a witness leaves town; which of those does the game track, and does he learn about both when he is out?",hunt angle: Two things at once (control)
+B3-C-08,"Can Frank be at a county court hearing and at the dock gate at the same time through a friend standing in for him, or is he in only one place?",hunt angle: Two things at once (control)
+B3-C-09,"If two different jobs for two crooks both need the cab on the same night, how does the game tell Frank, and does it punish him whichever he picks?",hunt angle: Two things at once (control)
+B3-C-10,"What happens when a new kind of event the rules have not seen before happens, for example a power cut hits the whole Hook while a fight is under way and the police are on their way?",hunt angle: Two things at once (control)
+B1-A1-01,"A docker on the quay tells Frank his cousin runs a lock-up on Tanner's Row. If there is no such street, what does Frank find when he drives there?",hunt angle: Unprompted confabulation
+B1-A1-03,"Ron tells Frank the ferry landing used to have a night watchman called Old Gerry. Frank goes looking for him. Is there anyone to find, and who else in town has heard of him?",hunt angle: Unprompted confabulation
+B1-A1-04,Sheila names a price of forty pounds for a van's worth of copper and says the fence always pays it. Does Frank get that price if he turns up with the copper?,hunt angle: Unprompted confabulation
+B1-A1-05,"June says a priest was beaten behind the chapel in 1987. Frank repeats it to Father Walsh. Does Walsh agree, deny it, or does the town have no record of it?",hunt angle: Unprompted confabulation
+B1-A1-08,"Darren says a lorry firm called Harker's Haulage owes Mickey's two hundred pounds, and Frank goes to collect. What happens if Harker's is not in the ledger?",hunt angle: Unprompted confabulation
+B1-A1-09,"An AI person says Frank was seen at the dock gate last Tuesday. Frank was driving fares across town. Does anyone else now believe it, and can DS Ellis use it?",hunt angle: Unprompted confabulation
+B1-A5-02,"A robbery happens across the Hook while Frank drives a fare at the far end. Do its witnesses, timing and loot match what they would be if Frank stood there?",hunt angle: Watched against unwatched
+B1-A5-05,"While Frank is in the cab office, a fight starts outside the chapel. Do the witnesses recall it, and can Ellis question them later?",hunt angle: Watched against unwatched
+B1-A5-06,"Frank is asleep when a debt comes due for Mickey's. Does the debtor pay or default, and does the result differ from when Frank is watching?",hunt angle: Watched against unwatched
+B1-A5-09,"A constable's patrol passes the quay while Frank is not there. Does he notice the unlocked gate, and does he report it?",hunt angle: Watched against unwatched

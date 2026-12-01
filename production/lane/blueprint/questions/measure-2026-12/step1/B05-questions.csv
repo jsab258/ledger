@@ -1,0 +1,99 @@
+id,question,lens
+N-GTA04,Can Frank swap number plates between two cars in a lock-up and then drive past a constable who is looking for the first plate?,"GTA veteran ; also asked as N-DET50 (retired 1990 detective), N-STR34 (streamer)"
+N-GTA06,What happens if Frank drives a minicab with a bleeding passenger in the back and a patrol car pulls alongside?,GTA veteran
+N-GTA07,"Can Frank mount the pavement to escape a chase, and will pedestrians he scatters remember his face and the cab's livery?",GTA veteran
+N-GTA08,"Can Frank hit a lamp post hard enough to cripple the cab, and will his own drivers refuse to take it out until it is fixed?",GTA veteran
+N-GTA12,Can Frank hotwire a van at the docks and drive it into a warehouse yard without the night watchman challenging him?,GTA veteran
+N-GTA23,What happens if Frank leaves a body in the boot of a minicab and a mechanic is asked to look at the car the next day?,GTA veteran
+N-GTA24,"Can Frank steal a police panda car while the constables are inside a house, and what happens when he drives it into the Hook?",GTA veteran
+N-GTA30,"Can Frank break into a tobacconist's through the roof, and does the alarm bell bring neighbours to their windows?",GTA veteran
+N-GTA37,Can Frank use a stolen lorry to block the dock road and stop a rival's delivery from reaching the warehouse?,GTA veteran
+N-GTA38,"What happens if Frank drives a getaway car and one of his crew sits in the back wounded and panicking, and the wounded man begs him to stop at a doctor's?",GTA veteran
+N-GTA41,"Can Frank hijack a delivery lorry on the road to the docks, take the load to the lock-up, and sell it on over several days without being traced?",GTA veteran
+N-GTA42,What happens if Frank speeds through the market in the cab on a Saturday and the traders hurl things at him afterwards whenever he passes?,GTA veteran
+N-GTA46,What happens if Frank steals the car of a local councillor and finds papers in the glove box that he can later use as leverage?,GTA veteran
+N-GTA47,"Can Frank tail a rival's car at night with the headlights off through the Hook, and will the rival's driver notice and take a different route?",GTA veteran
+N-GTA48,"Can Frank park the cab across a side street to trap a patrol car in the alley behind the cafe, and what do the constables do?",GTA veteran
+N-GTA49,"What happens if Frank smashes through a level crossing barrier ahead of a goods train to lose a chase, and the signalman reports the cab?",GTA veteran
+N-GTA51,"Can Frank take a cab full of paying passengers on a wild chase by accident, and will they complain, panic, or demand to be let out?",GTA veteran
+N-ROL02,"What happens if Frank gets soaked in a November downpour on the docks and then sits in the cab for hours without changing, does he catch a cold and cough through conversations?",KCD2 and RDR2 roleplayer
+N-ROL10,"Can Frank wash his own shirts in the bath and hang them on a line across the back yard to dry, and what happens if it rains?",KCD2 and RDR2 roleplayer
+N-ROL34,"Can Frank grow a moustache over a few weeks and have the town react to the change in his face, including the police who have his description?",KCD2 and RDR2 roleplayer
+N-ROL38,"Can Frank join the dockers queuing for the early shift at the gate and work an honest day to earn local respect, then return to the office tired and filthy?",KCD2 and RDR2 roleplayer
+N-ROL39,What happens if Frank offers a cigarette to a nervous witness before asking a question and does she open up more than if he had just demanded?,KCD2 and RDR2 roleplayer
+N-ROL41,"Can Frank repair a broken window at the cafe himself on a Sunday morning because he knocked it out in a scuffle, and have the owner forgive him?",KCD2 and RDR2 roleplayer
+N-LOC44,Can Frank sit in the transport cafe by the docks with a mug of strong tea and a bacon roll and get the lorry drivers to talk about a cargo gone astray?,1990 port-town local
+N-LOC45,"What happens if Frank is seen parked for an hour outside the closed social hall on the estate, and rumours start about what he was waiting for?",1990 port-town local (reworded: content rule)
+N-LOC51,"Can Frank get a seasonal job for a cousin at the sorting office in December, and does the cousin start passing information about parcels?",1990 port-town local
+N-SPE26,Can Frank climb onto a warehouse roof and drop down inside to skip a locked gate and a guard who never looks up?,speedrunner and exploiter
+N-SPE27,"Can Frank drive a minicab through the market on a Saturday to lose a police car, and do the stall holders remember the cab afterwards?",speedrunner and exploiter
+N-SPE50,"What happens if Frank sets fire to a rival's lock-up late at night but leaves a burning rag in the wrong place, and can the fire brigade work out it was started on purpose?",speedrunner and exploiter
+N-BRE14,Can Frank hide a body in the boot of a parked car and then sell the car to a dealer on the Hook?,breaker
+N-BRE21,Can Frank drive a minicab the wrong way round the one-way system for twenty minutes without being stopped?,breaker
+N-BRE22,What happens if Frank parks all of Mickey's cabs nose to tail across the only road into the docks?,breaker
+N-BRE24,What happens if Frank leaves a lit cigarette on the sofa in a stranger's flat and walks out?,breaker
+N-BRE25,Can Frank set fire to the minicab office with himself inside and still talk his way out of it with the fire brigade?,breaker
+N-BRE36,Can Frank walk into the back room of the butcher's shop and lock the door behind him from the inside?,breaker
+N-BRE40,Can Frank take a bath in the public washroom on the dock and leave his clothes outside for someone to steal?,breaker
+N-BRE47,What happens if Frank drives the cab into a shop window on purpose and then offers the owner cash on the spot?,breaker ; also asked as N-STR26 (streamer)
+N-BRE49,What happens if Frank abandons his cab with the engine running in the middle of a zebra crossing and walks off?,breaker
+N-STR03,Can Frank lead a police car chase into the docks and lose it by driving through an open warehouse and out the other side?,streamer
+N-STR15,Can Frank get a dock foreman to give him a lift on a forklift to escape a pursuing rival?,streamer
+N-STR19,"Can Frank dress his driver as a road worker, shut a road with cones, and divert a rival's delivery van down a side street?",streamer
+N-STR38,What happens if Frank sets off a car alarm in front of a rival's flat every night for a week?,streamer
+N-STR39,"Can Frank take the keys from a stranger who looks too ill to drive, and will the stranger or the town thank him for it?",streamer
+N-STR41,What happens if Frank challenges the town's hardest man to a race through the back streets in two stolen cars?,streamer
+N-STR45,Can Frank get an old woman on a mobility scooter to block a gang's getaway car in a narrow lane?,streamer
+N-STR47,Can Frank tow a rival's broken-down car to the police pound and report it as abandoned?,streamer
+N-EXP01,"Can Frank climb the fire escape behind the launderette at night, cross the rooftops of three terraced houses, and drop into a yard he was never meant to see?",explorer and completionist
+N-EXP02,What happens if Frank forces the padlock on the cellar door under the butcher's shop and finds the old bomb-damage tunnel leading to the docks?,explorer and completionist
+N-EXP03,Can Frank wait at the dock gates at 3am and see which crane driver lets a van through without a pass?,explorer and completionist
+N-EXP04,"Can Frank pick up a half-burned letter from a bin behind the council offices, piece it together, and use it on the person it names?",explorer and completionist
+N-EXP07,"Can Frank find every key on his uncle's key ring by trying them in doors around the Hook, and does each one open something different?",explorer and completionist
+N-EXP08,Can Frank climb onto the roof of the Hook's cinema and watch the street below through the ventilation grille without being noticed?,explorer and completionist
+N-EXP09,"What happens if Frank knocks on the door of a house with the curtains always drawn, and keeps coming back until someone answers?",explorer and completionist
+N-EXP11,Can Frank break into the closed-down picture house and find what the projectionist left behind in the booth?,explorer and completionist
+N-EXP13,Can Frank collect every issue of the local paper's Thursday edition from the newsagent and spot a story that changed between editions?,explorer and completionist
+N-EXP16,Can Frank follow the tide tables in the harbourmaster's hut and discover which night the low water exposes the old slipway?,explorer and completionist
+N-EXP17,"Can Frank find a loose brick in the wall of the allotments, pull out a tin, and trace the person who hid it?",explorer and completionist
+N-EXP18,Can Frank pick the lock of the vicar's vestry and read the parish register for names that no longer live in the Hook?,explorer and completionist
+N-EXP20,"Can Frank search a dead man's flat before the landlady clears it, and keep what he finds without the police hearing?",explorer and completionist
+N-EXP22,What happens if Frank stands in the phone box on Quay Street every evening at the same hour and answers when it rings?,explorer and completionist
+N-EXP23,"Can Frank get into the lock-up garage that his uncle paid rent on for years, and what has been left in the dark corner under the tarpaulin?",explorer and completionist
+N-EXP24,"Can Frank read the names scratched into the cell wall at the police station during a night in the cells, and find one he recognises?",explorer and completionist
+N-EXP25,Can Frank take a night shift on the docks as a casual labourer and see what the other men carry out in their lunch tins?,explorer and completionist
+N-EXP26,Can Frank talk his way into the bus depot's lost property office and look through what has gone unclaimed since 1985?,explorer and completionist
+N-EXP27,What happens if Frank finds the café owner's hidden stash of old photographs and shows one to a person who is in it?,explorer and completionist
+N-EXP28,"Can Frank cut through the railway embankment fence at night, walk the disused line, and find the signal box someone has been living in?",explorer and completionist
+N-EXP29,"Can Frank buy every newspaper, bus ticket and cigarette card dropped by a stranger, and piece together where that man has been?",explorer and completionist
+N-EXP30,"Can Frank use a stolen library card to borrow the local history book that has been out for three years, and track down who still has it?",explorer and completionist
+N-EXP31,What happens if Frank visits the cemetery at dusk and finds fresh flowers on a grave that should have been forgotten?,explorer and completionist
+N-EXP32,"Can Frank work out the pattern in the numbers chalked on the back wall of the cold store, and match it to a delivery schedule?",explorer and completionist
+N-EXP35,What happens if Frank climbs into the loft of Mickey's office and finds boxes of dispatch books going back thirty years?,explorer and completionist
+N-EXP36,Can Frank go through the dispatch books and find the one fare that his uncle logged but never explained?,explorer and completionist
+N-EXP37,Can Frank leave a coded note under a stone for a contact and check the next morning whether it has been picked up and answered?,explorer and completionist
+N-EXP39,"What happens if Frank opens the locked back room of the social club and finds the trophies, ledgers and photographs of a gang that no longer exists?",explorer and completionist
+N-EXP44,Can Frank climb through the skylight of the empty bank on the high street and find the safe deposit boxes nobody ever claimed?,explorer and completionist
+N-EXP45,Can Frank collect every matchbook left in the Hook's cafes and use the printed addresses to find the one place nobody mentions?,explorer and completionist
+N-EXP47,"What happens if Frank breaks into the undertaker's after hours and looks at the book of who has been buried, and who was paid for?",explorer and completionist
+N-EXP49,Can Frank take the bin lorry's route at 5am with the crew and discover what the lads dig out of the skips and sell on?,explorer and completionist
+N-EXP50,Can Frank find a map drawn inside a cigarette packet and follow it to a hiding place under the old tram shed floor?,explorer and completionist
+W-Q027,Can Frank run a constable down with the car?,what-if Q027 (matrix)
+W-Q028,Can Frank run down a patrol car crew or ram the patrol car?,what-if Q028 (matrix; outside:Sleeping Dogs)
+W-Q057,Can Frank swap to another car to lose a car chase?,what-if Q057 (outside:GTA V)
+W-Q058,Does a respray or new plates clear a noted plate?,what-if Q058 (outside:GTA IV)
+W-Q138,"What happens to the car if a body was in its boot (blood, a search)?",what-if Q138 (matrix)
+W-Q146,"Can Frank burn a car or a house, and can fire spread?",what-if Q146 (matrix)
+W-Q151,What if Frank runs someone down and stays to help: is he still charged?,what-if Q151 (matrix)
+W-Q152,Can Frank knock down a rival head with the car on purpose?,what-if Q152 (matrix)
+W-Q155,Can Frank drive fares while wanted or with a body in the boot?,what-if Q155 (edge)
+W-Q197,"Is just being somewhere forbidden a crime (the docks at night, the cold store, a back yard)?",what-if Q197 (outside:Hitman)
+B-33,Does the game show this: Rain soaks your coat darker and it stays damp indoors,fifty BLIND-50 #33
+B-34,"Does the game show this: October light: low sun at four, dark by six, sodium lamps",fifty BLIND-50 #34
+B-36,Does the game show this: Puddles reflect the chip shop sign and ripple when a bus passes,fifty BLIND-50 #36
+B-37,"Does the game show this: Phone boxes take 10p and 20p, the pips go, some take only cards",fifty BLIND-50 #37
+B-39,Does the game show this: Radios play period-style pop and bulletins on the poll tax and the shipping forecast,fifty BLIND-50 #39
+B-40,Does the game show this: Teletext flickers on shop window televisions,fifty BLIND-50 #40
+B-41,"Does the game show this: Poll-tax posters torn, rained on and pasted over as the weeks go",fifty BLIND-50 #41
+B-42,Does the game show this: Ships come and go on a real schedule,fifty BLIND-50 #42
+T-CC07,"Can I use a cab as a weapon by opening the door into someone on the pavement, and is that treated as an assault, an accident or a crash?",combat TESTS CLEAN-20.md C07

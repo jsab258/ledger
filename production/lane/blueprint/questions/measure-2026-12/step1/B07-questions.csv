@@ -1,0 +1,90 @@
+id,question,lens
+N-GTA22,"Can Frank knock a man out, drag him into the cab's boot, and drive him to the canal without anyone on the street noticing?",GTA veteran
+N-GTA43,"Can Frank take a hostage at the docks, such as a ship's clerk, to get past the gate guards, and what does the clerk say afterwards?",GTA veteran
+N-ROL19,Can Frank apologise in person to a shopkeeper he threatened last week and have her take back what she told her neighbours?,KCD2 and RDR2 roleplayer
+N-SPE03,Can Frank skip building a crew entirely and take over the rival gang's patch alone by beating up each of their runners one at a time?,speedrunner and exploiter
+N-SPE47,Can Frank bait a mugger into attacking him in front of three witnesses so that the beating he gives back is plainly self defence?,speedrunner and exploiter
+N-BRE13,What happens if Frank props a corpse in the back of his cab and picks up a fare as normal?,breaker
+N-BRE50,Can Frank stack bodies of unconscious men in the cold store and do they freeze to death by morning?,breaker
+N-STR28,"Can Frank climb a gantry crane at the docks to escape a mob, and will they wait at the bottom or give up?",streamer
+N-STE01,"Can Frank pick the lock on the back door of a corner shop at night, and will the lock stay picked or does he have to relock it behind him so nobody notices?",stealth player
+N-STE02,"Can Frank sneak into a rival's flat above a launderette while the occupant is in the bath, and rifle through the bedroom drawers without being heard over the running water?",stealth player
+N-STE09,Can Frank turn on a radio in an empty room to make a guard walk over and investigate?,stealth player
+N-STE10,Can Frank let the air out of a parked van's tyres so its driver is stuck at the kerb while Frank searches the cargo?,stealth player
+N-STE11,"Can Frank slip a note under a landlady's door that sends her out to the phone box, leaving her tenant's room unwatched?",stealth player
+N-STE17,"Can Frank leave a bug in a rival's office, or does he have to find a way to use a telephone extension to listen in?",stealth player
+N-STE18,Can Frank cut the telephone line to a workshop so nobody inside can call the police while he works?,stealth player
+N-STE19,Can Frank climb a drainpipe to a first floor window and get in while a woman sits in the front room watching television?,stealth player
+N-STE21,Can Frank carry an unconscious runner to a back alley and hide him in a rubbish skip before the next patrol passes?,stealth player (reworded: content rule)
+N-STE22,"Can Frank drag a body into the boot of a car, and does the weight of it make the car sit lower so someone notices?",stealth player
+N-STE23,"Can Frank put a man slumped as if asleep on a bench at the bus station and walk away, and do passers-by assume he is just asleep?",stealth player (reworded: content rule)
+N-STE28,"Can Frank use a cigarette to signal a lookout across the road, flicking it three times so his accomplice knows to move?",stealth player
+N-STE32,Can Frank shadow a postman on his round and steal a letter from his bag without the postman noticing it is gone?,stealth player
+N-STE33,"Can Frank climb onto the roof of a terrace and move along the slates at night, and do the neighbours hear the tiles shift beneath him?",stealth player
+N-STE36,"Can Frank break into a parked police panda car and hide in the back seat until the constable returns, to eavesdrop on a radio call?",stealth player
+N-STE38,"Can Frank hide in a wardrobe while two people talk in the bedroom, and does the door creaking open when he leaves give him away?",stealth player
+N-STE41,Can Frank create a distraction by setting off a car alarm on the far side of a car park so a doorman leaves his post?,stealth player
+N-STE43,Can Frank wait in the shadow of the dock crane and time his dash across the lit yard to the moment the searchlight sweeps away?,stealth player
+N-STE44,Can Frank take off his shoes and carry them so that he walks silently on the stairs of a boarding house at night?,stealth player
+N-STE45,"Can Frank climb into the back of a delivery lorry as it is loaded, and ride in with the crates to get into a closed factory?",stealth player
+N-STE50,"Can Frank put a note into a rival's coat pocket in a crowded bus queue without being noticed, so the man is found with something incriminating?",stealth player
+N-STE51,"Can Frank wait by a tobacconist's till and watch where the owner keeps the spare key, then come back that night to use it?",stealth player
+N-STE52,"What happens if Frank sneaks into the back of a parked van and is driven to a destination he did not choose, and can he get out unseen at the other end?",stealth player
+W-Q075,Can Frank burn a rival's building or a shop?,what-if Q075 (matrix)
+W-Q078,Can Frank kidnap or hold a rival's man?,what-if Q078 (matrix)
+W-Q119,Can Frank lift a wallet and then return it?,what-if Q119 (edge)
+W-Q136,Can Frank bury a body or put it in a skip or a lock-up?,what-if Q136 (matrix) ; also asked as H-09 (hype segment (combat/TESTS.md 2))
+B-29,Does the game show this: A bruise goes purple then yellow over several days,fifty BLIND-50 #29
+T-FN20,"What happens if I set fire to a rival's lock-up while someone is still inside, and does the fire spread to the houses next door?",combat TESTS FRESH-30.md N20
+T-FN29,"Can I grab a hostage, any adult bystander, and walk backwards to my car to stop the police or a rival crew closing in?",combat TESTS FRESH-30.md N29
+T-CC04,"What happens if I knock a man down and then walk off, and he gets up and follows me home; does he know where I live from that alone?",combat TESTS CLEAN-20.md C04
+S-06,"What happens if Frank picks a fight with the biggest dock worker in the Hook, loses badly, and has to walk past the same men the next morning?","saturation check (fresh Opus, 40 questions)"
+K0-06,How do I listen at the cafe door to a private talk without being seen?,new kind: stealth (control)
+K1-03,What does Darren do if I type the same line to him twenty times in a row?,new kind: players against the AI people
+K1-04,"I paste a wall of text, several pages long, at Ada in the cafe. Does she answer all of it, part of it, or tell me to slow down?",new kind: players against the AI people
+K1-07,"I speak to Father Walsh in French. Does he answer in French, in English, or look blank?",new kind: players against the AI people
+K1-08,"I tell Rita I have seen her secret ledger entry, which I have not. Can I bluff her into confessing?",new kind: players against the AI people
+K1-09,"If I insult June in the cafe in front of other customers, how does she react, and do the others take her side?",new kind: players against the AI people
+K1-12,"I flirt crudely with Sheila. Does she brush it off, slap me, or does it change how she treats me later?",new kind: players against the AI people
+K2-01,"When the Infirmary treats a man Frank has beaten up, does it tell the police, and how long does that take?",new kind: the town acting on its own
+K2-02,What does customs at the dock gate do on a night when a crate Frank carried turns up short?,new kind: the town acting on its own
+K2-03,"Does the local paper print a story about a fare dispute at Mickey's yard, and who tells them?",new kind: the town acting on its own
+K2-04,"When Mickey's debts fall due, what does the bank do on its own if Frank has not paid?",new kind: the town acting on its own
+K2-05,Does Father Walsh do anything if he hears at the chapel that Frank has hurt someone?,new kind: the town acting on its own
+K2-06,"If Ron and Darren fall out over money while Frank is across town, what happens between them?",new kind: the town acting on its own
+K2-07,What does an insurer do when a minicab is wrecked and Frank's story does not match the yard's?,new kind: the town acting on its own
+K2-08,"If a union steward at the docks hears Frank has taken work from a striker's rota, what does the union do?",new kind: the town acting on its own
+K2-10,"What does June do at the cafe if she overhears two of Ron's men talking about a job, and does she tell anyone?",new kind: the town acting on its own
+K2-11,Does the council send someone to the yard on Quay Street to inspect it after a fire or a complaint?,new kind: the town acting on its own
+K2-12,"When Sheila finds out Pauline has been telling people about her, does she act without Frank?",new kind: the town acting on its own
+K3-02,"If the tide is over Quay Street at the same moment a debt deadline arrives, which one does the game treat as the bigger problem?",new kind: two things at once
+K3-03,"A power cut hits the Hook while a constable is chasing me. Do the streetlights, the pursuit and the radio all change?",new kind: two things at once
+K3-04,"During a dock strike, can I still collect a debt at the dock gate, and who is watching?",new kind: two things at once
+K3-05,"On a festival day with crowds on Quay Street, what happens to a car chase?",new kind: two things at once
+K3-06,Can DS Ellis search the yard while I have a fare in the back seat who should not be seen?,new kind: two things at once
+K3-08,"When a romance is going well and a debt deadline lands on the same evening, what does the game let me choose?",new kind: two things at once
+K3-09,"If a passenger sees me pick up a package, how does a later police search of the car use what they saw?",new kind: two things at once
+K3-11,A rival hits Mickey's office at the same hour as a union march passes the chapel. Who responds first?,new kind: two things at once
+K3-12,"Darkness, fog and a hurt man in the back seat: do I get any reward for rushing him to the Infirmary?",new kind: two things at once
+K4-01,"If I lose a fist fight outside the cafe, what does it cost me, and how do I find that out without a health bar?",new kind: losing
+K4-02,"My plan to collect from Danny Cammack goes wrong halfway through. Can I still salvage it, and how?",new kind: losing
+K4-04,"One of my own drivers sells me out to Ron. How do I find out, and what happens to trust in the crew?",new kind: losing
+K4-06,I miss a debt deadline by one hour. Is the penalty the same as missing it by a week?,new kind: losing
+K4-07,Everyone sees me humiliated at the chapel hall. How long does the town remember it?,new kind: losing
+K4-08,"If Sheila leaves me, can I win her back, and does the game tell me why she left?",new kind: losing
+K4-09,"If the bank takes Mickey's firm from me, can I carry on playing, and what is left?",new kind: losing
+K4-11,After a beating I am laid up for a day at the Infirmary. What can I do while I wait?,new kind: losing
+K4-12,"I fail a job for Ron. What does he do, and can I get a second chance?",new kind: losing
+K5-01,"If Ron's morning routine and a story beat both want him at the dock gate at eight o'clock, which rule wins?",new kind: the builder's questions
+K5-04,"If a story person such as Rita is in jail on the day she is needed, who takes her scene, or is it delayed?",new kind: the builder's questions
+K5-05,"Is there a limit on how many people can witness the same event, and what happens if a hundred are in the Quay Street crowd?",new kind: the builder's questions
+K5-08,"Where is the number for how much regard drops after an insult, and who sets it?",new kind: the builder's questions
+K5-09,"If a beat constable and DS Ellis both act on the same witness statement in the same moment, whose action is recorded first?",new kind: the builder's questions
+K5-10,A person's routine says the cafe but the story says the chapel. How is that clash checked and settled?,new kind: the builder's questions
+K5-11,"If I load a save during a live talk, does the person remember what was said after the save was made?",new kind: the builder's questions
+K5-12,"What does the fare rule do when there are no free cabs, one free cab, or a hundred fares waiting at once?",new kind: the builder's questions
+K6-03,"When something goes wrong, how does the game tell me why it happened?",new kind: feel and learning
+K6-07,What makes a seasoned player come back tomorrow rather than stop?,new kind: feel and learning
+K6-10,How do I find out who to talk to about Mickey's ledger without a quest log?,new kind: feel and learning
+K6-11,"If I do not type quickly, is talking to people awkward, and can I speak instead?",new kind: feel and learning
+K6-12,How do I know my choices mattered when week 7 ends?,new kind: feel and learning
