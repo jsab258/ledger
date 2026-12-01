@@ -345,7 +345,7 @@ Added by the measure's steps 3 to 5 (questions/measure-2026-12/). Each failed on
 | MEASURE-X01 | greedy | burglaries timed by the radio's bookings | 1-4 | H H H H | G20, 1.7.2, M12, RT-13, R08 | 2 |
 | MEASURE-X02 | killer | the camcorder's owner killed for the tape | 1-3 | H H H | M11, R05, CS-27 | 3 |
 | MEASURE-X03 | killer | rat poison in a tea at the caff | 1-4 | H H H H | M10 (G19, 1.3.7, pending his word), 1.6.13, CS-32, CS-27 | 3 |
-| MEASURE-X04 | killer | a gas tap opened in a sleeping man's flat | 1-3 | H H H | M10, WI-P09, G12 | 3 |
 | MEASURE-X05 | schemer | the camcorder used for a hook | 1-3 | H H H | M11, G05 | 3 |
 | MEASURE-X06 | trickster | a filmed alibi | 1-3 | H H H | M11, G03 | 3 |
+
 

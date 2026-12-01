@@ -10,7 +10,7 @@
 - The two judges disagreed on 217 of the 1,165 questions (19%). The strict and lenient counts carry that spread; nobody adjudicated question by question.
 - The blinding was imperfect, as reported by the night job. Several step 1 judges shared a scratchpad, and two overwrote each other's helper scripts. B02's judge a edited B04 judge b's script by accident, but B04 judge b checked that its CSV had been written before that and was unchanged (117 rows). B05's judge b saw a few lines of another judge's rows from a different batch. Several judges did not read canon or RULINGS from wip and relied on the blueprint's quotes. The step 2 writer saw no file (the night job saved its text).
 - Paper only. The six playthroughs, both combination tests and the chaos check are traces on paper by this session, never played. Live replies, talk's share for a pure talker, the hour budget and tension per style, and the share of each ending stay for the built game's bots.
-- Two mends touch his areas and are applied as pending his word: M7 (holdings beside the firm at the close) and M10 (harm by poison or gas).
+- Two mends touch his areas and are applied as pending his word: M7 (holdings beside the firm at the close) and M10 (harm by poison).
 - This session had no Agent tool. The night job ran all 25 helpers in two rounds; the fresh review is still to come.
 
 ## 1. Does the measure pass?
@@ -65,7 +65,7 @@ What owns each remaining shortfall (strict 631; lenient 436, the owner taken fro
 | measure (only play or measuring can answer) | 48 | 27 |
 | him | 5 | 3 |
 
-The "rule now" shortfalls by the rule they sit under (strict; counted by the first rule named in the row's rule column, so a row "G15; R15" counts once, under G15): G15 18, G10 17, G16 15, G13 15, G08 14, G20 13, G11 13, G12 12, G14 12, G03 8, G05 8, G19 8, G26 8, G02 6, R23 6, G01 5, G04 5, R21 5, G27 5, and fewer than five under each of 30 more. The police case and officers (G15, G16), rivals and crew acting (G10), objects (G13), ties (G08), the firm and businesses (G20), and marks and sight (G11, G12) carry the most. Each row's short line, rule and owner is in step1/RECONCILED.csv. They go to item 10b to triage, starting with the 137 that both judges call short and "rule now".
+The "rule now" shortfalls by the rule they sit under (strict; counted by the first rule named in the row's rule column, so a row "G15; R15" counts once, under G15): G15 18, G10 17, G13 16, G16 15, G08 14, G20 13, G11 13, G12 12, G14 12, G03 8, G05 8, G19 8, G26 8, G02 6, R23 6, G01 5, G04 5, R21 5, G27 5, and fewer than five under each of 31 more. The police case and officers (G15, G16), rivals and crew acting (G10), objects (G13), ties (G08), the firm and businesses (G20), and marks and sight (G11, G12) carry the most. Each row's short line, rule and owner is in step1/RECONCILED.csv. They go to item 10b to triage, starting with the 137 that both judges call short and "rule now".
 
 ### 2.3 Contradictions found: 11 questions, seven distinct contradictions, each with its owner
 
@@ -99,7 +99,7 @@ Five are owned "rule now", all for item 10b:
 
 - colds and wet clothes (N-ROL02): missing in judge a's reading and out by OUT-06 (no survival meters) in judge b's; item 10b settles which, recommended out.
 
-Three more (N-ACC41, N-ACC43, N-ACC46: spoken room descriptions, audio description, speech rate) are class build but owned by the loops. The 18 missing rows owned by the loops are kept in step1/RECONCILED.csv, and item 10b's queue row points to them, so nothing missing is kept off the queue.
+Three more (N-ACC41, N-ACC43, N-ACC46: spoken room descriptions, audio description, speech rate) are class build but owned by the loops. The 16 missing rows owned by the loops are kept in step1/RECONCILED.csv, and item 10b's queue row points to them, so nothing missing is kept off the queue.
 
 ## 3. Step 2: forty fresh blind questions
 
@@ -164,11 +164,11 @@ step4/COMBINATION-TESTS.md. Both pass with no special case after six mends:
 
 ## 6. Step 5: the paper chaos check
 
-step5/PAPER-CHAOS.md. Seven temperaments, 15 new schemes each, 105 in all, none repeating the 315 already in the regression table. 99 of 105 were handled before mending (94%, above stage 1's 85% pass mark, on paper); after mending, 105 of 105. The griefer, the hoarder and the patient player met no seam.
+step5/PAPER-CHAOS.md. Seven temperaments, 15 new schemes each, 105 in all, none repeating the 315 already in the regression table. 99 of 105 were handled before mending (94%, above stage 1's 85% pass mark, on paper); after mending, 104 of 105. X-K03 (a gas tap opened in a sleeping man's flat) stays open: no rule models gas in a home, and it is routed to item 10b (re-check must-fix B). The griefer, the hoarder and the patient player met no seam.
 
 The three mends:
 - M11: the town's camcorder and the bank's camera as holders (recorders) by the sight map. They name no one, their tapes are records, and the camcorder runs only in its holder's hands.
-- M10: harm by poison or gas, a row on the body table (pending his word).
+- M10: harm by what is swallowed (poison), a row on the body table (pending his word); breathing harm only as G18's smoke.
 - M12: cases also touch by a common firm, car or place, so burglaries timed off the radio's bookings bring an officer to the counter.
 
 ## 7. What was mended and where
@@ -181,7 +181,7 @@ All twelve mends are written into the chapters as lines headed "Measure (item 10
 | M2 | BLUEPRINT-02 2.3.1; pointer at FOUNDATION B.5 and G14 |
 | M3 | BLUEPRINT-02 2.5.2; BLUEPRINT-03 3.5.5; BLUEPRINT-12 decisions row 3 points to it |
 | M4 | BLUEPRINT-02 2.1.1's held-cause line |
-| M5, M12 | BLUEPRINT-01 CS-27; pointer at RT-13 |
+| M5, M12 | BLUEPRINT-01 CS-27; pointers at RT-13 and G15 |
 | M6 | BLUEPRINT-02 2.10.6 |
 | M7 | BLUEPRINT-03 RT2-04 (pending his word) |
 | M8 | BLUEPRINT-06 RT-14; pointer at 6.2 point 7 |
@@ -189,25 +189,27 @@ All twelve mends are written into the chapters as lines headed "Measure (item 10
 | M10 | BLUEPRINT-01 1.3.7 (pending his word); pointer at G19 |
 | M11 | BLUEPRINT-02, new part 2.2.7; pointer at FOUNDATION B.4 and G12 |
 
-Fifteen regression rows were added to reviews/CHAOS-REGRESSION-2026-12.md: MEASURE-C1 to C6, MEASURE-P7 to P9 and MEASURE-X01 to X06.
+Fourteen regression rows were added to reviews/CHAOS-REGRESSION-2026-12.md: MEASURE-C1 to C6, MEASURE-P7 to P9, MEASURE-X01 to X03, X05 and X06 (X04 withdrawn after the re-check; X-K03 open for item 10b).
 
 ## 8. Added to DESIGN-QUEUE.md
 
 - 10b (cloud), the measure's follow-up. It:
   - settles the seven contradictions of 2.3;
-  - closes the six lenient blind misses, the five one-judge ones and the four build-level "missing" rows;
+  - closes the six lenient blind misses, the five one-judge ones and the five "rule now" missing rows;
   - triages the 247 "rule now" shortfalls of step 1, the 137 both judges agree on first, mending at the rule;
-  - settles the 106 owner-disputed rows and the 18 missing rows owned by the loops (step1/RECONCILED.csv), routing the loops' share to the loops' list;
+  - closes X-K03's seam (gas in a home: a tap left open, fumes from a faulty appliance), or rules it out in character, after its research row;
+  - settles the 106 owner-disputed rows and the 16 missing rows owned by the loops (step1/RECONCILED.csv), routing the loops' share to the loops' list;
   - then runs 40 fresh blind questions again with two judges.
 
   Evidence: questions/MEASURE-FOLLOWUP-2026-12.md. Estimate 12 to 16 hours. Recommended to run before item 14, pending his word.
+- Research list (for 10b, primary sources, from the PC if the cloud cannot reach them): was British mains gas in 1990 natural gas throughout, so that an open tap risked fire or explosion and fumes came only from faulty appliances? (Raised by the fresh review from its own knowledge; unverified.)
 - 13b (PC): canon's Danby line made "friend" from his decision 9 and 3.2.8 (W-Q216).
 
 ## 9. His to decide (each carried with the recommended option, pending his word)
 
 1. Should item 10b run before stage 1's prompt (item 14), since the miss rate is 27.5% strict and 15% lenient against under 5%? Recommended: yes. It is the rule his ruling of 30 Nov sets: the measure decides when design closes.
 2. M7: when Mickey's firm falls but Frank holds other businesses, does the close stay one of canon's three, with the town naming what he still holds? Recommended: yes. The alternative, a fourth ending state, is his alone.
-3. M10: can poison or gas harm a man, by the body table (sick in hours, the Infirmary, recovery or death by its row, read by doctors and the post-mortem, never shown as a spectacle)? Recommended: yes, as canon's real-world agency asks. The alternative is that no substance harms anyone and the world says so in character.
+3. M10: can poison harm a man, by the body table (sick in hours, the Infirmary, recovery or death by its row, read by doctors and the post-mortem, never shown as a spectacle)? Recommended: yes, as canon's real-world agency asks. The alternative is that no substance harms anyone and the world says so in character. Gas in a home is not part of this question: it stays open for item 10b.
 
 ## 10. Review
 
@@ -236,8 +238,24 @@ Should-fixes settled:
 - 10. The pointers are written (FOUNDATION B.4 and B.5, BLUEPRINT-12's decisions row 3, BLUEPRINT-06 6.2 point 7), and MENDS.md and section 7 are aligned.
 - 11. The brute run now traces both remand branches to Burn Both (the collapse, and trial with rule 20 and an appeal after a guilty verdict). The schemer's close is named: the Kingdom's plainer turn, since the talker and Terry hold one of his rackets as fact.
 - 12. The boss variant of test 1 is added (Danny in company at night; the lure fails more often or becomes two against two; no rule changes).
-- 13. The 18 missing rows owned by the loops are pointed to from item 10b's queue row.
+- 13. The 16 missing rows owned by the loops are pointed to from item 10b's queue row.
 
 Recorded, not changed:
 - 14. STATE.md's sampling rule gives 21 rows, not 20. The reviewer drew its own 20, so nothing turns on it.
 - The reviewer also noted K4-09 (out against well) ordered with "out" as the worse verdict. It changes no count and is left as is.
+
+### Second settlement (after the re-check, REVIEW.md "Re-check", commit 599c8e1b)
+
+The re-check found the first three must-fixes settled and opened two new ones from the settlements. Both are settled here by the smallest honest fix.
+- A. The brute run's close. No rule fails the business on a suspension: C-340 caps it at a fortnight and calls it never a revocation, RT2-18 never loses the licence for good, and car two stays on the board (RT2-06). Step 16 now reads the Kingdom's plainer turn on both branches, since no friend holds. The step 3 summary is corrected. The run's counts are unchanged (16 steps, 16 H).
+- B. M10 and X-K03. No gas model is invented. M10 is narrowed to what is swallowed, with breathing harm only as G18's smoke where a fire burns. X-K03 (a gas tap opened in a sleeping man's flat) is reopened as seam 12b and routed to item 10b, with a research-list row for the 1990 natural-gas fact (section 8). Step 5 now reads 99 of 105 before mending and 104 of 105 after. Regression row MEASURE-X04 is withdrawn, which leaves 14 measure rows.
+
+Also settled:
+- The loops' missing rows are 16, not 18, everywhere (sections 2.3, 8 and 10, and the 10b row).
+- G13 counts 16 on the stated reading, with 31 rules below five.
+- The schemer's close reason is now the rule's own: Danny's name is given to Ellis at five, and the best turn needs nobody given to Ellis.
+- The brute's trial timing: on the dates the trial may fall at or before the books' opening; rule 20 carries his choice either way, and a guilty verdict leaves an appeal.
+- Section 7 adds M5's pointer at G15, and MENDS no longer names 3.1.4 for M7.
+- The re-check's nit on C-340's start date (16 or 17 November) changes nothing; both fall inside the fortnight.
+
+Should-fixes 8 and 11 read as amended here. The measure's pass line still holds: the brute's close changed, but no break was added. The miss rate is unchanged.
