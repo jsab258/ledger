@@ -1,6 +1,6 @@
 # Item 10, the measure: state
 
-AWAITING RE-CHECK (1 Dec 2026; second settlement done after the first re-check, MEASURE-2026-12.md section 10 "Second settlement"). The fresh review (REVIEW.md) failed on 3 must-fixes and 14 should-fixes; all three must-fixes and should-fixes 1 to 13 are settled and recorded in MEASURE-2026-12.md section 10 (14 recorded, no change). Not ticked; no end row yet. A fresh re-checker reads REVIEW.md, MEASURE-2026-12.md section 10, and the changed files (step4/COMBINATION-TESTS.md test 1; step3/SIX-STYLES.md runs 3, 4 and 6; step5/PAPER-CHAOS.md X-K03; step1/RECONCILED.csv owner columns; the measure lines for M1, M3, M8 and M10 in BLUEPRINT-03, -02, -06 and -01; the new pointers in FOUNDATION B.4, B.5, BLUEPRINT-06 6.2 point 7 and BLUEPRINT-12 decisions row 3) and checks each settlement against the review and the blueprint, writing REVIEW-RECHECK.md (PASS or FAIL).
+CLOSED 1 Dec 2026: ticked in DESIGN-QUEUE.md. Fresh review FAIL (3 must-fixes, 14 should-fixes), re-check FAIL (2 new), third check PASS (REVIEW.md); all settled in MEASURE-2026-12.md section 10. End row written. Next unticked cloud item: 10b, then 14 (waits for the PC's measuring rows and the advisor).
 
 Newest allowance reading: 37% at 01:08 (the whole account's).
 

@@ -65,7 +65,7 @@ What owns each remaining shortfall (strict 631; lenient 436, the owner taken fro
 | measure (only play or measuring can answer) | 48 | 27 |
 | him | 5 | 3 |
 
-The "rule now" shortfalls by the rule they sit under (strict; counted by the first rule named in the row's rule column, so a row "G15; R15" counts once, under G15): G15 18, G10 17, G13 16, G16 15, G08 14, G20 13, G11 13, G12 12, G14 12, G03 8, G05 8, G19 8, G26 8, G02 6, R23 6, G01 5, G04 5, R21 5, G27 5, and fewer than five under each of 31 more. The police case and officers (G15, G16), rivals and crew acting (G10), objects (G13), ties (G08), the firm and businesses (G20), and marks and sight (G11, G12) carry the most. Each row's short line, rule and owner is in step1/RECONCILED.csv. They go to item 10b to triage, starting with the 137 that both judges call short and "rule now".
+The "rule now" shortfalls by the rule they sit under (strict; counted by the first rule named in the row's rule column, so a row "G15; R15" counts once, under G15): G15 18, G10 17, G13 16, G16 15, G08 14, G20 13, G11 13, G12 12, G14 12, G03 8, G05 8, G19 8, G26 8, G02 6, R23 6, G01 5, G04 5, R21 5, G27 5, and fewer than five under each of 30 more. The police case and officers (G15, G16), rivals and crew acting (G10), objects (G13), ties (G08), the firm and businesses (G20), and marks and sight (G11, G12) carry the most. Each row's short line, rule and owner is in step1/RECONCILED.csv. They go to item 10b to triage, starting with the 137 that both judges call short and "rule now".
 
 ### 2.3 Contradictions found: 11 questions, seven distinct contradictions, each with its owner
 
@@ -213,6 +213,8 @@ Fourteen regression rows were added to reviews/CHAOS-REGRESSION-2026-12.md: MEAS
 
 ## 10. Review
 
+Three rounds (measure-2026-12/REVIEW.md): the fresh review FAILED with 3 must-fixes and 14 should-fixes, all settled or recorded (below); the re-check FAILED with 2 new must-fixes opened by the settlement (the brute's close; X-K03 passed on G18 without gas), settled in the second settlement (below); the third check PASSED (commit 841b0fb0), its five wording nits fixed in place (should-fixes 8 and 11 edited; G19's pointer and 1.3.7's header on M10; 30 rules below five; PAPER-CHAOS's seam count and X-K03's row; M7's locator "RT2-04, read with 3.1.4").
+
 A fresh Opus 5.5 reviewer, who had seen none of this work, checked the evidence, the two combination traces, the six playthroughs, 20 sampled judgements across all eleven batches and step 2, and the twelve mends as written (measure-2026-12/REVIEW.md). Verdict: FAIL, with three must-fixes and 14 should-fixes, none of which changes the result. All 20 sampled strict verdicts stood, and every count was recomputed and matched except the two corrected below.
 
 Must-fixes, all settled:
@@ -233,10 +235,10 @@ Should-fixes settled:
 - 5. M3's "never forgiven by a head" is dropped. The mark is forgiven only as B.3 rule 5 forgives any mark, so no exception to B.3 is made.
 - 6. M8 is put at parity: the same cap for typed and built promises, with any promise above it disbelieved by G03 whichever way it was made (his ruling of 25 Nov 22:21).
 - 7. M1 now names its pairs (an unattached man and an unattached woman, both adults, by point 2's rule) and says it widens nothing he ruled for Frank.
-- 8. M10's gas is narrowed. An open tap is a fire and explosion risk by G18, and fumes come only from a faulty appliance. 1990 mains gas was natural gas, which the reviewer gave from its own knowledge; it is marked unverified at source for the research list, and X-K03 is reworded to match.
+- 8. M10 is narrowed (as amended after the re-check): what is swallowed only, breathing harm only as G18's smoke where a fire burns; gas in a home is left open for item 10b with a research row on 1990 mains gas (unverified), and X-K03 reopened.
 - 9. Test 1 step 14 now says decision 4 is read by analogy, and names G10 (3) as the rule that carries it.
 - 10. The pointers are written (FOUNDATION B.4 and B.5, BLUEPRINT-12's decisions row 3, BLUEPRINT-06 6.2 point 7), and MENDS.md and section 7 are aligned.
-- 11. The brute run now traces both remand branches to Burn Both (the collapse, and trial with rule 20 and an appeal after a guilty verdict). The schemer's close is named: the Kingdom's plainer turn, since the talker and Terry hold one of his rackets as fact.
+- 11. The brute run traces both remand branches (the collapse, and trial with rule 20 and an appeal after a guilty verdict) to the Kingdom's plainer turn (as amended after the re-check). The schemer's close is named: the Kingdom's plainer turn, since Danny's name is given to Ellis at five and the best turn needs nobody given to Ellis.
 - 12. The boss variant of test 1 is added (Danny in company at night; the lure fails more often or becomes two against two; no rule changes).
 - 13. The 16 missing rows owned by the loops are pointed to from item 10b's queue row.
 
@@ -252,10 +254,10 @@ The re-check found the first three must-fixes settled and opened two new ones fr
 
 Also settled:
 - The loops' missing rows are 16, not 18, everywhere (sections 2.3, 8 and 10, and the 10b row).
-- G13 counts 16 on the stated reading, with 31 rules below five.
+- G13 counts 16 on the stated reading, with 30 rules below five (two spellings of one law 5 row merged).
 - The schemer's close reason is now the rule's own: Danny's name is given to Ellis at five, and the best turn needs nobody given to Ellis.
 - The brute's trial timing: on the dates the trial may fall at or before the books' opening; rule 20 carries his choice either way, and a guilty verdict leaves an appeal.
 - Section 7 adds M5's pointer at G15, and MENDS no longer names 3.1.4 for M7.
 - The re-check's nit on C-340's start date (16 or 17 November) changes nothing; both fall inside the fortnight.
 
-Should-fixes 8 and 11 read as amended here. The measure's pass line still holds: the brute's close changed, but no break was added. The miss rate is unchanged.
+Should-fixes 8 and 11 above are edited in place to match. The measure's pass line still holds: the brute's close changed, but no break was added. The miss rate is unchanged.

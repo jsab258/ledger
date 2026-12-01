@@ -243,7 +243,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 - System pass (item 4, chaos rerun, justice): the deed table lives on BLUEPRINT-02 2.5.2's justice lines, the one home of every field (seriousness, arrestable mark, offence name, read or unread at source), deeds against justice among them; rows written beside the parts that use them (2.6.7's obstruction, 4.5.1's obstructing a fireman, 1.6.14's marks, G17's holding) are rows of that one table, gathered there by the data step; the body record this rule keeps is what the coroner's post-mortem reads (CS-27). Law 2. Rules: G19. Stage 2.
 - Parts that cite it (20): 1.2.5, 2.6.7, 1.3.11, 2.5.1, 2.14, 4.8, RT2-19, 1.6.14, 2.19, FIT-G2, 1.2.4, 2.1.6, 2.12.4, 2.1.4, FIT-P04, RT2-02, RT2-05, CS-17, 1.4.2, CS-12
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
-- Measure (item 10, 1 Dec 2026): designed further by mend M10 (1.3.7, harm by what is swallowed or breathed, pending his word).
+- Measure (item 10, 1 Dec 2026): designed further by mend M10 (1.3.7, harm by what is swallowed, pending his word; gas in a home open for item 10b).
 
 ### G20 The firm and every business by their name, week and people
 
