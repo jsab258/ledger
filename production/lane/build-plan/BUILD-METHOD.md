@@ -181,7 +181,7 @@ Five phases. Every step ends in an observable test; none starts before the one b
 Phase 0, readiness, outside the builder's shares, in order:
 1. OWED-DATA.md's stage 1 items filled before item 14 writes the prompt.
 2. Queue item 13c ticked, so the labs part and look rules have blueprint ids.
-3. The advisor reads S1, S2, S12, S13, S14 and S15 whole and corrects section 2.
+3. The advisor reads S1, S2, S12, S13, S14 and S15 whole and corrects section 2; a corrected finding re-opens the section 4 lines marked condensed (4.1 size, 4.2, 4.4).
 4. The owner creates the hidden-checks repository; until then option 2 (4.4).
 5. The ready-made start built and hashed (compiled town, art, `node_modules`; TECH-PLAN 7).
 6. part.py (4.2), COVERAGE-1.csv with cover_check (4.3), and the ordering check.
@@ -252,13 +252,13 @@ A step is done when the conductor (never the builder) finds:
 - the invariants hold: FAULTS empty; dead rules zero; the tick budget; the frozen-test check; the position guard over every person, seen or not (a change of place that is neither travel along the street graph at that person's walking, running or driving speed nor an entry by a door or a spawn point listed in data is a fault); money across all holders changes only by recorded flows, each with a source deed; every Ledger line traces to a deed Frank saw, heard or was told (TECH-PLAN 3); the cheap scans (content, 1990 words, children, drink and gambling, no marker, Frank never dies, no gun in the town outside the range);
 - its rows have code homes.
 
-Attempts. Each step, and each finding from a helper, gate or replay, gets two builder attempts, then is set aside in DECISIONS.md with what fails. If no later step depends on it (the ordering check), it goes into the hand-off and the build goes on; if one does, the conductor writes a "blocked" row to his page, sets the state to blocked and stops until the advisor clears it.
+Attempts. Each step, and each finding from a helper, gate or replay, gets two builder attempts, then is set aside in DECISIONS.md with what fails. A builder run that returns "paused" at its time budget counts as an attempt, and no step runs past twice its planned hours before it is set aside. If no later step depends on it (the ordering check), it goes into the hand-off and the build goes on; if one does, the conductor writes a "blocked" row to his page, sets the state to blocked and stops until the advisor clears it.
 
 A story is done when, in addition, its hidden twins pass at the next gate on both runs; a twin passing on the path and failing off it is a fail.
 
 During the build:
 - Every two builder hours, at the next step's end, a fresh Opus 5.5 subagent gets the stories, the parts done and the build (never the builder's notes), plays three stories off their routes and reads five pieces of code, calling each real, thin or fake; thin or fake is mended before the next story step. It plays only while no other browser runs.
-- Gates fall after B5, C4b (S05), C9b (S08), C12 (N06) and, as the finish run, D2. The conductor runs the visible tests twice on the pinned commit, records what already fails (CHECKERS-PROVEN's second condition), marks the gate pending and stops. The next heartbeat run is the gate checker: HIDDEN-CHECKS-SPEC steps 1 to 6, one browser at a time, the redacted record (story, run, pass or fail, what the player met) to build/GATES/gate-N.json. The conductor then mends failures before the next story step. A gate run failing twice, or not done 8 hours after the gate opened, is marked "not run" and joins the next gate. Gates sit outside the 100 shares.
+- Gates fall after B5, C4b (S05), C9b (S08), C12 (N06) and, as the finish run, D2. The conductor runs all the visible tests of the stories done so far twice on the pinned commit, records what already fails (CHECKERS-PROVEN's second condition), marks the gate pending and stops. The next heartbeat run is the gate checker: HIDDEN-CHECKS-SPEC steps 1 to 6, one browser at a time, the redacted record (story, run, pass or fail, what the player met) to build/GATES/gate-N.json. The conductor then mends failures before the next story step. A gate run failing twice, or not done 8 hours after the gate opened, is marked "not run" and joins the next gate. Gates sit outside the 100 shares.
 
 The stage is done only by BUILD-PLAN section 2's finish line, thresholds frozen at item 14 in production/lane/build-plan/FINISH-1.md, run by the checkers on the published build. "Twice and off the path" applies to story checks and twins; the counted items (3, 6, 8) apply as written. A go also needs no new blocker from the other checkers. The builder never declares done.
 
@@ -367,7 +367,7 @@ The step list for stage 1, as a draft for item 14. Shares are estimates of the b
 | C4b S05 The carry | 4% | the landing; the yard and lanes (GV5 cramped lanes); fail forward (law 6) | S05, SM-08; gate 2 |
 | C5 S03 The debt book | 4% | debts, the debt book, fronting up, street manners; ECONOMY-DESIGN and PRICES-WAGES homed | S03 |
 | C6 N01 and S06 The count | 4% | it comes back by people meeting; the count and the wash | N01, S06, SM-04 |
-| C7 N02 Every act by pad | 4% | suggested lines for every remaining act; sums and third persons on the pad; the typed path of 4.4 | N02 |
+| C7 N02 Every act by pad | 4% | suggested lines for every remaining act; sums and third persons on the pad; extends the typed path of 4.4 (R20, built at C1b) | N02 |
 | C8 S07 The day shift | 4% | fare wrinkles, the runner, the horn | S07 |
 | C9a N03 Lee's £15 three ways | 3% | the routes by talk and scheme; watchers | N03 |
 | C9b S08 Lee stands | 4% | the first fight in the town, the named witness branch | S08; gate 3 |
