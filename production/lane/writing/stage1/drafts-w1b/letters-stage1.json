@@ -1,0 +1,624 @@
+{
+ "unit": "letters-stage1",
+ "writer": "claude-fable-5-2",
+ "checked": [
+  {
+   "id": "letter_mickey_will",
+   "line": "to: Mr {first_initial}. {surname} / Mickey's / 1 Quay Street / Meridian",
+   "verdict": "agrees",
+   "with": "scene 01: a typed envelope in his hands; Gordon looks at the envelope and says 'Quay Street's straight up from the wall.' So the envelope shows the street"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "{first},",
+   "verdict": "agrees",
+   "with": "CAST, Mickey Suddaby (Frank: sister's son, never met); canon (known as Mickey's nephew by name)"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "If you are reading this I have not had the manners to say it to your face.",
+   "verdict": "agrees",
+   "with": "CAST, Mickey (ties: Frank, never met); Frank-written scene 01 ('I'd have walked past him on the boat')"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "The office is yours, and the flat above it.",
+   "verdict": "agrees",
+   "with": "canon (Mickey has died and left him Mickey's); frank_nowak card.life (sleeps in the flat over the office)"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "Sheila knows the book.",
+   "verdict": "agrees",
+   "with": "scene 01 (Sheila: 'I keep the books.'); CAST, Sheila Dunn (the book)"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "Ron knows the door.",
+   "verdict": "agrees",
+   "with": "CAST, Ron Kirby (the door); scene 04 (Sheila: 'Ron knows the doors.')"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "Do not let anybody tell you what is owed before you have read the book.",
+   "verdict": "agrees",
+   "with": "canon (a book of uncollectable debts); scene 04 (the other book, five names). He says nothing of the arrangement or the envelope, which fits scene 02, where Frank has to be told by Ron"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "Do not let anybody tell you what you are, either.",
+   "verdict": "agrees",
+   "with": "nothing in scenes 01 to 04 or the cards is against it; scene 03 asks him to answer to another man's name"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "Your uncle, Mickey.",
+   "verdict": "agrees",
+   "with": "canon (Frank is the son of Mickey's sister)"
+  },
+  {
+   "id": "letter_mickey_will",
+   "line": "day: Monday 15 October 1990, on arrival",
+   "verdict": "agrees",
+   "with": "scene 01 (in his hands at ten past nine on the Monday)"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "to: Mr {first_initial}. {surname} / Mickey's / 1 Quay Street / Meridian",
+   "verdict": "disagrees",
+   "with": "CAST, Geoffrey Agar (ties: 'Frank (writes to him as Mr Nowek)'; 'He spells the name wrong in writing'); CAST, Frank ('Agar: writes to him (Nowek)'); SPINE-CARDS S17",
+   "new": "Mr {first_initial}. Nowek / Mickey's / 1 Quay Street / Meridian"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "letterhead: AGAR & CO / Solicitors and Commissioners for Oaths / Exchange Chambers, the Exchange, Meridian / Telephone 960 200",
+   "verdict": "agrees",
+   "with": "geoffrey_agar card.who (solicitor); canon (the Exchange: offices, lawyers)"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "title: Premises: 1 Quay Street",
+   "verdict": "agrees",
+   "with": "sheila_dunn card.rivals ('Agar holds the freehold on the parade and sends a clerk for the rent'). The story frame and SPINE-CARDS S17 call his first letter one about the licence: the sources disagree, and the letter is left as it is"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "Dear Mr {surname},",
+   "verdict": "disagrees",
+   "with": "CAST, Geoffrey Agar ('writes to him as Mr Nowek'); SPINE-CARDS S17 (Sheila: 'Nowek. He's spelt you like a cough.')",
+   "new": "Dear Mr Nowek,"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "We act for the owners of the freehold of the parade on Quay Street, of which your premises form part.",
+   "verdict": "agrees",
+   "with": "sheila_dunn card.rivals (the freehold on the parade); canon (Mickey's stands on the parade side of Quay Street)"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "We understand that you have lately succeeded to the occupation of the office and the flat above it.",
+   "verdict": "agrees",
+   "with": "canon (the inheritance); scene 01"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "Rent is collected each Friday by our clients' agent, who will call at the counter.",
+   "verdict": "agrees",
+   "with": "scene 01 (Sheila: 'Eighteen pound by Friday'); leonard_askew card.who (calls at Mickey's counter every Friday)"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "We should be glad if you would call at our offices at your earliest convenience, so that the terms of your occupation may be confirmed in writing.",
+   "verdict": "agrees",
+   "with": "geoffrey_agar card.speak ('every sentence a letter ... sends paper instead'); his sheet ('I prefer things done properly.')"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "Yours faithfully,",
+   "verdict": "agrees",
+   "with": "no scene or card bears on it"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "S. Ombler / for Agar & Co",
+   "verdict": "agrees",
+   "with": "CAST (Simon Ombler, managing clerk, signs his letters); simon_ombler card.who"
+  },
+  {
+   "id": "letter_agar_first",
+   "line": "day: Monday 22 October 1990 (the first week of Act II; state: the firm is his)",
+   "verdict": "agrees",
+   "with": "outside days 1 to 3; SPINE-CARDS S17 (game week 2)"
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "from: Agar & Co's rent man, Mr L. Askew",
+   "verdict": "agrees",
+   "with": "leonard_askew card.who (Agar & Co's agent, at Mickey's counter on Fridays). Scene 01's rent book carries a collector's initials D.P., and SPINE-CARDS S09 has Dawn Pybus collect: TO CHECK, not changed"
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "to: Mr {first_initial}. {surname} / Mickey's / 1 Quay Street / Meridian",
+   "verdict": "agrees",
+   "with": "nothing in scenes 01 to 04 or the cards is against it (whether the agents spell it Nowek as Agar's letters do is stage 2)"
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "Called Friday at the counter.",
+   "verdict": "agrees",
+   "with": "leonard_askew card.who ('Calls at Mickey's counter every Friday at eleven')"
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "Nobody to take the rent.",
+   "verdict": "disagrees",
+   "with": "scene 04 ('On Friday, if he is short for the rent, Sheila counts what there is'); SPINE-CARDS S09 (Sheila at the counter, Pauline if she is out); sheila_dunn routine (the counter, Friday morning). The counter is never empty; a missed Friday is a short one",
+   "new": "Rent not paid."
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "\u00a318 due.",
+   "verdict": "agrees",
+   "with": "scene 01 (Sheila: 'Eighteen pound by Friday')"
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "Will call again Monday.",
+   "verdict": "agrees",
+   "with": "SPINE-CARDS S09 (short: two days' grace and a mark, never the keys)"
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "L. Askew / for Agar & Co's agents",
+   "verdict": "agrees",
+   "with": "leonard_askew card.who (Agar & Co's agent)"
+  },
+  {
+   "id": "letter_rent_card",
+   "line": "day: the Monday after a missed Friday",
+   "verdict": "disagrees",
+   "with": "the card's own words ('Called Friday', 'Will call again Monday') and leonard_askew card.who (Friday at eleven): a card that says so is left on the Friday. Outside days 1 to 3",
+   "new": "the Friday of a missed rent, left on the counter after his call at eleven; he calls again on the Monday"
+  },
+  {
+   "id": "note_june",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "canon (week one, the town's name for him is the new owner); her own first-rung lines in lines/own-june_suddaby.json ('So you're the new owner. I'm not stopping.')",
+   "new": "The new owner"
+  },
+  {
+   "id": "note_june",
+   "line": "I called.",
+   "verdict": "agrees",
+   "with": "june_suddaby routine (Mickey's at ten, weekdays: his things)"
+  },
+  {
+   "id": "note_june",
+   "line": "You were out.",
+   "verdict": "agrees",
+   "with": "the note's own trigger; nothing against it"
+  },
+  {
+   "id": "note_june",
+   "line": "I am at Mrs Rennison's till Sunday.",
+   "verdict": "disagrees",
+   "with": "june_suddaby card.life ('Stayed on at Regent House past the funeral, sorting her father's things, with no date to leave'); her sheet ('I'm not stopping long.')",
+   "new": "I am at Mrs Rennison's. I am not stopping long."
+  },
+  {
+   "id": "note_june",
+   "line": "I would like to see the office.",
+   "verdict": "disagrees",
+   "with": "june_suddaby card.who ('She wants nothing from the office and says so'); card.life (sorting her father's things)",
+   "new": "I want nothing from the office. I have come for my father's things."
+  },
+  {
+   "id": "note_june",
+   "line": "J.",
+   "verdict": "agrees",
+   "with": "nothing against it"
+  },
+  {
+   "id": "note_june",
+   "line": "day: early in the first week",
+   "verdict": "agrees",
+   "with": "inside days 1 to 3"
+  },
+  {
+   "id": "note_pauline_slip",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "CAST, Frank ('the new owner (Pauline, week one)'); scene 01 (Pauline, on the air: 'New owner's in.'; 'You've no column yet.')",
+   "new": "New owner"
+  },
+  {
+   "id": "note_pauline_slip",
+   "line": "While you were out.",
+   "verdict": "agrees",
+   "with": "nothing against it"
+  },
+  {
+   "id": "note_pauline_slip",
+   "line": "{caller} rang at {time}. {message}.",
+   "verdict": "agrees",
+   "with": "scene 01 (she takes the telephone and keeps the times); pauline_kitching card.who"
+  },
+  {
+   "id": "note_pauline_slip",
+   "line": "Pauline",
+   "verdict": "agrees",
+   "with": "pauline_kitching card (called Pauline); nothing against it"
+  },
+  {
+   "id": "note_pauline_slip",
+   "line": "day: any day",
+   "verdict": "agrees",
+   "with": "inside days 1 to 3"
+  },
+  {
+   "id": "note_sheila_tin",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "canon (Sheila withholds his name until she trusts him); CAST, Sheila ('new management' until she trusts him); scene 01 ('New management.')",
+   "new": "New management"
+  },
+  {
+   "id": "note_sheila_tin",
+   "line": "Tin counted.",
+   "verdict": "agrees",
+   "with": "scene 04 (she cashes up the night bag: 'Twelve thirty to the tin.')"
+  },
+  {
+   "id": "note_sheila_tin",
+   "line": "{amount_words}.",
+   "verdict": "agrees",
+   "with": "nothing against it: a sum in words, as she says her sums in scene 04"
+  },
+  {
+   "id": "note_sheila_tin",
+   "line": "Rent {amount} Friday.",
+   "verdict": "agrees",
+   "with": "scene 01 (Sheila: 'Eighteen pound by Friday')"
+  },
+  {
+   "id": "note_sheila_tin",
+   "line": "S.",
+   "verdict": "disagrees",
+   "with": "scene 04 ('she initials the foot of the sheet, S.D.')",
+   "new": "S.D."
+  },
+  {
+   "id": "note_sheila_tin",
+   "line": "day: any morning",
+   "verdict": "agrees",
+   "with": "inside days 1 to 3"
+  },
+  {
+   "id": "note_ron",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "CAST, Ron Kirby ('What he calls Frank: boss'); scene 01 (Ron: 'Boss.')",
+   "new": "Boss"
+  },
+  {
+   "id": "note_ron",
+   "line": "Cars 1 and 2 out.",
+   "verdict": "disagrees",
+   "with": "scene 01 (car two is 'being kept warm' on the rank, in the Frank-written 01 'by a man who can't drive her'; Ron hangs her key on its hook); scene 02 (Pauline, at night: 'Car one, Terry.'); CAST, Ron (cannot drive)",
+   "new": "Terry's got car one."
+  },
+  {
+   "id": "note_ron",
+   "line": "Back by five.",
+   "verdict": "disagrees",
+   "with": "terry_hodgson role (the night driver, on the set from six) and kevin_needham routine (car one from six to six): no car is due back at five. Ron himself is back on the rank at a quarter to eight (ron_kirby routine)",
+   "new": "Back on the rank quarter to eight."
+  },
+  {
+   "id": "note_ron",
+   "line": "The lad from the landing called.",
+   "verdict": "disagrees",
+   "with": "scene 03 (the man is past sixty and stands by the ticket window from ten till one; he does not call at the office by day); scene 02 ('Ron brings it to the office and, if Frank is not there, goes looking')",
+   "new": "Looked for you till one, boss. Never found you."
+  },
+  {
+   "id": "note_ron",
+   "line": "He will call again.",
+   "verdict": "disagrees",
+   "with": "scene 02 ('If he has not found him by one in the morning the ask passes unasked and comes again on Wednesday')",
+   "new": "It comes round again Wednesday."
+  },
+  {
+   "id": "note_ron",
+   "line": "R.",
+   "verdict": "agrees",
+   "with": "nothing against it"
+  },
+  {
+   "id": "note_ron",
+   "line": "day: any morning",
+   "verdict": "disagrees",
+   "with": "scene 02 (the ask passes unasked only when Ron has not found him by one in the morning)",
+   "new": "the morning after an ask night on which Ron looked for him till one and did not find him (first: Tuesday 16 October 1990)"
+  },
+  {
+   "id": "note_ron",
+   "line": "trigger: the outfit's man comes by day",
+   "verdict": "disagrees",
+   "with": "scenes 02 and 03 (no man of the old firm calls by day; nobody says 'the outfit')",
+   "new": "the ask passed unasked: Ron looked till one in the morning and did not find him (scene 02)"
+  },
+  {
+   "id": "note_darren",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "canon (week one: the new owner); his own first saying in lines/story.json ('See him? New owner.')",
+   "new": "New owner"
+  },
+  {
+   "id": "note_darren",
+   "line": "The tin box.",
+   "verdict": "agrees",
+   "with": "jobs/debt_iveson.json (Darren's tip: Iveson keeps it in a tin box in the hut); nothing in scenes 01 to 04 against it"
+  },
+  {
+   "id": "note_darren",
+   "line": "Chain at five.",
+   "verdict": "agrees",
+   "with": "jobs/debt_iveson.json (the gap is chained at five); dennis_iveson card.life (a yard lad for the heavy work)"
+  },
+  {
+   "id": "note_darren",
+   "line": "Not that I'm telling you anything.",
+   "verdict": "agrees",
+   "with": "darren_milner card.speak (fast, conspiratorial); his sheet ('I never saw nothing. Well. I saw a bit.')"
+  },
+  {
+   "id": "note_darren",
+   "line": "D.",
+   "verdict": "agrees",
+   "with": "nothing against it"
+  },
+  {
+   "id": "note_darren",
+   "line": "day: when the hut tip is offered",
+   "verdict": "agrees",
+   "with": "inside days 1 to 3 from the Tuesday (scene 04: the debt book)"
+  },
+  {
+   "id": "note_alison_card",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "canon (week one: the new owner); her paper's own item on him names no name ('a nephew of the late Mr Michael Suddaby')",
+   "new": "The new owner, Mickey's"
+  },
+  {
+   "id": "note_alison_card",
+   "line": "ALISON SEDMAN / The Meridian Pilot",
+   "verdict": "agrees",
+   "with": "alison_sedman card.who (a reporter on the Meridian Pilot)"
+  },
+  {
+   "id": "note_alison_card",
+   "line": "On the back: \"Rang twice. I would like five minutes about the fire. A.S.\"",
+   "verdict": "agrees",
+   "with": "alison_sedman card.who ('She will not drop the warehouse fire'); card.speak (direct)"
+  },
+  {
+   "id": "note_alison_card",
+   "line": "day: a day after he is seen",
+   "verdict": "agrees",
+   "with": "can fall inside days 1 to 3; SPINE-CARDS S08 has her first as a fare on the Thursday night"
+  },
+  {
+   "id": "note_walsh",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "canon (week one: the new owner); his own first-rung lines in lines/own-brendan_walsh.json ('Ah, the new owner. You're very welcome.')",
+   "new": "The new owner"
+  },
+  {
+   "id": "note_walsh",
+   "line": "Mr {surname},",
+   "verdict": "disagrees",
+   "with": "canon's name ladder (Nowak is the second rung); his own lines keep 'Mr Nowak' for that rung ('Mr Nowak. Come to the chapel hall for tea.') and say 'the new owner' in week one",
+   "new": "To the new owner,"
+  },
+  {
+   "id": "note_walsh",
+   "line": "The hall is free on Thursday evenings if the firm has a use for it.",
+   "verdict": "agrees",
+   "with": "nothing in scenes 01 to 04 or his card is against it. timetables.json and the brands list put the poll tax campaign's meetings in the chapel hall on Thursdays: TO CHECK, not changed"
+  },
+  {
+   "id": "note_walsh",
+   "line": "You will find the key at the house.",
+   "verdict": "agrees",
+   "with": "brendan_walsh card.life ('Mrs Cronin keeps his house')"
+  },
+  {
+   "id": "note_walsh",
+   "line": "B. Walsh",
+   "verdict": "agrees",
+   "with": "CAST (Father Brendan Walsh)"
+  },
+  {
+   "id": "note_walsh",
+   "line": "day: after the funeral week",
+   "verdict": "agrees",
+   "with": "can fall inside days 1 to 3: brendan_walsh card.who has the funeral three weeks back"
+  },
+  {
+   "id": "note_hewson",
+   "line": "to: {first}",
+   "verdict": "disagrees",
+   "with": "scene 01 (Shaun: 'You'll be Mickey's nephew, then.' Frank gives his name. Shaun: 'That's what I said.')",
+   "new": "Mickey's nephew"
+  },
+  {
+   "id": "note_hewson",
+   "line": "Boards done.",
+   "verdict": "agrees",
+   "with": "true only from the Friday: shaun_hewson routine (his ladder at Mickey's bay on Fridays) and SIDE-CARDS D06. So this note falls after day 3 and is not rewritten: TO CHECK"
+  },
+  {
+   "id": "note_hewson",
+   "line": "Back Friday for the gold on the door.",
+   "verdict": "agrees",
+   "with": "shaun_hewson routine (Fridays at Mickey's bay); nothing in scenes 01 to 04 against it"
+  },
+  {
+   "id": "note_hewson",
+   "line": "S.H.",
+   "verdict": "agrees",
+   "with": "nothing against it"
+  },
+  {
+   "id": "note_hewson",
+   "line": "day: in the first fortnight",
+   "verdict": "agrees",
+   "with": "by its own first line, on or after Friday 19 October: outside days 1 to 3"
+  }
+ ],
+ "changes": [
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=letter_agar_first].body[0]",
+   "old": "Dear Mr {surname},",
+   "new": "Dear Mr Nowek,"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=letter_agar_first].to",
+   "old": "Mr {first_initial}. {surname}\nMickey's\n1 Quay Street\nMeridian",
+   "new": "Mr {first_initial}. Nowek\nMickey's\n1 Quay Street\nMeridian"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=letter_agar_first].name_note",
+   "old": null,
+   "new": "Misspelt on purpose: CAST has Agar write to him as Mr Nowek, and CAST-CHANGES K10 says the build must not correct it. Ombler types Nowak right from Tuesday of week seven (CAST). The same is owed on Agar's later letters (stage 2)."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=letter_rent_card].body[0]",
+   "old": "Called Friday at the counter. Nobody to take the rent. \u00a318 due.",
+   "new": "Called Friday at the counter. Rent not paid. \u00a318 due."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=letter_rent_card].day",
+   "old": "the Monday after a missed Friday",
+   "new": "the Friday of a missed rent, left on the counter after his call at eleven; he calls again on the Monday"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_june].to",
+   "old": "{first}",
+   "new": "The new owner"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_june].body[1]",
+   "old": "I am at Mrs Rennison's till Sunday. I would like to see the office.",
+   "new": "I am at Mrs Rennison's. I am not stopping long. I want nothing from the office. I have come for my father's things."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_pauline_slip].to",
+   "old": "{first}",
+   "new": "New owner"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_pauline_slip].to_note",
+   "old": null,
+   "new": "Week one's wording. CAST gives her ladder: the new owner in week one, Mr Nowak at the second rung, Frank from week four (stage 2)."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_sheila_tin].to",
+   "old": "{first}",
+   "new": "New management"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_sheila_tin].body[2]",
+   "old": "S.",
+   "new": "S.D."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_sheila_tin].to_note",
+   "old": null,
+   "new": "Until she trusts him (canon; CAST: 'new management' until she trusts him). After that she writes {first} (stage 2)."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_ron].to",
+   "old": "{first}",
+   "new": "Boss"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_ron].body[0]",
+   "old": "Cars 1 and 2 out. Back by five.",
+   "new": "Terry's got car one. Back on the rank quarter to eight."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_ron].body[1]",
+   "old": "The lad from the landing called. He will call again.",
+   "new": "Looked for you till one, boss. Never found you. It comes round again Wednesday."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_ron].day",
+   "old": "any morning",
+   "new": "the morning after an ask night on which Ron looked for him till one and did not find him (first: Tuesday 16 October 1990)"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_ron].trigger",
+   "old": "the outfit's man comes by day",
+   "new": "the ask passed unasked: Ron looked till one in the morning and did not find him (scene 02)"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_ron].body_note",
+   "old": null,
+   "new": "Wednesday is right for the Monday night (scene 02). A later ask night's note names its own next night (stage 2)."
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_darren].to",
+   "old": "{first}",
+   "new": "New owner"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_alison_card].to",
+   "old": "{first}",
+   "new": "The new owner, Mickey's"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_walsh].to",
+   "old": "{first}",
+   "new": "The new owner"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_walsh].body[0]",
+   "old": "Mr {surname},",
+   "new": "To the new owner,"
+  },
+  {
+   "file": "letters-and-print.json",
+   "where": "letters[id=note_hewson].to",
+   "old": "{first}",
+   "new": "Mickey's nephew"
+  }
+ ]
+}

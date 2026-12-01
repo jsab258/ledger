@@ -249,7 +249,13 @@
     ],
     "deed": "drive"
    },
-   "for": "within a day of the drive to the 9.20 (deed F1, done): he held the stern rope"
+   "for": "within a day of the drive to the 9.20 (deed F1, done): he held the stern rope",
+   "when": {
+    "until_day": "tue",
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "gordon_leckenby.s1.crime_face.01",
@@ -372,7 +378,10 @@
      "owner"
     ]
    },
-   "for": "a talk ends; he would not be told the way on Monday"
+   "for": "a talk ends; he would not be told the way on Monday",
+   "when": {
+    "from_day": "tue"
+   }
   }
  ]
 }

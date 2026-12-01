@@ -228,7 +228,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "from Tuesday: the week's first Pilot and its headline"
+   "for": "from Tuesday: the week's first Pilot and its headline",
+   "when": {
+    "from_day": "tue",
+    "until_week": 1
+   }
   },
   {
    "id": "brenda_laverack.s1.at_work.01",
@@ -316,7 +320,12 @@
     ],
     "deed": "drive"
    },
-   "for": "after the two real minutes and the tenfoot (deed F1), from Monday noon"
+   "for": "after the two real minutes and the tenfoot (deed F1), from Monday noon",
+   "when": {
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "brenda_laverack.s1.after_deed.02",
@@ -334,7 +343,12 @@
     ],
     "deed": "drive"
    },
-   "for": "after deed F1: the office telephone rings more than it did"
+   "for": "after deed F1: the office telephone rings more than it did",
+   "when": {
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "brenda_laverack.s1.after_deed.03",
@@ -370,7 +384,13 @@
     ],
     "deed": "carry_seen"
    },
-   "for": "from Wednesday, if Frank took the envelope down in the suit (Karen told Sylvia, Sylvia told her)"
+   "for": "from Wednesday, if Frank took the envelope down in the suit (Karen told Sylvia, Sylvia told her)",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "carry_in_suit"
+    ]
+   }
   },
   {
    "id": "brenda_laverack.s1.after_deed.05",
@@ -496,7 +516,14 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "Tuesday, if the envelope reached the landing: Danny's lodger was out all night"
+   "for": "Tuesday, if the envelope reached the landing: Danny's lodger was out all night",
+   "when": {
+    "from_day": "tue",
+    "until_day": "tue",
+    "story": [
+     "envelope_down"
+    ]
+   }
   },
   {
    "id": "brenda_laverack.s1.gossip.04",

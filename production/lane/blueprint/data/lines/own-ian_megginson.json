@@ -333,7 +333,10 @@
      "owner"
     ]
    },
-   "for": "holds from Tuesday: the scratched lock (D03's sign)"
+   "for": "holds from Tuesday: the scratched lock (D03's sign)",
+   "when": {
+    "from_day": "tue"
+   }
   },
   {
    "id": "ian_megginson.s1.farewell.01",

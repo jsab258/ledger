@@ -1,0 +1,3186 @@
+{
+ "unit": "said-to-face-stage1",
+ "writer": "claude-fable-5-2",
+ "deed_kinds": [
+  {
+   "id": "carry",
+   "what": "Seen going down to the ferry landing after ten at night with Mickey's envelope on him, in Ron's dark coat or in his own suit (the ask nights: Monday and Wednesday). (S05, S09; scene 03)"
+  },
+  {
+   "id": "run",
+   "what": "Ran when the constable called out to him on the quay at night, and got clear or was collared. (S05 branch 4; N05)"
+  },
+  {
+   "id": "cab_landing",
+   "what": "Took the firm's car two down to the ferry landing after ten with no fare aboard; the roof sign names Mickey's to whoever sees it. (S05 branch 3)"
+  },
+  {
+   "id": "stopped",
+   "what": "Stood when the constable called on the quay and was searched under the lamp; the envelope was handed back, kept a week, or not found. (S05 branch 1; HEADERS L03; N05)"
+  },
+  {
+   "id": "refusal",
+   "what": "Told Ron no, and held to it when Ron asked again: Mickey's arrangement with the landing is finished, and Ron walked the answer down alone. (S04; scenes 02 and 03)"
+  },
+  {
+   "id": "drive",
+   "what": "The first fare: took car two off Ron, drove to Julie Kettlewell's step with Pauline timing him on the open air, and came out of the tenfoot backwards. (F1, scene 01)"
+  },
+  {
+   "id": "collar",
+   "what": "Chased a fare who ran without paying and caught him by the collar. (S07; route card 8)"
+  },
+  {
+   "id": "fight_won",
+   "what": "A fight in the street that he won: the other man backed off, ran or went down. (S08; N03 force)"
+  },
+  {
+   "id": "fight_lost",
+   "what": "A fight in the street that he lost: he went down, and carries the marks. (S08; N05)"
+  },
+  {
+   "id": "helped_up",
+   "what": "Gave his hand to a man he had put down and got him to his feet. (verb book: help up)"
+  },
+  {
+   "id": "blow_downed",
+   "what": "Struck or kicked a man who was already down. (verb book: strike, a man down)"
+  },
+  {
+   "id": "search_downed",
+   "what": "Knelt and went through the pockets of a man he had put down, whether or not he took anything. (N04)"
+  },
+  {
+   "id": "hard_look",
+   "what": "Fronted a debtor in the street without touching him: the hard look, standing over him, squaring up. (S03; verb book: manners)"
+  },
+  {
+   "id": "shove",
+   "what": "Put his hands on a debtor: a shove in the street. (S03; verb book: manners)"
+  },
+  {
+   "id": "threat",
+   "what": "Threatened a person in others' sight or hearing: a harm named, and a day. (N02; verb book: threaten)"
+  },
+  {
+   "id": "terms",
+   "what": "Gave a debtor time in others' hearing: so much now and so much each Friday. (N03 talk; N02)"
+  },
+  {
+   "id": "mercy",
+   "what": "Struck a debt out of Mickey's book. (S03; N06)"
+  },
+  {
+   "id": "goods",
+   "what": "Took a debtor's goods for the debt, handed over or carried off. (route card 5, paid in kind; the debt lines)"
+  },
+  {
+   "id": "minding",
+   "what": "Stood on Julie Kettlewell's step at six on Wednesday when the rent man came. (S09; route card 10)"
+  },
+  {
+   "id": "free_fare",
+   "what": "Carried a fare and took no money. (verb book: give)"
+  },
+  {
+   "id": "lie",
+   "what": "A lie of his caught out by somebody who already held the truth, or learned it after. (N02; N04)"
+  },
+  {
+   "id": "window",
+   "what": "Put a window in. (verb book: break)"
+  },
+  {
+   "id": "door_forced",
+   "what": "Forced a door. (verb book: force)"
+  },
+  {
+   "id": "theft",
+   "what": "Took what was not his off a counter or a stall, and was seen or described. (verb book: take)"
+  },
+  {
+   "id": "robbery",
+   "what": "Took money or goods off a person in the street by force or menace. (verb book: take; N04)"
+  },
+  {
+   "id": "hit_helped",
+   "what": "His car knocked a person down and he stopped, rang for the ambulance and stayed. (canon's car rule)"
+  },
+  {
+   "id": "hit_run",
+   "what": "His car knocked a person down and he drove on. (canon's car rule)"
+  }
+ ],
+ "witness_kinds": [
+  "firm",
+  "street",
+  "hustler",
+  "law",
+  "church"
+ ],
+ "lines": [
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "carry",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "You carried it down, boss. Asked, I saw a wall.",
+   "for": "Next morning. Ron walked him to the quay wall and waited there (scene 02); he tells nobody."
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "carry",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "until_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "Ron alone at the wall, gone ten. I can add up.",
+   "for": "Tuesday, of Monday night: Terry came back empty at ten past ten (scene 03) and saw Ron waiting; the rest he works out."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "carry",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "Eight years I never knew where Mickey went at ten. You, I knew by breakfast.",
+   "for": "Told by Terry at the six o'clock change; he passes it on (scene 03)."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "carry",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_by_frank",
+     "carry_in_coat"
+    ]
+   },
+   "text": "A dark coat went down at ten. Whose, I wonder?",
+   "for": "From his window at 6 Quay Street. In Ron's coat he holds a shape, not a face, and says the shape to Frank's face."
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "carry",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_suit"
+    ]
+   },
+   "text": "Black suit, my landing, gone ten. That one's free.",
+   "for": "She came out of the ticket office as the boat sailed (scene 03); in the suit she knows the man off her morning boat. What she sees is priced."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "carry",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "until_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "Biked past the rank at twenty to ten. Ron, a coat, an envelope. I sell deeper pockets.",
+   "for": "Tuesday, of Monday night: riding home from the snooker hall he passes the rank at about twenty to ten, while Ron holds out the coat and the envelope under the lamp (scene 02). He saw it handed over, not carried."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "carry",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "envelope_down"
+    ],
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "The landing says you answered right. High praise, off him.",
+   "for": "From the old firm's man over his breakfast at the caff (scene 03); only where the envelope was handed over."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "carry",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "Fish dock had it by eight. Mickey's still walks to the landing.",
+   "for": "On the fish dock from eight; Kevin tells the Widow's people, and it is all over her dock by then."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "carry",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "The landing, gone ten. Mr Suddaby's hour. I only mention it.",
+   "for": "Saw him at the landing on the beat's landing leg with nothing showing; no offence, so no more than a remark."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "carry",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "PC Haigh noted you on the landing, sir. Walking's lawful.",
+   "for": "From PC Haigh at the six o'clock change at the station."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "carry",
+   "held": "told",
+   "time": [
+    "afternoon",
+    "evening",
+    "night"
+   ],
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "text": "Out late, Ada tells me. Ten o'clock was another man's hour.",
+   "for": "He calls on Ada at one every day; she saw two men under the lamp and one go down (scene 02). He was at the Infirmary himself."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "Kevin says you ran from Haigh. He walks like a wardrobe.",
+   "for": "Kevin had it off Terry at six and told her at seven."
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "run",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "I've seen fares run. Never the owner, from a bobby.",
+   "for": "On the night car, back on the rank; he saw the run."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "Ran from Haigh, Terry says. I pass that man at twenty-nine.",
+   "for": "Told by Terry at the six o'clock change."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "run",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "The constable shouted and you ran. I had the curtain back.",
+   "for": "At her window till midnight; PC Haigh calls out before he acts."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "Ran from a constable, I hear. Nobody's needed to in years, love.",
+   "for": "Had it whole by the time her shop opened."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "My counter had you running by seven. Running men don't eat.",
+   "for": "The caff's breakfast talk; Ron eats there at half six and says nothing, so somebody else told it."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran",
+     "ran_lost"
+    ]
+   },
+   "text": "Ran from Haigh? He can't catch you, so he remembers you.",
+   "for": "S06: Darren says the run to his face next day; only where he got clear."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran",
+     "ran_caught"
+    ]
+   },
+   "text": "Ran, and Haigh still collared you? He's forty-five, mate.",
+   "for": "S06, the run that ended with a hand on his collar."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "They reckon you ran from the bobby. I'd have stood.",
+   "for": "Heard at the pen or the fish dock next morning."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "run",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_ran",
+     "ran_lost"
+    ]
+   },
+   "text": "A man ran from me. I've seen your face since.",
+   "for": "He lost the man and holds only a shape; said the next time he has Frank in front of him. A constable's remark, no charge."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "run",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_ran",
+     "ran_caught"
+    ]
+   },
+   "text": "You'd have been home sooner standing still. Think on.",
+   "for": "After he has caught and searched him."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "run",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "A man ran from PC Haigh, sir. He described him. Carefully.",
+   "for": "From PC Haigh at the six o'clock change."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "run",
+   "held": "told",
+   "time": [
+    "afternoon",
+    "evening",
+    "night"
+   ],
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_ran"
+    ]
+   },
+   "text": "Ran from the constable, I'm told. Did you get home all right?",
+   "for": "Told on his daily call at Ada's; he asks whether a man is all right, never where he has been (casting sheet)."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "cab_landing",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Car two moved a mile overnight, love. No fare beside it.",
+   "for": "Read off car two's clock at cashing up; she saw nothing herself."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "cab_landing",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "You took the car, boss. Mickey walked. Cars wear signs.",
+   "for": "He watched car two leave the rank; says in the world why the cab is named and the coat is not."
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "cab_landing",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Car two went out at ten. No call on the set.",
+   "for": "On the set all night: a car that moves with no call from Pauline is not on a fare."
+  },
+  {
+   "who": "karen_grummitt",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "cab_landing",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Your car stood at my landing, sign lit. Nobody got in.",
+   "for": "Leaving the ticket office at twenty to eleven; she reads the roof sign and counts heads."
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "cab_landing",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Your car idled at my door past ten. Lodgers pay for quiet.",
+   "for": "Regent House stands beside the ferry rank; she knows every engine that stops there."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "cab_landing",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Car two at the landing, sign lit, I hear. I take signs off. Four minutes.",
+   "for": "Told at the snooker hall, which looks down on the ferry rank; he sells a way round it."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "cab_landing",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Took the cab, I hear. The whole quay reads roofs.",
+   "for": "Next day, from the caff."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "cab_landing",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Now then. Car two at the landing, engine going, no fare.",
+   "for": "The landing looked over on his beat. A cab at a landing is no offence; he says only what he saw."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "cab_landing",
+   "held": "told",
+   "time": [
+    "afternoon",
+    "evening",
+    "night"
+   ],
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_cab"
+    ]
+   },
+   "text": "Mickey's own car at the landing, I'm told. He always walked.",
+   "for": "Told on his call at Ada's, who watched car two leave the rank; he knew Mickey's habit."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "stopped",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "text": "I watched Haigh turn your pockets out, boss. Two of us would've been a parade.",
+   "for": "From the wall at the top of the street; why he did not walk over."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "stopped",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "text": "Haigh had your pockets out, I hear. He's only ever tried our door.",
+   "for": "Told at the office next morning; the beat tries Mickey's door every round and has never done more."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "stopped",
+   "held": "seen",
+   "when": {
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "text": "He searched you under the lamp. You stood still for it.",
+   "for": "At her window; PC Haigh brings a man under the lamp to look at him."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "stopped",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "text": "Searched on the quay, I hear. Mickey went thirty years unsearched.",
+   "for": "Next day at her shop door."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "stopped",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped",
+     "envelope_seized"
+    ]
+   },
+   "text": "Haigh's kept your envelope, I hear. It'll be read, mate.",
+   "for": "S06: the envelope lost to the constable, said to his face next day."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "stopped",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped",
+     "envelope_handed_back"
+    ]
+   },
+   "text": "Haigh read your fares and gave them back? Now he's wondering.",
+   "for": "The search where the carbon is ruled no offence and handed back (HEADERS L03)."
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "stopped",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "text": "Searched, they tell me. Ha! They only find what you carry.",
+   "for": "Reaches the yard in the afternoon with Les Cotterill, who cuts keys at Rita's in the morning."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "stopped",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped",
+     "envelope_handed_back"
+    ]
+   },
+   "text": "Now then. You stood when I called. That's remembered and all.",
+   "for": "The next time he meets him after a search that found no offence."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "stopped",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "text": "PC Haigh searched you, sir. It's in his book.",
+   "for": "From PC Haigh's pocketbook at the six o'clock change."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "stopped",
+   "held": "told",
+   "time": [
+    "afternoon",
+    "evening",
+    "night"
+   ],
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "text": "The constable searched you, I hear. No shame in that.",
+   "for": "Told on his call at Ada's."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "refusal",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "Thirty year Mickey carried that. You put it down overnight.",
+   "for": "The morning after he walked the answer down; he says what was done and keeps his opinion."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "refusal",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "So that account stays shut, love. I'll rule it off properly.",
+   "for": "After scene 04's variant (he told Ron no): Mickey's account, shut three weeks, stays shut."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "refusal",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "You said no and Ron walked it down. I logged Ron.",
+   "for": "She heard it through the propped door on the ask night and wrote ten o'clock, Office, R.K."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "refusal",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "Ron Kirby went down alone. I see who doesn't go.",
+   "for": "At her window: Ron going down Quay Street by himself."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "refusal",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "You've finished with the landing, I hear. My nine o'clock left half his breakfast.",
+   "for": "The old firm's man has her corner table at nine; she reads his plate."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "refusal",
+   "held": "seen",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "I was there, mate. You said no to Mickey's envelope. Twice.",
+   "for": "Seen: by the phone box at the ask he hears Ron put it and then ask again (scene 02)."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "refusal",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "The landing says Mickey's is finished with them. Loudly, for him.",
+   "for": "Told: from the old firm's man at the caff, whose word to Ron was that they are done (scene 03)."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "refusal",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "The gate knew by dinner you'd said no. They'll come looking.",
+   "for": "The Widow's side hears through Kevin; every firm looks at the office a week sooner (scene 02)."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "refusal",
+   "held": "seen",
+   "when": {
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "Kirby went down to the landing at ten. Mr Suddaby always went himself.",
+   "for": "On his beat he saw who walked to the landing; he knew Mr Suddaby's hour."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "refusal",
+   "held": "told",
+   "time": [
+    "afternoon",
+    "evening",
+    "night"
+   ],
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "text": "A no, they say. A man may put a thing down.",
+   "for": "Told on his call at Ada's, who saw Ron go down alone. He gives away nothing he holds of Mickey."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "drive",
+   "held": "seen",
+   "when": {
+    "path": [
+     "f1_driven"
+    ],
+    "until_day": "tue"
+   },
+   "text": "Timed, on the air. I'll be timed against that till I retire.",
+   "for": "He heard Pauline's count on car one's set (scene 01)."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "drive",
+   "held": "seen",
+   "when": {
+    "path": [
+     "f1_driven"
+    ],
+    "until_day": "tue"
+   },
+   "text": "Two minutes, timed, for eighty pence. It'll never pay. It's been noticed.",
+   "for": "Opening up on Quay Street as car two went by; she prices it."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "drive",
+   "held": "told",
+   "when": {
+    "path": [
+     "f1_driven"
+    ],
+    "until_day": "tue"
+   },
+   "text": "Rita's had your two minutes by eleven. Why hurry, here?",
+   "for": "His Monday call at Rita's is at eleven."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "drive",
+   "held": "told",
+   "when": {
+    "path": [
+     "f1_driven"
+    ],
+    "until_day": "tue"
+   },
+   "text": "Mickey's car at Julie Kettlewell's step, timed. The caff knew by ten.",
+   "for": "His tea at the caff at ten on Monday."
+  },
+  {
+   "who": "pc_ackrill",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "drive",
+   "held": "told",
+   "when": {
+    "path": [
+     "f1_driven"
+    ],
+    "until_day": "tue"
+   },
+   "text": "The tenfoot, in reverse, I'm told, sir. Is that usual?",
+   "for": "The late-turn constable, new to the Hook, on Monday afternoon or evening."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "drive",
+   "held": "told",
+   "when": {
+    "path": [
+     "f1_driven"
+    ],
+    "until_day": "tue"
+   },
+   "text": "Julie Kettlewell caught her boat, I'm told. You drove. Thank you.",
+   "for": "He knows who on Chapel Lane has work and who has none."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "collar",
+   "held": "told",
+   "when": {
+    "path": [
+     "runner_collared"
+    ]
+   },
+   "text": "You had a fare by the collar. I've logged the fare.",
+   "for": "She booked him; she logs what was owed and leaves out how it was asked for."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "collar",
+   "held": "seen",
+   "when": {
+    "path": [
+     "runner_collared"
+    ]
+   },
+   "text": "You run well, boss. I'd have stood and shouted.",
+   "for": "He watched the chase from the rank, where he stands."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "collar",
+   "held": "told",
+   "when": {
+    "path": [
+     "runner_collared"
+    ]
+   },
+   "text": "Chased a fare and caught him, I hear. I'd have clapped.",
+   "for": "At her shop door the same day."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "collar",
+   "held": "told",
+   "when": {
+    "path": [
+     "runner_collared"
+    ]
+   },
+   "text": "Collared a runner, I heard. Everyone who's ever legged it knows.",
+   "for": "Hanging about the rank that afternoon."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "collar",
+   "held": "seen",
+   "when": {
+    "path": [
+     "runner_collared"
+    ]
+   },
+   "text": "A fare's lawful to ask for, sir. A collar's the far edge of asking.",
+   "for": "On the day beat; a caution in all but name."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "collar",
+   "held": "told",
+   "when": {
+    "path": [
+     "runner_collared"
+    ]
+   },
+   "text": "Chased a man for his fare, I'm told. A large fare?",
+   "for": "Told in Ada's front room, where he sits from one."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "fight_won",
+   "held": "seen",
+   "text": "You won, boss, and were seen to. That's the easy half.",
+   "for": "He rides on the collections (spine S05) and watched it."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "fight_won",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "Lee Drewery stood, boss. His dad stood the same.",
+   "for": "Lee's father stood the pen beside Ron."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "fight_won",
+   "held": "seen",
+   "text": "I watched from car one. I'd have got out, but my seat's set.",
+   "for": "On the rank in car one, as he is all day."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "fight_won",
+   "held": "told",
+   "text": "Fists, I'm told. I've a column for paid, love. None for how.",
+   "for": "At her counter next morning."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "fight_won",
+   "held": "seen",
+   "text": "There was a fight. Should I have seen who won it?",
+   "for": "From his shop on the quay by day, or his window opposite Rita's step after six."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "fight_won",
+   "held": "told",
+   "text": "You won, I'm told. Win once and you get tried twice.",
+   "for": "Next morning from her counter hands."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "fight_won",
+   "held": "seen",
+   "text": "I watched all of it. You didn't enjoy it. I looked.",
+   "for": "At her window."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "fight_won",
+   "held": "seen",
+   "regard": [
+    "afraid"
+   ],
+   "text": "Saw you see him off. I've always spoken well of you.",
+   "for": "On Mickey's rank for part of every afternoon or evening; the fight changes how he reads him."
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "fight_won",
+   "held": "told",
+   "text": "Ha! Fists, they tell me. Mickey asked nicely and got tea.",
+   "for": "Told at the yard; he owes eighty and has it."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "fight_won",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "I stood and I got hurt. That's the whole of it.",
+   "for": "N03's force way, next day: Lee stood and got hurt, said to Frank's face."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "fight_won",
+   "held": "told",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "Lee Drewery's face has met something, sir. He says a door. I've written door.",
+   "for": "Next morning on the day beat: he reads Lee's marks; no complaint has been made."
+  },
+  {
+   "who": "pc_ackrill",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "fight_won",
+   "held": "told",
+   "text": "A fight, a crowd, and nobody saw a thing, sir.",
+   "for": "The late turn comes on it after it is over; nobody will sign."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "fight_won",
+   "held": "told",
+   "text": "You won a fight, I hear. Is he all right, son?",
+   "for": "From Ada on his afternoon call, or from the chapel hall's tea and talk."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "fight_won",
+   "held": "seen",
+   "text": "I'd a hand on Ada's door to stop it. Then it was over.",
+   "for": "A fight by the rank between one and half past four, seen from Ada's front room."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "fight_lost",
+   "held": "told",
+   "text": "Put on your back, I heard. Kettle's on. I've logged the kettle.",
+   "for": "Kind off the air; callers told her."
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "fight_lost",
+   "held": "told",
+   "text": "Lost, I hear. Don't go again tomorrow. Go when he's forgotten.",
+   "for": "On the night car."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "fight_lost",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "You're marked, love. I'll not ask. Does he still owe us?",
+   "for": "She sees the cut lip at her counter next morning; the fight was over Lee's fifteen pounds."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "fight_lost",
+   "held": "told",
+   "text": "Lost a fight, I hear. Sit and eat. Be proud after.",
+   "for": "At the caff; she feeds first."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "fight_lost",
+   "held": "seen",
+   "text": "I watched you go down. Losing's cheap the first time.",
+   "for": "From her step or her window across from it."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "fight_lost",
+   "held": "seen",
+   "text": "You went down, love, and got up. Mickey never did either.",
+   "for": "At her window."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "fight_lost",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "I'm not crowing. I've still not got your fifteen pound.",
+   "for": "Lee, the day after he put Frank down."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "fight_lost",
+   "held": "told",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "Lee Drewery floored you, I hear. He lifts fish boxes.",
+   "for": "Heard on the rank."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "fight_lost",
+   "held": "told",
+   "text": "Somebody put you down, I hear. We've all been put down here. We just weren't hit.",
+   "for": "At the caff, over the tea she makes last."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "fight_lost",
+   "held": "seen",
+   "text": "A split lip, sir. Say whose work and I've a pencil.",
+   "for": "He reads the mark on the beat next morning and invites a complaint."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "fight_lost",
+   "held": "seen",
+   "text": "A sore mouth, son. Did anybody see to it for you?",
+   "for": "He sees the mark and does not ask who."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "helped_up",
+   "held": "seen",
+   "text": "You got him up after, boss. You don't leave a man on the quay.",
+   "for": "Ron's code, kept."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "helped_up",
+   "held": "seen",
+   "text": "Knocked him down, stood him up. Sheila does that to figures.",
+   "for": "From the office, or her cigarette by the rank at twelve."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "helped_up",
+   "held": "seen",
+   "text": "You gave him your hand. I'd made my mind up, till then.",
+   "for": "At her window."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "helped_up",
+   "held": "seen",
+   "text": "Put him down, then helped him up. I'm telling both halves.",
+   "for": "From her shop door."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "helped_up",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "You gave me your hand up. I took it. Thanks. Once.",
+   "for": "Lee, the day after."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "helped_up",
+   "held": "seen",
+   "text": "Helped him up. So you're the sort it's safe to owe.",
+   "for": "From the rank; he reads a kindness as an opening."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "helped_up",
+   "held": "told",
+   "text": "He says he fell, sir, and you helped him up. I've written the second half.",
+   "for": "He has asked the other man, who will not complain."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "helped_up",
+   "held": "told",
+   "text": "A hand up, after, I'm told. Better never to need to.",
+   "for": "Parish talk, or Ada."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "blow_downed",
+   "held": "seen",
+   "regard": [
+    "angry"
+   ],
+   "text": "He were down, boss. That last one were for nobody.",
+   "for": "He watched it; said flat."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "blow_downed",
+   "held": "seen",
+   "regard": [
+    "angry"
+   ],
+   "text": "I'll stand your door, boss. I'll not stand by for that.",
+   "for": "The first strain on the bond; he names where his line is and goes back to the door."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "blow_downed",
+   "held": "seen",
+   "text": "He'd gone down, and you gave him another. I've put my headphones on for less.",
+   "for": "From her chair at the set."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "blow_downed",
+   "held": "told",
+   "text": "A man on the floor can't pay any faster, love.",
+   "for": "At her counter next morning."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "blow_downed",
+   "held": "seen",
+   "regard": [
+    "angry"
+   ],
+   "text": "He was down, and you hit him again. I'll not be knocking on the glass.",
+   "for": "At her window; her tea is offered by a knock on the glass (story.ada_window)."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "blow_downed",
+   "held": "told",
+   "text": "They're saying he was down when you hit him. I said no.",
+   "for": "At her shop door next day."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "blow_downed",
+   "held": "told",
+   "regard": [
+    "angry"
+   ],
+   "text": "Once he's on the ground it's finished. I'll serve you. Quietly.",
+   "for": "At her counter; she had it from her breakfast trade."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "blow_downed",
+   "held": "seen",
+   "regard": [
+    "afraid"
+   ],
+   "text": "He was down, mate. Everybody saw. I'm just stood further off.",
+   "for": "From the rank."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "blow_downed",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   },
+   "text": "I was down. You know I was down. So does the pen.",
+   "for": "Lee, the day after."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "blow_downed",
+   "held": "told",
+   "text": "Hit a man who was down, I hear. Even Rita gives a fortnight.",
+   "for": "Told at Rita's back door; the pawn's fortnight is the only mercy he knows."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "blow_downed",
+   "held": "told",
+   "text": "On the ground for the last blow, I'm told, sir. That changes the word.",
+   "for": "No statement yet; he says what the difference would be."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "blow_downed",
+   "held": "seen",
+   "text": "He was on the ground. What was the second one for?",
+   "for": "Seen from Ada's front room."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "blow_downed",
+   "held": "told",
+   "text": "He was already down, they tell me. Tell me otherwise, son.",
+   "for": "He is there in case a man wants to say something (casting sheet)."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "search_downed",
+   "held": "seen",
+   "text": "I saw you kneel by him. I thought, first-aider. Then I saw your hands.",
+   "for": "From the office window."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "search_downed",
+   "held": "seen",
+   "text": "You had his pockets out while he couldn't say no, boss.",
+   "for": "He rode along and watched."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "search_downed",
+   "held": "told",
+   "when": {
+    "path": [
+     "search_took"
+    ]
+   },
+   "text": "Money from a man lying down isn't paid, love. It's taken.",
+   "for": "N04: he tells her the money was a payment; she weighs it."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "search_downed",
+   "held": "seen",
+   "text": "I saw where your hands went when he was down, love.",
+   "for": "At her window."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "search_downed",
+   "held": "told",
+   "text": "Robbed him flat on his back, they're saying. I said never. Then I wondered.",
+   "for": "A search seen at a distance is told as a robbery (N04)."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "search_downed",
+   "held": "told",
+   "when": {
+    "path": [
+     "search_took"
+    ]
+   },
+   "text": "If his things reach my counter, I'll know whose they were.",
+   "for": "The pawn knows goods by their owner."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "search_downed",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee",
+     "search_took"
+    ]
+   },
+   "text": "There was money in my pocket when I went down. I can count lying flat.",
+   "for": "N04: Lee wakes knowing he was robbed and says so next day."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "search_downed",
+   "held": "seen",
+   "when": {
+    "path": [
+     "fight_lee",
+     "search_left"
+    ]
+   },
+   "text": "Went through my pockets and took nowt. Strange sort of insult.",
+   "for": "N04, the search that took nothing."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "search_downed",
+   "held": "told",
+   "text": "So listen. They're saying robbed. I've said searched. Searched sounds better.",
+   "for": "On the rank next day."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "search_downed",
+   "held": "told",
+   "when": {
+    "path": [
+     "search_took"
+    ]
+   },
+   "text": "A man came round with lighter pockets, sir. No complaint. Yet.",
+   "for": "On the beat next morning."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "search_downed",
+   "held": "told",
+   "text": "A man's pockets, while he was down, sir. So I'm told.",
+   "for": "Talk only; nothing reported."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "search_downed",
+   "held": "told",
+   "text": "You knelt beside him, they tell me. I'd hoped it was to help.",
+   "for": "Parish talk."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hard_look",
+   "held": "seen",
+   "text": "You stood closer to him than Mickey ever stood to anybody.",
+   "for": "On the rank, where the debtors are found."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hard_look",
+   "held": "seen",
+   "text": "Watched you square up to him. Mickey sent letters. Second class.",
+   "for": "Through the office window, or from her cigarette by the rank."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hard_look",
+   "held": "told",
+   "text": "A hard look's not an entry, love. What did he pay?",
+   "for": "At her counter with the debt book."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hard_look",
+   "held": "seen",
+   "text": "I saw that look, love. I've had warmer off my slab.",
+   "for": "From her shop door, next to the rank."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hard_look",
+   "held": "told",
+   "text": "Stood over a debtor, I'm told. Did it fetch more than asking?",
+   "for": "Told at Rita's or on the quay."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "hard_look",
+   "held": "told",
+   "when": {
+    "path": [
+     "on_darren"
+    ]
+   },
+   "text": "You fronted Darren Milner, I hear. Mine's nine pound. The look, or a letter?",
+   "for": "One debtor on another; she has heard it at the caff."
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "hard_look",
+   "held": "told",
+   "text": "Ha! Squaring up to debtors, I hear. I owe the most.",
+   "for": "At the yard."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "hard_look",
+   "held": "seen",
+   "when": {
+    "path": [
+     "on_darren"
+    ]
+   },
+   "text": "The look, in front of the rank. I've a reputation, mate.",
+   "for": "Darren himself, later the same day."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "hard_look",
+   "held": "seen",
+   "text": "You stood over that man, sir. No law against standing.",
+   "for": "On the day beat, which passes the rank."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "hard_look",
+   "held": "seen",
+   "text": "Through Ada's glass I heard nothing. I saw how he stood.",
+   "for": "In Ada's front room, opposite the rank, from one till about half past four."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "shove",
+   "held": "seen",
+   "text": "You shoved him. His feet left the kerb. I'm not criticising.",
+   "for": "From car one on the rank."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "shove",
+   "held": "seen",
+   "text": "Shove a debtor and he owes you a grievance as well.",
+   "for": "On her step with a cigarette at one."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "shove",
+   "held": "told",
+   "text": "Pushing men about on the pavement, I hear. Pull a chair out instead. Sit.",
+   "for": "It reached her counter; she feeds first and asks after."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "shove",
+   "held": "seen",
+   "text": "Saw you shove him. On Rita's step she'd charge for the step.",
+   "for": "On Rita's step from four, with Darren on the rank across the street."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "shove",
+   "held": "told",
+   "text": "Shoved a man for what he owes, I hear. For nine pound, do I get a nudge?",
+   "for": "One debtor on another, at the caff; she makes a joke of her own nine pounds."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "shove",
+   "held": "seen",
+   "text": "A look's no offence, sir. A hand on him is nearer one.",
+   "for": "On the day beat; a warning, not a charge."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "shove",
+   "held": "seen",
+   "text": "Your hands on him, son. I'd hoped the looking was all.",
+   "for": "From Ada's front room."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "threat",
+   "held": "seen",
+   "text": "If you'll not do it, boss, don't say it. I'm the one stood behind it.",
+   "for": "He stood at Frank's shoulder while it was said."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "threat",
+   "held": "seen",
+   "text": "I heard what you promised him. Not logged. Not forgotten either.",
+   "for": "Heard through the office door."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "threat",
+   "held": "told",
+   "text": "A frightened man doesn't pay faster, love. He moves house.",
+   "for": "At her counter with the debt book."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "threat",
+   "held": "seen",
+   "text": "You named a day, and what follows. Shall I remember that?",
+   "for": "In earshot; his silence has a price."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "threat",
+   "held": "told",
+   "text": "It's reached my counter, what you'd do to him. Not in my caff.",
+   "for": "It reached her counter."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "threat",
+   "held": "told",
+   "text": "Told him what Friday brings, I hear. My rent man says the same.",
+   "for": "One debtor on another."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "threat",
+   "held": "seen",
+   "regard": [
+    "afraid"
+   ],
+   "text": "What you said you'd do to him. Just him, or a policy?",
+   "for": "In earshot on the rank."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "threat",
+   "held": "told",
+   "text": "Words like those are an offence if he believes them, sir.",
+   "for": "Talk only; the man has made no complaint."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "threat",
+   "held": "seen",
+   "text": "I couldn't hear what you told him. I saw his face.",
+   "for": "From Ada's front room."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "terms",
+   "held": "seen",
+   "when": {
+    "path": [
+     "on_lee"
+    ]
+   },
+   "text": "Lee Drewery said aye to Fridays. I'll be stood here Fridays.",
+   "for": "N03's talk way with Lee; Ron heard the terms agreed. The sum is Frank's to name, so the line does not say it."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "terms",
+   "held": "seen",
+   "text": "You've given him Fridays, boss. By the second I'll know his word.",
+   "for": "Any debtor given time in Ron's hearing."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "terms",
+   "held": "told",
+   "text": "Terms. I can write that. Mickey only let me write owing.",
+   "for": "Entering the terms in the debt book."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "terms",
+   "held": "seen",
+   "text": "Fridays, you gave him. He'll pay, love. He's had witnesses, and I'm six of them.",
+   "for": "N03: one who heard the terms repeats them next day."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "terms",
+   "held": "told",
+   "text": "Gave him time, I hear. I sell time. You gave it away.",
+   "for": "The pawn's view."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "terms",
+   "held": "told",
+   "when": {
+    "path": [
+     "on_lee"
+    ]
+   },
+   "text": "You gave Lee Drewery Fridays, I hear. Mickey gave me nothing. He stopped my cars.",
+   "for": "Mickey stopped her cars in August (scene 01)."
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "terms",
+   "held": "told",
+   "text": "Ha! Terms, I hear. Mickey gave time, never counted it. You count.",
+   "for": "At the yard."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "terms",
+   "held": "told",
+   "text": "Terms, I hear, sir. No quarrel with a debt collected by arithmetic.",
+   "for": "On the day beat."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "terms",
+   "held": "told",
+   "text": "Time is a mercy too. I'm told you gave a man some.",
+   "for": "Parish talk."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "mercy",
+   "held": "seen",
+   "text": "Struck through, not rubbed out. I can still read it, love.",
+   "for": "She rules the line herself; a struck debt stays legible."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "mercy",
+   "held": "seen",
+   "text": "Mickey never struck one out, boss. He just stopped asking.",
+   "for": "He was at Frank's shoulder."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "mercy",
+   "held": "told",
+   "text": "Struck a debt out, Pauline says. Eight years here, and nobody asks how I am.",
+   "for": "At the office; he wants to be asked."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "mercy",
+   "held": "told",
+   "text": "Struck one out, I hear. My window's full of what happens when you don't.",
+   "for": "The pawn's window."
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "mercy",
+   "held": "told",
+   "text": "You've forgiven a debt, I hear. Kindly don't let my lodgers learn it's possible.",
+   "for": "Fish for the lodgers at Laverack's, where she hears it."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "mercy",
+   "held": "told",
+   "text": "A debt struck out, I'm told. Mickey would've carried it ten years and called that kindness.",
+   "for": "Told at her window."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "mercy",
+   "held": "seen",
+   "when": {
+    "path": [
+     "on_darren"
+    ]
+   },
+   "text": "Twenty-two pound, struck out. I've told eleven people. Was that wrong?",
+   "for": "Darren's own debt struck out (S03, N06)."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "mercy",
+   "held": "told",
+   "when": {
+    "path": [
+     "on_darren"
+    ]
+   },
+   "text": "Darren says you struck his out. Mine's nine. I'd sooner pay.",
+   "for": "She would sooner pay than be let off."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "mercy",
+   "held": "told",
+   "text": "One of the five struck out, I hear. The other four can count.",
+   "for": "Any debt struck; the five names."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "mercy",
+   "held": "told",
+   "text": "A debt written off at Mickey's, I'm told. New, on this beat.",
+   "for": "On the night beat."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "mercy",
+   "held": "told",
+   "text": "A debt forgiven, I'm told. We ask for that every Sunday.",
+   "for": "Parish talk; said warmly, never as a sermon."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "goods",
+   "held": "seen",
+   "when": {
+    "path": [
+     "goods_dennis"
+    ]
+   },
+   "text": "That battery off Iveson. She started first turn, boss. I've nowt to sit in her for.",
+   "for": "Dennis's battery for car two taken for part of the eighty; Ron has run her engine every morning since Mickey died."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "goods",
+   "held": "told",
+   "text": "Goods aren't money, love. The landlord doesn't take kind.",
+   "for": "At the debt book; the rent is owed in money."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "goods",
+   "held": "seen",
+   "when": {
+    "path": [
+     "goods_wayne"
+    ]
+   },
+   "text": "A fourteen-inch portable for thirty pound. Wayne's had the better of you.",
+   "for": "The set brought into the office."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "goods",
+   "held": "seen",
+   "when": {
+    "path": [
+     "goods_wayne"
+    ]
+   },
+   "text": "That set's from my back room. I'll settle it with Wayne.",
+   "for": "The stock is hers; she knows her own goods."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "goods",
+   "held": "told",
+   "text": "Took it in goods, I hear. Goods get recognised, love.",
+   "for": "At her shop door."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "goods",
+   "held": "told",
+   "text": "Paid in kind, was it? Kind of what? And whose before?",
+   "for": "He answers with questions."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "goods",
+   "held": "seen",
+   "when": {
+    "path": [
+     "goods_wayne"
+    ]
+   },
+   "text": "That portable wants a clout on the left when it rolls.",
+   "for": "Wayne, the day after his thirty was called square."
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "goods",
+   "held": "told",
+   "text": "Goods, they tell me. Ha! Now you're in my trade.",
+   "for": "At the yard."
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "goods",
+   "held": "seen",
+   "when": {
+    "path": [
+     "goods_dennis"
+    ]
+   },
+   "text": "How's the battery? Near new, I said. I never said how near.",
+   "for": "Dennis, after his battery was taken for the debt."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "goods",
+   "held": "told",
+   "text": "Taking goods now, I hear. Hands off my pager.",
+   "for": "On the rank."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "goods",
+   "held": "told",
+   "text": "Goods for a debt, sir. If he handed them over, his business. If not, mine.",
+   "for": "On the day beat; where the line lies."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "goods",
+   "held": "told",
+   "text": "His things for his debt, I hear. Had he a chair left?",
+   "for": "Parish talk."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "minding",
+   "held": "told",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   },
+   "text": "You stood Julie Kettlewell's step, I hear. That's a door, boss. Send me.",
+   "for": "On the door that evening; he lives on Chapel Lane and a door is his trade."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "minding",
+   "held": "told",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   },
+   "text": "Julie Kettlewell rang to say you stood her step. Paid for the call herself.",
+   "for": "Next morning at the set."
+  },
+  {
+   "who": "edith_stockill",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "minding",
+   "held": "seen",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   },
+   "text": "A man stood on the step of number nine at six. No voices were raised.",
+   "for": "From 12 Chapel Lane, across and along from number nine; at that distance by lamplight she holds a man, not a face, and says so to his face."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "minding",
+   "held": "seen",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   },
+   "text": "You stood there, and he took the rent and nowt else. First time ever.",
+   "for": "Julie, after the rent man has gone."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "minding",
+   "held": "told",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   },
+   "text": "You minded Julie Kettlewell's door, I heard. For nine pound owing?",
+   "for": "Next day on the rank."
+  },
+  {
+   "who": "pc_ackrill",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "minding",
+   "held": "seen",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   },
+   "text": "Right then, sir. You on a doorstep at six, and a rent collector suddenly polite.",
+   "for": "The late turn passes along Chapel Lane."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "minding",
+   "held": "seen",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   },
+   "text": "You were on Julie Kettlewell's step at six. I went in to my supper easier.",
+   "for": "Going in from the chapel to his supper at six, a few doors along Chapel Lane from Julie's step."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "I've written no charge. Sheila reads that column twice, love.",
+   "for": "She logs every fare."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "A fare at nothing is still a fare, love. Half of nothing's the driver's.",
+   "for": "At the day book."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "Free rides now, I hear. They'll be flagging me down next.",
+   "for": "On the rank."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "Wouldn't take a fare, I hear. That's round my queue quicker than a price rise.",
+   "for": "At her counter."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "Carried somebody for nothing, I'm told. Dearest fare you'll run, love.",
+   "for": "At her window."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "A free fare, I hear. You've told the Hook what your time's worth.",
+   "for": "The pawn's view."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "Free rides, I hear. I've a twenty-eight inch set wants carrying to North Road.",
+   "for": "He reads a kindness as a soft touch."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "Cab's free now, I heard. I've been walking like a mug.",
+   "for": "On the rank."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "A fare carried for nothing, sir. I've no form for it.",
+   "for": "On the day beat."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "free_fare",
+   "held": "seen",
+   "when": {
+    "path": [
+     "free_fare_walsh"
+    ]
+   },
+   "text": "You'd take no fare from the Infirmary, son. I put it in the roof fund. Mickey's, I wrote.",
+   "for": "He comes home from his sick calls by cab at half past ten on Monday and Wednesday to Saturday; the fare was his own."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "free_fare",
+   "held": "told",
+   "text": "No fare taken, I'm told. That travels further than the cab.",
+   "for": "Parish talk; most of the old go about by cab."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "lie",
+   "held": "told",
+   "when": {
+    "path": [
+     "claim_paid"
+    ]
+   },
+   "text": "You said he paid. He says not, love. He's nothing to gain.",
+   "for": "N02: the claim that a debtor paid, with nothing to show."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "lie",
+   "held": "told",
+   "when": {
+    "path": [
+     "bluff_ron"
+    ]
+   },
+   "text": "You told Lee I were round the corner, boss. Tell me first. I'll stand there.",
+   "for": "N02: the bluff Lee could see through."
+  },
+  {
+   "who": "terry_hodgson",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "lie",
+   "held": "told",
+   "text": "Nights, every fare talks. Not one tells it the way you told me.",
+   "for": "Any lie he was told and has since heard the truth of from his night fares."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "lie",
+   "held": "seen",
+   "text": "I'd watched it from here, love, before you told me different.",
+   "for": "Any lie told to her about a thing she saw from her window."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "lie",
+   "held": "told",
+   "regard": [
+    "angry"
+   ],
+   "text": "A tale, over my own counter. Tea's full price now.",
+   "for": "Any lie told at the caff and found out."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "lie",
+   "held": "told",
+   "text": "What you told me and what I've heard don't match. Which shall I pass on?",
+   "for": "Any lie he can set beside the truth."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "lie",
+   "held": "seen",
+   "when": {
+    "path": [
+     "bluff_ron"
+    ]
+   },
+   "text": "Ron round the corner, you said. I could see Ron.",
+   "for": "N02: the bluff weighed against what Lee could see."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "lie",
+   "held": "told",
+   "when": {
+    "path": [
+     "claim_paid",
+     "on_darren"
+    ]
+   },
+   "text": "Your book says I've paid something off. I'd remember, mate.",
+   "for": "N02: the false claim comes back from the debtor it named, who has heard what the debt book now says."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "lie",
+   "held": "seen",
+   "text": "Lying's my trade, so I say it kindly. You look left first.",
+   "for": "Any lie told to Darren that he saw through."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "lie",
+   "held": "told",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_stopped",
+     "envelope_seized"
+    ]
+   },
+   "text": "PC Haigh's book has what you told him, sir. The next line has the envelope.",
+   "for": "Whatever he told PC Haigh at the stop, what showed under his coat disproved it and the envelope was kept (N05, WI-P03); read from the pocketbook next morning."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "lie",
+   "held": "told",
+   "text": "I wrote down what you said, sir. I've since had to write under it.",
+   "for": "Any lie told to him."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "lie",
+   "held": "told",
+   "text": "I took your word for it, son. I've since heard it otherwise.",
+   "for": "Any lie told to him."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "window",
+   "held": "seen",
+   "text": "Glass, boss. Folk hear glass three streets off.",
+   "for": "He was by; says how far the noise carries."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "window",
+   "held": "told",
+   "text": "A window's gone in and I've had four calls. None said your name. Two paused.",
+   "for": "At the telephone."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "window",
+   "held": "told",
+   "when": {
+    "until_week": 1
+   },
+   "text": "A window put in, and they're saying you. I said he's only been here since Monday.",
+   "for": "Week one only."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "window",
+   "held": "seen",
+   "text": "Glass in the road. Did I see who? Would I say?",
+   "for": "He saw it done and prices his silence."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "window",
+   "held": "seen",
+   "text": "I saw whose hand put that window in. What I do with that is mine.",
+   "for": "At her window across the street: she holds it as seen and says so, and keeps her own counsel on the rest."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "window",
+   "held": "told",
+   "text": "Glass went, I hear. There's tape for that. Fifty pence a roll.",
+   "for": "The back room sells what the window does not."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "window",
+   "held": "told",
+   "text": "So listen. That window. I've heard who. Nobody's asked me yet.",
+   "for": "On the rank."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "window",
+   "held": "told",
+   "when": {
+    "until_week": 2
+   },
+   "text": "A window went in, sir. You're new here. New faces get asked first.",
+   "for": "Told of the window on the day beat; while he is new on the street the question comes to him first."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "window",
+   "held": "told",
+   "text": "A window broken, I hear. Glass can be paid for, son.",
+   "for": "Parish talk; he points at the amends."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "door_forced",
+   "held": "seen",
+   "text": "Door were forced, boss. I know a shoulder by the frame.",
+   "for": "He has looked at the door since."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "door_forced",
+   "held": "told",
+   "text": "Somebody's door went in, I hear. It'll reach my counter as a bill.",
+   "for": "At her counter."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "door_forced",
+   "held": "told",
+   "text": "Forcing doors on my street now, I'm told. I've changed my lock.",
+   "for": "At the pawn."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "door_forced",
+   "held": "told",
+   "text": "My counter says you put a door in. Half the street eats there.",
+   "for": "From her breakfast trade: half the street eats there and she hears all of it (her card)."
+  },
+  {
+   "who": "norman_dent",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "door_forced",
+   "held": "seen",
+   "text": "A door went on the row. I heard it give. Whose shoulder, I couldn't say.",
+   "for": "A door forced on the warehouse row, in his hearing on his round; he never looks."
+  },
+  {
+   "who": "dennis_iveson",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "door_forced",
+   "held": "told",
+   "text": "Ha! A door forced, I hear. Les Cotterill would've used a wire.",
+   "for": "At the yard, where Les works afternoons."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "door_forced",
+   "held": "told",
+   "text": "Door kicked in, I heard. You'd never get picked, making that noise.",
+   "for": "At the pen or the fish dock."
+  },
+  {
+   "who": "pc_haigh",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "door_forced",
+   "held": "seen",
+   "text": "A door forced on my beat. I tried it at midnight.",
+   "for": "He found it on his round; he says it to the man he thinks of, and no more."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "door_forced",
+   "held": "told",
+   "text": "I hear a door was broken in, son. A lock's a small thing till it's yours.",
+   "for": "Parish talk."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "theft",
+   "held": "told",
+   "text": "Something left a counter unpaid, they say. I'd sooner you'd asked me.",
+   "for": "At her counter."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "theft",
+   "held": "seen",
+   "text": "This street trusted Mickey, boss. Worth more than what you lifted.",
+   "for": "He saw it."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "theft",
+   "held": "seen",
+   "text": "I saw what went in your pocket, love. Not paid for.",
+   "for": "She saw it."
+  },
+  {
+   "who": "rita_welburn",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "theft",
+   "held": "told",
+   "text": "Off a counter, I hear. Don't bring it to mine.",
+   "for": "At the pawn."
+  },
+  {
+   "who": "wayne_harrison",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "theft",
+   "held": "told",
+   "text": "Lifting off counters, I hear? Beneath a man with two cars.",
+   "for": "At Rita's back door."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "theft",
+   "held": "seen",
+   "text": "Saw that go in your pocket. Smooth. They count here, mind.",
+   "for": "He was by."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "theft",
+   "held": "told",
+   "text": "A shopkeeper's short one item and long one description, sir.",
+   "for": "A complaint with no name on it yet."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "theft",
+   "held": "told",
+   "text": "Taken off a counter, I hear. If you're short, my door's open.",
+   "for": "Parish talk; he takes it for need."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "robbery",
+   "held": "seen",
+   "text": "A man's money, in the street, boss. That's not collecting.",
+   "for": "He saw it."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "robbery",
+   "held": "told",
+   "text": "A man rang to say somebody off Mickey's robbed him. I said we only do cars.",
+   "for": "At the telephone."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "robbery",
+   "held": "told",
+   "text": "A man told me he'd been robbed. He described you over my tea.",
+   "for": "At the caff."
+  },
+  {
+   "who": "hal_metcalfe",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "robbery",
+   "held": "told",
+   "text": "A man lost his money in the street, I'm told. Not by dropping it.",
+   "for": "On the quay."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "robbery",
+   "held": "told",
+   "regard": [
+    "afraid"
+   ],
+   "text": "They're saying robbery. I've always paid what I could, haven't I?",
+   "for": "On the rank."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "robbery",
+   "held": "told",
+   "text": "Somebody's money went in the street, I heard. That was his week.",
+   "for": "At the pen."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "robbery",
+   "held": "told",
+   "text": "A man says he was robbed in the street, sir. He gave a fair description.",
+   "for": "The man robbed has told the day constable; nobody is charged, so he says only what he was told."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "robbery",
+   "held": "told",
+   "text": "A man came to me robbed and frightened. He'd not say who. I didn't ask.",
+   "for": "The man came to the priest's house."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "You stopped, you rang, you stayed. It's logged, love.",
+   "for": "At the set."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "You stopped for the one you knocked down, I'm told. That part I've written down.",
+   "for": "At her counter."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "Stopped and stayed, I hear, boss. Folk'll remember that part right.",
+   "for": "On the rank."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hit_helped",
+   "held": "seen",
+   "text": "You hit them, love, and you stayed. I'll say the second part loudest.",
+   "for": "One of those who stopped to look."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hit_helped",
+   "held": "seen",
+   "text": "You never left their side. I saw. There's a dinner here when you've stopped shaking.",
+   "for": "She came out to it."
+  },
+  {
+   "who": "sylvia_rennison",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "An accident, I'm told, and you stopped. I should hope so.",
+   "for": "Told at Regent House."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "You stopped, I heard. The rest stood looking. You rang.",
+   "for": "On the rank."
+  },
+  {
+   "who": "julie_kettlewell",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "Knocked somebody down and stayed to say so, I hear. Mickey'd have sent Kevin.",
+   "for": "At the caff."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "You stopped and stayed, sir. That's in my book. So's the rest.",
+   "for": "He takes the particulars; no charge."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "hit_helped",
+   "held": "told",
+   "when": {
+    "story": [
+     "victim_in_infirmary"
+    ]
+   },
+   "text": "I sat with them at the Infirmary. You stayed till the ambulance came, they said.",
+   "for": "His sick calls at the Infirmary (Monday, Wednesday to Saturday evenings); the one knocked down remembers who stopped."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "hit_helped",
+   "held": "told",
+   "text": "You stayed by the one you hurt, I hear. That's all a man can do.",
+   "for": "Parish talk, on a day he has not been to the Infirmary."
+  },
+  {
+   "who": "pauline_kitching",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "A regular's rung the north rank for a car. Told me why first. A Mickey's cab never stopped.",
+   "for": "At the telephone; fares go to the other firm for some days (S20)."
+  },
+  {
+   "who": "sheila_dunn",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "One of our cars left somebody in the road, I'm told. I've two to ask, love.",
+   "for": "At her counter."
+  },
+  {
+   "who": "ron_kirby",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "Somebody left lying in the road, I hear, boss. A docker would've gone back.",
+   "for": "Ron's code, broken: on the docks nobody left a man lying."
+  },
+  {
+   "who": "kevin_needham",
+   "situation": "story.said_to_face",
+   "witness_kind": "firm",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "They've car two's plate, not mine. I've told four people.",
+   "for": "On the rank; the car was car two."
+  },
+  {
+   "who": "brenda_laverack",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "A Mickey's cab knocked somebody flat and kept going. Tell me it wasn't you, love.",
+   "for": "From her queue."
+  },
+  {
+   "who": "ada_vane",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hit_run",
+   "held": "seen",
+   "text": "I heard the bang. I saw the roof sign. It didn't slow.",
+   "for": "At her window."
+  },
+  {
+   "who": "grace_rinaldi",
+   "situation": "story.said_to_face",
+   "witness_kind": "street",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "Somebody's hurt off a cab from your rank. Go and see them.",
+   "for": "At the caff."
+  },
+  {
+   "who": "darren_milner",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "So listen. Everybody read the roof sign. Nobody saw the driver. I might have.",
+   "for": "On the rank; he has a price."
+  },
+  {
+   "who": "lee_drewery",
+   "situation": "story.said_to_face",
+   "witness_kind": "hustler",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "A cab knocked somebody down and drove on, I heard. The pen knows which firm.",
+   "for": "At the pen."
+  },
+  {
+   "who": "pc_ibbotson",
+   "situation": "story.said_to_face",
+   "witness_kind": "law",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "A cab from this office left a person in the road, sir. Who had the wheel?",
+   "for": "He has the plate and asks; no charge yet."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "hit_run",
+   "held": "told",
+   "when": {
+    "story": [
+     "victim_in_infirmary"
+    ]
+   },
+   "text": "At the Infirmary they asked me who drove on. I said I didn't know. I'd like that kept true.",
+   "for": "His sick calls at the Infirmary (Monday, Wednesday to Saturday evenings); only where the one knocked down was taken in."
+  },
+  {
+   "who": "brendan_walsh",
+   "situation": "story.said_to_face",
+   "witness_kind": "church",
+   "deed": "hit_run",
+   "held": "told",
+   "text": "There's a person hurt and nobody stopped, I hear. I'd go and ask after them, son.",
+   "for": "Parish talk; he points at the amends and accuses nobody."
+  }
+ ]
+}

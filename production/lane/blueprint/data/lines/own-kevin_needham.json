@@ -52,7 +52,10 @@
      "stranger"
     ]
    },
-   "for": "Monday, a stranger in a black suit and tie"
+   "for": "Monday, a stranger in a black suit and tie",
+   "when": {
+    "until_day": "mon"
+   }
   },
   {
    "id": "kevin_needham.s1.greeting_owner.01",
@@ -103,7 +106,13 @@
      "owner"
     ]
    },
-   "for": "from the day after the speech on the rank"
+   "for": "from the day after the speech on the rank",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "want_speech_said"
+    ]
+   }
   },
   {
    "id": "kevin_needham.s1.greeting_owner.04",
@@ -137,7 +146,10 @@
      "owner"
     ]
    },
-   "for": "on the rank, week one"
+   "for": "on the rank, week one",
+   "when": {
+    "until_week": 1
+   }
   },
   {
    "id": "kevin_needham.s1.greeting_regard_afraid.01",
@@ -360,7 +372,12 @@
    "conditions": {
     "deed": "carry"
    },
-   "for": "after he carried the envelope to the landing"
+   "for": "after he carried the envelope to the landing",
+   "when": {
+    "path": [
+     "carry_by_frank"
+    ]
+   }
   },
   {
    "id": "kevin_needham.s1.after_deed.02",
@@ -508,7 +525,13 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "Tuesday on, if the envelope reached the landing on Monday; second hand from Terry"
+   "for": "Tuesday on, if the envelope reached the landing on Monday; second hand from Terry",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "envelope_down"
+    ]
+   }
   },
   {
    "id": "kevin_needham.s1.gossip.02",

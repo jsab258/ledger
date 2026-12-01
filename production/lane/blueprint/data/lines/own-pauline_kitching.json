@@ -35,7 +35,10 @@
      "stranger"
     ]
    },
-   "for": "at the counter, a stranger in black, Monday morning"
+   "for": "at the counter, a stranger in black, Monday morning",
+   "when": {
+    "until_day": "mon"
+   }
   },
   {
    "id": "pauline_kitching.s1.greeting_stranger.02",
@@ -351,7 +354,12 @@
    "conditions": {
     "deed": "carry"
    },
-   "for": "after he carried the envelope to the landing"
+   "for": "after he carried the envelope to the landing",
+   "when": {
+    "path": [
+     "carry_by_frank"
+    ]
+   }
   },
   {
    "id": "pauline_kitching.s1.after_deed.02",

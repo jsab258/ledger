@@ -209,7 +209,13 @@
     ],
     "deed": "boast"
    },
-   "for": "from Tuesday, after Monday night's speech got round"
+   "for": "from Tuesday, after Monday night's speech got round",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "want_speech_said"
+    ]
+   }
   },
   {
    "id": "hal_metcalfe.s1.after_deed.02",

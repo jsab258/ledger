@@ -32965,7 +32965,16 @@
    },
    "for": "greeting, reacting to how he looks, stranger",
    "fills": "office_worker.greet-regard-appearance.to_write",
-   "dialect": "plain"
+   "dialect": "plain",
+   "when": {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ]
+   }
   },
   {
    "id": "office_worker.greet-regard-appearance.s1.04",

@@ -89,7 +89,15 @@
      "neutral"
     ]
    },
-   "for": "on her Quay Street round, Monday to Thursday"
+   "for": "on her Quay Street round, Monday to Thursday",
+   "when": {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu"
+    ]
+   }
   },
   {
    "id": "dawn_pybus.s1.greeting_regard_afraid.01",
@@ -339,7 +347,10 @@
      "owner"
     ]
    },
-   "for": "week one; holds: the three weeks since Mickey died"
+   "for": "week one; holds: the three weeks since Mickey died",
+   "when": {
+    "until_week": 1
+   }
   },
   {
    "id": "dawn_pybus.s1.farewell.01",

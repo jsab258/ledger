@@ -211,7 +211,13 @@
     ],
     "deed": "carry_seen"
    },
-   "for": "from Tuesday, if Frank took the envelope down in the suit (the ferry clerk lodges with her); carry_seen: carried in the suit, Karen told Sylvia (scene 03)"
+   "for": "from Tuesday, if Frank took the envelope down in the suit (the ferry clerk lodges with her); carry_seen: carried in the suit, Karen told Sylvia (scene 03)",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_suit"
+    ]
+   }
   },
   {
    "id": "sylvia_rennison.s1.after_deed.02",
@@ -229,7 +235,13 @@
     ],
     "deed": "boast"
    },
-   "for": "from Tuesday, after Monday night's speech got round"
+   "for": "from Tuesday, after Monday night's speech got round",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "want_speech_said"
+    ]
+   }
   },
   {
    "id": "sylvia_rennison.s1.crime_face.01",
@@ -316,7 +328,13 @@
      "owner"
     ]
    },
-   "for": "from Tuesday, if the envelope reached the landing: the fare the torch stopped on"
+   "for": "from Tuesday, if the envelope reached the landing: the fare the torch stopped on",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "envelope_down"
+    ]
+   }
   },
   {
    "id": "sylvia_rennison.s1.gossip.02",
@@ -328,7 +346,13 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "from Wednesday, if the envelope reached the landing on Monday"
+   "for": "from Wednesday, if the envelope reached the landing on Monday",
+   "when": {
+    "from_day": "wed",
+    "story": [
+     "envelope_down"
+    ]
+   }
   },
   {
    "id": "sylvia_rennison.s1.gossip.03",

@@ -225,7 +225,10 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "the timber ship held at the wall (game weeks 1 to 4)"
+   "for": "the timber ship held at the wall (game weeks 1 to 4)",
+   "when": {
+    "until_week": 4
+   }
   },
   {
    "id": "lee_drewery.s1.everyday.02",
@@ -355,7 +358,13 @@
    "conditions": {
     "deed": "drive"
    },
-   "for": "the day of F1 (car two reversed down the tenfoot), held from the street's telling"
+   "for": "the day of F1 (car two reversed down the tenfoot), held from the street's telling",
+   "when": {
+    "until_day": "mon",
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "lee_drewery.s1.after_deed.02",
@@ -385,7 +394,12 @@
    "conditions": {
     "deed": "boast"
    },
-   "for": "Frank's speech on the rank (forty-one doors), come round to him from Darren; he means the dock gate"
+   "for": "Frank's speech on the rank (forty-one doors), come round to him from Darren; he means the dock gate",
+   "when": {
+    "story": [
+     "want_speech_said"
+    ]
+   }
   },
   {
    "id": "lee_drewery.s1.after_deed.04",

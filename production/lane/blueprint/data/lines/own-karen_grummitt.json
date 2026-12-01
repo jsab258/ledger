@@ -86,7 +86,10 @@
      "neutral"
     ]
    },
-   "for": "at the ticket window, week one"
+   "for": "at the ticket window, week one",
+   "when": {
+    "until_week": 1
+   }
   },
   {
    "id": "karen_grummitt.s1.greeting_regard_afraid.01",
@@ -337,7 +340,13 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "holds from Tuesday if the envelope went down: the lodger not home (scene 03)"
+   "for": "holds from Tuesday if the envelope went down: the lodger not home (scene 03)",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "envelope_down"
+    ]
+   }
   },
   {
    "id": "karen_grummitt.s1.farewell.01",

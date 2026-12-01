@@ -333,7 +333,13 @@
    "conditions": {
     "deed": "drive"
    },
-   "for": "the day of F1 (Pauline's count on the open channel), held from the street's telling"
+   "for": "the day of F1 (Pauline's count on the open channel), held from the street's telling",
+   "when": {
+    "until_day": "mon",
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "wayne_harrison.s1.after_deed.02",
@@ -348,7 +354,12 @@
    "conditions": {
     "deed": "boast"
    },
-   "for": "Frank's speech on the rank, come round from Darren"
+   "for": "Frank's speech on the rank, come round from Darren",
+   "when": {
+    "story": [
+     "want_speech_said"
+    ]
+   }
   },
   {
    "id": "wayne_harrison.s1.after_deed.03",

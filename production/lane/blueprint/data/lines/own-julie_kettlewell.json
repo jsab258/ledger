@@ -53,7 +53,14 @@
     ],
     "deed": "drive"
    },
-   "for": "Frank comes near on Tuesday or Wednesday after F1, where he told her the nine would keep till Friday"
+   "for": "Frank comes near on Tuesday or Wednesday after F1, where he told her the nine would keep till Friday",
+   "when": {
+    "from_day": "tue",
+    "until_day": "wed",
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "julie_kettlewell.s1.greeting_regard_afraid.01",
@@ -87,7 +94,12 @@
      "angry"
     ]
    },
-   "for": "he let her call go on the first morning (F1 not driven); D09's opening"
+   "for": "he let her call go on the first morning (F1 not driven); D09's opening",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   }
   },
   {
    "id": "julie_kettlewell.s1.greeting_regard_angry.02",
@@ -224,7 +236,12 @@
    "conditions": {
     "deed": "drive"
    },
-   "for": "after F1, where she caught the 9.20 boat"
+   "for": "after F1, where she caught the 9.20 boat",
+   "when": {
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "julie_kettlewell.s1.after_deed.02",
@@ -254,7 +271,13 @@
    "conditions": {
     "deed": "minding"
    },
-   "for": "after Frank stood at her door when the rent man came (Wednesday at six)"
+   "for": "after Frank stood at her door when the rent man came (Wednesday at six)",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   }
   },
   {
    "id": "julie_kettlewell.s1.crime_face.01",

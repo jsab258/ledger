@@ -277,7 +277,13 @@
     ],
     "deed": "drive"
    },
-   "for": "within a day of the tenfoot backwards (deed F1, done); he was told, not there"
+   "for": "within a day of the tenfoot backwards (deed F1, done); he was told, not there",
+   "when": {
+    "until_day": "tue",
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "pc_ibbotson.s1.after_deed.02",

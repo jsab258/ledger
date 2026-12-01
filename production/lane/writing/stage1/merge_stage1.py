@@ -8,6 +8,8 @@ Reads production/lane/writing/stage1/drafts/*.json and writes:
   fares.json            (the 27 stage 1 rides' talk, in order in, ride, ride, pay, out, after)
   line-situations.json  (the new situations and the van_man kind)
 Idempotent: records with "stage1": true are removed before re-adding, so it can run again after rewrites.
+Keeps "when" (job w1b, 1 Dec 2026): a draft line's own "when" passes through; otherwise the "when" the merged record
+already carried is kept, matched by its text, else by its id when its "for" is unchanged (lines/README.md).
 Run from anywhere: python3 production/lane/writing/stage1/merge_stage1.py
 """
 import json, os, re, glob, collections
@@ -40,6 +42,29 @@ def cond(l):
     return c
 
 
+def _when_key(text):
+    return re.sub(r'\s+', ' ', text.strip().lower())
+
+
+# the "when" each merged stage 1 record carries now, so a re-merge keeps it (job w1b)
+KEEP_TEXT, KEEP_ID = {}, {}
+for _f in glob.glob(os.path.join(D, 'lines', '*.json')):
+    for _x in load(_f)['lines']:
+        if _x.get('stage1') and _x.get('when'):
+            KEEP_TEXT[_when_key(_x['text'])] = _x['when']
+            KEEP_ID[_x['id']] = (_x.get('for'), _x['when'])
+
+
+def keep_when(r, l):
+    if l.get('when'):
+        r['when'] = l['when']
+    elif _when_key(r['text']) in KEEP_TEXT:
+        r['when'] = KEEP_TEXT[_when_key(r['text'])]
+    elif r['id'] in KEEP_ID and KEEP_ID[r['id']][0] == r.get('for'):
+        r['when'] = KEEP_ID[r['id']][1]
+    return r
+
+
 def record(l, rid, once, unit):
     r = {'id': rid, 'who': WHO_FIX.get(l['who'], l['who']), 'situation': l['situation'], 'text': l['text'].strip(),
          'once': once, 'words': len(l['text'].split()), 'tokens': sorted(set(TOK.findall(l['text']))),
@@ -51,7 +76,7 @@ def record(l, rid, once, unit):
         r['for'] = l['for']
     if l.get('record'):
         r['fills'] = l['record']
-    return r
+    return keep_when(r, l)
 
 
 def slug(s):
@@ -132,6 +157,8 @@ if os.path.exists(sp):
             for i, l in enumerate(by[x['id']], 1):
                 r = record(l, x['id'].replace('.to_write', f'.s1.{i:02d}'), 'week', 'street-stage1.json')
                 r['dialect'] = 'plain'
+                if 'when' in r:
+                    r['when'] = r.pop('when')
                 out.append(r)
                 counts['street'] += 1
             x = dict(x, status='written by job w1, 1 Dec 2026: its six lines follow (ids .s1.01 to .s1.06)')

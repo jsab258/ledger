@@ -1,0 +1,1238 @@
+{
+ "unit": "ledger-texts-stage1",
+ "writer": "claude-fable-5-2",
+ "changes": [
+  {
+   "file": "ledger-texts.json",
+   "where": "job_steps[id=job1]",
+   "old": {
+    "id": "job1",
+    "name": "The Monday bag",
+    "family": "night",
+    "giver": "ron",
+    "channel_place": "the rank outside Mickey's",
+    "take_line": "Said yes to the Monday bag: ferry landing shelter to Metcalfe's back door.",
+    "refuse_line": "Told Ron no to the Monday bag.",
+    "fail_line": "Never turned up for the Monday bag.",
+    "steps": [
+     {
+      "id": "lift",
+      "place": "landing_shelter",
+      "landmark": "the shelter at the ferry landing, the bag under the bench",
+      "line": "Lifted the bag at the landing shelter."
+     },
+     {
+      "id": "drop",
+      "place": "metcalfes",
+      "landmark": "the back door of Metcalfe's, 5 The Quay, in the alley",
+      "line": "Handed the bag in at Metcalfe's back door.",
+      "pay_line": "Twenty pounds in the tin, {first}'s cut."
+     }
+    ],
+    "src": "ledger.js openNow; 2.9.1; economy design (the outfit's landing runs, 20 pounds Tom's cut)",
+    "window_text": "Tonight, after the last ferry",
+    "lost_line": "The bag was taken before it reached the door."
+   },
+   "new": {
+    "id": "job1",
+    "name": "Mickey's envelope",
+    "family": "night",
+    "giver": "ron",
+    "channel_place": "the rank outside Mickey's",
+    "take_line": "Told Ron yes: Mickey's envelope to the ferry landing tonight, after ten.",
+    "refuse_line": "Told Ron to tell them no. He asked once more. Told him yes.",
+    "fail_line": "Never took the envelope down to the landing.",
+    "steps": [
+     {
+      "id": "lift",
+      "place": "rank_mickeys",
+      "landmark": "the rank outside Mickey's, under the lamp",
+      "line": "Took Mickey's envelope from Ron's hand on the rank. Behind its window, in blue: 2.40, 1.90, 3.10."
+     },
+     {
+      "id": "wear",
+      "place": "rank_mickeys",
+      "landmark": "the rank outside Mickey's",
+      "line": "Put on the dark coat Ron brought out on its hanger, and went down in that."
+     },
+     {
+      "id": "drop",
+      "place": "ferry_landing",
+      "landmark": "the ferry landing, by the ticket window, under the overhang",
+      "line": "At the ferry landing the man by the ticket window said \"Mickey's?\" Answered to it and handed him the envelope.",
+      "pay_line": "No money changed hands at the landing."
+     }
+    ],
+    "src": "story/paper/scenes 02 and 03 with their Frank-written versions; HEADERS L02 and L03; canon (the envelope holds a copy of the night's fares); ECONOMY-PASS-2026-12, M-24 (the Act I runs pay Frank nothing); the ids job1, lift and drop kept from ledger.js openNow",
+    "window_text": "Tonight, after ten",
+    "lost_line": "The constable kept Mickey's envelope. Nothing went down to the landing tonight.",
+    "late_line": "Reached the landing after one. Nobody by the ticket window.",
+    "more_lines": [
+     {
+      "id": "wait",
+      "at": "ask",
+      "line": "Told Ron not tonight. The envelope waits on an answer.",
+      "when": {
+       "path": [
+        "ask_waiting"
+       ]
+      },
+      "if": "he says not tonight"
+     },
+     {
+      "id": "away",
+      "at": "ask",
+      "line": "Walked off with no answer given. The envelope waits on one.",
+      "when": {
+       "path": [
+        "ask_waiting"
+       ]
+      },
+      "if": "he walks away or goes upstairs without answering"
+     },
+     {
+      "id": "opened",
+      "at": "lift",
+      "line": "Looked inside the envelope: a pink carbon of the night's fares, eleven lines. The last: 10.00, Office, three columns empty, R.K.",
+      "when": {
+       "path": [
+        "envelope_opened"
+       ]
+      }
+     },
+     {
+      "id": "suit",
+      "at": "wear",
+      "line": "Left the coat on its hanger and went down as he was, in the funeral suit.",
+      "when": {
+       "path": [
+        "carry_in_suit"
+       ]
+      }
+     },
+     {
+      "id": "ticket",
+      "at": "wear",
+      "line": "The laundry ticket pinned in the coat's collar says KIRBY.",
+      "if": "the coat is in his hands and he reads the ticket"
+     },
+     {
+      "id": "stopped",
+      "at": "drop",
+      "line": "Stopped by a constable on the way down. He read the carbon and gave it back.",
+      "when": {
+       "path": [
+        "carry_stopped",
+        "envelope_handed_back"
+       ]
+      }
+     },
+     {
+      "id": "own_name",
+      "at": "drop",
+      "line": "Stood at the landing and would not answer to Mickey's. Came away with the envelope.",
+      "when": {
+       "path": [
+        "would_not_answer"
+       ]
+      }
+     },
+     {
+      "id": "empty",
+      "at": "drop",
+      "line": "Took the envelope down with nothing in it. The man weighed it on two fingers.",
+      "when": {
+       "path": [
+        "envelope_empty"
+       ]
+      }
+     },
+     {
+      "id": "to_ron",
+      "at": "drop",
+      "line": "Gave Ron the empty envelope at the wall. He put it away.",
+      "when": {
+       "story": [
+        "envelope_down"
+       ],
+       "path": [
+        "carry_by_frank"
+       ]
+      }
+     },
+     {
+      "id": "followed",
+      "at": "drop",
+      "line": "Followed the van from the landing. It went up the cold-store road, after a fare from the boarding house.",
+      "when": {
+       "path": [
+        "van_followed"
+       ]
+      }
+     },
+     {
+      "id": "ron_down",
+      "at": "ask",
+      "line": "Ron walked the envelope down alone. He did not look round.",
+      "when": {
+       "path": [
+        "ask_refused"
+       ]
+      }
+     },
+     {
+      "id": "ron_watched",
+      "at": "drop",
+      "line": "Watched from the wall: Ron held it out, said one thing, and stood while the man read the sheet under the lamp.",
+      "when": {
+       "path": [
+        "ask_refused"
+       ]
+      },
+      "if": "he follows Ron at a distance"
+     }
+    ],
+    "kept_words": [
+     {
+      "id": "ask",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"Mickey took this down the ferry landing, regular. After ten, to the man who asks for Mickey's.\""
+     },
+     {
+      "id": "warning",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"Say no and that's Mickey's arrangement finished, mind; your call.\""
+     },
+     {
+      "id": "what_for",
+      "at": "ask",
+      "who": "ron",
+      "line": "What Mickey got for it, Ron says: \"Left alone.\""
+     },
+     {
+      "id": "coat",
+      "at": "wear",
+      "who": "ron",
+      "line": "Ron says: \"If you go tonight, boss, wear that. In the dark nobody looks twice at a coat.\""
+     },
+     {
+      "id": "inside",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"Never asked. Never looked. It's not mine to look.\"",
+      "if": "he asks Ron what is in it"
+     },
+     {
+      "id": "the_man",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"Stands by the ticket window. He'll say Mickey's. You say nowt else to him and he'll say nowt to you.\"",
+      "if": "he asks Ron who the man is"
+     },
+     {
+      "id": "left_alone",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"Gate let his cars through. Licence come back signed. Nobody stood on that step he didn't want there. Thirty year.\"",
+      "if": "he asks Ron what left alone was"
+     },
+     {
+      "id": "ron_carry",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"I'd carry it. They'd not take it. It has to be Mickey's, and that's you now.\"",
+      "if": "he tells Ron to carry it himself"
+     },
+     {
+      "id": "way",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron gave the way: \"Downhill. You'll not miss the water.\"",
+      "if": "the player's own words ask the way (no line of Frank's does)"
+     },
+     {
+      "id": "coat_whose",
+      "at": "wear",
+      "who": "ron",
+      "line": "Ron says: \"It's just a coat.\"",
+      "if": "he asks Ron about the coat"
+     },
+     {
+      "id": "for_good",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"That's Mickey's arrangement finished, for good.\"",
+      "when": {
+       "path": [
+        "ask_refused"
+       ]
+      }
+     },
+     {
+      "id": "walk_it_down",
+      "at": "ask",
+      "who": "ron",
+      "line": "Ron says: \"I'll walk it down. It's owed that.\"",
+      "when": {
+       "path": [
+        "ask_refused"
+       ]
+      }
+     },
+     {
+      "id": "done_with_us",
+      "at": "drop",
+      "who": "ron",
+      "line": "Ron says: \"He said they're done with us. And he said Pauline writes a neat hand.\"",
+      "when": {
+       "path": [
+        "ask_refused"
+       ]
+      },
+      "if": "he asks Ron what was said at the landing"
+     },
+     {
+      "id": "we_are_done",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "The man at the landing says: \"Ron's been down. We're done, you and us.\"",
+      "when": {
+       "path": [
+        "ask_refused"
+       ]
+      }
+     },
+     {
+      "id": "wall",
+      "at": "drop",
+      "who": "ron",
+      "line": "Ron walked down as far as the quay wall. He says: \"I'll be here.\"",
+      "when": {
+       "path": [
+        "carry_by_frank"
+       ]
+      }
+     },
+     {
+      "id": "asks_again",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "The man at the landing says: \"I didn't ask who you were. Mickey's?\"",
+      "when": {
+       "path": [
+        "would_not_answer"
+       ]
+      }
+     },
+     {
+      "id": "no_business",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "The man at the landing says: \"Then you've no business down here.\"",
+      "when": {
+       "path": [
+        "would_not_answer"
+       ]
+      }
+     },
+     {
+      "id": "nothing_for_me",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "The man at the landing says: \"Nothing for me? Then you've no business down here.\"",
+      "when": {
+       "path": [
+        "envelope_empty"
+       ]
+      }
+     },
+     {
+      "id": "count",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "He read the pink sheet under the timetable lamp by a pencil torch, and counted: \"Eleven.\"",
+      "when": {
+       "story": [
+        "envelope_down"
+       ]
+      }
+     },
+     {
+      "id": "van",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "He said it to a van at the kerb: \"Boarding house. Cold-store road. Twenty to ten.\" The van left without lights.",
+      "when": {
+       "story": [
+        "envelope_down"
+       ]
+      }
+     },
+     {
+      "id": "last_line",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "His torch stopped on the last line: 10.00, Office, R.K. He says: \"Somebody's started writing you down.\"",
+      "when": {
+       "story": [
+        "envelope_down"
+       ]
+      }
+     },
+     {
+      "id": "that_is_you",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "He put the torch in his face first. He says: \"So that's you.\"",
+      "when": {
+       "story": [
+        "envelope_down"
+       ],
+       "path": [
+        "carry_in_suit"
+       ]
+      }
+     },
+     {
+      "id": "back",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "He gave the envelope back empty. He says: \"He always had that back.\"",
+      "when": {
+       "story": [
+        "envelope_down"
+       ]
+      }
+     },
+     {
+      "id": "next",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "He says: \"Right. Wednesday, same again.\"",
+      "when": {
+       "story": [
+        "envelope_down"
+       ]
+      }
+     },
+     {
+      "id": "run_heard",
+      "at": "after",
+      "who": "darren",
+      "line": "Darren says: \"Heard you did Mickey's run.\"",
+      "when": {
+       "from_day": "tue",
+       "story": [
+        "envelope_down"
+       ],
+       "path": [
+        "carry_by_frank"
+       ]
+      }
+     },
+     {
+      "id": "waited_heard",
+      "at": "after",
+      "who": "darren",
+      "line": "Darren says: \"Heard they waited on you at the landing.\"",
+      "when": {
+       "from_day": "tue",
+       "path": [
+        "carry_missed"
+       ]
+      }
+     },
+     {
+      "id": "kept_waiting",
+      "at": "drop",
+      "who": "old_firm_man",
+      "line": "The man at the landing says: \"You kept us waiting last time. Don't make a habit of it.\"",
+      "when": {
+       "from_day": "wed",
+       "path": [
+        "envelope_empty"
+       ]
+      }
+     }
+    ],
+    "to_check": [
+     "lost_line (the constable keeps the envelope) rests on NEW-STORIES N05 and BLUEPRINT-02 WI-P03, not on the scenes. HEADERS L03 has him hand the carbon back at the cost of time: that is more_lines 'stopped'. The keeper's paths envelope_seized and envelope_handed_back carry both.",
+     "late_line names one o'clock because scene 03's header and HEADERS L03 do. Nobody tells Frank the hour in scenes 02 or 03.",
+     "Place values changed with the words: lift is rank_mickeys (was landing_shelter), drop is ferry_landing (was metcalfes). Step wear is new. The quay wall where Ron waits has no map id, so the envelope going back to Ron (more_lines 'to_ron') is a line and not a step.",
+     "jobs/envelope_landing.json still pays 2000 pence to the tin and has a step for the cut. Scene 03 and ECONOMY-PASS-2026-12 pay nothing.",
+     "kept_words 'next': 'Right. Wednesday, same again.' becomes Friday when the scene first plays on the Wednesday (scene 03, Variants).",
+     "If Ron never finds him (scene 02), nothing is written that night: Frank has been told nothing. The ask comes again on Wednesday.",
+     "kept_words are night one's, as scene 03 has them. On the Wednesday the man's already-held lines in lines/story.json (story.L03) are said in their place, and the Ledger keeps what is said."
+    ]
+   },
+   "agrees_with": "scene 02 (Ron: 'Mickey took this down the ferry landing, regular. After ten, to the man who asks for Mickey's.'; the coat; yes, no asked once more, or not tonight; look inside) and scene 03 (the man by the ticket window, 'Mickey's?'; the carbon read under the timetable lamp; the empty envelope back; nothing paid; follow the van: 'The Ledger keeps one line'); HEADERS L03 (the constable)",
+   "why": "the prototype's Monday bag, Metcalfe's back door and twenty pounds are gone; steps are collected, carried in, the landing and the man, what is paid; people's words kept exactly; id and step ids kept"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "job_steps[id=f1]",
+   "old": null,
+   "new": {
+    "id": "f1",
+    "name": "Two minutes for Julie Kettlewell",
+    "family": "fare",
+    "giver": "pauline",
+    "channel_place": "the office counter, Pauline on the telephone",
+    "take_line": "Told Pauline two minutes and took car two off Ron.",
+    "refuse_line": "Let the call go. Pauline told the telephone: \"Set off walking, love.\"",
+    "fail_line": "Over the two minutes to Julie Kettlewell's step. Pauline gave the figure on the open channel and said: \"Same as ever, then.\"",
+    "steps": [
+     {
+      "id": "step",
+      "place": "cl_9",
+      "landmark": "Julie Kettlewell's step, at the far end of the tenfoot in the rows",
+      "line": "Reached Julie Kettlewell's step at the far end of the tenfoot. Ron pointed the way with a flat hand."
+     },
+     {
+      "id": "boat",
+      "place": "ferry_landing",
+      "landmark": "the ferry landing, the 9.20 boat",
+      "line": "Put Julie Kettlewell down at the landing for the 9.20 boat.",
+      "pay_line": "Eighty pence, counted into his palm in ten-pence pieces."
+     }
+    ],
+    "src": "story/paper/scenes 01 with its Frank-written version; SPINE-CARDS F1 Real ones (fails into: late, unsaid); HEADERS L01",
+    "window_text": "Now, for the 9.20 boat",
+    "more_lines": [
+     {
+      "id": "backwards",
+      "at": "step",
+      "line": "No room to turn. Took car two out backwards, the whole length of the tenfoot.",
+      "if": "he backs her out"
+     },
+     {
+      "id": "rope",
+      "at": "boat",
+      "line": "The ferryman had the stern rope in his hands and held it till she was on the brow.",
+      "when": {
+       "path": [
+        "f1_driven"
+       ]
+      },
+      "if": "he is in time for the boat"
+     },
+     {
+      "id": "booked",
+      "at": "boat",
+      "line": "Pauline wrote it in the day book: 9.16, the rows to the landing, 80p.",
+      "when": {
+       "path": [
+        "f1_driven"
+       ]
+      }
+     },
+     {
+      "id": "till_friday",
+      "at": "boat",
+      "line": "Told Julie the nine is in the book and will keep till Friday.",
+      "when": {
+       "path": [
+        "f1_driven"
+       ]
+      }
+     }
+    ],
+    "kept_words": [
+     {
+      "id": "in_august",
+      "at": "ask",
+      "who": "sheila",
+      "line": "Sheila says: \"Mickey stopped her cars in August.\""
+     },
+     {
+      "id": "count",
+      "at": "step",
+      "who": "pauline",
+      "line": "Pauline counted it on the open channel: \"One fifty-two, by mine.\"",
+      "when": {
+       "path": [
+        "f1_driven"
+       ]
+      },
+      "if": "the two minutes are beaten"
+     },
+     {
+      "id": "the_nine",
+      "at": "boat",
+      "who": "julie",
+      "line": "Julie says: \"That's eighty. The nine I've not got.\"",
+      "when": {
+       "path": [
+        "f1_driven"
+       ]
+      }
+     }
+    ],
+    "to_check": [
+     "Pauline's figure: scene 01 gives 'One fifty-two, by mine.' when the two minutes are beaten and 'the true figure' when he is slow. Whether a beaten run always reads one fifty-two is the builder's.",
+     "Julie's step: the scenes say the rows and a tenfoot. The map has no tenfoot; the data puts her door at 9 Chapel Lane (plot cl_9), used here.",
+     "The other thing outside the door, the walk to the chapel yard, is in the Frank-written 01 only: see open_chapel_yard."
+    ]
+   },
+   "agrees_with": "scene 01, both versions (Frank: 'Tell her two minutes.'; Pauline: 'One fifty-two, by mine.', 'Same as ever, then.', 'Set off walking, love'; Julie: 'That's eighty. The nine I've not got.'; the day book: 9.16, the rows to the landing, 80p)",
+   "why": "new entry: the first morning had no Ledger text of its own; taken, let go and late follow card F1"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "job_steps[id=job2].to_check",
+   "old": null,
+   "new": "TO CHECK: the prototype's second night. Scenes 02 to 04 leave no ask on the Tuesday (the man: 'Right. Wednesday, same again.'; Pauline: 'Every other night.'). Not re-worded: the scenes give no door or sum to re-word it to.",
+   "agrees_with": "scenes 03 and 04",
+   "why": "not re-worded; marked so stage 1 does not show it as it stands"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "job_steps[id=job3].to_check",
+   "old": null,
+   "new": "TO CHECK: the prototype's ask of Ron's. In scene 04 Iveson's eighty pounds is one of the five names in the book Sheila brings out, with no ask of Ron's and no hour. The same debt is open_debt_iveson and jobs/debt_iveson.json.",
+   "agrees_with": "scenes 03 and 04",
+   "why": "not re-worded; marked so stage 1 does not show it as it stands"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_ask1].text",
+   "old": "{Name} wants an answer about the Monday bag.",
+   "new": "{Name} wants an answer: Mickey's envelope, down to the ferry landing after ten. He says: \"Envelope still wants carrying.\"",
+   "agrees_with": "scene 02, Ron: 'Aye. Well. Envelope still wants carrying.' and 'After ten'",
+   "why": "was the Monday bag; Ron's own words kept"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_ask1].day_text",
+   "old": "Tonight, before the last ferry",
+   "new": "Tonight",
+   "agrees_with": "scene 02, Ron: 'If you go tonight, boss'; scene 03 (the last boat does not sail till twenty to eleven, and the man stands after it)",
+   "why": "'before the last ferry' was the prototype's hour"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_job1].text",
+   "old": "The Monday bag: ferry landing shelter to Metcalfe's back door.",
+   "new": "Mickey's envelope, down to the ferry landing. Ron says: \"After ten, to the man who asks for Mickey's.\"",
+   "agrees_with": "scene 02, Ron: 'After ten, to the man who asks for Mickey's.'",
+   "why": "was the landing shelter to Metcalfe's back door"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_job1].day_text",
+   "old": "Tonight, after the last ferry",
+   "new": "Tonight, after ten",
+   "agrees_with": "scene 02, Ron: 'After ten'",
+   "why": "the last boat is still at the stage at ten (scene 03)"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_job1].landmark",
+   "old": "landing_shelter",
+   "new": "ferry_landing",
+   "agrees_with": "scene 03 (the ferry landing, by the ticket window)",
+   "why": "a place value, not words: the hand-over is at the landing, not the shelter of the prototype"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_job1].closed_reasons",
+   "old": {
+    "done": "Delivered",
+    "lost": "The bag was taken",
+    "missed": "Never turned up",
+    "over": "Over"
+   },
+   "new": {
+    "done": "Handed over at the landing",
+    "lost": "The constable kept it",
+    "missed": "Nothing handed over",
+    "over": "Over"
+   },
+   "agrees_with": "scene 03 (handed over; refused, late or brought empty all count as staying away); 'lost' as job1's to_check",
+   "why": "the bag is gone; 'Never turned up' was untrue where he stood there and would not answer"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_ferry_run].text",
+   "old": "The outfit's man at the landing, nights one, three, five and seven.",
+   "new": "Mickey's envelope, to the landing again. The man there says: \"Right. {day}, same again.\"",
+   "agrees_with": "scene 03, the man: 'Right. Wednesday, same again.' ({day} is Wednesday on the Monday; Friday when the scene first plays on the Wednesday, scene 03 Variants)",
+   "why": "'the outfit's man' and 'nights one, three, five and seven' were never said to Frank"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_ferry_run].day_text",
+   "old": "After the last ferry",
+   "new": "{day}, after ten",
+   "agrees_with": "scene 03 (the man names the day); scene 02 (Ron: 'After ten')",
+   "why": "the last boat sails at twenty to eleven; he stands from ten"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_ferry_run].how_learned",
+   "old": "Ron says",
+   "new": "The man at the landing says",
+   "agrees_with": "scene 03",
+   "why": "it is the man who names the next night, not Ron"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_ferry_run].landmark",
+   "old": "landing_shelter",
+   "new": "ferry_landing",
+   "agrees_with": "scene 03",
+   "why": "a place value: the landing, by the ticket window"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_ferry_run].closed_reasons",
+   "old": {
+    "done": "Done",
+    "missed": "Never turned up"
+   },
+   "new": {
+    "done": "Done",
+    "missed": "Nothing handed over"
+   },
+   "agrees_with": "scene 03, What the player can do",
+   "why": "standing there and not answering also counts as staying away"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_rent].week_one_text",
+   "old": null,
+   "new": "Sheila says: \"Eighteen pound by Friday, love, or the landlord has the keys.\"",
+   "agrees_with": "scene 01, Sheila, and What the town remembers: the Ledger 'keeps the week's aim in Sheila's words'",
+   "why": "added field, shown in week one in place of text; text stays for later weeks"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_choice].text",
+   "old": "Sheila's question: wind it down, or take it all on.",
+   "new": "Sheila says: \"And Sunday you tell me what this firm is.\"",
+   "agrees_with": "scene 01, Sheila: 'And Sunday you tell me what this firm is.'",
+   "why": "on Monday she has not said 'wind it down, or take it all on'; the week's aim in her words"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_debt_julie].text",
+   "old": "Julie owes the book {amount} and has not got it. She is at 9 Chapel Lane.",
+   "new": "Julie owes the book {amount}. She is at 9 Chapel Lane.",
+   "agrees_with": "scene 01 (her own words are kept below); the address is the map's, the scenes say only 'the rows'",
+   "why": "'has not got it' was her words turned into his; now quoted where he heard them"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_debt_julie].kept_words",
+   "old": null,
+   "new": [
+    {
+     "id": "in_august",
+     "who": "sheila",
+     "line": "Sheila says: \"Mickey stopped her cars in August.\""
+    },
+    {
+     "id": "the_nine",
+     "who": "julie",
+     "line": "Julie says: \"The nine I've not got.\"",
+     "when": {
+      "path": [
+       "f1_driven"
+      ]
+     }
+    },
+    {
+     "id": "till_friday",
+     "who": null,
+     "line": "Told her the nine is in the book and will keep till Friday.",
+     "day_text": "Friday",
+     "when": {
+      "path": [
+       "f1_driven"
+      ]
+     }
+    }
+   ],
+   "agrees_with": "scene 01: Sheila, 'Mickey stopped her cars in August.'; Julie, 'That's eighty. The nine I've not got.'; Frank, the nine in the book, to keep till Friday",
+   "why": "added field: what he was told about her nine pounds, and his own word on it"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_mickeys_book].text",
+   "old": "Mickey's own book is in the inner office. Sheila will show it when she trusts him.",
+   "new": "Mickey's office, behind the counter, has been locked since he died. Sheila has the key.",
+   "agrees_with": "scene 01 (story/paper/scenes), Sheila: 'That's Mickey's office. It's been locked since he died, and I've the key. Not today.'; lines/story.json has her other words for a tried door ('I locked it the day he died')",
+   "why": "in week one nobody tells him of a book in there, or that it waits on her trust; worded so it holds whichever of her lines he hears"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_mickeys_book].kept_words",
+   "old": null,
+   "new": [
+    {
+     "id": "not_today",
+     "who": "sheila",
+     "line": "Sheila says: \"It's been locked since he died, and I've the key. Not today.\"",
+     "if": "she says it on the walk-round (story/paper/scenes/01 only; the Frank-written 01 cuts the walk-round)"
+    }
+   ],
+   "agrees_with": "scene 01 (story/paper/scenes only), Sheila: 'It's been locked since he died, and I've the key. Not today.'",
+   "why": "added field: her words where she says them; TO CHECK: in one version of scene 01 only"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_line_book]",
+   "old": null,
+   "new": {
+    "id": "open_line_book",
+    "item_kind": "answer",
+    "person": "sheila",
+    "landmark": "mickeys",
+    "text": "Last night's line in the day book stands half done: 10.00, Office, R.K. Sheila wants it finished.",
+    "day_text": null,
+    "how_learned": "Sheila says",
+    "closed_reasons": {
+     "fare": "Written as a fare, and paid for",
+     "truth": "Written as it was",
+     "blank": "Left to Sheila",
+     "lapsed": "Sheila finished it herself"
+    },
+    "when": {
+     "from_day": "tue"
+    },
+    "more_lines": [
+     {
+      "id": "fare",
+      "line": "Called it a fare. Sheila wrote it in ink: \"Ten o'clock. Office to ferry landing and return. Waited. Cash.\"",
+      "when": {
+       "path": [
+        "line_fare"
+       ]
+      }
+     },
+     {
+      "id": "fare_paid",
+      "line": "Paid the tin two pound eighty for it, out of his own pocket.",
+      "when": {
+       "path": [
+        "line_fare"
+       ]
+      }
+     },
+     {
+      "id": "fare_short",
+      "line": "Short of the two pound eighty. Sheila wrote him into the debt book under Mickey's five names. She says: \"That's six.\"",
+      "when": {
+       "path": [
+        "line_fare"
+       ]
+      },
+      "if": "he has less than two pounds eighty left"
+     },
+     {
+      "id": "truth",
+      "line": "Sheila wrote it as it was: \"Ten o'clock. Office to ferry landing. One packet, by hand. Mickey's account. No charge.\"",
+      "when": {
+       "path": [
+        "line_truth"
+       ]
+      }
+     },
+     {
+      "id": "truth_after_no",
+      "line": "Sheila wrote it as it was: \"Ten o'clock. R. Kirby, office to ferry landing. Message, by hand. No charge.\"",
+      "when": {
+       "path": [
+        "line_truth",
+        "ask_refused"
+       ]
+      }
+     },
+     {
+      "id": "truth_not_delivered",
+      "line": "She added \"Not delivered,\" and wrote that too.",
+      "when": {
+       "path": [
+        "line_truth",
+        "would_not_answer"
+       ]
+      }
+     },
+     {
+      "id": "blank",
+      "line": "Left the line to Sheila. She wrote it behind her hand. She says: \"It says a whole line.\"",
+      "when": {
+       "path": [
+        "line_blank"
+       ]
+      }
+     },
+     {
+      "id": "lapsed",
+      "line": "Kept away from the counter. Sheila finished last night's line herself.",
+      "when": {
+       "path": [
+        "l04_kept_away"
+       ]
+      }
+     }
+    ],
+    "kept_words": [
+     {
+      "id": "half_line",
+      "who": "pauline",
+      "line": "Pauline says: \"Twenty-one forty: Ron, off rank at ten. That's all I was given.\""
+     },
+     {
+      "id": "not_mine",
+      "who": "ron",
+      "line": "Ron says: \"That's the book. Book's not mine to say.\"",
+      "if": "Ron is in for his tea"
+     },
+     {
+      "id": "her_ask",
+      "who": "sheila",
+      "line": "Sheila says: \"Then tell me what your night was.\"",
+      "if": "the Frank-written 04 is played; scenes/04 has 'He brought it to you. What was it?' in its place"
+     },
+     {
+      "id": "the_tin_wants",
+      "who": "sheila",
+      "line": "Sheila says: \"The book says the tin had two pound eighty off that job. So the tin wants two pound eighty.\"",
+      "when": {
+       "path": [
+        "line_fare"
+       ]
+      }
+     },
+     {
+      "id": "he_paid",
+      "who": "sheila",
+      "line": "Sheila says: \"I don't mind who the passenger was, love. I mind that he paid.\"",
+      "when": {
+       "path": [
+        "line_fare"
+       ]
+      }
+     },
+     {
+      "id": "not_a_fare",
+      "who": "sheila",
+      "line": "Sheila says: \"Then it wasn't a fare, and you'd better tell me what it was.\"",
+      "when": {
+       "path": [
+        "line_fare"
+       ]
+      },
+      "if": "he will not pay"
+     },
+     {
+      "id": "account",
+      "who": "sheila",
+      "line": "Sheila says: \"That account's been shut three weeks. I'll have to open it again.\"",
+      "when": {
+       "path": [
+        "line_truth"
+       ]
+      }
+     },
+     {
+      "id": "went_himself",
+      "who": "sheila",
+      "line": "Sheila says: \"Mickey didn't have a line. Mickey went himself, and Pauline was told he'd gone for a paper.\"",
+      "when": {
+       "path": [
+        "line_blank"
+       ]
+      }
+     },
+     {
+      "id": "half_a_line",
+      "who": "sheila",
+      "line": "Sheila says: \"I can't leave half a line. If you've nothing to say, I'll say it.\"",
+      "when": {
+       "path": [
+        "line_blank"
+       ]
+      }
+     },
+     {
+      "id": "ink",
+      "who": "sheila",
+      "line": "Sheila says: \"It's ink, love. And it's on the pink as well, and the pink's gone.\"",
+      "if": "he tells her to rub out Pauline's half"
+     }
+    ],
+    "to_check": [
+     "day_text is empty: nobody says an hour to him in scene 04. The noon ask from the stairs and the line being hers by five are the scene's fallback, and its words for noon are in lines/story.json.",
+     "What Sheila writes behind her hand is not read by Frank or by this book until scene 09."
+    ],
+    "src": "story/paper/scenes 04 with its Frank-written version; HEADERS L04"
+   },
+   "agrees_with": "scene 04: the half line (10.00, Office, three empty columns, R.K.); her read-backs word for word ('Ten o'clock. Office to ferry landing and return. Waited. Cash.'; 'One packet, by hand. Mickey's account. No charge.'; 'It says a whole line.'); two pound eighty to the tin from his own pocket; 'That's six.'; Variants by path",
+   "why": "new entry: the line in the book had no Ledger text; the line is kept word for word, with what kind it is and what was paid"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_debt_book]",
+   "old": null,
+   "new": {
+    "id": "open_debt_book",
+    "item_kind": "debt",
+    "person": "ron",
+    "landmark": "mickeys",
+    "text": "The other book, five names. Sheila says: \"Your eighteen's in there somewhere. Ron knows the doors.\"",
+    "day_text": null,
+    "how_learned": "Sheila says",
+    "closed_reasons": {
+     "done": "Done"
+    },
+    "when": {
+     "from_day": "tue"
+    },
+    "opened_line": "Sheila brought out the other book: \"A hundred and fifty-six pounds, five names, and not one of them has it.\"",
+    "to_check": [
+     "The scenes do not say when this line is ruled off. The five names and their sums stand in open_debt_darren, open_debt_wayne, open_debt_lee, open_debt_julie and open_debt_iveson (22, 30, 15, 9 and 80 pounds)."
+    ],
+    "src": "story/paper/scenes 04 with its Frank-written version; SPINE-CARDS S05 (the sign before it: Ron knows the doors)"
+   },
+   "agrees_with": "scene 04, Sheila: 'That's the other book. A hundred and fifty-six pounds, five names, and not one of them has it. Your eighteen's in there somewhere. Ron knows the doors.'",
+   "why": "new entry: Tuesday's named next thing (who, where, what for) in Sheila's words"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_chapel_yard]",
+   "old": null,
+   "new": {
+    "id": "open_chapel_yard",
+    "item_kind": "promise",
+    "person": "ron",
+    "landmark": "chapel",
+    "text": "Mickey's grave. Sheila says: \"He's in the chapel yard, the new end. There's no stone yet, so you'd not find him.\"",
+    "day_text": null,
+    "how_learned": "Sheila says",
+    "closed_reasons": {
+     "went": "Went up"
+    },
+    "kept_words": [
+     {
+      "id": "walk_up",
+      "who": "sheila",
+      "line": "Sheila says: \"Ron'll walk you up.\""
+     },
+     {
+      "id": "say_when",
+      "who": "ron",
+      "line": "Ron says: \"Say when. I know where he is.\"",
+      "if": "he asks Ron about the chapel yard"
+     }
+    ],
+    "to_check": [
+     "In the Frank-written 01 only (HEADERS marks L01 Frank-written); story/paper/scenes/01 has no chapel yard. The landmark is the chapel's place id; the yard has none of its own."
+    ],
+    "src": "story/paper/frank-written/scenes/01 (Sheila; Ron on the door; What the player can do: the car door, or the chapel yard)"
+   },
+   "agrees_with": "Frank-written scene 01, Sheila: 'He's in the chapel yard, the new end. There's no stone yet, so you'd not find him. Ron'll walk you up.'; Ron: 'Say when. I know where he is.'",
+   "why": "new entry: a direction given and a walk left open when he takes the call"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_job2].to_check",
+   "old": null,
+   "new": "TO CHECK: the prototype's Tuesday parcel. Scenes 02 to 04 leave no ask on the Tuesday; the next is 'Wednesday, same again' (open_ferry_run).",
+   "agrees_with": "scenes 03 and 04",
+   "why": "not re-worded; marked so stage 1 does not show it as it stands"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_items[id=open_job3].to_check",
+   "old": null,
+   "new": "TO CHECK: the prototype's ask of Ron's for Iveson's money, tonight at seven. Scene 04 gives it as one of Sheila's five names (open_debt_iveson), with no hour.",
+   "agrees_with": "scenes 03 and 04",
+   "why": "not re-worded; marked so stage 1 does not show it as it stands"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "day_book[id=db_ask_night].line_template",
+   "old": "The outfit's ask tonight: {what}. {choice}.",
+   "new": "Mickey's arrangement, tonight: {what}. {choice}.",
+   "agrees_with": "scene 02, Ron: 'that's Mickey's arrangement finished'",
+   "why": "nobody says 'the outfit' to him; the word he is given is Mickey's arrangement"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "day_book[id=db_cash_introduced]",
+   "old": null,
+   "new": {
+    "id": "db_cash_introduced",
+    "event_type": "cash_introduced",
+    "line_template": "Sheila wrote it in the cash book: \"New management, cash introduced, \u00a323.50.\" She slid the money back.",
+    "struck_through_reason": null,
+    "kept_words": [
+     {
+      "id": "what_a_man_started_with",
+      "who": "sheila",
+      "line": "Sheila says: \"I'm not taking it. I'm writing down that it was there. Somebody always asks what a man started with.\""
+     }
+    ],
+    "src": "story/paper/scenes 01 with its Frank-written version (the cash book; What the town remembers)"
+   },
+   "agrees_with": "scene 01: 'New management, cash introduced, \u00a323.50'; Sheila: 'Somebody always asks what a man started with.'",
+   "why": "new entry: the first line of week one, which he watches her write"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "day_book[id=db_cashed_up]",
+   "old": null,
+   "new": {
+    "id": "db_cashed_up",
+    "event_type": "cashed_up",
+    "line_template": "Sheila cashed up last night's sheet: \"Ten fares. Twenty-four sixty. Half's the drivers'. Twelve thirty to the tin.\"",
+    "struck_through_reason": null,
+    "to_check": "This is the first count as scene 04 has it, and it puts fare money in the tin. The wash at the count (db_wash, open_tin; NEW-STORIES N01, his decision 5) has no words in scenes 01 to 04 and is left as it stands: by ECONOMY-PASS-2026-12 no night money reaches the tin in week one.",
+    "src": "story/paper/scenes 04 with its Frank-written version"
+   },
+   "agrees_with": "scene 04, Sheila (to the coins): 'Ten fares. Twenty-four sixty. Half's the drivers'. Twelve thirty to the tin.'",
+   "why": "new entry: the first count at Sheila's counter, in her words"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "day_book[id=db_count_nothing]",
+   "old": null,
+   "new": {
+    "id": "db_count_nothing",
+    "event_type": "count_nothing",
+    "line_template": "The count. Sheila says: \"There's nothing in that tin that wants putting through, love.\"",
+    "struck_through_reason": null,
+    "to_check": "Not from a scene: her words are the written line s1.the_count.sheila_dunn.10 in lines/story.json (NEW-STORIES N01). It is the first count's line only if no night money is in the tin, which ECONOMY-PASS-2026-12 says of week one.",
+    "src": "lines/story.json s1.the_count.sheila_dunn.10; NEW-STORIES N01; ECONOMY-PASS-2026-12"
+   },
+   "agrees_with": "no words in scenes 01 to 04; lines/story.json s1.the_count.sheila_dunn.10, Sheila: 'There's nothing in that tin that wants putting through, love. It's been an honest week. They do happen.'",
+   "why": "new entry: the count's hour in week one, when db_wash has no sum to write; her written line quoted, since the scenes give none"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_carry[id=carry_hand_envelope].text",
+   "old": "the envelope in his hand",
+   "new": "Mickey's envelope in his hand",
+   "agrees_with": "scene 03 staging ('In Frank's hands: the envelope'); scene 04, Frank: 'Mickey's envelope'",
+   "why": "scene 01 puts a typed envelope in his hand that morning, so the night one is named"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_carry[id=carry_pocket_envelope]",
+   "old": null,
+   "new": {
+    "id": "carry_pocket_envelope",
+    "slot": "pocket",
+    "item": "envelope_empty",
+    "text": "the empty envelope in his pocket"
+   },
+   "agrees_with": "scene 03, What the player can do: 'the empty envelope is in his pocket, and Ron takes it from him at the wall'",
+   "why": "new entry: what he carries back up from the landing"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "open_carry[id=carry_hand_letter]",
+   "old": null,
+   "new": {
+    "id": "carry_hand_letter",
+    "slot": "hand",
+    "item": "letter",
+    "text": "the typed envelope in his hand"
+   },
+   "agrees_with": "scene 01 staging: 'In Frank's hands: one suitcase and a typed envelope.'",
+   "why": "new entry: what he carries off the ferry beside the suitcase"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "people_cards[id=card_old_firm_man]",
+   "old": null,
+   "new": {
+    "id": "card_old_firm_man",
+    "person_id": "old_firm_man",
+    "name": "The man at the landing",
+    "heard_as": "the man at the landing",
+    "desc_before_name": "the man who asks for Mickey's",
+    "public_line": "By the ticket window at the ferry landing after ten. Asks for Mickey's.",
+    "page_heading_unknown": "The man who asks for Mickey's",
+    "page_heading_known": "The man at the landing",
+    "never_named": true,
+    "people_file": "people/old_firm_man.json",
+    "src": "scene 02 (Ron: 'to the man who asks for Mickey's'; 'Stands by the ticket window.'); scene 03; canon and people/old_firm_man.json (never named)"
+   },
+   "agrees_with": "scene 02, Ron: 'to the man who asks for Mickey's', 'Stands by the ticket window. He'll say Mickey's.'; scene 03 ('He has no name')",
+   "why": "new entry: job1's lines need what the Ledger calls him; he is never named, so the heading stays a description"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "kinds[id=pickup].by_item",
+   "old": null,
+   "new": {
+    "envelope": {
+     "tom": "Took Mickey's envelope at {zone}",
+     "truth": "{first} was handed an envelope at {zone}"
+    }
+   },
+   "agrees_with": "scene 02 (he takes it from Ron on the rank)",
+   "why": "outside the six lists I was given: the Day book writes this kind's wording when the envelope is carried; added field, the bag's wording kept for other carries"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "kinds[id=parcel].by_item",
+   "old": null,
+   "new": {
+    "envelope": {
+     "tom": "Carried Mickey's envelope along {zone}",
+     "truth": "{first} carried an envelope along {zone} at night"
+    }
+   },
+   "agrees_with": "scenes 02 and 03 (carried down after ten)",
+   "why": "outside the six lists I was given: the Day book writes this kind's wording when the envelope is carried; added field, the bag's wording kept for other carries"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "kinds[id=drop].by_item",
+   "old": null,
+   "new": {
+    "envelope": {
+     "tom": "Handed Mickey's envelope over at {zone}",
+     "truth": "{first} handed an envelope to a man at {zone}"
+    }
+   },
+   "agrees_with": "scene 03 (handed to the man by the ticket window)",
+   "why": "outside the six lists I was given: the Day book writes this kind's wording when the envelope is carried; added field, the bag's wording kept for other carries"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "kinds[id=bag_taken].by_item",
+   "old": null,
+   "new": {
+    "envelope": {
+     "tom": "The constable kept Mickey's envelope on {zone}",
+     "truth": "A constable stopped {first} on {zone} and kept an envelope he was carrying"
+    }
+   },
+   "agrees_with": "NEW-STORIES N05 and WI-P03 only (HEADERS L03 has him hand it back): job1's to_check",
+   "why": "outside the six lists I was given: the Day book writes this kind's wording when the envelope is carried; added field, the bag's wording kept for other carries"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "kinds[id=job_no].truth",
+   "old": "{first} told the outfit no",
+   "new": "{first} said no to Mickey's night arrangement",
+   "agrees_with": "scene 02, Ron: 'Say no and that's Mickey's arrangement finished'",
+   "why": "outside the six lists: 'the outfit' is never said to him; job_yes already says Mickey's night arrangement"
+  },
+  {
+   "file": "ledger-texts.json",
+   "where": "kinds[id=job_no].slots.act",
+   "old": "{first} told the outfit no",
+   "new": "{first} said no to Mickey's night arrangement",
+   "agrees_with": "scene 02, Ron: 'Say no and that's Mickey's arrangement finished'",
+   "why": "outside the six lists: the slot text repeats the truth wording"
+  }
+ ]
+}

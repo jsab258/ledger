@@ -356,7 +356,12 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "holds from Monday night if the envelope went down: the unlit van (scene 03)"
+   "for": "holds from Monday night if the envelope went down: the unlit van (scene 03)",
+   "when": {
+    "story": [
+     "envelope_down"
+    ]
+   }
   },
   {
    "id": "norman_dent.s1.gossip.03",

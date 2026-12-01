@@ -140,7 +140,7 @@
       "INSERT COINS BEFORE DIALLING",
       "LOCAL CALLS 10p",
       "EMERGENCY: DIAL 999, NO COIN NEEDED",
-      "TIDEWIRE TELEPHONES \u00b7 FAULTS: DIAL 151"
+      "TIDEWIRE TELEPHONES · FAULTS: DIAL 151"
      ]
     },
     "says": "A utility that has never once been on time",
@@ -231,7 +231,7 @@
     "id": "tea",
     "name": "Quayside Tea",
     "kind": "product",
-    "note": "80 bags, \u00a31.35 on a bill; the grocer's own special offer is 80 for 99p",
+    "note": "80 bags, £1.35 on a bill; the grocer's own special offer is 80 for 99p",
     "src": "cloud-week posters G02"
    },
    {
@@ -245,7 +245,7 @@
     "id": "cigarettes",
     "name": "Ashcombe",
     "kind": "cigarettes",
-    "note": "renamed from the prototype's Mariner (it clashed with the boarded pub on North Road and a real cigar brand); fictional; 20 for \u00a31.70 in the newsagent's",
+    "note": "renamed from the prototype's Mariner (it clashed with the boarded pub on North Road and a real cigar brand); fictional; 20 for £1.70 in the newsagent's",
     "src": "prototype cast.js bark; PRICES-WAGES-1990 section 1"
    },
    {
@@ -266,7 +266,7 @@
   "first_issue": "Tuesday 16 October 1990",
   "last_issue": "Friday 30 November 1990",
   "issues_count": 14,
-  "masthead_line": "THE MERIDIAN PILOT \u00b7 Meridian's own paper since 1871 \u00b7 25p \u00b7 Tuesday and Friday",
+  "masthead_line": "THE MERIDIAN PILOT · Meridian's own paper since 1871 · 25p · Tuesday and Friday",
   "rules": [
    "A story prints only what Alison Sedman knows and chose to write (D56, ER-PAPER-01): every item has a source_fact and an alison_knows.",
    "The fixed items of an issue come from events the town can know (the Board's notices, the council's notices, the posters, the court list, the club's result).",
@@ -312,7 +312,7 @@
      },
      {
       "id": "issue_01_d",
-      "story": "The Tivoli's new thriller, The Fourth Witness, opens on Thursday. Performances at 5.15 and 8.00, all seats \u00a32.80, pensioners and the unwaged \u00a31.50.",
+      "story": "The Tivoli's new thriller, The Fourth Witness, opens on Thursday. Performances at 5.15 and 8.00, all seats £2.80, pensioners and the unwaged £1.50.",
       "source_fact": "tivoli_programme (poster T03-named)",
       "alison_knows": "the Tivoli's own bill"
      },
@@ -345,7 +345,7 @@
      },
      {
       "id": "issue_02_b",
-      "story": "A man who gave his name as a docker was fined \u00a340 by Meridian magistrates on Thursday for driving without due care on the Dock Road.",
+      "story": "A man who gave his name as a docker was fined £40 by Meridian magistrates on Thursday for driving without due care on the Dock Road.",
       "source_fact": "magistrates_court_list",
       "alison_knows": "court list; she sat in the press seat",
       "chosen": true
@@ -390,7 +390,7 @@
      },
      {
       "id": "issue_03_b",
-      "story": "Quay Print's machine broke down on Friday and the Hook's bills went out a day late, the printer admits. It says the repair cost \u00a3140.",
+      "story": "Quay Print's machine broke down on Friday and the Hook's bills went out a day late, the printer admits. It says the repair cost £140.",
       "source_fact": "quay_print_breakdown",
       "alison_knows": "told by the printer",
       "chosen": true
@@ -521,7 +521,7 @@
     "items": [
      {
       "id": "issue_06_a",
-      "story": "Professional wrestling comes to the Drill Hall tonight at 7.30. Ringside \u00a34, unreserved \u00a32.50, tickets at the door.",
+      "story": "Professional wrestling comes to the Drill Hall tonight at 7.30. Ringside £4, unreserved £2.50, tickets at the door.",
       "source_fact": "wrestling_bill_2_nov (poster W01-named)",
       "alison_knows": "the Drill Hall's bill"
      },
@@ -663,13 +663,13 @@
      },
      {
       "id": "issue_09_b",
-      "story": "A boxing night is to be held at the boxing club on The Quay on Friday 16 November. Ten bouts, first bout 7.30 pm, ringside \u00a33, unreserved \u00a31.50.",
+      "story": "A boxing night is to be held at the boxing club on The Quay on Friday 16 November. Ten bouts, first bout 7.30 pm, ringside £3, unreserved £1.50.",
       "source_fact": "boxing_bill_16_nov (poster B01)",
       "alison_knows": "the boxing club's secretary rang her"
      },
      {
       "id": "issue_09_c",
-      "story": "The old-time and sequence dance is back at the chapel hall on Saturday 17 November, 7.30 to 11 pm, with live music, tea and sandwiches. Admission \u00a31.50, all welcome.",
+      "story": "The old-time and sequence dance is back at the chapel hall on Saturday 17 November, 7.30 to 11 pm, with live music, tea and sandwiches. Admission £1.50, all welcome.",
       "source_fact": "dance_bill_17_nov (poster D01)",
       "alison_knows": "the chapel hall's bill"
      },
@@ -711,13 +711,13 @@
      },
      {
       "id": "issue_10_b",
-      "story": "The boxing club on The Quay holds a boxing night tonight. First bout 7.30 pm, ringside \u00a33, unreserved \u00a31.50, tickets at the door.",
+      "story": "The boxing club on The Quay holds a boxing night tonight. First bout 7.30 pm, ringside £3, unreserved £1.50, tickets at the door.",
       "source_fact": "boxing_bill_16_nov (poster B01)",
       "alison_knows": "the boxing club's secretary"
      },
      {
       "id": "issue_10_c",
-      "story": "Tomorrow is the old-time dance at the chapel hall: 7.30 to 11 pm, admission \u00a31.50.",
+      "story": "Tomorrow is the old-time dance at the chapel hall: 7.30 to 11 pm, admission £1.50.",
       "source_fact": "dance_bill_17_nov (poster D01)",
       "alison_knows": "the chapel hall's bill"
      },
@@ -854,7 +854,7 @@
      },
      {
       "id": "issue_13_b",
-      "story": "The chip shop on Back Parade has put its price up by 5p. Fish and chips is \u00a31.65, Mr Dobson says, and he is sorry for it.",
+      "story": "The chip shop on Back Parade has put its price up by 5p. Fish and chips is £1.65, Mr Dobson says, and he is sorry for it.",
       "source_fact": "dobson_price",
       "alison_knows": "told by Mr Dobson",
       "chosen": true
@@ -912,7 +912,7 @@
      },
      {
       "id": "issue_14_c",
-      "story": "The Tivoli's new programme is on until Wednesday 5 December. All seats \u00a32.80.",
+      "story": "The Tivoli's new programme is on until Wednesday 5 December. All seats £2.80.",
       "source_fact": "tivoli_programme",
       "alison_knows": "the Tivoli's bill",
       "chosen": true
@@ -1058,7 +1058,7 @@
    "from": "Agar & Co",
    "title": "Premises: 1 Quay Street",
    "body": [
-    "Dear Mr {surname},",
+    "Dear Mr Nowek,",
     "We act for the owners of the freehold of the parade on Quay Street, of which your premises form part. We understand that you have lately succeeded to the occupation of the office and the flat above it.",
     "Rent is collected each Friday by our clients' agent, who will call at the counter. We should be glad if you would call at our offices at your earliest convenience, so that the terms of your occupation may be confirmed in writing.",
     "Yours faithfully,",
@@ -1076,10 +1076,11 @@
     "Exchange Chambers, the Exchange, Meridian",
     "Telephone 960 200"
    ],
-   "to": "Mr {first_initial}. {surname}\nMickey's\n1 Quay Street\nMeridian",
+   "to": "Mr {first_initial}. Nowek\nMickey's\n1 Quay Street\nMeridian",
    "story_check": true,
    "chosen": true,
-   "chosen_note": "Simon Ombler signs for Agar (proposed in the story frame); the day is chosen"
+   "chosen_note": "Simon Ombler signs for Agar (proposed in the story frame); the day is chosen",
+   "name_note": "Misspelt on purpose: CAST has Agar write to him as Mr Nowek, and CAST-CHANGES K10 says the build must not correct it. Ombler types Nowak right from Tuesday of week seven (CAST). The same is owed on Agar's later letters (stage 2)."
   },
   {
    "id": "letter_agar_licence",
@@ -1296,12 +1297,12 @@
    "from": "Agar & Co's rent man, Mr L. Askew",
    "title": "Left on the counter",
    "body": [
-    "Called Friday at the counter. Nobody to take the rent. \u00a318 due.",
+    "Called Friday at the counter. Rent not paid. £18 due.",
     "Will call again Monday.",
     "L. Askew\nfor Agar & Co's agents"
    ],
    "act": 2,
-   "day": "the Monday after a missed Friday",
+   "day": "the Friday of a missed rent, left on the counter after his call at eleven; he calls again on the Monday",
    "goes_in_ledger": true,
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
@@ -1318,7 +1319,7 @@
    "title": "Rent arrears: 1 Quay Street",
    "body": [
     "Dear Mr {surname},",
-    "The rent of \u00a318 a week for the office and the flat above has not been paid for the last two Fridays, a total of \u00a336.",
+    "The rent of £18 a week for the office and the flat above has not been paid for the last two Fridays, a total of £36.",
     "Unless the arrears are paid, our clients will require the flat over the office to be given up in a fortnight, and notice to that effect is enclosed.",
     "Yours faithfully,",
     "L. Askew\nfor Agar & Co's agents"
@@ -1364,7 +1365,7 @@
    "body": [
     "Dear Mr {surname},",
     "The flat over 1 Quay Street has been let to another tenant from today. The office on the ground floor remains yours on the terms already agreed.",
-    "Arrears of \u00a354 remain due and may be paid at any time.",
+    "Arrears of £54 remain due and may be paid at any time.",
     "Yours faithfully,",
     "L. Askew\nfor Agar & Co's agents"
    ],
@@ -1642,7 +1643,7 @@
    "body": [
     "Tin counted. {amount_words}.",
     "Rent {amount} Friday.",
-    "S."
+    "S.D."
    ],
    "act": 1,
    "day": "any morning",
@@ -1650,8 +1651,9 @@
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
    "trigger": "Sheila leaves it when she has counted the tin",
-   "to": "{first}",
-   "chosen": true
+   "to": "New management",
+   "chosen": true,
+   "to_note": "Until she trusts him (canon; CAST: 'new management' until she trusts him). After that she writes {first} (stage 2)."
   },
   {
    "id": "note_pauline_slip",
@@ -1669,8 +1671,9 @@
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
    "trigger": "a call came and {first} was out",
-   "to": "{first}",
-   "chosen": true
+   "to": "New owner",
+   "chosen": true,
+   "to_note": "Week one's wording. CAST gives her ladder: the new owner in week one, Mr Nowak at the second rung, Frank from week four (stage 2)."
   },
   {
    "id": "note_ron",
@@ -1678,18 +1681,19 @@
    "from": "Ron",
    "title": "Left on the board",
    "body": [
-    "Cars 1 and 2 out. Back by five.",
-    "The lad from the landing called. He will call again.",
+    "Terry's got car one. Back on the rank quarter to eight.",
+    "Looked for you till one, boss. Never found you. It comes round again Wednesday.",
     "R."
    ],
    "act": 1,
-   "day": "any morning",
+   "day": "the morning after an ask night on which Ron looked for him till one and did not find him (first: Tuesday 16 October 1990)",
    "goes_in_ledger": true,
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
-   "trigger": "the outfit's man comes by day",
-   "to": "{first}",
-   "chosen": true
+   "trigger": "the ask passed unasked: Ron looked till one in the morning and did not find him (scene 02)",
+   "to": "Boss",
+   "chosen": true,
+   "body_note": "Wednesday is right for the Monday night (scene 02). A later ask night's note names its own next night (stage 2)."
   },
   {
    "id": "note_ellis_card",
@@ -1724,7 +1728,7 @@
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
    "trigger": "Alison asks about the warehouse fire (flags.alison)",
-   "to": "{first}",
+   "to": "The new owner, Mickey's",
    "chosen": true
   },
   {
@@ -1734,7 +1738,7 @@
    "title": "Pushed through the door",
    "body": [
     "I called. You were out.",
-    "I am at Mrs Rennison's till Sunday. I would like to see the office.",
+    "I am at Mrs Rennison's. I am not stopping long. I want nothing from the office. I have come for my father's things.",
     "J."
    ],
    "act": 1,
@@ -1743,7 +1747,7 @@
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
    "trigger": "June calls and finds him out",
-   "to": "{first}",
+   "to": "The new owner",
    "chosen": true,
    "story_check": true
   },
@@ -1753,7 +1757,7 @@
    "from": "The Widow's man at the dock gate",
    "title": "A slip handed to a driver",
    "body": [
-    "Dock gate. Car {n}. \u00a35 received.",
+    "Dock gate. Car {n}. £5 received.",
     "Weekly, Friday. M.J."
    ],
    "act": 2,
@@ -1799,7 +1803,7 @@
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
    "trigger": "job: Iveson's hut (2.9; jobsx.js hut)",
-   "to": "{first}",
+   "to": "New owner",
    "chosen": true
   },
   {
@@ -1817,7 +1821,7 @@
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
    "trigger": "the sign painter is doing the street's boards this month (people.json)",
-   "to": "{first}",
+   "to": "Mickey's nephew",
    "chosen": true
   },
   {
@@ -1826,7 +1830,7 @@
    "from": "Father Walsh",
    "title": "Brought round by Mrs Cronin",
    "body": [
-    "Mr {surname},",
+    "To the new owner,",
     "The hall is free on Thursday evenings if the firm has a use for it. You will find the key at the house.",
     "B. Walsh"
    ],
@@ -1836,7 +1840,7 @@
    "typeface": "hand",
    "src": "6.10; 2.4.5; blueprint 2.7.4, RT-16, RT2-18, 3.1.3, 2.10.3",
    "trigger": "Father Walsh met (jobsx.js: metWalsh)",
-   "to": "{first}",
+   "to": "The new owner",
    "chosen": true
   }
  ],
@@ -2010,7 +2014,7 @@
     ],
     "sign_kind": "painted fascia",
     "window_lettering": [
-     "ROPE \u00b7 PAINT \u00b7 CHARTS \u00b7 TWINE"
+     "ROPE · PAINT · CHARTS · TWINE"
     ],
     "other_texts": [
      "13 (fanlight)",
@@ -2083,7 +2087,7 @@
     "sign_kind": "painted fascia",
     "window_lettering": [
      "TOBACCONIST & CONFECTIONER",
-     "NEWSPAPERS \u00b7 TOBACCO"
+     "NEWSPAPERS · TOBACCO"
     ],
     "other_texts": [
      "8 (fanlight)",
@@ -2199,7 +2203,7 @@
     ],
     "sign_kind": "painted board over a stair door",
     "window_lettering": [
-     "UPSTAIRS \u00b7 TABLES FREE \u00b7 ALL WELCOME"
+     "UPSTAIRS · TABLES FREE · ALL WELCOME"
     ],
     "other_texts": [
      "2 The Quay"
@@ -2225,9 +2229,9 @@
     ],
     "other_texts": [
      "3 The Quay",
-     "ROOMS \u00a325 A WEEK (a card)"
+     "ROOMS £25 A WEEK (a card)"
     ],
-    "note": "the boarding house; rooms at the economy file's \u00a325 a week",
+    "note": "the boarding house; rooms at the economy file's £25 a week",
     "src": "map.json plot name, street and number; cloud-week/targets/fascia-signs/target.json (older texts, reconciled to the frozen map)",
     "chosen": true
    },
@@ -2241,20 +2245,20 @@
     "use": "caff",
     "fascia_text": [
      "RINALDI'S",
-     "Breakfasts \u00b7 Dinners \u00b7 Teas"
+     "Breakfasts · Dinners · Teas"
     ],
     "sign_kind": "painted board; a chalkboard on the pavement",
     "window_lettering": [
      "TEA 30p",
-     "BREAKFAST \u00a31.80",
-     "DINNER \u00a32.50"
+     "BREAKFAST £1.80",
+     "DINNER £2.50"
     ],
     "other_texts": [
      "4 The Quay",
      "the board prices are in print.price_boards"
     ],
     "hours_plate": true,
-    "note": "the caff: tea 30p, breakfast \u00a31.80, dinner \u00a32.50 (economy)",
+    "note": "the caff: tea 30p, breakfast £1.80, dinner £2.50 (economy)",
     "src": "map.json plot name, street and number; cloud-week/targets/fascia-signs/target.json (older texts, reconciled to the frozen map)",
     "chosen": true
    },
@@ -2271,7 +2275,7 @@
     ],
     "sign_kind": "painted fascia",
     "window_lettering": [
-     "COINS \u00b7 MEDALS \u00b7 BADGES",
+     "COINS · MEDALS · BADGES",
      "BOUGHT AND SOLD"
     ],
     "other_texts": [
@@ -2294,7 +2298,7 @@
     ],
     "sign_kind": "painted board",
     "window_lettering": [
-     "COATS FROM \u00a315",
+     "COATS FROM £15",
      "BOUGHT & SOLD"
     ],
     "other_texts": [
@@ -2374,7 +2378,7 @@
     "number": 10,
     "use": "office",
     "fascia_text": [
-     "FISH MERCHANTS \u00b7 OFFICE"
+     "FISH MERCHANTS · OFFICE"
     ],
     "sign_kind": "painted board",
     "other_texts": [
@@ -2396,7 +2400,7 @@
     ],
     "sign_kind": "painted board over a hall door; a bare bulb",
     "window_lettering": [
-     "MEMBERS \u00b7 TRAINING NIGHTS"
+     "MEMBERS · TRAINING NIGHTS"
     ],
     "other_texts": [
      "11 The Quay"
@@ -2520,7 +2524,7 @@
     "sign_kind": "large painted board",
     "other_texts": [
      "1 Cold Store Road",
-     "GOODS IN \u00b7 GOODS OUT",
+     "GOODS IN · GOODS OUT",
      "NO ADMITTANCE EXCEPT ON BUSINESS"
     ],
     "hours_plate": true,
@@ -2539,7 +2543,7 @@
     ],
     "sign_kind": "painted board",
     "window_lettering": [
-     "REPAIRS \u00b7 SERVICING \u00b7 RECOVERY"
+     "REPAIRS · SERVICING · RECOVERY"
     ],
     "other_texts": [
      "3 Cold Store Road"
@@ -2561,7 +2565,7 @@
     ],
     "sign_kind": "brass plate and painted fascia",
     "window_lettering": [
-     "PROPERTY \u00b7 LETTINGS",
+     "PROPERTY · LETTINGS",
      "ENQUIRIES 960 335"
     ],
     "other_texts": [
@@ -2636,7 +2640,7 @@
     "use": "scrap_yard",
     "fascia_text": [
      "IVESON",
-     "SCRAP METALS \u00b7 BUYERS OF ALL SCRAP"
+     "SCRAP METALS · BUYERS OF ALL SCRAP"
     ],
     "sign_kind": "hand-painted board on a steel gate",
     "other_texts": [
@@ -2765,7 +2769,7 @@
     ],
     "sign_kind": "painted fascia",
     "window_lettering": [
-     "LOANS \u00b7 WATCHES \u00b7 JEWELLERY"
+     "LOANS · WATCHES · JEWELLERY"
     ],
     "other_texts": [
      "16 North Road",
@@ -2789,7 +2793,7 @@
     ],
     "sign_kind": "painted board",
     "window_lettering": [
-     "NEWSPAPERS \u00b7 GROCERIES \u00b7 TOBACCO"
+     "NEWSPAPERS · GROCERIES · TOBACCO"
     ],
     "other_texts": [
      "36 North Road"
@@ -2912,7 +2916,7 @@
     ],
     "sign_kind": "painted board",
     "other_texts": [
-     "MEETINGS \u00b7 SALES \u00b7 DANCES",
+     "MEETINGS · SALES · DANCES",
      "THURSDAYS 7.30 PM POLL TAX MEETINGS (poster)"
     ],
     "note": "where the poll-tax meetings, the jumble sale and the dance are held",
@@ -2951,7 +2955,7 @@
     "sign_kind": "a pole and a painted board",
     "window_lettering": [
      "GENTS HAIRDRESSING",
-     "HAIRCUT \u00a34"
+     "HAIRCUT £4"
     ],
     "other_texts": [
      "5 Chapel Lane"
@@ -2974,7 +2978,7 @@
      "23 Chapel Lane",
      "SURGERY CLOSED (a faded card)"
     ],
-    "note": "the retired doctor's house; he stitches for \u00a320 (economy)",
+    "note": "the retired doctor's house; he stitches for £20 (economy)",
     "src": "map.json plot name, street and number; cloud-week/targets/fascia-signs/target.json (older texts, reconciled to the frozen map)",
     "chosen": true
    },
@@ -3090,7 +3094,7 @@
     ],
     "sign_kind": "a painted board on the fish dock",
     "other_texts": [
-     "FISH BOXES \u00b7 RETURN EMPTY"
+     "FISH BOXES · RETURN EMPTY"
     ],
     "src": "map.json plot name, street and number; cloud-week/targets/fascia-signs/target.json (older texts, reconciled to the frozen map)",
     "chosen": true
@@ -3151,12 +3155,12 @@
     "kind": "sheet",
     "title": "Poll tax: don't pay bill",
     "lines": [
-     "DON\u2019T",
+     "DON’T",
      "PAY",
      "THE POLL TAX",
-     "CAN\u2019T PAY - WON\u2019T PAY",
+     "CAN’T PAY - WON’T PAY",
      "JOIN US EVERY THURSDAY",
-     "7.30 PM \u00b7 THE CHAPEL HALL",
+     "7.30 PM · THE CHAPEL HALL",
      "MERIDIAN AGAINST THE POLL TAX",
      "Published by Meridian Against the Poll Tax. Printed by Quay Print, Meridian."
     ],
@@ -3203,7 +3207,7 @@
     "lines": [
      "GOT A POLL TAX",
      "SUMMONS?",
-     "DON\u2019T PANIC.",
+     "DON’T PANIC.",
      "ADVICE EVENING",
      "TUESDAY 30 OCTOBER, 7 PM",
      "THE CHAPEL HALL",
@@ -3238,7 +3242,7 @@
     "kind": "sticker",
     "title": "Poll tax: sticker, 148 x 52",
     "lines": [
-     "CAN\u2019T PAY - WON\u2019T PAY",
+     "CAN’T PAY - WON’T PAY",
      "MERIDIAN AGAINST THE POLL TAX"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json P06"
@@ -3254,7 +3258,7 @@
      "THE CHAPEL HALL",
      "SATURDAY 20 OCTOBER",
      "DOORS OPEN 2 PM",
-     "CLOTHING \u00b7 BOOKS \u00b7 BRIC-A-BRAC \u00b7 HOUSEHOLD",
+     "CLOTHING · BOOKS · BRIC-A-BRAC · HOUSEHOLD",
      "Teas and cakes",
      "ADMISSION 20p",
      "IN AID OF THE CHAPEL ROOF FUND",
@@ -3283,7 +3287,7 @@
      "Music by",
      "THE SANDERLING TRIO",
      "TEA AND SANDWICHES",
-     "ADMISSION \u00a31.50",
+     "ADMISSION £1.50",
      "ALL WELCOME",
      "Printed by Quay Print, Meridian."
     ],
@@ -3316,7 +3320,7 @@
      "v",
      "THE STEVEDORE",
      "AND SUPPORT BOUTS",
-     "RINGSIDE \u00a34 \u00b7 UNRESERVED \u00a32.50",
+     "RINGSIDE £4 · UNRESERVED £2.50",
      "TICKETS AT THE DOOR",
      "Printed by Quay Print, Meridian."
     ],
@@ -3342,7 +3346,7 @@
      "THE DRILL HALL",
      "FRIDAY 16 NOVEMBER",
      "FIRST BOUT 7.30 PM",
-     "RINGSIDE \u00a33 \u00b7 UNRESERVED \u00a31.50",
+     "RINGSIDE £3 · UNRESERVED £1.50",
      "TICKETS AT THE DOOR",
      "Printed by Quay Print, Meridian."
     ],
@@ -3361,9 +3365,9 @@
     "lines": [
      "COPPER ROW",
      "MARKET",
-     "TUESDAYS \u00b7 FRIDAYS \u00b7 SATURDAYS",
+     "TUESDAYS · FRIDAYS · SATURDAYS",
      "8 AM TO 4 PM",
-     "FRUIT \u00b7 VEG \u00b7 FISH \u00b7 HOUSEHOLD \u00b7 CLOTHING",
+     "FRUIT · VEG · FISH · HOUSEHOLD · CLOTHING",
      "NEW STALLS WELCOME",
      "ENQUIRIES: THE MARKET OFFICE",
      "Printed by Quay Print, Meridian."
@@ -3392,7 +3396,7 @@
      "QUAYSIDE",
      "TEA",
      "A good strong cup",
-     "80 BAGS \u00b7 \u00a31.35",
+     "80 BAGS · £1.35",
      "Printed by Quay Print, Meridian."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json G02"
@@ -3406,8 +3410,8 @@
      "Somebody saw. Somebody will pay.",
      "THE FOURTH",
      "WITNESS",
-     "A MARSHLAND PICTURES PRODUCTION \u00b7 SCREENPLAY BY A. VENN",
-     "MUSIC BY R. CORLEY \u00b7 DIRECTED BY H. MADDOX"
+     "A MARSHLAND PICTURES PRODUCTION · SCREENPLAY BY A. VENN",
+     "MUSIC BY R. CORLEY · DIRECTED BY H. MADDOX"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json T01",
     "notes": [
@@ -3429,7 +3433,7 @@
      "A WEEK AT",
      "GULLWING",
      "The funniest week of their lives.",
-     "A MARSHLAND PICTURES PRODUCTION \u00b7 DIRECTED BY H. MADDOX"
+     "A MARSHLAND PICTURES PRODUCTION · DIRECTED BY H. MADDOX"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json T02",
     "notes": [
@@ -3455,8 +3459,8 @@
      "A WEEK AT GULLWING",
      "PERFORMANCES 5.15 AND 8.00",
      "SATURDAY ALSO 2.30",
-     "ALL SEATS \u00a32.80",
-     "O.A.P. AND UNWAGED \u00a31.50",
+     "ALL SEATS £2.80",
+     "O.A.P. AND UNWAGED £1.50",
      "Printed by Quay Print, Meridian."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json T03",
@@ -3531,8 +3535,8 @@
      "until 6.00 PM",
      "9.15 AM and hourly",
      "until 6.15 PM",
-     "FARES \u00b7 FOOT PASSENGERS",
-     "SINGLE 60p \u00b7 RETURN \u00a31.00 \u00b7 CYCLES 30p",
+     "FARES · FOOT PASSENGERS",
+     "SINGLE 60p · RETURN £1.00 · CYCLES 30p",
      "O.A.P. HALF FARE",
      "CROSSINGS MAY BE CANCELLED IN FOG OR HIGH WIND",
      "Printed by Quay Print, Meridian."
@@ -3774,7 +3778,7 @@
     "title": "Closed for lunch card (felt pen)",
     "lines": [
      "CLOSED FOR LUNCH",
-     "BACK AT 2 O\u2019CLOCK"
+     "BACK AT 2 O’CLOCK"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json K01"
    },
@@ -3929,11 +3933,11 @@
     "title": "Fish price ticket: COD FILLET",
     "lines": [
      "COD FILLET",
-     "\u00a32.60 lb"
+     "£2.60 lb"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json K09a",
     "notes": [
-     "cod \u00a32.60 a pound (economy)"
+     "cod £2.60 a pound (economy)"
     ],
     "chosen": true
    },
@@ -3944,11 +3948,11 @@
     "title": "Fish price ticket: HADDOCK",
     "lines": [
      "HADDOCK",
-     "\u00a32.40 lb"
+     "£2.40 lb"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json K09b",
     "notes": [
-     "haddock \u00a32.40, chosen to sit under the cod"
+     "haddock £2.40, chosen to sit under the cod"
     ],
     "chosen": true
    },
@@ -3959,7 +3963,7 @@
     "title": "Fish price ticket: PLAICE",
     "lines": [
      "PLAICE",
-     "\u00a32.30 lb"
+     "£2.30 lb"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json K09c"
    },
@@ -3981,7 +3985,7 @@
     "title": "Fish price ticket: SMOKED HADDOCK",
     "lines": [
      "SMOKED HADDOCK",
-     "\u00a32.90 lb"
+     "£2.90 lb"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json K09e"
    },
@@ -4004,12 +4008,12 @@
     "lines": [
      "ROOM TO LET",
      "Clean, quiet, gas fire.",
-     "\u00a325 per week. No pets.",
+     "£25 per week. No pets.",
      "Ring 960 471 after 5."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json SA01",
     "notes": [
-     "rent changed from \u00a328 to the economy file's \u00a325 a week for a room"
+     "rent changed from £28 to the economy file's £25 a week for a room"
     ],
     "chosen": true
    },
@@ -4021,7 +4025,7 @@
     "lines": [
      "GENTS BICYCLE",
      "3-speed, good tyres.",
-     "\u00a318 or nearest offer.",
+     "£18 or nearest offer.",
      "Tel. 960 233."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json SA02"
@@ -4034,7 +4038,7 @@
     "lines": [
      "PIANO FOR SALE",
      "Upright, good tone.",
-     "Buyer collects. \u00a3120.",
+     "Buyer collects. £120.",
      "Ring 960 528."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json SA03"
@@ -4122,7 +4126,7 @@
     "lines": [
      "GAS COOKER",
      "4 ring, hardly used.",
-     "\u00a335. Ring 960 307."
+     "£35. Ring 960 307."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json SA10"
    },
@@ -4145,7 +4149,7 @@
     "title": "Newsagent window card 12",
     "lines": [
      "SEWING MACHINE",
-     "Electric. \u00a325.",
+     "Electric. £25.",
      "Tel. 960 912."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json SA12"
@@ -4157,7 +4161,7 @@
     "title": "Newsagent window card 13",
     "lines": [
      "COLOUR TV",
-     "22 inch, working. \u00a340.",
+     "22 inch, working. £40.",
      "Ring 960 483."
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json SA13"
@@ -4205,7 +4209,7 @@
      "AGAR & CO",
      "ESTATE AGENTS & SURVEYORS",
      "TO LET",
-     "SHOP AND PREMISES \u00b7 APPROX. 520 SQ. FT.",
+     "SHOP AND PREMISES · APPROX. 520 SQ. FT.",
      "ENQUIRIES 960 335"
     ],
     "src": "cloud-week/targets/posters-boards-plates/target.json L01",
@@ -4326,8 +4330,8 @@
     "title": "Rinaldi's board",
     "lines": [
      "TEA 30p",
-     "BREAKFAST \u00a31.80",
-     "DINNER \u00a32.50",
+     "BREAKFAST £1.80",
+     "DINNER £2.50",
      "(egg, bacon, sausage, beans, toast, tea)",
      "DINNER 12 TILL 2"
     ],
@@ -4339,13 +4343,13 @@
     "place": "bp_chippy",
     "title": "Dobson's menu board",
     "lines": [
-     "FISH & CHIPS \u00a31.60",
+     "FISH & CHIPS £1.60",
      "CHIPS 40p",
-     "SAUSAGE & CHIPS \u00a31.10",
+     "SAUSAGE & CHIPS £1.10",
      "TEA 30p"
     ],
     "chosen": true,
-    "note": "fish and chips \u00a31.60 (economy); the others are chosen at the economy's scale",
+    "note": "fish and chips £1.60 (economy); the others are chosen at the economy's scale",
     "src": "PRICES-WAGES-1990"
    },
    {
@@ -4354,7 +4358,7 @@
     "title": "Peart's window cards",
     "lines": [
      "THE PILOT 25p",
-     "20 ASHCOMBE \u00a31.70",
+     "20 ASHCOMBE £1.70",
      "MILK 30p",
      "SLICED LOAF 52p"
     ],
@@ -4365,9 +4369,9 @@
     "place": "qs_ironmonger",
     "title": "the ironmonger's card",
     "lines": [
-     "CROWBAR \u00a36",
-     "TORCH \u00a34",
-     "KEYS CUT \u00a31.50",
+     "CROWBAR £6",
+     "TORCH £4",
+     "KEYS CUT £1.50",
      "PARAFFIN BY THE GALLON"
     ],
     "src": "PRICES-WAGES-1990 section 1"
@@ -4377,8 +4381,8 @@
     "place": "qs_launderette",
     "title": "the Washeteria's tariff",
     "lines": [
-     "WASH \u00a31",
-     "SERVICE WASH \u00a31",
+     "WASH £1",
+     "SERVICE WASH £1",
      "DRY 20p",
      "LAST WASH 10.30 PM"
     ],
@@ -4391,7 +4395,7 @@
     "place": "cl_barber",
     "title": "the barber's card",
     "lines": [
-     "GENTS HAIRCUT \u00a34"
+     "GENTS HAIRCUT £4"
     ],
     "src": "PRICES-WAGES-1990 section 1"
    },
@@ -4400,9 +4404,9 @@
     "place": "quay_secondhand",
     "title": "the second-hand shop's card",
     "lines": [
-     "COATS FROM \u00a315",
-     "JACKETS \u00a345",
-     "OVERCOATS \u00a390"
+     "COATS FROM £15",
+     "JACKETS £45",
+     "OVERCOATS £90"
     ],
     "src": "PRICES-WAGES-1990 section 1 (second-hand, decent jacket, good overcoat)"
    },
@@ -4424,7 +4428,7 @@
     "lines": [
      "POT OF TEA FOR ONE 45p",
      "SCONE AND BUTTER 40p",
-     "BREAKFAST \u00a31.80"
+     "BREAKFAST £1.80"
     ],
     "chosen": true,
     "src": "economy shop table (tea room); prices chosen"
@@ -4436,8 +4440,8 @@
     "lines": [
      "PERFORMANCES 5.15 AND 8.00",
      "SATURDAY ALSO 2.30",
-     "ALL SEATS \u00a32.80",
-     "O.A.P. AND UNWAGED \u00a31.50"
+     "ALL SEATS £2.80",
+     "O.A.P. AND UNWAGED £1.50"
     ],
     "src": "cloud-week posters T03"
    }
@@ -4449,7 +4453,7 @@
     "place": "mickeys",
     "title": "Mickey's fare card, on the counter",
     "lines": [
-     "MICKEY'S CARS \u00b7 FARES",
+     "MICKEY'S CARS · FARES",
      "60p to start, then 80p a mile",
      "Nights 10 pm to 6 am and Sundays: add one quarter",
      "Waiting: 20p a minute after the first five",
@@ -4539,7 +4543,7 @@
     "INSERT COINS BEFORE DIALLING",
     "LOCAL CALLS 10p",
     "EMERGENCY: DIAL 999, NO COIN NEEDED",
-    "TIDEWIRE TELEPHONES \u00b7 FAULTS: DIAL 151"
+    "TIDEWIRE TELEPHONES · FAULTS: DIAL 151"
    ],
    "boxes": "map.json phone_boxes (landing, by Rita's, dock gate)",
    "chosen": true
@@ -4569,10 +4573,10 @@
     "AGAR & CO",
     "ESTATE AGENTS & SURVEYORS",
     "TO LET",
-    "SHOP AND PREMISES \u00b7 APPROX. 520 SQ. FT.",
+    "SHOP AND PREMISES · APPROX. 520 SQ. FT.",
     "ENQUIRIES 960 335"
    ],
-   "rent_if_asked": "\u00a325 to \u00a335 a week (economy section 3)",
+   "rent_if_asked": "£25 to £35 a week (economy section 3)",
    "src": "blueprint 4.9; cloud-week fascia target small_panels letting_board; L01",
    "chosen": true
   },
@@ -4606,11 +4610,11 @@
   "The held names of the cloud week (the Sanderling Trio, the wrestlers' ring names, the Drill Hall, The Fourth Witness, A Week at Gullwing, Marshland Pictures, Meridian Against the Poll Tax, Quay Print) are adopted as chosen. The estate agent on the letting boards is Agar & Co, not the held Armitage & Stobbs, because the frozen map's estate agent is Agar's agents at 2 Cold Store Road.",
   "The telephone numbers use a six-digit local form (960 xxx). Mickey's is 960 418; the older target's '0632 960418' is not used (0632 is a real code).",
   "The Drill Hall (wrestling), the Exchange, the Town Hall, the Tivoli and Copper Row are off the frozen map; posters name them as venues only. The boxing night is at the boxing club on The Quay (map plot quay_boxing).",
-  "Rent is \u00a318 (blueprint 2.7.4 and economy), not the story bibles' \u00a338. The rent man is minted as Mr Leonard Askew of Agar & Co's agents (chosen); the story frame lists Dawn Pybus as running for the rent collector.",
+  "Rent is £18 (blueprint 2.7.4 and economy), not the story bibles' £38. The rent man is minted as Mr Leonard Askew of Agar & Co's agents (chosen); the story frame lists Dawn Pybus as running for the rent collector.",
   "story_check: every letter or note that rests on a story beat (Mickey's letter, Agar's first and licence letters, the council's inspection and hearing, the Customs letter and its five mornings, the cold-store contract, the notes of June, Cammack and Ellis) is marked story_check and its date or day is chosen; the frame in production/lane/story/frame/ is a draft. The Customs officer's name Hebblewhite and Agar's clerk Ombler are the frame's proposals.",
   "Customs and Excise, the Value Added Tax Act 1983 and 999 are real public bodies, an Act and a number; the blueprint itself names Customs and Excise. No crest, logo or real person is shown.",
   "Items in the paper that report a fixed date but depend on a state (the 28 October assault, the licensing hearing, the Customs visits, the dock gate chain) carry print_if and print only when the state holds; the dock gate chaining on Saturday 1 December is the frame's proposal.",
-  "Prices in print: tea 30p, breakfast \u00a31.80, dinner \u00a32.50, fares 60p plus 80p a mile, the paper 25p, 20 cigarettes \u00a31.70, fish and chips \u00a31.60, milk 30p, loaf 52p, key cut \u00a31.50, crowbar \u00a36, torch \u00a34, barber \u00a34, rooms \u00a325 a week, second-hand coats \u00a315, jackets \u00a345, overcoats \u00a390 (economy files). Fish prices of the older target changed to cod \u00a32.60 and haddock \u00a32.40; the other prices are the older target's or chosen, marked.",
+  "Prices in print: tea 30p, breakfast £1.80, dinner £2.50, fares 60p plus 80p a mile, the paper 25p, 20 cigarettes £1.70, fish and chips £1.60, milk 30p, loaf 52p, key cut £1.50, crowbar £6, torch £4, barber £4, rooms £25 a week, second-hand coats £15, jackets £45, overcoats £90 (economy files). Fish prices of the older target changed to cod £2.60 and haddock £2.40; the other prices are the older target's or chosen, marked.",
   "The Tom story templates need Alison to hold the fact; their wording follows strength_wording. 'Kill' is only ever printed as a police statement about a body, never as a rumour.",
   "Review fixes (24 Nov): cold-store letter now before rung 3 (RT2-01); Rovers results made consistent (Northwold at home once, away on 1 December); five Customs mornings Monday 26 to Friday 30 November with five written-request letters and the books opened at five on the Friday; the licence hearing date is state-driven with the earlier letters anchored to it and held at the Town Hall; the chip shop is shut on Sundays; the Washeteria's last wash is 10.30 pm; the road diversion is by North Road and Back Parade and the lorries use the dock gate on Dock Road; hours plates point at places.json; no-agent boards carry no number.",
   "Map update noted: Mickey's counter is open 07:00 to 23:00 and the door locked 23:00 to 07:00, so notes left at night go under the door; the rival bases are enterable.",

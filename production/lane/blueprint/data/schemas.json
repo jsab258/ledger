@@ -20266,6 +20266,81 @@
        },
        "src": {
         "type": "string"
+       },
+       "when": {
+        "type": "object",
+        "properties": {
+         "from_day": {
+          "type": "string",
+          "enum": [
+           "mon",
+           "tue",
+           "wed",
+           "thu",
+           "fri",
+           "sat",
+           "sun"
+          ]
+         },
+         "until_day": {
+          "type": "string",
+          "enum": [
+           "mon",
+           "tue",
+           "wed",
+           "thu",
+           "fri",
+           "sat",
+           "sun"
+          ]
+         },
+         "from_week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+         },
+         "until_week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+         },
+         "days": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "string",
+           "enum": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+           ]
+          },
+          "x-note": "recurring weekdays: the line holds on these days of every week inside the from/until window (Grace shut Monday to Thursday after three)"
+         },
+         "story": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "string",
+           "pattern": "^[a-z0-9_]+$"
+          },
+          "x-note": "story-state ids from line-situations.json story_states; all must hold"
+         },
+         "path": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "string",
+           "pattern": "^[a-z0-9_]+$"
+          },
+          "x-note": "path ids from line-situations.json paths; all must hold"
+         }
+        },
+        "x-note": "the line's day and story condition (job w1b, 1 Dec 2026): every key optional, every key given must hold. Days are mon to sun, weeks 1 to 7 of the game (week 1 starts Monday 15 October 1990). from_day/until_day with no week mean week 1 (stage 1's lines): {\"from_day\":\"tue\"} holds from Tuesday of week 1 on; {\"until_day\":\"fri\"} holds until Friday of week 1. from_week alone starts on that week's Monday, until_week alone ends on that week's Sunday. The window runs from (from_week, from_day) to (until_week, until_day) inclusive; from is never after until. days narrows the window to those weekdays of every week. story and path name ids listed in line-situations.json (story_states, paths). Checked by tools/wave2/check_wave2.py; stage 1's line screen fails a \"for\" that names a condition with no \"when\". The \"for\" note stays as the writer's note; \"when\" is what the game reads."
        }
       }
      }
@@ -20273,7 +20348,8 @@
    },
    "x-rules": [
     "every text passes content-words.json",
-    "no line names a real brand, person or anything after 1992"
+    "no line names a real brand, person or anything after 1992",
+    "a \"when\" names only known keys, valid days and weeks, from never after until, and story and path ids listed in line-situations.json (check_wave2.py)"
    ]
   },
   "jobs/<id>.json": {

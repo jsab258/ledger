@@ -35,7 +35,10 @@
      "owner"
     ]
    },
-   "for": "after Monday, when he was given the whole name off the pavement"
+   "for": "after Monday, when he was given the whole name off the pavement",
+   "when": {
+    "from_day": "tue"
+   }
   },
   {
    "id": "shaun_hewson.s1.greeting_owner.02",
@@ -271,7 +274,13 @@
      "owner"
     ]
    },
-   "for": "within a day of the drive up Quay Street (deed F1, done)"
+   "for": "within a day of the drive up Quay Street (deed F1, done)",
+   "when": {
+    "until_day": "tue",
+    "path": [
+     "f1_driven"
+    ]
+   }
   },
   {
    "id": "shaun_hewson.s1.crime_face.01",
@@ -300,7 +309,10 @@
      "owner"
     ]
    },
-   "for": "week one, before Friday: his boards reach Mickey's bay then (D06)"
+   "for": "week one, before Friday: his boards reach Mickey's bay then (D06)",
+   "when": {
+    "until_day": "thu"
+   }
   },
   {
    "id": "shaun_hewson.s1.refuse.01",
@@ -377,7 +389,10 @@
      "owner"
     ]
    },
-   "for": "a talk ends; week one, before Friday"
+   "for": "a talk ends; week one, before Friday",
+   "when": {
+    "until_day": "thu"
+   }
   }
  ]
 }

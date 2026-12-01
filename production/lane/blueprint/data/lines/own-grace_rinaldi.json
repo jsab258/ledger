@@ -69,7 +69,10 @@
      "owner"
     ]
    },
-   "for": "from Monday dinner time, once Shaun has told it at her counter"
+   "for": "from Monday dinner time, once Shaun has told it at her counter",
+   "when": {
+    "from_day": "mon"
+   }
   },
   {
    "id": "grace_rinaldi.s1.greeting_owner.02",
@@ -120,7 +123,12 @@
      "angry"
     ]
    },
-   "for": "Frank comes back while barred"
+   "for": "Frank comes back while barred",
+   "when": {
+    "story": [
+     "barred_at_graces"
+    ]
+   }
   },
   {
    "id": "grace_rinaldi.s1.greeting_regard_appearance.01",
@@ -201,7 +209,10 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "week one: the result still chalked on her board"
+   "for": "week one: the result still chalked on her board",
+   "when": {
+    "until_week": 1
+   }
   },
   {
    "id": "grace_rinaldi.s1.everyday.03",
@@ -242,7 +253,14 @@
      "morning"
     ]
    },
-   "for": "to herself; Julie Kettlewell makes one tea last (Monday, Wednesday, Friday)"
+   "for": "to herself; Julie Kettlewell makes one tea last (Monday, Wednesday, Friday)",
+   "when": {
+    "days": [
+     "mon",
+     "wed",
+     "fri"
+    ]
+   }
   },
   {
    "id": "grace_rinaldi.s1.in_rain.01",
@@ -289,7 +307,13 @@
     ],
     "deed": "boast"
    },
-   "for": "from Tuesday: Darren told Monday night's speech at her counter"
+   "for": "from Tuesday: Darren told Monday night's speech at her counter",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "want_speech_said"
+    ]
+   }
   },
   {
    "id": "grace_rinaldi.s1.after_deed.02",
@@ -322,7 +346,13 @@
     ],
     "deed": "carry"
    },
-   "for": "the morning after the envelope: the old man from the landing takes his tea in her corner"
+   "for": "the morning after the envelope: the old man from the landing takes his tea in her corner",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_by_frank"
+    ]
+   }
   },
   {
    "id": "grace_rinaldi.s1.crime_face.01",
@@ -380,7 +410,10 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "week one, before Saturday 20 October"
+   "for": "week one, before Saturday 20 October",
+   "when": {
+    "until_day": "fri"
+   }
   },
   {
    "id": "grace_rinaldi.s1.refuse.01",
@@ -392,7 +425,12 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "Frank asks to be served while barred"
+   "for": "Frank asks to be served while barred",
+   "when": {
+    "story": [
+     "barred_at_graces"
+    ]
+   }
   },
   {
    "id": "grace_rinaldi.s1.refuse.02",
@@ -409,7 +447,15 @@
      "afternoon"
     ]
    },
-   "for": "Monday to Thursday after three: asked where a man can eat, she names the chip shop"
+   "for": "Monday to Thursday after three: asked where a man can eat, she names the chip shop",
+   "when": {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu"
+    ]
+   }
   },
   {
    "id": "grace_rinaldi.s1.refuse.03",
@@ -421,7 +467,12 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "asked where a barred man eats, she names the tea room"
+   "for": "asked where a barred man eats, she names the tea room",
+   "when": {
+    "story": [
+     "barred_at_graces"
+    ]
+   }
   },
   {
    "id": "grace_rinaldi.s1.refuse.04",
@@ -546,7 +597,16 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-grace_rinaldi.json (job w1, 1 Dec 2026)",
    "stage1": true,
-   "for": "a talk ends as she shuts, Monday to Friday; she opens at six"
+   "for": "a talk ends as she shuts, Monday to Friday; she opens at six",
+   "when": {
+    "days": [
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri"
+    ]
+   }
   }
  ]
 }
