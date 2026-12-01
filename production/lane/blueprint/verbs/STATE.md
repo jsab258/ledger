@@ -11,3 +11,5 @@ Brief: the advisor's q10c brief (verb book and premise pass). Steps: 0 queue row
 - [x] 3 VERB-CANDIDATES.md: 28 candidate verbs ranked (unlock against cost); knock at a door adopted as C03 for stage 1 (book now 64 rows, 49 core); the rest wait for their stage.
 - [x] 4 method fixed: premise test first in BUILD-PLAN.md section 1 and the three finish lines; questions/SUMMARY.md method note; HIS-CATCHES.md 1 Dec 07:16 (type T23) and lens 19.
 - [ ] 5 six gaps; 6 re-count and sealed blind 40; evidence PREMISE-PASS-2026-12.md; reviewer.
+- [x] 5 six gaps closed at the rule (verbs/six_gaps.py): WI-P09 (a threat in the room), 2.7.2 (the owner and his own tin), LH-09 (a paid or pressed witness), 1.7.2 (a send meeting a stronger third party), G12 (power cut causes and effects), RT2-20 (a talk cut by a fight).
+- [ ] 6 re-count and sealed blind 40; evidence; reviewer.
