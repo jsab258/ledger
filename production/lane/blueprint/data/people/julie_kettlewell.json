@@ -144,7 +144,7 @@
   "fire": "The laundry shut the same month. She says the Hook is being emptied one building at a time.",
   "rivals": "Agar's firm handled the laundry's closing. Nobody got what they were owed."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; 2.8.1; 2.11.1; STORY-FRAME 4"
 }

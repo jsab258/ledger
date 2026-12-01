@@ -113,7 +113,7 @@
   "life": "19 North Road.",
   "rivals": "Has seen Danny's lads run past her window."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon regular; side stories 5, 11"
 }

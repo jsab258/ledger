@@ -81,7 +81,7 @@
   "life": "A school secretary with the school shut, cleaning offices in town at night",
   "rivals": "None of the three."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: 3.4.1 (40 fare people)"
 }

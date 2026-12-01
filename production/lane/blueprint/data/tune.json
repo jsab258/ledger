@@ -9334,7 +9334,7 @@
    "src": "1.4.4; MEM-02; IM-05",
    "basis": "none",
    "chosen": true,
-   "note": "Shed action; a witness who has not yet told: clears the coat link, never the car and never what gossip carried. Gossip already carried is never undone."
+   "note": "Shed action; beats later matches by the coat, for a witness and anyone he told alike (GV-02); never the car, and never a tie to Frank already made, told or not."
   },
   {
    "key": "shed.second_car_or_respray.clears",
@@ -9398,10 +9398,10 @@
   },
   {
    "key": "shed.only_before_witness_tells",
-   "value": true,
+   "value": false,
    "unit": "flag",
    "group": "shed",
-   "src": "1.4.4",
+   "src": "1.4.4; GV-02 and G13 rule 4: a shed beats later matches by its slot, for a witness and anyone he told alike, never a tie already made",
    "basis": "none",
    "chosen": false
   },

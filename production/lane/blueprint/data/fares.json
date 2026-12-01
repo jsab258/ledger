@@ -9,7 +9,7 @@
   "tools/lane/prototype/project/src/game/tune/fares.js (14 rides with words)",
   "game-design/side-stories-2026-11-08.md (fares inside side stories)",
   "STORY-FRAME-2026-11-26",
-  "economy: a fare is 80p plus 1.10 pounds a mile, a quarter more at night and on Sunday"
+  "economy: a fare is 60p plus 80p a mile, a quarter more at night and on Sunday (his ruling of 24 Nov, advisor 372; economy pass 4b)"
  ],
  "rules": {
   "offer": "Pauline calls the fares Frank is offered; each is a named person going where their routine takes them at that hour (routines.json). A fare lasts 1 to 2 real minutes.",

@@ -28,7 +28,7 @@
   "Drizzle far-voice cap is a floor of three quarters and rain a floor of half (chosen); SND-02 gives only 'halves the far voices allowed' for rain.",
   "Synthesis recipes are specifications for the one-shot's Web Audio code (noise, oscillators, filters, envelopes), not tested sounds; every level target marked chosen is a guess to be set by ear. Voices (shouts, pain cries) are voice-tool lines; recipes are test stand-ins only.",
   "The kiosk payphone ring: no recording was found; the GPO house phone stands in (cloud-week NOTES).",
-  "Milk float, paper round and the curtain answer (catalogue 23 Nov, rank 10) are not in the blueprint; two are listed so the one-shot may build them; they may be cut.",
+  "Paper round and the curtain answer (catalogue 23 Nov, rank 10) are not in the blueprint and may be cut; the milk float is a working vehicle (vehicles.json; BLUEPRINT-01 1.2.10).",
   "The pirate station name 'Cutter FM', its presenters and programme grid are chosen here (the brand bible owes the station). All names are fictional; they have not been run through tools/brand-verify.py.",
   "The tune melodies are generated from fixed seeds and never compared with any real tune; a resemblance by chance is unlikely but nobody has listened. A rendering pass with the allowlist's item 5 tool is optional and waits for the radio production start.",
   "RULINGS 24 Nov: no thinking sound before a talk answer. The 28 Sep line asking for a short thinking sound is dropped: no such cue is in this file. The cab radio squelch plays only on a radio call.",
@@ -8322,8 +8322,8 @@
    "origin": "synthesis",
    "target_lufs_m_max": -38,
    "reach_key": "tune:sound.reach.milk_float",
-   "owner": "the milk float (05:30 to 07:30)",
-   "note": "not covered by the blueprint yet (catalogue 23 Nov, rank 10): listed so the one-shot may build it; none if not",
+   "owner": "the milk float on its round (05:00 to 08:30, vehicles.json working_vehicles)",
+   "note": "the milk float is a working vehicle with a round (vehicles.json) and can be taken (BLUEPRINT-01 1.2.10, item 10b); the sound follows the float wherever it is",
    "chosen": true
   },
   {

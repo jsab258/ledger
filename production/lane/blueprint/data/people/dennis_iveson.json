@@ -90,7 +90,7 @@
   "fire": "He bought ironwork out of the ruin of No. 4, cheap, from Agar's clerk, the same week.",
   "rivals": "Sells to anyone. Thinks Cammack is a boy playing at it."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; 2.8.1; RT2-05"
 }

@@ -108,7 +108,7 @@
   "fire": "She lit a candle for whoever did it, which Father says is the right way round.",
   "rivals": "Mrs Jensen gives to the roof fund. Mr Agar gives more and wants it read out."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; side story 22"
 }

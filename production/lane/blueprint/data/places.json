@@ -2853,10 +2853,10 @@
   }
  ],
  "holdups_why": {
-  "six_shops": "1.6.15 names 'the six shops of Quay Street': Laverack's, Hook Stores, Peart's, the ironmonger's, the Copper Kettle and the Washeteria (Rita's pawn is listed separately as 'the pawn')",
+  "six_shops": "the tills listed here are data for any hold-up; robbery is a general action, anyone, anywhere, from the start (1.6.15; his ruling of 25 Nov, advisor 378), so this list limits nothing",
   "also": "the pawn (Rita's and Wayne's, both kept: two pawns), the chandlery, the Harbour Office pay window on a Friday, and a named adult carrying takings to the bank",
-  "left_out": "Rinaldi's caff and Dobson's chip shop are not in 1.6.15's list (the caff and the chip shop are on the Quay and the parade, not among the six Quay Street shops), so they are not targets; they stay protection-round shops and fronts (2.17)",
-  "never": "Ada, the priest, anyone sixty or over, children (none anywhere)"
+  "left_out": "none: Rinaldi's caff, Dobson's chip shop and every other till can be held up like any (1.6.15); their till rows are owed to the data step",
+  "never": "children (none anywhere, canon); Frank's line on Ada, the priest and anyone sixty or over is dropped (RULINGS 24 Nov)"
  },
  "bank_courier": {
   "who": "a named adult carrying takings to the bank (person_ref, people file)",
@@ -2869,7 +2869,7 @@
   "src": "1.6.15"
  },
  "till_hour_shape": {
-  "note": "Share of a day's takings by hour band; a hold-up finds the day's takings times the share so far, less anything banked. Weekly figures are the economy file's. Three shapes: day_shop (09:00 to 17:30), newsagent (06:00 to 18:00), launderette (08:00 to 23:00); chip_shop (to 23:30, 00:30 Fri and Sat) is given for the economy even though the chip shop is no hold-up target.",
+  "note": "Share of a day's takings by hour band; a hold-up finds the day's takings times the share so far, less anything banked. Weekly figures are the economy file's. Three shapes: day_shop (09:00 to 17:30), newsagent (06:00 to 18:00), launderette (08:00 to 23:00); chip_shop (to 23:30, 00:30 Fri and Sat) is given for the economy and for a hold-up there (1.6.15).",
   "shapes": {
    "day_shop": {
     "bands": [

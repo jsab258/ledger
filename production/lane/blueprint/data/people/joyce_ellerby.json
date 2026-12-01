@@ -75,7 +75,7 @@
   "life": "4 Chapel Lane.",
   "rivals": "None."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: places.json tea_room (unnamed keeper)"
 }

@@ -84,7 +84,7 @@
   "life": "12 Chapel Lane.",
   "rivals": "'Everybody round here talks.'"
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon regular; side story 24"
 }

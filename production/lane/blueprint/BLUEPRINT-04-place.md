@@ -288,7 +288,7 @@ The firm's cabs, period cars, police cars and vans, all fictional.
 
 ### 4.6.2 Working vehicles
 
-- How it works: Named only; not designed beyond: boats and buses are scenery (ruling 23 Sep). The sources mention vans and lorries only as things in events (goods off a van or lorry are a lift; a van broken down across the lane; a crate off a lorry at the dock gate; lorry-delivered fish), a police car no faster than Frank's car on a straight (stops a driver at 50 mph or more), and an ambulance that arrives about ten game minutes after help is called. No dock truck has a design.
+- How it works: Named only; not designed beyond: boats and buses are scenery (ruling 23 Sep). Vans and lorries appear in events (goods off a van or lorry are a lift; a van broken down across the lane; a crate off a lorry at the dock gate; lorry-delivered fish), and every working vehicle (a van, a lorry, the milk float, the ambulance, a police car) can be taken and driven by BLUEPRINT-01 1.2.10's follow-up line, carries a load space by GV7 (GV-01) and can carry a hidden rider by 1.1.5's follow-up line, on its round in vehicles.json (working_vehicles); a police car no faster than Frank's car on a straight (stops a driver at 50 mph or more), and an ambulance that arrives about ten game minutes after help is called. No dock truck has a design.
 - Standard: Boats and buses scenery (ruling 23 Sep) Test: the gate
 - Source: RULINGS 23 Sep (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 23 Sep; COPY-2 s.3, s.11, s.14; DEFINITIONS G2, G6
 - Status: outside. Coverage row: 4.6.2.

@@ -26,7 +26,7 @@
   "2.6.5 says a manhunt sign shows one game hour (60 real seconds): 120 real seconds on the 120 s hour; used.",
   "2.6.5 says Ellis comes for talk from the second day; the prototype says day 4. Blueprint (day 2) used.",
   "A night is 960 real seconds, about 2.3 beat cycles of 7 real minutes.",
-  "DS Ellis can be bought (24 Nov); overrides 4.3.7 and 2.6.8, which the keeper must change.",
+  "DS Ellis can be bought (24 Nov); 4.3.7 and 2.6.8 now carry it (C-328, C-329).",
   "Bought officers act once each (blueprint); the prototype let the look-away man act 99 times and priced the statement man at 150; blueprint and economy used. Officers are roles with person_ref; the cast comes from the story.",
   "Custody: 6 hours for a window and also for a plain assault (no source); gun possession 12 hours is chosen to match RT2-17.",
   "Response times per deed are game minutes chosen from the prototype's one 20-minute figure; 2.6.10 is pending. Gun calls: the first unarmed officer comes at the ordinary time, armed men at 45 game minutes at Fired and 10 at War.",
@@ -47,7 +47,7 @@
   "vault_s": 1.2,
   "vault_note": "constable vaults the set places in 1.2 s (G4); none on the beat",
   "note_speed": "G4 (1.1 walk, 5.2 run) is newer than the prototype (1.5 walk, 4.2 run) and wins; G4 is PENDING on footage",
-  "carries": "truncheon only (2.6.6)",
+  "carries": "a wooden truncheon, his only weapon (2.6.6); handcuffs, a whistle, his personal radio, his pocketbook and his warrant card (CS-33; RULINGS 25 Nov, advisor 376)",
   "night": {
    "hours": "22:00-06:00",
    "game_hours": 8,
@@ -1931,7 +1931,7 @@
     "she_remembers": true,
     "never_bought_twice": true
    },
-   "pay_day": "every seventh game day from the day she was bought",
+   "pay_day": "every Friday, the first on the first Friday after the day she was bought (CAST: 'A hundred, Fridays'; BLUEPRINT-02 2.6.8, item 10b)",
    "pay_day_chosen": true,
    "src": "ECONOMY-DESIGN 5.7, EC-11, choice 2; PRICES-WAGES-1990 s.4",
    "unit_of_case_points": "economy_run.py's heat: a case point; 3 points is three-eighths of an arrest, most of a stage (stage ups at 4, 8, 12)"
@@ -1974,7 +1974,7 @@
  "armed_response": {
   "src": "2.6.6; RT2-17; dial states in BLUEPRINT-02 (Fists, Shown, Fired, War)",
   "none_before": "Fired",
-  "beat_constables_carry": "truncheon only",
+  "beat_constables_carry": "a truncheon as the only weapon (the rest of the kit: CS-33)",
   "by_dial_state": [
    {
     "state": "fists",
@@ -2025,6 +2025,6 @@
   "noted_plate_known_for_good": true,
   "noted_plate_hot_deed_stops_car_on_sight": true,
   "arrest_needs": "a signed statement from someone who knew it was him, or an officer who saw it (2.6.3); talk alone never",
-  "new_plates_or_respray_clear_a_noted_plate": "only for witnesses who have not told (GV-02; vehicles.json)"
+  "new_plates_or_respray_clear_a_noted_plate": "never: a change beats only later matches by the slot it changes, for a witness and anyone he told alike, and the station keeps every noted plate for good (G13 rule 4, item 10b; GV-02; vehicles.json)"
  }
 }

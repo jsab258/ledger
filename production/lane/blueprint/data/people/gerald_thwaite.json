@@ -83,7 +83,7 @@
   "life": "A retired accountant who goes to the bowls club in town on Saturday afternoons and comes home late",
   "rivals": "None of the three."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: 3.4.1 (40 fare people)"
 }

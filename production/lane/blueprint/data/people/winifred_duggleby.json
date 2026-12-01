@@ -107,7 +107,7 @@
   "life": "16 Chapel Lane. The chapel every weekday morning.",
   "rivals": "Has heard of all three and approves of none."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon regular; side stories 21, 23"
 }

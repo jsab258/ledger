@@ -178,7 +178,7 @@
   "fire": "He prayed with the firemen at the gate. He knows nothing of how it started and will not guess.",
   "rivals": "He will say nothing against any parishioner by name."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; RT2-05"
 }

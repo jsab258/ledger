@@ -19,7 +19,7 @@ for _p in C.P:
         if _k in _f:
             _p[_k] = _f[_k]
     # Frank's line (RT-09, RT2-05): women, sixty and over, the priest are covered
-    _covered = _p['s'] == 'f' or _p['a'] >= 60 or _p['id'] == 'brendan_walsh'
+    _covered = False  # Frank's line dropped by his ruling of 24 Nov (RULINGS); everyone but Frank can die (consistency read K2, 1 Dec 2026)
     if _p['id'] != 'frank_nowak':
         _p['die'] = not _covered
     if _covered:

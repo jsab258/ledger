@@ -106,7 +106,7 @@
   "fire": "She fed the firemen till four. One of them said it burned too clean.",
   "rivals": "The Widow's foreman breakfasts at the window table. Agar's clerk has never set foot in the place."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; side story 11"
 }

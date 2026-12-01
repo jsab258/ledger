@@ -91,7 +91,7 @@
   "fire": "Somebody pledged a warehouse padlock key with her the week after. She did not ask.",
   "rivals": "She will lend to anyone and owes nobody, which is how she likes it. Cammack's lads tried to sell her car stereos and she sent them off."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; 2.10.2; side story 25"
 }

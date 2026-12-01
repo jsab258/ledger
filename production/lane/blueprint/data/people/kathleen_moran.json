@@ -83,7 +83,7 @@
   "life": "An Irish cook at the priests' house in town who comes to the Hook's chapel on Sundays",
   "rivals": "None of the three."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: 3.4.1 (40 fare people)"
 }

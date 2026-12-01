@@ -8564,7 +8564,7 @@
      ],
      "key_holder": null,
      "ordinary": true,
-     "note": "an offertory box: coins only up to the 2 pound limit; stealing from it is a crime Tom never needs (Tom's line)",
+     "note": "an offertory box: coins only up to the 2 pound limit; stealing from it is a theft like any (2.5.2), read by the chapel's people as the town reads any deed; religion is never a mechanic (canon)",
      "room": "chapel"
     },
     {
@@ -10051,7 +10051,7 @@
      "recruitable": false
     }
    ],
-   "rules": "no stakes of any kind; Tom's line against hitting women, the over sixties and the priest holds",
+   "rules": "no stakes of any kind; the lead's line on women, the over sixties and the priest is dropped (RULINGS 24 Nov), so the club's own rules and the fight rules (1.3) hold",
    "reverb_id": "room_back_room",
    "break_in_target": false,
    "hours": "places.json:boxing_club",

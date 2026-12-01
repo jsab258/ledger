@@ -93,7 +93,7 @@
   "life": "15 North Road.",
   "rivals": "Keeps the club neutral ground."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: places.json boxing_club (head trainer); 2.11.1"
 }

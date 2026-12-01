@@ -89,7 +89,7 @@
   "life": "33 Chapel Lane. The chapel steps whenever there is a funeral.",
   "rivals": "Marks them all."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "STORY-FRAME 4 item 16 (the role proposed; the name invented here)"
 }

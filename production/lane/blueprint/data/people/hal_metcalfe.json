@@ -109,7 +109,7 @@
   "rivals": "He takes what Garbutt sends and asks nothing.",
   "secret": "He receives the bag from the ferry and passes it on. He does not know what is in it and does not want to."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; side story 26"
 }

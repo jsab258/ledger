@@ -82,7 +82,7 @@
   "fire": "She remembers the smell more than the sight.",
   "rivals": "She keeps the rent book and knows what Agar's clerk is like on the doorstep."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; side story 4"
 }

@@ -90,7 +90,7 @@
   "fire": "She wrote the first report. The insurance on No. 4 was raised a month before it burned. A cab was seen on the row that night. Her editor wants it left.",
   "rivals": "Agar sits on the board that owns her paper's building. She has never got a quote out of the Widow. Cammack sends the paper adverts for his video shop."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; STORY-FRAME 4"
 }

@@ -82,7 +82,7 @@
   "fire": "The smoke was in the shop for a week. She lost a day's fish to it.",
   "rivals": "She buys from Jensen's shed like everyone and pays what the Widow says."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; 3.4.1; side story 8"
 }

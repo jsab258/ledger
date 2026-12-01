@@ -96,7 +96,7 @@
   "fire": "Two of her lodgers were firemen that week. They would not talk at breakfast.",
   "rivals": "Mr Agar holds her mortgage and she will not hear a word against him in the hall."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; side story 27"
 }

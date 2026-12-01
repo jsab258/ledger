@@ -217,7 +217,7 @@
   "rivals": "Agar holds the freehold on the parade and sends a clerk for the rent. The Widow Jensen runs the fish dock. Cammack's lot are new and loud. Keith Garbutt carries messages between them; Mickey's arrangement was with Garbutt.",
   "secret": "Mickey's arrangement was with the old firm at the landing, from before the three rivals were anybody; Garbutt only carries messages. She has kept the true count of every night in her own hand."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; casting sheila-dunn SHEET; STORY-FRAME 3"
 }

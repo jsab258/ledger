@@ -119,7 +119,7 @@
   "life": "Lives up in town.",
   "rivals": "Works for Agar's agents and knows whose rent went up."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon regular; side story 29; timetables weekly rent (Mr Leonard Askew)"
 }

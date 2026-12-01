@@ -311,7 +311,7 @@ Week five is Garbutt's read: three goes at three men, one a post, each waking on
 - The cold store, before dawn. Men from away, hired on Agar's paper, have shut the door man in a chill room, from which he comes out cold and unhurt, and locked the shift out. A break-in against the clock, by Ian Megginson's locks or a key bought from Tharratt's deputy. The danger: the contract.
 - The dock gate, by day. Stathers has called Ron into the pen on the tally he has carried a fortnight, and is calling every other man out past him. Frank can go in swinging, stand in the pen beside him, or call him out by name as an employer may; or hold, send somebody, and hear about it. The danger: Ron, and what the pen sees. Where the Widow is Frank's ally the gate is friendly, and Danny's go at Ron comes on the ferry rank instead: two black cabs on rented plates, the council's licensing officer asking Ron whether the fare was booked, and Ron saying nothing (card S30b).
 - A firm with fewer posts still gets three goes: at a driver, a front, the night desk.
-- The collision, guaranteed: an evening with his day life, and his night life comes to that door. A crewman bleeding on Ada's step; or Danny, far too cheerful, sitting down at Alison's table.
+- The collision, guaranteed once a cause exists (a crewman hurt, or Danny in a pact; S31): an evening with his day life, and his night life comes to that door. A crewman bleeding on Ada's step; or Danny, far too cheerful, sitting down at Alison's table.
 - The first gun: from here Mickey's revolver is a choice with a price. Ron will not ride with it.
 - Lesson five; then the pact turning, signs first.
 - The turn. It cannot wake before the Landing and lesson five have played, and by the end of week five it comes. It must never feel like a clock: the tip that reaches Ellis is one whose leak the player watched happen in the days before, and if he has watched none, one is played in front of him first. The sources, each seen: Danny in the box across the street, booking car two to the station over the firm's own radio; a crewman past his nerve at the caff window with a constable; Iveson leaning in at her car; or the old hand at the landing lifted with that night's carbon in his coat, Ron's initials in its column. How much she already holds on paper sets how hard it lands. Word comes the evening before, never officially (a constable talks; Sheila warns), with one night to clear the office by the yard's two ways. The day book has to stay: a book with a page out is a confession. Then the search, the line, and the night between.
@@ -475,7 +475,7 @@ With them: the 48-minute game day; the economy (Ellis can be bought; an honest f
 
 Three questions raised by this revision, answered by the lead the same day:
 
-1. The 48-minute day stands. Seven game weeks at that rate is about 39 real hours against the release ruling of 15 to 20; the gap is noted, not solved.
+1. The 48-minute day stands. Seven game weeks at that rate is about 39 real hours against the release ruling of 15 to 20; the gap is noted, not solved. (His ruling of 24 November then set the main story at about 20 hours with empty hours skipped, measured in the first loops: blueprint 7.5 FIT-F15, CLK-06.)
 2. Ellis can be bought on the night between only with £800 cash in hand; otherwise that way is closed.
 3. Frank Stathers stays: "There's one Frank on this gate."
 

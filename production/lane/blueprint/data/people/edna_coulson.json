@@ -119,7 +119,7 @@
   "life": "7 Chapel Lane.",
   "rivals": "Tells Nora Cronin everything."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: 2.5.5 (the cleaner at six)"
 }

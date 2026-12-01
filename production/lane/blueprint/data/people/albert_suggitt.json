@@ -96,7 +96,7 @@
   "fire": "He smelled paraffin on the wind that night, before the glow.",
   "rivals": "Fished for Jensen's father. Says the Widow is the only one of the three who ever gutted a fish."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; side story 16"
 }

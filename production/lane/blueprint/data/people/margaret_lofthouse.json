@@ -83,7 +83,7 @@
   "life": "Comes down on the bus mornings.",
   "rivals": "None of the three; the council."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: side story 14; letters-and-print.json (Meridian Against the Poll Tax)"
 }

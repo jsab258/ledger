@@ -48,16 +48,16 @@ The prior research inventory (production/lane/blueprint/PRIOR-RESEARCH-INDEX.md)
 | File | Group | Parts | measured | ruled | sourced | decided | pending | unmeasured | out | outside | machinery |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | BLUEPRINT-01-hands.md | What the player does with his hands | 111 | 1 | 15 | 0 | 56 | 26 | 12 | 1 | 0 | 0 |
-| BLUEPRINT-02-town.md | The town under the hood | 127 | 0 | 18 | 3 | 84 | 12 | 10 | 0 | 0 | 0 |
-| BLUEPRINT-03-story.md | Story and people | 46 | 0 | 17 | 0 | 9 | 11 | 8 | 0 | 1 | 0 |
+| BLUEPRINT-02-town.md | The town under the hood | 135 | 0 | 18 | 3 | 96 | 8 | 10 | 0 | 0 | 0 |
+| BLUEPRINT-03-story.md | Story and people | 48 | 0 | 17 | 0 | 11 | 11 | 8 | 0 | 1 | 0 |
 | BLUEPRINT-04-place.md | The place | 33 | 0 | 7 | 0 | 7 | 1 | 0 | 0 | 18 | 0 |
 | BLUEPRINT-05-looks-sound.md | How it looks and sounds | 39 | 0 | 7 | 0 | 1 | 0 | 8 | 0 | 23 | 0 |
-| BLUEPRINT-06-interface.md | The interface and the Ledger | 19 | 0 | 4 | 1 | 13 | 0 | 1 | 0 | 0 | 0 |
+| BLUEPRINT-06-interface.md | The interface and the Ledger | 22 | 0 | 4 | 1 | 16 | 0 | 1 | 0 | 0 | 0 |
 | BLUEPRINT-07-shape.md | The game's shape | 50 | 0 | 16 | 0 | 10 | 8 | 3 | 13 | 0 | 0 |
 | BLUEPRINT-08-technical.md | Technical | 25 | 0 | 5 | 10 | 4 | 1 | 0 | 0 | 5 | 0 |
 | BLUEPRINT-09-machinery.md | The machinery | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
 | BLUEPRINT-10-shipping.md | Shipping | 13 | 0 | 5 | 1 | 1 | 0 | 0 | 1 | 5 | 0 |
-| all | | 485 | 1 | 94 | 15 | 184 | 59 | 42 | 15 | 52 | 23 |
+| all | | 499 | 1 | 94 | 15 | 202 | 55 | 42 | 15 | 52 | 23 |
 
 BLUEPRINT-12-general-rules.md holds the general rules G01 to G32 (not parts; each with the questions it must answer, the parts that cite it and the system pass that designs it), his decisions 1 to 38 as answered, and the one list of content shortfalls for the loops (265). Keeper run 8 added nine parts without coverage rows: CS-31 to CS-35, 2.6.11, 3.2.8, 7.17 and 9.14.
 
@@ -138,8 +138,8 @@ Answered on his decisions page of 24 Nov (RULINGS on wip; the parts are built to
 - His further lists of 24 Nov: in: buyback (7 game days, price plus a quarter; fences hold nothing), an install message, a start error, skippable logos, camera re-centre, the empty revolver's click, a shop mirror, dock barriers, a working crane (those without a part are gaps, run 5); out: gyro aiming, scopes, explosions, armour, combos, ammo types, healing items, name entry, free fast travel (his own driver may skip a trip). Economy: drivers keep half each car's takings, the firm pays fuel and cover; an honest firm stops at rung 2; all 19 swept data files before the one-shot.
 
 Answered earlier (kept for the record):
-- Q1 (1.1.8, OUT-08): vaulting at set places only (his words of 20 Nov 07:39).
-- Q2 (1.2.10): parked cars only, about 6 s by force; never a driver pulled out (his words of 20 Nov 07:39).
+- Q1 (1.1.8, OUT-08): vaulting at set places only (his words of 20 Nov 07:39); widened by Q19 above (set climbing places in).
+- Q2 (1.2.10): parked cars only, about 6 s by force; never a driver pulled out (his words of 20 Nov 07:39). Replaced by his ruling of 25 Nov (advisor 378): pulling a driver out is allowed, loud, reported, heavy consequences; 1.2.10 takes any vehicle (item 10b).
 
 ## Keeping it
 

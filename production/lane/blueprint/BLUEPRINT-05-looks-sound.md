@@ -142,7 +142,7 @@ Buildings and ground.
 
 ### 5.3.2 Materials and grime
 
-- How it works: Grime is the strategy: a seeded wear layer calibrated to real reflectances. Damage stays until mended: blood on a pavement stays until rain or a bucket washes it, a forced door shows for a day, broken glass stays until the owner mends it; marks keep across save and load. The pavement, road, brick and daylight are checked against real values and photographs of a wet overcast street.
+- How it works: Grime is the strategy: a seeded wear layer calibrated to real reflectances. Damage stays until mended: blood on a pavement lasts a day dry or an hour of rain unless a bucket washes it first, a forced door shows fresh for a day and then until mended (FOUNDATION B.1's trace lives), broken glass stays until the owner mends it; marks keep across save and load. The pavement, road, brick and daylight are checked against real values and photographs of a wet overcast street.
 - Standard: D53; calibrated to real reflectances Test: the gate
 - Source: D53; RULINGS 21 Sep (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 21 Sep, 29 Oct (the look); D53; ONE-SHOT-PROMPT §15 lasting marks; PARTS-TREE 5.3.2
 - Status: outside. Coverage row: 5.3.2.
@@ -219,7 +219,7 @@ The street heard; sound carries the town's eyes. CC0 only (D26).
 
 ### 5.5.2 Doors and impacts
 
-- How it works: Doors creak, hit and latch; a forced door or broken glass is the loudest thing in a quiet street, heard at its force reach, and the window breaks loudly and the glass stays until mended. A forced door shows on the door for a day.
+- How it works: Doors creak, hit and latch; a forced door or broken glass is the loudest thing in a quiet street, heard at its force reach, and the window breaks loudly and the glass stays until mended. A forced door shows fresh for a day, then until mended (FOUNDATION B.1).
 - Standard: DESIGN §17 Test: H: sound-only test; his ear
 - Source: DESIGN §17 (no reference figure yet). Designed in: DESIGN §17, §4; ONE-SHOT-PROMPT S12 and §8; PARTS-TREE 5.5.2
 - Status: unmeasured. Coverage row: 5.5.2.
@@ -354,7 +354,7 @@ The camera system and the few short scenes.
 
 ### 5.8.3 Staged scenes in play
 
-- How it works: Scripted moments inside play take control away as little as possible: talk can run while walking or driving where a scene is staged that way (Alison asks her question from the back seat). No talk scene runs 60 s without a choice or control, and the clock stops in talk.
+- How it works: Scripted moments inside play take control away as little as possible: talk can run while walking or driving where a scene is staged that way (Alison asks her question from the back seat). No talk scene runs 60 s without a choice or control; the clock stops only in standing talk with the talk screen up, and talk staged while walking or driving runs it (BLUEPRINT-07 RT-18, RT2-20).
 - Standard: No talk scene runs 60 s without a choice or control (ER-TALK-06) Test: H: control returns; S: timing
 - Source: DESIGN §11 (no reference figure yet). Designed in: DESIGN §11, §15; ER-TALK-06; PARTS-TREE 5.8.3
 - Status: unmeasured. Coverage row: 5.8.3.
@@ -373,7 +373,7 @@ Blood (blows fully animated, gore light), rain, breath, smoke, broken glass.
 
 ### 5.9 Effects
 
-- How it works: Effects named: blood (blows fully animated, gore light, no torture or cruelty as spectacle; PEGI 18 within canon's limits, his ruling of 24 Nov, so the blow on a downed man and the beating of a pleading man stay, with no cut-away), rain, breath, smoke and broken glass. Blood shows on a coat or pavement until washed by water or rain; breath shows in a fight (mashing makes him breathe hard in 6 to 10 jabs); smoking is allowed and glass stays broken until mended. A photosensitivity line shows once guns flash, and a 'reduce flashing' switch keeps flashes below three a second.
+- How it works: Effects named: blood (blows fully animated, gore light, no torture or cruelty as spectacle; PEGI 18 within canon's limits, his ruling of 24 Nov, so the blow on a downed man and the beating of a pleading man stay, with no cut-away), rain, breath, smoke and broken glass. Blood shows on a coat until washed with water, and on a pavement for FOUNDATION B.1's life (a day dry, an hour of rain) or until washed; breath shows in a fight (mashing makes him breathe hard in 6 to 10 jabs); smoking is allowed and glass stays broken until mended. A photosensitivity line shows once guns flash, and a 'reduce flashing' switch keeps flashes below three a second.
 - Standard: Blood and light gore, no torture or cruelty as spectacle (canon); PEGI 18 within canon's limits, blows fully animated (24 Nov); photosensitivity line once guns flash Test: the gate; content check
 - Source: his ruling of 24 Nov (RULINGS on wip, his decisions page); canon; DESIGN §17 (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: canon content rule; DESIGN §17, §7; DEFINITIONS-2026-11-21 §AX-03; ONE-SHOT-PROMPT §15; PARTS-TREE 5.9
 - Status: outside (Unreal work; his rulings bind it, as noted above). Coverage row: 5.9. Conflicts settled: C-302.

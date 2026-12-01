@@ -76,7 +76,7 @@
   "fire": "The fire officer found two seats of fire in No. 4. Nobody will say whose car was on the row. The file stays open on her desk.",
   "rivals": "She has files on all three and convictions on none."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; STORY-FRAME 3; RT2-05"
 }

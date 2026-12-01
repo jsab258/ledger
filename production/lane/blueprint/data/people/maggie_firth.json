@@ -68,7 +68,7 @@
   "life": "17 North Road; sleeps by day.",
   "rivals": "Serves the Widow's men and the beat constable alike."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: places.json tea_stall"
 }

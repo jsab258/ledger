@@ -43,8 +43,8 @@ def run():
                 if x not in pl | prov:
                     badp.append(r['id'])
     out.append((not badp, 'jobs, fares, happenings: every place is a places.json, rooms.json or map.json door id' + (': ' + ', '.join(badp[:8]) if badp else '')))
-    cover = [pid for pid, p in people.items() if (p['sex'] == 'f' or p['age'] >= 60 or pid == 'brendan_walsh') and p['can_die']]
-    out.append((not cover, "people/: Frank's line (women, sixty and over, the priest) means can_die false" + (': ' + ', '.join(cover[:8]) if cover else '')))
+    cover = [pid for pid, p in people.items() if pid != 'frank_nowak' and not p['can_die']]
+    out.append((not cover, "people/: everyone but Frank can die (Frank's line dropped, RULINGS 24 Nov)" + (': ' + ', '.join(cover[:8]) if cover else '')))
     return out
 
 if __name__ == '__main__':

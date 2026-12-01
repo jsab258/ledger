@@ -112,7 +112,7 @@
   "fire": "There were goods under bond in No. 4. The paperwork does not match what burned. She has told Ellis so.",
   "rivals": "She has stopped the Widow's lorries twice and found nothing either time."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; 2.10.2; side story 19"
 }

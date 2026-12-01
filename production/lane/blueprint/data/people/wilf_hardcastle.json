@@ -76,7 +76,7 @@
   "life": "31 Chapel Lane; the loft from seven.",
   "rivals": "Has watched the quay from the loft roof forty years."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: places.json pigeon_loft ('the bird man of the allotments (people file)')"
 }

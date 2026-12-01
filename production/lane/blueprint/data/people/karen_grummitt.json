@@ -87,7 +87,7 @@
   "life": "Lodges at Regent House.",
   "rivals": "Has seen the Widow's men meet the last boat."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon regular; 2.11.1; side story 28"
 }

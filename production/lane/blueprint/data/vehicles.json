@@ -28,8 +28,8 @@
   "The ambulance livery (white with an orange band) is UNVERIFIED for 1990; the art keeper must check.",
   "Parked-car kit: only the two kept places (street-vehicles.json) come from a source; the other eleven places are chosen, moved 0.7 and 1.1 m up Quay Street so the first two clear Mickey's rank (s 9.5 to 14.5) as the brief requires.",
   "Plate year letters on parked and traffic cars are chosen; the fleet's E412 is the prototype's.",
-  "The milk float and the bus are chosen scenery; 4.6.2 names neither (RULINGS 23 Sep makes buses scenery; a milk float is a 1990 sight).",
-  "Boot slots: GV-01 names three things (envelope, spare coat, box) but no count; three item slots and one body slot are chosen.",
+  "The milk float is a chosen working vehicle (a 1990 sight) and is taken like any vehicle (1.2.10, item 10b); the bus is chosen scenery (RULINGS 23 Sep makes buses scenery).",
+  "Boot slots: 1.6.9 rules the envelope, a spare coat or a box and his decision 6 keeps it at one box, so one item slot and one body slot (consistency read K2, 1 Dec 2026).",
   "A stop's 'steering lock' flag by registration year is a chosen rule; no source gives which cars have one."
  ],
  "fictional_note": "every make and model is invented (canon: no real car models); a look-alike check against real makes is owed at the art gate (4.6.1). No brand, badge, crest or logo is shown; the maker's plate is left blank (brand-bible).",
@@ -608,8 +608,9 @@
  },
  "boot": {
   "src": "GV-01; 1.2.10; production/specs (none); slots chosen",
-  "item_slots": 3,
-  "item_slots_chosen": true,
+  "item_slots": 1,
+  "item_slots_chosen": false,
+  "item_slots_src": "1.6.9: the envelope, a spare coat or a box; his decision 6 keeps the cab boot at one box (one two-hand thing)",
   "item_kinds_allowed": [
    "envelope",
    "spare_coat",
@@ -630,6 +631,15 @@
   "survives_save_and_load": true,
   "start_contents": [],
   "start_contents_note": "every boot starts empty; GV-01 names only what Tom may put there"
+ },
+ "load_spaces": {
+  "src": "GV-01 GV7 adopted (item 10b, 1 Dec 2026); 1.1.5 riding hidden; first values",
+  "cab_boot": "the boot object above: one box or the envelope or a spare coat, and one body place",
+  "car_back_seat": {"two_hand_things": 2, "seen_through_window": true},
+  "van_back": {"two_hand_things": 20, "hiding_place_size": "body", "finders": "its driver and whoever loads or unloads it by routine"},
+  "lorry_load": {"holds": "what its run carries, in cases", "hiding_place_size": "body", "under_sheet_settle_real_s": 20, "finders": "its driver and whoever loads or unloads it by routine"},
+  "car_boot_inside_catch": false,
+  "loaded_vehicle_sits_lower_is_a_mark": false
  },
  "taking_a_car": {
   "src": "1.2.10, as followed up by item 10b (1 Dec 2026): every vehicle, parked or with someone in it",

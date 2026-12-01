@@ -75,7 +75,7 @@
   "life": "25 Chapel Lane. At the laundry by six.",
   "rivals": "Keeps out of it."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon regular; side stories 9, 10"
 }

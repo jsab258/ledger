@@ -4450,13 +4450,13 @@
     "title": "Mickey's fare card, on the counter",
     "lines": [
      "MICKEY'S CARS \u00b7 FARES",
-     "80p to start, then \u00a31.10 a mile",
+     "60p to start, then 80p a mile",
      "Nights 10 pm to 6 am and Sundays: add one quarter",
      "Waiting: 20p a minute after the first five",
      "Ring 960 418"
     ],
     "chosen": true,
-    "note": "the firm's fare: 80p then \u00a31.10 a mile, a quarter more nights and Sundays (PRICES-WAGES-1990 section 2); the waiting charge is chosen",
+    "note": "the firm's fare at the start: 60p then 80p a mile (his ruling of 24 Nov, advisor 372; Frank may change the board, BLUEPRINT-02 2.15.2), a quarter more nights and Sundays; the waiting charge is chosen",
     "src": "economy file; 2.7.2; 1.7.3 (the cab office's board)"
    },
    {
@@ -4610,7 +4610,7 @@
   "story_check: every letter or note that rests on a story beat (Mickey's letter, Agar's first and licence letters, the council's inspection and hearing, the Customs letter and its five mornings, the cold-store contract, the notes of June, Cammack and Ellis) is marked story_check and its date or day is chosen; the frame in production/lane/story/frame/ is a draft. The Customs officer's name Hebblewhite and Agar's clerk Ombler are the frame's proposals.",
   "Customs and Excise, the Value Added Tax Act 1983 and 999 are real public bodies, an Act and a number; the blueprint itself names Customs and Excise. No crest, logo or real person is shown.",
   "Items in the paper that report a fixed date but depend on a state (the 28 October assault, the licensing hearing, the Customs visits, the dock gate chain) carry print_if and print only when the state holds; the dock gate chaining on Saturday 1 December is the frame's proposal.",
-  "Prices in print: tea 30p, breakfast \u00a31.80, dinner \u00a32.50, fares 80p plus \u00a31.10 a mile, the paper 25p, 20 cigarettes \u00a31.70, fish and chips \u00a31.60, milk 30p, loaf 52p, key cut \u00a31.50, crowbar \u00a36, torch \u00a34, barber \u00a34, rooms \u00a325 a week, second-hand coats \u00a315, jackets \u00a345, overcoats \u00a390 (economy files). Fish prices of the older target changed to cod \u00a32.60 and haddock \u00a32.40; the other prices are the older target's or chosen, marked.",
+  "Prices in print: tea 30p, breakfast \u00a31.80, dinner \u00a32.50, fares 60p plus 80p a mile, the paper 25p, 20 cigarettes \u00a31.70, fish and chips \u00a31.60, milk 30p, loaf 52p, key cut \u00a31.50, crowbar \u00a36, torch \u00a34, barber \u00a34, rooms \u00a325 a week, second-hand coats \u00a315, jackets \u00a345, overcoats \u00a390 (economy files). Fish prices of the older target changed to cod \u00a32.60 and haddock \u00a32.40; the other prices are the older target's or chosen, marked.",
   "The Tom story templates need Alison to hold the fact; their wording follows strength_wording. 'Kill' is only ever printed as a police statement about a body, never as a rumour.",
   "Review fixes (24 Nov): cold-store letter now before rung 3 (RT2-01); Rovers results made consistent (Northwold at home once, away on 1 December); five Customs mornings Monday 26 to Friday 30 November with five written-request letters and the books opened at five on the Friday; the licence hearing date is state-driven with the earlier letters anchored to it and held at the Town Hall; the chip shop is shut on Sundays; the Washeteria's last wash is 10.30 pm; the road diversion is by North Road and Back Parade and the lorries use the dock gate on Dock Road; hours plates point at places.json; no-agent boards carry no number.",
   "Map update noted: Mickey's counter is open 07:00 to 23:00 and the door locked 23:00 to 07:00, so notes left at night go under the door; the rival bases are enterable.",

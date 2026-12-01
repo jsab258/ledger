@@ -112,7 +112,7 @@
   "fire": "She was not here. She says her father always had a reason to be out at night.",
   "rivals": "Knows the names from growing up. Agar did her father's conveyancing. She wants none of it."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; STORY-FRAME 4"
 }

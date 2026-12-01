@@ -89,7 +89,7 @@
   "life": "A house at the top of Cold Store Road. The net store office by day; home by six.",
   "rivals": "Wants the dock gate and the men at it; fears a gate with nobody at it."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
- "src": "canon; STORY-FRAME 3; casting maureen-jensen; RT2-05 (Frank's line keeps her from his hands)"
+ "src": "canon; STORY-FRAME 3; casting maureen-jensen; RT2-05 (Frank's line dropped by his ruling of 24 Nov: she can be hurt or killed like anyone)"
 }

@@ -75,7 +75,7 @@
   "life": "10 Chapel Lane.",
   "rivals": "Cuts all three."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: places.json barber (unnamed keeper)"
 }

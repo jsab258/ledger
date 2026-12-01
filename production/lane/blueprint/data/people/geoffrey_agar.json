@@ -77,7 +77,7 @@
   "life": "Lives up in town. Calls at the agents' office on Cold Store Road on Tuesdays and Fridays.",
   "rivals": "Fears his name in print."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; STORY-FRAME 2 and 4; casting geoffrey-agar"
 }

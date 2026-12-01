@@ -33,7 +33,7 @@ The files in people/, cast.json and ties.json are generated. A hand edit is lost
 - A4. Roles that do not speak: the duty solicitor (offered in scene 13), Stathers's two gate men, the Harbour Board men, Ozols's boat-hand, Danny's lodger, the lorry driver, the milk-float driver, the deck hand, Frank's own men (first man, most loyal man, successor, crewmen), and the stranger with the suitcase (S61 only).
 - A5. The Widow's men on the stage are a role. steve_brannigan is the likely holder of the van driver, who fires the one shot and leaves on the morning boat (W6); Billany is the named one. [scene 10; X3]
 - A6. Peter Tang is named in full in scene 15 and is on file. Grace needs a tie to him (T below). [scene 15]
-- A7. The old firm's man is buried on Monday 26 November, game week 7, the day of Grace's tea. Add the field "dies": {"on": "1990-11-26", "how": "of his chest, after a gunshot wound to the arm on 10 November; off screen, scripted"} to old_firm_man (add "dies" to the keys build_people.py copies from FIELDS); the date is the burial's. After it, the man at the landing in scene 23 is another man: the young man under the overhang, a role (A3, W4), not this file. [scenes 10, 17, 23; S24, S46]
+- A7. The old firm's man is buried on Monday 26 November, game week 7, the day of Grace's tea. Add the field "dies": {"on": "1990-11-26", "how": "of his chest, off screen, a scheduled condition change (2.14.2), unless play kills him first (his funeral is Garbutt's Monday either way, BLUEPRINT-03 3.1.7 rule 21); shot through the arm on 10 November only where he is the one who closes on the gunman (D14)"} to old_firm_man (add "dies" to the keys build_people.py copies from FIELDS); the date is the burial's. After it, the man at the landing in scene 23 is another man: the young man under the overhang, a role (A3, W4), not this file. [scenes 10, 17, 23; S24, S46]
 - A8. Layer field. Add "layer" (1, 2 or 3) to every file, in cast_src.py's add and build_people.py: 1 for the six, 2 for the 29 and Mickey, 3 for everybody else. [CAST.md]
 - A9. Items owed to be written: Philip Danby and PC Trevor Garton have no line in any source. Each needs one line from the story lane before the lines build. [CAST.md]
 
@@ -77,7 +77,7 @@ The other 64 files are not named in the frame, cards or scenes. Every one may st
 - C18. Craig Fewson: scene 5 says thirty; the file says 25; no sheet. The scene wins for now: cast_src.py a=25 becomes 30. The lead may overturn it.
 - C19. Derek Hebblewhite: scene 20 says fifty; the file says 49; no sheet. The scene wins: cast_src.py a=49 becomes 50.
 - C20. The old firm's man: scene 3 says "past sixty"; cast_src.py says 60 and people_fix.py FIELDS says 59; no sheet. The scene wins: people_fix.py a becomes 61.
-- C21. At 61 the data's own cover rule (age 60 or over) sets his can_die to false. His fb stays (build_people.py already keeps it for him). His burial (A7) is scripted, not a kill.
+- C21. Withdrawn 1 Dec 2026 (consistency read K2): the data's cover rule went with the lead's line (RULINGS 24 Nov), and canon has him die of his chest only if play has not killed him first, so his can_die stays true. His fb stays (build_people.py already keeps it for him). His burial (A7) is scripted, not a kill.
 - C22. Ron is 58 as on the sheet. The thirty-six years are at the pen (C8), not his age.
 - C23. Every other age agrees: Danny 27, the Widow 57, Terry 52, Ellis 40, Frank 32.
 

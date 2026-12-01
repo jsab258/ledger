@@ -75,7 +75,7 @@ Patches, new districts in updates, a stated position on mods.
 
 ### 10.6 After release
 
-- How it works: More districts (Copper Row, the Exchange, the Parade, Fairview, Ironside, Gullwing) come in updates after release, free or paid; there are no paid outfit or car packs and one edition only. There are no mods at release. Patches and a position on mods after release are not designed.
+- How it works: More districts (Copper Row, the Exchange, the Parade, Fairview, Ironside, Gullwing) come in updates after release, free or paid; there are no paid outfit or car packs and one edition only. There are no mods at release. What a patch changes in a save is 8.11's follow-up line (item 10b: terms agreed kept, rules acting forward, the stand-in table, scenes walked again after each version); a position on mods after release is not designed.
 - Standard: More districts in updates after release (28 Oct) Test: none until release
 - Source: RULINGS 28 Oct (his ruling or canon). Designed in: RULINGS 28 Oct, 23 Sep; canon.md (seven districts); MECHANICS-MAP M10.4, M10.5; DECISIONS-PENDING 20 Nov
 - Status: ruled (his ruling or canon). Coverage row: 10.6.
@@ -131,7 +131,7 @@ Name search, the company's admin, tax and contracts for selling the game.
 
 ### 10.10 Legal and company admin
 
-- How it works: Named only; not designed beyond: name search, company admin, tax and contracts for selling the game are money and accounts matters that are his alone; sessions only record the gap. His name search comes before the Coming Soon page opens (his ruling of 24 Nov, Q15 to Q17). Licences are not his question (sessions decide by the allowlist), money stays his.
+- How it works: Named only; not designed beyond: name search, company admin, tax and contracts for selling the game are money and accounts matters that are his alone; sessions only record the gap. His name search comes before the Coming Soon page opens (his ruling of 24 Nov, Q15 to Q17). Licences are decided by the allowlist, which is law; a licence it does not cover is his own answer (RULINGS 4 Nov), and money stays his.
 - Standard: none; money matters are his; his name search before Coming Soon (24 Nov) Test: his yes
 - Source: his ruling of 24 Nov (RULINGS on wip, his decisions page); map-departments; RULINGS 16 Sep (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 16 Sep, 19 Nov; map-departments gap 7
 - Status: ruled (his ruling or canon). Coverage row: 10.10.

@@ -96,7 +96,7 @@
   "life": "23 Chapel Lane; the Infirmary's porch some nights.",
   "rivals": "Remembers every face."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: 1.3.11 (the stitching doctor); prototype fares doctor_night"
 }

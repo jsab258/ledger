@@ -89,7 +89,7 @@
   "life": "Over the shop.",
   "rivals": "Sells papers to all three."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "wave 1 places.json and rooms (Peart); first name invented"
 }

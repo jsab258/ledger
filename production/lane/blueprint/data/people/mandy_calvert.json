@@ -89,7 +89,7 @@
   "life": "37 North Road, with her nan.",
   "rivals": "Fancies one of Danny's lads and will not say which."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "hook-cast.json marta (unnamed; named here)"
 }

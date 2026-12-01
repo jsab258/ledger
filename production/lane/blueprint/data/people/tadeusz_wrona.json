@@ -89,7 +89,7 @@
   "life": "7 North Road.",
   "rivals": "Keeps out of it."
  },
- "can_die": false,
+ "can_die": true,
  "invented": true,
  "src": "invented: places.json ironmonger (unnamed keeper); casting mix (Polish) for a 1990 northern port"
 }

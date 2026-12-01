@@ -84,7 +84,7 @@
   "fire": "The radio log for that night has Terry down to the ferry at one, and nothing else. She did not work nights.",
   "rivals": "The Widow's office books cars on account and pays monthly. Agar's clerk wants a receipt for everything."
  },
- "can_die": false,
+ "can_die": true,
  "invented": false,
  "src": "canon; 3.2.2"
 }
