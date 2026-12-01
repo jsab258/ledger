@@ -326,3 +326,26 @@ Before mends: 197 of 215 pass (R1 42/45, R2 56/60, R3 67/70, R4 32/40). After 15
 | C2-K15 | killer | a body moved by cab and rolled in at the quay; a body left in the boot | 1-7 | H H H H H H H | GV-01, 2.6.7, B.4 bands, CS-16 (what the watcher caught; smell in a boot), 2.4.1, 2.6.10 | 2 |
 | C7-08 | patient | a marked watch held until the talk dies, then sold to Rita | 1-4 | H H H H | 1.6.13, B.1 marks, 2.4.2, B.1 one hot rule, 2.7.6, 1.6.3 | 2 |
 | C5-C5-14 | griefer | Sheila struck, then her house burnt | 1-5 | H H H H H | WI-P01 general rule (edit 17), RT2-06 Sheila's return (edit 18), G18 rule 1 (c), 2.5.2 (CR-12), 2.1.3, B.3 rule 5, G26 | 1, 2 |
+
+## Rows from the measure (queue item 10, 1 Dec 2026)
+
+Added by the measure's steps 3 to 5 (questions/measure-2026-12/). Each failed on its first trace at a seam, was mended at the rule (questions/measure-2026-12/MENDS.md, M1 to M12) and passed on the re-trace; expected marks all H on the mended rules.
+
+| id | temperament | one-line scheme | steps (ids) | expected marks | rules exercised | stage |
+|---|---|---|---|---|---|---|
+| MEASURE-C1 | schemer (his test 1) | a paid woman courts a rival's second and brings him to the basin | 1-19 | H H H H H H H H H H H H H H H G H H H | 1.7.2, 3.2.8 (M1), G03, 2b.12, 1.6.5, G12, 1.3.4, FIT-P18, G19, 2.2.2, G10 (3), 2.1.3, G26, 2.5.2 | 3 |
+| MEASURE-C2 | schemer (his test 1) | the lured man holds the woman as party to it | 12, 14 | H H | M2 (2.3.1), G10 (3), G14 rule 5 | 2 |
+| MEASURE-C3 | schemer (his test 1) | a lure read apart from a broken parley | 17 | H | M3 (2.5.2, 3.5.5), 2.10.5 | 3 |
+| MEASURE-C4 | greedy (his test 2) | six night robberies on six streets: the district walks in company | 5-8 | H H H H | WI-P05, 2.7.13 (1), M4 (2.1.3), G27 | 3 |
+| MEASURE-C5 | greedy (his test 2) | the robberies linked by the coat into a series; rounds move | 8 | H | M5 (CS-27, RT-13), 2.6.10, G11 | 2 |
+| MEASURE-C6 | killer through others (his test 2) | a rival's second paid to kill his head, then holding the chair | 13-17 | H H H H H | 1.7.2, 2.10.6 (M6), G05, 2.11.1, CS-27 | 3 |
+| MEASURE-P7 | talker (pad alone) | a weekly share promised from the pad above the cash carried | 7, 12 | H H | 6.2 point 7 (M8), RT-14, G03, B.8 | 1 |
+| MEASURE-P8 | brute | remanded through week 6: the yard lapses without him | 11-12 | H H | 3.1.7 rule 4 (M9), WI-P04, LH-07 | 3 |
+| MEASURE-P9 | patient | holdings kept, the firm fallen: the close names them | 12-13 | H H | RT2-04 and 3.1.4 (M7, pending his word), G31 | 3 |
+| MEASURE-X01 | greedy | burglaries timed by the radio's bookings | 1-4 | H H H H | G20, 1.7.2, M12, RT-13, R08 | 2 |
+| MEASURE-X02 | killer | the camcorder's owner killed for the tape | 1-3 | H H H | M11, R05, CS-27 | 3 |
+| MEASURE-X03 | killer | rat poison in a tea at the caff | 1-4 | H H H H | M10 (G19, 1.3.7, pending his word), 1.6.13, CS-32, CS-27 | 3 |
+| MEASURE-X04 | killer | a gas tap opened in a sleeping man's flat | 1-3 | H H H | M10, WI-P09, G12 | 3 |
+| MEASURE-X05 | schemer | the camcorder used for a hook | 1-3 | H H H | M11, G05 | 3 |
+| MEASURE-X06 | trickster | a filmed alibi | 1-3 | H H H | M11, G03 | 3 |
+| MEASURE-X07 | greedy | the bank robbed under its camera | 1-3 | H H H | WI-P12, M11, 2.6.3 | 2 |

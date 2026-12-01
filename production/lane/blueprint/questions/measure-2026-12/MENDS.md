@@ -1,0 +1,22 @@
+# Mends found by the measure (queue item 10)
+
+Every break found by steps 3 to 5 is mended at the rule, never the case. The full text of each mend is in the step file named; it is written into the blueprint chapter named, as a line headed "Measure (item 10, 1 Dec):", only after the step 1 judges have finished, so all 22 judges read one fixed text (commit 8bd8bdc0). Two mends touch his areas and are carried as pending his word, with the recommended option written in.
+
+| Mend | Found by | Seam | Goes into | State |
+|---|---|---|---|---|
+| M1 | step 4, test 1 | courting defined only with Frank as one party | BLUEPRINT-03 3.2.8, new point 16 | to apply |
+| M2 | step 4, test 1 | no held suspicion of the one who brought a man to harm | BLUEPRINT-02 2.3.1 (with FOUNDATION B.5's kinds); G14 rule 5 read as an instance | to apply |
+| M3 | step 4, test 1 | his decision 3 (a peace talk used as a trap) with no rule shape | BLUEPRINT-02 2.5.2; BLUEPRINT-03 3.5.5; BLUEPRINT-12's decisions table row 3 points to it | to apply |
+| M4 | step 4, test 2 | the town's adaptation to repeated harm keyed only to one street or to the dead and missing | BLUEPRINT-02 2.1.3's held-cause line | to apply |
+| M5 | step 4, test 2 | robbery cases never linked by descriptions; no series, no patrol moved | BLUEPRINT-01 CS-27's cases that touch, made general; RT-13 | to apply |
+| M6 | step 4, test 2 | the second's rule silent on a second who was party to the fall | BLUEPRINT-02 2.10.6 | to apply |
+| M7 | step 3, patient run | the ending rule's "business" silent on holdings other than the firm | BLUEPRINT-03 RT2-04 and 3.1.4 | to apply, pending his word (recommended reading written in) |
+| M8 | step 3, talker by pad | the pad could not promise a sum larger than the cash carried | BLUEPRINT-06 6.2 point 7; RT-14 | to apply |
+| M9 | step 3, brute run | a card lapsing while Frank is held named his own body | BLUEPRINT-03 3.1.7 rule 4 | to apply |
+| M10 | step 5, killer | harm by poison or gas has no row on the body table | BLUEPRINT-12 G19; BLUEPRINT-01 1.3.7 | to apply, pending his word (recommended option written in) |
+| M11 | step 5, killer, schemer, trickster, greedy | canon's camcorder and the bank's camera never designed as witnesses | BLUEPRINT-02 2.2 (a new part after 2.2.5); FOUNDATION B.4 | to apply |
+| M12 | step 5, greedy | cases linked only by a common firm, car or place never made a series | with M5 (CS-27, RT-13) | to apply |
+
+Texts: M1 to M6 in step4/COMBINATION-TESTS.md ("Mends"); M7 to M9 in step3/SIX-STYLES.md (under each run); M10 to M12 in step5/PAPER-CHAOS.md ("Mends").
+
+Regression rows (reviews/CHAOS-REGRESSION-2026-12.md): MEASURE-C1 to C6 (the two combination tests' seams), MEASURE-P7 to P9 (the style runs' seams), MEASURE-X01 to X07 (the seven chaos fails), each expected all H on the mended rules.
