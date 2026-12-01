@@ -1,0 +1,67 @@
+# The verb book in one line a verb (for premise judges)
+
+Each line: id | verb | takes | needs | stage | status
+
+- walk | walk, run, walk slowly, turn | a place | on foot, not held | stage 1 | designed
+- crouch | crouch | none | on foot | stage 1 | designed
+- vault | vault or climb at a set place | a place (set vault or climb places in map data) | at a marked place under about 1.2 m, or a set climbing place | stage 1 | designed
+- sit | sit, lean, stand about | a place (bench, wall, step, doorway) | a sittable place in reach | stage 1 | designed
+- smoke | smoke (light a cigarette) | a thing: cigarettes and matches or lighter | holds cigarettes; not driving fast | stage 1 | designed
+- wait | wait (let time pass where he stands) | none | not in a chase or fight; nobody about to act on him | stage 1 | designed
+- hide | hide (keep out of sight) | a place: doorway, dark corner, boot or load space | a place of the right size class (G14 rule 1) | stage 1 | designed
+- follow | follow (tail on foot or by car; case a place) | a person, a vehicle, a place | target in sight | stage 1 | designed
+- flee | run off, back off | none | always open | stage 1 | designed
+- chase | chase a runner, collar him | a person | within 1 m from behind for the collar | stage 1 | designed
+- manners | nod, greet, hard look, shove, call ('Oi!') | a person | a person within reach of sight (shove: 1 m) | stage 1 | designed
+- horn | sound the horn | none (draws a person waiting within 15 m) | in a vehicle with a horn | stage 1 | designed
+- talk-ask | question about a person, place, deed or thing | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-agree | agree, yes | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-refuse | refuse, no | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-offer | offer money he carries, for a thing or an act | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-threaten | threaten a deed against a person or thing, unless | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-promise | promise a deed by when | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-claim | claim a person did a deed, is a role or relation, or a place or thing is a kind, state or someone's (true or invented; lie, bluff, rumour) | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-insult | insult | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-smalltalk | small talk | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-leave | leave (always offered; walking or driving off is the leave act) | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- ring | ring (phone a number he holds; 999) | a person or business whose number he holds; 999 | at a phone (office, box, home); 10p at a box | stage 1 | designed
+- order | order a man at his side (with me, wait here, watch that, fetch him, take this there, drive, lean on him) | a crewman at his side; a target person, place or thing | a man at his side (from S04 Ron) | stage 1 | designed
+- send | send a named man to do any act (eight ruled verbs first) | a crewman; a target person or place from the Ledger | from Act II (stage 2); the man reachable | stage 2 | designed
+- board | place a car on the board | a car and driver; a rank or shift | in the office | stage 1 | designed
+- use | use (the one use key: open or close a door, switch a light, work a kettle, radio, fare book, tin; the thing-acts table) | a thing or an opening in reach | in reach; prompt names it; one prompt asks which when two fit | stage 1 | designed
+- lock | lock or unlock with a key | an opening, a container, a vehicle | holds its key | stage 1 | designed
+- force | force (a door, a lock, a car, a safe, a drawer) | an opening, a container, a vehicle | a tool the kinds table names, or kicks for a door; about 6 s for a car | stage 1 | designed
+- search | search (a container, a room, a vehicle, a person down) | a container, a vehicle, a person down or held | in reach; times by container (drawer 2 s, desk 4 s, wardrobe 5 s, person 4 s, constable's belt 6 s) | stage 1 | designed
+- take | take (pick up, take from a container, a person down, a counter, an offer) | a thing (pocket, coat, one hand, two hands size) | room in the coat, pockets or hand (two under the coat, one in hand) | stage 1 | designed
+- drop | drop or put down (anywhere, down a drain, in the water) | a thing he holds; a place (floor, drain, the dock) | holds it | stage 1 | designed
+- put | put in or stash (a container: the tin, a drawer, the boot, the shed) | a thing; a container | in reach of the container; room in it | stage 1 | designed
+- carry | carry (a holdall, suitcase, envelope, box; a body over the shoulder) | a thing of hand or two-hand size; a person down | the load's size class | stage 1 | designed
+- drag | drag a person down | a person down or out | a man down, out or dead | stage 2 | designed
+- give | give or hand over money (pay, settle a debt, a fare's change, a bribe) | a person; money he carries | carries the sum | stage 1 | designed
+- buy | buy at a counter, sell or fence | a person with a price board; a thing | the shop open; he carries the price | stage 1 | designed
+- read | read a letter, a paper, a timetable, the Ledger | a thing with text; the Ledger | holds or faces the paper | stage 1 | designed
+- torch | switch a torch on or off | a thing: torch | carries a torch (one of two coat things) | stage 1 | designed
+- coat | change the coat (dark coat on, outfits, a scarf up and hat down) | a thing: a coat, scarf, hat he holds | holds the garment; outfit changes where he keeps them | stage 1 | designed
+- lift | lift from a pocket | a person in a crowd, queue or caff; the one thing worth taking | beside or behind; felt by fixed limits | stage 2 | designed
+- break | break by hand (a window, windscreen, lamp, sign, bulb) | a thing or a surface | in reach; a thing to strike with or bare | stage 1 | designed
+- burn | burn or set fire (with a lighter) | a thing, a building | holds a lighter or matches | stage 2 | designed
+- mark | mark a surface (chalk or paint) | a surface: wall, shutter, door, pavement, car | holds chalk or paint | stage 2 | designed
+- thingact | the thing-acts table (fasten, cut, wipe, let a tyre down, photograph, and every row the kinds table gives) | by the kinds table row: an opening, a surface, a vehicle's part, a person, a container, a loose thing | holds the kind in hand or under the coat | stage 1 | designed
+- throw | throw a thing (a stone to draw a watcher; a thing at a man) | a thing; a place or a person | holds a throwable thing | stage 1 | designed
+- dispose | get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay or into a boot) | a thing, a person down | the place in reach; privacy for washing | stage 1 | designed
+- strike | strike (jab tap, heavy hold; kick; the boot on a man down) | a person; a thing | in reach (about 1 m; slides 1 m in the wind-up) | stage 1 | designed
+- guard | guard and slip | none | in a fight | stage 1 | designed
+- grab | grab (collar or arm), then shove, throw down, pin, disarm, choke from behind | a person | within 1 m; choke only from behind on an unaware or busy man | stage 1 | designed
+- yield | yield (hands up), beg | none | in a confrontation | stage 1 | designed
+- helpup | help up a downed man, or leave him | a person down | a man down | stage 1 | designed
+- hold | hold a person (one night, no tying shown) | a person yielded or down | a place he can be kept | stage 2 | designed
+- weapon | draw and use a carried weapon (cosh, knife, bat, knuckleduster; a thing to hand) | a person; a weapon he carries or one in 1.5 m | carries it; it is a prop-listed thing | stage 1 | designed
+- shoot | draw, aim and fire a gun | a person; a place | holds a gun (late, rare: stage 3) | stage 3 | designed
+- street | use the street (shove into a wall, rail, bonnet; slam a car door; hold a door) | a person; a surface | a surface within reach | stage 2 | designed
+- drive | drive (and stop for a fare by landmark) | a vehicle he may open | in the driving seat | stage 1 | designed
+- getin | get in or out (driver or passenger; boot and load space to hide) | a vehicle; a seat | a car he may open, or forced | stage 1 | designed
+- boot | open or shut the boot; put in or take out | a vehicle's boot; a thing; a body | he has its key, or it is forced | stage 1 | designed
+- ride | ride as a passenger and skip the ride | a driver (Kevin, Terry, a crewman); a landmark | his driver present | stage 1 | designed
+- write | write a letter, a note or a tip (the claim builder on paper) | a person (addressee); the nouns Frank holds | holds paper and pen; posted or handed | stage 2 | designed
+- give-thing | give a thing he carries to a person (a cigarette, a tea set down, a coat, a photograph, the envelope) | a person; a thing he carries | the thing is his to give (or he carries it for a job); the person present | stage 1 | candidate
+- show | show a thing or paper to a person (a warrant card, a photograph, a letter, goods, a weapon as menace) | a person; a thing he carries | carries it; the person present and facing | stage 2 | candidate
