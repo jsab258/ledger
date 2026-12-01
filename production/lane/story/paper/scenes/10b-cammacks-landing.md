@@ -50,7 +50,7 @@ DANNY (to the street, not to anyone): Mickey stood the two minutes on that kerb 
 
 PAULINE: He did.
 
-DANNY: He made me stand it with him my first year. I were nineteen. I thought he were soft. (He looks at the radio.) Your squelch is out, Pauline. You've been hissing all week.
+DANNY: He made me stand it with him my first year. I were eighteen. I thought he were soft. (He looks at the radio.) Your squelch is out, Pauline. You've been hissing all week.
 
 He leans over the counter before she can stop him, turns the squelch knob on the set a quarter, listens, and turns it back an eighth. The hiss goes. Pauline looks at the set, and at him.
 

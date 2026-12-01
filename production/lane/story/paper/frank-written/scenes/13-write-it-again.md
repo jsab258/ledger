@@ -1,7 +1,7 @@
 # 13. Write it again
 
 - Where it sits: Act IIb, week five, the Friday morning. The turn.
-- What wakes it: the Landing and lesson five have played; a tip has reached DS Ellis, by a leak the player watched this week; word came last evening, unofficially (a constable talking at the door, and Sheila: "Clear it by morning. Leave the book."); the night's clearing is done, or not. It is seven.
+- What wakes it: the Landing and lesson five have played; the warrant has been sworn on the Wednesday on Kevin Needham's word to PC Garton on the Monday (SPINE-CARDS S35's tip line), with Iveson's Tuesday and Danny's Thursday call beside it as the week's other leaks; word came last evening, unofficially (a constable talking at the door, and Sheila: "Clear it by morning. Leave the book."); the night's clearing is done, or not. It is seven.
 - Who must be present: DS Carol Ellis. Sheila Dunn. DC Graham Wardell and two constables for the drawers. Pauline at the radio. Ron on the door until near the end. Fallback: if Sheila has left the firm, her chair is empty and the day book lies on the counter with the pen on it; Ellis reads from it the same.
 
 Frank is trying to keep his own first line standing under a detective's eye. He will give up the one cover he has had for five weeks, which is that nobody ever made him say it twice. And the man on his door is ten feet away, on the other side of the glass.
@@ -44,7 +44,7 @@ She has not looked. She has a book of her own to look at. She draws the day book
 
 Beside the book she lays a constable's pocketbook, shut, with a pencil through its spine. She does not open it, and she does not let go of it.
 
-ELLIS: Ten o'clock, Monday the fifteenth of October. Booked by R.K. (She turns to the drivers' sheets clipped inside the back cover.) Car one put no miles on between nine and eleven. Car two, none. Your radio log sent nobody. (She looks up.) So which car was it, that drove a fare nobody drove?
+ELLIS: Ten o'clock, Monday the fifteenth of October. Booked by R.K. I'm told no car moved for it. (She turns to the drivers' sheets clipped inside the back cover.) And none did. Car one, no miles between nine and eleven. Car two, none. Your radio log sent nobody, I'm told, and I've not seen your radio log. (She looks up.) So which car was it, that drove a fare nobody drove?
 
 FRANK: You've read my sheets closer than I have, Sergeant.
 
@@ -199,3 +199,5 @@ Nobody answers him. Somebody, across the road, lets the curtain fall.
 - He has been fetching his own. Nothing in this room shows it; the F.N. lines are in the red book. They matter at five o'clock on the last day.
 - Ellis is already bought. She has to come: the tip is on paper at the station and a superintendent reads. She sends the constables to the yard before she opens the book. Everything is said as written, in the same voice. She does not ask who R.K. is, or who the passenger was. As he is led out she says, for him alone: "This has to happen, Mr Nowak. What becomes of it is tonight's business. Have it with you."
 - A firm with no night money. The line is one of four, all in week one, and nothing follows them. She reads the first. The rest is the same, and she is nearly civil.
+- Kevin was sacked at the long way round (D01). The Monday stop is the same, in the Widow's van, and Ellis's line about the miles reads: "And car one did forty-two miles a week your book never charged, till you let your day man go. I'm told that was Mr Kirby, running about at night." Sheila's answer stands, and the lie still points at the man who drove car one.
+- Kevin dead or held before the Monday: the tip is Ellis's constable at the counter (S35); she says none of the three clues, lays no pocketbook, and reads the line as written.

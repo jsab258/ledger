@@ -4,10 +4,10 @@ Written 1 Dec 2026 by the q10d job, for his pick of 1 Dec 13:45 ("Solvable leak"
 
 ## Shortfalls first
 
-1. The overall mark, by the checked reader of 23 November (three fresh Opus readers, nine disguised pages, the reader brief unchanged): LEDGER second, second and fourth of nine; mean 8.2 of 10 against RDR2's 9.0. RDR2 was first for all three, and all three answered NO to "would its players rate it at or above the best story of the nine". LEDGER is not yet at the bar. The gap is 0.8 of a point (reader 7: 8.6 against 9.0; readers 8 and 9: 8.0 against 9.0).
+1. The overall mark, by the checked reader of 23 November (three fresh Opus readers, nine disguised pages, the reader brief unchanged for its sections A to D): LEDGER second, second and fourth of nine; mean 8.2 of 10 against RDR2's 9.0. RDR2 was first for all three, and all three answered NO to "would its players rate it at or above the best story of the nine". LEDGER is not yet at the bar. The gap is 0.8 of a point (reader 7: 8.6 against 9.0; readers 8 and 9: 8.0 against 9.0).
 2. The new sealed blind 40 misses strict: 7.5% (3 of 40), against under 5%; lenient 0% (FIX-ROUND-2026-12.md).
 3. Still called boring: the tax inspector's five mornings, by two of three readers ("as a list of errands", "a final act made of errands and an audit"), and week six's three things by one ("crowded with fetch-and-deliver tasks"). The scene text now makes each morning a different kind of play and one goes wrong on its own (scene 17a), but the page readers saw could only say so in a sentence.
-4. Still predictable: the rival holding the day book at the end and the fist fight on the quay's edge (all three, in their words), and the first night's line coming back at the search (one).
+4. Still predictable, each named by one reader: the rival holding the day book at the end (reader 7), the fist fight on the quay's edge (reader 9), and the first night's line coming back at the search (reader 8).
 5. The turn rose least of the five gaps: 5.7 to 6.3, still the lowest LEDGER aspect beside the opponent. Readers now see the clue-work (mystery 3.3 to 7.0) but still guess the ending's shape.
 6. Readers of a summary, not of scenes: the eighteen key scenes with Frank's newly written lines were not read by anyone but their writers and this session; the readers saw one sentence saying his lines are written in all twenty-three. The overall mark is what the page earns, not the scenes.
 7. RDR2's mark here (9.0 from all three) is below the 23 November readers' (9.3 to 9.5); against those readers LEDGER's gap would be 1.1 to 1.3. The readers' fit to players' rankings on the eight shipped games is 0.89 pooled (0.91, 0.78, 0.85), against 0.91 on 23 November: still fit, one reader weaker.
@@ -15,7 +15,7 @@ Written 1 Dec 2026 by the q10d job, for his pick of 1 Dec 13:45 ("Solvable leak"
 
 ## 1. The overall mark
 
-Method (fix-2026-12/overall/): the 23 Nov checked reader exactly (gtavi-story-working/BRIEF-NINE.md, the reader check's brief mended for nine pages, the ruler measure/MEASURE.md as context), three fresh Opus readers, each with its own shuffled letters (seed 20261201, LABELS.txt), the eight shipped games' disguised pages unchanged, and a fresh disguised summary of LEDGER after the fix (fix-2026-12/summary/S-LEDGER-2026-12-fix.md, 2,055 words, the 21 Nov format and disguise rules; it names two side stories and says plainly that Frank's lines are written in all 23 key scenes). No GTA VI page. After the reader's own four sections (marks, ranking, verdicts, recognition), and only then, each marked the fifteen aspects by the re-score's brief and wrote the predictable, boring, stop and strongest lines. Tally: fix-2026-12/overall/tally.py, TALLY.txt.
+Method (fix-2026-12/overall/): the 23 Nov checked reader exactly (gtavi-story-working/BRIEF-NINE.md, the reader check's brief mended for nine pages, the ruler measure/MEASURE.md as context), three fresh Opus readers, each with its own shuffled letters (seed 20261201, LABELS.txt), the eight shipped games' disguised pages unchanged, and a fresh disguised summary of LEDGER after the fix (fix-2026-12/summary/S-LEDGER-2026-12-fix.md, 2,055 words, the 21 Nov format and disguise rules; it names two side stories and says plainly that Frank's lines are written in all 23 key scenes; one slip against the disguise rules, found by the review after the readers had read it: Kevin's line keeps the bookkeeper's surname, "It's the hill, Mrs Dunn" (left as read; no reader tied the page to this project)). No GTA VI page. After the reader's own four sections (marks, ranking, verdicts, recognition), and only then, each marked the fifteen aspects by the re-score's brief and wrote the predictable, boring, stop and strongest lines. Tally: fix-2026-12/overall/tally.py, TALLY.txt.
 
 | | Reader 7 | Reader 8 | Reader 9 | Mean |
 |---|---|---|---|---|
@@ -49,7 +49,9 @@ Stage 1 runs from the ferry to Wednesday night of week one. Nothing there change
 ## 4. Known gaps left
 
 - Owed lines not written: the amends and broken-bond variants the headers already listed (L18, L21, L22), Hebden's and the line-on-Frank paths, the go-between's lines.
-- Scene 15 (Frank-written) is now 2,739 words with Kevin's answer, above the 2,300 the five were written to.
+- Scene 15 (Frank-written) is now 2,748 words with Kevin's answer, above the 2,300 the five were written to.
+- Scene 14 (one of the five kept Frank-written scenes, week five) has Frank's "If I found another way. Would you walk?" to Ron: a question of what Ron would do, an offer of a way out, not a favour asked for himself; kept as written.
+- The forty-two-miles plant is in the Frank-written scene 09 (the scene of record for Frank's lines); the paper version of 09 does not carry it.
 - A player may still ask a favour before week six by his own choice in side stories (D08's "ask the Widow's people to sort it"); the written first ask is scene 16a, and Pauline's "He asked" reads the office.
 - Scene 10a's camera looks down on the counter, the game's only overhead shot; it needs the camera rule's yes in stage 2.
 - The headers note 10a and 10b; the disguised summary, not the scenes, is what the readers marked.
