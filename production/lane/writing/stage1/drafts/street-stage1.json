@@ -431,9 +431,10 @@
   {
    "who": "kind:shopkeeper",
    "situation": "man_down",
-   "text": "Not outside my shop. Please, not outside my shop.",
+   "text": "Not on my step. Somebody ring the Infirmary, I've the till open.",
    "for": "a body or a man down in sight",
-   "record": "shopkeeper.man_down.to_write"
+   "record": "shopkeeper.man_down.to_write",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "kind:shopkeeper",
@@ -1721,9 +1722,10 @@
   {
    "who": "kind:pensioner",
    "situation": "at_work",
-   "text": "There. That pew's done. Next one.",
+   "text": "There. That pew's done. Forty years and they still sit on the polish.",
    "for": "to oneself at work",
-   "record": "pensioner.at_work.to_write"
+   "record": "pensioner.at_work.to_write",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "kind:pensioner",
@@ -3084,9 +3086,10 @@
   {
    "who": "kind:driver",
    "situation": "know.comment",
-   "text": "You want to watch yourself on these roads, mate.",
+   "text": "Word is you're quick on these roads, mate. Quick ends in the dock.",
    "for": "knowing ladder, first step: a remark",
-   "record": "driver.know.comment.to_write"
+   "record": "driver.know.comment.to_write",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "kind:driver",
@@ -4341,9 +4344,10 @@
   {
    "who": "kind:tradesman",
    "situation": "at_work",
-   "text": "Steady hand. Steady... there. Lovely.",
+   "text": "Steady hand... there. Straight as the old man ever did it.",
    "for": "to oneself at work",
-   "record": "tradesman.at_work.to_write"
+   "record": "tradesman.at_work.to_write",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "kind:tradesman",
@@ -5090,9 +5094,10 @@
   {
    "who": "kind:night_shift",
    "situation": "man_down",
-   "text": "Not on my rounds. Please, not on my rounds.",
+   "text": "Not on my rounds. I'll have to write this in the book.",
    "for": "a body or a man down in sight",
-   "record": "night_shift.man_down.to_write"
+   "record": "night_shift.man_down.to_write",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "kind:night_shift",
@@ -6338,9 +6343,10 @@
   {
    "who": "kind:anyone",
    "situation": "neighbours",
-   "text": "Hello. Heard about the chapel roof?",
+   "text": "Morning. You heard? Lead off the chapel roof again.",
    "for": "two neighbours greeting, not Frank",
-   "record": "anyone.neighbours.to_write"
+   "record": "anyone.neighbours.to_write",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "kind:anyone",

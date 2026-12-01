@@ -1,0 +1,86 @@
+[
+ {
+  "ref": "s1.route.darren_milner.04",
+  "kind": "story",
+  "text": "If it's not true, don't tell me. I say a thing better when I believe it.",
+  "score": 3,
+  "why": "Plausible voice, slightly neat and explaining"
+ },
+ {
+  "ref": "driver.know.comment.s1.01",
+  "kind": "passer",
+  "text": "You want to watch yourself on these roads, mate.",
+  "score": 2,
+  "why": "Generic warning any game could have"
+ },
+ {
+  "ref": "s1.window_way.anyone.02",
+  "kind": "story",
+  "text": "I've only come out with the milk bottles, love. It's {landmark} you want.",
+  "score": 3,
+  "why": "Good voice, but unfilled placeholder shows"
+ },
+ {
+  "ref": "pensioner.at_work.s1.06",
+  "kind": "passer",
+  "text": "There. That pew's done. Next one.",
+  "score": 3,
+  "why": "Specific task but little character"
+ },
+ {
+  "ref": "s1.route.old_firm_man.05",
+  "kind": "story",
+  "text": "Twice he's sent. I've still not seen what he looks like.",
+  "score": 3,
+  "why": "Intriguing but context-dependent and thin"
+ },
+ {
+  "ref": "s1.lead.sheila_dunn.02",
+  "kind": "story",
+  "text": "Lee Drewery stands for what he owes. Ask him in fives, on Fridays, where the dockers can hear him.",
+  "score": 3,
+  "why": "Opaque phrasing, forced instruction tone"
+ },
+ {
+  "ref": "s1.ada_window.ada_vane.03",
+  "kind": "story",
+  "text": "Your uncle went down at ten by himself. You'd Ron Kirby as far as the wall. I notice a difference.",
+  "score": 3,
+  "why": "Pointed but a little knotty"
+ },
+ {
+  "ref": "shopkeeper.man_down.s1.04",
+  "kind": "passer",
+  "text": "Not outside my shop. Please, not outside my shop.",
+  "score": 3,
+  "why": "Plausible, little specificity"
+ },
+ {
+  "ref": "dorothy_kirkup.1#5",
+  "kind": "fare",
+  "text": "My Wednesday driver. Between you and me, dear, you were the best of that day.",
+  "score": 3,
+  "why": "Warm but oddly vague"
+ },
+ {
+  "ref": "anyone.neighbours.s1.06",
+  "kind": "passer",
+  "text": "Hello. Heard about the chapel roof?",
+  "score": 3,
+  "why": "Hook with little voice"
+ },
+ {
+  "ref": "tradesman.at_work.s1.04",
+  "kind": "passer",
+  "text": "Steady hand. Steady... there. Lovely.",
+  "score": 3,
+  "why": "Odd moment, mildly charming"
+ },
+ {
+  "ref": "keith_garbutt.1#5",
+  "kind": "fare",
+  "text": "We've not been introduced. Leave it like that a while. I know the car.",
+  "score": 3,
+  "why": "Mysterious, slightly affected"
+ }
+]

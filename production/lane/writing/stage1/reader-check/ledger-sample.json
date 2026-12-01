@@ -1,0 +1,182 @@
+[
+ {
+  "id": "sylvia_rennison.s1.refuse.02",
+  "who": "sylvia_rennison",
+  "situation": "refuse",
+  "text": "Nobody goes up to Miss Suddaby. She comes down, or doesn't."
+ },
+ {
+  "id": "gordon_leckenby.s1.everyday.02",
+  "who": "gordon_leckenby",
+  "situation": "everyday",
+  "text": "Fret on the far bank. You lose the other side."
+ },
+ {
+  "id": "pauline_kitching.s1.greeting_stranger.01",
+  "who": "pauline_kitching",
+  "situation": "greeting.stranger",
+  "text": "If it's about Mickey, love, you want Sheila. I only do cars."
+ },
+ {
+  "id": "hal_metcalfe.s1.ask.01",
+  "who": "hal_metcalfe",
+  "situation": "ask",
+  "text": "Come on a Monday. Bring a paper. I'll say what's said."
+ },
+ {
+  "id": "pc_ibbotson.s1.everyday.02",
+  "who": "pc_ibbotson",
+  "situation": "everyday",
+  "text": "Wednesdays the bin lorry has Quay Street till nine, sir."
+ },
+ {
+  "id": "pauline_kitching.s1.in_rain.01",
+  "who": "pauline_kitching",
+  "situation": "in_rain",
+  "text": "Rain goes in the margin, with the time. It explains a full sheet."
+ },
+ {
+  "id": "rita_welburn.s1.at_work.02",
+  "who": "rita_welburn",
+  "situation": "at_work",
+  "text": "Stanley prices aloud. I'll break him of it yet."
+ },
+ {
+  "id": "rita_welburn.s1.gossip.04",
+  "who": "rita_welburn",
+  "situation": "gossip",
+  "text": "The customs officer slows at my window. Everybody's somebody's eyes."
+ },
+ {
+  "id": "hal_metcalfe.s1.after_deed.01",
+  "who": "hal_metcalfe",
+  "situation": "after_deed",
+  "text": "Forty-one doors, I'm told. Which number was mine?"
+ },
+ {
+  "id": "sylvia_rennison.s1.ask.01",
+  "who": "sylvia_rennison",
+  "situation": "ask",
+  "text": "My lodger from Cammack's owes three Fridays. I'd like a word had."
+ },
+ {
+  "id": "driver.know.comment.s1.01",
+  "who": "kind:driver",
+  "situation": "know.comment",
+  "text": "You want to watch yourself on these roads, mate."
+ },
+ {
+  "id": "shopkeeper.man_down.s1.04",
+  "who": "kind:shopkeeper",
+  "situation": "man_down",
+  "text": "Not outside my shop. Please, not outside my shop."
+ },
+ {
+  "id": "tradesman.at_work.s1.04",
+  "who": "kind:tradesman",
+  "situation": "at_work",
+  "text": "Steady hand. Steady... there. Lovely."
+ },
+ {
+  "id": "pensioner.at_work.s1.06",
+  "who": "kind:pensioner",
+  "situation": "at_work",
+  "text": "There. That pew's done. Next one."
+ },
+ {
+  "id": "casual_worker.talk_of_deeds.s1.04",
+  "who": "kind:casual_worker",
+  "situation": "talk_of_deeds",
+  "text": "Him at Mickey's, the lads say. Lads say owt."
+ },
+ {
+  "id": "anyone.neighbours.s1.06",
+  "who": "kind:anyone",
+  "situation": "neighbours",
+  "text": "Hello. Heard about the chapel roof?"
+ },
+ {
+  "id": "neville_kaye.1#0",
+  "who": "neville_kaye",
+  "situation": "fare.in",
+  "text": "Regent House, on the quay. Neville Kaye, marine paint. Rust never has a bad year, thank God."
+ },
+ {
+  "id": "dorothy_kirkup.1#5",
+  "who": "dorothy_kirkup",
+  "situation": "fare.after",
+  "text": "My Wednesday driver. Between you and me, dear, you were the best of that day."
+ },
+ {
+  "id": "norman_dent.1#0",
+  "who": "norman_dent",
+  "situation": "fare.in",
+  "text": "Warehouse row, the number one end. I've a bike. I just fancied a bit of company first."
+ },
+ {
+  "id": "christine_pickering.1#5",
+  "who": "christine_pickering",
+  "situation": "fare.after",
+  "text": "I've a form for most things. Not for thanking a driver. So, thank you."
+ },
+ {
+  "id": "keith_garbutt.1#5",
+  "who": "keith_garbutt",
+  "situation": "fare.after",
+  "text": "We've not been introduced. Leave it like that a while. I know the car."
+ },
+ {
+  "id": "philip_danby.1#4",
+  "who": "philip_danby",
+  "situation": "fare.out",
+  "text": "Right. This is me. Thank you. Goodnight. Sorry."
+ },
+ {
+  "id": "s1.route.darren_milner.04",
+  "who": "darren_milner",
+  "situation": "story.route",
+  "text": "If it's not true, don't tell me. I say a thing better when I believe it."
+ },
+ {
+  "id": "s1.fail_forward.ron_kirby.04",
+  "who": "ron_kirby",
+  "situation": "story.fail_forward",
+  "text": "Heard Lee Drewery put you on the stones, boss. He's on our bollard from twelve, most days. Next time I'll walk over with you. I'll not touch him. I'll just be stood."
+ },
+ {
+  "id": "s1.route.gordon_leckenby.02",
+  "who": "gordon_leckenby",
+  "situation": "story.route",
+  "text": "Twenty past is twenty past. Tide'll not wait on Mickey's, and no more will the company."
+ },
+ {
+  "id": "s1.route.old_firm_man.05",
+  "who": "old_firm_man",
+  "situation": "story.route",
+  "text": "Twice he's sent. I've still not seen what he looks like."
+ },
+ {
+  "id": "s1.window_way.anyone.02",
+  "who": "kind:anyone",
+  "situation": "story.window_way",
+  "text": "I've only come out with the milk bottles, love. It's {landmark} you want."
+ },
+ {
+  "id": "s1.the_count.sheila_dunn.05",
+  "who": "sheila_dunn",
+  "situation": "story.the_count",
+  "text": "I can put it in. What I can't do is make it look earned. You want it in all the same?"
+ },
+ {
+  "id": "s1.ada_window.ada_vane.03",
+  "who": "ada_vane",
+  "situation": "story.ada_window",
+  "text": "Your uncle went down at ten by himself. You'd Ron Kirby as far as the wall. I notice a difference."
+ },
+ {
+  "id": "s1.lead.sheila_dunn.02",
+  "who": "sheila_dunn",
+  "situation": "story.lead",
+  "text": "Lee Drewery stands for what he owes. Ask him in fives, on Fridays, where the dockers can hear him."
+ }
+]

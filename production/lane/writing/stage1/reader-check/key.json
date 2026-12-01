@@ -1,0 +1,422 @@
+[
+ {
+  "src": "A",
+  "ref": "A16 Sleeping Dogs",
+  "kind": "fare",
+  "text": "The ferry, please. And don't take me round the houses, I know the way as well as you.",
+  "n": 1
+ },
+ {
+  "src": "L",
+  "ref": "s1.the_count.sheila_dunn.05",
+  "kind": "story",
+  "text": "I can put it in. What I can't do is make it look earned. You want it in all the same?",
+  "n": 2
+ },
+ {
+  "src": "L",
+  "ref": "s1.route.darren_milner.04",
+  "kind": "story",
+  "text": "If it's not true, don't tell me. I say a thing better when I believe it.",
+  "n": 3
+ },
+ {
+  "src": "A",
+  "ref": "A29 Disco Elysium",
+  "kind": "story",
+  "text": "I'll write that down as a misunderstanding, constable. Please don't make me write it down a second time.",
+  "n": 4
+ },
+ {
+  "src": "A",
+  "ref": "A11 The Witcher 3",
+  "kind": "passer",
+  "text": "Fine day for it. Whatever it is.",
+  "n": 5
+ },
+ {
+  "src": "L",
+  "ref": "driver.know.comment.s1.01",
+  "kind": "passer",
+  "text": "You want to watch yourself on these roads, mate.",
+  "n": 6
+ },
+ {
+  "src": "L",
+  "ref": "pc_ibbotson.s1.everyday.02",
+  "kind": "street",
+  "text": "Wednesdays the bin lorry has Quay Street till nine, sir.",
+  "n": 7
+ },
+ {
+  "src": "L",
+  "ref": "s1.window_way.anyone.02",
+  "kind": "story",
+  "text": "I've only come out with the milk bottles, love. It's {landmark} you want.",
+  "n": 8
+ },
+ {
+  "src": "A",
+  "ref": "A28 Red Dead Redemption 2",
+  "kind": "story",
+  "text": "You're a decent man, Frank, but you're not a clever one. And there's folk in this town counting on that.",
+  "n": 9
+ },
+ {
+  "src": "L",
+  "ref": "pauline_kitching.s1.in_rain.01",
+  "kind": "street",
+  "text": "Rain goes in the margin, with the time. It explains a full sheet.",
+  "n": 10
+ },
+ {
+  "src": "A",
+  "ref": "A20 Yakuza 0",
+  "kind": "fare",
+  "text": "Keep the change. No, go on. You've earned it, listening to me.",
+  "n": 11
+ },
+ {
+  "src": "A",
+  "ref": "A03 Red Dead Redemption 2",
+  "kind": "street",
+  "text": "I've no quarrel with you, love. Go and find somebody else to stand over.",
+  "n": 12
+ },
+ {
+  "src": "A",
+  "ref": "A06 The Witcher 3",
+  "kind": "street",
+  "text": "No offence, Mr Walsh, but I'd rather not be seen stood here talking to you.",
+  "n": 13
+ },
+ {
+  "src": "L",
+  "ref": "pensioner.at_work.s1.06",
+  "kind": "passer",
+  "text": "There. That pew's done. Next one.",
+  "n": 14
+ },
+ {
+  "src": "A",
+  "ref": "A18 Red Dead Redemption 2",
+  "kind": "fare",
+  "text": "I worked the boats once. Gave it up. The water gets into you and it never quite leaves.",
+  "n": 15
+ },
+ {
+  "src": "L",
+  "ref": "christine_pickering.1#5",
+  "kind": "fare",
+  "text": "I've a form for most things. Not for thanking a driver. So, thank you.",
+  "n": 16
+ },
+ {
+  "src": "L",
+  "ref": "casual_worker.talk_of_deeds.s1.04",
+  "kind": "passer",
+  "text": "Him at Mickey's, the lads say. Lads say owt.",
+  "n": 17
+ },
+ {
+  "src": "L",
+  "ref": "s1.route.old_firm_man.05",
+  "kind": "story",
+  "text": "Twice he's sent. I've still not seen what he looks like.",
+  "n": 18
+ },
+ {
+  "src": "A",
+  "ref": "A15 The Witcher 3",
+  "kind": "passer",
+  "text": "Another crate, another crate. My back was never built for this.",
+  "n": 19
+ },
+ {
+  "src": "A",
+  "ref": "A08 Pentiment",
+  "kind": "street",
+  "text": "Mrs Hartley at the caff says the cab office is short of drivers. Not that anyone asked Mrs Hartley.",
+  "n": 20
+ },
+ {
+  "src": "L",
+  "ref": "s1.lead.sheila_dunn.02",
+  "kind": "story",
+  "text": "Lee Drewery stands for what he owes. Ask him in fives, on Fridays, where the dockers can hear him.",
+  "n": 21
+ },
+ {
+  "src": "L",
+  "ref": "s1.fail_forward.ron_kirby.04",
+  "kind": "story",
+  "text": "Heard Lee Drewery put you on the stones, boss. He's on our bollard from twelve, most days. Next time I'll walk over with you. I'll not touch him. I'll just be stood.",
+  "n": 22
+ },
+ {
+  "src": "A",
+  "ref": "A23 Red Dead Redemption 2",
+  "kind": "story",
+  "text": "We do this quiet. In, out, nobody hurt, and by morning we're just men who were never on that dock at all.",
+  "n": 23
+ },
+ {
+  "src": "L",
+  "ref": "rita_welburn.s1.at_work.02",
+  "kind": "street",
+  "text": "Stanley prices aloud. I'll break him of it yet.",
+  "n": 24
+ },
+ {
+  "src": "A",
+  "ref": "A17 Kentucky Route Zero",
+  "kind": "fare",
+  "text": "Funny how this road always feels longer at night. Same road. Same miles. Longer.",
+  "n": 25
+ },
+ {
+  "src": "L",
+  "ref": "s1.ada_window.ada_vane.03",
+  "kind": "story",
+  "text": "Your uncle went down at ten by himself. You'd Ron Kirby as far as the wall. I notice a difference.",
+  "n": 26
+ },
+ {
+  "src": "L",
+  "ref": "hal_metcalfe.s1.after_deed.01",
+  "kind": "street",
+  "text": "Forty-one doors, I'm told. Which number was mine?",
+  "n": 27
+ },
+ {
+  "src": "A",
+  "ref": "A04 Disco Elysium",
+  "kind": "street",
+  "text": "You owe me for the room, the window, and the bloke downstairs who heard it all. I'm not running a charity.",
+  "n": 28
+ },
+ {
+  "src": "A",
+  "ref": "A14 Red Dead Redemption 2",
+  "kind": "passer",
+  "text": "Is he breathing? Somebody fetch the constable, don't just stand there gawping.",
+  "n": 29
+ },
+ {
+  "src": "L",
+  "ref": "pauline_kitching.s1.greeting_stranger.01",
+  "kind": "street",
+  "text": "If it's about Mickey, love, you want Sheila. I only do cars.",
+  "n": 30
+ },
+ {
+  "src": "L",
+  "ref": "hal_metcalfe.s1.ask.01",
+  "kind": "street",
+  "text": "Come on a Monday. Bring a paper. I'll say what's said.",
+  "n": 31
+ },
+ {
+  "src": "A",
+  "ref": "A27 The Witcher 3",
+  "kind": "story",
+  "text": "Be careful, lad. People round here will smile at you right up until the moment they don't.",
+  "n": 32
+ },
+ {
+  "src": "L",
+  "ref": "philip_danby.1#4",
+  "kind": "fare",
+  "text": "Right. This is me. Thank you. Goodnight. Sorry.",
+  "n": 33
+ },
+ {
+  "src": "A",
+  "ref": "A07 Sleeping Dogs",
+  "kind": "street",
+  "text": "I'll give you four for it, and that's me being soft. Take it or carry it home.",
+  "n": 34
+ },
+ {
+  "src": "L",
+  "ref": "s1.route.gordon_leckenby.02",
+  "kind": "story",
+  "text": "Twenty past is twenty past. Tide'll not wait on Mickey's, and no more will the company.",
+  "n": 35
+ },
+ {
+  "src": "A",
+  "ref": "A13 Kingdom Come: Deliverance II",
+  "kind": "passer",
+  "text": "Whoever did that to his face, he must have crossed them properly.",
+  "n": 36
+ },
+ {
+  "src": "A",
+  "ref": "A24 Pentiment",
+  "kind": "story",
+  "text": "If I write the figure down wrong once, it's a mistake. Twice, it's a habit. A third time and it becomes the truth, and I'll have made it.",
+  "n": 37
+ },
+ {
+  "src": "L",
+  "ref": "shopkeeper.man_down.s1.04",
+  "kind": "passer",
+  "text": "Not outside my shop. Please, not outside my shop.",
+  "n": 38
+ },
+ {
+  "src": "A",
+  "ref": "A01 The Witcher 3",
+  "kind": "street",
+  "text": "Don't look now. That's him that came out last month. Keep your voice down, he hears everything.",
+  "n": 39
+ },
+ {
+  "src": "L",
+  "ref": "gordon_leckenby.s1.everyday.02",
+  "kind": "street",
+  "text": "Fret on the far bank. You lose the other side.",
+  "n": 40
+ },
+ {
+  "src": "L",
+  "ref": "dorothy_kirkup.1#5",
+  "kind": "fare",
+  "text": "My Wednesday driver. Between you and me, dear, you were the best of that day.",
+  "n": 41
+ },
+ {
+  "src": "L",
+  "ref": "sylvia_rennison.s1.refuse.02",
+  "kind": "street",
+  "text": "Nobody goes up to Miss Suddaby. She comes down, or doesn't.",
+  "n": 42
+ },
+ {
+  "src": "A",
+  "ref": "A02 Red Dead Redemption 2",
+  "kind": "street",
+  "text": "Afternoon. Don't often get a hello round here. Must be something in the tea.",
+  "n": 43
+ },
+ {
+  "src": "A",
+  "ref": "A12 Red Dead Redemption 2",
+  "kind": "passer",
+  "text": "Two of them went at it outside the chippy last night, apparently. Over nothing, by the sound of it.",
+  "n": 44
+ },
+ {
+  "src": "A",
+  "ref": "A10 Red Dead Redemption 2",
+  "kind": "passer",
+  "text": "Morning. Mind the step there, it's slick as anything.",
+  "n": 45
+ },
+ {
+  "src": "A",
+  "ref": "A19 Firewatch",
+  "kind": "fare",
+  "text": "Nobody tells a cabbie the truth, do they? Everyone's off somewhere they'd rather not say.",
+  "n": 46
+ },
+ {
+  "src": "L",
+  "ref": "sylvia_rennison.s1.ask.01",
+  "kind": "street",
+  "text": "My lodger from Cammack's owes three Fridays. I'd like a word had.",
+  "n": 47
+ },
+ {
+  "src": "A",
+  "ref": "A25 Disco Elysium",
+  "kind": "story",
+  "text": "The books balance. They always balance, that's the trouble. It's only the people in them who don't.",
+  "n": 48
+ },
+ {
+  "src": "A",
+  "ref": "A09 Kingdom Come: Deliverance II",
+  "kind": "street",
+  "text": "Could you carry this up to the fish dock for me? My knees have given notice and I've not accepted it.",
+  "n": 49
+ },
+ {
+  "src": "A",
+  "ref": "A05 Disco Elysium",
+  "kind": "street",
+  "text": "Oh, hello again. I was just watching the gulls. They're terribly busy today, aren't they?",
+  "n": 50
+ },
+ {
+  "src": "A",
+  "ref": "A00 The Witcher 3",
+  "kind": "street",
+  "text": "Wind's getting up off the water. Nobody with any sense is taking a boat out in that.",
+  "n": 51
+ },
+ {
+  "src": "L",
+  "ref": "norman_dent.1#0",
+  "kind": "fare",
+  "text": "Warehouse row, the number one end. I've a bike. I just fancied a bit of company first.",
+  "n": 52
+ },
+ {
+  "src": "L",
+  "ref": "rita_welburn.s1.gossip.04",
+  "kind": "street",
+  "text": "The customs officer slows at my window. Everybody's somebody's eyes.",
+  "n": 53
+ },
+ {
+  "src": "A",
+  "ref": "A22 Sleeping Dogs",
+  "kind": "story",
+  "text": "It's simple work. You collect what he owes, you say nothing clever, and you come straight back here. Simple work only goes wrong when people get clever.",
+  "n": 54
+ },
+ {
+  "src": "A",
+  "ref": "A26 Kentucky Route Zero",
+  "kind": "story",
+  "text": "Forty years I've watched that boat come in. Never once has it brought me anything I was waiting for. Still I come down.",
+  "n": 55
+ },
+ {
+  "src": "L",
+  "ref": "anyone.neighbours.s1.06",
+  "kind": "passer",
+  "text": "Hello. Heard about the chapel roof?",
+  "n": 56
+ },
+ {
+  "src": "L",
+  "ref": "tradesman.at_work.s1.04",
+  "kind": "passer",
+  "text": "Steady hand. Steady... there. Lovely.",
+  "n": 57
+ },
+ {
+  "src": "L",
+  "ref": "keith_garbutt.1#5",
+  "kind": "fare",
+  "text": "We've not been introduced. Leave it like that a while. I know the car.",
+  "n": 58
+ },
+ {
+  "src": "L",
+  "ref": "neville_kaye.1#0",
+  "kind": "fare",
+  "text": "Regent House, on the quay. Neville Kaye, marine paint. Rust never has a bad year, thank God.",
+  "n": 59
+ },
+ {
+  "src": "A",
+  "ref": "A21 Yakuza 0",
+  "kind": "fare",
+  "text": "This'll do here. Don't wait for me, I've no idea how long I'll be.",
+  "n": 60
+ }
+]

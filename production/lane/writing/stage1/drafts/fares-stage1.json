@@ -395,8 +395,9 @@
   {
    "who": "dorothy_kirkup",
    "situation": "fare.after",
-   "text": "My Wednesday driver. Between you and me, dear, you were the best of that day.",
-   "for": "dorothy_kirkup.1 after"
+   "text": "My Wednesday driver. Between you and me, dear, you were the best of it. My sister's husband was in.",
+   "for": "dorothy_kirkup.1 after",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "sandra_newbould",
@@ -863,8 +864,9 @@
   {
    "who": "keith_garbutt",
    "situation": "fare.after",
-   "text": "We've not been introduced. Leave it like that a while. I know the car.",
-   "for": "keith_garbutt.1 after"
+   "text": "We've not been introduced, and there's no hurry. I know the car, and how you take a corner.",
+   "for": "keith_garbutt.1 after",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "wayne_harrison",

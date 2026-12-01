@@ -611,12 +611,13 @@
   {
    "who": "ada_vane",
    "situation": "story.ada_window",
-   "text": "Your uncle went down at ten by himself. You'd Ron Kirby as far as the wall. I notice a difference.",
+   "text": "Your uncle went down at ten by himself. You had Ron Kirby walk you as far as the wall. I can count.",
    "standing": [
     "owner"
    ],
    "deed": "carry",
-   "for": "Ada at her window, the day after she saw him go down with the envelope"
+   "for": "Ada at her window, the day after she saw him go down with the envelope",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "ada_vane",

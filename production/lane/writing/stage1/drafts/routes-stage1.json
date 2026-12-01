@@ -125,8 +125,9 @@
   {
    "who": "sheila_dunn",
    "situation": "story.lead",
-   "text": "Lee Drewery stands for what he owes. Ask him in fives, on Fridays, where the dockers can hear him.",
-   "for": "card 6 Lee's 15 pounds: talker lead (terms to his face at the rank)"
+   "text": "Lee Drewery's never denied his fifteen pounds, love. A fiver a Friday, said at the pen with the dockers listening. That he'd keep.",
+   "for": "card 6 Lee's 15 pounds: talker lead (terms to his face at the rank)",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "darren_milner",
@@ -272,11 +273,12 @@
   {
    "who": "old_firm_man",
    "situation": "story.route",
-   "text": "Twice he's sent. I've still not seen what he looks like.",
+   "text": "Mickey came himself. The new man sends. Twice now. I've seen his envelope. Not his face.",
    "time": [
     "night"
    ],
-   "for": "card 9: the man's opener to a go-between on night three, a go-between having come on night one too"
+   "for": "card 9: the man's opener to a go-between on night three, a go-between having come on night one too",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "kind:anyone",
@@ -459,8 +461,9 @@
   {
    "who": "darren_milner",
    "situation": "story.route",
-   "text": "If it's not true, don't tell me. I say a thing better when I believe it.",
-   "for": "card 5 schemer: Darren agreeing to carry a story, the second line"
+   "text": "If it's not true, don't tell me. I'll only start adding bits.",
+   "for": "card 5 schemer: Darren agreeing to carry a story, the second line",
+   "rewrite": "reader check, job w1"
   },
   {
    "who": "stathers",
