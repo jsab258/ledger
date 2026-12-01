@@ -1,8 +1,8 @@
 # 12. Lesson five
 
 - Where it sits: Act IIb, week five, after the three goes at Frank's men and before the turn. The breach. The turn cannot wake until this has played.
-- What wakes it: Ron has had four lessons (any the player skipped, Kevin gave him, complaining); this week the player has watched one leak happen with his own eyes (Danny in the phone box, a crewman at the caff window with a constable, Iveson at DS Ellis's car, or the old hand lifted off the landing); it is afternoon; Ron, on the door: "Lesson five, the book says. If you've the time. I'd as soon it were you sat there."
-- Who must be present: Ron Kirby. Pauline at the back door for one line. Fallback: if the player has watched no leak this week, one is played in front of him first. Ron asks again each morning, and the lesson plays the next time Frank gets into car two before the week is out.
+- What wakes it: Ron has had four lessons (any the player skipped, Kevin gave him, complaining); this week at least one of the three leaks has happened (Monday dinner, car one pulled in behind a plain car on Dock Road and Kevin then sat in Grace's window with PC Garton; Tuesday evening, Iveson leaning in at DS Ellis's car on the warehouse row; Thursday, Danny in the phone box booking car two to the police station over the firm's own radio), seen by the player or told to him; it is afternoon; Ron, on the door: "Lesson five, the book says. If you've the time. I'd as soon it were you sat there."
+- Who must be present: Ron Kirby. Pauline at the back door for one line. Fallback: if the player has watched none, he has still heard Monday's: car one off the air for an hour at dinner ("Car one. Kevin. Kevin, love."), which every set on the Hook hears. Ron asks again each morning, and the lesson plays the next time Frank gets into car two before the week is out.
 
 Frank is trying to get to the end of a driving lesson without being made to say what is in his own book. He will give up the truth, or the old man's trust in his word, and whichever it is he lets the brake off on it himself.
 
@@ -42,7 +42,7 @@ He swings her round in the street in one, finds first, puts his arm out and hold
 
 It is a different drive from lesson one. He names the bollard, coming up, at, and leaving. He names Brenda's step. He names a fish lorry before it has begun to back. The needle goes past eleven and sits on fourteen. There is nothing for the player to stop. He can say the word, and Ron will stop dead and say "Aye," and go on; but nothing needs it. For the first time the man in the passenger seat is not wanted.
 
-Once on the drive he names the place where the player watched somebody talk this week, in the same voice as the buildings. Passing the phone box: "That's the box. (A breath.) That's where he stood." Or the caff's window, or the scrapyard's end, or the head of the landing: "Nobody stood there."
+Once on the drive he names each place where the player knows somebody talked this week, in the same voice as the buildings. Passing Grace's: "That's Grace's window. (A breath.) That's where your lad sat." Passing the end of the warehouse row: "That's where her car stood." The phone box, if Thursday has come: "That's the box. That's where he stood." A place the player does not know of, Ron passes without a word.
 
 Then the ice house, three times. Then the pen comes up on the right, with four men in it. See Variants for what he says there.
 
@@ -118,7 +118,7 @@ FRANK (if the player wants it): Why now?
 
 Ron answers once, with the thing the player saw:
 
-RON: They lifted that old lad off the landing with paper in his coat. (Or: Cammack stood in that box and give your car to the station. Or: Iveson's had his head in her car window. Or: your lad's been sat in Grace's window with a constable.) She'll be reading soon. It's my two letters at the end of that line. I've a right to know what's in front of them.
+RON: Somebody's been talking to her, boss. (Then, by what the player knows: Your Kevin sat in Grace's window with Trevor Garton, and Trevor paid. Or: Iveson's had his head in her car window. Or: Cammack stood in that box and give your car to the station.) He learned me the clutch, Kevin did. (A breath.) She'll be reading soon. It's my two letters at the end of that line. I've a right to know what's in front of them.
 
 That is all he has to say. He turns the key. He winds the window down again and puts his arm out, straight, into the cold. He finds first. He lets the clutch up until the car leans against its brake and the bonnet lifts a little.
 

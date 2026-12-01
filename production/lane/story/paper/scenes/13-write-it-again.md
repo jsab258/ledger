@@ -10,7 +10,7 @@ Frank is trying to keep his own first line standing under a detective's eye. He 
 
 The office, seven in the morning, the street lamp still on outside and the sky behind the chandler's going grey. Two plain cars at the kerb. Across the road a net curtain is held an inch open.
 
-Ellis stands at the counter in a raincoat with a magistrate's warrant unfolded on the fare book. She has read it to the room once. It names these premises and the yard behind them.
+Ellis stands at the counter in a raincoat with a magistrate's warrant unfolded on the fare book. She has read it to the room once. It names these premises and the yard behind them, and the day it was sworn, Wednesday the fourteenth of November.
 
 The constables are working: every drawer out and stacked, the kettle lifted, the cushions off the customers' bench. Each thing taken goes into a clear bag with a brown label, and Wardell writes each label into a property book, a line an item. Wardell has had the keys off the board, written each into his book, and hung them back: car one, car two, and a Yale.
 
@@ -42,7 +42,21 @@ ELLIS: No, thank you, Mrs Dunn.
 
 She has not looked. She has a book of her own to look at. She draws the day book toward her and turns it back, a week's sheets at a time, as Sheila did in week three. She stops at the first Monday and runs a finger to the foot of the page.
 
-What she lays beside the book depends on the leak the player saw. The old hand was lifted: a pink carbon sheet in a clear bag, its last line a time, "Office", and R.K. Danny in the phone box: her own notebook, open at a date. Iveson, or a crewman: a typed statement, two pages, face down.
+Beside the book she lays a constable's pocketbook, shut, with a pencil through its spine. She does not open it, and she does not let go of it.
+
+ELLIS: Ten o'clock, Monday the fifteenth of October. Booked by R.K. (She turns to the drivers' sheets clipped inside the back cover.) Car one put no miles on between nine and eleven. Car two, none. Your radio log sent nobody. (She looks up.) So which car was it, that drove a fare nobody drove?
+
+She turns the sheets back a page.
+
+ELLIS: And while I'm in your cars. Car one does forty-two miles a week your book never charged anybody for. I'm told that's Mr Kirby, running about at night.
+
+SHEILA (not looking up from her bag): Mr Kirby's on L-plates, Sergeant.
+
+ELLIS: So I see. (She writes one word.) Then somebody's told me a lie as well as the truth. I'll keep both.
+
+She folds the warrant along its creases.
+
+ELLIS: Sworn Wednesday, Mr Nowak. You've had two days' grace and didn't know it. (If Thursday's call was heard: And whoever booked you a car to this station yesterday, on your own radio, it wasn't us. We'd not have paid.)
 
 ELLIS: I'm not asking you to remember everything, Mr Nowak. I'm asking you to remember it the same way twice.
 
@@ -140,6 +154,7 @@ Somebody, across the road, lets the curtain fall.
 - Answer her question about R.K., or the passenger, or not.
 - Ask for a solicitor. "At the station. The duty solicitor is free. Mr Wardell will write down that you asked."
 - Look at Sheila's bag. She looks at her mints.
+- Listen. Nothing on the screen marks it, but three things said this morning tell who brought her: the day the warrant was sworn (Wednesday, so not Thursday's call); a fact only a man with the drivers' sheets and the radio log held (that no car moved at ten); and a lie about car one's forty-two miles that only the man who drives car one would tell. Each is a held fact in the Ledger's words as she says it, never a clue marker.
 - Speak to Ron on the way in or during. He says "Boss," and looks at the street. When Frank is led out he is gone.
 
 ## What the town remembers
@@ -147,6 +162,7 @@ Somebody, across the road, lets the curtain fall.
 - Ada saw two cars at seven and the new owner walked to one of them at eight with a constable's hand on his arm. By nine: "Saw the police put you in the car." By noon the fish shop is wrapping in it.
 - Pauline said "All cars. Wait," on an open channel, and the Hook heard a cab office go quiet.
 - Wardell's book lists a Yale from the third hook, hung back where it was. Asked whose door, Sheila said, "We never found out." Wardell did not ask twice. He knows whose unit is three doors up, and it is worth something to him to know it.
+- Garton's pocketbook holds what Kevin told him over a tea in Grace's window on the Monday, unsigned: enough for a warrant, never enough for a court. Ellis needed the line in the owner's hand, and now has it.
 - Ellis holds two certified copies: one line in Sheila's hand, one beneath it in the owner's, dated. It is the best line she has ever had on the Hook, and she says so to nobody.
 - Sheila holds the red book and Mickey's real book, under her knitting, where they were all morning. She tells nobody, and takes the bag home.
 - Ron heard none of it and all of it. He was outside the glass when a detective asked who R.K. was. He has gone home for his other coat (scene 14).
