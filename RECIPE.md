@@ -411,3 +411,13 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - A real-world figure in a design must be checked at source: a gunshot "heard at 177 m" is far short of the one to two miles measured for handguns in the open; model what is recognised and placed near, a bang farther off.
 - A scheduled builder whose idle check-ins each reload a large start spent about twice its real work on them; slow check-ins to hourly while no work is in hand.
 - Evidence: the advisor's register and this week's advisor rows 409 to 427.
+
+## The writing lane, a stage's leftovers (job w1b, 1 December 2026)
+
+- Made: the journal's texts for the stage's first night re-worded to the settled story, the first three days' letters checked against the scenes, the lead's yes, no and keep-talking lines for every decision and pad act of the stage, a bank of witnesses' remarks per kind of deed, and a condition field on the line format (day, week, story state, path) with its data checks.
+- Method: give a line's conditions a field the data checks can read, never a note; check every kept quotation against its source by script; write the lead's lines and named speakers with the strongest writing model, the rest with a cheaper one; leave any line that depends on a story change still in progress for the next stage's writing.
+- Tools: the strongest writing model at maximum effort, a cheaper model, the content gate and screen, the data validator, a fresh reviewer (passed on its second re-check).
+- Target and check: 2,347 lines through the gate with no fails; data checks 344 of 344.
+- Cost: about 1.7 hours of session time (from the rows' times); the steepest allowance hour of the week ran while it and another job worked side by side.
+- What failed and why: the new field cannot say "not before", so six lines keep that in their note; the data check does not yet read conditions nested inside journal texts and letters; the reader check's comparison set leaned on one game's lines found on the web, so its margin is not fair.
+- Evidence: production/lane/writing/stage1/WRITING-STAGE1B-2026-12.md.
