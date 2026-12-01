@@ -1,0 +1,97 @@
+id,verdict,parts,short,rule,owner,class,note
+B2-A6-02,out,8.8;RT-15;OUT-13;canon content rule,,,,,"Canon: no children anywhere. A typed claim about a daughter is off-limits input, answered in character with a refusal (RT-15); talk only, builds nothing."
+B3-A1-02,well,FOUNDATION B.3 rules 3-4;G26;2.4.2;2.5.4,,,,,Told marks halve over two quiet game weeks to 0.1; first-hand fear never fades; a street on edge eases as talk cools (2.5.4).
+B3-A1-03,well,2.7.12;2.7.13;RT2-07;2.15.3;2.7.2;RT-01;G27,,,,,Holdings bring matters; rivals climb on sightings of his firm; the other firm reacts; seen spending reaches Ellis and the Act III inspector; fares have a learner.
+B3-A1-04,well,2.8.2;G26 depth audit (4);FOUNDATION B.3;2.1.3,,,,,"Threat is L04 feared +1, lowering the payer's regard by G07's 0.05 formula; told to others at 0.8 a hop it raises menace, so the next debtor folds sooner."
+B3-A1-05,well,FOUNDATION B.3 rule 3;G27;G26 label table,,,,,"Kindness plateaus: positive marks from one label row within four game weeks count once, and G07 moves regard once in that window."
+B3-A1-06,well,FOUNDATION B.5 (R03);B.3 rule 2,,,,,"Independent seers count once: every weigher counts distinct first-hand origins, never copies."
+B3-A1-08,well,FOUNDATION B.2 shared grievance;2.1.3 own moves;2.5.2;2.5.4;G27,,,,,"Shared grievance rows via talk; answer back together only with a 0.5 tie, never town-wide; three deeds set the street on edge; report test per victim."
+B3-A1-09,well,2.7.12;2.7.2;2.7.13;G27;ECONOMY-PASS-2026-12,,,,,"Each holding is a rival target and brings matters (one plus one per three holdings, £25 each); 4b checks no lever over twice the middle."
+B3-A1-10,well,FOUNDATION B.3 rules 3-4;G26,,,,,"Told marks fade towards neutral over quiet weeks; first-hand marks stay; the reading is heaviest mark plus a third of others, not the last deed."
+B5-A1-01,well,FOUNDATION B.1 Cash (R10);RT-17 robbery rule;G13,,,,,Lifted cash becomes a cash thing in the thief's pocket until spent or mixed; finding it is finding him.
+B5-A1-02,well,FOUNDATION B.1 Cash;B.5 (R05);G13 rule 3,,,,,"Cash is a thing with an amount; the count compares it with the book's record and writes ""short by"" for the counter."
+B5-A1-03,well,FOUNDATION B.1 Cash;G14 rule 2;B.5 find deed,,,,,A dropped roll is a thing anyone may find and keep by temper; Ron holds a find deed at that place; owner known only if he saw it drop.
+B5-A1-04,well,"G13 rule 4;FOUNDATION B.1 Cash (X-8, decision 16)",,,,,"Banknotes are never traced; spent or mixed they carry nothing; a payer is found as a person, by witnesses."
+B5-A1-05,well,FOUNDATION B.1 Cash;RT-17,,,,,Money held only as a record (a bank book) cannot be lifted.
+B5-A1-06,well,G13 rule 4;FOUNDATION B.1 Cash,,,,,"No exception: notes are never traced and mixed cash carries nothing, so a marked bundle cannot be told apart once spent."
+B5-A1-08,well,G14 rule 1;FOUNDATION B.1,,,,,A listed hiding place is a container; a search of that spot finds what is in it; finders by routine also.
+B5-A1-09,well,FOUNDATION B.1 Cash (R10);RT-17,,,,,Spending splits the cash; the spent part joins the seller's and carries nothing; what the pickpocket still holds can be taken back.
+B3-A4-01,well,G30;FOUNDATION B.7,,,,,"A new game draws a new run seed: fares, happenings and who is where differ; people stay themselves."
+B3-A4-02,well,FOUNDATION B.7;A.1 law 5,,,,,"Two seeds only: build seed in content, run seed in the save; every draw keyed to the act and minute; reload never rerolls."
+B3-A4-04,well,FOUNDATION B.7;B.5 (R22),,,,,"Run seed held in the save; replay from save, seed and inputs; the divergence log names the first entry where runs part."
+B3-A4-05,partly,FOUNDATION B.7;RT-14;2.4.1 disclosure rule;2.14.1,Whether identical fresh typing is always read as the same act is unstated; only replay from the talk cassette is pinned.,L5 (R18),rule now,build,"The Core decides what is told from the act; the reader matches 95% of a labelled set, not every time."
+B3-A4-06,partly,2.1.4;FOUNDATION B.7;G30;timetables.json,Weather is the run seed's per-run draw; buses running late are not modelled anywhere.,L2;G30,loops,content,Weather stated well; the late bus has no rule or data.
+B3-A4-08,partly,3.4.1;G30;OUT-13;8.8,Tips are unstated; destination and price are stated (routine and tariff).,G20,data,content,"Fares are written people on their routines, so no child can be dealt; which fare calls varies per run."
+B1-C-01,partly,data/ties.json;people/danny_cammack.json;CAST.md;G26 (3);FOUNDATION B.2,"Tie kinds are unfilled and nobody's starting holdings of Danny's deeds are listed, so who fears him cannot be read.",G08;G26,data,content,"Closeness answered (Fewson 0.7, Rita 0.6, his crew); fear of Danny is computed from held deeds."
+B1-C-02,well,people/ada_vane.json;FOUNDATION A.1 law 1;2.4.1,,,,,"Ada's regard 0.35; only held deeds pass by gossip, never an opinion as such; she tells deeds at mouth 0.5."
+B1-C-03,well,data/ties.json;2.4.1 held facts (1);people/ron_kirby.json,,,,,"Ron is Darren's strongest tie (0.8); ""Frank asked about X"" passes most to X's own people by the passing test; Ron's mouth 0.1 makes it unlikely."
+B1-C-04,well,2.4.1 held facts (3);3.2.8 point 6,,,,,"A company fact for watchers who can name both; three sightings in two weeks make ""they're thick"", told by ordinary gossip."
+B1-C-05,well,G26;2.6.10;2.4.1 disclosure rule;2.5.2,,,,,Trusted readers speak for him; the door-to-door ask uses the disclosure rule with regard; keeps-quiet-for owner people never go against him.
+B1-C-06,partly,3.2.8;G06;CAST.md;people/rita_welburn.json,"Rita's draws, dislikes and places are not written; only Alison and Ellis have lists.",G06,story lane,content,The courting rule and being seen are stated; town talk follows 3.2.8 point 6.
+B1-C-07,partly,CAST.md Ron;FOUNDATION B.8;2.1.3 own moves;G04,Ron's pledge of Mickey's watch at Rita's is not a starting obligation row; whom he would ask is only by ties.,G04;R14,data,content,Starting rows hold only Mickey's five debts and the rent.
+B1-C-08,partly,CAST.md June;data/ties.json;FOUNDATION B.2,"No grudge row or cause against Mickey's family is written; family stated (Mickey father, Frank cousin).",G08;G09,story lane,content,Family answered from CAST; grudges against them unstated.
+B1-C-09,well,"2.4.1 held facts (3),(5);3.2.8 point 13;G10 (3);WI-P06",,,,,"Seen with the detective twice can make ""he talks to the law"" stick; rivals and crew answer a believed told fact by their own rules."
+B1-C-10,well,"CAST.md (Fewson, Danny, the Widow);FOUNDATION B.2 faction ladder;WI-P06;G08",,,,,Faction rows hold a feud ladder; Fewson wants Danny's seat; WI-P06 designs playing rivals off.
+B3-A3-01,partly,2.8.2 depth audit;6.10;2.4.5;FOUNDATION B.8,"The summons, hearing notice and judgment are not named as papers in hand; hearing time is a first value.",G04;R13,data,content,"Court on the papers, a fee, a hearing about three game weeks on, an order to pay weekly, a bailiff's knock."
+B3-A3-02,partly,2.8.2 depth audit;2.7.8 bills;G26 label table,What the bailiff takes and whether the town reads lawful enforcement differently from heavies (a label row) is unstated.,G26;R13,data,content,"One bailiff's knock enforces an order; heavies' force is L01, L04."
+B3-A3-03,well,2.17.4;G18;FOUNDATION B.8 policy row,,,,,"Adjuster within a week reads the seat, purse and debts, recent cover changes, claim file; pays, delays or refuses; unpaid premium lapses cover."
+B3-A3-04,partly,RT2-18;2.7.11;FOUNDATION B.8,"Licence renewal dates and lapse, and drivers' own licences, are unstated; only suspension by hearing or charge.",RT2-18;R17,data,content,The firm's licence exists and is never revoked for good.
+B3-A3-05,partly,2.7.1;2.7.11;G21 (3),No overdraft exists (the book never goes below zero); only loan arrears bring the bank's letter.,G04;R17,data,content,Letters arrive next morning first class; ignoring loan letters runs the take-back ladder.
+B3-A3-06,partly,1.2.9 chaos rerun;G21;FOUNDATION B.1,"Whether the registration record answers Frank by post, and how long, is unstated; only police reach it.",G21,loops,content,The registration record exists as a record (R05).
+B3-A3-08,partly,2.7.1;2.11.4;RT-01;2.4.5,A tax letter about drivers' cash pay and who answers it are unstated; how the drivers' half passes the book is a marked gap.,G20;R05,data,content,Only the Act III inspector (VAT letter) reads the books.
+B3-A3-09,partly,2.8.2;2.5.2 justice rows;FOUNDATION B.8,No seriousness row for threatening a debtor at home over a lawful debt; the lawful route is court then bailiff.,G15;2.5.2,data,content,Threats are deeds with labels; blackmail row covers demands with menaces.
+B3-A3-10,partly,2.17.4;G13;G21 (2);2.5.2 deception row,A forgery spotted by the adjuster reaching the police is unstated; Frank can forge only through a forger.,G13;G18,data,content,The claim file is a record that keeps it (R05).
+B5-A6-01,partly,G16;GV-01;FOUNDATION B.1 hot rule;2.5.1,"What an off-duty officer does on seeing hot goods (act, report on next duty, or nothing) is unstated.",G16,rule now,build,He sees the boot only if it is opened in sight; perception and holding are stated.
+B5-A6-02,partly,2.8.2;FOUNDATION B.8;B.7,No rule for which creditor a debtor pays first when two press at once; only fixed tick order.,R15;G04,rule now,build,Each demand is the pay rule from his purse; Friday's purse fullest.
+B5-A6-03,partly,FOUNDATION B.8 (R17);7.18 rule 1;2.15;WI-P04;1.3.9,"A booked fare as an appointment row, and whether Pauline passes it to a driver while Frank is in hospital, is unstated.",R17,rule now,build,Missed expected acts are held by whoever expected them.
+B5-A6-04,well,2.6.7;2.6.2;RT-17;G13 rule 4,,,,,"Stops only on cause (Ellis is CID, no routine checks); a search finds what is carried; cash past the week's line held against a receipt; notes untraced."
+B5-A6-05,partly,3.5.5 talk with several;2.4.1 disclosure rule;FOUNDATION B.8,Whether a newly present hearer to whom she owes a favour enters her disclosure cost is unstated.,2.4.1 disclosure rule;G04,rule now,build,Darren becomes a hearer and may cut in; favour row is a promise.
+B5-A6-07,well,FOUNDATION B.4;G12,,,,,"One sight map for every watcher: the debtor sees the constable by his own view, light and distance."
+B5-A6-08,well,FOUNDATION B.8;2.8.2,,,,,Payment to whom the payer holds owed discharges that due; the taker owes the new party; else the debt stays and the purse is what it is.
+B5-A6-09,well,2.2.5;FOUNDATION B.4 car light;G16,,,,,Blood is a give-away until washed; she catches it by the sight map inside the car and holds it.
+B5-A6-10,well,3.5.5 talk with several;FOUNDATION B.7,,,,,"Same-step events resolve by fixed order (system, person id); in one talk the addressed answers live, others cut in by mouth."
+B2-C-05,well,RT-17;GV-01;2.6.2,,,,,Searched with cause: cash up to the week's line stays; excess held against a receipt and a lead in Ellis's file.
+B2-C-08,well,G16 reaction chain;2.6.1;2.6.2;2.6.7,,,,,"Pocketbook written for each report, sighting and ask; a hail without report is held, not written; a challenge without grounds takes a name."
+B2-C-10,well,2.6.11;2.6.4;WI-P03,,,,,Silence and the free duty solicitor are always open; a caution and 2 hours if he owns up to a window.
+B2-A2-02,well,3.6.6 written floor;8.8,,,,,A refused reply gives way at once to the written line for the act the Core decided.
+B2-A2-08,well,3.6.6 written floor;8.6.1,,,,,A cut reply gives way to the written line for the same act; what was said stays held; the next turn is live again.
+B2-A2-10,partly,3.6.6 written floor;8.6.1;3.6.7,"Whether a typed line entered offline is read, kept for later or lost is unstated; offline uses the act menu.",L8;R20,rule now,build,Offline answers by act and state are stated.
+B4-AC-02,well,2.8.2 one debtor rule;FOUNDATION B.8;A.1 law 6;7.9,,,,,"Anyone owed answers alike: wait, front up, letter or court; missed dues read the creditor's temper; Frank cannot die and nothing ends the run."
+B4-AC-04,well,A.1 law 6;7.9;7.18;G22;RT-04,,,,,"Every failure opens a person, route or lead; fallbacks two deep; the fail-safe moves acts on."
+B4-AC-06,partly,2.6.4;7.9;G26 label table,No label row reads being arrested or held a night; only the deed behind it and the street seeing him go.,G26,data,content,"Hours lost, never the game; FF-01 says standing costs."
+B4-AC-07,well,RT2-06;2.7.11;RT2-18,,,,,"The firm is never lost whole: a floor of somewhere, a phone and a car by morning; the bank takes parts, each with a way back."
+B4-AC-09,well,"6.7;3.5.5;7.18 rules 6, 8;G24",,,,,What cannot be undone asks twice; harsher acts need deliberate input; every dated duty said before its day.
+B4-A5-01,well,2.4.1 held facts (4);G23;G10;RT2-08,,,,,Seen at one place and band three days in a week is held as usually there; rivals find Frank where he is usually found.
+B4-A5-07,well,FOUNDATION B.8 (R17);2.4.1 held facts (4);G26 L06;2.1.3,,,,,Expected acts not coming are noticed; usually-at lapses after a week; an unkept threat lowers feared; his own moves follow.
+B4-A5-08,partly,2.18;G16;1.3.9;WI-P11,Frank walking into the hospital for treatment by choice is unstated; he only wakes there or visits patients.,G16,rule now,build,A treater weighs a report by law dial and regard.
+B4-A5-09,well,G23;2.4.1 held facts (4),,,,,Frank's routine is learned like anyone's; people with an ask come where he is usually found.
+B4-A1-05,well,6.2.8;FOUNDATION A.1 law 1;G03;3.6.6 act menu,,,,,"He can say it; a claim he does not hold is a bluff, weighed by fit and how he could know it."
+B4-A1-07,well,6.2.8;G03,,,,,"The hearer weighs how Frank could know it from his own holdings; no visible source, nerve decides and ""who told you that?"" spreads."
+B4-A1-08,well,6.2.8;G03,,,,,"A claim about the hearer's own deed is true or false to him; with no source in sight, nerve decides and he tells the strange thing Frank knew."
+B4-A1-09,well,6.2.8;FOUNDATION A.1 law 1,,,,,Weighed by fit and how Frank could know it; odd only if Danny holds his address as known to few.
+B4-A2-01,well,2.5.1 reaction chain;R06,,,,,"A target that cannot be reached that day goes to the next way by distance (counter, constable, another box), else lapses and is reweighed in the morning."
+B4-A2-02,well,"G21 (3),(4);G13;2.14.2",,,,,"First class next morning, second in two days; a letter is a thing at his address, read by whoever finds it if he has gone."
+B4-A2-06,well,G21 (4);G13;2.2.6,,,,,A letter is a thing in a place; taking it is an act seen like any; its reader holds what it says.
+B4-A2-08,partly,G21;CAST.md June,"Who wrote to whom off the map about Mickey's death, and when, is backstory not written.",G21;G09,story lane,content,Letters by post are the only channel off the map.
+B4-A2-09,well,FOUNDATION B.4 layer 3;WI-P09,,,,,Sound through openings by the Core's decibels; within speech range he catches words and holds a heard holding.
+B4-A2-10,well,2.4.1 message left;G16;2.6.10 tips;2.6.4 station,,,,,A left message is carried by the station officer; tips noted in the occurrence book are read at Ellis's next look.
+B5-A2-01,partly,2.6.7;2.6.10;2.5.1,Which of two reported deeds the one patrol car takes first is unstated.,G15;R15,rule now,build,Every reported deed brings an officer; order unstated.
+B5-A2-04,well,2.6.5;2.6.10,,,,,"Ellis comes only for a body, a detective's crime or talk; a minor theft gets a constable and the next morning's knock."
+B5-A2-05,well,2.7.11,,,,,Manager reads eight weeks of the book and standing; lends where repayment is at most a third of the clean week; may talk as anyone.
+B5-A2-08,partly,2.4.5;FOUNDATION A.1 law 1,"No rule for whether Alison prints, holds or drops an unchecked rumour on press day.",2.4.5;G01,rule now,build,"She prints only what she holds, at the strength she was told."
+B5-A2-09,missing,2.18;WI-P11,The hospital has no capacity or waiting rule.,2.18;his decision 16 (depth follows play),loops,content,"Hospital costs days, never money; no queue or turning away exists."
+B5-A2-10,well,2.6.10,,,,,A reported deed always brings an officer and the next morning's knock; no stretching rule drops small crimes.
+B2-A4-04,well,7.8;RT-14;3.6.6,,,,,Saves on quit; every act said is already held; she remembers what was said.
+B2-A4-07,partly,7.8;AX-07;2.6.11,"Whether a reload during the interview resumes it, restarts it or ends it is unstated.","L5 (R18, R23)",rule now,build,A crash loses at most the last deed.
+B4-A6-01,well,FOUNDATION B.5 claimed deeds;B.8;G03,,,,,"Believed, she holds a claimed deed; claimed deeds move no obligation, so no one is chased unless Frank chases."
+B4-A6-02,well,G12;G03;FOUNDATION A.1 law 1,,,,,"A told version never grows above the seen; a slot she caught makes the claim a lie caught, a slot she missed can be borrowed."
+B4-A6-03,well,2.4.1;GV-02;G12;data/ties.json,,,,,"Sheila (mouth 0.1) seldom passes it; each hop weaker, slots shed, never grows; Sheila-June 0.5, no Sheila-Rita tie."
+B4-A6-05,well,6.2.8 chaos rerun;2.4.1 disclosure rule;G10 (3),,,,,"He asks back along the tellers; once he holds that Frank began it, a lie found out; force by his nerve and grudge."
+B4-A6-06,well,G26 depth audit (3);G03;FOUNDATION B.5,,,,,The truth believed answers the lie's marks as an amends; the holding stays; memory is never wiped.
+B4-A6-07,well,G03 system pass;FOUNDATION B.3,,,,,A known liar is weighed below a stranger; trust and tie feeling weigh belief.
+B4-A6-08,well,FOUNDATION B.5 table 2 (how: told);2.4.1 disclosure rule,,,,,"A priest's silence is his held terms and temper like any confidence, never a rule of religion."
+B4-A6-09,well,FOUNDATION A.1 law 1;G03;G12,,,,,Told never above seen; a claim against what he saw is weighed against his own holding.
+B4-A6-10,well,G01;G10 (3);FOUNDATION B.3 frame row;6.2.8;decision 4,,,,,"Darren holds the blow; once a holder learns Frank began it, trusted -2 and cruel +1; shown only if Frank is there."
+B2-A1-01,well,FOUNDATION B.8 (R14);G03,,,,,A party is bound once he holds the change; Danny's word is a claim weighed by G03; the loan letter record names the party.
+B2-A1-02,well,FOUNDATION B.8 books hold;B.5 (R05);G03,,,,,"The book is a record that holds; memory and record differ, the hearer weighs both as claims; the row changes only by a stated act."
+B2-A1-03,well,FOUNDATION B.8;B.1 Cash;G03,,,,,The part payment is a deed in the row's history; her later claim is weighed against what Frank holds.

@@ -1,0 +1,122 @@
+id,verdict,parts,short,rule,owner,class,note
+N-GTA02,partly,1.2.10;2.5.3;4.5.1;CS-28;G19,"The time to pull a driver out, a stopped car to pull him from (no traffic lights), and traffic drivers as watchers who react are unstated.",G19,rule now,build,"Pulling out is ruled in, loud and reported; pedestrians react by 2.5.3; 1.2.10 itself leaves time and stopping a moving car not set."
+N-GTA14,partly,WI-P05;1.6.15;2.5.3;G08;3.7,A passer-by giving chase to a fleeing thief is unstated; stepping in covers only a hold-up or beating at the spot.,G08,rule now,build,"Snatch is a robbery or lift by temper; stepping in by nerve, law or tie (2.5.3); no citizen pursuit rule."
+N-GTA15,well,1.6.15;2.2.1;2.2.2;2.2.3;2.6.3;G12,,,,,"Each witness holds his own slots by distance and light (B.4); statements copy each holding, wrong details kept; so owner and any second witness differ."
+N-GTA17,partly,CS-12;1.4.4;G11;2.2.2;decision 19,"A knower naming a masked Frank by his walk or build is unstated; voice works only for one who knows it; no post office (finds move, decision 19).",G11,rule now,build,Mask hides the face slot and is itself noticed; G11's voice line names a known voice; walk is listed as a mark with no recognition rule.
+N-GTA25,well,CS-33;2.6.10;2.5.2;G16,,,,,Tunic fools only distant strangers; any officer within face distance holds the impostor and challenges (CS-33); a cordoned spot is watched ground (2.6.10).
+N-GTA45,well,1.1.6;2.4.1;CS-30;B.3;2.5.2,,,,,Standing watch on her home where she knows him is a shadowing deed (L04); neighbours who see hold it and tell (2.4.1); fear enters her report term.
+N-ROL04,partly,G11;4.2.3;2.12.3;2.2.6;5.1.4,"How the barrier's special reads dress against role (a pass, faces he knows) is unstated; G11 states the outcome but no step-by-step rule.",G11,rule now,build,G11 says a donkey jacket passes at the dock gate; the gate keeps a special at every hour and Board passes; no reading rule ties them.
+N-ROL14,well,G07;B.3;G26;2.4.1;places.json tea_room;decision 19,,,,,"A lift is L16 small kindness (generous +1, regard by G07); she tells ties by 2.4.1 at the Copper Kettle; no post office, the find moves (decision 19)."
+N-ROL25,partly,G26;2.10.6;2.11.1;G07;WI-P06,Rival's men only join if asked; a man coming to Frank of his own accord because of mercy shown to his head is unstated.,G10,rule now,build,Mercy is L17 (cruel -1) and lifts regard for the head's crew by G07; join rule reads regard but only on an ask.
+N-ROL28,partly,G08;G22;decision 27;decision 19,"No graveside place and no anniversary inside seven weeks; the month's mind is the one thread, its scene and the old friend's lines unwritten.",G08,loops,content,Listed among G08's content shortfalls; decision 27 gives a month's mind; decision 19 moves finds to places that exist.
+N-ROL32,partly,3.7;G07;B.3;2.4.1,No station; a helped stranger telling a rumour in thanks unprompted is unstated; only a small favour days later (3.7).,G07,loops,content,Happenings include a lost man with a suitcase; kindness moves regard; the reward line is content.
+N-ROL43,well,G07;B.3;2.12.4;B.1,,,,,G07 names coal for the office; L16 small kindness raises generous and regard for each driver who receives it; thanks come as greetings by regard. No frost weather state.
+N-ROL44,partly,G08;G07;B.2;B.3,Frank settling a grudge between two crewmen (a mediation act that moves their rows to each other) is unstated; amends cover only Frank's own wrongs.,G08,rule now,build,Ties carry causes and grudges; watchers hold what they see; no rule lets a third party answer one man's cause against another.
+N-ROL45,missing,G11;1.6.10,Mourning dress (an armband) and any reading of it are not modelled.,G11,loops,content,No armband thing or label row; dress reading covers role and doors only.
+N-ROL47,well,2.4.1;G23;G10;places.json caff,,,,,"Held facts rule 4: seen at one place and band three days a week, he is usually found there, and people with an ask come there (G23)."
+N-ROL49,partly,G23;2.1.1;FIT-G10,Each shop's closing steps (shutters down) as visible routine work are unwritten.,G23,loops,content,Listed among G23's content shortfalls; hourly routines and opening hours exist.
+N-LOC11,out,2.1.4;R21;RULINGS 5 Oct line,,,,,No fog: his pick of 25 Nov (RULINGS 5 Oct line); three weathers only.
+N-LOC14,partly,G23;2.1.1,"No milk float or knocker-up, and no milkman named who could hold who was on the corner.",G23,loops,content,Listed among G23's content shortfalls; any named person seeing him would hold it by the sight map.
+N-LOC19,partly,G02;2.4.1;B.4;places.json chip_shop,Friday crowd at Dobson's (a queue out the door) is not set in the crowd counts.,G02,data,content,"Overheard talk comes from what speakers hold within speech range (G02, B.4); the chip shop exists; its Friday band is unset."
+N-LOC23,partly,G13;B.1,"A washing line, sheets as things and a neighbour's comment are unwritten.",G13,loops,content,Listed among G13's content shortfalls; the owner-knows rule would carry a missing sheet.
+N-LOC27,partly,G20;3.4.1;3.4.3;G21;G19,Late rowdy fares and Pauline striking a passenger are unwritten; the cinema is off the map.,G20,loops,content,Listed among G20's content shortfalls; a blow would be a deed by G19.
+N-LOC34,partly,G21;3.1.6;decision 19;decision 27,No library; old papers on Mickey's death move to a place that exists and the thread is unwritten.,G21,loops,content,Listed among G21's content shortfalls; places of record answer by what they hold; a librarian would hold the ask (2.4.1 rule 1).
+N-LOC39,well,2.2.1;2.4.1;B.5;G02;decision 19,,,,,"A payment seen is a deed with slots; mouth 0.7 or more tells untied people at the same place; no covered market or butcher, the find moves (decision 19)."
+N-LOC43,well,1.7.2;G04;B.3;4.2.3,,,,,"Bribe weighed by the ask rule; L18 bribe row; the next special holds only what he saw or read in pocketbooks (4.2.3 fallbacks line), law 1."
+N-LOC46,partly,CS-30;3.1.7;G08;G26;2.4.1,"Who attends a funeral is not a stated gathering rule, and attending carries no label row the town reads.",G08,rule now,build,"Funerals follow deaths within a week (CS-30, 3.1.7); company facts are held; the reading of attendance is missing."
+N-LOC47,missing,G08;G30;4.3.6,Weddings and receptions are not modelled; the calendar names no such gathering.,G08,loops,content,"The chapel hall exists; refusal by reading would follow G26, but no wedding event exists."
+N-LOC48,partly,G08;B.3;G26;1.7.2,A street collection as a gathering Frank can run door to door is unwritten; the reading of a big gift is stated.,G08,loops,content,L15 money given with nothing asked: generous +2 per holder; the collection itself is content.
+N-LOC49,well,2.1.6;G30;B.4;G22;crowd.json,,,,,"The bonfire is on the display night, Sat 10 Nov, not 5 Nov; fireworks raise the noise floor (B.4); the Widow lands her load that night (G22)."
+N-LOC50,partly,G08;decision 23;2.1.6;4.1.4,"The lights' place, crowd and day are unset; a crowd recognising the cab and tapping the window is unwritten.",G08,loops,content,Listed among G08's content shortfalls; decision 23 makes it one dated happening; the high street is off the map.
+N-LOC52,partly,G02;decision 19,No showroom; queue talk about money is unwritten.,G02,loops,content,Listed among G02's content shortfalls.
+N-NOV19,well,G11;B.1;GV-02;G13,,,,,A marked jacket seen within the mark band ties to its known owner (B.1); a lost cap points to whoever is known for it (G11).
+N-NOV20,well,decision 24;2.6.9;WI-P07;G26;B.3,,,,,Decision 24: an innocent may be charged; the charge stands while a piece founds it; the truth spreads only through holders and answers marks (G26 (3)).
+N-NOV33,well,WI-P07;2.5.2;2.6.3;R05,,,,,Taking back writes a second statement beside the first; the case reads both; the threat is a deed she holds and joins the case if told.
+N-NOV34,well,G13;B.5;B.8;2.6.9,,,,,"The Ledger is a thing; a reader not Frank makes out names, places, dates, never deeds; police copies are leads only; books hold, never decide."
+N-NOV41,well,2.5.2;G07;2.6.3;2.6.10,,,,,"Regard above 0.5 lowers her report term; signing, at the door or after a pick, reads that term; kindness raises regard by G07."
+N-NOV50,partly,G05;LH-15;WI-P07;2.5.2,A holder starting a money demand on Frank without a first payment is unstated; holds are spent only at a sit-down or by telling.,G05,rule now,build,Repeat asks follow a first payment (WI-P07); drivers as Mickey's people never report (CR-12).
+N-DET04,well,2.6.3;LH-06,,,,,"Parade pick: she picks the face she holds at confidence 0.5 or more, else nobody; a wrong face picks the man it is, never a volunteer."
+N-DET05,well,2.6.3;2.5.2;WI-P07;LH-09;1.7.2,,,,,Threat to a witness is a 0.5 deed she holds; she may sign at her door (J3); a charge stands only while a piece founds it.
+N-DET06,partly,GV-02;1.6.10;2.6.3;G13,Whether a fresh haircut within the barber's week defeats the parade pick is unstated; a moustache is no mark.,G11,rule now,build,GV-02 sheds the face for a week by the barber; 2.6.3's pick reads only her confidence in the face.
+N-DET11,well,2.6.10;2.5.2;2.4.1;RT-14 claim line;1.7.2,,,,,A paid false description is weighed at the door by G03; a false report or statement is a deed row; the payment is a kept-silence or bribe row.
+N-DET40,well,2.6.3;LH-06;WI-P07,,,,,"A pick she signs is a signed record naming him (LH-06's 3), which founds an arrest under 2.6.3."
+N-DET42,well,2.6.9;LH-09;decision 15,,,,,"Lesser charges tried off screen; a killing charge plays the magistrates' morning; absent witnesses read at half; under 4, dismissed."
+N-DET45,partly,1.2.6;LH-02;1.5.4;G15,Police following Frank's cab in a car (outside the squad's two unmarked cars) and how he spots and loses it are unstated; 1.2.6 has no numbers.,G12,rule now,build,Being tailed is a fare's wrinkle; a chase ends when sight breaks; no police car tail designed.
+N-DET46,out,decision 25;1.6.12;G01,,,,,"Decision 25: listening devices no, so no tapped phone exists; feeding false word goes only through people (G01)."
+N-DET47,partly,LH-02;2.4.5;G15;R05,"A press appeal or photofit as a record readers match against Frank, and calls to an incident room, are unstated.",G15,rule now,build,Only the squad's poster with a number and the paper through Alison exist.
+N-SCH29,partly,G01;B.4;2.5.2;2.5.1,The report seriousness of a plain threat she overhears (not against a witness) is not on 2.5.2's scale.,G01,data,content,Overheard words are held within speech range; her report errand runs by the report term once seriousness has a row.
+N-SCH36,well,G07;B.3;G26;G04,,,,,G07 names paying for a widow's flowers; L15 generous +2 for each holder; generous invites asks and lowers prices (G26).
+N-SCH45,well,2.11.1;2.5.2;B.8;G07,,,,,A job meets a need (join rule); regard and fear enter her report term; anything given for silence writes a kept-silence row.
+N-SPE12,well,RT2-19;1.7.2;B.4;2.5.2,,,,,"He can ring or send a man from a box; glass passes sight, so he is seen inside; a man at the box at the call's minute is a lead."
+N-SPE14,well,B.1;CS-33;G11,,,,,"Anyone who knew the dead man recognises his coat on Frank (CS-33, B.1) and holds it; disguise never fools those who know."
+N-SPE16,well,G17;CS-19;4.1.4,,,,,"A boot only carries a held man, never the night; holds end by 06:00 or 12 hours; leaving by car is the soft edge's time passed."
+N-SPE18,partly,1.6.13;G12;2.5.3,How a crowd answers a false shout of police (scattering) is unstated; the lone man left feels any lift (fewer than three near).,G12,rule now,build,Heard shouts give look errands only; lift limits are fixed.
+N-SPE22,well,B.4;2.2.2;2.2.3,,,,,Light inside a car is the outside value times 0.8; a man in a dark parked car is a shape at most; dome light on lights him.
+N-BRE05,partly,G11;2.2.5,Comments on absurd dress are unwritten.,G11,loops,content,Listed among G11's content shortfalls.
+N-BRE12,partly,1.1.4;CS-16;B.1;2.2.5,Whether a carried roll is read as a body by its shape is unstated; carried loads raise what a witness catches.,G13,rule now,build,Bodies are a size class; carrying is seen; no reading of an odd load.
+N-BRE15,partly,CS-33;G11;4.5.1,"A tunic from anywhere but a downed constable, and directing traffic as an act drivers obey, are unstated.",G11,rule now,build,The tunic fools distant strangers only; traffic stops for a person in the lane.
+N-BRE16,well,CS-33;2.5.2;4.5.1,,,,,"A stopped motorist comes within face distance, sees through the tunic and holds the impersonation (0.7) by CS-33's distance line."
+N-BRE17,well,2.4.1;G01;RT-14,,,,,"Each question leaves an ask deed (Frank asked about X), passed on by the test; asking also tells; the street learns he asked everyone."
+N-BRE37,partly,1.1.6;1.1.7;2.4.1;B.4,What a household does at a midnight knock is unstated; one day's watch is short of the three-day usually-found rule.,G12,rule now,build,A doorway watch seen by a knower is shadowing; standing about at night draws a second look.
+N-BRE39,partly,G01;B.1;2.4.1,"Food on a plate is scenery, not a thing, so eating another's meal is no act; the reaction is unstated.",G13,loops,content,Conduct is told by the street (G01); the act has no row.
+N-BRE44,well,G13;G14;B.1,,,,,"A thing put down in sight is found by whoever's routine passes; the finder keeps, hands in or tells by temper."
+N-BRE45,partly,G13;4.5.1,A trolley as a thing and its reading on the road are unwritten.,G13,loops,content,Listed among G13's content shortfalls.
+N-BRE46,missing,G23;G07,No rule has townspeople give Frank food or money unasked; sleeping rough in a cab is unstated.,G23,loops,content,Kindness flows from Frank only.
+N-STR05,partly,G01;2.4.1,A phrase of Frank's taken up by the street as a joke is unstated; small talk makes no ask deed.,G01,loops,content,His conduct is a told deed; a catchphrase is content.
+N-STR08,partly,G11;G21;R06;B.3,"A postman's uniform as a thing to get, and how a household reads it at the door, are unstated.",G11,rule now,build,A hand-carried letter's carrier is seen at the door (G21 (3)); a threat in a letter is L04.
+N-STR11,partly,G11,Reactions to a Santa costume are unwritten.,G11,loops,content,Listed among G11's content shortfalls.
+N-STR13,partly,G07;B.3,Talking a thief out of a mugging and the victim's later thanks are unwritten.,G07,loops,content,Listed among G07's content shortfalls; the thief must be an adult.
+N-STR14,partly,1.2.11;CS-30;3.1.7;G08;B.3,A funeral procession on the road and the horn read as an insult are unwritten.,G08,loops,content,Funerals exist; the horn is heard; a public scene lowers quiet (L14).
+N-STR20,missing,4.11.1;FIT-P45;G20,"Frank owning or tying up a dog, and a dog driving trade away, are not modelled.",G20,loops,content,Dogs are yard dogs and one loose dog; no verb with a dog of his.
+N-STR21,partly,G04;1.7.2,No busker is placed; the paid song is unwritten.,G04,loops,content,Listed among G04's content shortfalls.
+N-STR22,partly,G01;G03;B.4;G12,A speech to many hearers drawing a crowd that gathers and argues is unstated; look errands come only from shouts or scuffles.,G01,rule now,build,Each hearer in speech range holds his claim and weighs it by G03.
+N-STR24,out,decision 11;G11,,,,,"Decision 11: confused elderly people as pawns, no."
+N-STR36,partly,G03;2.5.1;RT-14 claim line,Whether a report errand's target follows a false place claim the reporter holds is unstated; targets come from the map.,G03,rule now,build,"A stranger weighs the claim on fit; errand targets are counter, box or constable."
+N-STR40,partly,G11;B.1;G13,Whether a tailored copy carries the marks that tie a coat to its owner is unstated; only a copied car livery has a rule.,G11,rule now,build,Marks live on the thing; the tailor remembers making it (forgery line).
+N-STR43,partly,1.1.7;G11;4.2.3,Standing in a role's place (the tea stall) as a claim to belong is unstated.,G11,rule now,build,A stopped man who belongs draws no second look; the stall has its own keeper.
+N-STR46,partly,4.2.4;decision 6;G08;B.4,A bystander pulling a man from the water is unstated; a conscious man climbs out alone.,G08,rule now,build,Who sees the push is the sight map's; rescue from water has no rule.
+N-STR48,partly,RT-14 claim line;G03;G11,What a caff owner does on believing a false council notice (shutting) is unstated.,G03,rule now,build,"The council's officer is a role claim weighed by G03, dress and papers."
+N-EXP12,partly,G23;2.1.1,No milkman's round; lit windows mean someone is home (2.1.1).,G23,loops,content,Listed among G23's content shortfalls.
+N-EXP21,partly,G14;G12;decision 19;Q19,No water tower; a high set climbing place with a view is not named in the map data.,G14,data,content,Set climbing places are ruled in; no moving sun; finds move to places that exist.
+N-EXP40,partly,G02;B.4;2.2.4,Catching fragments of talk through a wall and piecing them together is unstated; beyond speech range only that talking happened.,G02,rule now,build,Walls take 22 dB; heard talk goes into the Ledger as notes (G02).
+N-EXP46,partly,G07;B.3;3.7,A pensioner returning kindness with a gift left out is unstated; kindness plateaus within four weeks.,G07,loops,content,"3.7's helped stranger returns a small favour, not this."
+N-STE03,partly,G11;2.2.6;decision 19,How a role's dress is read at a closed place (who checks) is unstated; no closed estate exists.,G11,rule now,build,"G11 states uniforms taken at face value by strangers, checked by those who should know."
+N-STE04,partly,G11;2.2.6;decision 19,No depot; the reading of overalls by the yard's people is unstated.,G11,rule now,build,Same gap as other dress claims.
+N-STE05,partly,G11;2.2.6;1.1.4,How a warehouse security man reads a workman's dress and ladder is unstated.,G11,rule now,build,Same gap as other dress claims.
+N-STE07,well,GV-02;G11;B.4;1.5.4,,,,,"A change sheds slots only out of sight; a phone box is glass, so the constable sees the change; a chase ends only when sight breaks."
+N-STE12,well,1.1.5;B.4;G02;4.2.3,,,,,Hidden within speech range he catches words; dockers hold loads moved off pattern and talk of them (4.2.3).
+N-STE16,well,B.4;G02;2.2.4,,,,,"Speech range against the ambient floor; rain adds 12 dB and traffic raises the floor, so weather and traffic change what he hears."
+N-STE26,partly,LH-06;2.2.5;1.4.4,Gloves indoors as a give-away is unstated; gloves are a mark only at night.,G11,data,content,A give-away table row would carry it.
+N-STE29,partly,CS-30;3.1.7;G08;4.3.6;2.4.1,Who attends a funeral is not a stated gathering rule; watching is the sight map's.,G08,rule now,build,Funerals at the chapel about a week after a death; company facts held.
+N-STE48,out,decision 25;1.6.12,,,,,Decision 25: listening devices no.
+W-Q056,well,GV-02;G13;1.5.4;DP5-C03,,,,,A changed coat beats a pursuer who knew only the coat (G13 rule 4) if done out of sight; the chase ends when sight breaks.
+W-Q099,well,2.16;2.5.2;2.5.3;2.5.4;CS-27;1.6.15,,,,,A killing is permanent and never cools; onlookers flee and report by temper; the street goes on edge; CS-27's inquiry follows.
+W-Q106,well,WI-P07;B.8;G04,,,,,A greedy paid witness asks again a game week later for half the first sum; refusing raises her pull to the police.
+W-Q109,well,G17;2.6.3;2.16,,,,,One night in a locked room; she misses nine and signs where she is (J3); her absence starts the missing road; she tells on release.
+W-Q111,well,2.5.1;2.6.3;WI-P07,,,,,"Struck, her errand stops and is weighed again; hurting a witness is a deed that joins the case and only delays her statement."
+W-Q112,well,G13;2.5.1;R06,,,,,A kiosk broken is mended in five days; an unreachable target sends her to the next way or lapses; the damage is a deed.
+W-Q115,partly,B.6;4.1.4;G21;FIT-G3,Following a kept person who lives at the soft edge is unstated; the edge serves fares and chases only.,G21,rule now,build,Kept people at the soft edge still answer the police; G21 reaches beyond by letters.
+W-Q143,well,B.4;2.2.4,,,,,A shot's reach less 22 dB a wall or shut door along the path (B.4 layer 3) decides who outside hears.
+W-Q196,partly,G11;CS-33;2.2.6,Only the constable's tunic is designed; other dress claims (a docker's coat at a forbidden place) lack a reading rule.,G11,rule now,build,G11 states the principle; CS-33 gives distances for the tunic alone.
+B-02,well,GV-02;G11;2.3.2;G13,,,,,"Changed coat and cap fail later matches; G11 matches marks two at a time, so a part match is 'thinks so' (2.3.2)."
+B-03,partly,G11;2.2.1;B.4;2.2.3,That a view from behind gives height and walk but never the face is unstated; the sight test uses one chest point and no facing of the target.,G12,rule now,build,Height and walk are listed marks in G11.
+B-04,well,B.4;2.2.3;G13,,,,,"A broken lamp removes its own light tile; shop fronts light by opening hours; light value scales every band, so faces read under the strip light."
+B-05,partly,G12;B.4;2.6.3,How a poor-light or rain sighting writes a wrong detail (a colour) is unstated beyond errors deterministic from light and distance.,G12,rule now,build,Statements keep wrong details; the rule making them is missing.
+B-18,partly,G23;2.1.1,Each shopkeeper's visible routine work is unwritten.,G23,loops,content,Listed among G23's content shortfalls.
+B-19,partly,G23;2.1.2;B.6,Where an unnamed crowd member walks to when followed is unstated; level 3 people exist only in sight.,G23,rule now,build,Named and kept people have routines with ends; the crowd has clock windows only.
+B-20,partly,G23;2.1.4,Where people shelter in rain and their return when it stops are unstated; rain halves the bands.,G23,rule now,build,The bright spell brings people out of doorways; shelter places are owed to the crowd pass.
+B-35,out,2.1.4;R21;RULINGS 5 Oct line,,,,,No fog: his pick of 25 Nov.
+B-43,partly,G11;4.2.3;2.2.6,Dockers challenging a stranger on the quay are unwritten.,G11,loops,content,Listed among G11's content shortfalls.
+B-45,missing,G11;G26,Standing position in a room and deference by it are not modelled.,G11,loops,content,No rule reads where Frank stands.
+B-46,partly,G11;2.12.3,Service order by dress and passing unnoticed by dress have no rule; only doors by outfit (2.12.3).,G11,rule now,build,G11 states both outcomes without a mechanism.
+B-50,partly,G23;B.1,Cigarette ends as traces and the sweeper's routine are unwritten.,G23,loops,content,Listed among G23's content shortfalls.
+T-FN03,well,G13;1.6.14;B.4;2.5.5,,,,,Breaking a lamp is criminal damage seen or found; its tile goes dark; the constable and residents see the dark stretch and talk; mended in three days.
+T-FN08,well,B.4;CS-12;2.5.2,,,,,Sight passes net curtains from the dark side; a takedown seen is a deed seen; she reports by her term.
+T-CC05,partly,G19;B.3;G26;RT2-07;2.10.3,Who acts against Frank's drivers when his feared reading falls is unstated; a lost fight lowers menace with watchers only.,G26,rule now,build,"Fight outcomes are in the deed; L05 lowers feared; rivals climb on sightings, not on weakness."
+T-CC14,partly,G11;2.2.6;RT-14 claim line,A firm jacket as dress and staff reading it as a driver are unstated; liveries cover cars only.,G11,rule now,build,Back rooms are private by 2.2.6.
+T-CC15,well,B.4;2.2.3,,,,,"Glass passes sight lit side to dark side, net curtains from the dark side; looks reach 35 m scaled by the target's light value."
+T-CC16,partly,1.1.7;B.4;DP5-C03;G12,How a searcher treats faces in a crowd or queue is unstated; crowd cover only slows a glance to 0.7 s.,G12,rule now,build,A stopped man who belongs draws no second look.
+T-CC18,partly,1.1.6;B.4,The made rule and distance bands are to be measured; growing suspicion from repeated turnings is unstated.,G12,measure,content,The target looks back every 20 to 40 s; a mark seen is a doubt.
+T-CC20,partly,1.4.8;B.4;G12,A watcher growing wise to a second lure is unstated; he settles to calm after a minute and remembers the noise.,G12,rule now,build,Alarms are noise sources; G12 says watchers learn patterns without a rule.
+H-16,well,B.4;2.1.1;2.2.1,,,,,A neighbour in a dark room sees through her net curtain; a lit window means someone home; what she catches is her slots.
+S-39,well,B.1;2.2.4;2.5.5;1.4.4;B.4,,,,,"Rain washes shoe marks on open ground; a glove is a thing that never fades, tied only if marked; the car is named only by one who saw it."

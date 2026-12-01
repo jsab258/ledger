@@ -1,0 +1,118 @@
+id,verdict,parts,short,rule,owner,class,note
+WG-GH01,partly,G25;G22;3.1.4;RT2-04;3.1.7 rule 1;3.5.8;7.17,"Ghost leads for stage 2 and 3 cards are owed, so the ghost's way past week 1 is not yet written.",G25,story lane,content,Decision 28 makes every ending reachable; stage 1 ghost written (3.5.8); cards owe Routes; which endings close is read from state (RT2-04).
+WG-GH02,well,G26;FOUNDATION B.3;2.4.1;2.12.1,,,,,B.3 rule 1: marks only from held deeds with Frank as actor; stranger reads 0; L13 quiet; firm's visible acts and name ladder carry position.
+WG-GH04,partly,2.15.1;2.7.3;7.18 rule 9;3.4.1;3.5.4;ECONOMY-PASS-2026-12;G27,"The economy run has no ghost route, so a ghost's seven-week money is not shown.",G27,measure,content,"Office runs without him (Pauline's board, drivers' fares, Sheila washes absent); unseen takings fence from rung 2; routes not yet in the run (C-549)."
+WG-GH05,well,G26;2.15.1;7.18 rule 9;G25;2.11.2,,,,,"Crew read Frank from deeds they hold (B.3); Pauline runs the board, Sheila washes, go-betweens hold posts (decision 33); signs before a break."
+WG-GH06,well,2.10.2;RT2-07;RT2-08;G10;2.10.6,,,,,Rivals know only what their people hold (law 1); a deed lifts a rung only when they hold Frank's hand; a planted or wrong name points revenge elsewhere (2.10.6).
+WG-GH07,partly,G25;3.5.8;3.5.6;3.1.7 rule 19,The needs-a-face flag is set only for stage 1; later jobs' face steps and their quiet ways are owed.,G25,story lane,content,"3.5.8: no stage 1 step needs a face; G25 names the sit-down, inspector, Ellis's read-back and Danny on the quay, each to keep a quiet way."
+WG-GH08,well,G13;1.6.13;1.7.2;2.5.2;2.6.9;RT-13;FOUNDATION B.3,,,,,Plant verb (decision 12) or send verb frame; case accused may differ from actor (decision 24); charge stands while a founding piece holds; frame label once found.
+WG-GH09,partly,G28;7.5;7.11;7.12;RT-19,Hours spent waiting and whether nights drag can only be read from the style bots.,G28,measure,content,"Targets stated: waiting under 10% for quiet styles, night content (RT-19), nothing-new limit; not yet measured per style."
+WG-GH10,well,2.6.5;3.1.7 rules 6 and 7;2.6.9;2.6.8,,,,,"Ellis (a woman in the blueprint) works her list whatever Frank does, reaching the booking records by week 5; she offers her trade (a rival for a charge)."
+WG-GH11,partly,"3.1.7 rules 12, 19, 20;G25;3.5.5","The quay at four with Danny needs a face, and its quiet way is not yet written.",G25,story lane,content,Go-between sits for him at gatherings (rule 19); with nothing reachable Danny bargains at the counter at five; G25 owes the quiet way.
+WG-GH12,well,FOUNDATION A.1 law 1;G02;G18 rule 6;G03;FOUNDATION B.3,,,,,Gossip never grows above what was seen; unsolved deeds stay actorless town questions; blamed only if believed (B.3 rule 1); alibis weighed by G03.
+WG-PT01,partly,G25;G22;3.1.4;3.1.7 rule 1;7.17,Talker leads for stage 2 and 3 cards are owed; week five for a talker is unmeasured.,G25,story lane,content,Decision 28: every ending reachable non-violently; talker routes written for stage 1 only.
+WG-PT02,well,G26;FOUNDATION B.3,,,,,"Each person reads Frank on five words from held deeds; L05 lowers feared for refusing fights; per person, so the town disagrees."
+WG-PT03,partly,3.6.1;3.6.3;2.12.4;FIT-L01;G02,Whether lines repeat or still surprise by week six is a matter for play and the loops' line counts.,G02,measure,content,"Own lines once a day, shared once a week a street, counts 60 and 30; live talk from holdings."
+WG-PT04,well,RT2-07;2.7.13;FOUNDATION B.8;G04,,,,,A paid hold lasts two weeks and each renewal is dearer by greed (2.7.13 (3)); paying holds a rival on its rung.
+WG-PT05,well,G26 L06;6.2.8;2.5.2,,,,,A threat whose due passes with nothing done is feared -1 (L06); a bluff works only if believed (6.2.8).
+WG-PT06,well,2.14;G07;FOUNDATION B.3 rule 7,,,,,"Dials decide the refusal ladder; B.3 rule 7 keeps three ways with anyone: money, a go-between, the ghost."
+WG-PT07,well,G03;2.4.1;FOUNDATION B.3 rule 5;G26,,,,,"A lie found out is a held fact; owning it before found is an amends; after, an apology needs something given; truth believed answers marks."
+WG-PT08,well,G26;G27;FOUNDATION B.3 rule 3,,,,,Generous lowers price for the low-greed and invites asks from the high-greed; kindness plateaus within four weeks.
+WG-PT09,well,1.3.9;G26 L05;2.11.2,,,,,"Back off, yield, run or talk at every moment; running before watchers is feared -1; crew regard moves only for deeds to them or their ties."
+WG-PT10,partly,G10;1.7.1;1.7.2;2.11.2,How crew answer an order they judge soft is unstated; the ask rule weighs only harsh asks.,G10,rule now,build,Crew follow by regard and the ask rule; no line on hard men reading a leader who never fights.
+WG-PT11,partly,G25;7.17;RT2-09;3.1.7,"Quiet routes for the week 5 goes, the week 6 yard and week 7's fight are owed; Ledger warnings exist.",G25,story lane,content,G25: face steps said in the Ledger before the week; force-only beats get quiet routes written first.
+WG-PT12,well,2.6.8;3.2.8;G05;G16;2.6.5,,,,,"Bribe, courting (decision 31), hooks and talk each act on her dials and regard; a lie about the payer ends the arrangement by temper."
+WG-BR01,well,G27;G26;2.13;RT2-07,,,,,Fear hardens: cruel readers avoid and lie; rivals climb on deeds and carry at Shown; menace caps at 0.8.
+WG-BR02,partly,G27;G26;2.5.4;G10 (3),A town organising together has no mechanism; quieter and more hostile are traced.,G27,rule now,build,"Street on edge (2.5.4), avoidance by cruel reading; decision 37's joint acts lack a rule."
+WG-BR03,well,2.17;2.7.5;2.7.13;2.6.5,,,,,"Past the bearing line owners refuse and tell, six squeezed weeks shut a shop, Ellis gains a witness; the run shows squeezing poorer."
+WG-BR04,well,2.5.2;G27;RT-13;LH-06,,,,,"A threat stops a report, never street talk; many holders make each worth less; case counts independent seers."
+WG-BR05,well,2.14;G26 (3);2.6.1;G27,,,,,"Menace is at most 0.8, so high-nerve people never yield; police never cede; the town answers by dials and ties."
+WG-BR07,well,2.11.2 (2) and (4);G26 (4),,,,,Harm to a man's own sets his row against regard; strangers' beatings move no goodwill; at least one sign before any break.
+WG-ST01,partly,G25;RT2-09;3.1.7 rule 16;7.17,"Quiet routes through week 5's goes, the week 6 yard and week 7's fight are owed.",G25,story lane,content,Loud moments are others' noise (the Landing); face steps said ahead.
+WG-ST02,partly,G28;7.5;RT-19,Stealth against talk hours and night length are unmeasured.,G28,measure,content,Hour budget and night content targets stated; not run per style.
+WG-ST03,well,G25;G13;2.5.5;RT-13,,,,,"Ghost traces (things moved, doors forced, glimpses); finders by routine hold aftermath; accused by holdings."
+WG-ST05,well,2.17.1;2.17;RT2-07;RT2-08;2.7.13,,,,,Doors change firm by owner's fold choice; unseen losses make guard steps; a rung only when his people hold Frank's hand.
+WG-ST06,well,G14 rule 5;2.7.13;G27;2.1.3,,,,,"Owners change locks, add dogs or men, move hours; steps halve without the signal."
+WG-ST08,partly,1.4.2;2.2.3;4.7;4.8;G12,Whether there are enough unseen ways at night is for play; fog is out by his ruling (R21).,G12,measure,content,"Lamps, rain, dark coat, sight map stated; three weathers, no fog."
+WG-GH14,well,RT2-07;2.4.1;G26 L05,,,,,"A visit's due passing unanswered reads as refusal or defiance, the rival climbs; silence to a visit before watchers is feared -1 (L05)."
+WG-GH15,partly,G25;G10;2.11.1;G08;2.12.1,"Whose crew row a man recruited through a go-between holds, and whom he takes as head, is unstated.",G10,rule now,build,2.4.1: the go-between is the asker; G08 crew rows name a head; no line on a recruit who never learns Frank is boss.
+WG-GH16,partly,G31;3.1.4;7.15,The close's line banks and voice choice for a ghost are not written.,G31,story lane,content,"Decision 38: told in guesses, rumours and his name; close reads state, five voices by depth of tie; lines owed."
+WG-GH17,well,1.7.3;3.4.3;2.15.1;2.11.2;G08,,,,,"A car on a rank is the firm's eyes; drivers are knowers who talk past nerve (2.11.2), Mickey's people never to police about their own (CR-12)."
+WG-GH18,well,2.6.8;RT-13;2.6.10;FOUNDATION A.1 law 1,,,,,"Accused is the person most independent seers name; steering only to someone the records name, never invented; Frank is suspect only where records name him."
+WG-GH19,well,3.5.4;2.7.3;2.7.13;G14 rule 5;WI-P12,,,,,"Robbery is open from the start; goods fetch nothing before Rita fences at rung 2, wash limit binds tin money, owners add locks and guards."
+WG-GH20,well,2.6.10;2.5.1;G11,,,,,Tips weighed by G03; after two false the station ignores that source; anonymous false calls counted together; a voice is a mark (G11).
+WG-GH21,well,2.17;2.7.12;2.11.4;G04,,,,,"A round's man brings money short if he is, by greed and nerve; a skim shows as a thin week Frank can read and ask about."
+WG-GH23,partly,G25;3.1.7 rule 16;7.6,Which set pieces can be watched from afar is stated only for the Landing; feeling part of them is unmeasured.,G25,story lane,content,"The Landing plays without him, said within a game day; other set pieces' distant routes owed."
+WG-GH24,well,G26;FOUNDATION B.3,,,,,G26: quiet keeps him unsuspected and makes people confide; L13 raises quiet.
+WG-GH26,partly,G27;ECONOMY-PASS-2026-12;7.17,"Routes are not in the economy run, so a ghost's earnings against other styles are unknown.",G27,measure,content,G27 holds each route within twice the middle; run by style lacks routes (C-549).
+WG-GH27,well,FOUNDATION A.1 law 1;G01;G02;6.2.8,,,,,"Words make nothing true and talk comes only from holdings, so the town invents nothing; Frank can seed stories as their source (G01)."
+WG-PT13,partly,G26;3.5.7;3.5.6,"No job data says which reading a giver needs before offering, so the mix by style is unstated.",G26,data,content,G26 says givers offer jobs by their reading; 3.5.7 gives giver and channel only.
+WG-PT14,well,1.3.9;2.5.2;G17 rule 3,,,,,Word-yield line yields a cornered man; a yielded man of high nerve runs when a moment comes.
+WG-PT16,well,2.17;G26,,,,,"Fold rule: an owner folds if regard is 0.6 or more, with no menace; menace comes only from held deeds."
+WG-PT17,well,G04;2.7.13;FOUNDATION B.3 rule 3,,,,,"A bought man asks again by greed; renewals dearer; positive marks plateau, so regard stops rising."
+WG-PT18,well,G08;WI-P06;G10;G01,,,,,"A leak can set two gangs on each other; a lie believed only if it fits; found false, regard falls two bands and becomes a hook."
+WG-PT19,well,FOUNDATION A.1 law 8;RT-14;7.18 rule 10,,,,,"Free wording adds colour, never power; a misread line can be retracted; outcome from acts and reading."
+WG-PT20,partly,G31;3.1.4;RT2-04,The close's lines showing who lived and prospered are not written.,G31,story lane,content,"Close reads state, never route; deaths and charges are in the save; line banks owed."
+WG-PT21,well,2.6.8;2.6.9;RT2-04,,,,,"Bribe is cash only, weekly; her trade (a rival for a charge) is a one-off; nothing makes her demand a killing."
+WG-PT22,well,G26 L05;FOUNDATION B.3 rule 7;G25,,,,,"Face is lost only before watchers (L05); three ways stay open with anyone, a go-between included."
+WG-PT23,well,FOUNDATION B.3 rule 5;G07;G26,,,,,Amends write their own marks and halve the old; forgiven after two quiet weeks; nothing deleted.
+WG-PT24,partly,2.14;7.18 EX-09;G24,How a talker is shown early that a person cannot be moved is left to lines not yet written.,G24,loops,content,Dials make some unmovable (menace caps at 0.8); failure opens another way within a day.
+WG-PT25,well,G04;G08;FOUNDATION A.1 law 4,,,,,"Ties grow by shared hours (G08), obligations only by stated acts, so favours never multiply unmanaged."
+WG-PT27,partly,G31;RT2-04;3.1.4,Whether a talked ending weighs as much as a forced one rests on unwritten close lines and play.,G31,story lane,content,"Close reads state, never route, so the same state gives the same ending."
+WG-BR08,well,"FOUNDATION B.3 rules 4, 5;G26 L17",,,,,First-hand marks never fade; amends answer and forgiveness quarters a mark; trusted is a separate word he can rebuild.
+WG-BR09,partly,G20;2.7.5;3.4.1;2.15.1,Fare demand reads price only; how a cruel name changes bookings is unstated.,G20,rule now,build,G20 says demand follows what the town says of Mickey's; 2.7.5's rule has no reputation term; drivers leave if frightened.
+WG-BR10,partly,G32;1.3.12;2.13;FIT-P17,Whether fights stay fresh across the run can only be found in play.,G32,measure,content,"Harder by numbers, places, dial and rivals hardening; five fighter kinds."
+WG-BR11,well,RT2-07;2.13;G32;G10 (3),,,,,"Rivals climb to the sit-down; Shown arms their top men; War names carriers; firms never removed, so none give up."
+WG-BR12,well,G22 fates line;3.1.2;RT2-14;2.13,,,,,"The Landing's gun is canon's, in week 4, on every path; its cause read from the world, so a seized load makes it his doing."
+WG-BR14,well,CS-20;1.3.11;2.14.2;G07,,,,,"Grudge and shame decide: let go, tell, come back, send word; off routine while hurt; gone by condition."
+WG-BR15,well,CS-27;2.6.5;RT-13;LH-01,,,,,Cases that touch link shared descriptions; manhunt stage with its sign; a constable's killing takes the long heat.
+WG-BR16,partly,G27;G10 (3);2.15.1;7.17,A drivers' walk-out or a street lookout as a joint act has no stated mechanism.,G27,rule now,build,Decision 37 names them; drivers leave singly if frightened; shops shut early on edge.
+WG-BR17,well,G26;2.4.1 disclosure rule;G03,,,,,Cruel makes people lie to please him; disclosure weighs regard; claims checked against holdings.
+WG-BR18,partly,WI-P15;1.3.9;G10;2.11.2,Only Ron's fetch is stated; how other crew answer a hurt Frank by their regard is unwritten.,G10,loops,content,Grace or the hospital take him in; crew regard rules exist but no behaviour on his bad night.
+WG-BR19,partly,ECONOMY-PASS-2026-12;1.3.9;G27,Violent and quiet routes are not run against each other; hospital costs only days.,G27,measure,content,Economy styles carry no violence route (C-549).
+WG-BR20,well,1.3.11;1.3.7;1.3.9;2.2.5,,,,,"Injuries keep their days, fighting on hurt worsens, serious harm costs hospital days, marks are seen and spoken of."
+WG-BR21,well,WI-P12;GV-04;OUT-13;4.10,,,,,No input refused and no safe place by design; limits come from people and police; the school stands closed.
+WG-BR23,partly,G10;1.3.9;1.7.1,Crew stepping in to stop Frank mid-rampage is unstated.,G10,loops,content,Friends may pull a man away (1.3.9); crew never act irreversibly unless told.
+WG-BR25,well,2.6.8;LH-08;2.6.5,,,,,Bought Ellis stops short of covering a killing the town saw; LH-08's bribe through a go-between remains.
+WG-BR27,well,2.14;G26 (3);2.4.1,,,,,High-nerve people and those with warm regard tell by the disclosure rule; fear caps at 0.8.
+WG-ST09,partly,G25;3.1.7 rule 1;G29;G13 rule 3,"Stealth routes for later cards are owed, so reaching every ending by stealth is unwritten past stage 1.",G25,story lane,content,Steps are states any hand meets; reading papers teaches facts.
+WG-ST10,well,2.4.1 rule (4);2.1.1;2.1.3;G30;FIT-G5,,,,,Habits are learned by watching; routines change only for causes Frank can make; each new game draws variation.
+WG-ST14,partly,G25;3.1.7 rule 1,Leads naming the best or trap route per job are owed.,G25,story lane,content,Each route's lead is said by a person; written for stage 1.
+WG-ST15,well,1.6.13;G14 rule 5;G13 rule 3,,,,,A thing put back before missed is never missed; a loss with no forced way makes the owner suspect key holders.
+WG-ST16,well,2.5.4;G27;G18 rule 6,,,,,Found deeds count for a street on edge; three small unseen deeds become a town question.
+WG-ST18,well,4.11.1;1.4.8;WI-P09;2.5.5,,,,,A scrap of food quiets a yard dog; sleepers wake by sound map; cleaners find traces at six by routine.
+WG-ST19,well,G02;WI-P09;1.1.6;2.4.1,,,,,Overheard talk comes from real holdings; acting on it changes the town; X told he was asked about changes routine.
+WG-ST20,well,G26;FOUNDATION B.3 L13,,,,,Quiet keeps him unsuspected and makes people confide; strangers read him neutral.
+WG-ST22,well,G13 rule 1;1.6.14;RT2-08;2.10.3,,,,,Damage changes what a thing does until mended; a vehicle or window repaired for money and a day.
+WG-ST23,well,6.3;2.4.1 rule (4);G14 rule 5;CS-24;G26,,,,,"Known streets, held habits, keys and tools, taught skills; growth is knowledge and position, no stats."
+WG-ST25,well,1.4.2;1.1.7;2.4.1 rule (4),,,,,A lit cigarette is a light point seen far in the dark; smoking blends; a usual spot is a held habit.
+WG-ST26,well,G13;2.5.2;WI-P07;G03,,,,,Plant verb; a find that links founds a case; police check marks against independent sources.
+WG-ST27,well,2.5.4;G27;G18 rule 6,,,,,Three found deeds on one street in two days set it on edge; a constable walks more; guesses with no actor.
+WG-SC01,partly,G01;G10 (3);2.10.6;WI-P06,"Whether rumours alone can beat a firm by week 5 is for play; firms are weakened, never removed.",G10,measure,content,"Rumours set men on others; a firm is beaten by losing head and second, or base and a sit-down."
+WG-SC02,well,G02;6.2.8;2.4.1;R03,,,,,"Told versions can gain wrong details; asking back along tellers finds Frank as source, a lie found out."
+WG-SC03,well,G03;WI-P06;FOUNDATION B.3 L10,,,,,"No cap; each lie weighed by fit; found false, regard falls two bands, becomes a hook, a known liar weighed below a stranger."
+WG-SC04,well,2.6.9;RT-13;R03;2.5.2,,,,,Accused by most independent seers; a charge falls when its founding piece is shown false.
+WG-SC05,well,G03;FOUNDATION B.3 rule 5,,,,,A known liar is weighed below a stranger; forgiveness after amends and two quiet weeks; truth believed answers marks.
+WG-SC06,well,2.6.10;G03;FOUNDATION B.3 L10,,,,,Tips proved false: after two the station ignores the source; a lie found out is trusted -2 with her.
+WG-SC07,partly,G25;7.17;3.1.7 rule 1;G29,Schemer leads for later cards are owed; pace against a fighter is unmeasured.,G25,story lane,content,Schemer tools adopted 30 Nov; stage 1 written.
+WG-SC08,well,2.10.5;2.4.1 rule (3);G03,,,,,Alliances as obligations with keep-off terms; seen-with and disclosure leak; a found breach ends a truce.
+WG-SC10,well,G07;2.11.2 (2) and (4);WI-P06;G10,,,,,Believed rumours move men by the same rules for any crew (G10); a head reading signs chooses by grudge.
+WG-SC12,partly,G25;RT2-09;3.1.7,Quiet routes for the forced-fight beats are owed.,G25,story lane,content,G25 lists them as first to write; the Landing's noise is someone else's.
+WG-SC13,well,WI-P07;2.5.2;G03;LH-04,,,,,A witness takes back a statement if paid and her temper allows; held at no weight; paying her is a deed against justice.
+WG-SC14,well,FOUNDATION B.3 rule 1;3.1.5;6.2.5,,,,,A frame moves nothing about Frank while unfound; his own reading is built from signs he saw.
+WG-SC15,well,G01;G03;G07;2.11.2 (4),,,,,Told versions move ties; two versions compared expose the liar; harm to a man's own turns him.
+WG-SC16,partly,G31;RT2-04;3.1.4;2.10.6,"Close lines for an unseen ruin are owed; rivals are weakened, never removed (canon).",G31,story lane,content,Kingdom's best turn needs no racket held as fact; decision 38's guesses.
+WG-SC17,well,FOUNDATION B.5;6.2.1;6.2.8;G31,,,,,Every holding is a record; People shows what Frank believes each holds and his claims to each.
+WG-SC19,well,LH-15;G05;3.1.7 rule 12,,,,,A hold on Frank is the reverse hook; the opponent bargains with it at the counter at five.
+WG-SC20,well,2.6.10;2.7.13,,,,,Tips weighed by G03; only false tips teach distrust (two and the source is ignored).
+WG-SC21,partly,G20;7.7;2.15.1,How the office and staff look and behave on day 49 under go-betweens is not written.,G20,loops,content,Staff act by reading; Pauline runs the board absent.
+WG-SC22,well,FOUNDATION B.3 rule 2;G26 L06;L05,,,,,Frank's boast marks only by the hearer's trust; a threat not carried out and a refused fight lower feared.
+WG-SC23,partly,G10;1.7.2;3.1.7 rule 7;LH-15,"No rival behaviour chooses to frame Frank, so a framing he must unpick is unstated.",G10,rule now,build,"Rivals may use every verb (G10 (2)) and tip Ellis, but their pressures never include a frame."
+WG-SC24,well,2.7.6 (4);2.7.13 (2);2.4.1,,,,,Information is goods; a buyer already holding it has no want; finding it held elsewhere halves his next offer.
+WG-SC25,well,FOUNDATION B.3 rule 5;G26 L21,,,,,Owning a lie before it is found counts as an amends; an apology with something given is trusted +1.
+WG-SC26,well,2.1.1;2.1.3;2.4.1 rule (4);G30,,,,,Routines move only for causes; a held habit lapses after a week unseen; plans read the live routine.
+WG-SC27,partly,G28;7.4;3.1.3,Whether each style's last week stays tense is for the bots.,G28,measure,content,"Act III's cards play for every style; tension bar per style stated, not run."
+WG-HB01,partly,G22 decision 28;3.1.4;RT2-04;7.12,The hours of an all-honest run are not measured.,G28,measure,content,"Every ending reachable honest; honest firm stops at rung 2; Kingdom reads licence, car, books."
+WG-HB02,well,ECONOMY-PASS-2026-12;2.10.3;3.1.7 rule 4;3.1.2,,,,,"Honest style run passes money tests; pressures answered by pay, defy, counter; rung-3 beats lapse and later cards read that."
+WG-HB04,well,G26;FOUNDATION B.3,,,,,Trusted opens credit and confidences; generous lowers prices; feared drives menace and lies.
+WG-HB07,well,2.5.1;FOUNDATION B.3 L12;3.1.5,,,,,"A man given up is trusted -2; told marks halve over two quiet weeks, first-hand never; doors shut on a grass."

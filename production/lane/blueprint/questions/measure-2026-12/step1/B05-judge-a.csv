@@ -1,0 +1,99 @@
+id,verdict,parts,short,rule,owner,class,note
+N-GTA04,partly,1.2.9;G13 rule 4;G11;RT2-16;GV-02,"Frank swapping two cars' existing plates himself (the act, its time, where) is unstated; 1.2.9 has plates made only through a person.",G13 rule 4,data,content,A new plate beats later plate matches; the other car now wears the noted plate and is stopped on sight while hot; a keeper mismatch is a lead.
+N-GTA06,partly,2.6.7;2.6.2;2.6.1;G12;G16;2.18,Whether a patrol that sees a bleeding passenger has grounds to stop the car is unstated; the car-stop rule lists only speed and reckless acts.,G12,rule now,build,The sight map gives the patrol what it sees; blood is street grounds (2.6.2) but 2.6.7 never names it for a moving car.
+N-GTA07,well,FIT-G2;2.6.7;2.2.5;1.4.4;G11;G19;2.2.2,,,,,Pavement is reckless (a patrol that sees it stops him); a deed from the car names the car; livery read as dress (G11); face by distance and light.
+N-GTA08,partly,1.2.4;G13 rule 2;G19;2.15.1,Drivers refusing to take out a damaged but drivable car is unstated.,G19,loops,content,"Over 35 mph the car will not drive on, is fetched and off the road a day; front damage pulls it aside; the council mends the lamp in three days."
+N-GTA12,contradictory,1.2.10;GV7;data/vehicles.json taking_a_car;2.2.6;places.json dents_warehouses,"vehicles.json says vans can never be taken, while 1.2.10 and GV7 let a van be taken; no night watchman is placed at the yard.",G13,rule now,build,Data predates the 25 Nov rulings; a yard challenge would run by 2.2.6 once a watcher's routine is placed.
+N-GTA23,well,CS-16;1.6.9;GV-01;2.5.5;places.json garage,,,,,The boot is reached by a mechanic (1.6.9); a boot body is smelt at once by whoever opens it (CS-16); Holt holds it and reports as a finder (2.5.5).
+N-GTA24,contradictory,1.2.10;data/vehicles.json special_vehicles and taking_a_car;CS-33;RT2-02,vehicles.json says police cars can never be taken; 1.2.10 lets any parked car be forced; the town's answer to Frank in a panda is unstated.,G13,rule now,build,"Fix the data to the ruling or state the exception, then say what officers and watchers hold of an unknown man in the panda."
+N-GTA30,partly,1.1.8;OUT-08;BLUEPRINT-12 decision 22;CS-30;2.2.4;WI-P09;G12,Entry through a roof is undesigned (set climbing places unwritten); the tobacconist has no wired alarm (CS-30: only the bank and the chandler's).,G14,rule now,build,Glass or a forced door at force reach gives neighbours a look errand: to the window at nerve 0.3 to 0.5 (2.2.4).
+N-GTA37,contradictory,data/vehicles.json taking_a_car;1.2.10;GV7;2.6.7;4.5.1;2.1.3;G14 rule 3,Taking a lorry is barred by vehicles.json but open under 1.2.10 and GV7; the blocking itself is designed.,G13,rule now,build,Blocked: traffic waits 2 game minutes then turns; an errand takes the next way; obstruction is a deed; a rival's run replans.
+N-GTA38,partly,1.3.11;1.3.7;2.11.2;2.18;G16,The wounded crewman's pleas and what refusing him does to his loyalty are unwritten.,G19,story lane,content,"The retired doctor stitches for 20 pounds and remembers; unaided, about 55 in 100 critical men die (1.3.7)."
+N-GTA41,contradictory,1.2.10;data/vehicles.json taking_a_car;GV7;1.6.3;2.7.6;G13 rule 8,Data bars taking lorries and 1.2.10 leaves stopping a moving vehicle unset; hijacking on the road has no rule.,G13,rule now,build,Selling on is designed: marks make goods hot to buyers in the owner's trade; fences hold nothing past their next run.
+N-GTA42,well,2.1.6;FIT-G2;2.2.5;G10;G27;BLUEPRINT-12 decision 37;CS-17,,,,,"Market day is Thursday; reckless driving is a witnessed deed naming the cab; the ordinary town answers by avoiding and refusing, never force (G10 point 3, decision 37)."
+N-GTA46,partly,G05;G13;1.2.10;places.json licensing,No councillor and no car contents (papers in a glove box) are placed in data.,G05,data,content,Found papers are things; reading teaches their facts; a hook bites by what he stands to lose against nerve (G05).
+N-GTA47,partly,1.2.6;1.1.6;G12;2.2.3,"Headlights as a state on the sight map, and the car tail's distances and made rule, are unset.",G12,rule now,build,1.2.6 gives the doubt-first rule only; standard none yet.
+N-GTA48,well,2.6.7;4.5.1;G14 rule 3;2.6.3,,,,,"Obstruction at 0.1: officers ask twice, arrest a refusal they saw, or have the car removed; a blocked police car goes round or the crew go on foot."
+N-GTA49,out,BLUEPRINT-12 decision 19;G21;4.1.2;places.json,,decision 19,,,"No railway, crossing or signalman exists in the Hook, and his decision 19 adds no new places."
+N-GTA51,well,1.2.10 system pass (a person in a seat);G19;G20;3.4.1,,,,,"A passenger driven off his way asks, protests, tries the door under 10 mph by nerve, stays in at speed, remembers and tells; fares judge the cab."
+N-ROL02,missing,OUT-06;1.3.11;1.3.7;2.1.4,"No rule gives Frank a cold or a cough, and clothes do not get wet.",G19,rule now,build,"A new rule would state wetness on a person and any illness condition, or record it out under depth follows play (IM-01 has no needs on a clock)."
+N-ROL10,partly,1.6.7;2.2.5;G13,"Washing clothes as a home act, drying on a line and rain on it are unstated; only water and privacy clearing blood is.",G13,loops,content,
+N-ROL34,partly,G11;GV-02;1.6.10;1.4.4;RT2-16,Growing facial hair over weeks as a change to the face slot is unstated; only the barber's week and cap and scarf are.,G11,loops,content,Police match a description two marks at a time only while hot; a tie already made is never undone.
+N-ROL38,partly,BLUEPRINT-12 decision 17;7.12;4.2.3;2.2.5,"His ruled skippable honest shift at the dock gate has no design (pay, standing earned, dirt after).",G20,rule now,build,The pen is picked at six by Stathers (4.2.3 docks line); dirt from deeds is a give-away.
+N-ROL39,well,G07;G26 goodwill line 4;FOUNDATION B.3 label L16;2.4.1 disclosure rule,,,,,"A cigarette is L16 (generous +1) done to her, so regard rises (G26 line 4); the disclosure rule reads regard, so she tells more than to a bare demand."
+N-ROL41,partly,G13 rule 1;G07;G26 label L21;CS-30,Frank mending a window by hand is no act; the glazier mends it in a day at the owner's cost.,G07,rule now,build,"Paying for it is an amends (L21) that moves regard, never memory."
+N-LOC44,well,G02;2.4.1 disclosure rule;4.2.3 cargo counts line;places.json caff;BLUEPRINT-12 decision 19,,,,,A loss is held once the tally count reads goods against paper; it travels by ties; caff talk draws on held facts (G02); each tells by the disclosure rule.
+N-LOC45,partly,2.4.1 held facts 4;1.1.7;G01;G02,One hour parked is a sighting; guesses about why he waited are no told version the rules make.,G02,loops,content,The chapel hall stands in for the social hall (decision 19).
+N-LOC51,partly,G10 point 1;WI-P06;BLUEPRINT-12 decision 19,No cousin and no sorting office exist; a man planted inside a business by the hiring rule is designed.,G10,story lane,content,
+N-SPE26,partly,1.1.8;OUT-08;BLUEPRINT-12 decision 22;G14;2.2.3,"Set climbing places (roofs, drop-ins, heights, times) are not written.",G14,rule now,build,Decision 22 bars roof routes in chases only; G14 says every climbing place and drop-in is marked in map data.
+N-SPE27,well,2.2.5;1.4.4;G11;RT2-10;FIT-G2,,,,,"A deed from the car always names the car; stall holders become kept witnesses by the crowd budget; Thursday, not Saturday, is market day."
+N-SPE50,well,G18 rules 1 and 7;CS-22,,,,,The seat trace holds room and kind; a source not kept there or two seats reads deliberate; an improbable place alone reads doubtful; police take over.
+N-BRE14,partly,CS-16;places.json car_lot;1.2.10;G13,Whether the lot man opens the boot or checks the keeper before buying is unstated.,G13,data,content,A boot body is smelt within 2 m after four days and at once by whoever opens it.
+N-BRE21,partly,FIT-G2;2.6.7;4.1.2,No one-way streets are mapped and wrong-way driving is not on the reckless list.,G19,data,content,
+N-BRE22,well,2.6.7;4.5.1;2.1.3;G14 rule 3;RT2-06,,,,,"Obstruction: officers ask, arrest or remove to the pound; traffic waits 2 minutes and turns; emergency vehicles go round or on foot."
+N-BRE24,well,"G18 rules 1d, 2, 3;CS-22",,,,,"Kind d: a cigarette in a chair smoulders 60 game minutes, put out by anyone present by nerve, else burns; smoke wakes sleepers; deliberate only on a sign."
+N-BRE25,partly,G18;4.2.4;CS-22;G03;G16,What happens to Frank inside a room the fire reaches (he cannot die) is unstated.,G18,rule now,build,His story to firemen is a claim weighed by G03; the brigade names no one; a deliberate reading brings the police and the insurer.
+N-BRE36,partly,G14 rule 5;2.2.6;BLUEPRINT-12 decision 19,Locking a door from inside (a bolt or key on that side) is unstated; there is no butcher's.,G14,data,content,
+N-BRE40,partly,G14 rule 2;G13;BLUEPRINT-12 decision 19,"Bathing and undressing are no acts and there is no washroom; clothes left are found by the next passer, kept or handed in by temper.",G13,loops,content,
+N-BRE47,well,1.2.4;G19;G13 rule 1;CS-30;G07;FOUNDATION B.3 label L21;2.5.2,,,,,"Breaking glass is a deed against the owner, who asks money or tells; cash on the spot is an amends weighed by temper; a report by 2.5.2."
+N-BRE49,well,2.6.7;4.5.1;2.1.3,,,,,Left across the road: obstruction; with no driver the officer has it removed to the pound within the hour; the firm pays to get it back; traffic turns.
+N-STR03,partly,DP5-C01;1.5.3;G14;4.1.2,A car cut-through a warehouse is not marked in the map data.,G14,data,content,Lost by 7 s unseen or 200 m.
+N-STR15,partly,G04;1.7.2;data/vehicles.json,No forklift is a vehicle; the foreman's answer to an ask is designed.,G04,loops,content,
+N-STR19,partly,G11;G14 rule 3;4.5.1;2.1.3,"Cones and a road-works dress are not things, and a rival van's route is not placed.",G14,data,content,A uniform is taken at face value by strangers (G11); a blocked driver takes another way.
+N-STR38,partly,1.2.10 GV8;2.2.4;1.1.6;G27,"Setting off an alarm without taking the car, and the rival's answer over a week, are unstated.",G12,loops,content,An alarm brings owner and neighbours to the window; shadowing is a deed only when he is seen and known.
+N-STR39,partly,G13;G07;FOUNDATION B.3 label L16,No ill condition marks a stranger unfit to drive and there is no take-keys act; thanks would come through regard.,G07,data,content,
+N-STR41,partly,G04;1.7.2;1.2.10,"A race as an ask, its course and its end are not designed.",G04,loops,content,
+N-STR45,partly,G04;BLUEPRINT-12 decision 11;2.1.3,No mobility scooter exists; an ask to block a lane runs by the ask rule; confused elderly as pawns are out.,G04,loops,content,
+N-STR47,partly,2.6.7 car left parked line;G01;G03;1.2.9,Towing is no act; a false report is a claim and the plate check finds the keeper.,G01,loops,content,
+N-EXP01,partly,1.1.8;OUT-08;BLUEPRINT-12 decision 22;G14,Fire escapes and rooftop climbing places are not written.,G14,rule now,build,
+N-EXP02,out,BLUEPRINT-12 decision 19;G14,,decision 19,,,A bomb-damage tunnel to the docks is a new place; there is no butcher's; forcing a padlock is G14's loud force.
+N-EXP03,partly,4.2.3;G12;2.2.1,No van let through at night by a crane driver is written; the barrier's special and watching are designed.,G13,loops,content,
+N-EXP04,partly,G05;G13 rule 3;G21,A half-burnt letter and council offices are not placed; a found letter teaches its facts and can hook.,G05,story lane,content,
+N-EXP07,partly,G14 rule 5;3.1.6,Which keys Mickey's ring carries and what each opens are not listed.,G14,data,content,Every lock lists its key things (G14 rule 5).
+N-EXP08,partly,1.1.8;BLUEPRINT-12 decision 22;G21;2.2.3,No cinema in the Hook and no rooftop climbing places; watching from height is the sight map.,G14,rule now,build,
+N-EXP09,partly,G14;2.4.1;CS-30;1.1.6,No house with drawn curtains or its occupant is placed.,G14,data,content,Repeated calls are deeds the household holds; the door answered by temper.
+N-EXP11,partly,G21;BLUEPRINT-12 decision 19,No picture house; the find must move to a place that exists and is unwritten.,G21,loops,content,
+N-EXP13,partly,2.4.5;G13 rule 3;data/letters-and-print.json,Editions of the paper changing between printings are not modelled.,G13,loops,content,
+N-EXP16,missing,4.2.4;4.2.3;data/timetables.json,"No tides, tide tables or old slipway are modelled.",G13,loops,content,
+N-EXP17,partly,G14 rule 1;G13,"No tin in the allotments wall is placed; a found stash keeps its owner, but tracing him needs a lead.",G13,loops,content,
+N-EXP18,partly,G05;G13 rule 3;4.3.6,No parish register or vestry lock is placed.,G05,story lane,content,
+N-EXP20,well,G13 rule 6;2.2.6;G14;FOUNDATION A.1 law 1;2.6.10,,,,,His things pass to the estate and lie until moved; the search is a seen act; police learn only from someone who holds it.
+N-EXP22,partly,RT2-19;G21,Nobody rings a box at a set hour; the phone rules are designed.,G21,loops,content,
+N-EXP23,partly,1.6.9;G14;story lane SPINE-CARDS,Mickey holds no lock-up in the cards or data; what lies there is unwritten.,G14,story lane,content,
+N-EXP24,partly,4.3.7;2.6.4,Names scratched in the cell wall are unwritten.,G13,loops,content,
+N-EXP25,partly,BLUEPRINT-12 decision 17;4.2.3;G20,Only one skippable day shift is ruled; a night shift and what men carry out are unwritten.,G20,loops,content,
+N-EXP26,partly,G21;BLUEPRINT-12 decision 19,No bus depot or lost property office; the find must move.,G21,loops,content,
+N-EXP27,partly,G13;G05;places.json caff,No stash of photographs at Rinaldi's is placed.,G13,story lane,content,
+N-EXP28,partly,G21;BLUEPRINT-12 decision 19,No railway or signal box; a man living rough would move to a place that exists.,G21,loops,content,
+N-EXP29,partly,G05;G13,Dropped tickets and cards carrying a man's movements are not modelled.,G05,loops,content,
+N-EXP30,partly,G21;BLUEPRINT-12 decision 19,No library; the find must move.,G21,loops,content,
+N-EXP31,partly,G21;2.16;CS-30,No cemetery on the map; graves and flowers are unwritten.,G21,loops,content,
+N-EXP32,partly,G13;data/timetables.json,Chalked numbers at the cold store are unwritten.,G13,loops,content,
+N-EXP35,partly,G05;3.1.6;BLUEPRINT-12 decision 27,A loft with thirty years of dispatch books is not placed.,G05,story lane,content,
+N-EXP36,partly,G05;3.1.6;BLUEPRINT-12 decision 27;BLUEPRINT.md story chapter,The unexplained fare as a find in the books is not written.,G05,story lane,content,Canon's envelope holds a copy of the night's fares.
+N-EXP37,partly,G21 letter rule;G14 rule 2;G04,"A dead drop collected by a named contact's routine, and any code, are not designed; notes and putting down are.",G21,loops,content,
+N-EXP39,partly,BLUEPRINT-12 decision 32;3.3;G22,His ruled small side story of an old gang's locked door is not on the side cards.,G22,story lane,content,
+N-EXP44,partly,WI-P12;1.6.15;BLUEPRINT.md Q21;BLUEPRINT-12 decision 22,"The bank has no walked interior, built to the recommendation until he answers Q21.",G21,him,build,
+N-EXP45,partly,G13;G21,Matchbooks with printed addresses are unwritten.,G13,loops,content,
+N-EXP47,partly,G21;BLUEPRINT-12 decision 19;2.16,No undertaker's exists; the find must move.,G21,loops,content,
+N-EXP49,partly,G20;4.6.2,No bin lorry or its crew exists.,G20,loops,content,
+N-EXP50,partly,G13;BLUEPRINT-12 decision 19,No tram shed; a hand-drawn map as a find is unwritten.,G13,loops,content,
+W-Q027,well,1.2.5;RT2-02;RT2-16;CS-19,,,,,"The car hurts badly, never kills; the constable holds what he saw and radios; 8 hours and a charge; read grave."
+W-Q028,well,1.2.4;1.2.5;RT2-02;CS-19,,,,,"A car can ram another, both damaged, nobody inside dies; officers struck are RT2-02's deed."
+W-Q057,well,GV-02;DP5-C01;1.5.3;1.2.3,,,,,Lost by 7 s unseen; the second car sheds the car slot for later matches; a swap in sight just continues the chase.
+W-Q058,contradictory,1.2.9 standard;G13 rule 4;GV-02;RT2-16;data/vehicles.json witness_slot_for_the_car,1.2.9's standard says a respray clears a noted plate and the data sheds only for witnesses who told no one; G13 rule 4 says neither.,G13 rule 4,rule now,build,RT2-16 keeps a noted plate for good; one wording is owed.
+W-Q138,partly,CS-16;GV-01;G13;2.5.5,Blood left in a boot as a trace with a life is unstated; smell and a stop's search are.,G13,data,content,
+W-Q146,well,G18;CS-22;1.6.14,,,,,"Ignition kinds, spread by construction, party walls and wind, a car within 2 m catches; the brigade, the seat and the inquiry."
+W-Q151,partly,1.2.5;2.18;RT2-16;2.5.2,"Whether a driver who stops and helps is charged, and with what, is unstated; only the hit-and-run's hours are.",G19,rule now,build,
+W-Q152,well,1.2.5;CS-28;G19;G10;CS-20,,,,,"Struck on purpose he is hurt badly, never killed; an accident claim is a cover story against witnesses; his men answer by G10 point 3."
+W-Q155,well,3.4.1;CS-16;GV-01;RT2-16;2.6.2,,,,,Fares still come by Pauline; a hot noted plate is stopped on sight; a stop with cause searches the boot; a boot body is smelt within 2 m.
+W-Q197,well,2.2.6;2.6.2 justice line;CS-29;4.2.3,,,,,"The owner warns twice then calls or acts; forbidden places skip a warning; a constable asks and takes a name, searching only on grounds."
+B-33,partly,2.1.4;4.8;1.3.11,Coats darkening in rain and staying damp indoors are unstated (1.3.11 lists the wet coat as short).,G19,loops,content,
+B-34,well,4.7;5.4.1;5.4.2;data/light-weather.json sun_anchors,,,,,"Sun anchors by date: 15 Oct sunset 18:05, clocks back 28 Oct, about 16:00 by mid-November; sodium lamps on at dusk."
+B-36,partly,4.8;5.3.3;5.4.2;4.6.2,"Ripples from a passing vehicle are unstated, and buses are scenery.",G12,loops,content,Puddles are water and signs colour wet ground at night.
+B-37,partly,RT2-19;4.9,"20p coins, the pips and card-only boxes are unstated; a call costs 10p.",G20,loops,content,
+B-39,partly,5.7.1;2.1.4 GV4;2.1.6,Radio speech (poll-tax bulletins) is unwritten and the shipping forecast's gale warning was rejected.,G20,loops,content,The evening bulletin gives tomorrow's weather; the poll-tax campaign is invented.
+B-40,missing,4.9;5.7.1,No televisions or teletext are placed.,G20,loops,content,
+B-41,partly,4.9;G23;G13 rule 2,Posters weathering and being pasted over by date are unstated.,G23,data,content,
+B-42,well,data/timetables.json;4.2.3 Harbour Board line;2.1.4 GV4 docks line,,,,,"The ferry runs a timetable; coasters' days are dated entries, posted two days ahead in the Board's window."
+T-CC07,partly,CS-35;G19;1.3.7,"How meant is read, and what an unmeant door strike counts as, is unstated.",G19,data,content,"CS-35: force 1.5 from the seat, 2.0 standing; an assault when meant."

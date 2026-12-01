@@ -1,0 +1,90 @@
+id,verdict,parts,short,rule,owner,class,note
+N-GTA22,well,CS-13;1.6.7;CS-16;GV-01;FOUNDATION B.4;G21,,,,,"Takedown puts him out; dragged 0.9 m/s, boot 4 s; watchers hold what B.4's bands give (CS-16). No canal on the map: the dock serves (decision 19)."
+N-GTA43,well,G17;C-552;4.2.3;CS-19,,,,,"Walked under threat (G17 r3); the barrier's special constable never gives way (r4, C-552); a demand is an ask, never at once (r7); clerk tells by grudge on release (r8)."
+N-ROL19,well,FOUNDATION B.3 rule 5;G26 L21;G01;2.4.1,,,,,Apology with something given answers her mark (B.3 r5); the amends is a deed others hear and mark (L21); asking her to pass it on is G01; nothing is unsaid.
+N-SPE03,well,2.17.1;RT2-09;RT2-07;BLUEPRINT-12 decisions 33 and 34;G32,,,,,"Doors change firm only by owner's fold; a post needs a man or go-between, never Frank standing (RT2-09); beatings climb the rival's ladder (RT2-07)."
+N-SPE47,partly,CS-17;CS-19;RT2-13;G10,"What makes a robber choose Frank (cash shown as bait), and whether witnessed self-defence leaves no charge, is unstated.",G10,rule now,build,Provocation reading 0.7 if Frank stops when it stops (CS-17) and charges need witnesses (CS-19) are there.
+N-BRE13,well,GV-01;CS-16;FOUNDATION B.4;2.5.5;G14 rule 2,,,,,"The body slot is the boot: smelt after four days, at once when opened (CS-16); a body put down in sight is found and reported by whoever sees it (2.5.5)."
+N-BRE50,well,1.3.7;G17;CS-16;BLUEPRINT-12 decision 7,,,,,Cold rooms harm on time: dead after six game hours in ordinary clothes (1.3.7); a killing by whoever shut them in; hold ends at 06:00 (G17). Chambers owed by data.
+N-STR28,partly,1.1.8;OUT-08;4.2.3;1.5.4;BLUEPRINT-12 decision 22,The crane as a set climbing place and what pursuers do at a climb they can see but not follow are unstated.,G14,rule now,build,Working crane ruled in with no part; set climbing places not yet written (1.1.8); 1.5.4 covers constables only.
+N-STE01,partly,1.6.1;G14 rule 5;FOUNDATION B.4,"No lockpicking (1.6.1); whether an owner notices a door left unlocked, or a relocked one, is unstated.",G14,rule now,build,"Keys, copies and the owner's 'someone had a key' are traced (G14 r5)."
+N-STE02,well,FOUNDATION B.4 noise from things;2.2.4;WI-P09;1.6.2,,,,,"A running tap is a noise source raising the ambient floor; a searched drawer is about 2 m, less 22 dB through a wall; the bather does not hear it."
+N-STE09,partly,FOUNDATION B.4;1.4.8;2.2.4 GV1,Whether a radio playing counts as an odd noise that sends a watcher to look is unstated; GV1's look list omits it.,G12,data,content,A radio is a switchable noise source; 1.4.8's lure works for a rattled bin.
+N-STE10,partly,G19;1.6.14;1.2.4,"Letting tyres down as a quiet act, and its effect on the van's driving, is unstated.",G19,rule now,build,The damage ladder and loud damage by hand exist; slashed tyres appear only as a rival's pressure (2.10.3).
+N-STE11,partly,G21 letter rule;G03;2.5.1,That a believed note sends its reader on an errand (to the kiosk) is unstated.,G03,rule now,build,Unsigned note held as a told version from an unknown source and weighed by G03 (G21 (2)).
+N-STE17,partly,BLUEPRINT-12 decision 25;RT2-19;G12,A bug is out by his decision 25; listening on a telephone extension is not stated either way.,G12,him,build,Whether an extension counts as a listening device under decision 25 is his scope.
+N-STE18,partly,G19;G13;G18 rule 3;RT2-19,"A telephone line as a thing that can be cut, and errands skipping a dead phone, are unstated.",G13,rule now,build,"Call errands go to the nearest phone (G18 r3, RT2-19); public things have owners who mend them (G13 r2)."
+N-STE19,partly,1.1.8;OUT-08;G14;FOUNDATION B.4,Set climbing places (a drainpipe to a first-floor window) are ruled in but not written.,G14,data,content,Sound through walls and a television as a noise source follow B.4.
+N-STE21,partly,CS-16;G14 rules 1 and 2;4.4;2.5.5,No skip stands in the street (4.4) and none is listed as a body-size hiding place.,G14,data,content,"Carrying (CS-16), putting down where nothing is listed (G14 r2) and the patrol's finding (2.5.5) trace."
+N-STE22,partly,GV-01 (GV7);CS-16;2.2.5,Whether a loaded car sitting lower is a give-away a watcher catches is unstated.,G13,loops,content,GV7 says a loaded car sits lower; the body slot and boot search are stated.
+N-STE23,partly,CS-12;CS-16;2.5.5,Whether a passer-by reads a slumped man as asleep or as a body found is unstated; there is no bus station.,2.5.5,rule now,build,A found unconscious man is acted on by temper (CS-12); a body is found by routine (2.5.5).
+N-STE28,partly,1.7.1;FOUNDATION B.4;1.4.2,"A prearranged visual signal as an order channel is unstated; B.4 lists talk, shout, whistle, phone and radio only.",G10,rule now,build,A lit cigarette is a light point seen far (1.4.2).
+N-STE32,well,1.6.13;1.1.6;G21 rule 4;FOUNDATION B.1,,,,,Tail by 1.1.6; a lift of a letter by 1.6.13's fixed limits (a postman in daylight with few near feels it); missed when his routine reaches for it.
+N-STE33,partly,BLUEPRINT-12 decision 22;1.1.8;OUT-08;1.4.3,"Whether roofs are set climbing places outside chases, and a slate surface's footstep reach, are unstated.",G14,rule now,build,Decision 22 bars roof routes for chases only.
+N-STE36,partly,1.2.10;FOUNDATION B.4 light inside a car;2.6.1,Hiding in a car's back seat and police radio traffic as heard words are unstated.,G14,rule now,build,Forcing a parked car (1.2.10) and a dark car interior's light (B.4) are stated.
+N-STE38,partly,G14 rule 1;WI-P09;FOUNDATION B.4,"Frank hiding inside furniture, and a wardrobe door's creak as a noise, are unstated.",G14,rule now,build,Listed hiding places hold things; speech through a shut door is the 22 dB rule.
+N-STE41,partly,1.2.10 GV8;2.2.4 GV1;1.4.8,"Setting off an alarm without taking the car, and whether a man on a post leaves it, are unstated.",G12,data,content,An alarm is a heard sound; hearers look by nerve (GV1).
+N-STE43,partly,FOUNDATION B.4 layer 2;1.4.2,No sweeping searchlight is a light source in the data.,G12,data,content,"Light field, timing and the lit value are stated; shadow breaks sight."
+N-STE44,partly,1.4.3;G12,"Shoes off as an act, and footwear in the reach table, are unstated.",G12,data,content,Stairs creak at twice dry flags; crouch or slow walking halves reach (1.4.3).
+N-STE45,partly,GV-01 (GV7);1.2.8;G21;1.1.5,Riding hidden in another man's vehicle is unstated; a closed factory lies off the map (G21).,G14,rule now,build,Load spaces (GV7) and the driver's routine exist; a stowaway state does not.
+N-STE50,well,1.6.13;FOUNDATION B.3 L20;2.6.2;G13,,,,,"The same press plants under the lift limits (crowd of three, poor light, distracted); the planted thing keeps its history (G13); found by any search; frame row L20."
+N-STE51,well,1.6.11;G14 rules 1 and 5;FOUNDATION B.1,,,,,Casing learns who holds the key (1.6.11); a person who saw a thing put there finds it (G14 r1); a key taken or used reads G14 r5.
+N-STE52,partly,GV-01 (GV7);1.2.8;G21;1.1.5,"Riding hidden in a van to its driver's stop, and getting out unseen, are unstated.",G14,rule now,build,Same gap as N-STE45.
+W-Q075,well,G18;1.6.14;2.17.4,,,,,"Ignition kinds, spread by room and party wall, the brigade, the seat read deliberate or not, arson rows (G18 r1 to r7)."
+W-Q078,well,G17;CS-19,,,,,"Any room he can lock, one night, the boot only to carry; missed by routine; tells on release; charged as CS-19 says."
+W-Q119,well,1.6.13;G14 rule 5;FOUNDATION B.1,,,,,Lift by 1.6.13; the same press puts it back; a thing back where he keeps it before his routine reaches for it is never missed (G14 r5).
+W-Q136,well,CS-16;G14 rule 1;2.5.5;4.4,,,,,"Grave at diggable earth (40 min, trace two weeks), lock-up as body place (smelt after four days); no skip stands (4.4)."
+B-29,partly,1.3.11;G19,A bruise's colour change over days is unstated; 1.3.11 gives a bruise a day or two.,G19,loops,content,Marks as records with days are stated.
+T-FN20,well,G18;CS-22;2.5.2,,,,,Anyone inside at the setting is 1.0 on the arson rows (G18 r6); spread to the next house through a gapped party wall in 15 game minutes (r2).
+T-FN29,well,G17;C-552,,,,,"Police never give way to a held man (G17 r4, C-552); rival men may answer with force (r7)."
+T-CC04,partly,CS-20;1.1.6;FOUNDATION B.4;G10,"Whether a downed man tails Frank home, and so learns where he lives, is unstated.",G10,rule now,build,He knows only what he sees (law 1); CS-20 has him cross Frank's path within three days.
+S-06,partly,1.3.9;G19;FOUNDATION B.3;G26 label table;CS-17,"No label row for Frank losing a fight: L01 gives feared +2 for force used whatever the outcome, against G19's beaten Frank losing menace.",G26,rule now,build,The town knowing he lost (1.3.9) and greetings by reading are stated.
+K0-06,well,FOUNDATION B.4;G02;1.1.5,,,,,"Words caught only within speech range along the path, less 22 dB for a shut door; what is said comes from what the speakers hold (G02); hiding by 1.1.5."
+K1-03,well,6.7;RT-15;RT-14,,,,,Repeated lines are answered in character by temper; his patience runs out and ends the talk; the oddity is remembered (6.7).
+K1-04,well,6.7;RT-14,,,,,A typed line is read into at most one act and answered in character; very long lines are named in 6.7.
+K1-07,well,6.7;OUT-10,,,,,"Any form, another language named, is answered in character, in English, by the speaker's temper (6.7)."
+K1-08,well,6.2.8;G03;RT-07,,,,,"A claim about her own deed she knows false is a lie caught; true with no source in sight, her nerve against the word-yield line decides (6.2.8)."
+K1-09,partly,RT-14;G07;G26 label table;G08,"An insult has no label row, so how much it moves June's regard and the onlookers' reading is unstated.",G26,data,content,Insult is an RT-14 act remembered; G07's ladder and ties name who steps in.
+K1-12,partly,RT-15;3.2.8 point 4;G26 label table,"Rudeness is remembered (RT-15) but has no label row, so its later effect on her is unstated.",G26,data,content,Answered in her own words; a cold end for abuse.
+K2-01,well,2.18;G16;2.5.1,,,,,"Treater weighs a report by law dial, regard and seriousness (stab 0.7, gun 1.0); the report walks by 2.5.1's errand."
+K2-02,well,4.2.3,,,,,"Tally clerk's count next working day finds the loss, tells foreman, agent and Board; Customs acts only on two sources in its daybook."
+K2-03,partly,2.4.5;2.4.1,What Alison chooses to print is unstated; only that she prints what she holds.,G01,rule now,build,Who tells her is ordinary gossip (2.4.1).
+K2-04,well,2.7.11;FOUNDATION B.8;RT-16,,,,,"Mickey's book holds debts owed to the firm; the bank acts only on a loan row: letters at one and two missed Fridays, the part at three, never the firm."
+K2-05,well,2.4.1;G26;2.5.2;FOUNDATION B.5,,,,,Told version marks his reading; regard moves only if tied to the victim (G26 (4)); report by his law dial; his silence his own terms; religion no mechanic.
+K2-06,well,2.1.3;FOUNDATION B.8;FOUNDATION B.2,,,,,"A missed money row is an open matter: once a day the owed man takes the first move his dials meet (answer back to leave), unseen as seen."
+K2-07,partly,2.17.4;G13 rule 1;FOUNDATION B.8,"How the adjuster reads a car claim, and whether firm cars are insured (G13 r1 rebuys them; the firm pays cover), is unstated.",G13,rule now,build,2.17.4's reading order is written for premises and fires.
+K2-08,out,RULINGS 25-30 Nov world rules;4.2.3,,no town-wide events but canon's,,,"No strike exists (no event beyond canon's); no union body is modelled, the union a name in talk (4.2.3)."
+K2-10,well,FOUNDATION B.4;2.4.1;2.5.2;CR-12,,,,,"She holds words within speech range; tells by the passing test (confidence, tie, mouth) and reports by 2.5.2."
+K2-11,partly,2.17.3;G18 rule 5,How the council officer chooses an inspection over a letter is unstated; a fire brings no council visit.,2.17.3,rule now,build,"A complaint brings his letter within two game weeks: yes, no or an inspection."
+K2-12,partly,2.1.3;G07;FOUNDATION B.2,"Whether a telling about Sheila counts as a deed against her, an open matter, is unstated.",G07,rule now,build,Her own moves (2.1.3) and causes on her row to Pauline would then run.
+K3-02,out,RULINGS 25-30 Nov world rules;BLUEPRINT.md districts line,,no town-wide or district-wide events,,,No tide over Quay Street exists in the data; such an event is outside canon's dated days.
+K3-03,out,RULINGS 25-30 Nov world rules;BLUEPRINT.md districts line;FOUNDATION B.4,,no town-wide or district-wide events,,,"A power cut over the Hook is a district-wide event; B.4's light tiles could carry one, but none is in the game."
+K3-04,out,RULINGS 25-30 Nov world rules;4.2.3,,no town-wide events but canon's,,,A dock strike is no event of canon's; no union body (4.2.3).
+K3-05,partly,2.1.6;FIT-G9;1.5.3;1.2.5;FOUNDATION B.6,"How a crowded dated day (the display, Saturday's match) changes a car chase is unstated.",2.1.6,data,content,Witnesses fold by R07; only Frank's car strikes people.
+K3-06,well,2.6.9;R11;FOUNDATION B.4;2.6.10,,,,,A search reads its scope (R11); whoever is in sight in the yard is caught by the map and held by Ellis.
+K3-08,well,FOUNDATION B.8;3.2.8 points 5 and 8;3.5.6;RT-16,,,,,"Both are dated rows; the player chooses; a missed outing is a broken word that cools her, a missed due is a missed deed on its ladder."
+K3-09,well,G19;FOUNDATION B.5;2.6.10;2.6.2,,,,,"The passenger holds what he caught; reported, it is a case record; a search needs grounds an officer holds."
+K3-11,out,RULINGS 25-30 Nov world rules;4.2.3,,no town-wide events but canon's,,,A union march is no event of canon's and no union body exists; the raid alone runs by RT2-08 and the reaction chain.
+K3-12,partly,1.3.7;2.18;BLUEPRINT.md R21;G26 L15,How soon help must come for a dying man to count as helped (20 against 55 dying) is unstated; fog is out (R21).,1.3.7,data,content,Help given with nothing asked marks generous (L15).
+K4-01,well,1.3.9;1.3.7;1.3.11;RT2-13,,,,,"Cost by who beat him, said within 60 real s; body shows state; marks last days; hospital days not money."
+K4-02,well,FOUNDATION A.1 law 6;3.5.6;7.18;G25,,,,,A failed step continues; three keys to every lock; another way within a game day (FF-06); the fail line said by a person.
+K4-04,well,2.11.2;WI-P06,,,,,A turned man shows at least one sign first; Ron passes signs in words; each man's pressure and regard are his own.
+K4-06,well,FOUNDATION B.8;3.5.6;RT-16,,,,,"Windows not minutes (2 game hours); after the due, a missed deed and late count; a week late is a second missed due on the kind's ladder."
+K4-07,well,FOUNDATION B.3 rule 4;2.4.2;canon moat,,,,,First-hand marks never fade; told marks halve over two quiet weeks; memory is never wiped.
+K4-08,well,RT2-06;WI-P01;3.2.8 points 9 and 10;R08,,,,,"She leaves the firm after three put-off counts and returns by WI-P01; courting ends in person or by letter, one second chance; the cause is said."
+K4-09,out,RULINGS 25-30 Nov world rules;2.7.11;RT2-06,,"the bank takes parts, never the firm",,,"Premise ruled out; the bank takes a car, licence or front with a way back, and the firm's floor stands."
+K4-11,well,1.3.9;WI-P11,,,,,"A stay is a wait that stops for carriers coming to the ward; visits as a scene; he may leave on his feet, hurt showing."
+K4-12,well,7.18 rule 1;3.5.6;G07;G26 L11,,,,,The card lapses into its fail line said within a day; another way within a game day; Ron's regard by the labels.
+K5-01,partly,3.1.7 rule 2;FOUNDATION B.8,How a carrier's routine yields to a card's place and hour is unstated.,3.1.7 rule 2,rule now,build,A card's hour is a preference inside its window; appointment rows add a stop.
+K5-04,well,3.1.7 rules 3 and 4;2.14.2,,,,,"Fallback, second fallback, then lapse into its fail line within a game day."
+K5-05,well,FOUNDATION B.6;RT2-10,,,,,Past six watchers crowd cover thins; the rest fold into one version held by at most three promoted faces; crowd_seen kept.
+K5-08,partly,G26 (4);label-table.json;temper model,No label row for an insult; the step (0.05 x labels) and the table are set by the people pass in temper_sim.,G26,data,content,Where the number lives is stated; the insult's value is not.
+K5-09,well,FOUNDATION B.7;R18,,,,,"Same-step events resolve by system, then person id, then deed id."
+K5-10,partly,3.1.7 rule 2;FOUNDATION B.8,No check or rule settles a carrier's routine against a card's place; same gap as K5-01.,3.1.7 rule 2,rule now,build,"The card lint checks conditions, not routines."
+K5-11,well,7.8;FOUNDATION A.1 law 5;FOUNDATION B.7,,,,,"The save holds every held fact; a load restores that state, so talk after the save never happened."
+K5-12,partly,2.15.1;2.15.2;3.4.1;3.4.3,"Dispatch when no cab is free, or many fares wait, is unstated.",G20,rule now,build,Drivers' fares are weekly sums; Frank's fares come one by one from Pauline.
+K6-03,well,FOUNDATION A.1 law 6;R08;2.4.4,,,,,Every failure is said to Frank by a person who holds the cause and kept in the Ledger.
+K6-07,well,G28;7.2;7.6,,,,,"Pacing contract: a change on the board every four real hours, an evening's job, fallout and new face; measured by the panel."
+K6-10,well,6.2;6.9;G25;3.1.7 rule 1,,,,,Leads come as people's suggestions and Ledger lines; three route leads per card; directions from people.
+K6-11,well,3.6.8;6.7;RULINGS speech line,,,,,"Suggested lines and the act menu give every act without typing; the typing box freezes timers; microphone later, in the loops."
+K6-12,well,G31;3.1.4;3.1.5,,,,,"The close reads the state, up to five voices by depth of tie; signs before."

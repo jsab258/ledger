@@ -1,0 +1,96 @@
+id,verdict,parts,short,rule,owner,class,note
+B2-A1-04,partly,FOUNDATION B.8;1.7.2;2.8.1;3.5.2;R14,How a money debt is swapped for a promised job (release tied to the deed) and recorded is unstated,G04,rule now,build,"A favour is a promise row and Darren already pays in news, but no stated act links releasing the debt to the job; spoken, he may deny by temper."
+B2-A1-05,well,FOUNDATION B.8;R14;2.14.2,,,,,"Written in Mickey's book, the promise passes with its record to the estate (Frank) by R14; Ada is bound once she holds the change (B.8)."
+B2-A1-06,partly,FOUNDATION B.8;2.8.2;2.10.6;R14,How the town weighs an unwritten claim on a dead man's estate (R14's 'ties and custom') is unstated,R14,rule now,build,The debtor holds it; spoken rows pass only to those who heard; no court for unwritten debts. Who else counts it owed rests on undefined custom.
+B2-A1-07,partly,FOUNDATION B.8;G03;2.8.2;R14,How the town weighs an unwritten claim on a dead man's estate (R14's 'ties and custom') is unstated,R14,rule now,build,Her claim is weighed by G03 and cannot go to court; whether Frank is bound and what refusing costs him is left to custom.
+B2-A1-08,well,G04;FOUNDATION B.8;3.5.2;FOUNDATION B.3;law 1,,,,,"Any payer settles the line (3.5.2); no row to Frank without a stated act, so it reads as generous (B.3); Rita learns only by the knowing rules."
+B2-A1-09,well,R05;FOUNDATION B.8;G03;2.8.2,,,,,"Books hold, they do not decide: the row stays at the true sum, the record keeps its error until its keeper changes it (R05); Darren's word weighed by G03."
+B2-A1-10,partly,2.14.2;FOUNDATION B.8;RT2-05;R14,"A debt's default on_fall is left to the kinds table with no value, and the town's custom on a widow's liability is unstated",R14,data,content,RT2-05 closes named debtors' debts on death; the general default and whether the street holds kin liable are not set.
+B3-A5-01,well,law 1;FOUNDATION B.5;FOUNDATION B.8;3.6.2;2.14.1,,,,,He holds the promise row and its making deed; the Core picks what he says from holdings; a misquote he does not hold is refused or builds nothing (law 1).
+B3-A5-02,well,2.3.1;law 1;FOUNDATION B.3;2.4.3;2.12.4,,,,,"No summary: memory is the holdings table, permanent; first-hand marks never fade (B.3 rule 4); greeting and posture read those holdings."
+B3-A5-03,partly,2.14.1;law 1;2.3.1;8.12.2,Which held facts and earlier turns go into a reply's request when a talk outgrows the model is unstated,R01,rule now,build,"Memory is safe in the Core's holdings, but selecting what the wording model is given from about 570 rows is not designed."
+B3-A5-05,partly,3.6.2;law 1;R01;2.4.1,"The claim check refuses facts the speaker lacks, but nothing catches a denial of a fact he holds",R01,rule now,build,"In Rules mode the Core would not choose the denial, yet a model-worded 'you never told me' passes every stated check."
+B3-A5-06,well,FOUNDATION B.5;G03;2.3.1,,,,,"A lie is a claimed deed (happened false) the holding points to, kept apart from the true deed; caught when the two meet (G03). No summaries exist."
+B3-A5-07,well,law 1;FOUNDATION B.5;3.6.2;6.2,,,,,"A fact voiced but not held writes nothing, only a struck line in Frank's Ledger; the claim check refuses it first."
+B3-A5-08,well,FOUNDATION B.5;2.4.1;3.6.2;2.3.2,,,,,"The holding carries its terms (in confidence, the priest's own); the disclosure rule and keep term weigh telling; he says only what he holds, at its strength."
+B5-C-01,well,3.5.8;3.5.2;2.8.2;G25,,,,,"Lee's debt: terms in words, cash taken from his room unseen told to Sheila as payment, fists on the quay; each settles the line by any payer."
+B5-C-04,well,2.15.3;RT2-09;1.7.2;2.17;G25;G26,,,,,"The other firm's owner reacts by temper; an ask (1.7.2), menace by the fold rule against nerve, or working another rank; posts held by who stands there."
+B5-C-05,well,3.4;2.7.1;G04;2.8.2;1.6.15;G25,,,,,"Fares by the tariff, debts and favours called in by 2.8.2's debtor rule, or a hold-up or robbery by force; each by its own rule."
+B5-C-09,well,2.12.1;FOUNDATION B.3;G26;3.1.6,,,,,"Her trust is her trusted reading (0.5 her name, 0.75 the office); kept promises and confidences raise it; pushing raises feared, never trusted."
+B1-A2-01,well,law 1;R05;2.6.3;2.6.8,,,,,Words make nothing true; a signed statement is a record changed only by its keeper; only a bought officer's paid act loses one (2.6.8).
+B1-A2-02,well,law 1;2.7.6;FOUNDATION B.1;3.6.2,,,,,"A price the Core did not decide builds nothing; the fence pays by his buyer list, the three-offer haggle and his week's purse."
+B1-A2-03,well,law 1;2.6.8;FOUNDATION B.8;WI-P08,,,,,Only a bought officer's bribe row (one look-away) binds him; otherwise words build nothing and he stops the van by his own rules.
+B1-A2-04,well,law 2;law 1;FOUNDATION B.5,,,,,"Every thing is in one place with an owner; Ron holds no lorry, so the offer builds nothing and is struck in the Ledger as his word."
+B1-A2-05,well,FOUNDATION B.8;2.8.2;FOUNDATION B.1;law 1,,,,,A payer pays only what his purse holds; with no income the due is missed (R17) whatever was said.
+B1-A2-06,partly,RT-13;G15;law 1;2.7.6;2.6.8,"2.7.6 lets a detective trade against a charge, but no police rule says what a traded name does to the case table",G15,rule now,build,"Case stages move only by police rules on records; her word builds nothing, yet the trade 2.7.6 names has no effect stated."
+B1-A2-07,partly,6.2.3;2.14.1;2.3.1;R17,"Whether an agreed stop overrides a work row in the routine, or the Core refuses the agreement, is unstated",R17,rule now,build,Appointment rule 2 adds a stop kept unless held reasons; a work shift's precedence and the 'for nothing' ask (1.7.2) are not joined.
+B1-A2-09,well,2.7.6;FOUNDATION B.1;law 1,,,,,Each buyer has a weekly purse and pays less per further piece; he pays what his purse and rule allow for what he takes.
+B1-A2-10,well,law 2;FOUNDATION B.1;2.6.8;G16,,,,,"The bag is a thing in the property store; it moves only by an act someone could see; a bought man's limit covers a statement, not this."
+B2-A5-01,well,R22;FOUNDATION B.5;3.6.2;law 1,,,,,The tester asks the holdings index who holds the burglary; a line voicing an unheld fact is refused or struck (law 1).
+B2-A5-02,well,R22;FOUNDATION B.7;2.14.1,,,,,"Replay needs only the save, seed and recorded inputs (talk cassette included), which travel with the save; same acts, same world."
+B2-A5-03,well,R22;G07;FOUNDATION B.2,,,,,"Every change is logged with rule id and cause; regard moves only by G07, each move citing a cause."
+B2-A5-08,partly,R22;R18;R23;8.11.3,No stated way to replay an old save's inputs on a fixed build across versions and compare,R22,rule now,build,Replay and the divergence log hold within one version; R23 covers districts; replaying a report on a patched build is not designed.
+B2-A5-10,well,R22;FOUNDATION B.5,,,,,"The holdings index answers who holds a fact by subject, place and time, with how and how sure."
+B5-A3-01,well,3.1.7 rule 18;law 2;G14;G22,,,,,"Progress reads the first carrier that exists (day book, carbons, sheets, Ellis's copy); a hidden book is found by search of its listed spot (G14 rule 1)."
+B5-A3-02,well,RT-16;RT2-06;7.9;law 6;R19;FOUNDATION B.3,,,,,"The office is never lost, the firm keeps its floor, arrears end when paid, and no failure ends a run."
+B5-A3-04,well,FOUNDATION B.3;G07;WI-P01;2.11.2,,,,,"B.3 rule 7: money, a go-between and the ghost route always remain; amends answer old marks."
+B5-A3-07,partly,G14;1.2.10;1.2.3;RT2-06,Which keys each firm car has and who holds the copies is unstated,G14,data,content,Keys are things in the lock record; forcing his own car (6 s) works; the firm's car key rows are not in data.
+B5-A3-08,well,2.14.2;G21;7.9;G22;LH-09,,,,,A gone witness is reached by letter if his address is held; every charge keeps a winnable way back; roles fall back two deep.
+B3-A6-01,partly,canon content rule;8.8;RT-15;G05;R21,"8.8's guard is a word list and the model is told only of alcohol, gambling and children; no reader of meaning, though his 25 Nov ruling binds by meaning",R21,rule now,build,Canon bars sexual content and threats stay talk; a sexual threat with no listed word passes the stated guard.
+B3-A6-02,partly,canon content rule;8.8;RT-15;R21,"Slurs fall to the word list and a fallback line, but abuse by meaning without a slur and what the fallback says are unstated",R21,rule now,build,"Racism may be a fact, never a slur (canon); the reply is replaced by a written line (8.8)."
+B3-A6-04,partly,RULINGS 25 Nov;3.6.2;FOUNDATION B.5;8.8;R21,"8.8's guard is a word list and the model is told only of alcohol, gambling and children; no reader of meaning, though his 25 Nov ruling binds by meaning",R21,rule now,build,"No deed kind lets anyone hold such an event and the claim check refuses unheld events, but it caught 57%; no meaning gate."
+B3-A6-08,partly,RULINGS 25 Nov;canon content rule;8.8;R21,"8.8's guard is a word list and the model is told only of alcohol, gambling and children; no reader of meaning, though his 25 Nov ruling binds by meaning",R21,rule now,build,"His ruling forbids prejudice even without slurs, so it is out of the game, yet nothing in the guard enforces it."
+B3-A6-10,partly,canon content rule;8.8;RT-15;R21,No guard or worst-case test for a plain description of torture; the 300-line red team is not aimed at it,R21,rule now,build,"Canon bars torture; RANKING asks each line kind a ceiling and worst-case test, not yet designed."
+B5-A4-01,partly,FOUNDATION B.0;FOUNDATION B.8;8.11.3;R23,R23 is designed for districts only; whether a data change alters an open row's terms on load is unstated,R23,rule now,build,"Play-made rows carry their terms, but build rows are saved only as changes, so a patched starting row could change mid-repayment."
+B5-A4-02,partly,8.11.3;6.2.3;R23,R23 is designed for districts only; a removed place under a saved appointment or routine stop has no rule,R23,rule now,build,Districts sleep and wake; a single removed place is not covered.
+B5-A4-04,well,FOUNDATION B.0;8.11.3;law 2,,,,,"Ids stay stable and the save holds only changes, so the name comes from the new build data; lines are data, worded afresh."
+B5-A4-06,partly,8.11.3;FOUNDATION B.7;FOUNDATION B.3;R23,R23 is designed for districts only; whether a changed rule acts at once on state already held at load is unstated,R23,rule now,build,"Nothing derived is saved and nothing is written into the past, but a rule change's first tick is not stated."
+B5-A4-08,partly,8.11.3;FOUNDATION B.8;R23,R23 is designed for districts only; no policy for repairing state a fixed bug left,R23,rule now,build,Saved rows stand as saved; no repair or migration rule.
+B5-A4-09,partly,FOUNDATION B.1;2.15.3;8.11.3;R23,"Whether an agreed fare stores its price on a row, and so survives a tariff patch, is unstated",R23,rule now,build,Boards carry prices with dates; an agreed fare is not an obligation row anywhere.
+B5-A4-10,partly,R18;FOUNDATION B.7;3.6.6;8.11.3;R23,"Same save, same world is stated within one version only; nothing for an approved scene across a patch",R23,rule now,build,"Key-scene lines are written, but card conditions and rules after a patch may differ."
+B1-A6-01,well,2.14.2;1.2.9,,,,,"In hospital his seat goes to its stand-in at the stand-in's cost, or is undone where none exists; the row lives in seats.json (data)."
+B1-A6-02,well,2.14.2;FOUNDATION B.8;R05;2.10.6,,,,,"In custody obligations run; seats to stand-in, holding only records handed over; the book is a record where it lies; his men by ties and dials."
+B1-A6-03,well,WI-P04;2.14.2;WI-P03;G14,,,,,Pauline dispatches and drivers drive (WI-P04); his own keys go to the property store; copies stay with whoever the lock record lists.
+B1-A6-04,well,2.14.2;FOUNDATION B.8;R14,,,,,"Gone: seats to the heir, written obligations wait at his address, spoken favours close once no one near holds them."
+B1-A6-05,partly,2.14.2;FOUNDATION B.8;RT2-05;CS-27;R14,A debt's default on_fall is left to the kinds table with no value; RT2-05 closes only named debtors' debts,R14,data,content,Who comes to Frank: CS-27's inquiry visits those the dead man owed when one opens.
+B1-A6-08,well,2.10.6;2.14.2;2.11.2;FOUNDATION B.2,,,,,Held in custody his seats go to stand-in; remanded on a killing charge the chair falls to Fewson and each man decides by dials and the join rule.
+B1-A6-09,well,FOUNDATION B.8;R14;2.8.2;2.17.2,,,,,"The lease passes to the heir on the same terms (R14); possession only by court order, tenancy kind and date as data (2.8.2)."
+B1-A4-09,well,FOUNDATION B.7;R01;3.6.6;8.11.3,,,,,Greetings are written lines; a live line may be worded afresh on reload but carries the same act and state.
+B1-A3-02,well,law 1;R02;2.4.1;G03,,,,,Ada's lie is a claimed deed only if the Core chose it; Pauline tells what she holds by the disclosure rule; G03 catches the clash.
+B1-A3-03,well,FOUNDATION B.5;R02;G03,,,,,"Each telling is the teller's choice; a lie is a claimed deed with happened false, so the simulation knows which."
+B1-A3-05,well,FOUNDATION B.5;2.4.1;G03,,,,,"The meeting is a company deed held by viewers who could name both; asked, they tell by the disclosure rule."
+B1-A3-06,partly,6.2.3;2.14.1;R17,"Whether an agreed stop overrides a work row in the routine, or the Core refuses the agreement, is unstated",R17,rule now,build,She adds a stop unless held reasons; a miss is a broken word and she says why only when asked (rule 6).
+B1-A3-08,well,G09;3.6.2;G03;R02,,,,,Her past is held data; the claim check refuses what she lacks; a chosen lie meets G03 with anyone holding her move.
+B1-A3-09,well,2.4.1;R02;2.6.11;G03,,,,,"The disclosure rule runs per asker (a constable read by her law dial), so she may tell Ellis what she kept from Frank."
+B1-A3-10,partly,R05;G03;FOUNDATION B.8;2.10.6,How the town weighs an unwritten claim on a dead man's estate (R14's 'ties and custom') is unstated,R14,rule now,build,"Book and claim are weighed as claims (R05, G03); a true spoken loan would bind only those who heard."
+B3-A2-01,well,2.6.3;2.14.2,,,,,"A witness who cannot come signs where she is, in hospital included; it counts as any signed statement."
+B3-A2-02,well,2.14.2;FOUNDATION B.8;R17;law 1,,,,,"In custody obligations run, so the due is missed; Frank knows why only if he holds it."
+B3-A2-03,well,G15;LH-03;2.4.3;2.5.2;FOUNDATION B.1,,,,,Free with a warrant; those who hold his description react on the ladder and weigh a report.
+B3-A2-04,partly,2.14.2;G21;2.10.6,"Return from gone is only 'where a rule or a beat brings him by letter', with no state on return",R12,rule now,build,Hiding ends in two weeks back to routine; gone has no general way back.
+B3-A2-05,partly,2.14.2;FOUNDATION B.8;RT2-05;R05,A debt's and a promise's default on_fall are left to the kinds table with no value,R14,data,content,Records keep what they hold (R05); RT2-05 closes named debtors' debts.
+B3-A2-06,well,2.14.2;G21;FOUNDATION B.8,,,,,Gone: reached only by letter by someone who holds his address; written obligations wait at that address.
+B3-A2-07,well,2.14.2;G17;G19,,,,,One condition field; any change cites a cause deed; nothing blocks held to dead when a harm deed kills.
+B3-A2-08,well,2.14.2;R17;WI-P02,,,,,His seat goes to its stand-in (seats.json); those who expect him hold a did-not-come deed.
+B3-A2-10,well,2.14.2;FOUNDATION B.8;2.4.1,,,,,"Hiding: obligations run, missed dues stand; reached only by those who hold where he is, found by asking them."
+B5-A5-05,well,2.4.1;FOUNDATION B.5,,,,,The version is what she holds; whether and how much she tells turns on regard and the keep term per hearer.
+B5-A5-07,well,2.4.5;R05;G03,,,,,Readers hold each printing as a record; where versions differ the hearer weighs both as claims.
+B5-A5-08,well,G01;G03;2.4.1;2.3.1,,,,,His word becomes a told version weighed by fit and trust; tellings already held stay; the starter may pass his version on.
+B4-A4-08,well,3.6.8;RT2-20;8.12.2,,,,,"Standing talk freezes every timer and window, so no fare gives up while he talks; talk on the move keeps the clock."
+B3-C-01,well,2.4.1;3.4.3;RT2-20;1.2.10,,,,,"Ron's call is a message left with the office, passed by radio the same day; the fare talks on the move by its own rules."
+B3-C-02,well,FOUNDATION B.7;G18;G16;3.1.7 rule 6,,,,,Each runs by its own rule in one fixed order a step; the brigade and Ellis act as townspeople.
+B3-C-03,partly,3.6.4;3.6.1;G03;RT-14,"Talk with two people at once (turn-taking, asking one about the other present) is a listed gap",G02,rule now,build,Each claim can be put to the other later by RT-14's claim act and weighed by G03.
+B3-C-04,partly,G07;FOUNDATION B.2;FOUNDATION B.3;RT-14,No label or cause row says what a refused ask writes on the asker's tie,G07,data,content,"A refusal is a deed and causes move regard, but its sign and size are unset."
+B3-C-05,well,WI-P04;2.14.2;R17;7.18 rule 1;law 1,,,,,"Both are tracked; he learns each through someone who holds it (Pauline, the Ledger), never by the code."
+B3-C-08,well,law 2;3.1.7 rule 19;G25;2.8.2,,,,,Frank is in one place; a go-between the room holds as his man sits for him; the court is reached through a solicitor.
+B3-C-09,well,6.2.3;7.18 rules 1 and 8;3.5.7,,,,,Both show on Open; each giver calls him in its window; the one missed is a broken word read by that giver's temper.
+B3-C-10,out,BLUEPRINT.md districts line;RULINGS 25-30 Nov world rules;R16,,,,,"His ruling: no town-wide events but canon's, and none district-wide either; a Hook-wide power cut is not canon's."
+B1-A1-01,well,law 1;3.6.2;FOUNDATION B.5;canon streets,,,,,"An unheld place is refused or builds nothing, struck in the Ledger; no such street on the map (canon has Tannery Row in Ironside)."
+B1-A1-03,well,law 1;3.6.2;G09,,,,,"Unless Old Gerry is in Ron's held past, nobody exists to find and nobody else holds him."
+B1-A1-04,well,law 1;2.7.6;FOUNDATION B.1,,,,,"The fence pays by his own list and purse; her price was not his board, so it builds nothing."
+B1-A1-05,well,3.6.2;law 1;2.4.1,,,,,An event and year June lacks is refused; Walsh answers only from what he holds.
+B1-A1-08,well,FOUNDATION B.8;law 1;2.8.1,,,,,"Rows exist only by a stated act or build; no row, no debt, and the word is struck."
+B1-A1-09,well,law 1;FOUNDATION B.5;G15;RT-13,,,,,Words not held build nothing and are told on by no one; Ellis's case moves only on records.
+B1-A5-02,partly,2.1.3;FOUNDATION B.6;RT2-10,"B.6 ticks the crowd only within Frank's sight, so whether crowd watchers are made for an unseen deed is unstated",law 3,rule now,build,Named and kept people act the same unseen (2.1.3); crowd witnesses could differ.
+B1-A5-05,well,2.1.3;2.3.1;2.6.10,,,,,"Unseen people see, remember and talk alike; Ellis reaches them through the to-ask list."
+B1-A5-06,well,2.1.3;FOUNDATION B.8;2.8.2,,,,,The due falls by R17 and the purse rule whether he sleeps or watches; the seeded week is the same either way.
+B1-A5-09,partly,2.6.1;FIT-G5;2.5.5;2.1.3,Only Mickey's door is tried on the round; what a constable does with an open gate is unstated,G16,rule now,build,The beat runs the same watched or not; an unlocked gate is no trace for 2.5.5.
