@@ -2,12 +2,12 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-01 14:22 (the hourly run; the gate said GO, last Stopped 14:14)
+**Started:** 2026-12-01 15:22 (the hourly run; the gate said GO, last Stopped 14:26)
 
-**Next due:** 2026-12-02 07:00 quiet spell (advisor 424, his yes 14:08: check-ins once an hour; the gate lets one page check start each 55 minutes, each writing the hourly row; work next due: morning pictures by 07:30, n30-2 by Wed 12:00, DAILY-2026-12-02 by 19:00)
-**Row due:** hourly. Row 2026-12-01-1430-hourly (80% at 14:22, stop at 85%). Page read 14:25: verdicts after 2026-12-01T13:10 UTC none; advisors 424 and 425 acted on (DECISIONS 14:25; waiting items 14, 15), ack 2026-12-01-1430-424-425 at 14:25+01:00; open items none. Space 14:24: C 73.0 GB, F 22.1 GB. Morning pictures for 1 Dec are in.
-**Uncommitted:** nothing of this session's (advisors 424 and 425's records committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-01 14:26 (run 14:22: advisors 424 and 425 acted on: hourly check-ins held by the quiet-spell Next due line since the schedule cannot be changed from a run; waiting items 14 and 15; verdicts none new; history UNDER; nothing on the order moves before Wed 2 Dec and no fallback work over 75%)
+**Next due:** 2026-12-07 13:00 quiet spell: AT the 85% stop (90% at 15:25), all LEDGER work stops until the Monday reset (advisors 415, 419); only the hourly page check, its row and acts on his answers or the advisor (gate: one page check each 55 minutes)
+**Row due:** hourly. Row 2026-12-01-1530-hourly (90% at 15:25). Page read 15:30: verdicts after 2026-12-01T13:10 UTC none; advisor 426 acted on (RULINGS measure line, DECISIONS 15:30), ack 2026-12-01-1530-426 at 15:30+01:00; open items none. Space 14:24: C 73.0 GB, F 22.1 GB.
+**Uncommitted:** nothing of this session's (advisor 426's records committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-01 15:27 (run 15:22: advisor 426 recorded: design closed at the second sealed 40, Gemini's story reading for Monday's story round; allowance 90%, past the 85% stop, so no other work until the 7 Dec 13:00 reset)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -40,6 +40,8 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - 1 Dec 13:32-13:42: n30-5 DAILY for 1 Dec (production/research/token-audit/DAILY-2026-12-01.md), the order's waiting list item 12 (cheaper waiting runs), row 13:38; pushed 19d6b4bfd.
 - 1 Dec 14:22-14:26: advisors 424 and 425: the schedule change was refused in a scheduled run (needs a person), so the hourly pace is held by the quiet-spell Next due line; keep writing a dated "quiet" Next due line at every stop while nothing is due sooner. Gun range lab (on stage 1's code) and the unread-source list are waiting items 14 and 15.
 - 1 Dec 11:40-11:55: advisor 419: stop raised to 85% (RULINGS, RULINGS-ENFORCED, pace_line, fresh_gate; self-tests pass); FPS page read refused again (error passed on, 419 says stop there); research re-reads written, ten notes and two indexes in production/research/lane-rereads-2026-12-01/ (fetch digests only; SI 1985/1800, Code C 1985 and pre-1991 texts still unreached); NOW.md lists every open item. Ack 2026-12-01-1150-419.
+
+- 1 Dec 15:22-15:32: advisor 426: design closed (his pick '2'), RULINGS line replaced; Gemini story reading recorded; allowance 90%, the 85% stop reached.
 
 ## In flight
 - Nothing running of this session's; no helpers; no background jobs.
