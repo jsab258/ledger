@@ -150,3 +150,55 @@ None of M1 to M12 contradicts canon.md or RULINGS.md on wip, or decisions 1 to 1
 - M10 keeps canon's "no cruelty as spectacle" and is carried for his word.
 
 Should-fixes 5 to 8 are matters of wording inside the blueprint and of period plausibility, not breaches.
+
+## Re-check
+
+Verdict: FAIL. Two must-fixes remain, both opened by the settlements themselves: (A) the brute run's close now gives a reason for the business failing that C-340 and RT2-04 deny; (B) X-K03 is marked pass on G18, which has no gas and no explosion. All three first must-fixes are settled.
+
+Re-checker: Opus 5.5, a fresh session that had seen none of the work, 1 Dec 2026. I read this review, MEASURE-2026-12.md (sections 1, 2, 7, 8 and 10), STATE.md, MENDS.md, the changed step files, RECONCILED.csv and the 22 judges' CSVs, the diff from 49d36ca7 to ce9299d3, and the blueprint parts the replayed and new steps cite (2.7.9 to 2.7.11, RT2-18 with C-340, RT2-04, 3.1.4, 3.1.7 rule 20, LH-07, LH-09, G18, FOUNDATION B.3 to B.5, BLUEPRINT-06 6.2 and RT-14, BLUEPRINT-12 decisions row 3, the people and routines data). I read canon.md and RULINGS.md from wip read-only, and JAFAR-DECISIONS-28-29-NOV.md.
+
+Recomputed from the files by script:
+- Test 1's second trace: G at steps 1 and 16 only, 17 H and 2 G of 19. No "16 H and 3 G" is left anywhere.
+- Lenient owners, each taken from the judge whose lenient verdict was used (judge a where they agree): rule now 157, loops 124, data 70, story lane 55, measure 27, him 3, total 436. This matches section 2.2.
+- Owner disputes: 106 agreed shortfall rows where the judges name different owners. All 106 are marked in RECONCILED.csv with the right owner_a and owner_b, and no other row is marked.
+- Missing rows (strict 22): 5 rule now (N-ROL02, N-BUS04, N-BUS14, N-STE45, N-STE52), 3 loops with class build (N-ACC41, 43, 46), 13 loops with class content, 1 story lane. That makes 16 missing rows owned by the loops, not 18.
+
+Must-fixes still open:
+- A. Brute run, step 16 (step3/SIX-STYLES.md). It now reads "the business fails (the licence off after the killing charge's search)" on both branches. C-340 (closed 1 Dec) says a suspension lasts at most two game weeks and is never a revocation, and that RT2-04's "the licence stands" means "not revoked". RT2-18 says the licence is never lost for good. Car two stays on the board by RT2-06. So on branch a (the collapse) nothing in the trace fails the business. With no friend holding, RT2-04 then gives the Kingdom's plainer turn, not Burn Both. Fix: give the business's fall a cause by rule (for example a morning fallen, traced), or name the Kingdom's plainer turn for that branch. Then correct the summary line ("brute (Burn Both, both remand branches)") and section 4 if they change.
+- B. M10 as narrowed, and X-K03 (BLUEPRINT-01 1.3.7; step5/PAPER-CHAOS.md). The line says "an open gas tap is a fire and explosion risk by G18". G18's ignition kinds (a) to (d) need a flame put to a fuel and name no gas, and no part of the blueprint models an explosion. X-K03's own row in PAPER-CHAOS still says "G18 (fire) do not cover gas", while its after-mending row marks it pass. Its "the neighbours smell it where data gives gas a reach" has no rule or data behind it. So the scheme is marked H on a seam, and step 5's "105 of 105 after mending" does not hold. Fix: either write gas from an open tap into M10's pending text (gas as a fuel in G18's ignition, and what it does when lit and when unlit), or return X-K03 to an open seam for item 10b and make the count 104 of 105 in step 5, section 6 and the summary.
+
+The first review's items:
+- Must-fix 1: settled. 17 H and 2 G in COMBINATION-TESTS.md and in section 1.
+- Must-fix 2: settled. The column matches my recount, and section 2.1 now states the method.
+- Must-fix 3: settled. Walked again against 2.7.11, C-340 and RT2-04:
+  - the loan names the fourth car as its security, as 2.7.11 allows, and the lease is bought with book money (2.7.9, 2.7.10);
+  - 16, 23 and 30 November 1990 are Fridays;
+  - the two misses bring the bank's letter and its solicitor's letter (late 1 and late 2);
+  - the books open at five on Friday 30 November, so the third miss (7 December) does fall after the close;
+  - one fallen morning fails the business while the licence stands and a car is on the board, and seam 9 still arises.
+  - Nit: C-340 dates the fortnight from Friday 16 November, while the trace and section 10 start it on the 17th. Either is inside the fortnight.
+  - "The book is short" is a state the trace asserts, and it is plausible with no fares (RT2-18: no bookings), so it is not a special case.
+- Should-fix 1: partly settled. The reading is now stated ("first rule named"). On that reading W-Q058's "G13 rule 4" counts under G13, which makes G13 16, not 15. The "30 more" is right only if that row is merged in this way, so the list is not yet consistent with its own reading.
+- Should-fix 2: settled. The convention is stated, and the 106 rows are marked and given to 10b.
+- Should-fix 3: settled. The five, the three and N-ROL02's split all match the CSV.
+- Should-fix 4: settled. Section 1 and run 6 both say it.
+- Should-fix 5: settled. "Never forgiven" is gone, and the mark is forgiven only by B.3 rule 5 (amends, then two quiet weeks). This is within decision 3 ("the heaviest deed").
+- Should-fix 6: settled. The same cap applies to typed and built promises, and anything above it is always disbelieved by G03. This is at parity, as advisor 399 asks ("free wording adds colour, never power").
+- Should-fix 7: settled. The pairs are named (an unattached man and an unattached woman, both adults), which matches advisor 383's "unattached" and decision 8, and the line says it widens nothing for Frank. Craig and Danny have no spouse row in data, so test 1 and its boss variant still run under it.
+- Should-fix 8: partly settled. The poison-gas claim is gone and the period fact is marked unverified. But no research-list row exists for it ("for the research list" points nowhere), and the narrowing opened must-fix B.
+- Should-fix 9: settled. Step 14 says decision 4 is read by analogy and names G10 (3).
+- Should-fix 10: settled. The new lines sit inside FOUNDATION B.4 and B.5, under 6.2 point 7 and in BLUEPRINT-12 decisions row 3, and they carry no new rule. MENDS and section 7 agree on M2, M3, M8, M10 and M11. Nits remain:
+  - section 7 leaves out M5's pointer at G15;
+  - MENDS names 3.1.4 for M7, but the chapter has no M7 line under 3.1.4 (only under RT2-04).
+- Should-fix 11: partly settled.
+  - Brute: both branches are traced, but step 16 is must-fix A. On branch b the dates put the trial at or before the books' opening (remand before 16 Nov, committal on the eighth remand day, trial a game week later), so "a guilty verdict later" may come before the close. Rule 20 still carries the choice either way.
+  - Schemer: its close is named, the Kingdom's plainer turn, but the reason given does not meet RT2-04's test. The talker at the caff and Terry are not among the principals (3.2.1). RT2-04 needs three of the nine, and a paid rumour or a lean on a witness is not one of the rackets RT2-04 and decision 9 mean. The plainer turn still follows by rule, because Danny's name is given at five and the best turn needs "nobody given to Ellis". Cite that instead.
+- Should-fix 12: settled. The boss variant reads M1, G12, 1.3.8 and 2.10.5 with no special case. Danny's company at night is read from his routine's "holding court" at the snooker hall, which is a fair reading.
+- Should-fix 13: settled as a pointer (DESIGN-QUEUE 10b), but the number is wrong. There are 16 missing rows owned by the loops, not 18 (my review's slip, copied into MEASURE sections 2.3, 8 and 10 and the 10b row). Correct it to 16.
+- Should-fix 14: recorded, no change needed.
+
+The changed mends against canon, RULINGS and his decisions:
+- M1, M3 and M8 contradict none of them (advisor 383 and 389, decision 3, advisor 399).
+- M10 keeps canon's "no cruelty as spectacle" and stays pending his word under violence and menace.
+- The written pointers add no rule.
+- No em-dashes, italics or American spellings in the changed lines, and the content rule is kept.
