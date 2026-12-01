@@ -75,3 +75,14 @@ The book is faithful in the main, the numbers reproduce, the six gap rules hold 
 | N-ROL10 | cand. wash | agree | dispose washes blood only |
 | N-DET19 | cand. forge | disagree | papers bought from a forger, then send |
 | N-STE19 | out | agree | 1.1.8: no free climbing |
+
+## Re-check (commit 1be0a021)
+
+Final verdict: FAIL, one remaining must-fix, a one-line edit.
+
+- Must-fix 1, done. BUILD-PLAN section 1 now separates candidate (counted) from out (ruled out or too far from the game). recount.py gives a third reading without candidates and reproduces RECOUNT.txt exactly; the evidence file's 1,456 and 1,440 match it (1,512 less 56 and 72).
+- Must-fix 2, done. A new stage 1 core row, enter (a line in the fare book or debt book: true, false or blank; a planted entry when false), in VERB-BOOK.md and verbs.json (65 rows, 50 core). It is in the core list, N01 and the schemer's style. B2-A1-09 is now holds by it.
+- Must-fix 3, half done. The knock row now cites WI-P09's knock follow-up and says it comes into stage 1. But the follow-up itself, in BLUEPRINT-02 WI-P09, still ends "Stage 2 (S12, S22)", so the part disagrees with the book. **Remaining must-fix:** change that stage to stage 1 (S03's doors, then S12 and S22), so the part and the book agree.
+- Should-fixes, done. The lift row now covers planting. Forge a paper, prop up a person, plant on a person and keep books are settled holds in reconcile.py, each with its reason at source (1,550 holds, 62 candidate, 13 out). crouch is on B and coat on A held at the peg, so neither clashes with guard or grab. The evidence file's list of missed acts is complete.
+- New nit: the enter row and the core list cite "S18", which means SYSTEMS-THE-STORY-NEEDS S18, not story S18. Write it out in full.
+- Second re-check: the BLUEPRINT-02 WI-P09 knock follow-up now reads Stage 1 (S03's doors and stage 1's door lines), then S12 and S22, which agrees with the book. Final verdict: PASS, no must-fix left. One nit remains: VERB-BOOK.md's Counts paragraph still has a bare "the line in the book, S18".

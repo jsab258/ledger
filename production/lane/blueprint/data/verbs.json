@@ -1280,7 +1280,7 @@
    "stage": 1,
    "core": true,
    "status": "designed",
-   "source": "BLUEPRINT-03 the line in the book (Tuesday), 3.x story needs S18; R05; found missing by the review"
+   "source": "BLUEPRINT-03 the line in the book (Tuesday), its story needs line (SYSTEMS-THE-STORY-NEEDS S18); R05; found missing by the review"
   },
   {
    "id": "write",

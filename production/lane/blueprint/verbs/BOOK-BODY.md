@@ -243,7 +243,7 @@
 
 ### write a line in a book he keeps or is handed (the fare book, the debt book): true, false or blank (stage 1 core)
 
-- Id: enter. Stage 1. Status: designed. Source: BLUEPRINT-03 the line in the book (Tuesday), 3.x story needs S18; R05; found missing by the review.
+- Id: enter. Stage 1. Status: designed. Source: BLUEPRINT-03 the line in the book (Tuesday), its story needs line (SYSTEMS-THE-STORY-NEEDS S18); R05; found missing by the review.
 - Input: pad A at the open book with the pen; the line built from the act menu (a fare: who, where, how much); keys E at the book; talk: typed words read as the line's content, never as power.
 - Takes: a book (a record, R05); the nouns of the line. Needs: the book in reach and open.
 - Animation family: read set (writing) (authored one-body; Unreal band cheap).
