@@ -14,3 +14,4 @@ Brief: the advisor's q10c brief (verb book and premise pass). Steps: 0 queue row
 - [x] 5 six gaps closed at the rule (verbs/six_gaps.py): WI-P09 (a threat in the room), 2.7.2 (the owner and his own tin), LH-09 (a paid or pressed witness), 1.7.2 (a send meeting a stronger third party), G12 (power cut causes and effects), RT2-20 (a talk cut by a fight).
 - [ ] 6 re-count and sealed blind 40; evidence; reviewer.
 - [x] 6a re-count (questions/premise-2026-12/recount.py, RECOUNT.txt): 14 premise-out of 1,706; the measure's figures barely move (strict missing 2.2% to 2.1%; blind sets unchanged but 10b2's BQ15). Next: the sealed blind 40 (writer then two judges in /home/claude/blind40/, outside any scratchpad).
+- [x] 6b sealed blind 40: strict 7.5%, lenient 2.5%, no premise-out; evidence PREMISE-PASS-2026-12.md written. Next: fresh Opus reviewer (random 40 premise verdicts at source), fixes, tick, end row.
