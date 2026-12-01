@@ -1,6 +1,6 @@
 # LEDGER: the story, as it stands on 1 December 2026
 
-A fifteen-minute read. Everything here is in the story as it is now written; nothing is new. At the end, how three fresh AI readers scored it today, weaknesses first.
+A fifteen-minute read. Everything here is in the story as it is now written; nothing is new. At the end, how fresh AI readers scored it today (three, after three earlier ones on a first draft of the summary), weaknesses first.
 
 ## Frank, and what he wants
 
@@ -146,6 +146,6 @@ From the Landing, at the infirmary door, with the old man who has stood at the l
 
 1. Weakest: there is nothing left for the player to work out (mystery 3.3, against L.A. Noire's 8.7; the earlier version of the story had 8.0 here, and this version lost it); the turn is seen coming (Ron's name in the red book, Danny taking car two at the end); and the humour, Frank as a lead and Danny as an opponent each sit one to two points behind the best game for that.
 2. Called boring: the tax inspector's five mornings in the last week, by all six readers as a checklist risk, and week six's three fetch jobs by three of them.
-3. Strongest, by all three readers: Ron and the driving lessons, lines planted early that pay off late, and early choices that return and decide the ending; no reader would stop caring at any point.
+3. Strongest, by all three readers: Ron and Frank's bond, lines planted early that pay off late, and early choices that return and decide the ending; no reader would stop caring at any point.
 4. Overall 7.4 out of 10, highest of nine and above their 7.1 for Red Dead Redemption 2; but the earlier version was also first on 21 November, by a hair (7.8 to 7.7), so this is not new standing.
-5. Trust it carefully: these readers marked most shipped games lower than the 21 November readers did, the wording of the summary moved one mark by more than two points, all of them are the same AI family that wrote the story, and this is paper, not play.
+5. Trust it carefully: these readers marked most shipped games lower than the 21 November readers did, a corrected summary, read by new readers, moved one mark by more than two points, all of them are the same AI family that wrote the story, and this is paper, not play.
