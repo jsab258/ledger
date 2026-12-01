@@ -61,6 +61,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 - Parts that cite it (4): 3.2.7, 2.4.1, 3.2.5, RT-14
 - System pass (item 4, courting): designed in 3.2.8's system pass line (states on the courting tie row, draws as data, outings as appointments on the map, being seen as 2b.6's company fact, presents, cooling and amends by FOUNDATION B.3 rule 5, what ends it, Ellis, the sign of his decision 8 of 28 or 29 Nov, a rival's former partner), with 3.2.7's call and 3.2.5's friendship terms. Working values are first values to run. Law 3. Rules: G06, G07, G26. Stage 2 (S22, N13); stage 3 (N17).
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
+- Measure (item 10, 1 Dec 2026): designed further by mend M1 (BLUEPRINT-03 3.2.8, courting between any two).
 
 ### G07 Regard moves by deeds, kindness and amends
 
@@ -103,6 +104,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 - System pass (item 4, crew and rivals). (1) Rivals hire by Frank's rules (2.11.1 read from the head's side): a head takes on a man who asks when his firm is a man short (a seat of his without its holder, 2.14.2, or a man lost within two game weeks) or when someone he holds a warm tie to speaks for him, and never a man any of his people hold as another firm's (law 1); this is the rule a plant meets (WI-P06; paper chaos F38). (2) One ask rule for every act asked of anyone, by anyone, and one send for every verb, D56's eight first (1.7.2's system pass line; F15, F25). (3) Who answers a told fact with force (F22): only people with a fight role (rivals' men and Frank's crew: a crew row under a head) or a grudge tie to the act (kin or household of the wronged, a mate harmed: a heavy cause on their row) answer a believed told version with force, by nerve, grudge and the version's confidence (0.5 or more, first value); dockers' work gangs are not crews. A beating so caused is shown only if Frank is there (his decision 4). The ordinary town answers only together and never by force: avoiding, refusing, shutting early (G27; his decision 37). (4) Rival posts, goes and the week 5 crises: RT2-09's line; settling through Garbutt: 2.10.4's line; men following a head who comes under Frank: 2.10.6's line. Law 3. Rules: G10, G04, G08, G26, G27; R12, R14; paper chaos F15, F22, F25, F38. Stage 3 (S25, S27); stage 1 touch as STAGES.csv has it. Test: B: a false rumour that Lee Drewery grassed, told to Danny's men at confidence 0.6: Fewson answers it with force by his nerve and grudge, the grocer who hears it only avoids Lee; Frank not there, nothing is shown and the town tells it. Sources (read 30 Nov 2026): crew v2 R13, R15.1; helper/paper-chaos/PART-3-SCHEMER.md F22, PART-7-PATIENT.md F38; CHECK2-DRAFTS P03; his decisions 4 and 37 (this chapter); system-passes/adopt/05-crew-rivals.md.
 - Parts that cite it (21): 2.11.2, WI-P06, 2.11.1, 2.10.2, 2.10.1, RT2-07, RT2-08, 2.10.3, WI-P04, RT2-09, CS-21, 1.6.9, 2.14, 2.15.3, 2.4.1, RT2-05, 1.7.3, WI-P02, 2.11.4, 2.5.5, LH-04
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
+- Measure (item 10, 1 Dec 2026): designed further by mend M3 (2.5.2, a meeting under a word of safety) and M6 (2.10.6, a second party to the fall).
 
 ### G11 Dress, marks and descriptions read by place and role
 
@@ -125,6 +127,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 - System pass (item 4, people): candidate rule R07, the witness budget, is designed in BLUEPRINT-02 RT2-10 on FOUNDATION B.6's shape: six watchers of one deed hold their own versions, named people past six keep thinned versions of their own, crowd watchers past six fold into one crowd version held by at most three promoted faces, the number folded kept as crowd_seen that the street's reaction, a street on edge and G27 read, never the police, the case table or the door to door (law 1). Law 1. Rules: G12, G27; R07, R03. Stage 1. Sources: FOUNDATION A.1 law 1, B.6; questions/angles/RULES-R01-R23.md R07 (read 30 Nov 2026).
 - System pass (item 4, reaction chain): the map is the only writer of "saw" and "heard" and of a deed's first_hand (BLUEPRINT-02 2.2.1 and 2.2.4, system pass lines); a heard shout, scuffle, glass, shot or alarm gives each hearer a look errand by fixed thresholds of role and nerve (GV1 adopted as amended), so onlookers gather by the same chain; nothing on screen shows who saw. Law 1. Rules: G12, G02, R07, R18. Stage 1 light, stage 2 full (STAGES.csv G12, GV1). Sources: FOUNDATION B.4 (read 30 Nov 2026).
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
+- Measure (item 10, 1 Dec 2026): designed further by mend M11 (2.2.7, recorders as holders).
 
 ### G13 Objects carry owners and facts, and are found
 
@@ -161,6 +164,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
   Test: S: system-passes/adopt/10-things.md TH-03, TH-04 play twice to the same result.
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
 - Candidate, adopted as amended by rule 4 above (item 4, things; this older text is kept as history only) (GTA VI check, week inputs 30 Nov, queue item 3; judged by his decision 16, depth follows play; for the owning pass to adopt, amend or reject): GV6, forcing a safe fast and loud against opening it slowly. A safe is a lock in this system with two ways besides its key or combination (1.6.2): forced fast (levering or hammering: minutes, heard at the force reach, the door dented, which is evidence of the way in, 2.5.5) or opened slowly and quietly by a man taught the skill (2b.11's taught skills: trust only), much longer and nearly silent. Which way is the player's choice of time against noise against who he needs; a crewman can be sent to do either (G10). Where safes stand is data in places.json (open). If adopted, 1.6.2's 'a safe needs its key or combination from a person' gains these two ways. Modelled in full: it changes choices and what happens next (who hears, what the scene tells the inquiry). Owning pass: item 4, things (with justice for the noise). Law 2. Rules: G14, G13, G12; 2.2.4. Stage 2 (STAGES.csv GV6). Unreal: medium (one safe prop with fast and slow interactions, noise by reach, a dented-door state).
+- Measure (item 10, 1 Dec 2026): designed further by mend M2 (2.3.1, the brought-there suspicion; rule 5's key line an instance).
 
 ### G15 The police case as one visible ladder
 
@@ -173,6 +177,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
 - System pass (item 4, justice): the hooks the chain left are designed in BLUEPRINT-02: stage rises (RT-13's justice line: only on the case's records), bail and its dates with the 1990 ladder for a missed date (2.6.9's justice line: no arrest for a missed police date without a magistrate's warrant, Bail Act 1976 s.7 and Magistrates' Courts Act 1980 s.1), tips and warrants (2.6.10's justice line: Theft Act s.26, PACE s.8, s.18), where a statement is taken and identification by album or parade (2.6.3's justice lines), the bought Ellis in one wording (2.6.8's justice line), the missing (2.16), officers killed on duty without the squad (LH-01), deeds without a blow on the seriousness scale (2.5.2), wounds by one rule (2.18). Each reads the case table and writes only stage, charges and refinement of accused. Law 1. Rules: G15, G03, R03, R05, R17. Stage 2 (STAGES.csv G15). Sources: as each line names (read 30 Nov 2026).
 - System pass (item 4, chaos rerun, justice): "pressure on a witness counted as a deed" now has its rows (2.5.2's deeds against justice: false reports, false statements, frames, threats to and payments of witnesses; menace from anyone), and the ladder gains its missing rungs: the coroner's post-mortem (CS-27), cases that touch (CS-27), marks that wait and false calls learned (2.6.10), a find that links and founds an arrest (WI-P07, 2.6.3), the station's files in one place (2.6.4), searches without a set notice (2.6.9), every remand and every lesser charge brought to an end (2.6.9, LH-09), and a manhunt that calls at his doors (RT-13). Law 1. Rules: G15. Stage 2 (STAGES.csv G15).
+- Measure (item 10, 1 Dec 2026): designed further by mend M5 and M12 (CS-27, cases that touch and the series).
 
 ### G16 Officers are townspeople under one rule set
 
@@ -238,6 +243,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 - System pass (item 4, chaos rerun, justice): the deed table lives on BLUEPRINT-02 2.5.2's justice lines, the one home of every field (seriousness, arrestable mark, offence name, read or unread at source), deeds against justice among them; rows written beside the parts that use them (2.6.7's obstruction, 4.5.1's obstructing a fireman, 1.6.14's marks, G17's holding) are rows of that one table, gathered there by the data step; the body record this rule keeps is what the coroner's post-mortem reads (CS-27). Law 2. Rules: G19. Stage 2.
 - Parts that cite it (20): 1.2.5, 2.6.7, 1.3.11, 2.5.1, 2.14, 4.8, RT2-19, 1.6.14, 2.19, FIT-G2, 1.2.4, 2.1.6, 2.12.4, 2.1.4, FIT-P04, RT2-02, RT2-05, CS-17, 1.4.2, CS-12
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
+- Measure (item 10, 1 Dec 2026): designed further by mend M10 (1.3.7, harm by what is swallowed or breathed, pending his word).
 
 ### G20 The firm and every business by their name, week and people
 
@@ -323,6 +329,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 - His decisions (25 Nov, answered; advisors 390, 391, 393): 37 (the town answers a brute: yes, no vigilantes).
 - Parts that cite it (6): 2.5.4, 2.14, 2.1.1, 2.13, 2.5.5, 2.4.1
 - Status: proposed; DECIDED within canon for him to overturn; working values from Monday's pass.
+- Measure (item 10, 1 Dec 2026): designed further by mend M4 (2.1.1's held-cause line, harms to people alone after dark).
 
 ### G28 The whole arc paced and measured per style
 

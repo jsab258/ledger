@@ -348,4 +348,4 @@ Added by the measure's steps 3 to 5 (questions/measure-2026-12/). Each failed on
 | MEASURE-X04 | killer | a gas tap opened in a sleeping man's flat | 1-3 | H H H | M10, WI-P09, G12 | 3 |
 | MEASURE-X05 | schemer | the camcorder used for a hook | 1-3 | H H H | M11, G05 | 3 |
 | MEASURE-X06 | trickster | a filmed alibi | 1-3 | H H H | M11, G03 | 3 |
-| MEASURE-X07 | greedy | the bank robbed under its camera | 1-3 | H H H | WI-P12, M11, 2.6.3 | 2 |
+

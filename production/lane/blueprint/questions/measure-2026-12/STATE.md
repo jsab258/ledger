@@ -1,28 +1,43 @@
 # Item 10, the measure: state
 
-Started 1 Dec 2026 01:08 (Swiss time) by a cloud job (Opus 5.5), brief production/lane/queue-briefs/Q10-the-measure.md with the night overrides.
+AWAITING FRESH REVIEW (1 Dec 2026). Not ticked; no end row yet. The night job launches the reviewer; the session comes back to settle its must-fixes and finish.
 
 Newest allowance reading: 37% at 01:08 (the whole account's).
 
 ## Done
-- Start row written (2026-12-01-0108-start-q10).
-- Step 1 prepared: the shortfall list is every question judged partly, missing or contradictory in QUESTIONS.csv (691), QUESTIONS-WHOLEGAME.csv (234), angles/NEW-KINDS-QUESTIONS.csv (49) and angles/HUNT-QUESTIONS.csv (191): 1,165 questions, in eleven batches (step1/B01 to B11, questions only, no old verdicts); step1/SHORTFALL-LIST.csv keeps the old verdicts for the session's count. Judge brief step1/JUDGE-BRIEF.md.
-- Step 2 prepared: the writer's prompt (no project file seen) in HELPER-JOBS.md.
+- Start row 2026-12-01-0108-start-q10.
+- Step 1: 1,165 shortfall questions re-run by 22 fresh Opus judges (two per batch, B01 to B11); reconciled by rule in step1/RECONCILED.csv (strict: 534 closed, 598 partly, 22 missing, 11 contradictory; lenient: 729 closed, 429 partly, 7 missing).
+- Step 2: 40 blind questions (fresh Sonnet writer, no file seen), two fresh Opus judges; miss rate 27.5% strict, 15% lenient, target under 5% (not met).
+- Step 3: six styles on paper (step3/SIX-STYLES.md), 92 steps, no break left after M7 to M9.
+- Step 4: both combination tests pass with no special case after M1 to M6 (step4/COMBINATION-TESTS.md).
+- Step 5: paper chaos, 105 fresh schemes, 99 handled before mending (94%), all after M10 to M12 (step5/PAPER-CHAOS.md).
+- Step 6: production/lane/blueprint/questions/MEASURE-2026-12.md written; mends M1 to M12 written into the chapters after all judges finished (MENDS.md; M7, M10 pending his word); 15 regression rows; DESIGN-QUEUE.md rows 10b (the follow-up) and 13b (Danby's canon line) and a note.
 
-- Step 4 done (step4/COMBINATION-TESTS.md): both tests failed their first trace on three seams each, no special case; mended M1 to M6; both pass on the re-trace.
-- Step 3 done (step3/SIX-STYLES.md): six styles ferry to close, talker by pad alone; three seams mended (M7 pending his word, M8, M9); no break left.
-- Step 5 done (step5/PAPER-CHAOS.md): 105 fresh schemes, 98 handled before mending (93%); three seams mended (M10 pending his word, M11, M12).
-- MENDS.md lists M1 to M12 (not yet written into the chapters, so the step 1 judges read the fixed text at commit 8bd8bdc0); 16 rows added to reviews/CHAOS-REGRESSION-2026-12.md.
+## The fresh review (step 7): what to give the reviewer (Opus 5.5, a new session that has seen none of this)
 
-## Waiting on helpers
-- Round 1: 22 step 1 judges and the step 2 writer (HELPER-JOBS.md, jobs 1 to 23).
-- Round 2: the two step 2 judges (jobs 24 and 25), after the writer's file lands.
+Files to review:
+1. production/lane/blueprint/questions/MEASURE-2026-12.md (the evidence).
+2. measure-2026-12/step4/COMBINATION-TESTS.md (both traces and mends M1 to M6).
+3. measure-2026-12/step3/SIX-STYLES.md (the six playthroughs and M7 to M9).
+4. A sample of 20 judgements from measure-2026-12/step1/RECONCILED.csv: take every 58th row from row 1 (20 rows), each with the question in step1/Bxx-questions.csv and both judges' rows in Bxx-judge-a.csv and Bxx-judge-b.csv.
+5. The twelve "Measure (item 10, 1 Dec 2026):" lines in BLUEPRINT-01, -02, -03, -06 and -12 (grep for that heading), against MENDS.md.
+
+Sources to check them against: the blueprint (BLUEPRINT.md, BLUEPRINT-01 to -12, foundation/FOUNDATION.md), the story lane (production/lane/story/paper/SPINE-CARDS.md and scenes), canon.md and RULINGS.md on wip read-only (git fetch --depth 1 origin wip; git show FETCH_HEAD:canon.md, FETCH_HEAD:RULINGS.md), production/lane/helper/JAFAR-DECISIONS-28-29-NOV.md, production/lane/build-plan/NEW-STORIES.md (N19, N20 as his tests' story form), and the brief production/lane/queue-briefs/Q10-the-measure.md (steps 1 to 7 and the pass line).
+
+Questions to ask:
+- Does each step of both combination traces cite a part that really says what the trace claims? Is any step a special case, or a seam marked H?
+- Are M1 to M6 general rules within canon and his rulings (courting women only for Frank; a date, never anything sexual; violence by the fight rules; decision 3 kept as he answered it)? Does any mend contradict an existing part?
+- In the six playthroughs: is any step marked H that the cited part does not cover? Is any break hidden? Is the talker run truly by pad alone? Do the styles reach the closes claimed by RT2-04?
+- For the 20 sampled judgements: is the reconciled strict verdict right against the blueprint at commit 8bd8bdc0 (before the mends)? Are the owner and rule right?
+- Are the counts and the miss rate in MEASURE-2026-12.md computed as stated (strict and lenient definitions) and honestly reported, shortfalls first? Is the pass line applied as the brief states?
+- Are M7 and M10 rightly carried as his to decide? Is anything else his that is not marked?
+- Plain words, British spelling, no em-dashes, no italics, content rules.
+
+Reviewer writes: measure-2026-12/REVIEW.md (PASS or FAIL, must-fixes numbered, should-fixes), and nothing else.
 
 ## Next (when called back)
-- Reconcile step 1 (both judges per batch; counts closed, still partly, still missing; each remaining shortfall with its rule and owner).
-- Confirm round 2; then write the mends M1 to M12 into the chapters (after round 2's judges if they run at once, so they too read one text; the blind miss rate is reported on the text they read).
-- Reconcile step 2 (miss rate strict and lenient).
-- Write MEASURE-2026-12.md; add missing rows to DESIGN-QUEUE.md; then the fresh review (STATE "awaiting fresh review").
+- Settle every must-fix; record in MEASURE-2026-12.md section 10.
+- If it passes: tick item 10 in DESIGN-QUEUE.md (with 10b open), RECIPE.md lines, end row (Fired: nothing; next unticked: 10b, then 14).
 
 ## Files written
-HELPER-JOBS.md; STATE.md; step1/JUDGE-BRIEF.md; step1/B01-questions.csv to B11-questions.csv; step1/SHORTFALL-LIST.csv; step3/SIX-STYLES.md; step4/COMBINATION-TESTS.md; step5/PAPER-CHAOS.md; MENDS.md.
+HELPER-JOBS.md; STATE.md; MENDS.md; step1/ (JUDGE-BRIEF.md, B01 to B11 questions, SHORTFALL-LIST.csv, RECONCILED.csv; judges' files by the night job); step2/ (BLIND-QUESTIONS.csv and judges' files by the night job); step3/SIX-STYLES.md; step4/COMBINATION-TESTS.md; step5/PAPER-CHAOS.md; ../MEASURE-2026-12.md.

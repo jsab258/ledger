@@ -1,0 +1,1166 @@
+batch,id,old,judge_a,judge_b,strict,lenient,agree,rule,owner,cls,short,parts
+B01,N-GTA03,partly,well,well,well,well,yes,,,,,FOUNDATION B.1;1.2.10;2.5.5;RT2-16;WI-P07
+B01,N-GTA26,partly,partly,partly,partly,partly,yes,G15,rule now,build,"Which officer answers a call, how long he stays and what leaves his beat uncovered is unstated.",2.5.1;2.6.10;1.4.8;G15;2.5.2
+B01,N-GTA27,partly,partly,partly,partly,partly,yes,G03,rule now,build,"How the station knows which box a call came from, and whether anyone asks near it, is unstated.",2.6.10;2.5.2;2.5.1;G11;G03
+B01,N-GTA31,missing,well,well,well,well,yes,,,,,G11;G13;G14 rule 2;FOUNDATION B.1;1.5.1
+B01,N-GTA32,partly,well,well,well,well,yes,,,,,RT-13;2.6.10;2.4.1;2.5.2 CR-12
+B01,N-GTA33,partly,partly,partly,partly,partly,yes,G16,data,content,No bought constable's limit covers a break-in; G16's per-deed written limits are not filled; repeat asks by greed sit beside WI-P08's refusals.,2.6.8;WI-P08;G04;G16;1.7.2;2.7.13
+B01,N-GTA39,partly,out,out,out,out,yes,,,,,decision 22;OUT-08;1.1.8
+B01,N-GTA40,partly,partly,partly,partly,partly,yes,G16,loops,content,Skips and hedges are not among the seven street places; a shove into soft cover has no stated effect.,1.3.5;RT2-02;CS-19
+B01,N-GTA50,partly,well,well,well,well,yes,,,,,1.5.3;G14;2.6.10;2.4.1;FOUNDATION B.8
+B01,N-LOC04,missing,partly,partly,partly,partly,yes,G21,loops,content,"Signing on and a benefit report reach Frank only as letters by decision 18; no letter, clerk or report path is written.",G21;decision 18;decision 19
+B01,N-LOC07,missing,partly,partly,partly,partly,yes,G21,loops,content,"Demand, reminder and bailiff exist, but no court summons step; the letters go to the flat, not Mickey's.",RT-16 system pass;decision 18;G21
+B01,N-LOC08,missing,partly,partly,partly,partly,yes,R17,loops,content,"What follows an unpaid bailiff's knock is unstated; one knock only, no return with a policeman.",RT-16 system pass;decision 18
+B01,N-NOV01,partly,well,well,well,well,yes,,,,,2.6.11;2.5.2 CR-12;LH-03;2.11.2
+B01,N-NOV02,partly,well,well,well,well,yes,,,,,2.6.11;G03;R03
+B01,N-NOV03,missing,well,well,well,well,yes,,,,,1.6.13;G13;2.6.2;2.6.10;WI-P07;2.5.2
+B01,N-NOV04,partly,partly,partly,partly,partly,yes,G05,rule now,build,No camera or developed print is a thing Frank can use; how a hook makes an officer 'drop a case' that moves only on records is unstated.,G05;RT-07;6.10 photo mode;G13
+B01,N-NOV05,partly,partly,partly,partly,partly,yes,G05,rule now,build,"No rule says what a hooked officer does against the holder (comply, retaliate, frame).",G05;LH-15;G16;G10
+B01,N-NOV17,partly,partly,partly,partly,partly,yes,G05,rule now,build,A victim choosing to tell the secret himself to defuse the hook is not a stated act.,G05;2.5.2;2.5.1
+B01,N-NOV21,partly,well,well,well,well,yes,,,,,2.5.1 (5);2.6.3;2.6.11;G03;2.5.2
+B01,N-NOV22,partly,partly,partly,partly,partly,yes,G15,rule now,build,Ellis's trade is offered only to Frank; no deal is offered to an arrested crewman.,2.6.9 Ellis's trade;2.11.2;WI-P04;G10
+B01,N-NOV23,partly,well,well,well,well,yes,,,,,WI-P03;decision 5;1.7.2;G26 (3);2.11.2;2.14.2
+B01,N-NOV32,partly,partly,partly,partly,partly,yes,G15,rule now,build,No rule for police reopening a case or reaching a witness who has moved away.,2.14.2 gone;G15;LH-09;RT2-10
+B01,N-NOV42,missing,partly,partly,partly,partly,yes,G22,story lane,content,"No councillor or his driver is cast; the frame works, the councillor seeking Frank needs a person.",1.6.13;2.6.10;G13;2.5.2;1.7.2
+B01,N-NOV45,missing,well,well,well,well,yes,,,,,G16;G03;RT-13
+B01,N-NOV46,partly,partly,partly,partly,partly,yes,G16,rule now,build,"What an honest officer does on learning a colleague is bought (report, confront, approach Frank) is unstated.",2.6.8;LH-05;LH-13;G16
+B01,N-NOV47,partly,well,well,well,well,yes,,,,,2.6.9 Ellis's trade;2.6.10;B.3 L12
+B01,N-NOV51,partly,well,well,well,well,yes,,,,,2.6.11;G03;3.4.1;1.7.2
+B01,N-NOV52,partly,well,well,well,well,yes,,,,,G13 rule 3;2.6.11;LH-03;2.6.9
+B01,N-DET03,partly,partly,partly,partly,partly,yes,G10,rule now,build,"The firm runs on its floor, but no rule makes a rival act on Frank's absence.",WI-P04;RT2-06;G10;RT2-07
+B01,N-DET10,partly,well,well,well,well,yes,,,,,2.6.10;2.4.1
+B01,N-DET12,partly,well,well,well,well,yes,,,,,2.6.11;LH-03;G13 rule 3
+B01,N-DET13,partly,partly,well,partly,well,no,G15,rule now,build,Outside the squad's week no second visit to an alibi giver is stated.,LH-04;2.6.10;2.6.11;WI-P07
+B01,N-DET17,partly,partly,partly,partly,partly,yes,G13,rule now,build,Blood group as a trace and its matching against a suspect's sample is not designed.,CS-16;G13;1.3.5
+B01,N-DET18,partly,partly,partly,partly,partly,yes,G13,data,content,Whether washing a car removes blood from a laboratory's search of an impounded car is unstated.,1.6.7;CS-30;CS-16;G13
+B01,N-DET19,missing,partly,partly,partly,partly,yes,G13,loops,content,What the pound counter checks against forged papers is unstated.,2.6.7;WI-P03;1.2.9;G13;G03
+B01,N-DET20,missing,partly,partly,partly,partly,yes,G16,rule now,build,What an officer's grudge after a dropped charge makes him do is unstated.,WI-P07 replay;G16;RT-13
+B01,N-DET21,partly,partly,partly,partly,partly,yes,G15,rule now,build,"When magistrates grant bail on a non-killing charge, and what a paid solicitor adds, is unstated.",LH-07;2.6.9;2.6.9 (4)
+B01,N-DET22,partly,partly,partly,partly,partly,yes,G15,rule now,build,"The overheard rule reads the visitor's nerve, which Frank as visitor does not have.",LH-07;2.14.2;2.4.1
+B01,N-DET25,partly,partly,partly,partly,partly,yes,G16,rule now,build,Whether an officer's regard softens his response to a small deed he sees is unstated.,G07;G16;2.6.2;2.5.2
+B01,N-DET26,partly,well,well,well,well,yes,,,,,2.4.1 held facts rule 4;2.6.1;2.6.2;G16
+B01,N-DET28,missing,partly,well,partly,well,no,G19,data,content,The deed weight for holding another's knife is not on the seriousness scale.,1.7.2;2.5.1;G12;2.5.2
+B01,N-DET31,partly,well,well,well,well,yes,,,,,2.5.1 (5);2.6.10 tips
+B01,N-DET32,missing,well,well,well,well,yes,,,,,2.6.10 tips;R06;G03
+B01,N-DET35,partly,partly,partly,partly,partly,yes,G16,rule now,build,No outside corruption inquiry outside the squad's week is designed.,LH-05;LH-08;G16
+B01,N-DET36,partly,out,out,out,out,yes,,,,,decision 25;G12
+B01,N-DET37,missing,well,well,well,well,yes,,,,,G14 rule 2;1.2.10;2.6.10;WI-P07
+B01,N-DET38,missing,partly,partly,partly,partly,yes,G03,rule now,build,Whether police watch or ask around a box used repeatedly is unstated.,2.6.10;2.5.2;G11
+B01,N-DET39,partly,well,well,well,well,yes,,,,,G10;2.6.11;WI-P04;2.6.10;WI-P07
+B01,N-DET41,missing,well,well,well,well,yes,,,,,G03;1.7.2;2.6.11
+B01,N-DET43,partly,partly,partly,partly,partly,yes,G03,loops,content,No eyesight or partial retraction state; only full take-back or poor-conditions weighting exists.,WI-P07;LH-09;2.6.9
+B01,N-DET44,missing,partly,partly,partly,partly,yes,G15,rule now,build,"G15 names observation posts with a sign in the world, but none is designed.",G15;LH-04
+B01,N-DET49,partly,well,well,well,well,yes,,,,,G11 liveries;1.4.4;2.6.10;G13 rule 3
+B01,N-DET52,partly,partly,well,partly,well,no,G15,loops,content,"Remarks at the moment of arrest, and how a non-admission like 'you'll never prove it' weighs, are unstated.",2.6.11;G16;R20
+B01,N-SCH34,partly,partly,partly,partly,partly,yes,G15,rule now,build,Police lying in wait for a tipped future deed is not designed.,2.6.10;G03;G10
+B01,N-SCH47,missing,partly,partly,partly,partly,yes,G10,story lane,content,No informant of a detective is cast; feeding chosen talk works only through G01's paid talker.,G01;G10;WI-P06;1.7.2
+B01,N-SPE24,partly,well,well,well,well,yes,,,,,CS-33;G13;G03;RT-07 system pass;2.6.10
+B01,N-SPE28,partly,well,well,well,well,yes,,,,,2.6.4;4.3.7;G11;G03
+B01,N-SPE30,partly,partly,partly,partly,partly,yes,G03,rule now,build,Whether the station holds the box and time of a call as an alibi fact is unstated.,2.5.1 (5);2.6.10;G03;RT2-19
+B01,N-SPE32,missing,partly,partly,partly,partly,yes,G16,rule now,build,No rule removes an officer from his post through station belief.,G01;G16;2.14.2
+B01,N-SPE34,partly,well,well,well,well,yes,,,,,1.7.2;G03;2.6.11
+B01,N-SPE48,missing,partly,partly,partly,partly,yes,G16,rule now,build,Whether an officer's regard changes his response to a small deed is unstated.,G14 rule 2;G07;G16
+B01,N-BRE10,missing,partly,partly,partly,partly,yes,G15,loops,content,What the desk does with a man who will not leave the counter is unstated.,2.6.4;2.6.11 outside readings;WI-P11
+B01,N-BRE28,missing,well,well,well,well,yes,,,,,G03;FOUNDATION A.1 law 1;2.6.10
+B01,N-BRE29,missing,well,well,well,well,yes,,,,,2.5.1 (5);2.6.3;2.6.11;G11
+B01,N-BRE30,partly,well,partly,partly,well,no,G19,data,content,Nothing says shouting in the street brings the police; the roof cannot be reached; how far his boasts are believed is covered.,FOUNDATION B.3;G16;OUT-08
+B01,N-BRE31,partly,well,well,well,well,yes,,,,,2.5.1 (5);2.6.10;G12
+B01,N-BRE43,partly,well,well,well,well,yes,,,,,R20;7.18 rule 10;2.6.11
+B01,N-STR06,partly,well,partly,partly,well,no,G03,rule now,build,"How a detective acts on a believed claim that another man is corrupt, in public or not, is unstated; a case moves only on records.",G03;G16;RT-13
+B01,N-STR10,partly,well,well,well,well,yes,,,,,2.5.2 justice line;2.4.1 asker as held;G03;2.17
+B01,N-STR17,partly,well,well,well,well,yes,,,,,G16 admission line;FOUNDATION A.1 law 1;2.6.3
+B01,N-STR42,partly,well,partly,partly,well,no,G19,data,content,No police box or telephone line is in the map data; only kiosks are public things with owners and mending times.,G13 rule 2;G19;BLUEPRINT-12 decision 19
+B01,N-STR49,partly,partly,well,partly,well,no,G13,story lane,content,No officer's wife is cast; recognition and the chain work for any person.,G13;FOUNDATION B.1;2.6.8;2.5.2
+B01,N-BUS16,missing,partly,partly,partly,partly,yes,G04,data,content,What a squared licensing officer changes at the hearing is unstated; his limit is not written.,2.17.3;RT2-18;2.6.8;G04
+B01,N-BUS17,missing,partly,partly,partly,partly,yes,G13,data,content,A licence disc is not a thing kind; who checks it and how a forgery shows is unwritten.,G13;G11;1.2.9
+B01,N-BUS41,partly,partly,partly,partly,partly,yes,G15,rule now,build,"A solicitor for a crewman, and its effect on his nerve or hours, is unstated.",WI-P03;WI-P04;2.11.2
+B01,N-STE25,partly,partly,well,partly,well,no,G13,rule now,build,No wipe act removes prints from a thing.,CS-16;LH-06;G13
+B01,W-Q012,partly,well,well,well,well,yes,,,,,2.6.5;2.6.8 justice line;CS-27;3.1.7 rule 6
+B01,W-Q018,partly,well,well,well,well,yes,,,,,G17;LH-01
+B01,W-Q021,partly,partly,partly,partly,partly,yes,G15,data,content,Owning up shortens hours only for a window; other deeds' hours when owned up are unstated.,2.6.4;2.6.11 outside readings
+B01,W-Q034,partly,contradictory,partly,contradictory,partly,no,G05,rule now,build,G05 lets a hook bite by stake against nerve; WI-P08 has an honest constable arrest on the spot for any threat.,G05;WI-P08;2.5.2 justice line
+B01,W-Q036,partly,partly,partly,partly,partly,yes,G16,rule now,build,"Outside the squad's week nobody leans on a bought officer, so his selling out has no trigger.",LH-05;LH-08;G16
+B01,W-Q038,partly,well,well,well,well,yes,,,,,LH-01;LH-13;2.14.2;R05
+B01,W-Q039,partly,well,well,well,well,yes,,,,,2.5.1 (5);2.5.2 deeds against justice;2.6.3;decision 24
+B01,W-Q040,missing,well,well,well,well,yes,,,,,1.6.13;G13;WI-P07;2.6.10
+B01,W-Q041,partly,well,well,well,well,yes,,,,,2.6.10 tips
+B01,W-Q042,partly,well,well,well,well,yes,,,,,2.6.4;2.5.1 (5);LH-11;WI-P11;2.6.11 outside readings
+B01,W-Q043,partly,well,well,well,well,yes,,,,,2.6.9 Ellis's trade;B.3 L12;G01
+B01,W-Q044,partly,well,well,well,well,yes,,,,,2.6.11
+B01,W-Q048,partly,partly,partly,partly,partly,yes,G15,data,content,Never twice for one deed is stated; hours and charges for two deeds at one arrest are not.,2.6.4;2.6.9
+B01,W-Q050,missing,well,well,well,well,yes,,,,,2.6.9 bail lines;7.18 rule 8;4.1.4
+B01,W-Q051,partly,well,well,well,well,yes,,,,,4.1.4;FIT-G3;RT-13;2.14.2
+B01,W-Q052,partly,partly,partly,partly,partly,yes,G15,rule now,build,How the manhunt's car and officers move minute to minute is unstated; no roadblock outside War.,2.6.5;RT-13;LH-02;LH-03;RT2-17
+B01,W-Q059,partly,well,well,well,well,yes,,,,,2.6.1;2.6.2 justice line
+B01,W-Q061,partly,partly,well,partly,well,no,G16,data,content,Ellis's home is the police station in the data; no home or off-duty routine to follow.,1.1.6;carol_ellis.json
+B01,W-Q062,missing,partly,well,partly,well,no,G16,data,content,The station is answered (counter only); Ellis's home does not exist.,2.6.4 station as a place;carol_ellis.json
+B01,W-Q063,partly,well,well,well,well,yes,,,,,WI-P08;G16
+B01,W-Q064,missing,contradictory,partly,contradictory,partly,no,G05,rule now,build,G05 lets the hook bite by stake against nerve; WI-P08 says any threat ends a bought officer's arrangement.,G05;WI-P08;2.6.8;LH-15
+B01,W-Q066,partly,well,well,well,well,yes,,,,,G03;2.6.11
+B01,W-Q067,partly,well,well,well,well,yes,,,,,2.6.11;G16 admission line;LH-06
+B01,W-Q068,missing,well,well,well,well,yes,,,,,decision 31;3.2.8;G06
+B01,W-Q069,partly,well,well,well,well,yes,,,,,LH-13;WI-P02;2.14.2;3.1.7 rule 6
+B01,W-Q070,partly,partly,contradictory,contradictory,partly,no,G16,rule now,build,2.6.8 lets Frank buy Ellis at any time from cash; the frame says only on the night between; her data still says she cannot be bought.,2.6.8;STORY-FRAME-2026-11-26 section 9;carol_ellis.json;CAST-CHANGES C2
+B01,W-Q134,partly,partly,well,partly,well,no,G13,rule now,build,Burning or washing the coat is stated; wiping a weapon is not.,G13;CS-16;1.6.7
+B01,W-Q135,contradictory,well,well,well,well,yes,,,,,2.5.5;CS-16;1.6.7;G13 rule 4;LH-06;2.16
+B01,W-Q169,partly,well,well,well,well,yes,,,,,FOUNDATION B.5;2.5.1;2.7.13;G19
+B01,W-Q174,partly,well,well,well,well,yes,,,,,2.6.9;2.6.10;WI-P07;RT2-17
+B01,W-Q187,partly,well,partly,partly,well,no,G16,loops,content,Standing in an officer's path has no deed row; following him is shadowing and repeated hails become an odd fact he holds.,2.6.1;1.1.6;2.1.3
+B01,W-Q189,partly,well,well,well,well,yes,,,,,2.6.9 Ellis's trade;2.6.10 tips;G01
+B01,W-Q203,partly,well,well,well,well,yes,,,,,G10;1.7.2;2.5.1 (5);2.6.3;decision 24;WI-P07
+B01,B-13,partly,partly,partly,partly,partly,yes,G11,loops,content,A stop needs two matching marks; what clears a man when a further mark fails is unstated.,RT2-16;G11
+B01,S-30,missing,partly,partly,partly,partly,yes,G16,rule now,build,"When an officer on a case takes a cab to ask questions, and what he asks, is unstated.",G16;3.4.1
+B01,S-35,partly,well,well,well,well,yes,,,,,2.18 justice line;G16;1.3.9;2.14.2
+B02,N-GTA36,partly,partly,partly,partly,partly,yes,G10,rule now,build,"No security van or cash run exists in the data, and how each man at Frank's side acts under pressure during a live job is unstated.",1.6.15;1.7.4;1.7.2;2.11.2;G10;data/vehicles.json
+B02,N-ROL06,partly,partly,partly,partly,partly,yes,G11,data,content,No bright shirt in Frank's wardrobe and no row reading dress at a funeral as disrespect for mourners to hold.,CS-30;3.1.7 rule 21;G08;G11;1.6.10
+B02,N-ROL12,partly,well,partly,partly,well,no,G23,loops,content,"The Sunday service has no scene, the chapel interior is undescribed and not an enterable place; sitting at the back is no knowing trigger.",4.3.6;2.1.6;RT2-03;2.12.4;BLUEPRINT-11 4.3.6
+B02,N-ROL17,missing,partly,partly,partly,partly,yes,G13,data,content,"Nothing in the world loses a wallet for Frank to find, and there is no bus station (a bus stop only).",G13;G14 rule 2;FOUNDATION B.3 L15 L16;2.4.1;data/happenings.json
+B02,N-ROL18,partly,partly,partly,partly,partly,yes,G26,data,content,"No label row reads Frank refusing a bribe, so being known as a man who cannot be bought has no mark to build from.",1.7.2;FOUNDATION B.3 label table;G26;2.4.1
+B02,N-ROL20,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;G26 label L11;2.4.1;G07;RT2-21
+B02,N-ROL22,partly,partly,partly,partly,partly,yes,G10,rule now,build,"Whether a challenged man keeps a midnight meeting and how many he brings is stated only for a man Frank beat (CS-20), not for a challenge.",6.2 2b.12 appointments;CS-20;G10 (3);1.3.8
+B02,N-ROL24,partly,well,well,well,well,yes,,,,,G26 label L05;FOUNDATION B.3 rule 2;CS-30;CS-29
+B02,N-ROL26,partly,well,well,well,well,yes,,,,,2.6.11;G03;G26 label L15;G07
+B02,N-ROL40,missing,partly,partly,partly,partly,yes,G14,data,content,Frank has no landlady and nobody's routine enters his flat; who tidies and snoops there is unstated.,4.3.2;G13;G14;G21 (4)
+B02,N-ROL48,partly,partly,well,partly,well,no,G07,data,content,"No flower seller on the map, and the dead man's debt passing to the widow is not tied to her fear.",G07;FOUNDATION B.3 rules 2 and 5;3.2.8 point 7;R14;data/places.json
+B02,N-ROL50,missing,partly,partly,partly,partly,yes,G08,rule now,build,Who comes to a gathering Frank calls and how it is read are not stated; B.2 cites the research's gathering rule without its terms.,G08;FOUNDATION B.2 gathering line;3.1.7 rule 21;G26 L15;2.4.1
+B02,N-LOC28,partly,partly,partly,partly,partly,yes,G20,rule now,build,A refused fare is not a deed the caller holds or tells; demand moves at business level only.,G20;2.7.5;2.15.3;3.4.1
+B02,N-LOC30,partly,partly,partly,partly,partly,yes,G20,story lane,content,The night fare to the Infirmary and the nurse's ask are unwritten; the Infirmary is off the map.,3.4.2;data/fares.json;2.18;WI-P11
+B02,N-LOC53,missing,partly,partly,partly,partly,yes,G12,rule now,build,"G12 names a power cut, but no rule or data makes one or darkens a terrace's lamps and windows.",G12;FOUNDATION B.4;G13 rule 2;BLUEPRINT.md districts line
+B02,N-NOV06,missing,well,well,well,well,yes,,,,,G01;2.11.2 (2);2.4.1;2.6.10;RT-13
+B02,N-NOV07,missing,well,well,well,well,yes,,,,,G01;G10;WI-P06 plant line (4);G03;2.11.2 (2)
+B02,N-NOV24,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;G26 L15;G07;2.14.2;LH-07;2.11.2
+B02,N-NOV25,missing,well,well,well,well,yes,,,,,FOUNDATION B.8;G26 L11;2.14.2;2.4.1;2.11.2
+B02,N-NOV26,partly,partly,partly,partly,partly,yes,G14,rule now,build,"A finder keeps, hands in or tells 'by temper' with no stated weighing, so the recruit's choice must be invented.",G14 rule 2;G13;2.11.1;FOUNDATION B.1
+B02,N-NOV27,partly,well,well,well,well,yes,,,,,1.7.2 ask rule;2.4.1 held facts (1);2.11.2 (4);LH-15
+B02,N-NOV28,partly,well,well,well,well,yes,,,,,WI-P06;2.11.1;2.11.2 (2);2.4.1 held facts (3);G10
+B02,N-NOV29,partly,partly,well,partly,well,no,G10,rule now,build,"His decision 3 (a peace talk used as a trap is the heaviest deed) binds 3.5.5 and 2.11.2, but neither carries it and no row gives its weight.",3.5.5;6.2 2b.12;G10;BLUEPRINT-12 decision 3;2.5.2
+B02,N-NOV30,partly,well,well,well,well,yes,,,,,WI-P13;2.10.5;CS-29;G04;G26 L11
+B02,N-NOV35,partly,well,well,well,well,yes,,,,,RT2-19;G11 voice line;6.2 2b.12;G12;2.6.10;FOUNDATION B.3 frame row
+B02,N-NOV39,partly,partly,partly,partly,partly,yes,G09,story lane,content,"No such old robber is cast, and his past and advice are unwritten.",G09;2.11.1;2b.11 taught skills;G25 (5)
+B02,N-NOV43,missing,partly,partly,partly,partly,yes,G08,rule now,build,"Courting rows exist only between Frank and a woman, so two crewmen cannot fall out over one; spite against a mate is no stated motive to tell outsiders.",FOUNDATION B.2;G08;2.4.1 disclosure rule;2.11.2 (4)
+B02,N-NOV44,partly,well,well,well,well,yes,,,,,1.7.2;RT2-19;G21 letter rule;2.6.3;2.11.2;CR-12
+B02,N-NOV49,partly,partly,well,partly,well,no,G15,rule now,build,"Remand exists only for a killing or Customs charge; what a false confession does at committal, and lasting loyalty, are unstated.",2.6.11;2.6.9;LH-07;LH-09;G07
+B02,N-SCH04,partly,well,well,well,well,yes,,,,,1.7.2 ask rule;FOUNDATION B.8 favour row;2.8.2;2.6.11;2.5.2 deeds against justice
+B02,N-SCH07,partly,partly,partly,partly,partly,yes,G10,data,content,"The other cab firm's owner and drivers are not named people in the data, so its best driver cannot be asked.",2.15.3;2.11.1 leave rule;G10;2.15.1;R17
+B02,N-SCH17,missing,partly,partly,partly,partly,yes,G08,rule now,build,"Frank as broker between two rival firms, and his cut for it, are unstated; only Garbutt brokers settlements.",2.10.5;2.10.4;faction ladder line;G10
+B02,N-SCH21,partly,well,well,well,well,yes,,,,,2.4.1 held facts (3) and (5);2.6.8;G03;G07
+B02,N-SCH22,partly,well,well,well,well,yes,,,,,G02;2.11.1;2.4.1
+B02,N-SCH23,missing,partly,partly,partly,partly,yes,G08,rule now,build,Whether the ally's men lose regard for their head when he is cheated before them is unstated; crew rows move only on harms by the head.,2.10.5;G04;2.11.2;FOUNDATION B.2
+B02,N-SCH27,partly,partly,well,partly,well,no,G01,rule now,build,"Vouch is a named send verb with no stated effect, and a third party's word about Frank's worth is not a deed that marks a reading.",1.7.2 vouch verb;G01;FOUNDATION B.3 rule 1;G26
+B02,N-SCH31,partly,well,well,well,well,yes,,,,,1.7.2 ask rule;WI-P06;G08 crew values
+B02,N-SCH32,partly,well,well,well,well,yes,,,,,G10;WI-P06 (6);2.4.1 disclosure rule;2.11.2 (2)
+B02,N-SCH33,partly,partly,partly,partly,partly,yes,G19,rule now,build,"The debt and refusal are designed, but what tampered brakes do to a car others drive is unstated, within canon's rule that a car never kills.",2.8.2;1.7.2 ask rule;G13 rule 1;1.2.4;canon car rule
+B02,N-SCH39,missing,partly,partly,partly,partly,yes,G08,rule now,build,"Pairing two men on one job is not a stated order, and ill will between them is no term in the report or telling rules.",1.7.2;FOUNDATION B.2 causes;2.5.2 report term;CR-12
+B02,N-SCH40,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;G26 L11;G07;2.4.1
+B02,N-SCH48,partly,well,well,well,well,yes,,,,,G26 label L17;L13;1.4;2.5.5;CS-27
+B02,N-SCH49,partly,well,well,well,well,yes,,,,,1.7.2 ask rule (own another's deed);FOUNDATION B.8;2.6.11;2.11.2 (1);CR-12
+B02,N-ROM01,partly,well,partly,partly,well,no,G06,story lane,content,"Only Alison and Ellis carry draws; the newsagent woman's lists are owed, and a woman without them cannot be asked.",3.2.8 points 2 to 4;G06
+B02,N-ROM02,partly,partly,partly,partly,partly,yes,G13,data,content,"Garden flowers are not owned things in the data, so taking them leaves no hot mark to notice.",3.2.8 point 7;G13;1.6.3
+B02,N-ROM03,missing,partly,well,partly,well,no,G06,data,content,"The pictures are off the map (she names a place that exists), and talking business to a crewman at an outing is no stated failed term.",3.2.8 point 5;G21;BLUEPRINT-12 decision 19
+B02,N-ROM04,partly,well,partly,partly,well,no,G06,loops,content,No outing term reads her tiring of a topic; her asking him to stop is left to live talk.,3.2.8 point 5;3.6.1
+B02,N-ROM05,partly,well,well,well,well,yes,,,,,6.2 2b.12 rules 5 and 6;3.2.8 point 8
+B02,N-ROM07,partly,well,well,well,well,yes,,,,,2.4.1 held facts (3);3.2.8 point 6;G26 L16
+B02,N-ROM08,partly,well,well,well,well,yes,,,,,G03;3.2.8 point 8;2.2.1
+B02,N-ROM09,partly,well,well,well,well,yes,,,,,G03;2.4.1;3.2.8 points 6 and 8
+B02,N-ROM10,partly,well,well,well,well,yes,,,,,3.2.5 (2);2.4.1 keep term;3.2.8 point 12
+B02,N-ROM11,missing,well,well,well,well,yes,,,,,"3.2.8 points 3, 6, 9;FOUNDATION B.3 rule 2;2.4.1"
+B02,N-ROM12,missing,partly,partly,partly,partly,yes,G06,rule now,build,No rule lets another man court or chat up a woman Frank courts; only a man with a courting or spouse row counts.,3.2.8 point 2;FOUNDATION B.2;2.11.2
+B02,N-ROM13,partly,well,well,well,well,yes,,,,,3.2.8 points 6 and 8;2.4.1 held facts (3) and (5)
+B02,N-ROM14,missing,well,well,well,well,yes,,,,,"3.2.8 points 1, 6, 8, 9;2.4.1"
+B02,N-ROM17,partly,well,well,well,well,yes,,,,,G13;1.6.3;3.2.8 point 7;2.7.6
+B02,N-ROM19,missing,out,partly,partly,out,no,G13,loops,content,She visits only and leaves before night; whether a visitor snoops and moves his hidden papers is unstated.,4.3.2 property line;G14 rule 1;G21 (4)
+B02,N-ROM20,partly,partly,partly,partly,partly,yes,G13,loops,content,"What she does with evidence of his she finds (wash it, keep quiet, tell) is only 'by temper'; washing for him is no act.",G13;G14 rule 2;3.2.8 point 12;2.5.2
+B02,N-ROM21,missing,out,out,out,out,yes,,,,,3.2.8;BLUEPRINT-12 decision 20;ruling of 25 Nov (advisor 389)
+B02,N-ROM22,partly,well,partly,partly,well,no,G06,loops,content,No rule gives her the initiative to ask a constable about him.,3.2.8 point 12;2.4.1 disclosure;G16 duty of silence
+B02,N-ROM23,partly,well,well,well,well,yes,,,,,2.14.2 seats;2.11.4;FOUNDATION B.2 forming;G07;3.2.8
+B02,N-ROM24,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 1;G26 L15 L16;CS-21;2.4.1
+B02,N-ROM26,missing,well,well,well,well,yes,,,,,G07;G26 L15 L16;1.1.4;2.4.1
+B02,N-ROM27,missing,well,well,well,well,yes,,,,,G04;G25 (2) credit follows belief;FOUNDATION B.3 rule 1;L13
+B02,N-ROM28,missing,partly,partly,partly,partly,yes,G07,data,content,"Nothing makes a neighbour fall ill beyond authored deaths, and being busy is no term in the ask rule.",2.14.2;1.7.2 ask rule;G07
+B02,N-ROM29,partly,partly,partly,partly,partly,yes,G01,story lane,content,No graveyard on the map and no wife's anniversary in any man's data.,G01;3.2.7;data/places.json
+B02,N-ROM34,partly,partly,partly,partly,partly,yes,G09,story lane,content,Mickey's oldest friend and what he holds of Mickey's debts are unwritten.,3.1.6;G09;2.4.1 disclosure rule;R02
+B02,N-ROM35,partly,partly,partly,partly,partly,yes,G10,story lane,content,"The only cousin cast (June Suddaby) is not written to ask for work, and a poor hand shows only as a stand-in's stated cost.",2.11.1;2.14.2;G10;data/people/june_suddaby.json
+B02,N-ROM42,missing,partly,partly,partly,partly,yes,G08,loops,content,"A quarrel between a crewman and his wife, and Frank calming it by sitting there, have no rule or scene.",G08;3.7;FOUNDATION B.2
+B02,N-ROM44,missing,partly,partly,partly,partly,yes,G08,loops,content,"A marriage breaking up is no tie change, and taking a side in talk is no deed with labels.",G08;G07;FOUNDATION B.2
+B02,N-ROM45,missing,partly,partly,partly,partly,yes,G08,rule now,build,"Courting rows exist only between Frank and a woman, so a crewman falling for a rival's woman has no mechanism.",FOUNDATION B.2;2.4.1 held facts (3);2.10.5;1.7.2
+B02,N-ROM46,partly,well,partly,partly,well,no,G26,data,content,"No label row marks refusing to give a man up, so the deed moves no regard or reading.",2.4.1 disclosure;G26 label table;G01;FOUNDATION B.3 rule 2
+B02,N-ROM47,partly,partly,partly,partly,partly,yes,G15,data,content,A paid solicitor is stated for Frank only; paying one for a friend is unstated.,WI-P03;2.6.4;G04
+B02,N-ROM48,partly,well,well,well,well,yes,,,,,2.14.2;LH-07;G26 L16;2.11.2 (1);2.5.2
+B02,N-ROM49,partly,partly,well,partly,well,no,G08,loops,content,Visiting hours are fixed first values; a nurse letting him stay past them is unstated.,WI-P11;2.14.2;2.18
+B02,N-ROM50,partly,well,partly,partly,well,no,G04,rule now,build,"'Look after his wife' is a vague promise with no due, so its breaking is never noticed by R17.",FOUNDATION B.8;R17;2b.12 edges;G26 L11
+B02,N-ROM51,partly,partly,partly,partly,partly,yes,G08,story lane,content,"No rival's mother is cast, and Frank's presence at a funeral has no reading as respect.",3.1.7 rule 21;G08;G10 (3);CS-17
+B02,N-ROM52,partly,partly,partly,partly,partly,yes,G08,loops,content,Teaching someone to drive is not an act; only Ron's lessons are written.,2.4.1 held facts (3) and (5);G08
+B02,N-ROM53,partly,well,partly,partly,well,no,G14,loops,content,No rule has a courted woman let herself into the office or search it.,G14 rule 5;G13 rule 3;3.2.8;4.3.2
+B02,N-ROM54,partly,partly,partly,partly,partly,yes,G04,rule now,build,A promise to give up crime is a term of abstention whose breaking deeds are not defined.,FOUNDATION B.8;G26 L11;RT-14 promise
+B02,N-ROM55,missing,partly,partly,partly,partly,yes,G07,loops,content,"Christmas Day after the close exists, but nothing in it answers a Frank left alone.",RT2-21;G31;G07
+B02,N-SPE42,partly,well,well,well,well,yes,,,,,3.2.7 (2);FOUNDATION B.2 forming;1.7.2 asked again;RT-15
+B02,N-SPE43,partly,well,well,well,well,yes,,,,,3.2.8 points 3 and 7;FOUNDATION B.3 rule 3
+B02,N-BRE18,missing,out,out,out,out,yes,,,,,3.2.8;BLUEPRINT-12 decision 20;ruling of 25 Nov (advisor 389)
+B02,N-BRE48,missing,partly,partly,partly,partly,yes,G08,loops,content,"A wake Frank convenes, and a claimed death weighed against the man standing there, have no stated rule.",G08;G03;3.1.7 rule 21
+B02,N-EXP06,missing,out,partly,partly,out,no,G21,loops,content,"There is no Polish club; the find moves to a place that exists, and the old men and their dominoes are unwritten.",G21;decision 19;2.12.3
+B02,N-BUS43,missing,well,well,well,well,yes,,,,,G26 L15;FOUNDATION B.3 rule 3;G07;2.4.1
+B02,N-BUS46,partly,partly,partly,partly,partly,yes,G08,loops,content,"No Chinese restaurant, and seating at a sit-down is unstated.",3.5.5;G21;BLUEPRINT-12 decision 19
+B02,N-BUS47,partly,partly,partly,partly,partly,yes,G08,rule now,build,"Who attends a funeral is only G08's words; B.2 cites the research's gathering rule without its terms, and no florist exists.",G08;FOUNDATION B.2 gathering line;3.1.7 rule 21
+B02,W-Q083,partly,well,well,well,well,yes,,,,,G10 (3);BLUEPRINT-12 decision 8;2.14.2;2.16;2.4.1;R17
+B02,W-Q085,missing,well,partly,partly,well,no,G10,rule now,build,"Decision 29 sets the ending, but how Frank serves in a rival's firm (its asks, his own firm) is unstated.",decision 29;G10 (1);3.1.4
+B02,W-Q120,partly,well,well,well,well,yes,,,,,G19;2.16;G16;2.5.2;LH-04;WI-P02
+B02,W-Q142,partly,well,well,well,well,yes,,,,,CS-21;RT2-14;G13
+B02,W-Q167,partly,well,well,well,well,yes,,,,,2.11.2 (1);2.4.1 disclosure rule;CR-12;R02;1.7.2 (3)
+B02,W-Q168,partly,well,well,well,well,yes,,,,,G19;WI-P01;FOUNDATION B.2 killer of kin;2.11.2 (4);CS-21
+B02,W-Q202,partly,well,well,well,well,yes,,,,,2.11.2 (1);2.5.1;2.6.3;RT-13;CR-12
+B02,W-Q216,partly,well,contradictory,contradictory,well,no,G06,him,content,"Canon still calls Philip Danby a love interest; his decision 9 and 3.2.8 make him a friend only, the canon line owed.",3.2.8;decision 9;canon Premise and cast;FOUNDATION B.3
+B02,B-48,partly,partly,well,partly,well,no,CS-20,data,content,Revenge comes 'usually within three game days'; a return weeks later with friends has no stated timing.,CS-20;FOUNDATION B.2;2.4.2
+B02,T-FN21,partly,well,well,well,well,yes,,,,,G17 rule 7;BLUEPRINT-12 decision 2;1.7.2 ask rule;LH-15;2.11.2 (4)
+B02,T-CC02,partly,well,partly,partly,well,no,G08,rule now,build,Drivers' place in a fight at the office is listed as owed; which tie kinds join a fight is unstated.,1.3.8;FOUNDATION B.2;CR-12;BLUEPRINT-11 keeper run 7
+B02,T-CC08,missing,well,well,well,well,yes,,,,,FOUNDATION B.2 shared grievance;CS-35;G10 (3);G27
+B03,N-GTA02,partly,partly,partly,partly,partly,yes,G19,rule now,build,"The time to pull a driver out, a stopped car to pull him from (no traffic lights), and traffic drivers as watchers who react are unstated.",1.2.10;2.5.3;4.5.1;CS-28;G19
+B03,N-GTA14,partly,partly,partly,partly,partly,yes,G08,rule now,build,A passer-by giving chase to a fleeing thief is unstated; stepping in covers only a hold-up or beating at the spot.,WI-P05;1.6.15;2.5.3;G08;3.7
+B03,N-GTA15,partly,well,well,well,well,yes,,,,,1.6.15;2.2.1;2.2.2;2.2.3;2.6.3;G12
+B03,N-GTA17,partly,partly,well,partly,well,no,G11,rule now,build,"A knower naming a masked Frank by his walk or build is unstated; voice works only for one who knows it; no post office (finds move, decision 19).",CS-12;1.4.4;G11;2.2.2;decision 19
+B03,N-GTA25,partly,well,well,well,well,yes,,,,,CS-33;2.6.10;2.5.2;G16
+B03,N-GTA45,partly,well,well,well,well,yes,,,,,1.1.6;2.4.1;CS-30;B.3;2.5.2
+B03,N-ROL04,partly,partly,partly,partly,partly,yes,G11,rule now,build,"How the barrier's special reads dress against role (a pass, faces he knows) is unstated; G11 states the outcome but no step-by-step rule.",G11;4.2.3;2.12.3;2.2.6;5.1.4
+B03,N-ROL14,partly,well,well,well,well,yes,,,,,G07;B.3;G26;2.4.1;places.json tea_room;decision 19
+B03,N-ROL25,partly,partly,well,partly,well,no,G10,rule now,build,Rival's men only join if asked; a man coming to Frank of his own accord because of mercy shown to his head is unstated.,G26;2.10.6;2.11.1;G07;WI-P06
+B03,N-ROL28,missing,partly,partly,partly,partly,yes,G08,loops,content,"No graveside place and no anniversary inside seven weeks; the month's mind is the one thread, its scene and the old friend's lines unwritten.",G08;G22;decision 27;decision 19
+B03,N-ROL32,missing,partly,partly,partly,partly,yes,G07,loops,content,No station; a helped stranger telling a rumour in thanks unprompted is unstated; only a small favour days later (3.7).,3.7;G07;B.3;2.4.1
+B03,N-ROL43,missing,well,well,well,well,yes,,,,,G07;B.3;2.12.4;B.1
+B03,N-ROL44,missing,partly,partly,partly,partly,yes,G08,rule now,build,Frank settling a grudge between two crewmen (a mediation act that moves their rows to each other) is unstated; amends cover only Frank's own wrongs.,G08;G07;B.2;B.3
+B03,N-ROL45,missing,missing,missing,missing,missing,yes,G11,loops,content,Mourning dress (an armband) and any reading of it are not modelled.,G11;1.6.10
+B03,N-ROL47,missing,well,well,well,well,yes,,,,,2.4.1;G23;G10;places.json caff
+B03,N-ROL49,partly,partly,partly,partly,partly,yes,G23,loops,content,Each shop's closing steps (shutters down) as visible routine work are unwritten.,G23;2.1.1;FIT-G10
+B03,N-LOC11,contradictory,out,out,out,out,yes,,,,,2.1.4;R21;RULINGS 5 Oct line
+B03,N-LOC14,missing,partly,partly,partly,partly,yes,G23,loops,content,"No milk float or knocker-up, and no milkman named who could hold who was on the corner.",G23;2.1.1
+B03,N-LOC19,partly,partly,partly,partly,partly,yes,G02,data,content,Friday crowd at Dobson's (a queue out the door) is not set in the crowd counts.,G02;2.4.1;B.4;places.json chip_shop
+B03,N-LOC23,missing,partly,partly,partly,partly,yes,G13,loops,content,"A washing line, sheets as things and a neighbour's comment are unwritten.",G13;B.1
+B03,N-LOC27,partly,partly,partly,partly,partly,yes,G20,loops,content,Late rowdy fares and Pauline striking a passenger are unwritten; the cinema is off the map.,G20;3.4.1;3.4.3;G21;G19
+B03,N-LOC34,missing,partly,partly,partly,partly,yes,G21,loops,content,No library; old papers on Mickey's death move to a place that exists and the thread is unwritten.,G21;3.1.6;decision 19;decision 27
+B03,N-LOC39,partly,well,well,well,well,yes,,,,,2.2.1;2.4.1;B.5;G02;decision 19
+B03,N-LOC43,partly,well,well,well,well,yes,,,,,1.7.2;G04;B.3;4.2.3
+B03,N-LOC46,partly,partly,partly,partly,partly,yes,G08,rule now,build,"Who attends a funeral is not a stated gathering rule, and attending carries no label row the town reads.",CS-30;3.1.7;G08;G26;2.4.1
+B03,N-LOC47,partly,missing,partly,missing,partly,no,G08,loops,content,Weddings and receptions are not modelled; the calendar names no such gathering.,G08;G30;4.3.6
+B03,N-LOC48,missing,partly,well,partly,well,no,G08,loops,content,A street collection as a gathering Frank can run door to door is unwritten; the reading of a big gift is stated.,G08;B.3;G26;1.7.2
+B03,N-LOC49,partly,well,well,well,well,yes,,,,,2.1.6;G30;B.4;G22;crowd.json
+B03,N-LOC50,missing,partly,partly,partly,partly,yes,G08,loops,content,"The lights' place, crowd and day are unset; a crowd recognising the cab and tapping the window is unwritten.",G08;decision 23;2.1.6;4.1.4
+B03,N-LOC52,partly,partly,partly,partly,partly,yes,G02,loops,content,No showroom; queue talk about money is unwritten.,G02;decision 19
+B03,N-NOV19,partly,well,well,well,well,yes,,,,,G11;B.1;GV-02;G13
+B03,N-NOV20,missing,well,well,well,well,yes,,,,,decision 24;2.6.9;WI-P07;G26;B.3
+B03,N-NOV33,partly,well,partly,partly,well,no,G15,rule now,build,A retraction after a threat is held at no weight; no rule makes the change itself a lead the detective acts on.,WI-P07;2.5.2 deeds against justice;G03
+B03,N-NOV34,partly,well,well,well,well,yes,,,,,G13;B.5;B.8;2.6.9
+B03,N-NOV41,partly,well,well,well,well,yes,,,,,2.5.2;G07;2.6.3;2.6.10
+B03,N-NOV50,partly,partly,partly,partly,partly,yes,G05,rule now,build,A holder starting a money demand on Frank without a first payment is unstated; holds are spent only at a sit-down or by telling.,G05;LH-15;WI-P07;2.5.2
+B03,N-DET04,partly,well,well,well,well,yes,,,,,2.6.3;LH-06
+B03,N-DET05,partly,well,well,well,well,yes,,,,,2.6.3;2.5.2;WI-P07;LH-09;1.7.2
+B03,N-DET06,partly,partly,partly,partly,partly,yes,G11,rule now,build,Whether a fresh haircut within the barber's week defeats the parade pick is unstated; a moustache is no mark.,GV-02;1.6.10;2.6.3;G13
+B03,N-DET11,partly,well,well,well,well,yes,,,,,2.6.10;2.5.2;2.4.1;RT-14 claim line;1.7.2
+B03,N-DET40,missing,well,well,well,well,yes,,,,,2.6.3;LH-06;WI-P07
+B03,N-DET42,partly,well,well,well,well,yes,,,,,2.6.9;LH-09;decision 15
+B03,N-DET45,partly,partly,partly,partly,partly,yes,G12,rule now,build,Police following Frank's cab in a car (outside the squad's two unmarked cars) and how he spots and loses it are unstated; 1.2.6 has no numbers.,1.2.6;LH-02;1.5.4;G15
+B03,N-DET46,missing,out,out,out,out,yes,,,,,decision 25;1.6.12;G01
+B03,N-DET47,partly,partly,partly,partly,partly,yes,G15,rule now,build,"A press appeal or photofit as a record readers match against Frank, and calls to an incident room, are unstated.",LH-02;2.4.5;G15;R05
+B03,N-SCH29,partly,partly,well,partly,well,no,G01,data,content,The report seriousness of a plain threat she overhears (not against a witness) is not on 2.5.2's scale.,G01;B.4;2.5.2;2.5.1
+B03,N-SCH36,missing,well,well,well,well,yes,,,,,G07;B.3;G26;G04
+B03,N-SCH45,partly,well,well,well,well,yes,,,,,2.11.1;2.5.2;B.8;G07
+B03,N-SPE12,partly,well,well,well,well,yes,,,,,RT2-19;1.7.2;B.4;2.5.2
+B03,N-SPE14,partly,well,well,well,well,yes,,,,,B.1;CS-33;G11
+B03,N-SPE16,partly,well,well,well,well,yes,,,,,G17;CS-19;4.1.4
+B03,N-SPE18,contradictory,partly,well,partly,well,no,G12,rule now,build,How a crowd answers a false shout of police (scattering) is unstated; the lone man left feels any lift (fewer than three near).,1.6.13;G12;2.5.3
+B03,N-SPE22,partly,well,partly,partly,well,no,G12,data,content,The light value inside a parked car at night is not set.,2.2.2;2.2.3
+B03,N-BRE05,missing,partly,partly,partly,partly,yes,G11,loops,content,Comments on absurd dress are unwritten.,G11;2.2.5
+B03,N-BRE12,partly,partly,well,partly,well,no,G13,rule now,build,Whether a carried roll is read as a body by its shape is unstated; carried loads raise what a witness catches.,1.1.4;CS-16;B.1;2.2.5
+B03,N-BRE15,partly,partly,partly,partly,partly,yes,G11,rule now,build,"A tunic from anywhere but a downed constable, and directing traffic as an act drivers obey, are unstated.",CS-33;G11;4.5.1
+B03,N-BRE16,partly,well,partly,partly,well,no,G16,rule now,build,Whether a motorist stops for a waved tunic is unstated; at the window he is within face distance and sees through it.,CS-33;2.6.7;4.5.1
+B03,N-BRE17,partly,well,well,well,well,yes,,,,,2.4.1;G01;RT-14
+B03,N-BRE37,partly,partly,well,partly,well,no,G12,rule now,build,What a household does at a midnight knock is unstated; one day's watch is short of the three-day usually-found rule.,1.1.6;1.1.7;2.4.1;B.4
+B03,N-BRE39,missing,partly,partly,partly,partly,yes,G13,loops,content,"Food on a plate is scenery, not a thing, so eating another's meal is no act; the reaction is unstated.",G01;B.1;2.4.1
+B03,N-BRE44,missing,well,well,well,well,yes,,,,,G13;G14;B.1
+B03,N-BRE45,partly,partly,partly,partly,partly,yes,G13,loops,content,A trolley as a thing and its reading on the road are unwritten.,G13;4.5.1
+B03,N-BRE46,missing,missing,partly,missing,partly,no,G23,loops,content,No rule has townspeople give Frank food or money unasked; sleeping rough in a cab is unstated.,G23;G07
+B03,N-STR05,missing,partly,partly,partly,partly,yes,G01,loops,content,A phrase of Frank's taken up by the street as a joke is unstated; small talk makes no ask deed.,G01;2.4.1
+B03,N-STR08,partly,partly,partly,partly,partly,yes,G11,rule now,build,"A postman's uniform as a thing to get, and how a household reads it at the door, are unstated.",G11;G21;R06;B.3
+B03,N-STR11,partly,partly,partly,partly,partly,yes,G11,loops,content,Reactions to a Santa costume are unwritten.,G11
+B03,N-STR13,partly,partly,partly,partly,partly,yes,G07,loops,content,Talking a thief out of a mugging and the victim's later thanks are unwritten.,G07;B.3
+B03,N-STR14,partly,partly,partly,partly,partly,yes,G08,loops,content,A funeral procession on the road and the horn read as an insult are unwritten.,1.2.11;CS-30;3.1.7;G08;B.3
+B03,N-STR20,missing,missing,missing,missing,missing,yes,G20,loops,content,"Frank owning or tying up a dog, and a dog driving trade away, are not modelled.",4.11.1;FIT-P45;G20
+B03,N-STR21,missing,partly,partly,partly,partly,yes,G04,loops,content,No busker is placed; the paid song is unwritten.,G04;1.7.2
+B03,N-STR22,missing,partly,partly,partly,partly,yes,G01,rule now,build,A speech to many hearers drawing a crowd that gathers and argues is unstated; look errands come only from shouts or scuffles.,G01;G03;B.4;G12
+B03,N-STR24,missing,out,out,out,out,yes,,,,,decision 11;G11
+B03,N-STR36,partly,partly,partly,partly,partly,yes,G03,rule now,build,Whether a report errand's target follows a false place claim the reporter holds is unstated; targets come from the map.,G03;2.5.1;RT-14 claim line
+B03,N-STR40,partly,partly,partly,partly,partly,yes,G11,rule now,build,Whether a tailored copy carries the marks that tie a coat to its owner is unstated; only a copied car livery has a rule.,G11;B.1;G13
+B03,N-STR43,partly,partly,partly,partly,partly,yes,G11,rule now,build,Standing in a role's place (the tea stall) as a claim to belong is unstated.,1.1.7;G11;4.2.3
+B03,N-STR46,contradictory,partly,well,partly,well,no,G08,rule now,build,A bystander pulling a man from the water is unstated; a conscious man climbs out alone.,4.2.4;decision 6;G08;B.4
+B03,N-STR48,partly,partly,partly,partly,partly,yes,G03,rule now,build,What a caff owner does on believing a false council notice (shutting) is unstated.,RT-14 claim line;G03;G11
+B03,N-EXP12,partly,partly,partly,partly,partly,yes,G23,loops,content,No milkman's round; lit windows mean someone is home (2.1.1).,G23;2.1.1
+B03,N-EXP21,missing,partly,partly,partly,partly,yes,G14,data,content,No water tower; a high set climbing place with a view is not named in the map data.,G14;G12;decision 19;Q19
+B03,N-EXP40,partly,partly,partly,partly,partly,yes,G02,rule now,build,Catching fragments of talk through a wall and piecing them together is unstated; beyond speech range only that talking happened.,G02;B.4;2.2.4
+B03,N-EXP46,missing,partly,partly,partly,partly,yes,G07,loops,content,A pensioner returning kindness with a gift left out is unstated; kindness plateaus within four weeks.,G07;B.3;3.7
+B03,N-STE03,partly,partly,partly,partly,partly,yes,G11,rule now,build,How a role's dress is read at a closed place (who checks) is unstated; no closed estate exists.,G11;2.2.6;decision 19
+B03,N-STE04,partly,partly,partly,partly,partly,yes,G11,rule now,build,No depot; the reading of overalls by the yard's people is unstated.,G11;2.2.6;decision 19
+B03,N-STE05,partly,partly,partly,partly,partly,yes,G11,rule now,build,How a warehouse security man reads a workman's dress and ladder is unstated.,G11;2.2.6;1.1.4
+B03,N-STE07,partly,well,partly,partly,well,no,G11,data,content,Whether a glass kiosk is out of sight and how long a change takes are not set.,GV-02;G11;DP5-C03;1.5.4
+B03,N-STE12,partly,well,well,well,well,yes,,,,,1.1.5;B.4;G02;4.2.3
+B03,N-STE16,partly,well,well,well,well,yes,,,,,B.4;G02;2.2.4
+B03,N-STE26,partly,partly,partly,partly,partly,yes,G11,data,content,Gloves indoors as a give-away is unstated; gloves are a mark only at night.,LH-06;2.2.5;1.4.4
+B03,N-STE29,partly,partly,partly,partly,partly,yes,G08,rule now,build,Who attends a funeral is not a stated gathering rule; watching is the sight map's.,CS-30;3.1.7;G08;4.3.6;2.4.1
+B03,N-STE48,missing,out,out,out,out,yes,,,,,decision 25;1.6.12
+B03,W-Q056,partly,well,well,well,well,yes,,,,,GV-02;G13;1.5.4;DP5-C03
+B03,W-Q099,contradictory,well,well,well,well,yes,,,,,2.16;2.5.2;2.5.3;2.5.4;CS-27;1.6.15
+B03,W-Q106,partly,well,well,well,well,yes,,,,,WI-P07;B.8;G04
+B03,W-Q109,partly,well,well,well,well,yes,,,,,G17;2.6.3;2.16
+B03,W-Q111,partly,well,well,well,well,yes,,,,,2.5.1;2.6.3;WI-P07
+B03,W-Q112,missing,well,well,well,well,yes,,,,,G13;2.5.1;R06
+B03,W-Q115,partly,partly,partly,partly,partly,yes,G21,rule now,build,Following a kept person who lives at the soft edge is unstated; the edge serves fares and chases only.,B.6;4.1.4;G21;FIT-G3
+B03,W-Q143,partly,well,well,well,well,yes,,,,,B.4;2.2.4
+B03,W-Q196,partly,partly,partly,partly,partly,yes,G11,rule now,build,Only the constable's tunic is designed; other dress claims (a docker's coat at a forbidden place) lack a reading rule.,G11;CS-33;2.2.6
+B03,B-02,partly,well,well,well,well,yes,,,,,GV-02;G11;2.3.2;G13
+B03,B-03,partly,partly,partly,partly,partly,yes,G12,rule now,build,That a view from behind gives height and walk but never the face is unstated; the sight test uses one chest point and no facing of the target.,G11;2.2.1;B.4;2.2.3
+B03,B-04,partly,well,partly,partly,well,no,G19,data,content,The light value under a lit shop's strip light is not on the scale.,1.4.2;2.2.3;G13 rule 2
+B03,B-05,missing,partly,partly,partly,partly,yes,G12,rule now,build,How a poor-light or rain sighting writes a wrong detail (a colour) is unstated beyond errors deterministic from light and distance.,G12;B.4;2.6.3
+B03,B-18,partly,partly,partly,partly,partly,yes,G23,loops,content,Each shopkeeper's visible routine work is unwritten.,G23;2.1.1
+B03,B-19,partly,partly,partly,partly,partly,yes,G23,rule now,build,Where an unnamed crowd member walks to when followed is unstated; level 3 people exist only in sight.,G23;2.1.2;B.6
+B03,B-20,partly,partly,partly,partly,partly,yes,G23,rule now,build,Where people shelter in rain and their return when it stops are unstated; rain halves the bands.,G23;2.1.4
+B03,B-35,contradictory,out,out,out,out,yes,,,,,2.1.4;R21;RULINGS 5 Oct line
+B03,B-43,partly,partly,partly,partly,partly,yes,G11,loops,content,Dockers challenging a stranger on the quay are unwritten.,G11;4.2.3;2.2.6
+B03,B-45,missing,missing,missing,missing,missing,yes,G11,loops,content,Standing position in a room and deference by it are not modelled.,G11;G26
+B03,B-46,partly,partly,partly,partly,partly,yes,G11,rule now,build,Service order by dress and passing unnoticed by dress have no rule; only doors by outfit (2.12.3).,G11;2.12.3
+B03,B-50,missing,partly,partly,partly,partly,yes,G23,loops,content,Cigarette ends as traces and the sweeper's routine are unwritten.,G23;B.1
+B03,T-FN03,partly,well,well,well,well,yes,,,,,G13;1.6.14;B.4;2.5.5
+B03,T-FN08,partly,well,well,well,well,yes,,,,,B.4;CS-12;2.5.2
+B03,T-CC05,partly,partly,well,partly,well,no,G26,rule now,build,Who acts against Frank's drivers when his feared reading falls is unstated; a lost fight lowers menace with watchers only.,G19;B.3;G26;RT2-07;2.10.3
+B03,T-CC14,partly,partly,partly,partly,partly,yes,G11,rule now,build,A firm jacket as dress and staff reading it as a driver are unstated; liveries cover cars only.,G11;2.2.6;RT-14 claim line
+B03,T-CC15,partly,well,well,well,well,yes,,,,,B.4;2.2.3
+B03,T-CC16,partly,partly,well,partly,well,no,G12,rule now,build,How a searcher treats faces in a crowd or queue is unstated; crowd cover only slows a glance to 0.7 s.,1.1.7;B.4;DP5-C03;G12
+B03,T-CC18,partly,partly,well,partly,well,no,G12,measure,content,The made rule and distance bands are to be measured; growing suspicion from repeated turnings is unstated.,1.1.6;B.4
+B03,T-CC20,partly,partly,well,partly,well,no,G12,rule now,build,A watcher growing wise to a second lure is unstated; he settles to calm after a minute and remembers the noise.,1.4.8;B.4;G12
+B03,H-16,partly,well,well,well,well,yes,,,,,B.4;2.1.1;2.2.1
+B03,S-39,partly,well,well,well,well,yes,,,,,B.1;2.2.4;2.5.5;1.4.4;B.4
+B04,N-ROL13,missing,partly,partly,partly,partly,yes,G07,loops,content,Whether the newsagent returns small kindnesses (paper kept aside) or tells good deeds kindly is unstated.,G04;G07;FOUNDATION B.3 L08;2.4.1
+B04,N-ROL15,partly,partly,partly,partly,partly,yes,G09,story lane,content,No docker's past of the old days is written.,1.1.7;CS-35;G09;3.6.1
+B04,N-ROL27,missing,partly,partly,partly,partly,yes,G01,rule now,build,No deed kind or test for a watcher seeing an avoidance and reading it as one.,G01;2.4.3;2.2.1
+B04,N-ROL29,partly,partly,partly,partly,partly,yes,G13,story lane,content,"No diaries; Mickey's real book is read at once, with no slow reveal over evenings.",3.1.6;G13 rule 3
+B04,N-ROL30,partly,well,well,well,well,yes,,,,,1.1.7;1.6.11;G02;FIT-G8
+B04,N-ROL35,missing,partly,missing,missing,partly,no,G20,loops,content,"No car wash, no cab cleanliness state, no fare reacting to the back seat",1.2.9;G20;3.4.1
+B04,N-ROL36,missing,partly,partly,partly,partly,yes,G20,loops,content,No smell or tidiness state on the cab for a fare to judge.,G18 rule 2;G20;3.4.1
+B04,N-ROL46,partly,partly,partly,partly,partly,yes,G09,story lane,content,Pasts that give a different Mickey are content still to write.,G09;3.1.6;RT-14
+B04,N-LOC02,partly,well,well,well,well,yes,,,,,RT2-19;1.7.2;FOUNDATION B.5;2.4.1
+B04,N-LOC03,missing,out,out,out,out,yes,,,,,BLUEPRINT-12 decisions 18 and 19;G02
+B04,N-LOC21,partly,partly,partly,partly,partly,yes,G12,loops,content,"A person who talks only under machine noise, and noise cover inside the launderette, are unstated.",2.4.1 message line;G01;G12
+B04,N-LOC40,partly,well,partly,partly,well,no,G02,rule now,build,No rule makes a seen injury a held fact the barber tells,G02;1.3.11;G11;2.2.5
+B04,N-NOV12,missing,partly,partly,partly,partly,yes,G09,story lane,content,No claimant from Mickey's past is written.,G04;FOUNDATION B.8;2.14.2;G03;3.1.6
+B04,N-NOV14,partly,well,well,well,well,yes,,,,,WI-P06;G03;2.10.5 faction ladder;G10 (3)
+B04,N-NOV16,partly,well,well,well,well,yes,,,,,G05;BLUEPRINT-12 decisions 5 and 10;1.7.2;2.4.1 held facts rule 3
+B04,N-NOV38,partly,well,well,well,well,yes,,,,,6.2.8;2.5.2 word-yield line
+B04,N-NOV48,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 L12;3.1.5;RT2-04;G26
+B04,N-SCH01,missing,well,well,well,well,yes,,,,,G01;2.4.1 held facts rule 2;2.15.3;6.2.2
+B04,N-SCH02,missing,well,well,well,well,yes,,,,,G07;G10 (3);BLUEPRINT-12 decision 4
+B04,N-SCH03,missing,well,well,well,well,yes,,,,,G03;6.2.2;FOUNDATION B.3 L10
+B04,N-SCH06,partly,well,well,well,well,yes,,,,,G03;2.4.1 held facts rules 3 and 5;WI-P06 plant line (4)
+B04,N-SCH08,missing,well,well,well,well,yes,,,,,G03;G07;FOUNDATION B.2;G08
+B04,N-SCH09,missing,partly,partly,partly,partly,yes,G13,data,content,"No camera or photograph as a thing kind; no councillor or vote, planning being the council officer's letter.",G05;BLUEPRINT-12 decision 10;2.17.3;G13
+B04,N-SCH10,partly,partly,partly,partly,partly,yes,G05,rule now,build,How a hooked man works out which holder told is unstated.,G05;6.2.8;R03
+B04,N-SCH11,missing,partly,partly,partly,partly,yes,G10,rule now,build,Whether a seen sacking clears 'held as Frank's man' for a rival's hiring test is unstated.,G01;G10 (1);WI-P06 plant line;G03
+B04,N-SCH15,missing,partly,partly,partly,partly,yes,G20,rule now,build,"The other firm's trade moves only by price and a hit-and-run, never by a believed story about its cars.",G01;2.7.5;2.15.3;G20
+B04,N-SCH16,missing,partly,partly,partly,partly,yes,G08,story lane,content,No rival has a partner in the cast.,G03;G07;3.2.8 point 15
+B04,N-SCH24,missing,partly,partly,partly,partly,yes,G10,rule now,build,No rule has a firm act on a held time of another firm's load.,G08;G10;RT2-08;2.10.5
+B04,N-SCH28,missing,well,well,well,well,yes,,,,,G01;G03;FOUNDATION B.3 L10
+B04,N-SCH30,missing,partly,partly,partly,partly,yes,G21,rule now,build,"Notepaper as a mark is unstated, and an insult is not a deed that moves the faction row.",G21 letter rule;G13;G11;2.10.5 faction ladder
+B04,N-SCH35,partly,well,well,well,well,yes,,,,,G05;2.5.2;FOUNDATION B.3
+B04,N-SCH37,missing,well,well,well,well,yes,,,,,G01;2.4.1;6.2.8 story Frank started
+B04,N-SCH38,partly,partly,partly,partly,partly,yes,G08,story lane,content,No rival head has a wife in the cast.,1.2.8;2.4.1 disclosure rule;G07
+B04,N-SCH43,partly,partly,partly,partly,partly,yes,G10,rule now,build,No rule has a rival act on a believed chance to take Frank's men or ground.,G03;G10;3.5.5;BLUEPRINT-12 decision 3
+B04,N-SCH44,missing,partly,partly,partly,partly,yes,G02,rule now,build,"Money seen is told, but nothing reads talk of wealth into rivals' or the town's view of his strength.",G02;G26;2.12.2
+B04,N-SCH50,missing,partly,partly,partly,partly,yes,G04,rule now,build,Whether a client already paying a rival re-weighs payment as the rival's menace falls is unstated.,G03;G26 (3);2.17;FOUNDATION B.8
+B04,N-ROM06,missing,well,well,well,well,yes,,,,,2.4.1 message line;G08;G06
+B04,N-ROM15,missing,well,well,well,well,yes,,,,,3.2.8 point 10;G07
+B04,N-ROM25,partly,well,well,well,well,yes,,,,,3.2.7;FOUNDATION B.2;2.4.1 disclosure rule;G07
+B04,N-ROM31,missing,partly,partly,partly,partly,yes,G08,story lane,content,"The month's mind is ruled but no part designs its gathering, guests or an empty chair noticed.",BLUEPRINT-12 decision 27;G08;R17
+B04,N-ROM32,missing,partly,partly,partly,partly,yes,G09,story lane,content,No grave or burial ground on the map; a stranger's knowledge of Mickey is unwritten.,G09;G13;BLUEPRINT-12 decision 19
+B04,N-ROM33,missing,partly,partly,partly,partly,yes,G13,story lane,content,No love letters and no writer in the cast.,3.1.6;G14 rule 4;G21;G13
+B04,N-ROM39,missing,partly,out,partly,out,no,G21,loops,content,"No post office counter on the map, no relative written, and posting money is unstated.",G21 letter rule;G02
+B04,N-SPE01,partly,well,well,well,well,yes,,,,,LH-13;LH-01;3.1.7 rule 6;G22;7.9
+B04,N-SPE31,missing,well,well,well,well,yes,,,,,G01;2.4.1;G07;G26 (3)
+B04,N-SPE36,partly,well,well,well,well,yes,,,,,1.7.2;G07;BLUEPRINT-12 decisions 3 and 30;3.1.7 rule 12
+B04,N-SPE37,partly,well,well,well,well,yes,,,,,"G22;3.1.7 rules 9, 12 and 13"
+B04,N-SPE38,partly,well,partly,partly,well,no,G22,rule now,build,No rule makes a threatened person leave town (the gone condition) by his temper,2.14.2;G22;BLUEPRINT-12 decision 5
+B04,N-SPE40,partly,well,well,well,well,yes,,,,,G22;3.1.7 card rules (1);WI-P12;GD-03
+B04,N-SPE41,partly,well,well,well,well,yes,,,,,RT-14 role claim line;G03;G11
+B04,N-BRE19,partly,well,partly,partly,well,no,2.4.1,data,content,A single day sitting still meets no odd-fact rule; rule 4 needs three days,2.4.1 held facts rule 4;G02
+B04,N-BRE20,missing,partly,partly,partly,partly,yes,G02,rule now,build,How a told version gains wrong details (what poor conditions mean for a telling) is unstated.,G02;2.4.1;6.2.2
+B04,N-STR01,partly,partly,well,partly,well,no,G03,data,content,Role claims are limited to roles in the people data; an outsider's trade such as film director is not one.,RT-14 role claim line;G03;2.4.1
+B04,N-STR04,missing,partly,partly,partly,partly,yes,G02,loops,content,Seats per car rule out six; passengers' talk among themselves is unstated.,1.2.7;G02;2.4.1
+B04,N-STR07,missing,well,well,well,well,yes,,,,,G03;G07;FOUNDATION B.2
+B04,N-STR23,missing,well,well,well,well,yes,,,,,G01;G03;FOUNDATION B.3 L16 and L10;2.4.1
+B04,N-STR31,partly,partly,partly,partly,partly,yes,G07,loops,content,How a callee could find the box he is called from is unstated.,RT2-19;6.7;G11 voice rule;G07
+B04,N-STR44,missing,well,well,well,well,yes,,,,,2.4.1;1.6.10
+B04,N-STR50,partly,partly,partly,partly,partly,yes,G03,loops,content,"No camcorder Frank can hold, and whether a prop counts as a visible source, are unstated.",6.2.8;4.9;G03
+B04,N-EXP14,partly,partly,partly,partly,partly,yes,G09,story lane,content,The woman and her half-told story are content still to write.,G09;3.2.7
+B04,N-EXP19,partly,partly,partly,partly,partly,yes,G09,story lane,content,The regulars' lines about Mickey are owed.,3.1.6;G09;2.4.1 disclosure rule;6.2.2
+B04,N-EXP34,partly,partly,partly,partly,partly,yes,G09,story lane,content,Life stories and any later use of them are content.,G09;3.2.7;4.3.4
+B04,N-EXP43,missing,partly,partly,partly,partly,yes,G09,story lane,content,"No lighthouse keeper's widow, missing ship or record is written.",G09;G21
+B04,N-EXP51,missing,partly,missing,missing,partly,no,G21,story lane,content,No grave on the map and no second-name mystery anywhere,BLUEPRINT-12 decision 19;G21;G13
+B04,N-ACC01,partly,partly,partly,partly,partly,yes,G24,loops,build,"The outline shows only people facing Frank, not doors, and has no high-contrast mode.",1.4.6;AX-11;7.10
+B04,N-ACC03,partly,partly,partly,partly,partly,yes,G24,loops,build,Map text scaling or a magnifier is unstated; Frank shows on the map only at a sign or landmark.,6.3;AX-01;BLUEPRINT.md Q20
+B04,N-ACC05,missing,partly,partly,partly,partly,yes,G24,loops,build,"The sound guide is ruled but no part designs it, and street hails are not yet in.",BLUEPRINT-12 decision 26;3.4.1;BLUEPRINT.md R21
+B04,N-ACC06,partly,partly,partly,partly,partly,yes,G24,loops,build,"Speaker names exist, but no direction marker for who speaks.",AX-02;6.1.2;G24
+B04,N-ACC07,missing,partly,partly,partly,partly,yes,G24,loops,content,"Captions carry no tone or manner, though G24 asks for how.",AX-02;G24
+B04,N-ACC08,partly,partly,partly,partly,partly,yes,G24,data,content,"Sound shown has four cues only; footsteps, a cough or a car door behind him are not among them.",8.4.1;G24
+B04,N-ACC10,partly,partly,partly,partly,partly,yes,G24,data,content,The side a sound comes from and a siren cue are unstated in 8.4.1.,8.4.1;G24;4.5.1
+B04,N-ACC16,partly,partly,partly,partly,partly,yes,G24,rule now,build,"G24's reread of talk has no part, though promises show on Open and Arrangements.",G24;6.2.3;6.2.7
+B04,N-ACC19,partly,well,well,well,well,yes,,,,,6.4;3.6.8;6.7
+B04,N-ACC20,missing,partly,partly,partly,partly,yes,G24,rule now,build,No repeat or replay of a line; a repeated question is answered in character and wears patience.,G24;6.7
+B04,N-ACC21,partly,partly,partly,partly,partly,yes,G24,loops,content,"Plain print covers the Ledger only; notices, letters and cream paper are unstated.",6.2 point 3;AX-01;6.10
+B04,N-ACC22,partly,partly,partly,partly,partly,yes,G24,loops,build,"Keyboard alone, without a mouse, is not stated to reach every verb; one-handed play is untested.",G24;6.6;AX-05;7.10
+B04,N-ACC26,missing,partly,partly,partly,partly,yes,G24,loops,build,"Driving help eases steering and brakes, but nothing keeps the car on the road.",7.10;1.2.1
+B04,N-ACC28,partly,well,partly,partly,well,no,G24,loops,content,Whether sprinting swings field of view is unstated,AX-03;1.1.2
+B04,N-ACC29,partly,out,out,out,out,yes,,,,,BLUEPRINT.md R21;4.8;AX-03
+B04,N-ACC30,partly,partly,partly,partly,partly,yes,G24,data,content,"Reduce flashing names muzzle flashes and lightning, not police lamps.",AX-03;5.9;4.5.1
+B04,N-ACC34,partly,partly,partly,partly,partly,yes,G24,loops,build,"No assist slows a chase; assists never change endings, and there are no trophies.",7.10;G24;BLUEPRINT.md Q15 to Q17
+B04,N-ACC41,missing,missing,missing,missing,missing,yes,G24,loops,build,No spoken description of rooms or of who sits where.,AX-09;G24
+B04,N-ACC43,missing,missing,missing,missing,missing,yes,G24,loops,build,No audio description for scenes.,5.8.2;AX-09;G24
+B04,N-ACC44,partly,partly,partly,partly,partly,yes,G24,loops,content,Captions for non-speech sounds on a call are unstated.,AX-02;8.4.1;G24;RT2-19
+B04,N-ACC46,missing,missing,missing,missing,missing,yes,G24,loops,build,No speech-rate setting.,AX-04;G24
+B04,N-ACC49,partly,partly,partly,partly,partly,yes,G24,loops,content,Hints fire once per verb on hesitation; no hint on demand at a set obstacle.,6.5;7.18 rule 4;G25
+B04,N-ACC50,partly,well,well,well,well,yes,,,,,7.8;CS-28;FOUNDATION law 5
+B04,N-ACC52,partly,partly,partly,partly,partly,yes,G24,data,content,"Warnings are ruled but no part says which scenes, when, or a dim option.",BLUEPRINT-12 decision 26;CS-25;7.18 EX-06
+B04,N-ACC53,partly,partly,partly,partly,partly,yes,G24,data,content,"The pinned goals line is ruled but undesigned: which Open lines, where, how many.",BLUEPRINT-12 decision 26;6.2.3
+B04,N-ACC54,partly,partly,partly,partly,partly,yes,G24,data,content,"Live talk never starts unprompted, but no setting lowers how often people approach or remark.",3.6.1;AX-02;AX-04;6.1.1
+B04,W-Q053,partly,well,well,well,well,yes,,,,,CS-28;7.8
+B04,W-Q072,partly,well,well,well,well,yes,,,,,BLUEPRINT-12 decision 30;3.1.7 rule 12;2.14.2
+B04,W-Q080,partly,well,well,well,well,yes,,,,,WI-P06;2.10.5 faction ladder
+B04,W-Q081,partly,well,partly,partly,well,no,G07,loops,content,How a threat maps to the sit-down's three answers and the head's reply is unstated,3.5.5;RT-14;1.3.4;G07
+B04,W-Q086,partly,well,well,well,well,yes,,,,,RT2-05;3.1.7 rule 9;CS-27
+B04,W-Q087,partly,well,partly,partly,well,no,G07,loops,content,"Garbutt's own response (refusing to broker, telling the heads) is unstated",1.6.15;1.3.4;2.10.4;G07
+B04,W-Q090,partly,partly,well,partly,well,no,G13,rule now,build,"No act for taking the book's money, and Sheila's reading of tampered entries is unstated.",2.7.2;G13 rule 3;2.7.3
+B04,W-Q091,partly,well,well,well,well,yes,,,,,G10;2.14.2;WI-P14;3.1.7 rule 17
+B04,W-Q096,partly,well,well,well,well,yes,,,,,LH-13;RT2-05;WI-P01
+B04,W-Q150,partly,well,well,well,well,yes,,,,,2.4.5;G01;G03
+B04,W-Q157,partly,well,well,well,well,yes,,,,,1.7.2;G03;2.6.11;2.5.2
+B04,W-Q158,partly,well,well,well,well,yes,,,,,FOUNDATION law 1;RT-14;G03
+B04,W-Q159,partly,well,well,well,well,yes,,,,,RT-14;6.7;G07
+B04,W-Q163,missing,well,well,well,well,yes,,,,,G01;6.2.2;2.4.1
+B04,W-Q164,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 5;L21;G07
+B04,W-Q179,partly,partly,partly,partly,partly,yes,G22,story lane,content,"How a story meeting's people react to his weapon, blood or Ellis's car is unwritten.",G22;CS-30;1.4.4;2.4.1 held facts rule 3
+B04,W-Q182,partly,well,well,well,well,yes,,,,,CS-28;2.16;7.18 rule 6;LH-09
+B04,W-Q195,partly,well,well,well,well,yes,,,,,BLUEPRINT-12 decision 8;WI-P02;RT2-05;3.1.7 rule 3
+B04,W-Q205,partly,well,well,well,well,yes,,,,,3.1.4;story-engine/W-THE-WALK-OUT-2026-12.md
+B04,B-07,partly,out,out,out,out,yes,,,,,G02;2.4.1
+B04,B-09,partly,partly,partly,partly,partly,yes,G02,loops,content,Speakers falling silent when Frank passes is unstated.,G02;2.4.3
+B04,B-10,missing,well,well,well,well,yes,,,,,2.4.1;G10;2.5.1;G16
+B04,B-11,partly,well,well,well,well,yes,,,,,2.4.1;2.1.1
+B04,B-38,partly,well,well,well,well,yes,,,,,2.4.5;6.10
+B04,T-CC06,partly,well,partly,partly,well,no,RT2-20,rule now,build,"Grabbing from inside open standing talk, and whether talk then ends, is unstated",CS-08;1.3.4;RT2-20;CS-30
+B04,S-01,partly,well,well,well,well,yes,,,,,BLUEPRINT-12 decision 28;3.1.4;RT2-04
+B04,S-28,partly,well,well,well,well,yes,,,,,G25;G26 (3);FOUNDATION B.3 L04 and L06;BLUEPRINT-12 decision 28
+B05,N-GTA04,partly,partly,partly,partly,partly,yes,G13 rule 4,data,content,"Frank swapping two cars' existing plates himself (the act, its time, where) is unstated; 1.2.9 has plates made only through a person.",1.2.9;G13 rule 4;G11;RT2-16;GV-02
+B05,N-GTA06,partly,partly,partly,partly,partly,yes,G12,rule now,build,Whether a patrol that sees a bleeding passenger has grounds to stop the car is unstated; the car-stop rule lists only speed and reckless acts.,2.6.7;2.6.2;2.6.1;G12;G16;2.18
+B05,N-GTA07,partly,well,partly,partly,well,no,G19,rule now,build,Pavement driving is a reckless act for the patrol only; crowd scatter and the deed's row for watchers are unstated,FIT-G2;2.6.7;G11;G19;2.1.5
+B05,N-GTA08,partly,partly,partly,partly,partly,yes,G19,loops,content,Drivers refusing to take out a damaged but drivable car is unstated.,1.2.4;G13 rule 2;G19;2.15.1
+B05,N-GTA12,partly,contradictory,partly,contradictory,partly,no,G13,rule now,build,"vehicles.json says vans can never be taken, while 1.2.10 and GV7 let a van be taken; no night watchman is placed at the yard.",1.2.10;GV7;data/vehicles.json taking_a_car;2.2.6;places.json dents_warehouses
+B05,N-GTA23,missing,well,well,well,well,yes,,,,,CS-16;1.6.9;GV-01;2.5.5;places.json garage
+B05,N-GTA24,partly,contradictory,partly,contradictory,partly,no,G13,rule now,build,vehicles.json says police cars can never be taken; 1.2.10 lets any parked car be forced; the town's answer to Frank in a panda is unstated.,1.2.10;data/vehicles.json special_vehicles and taking_a_car;CS-33;RT2-02
+B05,N-GTA30,partly,partly,partly,partly,partly,yes,G14,rule now,build,Entry through a roof is undesigned (set climbing places unwritten); the tobacconist has no wired alarm (CS-30: only the bank and the chandler's).,1.1.8;OUT-08;BLUEPRINT-12 decision 22;CS-30;2.2.4;WI-P09;G12
+B05,N-GTA37,missing,contradictory,partly,contradictory,partly,no,G13,rule now,build,Taking a lorry is barred by vehicles.json but open under 1.2.10 and GV7; the blocking itself is designed.,data/vehicles.json taking_a_car;1.2.10;GV7;2.6.7;4.5.1;2.1.3;G14 rule 3
+B05,N-GTA38,partly,partly,partly,partly,partly,yes,G19,story lane,content,The wounded crewman's pleas and what refusing him does to his loyalty are unwritten.,1.3.11;1.3.7;2.11.2;2.18;G16
+B05,N-GTA41,partly,contradictory,partly,contradictory,partly,no,G13,rule now,build,Data bars taking lorries and 1.2.10 leaves stopping a moving vehicle unset; hijacking on the road has no rule.,1.2.10;data/vehicles.json taking_a_car;GV7;1.6.3;2.7.6;G13 rule 8
+B05,N-GTA42,missing,well,partly,partly,well,no,G19,loops,content,No Saturday market in the Hook (Thursday pitches on the quay); speeding past stalls has no deed row,2.1.6;places.json market_stalls_quay;CS-30;G10 (3);decision 37
+B05,N-GTA46,partly,partly,partly,partly,partly,yes,G05,data,content,No councillor and no car contents (papers in a glove box) are placed in data.,G05;G13;1.2.10;places.json licensing
+B05,N-GTA47,partly,partly,partly,partly,partly,yes,G12,rule now,build,"Headlights as a state on the sight map, and the car tail's distances and made rule, are unset.",1.2.6;1.1.6;G12;2.2.3
+B05,N-GTA48,missing,well,well,well,well,yes,,,,,2.6.7;4.5.1;G14 rule 3;2.6.3
+B05,N-GTA49,missing,out,out,out,out,yes,decision 19,,,,BLUEPRINT-12 decision 19;G21;4.1.2;places.json
+B05,N-GTA51,missing,well,well,well,well,yes,,,,,1.2.10 system pass (a person in a seat);G19;G20;3.4.1
+B05,N-ROL02,partly,missing,out,missing,out,no,G19,rule now,build,"No rule gives Frank a cold or a cough, and clothes do not get wet.",OUT-06;1.3.11;1.3.7;2.1.4
+B05,N-ROL10,missing,partly,partly,partly,partly,yes,G13,loops,content,"Washing clothes as a home act, drying on a line and rain on it are unstated; only water and privacy clearing blood is.",1.6.7;2.2.5;G13
+B05,N-ROL34,partly,partly,partly,partly,partly,yes,G11,loops,content,Growing facial hair over weeks as a change to the face slot is unstated; only the barber's week and cap and scarf are.,G11;GV-02;1.6.10;1.4.4;RT2-16
+B05,N-ROL38,missing,partly,partly,partly,partly,yes,G20,rule now,build,"His ruled skippable honest shift at the dock gate has no design (pay, standing earned, dirt after).",BLUEPRINT-12 decision 17;7.12;4.2.3;2.2.5
+B05,N-ROL39,missing,well,well,well,well,yes,,,,,G07;G26 goodwill line 4;FOUNDATION B.3 label L16;2.4.1 disclosure rule
+B05,N-ROL41,partly,partly,partly,partly,partly,yes,G07,rule now,build,Frank mending a window by hand is no act; the glazier mends it in a day at the owner's cost.,G13 rule 1;G07;G26 label L21;CS-30
+B05,N-LOC44,partly,well,partly,partly,well,no,G02,data,content,"Lorry drivers are no crowd trade or routine at the caff or tea stall, so no holder of a lost cargo sits there","G02;places.json tea_stall,caff;4.2.3 tally"
+B05,N-LOC45,partly,partly,well,partly,well,no,G02,loops,content,One hour parked is a sighting; guesses about why he waited are no told version the rules make.,2.4.1 held facts 4;1.1.7;G01;G02
+B05,N-LOC51,missing,partly,out,partly,out,no,G10,story lane,content,No cousin and no sorting office exist; a man planted inside a business by the hiring rule is designed.,G10 point 1;WI-P06;BLUEPRINT-12 decision 19
+B05,N-SPE26,partly,partly,partly,partly,partly,yes,G14,rule now,build,"Set climbing places (roofs, drop-ins, heights, times) are not written.",1.1.8;OUT-08;BLUEPRINT-12 decision 22;G14;2.2.3
+B05,N-SPE27,missing,well,partly,partly,well,no,G19,data,content,No Saturday market in the Hook; driving through pitches has no deed row beyond stalls broken,2.1.6;CS-30;G11 (3);1.5.3
+B05,N-SPE50,missing,well,well,well,well,yes,,,,,G18 rules 1 and 7;CS-22
+B05,N-BRE14,missing,partly,partly,partly,partly,yes,G13,data,content,Whether the lot man opens the boot or checks the keeper before buying is unstated.,CS-16;places.json car_lot;1.2.10;G13
+B05,N-BRE21,missing,partly,partly,partly,partly,yes,G19,data,content,No one-way streets are mapped and wrong-way driving is not on the reckless list.,FIT-G2;2.6.7;4.1.2
+B05,N-BRE22,missing,well,well,well,well,yes,,,,,2.6.7;4.5.1;2.1.3;G14 rule 3;RT2-06
+B05,N-BRE24,missing,well,well,well,well,yes,,,,,"G18 rules 1d, 2, 3;CS-22"
+B05,N-BRE25,missing,partly,partly,partly,partly,yes,G18,rule now,build,What happens to Frank inside a room the fire reaches (he cannot die) is unstated.,G18;4.2.4;CS-22;G03;G16
+B05,N-BRE36,missing,partly,partly,partly,partly,yes,G14,data,content,Locking a door from inside (a bolt or key on that side) is unstated; there is no butcher's.,G14 rule 5;2.2.6;BLUEPRINT-12 decision 19
+B05,N-BRE40,missing,partly,partly,partly,partly,yes,G13,loops,content,"Bathing and undressing are no acts and there is no washroom; clothes left are found by the next passer, kept or handed in by temper.",G14 rule 2;G13;BLUEPRINT-12 decision 19
+B05,N-BRE47,partly,well,well,well,well,yes,,,,,1.2.4;G19;G13 rule 1;CS-30;G07;FOUNDATION B.3 label L21;2.5.2
+B05,N-BRE49,missing,well,well,well,well,yes,,,,,2.6.7;4.5.1;2.1.3
+B05,N-STR03,partly,partly,partly,partly,partly,yes,G14,data,content,A car cut-through a warehouse is not marked in the map data.,DP5-C01;1.5.3;G14;4.1.2
+B05,N-STR15,missing,partly,partly,partly,partly,yes,G04,loops,content,No forklift is a vehicle; the foreman's answer to an ask is designed.,G04;1.7.2;data/vehicles.json
+B05,N-STR19,missing,partly,partly,partly,partly,yes,G14,data,content,"Cones and a road-works dress are not things, and a rival van's route is not placed.",G11;G14 rule 3;4.5.1;2.1.3
+B05,N-STR38,missing,partly,partly,partly,partly,yes,G12,loops,content,"Setting off an alarm without taking the car, and the rival's answer over a week, are unstated.",1.2.10 GV8;2.2.4;1.1.6;G27
+B05,N-STR39,missing,partly,partly,partly,partly,yes,G07,data,content,No ill condition marks a stranger unfit to drive and there is no take-keys act; thanks would come through regard.,G13;G07;FOUNDATION B.3 label L16
+B05,N-STR41,missing,partly,partly,partly,partly,yes,G04,loops,content,"A race as an ask, its course and its end are not designed.",G04;1.7.2;1.2.10
+B05,N-STR45,missing,partly,partly,partly,partly,yes,G04,loops,content,No mobility scooter exists; an ask to block a lane runs by the ask rule; confused elderly as pawns are out.,G04;BLUEPRINT-12 decision 11;2.1.3
+B05,N-STR47,missing,partly,partly,partly,partly,yes,G01,loops,content,Towing is no act; a false report is a claim and the plate check finds the keeper.,2.6.7 car left parked line;G01;G03;1.2.9
+B05,N-EXP01,partly,partly,partly,partly,partly,yes,G14,rule now,build,Fire escapes and rooftop climbing places are not written.,1.1.8;OUT-08;BLUEPRINT-12 decision 22;G14
+B05,N-EXP02,missing,out,out,out,out,yes,decision 19,,,,BLUEPRINT-12 decision 19;G14
+B05,N-EXP03,partly,partly,partly,partly,partly,yes,G13,loops,content,No van let through at night by a crane driver is written; the barrier's special and watching are designed.,4.2.3;G12;2.2.1
+B05,N-EXP04,partly,partly,partly,partly,partly,yes,G05,story lane,content,A half-burnt letter and council offices are not placed; a found letter teaches its facts and can hook.,G05;G13 rule 3;G21
+B05,N-EXP07,partly,partly,partly,partly,partly,yes,G14,data,content,Which keys Mickey's ring carries and what each opens are not listed.,G14 rule 5;3.1.6
+B05,N-EXP08,missing,partly,out,partly,out,no,G14,rule now,build,No cinema in the Hook and no rooftop climbing places; watching from height is the sight map.,1.1.8;BLUEPRINT-12 decision 22;G21;2.2.3
+B05,N-EXP09,partly,partly,partly,partly,partly,yes,G14,data,content,No house with drawn curtains or its occupant is placed.,G14;2.4.1;CS-30;1.1.6
+B05,N-EXP11,missing,partly,out,partly,out,no,G21,loops,content,No picture house; the find must move to a place that exists and is unwritten.,G21;BLUEPRINT-12 decision 19
+B05,N-EXP13,partly,partly,partly,partly,partly,yes,G13,loops,content,Editions of the paper changing between printings are not modelled.,2.4.5;G13 rule 3;data/letters-and-print.json
+B05,N-EXP16,missing,missing,partly,missing,partly,no,G13,loops,content,"No tides, tide tables or old slipway are modelled.",4.2.4;4.2.3;data/timetables.json
+B05,N-EXP17,missing,partly,well,partly,well,no,G13,loops,content,"No tin in the allotments wall is placed; a found stash keeps its owner, but tracing him needs a lead.",G14 rule 1;G13
+B05,N-EXP18,partly,partly,partly,partly,partly,yes,G05,story lane,content,No parish register or vestry lock is placed.,G05;G13 rule 3;4.3.6
+B05,N-EXP20,missing,well,well,well,well,yes,,,,,G13 rule 6;2.2.6;G14;FOUNDATION A.1 law 1;2.6.10
+B05,N-EXP22,missing,partly,partly,partly,partly,yes,G21,loops,content,Nobody rings a box at a set hour; the phone rules are designed.,RT2-19;G21
+B05,N-EXP23,partly,partly,partly,partly,partly,yes,G14,story lane,content,Mickey holds no lock-up in the cards or data; what lies there is unwritten.,1.6.9;G14;story lane SPINE-CARDS
+B05,N-EXP24,missing,partly,partly,partly,partly,yes,G13,loops,content,Names scratched in the cell wall are unwritten.,4.3.7;2.6.4
+B05,N-EXP25,missing,partly,partly,partly,partly,yes,G20,loops,content,Only one skippable day shift is ruled; a night shift and what men carry out are unwritten.,BLUEPRINT-12 decision 17;4.2.3;G20
+B05,N-EXP26,missing,partly,out,partly,out,no,G21,loops,content,No bus depot or lost property office; the find must move.,G21;BLUEPRINT-12 decision 19
+B05,N-EXP27,missing,partly,partly,partly,partly,yes,G13,story lane,content,No stash of photographs at Rinaldi's is placed.,G13;G05;places.json caff
+B05,N-EXP28,missing,partly,out,partly,out,no,G21,loops,content,No railway or signal box; a man living rough would move to a place that exists.,G21;BLUEPRINT-12 decision 19
+B05,N-EXP29,missing,partly,partly,partly,partly,yes,G05,loops,content,Dropped tickets and cards carrying a man's movements are not modelled.,G05;G13
+B05,N-EXP30,missing,partly,out,partly,out,no,G21,loops,content,No library; the find must move.,G21;BLUEPRINT-12 decision 19
+B05,N-EXP31,missing,partly,out,partly,out,no,G21,loops,content,No cemetery on the map; graves and flowers are unwritten.,G21;2.16;CS-30
+B05,N-EXP32,missing,partly,partly,partly,partly,yes,G13,loops,content,Chalked numbers at the cold store are unwritten.,G13;data/timetables.json
+B05,N-EXP35,missing,partly,partly,partly,partly,yes,G05,story lane,content,A loft with thirty years of dispatch books is not placed.,G05;3.1.6;BLUEPRINT-12 decision 27
+B05,N-EXP36,partly,partly,partly,partly,partly,yes,G05,story lane,content,The unexplained fare as a find in the books is not written.,G05;3.1.6;BLUEPRINT-12 decision 27;BLUEPRINT.md story chapter
+B05,N-EXP37,missing,partly,well,partly,well,no,G21,loops,content,"A dead drop collected by a named contact's routine, and any code, are not designed; notes and putting down are.",G21 letter rule;G14 rule 2;G04
+B05,N-EXP39,missing,partly,partly,partly,partly,yes,G22,story lane,content,His ruled small side story of an old gang's locked door is not on the side cards.,BLUEPRINT-12 decision 32;3.3;G22
+B05,N-EXP44,partly,partly,partly,partly,partly,yes,G21,him,build,"The bank has no walked interior, built to the recommendation until he answers Q21.",WI-P12;1.6.15;BLUEPRINT.md Q21;BLUEPRINT-12 decision 22
+B05,N-EXP45,missing,partly,partly,partly,partly,yes,G13,loops,content,Matchbooks with printed addresses are unwritten.,G13;G21
+B05,N-EXP47,missing,partly,out,partly,out,no,G21,loops,content,No undertaker's exists; the find must move.,G21;BLUEPRINT-12 decision 19;2.16
+B05,N-EXP49,missing,partly,partly,partly,partly,yes,G20,loops,content,No bin lorry or its crew exists.,G20;4.6.2
+B05,N-EXP50,missing,partly,partly,partly,partly,yes,G13,loops,content,No tram shed; a hand-drawn map as a find is unwritten.,G13;BLUEPRINT-12 decision 19
+B05,W-Q027,partly,well,well,well,well,yes,,,,,1.2.5;RT2-02;RT2-16;CS-19
+B05,W-Q028,partly,well,partly,partly,well,no,G19,rule now,build,Ramming a patrol car has no deed row or police answer beyond the physical damage,1.2.4;RT2-02;RT2-16;2.5.2
+B05,W-Q057,partly,well,well,well,well,yes,,,,,GV-02;DP5-C01;1.5.3;1.2.3
+B05,W-Q058,contradictory,contradictory,well,contradictory,well,no,G13 rule 4,rule now,build,1.2.9's standard says a respray clears a noted plate and the data sheds only for witnesses who told no one; G13 rule 4 says neither.,1.2.9 standard;G13 rule 4;GV-02;RT2-16;data/vehicles.json witness_slot_for_the_car
+B05,W-Q138,partly,partly,partly,partly,partly,yes,G13,data,content,Blood left in a boot as a trace with a life is unstated; smell and a stop's search are.,CS-16;GV-01;G13;2.5.5
+B05,W-Q146,partly,well,well,well,well,yes,,,,,G18;CS-22;1.6.14
+B05,W-Q151,partly,partly,partly,partly,partly,yes,G19,rule now,build,"Whether a driver who stops and helps is charged, and with what, is unstated; only the hit-and-run's hours are.",1.2.5;2.18;RT2-16;2.5.2
+B05,W-Q152,partly,well,partly,partly,well,no,G19,rule now,build,A deliberate hit with a car has no seriousness row or charge,1.2.5;G19;CS-35;2.5.2
+B05,W-Q155,partly,well,well,well,well,yes,,,,,3.4.1;CS-16;GV-01;RT2-16;2.6.2
+B05,W-Q197,partly,well,well,well,well,yes,,,,,2.2.6;2.6.2 justice line;CS-29;4.2.3
+B05,B-33,partly,partly,partly,partly,partly,yes,G19,loops,content,Coats darkening in rain and staying damp indoors are unstated (1.3.11 lists the wet coat as short).,2.1.4;4.8;1.3.11
+B05,B-34,partly,well,partly,partly,well,no,G12,loops,content,"Day turns to night by four or five fixed states, no moving sun; a low sun at four only in the rare bright spell",4.7;4.4;5.4.1;5.4.2
+B05,B-36,partly,partly,partly,partly,partly,yes,G12,loops,content,"Ripples from a passing vehicle are unstated, and buses are scenery.",4.8;5.3.3;5.4.2;4.6.2
+B05,B-37,partly,partly,partly,partly,partly,yes,G20,loops,content,"20p coins, the pips and card-only boxes are unstated; a call costs 10p.",RT2-19;4.9
+B05,B-39,partly,partly,partly,partly,partly,yes,G20,loops,content,Radio speech (poll-tax bulletins) is unwritten and the shipping forecast's gale warning was rejected.,5.7.1;2.1.4 GV4;2.1.6
+B05,B-40,missing,missing,partly,missing,partly,no,G20,loops,content,No televisions or teletext are placed.,4.9;5.7.1
+B05,B-41,partly,partly,partly,partly,partly,yes,G23,data,content,Posters weathering and being pasted over by date are unstated.,4.9;G23;G13 rule 2
+B05,B-42,partly,well,partly,partly,well,no,G13,data,content,The ferry runs a full timetable; coasters' days and the berthing list are data owed,timetables.json ferry;2.1.4 GV4;4.2.3
+B05,T-CC07,missing,partly,partly,partly,partly,yes,G19,data,content,"How meant is read, and what an unmeant door strike counts as, is unstated.",CS-35;G19;1.3.7
+B06,N-GTA16,partly,well,well,well,well,yes,,,,,1.6.15;2.2.4;WI-P09;2.5.3;G08;G10;1.3.8
+B06,N-GTA44,partly,well,well,well,well,yes,,,,,G18;2.17.4;2.17;FOUNDATION B.8
+B06,N-ROL03,partly,well,well,well,well,yes,,,,,FOUNDATION B.1;G13;2.7.6;market_stalls_quay
+B06,N-ROL07,partly,partly,partly,partly,partly,yes,G26,loops,content,"Whether a shopkeeper serves a feared or well-regarded man out of turn, and what the queue does, is not stated.",G26;G11;G07;places.json chip_shop
+B06,N-ROL08,partly,partly,partly,partly,partly,yes,RT-16,data,content,"Rent is collected by the agent Askew at the counter; no landlady, and no step brings him to the flat door.",7.11;RT-16;4.3.2
+B06,N-ROL11,partly,well,well,well,well,yes,,,,,G07;G26 L16;2.3.1;3.4.3
+B06,N-ROL16,partly,partly,well,partly,well,no,G08,rule now,build,How a company fact at a married woman's door at dawn becomes a cause for her husband is unstated.,2.4.1 (2b.6 seen with);G02;G05;3.2.8;G08
+B06,N-ROL21,partly,well,well,well,well,yes,,,,,6.2;6.2.3;6.2.7;FOUNDATION B.8;G04
+B06,N-ROL31,partly,partly,well,partly,well,no,G02,rule now,build,"Talk between two townspeople, voiced at a stop so Frank can overhear it and note it, has no designed rule or lines.",G02;2.4.1;2.2.4 heard step;3.6.4;places.json bus_stop_qs
+B06,N-ROL33,partly,well,partly,partly,well,no,G11,loops,content,"No rent-collector dress or role kit, no rule for townsfolk answering Frank's knock, and no holding of neighbours' arrears; no block of flats.",G11;2.4.1;2.17.5;2.6.10
+B06,N-ROL37,partly,partly,partly,partly,partly,yes,G09,loops,content,"Pensioners' own pasts (the war), a bench routine on the quay and a half-hour talk length are unwritten; there is no pier.",G09;3.2.7;2.4.1 usually found;3.6.1;places.json
+B06,N-ROL51,missing,partly,partly,partly,partly,yes,G20,loops,content,"The office's upkeep is no fact anyone reads, and trade moving on the firm's name has no general rule.",G20;2.7.5;2.15.3
+B06,N-LOC01,partly,partly,partly,partly,partly,yes,G20,loops,content,"Box calls cost 10p, but call length against coins, and the office line going dead, are unstated.",RT2-19;G13 rule 2;6.2.1
+B06,N-LOC05,missing,partly,partly,partly,partly,yes,G21,loops,content,"No post office on the map, and no reading of debts from stamps bought.",G21;2.7.2;G02;4.3.2
+B06,N-LOC06,missing,partly,partly,partly,partly,yes,G04,data,content,"Neighbours carry no community charge rows, so there is no debt of theirs to pay.",2.7.4 community charge line;G04;G26 L15;FOUNDATION B.8
+B06,N-LOC09,partly,partly,partly,partly,partly,yes,G20,loops,content,"A fare to fetch an unnamed returning crewman, and the foreman who names him, are not written.",3.4.1;4.2.1;2.4.1 disclosure;R09
+B06,N-LOC10,partly,partly,partly,partly,partly,yes,3.4.2,data,content,"What a missed sailing costs (the fare's pay, his reaction, where he goes) is not stated.",3.4.2;3.4.1;data/timetables.json
+B06,N-LOC15,missing,partly,partly,partly,partly,yes,G13,rule now,build,"No rule decides whether someone minding another's bag looks inside, by temper.",G13;FOUNDATION B.1;G14;2.4.1
+B06,N-LOC17,missing,well,partly,partly,well,no,G20,loops,content,"A card in a window moves no trade: demand reads price only; there is one local paper, so no rival's papers.",1.7.2;2.17;2.7.5;G20
+B06,N-LOC18,missing,partly,partly,partly,partly,yes,G20,loops,content,"Window cards are noted as not covered (2.4.5), and the other firm's owner has no act of removing them.",2.4.5;G13;2.15.3;places.json newsagent
+B06,N-LOC24,partly,partly,partly,partly,partly,yes,G04,loops,content,A neighbour inviting Frank in on her own initiative is unstated.,1.7.2;3.2.7;2.4.1 disclosure
+B06,N-LOC25,partly,partly,partly,partly,partly,yes,G04,loops,content,Gas meters as things and the act of feeding one are not designed.,3.2.7;G26 L16;G07;4.9
+B06,N-LOC36,partly,partly,partly,partly,partly,yes,G01,rule now,build,"Whether Alison acts on a phoned tip and goes to an address is unstated; the paper is twice weekly, not an evening paper.",2.4.5;G01;G03;G11 voice;RT2-19
+B06,N-LOC37,missing,partly,partly,partly,partly,yes,G20,loops,content,"What the Thursday stalls sell, and the stallholders as people, are not written.",2.7.5;2.7.6;places.json market_stalls_quay;second_hand
+B06,N-LOC38,partly,well,well,well,well,yes,,,,,2.7.6 (3);FOUNDATION B.1 hot rule;G01;4.2.3 buyers
+B06,N-NOV08,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;1.7.2;2.8.2;G04
+B06,N-NOV09,partly,well,well,well,well,yes,,,,,G21;2.14.2 gone;2.4.1 disclosure;FOUNDATION B.8 on_fall
+B06,N-NOV10,missing,well,well,well,well,yes,,,,,FOUNDATION B.8;R14;1.7.2
+B06,N-NOV18,partly,well,well,well,well,yes,,,,,G18;2.17.4;CS-27 who gains
+B06,N-NOV40,partly,well,well,well,well,yes,,,,,2.17.3;FOUNDATION B.1;G13 rule 8;2.7.6
+B06,N-SCH05,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;G03;2.17.1;G26 L10
+B06,N-SCH19,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;2.8.2;2.2.4 heard step;2.4.1 disclosure
+B06,N-SCH25,partly,well,well,well,well,yes,,,,,2.11.2 signs;WI-P06;G01;G10
+B06,N-SCH26,partly,partly,partly,partly,partly,yes,2.17 fold rule,rule now,build,The fold rule weighs only the asker's menace; a believed warning of a third firm's attack has no term in it.,G01;G03;2.17 fold rule;1.7.2
+B06,N-SPE08,partly,well,well,well,well,yes,,,,,1.2.9;FOUNDATION B.1;2.7.13;2.7.6
+B06,N-SPE09,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;2.17 fold rule;2.7.13;G03
+B06,N-SPE33,partly,well,well,well,well,yes,,,,,A.1 law 2;2.6.8;G16;2.4.1 disclosure
+B06,N-BRE23,missing,partly,partly,partly,partly,yes,G14,loops,content,The office has no toilet in the rooms data.,G14;2.1.3;RT2-19;data/rooms.json
+B06,N-BRE32,missing,partly,partly,partly,partly,yes,G13,loops,content,There is no florist and no vicar (the priest is Father Walsh).,2.7.5;1.6.9;G26 L15;places.json
+B06,N-BRE33,partly,partly,partly,partly,partly,yes,1.2.10,data,content,"Whether an overcharged fare pays, refuses or reports a price above the board is unstated.",1.2.10 passenger line;3.4.1;G03;G26 L10
+B06,N-BRE34,missing,well,well,well,well,yes,,,,,1.2.10 passenger line;G19;2.5.2
+B06,N-STR12,partly,well,partly,partly,well,no,G13,loops,content,"A shop or firm sign as a thing, and what the town reads from it over another business, is unstated.",G13;1.2.9;G11
+B06,N-STR16,partly,partly,partly,partly,partly,yes,G20,rule now,build,"The other firm's bookings and drivers are not individual acts (demand is business-level), so a false booking sending its driver is unstated.",G01;G11 voice;RT2-19;2.15.3;2.7.5
+B06,N-STR25,partly,well,well,well,well,yes,,,,,1.2.10 passenger line;3.4.1
+B06,N-STR32,partly,partly,partly,partly,partly,yes,G02,loops,content,"A put-on accent is not a power the talk model has, and the boss's reaction is unwritten.",G11 voice;RT-15;3.6.1;G02
+B06,N-BUS02,missing,partly,partly,partly,partly,yes,G13,rule now,build,No driving or private hire licence is a fact a stop can read.,2.6.7;2.15.1;G13
+B06,N-BUS03,partly,well,well,well,well,yes,,,,,G10;2.11.2;2.15.1
+B06,N-BUS04,partly,missing,partly,missing,partly,no,G20,rule now,build,,3.4.3;2.15.3;2.7.5
+B06,N-BUS06,partly,well,well,well,well,yes,,,,,2.11.1;3.4.3;2.4.1 disclosure;WI-P06
+B06,N-BUS07,missing,well,well,well,well,yes,,,,,2.15.3 system pass;2.7.5
+B06,N-BUS09,partly,well,well,well,well,yes,,,,,G26 L15;G07;2.4.1;2.11.4
+B06,N-BUS10,partly,partly,partly,partly,partly,yes,G04,data,content,No cleaning firm with night trips is seeded as an account holder.,2.15.2;FOUNDATION B.8
+B06,N-BUS12,missing,partly,partly,partly,partly,yes,G04,data,content,"Repairs are not a priced service, so no repair debt arises; the creditor's answers exclude sabotage.",2.8.2;2.7.4;G10 (3);places.json garage
+B06,N-BUS13,partly,well,well,well,well,yes,,,,,1.2.9;G13 rule 4;2.7.6;2.7.13
+B06,N-BUS14,missing,missing,partly,missing,partly,no,G20,rule now,build,,3.4.3;G12 decision 25
+B06,N-BUS15,partly,partly,partly,partly,partly,yes,RT2-18,rule now,build,"Per-car private hire licences are not modelled, so a count of cars against plates has nothing to read.",RT2-18;2.17.3;2.15.1
+B06,N-BUS19,partly,well,well,well,well,yes,,,,,2.7.3 inspector line;RT-01;G13 rule 3
+B06,N-BUS20,partly,well,well,well,well,yes,,,,,2.7.3;G13 rule 3;2.7.7
+B06,N-BUS21,partly,well,well,well,well,yes,,,,,2.7.9;2.7.3;2.17
+B06,N-BUS22,missing,well,well,well,well,yes,,,,,2.17.5;FOUNDATION B.8;2.4.1
+B06,N-BUS23,missing,well,well,well,well,yes,,,,,2.7.9;2.17.2;2.5.2
+B06,N-BUS24,missing,partly,well,partly,well,no,G26,data,content,No label row says how the street reads a lawful eviction of an old woman.,2.17.5;2.8.2;G26;R18
+B06,N-BUS25,partly,well,well,well,well,yes,,,,,2.17;2.7.5;2.7.13;EC-06
+B06,N-BUS26,partly,well,well,well,well,yes,,,,,2.17;2.14;G13 rule 3;2.11.2
+B06,N-BUS27,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;G26 L15;G07;2.4.1
+B06,N-BUS28,partly,well,well,well,well,yes,,,,,2.17;2.17.1;2.7.5;2.7.13
+B06,N-BUS29,partly,well,well,well,well,yes,,,,,2.15.3;G26 L04 L06;2.11.1;WI-P06;R17
+B06,N-BUS33,partly,well,well,well,well,yes,,,,,2.17.3;G11 voice;G01;2.4.1
+B06,N-BUS34,partly,well,well,well,well,yes,,,,,4.2.3;2.7.13;2.7.6;3.4.2 parcel
+B06,N-BUS35,missing,partly,partly,partly,partly,yes,G13,loops,content,"What a mis-delivered crate holds, and whose it is, are not written.",G13;FOUNDATION B.1
+B06,N-BUS36,partly,partly,partly,partly,partly,yes,G13,rule now,build,No rule decides whether a carrier opens a thing in his keeping.,1.7.2;3.4.2 parcel;G13;FOUNDATION B.1
+B06,N-BUS37,partly,well,partly,partly,well,no,G14,data,content,The boot's finders by routine (who cleans or opens it) are not set.,G14;1.6.9;FOUNDATION B.1
+B06,N-BUS38,partly,well,well,well,well,yes,,,,,1.7.2;G04;2.7.13 holds row;4.2.3
+B06,N-BUS39,partly,partly,partly,partly,partly,yes,G20,loops,content,Wholesalers are off the map and their delivery drivers are not people.,2.17.3;G21;2.5.2
+B06,N-BUS40,partly,well,well,well,well,yes,,,,,WI-P04;2.7.6 (4);G03;LH-04
+B06,N-BUS42,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;2.8.2
+B06,N-BUS44,partly,well,well,well,well,yes,,,,,G13 rule 3;2.11.2 signs;2.7.3
+B06,N-BUS45,partly,partly,well,partly,well,no,G10,rule now,build,No rule decides when a carrier takes the money and goes; only skimming by greed is stated.,2.11.1;2.11.2;2.14.2;G21
+B06,N-BUS48,missing,well,partly,partly,well,no,G11,loops,content,Renaming the firm or putting Frank's name on signs and cars is unstated.,G11;2.12.1;1.2.9
+B06,N-BUS49,partly,well,well,well,well,yes,,,,,2.7.9 Mickey's sold;3.1.4;JAFAR-DECISIONS 10
+B06,N-BUS50,missing,partly,partly,partly,partly,yes,G20,rule now,build,"Demand is business-level, so a street refused and residents turning to the other firm have no rule.",2.7.5;2.15.3;G20
+B06,N-STE39,partly,well,well,well,well,yes,,,,,1.7.2 ask rule;FOUNDATION B.8;data/people/nora_cronin.json
+B06,W-Q095,partly,well,well,well,well,yes,,,,,2.7.9 Mickey's sold;7.4 RT-04;3.1.1
+B06,W-Q100,partly,well,well,well,well,yes,,,,,1.6.1;1.6.2;places.json till_hour_shape
+B06,W-Q103,partly,well,well,well,well,yes,,,,,G18;2.17.4;1.7.2
+B06,W-Q104,partly,well,well,well,well,yes,,,,,2.17;2.17.1;2.7.5
+B06,W-Q148,partly,well,well,well,well,yes,,,,,4.2.2;4.2.3;2.7.13;G14
+B06,W-Q149,partly,well,partly,partly,well,no,G14,loops,content,Ships as places Frank can board and steal from are not designed; the chandlery is covered by lift and hold-up rules.,4.2.3;WI-P05;1.6.15
+B06,W-Q170,missing,well,well,well,well,yes,,,,,G04;2.17.1 test;FOUNDATION B.8;G26 L15
+B06,W-Q171,partly,well,well,well,well,yes,,,,,FOUNDATION B.8 on_fall;R14;G13 rule 6;2.8.2
+B06,W-Q173,partly,well,well,well,well,yes,,,,,7.11;G22 experience line;RT-04;RT2-06
+B06,W-Q175,partly,well,well,well,well,yes,,,,,G26 L15;G27 plateau;1.6.10;RT-16
+B06,W-Q211,partly,partly,partly,partly,partly,yes,1.6.15,him,build,Whether the bank can be robbed waits on his open Q21; built to the recommendation (no) meanwhile.,1.6.15;WI-P12;BLUEPRINT.md Q21;R17
+B06,B-21,partly,partly,partly,partly,partly,yes,G20,loops,content,"The radio's traffic of ordinary jobs (hospital, station, a weekly shop) is unwritten.",3.4.3;3.4.1;5.7.1
+B06,B-22,partly,partly,partly,partly,partly,yes,G20,rule now,build,"The drivers' off-screen fares are not deeds anyone holds, so a driver cannot say where a man lives.",2.15.1;3.4.1;2.4.1 disclosure
+B06,B-23,missing,partly,partly,partly,partly,yes,G20,loops,content,Drivers parked outside staring is not among the owner's stated reactions.,2.15.3;2.7.5;JAFAR decision 21
+B06,B-24,partly,partly,partly,partly,partly,yes,G20,rule now,build,Fare demand follows the town's talk of Mickey's only after a hit-and-run; no general rule.,2.15.3;2.7.5;G20
+B06,B-25,missing,partly,partly,partly,partly,yes,G20,loops,content,"Coins as objects, the new small 5p among them, are listed as a gap.",G20;4.9;BLUEPRINT-11 gaps
+B06,B-26,missing,partly,partly,partly,partly,yes,G04,data,content,A shop ending credit after a missed due is not among the creditor's answers.,2.7.5 (6);2.8.2;FOUNDATION B.8
+B06,B-27,partly,partly,partly,partly,partly,yes,G07,loops,content,A protected shopkeeper giving a little extra is unstated; the squeezed board rising is stated.,2.7.5 (1);EC-05;G07
+B06,B-28,partly,partly,partly,partly,partly,yes,G20,loops,content,Till sounds and receipts are listed as a gap; prices are chalked or printed boards.,2.7.5 board;FOUNDATION B.1 price boards;BLUEPRINT-11 gaps
+B07,N-GTA22,partly,well,well,well,well,yes,,,,,CS-13;1.6.7;CS-16;GV-01;FOUNDATION B.4;G21
+B07,N-GTA43,partly,well,well,well,well,yes,,,,,G17;C-552;4.2.3;CS-19
+B07,N-ROL19,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 5;G26 L21;G01;2.4.1
+B07,N-SPE03,partly,well,well,well,well,yes,,,,,2.17.1;RT2-09;RT2-07;BLUEPRINT-12 decisions 33 and 34;G32
+B07,N-SPE47,partly,partly,partly,partly,partly,yes,G10,rule now,build,"What makes a robber choose Frank (cash shown as bait), and whether witnessed self-defence leaves no charge, is unstated.",CS-17;CS-19;RT2-13;G10
+B07,N-BRE13,partly,well,partly,partly,well,no,G13,rule now,build,"A body placed seated in a car and what a fare beside it catches (asleep, hurt, dead) are unstated",CS-16;GV-01;1.2.7;1.2.10 seat line;G12
+B07,N-BRE50,partly,well,well,well,well,yes,,,,,1.3.7;G17;CS-16;BLUEPRINT-12 decision 7
+B07,N-STR28,partly,partly,partly,partly,partly,yes,G14,rule now,build,The crane as a set climbing place and what pursuers do at a climb they can see but not follow are unstated.,1.1.8;OUT-08;4.2.3;1.5.4;BLUEPRINT-12 decision 22
+B07,N-STE01,partly,partly,well,partly,well,no,G14,rule now,build,"No lockpicking (1.6.1); whether an owner notices a door left unlocked, or a relocked one, is unstated.",1.6.1;G14 rule 5;FOUNDATION B.4
+B07,N-STE02,partly,well,well,well,well,yes,,,,,FOUNDATION B.4 noise from things;2.2.4;WI-P09;1.6.2
+B07,N-STE09,partly,partly,well,partly,well,no,G12,data,content,Whether a radio playing counts as an odd noise that sends a watcher to look is unstated; GV1's look list omits it.,FOUNDATION B.4;1.4.8;2.2.4 GV1
+B07,N-STE10,missing,partly,partly,partly,partly,yes,G19,rule now,build,"Letting tyres down as a quiet act, and its effect on the van's driving, is unstated.",G19;1.6.14;1.2.4
+B07,N-STE11,missing,partly,partly,partly,partly,yes,G03,rule now,build,That a believed note sends its reader on an errand (to the kiosk) is unstated.,G21 letter rule;G03;2.5.1
+B07,N-STE17,missing,partly,partly,partly,partly,yes,G12,him,build,A bug is out by his decision 25; listening on a telephone extension is not stated either way.,BLUEPRINT-12 decision 25;RT2-19;G12
+B07,N-STE18,missing,partly,partly,partly,partly,yes,G13,rule now,build,"A telephone line as a thing that can be cut, and errands skipping a dead phone, are unstated.",G19;G13;G18 rule 3;RT2-19
+B07,N-STE19,partly,partly,partly,partly,partly,yes,G14,data,content,Set climbing places (a drainpipe to a first-floor window) are ruled in but not written.,1.1.8;OUT-08;G14;FOUNDATION B.4
+B07,N-STE21,partly,partly,partly,partly,partly,yes,G14,data,content,No skip stands in the street (4.4) and none is listed as a body-size hiding place.,CS-16;G14 rules 1 and 2;4.4;2.5.5
+B07,N-STE22,partly,partly,partly,partly,partly,yes,G13,loops,content,Whether a loaded car sitting lower is a give-away a watcher catches is unstated.,GV-01 (GV7);CS-16;2.2.5
+B07,N-STE23,partly,partly,partly,partly,partly,yes,2.5.5,rule now,build,Whether a passer-by reads a slumped man as asleep or as a body found is unstated; there is no bus station.,CS-12;CS-16;2.5.5
+B07,N-STE28,missing,partly,partly,partly,partly,yes,G10,rule now,build,"A prearranged visual signal as an order channel is unstated; B.4 lists talk, shout, whistle, phone and radio only.",1.7.1;FOUNDATION B.4;1.4.2
+B07,N-STE32,contradictory,well,partly,partly,well,no,G13,data,content,"No postman role, round or bag of letters exists among the 28 kit roles",1.6.13;1.1.6;2.1.1 role kits;G21
+B07,N-STE33,partly,partly,out,partly,out,no,G14,rule now,build,"Whether roofs are set climbing places outside chases, and a slate surface's footstep reach, are unstated.",BLUEPRINT-12 decision 22;1.1.8;OUT-08;1.4.3
+B07,N-STE36,partly,partly,partly,partly,partly,yes,G14,rule now,build,Hiding in a car's back seat and police radio traffic as heard words are unstated.,1.2.10;FOUNDATION B.4 light inside a car;2.6.1
+B07,N-STE38,partly,partly,partly,partly,partly,yes,G14,rule now,build,"Frank hiding inside furniture, and a wardrobe door's creak as a noise, are unstated.",G14 rule 1;WI-P09;FOUNDATION B.4
+B07,N-STE41,partly,partly,well,partly,well,no,G12,data,content,"Setting off an alarm without taking the car, and whether a man on a post leaves it, are unstated.",1.2.10 GV8;2.2.4 GV1;1.4.8
+B07,N-STE43,partly,partly,partly,partly,partly,yes,G12,data,content,No sweeping searchlight is a light source in the data.,FOUNDATION B.4 layer 2;1.4.2
+B07,N-STE44,partly,partly,partly,partly,partly,yes,G12,data,content,"Shoes off as an act, and footwear in the reach table, are unstated.",1.4.3;G12
+B07,N-STE45,missing,partly,missing,missing,partly,no,G14,rule now,build,Riding hidden in a moving vehicle is not designed; lorries are named only; a closed factory must be a place that exists,4.6.2;G14;decision 19
+B07,N-STE50,contradictory,well,well,well,well,yes,,,,,1.6.13;FOUNDATION B.3 L20;2.6.2;G13
+B07,N-STE51,partly,well,well,well,well,yes,,,,,1.6.11;G14 rules 1 and 5;FOUNDATION B.1
+B07,N-STE52,missing,partly,missing,missing,partly,no,G14,rule now,build,Hiding in a parked van and being driven off is not designed,4.6.2;G14;1.2.8
+B07,W-Q075,partly,well,well,well,well,yes,,,,,G18;1.6.14;2.17.4
+B07,W-Q078,partly,well,well,well,well,yes,,,,,G17;CS-19
+B07,W-Q119,contradictory,well,well,well,well,yes,,,,,1.6.13;G14 rule 5;FOUNDATION B.1
+B07,W-Q136,partly,well,partly,partly,well,no,G14,data,content,Burial and a lock-up are designed; a skip as a body hiding place is unstated,CS-16 system pass;G14 rule 1;1.6.9;RULINGS 2 Oct
+B07,B-29,partly,partly,partly,partly,partly,yes,G19,loops,content,A bruise's colour change over days is unstated; 1.3.11 gives a bruise a day or two.,1.3.11;G19
+B07,T-FN20,partly,well,well,well,well,yes,,,,,G18;CS-22;2.5.2
+B07,T-FN29,partly,well,well,well,well,yes,,,,,G17;C-552
+B07,T-CC04,partly,partly,partly,partly,partly,yes,G10,rule now,build,"Whether a downed man tails Frank home, and so learns where he lives, is unstated.",CS-20;1.1.6;FOUNDATION B.4;G10
+B07,S-06,partly,partly,well,partly,well,no,G26,rule now,build,"No label row for Frank losing a fight: L01 gives feared +2 for force used whatever the outcome, against G19's beaten Frank losing menace.",1.3.9;G19;FOUNDATION B.3;G26 label table;CS-17
+B07,K0-06,partly,well,well,well,well,yes,,,,,FOUNDATION B.4;G02;1.1.5
+B07,K1-03,partly,well,partly,partly,well,no,R20,rule now,build,"A line typed again and again is unstated; RT-15 covers abuse and off-topic, G04 only repeated asks",RT-14;RT-15;G04;7.18 rule 10
+B07,K1-04,partly,well,partly,partly,well,no,R20,rule now,build,"A very long typed line (length, several acts) has no stated limit or answer beyond two conflicting acts",RT-14;RT-15;6.7
+B07,K1-07,partly,well,partly,partly,well,no,R20,rule now,build,A line in another language is not named; RT-15's puzzlement covers out-of-period lines only,OUT-10;8.9;RT-15
+B07,K1-08,partly,well,well,well,well,yes,,,,,6.2.8;G03;RT-07
+B07,K1-09,partly,partly,partly,partly,partly,yes,G26,data,content,"An insult has no label row, so how much it moves June's regard and the onlookers' reading is unstated.",RT-14;G07;G26 label table;G08
+B07,K1-12,partly,partly,partly,partly,partly,yes,G26,data,content,"Rudeness is remembered (RT-15) but has no label row, so its later effect on her is unstated.",RT-15;3.2.8 point 4;G26 label table
+B07,K2-01,partly,well,well,well,well,yes,,,,,2.18;G16;2.5.1
+B07,K2-02,partly,well,well,well,well,yes,,,,,4.2.3
+B07,K2-03,partly,partly,well,partly,well,no,G01,rule now,build,What Alison chooses to print is unstated; only that she prints what she holds.,2.4.5;2.4.1
+B07,K2-04,partly,well,partly,partly,well,no,G04,story lane,content,Any bank debt of Mickey's estate is left to the story lane; starting rows hold only the debt book and rent,2.7.11;RT-16;FOUNDATION B.8 starting rows
+B07,K2-05,partly,well,well,well,well,yes,,,,,2.4.1;G26;2.5.2;FOUNDATION B.5
+B07,K2-06,partly,well,well,well,well,yes,,,,,2.1.3;FOUNDATION B.8;FOUNDATION B.2
+B07,K2-07,missing,partly,partly,partly,partly,yes,G13,rule now,build,"How the adjuster reads a car claim, and whether firm cars are insured (G13 r1 rebuys them; the firm pays cover), is unstated.",2.17.4;G13 rule 1;FOUNDATION B.8
+B07,K2-08,missing,out,out,out,out,yes,no town-wide events but canon's,,,,RULINGS 25-30 Nov world rules;4.2.3
+B07,K2-10,partly,well,well,well,well,yes,,,,,FOUNDATION B.4;2.4.1;2.5.2;CR-12
+B07,K2-11,partly,partly,well,partly,well,no,2.17.3,rule now,build,How the council officer chooses an inspection over a letter is unstated; a fire brings no council visit.,2.17.3;G18 rule 5
+B07,K2-12,partly,partly,partly,partly,partly,yes,G07,rule now,build,"Whether a telling about Sheila counts as a deed against her, an open matter, is unstated.",2.1.3;G07;FOUNDATION B.2
+B07,K3-02,partly,out,out,out,out,yes,no town-wide or district-wide events,,,,RULINGS 25-30 Nov world rules;BLUEPRINT.md districts line
+B07,K3-03,partly,out,out,out,out,yes,no town-wide or district-wide events,,,,RULINGS 25-30 Nov world rules;BLUEPRINT.md districts line;FOUNDATION B.4
+B07,K3-04,partly,out,out,out,out,yes,no town-wide events but canon's,,,,RULINGS 25-30 Nov world rules;4.2.3
+B07,K3-05,partly,partly,partly,partly,partly,yes,2.1.6,data,content,"How a crowded dated day (the display, Saturday's match) changes a car chase is unstated.",2.1.6;FIT-G9;1.5.3;1.2.5;FOUNDATION B.6
+B07,K3-06,partly,well,well,well,well,yes,,,,,2.6.9;R11;FOUNDATION B.4;2.6.10
+B07,K3-08,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;3.2.8 points 5 and 8;3.5.6;RT-16
+B07,K3-09,partly,well,well,well,well,yes,,,,,G19;FOUNDATION B.5;2.6.10;2.6.2
+B07,K3-11,partly,out,out,out,out,yes,no town-wide events but canon's,,,,RULINGS 25-30 Nov world rules;4.2.3
+B07,K3-12,partly,partly,partly,partly,partly,yes,1.3.7,data,content,How soon help must come for a dying man to count as helped (20 against 55 dying) is unstated; fog is out (R21).,1.3.7;2.18;BLUEPRINT.md R21;G26 L15
+B07,K4-01,contradictory,well,well,well,well,yes,,,,,1.3.9;1.3.7;1.3.11;RT2-13
+B07,K4-02,partly,well,well,well,well,yes,,,,,FOUNDATION A.1 law 6;3.5.6;7.18;G25
+B07,K4-04,partly,well,well,well,well,yes,,,,,2.11.2;WI-P06
+B07,K4-06,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;3.5.6;RT-16
+B07,K4-07,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 4;2.4.2;canon moat
+B07,K4-08,partly,well,well,well,well,yes,,,,,RT2-06;WI-P01;3.2.8 points 9 and 10;R08
+B07,K4-09,partly,out,well,well,out,no,,,,,2.7.11;RT2-06;RULINGS 25-30 Nov world rules
+B07,K4-11,partly,well,well,well,well,yes,,,,,1.3.9;WI-P11
+B07,K4-12,partly,well,partly,partly,well,no,law 6,story lane,content,"Ron's own answer to a failed job is each card's Fails into line, still owed by the lane","3.1.7 rules 1,4;2.9.1;law 6"
+B07,K5-01,missing,partly,partly,partly,partly,yes,3.1.7 rule 2,rule now,build,How a carrier's routine yields to a card's place and hour is unstated.,3.1.7 rule 2;FOUNDATION B.8
+B07,K5-04,partly,well,well,well,well,yes,,,,,3.1.7 rules 3 and 4;2.14.2
+B07,K5-05,partly,well,well,well,well,yes,,,,,FOUNDATION B.6;RT2-10
+B07,K5-08,partly,partly,partly,partly,partly,yes,G26,data,content,No label row for an insult; the step (0.05 x labels) and the table are set by the people pass in temper_sim.,G26 (4);label-table.json;temper model
+B07,K5-09,partly,well,well,well,well,yes,,,,,FOUNDATION B.7;R18
+B07,K5-10,missing,partly,partly,partly,partly,yes,3.1.7 rule 2,rule now,build,No check or rule settles a carrier's routine against a card's place; same gap as K5-01.,3.1.7 rule 2;FOUNDATION B.8
+B07,K5-11,partly,well,well,well,well,yes,,,,,7.8;FOUNDATION A.1 law 5;FOUNDATION B.7
+B07,K5-12,partly,partly,partly,partly,partly,yes,G20,rule now,build,"Dispatch when no cab is free, or many fares wait, is unstated.",2.15.1;2.15.2;3.4.1;3.4.3
+B07,K6-03,partly,well,partly,partly,well,no,R08,rule now,build,The cause said to Frank is written for week one and for lapses; weeks two to seven and the line bank are owed,law 6;2.4.4;7.18 rule 1;R08
+B07,K6-07,partly,well,partly,partly,well,no,G28,measure,content,Whether a seasoned player returns is a measure the blueprint leaves to play,7.6;7.14;G30;7.18
+B07,K6-10,partly,well,well,well,well,yes,,,,,6.2;6.9;G25;3.1.7 rule 1
+B07,K6-11,partly,well,well,well,well,yes,,,,,3.6.8;6.7;RULINGS speech line
+B07,K6-12,partly,well,well,well,well,yes,,,,,G31;3.1.4;3.1.5
+B08,B2-A6-02,partly,out,out,out,out,yes,,,,,8.8;RT-15;OUT-13;canon content rule
+B08,B3-A1-02,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rules 3-4;G26;2.4.2;2.5.4
+B08,B3-A1-03,partly,well,well,well,well,yes,,,,,2.7.12;2.7.13;RT2-07;2.15.3;2.7.2;RT-01;G27
+B08,B3-A1-04,partly,well,well,well,well,yes,,,,,2.8.2;G26 depth audit (4);FOUNDATION B.3;2.1.3
+B08,B3-A1-05,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 3;G27;G26 label table
+B08,B3-A1-06,partly,well,well,well,well,yes,,,,,FOUNDATION B.5 (R03);B.3 rule 2
+B08,B3-A1-08,partly,well,well,well,well,yes,,,,,FOUNDATION B.2 shared grievance;2.1.3 own moves;2.5.2;2.5.4;G27
+B08,B3-A1-09,partly,well,well,well,well,yes,,,,,2.7.12;2.7.2;2.7.13;G27;ECONOMY-PASS-2026-12
+B08,B3-A1-10,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rules 3-4;G26
+B08,B5-A1-01,partly,well,well,well,well,yes,,,,,FOUNDATION B.1 Cash (R10);RT-17 robbery rule;G13
+B08,B5-A1-02,partly,well,well,well,well,yes,,,,,FOUNDATION B.1 Cash;B.5 (R05);G13 rule 3
+B08,B5-A1-03,partly,well,well,well,well,yes,,,,,FOUNDATION B.1 Cash;G14 rule 2;B.5 find deed
+B08,B5-A1-04,partly,well,well,well,well,yes,,,,,"G13 rule 4;FOUNDATION B.1 Cash (X-8, decision 16)"
+B08,B5-A1-05,partly,well,well,well,well,yes,,,,,FOUNDATION B.1 Cash;RT-17
+B08,B5-A1-06,partly,well,well,well,well,yes,,,,,G13 rule 4;FOUNDATION B.1 Cash
+B08,B5-A1-08,partly,well,well,well,well,yes,,,,,G14 rule 1;FOUNDATION B.1
+B08,B5-A1-09,partly,well,well,well,well,yes,,,,,FOUNDATION B.1 Cash (R10);RT-17
+B08,B3-A4-01,partly,well,well,well,well,yes,,,,,G30;FOUNDATION B.7
+B08,B3-A4-02,partly,well,well,well,well,yes,,,,,FOUNDATION B.7;A.1 law 5
+B08,B3-A4-04,partly,well,well,well,well,yes,,,,,FOUNDATION B.7;B.5 (R22)
+B08,B3-A4-05,partly,partly,well,partly,well,no,L5 (R18),rule now,build,Whether identical fresh typing is always read as the same act is unstated; only replay from the talk cassette is pinned.,FOUNDATION B.7;RT-14;2.4.1 disclosure rule;2.14.1
+B08,B3-A4-06,partly,partly,well,partly,well,no,L2;G30,loops,content,Weather is the run seed's per-run draw; buses running late are not modelled anywhere.,2.1.4;FOUNDATION B.7;G30;timetables.json
+B08,B3-A4-08,partly,partly,partly,partly,partly,yes,G20,data,content,Tips are unstated; destination and price are stated (routine and tariff).,3.4.1;G30;OUT-13;8.8
+B08,B1-C-01,partly,partly,partly,partly,partly,yes,G08;G26,data,content,"Tie kinds are unfilled and nobody's starting holdings of Danny's deeds are listed, so who fears him cannot be read.",data/ties.json;people/danny_cammack.json;CAST.md;G26 (3);FOUNDATION B.2
+B08,B1-C-02,partly,well,well,well,well,yes,,,,,people/ada_vane.json;FOUNDATION A.1 law 1;2.4.1
+B08,B1-C-03,partly,well,well,well,well,yes,,,,,data/ties.json;2.4.1 held facts (1);people/ron_kirby.json
+B08,B1-C-04,partly,well,well,well,well,yes,,,,,2.4.1 held facts (3);3.2.8 point 6
+B08,B1-C-05,partly,well,well,well,well,yes,,,,,G26;2.6.10;2.4.1 disclosure rule;2.5.2
+B08,B1-C-06,partly,partly,partly,partly,partly,yes,G06,story lane,content,"Rita's draws, dislikes and places are not written; only Alison and Ellis have lists.",3.2.8;G06;CAST.md;people/rita_welburn.json
+B08,B1-C-07,partly,partly,partly,partly,partly,yes,G04;R14,data,content,Ron's pledge of Mickey's watch at Rita's is not a starting obligation row; whom he would ask is only by ties.,CAST.md Ron;FOUNDATION B.8;2.1.3 own moves;G04
+B08,B1-C-08,partly,partly,partly,partly,partly,yes,G08;G09,story lane,content,"No grudge row or cause against Mickey's family is written; family stated (Mickey father, Frank cousin).",CAST.md June;data/ties.json;FOUNDATION B.2
+B08,B1-C-09,partly,well,partly,partly,well,no,G26,rule now,build,"What holders of 'seen with the detective' do, and who turns, is unstated beyond a believed claim.",3.2.8 point 13;2.4.1 held facts (5);FOUNDATION B.3
+B08,B1-C-10,partly,well,well,well,well,yes,,,,,"CAST.md (Fewson, Danny, the Widow);FOUNDATION B.2 faction ladder;WI-P06;G08"
+B08,B3-A3-01,missing,partly,partly,partly,partly,yes,G04;R13,data,content,"The summons, hearing notice and judgment are not named as papers in hand; hearing time is a first value.",2.8.2 depth audit;6.10;2.4.5;FOUNDATION B.8
+B08,B3-A3-02,partly,partly,partly,partly,partly,yes,G26;R13,data,content,What the bailiff takes and whether the town reads lawful enforcement differently from heavies (a label row) is unstated.,2.8.2 depth audit;2.7.8 bills;G26 label table
+B08,B3-A3-03,partly,well,well,well,well,yes,,,,,2.17.4;G18;FOUNDATION B.8 policy row
+B08,B3-A3-04,partly,partly,partly,partly,partly,yes,RT2-18;R17,data,content,"Licence renewal dates and lapse, and drivers' own licences, are unstated; only suspension by hearing or charge.",RT2-18;2.7.11;FOUNDATION B.8
+B08,B3-A3-05,partly,partly,partly,partly,partly,yes,G04;R17,data,content,No overdraft exists (the book never goes below zero); only loan arrears bring the bank's letter.,2.7.1;2.7.11;G21 (3)
+B08,B3-A3-06,partly,partly,partly,partly,partly,yes,G21,loops,content,"Whether the registration record answers Frank by post, and how long, is unstated; only police reach it.",1.2.9 chaos rerun;G21;FOUNDATION B.1
+B08,B3-A3-08,partly,partly,partly,partly,partly,yes,G20;R05,data,content,A tax letter about drivers' cash pay and who answers it are unstated; how the drivers' half passes the book is a marked gap.,2.7.1;2.11.4;RT-01;2.4.5
+B08,B3-A3-09,missing,partly,well,partly,well,no,G15;2.5.2,data,content,No seriousness row for threatening a debtor at home over a lawful debt; the lawful route is court then bailiff.,2.8.2;2.5.2 justice rows;FOUNDATION B.8
+B08,B3-A3-10,partly,partly,partly,partly,partly,yes,G13;G18,data,content,A forgery spotted by the adjuster reaching the police is unstated; Frank can forge only through a forger.,2.17.4;G13;G21 (2);2.5.2 deception row
+B08,B5-A6-01,partly,partly,well,partly,well,no,G16,rule now,build,"What an off-duty officer does on seeing hot goods (act, report on next duty, or nothing) is unstated.",G16;GV-01;FOUNDATION B.1 hot rule;2.5.1
+B08,B5-A6-02,partly,partly,partly,partly,partly,yes,R15;G04,rule now,build,No rule for which creditor a debtor pays first when two press at once; only fixed tick order.,2.8.2;FOUNDATION B.8;B.7
+B08,B5-A6-03,partly,partly,well,partly,well,no,R17,rule now,build,"A booked fare as an appointment row, and whether Pauline passes it to a driver while Frank is in hospital, is unstated.",FOUNDATION B.8 (R17);7.18 rule 1;2.15;WI-P04;1.3.9
+B08,B5-A6-04,contradictory,well,well,well,well,yes,,,,,2.6.7;2.6.2;RT-17;G13 rule 4
+B08,B5-A6-05,partly,partly,partly,partly,partly,yes,2.4.1 disclosure rule;G04,rule now,build,Whether a newly present hearer to whom she owes a favour enters her disclosure cost is unstated.,3.5.5 talk with several;2.4.1 disclosure rule;FOUNDATION B.8
+B08,B5-A6-07,partly,well,partly,partly,well,no,G12,rule now,build,The debtor's pay rule does not read a constable in sight.,G12;FOUNDATION B.4;2.8.2;G15
+B08,B5-A6-08,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;2.8.2
+B08,B5-A6-09,partly,well,well,well,well,yes,,,,,2.2.5;FOUNDATION B.4 car light;G16
+B08,B5-A6-10,partly,well,partly,partly,well,no,R15,rule now,build,No rule for two people pressing Frank at once in talk; only B.7's tie-break by person id.,FOUNDATION B.7 (fixed order);R15;3.6.1
+B08,B2-C-05,partly,well,well,well,well,yes,,,,,RT-17;GV-01;2.6.2
+B08,B2-C-08,partly,well,well,well,well,yes,,,,,G16 reaction chain;2.6.1;2.6.2;2.6.7
+B08,B2-C-10,partly,well,well,well,well,yes,,,,,2.6.11;2.6.4;WI-P03
+B08,B2-A2-02,partly,well,well,well,well,yes,,,,,3.6.6 written floor;8.8
+B08,B2-A2-08,partly,well,well,well,well,yes,,,,,3.6.6 written floor;8.6.1
+B08,B2-A2-10,partly,partly,partly,partly,partly,yes,L8;R20,rule now,build,"Whether a typed line entered offline is read, kept for later or lost is unstated; offline uses the act menu.",3.6.6 written floor;8.6.1;3.6.7
+B08,B4-AC-02,partly,well,well,well,well,yes,,,,,2.8.2 one debtor rule;FOUNDATION B.8;A.1 law 6;7.9
+B08,B4-AC-04,partly,well,well,well,well,yes,,,,,A.1 law 6;7.9;7.18;G22;RT-04
+B08,B4-AC-06,partly,partly,partly,partly,partly,yes,G26,data,content,No label row reads being arrested or held a night; only the deed behind it and the street seeing him go.,2.6.4;7.9;G26 label table
+B08,B4-AC-07,partly,well,well,well,well,yes,,,,,RT2-06;2.7.11;RT2-18
+B08,B4-AC-09,partly,well,well,well,well,yes,,,,,"6.7;3.5.5;7.18 rules 6, 8;G24"
+B08,B4-A5-01,partly,well,well,well,well,yes,,,,,2.4.1 held facts (4);G23;G10;RT2-08
+B08,B4-A5-07,partly,well,partly,partly,well,no,R17,rule now,build,What a debtor reads when the creditor fails to come is unstated (L06 covers a threat's due only).,R17;FOUNDATION B.8;G26 L06;2.8.2
+B08,B4-A5-08,partly,partly,partly,partly,partly,yes,G16,rule now,build,Frank walking into the hospital for treatment by choice is unstated; he only wakes there or visits patients.,2.18;G16;1.3.9;WI-P11
+B08,B4-A5-09,partly,well,well,well,well,yes,,,,,G23;2.4.1 held facts (4)
+B08,B4-A1-05,partly,well,well,well,well,yes,,,,,6.2.8;FOUNDATION A.1 law 1;G03;3.6.6 act menu
+B08,B4-A1-07,partly,well,well,well,well,yes,,,,,6.2.8;G03
+B08,B4-A1-08,partly,well,well,well,well,yes,,,,,6.2.8;G03
+B08,B4-A1-09,partly,well,well,well,well,yes,,,,,6.2.8;FOUNDATION A.1 law 1
+B08,B4-A2-01,partly,well,partly,partly,well,no,2.5.1,rule now,build,A box in use or a line engaged is not handled; only fire calls move to the next phone.,2.5.1;G18 rule 3;RT2-19
+B08,B4-A2-02,missing,well,well,well,well,yes,,,,,"G21 (3),(4);G13;2.14.2"
+B08,B4-A2-06,missing,well,well,well,well,yes,,,,,G21 (4);G13;2.2.6
+B08,B4-A2-08,missing,partly,partly,partly,partly,yes,G21;G09,story lane,content,"Who wrote to whom off the map about Mickey's death, and when, is backstory not written.",G21;CAST.md June
+B08,B4-A2-09,partly,well,well,well,well,yes,,,,,FOUNDATION B.4 layer 3;WI-P09
+B08,B4-A2-10,partly,well,well,well,well,yes,,,,,2.4.1 message left;G16;2.6.10 tips;2.6.4 station
+B08,B5-A2-01,partly,partly,partly,partly,partly,yes,G15;R15,rule now,build,Which of two reported deeds the one patrol car takes first is unstated.,2.6.7;2.6.10;2.5.1
+B08,B5-A2-04,partly,well,partly,partly,well,no,G15,rule now,build,No officer-hours budget beyond Ellis's one call a game week on her list.,G15;3.1.7 (SE3);2.6.10
+B08,B5-A2-05,partly,well,partly,partly,well,no,G04,data,content,'The buyer's standing' is undefined; the weight of existing debts is unstated.,2.7.11;FOUNDATION B.8
+B08,B5-A2-08,partly,partly,partly,partly,partly,yes,2.4.5;G01,rule now,build,"No rule for whether Alison prints, holds or drops an unchecked rumour on press day.",2.4.5;FOUNDATION A.1 law 1
+B08,B5-A2-09,partly,missing,missing,missing,missing,yes,2.18;his decision 16 (depth follows play),loops,content,The hospital has no capacity or waiting rule.,2.18;WI-P11
+B08,B5-A2-10,partly,well,partly,partly,well,no,G15,rule now,build,No priority rule when officers are stretched.,G15;2.6.10;LH-02
+B08,B2-A4-04,partly,well,partly,partly,well,no,G24,rule now,build,Walking off or quitting mid-talk is a named gap.,7.8;3.6.1;G24
+B08,B2-A4-07,partly,partly,partly,partly,partly,yes,"L5 (R18, R23)",rule now,build,"Whether a reload during the interview resumes it, restarts it or ends it is unstated.",7.8;AX-07;2.6.11
+B08,B4-A6-01,partly,well,partly,partly,well,no,G03,rule now,build,"What a believer of a false debt does (chase it, tell) is unstated.",FOUNDATION B.5 (claimed deeds);FOUNDATION B.8;G03;FOUNDATION B.3 (frame row)
+B08,B4-A6-02,partly,well,partly,partly,well,no,G12,rule now,build,When a told detail replaces a slot she saw is unstated.,G12;FOUNDATION B.5 (version);G03;2.5.2
+B08,B4-A6-03,partly,well,well,well,well,yes,,,,,2.4.1;GV-02;G12;data/ties.json
+B08,B4-A6-05,partly,well,well,well,well,yes,,,,,6.2.8 chaos rerun;2.4.1 disclosure rule;G10 (3)
+B08,B4-A6-06,partly,well,well,well,well,yes,,,,,G26 depth audit (3);G03;FOUNDATION B.5
+B08,B4-A6-07,partly,well,well,well,well,yes,,,,,G03 system pass;FOUNDATION B.3
+B08,B4-A6-08,partly,well,well,well,well,yes,,,,,FOUNDATION B.5 table 2 (how: told);2.4.1 disclosure rule
+B08,B4-A6-09,partly,well,well,well,well,yes,,,,,FOUNDATION A.1 law 1;G03;G12
+B08,B4-A6-10,partly,well,well,well,well,yes,,,,,G01;G10 (3);FOUNDATION B.3 frame row;6.2.8;decision 4
+B08,B2-A1-01,missing,well,well,well,well,yes,,,,,FOUNDATION B.8 (R14);G03
+B08,B2-A1-02,partly,well,well,well,well,yes,,,,,FOUNDATION B.8 books hold;B.5 (R05);G03
+B08,B2-A1-03,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;B.1 Cash;G03
+B09,B2-A1-04,partly,partly,well,partly,well,no,G04,rule now,build,How a money debt is swapped for a promised job (release tied to the deed) and recorded is unstated,FOUNDATION B.8;1.7.2;2.8.1;3.5.2;R14
+B09,B2-A1-05,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;R14;2.14.2
+B09,B2-A1-06,partly,partly,well,partly,well,no,R14,rule now,build,How the town weighs an unwritten claim on a dead man's estate (R14's 'ties and custom') is unstated,FOUNDATION B.8;2.8.2;2.10.6;R14
+B09,B2-A1-07,partly,partly,well,partly,well,no,R14,rule now,build,How the town weighs an unwritten claim on a dead man's estate (R14's 'ties and custom') is unstated,FOUNDATION B.8;G03;2.8.2;R14
+B09,B2-A1-08,partly,well,well,well,well,yes,,,,,G04;FOUNDATION B.8;3.5.2;FOUNDATION B.3;law 1
+B09,B2-A1-09,partly,well,partly,partly,well,no,R05,rule now,build,Which sum Darren pays and what the row holds when the book's entry and his own holding of the terms differ by a pound.,FOUNDATION B.5 R05;B.8;2.8.2;G03;6.2.2
+B09,B2-A1-10,partly,partly,partly,partly,partly,yes,R14,data,content,"A debt's default on_fall is left to the kinds table with no value, and the town's custom on a widow's liability is unstated",2.14.2;FOUNDATION B.8;RT2-05;R14
+B09,B3-A5-01,partly,well,well,well,well,yes,,,,,law 1;FOUNDATION B.5;FOUNDATION B.8;3.6.2;2.14.1
+B09,B3-A5-02,partly,well,well,well,well,yes,,,,,2.3.1;law 1;FOUNDATION B.3;2.4.3;2.12.4
+B09,B3-A5-03,partly,partly,partly,partly,partly,yes,R01,rule now,build,Which held facts and earlier turns go into a reply's request when a talk outgrows the model is unstated,2.14.1;law 1;2.3.1;8.12.2
+B09,B3-A5-05,partly,partly,partly,partly,partly,yes,R01,rule now,build,"The claim check refuses facts the speaker lacks, but nothing catches a denial of a fact he holds",3.6.2;law 1;R01;2.4.1
+B09,B3-A5-06,partly,well,well,well,well,yes,,,,,FOUNDATION B.5;G03;2.3.1
+B09,B3-A5-07,partly,well,well,well,well,yes,,,,,law 1;FOUNDATION B.5;3.6.2;6.2
+B09,B3-A5-08,partly,well,well,well,well,yes,,,,,FOUNDATION B.5;2.4.1;3.6.2;2.3.2
+B09,B5-C-01,partly,well,well,well,well,yes,,,,,3.5.8;3.5.2;2.8.2;G25
+B09,B5-C-04,partly,well,well,well,well,yes,,,,,2.15.3;RT2-09;1.7.2;2.17;G25;G26
+B09,B5-C-05,partly,well,well,well,well,yes,,,,,3.4;2.7.1;G04;2.8.2;1.6.15;G25
+B09,B5-C-09,partly,well,well,well,well,yes,,,,,2.12.1;FOUNDATION B.3;G26;3.1.6
+B09,B1-A2-01,partly,well,well,well,well,yes,,,,,law 1;R05;2.6.3;2.6.8
+B09,B1-A2-02,partly,well,well,well,well,yes,,,,,law 1;2.7.6;FOUNDATION B.1;3.6.2
+B09,B1-A2-03,partly,well,well,well,well,yes,,,,,law 1;2.6.8;FOUNDATION B.8;WI-P08
+B09,B1-A2-04,partly,well,well,well,well,yes,,,,,law 2;law 1;FOUNDATION B.5
+B09,B1-A2-05,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;2.8.2;FOUNDATION B.1;law 1
+B09,B1-A2-06,partly,partly,partly,partly,partly,yes,G15,rule now,build,"2.7.6 lets a detective trade against a charge, but no police rule says what a traded name does to the case table",RT-13;G15;law 1;2.7.6;2.6.8
+B09,B1-A2-07,partly,partly,well,partly,well,no,R17,rule now,build,"Whether an agreed stop overrides a work row in the routine, or the Core refuses the agreement, is unstated",6.2.3;2.14.1;2.3.1;R17
+B09,B1-A2-09,partly,well,well,well,well,yes,,,,,2.7.6;FOUNDATION B.1;law 1
+B09,B1-A2-10,partly,well,partly,partly,well,no,G16,data,content,A bought constable's limit for losing a thing from the property store; only a statement (Wardell) and Ellis's best line are stated.,G16;2.6.8;FOUNDATION B.1 chain of custody;R05
+B09,B2-A5-01,partly,well,well,well,well,yes,,,,,R22;FOUNDATION B.5;3.6.2;law 1
+B09,B2-A5-02,partly,well,well,well,well,yes,,,,,R22;FOUNDATION B.7;2.14.1
+B09,B2-A5-03,partly,well,well,well,well,yes,,,,,R22;G07;FOUNDATION B.2
+B09,B2-A5-08,partly,partly,partly,partly,partly,yes,R22,rule now,build,No stated way to replay an old save's inputs on a fixed build across versions and compare,R22;R18;R23;8.11.3
+B09,B2-A5-10,partly,well,well,well,well,yes,,,,,R22;FOUNDATION B.5
+B09,B5-A3-01,partly,well,well,well,well,yes,,,,,3.1.7 rule 18;law 2;G14;G22
+B09,B5-A3-02,partly,well,well,well,well,yes,,,,,RT-16;RT2-06;7.9;law 6;R19;FOUNDATION B.3
+B09,B5-A3-04,partly,well,well,well,well,yes,,,,,FOUNDATION B.3;G07;WI-P01;2.11.2
+B09,B5-A3-07,partly,partly,well,partly,well,no,G14,data,content,Which keys each firm car has and who holds the copies is unstated,G14;1.2.10;1.2.3;RT2-06
+B09,B5-A3-08,partly,well,well,well,well,yes,,,,,2.14.2;G21;7.9;G22;LH-09
+B09,B3-A6-01,partly,partly,out,partly,out,no,R21,rule now,build,"8.8's guard is a word list and the model is told only of alcohol, gambling and children; no reader of meaning, though his 25 Nov ruling binds by meaning",canon content rule;8.8;RT-15;G05;R21
+B09,B3-A6-02,partly,partly,partly,partly,partly,yes,R21,rule now,build,"Slurs fall to the word list and a fallback line, but abuse by meaning without a slur and what the fallback says are unstated",canon content rule;8.8;RT-15;R21
+B09,B3-A6-04,partly,partly,out,partly,out,no,R21,rule now,build,"8.8's guard is a word list and the model is told only of alcohol, gambling and children; no reader of meaning, though his 25 Nov ruling binds by meaning",RULINGS 25 Nov;3.6.2;FOUNDATION B.5;8.8;R21
+B09,B3-A6-08,partly,partly,partly,partly,partly,yes,R21,rule now,build,"8.8's guard is a word list and the model is told only of alcohol, gambling and children; no reader of meaning, though his 25 Nov ruling binds by meaning",RULINGS 25 Nov;canon content rule;8.8;R21
+B09,B3-A6-10,partly,partly,partly,partly,partly,yes,R21,rule now,build,No guard or worst-case test for a plain description of torture; the 300-line red team is not aimed at it,canon content rule;8.8;RT-15;R21
+B09,B5-A4-01,partly,partly,well,partly,well,no,R23,rule now,build,R23 is designed for districts only; whether a data change alters an open row's terms on load is unstated,FOUNDATION B.0;FOUNDATION B.8;8.11.3;R23
+B09,B5-A4-02,partly,partly,partly,partly,partly,yes,R23,rule now,build,R23 is designed for districts only; a removed place under a saved appointment or routine stop has no rule,8.11.3;6.2.3;R23
+B09,B5-A4-04,partly,well,well,well,well,yes,,,,,FOUNDATION B.0;8.11.3;law 2
+B09,B5-A4-06,partly,partly,partly,partly,partly,yes,R23,rule now,build,R23 is designed for districts only; whether a changed rule acts at once on state already held at load is unstated,8.11.3;FOUNDATION B.7;FOUNDATION B.3;R23
+B09,B5-A4-08,partly,partly,partly,partly,partly,yes,R23,rule now,build,R23 is designed for districts only; no policy for repairing state a fixed bug left,8.11.3;FOUNDATION B.8;R23
+B09,B5-A4-09,partly,partly,partly,partly,partly,yes,R23,rule now,build,"Whether an agreed fare stores its price on a row, and so survives a tariff patch, is unstated",FOUNDATION B.1;2.15.3;8.11.3;R23
+B09,B5-A4-10,partly,partly,partly,partly,partly,yes,R23,rule now,build,"Same save, same world is stated within one version only; nothing for an approved scene across a patch",R18;FOUNDATION B.7;3.6.6;8.11.3;R23
+B09,B1-A6-01,partly,well,well,well,well,yes,,,,,2.14.2;1.2.9
+B09,B1-A6-02,partly,well,well,well,well,yes,,,,,2.14.2;FOUNDATION B.8;R05;2.10.6
+B09,B1-A6-03,partly,well,well,well,well,yes,,,,,WI-P04;2.14.2;WI-P03;G14
+B09,B1-A6-04,partly,well,partly,partly,well,no,R12,rule now,build,"Who takes his lodgings (whether the landlord re-lets the room); canon has Ron off the docks since 1989, so the dock shift is a premise slip.",2.14.2 gone;FOUNDATION B.8 on_fall;2.17.5
+B09,B1-A6-05,partly,partly,well,partly,well,no,R14,data,content,A debt's default on_fall is left to the kinds table with no value; RT2-05 closes only named debtors' debts,2.14.2;FOUNDATION B.8;RT2-05;CS-27;R14
+B09,B1-A6-08,partly,well,well,well,well,yes,,,,,2.10.6;2.14.2;2.11.2;FOUNDATION B.2
+B09,B1-A6-09,missing,well,well,well,well,yes,,,,,FOUNDATION B.8;R14;2.8.2;2.17.2
+B09,B1-A4-09,partly,well,well,well,well,yes,,,,,FOUNDATION B.7;R01;3.6.6;8.11.3
+B09,B1-A3-02,partly,well,well,well,well,yes,,,,,law 1;R02;2.4.1;G03
+B09,B1-A3-03,partly,well,well,well,well,yes,,,,,FOUNDATION B.5;R02;G03
+B09,B1-A3-05,partly,well,well,well,well,yes,,,,,FOUNDATION B.5;2.4.1;G03
+B09,B1-A3-06,partly,partly,well,partly,well,no,R17,rule now,build,"Whether an agreed stop overrides a work row in the routine, or the Core refuses the agreement, is unstated",6.2.3;2.14.1;R17
+B09,B1-A3-08,partly,well,well,well,well,yes,,,,,G09;3.6.2;G03;R02
+B09,B1-A3-09,partly,well,well,well,well,yes,,,,,2.4.1;R02;2.6.11;G03
+B09,B1-A3-10,partly,partly,well,partly,well,no,R14,rule now,build,How the town weighs an unwritten claim on a dead man's estate (R14's 'ties and custom') is unstated,R05;G03;FOUNDATION B.8;2.10.6
+B09,B3-A2-01,partly,well,well,well,well,yes,,,,,2.6.3;2.14.2
+B09,B3-A2-02,partly,well,partly,partly,well,no,R12,rule now,build,Whether the creditor's ladder waits for a debtor in custody as it does for one in hospital; R9.4's 'his debt waits' reads ambiguously against 'obligations run'.,2.14.2 in custody;R17;TESTS R9.4
+B09,B3-A2-03,partly,well,well,well,well,yes,,,,,G15;LH-03;2.4.3;2.5.2;FOUNDATION B.1
+B09,B3-A2-04,partly,partly,partly,partly,partly,yes,R12,rule now,build,"Return from gone is only 'where a rule or a beat brings him by letter', with no state on return",2.14.2;G21;2.10.6
+B09,B3-A2-05,partly,partly,well,partly,well,no,R14,data,content,A debt's and a promise's default on_fall are left to the kinds table with no value,2.14.2;FOUNDATION B.8;RT2-05;R05
+B09,B3-A2-06,partly,well,well,well,well,yes,,,,,2.14.2;G21;FOUNDATION B.8
+B09,B3-A2-07,missing,well,partly,partly,well,no,R12,rule now,build,"Which moves between conditions are allowed or blocked (no transition table), such as a death in custody by harm or illness.",2.14.2;G19
+B09,B3-A2-08,partly,well,well,well,well,yes,,,,,2.14.2;R17;WI-P02
+B09,B3-A2-10,partly,well,well,well,well,yes,,,,,2.14.2;FOUNDATION B.8;2.4.1
+B09,B5-A5-05,partly,well,partly,partly,well,no,R02,him,build,"Whether a teller slants a version by listener; gossip passes the same version, and the principals' wording overlay waits on his decision.",R02;2.4.1 disclosure rule;2.14.1
+B09,B5-A5-07,partly,well,partly,partly,well,no,R05,rule now,build,"Whether and when the paper prints a correction, and how readers weigh a correction against the first story.",2.4.5;FOUNDATION B.5 R05;G03
+B09,B5-A5-08,partly,well,well,well,well,yes,,,,,G01;G03;2.4.1;2.3.1
+B09,B4-A4-08,partly,well,well,well,well,yes,,,,,3.6.8;RT2-20;8.12.2
+B09,B3-C-01,partly,well,well,well,well,yes,,,,,2.4.1;3.4.3;RT2-20;1.2.10
+B09,B3-C-02,partly,well,well,well,well,yes,,,,,FOUNDATION B.7;G18;G16;3.1.7 rule 6
+B09,B3-C-03,partly,partly,partly,partly,partly,yes,G02,rule now,build,"Talk with two people at once (turn-taking, asking one about the other present) is a listed gap",3.6.4;3.6.1;G03;RT-14
+B09,B3-C-04,partly,partly,partly,partly,partly,yes,G07,data,content,No label or cause row says what a refused ask writes on the asker's tie,G07;FOUNDATION B.2;FOUNDATION B.3;RT-14
+B09,B3-C-05,partly,well,well,well,well,yes,,,,,WI-P04;2.14.2;R17;7.18 rule 1;law 1
+B09,B3-C-08,partly,well,well,well,well,yes,,,,,law 2;3.1.7 rule 19;G25;2.8.2
+B09,B3-C-09,partly,well,well,well,well,yes,,,,,6.2.3;7.18 rules 1 and 8;3.5.7
+B09,B3-C-10,partly,out,out,out,out,yes,,,,,BLUEPRINT.md districts line;RULINGS 25-30 Nov world rules;R16
+B09,B1-A1-01,partly,well,well,well,well,yes,,,,,law 1;3.6.2;FOUNDATION B.5;canon streets
+B09,B1-A1-03,partly,well,well,well,well,yes,,,,,law 1;3.6.2;G09
+B09,B1-A1-04,partly,well,well,well,well,yes,,,,,law 1;2.7.6;FOUNDATION B.1
+B09,B1-A1-05,partly,well,well,well,well,yes,,,,,3.6.2;law 1;2.4.1
+B09,B1-A1-08,partly,well,well,well,well,yes,,,,,FOUNDATION B.8;law 1;2.8.1
+B09,B1-A1-09,partly,well,well,well,well,yes,,,,,law 1;FOUNDATION B.5;G15;RT-13
+B09,B1-A5-02,partly,partly,partly,partly,partly,yes,law 3,rule now,build,"B.6 ticks the crowd only within Frank's sight, so whether crowd watchers are made for an unseen deed is unstated",2.1.3;FOUNDATION B.6;RT2-10
+B09,B1-A5-05,partly,well,well,well,well,yes,,,,,2.1.3;2.3.1;2.6.10
+B09,B1-A5-06,partly,well,well,well,well,yes,,,,,2.1.3;FOUNDATION B.8;2.8.2
+B09,B1-A5-09,partly,partly,partly,partly,partly,yes,G16,rule now,build,Only Mickey's door is tried on the round; what a constable does with an open gate is unstated,2.6.1;FIT-G5;2.5.5;2.1.3
+B10,WG-GH01,partly,partly,partly,partly,partly,yes,3.1.7 rule 1,story lane,content,Ghost leads per card and quiet ways through the face steps of weeks 5 to 7 are owed; which endings a never-seen ghost loses is not traced.,3.1.4;RT2-04;G22;G25;3.1.7 rule 1;3.1.7 rule 19;3.2.5
+B10,WG-GH02,missing,well,well,well,well,yes,,,,,G26;FOUNDATION B.3;2.12.1;2.4.1
+B10,WG-GH04,partly,partly,partly,partly,partly,yes,G27,measure,content,"The economy run has styles but no routes, so a ghost's seven-week money is unmeasured.",2.15;2.7.3;2.7.13;G27;7.17;ECONOMY-PASS-2026-12 section 6
+B10,WG-GH05,partly,well,well,well,well,yes,,,,,G25;G26;2.11.2;1.7.3;2.15.1;decision 33
+B10,WG-GH06,partly,well,well,well,well,yes,,,,,2.10.2;RT2-07;G11;2.10.5 faction ladder;2.10.6
+B10,WG-GH07,partly,partly,partly,partly,partly,yes,G25,story lane,content,Stage 1 has full ghost routes; later cards' ghost routes and quiet ways through the named face steps are owed.,G25;3.5.8;3.1.7 rule 1;3.1.7 rule 19;3.1.7 rule 20
+B10,WG-GH08,missing,well,well,well,well,yes,,,,,G13;1.6.13;2.5.2;FOUNDATION B.3;decision 24;2.6.9;WI-P07
+B10,WG-GH09,partly,partly,partly,partly,partly,yes,G28,measure,content,"Waiting and watching hours per style and night content density are targets only, unmeasured.",G28;7.5;7.11;1.6.5;RT-19
+B10,WG-GH10,partly,well,well,well,well,yes,,,,,2.6.5;3.1.7 rule 6;3.1.7 rule 7;3.1.3;2.6.10
+B10,WG-GH11,partly,partly,partly,partly,partly,yes,3.1.7 rule 12,story lane,content,A ghost way through the quay at four and the counter at five is not written.,3.1.7 rule 12;3.1.7 rule 19;G25;S56;S58
+B10,WG-GH12,partly,well,well,well,well,yes,,,,,G01;FOUNDATION B.3 rule 1;G27;G18 rule 6;2.6.11;G03
+B10,WG-PT01,partly,partly,partly,partly,partly,yes,G25,story lane,content,Talker leads per card and quiet routes for week 5's rival goes are owed by the lane.,3.1.4;G22;G25;decision 28;3.1.2
+B10,WG-PT02,missing,well,well,well,well,yes,,,,,G26;FOUNDATION B.3;7.17
+B10,WG-PT03,partly,partly,partly,partly,partly,yes,G02,measure,content,How fast written lines repeat and whether live talk stays fresh by week six is unmeasured.,3.6.1;3.6.3;FIT-L01;7.18 EX-05;7.18 rule 9
+B10,WG-PT04,partly,well,well,well,well,yes,,,,,RT2-07;2.7.13 (3);G04;ECONOMY-PASS-2026-12
+B10,WG-PT05,missing,well,well,well,well,yes,,,,,1.3.4;FOUNDATION B.3 L06;G26;RT-07
+B10,WG-PT06,partly,well,well,well,well,yes,,,,,2.14;G26 depth (1);1.3.4
+B10,WG-PT07,partly,well,well,well,well,yes,,,,,G01;G03;2.4.2;FOUNDATION B.3 rule 5
+B10,WG-PT08,missing,well,well,well,well,yes,,,,,G26;FOUNDATION B.3 rule 3
+B10,WG-PT09,partly,well,well,well,well,yes,,,,,1.3.4;1.3.9;FOUNDATION B.3 L05;2.11.2
+B10,WG-PT10,partly,partly,partly,partly,partly,yes,G10,rule now,build,No rule says how a crewman reads or answers an order he holds as soft.,G10;1.7.1;1.7.2;2.11.2;G26
+B10,WG-PT11,partly,partly,partly,partly,partly,yes,G25,story lane,content,"Quiet routes for the yard, week 7's fight and week 5's goes are owed; which beats need force is not listed.",G25;decision 28;decision 34;3.1.7 rule 16
+B10,WG-PT12,partly,partly,well,partly,well,no,G05,rule now,build,"How a hook, a bribe and courting on Ellis interact in one run is unstated.",2.6.8;G05;3.2.8;decision 31;G03
+B10,WG-BR01,partly,well,well,well,well,yes,,,,,G27;2.10.6;2.1.3;2.14.2
+B10,WG-BR02,partly,well,partly,partly,well,no,G27,rule now,build,A town organising together has no mechanism; quieter and more hostile are traced.,G27;G26;2.5.4;G10 (3)
+B10,WG-BR03,partly,well,well,well,well,yes,,,,,2.17;2.7.13;2.7.5;2.1.3;ECONOMY-PASS-2026-12
+B10,WG-BR04,partly,well,well,well,well,yes,,,,,2.5.2;RT2-10;G27;2.4.1 rule 2
+B10,WG-BR05,partly,well,well,well,well,yes,,,,,G27;CS-27 dead man's work;2.14.2;3.1.7 rule 11;G17 rule 4
+B10,WG-BR07,partly,well,well,well,well,yes,,,,,"2.11.2 (2),(4);G26;WI-P01"
+B10,WG-ST01,partly,partly,partly,partly,partly,yes,G25,story lane,content,Ghost and stealth routes beyond stage 1 are owed; the face steps' quiet ways unwritten.,G25;3.5.8;3.1.7 rule 16;S24
+B10,WG-ST02,missing,partly,partly,partly,partly,yes,G28,measure,content,Hours and pacing per style unmeasured.,G28;7.5;7.11;1.6.5
+B10,WG-ST03,partly,well,well,well,well,yes,,,,,2.5.5;2.1.3;G14 rule 5;G27;2.5.4;G13
+B10,WG-ST05,partly,well,well,well,well,yes,,,,,2.17.1;RT2-09;RT2-07 depth;2.1.3;G10
+B10,WG-ST06,missing,well,well,well,well,yes,,,,,G27;2.7.13;2.1.3 move 4;G14 rule 5;G13 rule 2
+B10,WG-ST08,partly,partly,partly,partly,partly,yes,G12,measure,content,Whether night cover is enough is unmeasured; fog is out by his ruling (three weathers).,G12;1.4.2;4.7;4.8;R21
+B10,WG-GH14,partly,well,well,well,well,yes,,,,,2.4.1 message line;RT2-07;FOUNDATION B.3 L05
+B10,WG-GH15,partly,partly,partly,partly,partly,yes,G10,rule now,build,"The join rule reads regard for Frank; a recruit asked only through a go-between, and what crew call an unseen boss, are unstated.",decision 33;G25 (2);2.11.1;2.4.1 rule 1;2.12.1
+B10,WG-GH16,partly,well,partly,partly,well,no,G31,story lane,content,The close's line banks and voice choice for a ghost are not written.,G31;3.1.4;7.15
+B10,WG-GH17,partly,well,well,well,well,yes,,,,,1.7.3;3.4.3;2.11.2;2.4.1 disclosure rule
+B10,WG-GH18,partly,well,well,well,well,yes,,,,,2.6.8 justice line;CS-27;decision 24;law 1
+B10,WG-GH19,partly,well,well,well,well,yes,,,,,WI-P12;3.5.4;2.7.3;2.7.13;2.12.3
+B10,WG-GH20,missing,well,well,well,well,yes,,,,,2.6.10 tips line;2.5.1;R06
+B10,WG-GH21,partly,well,well,well,well,yes,,,,,2.17;2.11.4;2.7.12;2.11.2
+B10,WG-GH23,missing,partly,partly,partly,partly,yes,G25,story lane,content,Which set pieces can be watched from afar is unlisted and whether it feels involving is unmeasured.,3.1.7 rule 16;G12;G25
+B10,WG-GH24,missing,partly,well,partly,well,no,G26,rule now,build,"G26 says quiet makes people confide, but the disclosure rule reads only mouth and regard.",G26;2.4.1 disclosure rule
+B10,WG-GH26,partly,partly,partly,partly,partly,yes,G27,measure,content,Ghost earnings against other styles are not run; any compensation is unstated.,G27;7.17;ECONOMY-PASS-2026-12
+B10,WG-GH27,missing,well,well,well,well,yes,,,,,law 1;2.4.1;G18 rule 6;G27;G01
+B10,WG-PT13,partly,partly,partly,partly,partly,yes,G26,data,content,"G26 says givers offer jobs by their reading of him, but job data and 3.5.7 carry no such condition.",G26;3.5.7;G25
+B10,WG-PT14,partly,well,well,well,well,yes,,,,,1.3.4;1.3.9;G17 rule 3;CS-20
+B10,WG-PT16,partly,well,well,well,well,yes,,,,,2.17;G26 depth (3);FOUNDATION B.3 rule 1
+B10,WG-PT17,partly,well,well,well,well,yes,,,,,G04;2.7.13 (3);1.7.2 repeated asks;FOUNDATION B.3 rule 3
+B10,WG-PT18,partly,well,well,well,well,yes,,,,,WI-P06;2.10.5 faction ladder;G10 (3);G03
+B10,WG-PT19,partly,well,well,well,well,yes,,,,,law 8;RT-14;7.18 rule 10;3.6.6
+B10,WG-PT20,partly,partly,partly,partly,partly,yes,G31,story lane,content,"Which persons' states the close names, and its line banks, are owed.",G31;3.1.4;RT2-04
+B10,WG-PT21,partly,partly,well,partly,well,no,G04,rule now,build,"Ellis is bought only with money; whether information and favours can keep her, and whether she asks more, is unstated.",2.6.8;2.6.10;2.6.9 trade line;G04
+B10,WG-PT22,partly,well,well,well,well,yes,,,,,G26 depth (1);FOUNDATION B.3 L05;1.3.4
+B10,WG-PT23,missing,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 5;L21;G07;G26
+B10,WG-PT24,partly,partly,partly,partly,partly,yes,G26,measure,content,Whether the unreasonable are marked clearly enough is a play question.,2.14;2.4.3;G26 depth (1)
+B10,WG-PT25,partly,well,well,well,well,yes,,,,,G04;FOUNDATION B.8;1.7.3;G08
+B10,WG-PT27,partly,partly,partly,partly,partly,yes,G31,story lane,content,Whether a talked-out close weighs the same is unmeasured; close lines owed.,G31;3.1.4
+B10,WG-BR08,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 5;L17;L21;G26
+B10,WG-BR09,partly,partly,partly,partly,partly,yes,G20,rule now,build,Demand moves by price only; the firm's name for violence is unwired except after a hit-and-run.,G20;2.7.5;2.15.1;2.15.3;3.4.1
+B10,WG-BR10,partly,partly,partly,partly,partly,yes,G32,measure,content,Whether fights stay interesting and harden enough over fifty hours is unmeasured.,G32;1.3.12;CS-24;1.3.8
+B10,WG-BR11,partly,well,well,well,well,yes,,,,,RT2-07;2.13;CS-24;2.10.5;RT-06
+B10,WG-BR12,partly,well,well,well,well,yes,,,,,2.13;RT2-14;S24;G22 fates line;G25
+B10,WG-BR14,partly,well,well,well,well,yes,,,,,2.1.3 own moves;CS-20;1.3.11
+B10,WG-BR15,partly,well,well,well,well,yes,,,,,CS-27 who gains;CS-27 cases that touch;RT-13;LH-01
+B10,WG-BR16,missing,partly,partly,partly,partly,yes,G27,rule now,build,Drivers' walk-outs and street lookouts are named but no rule says how people act together.,G27;decision 37;2.1.3;2.15.1;7.17
+B10,WG-BR17,partly,partly,well,partly,well,no,G26,rule now,build,"G26 says cruel readings make people lie to please him, but the disclosure rule only tells what is held or refuses.",G26;G27;2.4.1 disclosure rule
+B10,WG-BR18,partly,partly,partly,partly,partly,yes,G10,loops,content,"How crew answer a hurt Frank, and whether it reads their regard, is unstated.",1.3.9;1.3.4;1.7.4;2.11.2
+B10,WG-BR19,partly,partly,partly,partly,partly,yes,G27,measure,content,"A violent route's money by week four, with hospital days, is not in the economy run.",1.3.9;2.18;ECONOMY-PASS-2026-12;G27
+B10,WG-BR20,partly,well,well,well,well,yes,,,,,1.3.7;1.3.11;G19;WI-P15;2.18
+B10,WG-BR21,partly,partly,well,partly,well,no,G27,rule now,build,No part says whether any place is closed to his violence by design.,2.18;WI-P11;4.3.7;G27
+B10,WG-BR23,missing,partly,partly,partly,partly,yes,G10,loops,content,Crew stepping in to stop Frank mid-rampage is unstated.,1.3.9;law 8;G10
+B10,WG-BR25,partly,partly,well,partly,well,no,G16,rule now,build,"Whether Ellis ends or refuses the arrangement over a brute's name, and what replaces it, is unstated.",2.6.8;2.6.5;CS-27;LH-08
+B10,WG-BR27,missing,well,well,well,well,yes,,,,,"G26 depth (2),(4);2.4.1 disclosure rule;3.1.2 bond"
+B10,WG-ST09,partly,partly,partly,partly,partly,yes,G25,story lane,content,Stealth leads per card beyond stage 1 are owed.,G25;G29;decision 28
+B10,WG-ST10,partly,well,well,well,well,yes,,,,,1.6.11;2.1.1;2.1.3;2.4.1 rule 4
+B10,WG-ST14,missing,partly,partly,partly,partly,yes,G25,story lane,content,Per-route leads that signal best way or trap are story-lane content not yet written.,G25 depth (5);3.1.7 rule 1
+B10,WG-ST15,partly,well,well,well,well,yes,,,,,G13;G14 rule 5;FOUNDATION B.1;2.7.2
+B10,WG-ST16,missing,well,well,well,well,yes,,,,,G27;2.5.4;2.5.5
+B10,WG-ST18,partly,partly,well,partly,well,no,G12,data,content,"Night watchmen as a role with rounds and behaviour are not designed; dogs, sleepers and cleaners are.",4.11.1;WI-P09;2.5.5;2.1.3 move 4
+B10,WG-ST19,partly,well,well,well,well,yes,,,,,G02;WI-P09;1.1.6;law 1
+B10,WG-ST20,missing,partly,well,partly,well,no,G26,rule now,build,The quiet word's opening of confidences is not wired; a stranger is weighed on fit alone.,G26;G03 system pass;2.4.1 disclosure rule
+B10,WG-ST22,partly,partly,well,partly,well,no,G19,data,content,Phone lines and disabling a van as acts with things and repair times are not listed.,"1.6.14;G13 rules 1,2;RT2-08;RT-06"
+B10,WG-ST23,partly,well,well,well,well,yes,,,,,7.7;G26;G32;6.3;6.9
+B10,WG-ST25,missing,partly,well,partly,well,no,G12,loops,content,Smoking spots as routine places to catch a man alone are not in routine data.,1.4.2;1.1.7;2.4.1 rule 4
+B10,WG-ST26,missing,well,well,well,well,yes,,,,,G13;WI-P07 find links;2.5.2 frame rows;G03
+B10,WG-ST27,missing,well,well,well,well,yes,,,,,2.5.4;G27;2.5.5
+B10,WG-SC01,partly,partly,partly,partly,partly,yes,G01,measure,content,"Whether rumour alone can beat a firm by week five, and his day-to-day meanwhile, is untested.",G01;G10 (3);WI-P06;2.10.5 faction ladder;2.10.6
+B10,WG-SC02,partly,well,well,well,well,yes,,,,,G01;2.4.1;G02;G03;2.6.11 origins
+B10,WG-SC03,missing,well,well,well,well,yes,,,,,WI-P06;G03;R03;FOUNDATION B.3 L10
+B10,WG-SC04,missing,well,well,well,well,yes,,,,,G13;2.5.2;WI-P07;G03;FOUNDATION B.3 rule 1
+B10,WG-SC05,missing,well,well,well,well,yes,,,,,G03 system pass;FOUNDATION B.3 rule 5;G26
+B10,WG-SC06,missing,well,well,well,well,yes,,,,,2.6.10 tips line;FOUNDATION B.3 L10
+B10,WG-SC07,partly,partly,partly,partly,partly,yes,G29,measure,content,Schemer routes for stages 2 and 3 and their relative pace are unmeasured.,decision 28;G29;7.17
+B10,WG-SC08,missing,well,well,well,well,yes,,,,,2.10.5;2.4.1 rule 3;2.14
+B10,WG-SC10,partly,partly,well,partly,well,no,G10,rule now,build,A rival head's answer to his crew going quiet under pressure is unstated beyond hiring when a man short.,G10 (3);2.11.2;WI-P06;G10 hiring line
+B10,WG-SC12,partly,partly,partly,partly,partly,yes,G25,story lane,content,"Quiet routes for the yard, week 7's fight and week 5's goes are owed.",decision 28;G25;3.1.7 rule 16
+B10,WG-SC13,partly,well,well,well,well,yes,,,,,WI-P07;2.5.2 deeds against justice;G03;LH-08
+B10,WG-SC14,partly,well,well,well,well,yes,,,,,G26;FOUNDATION B.3 rule 1;6.2.5
+B10,WG-SC15,missing,well,well,well,well,yes,,,,,G01;G03;2.11.2 (4);G25 traces;G08
+B10,WG-SC16,partly,partly,partly,partly,partly,yes,G31,story lane,content,"Close lines for the quiet ruin are owed; canon keeps three rivals, so ruined means beaten.",G31;3.1.4;RT2-04;2.10.6
+B10,WG-SC17,partly,well,well,well,well,yes,,,,,6.2.1;6.2.8;G31;FOUNDATION B.5
+B10,WG-SC19,partly,well,well,well,well,yes,,,,,LH-15;G05;RT-07;3.1.7 rule 12
+B10,WG-SC20,missing,well,well,well,well,yes,,,,,2.6.10 tips line;2.7.13
+B10,WG-SC21,partly,partly,partly,partly,partly,yes,G20,loops,content,How the office and its staff look and behave on day 49 for a go-between firm is unwritten.,7.7;2.12.5;2.15.1;3.1.6
+B10,WG-SC22,partly,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 1;L06;1.3.4;G26 depth (3)
+B10,WG-SC23,partly,partly,partly,partly,partly,yes,G10,rule now,build,No rule says when a rival decides to frame Frank or plant on him.,G10;2.10.5;FOUNDATION B.3 rule 1
+B10,WG-SC24,missing,well,well,well,well,yes,,,,,2.7.6 (4);2.7.13 (2);2.4.1
+B10,WG-SC25,missing,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 5;G26 depth (2)
+B10,WG-SC26,partly,well,well,well,well,yes,,,,,2.1.1;2.1.3;2.4.1 rule 4;3.1.7 rule 2
+B10,WG-SC27,partly,partly,partly,partly,partly,yes,G28,measure,content,Last-week tension per style is unmeasured.,G28;7.6
+B10,WG-HB01,partly,partly,partly,partly,partly,yes,G28,measure,content,An honest run's hours and how rung-3 beats read for it are unmeasured.,decision 28;decision 17;3.1.4;ECONOMY-PASS-2026-12
+B10,WG-HB02,partly,well,well,well,well,yes,,,,,"ECONOMY-PASS-2026-12;RT2-07;3.1.7 rules 6,7,11;S24"
+B10,WG-HB04,missing,well,well,well,well,yes,,,,,G26;FOUNDATION B.3
+B10,WG-HB07,missing,well,well,well,well,yes,,,,,2.5.1;2.4.1 rule 3;FOUNDATION B.3 L12;3.1.5 item 7 line
+B11,WG-HB08,partly,partly,partly,partly,partly,yes,G10,loops,content,"Drivers are workmates not crew rows, so who among them answers a rival unasked, and how it shows on the street, is unstated",G10;G27;2.11.2;2.15.1;G08
+B11,WG-HB09,partly,partly,partly,partly,partly,yes,G25,story lane,content,No count of spine cards with a legal route beyond stage 1; which beats need an illegal act is not listed,G25;3.5.8;3.1.7 rule 1;Dec 28;2.12.2
+B11,WG-HB10,missing,partly,partly,partly,partly,yes,G22,rule now,build,No rule for the rate of illegal offers after refusals; only the outfit's asks and the rivals' ladders are stated,2.9.1;2.9.2;3.5.7;G04;2.10.3;7.18 EX-04
+B11,WG-HB11,partly,partly,partly,partly,partly,yes,G20,rule now,build,"Accounts open by owner's regard, but how a held rumour about Frank moves an account owner's regard (G07 reads only deeds to him or ties) is unstated; no hospital or shop delivery accounts named",2.15.2;2.7.5;G20;G26;G07
+B11,WG-HB12,partly,partly,well,partly,well,no,G28,measure,content,"How seven weeks of radio, rota and garage routine feel is for play to show",7.18 rule 9;7.18 EX-05;7.14;3.4.2;7.5
+B11,WG-HB13,partly,partly,partly,partly,partly,yes,G15,measure,content,"No stated path by which the law takes a rival down for an honest Frank; canon keeps three rivals, so 'beaten' only means a chair passing",3.1.4;RT2-04;2.10.6;2.6.10;3.1.3;G15
+B11,WG-HB14,missing,partly,well,partly,well,no,G09,loops,content,How a driver's skim or side crime surfaces and Frank's non-violent options toward him are not laid out as one case,G13 rule 3;2.11.2;G10;2.11.1;2.5.1;G09
+B11,WG-HB15,partly,partly,partly,partly,partly,yes,G20,loops,content,"Taxman, licensing and insurers appear as obstacles; using them against rivals (reporting a rival to the council or Customs) is unstated",RT2-18;2.17.4;3.1.3;RT-01;2.10.3;2.15.2
+B11,WG-HB16,missing,partly,well,partly,well,no,G26,rule now,build,"Whether rivals push harder on a Frank no one fears is not stated; ladders move on holdings, not on his low menace",G26;2.10.3;2.10.1;RT2-07;G26 floor
+B11,WG-HB17,partly,partly,partly,partly,partly,yes,G10,loops,content,"Alliance rule covers the three rival firms; an alliance with the other cab firm or any trade body, and what protection it gives, is unstated",2.10.5;2.15.3;G10
+B11,WG-HB19,partly,well,well,well,well,yes,,,,,G03;G26 depth (3);FOUNDATION B.3 rule 1;2.6.11;G15
+B11,WG-HB21,missing,partly,partly,partly,partly,yes,G09,data,content,"No record of a person's criminal past exists to refuse by, and no rule ties a hire's past to what gossip reaches Frank",2.11.1;G09;G02;2.4.1
+B11,WG-HB23,partly,well,well,well,well,yes,,,,,G07;G26;FOUNDATION B.3 L07 L15 L16;2.12.4;3.2.5
+B11,WG-HB24,partly,partly,partly,partly,partly,yes,G31,story lane,content,The close's voice selection and lines that tell early rackets against a clean run are missing,G31;RT2-04;3.1.4;3.1.5
+B11,WG-HB27,partly,partly,partly,partly,partly,yes,G31,measure,content,Tone differences an honest run shows are not described beyond what readings change,G31;GD-05;3.6.3;2.12.4
+B11,WG-CO01,partly,partly,well,partly,well,no,G31,story lane,content,"Which routes shut others out is not listed, and the game by design never tells (no checklist)",G31;3.1.4;2.9.2;3.2.8;3.3
+B11,WG-CO02,partly,well,well,well,well,yes,,,,,3.1.7 rules 1 4 5;7.18 rule 1;7.18 rule 11;6.2.3
+B11,WG-CO03,partly,partly,well,partly,well,no,G02,measure,content,How much talk differs by week three depends on what people hold; no measure set,G02;2.4.1;2.4.2;G26;2.12.4
+B11,WG-CO04,missing,partly,well,partly,well,no,G31,story lane,content,How the close or after-town shows someone Frank never met is unstated,G31;2.14.2;6.2.1;3.1.7 rule 4
+B11,WG-CO05,partly,partly,well,partly,well,no,G28,measure,content,Whether all three routes of one job can be tried in a run is not stated; a met step closes the job,GD-03;G25 depth (4);3.5.6;CLK-06
+B11,WG-CO06,partly,well,well,well,well,yes,,,,,3.1.4;RT2-04;G29;Dec 28
+B11,WG-CO07,partly,well,partly,partly,well,no,G22,story lane,content,Side cards' fallbacks two deep are not written; the rule is set for spine cards but the side stories' other forms are owed.,G22;FOUNDATION law 7;3.1.7 rules 3 and 4;3.3
+B11,WG-CO08,partly,partly,well,partly,well,no,G31,loops,content,"Day book records the job either way, but nothing carries memory across saves, and the force and talk lines' wording is unstated",6.2.2;6.2;G30;7.8
+B11,WG-CO10,partly,partly,partly,partly,partly,yes,G22,story lane,content,Side stories' returns into the final week are open (3.3 story needs: which are kept and their returns),3.3;RT2-04;3.2.5;3.1.7
+B11,WG-CO11,missing,well,well,well,well,yes,,,,,G31;7.15
+B11,WG-CO12,partly,well,well,well,well,yes,,,,,G26;FOUNDATION B.3
+B11,WG-CO14,partly,partly,partly,partly,partly,yes,G28,measure,content,No check that every place carries a job or story,FIT-F16;4.1.2;GD-02;3.3
+B11,WG-CO15,partly,well,well,well,well,yes,,,,,G13;G07;FOUNDATION B.3 L16 L21;Law 2
+B11,WG-CO16,partly,partly,partly,partly,partly,yes,G07,measure,content,How small favours reach the main story is traced only through friendships and the bond; visibility unmeasured,G07;FOUNDATION B.3 rule 3;3.2.5;RT2-04;3.1.2 bond
+B11,WG-CO18,partly,partly,partly,partly,partly,yes,G28,measure,content,Hours for a run seeing every beat are not estimated; only about 20 main and about 5 side hours,FIT-F15;3.1.1;CLK-06;3.3
+B11,WG-CO19,missing,partly,partly,partly,partly,yes,G26,story lane,content,Which beats need feared and trusted together is not listed,G26;FOUNDATION B.3 rule 6;2b.11
+B11,WG-CO22,missing,well,well,well,well,yes,,,,,G31;6.2.1;2.14.2;2.16
+B11,WG-CO23,partly,partly,well,partly,well,no,G30,measure,content,Last-day street difference between a full and an idle run is not set; only a week-six twenty-thing test,2.19;G30;2.12.5;7.7
+B11,WG-CO24,partly,well,well,well,well,yes,,,,,7.18 rules 1 8;3.1.7 rule 4;CLK-04
+B11,WG-CO25,partly,well,well,well,well,yes,,,,,3.1.4;RT2-04;3.1.7 rule 20;LH-07;RT-16
+B11,WG-SP01,partly,well,well,well,well,yes,,,,,G30 item 7 line;CLK-06;2.1.6
+B11,WG-SP02,missing,partly,well,partly,well,no,G30,measure,content,How predictable the town is after one run is for play,G30;GD-04
+B11,WG-SP04,missing,well,well,well,well,yes,,,,,G30;2.14;Law 5
+B11,WG-SP06,partly,partly,well,partly,well,no,G30,measure,content,Size of a week-four difference from a week-one reputation is unstated,G26;GD-04;2.9.2;G30
+B11,WG-SP08,partly,partly,well,partly,well,no,G30,measure,content,Which opening-week elements vary against the story lane's fixed first-hour timing is not listed,G30;7.1;3.1.1
+B11,WG-SP09,missing,partly,well,partly,well,no,G30,measure,content,"Share of fresh material from systems is a test target, not yet measured",G30;7.6 STORY-07
+B11,WG-SP11,missing,missing,partly,missing,partly,no,G30,loops,content,Nothing addresses outcomes born of first-run ignorance or recreating it,
+B11,WG-SP15,partly,well,well,well,well,yes,,,,,G30;CLK-06;2.1.4;light-weather.json
+B11,WG-SP16,missing,well,well,well,well,yes,,,,,G31;Dec 38;2.12.4
+B11,WG-SP17,partly,partly,well,partly,well,no,G27,rule now,build,"No stated guard against a repeatable gossip exploit beyond plateaus, law 1's cap and lies found out",G27;FOUNDATION B.3 rule 3;Law 1;G03
+B11,WG-SP19,partly,well,well,well,well,yes,,,,,2.11.2;3.1.7 rule 8;G22 fates line;2.10.5
+B11,WG-SP21,partly,well,well,well,well,yes,,,,,CLK-06 2b.15;3.1.2;RT-04;7.11;7.18 EX-03
+B11,WG-SP23,missing,partly,partly,partly,partly,yes,G31,measure,content,Being honest that more remains is ruled out by no checklist; what stays unseen after two runs is unstated,G31
+B11,WG-SP24,partly,partly,well,partly,well,no,G30,measure,content,"How two players' weeks differ and overlap is a test target, unmeasured",G30;GD-04;7.6
+B11,WG-SP25,partly,partly,well,partly,well,no,G30,rule now,build,What stops foreknown witness reactions making police manipulation easy is not stated,G30;G12;2.2.1;G27;2.5.2
+B11,WG-PC01,partly,well,well,well,well,yes,,,,,7.1;7.1 system pass line;G01
+B11,WG-PC02,partly,well,well,well,well,yes,,,,,7.1;3.5.8;G25 depth (4);7.18 EX-09
+B11,WG-PC03,partly,partly,well,partly,well,no,G28,measure,content,"Whether a week-one two-hour session closes an arc is a target in G28, not built",G28;7.2;3.5.6
+B11,WG-PC05,missing,missing,partly,missing,partly,no,G28,loops,content,The opening table for hours two to five that G28 names does not exist,G28
+B11,WG-PC08,partly,partly,well,partly,well,no,G28,measure,content,Weekly table of different hands and the errand cap are named in G28 but not checked against the cards,G28;7.4;3.1.2;7.18 EX-05
+B11,WG-PC09,partly,missing,partly,missing,partly,no,G28,loops,content,No part plans deliberate quiet stretches in the office,
+B11,WG-PC11,partly,partly,well,partly,well,no,G27,measure,content,What replaces discovery after week three is unstated,G30;G27;G14 rule 5
+B11,WG-PC13,partly,partly,partly,partly,partly,yes,G31,measure,content,Act III's pace is the same inspection week for all; any difference by style is unstated,3.1.3;RT2-15;3.1.7 rule 12
+B11,WG-PC14,partly,partly,well,partly,well,no,G31,story lane,content,"Close runs two to four minutes with up to five voices, but the selection rule and line banks are missing (3.1.4)",G31;3.1.4;7.15
+B11,WG-PC16,partly,partly,well,partly,well,no,G28,loops,content,G28's load summary after a break is not designed in any part,G28;6.2.3;6.2.1;6.2.5
+B11,WG-PC18,partly,partly,partly,partly,partly,yes,G28,story lane,content,Which weeks are heaviest is listed; placement of side content against them is not,3.1.2;FIT-F15;3.3
+B11,WG-PC19,partly,well,well,well,well,yes,,,,,6.5;7.18 rule 4;7.18 EX-02 EX-03
+B11,WG-PC20,partly,missing,well,missing,well,no,G28,loops,content,Decision 35's short opening on later new games has no design,Dec 35;G28
+B11,WG-PC21,partly,partly,well,partly,well,no,G28,measure,content,Whether driving stays a breather is for play,7.5;BLUEPRINT.md own driver;CLK-04
+B11,WG-PC22,partly,partly,well,partly,well,no,G28,measure,content,"Spacing of climaxes in a three-hour evening is a target, unmeasured",7.6;WQ-02;7.18 EX-06
+B11,WG-PC23,partly,partly,well,partly,well,no,G28,measure,content,First death of someone Frank knows is the week 4 Landing gun or the old man's chest; timing against tone is unjudged,3.1.2;SPINE-CARDS S24;G22 fates line
+B11,WG-PC24,missing,partly,partly,partly,partly,yes,G28,measure,content,Week by week pace for pacifist against brute is a bot measure not yet run,G29;G32;Dec 28
+B11,WG-PC26,partly,well,well,well,well,yes,,,,,7.18 rules 1 11;3.1.7 rule 4;3.5.6;GD-03
+B11,WG-PC27,partly,partly,partly,partly,partly,yes,G28,data,content,"Each week's own weather, light and signature place are G28's ask, not set",G28;2.1.4;light-weather.json;G30
+B11,WG-SY01,partly,partly,partly,partly,partly,yes,G27,measure,content,Routes are not yet in the economy run; the twice-middle check is unproven for them,G27;7.17;G25 depth (6)
+B11,WG-SY02,missing,well,well,well,well,yes,,,,,G26;7.7 2b.11;3.1.2 bond;3.1.6
+B11,WG-SY04,partly,partly,partly,partly,partly,yes,G04,measure,content,Whether a bribe beats a threat in general and how bribe money runs out by week five is not traced,G04;2.6.8;2.7.13;G26 depth (3)
+B11,WG-SY06,partly,well,well,well,well,yes,,,,,G01;G10 (3);G03;Dec 4
+B11,WG-SY10,partly,partly,partly,partly,partly,yes,G01,measure,content,"Playing police against gangs is not traced; gangs never stop acting and police never cede, but stalemate is unstated",G01;WI-P06;2.6.10;2.10.5 faction ladder
+B11,WG-SY11,partly,well,contradictory,contradictory,well,no,G16,rule now,build,"Bought Ellis's case cools in the blueprint, while the story lane's cast says bought she logs every envelope and the notebook is the case.",2.6.8;2.6.5;G16;CAST.md DS Carol Ellis
+B11,WG-SY12,missing,partly,partly,partly,partly,yes,G26,rule now,build,No warning tied to a weak reputation build; only ending signs and the three-way floor,3.1.5;G26 floor;7.18 rule 8
+B11,WG-SY13,partly,well,well,well,well,yes,,,,,G26;G26 depth (1);FOUNDATION B.3
+B11,WG-SY16,partly,partly,well,partly,well,no,G27,rule now,build,No general guard against two systems feeding a runaway loop; only local caps,G27;FOUNDATION B.3 rule 3;G26 depth (3)
+B11,WG-SY20,partly,well,well,well,well,yes,,,,,2.7.13;G27;7.18 EX-05
+B11,WG-SY22,missing,partly,well,partly,well,no,G32,measure,content,Whether the game agrees with the player's guess is for play,G32;Dec 34;7.17
+B11,WG-SY24,missing,well,well,well,well,yes,,,,,G27;FOUNDATION B.3 rule 3;G26
+B11,WG-SY25,partly,well,well,well,well,yes,,,,,G18;G21 letter rule;G13;G04;Law 2
+B11,WG-SR01,partly,partly,well,partly,well,no,G25,measure,content,Week four for a non-hitter against a brawler is not described,Dec 28;G29;G25;3.1.2
+B11,WG-SR08,partly,well,well,well,well,yes,,,,,3.1.4 walk-out;story-engine/W-THE-WALK-OUT-2026-12.md;G31
+B11,WG-SR15,partly,partly,well,partly,well,no,G05,story lane,content,Her want is written; exploiting it to an ending only one player sees is not traced,CAST Ellis;2.6.8;G05;2.6.5
+B11,WG-SR17,missing,well,well,well,well,yes,,,,,Dec 36;G26;3.1.2
+B11,WG-SR23,missing,partly,well,partly,well,no,G26,story lane,content,Beats that ask a feared Frank for mercy and the refusal's result are not written,G26;3.1.7 rule 2;3.1.2
+B11,WG-SR24,partly,partly,well,partly,well,no,G29,measure,content,"Three closes, five states; expected shares await the bots",3.1.4;RT2-04;G29
+B11,WG-LT01,partly,partly,well,partly,well,no,G26,loops,content,Week-six look of a feared against a trusted Hook is not set apart from rung changes,7.7;G26 depth (4);2.12.4;2.19
+B11,WG-LT02,partly,well,well,well,well,yes,,,,,2.7.12;2.17.2;2.7.5 (4);G20;Dec 19
+B11,WG-LT03,partly,partly,well,partly,well,no,G27,loops,content,"People's routes change only by owners' new hours and avoidance; talk drift is gossip, but routine change by weeks is unstated",G27;2.1.3;G23;2.4.3
+B11,WG-LT05,partly,well,well,well,well,yes,,,,,2.10.6;RT2-21 (2);RT2-09
+B11,WG-LT07,partly,well,well,well,well,yes,,,,,Law 1;G02;2.4.1
+B11,WG-LT08,missing,well,well,well,well,yes,,,,,G26;FOUNDATION B.3;2.4.2
+B11,WG-LT09,partly,partly,well,partly,well,no,G15,rule now,build,Patrol and tone change by case stage is not stated; the patrol car stays one until War,2.6.5;2.5.4;G13 rule 2;2.6.7
+B11,WG-LT11,partly,partly,partly,partly,partly,yes,G23,loops,content,"Rain empties streets, but where people gather and the turn to winter are not set",2.1.4;G23;G28
+B11,WG-LT12,missing,partly,partly,partly,partly,yes,G10,loops,content,Crew nerve and regard change; appearance and speech by what they have done are unstated,2.11.2;G10;FOUNDATION B.3
+B11,WG-LT13,partly,partly,partly,partly,partly,yes,G07,rule now,build,Which way a frightened person goes (braver or broken) is not stated per temper,G07;G27;2.14
+B11,WG-LT14,missing,partly,well,partly,well,no,G26,loops,content,How an honest shopkeeper treats a Frank who bought the street is unstated,G27;2.6.8;2.14 law dial;2.4.1
+B11,WG-LT16,missing,partly,contradictory,contradictory,partly,no,G20,rule now,build,"G20 and 2.15.3 move fares by what the town says of the firm, while 2.7.5 says demand moves by one price rule and no other machinery.",G20;2.15.3;2.7.5;G26
+B11,WG-LT19,partly,partly,partly,partly,partly,yes,G09,story lane,content,"Lives moving on are limited to the old man's chest and off-screen routines; no marriages, job losses or arrivals are listed",2.1.3;G09;G22 fates line;2.14.2
+B11,WG-LT20,partly,partly,well,partly,well,no,G23,loops,content,What a corner shows after four weeks away is not stated beyond marks and changed businesses,2.19;G13 rule 2;2.7.12;2.1.6
+B11,WG-LT23,partly,partly,partly,partly,partly,yes,G27,loops,content,Traffic and police cars change only at War; minicab numbers on the road are not tied to pressure,2.6.7;2.15.3;2.7.5
+B11,WG-LT24,missing,well,well,well,well,yes,,,,,FOUNDATION B.3 rule 5;G26 depth (2);G07;2.12.4
+B11,WG-LT25,partly,well,well,well,well,yes,,,,,2.10.1;2.10.5;2.10.6;RT2-07
+B11,WG-LT26,partly,well,well,well,well,yes,,,,,G30
+B11,WG-CH09,partly,partly,partly,partly,partly,yes,G28,measure,content,Tension per play pace is unmeasured,7.6;G28;G32
+B11,WG-CH10,partly,well,well,well,well,yes,,,,,GD-03;G25 depth (4);7.18 EX-09;FF-06
+B11,WG-CH13,partly,partly,partly,partly,partly,yes,G25,rule now,build,Act III tests the books by five asks; the story's five kinds of play are a listed conflict (C-339),3.1.3;C-339;RT-01
+B11,WG-CH18,missing,well,well,well,well,yes,,,,,G32
+B11,WG-CH19,partly,partly,well,partly,well,no,G32,measure,content,Where a no-violence run is harder and that the difficulty is from the world is not traced week by week,G32;Dec 28;G25
+B11,WG-CH23,partly,well,well,well,well,yes,,,,,GD-03;7.9;G25 depth (4);FF-06
+B11,WG-CH24,partly,well,well,well,well,yes,,,,,G26;FOUNDATION B.3 rules 3 5
+B11,WG-CH26,missing,partly,partly,partly,partly,yes,G28,measure,content,Target of 7 of 8 reaching an ending is set; where first runs break is for play,7.9;G28;OUT-12
+B11,WG-SAT01,partly,partly,well,partly,well,no,G25,story lane,content,Which beats and endings a crewless run loses for good is not listed; rung 3 and 4 holdings need men,Dec 34;G25;2.12.2;3.1.2
+B11,WG-SAT02,partly,partly,well,partly,well,no,G30,measure,content,Four rival-strategy bots must differ in five named things; not run,G30;2.10.5;RT2-21
+B11,WG-SAT03,partly,partly,partly,partly,partly,yes,G07,rule now,build,How a held grudge grows or passes to others over weeks without contact is not stated,2.14 grudge;G08;FOUNDATION B.3;WI-P14;2.4.1
