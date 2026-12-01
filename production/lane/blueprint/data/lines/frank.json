@@ -1633,15 +1633,16 @@
    "id": "frank.s1.book_line.blank.02",
    "who": "frank_nowak",
    "situation": "decision.s1.book_line",
-   "text": "You write it, Sheila.",
+   "text": "Your pen, Sheila. Your line.",
    "once": "never",
    "stance": "blank",
    "not_twice_in_one_talk": true,
-   "words": 4,
+   "words": 5,
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
-   "for": "gives her nothing: she finishes the line herself"
+   "for": "gives her nothing: she finishes the line herself",
+   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: You write it, Sheila.)"
   },
   {
    "id": "frank.s1.book_line.yes.01",
@@ -2013,15 +2014,16 @@
    "id": "frank.s1.debt_darren.keep.03",
    "who": "frank_nowak",
    "situation": "decision.s1.debt_darren",
-   "text": "Heard it from who?",
+   "text": "How many mouths before yours?",
    "once": "never",
    "stance": "keep",
    "not_twice_in_one_talk": true,
-   "words": 4,
+   "words": 5,
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
-   "for": "keeps him talking"
+   "for": "keeps him talking",
+   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Heard it from who?)"
   },
   {
    "id": "frank.s1.debt_darren.twice.01",
@@ -2829,15 +2831,16 @@
    "id": "frank.s1.fare_off_book.keep.01",
    "who": "frank_nowak",
    "situation": "decision.s1.fare_off_book",
-   "text": "Who reads my book, then?",
+   "text": "One stop. Who's turning my pages?",
    "once": "never",
    "stance": "keep",
    "not_twice_in_one_talk": true,
-   "words": 5,
+   "words": 6,
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
-   "for": "keeps the fare talking"
+   "for": "keeps the fare talking",
+   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Who reads my book, then?)"
   },
   {
    "id": "frank.s1.fare_off_book.keep.02",
@@ -3516,15 +3519,16 @@
    "id": "frank.s1.lee_search.keep.01",
    "who": "frank_nowak",
    "situation": "decision.s1.lee_search",
-   "text": "Have you fifteen on you?",
+   "text": "Three fivers, Lee. Are they on you?",
    "once": "never",
    "stance": "keep",
    "not_twice_in_one_talk": true,
-   "words": 5,
+   "words": 7,
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
-   "for": "to Lee, if he is awake"
+   "for": "to Lee, if he is awake",
+   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Have you fifteen on you?)"
   },
   {
    "id": "frank.s1.lee_search.keep.02",
@@ -4879,15 +4883,16 @@
    "id": "frank.s1.two_minutes.yes.01",
    "who": "frank_nowak",
    "situation": "decision.s1.two_minutes",
-   "text": "Yes. Give it here.",
+   "text": "Yes. Two telephones, one Pauline. Mine.",
    "once": "never",
    "stance": "yes",
    "not_twice_in_one_talk": true,
-   "words": 4,
+   "words": 6,
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
-   "for": "takes the telephone"
+   "for": "takes the telephone",
+   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Yes. Give it here.)"
   },
   {
    "id": "frank.s1.two_minutes.yes.02",

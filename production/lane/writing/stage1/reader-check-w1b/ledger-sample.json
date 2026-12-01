@@ -1,0 +1,182 @@
+[
+ {
+  "id": "frank.s1.book_line.blank.02",
+  "kind": "player choice",
+  "text": "You write it, Sheila.",
+  "context": "gives her nothing: she finishes the line herself"
+ },
+ {
+  "id": "frank.s1.ron_ask.away.01",
+  "kind": "player choice",
+  "text": "Not tonight, Ron. It keeps.",
+  "context": "puts the ask off; it stands"
+ },
+ {
+  "id": "frank.s1.debt_darren.keep.03",
+  "kind": "player choice",
+  "text": "Heard it from who?",
+  "context": "keeps him talking"
+ },
+ {
+  "id": "frank.s1.debt_lee.keep.01",
+  "kind": "player choice",
+  "text": "Why stand for fifteen pound?",
+  "context": "keeps him talking"
+ },
+ {
+  "id": "frank.s1.fare_off_book.keep.01",
+  "kind": "player choice",
+  "text": "Who reads my book, then?",
+  "context": "keeps the fare talking"
+ },
+ {
+  "id": "frank.s1.constable_stop.lie.03",
+  "kind": "player choice",
+  "text": "Nothing on me but a coat.",
+  "context": "denies the load; caught at once if anything shows"
+ },
+ {
+  "id": "frank.s1.two_minutes.yes.01",
+  "kind": "player choice",
+  "text": "Yes. Give it here.",
+  "context": "takes the telephone"
+ },
+ {
+  "id": "frank.s1.lee_search.keep.01",
+  "kind": "player choice",
+  "text": "Have you fifteen on you?",
+  "context": "to Lee, if he is awake"
+ },
+ {
+  "id": "frank.s1.act_promise.promise.03",
+  "kind": "player choice",
+  "text": "{thing} is yours {by_when}, {person}.",
+  "context": "N02 step 3: to Ron, the next carry is his"
+ },
+ {
+  "id": "frank.s1.act_threat.threat.03",
+  "kind": "player choice",
+  "text": "{person}. {amount}, or I {deed}.",
+  "context": "a threat with its unless; {deed} a plain verb phrase"
+ },
+ {
+  "id": "s1.stf.window.darren_milner.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "So listen. That window. I've heard who. Nobody's asked me yet.",
+  "context": "On the rank."
+ },
+ {
+  "id": "s1.stf.door_forced.dennis_iveson.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "Ha! A door forced, I hear. Les Cotterill would've used a wire.",
+  "context": "At the yard, where Les works afternoons."
+ },
+ {
+  "id": "s1.stf.fight_won.brendan_walsh.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "You won a fight, I hear. Is he all right, son?",
+  "context": "From Ada on his afternoon call, or from the chapel hall's tea and talk."
+ },
+ {
+  "id": "s1.stf.window.wayne_harrison.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "Glass went, I hear. There's tape for that. Fifty pence a roll.",
+  "context": "The back room sells what the window does not."
+ },
+ {
+  "id": "s1.stf.terms.brendan_walsh.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "Time is a mercy too. I'm told you gave a man some.",
+  "context": "Parish talk."
+ },
+ {
+  "id": "s1.stf.fight_lost.brendan_walsh.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "A sore mouth, son. Did anybody see to it for you?",
+  "context": "He sees the mark and does not ask who."
+ },
+ {
+  "id": "s1.stf.shove.julie_kettlewell.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "Shoved a man for what he owes, I hear. For nine pound, do I get a nudge?",
+  "context": "One debtor on another, at the caff; she makes a joke of her own nine pounds."
+ },
+ {
+  "id": "s1.stf.fight_won.kevin_needham.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "I watched from car one. I'd have got out, but my seat's set.",
+  "context": "On the rank in car one, as he is all day."
+ },
+ {
+  "id": "s1.stf.lie.terry_hodgson.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "Nights, every fare talks. Not one tells it the way you told me.",
+  "context": "Any lie he was told and has since heard the truth of from his night fares."
+ },
+ {
+  "id": "s1.stf.run.darren_milner.02",
+  "kind": "townsperson remark about what the player did",
+  "text": "Ran, and Haigh still collared you? He's forty-five, mate.",
+  "context": "S06, the run that ended with a hand on his collar."
+ },
+ {
+  "id": "s1.stf.hit_run.lee_drewery.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "A cab knocked somebody down and drove on, I heard. The pen knows which firm.",
+  "context": "At the pen."
+ },
+ {
+  "id": "s1.stf.theft.brendan_walsh.01",
+  "kind": "townsperson remark about what the player did",
+  "text": "Taken off a counter, I hear. If you're short, my door's open.",
+  "context": "Parish talk; he takes it for need."
+ },
+ {
+  "id": "ledger",
+  "kind": "journal entry",
+  "text": "Last night's line in the day book stands half done: 10.00, Office, R.K. Sheila wants it finished.",
+  "context": ""
+ },
+ {
+  "id": "ledger",
+  "kind": "journal entry",
+  "text": "Followed the van from the landing. It went up the cold-store road, after a fare from the boarding house.",
+  "context": ""
+ },
+ {
+  "id": "ledger",
+  "kind": "journal entry",
+  "text": "Mickey's envelope, down to the ferry landing. Ron says: \"After ten, to the man who asks for Mickey's.\"",
+  "context": ""
+ },
+ {
+  "id": "ledger",
+  "kind": "journal entry",
+  "text": "Ron says: \"I'd carry it. They'd not take it. It has to be Mickey's, and that's you now.\"",
+  "context": ""
+ },
+ {
+  "id": "ledger",
+  "kind": "journal entry",
+  "text": "Put on the dark coat Ron brought out on its hanger, and went down in that.",
+  "context": ""
+ },
+ {
+  "id": "letter",
+  "kind": "letter or note line",
+  "text": "I am at Mrs Rennison's. I am not stopping long. I want nothing from the office. I have come for my father's things.",
+  "context": ""
+ },
+ {
+  "id": "letter",
+  "kind": "letter or note line",
+  "text": "Dear Mr Nowek,",
+  "context": ""
+ },
+ {
+  "id": "letter",
+  "kind": "letter or note line",
+  "text": "Terry's got car one. Back on the rank quarter to eight.",
+  "context": ""
+ }
+]

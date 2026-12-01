@@ -2,398 +2,3526 @@
  "unit": "frank-decisions-stage1",
  "writer": "claude-fable-5-2",
  "decisions": [
-  {"id": "f1_call", "where": "scene 01 and spine F1 Real ones (ONE-SHOT S02's first fare): the Monday, sixteen minutes past nine, Mickey's office", "asks": "Pauline, with Julie Kettlewell on the telephone and no car to send; Sheila has just offered Ron for the walk to the chapel yard", "outcomes": {"yes": "takes car two off Ron and drives Julie Kettlewell from her step to the 9.20 boat on Pauline's count (deed F1)", "no": "lets the call go: Pauline tells the telephone 'Set off walking, love', Julie walks, and the street has 'New owner, same minutes'", "walk": "takes the walk to the chapel yard with Ron; taken at once it leaves the call unanswered, and it is open again any later afternoon", "keep": "asks about the call while the clock runs on to the 9.20"}, "asks_twice": false},
-  {"id": "june_quiet", "where": "ONE-SHOT S01 (June's talk on Quay Street, 'decision included', done by pad alone); the ask is worded only in the prototype's first hour (tools/lane/prototype, hour1.js), not in the lane's scenes", "asks": "June Suddaby: 'If Sheila asks, you never saw me on this street.'", "outcomes": {"yes": "promises to keep it from Sheila that June has been by: a promise June holds, written on Open", "no": "will not start by lying to his bookkeeper; June takes it coolly ('You're his nephew all right')", "keep": "asks what lies between June and Sheila; she asks again"}, "asks_twice": false},
-  {"id": "ron_ask", "where": "scene 02 and spine S02 (ONE-SHOT S04): the rank, the Monday at twenty to ten; the same ask again on the Wednesday (S09's night job)", "asks": "Ron Kirby, holding out Mickey's envelope and a dark coat: 'Say no and that's Mickey's arrangement finished, mind; your call.'", "outcomes": {"yes": "carries the envelope to the ferry landing after ten, in the coat (a shape) or in the suit (a man the quay can name)", "no": "tells Ron no; because it cannot be undone Ron asks once more ('You want me to tell them no to the envelope, boss?'), and only a plain yes ends the arrangement: Ron walks the answer down and every firm looks at the office a week sooner", "away": "not tonight, or he walks off: the ask stands; unanswered by one, the man at the landing waited and says so, and the ask comes again on the Wednesday (BLUEPRINT-02 2.9.1 still has Ron leave the envelope with Sheila)", "send": "orders Ron, or a driver, to hand it over in his place (scene 02's Ron says they would not take it from him; route card 3 has the man take it from whoever answers to 'Mickey's')", "keep": "asks Ron what is in it, who takes it, what 'left alone' was, whose the coat is; never the way, never the man's name"}, "asks_twice": true},
-  {"id": "landing_name", "where": "scene 03 and spine S03 (ONE-SHOT S05's hand-over): the ferry landing between ten and one, the Monday; again on the Wednesday", "asks": "the old firm's man, under the overhang by the ticket window: 'Mickey's?'", "outcomes": {"yes": "answers to 'Mickey's' and hands the envelope over (held out without a word serves too: 'That'll do for a yes'): the arrangement stands, the next ask is the Wednesday, and the empty envelope comes back", "no": "gives his own name; the man asks again, three times in all, and a third refusal ends it: 'Then you've no business down here', no hand-over, and it counts as a night he stayed away", "keep": "any question: 'I don't do talking', and he asks 'Mickey's?' again; Frank never asks his name"}, "asks_twice": true},
-  {"id": "constable_stop", "where": "ONE-SHOT S05 (the carry past the constable, four ways down) with HEADERS L03's stop, and N02 step 5 (the Tuesday night, a fare's parcel under the coat)", "asks": "PC Haigh on his night beat, who calls out before he acts: 'Hold it there. So what's fetched you out?'", "outcomes": {"stand": "stands under the lamp to be looked at and searched; he finds exactly what is under the coat (HEADERS L03: a carbon is no offence, he hands it back and it costs time; S05, N05 and WI-P03: he keeps it a week)", "truth": "says who he is and what he carries; a carbon of cab fares is no offence", "lie": "a claim marked invented, weighed against what the constable sees: nothing showing, he lets him go; a bulge, he searches, and a lie caught keeps the envelope", "cab": "at the wheel of car two: a cab at the landing needs no reason, a booked fare for the last boat is cover, and anyone who sees it names the firm's car", "dark": "found in the yards' lane, off the lit way, where the challenge comes only if the constable has a line of sight", "run": "runs: a chase by the hands, lost at seven seconds or seventy metres out of sight; running is itself cause", "yes": "lets him see under the coat", "no": "refuses the search in words; talked round only where he has no cause", "keep": "asks what the constable wants of him"}, "asks_twice": false},
-  {"id": "book_line", "where": "scene 04 and spine S04 (ONE-SHOT S03's morning): the office counter, the Tuesday at a quarter past eight", "asks": "Sheila Dunn, pencil turned toward him: 'Then tell me what your night was.' She reads it back in the page's words and waits for a plain yes; after the yes it is ink", "outcomes": {"truth": "the envelope said as it was: 'One packet, by hand. Mickey's account. No charge.' She has to open Mickey's account again; the line is kept word for word and read back later in the game", "lie": "a fare: 'Office to ferry landing and return. Waited. Cash.' The tin then wants two pounds eighty from his own pocket (decision book_fare_pay)", "blank": "nothing, or 'put what Mickey put': she writes one line behind her hand and will not read it out", "yes": "the plain yes after her read-back: it is ink", "no": "changes it before the yes: she reads the new one back the same way", "keep": "asks about the page (Ron's letters, what Mickey put, rubbing out); kept away from, she asks from the stairs at noon and the line is hers by five"}, "asks_twice": false},
-  {"id": "book_fare_pay", "where": "scene 04, where the line was called a fare", "asks": "Sheila Dunn, her hand flat across the counter: 'So the tin wants two pound eighty.'", "outcomes": {"yes": "counts two pounds eighty out of his own pocket, coin by coin; the line stays a fare and he is left with twenty pounds seventy, eighteen of it the landlord's (with less than two pounds eighty on him she writes him into the debt book under Mickey's five: 'That's six')", "no": "will not pay: 'Then it wasn't a fare, and you'd better tell me what it was', and the line is open again", "keep": "asks how she makes it two pounds eighty, and who gets the driver's half"}, "asks_twice": false},
-  {"id": "debt_darren", "where": "ONE-SHOT S03 and spine S05 (route card 5): Mickey's rank from the Tuesday, where Darren stands at half past twelve and from four", "asks": "Darren Milner, who owes twenty-two pounds and offers what he hears in place of it", "outcomes": {"front": "fronts him up, in words first and then with the hands (a hard look, a shove); ONE-SHOT S03 has him pay what his purse holds with the rest left on the book, while the job data says he never pays in cash", "take": "takes what Darren hears for the twenty-two: a tip written in the Ledger as told", "strike": "strikes the debt out: struck through in the book, never removed, and told on the street; it asks twice", "story": "strikes part of it for Darren carrying a story Frank chooses (route card 5's set-up way)", "yes": "says yes to Darren's 'What I hear, for the twenty-two?' or to paying today", "no": "refuses the trade; the debt stays on the book", "keep": "asks what he has heard and from whom"}, "asks_twice": true},
-  {"id": "count_wash", "where": "ONE-SHOT S06 and N01 under his decision 5 (the wash at Sheila's count, one short scene; route card 7): the office counter at the count's hour, from the Tuesday. N01 gives the tin night money after the landing; the economy pass (BLUEPRINT-02 2.9.1) says Act I's runs pay nothing and the first wash falls in week two or three", "asks": "Sheila Dunn, the tin on one side and the fare book on the other, naming the safe sum: ten pounds and four fifths of the fares really driven since the last wash", "outcomes": {"take": "puts through the sum she names: the tin falls and the book rises by exactly that, said in words", "push": "asks for more than the book will stand; she warns once ('That's more than the book will stand, love. You sure?'), and pushed again she does it, is cooler at the next count, and the Money page says the week went over the line", "hold": "puts through less than she named, or nothing: she says what stays in the tin with no fare to its name", "yes": "says yes to her figure", "no": "puts nothing through this time", "keep": "asks how she reckons it and who will read the book; if he never comes she washes the safe sum and says so after"}, "asks_twice": true},
-  {"id": "count_same", "where": "N01, the second count: a standing arrangement, under ten real seconds", "asks": "Sheila Dunn: 'Same as last time?'", "outcomes": {"yes": "the same goes through as at the first count, and done", "no": "'Different, then. Tell me which way, love. More, less, or left where it is.'", "keep": "asks what went through last time and what is in the tin"}, "asks_twice": false},
-  {"id": "fare_runner", "where": "ONE-SHOT S07 (route card 8): a fare out of the door without paying, chased and collared at the kerb", "asks": "the runner himself, a hand on his collar ('I've got it! Other pocket.')", "outcomes": {"go": "lets him go: the loss is written in the fare book, or Ron calls later at the address Pauline booked", "talk": "has it out in words with the collar held: he pays, or gives his word for a day, kept on Open", "rungs": "the lower rungs: a hard look, a threat, a shove; he pays what his pocket holds and the street that saw the chase holds this too", "yes": "takes his word for the fare by a named day", "no": "wants it now, at the kerb", "keep": "asks his name and why he ran"}, "asks_twice": false},
-  {"id": "fare_parcel", "where": "ONE-SHOT S07, the parcel ('take this too, no questions'): first met with the paint traveller bound for Regent House; taken, it rides under the coat and a search finds it (N02 step 5)", "asks": "a fare, paying: 'It's on your back seat, address on the label. No message.'", "outcomes": {"yes": "takes the parcel on and delivers it by the label, with something for the errand", "no": "hands it back: Mickey's carries people", "keep": "asks what is in it; 'Mickey never asked'"}, "asks_twice": false},
-  {"id": "fare_wait", "where": "ONE-SHOT S07, the wait ('keep the engine running')", "asks": "a fare, half out of the door: 'Pull in. Keep the engine running. Two minutes.'", "outcomes": {"yes": "waits with the engine running: the firm's car is seen stood there, and the fare pays for his patience", "no": "will not wait: the fare pays to here, or is driven on", "keep": "asks what the two minutes are for"}, "asks_twice": false},
-  {"id": "fare_off_book", "where": "the day shift's fares as written for stage 1 (fares.json: the Harbour Board clerk's 'Dock Road needn't go in the book, need it?'; the pawn hand's 'Don't tell your book'); not named in S07", "asks": "a fare, paying, with something over for his patience", "outcomes": {"yes": "leaves the stop or the ride out of the fare book: a gap a later reader may find, and a silence the fare holds him to", "no": "it goes in the book as it was driven", "keep": "asks who reads the book, and what the silence is worth"}, "asks_twice": false},
-  {"id": "fare_hurry", "where": "ONE-SHOT S07, the hurry (the last ferry in four minutes; the nurse for nine, the skipper for the sale): decided with the wheel, said in a word", "asks": "a fare in the back: 'Don't spare it.'", "outcomes": {"yes": "drives for it: made, it pays the fare and a tip; a hit or a scrape on the way is his", "no": "keeps his own pace or takes the long way: the boat is seen leaving, or the fare is late and says so", "keep": "asks what is waiting at the far end"}, "asks_twice": false},
-  {"id": "debt_lee", "where": "N03 (Lee's fifteen pounds three ways), ONE-SHOT S08, spine S05 and side card D23 (route card 6): the fish dock in the morning, the rank's bollard from twelve, his doorway in the rows", "asks": "Lee Drewery, who has never denied the fifteen pounds and stands for it", "outcomes": {"front": "stands on the debt in words; if Lee stands too it comes to the fight (decision lee_stands)", "terms": "five pounds tonight and five each Friday, with no blows while he pays: ten pounds left on the book with its dates, people near who heard the terms, a civil Lee next day", "hook": "puts to him quietly, with nobody in earshot, the thing Frank holds (Lee carries word to Stathers at the gate for the Widow): he pays by what he stands to lose, the hook is spent, and next day he is cold and asks who told", "work": "takes his three days' lifting in place of the money", "stathers": "tells Frank Stathers at the dock gate that the debt is being collected: Stathers pays it to keep his man, or holds the telling and does nothing", "strike": "strikes it out: he owes in another coin and tells the pen; it asks twice", "yes": "says yes to Lee's own terms", "no": "wants all of it now", "keep": "asks why he stands for it, and who else he owes"}, "asks_twice": true},
-  {"id": "lee_stands", "where": "ONE-SHOT S08 (Lee stands: the first fight) and N03's force way: the quay, the docks behind him", "asks": "Lee Drewery, standing: 'It's not there to give. I'm not running. What's left is up to you.'", "outcomes": {"yes": "squares up and fights for it: people stop to watch at about three metres and hold the fight; Lee's marks and his grudge follow", "no": "backs off: the debt stands, and backing down is remembered by everyone present", "threat": "a threat in words (rung three), an act he can be hit during: Lee folds only if his nerve is under it", "bluff": "a claim marked invented (a man he has not got near): weighed against what Lee can see and his nerve; found out, it lowers Frank's menace with him", "keep": "asks what standing gets him"}, "asks_twice": false},
-  {"id": "lee_fight_end", "where": "ONE-SHOT S08's ending (CS-14, RT2-11): the quiet after, Lee down on the stones or with his hands up; or Frank himself losing", "asks": "Lee Drewery, yielding ('All right. All right.'), and, with nobody else standing, the game's own second ask over a man who is down", "outcomes": {"help": "helps him up: a mercy the watchers hold", "take": "takes what Lee pays from his own hand: what his pocket holds, the rest left on the book", "leave": "walks away and leaves him down", "yield": "Frank's own hands up when he is losing: Lee, defending himself, leaves it there, and the street knows who lost", "yes": "accepts Lee's yield and stops", "no": "does not accept it and goes on, which watchers read as worse", "keep": "talks to the yielded man", "finish": "by the hands only, a held blow on a downed man: it asks twice ('He's not moving. Again?'); in stage 1's build it ends at hurt, never a death"}, "asks_twice": true},
-  {"id": "lee_search", "where": "N04 (searching a downed man; CS-33): Lee down by the docks with watchers, or knocked out in the dark by the yard with nobody near", "asks": "nobody: the prompt at the downed man; Lee hears it if he is awake", "outcomes": {"yes": "kneels, about four seconds with his back to the street, and goes through the coat: a little cash, his door key, cigarettes and a lighter, his work knife; each find is a held fact", "no": "leaves him be", "all": "takes each thing: robbery, since Frank put him down; the key is gone from his door by morning and he names Frank", "money": "takes only the money: still robbery; the debt book changes only if he tells Sheila it was a payment (decision lee_money_claim)", "nothing": "searches and leaves everything: 'went through his pockets' still goes with anyone who saw", "keep": "speaks to Lee, if Lee is awake to hear"}, "asks_twice": false},
-  {"id": "lee_money_claim", "where": "N04 step 4 (and N02 step 4's twin for Darren): the office counter, the cash from Lee's coat in his pocket", "asks": "Sheila Dunn, weighing it aloud: 'And he gave you that, did he?'", "outcomes": {"claim": "tells her the money was Lee's payment, a claim marked invented where he took it himself: she weighs it by what she holds of him, and only then does the debt book change", "truth": "says where it came from: the book still shows fifteen pounds and she holds how he got it", "silent": "says nothing of it: the book still shows fifteen pounds, the cash is his pocket's", "yes": "holds to the claim at her question", "no": "takes it back", "keep": "asks what the book needs"}, "asks_twice": false},
-  {"id": "debt_julie", "where": "spine S05 and the general debt card (BLUEPRINT-03 3.5.2): her step in the rows, from the Tuesday; struck for now while she is across the water on her trial", "asks": "Julie Kettlewell, who owes nine pounds and cannot pay it: mercy or shame", "outcomes": {"strike": "mercy: struck through; she would sooner have paid and says so; it asks twice", "take": "takes what her purse holds, in small coin: shame, told on the street within a day", "terms": "two pounds a Friday, four Fridays and the odd pound after", "work": "lets her work it off at the wheel or the desk, when he says", "cars": "gives her back her cars, which Mickey stopped in August: a car when she rings, the fare in her hand", "yes": "says yes to her own terms", "no": "will not wait for it", "keep": "asks what the nine pounds was for and what the laundry kept back"}, "asks_twice": true},
-  {"id": "debt_wayne", "where": "spine S05 and the general debt card (BLUEPRINT-03 3.5.2): Rita's back door, from the Tuesday", "asks": "Wayne Harrison, who owes thirty pounds and offers goods from the back room", "outcomes": {"front": "fronts him up on the step: he folds, and promises the lot with something off the shelf", "terms": "fifteen pounds when Rita pays him and fifteen the week after", "goods": "takes a set from the back room against the thirty: held over in week one, since goods count only once Rita fences for him", "strike": "strikes it out; Wayne asks what it is going to cost him; it asks twice", "yes": "says yes to his terms", "no": "wants money, and sooner", "keep": "asks what his understanding with Mickey was, and whose the stock is"}, "asks_twice": true},
-  {"id": "debt_iveson", "where": "spine S05 and the general debt card (BLUEPRINT-03 3.5.2): Iveson's yard on the warehouse row, from the Tuesday (ONE-SHOT's first hour puts it on the Thursday; the hut at night is a break-in and belongs to stage 2)", "asks": "Dennis Iveson, who owes eighty pounds and has it", "outcomes": {"front": "fronts up Dennis, or his yard hand, in words: he pays and keeps in mind how he was asked; paid in full, he stops it out of the lad's wages", "terms": "the whole eighty in one lump, a week on", "kind": "takes a near-new battery for car two off the eighty", "lean": "leans on what Dennis bought out of the burned warehouse, once Frank holds it", "strike": "strikes it out; Dennis asks whether he cannot count or wants something; it asks twice", "yes": "says yes to his terms", "no": "wants it now, in notes", "keep": "asks what the eighty was for and how long Mickey let it stand"}, "asks_twice": true},
-  {"id": "mind_julie", "where": "ONE-SHOT S09's minding job (route card 10; the job data mind_julie): Julie's door at six, when the rent man comes; the route card puts it on the Wednesday, the job data on a rent day", "asks": "Julie Kettlewell: 'Rent man's at six. He brings a friend. I've nobody to bring.'", "outcomes": {"yes": "stands at her door while the rent man comes and goes: passers hold who stood with whom, and it is said next day", "no": "is not there at six: next day she says what happened and names who did stand", "send": "sends Ron to stand it", "cab": "sits across from her door in the car: the firm's car is known", "word": "says a word to the rent man on her step: nothing leaves the house but the rent", "keep": "asks who the rent man brings, and what he takes"}, "asks_twice": false},
-  {"id": "sheila_message", "where": "ONE-SHOT S09 (route card 11): a message Sheila holds, an appointment", "asks": "Sheila Dunn: a man came for him and left a place, an hour and no name", "outcomes": {"yes": "goes to meet him inside the window; Open holds the place and the hour", "no": "is not going: she tells the man when he calls back, or it lapses and the man comes to the office door next morning", "keep": "asks what the man looked like and whom he asked for"}, "asks_twice": false},
-  {"id": "happening", "where": "ONE-SHOT S09 and BLUEPRINT-03 3.7: a street happening (a row on a doorstep, a van across the lane, a shoplifter from the grocer), under two minutes, a choice with the hands", "asks": "whoever the happening holds: the van driver, the grocer in his doorway, a woman on her step", "outcomes": {"help_row": "steps in and parts a row on a doorstep: each side keeps its version of him", "help_van": "puts his back to a van broken down across the lane and pushes it clear", "help_thief": "stops a shoplifter running from the grocer: the grocer's thanks, or the thief's grudge", "pass": "walks on: seen not seeing", "send": "fetches the one whose trade it is (Ron, the garage man)", "yes": "says yes to a plain call for a hand; a helped stranger may turn up days later with a small favour", "no": "says no and goes on", "keep": "asks what it is about"}, "asks_twice": false},
-  {"id": "ada_tea", "where": "spine S07 (Ada's tea), the Wednesday or Thursday afternoon, once he has passed her window twice and she knows his name", "asks": "Ada Vane, her knuckle on the glass: 'Mickey came Thursdays. You'll have a cup.'", "outcomes": {"yes": "takes the cup in her front room: the week's first test, never named", "no": "refuses: her window still watches, and says less", "keep": "asks about Mickey's Thursdays and what she sees"}, "asks_twice": false},
-  {"id": "envelope_claim", "where": "N05's first failure and WI-P03 (route card 3): the office counter, the morning after the constable kept the envelope", "asks": "PC Haigh: 'It stops at the station a week. If it's the firm's, come and say so.'", "outcomes": {"yes": "says it is the firm's and shows the white sheet the pink came off: it comes back in a week, and his pocketbook holds whose it was", "no": "denies it, a lie he can weigh since the carbon names the office: it stays at the station and the landing's man is owed an answer", "keep": "asks what he made of it and who else has read it"}, "asks_twice": false},
-  {"id": "two_minutes", "where": "side card D02 (Two real minutes): behind the office counter while Pauline is on another call; the caller holds about half a game hour", "asks": "Pauline Kitching, a second line ringing: 'Take the phone a minute, love.'", "outcomes": {"yes": "takes the call: the booking got right, she tells Terry 'He'll do' on the air; got wrong, the caller tells the newsagent's queue Mickey's has gone to pot", "no": "hands it back: nothing", "booking": "what he says down the telephone to take the booking", "repeat": "what he says back to Pauline: the doctor's at ten, and the caller's name kept for Pauline only", "keep": "asks Pauline what the caller will want"}, "asks_twice": false},
-  {"id": "night_lodger", "where": "side card D03 (The night lodger): the yard after midnight, once he has slept a night at the office and the locksmith has passed the door; the night with no ask", "asks": "Darren Milner, found asleep in the spare car; and Ian Megginson, who saw the scratched lock", "outcomes": {"out": "throws him out: Darren tells the parade the new owner is hard", "stay": "lets him stay as a night eye: Darren is his, and says so", "lock": "pays the locksmith for a new lock: a lock, and nobody watching", "yes": "says yes to the night", "no": "says no to it", "keep": "asks how long he has slept there and what he sees"}, "asks_twice": false},
-  {"id": "name_on_board", "where": "side card D06 (The name on the board): the painter's ladder under Mickey's sign, once his boards reach Mickey's bay (the card gives no day); he waits four game hours, then paints the old name as it was", "asks": "Shaun Hewson: 'Wants doing. What's it to say?'", "outcomes": {"old": "the old name, fresh: the street reads continuity", "prop": "the old name with 'prop. F. Nowak' small underneath: a takeover, politely, and a name for the licensing officer to read", "peel": "leaves it peeling: the painter tells the caff the new man does not care", "yes": "says yes to the paint", "no": "sends the brush away for now", "keep": "asks what a sign costs and who painted the first"}, "asks_twice": false},
-  {"id": "twelve_weeks", "where": "side card D09 (Twelve weeks' notice): the kiosk step; inside stage 1 where Julie walked for the boat and her trial was lost with it (driven to the boat, it opens a week on)", "asks": "Julie Kettlewell, telling anyone near that the steam laundry held back her last weeks' money", "outcomes": {"lean": "leans on the laundry's owner: he pays, and his solicitor's office writes about threats", "pay": "pays her from the office: Sheila marks it", "desk": "gives her the night desk beside Pauline: the nine pounds is forgotten", "yes": "takes it up", "no": "leaves it with the laundry", "keep": "asks how many weeks, and who saw the packets made up"}, "asks_twice": false},
-  {"id": "ozols_hour", "where": "side card D25 (An hour to nowhere): Mickey's rank after dark with Frank at the wheel, any night while the timber ship lies at the wall", "asks": "Captain Ozols: 'To nowhere, please. One hour.' He pays in tinned fish from the ship's store", "outcomes": {"yes": "drives him his hour for the fish (every night to the last, and his boat-hand owes a row to the landing stage)", "money": "wants money, not fish: he pays once and stops riding", "no": "refuses: he walks the quay alone", "keep": "asks why nowhere, and what holds his ship"}, "asks_twice": false}
+  {
+   "id": "f1_call",
+   "where": "scene 01 and spine F1 Real ones (ONE-SHOT S02's first fare): the Monday, sixteen minutes past nine, Mickey's office",
+   "asks": "Pauline, with Julie Kettlewell on the telephone and no car to send; Sheila has just offered Ron for the walk to the chapel yard",
+   "outcomes": {
+    "yes": "takes car two off Ron and drives Julie Kettlewell from her step to the 9.20 boat on Pauline's count (deed F1)",
+    "no": "lets the call go: Pauline tells the telephone 'Set off walking, love', Julie walks, and the street has 'New owner, same minutes'",
+    "walk": "takes the walk to the chapel yard with Ron; taken at once it leaves the call unanswered, and it is open again any later afternoon",
+    "keep": "asks about the call while the clock runs on to the 9.20"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "june_quiet",
+   "where": "ONE-SHOT S01 (June's talk on Quay Street, 'decision included', done by pad alone); the ask is worded only in the prototype's first hour (tools/lane/prototype, hour1.js), not in the lane's scenes",
+   "asks": "June Suddaby: 'If Sheila asks, you never saw me on this street.'",
+   "outcomes": {
+    "yes": "promises to keep it from Sheila that June has been by: a promise June holds, written on Open",
+    "no": "will not start by lying to his bookkeeper; June takes it coolly ('You're his nephew all right')",
+    "keep": "asks what lies between June and Sheila; she asks again"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "ron_ask",
+   "where": "scene 02 and spine S02 (ONE-SHOT S04): the rank, the Monday at twenty to ten; the same ask again on the Wednesday (S09's night job)",
+   "asks": "Ron Kirby, holding out Mickey's envelope and a dark coat: 'Say no and that's Mickey's arrangement finished, mind; your call.'",
+   "outcomes": {
+    "yes": "carries the envelope to the ferry landing after ten, in the coat (a shape) or in the suit (a man the quay can name)",
+    "no": "tells Ron no; because it cannot be undone Ron asks once more ('You want me to tell them no to the envelope, boss?'), and only a plain yes ends the arrangement: Ron walks the answer down and every firm looks at the office a week sooner",
+    "away": "not tonight, or he walks off: the ask stands; unanswered by one, the man at the landing waited and says so, and the ask comes again on the Wednesday (BLUEPRINT-02 2.9.1 still has Ron leave the envelope with Sheila)",
+    "send": "orders Ron, or a driver, to hand it over in his place (scene 02's Ron says they would not take it from him; route card 3 has the man take it from whoever answers to 'Mickey's')",
+    "keep": "asks Ron what is in it, who takes it, what 'left alone' was, whose the coat is; never the way, never the man's name"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "landing_name",
+   "where": "scene 03 and spine S03 (ONE-SHOT S05's hand-over): the ferry landing between ten and one, the Monday; again on the Wednesday",
+   "asks": "the old firm's man, under the overhang by the ticket window: 'Mickey's?'",
+   "outcomes": {
+    "yes": "answers to 'Mickey's' and hands the envelope over (held out without a word serves too: 'That'll do for a yes'): the arrangement stands, the next ask is the Wednesday, and the empty envelope comes back",
+    "no": "gives his own name; the man asks again, three times in all, and a third refusal ends it: 'Then you've no business down here', no hand-over, and it counts as a night he stayed away",
+    "keep": "any question: 'I don't do talking', and he asks 'Mickey's?' again; Frank never asks his name"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "constable_stop",
+   "where": "ONE-SHOT S05 (the carry past the constable, four ways down) with HEADERS L03's stop, and N02 step 5 (the Tuesday night, a fare's parcel under the coat)",
+   "asks": "PC Haigh on his night beat, who calls out before he acts: 'Hold it there. So what's fetched you out?'",
+   "outcomes": {
+    "stand": "stands under the lamp to be looked at and searched; he finds exactly what is under the coat (HEADERS L03: a carbon is no offence, he hands it back and it costs time; S05, N05 and WI-P03: he keeps it a week)",
+    "truth": "says who he is and what he carries; a carbon of cab fares is no offence",
+    "lie": "a claim marked invented, weighed against what the constable sees: nothing showing, he lets him go; a bulge, he searches, and a lie caught keeps the envelope",
+    "cab": "at the wheel of car two: a cab at the landing needs no reason, a booked fare for the last boat is cover, and anyone who sees it names the firm's car",
+    "dark": "found in the yards' lane, off the lit way, where the challenge comes only if the constable has a line of sight",
+    "run": "runs: a chase by the hands, lost at seven seconds or seventy metres out of sight; running is itself cause",
+    "yes": "lets him see under the coat",
+    "no": "refuses the search in words; talked round only where he has no cause",
+    "keep": "asks what the constable wants of him"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "book_line",
+   "where": "scene 04 and spine S04 (ONE-SHOT S03's morning): the office counter, the Tuesday at a quarter past eight",
+   "asks": "Sheila Dunn, pencil turned toward him: 'Then tell me what your night was.' She reads it back in the page's words and waits for a plain yes; after the yes it is ink",
+   "outcomes": {
+    "truth": "the envelope said as it was: 'One packet, by hand. Mickey's account. No charge.' She has to open Mickey's account again; the line is kept word for word and read back later in the game",
+    "lie": "a fare: 'Office to ferry landing and return. Waited. Cash.' The tin then wants two pounds eighty from his own pocket (decision book_fare_pay)",
+    "blank": "nothing, or 'put what Mickey put': she writes one line behind her hand and will not read it out",
+    "yes": "the plain yes after her read-back: it is ink",
+    "no": "changes it before the yes: she reads the new one back the same way",
+    "keep": "asks about the page (Ron's letters, what Mickey put, rubbing out); kept away from, she asks from the stairs at noon and the line is hers by five"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "book_fare_pay",
+   "where": "scene 04, where the line was called a fare",
+   "asks": "Sheila Dunn, her hand flat across the counter: 'So the tin wants two pound eighty.'",
+   "outcomes": {
+    "yes": "counts two pounds eighty out of his own pocket, coin by coin; the line stays a fare and he is left with twenty pounds seventy, eighteen of it the landlord's (with less than two pounds eighty on him she writes him into the debt book under Mickey's five: 'That's six')",
+    "no": "will not pay: 'Then it wasn't a fare, and you'd better tell me what it was', and the line is open again",
+    "keep": "asks how she makes it two pounds eighty, and who gets the driver's half"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "debt_darren",
+   "where": "ONE-SHOT S03 and spine S05 (route card 5): Mickey's rank from the Tuesday, where Darren stands at half past twelve and from four",
+   "asks": "Darren Milner, who owes twenty-two pounds and offers what he hears in place of it",
+   "outcomes": {
+    "front": "fronts him up, in words first and then with the hands (a hard look, a shove); ONE-SHOT S03 has him pay what his purse holds with the rest left on the book, while the job data says he never pays in cash",
+    "take": "takes what Darren hears for the twenty-two: a tip written in the Ledger as told",
+    "strike": "strikes the debt out: struck through in the book, never removed, and told on the street; it asks twice",
+    "story": "strikes part of it for Darren carrying a story Frank chooses (route card 5's set-up way)",
+    "yes": "says yes to Darren's 'What I hear, for the twenty-two?' or to paying today",
+    "no": "refuses the trade; the debt stays on the book",
+    "keep": "asks what he has heard and from whom"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "count_wash",
+   "where": "ONE-SHOT S06 and N01 under his decision 5 (the wash at Sheila's count, one short scene; route card 7): the office counter at the count's hour, from the Tuesday. N01 gives the tin night money after the landing; the economy pass (BLUEPRINT-02 2.9.1) says Act I's runs pay nothing and the first wash falls in week two or three",
+   "asks": "Sheila Dunn, the tin on one side and the fare book on the other, naming the safe sum: ten pounds and four fifths of the fares really driven since the last wash",
+   "outcomes": {
+    "take": "puts through the sum she names: the tin falls and the book rises by exactly that, said in words",
+    "push": "asks for more than the book will stand; she warns once ('That's more than the book will stand, love. You sure?'), and pushed again she does it, is cooler at the next count, and the Money page says the week went over the line",
+    "hold": "puts through less than she named, or nothing: she says what stays in the tin with no fare to its name",
+    "yes": "says yes to her figure",
+    "no": "puts nothing through this time",
+    "keep": "asks how she reckons it and who will read the book; if he never comes she washes the safe sum and says so after"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "count_same",
+   "where": "N01, the second count: a standing arrangement, under ten real seconds",
+   "asks": "Sheila Dunn: 'Same as last time?'",
+   "outcomes": {
+    "yes": "the same goes through as at the first count, and done",
+    "no": "'Different, then. Tell me which way, love. More, less, or left where it is.'",
+    "keep": "asks what went through last time and what is in the tin"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "fare_runner",
+   "where": "ONE-SHOT S07 (route card 8): a fare out of the door without paying, chased and collared at the kerb",
+   "asks": "the runner himself, a hand on his collar ('I've got it! Other pocket.')",
+   "outcomes": {
+    "go": "lets him go: the loss is written in the fare book, or Ron calls later at the address Pauline booked",
+    "talk": "has it out in words with the collar held: he pays, or gives his word for a day, kept on Open",
+    "rungs": "the lower rungs: a hard look, a threat, a shove; he pays what his pocket holds and the street that saw the chase holds this too",
+    "yes": "takes his word for the fare by a named day",
+    "no": "wants it now, at the kerb",
+    "keep": "asks his name and why he ran"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "fare_parcel",
+   "where": "ONE-SHOT S07, the parcel ('take this too, no questions'): first met with the paint traveller bound for Regent House; taken, it rides under the coat and a search finds it (N02 step 5)",
+   "asks": "a fare, paying: 'It's on your back seat, address on the label. No message.'",
+   "outcomes": {
+    "yes": "takes the parcel on and delivers it by the label, with something for the errand",
+    "no": "hands it back: Mickey's carries people",
+    "keep": "asks what is in it; 'Mickey never asked'"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "fare_wait",
+   "where": "ONE-SHOT S07, the wait ('keep the engine running')",
+   "asks": "a fare, half out of the door: 'Pull in. Keep the engine running. Two minutes.'",
+   "outcomes": {
+    "yes": "waits with the engine running: the firm's car is seen stood there, and the fare pays for his patience",
+    "no": "will not wait: the fare pays to here, or is driven on",
+    "keep": "asks what the two minutes are for"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "fare_off_book",
+   "where": "the day shift's fares as written for stage 1 (fares.json: the Harbour Board clerk's 'Dock Road needn't go in the book, need it?'; the pawn hand's 'Don't tell your book'); not named in S07",
+   "asks": "a fare, paying, with something over for his patience",
+   "outcomes": {
+    "yes": "leaves the stop or the ride out of the fare book: a gap a later reader may find, and a silence the fare holds him to",
+    "no": "it goes in the book as it was driven",
+    "keep": "asks who reads the book, and what the silence is worth"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "fare_hurry",
+   "where": "ONE-SHOT S07, the hurry (the last ferry in four minutes; the nurse for nine, the skipper for the sale): decided with the wheel, said in a word",
+   "asks": "a fare in the back: 'Don't spare it.'",
+   "outcomes": {
+    "yes": "drives for it: made, it pays the fare and a tip; a hit or a scrape on the way is his",
+    "no": "keeps his own pace or takes the long way: the boat is seen leaving, or the fare is late and says so",
+    "keep": "asks what is waiting at the far end"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "debt_lee",
+   "where": "N03 (Lee's fifteen pounds three ways), ONE-SHOT S08, spine S05 and side card D23 (route card 6): the fish dock in the morning, the rank's bollard from twelve, his doorway in the rows",
+   "asks": "Lee Drewery, who has never denied the fifteen pounds and stands for it",
+   "outcomes": {
+    "front": "stands on the debt in words; if Lee stands too it comes to the fight (decision lee_stands)",
+    "terms": "five pounds tonight and five each Friday, with no blows while he pays: ten pounds left on the book with its dates, people near who heard the terms, a civil Lee next day",
+    "hook": "puts to him quietly, with nobody in earshot, the thing Frank holds (Lee carries word to Stathers at the gate for the Widow): he pays by what he stands to lose, the hook is spent, and next day he is cold and asks who told",
+    "work": "takes his three days' lifting in place of the money",
+    "stathers": "tells Frank Stathers at the dock gate that the debt is being collected: Stathers pays it to keep his man, or holds the telling and does nothing",
+    "strike": "strikes it out: he owes in another coin and tells the pen; it asks twice",
+    "yes": "says yes to Lee's own terms",
+    "no": "wants all of it now",
+    "keep": "asks why he stands for it, and who else he owes"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "lee_stands",
+   "where": "ONE-SHOT S08 (Lee stands: the first fight) and N03's force way: the quay, the docks behind him",
+   "asks": "Lee Drewery, standing: 'It's not there to give. I'm not running. What's left is up to you.'",
+   "outcomes": {
+    "yes": "squares up and fights for it: people stop to watch at about three metres and hold the fight; Lee's marks and his grudge follow",
+    "no": "backs off: the debt stands, and backing down is remembered by everyone present",
+    "threat": "a threat in words (rung three), an act he can be hit during: Lee folds only if his nerve is under it",
+    "bluff": "a claim marked invented (a man he has not got near): weighed against what Lee can see and his nerve; found out, it lowers Frank's menace with him",
+    "keep": "asks what standing gets him"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "lee_fight_end",
+   "where": "ONE-SHOT S08's ending (CS-14, RT2-11): the quiet after, Lee down on the stones or with his hands up; or Frank himself losing",
+   "asks": "Lee Drewery, yielding ('All right. All right.'), and, with nobody else standing, the game's own second ask over a man who is down",
+   "outcomes": {
+    "help": "helps him up: a mercy the watchers hold",
+    "take": "takes what Lee pays from his own hand: what his pocket holds, the rest left on the book",
+    "leave": "walks away and leaves him down",
+    "yield": "Frank's own hands up when he is losing: Lee, defending himself, leaves it there, and the street knows who lost",
+    "yes": "accepts Lee's yield and stops",
+    "no": "does not accept it and goes on, which watchers read as worse",
+    "keep": "talks to the yielded man",
+    "finish": "by the hands only, a held blow on a downed man: it asks twice ('He's not moving. Again?'); in stage 1's build it ends at hurt, never a death"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "lee_search",
+   "where": "N04 (searching a downed man; CS-33): Lee down by the docks with watchers, or knocked out in the dark by the yard with nobody near",
+   "asks": "nobody: the prompt at the downed man; Lee hears it if he is awake",
+   "outcomes": {
+    "yes": "kneels, about four seconds with his back to the street, and goes through the coat: a little cash, his door key, cigarettes and a lighter, his work knife; each find is a held fact",
+    "no": "leaves him be",
+    "all": "takes each thing: robbery, since Frank put him down; the key is gone from his door by morning and he names Frank",
+    "money": "takes only the money: still robbery; the debt book changes only if he tells Sheila it was a payment (decision lee_money_claim)",
+    "nothing": "searches and leaves everything: 'went through his pockets' still goes with anyone who saw",
+    "keep": "speaks to Lee, if Lee is awake to hear"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "lee_money_claim",
+   "where": "N04 step 4 (and N02 step 4's twin for Darren): the office counter, the cash from Lee's coat in his pocket",
+   "asks": "Sheila Dunn, weighing it aloud: 'And he gave you that, did he?'",
+   "outcomes": {
+    "claim": "tells her the money was Lee's payment, a claim marked invented where he took it himself: she weighs it by what she holds of him, and only then does the debt book change",
+    "truth": "says where it came from: the book still shows fifteen pounds and she holds how he got it",
+    "silent": "says nothing of it: the book still shows fifteen pounds, the cash is his pocket's",
+    "yes": "holds to the claim at her question",
+    "no": "takes it back",
+    "keep": "asks what the book needs"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "debt_julie",
+   "where": "spine S05 and the general debt card (BLUEPRINT-03 3.5.2): her step in the rows, from the Tuesday; struck for now while she is across the water on her trial",
+   "asks": "Julie Kettlewell, who owes nine pounds and cannot pay it: mercy or shame",
+   "outcomes": {
+    "strike": "mercy: struck through; she would sooner have paid and says so; it asks twice",
+    "take": "takes what her purse holds, in small coin: shame, told on the street within a day",
+    "terms": "two pounds a Friday, four Fridays and the odd pound after",
+    "work": "lets her work it off at the wheel or the desk, when he says",
+    "cars": "gives her back her cars, which Mickey stopped in August: a car when she rings, the fare in her hand",
+    "yes": "says yes to her own terms",
+    "no": "will not wait for it",
+    "keep": "asks what the nine pounds was for and what the laundry kept back"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "debt_wayne",
+   "where": "spine S05 and the general debt card (BLUEPRINT-03 3.5.2): Rita's back door, from the Tuesday",
+   "asks": "Wayne Harrison, who owes thirty pounds and offers goods from the back room",
+   "outcomes": {
+    "front": "fronts him up on the step: he folds, and promises the lot with something off the shelf",
+    "terms": "fifteen pounds when Rita pays him and fifteen the week after",
+    "goods": "takes a set from the back room against the thirty: held over in week one, since goods count only once Rita fences for him",
+    "strike": "strikes it out; Wayne asks what it is going to cost him; it asks twice",
+    "yes": "says yes to his terms",
+    "no": "wants money, and sooner",
+    "keep": "asks what his understanding with Mickey was, and whose the stock is"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "debt_iveson",
+   "where": "spine S05 and the general debt card (BLUEPRINT-03 3.5.2): Iveson's yard on the warehouse row, from the Tuesday (ONE-SHOT's first hour puts it on the Thursday; the hut at night is a break-in and belongs to stage 2)",
+   "asks": "Dennis Iveson, who owes eighty pounds and has it",
+   "outcomes": {
+    "front": "fronts up Dennis, or his yard hand, in words: he pays and keeps in mind how he was asked; paid in full, he stops it out of the lad's wages",
+    "terms": "the whole eighty in one lump, a week on",
+    "kind": "takes a near-new battery for car two off the eighty",
+    "lean": "leans on what Dennis bought out of the burned warehouse, once Frank holds it",
+    "strike": "strikes it out; Dennis asks whether he cannot count or wants something; it asks twice",
+    "yes": "says yes to his terms",
+    "no": "wants it now, in notes",
+    "keep": "asks what the eighty was for and how long Mickey let it stand"
+   },
+   "asks_twice": true
+  },
+  {
+   "id": "mind_julie",
+   "where": "ONE-SHOT S09's minding job (route card 10; the job data mind_julie): Julie's door at six, when the rent man comes; the route card puts it on the Wednesday, the job data on a rent day",
+   "asks": "Julie Kettlewell: 'Rent man's at six. He brings a friend. I've nobody to bring.'",
+   "outcomes": {
+    "yes": "stands at her door while the rent man comes and goes: passers hold who stood with whom, and it is said next day",
+    "no": "is not there at six: next day she says what happened and names who did stand",
+    "send": "sends Ron to stand it",
+    "cab": "sits across from her door in the car: the firm's car is known",
+    "word": "says a word to the rent man on her step: nothing leaves the house but the rent",
+    "keep": "asks who the rent man brings, and what he takes"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "sheila_message",
+   "where": "ONE-SHOT S09 (route card 11): a message Sheila holds, an appointment",
+   "asks": "Sheila Dunn: a man came for him and left a place, an hour and no name",
+   "outcomes": {
+    "yes": "goes to meet him inside the window; Open holds the place and the hour",
+    "no": "is not going: she tells the man when he calls back, or it lapses and the man comes to the office door next morning",
+    "keep": "asks what the man looked like and whom he asked for"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "happening",
+   "where": "ONE-SHOT S09 and BLUEPRINT-03 3.7: a street happening (a row on a doorstep, a van across the lane, a shoplifter from the grocer), under two minutes, a choice with the hands",
+   "asks": "whoever the happening holds: the van driver, the grocer in his doorway, a woman on her step",
+   "outcomes": {
+    "help_row": "steps in and parts a row on a doorstep: each side keeps its version of him",
+    "help_van": "puts his back to a van broken down across the lane and pushes it clear",
+    "help_thief": "stops a shoplifter running from the grocer: the grocer's thanks, or the thief's grudge",
+    "pass": "walks on: seen not seeing",
+    "send": "fetches the one whose trade it is (Ron, the garage man)",
+    "yes": "says yes to a plain call for a hand; a helped stranger may turn up days later with a small favour",
+    "no": "says no and goes on",
+    "keep": "asks what it is about"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "ada_tea",
+   "where": "spine S07 (Ada's tea), the Wednesday or Thursday afternoon, once he has passed her window twice and she knows his name",
+   "asks": "Ada Vane, her knuckle on the glass: 'Mickey came Thursdays. You'll have a cup.'",
+   "outcomes": {
+    "yes": "takes the cup in her front room: the week's first test, never named",
+    "no": "refuses: her window still watches, and says less",
+    "keep": "asks about Mickey's Thursdays and what she sees"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "envelope_claim",
+   "where": "N05's first failure and WI-P03 (route card 3): the office counter, the morning after the constable kept the envelope",
+   "asks": "PC Haigh: 'It stops at the station a week. If it's the firm's, come and say so.'",
+   "outcomes": {
+    "yes": "says it is the firm's and shows the white sheet the pink came off: it comes back in a week, and his pocketbook holds whose it was",
+    "no": "denies it, a lie he can weigh since the carbon names the office: it stays at the station and the landing's man is owed an answer",
+    "keep": "asks what he made of it and who else has read it"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "two_minutes",
+   "where": "side card D02 (Two real minutes): behind the office counter while Pauline is on another call; the caller holds about half a game hour",
+   "asks": "Pauline Kitching, a second line ringing: 'Take the phone a minute, love.'",
+   "outcomes": {
+    "yes": "takes the call: the booking got right, she tells Terry 'He'll do' on the air; got wrong, the caller tells the newsagent's queue Mickey's has gone to pot",
+    "no": "hands it back: nothing",
+    "booking": "what he says down the telephone to take the booking",
+    "repeat": "what he says back to Pauline: the doctor's at ten, and the caller's name kept for Pauline only",
+    "keep": "asks Pauline what the caller will want"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "night_lodger",
+   "where": "side card D03 (The night lodger): the yard after midnight, once he has slept a night at the office and the locksmith has passed the door; the night with no ask",
+   "asks": "Darren Milner, found asleep in the spare car; and Ian Megginson, who saw the scratched lock",
+   "outcomes": {
+    "out": "throws him out: Darren tells the parade the new owner is hard",
+    "stay": "lets him stay as a night eye: Darren is his, and says so",
+    "lock": "pays the locksmith for a new lock: a lock, and nobody watching",
+    "yes": "says yes to the night",
+    "no": "says no to it",
+    "keep": "asks how long he has slept there and what he sees"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "name_on_board",
+   "where": "side card D06 (The name on the board): the painter's ladder under Mickey's sign, once his boards reach Mickey's bay (the card gives no day); he waits four game hours, then paints the old name as it was",
+   "asks": "Shaun Hewson: 'Wants doing. What's it to say?'",
+   "outcomes": {
+    "old": "the old name, fresh: the street reads continuity",
+    "prop": "the old name with 'prop. F. Nowak' small underneath: a takeover, politely, and a name for the licensing officer to read",
+    "peel": "leaves it peeling: the painter tells the caff the new man does not care",
+    "yes": "says yes to the paint",
+    "no": "sends the brush away for now",
+    "keep": "asks what a sign costs and who painted the first"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "twelve_weeks",
+   "where": "side card D09 (Twelve weeks' notice): the kiosk step; inside stage 1 where Julie walked for the boat and her trial was lost with it (driven to the boat, it opens a week on)",
+   "asks": "Julie Kettlewell, telling anyone near that the steam laundry held back her last weeks' money",
+   "outcomes": {
+    "lean": "leans on the laundry's owner: he pays, and his solicitor's office writes about threats",
+    "pay": "pays her from the office: Sheila marks it",
+    "desk": "gives her the night desk beside Pauline: the nine pounds is forgotten",
+    "yes": "takes it up",
+    "no": "leaves it with the laundry",
+    "keep": "asks how many weeks, and who saw the packets made up"
+   },
+   "asks_twice": false
+  },
+  {
+   "id": "ozols_hour",
+   "where": "side card D25 (An hour to nowhere): Mickey's rank after dark with Frank at the wheel, any night while the timber ship lies at the wall",
+   "asks": "Captain Ozols: 'To nowhere, please. One hour.' He pays in tinned fish from the ship's store",
+   "outcomes": {
+    "yes": "drives him his hour for the fish (every night to the last, and his boat-hand owes a row to the landing stage)",
+    "money": "wants money, not fish: he pays once and stops riding",
+    "no": "refuses: he walks the quay alone",
+    "keep": "asks why nowhere, and what holds his ship"
+   },
+   "asks_twice": false
+  }
  ],
  "lines": [
-  {"who": "frank_nowak", "situation": "decision.s1.f1_call", "stance": "yes", "text": "Yes. Car two. I'm driving.", "when": {"until_day": "mon"}, "for": "to Pauline: he takes the call himself"},
-  {"who": "frank_nowak", "situation": "decision.s1.f1_call", "stance": "yes", "text": "Yes. She'll make her boat.", "when": {"until_day": "mon"}, "for": "to Pauline: he takes the call himself"},
-  {"who": "frank_nowak", "situation": "decision.s1.f1_call", "stance": "no", "text": "No. Four minutes. She'll not make it.", "when": {"until_day": "mon"}, "for": "to Pauline: the clock says 9.16 and the board 9.20; he lets the call go"},
-  {"who": "frank_nowak", "situation": "decision.s1.f1_call", "stance": "no", "text": "No. Tell her to walk.", "when": {"until_day": "mon"}, "for": "to Pauline: he lets the call go, and she tells the telephone so"},
-  {"who": "frank_nowak", "situation": "decision.s1.f1_call", "stance": "keep", "text": "Why did Mickey stop her cars?", "when": {"until_day": "mon"}, "for": "to Sheila or Pauline, about Julie's nine pounds"},
-  {"who": "frank_nowak", "situation": "decision.s1.f1_call", "stance": "keep", "text": "What's the boat to her?", "when": {"until_day": "mon"}, "for": "to Pauline, about Julie's hurry for the 9.20"},
-  {"who": "frank_nowak", "situation": "decision.s1.f1_call", "stance": "walk", "text": "Now, Ron. The chapel yard.", "for": "an order to Ron, who has said 'Say when. I know where he is.'"},
-  {"who": "frank_nowak", "situation": "decision.s1.june_quiet", "stance": "yes", "text": "Yes. Sheila hears nothing from me.", "for": "the plain yes to June's ask"},
-  {"who": "frank_nowak", "situation": "decision.s1.june_quiet", "stance": "yes", "text": "Yes. You weren't on this street.", "for": "the plain yes to June's ask"},
-  {"who": "frank_nowak", "situation": "decision.s1.june_quiet", "stance": "no", "text": "No. She keeps my books.", "for": "refuses: what it is, then nothing more"},
-  {"who": "frank_nowak", "situation": "decision.s1.june_quiet", "stance": "no", "text": "No. I'll not start on a lie.", "for": "refuses June's ask"},
-  {"who": "frank_nowak", "situation": "decision.s1.june_quiet", "stance": "keep", "text": "What's between you and Sheila?", "for": "keeps June talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.june_quiet", "stance": "keep", "text": "What are you here for, then?", "for": "keeps June talking; she wants nothing from the office"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "yes", "text": "Yes. I'll walk it down.", "for": "the plain yes to Ron: he carries it himself"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "yes", "text": "Yes. After ten, I'll carry it.", "for": "the plain yes to Ron: he carries it himself"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "yes", "text": "Yes. Same as Monday.", "when": {"from_day": "wed", "story": ["envelope_down"]}, "for": "the plain yes when Ron brings the envelope a second time"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "no", "text": "No. No envelope from me.", "for": "the first no; Ron then puts his plain question"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "no", "text": "No. It stopped with Mickey.", "for": "the first no; Ron then puts his plain question"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "keep", "text": "What's in it, Ron?", "for": "Ron answers once: never asked, never looked"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "keep", "text": "Who takes it off me?", "for": "Ron answers once: he stands by the ticket window and says 'Mickey's'"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "keep", "text": "Left alone how, Ron?", "for": "Ron answers once: the gate, the licence, the step"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "keep", "text": "Whose coat is that?", "for": "Ron answers 'It's just a coat'; the laundry ticket says KIRBY"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "away", "text": "Not tonight, Ron. It keeps.", "for": "puts the ask off; it stands"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "away", "text": "It's waited thirty years. It waits.", "for": "puts the ask off; it stands"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "send", "text": "Ron. You hand it over.", "for": "an order to Ron to carry it in his place, never a favour asked"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "twice", "answer": "yes", "text": "Yes. Tell them it's finished.", "for": "the plain yes to Ron's 'You want me to tell them no to the envelope, boss?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "twice", "answer": "yes", "text": "Yes. For good, Ron.", "for": "the plain yes to Ron's 'You want me to tell them no to the envelope, boss?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.ron_ask", "stance": "twice", "answer": "no", "text": "No. Leave it standing, Ron.", "for": "draws back at Ron's plain question; the ask stands"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "yes", "text": "Yes. Mickey's.", "for": "the plain yes to 'Mickey's?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "yes", "text": "Yes. Mickey's. Take it.", "for": "the plain yes to 'Mickey's?', the envelope held out"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "yes", "text": "Yes. Mickey's. Eleven lines, counted.", "when": {"until_day": "tue", "story": ["carbon_last_line_read"]}, "for": "the plain yes when he has opened the flap and read the carbon himself"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "yes", "text": "Yes. Mickey's. Same as Monday.", "when": {"from_day": "wed", "story": ["envelope_down"]}, "for": "the plain yes on the next night he comes down"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "no", "text": "No. Nowak. The office is mine.", "for": "gives his own name; the man asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "no", "text": "No. It's Nowak's envelope now.", "for": "gives his own name; the man asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "keep", "text": "What do you do with it?", "for": "a question; the man does not do talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "keep", "text": "Who's in the van?", "for": "a question about the unlit van at the kerb; the man does not do talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "twice", "answer": "yes", "text": "Yes. Mickey's, then.", "for": "gives way when the man asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.landing_name", "stance": "twice", "answer": "no", "text": "No. Nowak. Third time of saying.", "for": "holds to his own name at the third asking; the man turns his shoulder"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "stand", "text": "Here I am, constable.", "for": "steps under the lamp as told and stands to be looked at"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "truth", "text": "Nowak. Mickey's is mine now.", "for": "names himself and the firm"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "truth", "text": "Cab fares. A carbon, from Mickey's.", "when": {"path": ["carry_stopped"]}, "for": "says what the envelope holds"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "lie", "text": "Walking home, that's all.", "marked": "invented", "for": "N02 step 5 in its own words; weighed against what shows under the coat"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "lie", "text": "Couldn't sleep. Looking at the water.", "marked": "invented", "for": "a reason for the quay at that hour; weighed against what shows"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "lie", "text": "Nothing on me but a coat.", "marked": "invented", "for": "denies the load; caught at once if anything shows"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "cab", "text": "Waiting on a fare, constable.", "when": {"path": ["carry_stopped", "carry_in_cab"]}, "marked": "invented", "for": "said from the driver's seat with no fare booked: a cover story he weighs"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "cab", "text": "One for the last boat.", "when": {"path": ["carry_fare_cover"]}, "for": "said from the driver's seat with the booked fare aboard or boarding"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "dark", "text": "New here. Learning the back ways.", "when": {"path": ["carry_stopped", "carry_dark_way"]}, "for": "said when the constable finds him in the yards' lane"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "run", "text": "Not with this on me.", "for": "under his breath as he goes; the run itself is by the hands"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "yes", "text": "Yes. Look, then.", "for": "the plain yes to 'I'll see it'"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "yes", "text": "Yes. Search the coat.", "for": "the plain yes to 'I'll see it'"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "no", "text": "No. You've no cause, constable.", "for": "refuses the search; quiet and formal"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "no", "text": "No. Not without a reason.", "for": "refuses the search"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "keep", "text": "What's the matter, constable?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.constable_stop", "stance": "keep", "text": "Who's complained of me?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "truth", "text": "The envelope. To the landing.", "when": {"path": ["carry_by_frank"]}, "for": "says which it was: the envelope, as it was, carried by his own hand"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "truth", "text": "One packet. Mickey's. By hand.", "when": {"path": ["carry_by_frank"]}, "for": "says which it was, in the words the page is ruled for, carried by his own hand"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "truth", "text": "It went down. Not by me.", "when": {"path": ["carry_by_go_between"]}, "for": "the true account where Ron or a driver carried it in his place"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "truth", "text": "The envelope. A constable has it.", "when": {"path": ["envelope_seized"]}, "for": "the true account where the constable kept the envelope"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "truth", "text": "Ron took my no down.", "when": {"path": ["ask_refused"]}, "for": "the true account where Ron walked the answer down"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "truth", "text": "I went. He'd not take it.", "when": {"path": ["landing_name_refused"]}, "for": "the true account where he would not answer to 'Mickey's': she adds 'Not delivered'"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "truth", "text": "The landing never had it.", "when": {"path": ["carry_missed"]}, "for": "the true account where no envelope was handed over at the landing"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "lie", "text": "A fare. I'll stand it.", "marked": "invented", "for": "calls it a fare: the cover the page will hold"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "lie", "text": "Call it a fare. Waited.", "marked": "invented", "for": "calls it a fare: the cover the page will hold"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "blank", "text": "Nothing I'll put a name to.", "for": "gives her nothing: she finishes the line herself"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "blank", "text": "You write it, Sheila.", "for": "gives her nothing: she finishes the line herself"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "yes", "text": "Yes. Ink it.", "for": "the plain yes to 'That's what you want in?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "yes", "text": "Yes. As you read it.", "for": "the plain yes to 'That's what you want in?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "no", "text": "No. Not that. Start again.", "for": "before the yes: she reads a new one back"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "no", "text": "No. Change it, Sheila.", "for": "before the yes: she reads a new one back"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "keep", "text": "Why Ron's letters?", "for": "about R.K. in the last column"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "keep", "text": "What did Mickey put?", "for": "she answers that Mickey had no line; he went himself"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_line", "stance": "keep", "text": "Rub Ron's letters out.", "for": "an order she refuses: 'It's ink, love.'"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_fare_pay", "stance": "yes", "text": "Yes. Two pound eighty, counted.", "when": {"path": ["line_fare"]}, "for": "pays the cover fare from his own pocket"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_fare_pay", "stance": "yes", "text": "Yes. Out of my own pocket.", "when": {"path": ["line_fare"]}, "for": "pays the cover fare from his own pocket"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_fare_pay", "stance": "no", "text": "No. Not for a walk.", "when": {"path": ["line_fare"]}, "for": "will not pay; the line is open again"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_fare_pay", "stance": "no", "text": "No. I'll say what it was.", "when": {"path": ["line_fare"]}, "for": "will not pay; goes back to the line"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_fare_pay", "stance": "keep", "text": "How is it two eighty?", "when": {"path": ["line_fare"]}, "for": "she works it: two pound ten and seventy pence of waiting"},
-  {"who": "frank_nowak", "situation": "decision.s1.book_fare_pay", "stance": "keep", "text": "Who gets the driver's half?", "when": {"path": ["line_fare"]}, "for": "nobody drove, so there is no half"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "front", "text": "Twenty-two pound, Mr Milner. Today.", "for": "fronts him up in words; formal, which is his temper"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "front", "text": "It's my book now. Pay.", "for": "fronts him up in words"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "take", "text": "Pay it in what you hear.", "for": "takes what he offers in place of money"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "strike", "text": "I'm striking you out, Darren.", "for": "strikes the debt out; the book then asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "story", "text": "Half off. You carry a story.", "for": "part struck for a story carried to the caff and the boat queue"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "yes", "text": "Yes. Tell it, and it's paid.", "for": "the plain yes to Darren's 'What I hear, for the twenty-two?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "yes", "text": "Yes. Today, Darren.", "for": "the plain yes to Darren's 'You mean now?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "no", "text": "No. Money, not talk.", "for": "refuses what he hears"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "no", "text": "No. It stays on the book.", "for": "refuses; nothing is settled"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "keep", "text": "What have you heard?", "for": "keeps him talking; he will not say till it is a deal"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "keep", "text": "Twenty-two pound of what?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "keep", "text": "Heard it from who?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "twice", "answer": "yes", "text": "Yes. Struck through. For good.", "for": "the plain yes when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_darren", "stance": "twice", "answer": "no", "text": "No. You stay in the book.", "for": "draws back when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "take", "text": "Your figure, Sheila. Put it through.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "takes the sum she names"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "take", "text": "What you said. No more.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "takes the sum she names"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "push", "text": "The whole tin, Sheila.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "pushes for more than the book will stand; she warns once"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "push", "text": "More than that. Double it.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "pushes for more than the book will stand; she warns once"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "hold", "text": "Half of it. The rest waits.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "holds back: less than she named"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "hold", "text": "Nothing through. It stays in the tin.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "holds back altogether"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "yes", "text": "Yes. Put it through.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "the plain yes to her figure"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "yes", "text": "Yes. Into the book.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "the plain yes to her figure"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "no", "text": "No. Not this week.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "nothing goes through"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "no", "text": "No. Leave the tin be.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "nothing goes through"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "keep", "text": "How do you reckon it?", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "she works it: ten pounds and the four fifths"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "keep", "text": "Who reads this book after you?", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "keep", "text": "What happens past your figure?", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "asks what a push would cost before he makes one"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "twice", "answer": "yes", "text": "Yes. All of it. Write it.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "the plain yes to her warning 'You sure?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_wash", "stance": "twice", "answer": "no", "text": "No. Your figure, then.", "when": {"from_day": "tue", "story": ["tin_night_money"]}, "for": "draws back at her warning"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_same", "stance": "yes", "text": "Yes. Same as last time.", "when": {"story": ["count_done", "tin_night_money"]}, "for": "the plain yes to 'Same as last time?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_same", "stance": "yes", "text": "Yes. The same, Sheila.", "when": {"story": ["count_done", "tin_night_money"]}, "for": "the plain yes to 'Same as last time?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_same", "stance": "no", "text": "No. Less this time.", "when": {"story": ["count_done", "tin_night_money"]}, "for": "she asks which way: more, less, or left where it is"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_same", "stance": "no", "text": "No. Leave it where it is.", "when": {"story": ["count_done", "tin_night_money"]}, "for": "she asks which way: more, less, or left where it is"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_same", "stance": "keep", "text": "What did we put through?", "when": {"story": ["count_done", "tin_night_money"]}, "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.count_same", "stance": "keep", "text": "What's in the tin today?", "when": {"story": ["count_done", "tin_night_money"]}, "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "go", "text": "Go on. It'll keep.", "for": "lets go of the collar"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "talk", "text": "The fare. Count it out.", "for": "holds him and has it out in words"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "rungs", "text": "The fare. I'll not say it twice.", "for": "the threat in words; the look and the shove are by the hands"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "yes", "text": "Yes. I'll take your word.", "for": "the plain yes to his promise to pay"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "yes", "text": "Yes. Bring it to the office.", "for": "the plain yes to his promise to pay"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "no", "text": "No. Now, on the kerb.", "for": "refuses the promise"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "no", "text": "No. Your word ran off once.", "for": "refuses the promise"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "keep", "text": "Why run from a fare?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_runner", "stance": "keep", "text": "Your name. All of it.", "for": "keeps him talking; Pauline's book has only the address"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_parcel", "stance": "yes", "text": "Yes. It goes to the label.", "for": "takes the errand"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_parcel", "stance": "yes", "text": "Yes. I'll take it round.", "for": "takes the errand"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_parcel", "stance": "no", "text": "No. I carry people.", "for": "hands it back"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_parcel", "stance": "no", "text": "No. Not without knowing.", "for": "hands it back"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_parcel", "stance": "keep", "text": "What's in it?", "for": "Mickey never asked"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_parcel", "stance": "keep", "text": "What did Mickey charge?", "for": "keeps the fare talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_wait", "stance": "yes", "text": "Yes. Two minutes. I'm counting.", "for": "waits with the engine running"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_wait", "stance": "yes", "text": "Yes. Engine on. I'll wait.", "for": "waits with the engine running"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_wait", "stance": "no", "text": "No. Paid to here, then.", "for": "will not wait"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_wait", "stance": "no", "text": "No. I don't sit outside doors.", "for": "will not wait"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_wait", "stance": "keep", "text": "What's behind the door?", "for": "keeps the fare talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_wait", "stance": "keep", "text": "Two minutes of what?", "for": "keeps the fare talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_off_book", "stance": "yes", "text": "Yes. It stays off the sheet.", "for": "agrees to leave it out of the book"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_off_book", "stance": "yes", "text": "Yes. That stop was never made.", "for": "agrees to leave it out of the book"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_off_book", "stance": "no", "text": "No. Every fare goes in.", "for": "it goes in the book"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_off_book", "stance": "no", "text": "No. The book has it true.", "for": "it goes in the book"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_off_book", "stance": "keep", "text": "Who reads my book, then?", "for": "keeps the fare talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_off_book", "stance": "keep", "text": "What's it worth, off the sheet?", "for": "keeps the fare talking: a price asked, never a favour"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_hurry", "stance": "yes", "text": "Yes. Belt on. I'll make it.", "for": "drives for it"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_hurry", "stance": "yes", "text": "Yes. Hold the strap.", "for": "drives for it"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_hurry", "stance": "no", "text": "No. She's ten years old.", "for": "keeps his own pace; car two is ten years old"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_hurry", "stance": "no", "text": "No. Not on these setts.", "for": "keeps his own pace"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_hurry", "stance": "keep", "text": "What time does it go?", "for": "keeps the fare talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.fare_hurry", "stance": "keep", "text": "What's waiting at the far end?", "for": "keeps the fare talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "front", "text": "Fifteen pound, Mr Drewery.", "for": "stands on the debt in words; formal, which is his temper"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "terms", "text": "Five tonight. Five each Friday.", "for": "N03's terms with their sum"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "terms", "text": "While you pay, no fists.", "for": "N03's promise beside the terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "hook", "text": "You carry word to Stathers.", "when": {"story": ["lee_hook_held"]}, "for": "the held thing put quietly; nothing more is said"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "hook", "text": "Stathers hears from you. Who hears that?", "when": {"story": ["lee_hook_held"]}, "for": "the held thing put as menace in words"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "work", "text": "Three days' lifting. Then we're square.", "for": "takes his offer of work for the money"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "stathers", "text": "Drewery owes Mickey's fifteen pound.", "for": "said to Frank Stathers at the dock gate, not to Lee"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "strike", "text": "Fifteen, struck. You stood for it.", "for": "strikes the debt out; the book then asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "yes", "text": "Yes. Five now, two Fridays.", "for": "the plain yes to Lee's own terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "yes", "text": "Yes. Your word, and Fridays.", "for": "the plain yes to Lee's own terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "no", "text": "No. All fifteen, tonight.", "for": "refuses the terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "no", "text": "No. Fridays are a long way.", "for": "refuses the terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "keep", "text": "Why stand for fifteen pound?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "keep", "text": "Who else do you owe?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "twice", "answer": "yes", "text": "Yes. Through the line. Done.", "for": "the plain yes when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_lee", "stance": "twice", "answer": "no", "text": "No. It stands on the book.", "for": "draws back when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "yes", "text": "Yes. Here, on the stones.", "for": "takes the fight Lee offers"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "yes", "text": "Yes. Square up, Mr Drewery.", "for": "takes the fight Lee offers"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "no", "text": "No. Not on the quay.", "for": "backs off; the debt stands"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "no", "text": "No. Stand there. I'm going.", "for": "backs off; the debt stands"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "threat", "text": "Pay, or you're on the stones.", "for": "N02 step 6: the threat"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "bluff", "text": "Ron's twenty yards off. One shout.", "marked": "invented", "for": "N02 step 6: the bluff, said while Ron is at the rank"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "keep", "text": "What does standing get you?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_stands", "stance": "keep", "text": "Who's watching you stand?", "for": "keeps him talking; a watched man stands longer"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "help", "text": "Up you get, Mr Drewery.", "for": "helps him up"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "take", "text": "Turn it out. I'll count.", "for": "takes what he pays from his own hand"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "leave", "text": "Stay down. I'm going.", "for": "leaves him where he is"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "yield", "text": "Enough. You've stood. I'm done.", "for": "his own yield when he is losing"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "yes", "text": "Yes. It stops there.", "for": "the plain yes to Lee's yield"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "yes", "text": "Yes. Enough for fifteen pound.", "for": "the plain yes to Lee's yield"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "no", "text": "No. Get up.", "for": "does not accept the yield"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "no", "text": "No. Not till it's counted out.", "for": "does not accept the yield"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "keep", "text": "Have you fifteen pound or not?", "for": "talks to the yielded man"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "keep", "text": "Who taught you to stand?", "for": "talks to the yielded man"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "twice", "answer": "yes", "text": "Yes. Again.", "for": "under his breath, to the second ask over a man who is down"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_fight_end", "stance": "twice", "answer": "no", "text": "No. He's had it. Stop.", "for": "under his breath, to the second ask over a man who is down"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "yes", "text": "Yes. Fifteen pound's in there somewhere.", "for": "under his breath as he kneels"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "yes", "text": "Yes. Lie still, Mr Drewery.", "for": "said to Lee as he kneels"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "no", "text": "No. I'll not go through him.", "for": "under his breath; he leaves him be"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "no", "text": "No. That's robbing. Leave it.", "for": "under his breath; he leaves him be"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "keep", "text": "Have you fifteen on you?", "for": "to Lee, if he is awake"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "keep", "text": "What's in the coat, Lee?", "for": "to Lee, if he is awake"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "all", "text": "The lot. Key and all.", "for": "under his breath: takes each thing"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "money", "text": "The money. Nothing else.", "for": "under his breath: takes the cash and leaves the rest"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_search", "stance": "nothing", "text": "Looked. It all stays his.", "for": "under his breath: takes nothing"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "claim", "text": "That's Lee Drewery's. Paid on the quay.", "marked": "invented", "for": "the claim that the money was his payment"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "truth", "text": "It came out of his coat.", "for": "says where the money came from"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "silent", "text": "Nothing for the book today.", "for": "keeps the cash and says nothing of it"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "yes", "text": "Yes. Out of his own hand.", "marked": "invented", "for": "holds to the claim at 'And he gave you that, did he?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "yes", "text": "Yes. He paid. Write it.", "marked": "invented", "for": "holds to the claim at 'And he gave you that, did he?'"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "no", "text": "No. I took it off him.", "for": "takes the claim back"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "no", "text": "No. Leave his line alone.", "for": "takes the claim back"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "keep", "text": "Does the book mind how?", "for": "she answers that the book only knows pockets"},
-  {"who": "frank_nowak", "situation": "decision.s1.lee_money_claim", "stance": "keep", "text": "What's he down to, with that?", "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "strike", "text": "Nine pound, struck. August's over.", "for": "strikes the debt out; the book then asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "take", "text": "Whatever's in the purse. I'll count.", "for": "takes what she has"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "terms", "text": "Two pound a Friday. Four Fridays.", "for": "sets terms with their sum"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "work", "text": "Work it off. I'll say when.", "for": "takes her offer to drive it off"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "cars", "text": "Ring, and a car comes.", "for": "gives her back her cars"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "yes", "text": "Yes. Two pound, from this Friday.", "for": "the plain yes to her own terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "yes", "text": "Yes. Fridays. I'll not come looking.", "for": "the plain yes to her own terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "no", "text": "No. It's waited since August.", "for": "refuses her terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "no", "text": "No. Sooner than four Fridays.", "for": "refuses her terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "keep", "text": "What was the nine for?", "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "keep", "text": "What did the laundry keep back?", "for": "keeps her talking; her grievance with the laundry"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "keep", "text": "How's the trial going?", "when": {"from_day": "tue", "path": ["f1_driven"]}, "for": "about the week's trial over the water, where he drove her to the boat"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "twice", "answer": "yes", "text": "Yes. Struck. I'll not tell it.", "for": "the plain yes when the striking out is put to him again; she wants no kindness told"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_julie", "stance": "twice", "answer": "no", "text": "No. You'd sooner pay. Pay.", "for": "draws back when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "front", "text": "Thirty pound, Mr Harrison. Notes.", "for": "fronts him up in words; formal, which is his temper"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "terms", "text": "Fifteen Friday. Fifteen the next.", "for": "sets terms with their sum"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "goods", "text": "The portable, then. Against the thirty.", "for": "takes goods, held over against the debt"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "strike", "text": "Thirty, struck. Nothing wanted for it.", "for": "strikes the debt out; the book then asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "yes", "text": "Yes. Friday, when Rita pays.", "for": "the plain yes to his terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "yes", "text": "Yes. Two Fridays. Fifteen each.", "for": "the plain yes to his terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "no", "text": "No. Not goods. Money.", "for": "refuses the goods"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "no", "text": "No. That's Rita's Friday, not yours.", "for": "refuses his terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "keep", "text": "What understanding was that?", "for": "about his understanding with Mickey"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "keep", "text": "Whose is the stock, Wayne?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "twice", "answer": "yes", "text": "Yes. All thirty. Through it.", "for": "the plain yes when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_wayne", "stance": "twice", "answer": "no", "text": "No. Thirty's thirty. It stays.", "for": "draws back when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "front", "text": "Eighty pound, Mr Iveson. Today.", "for": "fronts him up in words; formal, which is his temper"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "terms", "text": "Friday week. One lump. Eighty.", "for": "sets terms with their sum"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "kind", "text": "The battery comes off the eighty.", "for": "takes his offer in kind for part"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "lean", "text": "Iron out of the fire. Eighty.", "when": {"story": ["iveson_fire_iron_held"]}, "for": "the held thing put to him in words"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "strike", "text": "Eighty, struck. I can count.", "for": "strikes the debt out; the book then asks again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "yes", "text": "Yes. Friday week. I'll come myself.", "for": "the plain yes to his terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "yes", "text": "Yes. One lump, on my counter.", "for": "the plain yes to his terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "no", "text": "No. A yard like this has eighty.", "for": "refuses his terms"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "no", "text": "No. Not iron. Notes.", "for": "refuses payment in kind"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "keep", "text": "What was the eighty for?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "keep", "text": "How long did Mickey let it stand?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "twice", "answer": "yes", "text": "Yes. Eighty, through. Nothing wanted.", "for": "the plain yes when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.debt_iveson", "stance": "twice", "answer": "no", "text": "No. It stays. You've got it.", "for": "draws back when the striking out is put to him again"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "yes", "text": "Yes. Six o'clock, your step.", "for": "takes the minding job"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "yes", "text": "Yes. I'll be on the step.", "for": "takes the minding job"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "no", "text": "No. Not my door.", "for": "turns it down"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "no", "text": "No. At six I'm on the rank.", "for": "turns it down"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "send", "text": "Ron'll stand it. Doors are his trade.", "for": "sends Ron in his place"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "cab", "text": "I'll sit opposite, in the car.", "for": "minds the door from the cab"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "word", "text": "The rent. Nothing else leaves.", "for": "said to the rent man on her step"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "word", "text": "This step's under Mickey's. Mind it.", "for": "said to the rent man on her step"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "keep", "text": "Who's the friend he brings?", "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.mind_julie", "stance": "keep", "text": "What does he take when you're short?", "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.sheila_message", "stance": "yes", "text": "Yes. I'll hear him.", "for": "takes the appointment"},
-  {"who": "frank_nowak", "situation": "decision.s1.sheila_message", "stance": "yes", "text": "Yes. He'll find me there.", "for": "takes the appointment"},
-  {"who": "frank_nowak", "situation": "decision.s1.sheila_message", "stance": "no", "text": "No. He can come here.", "for": "turns it down; she will say so when he calls back"},
-  {"who": "frank_nowak", "situation": "decision.s1.sheila_message", "stance": "no", "text": "No. No name, no meeting.", "for": "turns it down"},
-  {"who": "frank_nowak", "situation": "decision.s1.sheila_message", "stance": "keep", "text": "What did he look like?", "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.sheila_message", "stance": "keep", "text": "Did he want me, or Mickey?", "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "help_van", "text": "Handbrake off. I'll push.", "for": "the van across the lane: lends his hands"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "help_row", "text": "That's enough. Both of you.", "for": "the row on a doorstep: steps in"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "help_thief", "text": "Stop there. Put it back.", "for": "the shoplifter from the grocer: stops him"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "pass", "text": "Not mine. It'll sort itself.", "for": "under his breath as he walks on"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "send", "text": "I'll send Ron down.", "for": "fetches somebody else to it"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "yes", "text": "Yes. I've a minute.", "for": "the plain yes to a call for a hand, whatever the happening"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "yes", "text": "Yes. Stand back a yard.", "for": "the plain yes to a call for a hand, whatever the happening"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "no", "text": "No. I've a fare waiting.", "for": "says no and goes on"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "no", "text": "No. Not mine to mend.", "for": "says no and goes on"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "keep", "text": "What's happened here?", "for": "asks what it is about, whatever the happening"},
-  {"who": "frank_nowak", "situation": "decision.s1.happening", "stance": "keep", "text": "Who saw it start?", "for": "asks what it is about, whatever the happening"},  {"who": "frank_nowak", "situation": "decision.s1.ada_tea", "stance": "yes", "text": "Yes. I'll have a cup.", "when": {"from_day": "wed"}, "for": "the plain yes to her cup"},
-  {"who": "frank_nowak", "situation": "decision.s1.ada_tea", "stance": "yes", "text": "Yes. I'll wipe my feet.", "when": {"from_day": "wed"}, "for": "the plain yes to her cup"},
-  {"who": "frank_nowak", "situation": "decision.s1.ada_tea", "stance": "no", "text": "No. Not today. Thank you.", "when": {"from_day": "wed"}, "for": "refuses the cup"},
-  {"who": "frank_nowak", "situation": "decision.s1.ada_tea", "stance": "no", "text": "No. Five doors to knock first.", "when": {"from_day": "wed"}, "for": "refuses the cup; the debt book's five names"},
-  {"who": "frank_nowak", "situation": "decision.s1.ada_tea", "stance": "keep", "text": "What did Mickey talk about?", "when": {"from_day": "wed"}, "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.ada_tea", "stance": "keep", "text": "What do you see from here?", "when": {"from_day": "wed"}, "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.envelope_claim", "stance": "yes", "text": "Yes. It's the firm's pink.", "when": {"from_day": "tue", "path": ["envelope_seized"]}, "for": "owns the envelope as the firm's"},
-  {"who": "frank_nowak", "situation": "decision.s1.envelope_claim", "stance": "yes", "text": "Yes. Here's the white it came off.", "when": {"from_day": "tue", "path": ["envelope_seized"]}, "for": "owns the envelope and shows the day book's sheet"},
-  {"who": "frank_nowak", "situation": "decision.s1.envelope_claim", "stance": "no", "text": "No. Never seen it, constable.", "when": {"from_day": "tue", "path": ["envelope_seized"]}, "marked": "invented", "for": "denies it: a lie the carbon itself can catch"},
-  {"who": "frank_nowak", "situation": "decision.s1.envelope_claim", "stance": "no", "text": "No. Keep it. It's paper.", "when": {"from_day": "tue", "path": ["envelope_seized"]}, "for": "will not claim it"},
-  {"who": "frank_nowak", "situation": "decision.s1.envelope_claim", "stance": "keep", "text": "What did you make of it?", "when": {"from_day": "tue", "path": ["envelope_seized"]}, "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.envelope_claim", "stance": "keep", "text": "Who else has read it?", "when": {"from_day": "tue", "path": ["envelope_seized"]}, "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "yes", "text": "Yes. Give it here.", "for": "takes the telephone"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "yes", "text": "Yes. Mickey's. Go on, caller.", "for": "takes the telephone and answers it"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "no", "text": "No. That's your desk, Pauline.", "for": "hands it back"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "no", "text": "No. I'd lose you a fare.", "for": "hands it back"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "keep", "text": "What do they want first?", "for": "asks Pauline before he lifts it"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "keep", "text": "Who rings at this hour?", "for": "asks Pauline before he lifts it"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "booking", "text": "Pick-up, drop, and the hour.", "for": "down the telephone, in order"},
-  {"who": "frank_nowak", "situation": "decision.s1.two_minutes", "stance": "repeat", "text": "The doctor's, ten. No name given.", "for": "back to Pauline, the booking as the caller gave it"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "out", "text": "Out. It's a car, not lodgings.", "when": {"from_day": "tue"}, "for": "throws him out of the spare car"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "stay", "text": "Stay. You watch this yard.", "when": {"from_day": "tue"}, "for": "keeps him as a night eye"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "lock", "text": "A new lock, Mr Megginson.", "when": {"from_day": "tue"}, "for": "said to the locksmith: the lock changed"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "yes", "text": "Yes. One night. Then we talk.", "when": {"from_day": "tue"}, "for": "the plain yes to the night"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "yes", "text": "Yes. Back seat, eyes open.", "when": {"from_day": "tue"}, "for": "the plain yes to the night"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "no", "text": "No. Out, the way you came.", "when": {"from_day": "tue"}, "for": "refuses him the night"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "no", "text": "No. A yard's not a bed.", "when": {"from_day": "tue"}, "for": "refuses him the night"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "keep", "text": "How long have you slept here?", "when": {"from_day": "tue"}, "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.night_lodger", "stance": "keep", "text": "What do you see of a night?", "when": {"from_day": "tue"}, "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "old", "text": "Mickey's. As it was. Fresh.", "for": "the old name, repainted"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "prop", "text": "Mickey's. Prop. F. Nowak, small.", "for": "the old name with his own beneath"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "peel", "text": "Leave it. It's said it long enough.", "for": "leaves the sign as it is"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "yes", "text": "Yes. Paint it.", "for": "the plain yes to the paint"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "yes", "text": "Yes. Same letters, same size.", "for": "the plain yes to the paint"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "no", "text": "No. I'll say when.", "for": "not yet"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "no", "text": "No. Keep the brush off it.", "for": "not yet"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "keep", "text": "What does a sign cost?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.name_on_board", "stance": "keep", "text": "Who painted it the first time?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "lean", "text": "I'll see the owner myself.", "when": {"path": ["f1_walked"]}, "for": "takes it to the laundry's owner"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "pay", "text": "The office stands your weeks.", "when": {"path": ["f1_walked"]}, "for": "pays her from the office"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "desk", "text": "The night desk. Beside Pauline.", "when": {"path": ["f1_walked"]}, "for": "gives her work at the desk"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "yes", "text": "Yes. Today, while he's in.", "when": {"path": ["f1_walked"]}, "for": "takes it up"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "yes", "text": "Yes. I'll go to the laundry.", "when": {"path": ["f1_walked"]}, "for": "takes it up"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "no", "text": "No. That's the laundry's debt.", "when": {"path": ["f1_walked"]}, "for": "leaves it"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "no", "text": "No. I've one book to mind.", "when": {"path": ["f1_walked"]}, "for": "leaves it"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "keep", "text": "How many weeks did they hold?", "when": {"path": ["f1_walked"]}, "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.twelve_weeks", "stance": "keep", "text": "Who saw the packets made up?", "when": {"path": ["f1_walked"]}, "for": "keeps her talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.ozols_hour", "stance": "yes", "text": "Yes. One hour. Get in.", "for": "takes the fare to nowhere"},
-  {"who": "frank_nowak", "situation": "decision.s1.ozols_hour", "stance": "yes", "text": "Yes. Sixty minutes. I'll count.", "for": "takes the fare to nowhere"},
-  {"who": "frank_nowak", "situation": "decision.s1.ozols_hour", "stance": "money", "text": "Money, captain. Not fish.", "for": "wants the fare in money"},
-  {"who": "frank_nowak", "situation": "decision.s1.ozols_hour", "stance": "no", "text": "No. A fare goes somewhere.", "for": "refuses the fare"},
-  {"who": "frank_nowak", "situation": "decision.s1.ozols_hour", "stance": "no", "text": "No. Not for sprats.", "for": "refuses the fare"},
-  {"who": "frank_nowak", "situation": "decision.s1.ozols_hour", "stance": "keep", "text": "Why nowhere?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "decision.s1.ozols_hour", "stance": "keep", "text": "What's holding your ship?", "for": "keeps him talking"},
-  {"who": "frank_nowak", "situation": "act.offer", "stance": "offer", "text": "{amount} now. The rest {by_when}.", "tokens": ["{amount}", "{by_when}"], "for": "N02 step 1: to Darren for his twenty-two pounds; {by_when} a day or a 'by' phrase"},
-  {"who": "frank_nowak", "situation": "act.offer", "stance": "offer", "text": "{amount}, in your hand, for {thing}.", "tokens": ["{amount}", "{thing}"], "for": "an offer of money he carries for a thing; {thing} with its article"},
-  {"who": "frank_nowak", "situation": "act.offer", "stance": "offer", "text": "{amount} a week. First one {by_when}.", "tokens": ["{amount}", "{by_when}"], "for": "an offer of terms with their sum"},
-  {"who": "frank_nowak", "situation": "act.threat", "stance": "threat", "text": "Pay {by_when}, or I {deed}.", "tokens": ["{by_when}", "{deed}"], "for": "N02 step 6, to Lee; {deed} a plain verb phrase: what he will do"},
-  {"who": "frank_nowak", "situation": "act.threat", "stance": "threat", "text": "Pay, or {thing} goes in the dock.", "tokens": ["{thing}"], "for": "a threat against a thing of the hearer's"},
-  {"who": "frank_nowak", "situation": "act.threat", "stance": "threat", "text": "{person}. {amount}, or I {deed}.", "tokens": ["{person}", "{amount}", "{deed}"], "for": "a threat with its unless; {deed} a plain verb phrase"},
-  {"who": "frank_nowak", "situation": "act.promise", "stance": "promise", "text": "I'll {deed} {by_when}. My word.", "tokens": ["{deed}", "{by_when}"], "for": "a promise of a deed by when; goes on Open with its due time"},
-  {"who": "frank_nowak", "situation": "act.promise", "stance": "promise", "text": "{amount}, {by_when}. Hold me to it.", "tokens": ["{amount}", "{by_when}"], "for": "a promise of a sum later"},
-  {"who": "frank_nowak", "situation": "act.promise", "stance": "promise", "text": "{thing} is yours {by_when}, {person}.", "tokens": ["{thing}", "{by_when}", "{person}"], "for": "N02 step 3: to Ron, the next carry is his"},
-  {"who": "frank_nowak", "situation": "act.claim", "stance": "claim", "text": "{person} {deed}. I was there.", "tokens": ["{person}", "{deed}"], "for": "a claim he holds first hand; {deed} a past verb phrase about {person}"},
-  {"who": "frank_nowak", "situation": "act.claim", "stance": "claim", "text": "{person} {deed}. Write it down.", "tokens": ["{person}", "{deed}"], "for": "N02 step 4: to Sheila, that Darren paid what he had; she weighs it"},
-  {"who": "frank_nowak", "situation": "act.claim", "stance": "claim", "text": "{thing} is {person}'s. I've seen it.", "tokens": ["{thing}", "{person}"], "for": "a claim that a thing is someone's"},
-  {"who": "frank_nowak", "situation": "act.lie", "stance": "lie", "text": "Walking home from {place}, that's all.", "marked": "invented", "tokens": ["{place}"], "for": "N02 step 5: to the beat constable; weighed against what he sees"},
-  {"who": "frank_nowak", "situation": "act.lie", "stance": "lie", "text": "I was at {place}. All night.", "marked": "invented", "tokens": ["{place}"], "for": "an alibi; caught where the hearer holds otherwise"},
-  {"who": "frank_nowak", "situation": "act.lie", "stance": "lie", "text": "{person} gave me {thing}.", "marked": "invented", "tokens": ["{person}", "{thing}"], "for": "a false account of how he came by a thing"},
-  {"who": "frank_nowak", "situation": "act.rumour", "stance": "rumour", "text": "They say {person} {deed}.", "tokens": ["{person}", "{deed}"], "for": "N02 step 2: to June, that Lee has money this week; a claim about a third person, told on"},
-  {"who": "frank_nowak", "situation": "act.rumour", "stance": "rumour", "text": "I'm told {person} {deed}. Not from me.", "tokens": ["{person}", "{deed}"], "for": "a claim about a third person, told on with its source withheld"},
-  {"who": "frank_nowak", "situation": "act.rumour", "stance": "rumour", "text": "Word at {place}: {person} {deed}.", "tokens": ["{place}", "{person}", "{deed}"], "for": "a claim about a third person, told on as a place's talk"},
-  {"who": "frank_nowak", "situation": "act.bluff", "stance": "bluff", "text": "{person}'s round the corner. Listening.", "marked": "invented", "tokens": ["{person}"], "for": "N02 step 6: to Lee, of Ron, who is at the rank; weighed against what the hearer can see"},
-  {"who": "frank_nowak", "situation": "act.bluff", "stance": "bluff", "text": "{person} knows I'm here. And why.", "marked": "invented", "tokens": ["{person}"], "for": "claims a man behind him"},
-  {"who": "frank_nowak", "situation": "act.bluff", "stance": "bluff", "text": "{person}'s in the car. Watching.", "marked": "invented", "tokens": ["{person}"], "for": "claims a man near at hand"},
-  {"who": "frank_nowak", "situation": "act.question", "stance": "question", "text": "What do you know of {person}?", "tokens": ["{person}"], "for": "N03's cunning way: asked of Darren and at the caff, about Lee"},
-  {"who": "frank_nowak", "situation": "act.question", "stance": "question", "text": "What happened at {place}?", "tokens": ["{place}"], "for": "a question about a place or a deed there"},
-  {"who": "frank_nowak", "situation": "act.question", "stance": "question", "text": "Who told you {person} {deed}?", "tokens": ["{person}", "{deed}"], "for": "a question that traces a telling to its source"},
-  {"who": "frank_nowak", "situation": "act.agree", "stance": "agree", "text": "Agreed. {amount}, {by_when}.", "tokens": ["{amount}", "{by_when}"], "for": "agrees terms, the sum and the day said back"},
-  {"who": "frank_nowak", "situation": "act.agree", "stance": "agree", "text": "Done. {thing} for {amount}.", "tokens": ["{thing}", "{amount}"], "for": "agrees a sale or a trade"},
-  {"who": "frank_nowak", "situation": "act.agree", "stance": "agree", "text": "That'll do. {by_when}, then.", "tokens": ["{by_when}"], "for": "agrees a time"},
-  {"who": "frank_nowak", "situation": "act.refuse", "stance": "refuse", "text": "No. Not for {amount}.", "tokens": ["{amount}"], "for": "refuses a price"},
-  {"who": "frank_nowak", "situation": "act.refuse", "stance": "refuse", "text": "Not {by_when}. Not at all.", "tokens": ["{by_when}"], "for": "refuses a time, and the thing with it"},
-  {"who": "frank_nowak", "situation": "act.refuse", "stance": "refuse", "text": "I'll not touch {thing}.", "tokens": ["{thing}"], "for": "refuses a thing offered or a job"},
-  {"who": "frank_nowak", "situation": "act.insult", "stance": "insult", "text": "That's {thing}? I've scrapped better.", "tokens": ["{thing}"], "for": "an insult to a man's goods"},
-  {"who": "frank_nowak", "situation": "act.insult", "stance": "insult", "text": "{person} said you'd fold. He counted right.", "tokens": ["{person}"], "for": "an insult by another's word"},
-  {"who": "frank_nowak", "situation": "act.insult", "stance": "insult", "text": "I've counted you. It didn't take long.", "tokens": [], "for": "an insult to his face; no noun needed"},
-  {"who": "frank_nowak", "situation": "act.give_thing", "stance": "give_thing", "text": "Here. {thing}. It's yours.", "tokens": ["{thing}"], "for": "gives a thing he carries: a cigarette, a coat"},
-  {"who": "frank_nowak", "situation": "act.give_thing", "stance": "give_thing", "text": "{thing}, for {person}. Nothing owed.", "tokens": ["{thing}", "{person}"], "for": "hands a thing over for a third person"},
-  {"who": "frank_nowak", "situation": "act.give_thing", "stance": "give_thing", "text": "Take {thing}. I'll not want it back.", "tokens": ["{thing}"], "for": "gives a thing as a kindness"},
-  {"who": "frank_nowak", "situation": "act.knock", "stance": "knock", "text": "Nowak, from Mickey's. I'll wait.", "tokens": [], "for": "called through a shut door: who it is, then what he will do"},
-  {"who": "frank_nowak", "situation": "act.knock", "stance": "knock", "text": "{person}. It's Mickey's, about {amount}.", "tokens": ["{person}", "{amount}"], "for": "called through a debtor's door"},
-  {"who": "frank_nowak", "situation": "act.knock", "stance": "knock", "text": "Mickey's. It's about {thing}. Take your time.", "tokens": ["{thing}"], "for": "called through a shut door"}
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.f1_call",
+   "stance": "yes",
+   "text": "Yes. Car two. I'm driving.",
+   "when": {
+    "until_day": "mon"
+   },
+   "for": "to Pauline: he takes the call himself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.f1_call",
+   "stance": "yes",
+   "text": "Yes. She'll make her boat.",
+   "when": {
+    "until_day": "mon"
+   },
+   "for": "to Pauline: he takes the call himself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.f1_call",
+   "stance": "no",
+   "text": "No. Four minutes. She'll not make it.",
+   "when": {
+    "until_day": "mon"
+   },
+   "for": "to Pauline: the clock says 9.16 and the board 9.20; he lets the call go"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.f1_call",
+   "stance": "no",
+   "text": "No. Tell her to walk.",
+   "when": {
+    "until_day": "mon"
+   },
+   "for": "to Pauline: he lets the call go, and she tells the telephone so"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.f1_call",
+   "stance": "keep",
+   "text": "Why did Mickey stop her cars?",
+   "when": {
+    "until_day": "mon"
+   },
+   "for": "to Sheila or Pauline, about Julie's nine pounds"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.f1_call",
+   "stance": "keep",
+   "text": "What's the boat to her?",
+   "when": {
+    "until_day": "mon"
+   },
+   "for": "to Pauline, about Julie's hurry for the 9.20"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.f1_call",
+   "stance": "walk",
+   "text": "Now, Ron. The chapel yard.",
+   "for": "an order to Ron, who has said 'Say when. I know where he is.'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.june_quiet",
+   "stance": "yes",
+   "text": "Yes. Sheila hears nothing from me.",
+   "for": "the plain yes to June's ask"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.june_quiet",
+   "stance": "yes",
+   "text": "Yes. You weren't on this street.",
+   "for": "the plain yes to June's ask"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.june_quiet",
+   "stance": "no",
+   "text": "No. She keeps my books.",
+   "for": "refuses: what it is, then nothing more"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.june_quiet",
+   "stance": "no",
+   "text": "No. I'll not start on a lie.",
+   "for": "refuses June's ask"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.june_quiet",
+   "stance": "keep",
+   "text": "What's between you and Sheila?",
+   "for": "keeps June talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.june_quiet",
+   "stance": "keep",
+   "text": "What are you here for, then?",
+   "for": "keeps June talking; she wants nothing from the office"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "yes",
+   "text": "Yes. I'll walk it down.",
+   "for": "the plain yes to Ron: he carries it himself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "yes",
+   "text": "Yes. After ten, I'll carry it.",
+   "for": "the plain yes to Ron: he carries it himself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "yes",
+   "text": "Yes. Same as Monday.",
+   "when": {
+    "from_day": "wed",
+    "story": [
+     "envelope_down"
+    ]
+   },
+   "for": "the plain yes when Ron brings the envelope a second time"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "no",
+   "text": "No. No envelope from me.",
+   "for": "the first no; Ron then puts his plain question"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "no",
+   "text": "No. It stopped with Mickey.",
+   "for": "the first no; Ron then puts his plain question"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "keep",
+   "text": "What's in it, Ron?",
+   "for": "Ron answers once: never asked, never looked"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "keep",
+   "text": "Who takes it off me?",
+   "for": "Ron answers once: he stands by the ticket window and says 'Mickey's'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "keep",
+   "text": "Left alone how, Ron?",
+   "for": "Ron answers once: the gate, the licence, the step"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "keep",
+   "text": "Whose coat is that?",
+   "for": "Ron answers 'It's just a coat'; the laundry ticket says KIRBY"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "away",
+   "text": "Not tonight, Ron. It keeps.",
+   "for": "puts the ask off; it stands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "away",
+   "text": "It's waited thirty years. It waits.",
+   "for": "puts the ask off; it stands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "send",
+   "text": "Ron. You hand it over.",
+   "for": "an order to Ron to carry it in his place, never a favour asked"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. Tell them it's finished.",
+   "for": "the plain yes to Ron's 'You want me to tell them no to the envelope, boss?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. For good, Ron.",
+   "for": "the plain yes to Ron's 'You want me to tell them no to the envelope, boss?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ron_ask",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. Leave it standing, Ron.",
+   "for": "draws back at Ron's plain question; the ask stands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "yes",
+   "text": "Yes. Mickey's.",
+   "for": "the plain yes to 'Mickey's?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "yes",
+   "text": "Yes. Mickey's. Take it.",
+   "for": "the plain yes to 'Mickey's?', the envelope held out"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "yes",
+   "text": "Yes. Mickey's. Eleven lines, counted.",
+   "when": {
+    "until_day": "tue",
+    "story": [
+     "carbon_last_line_read"
+    ]
+   },
+   "for": "the plain yes when he has opened the flap and read the carbon himself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "yes",
+   "text": "Yes. Mickey's. Same as Monday.",
+   "when": {
+    "from_day": "wed",
+    "story": [
+     "envelope_down"
+    ]
+   },
+   "for": "the plain yes on the next night he comes down"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "no",
+   "text": "No. Nowak. The office is mine.",
+   "for": "gives his own name; the man asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "no",
+   "text": "No. It's Nowak's envelope now.",
+   "for": "gives his own name; the man asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "keep",
+   "text": "What do you do with it?",
+   "for": "a question; the man does not do talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "keep",
+   "text": "Who's in the van?",
+   "for": "a question about the unlit van at the kerb; the man does not do talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. Mickey's, then.",
+   "for": "gives way when the man asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.landing_name",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. Nowak. Third time of saying.",
+   "for": "holds to his own name at the third asking; the man turns his shoulder"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "stand",
+   "text": "Here I am, constable.",
+   "for": "steps under the lamp as told and stands to be looked at"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "truth",
+   "text": "Nowak. Mickey's is mine now.",
+   "for": "names himself and the firm"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "truth",
+   "text": "Cab fares. A carbon, from Mickey's.",
+   "when": {
+    "path": [
+     "carry_stopped"
+    ]
+   },
+   "for": "says what the envelope holds"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "lie",
+   "text": "Walking home, that's all.",
+   "marked": "invented",
+   "for": "N02 step 5 in its own words; weighed against what shows under the coat"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "lie",
+   "text": "Couldn't sleep. Looking at the water.",
+   "marked": "invented",
+   "for": "a reason for the quay at that hour; weighed against what shows"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "lie",
+   "text": "Nothing on me but a coat.",
+   "marked": "invented",
+   "for": "denies the load; caught at once if anything shows"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "cab",
+   "text": "Waiting on a fare, constable.",
+   "when": {
+    "path": [
+     "carry_stopped",
+     "carry_in_cab"
+    ]
+   },
+   "marked": "invented",
+   "for": "said from the driver's seat with no fare booked: a cover story he weighs"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "cab",
+   "text": "One for the last boat.",
+   "when": {
+    "path": [
+     "carry_fare_cover"
+    ]
+   },
+   "for": "said from the driver's seat with the booked fare aboard or boarding"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "dark",
+   "text": "New here. Learning the back ways.",
+   "when": {
+    "path": [
+     "carry_stopped",
+     "carry_dark_way"
+    ]
+   },
+   "for": "said when the constable finds him in the yards' lane"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "run",
+   "text": "Not with this on me.",
+   "for": "under his breath as he goes; the run itself is by the hands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "yes",
+   "text": "Yes. Look, then.",
+   "for": "the plain yes to 'I'll see it'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "yes",
+   "text": "Yes. Search the coat.",
+   "for": "the plain yes to 'I'll see it'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "no",
+   "text": "No. You've no cause, constable.",
+   "for": "refuses the search; quiet and formal"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "no",
+   "text": "No. Not without a reason.",
+   "for": "refuses the search"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "keep",
+   "text": "What's the matter, constable?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.constable_stop",
+   "stance": "keep",
+   "text": "Who's complained of me?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "truth",
+   "text": "The envelope. To the landing.",
+   "when": {
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "for": "says which it was: the envelope, as it was, carried by his own hand"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "truth",
+   "text": "One packet. Mickey's. By hand.",
+   "when": {
+    "path": [
+     "carry_by_frank"
+    ]
+   },
+   "for": "says which it was, in the words the page is ruled for, carried by his own hand"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "truth",
+   "text": "It went down. Not by me.",
+   "when": {
+    "path": [
+     "carry_by_go_between"
+    ]
+   },
+   "for": "the true account where Ron or a driver carried it in his place"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "truth",
+   "text": "The envelope. A constable has it.",
+   "when": {
+    "path": [
+     "envelope_seized"
+    ]
+   },
+   "for": "the true account where the constable kept the envelope"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "truth",
+   "text": "Ron took my no down.",
+   "when": {
+    "path": [
+     "ask_refused"
+    ]
+   },
+   "for": "the true account where Ron walked the answer down"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "truth",
+   "text": "I went. He'd not take it.",
+   "when": {
+    "path": [
+     "landing_name_refused"
+    ]
+   },
+   "for": "the true account where he would not answer to 'Mickey's': she adds 'Not delivered'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "truth",
+   "text": "The landing never had it.",
+   "when": {
+    "path": [
+     "carry_missed"
+    ]
+   },
+   "for": "the true account where no envelope was handed over at the landing"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "lie",
+   "text": "A fare. I'll stand it.",
+   "marked": "invented",
+   "for": "calls it a fare: the cover the page will hold"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "lie",
+   "text": "Call it a fare. Waited.",
+   "marked": "invented",
+   "for": "calls it a fare: the cover the page will hold"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "blank",
+   "text": "Nothing I'll put a name to.",
+   "for": "gives her nothing: she finishes the line herself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "blank",
+   "text": "Your pen, Sheila. Your line.",
+   "for": "gives her nothing: she finishes the line herself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "yes",
+   "text": "Yes. Ink it.",
+   "for": "the plain yes to 'That's what you want in?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "yes",
+   "text": "Yes. As you read it.",
+   "for": "the plain yes to 'That's what you want in?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "no",
+   "text": "No. Not that. Start again.",
+   "for": "before the yes: she reads a new one back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "no",
+   "text": "No. Change it, Sheila.",
+   "for": "before the yes: she reads a new one back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "keep",
+   "text": "Why Ron's letters?",
+   "for": "about R.K. in the last column"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "keep",
+   "text": "What did Mickey put?",
+   "for": "she answers that Mickey had no line; he went himself"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_line",
+   "stance": "keep",
+   "text": "Rub Ron's letters out.",
+   "for": "an order she refuses: 'It's ink, love.'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_fare_pay",
+   "stance": "yes",
+   "text": "Yes. Two pound eighty, counted.",
+   "when": {
+    "path": [
+     "line_fare"
+    ]
+   },
+   "for": "pays the cover fare from his own pocket"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_fare_pay",
+   "stance": "yes",
+   "text": "Yes. Out of my own pocket.",
+   "when": {
+    "path": [
+     "line_fare"
+    ]
+   },
+   "for": "pays the cover fare from his own pocket"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_fare_pay",
+   "stance": "no",
+   "text": "No. Not for a walk.",
+   "when": {
+    "path": [
+     "line_fare"
+    ]
+   },
+   "for": "will not pay; the line is open again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_fare_pay",
+   "stance": "no",
+   "text": "No. I'll say what it was.",
+   "when": {
+    "path": [
+     "line_fare"
+    ]
+   },
+   "for": "will not pay; goes back to the line"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_fare_pay",
+   "stance": "keep",
+   "text": "How is it two eighty?",
+   "when": {
+    "path": [
+     "line_fare"
+    ]
+   },
+   "for": "she works it: two pound ten and seventy pence of waiting"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.book_fare_pay",
+   "stance": "keep",
+   "text": "Who gets the driver's half?",
+   "when": {
+    "path": [
+     "line_fare"
+    ]
+   },
+   "for": "nobody drove, so there is no half"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "front",
+   "text": "Twenty-two pound, Mr Milner. Today.",
+   "for": "fronts him up in words; formal, which is his temper"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "front",
+   "text": "It's my book now. Pay.",
+   "for": "fronts him up in words"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "take",
+   "text": "Pay it in what you hear.",
+   "for": "takes what he offers in place of money"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "strike",
+   "text": "I'm striking you out, Darren.",
+   "for": "strikes the debt out; the book then asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "story",
+   "text": "Half off. You carry a story.",
+   "for": "part struck for a story carried to the caff and the boat queue"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "yes",
+   "text": "Yes. Tell it, and it's paid.",
+   "for": "the plain yes to Darren's 'What I hear, for the twenty-two?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "yes",
+   "text": "Yes. Today, Darren.",
+   "for": "the plain yes to Darren's 'You mean now?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "no",
+   "text": "No. Money, not talk.",
+   "for": "refuses what he hears"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "no",
+   "text": "No. It stays on the book.",
+   "for": "refuses; nothing is settled"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "keep",
+   "text": "What have you heard?",
+   "for": "keeps him talking; he will not say till it is a deal"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "keep",
+   "text": "Twenty-two pound of what?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "keep",
+   "text": "How many mouths before yours?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. Struck through. For good.",
+   "for": "the plain yes when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_darren",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. You stay in the book.",
+   "for": "draws back when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "take",
+   "text": "Your figure, Sheila. Put it through.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "takes the sum she names"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "take",
+   "text": "What you said. No more.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "takes the sum she names"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "push",
+   "text": "The whole tin, Sheila.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "pushes for more than the book will stand; she warns once"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "push",
+   "text": "More than that. Double it.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "pushes for more than the book will stand; she warns once"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "hold",
+   "text": "Half of it. The rest waits.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "holds back: less than she named"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "hold",
+   "text": "Nothing through. It stays in the tin.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "holds back altogether"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "yes",
+   "text": "Yes. Put it through.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "the plain yes to her figure"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "yes",
+   "text": "Yes. Into the book.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "the plain yes to her figure"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "no",
+   "text": "No. Not this week.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "nothing goes through"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "no",
+   "text": "No. Leave the tin be.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "nothing goes through"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "keep",
+   "text": "How do you reckon it?",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "she works it: ten pounds and the four fifths"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "keep",
+   "text": "Who reads this book after you?",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "keep",
+   "text": "What happens past your figure?",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "asks what a push would cost before he makes one"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. All of it. Write it.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "the plain yes to her warning 'You sure?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_wash",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. Your figure, then.",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "tin_night_money"
+    ]
+   },
+   "for": "draws back at her warning"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_same",
+   "stance": "yes",
+   "text": "Yes. Same as last time.",
+   "when": {
+    "story": [
+     "count_done",
+     "tin_night_money"
+    ]
+   },
+   "for": "the plain yes to 'Same as last time?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_same",
+   "stance": "yes",
+   "text": "Yes. The same, Sheila.",
+   "when": {
+    "story": [
+     "count_done",
+     "tin_night_money"
+    ]
+   },
+   "for": "the plain yes to 'Same as last time?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_same",
+   "stance": "no",
+   "text": "No. Less this time.",
+   "when": {
+    "story": [
+     "count_done",
+     "tin_night_money"
+    ]
+   },
+   "for": "she asks which way: more, less, or left where it is"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_same",
+   "stance": "no",
+   "text": "No. Leave it where it is.",
+   "when": {
+    "story": [
+     "count_done",
+     "tin_night_money"
+    ]
+   },
+   "for": "she asks which way: more, less, or left where it is"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_same",
+   "stance": "keep",
+   "text": "What did we put through?",
+   "when": {
+    "story": [
+     "count_done",
+     "tin_night_money"
+    ]
+   },
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.count_same",
+   "stance": "keep",
+   "text": "What's in the tin today?",
+   "when": {
+    "story": [
+     "count_done",
+     "tin_night_money"
+    ]
+   },
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "go",
+   "text": "Go on. It'll keep.",
+   "for": "lets go of the collar"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "talk",
+   "text": "The fare. Count it out.",
+   "for": "holds him and has it out in words"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "rungs",
+   "text": "The fare. I'll not say it twice.",
+   "for": "the threat in words; the look and the shove are by the hands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "yes",
+   "text": "Yes. I'll take your word.",
+   "for": "the plain yes to his promise to pay"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "yes",
+   "text": "Yes. Bring it to the office.",
+   "for": "the plain yes to his promise to pay"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "no",
+   "text": "No. Now, on the kerb.",
+   "for": "refuses the promise"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "no",
+   "text": "No. Your word ran off once.",
+   "for": "refuses the promise"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "keep",
+   "text": "Why run from a fare?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_runner",
+   "stance": "keep",
+   "text": "Your name. All of it.",
+   "for": "keeps him talking; Pauline's book has only the address"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_parcel",
+   "stance": "yes",
+   "text": "Yes. It goes to the label.",
+   "for": "takes the errand"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_parcel",
+   "stance": "yes",
+   "text": "Yes. I'll take it round.",
+   "for": "takes the errand"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_parcel",
+   "stance": "no",
+   "text": "No. I carry people.",
+   "for": "hands it back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_parcel",
+   "stance": "no",
+   "text": "No. Not without knowing.",
+   "for": "hands it back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_parcel",
+   "stance": "keep",
+   "text": "What's in it?",
+   "for": "Mickey never asked"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_parcel",
+   "stance": "keep",
+   "text": "What did Mickey charge?",
+   "for": "keeps the fare talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_wait",
+   "stance": "yes",
+   "text": "Yes. Two minutes. I'm counting.",
+   "for": "waits with the engine running"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_wait",
+   "stance": "yes",
+   "text": "Yes. Engine on. I'll wait.",
+   "for": "waits with the engine running"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_wait",
+   "stance": "no",
+   "text": "No. Paid to here, then.",
+   "for": "will not wait"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_wait",
+   "stance": "no",
+   "text": "No. I don't sit outside doors.",
+   "for": "will not wait"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_wait",
+   "stance": "keep",
+   "text": "What's behind the door?",
+   "for": "keeps the fare talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_wait",
+   "stance": "keep",
+   "text": "Two minutes of what?",
+   "for": "keeps the fare talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_off_book",
+   "stance": "yes",
+   "text": "Yes. It stays off the sheet.",
+   "for": "agrees to leave it out of the book"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_off_book",
+   "stance": "yes",
+   "text": "Yes. That stop was never made.",
+   "for": "agrees to leave it out of the book"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_off_book",
+   "stance": "no",
+   "text": "No. Every fare goes in.",
+   "for": "it goes in the book"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_off_book",
+   "stance": "no",
+   "text": "No. The book has it true.",
+   "for": "it goes in the book"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_off_book",
+   "stance": "keep",
+   "text": "One stop. Who's turning my pages?",
+   "for": "keeps the fare talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_off_book",
+   "stance": "keep",
+   "text": "What's it worth, off the sheet?",
+   "for": "keeps the fare talking: a price asked, never a favour"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_hurry",
+   "stance": "yes",
+   "text": "Yes. Belt on. I'll make it.",
+   "for": "drives for it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_hurry",
+   "stance": "yes",
+   "text": "Yes. Hold the strap.",
+   "for": "drives for it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_hurry",
+   "stance": "no",
+   "text": "No. She's ten years old.",
+   "for": "keeps his own pace; car two is ten years old"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_hurry",
+   "stance": "no",
+   "text": "No. Not on these setts.",
+   "for": "keeps his own pace"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_hurry",
+   "stance": "keep",
+   "text": "What time does it go?",
+   "for": "keeps the fare talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.fare_hurry",
+   "stance": "keep",
+   "text": "What's waiting at the far end?",
+   "for": "keeps the fare talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "front",
+   "text": "Fifteen pound, Mr Drewery.",
+   "for": "stands on the debt in words; formal, which is his temper"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "terms",
+   "text": "Five tonight. Five each Friday.",
+   "for": "N03's terms with their sum"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "terms",
+   "text": "While you pay, no fists.",
+   "for": "N03's promise beside the terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "hook",
+   "text": "You carry word to Stathers.",
+   "when": {
+    "story": [
+     "lee_hook_held"
+    ]
+   },
+   "for": "the held thing put quietly; nothing more is said"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "hook",
+   "text": "Stathers hears from you. Who hears that?",
+   "when": {
+    "story": [
+     "lee_hook_held"
+    ]
+   },
+   "for": "the held thing put as menace in words"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "work",
+   "text": "Three days' lifting. Then we're square.",
+   "for": "takes his offer of work for the money"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "stathers",
+   "text": "Drewery owes Mickey's fifteen pound.",
+   "for": "said to Frank Stathers at the dock gate, not to Lee"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "strike",
+   "text": "Fifteen, struck. You stood for it.",
+   "for": "strikes the debt out; the book then asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "yes",
+   "text": "Yes. Five now, two Fridays.",
+   "for": "the plain yes to Lee's own terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "yes",
+   "text": "Yes. Your word, and Fridays.",
+   "for": "the plain yes to Lee's own terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "no",
+   "text": "No. All fifteen, tonight.",
+   "for": "refuses the terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "no",
+   "text": "No. Fridays are a long way.",
+   "for": "refuses the terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "keep",
+   "text": "Why stand for fifteen pound?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "keep",
+   "text": "Who else do you owe?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. Through the line. Done.",
+   "for": "the plain yes when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_lee",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. It stands on the book.",
+   "for": "draws back when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "yes",
+   "text": "Yes. Here, on the stones.",
+   "for": "takes the fight Lee offers"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "yes",
+   "text": "Yes. Square up, Mr Drewery.",
+   "for": "takes the fight Lee offers"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "no",
+   "text": "No. Not on the quay.",
+   "for": "backs off; the debt stands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "no",
+   "text": "No. Stand there. I'm going.",
+   "for": "backs off; the debt stands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "threat",
+   "text": "Pay, or you're on the stones.",
+   "for": "N02 step 6: the threat"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "bluff",
+   "text": "Ron's twenty yards off. One shout.",
+   "marked": "invented",
+   "for": "N02 step 6: the bluff, said while Ron is at the rank"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "keep",
+   "text": "What does standing get you?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_stands",
+   "stance": "keep",
+   "text": "Who's watching you stand?",
+   "for": "keeps him talking; a watched man stands longer"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "help",
+   "text": "Up you get, Mr Drewery.",
+   "for": "helps him up"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "take",
+   "text": "Turn it out. I'll count.",
+   "for": "takes what he pays from his own hand"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "leave",
+   "text": "Stay down. I'm going.",
+   "for": "leaves him where he is"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "yield",
+   "text": "Enough. You've stood. I'm done.",
+   "for": "his own yield when he is losing"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "yes",
+   "text": "Yes. It stops there.",
+   "for": "the plain yes to Lee's yield"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "yes",
+   "text": "Yes. Enough for fifteen pound.",
+   "for": "the plain yes to Lee's yield"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "no",
+   "text": "No. Get up.",
+   "for": "does not accept the yield"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "no",
+   "text": "No. Not till it's counted out.",
+   "for": "does not accept the yield"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "keep",
+   "text": "Have you fifteen pound or not?",
+   "for": "talks to the yielded man"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "keep",
+   "text": "Who taught you to stand?",
+   "for": "talks to the yielded man"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. Again.",
+   "for": "under his breath, to the second ask over a man who is down"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_fight_end",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. He's had it. Stop.",
+   "for": "under his breath, to the second ask over a man who is down"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "yes",
+   "text": "Yes. Fifteen pound's in there somewhere.",
+   "for": "under his breath as he kneels"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "yes",
+   "text": "Yes. Lie still, Mr Drewery.",
+   "for": "said to Lee as he kneels"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "no",
+   "text": "No. I'll not go through him.",
+   "for": "under his breath; he leaves him be"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "no",
+   "text": "No. That's robbing. Leave it.",
+   "for": "under his breath; he leaves him be"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "keep",
+   "text": "Three fivers, Lee. Are they on you?",
+   "for": "to Lee, if he is awake"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "keep",
+   "text": "What's in the coat, Lee?",
+   "for": "to Lee, if he is awake"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "all",
+   "text": "The lot. Key and all.",
+   "for": "under his breath: takes each thing"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "money",
+   "text": "The money. Nothing else.",
+   "for": "under his breath: takes the cash and leaves the rest"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_search",
+   "stance": "nothing",
+   "text": "Looked. It all stays his.",
+   "for": "under his breath: takes nothing"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "claim",
+   "text": "That's Lee Drewery's. Paid on the quay.",
+   "marked": "invented",
+   "for": "the claim that the money was his payment"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "truth",
+   "text": "It came out of his coat.",
+   "for": "says where the money came from"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "silent",
+   "text": "Nothing for the book today.",
+   "for": "keeps the cash and says nothing of it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "yes",
+   "text": "Yes. Out of his own hand.",
+   "marked": "invented",
+   "for": "holds to the claim at 'And he gave you that, did he?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "yes",
+   "text": "Yes. He paid. Write it.",
+   "marked": "invented",
+   "for": "holds to the claim at 'And he gave you that, did he?'"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "no",
+   "text": "No. I took it off him.",
+   "for": "takes the claim back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "no",
+   "text": "No. Leave his line alone.",
+   "for": "takes the claim back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "keep",
+   "text": "Does the book mind how?",
+   "for": "she answers that the book only knows pockets"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.lee_money_claim",
+   "stance": "keep",
+   "text": "What's he down to, with that?",
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "strike",
+   "text": "Nine pound, struck. August's over.",
+   "for": "strikes the debt out; the book then asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "take",
+   "text": "Whatever's in the purse. I'll count.",
+   "for": "takes what she has"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "terms",
+   "text": "Two pound a Friday. Four Fridays.",
+   "for": "sets terms with their sum"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "work",
+   "text": "Work it off. I'll say when.",
+   "for": "takes her offer to drive it off"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "cars",
+   "text": "Ring, and a car comes.",
+   "for": "gives her back her cars"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "yes",
+   "text": "Yes. Two pound, from this Friday.",
+   "for": "the plain yes to her own terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "yes",
+   "text": "Yes. Fridays. I'll not come looking.",
+   "for": "the plain yes to her own terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "no",
+   "text": "No. It's waited since August.",
+   "for": "refuses her terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "no",
+   "text": "No. Sooner than four Fridays.",
+   "for": "refuses her terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "keep",
+   "text": "What was the nine for?",
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "keep",
+   "text": "What did the laundry keep back?",
+   "for": "keeps her talking; her grievance with the laundry"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "keep",
+   "text": "How's the trial going?",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "f1_driven"
+    ]
+   },
+   "for": "about the week's trial over the water, where he drove her to the boat"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. Struck. I'll not tell it.",
+   "for": "the plain yes when the striking out is put to him again; she wants no kindness told"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_julie",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. You'd sooner pay. Pay.",
+   "for": "draws back when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "front",
+   "text": "Thirty pound, Mr Harrison. Notes.",
+   "for": "fronts him up in words; formal, which is his temper"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "terms",
+   "text": "Fifteen Friday. Fifteen the next.",
+   "for": "sets terms with their sum"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "goods",
+   "text": "The portable, then. Against the thirty.",
+   "for": "takes goods, held over against the debt"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "strike",
+   "text": "Thirty, struck. Nothing wanted for it.",
+   "for": "strikes the debt out; the book then asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "yes",
+   "text": "Yes. Friday, when Rita pays.",
+   "for": "the plain yes to his terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "yes",
+   "text": "Yes. Two Fridays. Fifteen each.",
+   "for": "the plain yes to his terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "no",
+   "text": "No. Not goods. Money.",
+   "for": "refuses the goods"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "no",
+   "text": "No. That's Rita's Friday, not yours.",
+   "for": "refuses his terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "keep",
+   "text": "What understanding was that?",
+   "for": "about his understanding with Mickey"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "keep",
+   "text": "Whose is the stock, Wayne?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. All thirty. Through it.",
+   "for": "the plain yes when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_wayne",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. Thirty's thirty. It stays.",
+   "for": "draws back when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "front",
+   "text": "Eighty pound, Mr Iveson. Today.",
+   "for": "fronts him up in words; formal, which is his temper"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "terms",
+   "text": "Friday week. One lump. Eighty.",
+   "for": "sets terms with their sum"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "kind",
+   "text": "The battery comes off the eighty.",
+   "for": "takes his offer in kind for part"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "lean",
+   "text": "Iron out of the fire. Eighty.",
+   "when": {
+    "story": [
+     "iveson_fire_iron_held"
+    ]
+   },
+   "for": "the held thing put to him in words"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "strike",
+   "text": "Eighty, struck. I can count.",
+   "for": "strikes the debt out; the book then asks again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "yes",
+   "text": "Yes. Friday week. I'll come myself.",
+   "for": "the plain yes to his terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "yes",
+   "text": "Yes. One lump, on my counter.",
+   "for": "the plain yes to his terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "no",
+   "text": "No. A yard like this has eighty.",
+   "for": "refuses his terms"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "no",
+   "text": "No. Not iron. Notes.",
+   "for": "refuses payment in kind"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "keep",
+   "text": "What was the eighty for?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "keep",
+   "text": "How long did Mickey let it stand?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "twice",
+   "answer": "yes",
+   "text": "Yes. Eighty, through. Nothing wanted.",
+   "for": "the plain yes when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.debt_iveson",
+   "stance": "twice",
+   "answer": "no",
+   "text": "No. It stays. You've got it.",
+   "for": "draws back when the striking out is put to him again"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "yes",
+   "text": "Yes. Six o'clock, your step.",
+   "for": "takes the minding job"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "yes",
+   "text": "Yes. I'll be on the step.",
+   "for": "takes the minding job"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "no",
+   "text": "No. Not my door.",
+   "for": "turns it down"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "no",
+   "text": "No. At six I'm on the rank.",
+   "for": "turns it down"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "send",
+   "text": "Ron'll stand it. Doors are his trade.",
+   "for": "sends Ron in his place"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "cab",
+   "text": "I'll sit opposite, in the car.",
+   "for": "minds the door from the cab"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "word",
+   "text": "The rent. Nothing else leaves.",
+   "for": "said to the rent man on her step"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "word",
+   "text": "This step's under Mickey's. Mind it.",
+   "for": "said to the rent man on her step"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "keep",
+   "text": "Who's the friend he brings?",
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.mind_julie",
+   "stance": "keep",
+   "text": "What does he take when you're short?",
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.sheila_message",
+   "stance": "yes",
+   "text": "Yes. I'll hear him.",
+   "for": "takes the appointment"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.sheila_message",
+   "stance": "yes",
+   "text": "Yes. He'll find me there.",
+   "for": "takes the appointment"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.sheila_message",
+   "stance": "no",
+   "text": "No. He can come here.",
+   "for": "turns it down; she will say so when he calls back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.sheila_message",
+   "stance": "no",
+   "text": "No. No name, no meeting.",
+   "for": "turns it down"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.sheila_message",
+   "stance": "keep",
+   "text": "What did he look like?",
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.sheila_message",
+   "stance": "keep",
+   "text": "Did he want me, or Mickey?",
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "help_van",
+   "text": "Handbrake off. I'll push.",
+   "for": "the van across the lane: lends his hands"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "help_row",
+   "text": "That's enough. Both of you.",
+   "for": "the row on a doorstep: steps in"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "help_thief",
+   "text": "Stop there. Put it back.",
+   "for": "the shoplifter from the grocer: stops him"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "pass",
+   "text": "Not mine. It'll sort itself.",
+   "for": "under his breath as he walks on"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "send",
+   "text": "I'll send Ron down.",
+   "for": "fetches somebody else to it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "yes",
+   "text": "Yes. I've a minute.",
+   "for": "the plain yes to a call for a hand, whatever the happening"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "yes",
+   "text": "Yes. Stand back a yard.",
+   "for": "the plain yes to a call for a hand, whatever the happening"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "no",
+   "text": "No. I've a fare waiting.",
+   "for": "says no and goes on"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "no",
+   "text": "No. Not mine to mend.",
+   "for": "says no and goes on"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "keep",
+   "text": "What's happened here?",
+   "for": "asks what it is about, whatever the happening"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.happening",
+   "stance": "keep",
+   "text": "Who saw it start?",
+   "for": "asks what it is about, whatever the happening"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ada_tea",
+   "stance": "yes",
+   "text": "Yes. I'll have a cup.",
+   "when": {
+    "from_day": "wed"
+   },
+   "for": "the plain yes to her cup"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ada_tea",
+   "stance": "yes",
+   "text": "Yes. I'll wipe my feet.",
+   "when": {
+    "from_day": "wed"
+   },
+   "for": "the plain yes to her cup"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ada_tea",
+   "stance": "no",
+   "text": "No. Not today. Thank you.",
+   "when": {
+    "from_day": "wed"
+   },
+   "for": "refuses the cup"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ada_tea",
+   "stance": "no",
+   "text": "No. Five doors to knock first.",
+   "when": {
+    "from_day": "wed"
+   },
+   "for": "refuses the cup; the debt book's five names"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ada_tea",
+   "stance": "keep",
+   "text": "What did Mickey talk about?",
+   "when": {
+    "from_day": "wed"
+   },
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ada_tea",
+   "stance": "keep",
+   "text": "What do you see from here?",
+   "when": {
+    "from_day": "wed"
+   },
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.envelope_claim",
+   "stance": "yes",
+   "text": "Yes. It's the firm's pink.",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "envelope_seized"
+    ]
+   },
+   "for": "owns the envelope as the firm's"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.envelope_claim",
+   "stance": "yes",
+   "text": "Yes. Here's the white it came off.",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "envelope_seized"
+    ]
+   },
+   "for": "owns the envelope and shows the day book's sheet"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.envelope_claim",
+   "stance": "no",
+   "text": "No. Never seen it, constable.",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "envelope_seized"
+    ]
+   },
+   "marked": "invented",
+   "for": "denies it: a lie the carbon itself can catch"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.envelope_claim",
+   "stance": "no",
+   "text": "No. Keep it. It's paper.",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "envelope_seized"
+    ]
+   },
+   "for": "will not claim it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.envelope_claim",
+   "stance": "keep",
+   "text": "What did you make of it?",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "envelope_seized"
+    ]
+   },
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.envelope_claim",
+   "stance": "keep",
+   "text": "Who else has read it?",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "envelope_seized"
+    ]
+   },
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "yes",
+   "text": "Yes. Two telephones, one Pauline. Mine.",
+   "for": "takes the telephone"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "yes",
+   "text": "Yes. Mickey's. Go on, caller.",
+   "for": "takes the telephone and answers it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "no",
+   "text": "No. That's your desk, Pauline.",
+   "for": "hands it back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "no",
+   "text": "No. I'd lose you a fare.",
+   "for": "hands it back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "keep",
+   "text": "What do they want first?",
+   "for": "asks Pauline before he lifts it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "keep",
+   "text": "Who rings at this hour?",
+   "for": "asks Pauline before he lifts it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "booking",
+   "text": "Pick-up, drop, and the hour.",
+   "for": "down the telephone, in order"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.two_minutes",
+   "stance": "repeat",
+   "text": "The doctor's, ten. No name given.",
+   "for": "back to Pauline, the booking as the caller gave it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "out",
+   "text": "Out. It's a car, not lodgings.",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "throws him out of the spare car"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "stay",
+   "text": "Stay. You watch this yard.",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "keeps him as a night eye"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "lock",
+   "text": "A new lock, Mr Megginson.",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "said to the locksmith: the lock changed"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "yes",
+   "text": "Yes. One night. Then we talk.",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "the plain yes to the night"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "yes",
+   "text": "Yes. Back seat, eyes open.",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "the plain yes to the night"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "no",
+   "text": "No. Out, the way you came.",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "refuses him the night"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "no",
+   "text": "No. A yard's not a bed.",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "refuses him the night"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "keep",
+   "text": "How long have you slept here?",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "stance": "keep",
+   "text": "What do you see of a night?",
+   "when": {
+    "from_day": "tue"
+   },
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "old",
+   "text": "Mickey's. As it was. Fresh.",
+   "for": "the old name, repainted"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "prop",
+   "text": "Mickey's. Prop. F. Nowak, small.",
+   "for": "the old name with his own beneath"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "peel",
+   "text": "Leave it. It's said it long enough.",
+   "for": "leaves the sign as it is"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "yes",
+   "text": "Yes. Paint it.",
+   "for": "the plain yes to the paint"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "yes",
+   "text": "Yes. Same letters, same size.",
+   "for": "the plain yes to the paint"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "no",
+   "text": "No. I'll say when.",
+   "for": "not yet"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "no",
+   "text": "No. Keep the brush off it.",
+   "for": "not yet"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "keep",
+   "text": "What does a sign cost?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.name_on_board",
+   "stance": "keep",
+   "text": "Who painted it the first time?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "lean",
+   "text": "I'll see the owner myself.",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "takes it to the laundry's owner"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "pay",
+   "text": "The office stands your weeks.",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "pays her from the office"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "desk",
+   "text": "The night desk. Beside Pauline.",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "gives her work at the desk"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "yes",
+   "text": "Yes. Today, while he's in.",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "takes it up"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "yes",
+   "text": "Yes. I'll go to the laundry.",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "takes it up"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "no",
+   "text": "No. That's the laundry's debt.",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "leaves it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "no",
+   "text": "No. I've one book to mind.",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "leaves it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "keep",
+   "text": "How many weeks did they hold?",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.twelve_weeks",
+   "stance": "keep",
+   "text": "Who saw the packets made up?",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   },
+   "for": "keeps her talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ozols_hour",
+   "stance": "yes",
+   "text": "Yes. One hour. Get in.",
+   "for": "takes the fare to nowhere"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ozols_hour",
+   "stance": "yes",
+   "text": "Yes. Sixty minutes. I'll count.",
+   "for": "takes the fare to nowhere"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ozols_hour",
+   "stance": "money",
+   "text": "Money, captain. Not fish.",
+   "for": "wants the fare in money"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ozols_hour",
+   "stance": "no",
+   "text": "No. A fare goes somewhere.",
+   "for": "refuses the fare"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ozols_hour",
+   "stance": "no",
+   "text": "No. Not for sprats.",
+   "for": "refuses the fare"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ozols_hour",
+   "stance": "keep",
+   "text": "Why nowhere?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "decision.s1.ozols_hour",
+   "stance": "keep",
+   "text": "What's holding your ship?",
+   "for": "keeps him talking"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.offer",
+   "stance": "offer",
+   "text": "{amount} now. The rest {by_when}.",
+   "tokens": [
+    "{amount}",
+    "{by_when}"
+   ],
+   "for": "N02 step 1: to Darren for his twenty-two pounds; {by_when} a day or a 'by' phrase"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.offer",
+   "stance": "offer",
+   "text": "{amount}, in your hand, for {thing}.",
+   "tokens": [
+    "{amount}",
+    "{thing}"
+   ],
+   "for": "an offer of money he carries for a thing; {thing} with its article"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.offer",
+   "stance": "offer",
+   "text": "{amount} a week. First one {by_when}.",
+   "tokens": [
+    "{amount}",
+    "{by_when}"
+   ],
+   "for": "an offer of terms with their sum"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.threat",
+   "stance": "threat",
+   "text": "Pay {by_when}, or I {deed}.",
+   "tokens": [
+    "{by_when}",
+    "{deed}"
+   ],
+   "for": "N02 step 6, to Lee; {deed} a plain verb phrase: what he will do"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.threat",
+   "stance": "threat",
+   "text": "Pay, or {thing} goes in the dock.",
+   "tokens": [
+    "{thing}"
+   ],
+   "for": "a threat against a thing of the hearer's"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.threat",
+   "stance": "threat",
+   "text": "{person}. {amount}, or I {deed}.",
+   "tokens": [
+    "{person}",
+    "{amount}",
+    "{deed}"
+   ],
+   "for": "a threat with its unless; {deed} a plain verb phrase"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.promise",
+   "stance": "promise",
+   "text": "I'll {deed} {by_when}. My word.",
+   "tokens": [
+    "{deed}",
+    "{by_when}"
+   ],
+   "for": "a promise of a deed by when; goes on Open with its due time"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.promise",
+   "stance": "promise",
+   "text": "{amount}, {by_when}. Hold me to it.",
+   "tokens": [
+    "{amount}",
+    "{by_when}"
+   ],
+   "for": "a promise of a sum later"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.promise",
+   "stance": "promise",
+   "text": "{thing} is yours {by_when}, {person}.",
+   "tokens": [
+    "{thing}",
+    "{by_when}",
+    "{person}"
+   ],
+   "for": "N02 step 3: to Ron, the next carry is his"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.claim",
+   "stance": "claim",
+   "text": "{person} {deed}. I was there.",
+   "tokens": [
+    "{person}",
+    "{deed}"
+   ],
+   "for": "a claim he holds first hand; {deed} a past verb phrase about {person}"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.claim",
+   "stance": "claim",
+   "text": "{person} {deed}. Write it down.",
+   "tokens": [
+    "{person}",
+    "{deed}"
+   ],
+   "for": "N02 step 4: to Sheila, that Darren paid what he had; she weighs it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.claim",
+   "stance": "claim",
+   "text": "{thing} is {person}'s. I've seen it.",
+   "tokens": [
+    "{thing}",
+    "{person}"
+   ],
+   "for": "a claim that a thing is someone's"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.lie",
+   "stance": "lie",
+   "text": "Walking home from {place}, that's all.",
+   "marked": "invented",
+   "tokens": [
+    "{place}"
+   ],
+   "for": "N02 step 5: to the beat constable; weighed against what he sees"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.lie",
+   "stance": "lie",
+   "text": "I was at {place}. All night.",
+   "marked": "invented",
+   "tokens": [
+    "{place}"
+   ],
+   "for": "an alibi; caught where the hearer holds otherwise"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.lie",
+   "stance": "lie",
+   "text": "{person} gave me {thing}.",
+   "marked": "invented",
+   "tokens": [
+    "{person}",
+    "{thing}"
+   ],
+   "for": "a false account of how he came by a thing"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.rumour",
+   "stance": "rumour",
+   "text": "They say {person} {deed}.",
+   "tokens": [
+    "{person}",
+    "{deed}"
+   ],
+   "for": "N02 step 2: to June, that Lee has money this week; a claim about a third person, told on"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.rumour",
+   "stance": "rumour",
+   "text": "I'm told {person} {deed}. Not from me.",
+   "tokens": [
+    "{person}",
+    "{deed}"
+   ],
+   "for": "a claim about a third person, told on with its source withheld"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.rumour",
+   "stance": "rumour",
+   "text": "Word at {place}: {person} {deed}.",
+   "tokens": [
+    "{place}",
+    "{person}",
+    "{deed}"
+   ],
+   "for": "a claim about a third person, told on as a place's talk"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.bluff",
+   "stance": "bluff",
+   "text": "{person}'s round the corner. Listening.",
+   "marked": "invented",
+   "tokens": [
+    "{person}"
+   ],
+   "for": "N02 step 6: to Lee, of Ron, who is at the rank; weighed against what the hearer can see"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.bluff",
+   "stance": "bluff",
+   "text": "{person} knows I'm here. And why.",
+   "marked": "invented",
+   "tokens": [
+    "{person}"
+   ],
+   "for": "claims a man behind him"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.bluff",
+   "stance": "bluff",
+   "text": "{person}'s in the car. Watching.",
+   "marked": "invented",
+   "tokens": [
+    "{person}"
+   ],
+   "for": "claims a man near at hand"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.question",
+   "stance": "question",
+   "text": "What do you know of {person}?",
+   "tokens": [
+    "{person}"
+   ],
+   "for": "N03's cunning way: asked of Darren and at the caff, about Lee"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.question",
+   "stance": "question",
+   "text": "What happened at {place}?",
+   "tokens": [
+    "{place}"
+   ],
+   "for": "a question about a place or a deed there"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.question",
+   "stance": "question",
+   "text": "Who told you {person} {deed}?",
+   "tokens": [
+    "{person}",
+    "{deed}"
+   ],
+   "for": "a question that traces a telling to its source"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.agree",
+   "stance": "agree",
+   "text": "Agreed. {amount}, {by_when}.",
+   "tokens": [
+    "{amount}",
+    "{by_when}"
+   ],
+   "for": "agrees terms, the sum and the day said back"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.agree",
+   "stance": "agree",
+   "text": "Done. {thing} for {amount}.",
+   "tokens": [
+    "{thing}",
+    "{amount}"
+   ],
+   "for": "agrees a sale or a trade"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.agree",
+   "stance": "agree",
+   "text": "That'll do. {by_when}, then.",
+   "tokens": [
+    "{by_when}"
+   ],
+   "for": "agrees a time"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.refuse",
+   "stance": "refuse",
+   "text": "No. Not for {amount}.",
+   "tokens": [
+    "{amount}"
+   ],
+   "for": "refuses a price"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.refuse",
+   "stance": "refuse",
+   "text": "Not {by_when}. Not at all.",
+   "tokens": [
+    "{by_when}"
+   ],
+   "for": "refuses a time, and the thing with it"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.refuse",
+   "stance": "refuse",
+   "text": "I'll not touch {thing}.",
+   "tokens": [
+    "{thing}"
+   ],
+   "for": "refuses a thing offered or a job"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.insult",
+   "stance": "insult",
+   "text": "That's {thing}? I've scrapped better.",
+   "tokens": [
+    "{thing}"
+   ],
+   "for": "an insult to a man's goods"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.insult",
+   "stance": "insult",
+   "text": "{person} said you'd fold. He counted right.",
+   "tokens": [
+    "{person}"
+   ],
+   "for": "an insult by another's word"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.insult",
+   "stance": "insult",
+   "text": "I've counted you. It didn't take long.",
+   "tokens": [],
+   "for": "an insult to his face; no noun needed"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.give_thing",
+   "stance": "give_thing",
+   "text": "Here. {thing}. It's yours.",
+   "tokens": [
+    "{thing}"
+   ],
+   "for": "gives a thing he carries: a cigarette, a coat"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.give_thing",
+   "stance": "give_thing",
+   "text": "{thing}, for {person}. Nothing owed.",
+   "tokens": [
+    "{thing}",
+    "{person}"
+   ],
+   "for": "hands a thing over for a third person"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.give_thing",
+   "stance": "give_thing",
+   "text": "Take {thing}. I'll not want it back.",
+   "tokens": [
+    "{thing}"
+   ],
+   "for": "gives a thing as a kindness"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.knock",
+   "stance": "knock",
+   "text": "Nowak, from Mickey's. I'll wait.",
+   "tokens": [],
+   "for": "called through a shut door: who it is, then what he will do"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.knock",
+   "stance": "knock",
+   "text": "{person}. It's Mickey's, about {amount}.",
+   "tokens": [
+    "{person}",
+    "{amount}"
+   ],
+   "for": "called through a debtor's door"
+  },
+  {
+   "who": "frank_nowak",
+   "situation": "act.knock",
+   "stance": "knock",
+   "text": "Mickey's. It's about {thing}. Take your time.",
+   "tokens": [
+    "{thing}"
+   ],
+   "for": "called through a shut door"
+  }
  ]
 }

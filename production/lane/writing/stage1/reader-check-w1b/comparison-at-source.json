@@ -1,0 +1,272 @@
+[
+ {
+  "n": 1,
+  "game": "Kingdom Come: Deliverance II",
+  "kind": "choice",
+  "verbatim": "Are you afraid?",
+  "disguised": "Are you afraid?",
+  "url": "https://escapistmagazine.com/best-dialogue-choices-for-markvart-von-aulitzs-death-in-kingdom-come-deliverance-2",
+  "read": "page"
+ },
+ {
+  "n": 2,
+  "game": "Kingdom Come: Deliverance II",
+  "kind": "choice",
+  "verbatim": "Where's von Bergow?",
+  "disguised": "Where's Bradshaw?",
+  "url": "https://escapistmagazine.com/best-dialogue-choices-for-markvart-von-aulitzs-death-in-kingdom-come-deliverance-2",
+  "read": "page"
+ },
+ {
+  "n": 3,
+  "game": "Kingdom Come: Deliverance II",
+  "kind": "choice",
+  "verbatim": "That's none of your business.",
+  "disguised": "That's none of your business.",
+  "url": "https://escapistmagazine.com/best-dialogue-choices-for-markvart-von-aulitzs-death-in-kingdom-come-deliverance-2",
+  "read": "page"
+ },
+ {
+  "n": 4,
+  "game": "Kingdom Come: Deliverance II",
+  "kind": "choice",
+  "verbatim": "You're looking in the wrong place.",
+  "disguised": "You're looking in the wrong place.",
+  "url": "https://gamesradar.com/games/action-rpg/kingdom-come-deliverance-2-bandits-bozhena-fortuna",
+  "read": "page"
+ },
+ {
+  "n": 5,
+  "game": "Kingdom Come: Deliverance II",
+  "kind": "choice",
+  "verbatim": "Clear off!",
+  "disguised": "Clear off!",
+  "url": "https://gamesradar.com/games/action-rpg/kingdom-come-deliverance-2-bandits-bozhena-fortuna",
+  "read": "page"
+ },
+ {
+  "n": 6,
+  "game": "Kingdom Come: Deliverance II",
+  "kind": "choice",
+  "verbatim": "It's the right thing to do",
+  "disguised": "It's the right thing to do",
+  "url": "https://www.pcgamer.com/games/rpg/i-messed-up-so-bad-in-kingdom-come-deliverance-2-that-i-was-literally-branded-a-criminal-and-hours-later-im-still-shunned-by-society/",
+  "read": "page"
+ },
+ {
+  "n": 7,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "choice",
+  "verbatim": "Who the hell are you?",
+  "disguised": "Who the hell are you?",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Side_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 8,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "choice",
+  "verbatim": "Go ahead. Try to take my coin.",
+  "disguised": "Go ahead. Try to take my money.",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Side_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 9,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "choice",
+  "verbatim": "My condolences on your husband's death.",
+  "disguised": "My condolences on your husband's death.",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Main_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 10,
+  "game": "Disco Elysium",
+  "kind": "choice",
+  "verbatim": "Outta the way, Kim. Geez.",
+  "disguised": "Outta the way, Keith. Geez.",
+  "url": "https://lparchive.org/Disco-Elysium/Update 03",
+  "read": "page"
+ },
+ {
+  "n": 11,
+  "game": "Kingdom Come: Deliverance II",
+  "kind": "remark",
+  "verbatim": "You're that criminal!",
+  "disguised": "You're that criminal!",
+  "url": "https://www.pcgamer.com/games/rpg/i-messed-up-so-bad-in-kingdom-come-deliverance-2-that-i-was-literally-branded-a-criminal-and-hours-later-im-still-shunned-by-society/",
+  "read": "page"
+ },
+ {
+  "n": 12,
+  "game": "Kingdom Come: Deliverance",
+  "kind": "remark",
+  "verbatim": "I noticed you're asking a lot of questions. Are you the Inquisition, by chance?",
+  "disguised": "I noticed you're asking a lot of questions. Are you the CID, by chance?",
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/KingdomComeDeliverance",
+  "read": "page"
+ },
+ {
+  "n": 13,
+  "game": "Kingdom Come: Deliverance",
+  "kind": "remark",
+  "verbatim": "You act like you just fell from the stars!",
+  "disguised": "You act like you just fell from the stars!",
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/KingdomComeDeliverance",
+  "read": "page"
+ },
+ {
+  "n": 14,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "remark",
+  "verbatim": "See that? Murdered half the folk of White Orchard, that one…",
+  "disguised": "See that? Murdered half the folk of Eastgate, that one...",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Main_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 15,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "remark",
+  "verbatim": "You can see the killer in his eyes.",
+  "disguised": "You can see the killer in his eyes.",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Main_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 16,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "remark",
+  "verbatim": "Oh! Thank you! I… I know not how to repay you!",
+  "disguised": "Oh! Thank you! I... I know not how to repay you!",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Main_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 17,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "remark",
+  "verbatim": "Ye out sped Speedy Osvald. Not many can brag o' that.",
+  "disguised": "Ye out sped Speedy Gordon. Not many can brag o' that.",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Side_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 18,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "remark",
+  "verbatim": "You rode well. Much better'n I did.",
+  "disguised": "You drove well. Much better'n I did.",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Side_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 19,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "remark",
+  "verbatim": "Twas as ye said it would be. Ye won. Glory's yours… as is the prize.",
+  "disguised": "Twas as ye said it would be. Ye won. Glory's yours... as is the prize.",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Side_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 20,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "remark",
+  "verbatim": "you'll sooner die cut down by a bandit than by this white-haired fellow.",
+  "disguised": "you'll sooner die cut down by a mugger than by this grey-haired fellow.",
+  "url": "https://tcrf.net/Bugs:The_Witcher_3:_Wild_Hunt/Dialogues_and_Chats/Main_Quest_Dialogues_and_Chats",
+  "read": "page"
+ },
+ {
+  "n": 21,
+  "game": "Red Dead Redemption 2",
+  "kind": "remark",
+  "verbatim": "whenever we happen to meet, you're always helping people and smiling.",
+  "disguised": "whenever we happen to meet, you're always helping people and smiling.",
+  "url": "https://en.wikiquote.org/wiki/Red_Dead_Redemption_2",
+  "read": "page"
+ },
+ {
+  "n": 22,
+  "game": "Sleeping Dogs",
+  "kind": "remark",
+  "verbatim": "It takes guts to wear that.",
+  "disguised": "It takes guts to wear that.",
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/SleepingDogs",
+  "read": "page"
+ },
+ {
+  "n": 23,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "journal",
+  "verbatim": "Mercenaries are usually the ones getting paid for killing things.",
+  "disguised": "Hard men are usually the ones getting paid for killing things.",
+  "url": "https://witcher.fandom.com/wiki/Contract:_The_Creature_from_Oxenfurt_Forest",
+  "read": "page"
+ },
+ {
+  "n": 24,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "journal",
+  "verbatim": "Geralt decided to take on the job.",
+  "disguised": "Kenny decided to take on the job.",
+  "url": "https://witcher.fandom.com/wiki/Contract:_The_Creature_from_Oxenfurt_Forest",
+  "read": "page"
+ },
+ {
+  "n": 25,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "journal",
+  "verbatim": "For once, there was no backpedalling or chicanery!",
+  "disguised": "For once, there was no backpedalling or chicanery!",
+  "url": "https://witcher.fandom.com/wiki/Contract:_The_Creature_from_Oxenfurt_Forest",
+  "read": "page"
+ },
+ {
+  "n": 26,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "journal",
+  "verbatim": "Geralt defeated the beast and collected his reward.",
+  "disguised": "Kenny defeated the brute and collected his reward.",
+  "url": "https://witcher.fandom.com/wiki/Contract:_The_Creature_from_Oxenfurt_Forest",
+  "read": "page"
+ },
+ {
+  "n": 27,
+  "game": "Red Dead Redemption 2",
+  "kind": "journal",
+  "verbatim": "Torn in two by different ideas of who you were, and it turns out you weren't neither of them.",
+  "disguised": "Torn in two by different ideas of who you were, and it turns out you weren't neither of them.",
+  "url": "https://litreactor.com/columns/story-tech-arthur-morgans-journal-in-red-dead-redemption-2/",
+  "read": "page"
+ },
+ {
+  "n": 28,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "letter",
+  "verbatim": "We've hit gold, old friend.",
+  "disguised": "We've hit gold, old friend.",
+  "url": "https://witcher.fandom.com/wiki/Missing_merchant%27s_letter",
+  "read": "page"
+ },
+ {
+  "n": 29,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "letter",
+  "verbatim": "Don't ask what it's about, because I don't know either.",
+  "disguised": "Don't ask what it's about, because I don't know either.",
+  "url": "https://new.tcrf.net/The_Witcher_3:_Wild_Hunt/Documents",
+  "read": "page"
+ },
+ {
+  "n": 30,
+  "game": "The Witcher 3: Wild Hunt",
+  "kind": "letter",
+  "verbatim": "Perhaps Velen's not as bad as they say?",
+  "disguised": "Perhaps Saltby's not as bad as they say?",
+  "url": "https://new.tcrf.net/The_Witcher_3:_Wild_Hunt/Documents",
+  "read": "page"
+ }
+]

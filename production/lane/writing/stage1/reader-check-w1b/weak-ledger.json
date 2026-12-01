@@ -1,0 +1,10 @@
+[
+ {
+  "id": "letter",
+  "kind": "letter or note line",
+  "text": "Dear Mr Nowek,",
+  "context": "",
+  "score": 2,
+  "why": "bare salutation"
+ }
+]

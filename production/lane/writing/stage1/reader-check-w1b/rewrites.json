@@ -1,0 +1,27 @@
+[
+ {
+  "id": "frank.s1.book_line.blank.02",
+  "was": "You write it, Sheila.",
+  "now": "Your pen, Sheila. Your line."
+ },
+ {
+  "id": "frank.s1.fare_off_book.keep.01",
+  "was": "Who reads my book, then?",
+  "now": "One stop. Who's turning my pages?"
+ },
+ {
+  "id": "frank.s1.two_minutes.yes.01",
+  "was": "Yes. Give it here.",
+  "now": "Yes. Two telephones, one Pauline. Mine."
+ },
+ {
+  "id": "frank.s1.lee_search.keep.01",
+  "was": "Have you fifteen on you?",
+  "now": "Three fivers, Lee. Are they on you?"
+ },
+ {
+  "id": "frank.s1.debt_darren.keep.03",
+  "was": "Heard it from who?",
+  "now": "How many mouths before yours?"
+ }
+]
