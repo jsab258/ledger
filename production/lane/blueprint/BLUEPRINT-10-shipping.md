@@ -29,6 +29,7 @@ Store page, age rating, Steam's AI disclosure, price and length statement.
 - Standard: Steam's AI disclosure as drafted (24 Sep); PEGI 18 target (24 Nov); the main story about 20 hours (24 Nov, replacing 15 to 20 of 28 Oct) Test: rating questionnaire; disclosure matches the build
 - Source: his ruling of 24 Nov (RULINGS on wip, his decisions page) (Q15, R2); RULINGS 24 Sep, 28 Oct; G4-RATING-AND-STORE (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: G4-RATING-AND-STORE-2026-11-17 s1 to s4; production/store/steam-ai-disclosure.md; RULINGS 24 Sep, 28 Oct
 - Status: ruled (his ruling or canon). Coverage row: 10.2. Conflicts settled: C-179, C-302, C-309.
+- Follow-up (item 10b, 1 Dec 2026), who rates the game in Britain (B3-A6-03): since July 2012 games in the United Kingdom are classified by one authority, the Video Standards Council, under PEGI, whose 12, 16 and 18 marks have legal backing; the BBFC no longer rates games (the dual system ended). So the target is PEGI 18 alone and no BBFC certificate is sought. The ceiling is canon's, never a rating's: what is shown is RT2-11's follow-up, what is said 8.8's R21 line, and the rating questionnaire is answered from them. The ESRB rating stays a stated gap (unread). Law 8. Rules: R21. No build work. Source: gov.uk, "New rules on video game classification", 27 July 2012 (read 1 Dec 2026).
 
 ## 10.3 Friends' builds
 
