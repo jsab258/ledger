@@ -337,3 +337,77 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: about 3.5 h of session time against an estimate of 12 to 16 h, because the menders ran in parallel.
 - What failed and why: the integrating session read the first blind set by saving it itself, so it was discarded; judges given folders inside the session's scratchpad still wrote scripts beside them and listed the parent; judges ran in minutes while claiming hours, so their passes may be generous; two menders gave one rule two homes, caught by the settler; research through a fetch tool that returns summaries is not reading in full. Lessons: let blind writers write straight to the judges' folders; seal judges outside the session's scratch area; spot-check judges' passes; closing each miss's class lowers the lenient rate, but fresh sets keep finding new edges of the same families (what a person does after a rule's first step; how pressured records weigh).
 - Evidence: production/lane/blueprint/questions/MEASURE-FOLLOWUP-2026-12.md.
+
+## The writing lane, a stage's own lines (job w1, 1 December 2026)
+
+- Made: about 1,700 new lines for the first stage: owed key-scene variants, the first evening's story beats, route and window lines, debt lines, each early person's own street lines for the first rungs, the street's shared lines and the fares' talk.
+- Method: count what the stage owes by kind before writing; write the lead's lines and every named speaker with the strongest writing model, in each speaker's voice from the people files and casting sheets; the shared street lines with a cheaper model; pass every line through the content gate and the data checks; then a blind reader check against a comparison set, and a fresh review.
+- Tools: the strongest writing model at maximum effort for named speakers, a cheaper model for shared lines, the data validator, the content gate.
+- Target and check: every line the stage's stories need, in voice; data checks 338 of 338; reader check 3.7 against a comparison set's 3.1.
+- Cost: about four hours of session time (not measured exactly); stopped at the allowance line, so the Ledger's texts, the first letters and the lead's suggested lines were left (job w1b).
+- What failed and why: the comparison set was paraphrased from memory by one model, so its baseline is soft; the line format has no day or story-state condition, so lines that hold only from a certain day carry that only in a note until the format gains a field.
+- Evidence: production/lane/writing/stage1/WRITING-STAGE1-2026-12.md.
+
+## The verb book and the premise test (queue item 10c, 1 December 2026)
+
+- Made: one list of every act the player character can take (65, 50 of them the first stage's core), each with its input on pad and keys, the talk that reaches it, its objects, preconditions, one animation family and cost band, what shows, the deed and facts it writes and who sees it; a premise pass over 1,625 answered questions; a ranked shopping list of missing acts.
+- Method: before judging whether a question is answered, test whether its premise can happen: state the question as acts on objects and test each act against the list; a question whose act is ruled out is premise out and counts neither way, the world answering it in character; a question whose act is missing names a candidate act; rank candidates by what they unlock against their animation cost and adopt only what the current stage needs. Prefer general acts that take many objects; a new use of a thing is a data row, never a new animation.
+- Tools: two fresh judges in separate folders, a reconcile script, a seeded random check of 40 verdicts at source by a fresh reviewer.
+- Target and check: judges agreed on 98% of premises; 14 premise out, 62 candidate; the premise test moved the miss rate very little, so the misses were real gaps.
+- Cost: about 4.5 hours of session time (from the rows' times).
+- What failed and why: the first list missed designed acts (sleep and waiting, outings asked in talk, burial, planting, writing in a book) found only by the judges and the reviewer; read every chapter's verbs, not only the action menu. Blinding broke once when two judges shared a scratch folder.
+- Evidence: production/lane/blueprint/questions/PREMISE-PASS-2026-12.md.
+
+## The story re-scored on aspects (1 December 2026)
+
+- Made: a fresh marking of the whole story on fifteen aspects against eight shipped games, two rounds, and a fifteen-minute story page for the owner.
+- Method: a disguised summary mixed unlabelled among the shipped games' summaries, marked by fresh readers per aspect; a second round after a reviewer found the summary overstating one thing and understating two.
+- Tools: six fresh reader sessions, a fresh reviewer.
+- Target and check: the gaps per aspect against the best shipped game on each.
+- Cost: about three hours of session time (not measured exactly).
+- What failed and why: the report and the advisor headlined the fifteen-aspect average ("first of nine") as standing; it is not a verdict, because it rewards a story built to touch every aspect over one that ignores some. The owner caught it. Lesson: the overall verdict is the whole-story mark from the reader proven to fit players' rankings; aspect marks only show where to work. A summary's wording moved one aspect by more than two points: name every part a reader should weigh, and never overstate what is written.
+- Evidence: production/lane/story/STORY-RESCORE-2026-12.md.
+
+## The last fix round: rules, story and the overall mark (queue item 10d, 1 December 2026)
+
+- Made: the last blind misses closed as general rules with a re-judge of the 140 dependent questions; a story fix aimed at the weakest aspects (the turn made a puzzle the player can solve from what he handled, a comic set piece played by hand, the lead's first ask, the opponent's gain on screen, the dullest stretch rebuilt as different kinds of play); the whole-story mark by the proven reader; a second sealed blind set.
+- Method: fix the class, never the case; for a story's weakest aspects, change what the player does and handles, not what he is told; take the overall mark with the same reader brief and pages that fitted players before, so the marks compare.
+- Tools: fresh writers to one brief for the lead's lines, three fresh overall readers, two fresh judges, a fresh reviewer.
+- Target and check: overall, second of nine (8.2 against the best game's 9.0, from a sixth place on the earlier version); the weakest aspects rose (clue-work 3.3 to 7.0, humour 7.0 to 8.0, the lead 7.3 to 8.3) while the turn and the opponent barely moved; the sealed set missed 7.5% strict, 0% lenient, accepted by the owner.
+- Cost: about one hour of session time (from the rows' times).
+- What failed and why: the turn rose least because the culprit was already marked as disloyal in the cast list and his reveal came after the climax's injury, not causing it (found by an outside reader); a blind writer given the same prompt as earlier sets wrote questions close to them, so the rate may flatter. Give each new blind set a fresh prompt with new kinds.
+- Evidence: production/lane/blueprint/questions/FIX-ROUND-2026-12.md; production/lane/story/STORY-FIX-2026-12.md.
+
+## Learning how a strong-looking browser game is made (1 December 2026)
+
+- Made: a code note on how a one-shot browser shooter gets its look (lighting, soft shadows, every post pass with values, raymarched fog, wet ground with a planar mirror, procedural textures, rain, grade, presets, frame tricks) and what fits a third-person wet street.
+- Method: read the code, never judge from screenshots; when the page runs in a sandboxed frame no session can open, have a regular chat that can open it read the code to a fixed outline (overview, each technique with values, what the newer version changed, fit and cost, a ranked top five).
+- Tools: one regular chat with the page open; the outline as the prompt.
+- Target and check: every technique with its real values; costs marked as estimates for a bench run.
+- Cost: under an hour of the owner's time to paste and return one file.
+- What failed and why: the first note was read from the picture only and guessed the methods (screen-space reflection, plain fog) where the code used a planar mirror and a raymarched fog; the cloud network blocks sandboxed artifact frames and a browser script cannot reach them. Say early when a source cannot be read and name the route that can.
+- Evidence: production/lane/blueprint/look/SALTLINE-CODE-NOTE-2026-12-01.md.
+
+## An outside model's reading of the story (1 December 2026)
+
+- Made: a reading by another company's strongest model, with ranked changes for the weakest aspects, the last fortnight, the endings, the opponent and period truth.
+- Method: one self-contained pack: what the game is, the cast, the whole story as it stands, how other readers marked it, five scenes in full, fixed rules stated once, and questions that each demand a concrete change marked taste or fault; ask for the first changes ranked by player impact.
+- Tools: a web model studio run by the owner; the session read the answer from the page.
+- Target and check: concrete, referenced changes; its period and money claims checked at source before use.
+- Cost: about an hour of session time to build the pack; the run was the owner's.
+- What failed and why: the browser tool cannot upload a file the session made (only files the owner shared), and a script's output from the page was cut at about 1,000 characters while a page-text read returned it whole; paid models are the owner's call.
+- Evidence: production/lane/story/gemini-2026-12/GEMINI-READING-3-2026-12-01.md.
+
+## Lessons from directing the work, week of 30 November 2026
+
+- Timed updates in the owner's chat: a scheduled "send later" task asked for his approval every hour; a background wait inside the session needs none, but dies with the container, so check it at every message.
+- Cloud jobs asked him to approve web pages whenever they fetched an address their own search had not returned; the job prompt now says: fetch only addresses from your own search results, never build one, helpers search for themselves.
+- Never start a job at night: its first approval sits unanswered (three hours lost once); chain night work into one job fired in the evening.
+- Never state a burn rate from memory: divide two account readings (one estimate said 6 an hour; the readings said 17); two heavy jobs at once, one at maximum effort, burned about 11 points an hour.
+- Every measure's shortfall list needs its closing step (a re-judge) on a list the same day; 630 partly answered questions sat without one until the owner asked.
+- A stage's build prompt is written last, after everything it consumes; listing it first because it is the next queue item was wrong.
+- Count questions per system to find whole kinds never probed (guns: 13 of about 1,970).
+- For rare systems, build feel labs (isolated drills with reset and notes) in the game's own code early in the stage, so feel is tested without forcing rare situations; never a separate copy that drifts.
+- A real-world figure in a design must be checked at source: a gunshot "heard at 177 m" is far short of the one to two miles measured for handguns in the open; model what is recognised and placed near, a bang farther off.
+- A scheduled builder whose idle check-ins each reload a large start spent about twice its real work on them; slow check-ins to hourly while no work is in hand.
+- Evidence: the advisor's register and this week's advisor rows 409 to 427.
