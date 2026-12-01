@@ -108,7 +108,7 @@
   },
   {
    "id": "wait",
-   "verb": "wait (let time pass where he stands)",
+   "verb": "wait or sleep (let time pass; 'wait until' a known appointment; sleep is a skip, never a need)",
    "group": "body",
    "pad": "hold D-pad down while sitting",
    "keys": "hold B while sitting",
@@ -125,7 +125,7 @@
    "stage": 1,
    "core": true,
    "status": "designed",
-   "source": "1.1.7, 1.6.5, 1.2.8 (no free skip)"
+   "source": "1.1.7, 1.6.5, 7.11 (waiting and the sleep skip; found missing by the premise pass), 1.2.8 (no free skip)"
   },
   {
    "id": "hide",
@@ -255,7 +255,7 @@
   },
   {
    "id": "talk-ask",
-   "verb": "question about a person, place, deed or thing",
+   "verb": "question about a person, place, deed or thing; an ask for a thing or an act (a favour, an outing or walking out by 3.2.8, an appointment by 2b.12)",
    "group": "talk",
    "pad": "suggested lines shown at once; act menu entry opens the builder",
    "keys": "Tab for suggested lines, or type",
@@ -969,7 +969,7 @@
   },
   {
    "id": "dispose",
-   "verb": "get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay or into a boot)",
+   "verb": "get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay, into a boot, or buried in diggable ground)",
    "group": "hands",
    "pad": "A at the drain, quay edge, sink or boot",
    "keys": "E",

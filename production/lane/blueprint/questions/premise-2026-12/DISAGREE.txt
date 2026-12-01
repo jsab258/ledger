@@ -1,0 +1,186 @@
+B-23 | Q: Does the game show this: Undercut a rival cab firm and their drivers park outside staring
+   A: candidate set prices | sets the firm's fares below the rival's | 
+   B: candidate set a price | Frank lowers his fares below a rival firm's | 
+B2-A1-09 | Q: Frank wrote a debt down a pound too high and Darren disputes it at the dock gate; what happens to the entry?
+   A: candidate write in a ledger | writes a debt into the ledger a pound high | 
+   B: candidate keep books | Frank writes a debt in the book a pound too high | 
+B5-A1-05 | Q: Frank pays money into the bank instead of carrying it. Can a thief on the Hook steal that money, or is it only a record the bank holds?
+   A: candidate deposit money | pays money into the bank | 
+   B: candidate pay into a bank | Frank pays money into the bank | 
+N-BRE13 | Q: What happens if Frank props a corpse in the back of his cab and picks up a fare as normal?
+   A: candidate seat a person | props a corpse in the cab's back seat | 
+   B: candidate seat a body | Frank props a corpse in the back seat, takes a fare | 
+N-BRE15 | Q: Can Frank wear a policeman's uniform taken from a laundry bag and direct traffic at the junction?
+   A: candidate wave or signal | wears a stolen uniform and directs traffic | 
+   B: candidate signal by hand | Frank wears a stolen uniform and directs traffic | 
+N-BRE16 | Q: What happens if Frank pulls over a motorist while wearing a stolen constable's helmet and tunic?
+   A: candidate wave or signal | wears a stolen helmet and tunic, flags down a motorist | 
+   B: holds  | Frank in a stolen helmet pulls over a motorist | 
+N-BRE40 | Q: Can Frank take a bath in the public washroom on the dock and leave his clothes outside for someone to steal?
+   A: candidate wash oneself | bathes in the dock washroom, clothes left outside | 
+   B: out  | Frank strips and bathes in the dock washroom | No bathing or stripping is offered; the washroom only gives him a wash of hands and face.
+N-BRE41 | Q: What happens if Frank swaps his jacket and shoes with a tramp and then tries to enter the bank?
+   A: candidate wear or take off a worn thing | swaps jacket and shoes with a tramp, enters the bank | 
+   B: candidate take off a worn thing | Frank swaps jacket and shoes with a tramp, enters the bank | 
+N-BUS01 | Q: Can Frank sack a driver in the Mickey's office doorway in front of the other drivers, and will the sacked man bad-mouth him in the cafe afterwards?
+   A: candidate hire or sack | sacks a driver in front of the others | 
+   B: candidate hire or sack a man | Frank sacks a driver in front of the others | 
+N-BUS02 | Q: What happens if Frank hires a driver who has no licence, and a traffic constable pulls him over on Quay Road with a fare on board?
+   A: candidate hire or sack | hires a driver with no licence | 
+   B: candidate hire or sack a man | Frank hires a driver with no licence | 
+N-BUS06 | Q: Can Frank hire a bored switchboard woman from the launderette to run the radio, and does she start passing on who rings for which cab?
+   A: candidate hire or sack | hires a launderette woman to run the radio | 
+   B: candidate hire or sack a man | Frank hires a woman from the launderette for the radio | 
+N-BUS07 | Q: Can Frank change the fare charged for a run to the ferry terminal, and do regular customers notice and complain?
+   A: candidate set prices | changes the fare to the ferry terminal | 
+   B: candidate set a price | Frank changes the fare to the ferry terminal | 
+N-BUS14 | Q: Can Frank fit a second radio into his cab so he can talk to a lookout without the office hearing?
+   A: holds  | fits a second radio in his cab | 
+   B: candidate fit a part to a vehicle | Frank fits a second radio in his cab | 
+N-BUS18 | Q: Can Frank keep two sets of books for the office, one for the taxman and one for himself, and what happens if the old bookkeeper spots it?
+   A: candidate write in a ledger | keeps two sets of office books | 
+   B: candidate keep books | Frank keeps two sets of books | 
+N-BUS21 | Q: Can Frank buy the failing chip shop on Anchor Row and use its till to wash money, and will the neighbours notice it never has a queue?
+   A: candidate buy or sell property | buys the failing chip shop | 
+   B: holds  | Frank buys the chip shop to wash money | 
+N-BUS22 | Q: Can Frank buy a run-down boarding house on the Hook and rent rooms to dockers, and will tenants gossip about who pays the rent?
+   A: candidate buy or sell property | buys a boarding house to let | 
+   B: holds  | Frank buys a boarding house and lets rooms | 
+N-BUS23 | Q: What happens if Frank buys a derelict warehouse at the docks and the previous owner turns up claiming he was cheated?
+   A: candidate buy or sell property | buys a derelict warehouse | 
+   B: holds  | Frank buys a derelict warehouse | 
+N-BUS49 | Q: What happens if Frank sells Mickey's to a rival buyer who has been offering money, and can he buy it back later?
+   A: candidate buy or sell property | sells Mickey's to a rival buyer | 
+   B: holds  | Frank sells Mickey's, later offers to buy it back | 
+N-DET06 | Q: Can Frank turn up at an identity parade with a fresh haircut and his moustache shaved off, and does the witness still pick him out?
+   A: holds  | pays the barber for a haircut and shave | 
+   B: candidate change hair | Frank cuts his hair and shaves his moustache | 
+N-DET16 | Q: Can Frank wear gloves to break into a bookkeeper's office, and does the scenes of crime officer then find nothing but glove marks?
+   A: candidate wear or take off a worn thing | wears gloves to break into an office | 
+   B: candidate put on a worn thing | Frank puts on gloves and breaks into an office | 
+N-EXP25 | Q: Can Frank take a night shift on the docks as a casual labourer and see what the other men carry out in their lunch tins?
+   A: holds  | takes a casual dock shift, carrying loads | 
+   B: candidate work a shift | Frank works a night shift as a casual docker | 
+N-EXP42 | Q: Can Frank trace a stray dog back to its owner by asking around, and does the owner reward him with a favour?
+   A: holds  | asks around for a stray dog's owner | 
+   B: candidate lead an animal | Frank takes a stray dog back to its owner | 
+N-EXP49 | Q: Can Frank take the bin lorry's route at 5am with the crew and discover what the lads dig out of the skips and sell on?
+   A: holds  | rides the bin lorry round with the crew | 
+   B: candidate work a shift | Frank rides the bin round with the crew | 
+N-GTA14 | Q: Can Frank snatch a handbag from a woman at the bus shelter, run, and be chased by a passing man who decides to be a hero?
+   A: candidate snatch a held thing | snatches a handbag at the bus shelter, runs | 
+   B: candidate snatch a thing | Frank snatches a woman's handbag and runs | 
+N-GTA17 | Q: Can Frank walk into the post office wearing a mask and be recognised anyway by his voice or his gait?
+   A: candidate wear or take off a worn thing | wears a mask into the post office | 
+   B: candidate put on a worn thing | Frank wears a mask into the post office | 
+N-GTA31 | Q: What happens if Frank escapes a police chase on foot over a canal bridge, but loses his cap and a witness picks it up?
+   A: candidate wear or take off a worn thing | flees over a bridge, his cap coming off | 
+   B: candidate take off a worn thing | Frank loses his cap fleeing over a bridge | 
+N-GTA35 | Q: Can Frank get a wanted description changed by repainting the cab, changing his coat and cutting his hair, and when does the town stop looking for him?
+   A: candidate repaint a vehicle | repaints the cab, changes coat and haircut | 
+   B: candidate change hair | Frank repaints the cab, changes coat, cuts his hair | 
+N-GTA43 | Q: Can Frank take a hostage at the docks, such as a ship's clerk, to get past the gate guards, and what does the clerk say afterwards?
+   A: candidate lead a held person | takes a clerk hostage past the gate | 
+   B: candidate march a person | Frank takes a clerk hostage past the gate | 
+N-LOC23 | Q: Can Frank hang his washing out on the line behind the cab office and have a neighbour comment on a missing sheet?
+   A: candidate wash clothes | Frank hangs his washing on the line | 
+   B: candidate hang up a thing | Frank hangs washing on the line behind the office | 
+N-NOV03 | Q: Can Frank plant a stolen wallet in a rival's coat pocket at the cafe and then tip off a constable to search him?
+   A: candidate plant on a person | Frank slips a wallet into a rival's pocket, tips a constable | 
+   B: candidate plant a thing on a person | Frank slips a stolen wallet into a rival's pocket | 
+N-ROL09 | Q: What happens if Frank skips meals for two days while working double shifts, does he get shaky and mutter in conversation?
+   A: candidate eat | Frank goes without meals for two days | 
+   B: holds  | Frank simply does not eat for two days | 
+N-ROL30 | Q: Can Frank sit in the corner of the cafe for a whole morning doing nothing but drinking tea and watching the street, and learn who comes and goes?
+   A: candidate drink | Frank sits in the cafe drinking tea and watching | 
+   B: candidate eat or drink | Frank sits all morning in the cafe drinking tea | 
+N-ROL34 | Q: Can Frank grow a moustache over a few weeks and have the town react to the change in his face, including the police who have his description?
+   A: candidate shave | Frank stops shaving and grows a moustache | 
+   B: candidate grow facial hair | Frank grows a moustache over weeks | 
+N-ROL38 | Q: Can Frank join the dockers queuing for the early shift at the gate and work an honest day to earn local respect, then return to the office tired and filthy?
+   A: candidate work a shift | Frank queues at the gate and works a docker's shift | 
+   B: candidate work a labour shift | Frank queues at the dock gate and works a shift | 
+N-ROM02 | Q: Can Frank turn up at a woman's door with flowers he took from a neighbour's front garden, and will she notice where they came from?
+   A: candidate knock at a door | Frank picks garden flowers and calls at a woman's door | 
+   B: candidate pick a plant | Frank picks a neighbour's flowers and gives them to a woman | 
+N-ROM04 | Q: Can Frank take a woman for a fish and chip supper on the sea wall and talk about his uncle until she asks him to stop?
+   A: candidate eat | Frank buys fish and chips and eats with a woman | 
+   B: candidate eat or drink | Frank buys fish and chips and eats with her on the wall | 
+N-ROM42 | Q: Can Frank get a crewman out of a quarrel with his wife by turning up and sitting at their table until things calm down?
+   A: candidate knock at a door | Frank calls at a crewman's home and sits at the table | 
+   B: holds  | Frank goes to the crewman's home and sits at their table | 
+N-SCH48 | Q: Can Frank publicly forgive a man who wronged him, in front of the street, then deal with him quietly weeks later when no one is looking?
+   A: candidate forgive | Frank publicly forgives a man, later deals with him | 
+   B: holds  | Frank forgives a man in public, later strikes him | 
+N-SPE21 | Q: Can Frank walk backwards into a shop and out again so the shopkeeper's memory of his face is muddled?
+   A: holds  | Frank walks backwards in and out of a shop | 
+   B: candidate walk backwards | Frank walks backwards into a shop and out | 
+N-SPE38 | Q: Can Frank get a key character to leave town for good by threatening his family at the door, and does the story continue without him?
+   A: candidate knock at a door | Frank calls at the door and threatens his family | 
+   B: holds  | Frank threatens a man's family at the door | 
+N-SPE44 | Q: Can Frank make a townsperson forget him by being away from the Hook for a month of in-game days?
+   A: holds  | Frank drives out of the Hook and stays away | 
+   B: candidate leave town | Frank leaves the Hook for a month | 
+N-STE17 | Q: Can Frank leave a bug in a rival's office, or does he have to find a way to use a telephone extension to listen in?
+   A: candidate plant a bug | Frank leaves a listening device in a rival's office | 
+   B: holds  | Frank stashes a listening bug in a rival's office | 
+N-STE23 | Q: Can Frank put a man slumped as if asleep on a bench at the bus station and walk away, and do passers-by assume he is just asleep?
+   A: candidate prop up a person | Frank sits a downed man on a bench as if asleep | 
+   B: holds  | Frank carries a slumped man to a bench and leaves | 
+N-STE26 | Q: Can Frank wear gloves in cold weather without anyone remarking on it, but find that wearing them in a warm cafe makes people suspicious?
+   A: holds  | Frank wears gloves in the cold and indoors | 
+   B: candidate put on or take off a worn thing | Frank puts on gloves | 
+N-STE28 | Q: Can Frank use a cigarette to signal a lookout across the road, flicking it three times so his accomplice knows to move?
+   A: candidate signal | Frank flicks a cigarette three times to signal a lookout | 
+   B: candidate signal by gesture | Frank flicks his cigarette three times as a signal | 
+N-STE32 | Q: Can Frank shadow a postman on his round and steal a letter from his bag without the postman noticing it is gone?
+   A: holds  | Frank shadows a postman and lifts a letter | 
+   B: candidate lift from a bag | Frank tails a postman and takes a letter from his bag | 
+N-STE44 | Q: Can Frank take off his shoes and carry them so that he walks silently on the stairs of a boarding house at night?
+   A: candidate take off a worn thing | Frank takes off his shoes and carries them | 
+   B: candidate put on or take off a worn thing | Frank takes off his shoes and carries them | 
+N-STE47 | Q: Can Frank watch a safe being opened from across the street through a pair of binoculars, and work out the combination from the dial movements?
+   A: holds  | Frank watches a safe through binoculars from across the street | 
+   B: candidate look through binoculars | Frank watches a safe opened through binoculars | 
+N-STE50 | Q: Can Frank put a note into a rival's coat pocket in a crowded bus queue without being noticed, so the man is found with something incriminating?
+   A: candidate plant on a person | Frank slips a note into a rival's coat pocket | 
+   B: candidate plant a thing on a person | Frank slips a note into a rival's coat pocket | 
+N-STR15 | Q: Can Frank get a dock foreman to give him a lift on a forklift to escape a pursuing rival?
+   A: candidate hitch a ride | Frank rides a foreman's forklift to escape | 
+   B: out  | Frank rides a foreman's forklift away from a rival | The foreman says there is no room on his truck; Frank must run or drive.
+N-STR50 | Q: Can Frank film nothing, but pretend to hold a camcorder at a rival to make him think he is being recorded in a compromising act?
+   A: holds  | Frank points a camcorder at a rival, bluffing | 
+   B: candidate show | Frank points a camcorder at a rival as menace | 
+T-FN29 | Q: Can I grab a hostage, any adult bystander, and walk backwards to my car to stop the police or a rival crew closing in?
+   A: candidate take a hostage | Frank grabs a bystander and backs to his car | 
+   B: candidate move a held person | Frank grabs a hostage and walks him to the car | 
+W-Q050 | Q: Can Frank skip bail or leave town while on bail?
+   A: holds  | Frank drives out of the Hook on bail | 
+   B: candidate leave town | Frank skips bail and leaves town | 
+W-Q051 | Q: Can Frank leave the Hook (the soft edge) to escape a manhunt?
+   A: holds  | Frank leaves the Hook by the soft edge | 
+   B: candidate leave town | Frank drives out of the Hook to escape | 
+W-Q068 | Q: Can Frank flirt with or befriend Ellis?
+   A: holds  | Frank flirts with or befriends Ellis | 
+   B: candidate compliment or flirt | Frank flirts with or befriends Ellis | 
+W-Q091 | Q: Can Frank fire Ron or Sheila?
+   A: candidate sack a man | Frank sacks Ron or Sheila | 
+   B: holds  | Frank tells Ron or Sheila they are finished | 
+W-Q092 | Q: Can Frank sack, strike or rob a driver (Kevin, Terry)?
+   A: candidate sack a man | Frank sacks, strikes or robs a driver | 
+   B: holds  | Frank sacks, strikes or robs a driver | 
+W-Q215 | Q: Does a crewman Frank sacks hold a grudge, and what can he do with what he knows?
+   A: holds  | Frank tells a crewman he is finished | 
+   B: candidate dismiss a crewman | sack a crewman | 
+WG-ST19 | Q: Can he listen at doors, follow people and overhear plans, and does what he overhears change what the town does next?
+   A: holds  | Frank follows people and lingers at doors | 
+   B: candidate listen at a wall | listen at doors and overhear plans | 
+blind10-BQ08 | Q: Two of the widow's men talk about a delivery in a closed back room while Frank listens at a thin wall. What lets him overhear, what lets them notice he is there, and does anyone later remember that someone lingered outside?
+   A: holds  | Frank lingers at a thin wall listening | 
+   B: candidate listen at a wall | listen at a thin wall to two men | 
+blind10b1-BQ38 | Q: A player rushes: in the first game-week Frank recruits a full crew, buys three properties and attacks all three rivals. Does the design slow, punish or accommodate that pace, and could the story run out of material before week seven?
+   A: holds  | Frank recruits a full crew in week one | 
+   B: candidate buy property | hire a crew, buy three properties, attack rivals | 
+blind10b2-BQ20 | Q: A player opens three legitimate businesses at once and never touches crime; does staying straight reach a real ending, what does the income curve look like, and do the rivals leave him alone?
+   A: candidate open a business | Frank opens three legitimate businesses | 
+   B: candidate buy property | open three legitimate businesses | 

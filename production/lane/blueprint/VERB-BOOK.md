@@ -103,9 +103,9 @@ A new verb enters the book only with: the questions or stories that need it (the
 - On screen: a light point visible far in the dark.
 - Writes (law 1): deed none; facts a lit cigarette is a light (1.4.2). Seen or heard by: anyone with sight of the light.
 
-### wait (let time pass where he stands) (stage 1 core)
+### wait or sleep (let time pass; 'wait until' a known appointment; sleep is a skip, never a need) (stage 1 core)
 
-- Id: wait. Stage 1. Status: designed. Source: 1.1.7, 1.6.5, 1.2.8 (no free skip).
+- Id: wait. Stage 1. Status: designed. Source: 1.1.7, 1.6.5, 7.11 (waiting and the sleep skip; found missing by the premise pass), 1.2.8 (no free skip).
 - Input: pad hold D-pad down while sitting; keys hold B while sitting; talk: 'I'll wait' to a crewman is an order.
 - Takes: none. Needs: not in a chase or fight; nobody about to act on him.
 - Animation family: idle set (as sit; Unreal band none).
@@ -172,7 +172,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 
 ## Talk, the phone, orders and sends
 
-### question about a person, place, deed or thing (stage 1 core)
+### question about a person, place, deed or thing; an ask for a thing or an act (a favour, an outing or walking out by 3.2.8, an appointment by 2b.12) (stage 1 core)
 
 - Id: talk-ask. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
 - Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
@@ -490,7 +490,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 - On screen: a noise at its reach; a hit by weight.
 - Writes (law 1): deed none (a noise); assault if at a man; facts a noise; a hit. Seen or heard by: anyone in reach.
 
-### get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay or into a boot)
+### get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay, into a boot, or buried in diggable ground)
 
 - Id: dispose. Stage 1. Status: designed (weapon and wash stage 1; bodies stage 2). Source: 1.6.7, CS-16.
 - Input: pad A at the drain, quay edge, sink or boot; keys E; talk: none.

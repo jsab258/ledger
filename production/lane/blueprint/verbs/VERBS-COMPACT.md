@@ -7,14 +7,14 @@ Each line: id | verb | takes | needs | stage | status
 - vault | vault or climb at a set place | a place (set vault or climb places in map data) | at a marked place under about 1.2 m, or a set climbing place | stage 1 | designed
 - sit | sit, lean, stand about | a place (bench, wall, step, doorway) | a sittable place in reach | stage 1 | designed
 - smoke | smoke (light a cigarette) | a thing: cigarettes and matches or lighter | holds cigarettes; not driving fast | stage 1 | designed
-- wait | wait (let time pass where he stands) | none | not in a chase or fight; nobody about to act on him | stage 1 | designed
+- wait | wait or sleep (let time pass; 'wait until' a known appointment; sleep is a skip, never a need) | none | not in a chase or fight; nobody about to act on him | stage 1 | designed
 - hide | hide (keep out of sight) | a place: doorway, dark corner, boot or load space | a place of the right size class (G14 rule 1) | stage 1 | designed
 - follow | follow (tail on foot or by car; case a place) | a person, a vehicle, a place | target in sight | stage 1 | designed
 - flee | run off, back off | none | always open | stage 1 | designed
 - chase | chase a runner, collar him | a person | within 1 m from behind for the collar | stage 1 | designed
 - manners | nod, greet, hard look, shove, call ('Oi!') | a person | a person within reach of sight (shove: 1 m) | stage 1 | designed
 - horn | sound the horn | none (draws a person waiting within 15 m) | in a vehicle with a horn | stage 1 | designed
-- talk-ask | question about a person, place, deed or thing | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
+- talk-ask | question about a person, place, deed or thing; an ask for a thing or an act (a favour, an outing or walking out by 3.2.8, an appointment by 2b.12) | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
 - talk-agree | agree, yes | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
 - talk-refuse | refuse, no | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
 - talk-offer | offer money he carries, for a thing or an act | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
@@ -48,7 +48,7 @@ Each line: id | verb | takes | needs | stage | status
 - mark | mark a surface (chalk or paint) | a surface: wall, shutter, door, pavement, car | holds chalk or paint | stage 2 | designed
 - thingact | the thing-acts table (fasten, cut, wipe, let a tyre down, photograph, and every row the kinds table gives) | by the kinds table row: an opening, a surface, a vehicle's part, a person, a container, a loose thing | holds the kind in hand or under the coat | stage 1 | designed
 - throw | throw a thing (a stone to draw a watcher; a thing at a man) | a thing; a place or a person | holds a throwable thing | stage 1 | designed
-- dispose | get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay or into a boot) | a thing, a person down | the place in reach; privacy for washing | stage 1 | designed
+- dispose | get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay, into a boot, or buried in diggable ground) | a thing, a person down | the place in reach; privacy for washing | stage 1 | designed
 - strike | strike (jab tap, heavy hold; kick; the boot on a man down) | a person; a thing | in reach (about 1 m; slides 1 m in the wind-up) | stage 1 | designed
 - guard | guard and slip | none | in a fight | stage 1 | designed
 - grab | grab (collar or arm), then shove, throw down, pin, disarm, choke from behind | a person | within 1 m; choke only from behind on an unaware or busy man | stage 1 | designed
