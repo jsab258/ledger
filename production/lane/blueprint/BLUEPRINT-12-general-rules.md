@@ -418,7 +418,7 @@ His answers of 25 Nov (advisors 390, 391, 393, RULINGS on wip): all 38 stand as 
 |---|---|---|---|---|
 | 1 | A held man walked past watchers | yes, one night at most, police never give way, he tells afterwards | 1.6.14, CS-29 | G17 |
 | 2 | Crew hold a man while Frank questions him | yes, menace in talk, nothing beyond the blow rules, no torture | 1.3.4, 3.6.1 | G08 |
-| 3 | A peace talk used as a trap to kill | yes, the heaviest deed to town and factions | 3.5.5, 2.11.2 | G10 |
+| 3 | A peace talk used as a trap to kill | yes, the heaviest deed to town and factions | 3.5.5, 2.11.2, 2.5.2 (its shape: the measure's mend M3, a meeting under a word of safety) | G10 |
 | 4 | A false rumour that gets a man beaten or dropped | yes, shown only if Frank is there | 2.4.1 | G01 |
 | 5 | Threats carried to a family or through a solicitor | yes, talk only, adults only | 3.6.1 | G05 |
 | 6 | Drowning an unconscious man in the dock | yes; 4.2.4 reworded (a conscious man climbs out, an unconscious man face down drowns in about two minutes, a killing) | 4.2.4, 1.3.5 | G19 |

@@ -227,6 +227,7 @@ A watcher's look (each frame within 35 m of a target; in the town tick for the u
 Rules (cited): 2.2.1 to 2.2.6, WI-P09, RT2-03, GV-02; no telepathy (F4.08): watchers share only by talk, a shout, a whistle, the phone box or the police radio.
 
 Cost. The graph is a few kilobytes; light tiles about 0.23 MB (93 lamps x 2,500 cells x 1 byte) plus windows and shop fronts; sound events nothing after the tick. Each watcher tests only targets in his view within 35 m, one ray each, inside the recipe's 3.5 ms people budget. Growth: everything carries its district, and a spatial index per district (100 m cells) keeps the cost per watcher flat as the town grows.
+- Measure (item 10, 1 Dec 2026): canon's two recorders (the bank's camera, the town's one camcorder) are holders by this map from their place and facing while running, their tapes records (BLUEPRINT-02 2.2.7, mend M11). Law 1.
 
 ### B.5 The one record of deeds
 
@@ -276,6 +277,7 @@ The record (R22). Every change the Core makes is written to a change log: sequen
 How the Core maps on. MemoryStore's events (time, kind, importance, text; 112 bytes plus text, measured) become holdings, the text a version over a deed id. Gossip's Rumor (copied Fact, origin, teller, confidence, hops, rung, indelible) becomes a holding pointing at the deed with the same values; Indelible becomes "this deed kind never cools". Rumor.Sensitive (the night circle) becomes a holding term; a person's Suppressed topics and Leashed flag become obligations (G04: a paid or promised silence) or hooks (G05) on the obligations ledger (B.8: a kept silence or bribe row), read by the passing test; DiscreditFactor becomes the lowered confidence G03's weighing writes. Their values are unchanged, so the gossip golden rows that pin them hold. TownWeek's single deed slot (one-sim finding 7: a second deed erased the first's witnesses) becomes the table.
 
 Cost. A deed about 70 bytes with labels; a holding 20 bytes packed in the save (in memory as C# objects up to three times that, to be measured). At 200 recorded deeds a game day (company deeds counted within it, by their rate rule), seven weeks is about 10,000 deeds (0.7 MB). Holders per deed average about 8: a few first hand, and talk that reaches about five of nine principals on a deed's first day and then stops (2.4.1) and cools by kind (2.4.2). So about 80,000 holdings (1.6 MB packed) by week 7: about 68,000 with the 119 named (about 570 each, 11.4 kB) and about 12,000 with about 500 kept people (about 24 each). These are budgets checked by measurement, never caps that delete: memory is permanent, and a person over budget is a finding. Writing a deed is one append; holdings are written only when sight, sound, talk or reading already runs.
+- Measure (item 10, 1 Dec 2026): a held fact of kind suspicion (BLUEPRINT-02 2.3.1's measure line, mend M2): the one who brought a man to the place of a harm, held at "thinks so", never a find. Law 1.
 
 ### B.6 Levels of detail for growth (R07)
 

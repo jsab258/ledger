@@ -17,10 +17,10 @@
 
 The brief's pass line: the two combination tests pass with no special case, and the six playthroughs run without a break. Both hold on the mended rules.
 
-- His two combination tests (step 4, step4/COMBINATION-TESTS.md) each failed the first trace on three seams, with no special case. Six mends at the rule (M1 to M6) close them. On the re-trace, the paid woman's lure is 16 H and 3 G of 19 steps, and the lone street robber is 20 H and 2 G of 22, with no seam, nothing missing and no special case.
+- His two combination tests (step 4, step4/COMBINATION-TESTS.md) each failed the first trace on three seams, with no special case. Six mends at the rule (M1 to M6) close them. On the re-trace, the paid woman's lure is 17 H and 2 G of 19 steps, and the lone street robber is 20 H and 2 G of 22, with no seam, nothing missing and no special case.
 - The six playthroughs (step 3, step3/SIX-STYLES.md) went ferry to close: ghost, talker by pad alone, schemer, brute, clean firm and patient. They found three seams, mended as M7 (pending his word), M8 and M9. After that, 92 steps: 90 H and 2 G, no break left, and every style reaches a close.
 
-So the measure passes its pass line. The miss rate is reported either way, and it misses its target (section 3).
+So the measure passes its pass line. The patient run's pass rests on M7, which is pending his word; if he chooses a fourth ending state instead, the seam is mended that way and the run still has no break. The miss rate is reported either way, and it misses its target (section 3).
 
 ## 2. Step 1: the shortfall questions re-run
 
@@ -28,7 +28,7 @@ So the measure passes its pass line. The miss rate is reported either way, and i
 
 The shortfall list is every question judged partly, missing or contradictory in QUESTIONS.csv (691), QUESTIONS-WHOLEGAME.csv (234), angles/NEW-KINDS-QUESTIONS.csv (49) and angles/HUNT-QUESTIONS.csv (191), 1,165 in all. They went into eleven batches by area. Each batch was answered by two fresh, independent Opus 5.5 judges against the blueprint at commit 8bd8bdc0, before any of this job's mends were written in. The judges saw only the questions, never the old verdicts (brief: step1/JUDGE-BRIEF.md).
 
-Reconciliation was by rule, not by a third judgement. Where the judges agree, their verdict stands. Where they disagree, the strict count takes the worse verdict and the lenient count the better; the owner and rule come from the judge whose verdict was taken. Every row, with both verdicts, is in step1/RECONCILED.csv.
+Reconciliation was by rule, not by a third judgement. Where the judges agree, their verdict stands. Where they disagree, the strict count takes the worse verdict and the lenient count the better; the owner and rule come from the judge whose verdict was taken (for the lenient column, the judge whose lenient verdict was used). Where both judges agree on the verdict, the owner and rule are judge a's (a convention, stated after the fresh review); on 106 of the 415 agreed shortfalls judge b named a different owner, and RECONCILED.csv marks them (owner_dispute, with owner_a and owner_b) for item 10b to settle. Every row, with both verdicts, is in step1/RECONCILED.csv.
 
 ### 2.2 Counts
 
@@ -54,18 +54,18 @@ Moves from the old verdict (strict):
 - Partly to missing: 6.
 - 10 newly contradictory.
 
-What owns each remaining shortfall (strict, 631):
+What owns each remaining shortfall (strict 631; lenient 436, the owner taken from the judge whose lenient verdict was used, recomputed after the fresh review):
 
 | Owner | Strict | Lenient |
 |---|---|---|
-| rule now (a rule or record gap that shapes the build) | 247 | 161 |
-| loops (content and depth after the stage builds) | 165 | 125 |
-| data (a value or row for the data step) | 100 | 68 |
-| story lane (a card, scene or line) | 66 | 53 |
-| measure (only play or measuring can answer) | 48 | 26 |
+| rule now (a rule or record gap that shapes the build) | 247 | 157 |
+| loops (content and depth after the stage builds) | 165 | 124 |
+| data (a value or row for the data step) | 100 | 70 |
+| story lane (a card, scene or line) | 66 | 55 |
+| measure (only play or measuring can answer) | 48 | 27 |
 | him | 5 | 3 |
 
-The "rule now" shortfalls by the rule they sit under (strict): G15 18, G10 17, G16 15, G13 15, G08 14, G20 13, G11 13, G12 12, G14 12, G03 8, G05 8, G19 8, G26 8, G02 6, R23 6, G01 5, G04 5, R21 5, G27 5, and fewer than five under each of 30 more. The police case and officers (G15, G16), rivals and crew acting (G10), objects (G13), ties (G08), the firm and businesses (G20), and marks and sight (G11, G12) carry the most. Each row's short line, rule and owner is in step1/RECONCILED.csv. They go to item 10b to triage, starting with the 137 that both judges call short and "rule now".
+The "rule now" shortfalls by the rule they sit under (strict; counted by the first rule named in the row's rule column, so a row "G15; R15" counts once, under G15): G15 18, G10 17, G16 15, G13 15, G08 14, G20 13, G11 13, G12 12, G14 12, G03 8, G05 8, G19 8, G26 8, G02 6, R23 6, G01 5, G04 5, R21 5, G27 5, and fewer than five under each of 30 more. The police case and officers (G15, G16), rivals and crew acting (G10), objects (G13), ties (G08), the firm and businesses (G20), and marks and sight (G11, G12) carry the most. Each row's short line, rule and owner is in step1/RECONCILED.csv. They go to item 10b to triage, starting with the 137 that both judges call short and "rule now".
 
 ### 2.3 Contradictions found: 11 questions, seven distinct contradictions, each with its owner
 
@@ -92,12 +92,14 @@ The 22 still missing are mostly content for the loops. They include:
 - quiet stretches;
 - decision 35's short opening.
 
-Four are build-level, all for item 10b:
+Five are owned "rule now", all for item 10b:
 - the other firm's radio traffic (N-BUS04);
 - a private second radio (N-BUS14);
 - riding hidden in another's vehicle (N-STE45, N-STE52).
 
-A fifth, colds and wet clothes (N-ROL02), is out by OUT-06 (no survival meters) in judge b's reading. It is recorded as out.
+- colds and wet clothes (N-ROL02): missing in judge a's reading and out by OUT-06 (no survival meters) in judge b's; item 10b settles which, recommended out.
+
+Three more (N-ACC41, N-ACC43, N-ACC46: spoken room descriptions, audio description, speech rate) are class build but owned by the loops. The 18 missing rows owned by the loops are kept in step1/RECONCILED.csv, and item 10b's queue row points to them, so nothing missing is kept off the queue.
 
 ## 3. Step 2: forty fresh blind questions
 
@@ -176,16 +178,16 @@ All twelve mends are written into the chapters as lines headed "Measure (item 10
 | Mend | Where |
 |---|---|
 | M1 | BLUEPRINT-03 3.2.8 |
-| M2 | BLUEPRINT-02 2.3.1 |
-| M3 | BLUEPRINT-02 2.5.2; BLUEPRINT-03 3.5.5 |
+| M2 | BLUEPRINT-02 2.3.1; pointer at FOUNDATION B.5 and G14 |
+| M3 | BLUEPRINT-02 2.5.2; BLUEPRINT-03 3.5.5; BLUEPRINT-12 decisions row 3 points to it |
 | M4 | BLUEPRINT-02 2.1.1's held-cause line |
 | M5, M12 | BLUEPRINT-01 CS-27; pointer at RT-13 |
 | M6 | BLUEPRINT-02 2.10.6 |
 | M7 | BLUEPRINT-03 RT2-04 (pending his word) |
-| M8 | BLUEPRINT-06 RT-14 |
+| M8 | BLUEPRINT-06 RT-14; pointer at 6.2 point 7 |
 | M9 | BLUEPRINT-03 3.1.7 |
-| M10 | BLUEPRINT-01 1.3.7 (pending his word) |
-| M11 | BLUEPRINT-02, new part 2.2.7 |
+| M10 | BLUEPRINT-01 1.3.7 (pending his word); pointer at G19 |
+| M11 | BLUEPRINT-02, new part 2.2.7; pointer at FOUNDATION B.4 and G12 |
 
 Fifteen regression rows were added to reviews/CHAOS-REGRESSION-2026-12.md: MEASURE-C1 to C6, MEASURE-P7 to P9 and MEASURE-X01 to X06.
 
@@ -195,6 +197,7 @@ Fifteen regression rows were added to reviews/CHAOS-REGRESSION-2026-12.md: MEASU
   - settles the seven contradictions of 2.3;
   - closes the six lenient blind misses, the five one-judge ones and the four build-level "missing" rows;
   - triages the 247 "rule now" shortfalls of step 1, the 137 both judges agree on first, mending at the rule;
+  - settles the 106 owner-disputed rows and the 18 missing rows owned by the loops (step1/RECONCILED.csv), routing the loops' share to the loops' list;
   - then runs 40 fresh blind questions again with two judges.
 
   Evidence: questions/MEASURE-FOLLOWUP-2026-12.md. Estimate 12 to 16 hours. Recommended to run before item 14, pending his word.
@@ -202,10 +205,39 @@ Fifteen regression rows were added to reviews/CHAOS-REGRESSION-2026-12.md: MEASU
 
 ## 9. His to decide (each carried with the recommended option, pending his word)
 
-1. Is item 10b run before stage 1's prompt (item 14), since the miss rate is 27.5% strict and 15% lenient against under 5%? Recommended: yes. It is the rule his ruling of 30 Nov sets: the measure decides when design closes.
+1. Should item 10b run before stage 1's prompt (item 14), since the miss rate is 27.5% strict and 15% lenient against under 5%? Recommended: yes. It is the rule his ruling of 30 Nov sets: the measure decides when design closes.
 2. M7: when Mickey's firm falls but Frank holds other businesses, does the close stay one of canon's three, with the town naming what he still holds? Recommended: yes. The alternative, a fourth ending state, is his alone.
 3. M10: can poison or gas harm a man, by the body table (sick in hours, the Infirmary, recovery or death by its row, read by doctors and the post-mortem, never shown as a spectacle)? Recommended: yes, as canon's real-world agency asks. The alternative is that no substance harms anyone and the world says so in character.
 
 ## 10. Review
 
-To be written by the fresh reviewer (step 7), with every must-fix settled, recorded here.
+A fresh Opus 5.5 reviewer, who had seen none of this work, checked the evidence, the two combination traces, the six playthroughs, 20 sampled judgements across all eleven batches and step 2, and the twelve mends as written (measure-2026-12/REVIEW.md). Verdict: FAIL, with three must-fixes and 14 should-fixes, none of which changes the result. All 20 sampled strict verdicts stood, and every count was recomputed and matched except the two corrected below.
+
+Must-fixes, all settled:
+1. Test 1's second trace is 17 H and 2 G of 19, not 16 H and 3 G. Corrected in step4/COMBINATION-TESTS.md and section 1.
+2. The lenient owner column did not follow the stated method. It is recomputed by taking the owner from the judge whose lenient verdict was used: 157, 124, 70, 55, 27, 3 (section 2.2).
+3. The patient run's steps 6 and 10 to 12 did not follow from the rules they cite. Replayed in step3/SIX-STYLES.md:
+   - the bank loan buys a fourth car and names it as its security, while the grocer's lease is bought with book money through the nominee;
+   - the licence is off from 17 to 30 November, within C-340's fortnight;
+   - two loan Fridays are missed (23 and 30 November), bringing two letters; the third would fall after the books open;
+   - a morning still falls on the held-back night money, so the business does not survive;
+   - seam 9 still arises, since the nominee's lease and the off-map share are holdings beside the firm. The run's counts are unchanged (13 steps, 13 H).
+
+Should-fixes settled:
+- 1. The rule-count reading is stated: first rule named in the row.
+- 2. The owner convention is stated (judge a's on agreeing rows). The 106 owner-disputed rows are marked in RECONCILED.csv (owner_dispute, owner_a, owner_b) and given to item 10b.
+- 3. The account of the 22 missing rows is corrected: five owned "rule now" (N-ROL02 among them), three more class build with owner loops.
+- 4. Section 1 now says the patient run's pass rests on M7, pending his word.
+- 5. M3's "never forgiven by a head" is dropped. The mark is forgiven only as B.3 rule 5 forgives any mark, so no exception to B.3 is made.
+- 6. M8 is put at parity: the same cap for typed and built promises, with any promise above it disbelieved by G03 whichever way it was made (his ruling of 25 Nov 22:21).
+- 7. M1 now names its pairs (an unattached man and an unattached woman, both adults, by point 2's rule) and says it widens nothing he ruled for Frank.
+- 8. M10's gas is narrowed. An open tap is a fire and explosion risk by G18, and fumes come only from a faulty appliance. 1990 mains gas was natural gas, which the reviewer gave from its own knowledge; it is marked unverified at source for the research list, and X-K03 is reworded to match.
+- 9. Test 1 step 14 now says decision 4 is read by analogy, and names G10 (3) as the rule that carries it.
+- 10. The pointers are written (FOUNDATION B.4 and B.5, BLUEPRINT-12's decisions row 3, BLUEPRINT-06 6.2 point 7), and MENDS.md and section 7 are aligned.
+- 11. The brute run now traces both remand branches to Burn Both (the collapse, and trial with rule 20 and an appeal after a guilty verdict). The schemer's close is named: the Kingdom's plainer turn, since the talker and Terry hold one of his rackets as fact.
+- 12. The boss variant of test 1 is added (Danny in company at night; the lure fails more often or becomes two against two; no rule changes).
+- 13. The 18 missing rows owned by the loops are pointed to from item 10b's queue row.
+
+Recorded, not changed:
+- 14. STATE.md's sampling rule gives 21 rows, not 20. The reviewer drew its own 20, so nothing turns on it.
+- The reviewer also noted K4-09 (out against well) ordered with "out" as the worse verdict. It changes no count and is left as is.
