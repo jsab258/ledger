@@ -1,0 +1,36 @@
+Ranks:
+  reader7 RDR2 LEDGER GTAV KCD2 G4 SD LAN HIT WDL
+  reader8 RDR2 LEDGER SD GTAV G4 KCD2 HIT LAN WDL
+  reader9 RDR2 G4 KCD2 LEDGER SD GTAV LAN HIT WDL
+Overall marks (mean):
+  RDR2    {'7': 9.0, '8': 9.0, '9': 9.0} mean 9.00  places [1, 1, 1]  verdicts ['YES', 'YES', 'YES']
+  LEDGER  {'7': 8.6, '8': 8.0, '9': 8.0} mean 8.20  places [2, 2, 4]  verdicts ['NO', 'NO', 'NO']
+  GTAV    {'7': 8.0, '8': 7.5, '9': 7.6} mean 7.70  places [3, 4, 6]  verdicts ['NO', 'NO', 'NO']
+  KCD2    {'7': 7.8, '8': 7.0, '9': 8.2} mean 7.67  places [4, 6, 3]  verdicts ['NO', 'NO', 'NO']
+  G4      {'7': 7.5, '8': 7.0, '9': 8.4} mean 7.63  places [5, 5, 2]  verdicts ['NO', 'NO', 'NO']
+  SD      {'7': 7.2, '8': 7.5, '9': 7.9} mean 7.53  places [6, 3, 5]  verdicts ['NO', 'NO', 'NO']
+  LAN     {'7': 6.3, '8': 6.0, '9': 7.3} mean 6.53  places [7, 8, 7]  verdicts ['NO', 'NO', 'NO']
+  HIT     {'7': 5.0, '8': 6.5, '9': 6.4} mean 5.97  places [8, 7, 8]  verdicts ['NO', 'NO', 'NO']
+  WDL     {'7': 3.5, '8': 4.5, '9': 5.0} mean 4.33  places [9, 9, 9]  verdicts ['NO', 'NO', 'NO']
+Fit on the eight (LEDGER removed):
+q10d reader7: Spearman 0.91, pairs 22 of 23, RDR2 place 1
+q10d reader8: Spearman 0.78, pairs 20 of 23, RDR2 place 1
+q10d reader9: Spearman 0.85, pairs 21 of 23, RDR2 place 1
+q10d pooled: Spearman 0.89, pairs 21 of 23, RDR2 place 1
+Aspect means:
+  A1  LEDGER 8.3  best shipped RDR2 9.3
+  A2  LEDGER 9.0  best shipped RDR2 8.3
+  A3  LEDGER 9.0  best shipped RDR2 8.7
+  A4  LEDGER 6.3  best shipped RDR2 7.7
+  A5  LEDGER 9.0  best shipped RDR2/G4 7.3
+  A6  LEDGER 8.0  best shipped RDR2 9.3
+  A7  LEDGER 8.0  best shipped GTAV 8.7
+  A8  LEDGER 6.3  best shipped WDL 8.0
+  A9  LEDGER 7.7  best shipped RDR2 9.0
+  A10 LEDGER 7.3  best shipped RDR2/KCD2 6.0
+  A11 LEDGER 8.3  best shipped HIT 7.7
+  A12 LEDGER 9.0  best shipped KCD2 8.0
+  A13 LEDGER 8.0  best shipped RDR2 8.3
+  A14 LEDGER 8.3  best shipped RDR2 9.0
+  A15 LEDGER 7.0  best shipped LAN 8.3
+Fifteen-aspect averages: {'LAN': 5.6, 'LEDGER': 8.0, 'RDR2': 7.3, 'SD': 6.2, 'HIT': 5.7, 'WDL': 4.7, 'GTAV': 6.3, 'KCD2': 6.6, 'G4': 6.6}
