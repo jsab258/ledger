@@ -9344,7 +9344,7 @@
    "src": "1.4.4; MEM-02; IM-05",
    "basis": "none",
    "chosen": true,
-   "note": "Shed action; clears the car link. Gossip already carried is never undone."
+   "note": "Shed action; a respray or second car beats only later matches by the car slot, for a witness and anyone he told alike, never a tie already made and never a plate the police have noted (G13 rule 4, item 10b)."
   },
   {
    "key": "shed.cap_and_scarf_at_night.clears",

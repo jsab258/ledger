@@ -20,3 +20,6 @@ One line each, naming the mend or row that needs it. The story lane owns its car
 ## Brand bible
 - The gas board's fictional name and mark, beside the telephone company's (G18 rule 8, C-M06; C hand-over 7).
 - The local paper's name, still owed (2.4.5; Alison's desk, E-M11, reads it).
+
+## Added after the fresh review (1 Dec 2026)
+- SPINE-CARDS S31 (the collision): its Conditions make it come once a cause exists (a crewman hurt by a go, or Danny in a pact), and the checks paragraph and the frame were edited today (consistency read K3) to say so, with BLUEPRINT-03 3.1.7 rule 10; but the card's own "Fails into: guaranteed; it comes to the office if no evening was spent" still reads as every path. The lane owns the card (his decision 11): the lane to make S31 say one thing, and the checks paragraph and the frame to follow the card. Until then the card's own line stands where they differ.

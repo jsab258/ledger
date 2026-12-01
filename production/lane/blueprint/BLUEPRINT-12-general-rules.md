@@ -426,7 +426,7 @@ Counts: first pass 996 questions (270 answered well, 464 partly, 217 missing, 10
 
 One list, by rule: questions answered partly or missing whose fix is a number, a line, a scene, an animation or a measurement, not a change to how the game is built. They do not hold stage 1 (advisor 373); each loop takes its class. Ids are rows in QUESTIONS.csv (first pass) and QUESTIONS-WHOLEGAME.csv (WG-).
 
-Follow-up (item 10b, 1 Dec 2026): the measure's re-run rows settled as loops content (21: the 16 missing rows owned by the loops, less three mended or out, and the owner-disputed rows settled to the loops) are listed with the content each owes in questions/measure-followup-2026-12/LOOPS-ROUTED.csv; rows owed to the data step are in questions/measure-followup-2026-12/OWED-DATA.md, and story-lane and brand-bible lines in OWED-STORY-AND-BRAND.md.
+Follow-up (item 10b, 1 Dec 2026): the measure's re-run rows settled as loops content (25: 13 of the 16 missing rows owned by the loops, and 12 rows re-owned to the loops in triage) are listed with the content each owes in questions/measure-followup-2026-12/LOOPS-ROUTED.csv; rows owed to the data step are in questions/measure-followup-2026-12/OWED-DATA.md, and story-lane and brand-bible lines in OWED-STORY-AND-BRAND.md.
 
 - G01 (3): N-ROM29, N-ROM31, WG-SC17
 - G02 (8): N-LOC52, N-ROM39, N-STR32, W-Q090, B-11, WG-PT03, WG-CO03, WG-LT07
