@@ -32,6 +32,7 @@ People on screen.
 - Source: RULINGS 3, 9 Nov (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 3 Nov, 9 Nov; production/art/hair-2026-09-29/PASS-LIST.md
 - Status: outside. Coverage row: 5.1.3.
 - Prior research: research/hair (8 to 9 Nov): cards cut card memory (5,639 to 5,194 MB) and GPU (14.17 to 12.89 ms) but add faults (flat orange-brown crown patch, white blotches, scalloped nape); reviewers judged them not usable close; packaged strands 0.16 ms against cards 0.25 ms close.
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES)): hair and stubble grow over days and are remarked on (GTA V, GTA VI; the twenty's 20 names shaving only); a candidate line, no standard set; content shortfall for the loops.
 
 ### 5.1.4 Clothes
 
@@ -157,6 +158,7 @@ Buildings and ground.
 - Status: outside. Coverage row: 5.3.3.
 - Prior research: a road reads wet when dark and near-mirror (roughness 0.06) (research/aaa-street, street-wear); harbour water dark, near-neutral, reflection-led with centimetre chop (game-design/research/water.md).
 - Data (run 5): exact values in production/lane/blueprint/data/light-weather.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES)): rain washes stains and leaves puddles (three games; overlaps the twenty's 6 and 7 in part); a candidate line, content shortfall for the loops.
 
 ### 5.3.4 Shop glass and windows
 
@@ -318,6 +320,7 @@ Silence is the commonest music; never combat music.
 - Prep: SOUND-PLAN SND-21 to 23: no music unless a world source (caff radio, record through a window, chapel organ, club radio, busker) is within its distance; the prototype's generated score is removed; world music passes a small-speaker filter; every tune carries its tool and licence line.
 - Data (run 5): exact values in production/lane/blueprint/data/sounds.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G20, G21.
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES), one game): the car radio names its station (GTA V); a candidate line, within canon's Brands and law (every brand fictional; the pirate station is owed by the brand bible), content shortfall for the loops.
 
 ### FIT-P09 Music made for the game, placed in the world
 

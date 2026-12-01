@@ -432,6 +432,12 @@ The source of each line is in brackets; where a conflict names no winner, the bl
 - C-551 The whole-game pass found "reputation as the build" missing from the blueprint, while his ruling of advisor 386 is in RULINGS. Won: the ruling, carried by the new part 7.17 and rules G25 to G27. Parts: 7.17.
 - C-552 Hostage-taking as a shield (the combat pass's Out list) against his decision 1 (a held man walked past watchers: yes). Won: both stand together: a held man can be walked past watchers by the holding rule (G17), the police never give way to it, and a shield the police respect stays out. Parts: CS-29, 1.6.14.
 
+### Keeper run 9 (1 Dec): the evening's measuring of 30 Nov (advisor 417), the details catalogue's next tier, the outside readings' picks, the writing lane's stage 1, the queue's state
+
+- C-553 The details catalogue's next tier lists "rain, fog and dark" changing grip and sight (GTA V, KCD2) against his ruling of 25 Nov, no fog (R21). Won: his ruling; the detail folds as rain and dark only. Parts: 1.4.1, 1.4.2.
+- C-554 Chase length (C-550 continued): Sleeping Dogs' foot-chase length became solid with notes on 30 Nov 18:52 (median 66 s, every ending scripted). Won: his ruling of 24 Nov stands (1 to 3 minutes, read as the range the map allows); the measured minute sits inside it and inside the 30 to 90 s bot band, so nothing changes; R22 updated, recommended keep. Parts: 1.5.1.
+- C-555 Being seen: 1.4.1 carried two deciding-row lines, one saying the study sets lamp spacing, one (the reality check's correction) saying it does not. Won: the correction (newer, reasoned; lamp spacing from the 1990 code and photo counts); the older line is marked superseded. With KCD2 solid (alarm to challenge about 1 s) the row is solid on two games; the part's 1.2 s and distances stay prototype values. Parts: 1.4.1, 2.2.2.
+
 ## Gaps for the design proof
 - Hold-ups (1.6.15): ruled in on 20 Nov, made a general action from the start on 25 Nov (advisor 378, 1.6.15 rewritten in run 7), but no parts-tree part and no coverage.json row exist; the blueprint carries the part as decided. The design proof to add the row.
 - Guns rare and late: Mickey's revolver can be found at rung 2 (RT2-14, 2.12.2), about the start of Act II, which sits uneasily with his rulings (guns rare, late, after melee). The design proof to gate the find on a later state or put it to him.
@@ -1191,7 +1197,7 @@ Not counted as a gap: the checklist check's note that OUT-08 reads wider than it
 
 ### Keeper run 8 (25 Nov evening)
 
-- 9.14 Building in three stages: the stage list S01 to S41 is not on the branch; parts cannot be tagged by stage, and the stage prompts need it.
+- 9.14 Building in three stages (closed in run 9: build-plan/STAGES.csv): the stage list S01 to S41 is not on the branch; parts cannot be tagged by stage, and the stage prompts need it.
 - BLUEPRINT-12, every rule G01 to G32: proposed directions with no working values; Monday's system passes (police and justice, talk and gossip, people, the cab trade, witnesses and senses, story, the crowd, combat, pacing and styles) set them; the 996 and 350 questions re-run as the measure.
 - 7.17 Play styles: quiet routes for the yard (week 6), week 7's one fight and each rival's go at his men (week 5) are not written; the five readings are not in the people data; the style bots (G29) and the replay tests (G30) are not built.
 - 7.17, the schemer: rumours, framing, planting and tips have rules (G01, G13, G15) but no designed steps.
@@ -1203,6 +1209,15 @@ Not counted as a gap: the checklist check's note that OUT-08 reads wider than it
 - 1.4.1 Being seen: KCD2 has one uncut sample of five; RDR2 is the only solid being-seen figure.
 - 1.5.1 Chases on foot: no reference gives an escape rule except Sleeping Dogs (a lead); Sleeping Dogs' edges for four samples and its loss rule are open; GTA V not started.
 - Content shortfalls for the loops: 265 rows listed by rule in BLUEPRINT-12; they do not hold stage 1.
+
+### Keeper run 9 (1 Dec)
+
+- 9.14 Building in three stages: closed; the stage list is on the branch (build-plan/STAGES.csv, 790 items, 30 Nov) and parts cite it.
+- Details catalogue next tier, one game (GTA VI): fitness and food show in the body; no part carries Frank's body changing with what he eats or does; a candidate for the loops, not before stage 1 (depth follows play).
+- Story lines (writing lane, stage 1): the line format has no story-state condition, so lines that hold on one path or day carry it only in their notes; the builder gates them from there until the data adds the condition (the writing lane recommends adding it).
+- Content shortfalls for the loops (writing lane, stage 1): the Ledger's texts for stage 1's beats (the data still holds the prototype's first night, not the lane's envelope at the landing); the letters of days 1 to 3, unchecked against the scenes; Frank's suggested lines for stage 1's decisions and N02's acts; the said-to-face bank by deed kind; 282 own lines for stages 2 and 3.
+- Names (advisor 416 item 3, 30 Nov): no two principals share a first name, so the Widow's lieutenant Frank Stathers is to be renamed; the story frame, spine cards and the people data still carry "Frank Stathers" (the blueprint names him by surname only); owed by the lane's story and data keepers before stage 1's data is frozen.
+- Details catalogue next tier: fourteen candidate lines folded under 1.2.1, 1.2.3, 1.2.5, RT2-19, 1.4.1, 2.1.2, 2.1.5, 2.4.3, 2.12.4, 2.12.5, 5.1.3, 5.3.3 and 5.7.1, each a content shortfall for the loops with no standard set.
 
 ## Source traces not found
 

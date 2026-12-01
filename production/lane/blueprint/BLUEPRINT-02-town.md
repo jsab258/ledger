@@ -37,6 +37,7 @@ Everyone keeps a day, with Frank or without him.
 - Data (run 5): exact values in production/lane/blueprint/data/crowd.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G23.
 - Follow-up (item 10b, 1 Dec 2026), every crowd walker goes somewhere (G23): a level 3 walker is made out of sight (crowd.json's spawn_rule, 2.1.5's checklist line) with a trip from his place-and-hour seed (FOUNDATION B.6): from where he enters (a door, the bus stop, the ferry landing, the map's edge) to an end open at that hour and fitting his trade by crowd.json's trades map (a shop, a home door, the caff, the dock gate, the bus stop); he walks the path graph to it, goes in or waits there, and is removed only out of sight. Followed, he keeps to his trip; if Frank's following makes a doubt by 1.1.6's ladder he has caught a slot and is promoted by RT2-10, then acts as any target (speeds up, goes in, says so). Law 3, with law 5. Rules: G23; R07. Stage 1 (S09 an evening).
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES)): traffic follows the hour and the day, busy at shift change, quiet on a Sunday (GTA VI, GTA V); and (one game, GTA V) people phone, smoke, eat and sit in set places; candidate lines under the clock windows, content shortfall for the loops (a 1990 phone is a box or a landline, 4.9).
 
 ### 2.1.3 Off-screen life
 
@@ -83,6 +84,7 @@ Everyone keeps a day, with Frank or without him.
 - Prep: PRIOR-RESEARCH-INDEX section 8: KCD2 step-aside distance and timing in Kuttenberg (A4) and GTA V pedestrians stepping aside are to be measured from play on his PC.
 - Checklist (23 Nov, top twenty no. 3; A13.25, A25.16): missing: nobody may appear or vanish in plain view, and crowd and happening spawns must come in out of sight or beyond a set distance from Frank, with a distance test. Covered by crowd.json's spawn_rule (made and removed only out of sight and outside the camera's view, at least 30 m, a working figure owed to footage) and 2.1.2's follow-up line (item 10b, 1 Dec 2026); the distance test stays owed; status unchanged.
 - Data (run 5): exact values in production/lane/blueprint/data/tune.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES), one game): walkers keep to crossings and hurry when a car cuts in (GTA V); a candidate line, content shortfall for the loops.
 
 ### 2.1.6 The town's calendar
 
@@ -142,6 +144,7 @@ The moat: every act exposes seven slots; identification climbs five rungs.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G11.
 - Depth audit (30 Nov, 2b.6): the company fact (seen with, 2.4.1's held facts rule 3) is held only by a watcher who can name both people at this ladder's recognition rung; one who can name only one holds the other as a description by slots (GV-02), matched later like any face ("that's the man who was with Frank") and named only once told. Inside a car at night he holds the plate and "two men" unless he knows both faces in light (2.2.3). Strangers and unnamed extras hold no company fact. Courting C6.1 and crew R1.3 are cases of it. Law 1. Rules: G11, G12. Stage 1.
 - System pass (item 4, chaos rerun hand-overs, from the talk theme), heard and not seen: on the telephone, on the office machine, through a door or in the dark the ladder runs on the voice slot alone, by G11 (1)'s chaos rerun line (a voice is named only by one who knows it; otherwise the name given is a claim weighed by G03). The four triggers above stay the gate for faces. Law 1. Rules: G11, G03. Stage 2.
+- Measuring (run 9): the being-seen row is solid on two games (KCD2 alarm to challenge about 1 s, RDR2 riding off about 70.5 s; STATUS.md on wip, advisor 417); read with 1.4.1. The ladder's rungs are canon and unchanged.
 
 ### 2.2.3 Sight by distance and light
 
@@ -241,6 +244,7 @@ Permanent per-person memory.
 - Witnesses make the crime (catalogue 23 Nov, rank 1; seen in 4 games): A witness is only as sure as the sight, so a cap or another coat blurs the description, and no heat bar shows. Already covered: the part holds the certainty rule; coat and cap blurring a description sit in 1.4.4, 2.2.5 and 1.6.10. Feature only; no timing; the part's status is unchanged.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G03, G12.
 - Follow-up (item 10b, 1 Dec 2026), borrowed details (G12's borrowed details after talk; FOUNDATION B.5's version field): when a holder is told a detail of a deed he holds, for a slot he caught at "thinks so" or surer the told detail never replaces his own: a different one is a claim weighed by G03, and where he is sure, a lie caught against the teller; for a slot he missed or holds only at "guesses", a detail told by someone he has no cause to doubt (regard or a tie row of 0.3 or more, and the teller not the man he holds the deed's actor) joins his version as borrowed, its origins the teller (R03 counts it once), at the told strength and never above it, and he repeats and signs it as part of his account. Nothing changes what he holds but this; anything he says to the police beyond what he holds is a false statement, a deed by 2.5.2's justice rows (M2-02), made only by the ask rule. So Frank telling a witness the car was blue is a lie caught if she saw it green by day, and borrowed only if she saw it under the lamps and does not hold Frank as the actor. Law 1. Rules: G12, G03; R03. Stage 2 (S10, S11).
+- Measuring (run 9; STATUS.md on wip, DECISIONS 30 Nov 21:12; advisor 417, 22:10): crowd reactions in a second game were not found after three methods (title search, long uncut videos, written pointers), a failed capability; the row passes on the order's finish line as a one-game lead (RDR2's spread). KCD2 patch 1.2 notes (via a copy, unverified) give townsfolk sharper hearing for crimes and watchers fleeing a near aggressor, no figure. The thresholds in 2.5.3 stay decided by the design.
 
 ## 2.4 Gossip
 
@@ -290,6 +294,7 @@ Talk passing between people who meet; the engine, never the show.
 - Prior research: aaa-studies/MEMORY-SYSTEMS.md: Hitman's most punished fault is noticing that breaks its own rules (5 of 9 players coded, thin), not a missing meter; posture first answers it without a meter.
 - Data (run 5): exact values in production/lane/blueprint/data/lines/ (data build wave 2, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G07, G01, G02.
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES)): eavesdropping is noticed: talk goes quiet when the player lingers, and it is told later (GTA V, GTA VI); a candidate line, read with 2.4.1's held facts and 2.5.3's quieter talk; no standard set; content shortfall for the loops.
 
 ### 2.4.4 It comes back
 
@@ -365,6 +370,7 @@ What people do once they have seen something.
 - Data (run 5): exact values in production/lane/blueprint/data/people/ (data build wave 2, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G08.
 - System pass (item 4, reaction chain): the first reactions above are read by the errand rule (2.5.1's system pass line), so one decision is never read twice: whether he reports is 2.5.2's formula alone (law alone never reports); law over 0.55 makes a report set off at once; mouth over 0.4 is the tell errand; 20 + 70 x (1 - mouth) game minutes is the set_off otherwise; fleeing at low nerve moves him away first and the errand sets out from where he stops. Law 1. Rules: G08, G12. Stage 1 for look and gather, stage 2 for the errands (STAGES.csv 2.5.3, 2.5.1). Sources: BLUEPRINT-02 2.5.3 as it stands and 2.5.1's system pass line; FOUNDATION B.5 (read 30 Nov 2026).
+- Measuring (run 9): crowd reactions stay a one-game lead (RDR2); the second game a failed capability (see 2.3.2); status unchanged.
 
 ### 2.5.4 A street on edge
 
@@ -1327,6 +1333,7 @@ The rise under the hood: never a number.
 - Data (run 5): exact values in production/lane/blueprint/data/lines/ (data build wave 2, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 - Story needs (frame, 24 Nov): each rung change said to Frank's face by a named person within a game day, Pauline's on-air name following the ladder, and each rung adding one new kind of night job (SYSTEMS-THE-STORY-NEEDS S2). Partly covered by greetings by regard; missing is the "named person says it within a game day" rule for every rung and the new job kind per rung.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G26, G01, G07, G11, G08.
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES), one game): regulars have their own manner, glance back and nod, and a stranger tells a small story (GTA V); a candidate line, content shortfall for the loops.
 
 ### 2.12.5 Property that reacts
 
@@ -1340,6 +1347,7 @@ The rise under the hood: never a number.
 - Prior research: aaa-studies/MONEY-AND-PROGRESSION.md MP-07: KCD2 skills reach about 20 of 30 by the first region's end and late Henry is a powerhouse (two reviews, thin); growth here is mainly position (his ruling of 23 Nov: practice, taught skills, hand skills at most a quarter better).
 - Data (run 5): exact values in production/lane/blueprint/data/rooms.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G20.
+- Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES), one game): people put out by what the player did to their things say so later (GTA V); a candidate line, read with 2.4.4, content shortfall for the loops.
 
 ### RT-07 Hooks and knowledge as leverage
 

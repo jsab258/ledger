@@ -1,21 +1,21 @@
 {
  "version": 1,
- "updated": "2026-11-30 (experience pass, queue item 5)",
- "by": "experience pass job, claude-opus-5-5",
+ "updated": "2026-12-01 10:55 Swiss (keeper run 9)",
+ "by": "blueprint keeper, claude-opus-5-5",
  "totals": {
   "measured": 1,
   "ruled": 94,
   "sourced": 15,
-  "decided": 200,
+  "decided": 202,
   "pending": 55,
   "unmeasured": 42,
   "out": 15,
   "outside": 52,
   "machinery": 23,
-  "parts": 497
+  "parts": 499
  },
- "conflicts_settled": 393,
- "gaps": 737,
+ "conflicts_settled": 396,
+ "gaps": 741,
  "groups": {
   "What the player does with his hands": {
    "parts": 111,
@@ -27,7 +27,7 @@
    "outside": 0,
    "machinery": 0,
    "open_questions": [],
-   "note": "includes 1.6.15 hold-ups; CS-08 to CS-30 from the combat pass (25 Nov, ready for review), coverage rows none yet; run 8: CS-31 to CS-35 (combat revision 1), D1 to D3 answered yes",
+   "note": "includes 1.6.15 hold-ups; CS-08 to CS-30 from the combat pass (25 Nov, ready for review), coverage rows none yet; run 8: CS-31 to CS-35 (combat revision 1), D1 to D3 answered yes; run 9: KCD2 being seen solid with notes (1.4.1, status pending: the 1.2 s still a prototype value), Sleeping Dogs foot-chase length solid with notes (1.5.1, pending: loss rule a lead), step length first real-world value about 0.78 m (1.1.1, pending), R22 updated; five next-tier details placed",
    "ruled": 15,
    "sourced": 0,
    "rulings_to_revisit": [
@@ -35,9 +35,9 @@
    ]
   },
   "The town under the hood": {
-   "parts": 134,
+   "parts": 135,
    "measured": 0,
-   "decided": 95,
+   "decided": 96,
    "pending": 8,
    "unmeasured": 10,
    "out": 0,
@@ -49,24 +49,31 @@
    "ruled": 18,
    "sourced": 3,
    "rulings_to_revisit": [],
-   "note": "30 Nov depth audit: new parts 2.7.9 to 2.7.12, 2.10.5, 2.10.6, 2.17.1 (decided, figures pending item 4b); 30 Nov system passes (item 4): new parts 2.14.2, 2.7.13, 2.17.2, 2.17.3, 2.17.4, 2.17.5, 2.17.6 (decided, for him to overturn; figures set by 4b); 30 Nov economy pass (item 4b): 2.7.3, GD-07, FIT-G8 and FIT-F24 pending to decided (figures set; for him to overturn); every 4b figure in economy/pass-2026-12/money-figures.json"
+   "note": "30 Nov depth audit: new parts 2.7.9 to 2.7.12, 2.10.5, 2.10.6, 2.17.1 (decided, figures pending item 4b); 30 Nov system passes (item 4): new parts 2.14.2, 2.7.13, 2.17.2, 2.17.3, 2.17.4, 2.17.5, 2.17.6 (decided, for him to overturn; figures set by 4b); 30 Nov economy pass (item 4b): 2.7.3, GD-07, FIT-G8 and FIT-F24 pending to decided (figures set; for him to overturn); every 4b figure in economy/pass-2026-12/money-figures.json; run 9: 2.2.7 recorders as holders (the measure, item 10, decided) counted; crowd reactions a one-game lead, second game a failed capability (advisor 417); being seen solid on two games (2.2.2 pointer); seven next-tier details placed"
   },
   "Story and people": {
-   "parts": 47,
+   "parts": 48,
    "measured": 0,
-   "decided": 10,
+   "decided": 11,
    "pending": 11,
    "unmeasured": 8,
    "out": 0,
    "outside": 1,
    "machinery": 0,
    "open_questions": [
-    "Q18"
+    "Q18",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
    ],
    "ruled": 17,
    "sourced": 0,
    "rulings_to_revisit": [],
-   "note": "; 30 Nov system passes (item 4): new parts 3.5.8 (decided, for him to overturn; figures set by 4b)"
+   "note": "; 30 Nov system passes (item 4): new parts 3.5.8 (decided, for him to overturn; figures set by 4b); run 9: 3.1.7 the story engine (item 7, decided) counted; P1 to P7 from the outside readings fold added to the questions"
   },
   "The place": {
    "parts": 33,
@@ -94,7 +101,8 @@
    "open_questions": [],
    "ruled": 7,
    "sourced": 0,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "; run 9: three next-tier details placed (5.1.3, 5.3.3, 5.7.1)"
   },
   "The interface and the Ledger": {
    "parts": 22,
@@ -170,16 +178,58 @@
  },
  "open_questions": [
   {
-   "id": "Q6",
-   "parts": "2.14",
-   "question": "Does every named person get his or her own temper? (scope, open since 29 Sep)",
-   "recommended": "Yes, measured before it lands."
-  },
-  {
    "id": "Q18",
    "parts": "3.1, BLUEPRINT.md story section",
    "question": "His yes on the measured story; the story is chosen and on paper (frame 24 Nov, 69 spine cards, key scenes)",
    "recommended": "yes on the measured frame and its first-week slice once the written-Frank or mixed-lines choice is settled on the story lane page"
+  },
+  {
+   "id": "Q21",
+   "parts": "what-if D7, 2.6",
+   "question": "A bank robbery at release?",
+   "recommended": "no, the bank stays a soft-edge place"
+  },
+  {
+   "id": "P1",
+   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
+   "question": "Garbutt's trade",
+   "recommended": "the haulage broker"
+  },
+  {
+   "id": "P2",
+   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
+   "question": "The Man in Black: keep, ground or cut",
+   "recommended": "ground him as a known local fixture"
+  },
+  {
+   "id": "P3",
+   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
+   "question": "Frank's four self-explaining lines in kept scenes 14 and 17",
+   "recommended": "cut the first three by half, keep the plaster line"
+  },
+  {
+   "id": "P4",
+   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
+   "question": "Week 6's three things for Grace's",
+   "recommended": "keep three, optional, tied in time"
+  },
+  {
+   "id": "P5",
+   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
+   "question": "The office and flat at 18 pounds a week",
+   "recommended": "keep 18 as Mickey's old lease; his ruling stands meanwhile"
+  },
+  {
+   "id": "P6",
+   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
+   "question": "Ron's and Frank's charge wording",
+   "recommended": "CEMA 1979 s.170(2), because it was read"
+  },
+  {
+   "id": "P7",
+   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
+   "question": "The display on Saturday 10 November 1990",
+   "recommended": "keep until a 1990 local paper is read from the PC"
   }
  ],
  "story": "chosen and on paper: frame production/lane/story/frame/STORY-FRAME-2026-11-26.md and production/lane/story/paper/ (69 spine cards with deeds F1 to F7, side cards, cast, key scenes); lead Frank Nowak; Q18 open",
@@ -315,13 +365,30 @@
   {
    "id": "written Frank",
    "answer": "Frank fully written in the key scenes, the five tested versions kept, mixed lines elsewhere (advisor 362, 24 Nov evening; C-349)"
+  },
+  {
+   "id": "Q22",
+   "answer": "his decision 8 read as a woman outside canon's four friends (advisor) : settled by advisor 416 (30 Nov 20:54, DECISIONS on wip), his to overturn (run 9)"
+  },
+  {
+   "id": "Q23",
+   "answer": "the old man of the Landing killed by play before his chest (advisor) : settled by advisor 416 (30 Nov 20:54, DECISIONS on wip), his to overturn (run 9)"
+  },
+  {
+   "id": "Q24",
+   "answer": "Frank Stathers' first name beside Frank Nowak (advisor) : settled by advisor 416 (30 Nov 20:54, DECISIONS on wip), his to overturn (run 9)"
+  },
+  {
+   "id": "Q25",
+   "answer": "the office floor kept as a game rule against the 1954 Act (advisor) : settled by advisor 416 (30 Nov 20:54, DECISIONS on wip), his to overturn (run 9)"
+  },
+  {
+   "id": "Q6",
+   "answer": "yes, every named person his or her own temper (his Story line of 24 Nov); the five dials in 2.14; closed in run 7, removed from open_questions in run 9"
   }
  ],
  "blocking": [
-  "his yes on the measured story (Q18)",
-  "deciding measuring rows still leads: on foot walk/start/stop/turn, being seen (RDR2 set aside at four, KCD2 none), chases on foot, crowd reactions",
-  "data files: scenes (18) and the people cast changes W1 to W12; 1,800 own street lines and most job, fare and side-story words TO WRITE",
-  "feasibility: content to make ahead before 7 Dec (INVENTORY)"
+  "Run 9 (1 Dec): design queue items 14 (stage 1 finish check and prompt), 13b (canon's Danby line, C-546) and 11 (PC rows, passed on the finish line by advisor 417) open; Q18 and P1 to P7 his, each built to its recommendation; writing lane's owed stage 1 texts. Stage list on the branch (STAGES.csv)."
  ],
  "deciding_measuring_rows": [
   "on foot (1.1.1, FIT-G4: run 5.5 m/s solid in Sleeping Dogs, walk pending)",
@@ -342,10 +409,13 @@
  "open_questions_all": [
   "Q18",
   "Q21",
-  "Q22: his decision 8 read as a woman outside canon's four friends (advisor)",
-  "Q23: the old man of the Landing killed by play before his chest (advisor)",
-  "Q24: Frank Stathers' first name beside Frank Nowak (advisor)",
-  "Q25: the office floor kept as a game rule against the 1954 Act (advisor)"
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7"
  ],
  "rulings_to_revisit_open": [
   "R14",
@@ -357,5 +427,6 @@
   "R20",
   "R21",
   "R22"
- ]
+ ],
+ "deciding_measuring_rows_run9": "Being seen solid on two games (KCD2 with notes 30 Nov, RDR2 24 Nov); chases on foot: Sleeping Dogs length solid with notes (median 66 s), L.A. Noire a lead; walk: GTA V cadence solid, RDR2 cadence a lead, step length about 0.78 m from real-world figures; crowd reactions a one-game lead (RDR2), the second game a failed capability; all pass on the order's finish line (advisor 417, 30 Nov 22:10)."
 }
