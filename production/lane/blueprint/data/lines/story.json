@@ -3007,7 +3007,10 @@
    "for": "card 9: Ron at the wall on Wednesday, taking the empty envelope",
    "when": {
     "from_day": "wed",
-    "until_day": "wed"
+    "until_day": "wed",
+    "path": [
+     "carry_by_frank"
+    ]
    }
   },
   {
@@ -4064,7 +4067,11 @@
    },
    "for": "OL-34 key fact: the watch; Monday night, before the carry",
    "when": {
-    "until_day": "mon"
+    "days": [
+     "mon",
+     "wed"
+    ],
+    "until_week": 1
    }
   },
   {
@@ -4415,7 +4422,8 @@
    "for": "Saw him at the landing on the beat's landing leg with nothing showing; no offence, so no more than a remark.",
    "when": {
     "path": [
-     "carry_by_frank"
+     "carry_by_frank",
+     "carry_in_suit"
     ]
    }
   },

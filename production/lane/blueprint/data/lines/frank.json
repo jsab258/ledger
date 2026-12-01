@@ -1080,7 +1080,7 @@
    "id": "frank.s1.landing_name.yes.03",
    "who": "frank_nowak",
    "situation": "decision.s1.landing_name",
-   "text": "Yes. Mickey's. Eleven lines, counted.",
+   "text": "Yes. From the office. Mickey's.",
    "once": "never",
    "stance": "yes",
    "not_twice_in_one_talk": true,
@@ -1088,13 +1088,7 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
-   "for": "the plain yes when he has opened the flap and read the carbon himself",
-   "when": {
-    "until_day": "tue",
-    "story": [
-     "carbon_last_line_read"
-    ]
-   }
+   "for": "the plain yes to 'Mickey's?'"
   },
   {
    "id": "frank.s1.landing_name.yes.04",
@@ -2831,7 +2825,7 @@
    "id": "frank.s1.fare_off_book.keep.01",
    "who": "frank_nowak",
    "situation": "decision.s1.fare_off_book",
-   "text": "One stop. Who's turning my pages?",
+   "text": "Who reads my book after me?",
    "once": "never",
    "stance": "keep",
    "not_twice_in_one_talk": true,
@@ -2840,7 +2834,7 @@
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
    "for": "keeps the fare talking",
-   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Who reads my book, then?)"
+   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Who reads my book, then?); the rewrite read less clearly (review should-fix 6), so a clearer line replaced it"
   },
   {
    "id": "frank.s1.fare_off_book.keep.02",
@@ -3747,11 +3741,11 @@
    "id": "frank.s1.debt_julie.terms.01",
    "who": "frank_nowak",
    "situation": "decision.s1.debt_julie",
-   "text": "Two pound a Friday. Four Fridays.",
+   "text": "Two a Friday, four Fridays, odd pound after.",
    "once": "never",
    "stance": "terms",
    "not_twice_in_one_talk": true,
-   "words": 6,
+   "words": 8,
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
@@ -4883,16 +4877,16 @@
    "id": "frank.s1.two_minutes.yes.01",
    "who": "frank_nowak",
    "situation": "decision.s1.two_minutes",
-   "text": "Yes. Two telephones, one Pauline. Mine.",
+   "text": "Yes. Give it here. Mickey's.",
    "once": "never",
    "stance": "yes",
    "not_twice_in_one_talk": true,
-   "words": 6,
+   "words": 5,
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts-w1b/frank-decisions-stage1.json (job w1b, 1 Dec 2026)",
    "stage1": true,
    "for": "takes the telephone",
-   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Yes. Give it here.)"
+   "rewritten": "w1b reader check: scored 3 of 5, rewritten once by Fable 5.2 (was: Yes. Give it here.); the rewrite read less clearly (review should-fix 6), so a clearer line replaced it"
   },
   {
    "id": "frank.s1.two_minutes.yes.02",
@@ -6067,11 +6061,11 @@
    "id": "frank.s1.act_insult.insult.02",
    "who": "frank_nowak",
    "situation": "act.insult",
-   "text": "{person} said you'd fold. He counted right.",
+   "text": "{person} said you'd fold. Counted right.",
    "once": "never",
    "stance": "insult",
    "not_twice_in_one_talk": true,
-   "words": 7,
+   "words": 6,
    "tokens": [
     "{person}"
    ],

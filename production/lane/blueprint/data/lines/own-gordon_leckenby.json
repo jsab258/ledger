@@ -296,7 +296,10 @@
      "owner"
     ]
    },
-   "for": "the returned parcel he holds (D15), once he has been to the landing twice"
+   "for": "the returned parcel he holds (D15), once he has been to the landing twice",
+   "when": {
+    "from_week": 2
+   }
   },
   {
    "id": "gordon_leckenby.s1.ask.02",

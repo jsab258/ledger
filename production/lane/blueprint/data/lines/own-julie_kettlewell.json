@@ -117,7 +117,12 @@
     ],
     "deed": "threat"
    },
-   "for": "after he took what was in her purse for the nine"
+   "for": "after he took what was in her purse for the nine",
+   "when": {
+    "path": [
+     "julie_purse_taken"
+    ]
+   }
   },
   {
    "id": "julie_kettlewell.s1.greeting_regard_appearance.01",

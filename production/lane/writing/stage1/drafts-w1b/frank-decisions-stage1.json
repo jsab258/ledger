@@ -683,14 +683,8 @@
    "who": "frank_nowak",
    "situation": "decision.s1.landing_name",
    "stance": "yes",
-   "text": "Yes. Mickey's. Eleven lines, counted.",
-   "when": {
-    "until_day": "tue",
-    "story": [
-     "carbon_last_line_read"
-    ]
-   },
-   "for": "the plain yes when he has opened the flap and read the carbon himself"
+   "text": "Yes. From the office. Mickey's.",
+   "for": "the plain yes to 'Mickey's?'"
   },
   {
    "who": "frank_nowak",
@@ -1676,7 +1670,7 @@
    "who": "frank_nowak",
    "situation": "decision.s1.fare_off_book",
    "stance": "keep",
-   "text": "One stop. Who's turning my pages?",
+   "text": "Who reads my book after me?",
    "for": "keeps the fare talking"
   },
   {
@@ -2142,7 +2136,7 @@
    "who": "frank_nowak",
    "situation": "decision.s1.debt_julie",
    "stance": "terms",
-   "text": "Two pound a Friday. Four Fridays.",
+   "text": "Two a Friday, four Fridays, odd pound after.",
    "for": "sets terms with their sum"
   },
   {
@@ -2746,7 +2740,7 @@
    "who": "frank_nowak",
    "situation": "decision.s1.two_minutes",
    "stance": "yes",
-   "text": "Yes. Two telephones, one Pauline. Mine.",
+   "text": "Yes. Give it here. Mickey's.",
    "for": "takes the telephone"
   },
   {
@@ -3449,7 +3443,7 @@
    "who": "frank_nowak",
    "situation": "act.insult",
    "stance": "insult",
-   "text": "{person} said you'd fold. He counted right.",
+   "text": "{person} said you'd fold. Counted right.",
    "tokens": [
     "{person}"
    ],

@@ -1,5 +1,5 @@
-# Job w1 state (1 Dec 2026)
+# Writing lane stage 1 state (1 Dec 2026)
 
-Done and pushed: stage 1's lines (1,698 new: 623 own, 215 story, 720 street, 140 fares), the blind reader check and one rewrite of the weakest, the screen and data checks, the fresh review PASS on its second re-check. Evidence: WRITING-STAGE1-2026-12.md.
+Job w1 (1,698 lines) and job w1b (stage 1's leftovers) are done and pushed. w1b: the Ledger's envelope night, letters of days 1 to 3 checked, Frank's lines for 33 decisions and 13 acts, the said-to-face bank (268), and the line condition field "when" with its checks; fresh review PASS on the second re-check. Evidence: WRITING-STAGE1-2026-12.md and WRITING-STAGE1B-2026-12.md; reviews REVIEW.md and REVIEW-W1B.md.
 
-To resume (a next job): section 4 of the evidence file, in order: (1) the Ledger's texts for stage 1's beats re-worded from the prototype's first night to the lane's scenes, and the letters of days 1 to 3 checked against scenes 01 to 04; (2) Frank's suggested lines for stage 1's decisions and N02's acts; (3) the said-to-face bank by deed kind. Merge with merge_stage1.py (idempotent) and screen with screen_stage1.py.
+To resume (a next job): stage 2's writing (WRITING-STAGE1B section 1's "left for stage 2" list and the 282 own lines for later rungs), the open points in WRITING-STAGE1B's top (6 "before" conditions the field cannot say, 10 Ledger TO CHECK points, check_wave2 not yet reading the "when" records nested in ledger-texts.json and letters-and-print.json), and the source disagreements in its section 8 for the keeper. Merge w1's drafts with merge_stage1.py and w1b's with merge_w1b.py (both idempotent); screen with screen_stage1.py; validate with blueprint/data/tools/validate_data.py.

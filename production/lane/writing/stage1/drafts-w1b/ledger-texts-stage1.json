@@ -356,6 +356,9 @@
       "when": {
        "story": [
         "envelope_down"
+       ],
+       "path": [
+        "carry_by_frank"
        ]
       }
      },
@@ -367,6 +370,9 @@
       "when": {
        "story": [
         "envelope_down"
+       ],
+       "path": [
+        "carry_by_frank"
        ]
       }
      },
@@ -378,6 +384,9 @@
       "when": {
        "story": [
         "envelope_down"
+       ],
+       "path": [
+        "carry_by_frank"
        ]
       }
      },
@@ -403,6 +412,9 @@
       "when": {
        "story": [
         "envelope_down"
+       ],
+       "path": [
+        "carry_by_frank"
        ]
       }
      },
@@ -414,6 +426,9 @@
       "when": {
        "story": [
         "envelope_down"
+       ],
+       "path": [
+        "carry_by_frank"
        ]
       }
      },
@@ -1068,7 +1083,7 @@
    "new": {
     "id": "db_cash_introduced",
     "event_type": "cash_introduced",
-    "line_template": "Sheila wrote it in the cash book: \"New management, cash introduced, \u00a323.50.\" She slid the money back.",
+    "line_template": "Sheila wrote it in the cash book: \"New management, cash introduced, £23.50.\" She slid the money back.",
     "struck_through_reason": null,
     "kept_words": [
      {
@@ -1079,7 +1094,7 @@
     ],
     "src": "story/paper/scenes 01 with its Frank-written version (the cash book; What the town remembers)"
    },
-   "agrees_with": "scene 01: 'New management, cash introduced, \u00a323.50'; Sheila: 'Somebody always asks what a man started with.'",
+   "agrees_with": "scene 01: 'New management, cash introduced, £23.50'; Sheila: 'Somebody always asks what a man started with.'",
    "why": "new entry: the first line of week one, which he watches her write"
   },
   {

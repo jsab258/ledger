@@ -5603,6 +5603,9 @@
      "when": {
       "story": [
        "envelope_down"
+      ],
+      "path": [
+       "carry_by_frank"
       ]
      }
     },
@@ -5614,6 +5617,9 @@
      "when": {
       "story": [
        "envelope_down"
+      ],
+      "path": [
+       "carry_by_frank"
       ]
      }
     },
@@ -5625,6 +5631,9 @@
      "when": {
       "story": [
        "envelope_down"
+      ],
+      "path": [
+       "carry_by_frank"
       ]
      }
     },
@@ -5650,6 +5659,9 @@
      "when": {
       "story": [
        "envelope_down"
+      ],
+      "path": [
+       "carry_by_frank"
       ]
      }
     },
@@ -5661,6 +5673,9 @@
      "when": {
       "story": [
        "envelope_down"
+      ],
+      "path": [
+       "carry_by_frank"
       ]
      }
     },

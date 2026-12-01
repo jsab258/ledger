@@ -332,7 +332,7 @@
    "when": {
     "from_day": "tue",
     "story": [
-     "envelope_down"
+     "carbon_at_landing"
     ]
    }
   },
@@ -350,7 +350,7 @@
    "when": {
     "from_day": "wed",
     "story": [
-     "envelope_down"
+     "carbon_at_landing"
     ]
    }
   },

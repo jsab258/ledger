@@ -747,7 +747,7 @@
  "story_states": [
   {
    "id": "envelope_down",
-   "means": "Monday night's envelope reached the old firm's man at the landing, carried by Frank or by a go-between",
+   "means": "Monday night's envelope reached the old firm's man at the landing, carried by Frank or by a go-between; never set by Ron walking down Frank's refusal (ask_refused)",
    "set_by": "scene 03 (S03, the envelope at the landing), night one; set when the man takes the envelope"
   },
   {
@@ -874,6 +874,11 @@
    "id": "victim_in_infirmary",
    "means": "the person Frank's car knocked down was taken to the Infirmary, where Father Walsh sees them on his sick calls",
    "set_by": "the car rule (canon; S20) when Frank stops to help or an ambulance comes (job w1b)"
+  },
+  {
+   "id": "carbon_at_landing",
+   "means": "Monday night's carbon was read at the landing and the van went: set when the envelope reaches the man, and also when Ron walks Frank's no down (scene 03: 'van and all')",
+   "set_by": "scene 03, either way the landing is met (job w1b re-check)"
   }
  ],
  "paths": [
@@ -915,7 +920,7 @@
   {
    "id": "carry_by_ron",
    "means": "Ron carried the envelope down in Frank's place",
-   "set_by": "cards 3 and 9 go-between route, or S03's fallback after a no (Ron walks it down alone)"
+   "set_by": "cards 3 and 9, the go-between route (Ron carries for Frank). Not set when Ron walks down Frank's no (that is ask_refused, which never sets envelope_down; scene 03: 'they're done with us')"
   },
   {
    "id": "carry_by_kevin",
@@ -1146,6 +1151,11 @@
    "id": "bluff_ron",
    "means": "he told Lee that Ron was round the corner when Ron was at the rank",
    "set_by": "N03 (job w1b)"
+  },
+  {
+   "id": "julie_purse_taken",
+   "means": "Frank took what was in Julie Kettlewell's purse for her nine pounds",
+   "set_by": "debt book, Julie at her door (debt_julie, take) (job w1b review)"
   }
  ],
  "when_note": "A line's \"when\" (lines/README.md) names story states and paths from these two lists; every key of it must hold (story and path are all-of lists). Added by job w1b, 1 Dec 2026 (production/lane/writing/stage1/drafts-w1b/CONDITION-FIELD.md)."

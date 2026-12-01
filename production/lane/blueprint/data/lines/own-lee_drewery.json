@@ -155,7 +155,12 @@
     ],
     "deed": "fight"
    },
-   "for": "the day after Frank put him down; his marks showing"
+   "for": "the day after Frank put him down; his marks showing",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   }
   },
   {
    "id": "lee_drewery.s1.greeting_regard_appearance.01",
