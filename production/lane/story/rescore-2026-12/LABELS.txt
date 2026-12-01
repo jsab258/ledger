@@ -1,4 +1,4 @@
-Letters per reader (fresh order, seed 20261201). LEDGER is the story as it stands on 1 Dec 2026 (summary/S-LEDGER-2026-12.md); the eight others are the 21 Nov reader check's disguised summaries.
-reader 1: A=LAN, B=LEDGER, C=RDR2, D=SD, E=HIT, F=WDL, G=GTAV, H=KCD2, J=G4
-reader 2: A=SD, B=HIT, C=WDL, D=GTAV, E=LEDGER, F=RDR2, G=LAN, H=G4, J=KCD2
-reader 3: A=RDR2, B=GTAV, C=KCD2, D=LAN, E=HIT, F=LEDGER, G=WDL, H=G4, J=SD
+Round 2 (the official round): letters per reader, seed 20261202. LEDGER is summary/S-LEDGER-2026-12.md as corrected after the fresh review; the eight others are the 21 Nov reader check's disguised summaries. Round 1 (readers 1 to 3, the uncorrected summary) is in round1/.
+reader 4: A=KCD2, B=WDL, C=LEDGER, D=LAN, E=GTAV, F=HIT, G=RDR2, H=SD, J=G4
+reader 5: A=GTAV, B=HIT, C=WDL, D=G4, E=LEDGER, F=LAN, G=KCD2, H=SD, J=RDR2
+reader 6: A=HIT, B=LAN, C=KCD2, D=WDL, E=LEDGER, F=RDR2, G=SD, H=GTAV, J=G4
