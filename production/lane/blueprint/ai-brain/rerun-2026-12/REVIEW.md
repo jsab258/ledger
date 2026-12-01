@@ -169,3 +169,33 @@ All of these were recomputed from the response files and applied.json, not read 
 - The conclusion respects canon: keep the Rules mode, because the Core decides every outcome the player feels.
 - It respects his open question of 24 Nov in RULINGS: the design stays until he decides, and gossip stays on the rules. It leaves the choice to him in one line, with a recommendation, and asks nothing else.
 - Dropping V5 follows the 24 Nov ruling the blueprint quotes (advisors 371 and 372), which the brief says to treat as his.
+
+## Re-check
+
+1 Dec 2026 (night job), a second fresh Opus 5.5 reviewer. Clean shallow clone of lane-2026-11 at 4231f725; canon.md and RULINGS.md read on wip (read only, FETCH_HEAD).
+
+Verdict: FAIL, one must-fix remains (must-fix 2, partly settled: one of V2's two "words outrun" cases is a keyword false positive). Everything else is settled or recorded with a sound reason.
+
+Stage re-run: base, encounters, apply and report from the clean clone, then again with PYTHONHASHSEED=1 and 77. git status clean each time: applied.json and metrics.json reproduce byte for byte. Printed counts as before (encounters 300, applied 360, sorter items 47, slips M05 turn 5 and M12 turn 5). Nothing in batches/, responses/ or transcripts/ changed in the settlement commit.
+
+Numbers checked against the outputs (recomputed by hand from the judge files, reask and replay files and applied.json, not read from metrics.json alone): faults per judge, without the mismatch, on the old kinds and on the old kinds without the mismatch (V1 4/16, 2/11, 4/14, 2/9; V2 2/5, 2/5, 1/3, 1/3; V2G 2/6, 2/3, 1/4, 1/1; V2A 4/14, 2/9, 4/12, 2/7; V3 1/4, 1/4, 0/0, 0/0; V4 8/8, 8/8, 6/5, 6/5); encounters faulted by both; re-asks in full and on open moments (V2 talker 44 of 75, flip 4, more than one action 7: M01, M02, M03, M04, M06, M09, M10; V2G talker 53 of 75, open 33 of 40, 2 and 2; V2 honest 18 of 60, 2, 4; V2G honest 19 of 60, open 7 of 32, 2, 5); parts (V3 5, V4 3); V4 bargains 15; V3 retellable 35 against V1's 30. All match the table and text.
+
+Must-fixes:
+1. Settled. Judge 2's eleven V1 faults without the mismatch are exactly shortfall 4's seven (M06 honest, racketeer and breaker; M09 breaker; M03, M11 and M14 racketeer) plus the four now named (M01 racketeer, M02 breaker, M07 breaker, M11 breaker); judge 1's two are M06 and M09 breaker. The recommendation now says V1 has more faults than V2, V2G and V3 on judge 2.
+2. Partly settled, still must-fix. The new apply test is right in kind: all twelve former V3 and V4 cases carry out the fact the reply names and now score 0, and V1 has no keyword case. But of V2's two remaining cases, V2|M11|breaker is a refusal whose only match is "It's kept safe. That's all today.", the adjective, not the office safe, so no grant fact is given. The genuine cases are V2|M03|racketeer (a bargain naming the warehouse) and V2G|M11|breaker ("Safe. Office. Locked."). Fix: in the table row, the V2G point ("V2: twice") and the recommendation's claim-check line, say V2 1 and V2G 1 against V1 0 (the keyword test scores 2 for V2, one a false match on "safe"), and keep "small numbers". The conclusion (the claim check is needed wherever the model picks inside a set) still stands on two cases.
+3. Settled. The paragraph under the table states the old and new counting, and the new row is computed by stage_report from the four old kinds; my counts agree.
+4. Settled. The allowed-set thresholds (marked as carried over from 24 Nov), the week-one rung, the bigger asks' bands and Garbutt's price are listed and match allowed_set(), FV and BIGGER. The 0.1 weight used for M03's information sold and M15's favour is 1.7.2's own "lawful favour 0.1", so it needs no row.
+5. Settled. The sentence now gives both counts (4 flipping, 7 with more than one action), and the report stage computes both.
+
+Should-fixes:
+1. Settled. V2G's open-moment re-ask figures are computed and given beside the totals.
+2. Settled as recorded. The note cites the deeds-against-justice row; the run keeps 0.7. I re-ran base and encounters with 0.5 for M01 and M05 in a scratch copy: no action and no allowed set changed, only the M01 breaker margin (-0.747 to -0.639) in every variant, as claimed.
+3. Settled as recorded. M15's style-label reading is listed as a harness shortcut.
+4. Settled, with a nit: the note lists the parts as V1's and V2A's M01 racketeer and V3's and V4's, but V2G also has one (V2G|M01|racketeer, a guarded moment, the rules' part). Add it when the text is next touched.
+5. Settled. The row names the three keyword moments.
+6. Settled. Shortfall 4 now counts 2 of judge 1's and 7 of judge 2's faults, which my counts confirm.
+7. Settled. CR-12 is listed as cited but not applied.
+8. Settled. The note says the helper procedure rests on the night job's record, with what the files show.
+9. Settled. "His to decide" says a Propose mode could only be a test arm in the loops, never the shipped game, unless canon changes.
+
+Canon and his rulings: the recommendation (keep the Rules mode only; Propose at most a test arm, recommended no) respects canon's moat, headed "(unchangeable)" on wip ("Deterministic Core decides every outcome the player feels. LLMs classify, never adjudicate."), and his open question of 24 Nov in RULINGS (the design stays until he decides; the main cast's gossip stays on the rules). It asks him one line with a recommendation. House rules: no em-dashes, no italics, British spelling in the changed text.
