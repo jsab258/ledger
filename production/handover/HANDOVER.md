@@ -2,11 +2,12 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-01 14:07 (the hourly run; the gate said GO, last Stopped 13:53)
+**Started:** 2026-12-01 14:22 (the hourly run; the gate said GO, last Stopped 14:14)
 
-**Next due:** the hourly start. Row 2026-12-01-1338-hourly (76% at 13:35, stop at 85%); next row due by 14:40. Page read 13:34: verdicts after 2026-11-30T21:08 UTC none; Page read 14:10: verdicts none new; advisor 423 (gunfight pass, his yes 13:56) recorded as the order's waiting-list item 13 and in DECISIONS 14:12, ack 2026-12-01-1412-423 at 14:12+01:00; open items none. Space 13:37: C 73.2 GB, F 22.1 GB. Morning pictures for 1 Dec are in.
-**Uncommitted:** nothing of this session's (advisor 423's record committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-01 14:14 (run 14:07: advisor 423 recorded to the waiting list; verdicts none new; nothing on the order can move before Wed 2 Dec and no fallback work over 75%, so stopped with history UNDER; next row due by 14:40)
+**Next due:** 2026-12-02 07:00 quiet spell (advisor 424, his yes 14:08: check-ins once an hour; the gate lets one page check start each 55 minutes, each writing the hourly row; work next due: morning pictures by 07:30, n30-2 by Wed 12:00, DAILY-2026-12-02 by 19:00)
+**Row due:** hourly. Row 2026-12-01-1430-hourly (80% at 14:22, stop at 85%). Page read 14:25: verdicts after 2026-12-01T13:10 UTC none; advisors 424 and 425 acted on (DECISIONS 14:25; waiting items 14, 15), ack 2026-12-01-1430-424-425 at 14:25+01:00; open items none. Space 14:24: C 73.0 GB, F 22.1 GB. Morning pictures for 1 Dec are in.
+**Uncommitted:** nothing of this session's (advisors 424 and 425's records committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-01 14:26 (run 14:22: advisors 424 and 425 acted on: hourly check-ins held by the quiet-spell Next due line since the schedule cannot be changed from a run; waiting items 14 and 15; verdicts none new; history UNDER; nothing on the order moves before Wed 2 Dec and no fallback work over 75%)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -34,10 +35,10 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
 ## Done (30 Nov to 1 Dec)
-- 30 Nov: order adopted 14:09; n30-1, n30-3, n30-4, n30-6 DONE; n30-5 job 2 DONE (ranking US$0.11, thirteen new details in CATALOGUE's next tier); n30-2's deciding rows written at the finish line (advisor 417; step length about 0.78 m). Details in DECISIONS 18:58 to 22:23.
-- 1 Dec 07:09-07:15: advisor 418 acted on: his four picks of 30 Nov into RULINGS, canon's Danby a friend, enforcer keys repointed (DECISIONS 07:12).
-- 1 Dec 12:23-12:33: advisor 420: his pass-mark pick (strict under 5% on fresh blind questions, lenient beside) and verb book into RULINGS (cap held: 21 Nov story-bar line, stopped drape methods, parts tree's enforcer words dropped); his overnight picks, 10b's points, Frank Stathers kept (replaces 408/416(3)) in DECISIONS; stage 1's one-shot after the Mon 7 Dec 13:00 reset in NOW; enforcer notes added. 419(2) closed by the advisor.
+- 30 Nov: n30-1, n30-3, n30-4, n30-6 and n30-5 job 2 DONE; n30-2's rows written (DECISIONS 18:58 to 22:23).
+- 1 Dec: advisors 418 (DECISIONS 07:12) and 420 (DECISIONS 12:30; stage 1's one-shot after the Mon 7 Dec 13:00 reset, in NOW) acted on.
 - 1 Dec 13:32-13:42: n30-5 DAILY for 1 Dec (production/research/token-audit/DAILY-2026-12-01.md), the order's waiting list item 12 (cheaper waiting runs), row 13:38; pushed 19d6b4bfd.
+- 1 Dec 14:22-14:26: advisors 424 and 425: the schedule change was refused in a scheduled run (needs a person), so the hourly pace is held by the quiet-spell Next due line; keep writing a dated "quiet" Next due line at every stop while nothing is due sooner. Gun range lab (on stage 1's code) and the unread-source list are waiting items 14 and 15.
 - 1 Dec 11:40-11:55: advisor 419: stop raised to 85% (RULINGS, RULINGS-ENFORCED, pace_line, fresh_gate; self-tests pass); FPS page read refused again (error passed on, 419 says stop there); research re-reads written, ten notes and two indexes in production/research/lane-rereads-2026-12-01/ (fetch digests only; SI 1985/1800, Code C 1985 and pre-1991 texts still unreached); NOW.md lists every open item. Ack 2026-12-01-1150-419.
 
 ## In flight
