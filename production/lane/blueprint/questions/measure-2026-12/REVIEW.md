@@ -202,3 +202,38 @@ The changed mends against canon, RULINGS and his decisions:
 - M10 keeps canon's "no cruelty as spectacle" and stays pending his word under violence and menace.
 - The written pointers add no rule.
 - No em-dashes, italics or American spellings in the changed lines, and the content rule is kept.
+
+## Third check
+
+Verdict: PASS. Must-fixes A and B are settled, every residue is settled, and the pass line as reported is honest. Only nits remain, listed at the end; none changes a count or a result.
+
+Checker: Opus 5.5, a fresh session that had seen none of the work, 1 Dec 2026. I read this review, MEASURE-2026-12.md (all of it, section 10's second settlement closely), STATE.md, MENDS.md, step3/SIX-STYLES.md, step4/COMBINATION-TESTS.md, step5/PAPER-CHAOS.md, RECONCILED.csv, DESIGN-QUEUE.md, reviews/CHAOS-REGRESSION-2026-12.md, the diff from 599c8e1b to 04ca6e31, and the blueprint parts the changed lines cite (RT2-04, RT-01, RT2-18, C-340 in BLUEPRINT-11, 1.3.7's M10 line, CS-22, G18, G19's pointer). I read canon.md and RULINGS.md from wip read-only. No web reads.
+
+Recomputed from the files by script:
+- Six playthroughs: 15, 17, 16, 16, 15 and 13 steps, 92 in all; G only at the talker's step 17 and the schemer's step 4; each seam row re-played to H. 90 H and 2 G, as reported.
+- Combination tests: test 1's second trace 17 H and 2 G of 19, test 2's 20 H and 2 G of 22, no X (special case) mark in either trace.
+- Step 5: 105 scheme rows plus 6 re-traced rows; 6 fails (seams 10, 11, 11, 11, 12, 12); pass after mending 15, 14, 15, 15, 15, 15, 15, which is 104.
+- Regression table: exactly 14 MEASURE rows (C1 to C6, P7 to P9, X01 to X03, X05, X06); no X04 and no gas row.
+- RECONCILED.csv: 22 strict missing (16 loops, 5 rule now, 1 story lane); 631 strict shortfalls, 247 rule now; by first rule named, G15 18, G10 17, G13 16 (with "G13 rule 4" merged), G01 5, G04 5, and the listed rules plus those below five sum to 247.
+
+Points:
+- A, brute step 16 and its close: settled. The step no longer fails the business. It reads the business as standing by RT2-04's three terms: the licence stands (C-340: a suspension at most a fortnight, never a revocation; RT2-18: never lost for good), car two on the board (RT2-06), and the books hold (RT-01 grades from the book against the wash limit; the trace pushes no wash, and Sheila never washes over the safe amount unasked, 2.7.3). No friend holds, so RT2-04 gives the Kingdom's plainer turn on both branches. No unsupported cause is left.
+- A, summary: settled. SIX-STYLES' summary reads "brute (the Kingdom's plainer turn, both remand branches)", and the run's counts (16 steps, 16 H) stand.
+- B, X-K03 reopened and routed: settled. PAPER-CHAOS marks it "open: seam 12b, item 10b", and DESIGN-QUEUE's 10b row names gas in a home (X-K03, seam 12b) with its research row.
+- B, 104 of 105: settled. Step 5, MEASURE section 6, STATE.md and the step 5 summary table all read 104 after mending. No "105 of 105" remains for this measure anywhere in the repository.
+- B, M10's text: settled. 1.3.7's line now covers only what is swallowed, and breathing harm only as G18's smoke where a fire burns (CS-22). It says gas in a home is not modelled here. It no longer claims anything G18 does not cover.
+- Residue, the loops' missing rows: settled. 16 in sections 2.3, 8 and 10 and in the 10b row; no 18 is left, and the CSV gives 16.
+- Residue, G13: settled. 16 on the stated reading, and the list is now consistent with that reading.
+- Residue, the research row for the gas fact: settled. It sits in MEASURE section 8 and inside the 10b queue row (1990 mains gas, natural gas throughout, read at source), marked unverified. There is no separate research-list file, so the 10b row is its home.
+- Residue, the schemer's close reason: settled. Step 15 now gives RT2-04's own term: Danny's name given to Ellis at five, and the best turn needs nobody given to Ellis.
+- Residue, the brute trial timing: settled. Step 13 says the trial may fall at or before the books' opening, that rule 20 carries his choice either way, and that a guilty verdict leaves an appeal (his ruling of 25 Nov).
+- Pass line: honest. Both combination tests pass with no special case on the mended rules, and the six playthroughs run without a break. Section 1 says the patient run rests on M7, which is pending his word. The miss rate is reported as missing its target.
+- Canon and RULINGS on wip: no new contradiction. The brute's close is one of canon's three. Leaving gas in a home open as a seam for 10b keeps the real-world agency pillar's question open rather than answering it against the pillar. M10 still keeps "no cruelty as spectacle" and stays pending his word. The licence lines agree with RULINGS' "the bank takes parts, each recoverable, never the firm".
+- Style: no em-dashes, italics or American spellings in the changed lines.
+
+Nits (no fix needed for this item):
+- MEASURE section 10 keeps should-fixes 8 and 11 in their first wording ("fire and explosion risk by G18"; "both remand branches to Burn Both"; "the talker and Terry hold one of his rackets"), corrected only by the closing line "Should-fixes 8 and 11 read as amended here". Editing those two lines in place would be cleaner.
+- G19's pointer still says "harm by what is swallowed or breathed", and 1.3.7's M10 header still lists X-K03 among its seams. The body is clear, so nothing turns on it.
+- "31 rules below five" is 30 if RECONCILED's two spellings "L5 (R18)" and "L5 (R18" are one rule.
+- PAPER-CHAOS's closing prose says "Three seams" while its table says "4 seams" (counting 12b), and calls X-K03 "expected all H" though it has no regression row.
+- M7's text in BLUEPRINT-03 and SIX-STYLES still says "RT2-04 and 3.1.4", while MENDS now names RT2-04 alone.
