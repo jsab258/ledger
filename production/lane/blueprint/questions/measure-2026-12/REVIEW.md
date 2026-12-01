@@ -1,0 +1,152 @@
+# Item 10, the measure: fresh review (step 7)
+
+Verdict: FAIL, with three must-fixes. All three are small: a wrong step count in test 1, a wrong lenient owner column, and one playthrough whose steps 10 to 12 do not follow from the rules they cite. None of them changes the headline result. The pass line still holds on the mended rules, and the miss rate still misses its target.
+
+Reviewer: Opus 5.5, a fresh session that had seen none of the author's work, 1 Dec 2026. I read MEASURE-2026-12.md, STATE.md, MENDS.md, step3/SIX-STYLES.md, step4/COMBINATION-TESTS.md, step5/PAPER-CHAOS.md (its summary and fail rows), step1/JUDGE-BRIEF.md, every step 1 and step 2 CSV, the brief Q10-the-measure.md, the twelve mends as written into the chapters (commit 27e2685b), and the blueprint at 8bd8bdc0 for the parts the traces and the sampled judgements cite. I read canon.md and RULINGS.md from wip read-only, and JAFAR-DECISIONS-28-29-NOV.md. I made no web reads.
+
+## What I checked and found sound
+
+- Counts recomputed from the CSVs by script. These all match the file: the 1,165 total; strict 513 well, 21 out, 598 partly, 22 missing, 11 contradictory; lenient 692 well, 37 out, 429 partly, 7 missing; 948 agreed and 217 split; the strict owners (247, 165, 100, 66, 48, 5); the 137 rows both judges call short and "rule now"; the moves from the old verdict; the split by source file; and every judge verdict copied into RECONCILED.csv. One row, K4-09 (out against well), is ordered with "out" as the worse verdict, which changes no count.
+- Step 2 recomputed: judge a 32 well and 8 partly, judge b 29 well and 11 partly. Any shortfall: 13. Strict: 11. Lenient: 6. The ids are as listed, and 27.5% and 15% are right on the stated definitions.
+- Step 5 summary: 105 distinct schemes, 6 fails on seams 10 to 12, 99 passed before mending. Fifteen MEASURE rows are in CHAOS-REGRESSION-2026-12.md.
+- The six playthroughs' totals: 92 steps, 90 H and 2 G, per run as tabled. Test 2's re-trace: 20 H and 2 G of 22.
+- The seams are real at 8bd8bdc0. Each trace calls something a seam, and the old text bears it out:
+  - 3.2.8 rule 1 defines courting only between Frank and one woman.
+  - G14 rule 5's suspicion is for keys only.
+  - BLUEPRINT-12 decisions row 3 has no shape.
+  - 2.5.4's street on edge needs three deeds on one street in two days, and 2.1.1's held cause covered only the missing and the dead.
+  - CS-27's "cases that touch" covers only a death or a missing person.
+  - 2.10.6's second "avenges if he holds a name", with no line for a second who was party to the fall.
+  - 6.2 point 7 offers amounts "up to what he carries".
+  - 3.1.7 rule 4 played a lapsed card's state only "where that person is gone".
+  - RT2-04 reads "business" as the firm alone.
+- Test 2 depends on Craig Fewson's greed. His data (people/craig_fewson.json) gives greed 0.7, so the branch where he offers terms is right under M6.
+- His decision 30 is kept. The chair still passes to the named second, and M6 only says whom that second may hold as a name.
+- Test 2 step 8 relies on 2.6.3's identification line. The line exists (album, parade, street identification).
+- No special case in either test or in any run. M4, M5 and M12 are shaped by the robbery case, but each is written for every harm or case of its kind, and each names its law and rules.
+- M7 and M10 are rightly carried as his: M7 touches the endings, and M10 adds a new kind of killing, which falls under violence and menace. Section 9 lists both, with his ruling of 30 Nov on 10b.
+- The canon line on Danby is rightly sent to the PC builder (13b), not edited here.
+- No em-dashes in MEASURE-2026-12.md, MENDS.md or the step files. British spelling. The content rule is kept in the traces: a date, never anything sexual; nothing of alcohol, gambling or children.
+- The brief's steps 1 to 6 were each done and are honestly reported. This includes the imperfect blinding, the judges who did not read canon on wip, the paper-only limits, and the fact that the session had no Agent tool. The pass line is applied as the brief states it: tests and playthroughs, with the miss rate reported either way. Shortfalls come first.
+
+## The 20 sampled judgements
+
+I picked 20 across all eleven batches and step 2, and checked each strict verdict, owner and rule against the blueprint at 8bd8bdc0:
+
+- Step 1: N-GTA03 and N-SPE32 (B01), N-ROL18 (B02), N-STR48 (B03), N-NOV14 and N-ACC16 (B04), N-EXP35 and W-Q058 (B05), W-Q170 (B06), K1-09 (B07), B5-A1-06 and B4-A2-06 (B08), B5-A3-04 (B09), WG-PT22 and WG-HB01 (B10), WG-PC08 and WG-CH24 (B11).
+- Step 2: BQ02, BQ05 and BQ14.
+
+All 20 strict verdicts stand against the blueprint. Some examples:
+- N-SPE32 partly: no rule disciplines or moves an officer.
+- N-ROL18 and K1-09 partly, data: the label table L01 to L21 has no row for refusing a bribe or for an insult.
+- W-Q058 contradictory: 1.2.9's standard says a respray "clears the police's noted plate", against G13 rule 4's "never a tie already made". Judge b's well is too kind, and the strict count is right to take a.
+- B5-A1-06 well: G13 rule 4 and B.1 say notes are never traced.
+- BQ05 partly: no act or door state for nailing a door shut.
+
+One owner is arguable: N-EXP35 (a loft of old dispatch books). The strict owner is "story lane", taken from judge a. Judge b's "loops" fits his ruling of 24 Nov better (content gaps go to the loops). See should-fix 2.
+
+## Must-fix
+
+1. Test 1's second-trace count is wrong.
+   - Where: step4/COMBINATION-TESTS.md, the line under the second trace of test 1 ("16 H and 3 G of 19"), and MEASURE-2026-12.md section 1 ("the paid woman's lure is 16 H and 3 G of 19 steps").
+   - Evidence: the 19 rows mark G only at steps 1 and 16. Every other row is H, which gives 17 H and 2 G.
+   - Fix: write 17 H and 2 G in both places. If a third G was meant (step 5 or step 14, say), mark it in the table instead.
+
+2. The lenient owner column in section 2.2 does not follow the stated method.
+   - Where: MEASURE-2026-12.md section 2.2, the owner table's "Lenient" column (161, 125, 68, 53, 26, 3).
+   - Evidence: section 2.1 says "the owner and rule come from the judge whose verdict was taken". The printed column instead counts RECONCILED.csv's owner field, which holds the strict judge's owner, over the 436 lenient shortfalls. Taking the owner from the judge whose lenient verdict was used (judge a's owner on agreeing rows, as RECONCILED does) gives: rule now 157, loops 124, data 70, story lane 55, measure 27, him 3.
+   - Fix: print those numbers, or restate the method for the lenient column so the printed numbers follow from it.
+
+3. The patient run's steps 10 to 12 do not follow from the rules they cite.
+   - Where: step3/SIX-STYLES.md, run 6, steps 6 and 10 to 12.
+   - Evidence, the Fridays:
+     - Step 10 has the licence off a fortnight, back on Friday 30 November. C-340, as closed by item 7, makes a suspension last at most a fortnight, until the hearing.
+     - Step 11 then has "three missed loan Fridays while the licence is off", the third miss being what lets the bank take its security (2.7.11: one letter, two letters, then the security taken).
+     - A suspension of at most a fortnight ending on 30 Nov covers at most the Fridays of 16 and 23 November. The third miss needs a cause the trace does not give.
+   - Evidence, the security:
+     - 2.7.11 says the loan names its security when it is signed. Step 6 names none.
+     - Step 12 says Frank "still holds the grocer's lease through the nominee". If the loan paid for that lease, the bank has just taken it.
+   - Fix: replay steps 6 and 10 to 12.
+     - Name the loan's security.
+     - Give the third missed Friday its cause by a rule (for example, the book short after the suspension), or fewer missed Fridays and the bank's letters only.
+     - Then check that seam 9 still arises. It should: the off-map Ironside share alone is a holding beside the firm.
+     - Correct run 6's counts if the steps change.
+
+## Should-fix
+
+1. Rule counts in section 2.2 mix two ways of counting.
+   - Where: MEASURE-2026-12.md section 2.2, the "rule now" by-rule list.
+   - Evidence: G15 is given as 18, which counts the row "G15;R15". Read the same way, G13 is 16 (not 15), G04 is 7 (not 5) and G01 is 6 (not 5). Read as exact strings, G15 is 17.
+   - Fix: choose one reading, recount, and state it.
+
+2. The owner on agreeing rows is always judge a's, and this is not said.
+   - Where: step1/RECONCILED.csv and MEASURE section 2.1.
+   - Evidence: on 415 agreed shortfall rows the owner matches judge a every time. On 106 of them judge b gave a different owner. The owner tallies therefore carry judge a's lean (example N-EXP35).
+   - Fix: state the convention in 2.1. Better, give item 10b the 106 rows as owner-disputed.
+
+3. Section 2.3's account of the 22 missing rows is inexact.
+   - Where: MEASURE-2026-12.md section 2.3, "Four are build-level" and N-ROL02 "is recorded as out".
+   - Evidence: on the strict count N-ROL02 is missing (judge a missing, judge b out), owner "rule now", class build, and it is one of the 22. N-ACC41, N-ACC43 and N-ACC46 are class build too, though owned by the loops.
+   - Fix: say five are owned "rule now" (N-ROL02 among them, out in judge b's reading only), and that three more are class build with owner loops.
+
+4. Section 1 does not say that the patient run's pass rests on a mend still pending his word.
+   - Where: MEASURE-2026-12.md section 1.
+   - Evidence: run 6's step 13 is "H (pending his word)" on M7.
+   - Fix: one clause. If he picks a fourth ending state, the seam is mended that way instead, and the run still has no break.
+
+5. M3 adds a rule against forgiveness that no law carries.
+   - Where: BLUEPRINT-02 2.5.2, M3's line: "B.3's heaviest trusted mark with everyone who holds it (law 3: never forgiven by a head)".
+   - Evidence: law 3 (FOUNDATION A.1) says nothing of forgiveness. B.3 rule 5 forgives any mark once it is answered by amends and followed by two quiet weeks.
+   - Fix: write it as a stated exception to B.3 rule 5, with its reason (decision 3's "heaviest deed"), or drop the clause.
+
+6. M8 is not quite at parity with typed talk.
+   - Where: BLUEPRINT-06 6.2, M8's line.
+   - Evidence: the line says a pad promise "runs to any sum a typed promise could name", then caps it at five times last week's takings. RT-14 reads a typed promise at any amount. His ruling of 25 Nov (advisor 399) gives pad players typists' powers.
+   - Fix: apply the same cap to typed promises, or say that above it G03 always disbelieves the promise, whichever way it was made.
+
+7. M1's "any adult pair the rules let court" is not defined.
+   - Where: BLUEPRINT-03 3.2.8, point 16.
+   - Fix: say which pairs it means (point 2's unattached rule, a man and a woman), so the line cannot be read as widening his "women only" ruling of 25 Nov (advisor 383). That ruling and his decision 8 are read only for Frank.
+
+8. M10's gas tap may not be plausible for 1990 Britain.
+   - Where: BLUEPRINT-01 1.3.7, M10's line, and X-K03.
+   - Evidence: by 1990 British mains gas was natural gas, not the poisonous town gas of earlier decades. A gas tap's real dangers were explosion and fire, or carbon monoxide from a faulty appliance. This comes from the reviewer's own knowledge and was not checked at source.
+   - Fix: check at source, then word the gas row as fire, explosion or a fume from a faulty appliance. Canon's pillar asks what a person could plausibly do in Britain in 1990.
+
+9. Test 1 step 14 cites the wrong decision for "shown only if Frank is there".
+   - Where: step4/COMBINATION-TESTS.md, test 1 step 14.
+   - Evidence: his decision 4 (BLUEPRINT-12 row 4) is about a false rumour that gets a man beaten. Here the beating comes from a held suspicion.
+   - Fix: cite the general rule that carries off-screen harm, or say the decision is read by analogy.
+
+10. The MENDS register names places the mends never reached.
+    - Where: MENDS.md, rows M2, M3 and M11.
+    - Evidence: no line was written into FOUNDATION B.4 or B.5. BLUEPRINT-12's decisions row 3 still points only at 3.5.5 and 2.11.2.
+    - Fix: write the pointers, or correct the register. Also align MEASURE section 7's table with MENDS: M8 sits at 6.2 point 7, and M10 also has its pointer at G19.
+
+11. Two runs leave a close or a branch open.
+    - Brute run, step 13: it takes only the branch where the case collapses. The reason given ("for want of the bought constable's evidence") is unclear after step 8, where his bought constables drop him. Trace the trial branch to its close as well (his ruling of 25 Nov: a guilty verdict leaves a way back).
+    - Schemer run: its close is never named (the summary says only "by the friendships"). Name it.
+
+12. Test 1 traces only one of the two cases his question asks about.
+    - Evidence: his question names a rival or a rival boss. The trace covers only the second, Craig.
+    - Fix: one line on the boss variant (Danny's draws as data under M1; his routine always in company, so the lure meets G12 and fails more often).
+
+13. The 18 missing rows owned by the loops are kept only in RECONCILED.csv.
+    - Evidence: the brief's step 6 says "anything found missing is added to DESIGN-QUEUE.md as a row, never kept elsewhere".
+    - Fix: add a pointer row, or a line under item 10b naming where the loops' share is kept.
+
+14. A small slip in STATE.md.
+    - Evidence: the sampling rule in STATE.md ("every 58th row from row 1") gives 21 rows, not 20.
+    - Fix: none needed for this review. Noted only.
+
+## Mends against canon, his rulings and his decisions
+
+None of M1 to M12 contradicts canon.md or RULINGS.md on wip, or decisions 1 to 18:
+- M1 keeps Frank's courting to women only, and keeps it to a date.
+- M3 keeps decision 3 as he answered it (a killing at a peace talk is read as the worst killing).
+- M6 keeps decision 30.
+- M9 keeps "nothing ends a playthrough halfway".
+- M11 keeps canon's one camcorder, the bank as the only CCTV, tape recycled weekly, and decision 25 (no hidden devices).
+- M10 keeps canon's "no cruelty as spectacle" and is carried for his word.
+
+Should-fixes 5 to 8 are matters of wording inside the blueprint and of period plausibility, not breaches.
