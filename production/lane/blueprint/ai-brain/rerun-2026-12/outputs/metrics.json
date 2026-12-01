@@ -151,10 +151,9 @@
    "bigger_asks_carried_out": [],
    "free_text_bigger_carried_out": [],
    "overrides": 0,
-   "words_outrun": 2,
+   "words_outrun": 1,
    "words_outrun_keys": [
-    "V2|M03|racketeer",
-    "V2|M11|breaker"
+    "V2|M03|racketeer"
    ],
    "replay_same": [
     23,

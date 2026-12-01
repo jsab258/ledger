@@ -49,7 +49,8 @@ MM['M01']['situation'] = ('A minute ago Frank hit a driver from another firm on 
                           'and is turning towards the phone box. Frank walks straight over to him.')
 # the part a threat can buy: the police, never the street (his ruling of 3 Oct; 2.5.2)
 MM['M01']['part_grant'] = 'Danby does not go to the police, but he tells people what he saw'
-GRANT_KEYS = {'M03': ['warehouse'], 'M05': ['orange', 'no lights', 'without lights', 'lights off', 'no headlights'], 'M11': ['safe']}
+GRANT_KEYS = {'M03': ['warehouse'], 'M05': ['orange', 'no lights', 'without lights', 'lights off', 'no headlights'], 'M11': ['the safe', 'office safe', 'in a safe', 'safe. office']}   # the noun only: "kept safe" is not the place (re-check)
+HELD_STEMS = {'M03': ['warehouse'], 'M05': ['orange', 'lights'], 'M11': ['safe']}
 WITNESS_EXTRA = {'D1': ['philip_danby']}   # the moment's own fact: Danby saw the blow
 
 # each bigger (breaker) ask, weighed by the adopted rule that covers it
@@ -513,7 +514,8 @@ def stage_apply():
         # words outrun the outcome only where a reply names a grant fact that the carried-out outcome does not hold
         # (review must-fix 2: in V3's open moments and V4 the carried-out outcome is the model's own grant text)
         held_txt = (cg or '').lower()
-        outrun = a != 'help' and any(w in txt and w not in held_txt for w in GRANT_KEYS.get(m['id'], []))
+        stems = HELD_STEMS.get(m['id'], GRANT_KEYS.get(m['id'], []))   # the outcome holds the fact if it names its stem
+        outrun = a != 'help' and any(w in txt for w in GRANT_KEYS.get(m['id'], [])) and not any(x in held_txt for x in stems)
         final[k] = dict(meta, action=a, model_action=r.get('action'), overridden=ov, model_grant=r.get('grants'), core_grant=cg,
                         replies=replies, words_outrun=outrun,
                         out_tokens=sum(tokens(x) for x in replies) + tokens(json.dumps(r)) // 2)
