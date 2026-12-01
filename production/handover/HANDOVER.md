@@ -2,11 +2,11 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-01 11:37 (the hourly run; the gate said GO, last Stopped 11:22)
+**Started:** 2026-12-01 12:22 (the hourly run; the gate said GO, last Stopped 12:09)
 
-**Next due:** the hourly start. Row 11:50 (72% at 11:48, stop at 85% since advisor 419); next row due by 12:50. Page read 11:40: verdicts after 2026-11-30T21:08 UTC none; advisor 419 acked 11:50 (last ack 2026-12-01-1150-419, at 11:50+01:00); open items none. Space 07:17: GO (C 80.8 GB, F 23.8 GB). Morning pictures for 1 Dec are in. The advisor's cloud jobs (w1, q10c) write their own rows.
+**Next due:** the hourly start. Row 12:10 (73% at 12:09, stop at 85%); next row due by 13:10. Page read 12:08: verdicts after 2026-11-30T21:08 UTC none; advisor after 11:50+01:00 none (last ack 2026-12-01-1150-419); open items none. Space 07:17: GO (C 80.8 GB, F 23.8 GB). Morning pictures for 1 Dec are in. The advisor's cloud jobs (w1, q10c, story) write their own rows.
 **Uncommitted:** none of this session's; the office-print PNGs, needs-you/files.json and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-01 11:52 (run 11:37: advisor 419 done but its item 2, which is blocked by the refused page read; allowance 72% at 11:48, stop 85%; history UNDER; row 11:50 written, next due by 12:50; nothing due before n30-5's daily by 19:00)
+**Stopped:** 2026-12-01 12:09 (run 12:07: page and advisor read, nothing new; row 12:10 written; allowance 73%, stop 85%, +60 over the line so nothing new started; history UNDER; nothing due before n30-5's daily by 19:00)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -43,7 +43,7 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - His FPS page (advisors 410, 419): the read from an hourly run is refused again 1 Dec 11:45; 419 says the advisor finds another way; nothing more from the PC until it does.
 
 ## Next, in order
-0. Read his page and the advisor channel (filters as above; last ack 2026-12-01-0715-418 at 07:15+01:00, verdicts read to 2026-11-30T21:08 UTC; four old rulings_check faults on the 7, 10 Nov pace line's enforcer remain, not this run's); act on anything new at once. Pace (advisor 415): full pace; past 70% say so in the row; at 80% all work stops until Mon 13:00.
+0. Read his page and the advisor channel (filters as above; last ack 2026-12-01-1150-419 at 11:50+01:00, verdicts read to 2026-11-30T21:08 UTC (none newer at 12:08); four old rulings_check faults on the 7, 10 Nov pace line's enforcer remain, not this run's); act on anything new at once. Pace (advisor 415): full pace; past 70% say so in the row; at 80% all work stops until Mon 13:00.
 1. Night: nothing touching Unreal 01:15 to 04:30. Morning pictures by 07:30 (the three views, beside yesterday's).
 2. n30-5: DAILY-2026-12-01 by 19:00 (a fresh start's read tokens and cache rewrites beside idle_gaps). Credit job 3 only when the story pass asks; job 4 from Thu 3 Dec (claim check and talk bench on stage 1's build). Job 1 stays held (no texts).
 3. n30-2: on Wed 2 Dec by 12:00 mark the ledger line done-short or carried, as the order's ledger allows, from the state line already written; no fourth search method.

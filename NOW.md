@@ -11,14 +11,10 @@ GOAL (to Mon 7 Dec 13:00): his order of 30 Nov (production/orders/2026-11-30.md)
 
 ## Advisor items
 
-- [x] 418 picks into RULINGS, canon's Danby.
-- [ ] 410/419(2) FPS look note: blocked, page read refused from a scheduled run.
-- [x] 419(1) stop raised to 85% in rulings and tools.
-- [ ] 419(3) research re-reads: two readers, production/research/lane-rereads-2026-12-01/.
-- [x] 419(4) every open item listed here and in rows.
+- [x] 418, 419, 420 done (DECISIONS 1 Dec 07:12, 11:55, 12:40).
 - [ ] Waiting list: production/orders/2026-11-16.md section 3.
 
-STATE (1 Dec 11:50): stage 1's writing is the advisor's cloud job; allowance 71%.
+STATE (1 Dec 12:40): stage 1's writing is the advisor's cloud job; stage 1's one-shot starts right after the Mon 7 Dec 13:00 reset unless he moves it on Sunday (420(6)).
 
 ## Handovers
 

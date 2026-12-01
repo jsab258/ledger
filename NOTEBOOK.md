@@ -3342,3 +3342,13 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed and why: the fetch tool hands back a digest with quotes near 125 characters, never full text, so "read in full" is not met through it; a binary PDF came back undecodable; a large PDF exceeded the 10 MB limit. A plain HTTP download parsed locally gives the verbatim text where the method allows it.
 - Evidence: production/research/lane-rereads-2026-12-01/INDEX-A.md.
 - Tag: ANY.
+
+## 2026-12-01 12:40, rewriting a checked JSON file keeps its layout
+- Made: two notes added to the rulings' enforcer file.
+- Method: load, change, write back with the file's own indent, then a diff stat before anything else.
+- Tools: Python's json module, git diff --stat.
+- Target and check: a two-line diff; the first write guessed the indent wrong and showed 704 lines changed, caught by the stat, rewritten with one space.
+- Cost: about 0.02 h.
+- Failed and why: indent was guessed from a two-space pattern; the file uses one space.
+- Evidence: production/rulings-enforcers.json in this commit.
+- Tag: ANY.
