@@ -37,11 +37,13 @@ Three rules apply to every header, and are not repeated in each:
 - Routes: present (ghost, the corner, nobody shamed; talker, the edge on Ron's fist; schemer, the twenty: "open Mr Cammack an account").
 
 ## L06 Six minutes in car two
+- Item 10d (Frank-written): the offer now has three written answers plus the player's own words; "Friday" and pocketing the chalk are the typed path.
 - Variants: Danny dead: Fewson walks in as in the hospital fallback, priced higher (decision 30). If he holds a name for Danny's death, true or planted, his offer is for the name; a name given is a deed against that man.
 - Note (item 7, 1 Dec, C-343): no special clock. The ride is moving talk under RT2-20 and the evening moves on while Danny drives; his "six minutes" is his own boast, not the clock. The scene's sentence that the clock slows is not played; the scene text stands.
 - Routes: present (ghost, walk and do not get in; talker, the four answers; schemer, a lie about Mickey's letter).
 
 ## L07 Lesson one
+- Item 10d (Frank-written): the lesson wakes when Frank tells Ron to take the car, not when he asks (Frank asks nobody for anything before week six).
 - Variants: Ron dead or remanded before it: no lessons. Sheila's line still sets the ferry-rank aim. The naming never starts, S24's fallback (the first man brings the car) applies, and lesson five lapses (played or lapsed). With no lesson kept, the bond cannot hold at the search, so the line falls on Frank at the night between (D12; BLUEPRINT-03 3.1.2).
 - Bond note (D12): each lesson fixed with Ron and kept is faith kept; a lesson fixed and missed is a promise broken unless answered by amends (BLUEPRINT-03 3.1.2). The scene stands; the ask it ends on ("I'd stand that rank for you, boss") is the fixing.
 - Routes: present (the lesson is Ron's; the player's way is the handbrake and the one word).
@@ -57,6 +59,7 @@ Three rules apply to every header, and are not repeated in each:
 - Routes: present (ghost, never come; talker, the same as the first night; schemer, change it, or the cocoa tin).
 
 ## L10 The Landing (Frank-written)
+- Item 10d: the tea things are played as scene 10a before the night (the plan the player lays sets the way in and who brings the car); the morning after, scene 10b plays Danny's gain at the counter.
 - Ready when: unchanged: the display Saturday, 10 November, the last boat. Its cause, read from the world in order (BLUEPRINT-12, every-path deeds): the Widow's load ashore that night; else, after a seizure or a loss, her next load run on the display night; else her men at the landing to answer whoever her holdings say took the first.
 - D14, the gun: fired once on every path by whoever holds the van driver's seat (the Widow's man; Danny's lad with the Widow allied). Who is hit follows the night: whoever closes on the gunman first, by his own nerve, else whoever stands nearest the line of fire. The written scene plays the path where the old man, under the overhang nearest the brow, closes first and is shot through the arm. If Frank, Ron or another man closes first, he is hit instead (Ron hit: Frank takes the wheel and Ron rides in the back, else the first man drives): the old man's lines at the brow, the next-of-kin line and his strapped arm on Wednesday are not said, and the hit man's lines are owed. Frank hit: F4 lapses; Ron, or the first man, drives him in at eleven miles an hour and he wakes to days lost, never money. On every path the old man dies of his chest before Grace's, if play has not killed him first.
 - Variants: Frank absent all night: the load lands; Danny's lads contest it; the van driver fires and whoever closes on him is hit (most often the old man); it is said to Frank within a game day (Sunday's chapel, S26), and Danny's lads hold the overhang at first light. Danny dead: Fewson's lads. The Widow dead: Stathers runs her load and his driver fires. Frank carrying Mickey's revolver: Ron will not ride (S32), so the first man brings the car on his horn (the scene's fallback). Ron dead: the first man brings the car; the getaway is not named, building by building (no naming).
@@ -71,13 +74,13 @@ Three rules apply to every header, and are not repeated in each:
 - Missing route, schemer: if Frank holds that the Widow sent her own van driver across the water after the Landing (a town fact from S24 and F4), he can say so to the pen when Stathers says the gate has been "a man short since the display". The pen's reading of Stathers turns, and the call-out loses its point (lines owed). Ghost (send somebody, or stay away) and talker (call him by name) are present.
 
 ## L12 Lesson five
-- Ready when: the tip that wakes it is the merged rule queue item 7 adopts (CHECK-STORY-ENGINE 3.1: a leak with a holder, or Ellis's constable at the counter); provisional until then, the scene's own "one is played in front of him first" stands.
+- Ready when: the Monday leak has happened (the tip, settled by item 10d: SPINE-CARDS S35's tip line). The scene's leak lines are edited to the week's three leaks; Ron names only the places Frank knows of.
 - Variants: Ron dead or remanded early: the card lapses (played or lapsed); the turn waits only on the Landing and the tip; at the night between the line falls on Frank (D12), no stand-in.
 - Bond note (D12): Frank's answer here is the one Ron covers. A lie is a betrayal only once Ron finds it out: before the search (someone tells him), it breaks the bond and he does not walk in; found through the wall (L14), it is the lane's "Read that again", and he covers the true line.
 - Routes: present (the truth, a lie, or nothing).
 
 ## L13 Write it again
-- Ready when: the merged tip rule (queue item 7; provisional).
+- Ready when: the warrant sworn on the Wednesday on Kevin's word (S35's tip line, item 10d). Ellis's three clues are written into the scene (the warrant's day, no car moved at ten, the lie about car one's miles); the player can solve who brought her from them and from the week's leaks.
 - Chair, the law: Ellis; then DI Hebden, who reads the line in his own words (owed); then the generic CID officer.
 - Variants: book burnt or taken: she reads what survives (the pink carbon in the old firm's keeping, the drivers' sheets, the red book if found), and the missing book is itself "a book with a page out". Frank not in the office at seven: arrested where he is found, and the line read across the station counter. Ellis courted (decision 31): she reads it the same. Where the bond broke (D12; read this morning): Ron is on the door to the end, or not there at all, and the donkey jacket is on him, not on its hook; nobody leaves for the station.
 - Routes: present (ghost, refuse the pen; talker, answer her; schemer, write something else on purpose).
@@ -92,6 +95,7 @@ Three rules apply to every header, and are not repeated in each:
 - Routes: present (F5, ghost; Ellis's £800, talker; Wardell or Agar's brief, schemer); on the line-on-Frank path, the ghost (F5) and the bought Ellis stay.
 
 ## L15 The yard (Frank-written)
+- Item 10d: Kevin says who brought Ellis, from the gate, on every path where he is alive and free, and the player's earlier guess comes back from whoever heard it; written into the Frank-written text, Frank's existing lines kept. Kevin dead or held: the answer is never said, and Sheila's red book shows the Monday's blank on car one's line for whoever reads it.
 - Ready when: unchanged; it also wakes with Frank asleep in the flat above, woken by Julie's call or Ada's (SPINE-CARDS S44).
 - Variants: no drivers (decision 34): Fewson's men come for the cars themselves. Kevin and Fewson both gone: Danny's generic holder calls it. The line fell on Frank (D12): as the scene's "Frank signed first" (the cars off the rank all week, bigger sums), and Ron, if alive, free and still on the firm, holds the lamp and says his one word, "Fridays", as on the "Frank signed first" path. The Frank-written text's "since the station" (his silence, and "Fridays" as his first word since it) reads on this path as since the night between: Ron never went to the station, and his silence dates from that Friday; the text stands, and the build says "since the night between" in any narration it shows. Ron dead: as "Ron is inside": nobody holds the lamp, and "Kirby" read off the sheet gets no answer.
 - Decision 36: lines by reading are owed.
@@ -101,16 +105,19 @@ Three rules apply to every header, and are not repeated in each:
 - Variants: the Widow dead: card S45's line is the scene (Stathers brings the plate himself and says nothing). Ron dead or away: Julie, or nobody, let her in, as the scene already offers.
 
 ## L17 The room at Grace's (Frank-written)
+- Item 10d: the funeral tea's "Would you" to the Widow is now Frank's second ask; the first is scene 16a (S47), the morning after the yard. Where 16a was not said, this is the first, as written.
 - Ready when: Garbutt's Monday. Its cause, read from the world in order (BLUEPRINT-12; S46): the old man's funeral, dead of his chest before it (or by play); else the funeral of a death all three heads hold within the act; else Garbutt's own call to the room. The family's chair goes by the dead man's record (the infirmary's label if the old man was hit and taken in); with no record, Garbutt gives it to Frank as a courtesy.
 - Variants: the old man was not the one hit at the Landing (D14): there is no infirmary label; the scene's narration of his being shot through the arm and signing himself out, and Grace's line that the infirmary sent his things to his next of kin, are not played; the cap, scarf and torch come from his room, and Grace's line for that is owed; "He drove past the old man" does not wake, and the Widow's line is said of whoever was hit, if Frank went by him (owed). The line fell on Frank (D12): Agar's line for "Frank signed first" plays, since the proprietor is under charge either way. Garbutt dead or gone: Hal Metcalfe named the day (S40); the funeral holds the room; no truce is on the cloth. Frank sends a go-between (decision 33): the go-between sits in the family's chair and speaks for him, and the heads read Frank's menace through him.
 - Missing route: ghost, the go-between (lines owed). Talker and schemer are present (what goes on the cloth; the torch).
 
 ## L18 Ron in the last week
+- Item 10d (Frank-written): inside, Frank asks Ron to look round once at the court, and Ron refuses for Frank's sake; free, "Ask why, once" becomes "Say one for me, Ron."
 - Variants: Ron dead or gone from the firm: the scene does not play; car two stands unstarted unless Frank starts it (S57 reads it). Frank remanded through Act III: Ron, if free, visits him; Father Walsh carries Frank's messages out (owed).
 - Free, by how (D12, D13): the free half plays three ways. Frank took the pen for him (signed first while Ron sat on the bench): Ron names nothing until Frank makes it up to him; an amends toward Ron (G07, read by FOUNDATION B.3 rule 5: paying back, an apology with something given, a public act on his behalf), made at any time after the night between, starts the naming again in the last week: on the first drive of week 7 after it Ron names a building again, unasked, and names them from then on (the lines owed, from the first building to the drive's whole naming); without an amends the half plays as written. A way was bought: as written, he names nothing (the Kingdom's one building is that path's). The bond broke and Ron never walked in: as written, with no charge on Ron; he names nothing to the end, and "Ask why, once" gets his one answer about the night (owed).
 - Remand: LH-07 for any remand makes Ron's two minutes before the magistrates agree with decision 15 (C-336; queue item 7).
 
 ## L19 The quay at four
+- Item 10d (Frank-written): if Frank blamed Danny for the police before the yard and Danny has heard it, Danny says on the quay that it was Frank's own day man, over a tea in Grace's window. On the losing path Frank asks Ron for his hand.
 - Fallbacks: Danny and Fewson both gone (decisions 8 and 30): Danny's generic holder takes what is reachable, and if nothing is, brings a hold to the counter at five (the reach rule, queue item 7; provisional). The book out of reach (Frank kept it on him after the inspector's ask): car two alone on the edge, and a bargain for it.
 - Variants: Frank remanded: the opponent comes to the visiting room. Ron dead: as "Ron is inside": nobody stands at the bonnet. D14: the revolver variant's "The Hook has buried a man for the gun at the Landing" and "after the old man's funeral nobody on the Hook will be the next to fire one" hold where the old man was the one hit; where another man was hit, both lines are said of the Landing's wound and whoever bore it (owed).
 - The line fell on Frank (D12): Danny's line keyed to the night between plays as the "Frank signed" line ("She's got you for one, in your own hand"), since the charge is his and the line in the book is in his hand.

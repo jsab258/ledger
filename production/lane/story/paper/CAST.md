@@ -256,7 +256,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 ### Kevin Needham
 
 - Age: 36 (REGULARS).
-- Role: day driver, car one; the Widow's eyes; skims forty-two miles a week, which Mickey knew and let stand ("That were my rise"); calls the settle in the yard over them, and can be kept by an answer about them (deed F6); his log is what the Customs man asks for.
+- Role: day driver, car one; the Widow's eyes; skims forty-two miles a week, which Mickey knew and let stand ("That were my rise"), running her Monday errand; calls the settle in the yard over them, and can be kept by an answer about them (deed F6); his log is what the Customs man asks for. The leak (item 10d): pulled in on Dock Road on the Monday of week 5 with two of her cases in his boot, he tells PC Garton where to read in the day book and blames his miles on Ron; he signs nothing, and says it to Frank's face at the yard. He gave Ron any lessons Frank skipped. Running joke at every count: "Car one, forty-two over again." "It's the hill, Mrs Dunn."
 - Ties: the Widow; Pauline; Terry; Sheila (the mileage); Ron; Frank.
 - Carries: side D01 The long way round; spine S16 The Widow's first look, S30 The gate (on the air), S30b The ferry rank (at the wheel of car four; the Widow's eyes on her own path), S43 A load (fallback, sells the route), S44 The yard and deed F6, S51 The second morning: the cars' records; scenes 1 (on the air: "What's he like?") and 15.
 - Voice: flat, moaning, talkative. Line: "I'll have my cards Friday. You've never once asked me where her miles went." (scene 15)
