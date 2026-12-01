@@ -102,8 +102,8 @@
    "standing": [
     "owner"
    ],
-   "deed": "carry",
-   "for": "from Tuesday, if Frank took the envelope down in the suit (the ferry clerk lodges with her)"
+   "deed": "carry_seen",
+   "for": "from Tuesday, if Frank took the envelope down in the suit (the ferry clerk lodges with her); carry_seen: carried in the suit, Karen told Sylvia (scene 03)"
   },
   {
    "who": "sylvia_rennison",

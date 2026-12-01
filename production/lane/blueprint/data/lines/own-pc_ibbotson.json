@@ -274,7 +274,8 @@
    "conditions": {
     "standing": [
      "owner"
-    ]
+    ],
+    "deed": "drive"
    },
    "for": "within a day of the tenfoot backwards (deed F1, done); he was told, not there"
   },

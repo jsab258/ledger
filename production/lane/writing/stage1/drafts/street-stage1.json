@@ -623,7 +623,10 @@
    "situation": "everyday",
    "text": "Dry for once. I'll prop the door open.",
    "for": "no event, a quiet hour, dry",
-   "record": "shopkeeper.everyday.to_write"
+   "record": "shopkeeper.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:shopkeeper",
@@ -1280,7 +1283,10 @@
    "situation": "everyday",
    "text": "Dry and calm. Good day for loading.",
    "for": "no event, a quiet hour, dry",
-   "record": "dock_worker.everyday.to_write"
+   "record": "dock_worker.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:dock_worker",
@@ -1294,7 +1300,10 @@
    "situation": "everyday",
    "text": "Wind's backing west. It'll stay dry.",
    "for": "no event, a quiet hour, dry",
-   "record": "dock_worker.everyday.to_write"
+   "record": "dock_worker.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:dock_worker",
@@ -1566,7 +1575,10 @@
     "neutral"
    ],
    "for": "greeting, nothing held, stranger",
-   "record": "pensioner.greet-regard-neutral.to_write"
+   "record": "pensioner.greet-regard-neutral.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:pensioner",
@@ -1949,7 +1961,10 @@
    "situation": "everyday",
    "text": "Nice and dry. I'll get my nets out.",
    "for": "no event, a quiet hour, dry",
-   "record": "pensioner.everyday.to_write"
+   "record": "pensioner.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:pensioner",
@@ -2599,7 +2614,10 @@
    "situation": "everyday",
    "text": "Dry today. I might walk at lunch.",
    "for": "no event, a quiet hour, dry",
-   "record": "office_worker.everyday.to_write"
+   "record": "office_worker.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:office_worker",
@@ -3260,7 +3278,10 @@
    "situation": "everyday",
    "text": "Dry roads. I'll get a move on today.",
    "for": "no event, a quiet hour, dry",
-   "record": "driver.everyday.to_write"
+   "record": "driver.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:driver",
@@ -3917,7 +3938,10 @@
    "situation": "everyday",
    "text": "Dry day. The lines'll be full by ten.",
    "for": "no event, a quiet hour, dry",
-   "record": "laundry_worker.everyday.to_write"
+   "record": "laundry_worker.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:laundry_worker",
@@ -4578,7 +4602,10 @@
    "situation": "everyday",
    "text": "Dry for once. I can get the paint on.",
    "for": "no event, a quiet hour, dry",
-   "record": "tradesman.everyday.to_write"
+   "record": "tradesman.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:tradesman",
@@ -5288,6 +5315,9 @@
    "record": "night_shift.everyday.to_write",
    "time": [
     "night"
+   ],
+   "weather": [
+    "dry_overcast"
    ]
   },
   {
@@ -5938,7 +5968,10 @@
    "situation": "everyday",
    "text": "Dry today. Still no work.",
    "for": "no event, a quiet hour, dry",
-   "record": "casual_worker.everyday.to_write"
+   "record": "casual_worker.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:casual_worker",
@@ -6605,7 +6638,10 @@
    "situation": "everyday",
    "text": "Dry, for a change. Make the most of it.",
    "for": "no event, a quiet hour, dry",
-   "record": "anyone.everyday.to_write"
+   "record": "anyone.everyday.to_write",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kind:anyone",

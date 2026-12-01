@@ -246,7 +246,8 @@
    "conditions": {
     "standing": [
      "owner"
-    ]
+    ],
+    "deed": "drive"
    },
    "for": "within a day of the drive to the 9.20 (deed F1, done): he held the stern rope"
   },

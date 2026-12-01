@@ -153,7 +153,10 @@
    "who": "kevin_needham",
    "situation": "everyday",
    "text": "Dry till dinner, they said. They say it from indoors.",
-   "for": "a moan on the weather, dry"
+   "for": "a moan on the weather, dry",
+   "weather": [
+    "dry_overcast"
+   ]
   },
   {
    "who": "kevin_needham",

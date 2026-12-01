@@ -29790,6 +29790,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "shopkeeper.everyday.to_write",
    "dialect": "plain"
@@ -31143,6 +31148,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "dock_worker.everyday.to_write",
    "dialect": "plain"
@@ -31171,6 +31181,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "dock_worker.everyday.to_write",
    "dialect": "plain"
@@ -31688,6 +31703,9 @@
     ],
     "regard": [
      "neutral"
+    ],
+    "weather": [
+     "dry_overcast"
     ]
    },
    "for": "greeting, nothing held, stranger",
@@ -32514,6 +32532,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "pensioner.everyday.to_write",
    "dialect": "plain"
@@ -33855,6 +33878,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "office_worker.everyday.to_write",
    "dialect": "plain"
@@ -35213,6 +35241,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "driver.everyday.to_write",
    "dialect": "plain"
@@ -36568,6 +36601,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "laundry_worker.everyday.to_write",
    "dialect": "plain"
@@ -37926,6 +37964,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "tradesman.everyday.to_write",
    "dialect": "plain"
@@ -39350,6 +39393,9 @@
    "conditions": {
     "time": [
      "night"
+    ],
+    "weather": [
+     "dry_overcast"
     ]
    },
    "for": "no event, a quiet hour, dry",
@@ -40691,6 +40737,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "casual_worker.everyday.to_write",
    "dialect": "plain"
@@ -42055,6 +42106,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/street-stage1.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "no event, a quiet hour, dry",
    "fills": "anyone.everyday.to_write",
    "dialect": "plain"

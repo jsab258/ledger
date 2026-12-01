@@ -156,8 +156,8 @@
    "time": [
     "night"
    ],
-   "deed": "lie",
-   "for": "L03 variant on N05's and WI-P03's path only (the header says he hands it back): a lie caught, the envelope kept a week"
+   "deed": "seized",
+   "for": "L03 variant on N05's and WI-P03's path only (the header says he hands it back): a lie caught, the envelope kept a week; seized: he keeps the envelope (the lie found out)"
   },
   {
    "who": "pc_haigh",
@@ -440,14 +440,14 @@
    "who": "sheila_dunn",
    "situation": "story.fail_forward",
    "text": "They'll keep your envelope a week at the station, love. It's not lost. It's a carbon of our own fares, and a carbon comes back when its book goes up and asks for it.",
-   "deed": "search",
+   "deed": "seized",
    "for": "N05 failure 1 (envelope lost to the constable): Sheila, next morning; opens the way to get it back (WI-P03)"
   },
   {
    "who": "ron_kirby",
    "situation": "story.fail_forward",
    "text": "The landing never got its envelope, boss. He's heard a policeman has it. He wants a word, the next night he stands, after ten. Go yourself.",
-   "deed": "search",
+   "deed": "seized",
    "for": "N05 failure 1 (envelope lost): the landing's man wants a word, carried by Ron"
   },
   {

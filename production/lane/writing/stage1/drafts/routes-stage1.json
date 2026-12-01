@@ -338,7 +338,7 @@
    "time": [
     "morning"
    ],
-   "deed": "search",
+   "deed": "seized",
    "for": "card 3 failure, stood and searched: PC Haigh's call at the office about the kept envelope"
   },
   {
@@ -348,7 +348,7 @@
    "time": [
     "morning"
    ],
-   "deed": "search",
+   "deed": "seized",
    "for": "card 3 failure: PC Haigh's call at the office, the week and the way back"
   },
   {
@@ -358,7 +358,7 @@
    "time": [
     "morning"
    ],
-   "deed": "search",
+   "deed": "seized",
    "for": "card 3 failure: PC Haigh's call at the office, going"
   },
   {
@@ -368,7 +368,7 @@
    "time": [
     "morning"
    ],
-   "deed": "search",
+   "deed": "seized",
    "for": "card 3 failure: Sheila at her counter after PC Haigh's call (said to Frank, never to the constable)"
   },
   {
@@ -832,7 +832,7 @@
   {
    "who": "grace_rinaldi",
    "situation": "story.key_fact",
-   "text": "Gone out of your head? Ask me again, love. I've told men everything twice since I could reach the urn.",
+   "text": "Gone out of your head? Ask me again, love. I've told men everything twice since my father put me on the urn.",
    "for": "OL-34 key fact: asking again for help"
   },
   {

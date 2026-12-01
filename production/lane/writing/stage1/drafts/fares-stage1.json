@@ -269,8 +269,8 @@
   {
    "who": "susan_coverdale",
    "situation": "fare.ride",
-   "text": "It was only a remark, Mr Nowak.",
-   "for": "susan_coverdale.1 ride (kept from fares.json)"
+   "text": "It was only a remark. I make a good many.",
+   "for": "susan_coverdale.1 ride (kept from fares.json); 'Mr Nowak' struck for stage 1's rung (review must-fix 1)"
   },
   {
    "who": "susan_coverdale",
@@ -299,8 +299,8 @@
   {
    "who": "bill_huxtable",
    "situation": "fare.ride",
-   "text": "Your day driver pays at the gate now, same as the rest. Mrs Jensen's man takes it off them in the hut.",
-   "for": "bill_huxtable.1 ride (the talker; kept from fares.json)"
+   "text": "Mrs Jensen's man takes a fiver off every van at the gate hut. Cabs'll be next, you watch.",
+   "for": "bill_huxtable.1 ride (the talker; kept from fares.json); reworded: Kevin is not yet paying in week one (review must-fix 2)"
   },
   {
    "who": "bill_huxtable",

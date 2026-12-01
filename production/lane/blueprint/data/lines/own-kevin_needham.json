@@ -299,6 +299,11 @@
    "tokens": [],
    "src": "production/lane/writing/stage1/drafts/own-kevin_needham.json (job w1, 1 Dec 2026)",
    "stage1": true,
+   "conditions": {
+    "weather": [
+     "dry_overcast"
+    ]
+   },
    "for": "a moan on the weather, dry"
   },
   {
