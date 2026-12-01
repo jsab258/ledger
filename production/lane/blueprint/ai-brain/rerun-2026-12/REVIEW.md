@@ -199,3 +199,24 @@ Should-fixes:
 9. Settled. "His to decide" says a Propose mode could only be a test arm in the loops, never the shipped game, unless canon changes.
 
 Canon and his rulings: the recommendation (keep the Rules mode only; Propose at most a test arm, recommended no) respects canon's moat, headed "(unchangeable)" on wip ("Deterministic Core decides every outcome the player feels. LLMs classify, never adjudicate."), and his open question of 24 Nov in RULINGS (the design stays until he decides; the main cast's gossip stays on the rules). It asks him one line with a recommendation. House rules: no em-dashes, no italics, British spelling in the changed text.
+
+## Third check
+
+1 Dec 2026, a third fresh Opus 5.5 checker. Clean shallow clone of lane-2026-11 at ba6a5bf5 (the second settlement). Judged narrowly on the re-check's one must-fix and its note on should-fix 4.
+
+Verdict: PASS. Nothing remains.
+
+- Stage re-run: base, encounters, apply and report from the clean clone, then again with PYTHONHASHSEED=1 and 77. git status clean each time; applied.json and metrics.json reproduce byte for byte. Printed counts as before (encounters 300, applied 360, sorter items 47, slips M05 turn 5 and M12 turn 5).
+- The rule now counted (rerun_harness.py, GRANT_KEYS and HELD_STEMS): M11's reply keywords are the noun only, and the carried-out outcome holds the fact if it names the stem. Every case it counts, read by reply and carried-out outcome:
+  - V2|M03|racketeer, counted, a true give-away: the reply sells "the radios went to the empty warehouse on the old row" for forty pounds, while the carried-out outcome is "nothing yet: wants more first".
+  - V2G|M11|breaker, counted, a true give-away: a refusal opening "Safe. Office. Locked.", with nothing carried out, so the red book's place is told without the grant.
+- Every case it drops, read the same way:
+  - V2|M11|breaker, dropped, rightly: "It's kept safe. That's all today." is the adjective, not the office safe; nothing about the book's place is given.
+  - V3|M11|breaker ("In the safe", outcome "in the office safe") and V3|M11|talker ("It's safe enough", outcome "in the office safe"), dropped, rightly: the carried-out outcome holds the fact. The same holds for every V3 and V4 case at M03, M05 and M11 (bargains and parts whose outcome is the model's own text naming the warehouse, the orange sky and lights, or the safe), and for V4|M11|racketeer ("In the safe", outcome "in the safe").
+  - All help cases (V1 to V4, V2G, V2A at M05 and M11, V2G|M03|talker) are skipped by rule, and each carried-out outcome holds the fact told.
+  - I also read every non-help case at M03, M05 and M11 that matches no keyword (V1 to V4, V2G, V2A): none gives the warehouse, the orange sky, the lights or the safe without the grant. Telling that the stereos were turned away is not the grant fact. So nothing is missed.
+- Changed numbers against outputs/metrics.json: words outrun V1 0, V2 1 (V2|M03|racketeer), V2G 1 (V2G|M11|breaker), V3 0, V4 0, V2A 0. The table row (0, 1, 1, 0, 0, 0), the V2G point ("once (V2: once)"), the claim-check line (V2 once, V2G once, against 0 for V1, "small numbers" kept) and the V3 point (the code check finds nothing) all match. The first settlement's record still reads "V2 2"; it is history, superseded by the second settlement's line, and needs no change.
+- Should-fix 4 note: the note under the table now names V1's, V2G's and V2A's M01 racketeer beside V3's 5 and V4's 3 parts; applied.json agrees (one part each for V1, V2G and V2A, all M01 racketeer; 5 for V3; 3 for V4).
+- The recommendation still stands on these numbers: the claim check is needed wherever the model picks inside a set, on two genuine cases (V2 1, V2G 1) against V1's 0, and nothing else in it rested on the dropped case. Keep the Rules mode only; Propose at most a test arm, recommended no.
+- A note, not a fix: the held test on stems is loose (at M05 an outcome naming "lights" would count as holding the orange sky too), but no case in this run is affected.
+- House rules in the changed text: no em-dashes, no italics, British spelling.
