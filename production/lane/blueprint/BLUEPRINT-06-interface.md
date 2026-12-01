@@ -194,6 +194,7 @@ Title, pause, settings, save and load, credits.
 - Standard: ER-START-01; ER-SAVE-02 (Esc pauses everywhere, no destructive choice one press from Resume) Test: S and B: pause, continue, quit on every device
 - Source: DESIGN §17; basics 1 to 5, 19 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §17 ER-START-01, ER-SAVE-02; DEFINITIONS-2026-11-21 §AX-06, §AX-07, §AX-10; PARTS-TREE 6.4
 - Status: decided. Coverage row: 6.4.
+- Labs (13c, 1 Dec 2026): the title screen carries a Labs entry beside New game, Continue and Quit. It opens the feel labs (6.11). Back from the Labs menu returns to the title screen (AX-06).
 - His ruling of 24 Nov: name entry is out (no name is typed for Frank); an install message, a start error message and skippable logos are in (placed with 8.5, Install and launch).
 - Data (run 5): exact values in production/lane/blueprint/data/ui-text.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 
@@ -233,6 +234,13 @@ Keyboard with mouse and a pad each drive everything; rebinding.
 - Standard: ER-INPUT-03; ER-INPUT-01 Test: S: the same scripted evening by each device
 - Source: DESIGN §17 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §17 ER-INPUT-01, ER-INPUT-03; DESCRIPTION-2 §3; DEFINITIONS-2026-11-21 §AX-05; PARTS-TREE 6.6
 - Status: decided. Coverage row: 6.6.
+- The PS5 pad in the browser (13c, 1 Dec 2026; BUILD-METHOD section 5, heading 6). In Chrome and in Edge the pad is read through the browser's standard gamepad layout.
+  - The verb book's pad layout (its "The pad, first values") is read by position: A as Cross, B as Circle, X as Square, Y as Triangle, LB as L1, RB as R1, LT as L2, RT as R2, View as Create, Menu as Options.
+  - Prompts follow the device last used (as above). With a DualSense they show PlayStation glyphs (6.1.1). Another pad shows the verb book's own names (chosen 13c).
+  - Every act is reachable by pad alone (N02, N06).
+  - That a DualSense reports the standard layout on his PC is unverified until he plugs it in (BUILD-METHOD shortfall 8). So the walking lab opens with a button check (6.11.2).
+  - Law 8. Rules: G24. Stage 1.
+  - Test: S: each pad input in the verb book fires its act through the one input layer, with a stubbed pad. H: his DualSense in Chrome and in Edge, each button lighting its own glyph.
 - His ruling of 24 Nov: camera re-centre and crouch are in; gyro aiming and scopes are out (gap: no wording or test yet for the re-centre or crouch keys).
 - Follow-up (item 10b, 1 Dec 2026), keyboard alone and one hand (G24, input): keyboard alone is a third device beside keyboard with mouse and the pad: the camera and aim turn on keys (rebindable, with their own sensitivity, AX-05), the stick's picks (manners, the act menu) step on keys, and every verb is reachable. Two one-hand layouts are presets on it (the left half and the right half of the board), with every hold set to tap (AX-05) and the drive on four keys with driving help's eased steering (7.10). Test: the first-hour bot completes on keyboard alone and on each one-hand preset, as 6.6's scripted evening does by each device. Law 8. Rules: G24, G29. Stage 1.
 - Checklist (23 Nov, top twenty no. 17; A03.15, A03.16, A40.04): missing: the click or press that closes a menu, input held through loading or the ferry shot, and input queued during a pause must all do nothing on return to play, with a test. Gap for the design proof; status unchanged.
@@ -313,4 +321,115 @@ Things to read: the paper, Agar's solicitor's letters, the VAT letter, notes, po
 - His ruling of 24 Nov: printed things read close (the fare book, letters, paper, signs, boards) get a final 2026 look as 2D before Unreal, the paper map first (6.3); every printed line still traces to what Alison saw or was told.
 - Data (run 5): exact values in production/lane/blueprint/data/letters-and-print.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G13, G05.
+
+## 6.11 The feel labs
+
+Added 1 Dec 2026 by design queue item 13c. Five small places reached from the title screen, where he can test how the game feels without forcing rare situations in the town (his ask of 1 Dec 14:02). The gun range comes with the other labs (his ruling of 1 Dec 15:48). Sources: DESIGN-QUEUE item 14's labs text; BUILD-METHOD 4.1 phase B, section 5 heading 6, and steps B1 to B5.
+
+The labs are placed in this chapter, not in 08, for three reasons:
+- They are something the player sees and drives, reached from the title screen (6.4) and played with the controls and prompts of 6.6 and 6.1.1.
+- Chapter 08 holds what runs underneath: budgets, step, saves and settings.
+- The labs add nothing to that chapter. They run on 8.11's fixed step and inside 8.11.1's budgets, like the town.
+
+### 6.11.1 The Labs menu, drills, reset and notes
+
+- How it works:
+  - The Labs menu lists five labs: Walking and camera, the Driving yard, the Fight ring, the Stealth yard and the Gun range.
+  - Each lab is a small built place running the game's own code and tuning data: the same rules and the same data rows as the town. A rule written only for a lab is a fault, as a rule written for one story is (BUILD-METHOD 4.1).
+  - Drills: each lab lists drills. A drill fixes a repeatable start (the place, the people and their temper, weather, wetness, hour and seed) and runs it.
+  - Reset puts the drill back at its start at once, with the same seed. It is one press on the pad and one key.
+  - Notes: each drill has a notes box where he types what he felt. A note is kept with the drill's id, the build, the date and the feel rows in force. Notes are kept in browser storage and the account database, as saves are (8.11.3), and are read at the next fix round (chosen 13c).
+  - The drill's pause opens a page listing its feel rows, each with its source label: "simulator first value", "design value" or, once measured, "measured" (chosen 13c). It is a page out of play; nothing is drawn in a drill.
+  - A lab is outside the story (chosen 13c): nothing done there is a deed in any save, no one in the town holds it, and leaving a lab returns to the Labs menu.
+  - Every feel number is a data row with its source, "simulator first value" or "design value", and measured rows replace these later (BUILD-METHOD section 5, heading 6).
+  - The labs are published as a playable page when ready, early in stage 1, right after the foundation, so he can try them before stage 1 ends (DESIGN-QUEUE item 14; BUILD-METHOD phase B).
+- Standard: every lab and drill plays whole by pad alone and by keyboard and mouse; Reset gives the same start every time; no lab-only rule exists; a note survives a reload. Test: S: each drill reset and run twice on one seed, with the first 10 s of state compared (as 8.11.2's seeded runs). S: a reverse trace over the lab code finds no rule used only in a lab. S: a note written, the page reloaded, the note read back. B: every drill completed on a stubbed pad.
+- Source: his ask of 1 Dec 14:02 and his catch of 1 Dec 15:56 (DESIGN-QUEUE items 14 and 13c); BUILD-METHOD 4.1, 5 and 6 (F14: feel bound to the cloud, the late car). Designed in: 6.4, 6.6, 8.11.
+- Status: decided (adopted by queue item 13c, for him to overturn). Coverage row: 6.11.1 (new). Stage 1.
+
+### 6.11.2 Walking and camera
+
+- How it works:
+  - It opens with the pad's button check: each button pressed lights its PlayStation glyph (6.6, the PS5 pad in the browser).
+  - Drills:
+    - Pace: walk slowly, walk and run, on dry and wet flags and cobbles.
+    - Turns: by stick and by mouse.
+    - Tight rooms: the room camera row, never inside a wall.
+    - Doors and prompts: a door, a stair and a person in reach together (6.1.1).
+    - Camera re-centre.
+  - First values come from the blueprint's own rows: the camera rig by state (5.8.1, tune.json cam rows), the verb book's walk, run, walk slowly and crouch, and CS-12's speeds (walking 1.6 m/s, crouched 1.2 m/s). Every action answers within 100 ms (6.6).
+- Standard: 5.8.1's (street camera at 86 degrees and 3.1 m back with his feet in frame; blends 1 s or less; never inside a wall, body or car) and 6.6's (100 ms; the first hour completes on pad alone). Test: S: 5.8.1's frame count and clip detector over every drill. H: he tries it on his PC and writes notes.
+- Source: BUILD-METHOD step B1 and shortfall 8; DESIGN-QUEUE item 14 ("pace, turns, tight rooms"). Designed in: 5.8.1, 6.1.1, 6.6; CS-12.
+- Status: decided (adopted by queue item 13c, for him to overturn). Coverage row: 6.11.2 (new). Stage 1.
+
+### 6.11.3 The driving yard
+
+- How it works:
+  - The car is the driving study's car, as the cab, from the start (BUILD-METHOD B2 and F14).
+  - Drills: corners, the handbrake, wet and dry, a chase, a fare stop, and the quay edge.
+  - Grip follows the one wetness value: grip = 1 - 0.31 x wetness (light-weather.json wet_road.grip; LEDGER data). Wet and dry are the same drill at wetness 0.4 (the damp floor) and 1.0.
+  - Pad (verb book): RT, which is R2, drives; LT, which is L2, brakes; B, which is Circle, is the handbrake; a left stick click sounds the horn.
+  - His rulings bind it: fun first, not a simulation, judged by 1990 sound, sway, look and relative speed; an automatic gearbox; a car hurts, never kills (17 and 18 Nov).
+- Standard: the driving gate's rules (BUILD-METHOD B2). Test: lab drills; H: he drives each drill and writes notes.
+- Source: BUILD-METHOD step B2; DESIGN-QUEUE item 14; RULINGS 17 and 18 Nov (cars). Designed in: light-weather.json wet_road; the verb book.
+- Status: decided (adopted by queue item 13c, for him to overturn). Coverage row: 6.11.3 (new). Stage 1.
+
+### 6.11.4 The fight ring
+
+- How it works:
+  - Drills:
+    - Fists, guard, slip and counter.
+    - One on one.
+    - Two on one.
+    - Two on two, with Ron.
+    - A knife.
+    - A takedown from behind.
+  - Each drill is played against a careful or a wild opponent, read from temper as in the town (CS-09).
+  - Rules: COMBAT-SYSTEM CS-01 to CS-05, CS-08, CS-11 and CS-13, under the chance rule. Readable rules decide; no hidden roll overrules a correct play. No lock-on, no meters and no health bars.
+  - First values: the combat simulator's (SIM/combat_sim.py, revision 1, seed 1990, 2,000 runs a scenario, results.json), as COMBAT-SYSTEM gives them. For example:
+    - A jab lands in 0.25 to 0.40 s and a heavy in 0.63 to 0.85 s; hit-stop 0.025 to 0.13 s; a counter within 0.45 s of a good guard or slip (CS-02, CS-03).
+    - Wind costs: jab 0.12, heavy 0.20, kick 0.10, grab 0.08; wind returns at 0.12 a second (CS-04).
+  - Pad (verb book): X, which is Square, strikes; Y, which is Triangle, grabs; RB, which is R1, guards; B, which is Circle, held, backs off.
+- Standard: CS-03's feel and FIT-P18 (a skilled player wins a fair two on one about one time in four; a masher under one in ten). Test: B: a careful and a wild bot each play each drill 200 times. Where a drill holds the simulator's scene, the results are set beside results.json's: for example, a careful Frank wins 2 on 1 about 29% and 2 on 2 with Ron 73% (CS-11), and a careful choke from behind takes the man out 87% (CS-13). A gap of more than 5 points (chosen 13c) is logged as a finding. H: "did you see the blow coming?" (CS-03).
+- Source: BUILD-METHOD step B3; DESIGN-QUEUE item 14; COMBAT-SYSTEM.md.
+- Status: decided (adopted by queue item 13c, for him to overturn); the fist timings are a lead (CS-03 pending). Coverage row: 6.11.4 (new). Stage 1.
+
+### 6.11.5 The stealth yard
+
+- How it works:
+  - Drills: light and dark, noisy floors, a watcher's glance, and a foot tail.
+  - Rules: CS-12 and CS-13. Light values: day 1, lamp 0.7, unlit street 0.25, doorway 0.12. A calm man's routine glance comes every 6 to 20 s for 1 to 2 s, and he turns 0.8 s after a footstep inside his hearing. Every noise the rule hears, the player hears at the same strength. No meters: alertness reads in heads, posture and voice.
+  - The glance and approach drills repeat CS-12's simulator scenes: an approach from 12 m behind an unaware man, in a dark doorway, an unlit street, under a lamp, by day, and on a metal deck, on wet cobbles. Lab results can then be set beside the simulator's.
+- Standard: CS-12's: in the dark, crouched, it mostly works; under a lamp or by day it mostly does not; a loud surface is felt. Test: B: a careful bot plays each scene 200 times. Its out share is set beside CS-12's (careful, dark doorway 99.6%; unlit street 86%; under a lamp 19%; by day 7%). A gap of more than 5 points (chosen 13c) is a finding. H: he plays and writes notes.
+- Source: BUILD-METHOD step B4; DESIGN-QUEUE item 14; COMBAT-SYSTEM CS-12, CS-13.
+- Status: decided (adopted by queue item 13c, for him to overturn); CS-12's numbers are judgement until the seeing study. Coverage row: 6.11.5 (new). Stage 1.
+
+### 6.11.6 The gun range
+
+- How it works:
+  - Drills:
+    - Targets at 3, 8 and 15 m.
+    - Moving targets.
+    - A hold-up.
+    - Armed men who take cover.
+    - A revolver and a sawn-off.
+    - Both weapons are fictional, with no real make or mark (canon, brands and law).
+  - Built from the blueprint's gun rules:
+    - CS-23: a gun is a weapon row with the highest menace. Men without guns run or take cover behind anything solid, which blocks a shot. Men with guns shoot from where they stand and run when outmatched (RT-10, as CS-23 carries it). A hold-up is a threat at menace 1.0 through CS-10. Where the shot goes is where the barrel points: the barrel sways with range, with Frank moving and with his wind, and the sway shows in Frank's arms and the gun. There is no reticle and never a hidden roll.
+    - CS-31: what each zone does. An aimed shot to the arm makes a man drop what that hand holds; one to the leg stops a runner; a miss on a small target may go into the body; the sawn-off's spread is by range.
+  - Targets are lab figures that take hits by CS-31's zone table and show its effects.
+  - First values: the simulator's gun table as CS-23 gives it (revision 1, aimed and steady):
+    - Revolver at 3 m aimed at the arm: hits it 63% (54% drop the weapon); strays into the body 37%.
+    - Revolver at 8 m aimed at the legs: hits them 47%; the body 44%; misses 9%.
+    - Revolver at 8 m aimed at the body: hits 79%.
+    - Sawn-off at the body: kills 50% at 3 m, 18% at 10 m and 1% at 20 m.
+  - The hold-up's first values are the simulator's threat table (CS-10): at the start (menace 0.3), a revolver shown folds 68% of lone men and 12% of two together.
+  - At 15 m the table gives no revolver row. Moving targets have no simulator value either. Both take design values set at build and logged.
+  - Every feel number is a data row marked "design value" until measured, and the gunfight pass's measured sheet replaces these rows when it lands ("feel numbers to be measured", RT-10 as CS-23 gives it). The feel numbers: time to draw from the coat, time to raise, sway by range, by movement and by wind, recoil and recovery, time between shots, and reload.
+  - Pad (verb book): LT, which is L2, held, aims; RT, which is R2, fires.
+  - The photosensitivity line shows once, before the first shot. 'Reduce flashing' and 'loud noise softening' apply (5.9, AX-03, AX-04).
+  - Guns in the town itself stay stage 3, rare and late (his ruling, CS-23). The range changes nothing in the town.
+- Standard: AAA when used, with feel numbers measured (CS-23, RT-10); the zone effects as CS-31. Test: B: a bot fires 200 steady aimed shots in each of CS-23's cases. Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are retuned and logged. S: every feel row carries its source label. H: he shoots each drill and writes notes.
+- Source: his ruling of 1 Dec 15:48 (DESIGN-QUEUE item 14); BUILD-METHOD step B5; COMBAT-SYSTEM CS-10, CS-23 and CS-31 (RT-10's arm and leg shots kept there, Y1.5); the verb book's shoot row. Designed in: 5.9, AX-03, AX-04, AX-05 (aim assist three steps once guns exist).
+- Status: decided for zones and outcomes (CS-23, D3 yes); feel pending until measured. Coverage row: 6.11.6 (new). Stage 1 for the range; stage 3 for guns in the town.
 
