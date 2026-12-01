@@ -21,19 +21,15 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 | 13 | put on or take off a worn thing | 6 | 15 | 4 | expensive | 2 | stage 1 keeps the coat verb (SM-01); the general form needs CLO layers in Unreal |
 | 14 | teach a skill | 1 | 3 | 0 | none | 3 | one question |
 | 15 | push a vehicle or trolley | 3 | 10 | 3 | medium | 3 | body disposal by car is stage 2 to 3; low count |
-| 16 | keep books | 2 | 6 | 2 | cheap | 2 | the books are Sheila's in stage 1 |
-| 17 | forge a paper | 3 | 5 | 2 | cheap | 2 | the schemer's papers come with stage 2's justice and records |
-| 18 | repair a thing | 1 | 3 | 1 | cheap | 3 | one question |
-| 19 | ride with another | 1 | 3 | 1 | cheap | 2 | general but low count |
-| 20 | prop up a person | 2 | 4 | 3 | expensive | 3 | rare; expensive two-body |
-| 21 | snatch | 1 | 3 | 2 | medium | 2 | robbery's family; stage 2 |
-| 22 | march a held person | 2 | 4 | 3 | expensive | 2 | belongs with hold (stage 2) |
-| 23 | plant on a person | 2 | 4 | 3 | expensive | 2 | belongs with lift (stage 2) |
-| 24 | change hair or face | 1 | 3 | 2 | medium | 3 | the barber covers stage 1 and 2 |
-| 25 | address a crowd | 1 | 3 | 2 | medium | 3 | one question |
-| 26 | wrap a thing | 1 | 3 | 3 | expensive | 3 | rare |
-| 27 | swim | 1 | 1 | 1 | cheap | 3 | the design already climbs a conscious man out; a swim verb only for a chosen swim |
-| 28 | tow a vehicle | 1 | 1 | 2 | medium | 3 | one question |
+| 16 | repair a thing | 1 | 3 | 1 | cheap | 3 | one question |
+| 17 | ride with another | 1 | 3 | 1 | cheap | 2 | general but low count |
+| 18 | snatch | 1 | 3 | 2 | medium | 2 | robbery's family; stage 2 |
+| 19 | march a held person | 2 | 4 | 3 | expensive | 2 | belongs with hold (stage 2) |
+| 20 | change hair or face | 1 | 3 | 2 | medium | 3 | the barber covers stage 1 and 2 |
+| 21 | address a crowd | 1 | 3 | 2 | medium | 3 | one question |
+| 22 | wrap a thing | 1 | 3 | 3 | expensive | 3 | rare |
+| 23 | swim | 1 | 1 | 1 | cheap | 3 | the design already climbs a conscious man out; a swim verb only for a chosen swim |
+| 24 | tow a vehicle | 1 | 1 | 2 | medium | 3 | one question |
 
 ## Each candidate
 
@@ -157,23 +153,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 3 questions (N-BRE45, N-STE37, T-FN23); styles: ghost, brute; also a car with a body into the dock (T-FN23).
 - Recommended stage: 3. Body disposal by car is stage 2 to 3; low count.
 
-### 16. keep books
-
-- General form: write entries in a book he keeps (the debt book, two sets of books).
-- Animation family: the write family; props: the book; Unreal band cheap.
-- Rules touched: R05 records, 2.7.3 the wash, the inspector.
-- Unlocks: 2 questions (B2-A1-09, N-BUS18); styles: schemer, clean firm.
-- Recommended stage: 2. The books are Sheila's in stage 1.
-
-### 17. forge a paper
-
-- General form: forge a paper (a signature, a licence disc, a document).
-- Animation family: the write family; props: pen, paper, a blank form; Unreal band cheap.
-- Rules touched: R05 records, G03 (a forgery weighed when shown), 2.6 justice (forgery as a deed).
-- Unlocks: 3 questions (B3-A3-10, N-BUS17, N-DET19); styles: schemer.
-- Recommended stage: 2. The schemer's papers come with stage 2's justice and records.
-
-### 18. repair a thing
+### 16. repair a thing
 
 - General form: mend a thing he broke (a window) as amends.
 - Animation family: use set; props: glass, tools; Unreal band cheap.
@@ -181,7 +161,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 1 questions (N-ROL41); styles: clean firm.
 - Recommended stage: 3. One question.
 
-### 19. ride with another
+### 17. ride with another
 
 - General form: ride in another's vehicle by asking (a lift from a foreman, a stranger).
 - Animation family: the ride set; props: none; Unreal band cheap.
@@ -189,15 +169,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 1 questions (N-STR15); styles: talker.
 - Recommended stage: 2. General but low count.
 
-### 20. prop up a person
-
-- General form: put a man down or out into a pose (seated on a bench, in a cab seat).
-- Animation family: two-body place-a-body set; props: none; Unreal band expensive.
-- Rules touched: CS-16 bodies, 2.5.5 finding.
-- Unlocks: 2 questions (N-BRE13, N-STE23); styles: brute.
-- Recommended stage: 3. Rare; expensive two-body.
-
-### 21. snatch
+### 18. snatch
 
 - General form: snatch a held thing from a person and run.
 - Animation family: grab family with a prop; props: none; Unreal band medium.
@@ -205,7 +177,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 1 questions (N-GTA14); styles: brute.
 - Recommended stage: 2. Robbery's family; stage 2.
 
-### 22. march a held person
+### 19. march a held person
 
 - General form: move a man he holds, walking him (a hostage, a held man to a car).
 - Animation family: two-body escort (the hold family); props: none; Unreal band expensive.
@@ -213,15 +185,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 2 questions (N-GTA43, T-FN29); styles: brute.
 - Recommended stage: 2. Belongs with hold (stage 2).
 
-### 23. plant on a person
-
-- General form: slip a thing into a man's pocket or bag (the lift's reverse).
-- Animation family: the lift family (pocket, two-body); props: none; Unreal band expensive.
-- Rules touched: G13 plant deed, 1.6.13 felt by fixed limits.
-- Unlocks: 2 questions (N-NOV03, N-STE50); styles: schemer.
-- Recommended stage: 2. Belongs with lift (stage 2).
-
-### 24. change hair or face
+### 20. change hair or face
 
 - General form: change his face beyond the barber (grow or shave a moustache).
 - Animation family: none (a face state); props: none; Unreal band medium.
@@ -229,7 +193,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 1 questions (N-ROL34); styles: ghost.
 - Recommended stage: 3. The barber covers stage 1 and 2.
 
-### 25. address a crowd
+### 21. address a crowd
 
 - General form: speak to many at once (a speech from a crate).
 - Animation family: talk set to a group; props: none; Unreal band medium.
@@ -237,7 +201,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 1 questions (N-STR22); styles: talker.
 - Recommended stage: 3. One question.
 
-### 26. wrap a thing
+### 22. wrap a thing
 
 - General form: wrap a thing or a body (a carpet, a sheet).
 - Animation family: two-body body set; props: carpet, sheet; Unreal band expensive.
@@ -245,7 +209,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 1 questions (N-BRE12); styles: brute.
 - Recommended stage: 3. Rare.
 
-### 27. swim
+### 23. swim
 
 - General form: swim or climb out of the water by himself.
 - Animation family: none (a conscious man climbs out, 4.2.4); props: none; Unreal band cheap.
@@ -253,7 +217,7 @@ Adopted into the book now (stage 1 needs them): C01 give a thing (adopted in ste
 - Unlocks: 1 questions (W-Q186); styles: none.
 - Recommended stage: 3. The design already climbs a conscious man out; a swim verb only for a chosen swim.
 
-### 28. tow a vehicle
+### 24. tow a vehicle
 
 - General form: tow a vehicle.
 - Animation family: none (car rig); props: rope; Unreal band medium.

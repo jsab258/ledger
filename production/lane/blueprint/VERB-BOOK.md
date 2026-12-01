@@ -20,7 +20,7 @@ Under 6.6 (every key rebindable; holds can be toggles; keyboard alone and the tw
 
 ## The stage 1 core
 
-The smallest set that plays S01 to S09 and N01 to N06 with every style by pad alone (49 rows, ten of them the talk acts): walk, crouch, vault, sit, smoke, wait, hide, follow, flee, chase; manners; horn; the ten talk acts; ring; order; use; lock; force; search; take; drop; put; carry; give (money); give a thing (candidate C01, adopted: S05's carry hands over the envelope, and G07 names a cigarette offered as a kindness); knock at a door (candidate C03, adopted after the premise pass: stage 1's lines stand Frank at three women's doors); buy and sell; read; coat; break; the thing-acts table (the rows S01 to S05 use); throw; strike; guard; grab; yield; help up; drive; get in and out; the boot.
+The smallest set that plays S01 to S09 and N01 to N06 with every style by pad alone (50 rows, ten of them the talk acts): walk, crouch, vault, sit, smoke, wait, hide, follow, flee, chase; manners; horn; the ten talk acts; ring; order; use; lock; force; search; take; drop; put; carry; give (money); give a thing (candidate C01, adopted: S05's carry hands over the envelope, and G07 names a cigarette offered as a kindness); knock at a door (candidate C03, adopted after the premise pass: stage 1's lines stand Frank at three women's doors; WI-P09's knock follow-up answers it and comes into stage 1 with it); enter a line in a book (the fare book's line on Tuesday, S18); buy and sell; read; coat; break; the thing-acts table (the rows S01 to S05 use); throw; strike; guard; grab; yield; help up; drive; get in and out; the boot.
 
 Story by story (what each needs from the book):
 
@@ -32,7 +32,7 @@ Story by story (what each needs from the book):
 | N05 Every failure opens something | flee, yield, talk acts, the boot, search (the fail paths of S04 and S05) |
 | S05 The carry past the constable | carry, give a thing (the envelope at the landing), hide, crouch, follow, manners, talk acts (claim to the constable), drop (getting rid) |
 | S03 The debt book, Darren's £22 | read (the book), knock (a debtor's door), talk acts (ask, threaten, promise, offer), take (what he pays), manners (hard look), grab (rung 4 branch) |
-| N01 The wash at Sheila's count | give (money), put (the tin), take, read (the fare book), talk acts |
+| N01 The wash at Sheila's count | give (money), put (the tin), take, read and enter (the fare book), talk acts |
 | N02 Every act by pad alone | every core verb once, by pad |
 | S06 It comes back, and the count | talk acts, give, put, read |
 | S07 The day shift | drive, get in, the boot, talk acts, ring (the office), wait |
@@ -42,7 +42,7 @@ Story by story (what each needs from the book):
 | S09 An evening that holds | everything above, by choice |
 | N06 The ghost (style bot, pad alone) | walk slowly, crouch, hide, follow, throw (a stone to draw a watcher), lock, force (quietly), use, talk acts |
 
-Styles by pad alone (item 10's six, measure step 3): the ghost (walk slowly, crouch, hide, follow, throw a stone, lock, use, talk acts through a go-between); the talker (the ten talk acts from suggested lines and the menu, give, ring, order; never strikes, runs or draws); the schemer (claim marked invented, offer, promise, put as a plant, read, order); the brute (strike, guard, grab, break, force, search a man down, take); the clean firm (refuse, leave, buy, give, drive, read, the boot); the patient long-game player (wait, sit, buy, put in the tin, talk acts). Each style's acts in stage 1's span are in the core; its later acts (sends, plants of things, carried weapons) come with stage 2.
+Styles by pad alone (item 10's six, measure step 3): the ghost (walk slowly, crouch, hide, follow, throw a stone, lock, use, talk acts through a go-between); the talker (the ten talk acts from suggested lines and the menu, give, ring, order; never strikes, runs or draws); the schemer (claim marked invented, offer, promise, put as a plant, read, enter a false line in the fare book, order); the brute (strike, guard, grab, break, force, search a man down, take); the clean firm (refuse, leave, buy, give, drive, read, the boot); the patient long-game player (wait, sit, buy, put in the tin, talk acts). Each style's acts in stage 1's span are in the core; its later acts (sends, plants of things, carried weapons) come with stage 2.
 
 Left for later stages, each when its stage's stories first need it: drag, lift from a pocket, hold a person, burn, mark, the street as a weapon, carried weapons (stage 2), guns (stage 3), the send (from Act II, stage 2), write a letter (stage 2), the board and riding with his driver (stage 1 rows but not core: Pauline runs the board, and the ride skip is a convenience), the torch (stage 1, not core), disposal of bodies (stage 2), show a thing (candidate C02, stage 2).
 
@@ -52,7 +52,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 
 ## Counts
 
-64 rows: 52 designed in stage 1, 8 designed in stage 2, 1 designed in stage 3, and 3 candidates (C01 give a thing and C03 knock at a door, adopted for stage 1; C02 show, stage 2). Stage 1 core: 49. The premise pass (questions/PREMISE-PASS-2026-12.md) found three designed acts missing from the first draft (sleep and 'wait until', 7.11; outings asked in talk, 3.2.8; burial, CS-16) and added them to their rows; the other missing acts are ranked in VERB-CANDIDATES.md. Unreal bands: see each row; the expensive families are the fight set, grabs and the two-body sets (search a person, help up, drag, lift, hold) and the coat change (CLO layers), which stage 1 builds light in the browser.
+65 rows: 53 designed in stage 1, 8 designed in stage 2, 1 designed in stage 3, and 3 candidates (C01 give a thing and C03 knock at a door, adopted for stage 1; C02 show, stage 2). Stage 1 core: 50. The premise pass and its review (questions/PREMISE-PASS-2026-12.md) found designed acts missing from the first draft (sleep and 'wait until', 7.11; outings asked in talk, 3.2.8; burial, CS-16; planting as half of the lift, G13 decision 12; the line in the book, S18; a forger as the only route to a forgery, G13; a posed body, CS-16's 10b follow-up; the knock's answer, WI-P09) and put them in their rows; the other missing acts are ranked in VERB-CANDIDATES.md. Unreal bands: see each row; the expensive families are the fight set, grabs and the two-body sets (search a person, help up, drag, lift, hold) and the coat change (CLO layers), which stage 1 builds light in the browser.
 
 ## The verbs
 
@@ -70,7 +70,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 ### crouch (stage 1 core)
 
 - Id: crouch. Stage 1. Status: designed. Source: 1.1.1, 1.1.5, CS-12.
-- Input: pad right shoulder click (B on pad by default; toggle or hold); keys C; talk: none.
+- Input: pad B (tap; toggle or hold in settings); keys C; talk: none.
 - Takes: none. Needs: on foot.
 - Animation family: locomotion (crouch set) (Epic samples or Mixamo locomotion set; Unreal band cheap).
 - On screen: lower stance; footsteps halved.
@@ -298,6 +298,15 @@ A new verb enters the book only with: the questions or stories that need it (the
 - On screen: the line on the board; Pauline runs it if he never does.
 - Writes (law 1): deed none; facts which car is where (an alibi or witness). Seen or heard by: anyone in the office.
 
+### write a line in a book he keeps or is handed (the fare book, the debt book): true, false or blank (stage 1 core)
+
+- Id: enter. Stage 1. Status: designed. Source: BLUEPRINT-03 the line in the book (Tuesday), 3.x story needs S18; R05; found missing by the review.
+- Input: pad A at the open book with the pen; the line built from the act menu (a fare: who, where, how much); keys E at the book; talk: typed words read as the line's content, never as power.
+- Takes: a book (a record, R05); the nouns of the line. Needs: the book in reach and open.
+- Animation family: read set (writing) (authored one-body; Unreal band cheap).
+- On screen: the line in the book in his hand.
+- Writes (law 1): deed a claim on a record (a planted entry when false); facts the line stored word for word, classed true, false or blank (R05). Seen or heard by: whoever reads the book later.
+
 ### write a letter, a note or a tip (the claim builder on paper)
 
 - Id: write. Stage 2. Status: designed. Source: 3.6.6 (letters use the same builder), 6.10, BF13.
@@ -430,20 +439,20 @@ A new verb enters the book only with: the questions or stories that need it (the
 ### change the coat (dark coat on, outfits, a scarf up and hat down) (stage 1 core)
 
 - Id: coat. Stage 1. Status: designed. Source: 1.6.6, 1.6.10, 1.4.4, SM-01.
-- Input: pad Y held at the office or wherever he holds the coat; keys one key at the office; talk: none.
+- Input: pad A held at the peg or wardrobe where the coat hangs; a held scarf or hat by the D-pad right pick; keys one key at the office; talk: none.
 - Takes: a thing: a coat, scarf, hat he holds. Needs: holds the garment; outfit changes where he keeps them.
 - Animation family: coat on and off set (CLO layer change (expensive in Unreal; light in stage 1); Unreal band expensive).
 - On screen: the look changes; a second coat breaks the coat rung.
 - Writes (law 1): deed none; facts his look (G13 rule 4). Seen or heard by: anyone with sight.
 
-### lift from a pocket
+### lift from or plant into a pocket or bag (one verb, G13, decision 12)
 
-- Id: lift. Stage 2. Status: designed. Source: 1.6.13.
+- Id: lift. Stage 2. Status: designed. Source: 1.6.13, G13 (decision 12).
 - Input: pad A held 2 s beside or behind; keys E held; talk: none.
 - Takes: a person in a crowd, queue or caff; the one thing worth taking. Needs: beside or behind; felt by fixed limits.
 - Animation family: pocket set (two-body) (KIM; Unreal band expensive).
 - On screen: his head turns before he feels it.
-- Writes (law 1): deed lift; facts the thing's holder. Seen or heard by: the mark if felt; anyone with sight.
+- Writes (law 1): deed lift or plant; facts the thing's holder. Seen or heard by: the mark if felt; anyone with sight.
 
 ### break by hand (a window, windscreen, lamp, sign, bulb) (stage 1 core)
 
@@ -501,11 +510,11 @@ A new verb enters the book only with: the questions or stories that need it (the
 
 ### knock at a door (a home, an office, a back door) to bring the occupant to it (stage 1 core)
 
-- Id: knock. Stage 1. Status: candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; G14 and 2.2.6 answer it. Source: premise pass, VERB-CANDIDATES rank 1.
+- Id: knock. Stage 1. Status: candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; the answer is WI-P09's knock follow-up (item 10b), whose rows come into stage 1 with it. Source: premise pass, VERB-CANDIDATES rank 1; WI-P09 follow-up (a knock at the door).
 - Input: pad A at a shut door that is not his; keys E at a shut door that is not his; talk: then talk as any talk; calling through the door is talk.
 - Takes: an opening: a door with someone behind it. Needs: the door shut; someone home by his routine.
 - Animation family: one-body knock (the use set's reach) and a sound (authored one-body; Unreal band cheap).
-- On screen: a knock at its reach; the occupant comes, calls out or keeps still by routine and temper.
+- On screen: a knock at its reach; the occupant answers through the door first and opens or not by WI-P09's knock follow-up (item 10b: a voice he knows, a role he believes, nerve 0.4; after 23:00 only a known voice).
 - Writes (law 1): deed none (an act with the seven slots, seen like any act; repeated at night it is a nuisance read by temper); facts the occupant holds that Frank called; neighbours who see. Seen or heard by: the occupant by sound; anyone facing the door.
 
 ### give a thing he carries to a person (a cigarette, a tea set down, a coat, a photograph, the envelope) (stage 1 core)

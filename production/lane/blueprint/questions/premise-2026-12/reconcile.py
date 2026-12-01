@@ -30,6 +30,10 @@ RULE_HOLDS={
  'walk backwards':'holds: walk','plant a bug':'holds: put (a thing placed in a room)','fit a part to a vehicle':'holds: a thing-act by the kinds table (1.6.8)',
  'lead an animal':'holds: the premise is asking around (talk-ask)','compliment or flirt':'holds: small talk under 3.2.8',
  'repaint a vehicle':'holds: a respray is bought from Shaun Hewson (1.2.9) by talk and payment','pick a plant':None,
+ 'forge a paper':'holds: forgeries come only through a maker who remembers making them (G13, G21): Frank asks or pays a forger in talk (review should-fix)',
+ 'prop up a person':'holds: a hidden or posed body is designed in CS-16 follow-up of item 10b (N-BRE13), stage 2, by carry and put (review should-fix)',
+ 'plant on a person':'holds: lifting and planting small things is one verb (G13, decision 12; 1.6.13), the book row lift (review should-fix)',
+ 'keep books':'holds: a line written in a book Frank keeps is the enter row (BLUEPRINT-03, the line in the book; review must-fix 2)',
  'dig or bury':'holds: burial in diggable ground the map marks is designed as a body-disposal act (BLUEPRINT-01 CS-16 system pass line, BF09); the book row dispose names it'}
 SETTLE={ # disagreements settled one by one: id -> (verdict, candidate, why)
  'N-BRE16':('candidate','signal by hand','flagging down a motorist needs a hand signal; the tunic is wearable (CS-33)'),

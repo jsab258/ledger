@@ -42,7 +42,7 @@ Each line: id | verb | takes | needs | stage | status
 - read | read a letter, a paper, a timetable, the Ledger | a thing with text; the Ledger | holds or faces the paper | stage 1 | designed
 - torch | switch a torch on or off | a thing: torch | carries a torch (one of two coat things) | stage 1 | designed
 - coat | change the coat (dark coat on, outfits, a scarf up and hat down) | a thing: a coat, scarf, hat he holds | holds the garment; outfit changes where he keeps them | stage 1 | designed
-- lift | lift from a pocket | a person in a crowd, queue or caff; the one thing worth taking | beside or behind; felt by fixed limits | stage 2 | designed
+- lift | lift from or plant into a pocket or bag (one verb, G13, decision 12) | a person in a crowd, queue or caff; the one thing worth taking | beside or behind; felt by fixed limits | stage 2 | designed
 - break | break by hand (a window, windscreen, lamp, sign, bulb) | a thing or a surface | in reach; a thing to strike with or bare | stage 1 | designed
 - burn | burn or set fire (with a lighter) | a thing, a building | holds a lighter or matches | stage 2 | designed
 - mark | mark a surface (chalk or paint) | a surface: wall, shutter, door, pavement, car | holds chalk or paint | stage 2 | designed
@@ -62,6 +62,7 @@ Each line: id | verb | takes | needs | stage | status
 - getin | get in or out (driver or passenger; boot and load space to hide) | a vehicle; a seat | a car he may open, or forced | stage 1 | designed
 - boot | open or shut the boot; put in or take out | a vehicle's boot; a thing; a body | he has its key, or it is forced | stage 1 | designed
 - ride | ride as a passenger and skip the ride | a driver (Kevin, Terry, a crewman); a landmark | his driver present | stage 1 | designed
+- enter | write a line in a book he keeps or is handed (the fare book, the debt book): true, false or blank | a book (a record, R05); the nouns of the line | the book in reach and open | stage 1 | designed
 - write | write a letter, a note or a tip (the claim builder on paper) | a person (addressee); the nouns Frank holds | holds paper and pen; posted or handed | stage 2 | designed
 - knock | knock at a door (a home, an office, a back door) to bring the occupant to it | an opening: a door with someone behind it | the door shut; someone home by his routine | stage 1 | candidate
 - give-thing | give a thing he carries to a person (a cigarette, a tea set down, a coat, a photograph, the envelope) | a person; a thing he carries | the thing is his to give (or he carries it for a job); the person present | stage 1 | candidate

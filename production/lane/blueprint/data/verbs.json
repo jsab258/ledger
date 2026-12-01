@@ -26,7 +26,7 @@
    "id": "crouch",
    "verb": "crouch",
    "group": "body",
-   "pad": "right shoulder click (B on pad by default; toggle or hold)",
+   "pad": "B (tap; toggle or hold in settings)",
    "keys": "C",
    "talk": "none",
    "objects": "none",
@@ -824,7 +824,7 @@
    "id": "coat",
    "verb": "change the coat (dark coat on, outfits, a scarf up and hat down)",
    "group": "hands",
-   "pad": "Y held at the office or wherever he holds the coat",
+   "pad": "A held at the peg or wardrobe where the coat hangs; a held scarf or hat by the D-pad right pick",
    "keys": "one key at the office",
    "talk": "none",
    "objects": "a thing: a coat, scarf, hat he holds",
@@ -843,7 +843,7 @@
   },
   {
    "id": "lift",
-   "verb": "lift from a pocket",
+   "verb": "lift from or plant into a pocket or bag (one verb, G13, decision 12)",
    "group": "hands",
    "pad": "A held 2 s beside or behind",
    "keys": "E held",
@@ -854,13 +854,13 @@
    "clip": "KIM",
    "cost": "expensive",
    "feedback": "his head turns before he feels it",
-   "deed": "lift",
+   "deed": "lift or plant",
    "facts": "the thing's holder",
    "seen": "the mark if felt; anyone with sight",
    "stage": 2,
    "core": false,
    "status": "designed",
-   "source": "1.6.13"
+   "source": "1.6.13, G13 (decision 12)"
   },
   {
    "id": "break",
@@ -1262,6 +1262,27 @@
    "source": "1.2.8"
   },
   {
+   "id": "enter",
+   "verb": "write a line in a book he keeps or is handed (the fare book, the debt book): true, false or blank",
+   "group": "talk",
+   "pad": "A at the open book with the pen; the line built from the act menu (a fare: who, where, how much)",
+   "keys": "E at the book",
+   "talk": "typed words read as the line's content, never as power",
+   "objects": "a book (a record, R05); the nouns of the line",
+   "preconditions": "the book in reach and open",
+   "anim_family": "read set (writing)",
+   "clip": "authored one-body",
+   "cost": "cheap",
+   "feedback": "the line in the book in his hand",
+   "deed": "a claim on a record (a planted entry when false)",
+   "facts": "the line stored word for word, classed true, false or blank (R05)",
+   "seen": "whoever reads the book later",
+   "stage": 1,
+   "core": true,
+   "status": "designed",
+   "source": "BLUEPRINT-03 the line in the book (Tuesday), 3.x story needs S18; R05; found missing by the review"
+  },
+  {
    "id": "write",
    "verb": "write a letter, a note or a tip (the claim builder on paper)",
    "group": "talk",
@@ -1294,14 +1315,14 @@
    "anim_family": "one-body knock (the use set's reach) and a sound",
    "clip": "authored one-body",
    "cost": "cheap",
-   "feedback": "a knock at its reach; the occupant comes, calls out or keeps still by routine and temper",
+   "feedback": "a knock at its reach; the occupant answers through the door first and opens or not by WI-P09's knock follow-up (item 10b: a voice he knows, a role he believes, nerve 0.4; after 23:00 only a known voice)",
    "deed": "none (an act with the seven slots, seen like any act; repeated at night it is a nuisance read by temper)",
    "facts": "the occupant holds that Frank called; neighbours who see",
    "seen": "the occupant by sound; anyone facing the door",
    "stage": 1,
    "core": true,
-   "status": "candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; G14 and 2.2.6 answer it",
-   "source": "premise pass, VERB-CANDIDATES rank 1"
+   "status": "candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; the answer is WI-P09's knock follow-up (item 10b), whose rows come into stage 1 with it",
+   "source": "premise pass, VERB-CANDIDATES rank 1; WI-P09 follow-up (a knock at the door)"
   },
   {
    "id": "give-thing",

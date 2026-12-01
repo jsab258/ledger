@@ -13,7 +13,7 @@
 ### crouch (stage 1 core)
 
 - Id: crouch. Stage 1. Status: designed. Source: 1.1.1, 1.1.5, CS-12.
-- Input: pad right shoulder click (B on pad by default; toggle or hold); keys C; talk: none.
+- Input: pad B (tap; toggle or hold in settings); keys C; talk: none.
 - Takes: none. Needs: on foot.
 - Animation family: locomotion (crouch set) (Epic samples or Mixamo locomotion set; Unreal band cheap).
 - On screen: lower stance; footsteps halved.
@@ -241,6 +241,15 @@
 - On screen: the line on the board; Pauline runs it if he never does.
 - Writes (law 1): deed none; facts which car is where (an alibi or witness). Seen or heard by: anyone in the office.
 
+### write a line in a book he keeps or is handed (the fare book, the debt book): true, false or blank (stage 1 core)
+
+- Id: enter. Stage 1. Status: designed. Source: BLUEPRINT-03 the line in the book (Tuesday), 3.x story needs S18; R05; found missing by the review.
+- Input: pad A at the open book with the pen; the line built from the act menu (a fare: who, where, how much); keys E at the book; talk: typed words read as the line's content, never as power.
+- Takes: a book (a record, R05); the nouns of the line. Needs: the book in reach and open.
+- Animation family: read set (writing) (authored one-body; Unreal band cheap).
+- On screen: the line in the book in his hand.
+- Writes (law 1): deed a claim on a record (a planted entry when false); facts the line stored word for word, classed true, false or blank (R05). Seen or heard by: whoever reads the book later.
+
 ### write a letter, a note or a tip (the claim builder on paper)
 
 - Id: write. Stage 2. Status: designed. Source: 3.6.6 (letters use the same builder), 6.10, BF13.
@@ -373,20 +382,20 @@
 ### change the coat (dark coat on, outfits, a scarf up and hat down) (stage 1 core)
 
 - Id: coat. Stage 1. Status: designed. Source: 1.6.6, 1.6.10, 1.4.4, SM-01.
-- Input: pad Y held at the office or wherever he holds the coat; keys one key at the office; talk: none.
+- Input: pad A held at the peg or wardrobe where the coat hangs; a held scarf or hat by the D-pad right pick; keys one key at the office; talk: none.
 - Takes: a thing: a coat, scarf, hat he holds. Needs: holds the garment; outfit changes where he keeps them.
 - Animation family: coat on and off set (CLO layer change (expensive in Unreal; light in stage 1); Unreal band expensive).
 - On screen: the look changes; a second coat breaks the coat rung.
 - Writes (law 1): deed none; facts his look (G13 rule 4). Seen or heard by: anyone with sight.
 
-### lift from a pocket
+### lift from or plant into a pocket or bag (one verb, G13, decision 12)
 
-- Id: lift. Stage 2. Status: designed. Source: 1.6.13.
+- Id: lift. Stage 2. Status: designed. Source: 1.6.13, G13 (decision 12).
 - Input: pad A held 2 s beside or behind; keys E held; talk: none.
 - Takes: a person in a crowd, queue or caff; the one thing worth taking. Needs: beside or behind; felt by fixed limits.
 - Animation family: pocket set (two-body) (KIM; Unreal band expensive).
 - On screen: his head turns before he feels it.
-- Writes (law 1): deed lift; facts the thing's holder. Seen or heard by: the mark if felt; anyone with sight.
+- Writes (law 1): deed lift or plant; facts the thing's holder. Seen or heard by: the mark if felt; anyone with sight.
 
 ### break by hand (a window, windscreen, lamp, sign, bulb) (stage 1 core)
 
@@ -444,11 +453,11 @@
 
 ### knock at a door (a home, an office, a back door) to bring the occupant to it (stage 1 core)
 
-- Id: knock. Stage 1. Status: candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; G14 and 2.2.6 answer it. Source: premise pass, VERB-CANDIDATES rank 1.
+- Id: knock. Stage 1. Status: candidate (C03), adopted for stage 1: stage 1's lines stand Frank at Julie's, Rita's and Sylvia's doors; the answer is WI-P09's knock follow-up (item 10b), whose rows come into stage 1 with it. Source: premise pass, VERB-CANDIDATES rank 1; WI-P09 follow-up (a knock at the door).
 - Input: pad A at a shut door that is not his; keys E at a shut door that is not his; talk: then talk as any talk; calling through the door is talk.
 - Takes: an opening: a door with someone behind it. Needs: the door shut; someone home by his routine.
 - Animation family: one-body knock (the use set's reach) and a sound (authored one-body; Unreal band cheap).
-- On screen: a knock at its reach; the occupant comes, calls out or keeps still by routine and temper.
+- On screen: a knock at its reach; the occupant answers through the door first and opens or not by WI-P09's knock follow-up (item 10b: a voice he knows, a role he believes, nerve 0.4; after 23:00 only a known voice).
 - Writes (law 1): deed none (an act with the seven slots, seen like any act; repeated at night it is a nuisance read by temper); facts the occupant holds that Frank called; neighbours who see. Seen or heard by: the occupant by sound; anyone facing the door.
 
 ### give a thing he carries to a person (a cigarette, a tea set down, a coat, a photograph, the envelope) (stage 1 core)

@@ -10,11 +10,11 @@ L=[]
 for setname in ['main']:
     rows=[r for r in allv if r['set']==setname]
     for mode in ['strict','lenient']:
-        for drop in [False,True]:
-            rr=[r for r in rows if not (drop and prem(r['id'])=='out')]
+        for drop in [False,True,'cand']:
+            rr=[r for r in rows if not ((drop is True and prem(r['id'])=='out') or (drop=='cand' and prem(r['id']) in ('out','candidate')))]
             c=collections.Counter(r[mode].replace('out by his ruling','out') for r in rr)
             n=sum(v for k,v in c.items() if k!='out')
-            L.append(f"| {mode} | {'without premise-out' if drop else 'all'} | {len(rr)} | {c['well']} ({100*c['well']/n:.1f}%) | {c['partly']} ({100*c['partly']/n:.1f}%) | {c['missing']+c['contradictory']} ({100*(c['missing']+c['contradictory'])/n:.1f}%) | {c['out']} |")
+            L.append(f"| {mode} | { {False:'all',True:'without premise-out','cand':'without premise-out and candidate'}[drop] } | {len(rr)} | {c['well']} ({100*c['well']/n:.1f}%) | {c['partly']} ({100*c['partly']/n:.1f}%) | {c['missing']+c['contradictory']} ({100*(c['missing']+c['contradictory'])/n:.1f}%) | {c['out']} |")
 print('| Reading | Questions | Counted | Well | Partly | Missing or contradictory | Out by his ruling (not counted) |'); print('|---|---|---|---|---|---|---|')
 print('\n'.join(L))
 # blind sets: miss = a build-level shortfall ('rule now') in either judge (strict) or both short and one rule now (lenient)
