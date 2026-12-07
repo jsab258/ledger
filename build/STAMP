@@ -1,8 +1,8 @@
 {
- "run": "dryrun-F8-review",
- "role": "review",
+ "run": "dryrun-F10-advisor",
+ "role": "advisor",
  "step": "T0",
- "claimed": "2026-12-07T17:46:05+00:00",
- "refreshed": "2026-12-07T17:46:23+00:00",
- "state": "stopped"
+ "claimed": "2026-12-07T17:47:01+00:00",
+ "refreshed": "2026-12-07T17:47:01+00:00",
+ "state": "claimed"
 }
