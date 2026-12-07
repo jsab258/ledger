@@ -23,7 +23,7 @@
   "Cold-store shift: the brief's 17:30 and the blueprint's half past five mornings are both kept (day shift leaves 17:30; night shift leaves 05:30). Which one is the 'packing shift' fare of 3.x needs the keeper's word; the contract test (2.15.2) uses the morning shift.",
   "Drivers: BLUEPRINT-02 2.7 says a £90 weekly wage per driver; the 24 Nov economy choice is half of each car's takings (about £65 to £125 a week). The economy wins; the wages_dock_cold row is for dockers and cold-store hands only. The Friday reckoning at the counter is chosen.",
   "Rent: £18 every Friday to Mr Leonard Askew of Agar & Co's agents at Mickey's counter, time 11:00 to 12:00 chosen. The story frame's Dawn Pybus (running for the rent collector) is not used (letters-and-print.json open point).",
-  "Early closing: none built (see shop_hours.early_closing_note); shop-hours-1990 found Thursday as Hull's early-closing day but no 1990 source.",
+  "Early closing (amended 2 Dec 2026): built, one afternoon a week per retail shop at 13:00 on Monday, Tuesday or Wednesday (places.json shop_hours_rule); the days are chosen and the law points unverified at the Act text. The earlier \"none built\" is void.",
   "Beat: G5's cycle of about 7 real minutes is real time, so at 2 s a game minute a 22:00 to 06:00 night holds about 2.4 cycles (about 200 game minutes each). The doors-in-sight standards of G5 still hold (4 and 7.5 real minutes).",
   "Ferry: half-hourly until 17:30 and the last crossing from the Hook at 23:00 Monday to Saturday are the paper's (issue_03, issue_11); two boats, 25-minute crossings, five-minute turnarounds, the :10 and :40 arrivals, the evening boat's :55 arrivals and the Sunday service are chosen. Tom's 15:40 arrival on Monday 15 Oct is a regular :40 arrival.",
   "Bin day (Wednesday), post, paper-delivery and bus times, milk float's route, the second post: chosen (no source). Milk float 05:30 to 07:30 is sounds.json's.",
@@ -47,7 +47,7 @@
  "shop_hours": {
   "rule": "Hours are in places.json only (place id, days, from, to, back room). This block lists, by id, which places open on which weekday and which are shut all day: no times are repeated here.",
   "early_closing_day": null,
-  "early_closing_note": "None: G10 and 4.3.3 give Monday to Saturday 09:00 to 17:30. Thursday is market day instead (see market).",
+  "early_closing_note": "Amended 2 Dec 2026 (early_closing_day stays null because the schema wants a null: the days are per shop, in early_closing) (owner's yes with guardrails): each retail shop shuts at 13:00 on its own early-closing day (Monday, Tuesday or Wednesday) and all day Sunday; the newsagent is the one corner shop open every day. Hours live in places.json (shop_hours_rule); the law points are UNVERIFIED at the Act text (repository summary only). The earlier text (\"None: G10 and 4.3.3 give Monday to Saturday 09:00 to 17:30\") is void.",
   "open_on": {
    "mon": [
     "mickeys",
@@ -341,7 +341,27 @@
     "tea_stall"
    ]
   },
-  "src": "G10; places.json"
+  "src": "G10; places.json",
+  "early_closing": {
+   "mon": [
+    "grocer",
+    "ironmonger",
+    "waynes_pawn"
+   ],
+   "tue": [
+    "ritas",
+    "chandlery",
+    "second_hand"
+   ],
+   "wed": [
+    "laveracks",
+    "metcalfes",
+    "barber"
+   ]
+  },
+  "early_closing_closes": "13:00",
+  "corner_shop": "newsagent",
+  "guardrail": "never blocks a story step or a must-have: places.json shop_hours_rule.guardrail (an S test)"
  },
  "shifts": [
   {
@@ -2091,5 +2111,271 @@
     "about 7 real minutes (about 400 game minutes at 60 s)"
    ]
   ]
+ },
+ "talk": {
+  "id": "talk",
+  "decided": "owner 2 Dec 2026 (weather small talk; dates in talk); lines owed to lines/ by the data step, the keys and rules here; first values",
+  "rules": [
+   "one voice at a time, about 7 words a line, a person's own line once a day at most, a shared line never twice in one real hour anywhere (3.6.3)",
+   "words come from tokens filled from the clock and the weather draw, never typed into a line, so a save replays them",
+   "no real person, event or news (2.1.6); no child, no drink, no gambling (canon content rule); nothing about presents for children"
+  ],
+  "weather_small_talk": {
+   "situation_keys": [
+    "weather_dry",
+    "weather_drizzle",
+    "weather_rain",
+    "weather_bright",
+    "weather_tomorrow"
+   ],
+   "reads": "the day's drawn weather and the next change in six game hours; weather_tomorrow reads tomorrow's drawn type (always right, as the radio does)",
+   "per_key_min_lines_per_speaker_kind": 6,
+   "speaker_kinds": [
+    "neighbour",
+    "shopkeeper",
+    "worker",
+    "passer-by"
+   ],
+   "first_lines": {
+    "weather_dry": [
+     "Dry again. Won't last.",
+     "Grey, but it's not raining."
+    ],
+    "weather_drizzle": [
+     "Drizzle. The wet kind that gets in.",
+     "Bit of mizzle. Always is."
+    ],
+    "weather_rain": [
+     "Pouring. Mind the gutters.",
+     "Rain again. Keep moving."
+    ],
+    "weather_bright": [
+     "Sun's out. Make the most.",
+     "Look at that. A bit of sun."
+    ],
+    "weather_tomorrow": [
+     "They say {tomorrow_type} tomorrow.",
+     "Rain tomorrow, so they say."
+    ]
+   },
+   "chosen": true
+  },
+  "dates_in_talk": {
+   "tokens": {
+    "{date_said}": "the date said as people say it (\"the sixteenth\")",
+    "{weekday}": "the weekday",
+    "{weeks_to_christmas}": "whole weeks to Christmas Day, floor of days divided by 7",
+    "{days_to_christmas}": "days to Christmas Day"
+   },
+   "situation_keys": [
+    "date_today",
+    "weekday_hook",
+    "christmas_runup"
+   ],
+   "weekday_hooks": {
+    "mon": "back to the week; the bins stay in till Tuesday evening",
+    "tue": "bins out at eight tonight; the Pilot is out",
+    "wed": "bin lorry in the morning; three shops shut at one on Wednesdays (places.json early closing)",
+    "thu": "market day in Copper Row; the shops are quiet",
+    "fri": "the Pilot is out; the rent is due at Mickey's counter",
+    "sat": "match day; the street fills at three and five",
+    "sun": "shops shut; the chapel; the bells; the ferry runs four times"
+   },
+   "weekday_hooks_src": "timetables.json services, weekly, match, ferry; places.json shop_hours_rule",
+   "christmas": {
+    "date": "1990-12-25",
+    "weekday": "tue",
+    "talk_starts": "1990-11-12",
+    "say_weeks_until": "1990-12-11",
+    "say_days_from": "1990-12-12",
+    "days_to_christmas_on": {
+     "1990-11-12": 43,
+     "1990-11-30": 25,
+     "1990-12-02": 23
+    },
+    "weeks_on": {
+     "1990-11-12": 6,
+     "1990-12-02": 3
+    },
+    "lights": "lines about the Christmas lights wait for the lights' own date (one dated happening in 2.1.6, the story lane's date, not set here)",
+    "frequency": "a person gives at most one date or Christmas line a day; shared Christmas lines at most one in four of the shared lines from 12 Nov, one in two from 12 Dec (first values)",
+    "topics": "the lights, cards and the last posting day (unverified, not set), the chapel, the turkey and the shops' hours; not presents for children, not drink, not gambling"
+   },
+   "check": "25 Dec 1990 is a Tuesday and 15 Oct 1990 a Monday (checked with Python datetime)",
+   "chosen": true
+  }
+ },
+ "radio_lines": {
+  "id": "radio_lines",
+  "decided": "owner 2 Dec 2026 (radio dedications, the sea forecast, ferry times); the lines and data side only; the sound side, the voices and the station name are the sound session's (sounds.json radio.stage_1)",
+  "rules": [
+   "text only here; the stage 1 station has no name yet (sounds.json radio.stage_1.station.name null); a line names no real station, programme, person or song",
+   "no child, no drink, no gambling in any line (canon content rule); no real news",
+   "a bulletin reads the seeded days exactly (always right, owner 2 Dec 20:10)"
+  ],
+  "ferry_times": {
+   "data": "ferry.mon_sat.departures_from_hook and ferry.sun.departures_from_hook (this file)",
+   "lines": [
+    "The next ferry leaves the Hook at {next_departure_said}.",
+    "The boats after that: {second_departure_said}, then {third_departure_said}.",
+    "The last ferry tonight leaves the Hook at eleven.",
+    "That was the last boat tonight. First one tomorrow, {first_departure_said}.",
+    "Sundays, four crossings: a quarter to eleven, a quarter to two, a quarter to five and a quarter to eight."
+   ],
+   "rules": "every time is read from the ferry data by the clock and the weekday, never typed into a line; the Sunday line is the one fixed text and is checked against ferry.sun by the test; said as people say it (\"a quarter past\", \"ten to\")",
+   "when": "in the hourly bulletin (the next two departures) and once in the dedications programme",
+   "test": "S: for every game hour of a week, the departure a bulletin names is the next in the data; the Sunday line equals ferry.sun",
+   "chosen": true
+  },
+  "sea_forecast": {
+   "area": "the Approaches (an invented name; no real sea area is named)",
+   "by_day_type": {
+    "dry_overcast": "Approaches: south-westerly 3 or 4. Sea slight. Visibility good. Overcast, dry.",
+    "drizzle": "Approaches: westerly 4. Sea moderate. Visibility moderate in drizzle.",
+    "rain": "Approaches: westerly 5 or 6. Sea rough. Visibility poor in rain.",
+    "bright_spell": "Approaches: south-westerly 3. Sea slight. Visibility good. Sunny intervals."
+   },
+   "rules": [
+    "the words come from this fixed table by the day's drawn type, today and tomorrow, always right",
+    "no wind or sea state exists in the game and none moves a boat or a landing: colour only; no gale warning (2.1.4's rejection stands)",
+    "read once in the evening bulletin and once in the morning one (first value)"
+   ],
+   "test": "S: for every drawn day type the bulletin's sea line equals its table row; no rule reads the wind words",
+   "chosen": true
+  },
+  "dedications": {
+   "programme": "the dinner-time dedications on the draft grid (sounds.json radio.programme_grid, 12:00 to 14:00); a draft the writing job adapts",
+   "per_programme": "at most 4 dedications (first value), picked by the day's seed so the same seed gives the same radio",
+   "kinds": [
+    "birthday",
+    "anniversary",
+    "thanks",
+    "get_well",
+    "for_the_shift"
+   ],
+   "templates": {
+    "birthday": "Many happy returns to {to}, from {from}.",
+    "anniversary": "Congratulations to {to} and {to2} on the day.",
+    "thanks": "{from} says thank you to {to} for the lift.",
+    "get_well": "A get well soon to {to}, from {from}.",
+    "for_the_shift": "This one goes out to the {shift} shift on the dock."
+   },
+   "rules": [
+    "names are adults from people/ flagged for the air; a dedication states nothing the receiver's or sender's file contradicts and no secret",
+    "it is colour: a dedication is not a deed and not a clue; a story clue is never carried in one",
+    "a person who hears his own name on a set holds that he did (a heard fact, law 1) and may say so in a line next day",
+    "no child is named or meant, no drink, no gambling, no real song or station",
+    "lines owed: at least 6 per kind (first value)"
+   ],
+   "test": "S: every {to} and {from} resolves to an adult person; no line names a drink, a game of chance or a child (content gate)",
+   "chosen": true
+  }
+ },
+ "sound_timetable": {
+  "id": "sound_timetable",
+  "decided": "owner 2 Dec 2026 (ferry horn by timetable, Sunday bells, the Remembrance Sunday silence); the timetable data only; the sounds, reach and mix are the sound session's",
+  "ferry_horn": {
+   "rule": "one short blast at each departure from the Hook (the ferry's departures_from_hook, mon_sat and sun); two at the 23:00 last crossing Monday to Saturday; none at arrivals (first value)",
+   "data": "ferry.mon_sat.departures_from_hook, ferry.sun.departures_from_hook",
+   "reach": "the sound side's reach bands (2.2.4); carried along the quay road",
+   "test": "S: a blast event exists for each departure in the data and for no other minute",
+   "chosen": true
+  },
+  "chapel_bells": {
+   "place": "chapel",
+   "sunday": [
+    {
+     "rings_from": "10:15",
+     "rings_to": "10:25",
+     "service": "10:30"
+    },
+    {
+     "rings_from": "17:45",
+     "rings_to": "17:55",
+     "service": "18:00"
+    }
+   ],
+   "remembrance_sunday_1990-11-11": [
+    {
+     "rings_from": "10:15",
+     "rings_to": "10:25",
+     "service": "10:30"
+    }
+   ],
+   "other_days": "none",
+   "note": "the map does not say whether the chapel has a bell; a small turret bell is chosen. Times are chosen (places.json gives the chapel Sunday 08:00 to 19:00; the service 10:30 is 2.1.6's). Unverified: no source.",
+   "test": "S: bell events exist on each Sunday of the calendar at these times, and on no weekday",
+   "chosen": true
+  },
+  "remembrance_silence": {
+   "date": "1990-11-11",
+   "weekday": "sun",
+   "start": "11:00",
+   "end": "11:10",
+   "real_seconds": 20,
+   "why": "the two minutes' silence at 11:00 on Remembrance Sunday; two game minutes are 4 real seconds at 120 s a game hour, too short to be heard, so the window is ten game minutes (20 real seconds), chosen",
+   "rules": [
+    "street lines (3.6.3) and street barks are held for the window and resume after it",
+    "AI cars sound no horn; bells and radio speech are off or turned down (the sound side sets how)",
+    "the chapel service is 10:30 (events: remembrance_sunday) and carries on",
+    "nothing is a deed in it: no rule is added for a player who breaks it"
+   ],
+   "test": "S: no street line starts between 11:00 and 11:10 on 11 Nov and the lines resume at 11:10",
+   "src": "events remembrance_sunday (this file); times chosen",
+   "chosen": true
+  }
+ },
+ "traffic_rhythm": {
+  "id": "traffic_rhythm",
+  "decided": "owner 2 Dec 2026 (traffic by hour and day, promoted to stage 1); first values",
+  "stage": 1,
+  "by_hour": "vehicles.json traffic.bands (night, early, rush_am, day and the evening bands) already give the hour; this block adds the day and the shift bumps and changes nothing there",
+  "day_factor": {
+   "mon-fri": 1.0,
+   "sat": 1.0,
+   "sun": 0.5
+  },
+  "day_factor_note": "a factor on cars per game hour: Sunday half of a weekday band (gaps doubled); the first bus is 09:00 on Sunday (services.bus)",
+  "match_bump": {
+   "windows": [
+    [
+     "14:30",
+     "15:00"
+    ],
+    [
+     "17:00",
+     "17:30"
+    ]
+   ],
+   "day": "sat (home and away match Saturdays)",
+   "factor": 1.5,
+   "roads": [
+    "quay_road",
+    "north_road"
+   ]
+  },
+  "shift_bump": [
+   {
+    "at": "05:15-05:45",
+    "factor": 1.5,
+    "roads": [
+     "dock_road",
+     "quay_road"
+    ],
+    "why": "the dock shift (shifts)"
+   },
+   {
+    "at": "17:15-17:45",
+    "factor": 1.5,
+    "roads": [
+     "coldstore_road",
+     "basin_road"
+    ],
+    "why": "the cold store's day shift leaves 17:30 (open points)"
+   }
+  ],
+  "weather": "rain does not change the number of cars (grip and speed do, tune.json); first value",
+  "test": "S: seeded cars per game hour for each band on a Wednesday and a Sunday: Sunday is 0.5 of Wednesday; a Saturday match window is 1.5 on its roads",
+  "chosen": true
  }
 }

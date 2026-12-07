@@ -21,8 +21,8 @@
   "address": "label_text is the address as people say it, from the map's street names and door numbers; landmark is the saying for people who do not know the number"
  },
  "open_points": [
-  "Hours: G10 and BLUEPRINT-04 4.3.3 won every time. Older hook-cast.json hours lost: Mickey's 07:00 to 27:00 (now round the clock with the counter 07:00 to 22:00), the fish market 07:30 to 14:00 (Laverack's follows the shops), Rita's Wednesday to 13:00 and Hal's Wednesday to 13:00 (no early closing day: G10 gives Monday to Saturday 09:00 to 17:30), the launderette 08:00 to 17:30 (now 08:00 to 23:00), the caff 06:30 to 22:00 every day (now 06:00 to 15:00, Friday and Saturday to 22:00), the newsagent 06:00 to 17:30 (now 18:00), the market on Tuesday, Friday and Saturday (now Thursday). The prototype's boxing 17:00 to 22:00, launderette 08:00 to 20:00, tea room 09:00 to 17:00 and coin shop 10:00 to 16:00 lost the same way.",
-  "Early closing: shop-hours-1990 finds the Shops Act 1950 required one early-closing afternoon a week (Thursday in Hull and Grimsby, but no 1990 day found) and says the day is the shopkeeper's choice since 1965. G10 and 4.3.3 give Monday to Saturday 09:00 to 17:30 with no early closing, so none is built; Thursday is market day and empties the shops by a third instead. Recommend the keeper confirms.",
+  "Hours: G10 and BLUEPRINT-04 4.3.3 won every time. Older hook-cast.json hours lost: Mickey's 07:00 to 27:00 (now round the clock with the counter 07:00 to 22:00), the fish market 07:30 to 14:00 (Laverack's follows the shops), Rita's Wednesday to 13:00 and Hal's Wednesday to 13:00 (no early closing day: G10 gives Monday to Saturday 09:00 to 17:30), the launderette 08:00 to 17:30 (now 08:00 to 23:00), the caff 06:30 to 22:00 every day (now 06:00 to 15:00, Friday and Saturday to 22:00), the newsagent 06:00 to 17:30 (now 18:00), the market on Tuesday, Friday and Saturday (now Thursday). The prototype's boxing 17:00 to 22:00, launderette 08:00 to 20:00, tea room 09:00 to 17:00 and coin shop 10:00 to 16:00 lost the same way. (Amended 2 Dec 2026: the \"no early closing day\" remark is void; see the Early closing point and shop_hours_rule.)",
+  "Early closing (amended 2 Dec 2026 by the owner's yes with guardrails): each retail shop now has one early-closing afternoon (shut at 13:00 on Monday, Tuesday or Wednesday, chosen: see shop_hours_rule) and all day Sunday, and the newsagent is the one corner shop open every day. The earlier text of this point (\"none is built\") is void. The law points stay unverified at the Act text. Recommend the keeper confirms with a 1990 source.",
   "Two pawns are kept (map open_points): Rita's at 5 Quay Street keeps the Quay Street shops' hours with a back room by knock 17:30 to 22:00 (chosen), Wayne Harrison's at 16 North Road has G10's pawn hours 10:00 to 17:00 and back room to 22:00.",
   "Sunday: the launderette is open every day 08:00 to 23:00 as G10 gives no day split (chosen reading: not a shop under the Act). The caff is shut Sunday (G10: Monday to Saturday). The chip shop is shut Sunday: the Shops Act 1950 Fifth Schedule, quoted in shop-hours-1990, excludes fried fish and chips from Sunday meals; I could not reach the Act's text to confirm any later exemption for takeaways, so it stays shut. The paper's issue_08 line (Mr Dobson opens Sundays) conflicts and should be fixed or turned into a breach story.",
   "The paper's issue_10 (16 Nov) says the Washeteria keeps its last wash at 16:30 after a machine was put out of order; G10 says 08:00 to 23:00. Both kept: the hours stand, the last wash is 16:30 from Fri 16 Nov (an event in timetables.json). Decide whether the premises close earlier.",
@@ -274,9 +274,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "mon,tue,thu,fri,sat",
      "09:00",
      "17:30"
+    ],
+    [
+     "wed",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "3 Quay Street",
@@ -293,7 +298,14 @@
    ],
    "access": "hours",
    "hours_note": "Brenda buys at the fish dock at dawn (05:30 to 07:00, a fare) and opens at 09:00 under G10; the older plan's 07:30 to 14:00 loses.",
-   "src": "G10; 4.3.3; ruling 3 Oct (bay 1)"
+   "src": "G10; 4.3.3; ruling 3 Oct (bay 1)",
+   "early_closing": {
+    "day": "wed",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING WEDNESDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
   },
   {
    "id": "ritas",
@@ -310,9 +322,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "mon,wed,thu,fri,sat",
      "09:00",
      "17:30"
+    ],
+    [
+     "tue",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "5 Quay Street",
@@ -331,15 +348,29 @@
    "access": "hours",
    "back_room_hours": [
     [
-     "mon-sat",
+     "mon,wed,thu,fri,sat",
      "17:30",
+     "22:00",
+     "by knock"
+    ],
+    [
+     "tue",
+     "13:00",
      "22:00",
      "by knock"
     ]
    ],
    "back_room_chosen": true,
    "hours_note": "Rita's front keeps the Quay Street shops' hours. The back room by knock mirrors Wayne's pawn rule (to 22:00): chosen.",
-   "src": "G10 (Quay Street shops); hook-cast.json (9 to 17:30, Wednesday to 13:00: lost); 4.3.3; 2.7"
+   "src": "G10 (Quay Street shops); hook-cast.json (9 to 17:30, Wednesday to 13:00: lost); 4.3.3; 2.7",
+   "early_closing": {
+    "day": "tue",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING TUESDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "back_room_early_note": "On its early-closing day the back room by knock opens at 13:00, when the front shuts, so the back room is never shut for a longer spell than on any other day."
   },
   {
    "id": "empty_unit",
@@ -402,7 +433,9 @@
    "access": "hours",
    "people_when_open": true,
    "hours_note": "G10 gives 08:00 to 23:00 with no day split: every day, Sunday included (launderettes were not shops under the Act: chosen reading). From Fri 16 Nov the last wash is 16:30 (paper issue_11).",
-   "src": "G10; 4.3.3; ruling 3 Oct (bay 4); hook-cast.json 8 to 17:30 (older; lost)"
+   "src": "G10; 4.3.3; ruling 3 Oct (bay 4); hook-cast.json 8 to 17:30 (older; lost)",
+   "early_closing": null,
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
   },
   {
    "id": "grocer",
@@ -419,9 +452,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "tue,wed,thu,fri,sat",
      "09:00",
      "17:30"
+    ],
+    [
+     "mon",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "11 Quay Street",
@@ -436,7 +474,14 @@
     "hold up the till (1.6.15)"
    ],
    "access": "hours",
-   "src": "G10; 4.3.3; ruling 3 Oct (bay 5)"
+   "src": "G10; 4.3.3; ruling 3 Oct (bay 5)",
+   "early_closing": {
+    "day": "mon",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING MONDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
   },
   {
    "id": "chandlery",
@@ -452,9 +497,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "mon,wed,thu,fri,sat",
      "09:00",
      "17:30"
+    ],
+    [
+     "tue",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "13 Quay Street",
@@ -468,7 +518,14 @@
     "ask about the boxing club behind"
    ],
    "access": "hours",
-   "src": "G10; 4.3.3; map note (plot lists door d_qs_13 only)"
+   "src": "G10; 4.3.3; map note (plot lists door d_qs_13 only)",
+   "early_closing": {
+    "day": "tue",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING TUESDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
   },
   {
    "id": "adas",
@@ -555,7 +612,12 @@
     ]
    },
    "sub_hours_note": "Pension counter (Mrs Edith Stockill) from hook-cast.json: kept, G10 is silent",
-   "src": "G10; 4.3.3; letters-and-print.json (paper); shop-hours-1990 (papers, tobacco, sweets legal on Sunday)"
+   "src": "G10; 4.3.3; letters-and-print.json (paper); shop-hours-1990 (papers, tobacco, sweets legal on Sunday)",
+   "corner_shop": true,
+   "early_closing": null,
+   "open_every_day": true,
+   "door_sign": "OPEN EVERY DAY. SUNDAY 7 TO 12",
+   "hours_note_early": "The one corner shop that opens every day (owner 2 Dec 2026): no early closing, Sunday 07:00 to 12:00. The repository note reads newspapers and tobacco as exempt from early closing and listed in Sunday trading; unverified at the Act text."
   },
   {
    "id": "ironmonger",
@@ -572,9 +634,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "tue,wed,thu,fri,sat",
      "09:00",
      "17:30"
+    ],
+    [
+     "mon",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "10 Quay Street",
@@ -588,7 +655,14 @@
     "have a key cut (£1.50)"
    ],
    "access": "hours",
-   "src": "G10; 4.3.3 (prices); prototype 8:30 to 17:30 (older; lost)"
+   "src": "G10; 4.3.3 (prices); prototype 8:30 to 17:30 (older; lost)",
+   "early_closing": {
+    "day": "mon",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING MONDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
   },
   {
    "id": "tea_room",
@@ -622,7 +696,9 @@
     "listen to talk"
    ],
    "access": "hours",
-   "src": "G10; ruling 3 Oct; prototype 9 to 17 (older; lost)"
+   "src": "G10; ruling 3 Oct; prototype 9 to 17 (older; lost)",
+   "early_closing": null,
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
   },
   {
    "id": "snooker_hall",
@@ -660,7 +736,9 @@
    "hours_chosen": true,
    "hours_note": "Hours chosen: Monday to Saturday 11:00 to 22:30, shut Sunday. It closes before 23:00, so it does not count toward the 23:00 standard.",
    "src": "24 Nov pastimes ruling; map plot quay_snooker (upstairs over a shuttered ship's stores)",
-   "chosen": true
+   "chosen": true,
+   "early_closing": null,
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
   },
   {
    "id": "boarding_house",
@@ -736,7 +814,9 @@
    ],
    "access": "hours",
    "hours_note": "G10: 06:00 to 15:00 Monday to Saturday, to 22:00 Friday and Saturday (the dock shift's breakfast); shut Sunday (G10 says Monday to Saturday; the older 08:00 to 12:00 Sunday is lost). From Fri 2 Nov the back room opens Friday dinner times for the Harbour Board's staff (paper issue_05).",
-   "src": "G10; 4.3.3; hook-cast.json (06:30 to 22:00 daily: lost)"
+   "src": "G10; 4.3.3; hook-cast.json (06:30 to 22:00 daily: lost)",
+   "early_closing": null,
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
   },
   {
    "id": "metcalfes",
@@ -752,9 +832,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "mon,tue,thu,fri,sat",
      "09:00",
      "17:30"
+    ],
+    [
+     "wed",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "5 The Quay",
@@ -767,7 +852,14 @@
     "ask Hal's hands for a job"
    ],
    "access": "hours",
-   "src": "G10; 4.3.3 (Hal has a shop); hook-cast.json 10 to 18, Wednesday to 13:00 (lost)"
+   "src": "G10; 4.3.3 (Hal has a shop); hook-cast.json 10 to 18, Wednesday to 13:00 (lost)",
+   "early_closing": {
+    "day": "wed",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING WEDNESDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
   },
   {
    "id": "second_hand",
@@ -783,9 +875,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "mon,wed,thu,fri,sat",
      "09:00",
      "17:30"
+    ],
+    [
+     "tue",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "6 The Quay",
@@ -799,7 +896,14 @@
     "buy back within 7 game days at the price paid plus a quarter"
    ],
    "access": "hours",
-   "src": "G10; 1.6; 2.7; letters-and-print.json brands (tv)"
+   "src": "G10; 1.6; 2.7; letters-and-print.json brands (tv)",
+   "early_closing": {
+    "day": "tue",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING TUESDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
   },
   {
    "id": "widow_base",
@@ -1110,7 +1214,9 @@
    ],
    "access": "hours",
    "hours_note": "Sunday shut: chosen (not a listed Sunday trade).",
-   "src": "2.15; prototype way.js lot (9 to 17); map lot"
+   "src": "2.15; prototype way.js lot (9 to 17); map lot",
+   "early_closing": null,
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
   },
   {
    "id": "garage",
@@ -1305,9 +1411,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "tue,wed,thu,fri,sat",
      "10:00",
      "17:00"
+    ],
+    [
+     "mon",
+     "10:00",
+     "13:00"
     ]
    ],
    "label_text": "16 North Road",
@@ -1324,14 +1435,28 @@
    "access": "hours",
    "back_room_hours": [
     [
-     "mon-sat",
+     "tue,wed,thu,fri,sat",
      "17:00",
+     "22:00",
+     "by knock"
+    ],
+    [
+     "mon",
+     "13:00",
      "22:00",
      "by knock"
     ]
    ],
    "hours_note": "G10: 10:00 to 17:00, the back room by knock to 22:00; window lit at night (4.3.3). Wayne owes Mickey's book £30 in goods from the back room. Two pawns (Rita's, Wayne's) are kept: see map open_points.",
-   "src": "G10; 4.3.3; 1.x debt book; map nr_wayne"
+   "src": "G10; 4.3.3; 1.x debt book; map nr_wayne",
+   "early_closing": {
+    "day": "mon",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING MONDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "back_room_early_note": "On its early-closing day the back room by knock opens at 13:00, when the front shuts, so the back room is never shut for a longer spell than on any other day."
   },
   {
    "id": "cammack_base",
@@ -1405,7 +1530,9 @@
    "sunday": "shut: the Shops Act 1950, Fifth Schedule, allows Sunday meals and refreshments 'but not including the sale of fried fish and chips at a fried fish and chip shop' (shop-hours-1990 note, finding 1, Schedule text quoted); the paper's issue_08 line that Mr Dobson opens Sundays is lost and should be fixed",
    "people_when_open": true,
    "hours_note": "G10. Crossing midnight: a window whose close is before its open ends the next morning (Friday 17:00 to 00:30 Saturday).",
-   "src": "G10; 4.3.3; paper issues 08 and 13; map open_points (top of the parade)"
+   "src": "G10; 4.3.3; paper issues 08 and 13; map open_points (top of the parade)",
+   "early_closing": null,
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
   },
   {
    "id": "chapel",
@@ -1520,9 +1647,14 @@
    },
    "hours": [
     [
-     "mon-sat",
+     "mon,tue,thu,fri,sat",
      "09:00",
      "17:00"
+    ],
+    [
+     "wed",
+     "09:00",
+     "13:00"
     ]
    ],
    "label_text": "5 Chapel Lane",
@@ -1537,7 +1669,14 @@
    "access": "hours",
    "hours_chosen": true,
    "src": "prototype way.js (9 to 17); price in letters-and-print.json",
-   "chosen": true
+   "chosen": true,
+   "early_closing": {
+    "day": "wed",
+    "closes": "13:00",
+    "chosen": true,
+    "door_sign": "EARLY CLOSING WEDNESDAY 1 PM. SHUT SUNDAY"
+   },
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
   },
   {
    "id": "doctors",
@@ -2984,6 +3123,22 @@
      ]
     ],
     "note": "on Friday and Saturday the last 15% runs to 00:30 (22:00 to 00:30)"
+   },
+   "day_shop_early_closing": {
+    "bands": [
+     [
+      "09:00",
+      "12:00",
+      0.67
+     ],
+     [
+      "12:00",
+      "13:00",
+      0.33
+     ]
+    ],
+    "note": "a shop on its early-closing day (shop_hours_rule): day_shop's 09:00 to 12:00 and the first hour of 12:00 to 14:00, shares renormalised to 1.0; the keeper banks at 13:00 (chosen); Wayne's pawn (10:00 start) trims the first band by the data step",
+    "chosen": true
    }
   },
   "chosen": true,
@@ -3005,5 +3160,141 @@
    "what": "cold-store wages in cash from the office, Friday 12:00 to 13:00, courier from the bank at 10:30: a lead, not the rule",
    "chosen": true
   }
- }
+ },
+ "shop_hours_rule": {
+  "id": "shop_hours_rule",
+  "decided": "owner 2 Dec 2026, yes with guardrails (ADVISOR-COMMITMENTS 2 Dec 21:14)",
+  "what": "Each retail shop shuts at 13:00 on one weekday of the week (its early_closing day) and all day Sunday; the newsagent, the one corner shop, opens every day. Catering, the launderette, the snooker hall and the car lot keep their own hours (no early closing).",
+  "early_closing_by_day": {
+   "mon": [
+    "grocer",
+    "ironmonger",
+    "waynes_pawn"
+   ],
+   "tue": [
+    "ritas",
+    "chandlery",
+    "second_hand"
+   ],
+   "wed": [
+    "laveracks",
+    "metcalfes",
+    "barber"
+   ]
+  },
+  "closes": "13:00",
+  "corner_shop": "newsagent",
+  "sunday": "shops shut; open on Sunday are only the newsagent (07:00 to 12:00), the launderette, Mickey's counter, the boarding house, the tea stall, the landing, the chapel and the doctor by knock (as timetables.json shop_hours.sunday_trading)",
+  "thursday": "no shop closes early on Thursday: it is market day and already takes a third off the shops' daytime band (crowd.json)",
+  "guardrail": {
+   "rule": "No story step, job, fare, must-have or deadline needs a shop at a closed hour. A step that names a shop and a fixed day or hour lies inside that shop's hours on that day; a step with no fixed time is offered only while its shop is open and never expires while the shop is shut; a must-have bought or done at a shop can also be reached on the six other days, and one corner shop (the newsagent) is open every day of the week.",
+   "test": "S: a script over places.json hours, jobs/, side-stories/, fares.json, happenings.json, ledger-texts.json job steps and the story lane's scenes. (1) Every step whose place is a shop and that carries a day or hour window or a deadline has every allowed day and hour inside the shop's hours. (2) Every step whose place is a shop is open for at least four hours on at least five days of the week. (3) No deadline falls between a shop's early closing and the next day's opening unless the step names the shop's next open hour. (4) The newsagent's hours cover all seven days. (5) No day has all of the shops shut at one time, and Rita's and Wayne's fronts never share a day. The same script checks the 23:00 count in open_hours_check_2300 is unchanged.",
+   "src": "owner 2 Dec 2026 guardrails"
+  },
+  "door_signs": "each early-closing shop carries a card on the door with its early_closing.door_sign text (one small notice prop, the same for every shop; the text is data); the newsagent's card says OPEN EVERY DAY. People also say it in lines (3.6.4 situation shop_hours: \"Hal's shut Wednesday afternoons\", \"Rita closes Tuesdays at one\") and when asked the way (directions).",
+  "law": {
+   "status": "UNVERIFIED at the Acts' text. The only repository source is the summary of production/research/shop-hours-1990/NOTE-2026-09-29.md in production/lane/blueprint/prior-research/research-4-phase5-to-street-checks.md (the note itself is outside this checkout).",
+   "points": [
+    "Shops Act 1950: a non-exempt shop shut by 1 pm on one weekday of the owner's choosing, posted on the door (repository summary; unverified)",
+    "the owner's choice of day since 1965 (repository summary; unverified)",
+    "shut by 8 pm, 9 pm on one late day (repository summary; unverified; no shop here opens past 17:30 so it is not used)",
+    "Sunday: only listed goods (papers, tobacco, sweets, meals, milk, fruit, vegetables, flowers, medicines) and no fried fish and chips (repository summary; unverified; the 1950 Act's Fifth Schedule is cited in the older open points)",
+    "fish, newspapers, tobacco and bread exempt from early closing (repository summary; unverified): Laverack's closes at 13:00 on Wednesday by Brenda's choice, not by obligation",
+    "the Act was repealed 1 Dec 1994 (repository summary; unverified), so it governs the whole of autumn 1990"
+   ],
+   "no_1990_day_found": "no Hull or Grimsby 1990 early-closing day was found (repository summary), so Monday, Tuesday and Wednesday are chosen"
+  },
+  "chosen": true
+ },
+ "phone_numbers": {
+  "id": "phone_numbers",
+  "decided": "owner 2 Dec 2026 (period phone numbers); first values",
+  "format": "six digits written 960 xxx and said in two threes (\"nine six oh, four one eight\"); no town code is ever said or printed inside the town (0632, the older target's, is a real code); the 960 block is the one letters-and-print.json already prints; unverified that 960 was a block safe from real subscribers in 1990",
+  "outside_codes": {
+   "london_inner": "071",
+   "london_outer": "081",
+   "hull": "0482",
+   "grimsby": "0472",
+   "leeds": "0532",
+   "note": "said and written for numbers outside the district only; the London split took effect on 6 May 1990 (from memory); every code UNVERIFIED, to be checked against a 1990 dialling-code source before shipping",
+   "chosen": true
+  },
+  "numbers": [
+   {
+    "place": "mickeys",
+    "number": "960 418",
+    "src": "letters-and-print.json (Mickey's)"
+   },
+   {
+    "place": "police_station",
+    "number": "960 640",
+    "what": "the incident room",
+    "src": "letters-and-print.json (the paper)"
+   },
+   {
+    "place": "agar_base",
+    "number": "960 335",
+    "src": "letters-and-print.json (agent's board)"
+   },
+   {
+    "place": "phone_landing",
+    "number": "960 701",
+    "what": "the number on the box's card",
+    "chosen": true
+   },
+   {
+    "place": "phone_parade",
+    "number": "960 702",
+    "what": "the number on the box's card",
+    "chosen": true
+   },
+   {
+    "place": "phone_dock_gate",
+    "number": "960 703",
+    "what": "the number on the box's card",
+    "chosen": true
+   }
+  ],
+  "other_numbers": "every other number is in letters-and-print.json (fascias and cards: 960 200, 960 300, 960 410 and the rest); the data step adds a number to a place only from there or marks it chosen; no two places share one",
+  "emergency": "999 free from any box or phone; Tidewire faults: dial 151 (letters-and-print.json kiosk lettering)",
+  "box_return": "a box call can be rung back on the number on its card (Garbutt rings a box back within half a game hour, RT2-19)",
+  "chosen": true
+ },
+ "answering_machine": {
+  "id": "answering_machine",
+  "decided": "owner 2 Dec 2026 (Mickey's voice still on the office answering machine); first values",
+  "place": "mickeys",
+  "greeting": {
+   "id": "mickey_greeting",
+   "speaker": "mickey",
+   "text": "Mickey's Cars. There's nobody in just now. Say your name, where you are and where you want to go, and a car will come. Ta.",
+   "length_s_max": 10,
+   "kind": "a recording made before the game, a tape in the machine (a thing, G13)",
+   "voice": "a cast voice owed on the listening page (5.6); until cast the text is shown on the machine's card"
+  },
+  "plays_when": "the machine takes a call: the counter shut (23:00 to 07:00) or the desk phone unanswered for five rings (first value)",
+  "stays_until": "Frank records a new greeting at the machine (a short act, one game minute, his own voice line); Sheila never records one and says so once, in her own line, if Frank asks",
+  "chosen": true
+ },
+ "lamp_faults": [
+  {
+   "id": "lamp_fault_ginnel_1",
+   "decided": "owner 2 Dec 2026 (a failing street lamp that cycles until it is mended); first values",
+   "lamp": "lamp_ginnel_1",
+   "where": "the ginnel by the caff (map.json lamp_columns; 35 W low-pressure sodium)",
+   "fails_from": "1990-10-17",
+   "mended_on": "1990-10-24",
+   "cycle": {
+    "lit_game_min": 14,
+    "out_game_min": 6,
+    "run_up_game_min": 4,
+    "run_up_from_output": 0.3,
+    "note": "while the photocell has the lamp on (light-weather.json lamp_rule), it burns 14 game minutes, goes out for 6, then runs up over 4 game minutes from 0.3 of its output to full, and repeats; real tick: about 28 real seconds lit, 12 out, 8 run-up"
+   },
+   "reads": "the light value, 2.2.3 and stealth read the lamp's pool as it is at that minute (no new rule); the column is dark while out",
+   "mended": "overnight on its date by the council's man, unseen; no verb to report or mend it; the pool is steady from the night after",
+   "sound": "a hum and a tick on each strike, the sound side's (not written here)",
+   "chosen": true
+  }
+ ]
 }
