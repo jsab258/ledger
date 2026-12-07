@@ -2,7 +2,7 @@
  "lease": {
   "run": "session_018cXTcF1NrZbKB5hy8aBx7v",
   "claimed": "2026-12-07T14:45:00+01:00",
-  "state": "claimed"
+  "state": "stopped"
  },
  "items": {
   "P5": {
@@ -57,13 +57,13 @@
   }
  },
  "next": "P7b: screen() and mix() taken from what is drawn and played",
- "handoff": "",
+ "handoff": "Nothing half done. P5 and P7a finished and pushed. The ready-made start folder (/home/claude/ready-start) dies with this container: a session needing it runs tools/lane/one-sim/one-sim.sh setup and wasm, reads the 13 art files from the prototype page (tools/lane/prototype/PUBLISHED.json) into /home/claude/proto-assets, then tools/lane/build/ready_start.py make and check.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
-   "end": "",
-   "minutes": 0,
-   "what": "first groundwork session: claimed"
+   "end": "2026-12-07T14:54:00+01:00",
+   "minutes": 10,
+   "what": "P5 the ready-made start done; P7a the door contract done (container clock; the session's real span may be longer)"
   }
  ],
  "readings_used": [
