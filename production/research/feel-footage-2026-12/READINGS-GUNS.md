@@ -79,6 +79,10 @@ Clip: https://www.youtube.com/watch?v=RfuEJzT2JhE "All Pistol Reload Animations 
 - **G8 hit reaction, second game, lead:** pump shotgun at about 15-20 m (judged by eye), a man walking in the open: the flash at 520.71; blood round his chest 520.76-520.91 while he stays upright and staggers; he buckles 521.06-521.11, is low at 521.16 and on the ground about 521.2 as the camera swings away (crop sheets 520.61-521.71 every 0.1 s and 520.71-521.26 every 0.05 s). **About 0.5 s from the shot to the ground, with about 0.3 s of upright stagger first**; not seen after 521.3. With GTA IV's 0.35-0.5 s at a few metres (no stagger), a body hit from a shotgun downs a man in about 0.35-0.5 s on two games; the stagger appears at the longer range only (one hit each: leads).
 - The rifle fights in Blitz Play (Zv_D8dGJBH8) are at long range: no hit reaction readable. A brightness flash scan over 508-527 s failed in the desert sun (median 1,589 bright pixels a frame): use the change test outdoors, as the method says.
 
+## G1 draw, a second game: set aside (7 Dec 20:40)
+
+- Sleeping Dogs' guns are picked up from enemies, not drawn from a holster, and GTA V and IV bring a gun out from the weapon wheel: neither shows a holster draw to time. Only RDR2's quick draw is read (a lead). ROWS-GUNS.md keeps gun.draw_s at the spec's 1.5 s, which no game figure would change, so a second draw reading is not pursued.
+
 ## Still to read
 
 Draw (G1) and aim settle (G2) need a clip that shows the button or the moment the gun leaves the holster; reload (G6), the empty click (G7), hit reactions (G8). Second games: RDR2 (the Cattleman showcase -bPqec0Wkzw is 30 fps, first person and night in its shooting part: poor), Sleeping Dogs, GTA IV. Fists: FISTS-SOURCES-2026-12-07.md's clips, Sleeping Dogs' 60 fps one first.
