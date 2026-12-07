@@ -1,8 +1,8 @@
 {
- "run": "advisor-trial-setup",
- "role": "advisor",
- "step": "setup",
- "claimed": "2026-12-07T17:00:41+00:00",
- "refreshed": "2026-12-07T17:00:45+00:00",
- "state": "stopped"
+ "run": "dryrun-F1-verify",
+ "role": "verify",
+ "step": "T0",
+ "claimed": "2026-12-07T17:02:56+00:00",
+ "refreshed": "2026-12-07T17:02:56+00:00",
+ "state": "claimed"
 }
