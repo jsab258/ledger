@@ -87,7 +87,7 @@ for p in "${EXCLUDE[@]}"; do drop "$p"; done
 say "  left out (LAUNCH-EXCLUDE.txt): ${EXCLUDE[*]}"
 drop test/oracles
 for p in "${BRING_UP[@]}"; do
-  git cat-file -e "$LANE:$p" 2>/dev/null || fail "lane-2026-11 has no $p"
+  git rev-parse -q --verify "$LANE:$p" >/dev/null || fail "lane-2026-11 has no $p"
   drop "$p"
   git ls-tree -r -z "$LANE" -- "$p" | git update-index -z --index-info
 done
@@ -135,7 +135,7 @@ json.dump(res, open(scr + "/state-check.json", "w"))
 PY
 blob=$(git hash-object -w "$SCR/state.json")
 git update-index --add --cacheinfo "100644,$blob,build/STATE.json"
-TREE=$(git write-tree)
+TREE=$(git write-tree --missing-ok)  # --missing-ok: a blob-filtered clone keeps its blobs on origin; without it git fetches all 2.4 GB
 unset GIT_INDEX_FILE
 
 MSG="$SCR/msg.txt"
@@ -187,9 +187,18 @@ check "$c" "build/ holds only .gitignore, STATE.json and the briefs ($BUILD_FILE
 HASHED_ON=$(git show "$TREE:harness/ready-start.json" | python3 -c 'import json,sys;print(json.load(sys.stdin)["hashed_on"])')
 c=ok; for p in tools/lane/one-sim tools/lane/prototype/project/package-lock.json; do [ "$(git rev-parse "$HASHED_ON:$p" 2>/dev/null)" = "$(git rev-parse "$TREE:$p" 2>/dev/null)" ] || c=x; done
 check "$c" "the ready-made start's inputs (the town's source, the lock file) unchanged since it was hashed on ${HASHED_ON:0:9}"
+# the folders the checks read, written into a scratch folder: first one batched fetch of the blobs this clone lacks
+# (a blob-filtered clone fetches them one by one otherwise, and git archive fetched every blob of the tree, 2.4 GB)
 X="$SCR/tree"; mkdir -p "$X"
-git archive "$TREE" harness build tools/lane/build tools/lane/build-plan tools/lane/blueprint tools/lane/checkers \
-  production/lane/blueprint production/lane/build-plan content | tar -x -C "$X"
+XPATHS=(harness build tools/lane/build tools/lane/build-plan tools/lane/blueprint tools/lane/checkers
+        production/lane/blueprint production/lane/build-plan content canon.md RULINGS.md)
+git cat-file --batch-check='%(objectname)' --batch-all-objects --buffer 2>/dev/null | sort > "$SCR/have.txt"
+git ls-tree -r "$TREE" -- "${XPATHS[@]}" | awk '$2 == "blob" {print $3}' | sort -u | comm -23 - "$SCR/have.txt" > "$SCR/want.txt"
+if [ -s "$SCR/want.txt" ]; then
+  git -c fetch.negotiationAlgorithm=noop fetch -q origin --no-tags --no-write-fetch-head --recurse-submodules=no \
+    --filter=blob:none --stdin < "$SCR/want.txt" || fail "could not fetch the blobs the checks read"
+fi
+GIT_INDEX_FILE="$SCR/x-index" git --work-tree="$X" checkout -q "$TREE" -- "${XPATHS[@]}"
 run_tool() {  # name, command...: ok on exit 0
   local name=$1; shift
   if out=$("$@" 2>&1); then check ok "$name"; else check x "$name"; printf '%s\n' "$out" | tail -n 8 | sed 's/^/        /'; fi
