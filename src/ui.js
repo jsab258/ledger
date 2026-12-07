@@ -91,7 +91,8 @@ export function hud(dt) {
   for (let i = ui.subs.length - 1; i >= 0; i--) {
     const s = ui.subs[i]; // a subtitle's time runs down with the game's steps: see tickTimers
     // the one-shot (the smoke run's fault): a subtitle never outstays its time by more than a few seconds, whatever holds the game
-    if (s.t <= 0 || performance.now() - s.born > (s.secs + RULES.game.feel.subtitleClearsAfterRealSecondsAtMost) * 1000) {
+    // (on the stepped clock only the game's steps end it, in tickTimers: the machine's clock decides nothing there)
+    if (s.t <= 0 || (!ui.stepped && performance.now() - s.born > (s.secs + RULES.game.feel.subtitleClearsAfterRealSecondsAtMost) * 1000)) {
       s.el.remove();
       ui.subs.splice(i, 1);
     }
@@ -316,7 +317,17 @@ export function tickTimers(dt) {
     b.t -= dt;
     if (b.t <= 0) ui.bubs.splice(i, 1);
   }
-  for (const s of ui.subs) s.t -= dt;
+  // L5: a subtitle's time runs down and ends with the game's own steps. The story reads whether a line is
+  // still up before a person speaks, so the list must be true at every step, not only when a frame next
+  // runs the words: the same acts then give the same speech however the steps are batched.
+  for (let i = ui.subs.length - 1; i >= 0; i--) {
+    const s = ui.subs[i];
+    s.t -= dt;
+    if (s.t <= 0) {
+      s.el.remove();
+      ui.subs.splice(i, 1);
+    }
+  }
   for (const t of timers.slice()) {
     t.left -= dt;
     if (t.left <= 0) fire(t);

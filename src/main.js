@@ -323,6 +323,24 @@ async function boot() {
     },
   });
   addEventListener('resize', () => resize(false));
+  // The title works by keys alone (and so through the door's press, whose keys are not a person's own and
+  // never set off a button by themselves): the arrows move along the menu, Enter takes the one in focus,
+  // or the first when none is.
+  addEventListener('keydown', (e) => {
+    if (G.story.phase !== 'title' || ui.modal || e.repeat) return;
+    const title = document.getElementById('title');
+    if (!title || title.classList.contains('hidden')) return; // the title is put away (a week is loading): its buttons take nothing
+    const menu = [...document.querySelectorAll('#tmenu button')];
+    if (!menu.length) return;
+    const at = menu.indexOf(document.activeElement);
+    if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      menu[(at + (e.code === 'ArrowDown' ? 1 : -1) + menu.length + (at < 0 && e.code === 'ArrowUp' ? 1 : 0)) % menu.length].focus();
+    } else if (e.code === 'Enter' || e.code === 'NumpadEnter') {
+      e.preventDefault(); // the key's own press of a focused button is stopped: the menu takes it once, here
+      (menu[at] || menu[0]).click();
+    }
+  });
   initTalk();
   initSave().then(async () => {
     saveInfo = await findSave();
