@@ -7,6 +7,7 @@ import { gossipTick, decay } from './gossip.js';
 import { los, zoneAt } from './map.js';
 import { lightAt, bake } from './light.js';
 import { RULES } from './rules.js';
+import { clock, tickOfMinute, STEP_SECONDS } from './game/time.js';
 
 const WX = RULES.weather,
   TICK = RULES.ticking;
@@ -44,8 +45,13 @@ function weatherStep(dm) {
 }
 // dt: seconds of simulated time (already multiplied when the player is passing the time).
 export function simStep(dt) {
-  const dm = (dt * 60) / SECS_PER_HOUR;
-  G.t += dm;
+  // L5: the game minute is the stepped clock's own, never a sum kept beside it. A step of dt real seconds
+  // is that many whole clock ticks (one, in the fixed step).
+  const c = clock();
+  if (Math.abs(c.gameMinutes - G.t) > 1e-6) c.set(tickOfMinute(G.t)); // the minute was set (a new week, a load): the clock follows it
+  for (let i = Math.max(1, Math.round(dt / STEP_SECONDS)); i > 0; i--) c.step();
+  const dm = c.gameMinutes - G.t;
+  G.t = c.gameMinutes;
   const t = G.tom;
   t.zone = zoneAt(t.inCar ? G.car.x : t.x, t.inCar ? G.car.z : t.z);
   weatherStep(dm);

@@ -10616,6 +10616,17 @@
    "chosen": false,
    "status": "working",
    "note": "A1: moved out of code when the machine's timer was replaced by the game's steps."
+  },
+  {
+   "key": "title.shows_game_minute",
+   "value": 1053,
+   "unit": "game_min",
+   "group": "time",
+   "src": "prototype src/main.js (the title shows the street at 17.55 x 60 game minutes, Monday evening)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "A1: moved out of code with the fixed step."
   }
  ]
 }

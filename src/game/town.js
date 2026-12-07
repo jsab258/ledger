@@ -82,10 +82,24 @@ function run(fn) {
     return undefined;
   }
 }
+// The town step's time, for the tick log (8.11.1: at most 2 ms a frame). The shell hands in the stopwatch; the
+// simulation reads no machine clock of its own, and no outcome reads this time.
+let watch = () => 0,
+  spentMs = 0;
+export function townStopwatch(fn) {
+  watch = fn;
+}
+export function townSpentMs() {
+  const ms = spentMs;
+  spentMs = 0;
+  return ms;
+}
 function sync() {
   if (!S.town || G.t < S.town.now()) return;
+  const t0 = watch();
   const hours = S.town.tick(G.t, areaNow());
   for (const h of hours) hour(h);
+  spentMs += watch() - t0;
 }
 // One hour of the real town, as the game's own hour gives it.
 function hour(h) {

@@ -238,7 +238,7 @@ export function comebackLine(P, m) {
   if (m.who === 'owner' && m.src !== 'self')
     s = pick(["I'm not saying it was you. ", 'Might have been you, might not. ', 'Somebody your size. ']) + s;
   const v = vocative(P);
-  if (v && !/boss|new management|listen/i.test(s) && Math.random() < TALKING.addressWordChance)
+  if (v && !/boss|new management|listen/i.test(s) && R.f() < TALKING.addressWordChance)
     s = s.replace(/[.?]$/, (c) => ', ' + v + c);
   return s;
 }

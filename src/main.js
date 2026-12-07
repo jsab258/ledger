@@ -1,5 +1,12 @@
 // LEDGER: a week on Quay Street. Boot, the frame loop, menus.
 import { installHook } from './hook.js';
+import { makeDoor, installClock, playersSeed } from './door.js';
+import { createBank, createJobQueue, createTickLog } from './game/step.js';
+import { STEP_SECONDS, clock, tickOfMinute, chance } from './game/time.js';
+import { num } from './game/data.js';
+import { townStopwatch, townSpentMs, townReady } from './game/town.js';
+import { R } from './util.js';
+import { showFaults } from './ui.js';
 import { gameStep, gameLoaded, gameHook } from './game/index.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
@@ -112,6 +119,8 @@ async function boot() {
   } catch (e) {
     /* fall back to system faces */
   }
+  installClock(playersSeed()); // a player's own launch; the door's launch installs its seed instead
+  R.f = () => chance('world').next(); // every draw of the game's chance comes from the run's seed
   ({ scene, camera } = initRenderer(cv));
   loadMsg('laying the setts');
   await new Promise((r) => setTimeout(r, 30));
@@ -123,7 +132,8 @@ async function boot() {
   initEnv(() => cam.yaw);
   resetState();
   G.story.phase = 'title';
-  G.t = 17.55 * 60;
+  G.t = TITLE_T;
+  clock().set(tickOfMinute(G.t));
   G.tom.space = 'away';
   G.tom.carry = null;
   G.weather.next = 1e9;
@@ -318,7 +328,7 @@ async function boot() {
   loaded();
   last = performance.now();
   requestAnimationFrame(loop);
-  installHook({
+  const hook = installHook({
     logic,
     mix: MIX,
     clocks: () => CLOCKS.map((c) => ({ name: c.name, xMetres: c.x, zMetres: c.z, showsGameMinute: c.shows })),
@@ -347,6 +357,33 @@ async function boot() {
     exitPoint,
     streetThings,
     game: gameHook(),
+  });
+  // The stage 1 door (9.13.3). LEDGER.step is one fixed logic step; the door's tick and the frame loop both go through it.
+  // a page built without the compiled town (build.mjs --scratch-no-town) says so, so it can never pass as the game
+  if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
+  hook.stepBy = hook.step;
+  hook.step = fixedStep;
+  hook.door = makeDoor({
+    G,
+    build: BUILD_ID,
+    freshTitle,
+    present,
+    ready: () => townReady(),
+    setStepped: (on) => {
+      stepped = !!on;
+      ui.stepped = stepped;
+    },
+    saveText: hook.saveText,
+    loadWeek,
+    tickLog: TICKLOG,
+    frameLog: FRAMELOG,
+    frames: () => frames,
+    control: () => ({
+      movesFrank: G.story.phase === 'play' && !G.paused && !ui.modal && !ui.inScene,
+      picksLine: !!ui.modal && !!document.querySelector('#dialog .opt'),
+      cutScene: !!ui.inScene,
+      paused: !!G.paused,
+    }),
   });
 }
 // Round 6 (ER-SAVE-02, ER-CORE-03): no choice that cannot be undone is one press from Carry on. The first press
@@ -751,7 +788,7 @@ function toTitle() {
   clearTraffic();
   G.tom.space = 'away';
   G.tom.inCar = false;
-  G.t = 17.55 * 60;
+  G.t = TITLE_T;
   G.weather.next = 1e9;
   setPaused(false, 'the title screen');
   placeAll();
@@ -888,11 +925,17 @@ function ferryShotStep(dt) {
 }
 // Put a saved week back: the state, then the people rebuilt around their restored memories (each mind gets its
 // index again), then the room and the camera. Continue and the test hook both come through here.
-function loadWeek(json) {
+function loadWeek(json, phase) {
   clearTraffic();
   if (!restore(json)) return false;
   initPeople();
   gameLoaded();
+  if (phase === 'title') {
+    // a hand-over save made at the title (the door's): the same world, still at the title
+    G.story.phase = 'title';
+    showTitle();
+    return true;
+  }
   G.story.phase = 'play';
   const t = G.tom,
     r = ROOMS[t.space];
@@ -943,6 +986,51 @@ function showEnd() {
   fade(false);
 }
 
+// ---------- the fixed step (8.11.2; TECH-PLAN 5) ----------
+// Logic runs only in whole steps of 1/60 s. A frame banks its elapsed time and spends it in whole steps, at
+// most five a frame. The shell times each step for the tick log; no outcome reads that time.
+const TITLE_T = num('title.shows_game_minute'); // the title's evening, as the prototype set it (data/tune.json)
+const stopwatch = () => performance.now();
+const BANK = createBank();
+const JOBS = createJobQueue(stopwatch);
+const TICKLOG = createTickLog(num('tech.tick_log_keep_ticks'));
+const FRAMELOG = createTickLog(num('tech.tick_log_keep_ticks'));
+Object.defineProperty(G, 'perfLog', { value: TICKLOG, enumerable: false }); // never saved: the save writes its own list of keys
+townStopwatch(stopwatch);
+let stepped = false,
+  frames = 0;
+function fixedStep() {
+  const t0 = stopwatch();
+  JOBS.due(clock().tick);
+  logic(STEP_SECONDS);
+  JOBS.work();
+  const town = JOBS.close() + townSpentMs();
+  TICKLOG.note(stopwatch() - t0, town);
+}
+// What the page shows after the steps: the words, and FAULTS when there are any.
+const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
+let faultList = null;
+function present() {
+  if (!faultList) faultList = gameHook().faults;
+  showFaults(faultList);
+}
+// The world as the page first shows it: the title, the street going about its evening behind it.
+function freshTitle() {
+  clearTraffic();
+  newWeek();
+  gameLoaded();
+  G.story.phase = 'title';
+  G.t = TITLE_T;
+  G.tom.space = 'away';
+  G.tom.carry = null;
+  G.tom.inCar = false;
+  G.weather.next = 1e9;
+  setPaused(false, 'the title screen');
+  placeAll();
+  BANK.reset();
+  showTitle();
+}
+
 let slowT = 0;
 function logic(dt) {
   const ph = G.story.phase;
@@ -985,13 +1073,25 @@ function logic(dt) {
     }
   }
 }
+let lastBank = 0,
+  lastFrame = 0;
 function loop(now) {
+  if (!lastBank) lastBank = lastFrame = now;
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
   last = now;
   time += dt;
   const ph = G.story.phase;
-  if (!window.LEDGER_MANUAL) logic(dt);
+  FRAMELOG.note(Math.max(0, now - lastFrame), 0);
+  lastFrame = now;
+  frames++;
+  if (!window.LEDGER_MANUAL && !stepped) {
+    // the frame's real time is banked and spent in whole steps; each goes through LEDGER.step, as the door's do
+    const owed = BANK.spend((now - lastBank) / 1000);
+    for (let i = 0; i < owed; i++) window.LEDGER.step();
+  }
+  lastBank = now;
+  present();
   if (window.LEDGER_NORENDER) {
     // a test has switched the picture off: the words on screen still run
     if (ph !== 'title') {

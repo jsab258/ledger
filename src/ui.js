@@ -299,7 +299,7 @@ export function after(realSeconds, fn) {
   timers.push(t);
   // The browser's own timer stands behind it, for a test that waits without stepping the game. Whichever comes
   // first runs it, once.
-  setTimeout(() => fire(t), realSeconds * 1000 + 60);
+  if (!ui.stepped) setTimeout(() => fire(t), realSeconds * 1000 + 60); // on the stepped clock only the game's steps fire it
 }
 function fire(t) {
   if (t.done) return;
@@ -635,5 +635,17 @@ export function bindSettings(onChange) {
     });
 }
 export { $, DATE };
+// FAULTS on screen (TP-08.4; A1 Finish): every fault a system kept is drawn, newest last, while there is any.
+let faultsShown = '';
+export function showFaults(list) {
+  const el = document.getElementById('faults');
+  if (!el) return;
+  const text = list && list.length ? list.map((f) => String(f).split('\n')[0].slice(0, 300)).join(' | ') : '';
+  if (text === faultsShown) return;
+  faultsShown = text;
+  el.style.display = text ? 'block' : 'none';
+  const body = document.getElementById('faultsText');
+  if (body) body.textContent = text;
+}
 // The systems reach the screen only through game/out.js (9.13.1: no layer calls upward).
 plug({ sub, say, choose, scene, panel, closePanel, showWatch, noted, tomName, after, fade, bubble });
