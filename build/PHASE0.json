@@ -1,8 +1,8 @@
 {
  "lease": {
-  "run": "session_018cXTcF6oYVoK3yEftnFeLv",
-  "claimed": "2026-12-07T15:44:00+01:00",
-  "state": "stopped"
+  "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
+  "claimed": "2026-12-07T16:35:00+01:00",
+  "state": "claimed"
  },
  "items": {
   "P5": {
@@ -70,6 +70,12 @@
    "end": "2026-12-07T15:54:00+01:00",
    "minutes": 10,
    "what": "P7b screen() and mix() from what is drawn and played, done (container clock)"
+  },
+  {
+   "start": "2026-12-07T16:35:00+01:00",
+   "end": "",
+   "minutes": 0,
+   "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
   }
  ],
  "readings_used": [
