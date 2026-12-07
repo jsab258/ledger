@@ -8,7 +8,7 @@ Since the boat, Frank has wanted somebody on the Hook to come down for him. Toni
 
 ## Staging
 
-A tiled holding cell behind the custody desk: a bench, a blanket, and a hatch in its steel door that stands open onto the back of the desk while a man waits for his property and his bail sheet, so that whatever is said at the station's front counter comes through it. The interview rooms are down a passage, out of earshot. (The story round of December 2026: the cells as they were in 1990, with the Police and Criminal Evidence Act five years in force; nobody is questioned where another prisoner can hear.)
+A tiled holding cell behind the custody desk: a bench, a blanket, and a hatch in its steel door that stands open onto the back of the desk while a man waits for his property and his bail sheet, so that whatever is said at the station's front counter comes through it. The interview rooms are down a passage, out of earshot.
 
 The front office: a counter with a flap, a clock with a loud second hand, and a bench. Ron sits on it all night, by his own choice, cap on his knee, in a black overcoat tight across the back.
 
@@ -34,7 +34,7 @@ SERGEANT: Laces. Belt. Tie.
 
 Then the bell on the front counter goes, and a voice he knows speaks to the desk, through the open hatch.
 
-RON: I'm here for Detective Sergeant Ellis. By name. About Quay Street.
+RON: I'm here for Detective Sergeant Ellis. By name. About Quay Street. She's my name down for driving. I'll not have that. I'll have the rest.
 
 The sergeant has just said Knowak aloud, writing it. The voice stops.
 

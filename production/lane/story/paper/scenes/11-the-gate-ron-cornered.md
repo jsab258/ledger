@@ -26,7 +26,7 @@ The camera comes in on the car's radio first, then is wide and still: the pen, t
 
 It starts wherever Frank is, on the air.
 
-KEVIN (radio): Car one. I'm at the dock gate and it's shut on me again. And they've got Ron stood in the pen.
+KEVIN (radio): Car one. I've a fare at the dock gate and it's shut on us again. And they've got Ron stood in the pen.
 
 PAULINE: Stood in the what?
 

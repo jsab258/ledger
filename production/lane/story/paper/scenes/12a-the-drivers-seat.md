@@ -46,7 +46,7 @@ She goes in.
 
 ## What the town remembers
 
-- Christine holds that Frank saw it, and that he did not ask her anything. It is her second word to him, if D16 was the first, and the one that decides how she reads him in the last week (card S52).
+- Christine holds that Frank saw it, and that he did not ask her anything. It is her second word to him, if D16 was the first, and the one that decides how she reads him in the last week (card S46).
 - Danny holds that Frank saw him at the door of his own car with his cap in his hand. He says nothing about it to anybody. The next time they are in a room together he is louder than he has ever been.
 - Ombler holds nothing; he did not look.
 - The fact, once Frank holds it (seen at the door, or whole at the lock-ups), is a thing he can lay on the cloth at the room at Grace's (S46): for Agar, his name and Danny's in one sentence, said in front of the Widow, is the print he fears; for Danny, being named as Agar's driver in front of the other two heads is the thing he came off the board to escape. Either head bids against its being said.
@@ -54,5 +54,6 @@ She goes in.
 
 ## Variants by path
 
+- The brick (story round 2, 7 December 2026). If the lad at Grace's pots told Frank who paid for her window (D10: Craig Fewson, with a lawyer's five pounds, behind Danny's back), the player knows why Danny is here: he has put himself between Ombler's envelope and his own lads so that it comes through his hands and not Fewson's. Nothing in the scene says so. The cap is in his hand the same.
 - Danny in a pact with Frank: he is driving Ombler all the same, and it is the first sign of the pact turning (card S34). Christine's line is the same.
 - Danny on the top line, never turned: it is Fewson at the wheel, with Danny's seat set to fit him, and Danny knows nothing of it. Seen, it is the fact that Fewson has a paymaster of his own, and at the brow it is Fewson who holds car two's key.

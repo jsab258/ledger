@@ -1,0 +1,4 @@
+Seed 20261208. LEDGER is round-2/S-LEDGER-2026-12-round2-checked.md; the eight others are the reader check's disguised summaries, unchanged, taken from fix-2026-12/overall/reader-7/PACK.md.
+reader 13: A=KCD2, B=RDR2, C=GTAV, D=SD, E=LAN, F=G4, G=LEDGER, H=HIT, J=WDL
+reader 14: A=G4, B=GTAV, C=WDL, D=HIT, E=LEDGER, F=RDR2, G=LAN, H=KCD2, J=SD
+reader 15: A=HIT, B=SD, C=KCD2, D=GTAV, E=LAN, F=WDL, G=G4, H=LEDGER, J=RDR2

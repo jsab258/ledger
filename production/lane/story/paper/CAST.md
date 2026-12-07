@@ -2,6 +2,8 @@
 
 Written 24 November 2026 by the story lane, from the revised story frame (frame/STORY-FRAME-2026-11-26.md), the spine and side cards (paper/SPINE-CARDS.md, paper/SIDE-CARDS.md), the 23 scenes (paper/scenes/), the casting index (production/casting/CASTING.md) and the street's regulars (production/casting/regulars/REGULARS.md). The first pass was a helper's extraction (working/cast-extract.md, working/cast-diff.md); every doubtful cell in it was checked against those sources, and the quoted lines are copied from the sources as they now stand. The changes against the earlier frame and the people files are in CAST-CHANGES.md. Brought into line the same day with Frank's seven deeds, now in the story as spine cards F1 to F7 (written below as "deed F1" and so on).
 
+Amended 7 December 2026 (story round 2; production/lane/story/round-2-2026-12/ROUND-2.md): each person the round touches carries one line beginning "Story round 2". One name is new, Juris Kalnins, the boat-hand who was an unnamed role. Amended again the same day by story round 3 (round-3-2026-12/ROUND-3.md): the lines of Sheila, Danny, Ada, Pauline, Kevin, Terry, Fewson, Hebblewhite and Christine follow the one hunt, the run and the boat.
+
 The people data files (blueprint/data/people/) read this file. Three layers:
 
 - Layer 1, core: six people carried through every week. Frank and five.
@@ -70,7 +72,8 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Want: one book she could leave open on the counter.
 - Flaw: she writes what she is told. She has never told a man no; she withholds instead (his name, a key, her opinion).
 - The one deed: she sits through the whole search with her handbag on her knee, the two books inside under her knitting, and offers DS Ellis a mint (scene 13).
-- Week five (the story round of December 2026): one of the turn's three suspects, innocently. On the Wednesday at ten past five, in the rain, Ellis stops at the bus stop and Sheila gets into the back of her car and is driven home, and gives her a mint and the weather; the warrant was sworn that morning at ten, which Ellis says aloud at the search. In week six, if the yard took the arm, she does up Frank's middle button without a word (scene 16a); in Burn Both she puts her pen and her stapler into a carrier bag (scene 23).
+- In week six, if the yard took the arm, she does up Frank's middle button without a word (scene 16a); in Burn Both she puts her pen and her stapler into a carrier bag (scene 23).
+- Story round 2 (7 December 2026): she knew of Mickey's arrangement with the Widow (her eyes at the counter, his cars through her gate) and never said, because Frank asked what Mickey got and not what it cost (D01). Since round 3 she is not one of the hunt's three: she counts, and Ron says so (scene 08a). At the search she answers the lie about Ron to the sergeant's face.
 - Ties:
   - Frank: "new management" until she trusts him. Ron: his name, R. Kirby, down the red book.
   - Pauline: the office's two women. Ellis: the mint, and the search.
@@ -105,7 +108,8 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - What he calls Frank: "nephew" (outside the name ladder). "Frankie", to needle him, once the ladder reaches it: "Evening, Frankie." (scene 21).
 - Data id: danny_cammack.
 - On stage in person every week from the story round of December 2026: car three and car two (weeks 1 and 2); the chapel yard, at Mickey's grave, with no jokes (week 3, S19b, scene 09a); the counter on Remembrance Sunday (week 4, S26b); at the rear door of his own car for Ombler, Agar's clerk, the one seat he swore he would never sit in again (week 5, S33b, scene 12a); his offer of a driver's wage to Frank's face (week 6, S45b, scene 16b); the room at Grace's and the ferry brow (week 7, S46, S57, scene 19a). His fear, being somebody's driver again, is seen, not told.
-- Path notes: pact, he is the best earner the firm has and turns in sight from the phone box. Refused, the loudest rival; where the Widow is Frank's ally his week-5 go is at Ron on the ferry rank, with two hackneys on rented plates and the council's licensing officer (S30b). Given the top line he never turns and Craig Fewson takes the key. Honest firm, he picks up the nights Frank put down. He can be put on a boat on the ticket he bought for Frank (scene 19a) or back on the board under Frank.
+- Story round 2 (7 December 2026), the want and the choice. The want: he asks what Mickey's letter said of him in car two, lightly (scene 06), and again at the grave, where he takes it back (scene 09a; by what Frank did in car two, he asks it of the man, or is lied to a second time). The letter Frank came with does not name him; a page of Mickey's last letter to June does (D15), and the player can put it in his hand, let June read it to him, keep it or burn it. Given: "Never once late. (A breath.) He noticed." The choice: he took Ombler's envelope and the driver's seat after the Landing to keep a lawyer's money out of Fewson's hands (D10), and at the funeral tea he lays the envelope on the cloth unopened: "Tuesdays. I'll not be in." (scene 17). His Thursday call to the station in week five was a warning (scene 19a: "I couldn't have said it plainer without liking you"). On the brow he has nothing else; where Frank gave him the page himself and never said the car door aloud, he lays the right key on the book and takes the boat he bought for Frank (round 3), and there is no fight; from the brow he comes under Frank on no path. On the last afternoon he drives the whole Hook with the book before he stops on the brow (S57). In week five he also offers Pauline a radio of her own in the unit three doors up, which she goes and looks at (S34b).
+- Path notes: pact, he is the best earner the firm has and turns in sight from the phone box. Refused, the loudest rival; where the Widow is Frank's ally his week-5 go is at Ron on the ferry rank, with two hackneys on rented plates and the council's licensing officer (S30b). Given the top line he never turns and Craig Fewson takes the key. Honest firm, he picks up the nights Frank put down. He can be put on a boat on the ticket he bought for Frank (scene 19a).
 
 ### Maureen Jensen, the Widow
 
@@ -153,7 +157,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Age: 62 (CASTING.md; scene 17 agrees).
 - Role: solicitor and honorary alderman; head of the old-money machine. Letters, an inspection, a licence hearing, the yard's lease. Seen in person only at the head of his stairs (scene 14) and at Grace's (scene 17).
 - Ties: Simon Ombler (managing clerk, signs his letters); Alan Sowerby (licensing officer who acts on them); Christine Pickering (the lease file); Dawn Pybus (his agents' rent collector, Ada's rent); the laundry's owner (his client); the Widow (the cold-store road); Eric Tharratt (the cold-store contract); Garbutt (host of his table); Frank (writes to him as Mr Nowek).
-- Carries: spine S17 Agar's first look, S29 The cold store before dawn, S38 The night between (through Ombler), S40 The week-six aim (Garbutt says it), S42 A paper (struck 2 December 2026), S46 The room at Grace's (his name kept out of print is the thing he wants), S52 The second night; side D06 The name on the board, D09 Twelve weeks' notice, D16 All on the forms (after deed F3, his bill for a shutter and a footway, to Mr Nowek), D21 The rent on Ada's window. On deed F7 his driver follows a minicab to the quay.
+- Carries: spine S17 Agar's first look, S29 The cold store before dawn, S38 The night between (through Ombler), S40 The week-six aim (Garbutt says it), S42 A paper (struck 2 December 2026), S46 The room at Grace's (his name kept out of print is the thing he wants); side D06 The name on the board, D09 Twelve weeks' notice, D16 All on the forms (after deed F3, his bill for a shutter and a footway, to Mr Nowek), D21 The rent on Ada's window. On deed F7 his driver follows a minicab to the quay.
 - Voice: soft, courteous, every sentence a letter. He spells the name wrong in writing and says it right once, to Frank's face. Line: "One is not certain the committee can renew for a proprietor under charge." (scene 17)
 - Data id: geoffrey_agar.
 
@@ -170,6 +174,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 
 - Age: 25 (CASTING.md).
 - Role: the street hustler; owes the office £22 and pays in what he hears; lives at his mother's (sheet and file); in The night lodger (D03) he sleeps in the spare car; sells Ozols's tinned fish as Baltic caviar.
+- Story round 2 (7 December 2026): kept as a night eye and paid by the night, he sells what he sees to Rita too, a pound a go, and Rita tells Danny; on a wage he stops and says who was buying (D03). He is the one who sees a driver let himself in by the yard gate at four with car one's key: Terry, ringing his sister-in-law.
 - Ties: Ron (shifts him off the pavement); Frank (the first man to repeat "By Christmas"); Pauline; Captain Ozols (the fish); the old firm's man (he tells him what he heard).
 - Carries: spine S02 The ask and the want, S05 Five debts, S13 A first man, S43 A load (what he heard), S44 The yard, S59 The Kingdom; side D03 The night lodger, D25 An hour to nowhere.
 - Voice: eager, quick, pleased with himself. Line: "By Christmas. He never said which." (scene 2)
@@ -182,6 +187,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Ties: Mickey (he came Thursdays); Frank (the cup); Sheila (Mickey paid the difference in her rent); Dawn Pybus and Agar's agents (the rent); Julie (Ada rings the night desk when men queue in the yard).
 - Carries: spine S07 Ada's tea, S26 Remembrance Sunday, S31 The collision, S44 The yard; the tellings of deeds F3 and F6; side D21 The rent on Ada's window.
 - Asks (the story round of December 2026, decision 2): after the two minutes on Remembrance Sunday she comes down off her step and asks Frank where he stood last year, and is asked back (scene 10b). She does not ask again.
+- Story round 2 (7 December 2026): she has always known Mickey paid the difference in her rent, and let him think she did not (D21). Since 1971 she has written what passes her window in old rent books, a line an evening, for nobody; she reads from them only to somebody she has decided about. In week five she holds who went into the unit three doors up on the Thursday with a cushion under her arm (S34b). Line: "It was the one thing that man ever got past anybody, so I let him think he had." (D21)
 - Voice: brief, watchful, knocks on the glass. Lines: "Mickey came Thursdays. You'll have a cup." (S07). "Where did you stand last year, Mr Nowak?" (scene 10b). "He put Mickey's car in his own gateway like a cork in a bottle and sat on it." (scene 15)
 - Data id: ada_vane.
 
@@ -190,9 +196,9 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Age: 44 (REGULARS).
 - Role: Mickey's dispatcher, the radio and the phone. Brisk and dry on the air, kind off it. She says the name ladder aloud: the new owner, Mr Nowak, Frank, nothing at all in week five ("he wants you at the gate"), his name said carefully in week six, and in week seven what the week has earned (frame section 1 table).
 - Ties: Sheila (the two women of the office); Ron (his mug with R.K. on its base); Kevin and Terry (her cars); Julie (the night desk); Danny (she calls car two on the air); Frank.
-- Week five (the story round of December 2026): one of the turn's three suspects, innocently. Every Tuesday morning she takes the umbrellas and gloves left in the cars to the police station's front counter, as Mickey had her do, and stops twenty minutes laughing with the enquiry clerk; in the search week the Hook sees it. She holds the radio log; she would never say car one's miles were Ron's.
+- Story rounds 2 and 3 (7 December 2026): week five's false lead, and one of the hunt's three (S34b, scene 12b). Danny has offered her a set of her own and a chair with arms, and on the Thursday her cushion is on it. "It's a card table and a wireless that hums. Nineteen years I've had this one. I'd have told you when I'd stopped being flattered." That afternoon, when he books car two to the station on the firm's channel, she answers him on it: "Car two's not for hire, Mr Cammack. Nor's the chair." She books car one off the air every Monday dinner for Ron's lesson. Sent away on a wrong pin, she goes three doors up to the card table; nobody says "All cars. Wait" at the search, and the set is not hers to switch off at five. On the last afternoon hers is the call that puts every car in front of car two (S57).
 - Carries: spine S01 Arrival and deed F1 (she counts his two minutes on the open channel), S04 The line in the book (she starts the half line), S14 Danny's six minutes and the offer, S30b The ferry rank (on the air), S56 Car two not answering, S58 The counter at five, S59 to S61 the closes; side D02 Two real minutes (hers), D01, D07 (giver).
-- Voice: brisk, never stops talking, funny. Lines: "One fifty-two, by mine. (A pause.) Well." (scene 1). "Car two is not answering." (scenes 6 and 19). "Mickey's. (She listens.) He's in." (scene 21)
+- Voice: brisk, never stops talking, funny. Lines: "One fifty-two, by mine. (A pause.) Well." (scene 1). "Car two is not answering." (scenes 6 and 19). "Mickey's. (She listens.) He's two minutes off. Real ones." (scene 21)
 - Data id: pauline_kitching.
 
 ### Lee Drewery
@@ -227,7 +233,8 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Age: 38 (CASTING.md).
 - Role: Mickey's estranged daughter, back for the funeral; a better claim than Frank's to the name on the board. Frank's cousin: his mother was Mickey's sister.
 - Ties: Mickey (father; he wrote every month); Gordon Leckenby (the parcel of letters); Tracey Scarth (Mickey's coat and her pins); Sheila; Ron; Sylvia Rennison (June lodges at her boarding house, Regent House; data).
-- Carries: side D05 A coat from the back room, D15 The ferry parcel; spine S48 Hebblewhite's week (June's door, between the nights) and the closes.
+- Carries: side D05 A coat from the back room, D15 The ferry parcel; spine S48 Hebblewhite's week (June's door, before the Saturday) and the closes.
+- Story round 2 (7 December 2026): Mickey numbered the pages of his letters at the corner, and she counts them. One page of the last letter is about Danny Cammack (D15). Given the parcel whole she finds it and reads it to him on her own step, on her own terms; given it a page short she opens her door on the chain. Lines: "There's a page in there about your Mr Cammack. I've read it him. He stood there with his cap off. Don't ask me what it said." "There's one gone. He numbered them. He numbered everything." (D15)
 - Voice: cool, clipped. Line: "He wrote every month. I thought he'd stopped." (D15)
 - Data id: june_suddaby.
 
@@ -263,9 +270,10 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 ### Kevin Needham
 
 - Age: 36 (REGULARS).
-- Role: day driver, car one; the Widow's eyes; skims forty-two miles a week, which Mickey knew and let stand ("That were my rise"), running her Monday errand; calls the settle in the yard over them, and can be kept by an answer about them (deed F6); his log is what the Customs man asks for. The leak (item 10d): pulled in on Dock Road on the Monday of week 5 with two of her cases in his boot, he tells PC Garton where to read in the day book and blames his miles on Ron; he signs nothing, and says it to Frank's face at the yard. He gave Ron any lessons Frank skipped, on his own dinner, and Frank can catch him at it in week two (S12b, scene 07a: "Don't tell him, Ron. He thinks he's the only one in this firm with feet."). At the count in week three he says of the first night's line, in the owner's hearing, "No car moved for it, Mrs Dunn" (scene 09), the words Ellis repeats at the search. At the yard the answer comes before the lift, and causes it, unless Frank met him decently about the miles before (scene 15). Running joke at every count: "Car one, forty-two over again." "It's the hill, Mrs Dunn."
+- Role: day driver, car one; the Widow's eyes; skims forty-two miles a week, which Mickey knew and let stand ("That were my rise"), running her Monday errand; calls the settle in the yard over them, and can be kept by an answer about them (deed F6). The leak (item 10d): pulled in on Dock Road on the Monday of week 5 with two of her cases in his boot, he tells PC Garton where to read in the day book and says it is Ron who has car one out at nights; he signs nothing, and says it to Frank's face at the yard. He gave Ron any lessons Frank skipped, on his own dinner, and Frank can catch him at it in week two (S12b, scene 07a: "Don't tell him, Ron. He thinks he's the only one in this firm with feet."). At the count in week three he says of the first night's line, in the owner's hearing, "No car moved for it, Mrs Dunn" (scene 09), the words Ellis repeats at the search. At the yard the answer comes before the lift, and causes it, unless Frank met him decently about the miles before (scene 15). Running joke at every count: "Car one, forty-two over again." "It's the hill, Mrs Dunn."
+- Story rounds 2 and 3 (7 December 2026): the leak is unchanged in fact, and since round 3 it is one hunt in which he is the last of three to be suspected. He drives car one by day (Terry has her nights). He is the Widow's eyes at Mickey's counter by an arrangement Mickey knew and called rent: what is said at the counter goes to her on a Monday, after Ron's lesson, and her gate does not stop car one on that errand (on fare work it is taxed like any car, S16). He carries one of her single-figure gate tallies, and leaves it in car one's ashtray, where it looks like the night man's (D01). His cover is a kind one: his Monday dinners are Ron's clutch, and the firm books him off the air for it. Asked about the gate he does not lie; that he is hers seems to clear him of the police. He tells one lie in live talk (S34b, scene 12b): that on the Monday of week five he was in the yard with Ron. It breaks on Ron, asked. Then he gives all of it, and why the gate cut him. The forty-two miles are his running joke and his grievance in the yard; what Ellis repeats at the search is his phrase and his lie about Ron, which was believed because the Hook has heard Ron's lessons. If Frank has it out with him in week five and keeps him, he does not call the settle, is the second man in the yard to say Fridays, and is in the run on the last afternoon. Lines: "Mickey knew. He called it rent." "I learned him the clutch, Mr Nowak. I know what I've done." (scene 12b)
 - Ties: the Widow; Pauline; Terry; Sheila (the mileage); Ron; Frank.
-- Carries: side D01 The long way round; spine S16 The Widow's first look, S30 The gate (on the air), S30b The ferry rank (at the wheel of car four; the Widow's eyes on her own path), S43 A load (fallback, sells the route), S12b The biting point, S44 The yard and deed F6, S51 The first night: the cars' records; scenes 1 (on the air: "What's he like?") and 15.
+- Carries: side D01 The long way round; spine S16 The Widow's first look, S19 (the count), S21b, S23 (at the flap), S34b The dinner hour, S30 The gate (on the air), S30b The ferry rank (at the wheel of car four; the Widow's eyes on her own path), S43 A load (fallback, sells the route), S12b The biting point, S44 The yard and deed F6, S57 (the run, if kept); scenes 1 (on the air: "What's he like?") and 15.
 - Voice: flat, moaning, talkative. Line: "I'll have my cards Friday. You've never once asked me where her miles went." (scene 15)
 - Data id: kevin_needham.
 
@@ -273,8 +281,9 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 
 - Age: 52 (REGULARS; scene 15 agrees).
 - Role: night driver; drives Ellis when her car fails (D07); comes to the yard with a wheel brace; first to say Fridays.
+- Story rounds 2 and 3 (7 December 2026): the hunt's early false lead. He has car one at night, so the tally found in her at the morning change looks like his (D01). Knocking off at four he lets himself in by the yard gate with her key and rings his sister-in-law Joyce to put the pan on, as Mickey let him; Darren sees it (D03). He has never stood a call at the dock gate: "I've a back." He keeps nothing and lies about nothing; Joyce settles it at her door, and he was not in the room when the tray was laid (S34b). In the run he lays his cab across the tenfoot (S57). Sacked on a wrong pin, he is first through the yard gate with Fewson's fifty on his bonnet.
 - Ties: Pauline; Kevin; Ellis (the ride); Frank; Ron.
-- Carries: side D07 A ride for the sergeant, D01, D02; spine S44 The yard and deed F6, S51; scene 15.
+- Carries: side D07 A ride for the sergeant, D01, D02; spine S44 The yard and deed F6, S57; scene 15.
 - Voice: few words. Lines: "Mine's Fridays." (scene 15). "It's always been Fridays." (scene 15)
 - Data id: terry_hodgson.
 
@@ -283,7 +292,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Age: 50 (REGULARS).
 - Role: keeps the fish shop; the town's mouth; buys at dawn on the fish dock; wraps his haddock in the headline.
 - Ties: Eddie Birtwhistle (the Widow's porter takes a cut of her boxes); the Widow; Ada; Frank; Ron (his dinner comes from her shop, data).
-- Carries: side D08 Haddock's dear; spine S12 Lesson one (on her step), the returns at S21 and S54; the town's telling of nearly every deed ("Backwards. Down the tenfoot. With Ron Kirby sat in it holding his hat on."; "He's posted it back through Cammack's door."; "Agar's driver had to follow a minicab. With an L on it.").
+- Carries: side D08 Haddock's dear; spine S12 Lesson one (on her step), the returns at S21 and S57; the town's telling of nearly every deed ("Backwards. Down the tenfoot. With Ron Kirby sat in it holding his hat on."; "He's posted it back through Cammack's door."; "Agar's driver had to follow a minicab. With an L on it.").
 - Voice: loud, generous. Line: "Big lad in a little car. Mind, I've always said it's not the size of the car." (scene 7)
 - Data id: brenda_laverack.
 
@@ -310,7 +319,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Age: 46 (data; he has had the gate twenty years, scene 8).
 - Role: the Widow's man at the dock gate. Picks the pen at six, tally loop on his belt. Offers Ron his old place and brass tally 39. Keeps the line, "There's one Frank on this gate."
 - Ties: the Widow (reports which pocket); Ron (tally 39); Mark Billany (reads the list if he is gone); Lee Drewery (the post); Kevin and the cars (the tax); the pen.
-- Carries: spine S16 The Widow's first look, S21 The gate at dawn, S30 The gate: Ron cornered, S45 The Widow waits up (in the car outside), S46 The room at Grace's (sits for the Widow if she is gone), S54 The third night: the gate, S59 The Kingdom (chains the gate); side D08, D23.
+- Carries: spine S16 The Widow's first look, S21 The gate at dawn, S30 The gate: Ron cornered, S45 The Widow waits up (in the car outside), S46 The room at Grace's (sits for the Widow if she is gone), S57 (the gate on its last day), S59 The Kingdom (chains the gate); side D08, D23.
 - Voice: flat, slow; "Mr Nowack", spelt wrong on purpose. Line: "There's one Frank on this gate, and he was here first." (scene 8)
 - Data id: stathers (the file calls him Vic: owed a rename, see CAST-CHANGES.md).
 
@@ -318,6 +327,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 
 - Age: thirty (scene 5). The people file says 25: no sheet, so the scene wins for now.
 - Role: Danny's second, who wants Danny's seat. On the wall beside Danny in week one, setting Danny's driving seat to fit himself. He carries the crates off the warehouse row and stands the ferry rank in the van (deed F2), sits on Mickey's rank in the hatchback with a CABS card on the night between (deed F5), and sits outside the yard with Danny's roll, a tenner a car (deed F6). Drives Danny's hatchback away in scene 19. If Danny is gone or never turns, he has the brass key and is the man on the quay.
+- Story round 2 (7 December 2026): he was on a lawyer's money before Danny was. In week two he paid Danny's newest lad five pounds from a man in a good coat to put a brick through Grace's window, behind Danny's back (D10). From the Tuesday after the funeral tea he holds Ombler's car door in Danny's place, and the lads who follow the money go with him; on the last afternoon he follows the run in Danny's van (F2), after the book (S57). On the brow he stands off to watch, with Ellis's car at the head of it, as scene 19a has him, and leaves in Danny's hatchback.
 - Ties: Danny (the key, the seat); Frank (the board he reads from the doorway); Ron (stands at the bonnet on the quay); the van of Frank's man at the landing.
 - Carries: spine S06 Car three, S14 Danny's six minutes, deeds F2, F5 and F6, S15 The ferry rank, S28 The landing by night, S30b The ferry rank (on the bollards; carries it if Danny is gone), S34 The pact turning, S41 A turned man (struck 2 December 2026), S44 The yard, S46 The room at Grace's (sits for Danny), S56, S57 The quay at four.
 - Voice: few words, a stare. Lines: "So whose are we?" (scene 6). "I want to see what you do." (scene 19)
@@ -335,9 +345,9 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 ### Derek Hebblewhite
 
 - Age: fifty (scene 20). The people file says 49: no sheet, so the scene wins.
-- Role: investigation officer, HM Customs and Excise, at the Custom House on the quay (in 1990 the duty on smuggled tobacco and VAT were both Customs' business; there was no HMRC until 2005, and the Inland Revenue had no part in either). First met in week four as a fare who asks Terry for a receipt. Sent for by Ellis on the night between, he charges whoever signs with conspiring to evade the duty on the landing's loads (scene 14). Then, from the Tuesday of week seven to five on the Saturday, he reads the firm's books for that case, with the right to because the firm went past the VAT registration line (£25,400 a year from 21 March 1990) and never registered: a day of reading and three things by three mornings (scene 17b), then week one at five (scene 20). A raincoat he never unbuttons; he never sits; he does Saturdays. Never called a tax inspector or a taxman by anybody in the game.
-- Ties: Ellis (she sends for him at the night between; her case is the landing's duty, which is his); Ron or Frank (whoever he charged); Sheila (the week-one entries); Pauline and Kevin (the cars' records); Garbutt (has known him eleven years); Frank.
-- Carries: spine S38 The night between (the charge at nine), S47 The Customs letter, S48 Hebblewhite's Tuesday, S51, S52, S54, S55 Saturday morning: week one, S58 The counter at five.
+- Role: investigation officer, HM Customs and Excise, at the Custom House on the quay (in 1990 the duty on smuggled tobacco and VAT were both Customs' business; there was no HMRC until 2005, and the Inland Revenue had no part in either). First met in week four as a fare who asks Terry for a receipt. Sent for by Ellis on the night between, he charges whoever signs with conspiring to evade the duty on the landing's loads (scene 14). Then, from the Tuesday of week seven to five on the Saturday, he reads the firm's books for that case: a day of reading and one ask (scene 17b), then week one at five (scene 20). A raincoat he never unbuttons; he never sits; he does Saturdays. Never called a tax inspector or a taxman by anybody in the game.
+- Ties: Ellis (she sends for him at the night between; her case is the landing's duty, which is his); Ron or Frank (whoever he charged); Sheila (the week-one entries); Pauline (the drivers' sheets); Garbutt (has known him eleven years); Frank.
+- Carries: spine S38 The night between (the charge at nine), S47 The Customs letter, S48 Hebblewhite's Tuesday, S58 The counter at five.
 - Voice: polite, unhurried. Line: "Produce it, or ask for it in writing. You produced it. Not everybody does." (scene 20)
 - Data id: derek_hebblewhite.
 
@@ -372,8 +382,9 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 
 - Age: 58 (data; no sheet).
 - Role: master of the timber ship held at the wall; wants a cab "to nowhere" every night for an hour, paid in tinned fish. The ship is towed out in week four; his boat-hand is a way onto the landing stage.
+- Story round 2 (7 December 2026): the hour to nowhere was cover. The shipping agent's watchman in a small grey van follows the master, and for that hour his boat-hand goes over the side (D25). Lines: "You have been my nowhere, Mr Nowak. I am sorry. I should have paid in money for that." "You are a correct man, Mr Nowak. I had hoped for a driver." (D25)
 - Ties: Darren (sells the fish); Frank; the Widow's landing.
-- Carries: side D25 An hour to nowhere; spine S23, S24 The Landing: the night (the boat-hand).
+- Carries: side D25 An hour to nowhere; spine S23, S24 The Landing: the night (the boat-hand, Juris Kalnins).
 - Voice: formal and courteous. Line: "To nowhere, please. One hour." (D25)
 - Data id: arvids_ozols.
 
@@ -382,7 +393,7 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 - Age: 34 (data; no sheet).
 - Role: patrol constable; looks away from a car once for £50. Named only in the frame (section 2); the cards say "a constable".
 - Ties: Ellis (her constable); Sheila (the word at the door before the search); Frank.
-- Carries: spine S35 The notice and clearing the office and S52 The second night, as the constable (a card owed his name).
+- Carries: spine S35 The notice and clearing the office, as the constable (a card owed his name).
 - Voice: no line in any source. A line is owed (tracked in CAST-CHANGES.md, owed items).
 - Data id: trevor_garton.
 
@@ -435,18 +446,18 @@ Names: the lead is Frank Nowak, never Tom or Tommy. His name ladder is the new o
 
 | Name | Age | Role | Where met | One tie | Gives | Data id |
 |---|---|---|---|---|---|---|
-| Simon Ombler | 44 | Agar's managing clerk; signs his letters; types Nowak right from Tuesday of week seven | scenes 14, 17; S17, S33b, S52 | Agar | none | simon_ombler |
+| Simon Ombler | 44 | Agar's managing clerk; signs his letters; types Nowak right from Tuesday of week seven | scenes 14, 17; S17, S33b | Agar | none | simon_ombler |
 | Alan Sowerby | 51 | council licensing officer who acts on Agar's letters | D06; S30b (the clipboard at the ferry rank) | Agar | none | alan_sowerby |
 | Wayne Harrison | 27 | Rita's back-room hand; owes £30 in goods; the first front | D24; S19 | Rita Welburn | D24 The back room | wayne_harrison |
-| Ian Megginson | 34 | locksmith and repairman at the yard | D03; S29, S52; scene 16 | Frank's lock; Norman Dent | D03 (the hairpin line) | ian_megginson |
+| Ian Megginson | 34 | locksmith and repairman at the yard | D03; S29; scene 16 | Frank's lock; Norman Dent | D03 (the hairpin line) | ian_megginson |
 | Karen Grummitt | 25 | ferry ticket clerk; lodges at the boarding house; tells the van with a price on it ("like fish") | scenes 1, 3, 6, 23; deed F2 (takes the keys if Billany is off); S30b (tells it at her hatch) | Gordon Leckenby | none | karen_grummitt |
 | Shaun Hewson | 26 | sign painter; paints MICKEY'S in every close; loses his kerb's paint to the shell (deed F3) | scenes 1, 5, 17, 19, 21, 22, 23; D06 | Frank's sign; Sowerby reads it | D06 The name on the board | shaun_hewson |
 | Peter Tang | 44 | keeps the takeaway with Lily; fetches Grace's car in scene 15 | D11; scene 15 | Lily Tang (wife) | none | peter_tang |
 | Sylvia Rennison | 64 | keeps the boarding house; Friday means Friday | scenes 2, 3, 23; D20 | Danny (her lodger) | D20 Friday means Friday | sylvia_rennison |
 | Dawn Pybus | 27 | runs for the rent collector; her initials D.P. in the rent book | scene 1; D21 | Ada's rent; Agar's agents | D21 The rent on Ada's window | dawn_pybus |
-| Colin Mastin | 41 | crane driver; offered night berths off the books | D12; S43 | the Widow's night berths | D12 Half the berths empty | colin_mastin |
+| Colin Mastin | 41 | crane driver; offered night berths off the books; found out there only if Frank says his name at his own counter (story round 2) | D12; S21b, S24, S43, S44 | the Widow's night berths | D12 Half the berths empty | colin_mastin |
 | Albert Suggitt | 78 | retired trawlerman mending nets | D13 | Dennis Iveson (his boat's name board) | D13 The name board | albert_suggitt |
-| Christine Pickering | 39 | clerk at the harbour office; the yard's lease file; seen in week three (D16) and week five (S33b, on the harbour office step), so her retyping in week seven is earned | D16; S33b, S52 | Agar and Ombler | D16 All on the forms | christine_pickering |
+| Christine Pickering | 39 | clerk at the harbour office; the yard's lease file; seen in week three (D16) and week five (S33b, on the harbour office step); what she tells him of the yard's file is a thing he holds at the tea | D16; S33b, S46 | Agar and Ombler | D16 All on the forms | christine_pickering |
 | Tracey Scarth | 28 | seamstress with a market stall | D05; D10 | June Suddaby | D05 A coat from the back room | tracey_scarth |
 | Gordon Leckenby | 55 | ferryman; the first face Frank meets; holds the stern rope for car two (deed F1); rings for the ambulance at the Landing (deed F4); holds Mickey's returned parcel | scenes 1, 10, 23; D15 | Karen Grummitt; June | D15 The ferry parcel | gordon_leckenby |
 | Henry "Hal" Metcalfe | 66 | keeps the coin shop that sells no coins; Garbutt's Monday go-between; knows who pawned the watch | S22, S40 (fallback); D19 | Rita; Garbutt | none | hal_metcalfe |
@@ -489,5 +500,5 @@ Each is a role filled in play from the people above or from the generated reside
 | The Harbour Board men | chain the old dock gate and wire the notice | scenes 20 to 22 | none |
 | The glazier | boards and glazes the caff window | D10 | phil_rawling |
 | Danny's lodger at Sylvia's | three weeks behind; back on Wednesday with a strapped hand | D20; scene 3 | none |
-| Ozols's boat-hand | holds the landing stage line: "Captain says, one hour, to somewhere." | D25; S24 | none |
+| Ozols's boat-hand, Juris Kalnins (proposed; named by story round 2), 26 | goes over the side during the captain's hour; rows Frank onto the landing stage: "Captain says, one hour, to somewhere."; taken on, the landing post nobody can lean on; the hand at the last boat's rope in Burn Both | D25; S24, S28, S60, S61 | juris_kalnins (owed to the people data) |
 | The stranger with the suitcase | comes off the evening boat about the office, reads N, O, W, A, K. off his letter | S61 (scene 23 does not show him) | none |

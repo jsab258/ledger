@@ -45,37 +45,79 @@
    0.0,
    "d_cl_6",
    "asleep",
-   "mon-sat"
+   "tue,thu-sat"
   ],
   [
    7.25,
    "priests_house",
    "his breakfast",
-   "mon-sat"
+   "tue,thu-sat"
   ],
   [
    13.0,
    "grocer",
    "by cab: his table",
-   "mon-sat"
+   "tue,thu-sat"
   ],
   [
    14.0,
    "laveracks",
    "his fish",
-   "mon-sat"
+   "tue,thu-sat"
   ],
   [
    17.5,
    "priests_house",
    "by cab: his supper",
-   "mon-sat"
+   "tue,thu-sat"
   ],
   [
    19.5,
    "d_cl_6",
    "home",
-   "mon-sat"
+   "tue,thu-sat"
+  ],
+  [
+   0.0,
+   "d_cl_6",
+   "asleep",
+   "mon,wed"
+  ],
+  [
+   7.25,
+   "priests_house",
+   "his breakfast",
+   "mon,wed"
+  ],
+  [
+   10.5,
+   "grocer",
+   "by cab: his table",
+   "mon,wed"
+  ],
+  [
+   11.5,
+   "laveracks",
+   "his fish",
+   "mon,wed"
+  ],
+  [
+   12.5,
+   "priests_house",
+   "by cab: his dinner",
+   "mon,wed"
+  ],
+  [
+   17.5,
+   "priests_house",
+   "his supper",
+   "mon,wed"
+  ],
+  [
+   19.5,
+   "d_cl_6",
+   "home",
+   "mon,wed"
   ],
   [
    0.0,

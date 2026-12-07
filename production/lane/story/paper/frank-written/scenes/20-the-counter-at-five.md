@@ -10,7 +10,7 @@ Frank is trying to get one line written under a name he can live with. He will g
 
 The office, the strip light, the street dark. The board is behind the counter as the game has left it: so many lines, such names, such hooks with keys.
 
-Hebblewhite stands at the customers' side with his case on the bench and a list of four on a clipboard. Three are ticked. He is fifty, neat, in a raincoat he has not unbuttoned all week, and he has never sat down. He stood at the station counter at nine on the Saturday of the search and laid a charge, and everybody in this room knows it.
+Hebblewhite stands at the customers' side with his case on the bench and one line on a clipboard, unticked. He is fifty, neat, in a raincoat he has not unbuttoned all week, and he has never sat down. He stood at the station counter at nine on the Saturday of the search and laid a charge, and everybody in this room knows it.
 
 The day book is on the counter, open at the first Monday. At the foot of the page is the line: Pauline's start, Sheila's finish. Beneath it, in another hand, dated the sixteenth of November and initialled, is the same line, or one that is not the same. Beneath that the page is clean.
 
@@ -37,7 +37,7 @@ Nobody moves. There are five minutes, and they are the player's: he can speak to
 
 - Sheila: "Mickey was always stood there five minutes before anybody wanted him. I never found out what he did with them either."
 - Pauline: "I've wrote down where every fare in this town was going for nineteen year. I never once knew where any of them was really going."
-- Hebblewhite: "Three nights' worth, and this. Two I would call sound. I'm not at liberty to say which two."
+- Hebblewhite: "Six weeks of books, Mr Nowak, and I want one line of them. It is usually one line."
 - Ellis: "Somebody always saw, Mr Nowak. My trouble is finding the one who'll sign."
 - Ron, on the door: "Boss." FRANK: "Ron."
 
@@ -55,7 +55,7 @@ HEBBLEWHITE: Then the firm began on half a week's rent.
 
 SHEILA: It did.
 
-He ticks something. He turns to the day book, and reads without touching the page.
+He writes a figure in his notebook. He turns to the day book, and reads without touching the page.
 
 HEBBLEWHITE: Monday the fifteenth of October, ten in the evening. I have an entry in one hand and, beneath it, an entry in another, a month later, initialled F.N. I am obliged to ask which of them is the firm's.
 
@@ -80,13 +80,13 @@ Leave it as it stands. FRANK: "It stands." He does not write. He can cap the pen
 
 HEBBLEWHITE: Then the entries stand as written.
 
-He goes down his list, and what he says is the week's verdict, plainly. If every item held: "I am shown books that are in order. Good evening." If one fell: "I shall be writing to you, Mr Nowak. It will be a longer letter than the last."
+What he says is the verdict, plainly. If the line beneath says what the line above says, or there is none: "I am shown a book that says the same thing twice. Good evening." (With no line beneath: "I am shown a book that says one thing. Good evening.") If it does not: "I shall be writing to you, Mr Nowak. It will be a longer letter than the last."
 
 ELLIS (closing her case): Then the only signed account of that night is Mr Kirby's, and it's the one I'll take to court.
 
 If Frank signed in week five: "Then your own stands, Mr Nowak. The tenth." If a way was bought on the night between: "Then there's no signed account of that night at all. I shall want to know why."
 
-Write it true. FRANK: "It was mine. Every night of it." He writes a third line beneath the two, in his own hand and his own words: what was carried, where, and that it was his.
+Write it true. FRANK: "It was mine. Every night of it." He writes a third line beneath the two, in his own hand and his own words: what was carried, where, and that it was his. (With no line beneath the first, his is the second.)
 
 Sheila reads it upside down. She turns to the desk, opens her bag, moves the knitting, and lays the red book on the counter beside the day book. She opens it at the ribbon and then turns it back to page one.
 

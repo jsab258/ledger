@@ -1,6 +1,6 @@
 # 07a. The biting point
 
-- Where it sits: Act IIa, week two, a Monday, a quarter past twelve, in the yard behind Mickey's. The turn's man shown decent before he is shown anything else (card S14b; the story round of December 2026, decision 1: Kevin's decency planted early).
+- Where it sits: Act IIa, week two, a Monday, a quarter past twelve, in the yard behind Mickey's. The turn's man shown decent before he is shown anything else (card S12b; the story round of December 2026, decision 1: Kevin's decency planted early).
 - What wakes it: lesson one has played or been refused (S12); Ron is on Mickey's L-plates; it is a Monday and Kevin Needham is on his dinner; Frank goes through the office's back door into the yard for any reason (a car, the tin to the safe, the bins, the tenfoot). If he does not go into the yard on the Monday of week two, it wakes on the Monday of week three at the same hour.
 - Who must be present: Kevin Needham. Ron Kirby, in car two's driving seat. Fallback: Ron dead or remanded, or Kevin sacked at The long way round (D01): the scene does not play, and the yard on a Monday dinner is empty. Kevin's decency is then shown only by the lessons he gave, which Ron counts aloud in lesson five.
 
@@ -10,7 +10,7 @@ Frank is trying to get from the back door to whatever he came out for without be
 
 The yard behind Mickey's, a quarter past twelve, dry, the light flat. Car two stands in the middle of the yard with her engine running and her L-plates on, tied with string. Ron is in the driving seat with both hands on the wheel at ten to two and his cap on the dash. The handbrake is on.
 
-Kevin Needham is crouched at the open driver's door in his anorak, with one hand flat on the front wing, the way a man feels a horse. His sandwiches are on car one's bonnet in greaseproof paper, untouched.
+Kevin Needham is crouched at the open driver's door in his anorak, with one hand flat on the front wing, the way a man feels a horse. His sandwiches are on car one's bonnet in greaseproof paper, untouched. Car one's roof sign is on her back seat.
 
 The camera is at the back door, at Frank's shoulder, and does not go nearer until he does.
 
@@ -40,7 +40,7 @@ The player has the back door and three things he can say, or his own words, or n
 
 1. FRANK: Carry on, Mr Needham. It's your dinner.
 
-KEVIN: It is. (He picks a sandwich up and does not eat it.) Half twelve I'm off up Dock Road. Mondays. Ron, once more and then off, and put her handbrake on like you mean it.
+KEVIN: It is. (He picks a sandwich up, looks at his watch, and does not eat it.) Ron, once more and then off, and put her handbrake on like you mean it.
 
 Frank goes on to the safe, or the bins. Behind him the bonnet lifts again.
 
@@ -48,9 +48,9 @@ Frank goes on to the safe, or the bins. Behind him the bonnet lifts again.
 
 Kevin stands up. He wipes his hand down his anorak.
 
-KEVIN: Then turn up for them. He's sat in her every morning since Mickey with the engine going. (He takes his sandwiches off car one's bonnet.) I've my dinner to eat. Dock Road, half twelve, Mondays. I'll not be in your road.
+KEVIN: Then turn up for them. He's sat in her every morning since Mickey with the engine going. (He takes his sandwiches off car one's bonnet, still in their paper.) I've my dinner to eat. I'll not be in your road.
 
-From that day Kevin gives Ron no lesson Frank skips. Ron's count by the Landing is the lessons Frank gave him and no more.
+From that day Kevin gives Ron no lesson Frank skips. Ron's count by the Landing is the lessons Frank gave him and no more. Kevin still eats his Monday dinner in the yard while Ron runs her engine, and says nothing about clutches.
 
 3. Nothing. Frank stands in the back door and watches the bonnet lift. After a while Kevin stops looking at him.
 
@@ -60,13 +60,12 @@ KEVIN: He's better than he was. (A breath.) You'd not know. You've not been sat 
 
 - Let Kevin carry on, take the lessons back, or say nothing. Hands: none; talk, one of three written lines or his own words. What follows: taken back, Kevin gives no lesson Frank skips (S12's fails-into line then reads as stopped); let be, or nothing said, Kevin goes on giving them, complaining.
 - Get into the passenger seat himself. Kevin gets out of the way: "He's all yours. Mind, he leans." The lesson then counts as one of Frank's, at the yard and not the dock road, and Ron names the yard's two gates, coming up and leaving.
-- Ask Kevin where he goes on a Monday. "Dock Road. Her errand. You know whose." He says it flat, the way he says the hill, and goes. It is the first time anybody has said it to the owner's face, and the Ledger keeps it in Kevin's words.
 
 ## What the town remembers
 
 - Ron holds that Kevin taught him the biting point on his own dinner, and that Frank saw it. In lesson five he says it: "He learned me the clutch, Kevin did."
 - Pauline holds it too: she hears the engine every Monday through the back wall and knows whose dinner it is. Asked who taught Ron, she says, "Kevin. On his dinner. Don't tell him I said."
-- Kevin's Monday is said aloud in the owner's hearing: Dock Road, half twelve. In week five, car one off the air on a Monday dinner on Dock Road is something the player has already been told.
+- From this Monday car one is off the air every Monday dinner, and Pauline does not call her: "He's learning Ron." Nobody on the firm asks what else the hour holds (round 3, 7 December 2026: Kevin no longer says where he goes).
 - Frank's line at the back door, if he took the lessons back, is held by Kevin, and he says it back in the yard in week six: "Ron's lessons were yours. You said."
 
 ## Variants by path

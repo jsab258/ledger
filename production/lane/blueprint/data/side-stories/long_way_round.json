@@ -4,18 +4,18 @@
  "title": "The long way round",
  "giver": "kevin_needham",
  "tone": "grey",
- "act": "I",
- "opens_when": "Sheila has opened the day book to him, or Pauline has said Kevin's name twice on the radio",
- "waits": "until Kevin's next pay day",
- "empire_tie": "a man: the driver's loyalty; feeds Act III item 2 (car one's log)",
+ "act": "II",
+ "opens_when": "S21b played: one of the Widow's people has said back to Frank a thing only his counter held, and Ron has said it was said at their counter (weeks 3 to 5; never in week one)",
+ "waits": "does not lapse; week five adds to the same line (S27)",
+ "empire_tie": "a man: car one's day driver, the Widow's eyes by Mickey's arrangement; returns at S24, S34b, S35, S44, S46, S57",
  "steps": [
   {
    "id": "found",
-   "at": "mickeys",
-   "who": "kevin_needham",
-   "verb": "found on foot, no marker",
+   "at": "dock_gate",
+   "who": "stathers",
+   "verb": "said back: a thing only the counter held (S21b), no marker",
    "lines": [
-    "Kevin's quiet again."
+    "Thirty-five pound in a flat cap, turned out on your own counter."
    ],
    "next": [
     "s1"
@@ -23,11 +23,11 @@
   },
   {
    "id": "s1",
-   "at": "mickeys",
-   "who": "sheila_dunn",
-   "verb": "the day book at the counter",
+   "at": "mickeys_yard",
+   "who": "ron_kirby",
+   "verb": "the tally: a brass gate tally under the ash in car one's ashtray at the morning change after Terry's night, read by Ron",
    "lines": [
-    "TO WRITE (story lane)"
+    "Single figure. That's not the pen's."
    ],
    "next": [
     "s2"
@@ -35,9 +35,9 @@
   },
   {
    "id": "s2",
-   "at": "rank_mickeys",
-   "who": "kevin_needham",
-   "verb": "car one's mileage",
+   "at": "mickeys_yard",
+   "who": "terry_hodgson",
+   "verb": "the man at the yard telephone at four (D03): Terry, settled by his sister-in-law at her door",
    "lines": [
     "TO WRITE (story lane)"
    ],
@@ -48,8 +48,8 @@
   {
    "id": "s3",
    "at": "mickeys",
-   "who": "pauline_kitching",
-   "verb": "Pauline's log",
+   "who": "kevin_needham",
+   "verb": "the tray (S23, S24): what Kevin hears at the flap is where her men stand that night",
    "lines": [
     "TO WRITE (story lane)"
    ],
@@ -59,11 +59,12 @@
   },
   {
    "id": "s4",
-   "at": "caff",
+   "at": "mickeys_yard",
    "who": "kevin_needham",
-   "verb": "Kevin at his break",
+   "verb": "Kevin asked at the dinner hour (S34b): he owns the arrangement without a lie",
    "lines": [
-    "TO WRITE (story lane)"
+    "Mickey knew. Ask Mrs Dunn.",
+    "Her eyes in his office, his motors through her gate. He called it rent."
    ],
    "next": [
     "ends"
@@ -76,40 +77,41 @@
    "choice": "sack him",
    "sets": [
     "rank_one_short",
-    "drivers_know_he_reads_the_book"
+    "kevin_drives_widow_van"
    ],
-   "town_keeps": "whether Frank reads the book",
+   "town_keeps": "whether the new owner looks in his own cars",
    "lines": [
     "TO WRITE (story lane)"
    ]
   },
   {
    "id": "end_2",
-   "choice": "a cut",
+   "choice": "keep him and feed him",
    "sets": [
-    "racket_started",
-    "book_lies_more"
+    "kevin_fed_by_frank",
+    "widow_hears_what_frank_chooses"
    ],
-   "town_keeps": "the book lies a little more",
+   "town_keeps": "the counter says what Frank chooses while Kevin is in",
    "lines": [
-    "TO WRITE (story lane)"
+    "That's a third book, and I'm not keeping it."
    ]
   },
   {
    "id": "end_3",
-   "choice": "pay the gap",
+   "choice": "keep him and say nothing, as Mickey did",
    "sets": [
-    "sheila_saw_gap"
+    "kevin_kept_quiet",
+    "gate_open_to_car_one_on_her_errand"
    ],
-   "town_keeps": "Sheila sees it",
+   "town_keeps": "the gate stays open to car one on her errand",
    "lines": [
     "TO WRITE (story lane)"
    ]
   }
  ],
- "selection": "one of the 32 drafts of 8 Nov: the story lane cuts to 22 to 28 (3.3), keeping 3, 4, 6, 9, 11, 23, 25, 27 and 31, and writes the step lines. The frame's three new ones (Fifteen pounds, The back room, Five mornings) are main-line jobs (jobs/debt_lee, rita_back_room_front, five_mornings), not side stories",
+ "selection": "kept: SIDE-CARDS D01, rewritten by story round 2 and cut down by round 3 (adopted 7 Dec 2026): the gate's half of the one hunt (S21b, S34b); it cannot open in week one",
  "clock": {
   "realSecondsPerGameHour": 120
  },
- "src": "game-design/side-stories-2026-11-08.md story 1"
+ "src": "production/lane/story/paper/SIDE-CARDS.md D01 (story rounds 2 and 3, adopted 7 Dec 2026); was game-design/side-stories-2026-11-08.md story 1"
 }

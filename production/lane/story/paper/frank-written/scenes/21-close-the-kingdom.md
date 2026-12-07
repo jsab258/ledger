@@ -1,6 +1,6 @@
 # 21. Close: the Kingdom
 
-- Where it sits: the close, Saturday 1 December, from a quarter past five until he sleeps. The Harbour Board chains the old dock gate tonight in every ending.
+- Where it sits: the close, Saturday 1 December, from a quarter past five until car two has passed the ice house (round 3, 7 December 2026: one last scene, and nothing after it). The Harbour Board chains the old dock gate tonight in every ending.
 - What wakes it: the firm survives at five, whatever was written (the line left, or Danny's name put to it, with the books holding). A firm lost with a friend left is scene 22; with none, scene 23.
 - Who must be present: Pauline; Sheila, unless she has left; the man who stands at Frank's shoulder now; Frank Stathers at the gate; Maureen Jensen; Lily Tang; Ron, by path. Fallback: if the Widow is gone, Stathers says the last name.
 
@@ -82,7 +82,7 @@ FRANK: Mrs Jensen.
 
 He does not stop.
 
-Ron. What is left is one of three, and in each of them Frank says a thing that stays said.
+Ron. Before the last scene there is one of three, and in each of them Frank says a thing that stays said.
 
 He went in. The Kingdom opens a door for Frank that it opens for nobody else: an officer on the remand wing, at lock-up, walks him down the landing and drops a hatch in a steel door. A man is sitting on a bed in a black overcoat, a second blanket folded beside him. He looks at the hatch.
 
@@ -100,7 +100,7 @@ To the third he looks at Frank for some time.
 
 RON: Aye.
 
-Nothing comes after either. The hatch is shut from the inside, and the officer waits for him with the keys. The walk back down the landing is the player's, at his own pace, past eleven steel doors, and the camera stays behind him the whole length of it and does not cut. Nobody behind any of the doors calls out. Then Frank drives home down the dock road. The ice house goes by on the left, and the car is quiet.
+Nothing comes after either. The hatch is shut from the inside, and the officer waits for him with the keys. The walk back down the landing is the player's, at his own pace, past eleven steel doors, and the camera stays behind him the whole length of it and does not cut. Nobody behind any of the doors calls out.
 
 He signed for it. Ron is on the door at Mickey's, as every night. Sheila has left a paper on the counter: the magistrates, the tenth. He has the Hook, and a date.
 
@@ -108,32 +108,17 @@ FRANK: Say Frank. Once.
 
 RON (holding the door): Boss.
 
-He walked, by a way that was bought. Whoever sold it is on the street tonight, holding it: Agar's notice wired to the yard gate, for Lady Day; or DC Wardell on the customers' bench, waiting for a cab he will not be charged for; or a plain car at the kerb with its engine running and a woman writing. Ron drives Frank back from the gate on the L-plates and names nothing.
+He walked, by a way that was bought. Whoever sold it is on the street tonight, holding it: Agar's notice wired to the yard gate, for Lady Day; or DC Wardell on the customers' bench, waiting for a cab he will not be charged for; or a plain car at the kerb with its engine running and a woman writing. Ron has car two at the gate on the L-plates.
 
-FRANK: You can say them, Ron. I'd sooner you did.
+The last scene is the same every way. Car two is at the chained gate with her sign lit, and Frank drives her home along the dock road, alone, unless Ron walked by a bought way and has the wheel. On the set, with her switch left down, Pauline is answering the telephone: "Mickey's. (She listens.) He's two minutes off. Real ones." The chained doors of the ice house come up on the left. Nobody in the car says so.
 
-If Frank came for him at the pen, and Mickey's watch is on his wrist, there is a long stretch of wall, and then:
+The player can let them pass, or say it himself.
 
-RON: That's the ice house.
+FRANK: Coming up on the ice house. That's the ice house. Leaving the ice house.
 
-One building. He does not say it was coming, or that it has gone. Otherwise he drives.
+Nobody answers. Where Ron has the wheel, Frank's line is "You can say them, Ron. I'd sooner you did," and if Frank came for him at the pen, and Mickey's watch is on his wrist, there is a long stretch of wall, and then: "That's the ice house." One building. Otherwise he drives.
 
-The last thing, every way, is the telephone in the office, and Pauline answering it.
-
-PAULINE: Mickey's. (She listens.) He's in.
-
-She does not ask who is wanted.
-
-## The coda
-
-When Pauline has answered the telephone, the camera leaves Frank and goes the length of Quay Street at night, and the town says the ending in its own voices: one line each, no more than five, from people who each hold a deed of his at first hand, chosen from the save. Nobody sums up. It is under a minute. Most often:
-
-- The man on the gate, at the caff on Sunday: "He sent me home. Same words as the old feller." (Or, if he was left: "I stood there till one. Nobody said different.")
-- Brenda, wrapping haddock: "Mickey's runs the Hook. He said it the first night, and we laughed."
-- Ada, at her window: "Every door on this street rings his telephone. Mine and all."
-- Terry, at the rank: "All cars, she says now. Every night. I've stopped noticing."
-- Grace, at her hatch: "He still has the window table. He's never once sat at it."
-
+The doors pass, and it ends there.
 
 ## What the player can do
 
@@ -141,6 +126,7 @@ When Pauline has answered the telephone, the camera leaves Frank and goes the le
 - Walk down to the gate, or go to bed. Then it is chained without him, and the Widow says the name on Monday.
 - Send the man on the gate home, or leave him standing in front of a chain.
 - Go to the remand wing, and say one of three things through a hatch, and walk away down the landing. Or not go; then the last word between them is whatever was said at the visit.
+- Name the ice house himself on the last drive, or let it pass.
 
 ## What the town remembers
 
@@ -150,6 +136,6 @@ When Pauline has answered the telephone, the camera leaves Frank and goes the le
 
 ## Variants by path
 
-- Danny was put back on the board under him. He is on the rank, third line, no arrow, eating. "Evening, Frankie." He is the second to say it. FRANK: "Evening, Mr Cammack."
+- Danny was on the top line and never turned. He is on the rank, eating. "Evening, Frankie." He is the second to say it. FRANK: "Evening, Mr Cammack."
 - A friend still counts him: Ron, Sheila, Alison Sedman or Philip Danby. If the street also holds none of his night work as fact, and nobody was given to the police, one door on the walk is open when he passes.
 - He is hunted for a killing. None of it is said to him. It is the same street with him not on it: Pauline to an empty counter, "He's not been in"; Lily with an order bagged and nobody to count it to; the Widow on her chair, to Stathers: "Frankie's away."

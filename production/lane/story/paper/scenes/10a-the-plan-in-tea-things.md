@@ -65,6 +65,16 @@ PAULINE: My cup's never been a car in its life. (A beat.) Is it a good car?
 RON: That boat leaks.
 FRANK: The tongs don't.
 
+The back door goes. Kevin Needham comes through with his Saturday sheet for Sheila's initials and stands at the flap in his anorak, waiting, looking at nothing in particular, which just now is a tea tray with two spoons laid end to end on it (story round 2, 7 December 2026: the bait).
+
+The player has the tray, and Kevin stood there, for as long as Sheila takes to find her pen. She is in no hurry to find it.
+
+- Go on as he was. The way in he chose is said aloud, with the day man at the flap.
+- Say another. FRANK (moving the milk jug up to the caddy): Road, then. Van in at the top, out by the ice house. Kevin gets his initials and goes. Frank moves the jug back. SHEILA: I thought you said the water. FRANK: I did. To him. Sheila looks at the door Kevin went out by, and then at Frank, and says nothing at all, in a way that she will finish saying on Sunday.
+- FRANK: Cover it. Sheila drops the cosy over the saucer and the spoons, signs Kevin's sheet on top of the cosy, and hands it him. KEVIN: Having a party? PAULINE: You're not asked.
+
+Tonight the Widow's two men will be standing wherever her eyes at this counter were told. The player is not told that. He will see it.
+
 Then the people. A sugar lump goes down by the tea caddy.
 
 RON: Is that me?
@@ -111,6 +121,7 @@ Sheila puts the cosy back on the pot, so the boat is wearing a hat, and leaves t
 
 ## What the player can do
 
+- Choose what Kevin hears at the flap: the true way, another way, or nothing (the cosy). Hands: the general put, and one line. Sign: the back door, and Sheila taking her time. What follows: at the Landing her men stand where he was told (scene 10; card S24). Terry is not in the room, so wherever her men stand tonight clears him; another way said to Kevin, and her men on it, names the man at the flap.
 - Lay the tray. Hands: the general put and take, from the tray's things onto the counter; the game reads only which way in he laid and who brings the car, never how neatly. Sign: the tray, and three people who answer each thing as it goes down.
 - Choose the way in: the road, the gate or the water, from the ways the day of looking opened. What he laid is the way the night opens in scene 10; the other ways stay open to him on the night by his own feet, without the plan's help (no one is waiting at them).
 - Choose who brings the car: the sugar lump is Ron if he has had four lessons, else the first man; the signal is always the last rocket and five minutes.
@@ -119,6 +130,7 @@ Sheila puts the cosy back on the pot, so the boat is wearing a hat, and leaves t
 
 ## What the town remembers
 
+- Kevin holds whatever way he heard at the flap, and by dusk so does the Widow.
 - Nobody outside the office. Pauline tells the cars nothing, and that is the first time she has told the cars nothing.
 - Sheila keeps the stapler out of reach for a week, and moves it back on the Monday after, if everybody came back by ten.
 - Ron holds "five minutes" and the lump, and on the night says "Four and a half" to himself at the wheel.

@@ -1,5 +1,7 @@
 # 16. The Widow waits up
 
+Retired (fix pass, 7 December 2026, story rounds 2 and 3 adopted; decision 41): the Frank-written text, ../frank-written/scenes/16-the-widow-waits-up.md, is the scene of record. This paper twin was not brought into line with rounds 2 and 3, and nothing below is read for play, the build or a measure.
+
 - Where it sits: Act IIb, week six, the same night as the yard, towards two in the morning. The rest after the heaviest fight, and the deed only Maureen Jensen would do.
 - What wakes it: the yard has played; Frank comes back to Quay Street from casualty, or from Grace Rinaldi's kitchen, or, if nobody was hurt, from locking his own gate; the Widow is alive and has not yet sat down at Garbutt's table.
 - Who must be present: Maureen Jensen. Outside, in a car with its lights off, Frank Stathers. Whoever let her in: Ron on the door, or Julie on the night desk, or nobody. Fallback: if she cannot come, Stathers has left a covered plate on the counter with her card under it, and one line in her hand: "Twice in the oven. M.J."

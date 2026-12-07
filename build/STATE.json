@@ -122,6 +122,51 @@
    "builder_minutes": 0
   },
   {
+   "id": "C5",
+   "title": "The grade and the light",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C6",
+   "title": "Wet streets and rain",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C7",
+   "title": "Night and air",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
    "id": "B1",
    "title": "The Labs menu and the walking lab",
    "share": 1.7,
@@ -383,51 +428,6 @@
    "planned_hours": [
     1.2,
     1.8
-   ],
-   "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0
-  },
-  {
-   "id": "C5",
-   "title": "The grade and the light",
-   "share": 1.7,
-   "planned_hours": [
-    0.9,
-    1.4
-   ],
-   "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0
-  },
-  {
-   "id": "C6",
-   "title": "Wet streets and rain",
-   "share": 1.7,
-   "planned_hours": [
-    0.9,
-    1.4
-   ],
-   "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0
-  },
-  {
-   "id": "C7",
-   "title": "Night and air",
-   "share": 1.7,
-   "planned_hours": [
-    0.9,
-    1.4
    ],
    "mark": "first, Fable",
    "status": "todo",
@@ -1019,5 +1019,13 @@
   "tree": "9e35ed41ce36857e6648292db984b045dd75ff8d",
   "from": "70556e76ed2c36bb94cfaf75831fb46e7b9f5ce9",
   "rule": "only a verifier amends harness/, with an audit line (4.12)"
- }
+ },
+ "amendments": [
+  {
+   "at": "2026-12-07T22:21:32+01:00",
+   "by": "advisor",
+   "what": "bring-up from lane-2026-11: story rounds 2 and 3 adopted (ADOPT-1), the look steps C5, C6, C7 moved after A6 and before B1 (LOOK-FIRST-1); harness/whitelist.json remade, only routines.json's source hash changed",
+   "why": "his answers of 7 Dec 20:38 (round 3: A) and 21:3x (Look before the labs)"
+  }
+ ]
 }

@@ -1,5 +1,7 @@
 # Gun gaps closed for stage 1, 7 December 2026
 
+Superseded on bindings, 7 December 2026 (STORY-ADOPT-1, its fresh review, REVIEW-ADOPT-1.md must-fix 5): data/verbs.json, with his yes of 7 Dec 18:03 ("Controls ok"), is the one home of every binding. A gun in hand, not aiming, RT reloads (R on keys); RT throws only while aiming a thing (G on keys), never a gun; LT held aims and RT fires while aiming. The binding lines in section 1 below are kept as the record of 7 Dec's afternoon, and the closing "Not settled" is closed: ui-text.json's key table is rebuilt from verbs.json and matches it. The rules content (sway, loose guns, missed shots, cover, menace, rounds) stands.
+
 GUN-GAPS.md topics 1 to 5; 6 to 11 wait. New numbers are first values. "Added": new text, no line changed.
 
 ## 1. Aim, sway and the controls
@@ -47,4 +49,4 @@ GUN-GAPS.md topics 1 to 5; 6 to 11 wait. New numbers are first values. "Added": 
 
 Citing parts searched. Fixed: CS-08 and CS-42's test against passers-by; the gap against CS-37's classes; the fuel tank against G18's car fires; RT's throw against a gun in hand; the warning shot against CS-45. BLUEPRINT-01's summaries updated. GUNFIGHT-RULES and COVER-PENETRATION stay dated records, agreeing, without the additions. Data validator unchanged.
 
-Not settled: ui-text.json's key table (24 Nov) disagrees with the verb book on the fight keys and on run being RT. Its open point now defers to the verb book; regeneration is owed.
+Settled, 7 Dec: ui-text.json's key table is rebuilt from data/verbs.json by verbs/build_keys.py (controls/APPLIED-2026-12-07.md); STORY-ADOPT-1 checked it again (72 actions from 72 bindings, no fault) and pointed the hints' Coat and Manners tokens at their bindings. Was: "Not settled: ui-text.json's key table (24 Nov) disagrees with the verb book on the fight keys and on run being RT. Its open point now defers to the verb book; regeneration is owed."

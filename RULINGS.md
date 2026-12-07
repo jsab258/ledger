@@ -99,6 +99,8 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 28 Sep: canon's baseline feeds the spine; the outline and first week's designs are frame material, re-measured (20 Nov), final only with his yes on the measured story. 30 Sep: the thirty regulars stand as written.
 - 30 Sep: Mickey died of his heart at the office early one morning; Ron found him; nobody thinks otherwise. Winding the business down ends Mickey's arrangement. The warehouse fire as drafted: the street's version is a street fact; the truth is never the street's.
 - 1 Oct: Mickey's people (Ron, Sheila) never go to the police about one of their own, handling it privately. A neighbour who sees Frank put a window in reports him, unless on his side (Ada's tea, a friend) or talked round (asked to keep quiet, or threatened).
+- 7 Dec: story rounds 2 and 3 adopted as written (round 3 on round 2): week seven's three nights (his 1 Dec pick) become one run round the Hook on the last afternoon, ending on the brow; each close ends on its last scene, no codas; Danny, given Mickey's page, leaves on the boat; the books hold at five when the line written at the search says what the first line says, or there is none. The story is judged next in play (decision 43, 7.0 floor per aspect).
+- 7 Dec, build order: his first hands-on test is the labs page after B9 (A4 too early for him); the three look steps (C5 the grade and the light, C6 wet streets and rain, C7 night and air) run before the labs, after A6.
 
 ## What the game is
 

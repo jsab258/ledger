@@ -1,7 +1,7 @@
 # 13. Write it again
 
 - Where it sits: Act IIb, week five, the Friday morning. The turn.
-- What wakes it: the Landing and lesson five have played; the warrant has been sworn on the Wednesday on Kevin Needham's word to PC Garton on the Monday (SPINE-CARDS S35's tip line), with Pauline's Tuesday at the station's front counter, Sheila's Wednesday ride home in Ellis's car and Danny's Thursday call beside it as the week's other leaks (the story round of December 2026: the suspects are people who sit beside the book); word came last evening, unofficially (a constable talking at the door, and Sheila: "Clear it by morning. Leave the book."); the night's clearing is done, or not. It is seven.
+- What wakes it: the Landing and lesson five have played; the warrant has been sworn on the Wednesday on Kevin Needham's word to PC Garton on the Monday (SPINE-CARDS S35's tip line), with Danny's Thursday call beside it (round 3: the player has had the week, scene 12b, and may have a name pencilled in his Ledger); word came last evening, unofficially (a constable talking at the door, and Sheila: "Clear it by morning. Leave the book."); the night's clearing is done, or not. It is seven.
 - Who must be present: DS Carol Ellis. Sheila Dunn. DC Graham Wardell and two constables for the drawers. Pauline at the radio. Ron on the door until near the end. Fallback: if Sheila has left the firm, her chair is empty and the day book lies on the counter with the pen on it; Ellis reads from it the same.
 
 Frank is trying to keep his own first line standing under a detective's eye. He will give up the one cover he has had for five weeks, which is that nobody ever made him say it twice. And the man on his door is ten feet away, on the other side of the glass.
@@ -10,7 +10,7 @@ Frank is trying to keep his own first line standing under a detective's eye. He 
 
 The office, seven in the morning, the street lamp still on outside and the sky behind the chandler's going grey. Two plain cars at the kerb. Across the road a net curtain is held an inch open.
 
-Ellis stands at the counter in a raincoat with a magistrate's warrant unfolded on the fare book. She has read it to the room once. It names these premises and the yard behind them, and the day and hour it was sworn: Wednesday the fourteenth of November, before the justices, at ten in the morning.
+Ellis stands at the counter in a raincoat with a magistrate's warrant unfolded on the fare book. She has read it to the room once. It names these premises and the yard behind them, and the day it was sworn: Wednesday the fourteenth of November, before the justices.
 
 The constables are working: every drawer out and stacked, the kettle lifted, the cushions off the customers' bench. Each thing taken goes into a clear bag with a brown label, and Wardell writes each label into a property book, a line an item. Wardell has had the keys off the board, written each into his book, and hung them back: car one, car two, and a Yale.
 
@@ -44,27 +44,29 @@ She has not looked. She has a book of her own to look at. She draws the day book
 
 Beside the book she lays a constable's pocketbook, shut, with a pencil through its spine. She does not open it, and she does not let go of it.
 
-ELLIS: Ten o'clock, Monday the fifteenth of October. Booked by R.K. I'm told no car moved for it. (She turns to the drivers' sheets clipped inside the back cover.) And none did. Car one, no miles between nine and eleven. Car two, none. Your radio log sent nobody, I'm told, and I've not seen your radio log. (She looks up.) So which car was it, that drove a fare nobody drove?
+ELLIS: Ten o'clock, Monday the fifteenth of October. Booked by R.K. (She does not open the pocketbook. She taps it, once.) No car moved for it. That's how it was put to me. No car moved for it. (She turns to the drivers' sheets clipped inside the back cover, looks, and lets them fall shut.) And none did. So which car was it, that drove a fare nobody drove?
+
+The player has heard those five words before: in this room, across this counter, in week three, from a man stood where she is standing, with a sheet in his hand. Nothing on the screen says so.
 
 FRANK: You've read my sheets closer than I have, Sergeant.
 
-She turns the sheets back a page.
-
-ELLIS: And while I'm in your cars. Car one does forty-two miles a week your book never charged anybody for. I'm told that's Mr Kirby, running about at night.
+ELLIS: I've had help. (She looks along the key board.) And while I'm in your cars. I'm told Mr Kirby has car one out at nights. Running about in her.
 
 SHEILA (not looking up from her bag): Mr Kirby's on L-plates, Sergeant.
 
 FRANK: Five lessons. He stops for a railway that's not had a train on it in years.
 
-ELLIS: So I see. (She writes one word.) Then somebody's told me a lie as well as the truth. I'll keep both.
+ELLIS: So I see. (She writes one word.) Then somebody's told me a lie as well as the truth, and told it about a man who can't drive. I'll keep both.
 
 She folds the warrant along its creases.
 
-ELLIS: Sworn Wednesday, Mr Nowak. Ten in the morning, before the bench. You've had two days' grace and didn't know it. (If Sheila rode in her car on the Wednesday: And Mrs Dunn gave me a mint and the weather in the back of my car at ten past five that day, when this was seven hours sworn. I've had more out of a parking meter. If Thursday's call was heard: And whoever booked you a car to this station yesterday, on your own radio, it wasn't us. We'd not have paid.)
+ELLIS: Sworn Wednesday, Mr Nowak. You've had two days' grace and didn't know it. (If he had it out with his day man in the yard, and did know: She looks at him a moment longer than the sentence needs. You've heard this, Mr Nowak. Somebody's a conscience. If Thursday's call was heard: And whoever booked you a car to this station yesterday, on your own radio, it wasn't us. We'd not have paid.)
 
 FRANK: Wednesday.
 
 He says it once, like a sum he means to keep.
+
+She has given no hour and no figure. What she has said fits one person who sits beside this book, and the name the player pencilled in his Ledger, if he pencilled one, has just held or broken in front of him. Nobody in the room knows which but him.
 
 ELLIS: I'm not asking you to remember everything, Mr Nowak. I'm asking you to remember it the same way twice.
 
@@ -177,7 +179,7 @@ Nobody answers him. Somebody, across the road, lets the curtain fall.
 - Answer her question about R.K., or the passenger, or not. Whatever Frank says this morning about who drove or who talked, Ellis writes down and Sheila hears.
 - Ask for a solicitor. "At the station. The duty solicitor is free. Mr Wardell will write down that you asked."
 - Look at Sheila's bag. She looks at her mints.
-- Listen. Nothing on the screen marks it, but three things said this morning tell who brought her: the day and hour the warrant was sworn (Wednesday at ten in the morning, so not Sheila's ride home at ten past five that evening, and not Thursday's call); a fact only somebody with the drivers' sheets or the radio log held (that no car moved at ten), put in the words Kevin used at the count in week three, "no car moved for it"; and a lie about car one's forty-two miles that only the man who drives car one would tell (not Pauline, who has called Ron's lessons on the air for a month; not Sheila, who answers it to Ellis's face). Each is a held fact in the Ledger's words as she says it, never a clue marker.
+- Listen. Nothing on the screen marks it, but two things said this morning are said in the mouth of whoever brought her (story round 2, 7 December 2026: no hour, no figure). The first is a phrase, "no car moved for it", that the player heard at his own count in week three, and from one man. The second is a lie about Ron that nobody would tell who has heard his lessons called on the air for a month, or who would answer it to a sergeant's face. If the player has done the week's work (the tray, Ron's Monday, the yard at dinner), he knows already, and is listening to find out whether she knows he knows. If he has pencilled the wrong name, this is where it breaks, and nobody tells him so. Each thing she says is a held fact in the Ledger's words, never a clue marker.
 - Speak to Ron on the way in or during. He says "Boss," and looks at the street. When Frank is led out he is gone.
 
 ## What the town remembers
@@ -185,7 +187,7 @@ Nobody answers him. Somebody, across the road, lets the curtain fall.
 - Ada saw two cars at seven and the new owner walked to one of them at eight with a constable's hand on his arm. By nine: "Saw the police put you in the car." By noon the fish shop is wrapping in it.
 - Pauline said "All cars. Wait," on an open channel, and the Hook heard a cab office go quiet.
 - Wardell's book lists a Yale from the third hook, hung back where it was. Asked whose door, Sheila said, "We never found out." Wardell did not ask twice. He knows whose unit is three doors up, and it is worth something to him to know it.
-- Garton's pocketbook holds what Kevin told him over a tea in Grace's window on the Monday, unsigned: enough for a warrant, never enough for a court. Ellis needed the line in the owner's hand, and now has it.
+- Garton's pocketbook holds what Kevin told him over a dinner in Grace's window on the Monday, which Garton paid for, unsigned: enough for a warrant, never enough for a court. Ellis needed the line in the owner's hand, and now has it.
 - Ellis holds two certified copies: one line in Sheila's hand, one beneath it in the owner's, dated. It is the best line she has ever had on the Hook, and she says so to nobody.
 - Sheila holds the red book and Mickey's real book, under her knitting, where they were all morning. She tells nobody, and takes the bag home.
 - Ron heard none of it and all of it. He was outside the glass when a detective asked who R.K. was. He has gone home for his other coat (scene 14).
@@ -199,5 +201,7 @@ Nobody answers him. Somebody, across the road, lets the curtain fall.
 - He has been fetching his own. Nothing in this room shows it; the F.N. lines are in the red book. They matter at five o'clock on the last day.
 - Ellis is already bought. She has to come: the tip is on paper at the station and a superintendent reads. She sends the constables to the yard before she opens the book. Everything is said as written, in the same voice. She does not ask who R.K. is, or who the passenger was. As he is led out she says, for him alone: "This has to happen, Mr Nowak. What becomes of it is tonight's business. Have it with you."
 - A firm with no night money. The line is one of four, all in week one, and nothing follows them. She reads the first. The rest is the same, and she is nearly civil.
-- Kevin was sacked at the long way round (D01). The Monday stop is the same, in the Widow's van, and Ellis's line about the miles reads: "And car one did forty-two miles a week your book never charged, till you let your day man go. I'm told that was Mr Kirby, running about at night." Sheila's answer stands, and the lie still points at the man who drove car one.
-- Kevin dead or held before the Monday: the tip is Ellis's constable at the counter (S35); she says none of the three clues, lays no pocketbook, and reads the line as written.
+- Kevin was sacked at the long way round (D01). The Monday stop is the same, in the Widow's van, and Ellis's line about the miles reads: "And car one was out at nights, I'm told, till you let your day man go. Mr Kirby, running about in her." Sheila's answer stands, and the lie still points at the man who drove car one.
+- Kevin dead or held before the Monday: the tip is Ellis's constable at the counter (S35); she says neither of the two things, lays no pocketbook, and reads the line as written.
+- A wrong name acted on (story round 2). If Frank sent Pauline away this week, Julie is at the radio with the headphones on properly, and when he is walked to the door nobody says "All cars. Wait.": the channel stands open on a kettle coming to the boil, and the Hook hears that. If he sacked Terry, nothing in this room shows it; the yard does.
+- Had out with Kevin (scene 12b). The office was cleared with time in hand; Kevin is not in the building. Ellis says her two things to a man who has heard them in a yard, and sees it.

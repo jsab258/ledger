@@ -128,7 +128,7 @@ The pot is still warm. There is a second cup, poured, that nobody drank.
 - Nobody saw Maureen Jensen walk up Quay Street but Ada, who had not gone back to bed. She tells nobody for two days and then tells Frank: "She had her hat on. She's not had her hat on for this street since his funeral, and she stopped at the back for that."
 - Stathers sat outside for an hour and a half with his hat on. He tells the pen nothing. The pen knows where his car was.
 - Ron, or Julie, let her in, and holds that Frank came out of that room with his laces tied.
-- The Widow holds a dinner. On the fourth morning of the last week, when she is in the back of his cab at the dock gate and her signature is wanted, it is the first thing she prices: "There's the haddock." She holds as well that he told her the third thing was the one he was short of, and she does not forget a man's shortage.
+- The Widow holds a dinner. On the last Saturday, when his car comes to her gate on its last day open, it is the first thing she prices: "There's the haddock." She holds as well that he told her the third thing was the one he was short of, and she does not forget a man's shortage.
 - The second cup. Sheila washes two cups in the morning and asks nothing. Mickey's door is shut again by nine, and she has the key.
 - The tally goes on from here: to Ron's hand, to a hook, or to the Widow's coat in one ending.
 

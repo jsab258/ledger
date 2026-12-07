@@ -50,7 +50,29 @@ Danny watches his hand do it.
 
 DANNY: He did that. (Quiet.) Before owt he meant. The button.
 
-Whichever it was, Danny puts his cap on, and something else goes back on with it. By the time it is straight he is grinning.
+Whichever it was, Danny turns his cap round once in his hands, by the peak. He asks it to the earth, not to Frank (story round 2, 7 December 2026: the want said on stage).
+
+DANNY: What did it say of me. His letter. (He hears himself.) No. Don't. Not up here.
+
+He asked it once before, lightly, in car two (scene 06). What he asks here, and what a kind answer costs, goes by what Frank did then: see Variants by path. The lines here are for a Danny who was not answered in car two.
+
+The letter Frank came with is one page, and Danny Cammack is not in it. The player can let the question go, as he was asked to. Or he can answer it, in Frank's words or his own.
+
+- FRANK: Your name's not in it, Mr Cammack. Nor Ron's. It's a page.
+
+DANNY (after a while): A page. (He nods, as at a price.) He'd have had more to say to the gas board.
+
+- FRANK: It said to mind you.
+
+It is a lie, and a kind one. Danny holds it, and if he ever reads what Mickey did write, he holds that too.
+
+If Frank has already read Mickey's letters to June (The ferry parcel, D15) he is carrying a page that is about nobody else, and he can take it out and hold it across the strip. Danny reads it standing, once, with his lips not moving.
+
+DANNY: Never once late. (A breath.) He noticed.
+
+He folds it small, and smaller, and it goes inside his jacket. He does not say thank you, and Frank would not know what to do with it if he did.
+
+Then Danny puts his cap on, and something else goes back on with it. By the time it is straight he is grinning.
 
 DANNY: Car three's still chalked on your board, I see. Mind her clutch. She bites high. (He goes down the path. At the lych gate he turns.) Nephew.
 
@@ -88,4 +110,6 @@ He says nothing about the jar.
 - Danny on the top line, never turned: his grievance is quieter. DANNY: "He'd have put me top. You did. That's the difference between you." The three lines stand.
 - Danny in a pact: he has brought nothing either, and says so first. DANNY: "I've never brought him owt. He'd have asked what it cost."
 - Danny dead or gone: Frank is alone at the strip. The player can say anything to the earth, or nothing. FRANK (if the player wants it): "Three weeks late. Forty-one doors since. I've counted both." The jar and Ron at the gate play as written.
+- Told or shown in car two (scene 06: "He didn't say anybody", or the letter read under the roof sign). Danny knows the letter has nobody in it, and asks of the man. DANNY: "What did he ever say of me. (He hears himself.) No. Don't. Not up here." The two answers about the letter are not offered. Frank can let it go; or say what is true, FRANK: "I never heard him say a word, Mr Cammack. Of anybody.", to which Danny nods, as at a price; or hold out Mickey's page, if he has it, which is the answer.
+- Lied to in car two (scene 06: "He said you'd kept a key"). Danny half believes there is more, and asks for it. DANNY: "What else did it say of me. His letter. (He hears himself.) No. Don't. Not up here." "Your name's not in it" now takes the key back too, and Danny holds that Frank lied to him in Mickey's car and owned it at Mickey's grave. "It said to mind you" is a second lie on top of the first, and Mickey's page, when it comes out (D15), gives away both.
 - Frank came up in the first week (scene 01's walk, taken in place of the car): this scene is that walk's second visit, in week three, and Danny is there; the first visit had nobody but Ron at the gate.

@@ -5021,6 +5021,23 @@
    }
   },
   {
+   "id": "frank.s1.night_lodger.wage.01",
+   "who": "frank_nowak",
+   "situation": "decision.s1.night_lodger",
+   "text": "You're the yard man. A wage, in the book.",
+   "once": "never",
+   "stance": "wage",
+   "not_twice_in_one_talk": true,
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/story/paper/SIDE-CARDS.md D03 (story round 2, adopted 7 Dec 2026; STORY-ADOPT-1)",
+   "stage1": true,
+   "for": "gives him the yard as a job, with a wage in the book",
+   "when": {
+    "from_day": "tue"
+   }
+  },
+  {
    "id": "frank.s1.night_lodger.lock.01",
    "who": "frank_nowak",
    "situation": "decision.s1.night_lodger",
@@ -6571,11 +6588,12 @@
   },
   {
    "id": "night_lodger",
-   "where": "side card D03 (The night lodger): the yard after midnight, once he has slept a night at the office and the locksmith has passed the door; the night with no ask",
+   "where": "side card D03 (The night lodger; rebuilt by story round 2, adopted 7 Dec 2026): the yard after midnight, once he has slept a night at the office and the locksmith has passed the door; the night with no ask",
    "asks": "Darren Milner, found asleep in the spare car; and Ian Megginson, who saw the scratched lock",
    "outcomes": {
     "out": "throws him out: Darren tells the parade the new owner is hard",
-    "stay": "lets him stay as a night eye: Darren is his, and says so",
+    "stay": "lets him stay as a night eye, paid by the night: Darren is his, and says so; paid by the night, he also sells what he sees to Rita from the first night (Darren at the counter, the turn, is week 3 or 4, after stage 1)",
+    "wage": "gives him the yard as a job, with a wage in the book: Sheila writes him down as yard man ('I've never had one. Mickey had a dog.'); on a wage he sells to nobody",
     "lock": "pays the locksmith for a new lock: a lock, and nobody watching",
     "yes": "says yes to the night",
     "no": "says no to it",
@@ -6613,16 +6631,16 @@
   },
   {
    "id": "ozols_hour",
-   "where": "side card D25 (An hour to nowhere): Mickey's rank after dark with Frank at the wheel, any night while the timber ship lies at the wall",
+   "where": "side card D25 (An hour to nowhere; rebuilt by story round 2, adopted 7 Dec 2026): Mickey's rank after dark with Frank at the wheel, any night while the timber ship lies at the wall",
    "asks": "Captain Ozols: 'To nowhere, please. One hour.' He pays in tinned fish from the ship's store",
    "outcomes": {
-    "yes": "drives him his hour for the fish (every night to the last, and his boat-hand owes a row to the landing stage)",
+    "yes": "drives him his hour for the fish, with a small grey van behind them on the dock road every night that never overtakes (every night to the last; the turn comes on the fourth night driven or the last, after stage 1)",
     "money": "wants money, not fish: he pays once and stops riding",
-    "no": "refuses: he walks the quay alone",
+    "no": "refuses: he walks the quay alone, and the grey van walks its engine after him",
     "keep": "asks why nowhere, and what holds his ship"
    },
    "asks_twice": false
   }
  ],
- "decisions_stage1_note": "Stage 1 decisions (job w1b, 1 Dec 2026): each has its lines under situation decision.s1.<id> with stance yes, no, keep, twice (field answer) and outcome stances; act.<act> are the act menu templates reachable by pad (3.6.6), tokens filled in play. The prototype decision.* lines above stay until the builder retires them."
+ "decisions_stage1_note": "Stage 1 decisions (job w1b, 1 Dec 2026): each has its lines under situation decision.s1.<id> with stance yes, no, keep, twice (field answer) and outcome stances; act.<act> are the act menu templates reachable by pad (3.6.6), tokens filled in play. The prototype decision.* lines above stay until the builder retires them. ozols_hour (D25) is not offered until the shipping agent's watchman (a routine) and his grey van (vehicles.json) are in data (STORY-ADOPT-1; FINISH-1 section 10)."
 }
