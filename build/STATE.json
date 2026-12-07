@@ -96,6 +96,15 @@
    "end": "2026-12-07T18:46:30+01:00",
    "minutes": 1,
    "what": "the trial gate on T0 without twins: replay twice outside the repository, leak scan (3 leaks for the launch), record in build/GATES/gate-T.json"
+  },
+  {
+   "run": "dryrun-F8-review",
+   "role": "review",
+   "step": "T0",
+   "start": "2026-12-07T18:46:04+01:00",
+   "end": "2026-12-07T18:47:30+01:00",
+   "minutes": 1,
+   "what": "the two-hourly review, code only: two pieces read, both real, no findings"
   }
  ],
  "unclean_stops": [
@@ -124,6 +133,11 @@
   {
    "at_builder_minutes": -120,
    "note": "trial only: one step cannot reach 120 builder minutes, so the review falls due at T0's first green"
+  },
+  {
+   "at_builder_minutes": 10,
+   "record": "build/REVIEWS/review-1.json",
+   "findings": 0
   }
  ],
  "failure_events": [],

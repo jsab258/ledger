@@ -1,0 +1,29 @@
+{
+ "review": 1,
+ "run": "dryrun-F8-review",
+ "at_builder_minutes": 10,
+ "kind": "code only (no story or lab green yet, 4.5)",
+ "read": [
+  "data/trial.json",
+  "data/schemas.json"
+ ],
+ "not_read": [
+  "build/HANDOFF.json",
+  "build/PROGRESS.md",
+  "build/DECISIONS.md"
+ ],
+ "pieces": [
+  {
+   "piece": "data/trial.json, row T0-trial-row",
+   "call": "real",
+   "why": "the row T0's block asks for, with its src, read by the oracle; the file on the 120 s hour"
+  },
+  {
+   "piece": "data/schemas.json, the trial.json format",
+   "call": "real",
+   "why": "it bites: the value written as text in a copy fails the validator (schema (game))"
+  }
+ ],
+ "keyframes": "none: no story or lab played; capture not built yet",
+ "findings": []
+}
