@@ -1,7 +1,7 @@
 {
  "lease": {
   "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
-  "claimed": "2026-12-07T17:16:00+01:00",
+  "claimed": "2026-12-07T17:25:00+01:00",
   "state": "claimed"
  },
  "items": {
@@ -41,9 +41,9 @@
    "notes": "The game's own build files are fixed as package.json, package-lock.json, build.mjs and index.html at the game root; the verifier opening A1 amends the list in readonly_guard.py with an audit line if the core keeps its build elsewhere. build/frozen-drivers.json is written by the verifier at each green."
   },
   "P8": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "Under tools/lane/build/: heartbeat.py (the five words, the allowance rule of 4.6 with build-only burn rate, the 24 h, fallback and 96 h rules and the Zurich reset, the thrashing breaker, the lab-notes and twins waits; --new-state makes the launch STATE.json: 60 steps, shares 100.0), lease.py with lease.sh (claim, refresh loop, hard limit, checkpoints of the builder's own paths), push.sh, cleanup.sh, part.py (entry, one hop whole, two-hop index; also the stage table's, studies' and sound plan's ids), codebase_map.py, cover_check.py, order_check.py, leak_scan.py, and selftest_all.sh running every one: all hold. Planted faults caught: heartbeat 27 cases (live, dead and expired leases, P + r over 85, after the reset with no reading, fallback under and over 75, 96 h, three failure events, gate and twins waits, lab notes, review, ready, slices out, oracle flagged, harness piece due, done, blocked; the reset at 12:00 UTC in winter and 11:00 in summer; burn rate 9 used, 15 once capped, 15 twice used); lease 12 plus the loop (second session exits while live, a race where the second push is rejected, refresh refused past the hard limit, a dead lease claimed and named unclean, checkpoint leaves harness/ out, the lease branch holds only STAMP; the loop refreshed twice and at its hard limit stopped refreshing and killed a planted browser); push.sh 6 (another run's lease, past the hard limit, main, wip, a stopped lease refused); cleanup 6 (a headless browser and a build driver stopped, another node process left alone, the port freed, runs older than the last two and an old scratch folder pruned); part.py 26 (twenty random ids, all 471 part ids COVERAGE-1.csv names resolve, a planted chain shows one hop whole, two hops as one line, three hops not at all); codebase_map 5 (base build in 139 lines, a file added reads stale, 302 files fit); cover_check 11 (a clean control passes; no step, no proof, a proof outside the stage, a rule-piece case alone, a stage 1 part dropped, a core verb dropped, shares at 101, a door not on the whitelist, and the same door passing with an audit line, a base-list kind with no step); order_check 3 (a part S01 needs moved to C30, S01 proved at A1; a clean control passes); leak scan 6 (a canary, a copied hidden check, a check named in the prompt, a variant; clean passes with or without the checks). Paths the documents name (tools/lane/blueprint/part.py, tools/lane/build-plan/cover_check.py and order_check.py) run these.",
+   "notes": "Findings on the real files, for the advisor (not mended here, item 14's files): cover_check finds 15 parts the chapters place in stage 1 that no coverage line holds (1.3.10, 2.11.4, 2.14.2, 3.1.7, 3.5.8, 6.2.7, 6.3, 7.10, 8.12.2, 8.4.1, AX-11, G17, G18, RT2-10, WI-P01); order_check finds S01 and N06 proved whole before 7.1 (the first hour's bars, built at D2) and N06 before G28 (D2). The leak scan over this repository finds the checkers' planted-r1.json and planted-r2.json and a test canary in tools/lane/checkers/test_hidden.py: the launch commit must leave them out of stage-1-build. heartbeat.py reads the readings from a rows file the session fetches from his page (P10 names the source); it writes nothing and prints rows with a once-a-day key."
   },
   "P9": {
    "status": "todo",
@@ -56,8 +56,8 @@
    "notes": ""
   }
  },
- "next": "P8: the build tools under tools/lane/build/ (heartbeat.py with the allowance rule and the thrashing breaker, lease.sh, push.sh, cleanup.sh, part.py with its two-hop index, codebase_map.py, cover_check.py, order_check.py, the leak scan)",
- "handoff": "Nothing half done. P7f finished and pushed; the run continues with P8.",
+ "next": "P9: the calibration set, the five thin or faked commits of 4.12, ready for the verifier and the reviewer",
+ "handoff": "Nothing half done. P8 finished and pushed; the run continues with P9.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
@@ -73,8 +73,8 @@
   },
   {
    "start": "2026-12-07T16:35:00+01:00",
-   "end": "2026-12-07T17:16:00+01:00",
-   "minutes": 41,
+   "end": "2026-12-07T17:25:00+01:00",
+   "minutes": 50,
    "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
   }
  ],
