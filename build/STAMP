@@ -1,8 +1,8 @@
 {
- "run": "dryrun-F2-build",
- "role": "build",
+ "run": "dryrun-F3-advisor",
+ "role": "advisor",
  "step": "T0",
- "claimed": "2026-12-07T17:05:07+00:00",
- "refreshed": "2026-12-07T17:11:21+00:00",
- "state": "alive"
+ "claimed": "2026-12-07T17:23:52+00:00",
+ "refreshed": "2026-12-07T17:23:52+00:00",
+ "state": "claimed"
 }
