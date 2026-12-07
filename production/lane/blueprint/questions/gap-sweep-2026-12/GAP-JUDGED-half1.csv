@@ -1,0 +1,151 @@
+id,system,verdict,parts,short,rule,owner,class,note
+GS001,1,well,1.2.3; 2.15.1; SPINE-CARDS card 1; rooms.json,,G14,,,Keys hang on the office board's hooks; nobody hands him one; a firm car is one he may open (1.2.3); Ron hangs car two's key back after the first fare.
+GS002,1,well,DRV-REP; 1.2.5; 2.6.7; FIT-G2; decision 51,,G19,,,Cut-ups are colour only; the pavement or a red light at speed are reckless deeds; witnesses hold the plate or 'a Mickey's cab'; the patrol stops reckless acts.
+GS003,1,well,3.4.1; 3.4.3; 2.7.1; fares.json,,G20,,,Frank drives the way Pauline gives by landmark; the price is the board's tariff by miles; every fare enters the book.
+GS004,1,partly,4.5.1; DRV-REP; GV3,"How traffic keeps left, gives way at junctions, roundabouts and crossings, overtakes and indicates is not stated; only following, braking for people and hooting are.",G23,rule now,build,Traffic follows the Intelligent Driver Model; 4.5.1's own catalogue line says indicating and yielding are not named.
+GS005,1,well,1.2.9; 1.2.1; 1.2.4; 3.4.3,,G19,,,"No fuel or wear and no failed start, so no breakdowns; a wreck is walked from and fetched by the firm; every car has the firm's radio."
+GS006,1,well,1.2.9; 2.7.1; DRV-REP rule 6; decision 51,,G20,,,A car has no fuel state; fuel is a weekly firm cost in the book (about £26 a car); no driving-sim chores.
+GS007,1,well,1.2.10; GV8; 2.5.5; 2.6.7; G13,,G13,,,"Forced in about 6 s, locks and alarms by car data; the owner reports it on finding it gone; the police know the plate; an alarm draws neighbours."
+GS008,1,well,1.2.5 follow-up; 1.2.4; RT2-07; G10; 2.5.3,,G10,,,"A ram is a strike by closing speed; a deed against a rival's property lifts him one rung at once, said to Frank within a game day."
+GS009,1,partly,4.5.1; DRV-REP; GV3; 1.2.4,"Whether traffic ever runs into Frank's car, and what he gets back when the other driver is at fault, is unstated.",G10,rule now,build,"GV3's roadside row (argue, take the number, demand cash) runs once a bump happens, the same for every driver."
+GS010,1,partly,1.2.4; 1.2.9; 2.7.1; 2.15.1,"A wreck's repair cost beyond the flat £8 a car a week, and how a car's day off the board shows in the takings, are unstated.",G20,data,content,Off the road a day; a dent is mended at the yard overnight.
+GS011,1,well,2.6.7; DRV-REP rule 6; decision 51,,G16,,,"No wardens, tickets or clamps (no fines as a system); a car left a week is told to the beat and removed; an obstructing car is towed."
+GS012,1,well,2.6.7; 1.5.3; 2.6.2,,G16,,,"Lamp and bell; the constable looks at car and driver, asks for the licence, notes the plate, searches only with cause and cautions; driving off is a chase."
+GS013,1,well,1.2.5; FIT-P04; 2.18; RT2-16,,G19,,,Never killed: the fall by speed; the choice read from his hands in 2 s; ambulance in about ten game minutes; driving off adds the s.170 failure to stop.
+GS014,1,well,1.2.5 follow-up; 2.5.3; G19,,G19,,,"Steering at people or onto the pavement is a meant strike, a wounding at 0.7; harm stops at serious; people step clear by 2.5.3."
+GS015,1,well,1.5.3; 1.5.4; DP5-C03; 2.6.6; 2.6.7,,G15,,,"One patrol car, more at War; lost after 7 s unseen or a 200 m gap; a 30 to 120 s search; caught is an arrest, never game over."
+GS016,1,partly,1.2.7; DRV-REP rule 4; 1.7.4; GV-01; G17,"Only fares carry the roughness count; how crew, a woman on an outing or a held man in the boot react to rough driving is unstated.",G10,data,content,"Carrying crew, fares and a held man is designed; decision 51 says passengers react."
+GS017,1,partly,2.5.5; 2.6.4; RT2-06; G14 rule 1; G15,"Frank reporting his own stolen cab at the front counter, and what the police do with an owner's report, is unstated.",G15,rule now,build,He finds it gone and the floor rule gives a car next morning; witness and gossip routes to the taker exist.
+GS018,1,well,DRV-REP rule 2; 1.2.9; G13 rule 4; G11 (3); G15,,G13,,,Witnesses hold the plate and 'a Mickey's cab'; the police reach the keeper through the PNC; the case holds while the deed is hot.
+GS019,1,well,7.1; 6.9; 1.2.8 follow-up; RULINGS 23 Sep,,G24,,,"Control at 0:20, Quay Street on foot by 1:30; buses are scenery by ruling; another firm can be booked; addresses, signs and a nudge after 90 s, no markers."
+GS020,1,partly,1.2.4; G19; 2.19; 1.6.14,"Whether a car breaks a shop front's glass or fabric, who pays and how the shopkeeper holds it is unstated; cars simply stop at walls.",G19,data,content,"Damage to things climbs law 2's ladder and stays until mended, but no row covers a car into a building."
+GS021,1,well,1.2.4; CS-16 follow-up (3); 1.2.10; G11 (3),,G13,,,"Damage stages, a dent and a broken lamp are marks witnesses remember; blood stays in seats until washed and is seen at a stop with cause."
+GS022,1,well,2.6.7 obstruction line; 4.5.1; 2.1.3; RT2-07,,G14,,,"Obstruction (Highways Act s.137): an officer or Board special asks twice, then arrests; lorries hoot and turn back after 2 minutes; her people hold a deed on her ground."
+GS023,1,well,WI-P04; RT2-17; 2.6.2; 2.11.3,,G10,,,The goods are kept; his nerve decides whether he names Frank; a told version and a Ledger line reach Frank.
+GS024,1,out,DRV-REP rule 6; 2.6.7; decision 51,,,,,"His decision 51 rules out driving-sim chores: no insurance, tax disc or MOT state exists; cover is a flat weekly cost in the book."
+GS025,1,well,3.4.1 follow-up; 3.4.3; 1.7.3; 2.15.1,,G20,,,Callers ring the office; Pauline dispatches by radio and offers Frank a fare only while he is on the set; the board places cars; overflow goes to the other firm.
+GS026,2,well,1.3.4; 1.3.2; 6.5,,G19,,,"The ladder's first rungs (stare, square up, threaten) are seen acts; blows read 0.45 to 0.8 s ahead; threat, offer, bluff or yield are open before any punch."
+GS027,2,well,1.3.1; 1.3.2; CS-08; RT2-11,,G19,,,"Jab, heavy, guard, slip, counter, grab, throw, pin and kicks at a downed man; readable timing nearer KCD2, no combos."
+GS028,2,well,1.3.11; CS-18; 2.19; G11,,G19,,,"Bruises a day or two, a black eye three days, serious harm a hospital stay and marks for weeks, a plastered arm limits him; marks are give-aways people mention."
+GS029,2,well,CS-17; 2.5.3; 2.5.1; G08,,G08,,,"Crowd reaction by 2.5.3, stepping in by ties, report errands to a box; tellings carry the manner and blur with distance."
+GS030,2,well,1.3.6; 1.4.4; 2.6.2; CS-32,,G11,,,A weapon is hidden under the coat or drawn and shown with its menace; in the hand it is a give-away; a bulge under a coat is grounds to search.
+GS031,2,well,1.3.9; RT2-13; 4.3.8; 2.18,,G19,,,"Comes round on the pavement, in Grace's kitchen or in hospital, days lost never money; robbed only by men who rob; control within 60 real s."
+GS032,2,well,RT2-02; CS-19; 2.6.10,,G16,,,"The officer holds what he perceived and radios; a second constable in 2 to 4 real minutes; named, the manhunt's sign; arrested, 8 hours and always a charge."
+GS033,2,well,1.3.8; G08; 2.7.5; 2.5.1; CS-17,,G08,,,"Friends join by ties, others pull apart or leave; a tea room fight reads heavier; the owner refuses service or rings by the report term."
+GS034,2,well,1.3.8; 1.5.1; G08; 1.3.9,,G08,,,Running is always open; three against one is a beating; anyone with ties or passing the step-in test may help; losing ends in a come-round.
+GS035,2,well,2.5.2; CS-20; G08; G26,,G26,,,"He reports by his law dial, takes revenge by grudge within about three days, and his workmates hold it by ties; each docker reads Frank for himself."
+GS036,2,well,1.3.6; 4.4; CS-32,,G19,,,Any graspable prop the props list marks is a weapon row with break counts; never a bottle or a glass.
+GS037,2,well,CS-32,,G13,,,"Homes, the ironmonger and chandler (sellers remember buyers), Rita's back room for flick knives; a blade in public is a s.139 offence, a fine only."
+GS038,2,well,1.3.8; 2.2.2; CS-17,,G19,,,"A wild blow can hit a bystander, a deed he holds with Frank's face at whatever rung he caught."
+GS039,2,well,1.3.9; 1.3.4; RT2-11,,G19,,,"Ends on backing off, running, yielding, a knock-out, a step-in, police or friends; leaving, mercy or finishing (asked twice) are his choice."
+GS040,2,well,6.5; CS-24; 6.11.1; decision 59,,G24,,,"Hints fire on first need or hesitation, each once; Ron and the boxing club teach later; the labs are hidden in the release."
+GS041,2,well,RT2-11; 1.3.7; CS-17; GV-06,,G19,,,His ruling Q4 shows beating a pleading man without cut-away; the body rule decides the end (kicks rarely kill); the town reads it 1.6 times heavier.
+GS042,2,well,1.3.2; 1.3.6; 1.3.4,,G19,,,"A drawn blade cannot be undrawn unseen and reads in the body first; Frank can threaten, offer, bluff or yield to talk him down."
+GS043,2,partly,CS-16; G13; G15; LH-06,"Whether the police can tie a seized blade to a wound, beyond prints and blood group, is unstated.",G15,data,content,"A weapon with a history, prints on file after an arrest and blood groups in three days are designed."
+GS044,2,well,1.7.1; 1.7.4; 1.3.8 follow-up; CS-40,,G10,,,A man at his side takes the second man; orders take two inputs; 'Leave it' is a demand that folds each fighter by the threat rule.
+GS045,2,well,1.3.7; RT2-12; CS-27; 2.16,,G19,,,"Fists alone never kill, a fall after a blow rarely can, a stab can; a killing is permanent, remembered and opens CS-27's inquiry."
+GS046,2,well,1.3.4; G10; 3.7; G02,,G10,,,"One fight model for everyone, watched or not; street happenings and tellings bring others' fights to Frank."
+GS047,2,well,1.6.14; 2.14; G07; 2.5.2,,G07,,,"The owner reads the window as a message and answers by temper (confront, ring, stay in); the deed is reported by the term."
+GS048,2,well,G10 own acts; 1.3.9; RT2-13; R10,,G10,,,"A robber after dark picks a lone man seen with money; Frank may yield, refuse or fight; the takers are named men to front up later."
+GS049,2,well,2.4.1; G26; CS-17; 2.12.1,,G26,,,"Tellings travel along ties and cool by kind; each person reads Frank for himself; the name ladder is gated by knowing, not liking."
+GS050,2,partly,2.18; WI-P11; 1.3.11; 2.14.2,"Whether casualty staff ask how a wound came, and whether they report a stab wound to the police, is unstated.",G16,data,content,The Infirmary takes everyone with no visible queue; the stay is set by the injury; ward visits are scenes.
+GS051,3,well,RT2-14; 1.7.2; G01; 2.4.1,,G01,,,"The seller deals only with a man introduced at rung 3; asking a crime is itself a deed, held and told; rivals learn it through their people."
+GS052,3,well,RT2-14; CS-32; decision 56,,G10,,,"Two fictional guns; a deckhand at the fish dock after midnight, introduced via Rita or Darren; revolver £150, shotgun £90; one gun a voyage keeps them scarce."
+GS053,3,well,RT-10; 1.3.10; CS-37; CS-38; CS-40,,G19,,,No crosshair or count; six rounds and a shown reload; an empty gun clicks; hard and soft cover by material.
+GS054,3,well,CS-45; CS-44; 2.13,,G12,,,"Heard in three bands by gun, hour, weather and walls; near hearers flee and report; armed officers come slowly from Fired; kept for good."
+GS055,3,well,1.6.9; G14 rule 1; G13,,G14,,,"Office drawer, yard shed, tin, lock-up or listed hiding places, each with its finders by routine and searches in scope."
+GS056,3,well,1.6.9; 2.6.2; RT2-17,,G13,,,Two coat things stay hidden; a bulge under a coat is grounds to search; a search finds what is under the coat.
+GS057,3,well,RT-10; CS-40,,G19,,,No jams; dry gives a click and a shown reload; opponents count the shots they heard and rush an empty man.
+GS058,3,well,CS-45; CS-44; 2.13; 2.5.3,,G12,,,Near hearers flee or take cover and report; the dial moves to Fired; the constable stops in cover and waits; armed officers come later.
+GS059,3,well,RT-10; 1.3.9; 1.3.11; CS-31,,G19,,,"Shot, Frank goes down and comes round in hospital with days lost, never dies; a serious wound keeps marks for weeks."
+GS060,3,well,1.3.10; RT-10; 1.5.3; CS-43,,G10,,,"Nobody shoots from a moving car, so there is no drive-by; a rival's armed act on the office runs on foot by CS-43."
+GS061,3,partly,CS-16; G15; LH-06; CS-27,"Whether a recovered bullet or cartridge can be matched to a seized gun, or residue found, is unstated; prints, witnesses and the weapon's history are.",G15,data,content,A killing's inquiry and the long heat stay over him for good.
+GS062,3,well,CS-36; 1.7.4; 2.13; RT2-14,,G10,,,A gun weighs 0.9 to 1.0 against will to fight; a man may refuse by temper (Ron); at Shown rivals' top men carry; a rival short of guns seeks them.
+GS063,3,well,1.3.7; CS-27; 2.16; G07; G08,,G07,,,"A bystander hit follows the body rule; kin hold the heavy cause; amends move regard, never erase memory."
+GS064,3,well,1.6.7; CS-16; G13,,G13,,,"Down a drain or into the dock, found by divers where an inquiry points; getting rid of a weapon is a deed someone may see."
+GS065,3,well,1.6.15; WI-P12; 1.3.10,,L1,,,"Nobody can see a gun's load (law 1), so it menaces as shown; a hold-up with it is robbery and carrying a gun is a charge."
+GS066,3,well,RT-10; CS-24; 6.11.6,,G24,,,"Aim is the player's, with no gun skill; feedback is the hit, the click and the shown reload."
+GS067,3,well,RT2-14 system pass; G13; CS-43,,G13,,,"A gun passed on is a thing in the rival's base, used on armed errands at War; its history holds who passed it."
+GS068,3,well,CS-44; 2.6.6,,G16,,,"The constable stops in cover and keeps people back; armed officers come from a locked store on a senior officer's word, slower; at night they enter only to save someone."
+GS069,3,well,RT2-17; 2.6.9; CS-32; LH-07,,G15,,,"Arrest on the spot, 12 hours, always a charge; a lesser charge has no prison and is read at the ending; remand only where bail is refused."
+GS070,3,well,G13 rule 2; FOUNDATION B.4; CS-45,,G13,,,"A broken lamp darkens its pool at once; the council mends it in three game days, a second break next day with the beat walking it more."
+GS071,3,well,RT2-08 (4); G03; CS-16; G15,,G15,,,A rival's frame is a planted thing plus a tip; searching his own car finds it; prints and what officers hold weigh the case.
+GS072,3,partly,G14 rule 1; G13; CS-16,"How a recovered gun's past holders are traced, and whether the police can link one back to Frank, is unstated.",G15,data,content,A stash found gone writes Frank a lead; the gun keeps its history as a thing.
+GS073,3,well,RT2-14; 1.6.9; RT-10,,G13,,,"Rounds at £10 a box from the same deckhand, one kind only; no numbers shown; the Ledger's Open list says in words what he carries."
+GS074,3,well,RT2-14; 3.1.6; SPINE-CARDS,,G22,,,"No gun in reach at the start; Mickey's revolver lies under the real book, found once the locked office opens on Sheila's trust; the Landing's gun fires in week 4."
+GS075,3,well,RT2-14; decision 56,,G13,,,"Only two kinds exist, a service revolver and a sawn-off; no replicas, air rifles or starting pistols."
+GS076,4,well,1.6.1; G14; FOUNDATION B.1 tools table; 6.5,,G14,,,"A key, a back way or force (kick, crowbar, a sash catch slipped with a screwdriver), no lockpicking game; hints on first need."
+GS077,4,well,FOUNDATION B.1 tools table; G14 rules 4 to 6; 1.6.1,,G14,,,"One table of tools against doors, sash windows, padlocks, car doors and safes, with times and noise."
+GS078,4,well,2.2.2; 2.2.3; 1.4.1; 1.4.2; G12,,G12,,,One sight map by distance and light; the ladder from someone to recognition; heads turn 0.8 s before he is known; no meter.
+GS079,4,well,G11; 1.4.4,,G11,,,"Coat, cap, voice, height, build and walk are separate marks matched two at a time; strangers are fooled, those who know him are not; the car always names itself."
+GS080,4,well,1.4.3; 1.1.5,,G12,,,"Crouching halves footstep reach; gravel, glass and a bare stair carry further; sleepers hear at a third."
+GS081,4,well,WI-P09; 1.6.1; G14 rule 7; 2.2.2,,G12,,,"The owner warns, calls or acts by temper; Frank may hide, talk, run or fight; the owner holds what he caught."
+GS082,4,out,G21; decision 19; carol_ellis.json,,,,,"The bent detective is DS Ellis, whose home is off the map (edge_north); decision 19 moves every find to a place that exists."
+GS083,4,well,G10; WI-P09; 2.5.5; G14 rule 1,,G10,,,Rivals break in by Frank's rules; he wakes only if he hears it; traces and a missing stash write him a lead from what he holds.
+GS084,4,well,CS-16; FOUNDATION B.1 traces; 2.5.5,,G13,,,"Prints on smooth surfaces, blood, shoe marks and forced traces, each with its life (a day dry or an hour of rain outdoors, indoors until cleaned)."
+GS085,4,partly,CS-16; 1.6.7; G13,Wiping prints from a surface after the deed is not an act; only gloves prevent them.,G13,data,content,"Burning or washing a coat, washing a car and hiding a body are acts with traces and witnesses."
+GS086,4,well,1.6.1 follow-up; CS-30,,G14,,,A bell on the outside wall rings until switched off or 20 minutes; hearers report; constable and keyholder come within 20 game minutes; which places have one is data owed.
+GS087,4,well,1.4.1; 2.2.1,,L1,,,"Heads turn, a figure shows at a lit window, two heads go together; nothing on screen says it outright."
+GS088,4,well,4.11.1,,G12,,,A bark draws the owner; food quiets the dog or draws it off for set minutes; no verb harms an animal.
+GS089,4,well,2.5.2; RULINGS 1 Oct; 2.4.1,,G08,,,Ron never goes to the police about one of his own; what he tells others follows the disclosure rule.
+GS090,4,well,2.2.1; 1.4.4; 2.5.1; 2.5.5,,G12,,,He holds 'a man with a heavy bag at three' as caught; reports or tells by the term; it joins the warehouse loss once found.
+GS091,4,well,2.7.6; FOUNDATION B.1 hot marks; G13,,G13,,,Goods keep their owner and hot marks; fences refuse or lowball hot goods and are listeners; each buyer holds who sold him what.
+GS092,4,well,2.5.1; 2.3.2; 2.4.1; 2.4.2; 2.5.2,,G03,,,"Certainty by what he caught; tellings drift and cool by kind; a word, threat or bribe works by the 2.5.2 formulas."
+GS093,4,well,1.1.6; 1.2.6,,G12,,,"The target looks back every 20 to 40 s and at corners; a mark caught twice is a doubt, three is made; losing sight is not failing."
+GS094,4,partly,1.1.7; 1.1.6 C5-15 line; 2.5.2,"What a neighbour who cannot name a night-long loiterer does (a word, a complaint, a report) is unstated; only the watched man's answer is.",G12,data,content,1.1.7's own catalogue line marks the spoken warning and the report as short.
+GS095,4,well,1.6.1; 2.5.2; 4.2.3,,G16,,,"Warns twice, then calls or acts by temper; a bribe by the 2.5.2 formula; he holds what he caught."
+GS096,4,well,1.6.11; 1.1.6; 6.9; 2.7.6 (4); G02,,G02,,,Casing and tailing write Ledger lines; addresses and asking; facts bought from Darren or overheard.
+GS097,4,well,2.16; 2.5.5; CS-27,,G15,,,"A missing person is missed by routine and reported, the town's question; a killing is permanent and opens an inquiry."
+GS098,4,well,RT2-08 (4); G13; G15; G03; G11,,G15,,,A frame is a planted thing and a tip; the case moves on what officers hold; an alibi or a mark that fails clears him.
+GS099,4,well,1.6.13; decision 12,,G13,,,"Fixed limits, never a roll: attentive, good light or fewer than three near means felt; felt is a deed; suspicion only on those he noticed."
+GS100,4,well,1.4.2; 2.1.4; 1.1.7; 2.6.2,,G12,,,Light values set sight; fewer people out by hour; a man standing about at night draws a look; a window is a watcher only with a figure at it.
+GS101,5,well,canon premise; 2.12.1; 3.1.6 system pass; 3.6.2,,G26,,,"Canon: she withholds his name until she trusts him, as she promised Mickey; at trusted 0.5 she calls him Frank; asked why, she answers from what she holds."
+GS102,5,well,6.7; RT-15; 3.6.2; 8.8,,L8,,,Any form is read into one act and answered in character in English; out of period gets 'you what?'; the claim check bars facts after 1992.
+GS103,5,well,G03; RT-14; FOUNDATION B.5,,G03,,,Every claim is weighed against what the hearer holds and compared with other versions; a lie found out is held and costs trusted.
+GS104,5,well,2.5.2; G04; 2.6.8; 2.7.13,,G04,,,A bribe by greed against law; a refused offer raises a report; a bought man asks again by greed; protection is an agreement both hold.
+GS105,5,well,1.3.4; 2.5.2; 2.1.3; G05,,G07,,,"A threat folds by nerve against menace; it can stop a report, never the talk; the frightened use their own moves (report late, guard, leave)."
+GS106,5,partly,6.9; 3.6.4; 3.2.4; 3.6.1,"Unnamed passers-by give the way, but asking them the time or the local gossip, and how answers differ by kind, is unstated.",G02,loops,content,Live talk is for named people; residents' own lines come after the first loops (R13).
+GS107,5,well,RT-14; RT-15; 1.3.4; 2.3.1,,G07,,,An insult is a read act; abuse ends the talk and is remembered; his temper may climb the ladder; memory is permanent.
+GS108,5,well,RT-15; 8.8,,L8,,,Text steering the model is answered in character; a claimed act is only talk; a 300-line red-team set with zero breaches.
+GS109,5,well,1.3.4; G01,,G01,,,"A bluff counts as a word; called, a man who learns it lowers Frank's menace, and the telling travels."
+GS110,5,well,G03; law 1; 6.2.8,,G03,,,"He checks a word against others; the Ledger keeps a person's word, struck once nothing is found behind it; nothing on screen hints."
+GS111,5,well,G04; FOUNDATION B.8; R17; G26,,G04,,,A promise is an obligation with a due; a missed due is noticed; a broken promise lowers trusted and is held for good.
+GS112,5,partly,3.6.6; FOUNDATION A.2; law 8,"How many suggested lines show at once, and how the act menu picks them, is not set.",L8,data,content,"A pad player has every act a typist has, by his ruling of 25 Nov."
+GS113,5,well,6.7; RT2-20; 3.2.7; 2.5.2,,G24,,,"Walk up or call out; Leave is always offered; walking off ends it and is remembered; standing talk holds the clock, moving talk runs it."
+GS114,5,well,2.6.11; G16; G03,,G16,,,An admission heard in talk counts only as G16's admission line says: a lead to ask on.
+GS115,5,well,1.7.2; law 8; G05,,L8,,,"The one ask rule decides by temper, menace and stake; free wording adds colour, never power."
+GS116,5,well,G08 (3); G26; 1.3.4; 2.11.2,,G26,,,A wrong left unanswered past a game week before his men costs each watcher's feeling; a yield is a deed each reads.
+GS117,5,well,G02 follow-up (1) to (3),,G02,,,Tellings in speech range are voiced lines; through a wall one part per occasion; talkers stop for the man they talk of.
+GS118,5,well,2.4.1; G05 (3); G07,,G01,,,A secret travels by the disclosure rule along crossings; tellings carry their source; the hurt party suspects those who knew.
+GS119,5,well,1.2.8 follow-up; G03; G11 (1),,G03,,,A false name is a claim weighed by G03; each holds the name given; two comparing find the lie.
+GS120,5,well,RT-15; canon content rule; 4.10,,L8,,,Refused in the person's own words and in character; pubs stand without drink.
+GS121,5,well,6.7; G04; 3.2.8 (4); G07,,G07,,,Patience runs out by temper and ends the talk; repeated asks wear thin; a refusal is held; complaints run G07's ladder.
+GS122,5,well,WI-P08; 2.6.8; 2.7.6 (4); G05,,G16,,,An officer trades against a charge; a three-offer haggle; a hook on a bought officer ends the arrangement.
+GS123,5,well,2.8.1; 2.8.2; 3.6.1,,G04,,,"Five debtors, each by the debtor rule (regard, nerve against menace, grudge), each in live talk."
+GS124,5,well,2.14; CS-20; 2.1.3; G26,,G26,,,"Fear held cools by kind; a man may leave, guard himself or come back by grudge and nerve."
+GS125,5,well,2.3.1; FOUNDATION B.2; 3.2.7; 2.14.2,,G07,,,No passing moods: causes and regard on each row colour every talk; a death writes grief; a visit after a bad night carries it.
+GS126,6,well,3.2.8 (5); 4.10,,G06,,,"Outings to the caff, the tea room, the quay, the chapel hall's Tuesday or the allotments; played as a call under 2 real minutes, then a wait."
+GS127,6,well,3.2.8; G06; G08 (2),,G06,,,"Keeping company, walking out, cooling, ended; presents and amends; another man holds a cold cause; nothing past walking out, no marriage."
+GS128,6,well,FOUNDATION B.2; G08 rules 2 and 3; 3.2.5; 3.2.7,,G08,,,Rows form by shared hours and fade without contact; three calls count toward a friendship; neglect lets it fade.
+GS129,6,well,FOUNDATION B.2; B.3 rule 5; G10 (3); CS-20,,G08,,,"Causes sit on rows; kin and household take a heavy cause; amends answer a cause, never the memory."
+GS130,6,well,2.16; 2.14.2; G08 gathering line; 3.1.7,,G08,,,Seats pass to heir or stand-in; a funeral gathers by ties; kin write the heavy cause on whoever they hold as the killer.
+GS131,6,well,6.2.1; 6.2,,L8,,,"The Ledger's People list holds names, places and ties as Frank holds them."
+GS132,6,well,G07,,G07,,,"Small kindnesses (a cigarette, a lift, a loan) move regard by temper and are held."
+GS133,6,well,3.2.8 (1); FOUNDATION B.8; G26,,G06,,,"Walking out writes a promise of no one else; found out by gossip, it is a broken word to each; the town reads it."
+GS134,6,well,3.2.8 (2); G08 (2),,G06,,,A woman courted by another man refuses and holds the ask; her man takes a cause; a rival's former partner may be drawn to Frank.
+GS135,6,well,3.2.8 (4); canon content rule; RT-15,,G06,,,Nothing exists past walking out; such lines are answered in her words and remembered.
+GS136,6,well,6.1.3; 2.4.1,,L1,,,"Asked, those who hold the cause say it at their own strength ('They say you grassed'); others say they do not know why."
+GS137,6,partly,G01; G10; 2.10.2; 3.2.8,"A rival head working Frank in talk to learn his plans is not a stated rival act, and no sign lets the player spot it.",G10,story lane,content,Whatever Frank says is held and used by any hearer (G01); rivals act on what their people hold.
+GS138,6,well,G04; FOUNDATION B.8,,G04,,,Favours are obligations called in by the debtor rule; repeated asks wear thin until refused.
+GS139,6,well,3.2.7; 3.2.5; WI-P01; WI-P14; 3.1.2,,G07,,,"Ron keeps the door; work talk is no call, so neglect fails the friendship read and weighs on the bond; he leaves only by WI-P01's rule."
+GS140,6,well,G08 kinds; canon content rule,,G08,,,"Kin and household rows, all adults; canon bars children from dialogue, so nobody remarks on their absence."
+GS141,6,well,3.2.8 (3); G06; 2.4.1,,G06,,,A public scene in her company is a thing she cannot abide; what she saw she tells by the disclosure rule.
+GS142,6,well,2.14.2; 2.1.3; G21,,G21,,,"Gone means off the map, reached by letter; seats pass to heir or stand-in; where he went is known only by a letter or address held."
+GS143,6,partly,2.12.1; canon premise; G26,Whether Frank can object to or steer the name people call him is unstated; the ladder moves on knowing alone.,G26,loops,content,Canon fixes the ladder and Sheila's exception; a name resolves by what each hearer holds.
+GS144,6,out,canon cast; carol_ellis.json; G08 (2),,,,,"Canon makes the detective DS Carol Ellis, a woman with no spouse in her data; G08 (2) covers a man's wife in general."
+GS145,6,partly,G08 (3); CS-20; 2.11.3; 3.2.5,"Whether a friend outside the crew expects Frank to answer a rival's harm, and what leaving it costs the friendship, is unstated.",G08,loops,build,Face is stated for a head's own men; a killed man's mates hold a cause against the rival.
+GS146,6,well,decision 24; 2.6.9; G08,,G26,,,His decision 24: the street reads Frank by whether he lets it stand; the charged man and his kin hold what they know.
+GS147,6,contradictory,G09; 3.1.6; RULINGS 30 Sep; scene 09a,"G09 lets anyone tell a Mickey the crew never mentions; his ruling of 30 Sep (3.1.6) lets only regulars who knew him describe him, in two approved lines.",G09,him,content,The grave exists in the chapel yard on the hill (scene 09a).
+GS148,6,well,2.14.2; 2.6.9; WI-P03; LH-07,,G15,,,"Custody is reached by a solicitor, remand by one social visit a day; a paid solicitor; a surety is a bail condition."
+GS149,6,well,G04; FOUNDATION B.8; G07,,G04,,,A favour owed is an obligation; refusing it is a held deed against regard and trusted.
+GS150,6,well,FOUNDATION B.2; G08 follow-ups; 2.4.1,,G08,,,"Ties form, fade and court between others by the same rules; Frank sees it in company facts and talk."
