@@ -1,5 +1,8 @@
 // Saving the week. To the viewer's Claude account when the page can (so it follows them between devices), and to this browser as well.
 import { G, VERSION, setPaused, TALLY } from './state.js';
+import { convertSave, CONVERTS_FROM } from './save_convert.js';
+import { packPeople, unsavable } from './people_save.js';
+import { hasClock, clockState } from './game/time.js';
 
 const KEYS = [
   'v',
@@ -23,6 +26,7 @@ const KEYS = [
   'x', // the whole game's state (game/core.js); a save from before the one-shot has none and gets a fresh one
 ];
 const LS = 'ledger.save.v' + VERSION,
+  LS_OLDER = CONVERTS_FROM.sort((a, b) => b - a).map((v) => 'ledger.save.v' + v), // an older save in this browser is found and brought forward
   CH = 150000;
 const S = { db: null, uid: null, ready: false, busy: false, queued: null, last: 0 };
 export async function initSave() {
@@ -58,12 +62,20 @@ export function serialize() {
   o.story = Object.assign({}, G.story, { fare: null, ellis: null, phase: 'play' });
   if (o.story.arrest && o.story.arrest.st)
     o.story.arrest = Object.assign({}, o.story.arrest, { st: undefined });
+  // every person's place and walk, and the clock's place: a reload never rerolls (L5; version 5)
+  o.people = packPeople([...G.named, ...G.crowd]);
+  const lost = unsavable(o.people);
+  if (lost.length && G.hooks.fault) G.hooks.fault('save', 'a number the save cannot carry: ' + lost.slice(0, 5).join(', '));
+  o.clock = hasClock() ? clockState() : null;
+  o.traffic = G.hooks.trafficState ? G.hooks.trafficState() : null; // the moving cars and their timers (drive.js)
   o.at = Date.now();
   return JSON.stringify(o);
 }
+// Answers false when the save cannot be read, else what the load still has to put back once the people
+// are made again: { people, clock, traffic } (each null in a save converted from version 4).
 export function restore(json) {
-  const o = JSON.parse(json);
-  if (o.v !== VERSION) return false;
+  const o = convertSave(JSON.parse(json));
+  if (!o) return false;
   for (const k of KEYS) if (o[k] !== undefined) G[k] = o[k];
   TALLY.days = []; // the gossip table counts are not saved: a loaded week starts them again
   if (o.x === undefined) G.x = null; // a save from before the whole game: its systems start fresh (gameLoaded)
@@ -75,11 +87,13 @@ export function restore(json) {
   setPaused(false, 'a saved week was loaded');
   G.fast = 1;
   G.watch = [];
-  return true;
+  return { people: o.people || null, clock: o.clock || null, traffic: o.traffic || null };
 }
 function local() {
   try {
-    return localStorage.getItem(LS);
+    let s = localStorage.getItem(LS);
+    for (const k of LS_OLDER) if (!s) s = localStorage.getItem(k);
+    return s;
   } catch (e) {
     return null;
   }
@@ -116,8 +130,8 @@ export async function findSave() {
   const best = a && b ? (at(b) > at(a) ? b : a) : a || b;
   if (!best) return null;
   try {
-    const o = JSON.parse(best);
-    if (o.v !== VERSION || !o.story || o.story.phase === 'title') return null;
+    const o = convertSave(JSON.parse(best));
+    if (!o || !o.story || o.story.phase === 'title') return null;
     return { json: best, t: o.t, played: o.played, ended: o.story.ended };
   } catch (e) {
     return null;

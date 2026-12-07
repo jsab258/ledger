@@ -4,7 +4,7 @@
 // no record of the simulation, no holding, no world position. It belongs to the shell, above the
 // simulation: the simulation never imports it.
 import { install } from '../harness/clock.mjs';
-import { CLOCK_OPTIONS, clock, tickOfMinute, clockState, restoreClock } from './game/time.js';
+import { CLOCK_OPTIONS, clock, tickOfMinute } from './game/time.js';
 import { num } from './game/data.js';
 
 const PERF_TICKS = num('tech.perf_window_ticks');
@@ -58,7 +58,7 @@ export function makeDoor(x) {
     },
     async save(a = {}) {
       if (!/^[A-Za-z0-9_.-]{1,64}$/.test(a.name || '')) return failed('a save needs a plain name');
-      const text = JSON.stringify({ week: x.saveText(), phase: x.G.story.phase, clock: clockState() });
+      const text = JSON.stringify({ week: x.saveText(), phase: x.G.story.phase }); // the week's own save holds the people and the clock
       saves.set(a.name, text);
       return { ok: true, name: a.name, bytes: text.length };
     },
@@ -67,7 +67,6 @@ export function makeDoor(x) {
       if (!text) return failed('no save called ' + a.name);
       const s = JSON.parse(text);
       if (!x.loadWeek(s.week, s.phase)) return failed('the save called ' + a.name + ' did not load');
-      restoreClock(s.clock);
       await x.ready();
       x.present();
       return { ok: true, name: a.name };

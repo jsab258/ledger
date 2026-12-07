@@ -1,6 +1,6 @@
 // Sound made in the page: rain, the river, gulls, a ship's horn far off, the office radio, footsteps that carry at night, a sparse score.
 import { G } from './state.js';
-import { clamp, rnd, pick } from './util.js';
+import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
 
 const A = { ctx: null, room: null };

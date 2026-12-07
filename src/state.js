@@ -1,9 +1,10 @@
 // LEDGER. The state of one week: everything the save file holds, the settings, and the pause book.
 import { RULES } from './rules.js';
+import { SAVE_VERSION } from './save_convert.js';
 const WEATHER = RULES.weather;
 
 // The one mutable game state. Everything the save file holds lives under G.
-export const VERSION = 4;
+export const VERSION = SAVE_VERSION; // the save's version: its one owner is src/save_convert.js, beside the converters
 export const START_T = RULES.time.weekStartsGameMinute; // Monday 3.36pm, off the bus
 export const SECS_PER_HOUR = RULES.time.realSecondsPerGameHour; // real seconds per game hour at normal speed
 

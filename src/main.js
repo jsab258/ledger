@@ -2,7 +2,8 @@
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
 import { createBank, createJobQueue, createTickLog } from './game/step.js';
-import { STEP_SECONDS, clock, tickOfMinute, chance } from './game/time.js';
+import { STEP_SECONDS, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
+import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
 import { townStopwatch, townSpentMs, townReady } from './game/town.js';
 import { R } from './util.js';
@@ -74,6 +75,9 @@ import {
   initTraffic,
   stepTraffic,
   clearTraffic,
+  freshTraffic,
+  trafficState,
+  restoreTraffic,
   spawnBusLeaving,
   exitPoint,
   cabFeel,
@@ -149,6 +153,7 @@ async function boot() {
   initPeople();
   buildActors(scene);
   initTraffic(scene);
+  G.hooks.trafficState = trafficState; // the save asks the street for its traffic through this (saving.js)
   initUI(camera);
   initPlayer(cv, camera);
   initStory();
@@ -820,7 +825,7 @@ async function startNew() {
   titleMenu([], false);
   closePanel();
   setPaused(true, 'starting a new game');
-  clearTraffic();
+  freshTraffic();
   newWeek();
   gameLoaded();
   if (rooms.lockDoor) rooms.lockDoor.visible = true;
@@ -925,11 +930,21 @@ function ferryShotStep(dt) {
 }
 // Put a saved week back: the state, then the people rebuilt around their restored memories (each mind gets its
 // index again), then the room and the camera. Continue and the test hook both come through here.
-function loadWeek(json, phase) {
-  clearTraffic();
-  if (!restore(json)) return false;
+// ownSeed: a player's own Continue takes the saved run's seed, so the chance still to come is the chance
+// the saved week would have had. The door's restore keeps the seed its launch gave (B-009).
+function loadWeek(json, phase, ownSeed = false) {
+  const got = restore(json);
+  if (!got) return false;
+  restoreTraffic(got.traffic); // the cars and buses back on their routes, the timers where they stood
   initPeople();
+  unpackPeople(got.people, [...G.named, ...G.crowd]); // everyone back where the save left them, mid-walk and all
   gameLoaded();
+  // the clock and every stream of chance go back last: whatever the load drew while making people is undone
+  if (hasClock()) {
+    const c = got.clock || { tick: tickOfMinute(G.t), draws: {} };
+    if (ownSeed && Number.isInteger(c.seed) && c.seed >>> 0 !== seedNow()) installClock(c.seed);
+    restoreClock(c);
+  }
   if (phase === 'title') {
     // a hand-over save made at the title (the door's): the same world, still at the title
     G.story.phase = 'title';
@@ -970,7 +985,7 @@ async function continueWeek() {
   titleMenu([], false);
   setPaused(true, 'loading a saved week');
   await fade(true);
-  if (!loadWeek(saveInfo.json)) {
+  if (!loadWeek(saveInfo.json, undefined, true)) {
     await fade(false);
     return showTitle();
   }
@@ -1016,7 +1031,7 @@ function present() {
 }
 // The world as the page first shows it: the title, the street going about its evening behind it.
 function freshTitle() {
-  clearTraffic();
+  freshTraffic(); // no car moving and the timers at their first values, whatever the title ran before
   newWeek();
   gameLoaded();
   G.story.phase = 'title';

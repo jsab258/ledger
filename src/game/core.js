@@ -89,6 +89,11 @@ export function gameLoaded() {
   G.hooks.modal = () => ui.modal;
   G.hooks.pay = (pence, why) => pay(pence, false, why);
   G.hooks.fighting = () => F.on; // the older files tell the systems of a thing through this (a beating, a fare's steps)
+  // a fault the older files meet (a save that cannot carry a number) is kept with the systems' own, once each
+  G.hooks.fault = (what, text) => {
+    const line = what + ': ' + text;
+    if (FAULTS.length < 200 && !FAULTS.includes(line)) FAULTS.push(line);
+  };
   for (const s of SYSTEMS) if (s.loaded) guard(s.id + '.loaded', () => s.loaded(G.x[s.id]));
   emit('loaded');
 }

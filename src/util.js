@@ -27,6 +27,11 @@ export const R = { f: Math.random }; // swappable for deterministic tests
 export const rnd = (a = 1, b) => (b === undefined ? R.f() * a : a + R.f() * (b - a));
 export const pick = (arr) => arr[Math.floor(R.f() * arr.length) % arr.length];
 export const chance = (p) => R.f() < p;
+// Presentation's own chance (which horn sounds, which note comes next). It never draws from the world's
+// stream, so what is heard or drawn cannot shift an outcome, however many frames a machine draws.
+export const SHOW = { f: Math.random };
+export const showRnd = (a = 1, b) => (b === undefined ? SHOW.f() * a : a + SHOW.f() * (b - a));
+export const showPick = (arr) => arr[Math.floor(SHOW.f() * arr.length) % arr.length];
 // Segment vs axis-aligned rect {x0,z0,x1,z1}
 export function segRect(ax, az, bx, bz, r) {
   let t0 = 0,

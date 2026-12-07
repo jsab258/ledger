@@ -450,6 +450,7 @@ function spawn(kind, color, route, o = {}) {
     r: kind === 'bus' ? 1.5 : 1.2,
     stop: 0,
     bus: kind === 'bus',
+    made: { kind, color, o }, // what the save needs to build its body again
   };
   v.ang = Math.atan2(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]);
   car.g.position.set(v.x, 0, v.z);
@@ -593,4 +594,45 @@ export function clearTraffic() {
     if (i >= 0) S.traffic.splice(i, 1);
   }
   T.list = [];
+}
+// The street's traffic as a new week or a new launch finds it: no car moving, both timers at their first values.
+export function freshTraffic() {
+  clearTraffic();
+  T.spawn = TRAFFIC.firstCarAfterRealSeconds;
+  T.bus = TRAFFIC.firstBusAfterRealSeconds;
+  T.crashCool = 0;
+}
+// What the save holds of the traffic (L5: every change of state is saved): the timers and every moving car
+// and bus as plain data. The drawn body and the route's points are made again on load.
+export function trafficState() {
+  return {
+    spawn: T.spawn,
+    bus: T.bus,
+    crashCool: T.crashCool,
+    list: T.list.map((v) => {
+      const r = {};
+      for (const k of Object.keys(v)) if (k !== 'car' && k !== 'pts' && typeof v[k] !== 'function') r[k] = v[k];
+      return r;
+    }),
+  };
+}
+// Puts the saved traffic back: each car where it was, at its speed, on its route. A save with none (one
+// converted from version 4) gets an empty street and the first timers.
+export function restoreTraffic(s) {
+  freshTraffic();
+  if (!s) return 0;
+  T.spawn = s.spawn;
+  T.bus = s.bus;
+  T.crashCool = s.crashCool || 0;
+  for (const r of s.list || []) {
+    if (!r.made || !ROUTES[r.route]) continue;
+    const car = buildCar(r.made.kind, r.made.color, Object.assign({ driver: true }, r.made.o));
+    T.scene.add(car.g);
+    const v = Object.assign({ car, pts: ROUTES[r.route] }, r);
+    car.g.position.set(v.x, 0, v.z);
+    car.g.rotation.y = v.ang;
+    S.traffic.push(v);
+    T.list.push(v);
+  }
+  return T.list.length;
 }
