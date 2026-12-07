@@ -14,7 +14,7 @@ GOAL (to Mon 14 Dec 13:00): his order of 7 December (production/orders/2026-12-0
 - [x] 427, 428, 429, 430, 431 acted on and acked (DECISIONS 7 Dec).
 - [ ] Waiting list: production/orders/2026-12-07.md section 4.
 
-STATE (7 Dec 19:52): stage 1's build runs in the advisor's cloud; the builder's share is the six items above. n07-3 fists: F1 on four games, F3 and F5 on two, F6 two (leads); rows reviewed in ROWS-FISTS.md for the advisor; guns: draw, reload, hits each on one game.
+STATE (7 Dec 20:34): stage 1 builds in the advisor's cloud. n07-3: fist and gun rows (ROWS-FISTS.md, ROWS-GUNS.md) reviewed, with the advisor for tune.json. Left: a second game's draw; F7 a lead on one game.
 
 ## Handovers
 
