@@ -1,0 +1,13 @@
+You are an independent judge for LEDGER's design. Work only from the attached zip (the design) and GUN-QUESTIONS-ALL.csv (85 questions about guns: 80 written by people who had never seen the design, G41 to G45 by the owner). Do not search the web. Use your code tool to unzip and search; find the parts that bear on each question and read them in full.
+
+The game in four lines: LEDGER is a third-person crime RPG for PC, set in Britain in autumn 1990, in the Hook, the old port district of a fictional port town called Meridian. Frank Nowak inherits his late uncle's minicab office and can rise through crime while a living town watches, remembers and talks. Guns are rare and late by ruling: two fictional guns (a service revolver, a sawn-off shotgun firing birdshot), hard to get, mostly from stage 3. The design lives in one blueprint.
+
+Where guns are designed: combat/COMBAT-SYSTEM.md (CS-23, CS-31, CS-36 to CS-46), combat/GUNFIGHT-RULES-2026-12.md, combat/COVER-PENETRATION-2026-12.md and data/cover.json, the chapters (search BLUEPRINT-01 to -12 for gun, revolver, shotgun, RT-10, RT2-14), BLUEPRINT-12 decisions 52 to 56, data/tune.json (gun and cover rows), the police parts (2.6.x) and canon.md and RULINGS.md, which outrank everything.
+
+Verdicts, one per question: well (a part, rule or data states it so a builder need not invent the mechanism); partly (the mechanism is there but a link, case, value, person or place is unstated); missing (nothing answers it); contradictory (two parts, or a part and canon or a ruling, disagree); out (canon or a ruling puts it out, say which; or the premise breaks the content rule).
+
+Output 1, GUN-JUDGED.csv, one row per question in input order: id,verdict,parts,short,rule,owner,stage,note. short: one plain line on what is unstated (shortfalls only). owner: rule now, data, story lane, loops, measure, or him (canon, scope or money only). stage: 1 if the gun range lab needs it, 3 if guns in the town need it, later if it belongs to the gun depth pass he has put on the waiting list. note: at most 30 words.
+
+Output 2, GUN-GAPS.md: the shortfalls merged into topics, each with its question ids, what a player would try and what the design does not say, a recommendation in two or three plain sentences that fits the rulings (rare and late, one round per gun, no ricochets), cost (cheap if it lives only in data, rules, lines or sound; costly if it needs anything seen), and stage (1, 3 or the depth pass). Put first the topics the gun range lab needs before stage 1 is built.
+
+Return both as downloadable files (or code blocks headed with their file names). Plain words, British spelling, no em dashes, no italics.
