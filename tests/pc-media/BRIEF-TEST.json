@@ -1,0 +1,8 @@
+{
+ "brief": "test-1",
+ "note": "The route test of tools/pc_media.py (order n07-5, 7 Dec 2026): one of Ron's prepared lines, as stage-1-build's data/lines/own-ron_kirby.json holds it, and one radio item that must stay owed until his casting yes. Results go to pc-results-test, never pc-results.",
+ "items": [
+  {"id": "ron.greet-nowak.01", "kind": "voice", "speaker": "ron", "words": "Boss. The rank's yours when you want it.", "length_s": [1.0, 5.0], "path": "voice/ron/ron.greet-nowak.01.wav"},
+  {"id": "radio.link.test", "kind": "radio", "speaker": "presenter", "words": "A test link.", "length_s": [1.0, 5.0], "path": "radio/links/radio.link.test.wav"}
+ ]
+}

@@ -52,6 +52,10 @@ GAME_INPUTS = {                        # prefix: cap a file, in bytes
     # content/voice/acks) and read by the game (CrimeProbe.cpp AckFiles); missing from this list since
     # 3 October, found when Sheila's and Ron's were made again in Pocket (his page of 26 October).
     "content/voice/acks/": 200_000,
+    # STAGE 1'S PC MEDIA (7 December, order n07-5): the voice lines, radio and music his PC makes reach the
+    # cloud's stage 1 build only through the pc-results branch (BUILD-METHOD 4.13), each file under 500 KB;
+    # tools/pc_media.py writes them there, never on wip or main.
+    "media/pc/": 500_000,
 }
 BIG_KINDS = {
     # pictures and renders

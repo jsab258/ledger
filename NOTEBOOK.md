@@ -3403,7 +3403,7 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed: two earlier verdicts rested on edge seeks; a brightness flash scan failed again in desert sun (the change test works outdoors).
 - Evidence: production/research/feel-footage-2026-12/READINGS-GUNS.md, "Frame-rate test correction".
 
-### 2026-12-07 21:10, timing the hand-off between attackers in a group fight (GENRE)
+### 2026-12-07 21:01, timing the hand-off between attackers in a group fight (GENRE)
 - Made: the time between the last blow on one attacker and the first on the next, from recorded play.
 - Method: a coarse sheet (every 0.5 s) finds the moment one man goes down; a fine sheet (every 0.1 s) over that second shows who moves first and when the next contact lands. Read who closes the distance, not only the gap: here the player crossed to a waiting man who never opened.
 - Tools: the contact-sheet page script in the built-in browser.
@@ -3412,7 +3412,7 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed: nothing; one hand-off in one game is only a lead.
 - Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md, F7.
 
-### 2026-12-07 21:25, a single blow's reel from first-person footage (GENRE)
+### 2026-12-07 21:07, a single blow's reel from first-person footage (GENRE)
 - Made: the time from one blow's contact to the struck man back in his guard.
 - Method: in a long run, a 12-cell sheet across the whole video finds the fights; a 2 s sheet finds one; a 0.3 s sheet finds a lone blow; a sheet every 4 frames times it. First-person footage suits this: the struck man stays centred and unhidden. End the reel at the man's own guard pose, checked against the pose he holds later in the same fight, not at "upright".
 - Tools: the contact-sheet page script in the built-in browser.
@@ -3420,3 +3420,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.2 h.
 - Failed: Sleeping Dogs' club fights give strings and throws, never a lone blow (275.0-276.6 s).
 - Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md, F3.
+
+### 2026-12-07 21:24, a PC-to-cloud media hand-off through two git branches (ANY)
+- Made: a tool on the PC that reads a brief the cloud writes on one branch, makes each file locally (a voice line), checks it and pushes the files with a manifest to a second branch the cloud folds.
+- Method: one item a job, named by its brief id; checks before push (length range, size cap, real energy, watermark read back); failures go to "owed" with their reason, never pushed; a manifest merges with what is already there, so a second run makes nothing twice. Test the route end to end on a throw-away results branch with a test brief, compare the file's hash after the round trip, then delete the branch.
+- Tools: git worktrees (an orphan branch for a new results branch), Pocket TTS, the Perth watermarker.
+- Target and check: one line through the whole route; passed, hash equal.
+- Cost: about 0.6 h.
+- Failed: the commit guard refused audio outside its places (a new place added with its reason); Perth's import needs pkg_resources (a stand-in for its one call, nothing installed); two notebook headings this evening were typed without reading the clock (corrected).
+- Evidence: tests/pc-media/RESULT-TEST.json; tools/pc_media.py.

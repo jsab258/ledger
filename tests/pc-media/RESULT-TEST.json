@@ -1,0 +1,21 @@
+{
+ "brief": "test-1",
+ "made": "2026-12-07T21:23:24+01:00",
+ "items": [
+  {
+   "id": "ron.greet-nowak.01",
+   "path": "voice/ron/ron.greet-nowak.01.wav",
+   "seconds": 3.15,
+   "bytes": 151244,
+   "sha256": "2dd102140c4f93fc5a782d155f24315ce1869483f37f9bdd1fb288066475d177",
+   "watermark": 1.0,
+   "rms_db": -27.9
+  }
+ ],
+ "owed": [
+  {
+   "id": "radio.link.test",
+   "why": "kind radio: its tool or his casting yes not yet in place"
+  }
+ ]
+}
