@@ -507,4 +507,34 @@ His answers of 25 Nov (advisors 390, 391, 393, RULINGS on wip): all 38 stand as 
 | 37 | The town answers a brute | yes, by dials and ties, no vigilante violence | 2.14, 7.17 | G27 |
 | 38 | The close for a Frank nobody saw | told in guesses, rumours and the name he is called | 3.1.4 | G31 |
 
+## His decisions of 1 to 6 December 2026, as answered
+
+His answers in the advisor's chat (production/lane/advisor/ADVISOR-COMMITMENTS.md, 1 to 6 Dec). Process choices (the six sources, the launch trims, the Opus and Fable trial, scout, note, build) live in build-plan/BUILD-METHOD.md.
+
+| No. | Decision | His answer | Parts it binds | Rule |
+|---|---|---|---|---|
+| 39 | Rent at the office (story round P1) | £45 a week; the tin holds £27; "Eighteen pound by Friday" stays; Hebblewhite's line becomes "half a week's rent" | 3.1, scene 01 | G20 |
+| 40 | Who asks about Frank's past (P2) | only DS Ellis, Alison Sedman and Ada Vane; live talk never raises it for anyone else, enforced like the content rule (canon.md) | 3.x, 6.7 live talk | G01 |
+| 41 | Paper texts of the 23 key scenes (P3) | retired; the Frank-written texts are the texts of record (advisor's choice, his to overturn) | 3.1 | G22 |
+| 42 | Fists against job G's boxing finding | kept as is: fists knock a man out and never kill alone | CS-31 | G19 |
+| 43 | The story bar before he reads | overall at least 8.5 and no aspect under 7.0; short of it, another round or a rethink | 3.1, the story page | G22 |
+| 44 | Gearbox | automatic is a control rule only; the period's manual cars and Ron's clutch lessons stay; cars sound manual, with changes done automatically and a small body rock | 1.4, 5.5.5 | G24 |
+| 45 | Radio and music | one fictional local station (presenter, news and weather from the seeded days, adverts for fictional firms, dedications, sea forecast); instrumentals first, songs and a pirate station later; no score in stage 1, a theme decided at stage 2 or 3; every audio gap of 2 Dec added | 5.5 to 5.7, SOUND-PLAN | G23 |
+| 46 | Bright spells | more often: after rain by day (0.5) and as sunny intervals on dry days (0.4), 2 to 6 real minutes, up to two a day; grey stays the base | 5.12, light-weather.json | G23 |
+| 47 | Radio forecasts | always right: bulletins read the seeded days exactly | 5.7.1, light-weather.json | G23 |
+| 48 | Cheap details | his picks of 2 Dec (weather small talk, dates in talk, dedications and the sea forecast, Mickey's voice on the machine, period phone numbers, a failing lamp, people remember being splashed, the ferry horn, Sunday bells and the Remembrance silence, TV through walls, fireworks and bangers); cheap means data, rules, lines or sound, since anything seen costs twice | 2.x, 3.x, 5.5 | G23 |
+| 49 | Shop hours | one early-closing afternoon a week and Sunday closing as the law then stood; never blocks a story step or a must-have; one corner shop open every day; signs and talk tell the player | places.json, 2.x | G23 |
+| 50 | Car details from GTA | cold starts and a cooling engine's tick, horns and shouts at a blocked street, traffic by hour and day: stage 1; the rest catalogued for later | 1.4, 2.x | G23 |
+| 51 | Driving and traffic reactions | small stuff is colour only; touching someone gets a person reacting (GV3); a pattern of bad driving in the firm's cars becomes slow, reversible talk; passengers react; serious harm is a police case, never game over; no driving-sim chores; a car without the firm's name keeps dirty work off the firm | GV3, 2.6.7 | G26 |
+| 52 | Armed men | take cover and fight by CS-36 to CS-46 (gunfight pass), replacing "shoot from where they stand" | CS-23, CS-36 to CS-46 | G10 |
+| 53 | Cover | by gun, material class, thickness, angle and layers (CS-37, data/cover.json); thin soft cover bends the aim; no ricochets | CS-37 | G13 |
+| 54 | The sawn-off's one round | birdshot | CS-37, cover.json | G19 |
+| 55 | Hard-cover outline | an optional assist with the aim aids, off by default | AX-05, CS-37 | G24 |
+| 56 | Gun depth | thin for now (two guns, one round each, hard to get); a gun depth pass at stage 3 or later, on the waiting list | CS-23, RT2-14 | G10 |
+| 57 | Armed crews flanking and hunting in the range (B8c) | stays in stage 1 | 6.11.6 | G10 |
+| 58 | The 24 core verbs resting on later parts | simple versions in stage 1, full depth in their later stage | STAGES.csv | G25 |
+| 59 | Labs in builds others play | shown in his builds and on the published labs page, hidden from the friends' build and the release (advisor's choice, his to overturn) | 6.11.1 | G24 |
+
+Still open: whether real 1990 national news (the poll tax, the Gulf build-up, the change of Prime Minister on 28 Nov) is heard as background in bulletins and headlines, with no real voices or quotes (recommended yes); asked once on 2 Dec, asked again when the radio work starts.
+
 Still open from the passes: Q21, a bank robbery at release (recommended no; see BLUEPRINT.md).
