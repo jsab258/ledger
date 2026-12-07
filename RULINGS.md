@@ -40,7 +40,6 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 16 Sep: Purchases and accounts are his alone; nothing for the street or cars; 1 Nov: no new hardware. 12 Nov: programs he approves on his page the builder installs into LedgerTools. 29 Sep: no paid voice service.
 - 28 Sep: The relay, when needed, runs on his Hetzner server.
 - 3 Oct, narrowed 13 Oct: Nothing marked NoAI (Fab's "Allows usage with AI: No") is used, even as reference, except Epic's own Fab content (Game Animation Sample, MetaHuman garments, Quixel Megascans); no other seller's, construction presets included. A clause only against AI training (Unreal's, Mixamo's, CLO's) is fine while nothing we send trains a model. Sources and licences in THIRD-PARTY.md. 7 Oct: he deletes the NoAI folders himself.
-- 17, 23 Nov: other games are studied from outside their files: footage, talks, published analysis, his installed games as they are, played offline by scripts outside the game. Never change their files, decompile, bypass protection, go online or download videos; his installs never written about; installed games found daily. Numbers in a feel-targets sheet; six frames for a blind line-up. KCD2 is the bar (GTA: why people play long); references KCD2, GTA V, RDR2; Mafia only Unreal's use. GTA VI measured first; the higher bar wins; no spoiler he reads.
 ## The look and the street
 
 - 21 Sep, 1 Oct: The Hook sheet (pass 4) governs mood, palette and composition; photographs win on shape and material, measured values and the Hook sheet on colour; no design copied; references only in production/reference/, never other games' screenshots. Every visual but clothes judged against the Hook sheet and KCD2 frames; yes only for 2026-grade work; 30 Sep: lighting through the game's camera and exposure.
@@ -100,6 +99,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 30 Sep: Mickey died of his heart at the office early one morning; Ron found him; nobody thinks otherwise. Winding the business down ends Mickey's arrangement. The warehouse fire as drafted: the street's version is a street fact; the truth is never the street's.
 - 1 Oct: Mickey's people (Ron, Sheila) never go to the police about one of their own, handling it privately. A neighbour who sees Frank put a window in reports him, unless on his side (Ada's tea, a friend) or talked round (asked to keep quiet, or threatened).
 - 7 Dec: story rounds 2 and 3 adopted as written (round 3 on round 2): week seven's three nights (his 1 Dec pick) become one run round the Hook on the last afternoon, ending on the brow; each close ends on its last scene, no codas; Danny, given Mickey's page, leaves on the boat; the books hold at five when the line written at the search says what the first line says. The story is judged next in play (decision 43, 7.0 floor per aspect).
+- 7 Dec, build order: his first hands-on test is the labs page after B9 (A4 too early for him); the three look steps (C5 the grade and the light, C6 wet streets and rain, C7 night and air) run before the labs, after A6.
 
 ## What the game is
 

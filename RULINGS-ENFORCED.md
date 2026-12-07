@@ -1,6 +1,6 @@
 # RULINGS-ENFORCED: rulings a check tool enforces
 
-His binding rulings that a check tool already enforces, moved word for word from RULINGS.md (advisor 367, his pick A, 24 Nov); each names its check in brackets. Same standing as RULINGS.md; the later stands; canon.md outranks them. Read when working in a line's area; the keeper reads both files. Cap 1,290 words.
+His binding rulings that a check tool already enforces, moved word for word from RULINGS.md (advisor 367, his pick A, 24 Nov); each names its check in brackets. Same standing as RULINGS.md; the later stands; canon.md outranks them. Read when working in a line's area; the keeper reads both files. Cap 1,390 words.
 
 ## How the work runs
 
@@ -20,6 +20,7 @@ His binding rulings that a check tool already enforces, moved word for word from
 - 3 Oct: Sources in order: free assets that fit (Poly Haven, ambientCG, CC0 Sketchfab scans with his token, unmarked CC-BY with credit); else our own, in Blender from real photographs and generated textures, as kits with variation. Asset families follow the asset plan. 30 Oct: CC BY 4.0 is allowed for clothes and their accessories (shoes, belts, hats, bags): makers credited, brand marks painted out. [check: tools/attribution-check.py, tools/catalogue.py]
 - 24 Sep: Nothing ships off the allowlist; a new tool enters by a record naming its weights licence; free allowlisted, non-NoAI content downloads unasked, named in the row. 19 Nov: licences are never his question; sessions decide by the allowlist and record it. [check: tools/attribution-check.py, tools/ci-checks.sh]
 - 1, 16 Nov: his plan's monthly API credit ($200, lapsing about the 11th) pays for the game's own calls (his play, measurement runs, friends' evenings), bulk text and scripted checks (never reviews or the gate), on the cheapest model a sample agrees with, batched; never beyond it; ceiling, reload, log and key as CLAUDE.md. [check: tools/settings_check.py, tools/api_batch.py]
+- 17, 23 Nov: other games are studied from outside their files: footage, talks, published analysis, his installed games as they are, played offline by scripts outside the game. Never change their files, decompile, bypass protection, go online or download videos; his installs never written about; installed games found daily. Numbers in a feel-targets sheet; six frames for a blind line-up. KCD2 is the bar (GTA: why people play long); references KCD2, GTA V, RDR2; Mafia only Unreal's use. GTA VI measured first; the higher bar wins; no spoiler he reads. [check: tools/outside_only_check.py, tools/research_rules_check.py; the Monday audit]
 
 ## The look and the street
 

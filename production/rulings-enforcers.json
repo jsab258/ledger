@@ -712,6 +712,13 @@
     "monday-audit"
    ],
    "note": "7 Dec (order n07-1): design and working rules; the Monday audit checks the blueprint, the talk rules and answers against them"
+  },
+  {
+   "line": "7 Dec, build order: his first hands-on test",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "advisor 434, his picks of 7 Dec 21:2x-21:3x: cloud build order (labs page after B9; C5-C7 look steps after A6, before the labs); the Monday audit checks the build's step order against it"
   }
  ]
 }
