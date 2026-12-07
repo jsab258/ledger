@@ -169,6 +169,13 @@ async function reach(w) {
 register({
   id: 'walks',
   fresh: () => ({ n: 1, walks: [], statements: [], reached: [] }),
+  minute() {
+    // a regular who sees the new owner close by comes over for a word
+    for (const P of G.named) {
+      if (P.gone || P.fight || P.chat || P.space !== G.tom.space) continue;
+      if (hyp(P.x, P.z, G.tom.x, G.tom.z) < 14 && hyp(P.x, P.z, G.tom.x, G.tom.z) > 2.5) goToPoint(P, G.tom.x, G.tom.z);
+    }
+  },
   loaded() {
     G.hooks.morningWalk = (E, ids) => {
       E.stmt = [];
