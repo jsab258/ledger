@@ -1074,7 +1074,9 @@ function logic(dt) {
   }
 }
 let lastBank = 0,
-  lastFrame = 0;
+  lastFrame = 0,
+  lastDrawEnd = 0;
+const STEPPED_DRAW_GAP_MS = num('tech.stepped_clock_draw_gap_ms');
 function loop(now) {
   if (!lastBank) lastBank = lastFrame = now;
   requestAnimationFrame(loop);
@@ -1092,8 +1094,11 @@ function loop(now) {
   }
   lastBank = now;
   present();
-  if (window.LEDGER_NORENDER) {
-    // a test has switched the picture off: the words on screen still run
+  // On the stepped clock nothing moves in real time, so the picture is drawn at most a few times a second and
+  // a gap is always left after a drawn frame: a slow renderer never keeps the door waiting behind every frame.
+  const restFrame = stepped && now - lastDrawEnd < STEPPED_DRAW_GAP_MS;
+  if (window.LEDGER_NORENDER || restFrame) {
+    // the picture is off or resting for this frame: the words on screen still run
     if (ph !== 'title') {
       stepCamera(dt);
       hud(dt);
@@ -1136,6 +1141,7 @@ function loop(now) {
   }
   audioStep(dt);
   frame(dt, time);
+  lastDrawEnd = performance.now();
 }
 boot().catch((e) => {
   loadMsg('Could not start: ' + (e && e.message ? e.message : e));

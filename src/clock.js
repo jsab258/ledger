@@ -11,7 +11,6 @@ import { clock, tickOfMinute, STEP_SECONDS } from './game/time.js';
 
 const WX = RULES.weather,
   TICK = RULES.ticking;
-const acc = { g: 0, d: 0 };
 export function initEnv(camYaw) {
   bake();
   G.env.los = los;
@@ -57,16 +56,15 @@ export function simStep(dt) {
   weatherStep(dm);
   stepPeople(dt);
   perceiveTick(dt);
-  acc.g += dm;
-  if (acc.g >= TICK.gossipEveryGameMinutes) {
-    acc.g = 0;
-    gossipTick();
-  }
-  acc.d += dm;
-  if (acc.d >= TICK.memoriesFadeEveryGameMinutes) {
-    decay(acc.d);
-    acc.d = 0;
-  }
+  // L5: what happens every so many game minutes is read off the one clock, never off a sum kept beside it,
+  // so the same seed gives the same week however long the page stood before the launch.
+  if (crossed(G.t, dm, TICK.gossipEveryGameMinutes)) gossipTick();
+  const fades = crossed(G.t, dm, TICK.memoriesFadeEveryGameMinutes);
+  if (fades) decay(fades * TICK.memoriesFadeEveryGameMinutes);
+}
+// How many whole marks of `every` game minutes the clock passed in its last dm minutes.
+function crossed(now, dm, every) {
+  return Math.floor(now / every + 1e-9) - Math.floor((now - dm) / every + 1e-9);
 }
 // Skip a stretch of time with nobody watching Tom (sleeping, custody): routines and gossip still run.
 export function skipTo(tEnd, hidden = true) {

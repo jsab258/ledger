@@ -1,0 +1,174 @@
+{
+ "kind": "slice",
+ "step": "A1",
+ "attempt": 1,
+ "slice": 1,
+ "run": "hb-20261207-2147-build",
+ "model": "Claude Fable 5.2",
+ "written": "2026-12-07T22:18+01:00",
+ "status": "paused",
+ "what_changed": [
+  "The start is laid: the prototype's source (tools/lane/prototype/project/src, 171 files) is now the game's src/, with the town's bridge and loader (from tools/lane/one-sim/wasm) and the cast file (production/specs/hook-cast.json) in src/game/sim/. package.json and package-lock.json are the prototype's.",
+  "build.mjs at the root is the game's own build: node build.mjs [--out DIR] writes DIST (default dist/, never committed) with index.html and ledger.js. It takes the compiled town and the art from the ready-made start and builds nothing without them (exit 3). With --scratch-no-town it writes a page without the real town that says so in FAULTS, for plumbing checks only.",
+  "The clock: a game hour is 120 real seconds, read from data/tune.json (was 45 in the prototype's rules.js). The game minute is the harness clock's own: the launch installs harness/clock.mjs for the seed, each fixed step ticks it once, 7,200 ticks a game hour.",
+  "The fixed step (src/game/step.js): logic runs only in whole steps of 1/60 s through LEDGER.step; a frame banks its time and spends at most five steps; a job queue with a 2 ms allowance whose results land only at their due tick; a tick log (LEDGER.G.perfLog.tickMs and townMs) timed by the shell, never saved. The town bridge's tick is timed into townMs.",
+  "Chance: the game's one random source (util.js R.f) now draws from the launch seed's stream; the two Math.random calls in src/game/core.js and one in talk_lines.js use it; src/game/time.js keeps named streams and can put them back after a restore.",
+  "The door (src/door.js): launch, tick, save, restore, perf, press (keyboard), places, road, control on LEDGER.door. places and road answer empty lists so far.",
+  "FAULTS on screen: a panel marked data-door=panel shows every line of LEDGER.game.faults while there is any.",
+  "No layer calls upward: the 28 systems in src/game/ that imported ui.js now go through src/game/out.js, which presentation plugs into at start (B-001). The setTimeout in src/game/endings.js is now the game's own stepped timer.",
+  "The page asks the web for nothing: the two web font lines are gone from index.html (B-002).",
+  "The gossip pass and the fading of memories are read off the one clock, no longer off a private sum of minutes (found by two launches from one seed differing).",
+  "On the stepped clock only, the picture rests 250 ms after each drawn frame, so a slow renderer does not keep every door call waiting (B-008, a builder's first value, not yet proved on a real build).",
+  "data/tune.json: the blueprint's file whole, plus five builder rows, each with its src (B-007, B-008). test/builder/a1_fixed_step.mjs: seven cases under Node, all passing."
+ ],
+ "files_touched": [
+  "src/ (the whole start, 171 files copied in; then edited: src/main.js, src/clock.js, src/rules.js, src/ui.js, src/index.html, src/talk_lines.js, src/game/core.js, src/game/endings.js, src/game/town.js and the import line of 28 files in src/game/)",
+  "src/game/step.js",
+  "src/game/time.js",
+  "src/game/data.js",
+  "src/game/out.js",
+  "src/door.js",
+  "src/game/sim/one-sim-bridge.mjs",
+  "src/game/sim/one-sim.mjs",
+  "src/game/sim/hook-cast.txt",
+  "data/tune.json",
+  "build.mjs",
+  "package.json",
+  "package-lock.json",
+  "test/builder/a1_fixed_step.mjs",
+  "build/DECISIONS.md",
+  "build/PROGRESS.md",
+  "build/HANDOFF.json"
+ ],
+ "failing_oracles": [
+  {
+   "oracle": "O1 start hash",
+   "last_error": "ready_start.py check exit 3: NOTHING CHECKED: no ready-made start at /home/claude/ready-start. Could not be run in this session."
+  },
+  {
+   "oracle": "O2 tick budget",
+   "last_error": "No real build could be made here (no compiled town). On a scratch page without the town: the first run, with the page drawing every frame, got through 785 of the 12,000 single-step ticks in 400 s and was stopped. With the picture resting between frames (B-008), 300 single-step ticks with a snapshot each took 65.5 s, so the whole oracle would take about 44 minutes here. The game's own figures over 6,000 ticks in one call: logic median under 0.1 ms, 99th 0.2 ms, 99.9th 1.5 ms, worst 8 ms; perf() answered by the contract; townMs was read on every tick. No town ran, so this says nothing yet about the town step."
+  },
+  {
+   "oracle": "O3 week same record",
+   "last_error": "Not run: no real build here, and the scratch page keeps its own line in FAULTS, so it cannot pass by design. A shorter scratch reading (two fresh launches, seed 1990, three game hours, a reading every 600 steps): before the gossip timer was mended the two records differed at character 4165 (a telling to norman in one run only); after it they are identical over 36 readings, the world moves, and both saves are 14,208 bytes. A full week was not run."
+  },
+  {
+   "oracle": "O4 game hour",
+   "last_error": "Passes on the scratch page for both seeds (tick 14040 at launch, plus 7,200 ticks, 120 real seconds and 60 game minutes each hour). Not run on a real build."
+  },
+  {
+   "oracle": "O6 faults on screen",
+   "last_error": "On the scratch page the planted fault is shown within the steps for both seeds; emptyBefore is false there only because the scratch page writes its own no-town line. Not run on a real build."
+  },
+  {
+   "oracle": "O7 reload never rerolls",
+   "last_error": "Fails on the scratch page: same false, first difference at character 339, ticks equal (35640). A restore places three of 38 people afresh by their timetable (ron, june, walsh; ron stood in the street at 6.2, 38.5 and comes back inside tangs). The start's save holds no person's place."
+  }
+ ],
+ "open_items": {
+  "not_designed": [
+   "Speed-up while waiting: a player will hold the wait key and expect the street to run on smoothly. The start still cuts a fast step into 4 larger steps (G.fast in main.js logic()); 8.11.2 wants more fixed steps instead, and how many a frame can carry inside the 4 ms budget is not designed.",
+   "A player who leaves the game at the title for a long time: the street runs on behind the title and the clock with it; what the title shows after a game week has passed is not designed.",
+   "A player who closes the tab during a save: 8.11.3's never losing the last good save is not touched in A1.",
+   "A pad or mouse press through the door: door.press answers only the keyboard so far."
+  ],
+  "cannots": [
+   {
+    "what": "Cannot build the real game here: the compiled town (one-sim.wasm) and the 13 art files are in the ready-made start, which this session does not have. So O1 could not be checked, and O2, O3, O4, O6 and O7 could not be run on a real build.",
+    "workaround_tried": "build.mjs --scratch-no-town writes a page without the town, marked in FAULTS; with empty stand-in files for the art in a scratch folder outside the repository, the browser oracles were run on it for plumbing only. Compiling the town here was looked at and left: one-sim.sh needs a 320 MB toolchain fetched from the web and sources outside this copy."
+   },
+   {
+    "what": "Cannot run the oracles' own server on a build that asks for a file it lacks: test/oracles/A1/lib.mjs writes the 200 header before it reads the file, so a missing file throws ERR_HTTP_HEADERS_SENT and the oracle dies with no result line.",
+    "workaround_tried": "Kept every file the page asks for in the build folder (the art names as empty stand-ins in the scratch folder only). A real build with the ready-made start asks for nothing it lacks at start; files.json is asked for only when the Source and files panel is opened. For the verifier to weigh; the oracle was not touched."
+   },
+   {
+    "what": "Cannot run the determinism lint with the modules in the repository: tools/lane/prototype/project/node_modules holds no acorn dist file.",
+    "workaround_tried": "npm ci --ignore-scripts at the root from the prototype's lock file (node_modules is not committed), then LEDGER_NODE_MODULES=node_modules: the lint exits 0 over 119 files."
+   },
+   {
+    "what": "Cannot get O2's 12,000 single-step door calls through in a workable time in this cloud's software renderer: a door call that steps the game cost about 0.1 to 0.5 s, while a bare call into the page cost under 1 ms and 6,000 steps in one call took 0.66 s.",
+    "workaround_tried": "The picture now rests 250 ms after each drawn frame on the stepped clock (B-008): the rate rose from about 2 to about 4.6 ticks a second, still about 44 minutes for O2. What makes a stepping call slow is not traced: look at what one step dirties on the page at the title (clocksStep, tickTimers, the title's own elements) and at the harness's canvas read-back after a drawn frame."
+   },
+   {
+    "what": "Cannot put a stream of chance back to a saved place except by drawing it forward: the harness's seeded source keeps no state to set.",
+    "workaround_tried": "src/game/time.js saves each stream's count of draws and, on restore, makes the stream again from the seed and runs the draws off. Fine for a week; slow at week 7 if draws run to hundreds of millions."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "clock.realSecondsPerGameHour 120 (data/tune.json clock)",
+    "source": "a data row: the blueprint's tune.json; his ruling of 24 Nov; 7.13"
+   },
+   {
+    "row": "tech.fixed_step_hz 60, tech.max_steps_per_frame 5, tech.job_queue_ms_per_frame 2",
+    "source": "data rows from the blueprint's tune.json; part 8.11.2's standard"
+   },
+   {
+    "row": "tech.logic_p999_ms 4, tech.town_step_max_ms 2",
+    "source": "data rows from the blueprint's tune.json; part 8.11.1's standard"
+   },
+   {
+    "row": "time.week_starts_game_minute 936",
+    "source": "a data row from the blueprint's tune.json (status working; the prototype's rules.js)"
+   },
+   {
+    "row": "tech.perf_window_ticks 600",
+    "source": "a part's standard: 9.13.3 (perf() over 600 ticks); row added by the builder"
+   },
+   {
+    "row": "tech.tick_log_keep_ticks 6000",
+    "source": "the step block's Finish (over 6,000 ticks); row added by the builder"
+   },
+   {
+    "row": "screen.ending_card_real_s 1.5",
+    "source": "builder's first value: the 1,500 ms the prototype's endings.js waited, moved into data"
+   },
+   {
+    "row": "title.shows_game_minute 1053",
+    "source": "builder's first value: the 17.55 x 60 the prototype's main.js set, moved into data"
+   },
+   {
+    "row": "tech.stepped_clock_draw_gap_ms 250",
+    "source": "builder's first value (B-008)"
+   },
+   {
+    "row": "every other number in src/rules.js and src/game/tune/",
+    "source": "the prototype's own tables, not yet data rows with a src (A3, the data spine)"
+   }
+  ],
+  "proxies": [
+   "A scratch page without the real town stood in for the game in every browser reading of this slice. The real build was not reachable here.",
+   "Empty stand-in files stood in for the 13 art files, in a scratch folder outside the repository only.",
+   "The determinism lint reads only src/game/ and the bridge, but the start keeps much of its simulation in src/*.js (clock.js, routines.js, seeing.js, gossip.js, events.js, police.js, money.js, talk.js, scenes.js, player.js). Five of those read the machine's clock where it can change an outcome: player.js 117 and 134 (how long the mouse was held picks a heavy or light blow), talk.js 185 and 278, scenes.js 1602, state.js 162 with main.js's pause watchdog, and ui.js after() (now off on the stepped clock). A clean lint is not yet a clean simulation.",
+   "townMs is the time of the town bridge's tick plus the job queue; with no town in the scratch page it read near nothing. The town's hourly call is not yet on the job queue."
+  ],
+  "player_moments": [
+   "No driver was written in this slice (A1 proves no story). On the scratch page the title screen stood for every reading; nobody played.",
+   "Without the lettering faces the title and the fascias fall back to system faces: a player would see plain lettering until the faces come as local files."
+  ]
+ },
+ "owed_art": [
+  {
+   "what": "The 13 art files of the ready-made start (people.jpg, people_lo.jpg, people.txt and ten ground and wall pictures)",
+   "why": "The ready-made start is not in this cloud session; build.mjs copies them from it when it is there. Never fetched."
+  },
+  {
+   "what": "The seven lettering faces as local files (Oswald, Alfa Slab One, Playfair Display, Fredoka, Yellowtail, Courier Prime, Patrick Hand; index.html also named Special Elite and UnifrakturCook)",
+   "why": "The start loaded them from the web, which is a page error in the checks' browser (B-002). System faces stand in until they come."
+  }
+ ],
+ "decision_lines": [
+  "B-001",
+  "B-002",
+  "B-003",
+  "B-004",
+  "B-005",
+  "B-006",
+  "B-007",
+  "B-008"
+ ],
+ "minutes": 36.0,
+ "faults": [],
+ "next_action": "Slice 2, in this order. (0) Trace why a door call that steps the game costs 0.1 s or more in the cloud's browser (see cannots) and make O2's 12,000 single-step calls workable; launch also ignores its width and height so far. (1) Get the ready-made start (ready_start.py make, then check) so node build.mjs writes a real DIST; run node test/oracles/A1/run.mjs DIST with LEDGER_NODE_MODULES set and read every oracle on the real build. (2) O7: put every person's place and walk into the save (src/saving.js KEYS hold no people; main.js loadWeek calls initPeople, which places everyone afresh): save each person's live fields from mkPerson in src/routines.js (x, z, ang, space, awake, gone, moving, state, route, goalKey, v and what the routine adds), bump the save to version 5 with its converter and a migration test, and move the clock's state (tick, draws by stream) from the door's wrapper into the save itself. (3) O3: run two launches from one seed and mend each first difference; look first at state kept outside G that the title's steps move before the launch (main.js slowT and autoT, the traffic, routines.js and seeing.js internals) and at the machine clock reads listed under proxies. (4) Put the town's hourly call on the job queue (src/game/town.js sync) and trace the spikes (TP-01), then O2 on the real build. (5) Speed-up as more fixed steps (main.js logic(), G.fast), and sleep and waiting (clock.js skipTo, work.js) as whole fixed steps. (6) places() and road() from what is drawn. Check with: node test/builder/a1_fixed_step.mjs; LEDGER_NODE_MODULES=node_modules node test/oracles/A1/o5-determinism-lint.mjs; node test/oracles/A1/o8-layers.mjs."
+}

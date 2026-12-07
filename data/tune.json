@@ -10627,6 +10627,17 @@
    "chosen": false,
    "status": "working",
    "note": "A1: moved out of code with the fixed step."
+  },
+  {
+   "key": "tech.stepped_clock_draw_gap_ms",
+   "value": 250,
+   "unit": "ms",
+   "group": "tech",
+   "src": "builder's first value (9.13.3: the screen log reads four frames a second)",
+   "basis": "real",
+   "chosen": true,
+   "status": "working",
+   "note": "A1: on the stepped clock only, the least real time left free after a drawn frame before the next is drawn, so the door's calls are not kept waiting behind a slow renderer. Not used on the real clock."
   }
  ]
 }
