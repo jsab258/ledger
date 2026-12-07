@@ -133,7 +133,7 @@ Ron does not answer it.
 ## What the player can do
 
 - Shove the shell, or wait for six men. Waited for, the cars are four minutes behind at the gate, the fifth morning is not on the minute, and Tharratt counts it (S21); Brenda has, "Had to be lifted out of his own yard."
-- Pay. Sign: the price is said aloud, with the day it falls due. What follows: the contract; £20 every Friday; a receipt made out to Mr Nowack (the second, if Kevin's was got in week two), and a day later another in the Widow's own hand, spelt the same. That receipt is the name behind the gate entries on the fourth morning of the last week.
+- Pay. Sign: the price is said aloud, with the day it falls due. What follows: the contract; £20 every Friday; a receipt made out to Mr Nowack (the second, if Kevin's was got in week two), and a day later another in the Widow's own hand, spelt the same. That receipt is a thing of hers he holds at her gate on its last day.
 - Bluff. Sign: the eldest packer's window is already down. What follows: through today, and the twenty still owed on Friday.
 - Push it himself. Sign: two men, squared up, and Ron's hand in his pocket. What follows: the gate, if he wins; the Widow moves against him a step; Ron has laid a hand on a gate man in front of the pen, and it was to keep him off Frank's back.
 - Send Ron. Sign: Ron looks at him first, for as long as the player lets him. What follows: the gate opens without a blow, and the pen turns its back on Ron Kirby. It stays turned on Remembrance Sunday, and in week five.

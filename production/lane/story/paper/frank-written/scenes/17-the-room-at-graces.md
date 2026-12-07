@@ -110,7 +110,7 @@ AGAR: Mr Nowak. The licence, renewed. The yard as it stands. (With nothing of hi
 
 Before the letter is across the cloth the Widow sets the milk jug down on it.
 
-THE WIDOW: No tax on your cars from tonight, and my name behind your gate entries on Friday. I don't ask, Mr Nowak. I'm telling you what you're short of. (With nothing of hers come home: Five pound a car is five pound a car. And there's the haddock.)
+THE WIDOW: No tax on your cars from tonight, and my gate open to you till it's chained. I don't ask, Mr Nowak. I'm telling you what you're short of. (With nothing of hers come home: Five pound a car is five pound a car. And there's the haddock.)
 
 Agar screws the cap back on his pen. He speaks to the air above the teapot, as he would to a man holding a door.
 
@@ -128,7 +128,7 @@ THE WIDOW (to her cup): Well.
 
 Nobody at the table expected it; not Garbutt, who expects most things. It is the money that has fed Danny's lads since the Landing, and he has left it on a funeral cloth on the Monday of the last week. Whether or not Frank ever saw him at that car door, he knows now whose money it was, and who has just stopped taking it. (If Frank said the car door aloud a minute ago, this has happened already, across his sentence, and Agar says nothing about ten tomorrow.)
 
-DANNY: Third line, no arrow, and my lad comes off your step. I'll even learn him to say Mickey's. (With nothing of his in Frank's hand and no page of Mickey's given him, or if Frank said the car door aloud: Top line. Half. I'm not greedy, I'm just first. And as of a minute ago I'm skint, so I'm in a hurry.)
+DANNY: Half the landing's nights, and my lad comes off your step. I'll even learn him to say Mickey's. (With nothing of his in Frank's hand and no page of Mickey's given him, or if Frank said the car door aloud: Top line. Half. I'm not greedy, I'm just first. And as of a minute ago I'm skint, so I'm in a hurry.)
 
 When the pot is empty Garbutt stands, and so the tea is over. The torch is still on the cloth. The player's hand takes it up, and it goes one of three ways.
 
@@ -155,7 +155,7 @@ GARBUTT: Nine tomorrow you've a man from Customs and Excise. I'm no help to you 
 - Grace tells the caff at breakfast the coat, and then the torch. "He'd one arm and three of them sat watching, and he asked her." Kept: "It went home with the family." Given: "He sold it before the pot was cold."
 - Agar has corrected a name in his own hand, at a table. Simon Ombler types "Nowak" from Tuesday.
 - Danny Cammack left a lawyer's envelope on a funeral cloth, unopened. From Tuesday it is Craig Fewson who holds Ombler's car door, and the lads who follow the money go with him. Danny has five days, a brass key, and whoever stayed. If Frank never said the car door aloud, Danny holds that he could have and did not.
-- The Widow holds a coat, with a dinner and a pair of laces. She prices all three at the gate on Friday.
+- The Widow holds a coat, with a dinner and a pair of laces. She prices all three at her gate on its last day.
 
 ## Variants by path
 

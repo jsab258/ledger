@@ -1,7 +1,7 @@
 # 23. Close: Burn Both
 
-- Where it sits: the close, Saturday 1 December, from five until the last boat, or until a man under an overhang has been answered.
-- What wakes it: the firm is lost at five and no friend still counts him (Ron, Sheila, Alison Sedman or Philip Danby). A morning fell; or he bargained the book away across his own counter; or he put a name to it and lost both; or he wrote it true with nobody left to see.
+- Where it sits: the close, Saturday 1 December, from five until the last boat, or until a man under an overhang has been answered. It ends on the landing, either way, and nothing follows it (round 3, 7 December 2026).
+- What wakes it: the firm is lost at five and no friend still counts him (Ron, Sheila, Alison Sedman or Philip Danby). The books did not hold; or he bargained the book away across his own counter; or he put a name to it and lost both; or he wrote it true with nobody left to see.
 - Who must be present: whoever has the rank now (Danny Cammack; if not, Craig Fewson; if not, Frank Stathers for the Widow). Sheila, for a minute, unless she left long ago. Lily Tang. Ron, by path. Fallback: if none of the three will have him, the envelope is not offered, and there is only the boat.
 
 Frank is trying to find one thing on Quay Street that is still his to do. He gave the rest up a door at a time. What is left is an errand, or a ticket, and one thing to ask of a man who will not turn round.
@@ -119,17 +119,6 @@ GORDON: Aye. That were it. (He lifts the chain.) You'll want telling the way, th
 FRANK: I'll find it.
 
 From the deck, going out, the Hook is a row of lamps. One sign is lit, too far off to read. At the end of the dock road two lamps stand where the gate is. And down Quay Street toward the water, at his own pace, a man in a dark coat is walking with something flat in his hand.
-
-## The coda
-
-When the boat is out, or the man under the overhang has said Monday, the camera leaves Frank and the town says the ending in its own voices: one line each, no more than five, from people who each hold a deed of his at first hand, chosen from the save. Nobody sums up. Most often:
-
-- A man at the caff, in the spring: "Him that put Cammack's motor on the edge. What happened to him?"
-- Karen, at her hatch, if he carried it: "He's on the landing for Cammack, nights. Answers to it." Or Gordon, to Karen, if he sailed: "Wouldn't be told the way. Either time."
-- Stathers, to the Widow, if he asked Ron at the gate: "He asked Kirby to walk him down. Kirby give him Mister."
-- Shaun, from his ladder: "Wants doing. Nobody's told me what to put."
-- Pauline, at home, when her own telephone rings and it is somebody wanting a car: "No, love. Not any more. Try the number on the rank."
-
 
 ## What the player can do
 

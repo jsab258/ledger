@@ -121,7 +121,7 @@ Sheila puts the cosy back on the pot, so the boat is wearing a hat, and leaves t
 
 ## What the player can do
 
-- Choose what Kevin hears at the flap: the true way, another way, or nothing (the cosy). Hands: the general put, and one line. Sign: the back door, and Sheila taking her time. What follows: at the Landing her men stand where he was told (scene 10; card S24). The same can be done to any of the four during the week, one at a time, each told a different way; the Day book keeps what Frank told to whom.
+- Choose what Kevin hears at the flap: the true way, another way, or nothing (the cosy). Hands: the general put, and one line. Sign: the back door, and Sheila taking her time. What follows: at the Landing her men stand where he was told (scene 10; card S24). Terry is not in the room, so wherever her men stand tonight clears him; another way said to Kevin, and her men on it, names the man at the flap.
 - Lay the tray. Hands: the general put and take, from the tray's things onto the counter; the game reads only which way in he laid and who brings the car, never how neatly. Sign: the tray, and three people who answer each thing as it goes down.
 - Choose the way in: the road, the gate or the water, from the ways the day of looking opened. What he laid is the way the night opens in scene 10; the other ways stay open to him on the night by his own feet, without the plan's help (no one is waiting at them).
 - Choose who brings the car: the sugar lump is Ron if he has had four lessons, else the first man; the signal is always the last rocket and five minutes.

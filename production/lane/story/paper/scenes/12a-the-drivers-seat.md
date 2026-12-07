@@ -46,7 +46,7 @@ She goes in.
 
 ## What the town remembers
 
-- Christine holds that Frank saw it, and that he did not ask her anything. It is her second word to him, if D16 was the first, and the one that decides how she reads him in the last week (card S52).
+- Christine holds that Frank saw it, and that he did not ask her anything. It is her second word to him, if D16 was the first, and the one that decides how she reads him in the last week (card S46).
 - Danny holds that Frank saw him at the door of his own car with his cap in his hand. He says nothing about it to anybody. The next time they are in a room together he is louder than he has ever been.
 - Ombler holds nothing; he did not look.
 - The fact, once Frank holds it (seen at the door, or whole at the lock-ups), is a thing he can lay on the cloth at the room at Grace's (S46): for Agar, his name and Danny's in one sentence, said in front of the Widow, is the print he fears; for Danny, being named as Agar's driver in front of the other two heads is the thing he came off the board to escape. Either head bids against its being said.

@@ -94,7 +94,7 @@ FRANK: Forty-two miles a week. I've read it every Sunday. I let it lie because i
 
 If Frank asked him where those miles went in any of the five weeks, Kevin breathes out. He does not smile. He hangs car one's key up himself. Nobody lifts anything. Then, because he has been met as a man and not as a sum, he says the rest himself, by the lamp, with the log under his arm, to Frank's face and in front of everybody Frank pays:
 
-KEVIN: You'll want to know who. The Hook's had it Cammack all week, or Pauline, or Mrs Dunn. (He looks at the log, not at Frank.) Monday dinner, Dock Road. Her plain car pulls out in front of me, and two of the Widow's in my boot. She shut the boot herself. Said she didn't want a driver, she wanted the firm. So I sat in Grace's window and told Trevor Garton where to read. Ten o'clock, R.K., and no car moved for it. And I told him car one's miles were Ron's. Ron's, that can't drive past the gate. I never signed nowt.
+KEVIN: You'll want to know who. The Hook's had it Cammack all week, or Pauline. (He looks at the log, not at Frank.) Monday dinner. I never come to this yard; Ron sat in her on his own. Dock Road. Her plain car pulls out in front of me, and two of the Widow's in my boot. She shut the boot herself. Said she didn't want a driver, she wanted the firm. So I sat in Grace's window and told Trevor Garton where to read. Ten o'clock, R.K., and no car moved for it. And I said it were Ron had her out at nights. They'd believe it. They'd all heard his lessons. I never signed nowt.
 
 FRANK: You sold her the one line that was Ron's. And you'd learned him the clutch.
 
@@ -108,9 +108,9 @@ The yard has heard "since Monday dinner". The player may put it together now, or
 
 2. The name. This line is there if the player holds that it was Kevin: pencilled against the question in his Ledger, said in his own words to anybody since the Monday of the search week, or said here for the first time (story round 2, 7 December 2026: the name is got by the week's work, scene 12b, and the miles are only Kevin's grievance). Frank stands up on car two's boot, in the lamp, so the yard can see who is talking.
 
-FRANK: Monday dinner. Dock Road. Two of hers in your boot, and her plain car in front of you. You sat in Grace's window and gave Garton the one line in my book that was Ron's. Ten o'clock, R.K., and no car moved for it. Your words, Mr Needham. You said them at Mrs Dunn's counter in week three. And you told her car one's miles were Ron's. (A breath.) You'd learned him the clutch.
+FRANK: Monday dinner. Ron sat in this yard with the handbrake on, and you never came. Dock Road. Two of hers in your boot, and her plain car in front of you. You sat in Grace's window and gave Garton the one line in my book that was Ron's. Ten o'clock, R.K., and no car moved for it. Your words, Mr Needham. You said them at Mrs Dunn's counter in week three. And you said Ron had car one out at nights, and she believed it, because the whole Hook has heard his lessons. (A breath.) You'd learned him the clutch.
 
-Whoever heard the guess before tonight says so now, from where they stand: Ron, at the lamp, "You said Kevin. Saturday, on the rank."; or Sheila, from the back door, "You said it at my counter, love. I wrote nowt down. I didn't need to."; or Darren, "You told me Kevin. I've told nobody." If Frank named Kevin to his face before tonight, Kevin says: "You asked me at my dinner and I said Grace's. Egg and chips, on my own. It were egg and chips. It weren't on my own."
+Whoever heard the guess before tonight says so now, from where they stand: Ron, at the lamp, "You said Kevin. Saturday, on the rank."; or Sheila, from the back door, "You said it at my counter, love. I wrote nowt down. I didn't need to."; or Darren, "You told me Kevin. I've told nobody." If Frank named Kevin to his face before tonight, Kevin says: "You asked me at my dinner and I said the yard, with Ron. I were never in the yard."
 
 Kevin goes white. Every driver in a running car is looking at him through a windscreen.
 
@@ -122,7 +122,7 @@ FRANK: I said Cammack. I was out by one man and five weeks.
 
 Then Kevin does not wait for the miles, or the tin. KEVIN: "You'd have had Cammack in the dock for me. Lift her out."
 
-If the wrong name was one of his own, and he acted on it (story round 2), that person hears the answer said and has one line, from wherever the week has put them. Pauline, sent away, is three doors up at Danny's card table, on a set that hums, and says it on the open channel so that every car in the yard has it: "I heard that, Kevin Needham. So did he." Sheila, accused, is at the back door in her coat with her bag: "Thirty-one years, and it's the driver. It's always the driver." Terry, sacked, is at the gate in his own car with Fewson's fifty on the bonnet: "I said I'd a back." Frank has the same line for each, with the name changed, and can ask that person to come back, once, in his own words; what they answer rests on what he did to them.
+If the wrong name was one of his own, and he acted on it (story round 2), that person hears the answer said and has one line, from wherever the week has put them. Pauline, sent away, is three doors up at Danny's card table, on a set that hums, and says it on the open channel so that every car in the yard has it: "I heard that, Kevin Needham. So did he." Terry, sacked, is at the gate in his own car with Fewson's fifty on the bonnet: "I said I'd a back." Frank has the same line for each, with the name changed, and can ask that person to come back, once, in his own words; what they answer rests on what he did to them.
 
 3. Nothing. Kevin waits as long as the lamp burns, and then he says it for himself: "I'll have my cards Friday." He takes the log and goes out by the gap, and leaves his key in the gate. Nobody lifts anything, and nobody tells Frank who brought Ellis until the Hook does, by Thursday.
 
@@ -151,7 +151,7 @@ If Kevin's "since Monday dinner" was how it came out, Frank has it now, with his
 
 FRANK: Monday dinner. Dock Road.
 
-KEVIN (at the gate, or through car one's window, with the log): Garton. Grace's window. I said the miles were Ron's. I never signed nowt.
+KEVIN (at the gate, or through car one's window, with the log): Garton. Grace's window. I said Ron had her out at nights. I never signed nowt.
 
 FRANK: And you'd learned him the clutch.
 
@@ -165,7 +165,7 @@ Whichever way Kevin's answer came, Frank has one line for him before anything el
 
 1. FRANK: Go and tell her you talked. Not me. You. Kevin goes up the street past the hatchback without looking at it. By Friday he is on the morning boat with a suitcase, and the Widow holds that Mickey's sent her own eyes to her door rather than break him.
 2. FRANK: Your key stays on its hook. Seven o'clock. You'll take Ron out for his test when they let him have one. Kevin stands for a long time. Then he hangs it up, or leaves it where he hung it. Sheila writes it in red in the morning. The drivers hold it, and Ellis still has a man in the firm who has talked to her once.
-3. FRANK: The log stays. You go. Kevin puts car one's log on the fish box beside Darren's pound and goes out by the gate, a driver short to the firm and the log on its hook for the last week.
+3. FRANK: The log stays. You go. Kevin puts car one's log on the fish box beside Darren's pound and goes out by the gate, a driver short to the firm.
 
 Said nothing, Kevin takes the log and goes: "I'll have my cards Friday." He leaves his key in the gate.
 
@@ -194,8 +194,8 @@ If nothing was lifted, Terry turns his engine back on and takes his fare where i
 - The gate. Ada, to the fish shop: "He put Mickey's car in his own gateway like a cork in a bottle and sat on it." If he held: "And when they went to lift it he stood in the hole with his hand on the brake. He'd not shout for one of them."
 - Darren's pound. Sheila finds it on the fish box in the morning and writes it in the debt book: "D. Milner, £1, received." It is the first that book has had from anybody who was not made to.
 - Fewson's roll. He takes it back to Danny whole, or lighter by fifty for every car he brought. On Monday, across a cloth, Danny knows to the pound what Mickey's is still worth.
-- Who brought Ellis to the counter. Kevin said it in the yard, in front of everybody Frank pays, or Frank said it for him from car two's boot and Kevin did not deny it; by Thursday the Hook has it that the leak was Mickey's own day man, that Pauline and Mrs Dunn were never in it, and that Cammack only shouted. Whatever Frank said of it before tonight is held by whoever heard it. If Frank named him first, the drivers hold that the owner worked it out, and say so: "He had it before Kevin said it. He'd gone round and asked."
-- Kevin has gone, with car one's log or without it, or is in at seven. If he went, a man from Customs and Excise asks for that log in the last week.
+- Who brought Ellis to the counter. Kevin said it in the yard, in front of everybody Frank pays, or Frank said it for him from car two's boot and Kevin did not deny it; by Thursday the Hook has it that the leak was Mickey's own day man, that Pauline and Terry were never in it, and that Cammack only shouted. Whatever Frank said of it before tonight is held by whoever heard it. If Frank named him first, the drivers hold that the owner worked it out, and say so: "He had it before Kevin said it. He'd gone round and asked."
+- Kevin has gone, or is in at seven.
 - The arm, if it went: plaster to the elbow and a sling. It is the left, and the gear stick is on his left. He can still drive, one-handed: his right hand stays on the wheel, the handbrake costs him the wheel, and he steers slower than anybody on the Hook but Ron; where a gear has to be changed on screen, he reaches across with his right. He cannot fight with it, tie a lace or do up a button. Pauline has put him on the telephones by Friday, and he answers them himself: "Mickey's. He'll be two minutes. I don't know, I'm the owner."
 - The night is not over. See scene 16.
 
