@@ -97,6 +97,7 @@ Text, hearing, motor and cognition options.
 - Standard: GAG basic and XAG 104: the four options (size, background box, speaker's name, street chatter) present; the first screen offers them; no subtitle without its audio; every subtitle stays for its line plus 0.3 s. Test: B: every line played in a 2-hour soak logged with its subtitle on and off times.
 - Source: GAG (subtitles), XAG 104; the description, section 3; ruling 23 Sep (subtitle only with its audio). (real-world figure or published standard). Designed in: DEFINITIONS AX-02; sources/a11y-pc.json (XAG 104, GAG); RULINGS 23 Sep
 - Status: sourced (dated real-world figure or published standard; not a five-sample measurement). Coverage row: AX-02.
+- His decision 63 (7 Dec 2026): a line with no audio yet shows as text; see 6.1.2 (C-560, keeper run 10).
 - Follow-up (item 10b, 1 Dec 2026), who and where (G24, presentation): each subtitle is headed by its speaker as Frank knows him (the name he holds, else what he can see: 'the docker', 'a woman'; never a name he does not hold, law 1) and, when the speaker is outside the middle third of the picture or off it, by a side mark beside the name (left, right or behind, from the speaker's place against the camera). Lines that overlap stack in the order they began, each with its own name and mark, never merged, at most three on screen, the oldest leaving first. A voice Frank cannot place (through a wall, a shout from a crowd) is marked by where the sound comes from, never by who it is. Law 8. Rules: G24, G12. Stage 1.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G24.
 
@@ -122,6 +123,7 @@ Text, hearing, motor and cognition options.
 - Standard: XAG 107 (input): all items present; the game completes the first hour with every hold set to tap and on pad alone. Test: B: the first-hour bot run with all toggles on, pad only; a rebind of every key with no conflict left unflagged.
 - Source: XAG 107; GAG; the description, section 3 (controls); Y1.9. (real-world figure or published standard). Designed in: DEFINITIONS AX-05; sources/a11y-pc.json (XAG 107); GAME-DESCRIPTION-COPY-2 §3
 - Status: sourced (dated real-world figure or published standard; not a five-sample measurement). Coverage row: AX-05.
+- His decision 55 (2 to 6 Dec 2026): an outline of hard cover joins the aim aids as an optional assist, off by default (CS-37; no data row yet, a gap, keeper run 10).
 
 ### AX-06 Menu usability (large stationary targets, back goes one level, focus visible, settings before play and from pause, all remembered)
 
