@@ -84,6 +84,11 @@ Clip: https://www.youtube.com/watch?v=UvXYFveO6cY "Sleeping Dogs Basic Combat Gu
 - A second charge at about 70.85-71.85 s (about 1.0 s glow to contact) is not counted: three men overlap and whose feet glow cannot be told.
 - What it adds: a charged heavy exists in an action game with a visible wind-up, its blow arriving about 0.1-0.15 s after release, as fast as any straight; one game, one blow: a lead.
 
+## RDR2, Saint Denis street brawl (PC, Kupas Games)
+
+- **F7 second game: not readable (tried 7 Dec 22:07):** https://www.youtube.com/watch?v=W8Nmt_qaJxc (241.7 s, 1080p). Sheets every 2 s over 50-72 s and every 1 s over 58-70 s: a free-for-all among townsmen, the view jumping between angles, and which man is the player cannot be told from the frames; the few clear pairs are one on one with three to six men standing 3-6 m off, but none can be counted as men attacking the player. No reading kept; F7 stays two leads on Sleeping Dogs.
+- **GTA IV, also not readable (tried 7 Dec 22:09):** https://www.youtube.com/watch?v=4dwnLhKfe04 (31.9 s, 854 px, night): a sheet every 3.5 s shows the view changing between distant and close angles (an edited upload or the cinematic camera), and the passers-by fight the attackers, so no count of men on the player can be made. Two clips tried; F7 waits for a clean third-person group fight on a second game.
+
 ## Where the fist readings stand (7 Dec, 19:34)
 
 - **F1 start to contact: about 0.2-0.27 s in four games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24; The Last of Us Part II about 0.24-0.27 counted from the draw-back, 7 Dec 19:27). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
