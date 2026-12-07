@@ -219,7 +219,7 @@ export function sub(text, who, cls = '', secs) {
   $('subs').appendChild(el);
   if (ui.hooks.voice) ui.hooks.voice(who || '', text, !who ? 0 : cls === 'over' ? RULES.game.hour1.voiceFarLoudness : undefined);
   const lasts = secs || clamp(2.2 + text.length * 0.055, 3, 9);
-  ui.subs.push({ el, t: lasts, secs: lasts, born: performance.now() });
+  ui.subs.push({ el, t: lasts, secs: lasts, born: performance.now(), who: who || '', text, cls });
   while (ui.subs.length > 3) {
     ui.subs[0].el.remove();
     ui.subs.shift();
@@ -229,10 +229,13 @@ const TALK_RULES = RULES.talk;
 export function bubble(P, text, secs = 3.5) {
   // no empty bubbles; the same line from a second person within a few seconds stays unsaid
   if (!text || !String(text).replace(/[\s.…“”"']/g, '')) return;
-  const now = Date.now(),
+  // counted in the game's own steps (L5), never by the machine's clock: whether a line shows decides when the
+  // street next speaks, so the same acts must give the same lines on a slow machine and a fast one (B-025)
+  const now = pageT,
+    by = P ? P.id : '',
     seen = (ui.saidAt || (ui.saidAt = new Map())).get(text);
-  if (seen && seen.P !== P && now - seen.at < TALK_RULES.sameBubbleQuietRealSeconds * 1000) return;
-  ui.saidAt.set(text, { P, at: now });
+  if (seen && seen.by !== by && now - seen.at < TALK_RULES.sameBubbleQuietRealSeconds) return;
+  ui.saidAt.set(text, { by, at: now });
   // the one-shot (S38): nothing is drawn over a head. What somebody near says is a subtitle with its voice, like every line.
   if (!P || !inEarshot(P)) return;
   if (ui.subs.some((s) => s.el.textContent.endsWith(text))) return;
@@ -295,6 +298,57 @@ const NOTED = RULES.ledger;
 // as a minute, which left the game paused. These run the same in a showing tab, a hidden one and a stepped test.
 const FADE_REAL_SECONDS = 0.75;
 const timers = [];
+let pageT = 0; // the page's own seconds, counted in the game's steps (tickTimers)
+// The lines up on the page and who last said which line are read by the street before it speaks (scenes.js,
+// game/back.js, game/book.js, game/hour1.js), so they are part of the world: the save holds them and a load
+// puts them back as they stood, or clears them for a save made before they were held (L5; B-025).
+export function wordsState() {
+  const quiet = TALK_RULES.sameBubbleQuietRealSeconds;
+  return {
+    subs: ui.subs.map((q) => ({ who: q.who || '', text: q.text || '', cls: q.cls || '', t: q.t, secs: q.secs })),
+    said: [...(ui.saidAt || [])].filter(([, m]) => pageT - m.at < quiet).map(([text, m]) => [text, m.by, pageT - m.at]),
+  };
+}
+export function restoreWords(w) {
+  for (const q of ui.subs) q.el.remove();
+  ui.subs.length = 0;
+  ui.bubs.length = 0;
+  ui.saidAt = new Map();
+  if (!w) return;
+  for (const q of Array.isArray(w.subs) ? w.subs : []) {
+    if (!q || typeof q.text !== 'string' || !Number.isFinite(q.t) || !Number.isFinite(q.secs)) continue;
+    const el = document.createElement('div');
+    el.className = 's ' + String(q.cls || '').replace(/[^a-z ]/g, '');
+    el.innerHTML = (q.who ? `<b>${esc(String(q.who))}</b>` : '') + esc(q.text);
+    $('subs').appendChild(el);
+    ui.subs.push({ el, t: q.t, secs: q.secs, born: performance.now(), who: String(q.who || ''), text: q.text, cls: String(q.cls || '') }); // put back silently: its voice was heard before the save
+  }
+  for (const m of Array.isArray(w.said) ? w.said : []) if (Array.isArray(m) && typeof m[0] === 'string' && Number.isFinite(m[2])) ui.saidAt.set(m[0], { by: m[1] || '', at: pageT - m[2] });
+}
+// A load, or a new world made by the door, drops whatever was running on the world it replaces (L5: the same
+// save and acts give the same world): the written line on the page is put away unanswered, so the scene
+// waiting on it never goes on; the game's own timers are dropped unfired (a fade, a goodbye, a held person's
+// release: each was started on the old world); the scene's hold on the pause is let go; the fade is lifted
+// and the noted line and the watch are put away, since the timers that would have done so are gone (B-025).
+let sceneGen = 0;
+export function dropScenes() {
+  sceneGen++;
+  for (const t of timers) t.done = true; // the browser's own timer standing behind each finds it done
+  timers.length = 0;
+  if (dlg && dlg.P) dlg.P.talking = false;
+  dlg = null;
+  $('dopts').innerHTML = '';
+  if (ui.modal === 'dialog') {
+    show('dialog', false);
+    ui.modal = null;
+  }
+  ui.inScene = false;
+  $('fade').style.opacity = 0;
+  $('noted').classList.remove('on');
+  const w = $('watch');
+  if (w) w.classList.remove('on');
+  ui.watchShown = null;
+}
 export function after(realSeconds, fn) {
   const t = { left: realSeconds, fn, done: false };
   timers.push(t);
@@ -310,6 +364,7 @@ function fire(t) {
   t.fn();
 }
 export function tickTimers(dt) {
+  pageT += dt;
   // the one-shot (the consequence checker's finding): a speech bubble's time runs with the game's own steps, as the
   // other timers here do, so it ends in a stepped test and in a hidden tab too, and never hangs over a head for hours
   for (let i = ui.bubs.length - 1; i >= 0; i--) {
@@ -416,19 +471,24 @@ export const choose = (who, text, opts) => new Promise((res) => showLine(who, te
 // Run a scripted exchange with the world paused.
 export async function scene(fn) {
   if (ui.inScene) return fn();
+  const gen = sceneGen;
   ui.inScene = true;
   setPaused(true, 'a written scene');
   let r;
   try {
     r = await fn();
   } finally {
-    ui.inScene = false;
-    ui.sceneEndedAt = G.played; // the use key rests a moment after a scene (player.js)
-    if (ui.modal === 'dialog') {
-      show('dialog', false);
-      ui.modal = null;
+    // a scene dropped by a load never ends here; if it comes back all the same (it waited on something other
+    // than a line or a timer), the loaded world's page is not its to close
+    if (gen === sceneGen) {
+      ui.inScene = false;
+      ui.sceneEndedAt = G.played; // the use key rests a moment after a scene (player.js)
+      if (ui.modal === 'dialog') {
+        show('dialog', false);
+        ui.modal = null;
+      }
+      setPaused(!!ui.modal, 'the scene is over');
     }
-    setPaused(!!ui.modal, 'the scene is over');
   }
   return r;
 }

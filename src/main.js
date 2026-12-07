@@ -41,6 +41,9 @@ import {
   $,
   saveSettings,
   tickTimers,
+  dropScenes,
+  wordsState,
+  restoreWords,
   key as uiKey,
 } from './ui.js';
 import { believedLine, ledgerHTML, drawMap, ledgerInput, ledgerClick, LS, PARTS } from './ledger_screen.js';
@@ -91,7 +94,7 @@ import { step as fightStep, F, block as fightBlock } from './fight.js';
 import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
-import { initTalk, checkTalk, talkLines, talkState, startTalk , talkSay } from './talk.js';
+import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
 import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard } from './audio.js';
 import { initSave, saveNow, findSave, restore, saveWhere } from './saving.js';
 
@@ -166,7 +169,7 @@ async function boot() {
   G.hooks.viewState = handsState;
   // and the counters kept beside the world: the story's (when the street next speaks) and the shell's own
   // (sceneEnded: when the last written scene ended, by the seconds played; the use key rests a moment after it)
-  G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, unheld: unheldPause, sceneEnded: Number.isFinite(ui.sceneEndedAt) ? ui.sceneEndedAt : null });
+  G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, unheld: unheldPause, sceneEnded: Number.isFinite(ui.sceneEndedAt) ? ui.sceneEndedAt : null, words: wordsState() });
   initUI(camera);
   initPlayer(cv, camera);
   initStory();
@@ -986,9 +989,19 @@ function ferryShot() {
       res();
     };
     SHOT.done = fin;
+    SHOT.skip = skip;
     addEventListener('keydown', skip, true);
     if (G.hooks.sfx) G.hooks.sfx('ferryhorn', 0.7);
   });
+}
+// A load or the door's fresh world made while the shot runs ends it unanswered: the new game that was
+// waiting on it never goes on, on a world that is no longer its own (B-025).
+function dropShot() {
+  if (!SHOT.on) return;
+  SHOT.on = false;
+  ui.shot = false;
+  if (SHOT.skip) removeEventListener('keydown', SHOT.skip, true);
+  window.LEDGER_CAM = null;
 }
 function ferryShotStep(dt) {
   if (!SHOT.on) return;
@@ -1007,6 +1020,16 @@ function ferryShotStep(dt) {
 function loadWeek(json, phase, ownSeed = false) {
   const got = restore(json);
   if (!got) return false;
+  // whatever was running on the world this load replaces is dropped: a talk in hand, a written scene and its
+  // line, the game's own timers, any box left open (before this the scene's box stayed up after a load and
+  // its code went on, on the loaded world); then the lines on the page go back as the save held them (B-025)
+  if (ui.modal === 'ledger') closeLedger(); // the Ledger first: it may lie over a talk or a written line
+  dropShot();
+  dropTalk();
+  dropScenes();
+  if (ui.modal) closePanel();
+  setPaused(false, 'a saved week was loaded');
+  restoreWords(got.timers && got.timers.words);
   restoreTraffic(got.traffic); // the cars and buses back on their routes, the timers where they stood
   initPeople();
   unpackPeople(got.people, [...G.named, ...G.crowd]); // everyone back where the save left them, mid-walk and all
@@ -1129,6 +1152,14 @@ function sizeTo(w, h) {
 }
 // The world as the page first shows it: the title, the street going about its evening behind it.
 function freshTitle() {
+  // whatever ran on the page before this world is dropped, as a load drops it, and no line said before it is
+  // remembered: the launch's world starts the same whatever the title did while it waited (B-025)
+  if (ui.modal === 'ledger') closeLedger();
+  dropShot();
+  dropTalk();
+  dropScenes();
+  if (ui.modal) closePanel();
+  restoreWords(null);
   freshTraffic(); // no car moving and the timers at their first values, whatever the title ran before
   newWeek();
   gameLoaded();

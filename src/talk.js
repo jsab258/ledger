@@ -1163,3 +1163,18 @@ export function talkSay(cls, text) {
   return talkLine(cls, text);
 }
 export const talking = () => T.P;
+// A load drops a talk in hand: nothing is decided, measured or told, for the world it was held in is gone (B-025).
+export function dropTalk() {
+  if (T.ctl)
+    try {
+      T.ctl.abort();
+    } catch (e) {
+      /* */
+    }
+  const open = !!T.P || ui.modal === 'talk';
+  T.P = null;
+  T.dec = null;
+  T.busy = false;
+  T.sug.seq++;
+  if (open) closeTalk();
+}
