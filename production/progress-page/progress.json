@@ -422,33 +422,35 @@
       "2026-12-03",
       "2026-12-04",
       "2026-12-05",
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-07"
     ],
     "gap_note": "No pictures from 9 to 20 October: the PC was off.",
     "morning": {
-      "date": "2026-12-06",
-      "line": "Morning, Sunday 6 December. No phase open. On: n30-2 deciding rows written 30 Nov (advisor 417); open: ledger line by Wed 12:00 (production/research/lane/measurements/STATUS.md). Next: n30-5 job 2 done; DAILY 1 Dec written 13:37 (production/research/token-audit/DAILY-2026-12-01.md); open: DAILY 2 Dec by 19:00, job 3 when asked, job 4 from Thu; job 1 held.",
+      "date": "2026-12-07",
+      "line": "Morning, Monday 7 December. No phase open. On: n30-2 deciding rows written 30 Nov (advisor 417); open: ledger line by Wed 12:00 (production/research/lane/measurements/STATUS.md). Next: n30-5 job 2 done; DAILY 1 Dec written 13:37 (production/research/token-audit/DAILY-2026-12-01.md); open: DAILY 2 Dec by 19:00, job 3 when asked, job 4 from Thu; job 1 held.",
       "failure": "",
       "views": [
         {
           "label": "The hook camera by day",
-          "today": "production/previews/morning-hook-day-2026-12-06.jpg",
-          "yesterday": "production/previews/morning-hook-day-2026-12-05.jpg"
+          "today": "production/previews/morning-hook-day-2026-12-07.jpg",
+          "yesterday": "production/previews/morning-hook-day-2026-12-06.jpg"
         },
         {
           "label": "The reverse view",
-          "today": "production/previews/morning-reverse-day-2026-12-06.jpg",
-          "yesterday": "production/previews/morning-reverse-day-2026-12-05.jpg"
+          "today": "production/previews/morning-reverse-day-2026-12-07.jpg",
+          "yesterday": "production/previews/morning-reverse-day-2026-12-06.jpg"
         },
         {
           "label": "The street at night",
-          "today": "production/previews/morning-night-2026-12-06.jpg",
-          "yesterday": "production/previews/morning-night-2026-12-05.jpg"
+          "today": "production/previews/morning-night-2026-12-07.jpg",
+          "yesterday": "production/previews/morning-night-2026-12-06.jpg"
         }
       ],
       "hook_sheet": "production/previews/hook-sheet-2026-10-05.jpg",
       "note": "No decision asked: these are for watching the street change.",
-      "by": "tools/morning_pictures.py"
+      "by": "tools/morning_pictures.py",
+      "repo_size": "3.51 GB on GitHub; 4.11 GB packed on this PC (the history was 30.8 GB before 5 October's cleaning; a guard refuses large files before every push)."
     }
   },
   "studies": {
