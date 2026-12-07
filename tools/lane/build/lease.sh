@@ -36,7 +36,7 @@ keep() {
     fi
     $PY refresh "$run" >/dev/null || { echo "lease.sh: the lease is no longer this run's; stopping"; stop_runs; exit 1; }
     if [ -n "$step" ] && [ $((now - last_cp)) -ge "$CHECKPOINT_S" ]; then
-      $PY checkpoint "$step"; last_cp=$now
+      $PY checkpoint "$step" "$run"; last_cp=$now
     fi
   done
 }
