@@ -6,7 +6,8 @@
   lease.py stop RUN                mark it stopped
   lease.py status                  print the stamp and whether it is live
   lease.py own RUN                 exit 0 only if the lease is RUN's, claimed or alive, and inside its hard limit
-  lease.py checkpoint STEP         commit the builder's working tree (its own paths only) to stage-1-wip/STEP and push
+  lease.py checkpoint STEP [RUN [MSG]]   commit the builder's working tree (its own paths only) to stage-1-wip/STEP and
+                                   push; with RUN (the session's end-of-slice push) only under RUN's live lease
   lease.py selftest                planted faults against a scratch origin
 
 STAMP: {"run", "role", "step", "claimed", "refreshed", "state": claimed | alive | stopped | expired}. Live: claimed
@@ -124,29 +125,43 @@ def stop(run):
     return 0 if write(s, head, "Lease: stopped, %s" % run) else 1
 
 
-def checkpoint(step):
-    """The builder's working tree, its own paths only, as a commit on stage-1-wip/STEP (never its guarded files)."""
+def checkpoint(step, run=None, msg=None):
+    """The builder's working tree, its own paths only, as a commit on stage-1-wip/STEP (never its guarded files).
+    The parent is the remote stage-1-wip/STEP, or when it does not exist yet the commit the builder started from on
+    the build branch (its merge-base with origin's build branch), never the builder's own HEAD: so a builder's
+    local commits are checkpointed on the first pass too, a guarded file in them is never carried, and every
+    checkpoint is a fast-forward of the last. The session's end-of-slice push is a last checkpoint with RUN, which
+    is refused unless the lease is RUN's and inside its hard limit."""
+    if run and own(run)[0]:
+        return 1
     branch = WIP + step
-    git("fetch", "-q", "origin", branch, check=False)
-    parent = git("rev-parse", "-q", "--verify", "origin/" + branch, check=False).stdout.strip() or git("rev-parse", "HEAD").stdout.strip()
+    build = os.environ.get("LEDGER_BUILD_REF") or REAL_BUILD
+    git("fetch", "-q", "origin", "+refs/heads/%s:refs/remotes/origin/%s" % (branch, branch), check=False)
+    parent = git("rev-parse", "-q", "--verify", "origin/" + branch, check=False).stdout.strip()
+    if not parent:
+        git("fetch", "-q", "origin", "+refs/heads/%s:refs/remotes/origin/%s" % (build, build), check=False)
+        parent = git("merge-base", "HEAD", "origin/" + build, check=False).stdout.strip()
+        if not parent:
+            print("CHECKPOINT: refused, no %s on origin and no merge-base with %s; nothing pushed" % (branch, build))
+            return 1
     tmp_index = tempfile.mktemp(prefix="lease-index-")
     env = dict(os.environ, GIT_INDEX_FILE=tmp_index)
     try:
         git("read-tree", parent, env=env)
         top = git("rev-parse", "--show-toplevel").stdout.strip()
-        paths = [p for p in OWN_PATHS if os.path.exists(os.path.join(top, p))]
-        if paths:
-            git("add", "-A", "--", *paths, env=env)
+        for p in OWN_PATHS:
+            if os.path.exists(os.path.join(top, p)) or git("ls-files", "--", p, env=env).stdout.strip():
+                git("add", "-A", "--", p, env=env, check=False)
         tree = git("write-tree", env=env).stdout.strip()
     finally:
         if os.path.exists(tmp_index):
             os.remove(tmp_index)
-    if tree == git("rev-parse", parent + "^{tree}").stdout.strip():
+    if tree == git("rev-parse", parent + "^{tree}").stdout.strip() and git("rev-parse", "-q", "--verify", "origin/" + branch, check=False).stdout.strip():
         print("CHECKPOINT: nothing changed")
         return 0
-    c = git("commit-tree", tree, "-p", parent, "-m", "Checkpoint of %s by lease.sh (the builder's own paths)" % step).stdout.strip()
+    c = git("commit-tree", tree, "-p", parent, "-m", msg or "Checkpoint of %s by lease.sh (the builder's own paths)" % step).stdout.strip()
     r = git("push", "-q", "origin", "%s:refs/heads/%s" % (c, branch), check=False)
-    print("CHECKPOINT: %s" % ("pushed" if r.returncode == 0 else "push refused: " + r.stderr.strip()[:200]))
+    print("CHECKPOINT: %s" % (("pushed " + c[:9]) if r.returncode == 0 else "push refused: " + r.stderr.strip()[:200]))
     return r.returncode
 
 
@@ -215,14 +230,34 @@ def selftest():
         st = json.loads(git_out(b, "show", "origin/%s:build/STAMP" % BRANCH))
         results.append(("stop marks it stopped", r.returncode == 0 and st["state"] == "stopped", ""))
         results.append(("stop by another run refused", run(a, "stop", "run-a2").returncode == 1, ""))
-        # checkpoint: own paths go up, a harness change does not
+        # checkpoint: the builder starts from stage-1-build; own paths go up, guarded ones never do
+        subprocess.run(["git", "-C", a, "push", "-q", "origin", "HEAD:refs/heads/stage-1-build"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", a, "fetch", "-q", "origin"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", a, "checkout", "-q", "-b", "builder", "origin/stage-1-build"], check=True, capture_output=True)
         os.makedirs(os.path.join(a, "src"), exist_ok=True)
         os.makedirs(os.path.join(a, "harness"), exist_ok=True)
         open(os.path.join(a, "src", "game.js"), "w").write("export const x = 1;\n")
         open(os.path.join(a, "harness", "oracle.mjs"), "w").write("export default () => true;\n")
+        subprocess.run(["git", "-C", a, "add", "-A"], check=True)
+        subprocess.run(["git", "-C", a, "commit", "-q", "-m", "builder: game and a planted harness file, committed locally"], check=True)
         r = run(a, "checkpoint", "A1")
         files = git_out(a, "ls-tree", "-r", "--name-only", "origin/stage-1-wip/A1") if r.returncode == 0 else ""
-        results.append(("checkpoint pushes the builder's paths and leaves guarded ones out", "src/game.js" in files and "harness/oracle.mjs" not in files, files))
+        results.append(("planted: the first checkpoint after a local builder commit pushes it (was: nothing changed)", "src/game.js" in files, r.stdout + files))
+        results.append(("planted: a guarded file in a local builder commit is left out of the checkpoint", "src/game.js" in files and "harness/oracle.mjs" not in files, files))
+        first = git_out(a, "rev-parse", "origin/stage-1-wip/A1").strip()
+        open(os.path.join(a, "src", "game.js"), "w").write("export const x = 2;\n")
+        open(os.path.join(a, "src", "more.js"), "w").write("export const y = 1;\n")
+        r = run(a, "checkpoint", "A1")
+        second = git_out(a, "rev-parse", "origin/stage-1-wip/A1").strip()
+        anc = subprocess.run(["git", "-C", a, "merge-base", "--is-ancestor", first, second]).returncode == 0
+        results.append(("a second checkpoint with uncommitted work is a fast-forward of the first", r.returncode == 0 and anc and first != second
+                        and "x = 2" in git_out(a, "show", "origin/stage-1-wip/A1:src/game.js"), r.stdout))
+        os.remove(os.path.join(a, "src", "more.js"))
+        r = run(a, "checkpoint", "A1")
+        files = git_out(a, "ls-tree", "-r", "--name-only", "origin/stage-1-wip/A1")
+        results.append(("a file the builder deleted is deleted in the checkpoint", r.returncode == 0 and "src/more.js" not in files, files))
+        r = run(a, "checkpoint", "A1", "run-nobody", "end of slice")
+        results.append(("planted: an end-of-slice checkpoint under another run's lease is refused", r.returncode == 1, r.stdout))
         # the lease branch only ever holds build/STAMP
         files = git_out(a, "ls-tree", "-r", "--name-only", "origin/" + BRANCH)
         results.append(("the lease branch holds only build/STAMP", files.split() == ["build/STAMP"], files))
@@ -281,7 +316,7 @@ def main():
         print(json.dumps(s), "live" if live(s) else "not live")
         return 0
     if cmd == "checkpoint" and len(a) >= 2:
-        return checkpoint(a[1])
+        return checkpoint(a[1], a[2] if len(a) > 2 else None, a[3] if len(a) > 3 else None)
     print(__doc__)
     return 2
 
