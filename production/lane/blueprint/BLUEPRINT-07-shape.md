@@ -369,7 +369,7 @@ How fast a game hour passes in real time.
 
 ### CLK-07 Weekly rhythms (rent, cooling, rival rungs)
 
-- How it works: Weekly rhythms hold in game days: rent of 18 pounds each Friday, two quiet game weeks to cool the dial and Ellis one step, a rival rung a week, talk cooling over 1 to 7 game days (48 real minutes to 5.6 real hours, (recomputed for the 48-minute day, his ruling of 24 Nov)). Act II's five weeks hold two dial falls and every rival's four climbs; rival climbs fire on states, not weeks.
+- How it works: Weekly rhythms hold in game days: rent of 45 pounds each Friday (in week one 18 short, the tin having found 27; his decision 39; C-558), two quiet game weeks to cool the dial and Ellis one step, a rival rung a week, talk cooling over 1 to 7 game days (48 real minutes to 5.6 real hours, (recomputed for the 48-minute day, his ruling of 24 Nov)). Act II's five weeks hold two dial falls and every rival's four climbs; rival climbs fire on states, not weeks.
 - Standard: see DEFINITIONS-2026-11-21.md, design pass 4 (run 5), the clock Test: B (bot) as written
 - Source: design pass 3; FIT-CHECK-2026-11-21.md (his ruling or canon). Designed in: DEFINITIONS design pass 4 CLK-07; design pass 3 CLK-07 and RT2-07; FIT-CHECK F26
 - Status: ruled (his ruling or canon). Coverage row: CLK-07. Conflicts settled: C-159, C-307.
