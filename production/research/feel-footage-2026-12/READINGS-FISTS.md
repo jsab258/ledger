@@ -55,12 +55,19 @@ Clip: https://www.youtube.com/watch?v=bPF0IZgr5nI "Sleeping Dogs Melee Combat" (
 - **F5, a third warning, lead:** an attacker is outlined red from 709.40 or earlier (the camera does not show him at 709.30) to 709.90, and the outline is gone at 709.93 as his arm swings (sheet 709.300-710.400): **at least 0.5 s of warning**, agreeing with the IGN clip's 0.43 and 0.55 s. 633.00 s is a single red frame (a flash, not a warning); 569.4-572.4 is a low steady count (red objects in the yard), not read.
 - F7 (how many swing at once), not read: the scan counts red pixels and cannot tell one outline from two. Ten or so warning moments over 545 s of crowd fighting, none seen overlapping on the two sheets looked at: a hint that one man swings at a time, no more.
 
-## Where the fist readings stand (7 Dec, 18:50)
+## The Last of Us Part II, Abby's fists (PS4/PS5)
 
-- **F1 start to contact: about 0.2 s in three games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
+Clip: https://www.youtube.com/watch?v=uQChl6MqJ2g "The Last of Us 2 - Real Girl use Fists - Abby fight Gameplay" (Horse Strike, 61 s, 720p at 30 fps from the player's format list; frames distinct, not repeated). Read 7 Dec 2026, 19:22-19:27, frame by frame (k/30 s) on sheets. Evidence in F:/LedgerTools/game-inputs/footage/uQChl6MqJ2g/. An earlier try on zz3HupHkc2k (Ellie, 60 fps) found weapon melee (a plank) against an armed man, not fists: set aside.
+
+- **F1 start to contact, about 0.24-0.27 s:** Abby's right hand draws back from 24.749-24.783, is forward by 24.916 and at the man's face at 25.016-25.049; his head snaps back at 25.083 (one blow, ±1 frame = 33 ms). Counting from the draw-back, the wind-up is inside this figure.
+- **F3 reel under a string, about 0.85-0.9 s:** after that blow (the last of a short string) he staggers hunched until about 25.85 and is upright, stepping in, by 25.95 (0.1 s sheet). His swing back starts about 26.1 (arm drawn wide at 26.116-26.249), but the camera swings at 26.283 and its contact is not readable.
+
+## Where the fist readings stand (7 Dec, 19:27)
+
+- **F1 start to contact: about 0.2-0.27 s in four games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24; The Last of Us Part II about 0.24-0.27 counted from the draw-back, 7 Dec 19:27). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
 - **F5 warning before a blow: about 0.4-0.55 s**, one game (Sleeping Dogs), three warnings in two clips; second game still owed (RDR2 and GTA V show no such cue: their counter window must be read from the blow itself).
 - **F6 down and up:** RDR2 about 1.2-1.9 s lying to standing (weak, partly hidden); GTA V one man stays down over 14 s, another starts up about 0.8 s after landing; contact to ground 0.4-0.8 s (GTA V, two falls). Whether a felled man stays down varies even within one game: a design choice, not one number.
-- **F3 reel:** only under strings (Sleeping Dogs about 0.95 s, RDR2 about 1.0 s from last blow to upright); a clean single-blow reel still owed.
+- **F3 reel:** only under strings (Sleeping Dogs about 0.95 s, RDR2 about 1.0 s, The Last of Us Part II about 0.85-0.9 s from last blow to upright: three games agree on about 0.9-1.0 s); a clean single-blow reel still owed.
 
 ## Still to read
 
