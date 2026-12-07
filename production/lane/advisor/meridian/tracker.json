@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-07T21:30:00+01:00",
+ "updated": "2026-12-07T22:25:00+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build launched at 20:07. The trial run passed, and the checkers caught all five planted fakes.",
+ "status": "Stage 1 build running since 20:07. Story round 3 and the look-first order are in the build.",
  "done": 0,
  "parts": [
   {
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "Step A1, the start: the first session writes its tests at 20:42, then the builder (Fable, maximum effort) starts.",
+ "now": "Step A1, the start: tests written; the builder (Fable, maximum effort) has done its first slice of four. Then A2 to A6, then the look (light, rain, night), then the labs.",
  "next": "Steps A2 to A6 (rules, data, Quay Street, walking off the ferry, Sheila, saving), then the labs (B1 to B9). Your first test: the labs page after B9.",
  "gates": [
   {
