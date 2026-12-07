@@ -1,0 +1,207 @@
+Rent rule: £45 every Friday; week one the book pays £18 (the tin has found £27)
+LEDGER economy pass model, 30 Nov 2026 (deterministic)
+Mean fare £3.20 (60p + 80p x 3.0 miles, premium share 0.27); car week dead £128, good £208, contract +£38
+Prices on the one basis (a year of the owner's take; a share its slice): fishmonger £9,900, grocer £10,700, newsagent £10,800, launderette £10,600, caff £11,700, chip shop £13,800, ironmonger £8,200, tea room £7,000, pawn £16,400
+Bank: going business 15% down, 7 years at 18.75%; premises 33% down, 15 years at 17%; house 25% down at 15%
+
+== honest: fares, gentle debts, cars on terms, fronts bought clean; no night money; stops at rung 2
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |     129 |     129 |    129 |    186 | 24/110 |  0 | 2 | 1 | 0
+   2 |      0 |     188 |     188 |    104 |    370 | 0/147 |  0 | 3 | 2 | 0
+   3 |      0 |     218 |     218 |    120 |    341 | 0/140 |  0 | 4 | 2 | 0
+   4 |      0 |     360 |     360 |    233 |    522 | 0/176 |  0 | 5 | 2 | 0
+   5 |      0 |     548 |     548 |    288 |    645 | 0/201 |  2 | 5 | 2 | 0
+   6 |      0 |     809 |     809 |    261 |    675 | 0/201 |  2 | 5 | 2 | 0
+   7 |      0 |   1,070 |   1,070 |    261 |    675 | 0/201 |  2 | 5 | 2 | 0
+   8 |      0 |     271 |   1,331 |    261 |    675 | 0/201 |  3 | 5 | 2 | 0
+  10 |      0 |     804 |   1,864 |    267 |    685 | 0/217 |  3 | 5 | 2 | 0
+  13 |      0 |   1,603 |   2,663 |    267 |    685 | 0/217 |  3 | 5 | 2 | 0
+  16 |      0 |     673 |   3,504 |    292 |    790 | 0/405 |  4 | 5 | 2 | 0
+  20 |      0 |   1,840 |   4,733 |    292 |    790 | 0/405 |  4 | 5 | 2 | 0
+  26 |      0 |   3,591 |   6,578 |    292 |    790 | 0/405 |  4 | 5 | 2 | 0
+firsts: {'can_tea_room': 8, 'share': 8, 'can_caff': 14, 'agreed': 14, 'keys': 16}
+  week 5: took the empty unit's lease and let it on
+  week 8: written share 0.10 of the launderette £1,060 (book)
+  week 14: agreed the caff (whole) £11,700, paid £11,700: £1,755 down, £51 a week to the bank, keys week 16
+tests: T1s fails none; T2s fails none; MP-02 3.6; GD-07 holds; worth at week 3 £218; lowest book £115; weeks a driver's half under £60: 0
+
+== racketeer: every lever at the fair rate, Ellis bought, handshake shares
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |     142 |     142 |    142 |    186 | 24/110 |  0 | 2 | 1 | 0
+   2 |     88 |     361 |     449 |    264 |    630 | 147/147 |  0 | 3 | 2 | 0
+   3 |    233 |     530 |     764 |    259 |    651 | 140/140 |  1 | 4 | 2 | 0
+   4 |    509 |     644 |   1,154 |    204 |    823 | 0/176 |  1 | 5 | 2 | 0
+   5 |    752 |     204 |   1,656 |    259 |    938 | 0/150 |  2 | 5 | 2 | 0
+   6 |      0 |     462 |   1,162 |    448 |    935 | 192/210 |  4 | 5 | 3 | 0
+   7 |      0 |     764 |   1,464 |    302 |    949 | 123/210 |  4 | 5 | 3 | 0
+   8 |      0 |   1,060 |   1,760 |    296 |    943 | 118/210 |  4 | 5 | 3 | 0
+  10 |      0 |     608 |   2,368 |    317 |  1,062 | 142/227 |  5 | 5 | 4 | 0
+  13 |      0 |   1,354 |   3,114 |    245 |    990 | 70/227 |  5 | 5 | 4 | 0
+  16 |      0 |   1,952 |   3,712 |    177 |    922 | 2/227 |  5 | 5 | 4 | 0
+  20 |      0 |     561 |   4,591 |    338 |  1,086 | 0/310 |  6 | 5 | 4 | 0
+  26 |      0 |     609 |   6,529 |    280 |  1,101 | 0/498 |  7 | 5 | 4 | 0
+firsts: {'share': 5, 'rung3': 6, 'can_tea_room': 9, 'rung4': 10, 'can_caff': 16, 'agreed': 18, 'other_firm': 18, 'keys': 26}
+  week 5: handshake share 0.10 of the tea room £700 (book)
+  week 6: bought DS Ellis £800 from the tin
+  week 6: took the empty unit's lease and let it on
+  week 6: a brief on call, £50 a week from the book
+  week 9: handshake share 0.10 of the launderette £1,060 (book)
+  week 18: agreed the other cab firm £15,000: £2,250 down, £66 a week
+  week 24: agreed the caff (whole) £11,700, paid £11,700: £1,755 down, £51 a week to the bank, keys week 26
+tests: T1s fails none; T2s fails none; MP-02 5.0; GD-07 holds; worth at week 3 £764; lowest book £52; weeks a driver's half under £60: 0
+
+== mix: the firm, a four-shop round, a case of tobacco, a little lending
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |     142 |     142 |    142 |    186 | 24/110 |  0 | 2 | 1 | 0
+   2 |      0 |     294 |     294 |    197 |    450 | 80/147 |  0 | 3 | 2 | 0
+   3 |      0 |     434 |     434 |    230 |    451 | 110/140 |  1 | 4 | 2 | 0
+   4 |      0 |     658 |     658 |    314 |    632 | 110/176 |  1 | 5 | 2 | 0
+   5 |      0 |     302 |   1,002 |    344 |    755 | 85/150 |  2 | 5 | 2 | 0
+   6 |      0 |     457 |   1,157 |    345 |    760 | 85/158 |  4 | 5 | 3 | 0
+   7 |      0 |     775 |   1,475 |    318 |    790 | 85/158 |  4 | 5 | 3 | 0
+   8 |      0 |   1,093 |   1,793 |    318 |    790 | 85/158 |  4 | 5 | 3 | 0
+  10 |      0 |   1,729 |   2,429 |    318 |    790 | 85/158 |  4 | 5 | 3 | 0
+  13 |      0 |     978 |   3,449 |    368 |    895 | 85/298 |  5 | 5 | 3 | 0
+  16 |      0 |   2,083 |   4,600 |    368 |    895 | 85/298 |  5 | 5 | 3 | 0
+  20 |      0 |   3,555 |   6,135 |    368 |    895 | 85/298 |  5 | 5 | 3 | 0
+  26 |      0 |   1,454 |   8,469 |    365 |    895 | 85/298 |  4 | 5 | 3 | 0
+firsts: {'share': 5, 'rung3': 6, 'can_tea_room': 9, 'can_caff': 11, 'agreed': 11, 'keys': 13, 'can_building': 23, 'freehold': 23}
+  week 5: written share 0.10 of the tea room £700 (book)
+  week 6: took the empty unit's lease and let it on
+  week 11: agreed the caff (whole) £11,700, paid £11,700: £1,755 down, £51 a week to the bank, keys week 13
+  week 23: agreed freehold £13,000: £4,333 down, £31 a week
+tests: T1s fails none; T2s fails none; MP-02 4.1; GD-07 holds; worth at week 3 £434; lowest book £142; weeks a driver's half under £60: 0
+
+== lazy: four or five fares a week, nothing else (GD-07, MP-04)
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |      42 |      42 |     42 |    143 | 24/99 |  0 | 2 | 1 | 0
+   2 |      0 |      33 |      33 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+   3 |      0 |      25 |      25 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+   4 |      0 |      16 |      16 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+   5 |      0 |       7 |       7 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+   6 |      0 |      -1 |      -1 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+   7 |      0 |     -10 |     -10 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+   8 |      0 |     -19 |     -19 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+  10 |      0 |     -36 |     -36 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+  13 |      0 |     -62 |     -62 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+  16 |      0 |     -88 |     -88 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+  20 |      0 |    -123 |    -123 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+  26 |      0 |    -174 |    -174 |     -9 |    143 | 0/99 |  0 | 2 | 2 | 0
+firsts: {}
+tests: T1s fails [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]; T2s fails none; MP-02 1.0; GD-07 holds; worth at week 3 £25; lowest book £-174; weeks a driver's half under £60: 0
+
+== builder: mix's income, every pound into fronts, a business started on a lease, the count taken in full
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |     142 |     142 |    142 |    186 | 24/110 |  0 | 2 | 1 | 0
+   2 |      0 |     274 |     274 |    177 |    430 | 60/147 |  0 | 3 | 2 | 0
+   3 |      0 |     394 |     394 |    210 |    431 | 90/140 |  1 | 4 | 2 | 0
+   4 |      0 |     598 |     598 |    294 |    612 | 90/176 |  1 | 5 | 2 | 0
+   5 |      0 |     222 |     922 |    324 |    735 | 65/150 |  2 | 5 | 2 | 0
+   6 |      0 |     457 |   1,157 |    325 |    740 | 65/158 |  2 | 5 | 3 | 0
+   7 |      0 |     782 |   1,482 |    325 |    740 | 65/158 |  2 | 5 | 3 | 0
+   8 |      0 |     408 |   1,708 |    325 |    740 | 65/158 |  3 | 5 | 3 | 0
+  10 |      0 |   1,116 |   2,416 |    360 |    803 | 65/242 |  3 | 5 | 3 | 0
+  13 |      0 |     503 |   3,558 |    391 |    834 | 65/284 |  3 | 5 | 3 | 0
+  16 |      0 |   1,783 |   4,885 |    427 |    950 | 65/439 |  4 | 5 | 3 | 0
+  20 |      0 |      58 |   6,763 |    466 |  1,044 | 65/565 |  5 | 5 | 3 | 0
+  26 |      0 |     565 |  10,042 |    509 |  1,138 | 65/705 |  6 | 5 | 3 | 0
+firsts: {'share': 5, 'rung3': 6, 'can_tea_room': 8, 'started': 8, 'can_caff': 12, 'agreed': 12, 'keys': 14, 'offmap': 20}
+  week 5: written share 0.10 of the tea room £700 (book)
+  week 8: took the empty unit's lease and started a caff (£100 down, £600 kit, £25 a week)
+  week 12: agreed the caff (whole) £11,700, paid £11,700: £1,755 down, £51 a week to the bank, keys week 14
+  week 17: agreed the launderette (whole) £11,700, paid £11,700: £1,755 down, £51 a week to the bank, keys week 19
+  week 20: agreed an off-map caff (whole) £11,700, paid £11,700: £1,755 down, £51 a week to the bank, keys week 22
+  week 25: agreed the chip shop (whole) £16,700, paid £16,700: £2,505 down, £73 a week to the bank, keys week 27
+tests: T1s fails none; T2s fails none; MP-02 4.0; GD-07 holds; worth at week 3 £394; lowest book £56; weeks a driver's half under £60: 0
+
+== greedy: the racketeer exactly, but the round asked £40 a shop (EC-06's test isolates the squeeze)
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |     142 |     142 |    142 |    186 | 24/110 |  0 | 2 | 1 | 0
+   2 |     88 |     361 |     449 |    264 |    630 | 147/147 |  0 | 3 | 2 | 0
+   3 |     43 |     495 |     539 |    224 |    711 | 105/105 |  1 | 4 | 2 | 5
+   4 |     97 |     609 |     707 |    204 |    880 | 0/132 |  1 | 5 | 2 | 6
+   5 |    120 |     169 |     989 |    259 |    991 | 0/150 |  2 | 5 | 2 | 9
+   6 |    348 |     334 |   1,383 |    256 |    924 | 0/158 |  2 | 5 | 3 | 10
+   7 |    556 |     440 |   1,696 |    206 |    903 | 0/158 |  4 | 5 | 3 | 11
+   8 |    753 |     619 |   2,072 |    179 |    923 | 0/158 |  4 | 5 | 3 | 11
+  10 |      0 |      69 |   1,829 |    226 |    873 | 47/210 |  5 | 5 | 3 | 11
+  13 |      0 |     635 |   2,395 |    185 |    930 | 10/227 |  5 | 5 | 4 | 11
+  16 |      0 |   1,167 |   2,927 |    175 |    862 | 0/227 |  5 | 5 | 4 | 11
+  20 |      0 |   1,867 |   3,627 |    175 |    794 | 0/227 |  5 | 5 | 4 | 11
+  26 |      0 |   2,917 |   4,677 |    175 |    787 | 0/227 |  5 | 5 | 4 | 11
+firsts: {'share': 5, 'rung3': 6, 'can_tea_room': 10, 'rung4': 11, 'can_caff': 20}
+  week 3: arrest on the shopkeepers' word (5 case points)
+  week 4: arrest on the shopkeepers' word (6 case points)
+  week 5: arrest on the shopkeepers' word (9 case points)
+  week 5: handshake share 0.10 of the tea room £700 (book)
+  week 6: a brief on call, £50 a week from the book
+  week 7: took the empty unit's lease and let it on
+  week 9: bought DS Ellis £800 from the tin
+  week 10: handshake share 0.10 of the launderette £1,060 (book)
+tests: T1s fails none; T2s fails none; MP-02 5.0; GD-07 holds; worth at week 3 £539; lowest book £69; weeks a driver's half under £60: 0
+
+== hoarder: mix's income, buys nothing past running costs
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |     142 |     142 |    142 |    186 | 24/110 |  0 | 2 | 1 | 0
+   2 |      0 |     319 |     319 |    177 |    430 | 60/147 |  0 | 3 | 2 | 0
+   3 |     90 |     439 |     529 |    120 |    431 | 0/140 |  1 | 3 | 2 | 0
+   4 |    180 |     530 |     710 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+   5 |    270 |     621 |     891 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+   6 |    360 |     712 |   1,072 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+   7 |    450 |     803 |   1,253 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+   8 |    540 |     894 |   1,434 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+  10 |    720 |   1,077 |   1,797 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+  13 |    990 |   1,350 |   2,340 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+  16 |  1,260 |   1,623 |   2,883 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+  20 |  1,620 |   1,988 |   3,608 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+  26 |  2,160 |   2,535 |   4,695 |     91 |    431 | 0/140 |  1 | 3 | 2 | 0
+firsts: {}
+tests: T1s fails none; T2s fails none; MP-02 2.3; GD-07 holds; worth at week 3 £529; lowest book £142; weeks a driver's half under £60: 0
+
+== focused: mix's income, no shares, saves for the first whole business the bank will finance
+week | tin | book | worth | clean in | all income | wash/limit | holdings | cars | rung | case pts
+   1 |      0 |     142 |     142 |    142 |    186 | 24/110 |  0 | 2 | 1 | 0
+   2 |      0 |     274 |     274 |    177 |    430 | 60/147 |  0 | 3 | 2 | 0
+   3 |      0 |     394 |     394 |    210 |    431 | 90/140 |  1 | 4 | 2 | 0
+   4 |      0 |     598 |     598 |    294 |    612 | 90/176 |  1 | 5 | 2 | 0
+   5 |      0 |     922 |     922 |    324 |    735 | 65/150 |  1 | 5 | 2 | 0
+   6 |      0 |     196 |   1,246 |    324 |    735 | 65/150 |  1 | 5 | 2 | 0
+   7 |      0 |     521 |   1,571 |    324 |    735 | 65/150 |  1 | 5 | 2 | 0
+   8 |      0 |     765 |   1,824 |    334 |    779 | 65/222 |  2 | 5 | 3 | 0
+  10 |      0 |   1,433 |   2,511 |    334 |    779 | 65/222 |  2 | 5 | 3 | 0
+  13 |      0 |     501 |   3,541 |    334 |    779 | 65/222 |  2 | 5 | 3 | 0
+  16 |      0 |   1,638 |   4,758 |    379 |    884 | 65/362 |  3 | 5 | 3 | 0
+  20 |      0 |   3,154 |   6,381 |    379 |    884 | 65/362 |  3 | 5 | 3 | 0
+  26 |      0 |   1,062 |   8,789 |    347 |    912 | 65/362 |  4 | 5 | 3 | 0
+firsts: {'can_tea_room': 6, 'agreed': 6, 'keys': 8, 'rung3': 8, 'can_caff': 12, 'can_building': 24, 'freehold': 24}
+  week 6: agreed the tea room (whole) £7,000, paid £7,000: £1,050 down, £31 a week to the bank, keys week 8
+  week 12: agreed the caff (whole) £12,900, paid £12,900: £1,935 down, £57 a week to the bank, keys week 14
+  week 24: agreed freehold £13,000: £4,333 down, £31 a week
+tests: T1s fails none; T2s fails none; MP-02 4.0; GD-07 holds; worth at week 3 £394; lowest book £142; weeks a driver's half under £60: 0
+
+Greed check (EC-06), the fair round at £10 against the squeeze at £40, worth with position bought (Ellis's £800 counted once paid; plain worth in brackets), weeks 3 to 7, 13, 26:
+  week 3: fair £764 (£764), greedy £539 (£539) -> holds
+  week 4: fair £1,154 (£1,154), greedy £707 (£707) -> holds
+  week 5: fair £1,656 (£1,656), greedy £989 (£989) -> holds
+  week 6: fair £1,962 (£1,162), greedy £1,383 (£1,383) -> holds
+  week 7: fair £2,264 (£1,464), greedy £1,696 (£1,696) -> holds
+  week 13: fair £3,914 (£3,114), greedy £3,195 (£2,395) -> holds
+  week 26: fair £7,329 (£6,529), greedy £5,477 (£4,677) -> holds
+  greedy at week 7: 6 shops refused and told, 0 shut, case points 11
+
+Focused builder: first deal week 6, keys week 8 (Act II is weeks 2 to 6)
+Off-map check (2.7.12), like for like, a caff held whole, before its share of matters (the same on and off): on the map £101.40 a week (margin £105 less expected rival hits £3.60); off the map £94.50 (less its man's unwatched skim £10.50); on the same price -> holds: the off-map skim is larger than the on-map hit risk
+  the builder holds 1 off-map business(es) by week 26; off-map net £431 over its weeks
+
+T3 (not computed by this model, M-03; the design's effort table): middle £190 an hour, top lift to a fence (mid) £322 against twice the middle £380
+
+Noisy runs: 300 seeds a style (1000 to 1299), takings and night money within 15% either way, rival hits drawn
+   honest: first deal median 14.0 (10th-90th 13-15; 99 never), inside Act II 0/300; worth w7 908-1,197, w26 6,156-6,954; T1s fail 0, T2s fail 0, book below nothing 0, GD-07 fails 0
+racketeer: first deal median 18.0 (10th-90th 16-99; 99 never), inside Act II 0/300; worth w7 1,301-1,622, w26 5,102-7,257; T1s fail 0, T2s fail 0, book below nothing 0, GD-07 fails 0
+      mix: first deal median 11.0 (10th-90th 10-12; 99 never), inside Act II 0/300; worth w7 1,340-1,634, w26 8,015-8,972; T1s fail 0, T2s fail 0, book below nothing 0, GD-07 fails 0
+     lazy: first deal median never (10th-90th 99-99; 99 never), inside Act II 0/300; worth w7 -45-30, w26 -256--103; T1s fail 300, T2s fail 0, book below nothing 300, GD-07 fails 0
+  builder: first deal median 12.0 (10th-90th 12-13; 99 never), inside Act II 0/300; worth w7 1,320-1,537, w26 9,528-10,607; T1s fail 0, T2s fail 0, book below nothing 0, GD-07 fails 0
+   greedy: first deal median 99.0 (10th-90th 21-99; 99 never), inside Act II 0/300; worth w7 1,447-1,954, w26 4,228-5,782; T1s fail 0, T2s fail 0, book below nothing 1, GD-07 fails 0
+  hoarder: first deal median never (10th-90th 99-99; 99 never), inside Act II 0/300; worth w7 1,145-1,356, w26 4,455-4,918; T1s fail 0, T2s fail 0, book below nothing 0, GD-07 fails 0
+  focused: first deal median 6.0 (10th-90th 6-6; 99 never), inside Act II 278/300; worth w7 1,414-1,723, w26 8,398-9,159; T1s fail 0, T2s fail 0, book below nothing 0, GD-07 fails 0
+Greed check, runs where the greedy is worth at least the fair round: week 5 5/300, week 7 5/300, week 13 0/300, week 26 11/300; on plain worth (Ellis's price not counted): week 7 262/300, week 8 157/300, week 10 32/300, week 13 0/300, week 26 11/300

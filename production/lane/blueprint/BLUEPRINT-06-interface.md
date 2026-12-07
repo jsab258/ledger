@@ -120,7 +120,7 @@ Frank's notebook of people and events: the one place he sees where he stands.
 
 ### 6.2.4 Money in words
 
-- How it works: Money is said in words, for example 'Thirty-one pounds in your pocket. The tin has about forty. Rent, eighteen, Friday. Darren still owes twelve.' He always knows what he has and what is owed by Friday; Frank starts with 23.50 and the rent is 18 each Friday. A week of Frank's own fares pays it; doing nothing misses it.
+- How it works: Money is said in words, for example 'Thirty-one pounds in your pocket. The tin has about forty. Rent, forty-five, Friday. Darren still owes twelve.' He always knows what he has and what is owed by Friday; Frank starts with 23.50 and the rent is 45 each Friday, paid to the landlord's agent at the counter; in week one the tin has already found 27 of it, so what is owed by that Friday is the 18 that is short ('Eighteen pound by Friday') (his pick of 2 Dec, story round P1 A, replacing 18 each Friday). A week of Frank's own fares pays it; doing nothing misses it.
 - Standard: ER-MONEY-02 Test: H: asked what he has
 - Source: DESIGN §9 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §9, §10 ER-MONEY-02; DESCRIPTION-2 §20; DEFINITIONS-2026-11-21 §G8; CLOUD-FIGURES-2026-11-21 B1
 - Status: decided. Coverage row: 6.2.4. Conflicts settled: C-121.

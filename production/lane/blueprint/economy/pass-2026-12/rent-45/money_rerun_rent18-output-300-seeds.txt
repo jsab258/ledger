@@ -1,0 +1,178 @@
+Rent rule: £18 every Friday; week one the book pays £18 (the tin has found £0)
+LEDGER money re-run (tuned), car takings x1.0
+Prices: launderette £10,600, caff £11,700, chip shop £13,800, tea room £7,000, unit freehold £13,000, block £36,000, house £20,000, other firm £15,000
+
+== honest: economy design: fares, gentle debts, cars on terms, fronts bought clean; no night money after the debts
+week | dirty (tin) | clean (book) | worth | clean in | all income | wash/limit | holdings | cars | rung
+   1 |           0 |          132 |    132 |      132 |        190 | 74/222 |        0 |    2 | 1
+   2 |           0 |          178 |    178 |      136 |        375 | 50/370 |        0 |    3 | 2
+   3 |           0 |          194 |    194 |      150 |        345 | 0/346 |        0 |    4 | 2
+   4 |           0 |          372 |    372 |      268 |        530 | 0/494 |        0 |    5 | 2
+   5 |           0 |          226 |    696 |      324 |        655 | 0/594 |        1 |    5 | 2
+   6 |           0 |          445 |    915 |      319 |        678 | 0/654 |        3 |    5 | 2
+   7 |           0 |          763 |  1,233 |      317 |        708 | 0/654 |        3 |    5 | 2
+   8 |           0 |        1,080 |  1,550 |      317 |        708 | 0/654 |        3 |    5 | 2
+  10 |           0 |        1,714 |  2,184 |      317 |        708 | 0/654 |        3 |    5 | 2
+  13 |           0 |          326 |  3,136 |      317 |        708 | 0/654 |        4 |    5 | 2
+  16 |           0 |        1,383 |  4,215 |      352 |        814 | 0/842 |        4 |    5 | 2
+  20 |           0 |        2,793 |  5,655 |      352 |        814 | 0/842 |        4 |    5 | 2
+  26 |           0 |          597 |  7,841 |      375 |        814 | 0/842 |        3 |    5 | 2
+firsts: {'can_lease': 1, 'can_share': 5, 'share': 5, 'lease': 6, 'can_shop_small': 10, 'can_shop_caff': 13, 'shop': 13, 'can_building': 25, 'building': 25}
+  week 5: written share 0.25 of the launderette £470 (book)
+  week 6: took the empty unit's lease (£100 down, £25 a week) and let it on at £30
+  week 13: bought the caff (business, leasehold) £11700, paid £11700: £2340 down, £41 a week to the bank
+  week 25: bought the empty unit's freehold £13,000: £4333 down, £31 a week
+trouble a week at week 7 / 13 / 26: £36 / £36 / £36; loans outstanding at week 26 £17,926; weeks counted over the limit 0
+tests: T1 fails none; T2 fails none; idle at week 26 = 0.7 weeks of income; MP-02 ratio 3.6
+
+== racketeer: economy design: every lever, Ellis bought, handshake shares
+week | dirty (tin) | clean (book) | worth | clean in | all income | wash/limit | holdings | cars | rung
+   1 |          20 |          236 |    256 |      281 |        350 | 222/222 |        0 |    2 | 1
+   2 |           0 |          584 |    584 |      438 |        675 | 352/370 |        0 |    3 | 2
+   3 |           0 |          470 |    940 |      446 |        665 | 295/346 |        2 |    4 | 2
+   4 |         318 |           90 |  1,404 |      235 |        874 | 0/554 |        3 |    5 | 2
+   5 |         708 |          379 |  2,082 |      289 |      1,070 | 0/536 |        3 |    5 | 3
+   6 |           0 |          726 |  1,721 |      537 |      1,190 | 298/714 |        5 |    5 | 4
+   7 |           0 |        1,217 |  2,212 |      491 |      1,210 | 280/714 |        5 |    5 | 4
+   8 |           0 |        1,705 |  2,700 |      488 |      1,207 | 277/714 |        5 |    5 | 4
+  10 |           0 |        2,673 |  3,668 |      483 |      1,201 | 271/714 |        5 |    5 | 4
+  13 |           0 |        3,925 |  4,920 |      415 |      1,133 | 203/714 |        5 |    5 | 4
+  16 |           0 |        5,033 |  6,028 |      347 |      1,066 | 136/714 |        5 |    5 | 4
+  20 |           0 |           99 | 10,264 |      470 |      1,233 | 67/1,050 |        6 |    5 | 4
+  26 |           0 |        2,660 | 12,891 |      422 |      1,217 | 30/1,178 |        6 |    5 | 4
+firsts: {'can_lease': 1, 'can_share': 2, 'share': 3, 'rung3': 5, 'rung4': 6, 'lease': 6, 'can_shop_small': 8, 'can_shop_caff': 9, 'can_building': 15, 'can_house': 17, 'other_firm': 17, 'shop': 20}
+  week 3: handshake share 0.25 of the launderette £470 (tin_or_book)
+  week 4: handshake share 0.25 of the caff £525 (tin_or_book)
+  week 5: a brief on call, £50 a week from the book
+  week 6: bought DS Ellis £800 from the tin
+  week 6: took the empty unit's lease and let it on
+  week 17: bought the other cab firm £15000: £5000 down, £41 a week
+  week 20: bought the caff (business, leasehold) £11700 (his 0.25 share credited), paid £8775: £1755 down, £31 a week to the bank
+trouble a week at week 7 / 13 / 26: £68 / £68 / £72; loans outstanding at week 26 £16,939; weeks counted over the limit 0
+tests: T1 fails none; T2 fails none; idle at week 26 = 2.2 weeks of income; MP-02 ratio 3.4
+
+== mix: economy design: the firm, two runs, a four-shop round, a case of tobacco, a little lending
+week | dirty (tin) | clean (book) | worth | clean in | all income | wash/limit | holdings | cars | rung
+   1 |           0 |          180 |    180 |      180 |        230 | 122/222 |        0 |    2 | 1
+   2 |           0 |          310 |    310 |      264 |        495 | 178/370 |        0 |    3 | 2
+   3 |           0 |          480 |    480 |      260 |        455 | 110/346 |        1 |    4 | 2
+   4 |           0 |          269 |    739 |      349 |        640 | 110/494 |        2 |    5 | 2
+   5 |           0 |          505 |    975 |      426 |        788 | 110/490 |        4 |    5 | 3
+   6 |           0 |          903 |  1,373 |      399 |        818 | 110/490 |        4 |    5 | 3
+   7 |           0 |        1,302 |  1,772 |      399 |        818 | 110/490 |        4 |    5 | 3
+   8 |           0 |        1,700 |  2,170 |      399 |        818 | 110/490 |        4 |    5 | 3
+  10 |           0 |          158 |  2,968 |      399 |        818 | 110/490 |        5 |    5 | 3
+  13 |           0 |        1,534 |  4,367 |      459 |        924 | 110/842 |        5 |    5 | 3
+  16 |           0 |        2,911 |  5,766 |      459 |        924 | 110/842 |        5 |    5 | 3
+  20 |           0 |          413 |  7,631 |      459 |        924 | 110/842 |        4 |    5 | 3
+  26 |           0 |        3,150 | 10,433 |      456 |        924 | 110/842 |        4 |    5 | 3
+firsts: {'can_lease': 1, 'can_share': 3, 'share': 4, 'rung3': 5, 'lease': 5, 'can_shop_small': 8, 'can_shop_caff': 10, 'shop': 10, 'can_building': 20, 'building': 20}
+  week 4: written share 0.25 of the launderette £470 (book)
+  week 5: took the empty unit's lease and let it on
+  week 10: bought the caff (business, leasehold) £11700, paid £11700: £2340 down, £41 a week to the bank
+  week 20: bought the empty unit's freehold £13,000: £4333 down, £31 a week
+trouble a week at week 7 / 13 / 26: £64 / £68 / £64; loans outstanding at week 26 £17,887; weeks counted over the limit 0
+tests: T1 fails none; T2 fails none; idle at week 26 = 3.4 weeks of income; MP-02 ratio 3.6
+
+== lazy: economy design (GD-07): four or five fares a week, nothing else
+week | dirty (tin) | clean (book) | worth | clean in | all income | wash/limit | holdings | cars | rung
+   1 |           0 |           43 |     43 |       43 |        144 | 24/185 |        0 |    2 | 1
+   2 |           0 |           63 |     63 |       20 |        144 | 0/185 |        0 |    2 | 2
+   3 |           0 |           83 |     83 |       20 |        144 | 0/185 |        0 |    2 | 2
+   4 |           0 |          103 |    103 |       20 |        144 | 0/185 |        0 |    2 | 2
+   5 |           0 |          123 |    123 |       20 |        144 | 0/185 |        0 |    2 | 2
+   6 |           0 |          143 |    143 |       20 |        144 | 0/185 |        0 |    2 | 2
+   7 |           0 |          163 |    163 |       20 |        144 | 0/185 |        0 |    2 | 2
+   8 |           0 |          183 |    183 |       20 |        144 | 0/185 |        0 |    2 | 2
+  10 |           0 |          178 |    178 |       20 |        144 | 0/185 |        0 |    2 | 2
+  13 |           0 |          237 |    237 |       20 |        144 | 0/185 |        0 |    2 | 2
+  16 |           0 |          297 |    297 |       20 |        144 | 0/185 |        0 |    2 | 2
+  20 |           0 |          376 |    376 |       20 |        144 | 0/185 |        0 |    2 | 2
+  26 |           0 |          496 |    496 |       20 |        144 | 0/185 |        0 |    2 | 2
+firsts: {'can_lease': 4, 'can_share': 25}
+trouble a week at week 7 / 13 / 26: £0 / £0 / £0; loans outstanding at week 26 £0; weeks counted over the limit 0
+tests: T1 fails none; T2 fails none; idle at week 26 = 3.4 weeks of income; MP-02 ratio 1.0
+
+== builder: chaos test's patient player: mix's income, every pound into fronts, the count taken in full
+week | dirty (tin) | clean (book) | worth | clean in | all income | wash/limit | holdings | cars | rung
+   1 |           0 |          180 |    180 |      180 |        230 | 122/222 |        0 |    2 | 1
+   2 |           0 |          290 |    290 |      244 |        475 | 158/370 |        0 |    3 | 2
+   3 |           0 |          440 |    440 |      240 |        435 | 90/346 |        1 |    4 | 2
+   4 |           0 |          209 |    679 |      329 |        620 | 90/494 |        2 |    5 | 2
+   5 |           0 |          425 |    895 |      406 |        768 | 90/490 |        4 |    5 | 3
+   6 |           0 |          803 |  1,273 |      379 |        798 | 90/490 |        4 |    5 | 3
+   7 |           0 |          132 |  1,652 |      379 |        798 | 90/490 |        5 |    5 | 3
+   8 |           0 |          559 |  2,079 |      428 |        851 | 90/561 |        5 |    5 | 3
+  10 |           0 |          244 |  7,734 |      428 |        851 | 90/561 |        5 |    5 | 3
+  13 |           0 |        1,623 |  9,124 |      459 |        904 | 90/842 |        5 |    5 | 3
+  16 |           0 |        1,496 | 12,789 |      502 |        974 | 90/950 |        5 |    5 | 3
+  20 |           0 |        3,504 | 14,832 |      502 |        974 | 90/950 |        5 |    5 | 3
+  26 |           0 |        2,172 | 17,899 |      499 |        974 | 90/950 |        4 |    5 | 3
+firsts: {'can_lease': 1, 'can_share': 3, 'share': 4, 'rung3': 5, 'lease': 5, 'can_shop_caff': 10, 'shop': 10, 'can_shop_small': 13, 'can_building': 22, 'building': 22}
+  week 4: written share 0.25 of the launderette £470 (book)
+  week 5: took the empty unit's lease (£100 down, £25 a week) and let it on at £30
+  week 7: written share 0.50 of the caff £1050 (book)
+  week 10: bought the caff (business, leasehold) £11700 (his 0.50 share credited), paid £5850: £1170 down, £21 a week to the bank
+  week 14: bought the launderette (business, leasehold) £10600 (his 0.25 share credited), paid £7950: £1590 down, £28 a week to the bank
+  week 22: bought the empty unit's freehold £13,000: £4333 down, £31 a week
+trouble a week at week 7 / 13 / 26: £64 / £68 / £64; loans outstanding at week 26 £19,573; weeks counted over the limit 0
+tests: T1 fails none; T2 fails none; idle at week 26 = 2.2 weeks of income; MP-02 ratio 3.5
+
+== greedy: chaos test's greedy exploiter: the round squeezed at £30 a shop, the count pushed
+week | dirty (tin) | clean (book) | worth | clean in | all income | wash/limit | holdings | cars | rung
+   1 |           0 |          256 |    256 |      300 |        350 | 242/222 |        0 |    2 | 1
+   2 |           0 |          584 |    584 |      419 |        675 | 333/370 |        0 |    3 | 2
+   3 |           0 |          590 |  1,060 |      566 |        785 | 415/346 |        2 |    4 | 2
+   4 |         438 |          210 |  1,644 |      235 |        994 | 0/554 |        3 |    5 | 2
+   5 |           0 |          412 |  1,407 |      392 |      1,145 | 103/714 |        5 |    5 | 3
+   6 |           0 |          624 |  1,619 |      212 |      1,250 | 0/714 |        5 |    5 | 4
+   7 |           0 |        1,055 |  2,050 |      431 |      1,150 | 220/714 |        5 |    5 | 4
+   8 |           0 |        1,483 |  2,478 |      428 |      1,147 | 217/714 |        5 |    5 | 4
+  10 |           0 |        2,117 |  3,112 |      423 |      1,141 | 211/714 |        5 |    5 | 4
+  13 |           0 |        3,189 |  4,184 |      355 |      1,073 | 143/714 |        5 |    5 | 4
+  16 |           0 |        4,118 |  5,113 |      287 |      1,006 | 76/714 |        5 |    5 | 4
+  20 |           0 |          125 |  6,120 |      219 |        937 | 7/714 |        6 |    5 | 4
+  26 |           0 |          617 | 10,804 |      393 |      1,157 | 0/1,178 |        6 |    5 | 4
+firsts: {'can_lease': 1, 'can_share': 2, 'share': 3, 'rung3': 5, 'lease': 5, 'rung4': 6, 'can_shop_small': 8, 'can_shop_caff': 10, 'can_building': 17, 'can_house': 20, 'other_firm': 20, 'shop': 25}
+  week 3: handshake share 0.25 of the launderette £470 (tin_or_book)
+  week 4: handshake share 0.25 of the caff £525 (tin_or_book)
+  week 5: bought DS Ellis £800 from the tin
+  week 5: took the empty unit's lease and let it on
+  week 5: a brief on call, £50 a week from the book
+  week 20: bought the other cab firm £15000: £5000 down, £41 a week
+  week 25: bought the caff (business, leasehold) £11700 (his 0.25 share credited), paid £8775: £1755 down, £31 a week to the bank
+trouble a week at week 7 / 13 / 26: £68 / £68 / £72; loans outstanding at week 26 £16,983; weeks counted over the limit 2
+tests: T1 fails none; T2 fails none; idle at week 26 = 0.5 weeks of income; MP-02 ratio 3.6
+
+== hoarder: chaos test's hoarder: mix's income, buys nothing past running costs
+week | dirty (tin) | clean (book) | worth | clean in | all income | wash/limit | holdings | cars | rung
+   1 |           0 |          180 |    180 |      180 |        230 | 122/222 |        0 |    2 | 1
+   2 |           0 |          354 |    354 |      264 |        495 | 178/370 |        0 |    3 | 2
+   3 |         110 |          505 |    615 |      150 |        455 | 0/346 |        1 |    3 | 2
+   4 |         220 |          627 |    847 |      122 |        455 | 0/346 |        1 |    3 | 2
+   5 |         330 |          749 |  1,079 |      122 |        455 | 0/346 |        1 |    3 | 2
+   6 |         440 |          871 |  1,311 |      122 |        455 | 0/346 |        1 |    3 | 2
+   7 |         550 |          993 |  1,543 |      122 |        455 | 0/346 |        1 |    3 | 2
+   8 |         660 |        1,114 |  1,774 |      122 |        455 | 0/346 |        1 |    3 | 2
+  10 |         880 |        1,358 |  2,238 |      122 |        455 | 0/346 |        1 |    3 | 2
+  13 |       1,210 |        1,724 |  2,934 |      122 |        455 | 0/346 |        1 |    3 | 2
+  16 |       1,540 |        2,090 |  3,630 |      122 |        455 | 0/346 |        1 |    3 | 2
+  20 |       1,980 |        2,577 |  4,557 |      122 |        455 | 0/346 |        1 |    3 | 2
+  26 |       2,640 |        3,309 |  5,949 |      122 |        455 | 0/346 |        1 |    3 | 2
+firsts: {'can_lease': 1, 'can_share': 3, 'can_shop_small': 11}
+trouble a week at week 7 / 13 / 26: £29 / £29 / £29; loans outstanding at week 26 £0; weeks counted over the limit 0
+tests: T1 fails none; T2 fails none; idle at week 26 = 13.1 weeks of income; MP-02 ratio 2.0
+
+Greed check (EC-06): worth at week 7 fair 2,212 vs greedy 2,050; week 13 4,920 vs 4,184; week 26 12,891 vs 10,804
+
+T3 routes £/hour: {'fares': 55, 'loans (mid)': 61, 'protection round (fair)': 180, 'landing run': 200, 'tobacco': 240, 'lift to a fence (mid)': 322}; middle 190; top lift to a fence (mid) 322 -> pass (limit 380)
+T3 with the greedy round at £30 (while it lasts): top protection round (squeezed £30) 500 vs limit 400 -> FAIL
+
+Noisy runs: 300 seeds a style, takings and night money within 15% either way, rival hits drawn
+   honest: first week a shop is affordable, median 10.0 (10th-90th 9-10; 99 = never); cash at week 7 596-885; at week 26 231-1,177; runs failing T1 0, T2 0
+racketeer: first week a shop is affordable, median 8.0 (10th-90th 8-8; 99 = never); cash at week 7 1,017-1,405; at week 26 2,049-3,252; runs failing T1 0, T2 0
+      mix: first week a shop is affordable, median 8.0 (10th-90th 7-8; 99 = never); cash at week 7 1,130-1,462; at week 26 2,712-3,549; runs failing T1 0, T2 0
+     lazy: first week a shop is affordable, median never (10th-90th 99-99; 99 = never); cash at week 7 119-187; at week 26 417-566; runs failing T1 0, T2 0
+  builder: first week a shop is affordable, median 10.0 (10th-90th 10-11; 99 = never); cash at week 7 82-1,007; at week 26 1,518-2,556; runs failing T1 0, T2 0
+   greedy: first week a shop is affordable, median 8.0 (10th-90th 8-9; 99 = never); cash at week 7 876-1,262; at week 26 274-1,607; runs failing T1 0, T2 0
+  hoarder: first week a shop is affordable, median 11.0 (10th-90th 10-12; 99 = never); cash at week 7 1,434-1,635; at week 26 5,718-6,162; runs failing T1 0, T2 0

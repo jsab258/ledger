@@ -342,7 +342,7 @@ Few and chosen, each a person with something going on, feeding the crime; never 
 - Prep: NUMBERS-RUN M1, M2, P4: put at least 7 of the playthrough's fares in week one (S07's day shift has 6); cap offered fares at 80 (FIT F20's 55 to 110 would repeat up to 30 rides, Kevin and Terry take the rest off screen); the clean-only player sinks at low fares and needs wants of his own (third car on terms, flat arrears, decent jacket).
 - Prep: INVENTORY section 2: 40 fare people with 80 rides, about 240 fare talk lines and about 160 pick-up and way calls for Pauline's radio; the prototype has 14 rides (7 named people) and 24 fare lines.
 - Data (run 5): exact values in production/lane/blueprint/data/fares.json (data build wave 2, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
-- Economy (24 Nov, section 6, EC-01; his ruling): At least 7 fares offered in week one; a fares-only player pays Friday's £18 from fares alone. A fare worth £1.30 (a London per-mile rate read as a whole fare) breaks the honest and mix players (design section 7, F1).
+- Economy (24 Nov, section 6, EC-01; his ruling): At least 7 fares offered in week one; a fares-only player pays Friday's rent from fares alone (from 7 Dec: week one's £18 short and £45 a week after; his pick of 2 Dec, story round P1 A). A fare worth £1.30 (a London per-mile rate read as a whole fare) breaks the honest and mix players (design section 7, F1).
 
 ### FIT-F20 Which fares carry a wrinkle (every one after the first)
 

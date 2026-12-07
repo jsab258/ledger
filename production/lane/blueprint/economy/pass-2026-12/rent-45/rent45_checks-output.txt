@@ -1,0 +1,62 @@
+== 1. ER-MONEY-03, both opening weeks, scripted (economy pass figures)
+Frank's own fares in each Act I week: 18 rides at the mean £3.20 = £57.65 (£49.00 after his fuel); week one's ruled least, 7 fares at £2.50 to £3.50 = £17.50 to £24.50
+Doing nothing: the drivers' half less cars and office leaves the book £24.10 a week before rent (money_rerun £26.00); Frank's pocket at the start £23.50
+-- old: £18 every Friday: due week 1 £18, week 2 £18
+   week 1: fares alone PAY it (£49.00 after fuel, £+31.00); fares needed at £2.50 / £3.20 / £3.50: 8 / 6 / 6 (after fuel 9 / 7 / 7)
+   week 2: fares alone PAY it (£49.00 after fuel, £+31.00); fares needed at £2.50 / £3.20 / £3.50: 8 / 6 / 6 (after fuel 9 / 7 / 7)
+   doing nothing, weeks 1/2/3 (the book alone): paid / paid / paid; with his £23.50 put through the count: paid / paid / paid; the book's week after rent: £+6.10 then £+6.10
+-- new: £45, tin found £27: due week 1 £18, week 2 £45
+   week 1: fares alone PAY it (£49.00 after fuel, £+31.00); fares needed at £2.50 / £3.20 / £3.50: 8 / 6 / 6 (after fuel 9 / 7 / 7)
+   week 2: fares alone PAY it (£49.00 after fuel, £+4.00); fares needed at £2.50 / £3.20 / £3.50: 18 / 15 / 13 (after fuel 22 / 17 / 16)
+   doing nothing, weeks 1/2/3 (the book alone): paid / missed / missed; with his £23.50 put through the count: paid / paid / missed; the book's week after rent: £+6.10 then £-20.90
+
+== 2 and 3. Weekly balance by style, deterministic (book week before the count / clean week after it / worth)
+-- economy_pass (run of record)
+   old: £18 every Friday
+   style     | w1  book/clean/worth | w2  book/clean/worth | w3  book/clean/worth | w6  book/clean/worth | w7  book/clean/worth | w13 book/clean/worth | w26 book/clean/worth | lowest book (week) | first week below nothing
+   honest    |  +105/ +129/   129 |  +131/ +131/   215 |  +147/ +147/   272 |  +288/ +288/   917 |  +288/ +288/ 1,205 |  +294/ +294/ 2,966 |  +319/ +319/ 7,273 | £129 (w1) | never
+   racketeer |  +118/ +142/   142 |  +144/ +291/   476 |  +147/ +286/   818 |  +283/ +475/ 1,297 |  +206/ +329/ 1,626 |  +202/ +272/ 3,469 |  +307/ +307/ 7,517 | £138 (w16) | never
+   mix       |  +118/ +142/   142 |  +144/ +224/   321 |  +147/ +257/   488 |  +287/ +372/ 1,293 |  +260/ +345/ 1,638 |  +310/ +395/ 3,839 |  +307/ +392/ 9,211 | £39 (w4) | never
+   lazy      |   +18/  +42/    42 |   +18/  +18/    60 |   +18/  +18/    79 |   +18/  +18/   134 |   +18/  +18/   152 |   +18/  +18/   217 |   +18/  +18/   456 | £42 (w1) | never
+   builder   |  +118/ +142/   142 |  +144/ +204/   301 |  +147/ +237/   448 |  +287/ +352/ 1,292 |  +287/ +352/ 1,544 |  +389/ +454/ 3,999 |  +504/ +569/11,058 | £57 (w11) | never
+   greedy    |  +118/ +142/   142 |  +144/ +291/   476 |  +147/ +251/   593 |  +283/ +283/ 1,518 |  +233/ +233/ 1,858 |  +202/ +212/ 2,750 |  +282/ +282/ 6,210 | £59 (w9) | never
+   hoarder   |  +118/ +142/   142 |  +144/ +204/   346 |  +147/ +147/   583 |  +118/ +118/ 1,207 |  +118/ +118/ 1,415 |  +118/ +118/ 2,664 |  +118/ +118/ 5,370 | £142 (w1) | never
+   focused   |  +118/ +142/   142 |  +144/ +204/   301 |  +147/ +237/   448 |  +286/ +351/ 1,381 |  +286/ +351/ 1,733 |  +341/ +406/ 3,927 |  +309/ +374/ 9,469 | £102 (w11) | never
+   new: £45, tin found £27
+   style     | w1  book/clean/worth | w2  book/clean/worth | w3  book/clean/worth | w6  book/clean/worth | w7  book/clean/worth | w13 book/clean/worth | w26 book/clean/worth | lowest book (week) | first week below nothing
+   honest    |  +105/ +129/   129 |  +104/ +104/   188 |  +120/ +120/   218 |  +261/ +261/   809 |  +261/ +261/ 1,070 |  +267/ +267/ 2,663 |  +292/ +292/ 6,578 | £115 (w14) | never
+   racketeer |  +118/ +142/   142 |  +117/ +264/   449 |  +120/ +259/   764 |  +256/ +448/ 1,162 |  +179/ +302/ 1,464 |  +175/ +245/ 3,114 |  +280/ +280/ 6,529 | £52 (w18) | never
+   mix       |  +118/ +142/   142 |  +117/ +197/   294 |  +120/ +230/   434 |  +260/ +345/ 1,157 |  +233/ +318/ 1,475 |  +283/ +368/ 3,449 |  +280/ +365/ 8,469 | £142 (w1) | never
+   lazy      |   +18/  +42/    42 |    -9/   -9/    33 |    -9/   -9/    25 |    -9/   -9/    -1 |    -9/   -9/   -10 |    -9/   -9/   -62 |    -9/   -9/  -174 | £-174 (w26) | 6
+   builder   |  +118/ +142/   142 |  +117/ +177/   274 |  +120/ +210/   394 |  +260/ +325/ 1,157 |  +260/ +325/ 1,482 |  +326/ +391/ 3,558 |  +444/ +509/10,042 | £56 (w25) | never
+   greedy    |  +118/ +142/   142 |  +117/ +264/   449 |  +120/ +224/   539 |  +256/ +256/ 1,383 |  +206/ +206/ 1,696 |  +175/ +185/ 2,395 |  +175/ +175/ 4,677 | £69 (w10) | never
+   hoarder   |  +118/ +142/   142 |  +117/ +177/   319 |  +120/ +120/   529 |   +91/  +91/ 1,072 |   +91/  +91/ 1,253 |   +91/  +91/ 2,340 |   +91/  +91/ 4,695 | £142 (w1) | never
+   focused   |  +118/ +142/   142 |  +117/ +177/   274 |  +120/ +210/   394 |  +259/ +324/ 1,246 |  +259/ +324/ 1,571 |  +269/ +334/ 3,541 |  +282/ +347/ 8,789 | £142 (w1) | never
+-- money_rerun (29 Nov)
+   old: £18 every Friday
+   style     | w1  book/clean/worth | w2  book/clean/worth | w3  book/clean/worth | w6  book/clean/worth | w7  book/clean/worth | w13 book/clean/worth | w26 book/clean/worth | lowest book (week) | first week below nothing
+   honest    |   +59/ +132/   132 |   +86/ +136/   178 |  +150/ +150/   194 |  +319/ +319/   915 |  +317/ +317/ 1,233 |  +317/ +317/ 3,136 |  +375/ +375/ 7,841 | £132 (w1) | never
+   racketeer |   +59/ +281/   256 |   +86/ +438/   584 |  +150/ +446/   940 |  +239/ +537/ 1,721 |  +212/ +491/ 2,212 |  +212/ +415/ 4,920 |  +393/ +422/12,891 | £90 (w4) | never
+   mix       |   +59/ +180/   180 |   +86/ +264/   310 |  +150/ +260/   480 |  +289/ +399/ 1,373 |  +289/ +399/ 1,772 |  +349/ +459/ 4,367 |  +346/ +456/10,433 | £158 (w10) | never
+   lazy      |   +20/  +43/    43 |   +20/  +20/    63 |   +20/  +20/    83 |   +20/  +20/   143 |   +20/  +20/   163 |   +20/  +20/   237 |   +20/  +20/   496 | £43 (w1) | never
+   builder   |   +59/ +180/   180 |   +86/ +244/   290 |  +150/ +240/   440 |  +289/ +379/ 1,273 |  +289/ +379/ 1,652 |  +369/ +459/ 9,124 |  +409/ +499/17,899 | £132 (w7) | never
+   greedy    |   +59/ +300/   256 |   +86/ +419/   584 |  +150/ +566/ 1,060 |  +212/ +212/ 1,619 |  +212/ +431/ 2,050 |  +212/ +355/ 4,184 |  +393/ +393/10,804 | £125 (w20) | never
+   hoarder   |   +59/ +180/   180 |   +86/ +264/   354 |  +150/ +150/   615 |  +122/ +122/ 1,311 |  +122/ +122/ 1,543 |  +122/ +122/ 2,934 |  +122/ +122/ 5,949 | £180 (w1) | never
+   new: £45, tin found £27
+   style     | w1  book/clean/worth | w2  book/clean/worth | w3  book/clean/worth | w6  book/clean/worth | w7  book/clean/worth | w13 book/clean/worth | w26 book/clean/worth | lowest book (week) | first week below nothing
+   honest    |   +59/ +132/   132 |   +59/ +109/   152 |  +124/ +124/   140 |  +292/ +292/   780 |  +290/ +290/ 1,071 |  +290/ +290/ 2,812 |  +325/ +325/ 7,098 | £118 (w5) | never
+   racketeer |   +59/ +281/   256 |   +59/ +412/   558 |  +124/ +418/   886 |  +262/ +533/ 1,613 |  +184/ +464/ 2,077 |  +184/ +388/ 4,623 |  +366/ +395/12,024 | £185 (w5) | never
+   mix       |   +59/ +180/   180 |   +59/ +237/   282 |  +124/ +234/   426 |  +289/ +399/ 1,266 |  +262/ +372/ 1,637 |  +322/ +432/ 4,002 |  +319/ +429/ 9,717 | £180 (w1) | never
+   lazy      |   +20/  +43/    43 |    -7/   -7/    36 |    -7/   -7/    29 |    -7/   -7/     8 |    -7/   -7/     1 |    -7/   -7/   -42 |    -7/   -7/  -134 | £-134 (w26) | 8
+   builder   |   +59/ +180/   180 |   +59/ +217/   262 |  +124/ +214/   386 |  +262/ +352/ 1,138 |  +262/ +352/ 1,490 |  +342/ +432/ 8,715 |  +382/ +472/17,139 | £60 (w14) | never
+   greedy    |   +59/ +300/   256 |   +59/ +392/   558 |  +124/ +538/ 1,006 |  +212/ +212/ 1,511 |  +184/ +404/ 1,915 |  +184/ +328/ 3,887 |  +376/ +376/ 7,339 | £129 (w4) | never
+   hoarder   |   +59/ +180/   180 |   +59/ +237/   328 |  +124/ +124/   561 |   +95/  +95/ 1,176 |   +95/  +95/ 1,381 |   +95/  +95/ 2,610 |   +95/  +95/ 5,274 | £180 (w1) | never
+
+== Noisy (economy_pass, 300 seeds, 15% either way): the lazy and greedy books
+   old: £18 every Friday, lazy: runs with the book below nothing 0/300; lowest book 10th-90th £27 to £56; never below nothing
+   old: £18 every Friday, greedy: runs with the book below nothing 0/300; lowest book 10th-90th £42 to £140; never below nothing
+   old: £18 every Friday, honest: runs with the book below nothing 0/300; lowest book 10th-90th £56 to £135; never below nothing
+   new: £45, tin found £27, lazy: runs with the book below nothing 300/300; lowest book 10th-90th £-257 to £-108; first week below nothing median 6 (10th-90th 3-11)
+   new: £45, tin found £27, greedy: runs with the book below nothing 1/300; lowest book 10th-90th £39 to £141; first week below nothing median 22 (10th-90th 22-22)
+   new: £45, tin found £27, honest: runs with the book below nothing 0/300; lowest book 10th-90th £55 to £134; never below nothing
+

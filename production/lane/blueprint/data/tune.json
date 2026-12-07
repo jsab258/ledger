@@ -5400,14 +5400,25 @@
   },
   {
    "key": "econ.rent_pounds",
-   "value": 18,
+   "value": 45,
    "unit": "pounds",
    "group": "econ",
-   "src": "economy; sec 2; EC-01",
+   "src": "his pick of 2 Dec, story round P1 A (STORY-ROUND-2026-12.md 5); 2.7.4; economy; sec 2; EC-01",
    "basis": "none",
    "chosen": false,
    "status": "ref",
-   "note": "Each Friday, every 7 game days (5.6 real h). Value held by the economy design; referenced, not set here."
+   "note": "Office and flat, paid to the landlord's agent at the counter each Friday, every 7 game days (5.6 real h). Was 18 (his ruling of 24 Nov) until his pick of 2 Dec. In week one the tin has already found econ.rent_week1_tin_found_pounds, so the first Friday asks only the 18 that is short; from week two the full rent. Value held by the blueprint (2.7.4); referenced, not set here."
+  },
+  {
+   "key": "econ.rent_week1_tin_found_pounds",
+   "value": 27,
+   "unit": "pounds",
+   "group": "econ",
+   "src": "his pick of 2 Dec, story round P1 A (STORY-ROUND-2026-12.md 5); 2.7.4; scene 01",
+   "basis": "none",
+   "chosen": false,
+   "status": "ref",
+   "note": "What the tin has found of week one's rent before Frank arrives ('The tin's found twenty-seven of it, and the tin's done.'); week one's Friday asks econ.rent_pounds less this, 18, the aim 'Eighteen pound by Friday'. Week one only. Value held by the blueprint (2.7.4); referenced, not set here."
   },
   {
    "key": "econ.start_pocket_pounds",

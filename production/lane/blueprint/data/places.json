@@ -160,7 +160,7 @@
     "d_qs_1"
    ],
    "owner": {
-    "name": "Mickey's estate (the flat above, let to Tom at £18 a week)",
+    "name": "Mickey's estate (the flat above and the office, let at £45 a week; his pick of 2 Dec, story round P1 A)",
     "person_ref": true
    },
    "hours": [
@@ -180,7 +180,7 @@
     "hide things (the tin is at the office)"
    ],
    "access": "private",
-   "src": "4.1.x flat; 2.7.4 (rent £18 Friday); sleeping is a skip never a need",
+   "src": "4.1.x flat; 2.7.4 (rent £45 Friday for office and flat; week one £18 short, the tin having found £27: his pick of 2 Dec, story round P1 A); sleeping is a skip never a need",
    "chosen": true
   },
   {
