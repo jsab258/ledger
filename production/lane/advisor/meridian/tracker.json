@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T20:10:00+01:00",
+ "updated": "2026-12-07T21:30:00+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build launched at 20:07. The trial run passed, and the checkers caught all five planted fakes.",
  "done": 0,
@@ -34,7 +34,7 @@
   }
  ],
  "now": "Step A1, the start: the first session writes its tests at 20:42, then the builder (Fable, maximum effort) starts.",
- "next": "Steps A1 to A3 (the start, the rules, the data), then A4a Quay Street from the map, then walking off the ferry (A4), the first thing to try.",
+ "next": "Steps A2 to A6 (rules, data, Quay Street, walking off the ferry, Sheila, saving), then the labs (B1 to B9). Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
@@ -64,7 +64,7 @@
  ],
  "allowance": "This week: 25% at 19:23 (your PC's reading). Until a night reading marked build only arrives, the build counts 12% for each hour of its own work, a cautious figure that would pause it after about 5 build hours this week; real readings will show the true burn.",
  "picture": null,
- "picture_note": "The first picture comes when walking off the ferry works (step A4).",
+ "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
  "needs": [],
  "week": [
@@ -132,7 +132,7 @@
    "items": [
     [
      "cloud",
-     "A4: walking off the ferry, the first thing you can try (allowance permitting)"
+     "A4: walking off the ferry (a first look; your test is the labs page)"
     ],
     [
      "pc",
