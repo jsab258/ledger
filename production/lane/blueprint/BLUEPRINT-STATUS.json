@@ -188,12 +188,6 @@
  },
  "open_questions": [
   {
-   "id": "Q18",
-   "parts": "3.1 (head of chapter 03), BLUEPRINT.md story section; production/lane/story/round-3-2026-12/ROUND-3.md",
-   "question": "His yes on the measured story: after his decision 43 (overall judged next in play), the adoption of story rounds 2 and 3, with round 3's points R3-P1 (week seven's three nights cut into one run, against his decision of 1 Dec; RV23), R3-P2 (the books hold at five by the line rule) and R3-P3 (each close ends on its last scene, no codas; Danny leaves on the boat)",
-   "recommended": "A on all three, round 3 adopted (the story lane, carried by the advisor); he reads the story page first"
-  },
-  {
    "id": "Q21",
    "parts": "what-if D7, 2.6",
    "question": "A bank robbery at release?",
@@ -224,7 +218,7 @@
    "recommended": "CEMA 1979 s.170(2), because it was read"
   }
  ],
- "story": "chosen and on paper (frame production/lane/story/frame/STORY-FRAME-2026-11-26.md; production/lane/story/paper/): item 10d's solvable leak and the story round of 2 Dec adopted; rounds 2 and 3 written into the story files, pending his yes (Q18); blind marks 7.90 (before round 2), 7.47 (round 2), 7.57 (round 3, aspects 7.91, pacing 6.67); his decision 43: no aspect under 7.0 on paper, the overall judged next in play; lead Frank Nowak",
+ "story": "chosen and on paper (frame production/lane/story/frame/STORY-FRAME-2026-11-26.md; production/lane/story/paper/): item 10d's solvable leak and the story round of 2 Dec adopted; rounds 2 and 3 adopted (his A, 7 Dec 20:38; RULINGS 7 Dec); blind marks 7.90 (before round 2), 7.47 (round 2), 7.57 (round 3, aspects 7.91, pacing 6.67); his decision 43: no aspect under 7.0 on paper, the overall judged next in play; lead Frank Nowak",
  "measured_rule": "measured only where production/research/lane/measurements/STATUS.md marks the number solid (five uncut, dated samples at a finer step; advisor 302)",
  "added_sections": [
   "5.11 craft standards",
@@ -402,7 +396,7 @@
   }
  ],
  "blocking": [
-  "Run 10 (7 Dec): design closed for stage 1 (second sealed 40, 7.5% strict); item 14 written and reviewed (STAGE-1-PROMPT.md, FINISH-1.md); groundwork running since 7 Dec 14:42, dry run tonight; C steps that build a story changed by rounds 2 or 3 wait for his yes (PHASE0-GO.md D6, Q18); radio scripts and music briefs owed before C2c; GUN-CLOSE-1's fresh review owed; the Frank Stathers rename owed before stage 1's data freezes"
+  "Run 10 (7 Dec): design closed for stage 1 (second sealed 40, 7.5% strict); item 14 written and reviewed (STAGE-1-PROMPT.md, FINISH-1.md); groundwork running since 7 Dec 14:42, stage 1 launched 7 Dec 20:07; rounds 2 and 3 adopted 7 Dec 20:38: C steps that build a changed story wait for the adoption pass (round 3's fix pass, the owed design, FINISH-1 re-derived; PHASE0-GO.md D6); radio scripts and music briefs owed before C2c; GUN-CLOSE-1's fresh review owed; the Frank Stathers rename owed before stage 1's data freezes"
  ],
  "deciding_measuring_rows": [
   "on foot (1.1.1, FIT-G4: run 5.5 m/s solid in Sleeping Dogs, walk pending)",
@@ -421,7 +415,6 @@
  },
  "his_decisions_1_to_38": "answered 25 Nov (advisors 390, 391, 393): as recommended except 22 and 31; 13 and 20 by rulings 388, 389",
  "open_questions_all": [
-  "Q18",
   "Q21",
   "P1",
   "P2",
@@ -435,18 +428,22 @@
   "R18",
   "R19",
   "R20",
-  "R22",
-  "RV23"
+  "R22"
  ],
  "deciding_measuring_rows_run9": "Being seen solid on two games (KCD2 with notes 30 Nov, RDR2 24 Nov); chases on foot: Sleeping Dogs length solid with notes (median 66 s), L.A. Noire a lead; walk: GTA V cadence solid, RDR2 cadence a lead, step length about 0.78 m from real-world figures; crowd reactions a one-game lead (RDR2), the second game a failed capability; all pass on the order's finish line (advisor 417, 30 Nov 22:10).",
  "conflicts_open": [
-  "C-565",
   "C-566"
  ],
- "conflicts_note": "408 conflict lines (C-000a to C-567) by run 10's count; C-565 (story round 3 against his decision of 1 Dec) and C-566 (the gun dial after a gun killing, for stage 3) are open, so 406 settled; C-567 closed 7 Dec by the advisor (canon's news line, his answer of 7 Dec)",
+ "conflicts_note": "408 conflict lines (C-000a to C-567) by run 10's count; C-566 (the gun dial after a gun killing, for stage 3) is open, so 407 settled; C-565 closed 7 Dec 20:38 (round 3 adopted); C-567 closed 7 Dec by the advisor (canon's news line, his answer of 7 Dec)",
  "gaps_note": "755 lines under 'Gaps for the design proof', counted line by line in run 10 (run 9 reported 741; the same count on run 9's file gives 743); run 10 added 12 lines (one of them a closed note) and marked 3 older gaps closed (3.2.5 Danby, the line format's condition, the writing lane's stage 1 texts but for 282 own lines)",
  "his_decisions_39_to_63": "given 1 to 7 Dec (ADVISOR-COMMITMENTS.md); BLUEPRINT-12's second table; decision 43 replaced 7 Dec 17:26; checked against the parts they bind in run 10",
  "new_parts_run10": "27 parts the passes added since run 9, counted in run 10: CS-36 to CS-46, DRV-REP, 5.12.1 to 5.12.9, 6.11.1 to 6.11.6; none has a coverage.json row (COVERAGE-1.csv holds their stage 1 lines)",
  "coverage_json": "401 rows, every one present in the chapters (checked run 10)",
- "measured_note": "no new number marked solid in STATUS.md since 30 Nov 22:31 (advisor 417); measured stays 1"
+ "measured_note": "no new number marked solid in STATUS.md since 30 Nov 22:31 (advisor 417); measured stays 1",
+ "answered_questions": [
+  {
+   "id": "Q18",
+   "answer": "A: rounds 2 and 3 adopted, round 3 as written (7 Dec 20:38)"
+  }
+ ]
 }
