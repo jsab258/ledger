@@ -6847,6 +6847,18 @@
    "hours_from": "places.json"
   },
   {
+   "id": "d_qs_1_side",
+   "plot": "qs_mickeys",
+   "x": 125.125,
+   "y": 12.6,
+   "facing": 270,
+   "street": "quay_street",
+   "number": 1,
+   "locked": false,
+   "kind": "side",
+   "src": "S01 scene 2 (Ron at the rank)"
+  },
+  {
    "id": "d_qs_1_back",
    "plot": "qs_mickeys",
    "x": 133.125,
