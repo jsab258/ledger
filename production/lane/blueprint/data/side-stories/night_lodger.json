@@ -7,7 +7,7 @@
  "act": "I",
  "opens_when": "Frank has slept a night at the office, and Ian has passed the door",
  "waits": "until the next night",
- "empire_tie": "a man: Darren at the yard (the yard in week six); the turn (week 3 or 4): an eye paid by the night sells to Rita, and sees Terry at the yard gate at four",
+ "empire_tie": "a man: Darren at the yard (the yard in week six); paid by the night, he sells what he sees to Rita from the first night he stays; the turn (week 3 or 4): Darren at the counter with the man at the yard gate at four",
  "steps": [
   {
    "id": "found",

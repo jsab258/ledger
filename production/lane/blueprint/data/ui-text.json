@@ -1423,14 +1423,14 @@
    },
    {
     "id": "prompt.use_key",
-    "object": "a door with a key Tom holds",
+    "object": "a door with a key Frank holds",
     "text": "Use the key",
     "key": "use",
     "src": "1.6.1; prototype game/",
     "chosen": false,
     "applies_to": {
      "collection": "map.json doors",
-     "kind": "locked door whose key Tom holds"
+     "kind": "locked door whose key Frank holds"
     }
    },
    {
@@ -4525,7 +4525,7 @@
    "Never on the clock: only on first need or hesitation",
    "Walking first in a new game",
    "Keys in braces are filled from the player's bindings (FirstMoments.Fill) and the device last used",
-   "Spoken by the person when they are with Tom, else shown as the plain key line",
+   "Spoken by the person when they are with Frank, else shown as the plain key line",
    "'Hints again' in the Ledger brings them back"
   ],
   "gap_s": 12,
@@ -4752,9 +4752,9 @@
    "Move": "key.move",
    "Run": "key.run",
    "Talk": "key.use",
-   "Coat": "key.coat",
+   "Coat": "key.use_hold",
    "Ledger": "key.ledger",
-   "Manners": "key.manners",
+   "Manners": "key.pick",
    "Map": "key.map",
    "Watch": "key.watch",
    "Wait": "key.wait",

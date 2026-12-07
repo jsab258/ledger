@@ -86,7 +86,7 @@ ELLIS (closing her case): Then the only signed account of that night is Mr Kirby
 
 If Frank signed in week five: "Then your own stands, Mr Nowak. The tenth." If a way was bought on the night between: "Then there's no signed account of that night at all. I shall want to know why."
 
-Write it true. FRANK: "It was mine. Every night of it." He writes a third line beneath the two, in his own hand and his own words: what was carried, where, and that it was his.
+Write it true. FRANK: "It was mine. Every night of it." He writes a third line beneath the two, in his own hand and his own words: what was carried, where, and that it was his. (With no line beneath the first, his is the second.)
 
 Sheila reads it upside down. She turns to the desk, opens her bag, moves the knitting, and lays the red book on the counter beside the day book. She opens it at the ribbon and then turns it back to page one.
 

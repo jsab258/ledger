@@ -42,7 +42,7 @@ Touched and checked, no change in play: S03 (spine S04: its feeds line only), S0
 1. Round 3's fix pass: production/lane/story/round-3-2026-12/FIXPASS-3.md, 22 lines.
 2. The owed design: 31 follow-up lines in the blueprint, a changelog line each, BLUEPRINT-11's two story lines folded and four gaps added (759 gap lines); data written as listed below.
 3. FINISH-1 section 10, the S09 row of item 1 and section 3's named-people clause; STAGE-1-PROMPT C30's and C32's finish lines; COVERAGE-1's notes on the rows 3.3 (C30), data/side-stories/, data/routines.json and data/lines/frank.json.
-4. The interface text: data/ui-text.json's key table already matched data/verbs.json's 72 bindings. verbs/build_keys.py --check found 72 actions from 72 bindings and no fault; a rebuild changed nothing; every {Name} in the hints is one of verbs.json's hint names; every key named in ui-text's open points, talk labels and menus (L and D-pad up, Full stop, F9 and R3, B and D-pad down held while sitting, Tab, Backspace, Esc) is the binding verbs.json gives. No file changed.
+4. The interface text: data/ui-text.json's key table already matched data/verbs.json's 72 bindings (verbs/build_keys.py --check: 72 actions from 72 bindings, no fault; a rebuild changed nothing), and every key named in ui-text's open points, talk labels and menus is the binding verbs.json gives. The fresh review found what that check cannot see: the hints' key tokens sent Coat to key.coat and Manners to key.manners, neither of which exists; they now point at key.use_hold and key.pick, the rows that carry those hint names. Two stale "Tom" strings now read Frank.
 5. Checks: see the section below.
 6. The fresh review: production/lane/build-plan/REVIEW-ADOPT-1.md; what was applied is under "Review" below.
 
@@ -86,4 +86,23 @@ After the bring-up: a verifier remakes harness/whitelist.json (shortfall 2); if 
 
 ## Review
 
-To be filled after the fresh review.
+Fresh reviewer: Claude Opus 5.5 at high effort, a headless session that had not seen the work, given the problem and the files (production/lane/build-plan/REVIEW-ADOPT-1.md). Verdict: PASS WITH FIXES, five must-fixes, eleven lesser points.
+
+Applied, each once:
+- Must-fix 1: the hints' Coat and Manners tokens pointed at the bindings that carry them (data/ui-text.json).
+- Must-fix 2: FINISH-1 section 10 no longer says Darren's selling to Rita waits for week 3; it runs from the first night on the night-eye ending, and only Darren at the counter is the week 3 or 4 turn (also night_lodger.json and the night_lodger decision in lines/frank.json).
+- Must-fix 3: BLUEPRINT-12 G23's follow-up now says C30 does not choose D25, in place of "only unchanged side stories", so D03 stays open to C30.
+- Must-fix 4: BLUEPRINT-06 6.2's follow-up states the rule (both holdings written; neither struck or marked until the player strikes one) in place of claiming rule 2 already says who strikes; its changelog line follows.
+- Must-fix 5: GUN-CLOSED-STAGE1.md carries a dated line under its title: on bindings it is superseded by verbs.json (his yes of 7 Dec 18:03; not aiming, RT reloads a gun in hand; RT throws only while aiming a thing), and its closing "Not settled" is closed.
+
+Lesser points applied: 2 (long_way_round.json takes scene 08a's and 12b's words); 3 in part (a note in tools/wave2/stories_src.py that the two side-story files are hand-edited and not to be regenerated from it; its rows were not rewritten); 4 (FIXPASS-3 item 5's wrong claim about Fewson's first time in the hatchback); 5 in part (Frank-written 20's "write it true" gains the case with no line beneath; RULINGS stays with the advisor, shortfall 5); 6 (G13's confirm line says what the finder learns); 8 (decisions_stage1_note says ozols_hour is not offered until the watchman and van are in data); 10 in part (two "Tom" strings in ui-text.json read Frank; the unused "Semicolon" display entry left, as harmless).
+
+Not applied, and why:
+- Lesser 1 (Terry "knocking off at four" in CAST and D03 against the data sending him back on the set till six): the firm's shifts (Terry 18:00 to 06:00, timetables.json and routines.json's firm_shifts note) are the home, and moving his shift end is a story or design call beyond this job. Left open for the story lane: either drop "knocking off" from the two cards or end his shift at 04:30.
+- Lesser 7 (no money figure for D03's nightly pay or wage): a balance figure for the economy pass (4b); the builder sets a first value at C30 by the rule for first values.
+- Lesser 9 (verbs.json: with a gun in hand, RT not aiming could read as thrust or reload): verbs.json is his approved controls; a wording change to "a weapon other than a gun" on key.thrust is for the controls' owner (the advisor) to make, with the key table rebuilt after.
+- Lesser 11: no action (it records three unasked changes as sound).
+
+One sentence of REVIEW-ADOPT-1.md was reworded (marked in place) because it named the content rule's words and the content gate counts them anywhere.
+
+After the fixes: data/tools/validate_data.py 356 passed, 0 failed; verbs/build_keys.py --check 72 actions, 0 faults; cover_check and order_check 0 failures; the content gate 0 hits.

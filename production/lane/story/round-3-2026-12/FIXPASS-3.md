@@ -11,7 +11,7 @@
 ## Open item 2: Fewson in the run
 
 4. paper/scenes/19a-the-brow-at-four.md, Staging: Fewson follows Frank in Danny's van from the warehouse row (F2), not the white hatchback.
-5. paper/scenes/19a-the-brow-at-four.md, Staging at the landing: a line giving Fewson's reason to stand off (Ellis's plain car at the head of the brow; a man on Ombler's money does not take a book in front of a detective), the van left by the cold store, and Danny's hatchback parked by the hatch since noon, so that Fewson setting its seat and mirror after the fight is his first time in it.
+5. paper/scenes/19a-the-brow-at-four.md, Staging at the landing: a line giving Fewson's reason to stand off (Ellis's plain car at the head of the brow; a man on Ombler's money does not take a book in front of a detective), the van left by the cold store, and Danny's hatchback parked by the hatch since noon, so that the hatchback Fewson sets to fit himself after the fight is the one Danny drove last, and not the car Fewson chased in.
 6. paper/SPINE-CARDS.md, S57, Carriers: Fewson follows the run in Danny's van (F2) and stands off with Ellis's car at the head of the brow.
 7. paper/SPINE-CARDS.md, S57, the aim: "Fewson's hatchback behind" becomes "Fewson behind in Danny's van (F2)".
 8. paper/CAST.md, Craig Fewson, the round 2 line: he follows the run in Danny's van, stands off with Ellis's car at the head of the brow, and leaves in Danny's hatchback.

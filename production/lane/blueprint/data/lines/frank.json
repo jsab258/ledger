@@ -6592,7 +6592,7 @@
    "asks": "Darren Milner, found asleep in the spare car; and Ian Megginson, who saw the scratched lock",
    "outcomes": {
     "out": "throws him out: Darren tells the parade the new owner is hard",
-    "stay": "lets him stay as a night eye, paid by the night: Darren is his, and says so (an eye paid by the night sells to whoever pays; the turn is week 3 or 4, after stage 1)",
+    "stay": "lets him stay as a night eye, paid by the night: Darren is his, and says so; paid by the night, he also sells what he sees to Rita from the first night (Darren at the counter, the turn, is week 3 or 4, after stage 1)",
     "wage": "gives him the yard as a job, with a wage in the book: Sheila writes him down as yard man ('I've never had one. Mickey had a dog.'); on a wage he sells to nobody",
     "lock": "pays the locksmith for a new lock: a lock, and nobody watching",
     "yes": "says yes to the night",
@@ -6642,5 +6642,5 @@
    "asks_twice": false
   }
  ],
- "decisions_stage1_note": "Stage 1 decisions (job w1b, 1 Dec 2026): each has its lines under situation decision.s1.<id> with stance yes, no, keep, twice (field answer) and outcome stances; act.<act> are the act menu templates reachable by pad (3.6.6), tokens filled in play. The prototype decision.* lines above stay until the builder retires them."
+ "decisions_stage1_note": "Stage 1 decisions (job w1b, 1 Dec 2026): each has its lines under situation decision.s1.<id> with stance yes, no, keep, twice (field answer) and outcome stances; act.<act> are the act menu templates reachable by pad (3.6.6), tokens filled in play. The prototype decision.* lines above stay until the builder retires them. ozols_hour (D25) is not offered until the shipping agent's watchman (a routine) and his grey van (vehicles.json) are in data (STORY-ADOPT-1; FINISH-1 section 10)."
 }
