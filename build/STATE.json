@@ -1,0 +1,47 @@
+{
+ "state": "running",
+ "trial": "The dry run's trial (BUILD-METHOD 4.6, phase 0 item 11; production/lane/advisor/jobs/DRY-RUN-1.md). Refs: stage-1-trial, stage-1-trial-lease, stage-1-trial-wip/T0. Point heartbeat.py, lease.py and push.sh at them with LEDGER_BUILD_REF=stage-1-trial LEDGER_LEASE_REF=stage-1-trial-lease. The launch deletes every stage-1-trial ref and never builds on this state.",
+ "steps": [
+  {
+   "id": "T0",
+   "title": "The trial row",
+   "share": 0.0,
+   "planned_hours": [
+    0.1,
+    0.2
+   ],
+   "mark": "first, builder",
+   "block": "T0 The trial row. 0.0; 0.1 to 0.2 h; first, builder. Builds: one row in data/trial.json, id T0-trial-row, value 1990, its src naming DRY-RUN-1 item 1, and the file named in data/schemas.json (the game's own schemas) so the data validator holds it to a format; the file on the 120 s hour. Finish: test/oracles/T0 passes twice; the data validator over data/ shows no failure. Routes: none (two seeds). No Records line.",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "red_commit": null,
+   "green_commit": null
+  }
+ ],
+ "gates": [
+  {
+   "n": "T",
+   "after": "T0",
+   "state": "not yet"
+  }
+ ],
+ "sessions": [],
+ "unclean_stops": [],
+ "reviews": [
+  {
+   "at_builder_minutes": -120,
+   "note": "trial only: one step cannot reach 120 builder minutes, so the review falls due at T0's first green"
+  }
+ ],
+ "failure_events": [],
+ "progress": [],
+ "side_list": [],
+ "harness_due": [],
+ "lab_notes": {},
+ "readings_used": [],
+ "in_hand": null,
+ "shares_sum": 0.0
+}
