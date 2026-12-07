@@ -63,9 +63,17 @@ export function serialize() {
   if (o.story.arrest && o.story.arrest.st)
     o.story.arrest = Object.assign({}, o.story.arrest, { st: undefined });
   // every person's place and walk, and the clock's place: a reload never rerolls (L5; version 5)
-  o.people = packPeople([...G.named, ...G.crowd]);
-  const lost = unsavable(o.people);
-  if (lost.length && G.hooks.fault) G.hooks.fault('save', 'a number the save cannot carry: ' + lost.slice(0, 5).join(', '));
+  // A field the text cannot carry is a fault said out loud (FAULTS), never a quiet difference after a load.
+  const fault = (text) => G.hooks.fault && G.hooks.fault('save', text);
+  try {
+    o.people = packPeople([...G.named, ...G.crowd]);
+    JSON.stringify(o.people); // a person's field that points back at a person cannot be written: found here
+    const lost = unsavable(o.people);
+    if (lost.length) fault('a number the save cannot carry: ' + lost.slice(0, 5).join(', '));
+  } catch (e) {
+    o.people = null; // the rest of the week is still saved; a load places people by their timetables
+    fault('the people could not be saved: ' + String((e && e.message) || e).slice(0, 200));
+  }
   o.clock = hasClock() ? clockState() : null;
   o.traffic = G.hooks.trafficState ? G.hooks.trafficState() : null; // the moving cars and their timers (drive.js)
   o.at = Date.now();

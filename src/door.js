@@ -31,6 +31,7 @@ export function makeDoor(x) {
       if (!Number.isInteger(a.seed) || (a.clock !== 'stepped' && a.clock !== 'real')) return failed('launch needs a seed and a clock of stepped or real');
       installClock(a.seed);
       x.setStepped(a.clock === 'stepped');
+      if (Number.isInteger(a.width) && Number.isInteger(a.height) && a.width > 0 && a.height > 0) x.sizeTo(a.width, a.height);
       x.freshTitle(); // the world as the page first shows it, made again from this seed
       clock().set(tickOfMinute(x.G.t));
       await x.ready();

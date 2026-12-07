@@ -150,6 +150,10 @@ async function boot() {
   } catch (e) {
     console.warn('People models unavailable, using the simple figures:', e && e.message);
   }
+  // The systems' hooks are wired before anyone is placed (L5): the first new week of a page then finds the same
+  // hooks as every later one (who is out in this weather, game/life.js), so a launch makes the same world
+  // whatever the page did before it.
+  gameLoaded();
   initPeople();
   buildActors(scene);
   initTraffic(scene);
@@ -373,6 +377,7 @@ async function boot() {
     build: BUILD_ID,
     freshTitle,
     present,
+    sizeTo,
     ready: () => townReady(),
     setStepped: (on) => {
       stepped = !!on;
@@ -1014,7 +1019,9 @@ Object.defineProperty(G, 'perfLog', { value: TICKLOG, enumerable: false }); // n
 townStopwatch(stopwatch);
 let stepped = false,
   frames = 0;
+let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, the picture drawn is still the true one
 function fixedStep() {
+  stepsSinceDraw++;
   const t0 = stopwatch();
   JOBS.due(clock().tick);
   logic(STEP_SECONDS);
@@ -1028,6 +1035,17 @@ let faultList = null;
 function present() {
   if (!faultList) faultList = gameHook().faults;
   showFaults(faultList);
+  // On the stepped clock the frame loop no longer runs the words every frame: after the door's steps the
+  // words on the page (prompts, bubbles, the clock, subtitles' ends) are brought up to date here, so a read
+  // of the screen straight after a tick sees this tick's words.
+  if (stepped && G.story.phase !== 'title') hud(0);
+}
+// The launch's width and height: the window is asked to take that size (a desktop window does; a tab keeps
+// its own) and the picture is fitted to whatever window there is.
+function sizeTo(w, h) {
+  G.settings.layout = w + ' x ' + h;
+  onSetting('layout');
+  resize(false);
 }
 // The world as the page first shows it: the title, the street going about its evening behind it.
 function freshTitle() {
@@ -1046,7 +1064,9 @@ function freshTitle() {
   showTitle();
 }
 
-let slowT = 0;
+let slowT = 0,
+  unheldPause = 0;
+const UNHELD_PAUSE_FAULT_S = num('tech.unheld_pause_fault_real_s');
 function logic(dt) {
   const ph = G.story.phase;
   ferryShotStep(dt);
@@ -1059,6 +1079,17 @@ function logic(dt) {
     return;
   }
   dialogTick(dt);
+  // A pause that nothing is holding (no box open, no scene running, no time passing) is a fault: it is logged
+  // and the game goes on. See LEDGER.pauses(). Counted in the game's own steps (L5), never by the machine's
+  // clock, so the same acts end the same pause at the same step.
+  if (G.paused && ph === 'play' && !ui.modal && !ui.inScene && PAUSE.busy === 0) {
+    unheldPause += dt;
+    if (unheldPause > UNHELD_PAUSE_FAULT_S) {
+      unheldPause = 0;
+      PAUSE.faults++;
+      setPaused(false, 'FAULT: a pause nothing was holding (' + G.pauseWhy + ')');
+    }
+  } else unheldPause = 0;
   if (!G.paused && ph === 'play') {
     neverLeftAway(); // the one-shot: he is never left 'away' once play goes on (clock.js)
     G.played += dt;
@@ -1092,6 +1123,9 @@ let lastBank = 0,
   lastFrame = 0,
   lastDrawEnd = 0;
 const STEPPED_DRAW_GAP_MS = num('tech.stepped_clock_draw_gap_ms');
+const STEPPED_IDLE_DRAW_MS = num('tech.stepped_clock_idle_draw_ms');
+let lastDrew = false,
+  drawCostS = 0; // what the last drawn frame cost, frame to frame (the stepped clock holds the frame's cost by it)
 function loop(now) {
   if (!lastBank) lastBank = lastFrame = now;
   requestAnimationFrame(loop);
@@ -1100,6 +1134,13 @@ function loop(now) {
   time += dt;
   const ph = G.story.phase;
   FRAMELOG.note(Math.max(0, now - lastFrame), 0);
+  if (lastDrew) {
+    // the frame before this one was drawn: this is what it truly cost, and only now has it truly ended (the
+    // card's work runs on after the draw call returns), so the rest is counted from here
+    drawCostS = Math.max(0, now - lastFrame) / 1000;
+    lastDrawEnd = now;
+  }
+  lastDrew = false;
   lastFrame = now;
   frames++;
   if (!window.LEDGER_MANUAL && !stepped) {
@@ -1111,7 +1152,8 @@ function loop(now) {
   present();
   // On the stepped clock nothing moves in real time, so the picture is drawn at most a few times a second and
   // a gap is always left after a drawn frame: a slow renderer never keeps the door waiting behind every frame.
-  const restFrame = stepped && now - lastDrawEnd < STEPPED_DRAW_GAP_MS;
+  // When no step has run since the last drawn frame the same picture is drawn again only after a longer rest.
+  const restFrame = stepped && now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS);
   if (window.LEDGER_NORENDER || restFrame) {
     // the picture is off or resting for this frame: the words on screen still run
     if (ph !== 'title') {
@@ -1141,21 +1183,12 @@ function loop(now) {
   syncActors(dt, camera);
   if (ph !== 'title') hud(dt);
   padStep();
-  // A pause that nothing is holding (no box open, no scene running, no time passing) is a fault: it is logged
-  // and the game goes on. See LEDGER.pauses().
-  if (
-    G.paused &&
-    ph === 'play' &&
-    !ui.modal &&
-    !ui.inScene &&
-    PAUSE.busy === 0 &&
-    performance.now() - PAUSE.since > 3000
-  ) {
-    PAUSE.faults++;
-    setPaused(false, 'FAULT: a pause nothing was holding (' + G.pauseWhy + ')');
-  }
   audioStep(dt);
-  frame(dt, time);
+  // On the stepped clock most frames rest, so the time since the last frame says nothing of what a drawn frame
+  // costs: the picture's own resolution rule is given the last drawn frame's true cost instead.
+  frame(dt, time, stepped && drawCostS > 0 ? drawCostS : undefined);
+  stepsSinceDraw = 0;
+  lastDrew = true;
   lastDrawEnd = performance.now();
 }
 boot().catch((e) => {

@@ -10638,6 +10638,28 @@
    "chosen": true,
    "status": "working",
    "note": "A1: on the stepped clock only, the least real time left free after a drawn frame before the next is drawn, so the door's calls are not kept waiting behind a slow renderer. Not used on the real clock."
+  },
+  {
+   "key": "tech.stepped_clock_idle_draw_ms",
+   "value": 800,
+   "unit": "ms",
+   "group": "tech",
+   "src": "builder's first value (the harness's screen read counts a figure as on screen when it was drawn in the last second: harness/reads/reads.js)",
+   "basis": "real",
+   "chosen": true,
+   "status": "working",
+   "note": "A1: on the stepped clock only, when no logic step has run since the last drawn frame the same picture is drawn again only after this long, so a waiting door costs little and the screen read stays live. Not used on the real clock."
+  },
+  {
+   "key": "tech.unheld_pause_fault_real_s",
+   "value": 3,
+   "unit": "s",
+   "group": "tech",
+   "src": "builder's first value: the 3,000 ms the prototype's main.js waited before calling a pause nothing holds a fault, moved into data",
+   "basis": "real",
+   "chosen": true,
+   "status": "working",
+   "note": "A1: counted in the game's own fixed steps, never by the machine's clock."
   }
  ]
 }

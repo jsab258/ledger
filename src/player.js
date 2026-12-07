@@ -1,5 +1,6 @@
 // Tom: keyboard, mouse and touch; walking, doors, the cab, the coat; the third-person camera.
 import { G, hour } from './state.js';
+import { clock as worldClock, STEP_SECONDS } from './game/time.js';
 import { hyp, clamp, angDiff, pick } from './util.js';
 import { blocked, ROOMS, roomPos, PROPS, BLD, WALLS, groundY, roomSightBlocked, bigThingAt, thinThingAt } from './map.js';
 import { inRect } from './util.js';
@@ -114,7 +115,7 @@ export function initPlayer(cv, cameraObj) {
   });
   cv.addEventListener('mousedown', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
-    mdown = performance.now();
+    mdown = worldClock().tick; // L5: how long the button is held is counted in the game's own steps
     mbtn = e.button;
     if (F.on && F.rung >= LAD.strikeRung) {
       if (e.button === 2) fightBlock(true);
@@ -131,7 +132,7 @@ export function initPlayer(cv, cameraObj) {
   addEventListener('mouseup', (e) => {
     if (mbtn === 2) fightBlock(false);
     if (mbtn === 0 && F.on && F.rung >= LAD.strikeRung && !ui.modal)
-      fightInput(performance.now() - mdown > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
+      fightInput((worldClock().tick - mdown) * STEP_SECONDS * 1000 > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
     mbtn = -1;
   });
   addEventListener('mousemove', (e) => {

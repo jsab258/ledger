@@ -1,5 +1,6 @@
 // The week. Beats fire on states, not on the clock, and no single beat can fail the run.
 import { G, day, hour, resetState, pausedWhile, setPaused } from './state.js';
+import { clock as worldClock } from './game/time.js';
 import { hyp, pick, rnd, money, pounds, clamp, listAnd } from './util.js';
 import { act, seed, logLine } from './events.js';
 import { comeback, markSaid, tell, loudness, nameLevel } from './gossip.js';
@@ -1599,7 +1600,7 @@ function marks() {
         hyp(P.x, P.z, t.x, t.z) > STORY.hailsWithinMetres
       )
         continue;
-      const now = performance.now();
+      const now = worldClock().realSeconds * 1000; // L5: the world's own clock, never the machine's (the rest goes into the save with him)
       if ((P.hailAt || 0) > now) continue;
       P.hailAt = now + STORY.hailsAgainAfterRealMilliseconds;
       P.mind.look = Math.max(P.mind.look || 0, STORY.looksAfterHailingRealSeconds);

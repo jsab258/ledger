@@ -369,7 +369,9 @@ export function setBlobs(list) {
 let acc = 0,
   frames = 0,
   cool = 0;
-export function frame(dt, t) {
+// cost: what a drawn frame truly cost in seconds, when the caller knows better than dt (the stepped clock, where
+// most frames rest and dt is only the time since the last resting frame).
+export function frame(dt, t, cost) {
   const s = lightState(),
     h = hour(),
     n = s.n,
@@ -512,9 +514,10 @@ export function frame(dt, t) {
   renderReflection();
   composer.render(dt);
   // hold the frame rate by trading resolution
-  acc += dt;
+  const spent = cost === undefined ? dt : cost;
+  acc += spent;
   frames++;
-  cool -= dt;
+  cool -= spent;
   if (acc >= 0.6) {
     const avg = acc / frames;
     fx.fps = 1 / avg;
