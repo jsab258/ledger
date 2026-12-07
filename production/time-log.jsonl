@@ -1201,3 +1201,6 @@
 {"event": "stop", "at": "2026-12-01T13:37:00", "note": "DAILY 1 Dec"}
 {"event": "start", "at": "2026-12-07T16:38:00", "task": "week turn: order of 7 Dec saved and raised, advisors 427-429 recorded, checks green", "phase": "2", "kind": "production"}
 {"event": "stop", "at": "2026-12-07T16:52:00", "note": ""}
+{"event": "start", "at": "2026-12-07T17:19:31", "task": "n07-2", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-07T17:25:03", "note": ""}
+{"event": "start", "at": "2026-12-07T17:25:03", "task": "n07-3", "phase": "0", "kind": "production"}

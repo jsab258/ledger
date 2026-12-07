@@ -2,7 +2,7 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-07 16:38 (the hourly run; the gate said GO, last Stopped 15:27 on 1 Dec)
+**Started:** 2026-12-07 17:17 (the hourly run; the gate said GO, last Stopped 17:07; a background job of the last session still ran)
 
 **Next due:** n07-2 (the weekly audit of 30 Nov to 6 Dec, on his page today), then n07-3 (gun feel, the API credit's lapse date checked first), n07-4's rest, n07-5, n07-6 (DAILY by 19:00 each day). Allowance 15% at 16:40, stop at 85%.
 **Row due:** hourly; last row 2026-12-07-1705-hourly (at 16:50). Page read 17:00: verdict adopt-order-2026-12-07 'yes-drop' at 16:02 UTC (17:02) acted on; advisor nothing after 16:20+01:00; ack 2026-12-07-1700-427-429 (at 16:48). Open items: none. Space 16:45: C 89 GB, F 23 GB.
