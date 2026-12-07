@@ -1,0 +1,64 @@
+// Builds: L5 7.13 CLK-06 8.11.2 9.13.1 (one clock; every draw of chance from the run's seed).
+// The simulation's only read of time and chance. Both come from the harness's stepped clock and seeded
+// source, which the launch door puts on globalThis.__ledgerClock (harness/clock.mjs). Nothing in src/game/
+// reads the machine's clock or its random numbers.
+import { num, REAL_SECONDS_PER_GAME_HOUR } from './data.js';
+
+export const STEP_SECONDS = 1 / num('tech.fixed_step_hz');
+export const START_GAME_MINUTE = num('time.week_starts_game_minute');
+export const TICKS_PER_GAME_MINUTE = REAL_SECONDS_PER_GAME_HOUR / 60 / STEP_SECONDS;
+// What the launch door hands to the harness's install(), so the clock and the data agree.
+export const CLOCK_OPTIONS = { stepSeconds: STEP_SECONDS, secondsPerGameHour: REAL_SECONDS_PER_GAME_HOUR, startGameMinute: START_GAME_MINUTE };
+
+function held() {
+  const c = globalThis.__ledgerClock;
+  if (!c || !c.clock || !c.random) throw new Error('no clock: the launch door has not installed one');
+  return c;
+}
+export const hasClock = () => !!(globalThis.__ledgerClock && globalThis.__ledgerClock.clock);
+export const clock = () => held().clock;
+// One fixed logic step of world time; returns the game minute it is now.
+export function stepClock() {
+  const c = held().clock;
+  c.step();
+  return c.gameMinutes;
+}
+// The game minute a tick stands for, and the tick a saved game minute stands for (a save holds the minute).
+export const minuteOfTick = (tick) => START_GAME_MINUTE + tick / TICKS_PER_GAME_MINUTE;
+export const tickOfMinute = (minute) => Math.max(0, Math.round((minute - START_GAME_MINUTE) * TICKS_PER_GAME_MINUTE));
+
+// Named streams of chance: a draw in one never shifts another. Kept per installed clock, so a new launch
+// starts every stream afresh from its seed.
+const STREAMS = new WeakMap();
+function streamsOf(h) {
+  let m = STREAMS.get(h);
+  if (!m) STREAMS.set(h, (m = new Map()));
+  return m;
+}
+export function chance(name = 'world') {
+  const h = held();
+  const m = streamsOf(h);
+  let s = m.get(name);
+  if (!s) m.set(name, (s = h.random.fork(name)));
+  return s;
+}
+// What a save holds so that a reload never rerolls: the tick and how many draws each stream has made.
+export function clockState() {
+  const h = held();
+  const draws = {};
+  for (const [name, s] of [...streamsOf(h)].sort((a, b) => (a[0] < b[0] ? -1 : 1))) draws[name] = s.draws;
+  return { tick: h.clock.tick, draws };
+}
+// Puts the clock and every stream back where the save left them. The harness's source keeps no state to
+// set, so a stream is made again from the seed and its draws are run off.
+export function restoreClock(state) {
+  const h = held();
+  h.clock.set(state.tick);
+  const m = new Map();
+  for (const name of Object.keys(state.draws || {})) {
+    const s = h.random.fork(name);
+    for (let i = state.draws[name]; i > 0; i--) s.next();
+    m.set(name, s);
+  }
+  STREAMS.set(h, m);
+}
