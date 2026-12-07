@@ -186,7 +186,7 @@ Phase 0 readies everything outside the builder. Then four phases of steps. Every
 
 Phase 0, readiness, outside the builder's shares, in order:
 1. OWED-DATA.md's stage 1 items filled before item 14 writes the prompt, among them GUNFIGHT-RULES' hand-overs for the range (data/verbs.json's reload row; sounds.json's three band keys for the shot in place of sound.reach.shot); and before launch, the radio's scripts and the music briefs written by a writing-lane job (4.13).
-2. Queue item 13c ticked: REVIEW-13c's must-fixes applied and its 15 rows (5.12.1 to 5.12.9, 6.11.1 to 6.11.6) added to STAGES.csv, COVERAGE and the blueprint index, so stage 1 is 479 rows and the labs and look rules have ids (512 with the light rows of his ruling of 3 December, 4.3). EDITS-GUNFIGHT.md applied to the blueprint, COMBAT-SYSTEM.md and tune.json and passed by a fresh reviewer, so the range's parts (CS-36 to CS-46 and the five new drills of 6.11.6) have ids; CS-37's change to CS-23's "anything solid ... blocks a shot" stands unless he overturns it before item 14.
+2. Queue item 13c ticked: REVIEW-13c's must-fixes applied and its 15 rows (5.12.1 to 5.12.9, 6.11.1 to 6.11.6) added to STAGES.csv, COVERAGE and the blueprint index, so stage 1 is 479 rows and the labs and look rules have ids (516 with the light rows of his ruling of 3 December and the four detail rows of his picks of 2 and 6 December, 4.3). EDITS-GUNFIGHT.md applied to the blueprint, COMBAT-SYSTEM.md and tune.json and passed by a fresh reviewer, so the range's parts (CS-36 to CS-46 and the five new drills of 6.11.6) have ids; CS-37's change to CS-23's "anything solid ... blocks a shot" stands unless he overturns it before item 14.
 3. S1, S2, S12, S13, S14 and S15 are not read whole. On 2 December he chose to accept their twice-agreeing reader summaries (the readings of 1 and 2 December, SOURCES-READ-2026-12.md), marked unverified, with no full read. Every "(condensed)" mark in sections 2 and 4 stays and means unverified, and the section 4 lines resting on them (4.1 size, 4.2, 4.4) stand as written. Item 14 waits on nothing here.
 4. ledger-checks confirmed: his private repository, attached only to checker sessions. Each gate's hidden twins, for its stories, labs and guards, are written in chat on his second Claude account from the frozen door contract and the stories' and labs' specifications, and committed by the advisor with canary and fingerprint before that gate opens (4.4, 4.5). Only if the repository is missing at launch does option 2 hold.
 5. The ready-made start built and hashed (compiled town, art, `node_modules`; TECH-PLAN 7).
@@ -213,7 +213,8 @@ Records just in time. The whole-game records of FOUNDATION B are added by the st
 - cash as a thing, and money moving only by recorded flows (R10): C8;
 - things with owners (G13): C11;
 - the ledger of obligations (law 4, G04): C17;
-- ties (G08), the town's reading of Frank per person (G26) and the seven slots per act (2.2.1) that the per-person memory store keeps: C19, so the store, transmission and coming back never rest on slots built later (job O).
+- ties (G08): C18, because S03 reads them;
+- the town's reading of Frank per person (G26) and the seven slots per act (2.2.1) that the per-person memory store keeps: C19, so the store, transmission and coming back never rest on slots built later (job O).
 
 Every step that adds a saved field bumps the save version and ships its converter, with a migration test that loads every pinned fixture save (TECH-PLAN 4). So the dead-rules check never meets a field that nothing reads yet.
 
@@ -245,7 +246,7 @@ Fallback, decided in phase 0's dry run: if a heartbeat session cannot run the bu
 
 ### 4.3 Tracing every stage item to code and a test
 
-Item 14 writes production/lane/build-plan/COVERAGE-1.csv: one line for each of stage 1's 512 STAGES.csv rows (464 before 13c: 459 placed 1 and the guards S37 to S41 placed 1, 2 and 3; plus 13c's 15, making 479; plus the 33 light rows below), keyed by id and kind, since thirteen CS ids appear twice. Columns: id, kind, built-in step, proved-by, oracle folder, driver, hidden check family, and, filled during the build, code home and status.
+Item 14 writes production/lane/build-plan/COVERAGE-1.csv: one line for each of stage 1's 516 STAGES.csv rows (464 before 13c: 459 placed 1 and the guards S37 to S41 placed 1, 2 and 3; plus 13c's 15, making 479; plus the 33 light rows below), keyed by id and kind, since thirteen CS ids appear twice. Columns: id, kind, built-in step, proved-by, oracle folder, driver, hidden check family, and, filled during the build, code home and status.
 
 It also carries, kind "added after STAGES", each part, drill or data file stage 1 builds that STAGES.csv (30 November) lacks: each lab's drills, GUNFIGHT-RULES' five among them; CS-23, RT-10, CS-36 to CS-42, CS-45, CS-46 and the knife rows, marked "lab only, town in stage N" (CS-43 and CS-44 need the town's dial and police, so they wait for stage 3); data/verbs.json and the 50 stage 1 core verbs, with the reload row; each measure mend (M1 to M12, 10b) placed in stage 1; OWED-DATA's stage 1 items; the sounds his decisions of 2 December add (a television through walls, bangers in the season, telephone voices, the key-scene pass).
 
@@ -552,8 +553,8 @@ The step list for stage 1, as a draft for item 14. Shares are estimates of the b
 | C15 Fail forward | 1.7 | first | every failure opens something as well as costing something (law 6; 7.18's rules) | N05's branch 6 (the missed meeting) and its constable branches whole (the clumsy bot, then keys); its other branches at C20, C25 and C34 |
 | C16 The yard, the lanes and the landing | 1.7 | volume | the yard and the lanes (GV5, cramped lanes); the landing | S05, SM-08; gate 2, then his second scope choice |
 | C17 The debt book | 2.1 | first | debts and the debt book on the ledger of obligations (law 4, G04), added here with its save bump; ECONOMY-DESIGN and PRICES-WAGES homed | S03's debt lines |
-| C18 Fronting up | 1.7 | first | fronting up and street manners | S03 whole, its three branches |
-| C19 It comes back | 1.7 | first | news that travels by people meeting: the per-person memory store with the seven slots per act it keeps (2.2.1, from C26 by job O), ties (G08) and the town's reading of Frank per person (G26), added here with their save bump | S06's coming-back lines |
+| C18 Fronting up | 1.7 | first | fronting up and street manners; ties between people as data (G08), added here with their save bump, because S03 reads them (job O's order fault 3) | S03 whole, its three branches |
+| C19 It comes back | 1.7 | first | news that travels by people meeting: the per-person memory store with the seven slots per act it keeps (2.2.1, from C26 by job O) and the town's reading of Frank per person (G26), added here with their save bump | S06's coming-back lines |
 | C20 The count and the wash | 1.7 | first | the count and the wash (his decision 5) | N01, S06, SM-04; N05's branch 4 (the wash pushed twice) |
 | C21 Every act on suggested lines | 1.7 | volume | suggested lines for every remaining stage 1 act | N02's acts by keys |
 | C22 Every act by pad and typed | 1.7 | volume | sums and third persons on the pad; the typed path of R20 (built at C3) extended to every act | N02 whole |
