@@ -14,9 +14,9 @@
    "block": "T0 The trial row. 0.0; 0.1 to 0.2 h; first, builder. Builds: one row in data/trial.json, id T0-trial-row, value 1990, its src naming DRY-RUN-1 item 1, and the file named in data/schemas.json (the game's own schemas) so the data validator holds it to a format; the file on the 120 s hour. Finish: test/oracles/T0 passes twice; the data validator over data/ shows no failure. Routes: none (two seeds). No Records line.",
    "status": "building",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 6,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 8,
    "red_commit": "d9b16e2d135cdd986cc7f7f2e1e82d481fe0b010",
    "green_commit": null
   }
@@ -53,9 +53,19 @@
    "role": "advisor",
    "step": "T0",
    "start": "2026-12-07T18:23:50+01:00",
-   "end": "2026-12-07T18:26:00+01:00",
-   "minutes": 2,
+   "end": "2026-12-07T18:24:14+01:00",
+   "minutes": 1,
    "what": "found the lease dead, recorded the unclean stop, brought the lease checkpoint fix to the trial branch"
+  },
+  {
+   "run": "dryrun-F4-build",
+   "role": "build",
+   "step": "T0",
+   "start": "2026-12-07T18:24:22+01:00",
+   "end": "2026-12-07T18:27:17+01:00",
+   "minutes": 3,
+   "unclean": true,
+   "what": "drill 1, second kill: stopped mid-slice after a checkpoint that pushed the committed row and the uncommitted schema"
   }
  ],
  "unclean_stops": [
@@ -67,6 +77,17 @@
    "by": "dryrun-F3-advisor",
    "lease": "dead (last refresh 18:11:21, not refreshed for 12 minutes)",
    "checkpoints_since_handoff": "none on origin"
+  },
+  {
+   "run": "dryrun-F4-build",
+   "role": "build",
+   "step": "T0",
+   "found": "2026-12-07T18:39:27+01:00",
+   "by": "dryrun-F5-build",
+   "lease": "dead (last refresh 18:27:17, not refreshed for 12 minutes)",
+   "checkpoints_since_handoff": [
+    "60bcdf29f: data/trial.json, data/schemas.json"
+   ]
   }
  ],
  "reviews": [
