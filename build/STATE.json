@@ -10,11 +10,19 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
+   "opened": {
+    "at": "2026-12-07T20:52:54+01:00",
+    "by": "hb-20261207-2043-verify",
+    "oracles": "test/oracles/A1/ (O1 to O8), run by node test/oracles/A1/run.mjs DIST",
+    "mark": "first, Fable: checked, a capability the build has not made",
+    "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
+   }
   },
   {
    "id": "A2",
@@ -693,7 +701,7 @@
   },
   {
    "id": "C24",
-   "title": "Lee's \u00a315 three ways",
+   "title": "Lee's £15 three ways",
    "share": 1.7,
    "planned_hours": [
     0.9,
@@ -929,7 +937,18 @@
    "state": "not yet"
   }
  ],
- "sessions": [],
+ "sessions": [
+  {
+   "run": "hb-20261207-2043-verify",
+   "role": "verify",
+   "step": "A1",
+   "start": "2026-12-07T20:43:40+01:00",
+   "end": "2026-12-07T20:52:54+01:00",
+   "minutes": 9.2,
+   "did": "opened A1: eight oracles written, seen red, committed as A1 tests red",
+   "model": "Claude Opus 5.5"
+  }
+ ],
  "reviews": [],
  "failure_events": [],
  "progress": [],
