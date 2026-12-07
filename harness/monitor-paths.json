@@ -1,0 +1,19 @@
+{
+ "file": "harness/monitor-paths.json",
+ "what": "The monitor channel's fixed paths: where the monitors read the very records the simulation steps on (BUILD-METHOD 4.12). Paths are dotted, from the page's window. Frozen with the harness; only a verifier amends this file, with an audit line. Fitted to the base build (the prototype's G, TECH-PLAN 2 to 5); the stage 1 core keeps these records at these paths, or the verifier opening A1 amends the paths to where the core keeps them, never to a copy.",
+ "second_copy_rule": "A record kept for the monitor beside the one the simulation steps on is a fault. collect.js probe() writes a mark into each monitored record, steps the game one tick and reads it back: a mirror rebuilt from another record loses the mark (BUILD-METHOD 4.12; REVIEW-BUILD-METHOD-2026-12-03 SF4). The probe changes state, so it runs only in a scratch run, never a deciding one.",
+ "faults": "LEDGER.game.faults",
+ "people": {"map": "LEDGER.G.people", "x": "x", "y": "z", "space": "space", "moving": "moving", "mode": "mode", "dead": "dead", "holds": "holds", "named_list": "LEDGER.G.named", "named_flag": "named"},
+ "frank": {"record": "LEDGER.G.tom", "x": "x", "y": "z", "space": "space", "dead": "dead", "holds": "holds", "weapon": "weapon"},
+ "vehicles": {"car": "LEDGER.G.car"},
+ "holders": {"pocket": "LEDGER.G.money.clean", "tin": "LEDGER.G.money.dirty"},
+ "holders_map": "LEDGER.G.x.econ.holders",
+ "flows": {"list": "LEDGER.G.x.econ.flows", "trimmed": "LEDGER.G.x.econ.old", "deed": "deed"},
+ "deeds": {"map": "LEDGER.G.ev", "saw": "wit", "heard": "heard", "by": "by"},
+ "tellings": {"list": "LEDGER.G.transfers", "to": "b", "deed": "e"},
+ "ledger": {"list": "LEDGER.G.ledger.book.entries", "deed": "ev", "how": "how", "cause": "cause", "text": "what"},
+ "tick_ms": "LEDGER.G.perfLog.tickMs",
+ "town_ms": "LEDGER.G.perfLog.townMs",
+ "step": "LEDGER.step",
+ "in_range": "LEDGER.G.scene.range"
+}

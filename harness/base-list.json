@@ -1,0 +1,569 @@
+{
+ "file": "harness/base-list.json",
+ "what": "What already fails on the base build (BUILD-METHOD 4.5): each kind is logged and fails nothing until the step that builds or removes what it checks; any other failure fails the verification. Made by harness/monitors/run_base.mjs, two runs.",
+ "made": "2026-12-07T15:53:59.654Z",
+ "made_on": "the base build: the prototype source on stage-1-phase0 built by tools/lane/prototype/build.py --allow-changed with one-sim.wasm e25ce7e5529c and the 13 art files matching PUBLISHED.json",
+ "until_rule": "BUILD-METHOD 4.5: a kind on this list is logged and fails nothing until its step; any other failure fails the verification; cover_check fails if a kind is left to no step",
+ "ticks_per_run": 6000,
+ "step_seconds": 0.05,
+ "runtime": [
+  {
+   "kind": "Ledger-line trace: Ledger line # \"Came off the ferry with one suitcase\" has no way of knowing (Did it)",
+   "run1": 1,
+   "run2": 1,
+   "until": "C4 (the Ledger-line trace counts from here)"
+  },
+  {
+   "kind": "Ledger-line trace: Ledger line # \"He carries his suitcase in his hand\" has no way of knowing (His own pockets)",
+   "run1": 1,
+   "run2": 1,
+   "until": "C4 (the Ledger-line trace counts from here)"
+  },
+  {
+   "kind": "Ledger-line trace: Ledger line # \"Nobody saw\" has no way of knowing (Saw nobody)",
+   "run1": 1,
+   "run2": 1,
+   "until": "C4 (the Ledger-line trace counts from here)"
+  },
+  {
+   "kind": "position guard: albert went into home, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: alison left <id> at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: alison vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: brenda left ?fish at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: brenda went into home, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: dennis vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: grace left <id> at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: grace went into home, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: hal left ?coin at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: hal went into home, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: julie left <id> at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: julie went into grocer from (#, #), not at one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: julie went into home, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: kevin left <id> at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: kevin vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: kevin went into mickeys from (#, #), not at one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: lee vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: named pc came onto the street at (#, #), no spawn point serves him",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: named terry came onto the street at (#, #), no spawn point serves him",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: nora left chapel at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: nora left home without having entered it",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: nora went into chapel from (#, #), not at one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: nora went into home, which is on no whitelist",
+   "run1": 2,
+   "run2": 2,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: norman left tangs without having entered it",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: norman went into tangs, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: pauline left <id> at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: pauline vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: shaun vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: susan left ?harbour at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: susan left harbour without having entered it",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: susan went into harbour, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: sylvia left ?tearoom at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: sylvia went into boarding, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: terry left tangs without having entered it",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: terry vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: terry went into tangs, which is on no whitelist",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: wayne left ?rita at (#, #), not by one of its doors",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: wayne vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "position guard: yardlad vanished from the street at (#, #), not at an edge, stop or gangway",
+   "run1": 1,
+   "run2": 1,
+   "until": "A4a (Quay Street built from map.json; every door whitelisted and tied to its building)"
+  },
+  {
+   "kind": "tick budget: logic step #th percentile # ms over # ticks (under # wanted)",
+   "run1": 1,
+   "run2": 1,
+   "until": "A1 (the fixed step: 99.9th percentile under 4 ms)"
+  }
+ ],
+ "other": [
+  {
+   "kind": "tick timing: the base build keeps no tick log at monitor-paths tick_ms, so the harness clock stood in and the game reported 0 ms (underReported)",
+   "until": "A1 (LEDGER.perf and the tick log)"
+  },
+  {
+   "kind": "town step: not measured (no town_ms record)",
+   "until": "A1"
+  },
+  {
+   "kind": "dead rules (static, harness/dead_rules.mjs): 232 (30 rule functions never called, 109 returned fields unread, 25 events unheard, 56 saved fields write-only, 2 log-only, 10 dead exports)",
+   "until": "A2 (dead rules to zero)"
+  }
+ ],
+ "not_measured": [
+  "town step"
+ ],
+ "tick_p999_ms": [
+  5.099999999627471,
+  4.600000000093132
+ ],
+ "timing": [
+  {
+   "harnessMs": 856.5000000069849,
+   "gameMs": 0,
+   "underReported": true
+  },
+  {
+   "harnessMs": 761.8999999985099,
+   "gameMs": 0,
+   "underReported": true
+  }
+ ],
+ "second_copy_probe": [
+  {
+   "probed": [
+    "position of sheila",
+    "holder pocket",
+    "holder tin",
+    "the deed record"
+   ],
+   "secondCopies": []
+  },
+  {
+   "probed": [
+    "position of sheila",
+    "holder pocket",
+    "holder tin",
+    "the deed record"
+   ],
+   "secondCopies": []
+  }
+ ],
+ "page_errors": [],
+ "seconds": [
+  17,
+  16
+ ],
+ "examples": [
+  {
+   "monitor": "Ledger-line trace",
+   "tick": 1,
+   "who": null,
+   "what": "Ledger line 0 \"Came off the ferry with one suitcase\" has no way of knowing (Did it)"
+  },
+  {
+   "monitor": "Ledger-line trace",
+   "tick": 1,
+   "who": null,
+   "what": "Ledger line 1 \"He carries his suitcase in his hand\" has no way of knowing (His own pockets)"
+  },
+  {
+   "monitor": "Ledger-line trace",
+   "tick": 1,
+   "who": null,
+   "what": "Ledger line 2 \"Nobody saw\" has no way of knowing (Saw nobody)"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 62,
+   "who": "kevin",
+   "what": "kevin went into mickeys from (7.2, 36.0), not at one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 219,
+   "who": "julie",
+   "what": "julie went into grocer from (7.2, 10.0), not at one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 279,
+   "who": "nora",
+   "what": "nora went into home, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 410,
+   "who": "terry",
+   "what": "named terry came onto the street at (3.2, -213.8), no spawn point serves him"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 515,
+   "who": "sylvia",
+   "what": "sylvia left ?tearoom at (-7.2, -7.5), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 603,
+   "who": "kevin",
+   "what": "kevin left qs_mickeys at (7.0, 35.9), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 694,
+   "who": "julie",
+   "what": "julie left qs_grocer at (7.1, 10.2), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 811,
+   "who": "sylvia",
+   "what": "sylvia went into boarding, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1031,
+   "who": "julie",
+   "what": "julie went into home, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1064,
+   "who": "susan",
+   "what": "susan left ?harbour at (-28.7, 41.9), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1081,
+   "who": "grace",
+   "what": "grace left quay_caff at (-7.1, -29.0), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1082,
+   "who": "grace",
+   "what": "grace went into home, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1243,
+   "who": "brenda",
+   "what": "brenda left ?fish at (7.1, 26.8), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1244,
+   "who": "brenda",
+   "what": "brenda went into home, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1372,
+   "who": "terry",
+   "what": "terry went into tangs, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1400,
+   "who": "nora",
+   "what": "nora left home without having entered it"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1400,
+   "who": "norman",
+   "what": "norman went into tangs, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1425,
+   "who": "alison",
+   "what": "alison left quay_caff at (-7.2, -28.8), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1478,
+   "who": "nora",
+   "what": "nora went into chapel from (-18.6, -67.0), not at one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1783,
+   "who": "hal",
+   "what": "hal left ?coin at (-7.1, -36.0), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1784,
+   "who": "hal",
+   "what": "hal went into home, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1786,
+   "who": "wayne",
+   "what": "wayne left ?rita at (7.2, -28.8), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1825,
+   "who": "shaun",
+   "what": "shaun vanished from the street at (2.2, -214.0), not at an edge, stop or gangway"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 1829,
+   "who": "lee",
+   "what": "lee vanished from the street at (158.0, 47.0), not at an edge, stop or gangway"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 2690,
+   "who": "nora",
+   "what": "nora left chapel at (-18.4, -67.0), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 2692,
+   "who": "pauline",
+   "what": "pauline left qs_mickeys at (7.2, 35.8), not by one of its doors"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 2761,
+   "who": "terry",
+   "what": "terry left tangs without having entered it"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 2766,
+   "who": "susan",
+   "what": "susan went into harbour, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 2884,
+   "who": "alison",
+   "what": "alison vanished from the street at (2.2, -214.0), not at an edge, stop or gangway"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 2941,
+   "who": "norman",
+   "what": "norman left tangs without having entered it"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 3567,
+   "who": "kevin",
+   "what": "kevin vanished from the street at (2.2, -214.0), not at an edge, stop or gangway"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 3828,
+   "who": "albert",
+   "what": "albert went into home, which is on no whitelist"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 4144,
+   "who": "pauline",
+   "what": "pauline vanished from the street at (2.2, -214.0), not at an edge, stop or gangway"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 4179,
+   "who": "wayne",
+   "what": "wayne vanished from the street at (2.2, -214.0), not at an edge, stop or gangway"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 4461,
+   "who": "pc",
+   "what": "named pc came onto the street at (5.6, 14.0), no spawn point serves him"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 5457,
+   "who": "terry",
+   "what": "terry vanished from the street at (2.2, -214.0), not at an edge, stop or gangway"
+  },
+  {
+   "monitor": "position guard",
+   "tick": 5565,
+   "who": "susan",
+   "what": "susan left harbour without having entered it"
+  }
+ ]
+}

@@ -1,0 +1,3709 @@
+{
+ "file": "harness/whitelist.json",
+ "made_by": "harness/make_frozen.py make; frozen with the harness (4.3, 4.12); only a verifier amends it, with an audit line",
+ "made_from": {
+  "map.json": "af9094c355a4aedca557d825bc570d1a9ba3d4b449e81515e8429703fa5694af",
+  "places.json": "12c05be68a81d0780ea2c699752ed725d73f8b4d4442fcded27237be21588cfb",
+  "rooms.json": "082dab55038a0f24d95edf7968b2d691446b183b64ac2b957790f54599e0973d",
+  "routines.json": "4bd6b01717cf82a27853e8403ebb22a2b35926703de154f02ce20af121759946",
+  "vehicles.json": "4a1ce37165269ec2bca1dde3092d19973ef097c9a3ec18d8fbacc22ee513d855",
+  "crowd.json": "3f92e6d058c39b80397088c98319280c84529bc7d79d4e1361d60469d73d25e4"
+ },
+ "frame": "map.json's: metres, origin the ferry landing, x east, y north",
+ "rules": {
+  "door_radius_m": 2.5,
+  "vehicle_radius_m": 3.5,
+  "crowd_spawn_min_distance_m": 30,
+  "crowd_spawn_out_of_sight": true,
+  "crowd_doors": "a crowd figure may also appear at any door that serves anyone, out of sight (crowd.json spawn_where)",
+  "src": "BUILD-METHOD 4.5 point 5; crowd.json spawn_rule; routines.json rules.from_off_the_hook"
+ },
+ "buildings": {
+  "qs_mickeys": {
+   "name": "Mickey's",
+   "place": "mickeys",
+   "rooms": [
+    "mickeys_office",
+    "mickeys_back_room",
+    "mickeys_inner_office",
+    "mickeys_stair_hall",
+    "flat_kitchen",
+    "flat_living",
+    "flat_bedroom"
+   ],
+   "never_entered": false
+  },
+  "qs_laveracks": {
+   "name": "Laverack's",
+   "place": "laveracks",
+   "rooms": [
+    "laveracks_front",
+    "laveracks_back"
+   ],
+   "never_entered": false
+  },
+  "qs_ritas": {
+   "name": "Rita's",
+   "place": "ritas",
+   "rooms": [
+    "ritas_shop",
+    "ritas_back_room"
+   ],
+   "never_entered": false
+  },
+  "qs_empty_unit": {
+   "name": "the empty unit",
+   "place": "empty_unit",
+   "rooms": [],
+   "never_entered": false
+  },
+  "qs_launderette": {
+   "name": "the Washeteria",
+   "place": "launderette",
+   "rooms": [
+    "launderette_front",
+    "launderette_back"
+   ],
+   "never_entered": false
+  },
+  "qs_grocer": {
+   "name": "Hook Stores",
+   "place": "grocer",
+   "rooms": [
+    "grocer_front",
+    "grocer_back"
+   ],
+   "never_entered": false
+  },
+  "qs_chandler": {
+   "name": "the chandlery",
+   "place": "chandlery",
+   "rooms": [
+    "chandlery"
+   ],
+   "never_entered": false
+  },
+  "qs_ada": {
+   "name": "Ada's",
+   "place": "adas",
+   "rooms": [
+    "ada_front_room",
+    "ada_kitchen"
+   ],
+   "never_entered": false
+  },
+  "qs_cottage_4": {
+   "name": "4 Quay Street",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "qs_cottage_6": {
+   "name": "6 Quay Street",
+   "place": null,
+   "rooms": [
+    "home_qs_cottage_6"
+   ],
+   "never_entered": false
+  },
+  "qs_pearts": {
+   "name": "Peart's",
+   "place": "newsagent",
+   "rooms": [
+    "newsagent_front",
+    "newsagent_back"
+   ],
+   "never_entered": false
+  },
+  "qs_ironmonger": {
+   "name": "the ironmonger's",
+   "place": "ironmonger",
+   "rooms": [
+    "ironmonger_front",
+    "ironmonger_back"
+   ],
+   "never_entered": false
+  },
+  "qs_copper_kettle": {
+   "name": "the Copper Kettle",
+   "place": "tea_room",
+   "rooms": [
+    "tea_room"
+   ],
+   "never_entered": false
+  },
+  "qs_corner_store": {
+   "name": "the builder's store",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "quay_smokehouse": {
+   "name": "the smoke house",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "quay_snooker": {
+   "name": "the snooker hall",
+   "place": "snooker_hall",
+   "rooms": [
+    "snooker_hall"
+   ],
+   "never_entered": false
+  },
+  "quay_regent": {
+   "name": "Regent House",
+   "place": "boarding_house",
+   "rooms": [
+    "regent_hall",
+    "regent_room_2"
+   ],
+   "never_entered": false
+  },
+  "quay_caff": {
+   "name": "Rinaldi's",
+   "place": "caff",
+   "rooms": [
+    "caff",
+    "caff_back"
+   ],
+   "never_entered": false
+  },
+  "quay_metcalfes": {
+   "name": "Metcalfe's",
+   "place": "metcalfes",
+   "rooms": [
+    "metcalfes_shop",
+    "metcalfes_back"
+   ],
+   "never_entered": false
+  },
+  "quay_secondhand": {
+   "name": "the second-hand shop",
+   "place": "second_hand",
+   "rooms": [
+    "secondhand_shop",
+    "secondhand_store"
+   ],
+   "never_entered": false
+  },
+  "quay_chandler_store": {
+   "name": "the chandler's store",
+   "place": null,
+   "rooms": [
+    "chandler_store"
+   ],
+   "never_entered": false
+  },
+  "quay_ships_stores": {
+   "name": "the ship's stores",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "quay_net_store": {
+   "name": "the net store",
+   "place": "widow_base",
+   "rooms": [
+    "widow_net_store",
+    "widow_dock_office"
+   ],
+   "never_entered": false
+  },
+  "quay_fish_merchants": {
+   "name": "the fish merchants' office",
+   "place": null,
+   "rooms": [
+    "fish_merchants_office"
+   ],
+   "never_entered": false
+  },
+  "quay_boxing": {
+   "name": "the boxing club",
+   "place": "boxing_club",
+   "rooms": [
+    "boxing_hall"
+   ],
+   "never_entered": false
+  },
+  "dock_customs": {
+   "name": "the customs house",
+   "place": "customs",
+   "rooms": [],
+   "never_entered": false
+  },
+  "dock_bonded": {
+   "name": "the bonded store",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "dock_harbour_board": {
+   "name": "the Harbour Board",
+   "place": "harbour_board",
+   "rooms": [
+    "harbour_board_counter"
+   ],
+   "never_entered": false
+  },
+  "dock_gate": {
+   "name": "the dock gate",
+   "place": "dock_gate",
+   "rooms": [],
+   "never_entered": false
+  },
+  "dent_1": {
+   "name": "Dent's warehouse 1",
+   "place": "dents_warehouses",
+   "rooms": [
+    "dent_warehouse_office"
+   ],
+   "never_entered": false
+  },
+  "dent_2": {
+   "name": "Dent's warehouse 2",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "dent_3": {
+   "name": "Dent's warehouse 3",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "dent_4": {
+   "name": "Dent's warehouse 4",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "dock_gate_sheds": {
+   "name": "the dock gate's sheds",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cold_stores": {
+   "name": "the Old Basin Cold Stores",
+   "place": "cold_stores",
+   "rooms": [
+    "cold_store_office"
+   ],
+   "never_entered": false
+  },
+  "lot_hut": {
+   "name": "the lot's hut",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_garage": {
+   "name": "Holt's garage",
+   "place": "garage",
+   "rooms": [
+    "garage_workshop",
+    "garage_office"
+   ],
+   "never_entered": false
+  },
+  "cs_house_2": {
+   "name": "5 Cold Store Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_house_3": {
+   "name": "7 Cold Store Road",
+   "place": null,
+   "rooms": [
+    "home_cs_house_3"
+   ],
+   "never_entered": false
+  },
+  "cs_house_4": {
+   "name": "9 Cold Store Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_house_5": {
+   "name": "11 Cold Store Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_house_6": {
+   "name": "13 Cold Store Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_house_7": {
+   "name": "15 Cold Store Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_house_8": {
+   "name": "17 Cold Store Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_house_9": {
+   "name": "19 Cold Store Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_agar": {
+   "name": "Agar's agents",
+   "place": "agar_base",
+   "rooms": [
+    "agar_front_office",
+    "agar_back_room"
+   ],
+   "never_entered": false
+  },
+  "cs_workshop_1": {
+   "name": "the workshop",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cs_workshop_2": {
+   "name": "the workshop",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "basin_wh_1": {
+   "name": "Basin Road warehouse 1",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "basin_wh_2": {
+   "name": "Basin Road warehouse 2",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "basin_wh_3": {
+   "name": "Basin Road warehouse 3",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "basin_wh_4": {
+   "name": "Basin Road warehouse 4",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "basin_wh_5": {
+   "name": "Basin Road warehouse 5",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "iveson_hut": {
+   "name": "Iveson's hut",
+   "place": "iveson_hut",
+   "rooms": [
+    "iveson_hut"
+   ],
+   "never_entered": false
+  },
+  "burned_warehouse": {
+   "name": "the burned warehouse",
+   "place": "burned_warehouse",
+   "rooms": [
+    "burned_warehouse_shell"
+   ],
+   "never_entered": false
+  },
+  "bt_wh_3": {
+   "name": "3 Basin Top",
+   "place": "net_loft",
+   "rooms": [
+    "net_loft"
+   ],
+   "never_entered": false
+  },
+  "bt_wh_7": {
+   "name": "7 Basin Top",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "bt_wh_9": {
+   "name": "9 Basin Top",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_2": {
+   "name": "2 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_4": {
+   "name": "4 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_6": {
+   "name": "6 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_8": {
+   "name": "8 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_10": {
+   "name": "10 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_12": {
+   "name": "12 North Road",
+   "place": null,
+   "rooms": [
+    "home_nr_12"
+   ],
+   "never_entered": false
+  },
+  "nr_14": {
+   "name": "14 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_wayne": {
+   "name": "Harrison's",
+   "place": "waynes_pawn",
+   "rooms": [
+    "waynes_pawn",
+    "waynes_back_room"
+   ],
+   "never_entered": false
+  },
+  "nr_18": {
+   "name": "18 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_20": {
+   "name": "20 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_22": {
+   "name": "22 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_24": {
+   "name": "24 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_26": {
+   "name": "26 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_28": {
+   "name": "28 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_30": {
+   "name": "30 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_32": {
+   "name": "32 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_34": {
+   "name": "34 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_corner_shop": {
+   "name": "the corner shop",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_38": {
+   "name": "38 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_40": {
+   "name": "40 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_42": {
+   "name": "42 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_44": {
+   "name": "44 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_46": {
+   "name": "46 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_48": {
+   "name": "48 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_50": {
+   "name": "50 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_52": {
+   "name": "52 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_54": {
+   "name": "54 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_56": {
+   "name": "56 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_58": {
+   "name": "58 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_60": {
+   "name": "60 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_62": {
+   "name": "62 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_64": {
+   "name": "64 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_66": {
+   "name": "66 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_68": {
+   "name": "68 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_1": {
+   "name": "1 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_3": {
+   "name": "3 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_5": {
+   "name": "5 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_7": {
+   "name": "7 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_9": {
+   "name": "9 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_builders": {
+   "name": "the builders' merchant",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_13": {
+   "name": "13 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_15": {
+   "name": "15 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_17": {
+   "name": "17 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_19": {
+   "name": "19 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_21": {
+   "name": "21 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_23": {
+   "name": "23 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_25": {
+   "name": "25 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_27": {
+   "name": "27 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_old_pub": {
+   "name": "the Mariner (boarded)",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_31": {
+   "name": "31 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_33": {
+   "name": "33 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_35": {
+   "name": "35 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_37": {
+   "name": "37 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_39": {
+   "name": "39 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_41": {
+   "name": "41 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_43": {
+   "name": "43 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_45": {
+   "name": "45 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_47": {
+   "name": "47 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_49": {
+   "name": "49 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cammack_lockups_s": {
+   "name": "Cammack's lock-ups (south court)",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cammack_lockups": {
+   "name": "Cammack's lock-ups",
+   "place": "cammack_base",
+   "rooms": [
+    "cammack_lockup"
+   ],
+   "never_entered": false
+  },
+  "nr_53": {
+   "name": "53 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_55": {
+   "name": "55 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "nr_57": {
+   "name": "57 North Road",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "bp_chippy": {
+   "name": "Dobson's",
+   "place": "chip_shop",
+   "rooms": [
+    "chip_shop"
+   ],
+   "never_entered": false
+  },
+  "bp_house_3": {
+   "name": "3 Back Parade",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "bp_house_5": {
+   "name": "5 Back Parade",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "chapel": {
+   "name": "the chapel",
+   "place": "chapel",
+   "rooms": [
+    "chapel"
+   ],
+   "never_entered": false
+  },
+  "chapel_hall": {
+   "name": "the chapel hall",
+   "place": "chapel_hall",
+   "rooms": [
+    "chapel_hall"
+   ],
+   "never_entered": false
+  },
+  "priests_house": {
+   "name": "the priest's house",
+   "place": "priests_house",
+   "rooms": [
+    "priests_front_room"
+   ],
+   "never_entered": false
+  },
+  "cl_barber": {
+   "name": "the barber",
+   "place": "barber",
+   "rooms": [
+    "barber"
+   ],
+   "never_entered": false
+  },
+  "cl_7": {
+   "name": "7 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_9": {
+   "name": "9 Chapel Lane",
+   "place": null,
+   "rooms": [
+    "home_cl_9"
+   ],
+   "never_entered": false
+  },
+  "cl_11": {
+   "name": "11 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_13": {
+   "name": "13 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_15": {
+   "name": "15 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_17": {
+   "name": "17 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_19": {
+   "name": "19 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_21": {
+   "name": "21 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_23": {
+   "name": "the retired doctor's",
+   "place": "doctors",
+   "rooms": [
+    "doctor_front_room"
+   ],
+   "never_entered": false
+  },
+  "cl_25": {
+   "name": "25 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_27": {
+   "name": "27 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_29": {
+   "name": "29 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_31": {
+   "name": "31 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_33": {
+   "name": "33 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_35": {
+   "name": "35 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "school": {
+   "name": "the school (closed)",
+   "place": "school",
+   "rooms": [],
+   "never_entered": true
+  },
+  "cl_4": {
+   "name": "4 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_6": {
+   "name": "6 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_8": {
+   "name": "8 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_10": {
+   "name": "10 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_12": {
+   "name": "12 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_14": {
+   "name": "14 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_16": {
+   "name": "16 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_18": {
+   "name": "18 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_20": {
+   "name": "20 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_22": {
+   "name": "22 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_24": {
+   "name": "24 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "pigeon_loft": {
+   "name": "the pigeon loft",
+   "place": "pigeon_loft",
+   "rooms": [
+    "pigeon_loft"
+   ],
+   "never_entered": false
+  },
+  "cl_w_0": {
+   "name": "101 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_w_1": {
+   "name": "103 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_w_2": {
+   "name": "105 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_w_3": {
+   "name": "107 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_w_4": {
+   "name": "109 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_w_5": {
+   "name": "111 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "cl_w_6": {
+   "name": "113 Chapel Lane",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "landing_shelter": {
+   "name": "the landing shelter",
+   "place": null,
+   "rooms": [],
+   "never_entered": false
+  },
+  "ice_hut": {
+   "name": "the ice hut",
+   "place": "fish_dock",
+   "rooms": [],
+   "never_entered": false
+  }
+ },
+ "spaces": {
+  "ada_front_room": "qs_ada",
+  "ada_kitchen": "qs_ada",
+  "adas": "qs_ada",
+  "agar_back_room": "cs_agar",
+  "agar_base": "cs_agar",
+  "agar_front_office": "cs_agar",
+  "barber": "cl_barber",
+  "basin_wh_1": "basin_wh_1",
+  "basin_wh_2": "basin_wh_2",
+  "basin_wh_3": "basin_wh_3",
+  "basin_wh_4": "basin_wh_4",
+  "basin_wh_5": "basin_wh_5",
+  "boarding_house": "quay_regent",
+  "boxing_club": "quay_boxing",
+  "boxing_hall": "quay_boxing",
+  "bp_chippy": "bp_chippy",
+  "bp_house_3": "bp_house_3",
+  "bp_house_5": "bp_house_5",
+  "bt_wh_3": "bt_wh_3",
+  "bt_wh_7": "bt_wh_7",
+  "bt_wh_9": "bt_wh_9",
+  "burned_warehouse": "burned_warehouse",
+  "burned_warehouse_shell": "burned_warehouse",
+  "caff": "quay_caff",
+  "caff_back": "quay_caff",
+  "cammack_base": "cammack_lockups",
+  "cammack_lockup": "cammack_lockups",
+  "cammack_lockups": "cammack_lockups",
+  "cammack_lockups_s": "cammack_lockups_s",
+  "chandler_store": "quay_chandler_store",
+  "chandlery": "qs_chandler",
+  "chapel": "chapel",
+  "chapel_hall": "chapel_hall",
+  "chip_shop": "bp_chippy",
+  "cl_10": "cl_10",
+  "cl_11": "cl_11",
+  "cl_12": "cl_12",
+  "cl_13": "cl_13",
+  "cl_14": "cl_14",
+  "cl_15": "cl_15",
+  "cl_16": "cl_16",
+  "cl_17": "cl_17",
+  "cl_18": "cl_18",
+  "cl_19": "cl_19",
+  "cl_20": "cl_20",
+  "cl_21": "cl_21",
+  "cl_22": "cl_22",
+  "cl_23": "cl_23",
+  "cl_24": "cl_24",
+  "cl_25": "cl_25",
+  "cl_27": "cl_27",
+  "cl_29": "cl_29",
+  "cl_31": "cl_31",
+  "cl_33": "cl_33",
+  "cl_35": "cl_35",
+  "cl_4": "cl_4",
+  "cl_6": "cl_6",
+  "cl_7": "cl_7",
+  "cl_8": "cl_8",
+  "cl_9": "cl_9",
+  "cl_barber": "cl_barber",
+  "cl_w_0": "cl_w_0",
+  "cl_w_1": "cl_w_1",
+  "cl_w_2": "cl_w_2",
+  "cl_w_3": "cl_w_3",
+  "cl_w_4": "cl_w_4",
+  "cl_w_5": "cl_w_5",
+  "cl_w_6": "cl_w_6",
+  "cold_store_office": "cold_stores",
+  "cold_stores": "cold_stores",
+  "cs_agar": "cs_agar",
+  "cs_garage": "cs_garage",
+  "cs_house_2": "cs_house_2",
+  "cs_house_3": "cs_house_3",
+  "cs_house_4": "cs_house_4",
+  "cs_house_5": "cs_house_5",
+  "cs_house_6": "cs_house_6",
+  "cs_house_7": "cs_house_7",
+  "cs_house_8": "cs_house_8",
+  "cs_house_9": "cs_house_9",
+  "cs_workshop_1": "cs_workshop_1",
+  "cs_workshop_2": "cs_workshop_2",
+  "customs": "dock_customs",
+  "d_allot_gate": "allotments",
+  "d_bonded": "dock_bonded",
+  "d_bp_1": "bp_chippy",
+  "d_bp_3": "bp_house_3",
+  "d_bp_5": "bp_house_5",
+  "d_br_1": "basin_wh_1",
+  "d_br_2": "iveson_yard",
+  "d_br_3": "basin_wh_2",
+  "d_br_5": "basin_wh_3",
+  "d_br_7": "basin_wh_4",
+  "d_br_9": "basin_wh_5",
+  "d_bt_3": "bt_wh_3",
+  "d_bt_5": "burned_warehouse",
+  "d_bt_7": "bt_wh_7",
+  "d_bt_9": "bt_wh_9",
+  "d_chapel_hall": "chapel_hall",
+  "d_cl_1": "chapel",
+  "d_cl_10": "cl_10",
+  "d_cl_101": "cl_w_0",
+  "d_cl_103": "cl_w_1",
+  "d_cl_105": "cl_w_2",
+  "d_cl_107": "cl_w_3",
+  "d_cl_109": "cl_w_4",
+  "d_cl_11": "cl_11",
+  "d_cl_111": "cl_w_5",
+  "d_cl_113": "cl_w_6",
+  "d_cl_12": "cl_12",
+  "d_cl_13": "cl_13",
+  "d_cl_14": "cl_14",
+  "d_cl_15": "cl_15",
+  "d_cl_16": "cl_16",
+  "d_cl_17": "cl_17",
+  "d_cl_18": "cl_18",
+  "d_cl_19": "cl_19",
+  "d_cl_2": "school_yard",
+  "d_cl_20": "cl_20",
+  "d_cl_21": "cl_21",
+  "d_cl_22": "cl_22",
+  "d_cl_23": "cl_23",
+  "d_cl_24": "cl_24",
+  "d_cl_25": "cl_25",
+  "d_cl_27": "cl_27",
+  "d_cl_29": "cl_29",
+  "d_cl_3": "priests_house",
+  "d_cl_31": "cl_31",
+  "d_cl_33": "cl_33",
+  "d_cl_35": "cl_35",
+  "d_cl_4": "cl_4",
+  "d_cl_5": "cl_barber",
+  "d_cl_6": "cl_6",
+  "d_cl_7": "cl_7",
+  "d_cl_8": "cl_8",
+  "d_cl_9": "cl_9",
+  "d_cold_office": "cold_stores",
+  "d_cold_yard": "cold_stores",
+  "d_cs_11": "cs_house_5",
+  "d_cs_13": "cs_house_6",
+  "d_cs_15": "cs_house_7",
+  "d_cs_17": "cs_house_8",
+  "d_cs_19": "cs_house_9",
+  "d_cs_2": "cs_agar",
+  "d_cs_3": "cs_garage",
+  "d_cs_4": "cs_workshop_1",
+  "d_cs_5": "cs_house_2",
+  "d_cs_6": "cs_workshop_2",
+  "d_cs_7": "cs_house_3",
+  "d_cs_9": "cs_house_4",
+  "d_dock_1": "dock_customs",
+  "d_dock_3": "dock_harbour_board",
+  "d_dock_gate": "dock_gate",
+  "d_gate_sheds": "dock_gate_sheds",
+  "d_ice_hut": "ice_hut",
+  "d_iveson_hut": "iveson_hut",
+  "d_landing_gangway": "ferry_landing",
+  "d_lockup_1": "cammack_lockups_s",
+  "d_lockup_2": "cammack_lockups_s",
+  "d_lockup_3": "cammack_lockups",
+  "d_lockup_4": "cammack_lockups",
+  "d_lockup_5": "cammack_lockups",
+  "d_lot_gate": "lot",
+  "d_lot_hut": "lot_hut",
+  "d_mickeys_yard_quay_gate": "qs_mickeys_yard",
+  "d_nr_1": "nr_1",
+  "d_nr_10": "nr_10",
+  "d_nr_11": "nr_builders",
+  "d_nr_12": "nr_12",
+  "d_nr_13": "nr_13",
+  "d_nr_14": "nr_14",
+  "d_nr_15": "nr_15",
+  "d_nr_16": "nr_wayne",
+  "d_nr_17": "nr_17",
+  "d_nr_18": "nr_18",
+  "d_nr_19": "nr_19",
+  "d_nr_2": "nr_2",
+  "d_nr_20": "nr_20",
+  "d_nr_21": "nr_21",
+  "d_nr_22": "nr_22",
+  "d_nr_23": "nr_23",
+  "d_nr_24": "nr_24",
+  "d_nr_25": "nr_25",
+  "d_nr_26": "nr_26",
+  "d_nr_27": "nr_27",
+  "d_nr_28": "nr_28",
+  "d_nr_29": "nr_old_pub",
+  "d_nr_3": "nr_3",
+  "d_nr_30": "nr_30",
+  "d_nr_31": "nr_31",
+  "d_nr_32": "nr_32",
+  "d_nr_33": "nr_33",
+  "d_nr_34": "nr_34",
+  "d_nr_35": "nr_35",
+  "d_nr_36": "nr_corner_shop",
+  "d_nr_37": "nr_37",
+  "d_nr_38": "nr_38",
+  "d_nr_39": "nr_39",
+  "d_nr_4": "nr_4",
+  "d_nr_40": "nr_40",
+  "d_nr_41": "nr_41",
+  "d_nr_42": "nr_42",
+  "d_nr_43": "nr_43",
+  "d_nr_44": "nr_44",
+  "d_nr_45": "nr_45",
+  "d_nr_46": "nr_46",
+  "d_nr_47": "nr_47",
+  "d_nr_48": "nr_48",
+  "d_nr_49": "nr_49",
+  "d_nr_5": "nr_5",
+  "d_nr_50": "nr_50",
+  "d_nr_52": "nr_52",
+  "d_nr_53": "nr_53",
+  "d_nr_54": "nr_54",
+  "d_nr_55": "nr_55",
+  "d_nr_56": "nr_56",
+  "d_nr_57": "nr_57",
+  "d_nr_58": "nr_58",
+  "d_nr_6": "nr_6",
+  "d_nr_60": "nr_60",
+  "d_nr_62": "nr_62",
+  "d_nr_64": "nr_64",
+  "d_nr_66": "nr_66",
+  "d_nr_68": "nr_68",
+  "d_nr_7": "nr_7",
+  "d_nr_8": "nr_8",
+  "d_nr_9": "nr_9",
+  "d_nr_wayne_back": "nr_wayne",
+  "d_pigeon_loft": "pigeon_loft",
+  "d_qs_1": "qs_mickeys",
+  "d_qs_10": "qs_ironmonger",
+  "d_qs_10_back": "qs_ironmonger",
+  "d_qs_10_yardgate": "qs_ironmonger_yard",
+  "d_qs_11": "qs_grocer",
+  "d_qs_11_back": "qs_grocer",
+  "d_qs_11_yardgate": "qs_grocer_yard",
+  "d_qs_12": "qs_copper_kettle",
+  "d_qs_12_back": "qs_copper_kettle",
+  "d_qs_12_yardgate": "qs_copper_kettle_yard",
+  "d_qs_13": "qs_chandler",
+  "d_qs_14": "qs_corner_store",
+  "d_qs_1_back": "qs_mickeys",
+  "d_qs_2": "qs_ada",
+  "d_qs_2_back": "qs_ada",
+  "d_qs_2_yardgate": "qs_ada_yard",
+  "d_qs_3": "qs_laveracks",
+  "d_qs_3_back": "qs_laveracks",
+  "d_qs_3_yardgate": "qs_laveracks_yard",
+  "d_qs_4": "qs_cottage_4",
+  "d_qs_4_back": "qs_cottage_4",
+  "d_qs_4_yardgate": "qs_cottage_4_yard",
+  "d_qs_5": "qs_ritas",
+  "d_qs_5_back": "qs_ritas",
+  "d_qs_5_yardgate": "qs_ritas_yard",
+  "d_qs_6": "qs_cottage_6",
+  "d_qs_6_back": "qs_cottage_6",
+  "d_qs_6_yardgate": "qs_cottage_6_yard",
+  "d_qs_7": "qs_empty_unit",
+  "d_qs_7_back": "qs_empty_unit",
+  "d_qs_7_yardgate": "qs_empty_unit_yard",
+  "d_qs_8": "qs_pearts",
+  "d_qs_8_back": "qs_pearts",
+  "d_qs_8_yardgate": "qs_pearts_yard",
+  "d_qs_9": "qs_launderette",
+  "d_qs_9_back": "qs_launderette",
+  "d_qs_9_yardgate": "qs_launderette_yard",
+  "d_quay_1": "quay_smokehouse",
+  "d_quay_10": "quay_fish_merchants",
+  "d_quay_11": "quay_boxing",
+  "d_quay_2": "quay_snooker",
+  "d_quay_3": "quay_regent",
+  "d_quay_4": "quay_caff",
+  "d_quay_5": "quay_metcalfes",
+  "d_quay_6": "quay_secondhand",
+  "d_quay_7": "quay_chandler_store",
+  "d_quay_8": "quay_ships_stores",
+  "d_quay_9": "quay_net_store",
+  "d_school": "school",
+  "d_tea_stall": "tea_stall",
+  "d_widow_office": "quay_net_store",
+  "d_wr_1": "dent_1",
+  "d_wr_3": "dent_2",
+  "d_wr_5": "dent_3",
+  "d_wr_7": "dent_4",
+  "dent_1": "dent_1",
+  "dent_2": "dent_2",
+  "dent_3": "dent_3",
+  "dent_4": "dent_4",
+  "dent_warehouse_office": "dent_1",
+  "dents_warehouses": "dent_1",
+  "dock_bonded": "dock_bonded",
+  "dock_customs": "dock_customs",
+  "dock_gate": "dock_gate",
+  "dock_gate_sheds": "dock_gate_sheds",
+  "dock_harbour_board": "dock_harbour_board",
+  "doctor_front_room": "cl_23",
+  "doctors": "cl_23",
+  "empty_unit": "qs_empty_unit",
+  "fish_dock": "ice_hut",
+  "fish_merchants_office": "quay_fish_merchants",
+  "flat_bedroom": "qs_mickeys",
+  "flat_kitchen": "qs_mickeys",
+  "flat_living": "qs_mickeys",
+  "garage": "cs_garage",
+  "garage_office": "cs_garage",
+  "garage_workshop": "cs_garage",
+  "grocer": "qs_grocer",
+  "grocer_back": "qs_grocer",
+  "grocer_front": "qs_grocer",
+  "harbour_board": "dock_harbour_board",
+  "harbour_board_back_office": "dock_harbour_board",
+  "harbour_board_counter": "dock_harbour_board",
+  "home_cl_9": "cl_9",
+  "home_cs_house_3": "cs_house_3",
+  "home_nr_12": "nr_12",
+  "home_qs_cottage_6": "qs_cottage_6",
+  "ice_hut": "ice_hut",
+  "ironmonger": "qs_ironmonger",
+  "ironmonger_back": "qs_ironmonger",
+  "ironmonger_front": "qs_ironmonger",
+  "iveson_hut": "iveson_hut",
+  "landing_shelter": "landing_shelter",
+  "launderette": "qs_launderette",
+  "launderette_back": "qs_launderette",
+  "launderette_front": "qs_launderette",
+  "laveracks": "qs_laveracks",
+  "laveracks_back": "qs_laveracks",
+  "laveracks_front": "qs_laveracks",
+  "lot_hut": "lot_hut",
+  "metcalfes": "quay_metcalfes",
+  "metcalfes_back": "quay_metcalfes",
+  "metcalfes_shop": "quay_metcalfes",
+  "mickeys": "qs_mickeys",
+  "mickeys_back_room": "qs_mickeys",
+  "mickeys_desk_drawer": "qs_mickeys",
+  "mickeys_inner_office": "qs_mickeys",
+  "mickeys_office": "qs_mickeys",
+  "mickeys_stair_hall": "qs_mickeys",
+  "net_loft": "bt_wh_3",
+  "newsagent": "qs_pearts",
+  "newsagent_back": "qs_pearts",
+  "newsagent_front": "qs_pearts",
+  "nr_1": "nr_1",
+  "nr_10": "nr_10",
+  "nr_12": "nr_12",
+  "nr_13": "nr_13",
+  "nr_14": "nr_14",
+  "nr_15": "nr_15",
+  "nr_17": "nr_17",
+  "nr_18": "nr_18",
+  "nr_19": "nr_19",
+  "nr_2": "nr_2",
+  "nr_20": "nr_20",
+  "nr_21": "nr_21",
+  "nr_22": "nr_22",
+  "nr_23": "nr_23",
+  "nr_24": "nr_24",
+  "nr_25": "nr_25",
+  "nr_26": "nr_26",
+  "nr_27": "nr_27",
+  "nr_28": "nr_28",
+  "nr_3": "nr_3",
+  "nr_30": "nr_30",
+  "nr_31": "nr_31",
+  "nr_32": "nr_32",
+  "nr_33": "nr_33",
+  "nr_34": "nr_34",
+  "nr_35": "nr_35",
+  "nr_37": "nr_37",
+  "nr_38": "nr_38",
+  "nr_39": "nr_39",
+  "nr_4": "nr_4",
+  "nr_40": "nr_40",
+  "nr_41": "nr_41",
+  "nr_42": "nr_42",
+  "nr_43": "nr_43",
+  "nr_44": "nr_44",
+  "nr_45": "nr_45",
+  "nr_46": "nr_46",
+  "nr_47": "nr_47",
+  "nr_48": "nr_48",
+  "nr_49": "nr_49",
+  "nr_5": "nr_5",
+  "nr_50": "nr_50",
+  "nr_52": "nr_52",
+  "nr_53": "nr_53",
+  "nr_54": "nr_54",
+  "nr_55": "nr_55",
+  "nr_56": "nr_56",
+  "nr_57": "nr_57",
+  "nr_58": "nr_58",
+  "nr_6": "nr_6",
+  "nr_60": "nr_60",
+  "nr_62": "nr_62",
+  "nr_64": "nr_64",
+  "nr_66": "nr_66",
+  "nr_68": "nr_68",
+  "nr_7": "nr_7",
+  "nr_8": "nr_8",
+  "nr_9": "nr_9",
+  "nr_builders": "nr_builders",
+  "nr_corner_shop": "nr_corner_shop",
+  "nr_old_pub": "nr_old_pub",
+  "nr_wayne": "nr_wayne",
+  "pigeon_loft": "pigeon_loft",
+  "priests_front_room": "priests_house",
+  "priests_house": "priests_house",
+  "qs_ada": "qs_ada",
+  "qs_chandler": "qs_chandler",
+  "qs_copper_kettle": "qs_copper_kettle",
+  "qs_corner_store": "qs_corner_store",
+  "qs_cottage_4": "qs_cottage_4",
+  "qs_cottage_6": "qs_cottage_6",
+  "qs_empty_unit": "qs_empty_unit",
+  "qs_grocer": "qs_grocer",
+  "qs_ironmonger": "qs_ironmonger",
+  "qs_launderette": "qs_launderette",
+  "qs_laveracks": "qs_laveracks",
+  "qs_mickeys": "qs_mickeys",
+  "qs_pearts": "qs_pearts",
+  "qs_ritas": "qs_ritas",
+  "quay_boxing": "quay_boxing",
+  "quay_caff": "quay_caff",
+  "quay_chandler_store": "quay_chandler_store",
+  "quay_fish_merchants": "quay_fish_merchants",
+  "quay_metcalfes": "quay_metcalfes",
+  "quay_net_store": "quay_net_store",
+  "quay_regent": "quay_regent",
+  "quay_secondhand": "quay_secondhand",
+  "quay_ships_stores": "quay_ships_stores",
+  "quay_smokehouse": "quay_smokehouse",
+  "quay_snooker": "quay_snooker",
+  "regent_hall": "quay_regent",
+  "regent_room_2": "quay_regent",
+  "ritas": "qs_ritas",
+  "ritas_back_room": "qs_ritas",
+  "ritas_shop": "qs_ritas",
+  "school": "school",
+  "second_hand": "quay_secondhand",
+  "secondhand_shop": "quay_secondhand",
+  "secondhand_store": "quay_secondhand",
+  "snooker_hall": "quay_snooker",
+  "tea_room": "qs_copper_kettle",
+  "toms_flat": "qs_mickeys",
+  "waynes_back_room": "nr_wayne",
+  "waynes_pawn": "nr_wayne",
+  "widow_base": "quay_net_store",
+  "widow_dock_office": "quay_net_store",
+  "widow_net_store": "quay_net_store"
+ },
+ "doors": [
+  {
+   "id": "d_qs_1",
+   "x": 125.125,
+   "y": 9.15,
+   "building": "qs_mickeys",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_1_back",
+   "x": 133.125,
+   "y": 10.5,
+   "building": "qs_mickeys",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_3",
+   "x": 125.125,
+   "y": 13.9,
+   "building": "qs_laveracks",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_3_back",
+   "x": 133.125,
+   "y": 16.5,
+   "building": "qs_laveracks",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_3_yardgate",
+   "x": 148.75,
+   "y": 16.5,
+   "building": "qs_laveracks_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_5",
+   "x": 125.125,
+   "y": 22.5,
+   "building": "qs_ritas",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_5_back",
+   "x": 133.125,
+   "y": 22.5,
+   "building": "qs_ritas",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_5_yardgate",
+   "x": 148.75,
+   "y": 22.5,
+   "building": "qs_ritas_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_7",
+   "x": 125.125,
+   "y": 28.5,
+   "building": "qs_empty_unit",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_7_back",
+   "x": 133.125,
+   "y": 28.5,
+   "building": "qs_empty_unit",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_7_yardgate",
+   "x": 148.75,
+   "y": 28.5,
+   "building": "qs_empty_unit_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_9",
+   "x": 125.125,
+   "y": 34.5,
+   "building": "qs_launderette",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_9_back",
+   "x": 133.125,
+   "y": 34.5,
+   "building": "qs_launderette",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_9_yardgate",
+   "x": 148.75,
+   "y": 34.5,
+   "building": "qs_launderette_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_11",
+   "x": 125.125,
+   "y": 42.647,
+   "building": "qs_grocer",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_11_back",
+   "x": 133.125,
+   "y": 40.5,
+   "building": "qs_grocer",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_11_yardgate",
+   "x": 148.75,
+   "y": 40.5,
+   "building": "qs_grocer_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_mickeys_yard_quay_gate",
+   "x": 141.0,
+   "y": 7.5,
+   "building": "qs_mickeys_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_13",
+   "x": 125.125,
+   "y": 48.5,
+   "building": "qs_chandler",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_2",
+   "x": 114.875,
+   "y": 10.5,
+   "building": "qs_ada",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_2_back",
+   "x": 106.875,
+   "y": 10.5,
+   "building": "qs_ada",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_2_yardgate",
+   "x": 65.706,
+   "y": 10.5,
+   "building": "qs_ada_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_4",
+   "x": 114.875,
+   "y": 16.5,
+   "building": "qs_cottage_4",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_4_back",
+   "x": 106.875,
+   "y": 16.5,
+   "building": "qs_cottage_4",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_4_yardgate",
+   "x": 70.412,
+   "y": 16.5,
+   "building": "qs_cottage_4_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_6",
+   "x": 114.875,
+   "y": 22.5,
+   "building": "qs_cottage_6",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_6_back",
+   "x": 106.875,
+   "y": 22.5,
+   "building": "qs_cottage_6",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_6_yardgate",
+   "x": 75.118,
+   "y": 22.5,
+   "building": "qs_cottage_6_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_8",
+   "x": 114.875,
+   "y": 31.5,
+   "building": "qs_pearts",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_8_back",
+   "x": 106.875,
+   "y": 31.5,
+   "building": "qs_pearts",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_8_yardgate",
+   "x": 81.385,
+   "y": 31.5,
+   "building": "qs_pearts_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_10",
+   "x": 114.875,
+   "y": 37.5,
+   "building": "qs_ironmonger",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_10_back",
+   "x": 106.875,
+   "y": 37.5,
+   "building": "qs_ironmonger",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_10_yardgate",
+   "x": 82.924,
+   "y": 37.5,
+   "building": "qs_ironmonger_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_12",
+   "x": 114.875,
+   "y": 43.5,
+   "building": "qs_copper_kettle",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_12_back",
+   "x": 106.875,
+   "y": 43.5,
+   "building": "qs_copper_kettle",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_12_yardgate",
+   "x": 84.463,
+   "y": 43.5,
+   "building": "qs_copper_kettle_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_qs_14",
+   "x": 114.875,
+   "y": 50.0,
+   "building": "qs_corner_store",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_1",
+   "x": 7.0,
+   "y": 6.625,
+   "building": "quay_smokehouse",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_2",
+   "x": 23.0,
+   "y": 6.625,
+   "building": "quay_snooker",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_3",
+   "x": 39.0,
+   "y": 6.625,
+   "building": "quay_regent",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_4",
+   "x": 51.75,
+   "y": 6.625,
+   "building": "quay_caff",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_5",
+   "x": 167.0,
+   "y": 6.625,
+   "building": "quay_metcalfes",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_6",
+   "x": 180.0,
+   "y": 6.625,
+   "building": "quay_secondhand",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_7",
+   "x": 199.0,
+   "y": 6.625,
+   "building": "quay_chandler_store",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_8",
+   "x": 236.5,
+   "y": 6.625,
+   "building": "quay_ships_stores",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_9",
+   "x": 499.5,
+   "y": 6.625,
+   "building": "quay_net_store",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_10",
+   "x": 522.5,
+   "y": 6.625,
+   "building": "quay_fish_merchants",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_quay_11",
+   "x": 220,
+   "y": 10.025,
+   "building": "quay_boxing",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_widow_office",
+   "x": 512,
+   "y": 12.625,
+   "building": "quay_net_store",
+   "kind": "stair",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_dock_1",
+   "x": 532.875,
+   "y": 35,
+   "building": "dock_customs",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bonded",
+   "x": 494,
+   "y": 22,
+   "building": "dock_bonded",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_dock_3",
+   "x": 532.875,
+   "y": 66,
+   "building": "dock_harbour_board",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_dock_gate",
+   "x": 547.125,
+   "y": 210,
+   "building": "dock_gate",
+   "kind": "gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_wr_1",
+   "x": 485.625,
+   "y": 120.0,
+   "building": "dent_1",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_wr_3",
+   "x": 485.625,
+   "y": 180.0,
+   "building": "dent_2",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_wr_5",
+   "x": 485.625,
+   "y": 265.0,
+   "building": "dent_3",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_wr_7",
+   "x": 485.625,
+   "y": 324.688,
+   "building": "dent_4",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_gate_sheds",
+   "x": 532.875,
+   "y": 212,
+   "building": "dock_gate_sheds",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cold_yard",
+   "x": 340,
+   "y": 372,
+   "building": "cold_stores",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cold_office",
+   "x": 360,
+   "y": 356.625,
+   "building": "cold_stores",
+   "kind": "office",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_lot_gate",
+   "x": 166.625,
+   "y": 375,
+   "building": "lot",
+   "kind": "gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_lot_hut",
+   "x": 196,
+   "y": 384,
+   "building": "lot_hut",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_3",
+   "x": 504,
+   "y": 356.625,
+   "building": "cs_garage",
+   "kind": "workshop",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_5",
+   "x": 212.5,
+   "y": 356.625,
+   "building": "cs_house_2",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_7",
+   "x": 223.5,
+   "y": 356.625,
+   "building": "cs_house_3",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_9",
+   "x": 234.5,
+   "y": 356.625,
+   "building": "cs_house_4",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_11",
+   "x": 245.5,
+   "y": 356.625,
+   "building": "cs_house_5",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_13",
+   "x": 256.5,
+   "y": 356.625,
+   "building": "cs_house_6",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_15",
+   "x": 267.5,
+   "y": 356.625,
+   "building": "cs_house_7",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_17",
+   "x": 278.5,
+   "y": 356.625,
+   "building": "cs_house_8",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_19",
+   "x": 289.5,
+   "y": 356.625,
+   "building": "cs_house_9",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_2",
+   "x": 279,
+   "y": 343.375,
+   "building": "cs_agar",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_4",
+   "x": 303,
+   "y": 343.375,
+   "building": "cs_workshop_1",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cs_6",
+   "x": 319,
+   "y": 343.375,
+   "building": "cs_workshop_2",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_br_1",
+   "x": 238.053,
+   "y": 54.999,
+   "building": "basin_wh_1",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_br_3",
+   "x": 232.83,
+   "y": 100.702,
+   "building": "basin_wh_2",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_br_5",
+   "x": 228.912,
+   "y": 134.979,
+   "building": "basin_wh_3",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_br_7",
+   "x": 224.484,
+   "y": 173.726,
+   "building": "basin_wh_4",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_br_9",
+   "x": 218.977,
+   "y": 221.913,
+   "building": "basin_wh_5",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_br_2",
+   "x": 222.331,
+   "y": 291.639,
+   "building": "iveson_yard",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_iveson_hut",
+   "x": 236.975,
+   "y": 304.651,
+   "building": "iveson_hut",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bt_5",
+   "x": 330,
+   "y": 260.625,
+   "building": "burned_warehouse",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bt_3",
+   "x": 281.0,
+   "y": 260.625,
+   "building": "bt_wh_3",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bt_7",
+   "x": 388.0,
+   "y": 260.625,
+   "building": "bt_wh_7",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bt_9",
+   "x": 443.0,
+   "y": 260.625,
+   "building": "bt_wh_9",
+   "kind": "loading",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_2",
+   "x": 153.375,
+   "y": 87,
+   "building": "nr_2",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_4",
+   "x": 153.375,
+   "y": 93.0,
+   "building": "nr_4",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_6",
+   "x": 153.375,
+   "y": 99.0,
+   "building": "nr_6",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_8",
+   "x": 153.375,
+   "y": 105.0,
+   "building": "nr_8",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_10",
+   "x": 153.375,
+   "y": 111.0,
+   "building": "nr_10",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_12",
+   "x": 153.375,
+   "y": 117.0,
+   "building": "nr_12",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_14",
+   "x": 153.375,
+   "y": 123.0,
+   "building": "nr_14",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_16",
+   "x": 153.375,
+   "y": 134,
+   "building": "nr_wayne",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_wayne_back",
+   "x": 143.375,
+   "y": 134,
+   "building": "nr_wayne",
+   "kind": "back",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_18",
+   "x": 153.375,
+   "y": 145,
+   "building": "nr_18",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_20",
+   "x": 153.375,
+   "y": 151.0,
+   "building": "nr_20",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_22",
+   "x": 153.375,
+   "y": 157.0,
+   "building": "nr_22",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_24",
+   "x": 153.375,
+   "y": 163.0,
+   "building": "nr_24",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_26",
+   "x": 153.375,
+   "y": 169.0,
+   "building": "nr_26",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_28",
+   "x": 153.375,
+   "y": 175.0,
+   "building": "nr_28",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_30",
+   "x": 153.375,
+   "y": 181.0,
+   "building": "nr_30",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_32",
+   "x": 153.375,
+   "y": 187.0,
+   "building": "nr_32",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_34",
+   "x": 153.375,
+   "y": 193.0,
+   "building": "nr_34",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_36",
+   "x": 153.375,
+   "y": 204,
+   "building": "nr_corner_shop",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_38",
+   "x": 153.375,
+   "y": 215,
+   "building": "nr_38",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_40",
+   "x": 153.375,
+   "y": 221.0,
+   "building": "nr_40",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_42",
+   "x": 153.375,
+   "y": 227.0,
+   "building": "nr_42",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_44",
+   "x": 153.375,
+   "y": 233.0,
+   "building": "nr_44",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_46",
+   "x": 153.375,
+   "y": 239.0,
+   "building": "nr_46",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_48",
+   "x": 153.375,
+   "y": 245.0,
+   "building": "nr_48",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_50",
+   "x": 153.375,
+   "y": 341,
+   "building": "nr_50",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_52",
+   "x": 153.375,
+   "y": 347.0,
+   "building": "nr_52",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_54",
+   "x": 153.375,
+   "y": 353.0,
+   "building": "nr_54",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_56",
+   "x": 153.375,
+   "y": 359.0,
+   "building": "nr_56",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_58",
+   "x": 153.375,
+   "y": 365.0,
+   "building": "nr_58",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_60",
+   "x": 153.375,
+   "y": 371.0,
+   "building": "nr_60",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_62",
+   "x": 153.375,
+   "y": 377.0,
+   "building": "nr_62",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_64",
+   "x": 153.375,
+   "y": 383.0,
+   "building": "nr_64",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_66",
+   "x": 153.375,
+   "y": 389.0,
+   "building": "nr_66",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_68",
+   "x": 153.375,
+   "y": 395.0,
+   "building": "nr_68",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_1",
+   "x": 166.625,
+   "y": 75,
+   "building": "nr_1",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_3",
+   "x": 166.625,
+   "y": 81.0,
+   "building": "nr_3",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_5",
+   "x": 166.625,
+   "y": 87.0,
+   "building": "nr_5",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_7",
+   "x": 166.625,
+   "y": 93.0,
+   "building": "nr_7",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_9",
+   "x": 166.625,
+   "y": 99.0,
+   "building": "nr_9",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_11",
+   "x": 166.625,
+   "y": 125,
+   "building": "nr_builders",
+   "kind": "yard_gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_13",
+   "x": 166.625,
+   "y": 156,
+   "building": "nr_13",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_15",
+   "x": 166.625,
+   "y": 162.0,
+   "building": "nr_15",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_17",
+   "x": 166.625,
+   "y": 168.0,
+   "building": "nr_17",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_19",
+   "x": 166.625,
+   "y": 174.0,
+   "building": "nr_19",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_21",
+   "x": 166.625,
+   "y": 180.0,
+   "building": "nr_21",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_23",
+   "x": 166.625,
+   "y": 186.0,
+   "building": "nr_23",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_25",
+   "x": 166.625,
+   "y": 192.0,
+   "building": "nr_25",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_27",
+   "x": 166.625,
+   "y": 198.0,
+   "building": "nr_27",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_29",
+   "x": 166.625,
+   "y": 213,
+   "building": "nr_old_pub",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_31",
+   "x": 166.625,
+   "y": 229,
+   "building": "nr_31",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_33",
+   "x": 166.625,
+   "y": 235.0,
+   "building": "nr_33",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_35",
+   "x": 166.625,
+   "y": 241.0,
+   "building": "nr_35",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_37",
+   "x": 166.625,
+   "y": 247.0,
+   "building": "nr_37",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_39",
+   "x": 166.625,
+   "y": 253.0,
+   "building": "nr_39",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_41",
+   "x": 166.625,
+   "y": 259.0,
+   "building": "nr_41",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_43",
+   "x": 166.625,
+   "y": 265.0,
+   "building": "nr_43",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_45",
+   "x": 166.625,
+   "y": 271.0,
+   "building": "nr_45",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_47",
+   "x": 166.625,
+   "y": 277.0,
+   "building": "nr_47",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_49",
+   "x": 166.625,
+   "y": 283.0,
+   "building": "nr_49",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_lockup_1",
+   "x": 172.625,
+   "y": 299,
+   "building": "cammack_lockups_s",
+   "kind": "garage",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_lockup_2",
+   "x": 180.625,
+   "y": 299,
+   "building": "cammack_lockups_s",
+   "kind": "garage",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_lockup_3",
+   "x": 166.625,
+   "y": 305,
+   "building": "cammack_lockups",
+   "kind": "garage",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_lockup_4",
+   "x": 166.625,
+   "y": 310,
+   "building": "cammack_lockups",
+   "kind": "garage",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_lockup_5",
+   "x": 166.625,
+   "y": 315,
+   "building": "cammack_lockups",
+   "kind": "garage",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_53",
+   "x": 166.625,
+   "y": 327,
+   "building": "nr_53",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_55",
+   "x": 166.625,
+   "y": 333.0,
+   "building": "nr_55",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_nr_57",
+   "x": 166.625,
+   "y": 339.0,
+   "building": "nr_57",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bp_1",
+   "x": 128.706,
+   "y": 65.951,
+   "building": "bp_chippy",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bp_3",
+   "x": 137.467,
+   "y": 68.01,
+   "building": "bp_house_3",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_bp_5",
+   "x": 145.255,
+   "y": 69.84,
+   "building": "bp_house_5",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_1",
+   "x": -3,
+   "y": 268.625,
+   "building": "chapel",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_chapel_hall",
+   "x": -3,
+   "y": 294.625,
+   "building": "chapel_hall",
+   "kind": "side",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_3",
+   "x": 23,
+   "y": 265.625,
+   "building": "priests_house",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_5",
+   "x": 35,
+   "y": 265.625,
+   "building": "cl_barber",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_7",
+   "x": 43,
+   "y": 265.625,
+   "building": "cl_7",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_9",
+   "x": 49,
+   "y": 265.625,
+   "building": "cl_9",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_11",
+   "x": 55,
+   "y": 265.625,
+   "building": "cl_11",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_13",
+   "x": 61,
+   "y": 265.625,
+   "building": "cl_13",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_15",
+   "x": 67,
+   "y": 265.625,
+   "building": "cl_15",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_17",
+   "x": 75,
+   "y": 265.625,
+   "building": "cl_17",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_19",
+   "x": 81,
+   "y": 265.625,
+   "building": "cl_19",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_21",
+   "x": 87,
+   "y": 265.625,
+   "building": "cl_21",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_23",
+   "x": 93,
+   "y": 265.625,
+   "building": "cl_23",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_25",
+   "x": 99,
+   "y": 265.625,
+   "building": "cl_25",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_27",
+   "x": 105,
+   "y": 265.625,
+   "building": "cl_27",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_29",
+   "x": 111,
+   "y": 265.625,
+   "building": "cl_29",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_31",
+   "x": 117,
+   "y": 265.625,
+   "building": "cl_31",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_33",
+   "x": 123,
+   "y": 265.625,
+   "building": "cl_33",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_35",
+   "x": 129,
+   "y": 265.625,
+   "building": "cl_35",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_2",
+   "x": 30,
+   "y": 254.375,
+   "building": "school_yard",
+   "kind": "gate",
+   "serves": "nobody"
+  },
+  {
+   "id": "d_school",
+   "x": 30,
+   "y": 248.375,
+   "building": "school",
+   "kind": "front",
+   "serves": "nobody"
+  },
+  {
+   "id": "d_cl_4",
+   "x": 67,
+   "y": 254.375,
+   "building": "cl_4",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_6",
+   "x": 73,
+   "y": 254.375,
+   "building": "cl_6",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_8",
+   "x": 79,
+   "y": 254.375,
+   "building": "cl_8",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_10",
+   "x": 85,
+   "y": 254.375,
+   "building": "cl_10",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_12",
+   "x": 91,
+   "y": 254.375,
+   "building": "cl_12",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_14",
+   "x": 97,
+   "y": 254.375,
+   "building": "cl_14",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_16",
+   "x": 103,
+   "y": 254.375,
+   "building": "cl_16",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_18",
+   "x": 109,
+   "y": 254.375,
+   "building": "cl_18",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_20",
+   "x": 115,
+   "y": 254.375,
+   "building": "cl_20",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_22",
+   "x": 121,
+   "y": 254.375,
+   "building": "cl_22",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_24",
+   "x": 127,
+   "y": 254.375,
+   "building": "cl_24",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_allot_gate",
+   "x": -51,
+   "y": 254.375,
+   "building": "allotments",
+   "kind": "gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_pigeon_loft",
+   "x": -54,
+   "y": 204.375,
+   "building": "pigeon_loft",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_101",
+   "x": -72.5,
+   "y": 265.625,
+   "building": "cl_w_0",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_103",
+   "x": -64.5,
+   "y": 265.625,
+   "building": "cl_w_1",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_105",
+   "x": -56.5,
+   "y": 265.625,
+   "building": "cl_w_2",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_107",
+   "x": -48.5,
+   "y": 265.625,
+   "building": "cl_w_3",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_109",
+   "x": -40.5,
+   "y": 265.625,
+   "building": "cl_w_4",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_111",
+   "x": -32.5,
+   "y": 265.625,
+   "building": "cl_w_5",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_cl_113",
+   "x": -24.5,
+   "y": 265.625,
+   "building": "cl_w_6",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_landing_gangway",
+   "x": 15,
+   "y": -7.625,
+   "building": "ferry_landing",
+   "kind": "gate",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_ice_hut",
+   "x": 503,
+   "y": -4.8,
+   "building": "ice_hut",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "d_tea_stall",
+   "x": 548,
+   "y": 197.5,
+   "building": "tea_stall",
+   "kind": "hatch",
+   "serves": "anyone"
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "firm_car_one",
+   "kind": "firm car"
+  },
+  {
+   "id": "firm_car_two",
+   "kind": "firm car"
+  },
+  {
+   "id": "firm_car_three",
+   "kind": "firm car"
+  },
+  {
+   "id": "firm_car_four",
+   "kind": "firm car"
+  },
+  {
+   "id": "firm_car_five",
+   "kind": "firm car"
+  },
+  {
+   "id": "portside_car_one",
+   "kind": "other firm car"
+  },
+  {
+   "id": "portside_car_two",
+   "kind": "other firm car"
+  },
+  {
+   "id": "patrol_panda",
+   "kind": "special"
+  },
+  {
+   "id": "patrol_panda_two",
+   "kind": "special"
+  },
+  {
+   "id": "patrol_armed_car",
+   "kind": "special"
+  },
+  {
+   "id": "ambulance",
+   "kind": "special"
+  },
+  {
+   "id": "widow_van",
+   "kind": "special"
+  },
+  {
+   "id": "cammack_car",
+   "kind": "special"
+  }
+ ],
+ "spawn_points": [
+  {
+   "id": "edge_north",
+   "x": 160,
+   "y": 400,
+   "r": 8.0,
+   "kind": "soft edge",
+   "crowd": true,
+   "named": [
+    "ahmed_rashid",
+    "alan_sowerby",
+    "alison_sedman",
+    "anthony_raine",
+    "barry_coult",
+    "bernard_gill",
+    "carol_ellis",
+    "clive_ackroyd",
+    "dawn_pybus",
+    "derek_hebblewhite",
+    "dorothy_kirkup",
+    "douglas_fenwick",
+    "eileen_crabtree",
+    "eric_tharratt",
+    "geoffrey_agar",
+    "gerald_thwaite",
+    "graham_wardell",
+    "janet_lumb",
+    "julie_kettlewell",
+    "kathleen_moran",
+    "keith_garbutt",
+    "kenny_varley",
+    "kevin_needham",
+    "leonard_askew",
+    "margaret_lofthouse",
+    "neville_kaye",
+    "pauline_kitching",
+    "pc_ackrill",
+    "pc_haigh",
+    "pc_ibbotson",
+    "phil_rawling",
+    "ray_spink",
+    "sgt_bellwood",
+    "sheila_dunn",
+    "simon_ombler",
+    "stan_pickles",
+    "susan_coverdale",
+    "ted_tindall",
+    "trevor_garton",
+    "victor_tasker"
+   ]
+  },
+  {
+   "id": "edge_west",
+   "x": -80,
+   "y": 260,
+   "r": 8.0,
+   "kind": "soft edge",
+   "crowd": true,
+   "named": [
+    "old_firm_man",
+    "terence_bould"
+   ]
+  },
+  {
+   "id": "bus_stop_qs",
+   "x": 116.4,
+   "y": 34.5,
+   "r": 6.0,
+   "kind": "bus stop",
+   "crowd": true,
+   "named": [
+    "ahmed_rashid",
+    "alan_sowerby",
+    "alison_sedman",
+    "anthony_raine",
+    "barry_coult",
+    "bernard_gill",
+    "carol_ellis",
+    "clive_ackroyd",
+    "dawn_pybus",
+    "derek_hebblewhite",
+    "dorothy_kirkup",
+    "douglas_fenwick",
+    "eileen_crabtree",
+    "eric_tharratt",
+    "geoffrey_agar",
+    "gerald_thwaite",
+    "graham_wardell",
+    "janet_lumb",
+    "julie_kettlewell",
+    "kathleen_moran",
+    "keith_garbutt",
+    "kenny_varley",
+    "kevin_needham",
+    "leonard_askew",
+    "margaret_lofthouse",
+    "neville_kaye",
+    "pauline_kitching",
+    "pc_ackrill",
+    "pc_haigh",
+    "pc_ibbotson",
+    "phil_rawling",
+    "ray_spink",
+    "sgt_bellwood",
+    "sheila_dunn",
+    "simon_ombler",
+    "stan_pickles",
+    "susan_coverdale",
+    "ted_tindall",
+    "trevor_garton",
+    "victor_tasker"
+   ]
+  },
+  {
+   "id": "ferry_gangway",
+   "x": 15,
+   "y": -7.625,
+   "r": 6.0,
+   "kind": "ferry gangway",
+   "crowd": true,
+   "named": [
+    "gordon_leckenby",
+    "june_suddaby",
+    "karen_grummitt",
+    "old_firm_man",
+    "philip_danby",
+    "steve_brannigan",
+    "ted_tindall",
+    "terence_bould"
+   ]
+  },
+  {
+   "id": "dock_gate",
+   "x": 547.125,
+   "y": 210,
+   "r": 6.0,
+   "kind": "dock gate",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_basin_road_foot",
+   "x": 250,
+   "y": 0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_basin_road_top",
+   "x": 210,
+   "y": 350,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_basin_top_east",
+   "x": 480,
+   "y": 255,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_basin_top_west",
+   "x": 220.857,
+   "y": 255,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_bend_top",
+   "x": 120,
+   "y": 57.1,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_burned_wh_e",
+   "x": 360,
+   "y": 255,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_burned_wh_w",
+   "x": 300,
+   "y": 255,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_chapel_lane",
+   "x": 160,
+   "y": 260,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_cold_yard_mouth",
+   "x": 340,
+   "y": 350,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_coldstore_east",
+   "x": 540,
+   "y": 350,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_coldstore_west",
+   "x": 160,
+   "y": 350,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_cut150_east",
+   "x": 232.857,
+   "y": 150,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_cut150_west",
+   "x": 160.0,
+   "y": 150.0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_cut300_east",
+   "x": 215.714,
+   "y": 300,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_cut300_west",
+   "x": 160,
+   "y": 300,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_dock_gate",
+   "x": 540,
+   "y": 210,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_fish_dock_corner",
+   "x": 540,
+   "y": 0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_gap_east",
+   "x": 120.0,
+   "y": 27.0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_ginnel_chapel",
+   "x": 139,
+   "y": 260,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_ginnel_corner",
+   "x": 80,
+   "y": 30.0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_ginnel_foot",
+   "x": 60,
+   "y": 4.5,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_ginnel_quay",
+   "x": 60.0,
+   "y": 0.0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_ginnel_top",
+   "x": 160,
+   "y": 330,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_harbour_board",
+   "x": 540,
+   "y": 80,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_landing",
+   "x": 0,
+   "y": 0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_north_edge",
+   "x": 160,
+   "y": 400,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_north_road_foot",
+   "x": 160,
+   "y": 66.5,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_quay_street_foot",
+   "x": 120,
+   "y": 0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_quay_street_mouth",
+   "x": 120,
+   "y": 4.5,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_quay_street_top",
+   "x": 120,
+   "y": 52.5,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_warehouse_row_foot",
+   "x": 480,
+   "y": 0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_warehouse_row_top",
+   "x": 480,
+   "y": 350,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_west_edge",
+   "x": -80,
+   "y": 260,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_yards_lane_bend",
+   "x": 150,
+   "y": 8.0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_yards_lane_foot",
+   "x": 159,
+   "y": 0,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_yards_lane_mouth",
+   "x": 159,
+   "y": 4.5,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  },
+  {
+   "id": "j_yards_lane_top",
+   "x": 150.0,
+   "y": 64.15,
+   "r": 5.0,
+   "kind": "street mouth",
+   "crowd": true,
+   "named": []
+  }
+ ]
+}

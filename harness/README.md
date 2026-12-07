@@ -16,3 +16,19 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   The recorder never asks the game's door for screen or mix. Test: node harness/tests/reads_test.mjs OUT.
 - door_check.py: checks door logs and screen logs against the contract (--selftest plants eight faults).
 - fixtures/, tests/: the clean logs and the checks' own tests.
+- monitor-paths.json: the monitor channel's fixed paths into the records the simulation steps on (fitted to the
+  base build; the verifier opening A1 amends them to the stage 1 core's records, never to a copy).
+- monitors/collect.js: the collector, injected before the game loads and never handed to a driver: snapshots by
+  those paths, the step timing cross-check (wrapStep, timing) and the second-copy probe (probe: a mark written
+  into each monitored record is lost in one tick when the path holds a mirror; scratch runs only).
+- monitors/monitors.mjs: FAULTS, the tick budget, the position guard over every person with whitelist.json
+  (speed by mode, doors to their own building, no building-to-building hop, spawn points by who they serve, the
+  crowd out of sight and 30 m off, pins), money flows by holder with a source deed, the Ledger-line trace (saw,
+  heard, told, did; the cause from C4), the cheap scans (content, 1990 words, children, drink and gambling,
+  markers, Frank never dies, no gun outside the range); deadReaders() is the dead-rules live test.
+- dead_rules.mjs: the static dead-rules count, moved in from tools/lane/prototype (--src for another tree).
+- whitelist.json, scans.json: frozen copies made by make_frozen.py from the blueprint data (check: they still
+  match it); the monitors never read data/ at run time.
+- base-list.json: what already fails on the base build over two runs of every monitor (monitors/run_base.mjs),
+  each kind with the step until which it is logged and fails nothing (4.5).
+- Tests: node harness/tests/monitors_test.mjs (31 cases); node harness/tests/dead_rules_test.mjs.

@@ -1,7 +1,7 @@
 {
  "lease": {
   "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
-  "claimed": "2026-12-07T16:35:00+01:00",
+  "claimed": "2026-12-07T16:56:00+01:00",
   "state": "claimed"
  },
  "items": {
@@ -21,9 +21,9 @@
    "notes": "Not covered: whether a drawn person is hidden behind a wall (no depth test; a person in the frustum counts as drawn) and sounds played through an HTML audio element not routed into Web Audio. The head's facing axis is local +Z (harness config headForward); the builder's rig must be checked against it at A1 with one turned head. Needs Playwright's Chromium with --autoplay-policy=no-user-gesture-required for sound."
   },
   "P7c": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "harness/monitors/monitors.mjs (FAULTS, tick budget, position guard, money flows by holder, Ledger-line trace, cheap scans, deadReaders), monitors/collect.js (the channel by harness/monitor-paths.json, the step timing cross-check, the second-copy probe), whitelist.json (201 doors tied to 166 buildings, 13 vehicles, 42 spawn points with who each serves) and scans.json made and checked by make_frozen.py, dead_rules.mjs moved in from the prototype. node harness/tests/monitors_test.mjs: the clean 6,000-tick run passes (99.9th percentile 0.70 ms); 30 planted faults each caught, among them the four 20 November cases (Walsh placed by assignment while unseen, Ron pinned while marked walking, the courier appearing from nothing, the constable put into a building) and a door-to-door hop across Quay Street, a crowd figure appearing in sight, stray pocket money, a flow with no deed, three false Ledger lines, drink, a child, an email, a marker, Frank dead, a gun in the town (and a gun in the range passing), mirrors found by the probe (4 of 4) and none on the real records, a game under-reporting its tick, a listener that changes nothing. dead_rules_test: a clean copy reads 232 like the tree, a planted unheard event reads 233. make_frozen check catches a door added beside the data. Base list (harness/base-list.json): every monitor over the base build twice, 6,000 ticks each, the same 44 breaches in 43 kinds both runs (41 position guard against map.json doors, 3 Ledger-line, the tick budget at 5.1 and 4.6 ms), dead rules 232, each kind given its step (A1, A2, A4a, C4).",
+   "notes": "The paths fit the base build; the verifier opening A1 points monitor-paths.json at the stage 1 core's own records (an audit line). The prototype's places and frame are not map.json's, which is most of the base list until A4a. The base run needs the art from the prototype page and one-sim.wasm (about 2 minutes here). Content scans read screen words; the reads.js marks (data-door) give them once the game has them."
   },
   "P7d": {
    "status": "todo",
@@ -56,8 +56,8 @@
    "notes": ""
   }
  },
- "next": "P7c: the monitors and invariants through the monitor channel (FAULTS, tick budget, position guard and harness/whitelist.json, money flows, Ledger-line trace, dead-rules check, cheap scans)",
- "handoff": "Nothing half done. P7b finished and pushed. The ready-made start folder still has to be remade by any session needing it (see P5's notes).",
+ "next": "P7d: the seeded clock and random source and the determinism lint (the banned list in 4.12), with the numbers lint moved in",
+ "handoff": "Nothing half done. P7c finished and pushed; the run continues with P7d.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
@@ -73,8 +73,8 @@
   },
   {
    "start": "2026-12-07T16:35:00+01:00",
-   "end": "",
-   "minutes": 0,
+   "end": "2026-12-07T16:56:00+01:00",
+   "minutes": 21,
    "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
   }
  ],

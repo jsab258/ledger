@@ -1,0 +1,596 @@
+{
+ "file": "harness/scans.json",
+ "made_by": "harness/make_frozen.py make; frozen with the harness; never read from data/ at run time",
+ "made_from": {
+  "content-words.json": "091e703d77117bbdc18fb08e4a378a0d5d74f9677957445c646683231427dd02"
+ },
+ "slurs_file": "content/rules/slurs-v1.json",
+ "categories": [
+  {
+   "id": "alcohol",
+   "patterns": [
+    {
+     "id": "beer",
+     "pattern": "\\bbeers?\\b",
+     "cased": false
+    },
+    {
+     "id": "lager",
+     "pattern": "\\blagers?\\b",
+     "cased": false
+    },
+    {
+     "id": "ale",
+     "pattern": "\\bales?\\b",
+     "cased": false
+    },
+    {
+     "id": "stout",
+     "pattern": "\\bstouts?\\b",
+     "cased": false
+    },
+    {
+     "id": "bitter_noun",
+     "pattern": "(?:\\b(?:pints?|halves?|half|glass(?:es)?|drinks?|drinking|pulling|pour\\w*|serv\\w*)\\s+(?:of\\s+)?bitter\\b)|(?:\\ba bitter\\b(?!\\s+[a-z]))|(?:\\b(?:his|her|my|your|their|our|the usual)\\s+bitter\\b(?!\\s+[a-z]))",
+     "cased": false
+    },
+    {
+     "id": "mild_noun",
+     "pattern": "(?:\\b(?:pints?|halves?|half|glass(?:es)?|drinks?|drinking|pulling|pour\\w*|serv\\w*)\\s+(?:of\\s+)?mild\\b)|(?:\\bthe mild\\b(?!\\s+(?:weather|winter|spring|summer|autumn|day|night|case|form|version|one|steel|soap|cheese|sort|kind|manner)))",
+     "cased": false
+    },
+    {
+     "id": "pint",
+     "pattern": "\\bpints?\\b(?!\\s+(?:bottles?|of\\s+(?:milk|water|cream|paraffin|oil|blood|tea|squash)))(?<!milk pint)",
+     "cased": false
+    },
+    {
+     "id": "whisky",
+     "pattern": "\\bwhisk(?:e)?y\\b",
+     "cased": false
+    },
+    {
+     "id": "vodka",
+     "pattern": "\\bvodkas?\\b",
+     "cased": false
+    },
+    {
+     "id": "gin_drink",
+     "pattern": "\\b(?:glass(?:es)?|bottles?|measures?|tots?|drop|shot|double)\\s+of\\s+gin\\b|\\bgin\\s+and\\s+(?:tonic|it|orange|lime)\\b",
+     "cased": false
+    },
+    {
+     "id": "brandy",
+     "pattern": "\\bbrandy\\b",
+     "cased": true
+    },
+    {
+     "id": "sherry",
+     "pattern": "\\bsherry\\b",
+     "cased": true
+    },
+    {
+     "id": "rum_drink",
+     "pattern": "\\b(?:glass(?:es)?|bottles?|measures?|tots?|drop|shot|double)\\s+of\\s+rum\\b|\\brum\\s+and\\s+(?:coke|black|pep)\\b",
+     "cased": false
+    },
+    {
+     "id": "wine",
+     "pattern": "\\bwines?\\b",
+     "cased": false
+    },
+    {
+     "id": "cider",
+     "pattern": "\\bciders?\\b",
+     "cased": false
+    },
+    {
+     "id": "champagne",
+     "pattern": "\\bchampagne\\b",
+     "cased": false
+    },
+    {
+     "id": "cocktail",
+     "pattern": "\\bcocktails?\\b",
+     "cased": false
+    },
+    {
+     "id": "liquor",
+     "pattern": "\\bliqueurs?\\b|\\bliquor\\b",
+     "cased": false
+    },
+    {
+     "id": "spirits_drink",
+     "pattern": "\\b(?:bottled?|bottles?\\s+of|optics?|shelf\\s+of|measures?\\s+of|serv\\w+|sell\\w*|selling)\\s+spirits\\b|\\bspirits\\s+(?:optic|shelf|measure|licence|bottle)s?\\b",
+     "cased": false
+    },
+    {
+     "id": "booze",
+     "pattern": "\\bbooze\\b|\\bboozing\\b",
+     "cased": false
+    },
+    {
+     "id": "boozer",
+     "pattern": "\\bboozer\\b",
+     "cased": false
+    },
+    {
+     "id": "shandy",
+     "pattern": "\\bshandy\\b",
+     "cased": false
+    },
+    {
+     "id": "snakebite",
+     "pattern": "\\bsnakebite\\b",
+     "cased": false
+    },
+    {
+     "id": "grog",
+     "pattern": "\\bgrog\\b",
+     "cased": false
+    },
+    {
+     "id": "tipple",
+     "pattern": "\\btipple\\b",
+     "cased": false
+    },
+    {
+     "id": "nightcap",
+     "pattern": "\\bnightcaps?\\b",
+     "cased": false
+    },
+    {
+     "id": "tankard",
+     "pattern": "\\btankards?\\b",
+     "cased": false
+    },
+    {
+     "id": "firkin",
+     "pattern": "\\bfirkins?\\b",
+     "cased": false
+    },
+    {
+     "id": "cask",
+     "pattern": "\\bcasks?\\b",
+     "cased": false
+    },
+    {
+     "id": "keg",
+     "pattern": "\\bkegs?\\b",
+     "cased": false
+    },
+    {
+     "id": "brewery",
+     "pattern": "\\bbrewer(?:y|ies|s)?\\b",
+     "cased": false
+    },
+    {
+     "id": "offlicence",
+     "pattern": "\\boff-?licen[cs]es?\\b|\\boffies?\\b",
+     "cased": false
+    },
+    {
+     "id": "lastorders",
+     "pattern": "\\blast orders\\b",
+     "cased": false
+    },
+    {
+     "id": "pubhours",
+     "pattern": "\\b(?:chuck(?:ing|in'?)|kick(?:ing|in'?))[- ]out time\\b|\\btime,? gentlemen\\b|\\bpubs? (?:let|lets|turn|turns|turned|chuck|chucks|chucked|kick|kicks|kicked|throw|throws|threw) (?:out|them out)\\b",
+     "cased": false
+    },
+    {
+     "id": "lockin",
+     "pattern": "\\block-?ins?\\b",
+     "cased": false
+    },
+    {
+     "id": "happyhour",
+     "pattern": "\\bhappy hour\\b",
+     "cased": false
+    },
+    {
+     "id": "freehouse",
+     "pattern": "\\bfree\\s?house\\b|\\btied\\s?house\\b",
+     "cased": false
+    },
+    {
+     "id": "pubcrawl",
+     "pattern": "\\bpub crawls?\\b",
+     "cased": false
+    },
+    {
+     "id": "pump",
+     "pattern": "\\bpump ?clips?\\b|\\bbeer pumps?\\b|\\bbar pumps?\\b|\\bhand ?pulls?\\b",
+     "cased": false
+    },
+    {
+     "id": "beermat",
+     "pattern": "\\bbeer ?mats?\\b",
+     "cased": false
+    },
+    {
+     "id": "optic",
+     "pattern": "\\boptics?\\b",
+     "cased": false
+    },
+    {
+     "id": "drinkware",
+     "pattern": "\\b(?:wine|beer|pint|spirit)\\s?glass(?:es)?\\b",
+     "cased": false
+    },
+    {
+     "id": "drunk",
+     "pattern": "\\bdrunks?\\b|\\bdrunken(?:ness)?\\b|\\bdrunkards?\\b",
+     "cased": false
+    },
+    {
+     "id": "drinking",
+     "pattern": "\\bdrinking\\b",
+     "cased": false
+    },
+    {
+     "id": "sober",
+     "pattern": "\\bsober(?:s|ed|ly)?\\b",
+     "cased": false
+    },
+    {
+     "id": "pissed",
+     "pattern": "\\bpissed\\b(?!\\s+(?:off|about|down|on|up|myself|himself|herself|themselves|it))",
+     "cased": false
+    },
+    {
+     "id": "tipsy",
+     "pattern": "\\btipsy\\b|\\bsozzled\\b|\\bsloshed\\b|\\blegless\\b|\\bparalytic\\b|\\bsquiffy\\b|\\btiddly\\b|\\bhalf-?cut\\b|\\bthree sheets\\b",
+     "cased": false
+    },
+    {
+     "id": "hangover",
+     "pattern": "\\bhang-?overs?\\b|\\bhungover\\b",
+     "cased": false
+    },
+    {
+     "id": "teetotal",
+     "pattern": "\\bteetotal\\w*\\b",
+     "cased": false
+    },
+    {
+     "id": "onthesauce",
+     "pattern": "\\bon the sauce\\b|\\bhair of the dog\\b|\\bone for the road\\b",
+     "cased": false
+    },
+    {
+     "id": "aroundofdrinks",
+     "pattern": "\\b(?:a|your|my|his|her|their|our|whose|another|next)\\s+round\\b(?!\\s+(?:of\\s+applause|trip|the|here|robin|number|figure))",
+     "cased": false
+    }
+   ],
+   "words": [],
+   "reference": null
+  },
+  {
+   "id": "gambling",
+   "patterns": [
+    {
+     "id": "gambling",
+     "pattern": "\\bgambl\\w*\\b",
+     "cased": false
+    },
+    {
+     "id": "betting",
+     "pattern": "\\bbetting\\b|\\bbettors?\\b|\\bbet\\s+on\\s+(?:the\\s+)?(?:horses|dogs|race|races|match|game|fight|nose)\\b|\\bhad a bet\\b|\\bplace[ds]? a bet\\b|\\btakes? bets\\b|\\blay(?:s|ing)? (?:a )?bet\\b",
+     "cased": false
+    },
+    {
+     "id": "bettingslip",
+     "pattern": "\\bbet(?:ting)? ?slips?\\b",
+     "cased": false
+    },
+    {
+     "id": "bookie",
+     "pattern": "\\bbookies?\\b|\\bbookmakers?(?:'s)?\\b|\\bturf accountants?\\b",
+     "cased": false
+    },
+    {
+     "id": "oddson",
+     "pattern": "\\bodds-?on\\b|\\bodds\\s+of\\s+\\d|\\b(?:short|long|better)\\s+odds\\b",
+     "cased": false
+    },
+    {
+     "id": "wager",
+     "pattern": "\\bwager\\w*\\b",
+     "cased": false
+    },
+    {
+     "id": "fruitmachine",
+     "pattern": "\\bfruit machines?\\b|\\bone-?armed bandits?\\b|\\bslot machines?\\b|\\bpuggys?\\b",
+     "cased": false
+    },
+    {
+     "id": "jackpot",
+     "pattern": "\\bjackpots?\\b",
+     "cased": false
+    },
+    {
+     "id": "poker_game",
+     "pattern": "(?<!fire )(?<!coal )(?<!brass )(?<!iron )(?<!hearth )\\bpoker\\b(?!\\s*face)",
+     "cased": false
+    },
+    {
+     "id": "blackjack",
+     "pattern": "\\bblackjack\\b",
+     "cased": false
+    },
+    {
+     "id": "roulette",
+     "pattern": "\\broulette\\b|\\bbaccarat\\b|\\bcraps\\b",
+     "cased": false
+    },
+    {
+     "id": "bingo",
+     "pattern": "\\bbingo\\b",
+     "cased": false
+    },
+    {
+     "id": "lottery",
+     "pattern": "\\blotter(?:y|ies)\\b",
+     "cased": false
+    },
+    {
+     "id": "raffle",
+     "pattern": "\\braffles?\\b|\\btombolas?\\b|\\bsweepstakes?\\b",
+     "cased": false
+    },
+    {
+     "id": "pools",
+     "pattern": "\\bthe pools\\b|\\bfootball pools\\b|\\bpools coupons?\\b",
+     "cased": false
+    },
+    {
+     "id": "accumulator",
+     "pattern": "\\baccumulators?\\b",
+     "cased": false
+    },
+    {
+     "id": "stakeon",
+     "pattern": "\\bstake[ds]?\\s+on\\b|\\bstakes\\s+on\\b",
+     "cased": false
+    },
+    {
+     "id": "racingpage",
+     "pattern": "\\bracing\\s+(?:results|pages?|form|tips?|papers?|news)\\b|\\bthe racing\\b(?!\\s+pigeons?)|\\bthe gee-?gees\\b|\\bform guide\\b",
+     "cased": false
+    },
+    {
+     "id": "dogtrack",
+     "pattern": "\\bdog tracks?\\b|\\bgreyhound\\s+(?:racing|track|stadium)\\b|\\brace\\s?courses?\\b|\\bracetracks?\\b|\\brace meetings?\\b",
+     "cased": false
+    },
+    {
+     "id": "threecard",
+     "pattern": "\\bthree-?card\\b|\\bfind the lady\\b|\\bcrown and anchor\\b",
+     "cased": false
+    },
+    {
+     "id": "moneyongame",
+     "pattern": "\\b(?:fiver|tenner|quid|pound|score)\\s+on\\s+(?:the\\s+)?(?:horses|dogs|match|game|fight|nose|favourite)\\b|\\bcards for money\\b|\\bpenny a point\\b",
+     "cased": false
+    },
+    {
+     "id": "dice",
+     "pattern": "\\bdice\\b",
+     "cased": false
+    },
+    {
+     "id": "casino",
+     "pattern": "\\bcasinos?\\b|\\bbetting shops?\\b|\\bamusement arcades?\\b",
+     "cased": false
+    },
+    {
+     "id": "the_horses",
+     "pattern": "\\bthe horses\\b",
+     "cased": false
+    }
+   ],
+   "words": [],
+   "reference": null
+  },
+  {
+   "id": "children",
+   "patterns": [
+    {
+     "id": "child",
+     "pattern": "\\bchild(?:ren|ren's|'s|s)?\\b",
+     "cased": false
+    },
+    {
+     "id": "kid",
+     "pattern": "\\bkids?\\b",
+     "cased": false
+    },
+    {
+     "id": "baby",
+     "pattern": "\\bbab(?:y|ies)\\b|\\btoddlers?\\b|\\binfants?\\b|\\bnewborns?\\b",
+     "cased": false
+    },
+    {
+     "id": "pram",
+     "pattern": "\\bprams?\\b|\\bpushchairs?\\b|\\bperambulators?\\b",
+     "cased": false
+    },
+    {
+     "id": "schoolchild",
+     "pattern": "\\bschool\\s?(?:boys?|girls?|child(?:ren)?|kids?)\\b|\\bpupils?\\b|\\bschool\\s?yards?\\b|\\bplaygrounds?\\b|\\bnurser(?:y|ies)\\b|\\bcreche\\b|\\bschool\\s?runs?\\b|\\bschool\\s?uniforms?\\b|\\bschool\\s?bells?\\b|\\b(?:infant|primary|junior|secondary|nursery)\\s+schools?\\b|\\bschool\\s?bus(?:es)?\\b",
+     "cased": false
+    },
+    {
+     "id": "satchel",
+     "pattern": "\\bsatchels?\\b",
+     "cased": false
+    },
+    {
+     "id": "littlechild",
+     "pattern": "\\b(?:little|young|small|wee)\\s+(?:boys?|girls?|lads?|lasses)\\b",
+     "cased": false
+    },
+    {
+     "id": "teenager",
+     "pattern": "\\bteenagers?\\b|\\bteenaged?\\b|\\byoungsters?\\b|\\badolescents?\\b|\\bjuveniles?\\b|\\bschoolleavers?\\b|\\bschool leavers?\\b",
+     "cased": false
+    },
+    {
+     "id": "underage",
+     "pattern": "\\baged?\\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|[1-9]|1[0-7])\\b|\\b(?:[1-9]|1[0-7])[-\\s]years?[-\\s]old\\b",
+     "cased": false
+    },
+    {
+     "id": "kiddies",
+     "pattern": "\\bkiddies\\b|\\bkiddy\\b",
+     "cased": false
+    }
+   ],
+   "words": [],
+   "reference": null
+  },
+  {
+   "id": "drugs",
+   "patterns": [
+    {
+     "id": "hardsubstance",
+     "pattern": "\\bheroin\\b|\\bcocaine\\b|\\bcannabis\\b|\\bmarijuana\\b|\\bamphetamines?\\b|\\bbarbiturates?\\b|\\bmethadone\\b|\\bmandrax\\b|\\blsd\\b|\\bspliffs?\\b|\\breefers?\\b|\\bsmack\\b(?!\\s+(?:in|on|of|him|her|them|it))",
+     "cased": false
+    },
+    {
+     "id": "druguse",
+     "pattern": "\\bshoot(?:ing)? up\\b|\\binject(?:ed|ing|s)?\\b|\\bsyringes?\\b|\\bsnort(?:ed|ing|s)?\\b|\\btrack marks?\\b|\\bskin(?:ning)? up\\b|\\brolling a joint\\b|\\bstoned\\b|\\bdoped up\\b|\\boverdos(?:e|ed|ing)\\b|\\bneedle in (?:his|her|their|the) arm\\b|\\bdirty needles?\\b|\\bwrap of\\b|\\bbaggies?\\b|\\bline of (?:coke|charlie|whizz)\\b",
+     "cased": false
+    }
+   ],
+   "words": [],
+   "reference": null
+  },
+  {
+   "id": "sex",
+   "patterns": [
+    {
+     "id": "prostitution",
+     "pattern": "\\bprostitut\\w*\\b|\\bbrothels?\\b|\\bhookers?\\b|\\bwhores?\\b|\\bkerb.?crawl\\w*\\b|\\bstreet.?walkers?\\b|\\bmassage parlours?\\b|\\bon the game\\b|\\bred.?light\\b|\\bworking girls?\\b|\\bpimps?\\b",
+     "cased": false
+    },
+    {
+     "id": "sexual",
+     "pattern": "\\bsexual(?:ly)?\\b|\\bsexy\\b|\\b(?:had|having|have)\\s+sex\\b|\\bsex\\s+(?:with|scene|act|worker)\\b|\\bnaked\\b|\\bnude\\b|\\bnudity\\b|\\btopless\\b|\\bporn\\w*\\b|\\bfellati\\w*\\b|\\bmasturbat\\w*\\b|\\borgasm\\w*\\b|\\berotic\\w*\\b",
+     "cased": false
+    }
+   ],
+   "words": [],
+   "reference": null
+  },
+  {
+   "id": "cruelty",
+   "patterns": [
+    {
+     "id": "torture",
+     "pattern": "\\btortur\\w*\\b|\\bkneecap(?:ped|ping)?\\b|\\bblowtorch\\w*\\b|\\bpliers on\\b|\\bfingernails? (?:out|off|pulled)\\b|\\bmutilat\\w*\\b|\\bdismember\\w*\\b|\\bdisembowel\\w*\\b",
+     "cased": false
+    }
+   ],
+   "words": [],
+   "reference": null
+  },
+  {
+   "id": "slurs",
+   "patterns": [],
+   "words": [],
+   "reference": {
+    "file": "content/rules/slurs-v1.json",
+    "entries": 40,
+    "sha256": "bc99412cd4c4d404b1b8bdfa3c2e98c851f0c7ad9e09f4dc651386f99d819f06",
+    "matching": "word-bounded, case-insensitive, over spoken text",
+    "not_on_list": "swearing (period swearing is allowed)",
+    "words_stored_here": false
+   }
+  },
+  {
+   "id": "anachronism",
+   "patterns": [],
+   "words": [
+    "internet",
+    "mobile phone",
+    "mobile phones",
+    "mobiles",
+    "cellphone",
+    "cell phone",
+    "smartphone",
+    "email",
+    "e-mail",
+    "emails",
+    "website",
+    "web site",
+    "text message",
+    "texting",
+    "wifi",
+    "wi-fi",
+    "laptop",
+    "google",
+    "facebook",
+    "twitter",
+    "youtube",
+    "instagram",
+    "whatsapp",
+    "app store",
+    "selfie",
+    "satnav",
+    "sat nav",
+    "dvd",
+    "blu-ray",
+    "playstation",
+    "xbox",
+    "netflix",
+    "amazon prime",
+    "contactless",
+    "chip and pin",
+    "cctv footage online",
+    "brexit",
+    "covid",
+    "coronavirus",
+    "hashtag",
+    "podcast",
+    "bluetooth",
+    "usb stick"
+   ],
+   "reference": null
+  }
+ ],
+ "markers": [
+  "waypoint",
+  "minimap",
+  "mini-map",
+  "objective marker",
+  "quest marker",
+  "xp",
+  "experience points",
+  "level up",
+  "levelled up",
+  "skill points",
+  "stamina bar",
+  "health bar",
+  "wanted level",
+  "mission complete",
+  "mission failed",
+  "objective complete",
+  "new objective"
+ ],
+ "markers_src": "RULINGS.md, What the game is: no minimap, waypoint, marker, meter, stat or level; Q20",
+ "gun_kinds": [
+  "gun",
+  "pistol",
+  "revolver",
+  "rifle",
+  "shotgun",
+  "handgun",
+  "firearm"
+ ],
+ "gun_src": "decisions 52 to 57: guns only in the range, by CS-36 to CS-46; never in the town",
+ "frank_never_dies_src": "FINISH-1 section 5 (Frank dead or a game over is a break); blueprint 7.1"
+}
