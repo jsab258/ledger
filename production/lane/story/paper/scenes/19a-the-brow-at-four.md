@@ -45,13 +45,15 @@ What he says next is the night between's.
 
 If Frank fetched that Friday's load himself, along the dock wall, Danny has it from DC Wardell, who watched it from a plain car and wrote nothing down. He adds it, to the queue: "And one night that isn't in here at all. Astern down the dock wall with his lamps out, the night Ron was sat on her bench. I paid good money for that. I'd have paid to watch."
 
+If Darren Milner slept in the spare car as an eye paid by the night and went on selling to Rita Welburn to the end (D03), Danny has Frank's nights by the yard gate from her, and says them to the queue: "In at two, out at four, and the lad in your spare motor never once woke up, he says. He woke up." Darren put on a wage, or put out, or never let stay: Danny has no such nights, and the line is not said.
+
 If Frank pinned the search on Danny, in his book or to anybody's face, the Hook has passed it back to him, and he says, to the queue: "And he's told this town it were me fetched her. It were his own day man, over a dinner in Grace's window, and he paid him Fridays." And then to Frank, on every path, because it is the one thing he has wanted to say for a fortnight (story round 2, 7 December 2026): "I booked you a car to the station on your own radio the day before she came, nephew. Whole Hook heard it. I couldn't have said it plainer without liking you."
 
 If Frank told anybody that Danny drives Ombler (scene 12a), he says that too, quieter, to Frank and not the queue: "And you told them I drive for Ombler. I do. Somebody had to pay the lads after the Landing, and you'd not have me."
 
 He has come down here with nothing else. On Monday, at the tea, he put a lawyer's envelope on the cloth unopened, and since Tuesday Craig Fewson has held Ombler's car door and the lads who went with the money. The single under the wiper was bought with the last of his own. If Frank kept a page of Mickey's from him and June has told him a corner is missing (D15), he says that first, flat: "There were a page. She counted. You had it and you sat on it."
 
-The fourth way (story round 2). It is Danny's, not Frank's, and it is there only if Frank put Mickey's page into his hand himself, at the grave, the counter or the tea, and never once said the car door aloud to anybody. Then Danny does not reach for the ticket. He takes the page out of his jacket, folded small, and holds it against the book with his thumb.
+The fourth way (story round 2). It is Danny's, not Frank's, and it is there only if Frank put Mickey's page into his hand himself, at the grave, the counter or the tea (or here, before the ticket is held out: see Variants), and never once said the car door aloud to anybody. Then Danny does not reach for the ticket. He takes the page out of his jacket, folded small, and holds it against the book with his thumb.
 
 DANNY: I'd three ways for you. I had them off by heart, I said them to the mirror. (He looks at the page.) Never once late. Nine year, and he puts it in a letter to a lass who'd not open it.
 
@@ -173,6 +175,7 @@ The ticket is on the stones, or in his pocket. The boat goes at twenty past with
 - Rush him while he holds the book. The book goes into the water between the stones and the boat's side as the ramp comes down; the choice at five survives on Ellis's certified copy (S57).
 - Hit him when he is down, or not. What follows: the queue saw. If he did, Danny is carried, and takes no boat and no line; and if Frank is put down later in the fight, he gets it back.
 - Say what Danny is worth: the boat he bought for Frank, the board, or the detective.
+- Give Danny Mickey's page, if Frank still has it in his coat (D15). Hands: the general put, across the book on the bonnet. What follows: see Variants.
 - Down on the stones, ask Ron for a hand, or not. Ron gets him up either way.
 
 ## What the town remembers
@@ -192,6 +195,10 @@ The ticket is on the stones, or in his pocket. The boat goes at twenty past with
 - Fewson has the key. Danny was put on the top line and never turned. He is on the stones beside Frank with one eye shut. "He's had it off me, nephew. Nine year I've carried that." Fewson is in car two's driving seat with the book shut on his knee and the ticket on the dash. He does not joke. "I don't want your board. I want him off it, and the lads told why. Rub him off, and this is on your counter by five. Else she has it. Or you both get on that." That is the price: give him Danny, or fight him. FRANK: "He's on my board, Mr Fewson. I don't rub men off it for asking." Danny fights at Frank's shoulder, badly. If they win, Danny takes the brass key out of the ignition himself, looks at it, and holds it out. "Go on. It's nine year late."
 - Frank has carried Mickey's revolver since the drawer (S32). The Hook has buried a man for the gun at the Landing, and it knows what Frank has in his coat. There is a revolver on car two's dash, on top of the book, and Danny does not get out. It cannot be fists, and the queue moves back up the brow without being told. Frank agrees, or leaves, or has the revolver in his coat and lets Danny see it; nobody fires, and he has come alone, because Ron will not ride with it. If Frank left the revolver in the drawer, Danny brings no gun either: after the old man's funeral nobody on the Hook will be the next to fire one, and it is fists.
 - Ron is inside. Nobody stands at the foot of the brow. If Frank is knocked toward the edge he goes in, between the stones and the boat's berth, is pulled out at the stage's iron ladder by Gordon with a boathook, and has lost. If somebody has started car two every morning since Ron went, Danny says so: "First turn. He's got you trained." FRANK: "Ron asked me to."
+- The page given on the brow itself (D15; Frank has carried it till now). He lays it on the open book, under Danny's hand. Danny reads it standing, once, with the queue watching. DANNY: "Never once late. (A breath.) He noticed." What follows goes by what he holds.
+  - He never knew there was a page, and the car door was never said aloud: he folds it small, keeps it under his thumb against the book, and the fourth way plays from "I'd three ways for you."
+  - June has told him a corner is missing, or the car door was said: he has already said which, and the page does not unsay it. He puts it inside his jacket. DANNY: "Six weeks you've had that in your coat. It's still the three, nephew." The three ways stand.
+  - Given after the fight, to a man sat against the wheel or stood over him: he reads it once and says the same line, and nothing that has been decided changes.
 - A firm with no night money. There are four lines with R.K., all in week one. "Four's plenty. Or you do days and I do after. You'd be good on days."
 - Frank remanded: the opponent comes to the visiting room, as the header says, with the ticket. "They'll let you out for this one, nephew. Single."
 - The book out of reach (Frank kept it on him after the inspector's ask): car two alone on the brow with the ticket under her wiper and the keys in her, and Danny on the hatch wall. "Then it's the car, nephew. And the boat. One of them's going."

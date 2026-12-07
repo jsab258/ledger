@@ -36,11 +36,11 @@ FRANK: Nobody leaves a tally. Ron says a man would sooner leave his teeth.
 
 Or, without the tally, a sighting, named with its witness:
 
-FRANK: Colin Mastin's seen my white car at her net store. Mondays. Roof sign out.
+FRANK: Colin Mastin's seen car one at her net store. Mondays. Roof sign out.
 
 Either way Kevin screws the cup back on the flask, slowly.
 
-KEVIN: Mickey knew. (He does not look up.) Ask Mrs Dunn if you think I'm lying. Six year. I take her what she wants taking up the north road on a Monday, and I tell her what's said at that counter, and her gate doesn't see car one. That were the arrangement. Her eyes in his office, his motors through her gate. He called it rent. (Now he looks up.) Nobody told you because nobody thought you'd last the month. Then you did, and it were a bit late to bring it up.
+KEVIN: Mickey knew. (He does not look up.) Ask Mrs Dunn if you think I'm lying. Six year. I take her what she wants taking up the north road on a Monday, and I tell her what's said at that counter, and her gate doesn't see car one when she's on hers. That were the arrangement. Her eyes in his office, his motors through her gate. He called it rent. (Now he looks up.) Nobody told you because nobody thought you'd last the month. Then you did, and it were a bit late to bring it up.
 
 That is the first question answered, and D01's choice can be made here, or left. If the player stops, he holds a man who is the Widow's and swears he is nobody else's, and he may believe him. The whole Hook would: she never talks to the law.
 
@@ -60,7 +60,7 @@ FRANK: I did. Trevor Garton paid for two dinners on Monday. Eleven years he's ea
 
 Or the gate:
 
-FRANK: They took five pound off you at her gate on Tuesday. Six years they've never looked at that car. Your number's on Stathers's board with its face to the wall. Ron says she does that to a man the police have had and let go.
+FRANK: They took five pound off you at her gate on Tuesday, with nobody in the back. They've never stopped that car empty. Your number's on Stathers's board with its face to the wall. Ron says she does that to a man the police have had and let go.
 
 If the player holds neither, Kevin's cover stands, and the scene ends on his sandwich.
 
@@ -92,7 +92,7 @@ FRANK: Then you'll have a quiet rank.
 
 He puts car one's log on her wing where the tally was.
 
-Said nothing, Kevin stands a while, shuts the bonnet, and goes back out on the afternoon's fares. He is in the yard on Wednesday night of next week with the gate key, as he would have been.
+Said nothing, Kevin stands a while, shuts the bonnet, and goes back out on the afternoon's fares. The week after, he is wherever his routine has him.
 
 Whichever it was, as he goes he says the one thing he has for himself.
 
@@ -105,7 +105,7 @@ KEVIN: It were you or the Widow, Mr Nowak. I've met the Widow.
 - Name a witness. Sign: a line is offered only for what Frank holds, in ink or pencil. Naming a witness who holds nothing (a bluff) can be tried; Kevin weighs it against what he knows she could have seen, and a bluff that fails is a lie of Frank's that Kevin holds.
 - Fetch Ron first, and ask with Ron stood there. Kevin says all of it sooner, and cannot look at him. Ron says one thing after: "He learned me the clutch, boss." It is not a plea.
 - Decide what becomes of Kevin, or leave it for the yard.
-- Tell Sheila tonight. "Wednesday. (She takes her glasses off.) Then I've longer than I thought. I'll bring the big bag." The office is cleared without hurry, and Mickey's office and the tin are not there to be found on Friday.
+- Tell Sheila tonight. On the Tuesday: "Wednesday. (She takes her glasses off.) Then I've longer than I thought. I'll bring the big bag." On the Wednesday or the Thursday: "Wednesday. (She takes her glasses off.) Then it's sworn. I'll fetch the big bag tonight." The office is cleared without hurry, and Mickey's office and the tin are not there to be found on Friday.
 
 ## What the town remembers
 

@@ -42,3 +42,18 @@ The calendar; Kevin's Monday hours; Garton's dinner; the Wednesday swearing and 
 ## Not read
 
 The blueprint; the frame beyond the round's changes and sections 3 and 4; CAST beyond the touched people; HEADERS L12 to L21 beyond the round's lines; scenes 01 to 05, 10, 11, 12, 14, 16, 18, 20 to 23, 10b, 12a, 16a and 17b (searched only), and 06 beyond Danny's letter question; the retired texts; the remeasure folder.
+
+## Fix pass, 7 December
+
+By the story writer, on the advisor's decisions for the eight open items. Nothing committed. The checks in tools/ were not run (not in this checkout); the additions were searched by hand for em dashes, italics and the content rule.
+
+1. The gate tax: closed. SPINE-CARDS S16 (conditions, aim, fails into: the tax is on fare work; car one on her Monday errand is not stopped); scene 11, paper and Frank-written, Kevin's radio line ("I've a fare at the dock gate and it's shut on us again"); SIDE-CARDS D01, the Mondays step and the third ending. The week-five sign (car one stopped on her errand, taxed, its tally turned) in S34b's sign, S35's tip, the frame's Act I close and section 5 turn, CAST Kevin, and two lines of 12b (Kevin's "when she's on hers"; Frank's "with nobody in the back. They've never stopped that car empty"). One small fact added to carry it: on the Tuesday Kevin takes Monday's interrupted errand up a day late, which is when her gate stops him.
+2. Danny's question: closed. Scene 06 unchanged. Scene 09a: a pointer under the question and two variants by scene 06's answer (told or shown: "What did he ever say of me."; lied to: "What else did it say of me.", a second lie, and the page gives away both). One new line for Frank in the told-or-shown variant ("I never heard him say a word, Mr Cammack. Of anybody."). Aligned: S19b's aim, the frame's one page and section 3 (Danny's want), CAST Danny, HEADERS 09a.
+3. Scene 09's owed lines: closed. Frank-written 09 (the text of record): who must be present; Terry and Pauline staged after Kevin's first exit, Pauline three short speeches and Terry one word, both gone before the book is turned; one line in What the town remembers. HEADERS L09's "owed" line replaced. The paper text of scene 09 is not the text of record and was left.
+4. D21: closed. SIDE-CARDS D21, the choice (Frank names a day and a door and leaves it with her, with one sample line; he does not ask her to read) and two phrases in Comes back; the frame's section 4, entry 21.
+5. Scene 19a's two returns: closed. Scene 19a: D03's "In at two, out at four" after the dock-wall line, by Darren's state; D15's page given on the brow under Variants by path, in three short states (the fourth way follows; the three ways stand; after the fight), with a pointer in the fourth way's condition and a line in What the player can do. S57 and the two side cards already promise both and were left.
+6. The day the dinner hour falls: closed. S34b ("up to two days early", by day); S35 (up to two nights more; Sheila's line for Tuesday, Wednesday and Thursday); the frame's section 5 turn; 12b's "Tell Sheila tonight" given a second reading for the Wednesday or Thursday.
+7. Car one, not white: closed. SIDE-CARDS D01 ("your car one at the net store") and D03 ("Your car one."); 12b ("Colin Mastin's seen car one"). The white car is Danny's alone again.
+8. Small wording: closed. Frank-written 15: Kevin's line now matches 12b's second cover ("You asked me at my dinner and I said Grace's. Egg and chips, on my own..."); the drivers' line is "He had it before Kevin said it. He'd gone round and asked." 12b: the said-nothing Kevin is "wherever his routine has him" the week after.
+
+Not touched: scene 06, the paper text of scene 09, OWED-TO-DESIGN.md, the retired texts, remeasure-2026-12.
