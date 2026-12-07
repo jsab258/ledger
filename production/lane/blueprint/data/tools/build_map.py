@@ -13,7 +13,7 @@ ground level at a point, metres above the quay's road). Bearings for doors
 are compass degrees (0 north, 90 east) of the way the door FACES (out of the
 building, toward the street).
 
-Run:  python3 build_map.py            (writes ../map.json)
+Run:  python3 build_map.py            (writes ../map.json; reads ../map-extra-rows.json for the floodlights, climb places, roof ways and shelters)
 Then: python3 check_map.py            (tests it)
       python3 render_map.py           (draws ../map-topdown.svg from map.json)
 
@@ -24,6 +24,7 @@ import json, math, random, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'map.json')
+EXTRA = os.path.join(HERE, '..', 'map-extra-rows.json')   # the 7 Dec 2026 rows (item 10b owed data): floodlights, climb places, roof ways, shelters
 
 def r2(v):
     return round(v, 3)
@@ -1008,6 +1009,10 @@ LOOPS = dict(
     crossing_on_foot=dict(from_node='j_landing', to_node='j_north_edge', g1_length_m=475, mode='walk', src='FIT-G1; GD-01'),
 )
 
+# Hand-written rows kept in a source file beside map.json (map-extra-rows.json), read here and slotted in at the key positions below.
+with open(EXTRA) as _f:
+    X = json.load(_f)
+
 MAP = dict(
     file='map.json', version='2026-11-24', frozen_ids=True,
     clock=dict(realSecondsPerGameHour=120),
@@ -1021,14 +1026,20 @@ MAP = dict(
     footprint=FOOTPRINT,
     roads=ROADS, water=WATER, quay_edges=QUAY_EDGES,
     plots=PLOTS, doors=DOORS,
-    name_plates=NAME_PLATES, lamp_columns=LAMPS, vault_places=VAULTS, quay_ladders=LADDERS, bollards=BOLLARDS,
+    name_plates=NAME_PLATES, lamp_columns=LAMPS,
+    floodlight_rule=X['floodlight_rule'], floodlights=X['floodlights'],
+    vault_places=VAULTS,
+    climb_rule=X['climb_rule'], climb_places=X['climb_places'], roof_rule=X['roof_rule'], roof_ways=X['roof_ways'],
+    quay_ladders=LADDERS, bollards=BOLLARDS,
     phone_boxes=PHONE_BOXES, cab_ranks=RANKS, turf_posts=POSTS, rival_bases=RIVAL_BASES, police_points=POLICE_POINTS,
     weapon_places=WEAPON_PLACES, landmarks=LANDMARKS, soft_edges=EDGES, off_map=OFF_MAP,
-    street_furniture=STREET_FURNITURE, fishing_spots=FISHING,
+    street_furniture=STREET_FURNITURE,
+    shelter_rule=X['shelter_rule'], shelters=X['shelters'],
+    fishing_spots=FISHING,
     props=dict(rule='at least 5 per 10 m of street (Study 4, 4.1.5); Quay Street 9 per 10 m; foot ways 2 per 10 m', kinds=sorted(set(PROP_KINDS)),
                forbidden=FORBIDDEN_PROPS, seed=19900214, items=PROPS),
     loops=LOOPS, graph=GRAPH,
-    chosen_values=CHOSEN, open_points=OPEN,
+    chosen_values=CHOSEN + X['chosen_values_add'], open_points=OPEN + X['open_points_add'],
 )
 
 if __name__ == '__main__':

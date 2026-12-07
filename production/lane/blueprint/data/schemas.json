@@ -19656,6 +19656,374 @@
     "voice_budget"
    ],
    "x-made": "wave 1, read from the file 2026-11-24 after its review and fixes; the hand rules in validate_data.py add what a format cannot say"
+  },
+  "obligations.json": {
+   "x-made": "by hand 2026-12-07 from FOUNDATION B.8 (the ledger of obligations: the record, its fields and the starting rows)",
+   "type": "object",
+   "required": [
+    "file",
+    "version",
+    "clock",
+    "sources",
+    "format",
+    "rows",
+    "open_points"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "clock": {
+     "type": "object",
+     "required": [
+      "realSecondsPerGameHour"
+     ],
+     "properties": {
+      "realSecondsPerGameHour": {
+       "type": "integer",
+       "minimum": 120,
+       "maximum": 120
+      }
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "open_points": {
+     "type": "array"
+    },
+    "format": {
+     "type": "object",
+     "required": [
+      "row",
+      "money"
+     ],
+     "properties": {
+      "row": {
+       "type": "string"
+      },
+      "money": {
+       "type": "string"
+      },
+      "made_by": {
+       "type": "string"
+      },
+      "held_as_fact": {
+       "type": "string"
+      }
+     }
+    },
+    "rows": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "obligation_id",
+       "kind",
+       "parties",
+       "terms",
+       "due",
+       "security",
+       "on_fall",
+       "record",
+       "made_by",
+       "state",
+       "late",
+       "history",
+       "src"
+      ],
+      "properties": {
+       "obligation_id": {
+        "type": "string",
+        "pattern": "^ob_[a-z0-9_]+$"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "kind_note": {
+        "type": "string"
+       },
+       "parties": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "object",
+         "required": [
+          "party",
+          "party_kind",
+          "side"
+         ],
+         "properties": {
+          "party": {
+           "type": "string",
+           "pattern": "^[a-z0-9_.:-]+$"
+          },
+          "party_kind": {
+           "type": "string",
+           "enum": [
+            "person",
+            "business",
+            "firm",
+            "body"
+           ]
+          },
+          "acting_through": {
+           "type": "string",
+           "pattern": "^[a-z0-9_.:-]+$"
+          },
+          "side": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "terms": {
+        "type": "object",
+        "x-note": "per party id: what that party owes or is owed (money in pence, goods, a thing id, how paid)"
+       },
+       "due": {
+        "type": "object"
+       },
+       "security": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "on_fall": {
+        "type": "string"
+       },
+       "record": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "record_note": {
+        "type": "string"
+       },
+       "made_by": {
+        "type": "string"
+       },
+       "made_when": {
+        "type": "string"
+       },
+       "made_minute": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "open",
+         "paid",
+         "late",
+         "forgiven",
+         "broken",
+         "fallen"
+        ]
+       },
+       "late": {
+        "type": "object",
+        "required": [
+         "count",
+         "last_minute"
+        ],
+        "properties": {
+         "count": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "last_minute": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        }
+       },
+       "history": {
+        "type": "array"
+       },
+       "held_note": {
+        "type": "string"
+       },
+       "src": {
+        "type": "string"
+       },
+       "chosen": {
+        "type": "boolean"
+       },
+       "chosen_note": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "owed_rows": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "x-rules": [
+    "money is in pence (an integer in money_pence)",
+    "every party and acting_through id is a places.json or people/ id (not yet cross-checked)"
+   ]
+  },
+  "label-table.json": {
+   "x-made": "by hand 2026-12-07 from BLUEPRINT-12 G26 (rows L01 to L21; L06 widened by item 10b) and FOUNDATION B.3",
+   "type": "object",
+   "required": [
+    "file",
+    "version",
+    "clock",
+    "sources",
+    "rule",
+    "plateau",
+    "stages",
+    "rows",
+    "open_points"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "clock": {
+     "type": "object",
+     "required": [
+      "realSecondsPerGameHour"
+     ],
+     "properties": {
+      "realSecondsPerGameHour": {
+       "type": "integer",
+       "minimum": 120,
+       "maximum": 120
+      }
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "open_points": {
+     "type": "array"
+    },
+    "rule": {
+     "type": "string"
+    },
+    "plateau": {
+     "type": "string"
+    },
+    "stages": {
+     "type": "string"
+    },
+    "rows": {
+     "type": "array",
+     "minItems": 21,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "marks",
+       "src"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^L[0-9][0-9]$"
+       },
+       "src": {
+        "type": "string"
+       },
+       "marks": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "when",
+          "for",
+          "labels"
+         ],
+         "properties": {
+          "when": {
+           "type": "string",
+           "minLength": 1
+          },
+          "for": {
+           "type": "string",
+           "minLength": 1
+          },
+          "labels": {
+           "type": "object",
+           "properties": {
+            "feared": {
+             "type": "integer",
+             "minimum": -2,
+             "maximum": 2
+            },
+            "trusted": {
+             "type": "integer",
+             "minimum": -2,
+             "maximum": 2
+            },
+            "quiet": {
+             "type": "integer",
+             "minimum": -2,
+             "maximum": 2
+            },
+            "cruel": {
+             "type": "integer",
+             "minimum": -2,
+             "maximum": 2
+            },
+            "generous": {
+             "type": "integer",
+             "minimum": -2,
+             "maximum": 2
+            }
+           },
+           "x-note": "only the five words; each held at minus 2 to plus 2 (an empty object is a row that marks nothing yet, as L20 while a frame is unfound)"
+          },
+          "note": {
+           "type": "string"
+          },
+          "first_value": {
+           "type": "boolean"
+          },
+          "limit": {
+           "type": "string"
+          },
+          "src": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "x-rules": [
+    "row ids L01 to L21, each once",
+    "a label word is one of feared, trusted, quiet, cruel, generous"
+   ]
   }
  },
  "files_to_come": {

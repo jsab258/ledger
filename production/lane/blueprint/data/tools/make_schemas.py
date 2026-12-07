@@ -43,8 +43,9 @@ def infer(values, depth=0):
         for o in objs:
             for k, v in o.items():
                 keys.setdefault(k, []).append(v)
-        # a dict used as a map (many keys, few repeats) is described by its values only
-        if len(keys) > 40 and max(len(v) for v in keys.values()) <= 2:
+        # a dict used as a map (many keys, few repeats) is described by its values only; never the file's own top level
+        # (map.json passed 40 sections on 7 Dec 2026 and would have been read as a map)
+        if depth > 0 and len(keys) > 40 and max(len(v) for v in keys.values()) <= 2:
             allv = [v for vs in keys.values() for v in vs]
             s['additionalProperties'] = infer(allv, depth + 1)
         else:
@@ -155,6 +156,43 @@ TO_COME['jobs/<id>.json'] = json.loads('{"x-made": "by hand from TECH-PLAN secti
 # kept here so a regeneration keeps it.
 TO_COME['lines/<file>.json']['properties']['lines']['items']['properties']['when'] = json.loads('{"type": "object", "properties": {"from_day": {"type": "string", "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}, "until_day": {"type": "string", "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}, "from_week": {"type": "integer", "minimum": 1, "maximum": 7}, "until_week": {"type": "integer", "minimum": 1, "maximum": 7}, "days": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}, "x-note": "recurring weekdays: the line holds on these days of every week inside the from/until window (Grace shut Monday to Thursday after three)"}, "story": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}, "x-note": "story-state ids from line-situations.json story_states; all must hold"}, "path": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}, "x-note": "path ids from line-situations.json paths; all must hold"}}, "x-note": "the line\'s day and story condition (job w1b, 1 Dec 2026): every key optional, every key given must hold. Days are mon to sun, weeks 1 to 7 of the game (week 1 starts Monday 15 October 1990). from_day/until_day with no week mean week 1 (stage 1\'s lines): {\\"from_day\\":\\"tue\\"} holds from Tuesday of week 1 on; {\\"until_day\\":\\"fri\\"} holds until Friday of week 1. from_week alone starts on that week\'s Monday, until_week alone ends on that week\'s Sunday. The window runs from (from_week, from_day) to (until_week, until_day) inclusive; from is never after until. days narrows the window to those weekdays of every week. story and path name ids listed in line-situations.json (story_states, paths). Checked by tools/wave2/check_wave2.py; stage 1\'s line screen fails a \\"for\\" that names a condition with no \\"when\\". The \\"for\\" note stays as the writer\'s note; \\"when\\" is what the game reads."}')
 TO_COME['lines/<file>.json']['x-rules'].append('a "when" names only known keys, valid days and weeks, from never after until, and story and path ids listed in line-situations.json (check_wave2.py)')
+# Hand-written formats for files made after wave 1 (7 Dec 2026, item 10b owed rows): obligations.json (FOUNDATION B.8) and
+# label-table.json (G26 rows L01 to L21). They sit in "files" with the wave 1 formats, so validate_data.py checks them.
+LABEL_WORDS = ('feared', 'trusted', 'quiet', 'cruel', 'generous')
+HAND_FILES = {
+    'obligations.json': {
+        'x-made': 'by hand 2026-12-07 from FOUNDATION B.8 (the ledger of obligations: the record, its fields and the starting rows)', 'type': 'object',
+        'required': ['file', 'version', 'clock', 'sources', 'format', 'rows', 'open_points'],
+        'properties': dict(HEAD, format={'type': 'object', 'required': ['row', 'money'], 'properties': {'row': {'type': 'string'}, 'money': {'type': 'string'}, 'made_by': {'type': 'string'}, 'held_as_fact': {'type': 'string'}}},
+            rows={'type': 'array', 'minItems': 1, 'items': {'type': 'object',
+                'required': ['obligation_id', 'kind', 'parties', 'terms', 'due', 'security', 'on_fall', 'record', 'made_by', 'state', 'late', 'history', 'src'],
+                'properties': {
+                    'obligation_id': {'type': 'string', 'pattern': '^ob_[a-z0-9_]+$'}, 'kind': {'type': 'string'}, 'kind_note': {'type': 'string'},
+                    'parties': {'type': 'array', 'minItems': 2, 'items': {'type': 'object', 'required': ['party', 'party_kind', 'side'],
+                        'properties': {'party': ID, 'party_kind': {'type': 'string', 'enum': ['person', 'business', 'firm', 'body']}, 'acting_through': ID, 'side': {'type': 'string'}}}},
+                    'terms': {'type': 'object', 'x-note': 'per party id: what that party owes or is owed (money in pence, goods, a thing id, how paid)'},
+                    'due': {'type': 'object'}, 'security': {'type': ['object', 'null']}, 'on_fall': {'type': 'string'},
+                    'record': {'type': ['string', 'null']}, 'record_note': {'type': 'string'},
+                    'made_by': {'type': 'string'}, 'made_when': {'type': 'string'}, 'made_minute': {'type': ['integer', 'null']},
+                    'state': {'type': 'string', 'enum': ['open', 'paid', 'late', 'forgiven', 'broken', 'fallen']},
+                    'late': {'type': 'object', 'required': ['count', 'last_minute'], 'properties': {'count': {'type': 'integer', 'minimum': 0}, 'last_minute': {'type': ['integer', 'null']}}},
+                    'history': {'type': 'array'}, 'held_note': {'type': 'string'}, 'src': SRC, 'chosen': {'type': 'boolean'}, 'chosen_note': {'type': 'string'}}}},
+            owed_rows={'type': 'array', 'items': {'type': 'string'}}),
+        'x-rules': ['money is in pence (an integer in money_pence)', 'every party and acting_through id is a places.json or people/ id (not yet cross-checked)']},
+    'label-table.json': {
+        'x-made': 'by hand 2026-12-07 from BLUEPRINT-12 G26 (rows L01 to L21; L06 widened by item 10b) and FOUNDATION B.3', 'type': 'object',
+        'required': ['file', 'version', 'clock', 'sources', 'rule', 'plateau', 'stages', 'rows', 'open_points'],
+        'properties': dict(HEAD, rule={'type': 'string'}, plateau={'type': 'string'}, stages={'type': 'string'},
+            rows={'type': 'array', 'minItems': 21, 'items': {'type': 'object', 'required': ['id', 'marks', 'src'],
+                'properties': {'id': {'type': 'string', 'pattern': '^L[0-9][0-9]$'}, 'src': SRC,
+                    'marks': {'type': 'array', 'minItems': 1, 'items': {'type': 'object', 'required': ['when', 'for', 'labels'],
+                        'properties': {'when': {'type': 'string', 'minLength': 1}, 'for': {'type': 'string', 'minLength': 1},
+                            'labels': {'type': 'object', 'properties': {w: {'type': 'integer', 'minimum': -2, 'maximum': 2} for w in LABEL_WORDS},
+                                       'x-note': 'only the five words; each held at minus 2 to plus 2 (an empty object is a row that marks nothing yet, as L20 while a frame is unfound)'},
+                            'note': {'type': 'string'}, 'first_value': {'type': 'boolean'}, 'limit': {'type': 'string'}, 'src': SRC}}}}}}),
+        'x-rules': ['row ids L01 to L21, each once', 'a label word is one of feared, trusted, quiet, cruel, generous']},
+}
+
 out = {'file': 'schemas.json', 'version': '2026-11-24', 'clock': {'realSecondsPerGameHour': 120},
        'sources': ['the wave 1 data files themselves', 'production/lane/blueprint/TECH-PLAN.md section 3', 'data-sweep/DATA-SWEEP-2026-11-25.md section 3'],
        'open_points': ['Wave 1 formats are read from the files as made: they hold the files to their present shape, not to an ideal one. The keeper may tighten them.',
@@ -166,7 +204,18 @@ out = {'file': 'schemas.json', 'version': '2026-11-24', 'clock': {'realSecondsPe
                         'every room reverb kind exists in sounds.json', 'every tune:<key> reference in any file exists in tune.json',
                         'every file carries clock.realSecondsPerGameHour 120', 'no file contains a word from content-words.json patterns in player-facing text (screen only, with the out-of-fiction exemptions)',
                         'the paper map has one place mark for every map place']}
-for f in WAVE1:
-    out['files'][f] = from_file(f)
-json.dump(out, open(os.path.join(D, 'schemas.json'), 'w'), indent=1)
-print('wrote schemas.json', len(out['files']), 'wave 1 files,', len(TO_COME), 'to come')
+import sys
+if '--add-only' in sys.argv:
+    # keep the schemas.json on disk as it is and add or replace only the HAND_FILES formats. A full run below re-reads every wave 1
+    # file as it stands now and so re-baselines their formats (they have grown since 24 Nov); use it only when that is wanted.
+    path = os.path.join(D, 'schemas.json')
+    cur = json.load(open(path))
+    cur['files'].update(HAND_FILES)
+    json.dump(cur, open(path, 'w'), indent=1)
+    print('wrote schemas.json: added', ', '.join(HAND_FILES), '; the rest kept as it was')
+else:
+    for f in WAVE1:
+        out['files'][f] = from_file(f)
+    out['files'].update(HAND_FILES)
+    json.dump(out, open(os.path.join(D, 'schemas.json'), 'w'), indent=1)
+    print('wrote schemas.json', len(out['files']), 'files (wave 1 read from the files, hand formats added),', len(TO_COME), 'to come')
