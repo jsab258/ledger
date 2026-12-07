@@ -3375,3 +3375,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.6 h.
 - Failed: Saint Denis (two sawn-offs in first person), a test film cut every few seconds by the weapon wheel; the reload compilation removed from YouTube.
 - Evidence: production/research/feel-footage-2026-12/READINGS-GUNS.md.
+
+### 2026-12-07 19:00, Timing a game's on-screen warning cue from films: scan for its colour, then count frames (ANY)
+- Made: the counter-warning length (n07-3, F5) from two Sleeping Dogs films (0.43, at least 0.5 and 0.55 s), and blow-to-contact in three games (about 0.2 s).
+- Method: when a game marks a coming blow with a coloured outline, count that colour's pixels in a small copy of each frame every 0.5 s over the whole film, then every frame over the peaks, then look at sheets. A peak one frame long is a flash, not a warning; a low steady count is a coloured prop. The cue often ends when the player answers it, so a measured length is a floor, not the window.
+- Tools: page scripts in the built-in browser (rscan: red count per frame at 320x180; sheet with a crop), tools/drills/frame_sheet.js.
+- Target and check: QUESTIONS.md F1, F5, F6; two games per figure; every peak checked by eye.
+- Cost: about 0.4 h.
+- Failed: a 95-minute KCD2 play-through without chapters (fights not found by sampling); a GTA IV chase film too dark at 480p.
+- Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md.

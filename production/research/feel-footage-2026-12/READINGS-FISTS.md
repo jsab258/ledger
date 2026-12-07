@@ -25,6 +25,42 @@ Clip: https://www.youtube.com/watch?v=1X2k6UdJah4 "Melee Fighting Mechanics | Pa
 - After 40.4 the two trade in a clinch: no clean single-blow reel here (F3 still owed).
 - **F1 across two games, leads:** RDR2's punch (0.17-0.25 s) and Sleeping Dogs' overhead blow (about 0.25 s) agree on **about 0.2-0.25 s from the start of the movement to contact**. Both one clip each, one blow each: a lead row, not yet a figure. Beside FEEL-TARGETS-MELEE-2026-11-18.md (C2): its jab band is 0.25 to 0.40 s start to contact; both readings sit at or just under its low end, and its own floor note says a jab under about 0.25 s cannot be read by the man receiving it. A light blow at about 0.2-0.25 s in two games suggests the band's low end, not its middle; the hook and heavy bands are not yet read.
 
+## Sleeping Dogs, IGN combat walkthrough (pre-release, Xbox 360)
+
+Clip: https://www.youtube.com/watch?v=TgiBiJoaQXo "Sleeping Dogs - Combat Walkthrough" (IGN, 202 s, 720p at 30 fps from the player's format list; the producer talks over a pre-release build, so the release game may differ). Read 7 Dec 2026, 18:38-18:41. Method: a red-pixel scan of the whole frame (R>170, G<60, B<60, at 320x180) every 0.5 s over 15-130 s, then every frame (1/29.97 s) over the three peaks, then sheets cropped to the fighters. 114 s is a red outline on a dumpster (a place to throw a man), not a warning.
+
+- **F5, the counter warning, lead:** at 60 s the enemy's counter button flashes at 60.10 and he is outlined red from 60.13 (red count 64 to 135) while he draws his right arm back; the red holds to 60.63 and drops at 60.67, when the player catches the arm (sheet 59.900-61.001-warning-sheet.jpg): **about 0.55 s from the warning to the counter**, and the window lasts at least that long, since the counter ended it. At 88 s a second enemy is outlined from 88.47 to 88.90 (sharp on and off) as he raises both arms: **about 0.43 s of warning** (88.367-89.101-warning-sheet.jpg; whether that blow landed or was countered cannot be told from the frames). One game, one build, two warnings: the warning shows for **about 0.4-0.55 s** before the blow or the counter. Evidence in F:/LedgerTools/game-inputs/footage/TgiBiJoaQXo/.
+- Beside the fist readings: the warning (0.4-0.55 s) is about twice the light blow's start-to-contact (0.17-0.25 s, RDR2 and Sleeping Dogs), so the game slows or lengthens the warned blow's wind-up to make a readable window; the wind-up itself (F4) is what the red marks here.
+
+## RDR2, fist fights (PS4)
+
+Clip: https://www.youtube.com/watch?v=l0RO0PoRZ4w "RED DEAD REDEMPTION 2 - Fist Fights with HARDEST Guys Gameplay RDR 2 PS4" (Demented Warrior, 224 s, 1080p at 30 fps from the player's format list; edited between fights). Read 7 Dec 2026, 18:41-18:44. Evidence in F:/LedgerTools/game-inputs/footage/l0RO0PoRZ4w/.
+
+- **F1, a wide overhand (heavy) blow, lead:** field fight, camera nearly still, side view (sheet 183.700-184.434 at 1/15 s, cropped): the striker's left arm is at guard at 183.900, leaves it at 183.967, is raised high at 184.033, swings over at 184.100 and lands on the head at about 184.167. **About 0.20 s (6 frames, ±1) from leaving guard to contact**: no slower than RDR2's straight punch (0.17-0.25 s). The struck man's head moves on the contact frame; he stays bent under it to 184.434, then a clinch, grab and knee follow (sheet 182.500-185.800, 184.6-185.2), and he reels back bent at 185.5 and is upright moving away by 185.8: about 1.0 s from the knee to upright, again under a string, not one blow.
+- **F6, down and up, weak lead:** by the wall (sheets 80.500-84.900 and 81.400-83.600): a camera change at about 81.8 hides the fall; a man lies on the boards at 82.2-82.6, sits up at about 82.9, is rising at 83.2 and standing by 83.4 to 84.1, fighting again by 84.5. **About 1.2-1.9 s from lying to standing**, partly hidden behind the player; the time from blow to ground not seen.
+- Not used: GTA IV "Drawn-Out Fist Fight" (https://www.youtube.com/watch?v=VkHNeHbOb18, 480p at 30 fps): coarse sheet 4-56 s is a night chase, dark and distant; no blow readable. Set aside.
+
+## GTA V, Franklin street fight
+
+Clip: https://www.youtube.com/watch?v=JRpfOfqLDNw "GTA V - Franklin vs. Ballas (Fist Fight)" (Fatal Steven, 104 s, 720p at 25 fps from the player's format list: 40 ms a frame; daylight, third person, camera following). Read 7 Dec 2026, 18:45-18:46. Evidence in F:/LedgerTools/game-inputs/footage/JRpfOfqLDNw/.
+
+- **F1, lead:** Franklin closes 12.72-13.04, his arm is drawn back at about 13.20 and lands on the man's head at about 13.36-13.44 (sheet 12.720-13.600 at 1/12.5 s): **about 0.16-0.24 s from the swing to contact** (±40 ms). A third game at about 0.2 s.
+- **F6, knock-down, lead:** the struck man folds at 13.52, is tipping over at 13.60 and lies flat at 14.24 (sheet 13.600-15.360): **about 0.8 s from contact to flat on the ground**. He is still lying at 28.5 s (sheet 12.000-28.500), over 14 s later, and is not seen to rise in the clip: in this GTA V fight a man knocked down by one blow stays down (out of the fight), unlike RDR2's man up in about 1.2-1.9 s.
+
+## Sleeping Dogs, container-yard crowd fight (Pauleh)
+
+Clip: https://www.youtube.com/watch?v=bPF0IZgr5nI "Sleeping Dogs Melee Combat" (Pauleh, 947 s, 1080p at 30 fps from the player's format list; dark yard, close and swinging camera). Read 7 Dec 2026, 18:48-19:00. Method as the IGN clip: red scan every 0.5 s over 400-945 s, then every frame over the strongest rows. Evidence in F:/LedgerTools/game-inputs/footage/bPF0IZgr5nI/.
+
+- **F5, a third warning, lead:** an attacker is outlined red from 709.40 or earlier (the camera does not show him at 709.30) to 709.90, and the outline is gone at 709.93 as his arm swings (sheet 709.300-710.400): **at least 0.5 s of warning**, agreeing with the IGN clip's 0.43 and 0.55 s. 633.00 s is a single red frame (a flash, not a warning); 569.4-572.4 is a low steady count (red objects in the yard), not read.
+- F7 (how many swing at once), not read: the scan counts red pixels and cannot tell one outline from two. Ten or so warning moments over 545 s of crowd fighting, none seen overlapping on the two sheets looked at: a hint that one man swings at a time, no more.
+
+## Where the fist readings stand (7 Dec, 18:50)
+
+- **F1 start to contact: about 0.2 s in three games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
+- **F5 warning before a blow: about 0.4-0.55 s**, one game (Sleeping Dogs), three warnings in two clips; second game still owed (RDR2 and GTA V show no such cue: their counter window must be read from the blow itself).
+- **F6 down and up:** RDR2 about 1.2-1.9 s lying to standing (weak, partly hidden); GTA V a one-blow knock-down stays down over 14 s. Two games, two different rules: a design choice, not one number.
+- **F3 reel:** only under strings (Sleeping Dogs about 0.95 s, RDR2 about 1.0 s from last blow to upright); a clean single-blow reel still owed.
+
 ## Still to read
 
 F1 (jab, hook, heavy to contact), F3 (reel), F4 (wind-up), F5 (counter window: Sleeping Dogs shows a red warning before an enemy blow, the clearest cue to time), F6 (down and up), F7 (how many swing at once); second games KCD2, RDR2, GTA IV, The Last of Us Part II from FISTS-SOURCES-2026-12-07.md.
