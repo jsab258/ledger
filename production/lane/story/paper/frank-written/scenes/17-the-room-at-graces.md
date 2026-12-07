@@ -98,9 +98,11 @@ THE WIDOW: You'd put a tenancy on a wet step, Geoffrey.
 
 Then each of them bids for it, and what Frank holds sets the bid. A head he holds something for, or over, makes an offer. A head he holds nothing for names the same thing as a threat. Before the bids, what he holds he can lay on the cloth in words, one thing or all of them, and each is said in front of the other two:
 
-- If he saw Danny on the Exchange. FRANK: Mr Cammack drives Mr Ombler. Tuesdays and Wednesdays. The bank, the cold-store road, the lock-ups. (He looks at Agar.) Miss Sedman prints what she knows. Agar does not look at Danny. Danny looks at nobody. AGAR: One does not discuss one's clerk's arrangements at a funeral, Mr Nowak. He takes out a fountain pen.
+- If he saw Danny on the Exchange. FRANK: Mr Cammack drives Mr Ombler. Tuesdays and Wednesdays. The bank, the cold-store road, the lock-ups. (He looks at Agar.) Miss Sedman prints what she knows. Agar does not look at Danny. Danny looks at nobody. AGAR: One does not discuss one's clerk's arrangements at a funeral, Mr Nowak. He takes out a fountain pen. Danny is already moving (story round 2, 7 December 2026): a brown envelope out of his black jacket, sealed, thick, down on the cloth and across it to Agar with one finger. DANNY: Have it back. (To Frank.) You'll not get to say that twice, nephew.
 - If he holds the Widow's cases unopened, or sent Kevin to her door. FRANK: Four cases, Mrs Jensen, counted, not one opened. They're in my yard. (Or: Your Kevin came to your door himself. I sent him.) THE WIDOW: I know. I counted them, and him.
 - If Danny is on the top line, or a man of his is Frank's. FRANK: Your lad at Grace's sink washes pots for me now, Mr Cammack. (Or, to the top line: You're on my board, top. You put yourself there by being right.) DANNY: Don't be nice to me at a funeral, nephew. I'll cry in the ham.
+- If he holds Mickey's page and has not given it (The ferry parcel, D15). Frank lays it on the cloth face down, in front of Danny, and keeps two fingers on it. FRANK: That's his hand, Mr Cammack. It's not about me. He takes his fingers off. Danny does not turn it over in front of the other two. He puts his own hand flat on it and leaves it there for the rest of the tea, and reads it on the pavement afterwards, standing, once.
+- If he knows who paid for Grace's window (D10) and has kept it. FRANK: Your Mr Fewson took a lawyer's five pound for Mrs Rinaldi's glass in October, Mr Cammack. I've the lad who threw it. He's doing her big pans. Agar looks at the teapot. Danny looks at the hatch, and at the lad behind it, and then, for the first time this afternoon, straight at Agar.
 
 Agar takes a letter from his inside pocket, typed, to Mr Nowek. He unscrews a fountain pen, strikes out the e, writes an a above it, and initials the change. Then, for the first time, he looks at Frank.
 
@@ -110,7 +112,23 @@ Before the letter is across the cloth the Widow sets the milk jug down on it.
 
 THE WIDOW: No tax on your cars from tonight, and my name behind your gate entries on Friday. I don't ask, Mr Nowak. I'm telling you what you're short of. (With nothing of hers come home: Five pound a car is five pound a car. And there's the haddock.)
 
-DANNY: Third line, no arrow, and my lad comes off your step. I'll even learn him to say Mickey's. (With nothing of his in Frank's hand: Top line. Half. I'm not greedy, I'm just first.)
+Agar screws the cap back on his pen. He speaks to the air above the teapot, as he would to a man holding a door.
+
+AGAR: My clerk will want the car at ten tomorrow, Cammack.
+
+It is said in front of the Widow, and Garbutt, and the nephew. Danny puts his hand inside his black jacket and takes out a brown envelope, sealed, thick, and lays it on the cloth beside the pencil torch. He does not push it. He takes his hand away from it.
+
+DANNY: Tuesdays. I'll not be in.
+
+AGAR: One had understood there were wages to be met.
+
+DANNY: There is. (He looks at the envelope, and not at the lawyer.) I'll meet them.
+
+THE WIDOW (to her cup): Well.
+
+Nobody at the table expected it; not Garbutt, who expects most things. It is the money that has fed Danny's lads since the Landing, and he has left it on a funeral cloth on the Monday of the last week. Whether or not Frank ever saw him at that car door, he knows now whose money it was, and who has just stopped taking it. (If Frank said the car door aloud a minute ago, this has happened already, across his sentence, and Agar says nothing about ten tomorrow.)
+
+DANNY: Third line, no arrow, and my lad comes off your step. I'll even learn him to say Mickey's. (With nothing of his in Frank's hand and no page of Mickey's given him, or if Frank said the car door aloud: Top line. Half. I'm not greedy, I'm just first. And as of a minute ago I'm skint, so I'm in a hurry.)
 
 When the pot is empty Garbutt stands, and so the tea is over. The torch is still on the cloth. The player's hand takes it up, and it goes one of three ways.
 
@@ -136,6 +154,7 @@ GARBUTT: Nine tomorrow you've a man from Customs and Excise. I'm no help to you 
 - The young man under the overhang said "Cammack's?" to a hearse, and was answered. Danny hears it back all week.
 - Grace tells the caff at breakfast the coat, and then the torch. "He'd one arm and three of them sat watching, and he asked her." Kept: "It went home with the family." Given: "He sold it before the pot was cold."
 - Agar has corrected a name in his own hand, at a table. Simon Ombler types "Nowak" from Tuesday.
+- Danny Cammack left a lawyer's envelope on a funeral cloth, unopened. From Tuesday it is Craig Fewson who holds Ombler's car door, and the lads who follow the money go with him. Danny has five days, a brass key, and whoever stayed. If Frank never said the car door aloud, Danny holds that he could have and did not.
 - The Widow holds a coat, with a dinner and a pair of laces. She prices all three at the gate on Friday.
 
 ## Variants by path
@@ -145,4 +164,5 @@ GARBUTT: Nine tomorrow you've a man from Customs and Excise. I'm no help to you 
 - Frank holds the landing. His own man is under the overhang with his cap off, and asks it right. The answer is the same.
 - He drove past the old man on the night of the display. The label says Mickey's all the same. The Widow, when the torch goes on the cloth: "You went by him at eleven mile an hour, I'm told. So did my conscience."
 - The Widow allied. She turns the shooting on Danny: "The lad who did it was never mine. Ask who sent him inland."
+- Danny on the top line, never turned (story round 2). He never drove Ombler; Fewson did, from the Landing. Agar says nothing about a car, there is no envelope, and Danny sits beside Frank. The brick, if Frank holds it, is laid against Fewson, who is not in the room.
 - Frank signed first. Agar, to Garbutt: "One is not certain the committee can renew for a proprietor under charge."

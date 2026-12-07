@@ -54,5 +54,6 @@ She goes in.
 
 ## Variants by path
 
+- The brick (story round 2, 7 December 2026). If the lad at Grace's pots told Frank who paid for her window (D10: Craig Fewson, with a lawyer's five pounds, behind Danny's back), the player knows why Danny is here: he has put himself between Ombler's envelope and his own lads so that it comes through his hands and not Fewson's. Nothing in the scene says so. The cap is in his hand the same.
 - Danny in a pact with Frank: he is driving Ombler all the same, and it is the first sign of the pact turning (card S34). Christine's line is the same.
 - Danny on the top line, never turned: it is Fewson at the wheel, with Danny's seat set to fit him, and Danny knows nothing of it. Seen, it is the fact that Fewson has a paymaster of his own, and at the brow it is Fewson who holds car two's key.

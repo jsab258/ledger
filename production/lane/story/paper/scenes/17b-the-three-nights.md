@@ -40,7 +40,7 @@ That evening, if a man has stood by Frank three weeks, he stays late with the su
 
 ## Wednesday night: the cars' records (speed; S51)
 
-Car one's log is the item, and whoever holds it at nine on Thursday owns the firm's nights on paper. Where it is depends on the yard (scene 15): gone with Kevin, on its hook, or on the fish box where he left it. Danny's men want it too; Fewson counted Mickey's at the yard gate and knows which book prices it.
+Car one's log is the item, and whoever holds it at nine on Thursday owns the firm's nights on paper. Where it is depends on the yard (scene 15): gone with Kevin, on its hook, or on the fish box where he left it. Danny's men want it too; Fewson counted Mickey's at the yard gate and knows which book prices it. (Story round 2, 7 December 2026: since Monday's tea the second car is Fewson's own, on Ombler's envelope, with the lads who went with the money. Danny wants the log as much and has nobody to send; if the route ends at the lock-ups he is there on foot, alone, a minute late, and says only "Mind her clutch.")
 
 This one is loud. A second car without lights waits at the head of the street from eleven. If the log is on its hook, they come for it at one by the yard's second way, and it is a chase across the Hook with a man in the back holding a log book he cannot read in the dark. If Kevin has it, he is in the bus shelter at the top of Basin Road with his suitcase, and the race is between car two and the second car to reach him first.
 
@@ -121,6 +121,7 @@ It is the quietest morning, and it leads straight into car two not answering (S5
 
 ## Variants by path
 
+- Danny on the top line (story round 2): he never drove Ombler and left no envelope at the tea; the second car on Wednesday is Fewson's all the same.
 - Frank remanded: each night's fetching is a line carried out by the solicitor or Father Walsh to whoever he sends; Hebblewhite reads at the counter with Sheila alone, and says, "I shall need to see Mr Nowak in person on Saturday," which the solicitor arranges.
 - Kevin kept on at the yard: Wednesday's chase is to defend the log on its hook, with Kevin beside Frank in car two, reading the route aloud the way Ron names buildings, badly.
 - Sheila gone: Hebblewhite reads alone, and on Tuesday at five says, "There is nobody here who can tell me what these columns mean. I shall assume they mean what they say."

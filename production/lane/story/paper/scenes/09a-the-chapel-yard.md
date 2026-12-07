@@ -50,7 +50,27 @@ Danny watches his hand do it.
 
 DANNY: He did that. (Quiet.) Before owt he meant. The button.
 
-Whichever it was, Danny puts his cap on, and something else goes back on with it. By the time it is straight he is grinning.
+Whichever it was, Danny turns his cap round once in his hands, by the peak. He asks it to the earth, not to Frank (story round 2, 7 December 2026: the want said on stage).
+
+DANNY: What did it say of me. His letter. (He hears himself.) No. Don't. Not up here.
+
+The letter Frank came with is one page, and Danny Cammack is not in it. The player can let the question go, as he was asked to. Or he can answer it, in Frank's words or his own.
+
+- FRANK: Your name's not in it, Mr Cammack. Nor Ron's. It's a page.
+
+DANNY (after a while): A page. (He nods, as at a price.) He'd have had more to say to the gas board.
+
+- FRANK: It said to mind you.
+
+It is a lie, and a kind one. Danny holds it, and if he ever reads what Mickey did write, he holds that too.
+
+If Frank has already read Mickey's letters to June (The ferry parcel, D15) he is carrying a page that is about nobody else, and he can take it out and hold it across the strip. Danny reads it standing, once, with his lips not moving.
+
+DANNY: Never once late. (A breath.) He noticed.
+
+He folds it small, and smaller, and it goes inside his jacket. He does not say thank you, and Frank would not know what to do with it if he did.
+
+Then Danny puts his cap on, and something else goes back on with it. By the time it is straight he is grinning.
 
 DANNY: Car three's still chalked on your board, I see. Mind her clutch. She bites high. (He goes down the path. At the lych gate he turns.) Nephew.
 

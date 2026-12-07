@@ -148,6 +148,7 @@ When the boat is out, or the man under the overhang has said Monday, the camera 
 
 ## Variants by path
 
+- The captain's boat-hand (story round 2, 7 December 2026; side story D25). If Frank drove Captain Ozols his last hour as asked, or took Juris Kalnins on, then where Frank takes the suitcase to the boat it is Juris at the stern rope beside Gordon, in a Harbour Board jacket too big for him. Gordon says his lines as written. Juris takes the case out of Frank's hand without being asked and carries it up the ramp. JURIS: Captain says. One hour. To somewhere. Frank has one line, or none: "Tell him I kept the fish." If Frank went to the harbour office instead, Gordon is alone at the rope, as written.
 - The book was bargained away. The top line of the board is not wiped; it says D. CAMMACK, and Shaun has been told what to paint. He asks Frank anyway. "I like to hear it from the door."
 - He put Danny's name to it and lost both. The man on the counter is Fewson, who offers eight. Terry Hodgson is driving one of the cars on the rank and does not turn his head.
 - The Widow has the rank. The word under the overhang is "Jensen's?"

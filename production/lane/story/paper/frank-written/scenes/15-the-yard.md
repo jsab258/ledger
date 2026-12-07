@@ -2,7 +2,7 @@
 
 - Where it sits: Act IIb, week six, the Wednesday night. It breaks into the week between Garbutt's Monday and the room at Grace's, the week the firm is meant to go under.
 - What wakes it: at least two and a half game days have passed since the night between; the Hook has decided Mickey's will not see Friday; Frank is out in car two after dark. Somebody with a key to the yard gate has called a settle.
-- Who must be present: Kevin Needham, the day driver, who called it and has the key. Craig Fewson, in the street outside, with Danny Cammack's roll. Everybody Frank pays: Terry Hodgson, Lee Drewery or whoever he took on first, Darren Milner, Julie Kettlewell on the night desk, Ron if he is free. Ada at her window. Fallback: if Kevin was sacked over car one's miles, Fewson has called it himself, from inside the yard.
+- Who must be present: Kevin Needham, the day driver, who called it and has the key. Craig Fewson, in the street outside, with Danny Cammack's roll. Everybody Frank pays: Terry Hodgson, Lee Drewery or whoever he took on first, Darren Milner, Julie Kettlewell on the night desk, Ron if he is free. Ada at her window. Fallback: if Kevin was sacked at the long way round (D01), Fewson has called it himself, from inside the yard.
 
 Frank is trying to keep his cars in his yard and his people's keys on his board for one more night. They are the only people on the Hook who are his, and he will not ask one of them to stand beside him. He will give up the tin to its last pound, or the use of the arm he changes gear with.
 
@@ -106,7 +106,7 @@ KEVIN: Five weeks to say that, and a lad with a roll to make you. (Louder, to th
 
 The yard has heard "since Monday dinner". The player may put it together now, or as the car starts to move.
 
-2. The name. This line is there if the player holds a guess that it was Kevin (said in his own words to anybody since the Monday of the search week, or said here for the first time). Frank stands up on car two's boot, in the lamp, so the yard can see who is talking.
+2. The name. This line is there if the player holds that it was Kevin: pencilled against the question in his Ledger, said in his own words to anybody since the Monday of the search week, or said here for the first time (story round 2, 7 December 2026: the name is got by the week's work, scene 12b, and the miles are only Kevin's grievance). Frank stands up on car two's boot, in the lamp, so the yard can see who is talking.
 
 FRANK: Monday dinner. Dock Road. Two of hers in your boot, and her plain car in front of you. You sat in Grace's window and gave Garton the one line in my book that was Ron's. Ten o'clock, R.K., and no car moved for it. Your words, Mr Needham. You said them at Mrs Dunn's counter in week three. And you told her car one's miles were Ron's. (A breath.) You'd learned him the clutch.
 
@@ -121,6 +121,8 @@ If the player named another man, Kevin hears it from whoever heard it ("You said
 FRANK: I said Cammack. I was out by one man and five weeks.
 
 Then Kevin does not wait for the miles, or the tin. KEVIN: "You'd have had Cammack in the dock for me. Lift her out."
+
+If the wrong name was one of his own, and he acted on it (story round 2), that person hears the answer said and has one line, from wherever the week has put them. Pauline, sent away, is three doors up at Danny's card table, on a set that hums, and says it on the open channel so that every car in the yard has it: "I heard that, Kevin Needham. So did he." Sheila, accused, is at the back door in her coat with her bag: "Thirty-one years, and it's the driver. It's always the driver." Terry, sacked, is at the gate in his own car with Fewson's fifty on the bonnet: "I said I'd a back." Frank has the same line for each, with the name changed, and can ask that person to come back, once, in his own words; what they answer rests on what he did to them.
 
 3. Nothing. Kevin waits as long as the lamp burns, and then he says it for himself: "I'll have my cards Friday." He takes the log and goes out by the gap, and leaves his key in the gate. Nobody lifts anything, and nobody tells Frank who brought Ellis until the Hook does, by Thursday.
 
@@ -199,6 +201,7 @@ If nothing was lifted, Terry turns his engine back on and takes his fare where i
 
 ## Variants by path
 
+- Frank had it out with Kevin in the yard at dinner in week five (scene 12b; story round 2). Kevin did not call this. Sent to the Widow or let go, he is not here, and Fewson has called the settle himself from inside the yard, as he does where Kevin was sacked. Kept, he is here with car one's key held up in his fist where the lamp catches it, and he is the second man to say it, after Terry: "Mine's Fridays. He knows why." Needham is still read last. Frank has no answer to drag out of him, and says only: "Seven o'clock, Mr Needham." The lift, if it comes, is Fewson's to call, and Kevin is one of the men with a hand on car two's wing, pushing the other way.
 - Frank comes in a car that is not car two (car one is in the yard; any other firm's car he has driven): he can cork the gate with it the same, and the lift is the same; the lever under his hand is not the one he has had through five lessons, and Frank's line "That's the one I change gear with" stands.
 - Frank swings at Kevin on Kevin's first line: it is the scene's fists in the gateway, six to one. When it is over, whichever way, Kevin says his answer from the gate, in the miles path's words, to a man standing or a man on the ground.
 

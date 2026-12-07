@@ -56,6 +56,18 @@ Danny's hands come off the counter. For a moment there is nothing on his face at
 
 DANNY: Somebody had to pay the lads after the Landing. (Low.) You'd not have me on the top line, so I'm on Ombler's back seat. Front seat. (He hears what he said.) Forty a week, nephew. It's what they give a driver. I should know.
 
+If Frank holds Mickey's page (The ferry parcel, D15) and has not yet given it, there is one more thing he can do, without a word (story round 2, 7 December 2026). He takes it out of his inside pocket and lays it on the counter, turned to face Danny, the way Sheila turns the book.
+
+Danny reads it standing, once. Pauline has let a call ring.
+
+DANNY: Never once late. (A breath.) He noticed.
+
+He folds it small and puts it inside his jacket, and with the same hand he takes his offer back off the counter, as if it had been lying there.
+
+DANNY: Forget the forty. I'd not have you driving for me with that in your pocket. (Low.) I'd not have anybody.
+
+If Frank told him about the brick through Grace's window (D10), he adds, at the flap: "You told me about Craig and the fiver. I'd sooner drive the man myself than have Craig drive him. That's all that is."
+
 Whichever it was, Danny takes his hands off the counter. At the door he stops beside Ron's hook.
 
 DANNY: He'd have took it. Ron. For you. Forty a week and a door to stand in. (To Ron, if Ron is there.) Wouldn't you.

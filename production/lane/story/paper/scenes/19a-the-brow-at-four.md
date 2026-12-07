@@ -45,9 +45,29 @@ What he says next is the night between's.
 
 If Frank fetched that Friday's load himself, along the dock wall, Danny has it from DC Wardell, who watched it from a plain car and wrote nothing down. He adds it, to the queue: "And one night that isn't in here at all. Astern down the dock wall with his lamps out, the night Ron was sat on her bench. I paid good money for that. I'd have paid to watch."
 
-If Frank told anybody, before the yard, that it was Danny who brought the police, the Hook has passed it back to him, and he says, to the queue: "And he's told this town it were me fetched her. It were his own day man, over a tea in Grace's window, and he paid him Fridays. I only booked him a car to the station. I'd have charged more than a tea."
+If Frank pinned the search on Danny, in his book or to anybody's face, the Hook has passed it back to him, and he says, to the queue: "And he's told this town it were me fetched her. It were his own day man, over a dinner in Grace's window, and he paid him Fridays." And then to Frank, on every path, because it is the one thing he has wanted to say for a fortnight (story round 2, 7 December 2026): "I booked you a car to the station on your own radio the day before she came, nephew. Whole Hook heard it. I couldn't have said it plainer without liking you."
 
 If Frank told anybody that Danny drives Ombler (scene 12a), he says that too, quieter, to Frank and not the queue: "And you told them I drive for Ombler. I do. Somebody had to pay the lads after the Landing, and you'd not have me."
+
+He has come down here with nothing else. On Monday, at the tea, he put a lawyer's envelope on the cloth unopened, and since Tuesday Craig Fewson has held Ombler's car door and the lads who went with the money. The single under the wiper was bought with the last of his own. If Frank kept a page of Mickey's from him and June has told him a corner is missing (D15), he says that first, flat: "There were a page. She counted. You had it and you sat on it."
+
+The fourth way (story round 2). It is Danny's, not Frank's, and it is there only if Frank put Mickey's page into his hand himself, at the grave, the counter or the tea, and never once said the car door aloud to anybody. Then Danny does not reach for the ticket. He takes the page out of his jacket, folded small, and holds it against the book with his thumb.
+
+DANNY: I'd three ways for you. I had them off by heart, I said them to the mirror. (He looks at the page.) Never once late. Nine year, and he puts it in a letter to a lass who'd not open it.
+
+FRANK: He never told me anything either, Mr Cammack. He's dead and I've a page less than you.
+
+DANNY: Aye. (He breathes out.) Third line. No arrow. Same as I said over the ham, only I've nowt to put with it now. I'll chalk it myself. I've asked you for the top twice. I'll not ask for this twice.
+
+The player has it. If Frank says yes, there is no fight. Danny shuts the book, puts it in Frank's hands with the brass key on top of it, and gets into car two on the driver's side.
+
+DANNY: Get in, then. (Frank goes to the back door.) Front. I'm not that far gone.
+
+He takes her up the brow backwards, first go, past the queue and the plain car, and at five he is stood at the end of Mickey's counter with his cap off, beside nobody. The single stays under the wiper until Gordon takes it out and gives it to the first person in the queue without one.
+
+If Frank offers him the top line here, he will not have it. DANNY: No. He were right about that. I'd be him by Easter.
+
+If Frank says no, Danny nods as if he had priced that too. DANNY: Then it's the three, nephew. And he goes on as below.
 
 He shuts the book and lays his hand on it. With the other he takes the ticket from under the wiper and holds it out.
 
@@ -160,7 +180,8 @@ The ticket is on the stones, or in his pocket. The boat goes at twenty past with
 - The queue saw it, start to end, and so did the far side of the water, by the evening boat. It is the last thing the Hook tells about either of them. Won: "Put him sat against Mickey's own wheel on the ferry stones and took the key out of her. Then give him his own ticket." Lost: "Cammack parked her on the rank himself. First go." If he asked: "He asked Ron Kirby to get him up. Asked."
 - Gordon holds where it happened: "Same stones he come off the boat on. I told him the way that morning. He'd not have it then either."
 - Ada, at her window on Quay Street, saw only the end of it: car two coming up the street with its sign lit, and who was driving.
-- Fewson went, in Danny's car, with Danny's seat set to fit him. By Monday the crew is his, whichever of the two men won.
+- Fewson went, in Danny's car, with Danny's seat set to fit him. By Monday the crew is his, whichever of the two men won; he has had Ombler's car door since Tuesday (scene 17).
+- If Danny asked for the third line and got it: "Cammack drove him up the brow. Drove him. And chalked himself on the third line with his own hand." Nobody on the Hook can say which of them won, and it is still being argued across the water at Easter.
 - The brass key is on car two's hook by five, beside her own, for the first time in nine years, unless Danny still has it.
 - Every set on the Hook heard "Car two is not answering", in the words Pauline used in week two, and heard Danny answer it.
 - What Danny shouted about the station, if he shouted it, is in the caff before the books open. So is whose tip it was, if Danny said that too.

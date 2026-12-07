@@ -179,5 +179,7 @@ Then there is Ron's night to pay for, and the player's hand does it: a cut count
 
 ## Variants by path
 
+- Where her men stand (story round 2, 7 December 2026; scene 10a's bait, card S24). The text above plays with the Widow's two men on the way in Frank took, because her eyes at his counter heard it. If Kevin heard another way at the flap, they are at that one, with their backs to him: the cage is unopposed for its first minute, and they come at a run along the wall when the first case goes up, Billany first. If the tray was covered, they stand the stage, as her habit has it. The late boat, the gun, and who is hit are the same. On Monday Stathers says which way they were told. The staging of the wrong-footed minute is owed.
+- The water (side story D25). Driven his last hour or taken on, the captain's boat-hand, Juris Kalnins, is in a borrowed boat under the stage (the ship has been towed out): "Captain says, one hour, to somewhere."
 - Danny allied. He keeps the kerb and does not come down. "I don't do lifting, nephew. I do after." With the Widow allied, the load is Danny's, and it is Danny's lad who fires; Danny sends him inland.
 - A firm with no night money. There is no cage. The cars carry the crowd home past her taxmen, and the gun is pulled to stop the last of them. The old man has hold of the sleeve the same.

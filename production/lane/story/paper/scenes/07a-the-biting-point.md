@@ -1,6 +1,6 @@
 # 07a. The biting point
 
-- Where it sits: Act IIa, week two, a Monday, a quarter past twelve, in the yard behind Mickey's. The turn's man shown decent before he is shown anything else (card S14b; the story round of December 2026, decision 1: Kevin's decency planted early).
+- Where it sits: Act IIa, week two, a Monday, a quarter past twelve, in the yard behind Mickey's. The turn's man shown decent before he is shown anything else (card S12b; the story round of December 2026, decision 1: Kevin's decency planted early).
 - What wakes it: lesson one has played or been refused (S12); Ron is on Mickey's L-plates; it is a Monday and Kevin Needham is on his dinner; Frank goes through the office's back door into the yard for any reason (a car, the tin to the safe, the bins, the tenfoot). If he does not go into the yard on the Monday of week two, it wakes on the Monday of week three at the same hour.
 - Who must be present: Kevin Needham. Ron Kirby, in car two's driving seat. Fallback: Ron dead or remanded, or Kevin sacked at The long way round (D01): the scene does not play, and the yard on a Monday dinner is empty. Kevin's decency is then shown only by the lessons he gave, which Ron counts aloud in lesson five.
 
