@@ -5,7 +5,7 @@
  "slice": 1,
  "run": "hb-20261207-2147-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-07T22:18+01:00",
+ "written": "2026-12-07T22:20+01:00",
  "status": "paused",
  "what_changed": [
   "The start is laid: the prototype's source (tools/lane/prototype/project/src, 171 files) is now the game's src/, with the town's bridge and loader (from tools/lane/one-sim/wasm) and the cast file (production/specs/hook-cast.json) in src/game/sim/. package.json and package-lock.json are the prototype's.",
@@ -47,7 +47,7 @@
   },
   {
    "oracle": "O2 tick budget",
-   "last_error": "No real build could be made here (no compiled town). On a scratch page without the town: the first run, with the page drawing every frame, got through 785 of the 12,000 single-step ticks in 400 s and was stopped. With the picture resting between frames (B-008), 300 single-step ticks with a snapshot each took 65.5 s, so the whole oracle would take about 44 minutes here. The game's own figures over 6,000 ticks in one call: logic median under 0.1 ms, 99th 0.2 ms, 99.9th 1.5 ms, worst 8 ms; perf() answered by the contract; townMs was read on every tick. No town ran, so this says nothing yet about the town step."
+   "last_error": "No real build could be made here (no compiled town). On a scratch page without the town: the first run, with the page drawing every frame, got through 785 of the 12,000 single-step ticks in 400 s and was stopped (see cannots for where the time goes). The game's own figures over 6,000 ticks in one call: logic median under 0.1 ms, 99th 0.2 ms, 99.9th 1.5 ms, worst 8 ms; perf() answered by the contract; townMs was read on every tick. No town ran, so this says nothing yet about the town step."
   },
   {
    "oracle": "O3 week same record",
@@ -87,8 +87,8 @@
     "workaround_tried": "npm ci --ignore-scripts at the root from the prototype's lock file (node_modules is not committed), then LEDGER_NODE_MODULES=node_modules: the lint exits 0 over 119 files."
    },
    {
-    "what": "Cannot get O2's 12,000 single-step door calls through in a workable time in this cloud's software renderer: a door call that steps the game cost about 0.1 to 0.5 s, while a bare call into the page cost under 1 ms and 6,000 steps in one call took 0.66 s.",
-    "workaround_tried": "The picture now rests 250 ms after each drawn frame on the stepped clock (B-008): the rate rose from about 2 to about 4.6 ticks a second, still about 44 minutes for O2. What makes a stepping call slow is not traced: look at what one step dirties on the page at the title (clocksStep, tickTimers, the title's own elements) and at the harness's canvas read-back after a drawn frame."
+    "what": "Cannot get O2's 12,000 single-step door calls through quickly in this cloud's software renderer. Measured on the scratch page after a warm-up: 100 single-step ticks made inside one call into the page took 12 ms; the same call made 40 times from outside, awaited as the door recorder does, took 2,174 ms (14 ms of it inside the page); 40 plain calls that await nothing took 45 ms. So the game's step is cheap, and an awaited call waits for a frame's turn before its answer comes back: about 17 ms behind a resting frame, 0.3 to 2 s behind a drawn one.",
+    "workaround_tried": "On the stepped clock the picture now rests 250 ms after each drawn frame (B-008), which raised the rate from about 2 ticks a second to between 5 and 18. O2 is then somewhere between 10 and 45 minutes here; not finished in this slice. Next to try: on the stepped clock draw only when the world has stepped and a longer rest has passed, and measure on a real build with one browser alone."
    },
    {
     "what": "Cannot put a stream of chance back to a saved place except by drawing it forward: the harness's seeded source keeps no state to set.",
@@ -168,7 +168,7 @@
   "B-007",
   "B-008"
  ],
- "minutes": 36.0,
+ "minutes": 37.0,
  "faults": [],
- "next_action": "Slice 2, in this order. (0) Trace why a door call that steps the game costs 0.1 s or more in the cloud's browser (see cannots) and make O2's 12,000 single-step calls workable; launch also ignores its width and height so far. (1) Get the ready-made start (ready_start.py make, then check) so node build.mjs writes a real DIST; run node test/oracles/A1/run.mjs DIST with LEDGER_NODE_MODULES set and read every oracle on the real build. (2) O7: put every person's place and walk into the save (src/saving.js KEYS hold no people; main.js loadWeek calls initPeople, which places everyone afresh): save each person's live fields from mkPerson in src/routines.js (x, z, ang, space, awake, gone, moving, state, route, goalKey, v and what the routine adds), bump the save to version 5 with its converter and a migration test, and move the clock's state (tick, draws by stream) from the door's wrapper into the save itself. (3) O3: run two launches from one seed and mend each first difference; look first at state kept outside G that the title's steps move before the launch (main.js slowT and autoT, the traffic, routines.js and seeing.js internals) and at the machine clock reads listed under proxies. (4) Put the town's hourly call on the job queue (src/game/town.js sync) and trace the spikes (TP-01), then O2 on the real build. (5) Speed-up as more fixed steps (main.js logic(), G.fast), and sleep and waiting (clock.js skipTo, work.js) as whole fixed steps. (6) places() and road() from what is drawn. Check with: node test/builder/a1_fixed_step.mjs; LEDGER_NODE_MODULES=node_modules node test/oracles/A1/o5-determinism-lint.mjs; node test/oracles/A1/o8-layers.mjs."
+ "next_action": "Slice 2, in this order. (0) Make O2's 12,000 single-step door calls workable in the cloud's browser (see cannots: an awaited call waits a frame's turn, so draw less often on the stepped clock); present() must also bring the words on the page up to date after each tick, since the frame loop no longer does it every frame there; launch ignores its width and height so far. (1) Get the ready-made start (ready_start.py make, then check) so node build.mjs writes a real DIST; run node test/oracles/A1/run.mjs DIST with LEDGER_NODE_MODULES set and read every oracle on the real build. (2) O7: put every person's place and walk into the save (src/saving.js KEYS hold no people; main.js loadWeek calls initPeople, which places everyone afresh): save each person's live fields from mkPerson in src/routines.js (x, z, ang, space, awake, gone, moving, state, route, goalKey, v and what the routine adds), bump the save to version 5 with its converter and a migration test, and move the clock's state (tick, draws by stream) from the door's wrapper into the save itself. (3) O3: run two launches from one seed and mend each first difference; look first at state kept outside G that the title's steps move before the launch (main.js slowT and autoT, the traffic, routines.js and seeing.js internals) and at the machine clock reads listed under proxies. (4) Put the town's hourly call on the job queue (src/game/town.js sync) and trace the spikes (TP-01), then O2 on the real build. (5) Speed-up as more fixed steps (main.js logic(), G.fast), and sleep and waiting (clock.js skipTo, work.js) as whole fixed steps. (6) places() and road() from what is drawn. Check with: node test/builder/a1_fixed_step.mjs; LEDGER_NODE_MODULES=node_modules node test/oracles/A1/o5-determinism-lint.mjs; node test/oracles/A1/o8-layers.mjs."
 }
