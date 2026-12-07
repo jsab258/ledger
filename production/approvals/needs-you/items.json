@@ -606,6 +606,41 @@
     "New on the waiting list: a gun depth pass after stage 3, the keeper's return after stage 1, and real 1990 news in bulletins (your canon question, when radio work starts)."
    ],
    "closed": "2026-12-07 17:05, answered yes-drop (17:02): order of 7 Dec adopted; the Dropbox online-only backup dropped until Unreal work brings disk pressure back"
+  },
+  {
+   "id": "hourly-task-text-2026-12-07",
+   "added": "2026-12-07 21:54",
+   "tag": "ACTION",
+   "his_hands": true,
+   "only_you": "his-setting",
+   "tried": "A scheduled run cannot change a schedule or its text (refused without a person at the PC).",
+   "title": "Update the hourly LEDGER session's text and times",
+   "text": "At the PC, have a session you start update the hourly task from its new text and move it to minutes 1, 16, 31 and 46.",
+   "why": [
+    "Puts the 85% weekly stop into the task itself.",
+    "A run then falls at 13:01 on Mondays, just after the weekly reset."
+   ],
+   "steps": [
+    "At the PC, in the Claude app, open the Code tab and start a new session in ledger-local",
+    "Type: Update the scheduled task ledger-daily-fresh-session from production/handover/HOURLY-TASK.md and set its schedule to minutes 1, 16, 31 and 46 of every hour",
+    "Allow the change when the app asks",
+    "Tap Done below"
+   ],
+   "links": [
+    {
+     "label": "This page",
+     "url": "https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8"
+    }
+   ],
+   "blocks": "nothing; the hourly session keeps running as it is",
+   "recommendation": "Do it at the PC when convenient (about 2 minutes).",
+   "options": [
+    [
+     "done",
+     "Done (recommended)"
+    ]
+   ],
+   "state": "open"
   }
  ]
 }

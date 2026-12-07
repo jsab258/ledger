@@ -7,7 +7,7 @@ GOAL (to Mon 14 Dec 13:00): his order of 7 December (production/orders/2026-12-0
 - [ ] n07-3 gun and fist feel from footage; fists by Thu 10 Dec, guns by Fri 11 Dec (production/research/feel-footage-2026-12/READINGS-GUNS.md, READINGS-FISTS.md).
 - [x] n07-4 last unread sources (production/research/unread-sources-2026-12/INDEX-LAW.md, INDEX-MED.md).
 - [ ] n07-5 stage 1's PC side: route tool and test done (tools/pc_media.py, tests/pc-media/RESULT-TEST.json); readings from Tue 8 Dec; radio waits for the brief.
-- [ ] n07-6 efficiency and safety; DAILY by 19:00 (production/research/token-audit/DAILY-2026-12-07.md written).
+- [ ] n07-6 efficiency and safety; DAILY by 19:00 (production/research/token-audit/DAILY-2026-12-07.md written); task text on his page.
 
 ## Advisor items
 
