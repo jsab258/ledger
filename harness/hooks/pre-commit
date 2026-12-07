@@ -1,0 +1,8 @@
+#!/bin/sh
+# The builder's pre-commit hook (BUILD-METHOD 4.4, 4.6): the read-only guard on the staged change, then the
+# commit guard. Installed in the builder's copy with: git config core.hooksPath harness/hooks
+# The same guards run again in the heartbeat session after each slice and in the verifier's check before any
+# merge, so a copy without this hook gains nothing.
+top=$(git rev-parse --show-toplevel) || exit 1
+python3 "$top/harness/readonly_guard.py" --repo "$top" --staged || exit 1
+bash "$top/tools/lane/build/commit_guard.sh" || exit 1

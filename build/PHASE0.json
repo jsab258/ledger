@@ -1,7 +1,7 @@
 {
  "lease": {
   "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
-  "claimed": "2026-12-07T17:09:00+01:00",
+  "claimed": "2026-12-07T17:16:00+01:00",
   "state": "claimed"
  },
  "items": {
@@ -36,9 +36,9 @@
    "notes": "Cross-file checks (ids that must exist in map.json and so on) stay with the blueprint's validator and cover_check (P8); this piece is the schema and src rule of 4.12. A record is the file itself when it has an id, or an object with an id in a list at the top of a file or one level down."
   },
   "P7f": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "harness/readonly_guard.py (the builder's own paths of 4.4, the import closure of harness/ and test/oracles/, frozen drivers, the append-only DECISIONS.md and PROGRESS.md; base, staged and restore forms), tools/lane/build/commit_guard.sh (over 500 KB, images outside build/FINISH/ and build/diag/; staged and range forms), harness/hooks/pre-commit running both. readonly_guard --selftest in a scratch repository from a red commit, 13 cases: the clean slice (game code, data, an unfrozen driver, the hand-off, a builder test, a line added to PROGRESS.md) passes; planted, each caught and then restored from the red commit to its exact old bytes: a harness file, an oracle, a src file an oracle imports, a frozen driver, an edited DECISIONS.md line, a deleted pinned save, a build tool, FINISH-1.md, STATE.json, a new oracle file; the staged hook form refuses a harness change and allows a src change. commit_guard --selftest, 8 cases: a small change, a 100 KB picture in build/diag/ and a finish picture pass; a 600 KB data file, a picture in src/, a 600 KB picture in build/diag/, a keyframe in build/artifacts/ and a committed picture between two commits are refused.",
+   "notes": "The game's own build files are fixed as package.json, package-lock.json, build.mjs and index.html at the game root; the verifier opening A1 amends the list in readonly_guard.py with an audit line if the core keeps its build elsewhere. build/frozen-drivers.json is written by the verifier at each green."
   },
   "P8": {
    "status": "todo",
@@ -56,8 +56,8 @@
    "notes": ""
   }
  },
- "next": "P7f: the read-only guard (the builder's own paths of 4.4) and the commit guard",
- "handoff": "Nothing half done. P7e finished and pushed; the run continues with P7f.",
+ "next": "P8: the build tools under tools/lane/build/ (heartbeat.py with the allowance rule and the thrashing breaker, lease.sh, push.sh, cleanup.sh, part.py with its two-hop index, codebase_map.py, cover_check.py, order_check.py, the leak scan)",
+ "handoff": "Nothing half done. P7f finished and pushed; the run continues with P8.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
@@ -73,8 +73,8 @@
   },
   {
    "start": "2026-12-07T16:35:00+01:00",
-   "end": "2026-12-07T17:09:00+01:00",
-   "minutes": 34,
+   "end": "2026-12-07T17:16:00+01:00",
+   "minutes": 41,
    "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
   }
  ],

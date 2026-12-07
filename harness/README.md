@@ -44,3 +44,9 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   blueprint's schemas.json names are held to it whatever data/schemas.json says; others to the game's own
   schemas; a file no schema names fails; every record carries a src; every file is on the 120 s hour.
   python harness/data_validator.py --selftest (9 cases).
+- readonly_guard.py: the read-only guard of 4.4 (the builder's own paths; the import closure of harness/ and
+  test/oracles/; frozen drivers from build/frozen-drivers.json; DECISIONS.md and PROGRESS.md append-only);
+  --base the red commit for the heartbeat and the verifier, --staged for the hook, --restore puts guarded files
+  back. python harness/readonly_guard.py --selftest (13 cases).
+- hooks/pre-commit: the builder's hook, the read-only guard then tools/lane/build/commit_guard.sh (files over
+  500 KB, images outside build/FINISH/ and build/diag/; bash tools/lane/build/commit_guard.sh --selftest).
