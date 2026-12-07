@@ -1,0 +1,19 @@
+{
+  "lease": {"run": "session_018cXTcF1NrZbKB5hy8aBx7v", "claimed": "2026-12-07T14:45:00+01:00", "state": "claimed"},
+  "items": {
+    "P5": {"status": "todo", "evidence": "", "notes": ""},
+    "P7a": {"status": "todo", "evidence": "", "notes": ""},
+    "P7b": {"status": "todo", "evidence": "", "notes": ""},
+    "P7c": {"status": "todo", "evidence": "", "notes": ""},
+    "P7d": {"status": "todo", "evidence": "", "notes": ""},
+    "P7e": {"status": "todo", "evidence": "", "notes": ""},
+    "P7f": {"status": "todo", "evidence": "", "notes": ""},
+    "P8": {"status": "todo", "evidence": "", "notes": ""},
+    "P9": {"status": "todo", "evidence": "", "notes": ""},
+    "P10": {"status": "todo", "evidence": "", "notes": ""}
+  },
+  "next": "P5",
+  "handoff": "",
+  "sessions": [{"start": "2026-12-07T14:45:00+01:00", "end": "", "minutes": 0, "what": "first groundwork session: claimed"}],
+  "readings_used": []
+}
