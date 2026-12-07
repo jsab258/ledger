@@ -39,7 +39,7 @@ Night one. Ron comes in off the rank with a dark coat over his arm and an envelo
 
 "Mickey's runs the Hook" is what the town repeats, at first as a joke on him.
 
-The want is something to get, and a little wrong in canon's register: class, not greed. Frank is 32, the son of a Polish settler and Mickey Suddaby's sister, a stranger with £18 of rent due on Friday, and he wants to be somebody, quickly, in a town that did not come to the ferry to meet him. What he needs, and cannot see, is a place where somebody waits up for him. He has it on the first night (Ron on the rank, Sheila's kettle), and the empire is paid for in exactly that.
+The want is something to get, and a little wrong in canon's register: class, not greed. Frank is 32, the son of a Polish settler and Mickey Suddaby's sister, a stranger £18 short of the rent on Friday (rent £45 a week, the tin found £27; his pick of 2 Dec, P1 A), and he wants to be somebody, quickly, in a town that did not come to the ferry to meet him. What he needs, and cannot see, is a place where somebody waits up for him. He has it on the first night (Ron on the rank, Sheila's kettle), and the empire is paid for in exactly that.
 
 The question the game scores and the ending answers, which nobody ever says: what is a name on the Hook worth, and who pays for it? Two things keep the score in view. The name people call him. And Sheila's red book, which he first sees in week three: one line for every night, and beside each the name of whoever brought the job in. It is Ron's, unless Frank went alone. From week three, every Sunday, she reads the week's column back.
 

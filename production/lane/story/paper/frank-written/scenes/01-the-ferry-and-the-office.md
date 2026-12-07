@@ -182,7 +182,7 @@ PAULINE: Boarding house for the Exchange. And Brenda wants one for her sister. N
 
 Sheila lays a buff rent book, limp with handling, on top of his money. For the last three weeks the amounts are in her own hand.
 
-SHEILA: The tin's paid it three weeks. The tin's done. Eighteen pound by Friday, love, or the landlord has the keys. And Sunday you tell me what this firm is.
+SHEILA: Rent's forty-five a week. The tin's found twenty-seven of it, and the tin's done. Eighteen pound by Friday, love, or the landlord has the keys. And Sunday you tell me what this firm is.
 
 He looks at the two fares on Pauline's pad, and at the clock, and up the street toward the rows.
 

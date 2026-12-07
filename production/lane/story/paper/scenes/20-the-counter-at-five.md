@@ -48,7 +48,7 @@ HEBBLEWHITE: Week one. (He opens the narrow cash book first.) Cash introduced, t
 
 SHEILA: It's what was there.
 
-HEBBLEWHITE: Then the firm began on a week and a third's rent.
+HEBBLEWHITE: Then the firm began on half a week's rent.
 
 SHEILA: It did.
 

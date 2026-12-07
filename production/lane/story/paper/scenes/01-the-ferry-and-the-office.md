@@ -160,7 +160,7 @@ He puts Julie's eight coins down beside it. Those she takes, and Pauline writes 
 
 From under the counter Sheila takes a buff rent book, limp with handling, and lays it on top of his money. Each week has a line and a collector's initials, D.P. For the last three weeks the amounts are in her own hand.
 
-SHEILA: The tin's paid it three weeks. The tin's done. Eighteen pound by Friday, love, or the landlord has the keys. And Sunday you tell me what this firm is.
+SHEILA: Rent's forty-five a week. The tin's found twenty-seven of it, and the tin's done. Eighteen pound by Friday, love, or the landlord has the keys. And Sunday you tell me what this firm is.
 
 FRANK: That leaves five pound fifty. Five ninety. I drove the eighty pence, and half's the driver's.
 
