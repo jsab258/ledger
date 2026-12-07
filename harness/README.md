@@ -50,3 +50,5 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   back. python harness/readonly_guard.py --selftest (13 cases).
 - hooks/pre-commit: the builder's hook, the read-only guard then tools/lane/build/commit_guard.sh (files over
   500 KB, images outside build/FINISH/ and build/diag/; bash tools/lane/build/commit_guard.sh --selftest).
+- whitelist-base.json (make_base_whitelist.mjs): the base build's own rooms, homes and edges, in the prototype's
+  frame, so the position guard means something on the start before A4a; run_base.mjs uses it by default.

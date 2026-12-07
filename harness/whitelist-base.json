@@ -1,0 +1,427 @@
+{
+ "file": "harness/whitelist-base.json",
+ "made_by": "harness/make_base_whitelist.mjs from the prototype source; for the base build only (its own frame), until A4a builds the town from map.json and harness/whitelist.json applies",
+ "frame": "the prototype's: x, and z read as y",
+ "rules": {
+  "door_radius_m": 2.5,
+  "vehicle_radius_m": 3.5,
+  "crowd_spawn_min_distance_m": 30,
+  "src": "BUILD-METHOD 4.5 point 5; the prototype src/map.js"
+ },
+ "buildings": {
+  "mickeys": {
+   "name": "Mickey's Cars",
+   "rooms": [
+    "mickeys",
+    "flat"
+   ]
+  },
+  "caff": {
+   "name": "Rinaldi's",
+   "rooms": [
+    "caff"
+   ]
+  },
+  "fish": {
+   "name": "Laverack's",
+   "rooms": [
+    "fish"
+   ]
+  },
+  "laund": {
+   "name": "the Washeteria",
+   "rooms": [
+    "laund"
+   ]
+  },
+  "grocer": {
+   "name": "Hook Stores",
+   "rooms": [
+    "grocer"
+   ]
+  },
+  "tangs": {
+   "name": "the Golden River",
+   "rooms": [
+    "tangs"
+   ]
+  },
+  "news": {
+   "name": "Peart's",
+   "rooms": [
+    "news"
+   ]
+  },
+  "iron": {
+   "name": "the ironmonger's",
+   "rooms": [
+    "iron"
+   ]
+  },
+  "tearoom": {
+   "name": "the Copper Kettle",
+   "rooms": [
+    "tearoom"
+   ]
+  },
+  "rita": {
+   "name": "Rita's",
+   "rooms": [
+    "rita"
+   ]
+  },
+  "chandler": {
+   "name": "the chandlery",
+   "rooms": [
+    "chandler"
+   ]
+  },
+  "boarding": {
+   "name": "Regent House",
+   "rooms": [
+    "boarding"
+   ]
+  },
+  "coin": {
+   "name": "Metcalfe's",
+   "rooms": [
+    "coin"
+   ]
+  },
+  "chapel": {
+   "name": "the chapel",
+   "rooms": [
+    "chapel"
+   ]
+  },
+  "harbour": {
+   "name": "the Harbour Office",
+   "rooms": [
+    "harbour"
+   ]
+  },
+  "ada": {
+   "name": "Ada's front room",
+   "rooms": [
+    "ada"
+   ]
+  },
+  "home": {
+   "name": "the homes (each person at home behind his own front door)",
+   "rooms": [
+    "home"
+   ]
+  }
+ },
+ "spaces": {
+  "mickeys": "mickeys",
+  "caff": "caff",
+  "fish": "fish",
+  "laund": "laund",
+  "grocer": "grocer",
+  "tangs": "tangs",
+  "news": "news",
+  "iron": "iron",
+  "tearoom": "tearoom",
+  "rita": "rita",
+  "chandler": "chandler",
+  "boarding": "boarding",
+  "coin": "coin",
+  "chapel": "chapel",
+  "harbour": "harbour",
+  "ada": "ada",
+  "flat": "mickeys",
+  "home": "home"
+ },
+ "doors": [
+  {
+   "id": "mickeys_door",
+   "x": 7.2,
+   "y": 36,
+   "building": "mickeys",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "mickeys_exit2",
+   "x": 20.9,
+   "y": 36,
+   "building": "mickeys",
+   "kind": "the yard",
+   "serves": "anyone"
+  },
+  {
+   "id": "caff_door",
+   "x": -7.2,
+   "y": -29,
+   "building": "caff",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "fish_door",
+   "x": 7.2,
+   "y": 26.8,
+   "building": "fish",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "laund_door",
+   "x": 7.2,
+   "y": 18.4,
+   "building": "laund",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "grocer_door",
+   "x": 7.2,
+   "y": 10,
+   "building": "grocer",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "tangs_door",
+   "x": 7.2,
+   "y": -6.8,
+   "building": "tangs",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "news_door",
+   "x": -7.2,
+   "y": 7.3,
+   "building": "news",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "iron_door",
+   "x": -7.2,
+   "y": 0,
+   "building": "iron",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "tearoom_door",
+   "x": -7.2,
+   "y": -7.3,
+   "building": "tearoom",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "rita_door",
+   "x": 7.2,
+   "y": -29,
+   "building": "rita",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "chandler_door",
+   "x": 7.2,
+   "y": -37,
+   "building": "chandler",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "boarding_door",
+   "x": 7.2,
+   "y": -46.5,
+   "building": "boarding",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "coin_door",
+   "x": -7.2,
+   "y": -36,
+   "building": "coin",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "chapel_door",
+   "x": -18.6,
+   "y": -67,
+   "building": "chapel",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "harbour_door",
+   "x": -28.5,
+   "y": 41.9,
+   "building": "harbour",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "ada_door",
+   "x": -7.2,
+   "y": 32,
+   "building": "ada",
+   "kind": "front",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_ada",
+   "x": -7.1,
+   "y": 32.001,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_albert",
+   "x": -7.1,
+   "y": 26.001,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_julie",
+   "x": -7.1,
+   "y": 20.001,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_brenda",
+   "x": 7.1,
+   "y": 26.801,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_peter",
+   "x": 7.1,
+   "y": -6.799,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_lily",
+   "x": 7.1,
+   "y": -5.399,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_rita",
+   "x": 7.1,
+   "y": -28.999,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_sylvia",
+   "x": 7.1,
+   "y": -43.999,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_june",
+   "x": 7.1,
+   "y": -48.499,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_grace",
+   "x": -7.1,
+   "y": -28.999,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_hal",
+   "x": -7.1,
+   "y": -35.999,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_ron",
+   "x": -41.999,
+   "y": -12.9,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_darren",
+   "x": -55.999,
+   "y": -12.9,
+   "building": "home",
+   "kind": "home door",
+   "serves": "anyone"
+  },
+  {
+   "id": "home_chapelgate",
+   "x": -7,
+   "y": -66,
+   "building": "home",
+   "kind": "home door (the chapel gate, where the prototype sends anyone with no window)",
+   "serves": "anyone"
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "car",
+   "kind": "the cab"
+  }
+ ],
+ "spawn_points": [
+  {
+   "id": "edge_N",
+   "x": 2.2,
+   "y": -214,
+   "r": 8,
+   "kind": "edge",
+   "crowd": true,
+   "named": [
+    "*"
+   ]
+  },
+  {
+   "id": "edge_W",
+   "x": -126,
+   "y": 47,
+   "r": 8,
+   "kind": "edge",
+   "crowd": true,
+   "named": [
+    "*"
+   ]
+  },
+  {
+   "id": "edge_E",
+   "x": 158,
+   "y": 47,
+   "r": 8,
+   "kind": "edge",
+   "crowd": true,
+   "named": [
+    "*"
+   ]
+  }
+ ]
+}

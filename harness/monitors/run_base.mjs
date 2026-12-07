@@ -1,7 +1,7 @@
 // Every runtime monitor over the base build (the prototype the ready-made start builds), twice, for the base
 // list (BUILD-METHOD 4.5, "Invariants from their step": what already fails on the base build is logged and fails
 // nothing until the step that builds or removes it; anything else fails). Not a deciding run.
-//   node harness/monitors/run_base.mjs DIST OUT.json [--ticks 6000]
+//   node harness/monitors/run_base.mjs DIST OUT.json [--ticks 6000] [--whitelist FILE]
 // DIST: the built prototype (tools/lane/prototype/build.py with --assets). The page is driven by the hook in
 // manual mode (LEDGER_MANUAL, LEDGER_NORENDER), one logic step of 0.05 s a tick (the prototype's own step).
 import { createRequire } from 'node:module';
@@ -19,7 +19,8 @@ const [dist, outPath] = process.argv.slice(2);
 const argOf = (n, d) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d);
 const TICKS = Number(argOf('--ticks', 6000));
 const STEP = 0.05;
-const WL = JSON.parse(readFileSync(join(H, 'whitelist.json'), 'utf8'));
+// the base build is in the prototype's own frame: its own whitelist (make_base_whitelist.mjs) unless one is named
+const WL = JSON.parse(readFileSync(argOf('--whitelist', join(H, 'whitelist-base.json')), 'utf8'));
 const SC = JSON.parse(readFileSync(join(H, 'scans.json'), 'utf8'));
 const PATHS = JSON.parse(readFileSync(join(H, 'monitor-paths.json'), 'utf8'));
 const COLLECT = readFileSync(join(here, 'collect.js'), 'utf8');

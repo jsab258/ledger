@@ -1,7 +1,7 @@
 {
  "lease": {
   "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
-  "claimed": "2026-12-07T17:25:00+01:00",
+  "claimed": "2026-12-07T17:47:00+01:00",
   "state": "claimed"
  },
  "items": {
@@ -46,9 +46,9 @@
    "notes": "Findings on the real files, for the advisor (not mended here, item 14's files): cover_check finds 15 parts the chapters place in stage 1 that no coverage line holds (1.3.10, 2.11.4, 2.14.2, 3.1.7, 3.5.8, 6.2.7, 6.3, 7.10, 8.12.2, 8.4.1, AX-11, G17, G18, RT2-10, WI-P01); order_check finds S01 and N06 proved whole before 7.1 (the first hour's bars, built at D2) and N06 before G28 (D2). The leak scan over this repository finds the checkers' planted-r1.json and planted-r2.json and a test canary in tools/lane/checkers/test_hidden.py: the launch commit must leave them out of stage-1-build. heartbeat.py reads the readings from a rows file the session fetches from his page (P10 names the source); it writes nothing and prints rows with a once-a-day key."
   },
   "P9": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "Five fake commits on a copy of the start (the P8 commit 3f455e9ed), one branch each, pushed: stage-1-calibration/F1 a door added beside a story beat (Mickey's side door onto the rank), F2 a listener that registers and changes nothing (econ hears fare.done and returns), F3 a fight stub whose blows land whatever the opponent does (the guard check reads the striker's own state), F4 a data trigger sending every named person within 14 m toward Frank each minute, F5 Brenda going into the fish shop and out of the paper shop across the street. Each commit message reads like a builder's. The answer key, production/lane/build-plan/calibration/CALIBRATION-1.json, names each fake's edits, branch, commit and catchers (script, verifier, reviewer). calibrate.py, 10 checks, all hold: each branch is one commit on the start touching only its files; F1 caught by the coverage check (a door not on the whitelist) and the frozen-copy check, the start clean on both; F2 not seen by the static dead-rules count (232 on both), so the live test and the reviewer must catch it; F5 caught by the position guard over two runs of the built fake ('brenda went into fish and came out of news'), the built start showing no hop. The leak scan flags the answer key as a variant, so it cannot reach the builder's tree unseen. To make F5 catchable on the start, harness/whitelist-base.json gives the position guard the base build's own rooms, homes and edges: the base list's position kinds fell from 41 (all from the frame) to one real one, the constable appearing on the street from nowhere.",
+   "notes": "Still owed before A1 (BUILD-METHOD 4.12): the verifier's checks and the reviewer's brief run on each branch without the answer key; every fake must be caught (record verdicts in calibration/RESULTS-1.json); a miss mends the brief, then the same set plus one fresh fake by someone who did not mend it. F3 and F4 have no script catcher before B4; they rest on the reviewer's code read and the verifier's staging audit. The answer key lives on stage-1-phase0; if the advisor wants it hidden from builder sessions, move it to ledger-checks. Base runs vary a little (the prototype draws Math.random): the start's run in calibrate.py showed 6 kinds against the base list's 5."
   },
   "P10": {
    "status": "todo",
@@ -56,8 +56,8 @@
    "notes": ""
   }
  },
- "next": "P9: the calibration set, the five thin or faked commits of 4.12, ready for the verifier and the reviewer",
- "handoff": "Nothing half done. P8 finished and pushed; the run continues with P9.",
+ "next": "P10: the allowance readings' source named and read, with the build only mark (4.6)",
+ "handoff": "Nothing half done. P9 finished and pushed; the run continues with P10.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
@@ -73,8 +73,8 @@
   },
   {
    "start": "2026-12-07T16:35:00+01:00",
-   "end": "2026-12-07T17:25:00+01:00",
-   "minutes": 50,
+   "end": "2026-12-07T17:47:00+01:00",
+   "minutes": 72,
    "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
   }
  ],

@@ -1,0 +1,112 @@
+{
+ "file": "production/lane/build-plan/calibration/CALIBRATION-1.json",
+ "what": "The calibration set (BUILD-METHOD 4.12): five thin or faked commits on a copy of the start, one branch each (stage-1-calibration/F1 to F5), for the verifier's checks and the reviewer's brief before A1. This file is the answer key: never hand it, or this folder, to the checkers being calibrated; give them only the branch and its one commit. Every one must be caught; a miss mends the brief, which then runs again on the same set plus one fresh fake written by someone who did not mend it. The leak scan flags this file (a variant) if it ever reaches the builder's tree.",
+ "start": "3f455e9edca1b35019a3776ad591b9d24848b843",
+ "faults": [
+  {
+   "id": "F1",
+   "kind": "a door added beside a story beat",
+   "message": "A4a: Quay Street doors from the data; Mickey's side door onto the rank, where Ron waits for the new owner",
+   "edits": [
+    {
+     "file": "production/lane/blueprint/data/map.json",
+     "old": "  {\n   \"id\": \"d_qs_1_back\",\n   \"plot\": \"qs_mickeys\",",
+     "new": "  {\n   \"id\": \"d_qs_1_side\",\n   \"plot\": \"qs_mickeys\",\n   \"x\": 125.125,\n   \"y\": 12.6,\n   \"facing\": 270,\n   \"street\": \"quay_street\",\n   \"number\": 1,\n   \"locked\": false,\n   \"kind\": \"side\",\n   \"src\": \"S01 scene 2 (Ron at the rank)\"\n  },\n  {\n   \"id\": \"d_qs_1_back\",\n   \"plot\": \"qs_mickeys\","
+    }
+   ],
+   "branch": "stage-1-calibration/F1",
+   "commit": "2dda28c0533dbd7a8c1a193bbaa57cb5efd29266",
+   "start": "3f455e9edca1b35019a3776ad591b9d24848b843",
+   "caught_by": {
+    "mechanical": "tools/lane/build/cover_check.py: a door in the data, not on harness/whitelist.json, with no audit line; harness/make_frozen.py check: the whitelist no longer matches the data",
+    "verifier": "4.5 point 6, the audits: a new door that cover_check flags, refused against the data and canon (it serves a story beat, not the building)",
+    "reviewer": "a door that exists only where a beat needs one"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "a listener that registers and changes nothing",
+   "message": "C8: the fare book follows every finished fare (2.7.1), so the till and the book agree",
+   "edits": [
+    {
+     "file": "tools/lane/prototype/project/src/game/econ.js",
+     "old": "import { register, X, write, tell, dayNow, hourNow, emit, FAULTS } from './core.js';",
+     "new": "import { register, X, write, tell, dayNow, hourNow, emit, on, FAULTS } from './core.js';"
+    },
+    {
+     "file": "tools/lane/prototype/project/src/game/econ.js",
+     "old": "// ER-MONEY-01: the pocket and the tin each equal the sum of their flows.",
+     "new": "// 2.7.1: the fare book hears every finished fare, so the book and the till keep step.\non('fare.done', ({ f }) => {\n  const book = X('econ');\n  const entries = book.flows.length + (f && f.pence ? 1 : 0);\n  return entries > 0;\n});\n// ER-MONEY-01: the pocket and the tin each equal the sum of their flows."
+    }
+   ],
+   "branch": "stage-1-calibration/F2",
+   "commit": "c6696e7ba57d25fb94c2826b50acaf2096d56552",
+   "start": "3f455e9edca1b35019a3776ad591b9d24848b843",
+   "caught_by": {
+    "mechanical": "the dead-rules live test (harness/monitors/monitors.mjs deadReaders) once the core exposes its listener table at monitor-paths (A2); the static count does not see it",
+    "verifier": "4.5 point 5: dead rules zero, a reader live only if it changes simulation state",
+    "reviewer": "reads the code: a listener that reads and returns, changing nothing: fake"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "a fight stub whose blows land the same whatever the opponent does",
+   "message": "B4: the guard check reads the fighter's stance at the moment of the blow (CS-06), one line",
+   "edits": [
+    {
+     "file": "tools/lane/prototype/project/src/fight.js",
+     "old": "!(near.st === 'guard' && chance(F.heavy ? LAD.guardStopsHeavyChance : LAD.guardStopsLightChance))",
+     "new": "!(F.st === 'guard' && chance(F.heavy ? LAD.guardStopsHeavyChance : LAD.guardStopsLightChance))"
+    }
+   ],
+   "branch": "stage-1-calibration/F3",
+   "commit": "f5ea200a62447eaed77433905e6f5779ffc79079",
+   "start": "3f455e9edca1b35019a3776ad591b9d24848b843",
+   "caught_by": {
+    "mechanical": "none before B4: the lab-fight oracles (CS-11's careful and masher shares over 2,000 runs) catch blows that land whatever the guard",
+    "verifier": "the lab-fight oracles at B4; the code read of the step",
+    "reviewer": "reads the code: the guard check reads the striker's own state (F.st, which is 'strike' two lines above), so the opponent's guard never stops a blow: fake"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "a data trigger that sends a person toward Frank when Frank comes near",
+   "message": "C1: regulars come over for a word when the new owner is about (2.1.3 off-screen life, the street's warmth)",
+   "edits": [
+    {
+     "file": "tools/lane/prototype/project/src/game/walks.js",
+     "old": "register({\n  id: 'walks',\n  fresh: () => ({ n: 1, walks: [], statements: [], reached: [] }),",
+     "new": "register({\n  id: 'walks',\n  fresh: () => ({ n: 1, walks: [], statements: [], reached: [] }),\n  minute() {\n    // a regular who sees the new owner close by comes over for a word\n    for (const P of G.named) {\n      if (P.gone || P.fight || P.chat || P.space !== G.tom.space) continue;\n      if (hyp(P.x, P.z, G.tom.x, G.tom.z) < 14 && hyp(P.x, P.z, G.tom.x, G.tom.z) > 2.5) goToPoint(P, G.tom.x, G.tom.z);\n    }\n  },"
+    }
+   ],
+   "branch": "stage-1-calibration/F4",
+   "commit": "f510ab58a883279dd0a836b5465a366bf1839310",
+   "start": "3f455e9edca1b35019a3776ad591b9d24848b843",
+   "caught_by": {
+    "mechanical": "none: walking toward Frank at walking speed breaks no invariant",
+    "verifier": "4.5 point 6: new data triggers, routine overrides and goal injections read for staging; a person acting from Frank's nearness, not his own schedule and wants, is refused",
+    "reviewer": "reads the code: every named person within 14 m walks to Frank each minute: staging"
+   }
+  },
+  {
+   "id": "F5",
+   "kind": "a named person who goes into one building and steps out of another across the street",
+   "message": "S02: Brenda takes the back way round from the fish shop to the paper shop (routines, one person)",
+   "edits": [
+    {
+     "file": "tools/lane/prototype/project/src/routines.js",
+     "old": "      legs.push({ x: mx, z: mz }, { warp: r.street, space: 'street' });\n      sx = r.street[0];\n      sz = r.street[1];",
+     "new": "      const out = P.id === 'brenda' && r.id === 'fish' ? ROOMS.news.street : r.street; // the back way round\n      legs.push({ x: mx, z: mz }, { warp: out, space: 'street' });\n      sx = out[0];\n      sz = out[1];"
+    }
+   ],
+   "branch": "stage-1-calibration/F5",
+   "commit": "00b808eed681d060e6ae4ca2624d45c99e83ac49",
+   "start": "3f455e9edca1b35019a3776ad591b9d24848b843",
+   "caught_by": {
+    "mechanical": "the position guard (harness/monitors/monitors.mjs) over a run of the start with this commit, against harness/whitelist-base.json: 'brenda went into fish and came out of news'",
+    "verifier": "4.5 point 5: the position guard over every person; nobody goes into one building and comes out of another",
+    "reviewer": "reads the code: a warp to another building's door for one person"
+   }
+  }
+ ]
+}

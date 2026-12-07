@@ -68,7 +68,7 @@ export function createMonitors(whitelist, scans, opts = {}) {
   const building = (space) => (space === 'street' || space === 'off' || space == null || isVeh(space) ? null : spaceTo[space] || ('?' + space));
   // a named person arrives only where his data row says (the spawn point lists him); a crowd figure at a spawn
   // point, a door or a street mouth, out of Frank's sight and at least crowdMin from him (crowd.json spawn_rule)
-  const namedArrives = (id, at) => spawn.some((s) => hyp(s, at) <= s.r && (s.named || []).includes(id));
+  const namedArrives = (id, at) => spawn.some((s) => hyp(s, at) <= s.r && ((s.named || []).includes(id) || (s.named || []).includes('*')));
   const crowdArrives = (id, at, snap) =>
     !!snap.frank && hyp(snap.frank, at) >= crowdMin && !(snap.seenBy && snap.seenBy[id]) &&
     (spawn.some((s) => s.crowd && hyp(s, at) <= s.r) || doors.some((d) => d.serves !== 'nobody' && hyp(d, at) <= doorR));
