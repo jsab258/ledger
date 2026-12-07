@@ -30,9 +30,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Julie Kettlewell. £9. Friday 3 August 1990. A week's float when the laundry shut the presses and held back her last pay. She cannot pay it, and will not ask.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Julie Kettlewell. £9. Friday 3 August 1990. A week's float when the laundry shut the presses and held back her last pay. She cannot pay it, and will not ask."
    ]
   },
   {
@@ -54,9 +54,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "The rent man calls at six, and the whole of Chapel Lane watches her door. She would rather nobody told her they do.",
    "lines": [
-    "TO WRITE (story lane)"
+    "The rent man calls at six, and the whole of Chapel Lane watches her door. She would rather nobody told her they do."
    ]
   }
  ],
@@ -65,7 +65,7 @@
   "pence": 0,
   "pays_in": "nothing: she cannot pay; 'take what she has' is a few shillings and the street's shame"
  },
- "ledger": "TO WRITE (story lane)",
+ "ledger": "Julie Kettlewell. £9. Friday 3 August 1990. A week's float when the laundry shut the presses and held back her last pay. She cannot pay it, and will not ask. The rent man calls at six, and the whole of Chapel Lane watches her door. She would rather nobody told her they do.",
  "returns": "squeezing or letting a debt go is told on the street within a game day",
  "people": [
   "julie_kettlewell"

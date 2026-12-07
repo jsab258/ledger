@@ -30,9 +30,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Wayne Harrison. £30. Friday 22 June 1990. Lent to Wayne out of the tin. He works Rita's back room. Takes it in goods, and haggles.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Wayne Harrison. £30. Friday 22 June 1990. Lent to Wayne out of the tin. He works Rita's back room. Takes it in goods, and haggles."
    ]
   },
   {
@@ -54,9 +54,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "There is a carriage clock on Rita's back shelf that is not in her book. Wayne knows it, and Rita never forgets her own goods.",
    "lines": [
-    "TO WRITE (story lane)"
+    "There is a carriage clock on Rita's back shelf that is not in her book. Wayne knows it, and Rita never forgets her own goods."
    ]
   }
  ],
@@ -65,7 +65,7 @@
   "pence": 0,
   "pays_in": "goods from the pawn's back room to 30 pounds' value, haggled; sold on at a fence's third"
  },
- "ledger": "TO WRITE (story lane)",
+ "ledger": "Wayne Harrison. £30. Friday 22 June 1990. Lent to Wayne out of the tin. He works Rita's back room. Takes it in goods, and haggles. There is a carriage clock on Rita's back shelf that is not in her book. Wayne knows it, and Rita never forgets her own goods.",
  "returns": "squeezing or letting a debt go is told on the street within a game day",
  "people": [
   "wayne_harrison"

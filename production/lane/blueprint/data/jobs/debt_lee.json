@@ -30,9 +30,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Lee Drewery. £15. Monday 2 July 1990. Fares home off the fish dock on the days no boat picked him. His dad was a docker till last year.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Lee Drewery. £15. Monday 2 July 1990. Fares home off the fish dock on the days no boat picked him. His dad was a docker till last year."
    ]
   },
   {
@@ -54,9 +54,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Lee is the Widow's eyes. He sits on the rank's bollard at dinner time and tells her foreman who gets into our cars.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Lee is the Widow's eyes. He sits on the rank's bollard at dinner time and tells her foreman who gets into our cars."
    ]
   }
  ],
@@ -65,7 +65,7 @@
   "pence": 1500,
   "note": "a debtor pays only what his purse holds; the rest stays on the book (3.5.2)"
  },
- "ledger": "TO WRITE (story lane)",
+ "ledger": "Lee Drewery. £15. Monday 2 July 1990. Fares home off the fish dock on the days no boat picked him. His dad was a docker till last year. Lee is the Widow's eyes. He sits on the rank's bollard at dinner time and tells her foreman who gets into our cars.",
  "returns": "squeezing or letting a debt go is told on the street within a game day",
  "people": [
   "lee_drewery"

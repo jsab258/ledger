@@ -30,9 +30,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Darren Milner. £22. Tuesday 8 May 1990. Lent against the bits he did for the office, messages and watching a door. Pays in what he hears, never cash.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Darren Milner. £22. Tuesday 8 May 1990. Lent against the bits he did for the office, messages and watching a door. Pays in what he hears, never cash."
    ]
   },
   {
@@ -54,9 +54,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Darren sells what he hears at Rita's before dinner. He is down at Cammack's lock-ups most evenings, and he would not like Ron to know it.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Darren sells what he hears at Rita's before dinner. He is down at Cammack's lock-ups most evenings, and he would not like Ron to know it."
    ]
   }
  ],
@@ -65,7 +65,7 @@
   "pence": 0,
   "pays_in": "what he hears (a hook or a tip), never cash (ECONOMY 5.3)"
  },
- "ledger": "TO WRITE (story lane)",
+ "ledger": "Darren Milner. £22. Tuesday 8 May 1990. Lent against the bits he did for the office, messages and watching a door. Pays in what he hears, never cash. Darren sells what he hears at Rita's before dinner. He is down at Cammack's lock-ups most evenings, and he would not like Ron to know it.",
  "returns": "squeezing or letting a debt go is told on the street within a game day",
  "people": [
   "darren_milner"

@@ -31,9 +31,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Dennis Iveson. £80. Friday 3 August 1990. Lent against his yard, scrap and ironwork. He has it, and laughs when asked.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Dennis Iveson. £80. Friday 3 August 1990. Lent against his yard, scrap and ironwork. He has it, and laughs when asked."
    ]
   },
   {
@@ -55,9 +55,9 @@
     }
    ],
    "fail": null,
-   "words": "TO WRITE (story lane)",
+   "words": "Dennis bought ironwork out of the ruin of No. 4, cheap, from Agar's clerk, the same week it burned. He would not like to hear that Mickey knows whose clerk.",
    "lines": [
-    "TO WRITE (story lane)"
+    "Dennis bought ironwork out of the ruin of No. 4, cheap, from Agar's clerk, the same week it burned. He would not like to hear that Mickey knows whose clerk."
    ]
   },
   {
@@ -90,7 +90,7 @@
   "pence": 8000,
   "note": "a debtor pays only what his purse holds; the rest stays on the book (3.5.2)"
  },
- "ledger": "TO WRITE (story lane)",
+ "ledger": "Dennis Iveson. £80. Friday 3 August 1990. Lent against his yard, scrap and ironwork. He has it, and laughs when asked. Dennis bought ironwork out of the ruin of No. 4, cheap, from Agar's clerk, the same week it burned. He would not like to hear that Mickey knows whose clerk.",
  "returns": "squeezing or letting a debt go is told on the street within a game day",
  "people": [
   "dennis_iveson",
