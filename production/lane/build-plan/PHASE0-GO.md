@@ -12,3 +12,6 @@ State at the go:
 - Allowance: no reading posted since the Monday reset; the heartbeat projects from 0% at the reset at 12 points a session hour with a 75% groundwork ceiling until readings arrive.
 
 Still to come before A1 (phase 0 items the advisor runs in daytime): the dry run with its four fault drills (item 11) and the cold-start drills of 4.11 step 3.
+
+Before the stage 1 launch (added 7 Dec 15:00, the weekly pre-mortem's D6): story round 2 (production/lane/story/round-2-2026-12/) changed stage 1 cards and scenes after this go and after FINISH-1 froze. The advisor launches no A1 until one of two things is done: the round passes its blind measure and its owed design (OWED-TO-DESIGN.md) is adopted, and the stage 1 stories it changed re-enter FINISH-1 with their oracles re-derived; or the round fails and its changes to stage 1 cards and scenes are reverted on lane-2026-11. The groundwork (P5 to P10) reads no story and is not affected.
+
