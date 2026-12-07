@@ -10660,6 +10660,17 @@
    "chosen": true,
    "status": "working",
    "note": "A1: counted in the game's own fixed steps, never by the machine's clock."
+  },
+  {
+   "key": "tech.fast_steps_per_logic_step_cap",
+   "value": 12,
+   "unit": "count",
+   "group": "tech",
+   "src": "builder's first value (the start's waiting speed, 12 times, kept as 12 whole steps: 8.11.2 asks for more fixed steps, never bigger ones)",
+   "basis": "real",
+   "chosen": true,
+   "status": "working",
+   "note": "A1: the most whole world steps one logic step runs while time is sped up (the wait key). A count, never a stopwatch reading, so the same keys give the same world on any machine. To be lowered if the logic step's 99.9th percentile leaves its 4 ms budget with it."
   }
  ]
 }

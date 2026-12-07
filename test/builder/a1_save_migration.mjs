@@ -92,6 +92,17 @@ check('a save of a version with no converter is refused, never guessed at', conv
   check('a version 4 save (no people held) leaves everyone where the load placed them', unpackPeople(null, [ron2]) === 0 && ron2.x === 6.2, null);
   check('a number the text cannot carry is named', same(unsavable({ ron: { x: 1, waitT: Infinity, route: { legs: [{ x: NaN }] } } }), ['ron.waitT', 'ron.route.legs.0.x']), unsavable({ ron: { x: 1, waitT: Infinity, route: { legs: [{ x: NaN }] } } }));
 }
+// 5b. Frank's hands and eyes (the camera's turn, his stride) joined version 5 inside A1: a version 5 save made
+// before them is read as it stands, and a save that holds them keeps them through the converter and the text
+{
+  const before = convertSave(JSON.parse(JSON.stringify({ v: SAVE_VERSION, t: 990, story: { phase: 'play' }, people: null, clock: null, traffic: null })));
+  check('a version ' + SAVE_VERSION + ' save without the camera and stride is read as it stands (the load leaves him at rest)', !!before && before.v === SAVE_VERSION && before.view === undefined, before);
+  const view = { yaw: 2.3, pitch: 0.3, dist: 5.4, idle: 1.25, yawV: 0, feel: { stride: 0.6, wx: 0.7, wz: -0.7, sp: 1.4, stuck: 0, early: { k: 'E', t: 0.2 } }, waitBroken: false };
+  const after = convertSave(JSON.parse(JSON.stringify({ v: SAVE_VERSION, t: 990, story: { phase: 'play' }, view })));
+  check('a save that holds the camera and stride keeps them through the text and the converter', !!after && same(after.view, view), after && after.view);
+  const old = convertSave({ v: 4, t: 990, story: { phase: 'play' } });
+  check('a version 4 save brought forward holds none (the load leaves him at rest)', !!old && old.v === SAVE_VERSION && !old.view, old);
+}
 // 6. the clock in the save: the seed travels with it
 {
   install(globalThis, 1990, CLOCK_OPTIONS);

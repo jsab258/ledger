@@ -459,6 +459,40 @@ export const standable = (x, z) => !solidFor(x, z);
 // A wait always stops for what the town has for him (a man at the door, a message, a constable): the wait key must be
 // let go and pressed again to go on waiting.
 let waitBroken = false;
+// What the save holds of Frank's hands and eyes (L5; 8.11.2): where the camera looks (his keys are read
+// against it), the pace his feet have come up to and the way they carry him (he does not stop dead), a press
+// made a moment early, and whether his wait was broken. Plain data.
+export function handsState() {
+  return {
+    yaw: cam.yaw,
+    pitch: cam.pitch,
+    dist: cam.dist,
+    idle: cam.idle,
+    yawV: cam.yawV || 0,
+    feel: { stride: feel.stride, wx: feel.wx, wz: feel.wz, sp: feel.sp, stuck: feel.stuck, early: feel.early ? { k: feel.early.k, t: feel.early.t } : null },
+    waitBroken,
+  };
+}
+// Puts them back after a load. A save that holds none (an older one) leaves him at rest, the camera where
+// the load set it. Answers whether the camera's turn was put back.
+export function restoreHands(v) {
+  Object.assign(feel, { stride: 0, wx: 0, wz: 0, sp: 0, stuck: 0, early: null });
+  waitBroken = false;
+  if (!v || typeof v !== 'object') return false;
+  const f = v.feel;
+  if (f && typeof f === 'object') {
+    for (const k of ['stride', 'wx', 'wz', 'sp', 'stuck']) if (Number.isFinite(f[k])) feel[k] = f[k];
+    if (f.early && typeof f.early.k === 'string' && Number.isFinite(f.early.t)) feel.early = { k: f.early.k, t: f.early.t };
+  }
+  waitBroken = !!v.waitBroken;
+  if (![v.yaw, v.pitch, v.dist, v.idle].every(Number.isFinite)) return false;
+  cam.yaw = v.yaw;
+  cam.pitch = v.pitch;
+  cam.dist = v.dist;
+  cam.idle = v.idle;
+  cam.yawV = Number.isFinite(v.yawV) ? v.yawV : 0;
+  return true;
+}
 export function stopWaiting() {
   waitBroken = true;
 }

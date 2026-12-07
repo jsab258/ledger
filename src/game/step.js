@@ -11,6 +11,15 @@ export const MAX_STEPS_A_FRAME = num('tech.max_steps_per_frame');
 export const JOB_MS_A_FRAME = num('tech.job_queue_ms_per_frame');
 export const LOGIC_P999_MS = num('tech.logic_p999_ms');
 export const TOWN_STEP_MAX_MS = num('tech.town_step_max_ms');
+export const FAST_STEPS_CAP = num('tech.fast_steps_per_logic_step_cap');
+
+// Speed-up (the wait key): how many whole world steps one logic step runs when time is to run `times` as
+// fast. More fixed steps, never a bigger one (8.11.2; TECH-PLAN 5), and never more than the cap, which is a
+// count and not a stopwatch reading: the same keys give the same world on a slow machine and a fast one.
+export function worldStepsFor(times) {
+  if (!(times > 1)) return 1;
+  return Math.max(1, Math.min(Math.round(times), FAST_STEPS_CAP));
+}
 
 // The accumulator. spend(frameSeconds) answers how many whole steps this frame owes; alpha is the
 // leftover share of a step, by which the renderer places each figure between its last two step positions.

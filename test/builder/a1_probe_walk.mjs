@@ -1,0 +1,110 @@
+// A1 builder's probe (L5, 8.11.2): the reload and the same-seed readings in play with Frank moving. A new game
+// is started by keys through the door; Frank walks to his car by keys, a save is taken on the way, he gets in,
+// drives, gets out, speaks to the nearest person and waits; the save is restored and the same keys are pressed
+// again; the whole state is compared. The end's digest is printed, so two runs of one seed can be compared.
+// Not a driver and not an oracle: it reads the page's own records to steer and to name a first difference.
+//   node test/builder/a1_probe_walk.mjs DIST LOGFILE [seed]
+import { createHash } from 'node:crypto';
+import { openGame } from '../oracles/A1/lib.mjs';
+const [dist, log, seedArg] = process.argv.slice(2);
+const g = await openGame(dist, { seed: Number(seedArg || 1990), log });
+const dump = () => g.page.evaluate(() => {
+  const G = window.LEDGER.G, out = { people: {}, g: {} };
+  const SKIP = new Set(['anim', 'keeper', 'win']);
+  for (const P of [...G.named, ...G.crowd]) {
+    const r = {};
+    for (const k of Object.keys(P)) if (!SKIP.has(k)) r[k] = k === 'mind' ? Object.assign({}, P.mind, { by: Object.keys(P.mind.by || {}).length }) : P[k];
+    out.people[P.id] = r;
+  }
+  for (const k of ['t', 'weather', 'tom', 'car', 'events', 'sightIdx', 'transfers', 'nextE', 'ledger', 'log', 'money', 'debts', 'story', 'stats', 'x', 'paused', 'fast']) out.g[k] = G[k];
+  const c = window.__ledgerClock, cam = window.LEDGER.cam; out.clock = { tick: c.clock.tick };
+  out.cam = { yaw: cam.yaw, pitch: cam.pitch };
+  try { const sv = JSON.parse(window.LEDGER.saveText()); out.save = { clock: sv.clock, traffic: sv.traffic }; } catch (e) { out.save = 'saveText failed: ' + e; }
+  return JSON.stringify(out, (k, v) => (typeof v === 'number' && !Number.isFinite(v) ? 'NONFINITE:' + v : v));
+});
+const where = () => g.page.evaluate(() => {
+  const G = window.LEDGER.G, t = G.tom, c = G.car, cam = window.LEDGER.cam;
+  let near = null;
+  for (const P of G.named) if (P.space === 'street' && P.x != null) { const d = Math.hypot(P.x - t.x, P.z - t.z); if (!near || d < near.d) near = { id: P.id, x: P.x, z: P.z, d }; }
+  return { phase: G.story.phase, paused: G.paused, t: G.t, x: t.x, z: t.z, space: t.space, inCar: !!t.inCar, yaw: cam.yaw, car: { x: c.x, z: c.z, v: c.v }, near, control: window.LEDGER.door.control(), faults: window.LEDGER.game.faults.length };
+});
+const key = (control, action) => g.door.press({ device: 'keyboard', control, action });
+const COMBOS = [[['KeyW'], 0], [['KeyW', 'KeyD'], -Math.PI / 4], [['KeyD'], -Math.PI / 2], [['KeyS', 'KeyD'], -3 * Math.PI / 4], [['KeyS'], Math.PI], [['KeyS', 'KeyA'], 3 * Math.PI / 4], [['KeyA'], Math.PI / 2], [['KeyW', 'KeyA'], Math.PI / 4]];
+const ang = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+// Walks toward a point by the eight key directions, each read against where the camera looks. Says how near it got.
+async function walkTo(tx, tz, within, maxSteps) {
+  let used = 0, w = await where();
+  while (used < maxSteps && Math.hypot(tx - w.x, tz - w.z) > within) {
+    const want = Math.atan2(tx - w.x, tz - w.z);
+    let best = COMBOS[0], err = 9;
+    for (const c of COMBOS) { const e = Math.abs(ang(want - (w.yaw + c[1]))); if (e < err) { err = e; best = c; } }
+    for (const k of best[0]) await key(k, 'down');
+    await g.door.tick({ steps: 30 });
+    for (const k of best[0]) await key(k, 'up');
+    used += 30;
+    w = await where();
+  }
+  return { left: Math.hypot(tx - w.x, tz - w.z), used };
+}
+const hold = async (keys, steps) => { for (const k of keys) await key(k, 'down'); await g.door.tick({ steps }); for (const k of keys) await key(k, 'up'); };
+const tap = async (k, steps = 60) => { await key(k, 'tap'); await g.door.tick({ steps }); };
+const notes = [];
+// The second part: the rest of the walk, the car, a person, a wait. Run once after the save and once after the restore.
+async function part(tag) {
+  let w = await where();
+  const walk = await walkTo(w.car.x, w.car.z, 2.6, 4200);
+  await tap('KeyF', 120);
+  w = await where();
+  const atWheel = w.inCar;
+  await hold(['KeyW'], 420);
+  await hold(['KeyW', 'KeyA'], 180);
+  await hold(['KeyW', 'KeyD'], 180);
+  await hold(['KeyS'], 360);
+  await g.door.tick({ steps: 240 });
+  const drove = await where();
+  await tap('KeyF', 120);
+  w = await where();
+  const out = !w.inCar;
+  let talk = 'nobody on the street';
+  if (w.near) {
+    let to = await walkTo(w.near.x, w.near.z, 1.5, 1500);
+    for (let i = 0; i < 4 && to.left > 1.5; i++) { w = await where(); to = await walkTo(w.near.x, w.near.z, 1.5, 300); } // he walks too: aim again
+    await tap('KeyE', 90);
+    const c1 = (await where()).control;
+    await tap('Digit1', 240);
+    await tap('Escape', 120);
+    await tap('Escape', 120);
+    const c2 = (await where()).control;
+    talk = `${w.near.id} left ${to.left.toFixed(1)} m; after E picksLine ${c1.picksLine} cutScene ${c1.cutScene}; after Escape movesFrank ${c2.movesFrank}`;
+  }
+  await hold(['KeyZ'], 600); // the wait key: time runs on
+  await g.door.tick({ steps: 600 });
+  w = await where();
+  notes.push(`${tag}: walk to the car left ${walk.left.toFixed(1)} m in ${walk.used} steps; at the wheel ${atWheel}; drove to ${drove.car.x.toFixed(1)},${drove.car.z.toFixed(1)}; out ${out}; talk: ${talk}; ends at game minute ${w.t.toFixed(2)}, control ${JSON.stringify(w.control)}, faults ${w.faults}`);
+}
+function diff(a, b, at, out) { if (out.length > 40 || a === b) return; if (a && b && typeof a === 'object' && typeof b === 'object') { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diff(a[k], b[k], at + '.' + k, out); } else out.push(at + ': ' + String(JSON.stringify(a)).slice(0, 60) + ' | ' + String(JSON.stringify(b)).slice(0, 60)); }
+try {
+  let w = await where();
+  for (let i = 0; i < 40 && !(w.phase === 'play' && w.control.movesFrank); i++) {
+    await key(i % 5 === 4 ? 'Space' : 'Enter', 'tap');
+    await g.door.tick({ steps: 240 });
+    w = await where();
+  }
+  console.log('after the keys:', JSON.stringify({ phase: w.phase, x: w.x, z: w.z, car: w.car, movesFrank: w.control.movesFrank }));
+  const first = await walkTo(w.car.x, w.car.z, 12, 900); // part of the way before the save
+  const saved = await g.door.save({ name: 'walk-mid' });
+  const A0 = await dump();
+  await part('A');
+  const A1 = await dump();
+  const r = await g.door.restore({ name: 'walk-mid' });
+  const B0 = await dump();
+  await part('B');
+  const B1 = await dump();
+  const d0 = [], d1 = []; diff(JSON.parse(A0), JSON.parse(B0), '', d0); diff(JSON.parse(A1), JSON.parse(B1), '', d1);
+  console.log('first walk', JSON.stringify(first), 'saved', JSON.stringify(saved), 'restored', JSON.stringify(r));
+  for (const n of notes) console.log(n);
+  console.log('differences straight after the restore:', d0.length); for (const l of d0.slice(0, 14)) console.log('   ', l);
+  console.log('differences at the end:', d1.length); for (const l of d1.slice(0, 20)) console.log('   ', l);
+  console.log('digest at the save', createHash('sha256').update(A0).digest('hex').slice(0, 12), 'digest at the end', createHash('sha256').update(A1).digest('hex').slice(0, 12));
+  console.log('page errors', JSON.stringify([...new Set(g.errors)]).slice(0, 400));
+} finally { await g.close(); }

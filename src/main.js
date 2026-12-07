@@ -1,7 +1,7 @@
 // LEDGER: a week on Quay Street. Boot, the frame loop, menus.
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
-import { createBank, createJobQueue, createTickLog } from './game/step.js';
+import { createBank, createJobQueue, createTickLog, worldStepsFor } from './game/step.js';
 import { STEP_SECONDS, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
 import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
@@ -61,6 +61,8 @@ import {
   initPlayer,
   stepPlayer,
   stepCamera,
+  handsState,
+  restoreHands,
   titleCamera,
   cam,
   enterRoom,
@@ -158,6 +160,9 @@ async function boot() {
   buildActors(scene);
   initTraffic(scene);
   G.hooks.trafficState = trafficState; // the save asks the street for its traffic through this (saving.js)
+  // the save asks where the camera looks and how Frank's feet are carrying him: his keys are read against
+  // the one and his next step follows the other, so both are state (L5; player.js handsState)
+  G.hooks.viewState = handsState;
   initUI(camera);
   initPlayer(cv, camera);
   initStory();
@@ -996,6 +1001,9 @@ function loadWeek(json, phase, ownSeed = false) {
       t.z = ez;
     }
   }
+  // the camera looks where it looked at the save and his feet carry him as they did, so the same keys walk
+  // Frank the same way after a load
+  restoreHands(got.view);
   snapCam();
   if (rooms.lockDoor) rooms.lockDoor.visible = !G.story.ended;
   show('hud', true);
@@ -1120,22 +1128,29 @@ function logic(dt) {
     }
     stepPlayer(dt);
     footsteps(dt);
-    const n = G.fast > 1 ? 4 : 1,
-      sdt = (dt * G.fast) / n;
+    // Speed-up (the wait key) runs more whole fixed steps, never bigger ones (8.11.2; TECH-PLAN 5): each is
+    // the step the world takes at walking pace, the street's traffic with it, so an hour waited through is
+    // the same hour. The count is capped by a data row (game/step.js), never by a stopwatch.
+    const n = worldStepsFor(G.fast);
     for (let i = 0; i < n; i++) {
-      simStep(sdt);
-      storyStep(sdt);
-      gameStep(sdt); // the whole game's systems (game/core.js)
+      if (i) stepTraffic(dt); // the traffic keeps the world's step: one of its own after each world step
+      simStep(dt);
+      storyStep(dt);
+      gameStep(dt); // the whole game's systems (game/core.js)
       if (G.paused) break;
     }
     fightStep(dt);
-    stepTraffic(dt * Math.min(G.fast, 3));
+    stepTraffic(dt);
     autoT += dt;
     if (autoT > 75 && !F.on) {
       autoT = 0;
       saveNow(false);
     }
   }
+  // The camera's turn and place, once a logic step at the fixed step (8.11.2, L5): Frank's keys are read
+  // against where it looks, so the same keys give the same walk at any frame rate. Paused or not, as the
+  // frame loop did before.
+  stepCamera(dt);
 }
 let lastBank = 0,
   lastFrame = 0,
@@ -1174,15 +1189,14 @@ function loop(now) {
   const restFrame = stepped && now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS);
   if (window.LEDGER_NORENDER || restFrame) {
     // the picture is off or resting for this frame: the words on screen still run
-    if (ph !== 'title') {
-      stepCamera(dt);
-      hud(dt);
-    }
+    if (ph !== 'title') hud(dt);
     padStep();
     return;
   }
+  // The camera in play is stepped with the logic (logic()): Frank walks by where it looks, so its turn is
+  // game state and never follows the frame rate (8.11.2). The frame only draws it. The title's camera is a
+  // picture's alone.
   if (ph === 'title') titleCamera(time);
-  else stepCamera(dt);
   if (window.LEDGER_CAM) {
     const k = window.LEDGER_CAM;
     camera.position.set(k[0], k[1], k[2]);

@@ -6,7 +6,7 @@
 // drains tickMs.
 import { install } from '../../harness/clock.mjs';
 import { CLOCK_OPTIONS, STEP_SECONDS, chance, clock, clockState, restoreClock, minuteOfTick, tickOfMinute, TICKS_PER_GAME_MINUTE } from '../../src/game/time.js';
-import { createBank, createJobQueue, createTickLog, MAX_STEPS_A_FRAME } from '../../src/game/step.js';
+import { createBank, createJobQueue, createTickLog, MAX_STEPS_A_FRAME, worldStepsFor, FAST_STEPS_CAP } from '../../src/game/step.js';
 
 const results = [];
 const check = (what, ok, detail) => results.push({ what, ok: !!ok, detail });
@@ -44,6 +44,17 @@ check('a reload never rerolls: the streams draw what they would have drawn', JSO
 const log = createTickLog(600); for (let i = 0; i < 700; i++) log.note(i % 100 === 0 ? 3 : 0.2, 0.1);
 log.tickMs.length = 0; const r = log.read();
 check('the tick log keeps its own ring when a reader drains tickMs', r.ticks === 600 && r.worstMs === 3 && r.medianMs === 0.2 && log.townMs === 0.1, r);
+// 7. speed-up is more whole steps, never a bigger one, and never more than its cap
+check('at walking pace one world step a logic step; sped up, whole steps up to the cap of ' + FAST_STEPS_CAP, worldStepsFor(1) === 1 && worldStepsFor(0) === 1 && worldStepsFor(NaN) === 1 && worldStepsFor(2) === Math.min(2, FAST_STEPS_CAP) && worldStepsFor(3.4) === Math.min(3, FAST_STEPS_CAP) && worldStepsFor(1e6) === FAST_STEPS_CAP && Number.isInteger(FAST_STEPS_CAP) && FAST_STEPS_CAP >= 1, [worldStepsFor(1), worldStepsFor(2), worldStepsFor(1e6)]);
+{
+  // the clock reads the same after one sped-up logic step as after that many steps at walking pace
+  install(globalThis, 1990, CLOCK_OPTIONS);
+  const n = worldStepsFor(12); for (let i = 0; i < n; i++) clock().step();
+  const fast = [clock().tick, clock().gameMinutes];
+  install(globalThis, 1990, CLOCK_OPTIONS);
+  for (let logicStep = 0; logicStep < n; logicStep++) for (let i = worldStepsFor(1); i > 0; i--) clock().step();
+  check('one sped-up logic step leaves the clock where that many steps at walking pace leave it', fast[0] === clock().tick && fast[1] === clock().gameMinutes && fast[0] === n, fast);
+}
 
 for (const x of results) console.log((x.ok ? 'PASS ' : 'FAIL ') + x.what + (x.ok ? '' : ' ' + JSON.stringify(x.detail)));
 process.exit(results.every((x) => x.ok) ? 0 : 1);

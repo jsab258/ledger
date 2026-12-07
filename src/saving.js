@@ -76,11 +76,13 @@ export function serialize() {
   }
   o.clock = hasClock() ? clockState() : null;
   o.traffic = G.hooks.trafficState ? G.hooks.trafficState() : null; // the moving cars and their timers (drive.js)
+  o.view = G.hooks.viewState ? G.hooks.viewState() : null; // where the camera looks: Frank's keys are read against it (main.js)
   o.at = Date.now();
   return JSON.stringify(o);
 }
 // Answers false when the save cannot be read, else what the load still has to put back once the people
-// are made again: { people, clock, traffic } (each null in a save converted from version 4).
+// are made again: { people, clock, traffic, view } (each null in a save converted from version 4; view also
+// null in a version 5 save made before the camera's turn was held).
 export function restore(json) {
   const o = convertSave(JSON.parse(json));
   if (!o) return false;
@@ -95,7 +97,7 @@ export function restore(json) {
   setPaused(false, 'a saved week was loaded');
   G.fast = 1;
   G.watch = [];
-  return { people: o.people || null, clock: o.clock || null, traffic: o.traffic || null };
+  return { people: o.people || null, clock: o.clock || null, traffic: o.traffic || null, view: o.view || null };
 }
 function local() {
   try {
