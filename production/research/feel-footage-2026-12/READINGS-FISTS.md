@@ -62,10 +62,17 @@ Clip: https://www.youtube.com/watch?v=uQChl6MqJ2g "The Last of Us 2 - Real Girl 
 - **F1 start to contact, about 0.24-0.27 s:** Abby's right hand draws back from 24.749-24.783, is forward by 24.916 and at the man's face at 25.016-25.049; his head snaps back at 25.083 (one blow, ±1 frame = 33 ms). Counting from the draw-back, the wind-up is inside this figure.
 - **F3 reel under a string, about 0.85-0.9 s:** after that blow (the last of a short string) he staggers hunched until about 25.85 and is upright, stepping in, by 25.95 (0.1 s sheet). His swing back starts about 26.1 (arm drawn wide at 26.116-26.249), but the camera swings at 26.283 and its contact is not readable.
 
-## Where the fist readings stand (7 Dec, 19:27)
+## Kingdom Come: Deliverance II, unarmed master strikes (PC)
+
+Clip: https://www.youtube.com/watch?v=TJeDZyIeB30 "Kingdom Come Deliverance 2: Unarmed Master Strikes Are OP!" (Griff Gaming, 206 s, 1080p at 60 fps from the player's format list; first person, with the game's combat star on the opponent). Read 7 Dec 2026, 19:28-19:34. Method: a green-pixel scan of the screen's centre every 0.1 s over 140-206 s (the star's shield turns green while an enemy blow is coming), then every frame (1/60 s) at the cue's start and end, cropped round the star. Evidence in F:/LedgerTools/game-inputs/footage/TJeDZyIeB30/.
+
+- **F5 warning before a blow, 0.70 s, twice to the frame:** the star turns green at 141.442 (not at 141.408) and stays green to 142.142; at 142.158 it turns blue as the opponent's fist reaches the camera. Again green from 179.767 (not 179.733) to 180.433, blue with the fist at 180.467. The scan found nine further green runs of about 0.6-0.8 s (±0.1 s) in the same fights (144.8, 147.1, 159.5, 167.6, 175.4, 185.2, 192.1 s and others): the cue's length looks fixed.
+- The cue runs to the blow's arrival; where inside it a master strike is accepted is not visible from outside (the game's own window, not measured).
+
+## Where the fist readings stand (7 Dec, 19:34)
 
 - **F1 start to contact: about 0.2-0.27 s in four games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24; The Last of Us Part II about 0.24-0.27 counted from the draw-back, 7 Dec 19:27). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
-- **F5 warning before a blow: about 0.4-0.55 s**, one game (Sleeping Dogs), three warnings in two clips; second game still owed (RDR2 and GTA V show no such cue: their counter window must be read from the blow itself).
+- **F5 warning before a blow: 0.4-0.7 s in two games:** Sleeping Dogs' red outline about 0.43-0.55 s (three warnings, two clips); Kingdom Come II's green shield 0.70 s to the frame, twice, with nine more runs of about 0.6-0.8 s. A figure by QUESTIONS.md's rule; RDR2 and GTA V show no such cue.
 - **F6 down and up:** RDR2 about 1.2-1.9 s lying to standing (weak, partly hidden); GTA V one man stays down over 14 s, another starts up about 0.8 s after landing; contact to ground 0.4-0.8 s (GTA V, two falls). Whether a felled man stays down varies even within one game: a design choice, not one number.
 - **F3 reel:** only under strings (Sleeping Dogs about 0.95 s, RDR2 about 1.0 s, The Last of Us Part II about 0.85-0.9 s from last blow to upright: three games agree on about 0.9-1.0 s); a clean single-blow reel still owed.
 
