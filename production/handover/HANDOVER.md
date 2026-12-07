@@ -4,10 +4,10 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 
 **Started:** 2026-12-07 18:37 (the hourly run; the gate said GO, last Stopped 18:36; a background job of the last session still runs: leave the card alone until it ends)
 
-**Next due:** n07-3 (fists by Thu 10 Dec, guns by Fri 11 Dec), n07-5 (readings from Tue 8 Dec), n07-6 (DAILY by 19:00 each day; 7 Dec's updated 18:21). n07-4 done. Allowance 22% at 18:13, stop at 85%.
-**Row due:** hourly; last row 2026-12-07-1820-hourly. Page read 18:27: verdicts nothing after 16:55 UTC; advisor nothing after 18:30+01:00 (431 the last, acked 2026-12-07-1737-431). Open items: none. Space 18:13: C 94 GB, F 25 GB.
-**Uncommitted:** this handover only. The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-07 18:36 (history check 223k of 250k after n07-3's fist readings; stopped at the piece's end, as the next footage piece would cross it; n07-4 done, n07-3 in progress)
+**Next due:** n07-3 (fists by Thu 10 Dec, guns by Fri 11 Dec), n07-5 (readings from Tue 8 Dec), n07-6 (DAILY by 19:00 each day; 7 Dec's updated 19:10). n07-4 done. Allowance 24% at 19:02, stop at 85%.
+**Row due:** hourly; last row 2026-12-07-1907-hourly. Page read 19:08: verdicts nothing after 17:50 UTC; advisor nothing after 18:30+01:00 (431 the last, acked 2026-12-07-1737-431). Open items: none. Space 19:07: C 88 GB, F 23 GB.
+**Uncommitted:** nothing of this session's (the second GTA V knock-down went in with this handover's commit). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-07 19:16 (history check 226k of 250k after n07-3's GTA V knock-down; stopped at the piece's end, as the next footage piece would cross it; n07-3 in progress)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -34,27 +34,25 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Measuring block in every row (advisors 292, 295):** read from measurements/STATUS.md (per aspect and game: planned, logged, state, open question); weekly points per measured hour, expected finish (estimate marked). Mafia is never a reference.
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
-## Done (7 Dec, 18:06 to the stop)
-- n07-4 DONE: the seven medical papers read through Europe PMC's open service (production/research/unread-sources-2026-12/INDEX-MED.md; six in full; two papers disagree with themselves; 2020 chokes paper and gunshot audibility unreachable); law sources stay named unreachable (INDEX-LAW.md). DECISIONS 18:22.
-- n07-3 guns: RDR2 Saint Denis sawn-off unusable (two guns, first person); reload compilation d1qg-j5zYds gone; RDR Online test film Rm_L4CUm_A0 too cut to count, its maker's overlays taken as leads (LeMat 5 shots in 2.4 s; sawn-off 2 in 0.37 s). Revolver rate (G5) now two games, both leads (about 2 shots a second).
-- n07-3 fists: F1 on two games, leads: RDR2 punch 0.17-0.25 s (tutorial 1X2k6UdJah4, 24 fps, 40.08-40.33 s), Sleeping Dogs overhead about 0.25 s (zXBdiGVFKtQ 368.0-368.275 s); both at or under FEEL-TARGETS-MELEE's jab band low end (0.25-0.40). Sleeping Dogs clinch-and-knee string recorded. READINGS-FISTS.md.
-- tools/page_read_hook.py now counts db_query/db_list reads of the page (it only knew ArtifactData, so warned after every read). Two parallel reads can still race on the stamp file (one read lost): read verdicts and advisor one after the other.
-- NOW.md moved to this week's order; DAILY 7 Dec updated 18:21; NOTEBOOK lesson (check one camera, one gun before scanning).
+## Done (7 Dec, 18:37 to the stop)
+- n07-3 fists (READINGS-FISTS.md, its "Where the fist readings stand" section): F1 now about 0.2 s start to contact in three games (RDR2 overhand 0.20 on l0RO0PoRZ4w 183.97-184.17; GTA V 0.16-0.24 on JRpfOfqLDNw 13.20-13.44); F5 Sleeping Dogs red warning 0.43, at least 0.5 and 0.55 s (TgiBiJoaQXo 60.10-60.67 and 88.47-88.90; bPF0IZgr5nI 709.40-709.90), one game; F6 RDR2 lying to standing 1.2-1.9 s (weak, hidden), GTA V one man stays down over 14 s, another starts up 0.8 s after landing (contact to ground 0.4-0.8 s).
+- n07-3 guns (READINGS-GUNS.md): GTA IV TLaD live play FOFZ-n1Uj6Q: reload about 0.8-0.9 s leaving aim to aim (91.47-92.40), the two barrels 0.83 s apart in this player's hands (102.867, 103.700), 1.83-1.95 s shot to shot with a reload. U_Ugcts2INQ's 2.1 s reload set aside (slowed replay likely).
+- Hourly row 19:07; DAILY 7 Dec 19:10; NOW state 19:12; NOTEBOOK lesson (colour scan for warning cues). Pushed af000bf0d and 780477dab, checks 110/110.
 
 ## In flight
-- Nothing running; no helpers.
+- Nothing running; no helpers. The browser tab is on JRpfOfqLDNw.
 
 ## Next, in order
-0. `python tools/timelog.py start n07-3` first. Read his page and the advisor channel (verdicts after 2026-12-07T17:27 UTC; advisor after 18:30+01:00), one after the other; act at once. Hourly row due about 19:20.
-1. DAILY 7 Dec: final line if anything changes before midnight (n07-6).
-2. n07-3 fists (by Thu): hook and heavy blow to contact (F1), a clean single-blow reel (F3), the red warning in Sleeping Dogs (F5: TgiBiJoaQXo or w1FZfWG0KE0), knock-down and up (F6); games: GTA IV drawn-out fight VkHNeHbOb18 (likely uncut), RDR2 l0RO0PoRZ4w, KCD2 l7B5xog9SwU (first person). Always a coarse 12-frame sheet first; then `big` sheets (8 cells, 400x450, cropped to the fighters) at the content frame rate.
-3. n07-3 guns (by Fri): G6 reload and G5 sawn-off on GTA IV TLAD (nLSCCCPvf2A is a 26-min let's-play, shotgun moments not found: try 3MPYHv0gg_Q "Sawed off shotgun reload" first, check it is the base game); draw and aim settle (G1, G2); then rows into tune.json (lane-2026-11 copy) and FEEL-TARGETS-MELEE; one fresh reviewer for both sheets.
-4. Audit change 3 (US$20 credit on n07-3 by Fri): no use found yet (captions refuse page reads; frames cannot leave the page without the key in it). Consider a Sonnet reader over written analyses instead, within the day's ceiling.
+0. `python tools/timelog.py start n07-3` first. Read his page and the advisor channel (verdicts after 2026-12-07T18:08 UTC; advisor after 18:30+01:00), one after the other; act at once. Hourly row due about 20:07.
+2. n07-3 fists (by Thu): F3 a clean single-blow reel (man struck once, stays up): try Sleeping Dogs zXBdiGVFKtQ's other clubs or RDR2 S3vEzX78Zxs (the Miner); F5 a second game: the TLOU2 dodge cue (zz3HupHkc2k) or KCD2's Kuttenberg fight club 0Lr24tu5jb8 (shorter than l7B5xog9SwU, which is 95 min, no chapters: set aside); F4 wind-up readable; F7 needs a count of men swinging, not a red scan. Coarse 12-frame sheet first.
+3. n07-3 guns (by Fri): draw and aim settle (G1, G2); a second game for the sawn-off reload and double (GTA V sawn-off or RDR2 single player, one gun, third person); then rows into tune.json (lane-2026-11 copy) and FEEL-TARGETS-MELEE; one fresh reviewer for both sheets.
+4. Audit change 3 (US$20 credit on n07-3 by Fri): no use found yet.
 5. n07-5 (from Tue 8 Dec), n07-6 (DAILY 8 Dec by 19:00; the ACTION item text).
 ## Footage tools
 Page scripts in the built-in browser (tools/drills/frame_sheet.js; sheet, big and fscan are in READINGS-GUNS/FISTS' method lines); re-paste after each navigation, one script at a time, polls under 40 s; the canvas at width 100vw. Frame rates from the player's format list, tested for repeated frames. Stamp every time from Get-Date.
 
 ## Tried and failed, and why (newest; older in TRIED-ARCHIVE.md)
+- 7 Dec 18:40-19:15, footage: KCD2 l7B5xog9SwU (95 min, no chapters) gave no fight on two 12-frame sweeps; GTA IV VkHNeHbOb18 a dark 480p chase; 3MPYHv0gg_Q is a brick animation, not the game; U_Ugcts2INQ's reload is likely a slowed replay (repeated frames), so its 2.1 s is void; a 1/30 s scan over 100 s of 60 fps video takes about 10 minutes (stop it by reloading the page; save rows first).
 - 7 Dec 18:15-18:40, sawn-off reload and two-shot gap from RDR2 films: Saint Denis shows two sawn-offs in first person; Rm_L4CUm_A0 is cut every few seconds by the weapon wheel, so a change scan finds cuts not shots; tries on RDR2 sawn-off reading: 2, no third. YouTube captions return empty to a page fetch (needs a token): not a route.
 - 7 Dec 17:40-17:58, footage by page scripts: a colour test for muzzle flash failed on a sunlit pier (sky and planks pass it), the change spike works; a contact sheet run while a scan ran fought it for the video (rows 275.7-295 s void); the hidden pane plays nothing, so frame rates come from the player's format list and must be tested for repeated frames (Sleeping Dogs' '60 fps' is 40).
 - 30 Nov 21:24-21:40, details ranking on Sonnet 5.5: tries 1-2 (max_tokens 9,000 then 24,000) came back empty, every token spent thinking (US$0.48); tries 3-4 guessed thinking settings ('disabled', 'enabled' with a budget) and were refused by the service at no cost; the right setting was in the tool's comment, missed because the tool was not searched first; a fifth run with it was refused by the permission guard.

@@ -45,7 +45,8 @@ Clip: https://www.youtube.com/watch?v=l0RO0PoRZ4w "RED DEAD REDEMPTION 2 - Fist 
 Clip: https://www.youtube.com/watch?v=JRpfOfqLDNw "GTA V - Franklin vs. Ballas (Fist Fight)" (Fatal Steven, 104 s, 720p at 25 fps from the player's format list: 40 ms a frame; daylight, third person, camera following). Read 7 Dec 2026, 18:45-18:46. Evidence in F:/LedgerTools/game-inputs/footage/JRpfOfqLDNw/.
 
 - **F1, lead:** Franklin closes 12.72-13.04, his arm is drawn back at about 13.20 and lands on the man's head at about 13.36-13.44 (sheet 12.720-13.600 at 1/12.5 s): **about 0.16-0.24 s from the swing to contact** (±40 ms). A third game at about 0.2 s.
-- **F6, knock-down, lead:** the struck man folds at 13.52, is tipping over at 13.60 and lies flat at 14.24 (sheet 13.600-15.360): **about 0.8 s from contact to flat on the ground**. He is still lying at 28.5 s (sheet 12.000-28.500), over 14 s later, and is not seen to rise in the clip: in this GTA V fight a man knocked down by one blow stays down (out of the fight), unlike RDR2's man up in about 1.2-1.9 s.
+- **F6, knock-down, lead:** the struck man folds at 13.52, is tipping over at 13.60 and lies flat at 14.24 (sheet 13.600-15.360): **about 0.8 s from contact to flat on the ground**. He is still lying at 28.5 s (sheet 12.000-28.500), over 14 s later, and is not seen to rise in the clip: this man, knocked down by one blow, stays down (out of the fight).
+- **F6, a second knock-down, lead (read 19:12):** another man is struck at about 19.1-19.2 s, is falling back at 19.4 and on the ground at 19.6 (**about 0.4-0.5 s, contact to ground**); he props on an elbow at 19.8-20.2 and is on hands and knees by 20.4, **starting up about 0.8 s after landing**, when Franklin strikes him again (sheet 18.800-21.000). So GTA V does not keep every felled man down: the first stayed down, the second began to rise at once.
 
 ## Sleeping Dogs, container-yard crowd fight (Pauleh)
 
@@ -58,7 +59,7 @@ Clip: https://www.youtube.com/watch?v=bPF0IZgr5nI "Sleeping Dogs Melee Combat" (
 
 - **F1 start to contact: about 0.2 s in three games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
 - **F5 warning before a blow: about 0.4-0.55 s**, one game (Sleeping Dogs), three warnings in two clips; second game still owed (RDR2 and GTA V show no such cue: their counter window must be read from the blow itself).
-- **F6 down and up:** RDR2 about 1.2-1.9 s lying to standing (weak, partly hidden); GTA V a one-blow knock-down stays down over 14 s. Two games, two different rules: a design choice, not one number.
+- **F6 down and up:** RDR2 about 1.2-1.9 s lying to standing (weak, partly hidden); GTA V one man stays down over 14 s, another starts up about 0.8 s after landing; contact to ground 0.4-0.8 s (GTA V, two falls). Whether a felled man stays down varies even within one game: a design choice, not one number.
 - **F3 reel:** only under strings (Sleeping Dogs about 0.95 s, RDR2 about 1.0 s from last blow to upright); a clean single-blow reel still owed.
 
 ## Still to read
