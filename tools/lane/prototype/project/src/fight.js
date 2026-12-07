@@ -696,7 +696,7 @@ export function step(dt) {
         Math.abs(angDiff(t.ang, Math.atan2(near.P.x - t.x, near.P.z - t.z))) < LAD.tomHitsWithinFacingRadians;
       if (
         hit &&
-        !(near.st === 'guard' && chance(F.heavy ? LAD.guardStopsHeavyChance : LAD.guardStopsLightChance))
+        !(F.st === 'guard' && chance(F.heavy ? LAD.guardStopsHeavyChance : LAD.guardStopsLightChance))
       ) {
         F.stop = t.armed ? LAD.hitStopWeaponRealSeconds : F.heavy ? LAD.hitStopHeavyRealSeconds : LAD.hitStopLightRealSeconds;
         tl('hit_contact', { actor: 'player', target: who(near.P), action: F.heavy ? 'heavy' : 'jab', weapon: t.armed ? t.weapon : 'fists' });
