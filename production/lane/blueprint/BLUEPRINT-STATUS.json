@@ -15,7 +15,7 @@
   "parts": 526
  },
  "conflicts_settled": 405,
- "gaps": 752,
+ "gaps": 755,
  "groups": {
   "What the player does with his hands": {
    "parts": 123,
@@ -72,13 +72,12 @@
     "P1",
     "P2",
     "P3",
-    "P6",
-    "P7"
+    "P6"
    ],
    "ruled": 17,
    "sourced": 0,
    "rulings_to_revisit": [
-    "R23"
+    "RV23"
    ],
    "note": "; 30 Nov system passes (item 4): new parts 3.5.8 (decided, for him to overturn; figures set by 4b); run 9: 3.1.7 the story engine (item 7, decided) counted; P1 to P7 from the outside readings fold added to the questions; run 10: no new parts; the head of 3.1 records December's story work (item 10d, the story round of 2 Dec, rounds 2 and 3, three re-measures, decision 43); rounds 2 and 3 pending his yes (Q18 restated with round 3's points R3-P1 to R3-P3); P4 overtaken, P5 answered by decision 39; rent, Danby (C-559), who may ask about Frank's past (C-561), the written key scenes (C-562)"
   },
@@ -191,7 +190,7 @@
   {
    "id": "Q18",
    "parts": "3.1 (head of chapter 03), BLUEPRINT.md story section; production/lane/story/round-3-2026-12/ROUND-3.md",
-   "question": "His yes on the measured story: after his decision 43 (overall judged next in play), the adoption of story rounds 2 and 3, with round 3's points R3-P1 (week seven's three nights cut into one run, against his decision of 1 Dec; R23), R3-P2 (the books hold at five by the line rule) and R3-P3 (each close ends on its last scene, no codas; Danny leaves on the boat)",
+   "question": "His yes on the measured story: after his decision 43 (overall judged next in play), the adoption of story rounds 2 and 3, with round 3's points R3-P1 (week seven's three nights cut into one run, against his decision of 1 Dec; RV23), R3-P2 (the books hold at five by the line rule) and R3-P3 (each close ends on its last scene, no codas; Danny leaves on the boat)",
    "recommended": "A on all three, round 3 adopted (the story lane, carried by the advisor); he reads the story page first"
   },
   {
@@ -223,12 +222,6 @@
    "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
    "question": "Ron's and Frank's charge wording",
    "recommended": "CEMA 1979 s.170(2), because it was read"
-  },
-  {
-   "id": "P7",
-   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
-   "question": "The display on Saturday 10 November 1990",
-   "recommended": "keep until a 1990 local paper is read from the PC"
   }
  ],
  "story": "chosen and on paper (frame production/lane/story/frame/STORY-FRAME-2026-11-26.md; production/lane/story/paper/): item 10d's solvable leak and the story round of 2 Dec adopted; rounds 2 and 3 written into the story files, pending his yes (Q18); blind marks 7.90 (before round 2), 7.47 (round 2), 7.57 (round 3, aspects 7.91, pacing 6.67); his decision 43: no aspect under 7.0 on paper, the overall judged next in play; lead Frank Nowak",
@@ -240,7 +233,7 @@
   "9.13 browser build modules, data and test door"
  ],
  "rulings_to_revisit": [
-  "R23 week seven and the closes' codas (his decisions of 1 Dec) against story round 3's points P1 and P3; recommended accept with round 3 adopted; the ruling stands until he answers (C-565)"
+  "RV23 week seven (his decision of 1 Dec) and the closes' codas (the story round of 2 Dec's way of meeting it) against story round 3's points P1 and P3; recommended accept with round 3 adopted; the ruling stands until he answers (C-565). RV, not R, because R01 to R23 are the foundation's candidate rules"
  ],
  "answered": [
   {
@@ -402,6 +395,10 @@
   {
    "id": "boxing finding",
    "answer": "a boxing source against 'fists never kill alone': his decision 42 kept the rule (1.3.7) (run 10)"
+  },
+  {
+   "id": "P7",
+   "answer": "stands as recommended, his only if he disagrees: scene 10a keeps the display on Saturday 10 November (story round of 2 Dec) (run 10)"
   }
  ],
  "blocking": [
@@ -429,8 +426,7 @@
   "P1",
   "P2",
   "P3",
-  "P6",
-  "P7"
+  "P6"
  ],
  "rulings_to_revisit_open": [
   "R15",
@@ -440,15 +436,16 @@
   "R19",
   "R20",
   "R22",
-  "R23"
+  "RV23"
  ],
  "deciding_measuring_rows_run9": "Being seen solid on two games (KCD2 with notes 30 Nov, RDR2 24 Nov); chases on foot: Sleeping Dogs length solid with notes (median 66 s), L.A. Noire a lead; walk: GTA V cadence solid, RDR2 cadence a lead, step length about 0.78 m from real-world figures; crowd reactions a one-game lead (RDR2), the second game a failed capability; all pass on the order's finish line (advisor 417, 30 Nov 22:10).",
  "conflicts_open": [
   "C-565",
-  "C-566"
+  "C-566",
+  "C-567"
  ],
- "conflicts_note": "407 conflict lines (C-000a to C-566) by run 10's count; C-565 (story round 3 against his decisions of 1 Dec) and C-566 (the gun dial after a gun killing, for stage 3) are listed open, so 405 settled",
- "gaps_note": "752 lines under 'Gaps for the design proof', counted line by line in run 10 (run 9 reported 741; the same count on run 9's file gives 743); run 10 added 9 lines and marked 3 older gaps closed (3.2.5 Danby, the line format's condition, the writing lane's stage 1 texts but for 282 own lines)",
+ "conflicts_note": "408 conflict lines (C-000a to C-567) by run 10's count; C-565 (story round 3 against his decision of 1 Dec), C-566 (the gun dial after a gun killing, for stage 3) and C-567 (his decision 61 against canon's 'no real people', for the canon session) are open, so 405 settled",
+ "gaps_note": "755 lines under 'Gaps for the design proof', counted line by line in run 10 (run 9 reported 741; the same count on run 9's file gives 743); run 10 added 12 lines (one of them a closed note) and marked 3 older gaps closed (3.2.5 Danby, the line format's condition, the writing lane's stage 1 texts but for 282 own lines)",
  "his_decisions_39_to_63": "given 1 to 7 Dec (ADVISOR-COMMITMENTS.md); BLUEPRINT-12's second table; decision 43 replaced 7 Dec 17:26; checked against the parts they bind in run 10",
  "new_parts_run10": "27 parts the passes added since run 9, counted in run 10: CS-36 to CS-46, DRV-REP, 5.12.1 to 5.12.9, 6.11.1 to 6.11.6; none has a coverage.json row (COVERAGE-1.csv holds their stage 1 lines)",
  "coverage_json": "401 rows, every one present in the chapters (checked run 10)",
