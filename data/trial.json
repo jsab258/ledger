@@ -1,7 +1,0 @@
-{
- "clock": {"realSecondsPerGameHour": 120},
- "src": "production/lane/advisor/jobs/DRY-RUN-1.md item 1 (lane-2026-11): the dry run's trial file",
- "rows": [
-  {"id": "T0-trial-row", "value": 1990, "src": "production/lane/advisor/jobs/DRY-RUN-1.md item 1 (lane-2026-11): one data row with its src"}
- ]
-}

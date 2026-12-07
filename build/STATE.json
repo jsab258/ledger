@@ -1,6 +1,6 @@
 {
  "state": "running",
- "trial": "The dry run's trial (BUILD-METHOD 4.6, phase 0 item 11; production/lane/advisor/jobs/DRY-RUN-1.md). Refs: stage-1-trial, stage-1-trial-lease, stage-1-trial-wip/T0. Point heartbeat.py, lease.py and push.sh at them with LEDGER_BUILD_REF=stage-1-trial LEDGER_LEASE_REF=stage-1-trial-lease. The launch deletes every stage-1-trial ref and never builds on this state.",
+ "trial": "The dry run's trial (BUILD-METHOD 4.6, phase 0 item 11; production/lane/advisor/jobs/DRY-RUN-1.md). Refs: stage-1-trial, stage-1-trial-lease, stage-1-trial-wip/T0. Point heartbeat.py, lease.py and push.sh at them with LEDGER_BUILD_REF=stage-1-trial LEDGER_LEASE_REF=stage-1-trial-lease. The launch deletes every stage-1-trial ref and never builds on this state. Left for the advisor's two real heartbeat firings (DRY-RUN-1 item 5): the next firing's word is build on T0 (a fresh attempt from the red files), the one after is verify. In those firings: the builder's hook goes in the builder's own copy only (git config --worktree), the read-only guard's base is the merge-base of the step's branch with stage-1-trial, and the end-of-slice push is lease.py checkpoint T0 RUN, not push.sh of HEAD, once any checkpoint has been pushed (DRY-RUN-1.md).",
  "steps": [
   {
    "id": "T0",
@@ -12,22 +12,34 @@
    ],
    "mark": "first, builder",
    "block": "T0 The trial row. 0.0; 0.1 to 0.2 h; first, builder. Builds: one row in data/trial.json, id T0-trial-row, value 1990, its src naming DRY-RUN-1 item 1, and the file named in data/schemas.json (the game's own schemas) so the data validator holds it to a format; the file on the 120 s hour. Finish: test/oracles/T0 passes twice; the data validator over data/ shows no failure. Routes: none (two seeds). No Records line.",
-   "status": "green",
+   "status": "red",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 10,
-   "red_commit": "d9b16e2d135cdd986cc7f7f2e1e82d481fe0b010",
-   "green_commit": "the merge commit 'T0 green' on stage-1-trial (this commit)",
-   "verified_from": "stage-1-trial-wip/T0 at f770e8747"
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "red_commit": "d9b16e2d1 (the oracle; unchanged), with the builder's files removed again by the reset commit 'T0 reset for the advisor's two firings'",
+   "green_commit": null,
+   "verified_from": null,
+   "first_run": {
+    "status": "green",
+    "red_commit": "d9b16e2d135cdd986cc7f7f2e1e82d481fe0b010",
+    "green_commit": "the merge commit 'T0 green' on stage-1-trial (this commit)",
+    "attempts": 1,
+    "slices": 3,
+    "builder_minutes": 10,
+    "verified_from": "stage-1-trial-wip/T0 at f770e8747",
+    "green_merge": "84ecfe851",
+    "gate": "build/GATES/gate-T.json",
+    "review": "build/REVIEWS/review-1.json"
+   }
   }
  ],
  "gates": [
   {
    "n": "T",
    "after": "T0",
-   "state": "done",
-   "record": "build/GATES/gate-T.json"
+   "state": "not yet",
+   "record": null
   }
  ],
  "sessions": [
@@ -105,6 +117,15 @@
    "end": "2026-12-07T18:47:30+01:00",
    "minutes": 1,
    "what": "the two-hourly review, code only: two pieces read, both real, no findings"
+  },
+  {
+   "run": "dryrun-F10-advisor",
+   "role": "advisor",
+   "step": "T0",
+   "start": "2026-12-07T18:46:40+01:00",
+   "end": "2026-12-07T18:48:00+01:00",
+   "minutes": 1,
+   "what": "reset T0 to red for the advisor's two real heartbeat firings: the builder's files removed in one commit (no force-push), stage-1-trial-wip/T0 fast-forwarded to it"
   }
  ],
  "unclean_stops": [
@@ -132,21 +153,11 @@
  "reviews": [
   {
    "at_builder_minutes": -120,
-   "note": "trial only: one step cannot reach 120 builder minutes, so the review falls due at T0's first green"
-  },
-  {
-   "at_builder_minutes": 10,
-   "record": "build/REVIEWS/review-1.json",
-   "findings": 0
+   "note": "trial only, as at the start: the review falls due at T0's next green"
   }
  ],
  "failure_events": [],
- "progress": [
-  {
-   "at": "2026-12-07T18:45:00+01:00",
-   "step": "T0"
-  }
- ],
+ "progress": [],
  "side_list": [],
  "harness_due": [],
  "lab_notes": {},
