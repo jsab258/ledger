@@ -1,8 +1,8 @@
 {
- "run": "dryrun-F7-gate",
- "role": "gate",
- "step": "T",
- "claimed": "2026-12-07T17:45:13+00:00",
- "refreshed": "2026-12-07T17:45:52+00:00",
- "state": "stopped"
+ "run": "dryrun-F8-review",
+ "role": "review",
+ "step": "T0",
+ "claimed": "2026-12-07T17:46:05+00:00",
+ "refreshed": "2026-12-07T17:46:05+00:00",
+ "state": "claimed"
 }
