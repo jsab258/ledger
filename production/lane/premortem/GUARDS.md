@@ -169,3 +169,62 @@ Checked 30 Nov from 14:15 Swiss time against lane-2026-11 and wip, every LEDGER 
 | N27 One route assumed | To add: lens 12 in briefs | Adv | none | 1 Dec |
 | N28 Lessons written late | Partial: the notebook rule of 26 Nov. To add: a same-day check at the 21:00 backstop | Adv | partial | 1 Dec |
 | N31 Keeper and efficiency review idle 25 to 30 Nov | Both updated 30 Nov 13:10 and enabled; next runs 30 Nov 19:40 and 1 Dec 10:23. To add: confirm both ran | Adv | set | 1 Dec |
+
+## Update of 7 Dec 2026 (weekly pre-mortem, PREMORTEM-2026-12-07.md)
+
+Checked 7 Dec from 14:15 Swiss time against lane-2026-11 and wip, every LEDGER scheduled task's stored prompt, the newest 80 reports rows and 40 advisor rows (to the order of 7 Dec). States as in the key above. A fresh Opus checker verified the states below.
+
+### Last week's ways (N1 to N31)
+
+| Way | Change since 30 Nov | State | Date |
+|---|---|---|---|
+| N1 Dropped one-shot tasks | No longer among the enabled tasks (fired or removed; effect not verified) | fixed | done |
+| N2 Dates against hours | Re-forecast of 7 Dec (release about 2029) written to the release doc; not on his page; now way D1 | partial | today |
+| N3 Lenses never reach the work | Not set: no lens in STAGE-1-PROMPT, BUILD-METHOD, FINISH-1, the heartbeat or the job runner; he caught it himself 6 Dec; now D4 | none | before A1 |
+| N4 No launcher for stage 1 | The build heartbeat (hourly :42, created 7 Dec) runs groundwork, then stage 1; PHASE0-GO.md written 14:20 7 Dec, first slice 14:42 | set | first slice today |
+| N5 Go on weak checkers | Calibration set of five commits (BUILD-METHOD 4.12); no catch-rate floor; now D7 | partial | gate 1 |
+| N6 Rulings unrecorded | Canon and RULINGS brought up 7 Dec; his 2 to 6 Dec picks still missing; RULINGS at its cap (4,899 words); now D3 | partial | before A1 |
+| N7 Design never closes | His ruling: no freeze date; design closed 1 Dec at his pick | his | done |
+| N8 Fun, look, sound in finish lines | Look ruling in the prompt; his 2 Dec "bright spells more often" cited there (as decision 46) but RULINGS still says "rare short" and outranks it; fun in no finish line; now D3, D8 | partial | gate 1 |
+| N9 AAA half last | His ruling 30 Nov 23:19 (no weekly Unreal test); revisit with D1 | his | with question 1 |
+| N10 Story gate | Replaced by his bar of 2 Dec (8.5 overall, no aspect under 7.0) | his | done |
+| N11 Wrong kind of source | 1 of 499 parts measured; first values marked | partial | C4 |
+| N12 Words unowned | The writing lane (his pick 30 Nov 23:03): stage 1 lines written | fixed | done |
+| N13 His tap and his desktop | Hourly chain replaced by the advisor's updates; heartbeat in the cloud; re-forecast chain still on his desktop | partial | 14 Dec |
+| N14 Untested limits | The FPS code was read by another chat after "unreadable"; lens 9 still in no brief | partial | before A1 |
+| N15 GTA VI cannot reach the design | His play notes still waiting (item 9) | partial | next catalogue pass |
+| N16 Stop lines disagree | Still 75% (heartbeat projection), 80% (HOURLY-TASK), 85% (RULINGS-ENFORCED) | none | today |
+| N17 Two writers on the blueprint | Keeper paused by his choice | his | done |
+| N18 Ticks too fast | Verifier role and gates in BUILD-METHOD | set | gate 1 |
+| N19 Frank Stathers | Kept (advisor 420) | fixed | done |
+| N20 Existing work set aside | A4a builds Quay Street from data/map.json | set | A4a |
+| N21 Credit lapsing | n07-3 spends it, due Fri 11 Dec, the lapse day | partial | Tue 8 Dec |
+| N22 Voices deferred | No speech scan; now D14 | none | 11 Dec |
+| N23 Per-job pace stop | Superseded by his rulings of 30 Nov and 1 Dec (full pace, stop at 85%) | his | done |
+| N24 23 Nov guard texts | Not set or dropped | none | 14 Dec |
+| N25 Scope cost line | None; rows 464 to 516 this week; now D13 | none | today |
+| N26, N27 Lenses 11, 12 in briefs | None; part of D4 | none | before A1 |
+| N28 Lessons late | RECIPE lines same day; register lost on 6 Dec reset | partial | daily |
+| N29, N31 Efficiency review, keeper | Paused during the build by his choice (4 Dec) | his | first pause |
+| N30 Shared allowance | Advisor 411: readings are account-wide | partial | in force |
+
+### Ways added 7 Dec (D numbers match the merged table's rows)
+
+| Way | Guard (in place, or to add) | Owner | State | Date |
+|---|---|---|---|---|
+| D1 Release 2029 against the late-2027 ruling | To add: release forecast on his page; his question 1; the ruling marked to revisit | Adv; His | none | today |
+| D2 Build share below the forecast's 85 | To add: forecast on the share the order allots; his question 2 | Adv; His | none | today |
+| D3 Stale rulings outrank his decisions | To add: one pointer line to BLUEPRINT-12 39 to 59 in RULINGS within its cap (moving check-enforced lines out to make room) | Adv | none | before A1 |
+| D4 Lenses not in the work | To add: a short lens card (lenses 2, 9, 10, 13, 21, 22, 23) in the heartbeat's role briefs and the job runner | Adv | none | before A1 |
+| D5 One fragile store | Partial: the 6 Dec rule to commit returns. To add: each register line names its commit; a daily check | Adv | partial | daily |
+| D6 Design moves after the freeze | The go was written 14:20 with story round 2 still running; the gap sweep was folded in at 14:16. To add: stage 1 scenes the round changes re-enter FINISH-1 before A1, or the round is confined to stages 2 and 3 | Adv | none | before A1 |
+| D7 Checkers catch a third | To add: a planted-fault round on the phase 0 harness, catch-rate floor for an automatic go | Cld | partial | gate 1 |
+| D8 Fun unmeasured | To add: experience bots on the PC this week | Bld | none | 14 Dec |
+| D9 His hands | To add: twins and scouts as cloud jobs; every hand task with a time on his page | Adv | none | 14 Dec |
+| D10 Blind tests broken by account 2 | Partial: readers move to fresh main helpers. To add: twins too | Adv | partial | gate 1 |
+| D11 Pushes blocked; split stops; stale CLAUDE.md | To add: order of 7 Dec saved on wip; one stop line; one CLAUDE.md | Bld; Adv | none | today |
+| D12 No watchdog; readings only by hand | His reading of 14:17 (8%) posted by the advisor. To add: a daily check of every task's last run and the newest reading | Cld | partial | 14 Dec |
+| D13 Scope growth unpriced | To add: hours and weeks beside each addition before his yes | Adv | none | today |
+| D14 AAA dead ends unresearched | To add: research jobs on voices, motion routes on his AMD card, clothes and hair; an owner for the 1 Feb check | Cld; Adv | none | 1 Feb |
+| D15 Credit lapses | n07-3, due on the lapse day. To add: start Tue 8 Dec, expiry date checked | Bld | partial | 8 Dec |
+| D16 to D46 | As in PREMORTEM-2026-12-07.md's merged table: guard today and cheapest guard per row | as listed | as listed | 14 Dec |
