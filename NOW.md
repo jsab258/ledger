@@ -14,7 +14,7 @@ GOAL (to Mon 14 Dec 13:00): his order of 7 December (production/orders/2026-12-0
 - [x] 427, 428, 429, 430, 431 acted on and acked (DECISIONS 7 Dec).
 - [ ] Waiting list: production/orders/2026-12-07.md section 4.
 
-STATE (7 Dec 18:30): stage 1's build runs in the advisor's cloud; the builder's share is the six items above.
+STATE (7 Dec 19:12): stage 1's build runs in the advisor's cloud; the builder's share is the six items above. n07-3 fists: F1 on three games, F5 one game, F6 two; guns: G6 live reload read (GTA IV).
 
 ## Handovers
 

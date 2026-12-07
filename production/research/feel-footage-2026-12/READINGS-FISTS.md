@@ -49,7 +49,7 @@ Clip: https://www.youtube.com/watch?v=JRpfOfqLDNw "GTA V - Franklin vs. Ballas (
 
 ## Sleeping Dogs, container-yard crowd fight (Pauleh)
 
-Clip: https://www.youtube.com/watch?v=bPF0IZgr5nI "Sleeping Dogs Melee Combat" (Pauleh, 947 s, 1080p at 30 fps from the player's format list; dark yard, close and swinging camera). Read 7 Dec 2026, 18:48-19:00. Method as the IGN clip: red scan every 0.5 s over 400-945 s, then every frame over the strongest rows. Evidence in F:/LedgerTools/game-inputs/footage/bPF0IZgr5nI/.
+Clip: https://www.youtube.com/watch?v=bPF0IZgr5nI "Sleeping Dogs Melee Combat" (Pauleh, 947 s, 1080p at 30 fps from the player's format list; dark yard, close and swinging camera). Read 7 Dec 2026, 18:48-18:54. Method as the IGN clip: red scan every 0.5 s over 400-945 s, then every frame over the strongest rows. Evidence in F:/LedgerTools/game-inputs/footage/bPF0IZgr5nI/.
 
 - **F5, a third warning, lead:** an attacker is outlined red from 709.40 or earlier (the camera does not show him at 709.30) to 709.90, and the outline is gone at 709.93 as his arm swings (sheet 709.300-710.400): **at least 0.5 s of warning**, agreeing with the IGN clip's 0.43 and 0.55 s. 633.00 s is a single red frame (a flash, not a warning); 569.4-572.4 is a low steady count (red objects in the yard), not read.
 - F7 (how many swing at once), not read: the scan counts red pixels and cannot tell one outline from two. Ten or so warning moments over 545 s of crowd fighting, none seen overlapping on the two sheets looked at: a hint that one man swings at a time, no more.

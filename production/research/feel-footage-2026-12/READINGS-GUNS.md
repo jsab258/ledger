@@ -32,6 +32,21 @@ Clip: https://www.youtube.com/watch?v=Rm_L4CUm_A0 "Sawed off shotgun and LeMat r
 - **G5 sawn-off, lead:** both barrels in 0.37 s (the maker's figure). GTA Online's double barrel "55 RPM observed" (gta.wiki, GUNS-SOURCES) is a cycle with reloads, about 1.1 s a shot: a different measure, not a second reading of the same thing.
 - Tries on reading RDR2's sawn-off reload (G6): 2 (Saint Denis, two guns in first person; this clip, cut). No third on RDR2 sawn-off footage; G6's next reading is GTA IV The Lost and Damned (nLSCCCPvf2A), another game's row.
 
+## GTA IV The Lost and Damned, sawn-off shotgun demonstration
+
+Clip: https://www.youtube.com/watch?v=U_Ugcts2INQ "Sawn off shotgun TLaD" (whoeveriam0iam14222, 35 s, 1080p at 30 fps from the player's format list; the picture repeats frames, so the game's own rate is lower, about 15-20 fps, unverified: about 50 ms a step). Third person, daylight, one gun; a camera change at about 17 s to a close view, likely the game's replay editor (its speed taken as normal, unverified). Read 7 Dec 2026, 18:57-19:01. Evidence in F:/LedgerTools/game-inputs/footage/U_Ugcts2INQ/.
+
+- **G6, reload (two shells), lead:** the gun is level to 18.833, starts down at 18.900, the barrels drop open at about 18.97 (sheet 18.633-20.967); a hand fetches and loads shells 19.67-20.33; the gun is still open at 20.766, closing at 20.833-20.900 and level at 20.966 (sheet 18.000-21.666). **About 2.1 s from leaving aim to back at aim, about 1.9 s open, as filmed.** **Set aside as a figure (19:06):** the same reload in live play below takes about 0.9 s, and this film's many repeated frames fit a half-speed replay; halved it would be about 1.05 s, agreeing with the live reading. Speed unverified: this clip gives no reload time on its own.
+- Shots: a frame-change scan over the muzzle (0.2-16.8 s) found two shots, 2.90 and 14.03 s, far apart; no two-shot gap (G5) in this clip.
+
+## GTA IV The Lost and Damned, sawn-off only, live play
+
+Clip: https://www.youtube.com/watch?v=FOFZ-n1Uj6Q "GTA IV TLaD: 6 stars (Sawed off only)" (Knyaz Iaroslav, 202 s, 1080p at 60 fps from the player's format list; about 40% of frames repeat in a 1/60 s scan, so the game ran below 60, unverified; uncut on the coarse sheet, over-the-shoulder camera, daylight streets). Read 7 Dec 2026, 19:02-19:06. Evidence in F:/LedgerTools/game-inputs/footage/FOFZ-n1Uj6Q/.
+
+- **G6, reload in a fight, lead:** after the shot at 90.72 s the gun is at the chest to 91.47, broken open and pointing down 91.60-92.13, coming up at 92.27, aimed 92.40-92.53, firing at 92.67 (sheet 91.200-92.666 at 1/7.5 s): **about 0.8-0.9 s from leaving aim to aimed again, about 1.95 s shot to shot with the reload between.** One reload read; GTA IV only.
+- **G5, shot to shot, lead with a fault named:** a 1/60 s bright-pixel scan over the gun (86.4-93.0 s) found four flashes, 86.60, 88.78, 90.72 and 92.67 s: 1.9-2.2 s apart, each gap holding a lowered gun or a run (sheets 86.750-88.584 and 88.767-92.433). The gap is the player's pace with a reload in it, not the gun's fastest double.
+- **G5, the two barrels, lead (read 19:07-19:10):** the same scan at 1/30 s over 100-118.8 s (stopped there) found flash pairs; on the sheet 102.700-106.333 shots at 102.867 and 103.700 s with the gun held at aim between (103.20-103.53): **about 0.83 s from the first barrel to the second** in this player's hands, then 1.83 s to the next shot at 105.533 with the reload between. The pair at 105.53/106.33 is not a pair: no flash at the muzzle at 106.333. One pair, one player, one game: the gun's fastest possible double is not shown, only that this player took 0.83 s. Beside the RDR Online maker's overlay (2 shots in 0.37 s), GTA IV's live pace is more than twice as slow.
+
 ## Still to read
 
 Draw (G1) and aim settle (G2) need a clip that shows the button or the moment the gun leaves the holster; reload (G6), the empty click (G7), hit reactions (G8). Second games: RDR2 (the Cattleman showcase -bPqec0Wkzw is 30 fps, first person and night in its shooting part: poor), Sleeping Dogs, GTA IV. Fists: FISTS-SOURCES-2026-12-07.md's clips, Sleeping Dogs' 60 fps one first.
