@@ -50,6 +50,8 @@ Clip: https://www.youtube.com/watch?v=JRpfOfqLDNw "GTA V - Franklin vs. Ballas (
 - **F6, knock-down, lead:** the struck man folds at 13.52, is tipping over at 13.60 and lies flat at 14.24 (sheet 13.600-15.360): **about 0.8 s from contact to flat on the ground**. He is still lying at 28.5 s (sheet 12.000-28.500), over 14 s later, and is not seen to rise in the clip: this man, knocked down by one blow, stays down (out of the fight).
 - **F6, a second knock-down, lead (read 19:12):** another man is struck at about 19.1-19.2 s, is falling back at 19.4 and on the ground at 19.6 (**about 0.4-0.5 s, contact to ground**); he props on an elbow at 19.8-20.2 and is on hands and knees by 20.4, **starting up about 0.8 s after landing**, when Franklin strikes him again (sheet 18.800-21.000). So GTA V does not keep every felled man down: the first stayed down, the second began to rise at once.
 
+- **F3, a single-blow reel: none readable (7 Dec 21:50):** sheets 63.6-67.6 s at 1/5 s: from 65.42 the picture cuts between views every 0.2-0.6 s (the game's cinematic camera or the upload's edit) and each blow on the standing man runs into Franklin's next or a clinch; no struck man returns to guard in one view. A second game's single-blow reel is still unread (tried: RDR2 field fight, this clip).
+
 ## Sleeping Dogs, container-yard crowd fight (Pauleh)
 
 Clip: https://www.youtube.com/watch?v=bPF0IZgr5nI "Sleeping Dogs Melee Combat" (Pauleh, 947 s, 1080p at 30 fps from the player's format list; dark yard, close and swinging camera). Read 7 Dec 2026, 18:48-18:54. Method as the IGN clip: red scan every 0.5 s over 400-945 s, then every frame over the strongest rows. Evidence in F:/LedgerTools/game-inputs/footage/bPF0IZgr5nI/.
