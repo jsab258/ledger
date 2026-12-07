@@ -61,7 +61,7 @@ Three rules apply to every header, and are not repeated in each:
 - Frank never comes: this replaces the unbanked tin. She washes what she judges safe and writes it the way the first night's line was written, so the habit is set by her pen; the red book is not seen.
 - Sheila gone: Pauline counts at half the wash; no red book; "Same as your first night?" is not asked.
 - Routes: present (ghost, never come; talker, the same as the first night; schemer, change it, or the cocoa tin).
-- Story round 2 (7 December 2026, the consistency check): S19, S21b and 08a need the first question's four at the count. The money is on the counter at the evening change, seen by Kevin, by Terry Hodgson in for car one's night, and by Pauline at the radio until six; Terry takes car one out and Pauline goes at six before Sheila turns the book round, so the red book is still seen by Sheila and Frank alone. The scene names neither Terry nor Pauline: their staging is owed.
+- Story round 2 (7 December 2026, the consistency check): S19, S21b and 08a need the first question's four at the count. The money is on the counter at the evening change, seen by Kevin, by Terry Hodgson in for car one's night, and by Pauline at the radio until six; Terry takes car one out and Pauline goes at six before Sheila turns the book round, so the red book is still seen by Sheila and Frank alone. The Frank-written text now stages both, with their lines, after Kevin's first exit (fix pass, 7 December 2026).
 
 ## L10 The Landing (Frank-written)
 - Item 10d: the tea things are played as scene 10a before the night (the plan the player lays sets the way in and who brings the car); the morning after, scene 10b plays Danny's gain at the counter.
@@ -167,7 +167,7 @@ Three rules apply to every header, and are not repeated in each:
 
 ### 09a The chapel yard (S19b)
 - Ready when: S14 played; Frank goes up, alone or walked up by Ron; week 3 to Remembrance Sunday.
-- Variants: Danny dead or gone: the grave alone. Not gone up by Remembrance Sunday: it lapses.
+- Variants: Danny dead or gone: the grave alone. Not gone up by Remembrance Sunday: it lapses. By scene 06's answer about the letter (told or shown: he asks of the man; lied to: a second lie, and the page gives away both).
 - Routes: talker (three lines); ghost (stand, the button); schemer (none needed).
 
 ### 12a The driver's seat (S33b)

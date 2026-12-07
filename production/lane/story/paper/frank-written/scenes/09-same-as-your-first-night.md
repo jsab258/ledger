@@ -2,7 +2,7 @@
 
 - Where it sits: Act IIa, week three: the first wash. The line from week one comes back as the firm's habit, and the player sees the red book.
 - What wakes it: for the first time there is money in the tin that no fare explains (the first round's first collection, a run's cut, a front's share); it is evening; Sheila is cashing up; Frank is at the counter.
-- Who must be present: Sheila Dunn. Ron Kirby, on the door, seen through the glass. Kevin Needham, at the evening change, for one line. Fallback: none. If the player keeps away, the money sits in the tin unbanked and Sheila asks on each evening that follows.
+- Who must be present: Sheila Dunn. Ron Kirby, on the door, seen through the glass. Kevin Needham, at the evening change, for one line. Terry Hodgson, in for car one's night, and Pauline Kitching, going off at six: both see the money on the counter, and both are gone before the book is turned round. Fallback: none. If the player keeps away, the money sits in the tin unbanked and Sheila asks on each evening that follows.
 
 Frank is trying to get thirty-five pounds of night money turned into fares. He will give up the say over whose name stands beside it, which he did not know was his to give, and find out that for three weeks every night of his firm has been carried by somebody else.
 
@@ -31,6 +31,16 @@ FRANK (if the player wants it): Forty-two miles is the top road five times, Mr N
 KEVIN: Up the hill, Mr Nowak. And down it.
 
 He goes out past Ron, and says goodnight to him, and not to anybody else.
+
+Terry Hodgson has been stood at the flap with his flask under his arm, in for car one's night. He takes her key off the hook while it is still swinging and pencils his reading on the sheet under Kevin's. His eye goes once to the folded notes beside the tin, and comes away.
+
+PAULINE (on her feet at the set, coat on, to the air): All cars, I'm away. Mrs Dunn has the phone. Mind your language. (She sees the second pile.) Somebody's had a better day than me. (To Terry.) You've Fairview at half past, and she'll want a hand with the step.
+
+TERRY: Aye.
+
+PAULINE (at the door, bag on her arm, to Sheila): I've seen nothing. I've a bus.
+
+Terry holds the door for her and goes out after her. Car one starts on the rank.
 
 Sheila bags the last of the fares, cranks the machine, pins the slip. Then she looks at the second pile for a while without touching it.
 
@@ -156,7 +166,7 @@ SHEILA: Sunday I'll read you the week. I always do it Sundays.
 
 ## What the town remembers
 
-- Nobody saw this but Sheila. Ron, through the glass, saw the two of them at the counter over a book for longer than cashing up takes, and asks nothing.
+- The money on the counter was seen by Kevin, Terry and Pauline at the change, and the Day book holds who was there (S19, S21b). The red book was seen by nobody but Sheila. Ron, through the glass, saw the two of them at the counter over a book for longer than cashing up takes, and asks nothing.
 - Kevin knew the first night's line by sight, and said of it, in front of the owner, that no car moved for it. In week five DS Ellis says the same words at the search (scene 13), and only one man on the Hook ever put them that way (the story round of December 2026: the turn's clue made something the player has heard).
 - On Sunday Sheila reads the week back across the counter, as she said, and from this week she says the third column too: "Monday, the landing, Ron. Wednesday, the round, Ron. Friday, the gate, you." It is the only score the game ever shows him, and it is read aloud once a week by a woman with a pen.
 - The line he read tonight is the line DS Ellis reads aloud in week five. The player has now seen it a second time, and knows there is a truer book than the one on the counter, and whose handbag it lives in.
