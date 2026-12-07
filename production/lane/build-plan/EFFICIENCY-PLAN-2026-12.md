@@ -1,46 +1,38 @@
-# Efficiency plan for a release by the end of 2027 (draft, 7 December 2026)
+# Efficiency plan for his timeline (version 2, 7 December 2026)
 
-His ruling of 7 Dec: the end of 2027 stands, 2028 is too late; the way of working and efficiency adjust first, scope is the last resort; too early to plan the whole game in detail. This plan says what has to change, by how much, who does it and how it is measured. Every number below is a first value on assumed rates until the build measures its own (BUILD-METHOD 4.7); the first measured figures come at A2 to A4 and at the first full story (C4).
+His rulings of 7 Dec: release by the end of 2027, 2028 too late; the way of working and efficiency adjust first, scope last; detail planned stage by stage (16:1x). Then at 16:16: "we have a full year for UE. prototype will be done by eoy": the browser prototype by 31 December 2026, all of 2027 for Unreal. Version 1 of this plan aimed at mid-2027 and failed its fresh review (REVIEW-EFFICIENCY-PLAN-2026-12-07.md, nine findings); this version takes his new target and the review's fixes. One unit throughout: points of the weekly allowance (100 a week, all work stops at 85). Every cost is a prior from BUILD-METHOD 4.7 until the build measures its own (A2 to A4 this week, C4, gate 1).
 
-## Where it stands
+## What the target needs
 
-- Stage 1 is very roughly 620 to 1,780 points of allowance, about 1,100 in the middle (BUILD-METHOD 4.7), with stages 2 and 3 about 1.7 times stage 1 together (re-forecast of 7 Dec).
-- The build gets about half of each week, not the 85 points the method assumed: this week's order gives cloud work about 65% and the PC builder 16%, and the advisor's own work, the story rounds, the weekly tasks and his other projects come out of the 65%.
-- At that share: stage 1 about 22 calendar weeks, the browser prototype about early 2028, and the Unreal half (the 5 Nov plan's 46 to 61 weeks of allowance for the work that does not carry over) after it. That does not reach the end of 2027.
+| Piece | Points (prior) | Source |
+|---|---|---|
+| Phase 0, the groundwork (2 of its 10 items done) | about 50 to 200 left of 67 to 244 | BUILD-METHOD 4.7 |
+| Stage 1 | 620 to 1,780 | BUILD-METHOD 4.7 |
+| Stages 2 and 3 | about 1.7 times stage 1: 1,050 to 3,000 | release plan doc, re-forecast of 7 Dec (24 weeks against 14, from the stages' build hours) |
+| The whole browser prototype | about 1,700 to 5,000 | sum |
 
-## The goal, top down
+## What there is before 31 December
 
-Goal: a full release by the end of 2027. Needed: about 2.5 times the build's present pace on the browser prototype, and the Unreal half costed and started by mid-2027 at about half its old estimate.
+- About 3.4 weeks from today's reset (to 14 Dec, 21 Dec, 28 Dec, and 28 to 31 Dec), so at most about 290 points for everything on the account.
+- Other users each week, estimated (none measured, since readings are account-wide): the advisor 10 to 15, the PC builder 10 to 16 (this week's order), the weekly tasks 3 to 5, the hidden twins now on this account a few at each gate, his other projects unknown. The build therefore has about 40 to 55 a week, 140 to 190 by 31 December.
 
-### Objective 1. The build gets about three quarters of each week (from about half)
+On the priors the prototype by 31 December is out of reach by about ten times, and even stage 1 by about four times. It holds only if the measured costs come in far below the priors' low end, which this week's first steps will show.
 
-- No more paper design rounds after story round 3; later stages are designed only when each comes (his ruling). The story is judged next in play.
-- Every job gets one fresh checker, not writer, checker and re-checker chains; the advisor spawns fewer helpers and reads less into its own session.
-- The weekly pre-mortem runs one blind pass and its checker instead of three passes and a checker (his task; changing it needs his word).
-- The PC builder's share goes only to what feeds the build (voices, readings, the PC side of 4.13) or to costing the Unreal half (Objective 3).
-- Measure: the build's points over all LEDGER points each week, from the readings and the build's logged session hours. Target 75%.
+## Levers inside the rules (efficiency first)
 
-### Objective 2. Each green share costs about 40% less
+1. The build's share of the week up, by budgeting every other user: the advisor's own work at most 10 a week (no design for stages 2 and 3 until each comes, one fresh checker per job); the PC builder's items in Monday's order only where they feed the build (his order rule of 19 Nov). Realistic gain: from about 45 to about 60 a week.
+2. Cost per green share down by about 20 to 35%: the overhead multiplier (all the build's points over the builder's, never under 1.0) from the prior 1.6 towards 1.3, by reusing oracles and drivers across stories; and Opus on the volume steps if the A2 and A3 trial says so (his yes of 2 and 4 Dec: the trial decides volume steps only). Unknown until A4.
+3. Together about 1.6 to 1.9 times today's pace: stage 1 about 8 to 25 weeks, still not 31 December.
 
-- The overhead multiplier (verifier, reviewer, gates, idle firings over the builder's own points) from the prior 1.6 towards 0.8: oracles and drivers reused across stories; one review per gate, not per step; idle firings that start no model (the prompt hook, BUILD-METHOD 4.6).
-- Opus builds the volume steps from the A2 and A3 trial on, and the first steps too wherever the trial shows a tie (a gap under a third).
-- Each role reads only its own part of the stage 1 prompt (about 49 KB today, read by every session).
-- Measure: points per green share and the multiplier, after A4, C4 and each gate. Target: the multiplier under 1.0 by gate 1; points per share at or under the prior's middle (5.6).
+## Levers outside efficiency (his to decide)
 
-### Objective 3. The Unreal half costed now and started early
+4. More capacity. His second account runs build sessions itself on the repository (a one-time GitHub connection on that account, then no ferrying; it adds that account's weekly allowance, whose size his plan sets); or a larger plan (money). The only lever big enough on its own (pre-mortem question 2).
+5. A smaller prototype, not a smaller game. The prototype is a tool for proving systems and story before Unreal; it could stop at stage 1 (the opening weeks, the core systems, the labs), with stages 2 and 3's systems proven in Unreal during 2027. The game's scope stays whole (his rule: scope last).
 
-- One costing page for the browser-to-Unreal route (pre-mortem way 21) and research on its four dead ends (voices for the cast, motion on his AMD card, faces and clothes, hair), by cloud jobs in December and January, before his 1 February check.
-- One named person end to end in Unreal on his PC, measured, from January, using the idle graphics card in parallel with the browser build. This changes his ruling of 30 Nov (no weekly Unreal test, the AAA half last) and goes to him as a keep-or-change question.
-- Measure: the Unreal half's estimate in weeks of allowance from the costing page and the one-person sample. Target: about 25 weeks of the build's share, so that it fits from mid-2027.
+## Kept as he ruled
 
-### Objective 4. Scope stays whole until the numbers say otherwise
-
-- Scope is his last resort. If the first measured costs (A4, C4, gate 1) and the Unreal costing still miss the line, the scope question goes to him with priced options, the docks first by his ruling of 28 Oct.
-
-## The arithmetic
-
-Objective 1 makes each calendar week about 1.5 times as productive; Objective 2 cuts the points needed to about 0.6 of today's. Together about 2.5 times: stage 1 about 9 calendar weeks instead of about 22, the browser prototype about mid-2027 instead of early 2028. That leaves about six months for the improvement rounds and the Unreal half, which fits only if Objective 3 brings the Unreal half to about 25 weeks of share and it starts before the prototype ends.
+The story bar (8.5, no aspect under 7.0; round 3 and a re-score running by his pick); the fresh checks every two hours (RULINGS 25 Nov); the 1 February check (RULINGS 5 to 6 Nov), which will rest on A4 and perhaps C4 only; the weekly pre-mortem as it is (one pass found 18 of this week's 46 ways alone).
 
 ## Weekly measure (on the tracker)
 
-The build's share of the week; points per green share; the multiplier; weeks ahead or behind the end-2027 line. Each Monday's order is built against these numbers, and any week behind by more than two names the lever that slipped.
+Points the build had that week (its logged session hours against the readings, an estimate until a reading is marked build only); points per green share; the multiplier; the prototype's date at the measured pace against 31 December.
