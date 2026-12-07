@@ -3429,3 +3429,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.6 h.
 - Failed: the commit guard refused audio outside its places (a new place added with its reason); Perth's import needs pkg_resources (a stand-in for its one call, nothing installed); two notebook headings this evening were typed without reading the clock (corrected).
 - Evidence: tests/pc-media/RESULT-TEST.json; tools/pc_media.py.
+
+### 2026-12-07 21:42, timing a held (charged) attack from a tutorial clip (GENRE)
+- Made: one reading of a charged heavy blow's timing in an action game, from a public tutorial video.
+- Method: pick a clip where the game's own prompts name each move on screen, so the move is known, not guessed; find the true frame rate first (mid-frame seeks at half the upload's frame step: alternating change and repeat means half the rate); use the game's charge cue (a glow) as the visible start; split the time into the player's hold and release to contact, since only the second part belongs to the game.
+- Tools: the built-in browser, a contact-sheet script with a crop (csheet), a frame-difference test.
+- Target and check: fight.heavy_lands_s's footage basis; one clear blow (glow to contact about 0.77-0.80 s, release to contact 0.10-0.15 s); a second blow rejected because overlapping figures hid whose cue it was.
+- Cost: about 0.2 h.
+- Failed: a whole-frame sheet at 400 px cells could not read the prompt text (a full-width crop of one frame did); prompts sit mid-left, not top-left.
+- Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md; F:/LedgerTools/game-inputs/footage/UvXYFveO6cY/.

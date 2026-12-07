@@ -73,6 +73,15 @@ Clip: https://www.youtube.com/watch?v=TJeDZyIeB30 "Kingdom Come Deliverance 2: U
 - **F2 hit-stop, lead (read 7 Dec 20:27-20:30, mid-frame seeks at 1/60 s, whole frame at 320 x 180):** 142.025-142.792 s round the first blow (arrival 142.158): 47 steps, none repeated. 180.325-181.092 s round the second (arrival 180.467): one repeated frame, at 180.858, where the player's counter reaches the man (sheet 180.708-181.075 every 2 frames, evidence 180.708-181.075-counter-sheet.jpg in F:/LedgerTools/game-inputs/footage/TJeDZyIeB30/). A one-frame hold at contact or a dropped capture frame; one instance cannot tell which. No whole-screen hold of two frames or more.
 - The cue runs to the blow's arrival; where inside it a master strike is accepted is not visible from outside (the game's own window, not measured).
 
+## Sleeping Dogs, basic combat guide (Gamers Heroes, PC)
+
+Clip: https://www.youtube.com/watch?v=UvXYFveO6cY "Sleeping Dogs Basic Combat Guide" (Gamers Heroes, 254 s, 1920x1080). Read 7 Dec 2026 about 21:45. The game's own tutorial prompts are on screen ("Perform a light strike combo" at 48 s, "Perform a charge knee strike" at 68 s), so what each blow is, is named, not guessed.
+
+- **True frame rate 30 fps:** mid-frame seeks at 1/60 s over 68.0-68.5 s alternate change and repeat (diffs about 3-12 then 0.1-0.5 of 255), so one frame is 33 ms.
+- **F1, a charged heavy blow (the charge knee strike, done from a hold), lead:** sheets at 1/30 s, cropped (evidence in F:/LedgerTools/game-inputs/footage/UvXYFveO6cY/). Wei holds the man from 67.27; the charge's green glow at his feet first shows at 67.467 and lasts to about 68.10-68.13; the knee rises from 68.13 and meets the man at about 68.23-68.27 (a red flash, the man folding), and he falls by 68.77. **Glow start to contact about 0.77-0.80 s; release to contact about 0.10-0.15 s.** The charge's length is the player's hold, so 0.77 s is one player's hold, not the game's minimum; only the release-to-contact part is the game's own.
+- A second charge at about 70.85-71.85 s (about 1.0 s glow to contact) is not counted: three men overlap and whose feet glow cannot be told.
+- What it adds: a charged heavy exists in an action game with a visible wind-up, its blow arriving about 0.1-0.15 s after release, as fast as any straight; one game, one blow: a lead.
+
 ## Where the fist readings stand (7 Dec, 19:34)
 
 - **F1 start to contact: about 0.2-0.27 s in four games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24; The Last of Us Part II about 0.24-0.27 counted from the draw-back, 7 Dec 19:27). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
