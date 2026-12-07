@@ -377,6 +377,7 @@ Each part has How it works, Standard, Test, Source and Status, as the blueprint 
 - Test: B: the simulator counts arms out, legs out, dropped weapons and face marks per fight, and has the knife and gun tables by zone (results.json: knife_by_zone, guns). Against a knife man, an unarmed careful Frank cannot break the knife arm with fists; he takes it by the grab (disarms 0.19 a fight) and wins 48%, and his own forearm is cut out of use in 28% and his face marked in 44%. With a bat aimed at the knife arm he breaks it in 24% of fights and wins 77%. When Frank holds the knife, the other man's face is marked in 35% of fights.
 - Source: his question of 10:52 ("what happens if I stab or shoot someone in the arm vs face or chest?"); RESEARCH.md (stab lethality bands); rev1-work/RESEARCH-WOUNDS.md (Swedish and Stockholm gunshot series: head and chest wounds carry most deaths, limbs few; per-region percentages and shotgun range classes not reached from the cloud, to read from the PC); RT-10 and Y1.5.
 - Status: designed; the gun and arm and leg figures are judgement inside the research's direction.
+- His decision 42 (2 Dec 2026; BLUEPRINT-12): a boxing source (PubMed 8914149; reviews/SOURCES-READ-2026-12.md) argued blows alone can kill; he kept 'fists knock a man out and never kill alone' as it is, so this part's fist rows stand (BLUEPRINT-01 1.3.7; keeper run 10).
 
 ## CS-32 Where weapons come from, and the law of 1990 (revision 1)
 
