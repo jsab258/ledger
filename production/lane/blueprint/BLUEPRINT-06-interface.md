@@ -184,6 +184,7 @@ A map of the Hook that marks only places he has been or been told of.
 - Depth audit (30 Nov, 2b.11): a street Frank has passed along three times is known (7.7's record); the map then writes its name along it and marks the places along it he has passed or seen from it, never a place or lane he has not been, and never a reveal. Law 1. Rules: G24, G32. Stage 3 (the known flag), the map itself stage 2.
 - Data (run 5): exact values in production/lane/blueprint/data/paper-map.svg (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 - Follow-up (gap sweep 7 Dec, topic 12.1, not closed): pencilling a mark and a few words on the paper map, kept as one of his notes in the Ledger, waits for the loops, because it needs new interface art; anything seen costs twice, in the browser and again in Unreal. It would give him no power he lacks (law 8). Stage 1 by the sweep; the owner decides when.
+- Stage, settled 7 Dec (advisor, phase 0 coverage check): the map opens in stage 1 in its simple form (the printed streets and names, read only), as FINISH-1 item 4 and step C8 (data/paper-map.svg) already build it; the known-street marks stay stage 3 and the pencil waits for the loops.
 
 ## 6.4 Menus
 
