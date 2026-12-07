@@ -48,6 +48,13 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   test/oracles/; frozen drivers from build/frozen-drivers.json; DECISIONS.md and PROGRESS.md append-only);
   --base the red commit for the heartbeat and the verifier, --staged for the hook, --restore puts guarded files
   back. python harness/readonly_guard.py --selftest (13 cases).
+  Base: the merge-base of the step's branch with stage-1-build (git merge-base origin/stage-1-wip/STEP
+  origin/stage-1-build), so the build branch's own later commits (STATE.json, a verifier's amendment) never read as
+  builder faults (dry run 1, finding 4).
+- handoff.schema.json and handoff_check.py: build/HANDOFF.json in its three kinds (the builder's slice hand-off with
+  the lens card's open items, the verifier's failure note, the verifier's oracle ruling), checked at every slice's
+  end and in every verification (4.2, 4.5 point 7); --step STEP names the branch's step. Run it from the build
+  branch's own files, never the builder's copy. python harness/handoff_check.py --selftest (10 cases).
 - hooks/pre-commit: the builder's hook, the read-only guard then tools/lane/build/commit_guard.sh (files over
   500 KB, images outside build/FINISH/ and build/diag/; bash tools/lane/build/commit_guard.sh --selftest).
 - whitelist-base.json (make_base_whitelist.mjs): the base build's own rooms, homes and edges, in the prototype's

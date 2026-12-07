@@ -25,7 +25,18 @@ reading", "steps": [{"id", "share", "planned_hours", "status": todo | red | buil
 "builder_minutes"}], "gates": [{"n", "after", "state": pending | "under way" | "waiting for twins" | done | "not
 run", "opened"}], "sessions": [{"role", "step", "start", "end", "minutes"}], "reviews": [{"at_builder_minutes"}],
 "failure_events": [{"at", "what"}], "progress": [{"at", "step"}], "side_list": [...], "harness_due": [{"piece",
-"before"}], "lab_notes": {"page_up": time, "arrived": bool}}.
+"before"}], "lab_notes": {"page_up": time, "arrived": bool}, "unclean_stops": [{"run", "role", "step", "claimed",
+"found", "by", "lease", "checkpoints_since_handoff", "console_errors"}], "blocks_cleared": [{"step", "at", "why"}]}.
+
+Unclean stops (4.6). A stamp neither live nor stopped (dead: not refreshed for 12 minutes; expired: claimed 55
+minutes ago or more) is an unclean stop of the run, role and step it names. Until STATE.json holds that run in
+unclean_stops, heartbeat.py counts it as if it did (and an unclean build as one of its attempt's slices) and prints
+it on an "unclean:" line, so the session that takes the lease writes it there first. Three unclean stops in a row
+on one step (none of that step's sessions ending cleanly between them, and no blocks_cleared entry for it after
+them) block the build: wait, with a row naming the step, the roles and the last console errors recorded, unless
+the side list has a task, which then runs alone. The advisor clears it with a blocks_cleared entry and a line in
+DECISIONS.md. Output: the word, then "why:", "step:" (what the session claims the lease for), any "unclean:" line
+and any "row:" lines.
 """
 import datetime as dt, json, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
@@ -35,7 +46,10 @@ LIVE_REFRESH_MIN, EXPIRE_MIN = 12, 55
 R_DEFAULT, CEILING, FALLBACK_CEILING = 12.0, 85.0, 75.0
 FRESH_H, FALLBACK_MAX_H = 24, 96
 REVIEW_EVERY_MIN, BREAKER_EVENTS, WAIT_H = 120, 3, 24
+UNCLEAN_IN_A_ROW = 3
+WORK_ROLES = ("build", "verify", "review", "gate")
 REAL_BUILD, REAL_LEASE = "stage-1-build", "stage-1-lease"
+_COUNT_UNCLEAN = True  # the selftest turns it off once, as its planted fault
 
 
 def t(s):
@@ -118,6 +132,75 @@ def lease_live(stamp, now):
     return (now - refreshed).total_seconds() < LIVE_REFRESH_MIN * 60 and (now - claimed).total_seconds() < EXPIRE_MIN * 60
 
 
+def pending_unclean(state, stamp, now):
+    """The unclean stop the stamp shows and STATE.json does not hold yet, or None: a stamp neither live nor
+    stopped (dead or expired) whose run is not in unclean_stops."""
+    if not stamp or stamp.get("state") == "stopped" or lease_live(stamp, now) or not stamp.get("claimed"):
+        return None
+    if stamp.get("run") in {u.get("run") for u in state.get("unclean_stops", [])}:
+        return None
+    claimed = t(stamp["claimed"])
+    refreshed = t(stamp.get("refreshed") or stamp["claimed"])
+    if (now - claimed).total_seconds() >= EXPIRE_MIN * 60:
+        how = "expired (claimed %s, %d minutes before)" % (claimed.astimezone(ZURICH).strftime("%H:%M"), (now - claimed).total_seconds() // 60)
+    elif stamp.get("state") == "expired":
+        how = "expired (marked so)"
+    else:
+        how = "dead (last refresh %s, not refreshed for %d minutes)" % (refreshed.astimezone(ZURICH).strftime("%H:%M"), LIVE_REFRESH_MIN)
+    return {"run": stamp.get("run"), "role": stamp.get("role"), "step": stamp.get("step"), "claimed": stamp["claimed"],
+            "lease": how}
+
+
+def with_pending(state, p):
+    """STATE.json as it reads once the session that takes the lease has written the pending unclean stop: the stop
+    in unclean_stops and, for a build, one more slice of its attempt used."""
+    eff = json.loads(json.dumps(state))
+    eff.setdefault("unclean_stops", []).append(dict(p, pending=True))
+    if p.get("role") == "build":
+        for s in eff.get("steps", []) + eff.get("side_list", []):
+            if s.get("id") == p.get("step"):
+                s["slices"] = s.get("slices", 0) + 1
+                s["slices_left"] = s.get("slices_left", 4) - 1
+    return eff
+
+
+def unclean_run(state, step):
+    """The unclean stops on STEP since the last of its sessions that ended cleanly or the last clearing of a block
+    on it: the stops "in a row"."""
+    stops = state.get("unclean_stops", [])
+    runs = {u.get("run") for u in stops}
+    marks = [t(s["end"]) for s in state.get("sessions", []) if s.get("step") == step and s.get("end")
+             and s.get("role") in WORK_ROLES and not s.get("unclean") and (s.get("run") is None or s.get("run") not in runs)]
+    marks += [t(c["at"]) for c in state.get("blocks_cleared", []) if c.get("step") == step and c.get("at")]
+    since = max(marks) if marks else None
+    return [u for u in stops if u.get("step") == step and (u.get("claimed") or u.get("found"))
+            and (since is None or t(u.get("claimed") or u.get("found")) > since)]
+
+
+def unclean_block(state):
+    """(step, its stops in a row) for the first step with three unclean stops in a row, or None."""
+    if not _COUNT_UNCLEAN:
+        return None
+    seen = []
+    for u in state.get("unclean_stops", []):
+        if u.get("step") and u["step"] not in seen:
+            seen.append(u["step"])
+    for step in seen:
+        run = unclean_run(state, step)
+        if len(run) >= UNCLEAN_IN_A_ROW:
+            return step, run
+    return None
+
+
+def side_word(state, rows):
+    for s in state.get("side_list", []):
+        if s.get("status") in ("red", "building") and s.get("slices_left", 1) > 0:
+            return "build", "side task %s" % s.get("id"), rows
+        if s.get("status") in ("todo", "ready"):
+            return "verify", "side task %s" % s.get("id"), rows
+    return None
+
+
 def decide(state, stamp, readings, now):
     rows = []
     if state is None or stamp is None:
@@ -127,9 +210,25 @@ def decide(state, stamp, readings, now):
     st = state.get("state", "running")
     if st == "done" or st == "waiting for a reading" or (st == "blocked" and not state.get("side_list")):
         return "wait", "state: " + st, rows
-    ok, why, arows = allowance(state, readings, now)
+    pend = pending_unclean(state, stamp, now) if _COUNT_UNCLEAN else None
+    if pend:
+        state = with_pending(state, pend)
+    block = unclean_block(state)
+    if block:
+        step, run = block
+        errs = next((u.get("console_errors") for u in reversed(run) if u.get("console_errors")), None)
+        errs = "; ".join(errs) if isinstance(errs, list) else errs
+        rows = [("blocked-unclean-%s-%s" % (step, run[-1].get("run")), "Build row. Blocked: %d unclean stops in a row on %s (%s). Last console errors: %s. The advisor clears it."
+                 % (len(run), step, ", ".join(str(u.get("role")) for u in run), errs or "none recorded"))]
+        why = "blocked: %d unclean stops in a row on %s" % (len(run), step)
+        if not side_word(state, rows):
+            return "wait", why, rows
+    ok, why_a, arows = allowance(state, readings, now)
     if not ok:
-        return "wait", "allowance: " + why, arows
+        return "wait", "allowance: " + why_a, arows + rows
+    if block:
+        word, why_s, rows = side_word(state, rows)
+        return word, why_s + " (%s)" % why, rows
     progress = [t(p["at"]) for p in state.get("progress", [])]
     since = max(progress) if progress else None
     events = [e for e in state.get("failure_events", []) if since is None or t(e["at"]) > since]
@@ -169,12 +268,20 @@ def decide(state, stamp, readings, now):
             return "verify", "%s needs opening" % s["id"], rows
         if stt == "blocked":
             break
-    for s in state.get("side_list", []):
-        if s.get("status") in ("red", "building") and s.get("slices_left", 1) > 0:
-            return "build", "side task %s" % s.get("id"), rows
-        if s.get("status") in ("todo", "ready"):
-            return "verify", "side task %s" % s.get("id"), rows
-    return "wait", "nothing to do", rows
+    return side_word(state, rows) or ("wait", "nothing to do", rows)
+
+
+def focus(word, why, state):
+    """What the session claims the lease for: the step or side task, gate-N, or review-N; "-" on wait."""
+    if word == "wait":
+        return "-"
+    m = re.match(r"gate (\S+) ", why)
+    if word == "gate" and m:
+        return "gate-" + m.group(1)
+    if word == "review":
+        return "review-%d" % (len((state or {}).get("reviews", [])) + 1)
+    m = re.match(r"(?:side task |harness piece due before )?([^\s:(]+)", why)
+    return m.group(1) if m else "-"
 
 
 def pick_refs(build_ref=None, lease_ref=None, env=None):
@@ -210,7 +317,8 @@ def new_state(prompt_path):
     return {"state": "running", "steps": steps, "gates": gates, "sessions": [], "reviews": [], "failure_events": [],
             "progress": [], "side_list": [], "harness_due": [{"piece": "perturbations for second routes", "before": "A4"},
             {"piece": "keyframe capture and its rubric", "before": "A2"}, {"piece": "mock-bot conformance test", "before": "B9"}],
-            "lab_notes": {}, "readings_used": [], "shares_sum": round(sum(s["share"] for s in steps), 1)}
+            "lab_notes": {}, "readings_used": [], "unclean_stops": [], "blocks_cleared": [],
+            "shares_sum": round(sum(s["share"] for s in steps), 1)}
 
 
 def selftest():
@@ -279,11 +387,58 @@ def selftest():
     ok = len(rows) == 1 and rows[0]["percent"] == 14 and rows[0]["build_only"]
     bad += not ok
     print(("ok   " if ok else "FAIL ") + "readings read from rows (one reading, build only)")
+    n_unclean, bad_unclean = unclean_selftest(now, S, stopped, fresh)
+    bad += bad_unclean
     n_refs, bad_refs = refs_selftest()
     bad += bad_refs
-    total = len(cases) + 4 + n_refs
+    total = len(cases) + 4 + n_unclean + n_refs
     print("%d of %d hold" % (total - bad, total))
     return 1 if bad else 0
+
+
+def unclean_selftest(now, S, stopped, fresh):
+    """Unclean stops (4.6): three in a row on one step block the build; an unclean build counts as a slice. Then
+    the planted fault: the counting turned off, which the block and slice cases must catch."""
+    global _COUNT_UNCLEAN
+    U = lambda run, step, at, role="build": {"run": run, "role": role, "step": step, "found": at, "lease": "dead"}
+    dead = dict(stopped, run="hb-c", step="A2", state="alive", claimed="2026-12-09T09:02:00+01:00", refreshed="2026-12-09T09:30:00+01:00")
+    three = [U("hb-a", "A2", "2026-12-09T07:40:00+01:00"), U("hb-b", "A2", "2026-12-09T08:40:00+01:00"), U("hb-c", "A2", "2026-12-09T09:40:00+01:00")]
+    clean = {"run": "hb-v", "role": "verify", "step": "A2", "start": "2026-12-09T08:45:00+01:00", "end": "2026-12-09T08:58:00+01:00"}
+    cases = [
+        ("unclean: three in a row on one step block the build (wait, a row)", S(unclean_stops=three), stopped, "wait", "blocked-unclean-A2"),
+        ("unclean: two recorded and the dead stamp's third, not yet recorded, block it", S(unclean_stops=three[:2]), dead, "wait", "blocked-unclean-A2"),
+        ("unclean: a clean session on the step between them breaks the row", S(unclean_stops=three, sessions=[clean]), stopped, "build", None),
+        ("unclean: three spread over two steps block nothing", S(unclean_stops=[U("hb-a", "A1", "2026-12-08T21:00:00+01:00")] + three[1:]), stopped, "build", None),
+        ("unclean: the stamp's run already recorded is not counted twice", S(unclean_stops=three[1:]), dead, "build", None),
+        ("unclean: a dead build on the attempt's last slice counts as that slice (verify)",
+         S(steps=[{"id": "A1", "status": "green"}, {"id": "A2", "status": "building", "slices": 3, "slices_left": 1}]), dead, "verify", None),
+        ("unclean: blocked with a side task, the side task runs alone", S(unclean_stops=three, side_list=[{"id": "sweep-1", "status": "todo"}]), stopped, "verify", "blocked-unclean-A2"),
+        ("unclean: the advisor's clearing after the three ends the block", S(unclean_stops=three, blocks_cleared=[{"step": "A2", "at": "2026-12-09T09:50:00+01:00", "why": "x"}]), stopped, "build", None),
+        ("unclean: an expired stamp (claimed 56 minutes ago, refreshed lately) is an unclean stop",
+         S(unclean_stops=three[:2]), dict(dead, claimed="2026-12-09T09:04:00+01:00", refreshed="2026-12-09T09:56:00+01:00"), "wait", "blocked-unclean-A2"),
+    ]
+    out = []
+    for name, state, stamp, want, row in cases:
+        word, why, rows = decide(state, stamp, fresh, now)
+        ok = word == want and (row is None or any(k.startswith(row) for k, _ in rows))
+        out.append((name, ok, "%s (%s) %s" % (word, why, rows)))
+    word, why, _ = decide(S(unclean_stops=three[:2]), dead, fresh, now)
+    pend = pending_unclean(S(unclean_stops=three[:2]), dead, now)
+    out.append(("unclean: the pending stop is named for the session to record (run, role, step)",
+                bool(pend) and (pend["run"], pend["role"], pend["step"]) == ("hb-c", "build", "A2") and focus("build", "A2: building, 3 slices left", None) == "A2", str(pend)))
+    # the planted fault: the counting turned off; the block, pending and last-slice cases must now fail
+    _COUNT_UNCLEAN = False
+    try:
+        caught = sum(1 for name, state, stamp, want, row in (cases[0], cases[1], cases[5], cases[8])
+                     if decide(state, stamp, fresh, now)[0] != want)
+    finally:
+        _COUNT_UNCLEAN = True
+    out.append(("unclean planted: with the counting turned off, the four block and slice cases fail (%d of 4 caught)" % caught, caught == 4, ""))
+    bad = 0
+    for name, ok, got in out:
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + name + ("" if ok else "\n       " + got[:300]))
+    return len(out), bad
 
 
 def refs_selftest():
@@ -365,11 +520,16 @@ def main():
     if isinstance(rows, dict):
         rows = rows.get("rows") or rows.get("documents") or []
     word, why, out_rows = decide(state, stamp, readings_from_rows(rows), now)
+    pend = pending_unclean(state, stamp, now) if state is not None and stamp is not None else None
+    step = focus(word, why, state)
     if "--json" in a:
-        print(json.dumps({"word": word, "why": why, "rows": out_rows}))
+        print(json.dumps({"word": word, "why": why, "step": step, "unclean": pend, "rows": out_rows}))
     else:
         print(word)
         print("why: " + why)
+        print("step: " + step)
+        if pend:
+            print("unclean: " + json.dumps(pend))
         for key, text in out_rows:
             print("row: %s | %s" % (key, text))
     return 0
