@@ -65,7 +65,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 3 Nov, hair (9 Nov: strands stay): no hair skill until one character's hair passes the full gate, his look included. What passes: production/art/hair-2026-09-29/PASS-LIST.md, his words.
 - 24 Sep: No voice is cast without his yes; no hiring, ever; clean references, nothing noisy. 30 Sep: voices are judged by ear; the accent checker is a screen, never a gate.
 - 25 Sep: Ron's and Darren's lines made in advance use an acted reference. 24 Sep: the flat voices' experiment is owed. the voice watermark is kept on generated speech.
-- 28 Sep: Before an answer, no loading sign; 24 Nov: no thinking sound. 23 Sep, 7 Dec: a voiced line's subtitle comes with its audio; a line with no audio yet shows as text. 1 Oct: live lines' mouths follow the voice's loudness; every prepared line uses Epic's audio-driven mouths. 1 Oct: the voice moves into the game only with evidence it shortens the delay; the friends' build packs today's voice program.
+- 28 Sep: Before an answer, no loading sign; 24 Nov: no thinking sound. 23 Sep, 7 Dec: subtitles come with their audio; lines without audio yet show as text. 1 Oct: live lines' mouths follow the voice's loudness; every prepared line uses Epic's audio-driven mouths. 1 Oct: the voice moves into the game only with evidence it shortens the delay; the friends' build packs today's voice program.
 
 ## Clothes
 
