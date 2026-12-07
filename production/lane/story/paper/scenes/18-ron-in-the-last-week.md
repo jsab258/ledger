@@ -1,5 +1,7 @@
 # 18. Ron in the last week
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/18-ron-in-the-last-week.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: Act III, week seven, the Wednesday, between the second morning and the third. One scene in two halves; a game plays one of them.
 - What wakes it: the night between has been played. If Ron is inside: Father Walsh comes to the counter with a folded paper, and it is visiting time on the remand wing. If Ron is free: Frank has somewhere to be and Ron is on the door.
 - Who must be present: Ron Kirby. Inside: a prison officer, and Father Brendan Walsh beforehand. Free: nobody else. Fallback: if the player will not visit, Father Walsh brings what Ron wants done, in Ron's words, two days late; if he will not be driven, the drive happens on Saturday, down to the quay.

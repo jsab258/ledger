@@ -12,7 +12,9 @@ The office at three on a Saturday, the lull before the boat. The counter has bee
 
 The light is flat and yellow off the water. Pauline has her headphones round her neck and one ear on the cars. Ron is on the door with his back to the street.
 
-The camera is above the counter, looking down, the only time in the game it does: the tray is a map, and the player's hands move the things on it.
+The Harbour Board's barge has been moored off the quay since Thursday with the rockets on it under a tarpaulin. PAULINE (to a caller, not looking up): "Tonight, love. They were for Monday the fifth and the wind took them. Half past seven, the quay. Wrap up."
+
+The camera is above the counter, looking down: the tray is a map, and the player's hands move the things on it. It looks down once more in the game, on the counter at five on the last Saturday (scene 20), and nowhere else.
 
 ## The scene
 

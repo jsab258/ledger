@@ -48,6 +48,14 @@ She does not wait to be asked what she means. She turns the day book back, a wee
 
 The camera reads the line. It is in her hand, in ink a little browner than today's: the words she read back to him across this counter, and he said yes to.
 
+The street door goes again. Kevin has come back for his cigarettes, which are on the counter by the bell. He picks them up, and sees the page turned round, and which page it is.
+
+KEVIN: That one. Ten o'clock, R.K. (He taps the packet on the counter.) No car moved for it, Mrs Dunn. I'd know. I were sat on the rank.
+
+SHEILA: Goodnight, Kevin.
+
+He goes. It is a driver's remark, and nobody in the room makes anything of it. The Ledger keeps it in his words, because he said it to the owner's face: no car moved for it.
+
 What she says next depends on what is there.
 
 1. The line is a fare: Office to ferry landing and return. Waited. Cash. £2.80.
@@ -149,6 +157,7 @@ SHEILA: Sunday I'll read you the week. I always do it Sundays.
 ## What the town remembers
 
 - Nobody saw this but Sheila. Ron, through the glass, saw the two of them at the counter over a book for longer than cashing up takes, and asks nothing.
+- Kevin knew the first night's line by sight, and said of it, in front of the owner, that no car moved for it. In week five DS Ellis says the same words at the search (scene 13), and only one man on the Hook ever put them that way (the story round of December 2026: the turn's clue made something the player has heard).
 - On Sunday Sheila reads the week back across the counter, as she said, and from this week she says the third column too: "Monday, the landing, Ron. Wednesday, the round, Ron. Friday, the gate, you." It is the only score the game ever shows him, and it is read aloud once a week by a woman with a pen.
 - The line he read tonight is the line DS Ellis reads aloud in week five. The player has now seen it a second time, and knows there is a truer book than the one on the counter, and whose handbag it lives in.
 - Ron's name down the column is why Ron stops the car in lesson five and asks what is in the book (scene 12). He does not know about the red one. He knows he has been the man who brought it in.

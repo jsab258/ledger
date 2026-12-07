@@ -1,5 +1,7 @@
 # 21. Close: the Kingdom
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/21-close-the-kingdom.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: the close, Saturday 1 December, from a quarter past five until he sleeps. The Harbour Board chains the old dock gate tonight in every ending.
 - What wakes it: the firm survives at five, whatever was written (the line left, or Danny's name put to it, with the books holding). A firm lost with a friend left is scene 22; with none, scene 23.
 - Who must be present: Pauline; Sheila, unless she has left; the man who stands at Frank's shoulder now; Frank Stathers at the gate; Maureen Jensen; Lily Tang; Ron, by path. Fallback: if the Widow is gone, Stathers says the last name.

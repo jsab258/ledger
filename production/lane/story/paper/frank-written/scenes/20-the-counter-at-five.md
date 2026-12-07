@@ -10,7 +10,7 @@ Frank is trying to get one line written under a name he can live with. He will g
 
 The office, the strip light, the street dark. The board is behind the counter as the game has left it: so many lines, such names, such hooks with keys.
 
-Hebblewhite stands at the customers' side with his case on the bench and a list of five on a clipboard. Four are ticked. He is fifty, neat, in a raincoat he has not unbuttoned all week, and he has never sat down.
+Hebblewhite stands at the customers' side with his case on the bench and a list of four on a clipboard. Three are ticked. He is fifty, neat, in a raincoat he has not unbuttoned all week, and he has never sat down. He stood at the station counter at nine on the Saturday of the search and laid a charge, and everybody in this room knows it.
 
 The day book is on the counter, open at the first Monday. At the foot of the page is the line: Pauline's start, Sheila's finish. Beneath it, in another hand, dated the sixteenth of November and initialled, is the same line, or one that is not the same. Beneath that the page is clean.
 
@@ -26,6 +26,9 @@ The camera is across the counter, where it stood on the first morning, in week t
 
 PAULINE (on the air, to every car): Books open at five. Real five.
 
+Then she does what nobody on the Hook has heard her do in nineteen years: she switches the set off. The hiss stops. Every car on the Hook hears it stop, and some of them pull in to the kerb.
+
+
 If Frank is carrying Mickey's watch, it says five now. The wall clock says five to.
 
 HEBBLEWHITE (who has looked at both): I have five to, Mr Nowak. I don't open a book early. It isn't fair to the book.
@@ -34,7 +37,7 @@ Nobody moves. There are five minutes, and they are the player's: he can speak to
 
 - Sheila: "Mickey was always stood there five minutes before anybody wanted him. I never found out what he did with them either."
 - Pauline: "I've wrote down where every fare in this town was going for nineteen year. I never once knew where any of them was really going."
-- Hebblewhite: "Four mornings. Two I would call sound. I'm not at liberty to say which two."
+- Hebblewhite: "Three nights' worth, and this. Two I would call sound. I'm not at liberty to say which two."
 - Ellis: "Somebody always saw, Mr Nowak. My trouble is finding the one who'll sign."
 - Ron, on the door: "Boss." FRANK: "Ron."
 
@@ -60,6 +63,9 @@ Sheila turns the book round on the counter to face Frank. She unscrews her pen, 
 
 SHEILA: Thirty-one years I've written what I was told. You write this one.
 
+The camera rises and looks straight down onto the counter, as it did once before, on the tea tray on the afternoon of the display (scene 10a), and nowhere else in the game: two books, a pen in the gutter of one, a clean inch of paper, and Frank's hand coming into the frame. (The camera rule's yes is needed in stage 2 for both shots, as the December fix report noted for 10a.) From here the player's hand is the only thing that moves.
+
+
 Frank's hand goes to the middle button of his jacket.
 
 If she has ever called him by his name, she says it now, after: "Frank." If she has not, she does not.
@@ -70,11 +76,11 @@ FRANK: Twenty-three pound fifty, and one line. That's what I came with.
 
 The player has the pen, the clean inch of paper, and three things he can do.
 
-Leave it as it stands. FRANK: "It stands." He does not write. He can cap the pen and give it back, or leave it lying. If Ron is inside, Frank says one thing more, to the page and not to the door: "He told me to keep the rank." If Frank signed in week five: "Mine's in my hand already."
+Leave it as it stands. FRANK: "It stands." He does not write. He can cap the pen and give it back, leave it lying, or close the day book over it; from above, the cover comes down on Sheila's pen and the page is gone. If Ron is inside, Frank says one thing more, to the page and not to the door: "He told me to keep the rank." If Frank signed in week five: "Mine's in my hand already."
 
 HEBBLEWHITE: Then the entries stand as written.
 
-He goes down his list, and what he says is the week's verdict, plainly. If every morning held: "I am shown books that are in order. Good evening." If one fell: "I shall be writing to you, Mr Nowak. It will be a longer letter than the last."
+He goes down his list, and what he says is the week's verdict, plainly. If every item held: "I am shown books that are in order. Good evening." If one fell: "I shall be writing to you, Mr Nowak. It will be a longer letter than the last."
 
 ELLIS (closing her case): Then the only signed account of that night is Mr Kirby's, and it's the one I'll take to court.
 
@@ -129,7 +135,7 @@ He goes out. Down the street a Harbour Board lorry passes the end of the parade 
 ## What the player can do
 
 - Use the five minutes, if he has them. Hands: his own words, to anybody, or none. Sign: two clocks that disagree. Nothing said here changes what can be written.
-- Leave it. Hands: nothing, or the pen handed back. Sign: Hebblewhite has asked which entry is the firm's, and silence is an answer. What follows: the firm, if the books hold. Whoever was carrying the line goes on carrying it.
+- Leave it. Hands: nothing, the pen handed back, or the book shut on the pen. Sign: Hebblewhite has asked which entry is the firm's, and silence is an answer. What follows: the firm, if the books hold. Whoever was carrying the line goes on carrying it.
 - Write it true. Hands: the pen; then the ruler. Sign: Sheila has said, every Sunday for four weeks, whose name stood by each night. What follows: Ron walks, or Frank's own charge lightens. The firm does not survive its books. The nights he fetched alone are already his; every other is his from now.
 - Put Danny's name to it. Hands: the pen, and a signature. Sign: Ellis offered it on Thursday, and said then that the street would know. What follows: one charge goes; Danny is taken on the quay or at his door; Terry has told the rank before the ink is dry.
 - Write a fourth thing, in his own words. It is taken as leaving it: "I'll take that as no alteration."
@@ -137,7 +143,7 @@ He goes out. Down the street a Harbour Board lorry passes the end of the parade 
 
 ## What the town remembers
 
-- Pauline heard all of it, and the microphone was under her hand. She did not open it. What the cars got was: "All cars. Books are shut." The Hook knows from that only that it is over.
+- Pauline heard all of it, with the set switched off and her hand on the switch. When it was done she switched it back on, and what the cars got, after five minutes of nothing, was: "All cars. Books are shut." The Hook knows from that only that it is over.
 - Terry, if Danny's name went down: "He give Cammack to her. Across his own counter. I was stood there. He offered me my half after, and all." By seven every door has it.
 - Sheila has the pen back. Whatever was written, she blots it herself, and initials the foot of the page for the last time. S.D.
 - Ellis holds a line in the owner's hand, or a signature under a rival's name, or one man's statement and nothing else.

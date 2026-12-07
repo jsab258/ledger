@@ -1,5 +1,7 @@
 # 23. Close: Burn Both
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/23-close-burn-both.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: the close, Saturday 1 December, from five until the last boat, or until a man under an overhang has been answered.
 - What wakes it: the firm is lost at five and no friend still counts him (Ron, Sheila, Alison Sedman or Philip Danby). A morning fell; or he bargained the book away across his own counter; or he put a name to it and lost both; or he wrote it true with nobody left to see.
 - Who must be present: whoever has the rank now (Danny Cammack; if not, Craig Fewson; if not, Frank Stathers for the Widow). Sheila, for a minute, unless she left long ago. Lily Tang. Ron, by path. Fallback: if none of the three will have him, the envelope is not offered, and there is only the boat.

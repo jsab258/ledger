@@ -1,5 +1,7 @@
 # 09. Same as your first night
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/09-same-as-your-first-night.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: Act IIa, week three: the first wash. The line from week one comes back as the firm's habit, and the player sees the red book.
 - What wakes it: for the first time there is money in the tin that no fare explains (the first round's first collection, a run's cut, a front's share); it is evening; Sheila is cashing up; Frank is at the counter.
 - Who must be present: Sheila Dunn. Ron Kirby, on the door, seen through the glass. Fallback: none. If the player keeps away, the money sits in the tin unbanked and Sheila asks on each evening that follows.

@@ -1,5 +1,7 @@
 # 17. The room at Grace's
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/17-the-room-at-graces.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: the close of Act IIb: the Monday that Garbutt named a week ago, in the afternoon. Tomorrow at nine the man from Customs and Excise starts.
 - What wakes it: Garbutt's day has come. It is the day the old man from the landing is buried, and the tea is in Grace's back room. Frank has fetched one, two, three or none of what the three heads want: a man of Danny's, a paper of Agar's, a load of the Widow's.
 - Who must be present: Keith Garbutt. Geoffrey Agar, seen before, if at all, only at the head of his own stairs. Maureen Jensen. Danny Cammack. Grace Rinaldi at the hatch. The Man in Black. Ron, if he is free. Fallback: a head who is dead or gone is sat for by his second (Simon Ombler, Frank Stathers, Craig Fewson), who can take what is handed him and can promise nothing. A head in a pact with Frank sits beside him.

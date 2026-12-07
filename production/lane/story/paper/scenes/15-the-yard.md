@@ -1,5 +1,7 @@
 # 15. The yard
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/15-the-yard.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: Act IIb, week six, a night in the middle of the week. It breaks into the three jobs Garbutt set.
 - What wakes it: at least two and a half game days have passed since the night between; the Hook has decided Mickey's will not see Friday; Frank is out in car two after dark. Somebody with a key to the yard gate has called a settle.
 - Who must be present: Kevin Needham, the day driver, who called it and has the key. Craig Fewson, in the street outside, with Danny Cammack's roll. Everybody Frank pays, and each of them somebody he has driven with or paid by hand: Terry Hodgson, Lee Drewery or whoever he took on first, Darren Milner, Julie Kettlewell on the night desk, Ron if he is free. Ada at her window. Fallback: if Kevin was sacked over car one's miles, Fewson has called it himself, from inside the yard, and it is his voice that says the rule.

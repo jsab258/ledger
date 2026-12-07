@@ -1,4 +1,6 @@
-# 17a. The five mornings
+# 17a. The five mornings (superseded)
+
+Superseded on 2 December 2026 by scene 17b, the three nights (the story round of December 2026, the owner's decision of 1 December: three escalating nights in place of five mornings). Kept for the record; nothing below is played.
 
 - Where it sits: Act III, week seven, Tuesday to Saturday, nine o'clock each morning, with the fetching the night before. The written text for cards S48, S51, S52, S54 and S55, so that each morning plays as its own kind of play and reads that way on the page. The counter at nine is the same each day; what comes before it is not.
 - What wakes it: S46 played; the first morning always wakes on the Tuesday after the room at Grace's.

@@ -12,6 +12,8 @@ Date read for every source: 2026-11-25. Status: PARTIAL. Most medical pages were
 
 Not found: percentage mortality for neck, abdomen, lower limb; prehospital split. UNVERIFIED. Direction only: head and chest dominate deaths; limbs rarely fatal.
 
+Job G, 2026-12-02: none of the seven group B sources (SOURCES-READ-2026-12.md) covers gunshot wounds by region or range; Q1 to Q3 stand as above.
+
 ## Q2 Shotgun by range
 
 | Figure | Source | Status |
@@ -36,10 +38,14 @@ No medical or forensic series on single-torso-hit stop rates was reached. Wikipe
 | Figure | Source | Status |
 |---|---|---|
 | Israel, 3,964 abdominal stab patients 1997-2013: mortality 0.9% isolated abdominal, 2.5% with stabs elsewhere too | https://link.springer.com/article/10.1186/s12873-018-0167-4 | Read |
+| London, King's College Hospital ED, 2011: 938 knife injuries, case fatality 0.53% (4 deaths), all from penetrating cardiac injuries; limb wounds 662, 90.9% superficial (Pallett 2014, PMC5137642) | https://rcastoragev2.blob.core.windows.net/770d7933f46ad92a02bbd9226871b156/PMC5137642.pdf | Read 2026-12-02 (reader, condensed) |
+| London, Royal London, 2004-2014, 1,824 stabbed under 25: in-hospital deaths 7/172 children (4.1%), 26/1,652 aged 16-24 (printed 1.9%, arithmetic 1.6%) (Vulliamy 2018, PMC6231558) | https://bmjopen.bmj.com/content/8/10/e023114.full | Read 2026-12-02 (reader, condensed) |
+| Newcastle, 2010-2019, 214 sharp-weapon assaults to head and neck: no deaths; 16 significant vascular injuries; 16.6% to intensive care (Steel 2021, PMC8215095) | https://link.springer.com/10.1007/s10006-021-00980-w | Abstract read 2026-12-02 (reader, condensed) |
+| Nottingham, 2016-2022, 139 knife-injured aged 17 or under: 2 deaths (1%), 32% surgery (Reilly 2022, PMC9705482) | https://link.springer.com/10.1007/s00383-022-05298-6 | Read 2026-12-02 (reader, condensed) |
 | Region-by-region mortality, femoral/brachial artery frequency | PMC7060908 and sjtrem s13049-018-0582-2 | BLOCKED, UNVERIFIED |
 
 ## Q5 Limb function loss: NO source reached. UNVERIFIED.
-## Q6 Facial scarring: NO source reached. Candidates not opened: https://doi.org/10.1038/s41415-019-0358-8 (blocked), https://pmc.ncbi.nlm.nih.gov/articles/PMC8215095, https://pmc.ncbi.nlm.nih.gov/articles/PMC1292500. UNVERIFIED.
+## Q6 Facial scarring: NO source reached. Candidates not opened: https://doi.org/10.1038/s41415-019-0358-8 (blocked), https://pmc.ncbi.nlm.nih.gov/articles/PMC1292500. PMC8215095, read 2026-12-02 (abstract only, reader): Steel 2021, 214 sharp-weapon head and neck assaults in Newcastle 2010-2019, no deaths, 137 face injuries, 4 facial nerve injuries (3 repaired); it gives no scarring outcomes. UNVERIFIED.
 ## Q7 Blunt head trauma: NO source text reached. Candidates not opened: https://pmc.ncbi.nlm.nih.gov/articles/PMC3134909 (blocked), https://pmc.ncbi.nlm.nih.gov/articles/PMC9804827 (Danish blunt homicides, blocked), https://researchonline.ljmu.ac.uk/5959/1/Davenport%20et%20al%202017%20v.2.pdf (UK, not fetched). UNVERIFIED.
 
 ## Sources tried and not reached
@@ -48,4 +54,4 @@ No medical or forensic series on single-torso-hit stop rates was reached. Wikipe
 - PMC3134909 and PMC9804827: permission timeout
 - nature.com s41415-019-0358-8: permission timeout
 - springer s13049-018-0582-2 (stab series): permission timeout
-- Not attempted: PMC8215095, PMC1292500, Davenport 2017 LJMU, Sherman and Parrish pages, DiMaio archive.org PDF
+- Not attempted: PMC1292500, Davenport 2017 LJMU, Sherman and Parrish pages, DiMaio archive.org PDF (PMC8215095 read 2026-12-02, see Q6)

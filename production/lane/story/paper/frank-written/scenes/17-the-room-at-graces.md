@@ -1,7 +1,7 @@
 # 17. The room at Grace's
 
 - Where it sits: the close of Act IIb: the Monday that Garbutt named a week ago, in the afternoon. Tomorrow at nine the man from Customs and Excise starts.
-- What wakes it: Garbutt's day has come. It is the day the old man from the landing is buried, and the tea is in Grace's back room. Frank has fetched one, two, three or none of what the three heads want: a man of Danny's, a paper of Agar's, a load of the Widow's.
+- What wakes it: Garbutt's day has come. It is the day the old man from the landing is buried, and the tea is in Grace's back room. Frank holds, from what he has done in five weeks, something each head wants or fears, or he does not (the story round of December 2026: Garbutt's three fetch jobs cut; the tea is played with what Frank already holds). For Agar: Danny driving Ombler on the Exchange (scene 12a), or Ombler's signature on the yard's request and the shutter bill (side story D16). For the Widow: her cases from the Landing kept and unopened, or the landing itself; Billany handed his cap on the ferry rank; her own eyes, Kevin, sent to her door from the yard. For Danny: the top line, which is Frank's to give; a man of his turned (side story D10); or what Frank saw on the Exchange, said in front of the other two. If he holds nothing for any of them by the Friday of week six, Garbutt offers one night, and only one (card S43, the Widow's stray load on the north road, Friday).
 - Who must be present: Keith Garbutt. Geoffrey Agar, seen before, if at all, only at the head of his own stairs. Maureen Jensen. Danny Cammack. Grace Rinaldi at the hatch. The Man in Black. Ron, if he is free. Fallback: a head who is dead or gone is sat for by his second (Simon Ombler, Frank Stathers, Craig Fewson), who can take what is handed him and can promise nothing. A head in a pact with Frank sits beside him.
 
 Frank is trying to bury, as family, a man whose name he never learned, and to leave the tea still holding his rank, his licence and his way through the dock gate. The dead man's torch is the one thing anybody on the Hook has left him on purpose. Three people will pay him well to part with it, and tomorrow he needs what they would pay.
@@ -96,21 +96,25 @@ AGAR (soft, to Garbutt): The Harbour Board lets that landing. One would expect a
 
 THE WIDOW: You'd put a tenancy on a wet step, Geoffrey.
 
-Then each of them bids for it, and what Frank fetched this week sets the bid. A head he has brought something for makes an offer. A head he has brought nothing for names the same thing as a threat.
+Then each of them bids for it, and what Frank holds sets the bid. A head he holds something for, or over, makes an offer. A head he holds nothing for names the same thing as a threat. Before the bids, what he holds he can lay on the cloth in words, one thing or all of them, and each is said in front of the other two:
+
+- If he saw Danny on the Exchange. FRANK: Mr Cammack drives Mr Ombler. Tuesdays and Wednesdays. The bank, the cold-store road, the lock-ups. (He looks at Agar.) Miss Sedman prints what she knows. Agar does not look at Danny. Danny looks at nobody. AGAR: One does not discuss one's clerk's arrangements at a funeral, Mr Nowak. He takes out a fountain pen.
+- If he holds the Widow's cases unopened, or sent Kevin to her door. FRANK: Four cases, Mrs Jensen, counted, not one opened. They're in my yard. (Or: Your Kevin came to your door himself. I sent him.) THE WIDOW: I know. I counted them, and him.
+- If Danny is on the top line, or a man of his is Frank's. FRANK: Your lad at Grace's sink washes pots for me now, Mr Cammack. (Or, to the top line: You're on my board, top. You put yourself there by being right.) DANNY: Don't be nice to me at a funeral, nephew. I'll cry in the ham.
 
 Agar takes a letter from his inside pocket, typed, to Mr Nowek. He unscrews a fountain pen, strikes out the e, writes an a above it, and initials the change. Then, for the first time, he looks at Frank.
 
-AGAR: Mr Nowak. The licence, renewed. The yard as it stands. (With no paper of his in Frank's pocket: Mr Nowak. The yard reverts to the freeholder at Lady Day. Unless.)
+AGAR: Mr Nowak. The licence, renewed. The yard as it stands. (With nothing of his in Frank's hand: Mr Nowak. The yard reverts to the freeholder at Lady Day. Unless.)
 
 Before the letter is across the cloth the Widow sets the milk jug down on it.
 
-THE WIDOW: No tax on your cars from tonight, and my name behind your gate entries on Friday. I don't ask, Mr Nowak. I'm telling you what you're short of. (With no load of hers come home: Five pound a car is five pound a car. And there's the haddock.)
+THE WIDOW: No tax on your cars from tonight, and my name behind your gate entries on Friday. I don't ask, Mr Nowak. I'm telling you what you're short of. (With nothing of hers come home: Five pound a car is five pound a car. And there's the haddock.)
 
-DANNY: Third line, no arrow, and my lad comes off your step. I'll even learn him to say Mickey's. (With no man of his at Grace's sink: Top line. Half. I'm not greedy, I'm just first.)
+DANNY: Third line, no arrow, and my lad comes off your step. I'll even learn him to say Mickey's. (With nothing of his in Frank's hand: Top line. Half. I'm not greedy, I'm just first.)
 
 When the pot is empty Garbutt stands, and so the tea is over. The torch is still on the cloth. The player's hand takes it up, and it goes one of three ways.
 
-- Into his pocket. FRANK: "It came to his family." Nobody at the table says no to a parcel with a label on it. All three have been refused at a funeral, and each remembers it in the five mornings that come.
+- Into his pocket. FRANK: "It came to his family." Nobody at the table says no to a parcel with a label on it. All three have been refused at a funeral, and each remembers it in the week that comes.
 - Across the cloth, to one of them. That head has the landing, and pays what was bid, and the other two saw. Grace takes the black-edged card off the sideboard and lays it face down.
 - Onto the sideboard, by the card. Nobody has it, and nobody pays. Danny's lad stays where he is.
 

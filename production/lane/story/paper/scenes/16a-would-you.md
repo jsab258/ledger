@@ -4,11 +4,23 @@
 - What wakes it: S44 played; the morning after; the postman has stopped at the counter with the Customs letter (S47). Sheila is at her desk. If the yard took the arm, Frank is in plaster and on the telephones.
 - Who must be present: Sheila. Pauline at the radio. Fallback: Sheila gone, the beat is asked of Pauline, at the radio, in the same words with her name ("Pauline. Would you stop on."), and her answer is her own.
 
-Frank is trying to get through five mornings with a man from Customs, and he cannot do it alone. He will give up the thing he has kept since the boat: that he never needed anybody to say yes.
+Frank is trying to get through a week of a man from Customs reading his books, and he cannot do it alone. He will give up the thing he has kept since the boat: that he never needed anybody to say yes.
 
 ## Staging
 
-Mickey's, half past nine, the morning after the yard. Darren's pound coin is on the counter where Sheila has put it, with a slip under it. The storm lamp is in the corner, out. If the yard took the arm, the sling is the first thing anybody sees, and Frank is standing at the telephones because he cannot sit and write.
+Mickey's, twenty-five past nine, the morning after the yard. Darren's pound coin is on the counter where Sheila left it last night, with a slip under it. The storm lamp is in the corner, out. If the yard took the arm, the sling is the first thing anybody sees, and Frank is standing at the telephones because he cannot sit and write.
+
+Before anybody comes in, the office is his alone for five minutes, and the camera stays with him (the story round of December 2026: the lead seen alone, armour off, with nobody watching).
+
+If the yard took the arm: his jacket is on, and open. He tries the middle button with his right hand. It will not go. He pins the lapel against the edge of the counter with his hip and tries again. It slips. A third time. Then Sheila's key turns in the street door and he drops his hand, fast, as if he had been caught at the tin.
+
+Sheila comes in, and sees the open jacket, and says nothing. She puts her bag down, reaches over the counter, does the button up in one movement, the way she does the clasp on her bag, and goes to the kettle.
+
+SHEILA: Kettle's on, Frank. (If she does not yet call him Frank: Kettle's on.)
+
+If he kept the arm and let the cars go out past him: he is at the board with his back to the street. He counts the brass hooks aloud, the way he counts doors, and stops at the first bare one, and does not finish. Sheila's key turns. He is looking at the street when she comes in.
+
+If the yard ended with every key on its hook, he is at the counter, and there is nothing for the camera to catch. Sheila comes in and hangs her coat on her chair.
 
 ## The scene
 
@@ -16,7 +28,7 @@ Sheila opens the letter with the paper knife, reads it once, and turns it round 
 
 SHEILA: Nowak. Spelt right. (She taps it.) That's how you know it's serious.
 
-PAULINE: Five mornings. From Tuesday week. (Reading over her shoulder.) He wants the takings, the cars, an invoice, the gate and week one.
+PAULINE (reading over her shoulder): "An officer will attend from nine on Tuesday the twenty-seventh to inspect the records of the business, concluding at five on Saturday the first." (She turns it over.) Hebblewhite. Investigation Officer. The Custom House. (If Ron went in on the night between: That's him. That's the one that charged Ron.)
 
 SHEILA: He wants thirty-one years.
 
@@ -24,7 +36,7 @@ She takes her coat off the back of the chair and hangs it on the hook by the doo
 
 The player has the counter. He can pick up the letter, ring the next fare, or speak. If he speaks, Frank has one line, written, and the player chooses only whether to say it.
 
-FRANK: Sheila. (He does up the middle button, one-handed if it is one hand.) Would you stop on. Through the five mornings. I can count a tin. I can't read thirty-one years.
+FRANK: Sheila. (He does up the middle button; or, if it is one hand, his hand goes to the one she fastened.) Would you stop on. Through his week. I can count a tin. I can't read thirty-one years.
 
 Nobody in the office has heard him ask anybody for anything. Pauline turns her chair right round from the radio.
 
@@ -41,12 +53,13 @@ PAULINE: He asked. (To the microphone.) All cars, nothing. (She switches it off.
 
 ## What the player can do
 
-- Ask, or not. Hands: none; one written line, said or not said. Not said, Sheila goes at five on Saturday by her own reading of the firm and comes back on Tuesday for the inspector because the books are hers, without a word between them; the five mornings play the same, and scene 17's "Would you" is the first ask instead.
+- Ask, or not. Hands: none; one written line, said or not said. Not said, Sheila goes at five on Saturday by her own reading of the firm and comes back on Tuesday for Hebblewhite because the books are hers, without a word between them; his week plays the same (scene 17b), and scene 17's "Would you" is the first ask instead.
 - Ask someone else instead. The player can say the same line to Pauline, to Darren, or to Ron if he is free; each answers by his own reading of Frank, and the line counts as the first ask wherever it lands.
 
 ## What the town remembers
 
 - Pauline holds the date and the words. By noon every car has it, though she said nothing on the air: "He asked her."
+- If the yard took the arm, Sheila holds that she did his button up and that he had dropped his hand before she came in. She never mentions it. On the last Saturday, at five, it is the first thing she looks at.
 - Sheila holds that he asked, and what she answered. The ending's friend rule (frame section 8; evening decision 7) reads one true confidence; a first ask said to her is not a confidence, but it is remembered as the morning he wanted something and said so.
 - Ron, if free, hears it from Pauline and says nothing; at the funeral, if the arm is in plaster, he works the gear lever when Frank calls it without being asked, because the asking has been done once already (F7).
 

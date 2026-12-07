@@ -189,3 +189,20 @@ The rule: no first name one letter from a principal's (REGULARS.md).
 - F3. Which scene claims the first time Nowak is spelt right? The sergeant writes it right after Ron spells it (week five, scene 14). Agar says it right on Monday 26 November (week 7, scene 17). The Customs letter is addressed right in week 6 (S47). Ellis says it right from the start, Pauline from week two and Ombler types it right from Tuesday of week 7. Question for the lead. Recommendation: none is "the first"; each is the first of its kind.
 - F4. Card S43 lists Colin Mastin as a first carrier, and S29 and S52 use Ian Megginson and Ombler. Residents carry no spine beat, so a layer-2 carrier goes first. S24's first carrier is already Ron; S46's fallback is Ombler for Agar.
 - F5. A sheet is owed for the Man in Black (no casting sheet exists). He is tall and in black in scene 17. [casting, not a scene]
+
+## The story round (2 December 2026)
+
+Changes for cast_src.py and the people files from the story round of December 2026 (production/lane/story/STORY-ROUND-2026-12.md). Each names where the story now says it.
+
+- SR1. Derek Hebblewhite: role becomes investigation officer, HM Customs and Excise, the Custom House; he is also the Customs officer of the night between (sent for by Ellis, arrives at a quarter to nine, charges whoever signs). The unnamed role "the Customs officer of the night between" is merged into him: no new data file, and the row's id becomes derek_hebblewhite. Add a tie to Ellis (her case is the landing's duty) and to whoever he charged. Never "VAT officer", "tax inspector" or "taxman" in any line. [CAST Hebblewhite; scenes 14, 16a, 17b, 20; S38, S47, S48]
+- SR2. Kevin Needham: add his decency beat (shows Ron the biting point on his own Monday dinner, S12b, scene 07a) and his count remark of week three, "No car moved for it, Mrs Dunn" (scene 09), which the search repeats. His answer at the yard now comes before the lift. [CAST Kevin; S12b, S44; scenes 07a, 09, 15]
+- SR3. Pauline Kitching and Sheila Dunn: each is one of the turn's three suspects in week five, innocently (Pauline's Tuesday lost-property visit to the station's front counter; Sheila's Wednesday lift home in Ellis's car). Add the routines: Pauline at the station Tuesday mornings with the umbrellas and gloves from the cars; Sheila at the bus stop by the chandler's at ten past five. [CAST; S35; scenes 12, 13]
+- SR4. Dennis Iveson: no longer one of the turn's possible sources; keep the lean at Ellis's car window on the worked-example path only. [CAST Iveson; SIDE-CARDS D13; S35]
+- SR5. Philip Danby: the owed line is written: "I've never asked anybody where they came from. You'd be surprised what you're told." Add the routine: a booked fare every Tuesday at ten past four, warehouse row to Fairview, from week three. His trade stays unsaid. [CAST Danby; S08]
+- SR6. Alison Sedman and Ada Vane: each asks Frank once where he was before Mickey's (S08; scene 10b), with DS Ellis at the bail desk (scene 14): the only three who ask, by the owner's decision of 1 December, which changes canon's line on Frank's past.
+- SR7. June Suddaby: add the week-two meeting on Regent House's step, and her reason the firm is not hers (she told Mickey in 1971 she would not stand behind that counter). [SIDE-CARDS D15]
+- SR8. Christine Pickering: her beats become D16 (week three) and S33b (week five, the harbour office step); S42 is struck. [CAST table; S33b, S52]
+- SR9. Craig Fewson: the roll at the yard pays fifty a car, not a tenner (W8's "a tenner a car" is replaced). [S44, F6; scene 15]
+- SR10. Danny Cammack: add his on-stage beats S19b (the chapel yard), S33b (driving Ombler), S45b (the offer), and the brow (S57, scene 19a, replacing the quay). [CAST Danny]
+- SR11. The gate at Mickey's yard: seven foot between its posts, not eight foot four (scene 15; F6); Frank's line becomes "Seven foot, less five foot six, less me."
+

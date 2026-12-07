@@ -27,6 +27,7 @@
   "Rung 4 fronts: blueprint at least 2; prototype 3. Blueprint used (rise.rung4.fronts is still listed as a working value; use act/rung rows from RT-04: five cars, night desk, one front, one round and the cold-store contract for rung 3).",
   "Car handling: prototype driving numbers (accel 6.2 m/s2, top 14.5 m/s, turn) are arcade values not covered by the M1 to M12 bands; the build follows the bands. Prototype values listed only where a blueprint part uses them.",
   "Owed from footage (value null): firearm hit chance, timings, recoil, rate, reload; crowd avoid radius, step-aside time, look-before-step, spawn distance; sound reach of scuffle, voices, doors, engines; witness report strength by kind; car pull amount.",
+  "Gunfight pass 2 Dec 2026 (GUNFIGHT-RULES-2026-12.md): the gun.sound, gun.heard, gunfight, gun.sway, gun.near_ring and police.armed rows added as first values (status working) for the range lab and stage 3; gun.kills_only_at_war, gun.shot_reach_day_m and gun.shot_reach_cap_m superseded. Cover pass 3 Dec 2026 (COVER-PENETRATION-2026-12.md 7.2): the cover rows, gun.sawn_off.one_hole_m and gun.sawn_off.spread_cm_per_m added; the four soft-cover rows of 2 Dec withdrawn before use (kept as the record in gunfight.soft_cover_withdrawn). Hand-overs: data/cover.json, a new file, from COVER-PENETRATION-2026-12.md sections 5 and 7.1; sounds.json to read the band keys; verbs.json to add reload and the four gun orders. Firearm feel rows stay owed from footage.",
   "Traffic arrival gaps are real seconds, but their hour bands are game hours, now 120 s each (the model was written for 30 s hours).",
   "Entries with status 'working' are prototype values the blueprint relies on but does not state; 'ref' entries are held by the economy design.",
   "Added 24 Nov by the data build: 53 sound.reach.* keys so sounds.json and light-weather.json resolve; aliases where tune.json already held the figure, owed (value null) where nothing gives one.",
@@ -3590,6 +3591,9 @@
   },
   {
    "key": "gun.shot_reach_day_m",
+   "status": "superseded",
+   "superseded_by": "gun.sound.far_day_m.revolver",
+   "note": "Gunfight pass 2 Dec 2026: the single reach is replaced by three bands per gun (the gun.sound rows). Value kept so sound.reach.shot still resolves until sounds.json reads the band keys.",
    "value": 177,
    "unit": "m",
    "group": "gun",
@@ -3599,6 +3603,8 @@
   },
   {
    "key": "gun.shot_reach_cap_m",
+   "status": "superseded",
+   "superseded_by": "gun.sound.far_day_m.sawn_off",
    "value": 250,
    "unit": "m",
    "group": "gun",
@@ -3638,6 +3644,8 @@
   },
   {
    "key": "gun.kills_only_at_war",
+   "status": "superseded",
+   "superseded_by": "gun.hit_follows_body_rule_all_states",
    "value": true,
    "unit": "flag",
    "group": "gun",
@@ -3764,6 +3772,953 @@
    "status": "owed",
    "note": "Owed: measure from firearms footage (Y1.5) working_value is a placeholder so the build has a number; replace from footage.",
    "working_value": 0.8
+  },
+  {
+   "key": "gun.sound.near_day_m.revolver",
+   "value": 60,
+   "unit": "m",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Near band edge: a gunshot, placed. Judgement on McFadden 2021 (echoes); path distance; night, rain, drizzle and busy factors apply."
+  },
+  {
+   "key": "gun.sound.middle_day_m.revolver",
+   "value": 180,
+   "unit": "m",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Middle band edge: a bang taken for a shot or a backfire, rough direction. The old 177 m, rounded."
+  },
+  {
+   "key": "gun.sound.far_day_m.revolver",
+   "value": 400,
+   "unit": "m",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45; Indiana State Police test (The Indy Channel, 4 May 2017); ShotSpotter blog",
+   "basis": "real",
+   "chosen": false,
+   "status": "working",
+   "note": "Far band edge: a bang. Open-country 1.6 to 3.2 km scaled by the Core's 8 dB a halving and an assumed 20 dB town gap (unverified)."
+  },
+  {
+   "key": "gun.sound.near_day_m.sawn_off",
+   "value": 85,
+   "unit": "m",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Revolver times gun.sound.sawn_off_over_revolver."
+  },
+  {
+   "key": "gun.sound.middle_day_m.sawn_off",
+   "value": 250,
+   "unit": "m",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Revolver times gun.sound.sawn_off_over_revolver."
+  },
+  {
+   "key": "gun.sound.far_day_m.sawn_off",
+   "value": 560,
+   "unit": "m",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Revolver times gun.sound.sawn_off_over_revolver."
+  },
+  {
+   "key": "gun.sound.sawn_off_over_revolver",
+   "value": 1.4,
+   "unit": "ratio",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "About 4 dB more by the Core's law; judgement (unverified)."
+  },
+  {
+   "key": "gun.sound.busy_factor",
+   "value": 0.7,
+   "unit": "ratio",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Where and when the data marks a place busy (docks at work, market, crane, rush hour)."
+  },
+  {
+   "key": "gun.sound.shots_read_within_s",
+   "value": 3,
+   "unit": "s",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Two or more middle-band bangs within this read as shots."
+  },
+  {
+   "key": "gun.sound.scream_confirms_within_s",
+   "value": 10,
+   "unit": "s",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.sound.placed_max_path_turns",
+   "value": 1,
+   "unit": "count",
+   "group": "gun.sound",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "A near hearer places the shot only where the sound path has at most this many turns."
+  },
+  {
+   "key": "gun.heard.seriousness_near",
+   "value": 0.7,
+   "unit": "number",
+   "group": "gun.heard",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45; 2.5.2 scale (wounding)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.heard.seriousness_middle_as_shots",
+   "value": 0.5,
+   "unit": "number",
+   "group": "gun.heard",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45; 2.5.2 scale (assault)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.heard.flee_within_m",
+   "value": 30,
+   "unit": "m",
+   "group": "gun.heard",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45; 2.5.3",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.heard.look_from_window_nerve",
+   "value": 0.5,
+   "unit": "number",
+   "group": "gun.heard",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.heard.walk_toward_nerve",
+   "value": 0.8,
+   "unit": "number",
+   "group": "gun.heard",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-45",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.will_press",
+   "value": 0.6,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.will_hold",
+   "value": 0.35,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.will_keep_down",
+   "value": 0.15,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Below it: run by an uncovered way, else yield."
+  },
+  {
+   "key": "gunfight.gun_shown_menace",
+   "value": 0.9,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36; CS-10",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "A gun pointed counts at the weapon row's 1.0."
+  },
+  {
+   "key": "gunfight.pointed_within_m",
+   "value": 1.0,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "A barrel line within this of a man counts as pointed at him."
+  },
+  {
+   "key": "gunfight.friend_armed_counts",
+   "value": 1.0,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.friend_unarmed_counts",
+   "value": 0.5,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.blind_fire_grudge",
+   "value": 0.6,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.snap_shot_sway_times",
+   "value": 3,
+   "unit": "ratio",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-36",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.cover_seek_within_m",
+   "value": 6,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-37",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.low_cover_under_m",
+   "value": 1.2,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-37",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.glance_below_deg",
+   "value": 10,
+   "unit": "deg",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Wyant 2018 (5 to 9 degrees); Diaczuk 2017 (9 mm glanced at 10, through at 20)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.shallow_below_deg",
+   "value": 30,
+   "unit": "deg",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Kunz 2012 (30 against 90 degrees); Fogleman 2005 (45 against 90 not significant)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.shallow_through_times",
+   "value": 0.5,
+   "unit": "ratio",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.shallow_harm_extra",
+   "value": 1,
+   "unit": "level",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.max_harm_drop",
+   "value": 2,
+   "unit": "level",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "A shot whose drops add past this stops in that layer."
+  },
+  {
+   "key": "cover.first_pane_harm_drop",
+   "value": 1,
+   "unit": "level",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Police magazine (first shot shatters, second unhindered)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Judgement: no test of toughened glass read; Kunz 2012 (laminated side glass) as direction only."
+  },
+  {
+   "key": "cover.deflect_glass_deg",
+   "value": 2,
+   "unit": "deg",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.deflect_windscreen_deg",
+   "value": 5,
+   "unit": "deg",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Police magazine (bends downward)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Downward. JFI 2013 abstract (plus or minus 5 degrees) unverified."
+  },
+  {
+   "key": "cover.deflect_car_body_deg",
+   "value": 3,
+   "unit": "deg",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.board_max_cm",
+   "value": 5,
+   "unit": "cm",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.heavy_timber_max_cm",
+   "value": 15,
+   "unit": "cm",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Gun Tests 2015 (lead round-nose through 6 in of pine)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.sheet_max_mm",
+   "value": 1.2,
+   "unit": "mm",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Fogleman 2005 (car door skins 20 gauge)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.plate_max_mm",
+   "value": 4,
+   "unit": "mm",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Heavy metal from 5 mm."
+  },
+  {
+   "key": "cover.packed_step_cm",
+   "value": 30,
+   "unit": "cm",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.partition_full_walls",
+   "value": 2,
+   "unit": "count",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Gun Tests 2015 (about six walls for a lead round-nose)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.birdshot_massed_m",
+   "value": 3,
+   "unit": "m",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; McHale 2015 (one hole through 22 mm plywood at 3.0 m)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.birdshot_board_stop_m",
+   "value": 5,
+   "unit": "m",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; McHale 2015 (No. 7.5 and No. 8 stopped by 22 mm at 4.6 m)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.birdshot_glass_stop_m",
+   "value": 10,
+   "unit": "m",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.bird_massed_board_max_cm",
+   "value": 2.5,
+   "unit": "cm",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; McHale 2015",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.bird_near_board_max_cm",
+   "value": 1.5,
+   "unit": "cm",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; McHale 2015",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "cover.ricochet_followed",
+   "value": false,
+   "unit": "flag",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2 (shortfall 9)",
+   "basis": "game",
+   "chosen": false
+  },
+  {
+   "key": "cover.hard_outline_default",
+   "value": false,
+   "unit": "flag",
+   "group": "cover",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; AX-05",
+   "basis": "game",
+   "chosen": false
+  },
+  {
+   "key": "gun.sawn_off.one_hole_m",
+   "value": 1,
+   "unit": "m",
+   "group": "gun",
+   "src": "COVER-PENETRATION-2026-12.md 7.2; Forensic Science International 2021 abstract",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.sawn_off.spread_cm_per_m",
+   "value": 4,
+   "unit": "cm per m",
+   "group": "gun",
+   "src": "COVER-PENETRATION-2026-12.md 7.2",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value; replace when sawn-off pattern sizes are read (COVER-PENETRATION-2026-12.md shortfall 5)."
+  },
+  {
+   "key": "gunfight.soft_cover_withdrawn",
+   "value": null,
+   "unit": "none",
+   "group": "gunfight",
+   "src": "REVIEW-GUNFIGHT-COVER-2026-12.md (3 Dec 2026); COVER-PENETRATION-2026-12.md",
+   "basis": "none",
+   "chosen": false,
+   "status": "withdrawn",
+   "note": "The four soft-cover rows of 2 Dec, withdrawn before use and kept below only as the record; nothing reads them. CS-37 reads data/cover.json and the cover rows.",
+   "rows": [
+  {
+   "key": "gunfight.soft_cover_pass.revolver",
+   "value": 0.68,
+   "unit": "ratio",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-37; Fogleman, Craigie and Stobbe 2005 (41 of 60 handgun rounds through police car doors at 15 ft)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working",
+   "note": "Not a .38 or a 1990 car: unverified for them."
+  },
+  {
+   "key": "gunfight.soft_cover_harm_levels_down",
+   "value": 1,
+   "unit": "count",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-37",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.soft_cover_passes_shot_under_m",
+   "value": 5,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-37",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "No source read for pellets through doors."
+  },
+  {
+   "key": "gunfight.soft_cover_stops_shot_beyond_m",
+   "value": 15,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-37",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "record_end": true
+  }
+   ]
+  },
+  {
+   "key": "gunfight.dash_rise_s",
+   "value": 0.5,
+   "unit": "s",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-38",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.flank_max_path_m",
+   "value": 40,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-38",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.flank_max_s",
+   "value": 20,
+   "unit": "s",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-38",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.near_miss_close_m",
+   "value": 1.0,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39; Kubala and Warnick 1979 p. 2-9",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.near_miss_close_fear",
+   "value": 0.25,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.near_miss_wide_m",
+   "value": 3.0,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.near_miss_wide_fear",
+   "value": 0.1,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.shotgun_report_fear",
+   "value": 0.05,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.pinned_base_s",
+   "value": 3.6,
+   "unit": "s",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39; Kubala and Warnick 1979 p. 1-4 (a CDEC model)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.pinned_per_round_s",
+   "value": 0.6,
+   "unit": "s",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39; Kubala and Warnick 1979 p. 1-4 (a CDEC model)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.pinned_cap_s",
+   "value": 10,
+   "unit": "s",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39; inside the 10 to 60 s models used, Kubala and Warnick 1979 p. 1-4",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.covering_fire_every_s",
+   "value": 1.5,
+   "unit": "s",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-40",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.no_fire_friend_line_m",
+   "value": 1.0,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-40",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.hunt_max_real_s",
+   "value": 120,
+   "unit": "s",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-41; DP5-C03 span",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.hunt_war_times",
+   "value": 2,
+   "unit": "ratio",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-41; CS-43",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.yield_gunpoint_within_m",
+   "value": 8,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-42",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.bluff_call_nerve",
+   "value": 0.8,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-42",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.regrab_grudge",
+   "value": 0.6,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-42",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.regrab_nerve",
+   "value": 0.5,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-42",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.fire_first_grudge",
+   "value": 0.6,
+   "unit": "number",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-43",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.cornered_within_m",
+   "value": 2,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-43",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.war_revenge_within_m",
+   "value": 20,
+   "unit": "m",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-43",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gunfight.war_carriers_per_firm",
+   "value": 3,
+   "unit": "count",
+   "group": "gunfight",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-43; 2.13",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "The head's man and up to two more."
+  },
+  {
+   "key": "gun.sway_steady_deg",
+   "value": 1.0,
+   "unit": "deg",
+   "group": "gun",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "One standard deviation when settled; calculated to reproduce the simulator's revolver table (8 m torso 80% against 79%; 3 m arm 61% against 63%). Footage owed."
+  },
+  {
+   "key": "gun.sway_moving_times",
+   "value": 2,
+   "unit": "ratio",
+   "group": "gun",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Footage owed."
+  },
+  {
+   "key": "gun.sway_emptied_times",
+   "value": 1.5,
+   "unit": "ratio",
+   "group": "gun",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Wind under 0.18. Footage owed."
+  },
+  {
+   "key": "gun.sway_flinch_times",
+   "value": 1.5,
+   "unit": "ratio",
+   "group": "gun",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39; CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.sway_flinch_s",
+   "value": 1.0,
+   "unit": "s",
+   "group": "gun",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-39; CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.near_ring_within_m",
+   "value": 2,
+   "unit": "m",
+   "group": "gun",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "gun.near_ring_s",
+   "value": 2,
+   "unit": "s",
+   "group": "gun",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "Judgement; loud-noise softening (AX-04) applies."
+  },
+  {
+   "key": "gun.hit_follows_body_rule_all_states",
+   "value": true,
+   "unit": "flag",
+   "group": "gun",
+   "src": "D3 answered yes 25 Nov; CS-23, CS-31",
+   "basis": "none",
+   "chosen": false,
+   "note": "Replaces gun.kills_only_at_war."
+  },
+  {
+   "key": "police.armed_response_times_ordinary",
+   "value": 2.5,
+   "unit": "ratio",
+   "group": "police",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-44; Hungerford report 1987 paras 44, 49, 51 (unarmed about 15 min, first armed about 40 min after the first call)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "police.armed_response_min_extra_real_s",
+   "value": 180,
+   "unit": "s",
+   "group": "police",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-44",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "police.constable_closes_in_nerve",
+   "value": 0.8,
+   "unit": "number",
+   "group": "police",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-44",
+   "basis": "game",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "police.armed_fire_only_at_gun_pointed",
+   "value": true,
+   "unit": "flag",
+   "group": "police",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-44; Hansard 14 Oct 1991 (police shots on 3 occasions in 2,874 operations, 1990)",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "police.armed_enter_at_night_only_for_danger",
+   "value": true,
+   "unit": "flag",
+   "group": "police",
+   "src": "GUNFIGHT-RULES-2026-12.md CS-44",
+   "basis": "game",
+   "chosen": false
   },
   {
    "key": "crowd.avoid_radius_m",
@@ -9065,6 +10020,7 @@
   },
   {
    "key": "sound.reach.shot",
+   "note": "Gunfight pass 2 Dec 2026: a shot is heard in three bands (gun.sound.near_day_m, middle_day_m, far_day_m by gun); sounds.json owes the switch to those keys (hand-over).",
    "unit": "m",
    "group": "sound",
    "basis": "none",

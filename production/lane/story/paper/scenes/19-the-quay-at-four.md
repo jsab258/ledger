@@ -1,4 +1,6 @@
-# 19. The quay at four
+# 19. The quay at four (superseded)
+
+Superseded on 2 December 2026 by scene 19a, the brow at four (19a-the-brow-at-four.md; the story round of December 2026, the owner's decision of 1 December: the last confrontation moved from the quay edge to the ferry brow). Frank's written lines from this text are carried into 19a, which is now the scene of record. Kept for the record; nothing below is played.
 
 - Where it sits: Act III, the last day, Saturday 1 December, an hour before the books open. The opponent, faced in person.
 - What wakes it: the man from Customs and Excise has asked for week one; it is afternoon; the day book is not on the counter. Danny Cammack has turned, from a cause the player made and watched (his name chalked third, or nowhere, and asked for twice more), and has the brass key he never gave back. If Danny was given the top line and stayed, Craig Fewson has taken the key off him; see Variants.

@@ -1,5 +1,7 @@
 # 14. The night between
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/14-the-night-between.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: week five, from the Friday morning in the cells to nine on the Saturday. The heaviest scene in the game.
 - What wakes it: the search has played and Frank is in custody. Ron has walked into the station by himself, in the coat he wore to Mickey's funeral, asked for DS Ellis by name, and offered a statement nobody asked him for.
 - Who must be present: Ron Kirby. DS Ellis. The custody sergeant. Through the night, where Frank goes: the man he put on the landing (if Danny's lads hold it, one of Danny's lads stands in his place for this night), DC Wardell, Rita Welburn, Simon Ombler and Geoffrey Agar, Craig Fewson. Fallback: none. Ron is never gone; if he was put in hospital this week he has walked in with his arm strapped.

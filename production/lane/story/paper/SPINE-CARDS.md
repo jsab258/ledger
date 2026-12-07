@@ -4,6 +4,8 @@ Written 24 November 2026 by the lead's helper, from the lead's brief (PAPER-BRIE
 
 Amended 30 November 2026 (design queue item 6) for his rulings of 29 November (the bond at the night between, Ron's amends, the Landing's gun, the first hour's timing) and the card rules they need; each change is listed in LOG.md and in production/lane/story/STORY-ADOPT-2026-12.md. The scenes and the five Frank-written texts are unchanged; where a card and a scene now differ, the scene's header (scenes/HEADERS.md) says which path the written scene plays.
 
+Amended 2 December 2026 (the story round, for the owner's decisions of 1 December; production/lane/story/STORY-ROUND-2026-12.md): weeks six and seven tightened (Garbutt's three fetch jobs cut, S41 and S42 struck and S43 kept only as the empty-handed fallback; the five mornings become Hebblewhite's Tuesday and three nights, S48 and S51 to S55); Hebblewhite tied to Ellis's case as the Customs and Excise officer who charges at the night between (S38, S47); Danny on stage in weeks three, five and six (new cards S19b, S33b, S45b) and the last confrontation moved to the ferry brow (S57); the turn rebuilt (new card S12b for Kevin's decency; S35's leaks are now Kevin, Pauline and Sheila, people who sit beside the book; the reveal comes before the lift at the yard, S44); the closes played, with the named people's lines as a short coda (S59 to S61); and the period, custody and mechanical fixes (S38, F5, F6). Where a card and a scene differ, the scene wins, as before.
+
 ## What a card is, and how the director uses it
 
 A card is one authored beat of the spine. Seven of them are deed cards, F1 to F7, one a game week: a deed of Frank's own (frank-test/DEEDS.md; the owner's decision of 24 November), decided by him, done at his own risk, seen by the town and retold. Each can be declined, and the town says so. Four play inside another card (F1 in S01, F4 in S24, F5 in S38, F6 in S44) and add no weight of their own. The story director holds every card in one pool. It never moves the world: the Core moves the rivals, Ellis, the rungs and the name ladder (the new owner, Nowak, Frank, Frankie), all on Frank's deeds. The director only chooses which card, among those whose Conditions are already true, plays next, and when. It takes the highest Priority first (5 plays as soon as it is true and the pacing allows; 1 waits for a gap), then the card whose sign has stood longest, then checks Weight against the pacing. Weight: light (a rest, a laugh or a small deed, a few real minutes), middle (a job or a scene with a cost), heavy (only four: the Landing's night, the night between, the yard, the quay at four). Cooldown is the game time after a card ends before the director may start another spine card; side stories and the street fill it. Conditions name world state only, never real time. A Condition that names a card ("S24 played") is shorthand for the state that card leaves (BLUEPRINT-12, the card rules), and reads "played or lapsed": a card that can no longer wake (its carrier dead or gone, its place bought or broken, its window passed) lapses into its own Fails into line, and the cards after it read the state that line leaves. Where that line needs a carrier who is gone, only its state plays (what the town then holds), without his words. Time: a game day is 48 real minutes, a game hour 2 real minutes, a game week about 5.6 real hours.
@@ -15,11 +17,11 @@ The pacing rules, in both clocks:
 - At most one heavy card in a game week (Monday to Sunday), a light or funny card after each (except the quay, whose rest is the counter at five), and at least 60 game hours (2.5 game days; 2 real hours) between two heavy cards.
 - No card plays twice. Neighbouring cards differ on at least three of the seven shape fields. A gap is filled by a side story or a street happening before any filler job; never by standing at a post.
 - The Ledger always holds the week's aim in its speaker's words and, beneath it, one named next thing (who, where, what for). No markers.
-- Fail-safes, all in game time: Garbutt brings the Landing at the start of game week 4 if nothing has woken it; lesson five plays after the Landing whatever lessons were taken, and before the end of game week 5; the turn comes by the end of game week 5, and its tip is Kevin's word to Ellis on the Monday (S35's tip line), a leak the player can watch, hear of or work out, with two other leaks beside it; the room at Grace's is on the Monday Garbutt names, the Monday of game week 7; the first morning always wakes on the Tuesday after it, and every result at five reaches one close. A heavy card, and Garbutt's Monday (the funeral, F7, and its tea, S46), wake where Frank sleeps: the call that brings them comes to the flat above the office (Julie's or Ada's telephone call for the yard; the Man in Black at the door on the Monday). The Landing is the exception: planned in the afternoon (S23), it plays without a sleeping or absent Frank by S24's absent line, and the gun is said to him within a game day.
+- Fail-safes, all in game time: Garbutt brings the Landing at the start of game week 4 if nothing has woken it; lesson five plays after the Landing whatever lessons were taken, and before the end of game week 5; the turn comes by the end of game week 5, and its tip is Kevin's word to Ellis on the Monday (S35's tip line), a leak the player can watch, hear of or work out, with two other leaks beside it; the room at Grace's is on the Monday Garbutt names, the Monday of game week 7; Hebblewhite's Tuesday (S48) always wakes on the Tuesday after it, and every result at five reaches one close. A heavy card, and Garbutt's Monday (the funeral, F7, and its tea, S46), wake where Frank sleeps: the call that brings them comes to the flat above the office (Julie's or Ada's telephone call for the yard; the Man in Black at the door on the Monday). The Landing is the exception: planned in the afternoon (S23), it plays without a sleeping or absent Frank by S24's absent line, and the gun is said to him within a game day.
 - Where a card needs a person, its fallback covers him absent or hostile, and a second way in covers him dead.
 - Two chairs keep the spine standing. If Danny is dead or gone, or was given the top line and never turned, Craig Fewson has the brass key and is the man on the quay. If Sheila has left, the book lies on the counter with the pen on it. Ron has no chair and no guard: a rival's harm to him, or Frank's, runs as anyone's (his decision 8 of 25 November; the card rules), and each card that names him reads his condition and plays its fallback. At the night between he walks in only if the bond holds (Frank kept faith with him: the lessons, no betrayal); otherwise, or if Ron is dead, the line falls on Frank himself, no stand-in (his ruling of 29 November; S37, S38). A card may name a fallback for a single beat where Ron has been sent elsewhere.
 
-The calendar of 1990: game week 1 opens on Monday 15 October; the Landing is on the Saturday of the town's display in week 4, with Remembrance Sunday after it; the search is Friday 16 November; the room at Grace's is Monday 26 November; the five mornings run Tuesday to Saturday 1 December, the day the Harbour Board chains the old dock gate.
+The calendar of 1990: game week 1 opens on Monday 15 October; the Landing is on the Saturday of the town's display in week 4, with Remembrance Sunday after it; the search is Friday 16 November; the room at Grace's is Monday 26 November; Hebblewhite's week runs Tuesday 27 November to Saturday 1 December (a day of reading, three nights from Wednesday to Friday, each item due at nine the next morning, and week one at five on the Saturday), the day the Harbour Board chains the old dock gate.
 
 Shape card fields: opening (how it starts), turn (what changes inside it), ending (how it closes), action (what the hands do), place, company (who is beside Frank), mood.
 
@@ -113,7 +115,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Carriers: Danny Cammack on the counter with a bacon sandwich and the day book; Craig Fewson on the wall (met here); Ron, who walks the white hatchback down with docker's hand signals, the closed fist for stop; Sheila. Fallback: left a game day, Danny moves it and tells the street his way.
 - The sign before it: Kevin double-parked in car one, a hand flat on the horn.
 - The aim it sets or serves: the corner, the edge on Ron's fist, or the water. "It's on my rank, so it's on my board. Car three. Two pound forty to the quay. Sheila, put it in the book." Danny's twenty: take it, change it, or push it back.
-- What the town remembers: "You're never him that put Cammack's motor on the edge"; Lee: "Was it Ron?" Fewson keeps how he was treated. Feeds S14, F2 and the quay (S57).
+- What the town remembers: "You're never him that put Cammack's motor on the edge"; Lee: "Was it Ron?" Fewson keeps how he was treated. Feeds S14, F2 and the brow (S57).
 - Fails into: ignored, Danny has the rank and the first story.
 
 ### S07 Ada's tea
@@ -139,6 +141,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Carriers: Alison Sedman. Fallback: if she is away or will not ride, Philip Danby, walking the row, asks for the same ride; if she is dead, Danby's walk is the only way in. Either can be a friend the ending counts.
 - The sign before it: Pauline: "Lady for the warehouse row. At this hour. Says she's press."
 - The aim it sets or serves: Alison: "Just past where it burned. I want to see what the street lamp shows."
+- Frank's past (the story round of December 2026, decision 2: he never says where he was before the ferry; two or three people may ask, and he turns it aside): on the way, Alison asks, because it is her job. ALISON: "Where were you before Mickey's? I ask everybody. It's the job." FRANK: "Sedman. S, E, D, M, A, N?" ALISON: "That's right." FRANK: "I ask everybody. It's the job." She writes it down anyway, in shorthand, and laughs once. Whatever the player types, Frank does not name a place he was before the boat (canon); a line that would is not said, and the written one is said instead. With Danby in her place, he does not ask: he is the one man on the Hook who never asks where anybody came from, and says so ("I've never asked anybody that. You'd be surprised what you're told.").
 - What the town remembers: whether he waited with the engine running. Feeds the collision (S31) and the closes.
 - Fails into: refused, she walks it, and her column calls Mickey's "closed to the public".
 
@@ -196,6 +199,19 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - The aim it sets or serves: what Ron names, he has seen ("Coming up on the ice house. That's the ice house. Leaving the ice house."); he does not name the pen. At the ferry rank: "Get a third car on that board and stand on the ferry rank till they stop asking whose it is."
 - What the town remembers: Brenda: "Big lad in a little car." The pen and Stathers saw Ron under an L. Dents stay on car two, beside any scrape from the tenfoot (F1). Pauline, whenever Ron has her out: "Tell him two real minutes." Feeds S21, S24, S33, S39.
 - Fails into: refused, nothing is lost. Kevin gives a skipped lesson in its week, complaining, so Ron has four by the Landing unless Frank stopped them; then S24's fallback plays.
+
+### S12b The biting point
+- Act and week: Act IIa; game week 2, a Monday, a quarter past twelve (scene 07a; the story round of December 2026: Kevin's decency planted before the turn).
+- Conditions: S12 played or refused; Ron on Mickey's L-plates and free; Kevin Needham on the firm and on his Monday dinner; Frank goes into the yard. If not on the Monday of week 2, the Monday of week 3.
+- Priority: 2
+- Weight: light
+- Cooldown: 2 game hours (4 real minutes).
+- Shape card: opening an engine running for nobody; turn a man caught being kind; ending a lesson given back or let be; action talk; place the yard; company Kevin, Ron; mood quiet, wry.
+- Carriers: Kevin, crouched at car two's open door with a hand on the wing; Ron at the wheel. Fallback: Ron dead or remanded, or Kevin sacked at D01: it does not play.
+- The sign before it: car two's engine heard through the back wall on a Monday dinner, with nobody booked.
+- The aim it sets or serves: none set. Kevin shows Ron the biting point with the handbrake on: "Feel her lean? That's your biting point." Seeing Frank: "Don't tell him, Ron. He thinks he's the only one in this firm with feet." Kevin's Monday is said in the owner's hearing: "Half twelve I'm off up Dock Road. Mondays." Frank lets him carry on, takes the lessons back ("Ron's lessons are mine": Kevin gives no lesson Frank skips from then on), or says nothing.
+- What the town remembers: Ron holds that Kevin taught him on his own dinner; Pauline hears it through the wall every Monday. Frank's "you'd learned him the clutch" at the yard (S44) is earned here. Feeds S24 (the lessons' count), S33, S35, S44.
+- Fails into: not seen, Kevin's lessons are only counted (lesson five: "He learned me the clutch, Kevin did").
 
 ### S13 A first man
 - Act and week: Act IIa; game week 2.
@@ -301,6 +317,19 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - The aim it sets or serves: "Thirty-five I can do. Same as your first night?" She turns the book round to his own line. Then the telephone rings and the red book lies open: Night. What it was. Brought in by. R. Kirby down the column; brown pages of M.S. before. "That's mine." "You want your name in there, you go and fetch it yourself."
 - What the town remembers: from this week Sheila reads the third column back on Sundays. Feeds S33, S36 and the counter (S58).
 - Fails into: kept out of the book, it is cash in a cocoa tin.
+
+### S19b The chapel yard
+- Act and week: Act IIa; game week 3, an afternoon going to dusk (scene 09a; the story round of December 2026, decision 1: Danny on stage in weeks three to six).
+- Conditions: S14 played; Frank goes up to the chapel yard, alone or walked up by Ron ("Say when. I know where he is." from the first morning); Danny alive and on the Hook. From week 3 to Remembrance Sunday.
+- Priority: 3
+- Weight: light
+- Cooldown: 4 game hours (8 real minutes).
+- Shape card: opening a man alone at a grave; turn a grievance said without a joke; ending a grin put back on; action talk; place the chapel yard's new end; company Danny, Ron at the gate; mood still, raw.
+- Carriers: Danny, cap off, at the foot of Mickey's unmarked strip; the jam jar of dead chrysanthemums at its head (Ron's, bought with the pawned watch, D19; nobody says so); Ron at the lych gate if he walked Frank up. Fallback: Danny dead or gone, the grave alone; not gone up by Remembrance Sunday, it lapses and Father Walsh says Mr Cammack has been up most afternoons.
+- The sign before it: the white hatchback empty at the lych gate.
+- The aim it sets or serves: none set; Danny's grievance seen. "Nine year I drove him... Then a letter comes, and a lad gets off the boat and asks Sheila is that him." Frank: "He left it to me." ("Aye. Because he never had to look at you."); "I'd have walked past him on the boat. I said so at his counter. I'll not say different up here."; or the middle button, done up at the head of the grave ("He did that. Before owt he meant."). At the lych gate Danny says "Nephew" again, with the grin back on. Ron, after: "Mickey'd have paid her, boss. At the gate. And kept his suit clean."
+- What the town remembers: nobody but the digger and Ron. Danny holds Frank's line, and every "nephew" after it has the grave in it. Feeds S26b, S46 and S57.
+- Fails into: lapsed, nothing is lost; Danny's grievance is only chalked.
 
 ### S20 The contract: four cars and four mornings
 - Act and week: Act IIa; game week 3, the start of the week.
@@ -431,8 +460,8 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Shape card: opening a car booked for two hundred yards; turn a town's version let stand; ending two minutes on two kerbs; action talk; place Mickey's counter and the kerb; company Danny, Brenda, Pauline; mood dry, still.
 - Carriers: Danny in a black tie; Brenda on her way to the cenotaph; Pauline and the radio's squelch. Fallback: Danny dead or gone, Fewson comes and does none of it as well.
 - The sign before it: Danny's lads under the overhang at first light, in their good coats, or the cases left on the stones gone by morning.
-- The aim it sets or serves: one of Danny's gains played in person, not heard about (the re-score's opponent gap): the town says Cammack took the landing and he lets it be said, unless Frank's answer changes how it is told; and his moment for Mickey (OR-11): the two minutes Mickey stood on that kerb every year, and the squelch turned the way Mickey showed him.
-- What the town remembers: the version Frank allowed, by noon; Pauline holds the squelch. Feeds S27, S28, S34 and the quay (S57).
+- The aim it sets or serves: one of Danny's gains played in person, not heard about (the re-score's opponent gap): the town says Cammack took the landing and he lets it be said, unless Frank's answer changes how it is told; and his moment for Mickey (OR-11): the two minutes Mickey stood on that kerb every year, and the squelch turned the way Mickey showed him. After the two minutes, if Frank stood them, Ada comes down off her step and asks where he stood last year; he asks her back (decision 2 of the story round: one of the three who ask).
+- What the town remembers: the version Frank allowed, by noon; Pauline holds the squelch. Feeds S27, S28, S34 and the brow (S57).
 - Fails into: Frank not at the office, Brenda tells it to Sheila and Danny lets it stand to her; the gain is the same.
 
 ## Act IIb, The Squeeze (game week 5)
@@ -525,7 +554,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Carriers: Ron. Fallback: none; Ron's refusal is the card.
 - The sign before it: the Landing's wound, and the town learning on Sunday what it heard on Saturday. "They've fired one now. Next time it's at you, boss."
 - The aim it sets or serves: Mickey's revolver becomes a choice with a price: Ron will not ride with it. "I'll walk, boss. It's not far to anywhere."
-- What the town remembers: Ron knows what Frank carries. The Landing's shot alone does not arm the quay; Frank taking the revolver out of the drawer does: then the quay is a gun on the dash (S57), and he comes to it alone.
+- What the town remembers: Ron knows what Frank carries. The Landing's shot alone does not arm the quay; Frank taking the revolver out of the drawer does: then the brow is a gun on the dash (S57), and he comes to it alone.
 - Fails into: left in the drawer, nothing.
 
 ### S33 Lesson five
@@ -540,6 +569,19 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - The aim it sets or serves: Ron names everything, and each place where Frank knows somebody talked this week ("That's Grace's window. That's where your lad sat."). At the white board he draws the handbrake up himself, switches off: "That first night. What did you have her put in the book?" The truth, a lie, or nothing. "Handbrake's yours, boss." Only Frank's hand moves the car.
 - What the town remembers: Ron holds the answer word for word. The ice house on the way home is the last building he names before the night between. Feeds S37 and S50.
 - Fails into: walking off, Ron sits at the board until dark; nothing said is still an answer.
+
+### S33b The driver's seat
+- Act and week: Act IIb; game week 5, the Tuesday or Wednesday morning, about ten (scene 12a; the story round of December 2026, decision 1).
+- Conditions: S26b played; the week of the search, before the Friday; Frank on the Exchange for any reason. Since the Landing Simon Ombler pays Danny's crew in cash on Tuesdays and Wednesdays, and Danny drives him to do it.
+- Priority: 3
+- Weight: light
+- Cooldown: 2 game hours (4 real minutes).
+- Shape card: opening a rear door held open; turn eyes across a street; ending a car pulling out like a learner's; action wait; place the Exchange, under the brass plates; company Danny, Ombler, Christine; mood grey, still.
+- Carriers: Danny, cap in hand, at the rear door of his own white hatchback; Ombler with his document case; Christine Pickering on the harbour office step ("Mr Ombler's had a driver since the fireworks, Mr Nowak. He never had one before."). Fallback: Danny gone, Fewson drives him; Frank not on the Exchange either morning, the fact is had only by following Danny or from the man at Grace's sink (D10).
+- The sign before it: the hatchback at the kerb outside a lawyer's door, engine running, nobody in the driving seat.
+- The aim it sets or serves: none set; Danny's gain (5), a paymaster, seen as his fear: being somebody's driver again. Wordless between the two men. Followed, the hatchback goes to the bank, the cold-store road and the lock-ups, where Ombler hands Danny an envelope through the window.
+- What the town remembers: Christine holds that he saw it and asked her nothing (her second touch before week 7, with D16). Frank holds a fact he can lay on the cloth at Grace's (S46) for Agar and against Danny, and turn on Danny's offer (S45b). Feeds S45b, S46, S52, S57.
+- Fails into: unseen, nothing; the fact stays the town's to find.
 
 ### S34 The pact turning
 - Act and week: Act IIb; game week 5 into 6.
@@ -557,7 +599,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 ### S35 The notice and clearing the office
 - Act and week: Act IIb; game week 5, the evening before the search.
 - Conditions: S24 and S33 played; the Thursday of game week 5 at the latest; the warrant sworn on the Wednesday on Kevin's word.
-- The tip (settled 1 Dec 2026 by item 10d, his pick of 1 Dec 13:45, "Solvable leak"; replaces the provisional merged rule of CHECK-STORY-ENGINE 3.1): on the Monday of game week 5, at dinner, Ellis's plain car pulls car one in on Dock Road with the Widow's errand in its boot (Kevin Needham's Monday run, where his forty-two miles go, D01). She shuts the boot herself and lets him go for a word: over a tea in Grace's window he tells PC Garton where to read (the first night's ten o'clock line, booked by R.K., which no car drove, as he knows from the drivers' sheets he brings to the Friday count and the radio log he hears), and blames car one's forty-two unbilled miles on Ron, who cannot drive. He signs nothing; the Widow's eyes are never seen to sign. Garton's pocketbook is the grounds (BLUEPRINT-02 LH-09's item 10c line: an informant who will not sign counts nothing at a count, but may give the grounds for a search); Ellis swears the information before the justices on the Wednesday, and searches on the Friday. Who can know: anyone at Grace's or on Dock Road at dinner sees it (G12, the sight map); every set on the Hook hears car one off the air for an hour ("Car one. Kevin. Kevin, love."); Grace tells whoever asks who Trevor Garton had his dinner with, and that Trevor paid; car one's log on its hook shows Monday "dinner, 12.30 to 1.45", his usual hours (his own line: "I'm on my dinner. Half twelve to quarter to two."), though Pauline's radio log has car one off the air from ten past twelve. Two other leaks happen in the world the same week, and neither is the tip: Tuesday evening Iveson leans in at Ellis's car on the warehouse row (what he gives is the night watchman's shape, on F2's path; otherwise nothing she uses); Thursday afternoon Danny books car two to the police station over the firm's own channel from the phone box, a taunt (he has it from Wardell that a warrant is sworn, where Wardell is bought; else from the plain cars on Quay Street). At the search Ellis says the three things that give it away (scene 13): the warrant's day (Wednesday, so not Thursday's call), a fact only the drivers' sheets and the radio log held (no car moved at ten), and the lie about car one's miles (only car one's driver would tell it, and Sheila says Ron is on L-plates). Kevin sacked at D01: he runs her errand in her van, and the stop is the same. Kevin dead or held before the Monday: the tip is Ellis's constable at the counter with nothing to solve; on that path the mystery has no inside answer. Ellis bought: Garton's pocketbook is on paper, so she still has to come (scene 13's variant). His guess: a name Frank gives as the one who brought her, in his own words, to anyone, from the Monday to the yard, is a claim held by the hearer (law 1) and told along the hearer's ties (2.4.1); at the yard the hearer says it back (scene 15), and a named man who hears he was named holds it (Danny says so on the quay, scene 19). The answer is said to Frank's face by Kevin at the yard (S44).
+- The tip (settled 1 Dec 2026 by item 10d, his pick of 1 Dec 13:45, "Solvable leak"; replaces the provisional merged rule of CHECK-STORY-ENGINE 3.1): on the Monday of game week 5, at dinner, Ellis's plain car pulls car one in on Dock Road with the Widow's errand in its boot (Kevin Needham's Monday run, where his forty-two miles go, D01). She shuts the boot herself and lets him go for a word: over a tea in Grace's window he tells PC Garton where to read (the first night's ten o'clock line, booked by R.K., which no car drove, as he knows from the drivers' sheets he brings to the Friday count and the radio log he hears), and blames car one's forty-two unbilled miles on Ron, who cannot drive. He signs nothing; the Widow's eyes are never seen to sign. Garton's pocketbook is the grounds (BLUEPRINT-02 LH-09's item 10c line: an informant who will not sign counts nothing at a count, but may give the grounds for a search); Ellis swears the information before the justices on the Wednesday, and searches on the Friday. Who can know: anyone at Grace's or on Dock Road at dinner sees it (G12, the sight map); every set on the Hook hears car one off the air for an hour ("Car one. Kevin. Kevin, love."); Grace tells whoever asks who Trevor Garton had his dinner with, and that Trevor paid; car one's log on its hook shows Monday "dinner, 12.30 to 1.45", his usual hours (his own line: "I'm on my dinner. Half twelve to quarter to two."), though Pauline's radio log has car one off the air from ten past twelve. Two other leaks happen in the world the same week, each somebody who sits beside the book, and neither is the tip (the story round of December 2026: the suspects made people the player knows; Iveson is no longer one): Tuesday morning Pauline is twenty minutes at the police station's front counter, laughing with the enquiry clerk, as she is every Tuesday, handing in the umbrellas and gloves left in the cars, as Mickey had her do (Ron knows it, and says so in lesson five); Wednesday at ten past five, in the rain, Ellis's car stops at the bus stop by the chandler's and Sheila gets into the back of it and is driven home, and gives the sergeant a mint and the weather (Ada sees it, and Brenda has it by morning). Thursday afternoon, as noise beside them, Danny books car two to the police station over the firm's own channel from the phone box, a taunt (he has it from Wardell that a warrant is sworn, where Wardell is bought; else from the plain cars on Quay Street). Iveson's lean at Ellis's car window stays in the world only on the path of the frame's worked example 2, and is not one of the week's three. At the search Ellis says the three things that give it away (scene 13): the warrant's day and hour (Wednesday, before the justices at ten in the morning: so not Sheila's ride at ten past five, and not Thursday's call); a fact only the drivers' sheets or the radio log held, in Kevin's own words from the count in week three, "no car moved for it" (Pauline holds the radio log, so this one alone does not clear her); and the lie about car one's miles (only car one's driver would tell it: Pauline has called Ron's lessons on the air for a month, and Sheila says to Ellis's face that Ron is on L-plates). Kevin sacked at D01: he runs her errand in her van, and the stop is the same. Kevin dead or held before the Monday: the tip is Ellis's constable at the counter with nothing to solve; on that path the mystery has no inside answer. Ellis bought: Garton's pocketbook is on paper, so she still has to come (scene 13's variant). His guess: a name Frank gives as the one who brought her, in his own words, to anyone, from the Monday to the yard, is a claim held by the hearer (law 1) and told along the hearer's ties (2.4.1); at the yard the hearer says it back (scene 15), and a named man who hears he was named holds it (Danny says so on the brow, scene 19a). The answer is said to Frank's face by Kevin at the yard (S44).
 - Priority: 5
 - Weight: middle
 - Cooldown: 8 game hours, to morning (16 real minutes).
@@ -577,8 +619,8 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Shape card: opening a warrant read; turn an old line read back; ending an arrest; action write; place the office counter; company Ellis, Sheila; mood cold, still.
 - Carriers: DS Carol Ellis with a magistrate's warrant; DC Wardell's property book; Sheila, handbag on her knee, offering a mint; Pauline. Fallback: if Sheila has left, the book lies on the counter with the pen on it.
 - The sign before it: two plain cars at the kerb; Ada's curtain an inch open.
-- The aim it sets or serves: beside the book, Garton's pocketbook, shut; the three clues said aloud (the warrant's Wednesday, no car moved at ten, the lie about car one's forty-two miles; S35); in her notebook, the night watchman's shape from the warehouse row (after F2, a van driven off loaded with a white car after it; never "he did it"). "I'm not asking you to remember everything." She reads the line aloud: "Write it again. Underneath. Same words." By kind: the same twice, or "That's two"; the truth, and "Who's R.K.?"; Sheila's words, or "Then these are Mrs Dunn's words." Dated, initialled, copied twice and certified. Arrested for false accounting. Pauline: "All cars. Wait."
-- What the town remembers: where the bond held, on the hook hangs Ron's donkey jacket, and Ron is not on the street; where it broke, he is on the door in it to the end, or not there at all (L13). Feeds S37, S55 and the dock at four (S57).
+- The aim it sets or serves: beside the book, Garton's pocketbook, shut; the three clues said aloud (the warrant sworn on the Wednesday at ten in the morning, no car moved for it in Kevin's words, the lie about car one's forty-two miles; S35); in her notebook, the night watchman's shape from the warehouse row (after F2, a van driven off loaded with a white car after it; never "he did it"). "I'm not asking you to remember everything." She reads the line aloud: "Write it again. Underneath. Same words." By kind: the same twice, or "That's two"; the truth, and "Who's R.K.?"; Sheila's words, or "Then these are Mrs Dunn's words." Dated, initialled, copied twice and certified. Arrested for false accounting. Pauline: "All cars. Wait."
+- What the town remembers: where the bond held, on the hook hangs Ron's donkey jacket, and Ron is not on the street; where it broke, he is on the door in it to the end, or not there at all (L13). Feeds S37, S55 and the brow at four (S57).
 - Fails into: refusing the pen is noted; the arrest is the same.
 
 ## The night between (game week 5, Friday into Saturday)
@@ -590,7 +632,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Weight: middle
 - Cooldown: none; S38 follows when he is bailed, about six.
 - Shape card: opening a name misspelt; turn a voice through the wall; ending a release; action wait; place the cells; company Ron, the custody sergeant; mood grim, funny.
-- Carriers: Ron, through the wall; Ellis; the sergeant (Novak, Nowack, Knowak). Fallback: no stand-in (his ruling of 29 November). Hurt at home, Ron walks in with his arm strapped. The bond did not hold, or Ron is dead: no voice comes through the wall; the sergeant spells the name three ways all the same, Ellis tells Frank the line is his own, and he is bailed about six with it over him (S38, the line on Frank; her line owed).
+- Carriers: Ron, at the station's front counter, heard through the open hatch of the holding cell behind the custody desk, before Ellis takes him to an interview room out of earshot (the story round of December 2026: the cells made right for 1990, PACE in force); Ellis; the sergeant (Novak, Nowack, Knowak). Fallback: no stand-in (his ruling of 29 November). Hurt at home, Ron walks in with his arm strapped. The bond did not hold, or Ron is dead: no voice comes through the wall; the sergeant spells the name three ways all the same, Ellis tells Frank the line is his own, and he is bailed about six with it over him (S38, the line on Frank; her line owed).
 - The sign before it: the donkey jacket on its hook, and the wall by the door bare. Where the bond broke, the black overcoat stays on its hook the night the office is cleared (S35), and Ron says one line of his own that tells Frank he will not be going anywhere in it (owed).
 - The aim it sets or serves: Ron walked in: "That you, boss? Say nowt." Ron's statement covers what Frank told him at the white board in lesson five. If Frank lied, Ron hears the true line read through the wall ("Read that again"), and covers that instead. "Who had it off us at the water I'll not say." Bailed: "Seems it's somebody else's entry."
 - What the town remembers: the station knows Mickey's doorman walked in and would not go home; or, where nobody walked in, that Mickey's new owner sat it out alone. Feeds S38.
@@ -603,10 +645,10 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Weight: heavy
 - Cooldown: 12 game hours, and 60 game hours (2.5 game days) before any other heavy card.
 - Shape card: opening a night with no sleep; turn a price paid; ending a question at nine; action walk; place the station, the Exchange, Rita's window; company alone; mood dark, quiet.
-- Carriers: Ron, if he walked in; Ellis; the man Frank put on the landing, with a padlock key; Fewson in the hatchback on Mickey's rank, with a card in the windscreen that says CABS; Ombler at Agar's door; Wardell, on the station's back step and in the plain car at the head of the brow; Rita. Fallback: no stand-in; where Ron did not walk in, the night plays as the line on Frank (below).
+- Carriers: Ron, if he walked in; Ellis, who at six, when the bail form wants an address, asks where he was before Mickey's and is turned aside (decision 2 of the story round; scene 14); Hebblewhite at nine; the man Frank put on the landing, with a padlock key; Fewson in the hatchback on Mickey's rank, with a card in the windscreen that says CABS; Ombler at Agar's door; Wardell, on the station's back step and in the plain car at the head of the brow; Rita. Fallback: no stand-in; where Ron did not walk in, the night plays as the line on Frank (below).
 - The sign before it: "Saying's nowt, boss. You've a firm to stand in. I've a door." Where he did not walk in, the bench by the counter empty under the clock's loud second hand.
-- The aim it sets or serves: tonight's two cases are in the cage on the stage, under a plain car's eyes: fetch them himself (F5), or leave them to Cammack's lad for half. Then: let it stand (Ron signs; a Customs officer charges him with conspiring to evade duty on the landing's loads; on Monday the magistrates refuse bail because he will not name the men, and he is brought back every eight days); sign first (charged; the licence off a fortnight, the drivers to Danny unless paid in full from the tin; Tharratt drops the contract; the Kingdom's better turn closed; "You've took the one thing I had to give."); or a cheaper way, each a hook: Agar's brief (a paper about the yard, signed on Agar's hall table), Wardell (£200 cash, once; sold to Danny), or Ellis, only with £800 cash in his hand that night (£100 every Friday after). Ron allows one only if Frank came for him at the pen (or, on the Widow's path, claimed the car or fought beside him on the ferry rank, S30b) or redeemed Mickey's watch (Rita, tonight). At nine Ellis asks: "Is there anything you want to tell me?" Where Ron walked in and Frank signs first, Frank has taken the pen for him (S50, the amends).
-- Where Ron did not walk in (the bond broke, or he is dead): the line falls on Frank himself, no stand-in (his ruling of 29 November). The night is still his, F5 and the town included. At nine Ellis asks the same question, and a Customs officer charges Frank with conspiring to evade the duty on the landing's loads, as signing first does: bailed; the licence off a fortnight, the drivers to Danny unless paid in full from the tin; Tharratt drops the contract; Ellis's case sits on Frank, which closes the Kingdom's better turn. Ron's three ways are not offered, since nobody stands in his name, and "You've took the one thing I had to give" is not said. Provisional, read from her bribe rule: a bought Ellis (paid before the search, or £800 cash in his hand that night) loses this line as her rule says, and is owed £100 every Friday after (a missed Friday ends it, and her notebook comes to the counter at five); Wardell and Agar's brief have no statement of Ron's to lose. Ron, alive and free, did not take the line and is not charged; he is silent from tonight, on the door if he is still on the firm.
+- The aim it sets or serves: tonight's two cases are in the cage on the stage, under a plain car's eyes: fetch them himself (F5), or leave them to Cammack's lad for half. Then: let it stand (Ron writes his own statement under caution in docker's capitals on a blank form, beginning I MAKE THIS STATEMENT OF MY OWN FREE WILL; Derek Hebblewhite, investigation officer of Customs and Excise, sent for by Ellis from the Custom House and up the station steps at a quarter to nine, charges him with conspiring to evade duty on the landing's loads; on Monday the magistrates refuse bail because he will not name the men, and he is brought back every eight days); sign first (charged; the licence off a fortnight, the drivers to Danny unless paid in full from the tin; Tharratt drops the contract; the Kingdom's better turn closed; "You've took the one thing I had to give."); or a cheaper way, each a hook: Agar's brief (a paper about the yard, signed on Agar's hall table), Wardell (£200 cash, once; sold to Danny), or Ellis, only with £800 cash in his hand that night (£100 every Friday after). Ron allows one only if Frank came for him at the pen (or, on the Widow's path, claimed the car or fought beside him on the ferry rank, S30b) or redeemed Mickey's watch (Rita, tonight). At nine Ellis asks: "Is there anything you want to tell me?" Where Ron walked in and Frank signs first, Frank has taken the pen for him (S50, the amends).
+- Where Ron did not walk in (the bond broke, or he is dead): the line falls on Frank himself, no stand-in (his ruling of 29 November). The night is still his, F5 and the town included. At nine Ellis asks the same question, and Hebblewhite charges Frank with conspiring to evade the duty on the landing's loads, as signing first does: bailed; the licence off a fortnight, the drivers to Danny unless paid in full from the tin; Tharratt drops the contract; Ellis's case sits on Frank, which closes the Kingdom's better turn. Ron's three ways are not offered, since nobody stands in his name, and "You've took the one thing I had to give" is not said. Provisional, read from her bribe rule: a bought Ellis (paid before the search, or £800 cash in his hand that night) loses this line as her rule says, and is owed £100 every Friday after (a missed Friday ends it, and her notebook comes to the counter at five); Wardell and Agar's brief have no statement of Ron's to lose. Ron, alive and free, did not take the line and is not charged; he is silent from tonight, on the door if he is still on the firm.
 - What the town remembers: who slept where. Feeds F5, S39, S50, S52, S57.
 - Fails into: silence at nine is letting it stand; where Ron did not walk in, silence is the charge on Frank.
 
@@ -619,8 +661,8 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Shape card: opening a key handed over; turn lamps put out; ending two men on a bench; action sneak; place the dock wall and the stage; company nobody; mood dark, held.
 - Carriers: the landing man with the key; Wardell in the plain car; Fewson on the rank; Ron on the bench, if he walked in. Fallback: the landing man gone, the key is on the counter with a note in Pauline's hand.
 - The sign before it: Ron, "Leave it lie. One night's all she's got. Don't give her two." Where Ron did not walk in, the key in Frank's hand and nobody to say it.
-- The aim it sets or serves: none set. He takes car two through the dock gate alone, puts his lights out at the ice house, pulls the fuse for the lamps at the back, counts nine bollards to the river side of the stage, carries two cases up an iron ladder, and backs the length of the wall on the handbrake, because a brake light would show from the brow. Tonight's line in the red book reads F.N. "I've told her you're new." "I was. Till ten o'clock."
-- What the town remembers: Norman Dent: "A car went backwards along that wall with no lights. I thought I'd dreamed it." Wardell saw it and wrote nothing down; he sells it to Danny, who has it on the quay (S57). On Sunday Sheila reads the week across the counter: "Friday, the landing. You." Feeds S57, S58.
+- The aim it sets or serves: none set. He takes car two through the dock gate alone, puts his lights out at the ice house, pulls the reversing lamps' fuse (the stop lamps are on a fuse of their own that stays live, so he cannot touch the foot brake), counts nine bollards to the river side of the stage, carries two cases up an iron ladder, and backs the length of the wall on the handbrake, because a brake light would show from the brow. Tonight's line in the red book reads F.N. "I've told her you're new." "I was. Till ten o'clock."
+- What the town remembers: Norman Dent: "A car went backwards along that wall with no lights. I thought I'd dreamed it." Wardell saw it and wrote nothing down; he sells it to Danny, who has it on the brow (S57). On Sunday Sheila reads the week across the counter: "Friday, the landing. You." Feeds S57, S58.
 - Fails into: a touch of the brake, and the cell by eleven with two cases on the sergeant's counter ("That's two nights, and two of you"); declined, Fewson carries the cases up the brow at half past ten, and on Monday the caff says Cammack has the water. Where Danny's lads hold the landing, it does not wake; the night between plays without it.
 
 ### S39 The empty door
@@ -639,7 +681,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 ## Act IIb, after the night between (game week 6, to the Monday of week 7)
 
 ### S40 The week-six aim
-- Tied in time (item 10d, OR-05): Garbutt's three things fall on two nights, so the player cannot sweep them cheaply: the paper only on the Tuesday night (Christine: the yard's file goes back into Agar's safe on Wednesday morning); the man only on the Wednesday at seven (Danny's crew are at the lock-ups for their pay, so the young man is alone at Grace's sink); the load only on the Wednesday night from eleven (the van moves before Thursday's delivery). The yard (S44) wakes on the Wednesday night whenever Frank is out after eleven, so the load and the yard are the same night: two of three is the likely haul, and all three costs a man sent with the van (Darren, or the first man) while Frank answers Julie's call. Garbutt says it in one line: "Tuesday's paper, Wednesday's man, Wednesday night's load. You'll not sleep."
+- Struck 2 December 2026 (the story round, decision 1): the three fetch jobs and their timing line are cut. Week six is the survival week: the yard, the Widow's dinner, Sheila's stopping on, Danny's offer, and the funeral tea, played with what Frank already holds from weeks one to five. If he holds nothing any head wants by the Friday, Garbutt offers one night, once (S43).
 - Act and week: Act IIb; game week 6, Monday.
 - Conditions: game week 6 begun; S38 played.
 - Priority: 5
@@ -648,11 +690,12 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Shape card: opening a summons; turn a rule for coats; ending an aim given; action talk; place Garbutt's table at the caff; company Garbutt; mood grave, dry.
 - Carriers: Keith Garbutt. Fallback: Hal Metcalfe on a Monday, or a card under the door.
 - The sign before it: word on the quay that the old man from the landing is not well.
-- The aim it sets or serves: "Monday week, the back room at Grace's. You go in with something each of them wants, or you go in with your coat on." All three heads will be there, with Garbutt. At a tea, a man who stops takes his coat off. Three things: for Danny a man, for Agar a paper, for the Widow a load.
-- What the town remembers: all three firms have the date by noon. Feeds S41 to S43 and S46.
+- The aim it sets or serves: "Monday week, the back room at Grace's. You go in with something each of them wants, or you go in with your coat on. Count what you've got, Mr Nowak. They will." All three heads will be there, with Garbutt. At a tea, a man who stops takes his coat off. What each head wants is what Frank already holds or does not (scene 17's list): for Agar, his name kept out of print; for the Widow, what is hers come home; for Danny, the top line, or silence about whose car he drives.
+- What the town remembers: all three firms have the date by noon. Feeds S43 (only if he holds nothing) and S46.
 - Fails into: missed, the date comes on the card; the room is on Garbutt's Monday regardless.
 
-### S41 A turned man
+### S41 A turned man (struck)
+- Struck 2 December 2026 by the story round (decision 1: Garbutt's three fetch jobs cut). A man of Danny's turned earlier (side story D10, from week two) is a thing Frank holds at the room at Grace's instead. The fields below are kept for the record and do not play.
 - Act and week: Act IIb; game week 6, the Wednesday at seven only (S40's timing line).
 - Conditions: S40 played; a man of Danny's who was paid short, shamed or spared; Wednesday evening.
 - Priority: 4
@@ -665,7 +708,8 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - What the town remembers: Danny's crew; one spits when he passes. Feeds S46.
 - Fails into: none turned, Frank sits without Danny's thing.
 
-### S42 A paper
+### S42 A paper (struck)
+- Struck 2 December 2026 by the story round (decision 1). Christine's regard, which this card used to earn for the last week, is earned in D16 (week three) and S33b (week five). The fields below are kept for the record and do not play.
 - Act and week: Act IIb; game week 6, the Tuesday night only (S40's timing line).
 - Conditions: S40 played; Tuesday night.
 - Priority: 4
@@ -678,9 +722,10 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - What the town remembers: Christine knows how he asked. Feeds S46 and S52.
 - Fails into: no paper, Agar's terms stand.
 
-### S43 A load
-- Act and week: Act IIb; game week 6, the Wednesday night from eleven only (S40's timing line), the same night the yard wakes.
-- Conditions: S40 played; a load of the Widow's gone astray (four cases, off Danny's men or hidden on the north road).
+### S43 A load (the empty-handed fallback only)
+- Kept 2 December 2026 by the story round as the one night Garbutt offers a firm that holds nothing any head wants (the outside reading's own fallback); it no longer plays otherwise.
+- Act and week: Act IIb; game week 6, the Friday night only.
+- Conditions: S40 played; S44 played; by the Friday Frank holds nothing for any of the three heads (scene 17's list); Garbutt at the counter on Friday afternoon: "You've nowt for any of them. There's one thing on the north road tonight. Once."; a load of the Widow's gone astray (four cases, off Danny's men or hidden on the north road).
 - Priority: 4
 - Weight: middle
 - Cooldown: 8 game hours (16 real minutes).
@@ -698,11 +743,11 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Weight: heavy
 - Cooldown: none before S45, which is the same night; 60 game hours before any other heavy card.
 - Shape card: opening a lamp in the yard; turn a settle called; ending settled, stood or down; action fight; place the yard; company the drivers; mood dark, tense.
-- Carriers: Kevin Needham, who called the settle over his forty-two miles and has the gate key on car one's fob; Craig Fewson in the street, twenty yards up, with Danny's roll, paying a tenner for every car of Mickey's that is brought him; drivers in running cars; Ron if free, Terry, Lee or the first man, Darren, Julie on the night desk, Ada. Fallback: Kevin sacked or gone, Fewson calls it himself from inside the yard; with nobody on the night desk, Frank finds his gate on the latch himself.
+- Carriers: Kevin Needham, who called the settle over his forty-two miles and has the gate key on car one's fob; Craig Fewson in the street, twenty yards up, with Danny's roll, paying fifty for every car of Mickey's that is brought him (the story round's money check: a car the Hook knows as Mickey's cannot be sold, only driven, so Danny pays for the driver's nerve, about half a week of a driver's half on a good rank); drivers in running cars; Ron if free, Terry, Lee or the first man, Darren, Julie on the night desk, Ada. Fallback: Kevin sacked or gone, Fewson calls it himself from inside the yard; with nobody on the night desk, Frank finds his gate on the latch himself.
 - The sign before it: the bulb lying whole on the step; Julie on the air, at the desk she was given after her two real minutes: "Ada's rung. She says there's men in your yard, and you're not one of them. She says they're queueing."
 - The aim it sets or serves: breaks into Garbutt's aim. Settle by name from Sheila's sheet and the tin, refuse (fists in the gateway), or say nothing and cork the gate with car two (F6); each man says Fridays or does not. One thing said tonight can stop the lift: an answer to Kevin about the miles (D01). The arm goes only for a choice made here: stepping into the gap when they bounce her out.
-- The answer (item 10d): whatever the settle came to, Kevin says it to Frank's face from the gate: Monday dinner, Dock Road, two of the Widow's in his boot, Garton over a tea, "I never signed nowt." "It were you or the Widow, Mr Nowak. I've met the Widow." Anything Frank said earlier of who did it comes back from whoever heard it. Three written answers: send him to tell the Widow himself (he is on the morning boat by Friday); keep him (his key stays; Sheila writes it in red; Ellis still has a man inside); or keep the log and let him go. Said nothing, he goes with the log. Kevin sacked at D01: Fewson calls the settle, and Kevin is at the gate only to say this, from the street.
-- What the town remembers: who said Fridays (Terry: "Mine's Fridays"); that the leak was Mickey's own day man and Cammack only shouted; Darren's pound in the debt book; Fewson's roll, taken back to Danny whole or lighter by a tenner a car. Kevin goes with car one's log, or is in at seven (S51). Feeds F6, S45, S46, S49, S51.
+- The answer (item 10d; rebuilt 2 December 2026 by the story round so that it comes before the hurt and causes it): when Needham is read last, Frank has the miles, the name, or nothing. The miles, asked about in any earlier week: Kevin hangs his key up, nothing is lifted, and he says the answer himself by the lamp (Monday dinner, Dock Road, two of the Widow's in his boot, Garton over a tea, the ten o'clock line "and no car moved for it", "and I told him car one's miles were Ron's", "I never signed nowt"; "It were you or the Widow, Mr Nowak. I've met the Widow."). The miles, said for the first time: it comes five weeks late, and Kevin shouts the thing he has carried ("I've had her in my mirror since Monday dinner") and calls the lift. The name, if the player holds the guess or says it now: Frank lays it out from car two's boot in front of the yard, with the count's "no car moved for it" and the lie about the miles; whoever heard the guess before says so; Kevin goes white, says the Widow line and calls the lift. Then the lift, and the arm if Frank holds the brake; after it, in four lines, whatever of the answer is still unsaid. Three written answers, short, before Terry's cab: send him to tell the Widow himself (he is on the morning boat by Friday); keep him (his key stays; Sheila writes it in red; Ellis still has a man inside); or keep the log and let him go. Said nothing, he goes with the log. Kevin sacked at D01: Fewson calls the settle, and Kevin is at the gate only to say this, from the street.
+- What the town remembers: who said Fridays (Terry: "Mine's Fridays"); that the leak was Mickey's own day man and Cammack only shouted; Darren's pound in the debt book; Fewson's roll, taken back to Danny whole or lighter by fifty a car. Kevin goes with car one's log, or is in at seven (S51). Feeds F6, S45, S46, S49, S51.
 - Fails into: on the ground, he comes round on Grace's kitchen floor.
 
 ### F6 The cork
@@ -713,10 +758,10 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Cooldown: none before S45.
 - Shape card: opening a gate on the latch; turn a car laid along a post; ending held, or gone; action drive; place the yard gateway; company the drivers; mood dark, stubborn.
 - Carriers: Kevin Needham; Fewson with the roll; Terry, Lee, Darren, Julie on the air; Ron with the lamp. Fallback: Kevin sacked, Fewson calls the lift.
-- The sign before it: eight foot four between two posts.
-- The aim it sets or serves: breaks into Garbutt's week-6 aim. He backs car two into his own gateway along the left post, so the gap left is too narrow for a car, sits on her boot under the lamp and settles by name: "Eight foot four, less five foot six, less me." When they bounce her out by hand he stands clear, or steps into the gap between her wing and the brick post, and holds.
+- The sign before it: seven foot between two brick posts, a cart entry older than the street.
+- The aim it sets or serves: breaks into Garbutt's week-6 aim. He backs car two into his own gateway along the left post, so the gap left on the driver's side is a foot and a bit, too narrow for a car, sits on her boot under the lamp and settles by name: "Seven foot, less five foot six, less me." When they bounce her out by hand, the driver's door dragged open against the right-hand post, he stands clear, or puts his left arm in through the gap the door leaves, his hand on the handbrake, and holds; each foot she goes forward the post pushes the door nearer shut on the arm (the story round of December 2026: the gateway's geometry made to work).
 - What the town remembers: the cork, and who stood in the hole. Ada: "He put Mickey's car in his own gateway like a cork in a bottle and sat on it. And when they went to lift it he stood in the hole." Frank, on the telephones by Friday: "Mickey's. He'll be two minutes. I don't know, I'm the owner." Feeds S45, S46, S51.
-- Fails into: the arm (the left, which changes gear): plaster to the elbow and a sling for the rest of the game; or the cars, a tenner each, counted onto their bonnets, and Brenda: "Paid who he could and waved the rest off."
+- Fails into: the arm (the left, which changes gear): plaster to the elbow and a sling for the rest of the game; he still drives, one-handed, the handbrake costing him the wheel, and steers slower than anybody on the Hook but Ron (the story round: driving is never taken away); or the cars, fifty each, counted onto their bonnets in tens, and Brenda: "Paid who he could and waved the rest off."
 
 ### S45 The Widow waits up
 - Act and week: Act IIb; game week 6, the same night as the yard, towards two (scene 16).
@@ -730,6 +775,19 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - The aim it sets or serves: "Sit down. It's been in the oven twice." A rest beat. She lays tally 39, or its fellow, by his plate, and ties his laces if he puts his foot up. "Monday I shall sit across a cloth from you and I shall be very hard on you."
 - What the town remembers: Ada saw her hat on. She prices the dinner at the gate (S54): "There's the haddock."
 - Fails into: sent away, a receipt for the gate tax under the cold plate: "Haddock, 1. Laces, nil."
+
+### S45b Forty a week
+- Act and week: Act IIb; game week 6, the afternoon after the yard, about four (scene 16b; the story round of December 2026, decision 1).
+- Conditions: S44 played last night; S45 and S47's first ask played or lapsed; Danny alive, on the Hook and not under Frank.
+- Priority: 4
+- Weight: light
+- Cooldown: 4 game hours (8 real minutes).
+- Shape card: opening a rival at the counter without a joke; turn a wage offered; ending a key pocketed or held out; action talk; place Mickey's counter; company Danny, Sheila, Pauline, Ron; mood cold, tender.
+- Carriers: Danny, wet, without the camel coat, who looks at Ron's hook and counts the board; Sheila; Pauline; Ron if free. Fallback: Danny gone or under Frank: Fewson's offer on the back of a fare card, for less.
+- The sign before it: Fewson's hatchback gone from the street; Danny's arrow, if he is on the third line, not chalked last night.
+- The aim it sets or serves: none set; Danny's offer to Frank's face: "Your half every night, not Fridays. Forty a week over, for knowing the doors. And you'll never count one again." (The money: a driver's half on a good rank is about £105 a week, and £40 is what a man posted at a gate is paid; PRICES-WAGES-1990.md sections 4 and 6.) Frank: "I count doors, Mr Cammack. Forty-one. It's the one thing I came with."; "That's my car you've the shape of. I'll not drive her for you."; or the key off its hook and into his pocket. If he saw S33b: "Who drives Mr Ombler, Mr Cammack?" Taking it is the walk-out, asked twice.
+- What the town remembers: Pauline has the offer to the pound by morning. If Ron answered "No" at the door, it is his first word about Frank since the night between that was not "Boss". Feeds S46 and S57.
+- Fails into: none; refused is the common path.
 
 ### F7 Family car
 - Act and week: Act IIb, its close; game week 7, Monday, a quarter to two; opens S46 (scene 17).
@@ -753,38 +811,38 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Shape card: opening a funeral tea; turn things laid on a cloth; ending a pot run dry; action talk; place Grace's back room; company Garbutt, Agar, the Widow, Danny; mood tense, funny.
 - Carriers: Garbutt in his car coat; Geoffrey Agar, seen before, if at all, only at the head of his own stairs; Maureen Jensen; Danny in a borrowed black tie; Grace at the hatch, with four pounds over from the old man's tin and the infirmary's parcel; the Man in Black at the door. Fallback: a head dead or gone is sat for by his second (Ombler, Stathers, Fewson); a head in a pact sits beside Frank.
 - The sign before it: wet coats on the stand: a camel overcoat, a fur collar, a leather jacket. On the sideboard a black-edged card with no name: "Our friend from the landing".
-- The aim it sets or serves: closes Garbutt's aim. A man who stops takes his coat off; if the yard took his arm, he must ask or take a minute. He sits in the family's chair where a record the dead man left names Mickey's as his next of kin (the infirmary's label, if the old man was hit at the Landing and taken in); with no such record, Garbutt gives him the family's chair as a courtesy, as F7's declined line has it. In the parcel (the infirmary's, or from his room if he never went in) are a cap, a scarf and a pencil torch, and the torch, stood on the cloth, is the claim to the landing: he keeps it, slides it to one of them, or leaves it. What he fetched (the paper, the man at the sink, the load) he lays on the cloth and says whose hand it goes to; for the rest, each head's settled thing. Garbutt's truce, if unspent. "Nine tomorrow you've a man from Customs and Excise."
+- The aim it sets or serves: closes Garbutt's aim. A man who stops takes his coat off; if the yard took his arm, he must ask or take a minute. He sits in the family's chair where a record the dead man left names Mickey's as his next of kin (the infirmary's label, if the old man was hit at the Landing and taken in); with no such record, Garbutt gives him the family's chair as a courtesy, as F7's declined line has it. In the parcel (the infirmary's, or from his room if he never went in) are a cap, a scarf and a pencil torch, and the torch, stood on the cloth, is the claim to the landing: he keeps it, slides it to one of them, or leaves it. What he holds from weeks one to five (scene 17's list: for Agar, Danny at Ombler's car door or Ombler's signature on the yard's request; for the Widow, her cases unopened, her man spared, her eyes sent to her door; for Danny, the top line, a man of his turned, or silence about the car he drives) he lays on the cloth in words and says whose hand it goes to; for the rest, each head's settled thing. Garbutt's truce, if unspent. "Nine tomorrow you've a man from Customs and Excise."
 - What the town remembers: Grace tells only the coat. Agar has said the name right, and Ombler types Nowak from Tuesday. Whoever carried the torch out has the landing. Feeds S48 to S57, and who is under the overhang on the last night (S61).
 - Fails into: "I'm not stopping": all three are against him in the last week.
 ## Act III, The Ledger Comes Due (game week 7, and its letter in week 6)
 
 ### S47 The Customs letter
-- Act and week: Act III's sign; game week 6, midweek, during the three jobs.
+- Act and week: Act III's sign; game week 6, the Thursday morning after the yard.
 - Conditions: game week 6; S40 played.
 - Priority: 5
 - Weight: light
 - Cooldown: 4 game hours (8 real minutes).
 - Shape card: opening a letter on the mat; turn a name spelt right; ending a joke; action wait; place the office counter; company Sheila, Pauline; mood funny, cold.
 - Carriers: Sheila; Derek Hebblewhite's letter. Fallback: Pauline opens it.
-- The sign before it: in week 4 a fare in a raincoat asked Terry for a receipt (a street happening, not a card); the postman stops at the counter.
-- The aim it sets or serves: five things, by five mornings from Tuesday week. Sheila: "Nowak. Spelt right. That's how you know it's serious." It becomes the week-7 aim when the room is done.
-- Frank's first ask (item 10d; scene 16a): the morning after the yard, Sheila hangs her coat on the hook by the door at half past nine. Frank's one written line, said or not: "Sheila. Would you stop on. Through the five mornings. I can count a tin. I can't read thirty-one years." The first time he asks anybody for anything; her answer is read from her trust in him. The funeral tea's "Would you" (S46) is then the second.
+- The sign before it: in week 4 a fare in a raincoat asked Terry for a receipt (a street happening, not a card); at nine on the Saturday of the search the same man charged whoever signed (S38); the postman stops at the counter.
+- The aim it sets or serves: an officer of Customs and Excise from the Custom House will inspect the firm's records from nine on Tuesday 27 November, concluding at five on Saturday 1 December; signed D. Hebblewhite, Investigation Officer, the man who laid the night between's charge. He comes for the duty case's sake, with the right to read the books because a firm with four cars and the cold-store contract went past the VAT registration line (£25,400 a year from 21 March 1990, on the past twelve months' turnover; PRICES-WAGES-1990.md section 6, the 1990 Budget) and never registered. Sheila: "Nowak. Spelt right. That's how you know it's serious." It becomes the week-7 aim when the room is done.
+- Frank's first ask (item 10d; scene 16a): the morning after the yard, Sheila hangs her coat on the hook by the door at half past nine. Before it, if the yard took the arm, Frank is alone with the middle button and cannot do it, and Sheila does it up without a word (scene 16a). Frank's one written line, said or not: "Sheila. Would you stop on. Through his week. I can count a tin. I can't read thirty-one years." The first time he asks anybody for anything; her answer is read from her trust in him. The funeral tea's "Would you" (S46) is then the second.
 - What the town remembers: the doors know Customs is coming; every car knows by noon that he asked her. Feeds S48 to S55.
 - Fails into: cannot fail.
 
-### S48 The first morning: the takings
-- Written (item 10d): scene 17a gives each of the five mornings its own kind of play in the text (Tuesday a walk and a knock at a door that will not open; Wednesday a chase by night; Thursday a break-in; Friday a slow drive with the Widow in the back; Saturday a line at the counter), and Thursday goes wrong without the player (S52's burst main).
+### S48 Hebblewhite's Tuesday: the reading
+- Rewritten 2 December 2026 by the story round (decision 1): the five mornings become one day of reading and three escalating nights (scene 17b, which replaces 17a): Wednesday night a chase (S51), Thursday night a break-in that goes wrong without the player (S52), Friday night a slow drive with the Widow in the back (S54); week one at five on Saturday (S55, S58). The takings item and its knock at a driver's door are cut: Terry's "Fridays" lands once, at the yard, and Hebblewhite reads the takings from the sheets.
 - Act and week: Act III; game week 7, Tuesday, nine.
 - Conditions: S46 played; Tuesday morning.
 - Priority: 5
 - Weight: middle
 - Cooldown: 6 game hours (12 real minutes).
-- Shape card: opening an inspector's ask; turn a man at his own door; ending a man brought in or kept away; action walk; place the rows behind; company the driver; mood grey, tired.
-- Carriers: Hebblewhite, who never sits down; a driver whose half was paid in cash off the book (every firm has one; Terry Hodgson most often). Fallback: the driver away or unwilling, his landlady says what she saw him bring home; dead or gone, Sheila's own count in the red book has to stand for him.
-- The sign before it: "Takings, car by car. I'll start with the cash that never saw the book."
-- The aim it sets or serves: Hebblewhite's aim: five things by five mornings. The driver found and brought in to say what he took, by his need or by a hook, or kept away. Between mornings, the doors the fall cost him can be won back one at a time, each answering from what he did to that person.
-- What the town remembers: the driver's street. Feeds the grade and the closes.
-- Fails into: the item grades thin or falls; a firm falls by mornings, never by one.
+- Shape card: opening a man who will not sit down; turn three things named at five; ending a card left on the counter; action wait; place the office counter; company Hebblewhite, Sheila, Pauline; mood cold, quiet.
+- Carriers: Hebblewhite, who never sits down, and who stood in the cells at nine on the Saturday of the search ("Mr Kirby wrote his own first line. In capitals. I have not forgotten it."). Fallback: Hebblewhite gone, the next officer (the inspector two deep, queue item 7; provisional).
+- The sign before it: his hat on Ron's hook if it is empty, at nine by the office clock.
+- The aim it sets or serves: Hebblewhite's aim, set at five: car one's log by nine on Thursday, the cold-store invoice by nine on Friday, a name behind the dock-gate entries by nine on Saturday, and week one at five on Saturday. "Your cars went through that gate with somebody's cases in them. I should like to see on paper which cars, and who said so." Between nights, the doors the fall cost him can be won back one at a time, each answering from what he did to that person.
+- What the town remembers: that Customs stood in Mickey's all day and ate a sandwich standing up. Feeds S51 to S58.
+- Fails into: cannot fail; a firm falls by items, never by one.
 ### S49 The successor's offer
 - Act and week: Act III; game week 7, Tuesday evening.
 - Conditions: S46 played; Tuesday evening; the most loyal man with three game weeks' service on the board.
@@ -799,7 +857,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Fails into: refused, the successor stays on the board.
 
 ### S50 Ron in the last week
-- Act and week: Act III; game week 7, Wednesday, between the second and third mornings (scene 18).
+- Act and week: Act III; game week 7, Wednesday, the afternoon before the first night (scene 18).
 - Conditions: S38 played; Wednesday; Ron alive and on the firm (dead or gone, the card lapses). Inside: Ron's message has reached Frank (Father Walsh always carries it); visiting time. That morning Ron's eight days are up and he is remanded again at the magistrates' court in two minutes (his name, and "Aye"); Frank can sit in the public seats, and Ron does not look round. Free: Ron on the door, Frank with somewhere to be.
 - Priority: 4
 - Weight: light
@@ -812,9 +870,9 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - What the town remembers: Ada: "He's stopped doing his buildings." After an amends, Ada hears him again through an open window (owed). Car two run or flat decides a line on the quay (S57).
 - Fails into: refused, the last word between them is whatever was said before.
 
-### S51 The second morning: the cars' records
-- Act and week: Act III; game week 7, Wednesday, fetched on Tuesday night.
-- Conditions: S46 played; Wednesday's morning; car one's log gone with Kevin Needham (at the yard settle, or when he was sacked); Danny's men after it too. If Kevin hung his key up in the yard and is in at seven, the log is on its hook on Tuesday evening and off it by midnight: Fewson counted Mickey's at the yard gate and knows which book prices it, and the chase is after his men, with Kevin beside Frank.
+### S51 The first night: the cars' records
+- Act and week: Act III; game week 7, Wednesday night, due at nine on Thursday (scene 17b: speed).
+- Conditions: S48 played; Wednesday night; car one's log gone with Kevin Needham (at the yard settle, or when he was sacked); Danny's men after it too. If Kevin hung his key up in the yard and is in at seven, the log is on its hook on Wednesday evening and off it by one: Fewson counted Mickey's at the yard gate and knows which book prices it, and the chase is after his men, with Kevin beside Frank.
 - Priority: 5
 - Weight: middle
 - Cooldown: 8 game hours (16 real minutes).
@@ -825,16 +883,16 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - What the town remembers: everyone on the route. Feeds the grade and the quay (S57).
 - Fails into: Danny's men get the log; the item falls.
 
-### S52 The third morning: an invoice
-- Act and week: Act III; game week 7, Thursday, fetched on Wednesday night.
-- Conditions: S46 played; Thursday's morning; the cold-store book in Agar's office in the Exchange.
+### S52 The second night: an invoice
+- Act and week: Act III; game week 7, Thursday night, due at nine on Friday (scene 17b: stealth, and a cost nobody chose).
+- Conditions: S48 played; Thursday night; the cold-store book in Agar's office in the Exchange.
 - Priority: 5
 - Weight: middle
 - Cooldown: 8 game hours (16 real minutes).
 - Shape card: opening a brass plate at night; turn a constable passing; ending a paper taken; action break-in; place Agar's office in the Exchange; company Ian Megginson, or alone; mood hushed, dangerous.
 - Carriers: a constable on his beat past the door every quarter hour; the caretaker on the stairs; or Simon Ombler, at Agar's price. Fallback: Christine's word on where it is filed.
 - The sign before it: the constable's torch on the brass plates.
-- The aim it sets or serves: Hebblewhite's aim. A set piece: the break-in by night, or a word. Harder if Agar's brief was bought at the night between (the yard's lease is his price). It goes wrong without the player (item 10d, scene 17a): at ten on the Wednesday night a water main bursts under the Exchange's street (the water board's happening, in data, caused by nobody); the caretaker is up all night with buckets, a second constable stands at the cones, and the yard's file has been laid open on the boiler-room pipes to dry, so whatever way in, the invoice comes out with its ink run. It grades thin, not fallen; Christine retypes it from the carbon by ten only if she holds Frank's week-six dealing with her as decent (S42).
+- The aim it sets or serves: Hebblewhite's aim. A set piece: the break-in by night, or a word. Harder if Agar's brief was bought at the night between (the yard's lease is his price). It goes wrong without the player (item 10d, scene 17b): at ten on the Thursday night a water main bursts under the Exchange's street (the water board's happening, in data, caused by nobody); the caretaker is up all night with buckets, a second constable stands at the cones, and the yard's file has been laid open on the boiler-room pipes to dry, so whatever way in, the invoice comes out with its ink run. It grades thin, not fallen. Two mends: the carbon in Ombler's outer office on the second floor, past the caretaker's open door, which the player can climb for (cleanly, sound; caught on the stairs, a charge and the item falls; seen off the porch roof by the constable at the cones, sound and a description in a pocketbook); or Christine, who retypes it from the carbon by ten if she holds his dealing with her as decent (D16 in week three, S33b in week five; the story round of December 2026 moved her seed there when S42 was cut).
 - What the town remembers: the constable, if he saw. Feeds the grade.
 - Fails into: caught, a charge; the item falls.
 
@@ -851,29 +909,29 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - What the town remembers: the doors that shut on a grass. Feeds the counter (S58).
 - Fails into: refused, the offer stands to five.
 
-### S54 The fourth morning: the gate
-- Act and week: Act III; game week 7, Friday.
-- Conditions: S46 played; Friday's morning; the dock-gate entries want a name behind them.
+### S54 The third night: the gate
+- Act and week: Act III; game week 7, Friday night at ten, due at nine on Saturday (scene 17b: dread). The old gate's last night open.
+- Conditions: S48 played; Friday night; the dock-gate entries want a name behind them.
 - Priority: 5
 - Weight: middle
 - Cooldown: 6 game hours (12 real minutes).
 - Shape card: opening a pick-up; turn a price named; ending a name signed; action drive; place the dock gate; company the Widow; mood still, sharp.
 - Carriers: the Widow in the back of his cab. Fallback: if she will not ride, Stathers signs, worth less; if she is dead, Stathers signs as hers.
-- The sign before it: she books a car herself, by name.
+- The sign before it: she books a car herself, by name, for ten at night: "Mrs Jensen, to the dock gate. The owner to drive."
 - The aim it sets or serves: M. Jensen behind the entries, if he got his receipt. Her first price: "There's the haddock." Allied, the landing. Left owing at Grace's, she signs unasked: "That's us level. I didn't enjoy it."
 - What the town remembers: the pen sees her in his cab. Feeds the grade.
 - Fails into: no name, the item grades thin.
 
-### S55 The last morning: week one
+### S55 Saturday morning: week one
 - Act and week: Act III; game week 7, Saturday 1 December, the morning.
-- Conditions: S46 played; Saturday, the fifth morning.
+- Conditions: S48 played; Saturday morning.
 - Priority: 5
 - Weight: middle
 - Cooldown: 4 game hours (8 real minutes).
 - Shape card: opening an inspector's ask; turn two hands on one page; ending a deadline set; action write; place the office counter; company Hebblewhite, Sheila; mood quiet, cold.
 - Carriers: Hebblewhite; Sheila. Fallback: if Sheila has left, the book and the pen.
 - The sign before it: Hebblewhite has kept week one for last all week.
-- The aim it sets or serves: week one: the cash introduced, and the line, with Frank's copy beneath it from the search. "Produce it, or ask for it in writing." By noon, three calls at most.
+- The aim it sets or serves: week one: the cash introduced, and the line, with Frank's copy beneath it from the search, to be produced at five. "Produce it at five, or ask for it in writing. And the book stays on this counter till then." By noon, three calls at most.
 - What the town remembers: Hebblewhite reads the dents: "The same bollard?" "Mickey had it twice." Feeds S56 to S58.
 - Fails into: cannot fail; the day runs.
 
@@ -890,17 +948,17 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - What the town remembers: every set on the Hook heard it. Feeds S57.
 - Fails into: cannot fail.
 
-### S57 The quay at four
-- Act and week: Act III; game week 7, Saturday, a quarter to four (scene 19).
+### S57 The brow at four
+- Act and week: Act III; game week 7, Saturday, a quarter to four (scene 19a, which replaces scene 19; the story round of December 2026, decision 1: moved from the quay's edge, a third use of the car-on-the-edge stunt, to the ferry brow where Frank stepped off on the first morning).
 - Conditions: S56 played.
 - Priority: 5
 - Weight: heavy
 - Cooldown: none; the counter at five is the rest.
-- Shape card: opening a car on the edge; turn a book over the water; ending a fight, a bargain or a book in the dock; action fight; place the quay's edge; company Danny, Ron or nobody; mood loud, bitter.
-- Carriers: Danny with the day book; Fewson on the wall; Ellis in a plain car at the top of the street, watching; Ron, if free, between the fight and the water. Fallback: Fewson with the key; Danny beside Frank, or the price.
-- The sign before it: car two's yellow sign lit on the quay; the wall filled, as at car three.
-- The aim it sets or serves: the book held over the water by one cover. Agree, and chalk D. CAMMACK on the top line: no fight, Danny carries it in at five. Rush him: the book goes into the dock, and the choice at five survives on Ellis's certified copy. Wait: fists, one-armed if the yard took the other, unless Frank has carried Mickey's revolver since S32 (then a revolver on the dash, and Frank alone). If Frank drove the dock wall on the night between (F5), Danny has that too, bought from Wardell, and says it to the wall. Win: the book and the brass key; Danny to the boat, the board, or Ellis. Lose: he brings it to the counter.
-- What the town remembers: the last thing the Hook tells of either of them. Feeds S58 and the closes.
+- Shape card: opening a car pointed at a boat; turn a ticket held out; ending a fight, a bargain, or a ticket given back; action fight; place the ferry brow and the landing stage; company Danny, Ron or nobody, the boat queue; mood loud, bitter.
+- Carriers: Danny with the day book on car two's bonnet and a single for the twenty past four under her wiper; Fewson on the ticket hatch wall; Gordon at the stern rope; Karen at her hatch; the queue; Ellis in a plain car at the head of the brow, forty yards up, watching; Ron, if free, between the fight and the water. Fallback: Fewson with the key; Danny beside Frank, or the price.
+- The sign before it: car two's yellow sign lit on the landing; the chalk at the hatch says 4.20.
+- The aim it sets or serves: three ways, held out by Danny: the boat ("A single; I've paid. You came with twenty-three fifty and nobody."), Ellis's car window, or D. CAMMACK chalked on the top line. Agree to the top line: no fight, Danny carries it in at five. Take the ticket and board: the walk-out, asked twice (Gordon, then Danny). Rush him: the book goes into the water between the stones and the boat's berth, and the choice at five survives on Ellis's certified copy. Wait: fists on wet stone that slopes to the water, one-armed if the yard took the other, unless Frank has carried Mickey's revolver since S32 (then a revolver on the dash, and Frank alone). If Frank drove the dock wall on the night between (F5), Danny has that too, bought from Wardell, and says it to the wall. Win: the book and the brass key; Danny to the boat on the ticket he bought for Frank, the board, or Ellis. Lose: he brings it to the counter, and the ticket is on Frank's chest.
+- What the town remembers: the last thing the Hook tells of either of them, and the queue carries it across the water on the evening boat. Feeds S58 and the closes.
 - Fails into: never removes the choice at five; car two is back on the rank.
 
 ### S58 The counter at five
@@ -910,9 +968,9 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Weight: middle
 - Cooldown: none; a close follows.
 - Shape card: opening two clocks that disagree; turn a pen laid down; ending a line written; action write; place the office counter; company Sheila, Hebblewhite, Ellis; mood still, grave.
-- Carriers: Hebblewhite; Sheila, who turns the book round, lays her pen in the gutter and takes her hand away ("You write this one."); Pauline; Ellis; Ron if free; Danny if he holds the book. Fallback: Sheila gone, nobody turns it round; the book in the dock, Ellis lays her certified copy.
+- Carriers: Hebblewhite; Sheila, who turns the book round, lays her pen in the gutter and takes her hand away ("You write this one."), at which the camera rises and looks straight down on the counter, the game's second overhead shot after the tea tray (10a); Pauline, who at five switches the set off for the first time in nineteen years; Ellis; Ron if free; Danny if he holds the book. Fallback: Sheila gone, nobody turns it round; the book in the dock, Ellis lays her certified copy.
 - The sign before it: Pauline: "Books open at five. Real five." With Mickey's watch, five minutes nobody else has.
-- The aim it sets or serves: leave it as it stands; write it true (Sheila lays the red book beside it; Frank rules a fourth column the book never had and puts his name at its head; the F.N. lines want nothing beside them, and the Friday of the night between is one of them if he fetched that load himself, F5); or put Danny's name to it and sign (one charge goes, Frank's or, if he asks it, Ron's; Terry leaves without his money). With Danny's hand on the book, each way carries his price.
+- The aim it sets or serves: leave it as it stands (the pen given back, or the book shut on it); write it true (Sheila lays the red book beside it; Frank rules a fourth column the book never had and puts his name at its head; the F.N. lines want nothing beside them, and the Friday of the night between is one of them if he fetched that load himself, F5); or put Danny's name to it and sign (one charge goes, Frank's or, if he asks it, Ron's; Terry leaves without his money). With Danny's hand on the book, each way carries his price.
 - What the town remembers: Pauline tells the cars only "All cars. Books are shut." The close reads the page and the board as they stand.
 - Fails into: anything else written is no alteration.
 
@@ -929,6 +987,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - The sign before it: Pauline giving out fares faster than she can write them.
 - The aim it sets or serves: Frank reads the first pink sheet and sends a car: "Chandler's. Landing. Ten past six." They say Mickey's and mean him. The better turn needs a friend who still counts him (Ron, Sheila, Alison Sedman or Philip Danby), no night work held as fact, and nobody given to Ellis: then one door on the walk is open, and Ron, kept out a cheaper way, may name one building (provisional: the close's last word, not a return of the naming).
 - What the town remembers: Lily, "One"; Darren: "By Christmas, you said. You're early."; the Man in Black: "I don't mark those."
+- Played, then a coda (the story round of December 2026, decision 1): the close is a played walk of three to five minutes (the carbon read, the street, the gate, the hatch and the walk back down the landing), and only after the last telephone line do up to five named people say the ending, a line each, under a minute (scene 21's coda).
 - Fails into: none.
 ### S60 The Straight Life
 - Act and week: the close; game week 7, Saturday, from five until after eight (scene 22).
@@ -941,6 +1000,7 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - The sign before it: the engine running at the kerb; nobody sounds the horn.
 - The aim it sets or serves: Ron names nothing until the gate: "Coming up on the dock gate. That's the gate. Leaving the gate. Where to, Frankie?" Better turn: Julie answers the night desk, in the words Pauline counted out for her on the first morning if he made her two minutes then (F1; else in her own words): "Mickey's. Two minutes. Real ones."
 - What the town remembers: Lily counted two. The red book left open on the counter.
+- Played, then a coda: the drive is played from the passenger seat, the player's last input the answer to "Where to, Frankie?", in words or with Frank's left hand lifted flat to point, as Ron's hand pointed on the first morning; then up to five named people, a line each (scene 22's coda).
 - Fails into: none.
 ### S61 Burn Both
 - Act and week: the close; game week 7, Saturday, from five until the last boat (scene 23).
@@ -949,14 +1009,15 @@ Shape card fields: opening (how it starts), turn (what changes inside it), endin
 - Weight: light
 - Cooldown: none.
 - Shape card: opening a rank of strangers; turn an errand offered; ending an envelope or a ticket; action walk; place Quay Street to the landing; company whoever has the rank; mood bleak, quiet.
-- Carriers: whoever has the rank (Danny; if not, Fewson; if not, Stathers for the Widow), on the counter with a new envelope: "Ten o'clock, the landing. He'll say Cammack's. Three pound a night."; Pauline, taking her headphones; Sheila: "New management."; Shaun: "Wants doing. What's it to say?"; Lily ("One."); Ron, if free, chaining the gate: "Mr Nowak." Fallback: if none of the three will have him, there is only the boat. Ron dead: nobody hangs the tally at the gate.
+- Carriers: whoever has the rank (Danny; if not, Fewson; if not, Stathers for the Widow), on the counter with a new envelope: "Ten o'clock, the landing. He'll say Cammack's. Ten pound a night." (the story round's money check: the bottom of the game's own night cut, PRICES-WAGES-1990.md section 6; three pound was under two packets of cigarettes); Pauline, taking her headphones; Sheila: "New management."; Shaun: "Wants doing. What's it to say?"; Lily ("One."); Ron, if free, chaining the gate: "Mr Nowak." Fallback: if none of the three will have him, there is only the boat. Ron dead: nobody hangs the tally at the gate.
 - The sign before it: another firm's cars on Mickey's rank, car two dark among them; his suitcase at the foot of the stairs.
 - The aim it sets or serves: the envelope, carried to the landing under another firm's name, or the suitcase and the last boat, where Gordon tells him the way. Under the overhang, if Frank led the hearse (F7) and Danny held the landing, is the young man who said "Cammack's?" to it, unless Danny took him off the step (else a stranger off the last boat); he reads the sheet by the old man's torch if Danny carried it out of Grace's room.
 - What the town remembers: "Him that put Cammack's motor on the edge. What happened to him?" Sylvia's "I'm not Mickey," if he said it; the watch in Rita's window, if left.
+- Played, then a coda: the walk down Quay Street the other way from the first morning, Sheila putting her pen and her stapler in a carrier bag, the envelope or the suitcase; then up to five named people, a line each (scene 23's coda).
 - Fails into: none.
 ## The checks
 
-Sixty-nine cards in story order: S01 to S61, S30b, and the seven deed cards F1 to F7, carried in on 24 November from frank-test/DEEDS.md. The sixty-two were rechecked after the fresh reviewers' notes against the revised frame and scenes 01 to 23; the cards the deeds feed were brought into line with them the same day.
+Seventy-three cards in story order: S01 to S61, S12b, S19b, S26b, S30b, S33b, S45b, and the seven deed cards F1 to F7, carried in on 24 November from frank-test/DEEDS.md, less S41 and S42, struck on 2 December 2026 and kept for the record (the story round). S26b came with the December fix round; S12b, S19b, S33b and S45b with the story round. The sixty-two were rechecked after the fresh reviewers' notes against the revised frame and scenes 01 to 23; the cards the deeds feed were brought into line with them the same day.
 
 The deeds. One a game week: F1 (week 1, inside S01), F2 (week 2, after S14), F3 (week 3, the fifth morning, before S21), F4 (week 4, inside S24), F5 (week 5, inside S38), F6 (week 6, inside S44), F7 (week 7, opening S46). Every one can be declined and names what the town then says, so no card after it needs the deed done: S15, S16, S21, S26, S28, S30, S36, S46, S51, S57, S58 and S61 each read it as "if". The gun at the Landing is fired on every path (S24), whether or not F4 follows it; who is hit follows the night. Each deed shows a gain of Danny's: the hatchback taking the boat's fares (F1), his men loading on the warehouse row (F2), the lit unit three doors up (F3), his lads under the overhang by midnight (F4), Fewson on Mickey's rank (F5), Fewson's roll at the yard gate (F6), a young man saying "Cammack's?" at the ticket window (F7).
 
@@ -966,11 +1027,11 @@ Where the Widow is Frank's ally, S30 sleeps and S30b (Danny's go at Ron on the f
 
 Neighbouring shapes. Every pair of neighbouring cards differs on at least five of the seven shape fields as written, so the rule of three holds everywhere, with one pair at four: F6 plays inside S44, in the same yard with the same people in the same dark, and differs from it on opening, turn, ending and action. All seven deeds are driving, and no two alike: a dash against a clock, a theft with a chase, a shove, a mercy run, a crawl astern, a blockade, a procession; three of them go backwards (F1, F5, F6), which the readers of the test noticed, so no other card adds a reverse. The opening, turn and ending fields always differ, so the honest test is the four concrete fields (action, place, company, mood). On those, two runs of neighbours share two fields, place and company, and pass on the other five: S05 and S06 (Quay Street with Ron: the debts, then car three; one a walk and grey, the other a drive and loud); and S17 and S19 at the office counter with Sheila, with S18 between them in Mickey's locked office, also with Sheila. The director should put a street card or a side story among those three when it can, since none of them wakes on the same state. S22 now plays at the office counter too (Garbutt with Sheila's tea, scene 10); its neighbours are the dock gate (S21) and the counter with the plan in tea things (S23), which differ from it on company, opening, turn, ending and mood.
 
-Heavy beats. The deeds add none: F4, F5 and F6 play inside the heavy card of their week, F2 and F3 are middle, F1 and F7 light. One heavy card a game week: the Landing's night (S24, week 4, on the Saturday of the display), the night between (S38, week 5, from Friday 16 November), the yard (S44, week 6, at least 60 game hours after S38), the quay at four (S57, week 7). Each is at least 60 game hours (2 real hours) from the last. Each is followed by a light or quiet card: S25 the cut (the same night, so S24 has no cooldown before it), S39 the empty door, S45 the Widow waits up (the same night), and S58 the counter at five, the one middle-weight rest, as the pacing rule now says. Two choices kept from the first draft:
+Heavy beats. The deeds add none: F4, F5 and F6 play inside the heavy card of their week, F2 and F3 are middle, F1 and F7 light. One heavy card a game week: the Landing's night (S24, week 4, on the Saturday of the display), the night between (S38, week 5, from Friday 16 November), the yard (S44, week 6, at least 60 game hours after S38), the brow at four (S57, week 7). Each is at least 60 game hours (2 real hours) from the last. Each is followed by a light or quiet card: S25 the cut (the same night, so S24 has no cooldown before it), S39 the empty door, S45 the Widow waits up (the same night), and S58 the counter at five, the one middle-weight rest, as the pacing rule now says. Two choices kept from the first draft:
 
 1. The frame names five heaviest scenes, the fifth being the pen when they corner Ron (S30). Its director lists four heavy beats, and scene 11 is one of the week's three goes, so S30 is middle weight; week 5 then holds one heavy card (S38). Played, S30 will feel heavy.
 2. The counter at five (S58) is the last choice of the game, but is middle and still, so week 7 has one heavy card.
 
-Week 7 is the fullest week: the room at Grace's on its Monday afternoon, the five mornings Tuesday to Saturday, the quay and the counter on the Saturday, then the close: about six game days, under 5 real hours. The Customs letter (S47) comes in week 6; it is carded after the room only for reading order, and the director plays it midweek in week 6, among S41 to S44.
+Week 7 is the fullest week: the room at Grace's on its Monday afternoon, Hebblewhite's Tuesday and three nights, the brow and the counter on the Saturday, then the close: about six game days, under 5 real hours. The Customs letter (S47) comes in week 6, on the Thursday morning after the yard; it is carded after the room only for reading order. Week 6 now holds no fetch jobs: S40, the yard (S44, F6), the Widow (S45), the letter and the first ask (S47), Danny's offer (S45b), and S43 only for a firm with nothing to hold.
 
 Length. Counted on 24 November with the field labels (about 40 words a card): the cards run from about 160 to 400 words, the deed cards from about 300 to 340; the longest are the beats with most branches (S24 the Landing's night, S38 the night between, S44 the yard, S46 the room at Grace's), and S30b, which carries the law it uses, is about 750.

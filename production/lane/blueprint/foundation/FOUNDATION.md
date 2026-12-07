@@ -117,6 +117,90 @@ Traces with lives. Each trace kind has a base life and the factors that shorten 
 
 Rules (cited): T1, T2, T3, T7, T8, R10, R11, 1.6.9 as ruled.
 
+Kinds table rows owed by item 10b (the data step, 2 Dec 2026). These are the stage 1 rows of OWED-DATA's kinds list; things.json takes them when it is made (D, TECH-PLAN's new files). Values are first values unless a source is named. Value bands follow money-figures.json `theft_bands` (under £50 low, £50 to £500 middling, over £500 dear). Times are real seconds. Sound words: loud is 2.2.4's force reach, glass its breaking glass reach (the force reach where it gives none), quiet is neither. Where rooms.json gives a door its own force time, that wins over these. The other owed kind rows (body-size containers, creaks, the still camera, poisons, garden flowers, the mechanic's repair row) wait for their stages.
+
+Fasteners (G14 rule 6; mend C-M03). A fastener holds an opening shut from one side; the opening's state reads fastened, with that side (B.4).
+
+| Kind | Fastens | Side | Needs | To fasten | To undo, from its side | From the other side | Sound | src |
+|---|---|---|---|---|---|---|---|---|
+| `door_bolt` | a door or gate fitted with one | the side it is fixed on | nothing (part of the opening) | 2 | 2 | holds as a lock does: the opening must be forced (tools below) | quiet | C-M03 (2 s) |
+| `door_chain` | a door fitted with one | inside | nothing (part of the opening) | 2 | 2 | the door opens a hand's width and no more; forced as a lock | quiet | C-M03 (2 s) |
+| `chair_or_wedge` | a door that opens toward the fastener's side | that side | a chair or a wedge to hand | 5 | 3 | a push gives nothing; forcing takes 6 more than the door's own force time | the scrape of a moved chair, quiet | C-M03 (5 s); undo and force first values |
+| `planks_and_nails` | a door, gate or window | the side the planks are on | planks, nails and a hammer | 60 a door, 40 a window | 30, with a crowbar or a claw hammer | cannot be opened: the door or window must be broken | loud, the whole time of hammering | C-M03 (named); times first values |
+| `padlocked_chain` | a gate, or a door with two handles or a hasp | the side the chain is on | a chain and a padlock | 8 | 5, with the padlock's key | reached only through a gap; cut or levered off (tools below) | quiet | C-M03 (named); times first values |
+| `rope` | a gate, or a door with handles | the side the rope is on | a rope | 15 | 10 | holds; reached through a gap, a knife cuts it in 4 | quiet | C-M03 (named); times first values |
+
+Fasteners hold openings only, never a person (RULINGS 25 Nov: no tying shown). A fastened opening is a fact to whoever tries it (police.json `doors_tried`).
+
+Tool acts on targets (1.6.8; mend C-M07). What each tool kind enables on each class of target. Every act has its seven slots like any act; a target class not listed for a tool is one the tool does nothing to. Harm to people is COMBAT-SYSTEM.md's, not this table's.
+
+| Tool | Value band | Enables: target, act, time, sound | Cannot | src |
+|---|---|---|---|---|
+| `crowbar` | low (£6, PRICES-WAGES s.1) | a locked or bolted door or gate: force, 8, loud; a sash or casement window: force the catch, 5, loud; a car door: force, 6, loud (vehicles.json `taking_a_car`); a steering lock: snap, 6 more, loud (GV8); a padlock or hasp: lever off, 6, loud; a drawer, desk or cash tin: force, 3, quiet; a till: force, 5, loud; planks and nails: pull, 30, loud; a pane or a lamp: break, 1, glass | a safe (GV6's own rule, stage 2) | 1.6.8; C-M07 |
+| `claw_hammer` | low | planks and nails: drive (the fastener above) or pull, 30, loud; a pane, a car window or a lamp: break, 1, glass; a padlock: knock off, 8, loud | a locked door; a safe | 1.6.8; C-M07 |
+| `screwdriver` | low | a sash window's catch: slip, 10, quiet; a drawer or cash tin lock: force, 5, quiet | a door, a padlock, a car | 1.6.8; C-M07 |
+| `bolt_cutters` | low | a padlock or chain: cut, 4, quiet; a rope: cut, 2, quiet | a door, a window, a car | 1.6.8; C-M07 |
+| `knife` (any blade kind) | low | a rope: cut, 4, quiet | every lock and opening | 1.6.8; C-M07 |
+| `brick_or_stone` (found, no owner) | none | a pane, a car window or a lamp: break, thrown or in the hand, 1, glass | every lock | 1.6.8; C-M07 |
+| `key` (the cut for one lock, G14 rule 5) | low (a cut £1.50, PRICES-WAGES s.1) | its own lock (a door, gate, padlock, car door and ignition, drawer or till): open or lock as the owner does, 2, quiet | any other lock | 1.6.8; G14 rule 5 |
+| `bare_hands` | none | a bolt, chain, chair or rope from its own side: undo as above; an unlocked sash window: open, 3, quiet; a pane: break with an elbow, 2, glass | a lock, planks and nails, a padlock | 1.6.8; C-M07 |
+| `lighter_or_matches` | low | a light to see by (light kinds below); fire is G18's (fire.ignition, stage 2) | every lock and opening | 1.6.8 |
+| `torch` | low (£4, PRICES-WAGES s.1) | light only (light kinds below) | every lock and opening | 1.6.8; 1.6.12 |
+
+Who climbs a set climbing place (G14 rule 8; mend C-M12). The places themselves (foot point, top point, kind, height) are map.json's rows, owed there.
+
+| Who | Climbs | Time | src |
+|---|---|---|---|
+| men aged 18 to 55 (young and middle-aged; the band's edges are first values) | yes, unless hurt (R12's condition) or carrying more than a coat thing (1.6.9's sizes) | the place's own clip time; a vault 1.2, as the constable's | C-M12 (young and middle-aged men); police.json `beat_constable.vault_s` |
+| constables in uniform on duty, any age | yes, in a chase or a search | as above (G4: a vault 1.2) | C-M12 (constables); G4 |
+| everyone else (women, men over 55, anyone hurt or carrying) | no: stops at the foot and goes round on the ground | none | C-M12; G14 rule 8 says what follows |
+
+Wearables' dress rows (G11; mends D-M02, N-ROL06). The role each claims is what a stranger reads at the mark band; the standing band is the role kit's band (poor, common, comfortable), read against each place's standing band (places.json, owed there). A worn thing's colour and any tear or stain are its marks (G11).
+
+| Kind | Slot | The role it claims | Standing band | Value band | src |
+|---|---|---|---|---|---|
+| `good_overcoat` (dark) | coat | a man with business: an office man, a trader, a firm's owner; at home in the Exchange and on Quay Street alike | comfortable | middling (£90, PRICES-WAGES s.1) | D-M02 |
+| `decent_jacket` | coat | a working man in his better clothes | common | low (£45, PRICES-WAGES s.1) | D-M02 |
+| `second_hand_coat` | coat | a man with little, or one who wants to look it | poor | low (£15, PRICES-WAGES s.1) | D-M02 |
+| `donkey_jacket` | coat | a docker, a labourer or a council man; at home on the quay and the dock road, marked in the Exchange | poor | low | D-M02 |
+| `mac` | coat | anyone respectable on foot: an office worker, a shop manager, a detective | common | low | D-M02 |
+| `anorak` | coat | a man about his own business; unmarked anywhere by day | common | low | D-M02 |
+| `leather_jacket` | coat | a young man with money to show: the new crew's look (canon: the new crew, flashy and reckless) | common | middling | D-M02 |
+| `suit_and_tie` | top | an office man, a solicitor's clerk, CID | comfortable | middling | D-M02 |
+| `work_overalls` | top | a tradesman or a mechanic: a man with a reason to be in a yard or under a car | poor | low | D-M02 |
+| `bright_shirt` | top | a man out for the night, the new crew's sort; loud on Quay Street by day, its colour a mark read far | common | low | N-ROL06 |
+| `flat_cap` | head | an older working man | common | low | D-M02 |
+| `gloves` | hands | nobody in particular in October; at night on a man near a door, a reason to look twice | common | low | D-M02; B.1 traces (gloves leave no prints) |
+
+The constable's tunic and helmet are not a wardrobe row: they are worn only as taken from a constable (RULINGS 25 Nov, advisor 388; N08, stage 2).
+
+Light kinds and their flashing flag (G-M01, the reduce flashing setting). The setting reads this flag; what it does to a flashing light is G-M01's.
+
+| Light kind | Flashes | src |
+|---|---|---|
+| `street_lamp` (35 W low pressure sodium, B.4) | no; warming is a slow red to orange glow over minutes, not a flash (own knowledge, unverified) | B.4; G-M01 |
+| `lit_window` | no | B.4 |
+| `shop_front` | no | B.4 |
+| `floodlight` | no | B.4 follow-up (3) |
+| `headlamps` | no | B.4 follow-up (1) |
+| `dome_light` | no | B.4 (light inside a car) |
+| `carried_torch` | no | B.4; 1.6.12 |
+| `indicator_or_hazard_lamp` | yes, where the build shows it | G-M01 |
+| `emergency_blue_lamp` | yes | B.4; BLUEPRINT-08 AX-03 |
+| `fireworks` | yes | B.4 (noise from things, R16) |
+| `muzzle_flash` | yes | G-M01 (1.3.10, stage 3) |
+| `camera_flash` | yes | G-M01 (the still camera, stage 2) |
+
+Violence tags for scene warnings (mend N-ACC52; G-M01). The scale is written here; each scene's tag goes in its scene file (scenes/<id>.json, the story lane's). A scene carries the highest tag anything in it reaches, and the warning reads that tag. Canon's limits bind every tag: no torture, no cruelty as spectacle.
+
+| Tag | Means | src |
+|---|---|---|
+| `none` | no harm shown or spoken of beyond words | N-ACC52 |
+| `menace` | a threat, a weapon shown, a man held against a wall; no blow lands | N-ACC52 |
+| `blows` | fists, a shove, a fall, a man knocked down; no blood beyond a split lip | N-ACC52 |
+| `blood` | a cut, a stab, a bloodied face, light gore (canon: blood and light gore stay) | N-ACC52; canon (the content rule) |
+| `death` | a killing on screen, or a body shown | N-ACC52; canon (the content rule) |
+
 Cost. A plain thing about 40 bytes (research 1.8), a container about 32, a kept thing 4 bytes more a deed. Per level 1 person about 24 things, about 1 kB, saved only as changes; per level 2 person about 6, 0.25 kB. 119 people and their places: about 2,800 things, 0.12 MB. Time: recognition runs only when a look already reaches the mark band on a marked thing; a missing thing is checked only when a routine stop visits its container.
 
 Growth. Things carry their place's district; role kits are town-wide; a new district mints its things by the same seeded pass.

@@ -2,13 +2,13 @@
 
 - Where it sits: week five, from the Friday morning in the cells to nine on the Saturday.
 - What wakes it: the search has played and Frank is in custody. Ron has walked into the station by himself, in the coat he wore to Mickey's funeral, asked for DS Ellis by name, and offered a statement nobody asked him for.
-- Who must be present: Ron Kirby. DS Ellis. The custody sergeant. Through the night: the man Frank put on the landing (if Danny's lads hold it, Fewson stands in his place), Rita Welburn, DC Wardell. Fallback: none. Ron is never gone; if he was put in hospital this week he has walked in with his arm strapped.
+- Who must be present: Ron Kirby. DS Ellis. The custody sergeant. Through the night: the man Frank put on the landing (if Danny's lads hold it, Fewson stands in his place), Rita Welburn, DC Wardell. Fallback: none, and no stand-in (his ruling of 29 November; canon). Ron can be dead, in hospital or held, or the bond can have broken: then nobody comes to the front counter, and the line falls on Frank himself (header L14). Hurt at home, Ron walks in with his arm strapped.
 
 Since the boat, Frank has wanted somebody on the Hook to come down for him. Tonight somebody has: into a police station, in a funeral coat, to sign for a line that was Frank's. He has until nine to take what he wanted, at that price, or hand it back, which is the one thing Ron has to give.
 
 ## Staging
 
-A tiled cell: a bench, a blanket, a hatch in a steel door. The interview room is being painted, so they have sat Ron at a table in the next cell with its door open, and every word comes down the passage.
+A tiled holding cell behind the custody desk: a bench, a blanket, and a hatch in its steel door that stands open onto the back of the desk while a man waits for his property and his bail sheet, so that whatever is said at the station's front counter comes through it. The interview rooms are down a passage, out of earshot. (The story round of December 2026: the cells as they were in 1990, with the Police and Criminal Evidence Act five years in force; nobody is questioned where another prisoner can hear.)
 
 The front office: a counter with a flap, a clock with a loud second hand, and a bench. Ron sits on it all night, by his own choice, cap on his knee, in a black overcoat tight across the back.
 
@@ -32,7 +32,11 @@ FRANK: It's five letters. You've found six twice.
 
 SERGEANT: Laces. Belt. Tie.
 
-Then a chair scrapes in the next cell, and a voice comes down the passage.
+Then the bell on the front counter goes, and a voice he knows speaks to the desk, through the open hatch.
+
+RON: I'm here for Detective Sergeant Ellis. By name. About Quay Street.
+
+The sergeant has just said Knowak aloud, writing it. The voice stops.
 
 RON: That you, boss?
 
@@ -40,29 +44,50 @@ FRANK: It's me. Go home, Ron. Whatever you've come to say, it's mine to say.
 
 RON: Say nowt.
 
-ELLIS: Nobody's asked you for this, Mr Kirby. I'm going to read you the entry. Then you tell me what you want to say about it.
+ELLIS (coming through to the front counter): Nobody's asked you for this, Mr Kirby. Before you say a word to anybody, I'll read you the entry, and you tell me whether it's the one you've come about. Then we'll go through.
 
-She reads the line. If Frank told Ron the truth at the white board in lesson five: "Aye. That's the one." If he told him nothing: "Read us all of it. The end and all." If he lied, there is a silence in the next cell, not a long one. "Read that again. Aye. That's how it were."
+She reads the line. If Frank told Ron the truth at the white board in lesson five: "Aye. That's the one." If he told him nothing: "Read us all of it. The end and all." If he lied, there is a silence at the counter, not a long one. "Read that again. Aye. That's how it were."
 
-RON: Mickey's arrangement were mine to carry. Thirty year. That envelope on that night were part of it, and I brought it in, like it says. Who had it off us at the water I'll not say, and you can write that I'll not.
+RON: Mickey's arrangement were mine to carry. Thirty year. That envelope on that night were part of it, and I brought it in, like it says. Who had it off us at the water I'll not say, and you can write that I'll not. (A breath.) And he's new. I've told you nowt that isn't so.
 
-ELLIS: And Mr Nowak?
+ELLIS: Not another word, Mr Kirby. Not here, and not till there's a pen in front of you and a caution read. (She lifts the flap.) Come through.
 
-RON: New. I've told you nowt that isn't so.
+In the holding cell Frank is on his feet at the hatch, with the flat of his hand on the steel.
 
-In his own cell Frank is on his feet, with the flat of his hand on the steel.
+FRANK: Sergeant. That's the wrong man. Fetch her back.
 
-FRANK: Sergeant. She's got the wrong man. Fetch her back.
 
 SERGEANT (not coming): Sit down, Mr Knowak.
 
-ELLIS: It'll be typed for nine. Go home, Mr Kirby.
+A door shuts down the passage. Frank hears nothing more of it.
+
+An hour later Ellis brings Ron back to the front counter.
+
+ELLIS: Nine o'clock tomorrow, Mr Kirby. There'll be a Customs officer; the duty on that landing is his department's business, not mine. Go home.
 
 RON: I'll stop here. If I go home, somebody'll come round and talk to me.
 
 At six the door opens.
 
-SERGEANT: Released on bail without charge, while enquiries continue. Sign there. However you spell it.
+SERGEANT: Released on bail without charge, while enquiries continue. Address you'll be at?
+
+FRANK: The flat over Mickey's. Quay Street.
+
+Ellis has come to the end of the desk with her notebook.
+
+ELLIS: And before Mickey's, Mr Nowak? Your uncle's solicitor wrote to you somewhere.
+
+FRANK: Monday the fifteenth. The nine twenty boat. Twenty-three pound fifty. Mrs Dunn has it in ink.
+
+ELLIS: That's where you landed. I asked where you were.
+
+FRANK: N, O, W, A, K. It'll be on the form.
+
+ELLIS (writing): Then I'll put that you declined. (She looks at the clock.) And the time. Eight minutes past six.
+
+It is the only line about him in her notebook with nothing in it.
+
+SERGEANT: Sign there. However you spell it.
 
 Ron is on the bench. Frank stands over him with his boots open and his tie in his fist.
 
@@ -96,7 +121,7 @@ FRANK: Eleven nights in that book, and your letters on every one. I want one wit
 
 The player can leave it lie, or fetch it himself.
 
-He takes car two through the dock gate. Past the ice house he puts his lights out, reaches under the dash and pulls one fuse: the lamps at the back. The foot brake is dead to him then; a red light on that wall can be seen from the brow. He has the handbrake, and what the water gives back.
+He takes car two through the dock gate. Past the ice house he puts his lights out, reaches under the dash and pulls one fuse: the reversing lamps, so that going astern will show nothing white behind her. The stop lamps are on a fuse of their own that he cannot find by feel in the dark, so the foot brake is dead to him; a red light on that wall can be seen from the brow. He has the handbrake, and what the water gives back.
 
 FRANK (as the bollards come out of the dark): One. Two. Three.
 
@@ -142,7 +167,7 @@ WARDELL: There's a statement in that file says which night. Files lose things. T
 
 If he pays it, Frank has to walk back in and say so to the bench. Ron looks at him until he knows what was done. If he said he would hear it, he gets up, and says nothing, then or after. If not: "Not for me, boss. Not like that." The money is spent, and he stays where he is.
 
-At nine, if nothing was bought, Ellis comes through the flap with two typed sheets. She lays them on the counter, and her pen across them, and stands back.
+At nine, if nothing was bought, Ellis comes through the flap with a pad of blank statement forms. Behind her is a man of fifty in a raincoat, damp across the shoulders, who came up the steps at a quarter to nine from the Custom House: Derek Hebblewhite, an investigation officer of Customs and Excise. He does Saturdays. He does not sit down. Ellis lays the pad on the counter, and her pen across it, and stands back.
 
 ELLIS: Mr Nowak. Before he signs. Is there anything you want to tell me?
 
@@ -152,13 +177,13 @@ If Frank takes the pen:
 
 FRANK: Frank Nowak. N, O, W, A, K. That line's mine. I'll write it.
 
-It is done under caution, in his own hand: the line from the book, a third time. A Customs officer Ellis has rung at home comes in with his coat over his pyjama collar and charges him. Ron is told his own is not wanted. He looks at the paper under Frank's hand.
+It is done under caution, in his own hand: the line from the book, a third time. Hebblewhite reads it standing, and charges him. Ron is told his own is not wanted. He looks at the paper under Frank's hand.
 
 RON: You've took the one thing I had to give.
 
 He puts his cap on and goes out through the flap. He is on the door at Mickey's when Frank gets there, and says "Boss," and nothing else.
 
-If Frank leaves it lying, Ron's hand closes on it. He holds the pen the way he holds a tally. He writes the first line himself, in a docker's capitals. I MAKE THIS STATEMENT OF MY OWN FREE WILL. The Customs officer charges him with conspiring to evade the duty on that landing's loads, and he is kept for the magistrates on Monday, because he will not name the men.
+If Frank leaves it lying, Ron's hand closes on it. He holds the pen the way he holds a tally. He writes the first line himself, in a docker's capitals, as a man writing his own statement under caution is asked to: I MAKE THIS STATEMENT OF MY OWN FREE WILL. Then the rest, slowly, in the same capitals, and nothing in it that is not so. Hebblewhite reads it standing, every line, and then cautions him and charges him with conspiring to evade the duty on that landing's loads, and he is kept for the magistrates on Monday, because he will not name the men.
 
 At the counter his pockets go into a bag: laces, a comb, a brass tally, if he kept it; the watch, if he has it.
 
@@ -205,3 +230,4 @@ He does not finish it. The doors pass, and nobody in the car says so.
 
 - Other sellers. For a paper about the yard, signed on Geoffrey Agar's hall table, his clerk fetches Ron out at eight. For eight hundred pounds in cash, Ellis counts it twice in her car: "A hundred, Fridays. I write everything down; that's what you're paying for."
 - The Widow allied. Stathers is on the bench beside Ron at midnight with a flask of tea, and pours him the lid.
+- The bond broke, or Ron is dead, in hospital or held (header L14): nobody comes to the front counter. The bail and Ellis's question about before Mickey's play as written. At nine it is Ellis, Hebblewhite and Frank, and the pad of forms is for him.

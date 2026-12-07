@@ -1,5 +1,7 @@
 # 12. Lesson five
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/12-lesson-five.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: Act IIb, week five, after the three goes at Frank's men and before the turn. The breach. The turn cannot wake until this has played.
 - What wakes it: Ron has had four lessons (any the player skipped, Kevin gave him, complaining); this week at least one of the three leaks has happened (Monday dinner, car one pulled in behind a plain car on Dock Road and Kevin then sat in Grace's window with PC Garton; Tuesday evening, Iveson leaning in at DS Ellis's car on the warehouse row; Thursday, Danny in the phone box booking car two to the police station over the firm's own radio), seen by the player or told to him; it is afternoon; Ron, on the door: "Lesson five, the book says. If you've the time. I'd as soon it were you sat there."
 - Who must be present: Ron Kirby. Pauline at the back door for one line. Fallback: if the player has watched none, he has still heard Monday's: car one off the air for an hour at dinner ("Car one. Kevin. Kevin, love."), which every set on the Hook hears. Ron asks again each morning, and the lesson plays the next time Frank gets into car two before the week is out.

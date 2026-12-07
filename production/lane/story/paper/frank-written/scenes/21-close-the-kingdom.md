@@ -100,7 +100,7 @@ To the third he looks at Frank for some time.
 
 RON: Aye.
 
-Nothing comes after either. The hatch is shut from the inside. Frank drives home down the dock road. The ice house goes by on the left, and the car is quiet.
+Nothing comes after either. The hatch is shut from the inside, and the officer waits for him with the keys. The walk back down the landing is the player's, at his own pace, past eleven steel doors, and the camera stays behind him the whole length of it and does not cut. Nobody behind any of the doors calls out. Then Frank drives home down the dock road. The ice house goes by on the left, and the car is quiet.
 
 He signed for it. Ron is on the door at Mickey's, as every night. Sheila has left a paper on the counter: the magistrates, the tenth. He has the Hook, and a date.
 
@@ -124,12 +124,23 @@ PAULINE: Mickey's. (She listens.) He's in.
 
 She does not ask who is wanted.
 
+## The coda
+
+When Pauline has answered the telephone, the camera leaves Frank and goes the length of Quay Street at night, and the town says the ending in its own voices: one line each, no more than five, from people who each hold a deed of his at first hand, chosen from the save. Nobody sums up. It is under a minute. Most often:
+
+- The man on the gate, at the caff on Sunday: "He sent me home. Same words as the old feller." (Or, if he was left: "I stood there till one. Nobody said different.")
+- Brenda, wrapping haddock: "Mickey's runs the Hook. He said it the first night, and we laughed."
+- Ada, at her window: "Every door on this street rings his telephone. Mine and all."
+- Terry, at the rank: "All cars, she says now. Every night. I've stopped noticing."
+- Grace, at her hatch: "He still has the window table. He's never once sat at it."
+
+
 ## What the player can do
 
 - Read the carbon and say the line, or leave it lying. Sign: Pauline lays it in front of him and waits. If he will not, she spikes it herself and the car stays on the rank.
 - Walk down to the gate, or go to bed. Then it is chained without him, and the Widow says the name on Monday.
 - Send the man on the gate home, or leave him standing in front of a chain.
-- Go to the remand wing, and say one of three things through a hatch. Or not go; then the last word between them is whatever was said at the visit.
+- Go to the remand wing, and say one of three things through a hatch, and walk away down the landing. Or not go; then the last word between them is whatever was said at the visit.
 
 ## What the town remembers
 

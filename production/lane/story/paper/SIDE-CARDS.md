@@ -11,7 +11,7 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 - Waits: until Kevin's next pay day (about 5 game days).
 - Steps: Kevin's fares against car one's mileage; Pauline's log; Kevin at the caff on his break, and Frank Stathers stopping at his table.
 - Endings: sack him (the rank is a car short; Kevin goes to the Widow full time); keep him for a cut (a racket starts, the book lies a little more, and he still reports to her); pay the gap and say nothing (Sheila writes it in red).
-- Returns: S35 (item 10d: the Monday errand is where Ellis stops him; the forty-two miles are the lie he tells about Ron), S44 The yard, and S51 The second morning: the cars' records. Unless he was sacked here, it is Kevin who calls the settle, and the miles are his grievance: "Mickey knew, and had it out with me every Friday, and never stopped it. That were my rise." An answer about them is the one thing said that night that can stop the cars being lifted out (F6): "Forty-two miles a week. I've read it every Sunday. Keep them." Then he hangs his key up and is in at seven. Otherwise he has gone with car one's log, from the yard or, if sacked here, the day he went (he kept it); caught or paid, he says: "You never once asked where the miles went. Mickey asked every Friday."
+- Returns: S35 (item 10d: the Monday errand is where Ellis stops him; the forty-two miles are the lie he tells about Ron), S44 The yard, and S51 The first night: the cars' records. Unless he was sacked here, it is Kevin who calls the settle, and the miles are his grievance: "Mickey knew, and had it out with me every Friday, and never stopped it. That were my rise." An answer about them is the one thing said that night that can stop the cars being lifted out (F6): "Forty-two miles a week. I've read it every Sunday. Keep them." Then he hangs his key up and is in at seven. Otherwise he has gone with car one's log, from the yard or, if sacked here, the day he went (he kept it); caught or paid, he says: "You never once asked where the miles went. Mickey asked every Friday."
 - Tone: grey. Weight: light.
 - Shape card: opening a short count; turn a man seen with the Widow's lieutenant; ending a man kept or let go; action search; place the office and the caff; company Kevin; mood wry, sour.
 - Carriers and fallback: Kevin; if gone, Terry Hodgson's fares carry the same gap.
@@ -63,7 +63,7 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 - Waits: until the market's next day (about 2 game days).
 - Steps: Mickey's coat on the office hook; Tracey's pins ("I'll take it in two inches"); June, if she sees it on him.
 - Endings: wear it (the street reads him as Mickey's heir; June goes cold); give it to June (she keeps it, or gives it back on her terms, and the street reads that); leave it on the hook (Ron's coat and Mickey's hang side by side).
-- Returns: S48 The first morning: the takings, among the doors Frank calls at between the mornings. June's door: worn, she does not open it, and says through it, "You've had it took in." Given to her, she opens, in it.
+- Returns: S48 Hebblewhite's week, among the doors Frank calls at between the nights. June's door: worn, she does not open it, and says through it, "You've had it took in." Given to her, she opens, in it.
 - Tone: grey. Weight: light.
 - Shape card: opening a stranger's remark; turn an heir's clothes; ending a coat worn or given; action talk; place the market stall; company Tracey, June; mood wry, tender.
 - Carriers and fallback: Tracey; if gone, Pauline says the coat wants wearing.
@@ -102,7 +102,7 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 - Waits: 3 dawns (3 game days).
 - Steps: the fish market railing at dawn; the porter who signs for Brenda's boxes; the Widow's man who takes the porters' cut.
 - Endings: catch the porter himself (a word, or fists, seen on the dock); pay Brenda's loss and say nothing; ask the Widow's people to sort it (sorted at once; the dock knows whose favour he asked, and she has it written down).
-- Returns: S21 The gate at dawn: the fifth morning, where Stathers opens with it ("She's done you one turn already this month, Mr Nowack"); and S54 The fourth morning: the gate. In the back of his cab, the Widow: "You asked me once about Brenda's boxes. I sorted it the same morning. That's on my page too." (If he never asked: "You sorted Brenda yourself. I noticed.")
+- Returns: S21 The gate at dawn: the fifth morning, where Stathers opens with it ("She's done you one turn already this month, Mr Nowack"); and S54 The third night: the gate. In the back of his cab, the Widow: "You asked me once about Brenda's boxes. I sorted it the same morning. That's on my page too." (If he never asked: "You sorted Brenda yourself. I noticed.")
 - Tone: light. Weight: light.
 - Shape card: opening a complaint shouted; turn a porter caught; ending a favour asked or not; action walk; place the fish dock at dawn; company Brenda, the porter; mood loud, funny.
 - Carriers and fallback: Brenda; if the porter is gone, the Widow's man himself.
@@ -128,7 +128,7 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 - Waits: until the glazier comes (2 game days).
 - Steps: Grace; Tracey, who saw a young man running; Danny's newest on the corner.
 - Endings: bring him to wash Grace's pots for a week (her justice; he owes Frank, not Danny); hand him to Ellis (Grace calls it police and says so at her counter); hurt him (Grace bars Frank from her counter and says why; the bar covers the caff's counter, not her back room or her kitchen, so Garbutt's table and the room still have him).
-- Returns: S46 The room at Grace's. Turned (S41), he is at the sink behind the hatch when Danny turns in his chair: "She made me do the big pans." After S44 The yard, Grace's kitchen is where Frank wakes if nobody came.
+- Returns: S46 The room at Grace's. Brought to Grace's pots, he owes Frank and not Danny, and from then on he is a man of Danny's turned, a thing Frank holds at the room (the story round of December 2026: S41 struck; this side story, open from week two, is where the man is turned now). He is at the sink behind the hatch when Danny turns in his chair: "She made me do the big pans." He also knows who has paid Danny's crew since the Landing, and says so if asked: "Mr Ombler's envelope. Tuesdays. Danny fetches it." (S33b). After S44 The yard, Grace's kitchen is where Frank wakes if nobody came.
 - Tone: grey. Weight: light.
 - Shape card: opening a boarded window; turn a young man named; ending justice chosen; action walk; place the caff and the corner; company Grace; mood grey, firm.
 - Carriers and fallback: Grace; if the young man is gone, Danny's next-newest.
@@ -162,12 +162,12 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 
 ### D13 The name board
 - Giver: Albert Suggitt, mending nets on the quay.
-- Tie: Dennis Iveson's scrap yard and his £80 debt; through him, DS Ellis (Iveson is one of the turn's possible sources).
+- Tie: Dennis Iveson's scrap yard and his £80 debt; through him, DS Ellis (on one path only: since the story round of December 2026 Iveson is not one of the turn's three suspects, who are people who sit beside the book).
 - Offered when: Frank has passed Albert at the nets twice.
 - Waits: until Dennis melts it down (3 game days).
 - Steps: Albert's story of his boat's board; Dennis's yard on the warehouse row, where, if Frank took the £80 off Dennis at S05, Dennis stopped it out of Neil Screeton's wages, and Screeton is at the scales with a wheel brace: "Eighty pound, Mr Nowak. I've your change here."; Dennis's price, which is lower if Frank took the £80 off him fairly, and higher if he leaned.
 - Endings: buy it back (Dennis remembers who pays fair); take it (he remembers that too); tell Albert it is gone.
-- Returns: S35 The notice. If Frank leaned on what Dennis bought out of the burned warehouse, Dennis is the leak the player watches, leaning in at Ellis's car window; taking the board adds to it. Screeton no longer comes to the yard (S44): since the deeds, the men there are Frank's own drivers and Fewson with Danny's roll (F6), and Screeton's eighty pounds is met here, at the scales.
+- Returns: S35 The notice. If Frank leaned on what Dennis bought out of the burned warehouse, the player may see Dennis leaning in at Ellis's car window in week five, and what he gives her is a shape, never the tip; taking the board adds to it. Screeton no longer comes to the yard (S44): since the deeds, the men there are Frank's own drivers and Fewson with Danny's roll (F6), and Screeton's eighty pounds is met here, at the scales.
 - Tone: light. Weight: light.
 - Shape card: opening an old man's story; turn a price set; ending a board returned or not; action walk; place the nets and the scrap yard; company Albert, Dennis; mood light, wistful.
 - Carriers and fallback: Albert; if Dennis is gone, his hand Neil Screeton sells it.
@@ -190,10 +190,11 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 - Giver: Gordon Leckenby, at the ferry landing.
 - Tie: June Suddaby, and her claim on Mickey's name.
 - Offered when: Frank has been to the landing twice; June stays in town to the end.
+- Seed (the story round of December 2026: June met before her claim matters): in week two, the first time Frank passes Sylvia Rennison's boarding house, June is on its step in a good coat, and says the one thing the town has wondered and nobody has asked. JUNE: "You'll be the nephew. I came for the funeral. I'm stopping for my own reasons." (A breath.) "He left you the firm because I told him in nineteen seventy-one I'd not stand behind that counter for a day. He listened, for once. Don't thank me." FRANK: "I wasn't going to, Miss Suddaby." JUNE: "No. You'd not. He never thanked anybody either." She goes in. It settles why a living daughter did not have it, and it is her claim on the name, not the firm, that the letters and the coat then touch.
 - Waits: until the night between; then Gordon sends the parcel back across the water.
 - Steps: the parcel in Mickey's hand, marked "not known"; years of letters to June inside; June at her lodging.
 - Endings: give them unopened (June may speak to him at last, and her claim on the name goes quiet); read them first (Frank learns something of Mickey, and June can tell); burn them (June never knows; Gordon talks only about the weather).
-- Returns: S48 The first morning, at June's door among the doors Frank calls at between the mornings. Given unopened: "He wrote every month. I thought he'd stopped." Read first: "You knew before I did." Burned or sent back: she does not open.
+- Returns: S48 Hebblewhite's week, at June's door among the doors Frank calls at between the nights. Given unopened: "He wrote every month. I thought he'd stopped." Read first: "You knew before I did." Burned or sent back: she does not open.
 - Tone: grey. Weight: light.
 - Shape card: opening a parcel returned; turn letters inside; ending letters given, read or burned; action walk; place the ferry landing; company Gordon, June; mood sad, tender.
 - Carriers and fallback: Gordon; if gone, Sheila is handed the parcel.
@@ -202,11 +203,11 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 ### D16 All on the forms
 - Giver: Christine Pickering, harbour office clerk, at the newsagent's.
 - Tie: Geoffrey Agar (a stranger asking who holds the lease on the yard behind Mickey's).
-- Offered when: Christine has spoken to Frank once at the newsagent's. If Frank shoved the shell across Danny's shutter (F3), it comes the same week as Agar's second letter, which is not about the licence: a bill for one roller shutter and the making good of a footway, to Mr Nowek, signed by Ombler, and notice of an inspection of the yard. The unit three doors up is let through Agar's agents.
+- Offered when: Christine has spoken to Frank once at the newsagent's, in week three (the story round of December 2026: seeded in week three so the last week's mend is earned). If Frank shoved the shell across Danny's shutter (F3), it comes the same week as Agar's second letter, which is not about the licence: a bill for one roller shutter and the making good of a footway, to Mr Nowek, signed by Ombler, and notice of an inspection of the yard. The unit three doors up is let through Agar's agents.
 - Waits: Christine tells it once; if Frank does nothing that day, it is gone. The bill waits a fortnight.
 - Steps: Christine's word; the harbour office counter; the stranger's name on the request, signed by Simon Ombler; after F3, the same signature on the bill, and the inspector in the yard with a tape, measuring the gateway.
 - Endings: thank her (a source in the harbour office who expects only manners); press money on her (she is insulted and stops telling him things); ignore it (he never learns who asked). The bill: pay it (Sheila enters it: "Shutter, 1. He'll not want a receipt in that name"); send it on to Mr Cammack, whose men were inside (Danny frames it); or leave it (it is added to what the yard's lease costs at S52).
-- Returns: S52 The third morning: an invoice. Thanked, Christine: "The cold-store papers are filed under your yard, Mr Nowak. Mr Ombler files everything under what he wants." The bill for the shutter is in the same file. It also makes S42 A paper easier.
+- Returns: S33b The driver's seat, in week five, where she is on the harbour office step and says what she sees; and S52 The second night: an invoice. Thanked here and not pressed with money there, she holds his dealing with her as decent, and on the Thursday night of week seven she retypes the run invoice from the carbon (the story round of December 2026 moved her seed to weeks three and five when S42 was struck). Thanked, Christine: "The cold-store papers are filed under your yard, Mr Nowak. Mr Ombler files everything under what he wants." The bill for the shutter is in the same file.
 - Tone: grey. Weight: light.
 - Shape card: opening a word at a shop; turn a lease asked after; ending a source made or lost; action talk; place the newsagent's; company Christine; mood quiet, wry.
 - Carriers and fallback: Christine; if gone, the harbour office's day book.
@@ -243,7 +244,7 @@ How these differ from spine cards: a side story is found on foot (overheard, ask
 - Tie: Ron Kirby, and Mickey's watch (the price of a cheaper way at the night between).
 - Offered when: Frank has passed Rita's window with Ron.
 - Waits: the ticket runs six months, past the end of the game; Rita shows the watch in her window to be looked at, not sold.
-- Steps: the ticket; Rita, who will not say who brought it in; Hal, who knows already: Ron, for the funeral flowers.
+- Steps: the ticket; Rita, who will not say who brought it in; Hal, who knows already: Ron, for the funeral flowers. The flowers stand dead in a jam jar at the head of Mickey's grave, where the player may have seen them, and cleaned the jar, in week three (S19b, scene 09a).
 - Endings: redeem it and give it back without a word (Ron's loyalty takes a big step); ask him why (he tells, and is ashamed); leave it in the window (the street sees Mickey's watch on show).
 - Returns: S38 The night between. Redeemed, it opens a cheaper way; still in the window, Frank can knock at Rita's door that night ("Fourteen pound and the fortnight. I'll look at your money. Looking costs you nothing."), and Ron sets it five minutes on: "Mickey liked to be early. I'd hear you." If Ron goes in, it goes to the station desk for Frank. Left, it is in Rita's window in Burn Both.
 - Tone: grey. Weight: light.

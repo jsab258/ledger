@@ -26,6 +26,8 @@
   "2.6.5 says a manhunt sign shows one game hour (60 real seconds): 120 real seconds on the 120 s hour; used.",
   "2.6.5 says Ellis comes for talk from the second day; the prototype says day 4. Blueprint (day 2) used.",
   "A night is 960 real seconds, about 2.3 beat cycles of 7 real minutes.",
+  "Shift roster (item 10b A-M05 (1)): CID works 08:30 to 18:30 on weekdays; DC Wardell's routine (routines.json, mirrored in people/graham_wardell.json) still runs 09:00 to 18:00 and must move to the roster at its home, routines.json, not here. The three eight-hour turns (early 06:00, late 14:00, night 22:00) are chosen; PC Garton's late turn in his routine already fits them. Who holds each post on the other turns is the cast's, from the story lane.",
+  "Doors tried (item 10b A-M06 (5)): each try is in stride and adds no time, so the night beat's arrival times, sight_checks and FIT-G5's passes stand; only Mickey's door keeps a stand (6 s). Which Quay Street and north road doors are shops, offices or works is read by the builder from places.json and map.json, which this step did not have.",
   "DS Ellis can be bought (24 Nov); 4.3.7 and 2.6.8 now carry it (C-328, C-329).",
   "Bought officers act once each (blueprint); the prototype let the look-away man act 99 times and priced the statement man at 150; blueprint and economy used. Officers are roles with person_ref; the cast comes from the story.",
   "Custody: 6 hours for a window and also for a plain assault (no source); gun possession 12 hours is chosen to match RT2-17.",
@@ -35,6 +37,106 @@
   "G4's constable run speed 5.2 m/s is PENDING on footage (prototype 4.2).",
   "Ellis case points use the economy run's scale (stage up at 4, 8, 12; arrest at 8), which is not the same thing as the charges list; the build must map one to the other."
  ],
+ "shift_roster": {
+  "id": "shift_roster",
+  "src": "item 10b A-M05 (1); G16 (officers are townspeople under one rule set); 2.6.1; 2.6.7; people/trevor_garton.json, graham_wardell.json, carol_ellis.json",
+  "rule": "every post below is a role with person_ref, held each day by the person whose routine puts him there for that turn; no post is ever left empty, and the station as a whole never changes (bought_officers.rule)",
+  "turns": [
+   {
+    "id": "early",
+    "hours": "06:00-14:00",
+    "days": "mon-sun",
+    "posts": [
+     {
+      "post": "day beat",
+      "role": "beat_constable",
+      "route": "beat_constable.day"
+     },
+     {
+      "post": "the car",
+      "role": "patrol_driver",
+      "second_role": "patrol_passenger",
+      "vehicle": "patrol_panda"
+     },
+     {
+      "post": "the desk",
+      "role": "desk_officer",
+      "where": "the station's front desk (off the map)"
+     }
+    ]
+   },
+   {
+    "id": "late",
+    "hours": "14:00-22:00",
+    "days": "mon-sun",
+    "posts": [
+     {
+      "post": "day beat",
+      "role": "beat_constable",
+      "route": "beat_constable.day"
+     },
+     {
+      "post": "the car",
+      "role": "patrol_driver",
+      "second_role": "patrol_passenger",
+      "vehicle": "patrol_panda",
+      "known_holder": "trevor_garton drives, Monday to Friday (his routine: the late turn)"
+     },
+     {
+      "post": "the desk",
+      "role": "desk_officer",
+      "where": "the station's front desk (off the map)"
+     }
+    ]
+   },
+   {
+    "id": "night",
+    "hours": "22:00-06:00",
+    "days": "mon-sun",
+    "posts": [
+     {
+      "post": "night beat",
+      "role": "beat_constable",
+      "route": "beat_constable.night"
+     },
+     {
+      "post": "the car",
+      "role": "patrol_driver",
+      "second_role": "patrol_passenger",
+      "vehicle": "patrol_panda"
+     },
+     {
+      "post": "station officer",
+      "role": "station_officer",
+      "where": "the station by night (off the map)"
+     }
+    ]
+   }
+  ],
+  "cid": {
+   "hours": "08:30-18:30",
+   "days": "mon-fri",
+   "posts": [
+    {
+     "role": "detective_sergeant",
+     "person": "carol_ellis"
+    },
+    {
+     "role": "station_detective_constable",
+     "person": "graham_wardell"
+    }
+   ],
+   "off_duty": "Saturday, Sunday and weekday nights; Ellis comes out then only as ellis.comes_for says (a body, a detective's crime once reported)"
+  },
+  "handover": {
+   "beat": "at 06:00, 14:00 and 22:00 the incoming man starts his route at its start node, phase 0 (j_quay_street_foot), as the night beat already does at 22:00; the outgoing man walks off toward the station by the shortest way and is off the post",
+   "car": "the car keeps its loop without a gap; the crew changes at the station, off the map, and is not shown",
+   "why": "so two runs from one save stay identical (G5 standard 2)"
+  },
+  "second_constable": "beat_constable_second works the turn the street is on edge, half a cycle behind on the same route (beat_constable.second_constable)",
+  "chosen": true,
+  "chosen_note": "the three eight-hour turns and the handover are chosen; the posts and CID's hours are the owed row's"
+ },
  "beat_constable": {
   "id": "beat_constable",
   "src": "2.6.1; FIT-G5; DEFINITIONS G5; G4",
@@ -48,6 +150,44 @@
   "vault_note": "constable vaults the set places in 1.2 s (G4); none on the beat",
   "note_speed": "G4 (1.1 walk, 5.2 run) is newer than the prototype (1.5 walk, 4.2 run) and wins; G4 is PENDING on footage",
   "carries": "a wooden truncheon, his only weapon (2.6.6); handcuffs, a whistle, his personal radio, his pocketbook and his warrant card (CS-33; RULINGS 25 Nov, advisor 376)",
+  "doors_tried": {
+   "src": "item 10b A-M06 (5); 2.6.1; G5 (Mickey's door tried); G14",
+   "how": "a hand on the handle and a push as he passes, in stride; a try adds no time, so arrival_s_at_node, leave_s_at_node and sight_checks stand; Mickey's door keeps its 6 s stand (waypoint mickeys_door_tried)",
+   "night": {
+    "hours": "22:00-06:00",
+    "doors": [
+     "d_qs_1",
+     "d_mickeys_yard_quay_gate",
+     "d_qs_3_yardgate",
+     "d_qs_5_yardgate",
+     "d_qs_7_yardgate",
+     "d_qs_9_yardgate",
+     "d_qs_11_yardgate",
+     "d_landing_gangway"
+    ],
+    "doors_note": "Mickey's front door (beat_mickeys_door) and his yard's quay gate; the parade's yard gates on the yards' lane; the landing's gangway door",
+    "business_doors": "also the street door of every shop, office or works whose door node is on night.cycle_nodes and which is shut at that hour by places.json; read by the builder from places.json and map.json; a house door is never tried"
+   },
+   "day": {
+    "hours": "06:00-22:00",
+    "doors": [
+     "d_lockup_3",
+     "d_lockup_4",
+     "d_lockup_5"
+    ],
+    "doors_note": "the lock-ups on the north road, unattended by day",
+    "business_doors": "also any business door on day.route_nodes that is shut by its hours when he passes (the empty unit to let at all hours); read by the builder from places.json"
+   },
+   "second_constable": "tries the same doors on the same route",
+   "finds": {
+    "locked_or_fastened": "nothing to do; he holds the door as he found it",
+    "unlocked": "at night he looks in by torch, writes it in his pocketbook and tells the keyholder at the next morning's call; nothing is taken from it",
+    "forced": "a deed found by an officer: the after_a_deed row door_forced, needing no report, and 2.5.5's found holding"
+   },
+   "what_he_holds": "each try is a look at the door at arm's length, so a fastening, a fresh mark or a light behind the glass is his to hold (G12)",
+   "chosen": true,
+   "chosen_note": "the gates, the lock-ups, the in-stride try and what a try finds are chosen; Mickey's door is G5's"
+  },
   "night": {
    "hours": "22:00-06:00",
    "game_hours": 8,

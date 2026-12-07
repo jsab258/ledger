@@ -105,6 +105,17 @@ FRANK (the player picks one, or speaks his own):
 - "Straight on, Ron. I've not been down it either." He does not know the way, and says so.
 - "You pick, Ron." Ron has been told where to go for thirty years, and this is the first time the man in the other seat has not told him.
 - "Wherever you're going. If you'll have me." It is a thing Frank asks for himself, and he has to say the second half of it out loud.
+- No words. The player lifts Frank's left hand off his knee, flat, the way Ron's hand came out of car two's window on the first morning to bring him down the tenfoot, and points. If the arm is in plaster the fingers will not close; a flat hand is all the signal ever was. Ron looks at it. "Aye." He goes the way it points.
+
+## The coda
+
+When the car is out of sight along the wall, the camera stays at the gate, and the town says the ending in its own voices: one line each, no more than five, from people who each hold a deed of his at first hand, chosen from the save. Nobody sums up. Most often:
+
+- Stathers, padlock in hand, to the Widow: "Kirby told my gate what it was." THE WIDOW: "That's Ron."
+- Ada, at her window: "Car two went past with Ron Kirby driving it. Fourteen mile an hour. I've waited thirty year."
+- Terry, at the caff: "He wrote it in his own hand. I'd not have. I'm glad somebody did."
+- Brenda: "Half the Hook says he's soft. The other half's stopped saying owt."
+- Gordon, shutting the landing for the night: "He never come back for the boat. I'd have told him the way."
 
 ## What the player can do
 
@@ -112,7 +123,7 @@ FRANK (the player picks one, or speaks his own):
 - Shut the red book before he goes. Sheila, from the door: "Leave it, love."
 - Pay Lily. He has to; she will not let the bag go otherwise.
 - Say "Stop", or name a building himself, on the drive. Ron stops, or says "Aye."
-- Answer the last question, with one of Frank's three lines or his own. Whatever he says, it is the drop that finishes the line, and nobody is left to write it down. The car goes there. To the third, Ron says "Aye," and changes up.
+- Answer the last question, with one of Frank's three lines, his own, or his hand. Whatever he says, it is the drop that finishes the line, and nobody is left to write it down. The car goes there. To the third, Ron says "Aye," and changes up.
 
 ## What the town remembers
 

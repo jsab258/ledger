@@ -1,5 +1,7 @@
 # 20. The counter at five
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/20-the-counter-at-five.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: Act III, the last day, five o'clock. The books open. The last choice of the game.
 - What wakes it: the quay has been played; it is five by the office clock.
 - Who must be present: Derek Hebblewhite of Customs and Excise. Sheila Dunn. Pauline at the radio. DS Ellis, unless nothing of hers is live (nobody charged, nobody on remand, no trade offered), which is rare. Ron on the door, if he is free. Danny Cammack, if he won on the quay or was agreed with. Fallback: if Sheila has left the firm, the book lies on the counter with a pen on it, and nobody turns it round.

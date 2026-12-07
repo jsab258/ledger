@@ -1,5 +1,7 @@
 # 22. Close: the Straight Life
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/22-close-the-straight-life.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: the close, Saturday 1 December, from five until a car pulls away from the kerb, some time after eight.
 - What wakes it: the firm is lost at five and a friend still counts him (Ron, Sheila, Alison Sedman or Philip Danby). Most often he wrote the line true and ruled the fourth column; if a morning fell instead, the close is the same without the red book.
 - Who must be present: Sheila, Pauline, DS Ellis, Ron. Up to five who each hold a deed of his. Fallback: if Sheila left the firm weeks ago, the red book was never opened and the last word in the office is Pauline's; Ron drives in every case.

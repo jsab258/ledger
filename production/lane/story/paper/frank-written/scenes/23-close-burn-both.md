@@ -18,7 +18,7 @@ His suitcase is at the foot of the stairs.
 
 In Rita's window, lit, if it was never redeemed: a man's wristwatch on a card. Down the dock road there are lamps at the gate.
 
-The camera goes where he goes, a pace further back.
+The camera goes where he goes, a pace further back: down the street he came up on the first morning, the other way, past the same forty-one doors.
 
 ## The scene
 
@@ -30,11 +30,11 @@ FRANK: I know, Pauline.
 
 The man who has the rank is sitting on the counter. If it is Danny, he has his heels on the customers' bench.
 
-DANNY: There's no days left for you, so here's an after. (He taps the new envelope.) Ten o'clock, the landing. He'll say Cammack's. You say nowt else. You know the way; you never had to ask it. Three pound a night. That's a fare.
+DANNY: There's no days left for you, so here's an after. (He taps the new envelope.) Ten o'clock, the landing. He'll say Cammack's. You say nowt else. You know the way; you never had to ask it. Ten pound a night. Three fares, for walking to the water.
 
-Sheila has her coat on. She takes one thing from the counter, which is her pen. She looks at the man sitting where the book used to lie.
+Sheila has her coat on. She puts two things from the counter into a carrier bag: her pen, and her stapler, the one that would not be the van. She does not look at the man sitting where the book used to lie.
 
-SHEILA: New management.
+SHEILA (to the bag): New management.
 
 FRANK: Goodnight, Sheila.
 
@@ -42,7 +42,7 @@ She does not say Frank's name. She goes.
 
 FRANK (the player picks one, or speaks his own, or only picks one thing up):
 
-- "Three pound. I'll carry it." He takes the envelope, and the coat off its hanger. It is the first wage anybody on the Hook has offered him, and it comes from Danny.
+- "Ten pound. I'll carry it." He takes the envelope, and the coat off its hanger. It is the first wage anybody on the Hook has offered him, and it comes from Danny.
 - "Carry it yourself, Mr Cammack." He takes the suitcase. Danny shrugs. "Last boat's eight o'clock now. They took the late one off."
 
 Outside, Shaun Hewson has set his ladder under the sign.
@@ -91,7 +91,7 @@ THE MAN AT THE LANDING: Cammack's?
 
 FRANK (the player picks one, or speaks his own, or holds it out):
 
-- "Cammack's." It is three pound, and another man's name in his mouth, and he says it the way the old man said Mickey's.
+- "Cammack's." It is ten pound, and another man's name in his mouth, and he says it the way the old man said Mickey's.
 - "Frank Nowak."
 
 To the second:
@@ -120,6 +120,17 @@ FRANK: I'll find it.
 
 From the deck, going out, the Hook is a row of lamps. One sign is lit, too far off to read. At the end of the dock road two lamps stand where the gate is. And down Quay Street toward the water, at his own pace, a man in a dark coat is walking with something flat in his hand.
 
+## The coda
+
+When the boat is out, or the man under the overhang has said Monday, the camera leaves Frank and the town says the ending in its own voices: one line each, no more than five, from people who each hold a deed of his at first hand, chosen from the save. Nobody sums up. Most often:
+
+- A man at the caff, in the spring: "Him that put Cammack's motor on the edge. What happened to him?"
+- Karen, at her hatch, if he carried it: "He's on the landing for Cammack, nights. Answers to it." Or Gordon, to Karen, if he sailed: "Wouldn't be told the way. Either time."
+- Stathers, to the Widow, if he asked Ron at the gate: "He asked Kirby to walk him down. Kirby give him Mister."
+- Shaun, from his ladder: "Wants doing. Nobody's told me what to put."
+- Pauline, at home, when her own telephone rings and it is somebody wanting a car: "No, love. Not any more. Try the number on the rank."
+
+
 ## What the player can do
 
 - Take the envelope or the suitcase. Hands: pick it up. Sign: both are on show from the moment he comes downstairs. He cannot carry both.
@@ -130,7 +141,7 @@ From the deck, going out, the Hook is a row of lamps. One sign is lit, too far o
 ## What the town remembers
 
 - By the spring the parade has him down to one story, the first: "Him that put Cammack's motor on the edge. What happened to him?"
-- If he carried it: "He's on the landing for Cammack, nights. Three pound."
+- If he carried it: "He's on the landing for Cammack, nights. Ten pound."
 - If he sailed: Gordon, to Karen, shutting the window: "Wouldn't be told the way. Either time."
 - If he asked Ron at the gate: Stathers, to the Widow: "He asked Kirby to walk him down. Kirby give him Mister." She says nothing, and counts it.
 - Sheila has the red book, and her pen, and nothing to write.
@@ -138,6 +149,6 @@ From the deck, going out, the Hook is a row of lamps. One sign is lit, too far o
 ## Variants by path
 
 - The book was bargained away. The top line of the board is not wiped; it says D. CAMMACK, and Shaun has been told what to paint. He asks Frank anyway. "I like to hear it from the door."
-- He put Danny's name to it and lost both. The man on the counter is Fewson, who offers two pounds. Terry Hodgson is driving one of the cars on the rank and does not turn his head.
+- He put Danny's name to it and lost both. The man on the counter is Fewson, who offers eight. Terry Hodgson is driving one of the cars on the rank and does not turn his head.
 - The Widow has the rank. The word under the overhang is "Jensen's?"
 - He is hunted for a killing. The camera makes the walk alone. Lily counts one to an empty street. At the gate Ron hangs the number up and says nothing. On the landing the man waits under the overhang until one, and nobody comes.

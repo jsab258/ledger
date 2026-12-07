@@ -1,5 +1,7 @@
 # 13. Write it again
 
+Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/13-write-it-again.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
+
 - Where it sits: Act IIb, week five, the Friday morning. The turn.
 - What wakes it: the Landing and lesson five have played; the warrant has been sworn on the Wednesday on Kevin Needham's word to PC Garton on the Monday (SPINE-CARDS S35's tip line), with Iveson's Tuesday and Danny's Thursday call beside it as the week's other leaks; word came last evening, unofficially (a constable talking at the door, and Sheila: "Clear it by morning. Leave the book."); the night's clearing is done, or not. It is seven.
 - Who must be present: DS Carol Ellis. Sheila Dunn. DC Graham Wardell and two constables for the drawers. Pauline at the radio. Ron on the door until near the end. Fallback: if Sheila has left the firm, her chair is empty and the day book lies on the counter with the pen on it; Ellis reads from it the same.

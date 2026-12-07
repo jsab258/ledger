@@ -1,6 +1,6 @@
 # 18. Ron in the last week
 
-- Where it sits: Act III, week seven, the Wednesday, between the second morning and the third. One scene in two halves; a game plays one of them.
+- Where it sits: Act III, week seven, the Wednesday, the afternoon before the first of Hebblewhite's three nights (scene 17b). One scene in two halves; a game plays one of them.
 - What wakes it: the night between has been played. If Ron is inside: Father Walsh comes to the counter with a folded paper, and it is visiting time on the remand wing. If Ron is free: Frank has somewhere to be and Ron is on the door.
 - Who must be present: Ron Kirby. Inside: a prison officer, and Father Brendan Walsh beforehand. Free: nobody else. Fallback: if the player will not visit, Father Walsh brings what Ron wants done, in Ron's words, two days late; if he will not be driven, the drive happens on Saturday, down to the quay.
 

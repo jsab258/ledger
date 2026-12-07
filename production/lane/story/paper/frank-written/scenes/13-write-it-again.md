@@ -1,7 +1,7 @@
 # 13. Write it again
 
 - Where it sits: Act IIb, week five, the Friday morning. The turn.
-- What wakes it: the Landing and lesson five have played; the warrant has been sworn on the Wednesday on Kevin Needham's word to PC Garton on the Monday (SPINE-CARDS S35's tip line), with Iveson's Tuesday and Danny's Thursday call beside it as the week's other leaks; word came last evening, unofficially (a constable talking at the door, and Sheila: "Clear it by morning. Leave the book."); the night's clearing is done, or not. It is seven.
+- What wakes it: the Landing and lesson five have played; the warrant has been sworn on the Wednesday on Kevin Needham's word to PC Garton on the Monday (SPINE-CARDS S35's tip line), with Pauline's Tuesday at the station's front counter, Sheila's Wednesday ride home in Ellis's car and Danny's Thursday call beside it as the week's other leaks (the story round of December 2026: the suspects are people who sit beside the book); word came last evening, unofficially (a constable talking at the door, and Sheila: "Clear it by morning. Leave the book."); the night's clearing is done, or not. It is seven.
 - Who must be present: DS Carol Ellis. Sheila Dunn. DC Graham Wardell and two constables for the drawers. Pauline at the radio. Ron on the door until near the end. Fallback: if Sheila has left the firm, her chair is empty and the day book lies on the counter with the pen on it; Ellis reads from it the same.
 
 Frank is trying to keep his own first line standing under a detective's eye. He will give up the one cover he has had for five weeks, which is that nobody ever made him say it twice. And the man on his door is ten feet away, on the other side of the glass.
@@ -10,7 +10,7 @@ Frank is trying to keep his own first line standing under a detective's eye. He 
 
 The office, seven in the morning, the street lamp still on outside and the sky behind the chandler's going grey. Two plain cars at the kerb. Across the road a net curtain is held an inch open.
 
-Ellis stands at the counter in a raincoat with a magistrate's warrant unfolded on the fare book. She has read it to the room once. It names these premises and the yard behind them, and the day it was sworn, Wednesday the fourteenth of November.
+Ellis stands at the counter in a raincoat with a magistrate's warrant unfolded on the fare book. She has read it to the room once. It names these premises and the yard behind them, and the day and hour it was sworn: Wednesday the fourteenth of November, before the justices, at ten in the morning.
 
 The constables are working: every drawer out and stacked, the kettle lifted, the cushions off the customers' bench. Each thing taken goes into a clear bag with a brown label, and Wardell writes each label into a property book, a line an item. Wardell has had the keys off the board, written each into his book, and hung them back: car one, car two, and a Yale.
 
@@ -60,7 +60,7 @@ ELLIS: So I see. (She writes one word.) Then somebody's told me a lie as well as
 
 She folds the warrant along its creases.
 
-ELLIS: Sworn Wednesday, Mr Nowak. You've had two days' grace and didn't know it. (If Thursday's call was heard: And whoever booked you a car to this station yesterday, on your own radio, it wasn't us. We'd not have paid.)
+ELLIS: Sworn Wednesday, Mr Nowak. Ten in the morning, before the bench. You've had two days' grace and didn't know it. (If Sheila rode in her car on the Wednesday: And Mrs Dunn gave me a mint and the weather in the back of my car at ten past five that day, when this was seven hours sworn. I've had more out of a parking meter. If Thursday's call was heard: And whoever booked you a car to this station yesterday, on your own radio, it wasn't us. We'd not have paid.)
 
 FRANK: Wednesday.
 
@@ -177,7 +177,7 @@ Nobody answers him. Somebody, across the road, lets the curtain fall.
 - Answer her question about R.K., or the passenger, or not. Whatever Frank says this morning about who drove or who talked, Ellis writes down and Sheila hears.
 - Ask for a solicitor. "At the station. The duty solicitor is free. Mr Wardell will write down that you asked."
 - Look at Sheila's bag. She looks at her mints.
-- Listen. Nothing on the screen marks it, but three things said this morning tell who brought her: the day the warrant was sworn (Wednesday, so not Thursday's call); a fact only a man with the drivers' sheets and the radio log held (that no car moved at ten); and a lie about car one's forty-two miles that only the man who drives car one would tell. Each is a held fact in the Ledger's words as she says it, never a clue marker.
+- Listen. Nothing on the screen marks it, but three things said this morning tell who brought her: the day and hour the warrant was sworn (Wednesday at ten in the morning, so not Sheila's ride home at ten past five that evening, and not Thursday's call); a fact only somebody with the drivers' sheets or the radio log held (that no car moved at ten), put in the words Kevin used at the count in week three, "no car moved for it"; and a lie about car one's forty-two miles that only the man who drives car one would tell (not Pauline, who has called Ron's lessons on the air for a month; not Sheila, who answers it to Ellis's face). Each is a held fact in the Ledger's words as she says it, never a clue marker.
 - Speak to Ron on the way in or during. He says "Boss," and looks at the street. When Frank is led out he is gone.
 
 ## What the town remembers

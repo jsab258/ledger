@@ -60,6 +60,21 @@ DANNY: Mickey showed me. (He goes to the door.) Car to the cenotaph, then. I'll 
 
 At eleven, on every path, the Hook stands still for two minutes. If Frank goes out, he stands on Mickey's kerb, and Danny is on the next one up, three doors away, cap off, and neither looks at the other. If Ron is on the door he takes his poppy out and holds it. Car two's engine runs at the rank for the two minutes with no fare on, because Ron, or Pauline on the air, says Mickey always had it so.
 
+When the two minutes are over, and only if Frank stood them on the kerb, Ada Vane comes down off her step across the road with her poppy in her glove, slowly, the first time the player has seen her out of her window. (The story round of December 2026, decision 2: Frank still never says where he was before the ferry, but two or three people may ask, and he turns it aside. Ada is one.)
+
+ADA: Mickey stood there every year. You stood it like a man who's stood one before. (She looks up at him.) Where did you stand last year, Mr Nowak?
+
+FRANK: Where did you, Mrs Vane?
+
+ADA: On that step. Fifty-one years. (She waits.)
+
+FRANK: Then you've had the better view.
+
+ADA: I have. (She turns to go back.) And I'll have it of you, wherever you were.
+
+The player can answer in his own words too. Whatever he types, Frank does not name a place he was before the boat (canon); a line that would is not said, and Frank says the written one instead. Ada holds that she asked and was turned aside, and does not ask again. Alison Sedman may have asked already, on her fare in week one (card S08); Ellis asks on the night between (scene 14). Those three are the only people in the game who ask.
+
+
 ## What the player can do
 
 - Answer Brenda and Danny, or not. Hands: none; talk, one of three written lines or his own words. What he says is told by Brenda at the cenotaph and by Pauline to the cars.
@@ -71,6 +86,7 @@ At eleven, on every path, the Hook stands still for two minutes. If Frank goes o
 - By noon, the version Frank allowed: Cammack's landing, or Mickey's work and Cammack's place, or a threat for Tuesday.
 - Pauline holds that Danny fixed the squelch the way Mickey did, and says so to Sheila, and to nobody else.
 - Who stood the two minutes on which kerb. Ada: "Two of them on the one street, caps off, and not a word. Like bookends."
+- Ada asked him where he stood last year, and was asked back. She tells nobody what he said, because he said nothing, and she says so: "He's good at that. Mickey was."
 
 ## Variants by path
 
