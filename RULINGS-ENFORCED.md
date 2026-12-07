@@ -1,6 +1,6 @@
 # RULINGS-ENFORCED: rulings a check tool enforces
 
-His binding rulings that a check tool already enforces, moved word for word from RULINGS.md (advisor 367, his pick A, 24 Nov); each names its check in brackets. Same standing as RULINGS.md; the later stands; canon.md outranks them. Read when working in a line's area; the keeper reads both files. Cap 1,150 words.
+His binding rulings that a check tool already enforces, moved word for word from RULINGS.md (advisor 367, his pick A, 24 Nov); each names its check in brackets. Same standing as RULINGS.md; the later stands; canon.md outranks them. Read when working in a line's area; the keeper reads both files. Cap 1,290 words.
 
 ## How the work runs
 
@@ -13,6 +13,7 @@ His binding rulings that a check tool already enforces, moved word for word from
 - 11 Nov: efficiency first, never at quality's cost. Unasked improvements daily (DAILY file by 19:00); the allowance fully used, no extra money; records and process under ~15% of spend; small pictures for first reviews; startup files edited at most daily. [check: tools/token_audit.py]
 - 6 Nov: up to four helpers, reviewers included, six when behind (9 Nov). 9 Nov: round the clock; only Unreal and heavy local jobs pause for the night's build and walk. [check: tools/pace_line.py, tools/token_measures.py]
 - 7, 10 Nov: a line, 0% at Monday 13:00 to 90% next Monday 07:00, shown for information. 30 Nov 19:42 (415): full pace for every LEDGER session (PC, cloud, keeper), no ceiling, no pace helper cap, no slowing; rows say past 70% and at the stop; at 85% (raised from 80% 1 Dec 11:37, 419) all LEDGER work stops until Monday 13:00; idle runs spend nothing. Readings are the whole account's, his other projects included (411): said when judging pace; no LEDGER overspend claimed without session figures. [check: tools/fresh_gate.py, tools/lane/item_tags.py, tools/pace_line.py, tools/push_guard.py]
+- 29-30 Oct, computer use: only in Marvelous Designer (others need his page yes), he idle 10 minutes; never email, money or a browser. One UI Automation use: Plugins > LEDGER bridge when its heartbeat is over 30 s old, logged. 11 Nov: the builder alone may click in the signed-in Epic launcher and fab.com in his Chrome to download his Fab library, free items an order names, engine updates and parts (no debug symbols); never buy, sign in or change accounts; each use in DECISIONS. 9, 14 Nov: only the builder reads Civitai, Reddit, ArtCraft's Discord in his Chrome; no posting, reacting, sign-ins or unchecked downloads. [check: tools/md-bridge/start_bridge.ps1]
 
 ## Sources, licences and money
 

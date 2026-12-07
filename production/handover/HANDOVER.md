@@ -4,14 +4,14 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 
 **Started:** 2026-12-07 16:38 (the hourly run; the gate said GO, last Stopped 15:27 on 1 Dec)
 
-**Next due:** his tap on adopt-order-2026-12-07 (then the goal line names the order of 7 Dec and n07-1 starts); meanwhile the 30 Nov order's leftovers (n30-2's finish line, n30-5's DAILY) within the 85% stop (15% at 16:40).
-**Row due:** hourly. Row 2026-12-07-1705-hourly (at 16:50; 15% at 16:40). Page read 16:40: verdicts after 2026-12-01T13:10 UTC none; advisors 427-429 and the order row acted on, ack 2026-12-07-1700-427-429 at 16:48+01:00; open items: adopt-order-2026-12-07. Space 16:45: C 89 GB, F 23 GB.
-**Uncommitted:** nothing of this session's (advisor 426's records committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-01 15:27 (run 15:22: advisor 426 recorded: design closed at the second sealed 40, Gemini's story reading for Monday's story round; allowance 90%, past the 85% stop, so no other work until the 7 Dec 13:00 reset)
+**Next due:** n07-2 (the weekly audit of 30 Nov to 6 Dec, on his page today), then n07-3 (gun feel, the API credit's lapse date checked first), n07-4's rest, n07-5, n07-6 (DAILY by 19:00 each day). Allowance 15% at 16:40, stop at 85%.
+**Row due:** hourly; last row 2026-12-07-1705-hourly (at 16:50). Page read 17:00: verdict adopt-order-2026-12-07 'yes-drop' at 16:02 UTC (17:02) acted on; advisor nothing after 16:20+01:00; ack 2026-12-07-1700-427-429 (at 16:48). Open items: none. Space 16:45: C 89 GB, F 23 GB.
+**Uncommitted:** nothing of this session's (committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-07 17:07 (history check OVER after n07-1; order of 7 Dec adopted 17:02 and n07-1 done; n07-4's law reading written, its medical and gun reader stopped before writing)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
-**The goal:** his order of 30 November (production/orders/2026-11-30.md), ended Mon 7 Dec 13:00; the order of 7 December (production/orders/2026-12-07.md) is raised for his tap (item adopt-order-2026-12-07). Until then: the 30 Nov order's leftovers and its waiting list. On his tap this line names the 7 Dec order.
+**The goal:** his order of 7 December (production/orders/2026-12-07.md), adopted by his tap at 17:02 (yes, Dropbox backup dropped); n07-1 first, then n07-2 to n07-6, then its waiting list. Full pace; all work stops at 85% until Mon 14 Dec 13:00; `python tools/pace_line.py`.
 
 ## Standing ways of working (carry across every rewrite)
 - **The night (advisor 42 and 44, 9 Nov):** round the clock; during the night's build and walk only work touching Unreal and heavy local jobs pause; never stop for the night. Space checked before the night build by 23:30.
@@ -34,25 +34,22 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Measuring block in every row (advisors 292, 295):** read from measurements/STATUS.md (per aspect and game: planned, logged, state, open question); weekly points per measured hour, expected finish (estimate marked). Mafia is never a reference.
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
-## Done (30 Nov to 1 Dec)
-- 30 Nov: n30-1, n30-3, n30-4, n30-6 and n30-5 job 2 DONE; n30-2's rows written (DECISIONS 18:58 to 22:23).
-- 1 Dec: advisors 418 (DECISIONS 07:12) and 420 (DECISIONS 12:30; stage 1's one-shot after the Mon 7 Dec 13:00 reset, in NOW) acted on.
-- 1 Dec 13:32-13:42: n30-5 DAILY for 1 Dec (production/research/token-audit/DAILY-2026-12-01.md), the order's waiting list item 12 (cheaper waiting runs), row 13:38; pushed 19d6b4bfd.
-- 1 Dec 14:22-14:26: advisors 424 and 425: the schedule change was refused in a scheduled run (needs a person), so the hourly pace is held by the quiet-spell Next due line; keep writing a dated "quiet" Next due line at every stop while nothing is due sooner. Gun range lab (on stage 1's code) and the unread-source list are waiting items 14 and 15.
-- 1 Dec 11:40-11:55: advisor 419: stop raised to 85% (RULINGS, RULINGS-ENFORCED, pace_line, fresh_gate; self-tests pass); FPS page read refused again (error passed on, 419 says stop there); research re-reads written, ten notes and two indexes in production/research/lane-rereads-2026-12-01/ (fetch digests only; SI 1985/1800, Code C 1985 and pre-1991 texts still unreached); NOW.md lists every open item. Ack 2026-12-01-1150-419.
-
-- 1 Dec 15:22-15:32: advisor 426: design closed (his pick '2'), RULINGS line replaced; Gemini story reading recorded; allowance 90%, the 85% stop reached.
+## Done (7 Dec, 16:38 to 17:07)
+- The weekly order task's order of 7 Dec saved word for word with its ledger (archive/2026-12-07.md carries n30-2, n30-5 and the old carried items and studies); adoption item raised, his tap 17:02 'yes-drop': adopted, the Dropbox online-only backup dropped (DECISIONS 17:04).
+- Advisors 427-429 recorded: RULINGS.md and canon.md taken whole from lane-2026-11 (release by end of 2027; Frank's past; eleven tags dropped); five enforcer entries repointed; HOURLY-TASK.md stop 85% (DECISIONS 16:48).
+- n07-1 DONE (DECISIONS 17:06): the 1-7 Dec line in RULINGS (4,898 words); the computer-use line moved word for word to RULINGS-ENFORCED (cap 1,290 in doc-caps.py); n30-2 closed on its finish line.
+- Page read-back caught up (INDEX 328 answers); progress.json published 16:48 (the page now shows the advisor's tracker.json, said in the ack); DAILY-2026-12-07 written (gate-only runs 1, US$0.43).
 
 ## In flight
-- Nothing running of this session's; no helpers; no background jobs.
+- Nothing running: the medical and gun reader (n07-4) was stopped at 17:07 before writing any file; its last words: try the Europe PMC render URL and PMC itself.
 
 ## Next, in order
-0. Advisor 421's FPS code read: tried 13:00-13:30 by the run of 12:52, refused every minute ('needs a person's approval, and nobody has opened this scheduled run'); row 2026-12-01-1330-fps-code, ack 2026-12-01-1330-421 at 13:30+01:00. The advisor tells him. Try again only if the advisor writes a new time or he opens a run himself; then the code note as 421 lists (full HTML of https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp and https://claude.ai/artifact/2UXyB49DrVHFfhTMdNDFTA to F:/LedgerTools, production/research/saltline-look/SALTLINE-CODE-NOTE-2026-12-01.md).
-0b. Read his page and the advisor channel (filters as above; verdicts read to 2026-11-30T21:08 UTC); act on anything new at once. Past 70%: say so in the row; at 85% all work stops until Mon 13:00.
-1. Night: nothing touching Unreal 01:15 to 04:30. Morning pictures by 07:30 (the three views, beside yesterday's).
-2. n30-5: DAILY-2026-12-01 DONE 13:37 (day so far; gate-only runs US$22.69 vs working US$12.64, waiting-list item 12). DAILY-2026-12-02 by 19:00 tomorrow (same tools; tools/handover_cost.py for the start's cost). Credit job 3 only when the story pass asks; job 4 from Thu 3 Dec (claim check and talk bench on stage 1's build). Job 1 stays held (no texts). Spare allowance: keep it for Wed/Thu items; no fallback work while over 75%.
-3. n30-2: on Wed 2 Dec by 12:00 mark the ledger line done-short or carried, as the order's ledger allows, from the state line already written; no fourth search method.
-4. The waiting list stays for the next order (DECISIONS 22:20) unless spare allowance before the 7 Dec reset funds it (RULINGS 21 Nov) or the advisor writes 'now'.
+0. Read his page and the advisor channel (verdicts after 2026-12-07T16:03 UTC; advisor after 16:20+01:00, the last ack 2026-12-07-1700-427-429); act at once.
+1. n07-2: the weekly audit of 30 Nov to 6 Dec in the new form (judgement first; last audit's three changes judged; LEDGER's share from session figures; his taps; at most three changes), on his page today. Tools: token_audit.py, the DAILY files (only 30 Nov, 1 Dec and 7 Dec exist: 2-6 Dec were the stop).
+2. n07-3: gun feel from footage; check the API credit's lapse date first (about US$186 left, about 11-12 Dec); code scans and the cheap reader on the credit; fresh reviewer; by Fri 11 Dec.
+3. n07-4: law sources done as far as reachable (production/research/unread-sources-2026-12/INDEX-LAW.md: four of five refused with 403, CPS 1994 in part). Rerun the medical and gun reader (group B full texts via Europe PMC, the 2020 chokes study, gun audibility primary sources, Lessons Learnt beyond 400,000 characters); then one line per source in SOURCES-READ terms; never bypass captchas or paywalls.
+4. n07-5 (stage 1's PC side; readings from Tue 8 Dec) and n07-6 (DAILY by 19:00; the ACTION item text ready to paste, Dropbox no longer in it).
+5. Queue items 11 and 13b are the lane's DESIGN-QUEUE.md: the advisor ticks them (11 stays unticked).
 
 ## Footage tools
 All in tools/drills/frame_sheet.js (paste after each navigation; the pane is about 800 px wide, so draw the canvas at width 100vw). YouTube's results page renders only after a screenshot brings the pane forward; javascript alone sees it empty. Stamp every time from Get-Date.

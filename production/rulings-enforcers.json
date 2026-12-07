@@ -698,6 +698,13 @@
     "monday-audit"
    ],
    "note": "30 Nov (order n30-1): design rules; the Monday audit checks the blueprint and economy files against them"
+  },
+  {
+   "line": "1-7 Dec, his decisions: BLUEPRINT-12 decisions 39-59",
+   "by": [
+    "monday-audit"
+   ],
+   "note": "7 Dec (order n07-1): design and working rules; the Monday audit checks the blueprint, the talk rules and answers against them"
   }
  ]
 }

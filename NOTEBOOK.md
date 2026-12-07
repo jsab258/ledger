@@ -3362,3 +3362,5 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Failed: nothing; the finding was that a polling start loads the whole start-up context (about 100,000 tokens, written to the cache anew) before it can decide to wait, so frequent polling can cost more than the work.
 - Evidence: production/research/token-audit/DAILY-2026-12-01.md
 - Tag: ANY.
+
+- 2026-12-07, the week turn and the records (ANY). Made: a new week's order saved, raised, adopted and its records written in about 30 minutes. Method: take a parallel branch's already-checked copy of a capped rules file whole when it differs only by the wanted change, then repoint the rule-to-check map by the changed openings; make room in a capped file by moving a check-enforced line word for word to its enforced companion. Tools: rulings_check, order_ledger, doc-caps. Check: rules check 0 faults, every check green before push. Cost: 0.5 h. Failed: record times were written from an estimate twice and came out up to 18 minutes in the future; stamp every record from the clock tool at the moment of writing, never from a guessed time. Evidence: DECISIONS 7 Dec 16:48 to 17:06.
