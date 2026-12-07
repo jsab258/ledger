@@ -3393,3 +3393,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.5 h, reviewer about 2 min.
 - Failed: an Ellie film was weapon melee, not fists; RDR2 Saint Denis too dark to read a hit; a revolver flame that the frames could not split into shots.
 - Evidence: F:/LedgerTools/gate/new/rows-fists-2026-12-07-review.json.
+
+## 2026-12-07 20:16, testing a video's frame rate by seeking (ANY)
+- Made: a reload and a hit-reaction reading on second games; found the frame-rate test itself was wrong.
+- Method: to tell a slowed replay from live play, step through a video one frame at a time and count frames identical to the one before. Seek to the middle of each frame, (n + 0.5) / fps, never to n / fps: seeks on frame edges land twice on the same frame and fake a repeat pattern (every third frame "repeated" at 1/60 s on real 60 fps play). Test first on a clip known to be live; read the video's own frame rate from its format list and step at that rate.
+- Tools: a page script in the built-in browser (seek, draw to a canvas, sum the change).
+- Target and check: zero repeats on known live play; the test then cleared two clips earlier judged "slowed".
+- Cost: about 0.2 h.
+- Failed: two earlier verdicts rested on edge seeks; a brightness flash scan failed again in desert sun (the change test works outdoors).
+- Evidence: production/research/feel-footage-2026-12/READINGS-GUNS.md, "Frame-rate test correction".
