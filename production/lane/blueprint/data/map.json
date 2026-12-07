@@ -10780,6 +10780,95 @@
    "chosen": true
   }
  ],
+ "floodlight_rule": "Fixed floodlights over a yard or a quay (FOUNDATION B.4 follow-up (3), mend D-M05; N-STE43): lamp rows with the lamp columns' fields plus an owner (a places.json place, whose owner field names the party) and hours ([days, from, to] as places.json writes them, or a places.json:<id> reference; lamps_on and lamps_off are that day's times in light-weather.json days for the day's weather). A floodlight is lit only inside its hours and only while the street lamps are lit, and is out otherwise; it goes out early only by an act (its switch, its building's supply, or broken by G13 rule 2). None sweeps or moves (a simple fact). The light field sums them with lamp_columns (B.4 layer 2).",
+ "floodlights": [
+  {
+   "id": "flood_fish_dock",
+   "kind": "floodlight",
+   "x": 527.0,
+   "y": 6.5,
+   "road": "quay_road",
+   "model": "floodlight_wall",
+   "height_m": 6.0,
+   "aim_deg": 180,
+   "lamp": "floodlight (lamp type owed: tungsten-halogen or high-pressure sodium, unverified for 1990)",
+   "mount": "on the front of the fish merchants' office, aimed south over the road and the fish quay",
+   "owner": "places.json:fish_dock",
+   "hours": [
+    [
+     "mon-sat",
+     "04:30",
+     "09:00"
+    ]
+   ],
+   "state": "by_hours",
+   "src": "FOUNDATION B.4 follow-up (3) (D-M05); hours from crowd.json mp_fish_boxes (04:30 to 09:00) and timetables.json shift_dock_passing (no Sunday); place, height and aim chosen",
+   "chosen": true
+  },
+  {
+   "id": "flood_dock_gate",
+   "kind": "floodlight",
+   "x": 547.0,
+   "y": 214.0,
+   "road": "dock_road",
+   "model": "floodlight_wall",
+   "height_m": 6.0,
+   "aim_deg": 270,
+   "lamp": "floodlight (lamp type owed: tungsten-halogen or high-pressure sodium, unverified for 1990)",
+   "mount": "on the gate hut's west wall, aimed over the yard mouth and the pole",
+   "owner": "places.json:dock_gate",
+   "hours": [
+    [
+     "mon-sun",
+     "lamps_on",
+     "lamps_off"
+    ]
+   ],
+   "state": "by_hours",
+   "src": "FOUNDATION B.4 follow-up (3) (D-M05; N-STE43, the lit dock yard); all night, as the gate is kept at all hours (places.json dock_gate); place, height and aim chosen",
+   "chosen": true
+  },
+  {
+   "id": "flood_bonded_store",
+   "kind": "floodlight",
+   "x": 494.0,
+   "y": 21.9,
+   "road": "warehouse_row",
+   "model": "floodlight_wall",
+   "height_m": 5.0,
+   "aim_deg": 180,
+   "lamp": "floodlight (lamp type owed: tungsten-halogen or high-pressure sodium, unverified for 1990)",
+   "mount": "over the bonded store's loading door (d_bonded)",
+   "owner": "places.json:customs",
+   "hours": [
+    [
+     "mon-sun",
+     "lamps_on",
+     "lamps_off"
+    ]
+   ],
+   "state": "by_hours",
+   "src": "FOUNDATION B.4 follow-up (3) (D-M05); the bonded store is a place of risk (map plot dock_bonded); all night; place, height and aim chosen",
+   "chosen": true
+  },
+  {
+   "id": "flood_cold_yard",
+   "kind": "floodlight",
+   "x": 340.0,
+   "y": 371.9,
+   "road": "coldstore_road",
+   "model": "floodlight_wall",
+   "height_m": 6.0,
+   "aim_deg": 180,
+   "lamp": "floodlight (lamp type owed: tungsten-halogen or high-pressure sodium, unverified for 1990)",
+   "mount": "on the back wall of the cold stores' loading yard, over the loading doors (d_cold_yard), aimed to the yard mouth",
+   "owner": "places.json:cold_stores",
+   "hours": "places.json:cold_stores",
+   "state": "by_hours",
+   "src": "FOUNDATION B.4 follow-up (3) (D-M05); the loading yard is map plot cold_stores loading_yard; lit on the shift's hours while the lamps are lit (the 06:00 start; after 28 Oct also the end of the day); place, height and aim chosen",
+   "chosen": true
+  }
+ ],
  "vault_places": [
   {
    "id": "vault_mickeys_fence",
@@ -10868,6 +10957,212 @@
    "height_m": 1.1,
    "what": "the gate across the north cut by the lock-ups",
    "src": "1.1.8",
+   "chosen": true
+  }
+ ],
+ "climb_rule": "Set climbing places (BLUEPRINT-12 G14 rule 8 follow-up, mend C-M12; his ruling of 24 Nov, Q19). Each row: foot and top points in the map frame (metres), kind, height, time up and down in real seconds (G14 rule 8's first values: a ladder, a crane's ladder or a fire escape 1 s a metre; a wall from a bin 2 s; down the same; a drop down inside at most 3 m, down only), what it leads from and to, its noise by the surface's footstep reach (1.4.3) and who may climb it (FOUNDATION B.1). A pursuer who may not climb waits at the foot by G14 rule 8. There is no climbing anywhere else (OUT-08); the six vault places stay as they are.",
+ "climb_places": [
+  {
+   "id": "climb_pearts_yard",
+   "kind": "wall_from_bin",
+   "what": "Peart's back wall from the yard, with a dustbin standing against it (the bin is part of this place)",
+   "foot": [
+    106.4,
+    29.5
+   ],
+   "top": [
+    107.3,
+    29.5
+   ],
+   "height_m": 3.0,
+   "up_s": 2,
+   "down_s": 2,
+   "from": "qs_pearts_yard",
+   "to": "roof_pearts",
+   "noise": "the surface's footstep reach by 1.4.3 (tune:noise.footstep_3am_m at 3 am, tune:noise.footstep_noon_m at noon)",
+   "who_climbs": "FOUNDATION B.1, who climbs a set climbing place (men 18 to 55, constables on duty; no one else)",
+   "src": "G14 rule 8 follow-up (C-M12; N-GTA30, a way into the tobacconist's from above): kind and 2 s from the rule; height = rooms.json newsagent_back 2.6 m plus the roof's depth (chosen)",
+   "chosen": true
+  },
+  {
+   "id": "drop_pearts_back_room",
+   "kind": "drop_in",
+   "what": "down through Peart's roof light onto the back room's floor",
+   "foot": [
+    108.6,
+    30.4
+   ],
+   "top": [
+    108.6,
+    30.4
+   ],
+   "height_m": 2.6,
+   "up_s": null,
+   "down_s": 1,
+   "from": "roof_pearts",
+   "to": "newsagent_back",
+   "opening": "i_newsagent_back__roof_pearts",
+   "noise": "the landing is heard as a step on the room's floor by 1.4.3, and through the walls by B.4",
+   "who_climbs": "FOUNDATION B.1, who climbs a set climbing place (men 18 to 55, constables on duty; no one else)",
+   "src": "G14 rule 8 follow-up (C-M12): a drop down inside is a set place with its own height, at most 3 m; height = rooms.json newsagent_back; down only, since no set place climbs back up to the roof light, and 1 s (first values)",
+   "chosen": true
+  },
+  {
+   "id": "climb_garage_front",
+   "kind": "wall_from_bin",
+   "what": "the front wall of Holt's garage at the office end, from a dustbin on the pavement onto the office's low flat roof",
+   "foot": [
+    528.6,
+    356.2
+   ],
+   "top": [
+    528.6,
+    357.2
+   ],
+   "height_m": 3.2,
+   "up_s": 2,
+   "down_s": 2,
+   "from": "coldstore_road",
+   "to": "roof_garage_office",
+   "noise": "the surface's footstep reach by 1.4.3 (tune:noise.footstep_3am_m at 3 am, tune:noise.footstep_noon_m at noon)",
+   "who_climbs": "FOUNDATION B.1, who climbs a set climbing place (men 18 to 55, constables on duty; no one else)",
+   "src": "G14 rule 8 follow-up (C-M12; N-SPE26, a low building's flat roof and a roof light to drop in by, put where rooms.json has a room under it); height = rooms.json garage_office 2.7 m plus the roof's depth (chosen)",
+   "chosen": true
+  },
+  {
+   "id": "drop_garage_office",
+   "kind": "drop_in",
+   "what": "down through the roof light into Holt's garage office",
+   "foot": [
+    523.5,
+    361.5
+   ],
+   "top": [
+    523.5,
+    361.5
+   ],
+   "height_m": 2.7,
+   "up_s": null,
+   "down_s": 1,
+   "from": "roof_garage_office",
+   "to": "garage_office",
+   "opening": "i_garage_office__roof_garage_office",
+   "noise": "the landing is heard as a step on the room's floor by 1.4.3, and through the walls by B.4",
+   "who_climbs": "FOUNDATION B.1, who climbs a set climbing place (men 18 to 55, constables on duty; no one else)",
+   "src": "G14 rule 8 follow-up (C-M12): drop at most 3 m; height = rooms.json garage_office; down only and 1 s (first values)",
+   "chosen": true
+  },
+  {
+   "id": "climb_iveson_crane",
+   "kind": "crane_ladder",
+   "what": "the ladder up to the cab of the crane in Iveson's scrap yard",
+   "foot": [
+    232.6,
+    301.0
+   ],
+   "top": [
+    231.5,
+    301.0
+   ],
+   "height_m": 3.0,
+   "up_s": 3,
+   "down_s": 3,
+   "from": "iveson_yard",
+   "to": "cab_iveson_crane",
+   "noise": "the surface's footstep reach by 1.4.3 (tune:noise.footstep_3am_m at 3 am, tune:noise.footstep_noon_m at noon)",
+   "who_climbs": "FOUNDATION B.1, who climbs a set climbing place (men 18 to 55, constables on duty; no one else)",
+   "src": "G14 rule 8 follow-up (C-M12; N-STR28, a crane's ladder; N-EXP21, height for a view over walls): the crane is the one the map names (plot iveson_yard: crane, weighbridge, the yard dog); its place in the yard and the cab's 3.0 m are chosen; a ladder 1 s a metre",
+   "chosen": true
+  }
+ ],
+ "roof_rule": "Roofs (G14 rule 8 follow-up; his ruling of 24 Nov; decision 22). Only the roofs and the cab listed in roof_ways are walked, each reached only by its own climbing places. Every other roof is no way, and pitched slate roofs are never walked, so no terrace is crossed by its roofs. Decision 22 (no roof route for chases): every roof way is a dead end whose only ways off are its own climbing places and openings. A way in from above is an opening in rooms.json (its room's connections, door_kind roof_light) with its fastening, forced at the force reach as 1.6.1 says. Steps on a flat roof reach the room below through the ceiling as through a wall (FOUNDATION B.4, 22 dB off); height gives sight over walls, never through them.",
+ "roof_ways": [
+  {
+   "id": "roof_pearts",
+   "kind": "flat_roof",
+   "plot": "qs_pearts",
+   "outline": [
+    [
+     106.875,
+     28.5
+    ],
+    [
+     114.875,
+     28.5
+    ],
+    [
+     114.875,
+     34.5
+    ],
+    [
+     106.875,
+     34.5
+    ]
+   ],
+   "height_m": 3.0,
+   "surface": "felt",
+   "ways_off": [
+    "climb_pearts_yard",
+    "drop_pearts_back_room"
+   ],
+   "openings": [
+    "i_newsagent_back__roof_pearts"
+   ],
+   "through_route": false,
+   "src": "G14 rule 8 follow-up (C-M12; N-GTA30): Peart's is one storey (plot storeys 1) and its roof is taken as flat felt (chosen); the one-storey roofs beside it (the ironmonger's, the Copper Kettle) are not marked, so they are not walked (decision 22)",
+   "chosen": true
+  },
+  {
+   "id": "roof_garage_office",
+   "kind": "flat_roof",
+   "plot": "cs_garage",
+   "outline": [
+    [
+     520.0,
+     356.625
+    ],
+    [
+     530.0,
+     356.625
+    ],
+    [
+     530.0,
+     363.625
+    ],
+    [
+     520.0,
+     363.625
+    ]
+   ],
+   "height_m": 3.2,
+   "surface": "felt",
+   "ways_off": [
+    "climb_garage_front",
+    "drop_garage_office"
+   ],
+   "openings": [
+    "i_garage_office__roof_garage_office"
+   ],
+   "through_route": false,
+   "src": "G14 rule 8 follow-up (C-M12): the office end of Holt's garage (one storey) taken as a low flat felt roof over rooms.json garage_office (chosen); the workshop's higher roof beside it is not marked, so not walked",
+   "chosen": true
+  },
+  {
+   "id": "cab_iveson_crane",
+   "kind": "crane_cab",
+   "plot": "iveson_yard",
+   "at": [
+    231.5,
+    301.0
+   ],
+   "height_m": 3.0,
+   "surface": "steel",
+   "ways_off": [
+    "climb_iveson_crane"
+   ],
+   "openings": [],
+   "through_route": false,
+   "src": "G14 rule 8 follow-up (C-M12): a crane's cab is a marked way; a standing place only, with sight over the yard walls by B.4 (chosen)",
    "chosen": true
   }
  ],
@@ -12554,6 +12849,228 @@
    "x": 520.0,
    "y": -6.0,
    "src": "prototype (stacked fish boxes)",
+   "chosen": true
+  }
+ ],
+ "shelter_rule": "Shelter nodes (BLUEPRINT-02 shelter and the season, mend D-M08; G23). When rain or drizzle starts, a person in the open whose next routine row or trip end is more than 30 m off goes to the nearest node within 30 m that is open to him and below its cap, and stays until the weather steps down to drizzle or dry. cap is how many may shelter there at once besides the staff and the customers already in (first values: the two listed from crowd.json's made places; a shop one person per 6 square metres of its public room in rooms.json, at most 6, or 12 where sitting or waiting is the trade). open is always, or the place's hours and access in places.json (one home). Shop doorways are crowd.json's made places (mp_shop_doors, standing 0 to 2) and shelter at their standing maximum; no canopied doorway is drawn on the map. People whose rows keep them outdoors at work (the rank, the tea stall, the pen, the beat) stay at them.",
+ "shelters": [
+  {
+   "id": "shelter_bus_qs",
+   "kind": "bus_shelter",
+   "at": "bus_stop_qs",
+   "x": 116.4,
+   "y": 34.5,
+   "node": "n_d_qs_8",
+   "cap": 7,
+   "open": "always",
+   "src": "D-M08 (one of the two listed); cap from crowd.json mp_bus_stop (standing at most 5, seated 2)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_landing",
+   "kind": "shelter",
+   "at": "landing_shelter",
+   "x": 3.0,
+   "y": -6.2,
+   "node": "j_landing",
+   "cap": 4,
+   "open": "always",
+   "src": "D-M08 (one of the two listed); cap from crowd.json mp_landing_shelter (standing at most 4)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_mickeys",
+   "kind": "cab_office",
+   "at": "mickeys",
+   "door": "d_qs_1",
+   "x": 125.125,
+   "y": 9.15,
+   "node": "n_d_qs_1",
+   "cap": 5,
+   "open": "places.json:mickeys",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json mickeys_office (31.2 square metres) at one person per 6, at most 12 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_laveracks",
+   "kind": "shop",
+   "at": "laveracks",
+   "door": "d_qs_3",
+   "x": 125.125,
+   "y": 13.9,
+   "node": "n_d_qs_3",
+   "cap": 5,
+   "open": "places.json:laveracks",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json laveracks_front (30.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_ritas",
+   "kind": "shop",
+   "at": "ritas",
+   "door": "d_qs_5",
+   "x": 125.125,
+   "y": 22.5,
+   "node": "n_d_qs_5",
+   "cap": 5,
+   "open": "places.json:ritas",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json ritas_shop (30.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_launderette",
+   "kind": "launderette",
+   "at": "launderette",
+   "door": "d_qs_9",
+   "x": 125.125,
+   "y": 34.5,
+   "node": "n_d_qs_9",
+   "cap": 5,
+   "open": "places.json:launderette",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json launderette_front (30.0 square metres) at one person per 6, at most 12 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_grocer",
+   "kind": "shop",
+   "at": "grocer",
+   "door": "d_qs_11",
+   "x": 125.125,
+   "y": 42.647,
+   "node": "n_d_qs_11",
+   "cap": 5,
+   "open": "places.json:grocer",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json grocer_front (30.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_chandlery",
+   "kind": "shop",
+   "at": "chandlery",
+   "door": "d_qs_13",
+   "x": 125.125,
+   "y": 48.5,
+   "node": "n_d_qs_13",
+   "cap": 6,
+   "open": "places.json:chandlery",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json chandlery (48.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_newsagent",
+   "kind": "shop",
+   "at": "newsagent",
+   "door": "d_qs_8",
+   "x": 114.875,
+   "y": 31.5,
+   "node": "n_d_qs_8",
+   "cap": 5,
+   "open": "places.json:newsagent",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json newsagent_front (30.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_ironmonger",
+   "kind": "shop",
+   "at": "ironmonger",
+   "door": "d_qs_10",
+   "x": 114.875,
+   "y": 37.5,
+   "node": "n_d_qs_10",
+   "cap": 5,
+   "open": "places.json:ironmonger",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json ironmonger_front (30.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_tea_room",
+   "kind": "tea_room",
+   "at": "tea_room",
+   "door": "d_qs_12",
+   "x": 114.875,
+   "y": 43.5,
+   "node": "n_d_qs_12",
+   "cap": 8,
+   "open": "places.json:tea_room",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json tea_room (48.0 square metres) at one person per 6, at most 12 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_caff",
+   "kind": "caff",
+   "at": "caff",
+   "door": "d_quay_4",
+   "x": 51.75,
+   "y": 6.625,
+   "node": "n_d_quay_4",
+   "cap": 12,
+   "open": "places.json:caff",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json caff (121.5 square metres) at one person per 6, at most 12 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_metcalfes",
+   "kind": "shop",
+   "at": "metcalfes",
+   "door": "d_quay_5",
+   "x": 167.0,
+   "y": 6.625,
+   "node": "n_d_quay_5",
+   "cap": 6,
+   "open": "places.json:metcalfes",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json metcalfes_shop (60.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_second_hand",
+   "kind": "shop",
+   "at": "second_hand",
+   "door": "d_quay_6",
+   "x": 180.0,
+   "y": 6.625,
+   "node": "n_d_quay_6",
+   "cap": 6,
+   "open": "places.json:second_hand",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json secondhand_shop (96.0 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_chip_shop",
+   "kind": "shop",
+   "at": "chip_shop",
+   "door": "d_bp_1",
+   "x": 128.706,
+   "y": 65.951,
+   "node": "n_d_bp_1",
+   "cap": 6,
+   "open": "places.json:chip_shop",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json chip_shop (87.8 square metres) at one person per 6, at most 6 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_barber",
+   "kind": "shop",
+   "at": "barber",
+   "door": "d_cl_5",
+   "x": 35,
+   "y": 265.625,
+   "node": "n_d_cl_5",
+   "cap": 9,
+   "open": "places.json:barber",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json barber (54.0 square metres) at one person per 6, at most 12 (first values)",
+   "chosen": true
+  },
+  {
+   "id": "shelter_waynes_pawn",
+   "kind": "shop",
+   "at": "waynes_pawn",
+   "door": "d_nr_16",
+   "x": 153.375,
+   "y": 134,
+   "node": "n_d_nr_16",
+   "cap": 6,
+   "open": "places.json:waynes_pawn",
+   "src": "D-M08, rows beyond the two listed (a shop open to him, the caff, the launderette); cap from rooms.json waynes_pawn (72.0 square metres) at one person per 6, at most 6 (first values)",
    "chosen": true
   }
  ],
@@ -30292,7 +30809,10 @@
   "Quay ladders every 40 m along every quay edge (a man in the water is never more than 20 m from one), mooring bollards every 15 m; two bollards at each end of each foot-only way",
   "Which districts each soft edge offers: the north edge Copper Row, the Exchange (the police station, the licensing hearing), the Parade and Gullwing; the west edge Ironside and Fairview",
   "Props: a seeded scatter (seed 19900214, the vignette's) on the pavements of every drivable road at 5 per 10 m (Quay Street 9 per 10 m, as its scene file), from a fixed kind list; no skips or pallets until real, no wheeled bins (1990)",
-  "Name plates: one at each end of every named street, on the left-hand wall or railing 1.5 m in from the corner, white enamel, black Marcellus SC capitals"
+  "Name plates: one at each end of every named street, on the left-hand wall or railing 1.5 m in from the corner, white enamel, black Marcellus SC capitals",
+  "Set climbing places and roof ways (item 10b owed data, 7 Dec 2026): which places exist (Peart's roof, the garage office's roof, the crane's cab in Iveson's yard), their points, heights and the felt roofs are chosen; times are G14 rule 8's first values",
+  "Floodlights (item 10b owed data, 7 Dec 2026): four, at the fish quay, the dock gate, the bonded store and the cold stores' loading yard; places, heights, aims and the lamp type are chosen; hours come from places.json, crowd.json and timetables.json",
+  "Shelter nodes (item 10b owed data, 7 Dec 2026): caps are first values (crowd.json's made places for the two listed; one person per 6 square metres of a shop's public room, at most 6, or 12 where sitting or waiting is the trade)"
  ],
  "open_points": [
   "G1 gives both warehouse cuts as 50 m, but G1's own Basin Road line lies 73 m (centre to centre) from North Road at y 150 and 56 m at y 300; the cuts are drawn at the true distances (72.9 m and 55.7 m). The keeper should mark G1's 50 m as approximate.",
@@ -30304,6 +30824,9 @@
   "Added to the built street: the builder's store at 14 Quay Street (the top of the west side, which the scene file leaves empty) and the bus stop on the west pavement at street x 30 (from the prototype). Both are the map's choices, not the built street's.",
   "The parade's yard gates open on the yards' lane, which runs behind the yards; G1 lists \"the parade's back doors and yard gates\" on Back Parade's south side, but Back Parade passes the top of the parade, not behind it.",
   "The longest drivable stretch on the chase loop is measured by check_map.py, counting only places a car can turn off (junctions and vehicle entrances such as the builders' merchant's yard, the dock gate's yard mouth and the cold stores' loading yard).",
-  "G3 puts the north soft edge at y 440; G1's table and footprint end North Road at y 400. The plan uses 400."
+  "G3 puts the north soft edge at y 440; G1's table and footprint end North Road at y 400. The plan uses 400.",
+  "Climbing (item 10b, 7 Dec 2026): the working crane ruled in on 24 Nov is not placed on the map (BLUEPRINT-11 4.2.2), so its ladder is not written; Iveson's yard crane stands in. N-EXP01's fire escape and N-SPE26's warehouse roof light have no rows: Regent House and the bonded store have no rooms.json room to land in. The climb prompts are owed to ui-text.json.",
+  "Floodlights (item 10b, 7 Dec 2026): their light output is owed to light-weather.json (as lamp_sox is for the columns), and their lamp type for 1990 is unverified. The yard lamps in rooms.json (Mickey's yard, Iveson's yard) are room lights and stay there.",
+  "Item 10b rows (7 Dec 2026) were written into map.json by hand: tools/build_map.py does not make climb_places, roof_ways, floodlights or shelters, so they must be carried into it before the map is next rebuilt, or a rebuild drops them."
  ]
 }

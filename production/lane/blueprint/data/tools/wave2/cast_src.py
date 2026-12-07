@@ -107,7 +107,7 @@ add(id="maureen_jensen", n="Maureen Jensen", a=57, s="f", k="principal", cid="se
     rt="mon-sat|00:00 d_cs_19 home; 08:00 widow_base the office over the net store; 17:00 d_cs_19 home"
        "/sun|00:00 d_cs_19 home; 10:00 chapel Mass; 11:15 d_cs_19 home")
 add(id="carol_ellis", n="Carol Ellis", a=40, s="f", k="officer", cid="ellis", called="DS Ellis", proto="ellis", v=None,
-    r="Detective Sergeant, CID; cannot be bought", home="police_station", die=False, src="canon; STORY-FRAME 3; RT2-05",
+    r="Detective Sergeant, CID; can be bought once, about £800 in cash in hand where nobody sees, then £100 a week; a missed week ends it", home="police_station", die=False, src="canon; STORY-FRAME 3; RT2-05",
     rt="mon-fri|00:00 edge_north home in town; 08:30 police_station her desk; 18:30 edge_north home in town"
        "/sat-sun|00:00 edge_north home in town")
 add(id="geoffrey_agar", n="Geoffrey Agar", a=62, s="m", k="principal", cid="aldous", called="Mr Agar", proto=None, v="p226",

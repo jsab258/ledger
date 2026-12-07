@@ -34,10 +34,10 @@
   "z": "height_m is the ceiling height; yards and outdoor rooms carry height 0 and outdoor true"
  },
  "counts": {
-  "rooms": 63,
+  "rooms": 64,
   "by_room_kind": {
    "office": 9,
-   "back_room": 19,
+   "back_room": 20,
    "flat": 14,
    "null": 2,
    "caff": 2,
@@ -47,7 +47,7 @@
    "chapel": 2
   },
   "by_category": {
-   "named_place": 24,
+   "named_place": 25,
    "other_place": 16,
    "break_in": 18,
    "rival_base": 5
@@ -235,6 +235,18 @@
   {
    "id": "prompt.take_rival_book",
    "text": "Take the Widow's book"
+  },
+  {
+   "id": "prompt.wc_door",
+   "text": "The toilet"
+  },
+  {
+   "id": "prompt.bolt",
+   "text": "Slide the bolt"
+  },
+  {
+   "id": "prompt.drop_in",
+   "text": "Drop down inside"
   }
  ],
  "rooms": [
@@ -2604,6 +2616,15 @@
      "y": 10.5,
      "door_id": "d_qs_1_back",
      "door_kind": "street_door"
+    },
+    {
+     "to": "mickeys_wc",
+     "kind": "door",
+     "x": 133.775,
+     "y": 12.0,
+     "door_id": "i_mickeys_wc__mickeys_yard",
+     "door_kind": "inner_door",
+     "note": "its bolt is on the mickeys_wc side"
     }
    ],
    "outdoor": true,
@@ -2622,6 +2643,134 @@
    ],
    "second_escape_door": null,
    "reverb_id": null,
+   "break_in_target": false,
+   "hours": "places.json:mickeys_yard",
+   "gv04": {
+    "rule": "GV-04: after its job the room reopens on the same terms (public by its hours, private rooms stay private and the owner warns as before)",
+    "reopens_after_job": true,
+    "closes_with_line": null
+   }
+  },
+  {
+   "id": "mickeys_wc",
+   "name": "Mickey's office toilet (the WC in the yard)",
+   "place": "mickeys",
+   "plot": "qs_mickeys_yard",
+   "door": "d_qs_1_back",
+   "frame_door": "d_mickeys_yard_quay_gate",
+   "floor": 0,
+   "outline": [
+    [
+     133.125,
+     12.0
+    ],
+    [
+     134.425,
+     12.0
+    ],
+    [
+     134.425,
+     13.5
+    ],
+    [
+     133.125,
+     13.5
+    ]
+   ],
+   "outline_local": [
+    0,
+    4.5,
+    1.3,
+    6.0
+   ],
+   "height_m": 2.1,
+   "room_kind": "back_room",
+   "category": "named_place",
+   "access_class": "private",
+   "containers": [],
+   "locks": [],
+   "entry_door_world": [
+    133.775,
+    12.0
+   ],
+   "light": {
+    "windows": "none",
+    "lamps": [
+     {
+      "id": "wc_bulb",
+      "x": 0.65,
+      "y": 5.25,
+      "kind": "bulb"
+     }
+    ],
+    "power": "mains",
+    "dark_search_x2_without_torch": true
+   },
+   "connections": [
+    {
+     "to": "mickeys_yard",
+     "kind": "door",
+     "x": 133.775,
+     "y": 12.0,
+     "door_id": "i_mickeys_wc__mickeys_yard",
+     "door_kind": "inner_door",
+     "fastener": {
+      "kind": "door_bolt",
+      "side": "inside",
+      "fastened_at_build": false,
+      "src": "FOUNDATION B.1 fasteners, door_bolt (C-M03; G14 rule 6): 2 s to fasten and 2 s to undo from its own side; from the other side it holds as a lock does and the opening must be forced"
+     }
+    }
+   ],
+   "objects": [
+    {
+     "id": "door_wc",
+     "kind": "door",
+     "x": 133.775,
+     "y": 12.05,
+     "w": 0.7,
+     "d": 0.1,
+     "prompt": "prompt.wc_door",
+     "usable": true,
+     "note": "the WC door onto the yard, two steps from the back door",
+     "local": [
+      0.65,
+      4.55
+     ]
+    },
+    {
+     "id": "bolt_wc",
+     "kind": "bolt",
+     "x": 134.0,
+     "y": 12.1,
+     "w": 0.1,
+     "d": 0.05,
+     "prompt": "prompt.bolt",
+     "usable": true,
+     "note": "a barrel bolt on the inside of the door (door_bolt)",
+     "local": [
+      0.875,
+      4.6
+     ]
+    },
+    {
+     "id": "wc_pan",
+     "kind": "wc",
+     "x": 133.775,
+     "y": 13.1,
+     "w": 0.5,
+     "d": 0.7,
+     "usable": false,
+     "note": "the pan and the high cistern with its chain",
+     "local": [
+      0.65,
+      5.6
+     ]
+    }
+   ],
+   "src": "N-BRE23 (C triage: the office toilet was missing from rooms.json); G14 rule 6 (fastening an opening shut, a bolt 2 s); 2.1.3 (a driver who needs the office meanwhile takes the next phone); the eight by six metre shell is filled by its four ground-floor rooms, so the toilet stands in the yard against the back wall beside the back door; its size, height and place are chosen",
+   "chosen": true,
+   "reverb_id": "room_back_room",
    "break_in_target": false,
    "hours": "places.json:mickeys_yard",
    "gv04": {
@@ -6665,6 +6814,21 @@
       5.7,
       5.8
      ]
+    },
+    {
+     "id": "roof_light",
+     "kind": "roof_light",
+     "x": 108.6,
+     "y": 30.4,
+     "w": 0.6,
+     "d": 0.6,
+     "prompt": "prompt.drop_in",
+     "usable": true,
+     "note": "a roof light in the flat roof, bolted inside; the drop is map.json drop_pearts_back_room",
+     "local": [
+      1.9,
+      6.275
+     ]
     }
    ],
    "containers": [
@@ -6808,6 +6972,22 @@
      "y": 31.5,
      "door_id": "i_newsagent_back__newsagent_front",
      "door_kind": "inner_door"
+    },
+    {
+     "to": "roof_pearts",
+     "to_kind": "map.json roof_ways",
+     "kind": "roof_light",
+     "x": 108.6,
+     "y": 30.4,
+     "door_id": "i_newsagent_back__roof_pearts",
+     "door_kind": "roof_light",
+     "climb": "drop_pearts_back_room",
+     "fastener": {
+      "kind": "door_bolt",
+      "side": "inside",
+      "fastened_at_build": true,
+      "src": "BLUEPRINT-12 G14 rule 8 follow-up (C-M12): a way in from above is an opening with its fastening, forced from the roof at the force reach (1.6.1; rules.force_door: 15 m, shows for a day); bolted inside at build (chosen); FOUNDATION B.1 fasteners, door_bolt (C-M03; G14 rule 6): 2 s to fasten and 2 s to undo from its own side; from the other side it holds as a lock does and the opening must be forced"
+     }
     }
    ],
    "src": "4.3.3; prototype ROOMS.news; 3.5.3 (break-in room)",
@@ -12331,6 +12511,21 @@
       52.8,
       1.2
      ]
+    },
+    {
+     "id": "roof_light",
+     "kind": "roof_light",
+     "x": 523.5,
+     "y": 361.5,
+     "w": 0.6,
+     "d": 0.6,
+     "prompt": "prompt.drop_in",
+     "usable": true,
+     "note": "a roof light in the flat roof, bolted inside; the drop is map.json drop_garage_office",
+     "local": [
+      47.5,
+      4.875
+     ]
     }
    ],
    "containers": [
@@ -12474,6 +12669,22 @@
      "y": 359.625,
      "door_id": "i_garage_office",
      "door_kind": "inner_door"
+    },
+    {
+     "to": "roof_garage_office",
+     "to_kind": "map.json roof_ways",
+     "kind": "roof_light",
+     "x": 523.5,
+     "y": 361.5,
+     "door_id": "i_garage_office__roof_garage_office",
+     "door_kind": "roof_light",
+     "climb": "drop_garage_office",
+     "fastener": {
+      "kind": "door_bolt",
+      "side": "inside",
+      "fastened_at_build": true,
+      "src": "BLUEPRINT-12 G14 rule 8 follow-up (C-M12): a way in from above is an opening with its fastening, forced from the roof at the force reach (1.6.1; rules.force_door: 15 m, shows for a day); bolted inside at build (chosen); FOUNDATION B.1 fasteners, door_bolt (C-M03; G14 rule 6): 2 s to fasten and 2 s to undo from its own side; from the other side it holds as a lock does and the opening must be forced"
+     }
     }
    ],
    "src": "3.5.3 (garage office)",
@@ -17574,7 +17785,9 @@
   "four homes chosen for break-ins: 12 North Road, 9 Chapel Lane, 3 Cold Store Road, and 6 Quay Street (the cottage the map names as a break-in room)",
   "inner door ids (i_...) and the generic inner-stair ids",
   "room kinds for halls and big rooms: snooker hall shop, boxing hall back_room, chapel hall chapel, tea room caff",
-  "Cammack's end lock-up is d_lockup_3 as the map names it"
+  "Cammack's end lock-up is d_lockup_3 as the map names it",
+  "the office toilet (mickeys_wc, item 10b owed data, 7 Dec 2026): a WC in Mickey's yard against the back wall, 1.3 by 1.5 m, 2.1 m high, with a bolt inside; place and size chosen",
+  "roof lights over newsagent_back and garage_office (item 10b, 7 Dec 2026): places chosen; bolted inside at build"
  ],
  "open_points": [
   "Dispute: the prototype ROOMS put Mickey's at 13.6 x 8 m and the blockout 6 x 8; the map plot is 8 x 6 m. Rooms follow the map plot (newer, frozen), with a front office, back room, stair hall and inner office inside it.",
@@ -17594,6 +17807,7 @@
   "Yards (Mickey's, Iveson's) have room_kind null and reverb_id null: open air uses the street bed; sounds.json has no yard kind (ask whether back_room should serve).",
   "Tin: settled 30 Nov (CONTRADICTIONS X-1): one tin, at the office (2.7.2); the flat's floorboard is a hiding place with prompt.floorboard. Earlier note: RULINGS 4.3.2 was read as a tin under the floorboards; both were built and prompt.tin serves both.",
   "Real-time figures: none derive from game time in this file; hours are game clock times.",
-  "Rung labels say \"Tom\" as a designer label (rung 3 is called by the lead's first name: Frank since 24 Nov); they are not shown to the player."
+  "Rung labels say \"Tom\" as a designer label (rung 3 is called by the lead's first name: Frank since 24 Nov); they are not shown to the player.",
+  "The office toilet (7 Dec 2026) overlaps the yard room's outline, as the yard is open air round it; the WC's reverb is room_back_room until sounds.json has a small-room kind."
  ]
 }
