@@ -41,6 +41,7 @@ import {
   $,
   saveSettings,
   tickTimers,
+  key as uiKey,
 } from './ui.js';
 import { believedLine, ledgerHTML, drawMap, ledgerInput, ledgerClick, LS, PARTS } from './ledger_screen.js';
 import { endHTML, reportText, playtestHTML, measuresHTML } from './end_screen.js';
@@ -88,7 +89,7 @@ import {
 } from './drive.js';
 import { step as fightStep, F, block as fightBlock } from './fight.js';
 import { RULES } from './rules.js';
-import { initStory, newWeek, storyStep, endWeek } from './scenes.js';
+import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk , talkSay } from './talk.js';
 import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard } from './audio.js';
@@ -163,6 +164,8 @@ async function boot() {
   // the save asks where the camera looks and how Frank's feet are carrying him: his keys are read against
   // the one and his next step follows the other, so both are state (L5; player.js handsState)
   G.hooks.viewState = handsState;
+  // and the counters kept beside the world: the story's (when the street next speaks) and the shell's own
+  G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, unheld: unheldPause });
   initUI(camera);
   initPlayer(cv, camera);
   initStory();
@@ -332,7 +335,16 @@ async function boot() {
   // never set off a button by themselves): the arrows move along the menu, Enter takes the one in focus,
   // or the first when none is.
   addEventListener('keydown', (e) => {
-    if (G.story.phase !== 'title' || ui.modal || e.repeat) return;
+    if (G.story.phase !== 'title' || e.repeat) return;
+    if (ui.modal) {
+      // a box behind the title is shut by Escape, as a box in play is (the game's own key handler does nothing
+      // before play, so before this a title box ignored Escape: one of 20 November's faults)
+      if (e.code === 'Escape') {
+        e.preventDefault();
+        uiKey('Escape');
+      }
+      return;
+    }
     const title = document.getElementById('title');
     if (!title || title.classList.contains('hidden')) return; // the title is put away (a week is loading): its buttons take nothing
     const menu = [...document.querySelectorAll('#tmenu button')];
@@ -401,6 +413,7 @@ async function boot() {
     freshTitle,
     present,
     sizeTo,
+    padSet: doorPadSet,
     ready: () => townReady(),
     setStepped: (on) => {
       stepped = !!on;
@@ -412,9 +425,10 @@ async function boot() {
     frameLog: FRAMELOG,
     frames: () => frames,
     control: () => ({
-      movesFrank: G.story.phase === 'play' && !G.paused && !ui.modal && !ui.inScene,
+      // the ferry shot is the one watched thing: while it runs nothing is his to do, and the door says so
+      movesFrank: G.story.phase === 'play' && !G.paused && !ui.modal && !ui.inScene && !ui.shot,
       picksLine: !!ui.modal && !!document.querySelector('#dialog .opt'),
-      cutScene: !!ui.inScene,
+      cutScene: !!ui.inScene || !!ui.shot,
       paused: !!G.paused,
     }),
   });
@@ -559,8 +573,24 @@ const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'Ke
   PAD_FIGHT = { 2: 'KeyJ', 3: 'KeyU', 0: 'Space', 5: 'KeyG', 4: 'KeyR', 13: 'KeyX', 11: 'KeyV' },
   PAD_FRONT = { 4: 'KeyR', 13: 'KeyX', 1: 'KeyX' },
   PAD_TALK = { 3: 'Tab', 12: 'ArrowUp', 13: 'ArrowDown', 0: 'Enter', 1: 'Escape' };
+// The door's stubbed pad (9.13.3's experience pass): a press through the door is read here exactly as a real
+// pad's is, through the one input layer, and at once, so it lands at a known step and not when a frame comes.
+// Nothing until the door first presses a pad. Standard layout: 16 buttons, two sticks.
+let doorPad = null;
+function doorPadSet(o) {
+  if (!doorPad) doorPad = { index: 'door', connected: true, buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })), axes: [0, 0, 0, 0] };
+  if (Number.isInteger(o.button) && doorPad.buttons[o.button]) {
+    doorPad.buttons[o.button].pressed = !!o.down;
+    doorPad.buttons[o.button].value = o.down ? 1 : 0;
+  } else if (o.axis === 0 || o.axis === 2) {
+    const unit = (v) => Math.max(-1, Math.min(1, Number(v) || 0));
+    doorPad.axes[o.axis] = unit(o.x);
+    doorPad.axes[o.axis + 1] = -unit(o.y); // the door's y is up; a pad's own axis reads down
+  }
+  padStep();
+}
 function padStep() {
-  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  const pads = [...(navigator.getGamepads ? navigator.getGamepads() : []), doorPad];
   let seen = false;
   for (const gp of pads) {
     if (!gp || !gp.connected) continue;
@@ -598,7 +628,17 @@ function padStep() {
     }
     const press = {};
     for (let i = 0; i < 16; i++) press[i] = hit(i);
-    if (G.story.phase !== 'play') continue;
+    if (G.story.phase !== 'play') {
+      // Before play the pad works the title and its boxes as the keys do (heading 2: every menu and box by
+      // keys alone, and the pad for keys): the D-pad moves along the menu, A takes it, B or Start shuts a box.
+      const code = press[12] ? 'ArrowUp' : press[13] ? 'ArrowDown' : press[0] ? 'Enter' : press[1] || press[9] ? 'Escape' : null;
+      if (code && G.story.phase === 'title') {
+        const init = { code, key: code, bubbles: true, cancelable: true };
+        window.dispatchEvent(new KeyboardEvent('keydown', init));
+        window.dispatchEvent(new KeyboardEvent('keyup', init));
+      }
+      continue;
+    }
     if (ui.modal === 'ledger') {
       if (press[8] || press[1]) ledgerKey('KeyL', 'pad');
       else if (press[4]) ledgerKey('KeyQ', 'pad');
@@ -1004,6 +1044,13 @@ function loadWeek(json, phase, ownSeed = false) {
   // the camera looks where it looked at the save and his feet carry him as they did, so the same keys walk
   // Frank the same way after a load
   restoreHands(got.view);
+  if (got.timers) {
+    // the counters kept beside the world go back too, so the street speaks at the same moments after a load
+    restoreStoryTimers(got.timers.story);
+    if (Number.isFinite(got.timers.slow)) slowT = got.timers.slow;
+    if (Number.isFinite(got.timers.auto)) autoT = got.timers.auto;
+    if (Number.isFinite(got.timers.unheld)) unheldPause = got.timers.unheld;
+  }
   snapCam();
   if (rooms.lockDoor) rooms.lockDoor.visible = !G.story.ended;
   show('hud', true);
@@ -1126,7 +1173,9 @@ function logic(dt) {
       syncOpen();
       if (askTick(!ui.modal && !F.on && !G.tom.inCar && !G.story.fare)) showAsk();
     }
-    stepPlayer(dt);
+    // while the ferry comes in nothing is his to do: the move keys, the stick and the wait key are not read
+    // (before this a key held through the shot walked him off unseen, or ran the clock on)
+    if (!ui.shot) stepPlayer(dt);
     footsteps(dt);
     // Speed-up (the wait key) runs more whole fixed steps, never bigger ones (8.11.2; TECH-PLAN 5): each is
     // the step the world takes at walking pace, the street's traffic with it, so an hour waited through is

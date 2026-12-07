@@ -9,6 +9,8 @@ import { num } from './game/data.js';
 
 const PERF_TICKS = num('tech.perf_window_ticks');
 const KEY_TEXT = { Space: ' ', Enter: 'Enter', Escape: 'Escape', Tab: 'Tab', Backspace: 'Backspace' };
+// the pad's buttons by the standard layout's places (the door contract's names)
+const PAD_BUTTON = { PadA: 0, PadB: 1, PadX: 2, PadY: 3, PadLB: 4, PadRB: 5, PadLT: 6, PadRT: 7, PadBack: 8, PadStart: 9, PadLS: 10, PadRS: 11, PadUp: 12, PadDown: 13, PadLeft: 14, PadRight: 15 };
 
 // A seed for a player's own launch (no door): the one place the machine's chance is read, in the shell.
 export function playersSeed() {
@@ -51,7 +53,16 @@ export function makeDoor(x) {
       return { ok: true, steps: a.steps };
     },
     async press(a = {}) {
-      if (a.device !== 'keyboard') return failed('only the keyboard is wired to the door yet (' + a.device + ')');
+      if (a.device === 'pad') {
+        // a stubbed pad, read by the game's one input layer as a real pad is (main.js padStep)
+        const stick = a.control === 'PadStickL' ? 0 : a.control === 'PadStickR' ? 2 : -1;
+        if (stick < 0 && !(a.control in PAD_BUTTON)) return failed('no such pad control: ' + a.control);
+        const at = a.stick && Number.isFinite(a.stick.x) && Number.isFinite(a.stick.y) ? a.stick : { x: 0, y: 0 };
+        if (a.action === 'down' || a.action === 'tap') x.padSet(stick >= 0 ? { axis: stick, x: at.x, y: at.y } : { button: PAD_BUTTON[a.control], down: true });
+        if (a.action === 'up' || a.action === 'tap') x.padSet(stick >= 0 ? { axis: stick, x: 0, y: 0 } : { button: PAD_BUTTON[a.control], down: false });
+        return { ok: true };
+      }
+      if (a.device !== 'keyboard') return failed('only the keyboard and the pad are wired to the door yet (' + a.device + ')');
       const init = { code: a.control, key: KEY_TEXT[a.control] || (/^Key[A-Z]$/.test(a.control) ? a.control.slice(3).toLowerCase() : /^Digit[0-9]$/.test(a.control) ? a.control.slice(5) : a.control), bubbles: true, cancelable: true };
       if (a.action === 'down' || a.action === 'tap') window.dispatchEvent(new KeyboardEvent('keydown', init));
       if (a.action === 'up' || a.action === 'tap') window.dispatchEvent(new KeyboardEvent('keyup', init));

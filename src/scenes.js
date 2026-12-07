@@ -36,6 +36,19 @@ let tick = 0,
   overCool = STORY.overheardFirstAfterRealSeconds,
   barkCool = STORY.barkFirstAfterRealSeconds,
   ladT = 0;
+// What the save holds of the story's own counters (L5): its next check, when a word to his face, an overheard
+// word and a bark are next due, and the lads' count. Plain numbers; without them a load left the counters
+// wherever the page had them, and the street spoke at other moments after a reload.
+export const storyTimers = () => ({ tick, sayCool, overCool, barkCool, ladT });
+export function restoreStoryTimers(o) {
+  if (!o || typeof o !== 'object') return false;
+  if (Number.isFinite(o.tick)) tick = o.tick;
+  if (Number.isFinite(o.sayCool)) sayCool = o.sayCool;
+  if (Number.isFinite(o.overCool)) overCool = o.overCool;
+  if (Number.isFinite(o.barkCool)) barkCool = o.barkCool;
+  if (Number.isFinite(o.ladT)) ladT = o.ladT;
+  return true;
+}
 
 export function newWeek() {
   resetState();

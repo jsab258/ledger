@@ -46,6 +46,7 @@ async function run(wait) {
     }
     const left = target - (await tickOf(g));
     if (left > 0) { await g.door.tick({ steps: left }); logicSteps += left; }
+    if (!wait) perf = await g.page.evaluate(() => window.LEDGER.door.perf());
     return { dump: JSON.parse(await dumpOf(g)), t0, end: await tickOf(g), logicSteps, perf, errors: [...new Set(g.errors)] };
   } finally { await g.close(); }
 }
@@ -53,7 +54,8 @@ function diff(a, b, at, out) { if (out.length > 60 || a === b) return; if (a && 
 const plain = await run(false);
 const held = await run(true);
 console.log(`plain: ticks ${plain.t0} to ${plain.end} in ${plain.logicSteps} logic steps; held: ticks ${held.t0} to ${held.end} in ${held.logicSteps} logic steps`);
-console.log('logic step while waiting (perf):', JSON.stringify(held.perf));
+console.log('logic step at walking pace (perf):', JSON.stringify(plain.perf && plain.perf.logic), 'ticks', plain.perf && plain.perf.ticks);
+console.log('logic step while waiting (perf):', JSON.stringify(held.perf && held.perf.logic), 'ticks', held.perf && held.perf.ticks);
 const d = []; diff(plain.dump, held.dump, '', d);
 console.log('differences between the stretch at walking pace and waited through:', d.length); for (const l of d.slice(0, 30)) console.log('   ', l);
 console.log('page errors', JSON.stringify(held.errors).slice(0, 300));

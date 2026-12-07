@@ -76,18 +76,20 @@ export function serialize() {
   }
   o.clock = hasClock() ? clockState() : null;
   o.traffic = G.hooks.trafficState ? G.hooks.trafficState() : null; // the moving cars and their timers (drive.js)
-  o.view = G.hooks.viewState ? G.hooks.viewState() : null; // where the camera looks: Frank's keys are read against it (main.js)
+  o.view = G.hooks.viewState ? G.hooks.viewState() : null; // where the camera looks and how his feet carry him (player.js handsState)
+  o.timers = G.hooks.timersState ? G.hooks.timersState() : null; // the story's and the shell's own counters (scenes.js, main.js)
+  o.tally = TALLY.days; // the gossip table's counts by day (state.js tally)
   o.at = Date.now();
   return JSON.stringify(o);
 }
 // Answers false when the save cannot be read, else what the load still has to put back once the people
-// are made again: { people, clock, traffic, view } (each null in a save converted from version 4; view also
-// null in a version 5 save made before the camera's turn was held).
+// are made again: { people, clock, traffic, view, timers } (each null in a save converted from version 4;
+// view and timers also null in a version 5 save made before they were held).
 export function restore(json) {
   const o = convertSave(JSON.parse(json));
   if (!o) return false;
   for (const k of KEYS) if (o[k] !== undefined) G[k] = o[k];
-  TALLY.days = []; // the gossip table counts are not saved: a loaded week starts them again
+  TALLY.days = Array.isArray(o.tally) ? o.tally : []; // the gossip table's counts; a save from before they were held starts them again
   if (o.x === undefined) G.x = null; // a save from before the whole game: its systems start fresh (gameLoaded)
   if (o.measures === undefined) G.measures = null; // an older save: the measures start from here
   G.ev = {};
@@ -97,7 +99,7 @@ export function restore(json) {
   setPaused(false, 'a saved week was loaded');
   G.fast = 1;
   G.watch = [];
-  return { people: o.people || null, clock: o.clock || null, traffic: o.traffic || null, view: o.view || null };
+  return { people: o.people || null, clock: o.clock || null, traffic: o.traffic || null, view: o.view || null, timers: o.timers || null };
 }
 function local() {
   try {

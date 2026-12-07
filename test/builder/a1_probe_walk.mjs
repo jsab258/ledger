@@ -24,9 +24,11 @@ const dump = () => g.page.evaluate(() => {
 });
 const where = () => g.page.evaluate(() => {
   const G = window.LEDGER.G, t = G.tom, c = G.car, cam = window.LEDGER.cam;
-  let near = null;
-  for (const P of G.named) if (P.space === 'street' && P.x != null) { const d = Math.hypot(P.x - t.x, P.z - t.z); if (!near || d < near.d) near = { id: P.id, x: P.x, z: P.z, d }; }
-  return { phase: G.story.phase, paused: G.paused, t: G.t, x: t.x, z: t.z, space: t.space, inCar: !!t.inCar, yaw: cam.yaw, car: { x: c.x, z: c.z, v: c.v }, near, control: window.LEDGER.door.control(), faults: window.LEDGER.game.faults.length };
+  const all = [];
+  for (const P of G.named) if (P.space === 'street' && P.x != null && !P.gone) all.push({ id: P.id, x: P.x, z: P.z, d: Math.hypot(P.x - t.x, P.z - t.z) });
+  all.sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1));
+  const near = all[0] || null, nearest = all.slice(0, 5);
+  return { nearest, phase: G.story.phase, paused: G.paused, t: G.t, x: t.x, z: t.z, space: t.space, inCar: !!t.inCar, yaw: cam.yaw, car: { x: c.x, z: c.z, v: c.v }, near, control: window.LEDGER.door.control(), faults: window.LEDGER.game.faults.length };
 });
 const key = (control, action) => g.door.press({ device: 'keyboard', control, action });
 const COMBOS = [[['KeyW'], 0], [['KeyW', 'KeyD'], -Math.PI / 4], [['KeyD'], -Math.PI / 2], [['KeyS', 'KeyD'], -3 * Math.PI / 4], [['KeyS'], Math.PI], [['KeyS', 'KeyA'], 3 * Math.PI / 4], [['KeyA'], Math.PI / 2], [['KeyW', 'KeyA'], Math.PI / 4]];
@@ -65,17 +67,32 @@ async function part(tag) {
   await tap('KeyF', 120);
   w = await where();
   const out = !w.inCar;
+  // a word with someone: the nearest people on the street are tried in turn until the use key opens a talk
   let talk = 'nobody on the street';
-  if (w.near) {
-    let to = await walkTo(w.near.x, w.near.z, 1.5, 1500);
-    for (let i = 0; i < 4 && to.left > 1.5; i++) { w = await where(); to = await walkTo(w.near.x, w.near.z, 1.5, 300); } // he walks too: aim again
+  const tried = [];
+  for (let n = 0; n < 3; n++) {
+    w = await where();
+    const who = w.nearest.find((q) => !tried.includes(q.id));
+    if (!who) break;
+    tried.push(who.id);
+    let to = await walkTo(who.x, who.z, 1.5, 1200);
+    for (let i = 0; i < 4 && to.left > 1.5; i++) { // he walks too: aim again at where he is now
+      const now = (await where()).nearest.find((q) => q.id === who.id);
+      if (!now) break;
+      to = await walkTo(now.x, now.z, 1.5, 300);
+    }
     await tap('KeyE', 90);
     const c1 = (await where()).control;
-    await tap('Digit1', 240);
-    await tap('Escape', 120);
-    await tap('Escape', 120);
+    talk = `${tried.join(', then ')}: ${to.left.toFixed(1)} m off; after the use key movesFrank ${c1.movesFrank} picksLine ${c1.picksLine} cutScene ${c1.cutScene}`;
+    if (c1.movesFrank) continue; // nothing opened: the next nearest
+    await tap('Enter', 120); // reads on past a written line or a notice
+    await tap('Tab', 60); // the suggested lines
+    await tap('Enter', 240); // says the one in hand
     const c2 = (await where()).control;
-    talk = `${w.near.id} left ${to.left.toFixed(1)} m; after E picksLine ${c1.picksLine} cutScene ${c1.cutScene}; after Escape movesFrank ${c2.movesFrank}`;
+    for (let i = 0; i < 4 && !(await where()).control.movesFrank; i++) await tap('Escape', 120);
+    const c3 = (await where()).control;
+    talk += `; after Enter, Tab, Enter movesFrank ${c2.movesFrank} picksLine ${c2.picksLine}; after Escape movesFrank ${c3.movesFrank}`;
+    break;
   }
   await hold(['KeyZ'], 600); // the wait key: time runs on
   await g.door.tick({ steps: 600 });
