@@ -26,7 +26,8 @@
   {
    "n": "T",
    "after": "T0",
-   "state": "pending"
+   "state": "done",
+   "record": "build/GATES/gate-T.json"
   }
  ],
  "sessions": [
@@ -86,6 +87,15 @@
    "minutes": 2,
    "what": "verified T0 (guards, oracle twice, two seeds, data validator, hand-off) and merged it green; trial gate pending",
    "not_run": "monitors, lints and browser runs: T0 changes no game code and the ready-made start was not remade"
+  },
+  {
+   "run": "dryrun-F7-gate",
+   "role": "gate",
+   "step": "T",
+   "start": "2026-12-07T18:45:12+01:00",
+   "end": "2026-12-07T18:46:30+01:00",
+   "minutes": 1,
+   "what": "the trial gate on T0 without twins: replay twice outside the repository, leak scan (3 leaks for the launch), record in build/GATES/gate-T.json"
   }
  ],
  "unclean_stops": [

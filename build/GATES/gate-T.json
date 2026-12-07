@@ -1,0 +1,55 @@
+{
+ "gate": "T",
+ "after": "T0",
+ "pinned_commit": "84ecfe851",
+ "run": "dryrun-F7-gate",
+ "note": "The dry run's trial gate: the gate's steps on T0 only, without twins (DRY-RUN-1 item 2).",
+ "steps": [
+  {
+   "step": "already failing, recorded first",
+   "result": "nothing (T0's oracle passes at the pinned commit)"
+  },
+  {
+   "step": "replay from New game",
+   "result": "T0's oracle, run twice outside the repository (git archive of the pinned commit): pass, pass, the same record"
+  },
+  {
+   "step": "fixture saves re-pinned",
+   "result": "none: T0 leaves no save"
+  },
+  {
+   "step": "twins from ledger-checks",
+   "result": "not run: without twins in the dry run; ledger-checks not attached"
+  },
+  {
+   "step": "mock-bot conformance test",
+   "result": "not run: built just in time before B9 (4.12), not yet made"
+  },
+  {
+   "step": "leak scan",
+   "result": "3 leaks over the whole pinned tree: production/lane/checkers/planted-r1.json and planted-r2.json (variants) and the test canary in tools/lane/checkers/test_hidden.py; the launch commit must leave them out of stage-1-build (P8's finding, still open)"
+  },
+  {
+   "step": "keyframes",
+   "result": "not run: capture is built just in time after A1 goes green, and T0 has no play"
+  }
+ ],
+ "records": [
+  {
+   "story": "T0",
+   "run": 1,
+   "result": "pass",
+   "met": "the trial row in data/trial.json"
+  },
+  {
+   "story": "T0",
+   "run": 2,
+   "result": "pass",
+   "met": "the same"
+  }
+ ],
+ "findings": [
+  "leak scan: 3 files the builder's tree must not hold (a launch item, not a finding against T0)"
+ ],
+ "verdict": "T0 passes on both runs; the gate's own steps that exist ran; twins, conformance and keyframes not run"
+}
