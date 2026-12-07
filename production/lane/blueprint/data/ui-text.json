@@ -18,23 +18,22 @@
  "open_points": [
   "CLOCK: 6.1.5 and 6.5 still say 'a game hour is 60 real seconds'. Decision of 24 Nov: 120 real seconds a game hour. Nothing in this file counts game time except hold times that are real seconds (hints 4 s, 12 s, 20 s, 30 s, 45 s, 60 s: all real, unchanged).",
   "HINT TIMING: 6.5 says the quay hint comes after 4 s still; FirstMoments.cs has 10 s since 28 Oct (4 s before) and hints on hesitation. This file takes the blueprint's 4 s (newer than the C#); the 28 Oct ruling that hints are on hesitation not the clock is kept.",
-  "THE ONE USE KEY: 1.6.8 and 6.1.1 give one use key; the prototype had E, T and G for first, second and third things. T and G are dropped and the 'which?' prompt does the sharing. T is reused for Wait and G only in fights.",
-  "LEDGER KEY: 6.6 does not name it; L is the prototype's and is kept (chosen). Full stop opens Tom's reading.",
-  "PAD MAP: the blueprint names no pad button. The prototype's map (main.js round 6) is kept where its verb survives; every other pad button is chosen. Contexts differ (foot, car, fight, talk, ledger); within one context no two actions share a key or button (checked by script).",
-  "BINDING HOME (7 Dec 2026, GUN-CLOSE-1): the verb book's pad paragraph and the rows of verbs.json are now the one home of every binding on both devices (BLUEPRINT-06 6.6). This table's keys and pad buttons were chosen on 24 Nov, when the blueprint named none, and where they differ from the verb book the verb book wins: in the fight context above all (guard, the heavy blow, grab, step it up, back down) and run on RT on foot, since RT fires a gun and throws. Regenerating the table from verbs.json is owed (data only).",
-  "FIXED KEYS: 6.6 calls nine keys 'fixed' while AX-05 makes every action rebindable. Read as 'fixed defaults'. Only Esc/Menu (pause), Back and Leave are not rebindable (chosen).",
+  "THE ONE USE KEY: 1.6.8 and 6.1.1 give one use key; the prototype had E, T and G for first, second and third things. T and G are dropped and the 'which?' prompt does the sharing. Since CONTROLS-1 (7 Dec 2026) T is the watch and G throws the thing in hand (the verb book).",
+  "LEDGER KEY: the verb book names it (CONTROLS-1, 7 Dec 2026): L and D-pad up; Full stop opens Frank's reading, which a pad reaches inside the Ledger.",
+  "PAD MAP: every key and button in the key table is built from data/verbs.json's controls table (the verb book, the one home of every binding; CONTROLS-1, his yes of 7 Dec 2026) by verbs/build_keys.py, and the data checker holds the two equal. Contexts differ (foot, fight, in_hand, pick, car, talk, ledger, map, menu); within one context no two actions share a press (checked by script). Rows marked chosen are the ones the proposal left unsaid: the report key in play and in talk, Pauline's repeat of the way, the keys that close the pick, and the Ledger's lines on the left stick.",
+  "FIXED KEYS: 6.6 once called nine keys 'fixed'; it now cites the verb book, whose keys are all defaults (AX-05). Only Esc/Menu (pause) and Back are not rebindable (chosen).",
   "THE WORD 'ROUND': the blueprint names the collection of payments 'a round' (2.17), but the content gate's aroundofdrinks rule catches 'a round'. No UI text uses it ('Collect the takings'); either the blueprint term or the gate pattern needs a ruling. See content-words.json.",
   "REPORT KEY: 3.6.7 says 'a key' without naming it; F9 chosen (keyboard) and the pause menu (both devices); R3 in a talk on the pad.",
   "NOTICE WORDING: the AI service's name and retention are not decided (PRIVACY-CHECK: 'checked when the services are chosen'). Placeholders {service_name} and {retention_text} with check_at_build true; defaults are for the browser build (Claude, made by Anthropic).",
   "SPEAKER IDS: FirstMoments.cs uses older cast ids ('lena' is Sheila, 'rocco' is Ron); this file uses names.",
   "PASTIMES: boxing club, snooker hall, fishing, pigeon loft (24 Nov) have prompts here (chosen); the blueprint chapters do not yet name them.",
   "PRICES: prompts carry price_pence from PRICES-WAGES-1990.md; the prototype's 20p paper and 45p chips are superseded (25p, 1.60).",
-  "WAIT KEY: 7.11 says waiting is 'a key' without naming it; T chosen. The prototype passed the time on Z held, which 6.6 now gives to slow walking.",
+  "WAIT KEY: 7.11 says waiting is 'a key'; the verb book gives it the sit button held while sitting (B on keys, D-pad down on the pad), and the pick by a tap (CONTROLS-1). The prototype passed the time on Z held, which 6.6 gives to slow walking.",
   "SAVE LABEL: 6.4 gives 'picture, day, hour, place and rung'; the rung words are the four rung names of 2.12.2. A rung 5 or later would need a word.",
   "CREDITS: the Unreal-only rows (engine, characters, clothes) are marked unreal_only; the browser build ships only voices, type, assets and sound rows it truly uses. 10.4 does not say whether credits can be opened from the title; chosen yes.",
   "DEFAULTS CHOSEN: subtitle box Half; chatter on; reduce flashing off; music volume 70; the rest 100. Subtitle steps 34, 39, 48 units.",
   "ESC: Esc pauses everywhere (6.4, AX-10). Leave, Back, Ledger and map closing are on Backspace or the opening key; inside the pause menu Esc resumes.",
-  "PAD HOLDS: Use, held is its own key (F, LB); Tom's reading is a tap (D-pad up); map is R3; slow-walk toggle is L3; Front up on the pad sits in the manners pick.",
+  "PAD HOLDS: a hold that shares its button with a tap act (A held, X held, D-pad down held, D-pad left held, the finish) is reached with holds as taps through the pick or RT, never by turning the button into a toggle; its row names the tap route (CONTROLS-1).",
   "FOV: ax.fov has built false until he rules on a field-of-view setting (AX-03).",
   "999: calls to the police and ambulance are free; the generic phone box call is 10p.",
   "The stitches prompt has no price yet in PRICES-WAGES-1990.md.",
@@ -2773,24 +2772,13 @@
  },
  "keys": {
   "rules": {
-   "src": "6.6, AX-05",
+   "src": "6.6, AX-05; built from data/verbs.json (controls) by verbs/build_keys.py (CONTROLS-1, 7 Dec 2026)",
    "device_follows_last_used": true,
    "action_answers_within_ms": 100,
    "early_press_counts_ms": 100,
    "rebind": "every action where rebindable is true, on keys and on the pad, with 'reset to defaults' per device; a clash is shown, never silently swapped",
-   "every_hold_has_toggle": "settings switch 'holds as taps' (AX-05); rows with toggle_alternative true",
+   "every_hold_has_toggle": "settings switch 'holds as taps' (AX-05): a hold that is its button's only act becomes a toggle; a hold that shares its button with a tap act is reached by a tap through the pick (tap_route), so each button keeps its tap act",
    "first_hour_on_pad_alone": true,
-   "nine_fixed_keys_named_in_6_6": [
-    "Z slow",
-    "M manners",
-    "B sit",
-    "N watch",
-    "O stone",
-    "I torch",
-    "Comma map",
-    "Full stop reading",
-    "Tab suggested lines"
-   ],
    "separate_sensitivity": [
     "mouse x",
     "mouse y",
@@ -2803,278 +2791,503 @@
    ],
    "contexts": {
     "foot": "walking in the town or a room",
-    "car": "driving",
     "fight": "in a fight",
+    "in_hand": "something in hand: a weapon drawn, a gun, or a thing to throw",
+    "pick": "the pick shown",
+    "car": "driving",
     "talk": "in a talk",
     "ledger": "Ledger open",
     "map": "paper map open",
     "menu": "any menu",
     "all": "always; Esc pauses everywhere"
    },
-   "clash_rule": "Within one context no two actions share a key or button, including when 'holds as taps' is on: a held action has its own key or button, never the tap action's. Esc is the pause key everywhere and is used for nothing else."
+   "clash_rule": "Within one context no two actions share a key or button with the same press. A hold may share a button with a tap act only where 'holds as taps' reaches the held act through the pick (tap_route), so no press ever does two acts. Esc is the pause key everywhere and is used for nothing else."
   },
   "actions": [
    {
     "id": "key.move",
-    "verb": "Walk",
+    "verb": "Walk; a light touch walks slowly",
     "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
     "key": "W A S D (or the arrow keys)",
     "pad": "left stick",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.6; prototype player.js",
-    "named_in_blueprint": false,
-    "chosen": false
-   },
-   {
-    "id": "key.look",
-    "verb": "Look round",
-    "context": "foot",
-    "key": "mouse",
-    "pad": "right stick",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.1.1; prototype player.js",
+    "src": "verb book (CONTROLS-1): on foot",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.run",
-    "verb": "Run",
-    "context": "foot",
-    "key": "Shift (held)",
-    "pad": "right trigger (RT)",
-    "hold": true,
-    "toggle_alternative": true,
-    "rebindable": true,
-    "src": "1.1.1; prototype player.js",
-    "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "walk",
+     "follow",
+     "hide",
+     "flee",
+     "chase"
+    ],
+    "hint_names": [
+     "Move"
+    ]
    },
    {
     "id": "key.slow_walk",
     "verb": "Walk slowly",
     "context": "foot",
     "key": "Z (held)",
-    "pad": "left stick, a light touch; left stick press (L3) toggles",
+    "pad": "left stick, a light touch",
     "hold": true,
     "toggle_alternative": true,
     "rebindable": true,
-    "src": "1.1.1; 6.6 (Z slow)",
+    "src": "verb book (CONTROLS-1): on foot",
     "named_in_blueprint": true,
-    "chosen_note": "the pad's press-to-toggle is chosen",
     "chosen": false,
-    "toggle": true
+    "verbs": [
+     "walk"
+    ]
+   },
+   {
+    "id": "key.run",
+    "verb": "Run (on the pad a click toggles it)",
+    "context": "foot",
+    "key": "Shift (held)",
+    "pad": "left stick click (LS / L3), a toggle",
+    "hold": true,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot; GTA VI, KCD2",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "walk",
+     "flee",
+     "chase"
+    ],
+    "hint_names": [
+     "Run"
+    ]
+   },
+   {
+    "id": "key.look",
+    "verb": "Look round (the camera)",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "mouse",
+    "pad": "right stick",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
+   },
+   {
+    "id": "key.recentre",
+    "verb": "Re-centre the camera",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "H",
+    "pad": "right stick click (RS / R3)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot; his ruling of 24 Nov (re-centre in)",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
    },
    {
     "id": "key.use",
-    "verb": "Use or talk",
+    "verb": "Use: doors, things, people (talk), get in, vault, help up, or carry a man who is out; a thing to hand picked up",
     "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
     "key": "E",
     "pad": "A",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.6.8, 6.1.1; prototype player.js",
+    "src": "verb book (CONTROLS-1): on foot; KCD2",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "vault",
+     "use",
+     "lock",
+     "take",
+     "put",
+     "carry",
+     "give",
+     "buy",
+     "read",
+     "burn",
+     "mark",
+     "thingact",
+     "dispose",
+     "helpup",
+     "hold",
+     "getin",
+     "boot",
+     "ride",
+     "enter",
+     "write",
+     "knock",
+     "give-thing",
+     "ring",
+     "board"
+    ],
+    "hint_names": [
+     "Talk"
+    ]
    },
    {
     "id": "key.use_hold",
-    "verb": "Use, held (search, lift, force)",
+    "verb": "Use, held: the one slower act (force, search, drag, lift, the coat at its peg); a short pick where several fit",
     "context": "foot",
-    "key": "F (held)",
-    "pad": "left bumper (LB, held)",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "E (held)",
+    "pad": "A (held)",
     "hold": true,
     "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
     "rebindable": true,
-    "src": "1.6.2, 1.6.13",
-    "chosen": true,
-    "named_in_blueprint": false,
-    "chosen_note": "a separate key and button from Use, so 'holds as taps' never makes E or A mean two things (6.6, AX-05)"
+    "src": "verb book (CONTROLS-1): on foot; fix 2",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "force",
+     "search",
+     "drag",
+     "lift",
+     "coat"
+    ],
+    "hint_names": [
+     "Search",
+     "Coat"
+    ]
    },
    {
-    "id": "key.coat",
-    "verb": "Coat on or off",
+    "id": "key.crouch",
+    "verb": "Crouch (a tap; toggle or hold in settings)",
     "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
     "key": "C",
     "pad": "B",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.6.6; prototype player.js",
+    "src": "verb book (CONTROLS-1): on foot; GTA VI, TLOU2; C in KCD2",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "crouch",
+     "hide"
+    ]
    },
    {
-    "id": "key.front_up",
-    "verb": "Front up",
+    "id": "key.grab",
+    "verb": "Grab: collar or arm (a runner within 1 m)",
     "context": "foot",
-    "key": "Q",
-    "pad": "in the manners pick: right bumper (RB, held), then the right stick",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.6.4; prototype player.js",
-    "chosen": false,
-    "named_in_blueprint": false,
-    "chosen_note": "the pad takes it through the manners pick to free LB for held use"
-   },
-   {
-    "id": "key.manners",
-    "verb": "Street manners (a nod, a greeting, a hard look, a shove, 'Oi!')",
-    "context": "foot",
-    "key": "M, then pick with the mouse or stick",
-    "pad": "right bumper (RB, held), pick with the right stick",
-    "hold": true,
-    "toggle_alternative": true,
-    "rebindable": true,
-    "src": "1.4.7, 6.6",
-    "named_in_blueprint": true,
-    "chosen_note": "the pad button and the keyboard pick are chosen; the blueprint says 'sit on one key (M), picked by the stick'",
-    "chosen": false
-   },
-   {
-    "id": "key.sit",
-    "verb": "Sit, lean or light a cigarette",
-    "context": "foot",
-    "key": "B",
-    "pad": "D-pad down",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.1.7, 6.6 (B sit)",
-    "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
-   },
-   {
-    "id": "key.watch",
-    "verb": "Look at your watch",
-    "context": "foot",
-    "key": "N",
-    "pad": "D-pad right",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "6.1.5, 6.6 (N watch)",
-    "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
-   },
-   {
-    "id": "key.stone",
-    "verb": "Throw a stone",
-    "context": "foot",
-    "key": "O",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "F",
     "pad": "Y",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.4.8, 6.6 (O stone)",
+    "src": "verb book (CONTROLS-1): on foot and fist fight; RDR2; fix 3",
     "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
+    "chosen": false,
+    "verbs": [
+     "grab",
+     "chase"
+    ]
    },
    {
-    "id": "key.torch",
-    "verb": "Torch on or off",
+    "id": "key.strike",
+    "verb": "Strike: a jab; at a thing, break it",
     "context": "foot",
-    "key": "I",
-    "pad": "D-pad left",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "left mouse",
+    "pad": "X",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.6.12, 6.6 (I torch)",
+    "src": "verb book (CONTROLS-1): fist fight; Sleeping Dogs",
     "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
+    "chosen": false,
+    "verbs": [
+     "strike",
+     "break"
+    ]
    },
    {
-    "id": "key.map",
-    "verb": "The paper map",
+    "id": "key.strike_heavy",
+    "verb": "Strike, held: a heavy blow",
     "context": "foot",
-    "key": "Comma",
-    "pad": "right stick press (R3)",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "left mouse (held)",
+    "pad": "X (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "RT (keys middle mouse): the heavy without the hold",
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "strike"
+    ]
+   },
+   {
+    "id": "key.weapon_draw",
+    "verb": "Draw the weapon or gun picked in the hands pick (it cannot be undrawn unseen)",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "Q",
+    "pad": "LT, hands empty",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.3, 6.6 (Comma map)",
+    "src": "verb book (CONTROLS-1): weapon and gun; holster key (RDR2, GTA VI)",
     "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
+    "chosen": false,
+    "verbs": [
+     "weapon",
+     "shoot"
+    ]
    },
    {
-    "id": "key.reading",
-    "verb": "Tom's reading",
+    "id": "key.hands",
+    "verb": "Hands: drop a thing, put a weapon away (offered first), pick what LT draws, scarf, hat; then pick",
     "context": "foot",
-    "key": "Full stop",
-    "pad": "D-pad up",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "X, then pick",
+    "pad": "D-pad right, then pick",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.2.5, 6.6 (Full stop reading)",
+    "src": "verb book (CONTROLS-1): on foot; KCD2, RDR2 items",
     "named_in_blueprint": true,
-    "chosen_note": "pad button chosen; a tap, no longer a hold, so it cannot clash with the Ledger's View tap",
-    "chosen": false
+    "chosen": false,
+    "verbs": [
+     "drop",
+     "weapon",
+     "shoot",
+     "coat"
+    ]
+   },
+   {
+    "id": "key.pick",
+    "verb": "The pick: held, it shows while held; tapped, it stays until a choice or B",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "key": "Tab",
+    "pad": "LB",
+    "hold": false,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): the pick; RDR2",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "pick",
+     "manners",
+     "order",
+     "talk-threaten",
+     "talk-ask",
+     "talk-offer",
+     "talk-claim",
+     "yield",
+     "force",
+     "search",
+     "drag",
+     "lift",
+     "coat",
+     "smoke",
+     "wait",
+     "torch",
+     "finish"
+    ],
+    "hint_names": [
+     "Manners"
+    ]
    },
    {
     "id": "key.ledger",
     "verb": "The Ledger",
     "context": "foot",
     "key": "L",
-    "pad": "View (tap)",
+    "pad": "D-pad up",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.2; prototype player.js (L opens the Ledger)",
-    "chosen_note": "6.6 does not name the Ledger key; L is the prototype's",
+    "src": "verb book (CONTROLS-1): on foot; GTA's phone",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "read"
+    ],
+    "hint_names": [
+     "Ledger"
+    ]
    },
    {
-    "id": "key.weapon_draw",
-    "verb": "Draw a weapon from under the coat",
+    "id": "key.reading",
+    "verb": "Frank's reading",
     "context": "foot",
-    "key": "Semicolon (held)",
-    "pad": "left trigger (LT, held)",
+    "key": "Full stop",
+    "pad": "in the Ledger (D-pad up opens it)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot (6.2.5)",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "read"
+    ]
+   },
+   {
+    "id": "key.sit",
+    "verb": "Sit, lean or stand about",
+    "context": "foot",
+    "key": "B",
+    "pad": "D-pad down",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "sit"
+    ]
+   },
+   {
+    "id": "key.smoke",
+    "verb": "Smoke (light a cigarette)",
+    "context": "foot",
+    "key": "B (held)",
+    "pad": "D-pad down (held)",
     "hold": true,
     "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
     "rebindable": true,
-    "src": "1.3.6, 1.3.10, 6.6",
+    "src": "verb book (CONTROLS-1): on foot",
     "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
-   },
-   {
-    "id": "key.take_fare",
-    "verb": "Take the fare",
-    "context": "foot",
-    "key": "Y",
-    "pad": "the prompt on the use button (A)",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "prototype player.js, main.js",
-    "chosen_note": "not named in the blueprint; the pad takes the fare through the use prompt so D-pad up serves Tom's reading",
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "smoke"
+    ]
    },
    {
     "id": "key.wait",
-    "verb": "Wait",
+    "verb": "Wait, sitting (it offers 'wait until' the times that matter)",
+    "context": "foot",
+    "key": "B (held, sitting)",
+    "pad": "D-pad down (held, sitting)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot (7.11)",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "wait"
+    ],
+    "hint_names": [
+     "Wait"
+    ]
+   },
+   {
+    "id": "key.watch",
+    "verb": "Look at the watch",
     "context": "foot",
     "key": "T",
-    "pad": "X",
+    "pad": "D-pad left",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "7.11 (waiting is a key that offers 'wait until')",
-    "chosen": true,
-    "chosen_note": "key and button chosen: T and X were the prototype's second-thing keys, which the one use key replaces",
-    "named_in_blueprint": false
+    "src": "verb book (CONTROLS-1): on foot (6.1.5)",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "watch"
+    ],
+    "hint_names": [
+     "Watch"
+    ]
+   },
+   {
+    "id": "key.torch",
+    "verb": "Torch on or off",
+    "context": "foot",
+    "key": "V",
+    "pad": "D-pad left (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot; KCD2's held D-pad torch",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "torch"
+    ]
+   },
+   {
+    "id": "key.map",
+    "verb": "The paper map",
+    "context": "foot",
+    "key": "M",
+    "pad": "View (the touchpad or Create on a DualSense)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot; GTA VI, KCD2",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "map"
+    ],
+    "hint_names": [
+     "Map"
+    ]
    },
    {
     "id": "key.report_line",
@@ -3086,9 +3299,372 @@
     "toggle_alternative": false,
     "rebindable": true,
     "src": "3.6.7 (a key or the pause menu)",
+    "named_in_blueprint": false,
     "chosen": true,
-    "chosen_note": "key chosen",
-    "named_in_blueprint": false
+    "chosen_note": "not in the controls proposal; kept as chosen on 24 Nov",
+    "verbs": []
+   },
+   {
+    "id": "key.fight_heavy",
+    "verb": "A heavy without the hold (hands empty)",
+    "context": "fight",
+    "key": "middle mouse",
+    "pad": "RT, hands empty",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; GTA V's R2 (keys none)",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "strike"
+    ]
+   },
+   {
+    "id": "key.fight_kick",
+    "verb": "Kick; on a man down, the boot",
+    "context": "fight",
+    "key": "S and middle mouse",
+    "pad": "RT with the left stick back",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; fix 4",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "strike"
+    ]
+   },
+   {
+    "id": "key.fight_height",
+    "verb": "Height at the press (the man faced is struck): back the body, toward his weapon side the arm, else the head",
+    "context": "fight",
+    "key": "W A S D at the press",
+    "pad": "left stick at the press",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; fix 4",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "strike",
+     "weapon"
+    ]
+   },
+   {
+    "id": "key.fight_guard",
+    "verb": "Guard",
+    "context": "fight",
+    "key": "right mouse (held)",
+    "pad": "RB (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; Yakuza, KCD2",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "guard"
+    ]
+   },
+   {
+    "id": "key.fight_slip",
+    "verb": "Slip",
+    "context": "fight",
+    "key": "Space and a direction",
+    "pad": "RB and a direction tap",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; KCD2, GTA V dodge",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "guard"
+    ]
+   },
+   {
+    "id": "key.fight_counter",
+    "verb": "Counter: a strike within 0.45 s of a guard or slip; in that window the counter wins, guarding or not",
+    "context": "fight",
+    "key": "left mouse within 0.45 s of a guard",
+    "pad": "X within 0.45 s of a guard",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; KCD2's riposte; fix 10",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "counter"
+    ]
+   },
+   {
+    "id": "key.fight_pull",
+    "verb": "Pull a blow: a strike while guarding, outside the counter window",
+    "context": "fight",
+    "key": "left mouse with right mouse held",
+    "pad": "X with RB held",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; CS-02; fix 10",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "pull"
+    ]
+   },
+   {
+    "id": "key.fight_from_grab",
+    "verb": "From a grab: shove, throw down, pin, disarm, choke, the street",
+    "context": "fight",
+    "key": "F and a direction",
+    "pad": "Y and a direction",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; RDR2",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "grab",
+     "street"
+    ]
+   },
+   {
+    "id": "key.fight_back_off",
+    "verb": "Back off, facing him",
+    "context": "fight",
+    "key": "S",
+    "pad": "left stick away, facing him",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; fix 6",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "flee"
+    ]
+   },
+   {
+    "id": "key.fight_finish",
+    "verb": "Finish a man down (asked twice): strike or kick held 2 s",
+    "context": "fight",
+    "key": "left mouse, or S and middle mouse, held 2 s",
+    "pad": "X, or RT with the left stick back, held 2 s",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): fist fight; CS-14",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "finish"
+    ]
+   },
+   {
+    "id": "key.aim",
+    "verb": "Aim what is in hand: a gun to fire, else a throw; let go, a gun stays out held low, shown (a short press shows it)",
+    "context": "in_hand",
+    "key": "right mouse (held), a gun in hand",
+    "pad": "LT (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): weapon and gun; all six references",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "shoot",
+     "throw"
+    ]
+   },
+   {
+    "id": "key.fire",
+    "verb": "Fire (RT up to 0.1 s before LT is a snap shot)",
+    "context": "in_hand",
+    "key": "left mouse, aiming",
+    "pad": "RT, aiming a gun",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): weapon and gun; RDR2, GTA",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "shoot"
+    ]
+   },
+   {
+    "id": "key.throw",
+    "verb": "Throw the thing in hand (never a gun)",
+    "context": "in_hand",
+    "key": "G",
+    "pad": "RT, aiming a thing",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): on foot (fix 1); G: KCD2, GTA V",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "throw"
+    ]
+   },
+   {
+    "id": "key.swing",
+    "verb": "Swing the weapon in hand; a gun coshes",
+    "context": "in_hand",
+    "key": "left mouse, not aiming",
+    "pad": "X",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): weapon and gun; CS-06",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "weapon",
+     "shoot"
+    ]
+   },
+   {
+    "id": "key.thrust",
+    "verb": "Thrust with the weapon in hand (the stick back: low)",
+    "context": "in_hand",
+    "key": "middle mouse, or left mouse held",
+    "pad": "RT, not aiming, a weapon in hand; or X held",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): weapon and gun; CS-02; fix 1",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "weapon"
+    ]
+   },
+   {
+    "id": "key.reload",
+    "verb": "Reload a round (each press a round; stoppable)",
+    "context": "in_hand",
+    "key": "R",
+    "pad": "RT, not aiming, a gun in hand",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): weapon and gun; TLOU2's press; R in GTA V, RDR2",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "reload"
+    ]
+   },
+   {
+    "id": "key.put_away",
+    "verb": "Put the weapon or gun away",
+    "context": "in_hand",
+    "key": "Q again, or X then pick",
+    "pad": "D-pad right, then pick (put away offered first)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): weapon and gun",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "weapon",
+     "shoot"
+    ]
+   },
+   {
+    "id": "key.speak_aiming",
+    "verb": "Aiming: speech on the pick's list, the aim held still (a hold-up)",
+    "context": "in_hand",
+    "key": "Tab, then a number",
+    "pad": "LB tapped, then D-pad up and down, A says",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): the pick; fix 7",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "talk-threaten",
+     "talk-ask",
+     "talk-offer",
+     "talk-claim",
+     "order"
+    ]
+   },
+   {
+    "id": "key.pick_ring",
+    "verb": "An act on the ring: manners on foot (nod, greet, hard look, shove, 'Oi!'); in a fight, speech (threaten, demand, offer, bluff, name himself, call his men, yield, beg)",
+    "context": "pick",
+    "key": "a mouse flick",
+    "pad": "a right-stick flick",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): the pick",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "manners",
+     "yield",
+     "talk-threaten",
+     "talk-ask",
+     "talk-offer",
+     "talk-claim",
+     "order"
+    ]
+   },
+   {
+    "id": "key.pick_list",
+    "verb": "Step the list and give the choice to the man or place faced: held acts that fit, finishing a man down (asked twice), orders",
+    "context": "pick",
+    "key": "a number key",
+    "pad": "D-pad up and down, then A",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): the pick; fixes 5 and 6",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "order",
+     "force",
+     "search",
+     "drag",
+     "lift",
+     "coat",
+     "smoke",
+     "wait",
+     "torch",
+     "finish"
+    ]
+   },
+   {
+    "id": "key.pick_close",
+    "verb": "Close the pick",
+    "context": "pick",
+    "key": "Tab again, or Backspace",
+    "pad": "B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): the pick",
+    "named_in_blueprint": false,
+    "chosen": true,
+    "chosen_note": "the proposal gives B on the pad; the keys are chosen to match Back elsewhere (Backspace) and the opening key",
+    "verbs": [
+     "pick"
+    ]
    },
    {
     "id": "key.car_steer",
@@ -3099,89 +3675,151 @@
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.2.1; prototype player.js",
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "drive"
+    ]
    },
    {
     "id": "key.car_accelerate",
-    "verb": "Accelerate",
+    "verb": "Drive",
     "context": "car",
     "key": "W",
-    "pad": "right trigger (RT)",
+    "pad": "RT",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.2.1; prototype main.js",
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "drive"
+    ]
    },
    {
     "id": "key.car_brake",
     "verb": "Brake and reverse",
     "context": "car",
     "key": "S",
-    "pad": "left trigger (LT)",
+    "pad": "LT",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.2.1; prototype main.js",
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "drive"
+    ]
    },
    {
     "id": "key.car_handbrake",
     "verb": "Handbrake",
     "context": "car",
     "key": "Space",
-    "pad": "A",
+    "pad": "B",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "1.2.1; prototype main.js",
+    "src": "verb book (CONTROLS-1): car; Sleeping Dogs, GTA V's Space",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.car_out",
-    "verb": "Get out",
-    "context": "car",
-    "key": "E",
-    "pad": "Y",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.2.3; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "drive"
+    ]
    },
    {
     "id": "key.car_horn",
     "verb": "Horn (held)",
     "context": "car",
     "key": "H",
-    "pad": "left stick press (L3)",
+    "pad": "left stick click (LS / L3)",
     "hold": true,
     "toggle_alternative": false,
+    "tap_route": "a tap toots; a long blast needs the hold",
     "rebindable": true,
-    "src": "1.2.11 (H)",
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI",
     "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
+    "chosen": false,
+    "verbs": [
+     "horn"
+    ]
+   },
+   {
+    "id": "key.car_out",
+    "verb": "Get out",
+    "context": "car",
+    "key": "F",
+    "pad": "Y",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): car; every GTA",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "getin"
+    ]
    },
    {
     "id": "key.car_rear",
-    "verb": "Look out of the rear window",
+    "verb": "Look behind (the rear window)",
     "context": "car",
-    "key": "B (held)",
-    "pad": "left bumper (LB, held)",
+    "key": "C (held)",
+    "pad": "right stick click (RS / R3), a toggle",
     "hold": true,
     "toggle_alternative": true,
     "rebindable": true,
-    "src": "1.2.6 (B held)",
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI; fix 10",
     "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
+    "chosen": false,
+    "verbs": [
+     "lookbehind"
+    ]
+   },
+   {
+    "id": "key.car_fare",
+    "verb": "A fare's lines: pick and say",
+    "context": "car",
+    "key": "Up, Down, Enter",
+    "pad": "right stick picks, A says",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): car; fix 8",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ]
+   },
+   {
+    "id": "key.car_pick",
+    "verb": "The pick while driving: the right stick steps its list, A gives",
+    "context": "car",
+    "key": "Tab, then a number",
+    "pad": "LB, then the right stick, A gives",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): the pick",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "pick",
+     "order"
+    ]
    },
    {
     "id": "key.car_way",
@@ -3192,262 +3830,248 @@
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.9 (R)",
-    "named_in_blueprint": true,
-    "chosen_note": "pad button chosen",
-    "chosen": false
-   },
-   {
-    "id": "key.car_fare",
-    "verb": "Take the fare",
-    "context": "car",
-    "key": "Y",
-    "pad": "D-pad up",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "prototype player.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_light",
-    "verb": "Light blow",
-    "context": "fight",
-    "key": "J",
-    "pad": "X",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.3.1; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_heavy",
-    "verb": "Heavy blow",
-    "context": "fight",
-    "key": "U",
-    "pad": "Y",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.3.1; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_guard",
-    "verb": "Guard (held)",
-    "context": "fight",
-    "key": "K",
-    "pad": "B (held)",
-    "hold": true,
-    "toggle_alternative": true,
-    "rebindable": true,
-    "src": "1.3.2; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_dodge",
-    "verb": "Step away",
-    "context": "fight",
-    "key": "Space",
-    "pad": "A",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.3.2; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_grab",
-    "verb": "Grab what is to hand",
-    "context": "fight",
-    "key": "G",
-    "pad": "right bumper (RB)",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.3.6; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_step_up",
-    "verb": "Step it up",
-    "context": "fight",
-    "key": "R",
-    "pad": "left bumper (LB)",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.3.4; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_back_down",
-    "verb": "Back down",
-    "context": "fight",
-    "key": "X",
-    "pad": "D-pad down",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.3.4; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.fight_finish",
-    "verb": "Finish it",
-    "context": "fight",
-    "key": "V",
-    "pad": "right stick press (R3)",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "1.3.9; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
+    "src": "6.9 (Pauline repeats the way on R)",
+    "named_in_blueprint": false,
+    "chosen": true,
+    "chosen_note": "not in the controls proposal; kept as chosen on 24 Nov, both free in the car",
+    "verbs": [],
+    "hint_names": [
+     "Way"
+    ]
    },
    {
     "id": "key.talk_suggested",
-    "verb": "Suggested lines",
+    "verb": "Suggested lines and the act menu",
     "context": "talk",
     "key": "Tab",
-    "pad": "Y (shown at once on a pad)",
+    "pad": "shown at once",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "3.6.8, 6.7, 6.6 (Tab)",
+    "src": "verb book (CONTROLS-1): talk; ruling 1 Oct",
     "named_in_blueprint": true,
-    "chosen": false
+    "chosen": false,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ]
    },
    {
     "id": "key.talk_choose",
-    "verb": "Choose a line",
+    "verb": "Move among the lines and acts",
     "context": "talk",
-    "key": "Up, Down, or the number keys 1 to 9 when suggestions are shown and the box is not focused",
-    "pad": "D-pad up and down",
+    "key": "Up, Down, or the number keys 1 to 9 when the box is not focused",
+    "pad": "D-pad",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.7; prototype ui.js",
+    "src": "verb book (CONTROLS-1): talk",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ]
    },
    {
     "id": "key.talk_say",
-    "verb": "Say it",
+    "verb": "Say it, or open the act's builder",
     "context": "talk",
     "key": "Enter",
     "pad": "A",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.7; prototype ui.js",
+    "src": "verb book (CONTROLS-1): talk",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave",
+     "send",
+     "give",
+     "give-thing",
+     "show"
+    ]
    },
    {
     "id": "key.talk_leave",
-    "verb": "Leave",
+    "verb": "Step back, then to Leave",
     "context": "talk",
-    "key": "Backspace",
+    "key": "Backspace (on an empty box)",
     "pad": "B",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.7 (Leave is always offered)",
-    "chosen_note": "Esc pauses everywhere (6.4, AX-10), so Leave is Backspace; pad B",
+    "src": "verb book (CONTROLS-1): talk; KCD2 talk",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": [
+     "talk-leave"
+    ]
+   },
+   {
+    "id": "key.talk_type",
+    "verb": "Type a line",
+    "context": "talk",
+    "key": "type",
+    "pad": "Y (the on-screen keyboard)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): talk",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ]
+   },
+   {
+    "id": "key.talk_repeat",
+    "verb": "Say that again (no act; nobody hears it)",
+    "context": "talk",
+    "key": "F2",
+    "pad": "X",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): talk (6.7 follow-up 2)",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
+   },
+   {
+    "id": "key.talk_turn",
+    "verb": "Turn between lines, acts and the talk heard",
+    "context": "talk",
+    "key": "Page Up, Page Down",
+    "pad": "LB, RB",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): talk",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
    },
    {
     "id": "key.talk_report",
     "verb": "Report this line",
     "context": "talk",
     "key": "F9",
-    "pad": "right stick press (R3)",
+    "pad": "right stick click (RS / R3)",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
     "src": "3.6.7",
-    "chosen": true,
-    "chosen_note": "keys chosen",
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.ledger_close",
-    "verb": "Close the Ledger",
-    "context": "ledger",
-    "key": "L (the key that opened it) or Backspace",
-    "pad": "View or B",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": true,
-    "src": "6.2; prototype main.js",
-    "chosen": false,
     "named_in_blueprint": false,
-    "chosen_note": "Esc is the pause key everywhere, so it does not close the Ledger"
+    "chosen": true,
+    "chosen_note": "not in the controls proposal; kept as chosen on 24 Nov",
+    "verbs": []
    },
    {
     "id": "key.ledger_part",
-    "verb": "Change part (People, Day book, Open)",
+    "verb": "Turn the pages (People, Day book, Open)",
     "context": "ledger",
     "key": "Q and E",
     "pad": "LB and RB",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.2; prototype main.js",
+    "src": "verb book (CONTROLS-1): Ledger",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": []
+   },
+   {
+    "id": "key.ledger_find",
+    "verb": "Find",
+    "context": "ledger",
+    "key": "F",
+    "pad": "X",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): Ledger",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
+   },
+   {
+    "id": "key.ledger_close",
+    "verb": "Close the Ledger",
+    "context": "ledger",
+    "key": "L (or Backspace)",
+    "pad": "D-pad up or B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): Ledger",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
    },
    {
     "id": "key.ledger_move",
     "verb": "Move along the lines",
     "context": "ledger",
     "key": "Up, Down, Left, Right",
-    "pad": "D-pad",
+    "pad": "left stick",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.2; prototype main.js",
-    "chosen": false,
-    "named_in_blueprint": false
+    "src": "Ledger v2 L5",
+    "named_in_blueprint": false,
+    "chosen": true,
+    "chosen_note": "the proposal does not say; D-pad up closes the Ledger, so the lines move on the left stick",
+    "verbs": []
    },
    {
     "id": "key.map_close",
     "verb": "Put the map away",
     "context": "map",
-    "key": "Comma (the key that opened it) or Backspace",
-    "pad": "R3 or B",
+    "key": "M (or Backspace)",
+    "pad": "View or B",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.3",
-    "chosen_note": "Esc is the pause key everywhere",
-    "chosen": false,
-    "named_in_blueprint": false
-   },
-   {
-    "id": "key.pause",
-    "verb": "Pause",
-    "context": "all",
-    "key": "Esc",
-    "pad": "Menu",
-    "hold": false,
-    "toggle_alternative": false,
-    "rebindable": false,
-    "src": "6.4 (Esc pauses everywhere)",
+    "src": "verb book (CONTROLS-1): on foot",
     "named_in_blueprint": true,
     "chosen": false,
-    "chosen_note": "Esc pauses everywhere, including talk, Ledger, map, car and fights; the only fixed key"
+    "verbs": []
    },
    {
     "id": "key.menu_move",
@@ -3459,21 +4083,23 @@
     "toggle_alternative": false,
     "rebindable": true,
     "src": "6.4, AX-06",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": []
    },
    {
     "id": "key.menu_select",
     "verb": "Choose",
     "context": "menu",
-    "key": "Enter or Space (or click)",
+    "key": "Enter (or Space, or a click)",
     "pad": "A",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
-    "src": "6.4, AX-06",
+    "src": "verb book (CONTROLS-1): menus",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false
+    "verbs": []
    },
    {
     "id": "key.menu_back",
@@ -3484,10 +4110,38 @@
     "hold": false,
     "toggle_alternative": false,
     "rebindable": false,
-    "src": "AX-06",
+    "src": "verb book (CONTROLS-1): menus",
+    "named_in_blueprint": true,
     "chosen": false,
-    "named_in_blueprint": false,
-    "chosen_note": "Esc always opens the pause menu; inside it, Esc resumes"
+    "verbs": []
+   },
+   {
+    "id": "key.menu_tabs",
+    "verb": "Change tab",
+    "context": "menu",
+    "key": "Q and E",
+    "pad": "LB and RB",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "src": "verb book (CONTROLS-1): menus",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
+   },
+   {
+    "id": "key.pause",
+    "verb": "Pause",
+    "context": "all",
+    "key": "Esc",
+    "pad": "Menu",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": false,
+    "src": "verb book (CONTROLS-1): on foot; 6.4, AX-10",
+    "named_in_blueprint": true,
+    "chosen": false,
+    "verbs": []
    }
   ]
  },
@@ -3913,7 +4567,7 @@
     "trigger": "Ron hands over the coat and envelope",
     "speaker": "ron",
     "line": "If you go tonight, boss, wear that. In the dark nobody looks twice at a coat.",
-    "key_text": "{Coat} puts the coat on or takes it off: in the dark it makes you harder to recognise.",
+    "key_text": "Hold {Coat} at the peg to put the coat on or take it off: in the dark it makes you harder to recognise.",
     "at_once": true,
     "hesitate_s": 0,
     "stale_s": null,
@@ -4054,7 +4708,7 @@
     "trigger": "first time an appointment is hours away",
     "speaker": null,
     "line": null,
-    "key_text": "{Wait} waits, and offers the times that matter.",
+    "key_text": "Sitting, hold {Wait} to wait: it offers the times that matter.",
     "at_once": false,
     "hesitate_s": 20,
     "stale_s": 30,
@@ -4202,7 +4856,7 @@
   },
   "labels": {
    "typing_hint": "Tab: suggested lines",
-   "pad_hint": "Y: suggested lines",
+   "pad_hint": "Y: keyboard",
    "leave_hint": "Backspace: leave"
   },
   "typing_never_moves_tom": true,

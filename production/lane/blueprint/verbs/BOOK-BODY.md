@@ -4,7 +4,7 @@
 ### walk, run, walk slowly, turn (stage 1 core)
 
 - Id: walk. Stage 1. Status: designed. Source: 1.1.1, FIT-G4.
-- Input: pad left stick (light touch slow; click to run); keys WASD, Shift run, Z slow; talk: none (never by talk: typing never moves Frank).
+- Input: pad left stick (a light touch walks slowly); a left stick click toggles running; keys W A S D; Shift held runs; Z held walks slowly; talk: none (never by talk: typing never moves Frank).
 - Takes: a place. Needs: on foot, not held.
 - Animation family: locomotion (Epic samples or Mixamo locomotion set; Unreal band cheap).
 - On screen: footsteps at their reach; heads turn at run.
@@ -13,7 +13,7 @@
 ### crouch (stage 1 core)
 
 - Id: crouch. Stage 1. Status: designed. Source: 1.1.1, 1.1.5, CS-12.
-- Input: pad B (tap; toggle or hold in settings); keys C; talk: none.
+- Input: pad B (a tap; toggle or hold in settings); B does nothing else; keys C; talk: none.
 - Takes: none. Needs: on foot.
 - Animation family: locomotion (crouch set) (Epic samples or Mixamo locomotion set; Unreal band cheap).
 - On screen: lower stance; footsteps halved.
@@ -40,7 +40,7 @@
 ### smoke (light a cigarette) (stage 1 core)
 
 - Id: smoke. Stage 1. Status: designed. Source: 1.1.7, 1.4.2; canon allows tobacco.
-- Input: pad D-pad down held; keys B held; talk: none.
+- Input: pad D-pad down held; or the pick (LB tapped, then the act); keys B held; or Tab, then its number; talk: none.
 - Takes: a thing: cigarettes and matches or lighter. Needs: holds cigarettes; not driving fast.
 - Animation family: idle set (smoke) with prop swap (authored one-body clip (generated candidate, cost cheap); Unreal band cheap).
 - On screen: a light point visible far in the dark.
@@ -49,11 +49,20 @@
 ### wait or sleep (let time pass; 'wait until' a known appointment; sleep is a skip, never a need) (stage 1 core)
 
 - Id: wait. Stage 1. Status: designed. Source: 1.1.7, 1.6.5, 7.11 (waiting and the sleep skip; found missing by the premise pass), 1.2.8 (no free skip).
-- Input: pad hold D-pad down while sitting; keys hold B while sitting; talk: 'I'll wait' to a crewman is an order.
+- Input: pad hold D-pad down while sitting; or the pick (LB tapped, then the act); keys hold B while sitting; or Tab, then its number; talk: 'I'll wait' to a crewman is an order.
 - Takes: none. Needs: not in a chase or fight; nobody about to act on him.
 - Animation family: idle set (as sit; Unreal band none).
 - On screen: the clock runs at 120 s a game hour; nothing skipped except his own driver's ride.
 - Writes (law 1): deed none; facts his place over the span. Seen or heard by: as sit.
+
+### look at the watch
+
+- Id: watch. Stage 1. Status: designed. Source: 6.1.5; CONTROLS-PROPOSAL-2026-12-07 (KCD2's held D-pad torch beside it); CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad D-pad left (held, the torch); keys T; talk: asking the time is a question in talk.
+- Takes: none (his watch). Needs: always open.
+- Animation family: gesture set (raises the wrist) (authored one-body; Unreal band cheap).
+- On screen: the hour shows for 2 s; there is no screen clock.
+- Writes (law 1): deed none; facts none. Seen or heard by: anyone facing (a man looking at his watch).
 
 ### hide (keep out of sight) (stage 1 core)
 
@@ -76,7 +85,7 @@
 ### run off, back off (stage 1 core)
 
 - Id: flee. Stage 1. Status: designed. Source: 1.5.1, 1.3.9, CS-30.
-- Input: pad left stick away; B (back off) in a fight; keys S away; back-off key; talk: 'Leave' ends talk and is always offered.
+- Input: pad left stick away; in a fight, left stick away while facing him backs off; keys S away; in a fight, S backs off facing him; talk: 'Leave' ends talk and is always offered.
 - Takes: none. Needs: always open.
 - Animation family: locomotion (Epic samples or Mixamo locomotion set; Unreal band cheap).
 - On screen: chase with no timer; lost at 7 s unseen.
@@ -85,7 +94,7 @@
 ### chase a runner, collar him (stage 1 core)
 
 - Id: chase. Stage 1. Status: designed. Source: 1.5.2.
-- Input: pad run after; X held within 1 m collars; keys run after; strike key held collars; talk: 'Oi!' (manners) stops him 2 s.
+- Input: pad run after; Y within 1 m collars (a grab); keys run after; F within 1 m collars; talk: 'Oi!' (manners) stops him 2 s.
 - Takes: a person. Needs: within 1 m from behind for the collar.
 - Animation family: locomotion plus collar grab (two-body light) (EP plus KIM collar; Unreal band medium).
 - On screen: hand on collar, then talk or rungs.
@@ -94,10 +103,19 @@
 
 ## Manners and signals
 
+### the pick (one menu for manners, speech in a fight, orders and every held act by a tap)
+
+- Id: pick. Stage 1. Status: designed (built with stage 1's manners and orders, which it carries; holds as taps reach every held act through it). Source: CONTROLS-PROPOSAL-2026-12-07 (the pick; fixes 5 to 7); RDR2's hold-then-pick; AX-05; 1.4.7, 1.7.1, CS-10; CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad LB: held, it shows while held; tapped, it stays until a choice or B; a right-stick flick does an act on its ring (manners on foot; speech in a fight); D-pad up and down step its list and A gives the choice to the man or place faced; aiming, a tap puts speech on the list, the aim held still; driving, the right stick steps the list; keys Tab, held or tapped as on the pad; a mouse flick does a ring act; a number key gives a line of the list; Tab again or Backspace closes it; talk: none (the acts it gives are their own rows).
+- Takes: the man or place faced. Needs: on foot, in a fight, aiming or driving; it lists only the acts that fit the moment.
+- Animation family: none (a menu; each act it gives has its own family) (none; Unreal band none).
+- On screen: its ring and list shown; only acts that fit.
+- Writes (law 1): deed none (each act it gives writes its own); facts none. Seen or heard by: nobody (each act it gives is seen by its own row).
+
 ### nod, greet, hard look, shove, call ('Oi!') (stage 1 core)
 
 - Id: manners. Stage 1. Status: designed. Source: 1.4.7.
-- Input: pad LB then right stick pick; keys M then mouse or keys pick; talk: the same five as written lines are small talk or threats in talk.
+- Input: pad the pick (LB, held or tapped), then a right-stick flick on its ring; keys Tab, then a mouse flick; talk: the same five as written lines are small talk or threats in talk.
 - Takes: a person. Needs: a person within reach of sight (shove: 1 m).
 - Animation family: gesture set (one body; shove two-body light) (authored gesture set; shove KIM; Unreal band cheap).
 - On screen: answered in body or voice within 1 s.
@@ -106,7 +124,7 @@
 ### sound the horn (stage 1 core)
 
 - Id: horn. Stage 1. Status: designed. Source: 1.2.11.
-- Input: pad press left stick while driving; keys H; talk: none.
+- Input: pad left stick click while driving; keys H; talk: none.
 - Takes: none (draws a person waiting within 15 m). Needs: in a vehicle with a horn.
 - Animation family: none (car sound) (none; Unreal band none).
 - On screen: a noise about 60 m by day.
@@ -118,7 +136,7 @@
 ### question about a person, place, deed or thing; an ask for a thing or an act (a favour, an outing or walking out by 3.2.8, an appointment by 2b.12) (stage 1 core)
 
 - Id: talk-ask. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight (demand), the pick's ring; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -127,7 +145,7 @@
 ### agree, yes (stage 1 core)
 
 - Id: talk-agree. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -136,7 +154,7 @@
 ### refuse, no (stage 1 core)
 
 - Id: talk-refuse. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -145,7 +163,7 @@
 ### offer money he carries, for a thing or an act (stage 1 core)
 
 - Id: talk-offer. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight (offer), the pick's ring; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -154,7 +172,7 @@
 ### threaten a deed against a person or thing, unless (stage 1 core)
 
 - Id: talk-threaten. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight (threaten), the pick's ring; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -163,7 +181,7 @@
 ### promise a deed by when (stage 1 core)
 
 - Id: talk-promise. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -172,7 +190,7 @@
 ### claim a person did a deed, is a role or relation, or a place or thing is a kind, state or someone's (true or invented; lie, bluff, rumour) (stage 1 core)
 
 - Id: talk-claim. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight (bluff, name himself), the pick's ring; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -181,7 +199,7 @@
 ### insult (stage 1 core)
 
 - Id: talk-insult. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -190,7 +208,7 @@
 ### small talk (stage 1 core)
 
 - Id: talk-smalltalk. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; keys Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -199,7 +217,7 @@
 ### leave (always offered; walking or driving off is the leave act) (stage 1 core)
 
 - Id: talk-leave. Stage 1. Status: designed. Source: 6.7, 3.6.6, RT-14, R20.
-- Input: pad suggested lines shown at once; act menu entry opens the builder; keys Tab for suggested lines, or type; talk: typed line read into this one act by RT-14.
+- Input: pad B steps back, then to Leave; or walk or drive away; keys Backspace on an empty box; or walk or drive away; talk: typed line read into this one act by RT-14.
 - Takes: a person present (plus the act's nouns: person, place, deed, thing Frank holds). Needs: in talk; 'fits the moment' by the same conditions a typed line is read.
 - Animation family: talk set (face and gesture by act) (FACE plus gesture set (5.2.3); Unreal band medium).
 - On screen: answer in character; Ledger line where state changes.
@@ -217,7 +235,7 @@
 ### order a man at his side (with me, wait here, watch that, fetch him, take this there, drive, lean on him) (stage 1 core)
 
 - Id: order. Stage 1. Status: designed. Source: 1.7.1, 1.7.4.
-- Input: pad LB held then D-pad (digit), then target; keys digit key then target; talk: said in talk ('Wait here') is the same order.
+- Input: pad the pick (LB): D-pad up and down step to the order, A gives it to the man or place faced; driving, the right stick steps it; in a fight, call his men on the pick's ring; keys Tab, then the order's number, given to the man or place faced; talk: said in talk ('Wait here') is the same order.
 - Takes: a crewman at his side; a target person, place or thing. Needs: a man at his side (from S04 Ron).
 - Animation family: gesture set (point, wave on) (authored gesture; Unreal band cheap).
 - On screen: answered in voice or body within 1 s; a man who cannot says why.
@@ -283,7 +301,7 @@
 ### force (a door, a lock, a car, a safe, a drawer) (stage 1 core)
 
 - Id: force. Stage 1. Status: designed. Source: 1.6.1, 1.2.10, 1.3.5.
-- Input: pad A held with a tool or bare (kicks); keys E held; talk: none.
+- Input: pad A held with a tool or bare (kicks); a short pick where several held acts fit; or the pick (LB tapped, then the act); keys E held; or Tab, then its number; talk: none.
 - Takes: an opening, a container, a vehicle. Needs: a tool the kinds table names, or kicks for a door; about 6 s for a car.
 - Animation family: force set (shoulder, kick, bar) (authored set; kick from fight set; Unreal band medium).
 - On screen: loud at the force reach; marks stay a day.
@@ -292,7 +310,7 @@
 ### search (a container, a room, a vehicle, a person down) (stage 1 core)
 
 - Id: search. Stage 1. Status: designed. Source: 1.6.2, CS-33, N04.
-- Input: pad A held at the container or the body; keys E held; talk: none.
+- Input: pad A held at the container or the body; or the pick (LB tapped, then the act); keys E held; or Tab, then its number; talk: none.
 - Takes: a container, a vehicle, a person down or held. Needs: in reach; times by container (drawer 2 s, desk 4 s, wardrobe 5 s, person 4 s, constable's belt 6 s).
 - Animation family: search set (kneel and go through; drawer rummage) (authored one-body; person searched two-body light (KIM); Unreal band medium).
 - On screen: what is found shows; each thing taken or left.
@@ -310,7 +328,7 @@
 ### drop or put down (anywhere, down a drain, in the water) (stage 1 core)
 
 - Id: drop. Stage 1. Status: designed. Source: 1.6.7, B.1 water place.
-- Input: pad D-pad right then pick the thing; with a weapon drawn, put it away is offered first; keys G then pick (put a drawn weapon away offered first); talk: none.
+- Input: pad D-pad right, then pick the thing; with a weapon drawn, put it away is offered first; keys X, then pick the thing (put a drawn weapon away offered first); talk: none.
 - Takes: a thing he holds; a place (floor, drain, the dock). Needs: holds it.
 - Animation family: put-down set (Epic samples or Mixamo locomotion set; Unreal band cheap).
 - On screen: the thing lies where it fell (water place for the dock).
@@ -337,7 +355,7 @@
 ### drag a person down
 
 - Id: drag. Stage 2. Status: designed. Source: CS-16, 1.6.7.
-- Input: pad A held on a man down, then move; keys E held; talk: none.
+- Input: pad A held on a man down, then move; or the pick (LB tapped, then the act); keys E held; or Tab, then its number; talk: none.
 - Takes: a person down or out. Needs: a man down, out or dead.
 - Animation family: drag set (two-body) (KIM; Unreal band expensive).
 - On screen: 0.9 m/s.
@@ -364,16 +382,25 @@
 ### read a letter, a paper, a timetable, the Ledger (stage 1 core)
 
 - Id: read. Stage 1. Status: designed. Source: 6.10, 6.2.
-- Input: pad D-pad up (Ledger); A on a paper; keys Full stop (reading), E; talk: none.
+- Input: pad D-pad up opens the Ledger (Frank's reading is in it); A on a paper; keys L the Ledger, Full stop the reading; E on a paper; talk: none.
 - Takes: a thing with text; the Ledger. Needs: holds or faces the paper.
 - Animation family: read set (paper held) (authored one-body; Unreal band cheap).
 - On screen: the text shown; facts go to the Ledger.
 - Writes (law 1): deed none; facts held as read (law 1). Seen or heard by: anyone with sight (a man reading is caught as reading).
 
+### look at the paper map
+
+- Id: map. Stage 1. Status: designed. Source: 6.3; CONTROLS-PROPOSAL-2026-12-07 (GTA VI, KCD2); CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad View (the touchpad or Create on a DualSense); keys M; talk: asking the way is a question in talk (6.9).
+- Takes: the paper map. Needs: anywhere; in a live chase or fight it needs a short hold (6.6, stray keys).
+- Animation family: read set (map held) (authored one-body; Unreal band cheap).
+- On screen: a drawn map of the places he has been or been told of; it stops Frank and pauses nothing (6.3).
+- Writes (law 1): deed none; facts none. Seen or heard by: anyone with sight (a man reading a map).
+
 ### switch a torch on or off
 
 - Id: torch. Stage 1. Status: designed. Source: 1.6.12.
-- Input: pad D-pad left; keys I; talk: none.
+- Input: pad D-pad left held; or the pick (LB tapped, then the act); keys V; talk: none.
 - Takes: a thing: torch. Needs: carries a torch (one of two coat things).
 - Animation family: use set (torch held) (authored; Unreal band cheap).
 - On screen: a short cone; he counts as lit at 0.7.
@@ -382,7 +409,7 @@
 ### change the coat (dark coat on, outfits, a scarf up and hat down) (stage 1 core)
 
 - Id: coat. Stage 1. Status: designed. Source: 1.6.6, 1.6.10, 1.4.4, SM-01.
-- Input: pad A held at the peg or wardrobe where the coat hangs; a held scarf or hat by the D-pad right pick; keys one key at the office; talk: none.
+- Input: pad A held at the peg or wardrobe where the coat hangs, or the pick; a scarf or hat in hand by the D-pad right pick; keys E held at the peg or wardrobe; a scarf or hat by X, then pick; talk: none.
 - Takes: a thing: a coat, scarf, hat he holds. Needs: holds the garment; outfit changes where he keeps them.
 - Animation family: coat on and off set (CLO layer change (expensive in Unreal; light in stage 1); Unreal band expensive).
 - On screen: the look changes; a second coat breaks the coat rung.
@@ -391,7 +418,7 @@
 ### lift from or plant into a pocket or bag (one verb, G13, decision 12)
 
 - Id: lift. Stage 2. Status: designed. Source: 1.6.13, G13 (decision 12).
-- Input: pad A held 2 s beside or behind; keys E held; talk: none.
+- Input: pad A held 2 s beside or behind; or the pick (LB tapped, then the act); keys E held; or Tab, then its number; talk: none.
 - Takes: a person in a crowd, queue or caff; the one thing worth taking. Needs: beside or behind; felt by fixed limits.
 - Animation family: pocket set (two-body) (KIM; Unreal band expensive).
 - On screen: his head turns before he feels it.
@@ -400,7 +427,7 @@
 ### break by hand (a window, windscreen, lamp, sign, bulb) (stage 1 core)
 
 - Id: break. Stage 1. Status: designed. Source: 1.6.14, 1.3.5 light.
-- Input: pad X at the thing; keys strike key at the thing; talk: none.
+- Input: pad X at the thing; keys left mouse at the thing; talk: none.
 - Takes: a thing or a surface. Needs: in reach; a thing to strike with or bare.
 - Animation family: strike set on objects (fight set reused; Unreal band cheap).
 - On screen: loud; damage stays until mended.
@@ -436,7 +463,7 @@
 ### throw a thing (a stone to draw a watcher; a thing at a man) (stage 1 core)
 
 - Id: throw. Stage 1. Status: designed. Source: 1.4.8, CS-35, CS-30.
-- Input: pad RT with a thing in hand (never a gun), aimed like a blow; keys right mouse with a thing in hand (never a gun); talk: none.
+- Input: pad with a thing in hand (never a gun): LT held aims, RT throws; keys G with a thing in hand (never a gun); talk: none.
 - Takes: a thing; a place or a person. Needs: holds a throwable thing.
 - Animation family: throw set (EP throw; Unreal band cheap).
 - On screen: a noise at its reach; a hit by weight.
@@ -472,7 +499,7 @@
 ### show a thing or paper to a person (a warrant card, a photograph, a letter, goods, a weapon as menace)
 
 - Id: show. Stage 2. Status: candidate (C02); a gun is shown by the shoot row's short press of LT instead (GUN-CLOSE-1, 7 Dec 2026). Source: RT-14 claim (papers if he asks), 1.3.6 menace shown.
-- Input: pad act menu 'Show him [thing]'; or A held beside a person; keys as pad; talk: claim act with a thing as proof; typed 'look at this'.
+- Input: pad the act menu in talk only: 'Show him [thing]'; keys as pad; talk: claim act with a thing as proof; typed 'look at this'.
 - Takes: a person; a thing he carries. Needs: carries it; the person present and facing.
 - Animation family: hand-held show set (one body), props swapped (authored one-body; Unreal band cheap).
 - On screen: the person looks and answers by what he reads.
@@ -484,7 +511,7 @@
 ### strike (jab tap, heavy hold; kick; the boot on a man down) (stage 1 core)
 
 - Id: strike. Stage 1. Status: designed. Source: 1.3.1, RT2-11.
-- Input: pad X tap or hold; X with stick down kicks; keys left mouse tap or hold; talk: none.
+- Input: pad X: tap a jab, hold a heavy; RT a heavy without the hold (hands empty); RT with the left stick back kicks (the boot on a man down); the man faced is struck, and the left stick at the press gives the height (back the body, toward his weapon side the arm, else the head); keys left mouse: tap a jab, hold a heavy; middle mouse a heavy without the hold; S with middle mouse kicks; W A S D at the press give the height; talk: none.
 - Takes: a person; a thing. Needs: in reach (about 1 m; slides 1 m in the wind-up).
 - Animation family: fight set (jab, heavy by angle, kick) (authored fight set; motion warping; Unreal band expensive).
 - On screen: hit-stop, close-in, four sound layers.
@@ -493,16 +520,34 @@
 ### guard and slip (stage 1 core)
 
 - Id: guard. Stage 1. Status: designed. Source: 1.3.2.
-- Input: pad RB held; RB plus direction slips; keys right mouse held; talk: none.
+- Input: pad RB held; RB and a direction tap slips; keys right mouse held; Space and a direction slips; talk: none.
 - Takes: none. Needs: in a fight.
 - Animation family: fight set (authored; Unreal band expensive).
 - On screen: blocked blows do little.
 - Writes (law 1): deed none; facts none. Seen or heard by: as strike.
 
+### counter (a blow within 0.45 s of a good guard or slip)
+
+- Id: counter. Stage 1. Status: designed. Source: CS-02, 1.3.2; KCD2's riposte; CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad X within 0.45 s of a guard or slip; in that window the counter wins, guarding or not; keys left mouse within 0.45 s of a guard or slip; talk: none.
+- Takes: a person. Needs: a guard or slip met a blow in the last 0.45 s.
+- Animation family: fight set (authored fight set; motion warping; Unreal band expensive).
+- On screen: 0.6 of the wind-up, half again the force, hard to defend.
+- Writes (law 1): deed blow (rung 5); facts injury by the body rule. Seen or heard by: as strike.
+
+### pull a blow (a third of the force: a lesson, sparring or a fright)
+
+- Id: pull. Stage 1. Status: designed. Source: CS-02, 1.3.1; CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad X with RB held, outside the counter window; keys left mouse with right mouse held, outside the counter window; talk: none.
+- Takes: a person. Needs: guarding, and not within a counter's 0.45 s.
+- Animation family: fight set (authored fight set; motion warping; Unreal band expensive).
+- On screen: a third of the force; no knock-out past a count.
+- Writes (law 1): deed blow (rung 5), pulled; facts injury by the body rule, at a third. Seen or heard by: as strike.
+
 ### grab (collar or arm), then shove, throw down, pin, disarm, choke from behind (stage 1 core)
 
 - Id: grab. Stage 1. Status: designed. Source: CS-08, CS-13, CS-35.
-- Input: pad Y; from a grab Y again and a direction; keys F; talk: a collar grab in calm talk keeps the talk going with him held.
+- Input: pad Y; from a grab, Y and a direction (shove, throw down, pin, disarm, choke); keys F; from a grab, F and a direction; talk: a collar grab in calm talk keeps the talk going with him held.
 - Takes: a person. Needs: within 1 m; choke only from behind on an unaware or busy man.
 - Animation family: two-body grab set (KIM; Unreal band expensive).
 - On screen: he is held; a pin opens live talk.
@@ -511,7 +556,7 @@
 ### yield (hands up), beg (stage 1 core)
 
 - Id: yield. Stage 1. Status: designed. Source: 1.3.9.
-- Input: pad hold B in a fight; keys hold back-off key; talk: 'All right, all right' in talk is the same.
+- Input: pad in a fight, the pick (LB), then a right-stick flick on its ring: yield, or beg; keys Tab, then a mouse flick; talk: 'All right, all right' in talk is the same.
 - Takes: none. Needs: in a confrontation.
 - Animation family: fight set (hands up) (authored; Unreal band cheap).
 - On screen: the other side answers by purpose.
@@ -526,6 +571,15 @@
 - On screen: he stands.
 - Writes (law 1): deed amends or gift (merciful label); facts the merciful act. Seen or heard by: everyone present.
 
+### finish a man down (asked twice)
+
+- Id: finish. Stage 1. Status: designed. Source: CS-14, RT2-11; CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad with nobody else standing, X or the kick (RT with the left stick back) held 2 s, or the pick; asked twice; keys left mouse, or S with middle mouse, held 2 s; or Tab, then its number; asked twice; talk: none.
+- Takes: a man down. Needs: nobody else standing (CS-14).
+- Animation family: fight set (the blow on a man down) (authored fight set; Unreal band expensive).
+- On screen: the second ask names the cue ('He's not moving. Again?'); fully animated, no cut-away, gore light.
+- Writes (law 1): deed blow on a man down (manner label); a killing if it kills; facts injury by the body rule. Seen or heard by: as strike.
+
 ### hold a person (one night, no tying shown)
 
 - Id: hold. Stage 2. Status: designed. Source: 1.3.9, 2b.10.
@@ -538,7 +592,7 @@
 ### draw and use a carried weapon (cosh, knife, bat, knuckleduster; a thing to hand)
 
 - Id: weapon. Stage 1. Status: designed (things to hand stage 1 light; carried weapons stage 2). Source: 1.3.6.
-- Input: pad LT draws; X strikes with it; D-pad right puts it away (offered first); keys semicolon draws; G then pick puts it away; talk: shown as a threat in talk.
+- Input: pad LT draws (hands empty; which weapon, by the D-pad right pick); X swings, held or RT thrusts (the stick back, low); D-pad right puts it away (offered first); keys Q draws; left mouse swings, held or middle mouse thrusts; Q again, or X then pick, puts it away; talk: shown as a threat in talk.
 - Takes: a person; a weapon he carries or one in 1.5 m. Needs: carries it; it is a prop-listed thing.
 - Animation family: fight set with prop swap (authored; Unreal band expensive).
 - On screen: menace shown by the other man.
@@ -547,16 +601,25 @@
 ### draw, aim and fire a gun
 
 - Id: shoot. Stage 3. Status: designed. Source: 1.3.10, RT-10, CS-46; GUN-CLOSE-1 (7 Dec 2026: the short press shows).
-- Input: pad LT draws; LT held aims; let go, the gun stays out held low, shown (a short press shows without aiming); RT fires only while LT is held (both at once, a snap shot); X strikes with it as a cosh; keys semicolon draws; held, aims; let go, shown; left mouse fires only while semicolon is held, otherwise strikes with it as a cosh; talk: none.
+- Input: pad LT draws; LT held aims; let go, the gun stays out held low, shown (a short press shows without aiming); RT fires only while aiming (both at once, RT up to 0.1 s before LT, a snap shot); not aiming, RT reloads (the reload row); X strikes with it as a cosh; D-pad right puts it away; keys Q draws; right mouse held aims; let go, shown; left mouse fires only while aiming, otherwise strikes with it as a cosh; R reloads; Q again puts it away; talk: none.
 - Takes: a person; a place. Needs: holds a gun (late, rare: stage 3; the range lab from stage 1, 6.11.6).
 - Animation family: aim set from one shoulder (authored; Unreal band expensive).
 - On screen: the gun shown, held low; or a shot by place.
 - Writes (law 1): deed gun shown (rung 6); weapon used (rung 7); killing; facts the gun's history. Seen or heard by: anyone with sight when shown; a shot by its bands (CS-45).
 
+### reload a gun round by round
+
+- Id: reload. Stage 3. Status: designed. Source: CS-46, G13 rule 5; TLOU2's press, R in GTA V and RDR2; the shoot row's hand-over; CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad RT pressed, not aiming, with a gun in hand (each press a round; stoppable); keys R; talk: none.
+- Takes: a gun; rounds of its kind he carries. Needs: holds a gun and rounds for it (G13 rule 5; stage 3; the range lab from stage 1, 6.11.6).
+- Animation family: aim set (reload by round) (authored; Unreal band medium).
+- On screen: the cylinder showing spent and live; spent cases fall at his feet; the sawn-off breaks and takes two.
+- Writes (law 1): deed none; facts the counts in the gun and the box (G13 rule 5). Seen or heard by: anyone with sight (a gun shown).
+
 ### use the street (shove into a wall, rail, bonnet; slam a car door; hold a door)
 
 - Id: street. Stage 2. Status: designed. Source: 1.3.5.
-- Input: pad from a grab, a direction toward the surface; keys F then direction; talk: none.
+- Input: pad from a grab, Y and a direction toward the surface; keys F and a direction toward the surface; talk: none.
 - Takes: a person; a surface. Needs: a surface within reach.
 - Animation family: paired moves by height (KIM; Unreal band expensive).
 - On screen: force 2.0; out 4 s.
@@ -568,16 +631,25 @@
 ### drive (and stop for a fare by landmark) (stage 1 core)
 
 - Id: drive. Stage 1. Status: designed. Source: 1.2.1 to 1.2.7.
-- Input: pad left stick steer, RT drive, LT brake, B handbrake; keys WASD, Space handbrake; talk: fares tell the way in talk.
+- Input: pad left stick steers, RT drives, LT brakes, B handbrake; keys W A S D, Space handbrake; talk: fares tell the way in talk.
 - Takes: a vehicle he may open. Needs: in the driving seat.
 - Animation family: driving set (hands on wheel) (authored in-car; Unreal band medium).
 - On screen: sound, sway, relative speed.
 - Writes (law 1): deed none; a hit-and-run, reckless act by its own rule; facts the car's place; a noted plate. Seen or heard by: anyone in sight.
 
+### look behind from the car (the rear window)
+
+- Id: lookbehind. Stage 1. Status: designed. Source: 1.2.2, 1.2.6; GTA IV, V and VI; CONTROLS-1 (7 Dec 2026, his yes 18:03).
+- Input: pad right stick click while driving, a toggle; keys C held; talk: none.
+- Takes: none. Needs: in a car.
+- Animation family: none (the camera) (none; Unreal band none).
+- On screen: the camera turns to the rear window for the car in the mirror.
+- Writes (law 1): deed none; facts a car behind him seen (a tail). Seen or heard by: nobody.
+
 ### get in or out (driver or passenger; boot and load space to hide) (stage 1 core)
 
 - Id: getin. Stage 1. Status: designed. Source: 1.2.3, 1.2.10, GV-01.
-- Input: pad A at the door; keys E at the door; talk: 'Get in' to a passenger is an ask.
+- Input: pad A at the door; Y gets out; keys E at the door; F gets out; talk: 'Get in' to a passenger is an ask.
 - Takes: a vehicle; a seat. Needs: a car he may open, or forced.
 - Animation family: enter and exit set (Epic sample vehicle set; Unreal band medium).
 - On screen: 1.5 to 2.5 s door to seated.

@@ -214,6 +214,13 @@ for a in acts:
                 clash.append((seen[sig], a.get('id'), sig))
             seen[sig] = a.get('id')
 ok(not clash, 'ui-text: no key or button clash within a context (%s)' % clash[:3])
+# bindings: one home, verbs.json's rows and controls table (the verb book; CONTROLS-1, 7 Dec 2026); the key table is built from it
+_bk = os.path.normpath(os.path.join(D, '..', 'verbs'))
+if os.path.exists(os.path.join(_bk, 'build_keys.py')) and os.path.exists(os.path.join(D, 'verbs.json')):
+    sys.path.insert(0, _bk)
+    import build_keys
+    for _ok, _m in build_keys.faults(json.load(open(os.path.join(D, 'verbs.json'))), U):
+        ok(_ok, _m)
 bad_ui = []
 def ui_words(k, v, p):
     if k in ('text', 'label', 'which_text', 'title') and isinstance(v, str) and re.search(r'\b(minimap|waypoint|quest marker|objective marker|reputation|xp|level up|difficulty)\b', v, re.I):
