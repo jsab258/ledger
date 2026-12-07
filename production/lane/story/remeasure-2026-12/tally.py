@@ -12,11 +12,11 @@ for r, lab in sorted(labels.items()):
     for L, g in lab.items():
         m = re.search(r"^\*\*%s: ([0-9]+(?:\.[0-9]+)?)" % L, t, re.M)
         if m: overall.setdefault(g, []).append(float(m.group(1)))
-    for m in re.finditer(r"^SCORES (A\d+): (.*)$", t, re.M):
+    for m in re.finditer(r"^(?:- )?SCORES (A\d+): (.*)$", t, re.M):
         for L, v in re.findall(r"([A-J])=(\d+)", m.group(2)):
             aspects.setdefault(lab[L], {}).setdefault(m.group(1), []).append(int(v))
     L = [k for k, v in lab.items() if v == "LEDGER"][0]
-    m = re.search(r"^- \*?%s\*?: (.*)$" % L, t.split("## D")[1] if "## D" in t else t, re.M)
+    m = re.search(r"^(?:- )?\*?%s\*?: (.*)$" % L, t.split("## D")[1] if "## D" in t else t, re.M)
     recog[r] = m.group(1) if m else "?"
 mean = lambda xs: round(st.mean(xs), 2)
 print("Overall (mean of three):")
