@@ -557,7 +557,7 @@ Ten experience risks, each a measure in every stage's finish line, taken by the 
 
 ### OUT-09 Minimap, waypoints, markers
 
-- How it works: No minimap, waypoints or markers. The paper map (Comma) draws only the places he has been or been told of, and opening it stops Frank but not the town. Direction comes from landmarks, street name plates, door numbers, people asked the way, Pauline on the radio and a passenger's landmark lines; lost for 90 s, Frank's own line names the landmark once, and after 3 minutes the way is offered by the nearest of a person in sight, a voice from a lit window or doorway, Pauline on the radio in a car, else Frank's own line again at three and six minutes, by night as by day (7.18 rule 3).
+- How it works: No minimap, waypoints or markers. The paper map (bindings: the verb book) draws only the places he has been or been told of, and opening it stops Frank but not the town. Direction comes from landmarks, street name plates, door numbers, people asked the way, Pauline on the radio and a passenger's landmark lines; lost for 90 s, Frank's own line names the landmark once, and after 3 minutes the way is offered by the nearest of a person in sight, a voice from a lit window or doorway, Pauline on the radio in a car, else Frank's own line again at three and six minutes, by night as by day (7.18 rule 3).
 - Standard: - Test: S38 to S40 guards where they apply
 - Source: D12, D20, D37: no minimap; a paper map and street signs (left out by his ruling or canon). Designed in: RULINGS 'What the game is'; DESIGN-ADDENDUM §A9; GAME-DESCRIPTION-COPY-2 §3, §28
 - Status: out. Coverage row: OUT-09.

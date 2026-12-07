@@ -47,7 +47,7 @@ The minimal screen.
 
 ### 6.1.5 Knowing the time
 
-- How it works: There is no screen clock. N raises Frank's watch and the hour shows for 2 s; the clock over the Harbour Board and the office clock tell it, and the chapel bell strikes the hours by day. The hour can be known within 3 s anywhere. A game hour is 120 real seconds, so a game day is 48 real minutes and a game week 5.6 real hours (recomputed for the 48-minute day, his ruling of 24 Nov).
+- How it works: There is no screen clock. Frank raises his watch (bindings: the verb book) and the hour shows for 2 s; the clock over the Harbour Board and the office clock tell it, and the chapel bell strikes the hours by day. The hour can be known within 3 s anywhere. A game hour is 120 real seconds, so a game day is 48 real minutes and a game week 5.6 real hours (recomputed for the 48-minute day, his ruling of 24 Nov).
 - Standard: The hour known within 3 s anywhere (ER-TIME-01); no timers on screen (ruling 23 Sep) Test: S: the watch glance; H: 'what time is it?'; addendum rules ER-TIME-01
 - Source: rulings; addendum (his ruling or canon). Designed in: ADDENDUM §A31; ONE-SHOT-PROMPT §8; RULINGS 21 Nov; his ruling of 24 Nov (RULINGS on wip, his decisions page) (R2, the clock); DEFINITIONS-2026-11-21 The clock (version B); PARTS-TREE 6.1.5
 - Status: ruled (his ruling or canon). Coverage row: 6.1.5. Conflicts settled: C-120, C-307.
@@ -176,7 +176,7 @@ A map of the Hook that marks only places he has been or been told of.
 
 ### 6.3 The paper map
 
-- How it works: The paper map is a drawn map of the Hook, not a list, marking only the places Frank has been or been told of; opened with Comma it stops Frank but pauses nothing. There is no minimap, and street-name plates sit at street ends. In the prototype it draws the whole town with no gating.
+- How it works: The paper map is a drawn map of the Hook, not a list, marking only the places Frank has been or been told of; opened with its input (bindings: the verb book) it stops Frank but pauses nothing. There is no minimap, and street-name plates sit at street ends. In the prototype it draws the whole town with no gating.
 - Standard: No minimap (D37); only known places; Frank shown only at a sign or landmark, never as a moving marker (24 Nov, Q20) Test: S: no unknown place marked; H: finds a told place
 - Source: his ruling of 24 Nov (RULINGS on wip, his decisions page) (Q20); D12, D20, D37; DESIGN §10 (his ruling or canon). Designed in: RULINGS D27, D30 (no minimap; a paper map and street signs); DESIGN §10; ADDENDUM §A9; PARTS-TREE 6.3
 - Status: ruled (his ruling or canon). Coverage row: 6.3.
@@ -233,19 +233,19 @@ Keyboard with mouse and a pad each drive everything; rebinding.
 
 ### 6.6 Controls
 
-- How it works: Keyboard with mouse and a pad each reach every verb and prompts follow the device last used. Every action answers within 100 ms, a press 100 ms early still counts, keys can be rebound per device with reset, and every hold has a toggle. Fixed keys include Z slow, M manners, B sit, N watch, O stone, I torch, Comma map, Full stop reading, Tab suggested lines; the first hour must complete on pad alone.
+- How it works: Keyboard with mouse and a pad each reach every verb and prompts follow the device last used. Every action answers within 100 ms, a press 100 ms early still counts, keys can be rebound per device with reset, and every hold has a toggle or a tap route through the pick. Every default key and button is the verb book's (its pad paragraph, its rows and the controls table in data/verbs.json; the layout of CONTROLS-1, his yes of 7 Dec 2026), each a default, never fixed; the first hour must complete on pad alone.
 - Standard: ER-INPUT-03; ER-INPUT-01 Test: S: the same scripted evening by each device
 - Source: DESIGN §17 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §17 ER-INPUT-01, ER-INPUT-03; DESCRIPTION-2 §3; DEFINITIONS-2026-11-21 §AX-05; PARTS-TREE 6.6
 - Status: decided. Coverage row: 6.6.
 - The PS5 pad in the browser (13c, 1 Dec 2026; BUILD-METHOD section 5, heading 6). In Chrome and in Edge the pad is read through the browser's standard gamepad layout.
-  - The one home of every binding, pad and keys, is the verb book's "The pad, first values" with the rows of data/verbs.json (settled 7 Dec 2026, GUN-CLOSE-1); CS-02, CS-46, 6.11.4, 6.11.6 and ui-text.json's key table cite it, and where any differs the verb book wins.
+  - The one home of every binding, pad and keys, is the verb book's "The pad, first values" with the rows of data/verbs.json (settled 7 Dec 2026, GUN-CLOSE-1; the layout of CONTROLS-1, his yes of 7 Dec 18:03); CS-02, CS-46, 6.11.3, 6.11.4 and 6.11.6 cite it; ui-text.json's key table is built from it (verbs/build_keys.py) and the data checker holds the two equal; where any text differs, the verb book wins.
   - The verb book's pad layout (its "The pad, first values") is read by position: A as Cross, B as Circle, X as Square, Y as Triangle, LB as L1, RB as R1, LT as L2, RT as R2, View as Create, Menu as Options.
   - Prompts follow the device last used (as above). With a DualSense they show PlayStation glyphs (6.1.1). Another pad shows the verb book's own names (chosen 13c).
   - Every act is reachable by pad alone (N02, N06).
   - That a DualSense reports the standard layout on his PC is unverified until he plugs it in (BUILD-METHOD shortfall 8). So the walking lab opens with a button check (6.11.2).
   - Law 8. Rules: G24. Stage 1.
   - Test: S: each pad input in the verb book fires its act through the one input layer, with a stubbed pad. H: his DualSense in Chrome and in Edge, each button lighting its own glyph.
-- His ruling of 24 Nov: camera re-centre and crouch are in; gyro aiming and scopes are out (gap: no wording or test yet for the re-centre or crouch keys).
+- His ruling of 24 Nov: camera re-centre and crouch are in; gyro aiming and scopes are out (re-centre and crouch are bound in the verb book since 7 Dec 2026, CONTROLS-1, and tested by 6.6's input test above).
 - Follow-up (item 10b, 1 Dec 2026), keyboard alone and one hand (G24, input): keyboard alone is a third device beside keyboard with mouse and the pad: the camera and aim turn on keys (rebindable, with their own sensitivity, AX-05), the stick's picks (manners, the act menu) step on keys, and every verb is reachable. Two one-hand layouts are presets on it (the left half and the right half of the board), with every hold set to tap (AX-05) and the drive on four keys with driving help's eased steering (7.10). Test: the first-hour bot completes on keyboard alone and on each one-hand preset, as 6.6's scripted evening does by each device. Law 8. Rules: G24, G29. Stage 1.
 - Checklist (23 Nov, top twenty no. 17; A03.15, A03.16, A40.04): missing: the click or press that closes a menu, input held through loading or the ferry shot, and input queued during a pause must all do nothing on return to play, with a test. Gap for the design proof; status unchanged.
 - Data (run 5): exact values in production/lane/blueprint/data/ui-text.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
@@ -397,7 +397,7 @@ The labs are placed in this chapter, not in 08, for three reasons:
   - First values: the combat simulator's (SIM/combat_sim.py, revision 1, seed 1990, 2,000 runs a scenario, results.json), as COMBAT-SYSTEM gives them. For example:
     - A jab lands in 0.25 to 0.40 s and a heavy in 0.63 to 0.85 s; hit-stop 0.025 to 0.13 s; a counter within 0.45 s of a good guard or slip (CS-02, CS-03).
     - Wind costs: jab 0.12, heavy 0.20, kick 0.10, grab 0.08; wind returns at 0.12 a second (CS-04).
-  - Pad (verb book): X, which is Square, strikes; Y, which is Triangle, grabs; RB, which is R1, guards; B, which is Circle, held, backs off.
+  - Pad (verb book, the one home of bindings): X, which is Square, strikes (held, a heavy); RT, which is R2, is a heavy without the hold, and with the stick back the kick; Y, which is Triangle, grabs; RB, which is R1, guards, and with a direction tap slips; a strike within 0.45 s of a guard counters, and a strike while guarding pulls the blow; the left stick away, facing him, backs off; the man faced is struck, the stick at the press giving the height. The drills try the height and the kick (CONTROLS-1).
 - Standard: CS-03's feel and FIT-P18 (a skilled player wins a fair two on one about one time in four; a masher under one in ten). Test: B: a careful bot and a masher bot (the two player styles CS-11 measures, with 6.11.1's human reaction time and aim error) each play each drill 2,000 times against each opponent temper, the simulator's own count (at 200 runs a 5-point gap comes by chance alone up to about one time in six). Where a drill holds the simulator's scene, the results are set beside results.json's, counting only fights decided between the men in the ring, since the ring has no bystanders or police: CS-11's careful 2 on 1 (won 29%, lost 39%, stopped by a bystander or the police 32%) becomes won about 43% of decided fights, and the masher's 0% stays 0%. CS-11 gives 2 on 2 with Ron only as won 73%; that row is compared once its stopped share is read from results.json. The takedown drill is set in CS-13's scene (an unlit street, wet cobbles), where a careful choke takes the man out 87%. A gap of more than 5 points (chosen 13c) is logged as a finding. H: "did you see the blow coming?" (CS-03).
 - Source: BUILD-METHOD step B3; DESIGN-QUEUE item 14; COMBAT-SYSTEM.md.
 - Status: decided (adopted by queue item 13c, for him to overturn); the fist timings are a lead (CS-03 pending). Coverage row: 6.11.4 (new). Stage 1.
@@ -419,7 +419,7 @@ The labs are placed in this chapter, not in 08, for three reasons:
   - Drills:
     - Targets at 3, 8 and 15 m.
     - Moving targets.
-    - A hold-up, with the gun shown and not aimed (a short press of LT, CS-46) and a warning shot (CS-39).
+    - A hold-up, with the gun shown and not aimed (a short press of LT, CS-46) or aimed, its words by the pick (aiming, a tap of LB puts speech on the list with the aim held still; the verb book), and a warning shot (CS-39).
     - Armed men who take cover, by CS-36 and CS-37 (gunfight pass of 2 Dec, cover by material of 3 Dec): when shot at, men without guns (a knife, a bat or nothing) run or take cover, and men with guns take cover hard before soft and show to shoot as their band allows; hard cover stops a shot and soft cover only hides. The drill holds both kinds; no cover rule is written for the range alone (6.11.1).
     - Hard and soft cover: one of each of the eleven material classes and a car (its zones, a tyre and the fuel tank among them, and the gap under it, as CS-37's follow-up of 7 Dec sets them), shot at with the revolver from 8 m and with the sawn-off from 2 m and 6 m, Frank watching what comes out the back (CS-37; COVER-PENETRATION-2026-12.md section 8).
     - A pinned man and a flanker: two armed men against Frank in a yard with two cars and a wall (CS-38 to CS-40).
@@ -440,7 +440,7 @@ The labs are placed in this chapter, not in 08, for three reasons:
   - The hold-up's first values are the simulator's threat table (CS-10): at the start (menace 0.3), a revolver shown folds 68% of lone men and 12% of two together.
   - At 15 m the table gives no revolver row. Moving targets have no simulator value either. Both take design values set at build and logged.
   - Every feel number is a data row marked "design value" until measured, and the gunfight pass's measured sheet replaces these rows when it lands ("feel numbers to be measured", RT-10 as CS-23 gives it). The feel numbers: time to draw from the coat, time to raise, sway by range, by movement and by wind, recoil and recovery, time between shots, and reload.
-  - Pad (verb book, the one home of bindings): LT, which is L2, draws; held, it aims; let go, the gun stays out held low, shown, so a short press shows it; RT, which is R2, fires only while LT is held.
+  - Pad (verb book, the one home of bindings): LT, which is L2, draws; held, it aims; let go, the gun stays out held low, shown, so a short press shows it; RT, which is R2, fires only while LT is held, and not aiming reloads a round.
   - The photosensitivity line shows once, before the first shot. 'Reduce flashing' and 'loud noise softening' apply (5.9, AX-03, AX-04).
   - Guns in the town itself stay stage 3, rare and late (his ruling, CS-23). The range changes nothing in the town.
 - Standard: AAA when used, with feel numbers measured (CS-23, RT-10); the zone effects as CS-31. Test: B: a steady-aim bot (with 6.11.1's reaction time and aim error) fires 2,000 steady aimed shots in each of CS-23's cases, the simulator's own count (at 200 shots a 5-point gap comes by chance alone up to about one time in six, and the sway rows would be retuned on noise). Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are retuned and logged. S: every feel row carries its source label. H: he shoots each drill and writes notes.

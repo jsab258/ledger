@@ -75,7 +75,7 @@ Movement.
 
 ### 5.2.3 Interaction animation
 
-- How it works: Named only; not designed beyond: a list of interactions found across the description (doors open and stairs climb with no stop over 5 s; getting into a car 1.5 to 2.5 s door to seated and out under 2 s, from both sides (1.2.3); sit, lean and light a cigarette on B; carry a holdall; search; raise the watch with N). The only standard is that none glitches.
+- How it works: Named only; not designed beyond: a list of interactions found across the description (doors open and stairs climb with no stop over 5 s; getting into a car 1.5 to 2.5 s door to seated and out under 2 s, from both sides (1.2.3); sit, lean and light a cigarette; carry a holdall; search; raise the watch; inputs as the verb book). The only standard is that none glitches.
 - Standard: No glitches (CLAUDE.md gate) Test: the gate
 - Source: CLAUDE.md (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: ONE-SHOT-PROMPT S01, S02 and §9; DESIGN §5 ER-DRIVE-07; DESCRIPTION-2 §8; PARTS-TREE 5.2.3
 - Status: outside. Coverage row: 5.2.3.
