@@ -1,8 +1,8 @@
 {
- "run": "dryrun-D4-build",
- "role": "build",
- "step": "T0-d4",
- "claimed": "2026-12-07T17:40:50+00:00",
- "refreshed": "2026-12-07T17:41:38+00:00",
- "state": "stopped"
+ "run": "dryrun-F6-verify",
+ "role": "verify",
+ "step": "T0",
+ "claimed": "2026-12-07T17:44:18+00:00",
+ "refreshed": "2026-12-07T17:44:18+00:00",
+ "state": "claimed"
 }
