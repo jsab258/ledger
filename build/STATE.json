@@ -10,11 +10,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 26,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
@@ -22,6 +22,13 @@
     "oracles": "test/oracles/A1/ (O1 to O8), run by node test/oracles/A1/run.mjs DIST",
     "mark": "first, Fable: checked, a capability the build has not made",
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
+   },
+   "last_slice": {
+    "run": "hb-20261207-2147-build",
+    "n": 1,
+    "status": "paused",
+    "checkpoint": "63cf56297",
+    "note": "O5 and O8 pass; O1 to O4, O6, O7 not run on a real build for want of the ready-made start (absent in the cloud); O7 fails on a scratch page (save holds no person's place)"
    }
   },
   {
@@ -947,6 +954,17 @@
    "minutes": 9.2,
    "did": "opened A1: eight oracles written, seen red, committed as A1 tests red",
    "model": "Claude Opus 5.5"
+  },
+  {
+   "run": "hb-20261207-2147-build",
+   "role": "build",
+   "step": "A1",
+   "start": "2026-12-07T21:46:09+01:00",
+   "end": "2026-12-07T22:22:00+01:00",
+   "minutes": 36,
+   "did": "slice 1 of A1: builder returned paused; read-only guard, hand-off check and commit guard clean",
+   "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
+   "checkpoint": "63cf56297"
   }
  ],
  "reviews": [],
