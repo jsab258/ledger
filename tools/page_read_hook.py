@@ -55,12 +55,16 @@ def run(event: dict, now: float) -> str:
         if "fresh_gate.py" in str(given.get("command", "")):
             return ""
     stamps = load_stamps()
-    if (
+    old_form = (  # the ArtifactData tool: url, collection, action
         "ArtifactData" in tool
         and PAGE_ID in str(given.get("url", ""))
-        and given.get("collection") in COLLECTIONS
         and given.get("action") in ("list", "query", "get")
-    ):
+    )
+    new_form = (  # the claude-artifacts db_ tools (7 Dec): slug, collection
+        tool.endswith(("__db_query", "__db_list"))
+        and PAGE_ID in str(given.get("slug", ""))
+    )
+    if (old_form or new_form) and given.get("collection") in COLLECTIONS:
         stamps[given["collection"]] = now
         STAMP.write_text(json.dumps(stamps), encoding="utf-8")
         oldest = min(stamps.get(c, 0) for c in COLLECTIONS)

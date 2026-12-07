@@ -2,7 +2,7 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-07 17:17 (the hourly run; the gate said GO, last Stopped 17:07; a background job of the last session still ran)
+**Started:** 2026-12-07 18:06 (the hourly run; the gate said GO, last Stopped 18:02; a background job of the last session still runs: leave the card alone until it ends)
 
 **Next due:** n07-3 (gun and, since advisor 430, fist feel from footage; fists by Thu 10 Dec, guns by Fri 11 Dec), then n07-4's rest (displaced first if the week runs short, advisor 430), n07-5, n07-6 (DAILY by 19:00 each day; 7 Dec's written and updated 17:52). Allowance 19% at 17:24, stop at 85%.
 **Row due:** hourly; last row 2026-12-07-1725-hourly (plus 2026-12-07-1726-audit). Page read 17:55: verdicts nothing after 16:03 UTC; advisor nothing after 18:30+01:00 (431 the last, acked 2026-12-07-1737-431). Open items: none. Space 17:24: C 95 GB, F 25 GB.

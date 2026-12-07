@@ -20,6 +20,17 @@ Clip: https://www.youtube.com/watch?v=ano3pm-zUZI "Grand Theft Auto 5 Single Pla
 Clip: https://www.youtube.com/watch?v=HmRCUHcsHuY "Red Dead Redemption 2 - Saint Denis - Sawed Off Shotgun Shootout ($1,500 Bounty Rampage)" (Slasherspike, 826 s, 1080p at 30 fps). Read 7 Dec 2026.
 
 - Flash scan (pixels brighter than 235 in the centre box, 0.2-0.8 by 0.15-0.85 of the frame, at quarter size; a spike over 200 and three times the frame before), 60 to 120 s: candidate shots at 63.233, 66.300, 76.100, 77.633, 82.300, 84.633, 85.900, 105.000, 113.400, 119.200 s. Checked by eye (63.200-66.700-sheet.png in F:/LedgerTools/game-inputs/footage/HmRCUHcsHuY/): 63.233 is a close-up camera on a shot (the view cuts at about 63.6 s, so this stretch is not one uncut camera); 66.300 is the player's shot, its flash whiting the frame for two frames (66.300 and 66.333), gone by 66.700. The rest unchecked: next, sheets round 76.1 to 85.9 s for the two-shot gap and the reload (G5, G6).
+- Sheets 75.900-77.737 (1/6 s), 77.9-82.3 (0.4 s) and 80.300-82.137 (1/6 s), 7 Dec 18:20: shots at about 76.07 (flash at the gun, over the shoulder) and 77.57 s (a fireball in front), 1.5 s apart; the camera then turns first person and from about 81.6 s two sawn-offs are in view, one in each hand (RDR2's dual wield), with the screen dimmed 81.135-81.469 (a hit or the slowed aim). **Not usable for G5 or G6:** with two guns the two shots may come from different guns, and the reload cannot be told from the swing of two guns in first person. 82.3 s is another shot. A clip of one sawn-off, third person, is needed: the reload compilation d1qg-j5zYds next.
+
+## RDR Online, sawn-off and LeMat revolver test (the maker's own timings)
+
+Clip: https://www.youtube.com/watch?v=Rm_L4CUm_A0 "Sawed off shotgun and LeMat revolver shotgun in rdr 2 online" (PVP Cat, 778 s, 1080p at 30 fps from the player's format list; third person; its description says it tests damage and fire rate). Read 7 Dec 2026, 18:15-18:40. The reload compilation d1qg-j5zYds ("all weapon reload animations") is no longer on YouTube: unreachable.
+
+- The maker's overlays: "2.4S/5 SHOTS SEMI-AUTO" over the LeMat revolver (its stat panel, in Russian, reads "Revolver Le Ma[t]") from about 84 s; "0.37S/2 SHOTS" over the sawn-off from about 102 s; a "1.9" at 115-119 s with no label read (audio not heard: the hidden pane plays nothing).
+- Checked: a frame-change scan at 1/30 s over 80-112 s and 121-150 s (scan fs, change spikes and bright-pixel counts) found only edit cuts (weapon wheel in and out, scene changes: 82.167, 82.367, 82.567 s by eye on sheet 82.100-82.833) and three bright frames (127.333, 132.700, 134.000 s); 132.7 and 134.0 are the weapon wheel by eye. The film is cut too often for the maker's timings to be counted from it. **Method not stated: leads only.**
+- **G5 revolver, second lead:** LeMat in revolver mode 5 shots in 2.4 s, about 0.5-0.6 s a shot (2.4 s over 4 or 5 gaps), close to GTA V's heavy revolver (0.47-0.53 s, frame-counted above). Two games agree on about 2 shots a second, both leads.
+- **G5 sawn-off, lead:** both barrels in 0.37 s (the maker's figure). GTA Online's double barrel "55 RPM observed" (gta.wiki, GUNS-SOURCES) is a cycle with reloads, about 1.1 s a shot: a different measure, not a second reading of the same thing.
+- Tries on reading RDR2's sawn-off reload (G6): 2 (Saint Denis, two guns in first person; this clip, cut). No third on RDR2 sawn-off footage; G6's next reading is GTA IV The Lost and Damned (nLSCCCPvf2A), another game's row.
 
 ## Still to read
 
