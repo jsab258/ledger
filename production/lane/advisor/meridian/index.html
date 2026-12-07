@@ -1,0 +1,268 @@
+<title>The Meridian Line</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#E9EEEC; --surface:#F7F9F8; --ink:#13201E; --muted:#55645F; --rule:#C2CCC9; --track:#D5DDDA;
+  --line:#0B6D65; --brick:#AD3F2A; --ok:#2B7A4C;
+  --display:"Overpass","Helvetica Neue",Arial,sans-serif;
+  --mono:"Overpass Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1517; --surface:#172022; --ink:#E3EBE8; --muted:#92A29E; --rule:#2B3739; --track:#25302F;
+    --line:#3DB4A7; --brick:#E37450; --ok:#5DC28A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1517; --surface:#172022; --ink:#E3EBE8; --muted:#92A29E; --rule:#2B3739; --track:#25302F;
+  --line:#3DB4A7; --brick:#E37450; --ok:#5DC28A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--display)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:24px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+h1,h2{margin:0;text-wrap:balance}
+h1{font:800 clamp(30px,8vw,44px)/1 var(--display);letter-spacing:-.01em}
+h2{font:800 20px/1.2 var(--display)}
+.kicker{font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--line)}
+.small{font-size:13.5px;color:var(--muted);margin:0}
+.card{background:var(--surface);border:1px solid var(--rule);padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:end}
+.num{font:700 clamp(64px,20vw,96px)/.9 var(--mono);font-variant-numeric:tabular-nums;color:var(--line)}
+.num small{font-size:.32em;color:var(--muted);margin-left:4px}
+.hero p{margin:0;font-size:15px}
+.hero .st{grid-column:1 / -1;color:var(--muted);font-size:14.5px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.bar b{font:700 14px/1 var(--mono);color:var(--line)}
+.bar .nm{font-weight:600;font-size:15px}
+.bar .pc{font:700 13px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar .tr{grid-column:2 / -1;height:12px;background:var(--track);position:relative;overflow:hidden}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--line)}
+.bar .wh{grid-column:2 / -1;font-size:13px;color:var(--muted);margin-top:-2px}
+.lines{display:grid;gap:8px;margin:0}
+.lines div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:baseline}
+.lines dt{font:700 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brick)}
+.lines dd{margin:0;font-size:15px}
+.gates{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:flex-start}
+.gate{display:grid;justify-items:center;gap:5px;flex:1 1 56px;min-width:56px;text-align:center}
+.gate i{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);background:var(--surface);display:block}
+.gate.passed i{background:var(--line)}
+.gate.here i{border-color:var(--brick);background:var(--brick)}
+.gate span{font:700 11px/1.2 var(--mono);letter-spacing:.04em}
+.gate small{font-size:11.5px;color:var(--muted);line-height:1.25}
+.allow{margin:0;font-size:14.5px;border-left:3px solid var(--line);padding-left:10px}
+.pic{margin:0;display:grid;gap:6px}
+.pic img{width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--track)}
+.pic .none{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;background:var(--track);color:var(--muted);font-size:14px;padding:16px;text-align:center}
+.asks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ask{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--brick);padding:12px 14px;display:grid;gap:6px;min-width:0}
+.ask p{margin:0}
+.ask .url{font:400 12px/1.35 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.ask a{color:var(--line);font-weight:700}
+.live{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.live li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--rule);font-size:14.5px}
+.live li.msg{display:block;color:var(--muted);font-size:14px}
+.chip{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 6px;border:1px solid var(--rule);color:var(--muted);text-align:center}
+.chip.running{background:var(--line);border-color:var(--line);color:var(--surface)}
+.chip.failed{background:var(--brick);border-color:var(--brick);color:var(--surface)}
+.live .lt{font:400 12.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
+#liveAllow{justify-self:start;font:700 14px/1 var(--display);padding:0 12px;border:1px solid var(--line);color:var(--line);background:transparent;min-height:40px;cursor:pointer}
+.days{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.day .dd{font:700 13px/1.25 var(--mono)}
+.day .dd small{display:block;font-weight:400;color:var(--muted)}
+.day.today{background:var(--surface);box-shadow:inset 4px 0 0 var(--brick);padding-left:10px}
+.day.today .dd{color:var(--brick)}
+.day.past{opacity:.55}
+.its{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.4;min-width:0}
+.its li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:baseline}
+.who{font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 5px;border:1px solid var(--rule);color:var(--muted);text-align:center;white-space:nowrap}
+.who.cloud{border-color:var(--line);color:var(--line)}
+.who.you{background:var(--brick);border-color:var(--brick);color:var(--surface)}
+.who.acct2{border-style:dashed}
+.road{list-style:none;margin:0;padding:0}
+.stop{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-bottom:14px}
+.stop::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:5px;background:var(--line)}
+.stop:first-child::before{top:10px}
+.stop:last-child::before{bottom:auto;height:10px}
+.stop i{width:20px;height:20px;border-radius:50%;border:4px solid var(--line);background:var(--surface);position:relative;z-index:1;margin-top:1px;display:block;justify-self:center}
+.stop.done i{background:var(--line)}
+.stop.here i,.stop.next i{border-color:var(--brick)}
+.stop.here i{background:var(--brick)}
+.stop b{display:block;font-size:15.5px}
+.stop span{font-size:13.5px;color:var(--muted)}
+.ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:12px 0;font:800 18px/1.2 var(--display)}
+summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.waits{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:0}
+.waits li{padding:8px 0;border-bottom:1px dashed var(--rule);font-size:14.5px;line-height:1.4;display:grid;gap:2px}
+.waits .u{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding-top:12px}
+.err{color:var(--brick);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <div class="kicker">LEDGER &middot; the build</div>
+    <h1>The Meridian Line</h1>
+  </header>
+
+  <section class="card" aria-label="Stage 1 progress">
+    <div class="hero">
+      <div class="num" id="num">&ndash;</div>
+      <p><b id="stageName">Stage 1</b><br><span class="small">built and checked, out of 100</span></p>
+      <p class="st" id="status"></p>
+    </div>
+    <div class="bars" id="bars"></div>
+    <dl class="lines">
+      <div><dt>Now</dt><dd id="now"></dd></div>
+      <div><dt>Next</dt><dd id="next"></dd></div>
+    </dl>
+    <div class="gates" id="gates" aria-label="Gates"></div>
+    <p class="allow" id="allow"></p>
+    <figure class="pic" id="pic"></figure>
+    <p class="small" id="labs" hidden></p>
+  </section>
+
+  <section style="display:grid;gap:10px" id="needsSec" hidden>
+    <h2>Needs you</h2>
+    <ul class="asks" id="asks"></ul>
+  </section>
+
+  <section style="display:grid;gap:10px">
+    <h2>Running now</h2>
+    <ul class="live" id="live"><li class="msg">Loading...</li></ul>
+    <button type="button" id="liveAllow" hidden>Show live status</button>
+  </section>
+
+  <section style="display:grid;gap:10px">
+    <h2>This week</h2>
+    <ul class="days" id="days"></ul>
+  </section>
+
+  <section style="display:grid;gap:10px">
+    <h2>The order</h2>
+    <ol class="road" id="road"></ol>
+  </section>
+
+  <section style="display:grid;gap:10px">
+    <h2>When the cost gets checked</h2>
+    <ul class="ul" id="checks"></ul>
+  </section>
+
+  <details>
+    <summary>Waiting list</summary>
+    <ul class="waits" id="waits"></ul>
+  </details>
+
+  <footer><p class="small" id="updated"></p></footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+
+  function render(d){
+    const pct = Math.round(d.done || 0);
+    $("num").replaceChildren(document.createTextNode(String(pct)), el("small", null, "%"));
+    $("stageName").textContent = d.stage || "Stage 1";
+    $("status").textContent = d.status || "";
+    const bars = $("bars"); bars.replaceChildren();
+    for (const p of d.parts || []){
+      const r = el("div", "bar"), share = p.share || 1, frac = Math.max(0, Math.min(1, (p.done || 0) / share));
+      r.append(el("b", null, p.key), el("span", "nm", p.name), el("span", "pc", Math.round(frac * 100) + "%"));
+      const tr = el("div", "tr"); tr.setAttribute("role", "img"); tr.setAttribute("aria-label", p.name + ", " + Math.round(frac * 100) + " percent");
+      const i = el("i"); i.style.width = (frac * 100) + "%"; tr.append(i); r.append(tr);
+      if (p.what) r.append(el("span", "wh", p.what));
+      bars.append(r);
+    }
+    $("now").textContent = d.now || ""; $("next").textContent = d.next || "";
+    const g = $("gates"); g.replaceChildren();
+    for (const x of d.gates || []){ const n = el("div", "gate " + (x.state || "")); n.append(el("i"), el("span", null, x.name), el("small", null, x.after || "")); g.append(n); }
+    $("allow").textContent = d.allowance || "";
+    const pic = $("pic"); pic.replaceChildren();
+    if (d.picture){ const im = el("img"); im.src = d.picture; im.alt = d.picture_alt || "The latest picture from the build"; pic.append(im); if (d.picture_note) pic.append(el("figcaption", "small", d.picture_note)); }
+    else pic.append(el("div", "none", d.picture_note || "No picture yet."));
+    if (d.labs_url){ const p = $("labs"); p.hidden = false; p.replaceChildren(document.createTextNode("Labs to try: ")); const a = el("a", null, d.labs_url); a.href = d.labs_url; a.target = "_blank"; a.rel = "noopener"; p.append(a); }
+    const asks = $("asks"); asks.replaceChildren();
+    for (const a of d.needs || []){
+      const li = el("li", "ask"); li.append(el("p", null, a.text));
+      if (a.url){ const l = el("a", null, a.link_text || "Open"); l.href = a.url; l.target = "_blank"; l.rel = "noopener"; li.append(l, el("p", "url", a.url)); }
+      asks.append(li);
+    }
+    $("needsSec").hidden = !(d.needs || []).length;
+    const days = $("days"); days.replaceChildren(); const today = ymd(new Date());
+    for (const w of d.week || []){
+      const dt = new Date(w.day + "T12:00:00");
+      const li = el("li", "day" + (w.day === today ? " today" : w.day < today ? " past" : ""));
+      const dd = el("div", "dd", dt.toLocaleDateString("en-GB", {weekday: "short"})); dd.append(el("small", null, dt.toLocaleDateString("en-GB", {day: "numeric", month: "short"})));
+      const ul = el("ul", "its");
+      for (const [who, what] of w.items){ const it = el("li"); const label = {me: "advisor", cloud: "build", you: "you", acct2: "acct 2"}[who] || who; it.append(el("span", "who " + who, label), el("span", null, what)); ul.append(it); }
+      li.append(dd, ul); days.append(li);
+    }
+    const road = $("road"); road.replaceChildren();
+    for (const s of d.road || []){ const li = el("li", "stop " + (s.state || "")); li.append(el("i")); const b = el("div"); b.append(el("b", null, s.name)); if (s.what) b.append(el("span", null, s.what)); li.append(b); road.append(li); }
+    const ch = $("checks"); ch.replaceChildren(); for (const c of d.checkpoints || []) ch.append(el("li", null, c));
+    const wt = $("waits"); wt.replaceChildren(); for (const [w, u] of d.waiting || []){ const li = el("li"); li.append(el("span", null, w), el("span", "u", "Waits until " + u)); wt.append(li); }
+    if (d.updated){ const t = new Date(d.updated); $("updated").textContent = "Updated " + t.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"}) + ", " + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ". Numbers are verified build progress, never estimates."; }
+  }
+  fetch("tracker.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render)
+    .catch(() => { $("status").replaceChildren(el("span", "err", "The tracker did not load. Reload the page to try again.")); });
+
+  // Running now: his scheduled cloud tasks named LEDGER, live from Claude Code Remote (list_triggers).
+  const SERVER = "Claude Code Remote", TOOL = "list_triggers";
+  const Q = {once: {limit: 100, enabled: true, recurring: false}, repeat: {limit: 100, enabled: true, recurring: true}};
+  const store = {once: null, repeat: null}; let mcp = null, had = false;
+  const hm = ms => { const d = new Date(ms), t = new Date(); const s = pad(d.getHours()) + ":" + pad(d.getMinutes()); return ymd(d) === ymd(t) ? s : d.toLocaleDateString("en-GB", {weekday: "short"}) + " " + s; };
+  const clean = n => { let x = String(n || "").replace(/\s*\([^)]*\)\s*$/, "").replace(/^LEDGER\s*/i, "").split(":")[0].trim(); return x.charAt(0).toUpperCase() + x.slice(1); };
+  function parse(res){
+    let p = res && res.payload;
+    if (p == null && res && res.content && res.content[0] && res.content[0].text) p = res.content[0].text;
+    if (p && typeof p === "object") return p;
+    if (typeof p !== "string") return null;
+    const s = p.indexOf("{"); if (s < 0) return null;
+    try { return JSON.parse(p.slice(s, p.lastIndexOf("}") + 1)); } catch (e){ return null; }
+  }
+  function renderLive(){
+    const list = $("live"); list.replaceChildren();
+    const rows = [].concat(store.once || [], store.repeat || []).filter(t => /LEDGER/i.test(t.name || ""));
+    const now = Date.now(), DAY = 864e5, out = [], seen = new Set();
+    for (const t of rows){
+      if (seen.has(t.id)) continue; seen.add(t.id);
+      const lr = t.last_run || {}, st = String(lr.status || "");
+      const fired = lr.fired_at ? Date.parse(lr.fired_at) : null, done = lr.finished_at ? Date.parse(lr.finished_at) : null, next = t.next_run_at ? Date.parse(t.next_run_at) : null;
+      if (/PENDING|RUNNING/.test(st) && !done && fired && now - fired < 2 * DAY) out.push({k: 0, n: clean(t.name), c: "Running", cls: "running", t: "since " + hm(fired)});
+      else if (t.enabled && next && next > now && next - now < 12 * 36e5) out.push({k: 2, n: clean(t.name), c: "Next", cls: "", t: hm(next), at: next});
+      else if (done && now - done < DAY) out.push({k: 1, n: clean(t.name), c: /FAIL/.test(st) ? "Failed" : "Done", cls: /FAIL/.test(st) ? "failed" : "", t: hm(done), at: -done});
+    }
+    out.sort((a, b) => a.k - b.k || (a.at || 0) - (b.at || 0));
+    if (!out.length) list.append(el("li", "msg", "Nothing running in the cloud right now."));
+    for (const o of out){ const li = el("li"); li.append(el("span", "chip " + o.cls, o.c), el("span", null, o.n), el("span", "lt", o.t)); list.append(li); }
+  }
+  const MSG = {needs_reauth: "Reconnect Claude Code Remote in claude.ai Settings, Connectors, to see live status.", server_not_connected: "Add the Claude Code Remote connector in claude.ai Settings, Connectors, to see live status.", approval_required: "Live status needs your one-time approval.", not_in_manifest: "Live status needs your approval for this page.", not_granted: "Live status is off for this page.", capability_disabled: "Live status is off for this page.", blocked_by_policy: "Your organisation's settings block live status here."};
+  function liveError(err){
+    const code = (err && err.code) || "";
+    if (MSG[code]){ $("live").replaceChildren(el("li", "msg", MSG[code])); $("liveAllow").hidden = !(code === "approval_required" || code === "not_in_manifest"); }
+    else if (!had) $("live").replaceChildren(el("li", "msg", "Live status could not be reached just now. It tries again in a minute."));
+  }
+  const on = kind => ev => { if (ev.type === "data"){ had = true; $("liveAllow").hidden = true; store[kind] = (parse(ev.result) || {}).data || []; renderLive(); } else liveError(ev.error); };
+  (async () => {
+    try { mcp = window.claude && window.claude.use ? await window.claude.use("mcp") : null; } catch (e){ mcp = null; }
+    if (!mcp){ $("live").replaceChildren(el("li", "msg", "Live status shows when this page is open in Claude.")); return; }
+    for (const k of ["once", "repeat"]) mcp.watchTool(SERVER, TOOL, Q[k], on(k), {refetchInterval: 60000});
+    $("liveAllow").addEventListener("click", async () => {
+      $("liveAllow").disabled = true;
+      try { for (const k of ["once", "repeat"]){ const r = await mcp.callTool(SERVER, TOOL, Q[k]); had = true; store[k] = (parse(r) || {}).data || []; } renderLive(); $("liveAllow").hidden = true; }
+      catch (e){ liveError(e); } finally { $("liveAllow").disabled = false; }
+    });
+  })();
+})();
+</script>

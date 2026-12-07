@@ -4735,13 +4735,13 @@
   {
    "id": "car_gear_dip",
    "group": "cars",
-   "name": "automatic gearbox change: a short soft dip",
-   "src": "5.5.5; SND-09",
+   "name": "gear changes made for the player: manual-style, done automatically (the note rises, a quick lift and drop at each change, a small body rock)",
+   "src": "5.5.5; SND-09 (coverage id SND-GEARS); his decision of 2 Dec 17:40",
    "kind": "control",
    "loop": false,
    "recipe": {
     "engine": "web_audio",
-    "length_s": 0.3,
+    "length_s": 0.5,
     "loop": false,
     "layers": [
      {
@@ -4753,31 +4753,81 @@
         1.0
        ],
        [
-        0.08,
-        0.82
+        0.05,
+        1.03
        ],
        [
-        0.22,
+        0.14,
+        0.78
+       ],
+       [
+        0.3,
+        0.78
+       ],
+       [
+        0.45,
         1.0
        ]
       ],
-      "gain_db_dip": -4
+      "gain_db_dip": -2,
+      "note": "the note rises through the gear, lifts a hair, drops about a fifth for 0.16 s and climbs again; first values"
+     },
+     {
+      "layer": "control",
+      "target": "car_body_pitch_deg",
+      "curve": [
+       [
+        0,
+        0.0
+       ],
+       [
+        0.1,
+        -0.6
+       ],
+       [
+        0.3,
+        0.3
+       ],
+       [
+        0.5,
+        0.0
+       ]
+      ],
+      "note": "the small body rock at each change: one control value into the car's existing body sway, no new art; first values"
      }
     ],
     "chosen": true,
-    "note": ""
+    "note": "first values, to be set by ear after stage 1"
    },
    "origin": "synthesis",
    "owner": "a car",
    "rules": {
-    "dip_s": 0.22,
-    "dip_chosen": true,
-    "dip_note": "5.5.5 says the length is not yet set; 0.22 s chosen",
-    "gearbox": "three or four speed automatic; up changes two or three times between rest and 50 mph (about 12, 24, 38 mph for four speeds; 15 and 32 for three)",
+    "change_s": 0.45,
+    "change_s_chosen": true,
+    "change_note": "replaces the 0.22 s soft dip; manual-style, but the controls stay automatic: this is a sound and sway rule only, no clutch pedal, no gear lever, no stall",
+    "gears": {
+     "count": "four or five by car",
+     "up_change_mph_four": [
+      12,
+      24,
+      38
+     ],
+     "up_change_mph_five": [
+      10,
+      20,
+      31,
+      43
+     ],
+     "chosen": true,
+     "src": "the four-speed points were already here; the five-speed points are first values chosen 7 Dec"
+    },
     "no_gap": true,
-    "src": "SND-09 own design"
+    "no_manual_crunch": "no grinding and no missed gear; the change is clean",
+    "src": "SND-09; his decision of 2 Dec 17:40 in place of the soft automatic dip"
    },
-   "chosen": true
+   "chosen": true,
+   "coverage_id": "SND-GEARS",
+   "note": "the owner decided on 2 Dec that gear changes sound like a manual's and are made by the game; the id car_gear_dip is kept for the files that read it, and coverage_id SND-GEARS is the build's coverage row"
   },
   {
    "id": "tyres_dry",
@@ -5635,7 +5685,7 @@
    "origin": "synthesis",
    "target_lufs_m_max": -26,
    "reach_key": "tune:sound.reach.ship_horn",
-   "owner": "Meridian Ferry or a ship at the quay",
+   "owner": "a ship at the quay (the ferry's own horn is ferry_horn_timetable)",
    "rules": {
     "interval_s_range_real": [
      55,
@@ -5651,7 +5701,8 @@
      "horns_per_game_hour": 1.24,
      "real_seconds_mean_on_120s": 97,
      "note": "27 to 70 game minutes; the prototype's 55 to 140 real seconds on the 45 s hour was about 2 horns a game hour"
-    }
+    },
+    "ferry_note": "7 Dec: the Meridian Ferry's blast is no longer drawn from this interval; it follows the timetable (ferry_horn_timetable). This interval stays for other ships and may be lowered by ear (first value)"
    },
    "chosen": true
   },
@@ -8713,6 +8764,429 @@
    "owner": "the dock water and the person in it",
    "note": "no voice and no gore; the water only (a cry, if any, is a pain_cry line)",
    "chosen": true
+  },
+  {
+   "id": "radio_two_way_voice",
+   "group": "things",
+   "name": "two-way radio voice: squelch, band-limited, reception that worsens by place",
+   "src": "SND-29; 3.4.3; his decision of 2 Dec 17:44; BUILD-METHOD C8b",
+   "kind": "live_filter",
+   "loop": false,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 0.5,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "filter",
+      "bandpass_hz": [
+       400,
+       2800
+      ],
+      "saturation": 0.2,
+      "note": "band-limited voice; first values"
+     },
+     {
+      "layer": "noise",
+      "colour": "white",
+      "filter": "bandpass",
+      "freq_hz": 2200,
+      "gain_db_good_reception": -45,
+      "gain_db_poor_reception": -30,
+      "note": "carrier hiss; louder when reception is poor; first values"
+     },
+     {
+      "layer": "osc",
+      "wave": "sine",
+      "freq_hz": 1750,
+      "gain_db": -30,
+      "attack_s": 0.002,
+      "decay_s": 0.05,
+      "start_s": 0.0,
+      "note": "key-up squelch, as cab_radio_squelch, at each key-up and key-down"
+     }
+    ],
+    "chosen": true,
+    "note": "the voice is Pauline's line as a subtitle only (4.13); the filter path is built for any radio voice"
+   },
+   "origin": "synthesis",
+   "target_lufs_m_max": -30,
+   "reach_key": "tune:sound.reach.cab_radio",
+   "owner": "the firm's radio in the office and each cab",
+   "rules": {
+    "reception": [
+     "good",
+     "poor"
+    ],
+    "poor_where": "the places the map data marks as poor reception (owed to places data; first value: none until marked)",
+    "hiss_stops_when_set_off": true,
+    "squelch_on_every_call": true,
+    "no_thinking_sound": "the squelch is played only by a radio call, never before a talk answer (RULINGS 24 Nov)"
+   },
+   "note": "Pauline's lines stay subtitles until he adds her voice (4.13); this row is the path the voice would take",
+   "chosen": true
+  },
+  {
+   "id": "phone_voice",
+   "group": "things",
+   "name": "telephone voice: the band-limited line (SND-PHONE)",
+   "src": "SND-30; 3.4.3; his decision of 2 Dec 17:44; BUILD-METHOD C8b",
+   "coverage_id": "SND-PHONE",
+   "kind": "live_filter",
+   "loop": false,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 0.5,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "filter",
+      "bandpass_hz": [
+       300,
+       3400
+      ],
+      "saturation": 0.1,
+      "note": "the telephone band of 300 to 3,400 Hz (standard telephony); line hiss below -48 dB; first values for the hiss"
+     }
+    ],
+    "chosen": true,
+    "note": "any voice heard down a telephone passes this path"
+   },
+   "origin": "synthesis",
+   "target_lufs_m_max": -28,
+   "reach_key": "tune:sound.reach.phone_ring",
+   "owner": "a telephone call (the office telephone, a kiosk, a house phone)",
+   "rules": {
+    "applies_to": "every voice line heard by telephone, including Mickey's voice on the answering machine",
+    "never": "a mobile phone ringtone (SND-11)"
+   },
+   "chosen": true
+  },
+  {
+   "id": "tv_walls_night",
+   "group": "daily",
+   "name": "a television's murmur through the walls of lived-in homes at night (SND-TV-WALLS)",
+   "src": "SND-31; 5.5.3; his pick 15 of 2 Dec 21:15",
+   "coverage_id": "SND-TV-WALLS",
+   "kind": "one_shot",
+   "loop": true,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 8,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "noise",
+      "colour": "pink",
+      "filter": "lowpass",
+      "freq_hz": 600,
+      "gain_db": -30,
+      "note": "wordless murmur with a slow level wander, as through a wall; first values"
+     },
+     {
+      "layer": "osc",
+      "wave": "sine",
+      "freq_hz": 15625,
+      "gain_db": -70,
+      "note": "the faint line whistle of a 1990 set, near the edge of hearing; first value, may be cut by ear"
+     }
+    ],
+    "chosen": true,
+    "note": "a loop; no word is ever intelligible and no real programme is named"
+   },
+   "origin": "synthesis",
+   "target_lufs_m_max": -40,
+   "owner": "a lit window of a lived-in home (houses data)",
+   "rules": {
+    "hours": [
+     "19:00",
+     "23:30"
+    ],
+    "hours_chosen": true,
+    "hours_note": "first values; the set is off after closedown",
+    "heard_within_m": 4,
+    "heard_within_m_chosen": true,
+    "needs": "the window or flat is marked lit and lived in at that hour",
+    "wordless": true,
+    "no_real_programme": true,
+    "reach_note": "no tune.json figure yet; owed"
+   },
+   "chosen": true,
+   "reach_key_owed": "tune.json key sound.reach.tv_walls (no tune.json figure yet; add there)"
+  },
+  {
+   "id": "banger_pop",
+   "group": "daily",
+   "name": "a banger in the Bonfire Night season, heard from out of sight (SND-BANGERS)",
+   "src": "SND-32; 3.7; his decision of 2 Dec 21:14; BUILD-METHOD C29",
+   "coverage_id": "SND-BANGERS",
+   "kind": "one_shot",
+   "loop": false,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 0.6,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "noise",
+      "colour": "white",
+      "filter": "highpass",
+      "freq_hz": 900,
+      "gain_db": -8,
+      "attack_s": 0.001,
+      "decay_s": 0.08,
+      "start_s": 0.0,
+      "note": "a flat crack; first values"
+     },
+     {
+      "layer": "noise",
+      "colour": "pink",
+      "filter": "lowpass",
+      "freq_hz": 500,
+      "gain_db": -16,
+      "attack_s": 0.003,
+      "decay_s": 0.25,
+      "start_s": 0.01,
+      "note": "a short thump and fade"
+     }
+    ],
+    "chosen": true,
+    "note": "stand-in recipe; the made sound is CC0 or own"
+   },
+   "origin": "synthesis",
+   "target_lufs_m_max": -18,
+   "owner": "a person out of sight in the evening (never shown letting one off, S39)",
+   "rules": {
+    "season": {
+     "from": "1990-11-02",
+     "to": "1990-11-11",
+     "evening_hours": [
+      "17:30",
+      "22:30"
+     ],
+     "chosen": true,
+     "note": "first values around Bonfire Night, which timetables.json special_days puts on Saturday 10 Nov; the weekend and the days before it"
+    },
+    "strings": "bangers often come in strings of two to five within 3 s (first value)",
+    "gun_confusion": {
+     "middle_band_hearers": "in the season a middle-band hearer (CS-45) no longer reads two bangs within 3 s as shots; he reads them as shots only when a scream follows or the dial is at Fired or War",
+     "near_band": "unchanged: within 30 m a shot is sure and a hearer flees or takes cover",
+     "far_band": "unchanged: a bang and its hour, no errand",
+     "player": "the player hears every bang and every shot at the same strength (ER-SND-01); only the town's reading changes",
+     "src": "CS-45's middle band; GUN-QUESTIONS-BLIND G36; first values, chosen 7 Dec"
+    },
+    "reach_note": "no tune.json figure yet; owed (a banger carries about as far as CS-45's middle band, to be set)"
+   },
+   "chosen": true,
+   "reach_key_owed": "tune.json key sound.reach.banger (no tune.json figure yet; add there)"
+  },
+  {
+   "id": "firework_launch",
+   "group": "daily",
+   "name": "a firework rising and bursting, heard from out of sight in the season",
+   "src": "SND-32; 3.7; his decision of 2 Dec 21:14",
+   "kind": "one_shot",
+   "loop": false,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 2.0,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "noise",
+      "colour": "white",
+      "filter": "bandpass",
+      "freq_hz": 3000,
+      "gain_db": -24,
+      "attack_s": 0.05,
+      "decay_s": 0.9,
+      "start_s": 0.0,
+      "note": "the rise"
+     },
+     {
+      "layer": "noise",
+      "colour": "pink",
+      "filter": "lowpass",
+      "freq_hz": 800,
+      "gain_db": -10,
+      "attack_s": 0.002,
+      "decay_s": 0.7,
+      "start_s": 1.0,
+      "note": "the burst and its crackle"
+     }
+    ],
+    "chosen": true,
+    "note": "stand-in recipe"
+   },
+   "origin": "synthesis",
+   "target_lufs_m_max": -22,
+   "owner": "a person out of sight in the evening; the town's display on the quay on 10 Nov",
+   "rules": {
+    "season_as": "banger_pop",
+    "display": "Saturday 10 Nov evening (timetables.json bonfire_night); nobody is shown letting one off (S39)",
+    "gun_confusion_as": "banger_pop"
+   },
+   "chosen": true,
+   "reach_key_owed": "tune.json key sound.reach.banger (as banger_pop; owed)"
+  },
+  {
+   "id": "street_reaction_pool",
+   "group": "crowd",
+   "name": "a small pool of voices for street reactions",
+   "src": "SND-34; SND-14; 5.6.1; his decision of 2 Dec 17:44",
+   "kind": "one_shot",
+   "loop": false,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 0.5,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "osc",
+      "wave": "sawtooth",
+      "freq_hz": 170,
+      "gain_db": -14,
+      "attack_s": 0.02,
+      "decay_s": 0.4,
+      "start_s": 0.0,
+      "lowpass_hz": 1800
+     }
+    ],
+    "chosen": true,
+    "note": "stand-in for tests only"
+   },
+   "origin": "voice_tool",
+   "target_lufs_m_max": -24,
+   "reach_key": "tune:sound.reach.call",
+   "owner": "a person in the street",
+   "rules": {
+    "pool_size": 6,
+    "pool_size_chosen": true,
+    "pool_note": "first value, matching SND-14's six speaker kinds; made with Pocket on his PC (4.13) from the voices he casts on the listening page (5.6.1); adults only",
+    "until_made": "a reaction shows as its subtitle alone (4.13)",
+    "never": "a child's voice"
+   },
+   "chosen": true
+  },
+  {
+   "id": "ferry_horn_timetable",
+   "group": "docks",
+   "name": "the ferry's horn by timetable",
+   "src": "SND-35; SND-15; timetables.json ferry; his pick 12 of 2 Dec 21:15",
+   "kind": "one_shot",
+   "loop": false,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 3.0,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "osc",
+      "wave": "sawtooth",
+      "freq_hz": 110,
+      "gain_db": -14,
+      "attack_s": 0.2,
+      "decay_s": 2.6,
+      "start_s": 0.0,
+      "lowpass_hz": 700
+     },
+     {
+      "layer": "osc",
+      "wave": "sawtooth",
+      "freq_hz": 138,
+      "gain_db": -16,
+      "attack_s": 0.2,
+      "decay_s": 2.6,
+      "start_s": 0.0,
+      "lowpass_hz": 700
+     }
+    ],
+    "chosen": true,
+    "note": "the two-note ferry blast of ship_horn, kept"
+   },
+   "origin": "synthesis",
+   "target_lufs_m_max": -26,
+   "reach_key": "tune:sound.reach.ship_horn",
+   "owner": "the Meridian Ferry",
+   "rules": {
+    "plays_at": "each departure from the Hook in timetables.json ferry (mon_sat, sun and the evening service), one blast",
+    "per_game_hour": {
+     "by_day_to_17_15_mon_sat": 2,
+     "after": 1,
+     "note": "one blast per departure; counts follow the timetable"
+    },
+    "plays_at_chosen": true,
+    "plays_at_note": "one blast on departure only is a first value: arrivals and departures together would be four an hour by day, a horn every half real minute",
+    "never": "no blast when no boat sails (Christmas Day after 11:00, the Sunday gaps)",
+    "per_game_hour_chosen": true
+   },
+   "chosen": true
+  },
+  {
+   "id": "sunday_bells",
+   "group": "clocks",
+   "name": "the chapel's Sunday bell, ringing people in",
+   "src": "SND-36; 5.5.3; his pick 13 of 2 Dec 21:15",
+   "kind": "one_shot",
+   "loop": false,
+   "recipe": {
+    "engine": "web_audio",
+    "length_s": 30,
+    "loop": false,
+    "layers": [
+     {
+      "layer": "osc",
+      "wave": "sine",
+      "freq_hz": 220,
+      "gain_db": -10,
+      "attack_s": 0.002,
+      "decay_s": 1.4,
+      "start_s": 0.0,
+      "repeat_every_s": 1.5,
+      "repeats": 20,
+      "note": "the chapel_bell stroke, repeated; first values"
+     }
+    ],
+    "chosen": true,
+    "note": "uses chapel_bell's partials"
+   },
+   "origin": "synthesis",
+   "target_lufs_m_max": -24,
+   "reach_key": "tune:sound.reach.chapel_bell",
+   "owner": "the chapel bell (chapel)",
+   "rules": {
+    "plays_on": "every Sunday, 15 game minutes before the Sunday service opens (places.json chapel hours; first value)",
+    "strokes": 20,
+    "stroke_every_real_s": 1.5,
+    "chosen": true,
+    "except": "Remembrance Sunday's silence (remembrance_silence)"
+   },
+   "chosen": true
+  },
+  {
+   "id": "remembrance_silence",
+   "group": "clocks",
+   "name": "the town's silence on Remembrance Sunday",
+   "src": "SND-37; timetables.json special_days remembrance_sunday; his pick 13 of 2 Dec 21:15",
+   "kind": "rule",
+   "loop": false,
+   "rules": {
+    "date": "1990-11-11",
+    "starts": "11:00",
+    "length_game_minutes": 10,
+    "length_chosen": true,
+    "length_note": "the custom is two minutes, which on a 120 s game hour would be 4 real seconds, too short to hear as silence; 10 game minutes is 20 real seconds, a first value to be set by ear",
+    "during": [
+     "beds and one-shots in the street fall under -30 dBFS (first value)",
+     "no horn, no ferry or ship horn, no bell, no banger, no radio on a set in the street or a shop",
+     "footsteps, speech and the player's own noises stay",
+     "the noise rule is unchanged"
+    ],
+    "after": "a single stroke of the chapel bell, then the day goes on",
+    "not_included": "people standing still and the street's cars halting are seen, cost twice, and wait"
+   },
+   "chosen": true,
+   "origin": "synthesis"
   }
  ],
  "reach_keys": [
@@ -21319,10 +21793,65 @@
    "plays_when": "a radio is tuned to Cutter FM and it is off air (01:00 to 05:30) or lost to signal",
    "chosen": true
   },
-  "speech_rule": "radio_speech lines are played through the source's filter as voice-tool speech by fictional presenters (made like any other voice, SND-22); a link plays between tunes by the programme's link_every_n_tunes; weather lines match the current profile; a live programme may drop a line for 'rl_lost' for 20 s at random 1 time in 6 hours (chosen)",
+  "speech_rule": "radio_speech lines are played through the source's filter as voice-tool speech by fictional presenters (made like any other voice, SND-22); a link plays between tunes by the programme's link_every_n_tunes; weather lines read the seeded days exactly, today and tomorrow, as radio_forecast says (always right); a live programme may drop a line for 'rl_lost' for 20 s at random 1 time in 6 hours (chosen)",
   "tune_choice": "next tune is the next in the programme's tune_pool, wrapping; a tune loops from its beginning if the player stays near; start offset is seeded by game day so the same seed gives the same radio",
   "chosen": true,
-  "place_id_note": "place_id values are places.json ids"
+  "place_id_note": "place_id values are places.json ids",
+  "stage_1": {
+   "id": "radio_stage_1",
+   "src": "5.7.1; SND-28; his decision of 2 Dec 17:44 (the audio set); BUILD-METHOD 4.13 and C2c",
+   "station": {
+    "what": "one fictional local station, the caff's and the office's sets and any lit window",
+    "name": null,
+    "name_note": "to be minted on the brand list (letters-and-print.json owns brand names) and run through canon-gate; Cutter FM stays the pirate station, which comes later",
+    "first_draft": "the presenters, programme grid and tune pools above are a first draft the writing-lane job (4.13) adapts to the local station; none of it is final"
+   },
+   "content": [
+    "a presenter with links between items",
+    "jingles",
+    "hourly news and weather, read from the town's public facts and the game's seeded weather (bulletins below)",
+    "local adverts for fictional firms the data already holds, within the content rule: nothing for drink or gambling",
+    "radio dedications",
+    "a sea-area forecast for the boats",
+    "ferry times from timetables.json"
+   ],
+   "music": {
+    "count": [
+     10,
+     12
+    ],
+    "count_chosen": true,
+    "kind": "period-style instrumentals, no vocals",
+    "made": "on his PC with a music tool on the licence allowlist, as 4.13 sets (the files arrive dry)",
+    "filter": "every item passes the one small-speaker filter in the game's mix (SND-23); 'filter' under each source above",
+    "synthesis_stand_in": "the tunes below stay as the briefs' first sketches and as stand-ins"
+   },
+   "voices": {
+    "new_radio_voices": 2,
+    "cast": "two new radio voices, cast on a listening page later on his yes (5.6.1); until then every spoken item is silent and its text is the brief (4.13)",
+    "made": "with Pocket on his PC (5.6.2)"
+   },
+   "bulletins": {
+    "hourly": "news and weather on the hour, read from the town's public facts (places, timetables, the paper's issues) and the weather draw",
+    "weather_rule": "always right: a bulletin reads the seeded days exactly, today and tomorrow (light-weather.json weather.radio_forecast)",
+    "built_from_pieces": true,
+    "pieces_first_count": {
+     "today": 15,
+     "tomorrow": 6,
+     "sea_area": 3
+    },
+    "pieces_note": "first values: 'today' by day type (3) and the next change in the coming six game hours (5); 'tomorrow' by day type (3) with or without a sunny interval; the sea area by day type; the writing-lane job fixes the count (4.13)",
+    "ferry_times": "read from timetables.json ferry; the next departure from the Hook",
+    "chosen": true
+   },
+   "later": [
+    "songs with words",
+    "the pirate station (Cutter FM)"
+   ],
+   "score": "none in stage 1; a short theme for act ends and endings is decided at stage 2 or 3",
+   "ear": "the owner's ear is the final sound check after stage 1; checks can measure sound but not hear it",
+   "chosen": true
+  }
  },
  "reach_key_map_suggested": {
   "id": "reach_key_map_suggested",

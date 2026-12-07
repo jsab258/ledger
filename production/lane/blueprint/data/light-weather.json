@@ -7122,7 +7122,7 @@
   "id": "weather",
   "src": "2.1.4, 4.8; RULINGS 5 Oct, 7 Oct",
   "never_sunshine": false,
-  "sunshine_rule": "grey the base; rare short bright spells of low autumn sun after rain (his ruling of 30 Nov 13:53, advisor 410, replacing 5 Oct's 'never sunshine'); see bright_spell",
+  "sunshine_rule": "grey the base; bright spells of low autumn sun are more frequent than 30 Nov's 'rare short' (his ruling of 2 Dec 20:10, amending 30 Nov 13:53 and replacing 5 Oct's 'never sunshine'): they open after rain by day (chance 0.5) and as sunny intervals on dry days (chance 0.4 a dry day, late morning to afternoon), last 60 to 180 game minutes (2 to 6 real minutes at 120 real seconds a game hour), up to two a day; see bright_spell",
   "profiles": [
    {
     "id": "dry_overcast",
@@ -7321,16 +7321,26 @@
   },
   "bright_spell": {
    "id": "bright_spell",
-   "src": "2.1.4, 5.4.1, 5.3.3; RULINGS on wip 5 Oct line as amended 30 Nov 13:53 (advisor 410)",
-   "label": "bright spell after rain",
-   "opens_only_when": "a rain or drizzle spell gives way to dry_overcast, by day, between sunrise and sunset from sun_anchors",
-   "chance_per_rain_to_dry_change": 0.12,
-   "length_game_minutes": [
-    10,
-    30
+   "src": "2.1.4, 5.4.1, 5.3.3; RULINGS on wip 5 Oct line as amended 30 Nov 13:53 (advisor 410); his ruling of 2 Dec 20:10 (ADVISOR-COMMITMENTS) amending 30 Nov 13:53",
+   "label": "bright spell: after rain by day, or a sunny interval on a dry day",
+   "opens_only_when": "by day, between sunrise and sunset from sun_anchors, in one of two ways: (a) a rain or drizzle spell gives way to dry_overcast, and a spell opens with chance chance_per_rain_to_dry_change; (b) on a dry_day (weather.day_types), one draw a day with chance chance_per_dry_day opens a sunny interval inside dry_day_open_window. A second spell in a day opens only after the first has closed, and no spell runs past sunset. (The key keeps its old name 'opens_only_when' because schemas.json names it; it now lists two ways.)",
+   "chance_per_rain_to_dry_change": 0.5,
+   "chance_per_dry_day": 0.4,
+   "dry_day_open_window": [
+    "11:00",
+    "14:00"
    ],
-   "max_per_game_day": 1,
-   "expected_per_week_note": "about one to three a week at the November weights (chosen; to be measured on the stage 1 build weather log)",
+   "dry_day_open_window_note": "late morning to afternoon; first value (chosen 7 Dec); the opening time is drawn inside it from the seed",
+   "length_game_minutes": [
+    60,
+    180
+   ],
+   "length_real_seconds_on_120s": [
+    120,
+    360
+   ],
+   "max_per_game_day": 2,
+   "expected_per_week_note": "dry-day intervals alone: 0.38 x 0.4 x 7 = about 1.1 a week at the late October dry_day weight (arithmetic from the weights); after-rain spells come on top and depend on the seeded rain changes; the old 'one to three a week' no longer holds; to be measured on the stage 1 build weather log",
    "sun_disc": true,
    "sun_elevation": "the real elevation for the date and the hour the spell opens, from sun_anchors and elevation_keys (low autumn sun), held fixed for the spell: no moving sun (RULINGS 7 Oct)",
    "key_light_mult_over_overcast": 3.0,
@@ -7348,7 +7358,25 @@
    "exposure_note": "its own exposure so glare reads as glare; the one-stop-darker pin of 29 Oct holds on grey days",
    "same_seed_same_spell": true,
    "chosen": true,
-   "chosen_note": "every figure here chosen, not sourced or measured; stage 1 tries it in the browser build and the PC FPS-page look note may replace the light values"
+   "chosen_note": "the 2 Dec figures (0.5, 0.4, the 60 to 180 game minutes and two a day) are his ruling's words; the open window for dry days, 11:00 to 14:00, and the rule that spells never overlap or pass sunset are first values chosen 7 Dec; every light figure here is chosen, not sourced or measured; stage 1 tries it in the browser build and the PC FPS-page look note may replace the light values"
+  },
+  "radio_forecast": {
+   "id": "radio_forecast",
+   "src": "his ruling of 2 Dec 20:10 (forecasts always right); 5.7.1; SND-28",
+   "rule": "the radio's forecasts are always right: a bulletin reads the seeded days exactly, today and tomorrow, including a sunny interval when the seed draws one; no forecast is ever wrong or softened",
+   "how": "the day type and every spell and bright spell of a game day are a pure function of the game seed and the day number (day_types.how; same_seed_same_weather; same_seed_same_spell), so the bulletin draws tomorrow with the same function and the day then plays what was read",
+   "sea_area": "the boats' sea-area forecast reads the same draw, as words for wind and sea state set by the weather (rain and drizzle days a rougher sea); the words are the writing lane's (4.13)",
+   "chosen": true,
+   "chosen_note": "the rule is his; the sea-area link to the same draw is chosen 7 Dec"
+  },
+  "key_scene_weather": {
+   "id": "key_scene_weather",
+   "src": "ADVISOR-COMMITMENTS 2 Dec 19:50 (the gap) and 7 Dec choice; BLUEPRINT-05 5.4.1",
+   "rule": "a key scene never sets the weather. Its text adapts to the drawn weather: a scene whose text names a weather (07a dry, 12a fine rain) carries a variant for each of the three weathers and plays the one that matches; a scene whose story only works in one weather waits for a seeded day that has it",
+   "why": "setting the weather while a scene plays would break the seeded day, make an earlier forecast wrong against his ruling that forecasts are always right, and break same seed, same weather",
+   "fine_rain": "drizzle",
+   "chosen": true,
+   "chosen_note": "his gap, our choice of 7 Dec for him to overturn"
   },
   "wet_road": {
    "id": "wet_road",
