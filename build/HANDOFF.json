@@ -5,7 +5,7 @@
  "slice": 2,
  "run": "hb-20261207-2245-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-07T23:13+01:00",
+ "written": "2026-12-07T23:16+01:00",
  "status": "paused",
  "what_changed": [
   "Save version 5 (O7): the week's own save now holds every person's place and walk (one record a person, named and crowd, every live field as it stands; a passer-by, keeper, lad or fare also keeps who he is and his own mind), the clock (the run's seed, the tick, each stream's draws) and the street's traffic (its two timers and each moving car and bus). A load makes the people afresh, then puts all three back. New files src/people_save.js and src/save_convert.js; src/saving.js, src/drive.js, src/game/time.js, src/main.js loadWeek.",
@@ -61,7 +61,7 @@
   },
   {
    "oracle": "O3 week same record",
-   "last_error": "Cannot pass on the scratch page by design (its own line stands in FAULTS and the missing town logs page errors). The oracle itself, run on the last scratch page of this slice: for both seeds same true, no first difference, the two digests equal (seed 1990 d855cca991ae, seed 20261207 3b14fcb20d31), moved true, saveOk true; it fails there only on faultReadings 336 (the scratch page's own line at every reading) and the missing town's page errors. The builder's probe, with the same hourly readings through the same door: seed 1990 twice, 168 readings, both saves 61,430 bytes, no difference in the readings or the whole state; a third launch after 20,000 extra title steps the same; seed 20261207 twice, both saves 57,254 bytes, no difference. Not run on a real build."
+   "last_error": "Cannot pass on the scratch page by design (its own line stands in FAULTS and the missing town logs page errors). The oracle itself, run on the scratch page as it stood before the slice's last change (the title's key check, which a run with no key press never reaches): for both seeds same true, no first difference, the two digests equal (seed 1990 d855cca991ae, seed 20261207 3b14fcb20d31), moved true, saveOk true; it fails there only on faultReadings 336 (the scratch page's own line at every reading) and the missing town's page errors. The builder's probe, with the same hourly readings through the same door: seed 1990 twice, 168 readings, both saves 61,430 bytes, no difference in the readings or the whole state; a third launch after 20,000 extra title steps the same; seed 20261207 twice, both saves 57,254 bytes, no difference. Not run on a real build."
   },
   {
    "oracle": "O4 game hour",
@@ -173,7 +173,7 @@
   "B-015",
   "B-016"
  ],
- "minutes": 29.0,
+ "minutes": 30.0,
  "faults": [],
  "next_action": "Slice 3, in this order. (0) The real build is still owed: until the ready-made start (the compiled town, the 13 art files) reaches the session, O1 cannot be checked and no oracle can pass on a real DIST; with it, node build.mjs, then node test/oracles/A1/run.mjs DIST with LEDGER_NODE_MODULES set, and read every oracle there. (1) Play, not the title: start a new game by keys through the door (test/builder/a1_probe_play.mjs does it), move Frank by keys (walk, talk, the car), and take the reload and the same-seed readings there; mend each first difference the probes name. (2) What the save still drops on purpose (src/saving.js serialize and restore: the fare, Ellis's visit, an arrest's stage, Frank at the wheel, armed; the gossip tally): save each or say the drop in a decision line, since law 5 saves every change of state. (3) The boxes behind the title and in play by keys through the door (arrows, Enter, Escape), as B-016 did for the title's menu; a pad press through the door. (4) The town's hourly call on the job queue (src/game/town.js sync) and the spikes traced (TP-01); blind without the town. (5) Speed-up as more fixed steps (main.js logic(), G.fast; clock.js skipTo; work.js) with its cap inside the 4 ms budget, and a test that a week with and without speed-up gives the same record. (6) places() and road() from what is drawn. (7) talk.js's read of the machine's clock. Check with: node test/builder/a1_fixed_step.mjs; node test/builder/a1_save_migration.mjs; LEDGER_NODE_MODULES=node_modules node test/oracles/A1/o5-determinism-lint.mjs; node test/oracles/A1/o8-layers.mjs; python3 harness/data_validator.py --data data; and the browser oracles and the probes in test/builder/ on a scratch DIST."
 }
