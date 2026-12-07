@@ -62,6 +62,23 @@ Clip: https://www.youtube.com/watch?v=RfuEJzT2JhE "All Pistol Reload Animations 
 
 - **G6 revolver reload, lead (one game):** Heavy Revolver: at rest 48.40, tilting 48.45, cylinder out and empties falling 48.55-49.0, speed-loaded and swung back, at rest again 50.70: **about 2.25 s**. Double-Action Revolver: at rest 54.00, tilting by 54.20, back at rest by 56.3-56.4: **about 2.2-2.3 s**. Both from a full emptying with a loader; neither shows whether a reload can be cut short. The Navy Revolver (a loading-gate gun, 56.9 s on) is longer and not read.
 
+## RDR2, Cattleman revolver reload, standing (VMfAzZ7LP1M, read 7 Dec 20:04)
+
+- Source: https://www.youtube.com/watch?v=VMfAzZ7LP1M, a 12 s vertical comparison; the top half is GTA VI trailer footage (not a game anyone can play: not read), the bottom half RDR2 on a jetty, out of a fight. Evidence: F:/LedgerTools/game-inputs/footage/VMfAzZ7LP1M/ (crop sheets 0.40-4.60 and 2.50-3.60).
+- **G6 revolver reload, second game, lead:** at rest 0.6; the gun out of the holster at 0.7, raised and tipped at 0.8, empties out with the muzzle up 0.9-1.0; loaded muzzle down through the gate one round at a time to 3.3; swung up at 3.4 and held ready at 3.5: **about 2.6-2.7 s from raise to ready, as filmed.** Speed: seeking at the middle of each 1/60 s frame, all 39 steps over 1.5-2.15 s differ (no repeated frame), so the clip shows no sign of a slow (a first test seeking on frame edges showed every third frame repeated: that pattern is the pane's seeking, see below). Out of a fight, a full six from empty; the later close-up (9.2 s on) is an edited replay, not read.
+- With GTA V's 2.2-2.3 s (two revolvers, speed-loader), **the full revolver reload sits at about 2.2-2.7 s on two games** (RDR2 longer: a loading gate, one round at a time).
+
+## Frame-rate test correction (7 Dec 20:15)
+
+- Seeking with `currentTime += 1/60` lands on frame edges and shows every third frame "repeated" even on live 60 fps play (GTA V Z4FtSVbDuF0 at 562.3 s: 1 in 3 zero changes); seeking to (n + 0.5)/60 shows every frame different there (one genuine game repeat in 26). **Test frame rates only with mid-frame seeks.** Earlier verdicts from edge seeks are in doubt: Sleeping Dogs' '60 fps is 40' (17:40) and U_Ugcts2INQ's 'slowed replay' (19:06) should be re-tested before either is relied on; the U_Ugcts2INQ figure stays set aside meanwhile (it disagrees with live play on its own).
+
+## GTA V, Mr. Philips mission, first person (Z4FtSVbDuF0, PC 1080p 60 fps, read 7 Dec 20:15)
+
+- Source: https://www.youtube.com/watch?v=Z4FtSVbDuF0 (gold-medal guide, live play, every frame different by the mid-frame test). Evidence: F:/LedgerTools/game-inputs/footage/Z4FtSVbDuF0/.
+- **Melee blow at arm's length (fists' fight.blow_to_ground_s, a third GTA V fall, still one game), lead:** an armed man runs in to arm's length (561.6-562.4); Trevor swings the pistol at his head, the swing in view from 562.50; the head snaps back at 562.60 (contact about 562.55-562.60); he reels with arms flung 562.6-562.8, sinks with hands to his face 562.9-563.1 and is on the ground at about 563.1, the camera turning away at 563.2 (crop sheet 562.40-563.50 every 0.1 s). **About 0.5 s from the blow to the ground; a pistol-whip, so a weapon blow, not a bare fist.** One blow.
+- **G8 hit reaction, second game, lead:** pump shotgun at about 15-20 m (judged by eye), a man walking in the open: the flash at 520.71; blood round his chest 520.76-520.91 while he stays upright and staggers; he buckles 521.06-521.11, is low at 521.16 and on the ground about 521.2 as the camera swings away (crop sheets 520.61-521.71 every 0.1 s and 520.71-521.26 every 0.05 s). **About 0.5 s from the shot to the ground, with about 0.3 s of upright stagger first**; not seen after 521.3. With GTA IV's 0.35-0.5 s at a few metres (no stagger), a body hit from a shotgun downs a man in about 0.35-0.5 s on two games; the stagger appears at the longer range only (one hit each: leads).
+- The rifle fights in Blitz Play (Zv_D8dGJBH8) are at long range: no hit reaction readable. A brightness flash scan over 508-527 s failed in the desert sun (median 1,589 bright pixels a frame): use the change test outdoors, as the method says.
+
 ## Still to read
 
 Draw (G1) and aim settle (G2) need a clip that shows the button or the moment the gun leaves the holster; reload (G6), the empty click (G7), hit reactions (G8). Second games: RDR2 (the Cattleman showcase -bPqec0Wkzw is 30 fps, first person and night in its shooting part: poor), Sleeping Dogs, GTA IV. Fists: FISTS-SOURCES-2026-12-07.md's clips, Sleeping Dogs' 60 fps one first.
