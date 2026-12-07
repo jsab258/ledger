@@ -1,8 +1,8 @@
 {
- "run": "dryrun-F1-verify",
- "role": "verify",
+ "run": "dryrun-F2-build",
+ "role": "build",
  "step": "T0",
- "claimed": "2026-12-07T17:02:56+00:00",
- "refreshed": "2026-12-07T17:03:46+00:00",
- "state": "stopped"
+ "claimed": "2026-12-07T17:05:07+00:00",
+ "refreshed": "2026-12-07T17:05:07+00:00",
+ "state": "claimed"
 }
