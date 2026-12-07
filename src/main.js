@@ -165,7 +165,8 @@ async function boot() {
   // the one and his next step follows the other, so both are state (L5; player.js handsState)
   G.hooks.viewState = handsState;
   // and the counters kept beside the world: the story's (when the street next speaks) and the shell's own
-  G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, unheld: unheldPause });
+  // (sceneEnded: when the last written scene ended, by the seconds played; the use key rests a moment after it)
+  G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, unheld: unheldPause, sceneEnded: Number.isFinite(ui.sceneEndedAt) ? ui.sceneEndedAt : null });
   initUI(camera);
   initPlayer(cv, camera);
   initStory();
@@ -337,12 +338,13 @@ async function boot() {
   addEventListener('keydown', (e) => {
     if (G.story.phase !== 'title' || e.repeat) return;
     if (ui.modal) {
-      // a box behind the title is shut by Escape, as a box in play is (the game's own key handler does nothing
-      // before play, so before this a title box ignored Escape: one of 20 November's faults)
-      if (e.code === 'Escape') {
-        e.preventDefault();
-        uiKey('Escape');
-      }
+      // A box behind the title is worked by keys as a box in play is: the arrows move between its buttons,
+      // Enter presses the one in hand, Escape shuts it. (The game's own key handler does nothing before play,
+      // so before this a title box ignored Escape: one of 20 November's faults.) Typing in a box is left alone.
+      if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(e.code)) return;
+      const inInput = e.target && e.target.tagName === 'INPUT';
+      if (e.code === 'Enter' || e.code === 'Escape' || inInput) e.preventDefault(); // one press is one choice
+      uiKey(e.code);
       return;
     }
     const title = document.getElementById('title');
@@ -427,7 +429,9 @@ async function boot() {
     control: () => ({
       // the ferry shot is the one watched thing: while it runs nothing is his to do, and the door says so
       movesFrank: G.story.phase === 'play' && !G.paused && !ui.modal && !ui.inScene && !ui.shot,
-      picksLine: !!ui.modal && !!document.querySelector('#dialog .opt'),
+      // a line is picked in a talk box, or in a written line's box while its choices are up (the choices of
+      // an answered line stay in the page after their box is put away, so the box itself is asked)
+      picksLine: ui.modal === 'talk' || (ui.modal === 'dialog' && !!document.querySelector('#dopts .opt')),
       cutScene: !!ui.inScene || !!ui.shot,
       paused: !!G.paused,
     }),
@@ -1044,6 +1048,9 @@ function loadWeek(json, phase, ownSeed = false) {
   // the camera looks where it looked at the save and his feet carry him as they did, so the same keys walk
   // Frank the same way after a load
   restoreHands(got.view);
+  // the use key's rest after a scene is counted from the seconds played, which a load sets back: a mark left
+  // from before the load would stop the same key at the same moment after it (found by the walking probe)
+  ui.sceneEndedAt = got.timers && Number.isFinite(got.timers.sceneEnded) ? got.timers.sceneEnded : null;
   if (got.timers) {
     // the counters kept beside the world go back too, so the street speaks at the same moments after a load
     restoreStoryTimers(got.timers.story);

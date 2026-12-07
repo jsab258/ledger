@@ -85,13 +85,20 @@ async function part(tag) {
     const c1 = (await where()).control;
     talk = `${tried.join(', then ')}: ${to.left.toFixed(1)} m off; after the use key movesFrank ${c1.movesFrank} picksLine ${c1.picksLine} cutScene ${c1.cutScene}`;
     if (c1.movesFrank) continue; // nothing opened: the next nearest
-    await tap('Enter', 120); // reads on past a written line or a notice
-    await tap('Tab', 60); // the suggested lines
-    await tap('Enter', 240); // says the one in hand
-    const c2 = (await where()).control;
-    for (let i = 0; i < 4 && !(await where()).control.movesFrank; i++) await tap('Escape', 120);
+    // what opened is answered by keys until control is back: the first choice takes its first line (the 1
+    // key) and every later one its last (the way out is last in the start's boxes), a written line is read
+    // on (Enter), a talk box is left (Escape)
+    let pressed = '', choices = 0;
+    for (let i = 0; i < 24; i++) {
+      const c = (await where()).control;
+      if (c.movesFrank) break;
+      const open = await g.page.evaluate(() => { const e = document.getElementById('dialog'), up = !!e && !e.classList.contains('hidden'); return { dialog: up, lines: up ? document.querySelectorAll('#dopts .opt').length : 0 }; });
+      const k = open.dialog ? (open.lines ? (choices++ ? 'Digit' + Math.min(9, open.lines) : 'Digit1') : 'Enter') : 'Escape';
+      pressed += (pressed ? ' ' : '') + k.replace('Digit', '');
+      await tap(k, 180);
+    }
     const c3 = (await where()).control;
-    talk += `; after Enter, Tab, Enter movesFrank ${c2.movesFrank} picksLine ${c2.picksLine}; after Escape movesFrank ${c3.movesFrank}`;
+    talk += `; keys pressed: ${pressed || 'none'}; control back ${c3.movesFrank}`;
     break;
   }
   await hold(['KeyZ'], 600); // the wait key: time runs on

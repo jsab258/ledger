@@ -21,9 +21,21 @@ try {
     for (let i = 0; i < 9 && p.focus !== want; i++) { await key('ArrowDown', 5); p = await page(); }
     const focused = p.focus === want;
     await key('Enter'); const open = await page();
+    await key('ArrowDown', 5); const inside = await page(); // inside the box the arrows move between its buttons
     await key('Escape'); const shut = await page();
-    say(focused && open.panel && !shut.panel && shut.title, `title, ${want}: the arrows reach it ${focused}; Enter opens a box ${open.panel} ("${open.heading}"); Escape shuts it ${!shut.panel} and the title is back ${shut.title}`);
+    say(focused && open.panel && !shut.panel && shut.title, `title, ${want}: the arrows reach it ${focused}; Enter opens a box ${open.panel} ("${open.heading}"); inside it ArrowDown puts "${inside.focus}" in hand; Escape shuts it ${!shut.panel} and the title is back ${shut.title}`);
     if (shut.panel) { await g.page.evaluate(() => document.querySelector('#panel .close, #panel button') && document.querySelector('#panel .close, #panel button').click()); await g.door.tick({ steps: 10 }); }
+  }
+  {
+    // a box shut by its own button, by keys: Credits, the arrows to its Back, Enter
+    let q = await page();
+    for (let i = 0; i < 9 && q.focus !== 'Credits'; i++) { await key('ArrowDown', 5); q = await page(); }
+    await key('Enter');
+    let b = await page();
+    for (let i = 0; i < 12 && b.focus !== 'Back'; i++) { await key('ArrowDown', 5); b = await page(); }
+    await key('Enter'); const shut = await page();
+    say(b.focus === 'Back' && !shut.panel && shut.title, `title, Credits shut by its own Back button with the arrows and Enter: Back in hand ${b.focus === 'Back'}; the box shut ${!shut.panel} and the title is back ${shut.title}`);
+    if (shut.panel) await key('Escape');
   }
   let p = await page();
   for (let i = 0; i < 9 && p.focus !== 'New game'; i++) { await key('ArrowDown', 5); p = await page(); }
