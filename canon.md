@@ -69,10 +69,13 @@ canon lines it changes, and canon cites the record at those lines.
   retired as a reference bar.
 
 ## Premise and cast (the baseline: Jafar, 2026-09-28, OPEN 2)
-- Player: Tom Nowak, 32, son of a Polish post-war settler and Mickey's sister,
+- Player: Frank Nowak, 32, son of a Polish post-war settler and a British
+  mother, Mickey's sister (renamed from Tom by Jafar, 24 November 2026, his pick
+  relayed by advisor 348: Tom and Tommy echoed another crime game's hero; the
+  internal id may stay tom, never seen or heard),
   arriving with one suitcase and a letter. His uncle Mickey (Michael Suddaby)
   has died and left him Mickey's, a minicab office in the Hook (D19), plus a half-dead criminal
-  outfit and a book of uncollectable debts. Tom has never been to the Hook: he is a stranger
+  outfit and a book of uncollectable debts. Frank has never been to the Hook: he is a stranger
   to everyone there, known only as Mickey's nephew by name (Jafar, 2026-09-23).
   His life before the Hook is left unsaid: he never tells (Jafar, 2026-09-28).
   Two or three people may ask (DS Ellis, Alison Sedman and Ada Vane), and he
@@ -88,10 +91,22 @@ canon lines it changes, and canon cites the record at those lines.
 - Detective: DS Carol Ellis. Day-life ring: Darren Milner (25, the street hustler),
   Ada, June Suddaby (Mickey's estranged daughter), Father Brendan Walsh (the
   Irish-born parish priest), Alison Sedman (journalist love interest), Philip
-  Danby (teacher love interest), the Fixer, Keith Garbutt (broker between all
+  Danby (teacher, a friend, never a love interest: Jafar, 30 November 2026), the Fixer, Keith Garbutt (broker between all
   three rivals). Ada was never a teacher (Jafar, 2026-09-28).
+- The story frame (Jafar, 24 November 2026, advisor 348): the main opponent is
+  Danny Cammack, who once drove Mickey's own car (car two, the key he never
+  gave back); the big loss: Ron walks in at the night between only if the bond
+  holds (Frank kept faith: lessons, no betrayal), else, or with Ron dead, the
+  line falls on Frank himself, no stand-in (Jafar, 29 November 2026); Ron goes
+  quiet after it on every path, and if Frank took the pen for him, an amends
+  lets him name the buildings again in the last week; the Landing's first gun
+  fires on every path, who is hit following the night, and the old man still
+  dies of his chest before Grace's, if play has not killed him first
+  (29 November; advisor 416, 30 November);
+  the ending counts Ron and Sheila as friends too; Mickey's envelope holds a
+  copy of the night's fares.
 - What the town calls you reads out your standing: the new owner, then Nowak, then
-  Tom, then Tommy. The gate is knowing, not liking. Sheila is the one exception
+  Frank, then Frankie (Jafar, 24 November 2026; was Tom, then Tommy). The gate is knowing, not liking. Sheila is the one exception
   (Jafar, 2026-09-29): she withholds his name until she trusts him, as she
   promised Mickey she would size up whoever inherited.
 - NAMES, ruled by Jafar 2026-09-24 (DECISIONS, the casting research's renames):
@@ -100,7 +115,10 @@ canon lines it changes, and canon cites the record at those lines.
   Philip Danby, Danny Ro Danny Cammack, Tom Novak Tom Nowak, and the last rung
   Toma Tommy. Mickey's, Ada and June are kept. Ruled 2026-09-28 on the town
   page: Father Emil became Father Brendan Walsh (Father Walsh to the street),
-  the Fixer is Keith Garbutt, and June's surname is her father's, Suddaby. The old names survive only as
+  the Fixer is Keith Garbutt, and June's surname is her father's, Suddaby.
+  Ruled 2026-11-24 (advisor 348): Tom Nowak became Frank Nowak and the last
+  rung Tommy became Frankie; Tom and Tommy are gone everywhere players see or
+  hear. The old names survive only as
   internal ids (lena, rocco, sam and the rest), like the east_parade_* asset
   names: identifiers, never what the player sees or hears.
 
@@ -174,6 +192,12 @@ which clauses the gate checks and which it does not claim to.
   feels is tension, risk and a rise to power, and every job is tense because
   the town is watching.
 
+## Pillar: real-world agency (Jafar, 25 November 2026)
+- Real-world agency: what a person could plausibly do in Britain in 1990,
+  the game answers by general rules, consistently, and the town remembers.
+  (His words 25 Nov 15:02, advisor 394: since July and August he has said
+  the player should have real-world agency; the general rules are that.)
+
 ## What LEDGER is not (D24 of 2026-09-14, rewritten to the pillar: Jafar, 19 November 2026)
 - NOT a gossip simulator, NOT a taxi simulator, NOT an economy simulation,
   NOT a story-first narrative game. His words: "we don't want a gossip
@@ -202,7 +226,7 @@ which clauses the gate checks and which it does not claim to.
    legacy reference build; the C# Core stays the source of truth the C++
    port is checked against. Kept as item 1 so that "OPEN 2" above keeps
    its meaning; it is not open.
-2. Narrative survival: DECIDED 2026-09-28 by Jafar. Tom Nowak, the three acts,
+2. Narrative survival: DECIDED 2026-09-28 by Jafar. Tom Nowak (Frank Nowak since 2026-11-24), the three acts,
    the three rivals and the empire roster are the baseline, as the story outline
    he approved that day tells them (game-design/story-outline-2026-09-28.md).
    Kept as item 2 so that "OPEN 2" above keeps its meaning. What stays open of
