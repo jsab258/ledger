@@ -153,7 +153,7 @@ Buildings and ground.
 
 ### 5.3.3 Wet street
 
-- How it works: The wet street is dark, glistening, mirroring sky and buildings, with puddles as water (ruling 3 Oct); the weather is dry overcast, drizzle or rain, with one wetness value driving look, hearing and who is out. A wet road takes about 3 to 14 hours to dry and puddles days, with rain on about 12 days a month; grey is the base, and after rain a rare short bright spell of low autumn sun lights the wet street and brick (glare, reflections, drying; 2.1.4, his ruling of 30 Nov 13:53, replacing 5 Oct's 'never sunshine').
+- How it works: The wet street is dark, glistening, mirroring sky and buildings, with puddles as water (ruling 3 Oct); the weather is dry overcast, drizzle or rain, with one wetness value driving look, hearing and who is out. A wet road takes about 3 to 14 hours to dry and puddles days, with rain on about 12 days a month; grey is the base, and after rain, or as a sunny interval on a dry day, a short bright spell of low autumn sun lights the street and brick (glare, reflections on what is wet, drying; 2.1.4, his ruling of 30 Nov 13:53, replacing 5 Oct's 'never sunshine', made more frequent by his decision 46 of 2 Dec; C-556).
 - Standard: Ruling 3 Oct bars for the wet street Test: the gate
 - Source: RULINGS 3 Oct (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 3 Oct, 5 Oct; DESIGN §6; LIGHT-WEATHER-VALUES-2026-11-17; PARTS-TREE 5.3.3
 - Status: outside. Coverage row: 5.3.3.
@@ -330,6 +330,7 @@ Silence is the commonest music; never combat music.
 - Status: ruled (his ruling or canon). Coverage row: 5.7.1. Conflicts settled: C-116, C-117, C-305.
 - Prep: SOUND-PLAN SND-21 to 23: no music unless a world source (caff radio, record through a window, chapel organ, club radio, busker) is within its distance; the prototype's generated score is removed; world music passes a small-speaker filter; every tune carries its tool and licence line.
 - Prep (7 Dec): SOUND-PLAN SND-28 (the station, bulletins and weather), SND-29 (two-way radio voice), SND-30 (telephone voice) and SND-34 (the street reaction voice pool); data/sounds.json radio.stage_1 and its new rows. BUILD-METHOD C2c builds the station, C8b the radio set and telephone, 4.13 the hand-off.
+- His decision 61 (7 Dec 2026): the bulletins may carry real 1990 national news as background only (headlines such as the poll tax, the Gulf build-up and the new Prime Minister from 28 November), with no real voices or quotes; townspeople answer it with a line of their own temper and never give an opinion on a real person; live talk still names no public figure (RULINGS 29 Sep). The line is under 2.1.6 (keeper run 10).
 - Data (run 5): exact values in production/lane/blueprint/data/sounds.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G20, G21.
 - Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES), one game): the car radio names its station (GTA V); a candidate line, within canon's Brands and law (every brand fictional; the pirate station is owed by the brand bible), content shortfall for the loops.
