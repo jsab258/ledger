@@ -534,7 +534,7 @@ His answers in the advisor's chat (production/lane/advisor/ADVISOR-COMMITMENTS.m
 | 49 | Shop hours | one early-closing afternoon a week and Sunday closing as the law then stood; never blocks a story step or a must-have; one corner shop open every day; signs and talk tell the player | places.json, 2.x | G23 |
 | 50 | Car details from GTA | cold starts and a cooling engine's tick, horns and shouts at a blocked street, traffic by hour and day: stage 1; the rest catalogued for later | 1.2.1, 2.x | G23 |
 | 51 | Driving and traffic reactions | small stuff is colour only; touching someone gets a person reacting (GV3); a pattern of bad driving in the firm's cars becomes slow, reversible talk; passengers react; serious harm is a police case, never game over; no driving-sim chores; a car without the firm's name keeps dirty work off the firm | GV3, 2.6.7 | G26 |
-| 52 | Armed men | take cover and fight by CS-36 to CS-46 (gunfight pass), replacing "shoot from where they stand" | CS-23, CS-36 to CS-46 | G10 |
+| 52 | Armed men | take cover and fight by CS-36 to CS-46 (gunfight pass), replacing "shoot from where they stand" (advisor's choice, his to overturn) | CS-23, CS-36 to CS-46 | G10 |
 | 53 | Cover | by gun, material class, thickness, angle and layers (CS-37, data/cover.json); thin soft cover bends the aim; no ricochets | CS-37 | G13 |
 | 54 | The sawn-off's one round | birdshot | CS-37, cover.json | G19 |
 | 55 | Hard-cover outline | an optional assist with the aim aids, off by default | AX-05, CS-37 | G24 |
