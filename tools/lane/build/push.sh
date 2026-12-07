@@ -3,19 +3,27 @@
 # hard limit has passed, refuses main, wip and lane-2026-11, and never forces.
 #   tools/lane/build/push.sh RUN BRANCH        push HEAD to origin's BRANCH (a fast-forward only)
 #   tools/lane/build/push.sh selftest
+# Trial refs (the dry run): with LEDGER_LEASE_REF naming a trial lease, the trial's lease branch is refused like the
+# real one, and stage-1-build, stage-1-lease and stage-1-wip/* are refused, so a trial never touches the real build.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 push() {
   local run=$1 branch=$2
   case "$branch" in
     main|wip|lane-2026-11|refs/heads/main|refs/heads/wip|refs/heads/lane-2026-11) echo "PUSH REFUSED: $branch is never pushed by the build"; return 1 ;;
-    stage-1-lease) echo "PUSH REFUSED: the lease branch is written only by lease.py"; return 1 ;;
+    stage-1-lease|"${LEDGER_LEASE_REF:-stage-1-lease}") echo "PUSH REFUSED: the lease branch is written only by lease.py"; return 1 ;;
   esac
+  if [ "${LEDGER_LEASE_REF:-stage-1-lease}" != stage-1-lease ]; then
+    case "$branch" in
+      stage-1-build|stage-1-wip/*) echo "PUSH REFUSED: a trial (lease ${LEDGER_LEASE_REF}) never pushes the real build's branches"; return 1 ;;
+    esac
+  fi
   case "$*" in *--force*|*-f\ *|*+*) echo "PUSH REFUSED: never forced"; return 1 ;; esac
   python3 "$HERE/lease.py" own "$run" || { echo "PUSH REFUSED: the lease is not $run's, or its hard limit has passed"; return 1; }
   git push -q origin "HEAD:refs/heads/$branch"
 }
 selftest() {
+  unset LEDGER_LEASE_REF LEDGER_BUILD_REF LEDGER_WIP_PREFIX
   local t ok=0 bad=0; t=$(mktemp -d)
   git init -q --bare -b main "$t/o.git"; git clone -q "$t/o.git" "$t/c" 2>/dev/null; cd "$t/c" || return 1
   git config user.email t@example.invalid; git config user.name t
@@ -30,6 +38,14 @@ selftest() {
   push run-p wip >/dev/null 2>&1; [ $? -ne 0 ]; chk $? 0 "planted: a push to wip refused"
   python3 "$HERE/lease.py" stop run-p >/dev/null
   push run-p stage-1-wip/A1 >/dev/null 2>&1; [ $? -ne 0 ]; chk $? 0 "planted: a push after the lease was stopped refused"
+  export LEDGER_LEASE_REF=stage-1-trial-lease
+  python3 "$HERE/lease.py" claim run-t build T0 >/dev/null
+  push run-t stage-1-trial-wip/T0 >/dev/null 2>&1; chk $? 0 "trial: a push to the trial's wip branch under the trial lease"
+  push run-t stage-1-build >/dev/null 2>&1; [ $? -ne 0 ]; chk $? 0 "trial planted: a push to stage-1-build refused"
+  push run-t stage-1-wip/T0 >/dev/null 2>&1; [ $? -ne 0 ]; chk $? 0 "trial planted: a push to stage-1-wip/T0 refused"
+  push run-t stage-1-trial-lease >/dev/null 2>&1; [ $? -ne 0 ]; chk $? 0 "trial planted: a push to the trial lease branch refused"
+  [ -z "$(git ls-remote origin refs/heads/stage-1-build 'refs/heads/stage-1-wip/T0')" ]; chk $? 0 "trial: the real refs were never written"
+  python3 "$HERE/lease.py" stop run-t >/dev/null; unset LEDGER_LEASE_REF
   cd / && rm -rf "$t"
   echo "$ok of $((ok+bad)) hold"; [ $bad = 0 ]
 }

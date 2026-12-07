@@ -7,7 +7,8 @@
 #   tools/lane/build/lease.sh keep RUN [STEP]         the loop (start it in the background); STEP: checkpoint it
 #   tools/lane/build/lease.sh stop RUN                write the stamp as stopped
 #   tools/lane/build/lease.sh selftest                the lease's planted faults, then the loop's
-# LEASE_REFRESH_S, LEASE_CHECKPOINT_S and LEASE_HARD_S shorten the times for tests.
+# LEASE_REFRESH_S, LEASE_CHECKPOINT_S and LEASE_HARD_S shorten the times for tests. LEDGER_LEASE_REF and
+# LEDGER_WIP_PREFIX point the lease and the checkpoints at a trial's refs (lease.py).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 PY="python3 $HERE/lease.py"
@@ -41,6 +42,7 @@ keep() {
 }
 
 selftest() {
+  unset LEDGER_LEASE_REF LEDGER_BUILD_REF LEDGER_WIP_PREFIX
   $PY selftest || return 1
   # the loop: a hard limit of 3 s with a 1 s refresh must stop refreshing and stop a planted browser
   local t; t=$(mktemp -d)

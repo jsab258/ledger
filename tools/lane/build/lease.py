@@ -12,11 +12,17 @@
 STAMP: {"run", "role", "step", "claimed", "refreshed", "state": claimed | alive | stopped | expired}. Live: claimed
 or alive, refreshed under 12 minutes ago and claimed under 55 minutes ago. The hard limit is 50 minutes after
 the claim (LEASE_HARD_S overrides, for tests). Every write is a fast-forward push; nothing is ever forced.
+Trial refs (the dry run): LEDGER_LEASE_REF names the lease branch (default stage-1-lease) and LEDGER_WIP_PREFIX the
+checkpoint branches' prefix (default stage-1-wip/; for a trial lease X-lease, X-wip/). A trial never writes
+stage-1-lease, stage-1-build or stage-1-wip/ (exit 2).
 lease.sh keeps it alive (a shell loop); push.sh asks "own" before every push.
 """
 import datetime as dt, json, os, shutil, subprocess, sys, tempfile
 
-BRANCH = "stage-1-lease"
+REAL_LEASE, REAL_BUILD, REAL_WIP = "stage-1-lease", "stage-1-build", "stage-1-wip/"
+BRANCH = os.environ.get("LEDGER_LEASE_REF") or REAL_LEASE
+WIP = os.environ.get("LEDGER_WIP_PREFIX") or (REAL_WIP if BRANCH == REAL_LEASE else
+                                              (BRANCH[:-len("-lease")] if BRANCH.endswith("-lease") else BRANCH) + "-wip/")
 HARD_S = int(os.environ.get("LEASE_HARD_S", 50 * 60))
 LIVE_S, EXPIRE_S = int(os.environ.get("LEASE_LIVE_S", 12 * 60)), int(os.environ.get("LEASE_EXPIRE_S", 55 * 60))
 OWN_PATHS = ["src", "data", "test/drivers", "test/cases", "test/builder", "build/HANDOFF.json", "build/DECISIONS.md",
@@ -120,7 +126,7 @@ def stop(run):
 
 def checkpoint(step):
     """The builder's working tree, its own paths only, as a commit on stage-1-wip/STEP (never its guarded files)."""
-    branch = "stage-1-wip/" + step
+    branch = WIP + step
     git("fetch", "-q", "origin", branch, check=False)
     parent = git("rev-parse", "-q", "--verify", "origin/" + branch, check=False).stdout.strip() or git("rev-parse", "HEAD").stdout.strip()
     tmp_index = tempfile.mktemp(prefix="lease-index-")
@@ -144,7 +150,18 @@ def checkpoint(step):
     return r.returncode
 
 
+def trial_refused():
+    """A trial (a lease ref other than stage-1-lease) never touches the real refs."""
+    if BRANCH == REAL_LEASE:
+        return None
+    if BRANCH == REAL_BUILD or WIP == REAL_WIP or WIP.rstrip("/") in (REAL_LEASE, REAL_BUILD):
+        return "a trial lease (%s) with the real refs (wip prefix %s)" % (BRANCH, WIP)
+    return None
+
+
 def selftest():
+    global BRANCH, WIP
+    BRANCH, WIP = REAL_LEASE, REAL_WIP
     tmp = tempfile.mkdtemp(prefix="lease-")
     here = os.path.abspath(__file__)
     results = []
@@ -163,7 +180,8 @@ def selftest():
         subprocess.run(["git", "-C", a, "commit", "-q", "-m", "base"], check=True)
         subprocess.run(["git", "-C", a, "push", "-q", "origin", "HEAD:main"], check=True)
         def run(d, *args, env=None):
-            e = dict(os.environ, **(env or {}))
+            e = {k: v for k, v in os.environ.items() if not k.startswith("LEDGER_")}
+            e.update(env or {})
             return subprocess.run([sys.executable, here] + list(args), cwd=d, capture_output=True, text=True, env=e)
         r = run(a, "claim", "run-a", "build", "A1")
         results.append(("claim on a stopped (missing) lease", r.returncode == 0, r.stdout))
@@ -208,6 +226,22 @@ def selftest():
         # the lease branch only ever holds build/STAMP
         files = git_out(a, "ls-tree", "-r", "--name-only", "origin/" + BRANCH)
         results.append(("the lease branch holds only build/STAMP", files.split() == ["build/STAMP"], files))
+        # trial refs: the claim and the checkpoint go to the trial's branches, never the real ones
+        trial = {"LEDGER_LEASE_REF": "stage-1-trial-lease"}
+        before = git_out(a, "ls-remote", "origin", "refs/heads/stage-1-lease", "refs/heads/stage-1-wip/*")
+        r = run(b, "claim", "run-t", "build", "T0", env=trial)
+        os.makedirs(os.path.join(a, "data"), exist_ok=True)
+        open(os.path.join(a, "data", "trial.json"), "w").write("{}\n")
+        r2 = run(a, "checkpoint", "T0", env=trial)
+        heads = git_out(a, "ls-remote", "origin")
+        after = git_out(a, "ls-remote", "origin", "refs/heads/stage-1-lease", "refs/heads/stage-1-wip/*")
+        results.append(("trial: the claim writes stage-1-trial-lease and the checkpoint stage-1-trial-wip/T0, the real refs unchanged",
+                        r.returncode == 0 and r2.returncode == 0 and "refs/heads/stage-1-trial-lease" in heads
+                        and "refs/heads/stage-1-trial-wip/T0" in heads and before == after, heads))
+        r = run(b, "claim", "run-t2", "build", "T0", env=dict(trial, LEDGER_WIP_PREFIX="stage-1-wip/"))
+        results.append(("trial planted: a trial lease with the real wip prefix is refused", r.returncode == 2, r.stdout))
+        r = run(b, "claim", "run-t3", "build", "T0", env={"LEDGER_LEASE_REF": "stage-1-build"})
+        results.append(("trial planted: a lease ref naming stage-1-build is refused", r.returncode == 2, r.stdout))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     bad = 0
@@ -230,6 +264,10 @@ def main():
     cmd = a[0]
     if cmd == "selftest":
         return selftest()
+    why = trial_refused()
+    if why:
+        print("LEASE: refused, " + why)
+        return 2
     if cmd == "claim" and len(a) >= 4:
         return claim(a[1], a[2], a[3])
     if cmd == "refresh" and len(a) >= 2:

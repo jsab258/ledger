@@ -5,8 +5,11 @@
   python tools/lane/build/heartbeat.py --state STATE.json --stamp STAMP --readings ROWS.json [--now ISO]
   python tools/lane/build/heartbeat.py --new-state PROMPT.md > STATE.json      the launch state, every step todo
   python tools/lane/build/heartbeat.py --selftest
+  Trial refs (the dry run, BUILD-METHOD 4.6): --build-ref REF --lease-ref REF, or the environment variables
+  LEDGER_BUILD_REF and LEDGER_LEASE_REF (the options win). A trial names both, and neither may be stage-1-build or
+  stage-1-lease, so a trial never reads the real state or claims the real lease (exit 2, nothing read).
 
-It fetches origin's stage-1-build and stage-1-lease, reads build/STATE.json and build/STAMP from them (or the
+It fetches origin's stage-1-build and stage-1-lease (each on its own, so one missing ref never hides the other), reads build/STATE.json and build/STAMP from them (or the
 files given), and the readings the session read from his page (ROWS.json: the rows of the reports collection,
 each {"at", "text"}; a reading is a row whose text holds "Allowance: N%", marked build only when it also holds
 "build only since the last reading: yes"). The first line printed is the word; lines after it starting "row:"
@@ -32,6 +35,7 @@ LIVE_REFRESH_MIN, EXPIRE_MIN = 12, 55
 R_DEFAULT, CEILING, FALLBACK_CEILING = 12.0, 85.0, 75.0
 FRESH_H, FALLBACK_MAX_H = 24, 96
 REVIEW_EVERY_MIN, BREAKER_EVENTS, WAIT_H = 120, 3, 24
+REAL_BUILD, REAL_LEASE = "stage-1-build", "stage-1-lease"
 
 
 def t(s):
@@ -173,6 +177,23 @@ def decide(state, stamp, readings, now):
     return "wait", "nothing to do", rows
 
 
+def pick_refs(build_ref=None, lease_ref=None, env=None):
+    """(build ref, lease ref) or raises ValueError: the options, else LEDGER_BUILD_REF and LEDGER_LEASE_REF, else the
+    real refs. A trial (either ref not the real one) must name both, and neither may be a real ref."""
+    env = os.environ if env is None else env
+    b = build_ref or env.get("LEDGER_BUILD_REF") or REAL_BUILD
+    l = lease_ref or env.get("LEDGER_LEASE_REF") or REAL_LEASE
+    if (b, l) != (REAL_BUILD, REAL_LEASE) and ({b, l} & {REAL_BUILD, REAL_LEASE} or b == l):
+        raise ValueError("a trial names both its own refs and never a real one (build %s, lease %s)" % (b, l))
+    return b, l
+
+
+def fetch_ref(repo, ref):
+    """Fetch one branch into origin/REF; False when it is missing or unreachable (then it reads as absent)."""
+    r = subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", "+refs/heads/%s:refs/remotes/origin/%s" % (ref, ref)], capture_output=True)
+    return r.returncode == 0
+
+
 def git_json(repo, ref, path):
     r = subprocess.run(["git", "-C", repo, "show", "%s:%s" % (ref, path)], capture_output=True, text=True)
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
@@ -258,9 +279,65 @@ def selftest():
     ok = len(rows) == 1 and rows[0]["percent"] == 14 and rows[0]["build_only"]
     bad += not ok
     print(("ok   " if ok else "FAIL ") + "readings read from rows (one reading, build only)")
-    total = len(cases) + 4
+    n_refs, bad_refs = refs_selftest()
+    bad += bad_refs
+    total = len(cases) + 4 + n_refs
     print("%d of %d hold" % (total - bad, total))
     return 1 if bad else 0
+
+
+def refs_selftest():
+    """The trial refs: a scratch origin where the real refs say build and the trial refs say verify."""
+    import shutil, tempfile
+    tmp = tempfile.mkdtemp(prefix="ledger-hb-refs-")
+    here = os.path.abspath(__file__)
+    out = []
+    try:
+        origin, work = os.path.join(tmp, "o.git"), os.path.join(tmp, "w")
+        g = lambda d, *a: subprocess.run(["git", "-C", d] + list(a), capture_output=True, text=True, check=True).stdout.strip()
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True)
+        subprocess.run(["git", "clone", "-q", origin, work], check=True, capture_output=True)
+        g(work, "config", "user.email", "t@example.invalid"); g(work, "config", "user.name", "t")
+        def put(branch, path, obj):
+            if subprocess.run(["git", "-C", work, "checkout", "-q", branch], capture_output=True).returncode:
+                g(work, "checkout", "-q", "--orphan", branch)
+                subprocess.run(["git", "-C", work, "rm", "-rqf", "."], capture_output=True)
+            os.makedirs(os.path.join(work, "build"), exist_ok=True)
+            json.dump(obj, open(os.path.join(work, path), "w"))
+            g(work, "add", path); g(work, "commit", "-q", "-m", branch); g(work, "push", "-q", "origin", "HEAD:refs/heads/" + branch)
+        now = "2026-12-09T10:00:00+01:00"
+        stopped = {"run": "x", "role": "build", "claimed": "2026-12-09T08:42:00+01:00", "refreshed": "2026-12-09T09:30:00+01:00", "state": "stopped"}
+        put("stage-1-build", "build/STATE.json", {"state": "running", "steps": [{"id": "A1", "status": "building", "slices_left": 3}]})
+        put("stage-1-lease", "build/STAMP", stopped)
+        put("stage-1-trial", "build/STATE.json", {"state": "running", "steps": [{"id": "T0", "status": "todo"}]})
+        put("stage-1-trial-lease", "build/STAMP", stopped)
+        rows = os.path.join(tmp, "rows.json")
+        json.dump([{"at": "2026-12-09T08:00:00+01:00", "text": "Allowance: 20%"}], open(rows, "w"))
+        def run(clone, extra=(), env=None):
+            e = {k: v for k, v in os.environ.items() if not k.startswith("LEDGER_")}
+            e.update(env or {})
+            r = subprocess.run([sys.executable, here, "--repo", clone, "--readings", rows, "--now", now] + list(extra), capture_output=True, text=True, env=e)
+            return r.returncode, (r.stdout.split() or [""])[0]
+        fresh = lambda name: (subprocess.run(["git", "clone", "-q", "--no-checkout", origin, os.path.join(tmp, name)], check=True, capture_output=True), os.path.join(tmp, name))[1]
+        trial = {"LEDGER_BUILD_REF": "stage-1-trial", "LEDGER_LEASE_REF": "stage-1-trial-lease"}
+        out.append(("refs: no option reads the real refs (build)", run(fresh("c1")) == (0, "build")))
+        out.append(("refs: the environment variables read the trial refs (verify)", run(fresh("c2"), env=trial) == (0, "verify")))
+        out.append(("refs: the options read the trial refs (verify)", run(fresh("c3"), ["--build-ref", "stage-1-trial", "--lease-ref", "stage-1-trial-lease"]) == (0, "verify")))
+        out.append(("refs planted: a trial build ref with the real lease is refused, nothing read", run(fresh("c4"), env={"LEDGER_BUILD_REF": "stage-1-trial"})[0] == 2))
+        out.append(("refs planted: a trial pointed at stage-1-build is refused", run(fresh("c5"), env={"LEDGER_BUILD_REF": "stage-1-build", "LEDGER_LEASE_REF": "stage-1-trial-lease"})[0] == 2))
+        live = dict(stopped, state="alive", claimed="2026-12-09T09:42:00+01:00", refreshed="2026-12-09T09:55:00+01:00")
+        put("stage-1-trial-lease", "build/STAMP", live)
+        out.append(("refs planted: the trial lease live, the real one stopped: the trial waits", run(fresh("c6"), env=trial) == (0, "wait")))
+        out.append(("refs: the real refs still say build while the trial lease is live", run(fresh("c7")) == (0, "build")))
+        subprocess.run(["git", "-C", work, "push", "-q", "origin", "--delete", "stage-1-trial-lease"], check=True, capture_output=True)
+        out.append(("refs: the trial lease ref missing reads as not launched (wait)", run(fresh("c8"), env=trial) == (0, "wait")))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    bad = 0
+    for name, ok in out:
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + name)
+    return len(out), bad
 
 
 def main():
@@ -273,13 +350,17 @@ def main():
         return 0
     now = t(arg("--now")) if arg("--now") else dt.datetime.now(ZURICH)
     repo = arg("--repo") or "."
+    try:
+        build_ref, lease_ref = pick_refs(arg("--build-ref"), arg("--lease-ref"))
+    except ValueError as e:
+        print("refused: " + str(e))
+        return 2
     if arg("--state") or arg("--stamp"):
         state = json.load(open(arg("--state"))) if arg("--state") and os.path.exists(arg("--state")) else None
         stamp = json.load(open(arg("--stamp"))) if arg("--stamp") and os.path.exists(arg("--stamp")) else None
     else:
-        subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", "stage-1-build", "stage-1-lease"], capture_output=True)
-        state = git_json(repo, "origin/stage-1-build", "build/STATE.json")
-        stamp = git_json(repo, "origin/stage-1-lease", "build/STAMP")
+        state = git_json(repo, "origin/" + build_ref, "build/STATE.json") if fetch_ref(repo, build_ref) else None
+        stamp = git_json(repo, "origin/" + lease_ref, "build/STAMP") if fetch_ref(repo, lease_ref) else None
     rows = json.load(open(arg("--readings"))) if arg("--readings") else []
     if isinstance(rows, dict):
         rows = rows.get("rows") or rows.get("documents") or []
