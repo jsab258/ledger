@@ -215,6 +215,12 @@ which clauses the gate checks and which it does not claim to.
 ## Brands and law
 - Every brand, band, club, product, weapon and vehicle is fictional. No real people,
   voices, logos, lyrics, car models. The license allowlist is law.
+- One exception, national news only (Jafar, 7 December 2026): real 1990 national
+  events may be named in the radio's bulletins and the paper's headlines, and real
+  public figures may be named there and nowhere else. No real person is ever seen,
+  voiced or quoted; live talk names none; townspeople answer the news with a line
+  of their own temper and never give an opinion on a real person. No real
+  programme or paper is named.
 - Minted: Mickey's (the minicab office; a pub until D19), the Tivoli (cinema), Meridian Harbour Board, Meridian
   Ferry. The brand bible still owes: the football club, the local paper, the pirate
   radio station, the regional TV channel, the telephone operator (the kiosk's
