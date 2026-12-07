@@ -1,0 +1,11 @@
+{
+ "src": "T0's block in build/STATE.json (dry run): the game's own format for the trial file",
+ "clock": {"realSecondsPerGameHour": 120},
+ "files": {
+  "trial.json": {"type": "object", "required": ["clock", "src", "rows"], "properties": {
+   "clock": {"type": "object", "required": ["realSecondsPerGameHour"]},
+   "src": {"type": "string", "minLength": 1},
+   "rows": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "value", "src"], "properties": {
+    "id": {"type": "string", "pattern": "^T0-"}, "value": {"type": "integer"}, "src": {"type": "string", "minLength": 1}}}}}}
+ }
+}

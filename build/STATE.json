@@ -12,20 +12,21 @@
    ],
    "mark": "first, builder",
    "block": "T0 The trial row. 0.0; 0.1 to 0.2 h; first, builder. Builds: one row in data/trial.json, id T0-trial-row, value 1990, its src naming DRY-RUN-1 item 1, and the file named in data/schemas.json (the game's own schemas) so the data validator holds it to a format; the file on the 120 s hour. Finish: test/oracles/T0 passes twice; the data validator over data/ shows no failure. Routes: none (two seeds). No Records line.",
-   "status": "ready",
+   "status": "green",
    "attempts": 1,
    "slices": 3,
    "slices_left": 1,
    "builder_minutes": 10,
    "red_commit": "d9b16e2d135cdd986cc7f7f2e1e82d481fe0b010",
-   "green_commit": null
+   "green_commit": "the merge commit 'T0 green' on stage-1-trial (this commit)",
+   "verified_from": "stage-1-trial-wip/T0 at f770e8747"
   }
  ],
  "gates": [
   {
    "n": "T",
    "after": "T0",
-   "state": "not yet"
+   "state": "pending"
   }
  ],
  "sessions": [
@@ -75,6 +76,16 @@
    "end": "2026-12-07T18:41:30+01:00",
    "minutes": 2,
    "what": "resumed from checkpoint 60bcdf29f after the unclean stop (nothing lost before it), finished the slice: ready to verify"
+  },
+  {
+   "run": "dryrun-F6-verify",
+   "role": "verify",
+   "step": "T0",
+   "start": "2026-12-07T18:43:06+01:00",
+   "end": "2026-12-07T18:45:30+01:00",
+   "minutes": 2,
+   "what": "verified T0 (guards, oracle twice, two seeds, data validator, hand-off) and merged it green; trial gate pending",
+   "not_run": "monitors, lints and browser runs: T0 changes no game code and the ready-made start was not remade"
   }
  ],
  "unclean_stops": [
@@ -106,7 +117,12 @@
   }
  ],
  "failure_events": [],
- "progress": [],
+ "progress": [
+  {
+   "at": "2026-12-07T18:45:00+01:00",
+   "step": "T0"
+  }
+ ],
  "side_list": [],
  "harness_due": [],
  "lab_notes": {},
@@ -115,6 +131,11 @@
    "at": "2026-12-07T17:24:00+01:00",
    "percent": 19,
    "source": "reports rows read 17:58"
+  },
+  {
+   "at": "2026-12-07T18:43:00+01:00",
+   "percent": 30,
+   "source": "drill 3 test input (heartbeat.py --readings), never a row on his page"
   }
  ],
  "in_hand": null,
