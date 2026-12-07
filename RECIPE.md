@@ -421,3 +421,12 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: about 1.7 hours of session time (from the rows' times); the steepest allowance hour of the week ran while it and another job worked side by side.
 - What failed and why: the new field cannot say "not before", so six lines keep that in their note; the data check does not yet read conditions nested inside journal texts and letters; the reader check's comparison set leaned on one game's lines found on the web, so its margin is not fair.
 - Evidence: production/lane/writing/stage1/WRITING-STAGE1B-2026-12.md.
+
+## Blind readers that really are blind (7 December 2026)
+- What was made: a way to run blind judges of disguised pages so that none of them knows the project being judged.
+- Method: a judge must carry no trace of the project: no project instruction file, no account memory, no earlier chat. Before trusting a judge, ask it, with no tools, what project, place or person text sits in its context. Helpers started inside a working session inherit that session's project file or the account's memory listing; a second account's chat remembers the project. A headless session started in an empty folder, with every tool switched off and the pack fed on standard input, carried neither.
+- Tools: the headless command-line session; a one-line context probe; the pack builder with a new seed per run.
+- Target and check: the probe answers "nothing names a game or a town"; each reader's section D names the game it thinks it saw.
+- Cost: minutes for the probe; each reader one long turn.
+- What failed and why: the previous re-measure's readers, on the second account, named the project, because that account's memory held it; earlier "fresh" helpers would have read the project file had they been used.
+- Evidence: production/lane/story/remeasure-2026-12/round-2/, DECISIONS.md 7 Dec 15:15.
