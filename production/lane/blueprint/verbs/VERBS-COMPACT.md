@@ -56,7 +56,7 @@ Each line: id | verb | takes | needs | stage | status
 - helpup | help up a downed man, or leave him | a person down | a man down | stage 1 | designed
 - hold | hold a person (one night, no tying shown) | a person yielded or down | a place he can be kept | stage 2 | designed
 - weapon | draw and use a carried weapon (cosh, knife, bat, knuckleduster; a thing to hand) | a person; a weapon he carries or one in 1.5 m | carries it; it is a prop-listed thing | stage 1 | designed
-- shoot | draw, aim and fire a gun | a person; a place | holds a gun (late, rare: stage 3) | stage 3 | designed
+- shoot | draw, aim and fire a gun | a person; a place | holds a gun (late, rare: stage 3; the range lab from stage 1, 6.11.6) | stage 3 | designed
 - street | use the street (shove into a wall, rail, bonnet; slam a car door; hold a door) | a person; a surface | a surface within reach | stage 2 | designed
 - drive | drive (and stop for a fare by landmark) | a vehicle he may open | in the driving seat | stage 1 | designed
 - getin | get in or out (driver or passenger; boot and load space to hide) | a vehicle; a seat | a car he may open, or forced | stage 1 | designed

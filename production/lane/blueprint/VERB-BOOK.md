@@ -16,7 +16,7 @@ Every act Frank can take, one row each. Law 8: Frank acts only through what he c
 
 ## The pad, first values
 
-Under 6.6 (every key rebindable; holds can be toggles; keyboard alone and the two one-hand presets reach every verb). Left stick move (light touch walks slowly, click runs); right stick camera, click re-centres; A use (the one use key: doors, things, people, the thing-acts table, getting in); X strike (tap jab, hold heavy, with the stick down a kick); Y grab (from a grab, Y and a direction); RB guard (with a direction, slip); LB manners, picked by the right stick (nod, greet, hard look, shove, 'Oi!'), and LB held with the D-pad gives orders; LT draws a carried weapon or aims a gun, RT fires or throws; B crouch, held in a fight backs off, held longer yields; D-pad up the Ledger, down sit and smoke (held, wait), left torch, right drop (then pick the thing); View the map; Menu pauses. In talk the suggested lines and the act menu show at once on a pad (Tab on keys). Driving: RT drive, LT brake, B handbrake, left stick click horn.
+Under 6.6 (every key rebindable; holds can be toggles; keyboard alone and the two one-hand presets reach every verb). This paragraph and each row's pad and keys below (data/verbs.json) are the one home of every binding on both devices (settled 7 Dec 2026, GUN-CLOSE-1, replacing the keys once written in CS-02): CS-02, CS-46, 6.6, 6.11.4, 6.11.6 and ui-text.json's key table cite it, and where any of them differs, this wins. Left stick move (light touch walks slowly, click runs); right stick camera, click re-centres; A use (the one use key: doors, things, people, the thing-acts table, getting in); X strike (tap jab, hold heavy, with the stick down a kick); Y grab (from a grab, Y and a direction); RB guard (with a direction, slip); LB manners, picked by the right stick (nod, greet, hard look, shove, 'Oi!'), and LB held with the D-pad gives orders; LT draws a carried weapon or a gun; with a gun, LT held aims, and LT let go leaves the gun in his hand held low and pointed at nobody, which shows it, so a short press shows a gun without aiming (with holds as taps, AX-05, the first tap draws and aims and the next lowers it to shown); RT fires only while LT is held (both pressed at once is a snap shot, CS-36) and otherwise throws a thing in hand, never a gun; X with a weapon drawn strikes with it, a gun as a cosh (CS-06); B crouch, held in a fight backs off, held longer yields; D-pad up the Ledger, down sit and smoke (held, wait), left torch, right drop (then pick the thing; with a weapon drawn, putting it away is offered first); View the map; Menu pauses. In talk the suggested lines and the act menu show at once on a pad (Tab on keys). Driving: RT drive, LT brake, B handbrake, left stick click horn.
 
 ## The stage 1 core
 
@@ -367,7 +367,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 ### drop or put down (anywhere, down a drain, in the water) (stage 1 core)
 
 - Id: drop. Stage 1. Status: designed. Source: 1.6.7, B.1 water place.
-- Input: pad D-pad right then pick the thing; keys G then pick; talk: none.
+- Input: pad D-pad right then pick the thing; with a weapon drawn, put it away is offered first; keys G then pick (put a drawn weapon away offered first); talk: none.
 - Takes: a thing he holds; a place (floor, drain, the dock). Needs: holds it.
 - Animation family: put-down set (Epic samples or Mixamo locomotion set; Unreal band cheap).
 - On screen: the thing lies where it fell (water place for the dock).
@@ -493,7 +493,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 ### throw a thing (a stone to draw a watcher; a thing at a man) (stage 1 core)
 
 - Id: throw. Stage 1. Status: designed. Source: 1.4.8, CS-35, CS-30.
-- Input: pad RT with a thing in hand, aimed like a blow; keys right mouse with a thing in hand; talk: none.
+- Input: pad RT with a thing in hand (never a gun), aimed like a blow; keys right mouse with a thing in hand (never a gun); talk: none.
 - Takes: a thing; a place or a person. Needs: holds a throwable thing.
 - Animation family: throw set (EP throw; Unreal band cheap).
 - On screen: a noise at its reach; a hit by weight.
@@ -528,7 +528,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 
 ### show a thing or paper to a person (a warrant card, a photograph, a letter, goods, a weapon as menace)
 
-- Id: show. Stage 2. Status: candidate (C02). Source: RT-14 claim (papers if he asks), 1.3.6 menace shown.
+- Id: show. Stage 2. Status: candidate (C02); a gun is shown by the shoot row's short press of LT instead (GUN-CLOSE-1, 7 Dec 2026). Source: RT-14 claim (papers if he asks), 1.3.6 menace shown.
 - Input: pad act menu 'Show him [thing]'; or A held beside a person; keys as pad; talk: claim act with a thing as proof; typed 'look at this'.
 - Takes: a person; a thing he carries. Needs: carries it; the person present and facing.
 - Animation family: hand-held show set (one body), props swapped (authored one-body; Unreal band cheap).
@@ -595,7 +595,7 @@ A new verb enters the book only with: the questions or stories that need it (the
 ### draw and use a carried weapon (cosh, knife, bat, knuckleduster; a thing to hand)
 
 - Id: weapon. Stage 1. Status: designed (things to hand stage 1 light; carried weapons stage 2). Source: 1.3.6.
-- Input: pad LT held draws; X strikes with it; keys semicolon held draws; talk: shown as a threat in talk.
+- Input: pad LT draws; X strikes with it; D-pad right puts it away (offered first); keys semicolon draws; G then pick puts it away; talk: shown as a threat in talk.
 - Takes: a person; a weapon he carries or one in 1.5 m. Needs: carries it; it is a prop-listed thing.
 - Animation family: fight set with prop swap (authored; Unreal band expensive).
 - On screen: menace shown by the other man.
@@ -603,12 +603,12 @@ A new verb enters the book only with: the questions or stories that need it (the
 
 ### draw, aim and fire a gun
 
-- Id: shoot. Stage 3. Status: designed. Source: 1.3.10, RT-10.
-- Input: pad LT held aims; RT fires; keys semicolon held; left mouse; talk: none.
-- Takes: a person; a place. Needs: holds a gun (late, rare: stage 3).
+- Id: shoot. Stage 3. Status: designed. Source: 1.3.10, RT-10, CS-46; GUN-CLOSE-1 (7 Dec 2026: the short press shows).
+- Input: pad LT draws; LT held aims; let go, the gun stays out held low, shown (a short press shows without aiming); RT fires only while LT is held (both at once, a snap shot); X strikes with it as a cosh; keys semicolon draws; held, aims; let go, shown; left mouse fires only while semicolon is held, otherwise strikes with it as a cosh; talk: none.
+- Takes: a person; a place. Needs: holds a gun (late, rare: stage 3; the range lab from stage 1, 6.11.6).
 - Animation family: aim set from one shoulder (authored; Unreal band expensive).
-- On screen: a shot by place.
-- Writes (law 1): deed weapon used; killing; facts the gun's history. Seen or heard by: by a shot's reach.
+- On screen: the gun shown, held low; or a shot by place.
+- Writes (law 1): deed gun shown (rung 6); weapon used (rung 7); killing; facts the gun's history. Seen or heard by: anyone with sight when shown; a shot by its bands (CS-45).
 
 ### use the street (shove into a wall, rail, bonnet; slam a car door; hold a door)
 

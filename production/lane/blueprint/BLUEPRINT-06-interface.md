@@ -237,6 +237,7 @@ Keyboard with mouse and a pad each drive everything; rebinding.
 - Source: DESIGN §17 (DECIDED by the design proof, for him to overturn). Designed in: DESIGN §17 ER-INPUT-01, ER-INPUT-03; DESCRIPTION-2 §3; DEFINITIONS-2026-11-21 §AX-05; PARTS-TREE 6.6
 - Status: decided. Coverage row: 6.6.
 - The PS5 pad in the browser (13c, 1 Dec 2026; BUILD-METHOD section 5, heading 6). In Chrome and in Edge the pad is read through the browser's standard gamepad layout.
+  - The one home of every binding, pad and keys, is the verb book's "The pad, first values" with the rows of data/verbs.json (settled 7 Dec 2026, GUN-CLOSE-1); CS-02, CS-46, 6.11.4, 6.11.6 and ui-text.json's key table cite it, and where any differs the verb book wins.
   - The verb book's pad layout (its "The pad, first values") is read by position: A as Cross, B as Circle, X as Square, Y as Triangle, LB as L1, RB as R1, LT as L2, RT as R2, View as Create, Menu as Options.
   - Prompts follow the device last used (as above). With a DualSense they show PlayStation glyphs (6.1.1). Another pad shows the verb book's own names (chosen 13c).
   - Every act is reachable by pad alone (N02, N06).
@@ -417,9 +418,9 @@ The labs are placed in this chapter, not in 08, for three reasons:
   - Drills:
     - Targets at 3, 8 and 15 m.
     - Moving targets.
-    - A hold-up.
+    - A hold-up, with the gun shown and not aimed (a short press of LT, CS-46) and a warning shot (CS-39).
     - Armed men who take cover, by CS-36 and CS-37 (gunfight pass of 2 Dec, cover by material of 3 Dec): when shot at, men without guns (a knife, a bat or nothing) run or take cover, and men with guns take cover hard before soft and show to shoot as their band allows; hard cover stops a shot and soft cover only hides. The drill holds both kinds; no cover rule is written for the range alone (6.11.1).
-    - Hard and soft cover: one of each of the eleven material classes and a car, shot at with the revolver from 8 m and with the sawn-off from 2 m and 6 m, Frank watching what comes out the back (CS-37; COVER-PENETRATION-2026-12.md section 8).
+    - Hard and soft cover: one of each of the eleven material classes and a car (its zones, a tyre and the fuel tank among them, and the gap under it, as CS-37's follow-up of 7 Dec sets them), shot at with the revolver from 8 m and with the sawn-off from 2 m and 6 m, Frank watching what comes out the back (CS-37; COVER-PENETRATION-2026-12.md section 8).
     - A pinned man and a flanker: two armed men against Frank in a yard with two cars and a wall (CS-38 to CS-40).
     - Counting shots: a man who rushes on the sixth, and one Frank catches by holding his last round back (CS-40).
     - A hunted man: Frank hidden in the yard while two armed men search for him (CS-41).
@@ -438,7 +439,7 @@ The labs are placed in this chapter, not in 08, for three reasons:
   - The hold-up's first values are the simulator's threat table (CS-10): at the start (menace 0.3), a revolver shown folds 68% of lone men and 12% of two together.
   - At 15 m the table gives no revolver row. Moving targets have no simulator value either. Both take design values set at build and logged.
   - Every feel number is a data row marked "design value" until measured, and the gunfight pass's measured sheet replaces these rows when it lands ("feel numbers to be measured", RT-10 as CS-23 gives it). The feel numbers: time to draw from the coat, time to raise, sway by range, by movement and by wind, recoil and recovery, time between shots, and reload.
-  - Pad (verb book): LT, which is L2, held, aims; RT, which is R2, fires.
+  - Pad (verb book, the one home of bindings): LT, which is L2, draws; held, it aims; let go, the gun stays out held low, shown, so a short press shows it; RT, which is R2, fires only while LT is held.
   - The photosensitivity line shows once, before the first shot. 'Reduce flashing' and 'loud noise softening' apply (5.9, AX-03, AX-04).
   - Guns in the town itself stay stage 3, rare and late (his ruling, CS-23). The range changes nothing in the town.
 - Standard: AAA when used, with feel numbers measured (CS-23, RT-10); the zone effects as CS-31. Test: B: a steady-aim bot (with 6.11.1's reaction time and aim error) fires 2,000 steady aimed shots in each of CS-23's cases, the simulator's own count (at 200 shots a 5-point gap comes by chance alone up to about one time in six, and the sway rows would be retuned on noise). Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are retuned and logged. S: every feel row carries its source label. H: he shoots each drill and writes notes.
