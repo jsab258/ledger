@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-07T16:35:00+01:00",
+ "updated": "2026-12-07T18:15:00+01:00",
  "stage": "Stage 1",
- "status": "Groundwork under way: 2 of 10 testing tools done, one slice an hour.",
+ "status": "Groundwork done (10 of 10 testing tools). The trial run with four failure drills is under way.",
  "done": 0,
  "parts": [
   {
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "Groundwork: the harness author builds and locks the testing tools (2 of 10 done). Story round 3 (clearer, harder to guess, bigger moments), then a blind re-score.",
- "next": "The trial run with four failure drills as soon as the groundwork is ready, then step A1 once the story round is settled.",
+ "now": "The trial run on a trial copy: every role once, four failure drills. Then two real hourly firings, then step A1.",
+ "next": "Steps A1 to A3 (the start, the rules, the data), then A4a Quay Street from the map, then walking off the ferry (A4), the first thing to try.",
  "gates": [
   {
    "name": "Gate 1",
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 8% at 14:17 (your reading). Forecast for stage 1 at the build's real share (about half of each week): about 22 weeks (13 to 35), at assumed rates; your target is the prototype by the end of December, measured against the first real step costs this week.",
+ "allowance": "This week: 19% at 17:24 (your PC's reading). Until a night reading marked build only arrives, the build counts 12% for each hour of its own work, a cautious figure that would pause it after about 5 to 6 build hours this week; real readings will show the true burn.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4).",
  "labs_url": null,
@@ -72,20 +72,20 @@
    "day": "2026-12-07",
    "items": [
     [
+     "cloud",
+     "Done: groundwork, all 10 testing tools"
+    ],
+    [
      "me",
-     "Done: design finished, build method final, stage 1 brief reviewed, gap sweep, the weekly risk review's fixes"
+     "Done: story rounds 2 and 3, blind re-scored (7.6 overall, every part 7 or above but pacing); the story page updated"
+    ],
+    [
+     "me",
+     "Done: the 85 gun questions judged and the range's gaps closed; your controls approved (use on Cross)"
     ],
     [
      "cloud",
-     "Groundwork started: 2 of 10 tools done"
-    ],
-    [
-     "me",
-     "Story: round 2 checked and blind re-scored (7.5; side stories 8.0, mystery 8.3); round 3 running"
-    ],
-    [
-     "me",
-     "The 85 gun questions judged here (no second account)"
+     "Tonight: the trial run, then step A1 if it passes"
     ]
    ]
   },
@@ -94,15 +94,15 @@
    "items": [
     [
      "cloud",
-     "Groundwork continues"
+     "Steps A1 to A3 (plumbing, nothing to see yet)"
     ],
     [
      "you",
-     "The fight ring scout in your Fable chat (prompt sent today)"
+     "Read the story page and say yes or no to round 3 (week seven's cut)"
     ],
     [
-     "me",
-     "Story round 3 blind re-score"
+     "pc",
+     "Gun feel and fist-fight timings measured from footage"
     ]
    ]
   },
@@ -111,11 +111,11 @@
    "items": [
     [
      "cloud",
-     "Groundwork finishes; the trial run with four failure drills when it is ready, in daytime"
+     "A4a: Quay Street built from the map"
     ],
     [
      "me",
-     "Hidden checks for gates 1 and 2 written by fresh helpers here"
+     "If round 3 is adopted: its stage 1 stories get new tests"
     ]
    ]
   },
@@ -124,7 +124,11 @@
    "items": [
     [
      "cloud",
-     "If the trial passes and the story is settled: the builder starts step A1"
+     "A4: walking off the ferry, the first thing you can try (allowance permitting)"
+    ],
+    [
+     "pc",
+     "Fist-fight timings in, before the fight core is built"
     ]
    ]
   },
@@ -133,7 +137,7 @@
    "items": [
     [
      "cloud",
-     "A1 to A3; A2 and A3 on Opus as the cost comparison; first measured costs to you"
+     "A5 talking to Sheila, A6 saving; the first measured costs to you"
     ]
    ]
   },
@@ -214,12 +218,12 @@
    "stage 3 or later"
   ],
   [
-   "The crowd scout in your Fable chat",
-   "before the crowd step"
-  ],
-  [
    "Two new radio voices on a listening page (your casting)",
    "the radio work starts"
+  ],
+  [
+   "The crowd scout (Fable at max)",
+   "before the crowd step"
   ]
  ]
 }

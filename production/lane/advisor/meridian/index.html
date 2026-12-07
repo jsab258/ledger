@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--rule);padding-top:12px}
       const li = el("li", "day" + (w.day === today ? " today" : w.day < today ? " past" : ""));
       const dd = el("div", "dd", dt.toLocaleDateString("en-GB", {weekday: "short"})); dd.append(el("small", null, dt.toLocaleDateString("en-GB", {day: "numeric", month: "short"})));
       const ul = el("ul", "its");
-      for (const [who, what] of w.items){ const it = el("li"); const label = {me: "advisor", cloud: "build", you: "you", acct2: "acct 2"}[who] || who; it.append(el("span", "who " + who, label), el("span", null, what)); ul.append(it); }
+      for (const [who, what] of w.items){ const it = el("li"); const label = {me: "advisor", cloud: "build", you: "you", acct2: "acct 2", pc: "your PC"}[who] || who; it.append(el("span", "who " + who, label), el("span", null, what)); ul.append(it); }
       li.append(dd, ul); days.append(li);
     }
     const road = $("road"); road.replaceChildren();
