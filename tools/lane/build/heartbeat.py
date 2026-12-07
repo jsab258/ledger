@@ -255,8 +255,9 @@ def decide(state, stamp, readings, now):
             return "review", "%d builder minutes since the last review" % (minutes - last_review), rows
     for h in state.get("harness_due", []):
         if not h.get("done"):
-            before = next((s for s in steps if s["id"] == h.get("before")), None)
-            if before and before.get("status") == "todo":
+            # just in time (4.12): due once its step is the next to open, every step before it green or set aside
+            i = next((k for k, s in enumerate(steps) if s["id"] == h.get("before")), None)
+            if i is not None and steps[i].get("status") == "todo" and all(s.get("status") in ("green", "set aside") for s in steps[:i]):
                 return "verify", "harness piece due before %s: %s" % (h["before"], h["piece"]), rows
     for s in steps:
         stt = s.get("status")
@@ -355,13 +356,18 @@ def selftest():
         ("verify: slices ran out", S(steps=[{"id": "A1", "status": "green"}, {"id": "A2", "status": "building", "slices": 4, "slices_left": 0}]), stopped, fresh, "verify"),
         ("verify: an oracle flagged", S(steps=[{"id": "A1", "status": "green"}, {"id": "A2", "status": "oracle flagged"}]), stopped, fresh, "verify"),
         ("verify: a harness piece due before its step", S(steps=[{"id": "A1", "status": "green"}, {"id": "A2", "status": "green"}, {"id": "A4", "status": "todo"}], harness_due=[{"piece": "perturbations", "before": "A4"}]), stopped, fresh, "verify"),
+        ("planted: at launch every harness piece waits for its own step; the first firing opens A1 (4.6)",
+         S(steps=[{"id": i, "status": "todo", "slices": 0, "slices_left": 4, "builder_minutes": 0} for i in "A1 A2 A3 A4a A4".split()], harness_due=[{"piece": "perturbations", "before": "A4"}, {"piece": "keyframes", "before": "A2"}], progress=[]), stopped, fresh, "verify:A1 needs opening"),
+        ("planted: a piece is not due while an earlier step is still building",
+         S(steps=[{"id": "A1", "status": "green"}, {"id": "A2", "status": "building", "slices_left": 3}, {"id": "A4", "status": "todo"}], harness_due=[{"piece": "perturbations", "before": "A4"}]), stopped, fresh, "build"),
         ("done", S(state="done"), stopped, fresh, "wait"),
         ("blocked with an empty side list", S(state="blocked"), stopped, fresh, "wait"),
     ]
     bad = 0
     for name, state, stamp, readings, want in cases:
         word, why, _ = decide(state, stamp, readings, now)
-        ok = word == want
+        want, _, why_want = want.partition(":")
+        ok = word == want and why.startswith(why_want)
         bad += not ok
         print(("ok   " if ok else "FAIL ") + name + ": " + word + ("" if ok else " (wanted %s; %s)" % (want, why)))
     # just after the Monday reset, the only reading from before it and under 24 h old: no session starts
