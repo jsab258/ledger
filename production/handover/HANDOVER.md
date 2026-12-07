@@ -4,10 +4,10 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 
 **Started:** 2026-12-07 17:17 (the hourly run; the gate said GO, last Stopped 17:07; a background job of the last session still ran)
 
-**Next due:** n07-2 (the weekly audit of 30 Nov to 6 Dec, on his page today), then n07-3 (gun feel, the API credit's lapse date checked first), n07-4's rest, n07-5, n07-6 (DAILY by 19:00 each day). Allowance 15% at 16:40, stop at 85%.
-**Row due:** hourly; last row 2026-12-07-1705-hourly (at 16:50). Page read 17:00: verdict adopt-order-2026-12-07 'yes-drop' at 16:02 UTC (17:02) acted on; advisor nothing after 16:20+01:00; ack 2026-12-07-1700-427-429 (at 16:48). Open items: none. Space 16:45: C 89 GB, F 23 GB.
+**Next due:** n07-3 (gun and, since advisor 430, fist feel from footage; fists by Thu 10 Dec, guns by Fri 11 Dec), then n07-4's rest (displaced first if the week runs short, advisor 430), n07-5, n07-6 (DAILY by 19:00 each day; 7 Dec's written and updated 17:52). Allowance 19% at 17:24, stop at 85%.
+**Row due:** hourly; last row 2026-12-07-1725-hourly (plus 2026-12-07-1726-audit). Page read 17:55: verdicts nothing after 16:03 UTC; advisor nothing after 18:30+01:00 (431 the last, acked 2026-12-07-1737-431). Open items: none. Space 17:24: C 95 GB, F 25 GB.
 **Uncommitted:** nothing of this session's (committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-07 17:07 (history check OVER after n07-1; order of 7 Dec adopted 17:02 and n07-1 done; n07-4's law reading written, its medical and gun reader stopped before writing)
+**Stopped:** 2026-12-07 18:02 (history check 242k of 250k after n07-3's RDR2 piece; stopped at the piece's end, as the next sheet would cross it; n07-2 done, advisors 430 and 431 acted on, n07-3 in progress)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -34,29 +34,28 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Measuring block in every row (advisors 292, 295):** read from measurements/STATUS.md (per aspect and game: planned, logged, state, open question); weekly points per measured hour, expected finish (estimate marked). Mafia is never a reference.
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
-## Done (7 Dec, 16:38 to 17:07)
-- The weekly order task's order of 7 Dec saved word for word with its ledger (archive/2026-12-07.md carries n30-2, n30-5 and the old carried items and studies); adoption item raised, his tap 17:02 'yes-drop': adopted, the Dropbox online-only backup dropped (DECISIONS 17:04).
-- Advisors 427-429 recorded: RULINGS.md and canon.md taken whole from lane-2026-11 (release by end of 2027; Frank's past; eleven tags dropped); five enforcer entries repointed; HOURLY-TASK.md stop 85% (DECISIONS 16:48).
-- n07-1 DONE (DECISIONS 17:06): the 1-7 Dec line in RULINGS (4,898 words); the computer-use line moved word for word to RULINGS-ENFORCED (cap 1,290 in doc-caps.py); n30-2 closed on its finish line.
-- Page read-back caught up (INDEX 328 answers); progress.json published 16:48 (the page now shows the advisor's tracker.json, said in the ack); DAILY-2026-12-07 written (gate-only runs 1, US$0.43).
+## Done (7 Dec, 17:17 to the stop)
+- Advisor 430 (his pick: fist fights added to n07-3 this week, by Thu 10 Dec; displaces n07-4 if short) recorded in the order's ledger and DECISIONS; acked. No verdict row for that pick exists in verdicts; taken from the advisor message (said in the ack).
+- n07-2 DONE: production/research/token-audit/MONDAY-AUDIT-2026-12-07.md (fresh review passed with fixes, all taken); summary row on his page (2026-12-07-1726-audit). Its three changes for 14 Dec: cheaper steps at full pace (stop not before Thu 10 Dec 18:00), timelog start as each run's first step, at least US$20 of credit on n07-3 by Fri 11 Dec.
+- Advisor 431 (story bar judged in play, aspects at least 7.0, paper rounds stop) written into RULINGS' 1-7 Dec line (4,899 of 4,900); acked.
+- n07-3 begun: QUESTIONS.md; two readers' notes (no published gun or fist timings anywhere; clip lists unverified); READINGS-GUNS.md (GTA V heavy revolver: about 2 shots a second, muzzle back in under 0.1 s, leads); READINGS-FISTS.md (Sleeping Dogs club clip is 40 fps content; no whole-screen hit-stop of 50 ms or more; about 0.95 s from first contact to recovery under a string of blows). NOTEBOOK lesson; DAILY updated.
 
 ## In flight
-- Nothing running: the medical and gun reader (n07-4) was stopped at 17:07 before writing any file; its last words: try the Europe PMC render URL and PMC itself.
+- Nothing running; no helpers. RDR2 sawn-off scan finished (60-120 s, ten candidates in READINGS-GUNS.md, none checked by eye).
 
 ## Next, in order
-0. Read his page and the advisor channel (verdicts after 2026-12-07T16:03 UTC; advisor after 16:20+01:00, the last ack 2026-12-07-1700-427-429); act at once.
-1. n07-2: the weekly audit of 30 Nov to 6 Dec in the new form (judgement first; last audit's three changes judged; LEDGER's share from session figures; his taps; at most three changes), on his page today. Tools: token_audit.py, the DAILY files (only 30 Nov, 1 Dec and 7 Dec exist: 2-6 Dec were the stop).
-2. n07-3: gun feel from footage; check the API credit's lapse date first (about US$186 left, about 11-12 Dec); code scans and the cheap reader on the credit; fresh reviewer; by Fri 11 Dec.
-3. n07-4: law sources done as far as reachable (production/research/unread-sources-2026-12/INDEX-LAW.md: four of five refused with 403, CPS 1994 in part). Rerun the medical and gun reader (group B full texts via Europe PMC, the 2020 chokes study, gun audibility primary sources, Lessons Learnt beyond 400,000 characters); then one line per source in SOURCES-READ terms; never bypass captchas or paywalls.
-4. n07-5 (stage 1's PC side; readings from Tue 8 Dec) and n07-6 (DAILY by 19:00; the ACTION item text ready to paste, Dropbox no longer in it).
-5. Queue items 11 and 13b are the lane's DESIGN-QUEUE.md: the advisor ticks them (11 stays unticked).
+0. `python tools/timelog.py start n07-3` before the first read (audit change 2). Read his page and the advisor channel (verdicts after 2026-12-07T16:55 UTC; advisor after 18:30+01:00); act at once.
+1. n07-3 guns: RDR2 sawn-off (HmRCUHcsHuY, 30 fps): ten flash candidates found, 66.300 confirmed, 63.233 a camera cut; eye-check 76.1 to 85.9 s for the two-shot gap and reload; then draw and aim settle (G1, G2) from a clip showing the holster; second game for the revolver (RDR2 or Sleeping Dogs). Clip lists: GUNS-SOURCES-2026-12-07.md.
+2. n07-3 fists: a box scan or eye count of single blows (F1 jab/hook/heavy to contact, F3 light and heavy reel) in Sleeping Dogs (zXBdiGVFKtQ, 40 fps content), then KCD2 and RDR2 from FISTS-SOURCES-2026-12-07.md; F5 by Sleeping Dogs' red warning. Then rows into tune.json (lane-2026-11 copy of the fight and gun rows, first values marked) and FEEL-TARGETS-MELEE; a fresh reviewer.
+3. Spend credit where it helps (audit change 3): the readers' clip triage or caption reads on api_batch.py, within the day's ceiling (about US$46).
+4. n07-4's rest (medical and gun reader rerun, Europe PMC), n07-5 (readings from Tue 8 Dec), n07-6 (DAILY 8 Dec by 19:00).
 
 ## Footage tools
-All in tools/drills/frame_sheet.js (paste after each navigation; the pane is about 800 px wide, so draw the canvas at width 100vw). YouTube's results page renders only after a screenshot brings the pane forward; javascript alone sees it empty. Stamp every time from Get-Date.
+All in tools/drills/frame_sheet.js, plus the seek-and-diff scans written 7 Dec (READINGS-GUNS.md's method; re-paste after each navigation, one script at a time) (paste after each navigation; the pane is about 800 px wide, so draw the canvas at width 100vw). YouTube's results page renders only after a screenshot brings the pane forward; javascript alone sees it empty. Stamp every time from Get-Date.
 
 ## Tried and failed, and why (newest; older in TRIED-ARCHIVE.md)
+- 7 Dec 17:40-17:58, footage by page scripts: a colour test for muzzle flash failed on a sunlit pier (sky and planks pass it), the change spike works; a contact sheet run while a scan ran fought it for the video (rows 275.7-295 s void); the hidden pane plays nothing, so frame rates come from the player's format list and must be tested for repeated frames (Sleeping Dogs' '60 fps' is 40).
 - 30 Nov 21:24-21:40, details ranking on Sonnet 5.5: tries 1-2 (max_tokens 9,000 then 24,000) came back empty, every token spent thinking (US$0.48); tries 3-4 guessed thinking settings ('disabled', 'enabled' with a budget) and were refused by the service at no cost; the right setting was in the tool's comment, missed because the tool was not searched first; a fifth run with it was refused by the permission guard.
-- 30 Nov 21:00-21:12, written pointers (two readers): no timestamped crowd clip (Reddit unreachable to the fetch tool; articles show stills); no method-shown walk speed, no side-on walk, heights only community estimates.
 - 30 Nov 20:40, RDR2 cadence by 1/30 s leg sheet (49tod2eEQBA 900 s): the walker drifts out of the fixed crop in half a second and the legs merge from behind at 720p; the leg sheet's known fault, not a new method; no more frame reading here without a tracked crop or a larger source.
 
 ## Kept as they are
