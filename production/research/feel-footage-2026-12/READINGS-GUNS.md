@@ -47,6 +47,13 @@ Clip: https://www.youtube.com/watch?v=FOFZ-n1Uj6Q "GTA IV TLaD: 6 stars (Sawed o
 - **G5, shot to shot, lead with a fault named:** a 1/60 s bright-pixel scan over the gun (86.4-93.0 s) found four flashes, 86.60, 88.78, 90.72 and 92.67 s: 1.9-2.2 s apart, each gap holding a lowered gun or a run (sheets 86.750-88.584 and 88.767-92.433). The gap is the player's pace with a reload in it, not the gun's fastest double.
 - **G5, the two barrels, lead (read 19:07-19:10):** the same scan at 1/30 s over 100-118.8 s (stopped there) found flash pairs; on the sheet 102.700-106.333 shots at 102.867 and 103.700 s with the gun held at aim between (103.20-103.53): **about 0.83 s from the first barrel to the second** in this player's hands, then 1.83 s to the next shot at 105.533 with the reload between. The pair at 105.53/106.33 is not a pair: no flash at the muzzle at 106.333. One pair, one player, one game: the gun's fastest possible double is not shown, only that this player took 0.83 s. Beside the RDR Online maker's overlay (2 shots in 0.37 s), GTA IV's live pace is more than twice as slow.
 
+## RDR2, Cattleman revolver, quick draw from the hip (PC)
+
+Clip: https://www.youtube.com/watch?v=t80m6wkc0IQ "Shootout At Evening with Cattleman Revolver at RDR2, Quick Draw, No Deadeye" (CounterrShot Gaming, a 37 s short, 1080x1920 cut from a landscape picture, 60 fps in the player's format list; many frames repeat in pairs, so the game itself ran nearer 30: ±33 ms). Read 7 Dec 2026, 19:38-19:43. Evidence in F:/LedgerTools/game-inputs/footage/t80m6wkc0IQ/.
+
+- **G1 draw, lead:** the hand is at the holster with the gun unseen at 24.175, when the lock-on ring first shows on the man (not at 24.142: the aim press); the gun is in the hand at the hip by 24.242 and the first flash is at 24.308-24.333 (frame sheets every 2 frames, cropped round the hand). **About 0.13-0.16 s from the aim press to the first shot, fired from the hip**, with no raise to the eye. One draw, one game.
+- After it an orange flame shows at the hand in most frames to 25.03 (an orange-pixel scan found peaks at 24.33, 24.63, 24.78 and 25.02 s) but the frames do not separate shots from one long flame or the camp fire behind: no rate of fire read here.
+
 ## Still to read
 
 Draw (G1) and aim settle (G2) need a clip that shows the button or the moment the gun leaves the holster; reload (G6), the empty click (G7), hit reactions (G8). Second games: RDR2 (the Cattleman showcase -bPqec0Wkzw is 30 fps, first person and night in its shooting part: poor), Sleeping Dogs, GTA IV. Fists: FISTS-SOURCES-2026-12-07.md's clips, Sleeping Dogs' 60 fps one first.
