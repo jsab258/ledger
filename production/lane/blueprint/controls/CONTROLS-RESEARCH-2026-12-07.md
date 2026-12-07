@@ -36,7 +36,7 @@ All read 7 Dec 2026. "Official" means the publisher, developer or platform holde
 | S9 | Twinfinite, RDR2 how to talk to NPCs and start a fight, <https://twinfinite.net/guides/red-dead-redemption-2-talk-to-npcs-start-fight-how/?amp=1> | guide | undated | RDR2 greet and antagonize buttons |
 | S10 | SteamAH, RDR2 default keyboard commands, <https://steamah.com/red-dead-redemption-2-default-keyboard-commands/> | guide (copied from the game's own menu, its author says) | 11 Dec 2019 | RDR2 keys |
 | S11 | Prima Games, Kingdom Come Deliverance 2 complete controls, <https://primagames.com/tips/kingdom-come-deliverance-2-complete-controls-pc-controller> | guide | undated | KCD2 pad and keys |
-| S12 | Dot Esports, all KCD2 controls, <https://dotesports.com/kingdom-come/news/all-kingdom-come-deliverance-2-controls-pc-and-console-keybinds> | guide | undated | KCD2 cross-check |
+| S12 | Dot Esports, all KCD2 controls, <https://dotesports.com/kingdom-come/news/all-kingdom-come-deliverance-2-controls-pc-and-console-keybinds> | guide | undated (stored copy) | KCD2 cross-check; G throws a stone; the torch on a held D-pad down (R on keys) |
 | S13 | Beebom, KCD2 block, parry, dodge and riposte, <https://beebom.com/how-to-block-parry-dodge-riposte-in-kingdom-come-deliverance-2> | guide | 4 Feb 2025 | KCD2 keys for block and dodge |
 | S14 | Square Enix, Sleeping Dogs Xbox 360 manual, <https://support.jp.square-enix.com/document/manual/5441/Manual.pdf> | official | 2012 manual | Sleeping Dogs pad; the button pictures did not survive the reader, which matched them from the table labels |
 | S15 | Feral Interactive, Sleeping Dogs Definitive Edition manual, <https://www.feralinteractive.com/en/manual/sleepingdogs/latest/steam> | official (the port's publisher) | current | Sleeping Dogs keys; its numbered pad diagram agrees with S14 |
@@ -55,6 +55,8 @@ All read 7 Dec 2026. "Official" means the publisher, developer or platform holde
 | S28 | Game Accessibility Guidelines, avoid or provide alternatives to requiring buttons to be held down, <https://gameaccessibilityguidelines.com/avoid-provide-alternatives-to-requiring-buttons-to-be-held-down/> | guideline | undated | holds and toggles |
 | S29 | Game Accessibility Guidelines, allow controls to be remapped, <https://gameaccessibilityguidelines.com/allow-controls-to-be-remapped-reconfigured> | guideline | undated | remapping and presets |
 | S30 | Josh Bycer, How control schemes standardized gameplay, Game Developer, <https://gamedeveloper.com/business/how-control-schemes-standardized-gameplay> | published opinion | 15 Aug 2014 | why conventions form |
+| S31 | GTA BOOM, GTA 5 PC keyboard controls guide, <https://www.gtaboom.com/gta-5-pc-keyboard-controls-guide/> | guide | 26 Apr 2015 | GTA V keys: G throws grenades and sticky bombs, O heavy melee, Space dodge (added after the review) |
+| S32 | GamesRadar+, Kingdom Come Deliverance 2 torch, <https://gamesradar.com/games/action-rpg/kingdom-come-deliverance-2-torch> | guide | updated 11 Mar 2025 | KCD2's torch: hold D-pad down (added after the review) |
 
 LEDGER's own files read: production/lane/blueprint/VERB-BOOK.md (the whole file), data/verbs.json (every row's pad and keys), BLUEPRINT-06-interface.md 6.1.5, 6.2, 6.4, 6.6, 6.7 and 6.11, combat/COMBAT-SYSTEM.md CS-02, CS-03, CS-29, CS-36, CS-37 and CS-46, design-proof/DEFINITIONS-2026-11-21.md AX-05, data/ui-text.json's key table, RULINGS.md, and production/lane/scouts/fight-ring/fight-ring.html with its NOTE.md.
 
@@ -67,7 +69,7 @@ LEDGER's own files read: production/lane/blueprint/VERB-BOOK.md (the whole file)
 | GTA V (S1) | tap Cross (A) | L3 | Square (X) | D-pad right | Triangle (Y) | not listed (the touchpad switches camera) | D-pad up |
 | GTA IV (S4) | tap A sprints, hold A runs (Cross, by position) | L3 | X (Square) | LB (L1) pick up and context | Y (Triangle) | none listed | D-pad up |
 | RDR2 (S6, S7) | Cross (A), hold run, tap sprint | L3 | Square (X) | Triangle (Y) | Triangle mounts | Options held (S7) | D-pad left log, held journal |
-| KCD2 (S11, S12) | L3 | R3, toggle | Circle (B) | Cross (A), also talk and pick up | not applicable | D-pad up | D-pad down inventory |
+| KCD2 (S11, S12, S32) | L3 | R3, toggle | Circle (B) | Cross (A), also talk and pick up | not applicable | D-pad up | D-pad down inventory; held, the torch (S12, S32) |
 | Sleeping Dogs (S14, S15) | hold A (Cross) | none listed | tap A vaults | Y (Triangle), also social and enter car | Y (Triangle) | Back (Create) | D-pad up (S14, inferred by its reader) |
 | Yakuza Kiwami (S16) | Cross and stick, by position | none | none | Circle, by position (Switch A) | not applicable | Switch minus (Create) | pause menu |
 | TLOU2 (S19 to S21) | L1 held | Circle, held for prone | Cross | Triangle | not applicable | none | D-pad weapon and item cross |
@@ -126,13 +128,13 @@ RDR2 drives wagons and horses (Cross speeds up, R1 slows, S7, S8); TLOU2's boat 
 
 | Game | Move, run, crouch | Use | Strike, heavy | Block, dodge | Grab | Aim, fire, reload | Car |
 |---|---|---|---|---|---|---|---|
-| GTA V (S1, S2) | WASD, Left Shift sprint, Left Ctrl stealth, Space jump | E interact, F enter car | R light; heavy unverified (S2 says O) | Space dodge | none | right mouse, left mouse, R; Q cover; Tab wheel | W, S, A D, Space handbrake, E horn; C looks behind on foot |
+| GTA V (S1, S2) | WASD, Left Shift sprint, Left Ctrl stealth, Space jump | E interact, F enter car | R light; O heavy (S2, S31) | Space dodge | none | right mouse, left mouse, R; Q cover; Tab wheel | W, S, A D, Space handbrake, E horn; C looks behind on foot |
 | RDR2 (S8, S10) | WASD, Left Shift, Left Ctrl stealth, Space jump | E interact and mount | F melee attack (left mouse attack) | R block | E grapple and rob | right mouse, left mouse, R; Q cover; Tab wheel | Left Shift faster, Left Ctrl brake |
 | KCD2 (S11 to S13) | WASD, Left Shift sprint, Caps Lock walk toggle, C crouch toggle | E use and talk | left mouse | right mouse block, Space dodge | none listed | bow on left mouse | not applicable |
 | Sleeping Dogs (S15) | WASD, Shift sprint, Space free-run | E use, talk, counter, enter car; right mouse talks | left mouse tap, left mouse held | right mouse counters | F | right mouse, left mouse, R; Ctrl cover | W, S, A D, Space handbrake, H horn, V look back, E out |
 | Pirate Yakuza (S18) | WASD, Shift run, Space jump | not listed | left mouse light, right mouse heavy | Shift guard | E | not applicable | not applicable |
 
-Menus on keys: KCD2 I inventory, M map, J journal, Esc pause (S11, S12); Sleeping Dogs Tab map, Up arrow phone (S15). GTA IV's PC manual and the TLOU2 PC keys could not be reached (section 7). GTA VI has no PC version and no mouse and keyboard play on Xbox (S26).
+Throwing on keys: G in KCD2, a stone (S12), and in GTA V, grenades and sticky bombs (S31). Menus on keys: KCD2 I inventory, M map, J journal, Esc pause (S11, S12); Sleeping Dogs Tab map, Up arrow phone (S15). GTA IV's PC manual and the TLOU2 PC keys could not be reached (section 7). GTA VI has no PC version and no mouse and keyboard play on Xbox (S26).
 
 ## 5. The conventions
 
@@ -240,6 +242,6 @@ Older than the verb book and different in many rows (for example the fight on X,
 
 - Not reached: GTA IV's PC manual (https://rockstargames.com:443/img/manuals/en_us/GTAIV_PC_Manual_M01.pdf, site error); StrategyWiki's GTA IV, TLOU2 and Yakuza 0 control pages (site errors); games.gg's GTA VI Classic scheme page (site error); gtabase's GTA VI controls page (site error). So GTA IV's keyboard layout and the Classic and Left-Handed GTA VI layouts are not in this file.
 - No official control page found: GTA V, RDR2, KCD2, GTA VI (Rockstar's support article lists schemes and assists, not buttons), Pirate Yakuza, and TLOU2's PC keys. Their rows come from guides and are unverified against the publisher.
-- Unverified: Sleeping Dogs' button names (S14's pictures were matched by the reader from labels; S15's numbered diagram agrees); the Yakuza layout in PlayStation names (converted by position from a Switch manual; Western PlayStation releases may swap Cross and Circle in menus); KCD2's dodge on a pad; GTA V's heavy blow on keys; the D-pad up phone in Sleeping Dogs; S22 lists GTA VI's pause as "Select", which a PS5 pad does not have (S23 gives Menu on Xbox).
+- Unverified: Sleeping Dogs' button names (S14's pictures were matched by the reader from labels; S15's numbered diagram agrees); the Yakuza layout in PlayStation names (converted by position from a Switch manual; Western PlayStation releases may swap Cross and Circle in menus); KCD2's dodge on a pad; the D-pad up phone in Sleeping Dogs; S22 lists GTA VI's pause as "Select", which a PS5 pad does not have (S23 gives Menu on Xbox).
 - Unverified in LEDGER: whether Chrome reports a DualSense's touchpad press as a button (6.6 shortfall 8 already holds this until his pad is plugged in).
 - Not found: any published reason for the trigger convention beyond S30's opinion, and any reason from Rockstar for GTA VI's run change.
