@@ -2,7 +2,7 @@
  "lease": {
   "run": "session_018cXTcF6oYVoK3yEftnFeLv",
   "claimed": "2026-12-07T15:44:00+01:00",
-  "state": "claimed"
+  "state": "stopped"
  },
  "items": {
   "P5": {
@@ -16,9 +16,9 @@
    "notes": "The checker needs the jsonschema module (4.26.0 here); without it it exits 3, never a pass. The game side (window.LEDGER.door) is the builder's to make at A1 against this contract."
   },
   "P7b": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "harness/reads/reads.js (injected before the game loads) gives screen() and mix() from what is drawn and played; door-record.mjs now sends screen and mix to it and never to the game's door (installReads). harness/tests/reads_test.mjs on a stand-in page (three.js 0.187 skinned person, page words, two Web Audio tones on a shared bus) whose own door lies in every run. Clean run: subtitle, speaker, prompt and key read from the page; one person at the frame centre (0.5, 0.5), named, facing; lit frame not black; bell measured at -13.4 dB (true -13.5) and rain at -23 dB (true -23) through the shared bus; every answer passes door_check.py. Planted faults, each caught: a subtitle present but at opacity 0; the head bone turned 180 degrees; the person behind the camera; the camera inside a dark box (black share over 0.9); a sound started at zero gain; a 15 ms blip never heard for 100 ms. With the recorder made to believe the game's door instead, the test fails 9 checks. The P7a recorder test still passes (clean log passes, leak caught).",
+   "notes": "Not covered: whether a drawn person is hidden behind a wall (no depth test; a person in the frustum counts as drawn) and sounds played through an HTML audio element not routed into Web Audio. The head's facing axis is local +Z (harness config headForward); the builder's rig must be checked against it at A1 with one turned head. Needs Playwright's Chromium with --autoplay-policy=no-user-gesture-required for sound."
   },
   "P7c": {
    "status": "todo",
@@ -56,14 +56,20 @@
    "notes": ""
   }
  },
- "next": "P7b: screen() and mix() taken from what is drawn and played",
- "handoff": "Nothing half done. P5 and P7a finished and pushed. The ready-made start folder (/home/claude/ready-start) dies with this container: a session needing it runs tools/lane/one-sim/one-sim.sh setup and wasm, reads the 13 art files from the prototype page (tools/lane/prototype/PUBLISHED.json) into /home/claude/proto-assets, then tools/lane/build/ready_start.py make and check.",
+ "next": "P7c: the monitors and invariants through the monitor channel (FAULTS, tick budget, position guard and harness/whitelist.json, money flows, Ledger-line trace, dead-rules check, cheap scans)",
+ "handoff": "Nothing half done. P7b finished and pushed. The ready-made start folder still has to be remade by any session needing it (see P5's notes).",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
    "end": "2026-12-07T14:54:00+01:00",
    "minutes": 10,
    "what": "P5 the ready-made start done; P7a the door contract done (container clock; the session's real span may be longer)"
+  },
+  {
+   "start": "2026-12-07T15:44:00+01:00",
+   "end": "2026-12-07T15:54:00+01:00",
+   "minutes": 10,
+   "what": "P7b screen() and mix() from what is drawn and played, done (container clock)"
   }
  ],
  "readings_used": [
@@ -73,6 +79,13 @@
    "percent": 8,
    "P": 8,
    "rule": "P + 12 = 20, under 75: work"
+  },
+  {
+   "doc": "2026-12-07-1417-allowance",
+   "at": "2026-12-07T14:17:00+01:00",
+   "percent": 8,
+   "P": 10,
+   "rule": "8 + 12 x 0.17 h = 10; P + 12 = 22, under 75: work"
   }
  ]
 }

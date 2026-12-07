@@ -4,7 +4,7 @@ import { openDoor } from '../door-record.mjs';
 const out = process.argv[2];
 const fakePage = (leak) => ({
   evaluate: async (fn, arg) => {
-    globalThis.window = { LEDGER: { door: {
+    const door = {
       launch: (a) => ({ ok: true, seed: a.seed, build: 'abc1234' }),
       press: () => ({ ok: true }),
       tick: (a) => ({ ok: true, steps: a.steps }),
@@ -14,7 +14,9 @@ const fakePage = (leak) => ({
       road: () => ({ frame: 1, mode: 'foot', edges: [], branches: [], obstacles: [], doorways: [] }),
       control: () => ({ movesFrank: true, picksLine: false, cutScene: false, paused: false }),
       mix: () => ({ frame: 1, sounds: [] }),
-    } } };
+    };
+    // screen() and mix() come from the harness's reads (harness/reads/reads.js); here a stand-in of them.
+    globalThis.window = { LEDGER: { door }, __ledgerReads: { screen: door.screen, mix: door.mix } };
     return fn(arg);
   },
 });
