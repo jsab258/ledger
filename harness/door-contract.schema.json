@@ -1,0 +1,212 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "ledger/harness/door-contract.schema.json",
+ "title": "LEDGER door contract (stage 1)",
+ "description": "The only calls drivers, oracles and the PC's bots may make on window.LEDGER, and the shape of every answer (BUILD-METHOD 4.12; EXPERIENCE-BOTS-v2 section 2; BLUEPRINT 9.13.3; TECH-PLAN 8). Every object is closed (additionalProperties false): the door never gives the Core's records, any person's holdings, card states, windows, scores, positions in world coordinates or anything a player cannot see or hear. Positions are screen positions, 0 to 1 from the top left of the drawn frame. A line of a door log is one call: {call, args, answer, ms}; a line of a screen log is one frame's reads, four a second. Frozen with harness/: only a verifier amends it, with an audit line.",
+ "oneOf": [
+  {"$ref": "#/$defs/call"},
+  {"$ref": "#/$defs/screenLogEntry"}
+ ],
+ "$defs": {
+  "unit": {"type": "number", "minimum": 0, "maximum": 1},
+  "point": {
+   "type": "object", "additionalProperties": false, "required": ["x", "y"],
+   "properties": {"x": {"$ref": "#/$defs/unit"}, "y": {"$ref": "#/$defs/unit"}}
+  },
+  "text": {"type": "string", "maxLength": 2000},
+  "name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"},
+  "failed": {
+   "type": "object", "additionalProperties": false, "required": ["ok", "error"],
+   "properties": {"ok": {"const": false}, "error": {"$ref": "#/$defs/text"}}
+  },
+  "done": {
+   "type": "object", "additionalProperties": false, "required": ["ok"],
+   "properties": {"ok": {"const": true}}
+  },
+
+  "launchArgs": {
+   "type": "object", "additionalProperties": false, "required": ["seed", "clock"],
+   "properties": {
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "clock": {"enum": ["stepped", "real"]},
+    "save": {"$ref": "#/$defs/name"},
+    "width": {"type": "integer", "minimum": 320, "maximum": 3840},
+    "height": {"type": "integer", "minimum": 180, "maximum": 2160}
+   }
+  },
+  "launchAnswer": {
+   "type": "object", "additionalProperties": false, "required": ["ok", "seed", "build"],
+   "properties": {
+    "ok": {"const": true},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "build": {"type": "string", "pattern": "^[0-9a-f]{7,64}$"},
+    "save": {"$ref": "#/$defs/name"}
+   }
+  },
+  "pressArgs": {
+   "type": "object", "additionalProperties": false, "required": ["device", "control", "action"],
+   "properties": {
+    "device": {"enum": ["keyboard", "mouse", "pad"]},
+    "control": {"type": "string", "pattern": "^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Enter|Escape|Tab|Backspace|Shift(Left|Right)|Control(Left|Right)|Alt(Left|Right)|F[0-9]{1,2}|Mouse(Left|Right|Middle)|Pad(A|B|X|Y|LB|RB|LT|RT|Back|Start|LS|RS|Up|Down|Left|Right|StickL|StickR))$"},
+    "action": {"enum": ["down", "up", "tap"]},
+    "holdMs": {"type": "integer", "minimum": 0, "maximum": 60000},
+    "stick": {
+     "type": "object", "additionalProperties": false, "required": ["x", "y"],
+     "properties": {"x": {"type": "number", "minimum": -1, "maximum": 1}, "y": {"type": "number", "minimum": -1, "maximum": 1}}
+    }
+   }
+  },
+  "tickArgs": {
+   "type": "object", "additionalProperties": false, "required": ["steps"],
+   "properties": {"steps": {"type": "integer", "minimum": 1, "maximum": 1000000}}
+  },
+  "tickAnswer": {
+   "type": "object", "additionalProperties": false, "required": ["ok", "steps"],
+   "properties": {"ok": {"const": true}, "steps": {"type": "integer", "minimum": 1}}
+  },
+  "saveArgs": {
+   "type": "object", "additionalProperties": false, "required": ["name"],
+   "properties": {"name": {"$ref": "#/$defs/name"}}
+  },
+  "saveAnswer": {
+   "type": "object", "additionalProperties": false, "required": ["ok", "name", "bytes"],
+   "properties": {"ok": {"const": true}, "name": {"$ref": "#/$defs/name"}, "bytes": {"type": "integer", "minimum": 1}}
+  },
+  "restoreAnswer": {
+   "type": "object", "additionalProperties": false, "required": ["ok", "name"],
+   "properties": {"ok": {"const": true}, "name": {"$ref": "#/$defs/name"}}
+  },
+  "noArgs": {"type": "object", "additionalProperties": false, "maxProperties": 0},
+
+  "screen": {
+   "type": "object", "additionalProperties": false,
+   "required": ["frame", "subtitles", "prompts", "panels", "ledgerOpen", "people", "nearBlackShare"],
+   "properties": {
+    "frame": {"type": "integer", "minimum": 0},
+    "subtitles": {"type": "array", "maxItems": 8, "items": {
+     "type": "object", "additionalProperties": false, "required": ["speaker", "text"],
+     "properties": {"speaker": {"type": ["string", "null"], "maxLength": 80}, "text": {"$ref": "#/$defs/text"}}}},
+    "prompts": {"type": "array", "maxItems": 12, "items": {
+     "type": "object", "additionalProperties": false, "required": ["control", "text"],
+     "properties": {"control": {"type": "string", "maxLength": 40}, "text": {"$ref": "#/$defs/text"}}}},
+    "panels": {"type": "array", "maxItems": 8, "items": {
+     "type": "object", "additionalProperties": false, "required": ["text"],
+     "properties": {"title": {"type": "string", "maxLength": 200}, "text": {"type": "string", "maxLength": 20000}}}},
+    "ledgerOpen": {"type": "boolean"},
+    "people": {"type": "array", "maxItems": 200, "items": {
+     "type": "object", "additionalProperties": false, "required": ["label", "at", "facesCamera"],
+     "properties": {
+      "label": {"type": ["string", "null"], "maxLength": 80, "description": "the name as written on screen, or null when none is drawn"},
+      "at": {"$ref": "#/$defs/point"},
+      "facesCamera": {"type": "boolean", "description": "from the rendered skeleton's head, never from the mind"}}}},
+    "nearBlackShare": {"$ref": "#/$defs/unit"}
+   }
+  },
+  "mix": {
+   "type": "object", "additionalProperties": false, "required": ["frame", "sounds"],
+   "properties": {
+    "frame": {"type": "integer", "minimum": 0},
+    "sounds": {"type": "array", "maxItems": 128, "items": {
+     "type": "object", "additionalProperties": false, "required": ["name", "levelDb", "heardMs"],
+     "properties": {
+      "name": {"type": "string", "pattern": "^[a-z0-9_.-]{1,80}$"},
+      "levelDb": {"type": "number", "minimum": -120, "maximum": 20, "description": "measured at the listener from the output, above the floor"},
+      "heardMs": {"type": "integer", "minimum": 0, "description": "how long its output has carried energy above the floor"}}}}
+   }
+  },
+  "perf": {
+   "type": "object", "additionalProperties": false, "required": ["ticks", "logic", "frame"],
+   "properties": {
+    "ticks": {"type": "integer", "minimum": 600},
+    "logic": {"$ref": "#/$defs/timing"},
+    "frame": {"$ref": "#/$defs/timing"}
+   }
+  },
+  "timing": {
+   "type": "object", "additionalProperties": false, "required": ["medianMs", "p99Ms", "p999Ms", "worstMs"],
+   "properties": {
+    "medianMs": {"type": "number", "minimum": 0},
+    "p99Ms": {"type": "number", "minimum": 0},
+    "p999Ms": {"type": "number", "minimum": 0},
+    "worstMs": {"type": "number", "minimum": 0}
+   }
+  },
+  "places": {
+   "type": "object", "additionalProperties": false, "required": ["frame", "places"],
+   "properties": {
+    "frame": {"type": "integer", "minimum": 0},
+    "places": {"type": "array", "maxItems": 200, "items": {
+     "type": "object", "additionalProperties": false, "required": ["text", "kind", "at", "band", "lit"],
+     "properties": {
+      "text": {"type": "string", "minLength": 1, "maxLength": 200},
+      "kind": {"enum": ["sign", "name_plate", "door_number", "landmark"]},
+      "at": {"$ref": "#/$defs/point"},
+      "band": {"enum": ["near", "middle", "far"]},
+      "lit": {"type": "boolean"}}}}
+   }
+  },
+  "road": {
+   "type": "object", "additionalProperties": false, "required": ["frame", "mode", "edges", "branches", "obstacles", "doorways"],
+   "properties": {
+    "frame": {"type": "integer", "minimum": 0},
+    "mode": {"enum": ["car", "foot"]},
+    "edges": {"type": "array", "maxItems": 64, "items": {
+     "type": "object", "additionalProperties": false, "required": ["from", "to"],
+     "properties": {"from": {"$ref": "#/$defs/point"}, "to": {"$ref": "#/$defs/point"}}}},
+    "branches": {"type": "array", "maxItems": 8, "items": {
+     "type": "object", "additionalProperties": false, "required": ["screenAngleDeg"],
+     "properties": {"screenAngleDeg": {"type": "number", "minimum": -180, "maximum": 180}}}},
+    "obstacles": {"type": "array", "maxItems": 64, "items": {
+     "type": "object", "additionalProperties": false, "required": ["kind", "at"],
+     "properties": {"kind": {"enum": ["person", "car", "van", "other"]}, "at": {"$ref": "#/$defs/point"}}}},
+    "doorways": {"type": "array", "maxItems": 64, "items": {
+     "type": "object", "additionalProperties": false, "required": ["at"],
+     "properties": {"at": {"$ref": "#/$defs/point"}}}}
+   }
+  },
+  "control": {
+   "type": "object", "additionalProperties": false, "required": ["movesFrank", "picksLine", "cutScene", "paused"],
+   "properties": {
+    "movesFrank": {"type": "boolean"},
+    "picksLine": {"type": "boolean"},
+    "cutScene": {"type": "boolean"},
+    "paused": {"type": "boolean"}
+   }
+  },
+
+  "call": {
+   "type": "object", "additionalProperties": false, "required": ["call", "args", "answer", "ms"],
+   "properties": {
+    "call": {"enum": ["launch", "press", "tick", "save", "restore", "screen", "mix", "perf", "places", "road", "control"]},
+    "args": {"type": "object"},
+    "answer": {"type": "object"},
+    "ms": {"type": "number", "minimum": 0}
+   },
+   "allOf": [
+    {"if": {"properties": {"call": {"const": "launch"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/launchArgs"}, "answer": {"oneOf": [{"$ref": "#/$defs/launchAnswer"}, {"$ref": "#/$defs/failed"}]}}}},
+    {"if": {"properties": {"call": {"const": "press"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/pressArgs"}, "answer": {"oneOf": [{"$ref": "#/$defs/done"}, {"$ref": "#/$defs/failed"}]}}}},
+    {"if": {"properties": {"call": {"const": "tick"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/tickArgs"}, "answer": {"oneOf": [{"$ref": "#/$defs/tickAnswer"}, {"$ref": "#/$defs/failed"}]}}}},
+    {"if": {"properties": {"call": {"const": "save"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/saveArgs"}, "answer": {"oneOf": [{"$ref": "#/$defs/saveAnswer"}, {"$ref": "#/$defs/failed"}]}}}},
+    {"if": {"properties": {"call": {"const": "restore"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/saveArgs"}, "answer": {"oneOf": [{"$ref": "#/$defs/restoreAnswer"}, {"$ref": "#/$defs/failed"}]}}}},
+    {"if": {"properties": {"call": {"const": "screen"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/noArgs"}, "answer": {"$ref": "#/$defs/screen"}}}},
+    {"if": {"properties": {"call": {"const": "mix"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/noArgs"}, "answer": {"$ref": "#/$defs/mix"}}}},
+    {"if": {"properties": {"call": {"const": "perf"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/noArgs"}, "answer": {"$ref": "#/$defs/perf"}}}},
+    {"if": {"properties": {"call": {"const": "places"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/noArgs"}, "answer": {"$ref": "#/$defs/places"}}}},
+    {"if": {"properties": {"call": {"const": "road"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/noArgs"}, "answer": {"$ref": "#/$defs/road"}}}},
+    {"if": {"properties": {"call": {"const": "control"}}}, "then": {"properties": {"args": {"$ref": "#/$defs/noArgs"}, "answer": {"$ref": "#/$defs/control"}}}}
+   ]
+  },
+  "screenLogEntry": {
+   "type": "object", "additionalProperties": false, "required": ["log", "realMs", "screen", "places", "road", "control", "mix"],
+   "properties": {
+    "log": {"const": "screen"},
+    "realMs": {"type": "number", "minimum": 0},
+    "screen": {"$ref": "#/$defs/screen"},
+    "places": {"$ref": "#/$defs/places"},
+    "road": {"$ref": "#/$defs/road"},
+    "control": {"$ref": "#/$defs/control"},
+    "mix": {"$ref": "#/$defs/mix"}
+   }
+  }
+ }
+}

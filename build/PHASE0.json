@@ -11,9 +11,9 @@
    "notes": "The folder itself lives at /home/claude/ready-start in the session that made it and is lost with the container: keeping it on a published page's files (TECH-PLAN 7) is a publish, left to the advisor in daytime; until then any session remakes it with ready_start.py make (about 3 minutes with one-sim.sh setup and wasm) and the check holds it to the written hashes. build.py still runs its own npm ci in its work folder; pointing it at the ready-made node_modules is for part of P8's setup."
   },
   "P7a": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "harness/door-contract.schema.json (the eleven calls launch, press, tick, save, restore, screen, mix, perf, places, road, control and the screen log frame, every object closed, positions only on screen 0 to 1); harness/door_check.py checks every door log line and the screen log's four a second; harness/door-record.mjs is the one way drivers call the door and logs each output. Planted faults, each caught by door_check.py --selftest: a world position in screen()'s people, holdings in a screen log frame, a card state from control(), an intent in place of a key, a screen position outside the frame, a call outside the contract (person), a sound with no heard time, the screen log skipping a second; the clean log (20 lines) passes. The recorder on a stand-in page: its clean log passes, a door leaking xMetres is caught on all three lines, and reads with arguments or calls past the contract are refused.",
+   "notes": "The checker needs the jsonschema module (4.26.0 here); without it it exits 3, never a pass. The game side (window.LEDGER.door) is the builder's to make at A1 against this contract."
   },
   "P7b": {
    "status": "todo",
@@ -56,7 +56,7 @@
    "notes": ""
   }
  },
- "next": "P7a: the door contract harness/door-contract.schema.json and the schema check of every door output",
+ "next": "P7b: screen() and mix() taken from what is drawn and played",
  "handoff": "",
  "sessions": [
   {
