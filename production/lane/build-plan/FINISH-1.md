@@ -86,7 +86,7 @@ SM-01 (the coat, played with the counter lift and the coat slot, never set), SM-
 
 Source: BUILD-PLAN section 2, item 4; blueprint 7.1; JAFAR-DECISIONS 15.
 
-How run. In real time, from New game: the newcomer's three arms on three seeds each, and the ghost (N06) on its three seeds, since 7.1 holds every bar on every path (blueprint 7.1; 7.18 EX-02). Every bar holds on every seed (first value, item 14, for the set of runs). "New" is a thing on Stuck A's list (EXPERIENCE-BOTS-v2 section 6). A distinct activity is a core verb of data/verbs.json used with an effect, the ten talk acts counting once as talk, plus opening the Ledger and opening the map (first value, item 14; 7.1 and 7.5 do not define it).
+How run. From New game on the stepped clock, each fixed step counted as 1/60 real second of play (no session holds an hour of wall time, BUILD-METHOD 4.6); item 5's PC runs check the same bars in wall time: the newcomer's three arms on three seeds each, and the ghost (N06) on its three seeds, since 7.1 holds every bar on every path (blueprint 7.1; 7.18 EX-02). Every bar holds on every seed (first value, item 14, for the set of runs). "New" is a thing on Stuck A's list (EXPERIENCE-BOTS-v2 section 6). A distinct activity is a core verb of data/verbs.json used with an effect, the ten talk acts counting once as talk, plus opening the Ledger and opening the map (first value, item 14; 7.1 and 7.5 do not define it).
 
 The lint: no clock time named in an authored scene or card is unreachable at 120 real seconds a game hour from its waking state. Pass: zero (BUILD-PLAN section 2, item 4; 7.18 EX-02's static check).
 
@@ -175,7 +175,7 @@ The floors a "smallest playable reading" must still meet (BUILD-METHOD 4.9). The
 | Every lab | every drill whole by pad alone and by keyboard and mouse; Reset gives the same start; no rule used only in a lab; a note survives a reload | blueprint 6.11.1 |
 | Logic step | 99.9th percentile under 4 ms over 6,000 ticks; the town step at most 2 ms a frame | blueprint 8.11.1; BUILD-METHOD section 5, A1 |
 | Crowd, dry | people in view on Quay Street's parade front, sampled each game hour, inside FIT-G9's band for the hour | blueprint FIT-G9 |
-| Crowd, rain | never under a quarter of the dry band's low figure, never over the dry band's high figure | CHECKERS-PROVEN, "False alarms" (the mended crowd check); the upper bound a first value, item 14 |
+| Crowd, rain | inside half of the dry band for the hour, at both ends; no sampled hour under a quarter of the dry band's low figure | blueprint FIT-G9 (rain halves each band); CHECKERS-PROVEN, "False alarms" (the mended crowd check), for the quarter |
 | Named people | every named person at the place his routine row names, within 10 game minutes of its time, at every sampled game hour, unless a deed or card he holds moved him | BUILD-METHOD 4.9; law 3; the 10 minutes a first value, item 14 |
 | Talk, reach | every person met can be spoken to and left by Escape; every act reachable from suggested lines; a typed line is at most one act | BUILD-METHOD 4.9; R20; his pad ruling of 25 Nov 22:21 |
 | Talk, repeats | no line by the same speaker repeated within 30 real minutes of play, over every run's screen log | BUILD-METHOD 4.9; TECH-PLAN 3; the way it is counted a first value, item 14 |
@@ -243,7 +243,7 @@ Each is the smallest reading that keeps the laws and rulings; each is his to ove
 12. The ghost and N02 pass on all three seeds (item 7).
 13. The blind questions: how the shortfall set is picked, who writes the 40 and when, two judges, the lenient count deciding, both sets pooled, and the rule for "contradicted" (item 8).
 14. The fresh reviewer's sample: 40 coverage lines, ten code pieces, five stories or labs (item 9).
-15. Rain's upper bound on the crowd, and a named person within 10 game minutes of his routine row (section 3).
+15. A named person within 10 game minutes of his routine row (section 3).
 16. A repeated line counted as the same speaker saying the same words within 30 real minutes (section 3).
 17. The pictures' camera, hours and weather values, and his own look kept outside the automatic verdict (section 4).
 18. No open finding from lab notes that came in time, and who runs items 6 and 8 (sections 1 and 5).

@@ -57,7 +57,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 3 Oct, trades: bay 1 fishmonger, bay 3 empty unit to let (bare glass dressed with card, cardboard, a fallen blind), bay 4 launderette, bay 5 grocer; west_north a newsagent and tobacconist, an ironmonger, a tea room; east_chandler a ship's chandler. 1 Oct: shop rooms of Poly Haven CC0 models; the pawnbroker's window lit at night.
 - 3 Oct: Poll-tax posters: an invented local campaign, never real parties or people. Names the plan needs are minted within canon; placeholders meanwhile, never on his page.
 - 4 Oct: Mickey's office, the front room Frank walks into, from the room kit: real glass reflecting the street, a 1990 cab office's wear and clutter (radio, ashtrays, kettle, telephone, scuffed counter).
-- 22 Oct: The lamp columns stay concrete; their staining still owed. 24 Nov (advisor 371): Quay Street's lamps by the period code: columns about 34 m apart, darker gaps between, checked by photo count.
+- 22 Oct: The lamp columns stay concrete; their staining still owed. 24 Nov: Quay Street's lamps by the period code: columns about 34 m apart, darker gaps between, checked by photo count.
 
 ## Faces, hair and voices
 
@@ -65,7 +65,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 3 Nov, hair (9 Nov: strands stay): no hair skill until one character's hair passes the full gate, his look included. What passes: production/art/hair-2026-09-29/PASS-LIST.md, his words.
 - 24 Sep: No voice is cast without his yes; no hiring, ever; clean references, nothing noisy. 30 Sep: voices are judged by ear; the accent checker is a screen, never a gate.
 - 25 Sep: Ron's and Darren's lines made in advance use an acted reference. 24 Sep: the flat voices' experiment is owed. the voice watermark is kept on generated speech.
-- 28 Sep: Before an answer, no loading sign; 24 Nov: no thinking sound. 23 Sep: a subtitle appears only with its audio. 1 Oct: live lines' mouths follow the voice's loudness; every prepared line uses Epic's audio-driven mouths. 1 Oct: the voice moves into the game only with evidence it shortens the delay; the friends' build packs today's voice program.
+- 28 Sep: Before an answer, no loading sign; 24 Nov: no thinking sound. 23 Sep, 7 Dec: a voiced line's subtitle comes with its audio; a line with no audio yet shows as text. 1 Oct: live lines' mouths follow the voice's loudness; every prepared line uses Epic's audio-driven mouths. 1 Oct: the voice moves into the game only with evidence it shortens the delay; the friends' build packs today's voice program.
 
 ## Clothes
 
@@ -80,7 +80,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 9 Nov, motion: he never films or performs anything, nor is it proposed. Pexels and Pixabay clips are allowed as motion references and controls: each site's licence read, each clip's source and licence recorded; no site forbidding download.
 - 30 Sep: Townspeople: measure 0, 5, 10 and 20 packaged; fix the walkers' feet; one approved in the game before twenty.
 - 23 Sep: After a deed, near people look, some gather and drift back; witnesses talk quieter for an hour.
-- 25 Nov (advisor 383): romance a can-you by the people rules, women only, each by her dials (unattached, temper, regard, what she knows of him); nothing explicit; lightly scripted. Advisor 389: no marriage; courting to walking out; consequences by her dials, ties and what she learns: loyal, even trapping a rival (talk and setup); frightened, leaving; a rival's ex wanting revenge, drawn to Frank.
+- 25 Nov: romance a can-you by the people rules, women only, each by her dials (unattached, temper, regard, what she knows of him); nothing explicit; lightly scripted. Advisor 389: no marriage; courting to walking out; consequences by her dials, ties and what she learns: loyal, even trapping a rival (talk and setup); frightened, leaving; a rival's ex wanting revenge, drawn to Frank.
 
 ## Talk and AI
 
@@ -109,5 +109,5 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 25-30 Nov, world rules: hospital costs days, not money; no town-wide events but canon's, effects stated; the bank takes parts (car, licence, a front), each recoverable, never the firm; each business prices on its own board from the 24 Nov tariff; money grows with the empire, real prices, bought outright; papered buys need clean money, each front raising what can be washed; trouble grows with holdings; washing a short scene at Sheila's count, else she washes what she judges safe. 30 Nov: businesses elsewhere held off-map as Ledger facts (letter, weekly money); no new places.
 - D56: The crime layer owes eight verbs, in order. sound is a lane, CC0 only. D13: Meridian's map is drawn from canon as data, with testable layout rules; 5 Oct: the September atlas (atlas-01) is the town's map, updated to the built street (48 m, its climb, its bend east behind the parade at the far end; his Hook sheet).
 - 24 Nov, open question: how far AI is the people's brain, tested by simulated variants, rule-driven to AI-driven; design stays until he decides. 371-372: the main cast's gossip stays on the rules (temper model) until AI-worded retellings are tested on and off in the loops.
-- Combat (12 Oct): his "LEDGER Combat: Final State" is the design; fists knock out, never kill alone; a fall on a kerb, wall or step after a blow can kill, rarely, a killing to the town (30 Oct). AAA look and feel; animation lab-tested. A knife from a fight's start, a stab's effect by where it lands (advisor 374); readable rules decide outcomes (advisor 382): an unseen takedown in reach works, failing only on what he could notice; injury light is safe, worse visibly as Frank escalates; a small chance only at the violent end, fixed to the save.
+- Combat (12 Oct): his "LEDGER Combat: Final State" is the design; fists knock out, never kill alone; a fall on a kerb, wall or step after a blow can kill, rarely, a killing to the town (30 Oct). AAA look and feel; animation lab-tested. A knife from a fight's start, a stab's effect by where it lands; readable rules decide outcomes (advisor 382): an unseen takedown in reach works, failing only on what he could notice; injury light is safe, worse visibly as Frank escalates; a small chance only at the violent end, fixed to the save.
 

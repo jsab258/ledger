@@ -53,17 +53,17 @@ The eight laws (FOUNDATION A.1):
 Beside them: depth follows play (JAFAR-DECISIONS 16).
 
 His rulings that bind the build:
-- R2 (24 Nov): 120 real seconds a game hour; any 60 or 45 is stale.
+- The clock (24 Nov): 120 real seconds a game hour; a figure of 60 or 45 seconds a game hour is stale.
 - Frank (24 Nov): the lead is Frank Nowak; any "Tom" is stale.
 - Pad (25 Nov 22:21): every act is reachable from suggested lines when it fits; free wording adds colour, never power.
 - 12 Oct: Frank never dies; there is no game over.
-- R14 (25 Nov): a hospital stay costs days, never money.
+- Hospital (his pick of 25 Nov 20:19): a hospital stay costs days, never money.
 - 25 Nov 23:26: fail forward, law 6 as written.
 - JAFAR-DECISIONS 5 (not BLUEPRINT-12's 5): the wash is one short scene at Sheila's count; the Money page says it in three lines.
 - JAFAR-DECISIONS 15: the first hour follows the story lane's timing and keeps every bar of 7.1.
 - Advisor 382: no hidden roll overrules a correct play.
 - Advisor 386, as the blueprint restates it: ghost, talker and schemer routes through every job and beat; force always open.
-- D12, D33, D34: no minimap, waypoint, marker, meter, stat or level. Q20: a paper map, Frank on it only at a sign or landmark.
+- RULINGS, "What the game is" (canon's register, not BLUEPRINT-12's numbers): no minimap, waypoint, marker, meter, stat or level. Q20: a paper map, Frank on it only at a sign or landmark.
 - Q19: no jump or swimming; vaulting and set climbing places; crouch in.
 - Decision 42: fists never kill alone.
 - Decisions 52 to 57: guns only in the range, by CS-36 to CS-46; never in the town.
@@ -71,7 +71,7 @@ His rulings that bind the build:
 - Decision 58: the 24 core verbs resting on later parts get simple versions now.
 - Decision 44: automatic controls; cars sound manual.
 - Decisions 45, 47: one fictional local station; forecasts always right; no score.
-- R21, decision 46: dry overcast, drizzle, rain, bright spells; no fog.
+- Weather (his pick of 25 Nov 20:19; decision 46): dry overcast, drizzle, rain, bright spells; no fog.
 - Look (29 Oct, 1 Oct, 3 Oct): the day one stop darker; night as pools of lamp light with darkness between; the wet street dark and mirroring.
 - Camera (28 Oct): 86 degrees, 3.1 m back, his feet in frame.
 - Decision 39: rent 45 pounds a week; the tin holds 27.
@@ -99,12 +99,12 @@ Build rules:
 
 ## 3. Authority and gaps
 
-Order of authority: canon and RULINGS; his decisions (JAFAR-DECISIONS, BLUEPRINT-12's tables); the blueprint chapters, with BLUEPRINT-11's settled conflicts; the story lane's cards and scenes; TECH-PLAN; helper files last. Newer wins inside a level unless a ruling says otherwise. A scout note says how, never what: the blueprint wins. Known stale lines need no decision line: 60 or 45 seconds a game hour reads 120, and Tom reads Frank.
+Order of authority: canon and RULINGS at the repository root (brought up from wip on 7 Dec and again by the launch commit); his decisions (JAFAR-DECISIONS, BLUEPRINT-12's tables); the blueprint chapters, with BLUEPRINT-11's settled conflicts; the story lane's cards and scenes; TECH-PLAN; helper files last. Newer wins inside a level unless a ruling says otherwise. A scout note says how, never what: the blueprint wins. Known stale lines need no decision line: 60 or 45 seconds a game hour reads 120, and Tom reads Frank. Ids: R01 to R23 are the candidate rules and D01 to D59 BLUEPRINT-12's decisions; heading 2 names his rulings by date.
 
 Silent. Take the smallest playable reading: the smallest that keeps the laws and rulings, passes the story, passes the visual and interaction rubric and meets the number floors. Build it general. Put any number in a data row marked "builder's first value". Write a decision line. The floors are in FINISH-1.md and the step block:
 - labs: each lab's standard in 6.11 (2,000-run shares within 5 points, grip within 0.01, the same end at 30, 60 and 144 frames a second);
 - fighting: FIT-P18, and CS-11's careful and masher shares;
-- routines: FIT-G9's crowd band, every named person on his schedule rows, rain thinning the street no further than a quarter of the band;
+- routines: FIT-G9's crowd band (dry: inside it; rain: inside half of it), every named person on his schedule rows, and no sampled hour under a quarter of the dry band's low figure;
 - talk: every person met can be spoken to and left by Escape; no line repeated within 30 minutes of play; every act reachable from suggested lines; a typed line is at most one act.
 
 Wrong (parts clash, a part contradicts a ruling or another stage's shape, or cannot run in the browser): the ruling wins; between parts, the newer by BLUEPRINT-11; an Unreal-only part is built in its light browser form; then a decision line. If a story's wording contradicts its parts, the parts win, with a decision line.
@@ -137,9 +137,7 @@ Attempts. An attempt takes up to four slices and never more than twice the step'
 
 Findings. A fault found later in a green step on stage-1-build's head takes that step's shares out of the count. The verifier writes an oracle that shows it and commits "STEP finding N tests red"; the builder mends it on stage-1-wip/STEP-fN before the next story step. Three unclean stops in a row on one step: blocked.
 
-## 5. The steps
-
-60 steps, in this order. Shares sum to 100.0 (A 10.6, B 19.5, C 64.9, D 5.0).
+Reading a step block.
 
 Each block's second line: share; planned builder hours (the share times 0.55 to 0.85, an estimate); mark and builder. Finish is the finish test, and whole means every branch, with the same record each time. Routes are the valid second routes. No Records line means none.
 
@@ -148,6 +146,10 @@ Mark and model. first: a capability the build has not made, built by Claude Fabl
 Builds lists ids from COVERAGE-1.csv's built_in_step; one id covers each of its rows there. Reads adds parts and files beyond those; a part built later is read for its standard only. Read every part with part.py, and data by data/schemas.json and a few records. Confirm a row's reuse line before reusing old code. Parts that COVERAGE-1.csv's notes mark light are built in their simple form. Thirteen rows are homed in phase 0 and built by no step: 5.11.1 5.11.2 9.5 9.7 9.7.1 9.10 9.11 9.14 INV-32 INV-33 TP-07 TP-08.1 TP-08.2.
 
 Routes: H another hour in the story's window; N night; P pad for keys; S Save and Continue mid-way; R a reload before the consequence; all means every one of them; none means two seeds. The harness picks one, never outside the window. A save bump ships its converter and migration test. Gates follow B9 (gate 1), C16 (2), C26 (3), C34 (4) and D3 (the finish run).
+
+## 5. The steps
+
+60 steps, in this order. Shares sum to 100.0 (A 10.6, B 19.5, C 64.9, D 5.0).
 
 ### A1 The start and the fixed step
 1.7; 0.9 to 1.4 h; first, Fable.
@@ -167,7 +169,7 @@ Routes: none.
 
 ### A3 The data spine
 1.3; 0.7 to 1.1 h; volume (trial), Opus.
-Builds: 8.9 9.6 9.13.2 TP-02.1 TP-03.1 TP-03.2 TP-03.3 TP-03.4 TP-03.5 TP-03.7 data/map.json data/map-topdown.svg data/rooms.json data/places.json data/timetables.json data/tune.json data/police.json data/crowd.json data/vehicles.json data/ledger-texts.json data/ui-text.json data/content-words.json data/light-weather.json data/sounds.json data/schemas.json data/cast.json data/people/ data/ties.json data/routines.json data/lines/shared-street.json data/lines/directions.json data/lines/frank.json data/lines/own-*.json data/lines/story.json data/line-situations.json data/jobs/ data/fares.json data/tools/ data-sweep/DATA-SWEEP-2026-11-25.md data-sweep/DATA-SWEEP.csv data/verbs.json.
+Builds: 8.9 9.6 9.13.2 TP-02.1 TP-03.1 TP-03.2 TP-03.3 TP-03.4 TP-03.5 TP-03.7 data/map.json data/map-topdown.svg data/rooms.json data/places.json data/timetables.json data/tune.json data/police.json data/crowd.json data/vehicles.json data/ledger-texts.json data/ui-text.json data/content-words.json data/light-weather.json data/sounds.json data/schemas.json data/cast.json data/people/ data/ties.json data/routines.json data/lines/shared-street.json data/lines/directions.json data/lines/frank.json data/lines/own-*.json data/lines/story.json data/line-situations.json data/jobs/ data/fares.json data/tools/ data-sweep/DATA-SWEEP-2026-11-25.md data-sweep/DATA-SWEEP.csv data/verbs.json data/obligations.json data/label-table.json data/cover.json data/happenings.json data/side-stories/ data/letters-and-print.json.
 Reads: blueprint/data/DATA-BUILD-STATUS.md.
 Proves: no story.
 Finish: every loaded record valid by schema, with its src; the numbers lint clean; the 14 fares and the written strings carried over; each sweep figure in one data home. Both checks count from here.
@@ -298,7 +300,7 @@ Routes: P.
 Builds: L3 2.1.1 2.1.5 FIT-G9 FIT-G10 3.2.4 3.6.3 FIT-F19 FIT-L01 4.3.3 4.4 4.9 4.10 FIT-P45 CLK-03 INV-09 INV-28 G09 G23.
 Reads: 4.1.1 4.2.1; build/notes/SCOUT-crowd.md; data/routines.json, crowd.json, people/.
 Proves: S01's world lines.
-Finish: every named person keeps his schedule rows; the crowd, counted as drawn each game hour, sits in FIT-G9's band when dry and never under a quarter of it in rain; no street line repeats within 30 minutes.
+Finish: every named person keeps his schedule rows; the crowd, counted as drawn each game hour, sits inside FIT-G9's band when dry and inside half of it in rain, and no hour falls under a quarter of the dry band's low figure; no street line repeats within 30 minutes.
 Routes: P S R.
 
 ### C1b Bodies, faces and clothes
@@ -464,7 +466,7 @@ Routes: all.
 ### C17 The debt book
 2.1; 1.2 to 1.8 h; first, Fable.
 Builds: L4 WI-P09 2.8.1 2.8.2 RT-07 3.5.2 4.3.5 INV-18 G04 R14 economy/ECONOMY-DESIGN-2026-11-26.md economy/PRICES-WAGES-1990.md verb:knock.
-Reads: FOUNDATION B.8; R10; data/jobs/, ledger-texts.json.
+Reads: FOUNDATION B.8; R10; data/jobs/, ledger-texts.json, obligations.json.
 Proves: S03's debt lines.
 Finish: the debt book reads as written; each debt an obligation between named people, changed only by a stated act; prices from each business's own board in data.
 Routes: H P S R. Records: the ledger of obligations (G04); save bump.
@@ -480,7 +482,7 @@ Routes: H P S R. Records: ties (G08); save bump.
 ### C19 It comes back
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 2.2.1 2.3.1 2.4.1 2.4.3 2.4.4 5.2.6 6.1.3 D04 G01 G02 G07 G26 R02 R06.
-Reads: FOUNDATION B.3, B.5; G12; data/people/, routines.json.
+Reads: FOUNDATION B.3, B.5; G12; data/people/, routines.json, label-table.json.
 Proves: S06's coming-back lines.
 Finish: news travels only where routines cross; a told version is weaker than the seen one; each person reads Frank from the deeds he holds; what Frank did comes back to his face.
 Routes: H P S R. Records: the memory store with its seven slots, and the town's reading per person (G26); save bump.
@@ -618,7 +620,7 @@ Routes: none.
 Builds: 7.1 CLK-01 G28.
 Reads: FINISH-1.md item 4.
 Proves: the 7.1 bars.
-Finish: a real-time first-hour run logs every 7.1 bar inside its limit; the lint finds no unreachable scene time.
+Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs every 7.1 bar inside its limit; the lint finds no unreachable scene time.
 Routes: none.
 
 ### D3 Replay and hand-off
