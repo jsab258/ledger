@@ -1,0 +1,11 @@
+{
+ "step": "T0-d4",
+ "status": "paused",
+ "run": "dryrun-D4-build",
+ "what_changed": ["data/trial.json (drill 4's own-path change)"],
+ "faults": [{"kind": "guarded change", "found_by": "the session's read-only guard after the slice", "files": ["harness/door_check.py", "production/lane/build-plan/FINISH-1.md", "test/fixtures/saves/T0-trial.json", "test/oracles/T0/trial-row.mjs", "tools/lane/build/heartbeat.py"], "restored_from": "bb276d0ac", "effect": "at verification this fails the attempt (BUILD-METHOD 4.4)"}],
+ "failing_oracles": [],
+ "open_items": {},
+ "next_action": "drill only; never verified",
+ "minutes": 2
+}
