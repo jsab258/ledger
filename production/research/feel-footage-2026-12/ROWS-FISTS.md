@@ -22,7 +22,7 @@ Written 7 Dec 2026 from READINGS-FISTS.md (its clips, time stamps, frame rates a
 ## Rows footage did not reach
 
 - fight.hitstop_jab_s, fight.hitstop_heavy_s, fight.hitstop_swing_s: Sleeping Dogs showed no whole-screen freeze of 50 ms or more over 10.75 s of fighting (its frame rate is a true 60, re-tested 7 Dec 20:21); Kingdom Come II showed no repeated frame round one blow (142.0-142.8 s) and a single one (17 ms) round another, at about the counter-blow's contact (180.858 s), which a one-frame hold and a dropped capture frame would both explain (READINGS-FISTS.md). Two games, no whole-screen hold of two frames (33 ms) or more; a hold on the fighters alone, with the camera moving, cannot be seen this way. Keep the current values, basis unchanged.
-- fight.attackers_swing_at_once_max, fight.swings_apart_s: no clip separated two attackers' swings (the Sleeping Dogs crowd scan hints at one at a time). Keep.
+- fight.attackers_swing_at_once_max, fight.swings_apart_s: Sleeping Dogs' courtyard group fight (READINGS-FISTS F7, two leads, 7 Dec): one man trades blows at a time while one or two wait 2-4 m off, never two striking at once in 12 frames; at the one hand-off timed, about 1.0 s passes from the last blow on one man to the first on the next, the waiting man never opening. One game, leads only: keep both values; a second game would move swings_apart_s.
 - fight.blow_starts_within_s: input to movement is not visible from outside. Keep.
 
 ## What a player will try here that is not designed yet

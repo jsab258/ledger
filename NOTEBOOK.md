@@ -3402,3 +3402,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.2 h.
 - Failed: two earlier verdicts rested on edge seeks; a brightness flash scan failed again in desert sun (the change test works outdoors).
 - Evidence: production/research/feel-footage-2026-12/READINGS-GUNS.md, "Frame-rate test correction".
+
+### 2026-12-07 21:10, timing the hand-off between attackers in a group fight (GENRE)
+- Made: the time between the last blow on one attacker and the first on the next, from recorded play.
+- Method: a coarse sheet (every 0.5 s) finds the moment one man goes down; a fine sheet (every 0.1 s) over that second shows who moves first and when the next contact lands. Read who closes the distance, not only the gap: here the player crossed to a waiting man who never opened.
+- Tools: the contact-sheet page script in the built-in browser.
+- Target and check: a gap value for swings_apart_s and whether waiting attackers open; one hand-off read, about 1.0 s, player-led.
+- Cost: about 0.15 h.
+- Failed: nothing; one hand-off in one game is only a lead.
+- Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md, F7.
