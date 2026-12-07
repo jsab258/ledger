@@ -1,8 +1,8 @@
 {
- "run": "launch-20261207-2006",
- "role": "advisor",
- "step": "-",
- "claimed": "2026-12-07T19:06:51+00:00",
- "refreshed": "2026-12-07T19:06:51+00:00",
- "state": "stopped"
+ "run": "hb-20261207-2043-verify",
+ "role": "verify",
+ "step": "A1",
+ "claimed": "2026-12-07T19:43:56+00:00",
+ "refreshed": "2026-12-07T19:43:56+00:00",
+ "state": "claimed"
 }
