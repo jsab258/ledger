@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-07T20:35:00+01:00",
+ "updated": "2026-12-07T20:10:00+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build launched at 20:28. The trial run passed, and the checkers caught all five planted fakes.",
+ "status": "Stage 1 build launched at 20:07. The trial run passed, and the checkers caught all five planted fakes.",
  "done": 0,
  "parts": [
   {
