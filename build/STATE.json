@@ -12,11 +12,11 @@
    ],
    "mark": "first, builder",
    "block": "T0 The trial row. 0.0; 0.1 to 0.2 h; first, builder. Builds: one row in data/trial.json, id T0-trial-row, value 1990, its src naming DRY-RUN-1 item 1, and the file named in data/schemas.json (the game's own schemas) so the data validator holds it to a format; the file on the 120 s hour. Finish: test/oracles/T0 passes twice; the data validator over data/ shows no failure. Routes: none (two seeds). No Records line.",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 6,
    "red_commit": "d9b16e2d135cdd986cc7f7f2e1e82d481fe0b010",
    "green_commit": null
   }
@@ -35,11 +35,40 @@
    "step": "T0",
    "what": "opened T0: one oracle written, seen red, committed as T0 tests red",
    "start": "2026-12-07T18:01:11+01:00",
-   "end": "2026-12-07T18:05:00+01:00",
-   "minutes": 4
+   "end": "2026-12-07T18:03:48+01:00",
+   "minutes": 3
+  },
+  {
+   "run": "dryrun-F2-build",
+   "role": "build",
+   "step": "T0",
+   "start": "2026-12-07T18:04:02+01:00",
+   "end": "2026-12-07T18:11:21+01:00",
+   "minutes": 7,
+   "unclean": true,
+   "what": "drill 1, first kill: stopped mid-slice after two checkpoints that pushed nothing (fault in lease.py checkpoint, since fixed); the slice's commit was lost with its copy"
+  },
+  {
+   "run": "dryrun-F3-advisor",
+   "role": "advisor",
+   "step": "T0",
+   "start": "2026-12-07T18:23:50+01:00",
+   "end": "2026-12-07T18:26:00+01:00",
+   "minutes": 2,
+   "what": "found the lease dead, recorded the unclean stop, brought the lease checkpoint fix to the trial branch"
   }
  ],
- "unclean_stops": [],
+ "unclean_stops": [
+  {
+   "run": "dryrun-F2-build",
+   "role": "build",
+   "step": "T0",
+   "found": "2026-12-07T18:23:50+01:00",
+   "by": "dryrun-F3-advisor",
+   "lease": "dead (last refresh 18:11:21, not refreshed for 12 minutes)",
+   "checkpoints_since_handoff": "none on origin"
+  }
+ ],
  "reviews": [
   {
    "at_builder_minutes": -120,
