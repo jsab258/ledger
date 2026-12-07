@@ -1,0 +1,201 @@
+{
+ "files": {
+  "art/people.jpg": {
+   "bytes": 280770,
+   "sha256": "c7568aae97891fab004cce8c826dc02f57aedcbffe6a554af27ae3ce1e78847b"
+  },
+  "art/people.txt": {
+   "bytes": 1499448,
+   "sha256": "fcb2a672aefcd3724d273d1db672adff3714eaa3ab75d834dfe5ec22967f6638"
+  },
+  "art/people_lo.jpg": {
+   "bytes": 92156,
+   "sha256": "4057c8caa241a956e54b0d477d706e36c5808471250d859be175aaf86b22524c"
+  },
+  "art/tx_plaster_d.jpg": {
+   "bytes": 255803,
+   "sha256": "68f447e9d94d01059475a2585e4507612f6b2c002732ce430cdcde5fd8e790ab"
+  },
+  "art/tx_plaster_n.jpg": {
+   "bytes": 154697,
+   "sha256": "c51510e22bc158bc9334aacd3444a86935e8f282ef6f83e4ffb7b8d6d881409b"
+  },
+  "art/tx_plaza_d.jpg": {
+   "bytes": 393477,
+   "sha256": "4b5941919bb56fd08526f8cc00428937ad6b8137ef8b7ca85944aa6c22621eb8"
+  },
+  "art/tx_plaza_n.jpg": {
+   "bytes": 273658,
+   "sha256": "b18e7be2d417421fbe85c7b7d012afbdb147bb86bc1c5b5347caadf3d572c66a"
+  },
+  "art/tx_road_d.jpg": {
+   "bytes": 160145,
+   "sha256": "1ef468bfa7f6524cfe811592eb26c0adc2fc0d0f5d7f17d88e079f0a4683b586"
+  },
+  "art/tx_road_n.jpg": {
+   "bytes": 295949,
+   "sha256": "70929ed2df318700e06cebd0610de38488f98172c8ab9f6f3b4ac737cba54d6d"
+  },
+  "art/tx_stone_d.jpg": {
+   "bytes": 286688,
+   "sha256": "1384e2ca2e4aad97022cebcd375f9eb3e7efaafc55b90b8ddec7e3488db62221"
+  },
+  "art/tx_stone_n.jpg": {
+   "bytes": 379424,
+   "sha256": "aff2df4a618ec044a7aa1939245a31333c6a02790c3eb8d7c96a218cbe5629fb"
+  },
+  "art/tx_wood_d.jpg": {
+   "bytes": 219629,
+   "sha256": "312f69c67989cd285e628c94e0445cc25bf2166a11d1ac3a7799d4e748b1f347"
+  },
+  "art/tx_wood_n.jpg": {
+   "bytes": 204107,
+   "sha256": "7f37fbd56f3fee7ce3c16e9eccdc4c92d8d852b5bc36b6056f8eb8627d2b5a56"
+  },
+  "wasm/one-sim.wasm": {
+   "bytes": 423015,
+   "sha256": "e25ce7e5529ccda35eafd70afcb2a3ef9aa0c7c3f8a09e733e5ed252cc794d9d"
+  }
+ },
+ "hashed_on": "bfc619701388b97335b09def1b23d1bc4a68d5cb",
+ "made_with": {
+  "art_from": "https://claude.ai/artifact/XYNhFAFNxTtNQN9yYjYh3A",
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "one_sim_source_sha256": "f355fd8906a66d754f1a5e7d67c68e47b7d7ac96ba8f4cb4a583bb525bccd8cc",
+  "package_lock_sha256": "c3dacd810eb740cdb68d99e29fe46a1d10799d9a31809fe00a135f3542b3f2f3"
+ },
+ "node_modules": {
+  "bytes": 79170504,
+  "digest": "113af76ee1a77728d2c08eb37b84d8a7d9e71796bb37e932fdcb1bf192d2a740",
+  "files": 5152,
+  "packages": {
+   ".bin": "840a926db41cbd0c34d877a04ee5674c4d37b102248558c6b286c2f0860ac659",
+   ".package-lock.json": "82963c78820b4d34a46b48b601598c5a4000afbcca95e3bccc257775ed1d5061",
+   "@esbuild/linux-x64": "89c8ced8e2dda78a522c91f5e926407c097bdab46b20da81eb051544d47f913e",
+   "@eslint-community/eslint-utils": "6ad71dae0285d4b6bd5eb2c4e6f34a5facaed08a29688f6266ac45bb621c749c",
+   "@eslint-community/regexpp": "c55930ff73e425ac1b1466f6fab4edede818b1c2bd4bd1d1891fbf77d2bc8d88",
+   "@eslint/eslintrc": "591dde69c09f0d73a39a110dc68a116cd8c14325ca3c78e48612f57af8de9688",
+   "@eslint/js": "c43cd510e15beda33120cc604cd534fbaafc0b2014cd993cb2120c799159cb2c",
+   "@humanwhocodes/config-array": "0d500d04036916c96f2467c38fb15d96828474a14f60ae36f8a3be655e61154a",
+   "@humanwhocodes/module-importer": "ecec8096bc2b0015f3f48ad839a5c97a14aafbfef245b23ebbf0f462fdb055fc",
+   "@humanwhocodes/object-schema": "48f8ef512c60a7933189a8d26f6cdccb08fd10e1b56a44d7ce948d4d19c2b497",
+   "@nodelib/fs.scandir": "33dfb963236f04244d6dcf756948ef8a137173389690565ef55cc698bbc269d5",
+   "@nodelib/fs.stat": "9b3138c5713096c834ca3c88fb6256494450d42b03fca0f2875a061b930f9f25",
+   "@nodelib/fs.walk": "5947e9dd82a887e89c6327db5033e1861a246637c18886928d7e4693edbfb030",
+   "@puppeteer/browsers": "e9a60d17d2f10dee5aca1649f42e28c4b12c051e634f6906a7206b179bc76256",
+   "@ungap/structured-clone": "71ef6c090b3f1dbd3a4a8f977bbed8fa2d8727513e6056fb774f414b7abd4750",
+   "acorn": "812e26bd1776a8407c803bfc8ab1bedb961632b1b71d444ed76ec2188f45c303",
+   "acorn-jsx": "e8352c0e872bc4aed254190355768a583a2379ab1c64b0e4de3c58ce3dc8ff02",
+   "ajv": "d64ba15b60500c2a725e3bd58337c076419f5cd0b10a168c25cb0e1d11bf1ca9",
+   "ansi-regex": "02b0fba4c1b72c00cb751f5aedfd10dfb6ac30d86640f4ceb454d8217b50bb87",
+   "ansi-styles": "ae3d7df0ce3b0be3f7275a95ebbeffa43ec89348692910079b27ad0873f81a63",
+   "argparse": "5b990ba5e8e97ae7996dabd59e95c9aa170a79d8070c53df66fe05e9647625d7",
+   "balanced-match": "cf41e073cea8e53943a80df37b18ba7a59ad99ea692a0a9533d9e3490e0b7158",
+   "brace-expansion": "1f21134dc5714ecced7db8c51f36427e12256cb29e5d3d97500c03d50a2db632",
+   "callsites": "a8ee07e5087f0376cc7d55c2ace4d2672ee9c7302d19158bc59ee73e27fae211",
+   "chalk": "1857fabb104cd7021b5dd37477bdb4096b7ff9dec6dff6e87ac9c9c353966bcd",
+   "chromium-bidi": "d01dcf211541dc5a92a53097dec62cca62484171d22fd9cdef5d5e75d060856f",
+   "cliui": "405a13e679c747a95bcf7a9ee7881f5b0538897b4cdd057ea877f74efbe7d3f4",
+   "color-convert": "1d78769d980bc7e46b344a5fda40c1470446cdac69f24b319efc395e5bc4d60a",
+   "color-name": "fa5e3e5228955975082c09a61dbcfdcf0c9e1478921876e2010342d517c62bf1",
+   "concat-map": "d116d3457e59f84a85812802ffd313f6ac08d0bc9e5c5ac17bb791732770af88",
+   "cross-spawn": "a93d2466c5a829508323468301d690f8dbf80a5ac205a8c5e53358f8fbb36cd7",
+   "debug": "fe52309cc7b8317138f50acb510c2347e31106096bab45f088157dc92e092514",
+   "deep-is": "5f849f0e74e6136cb0d8df8f65ec0c5bfe327f81790c002f96449eac45f37abd",
+   "devtools-protocol": "d46e3fa6b184d063c6f2eaaf4fcbbd212059374bb0a85280c1a37cc0d841cf35",
+   "doctrine": "a27dfb4e0679b72d26c04f4af2b3c7384b4650579c7197790acaf405c2b0a0e0",
+   "emoji-regex": "4dc66fa7b55af2f0ed2b6e25a56c4043db7de7a2d657bca8e4c677fd05ed9578",
+   "esbuild": "4272048c84a57edf1a3cd59130f1030ca6dd8e926286618cf13dd843ab939805",
+   "escalade": "5f014e5df2a1ad9b36a6af925c809a5247f53c92bdb615703fc84d5fb634f016",
+   "escape-string-regexp": "0b74e00187efe2a7033d5f9e4fb9806e9e029ee136aaebc93b365d756612d0aa",
+   "eslint": "61bfc5ed7b86338f2716dbc7831211addc429581963fada51dce62cfa0bfad9c",
+   "eslint-scope": "cc7868f6ced48ec99cdc6cce272eb433904d297d78477e0a366663278e2eb0fb",
+   "eslint-visitor-keys": "6c733867f02ad3f98f795e9968fd8261ac4e77dfd0fba21bb4778d60c46605b3",
+   "espree": "6528a482ab91d0b12f4cc37a2f1c758c797e412df848c63a6fb36e27df59a461",
+   "esquery": "ed6ef9e475fdfe3a80d61f4d928a4145c5427dec7518834b2d5b168b642f62b1",
+   "esrecurse": "ff1e3d42084001f367d54785a04a3cfe57bea58ee6d161f9b4145514b1c44f72",
+   "estraverse": "c0829c085f9c5fdb6b8aabe1db8c245f51c1b4f41f59118de840e23785179d34",
+   "esutils": "2310cda84a243f64cf26ced4faec8372f56a9bab13333bfcd5f5643aba35bcff",
+   "fast-deep-equal": "65e7d128da663a3f372367d29286878b6e5570279b5c4859c1d7e08a21a6b616",
+   "fast-json-stable-stringify": "99a1b1f3498bc9086f3d12237c5766a6008d4faa94c8445f8b1b41d8dcdaa0d0",
+   "fast-levenshtein": "6767f36241b49606a13911b35b58adde8145cd6d9bfed01ed87994179ae96aea",
+   "fastq": "d31dcee2c112d614537e498c721d6cea7c927677c970e6a45b2ec14e94f829e4",
+   "file-entry-cache": "4db5405032071137e2613864cf086a96248d0f93f378e9857b2ff191d4fd8591",
+   "find-up": "421f3f5285c6e35404e0b9e1ac94a1e82c888a05708aaa58546f833577bfc723",
+   "flat-cache": "07f2afdc6d648c8aece3a6fbba210a00e2209a9622b2b7c694aba4027b1286ec",
+   "flatted": "1b05b324247090bfeafdd462aee7db32e1bb2b96642cdce8da4d477da01a9c9c",
+   "fs.realpath": "d828a82a74c5e20f4fe41c6f46b326f97e68872f239c350c9c42062f50debbc2",
+   "get-caller-file": "347f807312eb37c1b6b0762e91f2dbbbacd81a6f735b4614819672558922392d",
+   "get-east-asian-width": "e8714d8ebe2dfbb231b86cb783438c5572dacfb21fc9337bd17a51e3078f8ece",
+   "glob": "2ba6d826891c47783b48db6445f4e764dc4578a39b840d1be134ae06ab069a59",
+   "glob-parent": "6f596703eb89e044a3a428ad44b32c1d59a0bdd7dd7421681bf50b47d39176c4",
+   "globals": "9ece683eb45df63030b387ac813959a5f4014b59fe7ec226148ee4ac0d27db29",
+   "graphemer": "5ad85a4c2347ef33756d312c054213b1efe444944b6d59a97f2585d3ca808f9a",
+   "has-flag": "9487bf3a7128f2c303de48870f3545bb70cefe8e5ce928d38e9c85c8259fa387",
+   "ignore": "a1d1172b7be74737220145e22db5ceee521749eb1debd05d83caf631f4711174",
+   "import-fresh": "b799fe577bf63b4f1821f4ca3b095076a2a4ea013a395ed8fe048a460a21b114",
+   "imurmurhash": "3fd1df960b556df4f7a5f7c8e1a952f6db83d2cddd9b0607102bdfcf1eabda49",
+   "inflight": "c27cf3dfc21889e24dd44f3f404ceac30b325fa9e87298aa81e582109e548bef",
+   "inherits": "09e1115b3caf3281e6fb3591315a1e93fa9c0164dd1983012b5ecf40039f53dc",
+   "is-extglob": "4fb5f626559a1a348f422e1a43722923f36c5dc63908b37261f098f096642605",
+   "is-glob": "6a9937afabcf0806561e9109957fc5d63fc05f3d93ebe3e1702fb836dea10a4e",
+   "is-path-inside": "247c1777f9228eb5d83581057eb86ebdc3f7ed8d2244e8cc3c0ba115433b2db3",
+   "isexe": "ba4c44f3f4f1a1f165006ce72a22d3204fde43c224fc9541cd88d2531609c746",
+   "js-yaml": "253205fc8b0deb506d38d85df67cce764c8800c3d46dd8d4c3f320028b204c9a",
+   "json-buffer": "812bb9fb8a5dbbc3dc7816d6ad1debd3b4b46a055e95aaea66ed8a29676a5800",
+   "json-schema-traverse": "4f366ab240eefa26ec3ca7c96f4b5453d97b9ead3a391aaa41583a60ef1f6d90",
+   "json-stable-stringify-without-jsonify": "5b11f05b910ba3c98c2d27aa2358864794cee66894ade3c8a3bc9b248bf349ce",
+   "keyv": "7a9a926a8408269a29b4f027c65c5058a59b97c506fff622f5b57a9803b3d087",
+   "levn": "6a929a90d72cafd9c3a15673fd78880a2c5e60731c77effc0bc5699f4c8d7b84",
+   "locate-path": "0619e101b9bc517b721c7fc0008e64dedb11fcecec00384ba3b0c0c5487d0255",
+   "lodash.merge": "e5811c5669b8dc1861edbae7b8f378db6112429aa48dd873d11d6a37e96ed130",
+   "minimatch": "9a95810e94f370bcedf0fd256c19f150001f967037b95248a3750963e2a3456d",
+   "mitt": "26486e625aaf451ed640de9ee46b6a211795c91ba62fb3b71e186cf8e6eeae46",
+   "modern-tar": "6c2464b36737902a0ab55e079196df2aaf26250b3b4408b6daa7cdd0fa581081",
+   "ms": "2e8a00270eba9dad91d516dc00743cac0545e9363217186879b263f4a1ff129c",
+   "natural-compare": "ec9023045e028e11782ba48c1a24bd5e0127cf579aa58b2b6fce7507cb6fbe01",
+   "once": "eb9043dfbdda46063401d87e6fd0322855fa6e645cbed45dfa3ada623952ac25",
+   "optionator": "6e5a12acae38a3b33b8cad45a4308a066fb1a86c562f95641fa8332287bbc510",
+   "p-limit": "7abf342b9be51e3a329d168e4fe88aa19228d82c1ceedfc38130fa8006095841",
+   "p-locate": "06d287e0b089a46e2810abb1a110901b267cf2b6cb2b9ec8020d2811fc58b5a6",
+   "parent-module": "31300244a55f8d2641ac87f243eb720936d78a08a80b486dd43bdd792b789e9f",
+   "path-exists": "ae21ebf3fdcf2fe73854b5cc256d8558086788fc946bffbd61b7f3f676a36eec",
+   "path-is-absolute": "327c034b821b04656097c60edf4b1b3f8b61232c8fbd3b0d187d0b61273936c7",
+   "path-key": "d63e0cd9fc4a9fa9c5accb89577fe26a0aa40998487e34010cf1144de0612cce",
+   "prelude-ls": "ebb4ddcd28b1e2c9d644c236315305a153e69a1f003d59dbe8c5afb3d6cb3f11",
+   "prettier": "5a1bb98f125cb01a28dd477bdf13b235665b080ca1321d7336438c0cd78b1a4f",
+   "punycode": "5db71217df3ba3d2152ffb9a93b68dca3b708708fcc1368188bbe7886c4bac05",
+   "puppeteer-core": "5473418de62c9a3a7ef8189fa31a31d4fdfb0054fb08389a766fc17b3bfcdcaa",
+   "queue-microtask": "0849176240e368187bd52e8331604cd9455c4829f915a9c05f986c0ef0e0d0fe",
+   "resolve-from": "8a6f36be9d2c0581c6b066b19b128d20fa3ea2a620bd76f83f116271111f9bf2",
+   "reusify": "555125f43c5597fe4a30d68b59d8957fe35963a99927adda8042cf918466df0d",
+   "rimraf": "71d256188f6dcb9e296502d7d685af50f307299519864957b29d97284094f432",
+   "run-parallel": "0d8c643b2e42c5ae9756852e67279555f67e1aa40a23626e863bf0c9b0372abf",
+   "shebang-command": "c858179d58f9fd780fa2acf61262d3087e9a666cfd79f334dedca0ece879de7b",
+   "shebang-regex": "e281d0c9ff25da01505da23adb636f5ade406e95f7fda96c53f6bd4c2fb3ebb4",
+   "string-width": "e28cdbf82b60b65a32392692437568ca1896b14a1948522176e69633e4dd515b",
+   "strip-ansi": "6d8fbc9bc0dc7f2a31095befc3c4c178b33822fe33ab3b1b5fbb3a82f84cc389",
+   "strip-json-comments": "8f7ecefd5268f55c9891caf9cf3b84202708a3eca9f627dfe3af1df7582c71c3",
+   "supports-color": "0148bad77add72160bd1a3d05bc27fffe78d57b92fb2cb72677e749188f28627",
+   "text-table": "4e7bd5a211cd1bb19c65a6d9591a73e1b0dab03c549ebc5e725429ae240e84eb",
+   "three": "68f8bbed050e484f8cb005d13a68db4f4fceb9294980126715fb8a5bd5750ced",
+   "type-check": "ef70d94145e365ccd8ec99cf0882505afec0dd8ed4ac808afb627db306675d7e",
+   "type-fest": "a7aafe244f05e385b53ce6943145908bab1c728fad08100257253ca6a9a20c1d",
+   "typed-query-selector": "00559e1afff89604d14a4af80a18be4f3629ffbfd2d81c0bd02cb30f1a4d989e",
+   "uri-js": "e46ff6d4d50907f2f2e2fe107eb26647b3f7763740ddf49c1dfd957c65af196c",
+   "webdriver-bidi-protocol": "7c010555312432ad5c98be01f621766fd17a29f398814ba95abde64777ff799e",
+   "which": "3d48f6d2f00c88e39e8fff00183810e2491ae6f11b30c700ee82778f7edd6b0e",
+   "word-wrap": "dd0582f880f707a92506d91d501e7bd7bd0c92d4f9cda5cd00bad13b88eca60c",
+   "wrap-ansi": "2e5792ecdecc5ba9f8d96c39e7bff2861e9b97763d98f79b874e4b5e9f8f71e6",
+   "wrappy": "84fa85978baae4aaa277cb3be29368f7cdfddd08ca543dd17b67cf0b00137aea",
+   "ws": "10e28020bc0f34cfa1812c3496641d810a0fd3d063793d73dc2ce567cb1ac919",
+   "y18n": "5bc496190675d06b72d6be00bf529d48c790ae57c1c9caae8f5a13e916908d72",
+   "yargs": "827e094ed6941a4b298a270f8c401bc0f62bd8bca106a0fb9e24faa5851161f2",
+   "yargs-parser": "d77c91b928b7c6342b31482c085687e9ba42cba626311c5e3de29e70b263eb55",
+   "yocto-queue": "8c93caf45032a8262e49a0cd5b2bcaf8c9f3f7423cd387702ee1de4ff9b28e04",
+   "zod": "c3037d3d898ee6fe9d9a605f61f1f840c6e5146d4c4b693758785e0243e8bee9"
+  }
+ },
+ "what": "The ready-made start: the compiled town, the art and node_modules (BUILD-METHOD 4.1 phase 0 item 5)."
+}

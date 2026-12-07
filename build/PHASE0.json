@@ -1,19 +1,78 @@
 {
-  "lease": {"run": "session_018cXTcF1NrZbKB5hy8aBx7v", "claimed": "2026-12-07T14:45:00+01:00", "state": "claimed"},
-  "items": {
-    "P5": {"status": "todo", "evidence": "", "notes": ""},
-    "P7a": {"status": "todo", "evidence": "", "notes": ""},
-    "P7b": {"status": "todo", "evidence": "", "notes": ""},
-    "P7c": {"status": "todo", "evidence": "", "notes": ""},
-    "P7d": {"status": "todo", "evidence": "", "notes": ""},
-    "P7e": {"status": "todo", "evidence": "", "notes": ""},
-    "P7f": {"status": "todo", "evidence": "", "notes": ""},
-    "P8": {"status": "todo", "evidence": "", "notes": ""},
-    "P9": {"status": "todo", "evidence": "", "notes": ""},
-    "P10": {"status": "todo", "evidence": "", "notes": ""}
+ "lease": {
+  "run": "session_018cXTcF1NrZbKB5hy8aBx7v",
+  "claimed": "2026-12-07T14:45:00+01:00",
+  "state": "claimed"
+ },
+ "items": {
+  "P5": {
+   "status": "done",
+   "evidence": "tools/lane/build/ready_start.py make/check/selftest; harness/ready-start.json. Made: one-sim.wasm 423,015 bytes sha256 e25ce7e5529c... (rebuilt from source a second time: same hash), the 13 art files read from the prototype page and matching PUBLISHED.json, node_modules from npm ci on the lock (5,152 files, 79,170,504 bytes, digest 113af76ee1a7...). Planted faults, each caught by selftest: one byte of the town changed, a picture missing, a file added inside node_modules; clean and restored copies pass. A second make into a fresh folder gave a byte-identical manifest. The prototype built from the ready-made start (oneshot_dev build with the wasm and art from it) in about 3 s.",
+   "notes": "The folder itself lives at /home/claude/ready-start in the session that made it and is lost with the container: keeping it on a published page's files (TECH-PLAN 7) is a publish, left to the advisor in daytime; until then any session remakes it with ready_start.py make (about 3 minutes with one-sim.sh setup and wasm) and the check holds it to the written hashes. build.py still runs its own npm ci in its work folder; pointing it at the ready-made node_modules is for part of P8's setup."
   },
-  "next": "P5",
-  "handoff": "",
-  "sessions": [{"start": "2026-12-07T14:45:00+01:00", "end": "", "minutes": 0, "what": "first groundwork session: claimed"}],
-  "readings_used": []
+  "P7a": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P7b": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P7c": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P7d": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P7e": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P7f": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P8": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P9": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  },
+  "P10": {
+   "status": "todo",
+   "evidence": "",
+   "notes": ""
+  }
+ },
+ "next": "P7a: the door contract harness/door-contract.schema.json and the schema check of every door output",
+ "handoff": "",
+ "sessions": [
+  {
+   "start": "2026-12-07T14:45:00+01:00",
+   "end": "",
+   "minutes": 0,
+   "what": "first groundwork session: claimed"
+  }
+ ],
+ "readings_used": [
+  {
+   "doc": "2026-12-07-1417-allowance",
+   "at": "2026-12-07T14:17:00+01:00",
+   "percent": 8,
+   "P": 8,
+   "rule": "P + 12 = 20, under 75: work"
+  }
+ ]
 }
