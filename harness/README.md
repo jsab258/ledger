@@ -32,3 +32,11 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
 - base-list.json: what already fails on the base build over two runs of every monitor (monitors/run_base.mjs),
   each kind with the step until which it is logged and fails nothing (4.5).
 - Tests: node harness/tests/monitors_test.mjs (31 cases); node harness/tests/dead_rules_test.mjs.
+- clock.mjs: the seeded random source (mulberry32, as the prototype's stepped test clock; named streams that
+  never shift each other) and the stepped clock; install() puts them on __ledgerClock for the launch seed;
+  sameRecord() runs twice from one seed and names the first difference.
+- determinism_lint.mjs: the banned reads of 4.12 in src/game/ and the town's bridge (direct, through window.,
+  globalThis. or self., computed or destructured); presentation not read; exit 3 when nothing was read.
+- numbers.mjs and numbers-kept.json: the numbers lint moved in (the prototype's counting; its record frozen
+  here), over the simulation code; the tune and rule tables and presentation are not read.
+- Test: LEDGER_NODE_MODULES=DIR node harness/tests/determinism_test.mjs (27 cases).

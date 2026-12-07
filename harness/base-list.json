@@ -278,6 +278,14 @@
   {
    "kind": "dead rules (static, harness/dead_rules.mjs): 232 (30 rule functions never called, 109 returned fields unread, 25 events unheard, 56 saved fields write-only, 2 log-only, 10 dead exports)",
    "until": "A2 (dead rules to zero)"
+  },
+  {
+   "kind": "determinism lint (harness/determinism_lint.mjs): 4 in 113 simulation files (Math.random twice in src/game/core.js freshLine, setTimeout twice in src/game/endings.js)",
+   "until": "A1 (the determinism lint clean)"
+  },
+  {
+   "kind": "numbers lint (harness/numbers.mjs): 643 numbers over the record in 45 of 111 simulation files (40 src/game/ files the record never named; src/scenes.js, fares.js, ledger.js, player.js and drive.js over their record, as the prototype's own check also finds)",
+   "until": "A3 (the data spine: numbers into data files)"
   }
  ],
  "not_measured": [

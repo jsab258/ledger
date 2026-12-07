@@ -1,7 +1,7 @@
 {
  "lease": {
   "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
-  "claimed": "2026-12-07T16:56:00+01:00",
+  "claimed": "2026-12-07T17:02:00+01:00",
   "state": "claimed"
  },
  "items": {
@@ -26,9 +26,9 @@
    "notes": "The paths fit the base build; the verifier opening A1 points monitor-paths.json at the stage 1 core's own records (an audit line). The prototype's places and frame are not map.json's, which is most of the base list until A4a. The base run needs the art from the prototype page and one-sim.wasm (about 2 minutes here). Content scans read screen words; the reads.js marks (data-door) give them once the game has them."
   },
   "P7d": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "harness/clock.mjs (the seeded source, mulberry32 as the prototype's stepped test clock, with named streams, and the stepped clock; sameRecord), harness/determinism_lint.mjs (the 4.12 banned list in src/game/ and the town's bridge), harness/numbers.mjs with numbers-kept.json (the prototype's numbers lint moved in, its record frozen). node harness/tests/determinism_test.mjs, 27 cases: the clean simulation file passes (presentation with performance.now and requestAnimationFrame not read); 15 planted bans each caught alone (Math.random, Date.now, performance.now, setTimeout, setInterval, requestAnimationFrame, crypto.getRandomValues, crypto.randomUUID, new Date(), Date(), window.setTimeout, globalThis.performance.now, Math['random'], const { random } = Math, const { now } = Date); the town bridge outside src/game is read; nothing read exits 3, never clean; one seed gives the same 1,000 draws, two seeds differ, extra draws in one stream never shift another; 7,200 steps make 120 s and one game hour; a week twice from one seed gives the same record, and the same week drawing from Math.random or reading Date.now is caught; a price written in simulation code is caught by the numbers lint, the tune table passes. On the moved numbers lint the base build's five over-record files and counts match the prototype's own check. Base list: determinism lint 4 (until A1), numbers lint 643 over in 45 files (until A3).",
+   "notes": "The game reaches the source and clock through __ledgerClock (install, at launch with the seed) or by importing harness/clock.mjs into its bundle; the builder may read harness/ but never change it. The lints need acorn: LEDGER_NODE_MODULES or --modules pointing at the ready-made start's node_modules."
   },
   "P7e": {
    "status": "todo",
@@ -56,8 +56,8 @@
    "notes": ""
   }
  },
- "next": "P7d: the seeded clock and random source and the determinism lint (the banned list in 4.12), with the numbers lint moved in",
- "handoff": "Nothing half done. P7c finished and pushed; the run continues with P7d.",
+ "next": "P7e: the data validator (every record by schema, with its src)",
+ "handoff": "Nothing half done. P7d finished and pushed; the run continues with P7e.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
@@ -73,8 +73,8 @@
   },
   {
    "start": "2026-12-07T16:35:00+01:00",
-   "end": "2026-12-07T16:56:00+01:00",
-   "minutes": 21,
+   "end": "2026-12-07T17:02:00+01:00",
+   "minutes": 27,
    "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
   }
  ],
