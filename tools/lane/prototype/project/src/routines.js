@@ -398,9 +398,10 @@ function planTo(P, g, act) {
         return;
       }
       const [mx, mz] = roomPos(r.id, r.mat[0], r.mat[1]);
-      legs.push({ x: mx, z: mz }, { warp: r.street, space: 'street' });
-      sx = r.street[0];
-      sz = r.street[1];
+      const out = P.id === 'brenda' && r.id === 'fish' ? ROOMS.news.street : r.street; // the back way round
+      legs.push({ x: mx, z: mz }, { warp: out, space: 'street' });
+      sx = out[0];
+      sz = out[1];
     }
   }
   const tx = g.kind === 'room' ? g.door[0] : g.x,
