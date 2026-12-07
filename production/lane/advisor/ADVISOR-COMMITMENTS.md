@@ -58,5 +58,5 @@
   - D13 from now: every scope addition carries its hours and weeks before it goes to him.
   - D1, D2: the forecast redone on the build's real share (the order gives cloud work about 65%, the build part of it), and his release question goes with the story result today.
   - D16, D17, D37: a reading asked for in each morning and evening summary.
-  - D45: the release plan doc copied into the repository tonight.
+  - D45: the release plan doc is a lasting claude.ai doc; a markdown copy goes into production/lane/advisor/release-plan/ with each monthly re-forecast (that chain fires into this session; next 4 Jan). Its re-forecast section got the build's-real-share correction today (stage 1 about 22 calendar weeks, 13 to 35, if the build gets about half of each week).
   - D11 (one stop line) and D15 (credit) are the builder's; D7, D12, D14 cloud sessions' (to brief after the dry run).
