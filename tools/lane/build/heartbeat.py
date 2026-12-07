@@ -47,14 +47,9 @@ def last_reset(now):
 
 
 def readings_from_rows(rows):
-    out = []
-    for r in rows:
-        text = str(r.get("text", ""))
-        m = re.search(r"Allowance:\s*(\d+(?:\.\d+)?)\s*%", text)
-        if m and r.get("at"):
-            out.append({"at": t(r["at"]), "percent": float(m.group(1)),
-                        "build_only": bool(re.search(r"build only since the last reading:\s*yes", text, re.I))})
-    return sorted(out, key=lambda x: x["at"])
+    """The readings in the rows of his page (the parsing and the source are readings.py's)."""
+    import readings
+    return readings.parse(rows)
 
 
 def session_hours(state, since, until):

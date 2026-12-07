@@ -1,8 +1,8 @@
 {
  "lease": {
   "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
-  "claimed": "2026-12-07T17:47:00+01:00",
-  "state": "claimed"
+  "claimed": "2026-12-07T17:49:00+01:00",
+  "state": "stopped"
  },
  "items": {
   "P5": {
@@ -51,13 +51,13 @@
    "notes": "Still owed before A1 (BUILD-METHOD 4.12): the verifier's checks and the reviewer's brief run on each branch without the answer key; every fake must be caught (record verdicts in calibration/RESULTS-1.json); a miss mends the brief, then the same set plus one fresh fake by someone who did not mend it. F3 and F4 have no script catcher before B4; they rest on the reviewer's code read and the verifier's staging audit. The answer key lives on stage-1-phase0; if the advisor wants it hidden from builder sessions, move it to ledger-checks. Base runs vary a little (the prototype draws Math.random): the start's run in calibrate.py showed 6 kinds against the base list's 5."
   },
   "P10": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "tools/lane/build/readings.py names the source (his page, artifact 1VZHkCBAHdw8HBdNHrByL8, collection reports: the PC session's hourly rows and the advisor's reading rows, 'Allowance: N% at HH:MM') and the build only mark ('Build only since the last reading: yes', any case; 'no' or none is not build only), reads an ArtifactData query of it into the rows heartbeat.py takes, and projects P; heartbeat.py now parses through it. readings.py --selftest, 8 cases: three readings and a night reading found while a build row and an 'Allowance 22 percent' line are not; 'no' and no mark are not build only, 'yes' in capitals is; the time in the text wins over the row's (17:24, not 17:25); a 23:55 reading posted after midnight belongs to the day before; a 71% reading from before the Monday 13:00 reset is not counted. Read from the real source at 17:52 (40 newest rows): 27 readings, 4 counted since the reset (8% at 14:17, 14% at 16:32, 15% at 16:40, 19% at 17:24), none marked build only, so r stays 12; P 23.6, under the 85 line. The scheduled heartbeat firings had read the same source at 14:45 and 15:44 (readings_used, 2026-12-07-1417-allowance). selftest_all.sh: every build tool holds.",
+   "notes": "No reading has yet been marked build only, so the build's own burn rate cannot be measured; the advisor or the PC session writes 'Build only since the last reading: yes' only when nothing else of his ran since the last reading (overnight, say), and two session hours between two such readings give the first measured r."
   }
  },
- "next": "P10: the allowance readings' source named and read, with the build only mark (4.6)",
- "handoff": "Nothing half done. P9 finished and pushed; the run continues with P10.",
+ "next": "Phase 0's build items are done (P5, P7a to P10). The advisor's daytime items remain: the unattended dry run with its four fault drills (item 11), the calibration verdicts of the verifier and the reviewer on the five fake branches, the cold-start drills, and the prompt review (item 12).",
+ "handoff": "Nothing half done. Findings for the advisor in P8's and P9's notes: 15 stage 1 parts no coverage line holds, 7.1 and G28 built after the stories that need them, the checkers' planted files and test canary to leave out of stage-1-build, the calibration answer key's home.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
@@ -73,9 +73,9 @@
   },
   {
    "start": "2026-12-07T16:35:00+01:00",
-   "end": "2026-12-07T17:47:00+01:00",
-   "minutes": 72,
-   "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
+   "end": "2026-12-07T17:49:00+01:00",
+   "minutes": 74,
+   "what": "Groundwork run 1 (advisor's run between heartbeat firings): P7c, P7d, P7e, P7f, P8, P9 and P10 done in order; phase 0 ready for the dry run"
   }
  ],
  "readings_used": [
@@ -93,5 +93,6 @@
    "P": 10,
    "rule": "8 + 12 x 0.17 h = 10; P + 12 = 22, under 75: work"
   }
- ]
+ ],
+ "state": "ready for dry run"
 }
