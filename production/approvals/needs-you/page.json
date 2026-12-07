@@ -1,11 +1,52 @@
 {
  "tab": "LEDGER: Needs you",
- "kicker": "LEDGER · Needs you · 0 open · updated Monday 30 November, 20:25",
+ "kicker": "LEDGER · Needs you · 1 open · updated Monday 7 December, 16:39",
  "title": "Needs you",
  "how": [
   "Only what is open for you, oldest first. Each item says what to do, links everything it needs, and gives my recommendation. It leaves this page once you have answered it here or done it.",
-  "Nothing open: the page says so."
+  "Pick an answer under each item; a note is optional."
  ],
  "foot": "One page, one link, kept current (his order of 2 November). The same list is kept as plain data beside it (items.json) for the advisor's checker.",
- "sections": []
+ "sections": [
+  {
+   "kind": "need",
+   "key": "adopt-order-2026-12-07",
+   "name": "DECISION: Adopt the order of 7 December (runs to Mon 14 Dec 13:00)",
+   "why": [
+    "Last week's order ended today at 13:00; until you tap, the PC finishes last week's leftovers only.",
+    "Also asked here: drop the Dropbox online-only backup for now (two failed tries since 23 Nov) or keep it as one more researched try."
+   ],
+   "steps": [],
+   "links": [
+    {
+     "label": "This page",
+     "url": "https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8"
+    }
+   ],
+   "only_you": "",
+   "tried": "",
+   "recommendation": "Yes, and drop the Dropbox backup until Unreal work brings disk pressure back (F: has about 22 GB free).",
+   "added": "2026-12-07 16:52",
+   "pictures": [],
+   "detail": [
+    "Runs from your tap to Mon 14 Dec 13:00. Full pace; all work stops at 85% of the weekly allowance. The PC's share about 16%, the cloud's about 65%.",
+    "PC items: records (2 h), the weekly audit (3 h), gun feel from RDR2, GTA V, GTA IV and Sleeping Dogs footage by Fri 11 Dec (6 h), last unread sources (2 h), stage 1's PC side with a radio sample and two radio voices for your casting yes (4 h), efficiency with one ready-to-paste task change (3 h).",
+    "New on the waiting list: a gun depth pass after stage 3, the keeper's return after stage 1, and real 1990 news in bulletins (your canon question, when radio work starts)."
+   ],
+   "options": [
+    [
+     "yes-drop",
+     "Yes, adopt it; drop the Dropbox backup for now (recommended)"
+    ],
+    [
+     "yes-keep",
+     "Yes, adopt it; keep the Dropbox backup as one more try"
+    ],
+    [
+     "monday",
+     "Decide later"
+    ]
+   ]
+  }
+ ]
 }

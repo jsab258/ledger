@@ -77,8 +77,11 @@ canon lines it changes, and canon cites the record at those lines.
   has died and left him Mickey's, a minicab office in the Hook (D19), plus a half-dead criminal
   outfit and a book of uncollectable debts. Frank has never been to the Hook: he is a stranger
   to everyone there, known only as Mickey's nephew by name (Jafar, 2026-09-23).
-  His life before the Hook is left unsaid: nobody in the game asks and he never
-  tells (Jafar, 2026-09-28).
+  His life before the Hook is left unsaid: he never tells (Jafar, 2026-09-28).
+  Two or three people may ask (DS Ellis, Alison Sedman and Ada Vane), and he
+  turns it aside: spells his name, turns the question back, or counts
+  something (Jafar, 1 December 2026, his decision 2 for the story round,
+  replacing "nobody in the game asks"; production/lane/story/STORY-ROUND-2026-12.md).
 - Inherited loyalists: Ron Kirby (old muscle, 58, a docker until 1989, kept on
   by Mickey for the door and the rank), Sheila Dunn (the bookkeeper, 53, at
   Mickey's since she was 22).

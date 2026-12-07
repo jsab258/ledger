@@ -1199,3 +1199,5 @@
 {"event": "stop", "at": "2026-11-30T22:18:00", "note": "details ranking run, review, catalogue next tier, api_batch error text"}
 {"event": "start", "at": "2026-12-01T13:33:00", "task": "n30-5", "phase": "0", "kind": "production"}
 {"event": "stop", "at": "2026-12-01T13:37:00", "note": "DAILY 1 Dec"}
+{"event": "start", "at": "2026-12-07T16:38:00", "task": "week turn: order of 7 Dec saved and raised, advisors 427-429 recorded, checks green", "phase": "2", "kind": "production"}
+{"event": "stop", "at": "2026-12-07T16:52:00", "note": ""}

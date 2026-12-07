@@ -2,16 +2,16 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-01 15:22 (the hourly run; the gate said GO, last Stopped 14:26)
+**Started:** 2026-12-07 16:38 (the hourly run; the gate said GO, last Stopped 15:27 on 1 Dec)
 
-**Next due:** 2026-12-07 13:00 quiet spell: AT the 85% stop (90% at 15:25), all LEDGER work stops until the Monday reset (advisors 415, 419); only the hourly page check, its row and acts on his answers or the advisor (gate: one page check each 55 minutes)
-**Row due:** hourly. Row 2026-12-01-1530-hourly (90% at 15:25). Page read 15:30: verdicts after 2026-12-01T13:10 UTC none; advisor 426 acted on (RULINGS measure line, DECISIONS 15:30), ack 2026-12-01-1530-426 at 15:30+01:00; open items none. Space 14:24: C 73.0 GB, F 22.1 GB.
+**Next due:** his tap on adopt-order-2026-12-07 (then the goal line names the order of 7 Dec and n07-1 starts); meanwhile the 30 Nov order's leftovers (n30-2's finish line, n30-5's DAILY) within the 85% stop (15% at 16:40).
+**Row due:** hourly. Row 2026-12-07-1705-hourly (at 16:50; 15% at 16:40). Page read 16:40: verdicts after 2026-12-01T13:10 UTC none; advisors 427-429 and the order row acted on, ack 2026-12-07-1700-427-429 at 16:48+01:00; open items: adopt-order-2026-12-07. Space 16:45: C 89 GB, F 23 GB.
 **Uncommitted:** nothing of this session's (advisor 426's records committed with this handover). The office-print PNGs, needs-you/files.json, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
 **Stopped:** 2026-12-01 15:27 (run 15:22: advisor 426 recorded: design closed at the second sealed 40, Gemini's story reading for Monday's story round; allowance 90%, past the 85% stop, so no other work until the 7 Dec 13:00 reset)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
-**The goal:** his order of 30 November (production/orders/2026-11-30.md), adopted by his tap at 14:09 (n30-6 kept, as recommended); section 1 first (n30-1), then n30-2 to n30-6, then its waiting list. Line 0 to 90% from Mon 30 Nov 13:00 to Mon 7 Dec 07:00; `python tools/pace_line.py`.
+**The goal:** his order of 30 November (production/orders/2026-11-30.md), ended Mon 7 Dec 13:00; the order of 7 December (production/orders/2026-12-07.md) is raised for his tap (item adopt-order-2026-12-07). Until then: the 30 Nov order's leftovers and its waiting list. On his tap this line names the 7 Dec order.
 
 ## Standing ways of working (carry across every rewrite)
 - **The night (advisor 42 and 44, 9 Nov):** round the clock; during the night's build and walk only work touching Unreal and heavy local jobs pause; never stop for the night. Space checked before the night build by 23:30.
