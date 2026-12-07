@@ -151,7 +151,7 @@ Routes: H another hour in the story's window; N night; P pad for keys; S Save an
 
 ## 5. The steps
 
-60 steps, in this order. Shares sum to 100.0 (A 10.6, B 19.5, C 64.9, D 5.0).
+60 steps, in this order. C5 to C7, the look, keep their ids and run after A6 and before B1 (his pick of 7 Dec, applied by the job LOOK-FIRST-1; a Finish line marked "From C5", "From C6" or "From C7" is a check of theirs placed at the step that builds what it needs). Shares sum to 100.0 (A 15.7: A1 to A6 with A4a 10.6, then the look 5.1; B 19.5; C 59.8; D 5.0).
 
 ### A1 The start and the fixed step
 1.7; 0.9 to 1.4 h; first, Fable.
@@ -209,6 +209,30 @@ Proves: S01's core, saved and continued.
 Finish: a version 4 save converts; S01's core saved mid-way, quit and Continued gives the same next ten minutes as an unbroken run; the first save says once that the game saves itself; Esc pauses, Resume is one press.
 Routes: P R. Records: the save at version 5 (content versions, district keys, the seed), converter from 4.
 
+### C5 The grade and the light
+1.7; 0.9 to 1.4 h; first, Fable.
+Builds: 5.4.1 5.4.3 5.10 5.12.2 5.12.5 5.12.9 AX-11.
+Reads: 5.11.1 5.11.2; 5.3.2 (built at C6) and 2.1.4 (built at C28) for their standards only; data/light-weather.json.
+Proves: the grey-day view on Quay Street.
+Finish: by day the street's mean luminance with adaptation on is never above the same frame at the pin alone; street to shop (Mickey's front office) settles within 4.5 s; no black frame in any S01 place; period lettering; the rubric. Run after A6 and before B1 (his pick of 7 Dec; LOOK-FIRST-1), on Quay Street as A4a built it: AX-11's pass covers the cues built by now, its light cue is judged at B6, the cab at B2 and the cues C1 to C4 add at C4; the grey-day view with the crowd, and grime and lettering on what the cab, C1 and C1b add, at C1b; grime and no black frame over the labs at B9; shop interiors C1 to C4 add at C4.
+Routes: H P.
+
+### C6 Wet streets and rain
+1.7; 0.9 to 1.4 h; first, Fable.
+Builds: 4.8 5.3.2 5.3.3 5.3.4 5.12.1 5.12.3 5.12.4.
+Reads: 5.12.2 5.12.5; data/light-weather.json.
+Proves: the bright spell after rain on Quay Street.
+Finish: every lit outdoor material has a wet row; at wetness 1 wet asphalt reads 0.07 to 0.08 and wet flags 0.13 to 0.22; the shaded street keeps 0.8 of the grey day's luminance; nothing wet over 0.3 m under an awning; nothing under the ground in a reflection. Run before B1 (LOOK-FIRST-1): the wet rows of every lab's materials and props at B9; the wet rows of what the cab, C1 and C1b add, and the bright spell with the crowd, at C1b.
+Routes: H P.
+
+### C7 Night and air
+1.7; 0.9 to 1.4 h; first, Fable.
+Builds: 5.4.2 5.11.4 TP-06.3 5.12.6 5.12.7 5.12.8.
+Reads: 5.12.2 8.11.1; data/tune.json.
+Proves: the night view on Quay Street.
+Finish: near-black share at most 0.45; the 5 m disc round Frank above 0.05; under-lamp to midpoint at least 10 to 1; the yard and dock readable at night, as Mickey's yard and the quay at the ferry landing (both built at A4a); perf() over 600 ticks with the wet mirror on logs the frame rows on High. Run before B1 (LOOK-FIRST-1): the night view with the crowd, 5.11.4's standards for what the cab, C1 and C1b add, and the frame rows with the crowd (TP-06.3) at C1b; S05's night way behind the warehouses at C16.
+Routes: N P.
+
 ### B1 The Labs menu and the walking lab
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.5.1 5.5.2 6.11.1 6.11.2 LAB-WALK-PACE LAB-WALK-TURNS LAB-WALK-ROOMS.
@@ -222,7 +246,7 @@ Routes: P R.
 Builds: 1.2.1 1.2.2 FIT-G2 4.6.1 INV-26 verb:drive.
 Reads: 8.11.2; data/vehicles.json, tune.json.
 Proves: lab-driving.
-Finish: the driving study's car is the cab, at 120 steps a second; one seed and one recorded input end in the same state at 30, 60 and 144 frames a second.
+Finish: the driving study's car is the cab, at 120 steps a second; one seed and one recorded input end in the same state at 30, 60 and 144 frames a second. From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
 Routes: P R.
 
 ### B3 The driving yard
@@ -254,7 +278,7 @@ Routes: P R.
 Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
 Reads: FOUNDATION B.4; CS-12; data/light-weather.json, map.json.
 Proves: lab-stealth: light and dark, noisy floors.
-Finish: both drills whole; over 2,000 runs a scene the careful bot is within 5 points of CS-12 (dark doorway 99.6%, unlit street 86%, under a lamp 19%, by day 7%, metal deck 25%).
+Finish: both drills whole; over 2,000 runs a scene the careful bot is within 5 points of CS-12 (dark doorway 99.6%, unlit street 86%, under a lamp 19%, by day 7%, metal deck 25%). From C5 (LOOK-FIRST-1): the light cue at the frame's corners through AX-11's three colour-blind simulations, a fresh reviewer naming its meaning.
 Routes: P R. Records: the sight and sound map (G12); a save bump only if a field is saved.
 
 ### B7 The stealth yard
@@ -294,7 +318,7 @@ Routes: P R.
 Builds: 9.9.
 Reads: 6.11.1 to 6.11.6.
 Proves: the labs page.
-Finish: the published page opens to Labs and every drill starts; the row asking for his notes is written.
+Finish: the published page opens to Labs and every drill starts; the row asking for his notes is written. From C5 and C6 (LOOK-FIRST-1): every lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, and no lab shows a black frame.
 Routes: P.
 
 ### C1 The crowd
@@ -310,7 +334,7 @@ Routes: P S R.
 Builds: 5.1.1 5.1.2 5.1.3 5.1.4 5.1.5 5.2.5 5.11.3 INV-07 GV2.
 Reads: 5.11.1 5.11.2; data/people/, crowd.json.
 Proves: S01's first people, the quay crowd.
-Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5); every body an adult.
+Finish: keyframes at talk distance and of the quay crowd pass the rubric; no identical pair of people in one frame (5.1.5); every body an adult. From C5 to C7, which run before the cab, the crowd and its props (LOOK-FIRST-1): the grey-day, bright-spell and night views with the crowd drawn pass C5's, C6's and C7's finish tests again; what the cab (B2), C1 and C1b add carries C5's grime and period lettering (the cab's paint layer among them), C6's wet rows (rain on the cab's roof and bonnet, its dry underside, and clothes drying indoors among them) and C7's standards (5.11.4); perf() over 600 ticks with the crowd and the wet mirror on logs the frame rows, draw calls and triangles on High (TP-06.3).
 Routes: P S R.
 
 ### C2 Sheila's walk-round
@@ -350,32 +374,8 @@ Routes: P S R. Records: the deed record's first fields; save bump.
 Builds: S01 6.2.1 6.2.2 6.2.3 7.1 INV-19 TP-03.6 R08.
 Reads: 6.1.1 6.1.2 R22; data/ledger-texts.json.
 Proves: S01 whole.
-Finish: S01 whole twice; the Ledger's four pages; every line traces to a deed Frank saw, heard or was told, the cause said; the Money page in shape only. The Ledger-line trace counts from here.
+Finish: S01 whole twice; the Ledger's four pages; every line traces to a deed Frank saw, heard or was told, the cause said; the Money page in shape only. The Ledger-line trace counts from here. From C5 (LOOK-FIRST-1): AX-11's pass over the cues C1 to C4 add (the high-contrast edge on the crowd, the act menu, the Ledger's pages), a fresh reviewer naming each; street to shop settles within 4.5 s into each shop interior C1 to C4 add, and none of those interiors shows a black frame.
 Routes: P S R.
-
-### C5 The grade and the light
-1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 5.4.1 5.4.3 5.10 5.12.2 5.12.5 5.12.9 AX-11.
-Reads: 5.11.1 5.11.2 5.3.2 2.1.4; data/light-weather.json.
-Proves: the grey-day view.
-Finish: by day the street's mean luminance with adaptation on is never above the same frame at the pin alone; street to shop settles within 4.5 s; no black frame in any S01 place; period lettering; the rubric.
-Routes: H P.
-
-### C6 Wet streets and rain
-1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 4.8 5.3.2 5.3.3 5.3.4 5.12.1 5.12.3 5.12.4.
-Reads: 5.12.2 5.12.5; data/light-weather.json.
-Proves: the bright spell after rain.
-Finish: every lit outdoor material has a wet row; at wetness 1 wet asphalt reads 0.07 to 0.08 and wet flags 0.13 to 0.22; the shaded street keeps 0.8 of the grey day's luminance; nothing wet over 0.3 m under an awning; nothing under the ground in a reflection.
-Routes: H P.
-
-### C7 Night and air
-1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 5.4.2 5.11.4 TP-06.3 5.12.6 5.12.7 5.12.8.
-Reads: 5.12.2 8.11.1; data/tune.json.
-Proves: the night view.
-Finish: near-black share at most 0.45; the 5 m disc round Frank above 0.05; under-lamp to midpoint at least 10 to 1; the yard and dock readable at night; perf() over 600 ticks logs the frame rows on High.
-Routes: N P.
 
 ### C7b The rest of the Hook and its traffic
 1.7; 0.9 to 1.4 h; first, Fable.
@@ -462,7 +462,7 @@ Routes: all.
 Builds: S05 1.1.8 1.6.7 3.5.1 4.3.4 GD-03 CLK-04 7.17 INV-17 G14 G25 GV5 SM-08 verb:vault verb:drop verb:give-thing.
 Reads: 2.6.1 1.4.1 1.4.2 2.2.3; data/jobs/envelope_landing.json.
 Proves: S05, SM-08.
-Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds.
+Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds. From C7 (LOOK-FIRST-1): the yard, the lane behind the warehouses and the landing readable at night along S05's dark way, the 5 m disc round Frank above 0.05.
 Routes: all.
 
 ### C17 The debt book
@@ -635,7 +635,7 @@ Routes: none.
 
 ## 6. Feel labs and the pad
 
-The labs are parts 6.11.1 to 6.11.6, built at B1 to B8c on the game's own code and tuning data. The pad map is VERB-BOOK's "The pad, first values", read by part.py at B1 to B8c and C22. Rulings not in the blueprint's text:
+The labs are parts 6.11.1 to 6.11.6, built at B1 to B8c on the game's own code and tuning data, under the look that C5 to C7 build before them. The pad map is VERB-BOOK's "The pad, first values", read by part.py at B1 to B8c and C22. Rulings not in the blueprint's text:
 - 1 Dec 14:02: Labs on the title screen, repeatable drills, a Reset button and a notes box.
 - 1 Dec 15:48: the gun range comes with the other labs.
 - 2 Dec: each lab is built with its own sounds.
