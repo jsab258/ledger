@@ -1,6 +1,6 @@
 # LEDGER: stage 1's finish line (FINISH-1)
 
-Design queue item 14, frozen 7 December 2026, before any building. It is written from BUILD-PLAN.md section 2 and BUILD-METHOD.md 4.5, 4.9 and 4.10. Nobody changes it during the build: it is a guarded path (BUILD-METHOD 4.4). The go or no-go is automatic (BUILD-PLAN section 1). Every threshold names its source. A threshold the plan or the method left unset is marked "first value, item 14" and listed in section 9.
+Design queue item 14, frozen 7 December 2026, before any building. Amended once, 7 December 2026, by STORY-ADOPT-1 after his adoption of story rounds 2 and 3 (section 10, the S09 row of item 1 and section 3's routine note), before any C step opened; the advisor brings it into stage-1-build under the lease (ADOPT-1.md). It is written from BUILD-PLAN.md section 2 and BUILD-METHOD.md 4.5, 4.9 and 4.10. Nobody changes it during the build: it is a guarded path (BUILD-METHOD 4.4). The go or no-go is automatic (BUILD-PLAN section 1). Every threshold names its source. A threshold the plan or the method left unset is marked "first value, item 14" and listed in section 9.
 
 ## 0. Shortfalls first
 
@@ -42,7 +42,7 @@ Source of the nine: BUILD-PLAN.md section 2, "Finish line".
 | 11 | N03 Lee's £15 three ways | S07 evening | C26 |
 | 12 | S08 Lee stands: the first fight, one branch leaving a named witness | S07 | C26 |
 | 13 | N04 Searching a downed man | S08 after | C27 |
-| 14 | S09 An evening that holds (keys, pad alone, sleeping through the day) | S08 | C32 |
+| 14 | S09 An evening that holds (keys, pad alone, sleeping through the day; its side story as section 10) | S08 | C32 |
 | 15 | N06 The ghost: the opening span unseen, by pad alone | New game | C34 |
 
 Sources: the list and the starts, BUILD-PLAN section 2; the steps, BUILD-METHOD section 5.
@@ -176,7 +176,7 @@ The floors a "smallest playable reading" must still meet (BUILD-METHOD 4.9). The
 | Logic step | 99.9th percentile under 4 ms over 6,000 ticks; the town step at most 2 ms a frame | blueprint 8.11.1; BUILD-METHOD section 5, A1 |
 | Crowd, dry | people in view on Quay Street's parade front, sampled each game hour, inside FIT-G9's band for the hour | blueprint FIT-G9 |
 | Crowd, rain | inside half of the dry band for the hour, at both ends; no sampled hour under a quarter of the dry band's low figure | blueprint FIT-G9 (rain halves each band); CHECKERS-PROVEN, "False alarms" (the mended crowd check), for the quarter |
-| Named people | every named person at the place his routine row names, within 10 game minutes of its time, at every sampled game hour, unless a deed or card he holds moved him | BUILD-METHOD 4.9; law 3; the 10 minutes a first value, item 14 |
+| Named people | every named person at the place his routine row names, within 10 game minutes of its time, at every sampled game hour, unless a deed or card he holds moved him; the rows as adopted on 7 Dec (section 10, point 2) | BUILD-METHOD 4.9; law 3; the 10 minutes a first value, item 14 |
 | Talk, reach | every person met can be spoken to and left by Escape; every act reachable from suggested lines; a typed line is at most one act | BUILD-METHOD 4.9; R20; his pad ruling of 25 Nov 22:21 |
 | Talk, repeats | no line by the same speaker repeated within 30 real minutes of play, over every run's screen log | BUILD-METHOD 4.9; TECH-PLAN 3; the way it is counted a first value, item 14 |
 | Look, grey day | by day outdoors the street's mean display luminance with adaptation on is never above the same frame at the pin alone | blueprint 5.12.2 |
@@ -247,3 +247,16 @@ Each is the smallest reading that keeps the laws and rulings; each is his to ove
 16. A repeated line counted as the same speaker saying the same words within 30 real minutes (section 3).
 17. The pictures' camera, hours and weather values, and his own look kept outside the automatic verdict (section 4).
 18. No open finding from lab notes that came in time, and who runs items 6 and 8 (sections 1 and 5).
+
+## 10. Story rounds 2 and 3, adopted (re-derived 7 December 2026)
+
+Source: his answer A of 7 Dec 20:38 (RULINGS.md, the 7 Dec story line); production/lane/advisor/jobs/STORY-ADOPT-1.md; ADOPT-1.md. The build launched on the story as it stood at 14:30. Rounds 2 and 3 touch week one's cards in three places and change the play of one stage 1 story only, S09, through its side story. The 15 stories, their starts and steps, and every threshold above are unchanged.
+
+1. S09's side story (C30; S09 whole at C32). The side stories stage 1 can offer are D02, D03, D06, D09 and D25 (data/lines/frank.json, decisions_stage1). As adopted:
+   - D03 The night lodger has four endings: throw him out; let him stay as a night eye, paid by the night; give him the yard as a job, with a wage in the book (Sheila: "Yard man. I've never had one. Mickey had a dog."); pay the locksmith for a new lock. Its decision (decision.s1.night_lodger) gains the wage outcome and Frank's line for it. Its turn (Darren selling what he sees to Rita; Terry at the yard gate at four) comes in week 3 or 4, never in stage 1.
+   - D25 An hour to nowhere: a small grey van follows the captain's cab on the dock road every night it is driven and never overtakes; refused, the captain walks the quay alone and the van walks its engine after him. Its turn, on the fourth night driven or the last, is not reached in stage 1. The watchman's routine and his van are data owed (BLUEPRINT-12 G23's follow-up of 7 Dec); until both are in data, C30 does not choose D25.
+   - D01 The long way round opens only after S21b, in week 3; no stage 1 oracle expects it.
+   - Pass, added to S09's side-story lines: whichever side story plays ends in its adopted outcome and in a change to what someone knows or says (C30's finish); where it is D03, each of its four endings is reached by S09's twins and is reachable on all three arms (EX-10).
+2. The named-people floor (section 3) reads data/routines.json as adopted: Kevin Needham on Mondays in Mickey's yard from 12:15, then on the Widow's errand to the net store from 13:00 and back on the rank by 13:45 (his caff break on other days); Terry Hodgson in the yard at the office telephone from 04:00 to 04:30 every night; Nora Cronin's shopping in the morning on Mondays and Wednesdays (the shops' half days). No story's Must happen line names these hours.
+3. Touched, unchanged in play, oracles as before: S03 (spine S04: its feeds only), S05 (spine S03: the carbons stay in the old firm's keeping and are never the tip; the hand-over at the landing is as written), S01, S02, S04, S06 to S08 and N01 to N06.
+4. The finish run reads this section with item 1, and S09's hidden twins include each D03 ending.

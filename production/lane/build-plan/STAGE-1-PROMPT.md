@@ -574,7 +574,7 @@ Routes: all.
 Builds: 3.3 GD-05 D32 INV-15.
 Reads: 3.5.7 G22; data/side-stories/.
 Proves: S09's side-story lines.
-Finish: one ruled side story plays and ends in a change to what someone knows or says.
+Finish: one ruled side story plays and ends in a change to what someone knows or says. As adopted on 7 Dec (FINISH-1 section 10): D03 with its four endings, the yard as a job with a wage among them, each reachable on all three arms; D25 not chosen until the watchman's routine and van are in data; D01 never in week one.
 Routes: all.
 
 ### C31 Minding
@@ -590,7 +590,7 @@ Routes: all.
 Builds: S09 1.6.15 WI-P12 7.2.
 Reads: CS-10 1.3.1.
 Proves: S09 whole.
-Finish: S09 whole three ways (keys, pad alone, sleeping through the day) twice; a weapon drawn at a counter is answered by the rules, no input refused; no gun.
+Finish: S09 whole three ways (keys, pad alone, sleeping through the day) twice; a weapon drawn at a counter is answered by the rules, no input refused; no gun. Its side story as FINISH-1 section 10.
 Routes: all.
 
 ### C33 The quiet routes
