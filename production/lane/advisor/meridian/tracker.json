@@ -1,46 +1,202 @@
 {
- "updated": "2026-12-07T15:00:00+01:00",
+ "updated": "2026-12-07T14:00:00+01:00",
  "stage": "Stage 1",
- "status": "Not started. The design work is being finished today; the groundwork comes first.",
+ "status": "Not started. The design is finished; the stage 1 brief is being written, then the groundwork.",
  "done": 0,
  "parts": [
-  {"key": "A", "name": "Thin slice", "what": "walk off the ferry, talk, save, the first story's core", "share": 8.8, "done": 0},
-  {"key": "B", "name": "Labs", "what": "walking, driving, fight ring, stealth yard, gun range", "share": 20.4, "done": 0},
-  {"key": "C", "name": "Stories", "what": "week one's stories, with the street's look after the first", "share": 65.5, "done": 0},
-  {"key": "D", "name": "Checks", "what": "the guards, a full replay and the finish line", "share": 5.3, "done": 0}
+  {
+   "key": "A",
+   "name": "Thin slice",
+   "what": "walk off the ferry, talk, save, the first story's core",
+   "share": 10.6,
+   "done": 0
+  },
+  {
+   "key": "B",
+   "name": "Labs",
+   "what": "walking, driving, fight ring, stealth yard, gun range",
+   "share": 19.5,
+   "done": 0
+  },
+  {
+   "key": "C",
+   "name": "Stories",
+   "what": "week one's stories, with the street's look after the first",
+   "share": 64.9,
+   "done": 0
+  },
+  {
+   "key": "D",
+   "name": "Checks",
+   "what": "the guards, a full replay and the finish line",
+   "share": 5.0,
+   "done": 0
+  }
  ],
- "now": "Finishing the design and the build method with every returned job and your decisions.",
- "next": "Groundwork: the testing tools built and locked, then a trial run with four failure drills.",
+ "now": "Fable is writing the stage 1 brief and finish line; an Opus check follows.",
+ "next": "Groundwork: the testing tools built and locked, then a trial run with four failure drills. This evening if the check passes, else tomorrow morning.",
  "gates": [
-  {"name": "Gate 1", "after": "the labs", "state": "ahead"},
-  {"name": "Gate 2", "after": "the first stories", "state": "ahead"},
-  {"name": "Gate 3", "after": "mid week one", "state": "ahead"},
-  {"name": "Gate 4", "after": "late week one", "state": "ahead"},
-  {"name": "Finish", "after": "the full replay", "state": "ahead"}
+  {
+   "name": "Gate 1",
+   "after": "the labs",
+   "state": "ahead"
+  },
+  {
+   "name": "Gate 2",
+   "after": "the first stories",
+   "state": "ahead"
+  },
+  {
+   "name": "Gate 3",
+   "after": "mid week one",
+   "state": "ahead"
+  },
+  {
+   "name": "Gate 4",
+   "after": "late week one",
+   "state": "ahead"
+  },
+  {
+   "name": "Finish",
+   "after": "the full replay",
+   "state": "ahead"
+  }
  ],
- "allowance": "This week: not measured yet. Forecast for stage 1: about 13 weeks (7 to 21), assumed rates.",
+ "allowance": "This week: not measured yet. Forecast for stage 1: about 14 weeks (8 to 22), plus 1 to 2 for the groundwork, at assumed rates.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4).",
  "labs_url": null,
  "needs": [],
  "week": [
-  {"day": "2026-12-07", "items": [["me", "All returned work and your decisions written into the design; the build method finished"], ["me", "The stage 1 brief written by Fable and checked by Opus"], ["acct2", "Gap sweep, part 1 (fresh readers list what players will try)"]]},
-  {"day": "2026-12-08", "items": [["cloud", "Groundwork starts: an Opus session builds and locks the testing tools"], ["you", "The fight ring scout in your Fable chat (short prompt from me)"], ["acct2", "Gap sweep, part 2 (judged against the design)"]]},
-  {"day": "2026-12-09", "items": [["cloud", "Groundwork continues; account 2 writes the hidden checks for gates 1 and 2"], ["acct2", "Account 2 resets: the 85 gun questions, the story re-measure"]]},
-  {"day": "2026-12-10", "items": [["cloud", "Trial run with four failure drills, in daytime"], ["cloud", "If it passes: the builder starts step A1"]]},
-  {"day": "2026-12-11", "items": [["cloud", "A1 to A3; A2 and A3 on Opus as the cost comparison"]]},
-  {"day": "2026-12-12", "items": [["cloud", "Building until the week's 85% line, then waiting for Monday"]]},
-  {"day": "2026-12-13", "items": [["cloud", "Building or waiting, by the allowance"]]}
+  {
+   "day": "2026-12-07",
+   "items": [
+    [
+     "me",
+     "Done: all returned work and your decisions written into the design; the build method finished (60 steps)"
+    ],
+    [
+     "me",
+     "The stage 1 brief written by Fable and checked by Opus"
+    ],
+    [
+     "acct2",
+     "Gap sweep part 2 (judged against the design); the story summary brought up to date"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-08",
+   "items": [
+    [
+     "cloud",
+     "Groundwork starts: an Opus session builds and locks the testing tools"
+    ],
+    [
+     "you",
+     "The fight ring scout in your Fable chat (short prompt from me)"
+    ],
+    [
+     "acct2",
+     "Gap sweep, part 2 (judged against the design)"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-09",
+   "items": [
+    [
+     "cloud",
+     "Groundwork continues; account 2 writes the hidden checks for gates 1 and 2"
+    ],
+    [
+     "acct2",
+     "Account 2 resets: the 85 gun questions, the story re-measure"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-10",
+   "items": [
+    [
+     "cloud",
+     "Trial run with four failure drills, in daytime"
+    ],
+    [
+     "cloud",
+     "If it passes: the builder starts step A1"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-11",
+   "items": [
+    [
+     "cloud",
+     "A1 to A3; A2 and A3 on Opus as the cost comparison"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-12",
+   "items": [
+    [
+     "cloud",
+     "Building until the week's 85% line, then waiting for Monday"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-13",
+   "items": [
+    [
+     "cloud",
+     "Building or waiting, by the allowance"
+    ]
+   ]
+  }
  ],
  "road": [
-  {"name": "Groundwork", "what": "testing tools built and locked, trial run with failure drills", "state": "next"},
-  {"name": "A. Thin slice", "what": "the first playable minutes", "state": "ahead"},
-  {"name": "B. Labs", "what": "five labs you can try, then up to a day for your notes, then gate 1", "state": "ahead"},
-  {"name": "C. Stories", "what": "week one's stories; the look right after the first; gates 2 to 4", "state": "ahead"},
-  {"name": "D. Checks", "what": "full replay and the finish line", "state": "ahead"},
-  {"name": "Your review, then a fix round", "what": "", "state": "ahead"},
-  {"name": "Stage 2, then stage 3", "what": "built the same way, check and fix only between them", "state": "ahead"},
-  {"name": "Improvement rounds, then Unreal", "what": "", "state": "ahead"}
+  {
+   "name": "Groundwork",
+   "what": "testing tools built and locked, trial run with failure drills",
+   "state": "next"
+  },
+  {
+   "name": "A. Thin slice",
+   "what": "the first playable minutes",
+   "state": "ahead"
+  },
+  {
+   "name": "B. Labs",
+   "what": "five labs you can try, then up to a day for your notes, then gate 1",
+   "state": "ahead"
+  },
+  {
+   "name": "C. Stories",
+   "what": "week one's stories; the look right after the first; gates 2 to 4",
+   "state": "ahead"
+  },
+  {
+   "name": "D. Checks",
+   "what": "full replay and the finish line",
+   "state": "ahead"
+  },
+  {
+   "name": "Your review, then a fix round",
+   "what": "",
+   "state": "ahead"
+  },
+  {
+   "name": "Stage 2, then stage 3",
+   "what": "built the same way, check and fix only between them",
+   "state": "ahead"
+  },
+  {
+   "name": "Improvement rounds, then Unreal",
+   "what": "",
+   "state": "ahead"
+  }
  ],
  "checkpoints": [
   "Opus against Fable: when A4 is green, the result comes to you straight away.",
@@ -48,10 +204,25 @@
   "Gate 2: the second cost check, and your scope choice if it is needed."
  ],
  "waiting": [
-  ["The two daily cloud tasks (blueprint keeper, efficiency review)", "the build pauses, or stage 1 ends"],
-  ["A gun depth pass (more guns, more ways to get them)", "stage 3 or later"],
-  ["Real 1990 news in the radio bulletins (your call)", "the radio work starts"],
-  ["The crowd scout in your Fable chat", "before the crowd step"],
-  ["Two new radio voices on a listening page (your casting)", "the radio work starts"]
+  [
+   "The two daily cloud tasks (blueprint keeper, efficiency review)",
+   "the build pauses, or stage 1 ends"
+  ],
+  [
+   "A gun depth pass (more guns, more ways to get them)",
+   "stage 3 or later"
+  ],
+  [
+   "Real 1990 news in the radio bulletins (your call)",
+   "the radio work starts"
+  ],
+  [
+   "The crowd scout in your Fable chat",
+   "before the crowd step"
+  ],
+  [
+   "Two new radio voices on a listening page (your casting)",
+   "the radio work starts"
+  ]
  ]
 }
