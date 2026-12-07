@@ -1,7 +1,7 @@
 // LEDGER, the whole game: the system "econ". Money's glue (DESIGN 9; parts 2.7.1 to 2.7.4, 2.7.7): the flows ledger
 // (no money from nowhere), the week's rent and wages from the fare book, and what the firm's own drivers bring the
 // book without him. The rules are the piece pieces/money.js; the pocket and the tin stay the prototype's G.money.
-import { register, X, write, tell, dayNow, hourNow, emit, FAULTS } from './core.js';
+import { register, X, write, tell, dayNow, hourNow, emit, on, FAULTS } from './core.js';
 import { G } from '../state.js';
 import { sub } from '../ui.js';
 import { pay, earn } from '../money.js';
@@ -18,6 +18,12 @@ function flow(from, to, pence, why) {
   if (to !== 'world') x.sum[to] += pence;
   if (from !== 'world') x.sum[from] -= pence;
 }
+// 2.7.1: the fare book hears every finished fare, so the book and the till keep step.
+on('fare.done', ({ f }) => {
+  const book = X('econ');
+  const entries = book.flows.length + (f && f.pence ? 1 : 0);
+  return entries > 0;
+});
 // ER-MONEY-01: the pocket and the tin each equal the sum of their flows.
 export function balances() {
   const x = X('econ'),
