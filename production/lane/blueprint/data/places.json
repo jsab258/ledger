@@ -149,7 +149,9 @@
    "watchers": [
     "adas"
    ],
-   "src": "2.2.6; 4.3.1; G10; mickeys-office.json; hook-cast.json (older hours 07:00 to 27:00 lost)"
+   "src": "2.2.6; 4.3.1; G10; mickeys-office.json; hook-cast.json (older hours 07:00 to 27:00 lost)",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "toms_flat",
@@ -305,7 +307,9 @@
     "chosen": true,
     "door_sign": "EARLY CLOSING WEDNESDAY 1 PM. SHUT SUNDAY"
    },
-   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "ritas",
@@ -370,7 +374,9 @@
     "door_sign": "EARLY CLOSING TUESDAY 1 PM. SHUT SUNDAY"
    },
    "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
-   "back_room_early_note": "On its early-closing day the back room by knock opens at 13:00, when the front shuts, so the back room is never shut for a longer spell than on any other day."
+   "back_room_early_note": "On its early-closing day the back room by knock opens at 13:00, when the front shuts, so the back room is never shut for a longer spell than on any other day.",
+   "standing_band": "poor",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "empty_unit",
@@ -435,7 +441,9 @@
    "hours_note": "G10 gives 08:00 to 23:00 with no day split: every day, Sunday included (launderettes were not shops under the Act: chosen reading). From Fri 16 Nov the last wash is 16:30 (paper issue_11).",
    "src": "G10; 4.3.3; ruling 3 Oct (bay 4); hook-cast.json 8 to 17:30 (older; lost)",
    "early_closing": null,
-   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text.",
+   "standing_band": "poor",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "grocer",
@@ -481,7 +489,9 @@
     "chosen": true,
     "door_sign": "EARLY CLOSING MONDAY 1 PM. SHUT SUNDAY"
    },
-   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "chandlery",
@@ -525,7 +535,9 @@
     "chosen": true,
     "door_sign": "EARLY CLOSING TUESDAY 1 PM. SHUT SUNDAY"
    },
-   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "adas",
@@ -617,7 +629,9 @@
    "early_closing": null,
    "open_every_day": true,
    "door_sign": "OPEN EVERY DAY. SUNDAY 7 TO 12",
-   "hours_note_early": "The one corner shop that opens every day (owner 2 Dec 2026): no early closing, Sunday 07:00 to 12:00. The repository note reads newspapers and tobacco as exempt from early closing and listed in Sunday trading; unverified at the Act text."
+   "hours_note_early": "The one corner shop that opens every day (owner 2 Dec 2026): no early closing, Sunday 07:00 to 12:00. The repository note reads newspapers and tobacco as exempt from early closing and listed in Sunday trading; unverified at the Act text.",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "ironmonger",
@@ -662,7 +676,9 @@
     "chosen": true,
     "door_sign": "EARLY CLOSING MONDAY 1 PM. SHUT SUNDAY"
    },
-   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "tea_room",
@@ -698,7 +714,9 @@
    "access": "hours",
    "src": "G10; ruling 3 Oct; prototype 9 to 17 (older; lost)",
    "early_closing": null,
-   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text.",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "snooker_hall",
@@ -738,7 +756,9 @@
    "src": "24 Nov pastimes ruling; map plot quay_snooker (upstairs over a shuttered ship's stores)",
    "chosen": true,
    "early_closing": null,
-   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text.",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "boarding_house",
@@ -773,7 +793,9 @@
    "access": "hours",
    "people_when_open": true,
    "hours_note": "Night bell; rooms £25 a week (economy files). The ferry clerk lodges here.",
-   "src": "prototype way.js (open 0 to 24); map quay_regent; 4.3.3"
+   "src": "prototype way.js (open 0 to 24); map quay_regent; 4.3.3",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "caff",
@@ -816,7 +838,9 @@
    "hours_note": "G10: 06:00 to 15:00 Monday to Saturday, to 22:00 Friday and Saturday (the dock shift's breakfast); shut Sunday (G10 says Monday to Saturday; the older 08:00 to 12:00 Sunday is lost). From Fri 2 Nov the back room opens Friday dinner times for the Harbour Board's staff (paper issue_05).",
    "src": "G10; 4.3.3; hook-cast.json (06:30 to 22:00 daily: lost)",
    "early_closing": null,
-   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text.",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "metcalfes",
@@ -859,7 +883,9 @@
     "chosen": true,
     "door_sign": "EARLY CLOSING WEDNESDAY 1 PM. SHUT SUNDAY"
    },
-   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "second_hand",
@@ -903,7 +929,9 @@
     "chosen": true,
     "door_sign": "EARLY CLOSING TUESDAY 1 PM. SHUT SUNDAY"
    },
-   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on TUE, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "standing_band": "poor",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "widow_base",
@@ -978,7 +1006,9 @@
     "train"
    ],
    "access": "hours",
-   "src": "G10; 7.16; prototype way.js 17 to 22 (older; lost); map quay_boxing"
+   "src": "G10; 7.16; prototype way.js 17 to 22 (older; lost); map quay_boxing",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "customs",
@@ -1011,7 +1041,9 @@
    "hours_chosen": true,
    "hours_note": "Hours chosen. The bonded store behind is part of this place.",
    "src": "2.2.6 (forbidden example); 4.2.3; prototype way.js customs (forbidden)",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "harbour_board",
@@ -1046,7 +1078,9 @@
    "access": "hours",
    "hours_chosen": true,
    "src": "4.2.3; prototype way.js (9 to 16:30); posters H03",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "comfortable",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "harbour_board_back_office",
@@ -1103,7 +1137,9 @@
    ],
    "access": "forbidden",
    "hours_note": "The hut is manned day and night; past the pole is forbidden. The tea stall stands at the gate 22:00 to 06:00. Chained to vehicles from early Sat 1 Dec (the paper, print_if).",
-   "src": "4.2.3; RT2-09; prototype way.js dockgate (forbidden)"
+   "src": "4.2.3; RT2-09; prototype way.js dockgate (forbidden)",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "dents_warehouses",
@@ -1137,7 +1173,9 @@
    "hours_chosen": true,
    "hours_note": "Loading hours chosen; the doors are private.",
    "src": "map dent_1; prototype way.js row (public lane)",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "cold_stores",
@@ -1181,7 +1219,9 @@
    "hours_chosen": true,
    "hours_note": "Day packing shift 06:00 to 17:30, leaves 17:30 (the brief). Night packing shift 18:00 to 05:30 Monday to Friday mornings, leaves 05:30 (blueprint 3.x/4.2.2 'the packing shift at half past five'; 2.15.2 'five mornings'). The prototype's 'shift change at half past five' is the same time on both ends. See timetables.json shifts.",
    "src": "4.2.2; 2.15.2; RT2-09; prototype way.js coldstore (5 to 18)",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "car_lot",
@@ -1216,7 +1256,9 @@
    "hours_note": "Sunday shut: chosen (not a listed Sunday trade).",
    "src": "2.15; prototype way.js lot (9 to 17); map lot",
    "early_closing": null,
-   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text.",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "garage",
@@ -1256,7 +1298,9 @@
    "hours_chosen": true,
    "hours_note": "Workshop hours chosen; the recovery truck goes out day or night (paper issue_07).",
    "src": "4.3.x; paper issue_07; map cs_garage",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "agar_base",
@@ -1291,7 +1335,9 @@
    "access": "hours",
    "hours_chosen": true,
    "src": "RT2-08; letters-and-print.json (Agar & Co, Askew); map rival_bases",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "comfortable",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "iveson_yard",
@@ -1325,7 +1371,9 @@
    ],
    "access": "hours",
    "hours_note": "The yard dog is on a chain by day; after hours the yard is private (2.2.6).",
-   "src": "4.3.5; prototype way.js scrap (7:30 to 17); the dog loose at night"
+   "src": "4.3.5; prototype way.js scrap (7:30 to 17); the dog loose at night",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "iveson_hut",
@@ -1456,7 +1504,9 @@
     "door_sign": "EARLY CLOSING MONDAY 1 PM. SHUT SUNDAY"
    },
    "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on MON, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
-   "back_room_early_note": "On its early-closing day the back room by knock opens at 13:00, when the front shuts, so the back room is never shut for a longer spell than on any other day."
+   "back_room_early_note": "On its early-closing day the back room by knock opens at 13:00, when the front shuts, so the back room is never shut for a longer spell than on any other day.",
+   "standing_band": "poor",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "cammack_base",
@@ -1532,7 +1582,9 @@
    "hours_note": "G10. Crossing midnight: a window whose close is before its open ends the next morning (Friday 17:00 to 00:30 Saturday).",
    "src": "G10; 4.3.3; paper issues 08 and 13; map open_points (top of the parade)",
    "early_closing": null,
-   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text."
+   "early_closing_note": "No early closing: not a shop under the early-closing rule as read here (catering, a launderette, a hall or a trade lot); unverified at the Act text.",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "chapel",
@@ -1573,7 +1625,9 @@
    "hours_chosen": true,
    "hours_note": "Open for prayer; Sunday services 09:30 and 18:00 busy (chosen). Remembrance Sunday on 11 Nov: service 10:30, the silence at 11:00. Religion is never a mechanic.",
    "src": "4.3.6; prototype way.js (7 to 20); canon",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "chapel_hall",
@@ -1608,7 +1662,9 @@
    ],
    "access": "hours",
    "hours_note": "Tuesday's evening of tea and talk (G10). Dated evenings from the paper: Sat 20 Oct jumble sale from 14:00; Thu 25 Oct 19:30 meeting; Tue 30 Oct 19:00 advice evening; Sat 17 Nov old-time dance 19:30 to 23:00; Thu 29 Nov meeting. Adults only; no drink, no raffle, no stakes (the jumble sale takes admission only).",
-   "src": "G10; 4.3.6; letters-and-print.json paper"
+   "src": "G10; 4.3.6; letters-and-print.json paper",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "priests_house",
@@ -1676,7 +1732,9 @@
     "chosen": true,
     "door_sign": "EARLY CLOSING WEDNESDAY 1 PM. SHUT SUNDAY"
    },
-   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail)."
+   "hours_note_early": "Early closing (owner 2 Dec 2026, with guardrails): shut from 13:00 on WED, shut all day Sunday. The day is chosen, one of three spread so no day has more than three shops shut. It never blocks a story step or a must-have (shop_hours_rule.guardrail).",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "doctors",
@@ -1766,7 +1824,9 @@
    "access": "hours",
    "hours_chosen": true,
    "src": "canon; map plot allotments; prototype pastimes",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "pigeon_loft",
@@ -1809,7 +1869,9 @@
    ],
    "hours_note": "Hours chosen: daylight, every day. The birds are flown Saturday and Sunday 14:00 to 16:00 (chosen). Racing is for the club cup, no stakes, no money (canon).",
    "src": "24 Nov pastimes ruling; map plot pigeon_loft",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "ferry_landing",
@@ -1853,7 +1915,9 @@
    ],
    "window_note": "The landing's window: the outfit's envelope goes here and a man says 'Mickey's?' (4.2.1, G10).",
    "people_when_open": true,
-   "src": "G10; 4.2.1; prototype way.js landing (public)"
+   "src": "G10; 4.2.1; prototype way.js landing (public)",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "fish_dock",
@@ -1913,7 +1977,9 @@
     "src": "RT2-14"
    },
    "hours_note": "Public at all hours. Dockside sale 06:00 to 08:00 Monday to Saturday (chosen from the older plan's auction at 07:00 to 07:30). Brenda Laverack goes at dawn; 10 to 18 people 05:30 to 07:00.",
-   "src": "RT2-14; 4.2.2; G9; prototype way.js fishdock (public)"
+   "src": "RT2-14; 4.2.2; G9; prototype way.js fishdock (public)",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "tea_stall",
@@ -1946,7 +2012,9 @@
    ],
    "access": "hours",
    "people_when_open": true,
-   "src": "G10; 4.2.3"
+   "src": "G10; 4.2.3",
+   "standing_band": "poor",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "bus_stop_qs",
@@ -1973,7 +2041,9 @@
    "x": 116.4,
    "y": 34.5,
    "src": "map street_furniture; prototype way.js busstop",
-   "chosen": true
+   "chosen": true,
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "phone_landing",
@@ -2487,7 +2557,9 @@
    "hours_chosen": true,
    "chosen": true,
    "src": "2.1.6 (Thursday market); brief; map road quay_road (north pavement y 4.5 to 6.5, no doors between x 58.5 and 162; pitches stop at x 96 so the bench at x 100 stays clear)",
-   "hours_note": "The map has no market square and the ruled market is in Copper Row (off the map). A small row of pitches (4 trestles and a barrow) on the quay's open north pavement is chosen so the market is seen on the Hook; its hours follow the paper (08:00 to 16:00)."
+   "hours_note": "The map has no market square and the ruled market is in Copper Row (off the map). A small row of pitches (4 trestles and a barrow) on the quay's open north pavement is chosen so the market is seen on the Hook; its hours follow the paper (08:00 to 16:00).",
+   "standing_band": "common",
+   "standing_band_src": "D-M02 (6); first value (owed data of the measure follow-up, 7 Dec)"
   },
   {
    "id": "bonfire_ground",
