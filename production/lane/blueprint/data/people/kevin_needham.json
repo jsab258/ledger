@@ -45,31 +45,67 @@
    0.0,
    "edge_north",
    "home",
-   "mon-sat"
+   "mon"
   ],
   [
    6.0,
    "rank_mickeys",
    "car one",
-   "mon-sat"
+   "mon"
   ],
   [
-   12.5,
-   "caff",
-   "his break",
-   "mon-sat"
+   12.25,
+   "mickeys_yard",
+   "his dinner in the yard, car one beside him with her roof sign on the back seat (Ron's clutch lesson from week 2)",
+   "mon"
+  ],
+  [
+   13.0,
+   "widow_base",
+   "by car: car one, roof sign off: the Widow's Monday errand through her gate (D01, Mickey's arrangement)",
+   "mon"
   ],
   [
    13.75,
    "rank_mickeys",
-   "car one",
-   "mon-sat"
+   "by car: car one",
+   "mon"
   ],
   [
    18.0,
    "edge_north",
    "home",
-   "mon-sat"
+   "mon"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "tue-sat"
+  ],
+  [
+   6.0,
+   "rank_mickeys",
+   "car one",
+   "tue-sat"
+  ],
+  [
+   12.5,
+   "caff",
+   "his break",
+   "tue-sat"
+  ],
+  [
+   13.75,
+   "rank_mickeys",
+   "car one",
+   "tue-sat"
+  ],
+  [
+   18.0,
+   "edge_north",
+   "home",
+   "tue-sat"
   ],
   [
    0.0,

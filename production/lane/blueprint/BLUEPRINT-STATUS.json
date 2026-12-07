@@ -15,7 +15,7 @@
   "parts": 526
  },
  "conflicts_settled": 405,
- "gaps": 755,
+ "gaps": 759,
  "groups": {
   "What the player does with his hands": {
    "parts": 123,
@@ -435,7 +435,7 @@
   "C-566"
  ],
  "conflicts_note": "408 conflict lines (C-000a to C-567) by run 10's count; C-566 (the gun dial after a gun killing, for stage 3) is open, so 407 settled; C-565 closed 7 Dec 20:38 (round 3 adopted); C-567 closed 7 Dec by the advisor (canon's news line, his answer of 7 Dec)",
- "gaps_note": "755 lines under 'Gaps for the design proof', counted line by line in run 10 (run 9 reported 741; the same count on run 9's file gives 743); run 10 added 12 lines (one of them a closed note) and marked 3 older gaps closed (3.2.5 Danby, the line format's condition, the writing lane's stage 1 texts but for 282 own lines)",
+ "gaps_note": "755 lines under 'Gaps for the design proof', counted line by line in run 10 (run 9 reported 741; the same count on run 9's file gives 743); run 10 added 12 lines (one of them a closed note) and marked 3 older gaps closed (3.2.5 Danby, the line format's condition, the writing lane's stage 1 texts but for 282 own lines); STORY-ADOPT-1 (7 Dec, after rounds 2 and 3 were adopted) rewrote the two story 'owed if adopted' lines as folded and added 4 lines: 759",
  "his_decisions_39_to_63": "given 1 to 7 Dec (ADVISOR-COMMITMENTS.md); BLUEPRINT-12's second table; decision 43 replaced 7 Dec 17:26; checked against the parts they bind in run 10",
  "new_parts_run10": "27 parts the passes added since run 9, counted in run 10: CS-36 to CS-46, DRV-REP, 5.12.1 to 5.12.9, 6.11.1 to 6.11.6; none has a coverage.json row (COVERAGE-1.csv holds their stage 1 lines)",
  "coverage_json": "401 rows, every one present in the chapters (checked run 10)",

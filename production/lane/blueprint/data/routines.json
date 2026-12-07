@@ -474,31 +474,67 @@
      "from": "00:00",
      "place": "edge_north",
      "act": "home",
-     "days": "mon-sat"
+     "days": "mon"
     },
     {
      "from": "06:00",
      "place": "rank_mickeys",
      "act": "car one",
-     "days": "mon-sat"
+     "days": "mon"
     },
     {
-     "from": "12:30",
-     "place": "caff",
-     "act": "his break",
-     "days": "mon-sat"
+     "from": "12:15",
+     "place": "mickeys_yard",
+     "act": "his dinner in the yard, car one beside him with her roof sign on the back seat (Ron's clutch lesson from week 2)",
+     "days": "mon"
+    },
+    {
+     "from": "13:00",
+     "place": "widow_base",
+     "act": "by car: car one, roof sign off: the Widow's Monday errand through her gate (D01, Mickey's arrangement)",
+     "days": "mon"
     },
     {
      "from": "13:45",
      "place": "rank_mickeys",
-     "act": "car one",
-     "days": "mon-sat"
+     "act": "by car: car one",
+     "days": "mon"
     },
     {
      "from": "18:00",
      "place": "edge_north",
      "act": "home",
-     "days": "mon-sat"
+     "days": "mon"
+    },
+    {
+     "from": "00:00",
+     "place": "edge_north",
+     "act": "home",
+     "days": "tue-sat"
+    },
+    {
+     "from": "06:00",
+     "place": "rank_mickeys",
+     "act": "car one",
+     "days": "tue-sat"
+    },
+    {
+     "from": "12:30",
+     "place": "caff",
+     "act": "his break",
+     "days": "tue-sat"
+    },
+    {
+     "from": "13:45",
+     "place": "rank_mickeys",
+     "act": "car one",
+     "days": "tue-sat"
+    },
+    {
+     "from": "18:00",
+     "place": "edge_north",
+     "act": "home",
+     "days": "tue-sat"
     },
     {
      "from": "00:00",
@@ -519,7 +555,7 @@
      "days": "sun"
     }
    ],
-   "longest_walk_m": 94,
+   "longest_walk_m": 398,
    "src": "canon; 3.2.2; 2.10.2"
   },
   {
@@ -527,6 +563,16 @@
    "rows": [
     {
      "from": "00:00",
+     "place": "rank_mickeys",
+     "act": "the night car, on the set"
+    },
+    {
+     "from": "04:00",
+     "place": "mickeys_yard",
+     "act": "in by the yard gate on car one's key: the office telephone, to his sister-in-law, to put his breakfast on (D03)"
+    },
+    {
+     "from": "04:30",
      "place": "rank_mickeys",
      "act": "the night car, on the set"
     },
@@ -1582,37 +1628,79 @@
      "from": "00:00",
      "place": "d_cl_6",
      "act": "asleep",
-     "days": "mon-sat"
+     "days": "tue,thu-sat"
     },
     {
      "from": "07:15",
      "place": "priests_house",
      "act": "his breakfast",
-     "days": "mon-sat"
+     "days": "tue,thu-sat"
     },
     {
      "from": "13:00",
      "place": "grocer",
      "act": "by cab: his table",
-     "days": "mon-sat"
+     "days": "tue,thu-sat"
     },
     {
      "from": "14:00",
      "place": "laveracks",
      "act": "his fish",
-     "days": "mon-sat"
+     "days": "tue,thu-sat"
     },
     {
      "from": "17:30",
      "place": "priests_house",
      "act": "by cab: his supper",
-     "days": "mon-sat"
+     "days": "tue,thu-sat"
     },
     {
      "from": "19:30",
      "place": "d_cl_6",
      "act": "home",
-     "days": "mon-sat"
+     "days": "tue,thu-sat"
+    },
+    {
+     "from": "00:00",
+     "place": "d_cl_6",
+     "act": "asleep",
+     "days": "mon,wed"
+    },
+    {
+     "from": "07:15",
+     "place": "priests_house",
+     "act": "his breakfast",
+     "days": "mon,wed"
+    },
+    {
+     "from": "10:30",
+     "place": "grocer",
+     "act": "by cab: his table",
+     "days": "mon,wed"
+    },
+    {
+     "from": "11:30",
+     "place": "laveracks",
+     "act": "his fish",
+     "days": "mon,wed"
+    },
+    {
+     "from": "12:30",
+     "place": "priests_house",
+     "act": "by cab: his dinner",
+     "days": "mon,wed"
+    },
+    {
+     "from": "17:30",
+     "place": "priests_house",
+     "act": "his supper",
+     "days": "mon,wed"
+    },
+    {
+     "from": "19:30",
+     "place": "d_cl_6",
+     "act": "home",
+     "days": "mon,wed"
     },
     {
      "from": "00:00",

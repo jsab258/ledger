@@ -97,7 +97,8 @@ RT = {
   "/sun|00:00 d_cs_19 home; 10:00 chapel Mass; 13:15 d_cs_19 home",
 "neil_screeton": "mon-sat|00:00 d_nr_26 asleep; 07:30 iveson_yard the yard; 17:00 iveson_yard chains the gap; 18:45 d_nr_26 home"
   "/sun|00:00 d_nr_26 asleep",
-"nora_cronin": "mon-sat|00:00 d_cl_6 asleep; 07:15 priests_house his breakfast; 13:00 grocer his table; 14:00 laveracks his fish; 17:30 priests_house his supper; 19:30 d_cl_6 home"
+"nora_cronin": "tue,thu-sat|00:00 d_cl_6 asleep; 07:15 priests_house his breakfast; 13:00 grocer his table; 14:00 laveracks his fish; 17:30 priests_house his supper; 19:30 d_cl_6 home"
+  "/mon,wed|00:00 d_cl_6 asleep; 07:15 priests_house his breakfast; 10:30 grocer his table; 11:30 laveracks his fish; 12:30 priests_house his dinner; 17:30 priests_house his supper; 19:30 d_cl_6 home"
   "/sun|00:00 d_cl_6 asleep; 09:30 chapel Mass; 13:00 d_cl_6 home",
 "norman_dent": "daily|00:00 dents_warehouses his round of the row; 07:00 d_cl_20 home to bed; 19:30 dents_warehouses his round of the row",
 "kieran_rourke": "mon-fri|00:00 d_nr_41 asleep; 07:45 customs the docks; 17:00 d_nr_41 home"
@@ -177,9 +178,10 @@ RT.update({
   "/sat|00:00 d_cl_7 asleep; 06:00 mickeys Saturday clean; 09:30 d_cl_7 home/sun|00:00 d_cl_7 asleep; 09:30 chapel Mass; 11:30 d_cl_7 home",
 "grace_rinaldi": "mon-thu|00:00 d_bp_3 asleep; 06:00 caff opening up; 15:30 d_bp_3 home/fri-sat|00:00 d_bp_3 asleep; 06:00 caff opening up; 22:15 d_bp_3 home"
   "/sun|00:00 d_bp_3 asleep; 10:00 chapel Mass; 13:15 d_bp_3 home",
-"kevin_needham": "mon-sat|00:00 edge_north home; 06:00 rank_mickeys car one; 12:30 caff his break; 13:45 rank_mickeys car one; 18:00 edge_north home"
+"kevin_needham": "mon|00:00 edge_north home; 06:00 rank_mickeys car one; 12:15 mickeys_yard his dinner in the yard, car one beside him with her roof sign on the back seat (Ron's clutch lesson from week 2); 13:00 widow_base car one, roof sign off: the Widow's Monday errand through her gate (D01, Mickey's arrangement); 13:45 rank_mickeys car one; 18:00 edge_north home"
+  "/tue-sat|00:00 edge_north home; 06:00 rank_mickeys car one; 12:30 caff his break; 13:45 rank_mickeys car one; 18:00 edge_north home"
   "/sun|00:00 edge_north home; 06:00 rank_mickeys car one; 18:00 edge_north home",
-"terry_hodgson": "daily|00:00 rank_mickeys the night car, on the set; 06:00 d_cl_24 home to bed; 18:00 rank_mickeys the night car, on the set",
+"terry_hodgson": "daily|00:00 rank_mickeys the night car, on the set; 04:00 mickeys_yard in by the yard gate on car one's key: the office telephone, to his sister-in-law, to put his breakfast on (D03); 04:30 rank_mickeys the night car, on the set; 06:00 d_cl_24 home to bed; 18:00 rank_mickeys the night car, on the set",
 "pauline_kitching": "daily|00:00 edge_north home; 07:00 mickeys the radio; 12:00 rank_mickeys a cigarette by the rank; 12:20 mickeys the radio; 19:00 bus_stop_qs the bus home; 19:30 edge_north home",
 "lee_drewery": "mon-sat|00:00 d_nr_12 asleep; 05:55 dock_gate the pen at six; 08:00 fish_dock what work there is; 12:00 rank_mickeys sat on the bollard; 15:00 fishing_quay_east a line off the quay; 18:00 ritas the step after closing; 19:45 d_nr_12 home"
   "/sun|00:00 d_nr_12 asleep; 14:00 fishing_quay_east a line off the quay; 17:00 d_nr_12 home",
