@@ -47,7 +47,7 @@ Clip: https://www.youtube.com/watch?v=FOFZ-n1Uj6Q "GTA IV TLaD: 6 stars (Sawed o
 - **G5, shot to shot, lead with a fault named:** a 1/60 s bright-pixel scan over the gun (86.4-93.0 s) found four flashes, 86.60, 88.78, 90.72 and 92.67 s: 1.9-2.2 s apart, each gap holding a lowered gun or a run (sheets 86.750-88.584 and 88.767-92.433). The gap is the player's pace with a reload in it, not the gun's fastest double.
 - **G5, the two barrels, lead (read 19:07-19:10):** the same scan at 1/30 s over 100-118.8 s (stopped there) found flash pairs; on the sheet 102.700-106.333 shots at 102.867 and 103.700 s with the gun held at aim between (103.20-103.53): **about 0.83 s from the first barrel to the second** in this player's hands, then 1.83 s to the next shot at 105.533 with the reload between. The pair at 105.53/106.33 is not a pair: no flash at the muzzle at 106.333. One pair, one player, one game: the gun's fastest possible double is not shown, only that this player took 0.83 s. Beside the RDR Online maker's overlay (2 shots in 0.37 s), GTA IV's live pace is more than twice as slow.
 
-- **G8 hit reactions, lead (read 19:45-19:48):** two men hit in the body at a few metres. 86.608: flash at the man; he is thrown off his feet (in the air 86.758-86.908), lands about 86.96-87.01 and lies still from 87.16 (crop sheet every 3 frames, 86.608-87.358): **about 0.35-0.4 s from the shot to the ground, no stagger, stays down.** 88.825: flash at a man beside the van; he folds down 88.89-89.16 and lies at 89.29-89.49 (sheet every 4 frames): **about 0.45-0.5 s to the ground, stays down.** The sawn-off at that range ends a man at once in GTA IV; no limb hit read.
+- **G8 hit reactions, lead (read 19:43-19:45):** two men hit in the body at a few metres. 86.608: flash at the man; he is thrown off his feet (in the air 86.758-86.908), lands about 86.96-87.01 and lies still from 87.16 (crop sheet every 3 frames, 86.608-87.358): **about 0.35-0.4 s from the shot to the ground, no stagger, stays down.** 88.825: flash at a man beside the van; he folds down 88.89-89.16 and lies at 89.29-89.49 (sheet every 4 frames): **about 0.45-0.5 s to the ground, stays down.** The sawn-off at that range ends a man at once in GTA IV; no limb hit read.
 
 ## RDR2, Cattleman revolver, quick draw from the hip (PC)
 
@@ -55,6 +55,12 @@ Clip: https://www.youtube.com/watch?v=t80m6wkc0IQ "Shootout At Evening with Catt
 
 - **G1 draw, lead:** the hand is at the holster with the gun unseen at 24.175, when the lock-on ring first shows on the man (not at 24.142: the aim press); the gun is in the hand at the hip by 24.242 and the first flash is at 24.308-24.333 (frame sheets every 2 frames, cropped round the hand). **About 0.13-0.16 s from the aim press to the first shot, fired from the hip**, with no raise to the eye. One draw, one game.
 - After it an orange flame shows at the hand in most frames to 25.03 (an orange-pixel scan found peaks at 24.33, 24.63, 24.78 and 25.02 s) but the frames do not separate shots from one long flame or the camp fire behind: no rate of fire read here.
+
+## GTA V, revolver reloads in first person (every pistol's reload)
+
+Clip: https://www.youtube.com/watch?v=RfuEJzT2JhE "All Pistol Reload Animations in Grand Theft Auto V & Online" (Sh1ft0r, a 69 s short, 1080x1080 at 60 fps in the player's format list; first person, one reload per weapon, weapon name on screen, cut between weapons). Read 7 Dec 2026, 19:46-19:49, sheets at 0.5, 0.2 and 0.05-0.1 s. Evidence in F:/LedgerTools/game-inputs/footage/RfuEJzT2JhE/.
+
+- **G6 revolver reload, lead (one game):** Heavy Revolver: at rest 48.40, tilting 48.45, cylinder out and empties falling 48.55-49.0, speed-loaded and swung back, at rest again 50.70: **about 2.25 s**. Double-Action Revolver: at rest 54.00, tilting by 54.20, back at rest by 56.3-56.4: **about 2.2-2.3 s**. Both from a full emptying with a loader; neither shows whether a reload can be cut short. The Navy Revolver (a loading-gate gun, 56.9 s on) is longer and not read.
 
 ## Still to read
 

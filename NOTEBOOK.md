@@ -3384,3 +3384,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.4 h.
 - Failed: a 95-minute KCD2 play-through without chapters (fights not found by sampling); a GTA IV chase film too dark at 480p.
 - Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md.
+
+### 2026-12-07 19:52, Proposed tuning rows from film readings: a fresh reviewer on the timing base (ANY)
+- Made: seven fight rows from frame readings in five games (production/research/feel-footage-2026-12/ROWS-FISTS.md), plus three gun readings (draw, revolver reload, hit to ground).
+- Method: write each row with its readings, games and frame rates beside the old value; send it to one reviewer who opens the evidence sheets. The reviewer found a reading timed from the first blow set beside others timed from the last, and a coarse sheet (a cell every 0.3 s) inside a narrow band: when rows combine readings, check that every reading starts its clock at the same event and that the sheet's step is finer than the band.
+- Tools: page scripts in the built-in browser (sheet, crop, colour scans), a research-synthesis reviewer.
+- Target and check: two games per row or a lead; review verdict pass with fixes, all taken.
+- Cost: about 0.5 h, reviewer about 2 min.
+- Failed: an Ellie film was weapon melee, not fists; RDR2 Saint Denis too dark to read a hit; a revolver flame that the frames could not split into shots.
+- Evidence: F:/LedgerTools/gate/new/rows-fists-2026-12-07-review.json.

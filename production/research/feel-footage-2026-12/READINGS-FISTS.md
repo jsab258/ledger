@@ -75,7 +75,7 @@ Clip: https://www.youtube.com/watch?v=TJeDZyIeB30 "Kingdom Come Deliverance 2: U
 - **F1 start to contact: about 0.2-0.27 s in four games** (RDR2 straight 0.17-0.25 and overhand about 0.20; Sleeping Dogs overhead about 0.25; GTA V about 0.16-0.24; The Last of Us Part II about 0.24-0.27 counted from the draw-back, 7 Dec 19:27). The overhand is not slower than the straight in RDR2. Each is one blow per clip: three games make it a figure by QUESTIONS.md's rule (two games or a named lead), with ±1 frame (25-42 ms) each. Beside FEEL-TARGETS-MELEE (jab 0.25-0.40 s), all sit at or under the band's low end.
 - **F5 warning before a blow: 0.4-0.7 s in two games:** Sleeping Dogs' red outline about 0.43-0.55 s (three warnings, two clips); Kingdom Come II's green shield 0.70 s to the frame, twice, with nine more runs of about 0.6-0.8 s. A figure by QUESTIONS.md's rule; RDR2 and GTA V show no such cue.
 - **F6 down and up:** RDR2 about 1.2-1.9 s lying to standing (weak, partly hidden); GTA V one man stays down over 14 s, another starts up about 0.8 s after landing; contact to ground 0.4-0.8 s (GTA V, two falls). Whether a felled man stays down varies even within one game: a design choice, not one number.
-- **F3 reel:** only under strings (Sleeping Dogs about 0.95 s, RDR2 about 1.0 s, The Last of Us Part II about 0.85-0.9 s from last blow to upright: three games agree on about 0.9-1.0 s); a clean single-blow reel still owed.
+- **F3 reel:** only under strings (The Last of Us Part II about 0.85-0.9 s and RDR2 about 1.0 s, coarse, from last blow to upright; Sleeping Dogs' 0.95 s runs from the first contact and is not comparable: review 7 Dec); a clean single-blow reel still owed.
 
 ## Still to read
 
