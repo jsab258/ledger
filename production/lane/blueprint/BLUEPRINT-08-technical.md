@@ -94,7 +94,7 @@ Text, hearing, motor and cognition options.
 ### AX-02 Subtitle options
 
 - How it works: Subtitles are on by default and offered on the first menu before any sound. Four options: size (three steps), background box (off, half, full), the speaker's name (on by default for named people) and street-chatter subtitles on or off. A subtitle appears only with its audio and stays for the line plus 0.3 s. Tested by logging every line in a 2-hour soak with subtitle on and off times.
-- Standard: GAG basic and XAG 104: the four options (size, background box, speaker's name, street chatter) present; the first screen offers them; no subtitle without its audio; every subtitle stays for its line plus 0.3 s. Test: B: every line played in a 2-hour soak logged with its subtitle on and off times.
+- Standard: GAG basic and XAG 104: the four options (size, background box, speaker's name, street chatter) present; the first screen offers them; a voiced line's subtitle comes with its audio and a line with no audio yet shows as text (his decision 63); every subtitle stays for its line plus 0.3 s. Test: B: every line played in a 2-hour soak logged with its subtitle on and off times.
 - Source: GAG (subtitles), XAG 104; the description, section 3; ruling 23 Sep (subtitle only with its audio). (real-world figure or published standard). Designed in: DEFINITIONS AX-02; sources/a11y-pc.json (XAG 104, GAG); RULINGS 23 Sep
 - Status: sourced (dated real-world figure or published standard; not a five-sample measurement). Coverage row: AX-02.
 - His decision 63 (7 Dec 2026): a line with no audio yet shows as text; see 6.1.2 (C-560, keeper run 10).

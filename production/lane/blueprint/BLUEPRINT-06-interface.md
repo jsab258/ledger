@@ -22,7 +22,7 @@ The minimal screen.
 ### 6.1.2 Subtitles
 
 - How it works: A subtitle appears only with its audio (ruling 23 Sep), large and never under 24 units, with no overlap at four window sizes. It stays for its line plus 0.3 s, size has three steps, background box off, half or full, speaker's name on by default, and street chatter subtitles can be switched off. Subtitles are on by default and offered before the first sound.
-- Standard: A subtitle shows only with its audio (ruling 23 Sep); nothing under 24 units; no overlap at four window sizes (ER-SCREEN-02) Test: S: layout test at four sizes
+- Standard: A voiced line's subtitle shows with its audio, and a line with no audio yet shows as text (ruling 23 Sep as amended 7 Dec; his decision 63); nothing under 24 units; no overlap at four window sizes (ER-SCREEN-02) Test: S: layout test at four sizes
 - Source: RULINGS; DESIGN §17 (his ruling or canon). Designed in: RULINGS 23 Sep; DESIGN §17 ER-SCREEN-02; DEFINITIONS-2026-11-21 §AX-01, §AX-02; PARTS-TREE 6.1.2
 - Status: ruled (his ruling or canon). Coverage row: 6.1.2.
 - His decision 63 (7 Dec 2026; RULINGS 23 Sep as amended 7 Dec): a voiced line's subtitle comes with its audio; a line with no audio yet (live replies until the voice helper runs, prepared lines until their files come back from his PC) shows as text (BUILD-METHOD 4.13). This replaces 'a subtitle appears only with its audio' above and in AX-02 for lines not yet voiced; 8.12.2's voiced path is unchanged. C-560 (keeper run 10).
