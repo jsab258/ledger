@@ -30,7 +30,7 @@ He stops once, at the dents Sheila has tallied in the margin. "The same bollard?
 
 At five he shuts the cash book.
 
-HEBBLEWHITE: I have read six weeks, Mr Nowak, to be sure of one line. Monday the fifteenth of October, ten in the evening. I have it in one hand, and beneath it in another. (He lays a card on the counter: H.M. Customs and Excise, the Custom House, an extension number.) At five on Saturday I shall ask you which of them is the firm's. Produce it then, or ask for it in writing. The book stays on this counter until I do.
+HEBBLEWHITE: I have read six weeks, Mr Nowak, to be sure of one line. Monday the fifteenth of October, ten in the evening. I have it in one hand, and beneath it in another. (No line was written beneath it at the search: "I have it in one hand, and nothing beneath it.") (He lays a card on the counter: H.M. Customs and Excise, the Custom House, an extension number.) At five on Saturday I shall ask you which of them is the firm's. Produce it then, or ask for it in writing. The book stays on this counter until I do.
 
 FRANK: One line. At five.
 

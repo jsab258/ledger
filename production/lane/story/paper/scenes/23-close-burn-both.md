@@ -1,5 +1,7 @@
 # 23. Close: Burn Both
 
+Retired (fix pass, 7 December 2026, story rounds 2 and 3 adopted; decision 41): the Frank-written text, ../frank-written/scenes/23-close-burn-both.md, is the scene of record. This paper twin was not brought into line with rounds 2 and 3, and nothing below is read for play, the build or a measure.
+
 Story round, 2 December 2026: this round's changes to this scene are made in the Frank-written text, ../frank-written/scenes/23-close-burn-both.md, which is the scene of record; this paper text is kept as it stood, and where the two differ the Frank-written text wins (STORY-ROUND-2026-12.md).
 
 - Where it sits: the close, Saturday 1 December, from five until the last boat, or until a man under an overhang has been answered.

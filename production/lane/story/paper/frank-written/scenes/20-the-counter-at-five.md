@@ -80,7 +80,7 @@ Leave it as it stands. FRANK: "It stands." He does not write. He can cap the pen
 
 HEBBLEWHITE: Then the entries stand as written.
 
-What he says is the verdict, plainly. If the line beneath says what the line above says: "I am shown a book that says the same thing twice. Good evening." If it does not: "I shall be writing to you, Mr Nowak. It will be a longer letter than the last."
+What he says is the verdict, plainly. If the line beneath says what the line above says, or there is none: "I am shown a book that says the same thing twice. Good evening." (With no line beneath: "I am shown a book that says one thing. Good evening.") If it does not: "I shall be writing to you, Mr Nowak. It will be a longer letter than the last."
 
 ELLIS (closing her case): Then the only signed account of that night is Mr Kirby's, and it's the one I'll take to court.
 

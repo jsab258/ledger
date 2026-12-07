@@ -1,5 +1,7 @@
 # 10. The Landing
 
+Retired (fix pass, 7 December 2026, story rounds 2 and 3 adopted; decision 41): the Frank-written text, ../frank-written/scenes/10-the-landing.md, is the scene of record. This paper twin was not brought into line with rounds 2 and 3, and nothing below is read for play, the build or a measure.
+
 - Where it sits: the midpoint, week four: the Saturday of the town's display on the quay. The night before Remembrance Sunday.
 - What wakes it: Frank holds the third rung, or a rival has reached a threat, or Garbutt has said the week's aim; the day of looking has opened at least one way in; Ron has had four lessons; it is dark.
 - Who must be present: Ron Kirby. Two of the Widow's men on the stage: Mark Billany, if he was put down on the ferry rank in week two, and the man who drives her van. Gordon Leckenby on the boat. The old man from the landing, under the overhang by the ticket window, where he has stood every boat night for thirty years. The whole town on the quay wall, and one constable on foot. Danny Cammack if allied. Fallback: with fewer than four lessons Ron cannot bring the car; whoever Frank took on first brings it instead, at forty, on his horn, and half the wall turns to look.

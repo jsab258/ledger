@@ -10,11 +10,13 @@ Frank is trying to stop a man walking his firm's book forty yards up the brow to
 
 It starts in the office. The strip light is on already; it is that time of year. Sheila is standing at the counter with her hands flat on it, either side of a clean oblong where a book has lain for thirty-one years. Car two's key is on its hook.
 
-Then the run. Danny does not go straight to the water. He takes car two the way he took her in week two, sign lit and handset open, round the whole Hook, pricing its doors aloud on the firm's own channel, and Frank goes after him in whatever is on the rank. Behind Frank is the white hatchback with Fewson at the wheel, who wants the book for Ombler and will take it off either of them.
+Then the run. Danny does not go straight to the water. He takes car two the way he took her in week two, sign lit and handset open, round the whole Hook, pricing its doors aloud on the firm's own channel, and Frank goes after him in whatever is on the rank. Behind Frank is Danny's van from the warehouse row (F2), with Fewson at the wheel, who wants the book for Ombler and will take it off either of them.
 
 PAULINE (on the air): All cars. Car two. Wherever she is, be in front of her.
 
 Everybody Frank kept is in it with his own hands, as the yard cast itself. Terry lays his cab across the tenfoot. Kevin, if he was kept, has car one at the top of the rows. A driver Frank sacked or sent away is not there, and the gap is where Danny goes through.
+
+The run's lines (fix pass, 7 December 2026). Each kept driver says one thing on the air as he takes his place. TERRY (from the tenfoot): "Across the tenfoot, Pauline. He'll want paint to get by me." KEVIN, if kept (car one, the top of the rows): "Car one. Top of the rows. He'll not come up here twice." A driver Frank took on since week three (Colin Mastin, D12): "Which one's car two, Pauline?" PAULINE: "The one with her sign lit and nobody paying." Ron, if he is free, rides beside Frank and says one thing at the gate: where it opens, "She's let you through, boss. Mind what it costs."; where it shuts, "Fish dock, boss. Left at the ice house." Where Fewson has the key (see Variants), it is Fewson in car two, and he says nothing on the air at all; Danny, on the top line, rides beside Frank with one eye shut and calls the turns: "He'll go by the gate. He's never paid her a penny in his life."
 
 The short way to the landing is the dock gate, on its last day open, with Stathers's hand on the leaf. If Frank holds anything of the Widow's come home (her receipt, her cases, her man spared), Stathers walks it open and says her price as he passes: "There's the haddock, Mr Nowak." If not, it shuts, Frank goes round by the fish dock, and Danny has the brow to himself for longer.
 
@@ -30,7 +32,7 @@ The queue for the twenty past four stands along the rail by the hatch with its b
 
 At the head of the brow, forty yards up the slope, a plain car is parked with a woman in it. She is waiting for five, like everybody.
 
-Craig Fewson is leaning on the ticket hatch's wall, in the place a man leans who is not in the queue.
+Craig Fewson is leaning on the ticket hatch's wall, in the place a man leans who is not in the queue. The van stands up by the cold store with its doors open. He chased for the book and now he will not put a hand on it: Ellis's plain car is at the head of the brow, and a man on Ombler's money does not take a book off anybody in front of a detective. Danny's white hatchback is parked beside the hatch, where Danny left it at noon when he bought the single.
 
 The camera is wide and low from the water's side, looking up the brow: two men, a car pointing at the river, the queue, and the plain car small at the top. It does not cut away from a blow.
 
@@ -196,4 +198,4 @@ The ticket is on the stones, or in his pocket. The boat goes at twenty past with
 - The page (D15), by what Danny holds. He never knew a page was kept from him, and the car door was never said aloud: he reads it standing, once ("Never once late. (A breath.) He noticed."), and goes to the boat himself, as above. June has told him a corner is missing, or the car door was said: he puts it inside his jacket. DANNY: "Six weeks you've had that in your coat. It's still the three, nephew." Given after the fight, he reads it once and nothing that has been decided changes.
 - A firm with no night money. There are four lines with R.K., all in week one. "Four's plenty. Or you do days and I do after. You'd be good on days."
 - Frank remanded: there is no run; the opponent comes to the visiting room, as the header says, with the ticket. "They'll let you out for this one, nephew. Single."
-- The book out of reach (Frank kept it on him after the inspector's ask): car two alone on the brow with the ticket under her wiper and the keys in her, and Danny on the hatch wall. "Then it's the car, nephew. And the boat. One of them's going."
+- The book out of reach (Frank kept it on him after the inspector's ask): car two alone on the brow with the ticket under her wiper and the keys in her, and Danny on the hatch wall. "Then it's the car, nephew. And the boat. One of them's going." The run plays for car two alone: Sheila's line at the door is "That's Mickey's car. The book's in your coat.", and nothing else rides on it (fix pass, 7 December 2026).
