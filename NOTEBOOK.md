@@ -3411,3 +3411,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.15 h.
 - Failed: nothing; one hand-off in one game is only a lead.
 - Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md, F7.
+
+### 2026-12-07 21:25, a single blow's reel from first-person footage (GENRE)
+- Made: the time from one blow's contact to the struck man back in his guard.
+- Method: in a long run, a 12-cell sheet across the whole video finds the fights; a 2 s sheet finds one; a 0.3 s sheet finds a lone blow; a sheet every 4 frames times it. First-person footage suits this: the struck man stays centred and unhidden. End the reel at the man's own guard pose, checked against the pose he holds later in the same fight, not at "upright".
+- Tools: the contact-sheet page script in the built-in browser.
+- Target and check: a single-blow reel to set beside the string reel; about 0.45-0.55 s, shorter than 0.85-1.0 s under strings.
+- Cost: about 0.2 h.
+- Failed: Sleeping Dogs' club fights give strings and throws, never a lone blow (275.0-276.6 s).
+- Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md, F3.
