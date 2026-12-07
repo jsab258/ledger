@@ -267,7 +267,7 @@ Routes: P R.
 
 ### B8 The player's gun
 2.1; 1.2 to 1.8 h; first, Fable.
-Builds: 6.11.6 LAB-RANGE-TARGETS LAB-RANGE-MOVING LAB-RANGE-REVOLVER-SAWNOFF LAB-RANGE-HEARD-AFAR CS-23 RT-10 CS-46 CS-45 GF-RELOAD GF-SHOT-BANDS.
+Builds: 6.11.6 LAB-RANGE-TARGETS LAB-RANGE-MOVING LAB-RANGE-REVOLVER-SAWNOFF LAB-RANGE-HEARD-AFAR CS-23 RT-10 CS-46 CS-45 GF-RELOAD GF-SHOT-BANDS 1.3.10.
 Reads: CS-31 AX-05; blueprint/combat/GUNFIGHT-RULES-2026-12.md; data/verbs.json, sounds.json.
 Proves: lab-range.
 Finish: the four drills whole; 2,000 aimed shots a case within 5 points of the simulator (revolver: arm at 3 m 63%, legs at 8 m 47%, body at 8 m 79%); six shots then the click; CS-45's golden band rows; every shot heard by mix().
@@ -323,7 +323,7 @@ Routes: P S R.
 
 ### C2b The Hook's sound
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 5.5.3 5.5.4 5.5.7 SND-TV-WALLS SND-KEYSCENE-PASS 2.1.6 SND-34 SND-35.
+Builds: 5.5.3 5.5.4 5.5.7 SND-TV-WALLS SND-KEYSCENE-PASS 2.1.6 SND-34 SND-35 8.4.1.
 Reads: blueprint/SOUND-PLAN.md; the played key scenes; data/sounds.json.
 Proves: S01's sounds.
 Finish: every loop and timed sound of the Hook heard by mix(); a television murmurs through lived-in walls at night; every cue the played key scenes name is in sounds.json with its file or marked owed.
@@ -347,7 +347,7 @@ Routes: P S R. Records: the deed record's first fields; save bump.
 
 ### C4 The Ledger
 2.1; 1.2 to 1.8 h; first, Fable.
-Builds: S01 6.2.1 6.2.2 6.2.3 INV-19 TP-03.6 R08.
+Builds: S01 6.2.1 6.2.2 6.2.3 7.1 INV-19 TP-03.6 R08.
 Reads: 6.1.1 6.1.2 R22; data/ledger-texts.json.
 Proves: S01 whole.
 Finish: S01 whole twice; the Ledger's four pages; every line traces to a deed Frank saw, heard or was told, the cause said; the Money page in shape only. The Ledger-line trace counts from here.
@@ -355,7 +355,7 @@ Routes: P S R.
 
 ### C5 The grade and the light
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 5.4.1 5.4.3 5.10 5.12.2 5.12.5 5.12.9.
+Builds: 5.4.1 5.4.3 5.10 5.12.2 5.12.5 5.12.9 AX-11.
 Reads: 5.11.1 5.11.2 5.3.2 2.1.4; data/light-weather.json.
 Proves: the grey-day view.
 Finish: by day the street's mean luminance with adaptation on is never above the same frame at the pin alone; street to shop settles within 4.5 s; no black frame in any S01 place; period lettering; the rubric.
@@ -411,7 +411,7 @@ Routes: H P S R.
 
 ### C10 Ron's ask
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: L7 1.2.8 1.7.1 1.7.4 2.9.1 3.5.6 3.5.7 GD-08 3.6.5 7.11 G10 G22 R17 verb:wait verb:order.
+Builds: L7 1.2.8 1.7.1 1.7.4 2.9.1 3.5.6 3.5.7 GD-08 3.6.5 7.11 G10 G22 R17 verb:wait verb:order 3.1.7.
 Reads: 3.6.6 3.6.7; data/jobs/envelope_landing.json.
 Proves: S04's ask.
 Finish: Ron's ask reaches Frank on the first night; yes, no and away each leave a state the world keeps; a decision is asked twice; the wait key passes time and stops at any card's window.
@@ -419,7 +419,7 @@ Routes: all.
 
 ### C11 The coat and the drawer
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: S04 L2 1.1.4 CS-16 1.4.4 1.6.6 1.6.9 1.6.10 INV-27 G11 G13 verb:put verb:carry verb:coat.
+Builds: S04 L2 1.1.4 CS-16 1.4.4 1.6.6 1.6.9 1.6.10 INV-27 G11 G13 verb:put verb:carry verb:coat G18.
 Reads: FOUNDATION B.1; 2.9.1 3.5.7; data/tools/.
 Proves: S04 whole.
 Finish: S04 whole on each answer twice; the coat, the drawer and the two things each in one place with an owner, moved only by a seen act.
@@ -451,7 +451,7 @@ Routes: all.
 
 ### C15 Fail forward
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: L6 WI-P03 7.9 R09 R19 7.18 verb:boot.
+Builds: L6 WI-P03 7.9 R09 R19 7.18 verb:boot 7.10.
 Reads: 7.11 6.2.1 R08.
 Proves: N05 branch 6; its constable branches whole.
 Finish: each failure costs something said in words and opens a person, a route or a lead within a game day, written in Open; nothing ends; by the clumsy bot, then keys.
@@ -491,7 +491,7 @@ Routes: H P S R. Records: the memory store with its seven slots, and the town's 
 
 ### C20 The count and the wash
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: S06 N01 2.7.3 RT-17 SM-04 verb:enter.
+Builds: S06 N01 2.7.3 RT-17 SM-04 verb:enter 2.11.4 6.2.7.
 Reads: 6.2.4 2.7.1 2.7.2 2.7.7 R10.
 Proves: N01, S06, SM-04; N05 branch 4.
 Finish: N01's four branches and S06 whole twice; the count under one real minute; tin and book move by the sum Sheila spoke; the Money page in three lines; SM-04 on 9 of 10 seeds, something coming back in the first 30 real minutes.
@@ -531,7 +531,7 @@ Routes: all.
 
 ### C25 The first fight in the town
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 1.3.5 1.3.9 1.4.8 1.6.14 4.3.8 5.9 AX-03 CS-10 CS-14 CS-15 G19 G32 R12 verb:break verb:throw verb:helpup.
+Builds: 1.3.5 1.3.9 1.4.8 1.6.14 4.3.8 5.9 AX-03 CS-10 CS-14 CS-15 G19 G32 R12 verb:break verb:throw verb:helpup 2.14.2 G17 WI-P01.
 Reads: 1.3.1 to 1.3.4 1.3.8 FIT-P18; data/tune.json.
 Proves: S08's fight lines; N05 branch 3.
 Finish: bystanders look, gather and may step in; the fight lost costs hospital days, never money; control back within 60 real seconds of a beating.
@@ -539,7 +539,7 @@ Routes: all.
 
 ### C26 The named witness
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: S08 N03 CS-17 2.2.2 GV-06 R03 R07.
+Builds: S08 N03 CS-17 2.2.2 GV-06 R03 R07 RT2-10.
 Reads: 2.2.1 G12 2.5.3.
 Proves: S08 whole; N03's force route, then N03 whole.
 Finish: S08 whole twice, one branch leaving a named witness; recognition by relationship, never by distance and light alone.
@@ -595,7 +595,7 @@ Routes: all.
 
 ### C33 The quiet routes
 1.7; 0.9 to 1.4 h; volume, Fable or Opus.
-Builds: 1.6.1 G27 G29 verb:lock verb:force.
+Builds: 1.6.1 G27 G29 verb:lock verb:force 3.5.8.
 Reads: G25 G26 7.17 1.4.1; data/jobs/.
 Proves: N06's routes.
 Finish: every step of the span has a quiet route the ghost finds by pad: no blow, no threat, never seen.
@@ -603,7 +603,7 @@ Routes: H N S R.
 
 ### C34 The counter lift and the coat slot
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: N05 N06 1.6.13 GV-02 SM-01.
+Builds: N05 N06 1.6.13 GV-02 G28 SM-01.
 Reads: 1.6.9 G13; data/tools/.
 Proves: N06, SM-01; N05 branch 5, then N05 whole.
 Finish: N06 whole by pad on three seeds; SM-01 played, never set, on at least 9 of 10 seeds; N05 re-run whole.
@@ -619,8 +619,8 @@ Routes: none.
 
 ### D2 The first-hour bars
 1.2; 0.7 to 1.0 h; volume, Fable or Opus.
-Builds: 7.1 CLK-01 G28.
-Reads: FINISH-1.md item 4.
+Builds: CLK-01.
+Reads: 7.1 G28; FINISH-1.md item 4.
 Proves: the 7.1 bars.
 Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 real second of play, logs every 7.1 bar inside its limit; the lint finds no unreachable scene time.
 Routes: none.

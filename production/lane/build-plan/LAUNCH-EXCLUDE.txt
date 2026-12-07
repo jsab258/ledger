@@ -1,0 +1,12 @@
+# Paths the stage 1 launch commit leaves out of stage-1-build. Written 7 Dec 2026 from the leak scan
+# (tools/lane/build/leak_scan.py, BUILD-METHOD 4.5 and 4.11 step 1) run over stage-1-phase0 at 18b7edbde.
+# One path per line, then " # " and why. Lines that start with # are notes.
+#
+# Flagged by the plain scan (no private clone):
+production/lane/checkers/planted-r1.json # the checkers' planted faults of round 1 (23 Nov): a variant, a list of faults with file, old and new, which shows what the checkers were proven on
+production/lane/checkers/planted-r2.json # the same for round 2
+tools/lane/checkers/test_hidden.py # the checkers' own test carries a test canary string, which the scan fails on anywhere in the builder's tree; the checkers run it from lane-2026-11
+#
+# Flagged when the scan runs with the private checks clone, as gate checkers run it (it names the calibration answer key's files):
+build/PHASE0.json # phase 0's state; its P9 evidence and notes name the answer key's file and describe each of the five fakes; it stays on stage-1-phase0, and nothing in stage-1-build reads it
+production/lane/advisor/jobs/PHASE0-FINISH-1.md # the advisor's brief of 7 Dec that moved the answer key; it names the key's old path
