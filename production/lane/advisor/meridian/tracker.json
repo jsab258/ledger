@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-07T18:15:00+01:00",
+ "updated": "2026-12-07T20:35:00+01:00",
  "stage": "Stage 1",
- "status": "Groundwork done (10 of 10 testing tools). The trial run with four failure drills is under way.",
+ "status": "Stage 1 build launched at 20:28. The trial run passed, and the checkers caught all five planted fakes.",
  "done": 0,
  "parts": [
   {
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The trial run on a trial copy: every role once, four failure drills. Then two real hourly firings, then step A1.",
+ "now": "Step A1, the start: the first session writes its tests at 20:42, then the builder (Fable, maximum effort) starts.",
  "next": "Steps A1 to A3 (the start, the rules, the data), then A4a Quay Street from the map, then walking off the ferry (A4), the first thing to try.",
  "gates": [
   {
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 19% at 17:24 (your PC's reading). Until a night reading marked build only arrives, the build counts 12% for each hour of its own work, a cautious figure that would pause it after about 5 to 6 build hours this week; real readings will show the true burn.",
+ "allowance": "This week: 25% at 19:23 (your PC's reading). Until a night reading marked build only arrives, the build counts 12% for each hour of its own work, a cautious figure that would pause it after about 5 build hours this week; real readings will show the true burn.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4).",
  "labs_url": null,
@@ -85,7 +85,15 @@
     ],
     [
      "cloud",
-     "Tonight: the trial run, then step A1 if it passes"
+     "Done: trial run passed; checkers tested (5 of 5 fakes caught)"
+    ],
+    [
+     "me",
+     "Done: canon allows real names in news headlines only"
+    ],
+    [
+     "cloud",
+     "Tonight: stage 1 launched, step A1 under way"
     ]
    ]
   },
@@ -164,12 +172,12 @@
   {
    "name": "Groundwork",
    "what": "testing tools built and locked, trial run with failure drills",
-   "state": "here"
+   "state": "done"
   },
   {
    "name": "A. Thin slice",
    "what": "the first playable minutes",
-   "state": "ahead"
+   "state": "here"
   },
   {
    "name": "B. Labs",
