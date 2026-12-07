@@ -1,8 +1,8 @@
 {
  "lease": {
-  "run": "session_018cXTcF1NrZbKB5hy8aBx7v",
-  "claimed": "2026-12-07T14:45:00+01:00",
-  "state": "stopped"
+  "run": "session_018cXTcF6oYVoK3yEftnFeLv",
+  "claimed": "2026-12-07T15:44:00+01:00",
+  "state": "claimed"
  },
  "items": {
   "P5": {
