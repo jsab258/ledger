@@ -75,7 +75,7 @@ Movement.
 
 ### 5.2.3 Interaction animation
 
-- How it works: Named only; not designed beyond: a list of interactions found across the description (doors open and stairs climb with no stop over 5 s; getting into a car 1.5 to 2.5 s door to seated and out under 2 s, from both sides (1.2.3); sit, lean and light a cigarette on B; carry a holdall; search; raise the watch with N). The only standard is that none glitches.
+- How it works: Named only; not designed beyond: a list of interactions found across the description (doors open and stairs climb with no stop over 5 s; getting into a car 1.5 to 2.5 s door to seated and out under 2 s, from both sides (1.2.3); sit, lean and light a cigarette; carry a holdall; search; raise the watch; inputs as the verb book). The only standard is that none glitches.
 - Standard: No glitches (CLAUDE.md gate) Test: the gate
 - Source: CLAUDE.md (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: ONE-SHOT-PROMPT S01, S02 and §9; DESIGN §5 ER-DRIVE-07; DESCRIPTION-2 §8; PARTS-TREE 5.2.3
 - Status: outside. Coverage row: 5.2.3.
@@ -153,7 +153,7 @@ Buildings and ground.
 
 ### 5.3.3 Wet street
 
-- How it works: The wet street is dark, glistening, mirroring sky and buildings, with puddles as water (ruling 3 Oct); the weather is dry overcast, drizzle or rain, with one wetness value driving look, hearing and who is out. A wet road takes about 3 to 14 hours to dry and puddles days, with rain on about 12 days a month; grey is the base, and after rain a rare short bright spell of low autumn sun lights the wet street and brick (glare, reflections, drying; 2.1.4, his ruling of 30 Nov 13:53, replacing 5 Oct's 'never sunshine').
+- How it works: The wet street is dark, glistening, mirroring sky and buildings, with puddles as water (ruling 3 Oct); the weather is dry overcast, drizzle or rain, with one wetness value driving look, hearing and who is out. A wet road takes about 3 to 14 hours to dry and puddles days, with rain on about 12 days a month; grey is the base, and after rain, or as a sunny interval on a dry day, a short bright spell of low autumn sun lights the street and brick (glare, reflections on what is wet, drying; 2.1.4, his ruling of 30 Nov 13:53, replacing 5 Oct's 'never sunshine', made more frequent by his decision 46 of 2 Dec; C-556).
 - Standard: Ruling 3 Oct bars for the wet street Test: the gate
 - Source: RULINGS 3 Oct (Unreal-only; judged in Unreal against the Hook sheet and KCD2 frames). Designed in: RULINGS 3 Oct, 5 Oct; DESIGN §6; LIGHT-WEATHER-VALUES-2026-11-17; PARTS-TREE 5.3.3
 - Status: outside. Coverage row: 5.3.3.
@@ -260,7 +260,7 @@ The street heard; sound carries the town's eyes. CC0 only (D26).
 
 ### 5.5.5 Car sound
 
-- How it works: 1990 by sound: the car's engine note runs about 28 Hz at idle to about 210 Hz at the limit (a small four-cylinder idling at 800 to 900 rpm, limit 6,000 to 6,500). The controls are automatic by ruling (18 Nov), but gear changes sound like a manual's, made by the game (his decision of 2 Dec, written under the 18 Nov ruling's new reading): the note rises through the gear, a quick lift and drop at each change, four or five gears, and a small body rock at each change. This is a sound and sway rule only; there is no clutch, lever or stall. Tyre squeal starts from about 80% of the grip limit as a warning. The car is heard within about 44 m by day, the horn about 60 m.
+- How it works: 1990 by sound: the car's engine note runs about 28 Hz at idle to about 210 Hz at the limit (a small four-cylinder idling at 800 to 900 rpm, limit 6,000 to 6,500). The controls are automatic by ruling (18 Nov), but gear changes sound like a manual's, made by the game (his decision of 2 Dec, decision 44 in BLUEPRINT-12, written under the 18 Nov ruling's new reading): the note rises through the gear, a quick lift and drop at each change, four or five gears, and a small body rock at each change. This is a sound and sway rule only; there is no clutch, lever or stall. Tyre squeal starts from about 80% of the grip limit as a warning. The car is heard within about 44 m by day, the horn about 60 m.
 - Standard: Driving sheet M12; ruling 18 Nov; gear changes as above (his decision of 2 Dec) Test: H: sound-only test; his ear; A: SND-09's change count and drop
 - Source: DESIGN §17 (no reference figure yet). Designed in: DESIGN §5, §17; CAR-NOISE-ANCHORS-2026-11-18; FEEL-TARGETS-DRIVING M12; RULINGS Cars 18 Nov; PARTS-TREE 5.5.5
 - Status: unmeasured. Coverage row: 5.5.5.
@@ -330,6 +330,7 @@ Silence is the commonest music; never combat music.
 - Status: ruled (his ruling or canon). Coverage row: 5.7.1. Conflicts settled: C-116, C-117, C-305.
 - Prep: SOUND-PLAN SND-21 to 23: no music unless a world source (caff radio, record through a window, chapel organ, club radio, busker) is within its distance; the prototype's generated score is removed; world music passes a small-speaker filter; every tune carries its tool and licence line.
 - Prep (7 Dec): SOUND-PLAN SND-28 (the station, bulletins and weather), SND-29 (two-way radio voice), SND-30 (telephone voice) and SND-34 (the street reaction voice pool); data/sounds.json radio.stage_1 and its new rows. BUILD-METHOD C2c builds the station, C8b the radio set and telephone, 4.13 the hand-off.
+- His decision 61 (7 Dec 2026): the bulletins may carry real 1990 national news as background only, with no real voices or quotes (canon's line of 7 Dec: real public figures named in bulletins and headlines only, never seen, voiced or quoted; C-567 closed); townspeople answer it with a line of their own temper and never give an opinion on a real person; live talk still names no public figure (RULINGS 29 Sep). The line is under 2.1.6 (keeper run 10).
 - Data (run 5): exact values in production/lane/blueprint/data/sounds.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class B.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G20, G21.
 - Detail (run 9; details catalogue next tier (CATALOGUE.md on wip, 30 Nov, 599-row pass, n30-5 job 2, DECISIONS 30 Nov 22:16; fresh review PASS WITH FIXES), one game): the car radio names its station (GTA V); a candidate line, within canon's Brands and law (every brand fictional; the pirate station is owed by the brand bible), content shortfall for the loops.

@@ -31,7 +31,8 @@
   "Traffic arrival gaps are real seconds, but their hour bands are game hours, now 120 s each (the model was written for 30 s hours).",
   "Entries with status 'working' are prototype values the blueprint relies on but does not state; 'ref' entries are held by the economy design.",
   "Added 24 Nov by the data build: 53 sound.reach.* keys so sounds.json and light-weather.json resolve; aliases where tune.json already held the figure, owed (value null) where nothing gives one.",
-  "Superseded keys (status superseded, superseded_by names the live key) keep their prototype value but are not read by the build."
+  "Superseded keys (status superseded, superseded_by names the live key) keep their prototype value but are not read by the build.",
+  "Gun close, stage 1 (GUN-CLOSE-1, 7 Dec 2026; questions/guns-2026-12/GUN-CLOSED-STAGE1.md): gun.sway_hurt_times, gun.sway_serious_times, gun.sway_other_hand_times, gun.other_hand_snap_shot, gun.shot_line_max_m, gun.box_cartridges_sawn_off and the four gunfight.tells rows added as first values (status working); gun.sawn_off_rounds and gun.box_rounds_revolver added as rows of numbers the blueprint already held (RT2-14, G13 rule 5)."
  ],
  "numbers": [
   {
@@ -4589,6 +4590,61 @@
    "note": "The head's man and up to two more."
   },
   {
+   "key": "gunfight.tells.press",
+   "value": [
+    "the barrel level on his target",
+    "steps in",
+    "short words"
+   ],
+   "unit": "list",
+   "group": "gunfight",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-36 follow-up",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First values. What a man at press shows (CS-36's band); the aim set and the fight set's walk and barks."
+  },
+  {
+   "key": "gunfight.tells.hold",
+   "value": [
+    "the barrel still on his target"
+   ],
+   "unit": "list",
+   "group": "gunfight",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-36 follow-up",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First values."
+  },
+  {
+   "key": "gunfight.tells.keep_down",
+   "value": [
+    "the barrel low",
+    "eyes away"
+   ],
+   "unit": "list",
+   "group": "gunfight",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-36 follow-up",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First values. The gun held low is owed (one body), shared with Frank's shown gun (CS-46)."
+  },
+  {
+   "key": "gunfight.tells.run",
+   "value": [
+    "looking for the way out"
+   ],
+   "unit": "list",
+   "group": "gunfight",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-36 follow-up",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First values. Head turns from the fight set."
+  },
+  {
    "key": "gun.sway_steady_deg",
    "value": 1.0,
    "unit": "deg",
@@ -4661,6 +4717,93 @@
    "chosen": false,
    "status": "working",
    "note": "Judgement; loud-noise softening (AX-04) applies."
+  },
+  {
+   "key": "gun.sway_hurt_times",
+   "value": 1.5,
+   "unit": "ratio",
+   "group": "gun",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value. While the shooter's worst injury is at hurt (CS-05's levels, kept for their days by CS-18). Multiplies like the other sway rows; every shooter."
+  },
+  {
+   "key": "gun.sway_serious_times",
+   "value": 2,
+   "unit": "ratio",
+   "group": "gun",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value. While the shooter's worst injury is serious. Replaces gun.sway_hurt_times, never stacks with it."
+  },
+  {
+   "key": "gun.sway_other_hand_times",
+   "value": 2,
+   "unit": "ratio",
+   "group": "gun",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-46; CS-31 (the arm out)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value. The gun held in the hand that is not his gun hand."
+  },
+  {
+   "key": "gun.other_hand_snap_shot",
+   "value": false,
+   "unit": "flag",
+   "group": "gun",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-46; CS-31",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value. With the other hand he fires only once his aim has settled."
+  },
+  {
+   "key": "gun.shot_line_max_m",
+   "value": 400,
+   "unit": "m",
+   "group": "gun",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); COMBAT-SYSTEM CS-23",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value, both guns: the revolver's far band by day (gun.sound.far_day_m.revolver), kept for the sawn-off since birdshot carries less far than a bullet, not further. The line ends at the first thing, the ground or a person it meets; no ricochet (cover.ricochet_followed)."
+  },
+  {
+   "key": "gun.sawn_off_rounds",
+   "value": 2,
+   "unit": "count",
+   "group": "gun",
+   "src": "RT2-14; CS-46",
+   "basis": "none",
+   "chosen": false,
+   "note": "Not a new number; a row beside gun.revolver_rounds (GUN-CLOSE-1)."
+  },
+  {
+   "key": "gun.box_rounds_revolver",
+   "value": 50,
+   "unit": "count",
+   "group": "gun",
+   "src": "G13 rule 5 (first value 50, RT2-14's box)",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value as G13 rule 5 sets it; a row since GUN-CLOSE-1."
+  },
+  {
+   "key": "gun.box_cartridges_sawn_off",
+   "value": 25,
+   "unit": "count",
+   "group": "gun",
+   "src": "GUN-CLOSE-1 (7 Dec 2026); G13 rule 5; CS-46",
+   "basis": "game",
+   "chosen": false,
+   "status": "working",
+   "note": "First value. One kind, birdshot (his decision 54). Seller and price wait for stage 3 (RT2-14, 4b)."
   },
   {
    "key": "gun.hit_follows_body_rule_all_states",

@@ -8,10 +8,12 @@ Each line: id | verb | takes | needs | stage | status
 - sit | sit, lean, stand about | a place (bench, wall, step, doorway) | a sittable place in reach | stage 1 | designed
 - smoke | smoke (light a cigarette) | a thing: cigarettes and matches or lighter | holds cigarettes; not driving fast | stage 1 | designed
 - wait | wait or sleep (let time pass; 'wait until' a known appointment; sleep is a skip, never a need) | none | not in a chase or fight; nobody about to act on him | stage 1 | designed
+- watch | look at the watch | none (his watch) | always open | stage 1 | designed
 - hide | hide (keep out of sight) | a place: doorway, dark corner, boot or load space | a place of the right size class (G14 rule 1) | stage 1 | designed
 - follow | follow (tail on foot or by car; case a place) | a person, a vehicle, a place | target in sight | stage 1 | designed
 - flee | run off, back off | none | always open | stage 1 | designed
 - chase | chase a runner, collar him | a person | within 1 m from behind for the collar | stage 1 | designed
+- pick | the pick (one menu for manners, speech in a fight, orders and every held act by a tap) | the man or place faced | on foot, in a fight, aiming or driving; it lists only the acts that fit the moment | stage 1 | designed
 - manners | nod, greet, hard look, shove, call ('Oi!') | a person | a person within reach of sight (shove: 1 m) | stage 1 | designed
 - horn | sound the horn | none (draws a person waiting within 15 m) | in a vehicle with a horn | stage 1 | designed
 - talk-ask | question about a person, place, deed or thing; an ask for a thing or an act (a favour, an outing or walking out by 3.2.8, an appointment by 2b.12) | a person present (plus the act's nouns: person, place, deed, thing Frank holds) | in talk; 'fits the moment' by the same conditions a typed line is read | stage 1 | designed
@@ -40,6 +42,7 @@ Each line: id | verb | takes | needs | stage | status
 - give | give or hand over money (pay, settle a debt, a fare's change, a bribe) | a person; money he carries | carries the sum | stage 1 | designed
 - buy | buy at a counter, sell or fence | a person with a price board; a thing | the shop open; he carries the price | stage 1 | designed
 - read | read a letter, a paper, a timetable, the Ledger | a thing with text; the Ledger | holds or faces the paper | stage 1 | designed
+- map | look at the paper map | the paper map | anywhere; in a live chase or fight it needs a short hold (6.6, stray keys) | stage 1 | designed
 - torch | switch a torch on or off | a thing: torch | carries a torch (one of two coat things) | stage 1 | designed
 - coat | change the coat (dark coat on, outfits, a scarf up and hat down) | a thing: a coat, scarf, hat he holds | holds the garment; outfit changes where he keeps them | stage 1 | designed
 - lift | lift from or plant into a pocket or bag (one verb, G13, decision 12) | a person in a crowd, queue or caff; the one thing worth taking | beside or behind; felt by fixed limits | stage 2 | designed
@@ -51,14 +54,19 @@ Each line: id | verb | takes | needs | stage | status
 - dispose | get rid of (weapon down a drain, bag in the dock, wash blood, a body off the quay, into a boot, or buried in diggable ground) | a thing, a person down | the place in reach; privacy for washing | stage 1 | designed
 - strike | strike (jab tap, heavy hold; kick; the boot on a man down) | a person; a thing | in reach (about 1 m; slides 1 m in the wind-up) | stage 1 | designed
 - guard | guard and slip | none | in a fight | stage 1 | designed
+- counter | counter (a blow within 0.45 s of a good guard or slip) | a person | a guard or slip met a blow in the last 0.45 s | stage 1 | designed
+- pull | pull a blow (a third of the force: a lesson, sparring or a fright) | a person | guarding, and not within a counter's 0.45 s | stage 1 | designed
 - grab | grab (collar or arm), then shove, throw down, pin, disarm, choke from behind | a person | within 1 m; choke only from behind on an unaware or busy man | stage 1 | designed
 - yield | yield (hands up), beg | none | in a confrontation | stage 1 | designed
 - helpup | help up a downed man, or leave him | a person down | a man down | stage 1 | designed
+- finish | finish a man down (asked twice) | a man down | nobody else standing (CS-14) | stage 1 | designed
 - hold | hold a person (one night, no tying shown) | a person yielded or down | a place he can be kept | stage 2 | designed
 - weapon | draw and use a carried weapon (cosh, knife, bat, knuckleduster; a thing to hand) | a person; a weapon he carries or one in 1.5 m | carries it; it is a prop-listed thing | stage 1 | designed
-- shoot | draw, aim and fire a gun | a person; a place | holds a gun (late, rare: stage 3) | stage 3 | designed
+- shoot | draw, aim and fire a gun | a person; a place | holds a gun (late, rare: stage 3; the range lab from stage 1, 6.11.6) | stage 3 | designed
+- reload | reload a gun round by round | a gun; rounds of its kind he carries | holds a gun and rounds for it (G13 rule 5; stage 3; the range lab from stage 1, 6.11.6) | stage 3 | designed
 - street | use the street (shove into a wall, rail, bonnet; slam a car door; hold a door) | a person; a surface | a surface within reach | stage 2 | designed
 - drive | drive (and stop for a fare by landmark) | a vehicle he may open | in the driving seat | stage 1 | designed
+- lookbehind | look behind from the car (the rear window) | none | in a car | stage 1 | designed
 - getin | get in or out (driver or passenger; boot and load space to hide) | a vehicle; a seat | a car he may open, or forced | stage 1 | designed
 - boot | open or shut the boot; put in or take out | a vehicle's boot; a thing; a body | he has its key, or it is forced | stage 1 | designed
 - ride | ride as a passenger and skip the ride | a driver (Kevin, Terry, a crewman); a landmark | his driver present | stage 1 | designed

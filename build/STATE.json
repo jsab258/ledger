@@ -1,0 +1,986 @@
+{
+ "state": "running",
+ "steps": [
+  {
+   "id": "A1",
+   "title": "The start and the fixed step",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "A2",
+   "title": "Dead rules to zero",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "volume (trial), Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "A3",
+   "title": "The data spine",
+   "share": 1.3,
+   "planned_hours": [
+    0.7,
+    1.1
+   ],
+   "mark": "volume (trial), Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "A4a",
+   "title": "Quay Street from the map",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "A4",
+   "title": "Walking off the ferry",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "A5",
+   "title": "Talking to Sheila",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "A6",
+   "title": "Saving and loading",
+   "share": 1.3,
+   "planned_hours": [
+    0.7,
+    1.1
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B1",
+   "title": "The Labs menu and the walking lab",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B2",
+   "title": "The cab",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B3",
+   "title": "The driving yard",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B4",
+   "title": "The fight core",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B5",
+   "title": "The fight ring",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, scout, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B6",
+   "title": "Sight and sound",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B7",
+   "title": "The stealth yard",
+   "share": 1.3,
+   "planned_hours": [
+    0.7,
+    1.1
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B8",
+   "title": "The player's gun",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B8b",
+   "title": "Armed men and cover",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B8c",
+   "title": "Crews, flanks and the hunt",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "B9",
+   "title": "The labs page",
+   "share": 0.9,
+   "planned_hours": [
+    0.5,
+    0.8
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C1",
+   "title": "The crowd",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, scout, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C1b",
+   "title": "Bodies, faces and clothes",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C2",
+   "title": "Sheila's walk-round",
+   "share": 1.3,
+   "planned_hours": [
+    0.7,
+    1.1
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C2b",
+   "title": "The Hook's sound",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C2c",
+   "title": "The radio station",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C3",
+   "title": "The act menu",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C4",
+   "title": "The Ledger",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C5",
+   "title": "The grade and the light",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C6",
+   "title": "Wet streets and rain",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C7",
+   "title": "Night and air",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C7b",
+   "title": "The rest of the Hook and its traffic",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C8",
+   "title": "Fares by landmark",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C8b",
+   "title": "The radio set and the telephone",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C9",
+   "title": "The watch, the clocks and dusk",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C10",
+   "title": "Ron's ask",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C11",
+   "title": "The coat and the drawer",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C12",
+   "title": "One owner per fact",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C13",
+   "title": "The constable",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C14",
+   "title": "Chase and search",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C15",
+   "title": "Fail forward",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C16",
+   "title": "The yard, the lanes and the landing",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C17",
+   "title": "The debt book",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C18",
+   "title": "Fronting up",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C19",
+   "title": "It comes back",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C20",
+   "title": "The count and the wash",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C21",
+   "title": "Every act on suggested lines",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C22",
+   "title": "Every act by pad and typed",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C23",
+   "title": "The day shift",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C24",
+   "title": "Lee's \u00a315 three ways",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C25",
+   "title": "The first fight in the town",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C26",
+   "title": "The named witness",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C27",
+   "title": "Searching a downed man",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C28",
+   "title": "The town by hour and weather",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C29",
+   "title": "Happenings",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C30",
+   "title": "A side story",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C31",
+   "title": "Minding",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C32",
+   "title": "Hold-ups, light",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C33",
+   "title": "The quiet routes",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "C34",
+   "title": "The counter lift and the coat slot",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "D1",
+   "title": "The guards over every story",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "D2",
+   "title": "The first-hour bars",
+   "share": 1.2,
+   "planned_hours": [
+    0.7,
+    1.0
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  },
+  {
+   "id": "D3",
+   "title": "Replay and hand-off",
+   "share": 2.1,
+   "planned_hours": [
+    1.2,
+    1.8
+   ],
+   "mark": "volume, Fable or Opus",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0
+  }
+ ],
+ "gates": [
+  {
+   "n": 1,
+   "after": "B9",
+   "state": "not yet"
+  },
+  {
+   "n": 2,
+   "after": "C16",
+   "state": "not yet"
+  },
+  {
+   "n": 3,
+   "after": "C26",
+   "state": "not yet"
+  },
+  {
+   "n": 4,
+   "after": "C34",
+   "state": "not yet"
+  },
+  {
+   "n": 5,
+   "after": "D3",
+   "state": "not yet"
+  }
+ ],
+ "sessions": [],
+ "reviews": [],
+ "failure_events": [],
+ "progress": [],
+ "side_list": [],
+ "harness_due": [
+  {
+   "piece": "perturbations for second routes",
+   "before": "A4"
+  },
+  {
+   "piece": "keyframe capture and its rubric",
+   "before": "A2"
+  },
+  {
+   "piece": "mock-bot conformance test",
+   "before": "B9"
+  }
+ ],
+ "lab_notes": {},
+ "readings_used": [],
+ "unclean_stops": [],
+ "blocks_cleared": [],
+ "shares_sum": 100.0,
+ "launch": {
+  "at": "2026-12-07T20:06:51+01:00",
+  "by": "advisor, production/lane/build-plan/launch.sh",
+  "from_phase0": "70556e76ed2c36bb94cfaf75831fb46e7b9f5ce9",
+  "brought_up_from_lane": "2b39acb96af552cd147122bb3d94b98c3966ebb8",
+  "brought_up": [
+   "canon.md",
+   "RULINGS.md",
+   "production/lane/build-plan/BUILD-METHOD.md",
+   "production/lane/build-plan/STAGE-1-PROMPT.md",
+   "production/lane/build-plan/FINISH-1.md",
+   "production/lane/build-plan/COVERAGE-1.csv",
+   "production/lane/build-plan/STAGES.csv",
+   "production/lane/build-plan/LAUNCH-EXCLUDE.txt",
+   "production/lane/blueprint"
+  ],
+  "left_out": [
+   "production/lane/checkers/planted-r1.json",
+   "production/lane/checkers/planted-r2.json",
+   "tools/lane/checkers/test_hidden.py",
+   "build/PHASE0.json",
+   "production/lane/advisor/jobs/PHASE0-FINISH-1.md"
+  ],
+  "note": "BUILD-METHOD 4.6 launch: every step todo; the first firing opens A1."
+ },
+ "harness_frozen": {
+  "tree": "9e35ed41ce36857e6648292db984b045dd75ff8d",
+  "from": "70556e76ed2c36bb94cfaf75831fb46e7b9f5ce9",
+  "rule": "only a verifier amends harness/, with an audit line (4.12)"
+ }
+}

@@ -47,7 +47,7 @@ Act I, Monday to Sunday, 3.8 to 5.6 hours at the full clock (recomputed for the 
 
 ### 7.3 A week
 
-- How it works: Act I is Monday 15 October to Sunday, 3.8 to 5.6 hours (recomputed for the 48-minute day, his ruling of 24 Nov), the most scripted act. Five threads run through it: the outfit's claim (asks on nights one, three, five and seven), the warehouse fire, Mickey's real book behind the locked door, the street deciding who he is, and someone worth being honest for. Rent of 18 pounds falls on Friday; on Sunday Sheila asks which it is to be (wind it down, take it over, refuse to say). The bar is 7 of 8 panel players recommending the week, M1 stays 5 of 8.
+- How it works: Act I is Monday 15 October to Sunday, 3.8 to 5.6 hours (recomputed for the 48-minute day, his ruling of 24 Nov), the most scripted act. Five threads run through it: the outfit's claim (asks on nights one, three, five and seven), the warehouse fire, Mickey's real book behind the locked door, the street deciding who he is, and someone worth being honest for. Rent of 45 pounds falls on Friday, 18 of it short in week one (his decision 39; C-558); on Sunday Sheila asks which it is to be (wind it down, take it over, refuse to say). The bar is 7 of 8 panel players recommending the week, M1 stays 5 of 8.
 - Standard: At least 7 of 8 panel players recommend the week, the one who does not naming no reason from the top punished list. M1 milestone stays 5 of 8. Test: H: the week run and the panel
 - Source: PANEL-BAR-2026-11-21.md (as 7.2) (reference game). Designed in: PANEL-BAR-2026-11-21; GAME-DESCRIPTION-COPY-2 §30; DESIGN §16; DEFINITIONS CLK-06; his ruling of 24 Nov (RULINGS on wip, his decisions page)
 - Status: pending (a reference-game lead; measured only when STATUS.md marks it solid). Coverage row: 7.3. Conflicts settled: C-128, C-307.
@@ -369,7 +369,7 @@ How fast a game hour passes in real time.
 
 ### CLK-07 Weekly rhythms (rent, cooling, rival rungs)
 
-- How it works: Weekly rhythms hold in game days: rent of 18 pounds each Friday, two quiet game weeks to cool the dial and Ellis one step, a rival rung a week, talk cooling over 1 to 7 game days (48 real minutes to 5.6 real hours, (recomputed for the 48-minute day, his ruling of 24 Nov)). Act II's five weeks hold two dial falls and every rival's four climbs; rival climbs fire on states, not weeks.
+- How it works: Weekly rhythms hold in game days: rent of 45 pounds each Friday (in week one 18 short, the tin having found 27; his decision 39; C-558), two quiet game weeks to cool the dial and Ellis one step, a rival rung a week, talk cooling over 1 to 7 game days (48 real minutes to 5.6 real hours, (recomputed for the 48-minute day, his ruling of 24 Nov)). Act II's five weeks hold two dial falls and every rival's four climbs; rival climbs fire on states, not weeks.
 - Standard: see DEFINITIONS-2026-11-21.md, design pass 4 (run 5), the clock Test: B (bot) as written
 - Source: design pass 3; FIT-CHECK-2026-11-21.md (his ruling or canon). Designed in: DEFINITIONS design pass 4 CLK-07; design pass 3 CLK-07 and RT2-07; FIT-CHECK F26
 - Status: ruled (his ruling or canon). Coverage row: CLK-07. Conflicts settled: C-159, C-307.
@@ -557,7 +557,7 @@ Ten experience risks, each a measure in every stage's finish line, taken by the 
 
 ### OUT-09 Minimap, waypoints, markers
 
-- How it works: No minimap, waypoints or markers. The paper map (Comma) draws only the places he has been or been told of, and opening it stops Frank but not the town. Direction comes from landmarks, street name plates, door numbers, people asked the way, Pauline on the radio and a passenger's landmark lines; lost for 90 s, Frank's own line names the landmark once, and after 3 minutes the way is offered by the nearest of a person in sight, a voice from a lit window or doorway, Pauline on the radio in a car, else Frank's own line again at three and six minutes, by night as by day (7.18 rule 3).
+- How it works: No minimap, waypoints or markers. The paper map (bindings: the verb book) draws only the places he has been or been told of, and opening it stops Frank but not the town. Direction comes from landmarks, street name plates, door numbers, people asked the way, Pauline on the radio and a passenger's landmark lines; lost for 90 s, Frank's own line names the landmark once, and after 3 minutes the way is offered by the nearest of a person in sight, a voice from a lit window or doorway, Pauline on the radio in a car, else Frank's own line again at three and six minutes, by night as by day (7.18 rule 3).
 - Standard: - Test: S38 to S40 guards where they apply
 - Source: D12, D20, D37: no minimap; a paper map and street signs (left out by his ruling or canon). Designed in: RULINGS 'What the game is'; DESIGN-ADDENDUM §A9; GAME-DESCRIPTION-COPY-2 §3, §28
 - Status: out. Coverage row: OUT-09.

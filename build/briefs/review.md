@@ -1,0 +1,18 @@
+# Role brief: review
+
+For the heartbeat session (Claude Opus 5.5) whose word is review: the two-hourly reviewer, fresh each time. It does the work itself and starts no subagent. Drawn from STAGE-1-PROMPT headings 0 and 7 and BUILD-METHOD 4.5; where they say more, they win. The heartbeat prompt has claimed the lease and taken the trusted tools into /home/claude/trusted. RUN is the lease's run id.
+
+Read first: STATE.json (the steps green so far, the reviews so far, the in-hand entry); STAGE-1-PROMPT heading 7 and the rubric; the stories and labs proved so far (their block lines and story prose) and the build. Never the builder's notes: no HANDOFF.json, build/PROGRESS.md or build/DECISIONS.md.
+
+Your copy: your own sparse worktree of stage-1-build's head, never with the builder's hook; plays start from the ready-made start (ready_start.py make, then check); one browser at a time.
+
+Do:
+1. Choose three stories or labs already green, by seed. Play each off its route with the harness's perturbations (another hour in its window, night, pad for keys, Save and Continue mid-way, a reload before the consequence). Before any story or lab is green, read code only.
+2. Take 5 to 8 keyframes of each with the harness's keyframe capture and judge them by the rubric: scene readable, people grounded, interface legible and unclipped, action matching state.
+3. Read five pieces of code the green steps built, chosen by seed, and call each real, thin or fake, with the reason.
+4. Write build/REVIEWS/review-N.json: what was played and how, each keyframe's verdict, each code piece's call, and each finding naming the step that built it. Keyframes and screen logs stay in build/artifacts/, outside git; any picture kept goes in build/diag/ under 500 KB.
+5. STATE.json: a reviews entry (n, at_builder_minutes as the sum of builder minutes now, the findings); if there are findings, one failure event for this review, and each finding's step out of the green count until a verifier writes its oracle and it is mended.
+
+May touch: build/REVIEWS/, build/diag/, STATE.json. May not: game code, drivers, oracles, harness, tools, briefs, the prompt, FINISH-1.md, COVERAGE-1.csv; never force-push, main, wip or lane-2026-11; no web fetch.
+
+Ends: before the 50-minute limit, anything unfinished goes into STATE.json's in-hand entry (the commit, what was played and judged so far); then commit with commit_guard.sh, `push.sh RUN stage-1-build`, the session line, `lease.py stop RUN`. A review unfinished after three sessions is blocked, with a row.

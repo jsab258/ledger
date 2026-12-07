@@ -1,12 +1,12 @@
 {
- "about": "Every act Frank can take (item 10c, 1 Dec 2026). One row per verb. Built from the blueprint's designed acts; candidates marked. Law 8: Frank acts only through what he can do and say. Pad mapping is first values under 6.6's rebinding.",
+ "about": "Every act Frank can take (item 10c, 1 Dec 2026). One row per verb. Built from the blueprint's designed acts; candidates marked. Law 8: Frank acts only through what he can do and say. Each row's pad and keys, with the controls table below (one row a binding, by context), are the one home of every binding on both devices (6.6; the layout of CONTROLS-1, his yes of 7 Dec 2026): defaults, every one rebindable. ui-text.json's key table is built from the controls table by verbs/build_keys.py, and the data checker holds the two equal.",
  "verbs": [
   {
    "id": "walk",
    "verb": "walk, run, walk slowly, turn",
    "group": "body",
-   "pad": "left stick (light touch slow; click to run)",
-   "keys": "WASD, Shift run, Z slow",
+   "pad": "left stick (a light touch walks slowly); a left stick click toggles running",
+   "keys": "W A S D; Shift held runs; Z held walks slowly",
    "talk": "none (never by talk: typing never moves Frank)",
    "objects": "a place",
    "preconditions": "on foot, not held",
@@ -26,7 +26,7 @@
    "id": "crouch",
    "verb": "crouch",
    "group": "body",
-   "pad": "B (tap; toggle or hold in settings)",
+   "pad": "B (a tap; toggle or hold in settings); B does nothing else",
    "keys": "C",
    "talk": "none",
    "objects": "none",
@@ -89,8 +89,8 @@
    "id": "smoke",
    "verb": "smoke (light a cigarette)",
    "group": "body",
-   "pad": "D-pad down held",
-   "keys": "B held",
+   "pad": "D-pad down held; or the pick (LB tapped, then the act)",
+   "keys": "B held; or Tab, then its number",
    "talk": "none",
    "objects": "a thing: cigarettes and matches or lighter",
    "preconditions": "holds cigarettes; not driving fast",
@@ -110,8 +110,8 @@
    "id": "wait",
    "verb": "wait or sleep (let time pass; 'wait until' a known appointment; sleep is a skip, never a need)",
    "group": "body",
-   "pad": "hold D-pad down while sitting",
-   "keys": "hold B while sitting",
+   "pad": "hold D-pad down while sitting; or the pick (LB tapped, then the act)",
+   "keys": "hold B while sitting; or Tab, then its number",
    "talk": "'I'll wait' to a crewman is an order",
    "objects": "none",
    "preconditions": "not in a chase or fight; nobody about to act on him",
@@ -126,6 +126,27 @@
    "core": true,
    "status": "designed",
    "source": "1.1.7, 1.6.5, 7.11 (waiting and the sleep skip; found missing by the premise pass), 1.2.8 (no free skip)"
+  },
+  {
+   "id": "watch",
+   "verb": "look at the watch",
+   "group": "body",
+   "pad": "D-pad left (held, the torch)",
+   "keys": "T",
+   "talk": "asking the time is a question in talk",
+   "objects": "none (his watch)",
+   "preconditions": "always open",
+   "anim_family": "gesture set (raises the wrist)",
+   "clip": "authored one-body",
+   "cost": "cheap",
+   "feedback": "the hour shows for 2 s; there is no screen clock",
+   "deed": "none",
+   "facts": "none",
+   "seen": "anyone facing (a man looking at his watch)",
+   "stage": 1,
+   "core": false,
+   "status": "designed",
+   "source": "6.1.5; CONTROLS-PROPOSAL-2026-12-07 (KCD2's held D-pad torch beside it); CONTROLS-1 (7 Dec 2026, his yes 18:03)"
   },
   {
    "id": "hide",
@@ -173,8 +194,8 @@
    "id": "flee",
    "verb": "run off, back off",
    "group": "body",
-   "pad": "left stick away; B (back off) in a fight",
-   "keys": "S away; back-off key",
+   "pad": "left stick away; in a fight, left stick away while facing him backs off",
+   "keys": "S away; in a fight, S backs off facing him",
    "talk": "'Leave' ends talk and is always offered",
    "objects": "none",
    "preconditions": "always open",
@@ -194,8 +215,8 @@
    "id": "chase",
    "verb": "chase a runner, collar him",
    "group": "body",
-   "pad": "run after; X held within 1 m collars",
-   "keys": "run after; strike key held collars",
+   "pad": "run after; Y within 1 m collars (a grab)",
+   "keys": "run after; F within 1 m collars",
    "talk": "'Oi!' (manners) stops him 2 s",
    "objects": "a person",
    "preconditions": "within 1 m from behind for the collar",
@@ -212,11 +233,32 @@
    "source": "1.5.2"
   },
   {
+   "id": "pick",
+   "verb": "the pick (one menu for manners, speech in a fight, orders and every held act by a tap)",
+   "group": "manners",
+   "pad": "LB: held, it shows while held; tapped, it stays until a choice or B; a right-stick flick does an act on its ring (manners on foot; speech in a fight); D-pad up and down step its list and A gives the choice to the man or place faced; aiming, a tap puts speech on the list, the aim held still; driving, the right stick steps the list",
+   "keys": "Tab, held or tapped as on the pad; a mouse flick does a ring act; a number key gives a line of the list; Tab again or Backspace closes it",
+   "talk": "none (the acts it gives are their own rows)",
+   "objects": "the man or place faced",
+   "preconditions": "on foot, in a fight, aiming or driving; it lists only the acts that fit the moment",
+   "anim_family": "none (a menu; each act it gives has its own family)",
+   "clip": "none",
+   "cost": "none",
+   "feedback": "its ring and list shown; only acts that fit",
+   "deed": "none (each act it gives writes its own)",
+   "facts": "none",
+   "seen": "nobody (each act it gives is seen by its own row)",
+   "stage": 1,
+   "core": false,
+   "status": "designed (built with stage 1's manners and orders, which it carries; holds as taps reach every held act through it)",
+   "source": "CONTROLS-PROPOSAL-2026-12-07 (the pick; fixes 5 to 7); RDR2's hold-then-pick; AX-05; 1.4.7, 1.7.1, CS-10; CONTROLS-1 (7 Dec 2026, his yes 18:03)"
+  },
+  {
    "id": "manners",
    "verb": "nod, greet, hard look, shove, call ('Oi!')",
    "group": "manners",
-   "pad": "LB then right stick pick",
-   "keys": "M then mouse or keys pick",
+   "pad": "the pick (LB, held or tapped), then a right-stick flick on its ring",
+   "keys": "Tab, then a mouse flick",
    "talk": "the same five as written lines are small talk or threats in talk",
    "objects": "a person",
    "preconditions": "a person within reach of sight (shove: 1 m)",
@@ -236,7 +278,7 @@
    "id": "horn",
    "verb": "sound the horn",
    "group": "manners",
-   "pad": "press left stick while driving",
+   "pad": "left stick click while driving",
    "keys": "H",
    "talk": "none",
    "objects": "none (draws a person waiting within 15 m)",
@@ -257,8 +299,8 @@
    "id": "talk-ask",
    "verb": "question about a person, place, deed or thing; an ask for a thing or an act (a favour, an outing or walking out by 3.2.8, an appointment by 2b.12)",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight, on the pick's ring (as demand)",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -278,8 +320,8 @@
    "id": "talk-agree",
    "verb": "agree, yes",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -299,8 +341,8 @@
    "id": "talk-refuse",
    "verb": "refuse, no",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -320,8 +362,8 @@
    "id": "talk-offer",
    "verb": "offer money he carries, for a thing or an act",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight, on the pick's ring (as offer)",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -341,8 +383,8 @@
    "id": "talk-threaten",
    "verb": "threaten a deed against a person or thing, unless",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight, on the pick's ring (as threaten)",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -362,8 +404,8 @@
    "id": "talk-promise",
    "verb": "promise a deed by when",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -383,8 +425,8 @@
    "id": "talk-claim",
    "verb": "claim a person did a deed, is a role or relation, or a place or thing is a kind, state or someone's (true or invented; lie, bluff, rumour)",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types; in a fight, on the pick's ring (as bluff, name himself)",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type; in a fight, Tab, then a mouse flick",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -404,8 +446,8 @@
    "id": "talk-insult",
    "verb": "insult",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -425,8 +467,8 @@
    "id": "talk-smalltalk",
    "verb": "small talk",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "in a talk the lines and the act menu show at once: the D-pad moves, A says it or opens the act's builder, Y types",
+   "keys": "Tab for suggested lines and acts, arrows or the number keys to choose, Enter says; or type",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -446,8 +488,8 @@
    "id": "talk-leave",
    "verb": "leave (always offered; walking or driving off is the leave act)",
    "group": "talk",
-   "pad": "suggested lines shown at once; act menu entry opens the builder",
-   "keys": "Tab for suggested lines, or type",
+   "pad": "B steps back, then to Leave; or walk or drive away",
+   "keys": "Backspace on an empty box; or walk or drive away",
    "talk": "typed line read into this one act by RT-14",
    "objects": "a person present (plus the act's nouns: person, place, deed, thing Frank holds)",
    "preconditions": "in talk; 'fits the moment' by the same conditions a typed line is read",
@@ -488,8 +530,8 @@
    "id": "order",
    "verb": "order a man at his side (with me, wait here, watch that, fetch him, take this there, drive, lean on him)",
    "group": "talk",
-   "pad": "LB held then D-pad (digit), then target",
-   "keys": "digit key then target",
+   "pad": "the pick (LB): D-pad up and down step to the order, A gives it to the man or place faced; driving, the right stick steps it; in a fight, call his men on the pick's ring",
+   "keys": "Tab, then the order's number, given to the man or place faced",
    "talk": "said in talk ('Wait here') is the same order",
    "objects": "a crewman at his side; a target person, place or thing",
    "preconditions": "a man at his side (from S04 Ron)",
@@ -593,8 +635,8 @@
    "id": "force",
    "verb": "force (a door, a lock, a car, a safe, a drawer)",
    "group": "hands",
-   "pad": "A held with a tool or bare (kicks)",
-   "keys": "E held",
+   "pad": "A held with a tool or bare (kicks); a short pick where several held acts fit; or the pick (LB tapped, then the act)",
+   "keys": "E held; or Tab, then its number",
    "talk": "none",
    "objects": "an opening, a container, a vehicle",
    "preconditions": "a tool the kinds table names, or kicks for a door; about 6 s for a car",
@@ -614,8 +656,8 @@
    "id": "search",
    "verb": "search (a container, a room, a vehicle, a person down)",
    "group": "hands",
-   "pad": "A held at the container or the body",
-   "keys": "E held",
+   "pad": "A held at the container or the body; or the pick (LB tapped, then the act)",
+   "keys": "E held; or Tab, then its number",
    "talk": "none",
    "objects": "a container, a vehicle, a person down or held",
    "preconditions": "in reach; times by container (drawer 2 s, desk 4 s, wardrobe 5 s, person 4 s, constable's belt 6 s)",
@@ -656,8 +698,8 @@
    "id": "drop",
    "verb": "drop or put down (anywhere, down a drain, in the water)",
    "group": "hands",
-   "pad": "D-pad right then pick the thing",
-   "keys": "G then pick",
+   "pad": "D-pad right, then pick the thing; with a weapon drawn, put it away is offered first",
+   "keys": "X, then pick the thing (put a drawn weapon away offered first)",
    "talk": "none",
    "objects": "a thing he holds; a place (floor, drain, the dock)",
    "preconditions": "holds it",
@@ -719,8 +761,8 @@
    "id": "drag",
    "verb": "drag a person down",
    "group": "hands",
-   "pad": "A held on a man down, then move",
-   "keys": "E held",
+   "pad": "A held on a man down, then move; or the pick (LB tapped, then the act)",
+   "keys": "E held; or Tab, then its number",
    "talk": "none",
    "objects": "a person down or out",
    "preconditions": "a man down, out or dead",
@@ -782,8 +824,8 @@
    "id": "read",
    "verb": "read a letter, a paper, a timetable, the Ledger",
    "group": "hands",
-   "pad": "D-pad up (Ledger); A on a paper",
-   "keys": "Full stop (reading), E",
+   "pad": "D-pad up opens the Ledger (Frank's reading is in it); A on a paper",
+   "keys": "L the Ledger, Full stop the reading; E on a paper",
    "talk": "none",
    "objects": "a thing with text; the Ledger",
    "preconditions": "holds or faces the paper",
@@ -800,11 +842,32 @@
    "source": "6.10, 6.2"
   },
   {
+   "id": "map",
+   "verb": "look at the paper map",
+   "group": "hands",
+   "pad": "View (the touchpad or Create on a DualSense)",
+   "keys": "M",
+   "talk": "asking the way is a question in talk (6.9)",
+   "objects": "the paper map",
+   "preconditions": "anywhere; in a live chase or fight it needs a short hold (6.6, stray keys)",
+   "anim_family": "read set (map held)",
+   "clip": "authored one-body",
+   "cost": "cheap",
+   "feedback": "a drawn map of the places he has been or been told of; it stops Frank and pauses nothing (6.3)",
+   "deed": "none",
+   "facts": "none",
+   "seen": "anyone with sight (a man reading a map)",
+   "stage": 1,
+   "core": false,
+   "status": "designed",
+   "source": "6.3; CONTROLS-PROPOSAL-2026-12-07 (GTA VI, KCD2); CONTROLS-1 (7 Dec 2026, his yes 18:03)"
+  },
+  {
    "id": "torch",
    "verb": "switch a torch on or off",
    "group": "hands",
-   "pad": "D-pad left",
-   "keys": "I",
+   "pad": "D-pad left held; or the pick (LB tapped, then the act)",
+   "keys": "V",
    "talk": "none",
    "objects": "a thing: torch",
    "preconditions": "carries a torch (one of two coat things)",
@@ -824,8 +887,8 @@
    "id": "coat",
    "verb": "change the coat (dark coat on, outfits, a scarf up and hat down)",
    "group": "hands",
-   "pad": "A held at the peg or wardrobe where the coat hangs; a held scarf or hat by the D-pad right pick",
-   "keys": "one key at the office",
+   "pad": "A held at the peg or wardrobe where the coat hangs, or the pick; a scarf or hat in hand by the D-pad right pick",
+   "keys": "E held at the peg or wardrobe; a scarf or hat by X, then pick",
    "talk": "none",
    "objects": "a thing: a coat, scarf, hat he holds",
    "preconditions": "holds the garment; outfit changes where he keeps them",
@@ -845,8 +908,8 @@
    "id": "lift",
    "verb": "lift from or plant into a pocket or bag (one verb, G13, decision 12)",
    "group": "hands",
-   "pad": "A held 2 s beside or behind",
-   "keys": "E held",
+   "pad": "A held 2 s beside or behind; or the pick (LB tapped, then the act)",
+   "keys": "E held; or Tab, then its number",
    "talk": "none",
    "objects": "a person in a crowd, queue or caff; the one thing worth taking",
    "preconditions": "beside or behind; felt by fixed limits",
@@ -867,7 +930,7 @@
    "verb": "break by hand (a window, windscreen, lamp, sign, bulb)",
    "group": "hands",
    "pad": "X at the thing",
-   "keys": "strike key at the thing",
+   "keys": "left mouse at the thing",
    "talk": "none",
    "objects": "a thing or a surface",
    "preconditions": "in reach; a thing to strike with or bare",
@@ -950,8 +1013,8 @@
    "id": "throw",
    "verb": "throw a thing (a stone to draw a watcher; a thing at a man)",
    "group": "hands",
-   "pad": "RT with a thing in hand, aimed like a blow",
-   "keys": "right mouse with a thing in hand",
+   "pad": "with a thing in hand (never a gun): LT held aims, RT throws",
+   "keys": "G with a thing in hand (never a gun)",
    "talk": "none",
    "objects": "a thing; a place or a person",
    "preconditions": "holds a throwable thing",
@@ -992,8 +1055,8 @@
    "id": "strike",
    "verb": "strike (jab tap, heavy hold; kick; the boot on a man down)",
    "group": "fight",
-   "pad": "X tap or hold; X with stick down kicks",
-   "keys": "left mouse tap or hold",
+   "pad": "X: tap a jab, hold a heavy; RT a heavy without the hold (hands empty); RT with the left stick back kicks (the boot on a man down); the man faced is struck, and the left stick at the press gives the height (back the body, toward his weapon side the arm, else the head)",
+   "keys": "left mouse: tap a jab, hold a heavy; middle mouse a heavy without the hold; S with middle mouse kicks; W A S D at the press give the height",
    "talk": "none",
    "objects": "a person; a thing",
    "preconditions": "in reach (about 1 m; slides 1 m in the wind-up)",
@@ -1013,8 +1076,8 @@
    "id": "guard",
    "verb": "guard and slip",
    "group": "fight",
-   "pad": "RB held; RB plus direction slips",
-   "keys": "right mouse held",
+   "pad": "RB held; RB and a direction tap slips",
+   "keys": "right mouse held; Space and a direction slips",
    "talk": "none",
    "objects": "none",
    "preconditions": "in a fight",
@@ -1031,11 +1094,53 @@
    "source": "1.3.2"
   },
   {
+   "id": "counter",
+   "verb": "counter (a blow within 0.45 s of a good guard or slip)",
+   "group": "fight",
+   "pad": "X within 0.45 s of a guard or slip; in that window the counter wins, guarding or not",
+   "keys": "left mouse within 0.45 s of a guard or slip",
+   "talk": "none",
+   "objects": "a person",
+   "preconditions": "a guard or slip met a blow in the last 0.45 s",
+   "anim_family": "fight set",
+   "clip": "authored fight set; motion warping",
+   "cost": "expensive",
+   "feedback": "0.6 of the wind-up, half again the force, hard to defend",
+   "deed": "blow (rung 5)",
+   "facts": "injury by the body rule",
+   "seen": "as strike",
+   "stage": 1,
+   "core": false,
+   "status": "designed",
+   "source": "CS-02, 1.3.2; KCD2's riposte; CONTROLS-1 (7 Dec 2026, his yes 18:03)"
+  },
+  {
+   "id": "pull",
+   "verb": "pull a blow (a third of the force: a lesson, sparring or a fright)",
+   "group": "fight",
+   "pad": "X with RB held, outside the counter window",
+   "keys": "left mouse with right mouse held, outside the counter window",
+   "talk": "none",
+   "objects": "a person",
+   "preconditions": "guarding, and not within a counter's 0.45 s",
+   "anim_family": "fight set",
+   "clip": "authored fight set; motion warping",
+   "cost": "expensive",
+   "feedback": "a third of the force; no knock-out past a count",
+   "deed": "blow (rung 5), pulled",
+   "facts": "injury by the body rule, at a third",
+   "seen": "as strike",
+   "stage": 1,
+   "core": false,
+   "status": "designed",
+   "source": "CS-02, 1.3.1; CONTROLS-1 (7 Dec 2026, his yes 18:03)"
+  },
+  {
    "id": "grab",
    "verb": "grab (collar or arm), then shove, throw down, pin, disarm, choke from behind",
    "group": "fight",
-   "pad": "Y; from a grab Y again and a direction",
-   "keys": "F",
+   "pad": "Y; from a grab, Y and a direction (shove, throw down, pin, disarm, choke)",
+   "keys": "F; from a grab, F and a direction",
    "talk": "a collar grab in calm talk keeps the talk going with him held",
    "objects": "a person",
    "preconditions": "within 1 m; choke only from behind on an unaware or busy man",
@@ -1055,8 +1160,8 @@
    "id": "yield",
    "verb": "yield (hands up), beg",
    "group": "fight",
-   "pad": "hold B in a fight",
-   "keys": "hold back-off key",
+   "pad": "in a fight, the pick (LB), then a right-stick flick on its ring: yield, or beg",
+   "keys": "Tab, then a mouse flick",
    "talk": "'All right, all right' in talk is the same",
    "objects": "none",
    "preconditions": "in a confrontation",
@@ -1094,6 +1199,27 @@
    "source": "1.3.9, CS-08"
   },
   {
+   "id": "finish",
+   "verb": "finish a man down (asked twice)",
+   "group": "fight",
+   "pad": "with nobody else standing, X or the kick (RT with the left stick back) held 2 s, or the pick; asked twice",
+   "keys": "left mouse, or S with middle mouse, held 2 s; or Tab, then its number; asked twice",
+   "talk": "none",
+   "objects": "a man down",
+   "preconditions": "nobody else standing (CS-14)",
+   "anim_family": "fight set (the blow on a man down)",
+   "clip": "authored fight set",
+   "cost": "expensive",
+   "feedback": "the second ask names the cue ('He's not moving. Again?'); fully animated, no cut-away, gore light",
+   "deed": "blow on a man down (manner label); a killing if it kills",
+   "facts": "injury by the body rule",
+   "seen": "as strike",
+   "stage": 1,
+   "core": false,
+   "status": "designed",
+   "source": "CS-14, RT2-11; CONTROLS-1 (7 Dec 2026, his yes 18:03)"
+  },
+  {
    "id": "hold",
    "verb": "hold a person (one night, no tying shown)",
    "group": "fight",
@@ -1118,8 +1244,8 @@
    "id": "weapon",
    "verb": "draw and use a carried weapon (cosh, knife, bat, knuckleduster; a thing to hand)",
    "group": "fight",
-   "pad": "LT held draws; X strikes with it",
-   "keys": "semicolon held draws",
+   "pad": "LT draws (hands empty; which weapon, by the D-pad right pick); X swings, held or RT thrusts (the stick back, low); D-pad right puts it away (offered first)",
+   "keys": "Q draws; left mouse swings, held or middle mouse thrusts; Q again, or X then pick, puts it away",
    "talk": "shown as a threat in talk",
    "objects": "a person; a weapon he carries or one in 1.5 m",
    "preconditions": "carries it; it is a prop-listed thing",
@@ -1139,29 +1265,50 @@
    "id": "shoot",
    "verb": "draw, aim and fire a gun",
    "group": "fight",
-   "pad": "LT held aims; RT fires",
-   "keys": "semicolon held; left mouse",
+   "pad": "LT draws; LT held aims; let go, the gun stays out held low, shown (a short press shows without aiming); RT fires only while aiming (both at once, RT up to 0.1 s before LT, a snap shot); not aiming, RT reloads (the reload row); X strikes with it as a cosh; D-pad right puts it away",
+   "keys": "Q draws; right mouse held aims; let go, shown; left mouse fires only while aiming, otherwise strikes with it as a cosh; R reloads; Q again puts it away",
    "talk": "none",
    "objects": "a person; a place",
-   "preconditions": "holds a gun (late, rare: stage 3)",
+   "preconditions": "holds a gun (late, rare: stage 3; the range lab from stage 1, 6.11.6)",
    "anim_family": "aim set from one shoulder",
    "clip": "authored",
    "cost": "expensive",
-   "feedback": "a shot by place",
-   "deed": "weapon used; killing",
+   "feedback": "the gun shown, held low; or a shot by place",
+   "deed": "gun shown (rung 6); weapon used (rung 7); killing",
    "facts": "the gun's history",
-   "seen": "by a shot's reach",
+   "seen": "anyone with sight when shown; a shot by its bands (CS-45)",
    "stage": 3,
    "core": false,
    "status": "designed",
-   "source": "1.3.10, RT-10"
+   "source": "1.3.10, RT-10, CS-46; GUN-CLOSE-1 (7 Dec 2026: the short press shows)"
+  },
+  {
+   "id": "reload",
+   "verb": "reload a gun round by round",
+   "group": "fight",
+   "pad": "RT pressed, not aiming, with a gun in hand (each press a round; stoppable)",
+   "keys": "R",
+   "talk": "none",
+   "objects": "a gun; rounds of its kind he carries",
+   "preconditions": "holds a gun and rounds for it (G13 rule 5; stage 3; the range lab from stage 1, 6.11.6)",
+   "anim_family": "aim set (reload by round)",
+   "clip": "authored",
+   "cost": "medium",
+   "feedback": "the cylinder showing spent and live; spent cases fall at his feet; the sawn-off breaks and takes two",
+   "deed": "none",
+   "facts": "the counts in the gun and the box (G13 rule 5)",
+   "seen": "anyone with sight (a gun shown)",
+   "stage": 3,
+   "core": false,
+   "status": "designed",
+   "source": "CS-46, G13 rule 5; TLOU2's press, R in GTA V and RDR2; the shoot row's hand-over; CONTROLS-1 (7 Dec 2026, his yes 18:03)"
   },
   {
    "id": "street",
    "verb": "use the street (shove into a wall, rail, bonnet; slam a car door; hold a door)",
    "group": "fight",
-   "pad": "from a grab, a direction toward the surface",
-   "keys": "F then direction",
+   "pad": "from a grab, Y and a direction toward the surface",
+   "keys": "F and a direction toward the surface",
    "talk": "none",
    "objects": "a person; a surface",
    "preconditions": "a surface within reach",
@@ -1181,8 +1328,8 @@
    "id": "drive",
    "verb": "drive (and stop for a fare by landmark)",
    "group": "vehicle",
-   "pad": "left stick steer, RT drive, LT brake, B handbrake",
-   "keys": "WASD, Space handbrake",
+   "pad": "left stick steers, RT drives, LT brakes, B handbrake",
+   "keys": "W A S D, Space handbrake",
    "talk": "fares tell the way in talk",
    "objects": "a vehicle he may open",
    "preconditions": "in the driving seat",
@@ -1199,11 +1346,32 @@
    "source": "1.2.1 to 1.2.7"
   },
   {
+   "id": "lookbehind",
+   "verb": "look behind from the car (the rear window)",
+   "group": "vehicle",
+   "pad": "right stick click while driving, a toggle",
+   "keys": "C held",
+   "talk": "none",
+   "objects": "none",
+   "preconditions": "in a car",
+   "anim_family": "none (the camera)",
+   "clip": "none",
+   "cost": "none",
+   "feedback": "the camera turns to the rear window for the car in the mirror",
+   "deed": "none",
+   "facts": "a car behind him seen (a tail)",
+   "seen": "nobody",
+   "stage": 1,
+   "core": false,
+   "status": "designed",
+   "source": "1.2.2, 1.2.6; GTA IV, V and VI; CONTROLS-1 (7 Dec 2026, his yes 18:03)"
+  },
+  {
    "id": "getin",
    "verb": "get in or out (driver or passenger; boot and load space to hide)",
    "group": "vehicle",
-   "pad": "A at the door",
-   "keys": "E at the door",
+   "pad": "A at the door; Y gets out",
+   "keys": "E at the door; F gets out",
    "talk": "'Get in' to a passenger is an ask",
    "objects": "a vehicle; a seat",
    "preconditions": "a car he may open, or forced",
@@ -1349,7 +1517,7 @@
    "id": "show",
    "verb": "show a thing or paper to a person (a warrant card, a photograph, a letter, goods, a weapon as menace)",
    "group": "hands",
-   "pad": "act menu 'Show him [thing]'; or A held beside a person",
+   "pad": "the act menu in talk only: 'Show him [thing]'",
    "keys": "as pad",
    "talk": "claim act with a thing as proof; typed 'look at this'",
    "objects": "a person; a thing he carries",
@@ -1363,8 +1531,1225 @@
    "seen": "anyone with sight",
    "stage": 2,
    "core": false,
-   "status": "candidate (C02)",
+   "status": "candidate (C02); a gun is shown by the shoot row's short press of LT instead (GUN-CLOSE-1, 7 Dec 2026)",
    "source": "RT-14 claim (papers if he asks), 1.3.6 menace shown"
   }
- ]
+ ],
+ "controls": {
+  "about": "Every binding, one row each, by context: the layout of CONTROLS-PROPOSAL-2026-12-07 as revised, approved by him on 7 Dec 2026 18:03 ('Controls ok'; use on A / Cross, grab on Y / Triangle). Defaults only: every act rebindable, every hold toggleable. A hold that shares its button with a tap act is reached with holds as taps through the pick (tap_route), so no press does two acts. verbs names the verb rows each binding reaches; every verb row is reached on both devices. ui-text.json's key table is built from these rows by verbs/build_keys.py.",
+  "contexts": {
+   "foot": "walking in the town or a room",
+   "fight": "in a fight",
+   "in_hand": "something in hand: a weapon drawn, a gun, or a thing to throw",
+   "pick": "the pick shown",
+   "car": "driving",
+   "talk": "in a talk",
+   "ledger": "Ledger open",
+   "map": "paper map open",
+   "menu": "any menu",
+   "all": "always; Esc pauses everywhere"
+  },
+  "rows": [
+   {
+    "id": "key.move",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Walk; a light touch walks slowly",
+    "keys": "W A S D (or the arrow keys)",
+    "pad": "left stick",
+    "hold": false,
+    "toggle_alternative": false,
+    "hint_names": [
+     "Move"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "walk",
+     "follow",
+     "hide",
+     "flee",
+     "chase"
+    ],
+    "src": "verb book (CONTROLS-1): on foot"
+   },
+   {
+    "id": "key.slow_walk",
+    "context": "foot",
+    "act": "Walk slowly",
+    "keys": "Z (held)",
+    "pad": "left stick, a light touch",
+    "hold": true,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "verbs": [
+     "walk"
+    ],
+    "src": "verb book (CONTROLS-1): on foot"
+   },
+   {
+    "id": "key.run",
+    "context": "foot",
+    "act": "Run (on the pad a click toggles it)",
+    "keys": "Shift (held)",
+    "pad": "left stick click (LS / L3), a toggle",
+    "hold": true,
+    "toggle_alternative": true,
+    "hint_names": [
+     "Run"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "walk",
+     "flee",
+     "chase"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; GTA VI, KCD2"
+   },
+   {
+    "id": "key.look",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Look round (the camera)",
+    "keys": "mouse",
+    "pad": "right stick",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): on foot"
+   },
+   {
+    "id": "key.recentre",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Re-centre the camera",
+    "keys": "H",
+    "pad": "right stick click (RS / R3)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): on foot; his ruling of 24 Nov (re-centre in)"
+   },
+   {
+    "id": "key.use",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Use: doors, things, people (talk), get in, vault, help up, or carry a man who is out; a thing to hand picked up",
+    "keys": "E",
+    "pad": "A",
+    "hold": false,
+    "toggle_alternative": false,
+    "hint_names": [
+     "Talk"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "vault",
+     "use",
+     "lock",
+     "take",
+     "put",
+     "carry",
+     "give",
+     "buy",
+     "read",
+     "burn",
+     "mark",
+     "thingact",
+     "dispose",
+     "helpup",
+     "hold",
+     "getin",
+     "boot",
+     "ride",
+     "enter",
+     "write",
+     "knock",
+     "give-thing",
+     "ring",
+     "board"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; KCD2"
+   },
+   {
+    "id": "key.use_hold",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Use, held: the one slower act (force, search, drag, lift, the coat at its peg); a short pick where several fit",
+    "keys": "E (held)",
+    "pad": "A (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "hint_names": [
+     "Search",
+     "Coat"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "force",
+     "search",
+     "drag",
+     "lift",
+     "coat"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; fix 2"
+   },
+   {
+    "id": "key.crouch",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Crouch (a tap; toggle or hold in settings)",
+    "keys": "C",
+    "pad": "B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "crouch",
+     "hide"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; GTA VI, TLOU2; C in KCD2"
+   },
+   {
+    "id": "key.grab",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Grab: collar or arm (a runner within 1 m)",
+    "keys": "F",
+    "pad": "Y",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "grab",
+     "chase"
+    ],
+    "src": "verb book (CONTROLS-1): on foot and fist fight; RDR2; fix 3"
+   },
+   {
+    "id": "key.strike",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Strike: a jab; at a thing, break it",
+    "keys": "left mouse",
+    "pad": "X",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "strike",
+     "break"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; Sleeping Dogs"
+   },
+   {
+    "id": "key.strike_heavy",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Strike, held: a heavy blow",
+    "keys": "left mouse (held)",
+    "pad": "X (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "RT (keys middle mouse): the heavy without the hold",
+    "rebindable": true,
+    "verbs": [
+     "strike"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight"
+   },
+   {
+    "id": "key.weapon_draw",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Draw the weapon or gun picked in the hands pick (it cannot be undrawn unseen)",
+    "keys": "Q",
+    "pad": "LT, hands empty",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "weapon",
+     "shoot"
+    ],
+    "src": "verb book (CONTROLS-1): weapon and gun; holster key (RDR2, GTA VI)"
+   },
+   {
+    "id": "key.hands",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "Hands: drop a thing, put a weapon away (offered first), pick what LT draws, scarf, hat; then pick",
+    "keys": "X, then pick",
+    "pad": "D-pad right, then pick",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "drop",
+     "weapon",
+     "shoot",
+     "coat"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; KCD2, RDR2 items"
+   },
+   {
+    "id": "key.pick",
+    "context": "foot",
+    "contexts": [
+     "foot",
+     "fight"
+    ],
+    "act": "The pick: held, it shows while held; tapped, it stays until a choice or B",
+    "keys": "Tab",
+    "pad": "LB",
+    "hold": false,
+    "toggle_alternative": true,
+    "hint_names": [
+     "Manners"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "pick",
+     "manners",
+     "order",
+     "talk-threaten",
+     "talk-ask",
+     "talk-offer",
+     "talk-claim",
+     "yield",
+     "force",
+     "search",
+     "drag",
+     "lift",
+     "coat",
+     "smoke",
+     "wait",
+     "torch",
+     "finish"
+    ],
+    "src": "verb book (CONTROLS-1): the pick; RDR2"
+   },
+   {
+    "id": "key.ledger",
+    "context": "foot",
+    "act": "The Ledger",
+    "keys": "L",
+    "pad": "D-pad up",
+    "hold": false,
+    "toggle_alternative": false,
+    "hint_names": [
+     "Ledger"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "read"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; GTA's phone"
+   },
+   {
+    "id": "key.reading",
+    "context": "foot",
+    "act": "Frank's reading",
+    "keys": "Full stop",
+    "pad": "in the Ledger (D-pad up opens it)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "read"
+    ],
+    "src": "verb book (CONTROLS-1): on foot (6.2.5)"
+   },
+   {
+    "id": "key.sit",
+    "context": "foot",
+    "act": "Sit, lean or stand about",
+    "keys": "B",
+    "pad": "D-pad down",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "sit"
+    ],
+    "src": "verb book (CONTROLS-1): on foot"
+   },
+   {
+    "id": "key.smoke",
+    "context": "foot",
+    "act": "Smoke (light a cigarette)",
+    "keys": "B (held)",
+    "pad": "D-pad down (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "rebindable": true,
+    "verbs": [
+     "smoke"
+    ],
+    "src": "verb book (CONTROLS-1): on foot"
+   },
+   {
+    "id": "key.wait",
+    "context": "foot",
+    "act": "Wait, sitting (it offers 'wait until' the times that matter)",
+    "keys": "B (held, sitting)",
+    "pad": "D-pad down (held, sitting)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "hint_names": [
+     "Wait"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "wait"
+    ],
+    "src": "verb book (CONTROLS-1): on foot (7.11)"
+   },
+   {
+    "id": "key.watch",
+    "context": "foot",
+    "act": "Look at the watch",
+    "keys": "T",
+    "pad": "D-pad left",
+    "hold": false,
+    "toggle_alternative": false,
+    "hint_names": [
+     "Watch"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "watch"
+    ],
+    "src": "verb book (CONTROLS-1): on foot (6.1.5)"
+   },
+   {
+    "id": "key.torch",
+    "context": "foot",
+    "act": "Torch on or off",
+    "keys": "V",
+    "pad": "D-pad left (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "rebindable": true,
+    "verbs": [
+     "torch"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; KCD2's held D-pad torch"
+   },
+   {
+    "id": "key.map",
+    "context": "foot",
+    "act": "The paper map",
+    "keys": "M",
+    "pad": "View (the touchpad or Create on a DualSense)",
+    "hold": false,
+    "toggle_alternative": false,
+    "hint_names": [
+     "Map"
+    ],
+    "rebindable": true,
+    "verbs": [
+     "map"
+    ],
+    "src": "verb book (CONTROLS-1): on foot; GTA VI, KCD2"
+   },
+   {
+    "id": "key.report_line",
+    "context": "foot",
+    "act": "Report a line",
+    "keys": "F9 (also in the pause menu)",
+    "pad": "(from the pause menu)",
+    "hold": false,
+    "toggle_alternative": false,
+    "chosen": true,
+    "chosen_note": "not in the controls proposal; kept as chosen on 24 Nov",
+    "rebindable": true,
+    "verbs": [],
+    "src": "3.6.7 (a key or the pause menu)"
+   },
+   {
+    "id": "key.fight_heavy",
+    "context": "fight",
+    "act": "A heavy without the hold (hands empty)",
+    "keys": "middle mouse",
+    "pad": "RT, hands empty",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "strike"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; GTA V's R2 (keys none)"
+   },
+   {
+    "id": "key.fight_kick",
+    "context": "fight",
+    "act": "Kick; on a man down, the boot",
+    "keys": "S and middle mouse",
+    "pad": "RT with the left stick back",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "strike"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; fix 4"
+   },
+   {
+    "id": "key.fight_height",
+    "context": "fight",
+    "act": "Height at the press (the man faced is struck): back the body, toward his weapon side the arm, else the head",
+    "keys": "W A S D at the press",
+    "pad": "left stick at the press",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "strike",
+     "weapon"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; fix 4"
+   },
+   {
+    "id": "key.fight_guard",
+    "context": "fight",
+    "act": "Guard",
+    "keys": "right mouse (held)",
+    "pad": "RB (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "verbs": [
+     "guard"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; Yakuza, KCD2"
+   },
+   {
+    "id": "key.fight_slip",
+    "context": "fight",
+    "act": "Slip",
+    "keys": "Space and a direction",
+    "pad": "RB and a direction tap",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "guard"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; KCD2, GTA V dodge"
+   },
+   {
+    "id": "key.fight_counter",
+    "context": "fight",
+    "act": "Counter: a strike within 0.45 s of a guard or slip; in that window the counter wins, guarding or not",
+    "keys": "left mouse within 0.45 s of a guard",
+    "pad": "X within 0.45 s of a guard",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "counter"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; KCD2's riposte; fix 10"
+   },
+   {
+    "id": "key.fight_pull",
+    "context": "fight",
+    "act": "Pull a blow: a strike while guarding, outside the counter window",
+    "keys": "left mouse with right mouse held",
+    "pad": "X with RB held",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "pull"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; CS-02; fix 10"
+   },
+   {
+    "id": "key.fight_from_grab",
+    "context": "fight",
+    "act": "From a grab: shove, throw down, pin, disarm, choke, the street",
+    "keys": "F and a direction",
+    "pad": "Y and a direction",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "grab",
+     "street"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; RDR2"
+   },
+   {
+    "id": "key.fight_back_off",
+    "context": "fight",
+    "act": "Back off, facing him",
+    "keys": "S",
+    "pad": "left stick away, facing him",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "flee"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; fix 6"
+   },
+   {
+    "id": "key.fight_finish",
+    "context": "fight",
+    "act": "Finish a man down (asked twice): strike or kick held 2 s",
+    "keys": "left mouse, or S and middle mouse, held 2 s",
+    "pad": "X, or RT with the left stick back, held 2 s",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the pick: LB tapped (keys Tab), then the act",
+    "rebindable": true,
+    "verbs": [
+     "finish"
+    ],
+    "src": "verb book (CONTROLS-1): fist fight; CS-14"
+   },
+   {
+    "id": "key.aim",
+    "context": "in_hand",
+    "act": "Aim what is in hand: a gun to fire, else a throw; let go, a gun stays out held low, shown (a short press shows it)",
+    "keys": "right mouse (held), a gun in hand",
+    "pad": "LT (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "verbs": [
+     "shoot",
+     "throw"
+    ],
+    "src": "verb book (CONTROLS-1): weapon and gun; all six references"
+   },
+   {
+    "id": "key.fire",
+    "context": "in_hand",
+    "act": "Fire (RT up to 0.1 s before LT is a snap shot)",
+    "keys": "left mouse, aiming",
+    "pad": "RT, aiming a gun",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "shoot"
+    ],
+    "src": "verb book (CONTROLS-1): weapon and gun; RDR2, GTA"
+   },
+   {
+    "id": "key.throw",
+    "context": "in_hand",
+    "act": "Throw the thing in hand (never a gun)",
+    "keys": "G",
+    "pad": "RT, aiming a thing",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "throw"
+    ],
+    "src": "verb book (CONTROLS-1): on foot (fix 1); G: KCD2, GTA V"
+   },
+   {
+    "id": "key.swing",
+    "context": "in_hand",
+    "act": "Swing the weapon in hand; a gun coshes",
+    "keys": "left mouse, not aiming",
+    "pad": "X",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "weapon",
+     "shoot"
+    ],
+    "src": "verb book (CONTROLS-1): weapon and gun; CS-06"
+   },
+   {
+    "id": "key.thrust",
+    "context": "in_hand",
+    "act": "Thrust with the weapon in hand (the stick back: low)",
+    "keys": "middle mouse, or left mouse held",
+    "pad": "RT, not aiming, a weapon in hand; or X held",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "weapon"
+    ],
+    "src": "verb book (CONTROLS-1): weapon and gun; CS-02; fix 1"
+   },
+   {
+    "id": "key.reload",
+    "context": "in_hand",
+    "act": "Reload a round (each press a round; stoppable)",
+    "keys": "R",
+    "pad": "RT, not aiming, a gun in hand",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "reload"
+    ],
+    "src": "verb book (CONTROLS-1): weapon and gun; TLOU2's press; R in GTA V, RDR2"
+   },
+   {
+    "id": "key.put_away",
+    "context": "in_hand",
+    "act": "Put the weapon or gun away",
+    "keys": "Q again, or X then pick",
+    "pad": "D-pad right, then pick (put away offered first)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "weapon",
+     "shoot"
+    ],
+    "src": "verb book (CONTROLS-1): weapon and gun"
+   },
+   {
+    "id": "key.speak_aiming",
+    "context": "in_hand",
+    "act": "Aiming: speech on the pick's list, the aim held still (a hold-up)",
+    "keys": "Tab, then a number",
+    "pad": "LB tapped, then D-pad up and down, A says",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "talk-threaten",
+     "talk-ask",
+     "talk-offer",
+     "talk-claim",
+     "order"
+    ],
+    "src": "verb book (CONTROLS-1): the pick; fix 7"
+   },
+   {
+    "id": "key.pick_ring",
+    "context": "pick",
+    "act": "An act on the ring: manners on foot (nod, greet, hard look, shove, 'Oi!'); in a fight, speech (threaten, demand, offer, bluff, name himself, call his men, yield, beg)",
+    "keys": "a mouse flick",
+    "pad": "a right-stick flick",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "manners",
+     "yield",
+     "talk-threaten",
+     "talk-ask",
+     "talk-offer",
+     "talk-claim",
+     "order"
+    ],
+    "src": "verb book (CONTROLS-1): the pick"
+   },
+   {
+    "id": "key.pick_list",
+    "context": "pick",
+    "act": "Step the list and give the choice to the man or place faced: held acts that fit, finishing a man down (asked twice), orders",
+    "keys": "a number key",
+    "pad": "D-pad up and down, then A",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "order",
+     "force",
+     "search",
+     "drag",
+     "lift",
+     "coat",
+     "smoke",
+     "wait",
+     "torch",
+     "finish"
+    ],
+    "src": "verb book (CONTROLS-1): the pick; fixes 5 and 6"
+   },
+   {
+    "id": "key.pick_close",
+    "context": "pick",
+    "act": "Close the pick",
+    "keys": "Tab again, or Backspace",
+    "pad": "B",
+    "hold": false,
+    "toggle_alternative": false,
+    "chosen": true,
+    "chosen_note": "the proposal gives B on the pad; the keys are chosen to match Back elsewhere (Backspace) and the opening key",
+    "rebindable": true,
+    "verbs": [
+     "pick"
+    ],
+    "src": "verb book (CONTROLS-1): the pick"
+   },
+   {
+    "id": "key.car_steer",
+    "context": "car",
+    "act": "Steer",
+    "keys": "A D (or the arrow keys)",
+    "pad": "left stick",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "drive"
+    ],
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI"
+   },
+   {
+    "id": "key.car_accelerate",
+    "context": "car",
+    "act": "Drive",
+    "keys": "W",
+    "pad": "RT",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "drive"
+    ],
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI"
+   },
+   {
+    "id": "key.car_brake",
+    "context": "car",
+    "act": "Brake and reverse",
+    "keys": "S",
+    "pad": "LT",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "drive"
+    ],
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI"
+   },
+   {
+    "id": "key.car_handbrake",
+    "context": "car",
+    "act": "Handbrake",
+    "keys": "Space",
+    "pad": "B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "drive"
+    ],
+    "src": "verb book (CONTROLS-1): car; Sleeping Dogs, GTA V's Space"
+   },
+   {
+    "id": "key.car_horn",
+    "context": "car",
+    "act": "Horn (held)",
+    "keys": "H",
+    "pad": "left stick click (LS / L3)",
+    "hold": true,
+    "toggle_alternative": false,
+    "tap_route": "a tap toots; a long blast needs the hold",
+    "rebindable": true,
+    "verbs": [
+     "horn"
+    ],
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI"
+   },
+   {
+    "id": "key.car_out",
+    "context": "car",
+    "act": "Get out",
+    "keys": "F",
+    "pad": "Y",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "getin"
+    ],
+    "src": "verb book (CONTROLS-1): car; every GTA"
+   },
+   {
+    "id": "key.car_rear",
+    "context": "car",
+    "act": "Look behind (the rear window)",
+    "keys": "C (held)",
+    "pad": "right stick click (RS / R3), a toggle",
+    "hold": true,
+    "toggle_alternative": true,
+    "rebindable": true,
+    "verbs": [
+     "lookbehind"
+    ],
+    "src": "verb book (CONTROLS-1): car; GTA IV, V, VI; fix 10"
+   },
+   {
+    "id": "key.car_fare",
+    "context": "car",
+    "act": "A fare's lines: pick and say",
+    "keys": "Up, Down, Enter",
+    "pad": "right stick picks, A says",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ],
+    "src": "verb book (CONTROLS-1): car; fix 8"
+   },
+   {
+    "id": "key.car_pick",
+    "context": "car",
+    "act": "The pick while driving: the right stick steps its list, A gives",
+    "keys": "Tab, then a number",
+    "pad": "LB, then the right stick, A gives",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "pick",
+     "order"
+    ],
+    "src": "verb book (CONTROLS-1): the pick"
+   },
+   {
+    "id": "key.car_way",
+    "context": "car",
+    "act": "Pauline repeats the way",
+    "keys": "R",
+    "pad": "D-pad left",
+    "hold": false,
+    "toggle_alternative": false,
+    "chosen": true,
+    "chosen_note": "not in the controls proposal; kept as chosen on 24 Nov, both free in the car",
+    "hint_names": [
+     "Way"
+    ],
+    "rebindable": true,
+    "verbs": [],
+    "src": "6.9 (Pauline repeats the way on R)"
+   },
+   {
+    "id": "key.talk_suggested",
+    "context": "talk",
+    "act": "Suggested lines and the act menu",
+    "keys": "Tab",
+    "pad": "shown at once",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ],
+    "src": "verb book (CONTROLS-1): talk; ruling 1 Oct"
+   },
+   {
+    "id": "key.talk_choose",
+    "context": "talk",
+    "act": "Move among the lines and acts",
+    "keys": "Up, Down, or the number keys 1 to 9 when the box is not focused",
+    "pad": "D-pad",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ],
+    "src": "verb book (CONTROLS-1): talk"
+   },
+   {
+    "id": "key.talk_say",
+    "context": "talk",
+    "act": "Say it, or open the act's builder",
+    "keys": "Enter",
+    "pad": "A",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave",
+     "send",
+     "give",
+     "give-thing",
+     "show"
+    ],
+    "src": "verb book (CONTROLS-1): talk"
+   },
+   {
+    "id": "key.talk_leave",
+    "context": "talk",
+    "act": "Step back, then to Leave",
+    "keys": "Backspace (on an empty box)",
+    "pad": "B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "talk-leave"
+    ],
+    "src": "verb book (CONTROLS-1): talk; KCD2 talk"
+   },
+   {
+    "id": "key.talk_type",
+    "context": "talk",
+    "act": "Type a line",
+    "keys": "type",
+    "pad": "Y (the on-screen keyboard)",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [
+     "talk-ask",
+     "talk-agree",
+     "talk-refuse",
+     "talk-offer",
+     "talk-threaten",
+     "talk-promise",
+     "talk-claim",
+     "talk-insult",
+     "talk-smalltalk",
+     "talk-leave"
+    ],
+    "src": "verb book (CONTROLS-1): talk"
+   },
+   {
+    "id": "key.talk_repeat",
+    "context": "talk",
+    "act": "Say that again (no act; nobody hears it)",
+    "keys": "F2",
+    "pad": "X",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): talk (6.7 follow-up 2)"
+   },
+   {
+    "id": "key.talk_turn",
+    "context": "talk",
+    "act": "Turn between lines, acts and the talk heard",
+    "keys": "Page Up, Page Down",
+    "pad": "LB, RB",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): talk"
+   },
+   {
+    "id": "key.talk_report",
+    "context": "talk",
+    "act": "Report this line",
+    "keys": "F9",
+    "pad": "right stick click (RS / R3)",
+    "hold": false,
+    "toggle_alternative": false,
+    "chosen": true,
+    "chosen_note": "not in the controls proposal; kept as chosen on 24 Nov",
+    "rebindable": true,
+    "verbs": [],
+    "src": "3.6.7"
+   },
+   {
+    "id": "key.ledger_part",
+    "context": "ledger",
+    "act": "Turn the pages (People, Day book, Open)",
+    "keys": "Q and E",
+    "pad": "LB and RB",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): Ledger"
+   },
+   {
+    "id": "key.ledger_find",
+    "context": "ledger",
+    "act": "Find",
+    "keys": "F",
+    "pad": "X",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): Ledger"
+   },
+   {
+    "id": "key.ledger_close",
+    "context": "ledger",
+    "act": "Close the Ledger",
+    "keys": "L (or Backspace)",
+    "pad": "D-pad up or B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): Ledger"
+   },
+   {
+    "id": "key.ledger_move",
+    "context": "ledger",
+    "act": "Move along the lines",
+    "keys": "Up, Down, Left, Right",
+    "pad": "left stick",
+    "hold": false,
+    "toggle_alternative": false,
+    "chosen": true,
+    "chosen_note": "the proposal does not say; D-pad up closes the Ledger, so the lines move on the left stick",
+    "rebindable": true,
+    "verbs": [],
+    "src": "Ledger v2 L5"
+   },
+   {
+    "id": "key.map_close",
+    "context": "map",
+    "act": "Put the map away",
+    "keys": "M (or Backspace)",
+    "pad": "View or B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): on foot"
+   },
+   {
+    "id": "key.menu_move",
+    "context": "menu",
+    "act": "Move in a menu",
+    "keys": "Up, Down (or W, S), mouse",
+    "pad": "D-pad or left stick",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "6.4, AX-06"
+   },
+   {
+    "id": "key.menu_select",
+    "context": "menu",
+    "act": "Choose",
+    "keys": "Enter (or Space, or a click)",
+    "pad": "A",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): menus"
+   },
+   {
+    "id": "key.menu_back",
+    "context": "menu",
+    "act": "Back one level (never quits)",
+    "keys": "Backspace (Esc in the pause menu resumes)",
+    "pad": "B",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": false,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): menus"
+   },
+   {
+    "id": "key.menu_tabs",
+    "context": "menu",
+    "act": "Change tab",
+    "keys": "Q and E",
+    "pad": "LB and RB",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": true,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): menus"
+   },
+   {
+    "id": "key.pause",
+    "context": "all",
+    "act": "Pause",
+    "keys": "Esc",
+    "pad": "Menu",
+    "hold": false,
+    "toggle_alternative": false,
+    "rebindable": false,
+    "verbs": [],
+    "src": "verb book (CONTROLS-1): on foot; 6.4, AX-10"
+   }
+  ]
+ }
 }

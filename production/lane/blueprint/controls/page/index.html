@@ -1,0 +1,149 @@
+<title>LEDGER Controls</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE work: a proposal he approves
+   IDEA the printed control card in a game box: the pad drawn, its buttons named per situation
+   PICTURE the controller, buttons used in the chosen situation lit in brick
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513
+   TYPE Schibsted Grotesk 800 for titles, 400 to 500 for text
+   LAYOUT laptop: pad left, its list right, keys and reasons below; phone: title, tabs, pad, list */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#151312,#ece8e2);--mute:light-dark(#5d5852,#a79f96);--line:light-dark(#cfc9c1,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--pad:light-dark(#f6f4f1,#2b2723);--padline:light-dark(#151312,#d9d3cb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabs button{font:600 15px/1 inherit;font-family:inherit;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.first{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.padbox{padding:10px}
+@media(min-width:821px){.padbox{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+svg{display:block;width:100%;height:auto}
+.b{fill:var(--pad);stroke:var(--padline);stroke-width:2}
+.b.on{fill:var(--brick);stroke:var(--brick)}
+.b.hi{stroke-width:5}
+.g{font:700 15px "Schibsted Grotesk",sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.g.on{fill:#fff}
+.body{fill:var(--panel);stroke:var(--padline);stroke-width:2.5}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);cursor:default}
+.list li:last-child{border-bottom:0}
+.list li:hover,.list li:focus{background:color-mix(in srgb,var(--brick) 8%,transparent);outline:none}
+.k{font-weight:700;white-space:nowrap}
+.k small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.why{margin:14px 0 0;color:var(--mute);font-size:15px}
+h2{font-weight:800;font-size:26px;letter-spacing:-.01em;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.k{width:9em}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:20px}
+.choice{border:2px solid var(--brick)}
+.choice ol{margin:8px 0 0;padding-left:20px}
+.choice li{margin:0 0 8px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+@media(max-width:820px){.first,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}td.k{width:auto}}
+</style>
+
+<div class="band"><div class="wrap">
+<h1>LEDGER controls</h1>
+<p class="lede">Proposed default layout, drawn from what GTA V, GTA IV, RDR2, KCD2, Sleeping Dogs, Yakuza, The Last of Us Part II and GTA VI share. PlayStation names first, Xbox in small type. Every button can be remapped and every hold can be a toggle.</p>
+<div class="tabs" role="group" aria-label="Situation">
+<button type="button" data-c="fight" aria-pressed="true">Fist fight</button>
+<button type="button" data-c="gun" aria-pressed="false">Gun</button>
+<button type="button" data-c="foot" aria-pressed="false">On foot</button>
+<button type="button" data-c="car" aria-pressed="false">Car</button>
+</div>
+
+<div class="first">
+<div class="card padbox">
+<svg id="pad" viewBox="0 0 640 400" role="img" aria-label="PlayStation controller with the buttons used in this situation lit">
+<path class="body" d="M150 120 C150 92 176 78 210 78 L430 78 C464 78 490 92 490 120 L540 300 C556 352 518 386 478 368 C446 354 430 316 404 300 L236 300 C210 316 194 354 162 368 C122 386 84 352 100 300 Z"/>
+<rect id="l2" class="b" x="160" y="22" width="82" height="34" rx="14"/><text class="g" x="201" y="39">L2</text>
+<rect id="l1" class="b" x="160" y="58" width="82" height="16" rx="7"/><text class="g" x="201" y="66" style="font-size:12px">L1</text>
+<rect id="r2" class="b" x="398" y="22" width="82" height="34" rx="14"/><text class="g" x="439" y="39">R2</text>
+<rect id="r1" class="b" x="398" y="58" width="82" height="16" rx="7"/><text class="g" x="439" y="66" style="font-size:12px">R1</text>
+<rect id="tp" class="b" x="262" y="96" width="116" height="62" rx="10"/><text class="g" x="320" y="127" style="font-size:12px">touchpad</text>
+<rect id="create" class="b" x="232" y="100" width="16" height="26" rx="6"/>
+<rect id="options" class="b" x="392" y="100" width="16" height="26" rx="6"/>
+<rect id="dup" class="b" x="192" y="140" width="30" height="34" rx="5"/><text class="g" x="207" y="157">↑</text>
+<rect id="ddown" class="b" x="192" y="208" width="30" height="34" rx="5"/><text class="g" x="207" y="225">↓</text>
+<rect id="dleft" class="b" x="156" y="174" width="36" height="34" rx="5"/><text class="g" x="174" y="191">←</text>
+<rect id="dright" class="b" x="222" y="174" width="36" height="34" rx="5"/><text class="g" x="240" y="191">→</text>
+<circle id="tri" class="b" cx="444" cy="146" r="20"/><text class="g" x="444" y="146">△</text>
+<circle id="sqr" class="b" cx="404" cy="186" r="20"/><text class="g" x="404" y="186">□</text>
+<circle id="cir" class="b" cx="484" cy="186" r="20"/><text class="g" x="484" y="186">○</text>
+<circle id="crs" class="b" cx="444" cy="226" r="20"/><text class="g" x="444" y="226">✕</text>
+<circle id="ls" class="b" cx="262" cy="258" r="30"/><text class="g" x="262" y="258">L</text>
+<circle id="rs" class="b" cx="378" cy="258" r="30"/><text class="g" x="378" y="258">R</text>
+</svg>
+</div>
+<div class="card">
+<ul class="list" id="list"></ul>
+<p class="why" id="why"></p>
+</div>
+</div>
+
+<div class="two">
+<div class="card">
+<h2>Keyboard and mouse</h2>
+<div class="scroll"><table><tbody id="keys"></tbody></table></div>
+</div>
+<div class="card choice">
+<h2>One choice for you: where "use" goes</h2>
+<p>Use opens doors, picks things up, talks to people and gets into cars. It is the button pressed most.</p>
+<ol>
+<li><strong>Cross (A), recommended.</strong> KCD2's way: the most used act on the easiest button, which is free because LEDGER has no jump. Triangle stays grab.</li>
+<li><strong>Triangle (Y).</strong> Where GTA VI, RDR2, The Last of Us Part II and Sleeping Dogs put it, so their players' habit carries over. Grab moves to Cross.</li>
+</ol>
+<p class="note">Not yet tried with real hands: the fight ring is rebuilt on this layout and the measured fight timings for your PS5 pad. Some reference layouts came from guide sites where no official control page was found; the research file lists them.</p>
+</div>
+</div>
+</div></div>
+
+<script>
+{
+const P={
+fight:{why:"Face buttons for fists, as Sleeping Dogs and Yakuza; strike on Square, as GTA VI, The Last of Us Part II and Yakuza; guard held, as Yakuza and KCD2. No lock-on (your ruling), so the left stick at the moment of the blow picks the height.",
+rows:[["sqr","□","Square","Strike: tap a jab, hold a heavy blow"],["r2","R2","RT","Heavy blow with no hold; stick pulled back: the kick"],["r1","R1","RB","Hold to guard; with a flick of the stick, slip"],["tri","△","Triangle","Grab; then Triangle and a direction: shove, throw, pin, disarm, choke"],["ls","L","left stick","At the blow: pulled back the body, to his weapon side the arm, else the head; pushed away from him, back off"],["l1","L1","LB","Speak: threaten, demand, bluff, call your men, yield, beg"],["crs","✕","Cross","Use (help a man up, pick a thing up)"],["rs","R","right stick","Camera"]],
+keys:[["Left mouse","Strike (hold for heavy)"],["Middle mouse","Heavy, no hold; with S, kick"],["Right mouse held","Guard; Space and a direction slips"],["F","Grab; F and a direction"],["S","Back off"],["Tab and mouse","Speak"]]},
+gun:{why:"Aim on L2 and fire on R2 in all six reference games with guns; RDR2 and GTA keep the gun out when you let go; reload on a press of R2, as The Last of Us Part II. One round per gun and no cover button, by your rulings: move behind things and crouch.",
+rows:[["l2","L2","LT","Draw; hold to aim; let go and the gun stays out, held low, shown"],["r2","R2","RT","Fire while aiming (both at once: a snap shot); pressed while not aiming, reload a round"],["sqr","□","Square","Use the gun as a cosh"],["dright","→","D-pad right","Put it away"],["l1","L1","LB","Tap while aiming: speak (a hold-up), the aim held still"],["dup","↑","D-pad","Step through what to say"],["crs","✕","Cross","Say it"],["cir","○","Circle","Crouch behind cover"],["rs","R","right stick","Aim"]],
+keys:[["Q","Draw (Q again or X puts away)"],["Right mouse held","Aim; let go, shown"],["Left mouse","Fire while aiming, else cosh"],["R","Reload"],["Tab, then a number","Speak during a hold-up"]]},
+foot:{why:"Use on Cross, as KCD2 (the one open choice, right); crouch on Circle, as GTA VI and The Last of Us Part II; grab on Triangle, as RDR2; map on the touchpad, as GTA VI; the Ledger where GTA keeps the phone.",
+rows:[["crs","✕","Cross","Use: doors, things, people, talk, get in; hold for slower acts (force, search, drag)"],["cir","○","Circle","Crouch"],["tri","△","Triangle","Grab (collar or arm)"],["l1","L1","LB","The pick: manners (nod, greet, hard look, 'Oi!'), orders"],["l2","L2","LT","Aim a throw (a stone, a bottle)"],["r2","R2","RT","Throw"],["dup","↑","D-pad up","The Ledger"],["ddown","↓","D-pad down","Sit; hold to smoke; hold seated to wait"],["dleft","←","D-pad left","Watch; hold for the torch"],["dright","→","D-pad right","Hands: drop, put away, choose what L2 draws"],["ls","L","left stick","Move; light touch walks slowly; click to run (toggle)"],["rs","R","right stick","Camera; click re-centres"],["tp","pad","View","Map (Options pauses)"]],
+keys:[["WASD","Move (Z held slow, Shift run)"],["E","Use (hold for slower acts)"],["C","Crouch"],["F","Grab"],["Tab","The pick"],["G","Throw"],["L","Ledger"],["B","Sit, smoke, wait"],["T, V","Watch, torch"],["X","Hands"],["M, Esc","Map, pause"]]},
+car:{why:"Triggers drive and brake, as GTA IV, V and VI; Triangle gets out, as every GTA; Circle the handbrake, as Sleeping Dogs. A fare's lines are picked with the right stick, so the left thumb keeps steering.",
+rows:[["r2","R2","RT","Drive"],["l2","L2","LT","Brake, reverse"],["ls","L","left stick","Steer; click for the horn"],["cir","○","Circle","Handbrake"],["tri","△","Triangle","Get out"],["rs","R","right stick","Look; click to look behind (toggle); with a fare, pick a line"],["crs","✕","Cross","Say the fare's line"]],
+keys:[["W, S","Drive, brake"],["A, D","Steer"],["Space","Handbrake"],["H","Horn"],["F","Get out"],["C held","Look behind"],["Up, Down, Enter","Pick and say a fare's line"]]}
+};
+const ids=["l2","l1","r2","r1","tp","create","options","dup","ddown","dleft","dright","tri","sqr","cir","crs","ls","rs"];
+const svg=document.getElementById("pad"),list=document.getElementById("list"),why=document.getElementById("why"),keys=document.getElementById("keys");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function glyphFor(id){const t=svg.querySelector("#"+id);return t&&t.nextElementSibling&&t.nextElementSibling.tagName==="text"?t.nextElementSibling:null}
+function show(c){
+  const d=P[c];
+  const used=new Set(d.rows.map(r=>r[0]));
+  if(c==="foot")used.add("options");
+  ids.forEach(id=>{const el=svg.querySelector("#"+id);if(!el)return;el.classList.toggle("on",used.has(id));el.classList.remove("hi");const g=glyphFor(id);if(g)g.classList.toggle("on",used.has(id))});
+  list.innerHTML=d.rows.map(r=>`<li tabindex="0" data-id="${esc(r[0])}"><span class="k">${esc(r[1])}<small>${esc(r[2])}</small></span><span>${esc(r[3])}</span></li>`).join("");
+  why.textContent=d.why;
+  keys.innerHTML=d.keys.map(k=>`<tr><td class="k">${esc(k[0])}</td><td>${esc(k[1])}</td></tr>`).join("");
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===c)));
+}
+function hi(id,on){const el=svg.querySelector("#"+id);if(el)el.classList.toggle("hi",on)}
+list.addEventListener("mouseover",e=>{const li=e.target.closest("li");if(li)hi(li.dataset.id,true)});
+list.addEventListener("mouseout",e=>{const li=e.target.closest("li");if(li)hi(li.dataset.id,false)});
+list.addEventListener("focusin",e=>{const li=e.target.closest("li");if(li)hi(li.dataset.id,true)});
+list.addEventListener("focusout",e=>{const li=e.target.closest("li");if(li)hi(li.dataset.id,false)});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.c)});
+show("fight");
+}
+</script>
