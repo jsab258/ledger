@@ -40,3 +40,7 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
 - numbers.mjs and numbers-kept.json: the numbers lint moved in (the prototype's counting; its record frozen
   here), over the simulation code; the tune and rule tables and presentation are not read.
 - Test: LEDGER_NODE_MODULES=DIR node harness/tests/determinism_test.mjs (27 cases).
+- data_validator.py and data-schemas.json: every record by schema, with its src. Files the frozen copy of the
+  blueprint's schemas.json names are held to it whatever data/schemas.json says; others to the game's own
+  schemas; a file no schema names fails; every record carries a src; every file is on the 120 s hour.
+  python harness/data_validator.py --selftest (9 cases).

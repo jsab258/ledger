@@ -1,7 +1,7 @@
 {
  "lease": {
   "run": "session_01JTJ7naZm399jwTKFJHLM4s groundwork-run-1",
-  "claimed": "2026-12-07T17:02:00+01:00",
+  "claimed": "2026-12-07T17:09:00+01:00",
   "state": "claimed"
  },
  "items": {
@@ -31,9 +31,9 @@
    "notes": "The game reaches the source and clock through __ledgerClock (install, at launch with the seed) or by importing harness/clock.mjs into its bundle; the builder may read harness/ but never change it. The lints need acorn: LEDGER_NODE_MODULES or --modules pointing at the ready-made start's node_modules."
   },
   "P7e": {
-   "status": "todo",
-   "evidence": "",
-   "notes": ""
+   "status": "done",
+   "evidence": "harness/data_validator.py with harness/data-schemas.json (a frozen copy of the blueprint's schemas.json; the schema dialect and validate() copied from data/tools/validate_data.py, which the builder may write). python harness/data_validator.py --selftest, 9 cases on a copy of the blueprint data: the clean copy shows nothing beyond the base list; planted faults each caught alone: a place with no src, a person with no src, a door's x written as text, a room missing its required plot, a file's clock at 60 s an hour, a stray data file no schema names, and map.json broken after the game's own schemas.json was loosened for it (the frozen copy still catches it); an empty folder reads as nothing read (exit 3). Base data: 289 files and 9,557 records; every file a schema names matches it; 2,685 records without a src and 3 files with no schema (cover, map-extra-rows, verbs) go on the base list until A3.",
+   "notes": "Cross-file checks (ids that must exist in map.json and so on) stay with the blueprint's validator and cover_check (P8); this piece is the schema and src rule of 4.12. A record is the file itself when it has an id, or an object with an id in a list at the top of a file or one level down."
   },
   "P7f": {
    "status": "todo",
@@ -56,8 +56,8 @@
    "notes": ""
   }
  },
- "next": "P7e: the data validator (every record by schema, with its src)",
- "handoff": "Nothing half done. P7d finished and pushed; the run continues with P7e.",
+ "next": "P7f: the read-only guard (the builder's own paths of 4.4) and the commit guard",
+ "handoff": "Nothing half done. P7e finished and pushed; the run continues with P7f.",
  "sessions": [
   {
    "start": "2026-12-07T14:45:00+01:00",
@@ -73,8 +73,8 @@
   },
   {
    "start": "2026-12-07T16:35:00+01:00",
-   "end": "2026-12-07T17:02:00+01:00",
-   "minutes": 27,
+   "end": "2026-12-07T17:09:00+01:00",
+   "minutes": 34,
    "what": "Groundwork run 1 (advisor's run between heartbeat firings): items in order from P7c"
   }
  ],

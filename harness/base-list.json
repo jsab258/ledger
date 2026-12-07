@@ -286,6 +286,10 @@
   {
    "kind": "numbers lint (harness/numbers.mjs): 643 numbers over the record in 45 of 111 simulation files (40 src/game/ files the record never named; src/scenes.js, fares.js, ledger.js, player.js and drive.js over their record, as the prototype's own check also finds)",
    "until": "A3 (the data spine: numbers into data files)"
+  },
+  {
+   "kind": "data validator (harness/data_validator.py) on the blueprint data: 2,691 failures in 289 files: 2,685 of 9,557 records without a src (2,214 in map.json, mostly the walking graph; all of cast.json, line-situations.json and verbs.json), and cover.json, map-extra-rows.json and verbs.json named by no schema and not on the 120 s clock; every file a schema names matches it",
+   "until": "A3 (the data spine; the data validator counts from A3)"
   }
  ],
  "not_measured": [
