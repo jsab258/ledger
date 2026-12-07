@@ -1,36 +1,39 @@
 {
  "version": 1,
- "updated": "2026-12-01 10:55 Swiss (keeper run 9)",
+ "updated": "2026-12-07 Swiss (keeper run 10, one run, his pick of 7 Dec)",
  "by": "blueprint keeper, claude-opus-5-5",
  "totals": {
   "measured": 1,
   "ruled": 94,
   "sourced": 15,
-  "decided": 202,
+  "decided": 229,
   "pending": 55,
   "unmeasured": 42,
   "out": 15,
   "outside": 52,
   "machinery": 23,
-  "parts": 499
+  "parts": 526
  },
- "conflicts_settled": 396,
- "gaps": 741,
+ "conflicts_settled": 405,
+ "gaps": 752,
  "groups": {
   "What the player does with his hands": {
-   "parts": 111,
+   "parts": 123,
    "measured": 1,
-   "decided": 56,
+   "decided": 68,
    "pending": 26,
    "unmeasured": 12,
    "out": 1,
    "outside": 0,
    "machinery": 0,
    "open_questions": [],
-   "note": "includes 1.6.15 hold-ups; CS-08 to CS-30 from the combat pass (25 Nov, ready for review), coverage rows none yet; run 8: CS-31 to CS-35 (combat revision 1), D1 to D3 answered yes; run 9: KCD2 being seen solid with notes (1.4.1, status pending: the 1.2 s still a prototype value), Sleeping Dogs foot-chase length solid with notes (1.5.1, pending: loss rule a lead), step length first real-world value about 0.78 m (1.1.1, pending), R22 updated; five next-tier details placed",
+   "note": "includes 1.6.15 hold-ups; CS-08 to CS-30 from the combat pass (25 Nov, ready for review), coverage rows none yet; run 8: CS-31 to CS-35 (combat revision 1), D1 to D3 answered yes; run 9: KCD2 being seen solid with notes (1.4.1, status pending: the 1.2 s still a prototype value), Sleeping Dogs foot-chase length solid with notes (1.5.1, pending: loss rule a lead), step length first real-world value about 0.78 m (1.1.1, pending), R22 updated; five next-tier details placed; run 10: 12 parts counted that the passes added since run 9: CS-36 to CS-46 (the gunfight pass, decided; stage 1 range lab, stage 3 town) and DRV-REP (decided, his yes of 6 Dec); his decisions 42, 44, 50, 52 to 56 cited in 1.2.1, 1.3.7, CS-36, CS-37, RT2-14; the gun range's stage 1 topics closed (GUN-CLOSE-1, its fresh review owed); stage 3 gun topics and C-566 wait for stage 3",
    "ruled": 15,
    "sourced": 0,
    "rulings_to_revisit": [
+    "R15",
+    "R16",
+    "R18",
     "R22"
    ]
   },
@@ -48,8 +51,12 @@
    ],
    "ruled": 18,
    "sourced": 3,
-   "rulings_to_revisit": [],
-   "note": "30 Nov depth audit: new parts 2.7.9 to 2.7.12, 2.10.5, 2.10.6, 2.17.1 (decided, figures pending item 4b); 30 Nov system passes (item 4): new parts 2.14.2, 2.7.13, 2.17.2, 2.17.3, 2.17.4, 2.17.5, 2.17.6 (decided, for him to overturn; figures set by 4b); 30 Nov economy pass (item 4b): 2.7.3, GD-07, FIT-G8 and FIT-F24 pending to decided (figures set; for him to overturn); every 4b figure in economy/pass-2026-12/money-figures.json; run 9: 2.2.7 recorders as holders (the measure, item 10, decided) counted; crowd reactions a one-game lead, second game a failed capability (advisor 417); being seen solid on two games (2.2.2 pointer); seven next-tier details placed"
+   "rulings_to_revisit": [
+    "R17",
+    "R19",
+    "R20"
+   ],
+   "note": "30 Nov depth audit: new parts 2.7.9 to 2.7.12, 2.10.5, 2.10.6, 2.17.1 (decided, figures pending item 4b); 30 Nov system passes (item 4): new parts 2.14.2, 2.7.13, 2.17.2, 2.17.3, 2.17.4, 2.17.5, 2.17.6 (decided, for him to overturn; figures set by 4b); 30 Nov economy pass (item 4b): 2.7.3, GD-07, FIT-G8 and FIT-F24 pending to decided (figures set; for him to overturn); every 4b figure in economy/pass-2026-12/money-figures.json; run 9: 2.2.7 recorders as holders (the measure, item 10, decided) counted; crowd reactions a one-game lead, second game a failed capability (advisor 417); being seen solid on two games (2.2.2 pointer); seven next-tier details placed; run 10: no new parts; 2.1.4 carries his decisions 46 (bright spells more often, C-556) and 62 (a gale cancels a sailing, C-557); 2.4.5 decision 61; rent £45 through the economy (decision 39); the gap sweep's cheap topics written in"
   },
   "Story and people": {
    "parts": 48,
@@ -65,15 +72,15 @@
     "P1",
     "P2",
     "P3",
-    "P4",
-    "P5",
     "P6",
     "P7"
    ],
    "ruled": 17,
    "sourced": 0,
-   "rulings_to_revisit": [],
-   "note": "; 30 Nov system passes (item 4): new parts 3.5.8 (decided, for him to overturn; figures set by 4b); run 9: 3.1.7 the story engine (item 7, decided) counted; P1 to P7 from the outside readings fold added to the questions"
+   "rulings_to_revisit": [
+    "R23"
+   ],
+   "note": "; 30 Nov system passes (item 4): new parts 3.5.8 (decided, for him to overturn; figures set by 4b); run 9: 3.1.7 the story engine (item 7, decided) counted; P1 to P7 from the outside readings fold added to the questions; run 10: no new parts; the head of 3.1 records December's story work (item 10d, the story round of 2 Dec, rounds 2 and 3, three re-measures, decision 43); rounds 2 and 3 pending his yes (Q18 restated with round 3's points R3-P1 to R3-P3); P4 overtaken, P5 answered by decision 39; rent, Danby (C-559), who may ask about Frank's past (C-561), the written key scenes (C-562)"
   },
   "The place": {
    "parts": 33,
@@ -87,12 +94,13 @@
    "open_questions": [],
    "ruled": 7,
    "sourced": 0,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "; run 10: rent in 4.3.2 (C-558), bright spells in 4.8 (C-556); traffic's road manners in 4.5.1 and the flat's furnishing for the loops (gap sweep)"
   },
   "How it looks and sounds": {
-   "parts": 39,
+   "parts": 48,
    "measured": 0,
-   "decided": 1,
+   "decided": 10,
    "pending": 0,
    "unmeasured": 8,
    "out": 0,
@@ -102,12 +110,12 @@
    "ruled": 7,
    "sourced": 0,
    "rulings_to_revisit": [],
-   "note": "; run 9: three next-tier details placed (5.1.3, 5.3.3, 5.7.1)"
+   "note": "; run 9: three next-tier details placed (5.1.3, 5.3.3, 5.7.1); run 10: 9 parts counted that design queue 13c added on 1 Dec: 5.12.1 to 5.12.9, the browser look from Saltline (decided, first values); his sound, radio and weather decisions 44 to 48 in 5.x; decision 61 in 5.7.1; bright spells in 5.3.3 (C-556)"
   },
   "The interface and the Ledger": {
-   "parts": 22,
+   "parts": 28,
    "measured": 0,
-   "decided": 16,
+   "decided": 22,
    "pending": 0,
    "unmeasured": 1,
    "out": 0,
@@ -117,7 +125,7 @@
    "ruled": 4,
    "sourced": 1,
    "rulings_to_revisit": [],
-   "note": "; 30 Nov system passes (item 4): new parts 6.2.6, 6.2.7, 6.2.8 (decided, for him to overturn; figures set by 4b)"
+   "note": "; 30 Nov system passes (item 4): new parts 6.2.6, 6.2.7, 6.2.8 (decided, for him to overturn; figures set by 4b); run 10: 6 parts counted that design queue 13c added on 1 Dec: 6.11.1 to 6.11.6, the feel labs (decided); the controls of 7 Dec (use on Cross) in 6.6 with the verb book the one home of bindings; decision 63 in 6.1.2 (C-560); decision 40 in 6.2 and 6.7 (C-561)"
   },
   "The game's shape": {
    "parts": 50,
@@ -131,7 +139,8 @@
    "open_questions": [],
    "ruled": 16,
    "sourced": 0,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "; run 10: rent in 7.3 (C-558); item 10c's talk cut by a fight in 7.x"
   },
   "Technical": {
    "parts": 25,
@@ -145,7 +154,8 @@
    "open_questions": [],
    "ruled": 5,
    "sourced": 10,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "; run 10: AX-02 decision 63, AX-05 decision 55; 8.11.1 points to 5.12.7; 8.12.2 not built in the stage 1 cloud build"
   },
   "The machinery": {
    "parts": 23,
@@ -159,7 +169,8 @@
    "open_questions": [],
    "ruled": 0,
    "sourced": 0,
-   "rulings_to_revisit": []
+   "rulings_to_revisit": [],
+   "note": "; run 10: 9.14 records the build method, STAGES.csv (516 stage 1 rows), COVERAGE-1.csv (641 lines), STAGE-1-PROMPT.md and FINISH-1.md, and his rulings of 7 Dec (release by the end of 2027, detail stage by stage, the browser prototype by the end of 2026)"
   },
   "Shipping": {
    "parts": 13,
@@ -179,9 +190,9 @@
  "open_questions": [
   {
    "id": "Q18",
-   "parts": "3.1, BLUEPRINT.md story section",
-   "question": "His yes on the measured story; the story is chosen and on paper (frame 24 Nov, 69 spine cards, key scenes)",
-   "recommended": "yes on the measured frame and its first-week slice once the written-Frank or mixed-lines choice is settled on the story lane page"
+   "parts": "3.1 (head of chapter 03), BLUEPRINT.md story section; production/lane/story/round-3-2026-12/ROUND-3.md",
+   "question": "His yes on the measured story: after his decision 43 (overall judged next in play), the adoption of story rounds 2 and 3, with round 3's points R3-P1 (week seven's three nights cut into one run, against his decision of 1 Dec; R23), R3-P2 (the books hold at five by the line rule) and R3-P3 (each close ends on its last scene, no codas; Danny leaves on the boat)",
+   "recommended": "A on all three, round 3 adopted (the story lane, carried by the advisor); he reads the story page first"
   },
   {
    "id": "Q21",
@@ -208,18 +219,6 @@
    "recommended": "cut the first three by half, keep the plaster line"
   },
   {
-   "id": "P4",
-   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
-   "question": "Week 6's three things for Grace's",
-   "recommended": "keep three, optional, tied in time"
-  },
-  {
-   "id": "P5",
-   "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
-   "question": "The office and flat at 18 pounds a week",
-   "recommended": "keep 18 as Mickey's old lease; his ruling stands meanwhile"
-  },
-  {
    "id": "P6",
    "parts": "story/OUTSIDE-READINGS-FOLD-2026-12.md section 4 (item 8)",
    "question": "Ron's and Frank's charge wording",
@@ -232,7 +231,7 @@
    "recommended": "keep until a 1990 local paper is read from the PC"
   }
  ],
- "story": "chosen and on paper: frame production/lane/story/frame/STORY-FRAME-2026-11-26.md and production/lane/story/paper/ (69 spine cards with deeds F1 to F7, side cards, cast, key scenes); lead Frank Nowak; Q18 open",
+ "story": "chosen and on paper (frame production/lane/story/frame/STORY-FRAME-2026-11-26.md; production/lane/story/paper/): item 10d's solvable leak and the story round of 2 Dec adopted; rounds 2 and 3 written into the story files, pending his yes (Q18); blind marks 7.90 (before round 2), 7.47 (round 2), 7.57 (round 3, aspects 7.91, pacing 6.67); his decision 43: no aspect under 7.0 on paper, the overall judged next in play; lead Frank Nowak",
  "measured_rule": "measured only where production/research/lane/measurements/STATUS.md marks the number solid (five uncut, dated samples at a finer step; advisor 302)",
  "added_sections": [
   "5.11 craft standards",
@@ -240,7 +239,9 @@
   "8.12 live voices hookup",
   "9.13 browser build modules, data and test door"
  ],
- "rulings_to_revisit": [],
+ "rulings_to_revisit": [
+  "R23 week seven and the closes' codas (his decisions of 1 Dec) against story round 3's points P1 and P3; recommended accept with round 3 adopted; the ruling stands until he answers (C-565)"
+ ],
  "answered": [
   {
    "id": "Q1",
@@ -385,10 +386,26 @@
   {
    "id": "Q6",
    "answer": "yes, every named person his or her own temper (his Story line of 24 Nov); the five dials in 2.14; closed in run 7, removed from open_questions in run 9"
+  },
+  {
+   "id": "P5",
+   "answer": "rent £45 a week, the tin holding £27 of week one's (his decision 39, 2 Dec, story round P1 A; C-558) (run 10)"
+  },
+  {
+   "id": "P4",
+   "answer": "overtaken by his decisions of 1 Dec: week six the survival week, Garbutt's fetch jobs cut (STORY-ROUND-2026-12.md) (run 10)"
+  },
+  {
+   "id": "his decisions 39 to 63",
+   "answer": "given 1 to 7 Dec in the advisor's chat; BLUEPRINT-12's second table; decision 43 replaced 7 Dec 17:26 (the story judged next in play); checked against their parts in run 10 (C-556 to C-563)"
+  },
+  {
+   "id": "boxing finding",
+   "answer": "a boxing source against 'fists never kill alone': his decision 42 kept the rule (1.3.7) (run 10)"
   }
  ],
  "blocking": [
-  "Run 9 (1 Dec): design queue items 14 (stage 1 finish check and prompt), 13b (canon's Danby line, C-546) and 11 (PC rows, passed on the finish line by advisor 417) open; Q18 and P1 to P7 his, each built to its recommendation; writing lane's owed stage 1 texts. Stage list on the branch (STAGES.csv)."
+  "Run 10 (7 Dec): design closed for stage 1 (second sealed 40, 7.5% strict); item 14 written and reviewed (STAGE-1-PROMPT.md, FINISH-1.md); groundwork running since 7 Dec 14:42, dry run tonight; C steps that build a story changed by rounds 2 or 3 wait for his yes (PHASE0-GO.md D6, Q18); radio scripts and music briefs owed before C2c; GUN-CLOSE-1's fresh review owed; the Frank Stathers rename owed before stage 1's data freezes"
  ],
  "deciding_measuring_rows": [
   "on foot (1.1.1, FIT-G4: run 5.5 m/s solid in Sleeping Dogs, walk pending)",
@@ -403,7 +420,7 @@
   "file": "BLUEPRINT-12-general-rules.md",
   "parts_citing": 205,
   "status": "designed by the system passes (30 Nov, item 4) for G03, G08, G10, G11, G12, G13, G14, G15, G16, G17, G18, G21, G22, G25, G26 (working values first values to run; figures set by 4b); the rest proposed, decided within canon",
-  "content_shortfalls_for_loops": 265
+  "content_shortfalls_for_loops": "265, plus keeper run 10's additions (the gun range's owed pieces, the writing lane's later lines and stage 1 open points, the story's owed variant lines)"
  },
  "his_decisions_1_to_38": "answered 25 Nov (advisors 390, 391, 393): as recommended except 22 and 31; 13 and 20 by rulings 388, 389",
  "open_questions_all": [
@@ -412,21 +429,28 @@
   "P1",
   "P2",
   "P3",
-  "P4",
-  "P5",
   "P6",
   "P7"
  ],
  "rulings_to_revisit_open": [
-  "R14",
   "R15",
   "R16",
   "R17",
   "R18",
   "R19",
   "R20",
-  "R21",
-  "R22"
+  "R22",
+  "R23"
  ],
- "deciding_measuring_rows_run9": "Being seen solid on two games (KCD2 with notes 30 Nov, RDR2 24 Nov); chases on foot: Sleeping Dogs length solid with notes (median 66 s), L.A. Noire a lead; walk: GTA V cadence solid, RDR2 cadence a lead, step length about 0.78 m from real-world figures; crowd reactions a one-game lead (RDR2), the second game a failed capability; all pass on the order's finish line (advisor 417, 30 Nov 22:10)."
+ "deciding_measuring_rows_run9": "Being seen solid on two games (KCD2 with notes 30 Nov, RDR2 24 Nov); chases on foot: Sleeping Dogs length solid with notes (median 66 s), L.A. Noire a lead; walk: GTA V cadence solid, RDR2 cadence a lead, step length about 0.78 m from real-world figures; crowd reactions a one-game lead (RDR2), the second game a failed capability; all pass on the order's finish line (advisor 417, 30 Nov 22:10).",
+ "conflicts_open": [
+  "C-565",
+  "C-566"
+ ],
+ "conflicts_note": "407 conflict lines (C-000a to C-566) by run 10's count; C-565 (story round 3 against his decisions of 1 Dec) and C-566 (the gun dial after a gun killing, for stage 3) are listed open, so 405 settled",
+ "gaps_note": "752 lines under 'Gaps for the design proof', counted line by line in run 10 (run 9 reported 741; the same count on run 9's file gives 743); run 10 added 9 lines and marked 3 older gaps closed (3.2.5 Danby, the line format's condition, the writing lane's stage 1 texts but for 282 own lines)",
+ "his_decisions_39_to_63": "given 1 to 7 Dec (ADVISOR-COMMITMENTS.md); BLUEPRINT-12's second table; decision 43 replaced 7 Dec 17:26; checked against the parts they bind in run 10",
+ "new_parts_run10": "27 parts the passes added since run 9, counted in run 10: CS-36 to CS-46, DRV-REP, 5.12.1 to 5.12.9, 6.11.1 to 6.11.6; none has a coverage.json row (COVERAGE-1.csv holds their stage 1 lines)",
+ "coverage_json": "401 rows, every one present in the chapters (checked run 10)",
+ "measured_note": "no new number marked solid in STATUS.md since 30 Nov 22:31 (advisor 417); measured stays 1"
 }
