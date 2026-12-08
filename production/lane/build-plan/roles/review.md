@@ -4,7 +4,7 @@ For the heartbeat session (Claude Opus 5.5) whose word is review: the two-hourly
 
 Read first: STATE.json (the steps green so far, the reviews so far, the in-hand entry); STAGE-1-PROMPT heading 7 and the rubric; the stories and labs proved so far (their block lines and story prose) and the build. Never the builder's notes: no HANDOFF.json, build/PROGRESS.md or build/DECISIONS.md.
 
-Your copy: your own sparse worktree of stage-1-build's head, never with the builder's hook; plays start from the ready-made start (ready_start.py make, then check); one browser at a time.
+Your copy: your own sparse worktree of stage-1-build's head, never with the builder's hook; plays start from the ready-made start, made first as verify.md says (ready_start.py assemble); one browser at a time.
 
 Do:
 1. Choose three stories or labs already green, by seed. Play each off its route with the harness's perturbations (another hour in its window, night, pad for keys, Save and Continue mid-way, a reload before the consequence). Before any story or lab is green, read code only.

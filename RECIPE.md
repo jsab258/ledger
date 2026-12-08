@@ -430,3 +430,9 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: minutes for the probe; each reader one long turn.
 - What failed and why: the previous re-measure's readers, on the second account, named the project, because that account's memory held it; earlier "fresh" helpers would have read the project file had they been used.
 - Evidence: production/lane/story/remeasure-2026-12/round-2/, DECISIONS.md 7 Dec 15:15.
+
+## Ready-made inputs must be reachable from every fresh session (8 Dec 2026)
+- What: the build's prepared start (a compiled module, art, packages) checked by hash, used by every hourly session.
+- Method: store what a fresh session cannot remake in a place every session can read (the repository for small, owned files; a fetch by the session's own tools for licensed art; the package registry for packages), assemble it first in every session, check it by hash, and stop without counting a failure when it cannot be had.
+- What failed: the start was made once inside one container and recorded only by its hashes; the dry run and the review ran where it already existed, so neither saw that a fresh session could not rebuild it. Cost: one failed attempt and about three builder hours.
+- Check: assemble from a copy shaped like a fresh session's trusted tools, plus a planted missing file. Evidence: stage-1-build 390cfa09e.
