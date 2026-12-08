@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: fights (DESIGN 7, A29). Pure. Unreal ports it and passes test/cases/fights.json.
 // The ladder the street watches, the odds, the other man's nerve, how a fight ends, defence without icons, breath
 // without a bar, and the fall rule. Tom cannot die. The feel (frames, camera, sound) is not here.

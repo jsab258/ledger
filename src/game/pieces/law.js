@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: the law (DESIGN 8, A12, A13, A22, A36, A37). Pure. Unreal ports it and passes test/cases/law.json.
 // A pressure he can read and answer, never the end of the game. The real town code decides who goes to the police
 // over the week's damage; this piece holds what the design adds around it.

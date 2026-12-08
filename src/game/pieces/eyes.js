@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: eyes and ears (DESIGN 2, A1 to A4, A10, A21, A23, A26, A27, A32 to A34, A38). Pure. Unreal ports it and
 // passes test/cases/eyes.json. The real town code holds the canonical perception (its rows pass in the browser
 // copy); this piece holds the parts of being seen that are new in the design and not yet behind the town's door.

@@ -1,3 +1,5 @@
+// Builds: TP-02.4 (layer 4: systems speak only through on() and emit() with named events, each heard by a system
+// that acts on it, or through exported reads; no event, saved field or export the game never uses; A2).
 // LEDGER, the whole game (the one-shot of 20 Nov 2026). The core every system plugs into.
 //
 // A system is one file under src/game/ that calls register({ id, ... }) once, when it is imported from

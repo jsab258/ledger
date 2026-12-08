@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: money (DESIGN 9). Pure: plain data in, plain data out. Unreal ports it and passes test/cases/money.json.
 // Every pound is a flow between two named pots, so no money comes from nowhere (ER-MONEY-01):
 //   pots: 'world' (everybody else), 'pocket' (clean money on him and in the fare book), 'tin' (night money)

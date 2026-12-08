@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: crew (DESIGN 12, A16, A40). Pure. Unreal ports it and passes test/cases/crew.json.
 // His power is people. Crew act on orders; an accomplice is the risk, not the alibi; the sign comes before the break.
 import { TUNE as T } from '../tune/crew.js';

@@ -1,3 +1,5 @@
+// Builds: TP-02.4 (the act hook: each act goes out under the families its kind belongs to, act.crime, act.killing,
+// act.damage and act.menace; the real town's hour as town.found, town.went, town.ellis and town.taken; A2).
 // LEDGER, the whole game: the system "town". THE BRIDGE TO THE GAME'S REAL TOWN CODE (way A, his decision):
 // the game's own C++ town rules, compiled for the browser (tools/lane/one-sim), run inside this page. This file
 // holds no town rule. It hands the town the clock each step, tells it what he was seen doing, and hands back
@@ -132,9 +134,6 @@ function hour(h) {
   }
   if (h.ellis) x.ellis = { why: h.ellis, t: h.minute, shown: false };
   if (h.taken) x.taken = { how: h.taken, t: h.minute, until: h.heldUntil, shown: false };
-  x.asks = h.asks;
-  x.tea = h.tea;
-  x.last = { day: h.day, hour: h.hour, ellisFirst: h.ellisFirst, takenFirst: h.takenFirst };
   // the hour's news for the rest of the game, each under its own name (A2, B-055): DS Ellis comes, or he is taken
   if (h.ellis) emit('town.ellis', h);
   if (h.taken) emit('town.taken', h);
@@ -185,7 +184,7 @@ function actHeard(E) {
   const k = KINDS[E.kind];
   if (!k) return;
   if (k.crime >= 1) emit('act.crime', E);
-  if (k.crime >= 3) emit('act.killing', E);
+  if (k.crime >= T.killingFromCrimeLevel) emit('act.killing', E);
   if (k.damage) emit('act.damage', E);
   if (k.val < 0) emit('act.menace', E);
 }
@@ -209,13 +208,13 @@ function acted(E) {
 
 register({
   id: 'town',
-  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, asks: null, tea: null, last: null, deeds: [], chains: [], refused: [], answered: {} }),
+  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, deeds: [], chains: [], refused: [], answered: {} }),
   loaded(x) {
     const gen = ++S.gen;
     S.queue = [];
     S.lost = null;
     G.hooks.sighted = sighted;
-    G.hooks.acted = actHeard; // every system hears the acts it acts on: on('act.crime', fn) and the other families
+    G.hooks.acted = actHeard; // every system hears the acts it acts on, by family (act.crime and the others below)
     G.hooks.townPair = (A, B) => inRealCast(A.id) && inRealCast(B.id); // gossip.js leaves these to the real town
     G.hooks.townEllis = () => (S.town || S.opening ? !!(x.ellis && !x.ellis.shown && G.t - x.ellis.t < T.ellisComesWithinGameHoursOfTheTownSayingSo * 60) : null);
     G.hooks.townEllisShown = () => x.ellis && (x.ellis.shown = true);

@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: rivals (DESIGN 13). Pure. Unreal ports it and passes test/cases/rivals.json.
 // Three rivals, each after a different ledger, each knowing only what its own people saw or heard. Each climbs the
 // same ladder, never skipping a rung, each rung said to his face or shown on his street. Every pressure has three

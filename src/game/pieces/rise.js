@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: the rise (DESIGN 14), the escalation dial (DESIGN 7), the firm (A14), fronts and rounds (A15) and
 // hold-ups (A41). Pure. Unreal ports it and passes test/cases/rise.json. He rises in position, never in numbers:
 // no rung, standing or heat is ever a number on screen.

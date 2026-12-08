@@ -221,7 +221,7 @@ function eyesSaw() {
         const m = P.mind.by[e],
           E = G.ev[e],
           k = E && KINDS[E.kind];
-        if (!k || (m.src !== 'saw' && m.src !== 'self') || k.word || (k.val >= 0 && k.sev < 0.3)) continue;
+        if (!k || (m.src !== 'saw' && m.src !== 'self') || k.word || (k.val >= 0 && k.sev < T.learnsHarmlessFromNewsworthy)) continue;
         if (x.r[id].sightings.some((s) => s.by === eye && s.e === E.id)) continue;
         learns(id, eye, k.truth(E).replace(/^Tom /, 'he '), E.id, E.t);
       }

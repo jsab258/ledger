@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: the town's days and what money buys (DESIGN 2, 6 and 9; A9, A18 to A21, A24, A31). Pure. Unreal ports
 // it and passes test/cases/life.json.
 import { TUNE as L } from '../tune/life.js';

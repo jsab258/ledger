@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: the story's spine (DESIGN 16, A7). Pure. Unreal ports it and passes test/cases/story.json.
 // Act II's beats fire on states, never on days. Act III is one deciding step each morning, graded by what the
 // books hold. The endings are states, never picked from a list; every cost that decides the ending shows its

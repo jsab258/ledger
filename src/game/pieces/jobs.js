@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: jobs (DESIGN 4). Pure. Unreal ports it and passes test/cases/jobs.json.
 // A job is a small graph of saved states: four job states (offered, taken, done, failed) and five step states
 // (waiting, open, done, failed, skipped). Offered by a person on a state; three keys to every lock; windows, not

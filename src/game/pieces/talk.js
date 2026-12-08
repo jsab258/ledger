@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: talk (DESIGN 11, A25, A30, A39). Pure. Unreal ports it and passes test/cases/talk.json.
 // Talk never decides alone: every decision is the game's own yes and no, only a plain yes is taken, and what cannot
 // be undone asks twice. A character says only what the simulation knows. Greetings by regard are how the rise is heard.
