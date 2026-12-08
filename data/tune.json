@@ -10663,14 +10663,14 @@
   },
   {
    "key": "tech.fast_steps_per_logic_step_cap",
-   "value": 8,
+   "value": 4,
    "unit": "count",
    "group": "tech",
-   "src": "builder's first value, lowered by a reading (B-041): the start's waiting speed was 12 times and 8.11.2 asks for more fixed steps, never bigger ones; on the real build 12 whole steps a logic step read 4.2 and 4.1 ms at the 99.9th percentile while waiting against 8.11.1's 4 ms, and 8 read 3.5 ms",
+   "src": "builder's first value, lowered twice by readings (B-041, B-044, B-045): the start's waiting speed was 12 times and 8.11.2 asks for more fixed steps, never bigger ones; on the real build, while waiting, against 8.11.1's 4 ms at the 99.9th percentile: 12 whole steps a logic step read 4.2 and 4.1 ms; 8 read 3.5 and 3.8 ms in one slice and 4.6 and 4.3 ms in the next; 6 read 4.9 ms once; 4 read 3.2 and 3.4 ms",
    "basis": "real",
    "chosen": true,
    "status": "working",
-   "note": "A1: the most whole world steps one logic step runs while time is sped up (the wait key). A count, never a stopwatch reading, so the same keys give the same world on any machine. To be lowered if the logic step's 99.9th percentile leaves its 4 ms budget with it."
+   "note": "A1: the most whole world steps one logic step runs while time is sped up (the wait key). A count, never a stopwatch reading, so the same keys give the same world on any machine. At 4 an hour waited through takes 30 real seconds. Read on the cloud's machine; it may rise again by a reading on his PC, where 8.11.1 is judged, or once the autosave's text and the first steps of play are out of the logic step (B-040)."
   },
   {
    "key": "tech.town_warm_up_game_hours",
