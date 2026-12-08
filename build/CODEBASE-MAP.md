@@ -1,0 +1,143 @@
+# Codebase map
+
+Made by tools/lane/build/codebase_map.py from the source (175 files). Regenerated at each green step; never edited by hand.
+
+Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.js, G.x.book by src/game/book.js, G.x.carry by src/game/carry.js, G.x.cars by src/game/cars.js, G.x.count by src/game/count.js, G.x.crew by src/game/crew.js, G.x.crime by src/game/crime.js, G.x.dial by src/game/dial.js, G.x.econ by src/game/econ.js, G.x.endings by src/game/endings.js, G.x.fares by src/game/fares.js, G.x.feel by src/game/feel.js, G.x.fightx by src/game/fightx.js, G.x.firm by src/game/firm.js, G.x.foot by src/game/foot.js, G.x.hour1 by src/game/hour1.js, G.x.jobsx by src/game/jobsx.js, G.x.law by src/game/law.js, G.x.ledgerx by src/game/ledgerx.js, G.x.life by src/game/life.js, G.x.outfit by src/game/outfit.js, G.x.rise by src/game/rise.js, G.x.rivals by src/game/rivals.js, G.x.shops by src/game/shops.js, G.x.town by src/game/town.js, G.x.traces by src/game/traces.js, G.x.walks by src/game/walks.js, G.x.way by src/game/way.js
+
+- src/audio.js: exports MIX, audioStep, footsteps, heard, holdSounds, initAudio, makeHeldSounds, sfx, voice
+- src/cast.js: exports BARKS, CAST, KEEPERS, NAME_ONLY, SKINS
+- src/checks.js: exports makeChecks
+- src/clock.js: exports HIDING, initEnv, neverLeftAway, setWeather, simStep, simStopwatch, skipTo, spaceBeforeHiding
+- src/design_notes.js: exports creditsHTML, howHTML, introLetter, notesHTML, pauseHTML
+- src/design_notes_text.js: exports NOTES
+- src/door.js: exports installClock, makeDoor, playersSeed
+- src/drive.js: exports cabFeel, clearGround, clearTraffic, exitPoint, footClear, footSolid, freshTraffic, initTraffic, makeSpareBodies, nearCar, restoreTraffic, spawnBusLeaving, stepCar, stepTraffic, streetThings, trafficState, vehicleAt; emits cars.crash, cars.hit
+- src/end_screen.js: exports QUESTIONS, endHTML, measuresHTML, playtestFields, playtestHTML, reportText, summary
+- src/events.js: exports BR, NONE, act, feel, link, logLine, mkEvent, newMind, remember, seed
+- src/fares.js: exports fareAccept, fareOffer, farePlaces, fareStep; emits fare.done, fare.pickup
+- src/fight.js: exports F, backDown, block, carried, climb, end, faceOf, frontUp, grab, handProps, input, recover, setOn, step, target
+- src/files_panel.js: exports FILES, allFiles, entryOf, fileHTML, filesHTML, hostDownloads, loadFileList, readFile, saveFault, saveName, sourceZip, zipStore
+- src/gossip.js: exports aff, callName, comeback, decay, gossipTick, knowScore, loudness, markSaid, menaceTo, nameLevel, tell, townLevel
+- src/hook.js: exports goalName, installHook
+- src/jobs.js: exports JOBS, jobClock, jobHotspots, startBeat, startJob, watchStep
+- src/kinds.js: exports KINDS, NAMES, whenShort, whenTxt
+- src/ledger.js: exports book, bookFaults, closeEntry, entry, hearName, heardCall, heardNames, knownNames, learnName, ledgerSeen, ledgerSelf, ledgerTalking, meet, moneyNow, note, openNow, strike, syncOpen, truthTable, wordEvent
+- src/ledger_screen.js: exports LS, PARTS, believedLine, drawMap, gkey, her, how, jumpTo, ledgerClick, ledgerHTML, ledgerInput, ledgerRows, low, peoplePages, real, slipHTML, stamp, tomKnows
+- src/light.js: exports CELL, FERRY, GW, bake, field, lightAt, lightState, lightWord
+- src/main.js: no exports
+- src/map.js: exports BLD, BOUNDS, BUS_STOPS, DECKS, DESTS, EXITS, FURN, GLOWS, INSIDE, LAMPS, NODES, PAVE, POSTS, PROPS, ROADS, ROOMS, ROUTES, SETTS, SHADE, SPOTS, TALL, WALLS, WATER, WINDOWS, ZONES, bigThingAt, blocked, cameraWalls, freeSpot, groundY, los, nearNode, path, roomAt, roomPos, roomSightBlocked, spotNode, thinThingAt, whatBlocks, zoneAt
+- src/measures.js: exports ASKS, M, activeAsk, askFor, askMark, askSkip, askTick, measures, notedShown, tabPressed, talkEnded, visitEnd, visitStart
+- src/money.js: exports earn, flow, pay, wash, washCap
+- src/people_save.js: exports packPeople, unpackPeople, unsavable
+- src/player.js: exports buildPrompts, cameraInside, enterRoom, handsState, initPlayer, keys, leaveRoom, onKey, pad, restoreHands, snapCam, standable, stepCamera, stepPlayer, stopWaiting, talkTo, titleCamera, unlock
+- src/police.js: exports arrestNow, ellisClock, ellisStep, nightly, policeStep, statements, wouldTell
+- src/routines.js: exports TRIPS, gameMinPerSec, goToPoint, initPeople, isNear, placeAll, randomLook, release, resolve, send, slot, stepPeople, stepPerson
+- src/rules.js: exports RULES
+- src/save_convert.js: exports CONVERTS_FROM, SAVE_VERSION, convertSave
+- src/saving.js: exports findSave, initSave, restore, saveNow, saveWhere, serialize
+- src/scenes.js: exports beatFor, clock, endWeek, hotspots, initStory, newWeek, restoreStoryTimers, storyStep, storyTimers
+- src/seeing.js: exports attached, eye, faceScore, hourNoise, identify, knowsWho, nightF, noiseRadius, perceiveTick, perceivers, sense, sightingKind, smallHours, tomNotices, tomTarget, visRange, witness
+- src/state.js: exports G, PAUSE, SECS_PER_HOUR, START_T, TALLY, VERSION, day, freshState, hour, pausedWhile, resetState, setPaused, tally
+- src/talk.js: exports RULES, checkTalk, decision, dropTalk, endTalk, initTalk, refreshActs, startTalk, talkAvailable, talkKeyPress, talkLines, talkPick, talkSay, talkState, talkStub, talkType, talking
+- src/talk_lines.js: exports AT_ONCE, FB, FBQ, FBT, GREET, HEADLINES, OVERHEARD, SAY, atOnce, capSay, comebackLine, describeMem, fb, fbNote, fbReset, greet, isSharedLine, streetOf, topicOf, vocative
+- src/ui.js: exports $, DATE, advance, after, bindSettings, bubble, choose, closePanel, closeTalk, dialogNow, dialogTick, dropScenes, fade, hud, initUI, key, loadMsg, loaded, news, noted, openTalk, panel, pickOpt, restoreWords, saveSettings, say, scene, setPrompts, setTalkActs, setTalkLines, setTalkSlip, settingsHTML, show, showFaults, showWatch, sub, talkBusy, talkHead, talkLine, tickTimers, titleMenu, tomName, ui, wordsState
+- src/util.js: exports DAYS, DAYS3, R, SHOW, TAU, angDiff, cap, chance, clamp, clipWords, clockText, countWords, dateText, esc, hhmm, hourWords, hyp, inRect, lerp, listAnd, money, pick, pounds, quid, rnd, rng, segRect, showPick, showRnd, smooth
+- src/work.js: exports advanceTo, beaten, fl, passTime, rest, tomAt, workStep; emits fight.beaten
+- src/game/ (39 files, folded): systems acts, back, book, carry, cars, count, crew, crime, dial, econ, endings, fares, feel, fightx, firm, foot, hour1, jobsx, law, ledgerx, life, outfit, rise, rivals, shops, town, traces, walks, way
+- src/game/cast/acts.js: exports CAST_ADD
+- src/game/cast/cars.js: exports CAST_ADD
+- src/game/cast/crew.js: exports CAST_ADD
+- src/game/cast/crime.js: exports CAST_ADD
+- src/game/cast/dial.js: exports CAST_ADD
+- src/game/cast/econ.js: exports CAST_ADD
+- src/game/cast/endings.js: exports CAST_ADD
+- src/game/cast/fares.js: exports CAST_ADD
+- src/game/cast/feel.js: exports CAST_ADD
+- src/game/cast/fightx.js: exports CAST_ADD
+- src/game/cast/firm.js: exports CAST_ADD
+- src/game/cast/foot.js: exports CAST_ADD
+- src/game/cast/jobsx.js: exports CAST_ADD
+- src/game/cast/law.js: exports CAST_ADD
+- src/game/cast/ledgerx.js: exports CAST_ADD
+- src/game/cast/life.js: exports CAST_ADD
+- src/game/cast/rise.js: exports CAST_ADD
+- src/game/cast/rivals.js: exports CAST_ADD
+- src/game/cast/shops.js: exports CAST_ADD
+- src/game/cast/town.js: exports CAST_ADD
+- src/game/cast/way.js: exports CAST_ADD
+- src/game/kinds/acts.js: exports KINDS_ADD
+- src/game/kinds/cars.js: exports KINDS_ADD
+- src/game/kinds/crew.js: exports KINDS_ADD
+- src/game/kinds/crime.js: exports KINDS_ADD
+- src/game/kinds/dial.js: exports KINDS_ADD
+- src/game/kinds/econ.js: exports KINDS_ADD
+- src/game/kinds/endings.js: exports KINDS_ADD
+- src/game/kinds/fares.js: exports KINDS_ADD
+- src/game/kinds/feel.js: exports KINDS_ADD
+- src/game/kinds/fightx.js: exports KINDS_ADD
+- src/game/kinds/firm.js: exports KINDS_ADD
+- src/game/kinds/foot.js: exports KINDS_ADD
+- src/game/kinds/jobsx.js: exports KINDS_ADD
+- src/game/kinds/law.js: exports KINDS_ADD
+- src/game/kinds/ledgerx.js: exports KINDS_ADD
+- src/game/kinds/life.js: exports KINDS_ADD
+- src/game/kinds/rise.js: exports KINDS_ADD
+- src/game/kinds/rivals.js: exports KINDS_ADD
+- src/game/kinds/shops.js: exports KINDS_ADD
+- src/game/kinds/town.js: exports KINDS_ADD
+- src/game/kinds/way.js: exports KINDS_ADD
+- src/game/pieces/crew.js: exports PIECE
+- src/game/pieces/debts.js: exports PIECE
+- src/game/pieces/eyes.js: exports PIECE
+- src/game/pieces/fights.js: exports PIECE
+- src/game/pieces/jobs.js: exports PIECE
+- src/game/pieces/law.js: exports PIECE
+- src/game/pieces/life.js: exports PIECE
+- src/game/pieces/money.js: exports PIECE
+- src/game/pieces/rise.js: exports PIECE
+- src/game/pieces/rivals.js: exports PIECE
+- src/game/pieces/story.js: exports PIECE
+- src/game/pieces/talk.js: exports PIECE
+- src/game/tune/acts.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/back.js: exports TUNE
+- src/game/tune/cars.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/crew.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/crime.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/dial.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/econ.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/endings.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/fares.js: exports FARES, PEOPLE, SCHEDULES, TUNE
+- src/game/tune/feel.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/fightx.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/firm.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/foot.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/hour1.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/jobsx.js: exports JOBS, PEOPLE, SCHEDULES, TUNE
+- src/game/tune/law.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/ledgerx.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/life.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/outfit.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/rise.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/rivals.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/shops.js: exports PEOPLE, SCHEDULES, TUNE
+- src/game/tune/town.js: exports AREA_OF_ROOM, AREA_OF_ZONE, PEOPLE, SCHEDULES, TUNE
+- src/game/tune/way.js: exports PEOPLE, PLACE_LIST, SCHEDULES, STREETS, TUNE, VAULTS
+- src/qr/cab.js: exports CAB, STEP, park, read, seat, setSpeed, slowTo, stepCab
+- src/qr/camera.js: exports ChaseCam, fitFov, verticalFov
+- src/qr/collide.js: exports Body2D, CarProxy, HIT, M, boxBox, boxCircle, resolve
+- src/qr/dmath.js: exports PI, asin, atan, atan2, cos, exp, hypot, hypot3, hypot4, ln, pow, sin, tan
+- src/qr/params.js: exports GROUPS, PARAM_DEFS, TORQUE_RPMS, affectsDrives, defaultParams
+- src/qr/util.js: exports MPH, PI, angDiff, approach, clamp, clamp01, damp, fbm, hash2, hyp, lerp, rng, sign, smoothstep, sq, table, vnoise
+- src/qr/vehicle.js: exports BODY, SUB, Vehicle, worldGround
+- src/qr/world.js: exports SURF, baseY, env, groundY, hillSlope, puddleAt, surfaceType, weatherNow
+- src/render/actors.js: exports buildChar, holdProp, poseChar, realiseChar
+- src/render/cars.js: exports buildCar, carLights, setCarEnv
+- src/render/core.js: exports Batch, THREE, U, blobTex, boxG, brickTex, canvas, font, glowTex, groundTex, lampMapTexture, lit, mat, mergeGeometries, noiseTex, plainTex, planeXZ, shopInsideTex, signTex, slateTex, tex, textTex, wallBox, windowTex, xform
+- src/render/effects.js: exports benchmark, frame, fx, gfx, initRenderer, resize, setBlobs, setInside, setQuality
+- src/render/extras.js: exports aerial, buildExtras, extraMaterials, hash2, numUV, posterUV, stepExtras
+- src/render/figures.js: exports BONE, buildChar, holdProp, poseChar
+- src/render/rig.js: exports buildCharR, holdPropR, loadPeople, peopleInfo, peopleReady, poseCharR, poseClip, realiseChar
+- src/render/rooms.js: exports buildRooms, rooms
+- src/render/sync.js: exports LOD, S, buildActors, charOf, setMarker, syncActors, toScreen
+- src/render/tailor.js: exports BN, SLOT, ball, box, clip, cluster, extras, headwear, inflate, measure, merge, mk, normals, paint, smooth, strip, subdivide, tailor, topKinds, weld
+- src/render/town.js: exports buildTown, town

@@ -1,0 +1,3509 @@
+{
+ "what": "EVERY NAMED PERSON WITH A FRIENDSHIP, hour by hour, 28 September: the town list's item 2, 'friends who never meet'. The prototype city's routines were placed by hand one person at a time and 55 of its 80 live friendships were never within talking range (game-design/rumour-reach-2026-09-23.md); these are written pair by pair, so every friendship has a place and a time where two such people would meet in a small port town in 1990, and the stronger the friendship the more days they do. The forty people and eighty ties are the prototype mill's own (GossipDirector.cs's authored links and the live tier-two batch), unchanged; ids are internal (canon.md: old names survive only as ids). The ten of quay-cast.json keep their places on the built street. No pub, betting shop or bingo: the content rule. Read by Core/CastDay.cs; checked by CoreTests (every tie meets) and measured by ledger/TownReach.",
+ "talk_range_m": 6.0,
+ "talk_range_from": "GossipDirector.cs TalkRange",
+ "week": "day modulo 7: 0 mon to 6 sun, Population.IsRestDay's convention; 'days' replaces the daily routine on that weekday",
+ "hours_what": "OPEN AND CLOSED (town list 6bo, 29 September): an area's 'hours' gives, for each weekday it opens, [open, close] in hours from that day's midnight, whole or half hours, a close past 24 running into the next morning until six at the latest; a weekday left out is shut. 'hours_note' is said after them. From production/research/shop-hours-1990/NOTE-2026-09-29.md, sourced: the Shops Act 1950 as it stood in 1990 (every shop not exempt shut by one on one weekday of its choosing; all shut by eight; on Sundays only papers, tobacco, sweets and meals; fish exempt from the half day but not sold on Sundays), fish sold after the dock's morning auction. Inferred: the half day on Wednesday, as independents still kept it in the 1980s by one 2020 account (the note's two local sources, Hull's and Grimsby's from the early 1900s, say Thursday); the market on Tuesday, Friday and Saturday, Grimsby's market days today (1990's not found); a pawnbroker's nine till half five (today's in Hull); the steam laundry, a works rather than a shop, with no half day; the fish shop, exempt from the half day, shut Wednesday afternoons all the same, when its keeper goes home at one; 'hours_breaks' gives, on a weekday, [from, to] inside the day's hours when it is shut because whoever keeps it is elsewhere (Hal at Rita's on Monday mornings, nobody at Mickey's from six to seven and the last hour of a Sunday); and the rest fitted to who is where in the routines below: the cafe open late because some of its regulars eat there on weekday evenings, the cab office till the night driver goes home at three.",
+ "places": {
+  "mickeys_office": {"inside": true, 
+   "x_m": 6.0,
+   "z_m": 7.5,
+   "body_x_m": 3.75,
+   "body_why": "7 October, item 1.1's second fresh review: while the office is locked, whoever's day puts them inside waits on the pavement; straight out from x 6.0 that was square in front of Mickey's window and its camera. Beside the door on its far side from the window (the door's middle at x 4.65), clear of the doorway Tom walks through.",
+   "from": "decal_00_fascia_mickeys x, inside the front room",
+   "said": "the front room of Mickey's, the cab office"
+  },
+  "mickeys_rank": {
+   "x_m": 7.5,
+   "z_m": 3.8,
+   "body_x_m": 8.7,
+   "body_why": "2 November (the corner's idle film, a fresh reviewer: at 8.3 he stood 0.31 m from the lamp column's axis at x 8.0, z 3.725, his left shoulder inside it and his hand coming out through it as he fidgeted): at 8.7, 0.7 m from the column, past the end of Mickey's window (8.61) and before the fish market's doorway (about 8.95 to 9.85). 7 October, evening: at x 7.5 whoever waited at the rank stood a metre from the office camera, filling its frame. 8 October (item 1.1's third review, the walk-in): at the door's middle, 4.65, he stood 1.2 m straight out from the doorway, in the way of anyone going in; at 8.3, before the far end of Mickey's window (at 9.4 he stood in the fish market's own doorway, and at 8.95 the lamp post moved him back there), he waits by the kerb where a cab pulls in, out of the office camera (it sees x 6.3 to 7.5 at his depth) and clear of both doors.",
+   "from": "the footway at Mickey's door, where the cabs wait",
+   "said": "the pavement at Mickey's door, where the cabs wait"
+  },
+  "fish_counter": {"inside": true, 
+   "x_m": 12.0,
+   "z_m": 7.5,
+   "from": "decal_01_fascia_fish_market x, inside",
+   "said": "behind the counter of the fish market on Quay Street"
+  },
+  "fish_front": {
+   "x_m": 12.0,
+   "z_m": 4.2,
+   "from": "the fish market's pavement",
+   "said": "the pavement outside the fish market"
+  },
+  "ritas_counter": {"inside": true, 
+   "x_m": 18.0,
+   "z_m": 7.5,
+   "from": "decal_02_fascia_ritas_pawn x, inside",
+   "said": "behind the counter of Rita's pawn shop"
+  },
+  "ritas_step": {
+   "x_m": 18.0,
+   "z_m": 4.4,
+   "from": "Rita's doorstep",
+   "said": "Rita's doorstep"
+  },
+  "kiosk": {
+   "x_m": 16.5,
+   "z_m": 4.3,
+   "from": "beside kiosk_plinth (16.5, 3.67)",
+   "said": "by the kiosk on Quay Street"
+  },
+  "laundry_front": {
+   "x_m": 30.0,
+   "z_m": 4.3,
+   "from": "decal_03_fascia_steam_laundry x, its pavement",
+   "said": "the pavement outside the steam laundry"
+  },
+  "quay": {
+   "x_m": 1.0,
+   "z_m": 0.0,
+   "from": "the road at the street's south end, on the street side of its end wall (moved 7 Nov from the apron, where people could not reach)",
+   "said": "the quay at the bottom of Quay Street"
+  },
+  "quay_landing": {
+   "x_m": -5.0,
+   "z_m": 0.0,
+   "from": "the quay apron at the street's south end: the way down to the landing, its own place since 8 Nov so the meeting spot's move cannot bring the landing to Mickey's door",
+   "said": "the landing below the quay"
+  },
+  "laundry_counter": {"inside": true, 
+   "x_m": 30.0,
+   "z_m": 7.5,
+   "from": "the steam laundry's counter, inside (decal_03_fascia_steam_laundry x)",
+   "said": "the steam laundry's counter"
+  },
+  "adas_step": {
+   "x_m": 6.5,
+   "z_m": -4.5,
+   "from": "Ada's front step and window, in the terraces across from Mickey's (canon: the west block across from Mickey's is plain terraces)",
+   "said": "Ada's front step, in the terraces across from Mickey's"
+  },
+  "cafe": {"inside": true, 
+   "x_m": 24.0,
+   "z_m": -7.5,
+   "body_x_m": 25.0,
+   "body_why": "8 October, item 1.1's third review (V2): its pavement spot at x 24.0 stood a body in the yard mouth's oil barrel; a metre north it stands clear, still at the cafe's door.",
+   "from": "the cafe, inside, in the west block's shops across from the parade's north half (canon)",
+   "said": "inside the cafe across the street from Mickey's"
+  },
+  "cafe_front": {
+   "x_m": 24.0,
+   "z_m": -4.3,
+   "body_x_m": 25.0,
+   "body_why": "8 October, item 1.1's third review (V2): at x 24.0 a body stood in the yard mouth's oil barrel and against its bollard; a metre north it stands clear, still at the cafe's door.",
+   "from": "the cafe's pavement",
+   "said": "the pavement outside the cafe"
+  },
+  "pension_counter": {"inside": true, 
+   "x_m": 32.0,
+   "z_m": -7.5,
+   "from": "the newsagent's counter where pensions and benefits are paid, in the same shop block",
+   "said": "the newsagent's counter, where the pensions are paid"
+  },
+  "hals_shop": {"inside": true, 
+   "x_m": 39.0,
+   "z_m": -7.5,
+   "from": "Hal's shop, the same block's far end",
+   "said": "Hal's shop at the end of the row"
+  },
+  "bus_stop": {
+   "x_m": 46.0,
+   "z_m": -4.3,
+   "from": "the bus stop at the street's north end, west pavement",
+   "said": "the bus stop at the top of Quay Street"
+  },
+  "docks": {
+   "x_m": -60.0,
+   "z_m": 0.0,
+   "from": "the dock gate and the quays beyond it",
+   "said": "the dock gate"
+  },
+  "fish_dock": {
+   "x_m": -60.0,
+   "z_m": 40.0,
+   "from": "the wholesale fish market on the fish dock",
+   "said": "the wholesale fish market on the fish dock"
+  },
+  "repair_yard": {
+   "x_m": -60.0,
+   "z_m": -40.0,
+   "from": "the boat repair yard",
+   "said": "the boat repair yard"
+  },
+  "harbour_office": {
+   "x_m": -100.0,
+   "z_m": 0.0,
+   "from": "the harbourmaster's office",
+   "said": "the harbourmaster's office"
+  },
+  "customs_shed": {
+   "x_m": -100.0,
+   "z_m": 40.0,
+   "from": "the customs shed",
+   "said": "the customs shed"
+  },
+  "ferry_stop": {
+   "x_m": -100.0,
+   "z_m": -40.0,
+   "from": "the ferry landing",
+   "said": "the ferry landing"
+  },
+  "warehouse_row": {
+   "x_m": -140.0,
+   "z_m": 0.0,
+   "from": "the old warehouse row",
+   "said": "the old warehouse row"
+  },
+  "chapel": {
+   "x_m": 100.0,
+   "z_m": 0.0,
+   "from": "Father Walsh's chapel and the presbytery door beside it",
+   "said": "Father Walsh's chapel"
+  },
+  "chapel_hall": {
+   "x_m": 100.0,
+   "z_m": 40.0,
+   "from": "the chapel hall",
+   "said": "the chapel hall"
+  },
+  "market": {
+   "x_m": 100.0,
+   "z_m": -40.0,
+   "from": "the open market, on its days",
+   "said": "the open market"
+  },
+  "boarding_house": {
+   "x_m": 140.0,
+   "z_m": 0.0,
+   "from": "the boarding house's front room",
+   "said": "the front room of the boarding house"
+  },
+  "flats": {
+   "x_m": 140.0,
+   "z_m": 40.0,
+   "from": "the council flats' landings and laundry room",
+   "said": "the council flats"
+  },
+  "allotments": {
+   "x_m": 140.0,
+   "z_m": -40.0,
+   "from": "the allotments by the railway",
+   "said": "the allotments by the railway"
+  }
+ },
+ "areas": {
+  "mickeys": {"street": true, 
+   "places": ["mickeys_office", "mickeys_rank"],
+   "names": ["Mickey's", "the office", "the cab office", "the rank"],
+   "hours": {"mon": [7, 27], "tue": [7, 27], "wed": [7, 27], "thu": [7, 27], "fri": [7, 27], "sat": [7, 27], "sun": [9, 27]},
+   "hours_breaks": {"sun": [[18, 19], [23, 24]]}
+  },
+  "fish_market": {"street": true, 
+   "places": ["fish_counter", "fish_front"],
+   "names": ["the fish market", "the fishmonger's", "the market"],
+   "hours": {"mon": [7.5, 14], "tue": [7.5, 14], "wed": [7.5, 13], "thu": [7.5, 14], "fri": [7.5, 14], "sat": [7.5, 14]}
+  },
+  "ritas": {"keeper": "rita", "street": true, 
+   "places": ["ritas_counter", "ritas_step"],
+   "names": ["Rita's", "the pawn shop", "the pawnbroker's", "the pawn"],
+   "hours": {"mon": [9, 17.5], "tue": [9, 17.5], "wed": [9, 13], "thu": [9, 17.5], "fri": [9, 17.5], "sat": [9, 17.5]}
+  },
+  "kiosk": {"street": true, 
+   "places": ["kiosk"],
+   "names": ["the kiosk"],
+   "hours": {"mon": [6, 18], "tue": [6, 18], "wed": [6, 18], "thu": [6, 18], "fri": [6, 18], "sat": [6, 18], "sun": [7, 14]}
+  },
+  "laundry": {"street": true, 
+   "places": ["laundry_front", "laundry_counter"],
+   "names": ["the steam laundry", "the laundry", "the laundrette"],
+   "hours": {"mon": [8, 17.5], "tue": [8, 17.5], "wed": [8, 17.5], "thu": [8, 17.5], "fri": [8, 17.5], "sat": [8, 17.5]}
+  },
+  "quay_landing": {
+   "places": ["quay_landing"],
+   "names": ["the landing"]
+  },
+  "quay": {"street": true, 
+   "places": ["quay"],
+   "names": ["the quay"]
+  },
+  "adas": {"street": true, 
+   "places": ["adas_step"],
+   "names": ["Ada's"]
+  },
+  "cafe": {"street": true, 
+   "places": ["cafe", "cafe_front"],
+   "names": ["the cafe", "the caff"],
+   "hours": {"mon": [6.5, 22], "tue": [6.5, 22], "wed": [6.5, 22], "thu": [6.5, 22], "fri": [6.5, 22], "sat": [6.5, 22], "sun": [8, 12]}
+  },
+  "newsagent": {"street": true, 
+   "places": ["pension_counter"],
+   "names": ["the newsagent's", "the paper shop"],
+   "hours": {"mon": [6, 17.5], "tue": [6, 17.5], "wed": [6, 17.5], "thu": [6, 17.5], "fri": [6, 17.5], "sat": [6, 17.5], "sun": [7, 12]},
+   "hours_note": "the pensions counter nine till half five on weekdays"
+  },
+  "hals": {"keeper": "hal", "street": true, 
+   "places": ["hals_shop"],
+   "names": ["Hal's"],
+   "hours": {"mon": [10, 18], "tue": [10, 18], "wed": [10, 13], "thu": [10, 18], "fri": [10, 18], "sat": [10, 18]},
+   "hours_breaks": {"mon": [11, 12]}
+  },
+  "bus_stop": {"street": true, 
+   "places": ["bus_stop"],
+   "names": ["the bus stop"]
+  },
+  "docks": {
+   "places": ["docks"],
+   "names": ["the docks", "the dock gate"]
+  },
+  "fish_dock": {
+   "within": "docks",
+   "places": ["fish_dock"],
+   "names": ["the fish dock", "the fish market"]
+  },
+  "repair_yard": {
+   "within": "docks",
+   "places": ["repair_yard"],
+   "names": ["the repair yard", "the boatyard"]
+  },
+  "harbour_office": {
+   "within": "docks",
+   "places": ["harbour_office"],
+   "names": ["the harbour office", "the harbourmaster's"]
+  },
+  "customs": {
+   "within": "docks",
+   "places": ["customs_shed"],
+   "names": ["the customs shed", "customs"]
+  },
+  "ferry": {
+   "places": ["ferry_stop"],
+   "names": ["the ferry landing", "the ferry"]
+  },
+  "warehouses": {
+   "places": ["warehouse_row"],
+   "names": ["the warehouses", "warehouse row"]
+  },
+  "chapel": {
+   "places": ["chapel", "chapel_hall"],
+   "names": ["the chapel", "the church"]
+  },
+  "market": {
+   "places": ["market"],
+   "names": ["the market"],
+   "hours": {"tue": [8, 16], "fri": [8, 16], "sat": [8, 16]}
+  },
+  "boarding_house": {
+   "places": ["boarding_house"],
+   "names": ["the boarding house"]
+  },
+  "flats": {
+   "places": ["flats"],
+   "names": ["the flats"]
+  },
+  "allotments": {
+   "places": ["allotments"],
+   "names": ["the allotments"]
+  }
+ },
+ "people": [
+  {
+   "id": "rocco",
+   "temperament": {"nerve": 0.7, "dutiful": 0.2, "willingness": 0.3, "from": "Ron's card: big, slow-moving, sees everything and forgets none of it; no appetite for trouble that isn't paid for (production/audits/sweep-2026-10-05/U3-DESIGN-2026-10-27.md, 3 November)"},
+   "keepsQuiet": "owner",
+   "called": "Ron Kirby, who keeps Mickey's door and the rank",
+   "name": "Ron Kirby",
+   "role": "Ron Kirby: Mickey's door and rank (canon)",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "cafe"
+    ],
+    [
+     8,
+     "mickeys_rank"
+    ],
+    [
+     12,
+     "fish_front"
+    ],
+    [
+     13,
+     "mickeys_rank"
+    ],
+    [
+     17,
+     "quay"
+    ],
+    [
+     19,
+     "mickeys_office"
+    ],
+    [
+     23,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "allotments"
+     ],
+     [
+      13,
+      "off"
+     ],
+     [
+      19,
+      "mickeys_office"
+     ],
+     [
+      23,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lena",
+   "temperament": {"nerve": 0.35, "dutiful": 0.3, "willingness": 0.5, "from": "Sheila's card: guarded but fair, dry, watchful; tired and quietly worried (production/audits/sweep-2026-10-05/U3-DESIGN-2026-10-27.md, 3 November)"},
+   "keepsQuiet": "owner",
+   "namesHim": "on-trust",
+   "called": "Sheila Dunn, Mickey's bookkeeper",
+   "name": "Sheila Dunn",
+   "role": "Sheila Dunn: Mickey's bookkeeper (canon)",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "mickeys_office"
+    ],
+    [
+     12,
+     "fish_front"
+    ],
+    [
+     13,
+     "mickeys_office"
+    ],
+    [
+     17,
+     "ritas_step"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "thu": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "pension_counter"
+     ],
+     [
+      10,
+      "mickeys_office"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "mickeys_office"
+     ],
+     [
+      17,
+      "ritas_step"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "mickeys_office"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "zlata",
+   "called": "the dispatcher at the cab office",
+   "role": "the cab office's dispatcher",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "mickeys_office"
+    ],
+    [
+     12,
+     "mickeys_rank"
+    ],
+    [
+     13,
+     "mickeys_office"
+    ],
+    [
+     20,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "mickeys_office"
+     ],
+     [
+      16,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ferko",
+   "called": "a day driver on Mickey's rank",
+   "role": "a day cab driver on Mickey's rank",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "cafe"
+    ],
+    [
+     8,
+     "mickeys_rank"
+    ],
+    [
+     19,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      12,
+      "mickeys_rank"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dusan",
+   "called": "the night cab driver",
+   "role": "the night cab driver",
+   "routine": [
+    [
+     0,
+     "mickeys_rank"
+    ],
+    [
+     3,
+     "off"
+    ],
+    [
+     18,
+     "mickeys_rank"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "mickeys_rank"
+     ],
+     [
+      3,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "june",
+   "called": "June, Mickey's daughter, back for the funeral",
+   "name": "June",
+   "role": "June: Mickey's daughter, back for the funeral (canon)",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     10,
+     "mickeys_office"
+    ],
+    [
+     12,
+     "off"
+    ],
+    [
+     16,
+     "chapel"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "chapel"
+     ],
+     [
+      12,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sam",
+   "temperament": {"nerve": 0.2, "dutiful": 0.3, "willingness": 0.8, "from": "Darren's card: cheerfully spineless, easily bought, easily scared (production/audits/sweep-2026-10-05/U3-DESIGN-2026-10-27.md, 3 November)"},
+   "keepsQuiet": "anyone",
+   "called": "Darren Milner, the street hustler, always on his rounds",
+   "name": "Darren Milner",
+   "role": "Darren Milner: the street hustler, on his rounds (canon)",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "cafe"
+    ],
+    [
+     10,
+     "ritas_step"
+    ],
+    [
+     12,
+     "fish_front"
+    ],
+    [
+     13,
+     "laundry_front"
+    ],
+    [
+     15,
+     "mickeys_rank"
+    ],
+    [
+     17,
+     "quay"
+    ],
+    [
+     19,
+     "mickeys_rank"
+    ],
+    [
+     20,
+     "warehouse_row"
+    ],
+    [
+     22,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "cafe"
+     ],
+     [
+      10,
+      "docks"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "ferry_stop"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      17,
+      "quay"
+     ],
+     [
+      19,
+      "mickeys_rank"
+     ],
+     [
+      20,
+      "cafe"
+     ],
+     [
+      22,
+      "off"
+     ]
+    ],
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "cafe"
+     ],
+     [
+      10,
+      "ritas_step"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "kiosk"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      17,
+      "quay"
+     ],
+     [
+      19,
+      "mickeys_rank"
+     ],
+     [
+      20,
+      "warehouse_row"
+     ],
+     [
+      22,
+      "off"
+     ]
+    ],
+    "thu": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "cafe"
+     ],
+     [
+      10,
+      "docks"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "ferry_stop"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      17,
+      "quay"
+     ],
+     [
+      19,
+      "mickeys_rank"
+     ],
+     [
+      20,
+      "cafe"
+     ],
+     [
+      22,
+      "off"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "cafe"
+     ],
+     [
+      10,
+      "market"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "ritas_step"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      17,
+      "quay"
+     ],
+     [
+      19,
+      "mickeys_rank"
+     ],
+     [
+      20,
+      "warehouse_row"
+     ],
+     [
+      22,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      11,
+      "market"
+     ],
+     [
+      13,
+      "off"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      17,
+      "quay"
+     ],
+     [
+      19,
+      "mickeys_rank"
+     ],
+     [
+      21,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      13,
+      "kiosk"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ada",
+   "called": "Ada, the widow who keeps a window on Quay Street",
+   "name": "Ada",
+   "role": "Ada: the widow who keeps a window on Quay Street (canon)",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "adas_step"
+    ],
+    [
+     10,
+     "laundry_front"
+    ],
+    [
+     11,
+     "fish_counter"
+    ],
+    [
+     12,
+     "fish_front"
+    ],
+    [
+     13,
+     "adas_step"
+    ],
+    [
+     16,
+     "mickeys_rank"
+    ],
+    [
+     17,
+     "adas_step"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "thu": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "pension_counter"
+     ],
+     [
+      10,
+      "laundry_front"
+     ],
+     [
+      11,
+      "fish_counter"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "adas_step"
+     ],
+     [
+      16,
+      "mickeys_rank"
+     ],
+     [
+      17,
+      "adas_step"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "chapel"
+     ],
+     [
+      11,
+      "chapel_hall"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      14,
+      "adas_step"
+     ],
+     [
+      17,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "noor",
+   "called": "Alison Sedman, the reporter, out on her rounds",
+   "name": "Alison Sedman",
+   "role": "Alison Sedman: the reporter on her rounds (canon)",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "laundry_front"
+    ],
+    [
+     10,
+     "pension_counter"
+    ],
+    [
+     11,
+     "kiosk"
+    ],
+    [
+     12,
+     "fish_front"
+    ],
+    [
+     13,
+     "off"
+    ],
+    [
+     15,
+     "mickeys_rank"
+    ],
+    [
+     16,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "laundry_front"
+     ],
+     [
+      10,
+      "ferry_stop"
+     ],
+     [
+      11,
+      "kiosk"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "off"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      16,
+      "off"
+     ]
+    ],
+    "thu": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "laundry_front"
+     ],
+     [
+      10,
+      "ferry_stop"
+     ],
+     [
+      11,
+      "kiosk"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "off"
+     ],
+     [
+      15,
+      "mickeys_rank"
+     ],
+     [
+      16,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      11,
+      "kiosk"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "marla",
+   "called": "the woman from the fish shop, who buys on the fish dock",
+   "role": "the fish shop's woman, who buys on the fish dock",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     5,
+     "fish_dock"
+    ],
+    [
+     7,
+     "fish_counter"
+    ],
+    [
+     14,
+     "fish_front"
+    ],
+    [
+     15,
+     "off"
+    ]
+   ],
+   "days": {
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      5,
+      "fish_dock"
+     ],
+     [
+      7,
+      "fish_counter"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "fish_counter"
+     ],
+     [
+      14,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "joey",
+   "called": "a dock hand on the quay",
+   "role": "a dock hand working the quay at the street's end",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     6,
+     "quay"
+    ],
+    [
+     12,
+     "mickeys_rank"
+    ],
+    [
+     13,
+     "quay"
+    ],
+    [
+     15,
+     "mickeys_rank"
+    ],
+    [
+     17,
+     "ritas_step"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rita",
+   "police": "never",
+   "called": "Rita, who keeps the pawn shop",
+   "name": "Rita",
+   "role": "keeps Rita's pawn",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "ritas_counter"
+    ],
+    [
+     13,
+     "ritas_step"
+    ],
+    [
+     14,
+     "ritas_counter"
+    ],
+    [
+     17,
+     "ritas_step"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "ritas_counter"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "victor",
+   "police": "never",
+   "called": "the pawn's back-room hand",
+   "role": "the pawn's back room",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     10,
+     "ritas_counter"
+    ],
+    [
+     16,
+     "ritas_step"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "ritas_counter"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hal",
+   "police": "never",
+   "called": "Hal, who keeps the coin shop that sells no coins",
+   "name": "Hal",
+   "role": "keeps the coin shop that sells no coins; calls on Rita's on Mondays",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     10,
+     "hals_shop"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "mon": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "hals_shop"
+     ],
+     [
+      11,
+      "ritas_counter"
+     ],
+     [
+      12,
+      "hals_shop"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "hals_shop"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tibor",
+   "police": "never",
+   "called": "a customs officer who lives past Rita's",
+   "role": "a customs officer, home past Rita's",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     8,
+     "customs_shed"
+    ],
+    [
+     13,
+     "harbour_office"
+    ],
+    [
+     17,
+     "ritas_step"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "emil",
+   "called": "Father Walsh, who says mass and calls on the old",
+   "name": "Father Walsh",
+   "role": "Father Walsh (canon, Father Brendan Walsh, Irish-born): mass, the presbytery, calls on the old",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "chapel"
+    ],
+    [
+     13,
+     "adas_step"
+    ],
+    [
+     14,
+     "chapel"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "chapel"
+     ],
+     [
+      11,
+      "market"
+     ],
+     [
+      12,
+      "chapel"
+     ],
+     [
+      13,
+      "adas_step"
+     ],
+     [
+      14,
+      "chapel"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "chapel"
+     ],
+     [
+      11,
+      "market"
+     ],
+     [
+      12,
+      "chapel"
+     ],
+     [
+      13,
+      "adas_step"
+     ],
+     [
+      14,
+      "chapel"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "chapel"
+     ],
+     [
+      11,
+      "chapel_hall"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vesna",
+   "called": "Father Walsh's housekeeper",
+   "role": "keeps Father Walsh's house and buys for his table",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "chapel"
+    ],
+    [
+     11,
+     "fish_counter"
+    ],
+    [
+     12,
+     "chapel"
+    ],
+    [
+     21,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "chapel"
+     ],
+     [
+      10,
+      "market"
+     ],
+     [
+      11,
+      "fish_counter"
+     ],
+     [
+      12,
+      "chapel"
+     ],
+     [
+      21,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "chapel"
+     ],
+     [
+      10,
+      "market"
+     ],
+     [
+      11,
+      "fish_counter"
+     ],
+     [
+      12,
+      "chapel"
+     ],
+     [
+      21,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "chapel"
+     ],
+     [
+      11,
+      "chapel_hall"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "magda",
+   "called": "the chapel's cleaner, who does its flowers",
+   "role": "cleans the chapel and does its flowers",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     8,
+     "chapel"
+    ],
+    [
+     12,
+     "off"
+    ]
+   ],
+   "days": {
+    "mon": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "chapel"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      14,
+      "adas_step"
+     ],
+     [
+      15,
+      "off"
+     ]
+    ],
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "chapel"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      14,
+      "adas_step"
+     ],
+     [
+      15,
+      "off"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "chapel"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      14,
+      "adas_step"
+     ],
+     [
+      15,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "chapel"
+     ],
+     [
+      11,
+      "chapel_hall"
+     ],
+     [
+      12,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "zora",
+   "called": "a washerwoman at the steam laundry",
+   "role": "a washerwoman at the steam laundry",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     6,
+     "laundry_counter"
+    ],
+    [
+     14,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      6,
+      "laundry_counter"
+     ],
+     [
+      12,
+      "fish_front"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "iva",
+   "called": "a presser at the steam laundry",
+   "role": "works the steam laundry's presses",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     8,
+     "laundry_counter"
+    ],
+    [
+     17,
+     "flats"
+    ],
+    [
+     19,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "selma",
+   "called": "a laundress at the steam laundry",
+   "role": "a laundress",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     8,
+     "laundry_counter"
+    ],
+    [
+     16,
+     "flats"
+    ],
+    [
+     19,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tanja",
+   "called": "a laundress at the steam laundry",
+   "role": "a laundress",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "laundry_counter"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "katarina",
+   "called": "the seamstress who does alterations at the laundry and sells on the market",
+   "role": "a seamstress who takes in alterations at the laundry, and sells on the market",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "laundry_counter"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "market"
+     ],
+     [
+      12,
+      "laundry_counter"
+     ],
+     [
+      17,
+      "off"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "market"
+     ],
+     [
+      12,
+      "laundry_counter"
+     ],
+     [
+      17,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "market"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ines",
+   "called": "the pawn's appraiser",
+   "role": "the pawn's appraiser",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "ritas_counter"
+    ],
+    [
+     17,
+     "ritas_step"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "ritas_counter"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "marta",
+   "called": "the pawn's clerk",
+   "role": "the pawn's clerk",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "ritas_counter"
+    ], [11, "ritas_step"], [12, "ritas_counter"],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "wed": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "ritas_counter"
+     ], [11, "ritas_step"], [12, "ritas_counter"],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "jelena",
+   "called": "a locksmith who works the pawn's counter in the mornings",
+   "role": "a locksmith who works from the pawn's counter in the mornings",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     8,
+     "ritas_counter"
+    ],
+    [
+     12,
+     "repair_yard"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "mon": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "ritas_counter"
+     ],
+     [
+      12,
+      "repair_yard"
+     ],
+     [
+      16,
+      "mickeys_office"
+     ],
+     [
+      17,
+      "off"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "ritas_counter"
+     ],
+     [
+      14,
+      "repair_yard"
+     ],
+     [
+      17,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "ritas_counter"
+     ],
+     [
+      12,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "stipe",
+   "called": "a crane driver on the docks",
+   "role": "a crane driver on the docks, home by the quay",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     6,
+     "docks"
+    ],
+    [
+     17,
+     "quay"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fabjan",
+   "called": "a net mender on the docks",
+   "role": "mends nets on the docks",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     6,
+     "docks"
+    ],
+    [
+     17,
+     "quay"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "goran",
+   "called": "a customs assistant on the docks",
+   "role": "a customs assistant on the docks",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     8,
+     "docks"
+    ],
+    [
+     12,
+     "customs_shed"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "docks"
+     ],
+     [
+      12,
+      "customs_shed"
+     ],
+     [
+      17,
+      "off"
+     ],
+     [
+      18,
+      "cafe"
+     ],
+     [
+      21,
+      "off"
+     ]
+    ],
+    "thu": [
+     [
+      0,
+      "off"
+     ],
+     [
+      8,
+      "docks"
+     ],
+     [
+      12,
+      "customs_shed"
+     ],
+     [
+      17,
+      "off"
+     ],
+     [
+      18,
+      "cafe"
+     ],
+     [
+      21,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      11,
+      "market"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tomas",
+   "called": "a boat repairer from the yard",
+   "role": "a boat repairer; breakfast at the street's cafe, the docks twice a week",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "cafe"
+    ],
+    [
+     8,
+     "repair_yard"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "cafe"
+     ],
+     [
+      8,
+      "repair_yard"
+     ],
+     [
+      10,
+      "docks"
+     ],
+     [
+      12,
+      "repair_yard"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "thu": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "cafe"
+     ],
+     [
+      8,
+      "repair_yard"
+     ],
+     [
+      10,
+      "docks"
+     ],
+     [
+      12,
+      "repair_yard"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "luka",
+   "called": "a locksmith and repairman at the yard",
+   "role": "a locksmith and repairman at the yard",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "cafe"
+    ],
+    [
+     8,
+     "repair_yard"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "allotments"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bruno",
+   "called": "a clerk at the harbour office",
+   "role": "a harbour clerk",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "harbour_office"
+    ],
+    [
+     12,
+     "ferry_stop"
+    ],
+    [
+     13,
+     "harbour_office"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "petra",
+   "called": "the ferry's ticket clerk, who lodges at the boarding house",
+   "role": "the ferry's ticket clerk; lodges at the boarding house",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "ferry_stop"
+    ],
+    [
+     19,
+     "off"
+    ]
+   ],
+   "days": {
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "ferry_stop"
+     ],
+     [
+      19,
+      "mickeys_rank"
+     ],
+     [
+      20,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dario",
+   "called": "a ferryman",
+   "role": "a ferryman",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     6,
+     "ferry_stop"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      6,
+      "ferry_stop"
+     ],
+     [
+      17,
+      "quay"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sanja",
+   "called": "the woman who keeps the boarding house",
+   "role": "keeps the boarding house; buys fish for her lodgers",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "boarding_house"
+    ],
+    [
+     11,
+     "fish_counter"
+    ],
+    [
+     12,
+     "fish_front"
+    ],
+    [
+     13,
+     "boarding_house"
+    ],
+    [
+     20,
+     "off"
+    ]
+   ],
+   "days": {
+    "sat": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "boarding_house"
+     ],
+     [
+      20,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "boarding_house"
+     ],
+     [
+      20,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hana",
+   "called": "the letter writer at the newsagent's pension counter",
+   "role": "writes letters and fills in forms for people, at the newsagent's pension counter",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "adas_step"
+    ],
+    [
+     10,
+     "pension_counter"
+    ],
+    [
+     13,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "adas_step"
+     ],
+     [
+      10,
+      "pension_counter"
+     ],
+     [
+      11,
+      "market"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "adas_step"
+     ],
+     [
+      10,
+      "pension_counter"
+     ],
+     [
+      11,
+      "market"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "franjo",
+   "called": "the sign painter doing the street's boards this month",
+   "role": "a sign painter, on the street's boards this month",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "cafe"
+    ],
+    [
+     8,
+     "mickeys_rank"
+    ],
+    [
+     12,
+     "off"
+    ],
+    [
+     13,
+     "laundry_front"
+    ],
+    [
+     17,
+     "off"
+    ]
+   ],
+   "days": {
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      7,
+      "cafe"
+     ],
+     [
+      9,
+      "flats"
+     ],
+     [
+      11,
+      "mickeys_rank"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      13,
+      "laundry_front"
+     ],
+     [
+      17,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ],
+     [
+      10,
+      "allotments"
+     ],
+     [
+      13,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "danica",
+   "called": "the rent collector's runner",
+   "role": "runs for the rent collector",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     9,
+     "flats"
+    ],
+    [
+     12,
+     "off"
+    ],
+    [
+     13,
+     "kiosk"
+    ],
+    [
+     14,
+     "off"
+    ],
+    [
+     17,
+     "quay"
+    ],
+    [
+     18,
+     "off"
+    ]
+   ],
+   "days": {
+    "tue": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "flats"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      13,
+      "kiosk"
+     ],
+     [
+      14,
+      "off"
+     ]
+    ],
+    "thu": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "flats"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      13,
+      "kiosk"
+     ],
+     [
+      14,
+      "off"
+     ]
+    ],
+    "fri": [
+     [
+      0,
+      "off"
+     ],
+     [
+      9,
+      "flats"
+     ],
+     [
+      10,
+      "mickeys_office"
+     ],
+     [
+      11,
+      "flats"
+     ],
+     [
+      12,
+      "off"
+     ],
+     [
+      13,
+      "kiosk"
+     ],
+     [
+      14,
+      "off"
+     ],
+     [
+      17,
+      "quay"
+     ],
+     [
+      18,
+      "off"
+     ]
+    ],
+    "sat": [
+     [
+      0,
+      "off"
+     ]
+    ],
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "drago",
+   "police": "never",
+   "called": "a scrap dealer on the warehouse row",
+   "role": "a scrap dealer on the old warehouse row",
+   "routine": [
+    [
+     0,
+     "off"
+    ],
+    [
+     7,
+     "cafe"
+    ],
+    [
+     9,
+     "warehouse_row"
+    ],
+    [
+     21,
+     "off"
+    ]
+   ],
+   "days": {
+    "sun": [
+     [
+      0,
+      "off"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "filip",
+   "called": "the night watchman on the warehouse row",
+   "role": "the night watchman on the warehouse row",
+   "routine": [
+    [
+     0,
+     "warehouse_row"
+    ],
+    [
+     7,
+     "off"
+    ],
+    [
+     17,
+     "warehouse_row"
+    ]
+   ]
+  },
+  {
+   "id": "outfit_man",
+   "police": "never",
+   "circle": "night",
+   "called": "a man who hangs about the ferry landing at night",
+   "role": "one of the outfit Mickey had his arrangement with, never named; at the ferry landing at night (town list 6z)",
+   "routine": [
+    [
+     0,
+     "ferry_stop"
+    ],
+    [
+     1,
+     "off"
+    ],
+    [
+     9,
+     "cafe"
+    ],
+    [
+     10,
+     "off"
+    ],
+    [
+     20,
+     "warehouse_row"
+    ],
+    [
+     22,
+     "ferry_stop"
+    ]
+   ]
+  }
+ ],
+ "ties": [
+  [
+   "outfit_man",
+   "sam",
+   0.45,
+   "cafe 09:00 Mon,Tue,Wed,Thu,Fri; warehouse_row 20:00 Mon,Wed,Fri; warehouse_row 21:00 Mon,Wed,Fri"
+  ],
+  [
+   "rocco",
+   "lena",
+   0.7,
+   "mickeys_rank/mickeys_office 10:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank/mickeys_office 11:00 Mon,Tue,Wed,Thu,Fri,Sat; fish_front 12:00 Mon,Tue,Wed,Thu,Fri,Sat; ..."
+  ],
+  [
+   "rocco",
+   "sam",
+   0.8,
+   "mickeys_rank 15:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 16:00 Mon,Tue,Wed,Thu,Fri,Sat; quay 17:00 Mon,Tue,Wed,Thu,Fri,Sat; ..."
+  ],
+  [
+   "sam",
+   "lena",
+   0.6,
+   "fish_front 12:00 Mon,Tue,Wed,Thu,Fri; mickeys_rank/mickeys_office 15:00 Mon,Tue,Wed,Thu,Fri; mickeys_rank/mickeys_office 16:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "ada",
+   "lena",
+   0.6,
+   "fish_counter/mickeys_office 11:00 Mon,Tue,Wed,Thu,Fri,Sat; fish_front 12:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank/mickeys_office 16:00 Mon,Tue,Wed,Thu,Fri; ..."
+  ],
+  [
+   "ada",
+   "sam",
+   0.5,
+   "mickeys_rank 16:00 Mon,Tue,Wed,Thu,Fri,Sat; fish_front 12:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "marla",
+   "ada",
+   0.5,
+   "fish_counter 11:00 Mon,Tue,Wed,Thu,Fri,Sat; fish_counter/fish_front 12:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "marla",
+   "sam",
+   0.4,
+   "fish_counter/fish_front 12:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "joey",
+   "rocco",
+   0.6,
+   "mickeys_rank/fish_front 12:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 15:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 16:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "joey",
+   "sam",
+   0.3,
+   "mickeys_rank 15:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 16:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank/fish_front 12:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "noor",
+   "ada",
+   0.7,
+   "kiosk/fish_counter 11:00 Mon,Tue,Wed,Thu,Fri,Sat; fish_front 12:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "noor",
+   "sam",
+   0.6,
+   "fish_front 12:00 Mon,Tue,Wed,Thu,Fri; mickeys_rank 15:00 Mon,Tue,Wed,Thu,Fri; kiosk/ritas_step 11:00 Mon,Wed"
+  ],
+  [
+   "noor",
+   "lena",
+   0.5,
+   "fish_front 12:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank/mickeys_office 15:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "noor",
+   "rocco",
+   0.5,
+   "fish_front 12:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 15:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "noor",
+   "marla",
+   0.4,
+   "kiosk/fish_counter 11:00 Mon,Tue,Wed,Thu,Fri,Sat; fish_front/fish_counter 12:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "victor",
+   "lena",
+   0.4,
+   "ritas_step 17:00 Mon,Tue,Thu,Fri"
+  ],
+  [
+   "victor",
+   "sam",
+   0.5,
+   "ritas_counter/ritas_step 10:00 Mon,Wed; ritas_counter/ritas_step 11:00 Mon,Wed; ritas_counter/ritas_step 13:00 Fri; ..."
+  ],
+  [
+   "ferko",
+   "joey",
+   0.5,
+   "mickeys_rank 12:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 15:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 16:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "ferko",
+   "sam",
+   0.4,
+   "mickeys_rank 15:00 daily; mickeys_rank 16:00 daily; mickeys_rank/fish_front 12:00 Mon,Tue,Wed,Thu,Fri; ..."
+  ],
+  [
+   "rita",
+   "victor",
+   0.6,
+   "ritas_counter 10:00 Mon,Tue,Wed,Thu,Fri,Sat; ritas_counter 11:00 Mon,Tue,Wed,Thu,Fri,Sat; ritas_counter 12:00 Mon,Tue,Wed,Thu,Fri,Sat; ..."
+  ],
+  [
+   "rita",
+   "joey",
+   0.4,
+   "ritas_step 17:00 Mon,Tue,Thu,Fri,Sat"
+  ],
+  [
+   "rita",
+   "tibor",
+   0.4,
+   "ritas_step 17:00 Mon,Tue,Thu,Fri"
+  ],
+  [
+   "vesna",
+   "ada",
+   0.5,
+   "fish_counter 11:00 Mon,Tue,Wed,Thu,Fri,Sat; chapel 10:00 Sun; chapel_hall 11:00 Sun"
+  ],
+  [
+   "vesna",
+   "marla",
+   0.4,
+   "fish_counter 11:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "tibor",
+   "joey",
+   0.4,
+   "ritas_step 17:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "june",
+   "lena",
+   0.5,
+   "mickeys_office 10:00 Mon,Tue,Wed,Thu,Fri; mickeys_office 11:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "june",
+   "emil",
+   0.45,
+   "chapel 16:00 Mon,Tue,Wed,Thu,Fri; chapel 10:00 Sun"
+  ],
+  [
+   "emil",
+   "vesna",
+   0.7,
+   "chapel 09:00 daily; chapel 07:00 Mon,Tue,Wed,Thu,Fri,Sat; chapel 08:00 Mon,Tue,Wed,Thu,Fri,Sat; ..."
+  ],
+  [
+   "emil",
+   "ada",
+   0.6,
+   "adas_step 13:00 Mon,Tue,Wed,Thu,Fri,Sat; chapel 10:00 Sun; chapel_hall 11:00 Sun"
+  ],
+  [
+   "zlata",
+   "joey",
+   0.5,
+   "mickeys_rank 12:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_office/mickeys_rank 15:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_office/mickeys_rank 16:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "zlata",
+   "ferko",
+   0.45,
+   "mickeys_office/mickeys_rank 13:00 daily; mickeys_office/mickeys_rank 14:00 daily; mickeys_office/mickeys_rank 15:00 daily; ..."
+  ],
+  [
+   "zlata",
+   "sam",
+   0.4,
+   "mickeys_office/mickeys_rank 15:00 daily; mickeys_office/mickeys_rank 16:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_office/mickeys_rank 19:00 Mon,Tue,Wed,Thu,Fri,Sat; ..."
+  ],
+  [
+   "hal",
+   "sam",
+   0.3,
+   "ritas_counter/ritas_step 11:00 Mon"
+  ],
+  [
+   "hal",
+   "rita",
+   0.3,
+   "ritas_counter 11:00 Mon"
+  ],
+  [
+   "petra",
+   "noor",
+   0.4,
+   "ferry_stop 10:00 Tue,Thu"
+  ],
+  [
+   "petra",
+   "rocco",
+   0.3,
+   "mickeys_rank/mickeys_office 19:00 Fri"
+  ],
+  [
+   "tomas",
+   "rocco",
+   0.3,
+   "cafe 07:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "tomas",
+   "sam",
+   0.4,
+   "docks 10:00 Tue,Thu; docks 11:00 Tue,Thu"
+  ],
+  [
+   "magda",
+   "ada",
+   0.5,
+   "adas_step 14:00 Mon,Wed,Fri; chapel 10:00 Sun; chapel_hall 11:00 Sun"
+  ],
+  [
+   "bruno",
+   "petra",
+   0.3,
+   "ferry_stop 12:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "sanja",
+   "ada",
+   0.4,
+   "fish_counter 11:00 Mon,Tue,Wed,Thu,Fri; fish_front 12:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "sanja",
+   "noor",
+   0.5,
+   "fish_counter/kiosk 11:00 Mon,Tue,Wed,Thu,Fri; fish_front 12:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "sanja",
+   "rocco",
+   0.3,
+   "fish_counter/mickeys_rank 11:00 Mon,Tue,Wed,Thu,Fri; fish_front 12:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "goran",
+   "sam",
+   0.5,
+   "docks 10:00 Tue,Thu; docks 11:00 Tue,Thu; cafe 20:00 Tue,Thu; ..."
+  ],
+  [
+   "goran",
+   "fabjan",
+   0.3,
+   "docks 08:00 Mon,Tue,Wed,Thu,Fri; docks 09:00 Mon,Tue,Wed,Thu,Fri; docks 10:00 Mon,Tue,Wed,Thu,Fri; ..."
+  ],
+  [
+   "katarina",
+   "ada",
+   0.3,
+   "laundry_counter/laundry_front 10:00 Mon,Wed,Thu"
+  ],
+  [
+   "katarina",
+   "sam",
+   0.5,
+   "market 11:00 Fri,Sat; market 10:00 Fri; market 12:00 Sat; ..."
+  ],
+  [
+   "stipe",
+   "sam",
+   0.5,
+   "quay 17:00 Mon,Tue,Wed,Thu,Fri; docks 10:00 Tue,Thu; docks 11:00 Tue,Thu"
+  ],
+  [
+   "stipe",
+   "rocco",
+   0.3,
+   "quay 17:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "drago",
+   "sam",
+   0.5,
+   "warehouse_row 20:00 Mon,Wed,Fri"
+  ],
+  [
+   "drago",
+   "rocco",
+   0.3,
+   "cafe 07:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "hana",
+   "ada",
+   0.6,
+   "adas_step 09:00 Mon,Tue,Wed,Fri,Sat"
+  ],
+  [
+   "hana",
+   "noor",
+   0.4,
+   "pension_counter 10:00 Mon,Wed,Fri"
+  ],
+  [
+   "hana",
+   "sam",
+   0.3,
+   "market 11:00 Fri"
+  ],
+  [
+   "zora",
+   "noor",
+   0.4,
+   "laundry_counter/laundry_front 09:00 Mon,Tue,Wed,Thu,Fri; fish_front 12:00 Sat"
+  ],
+  [
+   "zora",
+   "ada",
+   0.5,
+   "laundry_counter/laundry_front 10:00 Mon,Tue,Wed,Thu,Fri,Sat; fish_front 12:00 Sat"
+  ],
+  [
+   "zora",
+   "lena",
+   0.3,
+   "fish_front 12:00 Sat"
+  ],
+  [
+   "franjo",
+   "lena",
+   0.5,
+   "mickeys_rank/mickeys_office 11:00 Mon,Tue,Wed,Thu,Fri; mickeys_rank/mickeys_office 10:00 Mon,Tue,Wed,Thu; mickeys_rank/mickeys_office 09:00 Mon,Tue,Wed"
+  ],
+  [
+   "franjo",
+   "rocco",
+   0.4,
+   "cafe 07:00 Mon,Tue,Wed,Thu,Fri; mickeys_rank 11:00 Mon,Tue,Wed,Thu,Fri; mickeys_rank 08:00 Mon,Tue,Wed,Thu; ..."
+  ],
+  [
+   "danica",
+   "sam",
+   0.45,
+   "quay 17:00 Mon,Wed,Fri; kiosk 13:00 Wed; kiosk/ritas_step 13:00 Fri"
+  ],
+  [
+   "danica",
+   "lena",
+   0.4,
+   "mickeys_office 10:00 Fri"
+  ],
+  [
+   "danica",
+   "franjo",
+   0.3,
+   "flats 09:00 Fri"
+  ],
+  [
+   "luka",
+   "rocco",
+   0.4,
+   "cafe 07:00 Mon,Tue,Wed,Thu,Fri,Sat; allotments 10:00 Sun; allotments 11:00 Sun; ..."
+  ],
+  [
+   "dusan",
+   "rocco",
+   0.5,
+   "mickeys_rank/mickeys_office 19:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank/mickeys_office 20:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank/mickeys_office 21:00 Mon,Tue,Wed,Thu,Fri,Sat; ..."
+  ],
+  [
+   "dusan",
+   "sam",
+   0.6,
+   "mickeys_rank 19:00 Mon,Tue,Wed,Thu,Fri,Sat; mickeys_rank 20:00 Sat"
+  ],
+  [
+   "iva",
+   "noor",
+   0.5,
+   "laundry_counter/laundry_front 09:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "iva",
+   "sam",
+   0.4,
+   "laundry_counter/laundry_front 13:00 Mon; laundry_counter/laundry_front 14:00 Mon"
+  ],
+  [
+   "fabjan",
+   "sam",
+   0.4,
+   "quay 17:00 Mon,Tue,Wed,Thu,Fri; docks 10:00 Tue,Thu; docks 11:00 Tue,Thu"
+  ],
+  [
+   "fabjan",
+   "rocco",
+   0.3,
+   "quay 17:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "ines",
+   "sam",
+   0.5,
+   "ritas_counter/ritas_step 10:00 Mon,Wed; ritas_counter/ritas_step 11:00 Mon,Wed; ritas_counter/ritas_step 13:00 Fri; ..."
+  ],
+  [
+   "ines",
+   "lena",
+   0.3,
+   "ritas_step 17:00 Mon,Tue,Thu,Fri"
+  ],
+  [
+   "dario",
+   "sam",
+   0.5,
+   "ferry_stop 13:00 Tue,Thu; ferry_stop 14:00 Tue,Thu; quay 17:00 Sat"
+  ],
+  [
+   "dario",
+   "noor",
+   0.3,
+   "ferry_stop 10:00 Tue,Thu"
+  ],
+  [
+   "selma",
+   "ada",
+   0.4,
+   "laundry_counter/laundry_front 10:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "selma",
+   "noor",
+   0.4,
+   "laundry_counter/laundry_front 09:00 Mon,Tue,Wed,Thu,Fri"
+  ],
+  [
+   "filip",
+   "sam",
+   0.5,
+   "warehouse_row 20:00 Mon,Wed,Fri; warehouse_row 21:00 Mon,Wed,Fri"
+  ],
+  [
+   "tanja",
+   "ada",
+   0.3,
+   "laundry_counter/laundry_front 10:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "marta",
+   "sam",
+   0.5,
+   "ritas_counter/ritas_step 10:00 Mon,Wed; ritas_counter/ritas_step 11:00 Mon,Wed; ritas_counter/ritas_step 13:00 Fri; ..."
+  ],
+  [
+   "marta",
+   "noor",
+   0.3,
+   "ritas_step/kiosk 11:00 Mon,Tue,Wed,Thu,Fri,Sat"
+  ],
+  [
+   "jelena",
+   "sam",
+   0.5,
+   "ritas_counter/ritas_step 10:00 Mon,Wed; ritas_counter/ritas_step 11:00 Mon,Wed; ritas_counter/ritas_step 13:00 Fri; ..."
+  ],
+  [
+   "jelena",
+   "lena",
+   0.4,
+   "mickeys_office 16:00 Mon"
+  ]
+ ]
+}
