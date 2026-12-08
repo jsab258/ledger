@@ -1,6 +1,6 @@
 {
  "tab": "LEDGER: Needs you",
- "kicker": "LEDGER · Needs you · 1 open · updated Tuesday 8 December, 8:32",
+ "kicker": "LEDGER · Needs you · 2 open · updated Tuesday 8 December, 9:16",
  "title": "Needs you",
  "how": [
   "Only what is open for you, oldest first. Each item says what to do, links everything it needs, and gives my recommendation. It leaves this page once you have answered it here or done it.",
@@ -39,6 +39,40 @@
    "tried": "Both sign-ups need your own account; the session may not sign in for you.",
    "recommendation": "Do both when convenient (about 5 minutes).",
    "added": "2026-12-08 08:14",
+   "pictures": [],
+   "detail": [],
+   "options": [
+    [
+     "done",
+     "Done (recommended)"
+    ]
+   ]
+  },
+  {
+   "kind": "need",
+   "key": "hourly-task-off-2026-12-08",
+   "name": "ACTION: Turn off the hourly LEDGER task at the PC",
+   "why": [
+    "The PC has finished what stage 1 gave it: 53 of Sheila's 56 lines are delivered.",
+    "Nothing else runs here until new work comes."
+   ],
+   "steps": [
+    "At the PC, open the Claude app",
+    "In the sidebar open Scheduled",
+    "Open \"LEDGER: the hourly fresh session\" (ledger-daily-fresh-session)",
+    "Switch it off (pause or disable)",
+    "Tap Done below"
+   ],
+   "links": [
+    {
+     "label": "This page",
+     "url": "https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8"
+    }
+   ],
+   "only_you": "his-setting",
+   "tried": "A scheduled run cannot change or pause a schedule (refused without a person at the PC).",
+   "recommendation": "Turn it off when next at the PC (about 1 minute).",
+   "added": "2026-12-08 09:17",
    "pictures": [],
    "detail": [],
    "options": [

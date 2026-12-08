@@ -2,12 +2,12 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-08 03:52 (hourly run; gate GO, last Stopped 03:39)
+**Started:** 2026-12-08 09:08 (hourly run; gate GO, last Stopped 08:54)
 
-**Next due:** n07-5 (route done; allowance readings from Tue 8 Dec: night and morning, build-only; pc_media status hourly), n07-6 (DAILY 8 Dec by 19:00; his page item hourly-task-text-2026-12-07 open), n07-3 (fists by Thu 10 Dec, guns by Fri 11 Dec: rows written and reviewed; optional readings done or tried). allowance 33% at 00:23, stop at 85%.
-**Row due:** hourly; last row 2026-12-08-0426-hourly (at 04:26). Page read 04:24: verdicts nothing after 22:40 UTC; advisor nothing after 434 (acked 21:36). Open items: hourly-task-text-2026-12-07 (live task still */15 at 04:00, not yet applied). Space 23:38: C 93 GB, F 24 GB.
-**Uncommitted:** none of this session's (readings, DECISIONS 03:38, NOW, time log committed with this stop). The office-print PNGs, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-08 04:25 (morning reading 2 taken after the pictures: 35%, 22% Fable; n07-5's 8 Dec readings done; hourly row 04:26; nothing else actionable before the day: no PC brief, his tap pending, DAILY due by 19:00; history UNDER)
+**Next due:** PC STOPPED by advisor 437 (his words 8 Dec 09:1x: the PC runs only while stage 1 has work for it). Every item of the running order waits (records, sources, efficiency, audits, nightly builds and morning pictures included) until stage 1 sends new work: the radio, the music (his item music-tool-signup-2026-12-08), Ron's and Darren's voices (acted-reference answer owed by the advisor), or the advisor's word on Sheila's 3 held lines. A run that finds new work on pc-inbox or the advisor channel does it, then stops again. Allowance readings come from him at his morning and evening summaries while the PC is off.
+**Row due:** none while the PC is stopped (advisor 437). Page read 09:17: verdicts nothing after 07:43 UTC; advisor 437 acted on, acked 09:18. Open items: music-tool-signup-2026-12-08, hourly-task-off-2026-12-08 (added 09:17; when Done, nothing to do but close it).
+**Uncommitted:** nothing of this session's after the 09:18 commit (Sheila's 5 lines pushed to pc-results ebb310f14; tool, DECISIONS, NOTEBOOK, page and this handover on wip). The office-print PNGs, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-08 09:17 (advisor 437: PC stopped after Sheila's lines; 53 of 56 on pc-results, 3 held for the advisor)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -16,7 +16,7 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 ## Standing ways of working (carry across every rewrite)
 - **The night (advisor 42 and 44, 9 Nov):** round the clock; during the night's build and walk only work touching Unreal and heavy local jobs pause; never stop for the night. Space checked before the night build by 23:30.
 - The hourly start round the clock, nothing touching Unreal 01:15 to 04:30, stopping before 01:40.
-- A short row to 'reports' at least once an hour while working, leading 'v1: N of 6' (4 of 6 at 20:30), ending 'Allowance: N% at HH:MM (this week the newest reading, no pace clause: advisor 366); my spend US$Y since HH:MM' and the model (get_usage Weekly all models; `python tools/pace_line.py <percent>`; `python tools/token_measures.py --spend HH:MM`). "at" is +01:00. Each row: helper count and rate, F:'s free room and the next 12 h's need, what fills each helper place.
+- A short row to 'reports' at least once an hour while working, leading 'v1: N of 6' (4 of 6 at 20:30), ending 'Allowance: N% at HH:MM; Fable: M% at HH:MM (advisor 436, 8 Dec: both meters from get_usage; his Fable line 95%); my spend US$Y since HH:MM' and the model (get_usage Weekly all models; `python tools/pace_line.py <percent>`; `python tools/token_measures.py --spend HH:MM`). "at" is +01:00. Each row: helper count and rate, F:'s free room and the next 12 h's need, what fills each helper place.
 - Never end a turn while work remains (the stop hook enforces it); the Stopped line is the last thing written.
 - **The lean start's page reads, filtered (advisor 97):** advisor-acks ordered by "at" desc, limit 1, then advisor where "at" after it (Swiss +01:00); verdicts where "at" after the last read, in UTC; open items by filter on items.json state "open". Never list collections whole.
 - Publishing to his page: read the live page first, diff, then publish index.html with items.json.
@@ -34,31 +34,28 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 - **Measuring block in every row (advisors 292, 295):** read from measurements/STATUS.md (per aspect and game: planned, logged, state, open question); weekly points per measured hour, expected finish (estimate marked). Mafia is never a reference.
 - **Progress page (advisor 275):** each refresh reads the live page and publishes only progress.json and changed files; never an old index.html, never plan.json. Helpers only as project types: settings_check flags catch-all helpers (target under 2%).
 
-## Done (7 Dec, 22:04 to 22:12)
-- n07-3 F7 second game tried twice, neither readable, both recorded in READINGS-FISTS (RDR2 W8Nmt_qaJxc Saint Denis brawl: view jumps, player not told apart; GTA IV 4dwnLhKfe04: edited, passers-by fight the attackers). F7 stays two leads on Sleeping Dogs. Row 22:11; space check done.
-- Stopped early with nothing actionable left: no PC brief, his tap pending, DAILY due tomorrow; the next hourly run resumes.
-
-## Done (7 Dec, 21:30 to 22:03; all pushed, checks 110/110, last on wip after 05d4487b0)
-- **Advisor 434** done: his 7 Dec build-order line in RULINGS word for word after the story line; room by moving the '17, 23 Nov: other games are studied from outside' line word for word to RULINGS-ENFORCED (cap 1,390, set by the session); enforcer monday-audit; acked 21:36; DECISIONS 21:33.
-- n07-3: charged heavy blow, Sleeping Dogs tutorial UvXYFveO6cY (30 fps): glow to contact 0.77-0.80 s, release to contact 0.10-0.15 s; one game, heavy_lands_s stays a design value (ROWS-FISTS note). GTA V JRpfOfqLDNw single-blow reel: camera cuts, none readable (recorded).
-- n07-6: production/handover/HOURLY-TASK.md = live task text + the 85% line, description naming minutes 1/16/31/46 (13:01 Mondays); the 2-minute start and lighter waiting already hold (held firing, prompt hook); DECISIONS 21:52; his page item hourly-task-text-2026-12-07 (ACTION) published and in "items".
-- Row 21:46; NOTEBOOK 21:42.
+## Done (8 Dec, 08:07 to 08:44; pushed a3cf0dcf5)
+- Advisor 435 (first PC brief, 343 lines): pc_media.py fixed to the brief's README (speaker ids, whole paths, files/held manifest, mono, ends trimmed, 24/16 kHz under 500,000 bytes, Darren's pocket-voices recast passed); route line pushed bb507b3e3; Sheila 48 of 56 pushed dfb1d6e78; acks 08:10, 08:40. DECISIONS 08:10, NOTEBOOK 08:15.
+- Advisor 436: Fable meter in every row; acked 08:46.
+- His page: music-tool-signup-2026-12-08 (ACTION, sign-in) published and in "items"; NEEDS YOU sent.
+- DAILY-2026-12-08.md begun (starts and handovers 63% of the day's dollars to 08:20). Row 08:12.
 
 ## In flight
 
-- Nothing running; no helpers. Browser tab on GTA V JRpfOfqLDNw with a sheet canvas over it.
-- No brief on pc-inbox yet (pc_media.py status at 21:31). When one lands, `python tools/pc_media.py run`.
-- His page item hourly-task-text-2026-12-07: when he taps Done, check the live task (list_scheduled_tasks: cron 1,16,31,46 and the 85% line in its SKILL.md), then close it (needs_you_page.py --close) and set "items" done.
+- 8 Dec 09:09-09:17 (advisor 437): Sheila's 8 held lines re-voiced: Pocket is deterministic (identical lengths, try 1); try 2, a capped pitch-kept slow-down in pc_media.py shape() (at most 10%), passed 5 (pushed ebb310f14); held: s1.l04.sheila_dunn.04 (needs 20%), s1.the_count.sheila_dunn.03 and s1.stf.blow_downed.sheila_dunn.01 (just over 10%). Two tries used on these three; the advisor decides (wider cap, rewritten words, or leave them subtitle-only).
+
+- Nothing running; no helpers; worktree pc-results removed by the tool. Sheila's brief subset was in the scratchpad (rebuild from origin/pc-inbox: speaker == sheila_dunn).
+- Advisor asked (08:10): how 5.6.2's acted reference applies to Pocket (no feeling per line in the brief). When answered, make the references and run `python tools/pc_media.py run --brief <ron+darren subset>`; done lines are skipped.
+- His items: hourly-task-text (when Done: check the live task's cron 1,16,31,46 and the 85% line, then --close); music-tool-signup (when Done: download Stable Audio Open 1.0 with the PC's Hugging Face token, install stable-audio-tools on F:, one test piece on the card through ComfyUI first, else the processor, time it; licence line per MUSIC-TOOL-2026-12-08.md on lane-2026-11).
 
 ## Next, in order
 
-- Done 04:25: morning reading 2 (35%, 22% Fable, after the pictures ended 04:24:41); all four 8 Dec build-only readings taken, 0 points over build and pictures. Morning pictures filmed and pushed by their job at 04:24.
-0. `python tools/timelog.py start n07-6`; read verdicts after 2026-12-08T03:24 UTC and advisor after 21:36+01:00 (slug 1VZHkCBAHdw8HBdNHrByL8).
-1. Hourly row due about 05:26.
-2. n07-5: pc_media status each hour (none at 03:55); readings for 8 Dec done; repeat both pairs nightly. Radio instrumental waits for the advisor's music tool; the two radio voices need the writing lane's lines.
-3. n07-6: DAILY 8 Dec by 19:00; act on his tap on the hourly-task item.
-4. n07-3: nothing owed; a second game's single-blow reel or F7 group count only if a clean clip turns up (tried: RDR2 field fight, GTA V JRpfOfqLDNw, RDR2 W8Nmt_qaJxc, GTA IV 4dwnLhKfe04).
-5. Then the order's waiting list.
+0. `python tools/timelog.py start n07-5`; read verdicts after 2026-12-08T07:43 UTC and advisor after 08:45+01:00 (slug 1VZHkCBAHdw8HBdNHrByL8).
+1. Hourly row due about 09:12 with both meters.
+2. n07-5: act on the advisor's answer (acted reference; the 8 short lines); his sign-ups; readings again tonight (both pairs).
+3. n07-6: DAILY update and close by 19:00.
+4. n07-3: nothing owed (F7 only if a clean clip turns up).
+5. Then the order's waiting list (next order's, per CLAUDE.md).
 
 ## Footage tools
 Page scripts in the built-in browser (tools/drills/frame_sheet.js; sheet, big and fscan are in READINGS-GUNS/FISTS' method lines); re-paste after each navigation, one script at a time, polls under 40 s; the canvas at width 100vw. Frame rates from the player's format list, tested for repeated frames. Stamp every time from Get-Date.

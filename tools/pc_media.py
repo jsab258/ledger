@@ -41,6 +41,7 @@ PROMPTS = ROOT / "game-design" / "pocket-voices"                       # Darren'
 RATE, LOW_RATE, EDGE_S = 24000, 16000, 0.25                           # build/pc/README.md: 24 kHz, 16 kHz when over 500 KB
 MAX_BYTES = 500_000                                  # the size guard's media/pc/ limit (git-size-guard.py)
 FLOOR_DB = -45.0
+STRETCH_MAX = 1.10                                   # at most 10% slower, pitch kept (shape(), 8 Dec)
 
 
 def git(*args, cwd=ROOT, check=True):
@@ -91,9 +92,12 @@ def check_item(item, wav, mark):
     return row, faults
 
 
-def shape(src, dst):
+def shape(src, dst, min_s=0.0):
     """build/pc/README.md 3-4: mono, silence at each end trimmed to about a quarter second, 24 kHz, or 16 kHz when
-    16-bit at 24 kHz would reach 500 KB; written as float, the watermark step writes the 16-bit file."""
+    16-bit at 24 kHz would reach 500 KB; written as float, the watermark step writes the 16-bit file.
+    min_s (8 Dec, advisor 437): Pocket is deterministic, so a take a little under the brief's lowest length comes out
+    the same each time; the speech between the edges is slowed, pitch kept, to 2% over the lowest length, but only
+    when that needs at most 10% (STRETCH_MAX); longer gaps stay short and are held."""
     import numpy as np
     import soundfile as sf
     data, sr = sf.read(str(src), dtype="float32")
@@ -103,6 +107,14 @@ def shape(src, dst):
     if len(loud):
         pad = int(EDGE_S * sr)
         data = data[max(0, loud[0] - pad):loud[-1] + pad]
+    secs = len(data) / sr
+    if min_s and secs < min_s and min_s * 1.02 / secs <= STRETCH_MAX:
+        import librosa
+        pad = int(EDGE_S * sr)
+        head, body, tail = data[:pad], data[pad:len(data) - pad], data[len(data) - pad:]
+        want = min_s * 1.02 - 2 * EDGE_S
+        body = librosa.effects.time_stretch(body, rate=len(body) / sr / want).astype("float32")
+        data = np.concatenate([head, body, tail])
     rate = RATE if len(data) / sr * RATE * 2 + 44 < MAX_BYTES else LOW_RATE
     if rate != sr:
         t = np.arange(int(len(data) * rate / sr)) * (sr / rate)
@@ -123,7 +135,7 @@ def make_voices(items, out):
             made[job["id"]] = (None, "Pocket failed: %s" % (r.stderr.strip().splitlines() or ["no output"])[-1][:200])
             continue
         shaped = d / "shaped.wav"
-        shape(wav, shaped)
+        shape(wav, shaped, next(i for i in items if i["id"] == job["id"]).get("length_s", [0])[0])
         marked = d / "marked.wav"
         m = subprocess.run([str(MARK_PY), "-I", str(MARK), str(shaped), str(marked)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         line = [x for x in m.stdout.splitlines() if x.startswith("{")]

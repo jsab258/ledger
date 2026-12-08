@@ -3447,3 +3447,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.2 h.
 - Failed: the tool built on 7 Dec against its own test brief would have held every line (speaker names ron/sheila/darren against ron_kirby/sheila_dunn/darren_milner), nested paths as media/pc/media/pc/, written the wrong manifest shape, and voiced Darren with his old cast clip instead of his recast reference; nothing checks the words by speech-to-text on this PC yet.
 - Evidence: tools/pc_media.py; pc-results bb507b3e3; F:/LedgerTools/game-inputs/pc-media/2026-12-08-080947/.
+
+### 2026-12-08 09:16, fitting a synthetic voice line into a required length window (ANY)
+- Made: five voice lines brought inside the brief's length range; three left held.
+- Method: first check whether the speech engine is deterministic (a re-run with the same input gave identical lengths, so retaking cannot help); then slow only the speech between the fixed end silences, pitch kept, to just over the lowest length, capped at 10% so delivery stays natural; anything needing more is held with its gap stated, never forced.
+- Tools: Pocket TTS, librosa's time-stretch, the watermark step applied after the stretch (a stretch would damage it before).
+- Target and check: build/pc/README.md length_s per line; the same automatic checks as every line (length, size, energy, watermark read back).
+- Cost: about 0.2 h.
+- Failed: the plain re-voice (identical output); no ear check or speech-to-text on this PC yet, so the slowed lines' sound is judged only when the cloud folds them and a person hears them.
+- Evidence: tools/pc_media.py shape(); pc-results ebb310f14; F:/LedgerTools/game-inputs/pc-media/2026-12-08-091416/.
