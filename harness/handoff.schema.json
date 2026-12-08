@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ledger.invalid/harness/handoff.schema.json",
  "title": "build/HANDOFF.json on stage-1-wip/STEP",
- "description": "The hand-off of BUILD-METHOD 4.2, 4.4 and 4.5 and STAGE-1-PROMPT heading 4, in three kinds. slice: the builder's at every slice's end (status, what changed, files touched, failing oracles with their last error, the lens card's open items, owed art, decision lines, the next action, minutes), with the faults the session's read-only guard found and restored. failure note: the verifier's after a failed verification (which check, the seed, the game-clock time, faults and console errors, the invariant breached, the run's last screen() text, a failure screenshot in build/diag/). oracle ruling: the verifier's when it keeps a flagged oracle (which, why, the decision line). Checked by harness/handoff_check.py at every slice's end and in every verification. Frozen with the harness.",
+ "description": "The hand-off of BUILD-METHOD 4.2, 4.4 and 4.5 and STAGE-1-PROMPT heading 4, in three kinds. slice: the builder's at every slice's end (status, the working note, what changed, files touched, failing oracles with their last error, the lens card's open items, owed art, decision lines, the next action, minutes), with the faults the session's read-only guard found and restored. failure note: the verifier's after a failed verification (which check, the seed, the game-clock time, faults and console errors, the invariant breached, the run's last screen() text, a failure screenshot in build/diag/). oracle ruling: the verifier's when it keeps a flagged oracle (which, why, the decision line). Checked by harness/handoff_check.py at every slice's end and in every verification. Frozen with the harness.",
  "type": "object",
  "additionalProperties": false,
  "required": ["kind", "step", "attempt", "run", "model", "written", "next_action"],
@@ -43,6 +43,19 @@
   "flagged_oracles": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["oracle", "decision_line"],
                       "properties": {"oracle": {"type": "string", "minLength": 1}, "decision_line": {"type": "string", "pattern": "^B-\\d{3,}$"}}}},
   "unclean_resume": {"type": "string", "minLength": 1, "description": "After an unclean stop: the checkpoint commits since the last hand-off, which no hand-off described, and what the builder did with them."},
+  "working_note": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["built", "next", "files", "tests_ran"],
+   "description": "The builder's short working note (EFFICIENCY-1 change 3, resume rather than restart): what is built, what is next, which files matter, which tests it ran. The next slice's brief gives it first and loads the rest by path. Short on purpose: a few lines each.",
+   "properties": {
+    "built": {"type": "array", "maxItems": 12, "items": {"type": "string", "minLength": 1, "maxLength": 400}},
+    "next": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "string", "minLength": 1, "maxLength": 400}},
+    "files": {"type": "array", "maxItems": 40, "items": {"type": "string", "minLength": 1, "maxLength": 200}, "description": "Paths, each with a few words on why it matters (path: why)."},
+    "tests_ran": {"type": "array", "maxItems": 20, "items": {"type": "object", "additionalProperties": false, "required": ["test", "result"],
+                  "properties": {"test": {"type": "string", "minLength": 1, "maxLength": 300}, "result": {"type": "string", "minLength": 1, "maxLength": 300}}}}
+   }
+  },
   "minutes": {"type": "number", "minimum": 0, "maximum": 120},
   "faults": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "reason"],
              "properties": {"path": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "restored_from": {"type": "string"}}},

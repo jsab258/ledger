@@ -16,5 +16,7 @@ run leak_scan.py python3 "$H/leak_scan.py" --selftest
 run commit_guard.sh bash "$H/commit_guard.sh" --selftest
 run readings.py python3 "$H/readings.py" --selftest
 run handoff_check.py python3 "$H/../../../harness/handoff_check.py" --selftest
+run preflight.py python3 "$H/preflight.py" --selftest
+run token_split.py python3 "$H/token_split.py" --selftest
 echo "== all: $([ $rc = 0 ] && echo hold || echo FAIL)"
 exit $rc
