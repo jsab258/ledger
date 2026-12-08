@@ -11,6 +11,7 @@ import { townStopwatch, townSpentMs, townReady } from './game/town.js';
 import { R } from './util.js';
 import { showFaults } from './ui.js';
 import { gameStep, gameLoaded, gameHook } from './game/index.js';
+import { passStopwatch, slowestPass } from './game/core.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
@@ -417,7 +418,7 @@ async function boot() {
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
-  hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })) });
+  hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })) });
   hook.door = makeDoor({
     G,
     build: BUILD_ID,
@@ -1046,9 +1047,25 @@ function loadWeek(json, phase, ownSeed = false) {
     if (ownSeed && Number.isInteger(c.seed) && c.seed >>> 0 !== seedNow()) installClock(c.seed);
     restoreClock(c);
   }
+  // The counters kept beside the world (the story's, the shell's own, the use key's rest) go back whatever the
+  // phase. Before this a hand-over save made at the title came back without them: restored while something ran,
+  // a save taken later at the title held other counters than its twin's (found in attempt 1, slice 4).
+  const countersBack = () => {
+    // the use key's rest after a scene is counted from the seconds played, which a load sets back: a mark left
+    // from before the load would stop the same key at the same moment after it (found by the walking probe)
+    ui.sceneEndedAt = got.timers && Number.isFinite(got.timers.sceneEnded) ? got.timers.sceneEnded : null;
+    if (got.timers) {
+      // the counters kept beside the world go back too, so the street speaks at the same moments after a load
+      restoreStoryTimers(got.timers.story);
+      if (Number.isFinite(got.timers.slow)) slowT = got.timers.slow;
+      if (Number.isFinite(got.timers.auto)) autoT = got.timers.auto;
+      if (Number.isFinite(got.timers.unheld)) unheldPause = got.timers.unheld;
+    }
+  };
   if (phase === 'title') {
     // a hand-over save made at the title (the door's): the same world, still at the title
     G.story.phase = 'title';
+    countersBack();
     showTitle();
     return true;
   }
@@ -1077,16 +1094,7 @@ function loadWeek(json, phase, ownSeed = false) {
   // the camera looks where it looked at the save and his feet carry him as they did, so the same keys walk
   // Frank the same way after a load
   restoreHands(got.view);
-  // the use key's rest after a scene is counted from the seconds played, which a load sets back: a mark left
-  // from before the load would stop the same key at the same moment after it (found by the walking probe)
-  ui.sceneEndedAt = got.timers && Number.isFinite(got.timers.sceneEnded) ? got.timers.sceneEnded : null;
-  if (got.timers) {
-    // the counters kept beside the world go back too, so the street speaks at the same moments after a load
-    restoreStoryTimers(got.timers.story);
-    if (Number.isFinite(got.timers.slow)) slowT = got.timers.slow;
-    if (Number.isFinite(got.timers.auto)) autoT = got.timers.auto;
-    if (Number.isFinite(got.timers.unheld)) unheldPause = got.timers.unheld;
-  }
+  countersBack();
   snapCam();
   if (rooms.lockDoor) rooms.lockDoor.visible = !G.story.ended;
   show('hud', true);
@@ -1140,6 +1148,7 @@ const TICKLOG = createTickLog(num('tech.tick_log_keep_ticks'), STEP_PARTS);
 const FRAMELOG = createTickLog(num('tech.tick_log_keep_ticks'));
 Object.defineProperty(G, 'perfLog', { value: TICKLOG, enumerable: false }); // never saved: the save writes its own list of keys
 townStopwatch(stopwatch);
+passStopwatch(stopwatch);
 let stepped = false,
   frames = 0;
 let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, the picture drawn is still the true one
@@ -1156,7 +1165,7 @@ function fixedStep() {
   JOBS.work();
   lap(P_JOBS);
   const town = JOBS.close() + townSpentMs();
-  TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t);
+  TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t, slowestPass());
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';

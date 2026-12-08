@@ -59,8 +59,36 @@ export function ensureX() {
   return G.x;
 }
 export const X = (id) => ensureX()[id];
+// The passes' times, for the trace of spikes (TP-01; game/step.js). The shell hands in the stopwatch: the
+// simulation reads no machine clock of its own, and no outcome reads these times. The minute, hourly and daily
+// passes are timed one system at a time (they come once a game minute at most), so a slow step on the hour can
+// name the system whose pass it was; the every-step pass is not timed here.
+let watch = null,
+  slowPass = '',
+  slowMs = 0;
+export function passStopwatch(fn) {
+  watch = typeof fn === 'function' ? fn : null;
+}
+export function slowestPass() {
+  const r = slowPass ? slowPass + ' ' + Math.round(slowMs * 100) / 100 + ' ms' : '';
+  slowPass = '';
+  slowMs = 0;
+  return r;
+}
 const each = (name, ...a) => {
-  for (const s of SYSTEMS) if (s[name]) guard(s.id + '.' + name, () => s[name](...a));
+  const timed = watch !== null && name !== 'step';
+  for (const s of SYSTEMS)
+    if (s[name]) {
+      const t0 = timed ? watch() : 0;
+      guard(s.id + '.' + name, () => s[name](...a));
+      if (timed) {
+        const ms = watch() - t0;
+        if (ms > slowMs) {
+          slowMs = ms;
+          slowPass = s.id + '.' + name;
+        }
+      }
+    }
 };
 // ---- a spoken line is not said twice (the consequence checker's rule: five words or more, never again) ----
 // A line of five words or more is said once in a week. When every long line of a list has been said, a short one

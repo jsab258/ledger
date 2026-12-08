@@ -118,8 +118,9 @@ export function createJobQueue(stopwatch = () => 0) {
 // The trace of spikes (TP-01: the measured baseline's first item; 8.11.1 "the spikes, not the average, are the
 // fault; their cause is untraced"). When the shell hands in what each part of a step took (parts: their names;
 // laps: their times in that order), every step at or over the trace's line (a data row) is counted by the part
-// that took the most of it, and the latest of them are kept whole: the log's own tick, the game minute, the time,
-// the town step's share, how many world steps it ran (more than one while he waits) and the slowest of them. One
+// that took the most of it, and the latest of them and the slowest of them are kept whole: the log's own tick, the
+// game minute, the time, the town step's share, how many world steps it ran (more than one while he waits), the
+// slowest of those, and the slowest minute, hourly or daily pass of one system in it (game/core.js). One
 // part named again and again is heavy work for the job queue; every part named in its turn is the machine
 // pausing on whatever ran. Read only by perf's readers; no outcome reads it.
 export function createTickLog(keep, parts = null) {
@@ -132,8 +133,9 @@ export function createTickLog(keep, parts = null) {
     townMs: 0,
     ticks: 0,
     spikes: [], // the latest slow steps, oldest first
+    slowest: [], // the slowest steps since the page opened, slowest first
     slow: { atMs: SPIKE_AT_MS, steps: 0, heaviest: {} }, // every slow step since the page opened, by its heaviest part
-    note(ms, townMs, laps, worldSteps, worstWorldMs, gameMinute) {
+    note(ms, townMs, laps, worldSteps, worstWorldMs, gameMinute, slowestPass) {
       log.tickMs.push(ms);
       if (log.tickMs.length > keep) log.tickMs.splice(0, log.tickMs.length - keep);
       log.townMs = townMs;
@@ -155,8 +157,16 @@ export function createTickLog(keep, parts = null) {
         }
         log.slow.steps++;
         log.slow.heaviest[top] = (log.slow.heaviest[top] || 0) + 1;
-        log.spikes.push({ tick: n, gameMinute: Number.isFinite(gameMinute) ? r2(gameMinute) : null, ms: r2(ms), townMs: r2(townMs), worldSteps: worldSteps | 0, worstWorldStepMs: r2(worstWorldMs || 0), heaviest: top, parts: took });
+        const kept = { tick: n, gameMinute: Number.isFinite(gameMinute) ? r2(gameMinute) : null, ms: r2(ms), townMs: r2(townMs), worldSteps: worldSteps | 0, worstWorldStepMs: r2(worstWorldMs || 0), heaviest: top, slowestPass: slowestPass || '', parts: took };
+        log.spikes.push(kept);
         if (log.spikes.length > SPIKE_KEEP) log.spikes.shift();
+        const worst = log.slowest;
+        if (worst.length < SPIKE_KEEP || ms > worst[worst.length - 1].ms) {
+          let at = worst.length;
+          while (at > 0 && worst[at - 1].ms < kept.ms) at--;
+          worst.splice(at, 0, kept);
+          if (worst.length > SPIKE_KEEP) worst.pop();
+        }
       }
     },
     // median, 99th, 99.9th and worst over the last `over` ticks kept, and the town step's worst over the same ticks

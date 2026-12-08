@@ -214,12 +214,14 @@ register({
         x.saved = S.town.save();
       }
     };
-    const wasm = wasmBytes;
     if (x.saved) open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson, saved: x.saved })));
     else if (G.events.length > 1 && G.t > RULES.time.weekStartsGameMinute + 1)
-      // a save from before the town was the real one: a fresh town at its clock, told what its people saw with their own eyes
+      // a save from before the town was the real one: a fresh town at its clock, told what its people saw with their
+      // own eyes. It runs the page's one compiled code too, so its first hour is no first run either (B-027).
       open(gen, () =>
-        openTownFromOldSave({ wasm, castJson, old: { t: G.t, minds: G.minds, events: G.events }, areaOf: (E) => areaNow(E.x, E.z, 'street'), wordsOf: (E) => (KINDS[E.kind] ? wordsOf(E) : 'he was seen') }),
+        townCode().then((code) =>
+          openTownFromOldSave({ wasm: code, castJson, old: { t: G.t, minds: G.minds, events: G.events }, areaOf: (E) => areaNow(E.x, E.z, 'street'), wordsOf: (E) => (KINDS[E.kind] ? wordsOf(E) : 'he was seen') }),
+        ),
       );
     else open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson, startMinute: Math.floor(G.t) })));
   },
