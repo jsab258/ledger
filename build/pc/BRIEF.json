@@ -1,7 +1,7 @@
 {
- "version": 1,
- "made": "2026-12-08T07:54+01:00",
- "by": "advisor (PC-BRIEF-1)",
+ "version": 2,
+ "made": "2026-12-08T21:24+01:00",
+ "by": "ACCT2-NIGHT-4 job K (the radio fold, a draft for the advisor)",
  "items": [
   {
    "id": "way.mickeys.01",
@@ -3775,6 +3775,2943 @@
     7.3
    ],
    "path": "media/pc/voice/darren_milner/s1.stf.hit_run.darren_milner.01.wav"
+  },
+  {
+   "id": "radio.ident.01",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Lodestar Radio. For the Hook, the quay and the whole of Meridian.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ident.01.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ident.02",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "You're with Lodestar Radio, one oh two point six.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ident.02.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ident.03",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Lodestar Radio. Meridian's own station.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ident.03.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ident.04",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Lodestar Radio. Keeping the town company, wet or dry.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ident.04.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ident.05",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Lodestar Radio news, on the hour.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ident.05.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.breakfast.open",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Good morning, Meridian. The breakfast show, the dock shift's on, and the kettle's on too.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.breakfast.open.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.breakfast.wet",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Morning. If you're out on the quay, keep your collar up. It's that sort of morning.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.breakfast.wet.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.breakfast.dry",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Morning. Grey but dry on the Hook, which for October is a result.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.breakfast.dry.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.breakfast.post",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "The postman's on Quay Street, so if you're waiting on a letter, it's on its way.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.breakfast.post.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.breakfast.pilot",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "The Pilot's out this morning. Twenty-five pence at Peart's on Quay Street.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.breakfast.pilot.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.breakfast.bins",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Bin day on the Hook. If yours isn't out, the lorry won't wait.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.breakfast.bins.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.breakfast.close",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "That's breakfast done. Stay with us, there's music all morning.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.breakfast.close.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.dinner.open",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Dinner time on Lodestar Radio. Ring the studio if you've someone to send a tune to.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.dinner.open.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.dinner.close",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "That's dinner time over. Back to work, those of you who've got it.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.dinner.close.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.teatime.open",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "The teatime show, and the lamps are coming on along the quay. For anyone on their way home.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.teatime.open.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.teatime.market",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Market day at Copper Row tomorrow, eight till four. The Quay's own stalls are out by Rinaldi's.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.teatime.market.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.teatime.rinaldis",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Rinaldi's on the quay is open till ten tonight, if you've not had your tea.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.teatime.rinaldis.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.teatime.bins",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Bins out tonight on the Hook. The lorry's round first thing.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.teatime.bins.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.teatime.close",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "That's teatime. Stay with us for the evening.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.teatime.close.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.late.open",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Good evening. The late show, the quiet hours, and the line's open if you want a word.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.late.open.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.late.door",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "If you're in, stay in. If you're out, mind the steps by the basin. They're slippery tonight.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.late.door.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.late.chips",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Dobson's on Back Parade is frying till half past eleven, if you're passing.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.late.chips.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.late.chips_late",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Dobson's on Back Parade is frying till half past twelve tonight.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.late.chips_late.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.late.caller",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Caller, you're on the air. Go ahead.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.late.caller.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.late.caller_gone",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "We've lost the caller. Never mind. Here's a tune instead.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.late.caller_gone.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.late.last",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Last tune of the night, then we're away.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.late.last.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.closedown",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "That's Lodestar Radio closing down for the night. Back at six. Good night, Meridian.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.closedown.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.saturday.coach",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Hookside Rovers are away today. The supporters' coach leaves the ferry rank at half past twelve.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.saturday.coach.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.saturday.home",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Hookside Rovers at home today at Ropewalk Park. Kick-off three o'clock.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.saturday.home.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.sunday.quiet",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "A quiet Sunday on the Hook. The newsagent's open till twelve, and the chapel bell rings before ten.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.sunday.quiet.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.lamp_light_walk",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "That was Lamp Light Walk, from the Leadlights.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.lamp_light_walk.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.quay_gate_shuffle",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "The Tallow Boys there, with Quay Gate Shuffle. Something to get you moving.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.quay_gate_shuffle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.ropewalk_rain",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Ropewalk Rain, from Dana and the Ropewalk. A slow one for a wet day.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.ropewalk_rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.quay_dance",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "That was Hessian Bay, and Quay Dance. Turn it up if you're on your own.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.quay_dance.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.fog_signal",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Fog Signal, from Quiet Ferris.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.fog_signal.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.slow_kettle",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "The Pale Ringers there, with Slow Kettle. Nice and easy.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.slow_kettle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.heavy_bag_boogie",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Heavy Bag Boogie, the Tallow Boys again. That one'll wake the quay.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.heavy_bag_boogie.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.blue_hour_waltz",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Blue Hour Waltz there. One for the late hours.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.blue_hour_waltz.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.basin_top",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "That was Basin Top Shuffle.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.basin_top.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.weighhouse",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Weighhouse Lane there. Something for the afternoon.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.weighhouse.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.link.tune.tannery_row",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Tannery Row, and a bit of a lift for the evening.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.link.tune.tannery_row.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.shift.01",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "This one goes out to the early shift on the fish dock. You know who you are.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.shift.01.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.shift.02",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "For the night shift at the cold stores, from someone who says you're never home.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.shift.02.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.shift.03",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "To everybody on the quay labouring in the wet today. This one's for you.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.shift.03.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.birthday.01",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Many happy returns to a lady on Chapel Lane, who says she's not saying which one.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.birthday.01.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.birthday.02",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "A birthday on North Road today, and the card's in the post, apparently.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.birthday.02.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.anniversary.01",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Congratulations to a couple on Back Parade. Forty years, and still talking.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.anniversary.01.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.thanks.01",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "A thank you to the driver who brought a gentleman home from the ferry in the rain. He didn't get your name.",
+   "length_s": [
+    6.1,
+    11.5
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.thanks.01.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.thanks.02",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Thanks to whoever handed a purse in at Peart's. It's back with its owner.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.thanks.02.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.get_well.01",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Get well soon to a regular at the Copper Kettle, from the ladies at the window table.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.get_well.01.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ded.get_well.02",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "A get well soon to a gentleman in the Infirmary, from his neighbours on Quay Street.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ded.get_well.02.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.open",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The news. Here on the Hook and around Meridian.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.open.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.none",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A quiet day for news in Meridian.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.none.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.weather_next",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "And now the weather.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.weather_next.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.close",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "That's the news. More on the hour.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.close.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.berths_notice",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Harbour Board says berths three and four on the Hook quay will close to shipping from Monday the fifth of November, while the quay wall is repaired.",
+   "length_s": [
+    7.8,
+    14.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.berths_notice.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.jumble_sale",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The chapel roof fund holds a jumble sale at the chapel hall on Saturday the twentieth of October. Doors open at two, and admission is twenty pence.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.jumble_sale.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.window_appeal",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Police are asking for witnesses after a shop window on Quay Street was smashed late on Friday the twelfth of October. The incident room is on nine six oh, six four oh.",
+   "length_s": [
+    8.9,
+    16.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.window_appeal.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.tivoli_thriller",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A new thriller opens at the Tivoli on Thursday. Performances at a quarter past five and at eight. All seats two pounds eighty, pensioners one pound fifty.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.tivoli_thriller.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.rovers_13oct",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Football. Hookside Rovers drew one all with Easterby United at Ropewalk Park on Saturday, the equaliser three minutes from time.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.rovers_13oct.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.docker_fined",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A man who gave his name as a docker has been fined forty pounds by Meridian magistrates, for driving without due care on the Dock Road.",
+   "length_s": [
+    7.2,
+    13.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.docker_fined.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.harbour_vacancy",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Harbour Board wants a quay labourer. Applications in writing, giving age and experience, to the Secretary, by Friday the sixteenth of November.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.harbour_vacancy.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.rovers_20oct",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Saturday's football: Hookside Rovers lost two nil away at Thornwick Town.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.rovers_20oct.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.van_stolen",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A van was stolen from the quay in the early hours of Saturday the twentieth of October. Police ask anyone with information to ring nine six oh, six four oh.",
+   "length_s": [
+    8.3,
+    15.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.van_stolen.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.poll_tax_meeting",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Meridian Against the Poll Tax holds a public meeting at the chapel hall on Thursday the twenty-fifth of October, at half past seven. Everyone is welcome.",
+   "length_s": [
+    7.2,
+    13.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.poll_tax_meeting.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.ferry_winter",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Meridian Ferry's winter service runs half-hourly until half past five, with the last crossing from the Hook at eleven, Monday to Saturday.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.ferry_winter.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.planning_notice",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A planning notice is up for seven Quay Street, to turn the empty shop into an estate agent's office. Comments to the Planning Officer by Friday the ninth of November.",
+   "length_s": [
+    8.3,
+    15.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.planning_notice.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.pybus_retires",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Mr Walter Pybus, who delivered the Pilot on the Hook for thirty years, has retired.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.pybus_retires.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.advice_evening",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "There's a free advice evening at the chapel hall on Tuesday the thirtieth of October at seven, for anyone who has had a poll tax summons.",
+   "length_s": [
+    7.2,
+    13.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.advice_evening.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.rovers_27oct",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Saturday's football: Hookside Rovers beat Fenby Albion two nil at Ropewalk Park.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.rovers_27oct.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.meeting_heard",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "About ninety people were at the chapel hall on Thursday the twenty-fifth for the meeting against the poll tax. They agreed to march on Saturday the tenth of November, from the Exchange at eleven.",
+   "length_s": [
+    9.5,
+    17.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.meeting_heard.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.assault_appeal",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A man was assaulted near the quay on Sunday the twenty-eighth of October, between ten and eleven at night. Police ask anyone who saw anything to ring nine six oh, six four oh.",
+   "length_s": [
+    9.2,
+    17.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.assault_appeal.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.gas_main",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Quay Street will be closed to traffic on Sunday the fourth of November, from eight till six, for gas main work. People on foot may pass. Householders should move cars off by Saturday night.",
+   "length_s": [
+    9.5,
+    17.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.gas_main.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.caff_back_room",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Rinaldi's on the quay is opening its back room for the Harbour Board's staff on Friday dinner times. Tea stays at thirty pence.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.caff_back_room.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.wrestling",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Professional wrestling at the Drill Hall tonight at half past seven. Ringside four pounds, unreserved two pounds fifty, tickets at the door.",
+   "length_s": [
+    6.1,
+    11.5
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.wrestling.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.cigarettes_seized",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Customs officers at the dock gate have seized three thousand cigarettes from a van. The driver was released pending inquiries.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.cigarettes_seized.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.march_signed",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Meridian Against the Poll Tax says two hundred people have signed up for the march on the tenth of November.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.march_signed.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.rovers_3nov",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Saturday's football: Hookside Rovers lost three one away at Saltmarsh Athletic.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.rovers_3nov.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.berths_closed",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Berths three and four on the Hook quay closed to shipping on Monday, as announced. The Harbour Board says the repairs will take until the New Year.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.berths_closed.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.gas_main_done",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Quay Street's gas main was renewed on Sunday, and the street reopened on time at six.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.gas_main_done.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.holts_truck",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Holt's garage on Cold Store Road has a new recovery truck, and says it will pull anything off the quay road, day or night.",
+   "length_s": [
+    6.7,
+    12.5
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.holts_truck.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.march_tomorrow",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The march against the poll tax is tomorrow. Marchers assemble at the Exchange at eleven.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.march_tomorrow.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.march_today",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The march against the poll tax assembles at the Exchange at eleven this morning.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.march_today.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.dobsons_fryer",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Dobson's chip shop on Back Parade has a new fryer, Mr Dobson says. The shop stays shut on Sundays as ever.",
+   "length_s": [
+    5.8,
+    11.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.dobsons_fryer.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.rovers_10nov",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Saturday's football: Hookside Rovers beat Northwold Rangers three one at Ropewalk Park.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.rovers_10nov.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.march_done",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Marchers against the poll tax walked from the Exchange to the town hall on Saturday. Police counted eight hundred, the organisers fifteen hundred. There was no trouble.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.march_done.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.boxing_night",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A boxing night at the boxing club on The Quay, on Friday the sixteenth of November. Ten bouts, the first at half past seven. Ringside three pounds.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.boxing_night.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.old_time_dance",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The old-time dance is back at the chapel hall on Saturday the seventeenth of November, half past seven till eleven, with live music. Admission one pound fifty.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.old_time_dance.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.rovers_17nov",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Saturday's football: Hookside Rovers lost one nil away at Fenby Albion.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.rovers_17nov.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.ferry_unchanged",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Meridian Ferry says its winter timetable is unchanged. The last crossing leaves the Hook at eleven.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.ferry_unchanged.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.grocer_offer",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Hook Stores on Quay Street has eggs at eighty-five pence a dozen this week, and tinned pears two for sixty-nine pence.",
+   "length_s": [
+    5.8,
+    11.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.grocer_offer.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.chapel_cups",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Mrs Winifred Duggleby, who cleans the chapel, has given the chapel hall a new set of cups.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.chapel_cups.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.labourers_taken",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Harbour Board has taken on two men as quay labourers, and says the wall repairs are on time.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.labourers_taken.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.rovers_24nov",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Saturday's football: Hookside Rovers won two nil away at Easterby United.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.rovers_24nov.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.last_meeting",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Meridian Against the Poll Tax holds its last meeting of the year at the chapel hall on Thursday.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.last_meeting.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.dobsons_price",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Fish and chips at Dobson's on Back Parade go up five pence, to one pound sixty-five. Mr Dobson says he's sorry for it.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.dobsons_price.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.boxing_best",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Hook's boxing club says its night on the sixteenth was its best attended for six years.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.boxing_best.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.tivoli_new",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Tivoli's new programme runs until Wednesday the fifth of December. All seats two pounds eighty.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.tivoli_new.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.nat.1990-10-15.nobel_peace",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Soviet president, Mikhail Gorbachev, has been awarded this year's Nobel Peace Prize. The Norwegian Nobel Committee made the announcement in Oslo on Monday.",
+   "length_s": [
+    6.7,
+    12.5
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.nat.1990-10-15.nobel_peace.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.nat.1990-10-15.erm_statement",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Chancellor, John Major, told the Commons on Monday that joining the European exchange rate mechanism will help bring inflation down. He said there will be no further cut in interest rates until it is safe to make one.",
+   "length_s": [
+    10.9,
+    20.3
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.nat.1990-10-15.erm_statement.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.nat.1990-10-16.gulf_brigade",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Prime Minister told MPs on Tuesday that a full armoured brigade is on its way to the Gulf: about eleven thousand people in all, with its support staff.",
+   "length_s": [
+    8.1,
+    15.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.nat.1990-10-16.gulf_brigade.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.nat.1990-10-16.new_member",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Edward O'Hara took his seat in the Commons on Tuesday, as the new Member for Knowsley South.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.nat.1990-10-16.new_member.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.nat.1990-10-17.cammell_laird",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The proposed sale of the Cammell Laird shipyard at Birkenhead was announced on Wednesday. Birkenhead's MP told the Commons two thousand jobs are at stake.",
+   "length_s": [
+    7.0,
+    13.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.nat.1990-10-17.cammell_laird.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.news.nat.1990-10-17.by_elections",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Commons moved on Wednesday to hold by-elections in Bootle and in Bradford North, after the deaths of both their MPs.",
+   "length_s": [
+    5.8,
+    11.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.news.nat.1990-10-17.by_elections.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.now.dry_overcast",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "On the Hook now, grey and dry.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.now.dry_overcast.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.now.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "On the Hook now, a fine drizzle.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.now.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.now.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "On the Hook now, it's raining.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.now.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.now.bright",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "On the Hook now, the sun's out, low and bright.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.now.bright.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.sea.intro",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "For the boats.",
+   "length_s": [
+    1.0,
+    1.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.sea.intro.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.same.dry",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "It stays as it is for the next few hours, and then dry for the rest of the day.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.same.dry.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.same.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "It stays as it is for the next few hours, and after that, drizzle at times, but no proper rain.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.same.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.same.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "It stays as it is for the next few hours, and after that, rain at times before the day's out.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.same.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_drizzle.dry",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Drizzle coming on in the next few hours, and then dry for the rest of the day.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_drizzle.dry.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_drizzle.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Drizzle coming on in the next few hours, and after that, drizzle at times, but no proper rain.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_drizzle.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_drizzle.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Drizzle coming on in the next few hours, and after that, rain at times before the day's out.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_drizzle.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_rain.dry",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Rain coming in over the next few hours, and then dry for the rest of the day.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_rain.dry.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_rain.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Rain coming in over the next few hours, and after that, drizzle at times, but no proper rain.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_rain.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_rain.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Rain coming in over the next few hours, and after that, rain at times before the day's out.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_rain.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_dry.dry",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Drying up in the next few hours, though it stays grey, and then dry for the rest of the day.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_dry.dry.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_dry.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Drying up in the next few hours, though it stays grey, and after that, drizzle at times, but no proper rain.",
+   "length_s": [
+    5.8,
+    11.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_dry.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.to_dry.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Drying up in the next few hours, though it stays grey, and after that, rain at times before the day's out.",
+   "length_s": [
+    5.8,
+    11.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.to_dry.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.bright.dry",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A bright spell to come in the next few hours, low sun and glare on the wet, and then dry for the rest of the day.",
+   "length_s": [
+    7.2,
+    13.6
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.bright.dry.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.bright.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A bright spell to come in the next few hours, low sun and glare on the wet, and after that, drizzle at times, but no proper rain.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.bright.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.today.bright.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "A bright spell to come in the next few hours, low sun and glare on the wet, and after that, rain at times before the day's out.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.today.bright.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.tomorrow.dry",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Tomorrow, grey and dry all day.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.tomorrow.dry.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.tomorrow.dry_bright",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Tomorrow, dry, with a sunny interval around the middle of the day.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.tomorrow.dry_bright.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.tomorrow.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Tomorrow, grey, with drizzle at times, but no proper rain.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.tomorrow.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.tomorrow.drizzle_bright",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Tomorrow, drizzle at times, and a bright spell when it clears.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.tomorrow.drizzle_bright.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.tomorrow.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Tomorrow, a wet day, with rain at times.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.tomorrow.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.tomorrow.rain_bright",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Tomorrow, rain at times, with a bright spell after it.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.tomorrow.rain_bright.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.sea.dry_overcast",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Approaches: south-westerly three or 4. Sea slight. Visibility good. Overcast, dry.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.sea.dry_overcast.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.sea.drizzle",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Approaches: westerly 4. Sea moderate. Visibility moderate in drizzle.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.sea.drizzle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.sea.rain",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Approaches: westerly five or 6. Sea rough. Visibility poor in rain.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.sea.rain.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.wx.sea.bright_spell",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Approaches: south-westerly 3. Sea slight. Visibility good. Sunny intervals.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.wx.sea.bright_spell.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.0645",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to seven.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.0645.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.0715",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past seven.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.0715.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.0745",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to eight.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.0745.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.0815",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past eight.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.0815.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.0845",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to nine.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.0845.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.0915",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past nine.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.0915.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.0945",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to ten.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.0945.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1015",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past ten.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1015.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1045",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to eleven.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1045.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1115",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past eleven.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1115.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1145",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to twelve.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1145.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1215",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past twelve.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1215.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1245",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to one.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1245.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1315",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past one.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1315.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1345",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to two.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1345.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1415",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past two.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1415.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1445",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to three.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1445.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1515",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past three.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1515.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1545",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to four.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1545.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1615",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past four.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1615.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1645",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to five.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1645.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1715",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter past five.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1715.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1800",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at six o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1800.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1900",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at seven o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1900.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.1945",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at a quarter to eight.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.1945.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.2000",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at eight o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.2000.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.2100",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at nine o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.2100.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.2200",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at ten o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.2200.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.next.2300",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The next ferry leaves the Hook at eleven o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.next.2300.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.0715.0745",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past seven, then a quarter to eight.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.0715.0745.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.0745.0815",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to eight, then a quarter past eight.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.0745.0815.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.0815.0845",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past eight, then a quarter to nine.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.0815.0845.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.0845.0915",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to nine, then a quarter past nine.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.0845.0915.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.0915.0945",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past nine, then a quarter to ten.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.0915.0945.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.0945.1015",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to ten, then a quarter past ten.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.0945.1015.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1015.1045",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past ten, then a quarter to eleven.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1015.1045.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1045.1115",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to eleven, then a quarter past eleven.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1045.1115.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1115.1145",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past eleven, then a quarter to twelve.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1115.1145.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1145.1215",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to twelve, then a quarter past twelve.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1145.1215.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1215.1245",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past twelve, then a quarter to one.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1215.1245.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1245.1315",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to one, then a quarter past one.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1245.1315.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1315.1345",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past one, then a quarter to two.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1315.1345.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1345.1415",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to two, then a quarter past two.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1345.1415.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1415.1445",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past two, then a quarter to three.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1415.1445.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1445.1515",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to three, then a quarter past three.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1445.1515.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1515.1545",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past three, then a quarter to four.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1515.1545.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1545.1615",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to four, then a quarter past four.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1545.1615.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1615.1645",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past four, then a quarter to five.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1615.1645.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1645.1715",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to five, then a quarter past five.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1645.1715.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1715.1800",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter past five, then six o'clock.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1715.1800.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1800.1900",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: six o'clock, then seven o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1800.1900.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1900.2000",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: seven o'clock, then eight o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1900.2000.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.2000.2100",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: eight o'clock, then nine o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.2000.2100.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.2100.2200",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: nine o'clock, then ten o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.2100.2200.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.2200.2300",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: ten o'clock, then eleven o'clock.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.2200.2300.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1345.1645",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to two, then a quarter to five.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1345.1645.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.after.1645.1945",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The boats after that: a quarter to five, then a quarter to eight.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.after.1645.1945.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.last_tonight",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The last ferry tonight leaves the Hook at eleven.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.last_tonight.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.gone.weekday",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "That was the last boat tonight. The first one tomorrow is at a quarter to seven.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.gone.weekday.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.gone.sunday",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "That was the last boat tonight. Tomorrow's Sunday, and the first one is at a quarter to eleven.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.gone.sunday.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ferry.sunday",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Sundays, four crossings: a quarter to eleven, a quarter to two, a quarter to five and a quarter to eight.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ferry.sunday.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.mickeys",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Need a car? Mickey's minicabs, at the bottom of Quay Street. Ring nine six oh, four one eight, day or night.",
+   "length_s": [
+    5.8,
+    11.0
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.mickeys.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.laveracks",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Laverack's, the fishmonger on Quay Street. Fresh fish daily, shellfish and smoked fish. Closed Wednesday afternoons.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ad.laveracks.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.hook_stores",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Hook Stores, the family grocer on Quay Street. High class provisions, open till half past five, and till one on a Monday.",
+   "length_s": [
+    6.1,
+    11.5
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.hook_stores.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.chandlery",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Rope, paint, charts and twine. The ship chandler on Quay Street. Closed Tuesday afternoons.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ad.chandlery.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.ironmonger",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Tools and hardware, paints and paraffin, and keys cut while you wait. The ironmonger's on Quay Street.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.ironmonger.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.copper_kettle",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Breakfasts, lunches and teas at the Copper Kettle on Quay Street. A pot of tea, thirty pence.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ad.copper_kettle.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.rinaldis",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Rinaldi's on the quay. Breakfast one pound eighty, dinner two pounds fifty, from six in the morning.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.rinaldis.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.washeteria",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "The Washeteria on Quay Street. Service washes and dry cleaning, eight till eleven, every day of the week.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ad.washeteria.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.holts",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Holt's garage, Cold Store Road. Repairs, servicing and recovery.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.holts.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.car_lot",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Used cars at the top of North Road. Come and look. Terms arranged.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ad.car_lot.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.dobsons",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Fish and chips at Dobson's, Back Parade. Dinner times and evenings, Monday to Saturday.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.dobsons.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.barber",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "Gents' hairdressing on Chapel Lane. A haircut, four pounds. Closed Wednesday afternoons.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ad.barber.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.pilot",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "The Meridian Pilot. Tuesdays and Fridays, twenty-five pence, at Peart's on Quay Street.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.pilot.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.tivoli",
+   "kind": "voice",
+   "speaker": "radio_presenter",
+   "words": "At the Tivoli this week, shows at a quarter past five and at eight. All seats two pounds eighty, pensioners one pound fifty.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/radio/voice/radio_presenter/radio.ad.tivoli.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.ad.regent_house",
+   "kind": "voice",
+   "speaker": "radio_newsreader",
+   "words": "Regent House on the Hook. Clean rooms, vacancies now.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/radio/voice/radio_newsreader/radio.ad.regent_house.wav",
+   "owed": "his casting"
+  },
+  {
+   "id": "radio.tune_lamp_light_walk",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Lamp Light Walk",
+    "act": "The Leadlights",
+    "period": "British guitar pop of 1987 to 1990, jangly and a little sad",
+    "tempo_bpm": 122,
+    "key": "A major",
+    "meter": "4/4",
+    "instruments": [
+     "two clean electric guitars, one arpeggiated, one strummed",
+     "electric four-string low guitar",
+     "live drum kit, light snare"
+    ],
+    "feel": "a walk home under streetlights; bright chords, wistful lead",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_lamp_light_walk.ogg"
+  },
+  {
+   "id": "radio.tune_quay_gate_shuffle",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Quay Gate Shuffle",
+    "act": "The Tallow Boys",
+    "period": "late-1980s British indie pop with a shuffle beat",
+    "tempo_bpm": 138,
+    "key": "C major",
+    "meter": "4/4",
+    "instruments": [
+     "acoustic guitar strummed hard",
+     "clean electric guitar",
+     "upright-sounding low strings, plucked",
+     "brushed snare and kick"
+    ],
+    "feel": "bouncy, brisk, a slight swing (0.15)",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_quay_gate_shuffle.ogg"
+  },
+  {
+   "id": "radio.tune_ropewalk_rain",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Ropewalk Rain",
+    "act": "Dana and the Ropewalk",
+    "period": "late-1980s British piano ballad, instrumental",
+    "tempo_bpm": 66,
+    "key": "D minor",
+    "meter": "4/4",
+    "instruments": [
+     "felt piano",
+     "soft synth pad",
+     "fretless four-string low guitar",
+     "a single soft kick"
+    ],
+    "feel": "slow, rain on a window, restrained",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_ropewalk_rain.ogg"
+  },
+  {
+   "id": "radio.tune_quay_dance",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Quay Dance",
+    "act": "Hessian Bay",
+    "period": "British acid house of 1988 to 1990",
+    "tempo_bpm": 120,
+    "key": "E minor",
+    "meter": "4/4",
+    "instruments": [
+     "drum machine kick on every beat",
+     "open hi-hat on the off-beat",
+     "handclap",
+     "squelching resonant low synth line (the acid sound)",
+     "square-wave lead stab",
+     "string pad"
+    ],
+    "feel": "four to the floor, hypnotic, no vocal samples",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_quay_dance.ogg"
+  },
+  {
+   "id": "radio.tune_fog_signal",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Fog Signal",
+    "act": "Quiet Ferris",
+    "period": "British synth-pop of the mid to late 1980s",
+    "tempo_bpm": 108,
+    "key": "F sharp minor",
+    "meter": "4/4",
+    "instruments": [
+     "analogue polysynth pad",
+     "square-wave lead",
+     "sequenced low synth line",
+     "drum machine with gated snare"
+    ],
+    "feel": "cool, steady, a foghorn-like low pad note",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_fog_signal.ogg"
+  },
+  {
+   "id": "radio.tune_slow_kettle",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Slow Kettle",
+    "act": "The Pale Ringers",
+    "period": "British reggae-influenced pop of the 1980s, one-drop groove",
+    "tempo_bpm": 76,
+    "key": "A dorian",
+    "meter": "4/4",
+    "instruments": [
+     "off-beat guitar skank",
+     "round electric low-string line",
+     "organ bubble",
+     "one-drop drums with rimshot"
+    ],
+    "feel": "lilting, warm, unhurried",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_slow_kettle.ogg"
+  },
+  {
+   "id": "radio.tune_heavy_bag_boogie",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Heavy Bag Boogie",
+    "act": "The Tallow Boys",
+    "period": "British blues-boogie rock, late 1980s",
+    "tempo_bpm": 132,
+    "key": "E mixolydian",
+    "meter": "4/4",
+    "instruments": [
+     "overdriven electric guitar, power chords",
+     "boogie low line on four-string guitar",
+     "rock drum kit",
+     "honky-tonk piano"
+    ],
+    "feel": "hard, driving, for the boxing club's radio",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_heavy_bag_boogie.ogg"
+  },
+  {
+   "id": "radio.tune_blue_hour_waltz",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Blue Hour Waltz",
+    "act": "(the data's act, see notes)",
+    "period": "a soft jazz piano trio waltz, as on an older record",
+    "tempo_bpm": 132,
+    "key": "B flat major",
+    "meter": "3/4",
+    "instruments": [
+     "piano",
+     "upright double-size string instrument, plucked",
+     "brushes on snare and ride"
+    ],
+    "feel": "late, soft, slightly melancholy",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_blue_hour_waltz.ogg"
+  },
+  {
+   "id": "radio.tune_basin_top_shuffle",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Basin Top Shuffle",
+    "act": null,
+    "period": "British indie dance of 1989 and 1990, a loose shuffling breakbeat",
+    "tempo_bpm": 98,
+    "key": "G minor",
+    "meter": "4/4",
+    "instruments": [
+     "shuffling live breakbeat with tambourine",
+     "wah-wah guitar",
+     "Hammond-style organ",
+     "melodic four-string low guitar"
+    ],
+    "feel": "loose, hazy, swaggering; no vocal and no sampled drum break from any record",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_basin_top_shuffle.ogg"
+  },
+  {
+   "id": "radio.tune_weighhouse_lane",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Weighhouse Lane",
+    "act": null,
+    "period": "British soul-pop of the late 1980s, instrumental",
+    "tempo_bpm": 96,
+    "key": "E flat major",
+    "meter": "4/4",
+    "instruments": [
+     "electric piano",
+     "funk low line on four-string guitar, no slap",
+     "muted rhythm guitar",
+     "drum machine with live hi-hat",
+     "soft saxophone lead"
+    ],
+    "feel": "smooth, daytime, easy",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_weighhouse_lane.ogg"
+  },
+  {
+   "id": "radio.tune_tannery_row",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "Tannery Row",
+    "act": null,
+    "period": "British guitar rock ballad of the late 1980s, instrumental",
+    "tempo_bpm": 84,
+    "key": "D major",
+    "meter": "4/4",
+    "instruments": [
+     "chorused clean electric guitar",
+     "sustained lead guitar",
+     "synth strings",
+     "electric four-string low guitar",
+     "big-room drums"
+    ],
+    "feel": "a slow build to a soaring last minute; evening",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": true,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    45.0,
+    75.0
+   ],
+   "path": "media/pc/radio/music/radio.tune_tannery_row.ogg"
+  },
+  {
+   "id": "radio.jingle.bed.01",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "station ident bed",
+    "act": null,
+    "period": "British local radio jingles of the late 1980s",
+    "tempo_bpm": 120,
+    "key": "D major",
+    "meter": "4/4",
+    "instruments": [
+     "bright synth brass stab",
+     "low synth line",
+     "drum machine fill",
+     "a rising four-note motif (D, F sharp, A, D, as sounds.json jingle_tide_theme)"
+    ],
+    "feel": "upbeat, ends on a held chord for a spoken ident; no sung words",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": false,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    5.0,
+    8.0
+   ],
+   "path": "media/pc/radio/music/radio.jingle.bed.01.ogg"
+  },
+  {
+   "id": "radio.jingle.bed.02",
+   "kind": "music",
+   "speaker": null,
+   "music": {
+    "title": "news bed",
+    "act": null,
+    "period": "British local radio news themes of the late 1980s",
+    "tempo_bpm": 110,
+    "key": "A minor",
+    "meter": "4/4",
+    "instruments": [
+     "pulsing synth",
+     "low tom hits",
+     "short brass sting at the end"
+    ],
+    "feel": "urgent but short, room for 'news, on the hour' over it; no words",
+    "vocals": "none",
+    "lyrics": "none",
+    "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
+    "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
+    "loop": false,
+    "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
+    "never": "no real song, band, melody, sample or sound-alike of a named artist"
+   },
+   "length_s": [
+    6.0,
+    9.0
+   ],
+   "path": "media/pc/radio/music/radio.jingle.bed.02.ogg"
   }
  ],
  "notes": [
@@ -3788,6 +6725,10 @@
   "Not in the list (frame sample, not final script (the stage 1 lines replace it)): story.ron.icehouse, story.ron.not_you, story.ron.envelope, story.sheila.reference, story.sheila.you_write, story.sheila.the_line, story.sheila.habit, story.ron.cells, story.ron.saying, story.ron.watch, story.ron.visit.",
   "Not in the list (its when cannot hold Monday to Wednesday of week one): s1.route.ron_kirby.02.",
   "Route test first: voice s1.stf.goods.sheila_dunn.01, push it on pc-results with its manifest, then the rest.",
-  "Not in this brief: the radio's links, bulletins, adverts and instrumentals (they come from the writing-lane job before step C2c) and the sounds C2b's pass marks owed (a verifier appends them)."
+  "Version 2 (8 Dec 2026, ACCT2-NIGHT-4 job K, the radio fold, for the advisor to move to pc-inbox): the 343 voice lines of version 1 unchanged, and the radio's 223 items from pc2/radio-writing's RADIO-DRAFT.json (made 2026-12-08T16:47+01:00 by ACCT2-NIGHT-1 job A (draft for the advisor)), folded by build/pc/radio_fold.py under the advisor's decisions of 8 Dec 16:45.",
+  "The station: Lodestar Radio, 102.6 FM (decision 1). Its two voices, radio_presenter and radio_newsreader, are owed his casting: every item of theirs carries \"owed\": \"his casting\". The station's voices are new; the blueprint casts new voices only on his yes (5.6.1, Q8; BUILD-METHOD 4.13). Make no file for this item until the brief says he has cast it; the game plays silence for its length.",
+  "Music: 11 period instrumentals and 2 jingle beds, each a music brief in place of words, as Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (decision 4); its path ends .ogg. Voices stay WAV as README says.",
+  "One national headline changed in the fold: radio.news.nat.1990-10-17.cammell_laird now says \"Birkenhead's MP told the Commons\" in place of naming the MP, since the game's lead is Frank (the advisor's job K).",
+  "When each radio item plays is the game's, not the PC's: RADIO-PLAY.json beside this file, keyed by id."
  ]
 }

@@ -1,0 +1,1086 @@
+{
+ "version": 1,
+ "station": {
+  "name": "Lodestar Radio",
+  "dial": "102.6 FM",
+  "minted": false
+ },
+ "made_from": "pc2/radio-writing build/pc/RADIO-DRAFT.json",
+ "play": {
+  "radio.ident.01": {
+   "when": "between items, any live programme"
+  },
+  "radio.ident.02": {
+   "when": "between items, any live programme"
+  },
+  "radio.ident.03": {
+   "when": "between tunes on tape programmes, over jingle.bed.01"
+  },
+  "radio.ident.04": {
+   "when": "between items, any live programme"
+  },
+  "radio.ident.05": {
+   "when": "opens every bulletin, over jingle.bed.02"
+  },
+  "radio.link.breakfast.open": {
+   "when": "programme_open",
+   "programme": "breakfast",
+   "hours": "06:00"
+  },
+  "radio.link.breakfast.wet": {
+   "when": "filler",
+   "programme": "breakfast",
+   "weather_now": [
+    "drizzle",
+    "rain"
+   ]
+  },
+  "radio.link.breakfast.dry": {
+   "when": "filler",
+   "programme": "breakfast",
+   "weather_now": [
+    "dry_overcast"
+   ],
+   "dates": [
+    "1990-10-15",
+    "1990-10-31"
+   ]
+  },
+  "radio.link.breakfast.post": {
+   "when": "filler",
+   "programme": "breakfast",
+   "days": "mon-sat",
+   "hours": "07:30-09:00"
+  },
+  "radio.link.breakfast.pilot": {
+   "when": "filler",
+   "programme": "breakfast",
+   "days": "tue,fri",
+   "hours": "06:30-09:00"
+  },
+  "radio.link.breakfast.bins": {
+   "when": "filler",
+   "programme": "breakfast",
+   "days": "wed",
+   "hours": "06:00-08:30"
+  },
+  "radio.link.breakfast.close": {
+   "when": "programme_close",
+   "programme": "breakfast",
+   "hours": "08:55"
+  },
+  "radio.link.dinner.open": {
+   "when": "programme_open",
+   "programme": "dinner_dedications",
+   "hours": "12:00"
+  },
+  "radio.link.dinner.close": {
+   "when": "programme_close",
+   "programme": "dinner_dedications",
+   "hours": "13:55"
+  },
+  "radio.link.teatime.open": {
+   "when": "programme_open",
+   "programme": "teatime",
+   "hours": "16:30"
+  },
+  "radio.link.teatime.market": {
+   "when": "filler",
+   "programme": "teatime",
+   "days": "wed"
+  },
+  "radio.link.teatime.rinaldis": {
+   "when": "filler",
+   "programme": "teatime",
+   "days": "fri,sat"
+  },
+  "radio.link.teatime.bins": {
+   "when": "filler",
+   "programme": "teatime",
+   "days": "tue"
+  },
+  "radio.link.teatime.close": {
+   "when": "programme_close",
+   "programme": "teatime",
+   "hours": "19:25"
+  },
+  "radio.link.late.open": {
+   "when": "programme_open",
+   "programme": "late",
+   "hours": "19:30"
+  },
+  "radio.link.late.door": {
+   "when": "filler",
+   "programme": "late",
+   "weather_now": [
+    "drizzle",
+    "rain"
+   ]
+  },
+  "radio.link.late.chips": {
+   "when": "filler",
+   "programme": "late",
+   "days": "mon-thu",
+   "hours": "19:30-23:00"
+  },
+  "radio.link.late.chips_late": {
+   "when": "filler",
+   "programme": "late",
+   "days": "fri,sat",
+   "hours": "19:30-00:00"
+  },
+  "radio.link.late.caller": {
+   "when": "phone_in",
+   "programme": "late"
+  },
+  "radio.link.late.caller_gone": {
+   "when": "phone_in_end",
+   "programme": "late"
+  },
+  "radio.link.late.last": {
+   "when": "programme_close",
+   "programme": "late",
+   "hours": "00:50"
+  },
+  "radio.link.closedown": {
+   "when": "closedown",
+   "programme": "late",
+   "hours": "01:00"
+  },
+  "radio.link.saturday.coach": {
+   "when": "filler",
+   "programme": "saturday",
+   "match": "away",
+   "hours": "10:00-12:25"
+  },
+  "radio.link.saturday.home": {
+   "when": "filler",
+   "programme": "saturday",
+   "match": "home",
+   "hours": "10:00-14:45"
+  },
+  "radio.link.sunday.quiet": {
+   "when": "filler",
+   "programme": "sunday_morning",
+   "days": "sun",
+   "hours": "10:00-11:30",
+   "not_dates": [
+    "1990-11-11"
+   ]
+  },
+  "radio.link.tune.lamp_light_walk": {
+   "when": "after tune_lamp_light_walk"
+  },
+  "radio.link.tune.quay_gate_shuffle": {
+   "when": "after tune_quay_gate_shuffle"
+  },
+  "radio.link.tune.ropewalk_rain": {
+   "when": "after tune_ropewalk_rain"
+  },
+  "radio.link.tune.quay_dance": {
+   "when": "after tune_quay_dance"
+  },
+  "radio.link.tune.fog_signal": {
+   "when": "after tune_fog_signal"
+  },
+  "radio.link.tune.slow_kettle": {
+   "when": "after tune_slow_kettle"
+  },
+  "radio.link.tune.heavy_bag_boogie": {
+   "when": "after tune_heavy_bag_boogie"
+  },
+  "radio.link.tune.blue_hour_waltz": {
+   "when": "after tune_blue_hour_waltz"
+  },
+  "radio.link.tune.basin_top": {
+   "when": "after tune_basin_top_shuffle"
+  },
+  "radio.link.tune.weighhouse": {
+   "when": "after tune_weighhouse_lane"
+  },
+  "radio.link.tune.tannery_row": {
+   "when": "after tune_tannery_row"
+  },
+  "radio.ded.shift.01": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "for_the_shift",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.shift.02": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "for_the_shift",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.shift.03": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "for_the_shift",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.birthday.01": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "birthday",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.birthday.02": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "birthday",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.anniversary.01": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "anniversary",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.thanks.01": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "thanks",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.thanks.02": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "thanks",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.get_well.01": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "get_well",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.ded.get_well.02": {
+   "when": "dedication",
+   "programme": "dinner_dedications",
+   "kind": "get_well",
+   "pick": "at most 4 a programme, by the day's seed"
+  },
+  "radio.news.open": {
+   "when": "after ident.05, every bulletin"
+  },
+  "radio.news.none": {
+   "when": "a bulletin with no item in its window"
+  },
+  "radio.news.weather_next": {
+   "when": "after the last news item"
+  },
+  "radio.news.close": {
+   "when": "closes every bulletin, after the ferry times"
+  },
+  "radio.news.berths_notice": {
+   "when": "hourly bulletin",
+   "from": "1990-10-15",
+   "until": "1990-11-04",
+   "source": "issue_01_a"
+  },
+  "radio.news.jumble_sale": {
+   "when": "hourly bulletin",
+   "from": "1990-10-15",
+   "until": "1990-10-20",
+   "source": "issue_01_b"
+  },
+  "radio.news.window_appeal": {
+   "when": "hourly bulletin",
+   "from": "1990-10-15",
+   "until": "1990-10-21",
+   "source": "issue_01_c"
+  },
+  "radio.news.tivoli_thriller": {
+   "when": "hourly bulletin",
+   "from": "1990-10-15",
+   "until": "1990-10-17",
+   "source": "issue_01_d"
+  },
+  "radio.news.rovers_13oct": {
+   "when": "hourly bulletin",
+   "from": "1990-10-15",
+   "until": "1990-10-19",
+   "source": "issue_01_e"
+  },
+  "radio.news.docker_fined": {
+   "when": "hourly bulletin",
+   "from": "1990-10-18",
+   "until": "1990-10-23",
+   "source": "issue_02_b"
+  },
+  "radio.news.harbour_vacancy": {
+   "when": "hourly bulletin",
+   "from": "1990-10-19",
+   "until": "1990-11-16",
+   "source": "issue_02_c"
+  },
+  "radio.news.rovers_20oct": {
+   "when": "hourly bulletin",
+   "from": "1990-10-20@17:00",
+   "until": "1990-10-26",
+   "source": "fixture 1990-10-20"
+  },
+  "radio.news.van_stolen": {
+   "when": "hourly bulletin",
+   "from": "1990-10-20@08:00",
+   "until": "1990-10-28",
+   "source": "issue_04_b"
+  },
+  "radio.news.poll_tax_meeting": {
+   "when": "hourly bulletin",
+   "from": "1990-10-22",
+   "until": "1990-10-25",
+   "source": "issue_03_a"
+  },
+  "radio.news.ferry_winter": {
+   "when": "hourly bulletin",
+   "from": "1990-10-22",
+   "until": "1990-12-02",
+   "source": "issue_03_d"
+  },
+  "radio.news.planning_notice": {
+   "when": "hourly bulletin",
+   "from": "1990-10-22",
+   "until": "1990-11-09",
+   "source": "issue_04_e"
+  },
+  "radio.news.pybus_retires": {
+   "when": "hourly bulletin",
+   "from": "1990-10-26",
+   "until": "1990-10-31",
+   "source": "issue_04_d"
+  },
+  "radio.news.advice_evening": {
+   "when": "hourly bulletin",
+   "from": "1990-10-26",
+   "until": "1990-10-30",
+   "source": "issue_04_a"
+  },
+  "radio.news.rovers_27oct": {
+   "when": "hourly bulletin",
+   "from": "1990-10-27@17:00",
+   "until": "1990-11-02",
+   "source": "fixture 1990-10-27"
+  },
+  "radio.news.meeting_heard": {
+   "when": "hourly bulletin",
+   "from": "1990-10-26",
+   "until": "1990-11-02",
+   "source": "issue_05_a"
+  },
+  "radio.news.assault_appeal": {
+   "when": "hourly bulletin",
+   "from": "1990-10-29",
+   "until": "1990-11-04",
+   "source": "issue_05_b"
+  },
+  "radio.news.gas_main": {
+   "when": "hourly bulletin",
+   "from": "1990-10-29",
+   "until": "1990-11-03",
+   "source": "issue_05_c"
+  },
+  "radio.news.caff_back_room": {
+   "when": "hourly bulletin",
+   "from": "1990-10-30",
+   "until": "1990-11-05",
+   "source": "issue_05_e"
+  },
+  "radio.news.wrestling": {
+   "when": "hourly bulletin",
+   "from": "1990-11-02",
+   "until": "1990-11-02@19:00",
+   "source": "issue_06_a"
+  },
+  "radio.news.cigarettes_seized": {
+   "when": "hourly bulletin",
+   "from": "1990-10-31@13:00",
+   "until": "1990-11-06",
+   "source": "issue_06_d"
+  },
+  "radio.news.march_signed": {
+   "when": "hourly bulletin",
+   "from": "1990-11-02",
+   "until": "1990-11-09",
+   "source": "issue_06_e"
+  },
+  "radio.news.rovers_3nov": {
+   "when": "hourly bulletin",
+   "from": "1990-11-03@17:00",
+   "until": "1990-11-09",
+   "source": "fixture 1990-11-03"
+  },
+  "radio.news.berths_closed": {
+   "when": "hourly bulletin",
+   "from": "1990-11-05",
+   "until": "1990-11-12",
+   "source": "issue_07_a"
+  },
+  "radio.news.gas_main_done": {
+   "when": "hourly bulletin",
+   "from": "1990-11-05",
+   "until": "1990-11-09",
+   "source": "issue_07_c"
+  },
+  "radio.news.holts_truck": {
+   "when": "hourly bulletin",
+   "from": "1990-11-06",
+   "until": "1990-11-16",
+   "source": "issue_07_d"
+  },
+  "radio.news.march_tomorrow": {
+   "when": "hourly bulletin",
+   "from": "1990-11-09",
+   "until": "1990-11-09",
+   "source": "issue_08_a"
+  },
+  "radio.news.march_today": {
+   "when": "hourly bulletin",
+   "from": "1990-11-10",
+   "until": "1990-11-10@10:59",
+   "source": "issue_08_a"
+  },
+  "radio.news.dobsons_fryer": {
+   "when": "hourly bulletin",
+   "from": "1990-11-09",
+   "until": "1990-11-15",
+   "source": "issue_08_b"
+  },
+  "radio.news.rovers_10nov": {
+   "when": "hourly bulletin",
+   "from": "1990-11-10@17:00",
+   "until": "1990-11-16",
+   "source": "fixture 1990-11-10"
+  },
+  "radio.news.march_done": {
+   "when": "hourly bulletin",
+   "from": "1990-11-12",
+   "until": "1990-11-16",
+   "source": "issue_09_a"
+  },
+  "radio.news.boxing_night": {
+   "when": "hourly bulletin",
+   "from": "1990-11-12",
+   "until": "1990-11-16@19:00",
+   "source": "issue_09_b"
+  },
+  "radio.news.old_time_dance": {
+   "when": "hourly bulletin",
+   "from": "1990-11-12",
+   "until": "1990-11-17@19:00",
+   "source": "issue_09_c"
+  },
+  "radio.news.rovers_17nov": {
+   "when": "hourly bulletin",
+   "from": "1990-11-17@17:00",
+   "until": "1990-11-23",
+   "source": "fixture 1990-11-17"
+  },
+  "radio.news.ferry_unchanged": {
+   "when": "hourly bulletin",
+   "from": "1990-11-20",
+   "until": "1990-11-26",
+   "source": "issue_11_b"
+  },
+  "radio.news.grocer_offer": {
+   "when": "hourly bulletin",
+   "from": "1990-11-20",
+   "until": "1990-11-24",
+   "source": "issue_11_d"
+  },
+  "radio.news.chapel_cups": {
+   "when": "hourly bulletin",
+   "from": "1990-11-20",
+   "until": "1990-11-23",
+   "source": "issue_11_e"
+  },
+  "radio.news.labourers_taken": {
+   "when": "hourly bulletin",
+   "from": "1990-11-23",
+   "until": "1990-11-29",
+   "source": "issue_12_a"
+  },
+  "radio.news.rovers_24nov": {
+   "when": "hourly bulletin",
+   "from": "1990-11-24@17:00",
+   "until": "1990-11-30",
+   "source": "fixture 1990-11-24"
+  },
+  "radio.news.last_meeting": {
+   "when": "hourly bulletin",
+   "from": "1990-11-26",
+   "until": "1990-11-29",
+   "source": "issue_12_d"
+  },
+  "radio.news.dobsons_price": {
+   "when": "hourly bulletin",
+   "from": "1990-11-27",
+   "until": "1990-12-02",
+   "source": "issue_13_b"
+  },
+  "radio.news.boxing_best": {
+   "when": "hourly bulletin",
+   "from": "1990-11-27",
+   "until": "1990-12-02",
+   "source": "issue_13_c"
+  },
+  "radio.news.tivoli_new": {
+   "when": "hourly bulletin",
+   "from": "1990-11-29",
+   "until": "1990-12-02",
+   "source": "issue_14_c"
+  },
+  "radio.news.nat.1990-10-15.nobel_peace": {
+   "when": "hourly bulletin, after the local items",
+   "from": "1990-10-15@16:00",
+   "until": "1990-10-16",
+   "source": "build/pc/RADIO-NATIONAL-SOURCES.md"
+  },
+  "radio.news.nat.1990-10-15.erm_statement": {
+   "when": "hourly bulletin, after the local items",
+   "from": "1990-10-15@16:00",
+   "until": "1990-10-16",
+   "source": "build/pc/RADIO-NATIONAL-SOURCES.md"
+  },
+  "radio.news.nat.1990-10-16.gulf_brigade": {
+   "when": "hourly bulletin, after the local items",
+   "from": "1990-10-16@16:00",
+   "until": "1990-10-17",
+   "source": "build/pc/RADIO-NATIONAL-SOURCES.md"
+  },
+  "radio.news.nat.1990-10-16.new_member": {
+   "when": "hourly bulletin, after the local items",
+   "from": "1990-10-16@16:00",
+   "until": "1990-10-17",
+   "source": "build/pc/RADIO-NATIONAL-SOURCES.md"
+  },
+  "radio.news.nat.1990-10-17.cammell_laird": {
+   "when": "hourly bulletin, after the local items",
+   "from": "1990-10-17@16:00",
+   "until": "1990-10-18",
+   "source": "build/pc/RADIO-NATIONAL-SOURCES.md"
+  },
+  "radio.news.nat.1990-10-17.by_elections": {
+   "when": "hourly bulletin, after the local items",
+   "from": "1990-10-17@16:00",
+   "until": "1990-10-18",
+   "source": "build/pc/RADIO-NATIONAL-SOURCES.md"
+  },
+  "radio.wx.now.dry_overcast": {
+   "now": "dry_overcast"
+  },
+  "radio.wx.now.drizzle": {
+   "now": "drizzle"
+  },
+  "radio.wx.now.rain": {
+   "now": "rain"
+  },
+  "radio.wx.now.bright": {
+   "now": "bright_spell"
+  },
+  "radio.wx.sea.intro": {
+   "when": "before the sea line, morning and evening bulletins"
+  },
+  "radio.wx.today.same.dry": {
+   "next_six_hours": "same",
+   "rest_of_day_holds": "dry",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.same.drizzle": {
+   "next_six_hours": "same",
+   "rest_of_day_holds": "drizzle",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.same.rain": {
+   "next_six_hours": "same",
+   "rest_of_day_holds": "rain",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_drizzle.dry": {
+   "next_six_hours": "to_drizzle",
+   "rest_of_day_holds": "dry",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_drizzle.drizzle": {
+   "next_six_hours": "to_drizzle",
+   "rest_of_day_holds": "drizzle",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_drizzle.rain": {
+   "next_six_hours": "to_drizzle",
+   "rest_of_day_holds": "rain",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_rain.dry": {
+   "next_six_hours": "to_rain",
+   "rest_of_day_holds": "dry",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_rain.drizzle": {
+   "next_six_hours": "to_rain",
+   "rest_of_day_holds": "drizzle",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_rain.rain": {
+   "next_six_hours": "to_rain",
+   "rest_of_day_holds": "rain",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_dry.dry": {
+   "next_six_hours": "to_dry",
+   "rest_of_day_holds": "dry",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_dry.drizzle": {
+   "next_six_hours": "to_dry",
+   "rest_of_day_holds": "drizzle",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.to_dry.rain": {
+   "next_six_hours": "to_dry",
+   "rest_of_day_holds": "rain",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.bright.dry": {
+   "next_six_hours": "bright",
+   "rest_of_day_holds": "dry",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.bright.drizzle": {
+   "next_six_hours": "bright",
+   "rest_of_day_holds": "drizzle",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.today.bright.rain": {
+   "next_six_hours": "bright",
+   "rest_of_day_holds": "rain",
+   "pick": "from the seeded draw: what the next six game hours change to, and the worst profile in the hours after them"
+  },
+  "radio.wx.tomorrow.dry": {
+   "tomorrow_holds": [
+    "dry_overcast"
+   ],
+   "bright_spell": false,
+   "pick": "from the seeded draw of tomorrow: the profiles it holds and whether a bright spell opens"
+  },
+  "radio.wx.tomorrow.dry_bright": {
+   "tomorrow_holds": [
+    "dry_overcast"
+   ],
+   "bright_spell": true,
+   "pick": "from the seeded draw of tomorrow: the profiles it holds and whether a bright spell opens"
+  },
+  "radio.wx.tomorrow.drizzle": {
+   "tomorrow_holds": [
+    "dry_overcast",
+    "drizzle"
+   ],
+   "bright_spell": false,
+   "pick": "from the seeded draw of tomorrow: the profiles it holds and whether a bright spell opens"
+  },
+  "radio.wx.tomorrow.drizzle_bright": {
+   "tomorrow_holds": [
+    "dry_overcast",
+    "drizzle"
+   ],
+   "bright_spell": true,
+   "pick": "from the seeded draw of tomorrow: the profiles it holds and whether a bright spell opens"
+  },
+  "radio.wx.tomorrow.rain": {
+   "tomorrow_holds": [
+    "rain"
+   ],
+   "bright_spell": false,
+   "pick": "from the seeded draw of tomorrow: the profiles it holds and whether a bright spell opens"
+  },
+  "radio.wx.tomorrow.rain_bright": {
+   "tomorrow_holds": [
+    "rain"
+   ],
+   "bright_spell": true,
+   "pick": "from the seeded draw of tomorrow: the profiles it holds and whether a bright spell opens"
+  },
+  "radio.wx.sea.dry_overcast": {
+   "when": "morning and evening bulletins",
+   "profile": "dry_overcast",
+   "check": "the table row of timetables.json radio_lines.sea_forecast, figures said as words"
+  },
+  "radio.wx.sea.drizzle": {
+   "when": "morning and evening bulletins",
+   "profile": "drizzle",
+   "check": "the table row of timetables.json radio_lines.sea_forecast, figures said as words"
+  },
+  "radio.wx.sea.rain": {
+   "when": "morning and evening bulletins",
+   "profile": "rain",
+   "check": "the table row of timetables.json radio_lines.sea_forecast, figures said as words"
+  },
+  "radio.wx.sea.bright_spell": {
+   "when": "morning and evening bulletins",
+   "profile": "bright_spell",
+   "check": "the table row of timetables.json radio_lines.sea_forecast, figures said as words"
+  },
+  "radio.ferry.next.0645": {
+   "when": "in the hourly bulletin, when 06:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.0715": {
+   "when": "in the hourly bulletin, when 07:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.0745": {
+   "when": "in the hourly bulletin, when 07:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.0815": {
+   "when": "in the hourly bulletin, when 08:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.0845": {
+   "when": "in the hourly bulletin, when 08:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.0915": {
+   "when": "in the hourly bulletin, when 09:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.0945": {
+   "when": "in the hourly bulletin, when 09:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1015": {
+   "when": "in the hourly bulletin, when 10:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1045": {
+   "when": "in the hourly bulletin, when 10:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat,sun"
+  },
+  "radio.ferry.next.1115": {
+   "when": "in the hourly bulletin, when 11:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1145": {
+   "when": "in the hourly bulletin, when 11:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1215": {
+   "when": "in the hourly bulletin, when 12:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1245": {
+   "when": "in the hourly bulletin, when 12:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1315": {
+   "when": "in the hourly bulletin, when 13:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1345": {
+   "when": "in the hourly bulletin, when 13:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat,sun"
+  },
+  "radio.ferry.next.1415": {
+   "when": "in the hourly bulletin, when 14:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1445": {
+   "when": "in the hourly bulletin, when 14:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1515": {
+   "when": "in the hourly bulletin, when 15:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1545": {
+   "when": "in the hourly bulletin, when 15:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1615": {
+   "when": "in the hourly bulletin, when 16:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1645": {
+   "when": "in the hourly bulletin, when 16:45 is the next departure by the clock and the weekday",
+   "days": "mon-sat,sun"
+  },
+  "radio.ferry.next.1715": {
+   "when": "in the hourly bulletin, when 17:15 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1800": {
+   "when": "in the hourly bulletin, when 18:00 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1900": {
+   "when": "in the hourly bulletin, when 19:00 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.1945": {
+   "when": "in the hourly bulletin, when 19:45 is the next departure by the clock and the weekday",
+   "days": "sun"
+  },
+  "radio.ferry.next.2000": {
+   "when": "in the hourly bulletin, when 20:00 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.2100": {
+   "when": "in the hourly bulletin, when 21:00 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.2200": {
+   "when": "in the hourly bulletin, when 22:00 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.next.2300": {
+   "when": "in the hourly bulletin, when 23:00 is the next departure by the clock and the weekday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.0715.0745": {
+   "when": "after ferry.next.0645",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.0745.0815": {
+   "when": "after ferry.next.0715",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.0815.0845": {
+   "when": "after ferry.next.0745",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.0845.0915": {
+   "when": "after ferry.next.0815",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.0915.0945": {
+   "when": "after ferry.next.0845",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.0945.1015": {
+   "when": "after ferry.next.0915",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1015.1045": {
+   "when": "after ferry.next.0945",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1045.1115": {
+   "when": "after ferry.next.1015",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1115.1145": {
+   "when": "after ferry.next.1045",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1145.1215": {
+   "when": "after ferry.next.1115",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1215.1245": {
+   "when": "after ferry.next.1145",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1245.1315": {
+   "when": "after ferry.next.1215",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1315.1345": {
+   "when": "after ferry.next.1245",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1345.1415": {
+   "when": "after ferry.next.1315",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1415.1445": {
+   "when": "after ferry.next.1345",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1445.1515": {
+   "when": "after ferry.next.1415",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1515.1545": {
+   "when": "after ferry.next.1445",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1545.1615": {
+   "when": "after ferry.next.1515",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1615.1645": {
+   "when": "after ferry.next.1545",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1645.1715": {
+   "when": "after ferry.next.1615",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1715.1800": {
+   "when": "after ferry.next.1645",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1800.1900": {
+   "when": "after ferry.next.1715",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1900.2000": {
+   "when": "after ferry.next.1800",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.2000.2100": {
+   "when": "after ferry.next.1900",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.2100.2200": {
+   "when": "after ferry.next.2000",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.2200.2300": {
+   "when": "after ferry.next.2100",
+   "days": "mon-sat"
+  },
+  "radio.ferry.after.1345.1645": {
+   "when": "after ferry.next.1045",
+   "days": "sun"
+  },
+  "radio.ferry.after.1645.1945": {
+   "when": "after ferry.next.1345",
+   "days": "sun"
+  },
+  "radio.ferry.last_tonight": {
+   "when": "evening bulletins, Monday to Saturday",
+   "days": "mon-sat"
+  },
+  "radio.ferry.gone.weekday": {
+   "when": "after the last sailing, when tomorrow is Monday to Saturday",
+   "days": "sun-fri"
+  },
+  "radio.ferry.gone.sunday": {
+   "when": "after the last sailing on a Saturday",
+   "days": "sat"
+  },
+  "radio.ferry.sunday": {
+   "when": "once in the dedications programme; Saturday and Sunday bulletins",
+   "check": "equals ferry.sun (timetables.json)"
+  },
+  "radio.ad.mickeys": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "mickeys",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.laveracks": {
+   "hours_said": "Wednesday early closing",
+   "when": "between items, at most one an hour (first value)",
+   "place": "laveracks",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.hook_stores": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "grocer",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.chandlery": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "chandlery",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.ironmonger": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "ironmonger",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.copper_kettle": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "tea_room",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.rinaldis": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "caff",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.washeteria": {
+   "until": "1990-11-15",
+   "when": "between items, at most one an hour (first value)",
+   "place": "launderette",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.holts": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "garage",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.car_lot": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "car_lot",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.dobsons": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "chip_shop",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.barber": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "barber",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.pilot": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "newsagent",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.tivoli": {
+   "until": "1990-11-28",
+   "when": "between items, at most one an hour (first value)",
+   "place": "tivoli",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.ad.regent_house": {
+   "when": "between items, at most one an hour (first value)",
+   "place": "boarding_house",
+   "rule": "never while the place is shut all that day"
+  },
+  "radio.tune_lamp_light_walk": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_quay_gate_shuffle": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_ropewalk_rain": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_quay_dance": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_fog_signal": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_slow_kettle": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_heavy_bag_boogie": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_blue_hour_waltz": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_basin_top_shuffle": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_weighhouse_lane": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.tune_tannery_row": {
+   "when": "programme tune pools (sounds.json radio.programme_grid, adapted)"
+  },
+  "radio.jingle.bed.01": {
+   "when": "under the idents and the news opening"
+  },
+  "radio.jingle.bed.02": {
+   "when": "under the idents and the news opening"
+  }
+ }
+}

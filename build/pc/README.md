@@ -4,7 +4,11 @@ BUILD-METHOD 4.13 (his decision of 2 December). The cloud cannot run Pocket or a
 
 ## The brief
 
-BRIEF.json, version 1, made by tools/lane/build/pc_brief.py on lane-2026-11 from data/lines (never by hand). Each item: id, kind ("voice"), speaker, words, length_s [lowest, highest], path under media/pc/. Its notes say how the list was chosen, what was left out and why, and the voices: Sheila p267, Ron p227, Darren p286, all on Pocket (blueprint 5.6.1); Ron's and Darren's prepared lines use an acted reference (5.6.2). This first brief holds voice lines only. The radio's items come from the writing-lane job before step C2c, and the sounds C2b's pass marks owed are appended by a verifier.
+BRIEF.json, version 1, made by tools/lane/build/pc_brief.py on lane-2026-11 from data/lines (never by hand). Each item: id, kind ("voice"), speaker, words, length_s [lowest, highest], path under media/pc/. Its notes say how the list was chosen, what was left out and why, and the voices: Sheila p267, Ron p227, Darren p286, all on Pocket (blueprint 5.6.1); Ron's and Darren's prepared lines use an acted reference (5.6.2). Version 1 held voice lines only. Version 2 (the radio fold, 8 Dec 2026, made by build/pc/radio_fold.py from the writing-lane draft) adds the radio's 223 items, under the advisor's decisions of 8 Dec 16:45:
+- 210 spoken items for the station, Lodestar Radio on 102.6 FM, in two new voices (radio_presenter, radio_newsreader). Each carries "owed": "his casting": the blueprint casts new voices only on his yes, so the PC makes no file for these and lists none of them in the manifest until a later brief says he has cast them. The game plays silence for each one's length until then.
+- 13 music items (11 period instrumentals and 2 jingle beds): each has "music", a brief (title, period, tempo, key, instruments, feel, loop, the tool on the allowlist) in place of "words", and its path ends .ogg. Music is Ogg Vorbis, mono, about 48 kbit/s, under 500 KB; rule 4's WAV is for voices only. No real song, band, melody or sample, and no vocals.
+- When each radio item plays is the game's: build/pc/RADIO-PLAY.json, keyed by id, is not for the PC.
+The sounds C2b's pass marks owed are appended later by a verifier.
 
 ## How the PC answers
 
@@ -19,7 +23,7 @@ BRIEF.json, version 1, made by tools/lane/build/pc_brief.py on lane-2026-11 from
 
    Every file is named by its brief id, its size in bytes and its length in seconds. A line the PC could not make within the rules goes under "held" with its reason, never as a file.
 3. Each file: under 500 KB; mono; dry (no reverb, no radio or telephone band, no filter: the game adds those in its mix); no music and no other voice; the brief's words exactly, nothing added or left out; silence at each end trimmed to about a quarter of a second; inside its length_s range.
-4. Format: 16-bit PCM WAV at 24 kHz (Pocket's own rate). About 17 of the longest lines would pass 500 KB at 24 kHz; write those at 16 kHz instead. A file still over 500 KB at 16 kHz is not pushed: list it under "held" with its size, and the advisor decides.
+4. Format, voices: 16-bit PCM WAV at 24 kHz (Pocket's own rate). Music: Ogg Vorbis as the music item's brief says. About 17 of the longest lines would pass 500 KB at 24 kHz; write those at 16 kHz instead. A file still over 500 KB at 16 kHz is not pushed: list it under "held" with its size, and the advisor decides.
 5. Push only to pc-results. Never push to pc-inbox, stage-1-build, stage-1-lease, main or wip from this work.
 
 ## How the files are accepted (BUILD-METHOD 4.13, quoted)
