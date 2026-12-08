@@ -12,9 +12,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 2,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 151,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 178,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
@@ -24,12 +24,12 @@
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
    },
    "last_slice": {
-    "run": "hb-20261208-0444-build",
-    "n": 1,
+    "run": "hb-20261208-0544-build",
+    "n": 2,
     "attempt": 2,
     "status": "paused",
-    "checkpoint": "bb8d8f6a6",
-    "note": "no ready-made start again: this build session's toolchain set-up (one-sim.sh setup) was refused by the session's permission check, so O1, O2, O3, O4, O6 and O7 were not run; done without it: homes for TP-01 and TP-06.1 with code behind them (B-028), the title restore mended, O5 and O8 passing twice, builder tests passing, plumbing-only readings on a scratch page without the town (B-029, B-030); read-only guard, hand-off check and commit guard clean"
+    "checkpoint": "479e75b2b",
+    "note": "no ready-made start again: the toolchain set-up (one-sim.sh setup) was refused by this session's permission check, so O1, O2, O3, O4, O6 and O7 were not run on a real build; done on a scratch page without the town: the chapel bell's sounds and the next car's body moved out of the logic step and timed apart in the trace (B-031, B-032), a probe comparing two readings of one seed by game minute (B-033, B-034); amended O2 window read 2.7 to 3.7 ms at the 99.9th on two seeds (scratch, not the game), waiting at the cap still 5.1 to 5.5 ms; O5 and O8 pass; read-only guard, hand-off check and commit guard clean"
    },
    "last_attempt": {
     "attempt": 1,
@@ -1050,6 +1050,17 @@
    "did": "attempt 2 slice 1 of A1: no ready-made start (toolchain download refused in this session too); builder returned paused; guards, hand-off check and commit guard clean",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "bb8d8f6a6"
+  },
+  {
+   "run": "hb-20261208-0544-build",
+   "role": "build",
+   "step": "A1",
+   "start": "2026-12-08T05:44:00+01:00",
+   "end": "2026-12-08T06:13:42+01:00",
+   "minutes": 33,
+   "did": "attempt 2 slice 2 of A1: no ready-made start (toolchain set-up refused in this session too); builder returned paused at 06:13; guards, hand-off check and commit guard clean",
+   "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
+   "checkpoint": "479e75b2b"
   }
  ],
  "reviews": [],
