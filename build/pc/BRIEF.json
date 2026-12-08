@@ -1,0 +1,3793 @@
+{
+ "version": 1,
+ "made": "2026-12-08T07:54+01:00",
+ "by": "advisor (PC-BRIEF-1)",
+ "items": [
+  {
+   "id": "way.mickeys.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on Mickey's. That's Mickey's. Leaving Mickey's.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/way.mickeys.01.wav"
+  },
+  {
+   "id": "way.chapel.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the chapel. That's the chapel. Leaving the chapel.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/way.chapel.01.wav"
+  },
+  {
+   "id": "way.caff.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on Rinaldi's. That's Rinaldi's. Leaving Rinaldi's.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/way.caff.01.wav"
+  },
+  {
+   "id": "way.cold_stores.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the cold stores. That's the cold stores. Leaving the cold stores.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.cold_stores.01.wav"
+  },
+  {
+   "id": "way.dock_gate.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the dock gate. That's the dock gate. Leaving the dock gate.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.dock_gate.01.wav"
+  },
+  {
+   "id": "way.ferry_landing.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the ferry landing. That's the ferry landing. Leaving the ferry landing.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.ferry_landing.01.wav"
+  },
+  {
+   "id": "way.basin_bridge.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the basin bridge. That's the basin bridge. Leaving the basin bridge.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.basin_bridge.01.wav"
+  },
+  {
+   "id": "way.burned_warehouse.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the burned warehouse. That's the burned warehouse. Leaving the burned warehouse.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.burned_warehouse.01.wav"
+  },
+  {
+   "id": "way.fish_dock.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the fish dock. That's the fish dock. Leaving the fish dock.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.fish_dock.01.wav"
+  },
+  {
+   "id": "way.boxing_club.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the boxing club. That's the boxing club. Leaving the boxing club.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.boxing_club.01.wav"
+  },
+  {
+   "id": "way.car_lot.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the car lot. That's the car lot. Leaving the car lot.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.car_lot.01.wav"
+  },
+  {
+   "id": "way.harbour_board.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the Harbour Board. That's the Harbour Board. Leaving the Harbour Board.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.harbour_board.01.wav"
+  },
+  {
+   "id": "way.snooker_hall.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the snooker hall. That's the snooker hall. Leaving the snooker hall.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.snooker_hall.01.wav"
+  },
+  {
+   "id": "way.school.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the old school. That's the old school. Leaving the old school.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.school.01.wav"
+  },
+  {
+   "id": "way.old_pub.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the boarded pub. That's the boarded pub. Leaving the boarded pub.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.old_pub.01.wav"
+  },
+  {
+   "id": "way.basin.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coming up on the Old Basin. That's the Old Basin. Leaving the Old Basin.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/way.basin.01.wav"
+  },
+  {
+   "id": "darren.greet-nowak.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nowak, mate! Need anything? Anything at all?",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.01.wav"
+  },
+  {
+   "id": "darren.greet-nowak.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Morning, Mr Nowak. Tell me it's a good one.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.02.wav"
+  },
+  {
+   "id": "darren.greet-nowak.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nowak. I've a mate who does cheap radios. Interested?",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.03.wav"
+  },
+  {
+   "id": "darren.greet-nowak.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Mr Nowak. Want a guide? I know every doorway.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.04.wav"
+  },
+  {
+   "id": "darren.greet-nowak.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nowak! Ask me who lives where. Go on.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.05.wav"
+  },
+  {
+   "id": "darren.greet-nowak.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Afternoon, Nowak. Anything you're after, I'm your man.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.06.wav"
+  },
+  {
+   "id": "darren.greet-nowak.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Evening, Mr Nowak. My pager's quiet, which worries me.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.07.wav"
+  },
+  {
+   "id": "darren.greet-nowak.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nowak, you'll drown. Get in here.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.08.wav"
+  },
+  {
+   "id": "darren.greet-nowak.09",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nowak, mate! Walk with me. I've news.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.09.wav"
+  },
+  {
+   "id": "darren.greet-nowak.10",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nowak. Whatever you need, I know a bloke.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-nowak.10.wav"
+  },
+  {
+   "id": "darren.greet-frank.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Frank! Brilliant. Walk with me.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.01.wav"
+  },
+  {
+   "id": "darren.greet-frank.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Morning, Frank. Don't ask where I've been.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.02.wav"
+  },
+  {
+   "id": "darren.greet-frank.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Frank, mate. I've news. Well, a rumour.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.03.wav"
+  },
+  {
+   "id": "darren.greet-frank.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Frank. You owe me nothing. Yet.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.04.wav"
+  },
+  {
+   "id": "darren.greet-frank.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Evening, Frank. If it's said round here, I've heard it.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.05.wav"
+  },
+  {
+   "id": "darren.greet-frank.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Frank! Spare a minute? I've three things.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.06.wav"
+  },
+  {
+   "id": "darren.greet-frank.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Frank, mate. You look like you need cheering up.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.07.wav"
+  },
+  {
+   "id": "darren.greet-frank.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Frank, get in the phone box with me.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.08.wav"
+  },
+  {
+   "id": "darren.greet-frank.09",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Frank! There he is. Got a minute for me?",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.greet-frank.09.wav"
+  },
+  {
+   "id": "darren.bumped.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Oi, mate! Mind the jacket.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.01.wav"
+  },
+  {
+   "id": "darren.bumped.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Steady! I'm only five foot nine.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.02.wav"
+  },
+  {
+   "id": "darren.bumped.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Hey, hey. Mind the nylon. It's my best.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.03.wav"
+  },
+  {
+   "id": "darren.bumped.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Sorry, sorry. My fault. Probably.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.04.wav"
+  },
+  {
+   "id": "darren.bumped.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "You'll be the death of me, mate.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.05.wav"
+  },
+  {
+   "id": "darren.bumped.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Mind out. I'd pay for that, if I'd any money.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.06.wav"
+  },
+  {
+   "id": "darren.bumped.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Whoa. Nearly lost the pager.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.07.wav"
+  },
+  {
+   "id": "darren.bumped.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "That's my toe, mate. Not for sale.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.bumped.08.wav"
+  },
+  {
+   "id": "darren.rain-starts.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Rain! Best get in a doorway. Mine's free.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.01.wav"
+  },
+  {
+   "id": "darren.rain-starts.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "That's my cue to find a roof.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.02.wav"
+  },
+  {
+   "id": "darren.rain-starts.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Rain. Great. My hair will never recover.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.03.wav"
+  },
+  {
+   "id": "darren.rain-starts.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Here we go. Everybody's friends in the rain.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.04.wav"
+  },
+  {
+   "id": "darren.rain-starts.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Sky's gone and done it. I knew it would.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.05.wav"
+  },
+  {
+   "id": "darren.rain-starts.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Only a drizzle. My hair's a fortress.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.06.wav"
+  },
+  {
+   "id": "darren.rain-starts.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Spitting. Still counts as rain.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.07.wav"
+  },
+  {
+   "id": "darren.rain-starts.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "That's me for the phone box.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.08.wav"
+  },
+  {
+   "id": "darren.rain-starts.09",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Right, everybody under cover. Not me, I've a plan.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.rain-starts.09.wav"
+  },
+  {
+   "id": "darren.in-rain.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "The phone box is the busiest place in town.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.01.wav"
+  },
+  {
+   "id": "darren.in-rain.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Everyone's got a story in the rain.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.02.wav"
+  },
+  {
+   "id": "darren.in-rain.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nothing sells in this. Except brollies. I know a bloke.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.03.wav"
+  },
+  {
+   "id": "darren.in-rain.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "My pager's wet. I'm wet. We're both useless.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.04.wav"
+  },
+  {
+   "id": "darren.in-rain.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Look at the road. It's a mirror.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.05.wav"
+  },
+  {
+   "id": "darren.in-rain.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Drizzle. Everyone pretends it isn't raining.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.06.wav"
+  },
+  {
+   "id": "darren.in-rain.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Gets into everything, drizzle. Even deals.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.07.wav"
+  },
+  {
+   "id": "darren.in-rain.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Rain like this, everybody's got a sudden errand indoors.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.08.wav"
+  },
+  {
+   "id": "darren.in-rain.09",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Doorways full of men with plans.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.in-rain.09.wav"
+  },
+  {
+   "id": "darren.crime-noise.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Was that glass? That was glass.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.01.wav"
+  },
+  {
+   "id": "darren.crime-noise.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "That's somebody having a bad day, that.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.02.wav"
+  },
+  {
+   "id": "darren.crime-noise.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I didn't hear that. Who did?",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.03.wav"
+  },
+  {
+   "id": "darren.crime-noise.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Don't look at me. I was here the whole time.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.04.wav"
+  },
+  {
+   "id": "darren.crime-noise.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "That echoed. Somebody's made an entrance.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.05.wav"
+  },
+  {
+   "id": "darren.crime-noise.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I'll find out. I always find out.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.06.wav"
+  },
+  {
+   "id": "darren.crime-noise.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Too heavy for a van. That's a window.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.07.wav"
+  },
+  {
+   "id": "darren.crime-noise.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Somebody's in trouble. Not me. Hopefully.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-noise.08.wav"
+  },
+  {
+   "id": "darren.crime-shape.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Somebody did a runner. Didn't catch who.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.01.wav"
+  },
+  {
+   "id": "darren.crime-shape.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "A shape went past. I was looking at my pager.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.02.wav"
+  },
+  {
+   "id": "darren.crime-shape.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I saw something. I'd not say what.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.03.wav"
+  },
+  {
+   "id": "darren.crime-shape.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Somebody ran. Quick, too. Quicker than me.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.04.wav"
+  },
+  {
+   "id": "darren.crime-shape.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "A figure, mate. That's all. Honest.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.05.wav"
+  },
+  {
+   "id": "darren.crime-shape.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Something shot past the phone box.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.06.wav"
+  },
+  {
+   "id": "darren.crime-shape.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I might have seen. I might not.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.07.wav"
+  },
+  {
+   "id": "darren.crime-shape.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "A blur and a draught. Nothing you could frame.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-shape.08.wav"
+  },
+  {
+   "id": "darren.crime-face.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I'd a front-row seat, mate. Saw the face.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.01.wav"
+  },
+  {
+   "id": "darren.crime-face.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Oi, you! Nice face. I'll remember it!",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.02.wav"
+  },
+  {
+   "id": "darren.crime-face.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Name? No. Face? Filed under later.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.03.wav"
+  },
+  {
+   "id": "darren.crime-face.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I'd know that face in the dark. Handy.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.04.wav"
+  },
+  {
+   "id": "darren.crime-face.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "We looked right at each other. Neither of us liked it.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.05.wav"
+  },
+  {
+   "id": "darren.crime-face.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "That face is worth something. I'm not saying what.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.06.wav"
+  },
+  {
+   "id": "darren.crime-face.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Seen the face. Keeping it for now.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.07.wav"
+  },
+  {
+   "id": "darren.crime-face.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Face I'll not forget. Not for a price.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.crime-face.08.wav"
+  },
+  {
+   "id": "darren.after-deed.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Quiet, mate. Ears everywhere.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.01.wav"
+  },
+  {
+   "id": "darren.after-deed.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I'm not saying a word. Not for free, anyway.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.02.wav"
+  },
+  {
+   "id": "darren.after-deed.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Come away. Nothing to see here.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.03.wav"
+  },
+  {
+   "id": "darren.after-deed.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Best walk. Casual. Don't look back.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.04.wav"
+  },
+  {
+   "id": "darren.after-deed.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I'll ask around. Quietly.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.05.wav"
+  },
+  {
+   "id": "darren.after-deed.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Somebody'll sell it. Not me. Not today.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.06.wav"
+  },
+  {
+   "id": "darren.after-deed.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Say nothing, hear everything. That's me.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.07.wav"
+  },
+  {
+   "id": "darren.after-deed.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Hush. Even the lamp posts are listening.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.after-deed.08.wav"
+  },
+  {
+   "id": "darren.way.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Don't know it, mate. But I know a bloke who does.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.01.wav"
+  },
+  {
+   "id": "darren.way.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Try the phone box. It's got a directory. Probably.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.02.wav"
+  },
+  {
+   "id": "darren.way.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I could find it. It'd cost a tenner.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.03.wav"
+  },
+  {
+   "id": "darren.way.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Nobody goes that way. Nothing to buy.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.04.wav"
+  },
+  {
+   "id": "darren.way.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Left, right, left. Or don't.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.05.wav"
+  },
+  {
+   "id": "darren.way.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I'd show you, but my pager's gone off. Probably.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.06.wav"
+  },
+  {
+   "id": "darren.way.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Honestly, I'd only guess. I'm good at guessing.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.07.wav"
+  },
+  {
+   "id": "darren.way.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Ask the cab office. They know. Say Darren sent you.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.way.08.wav"
+  },
+  {
+   "id": "darren.farewell.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Catch you later, mate.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.01.wav"
+  },
+  {
+   "id": "darren.farewell.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Don't do anything I wouldn't.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.02.wav"
+  },
+  {
+   "id": "darren.farewell.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Stay lucky.",
+   "length_s": [
+    1.0,
+    1.5
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.03.wav"
+  },
+  {
+   "id": "darren.farewell.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I'll be around. I'm always around.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.04.wav"
+  },
+  {
+   "id": "darren.farewell.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Right, I'm off. Somebody owes me.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.05.wav"
+  },
+  {
+   "id": "darren.farewell.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Stay dry, mate.",
+   "length_s": [
+    1.0,
+    1.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.06.wav"
+  },
+  {
+   "id": "darren.farewell.07",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Don't hang about in the dark.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.07.wav"
+  },
+  {
+   "id": "darren.farewell.08",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "You'll see me. Everybody does.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/darren_milner/darren.farewell.08.wav"
+  },
+  {
+   "id": "ron.greet-nowak.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Boss. The rank's yours when you want it.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.01.wav"
+  },
+  {
+   "id": "ron.greet-nowak.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Morning, boss. Gate's locked, rank's ready.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.02.wav"
+  },
+  {
+   "id": "ron.greet-nowak.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Boss. Anything wants doing, say.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.03.wav"
+  },
+  {
+   "id": "ron.greet-nowak.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Afternoon, boss. Not much on the rank.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.04.wav"
+  },
+  {
+   "id": "ron.greet-nowak.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Evening, boss. I'll lock the yard.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.05.wav"
+  },
+  {
+   "id": "ron.greet-nowak.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Boss. You've the look of a man who's not eaten.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.06.wav"
+  },
+  {
+   "id": "ron.greet-nowak.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Boss. Mind the step at the back. It's greasy.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.07.wav"
+  },
+  {
+   "id": "ron.greet-nowak.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Boss. I'm about if you want me.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.08.wav"
+  },
+  {
+   "id": "ron.greet-nowak.09",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Boss. I'll see the yard's shut tonight.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.09.wav"
+  },
+  {
+   "id": "ron.greet-nowak.10",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Boss. Anything the rank can do for you?",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-nowak.10.wav"
+  },
+  {
+   "id": "ron.greet-frank.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Frank. Sit down a minute.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.01.wav"
+  },
+  {
+   "id": "ron.greet-frank.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Morning, Frank. Still here, as you see.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.02.wav"
+  },
+  {
+   "id": "ron.greet-frank.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Frank. You're getting the hang of it.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.03.wav"
+  },
+  {
+   "id": "ron.greet-frank.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Evening, Frank. Rank's put to bed.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.04.wav"
+  },
+  {
+   "id": "ron.greet-frank.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "All right, Frank? Soles holding out?",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.05.wav"
+  },
+  {
+   "id": "ron.greet-frank.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Frank. You've the walk of a man who's lost his keys.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.06.wav"
+  },
+  {
+   "id": "ron.greet-frank.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Afternoon, Frank. Tea's on, if you want it.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.07.wav"
+  },
+  {
+   "id": "ron.greet-frank.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Frank. Do that coat up.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.08.wav"
+  },
+  {
+   "id": "ron.greet-frank.09",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Frank. I'll walk you to the gate.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.09.wav"
+  },
+  {
+   "id": "ron.greet-frank.10",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Frank. You've a face like a closed door.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.greet-frank.10.wav"
+  },
+  {
+   "id": "ron.bumped.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Easy, boss.",
+   "length_s": [
+    1.0,
+    1.5
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.01.wav"
+  },
+  {
+   "id": "ron.bumped.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Whoa. Steady, friend.",
+   "length_s": [
+    1.0,
+    1.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.02.wav"
+  },
+  {
+   "id": "ron.bumped.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Mind, boss. My back.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.03.wav"
+  },
+  {
+   "id": "ron.bumped.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "My toes, boss. Mind my toes.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.04.wav"
+  },
+  {
+   "id": "ron.bumped.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You walk like the tide, boss. No warning.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.05.wav"
+  },
+  {
+   "id": "ron.bumped.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Careful, friend. I'm not as nimble.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.06.wav"
+  },
+  {
+   "id": "ron.bumped.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Watch the kerb, boss. It's still there.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.07.wav"
+  },
+  {
+   "id": "ron.bumped.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "There's a kerb there, you know.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.bumped.08.wav"
+  },
+  {
+   "id": "ron.rain-starts.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Rain's here, boss.",
+   "length_s": [
+    1.0,
+    1.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.01.wav"
+  },
+  {
+   "id": "ron.rain-starts.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Told you. My back said so.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.02.wav"
+  },
+  {
+   "id": "ron.rain-starts.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Gulls went quiet. I knew.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.03.wav"
+  },
+  {
+   "id": "ron.rain-starts.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "That's the quay gone slippy.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.04.wav"
+  },
+  {
+   "id": "ron.rain-starts.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Get your collar up, friend.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.05.wav"
+  },
+  {
+   "id": "ron.rain-starts.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Only spitting. I've stood in worse.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.06.wav"
+  },
+  {
+   "id": "ron.rain-starts.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Soft stuff, this. Soaks you slow.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.07.wav"
+  },
+  {
+   "id": "ron.rain-starts.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "That's proper rain. Get inside, boss.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.08.wav"
+  },
+  {
+   "id": "ron.rain-starts.09",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Down it comes. Rank's empty now.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.rain-starts.09.wav"
+  },
+  {
+   "id": "ron.in-rain.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Cab windows all steamed up. Bit of peace.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.01.wav"
+  },
+  {
+   "id": "ron.in-rain.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Rank's a pond. Mind your boots, boss.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.02.wav"
+  },
+  {
+   "id": "ron.in-rain.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Wet's gone through to my socks. That's me.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.03.wav"
+  },
+  {
+   "id": "ron.in-rain.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Drains can't keep up. Never could.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.04.wav"
+  },
+  {
+   "id": "ron.in-rain.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Nobody wants a cab till it rains. Then everybody does.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.05.wav"
+  },
+  {
+   "id": "ron.in-rain.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Fine stuff. Gets in the bones, that.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.06.wav"
+  },
+  {
+   "id": "ron.in-rain.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "A soft old drizzle. I'll stand in it.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.07.wav"
+  },
+  {
+   "id": "ron.in-rain.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Rain like nails on the roof, listen.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.08.wav"
+  },
+  {
+   "id": "ron.in-rain.09",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Rank's a river, boss.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.in-rain.09.wav"
+  },
+  {
+   "id": "ron.crime-noise.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Not a bin lid, that.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.01.wav"
+  },
+  {
+   "id": "ron.crime-noise.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Heavy, that. Down the road somewhere.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.02.wav"
+  },
+  {
+   "id": "ron.crime-noise.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Leave it, boss. Let it settle.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.03.wav"
+  },
+  {
+   "id": "ron.crime-noise.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "That's not ours. Not today.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.04.wav"
+  },
+  {
+   "id": "ron.crime-noise.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Didn't like the sound of that.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.05.wav"
+  },
+  {
+   "id": "ron.crime-noise.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I'll stand at the gate. See who comes.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.06.wav"
+  },
+  {
+   "id": "ron.crime-noise.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Not a lorry. Not a van. People.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.07.wav"
+  },
+  {
+   "id": "ron.crime-noise.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "That was somebody's door.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-noise.08.wav"
+  },
+  {
+   "id": "ron.crime-shape.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Saw somebody go. Didn't see who.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.01.wav"
+  },
+  {
+   "id": "ron.crime-shape.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Something went by the gate, boss. Fast.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.02.wav"
+  },
+  {
+   "id": "ron.crime-shape.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Somebody ran. I'll not guess who.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.03.wav"
+  },
+  {
+   "id": "ron.crime-shape.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Caught the end of it. A shape, no more.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.04.wav"
+  },
+  {
+   "id": "ron.crime-shape.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I'd not say. I'd not like to be wrong.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.05.wav"
+  },
+  {
+   "id": "ron.crime-shape.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "A flicker at the yard mouth. Gone.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.06.wav"
+  },
+  {
+   "id": "ron.crime-shape.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Don't ask me, boss. A shape, then none.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.07.wav"
+  },
+  {
+   "id": "ron.crime-shape.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "A back going away. That's all.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-shape.08.wav"
+  },
+  {
+   "id": "ron.crime-face.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I saw the face. I'll not forget it.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.01.wav"
+  },
+  {
+   "id": "ron.crime-face.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I'd know that face, boss. I'll keep it to myself.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.02.wav"
+  },
+  {
+   "id": "ron.crime-face.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Oi! You! Stop!",
+   "length_s": [
+    1.0,
+    1.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.03.wav"
+  },
+  {
+   "id": "ron.crime-face.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "That face'll keep. It's not going anywhere.",
+   "length_s": [
+    1.9,
+    3.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.04.wav"
+  },
+  {
+   "id": "ron.crime-face.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Plain as day, that face.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.05.wav"
+  },
+  {
+   "id": "ron.crime-face.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I've kept worse to myself than a face, boss.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.06.wav"
+  },
+  {
+   "id": "ron.crime-face.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Looked right at me, they did.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.07.wav"
+  },
+  {
+   "id": "ron.crime-face.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I saw a face, friend. I'm saying nowt more.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.crime-face.08.wav"
+  },
+  {
+   "id": "ron.after-deed.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Quiet, boss. Say nowt.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.01.wav"
+  },
+  {
+   "id": "ron.after-deed.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Best go in. Walls have ears.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.02.wav"
+  },
+  {
+   "id": "ron.after-deed.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "We saw nowt, friend.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.03.wav"
+  },
+  {
+   "id": "ron.after-deed.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Keep the rank going. Look normal.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.04.wav"
+  },
+  {
+   "id": "ron.after-deed.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Folk are watching, boss. Stand easy.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.05.wav"
+  },
+  {
+   "id": "ron.after-deed.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "It'll come out. It always does.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.06.wav"
+  },
+  {
+   "id": "ron.after-deed.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Not in the street, friend.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.07.wav"
+  },
+  {
+   "id": "ron.after-deed.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Eyes front, boss. Easy.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.after-deed.08.wav"
+  },
+  {
+   "id": "ron.farewell.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Right then, boss.",
+   "length_s": [
+    1.0,
+    1.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.01.wav"
+  },
+  {
+   "id": "ron.farewell.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Aye, boss. Go on.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.02.wav"
+  },
+  {
+   "id": "ron.farewell.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Mind the step, friend.",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.03.wav"
+  },
+  {
+   "id": "ron.farewell.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Keep your head down, boss.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.04.wav"
+  },
+  {
+   "id": "ron.farewell.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I'll be on the rank.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.05.wav"
+  },
+  {
+   "id": "ron.farewell.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Off to put the kettle on.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.06.wav"
+  },
+  {
+   "id": "ron.farewell.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Coat up, boss. It's lashing.",
+   "length_s": [
+    1.4,
+    2.6
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.07.wav"
+  },
+  {
+   "id": "ron.farewell.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Don't stay out, boss. It's black.",
+   "length_s": [
+    1.6,
+    3.2
+   ],
+   "path": "media/pc/voice/ron_kirby/ron.farewell.08.wav"
+  },
+  {
+   "id": "s1.l01.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "There was a fare going at sixteen minutes past nine, and a car stood running outside the door. It walked to the boat. I don't write what didn't happen, love. I do notice it.",
+   "length_s": [
+    9.5,
+    17.7
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.l01.sheila_dunn.02",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Julie Kettlewell still owes this firm nine pound. Now she's a boat she walked for to set against it. I'd not go asking her for the nine this week, love.",
+   "length_s": [
+    8.3,
+    15.6
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.02.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "It's noon, and there's half a line in my day book from last night. Ron brought it to you. I don't shout up stairs, love, so I'll ask it once. What was it?",
+   "length_s": [
+    9.2,
+    17.2
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.02",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Then it can sit till five. It can't sit overnight. If you've not been down by then, I'll finish it without you.",
+   "length_s": [
+    6.1,
+    11.5
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.02.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.03",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Five o'clock came and you didn't, love, so your line's finished. It's whole and it's ink.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.03.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.04",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You could have had your own words in that book. You've got mine, and I'll not be reading them out.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.04.wav"
+  },
+  {
+   "id": "s1.l02.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "That's him from the landing, boss. I've not seen him this side of the wall before. He's walked up because I weren't here.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.l02.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.l02.ron_kirby.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "It's not your name he's after. It's whether Mickey's is still Mickey's. That were mine to put to you, and I were late.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.l02.ron_kirby.02.wav"
+  },
+  {
+   "id": "s1.l01.sheila_dunn.03",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You've been told the rent, then. Eighteen pound, Friday. What nobody'll have told you is who's been paying it. The tin has, three weeks, and it's paid its last. Sunday I'll want to hear what this firm is.",
+   "length_s": [
+    10.6,
+    19.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.03.wav"
+  },
+  {
+   "id": "s1.l01.sheila_dunn.04",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "So you know where he is. You'd walk past him there as well, love. Nobody's put a stone up. Ron can show you which earth.",
+   "length_s": [
+    7.0,
+    13.0
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.04.wav"
+  },
+  {
+   "id": "s1.l01.sheila_dunn.05",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "That's Mickey's office you've had your hand on. I locked it the day he died, and I've not unlocked it for anybody. Not for you either, yet.",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.05.wav"
+  },
+  {
+   "id": "s1.l02.ron_kirby.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You've heard where Mickey went at ten, boss. This is what he took. They're waiting on it tonight. A no finishes the arrangement, mind. It's yours to say.",
+   "length_s": [
+    7.8,
+    14.6
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.l02.ron_kirby.03.wav"
+  },
+  {
+   "id": "s1.l02.ron_kirby.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "It's as you said, boss. Left alone. That's all it ever fetched him.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.l02.ron_kirby.04.wav"
+  },
+  {
+   "id": "s1.l02.ron_kirby.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You've thought of a coat already. Aye. Wear this one, boss. It's nobody's, and down there that's what you want to be.",
+   "length_s": [
+    6.1,
+    11.5
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.l02.ron_kirby.05.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.05",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You've said what it was once already. Telling isn't writing. Say it to the pen, love, the way you want it kept.",
+   "length_s": [
+    6.1,
+    11.5
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.05.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.06",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Every fare after dark goes in your book. So Pauline tells me you told the street. Here's one from after dark, and it's half. What was it?",
+   "length_s": [
+    7.5,
+    14.1
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.06.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.07",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You know how this book's kept, you've said so. Nothing left out, nothing left half. So you'll know why I'm asking. What was it?",
+   "length_s": [
+    6.7,
+    12.5
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.07.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.08",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You know he went himself. Then you know there's no line of his to copy. He was never in the book for it, love. You are.",
+   "length_s": [
+    7.2,
+    13.6
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.08.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.09",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You've met some of this book on the street already. Five names, a hundred and fifty-six pounds, and the rent to come out of it. Take Ron. He knows which doors answer.",
+   "length_s": [
+    8.9,
+    16.7
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.09.wav"
+  },
+  {
+   "id": "s1.l04.sheila_dunn.10",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You watched the pink go, so you know. Rub it out here and it still stands down there. I'd sooner the two said the same.",
+   "length_s": [
+    7.0,
+    13.0
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.10.wav"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.03",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "There's money in that tin no fare put there. I can write it into the book as fares, and then it'll pay the rent like honest money. But only as much as the week will stand.",
+   "length_s": [
+    10.0,
+    18.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.03.wav"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.04",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "The cars could never have driven that much, love, and anybody who can add will see it. Say it again and I'll write it.",
+   "length_s": [
+    6.7,
+    12.5
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.04.wav"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.05",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "I can put it in. What I can't do is make it look earned. You want it in all the same?",
+   "length_s": [
+    5.8,
+    11.0
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.05.wav"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.10",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "There's nothing in that tin that wants putting through, love. It's been an honest week. They do happen.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.10.wav"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.11",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Same as last time?",
+   "length_s": [
+    1.1,
+    2.1
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.11.wav"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.13",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Different, then. Tell me which way, love. More, less, or left where it is.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.13.wav"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.14",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You've seen it done twice now, love. When you're not in, I'll put through what's safe and say so after. Stand there yourself when you want it different.",
+   "length_s": [
+    7.8,
+    14.6
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.14.wav"
+  },
+  {
+   "id": "s1.claim.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Then he paid, and I'll write that he paid. You've given me no cause to count it twice, love.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.claim.sheila_dunn.02",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "I'll write that you say he paid. That's a different line from paid, and I know which one I'm writing.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.02.wav"
+  },
+  {
+   "id": "s1.claim.sheila_dunn.03",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Gave it, or parted with it? There's the one column for both, so you needn't say.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.03.wav"
+  },
+  {
+   "id": "s1.claim.sheila_dunn.04",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Darren Milner paid what he had. That's never been much, in money. Put it on the counter, love, and I'll take it off his twenty-two.",
+   "length_s": [
+    7.0,
+    13.0
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.04.wav"
+  },
+  {
+   "id": "s1.claim.sheila_dunn.05",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Then he paid in talk, and talk's not in my columns. His twenty-two stands.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.05.wav"
+  },
+  {
+   "id": "s1.fail_forward.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "They'll keep your envelope a week at the station, love. It's not lost. It's a carbon of our own fares, and a carbon comes back when its book goes up and asks for it.",
+   "length_s": [
+    9.5,
+    17.7
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.fail_forward.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.fail_forward.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "The landing never got its envelope, boss. He's heard a policeman has it. He wants a word, the next night he stands, after ten. Go yourself.",
+   "length_s": [
+    7.2,
+    13.6
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.fail_forward.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.fail_forward.ron_kirby.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I saw you run from where I stood, boss. I'll say nowt. Whoever's telling it at Grace's by dinner was stood looking and all.",
+   "length_s": [
+    6.7,
+    12.5
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.fail_forward.ron_kirby.03.wav"
+  },
+  {
+   "id": "s1.fail_forward.ron_kirby.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Heard Lee Drewery put you on the stones, boss. He's on our bollard from twelve, most days. Next time I'll walk over with you. I'll not touch him. I'll just be stood.",
+   "length_s": [
+    8.9,
+    16.7
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.fail_forward.ron_kirby.04.wav"
+  },
+  {
+   "id": "s1.fail_forward.sheila_dunn.02",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "The cars will only carry so much, love, so the rest stops in the tin. If you want the book to stand more, it wants a second till beside it. A shop taking small money all day, where nobody counts the customers.",
+   "length_s": [
+    11.7,
+    21.9
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.fail_forward.sheila_dunn.02.wav"
+  },
+  {
+   "id": "s1.fail_forward.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Barred from Grace's a week, I heard. So listen. Him whose pocket it was has his tea at Dobson's of a night, top of the parade. That one's free.",
+   "length_s": [
+    8.1,
+    15.1
+   ],
+   "path": "media/pc/voice/darren_milner/s1.fail_forward.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.fail_forward.sheila_dunn.03",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "The man you left sat at the caff was in first thing, love. He'd not wait for you here. He'll be at Rinaldi's tomorrow, same hour, and not a third time.",
+   "length_s": [
+    8.6,
+    16.2
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.fail_forward.sheila_dunn.03.wav"
+  },
+  {
+   "id": "s1.name_said.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "See him? New owner. Twenty-two pound I owe him, and he's walked straight past. I could get to like him.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.name_said.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.lead.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I only keep her warm, boss. Julie's walked since August. She'll walk this.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.lead.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.lead.ron_kirby.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Yes or no, boss. Say it to me and it's said. I'll not carry a maybe.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.lead.ron_kirby.02.wav"
+  },
+  {
+   "id": "s1.lead.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "So listen. That flap's only tucked. I'd want to see what I was saying yes to.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.lead.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.lead.ron_kirby.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "There's the lane behind the yards, boss. No lamps. Wait in a doorway while the bobby walks it.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.lead.ron_kirby.03.wav"
+  },
+  {
+   "id": "s1.lead.darren_milner.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Night bobby's Haigh. He shouts, you stop, you're walking home. He only searches what shows. Ask me how I know.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.lead.darren_milner.02.wav"
+  },
+  {
+   "id": "s1.lead.ron_kirby.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Darren's on the rank by half twelve. I can ask him on my own. He knows who for.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.lead.ron_kirby.04.wav"
+  },
+  {
+   "id": "s1.lead.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Darren Milner's never had twenty-two pounds. He has ears. Ask him what he'll pay in, and when.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.lead.ron_kirby.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I know Lee Drewery's door. I can fill it. You needn't be stood there.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.lead.ron_kirby.05.wav"
+  },
+  {
+   "id": "s1.lead.sheila_dunn.02",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Lee Drewery's never denied his fifteen pounds, love. A fiver a Friday, said at the pen with the dockers listening. That he'd keep.",
+   "length_s": [
+    6.4,
+    12.0
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.02.wav"
+  },
+  {
+   "id": "s1.lead.darren_milner.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "So listen. Lee runs word to Stathers at the dock gate. Stathers'd pay it sooner than lose him.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.lead.darren_milner.03.wav"
+  },
+  {
+   "id": "s1.lead.sheila_dunn.03",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "I'll name what the book will stand. You may say less. You may say more, the once.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.03.wav"
+  },
+  {
+   "id": "s1.lead.ron_kirby.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "A door's my trade, boss. Send me. Or sit across from hers in the car. Folk know the car.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.lead.ron_kirby.06.wav"
+  },
+  {
+   "id": "s1.lead.sheila_dunn.04",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "He left a place, an hour and no name. Not going? Say so. He'll call back, and I'll tell him.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.04.wav"
+  },
+  {
+   "id": "s1.lead.ron_kirby.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Man wants a word at Rinaldi's. I'd go and hear it. Hearing's free.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.lead.ron_kirby.07.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "He took it. Read it by torch, sent the van off, give it me back. Wednesday, he says. You.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.03",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Same wall as Monday, boss. Any road you come back, it's past me.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.03.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.04",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I'll have that back. It wants carrying again Friday.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.04.wav"
+  },
+  {
+   "id": "s1.route.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "A week, love. It's the pink off my day book. Show him the white it came off and it's ours.",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.route.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.05",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Twenty-two pound, Darren. It's his book now. He's read your page.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.05.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.06",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Money, or what you've heard. If it's heard, say it slow. I've to carry it.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.06.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.07",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Fifteen pound, Lee. I'm stood here for the boss. I've nowhere else to be.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.07.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.08",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Your dad stood the pen next to me. He'd have paid before it came to his door.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.08.wav"
+  },
+  {
+   "id": "s1.route.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "You sent Ron. For twenty-two pound. That's a crane to lift a fish box. I'm flattered.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.route.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.route.darren_milner.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Mickey's sent Ron Kirby for my twenty-two pound. New owner never showed. Long arm. Stops indoors.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.route.darren_milner.02.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.09",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Saw Darren, boss. Nowt in his pockets. He's given me a thing he heard. It's yours to price.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.09.wav"
+  },
+  {
+   "id": "s1.route.ron_kirby.10",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Lee turned his pocket out. It's on Sheila's counter. For the rest I've his word. I'd take it.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.route.ron_kirby.10.wav"
+  },
+  {
+   "id": "s1.route.darren_milner.03",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Caff by ten, boat queue by eleven, and it never came from you. What's it worth off the twenty-two?",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/darren_milner/s1.route.darren_milner.03.wav"
+  },
+  {
+   "id": "s1.route.darren_milner.04",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "If it's not true, don't tell me. I'll only start adding bits.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/darren_milner/s1.route.darren_milner.04.wav"
+  },
+  {
+   "id": "s1.route.sheila_dunn.02",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Drewery, L. Fifteen pounds, paid in full. By the hand of F. Stathers. I write whose hand, love.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.route.sheila_dunn.02.wav"
+  },
+  {
+   "id": "s1.route.sheila_dunn.03",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "So you say. It came out of his pocket, and the book only knows pockets.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.route.sheila_dunn.03.wav"
+  },
+  {
+   "id": "s1.route.darren_milner.05",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Keep Haigh at the rank end? I can talk to a bobby all night. It's stopping I've never managed.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/darren_milner/s1.route.darren_milner.05.wav"
+  },
+  {
+   "id": "s1.route.darren_milner.06",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Mr Haigh! Just the man. My pager keeps going off and nobody's ringing it. Is that a police matter?",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/darren_milner/s1.route.darren_milner.06.wav"
+  },
+  {
+   "id": "s1.key_fact.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Don't just nod at me. Ask me a thing. Offer me a thing. I've a price for either.",
+   "length_s": [
+    5.0,
+    9.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.key_fact.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.key_fact.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "After ten, I said. You've a watch on, boss. Mickey went by his.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.key_fact.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.key_fact.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Darren's on that rank at half twelve, never before. Sit down till half twelve, love. You're wearing my lino.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.key_fact.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.key_fact.ron_kirby.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Get your head down, boss. It'll be morning the next you know. Owt wants you, it'll knock.",
+   "length_s": [
+    4.7,
+    8.9
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.key_fact.ron_kirby.02.wav"
+  },
+  {
+   "id": "s1.key_fact.sheila_dunn.02",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Write it in that notebook, love. Who wants what, and by when. I'll not be your memory as well.",
+   "length_s": [
+    5.3,
+    9.9
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.key_fact.sheila_dunn.02.wav"
+  },
+  {
+   "id": "s1.key_fact.darren_milner.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "You've a notebook, I've seen it. Who owes, who's waiting, what day. Am I in it? What day am I?",
+   "length_s": [
+    5.6,
+    10.4
+   ],
+   "path": "media/pc/voice/darren_milner/s1.key_fact.darren_milner.02.wav"
+  },
+  {
+   "id": "s1.stf.carry.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You carried it down, boss. Asked, I saw a wall.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.carry.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.carry.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "The landing says you answered right. High praise, off him.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.carry.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.run.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Ran from Haigh? He can't catch you, so he remembers you.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.run.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.run.darren_milner.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Ran, and Haigh still collared you? He's forty-five, mate.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.run.darren_milner.02.wav"
+  },
+  {
+   "id": "s1.stf.cab_landing.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Car two moved a mile overnight, love. No fare beside it.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.cab_landing.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.cab_landing.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You took the car, boss. Mickey walked. Cars wear signs.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.cab_landing.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.cab_landing.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Took the cab, I hear. The whole quay reads roofs.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.cab_landing.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.stopped.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I watched Haigh turn your pockets out, boss. Two of us would've been a parade.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.stopped.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.stopped.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Haigh's kept your envelope, I hear. It'll be read, mate.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.stopped.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.stopped.darren_milner.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Haigh read your fares and gave them back? Now he's wondering.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.stopped.darren_milner.02.wav"
+  },
+  {
+   "id": "s1.stf.refusal.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Thirty year Mickey carried that. You put it down overnight.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.refusal.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.refusal.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "So that account stays shut, love. I'll rule it off properly.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.refusal.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.refusal.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "I was there, mate. You said no to Mickey's envelope. Twice.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.refusal.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.refusal.darren_milner.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "The landing says Mickey's is finished with them. Loudly, for him.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.refusal.darren_milner.02.wav"
+  },
+  {
+   "id": "s1.stf.drive.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Mickey's car at Julie Kettlewell's step, timed. The caff knew by ten.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.drive.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.collar.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You run well, boss. I'd have stood and shouted.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.collar.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.collar.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Collared a runner, I heard. Everyone who's ever legged it knows.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.collar.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.fight_won.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You won, boss, and were seen to. That's the easy half.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.fight_won.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.fight_won.ron_kirby.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Lee Drewery stood, boss. His dad stood the same.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.fight_won.ron_kirby.02.wav"
+  },
+  {
+   "id": "s1.stf.fight_won.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Fists, I'm told. I've a column for paid, love. None for how.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.fight_won.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.fight_won.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Saw you see him off. I've always spoken well of you.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.fight_won.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.fight_lost.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You're marked, love. I'll not ask. Does he still owe us?",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.fight_lost.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.fight_lost.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Lee Drewery floored you, I hear. He lifts fish boxes.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.fight_lost.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.helped_up.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You got him up after, boss. You don't leave a man on the quay.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.helped_up.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.helped_up.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Helped him up. So you're the sort it's safe to owe.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.helped_up.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.blow_downed.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "He were down, boss. That last one were for nobody.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.blow_downed.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.blow_downed.ron_kirby.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "I'll stand your door, boss. I'll not stand by for that.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.blow_downed.ron_kirby.02.wav"
+  },
+  {
+   "id": "s1.stf.blow_downed.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "A man on the floor can't pay any faster, love.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.blow_downed.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.blow_downed.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "He was down, mate. Everybody saw. I'm just stood further off.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.blow_downed.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.search_downed.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You had his pockets out while he couldn't say no, boss.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.search_downed.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.search_downed.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Money from a man lying down isn't paid, love. It's taken.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.search_downed.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.search_downed.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "So listen. They're saying robbed. I've said searched. Searched sounds better.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.search_downed.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.hard_look.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You stood closer to him than Mickey ever stood to anybody.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.hard_look.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.hard_look.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "A hard look's not an entry, love. What did he pay?",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.hard_look.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.hard_look.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "The look, in front of the rank. I've a reputation, mate.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.hard_look.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.threat.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "If you'll not do it, boss, don't say it. I'm the one stood behind it.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.threat.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.threat.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "A frightened man doesn't pay faster, love. He moves house.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.threat.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.threat.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "What you said you'd do to him. Just him, or a policy?",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.threat.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.terms.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Lee Drewery said aye to Fridays. I'll be stood here Fridays.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.terms.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.terms.ron_kirby.02",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You've given him Fridays, boss. By the second I'll know his word.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.terms.ron_kirby.02.wav"
+  },
+  {
+   "id": "s1.stf.terms.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Terms. I can write that. Mickey only let me write owing.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.terms.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.mercy.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Struck through, not rubbed out. I can still read it, love.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.mercy.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.mercy.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Mickey never struck one out, boss. He just stopped asking.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.mercy.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.mercy.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Twenty-two pound, struck out. I've told eleven people. Was that wrong?",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.mercy.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.goods.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "That battery off Iveson. She started first turn, boss. I've nowt to sit in her for.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.goods.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.goods.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Goods aren't money, love. The landlord doesn't take kind.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.goods.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.goods.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Taking goods now, I hear. Hands off my pager.",
+   "length_s": [
+    2.5,
+    4.7
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.goods.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.minding.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You stood Julie Kettlewell's step, I hear. That's a door, boss. Send me.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.minding.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.minding.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "You minded Julie Kettlewell's door, I heard. For nine pound owing?",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.minding.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.free_fare.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "A fare at nothing is still a fare, love. Half of nothing's the driver's.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.free_fare.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.free_fare.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Cab's free now, I heard. I've been walking like a mug.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.free_fare.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.lie.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You said he paid. He says not, love. He's nothing to gain.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.lie.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.lie.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "You told Lee I were round the corner, boss. Tell me first. I'll stand there.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.lie.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.lie.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Your book says I've paid something off. I'd remember, mate.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.lie.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.lie.darren_milner.02",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Lying's my trade, so I say it kindly. You look left first.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.lie.darren_milner.02.wav"
+  },
+  {
+   "id": "s1.stf.window.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Glass, boss. Folk hear glass three streets off.",
+   "length_s": [
+    2.2,
+    4.2
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.window.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.window.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "So listen. That window. I've heard who. Nobody's asked me yet.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.window.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.door_forced.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Door were forced, boss. I know a shoulder by the frame.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.door_forced.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.door_forced.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Somebody's door went in, I hear. It'll reach my counter as a bill.",
+   "length_s": [
+    3.6,
+    6.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.door_forced.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.theft.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "Something left a counter unpaid, they say. I'd sooner you'd asked me.",
+   "length_s": [
+    3.3,
+    6.3
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.theft.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.theft.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "This street trusted Mickey, boss. Worth more than what you lifted.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.theft.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.theft.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "Saw that go in your pocket. Smooth. They count here, mind.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.theft.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.robbery.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "A man's money, in the street, boss. That's not collecting.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.robbery.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.robbery.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "They're saying robbery. I've always paid what I could, haven't I?",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.robbery.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.hit_helped.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "You stopped for the one you knocked down, I'm told. That part I've written down.",
+   "length_s": [
+    4.1,
+    7.8
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.hit_helped.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.hit_helped.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Stopped and stayed, I hear, boss. Folk'll remember that part right.",
+   "length_s": [
+    3.0,
+    5.8
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.hit_helped.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.hit_helped.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "You stopped, I heard. The rest stood looking. You rang.",
+   "length_s": [
+    2.8,
+    5.2
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.hit_helped.darren_milner.01.wav"
+  },
+  {
+   "id": "s1.stf.hit_run.sheila_dunn.01",
+   "kind": "voice",
+   "speaker": "sheila_dunn",
+   "words": "One of our cars left somebody in the road, I'm told. I've two to ask, love.",
+   "length_s": [
+    4.4,
+    8.4
+   ],
+   "path": "media/pc/voice/sheila_dunn/s1.stf.hit_run.sheila_dunn.01.wav"
+  },
+  {
+   "id": "s1.stf.hit_run.ron_kirby.01",
+   "kind": "voice",
+   "speaker": "ron_kirby",
+   "words": "Somebody left lying in the road, I hear, boss. A docker would've gone back.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/ron_kirby/s1.stf.hit_run.ron_kirby.01.wav"
+  },
+  {
+   "id": "s1.stf.hit_run.darren_milner.01",
+   "kind": "voice",
+   "speaker": "darren_milner",
+   "words": "So listen. Everybody read the roof sign. Nobody saw the driver. I might have.",
+   "length_s": [
+    3.9,
+    7.3
+   ],
+   "path": "media/pc/voice/darren_milner/s1.stf.hit_run.darren_milner.01.wav"
+  }
+ ],
+ "notes": [
+  "Made by tools/lane/build/pc_brief.py from data/lines at stage-1-build (commit 390cfa09e85c) (BUILD-METHOD 4.13: made by script, never by hand).",
+  "343 voice lines: every line of Ron (ron_kirby), Sheila (sheila_dunn) and Darren (darren_milner) that stage 1 can play (Monday to Wednesday night of week one), less 9 templates held back (below).",
+  "Voices (blueprint 5.6.1, his ruling of 24 Nov): Sheila p267, Ron p227, Darren p286, all on Pocket. Ron's and Darren's prepared lines use an acted reference (5.6.2; RULINGS 25 Sep). Generated speech keeps a watermark (D50); Pocket has no watermark code yet (BLUEPRINT-08), so the watermark stays an open point and nothing here waits on it.",
+  "Length: about 2.5 words a second, plus or minus 30%, never under 1 s, the top at least 0.5 s above the bottom. A file outside its range is refused at the fold.",
+  "Held back, templates (their words carry a token one fixed file cannot say; they stay subtitles until a later brief asks for their parts): s1.the_count.sheila_dunn.01, s1.the_count.sheila_dunn.02, s1.the_count.sheila_dunn.06, s1.the_count.sheila_dunn.07, s1.the_count.sheila_dunn.08, s1.the_count.sheila_dunn.09, s1.the_count.sheila_dunn.12, s1.the_count.sheila_dunn.15, s1.fail_forward.ron_kirby.02.",
+  "Not in the list: lines whose speaker is a kind (shared street lines, which Sheila keeps by 3.6.3, and the passenger direction lines) belong to the street voice pool (SND-34), cast later on his yes.",
+  "Not in the list (TO WRITE placeholder): darren_milner.own.to_write, ron_kirby.own.to_write, story.ron_way.to_write.",
+  "Not in the list (frame sample, not final script (the stage 1 lines replace it)): story.ron.icehouse, story.ron.not_you, story.ron.envelope, story.sheila.reference, story.sheila.you_write, story.sheila.the_line, story.sheila.habit, story.ron.cells, story.ron.saying, story.ron.watch, story.ron.visit.",
+  "Not in the list (its when cannot hold Monday to Wednesday of week one): s1.route.ron_kirby.02.",
+  "Route test first: voice s1.stf.goods.sheila_dunn.01, push it on pc-results with its manifest, then the rest.",
+  "Not in this brief: the radio's links, bulletins, adverts and instrumentals (they come from the writing-lane job before step C2c) and the sounds C2b's pass marks owed (a verifier appends them)."
+ ]
+}
