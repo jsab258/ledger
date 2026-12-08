@@ -55,3 +55,27 @@ build/notes/TOOLS-B4-NOTE.md lists what the advisor must check before landing:
 - Three texts quote the old simulator figures.
 - The ceiling's two choices are his: a lower ceiling also lowers the fallback's 75, and the number must appear in his words.
 - After landing, mirror the simulator and STAGE-1-PROMPT.md to lane-2026-11.
+
+Job H, D25's owed data: done as a draft (branch pc2/d25, from lane-2026-11, pushed at 18:54, with its note at 18:55). This is ADOPT-1's point 1. It adds two people through tools/wave2/cast_src.py and build_people.py, each with a temper row.
+- The shipping agent's watchman, an unnamed role. His routine has him in the grey van at the ship's ladder from 20:00 to 06:00. From 21:00 to 22:00 he is behind the captain's cab on the dock road, never overtaking.
+- Juris Kalnins, 26. He is aboard, and over the side in the ship's boat for that hour, unseen.
+
+The van is a row in vehicles.json: a silver-grey Stanbridge Carrier, plate D614 RVK. The card asks for a small van, but the data's only van model stands in, and the row's note says so.
+
+The builder ran on a scratch copy, and only the two new people files and routines were taken. A full run would have rewritten dozens of hand-edited people files.
+
+Checks:
+- validate_data: 358 passed, 0 failed.
+- build_people --check-only: 0 fails.
+- cover_check and order_check: 0 failures.
+- Content gate: 0 hits.
+- Canon gate: clean on the added text.
+
+production/lane/build-plan/D25-DATA-1.md lists what was chosen and what the advisor must decide:
+- whether D25 now opens to C30, since five texts still say it does not;
+- that routines have no date field, so the tow on Saturday 10 November 1990 is written in the acts and the van's "until";
+- the harness whitelist, which a verifier must remake after a bring-up;
+- the speaker kind both new people get;
+- Juris's line set, owed for stage 3.
+
+What needs him from this run: nothing new beyond the advisor's checks in TOOLS-B4-NOTE.md and D25-DATA-1.md. All three jobs F, G and H are done, so the allowance did not run out before the end.
