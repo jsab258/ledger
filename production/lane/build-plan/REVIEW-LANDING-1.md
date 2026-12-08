@@ -1,4 +1,4 @@
-# REVIEW-LANDING-1: the three branches as they would land together (8 to 9 Dec 2026)
+# REVIEW-LANDING-1: the three branches as they would land together (8 Dec 2026)
 
 A fresh review by the second account's sixth run (ACCT2-NIGHT-6, job N), in a new Claude Code session on his work Mac that did not write any of the code. Reviewed: pc2/tools-b4 (9ad964781), pc2/tools-eff (10574fec7) and pc2/flash-builder (546c1fc79), merged in that order onto a scratch branch from origin/stage-1-build (ef650472a). Read against ACCT2-NIGHT-3 job G, ACCT2-NIGHT-4 job I, ACCT2-NIGHT-5 job M, EFFICIENCY-1 (pc2/efficiency), build/briefs/*.md and BUILD-METHOD 4.6 to 4.8. Line numbers are those of the merged scratch branch, kept as the first commit of pc2/review-fixes.
 
