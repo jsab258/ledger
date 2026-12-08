@@ -102,6 +102,12 @@ check('a save of a version with no converter is refused, never guessed at', conv
   check('a save that holds the camera and stride keeps them through the text and the converter', !!after && same(after.view, view), after && after.view);
   const old = convertSave({ v: 4, t: 990, story: { phase: 'play' } });
   check('a version 4 save brought forward holds none (the load leaves him at rest)', !!old && old.v === SAVE_VERSION && !old.view, old);
+  // the lines up on the page and who last said which line (B-025): held with the other counters, still version 5
+  const words = { subs: [{ who: 'Rita', text: 'Morning.', cls: 'over', t: 2.5, secs: 3.5 }], said: [['Morning.', 'rita', 1.25]] };
+  const withWords = convertSave(JSON.parse(JSON.stringify({ v: SAVE_VERSION, t: 990, story: { phase: 'play' }, timers: { slow: 0.5, auto: 12, unheld: 0, sceneEnded: null, words } })));
+  check('a save that holds the lines on the page keeps them through the text and the converter', !!withWords && same(withWords.timers.words, words), withWords && withWords.timers);
+  const noWords = convertSave(JSON.parse(JSON.stringify({ v: SAVE_VERSION, t: 990, story: { phase: 'play' }, timers: { slow: 0.5, auto: 12, unheld: 0, sceneEnded: null } })));
+  check('a version ' + SAVE_VERSION + ' save made before the lines were held is read as it stands (the load clears the page of lines)', !!noWords && noWords.v === SAVE_VERSION && noWords.timers.words === undefined, noWords && noWords.timers);
 }
 // 6. the clock in the save: the seed travels with it
 {

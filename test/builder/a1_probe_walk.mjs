@@ -3,10 +3,16 @@
 // drives, gets out, speaks to the nearest person and waits; the save is restored and the same keys are pressed
 // again; the whole state is compared. The end's digest is printed, so two runs of one seed can be compared.
 // Not a driver and not an oracle: it reads the page's own records to steer and to name a first difference.
-//   node test/builder/a1_probe_walk.mjs DIST LOGFILE [seed]
+//   node test/builder/a1_probe_walk.mjs DIST LOGFILE [seed] [inside]
+// With "inside" the first pass stops as soon as the use key has opened something (a written scene, a talk)
+// and the restore is made there, with the box still up; the page is read (no box, no scene, control back)
+// and the second pass plays on to the end. Its end digest should be the one a run without "inside" prints.
 import { createHash } from 'node:crypto';
 import { openGame } from '../oracles/A1/lib.mjs';
-const [dist, log, seedArg] = process.argv.slice(2);
+const [dist, log, seedArg, insideArg] = process.argv.slice(2);
+const INSIDE = insideArg === 'inside';
+let stoppedInside = null;
+const boxes = () => g.page.evaluate(() => { const up = (id) => { const e = document.getElementById(id); return !!e && !e.classList.contains('hidden'); }; return { dialog: up('dialog'), talk: up('talk'), panel: up('panel'), lines: document.querySelectorAll('#dopts .opt').length, paused: !!window.LEDGER.G.paused, control: window.LEDGER.door.control() }; });
 const g = await openGame(dist, { seed: Number(seedArg || 1990), log });
 const dump = () => g.page.evaluate(() => {
   const G = window.LEDGER.G, out = { people: {}, g: {} };
@@ -52,7 +58,7 @@ const hold = async (keys, steps) => { for (const k of keys) await key(k, 'down')
 const tap = async (k, steps = 60) => { await key(k, 'tap'); await g.door.tick({ steps }); };
 const notes = [];
 // The second part: the rest of the walk, the car, a person, a wait. Run once after the save and once after the restore.
-async function part(tag) {
+async function part(tag, stopInside = false) {
   let w = await where();
   const walk = await walkTo(w.car.x, w.car.z, 2.6, 4200);
   await tap('KeyF', 120);
@@ -85,6 +91,7 @@ async function part(tag) {
     const c1 = (await where()).control;
     talk = `${tried.join(', then ')}: ${to.left.toFixed(1)} m off; after the use key movesFrank ${c1.movesFrank} picksLine ${c1.picksLine} cutScene ${c1.cutScene}`;
     if (c1.movesFrank) continue; // nothing opened: the next nearest
+    if (stopInside) { stoppedInside = await boxes(); notes.push(`${tag}: stopped inside what the use key opened; talk: ${talk}`); return true; }
     // what opened is answered by keys until control is back: the first choice takes its first line (the 1
     // key) and every later one its last (the way out is last in the start's boxes), a written line is read
     // on (Enter), a talk box is left (Escape)
@@ -118,9 +125,10 @@ try {
   const first = await walkTo(w.car.x, w.car.z, 12, 900); // part of the way before the save
   const saved = await g.door.save({ name: 'walk-mid' });
   const A0 = await dump();
-  await part('A');
+  const inside = await part('A', INSIDE);
   const A1 = await dump();
   const r = await g.door.restore({ name: 'walk-mid' });
+  if (INSIDE) console.log('restore made inside a box:', inside === true, '| before the load', JSON.stringify(stoppedInside), '| after the load', JSON.stringify(await boxes()));
   const B0 = await dump();
   await part('B');
   const B1 = await dump();
@@ -129,6 +137,11 @@ try {
   for (const n of notes) console.log(n);
   console.log('differences straight after the restore:', d0.length); for (const l of d0.slice(0, 14)) console.log('   ', l);
   console.log('differences at the end:', d1.length); for (const l of d1.slice(0, 20)) console.log('   ', l);
-  console.log('digest at the save', createHash('sha256').update(A0).digest('hex').slice(0, 12), 'digest at the end', createHash('sha256').update(A1).digest('hex').slice(0, 12));
+  // the digests are taken with every record's keys in order: a person made by a load holds the same fields as
+  // one made by a new game, written in another order, and that is not a difference
+  const sorted = (v) => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v);
+  const dig = (text) => createHash('sha256').update(JSON.stringify(sorted(JSON.parse(text)))).digest('hex').slice(0, 12);
+  console.log('digest at the save', dig(A0), 'digest at the end', dig(INSIDE ? B1 : A1), INSIDE ? '(the second pass, after a load made inside a box)' : '');
+  if (process.env.A1_DUMP) (await import('node:fs')).writeFileSync(process.env.A1_DUMP, INSIDE ? B1 : A1); // the end state, for a diff between two runs
   console.log('page errors', JSON.stringify([...new Set(g.errors)]).slice(0, 400));
 } finally { await g.close(); }
