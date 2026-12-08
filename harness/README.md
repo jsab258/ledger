@@ -59,3 +59,16 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   500 KB, images outside build/FINISH/ and build/diag/; bash tools/lane/build/commit_guard.sh --selftest).
 - whitelist-base.json (make_base_whitelist.mjs): the base build's own rooms, homes and edges, in the prototype's
   frame, so the position guard means something on the start before A4a; run_base.mjs uses it by default.
+- keyframes.mjs, keyframe-rubric.json, keyframe_rubric.py (verifier hb-20261208-1344-verify, the piece due before A2):
+  keyframe capture and its rubric (4.5, 4.12). openKeyframes(page, door, {dir, set, seed}) takes 5 to 8 full-size
+  pictures of a played story or lab (start, oracle checkpoints, end, any failure; a failure at the cap gives way to the
+  latest checkpoint) into build/artifacts/, each beside the harness's reads at that moment and the four criteria
+  screened by machine (scene readable, people grounded, interface legible and unclipped, action matching the
+  capture's stated expectation); a failure frame carries the diagnostic bundle (seed, game-clock time, faults, console
+  errors, the invariant, the error). The judge answers all four for every frame; keyframe_rubric.py check DIR
+  VERDICTS.json refuses a short or endless set, an unjudged frame or criterion, a verdict with no reason, and a pass
+  where the machine failed. On the stepped clock: capture after at least one step since the last input, and outside a
+  fade; blank composited shots are retried (shots and shot_gap_ms in the rubric). Tests:
+  node harness/tests/keyframes_test.mjs DIST OUT [--seed N] (16 checks: a clean set on the real game, one planted
+  fault per criterion caught by its own screen alone, a frozen picture, the bundle, the count and the cap);
+  python3 harness/keyframe_rubric.py --selftest (11 cases).
