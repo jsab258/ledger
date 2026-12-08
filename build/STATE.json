@@ -1291,6 +1291,10 @@
   {
    "piece": "mock-bot conformance test",
    "before": "B9"
+  },
+  {
+   "piece": "A1 oracle hardening: a shadow build (stage-1-trial-ds/A1, DeepSeek, 8 Dec) passed all eight A1 oracles twice while its keys reached nothing, its control() door answered a hardcoded movesFrank: true, its frame loop never stepped the game and nothing launched on page load (blind review, advisor). Add oracles that prove control by input reaching movement through the door, real frames advancing the clock within the per-frame cap, and launch on load; a door answer must report observed state, never assert its own success. Run them on the green A1 build too; a fail reopens A1.",
+   "before": "A2"
   }
  ],
  "lab_notes": {},
@@ -1346,6 +1350,12 @@
    "by": "hb-20261208-1143-verify",
    "what": "A1 O2 amended on the ruling of hb-20261208-0244-verify: the window is play, over the first hourly town call; failed both planted faults on scratch builds",
    "why": "as first written O2 read the title, where the town is never stepped"
+  },
+  {
+   "at": "2026-12-08T12:26:35+01:00",
+   "by": "advisor",
+   "what": "harness_due: A1 oracle hardening before A2",
+   "why": "a blind review of a shadow build showed A1's oracles can be passed by hardcoded door answers and a loop that never steps"
   }
  ],
  "in_hand": {},
