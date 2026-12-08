@@ -19,7 +19,7 @@ import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark } fro
 import { buildTown } from './render/town.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE } from './state.js';
-import { initEnv, simStep, neverLeftAway } from './clock.js';
+import { initEnv, simStep, neverLeftAway, simStopwatch } from './clock.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
@@ -98,7 +98,7 @@ import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
-import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard } from './audio.js';
+import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds } from './audio.js';
 import { initSave, saveNow, findSave, restore, saveWhere } from './saving.js';
 
 let scene,
@@ -418,7 +418,7 @@ async function boot() {
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
-  hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })) });
+  hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), soundsAfterStep: { ...TICKLOG.sounds } });
   hook.door = makeDoor({
     G,
     build: BUILD_ID,
@@ -1134,8 +1134,10 @@ const BANK = createBank();
 const JOBS = createJobQueue(stopwatch);
 // The parts of a logic step, for the trace of spikes (TP-01). The shell laps its stopwatch after each part and
 // hands the laps to the tick log, which keeps them only for a slow step. The laps are read for the log alone.
-const STEP_PARTS = ['the job queue', 'the page (shot, clocks, timers, boxes)', 'the once-a-second work', "Frank's own step", 'people and the clock', 'the story', 'the systems (the town in them)', 'fights', 'traffic', 'the autosave', 'the camera'];
-const [P_JOBS, P_PAGE, P_SECOND, P_FRANK, P_PEOPLE, P_STORY, P_SYSTEMS, P_FIGHT, P_TRAFFIC, P_SAVE, P_CAMERA] = STEP_PARTS.map((_, i) => i);
+const STEP_PARTS = ['the job queue', 'the page (shot, clocks, timers, boxes)', 'the once-a-second work', "Frank's own step", 'people and the clock', 'the story', 'the systems (the town in them)', 'fights', 'traffic', 'the autosave', 'the camera', 'what people see', 'gossip and fading memories'];
+const [P_JOBS, P_PAGE, P_SECOND, P_FRANK, P_PEOPLE, P_STORY, P_SYSTEMS, P_FIGHT, P_TRAFFIC, P_SAVE, P_CAMERA, P_SEE, P_TALK] = STEP_PARTS.map((_, i) => i);
+// the world step's own laps (clock.js simStep): the clock, the weather and people's steps and paths; what they see; the gossip and the fading
+const SIM_LAP = { people: P_PEOPLE, see: P_SEE, talk: P_TALK };
 const LAPS = new Float64Array(STEP_PARTS.length);
 let lapAt = 0,
   worldStepsRun = 0,
@@ -1151,6 +1153,7 @@ const FRAMELOG = createTickLog(num('tech.tick_log_keep_ticks'));
 Object.defineProperty(G, 'perfLog', { value: TICKLOG, enumerable: false }); // never saved: the save writes its own list of keys
 townStopwatch(stopwatch);
 passStopwatch(stopwatch);
+simStopwatch((which) => lap(SIM_LAP[which]));
 let stepped = false,
   frames = 0;
 let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, the picture drawn is still the true one
@@ -1161,13 +1164,21 @@ function fixedStep() {
   lapAt = t0;
   worldStepsRun = 0;
   worstWorldMs = 0;
-  JOBS.due(clock().tick);
-  lap(P_JOBS);
-  logic(STEP_SECONDS);
-  JOBS.work();
-  lap(P_JOBS);
-  const town = JOBS.close() + townSpentMs();
-  TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t, slowestPass());
+  holdSounds(); // a sound the step asks for is made by the page when the step has ended (audio.js)
+  try {
+    JOBS.due(clock().tick);
+    lap(P_JOBS);
+    logic(STEP_SECONDS);
+    JOBS.work();
+    lap(P_JOBS);
+    const town = JOBS.close() + townSpentMs();
+    TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t, slowestPass());
+  } finally {
+    // the page's work after the step, timed apart and kept in the trace: the frame pays for it, the logic step does not
+    const s0 = stopwatch(),
+      made = makeHeldSounds();
+    if (made) TICKLOG.noteSounds(stopwatch() - s0, made, G.t);
+  }
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';

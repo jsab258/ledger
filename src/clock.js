@@ -42,6 +42,13 @@ function weatherStep(dm) {
       : -dm * WX.streetDriesPerGameMinute;
   w.wet = clamp(w.wet + change, WX.streetNeverDrierThan, 1);
 }
+// The world step's own parts, for the trace of spikes (TP-01; game/step.js). The shell hands in its lap: this
+// file reads no machine clock of its own, and no outcome reads the laps. Named here so that a slow step under
+// "people" can say whether it was their steps and paths, what they see, or the gossip and the fading.
+let lapOf = null;
+export function simStopwatch(fn) {
+  lapOf = typeof fn === 'function' ? fn : null;
+}
 // dt: seconds of simulated time (already multiplied when the player is passing the time).
 export function simStep(dt) {
   // L5: the game minute is the stepped clock's own, never a sum kept beside it. A step of dt real seconds
@@ -55,12 +62,15 @@ export function simStep(dt) {
   t.zone = zoneAt(t.inCar ? G.car.x : t.x, t.inCar ? G.car.z : t.z);
   weatherStep(dm);
   stepPeople(dt);
+  if (lapOf) lapOf('people');
   perceiveTick(dt);
+  if (lapOf) lapOf('see');
   // L5: what happens every so many game minutes is read off the one clock, never off a sum kept beside it,
   // so the same seed gives the same week however long the page stood before the launch.
   if (crossed(G.t, dm, TICK.gossipEveryGameMinutes)) gossipTick();
   const fades = crossed(G.t, dm, TICK.memoriesFadeEveryGameMinutes);
   if (fades) decay(fades * TICK.memoriesFadeEveryGameMinutes);
+  if (lapOf) lapOf('talk');
 }
 // How many whole marks of `every` game minutes the clock passed in its last dm minutes.
 function crossed(now, dm, every) {

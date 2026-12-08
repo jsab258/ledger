@@ -94,6 +94,52 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   const few = by(budgetRows({ ...good, ticks: 599 }, null));
   check('too few ticks, or no frames at all, is not judged: never passed', few['tech.logic_p999_ms'].inside === null && few['tech.frame_median_ms'].inside === null && few['tech.frame_median_ms'].readMs === null, few);
 }
+// 10. B-031: the sounds a step asks for are made by the page after the step. The tick log keeps the making's time
+// apart from the step's; and src/audio.js holds a sound asked for inside a step and makes every one of them at the
+// step's end, in the order asked, while a sound asked for outside a step is made at once (a stand-in for the
+// browser's sound context counts what is really made).
+{
+  const t = createTickLog(600, ['only part']);
+  const laps = new Float64Array(1);
+  t.note(SPIKE_AT_MS / 2, 0, laps, 1, 0, 600, '');
+  t.noteSounds(SPIKE_AT_MS * 3, 7, 600.5);
+  t.noteSounds(SPIKE_AT_MS / 4, 1, 601);
+  const s = t.sounds;
+  check('the making of sounds after a step is kept apart from the step: counted, its slowest named, and never in the step\'s own time', s.steps === 2 && s.made === 8 && s.slowSteps === 1 && s.worstMs === SPIKE_AT_MS * 3 && s.worstTick === 1 && s.worstGameMinute === 600.5 && s.worstMade === 7 && t.read().worstMs === SPIKE_AT_MS / 2 && t.slow.steps === 0, s);
+  // the stand-in sound context: every part made is counted, and a started source is a sound really made
+  const made = { osc: 0, started: 0, order: [] };
+  const param = () => ({ value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {}, linearRampToValueAtTime() {}, setTargetAtTime() {}, cancelScheduledValues() {} });
+  const node = (extra = {}) => ({ connect() {}, gain: param(), frequency: param(), detune: param(), Q: param(), ...extra });
+  class Ctx {
+    constructor() { this.sampleRate = 8; this.currentTime = 0; this.state = 'running'; this.destination = node(); }
+    createGain() { return node(); }
+    createBiquadFilter() { return node(); }
+    createConvolver() { return node(); }
+    createBuffer(ch, len) { return { getChannelData: () => new Float32Array(Math.ceil(len)) }; }
+    createBufferSource() { return node({ start() { made.started++; }, stop() {} }); }
+    createOscillator() { made.osc++; return node({ start() { made.started++; made.order.push(this.frequency.at); }, stop() {}, frequency: { ...param(), at: null, setValueAtTime(f) { this.at = f; } } }); }
+  }
+  globalThis.window = globalThis.window || globalThis;
+  globalThis.window.AudioContext = Ctx;
+  const audio = await import('../../src/audio.js');
+  audio.initAudio();
+  const base = { osc: made.osc, started: made.started };
+  const mix0 = audio.MIX.length;
+  audio.sfx('bell:5', 0.5);
+  const atOnce = made.osc - base.osc;
+  audio.holdSounds();
+  audio.sfx('bell:12', 0.5);
+  audio.sfx('door');
+  const heldOsc = made.osc - base.osc - atOnce,
+    asked = audio.MIX.length - mix0;
+  const n = audio.makeHeldSounds();
+  const afterOsc = made.osc - base.osc - atOnce;
+  audio.sfx('bell:2', 0.5);
+  const again = made.osc - base.osc - atOnce - afterOsc;
+  check('outside a step a sound is made at once (five strokes, five tones)', atOnce === 5, atOnce);
+  check('inside a step the asking is kept at once and nothing is made until the step ends', heldOsc === 0 && asked === 3 && audio.MIX[mix0 + 1].n === 'bell:12' && audio.MIX[mix0 + 2].n === 'door', [heldOsc, asked]);
+  check('at the step\'s end every held sound is really made, none dropped (twelve strokes, the door\'s tone and its noise), and the hold is over', n === 14 && afterOsc === 13 && again === 2 && audio.makeHeldSounds() === 0, [n, afterOsc, again]);
+}
 
 for (const x of results) console.log((x.ok ? 'PASS ' : 'FAIL ') + x.what + (x.ok ? '' : ' ' + JSON.stringify(x.detail)));
 process.exit(results.every((x) => x.ok) ? 0 : 1);

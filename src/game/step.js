@@ -135,6 +135,24 @@ export function createTickLog(keep, parts = null) {
     spikes: [], // the latest slow steps, oldest first
     slowest: [], // the slowest steps since the page opened, slowest first
     slow: { atMs: SPIKE_AT_MS, steps: 0, heaviest: {} }, // every slow step since the page opened, by its heaviest part
+    // The sounds the page made after a step, for the sounds that step asked for (the shell times the making
+    // apart from the step, so the trace still shows where that time went: it is in the frame, not in the logic
+    // step). steps: how many steps had any; made: how many makings; slowSteps: how many took the trace's line
+    // or more; worst: the slowest, with its tick and game minute.
+    sounds: { steps: 0, made: 0, totalMs: 0, slowSteps: 0, worstMs: 0, worstTick: 0, worstGameMinute: null, worstMade: 0 },
+    noteSounds(ms, made, gameMinute) {
+      const s = log.sounds;
+      s.steps++;
+      s.made += made | 0;
+      s.totalMs = r2(s.totalMs + ms);
+      if (ms >= SPIKE_AT_MS) s.slowSteps++;
+      if (ms > s.worstMs) {
+        s.worstMs = r2(ms);
+        s.worstTick = n;
+        s.worstGameMinute = Number.isFinite(gameMinute) ? r2(gameMinute) : null;
+        s.worstMade = made | 0;
+      }
+    },
     note(ms, townMs, laps, worldSteps, worstWorldMs, gameMinute, slowestPass) {
       log.tickMs.push(ms);
       if (log.tickMs.length > keep) log.tickMs.splice(0, log.tickMs.length - keep);

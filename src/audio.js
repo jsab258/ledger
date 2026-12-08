@@ -101,6 +101,28 @@ export function initAudio() {
   engG.connect(master);
   engO.start();
 }
+// A sound asked for inside a logic step is made by the page once that step has ended (TECH-PLAN 5: what is
+// shown is read after the steps; 9.13.1: presentation is a layer of its own; 8.11.1 and TP-06.2: the logic
+// step's time is the world's work). The asking is kept at once (heard, below), so what is heard and when is
+// as before; only the making of the sound's own parts waits, for the end of the same step, where the shell
+// times it apart from the step (the tick log's sounds). A sound asked for outside a step is made at once.
+let held = null;
+export function holdSounds() {
+  if (!held) held = [];
+}
+export function makeHeldSounds() {
+  const q = held;
+  held = null;
+  if (!q) return 0;
+  for (const make of q) {
+    try {
+      make();
+    } catch (e) {
+      if (G.hooks.fault) G.hooks.fault('a sound not made', String((e && e.message) || e)); // kept with the game's faults, on screen
+    }
+  }
+  return q.length;
+}
 function env(g, t, a, peak, d) {
   g.gain.cancelScheduledValues(t);
   g.gain.setValueAtTime(0.0001, t);
@@ -108,6 +130,7 @@ function env(g, t, a, peak, d) {
   g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
 }
 function tone(type, f0, f1, dur, vol, o = {}) {
+  if (held) return void held.push(() => tone(type, f0, f1, dur, vol, o));
   const c = A.ctx,
     t = c.currentTime + (o.at || 0),
     os = c.createOscillator(),
@@ -128,6 +151,7 @@ function tone(type, f0, f1, dur, vol, o = {}) {
   os.stop(t + dur + (o.a || 0.01) + 0.1);
 }
 function burst(freq, q, dur, vol, o = {}) {
+  if (held) return void held.push(() => burst(freq, q, dur, vol, o));
   const c = A.ctx,
     t = c.currentTime + (o.at || 0),
     s = c.createBufferSource(),

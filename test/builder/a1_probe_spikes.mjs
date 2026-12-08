@@ -75,7 +75,11 @@ try {
         underReported: timing.underReported,
       },
       town: { read: town.length, missing: townMissing, above0: town.filter((x) => x > 0).length, worst: town.length ? Math.max(...town) : null, over2ms: town.filter((x) => x > 2).length, halfMsOrMore: busy, hoursRun: [hours0, await hoursRun()] },
-      trace: trace && { atMs: trace.atMs, ticks: trace.ticks, slowSteps: trace.slowSteps, heaviest: trace.heaviest, slowest: (trace.slowest || [...trace.latest].sort((a, b) => b.ms - a.ms)).slice(0, 16) },
+      trace: trace && { atMs: trace.atMs, ticks: trace.ticks, slowSteps: trace.slowSteps, heaviest: trace.heaviest, soundsAfterStep: trace.soundsAfterStep || null, slowest: (trace.slowest || [...trace.latest].sort((a, b) => b.ms - a.ms)).slice(0, 16) },
+      // every slow step the trace kept, short: [game minute, ms, heaviest part, slowest pass]. Two readings of one
+      // seed and the same keys do the same work at the same game minute, so a step slow in both is the world's
+      // work and a step slow in one only is a pause (test/builder/a1_probe_same_minutes.mjs compares two outputs)
+      slowAll: trace ? (trace.slowest || []).map((q) => [q.gameMinute, q.ms, q.heaviest, q.slowestPass || '']) : null,
       budgets,
       frame: perf ? perf.frame : null,
       faults,
