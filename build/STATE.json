@@ -40,7 +40,9 @@
     "why": "three verify sessions without the ready-made start (the compiled town cannot be made in a verify session: its toolchain download is not allowed there and no stored copy exists); O1, O2, O3, O4, O6, O7 and checks 3 to 5 never ran; guards clean, O5 and O8 passed twice, hand-off valid",
     "failure_note": "build/HANDOFF.json on stage-1-wip/A1 at 0736d7ca3",
     "carried": "O2 ruled amend (in_hand o2_ruling, kept as a1_carry) and the audit leanings on B-001 to B-027; TP-01 and TP-06.1 still need named homes"
-   }
+   },
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "A2",
@@ -55,7 +57,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 3,
+   "builder": "opus, trial"
   },
   {
    "id": "A3",
@@ -70,7 +74,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "opus, trial"
   },
   {
    "id": "A4a",
@@ -85,7 +91,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "A4",
@@ -100,7 +108,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 11,
+   "builder": "fable"
   },
   {
    "id": "A5",
@@ -115,7 +125,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "A6",
@@ -130,7 +142,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "C5",
@@ -145,7 +159,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "C6",
@@ -160,7 +176,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 7,
+   "builder": "fable"
   },
   {
    "id": "C7",
@@ -175,7 +193,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 7,
+   "builder": "fable"
   },
   {
    "id": "B1",
@@ -190,7 +210,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "fable"
   },
   {
    "id": "B2",
@@ -205,7 +227,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "B3",
@@ -220,7 +244,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "B4",
@@ -235,7 +261,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 12,
+   "builder": "fable"
   },
   {
    "id": "B5",
@@ -250,7 +278,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "B6",
@@ -265,7 +295,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "B7",
@@ -280,7 +312,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "opus, second trial, fable rescue"
   },
   {
    "id": "B8",
@@ -295,7 +329,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "B8b",
@@ -310,7 +346,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 7,
+   "builder": "fable"
   },
   {
    "id": "B8c",
@@ -325,7 +363,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 7,
+   "builder": "fable"
   },
   {
    "id": "B9",
@@ -340,7 +380,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 1,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C1",
@@ -355,7 +397,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 11,
+   "builder": "fable"
   },
   {
    "id": "C1b",
@@ -370,7 +414,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 7,
+   "builder": "fable"
   },
   {
    "id": "C2",
@@ -385,7 +431,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 3,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C2b",
@@ -400,7 +448,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "fable"
   },
   {
    "id": "C2c",
@@ -415,7 +465,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 5,
+   "builder": "opus, second trial, fable rescue"
   },
   {
    "id": "C3",
@@ -430,7 +482,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 11,
+   "builder": "fable"
   },
   {
    "id": "C4",
@@ -445,7 +499,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "C7b",
@@ -460,7 +516,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 7,
+   "builder": "fable"
   },
   {
    "id": "C8",
@@ -475,7 +533,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "C8b",
@@ -490,7 +550,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C9",
@@ -505,7 +567,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C10",
@@ -520,7 +584,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "C11",
@@ -535,7 +601,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "C12",
@@ -550,7 +618,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 4,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C13",
@@ -565,7 +635,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "C14",
@@ -580,7 +652,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "fable"
   },
   {
    "id": "C15",
@@ -595,7 +669,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "C16",
@@ -610,7 +686,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 4,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C17",
@@ -625,7 +703,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
   },
   {
    "id": "C18",
@@ -640,7 +720,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "C19",
@@ -655,7 +737,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 12,
+   "builder": "fable"
   },
   {
    "id": "C20",
@@ -670,7 +754,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "fable"
   },
   {
    "id": "C21",
@@ -685,7 +771,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C22",
@@ -700,7 +788,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C23",
@@ -715,7 +805,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 3,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C24",
@@ -730,7 +822,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 7,
+   "builder": "fable"
   },
   {
    "id": "C25",
@@ -745,7 +839,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "C26",
@@ -760,7 +856,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 9,
+   "builder": "fable"
   },
   {
    "id": "C27",
@@ -775,7 +873,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 5,
+   "builder": "fable"
   },
   {
    "id": "C28",
@@ -790,7 +890,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 4,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C29",
@@ -805,7 +907,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "fable"
   },
   {
    "id": "C30",
@@ -820,7 +924,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 3,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C31",
@@ -835,7 +941,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C32",
@@ -850,7 +958,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "fable"
   },
   {
    "id": "C33",
@@ -865,7 +975,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 3,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "C34",
@@ -880,7 +992,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 6,
+   "builder": "fable"
   },
   {
    "id": "D1",
@@ -895,7 +1009,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "D2",
@@ -910,7 +1026,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   },
   {
    "id": "D3",
@@ -925,7 +1043,9 @@
    "attempts": 0,
    "slices": 0,
    "slices_left": 4,
-   "builder_minutes": 0
+   "builder_minutes": 0,
+   "need": 2,
+   "builder": "opus, fable rescue"
   }
  ],
  "gates": [
@@ -1182,5 +1302,25 @@
   "audit_leanings": "Read all 27 (B-001 to B-027). Leanings to confirm at green, not yet written as audit lines: accept B-001 to B-018 and B-021 to B-023 and B-025 (each keeps law 5 or the import rule, with a builder test or probe named); B-024 accept (a note only). To weigh with a reading: B-019 (the wait key's cap 12 puts the logic step's 99.9th at 5.7 to 7.1 ms against 8.11.1's 4 ms; leaning overturn in part: the speed-up must stay inside the budget, either by fewer world steps a logic step or by spreading them, unless a clean reading shows the spikes are the cloud machine's alone); B-020 and B-025's tail (saves made mid-fare, mid-visit, mid-arrest, mid-fight, at the wheel and with a timer running do not give the same world back: leaning accept as an open item carried to A6 and the steps that build those scenes, with a line in A6's oracles, since law 5 is A6's finish); B-026 and B-027 (the first hourly town call after a new game: 2.6 ms, then 0.9 ms after the warm-up, one reading; to be read by the amended O2, see o2_ruling).",
   "code_homes": "handoff_check.py: VALID (slice, A1, attempt 1). Code homes, read from the first lines of every file in src/, build.mjs and harness/: 14 of A1's 16 rows are named (L5 7.13 CLK-06 8.11.1 8.11.2 9.13.1 9.13.3 TP-02.5 TP-05 TP-06.2 TP-06.6 TP-08.3 TP-08.4 TP-09). TP-01 (measured baseline: trace spikes, STAGES.csv) and TP-06.1 (Budget: frame) are named by no file's opening lines; B-019's trace and B-008 and B-013's frame work touch them in words. If still unnamed at check 7, that check fails as written (a failure note for the builder to name their homes), unless the verifier rules a test or probe file a fair home. COVERAGE-1.csv differences between the branch and stage-1-build are the advisor's LOOK-FIRST-1 notes only, cured by bringing the branch up to date.",
   "for_the_advisor": "Verify sessions need the ready-made start (a stored copy of the compiled town, art and node_modules checked by ready_start.py check, or the toolchain fetch allowed in verify sessions). Until then every verification of a playing step ends as not finished, and three such events since the last progress trip the thrashing breaker."
+ },
+ "fable": {
+  "line": 95.0,
+  "reserve": 15.0,
+  "f": 7.0,
+  "f_source": "the plan's estimate, one reading (34% at 08:31, 8 Dec)",
+  "week": "W1",
+  "week_from": "2026-12-07T13:00:00+01:00",
+  "week_steps": [
+   "A1",
+   "A4a"
+  ],
+  "second_trial": [
+   "B7",
+   "C2c"
+  ],
+  "plan": "production/lane/build-plan/FABLE-PLAN-1.md (lane-2026-11)",
+  "made_by": "heartbeat.py --apply-plan",
+  "made_at": "2026-12-08T09:20:00+01:00",
+  "extra": []
  }
 }

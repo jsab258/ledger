@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The lease's keeper (BUILD-METHOD 4.6). A shell loop that lives and dies with the session's container, never
-# the model remembering: it refreshes build/STAMP every 5 minutes; at the hard limit (50 minutes after the
-# claim) it stops refreshing and stops the session's browsers and test runs; during a build slice it also
+# the model remembering: it refreshes build/STAMP every 5 minutes; at the hard limit (80 minutes after the
+# claim; 50 until 8 Dec 2026) it stops refreshing and stops the session's browsers and test runs; during a build slice it also
 # checkpoints the builder's own paths to stage-1-wip/STEP every 10 minutes.
 #   tools/lane/build/lease.sh claim RUN ROLE STEP     claim (exit 1: live, or another session claimed first)
 #   tools/lane/build/lease.sh keep RUN [STEP]         the loop (start it in the background); STEP: checkpoint it
@@ -14,7 +14,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 PY="python3 $HERE/lease.py"
 REFRESH_S=${LEASE_REFRESH_S:-300}
 CHECKPOINT_S=${LEASE_CHECKPOINT_S:-600}
-HARD_S=${LEASE_HARD_S:-3000}
+HARD_S=${LEASE_HARD_S:-4800}
 
 stop_runs() {  # the browsers and test runs this session started
   pkill -f 'chrom(e|ium).*--headless' 2>/dev/null; pkill -f headless_shell 2>/dev/null

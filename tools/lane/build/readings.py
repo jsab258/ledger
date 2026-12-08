@@ -11,6 +11,10 @@ poster knows no other work of his ran in between (overnight, the PC idle, no adv
 not build only. "Build only since HH:MM: yes" (8 Dec 2026, his choice that nights with his PC quiet count as build
 only; the PC's small use then counts as the build's, so the rate errs high, the safe side) marks the whole stretch from
 the reading at HH:MM, whatever readings came between. Only readings after the last Monday 13:00 Zurich count (heartbeat.py works out the reset).
+THE FABLE READING (8 Dec 2026, FABLE-PLAN-1, his yes 1A): "Fable: M%" with an optional "at HH:MM", the usage page's
+weekly Fable meter, in the same rows beside "Allowance:" or on its own. It needs no build only mark: f, the Fable points
+a Fable builder hour, counts all Fable use between two readings against the build's Fable hours, so other Fable use
+makes f higher, the safe side. heartbeat.py projects the Fable meter from them and prints the "builder:" line.
 
 HOW A SESSION READS IT. The session (a scheduled heartbeat firing) queries the collection with its ArtifactData
 tool (action query, order_by at desc, limit 40, out_dir a scratch folder) and passes the folder or file here:
@@ -31,6 +35,7 @@ BUILD_ONLY = re.compile(r"build only since the last reading:\s*(yes|no)", re.I)
 # 8 Dec 2026 (his choice: nights with his PC quiet count as build only): "Build only since HH:MM: yes" names the
 # reading the interval starts from, so the PC's readings in between do not cut it into pieces too short to measure.
 BUILD_ONLY_SINCE = re.compile(r"build only since (\d{1,2}):(\d{2}):\s*yes", re.I)
+FABLE = re.compile(r"Fable:\s*(\d+(?:\.\d+)?)\s*%(?:\s*at\s*(\d{1,2}):(\d{2}))?")
 
 
 def load_rows(path):
@@ -49,6 +54,29 @@ def load_rows(path):
     return [dict(r.get("data", r), id=r.get("id")) if isinstance(r, dict) else r for r in d]
 
 
+def read_time(row_at, m):
+    """The time a reading was read: "at HH:MM" on the row's date (a time after the row's own, by more than five
+    minutes, was read before midnight), else the row's own time."""
+    at = hb.t(row_at)
+    if m.group(2):
+        local = at.astimezone(hb.ZURICH)
+        read_at = local.replace(hour=int(m.group(2)), minute=int(m.group(3)), second=0, microsecond=0)
+        if read_at > local + dt.timedelta(minutes=5):  # read before midnight, posted after it
+            read_at -= dt.timedelta(days=1)
+        at = read_at
+    return at
+
+
+def parse_fable(rows):
+    """The Fable readings: {"id", "at", "percent"}, oldest first."""
+    out = []
+    for r in rows:
+        m = FABLE.search(str(r.get("text", "")))
+        if m and r.get("at"):
+            out.append({"id": r.get("id"), "at": read_time(r["at"], m), "percent": float(m.group(1))})
+    return sorted(out, key=lambda x: x["at"])
+
+
 def parse(rows):
     out = []
     for r in rows:
@@ -56,13 +84,7 @@ def parse(rows):
         m = READ.search(text)
         if not (m and r.get("at")):
             continue
-        at = hb.t(r["at"])
-        if m.group(2):
-            local = at.astimezone(hb.ZURICH)
-            read_at = local.replace(hour=int(m.group(2)), minute=int(m.group(3)), second=0, microsecond=0)
-            if read_at > local + dt.timedelta(minutes=5):  # read before midnight, posted after it
-                read_at -= dt.timedelta(days=1)
-            at = read_at
+        at = read_time(r["at"], m)
         bo = BUILD_ONLY.search(text)
         rec = {"id": r.get("id"), "at": at, "percent": float(m.group(1)), "build_only": bool(bo and bo.group(1).lower() == "yes")}
         bs = BUILD_ONLY_SINCE.search(text)
@@ -76,13 +98,16 @@ def parse(rows):
     return sorted(out, key=lambda x: x["at"])
 
 
-def report(readings, now, state=None):
+def report(readings, now, state=None, fable=None):
     reset = hb.last_reset(now)
     counted = [x for x in readings if reset <= x["at"] <= now]
     ok, why, _ = hb.allowance(state or {"sessions": []}, readings, now)
+    fable = [x for x in (fable or []) if x["at"] <= now]
+    pf, f, f_why = hb.fable_projection(state or {"sessions": []}, fable, now)
     return {"source": SOURCE, "reset": reset.isoformat(), "readings": [dict(x, at=x["at"].isoformat()) for x in readings],
             "counted": len(counted), "newest_counted": dict(counted[-1], at=counted[-1]["at"].isoformat()) if counted else None,
-            "work": ok, "why": why}
+            "work": ok, "why": why, "fable_readings": [dict(x, at=x["at"].isoformat()) for x in fable],
+            "fable_projection": {"PF": round(pf, 1), "f": round(f, 2), "why": f_why}}
 
 
 def selftest():
@@ -105,6 +130,18 @@ def selftest():
         ("the time in the text wins over the row's time (17:24, not 17:25)", by["r2"]["at"].astimezone(hb.ZURICH).strftime("%H:%M") == "17:24"),
         ("a reading at 23:55 posted after midnight belongs to the day before", by["r6"]["at"].astimezone(hb.ZURICH).strftime("%Y-%m-%d %H:%M") == "2026-12-07 23:55"),
     ]
+    fb_rows = [
+        {"id": "f1", "at": "2026-12-08T08:40:00+01:00", "text": "Advisor reading row. Allowance: 42% at 08:31. Fable: 34% at 08:31 (his reading)."},
+        {"id": "f2", "at": "2026-12-08T10:25:00+01:00", "text": "Hourly run. Allowance: 44% at 10:24; Fable: 41%."},
+        {"id": "f3", "at": "2026-12-08T10:30:00+01:00", "text": "Build row. builder Claude Fable 5.2 at maximum effort, 34 minutes."},
+        {"id": "f4", "at": "2026-12-08T10:35:00+01:00", "text": "Fable 45 percent, read by eye."},
+    ]
+    fr = {x["id"]: x for x in parse_fable(fb_rows)}
+    results.append(("planted: a Fable reading parsed beside 'Allowance:' (34% at 08:31, its own time) and on a row's own time (41% at 10:25)",
+                    set(fr) == {"f1", "f2"} and fr["f1"]["percent"] == 34 and fr["f1"]["at"].astimezone(hb.ZURICH).strftime("%H:%M") == "08:31"
+                    and fr["f2"]["percent"] == 41 and fr["f2"]["at"].astimezone(hb.ZURICH).strftime("%H:%M") == "10:25"))
+    results.append(("planted: 'builder Claude Fable 5.2' and 'Fable 45 percent' are not Fable readings; the allowance in the same row still reads",
+                    "f3" not in fr and "f4" not in fr and {x["id"] for x in parse(fb_rows)} == {"f1", "f2"}))
     rep = report([x for x in rd if x["id"] != "r6"], now)
     results.append(("a reading from before the Monday 13:00 reset is not counted (71% at 12:40); the newest counted is 19%",
                     rep["counted"] == 2 and rep["newest_counted"]["percent"] == 19))
@@ -130,7 +167,7 @@ def main():
         json.dump([{"id": r.get("id"), "at": r.get("at"), "text": r.get("text")} for r in rows], open(arg("--rows-out"), "w"), indent=1)
     now = hb.t(arg("--now")) if arg("--now") else dt.datetime.now(hb.ZURICH)
     state = json.load(open(arg("--state"))) if arg("--state") else None
-    rep = report(parse(rows), now, state)
+    rep = report(parse(rows), now, state, parse_fable(rows))
     if "--json" in a:
         print(json.dumps(rep, indent=1))
     else:
@@ -139,6 +176,9 @@ def main():
         for x in rep["readings"]:
             print("  %s  %s%%  %s" % (x["at"], x["percent"], "build only" if x["build_only"] else "not build only"))
         print("rule: %s (%s)" % ("work" if rep["work"] else "wait", rep["why"]))
+        for x in rep["fable_readings"]:
+            print("  Fable %s  %s%%" % (x["at"], x["percent"]))
+        print("Fable meter: PF %s (f %s, %s)" % (rep["fable_projection"]["PF"], rep["fable_projection"]["f"], rep["fable_projection"]["why"]))
     return 0
 
 

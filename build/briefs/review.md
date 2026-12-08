@@ -15,4 +15,4 @@ Do:
 
 May touch: build/REVIEWS/, build/diag/, STATE.json. May not: game code, drivers, oracles, harness, tools, briefs, the prompt, FINISH-1.md, COVERAGE-1.csv; never force-push, main, wip or lane-2026-11; no web fetch.
 
-Ends: before the 50-minute limit, anything unfinished goes into STATE.json's in-hand entry (the commit, what was played and judged so far); then commit with commit_guard.sh, `push.sh RUN stage-1-build`, the session line, `lease.py stop RUN`. A review unfinished after three sessions is blocked, with a row.
+Ends: before the 80-minute limit (the lease's hard limit, 80 minutes after the claim since 8 Dec 2026), anything unfinished goes into STATE.json's in-hand entry (the commit, what was played and judged so far); then commit with commit_guard.sh, `push.sh RUN stage-1-build`, the session line (with the token log: "session_tokens" and "session_ms", this session's own figures where its tools report them, else "not reported"), `lease.py stop RUN`. A review unfinished after three sessions is blocked, with a row.

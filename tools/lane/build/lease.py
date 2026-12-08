@@ -11,8 +11,8 @@
   lease.py selftest                planted faults against a scratch origin
 
 STAMP: {"run", "role", "step", "claimed", "refreshed", "state": claimed | alive | stopped | expired}. Live: claimed
-or alive, refreshed under 12 minutes ago and claimed under 55 minutes ago. The hard limit is 50 minutes after
-the claim (LEASE_HARD_S overrides, for tests). Every write is a fast-forward push; nothing is ever forced.
+or alive, refreshed under 12 minutes ago and claimed under 85 minutes ago. The hard limit is 80 minutes after
+the claim (8 Dec 2026, BUILD-TOOLS-2: longer slices; it was 50, expiry 55; LEASE_HARD_S overrides, for tests). Every write is a fast-forward push; nothing is ever forced.
 Trial refs (the dry run): LEDGER_LEASE_REF names the lease branch (default stage-1-lease) and LEDGER_WIP_PREFIX the
 checkpoint branches' prefix (default stage-1-wip/; for a trial lease X-lease, X-wip/). A trial never writes
 stage-1-lease, stage-1-build or stage-1-wip/ (exit 2).
@@ -24,8 +24,8 @@ REAL_LEASE, REAL_BUILD, REAL_WIP = "stage-1-lease", "stage-1-build", "stage-1-wi
 BRANCH = os.environ.get("LEDGER_LEASE_REF") or REAL_LEASE
 WIP = os.environ.get("LEDGER_WIP_PREFIX") or (REAL_WIP if BRANCH == REAL_LEASE else
                                               (BRANCH[:-len("-lease")] if BRANCH.endswith("-lease") else BRANCH) + "-wip/")
-HARD_S = int(os.environ.get("LEASE_HARD_S", 50 * 60))
-LIVE_S, EXPIRE_S = int(os.environ.get("LEASE_LIVE_S", 12 * 60)), int(os.environ.get("LEASE_EXPIRE_S", 55 * 60))
+HARD_S = int(os.environ.get("LEASE_HARD_S", 80 * 60))
+LIVE_S, EXPIRE_S = int(os.environ.get("LEASE_LIVE_S", 12 * 60)), int(os.environ.get("LEASE_EXPIRE_S", 85 * 60))
 OWN_PATHS = ["src", "data", "test/drivers", "test/cases", "test/builder", "build/HANDOFF.json", "build/DECISIONS.md",
              "build/PROGRESS.md", "package.json", "package-lock.json", "build.mjs", "index.html"]
 
@@ -209,6 +209,16 @@ def selftest():
         results.append(("refresh marks it alive", r.returncode == 0 and st["state"] == "alive", r.stdout + r.stderr))
         r = run(a, "refresh", "run-a", env={"LEASE_HARD_S": "0"})
         results.append(("refresh refused past the hard limit", r.returncode == 1, r.stdout))
+        # the 80-minute lease (8 Dec): live at 70 minutes, expired at 86 though refreshed 8 minutes before
+        c0 = dt.datetime(2026, 12, 9, 8, 0, tzinfo=dt.timezone.utc)
+        m = lambda n: iso(c0 + dt.timedelta(minutes=n))
+        s70 = {"run": "r", "state": "alive", "claimed": m(0), "refreshed": m(65)}
+        s86 = {"run": "r", "state": "alive", "claimed": m(0), "refreshed": m(78)}
+        results.append(("planted: an 80-minute lease is live at 70 minutes and expired at 86 (refreshed 8 minutes before)",
+                        live(s70, c0 + dt.timedelta(minutes=70)) and not live(s86, c0 + dt.timedelta(minutes=86)), ""))
+        r = run(a, "status")
+        results.append(("planted: the defaults are the 80-minute hard limit and the 85-minute expiry",
+                        "LEASE_HARD_S" not in os.environ and HARD_S == 80 * 60 and EXPIRE_S == 85 * 60 and r.returncode == 0, r.stdout))
         # a race: both read the same stopped lease, both push; the second is rejected
         run(a, "stop", "run-a")
         subprocess.run(["git", "-C", b, "fetch", "-q", "origin", BRANCH], check=True)

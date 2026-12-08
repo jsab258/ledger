@@ -4,6 +4,9 @@
   python tools/lane/build/heartbeat.py --readings ROWS.json [--repo DIR] [--now ISO] [--json]
   python tools/lane/build/heartbeat.py --state STATE.json --stamp STAMP --readings ROWS.json [--now ISO]
   python tools/lane/build/heartbeat.py --new-state PROMPT.md > STATE.json      the launch state, every step todo
+  python tools/lane/build/heartbeat.py --apply-plan PLAN.json --state STATE.json [--now ISO]
+      writes each step's "need" and planned "builder" and the "fable" block from the Fable plan into STATE.json (an
+      advisor write under the lease, 4.6; the only mode that writes, and only the file given)
   python tools/lane/build/heartbeat.py --selftest
   Trial refs (the dry run, BUILD-METHOD 4.6): --build-ref REF --lease-ref REF, or the environment variables
   LEDGER_BUILD_REF and LEDGER_LEASE_REF (the options win). A trial names both, and neither may be stage-1-build or
@@ -13,7 +16,7 @@ It fetches origin's stage-1-build and stage-1-lease (each on its own, so one mis
 files given), and the readings the session read from his page (ROWS.json: the rows of the reports collection,
 each {"at", "text"}; a reading is a row whose text holds "Allowance: N%", marked build only when it also holds
 "build only since the last reading: yes"). The first line printed is the word; lines after it starting "row:"
-are rows for his page (each with a key the session uses to write it at most once a day). Nothing is written.
+are rows for his page (each with a key the session uses to write it at most once a day). Nothing is written (--apply-plan aside).
 
 The words, first match wins (4.6): wait (no state or no lease ref; a live lease; state done, blocked with an
 empty side list, or waiting for a reading; the allowance rule says no; the thrashing breaker tripped; the wait
@@ -28,21 +31,55 @@ run", "opened"}], "sessions": [{"role", "step", "start", "end", "minutes"}], "re
 "before"}], "lab_notes": {"page_up": time, "arrived": bool}, "unclean_stops": [{"run", "role", "step", "claimed",
 "found", "by", "lease", "checkpoints_since_handoff", "console_errors"}], "blocks_cleared": [{"step", "at", "why"}]}.
 
-Unclean stops (4.6). A stamp neither live nor stopped (dead: not refreshed for 12 minutes; expired: claimed 55
+Unclean stops (4.6). A stamp neither live nor stopped (dead: not refreshed for 12 minutes; expired: claimed 85
 minutes ago or more) is an unclean stop of the run, role and step it names. Until STATE.json holds that run in
 unclean_stops, heartbeat.py counts it as if it did (and an unclean build as one of its attempt's slices) and prints
 it on an "unclean:" line, so the session that takes the lease writes it there first. Three unclean stops in a row
 on one step (none of that step's sessions ending cleanly between them, and no blocks_cleared entry for it after
 them) block the build: wait, with a row naming the step, the roles and the last console errors recorded, unless
 the side list has a task, which then runs alone. The advisor clears it with a blocks_cleared entry and a line in
-DECISIONS.md. Output: the word, then "why:", "step:" (what the session claims the lease for), any "unclean:" line
-and any "row:" lines.
+DECISIONS.md. Output: the word, then "why:", "step:" (what the session claims the lease for), on build a
+"builder:" line, any "unclean:" line and any "row:" lines.
+
+The builder (8 Dec 2026, FABLE-PLAN-1, his yes 1A and 2A). On build, a line "builder: fable, Claude Fable 5.2 (why)"
+or "builder: opus, Claude Opus 5.5 (why)"; the session starts its builder on that model at maximum effort. The
+Fable meter never makes the word wait: the line is worked out after the word, and only ever names a model.
+PF, the projected Fable meter = the newest Fable reading since the reset (from the rows, or STATE.json's
+fable.last_reading, which outlives the 40 rows a firing reads) + the Fable builder hours since it x f.
+Fable builder hours: the spans of build sessions whose builder was Fable (the session line's "builder", else its
+model text), set-up included, plus each unclean build stop from its claim to its last refresh, at most 80 minutes,
+unless its step is a trial step or its attempt is recorded as Opus (a dead slice writes no session line; review
+must-fix 1). Spans are longer than builder minutes: that is the safe side while f is the estimate; once f is
+measured on the same spans the two roughly cancel, so the projection is then about right, not high. f: measured over two Fable readings in one week with
+at least one Fable builder hour between them (newest first, intervals not overlapping; a meter that did not rise
+over a Fable hour is a misreading and not measured); with fewer than two measured, the higher of the newest and
+STATE.json's fable.f (the plan's estimate 7.0); raised by half when no Fable reading is under 24 hours old. No Fable
+reading since the reset: PF from 0 at the reset. One slice is the lease's hard limit, 80 minutes, at f.
+The line also names the attempt's model ("attempt fable" or "attempt opus"), the model before the guard, which the
+build session writes into attempt_builder on an attempt's first slice: a slice the guard turned to Opus does not
+lock its attempt on Opus. A side task with no "builder" is Fable, under the guard (4.8's default builder). An error
+in working the line out falls back to Opus, the safe side, with the error named; it never stops the word.
+Per step, STATE.json's "builder" (written by --apply-plan from the plan): "fable"; "opus, trial" (A2 and A3, every
+attempt, no rescue); "opus, second trial, fable rescue" (B7 and C2c); "opus, fable rescue". In this order:
+  1. a trial step (A2, A3): opus;
+  2. the attempt's model is fixed when it starts (the step's "attempt_builder", written by the build session on an
+     attempt's first slice): an attempt begun on opus stays opus; one begun on fable stays fable, but for the guard;
+  3. a new attempt: a volume step before STATE.json's trial entry says "opus enough": fable (4.8); planned fable:
+     fable; an opus step whose last attempt failed on opus: fable (rescue) if PF + the attempt (its step's planned
+     hours at the top of its range, at least one slice) x f stays under the line; a first-of-its-kind step planned
+     on opus, outside the second trial: fable (spare) if PF + its hours + the week's Fable steps left + the reserve
+     stays under the line; else opus;
+  4. the guard: fable only while PF + one slice stays under the line (95); else opus, with PF named.
 """
 import datetime as dt, json, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
 
 ZURICH = ZoneInfo("Europe/Zurich")
-LIVE_REFRESH_MIN, EXPIRE_MIN = 12, 55
+LIVE_REFRESH_MIN, EXPIRE_MIN = 12, 85  # 8 Dec 2026: the hard limit 80 minutes after the claim (BUILD-TOOLS-2)
+HARD_MIN = 80
+FABLE_LINE, FABLE_RESERVE, FABLE_F = 95.0, 15.0, 7.0  # his Fable line (RULINGS 8 Dec); the plan's reserve and estimate
+SECOND_TRIAL = ("B7", "C2c")  # his yes 2A, 8 Dec: Opus builds them, each with a Fable rescue
+MODEL = {"fable": "Claude Fable 5.2", "opus": "Claude Opus 5.5"}
 R_DEFAULT, CEILING, FALLBACK_CEILING = 12.0, 85.0, 75.0
 FRESH_H, FALLBACK_MAX_H = 24, 96
 REVIEW_EVERY_MIN, BREAKER_EVENTS, WAIT_H = 120, 3, 24
@@ -50,6 +87,7 @@ UNCLEAN_IN_A_ROW = 3
 WORK_ROLES = ("build", "verify", "review", "gate")
 REAL_BUILD, REAL_LEASE = "stage-1-build", "stage-1-lease"
 _COUNT_UNCLEAN = True  # the selftest turns it off once, as its planted fault
+_COUNT_UNCLEAN_FABLE = True  # likewise for the unclean builds in the Fable meter
 
 
 def t(s):
@@ -130,6 +168,226 @@ def allowance(state, readings, now):
     return ok, "P %.1f (reading %.0f%% + session hours x r %.1f, %s), P + r %s 85" % (P, base["percent"], r, why_r, "<" if ok else ">="), []
 
 
+def fable_from_rows(rows):
+    """The Fable readings in the rows of his page (readings.py parses them)."""
+    import readings
+    return readings.parse_fable(rows)
+
+
+def session_builder(s):
+    """"fable" or "opus" for a build session's builder, from its "builder", else its model text; None otherwise."""
+    if s.get("role") != "build":
+        return None
+    b = str(s.get("builder") or "").lower()
+    if b.startswith(("fable", "opus")):
+        return b.split(",")[0].split()[0]
+    text = str(s.get("builder_model") or "")
+    if not text:
+        m = re.search(r"builder[^;]*", str(s.get("model") or ""), re.I)
+        text = m.group(0) if m else ""
+    return "fable" if "fable" in text.lower() else ("opus" if "opus" in text.lower() else None)
+
+
+def fable_hours(state, since, until, extra=None):
+    """Fable builder hours between two times: the spans of build sessions with a Fable builder, plus any Fable
+    stretch the "fable" block lists in "extra" (a scout: {"start", "end", "what"})."""
+    spans = [s for s in state.get("sessions", []) if session_builder(s) == "fable"]
+    spans += [x for x in ((state.get("fable") or {}).get("extra") or []) if x.get("start") and x.get("end")]
+    if _COUNT_UNCLEAN_FABLE:
+        spans += unclean_fable_spans(state)
+    return session_hours({"sessions": spans}, since, until)
+
+
+def unclean_fable_spans(state):
+    """Unclean build stops counted as Fable time (review must-fix 1): from the claim to the last refresh, at most the
+    hard limit; left out for a trial step, an attempt recorded as Opus, or a run a session line already holds."""
+    runs = {s.get("run") for s in state.get("sessions", []) if s.get("run")}
+    out = []
+    for u in state.get("unclean_stops", []):
+        if u.get("role") != "build" or not u.get("claimed") or u.get("run") in runs:
+            continue
+        entry = step_entry(state, u.get("step")) or {}
+        planned = planned_builder(entry) if entry else "fable"
+        ab = entry.get("attempt_builder") or {}
+        if ("trial" in planned and "second" not in planned) or (ab.get("attempt") == int(entry.get("attempts") or 1) and ab.get("builder") == "opus"):
+            continue
+        a = t(u["claimed"])
+        b = min(t(u["refreshed"]) if u.get("refreshed") else a + dt.timedelta(minutes=HARD_MIN), a + dt.timedelta(minutes=HARD_MIN))
+        out.append({"start": a.isoformat(), "end": b.isoformat()})
+    return out
+
+
+def fable_rate(state, fable, now):
+    """(f, why): the Fable points a Fable builder hour (the module's note)."""
+    base = float((state.get("fable") or {}).get("f") or FABLE_F)
+    rates = []
+    i = len(fable) - 1
+    while i >= 1:
+        week = last_reset(fable[i]["at"])
+        js = [j for j in range(i) if fable[j]["at"] >= week and fable_hours(state, fable[j]["at"], fable[i]["at"]) >= 1]
+        if not js:
+            i -= 1
+            continue
+        j = max(js)
+        rise = fable[i]["percent"] - fable[j]["percent"]
+        if rise > 0:
+            rates.append(rise / fable_hours(state, fable[j]["at"], fable[i]["at"]))
+        i = j
+    if len(rates) >= 2:
+        f, why = rates[0], "measured, the newest of %d intervals" % len(rates)
+    elif rates:
+        f, why = max(rates[0], base), "one interval measured (%.1f), the higher of it and %.1f" % (rates[0], base)
+    else:
+        f, why = base, "no interval measured, the plan's estimate"
+    newest = max((x["at"] for x in fable if x["at"] <= now), default=None)
+    if newest is None or (now - newest).total_seconds() > FRESH_H * 3600:
+        f, why = f * 1.5, why + "; raised by half, no Fable reading under 24 hours old"
+    return f, why
+
+
+def fable_projection(state, fable, now):
+    """(PF, f, why): the projected Fable meter."""
+    fable = [x for x in fable if x["at"] <= now]
+    lr = (state.get("fable") or {}).get("last_reading") or {}
+    if lr.get("at") and lr.get("percent") is not None:
+        kept = {"id": "STATE.json fable.last_reading", "at": t(lr["at"]), "percent": float(lr["percent"])}
+        if kept["at"] <= now and not any(abs((x["at"] - kept["at"]).total_seconds()) < 60 for x in fable):
+            fable = sorted(fable + [kept], key=lambda x: x["at"])
+    f, why = fable_rate(state, fable, now)
+    reset = last_reset(now)
+    counted = [x for x in fable if x["at"] >= reset]
+    p0, since = (counted[-1]["percent"], counted[-1]["at"]) if counted else (0.0, reset)
+    pf = p0 + fable_hours(state, since, now) * f
+    base = "reading %.0f%% at %s" % (p0, since.astimezone(ZURICH).isoformat(timespec="minutes")) if counted else "no Fable reading since the reset: 0%"
+    return pf, f, "%s + %.2f Fable builder hours x f %.1f (%s)" % (base, fable_hours(state, since, now), f, why)
+
+
+def step_entry(state, step_id):
+    """The step (or side task) STATE.json holds for STEP; a finding's mend (STEP-fN) falls back on its step."""
+    for s in (state or {}).get("steps", []) + (state or {}).get("side_list", []):
+        if s.get("id") == step_id:
+            return s
+    m = re.match(r"([A-D]\d+[a-z]?)-f\d+$", step_id or "")
+    if m:
+        base = step_entry(state, m.group(1))
+        return {"id": step_id, "builder": (base or {}).get("builder"), "mark": (base or {}).get("mark"),
+                "planned_hours": (base or {}).get("planned_hours")} if base else None
+    return None
+
+
+def planned_builder(entry):
+    """The step's planned builder: its "builder" field, else from its mark (4.8 before the plan)."""
+    b = str(entry.get("builder") or "").strip().lower()
+    if b:
+        return b
+    mark = str(entry.get("mark") or "").lower()
+    if "trial" in mark:
+        return "opus, trial"
+    if mark.startswith("volume"):
+        return "opus, fable rescue"
+    return "fable"
+
+
+def top_hours(entry):
+    ph = entry.get("planned_hours") or [0, 0]
+    return max(float(ph[-1] or 0), HARD_MIN / 60.0)
+
+
+def trial_verdict(state):
+    """STATE.json's trial entry (4.8, written by the verifier at A4 green): "opus enough", "fable leads" or None."""
+    tr = state.get("trial")
+    if isinstance(tr, dict):
+        tr = tr.get("verdict") or tr.get("outcome") or tr.get("result") or json.dumps(tr)
+    text = str(tr or "").lower()
+    return "opus enough" if "opus enough" in text else ("fable leads" if "fable leads" in text else None)
+
+
+def choose_builder(state, step_id, fable, now):
+    """{"builder", "model", "why", "PF", "f"}: the builder for this slice (the module's note). Never a wait."""
+    fb = state.get("fable") or {}
+    line = float(fb.get("line") or FABLE_LINE)
+    reserve = float(fb.get("reserve") if fb.get("reserve") is not None else FABLE_RESERVE)
+    pf, f, pf_why = fable_projection(state, fable, now)
+    slice_pts = HARD_MIN / 60.0 * f
+    entry = step_entry(state, step_id) or {"id": step_id}
+    planned = planned_builder(entry)
+    out = lambda b, why, attempt=None: {"builder": b, "model": MODEL[b], "attempt": attempt or b, "why": why, "PF": round(pf, 1), "f": round(f, 2), "PF_why": pf_why}
+    if "trial" in planned and "second" not in planned:
+        return out("opus", "trial: Opus for every attempt, no rescue (4.8)")
+    attempt = int(entry.get("attempts") or 1)
+    volume, verdict = str(entry.get("mark") or "").lower().startswith("volume"), trial_verdict(state)
+    ab = entry.get("attempt_builder") or {}
+    started = ab.get("builder") if ab.get("attempt") == attempt else None
+    why = None
+    if started == "opus":
+        return out("opus", "this attempt began on Opus; an attempt's model is fixed when it starts")
+    if started == "fable":
+        why = "this attempt began on Fable"
+    elif volume and verdict is None:
+        why = "volume before the trial's row (4.8)"
+    elif planned.startswith("fable"):
+        why = "planned"
+    else:
+        cost = top_hours(entry) * f
+        prev = ab.get("builder") if ab.get("attempt") == attempt - 1 else planned.split(",")[0]
+        if "rescue" in planned and attempt >= 2 and prev == "opus":
+            if pf + cost < line:
+                return out("fable", "rescue: the last attempt failed on Opus; PF %.1f + the attempt %.1f < %.0f" % (pf, cost, line))
+            return out("opus", "rescue not covered: PF %.1f + the attempt %.1f >= %.0f" % (pf, cost, line))
+        first = str(entry.get("mark") or "").lower().startswith("first")
+        # spare (1.1): first-of-its-kind steps, never the second trial; volume only once Fable leads the trial (1.3)
+        if (first or (volume and verdict == "fable leads")) and "second" not in planned and entry.get("id") not in SECOND_TRIAL:
+            rest = 0.0
+            for sid in fb.get("week_steps") or []:
+                s = step_entry(state, sid)
+                if s and sid != entry.get("id") and planned_builder(s).startswith("fable") and s.get("status") not in ("green", "set aside"):
+                    rest += max(top_hours(s) - s.get("builder_minutes", 0) / 60.0, HARD_MIN / 60.0) * f
+            if pf + cost + rest + reserve < line:
+                return out("fable", "spare: PF %.1f + this %.1f + the week's Fable steps left %.1f + the reserve %.0f < %.0f" % (pf, cost, rest, reserve, line))
+        return out("opus", "planned (%s)" % planned)
+    if pf + slice_pts >= line:
+        return out("opus", "Fable projected over its line: PF %.1f + one slice %.1f >= %.0f (%s)" % (pf, slice_pts, line, why), attempt="fable")
+    return out("fable", "%s; PF %.1f + one slice %.1f < %.0f" % (why, pf, slice_pts, line))
+
+
+def builder_from_plan(row):
+    """STATE.json's "builder" for one of plan.json's steps (its assignment at rate 7, his yes 2A for B7 and C2c)."""
+    if row["id"] in SECOND_TRIAL:
+        return "opus, second trial, fable rescue"
+    a = str(row.get("at7") or "").lower()
+    if "trial" in a:
+        return "opus, trial"
+    if a.startswith("opus"):
+        return "opus, fable rescue"
+    return "fable"
+
+
+def apply_plan(plan, state, now):
+    """Each step's "need" and "builder" and the "fable" block, from the Fable plan's plan.json; returns the changes."""
+    rows = {r["id"]: r for r in plan.get("steps", [])}
+    week0 = last_reset(t("2026-12-08T09:00:00+01:00"))  # the plan's W1: the reset of 7 Dec to that of 14 Dec
+    wk = int(round((last_reset(now) - week0).total_seconds() / (7 * 86400)))
+    changed = []
+    for s in state.get("steps", []):
+        r = rows.get(s["id"])
+        if not r:
+            continue
+        b = builder_from_plan(r)
+        if s.get("builder") != b or s.get("need") != r.get("score"):
+            changed.append("%s: %s, need %s" % (s["id"], b, r.get("score")))
+        s["need"], s["builder"] = r.get("score"), b
+    fb = dict(state.get("fable") or {})
+    fb.update({"line": FABLE_LINE, "reserve": FABLE_RESERVE, "f": fb.get("f") or FABLE_F,
+               "f_source": fb.get("f_source") or "the plan's estimate, one reading (34% at 08:31, 8 Dec)",
+               "week": "W%d" % (wk + 1), "week_from": last_reset(now).isoformat(),
+               "week_steps": [r["id"] for r in plan.get("steps", []) if r.get("week") == wk and builder_from_plan(r) == "fable"],
+               "second_trial": list(SECOND_TRIAL), "plan": "production/lane/build-plan/FABLE-PLAN-1.md (lane-2026-11)",
+               "made_by": "heartbeat.py --apply-plan", "made_at": now.isoformat(timespec="seconds")})
+    fb.setdefault("extra", [])
+    state["fable"] = fb
+    return changed
+
+
 def lease_live(stamp, now):
     if not stamp or stamp.get("state") not in ("claimed", "alive"):
         return False
@@ -154,7 +412,7 @@ def pending_unclean(state, stamp, now):
     else:
         how = "dead (last refresh %s, not refreshed for %d minutes)" % (refreshed.astimezone(ZURICH).strftime("%H:%M"), LIVE_REFRESH_MIN)
     return {"run": stamp.get("run"), "role": stamp.get("role"), "step": stamp.get("step"), "claimed": stamp["claimed"],
-            "lease": how}
+            "refreshed": stamp.get("refreshed") or stamp["claimed"], "lease": how}
 
 
 def with_pending(state, p):
@@ -344,7 +602,8 @@ def selftest():
         ("no state yet", None, stopped, fresh, "wait"),
         ("a live lease", S(), dict(stopped, state="alive", refreshed="2026-12-09T09:55:00+01:00", claimed="2026-12-09T09:42:00+01:00"), fresh, "wait"),
         ("a lease claimed but not refreshed for 13 minutes is dead", S(), dict(stopped, state="alive", claimed="2026-12-09T09:42:00+01:00", refreshed="2026-12-09T09:47:00+01:00"), fresh, "build"),
-        ("an expired lease (claimed 56 minutes ago)", S(), dict(stopped, state="alive", claimed="2026-12-09T09:04:00+01:00", refreshed="2026-12-09T09:59:00+01:00"), fresh, "build"),
+        ("planted: an 80-minute lease is live at 70 minutes (refreshed 5 minutes ago)", S(), dict(stopped, state="alive", claimed="2026-12-09T08:50:00+01:00", refreshed="2026-12-09T09:55:00+01:00"), fresh, "wait"),
+        ("planted: an expired lease (claimed 86 minutes ago, refreshed 8 minutes ago)", S(), dict(stopped, state="alive", claimed="2026-12-09T08:34:00+01:00", refreshed="2026-12-09T09:52:00+01:00"), fresh, "build"),
         ("allowance: P + r over 85", S(sessions=[{"start": "2026-12-09T08:00:00+01:00", "end": "2026-12-09T10:00:00+01:00"}]), stopped, [rd("2026-12-09T08:00:00+01:00", 62)], "wait"),
         ("allowance: under 85 just", S(sessions=[{"start": "2026-12-09T08:00:00+01:00", "end": "2026-12-09T09:00:00+01:00"}]), stopped, [rd("2026-12-09T08:00:00+01:00", 60)], "build"),
         ("fallback: newest 30 h old, projected from it at 12 an hour under 75", S(), stopped, [rd("2026-12-08T04:00:00+01:00", 30)], "build"),
@@ -411,7 +670,9 @@ def selftest():
     bad += bad_unclean
     n_refs, bad_refs = refs_selftest()
     bad += bad_refs
-    total = len(cases) + 4 + n_unclean + n_refs
+    n_builder, bad_builder = builder_selftest()
+    bad += bad_builder
+    total = len(cases) + 4 + n_unclean + n_refs + n_builder
     print("%d of %d hold" % (total - bad, total))
     return 1 if bad else 0
 
@@ -434,8 +695,8 @@ def unclean_selftest(now, S, stopped, fresh):
          S(steps=[{"id": "A1", "status": "green"}, {"id": "A2", "status": "building", "slices": 3, "slices_left": 1}]), dead, "verify", None),
         ("unclean: blocked with a side task, the side task runs alone", S(unclean_stops=three, side_list=[{"id": "sweep-1", "status": "todo"}]), stopped, "verify", "blocked-unclean-A2"),
         ("unclean: the advisor's clearing after the three ends the block", S(unclean_stops=three, blocks_cleared=[{"step": "A2", "at": "2026-12-09T09:50:00+01:00", "why": "x"}]), stopped, "build", None),
-        ("unclean: an expired stamp (claimed 56 minutes ago, refreshed lately) is an unclean stop",
-         S(unclean_stops=three[:2]), dict(dead, claimed="2026-12-09T09:04:00+01:00", refreshed="2026-12-09T09:56:00+01:00"), "wait", "blocked-unclean-A2"),
+        ("unclean: an expired stamp (claimed 86 minutes ago, refreshed lately) is an unclean stop",
+         S(unclean_stops=three[:2]), dict(dead, claimed="2026-12-09T08:34:00+01:00", refreshed="2026-12-09T09:56:00+01:00"), "wait", "blocked-unclean-A2"),
     ]
     out = []
     for name, state, stamp, want, row in cases:
@@ -458,6 +719,128 @@ def unclean_selftest(now, S, stopped, fresh):
     for name, ok, got in out:
         bad += not ok
         print(("ok   " if ok else "FAIL ") + name + ("" if ok else "\n       " + got[:300]))
+    return len(out), bad
+
+
+def builder_selftest():
+    """The builder line (FABLE-PLAN-1): the projection, the guard, the trial, rescues and spare, with planted cases."""
+    import shutil, tempfile
+    now = t("2026-12-09T10:00:00+01:00")  # a Wednesday; the reset was Monday 7 Dec 13:00
+    fr = lambda at, p: {"at": t("2026-12-09T%s:00+01:00" % at), "percent": p}
+    fsess = lambda a, b: {"run": "r", "role": "build", "step": "A1", "start": "2026-12-09T%s:00+01:00" % a, "end": "2026-12-09T%s:00+01:00" % b, "builder": "fable"}
+    steps = [{"id": "A1", "mark": "first, Fable", "status": "green", "builder": "fable", "planned_hours": [0.9, 1.4]},
+             {"id": "A2", "mark": "volume (trial), Opus", "status": "building", "builder": "opus, trial", "planned_hours": [0.7, 1.0], "attempts": 1},
+             {"id": "A4a", "mark": "first, Fable", "status": "building", "builder": "fable", "planned_hours": [1.0, 1.4], "attempts": 1},
+             {"id": "B7", "mark": "first, Fable", "status": "building", "builder": "opus, second trial, fable rescue", "planned_hours": [0.7, 1.1], "attempts": 1},
+             {"id": "B9", "mark": "volume", "status": "building", "builder": "opus, fable rescue", "planned_hours": [0.7, 1.1], "attempts": 1},
+             {"id": "C6", "mark": "first, Fable", "status": "building", "builder": "opus, fable rescue", "planned_hours": [0.8, 1.2], "attempts": 1}]
+    def S(edit=None, **kw):
+        st = {"state": "running", "steps": json.loads(json.dumps(steps)), "sessions": [], "fable": {"line": 95, "reserve": 15, "f": 7.0, "week_steps": ["A1", "A4a"]}}
+        for s in st["steps"]:
+            s.update((edit or {}).get(s["id"], {}))
+        st.update(kw)
+        return st
+    out = []
+    def case(name, state, step, fable, want, why=None):
+        b = choose_builder(state, step, fable, now)
+        ok = b["builder"] == want and (why is None or why in b["why"])
+        out.append((name, ok, "%s: %s (PF %s, f %s; %s)" % (b["builder"], b["why"], b["PF"], b["f"], b["PF_why"])))
+        return b
+    case("builder: a step planned on Fable under the line is Fable (PF 40)", S(), "A4a", [fr("09:00", 40)], "fable", "planned")
+    case("builder planted: PF over the line turns a Fable step to Opus (88 + one slice 9.3 >= 95)", S(), "A4a", [fr("09:30", 88)], "opus", "over its line")
+    case("builder planted: an attempt begun on Fable still meets the guard", S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "fable"}}}), "A4a", [fr("09:30", 90)], "opus", "over its line")
+    case("builder: the trial (A2) is Opus at PF 0", S(), "A2", [fr("09:00", 0)], "opus", "trial")
+    case("builder planted: the trial (A2) gets no rescue after a failed Opus attempt", S({"A2": {"attempts": 2, "attempt_builder": {"attempt": 1, "builder": "opus"}}}), "A2", [fr("09:00", 10)], "opus", "trial")
+    case("builder: the second trial (B7) starts on Opus", S(), "B7", [fr("09:00", 10)], "opus", "planned")
+    case("builder planted: a rescue after an Opus failure (B7 attempt 2) is Fable", S({"B7": {"attempts": 2, "attempt_builder": {"attempt": 1, "builder": "opus"}}}), "B7", [fr("09:00", 40)], "fable", "rescue")
+    case("builder planted: a rescue the projection does not cover stays Opus (PF 88)", S({"B7": {"attempts": 2, "attempt_builder": {"attempt": 1, "builder": "opus"}}}), "B7", [fr("09:30", 88)], "opus", "rescue not covered")
+    case("builder: an older state with no attempt_builder still rescues an Opus step on its second attempt", S({"B7": {"attempts": 2}}), "B7", [fr("09:00", 40)], "fable", "rescue")
+    case("builder: a rescue attempt begun on Fable stays Fable on its next slice", S({"B7": {"attempts": 2, "attempt_builder": {"attempt": 2, "builder": "fable"}}}), "B7", [fr("09:00", 40)], "fable", "began on Fable")
+    case("builder: an attempt begun on Opus stays Opus though planned Fable", S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "opus"}}}), "A4a", [fr("09:00", 10)], "opus", "began on Opus")
+    case("builder: a volume step before the trial's row is Fable (4.8)", S(), "B9", [fr("09:00", 10)], "fable", "before the trial")
+    case("builder: a volume step after 'opus enough' is Opus", S(trial={"verdict": "opus enough"}), "B9", [fr("09:00", 10)], "opus", "planned")
+    case("builder: spare gives a first-of-its-kind Opus step Fable (PF 20)", S(), "C6", [fr("09:00", 20)], "fable", "spare")
+    case("builder: no spare when the week's Fable steps and the reserve need it (PF 70)", S(), "C6", [fr("09:00", 70)], "opus", "planned")
+    case("builder planted: spare never goes to the second trial", S(), "B7", [fr("09:00", 0)], "opus", "planned")
+    case("builder: a finding's mend (A4a-f1) takes its step's builder", S(), "A4a-f1", [fr("09:00", 20)], "fable", "planned")
+    b = case("builder: a slice the guard turns to Opus keeps its attempt's model as Fable (review should-fix 2)", S(), "A4a", [fr("09:30", 88)], "opus", "over its line")
+    out.append(("  ... its attempt is fable", b["attempt"] == "fable", str(b)))
+    # review must-fix 1: a dead build slice writes no session line, so its unclean stop counts as Fable time
+    global _COUNT_UNCLEAN_FABLE
+    ustop = lambda step, run="hb-u": {"run": run, "role": "build", "step": step, "claimed": "2026-12-09T08:00:00+01:00", "found": "2026-12-09T09:44:00+01:00", "lease": "dead"}
+    b = case("builder planted: an unclean Fable build since the newest reading raises PF (40 + 80 minutes x 7 = 49.3)", S(unclean_stops=[ustop("A4a")]), "A4a", [fr("07:50", 40)], "fable")
+    out.append(("  ... PF is 49.3", b["PF"] == 49.3, str(b)))
+    stamp = {"run": "hb-p", "role": "build", "step": "A4a", "claimed": "2026-12-09T08:00:00+01:00", "refreshed": "2026-12-09T08:40:00+01:00", "state": "alive"}
+    pend = pending_unclean(S(), stamp, now)
+    b = case("builder planted: the pending unclean build (the stamp's, not yet recorded) counts to its last refresh (40 + 40 minutes x 7)", with_pending(S(), pend), "A4a", [fr("07:50", 40)], "fable")
+    out.append(("  ... PF is 44.7", b["PF"] == 44.7, str(b)))
+    b = case("builder: an unclean build on a trial step (A2) is not Fable time", S(unclean_stops=[ustop("A2")]), "A4a", [fr("07:50", 40)], "fable")
+    out.append(("  ... PF stays 40", b["PF"] == 40.0, str(b)))
+    b = case("builder: an unclean build whose attempt is recorded as Opus is not Fable time", S({"B7": {"attempt_builder": {"attempt": 1, "builder": "opus"}}}, unclean_stops=[ustop("B7")]), "A4a", [fr("07:50", 40)], "fable")
+    out.append(("  ... PF stays 40", b["PF"] == 40.0, str(b)))
+    _COUNT_UNCLEAN_FABLE = False
+    try:
+        b = choose_builder(S(unclean_stops=[ustop("A4a")]), "A4a", [fr("07:50", 40)], now)
+    finally:
+        _COUNT_UNCLEAN_FABLE = True
+    out.append(("builder planted: with the unclean count turned off, the PF 49.3 case reads 40 (caught)", b["PF"] == 40.0, str(b)))
+    # review should-fix 3: the newest Fable reading kept in STATE.json outlives the 40 rows a firing reads
+    b = case("builder: fable.last_reading stands in when the rows hold no Fable reading (PF 60)", S(fable={"line": 95, "reserve": 15, "f": 7.0, "week_steps": ["A1", "A4a"], "last_reading": {"at": "2026-12-09T09:00+01:00", "percent": 60}}), "A4a", [], "fable")
+    out.append(("  ... PF is 60.0 and f 7 (the kept reading is under 24 hours old)", b["PF"] == 60.0 and b["f"] == 7.0, str(b)))
+    # the projection and f (1.2)
+    b = case("builder planted: no Fable reading at all: PF from 0 at the reset, f 7 raised by half (2 Fable hours: 21)", S(sessions=[fsess("06:00", "08:00")]), "A4a", [], "fable")
+    out.append(("  ... and its PF is 21.0, f 10.5", b["PF"] == 21.0 and b["f"] == 10.5, str(b)))
+    two = [fsess("02:00", "04:00"), fsess("04:00", "06:00")]
+    b = case("builder: one interval measured (5 a Fable hour) gives the higher of it and 7", S(sessions=two[:1]), "A4a", [fr("02:00", 20), fr("04:00", 30)], "fable")
+    out.append(("  ... f is 7", b["f"] == 7.0, str(b)))
+    b = case("builder: two intervals measured (5, then 2) give the newest, 2", S(sessions=two), "A4a", [fr("02:00", 20), fr("04:00", 30), fr("06:00", 34)], "fable")
+    out.append(("  ... f is 2 and PF 34 + 0 hours", b["f"] == 2.0 and b["PF"] == 34.0, str(b)))
+    b = case("builder: a reading only 30 Fable minutes after the last is not an interval (f 7)", S(sessions=[fsess("02:00", "02:30")]), "A4a", [fr("02:00", 20), fr("02:30", 26)], "fable")
+    out.append(("  ... f is 7", b["f"] == 7.0, str(b)))
+    out.append(("builder: a session's builder read from its model text (8 Dec lines)",
+                session_builder({"role": "build", "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort"}) == "fable"
+                and session_builder({"role": "build", "builder_model": "Claude Fable 5.2, maximum effort"}) == "fable"
+                and session_builder({"role": "build", "builder": "opus"}) == "opus" and session_builder({"role": "verify", "model": "Claude Opus 5.5"}) is None, ""))
+    # the plan applied
+    st = {"steps": [{"id": i, "mark": "first"} for i in ("A1", "A2", "A4a", "B7", "C2", "C2c")]}
+    plan = {"steps": [{"id": "A1", "at7": "Fable", "score": 9, "week": 0}, {"id": "A2", "at7": "Opus (trial)", "score": 3, "week": 0},
+                      {"id": "A4a", "at7": "Fable", "score": 10, "week": 0}, {"id": "B7", "at7": "Fable", "score": 6, "week": 2},
+                      {"id": "C2", "at7": "Opus, Fable rescue", "score": 3, "week": 3}, {"id": "C2c", "at7": "Fable", "score": 5, "week": 3}]}
+    apply_plan(plan, st, now)
+    got = {s["id"]: s["builder"] for s in st["steps"]}
+    out.append(("builder: the plan applied (A2 opus trial, B7 and C2c second trial with rescue, C2 opus with rescue; week W1 Fable steps A1 and A4a)",
+                got == {"A1": "fable", "A2": "opus, trial", "A4a": "fable", "B7": "opus, second trial, fable rescue", "C2": "opus, fable rescue",
+                        "C2c": "opus, second trial, fable rescue"} and st["fable"]["week_steps"] == ["A1", "A4a"] and st["fable"]["line"] == 95
+                and st["fable"]["reserve"] == 15 and st["fable"]["week"] == "W1", json.dumps(st)[:300]))
+    # the whole path: a build word with the Fable meter at 94 still prints build, then an Opus builder line
+    tmp = tempfile.mkdtemp(prefix="ledger-hb-builder-")
+    try:
+        here = os.path.abspath(__file__)
+        stp, sta, rws = (os.path.join(tmp, n) for n in ("STATE.json", "STAMP", "rows.json"))
+        json.dump(S({"A2": {"status": "green"}, "A4a": {"slices_left": 3}}), open(stp, "w"))
+        json.dump({"run": "x", "role": "build", "claimed": "2026-12-09T08:20:00+01:00", "refreshed": "2026-12-09T09:30:00+01:00", "state": "stopped"}, open(sta, "w"))
+        json.dump([{"at": "2026-12-09T09:30:00+01:00", "text": "Hourly run. Allowance: 20% at 09:30. Fable: 94% at 09:30."}], open(rws, "w"))
+        r = subprocess.run([sys.executable, here, "--state", stp, "--stamp", sta, "--readings", rws, "--now", now.isoformat()], capture_output=True, text=True)
+        lines = r.stdout.splitlines()
+        bl = [x for x in lines if x.startswith("builder: ")]
+        out.append(("builder planted: the Fable meter at 94 never prints wait: the word is build and the builder line names Opus",
+                    lines[:1] == ["build"] and len(bl) == 1 and bl[0].startswith("builder: opus, Claude Opus 5.5, attempt fable (Fable projected over its line"), r.stdout + r.stderr))
+        r = subprocess.run([sys.executable, here, "--state", stp, "--stamp", sta, "--readings", rws, "--now", now.isoformat(), "--json"], capture_output=True, text=True)
+        j = json.loads(r.stdout)
+        out.append(("builder: the --json output carries the builder", j["word"] == "build" and j["builder"]["builder"] == "opus", r.stdout[:300]))
+        bad_state = S({"A2": {"status": "green"}, "A4a": {"slices_left": 3}})
+        bad_state["fable"]["f"] = "seven"  # planted: a malformed fable block
+        json.dump(bad_state, open(stp, "w"))
+        r = subprocess.run([sys.executable, here, "--state", stp, "--stamp", sta, "--readings", rws, "--now", now.isoformat()], capture_output=True, text=True)
+        lines = r.stdout.splitlines()
+        out.append(("builder planted: an error in the builder line still prints build, with Opus, the safe side",
+                    r.returncode == 0 and lines[:1] == ["build"] and any(x.startswith("builder: opus, Claude Opus 5.5, attempt opus (the builder line failed") for x in lines), r.stdout + r.stderr))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    bad = 0
+    for name, ok, got in out:
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + name + ("" if ok else "\n       " + got[:400]))
     return len(out), bad
 
 
@@ -523,6 +906,17 @@ def main():
     if "--new-state" in a:
         print(json.dumps(new_state(arg("--new-state")), indent=1))
         return 0
+    if "--apply-plan" in a:
+        if not arg("--state"):
+            print("refused: --apply-plan needs --state STATE.json")
+            return 2
+        plan, state = json.load(open(arg("--apply-plan"))), json.load(open(arg("--state")))
+        changed = apply_plan(plan, state, t(arg("--now")) if arg("--now") else dt.datetime.now(ZURICH))
+        with open(arg("--state"), "w") as fh:
+            json.dump(state, fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+        print("applied: %d steps changed; fable block %s, week steps %s" % (len(changed), state["fable"]["week"], ", ".join(state["fable"]["week_steps"]) or "none"))
+        return 0
     now = t(arg("--now")) if arg("--now") else dt.datetime.now(ZURICH)
     repo = arg("--repo") or "."
     try:
@@ -542,12 +936,22 @@ def main():
     word, why, out_rows = decide(state, stamp, readings_from_rows(rows), now)
     pend = pending_unclean(state, stamp, now) if state is not None and stamp is not None else None
     step = focus(word, why, state)
+    builder = None
+    if word == "build":  # after the word: the Fable meter never makes it wait
+        eff = with_pending(state, pend) if pend else state
+        try:
+            builder = choose_builder(eff, step, fable_from_rows(rows), now)
+        except Exception as e:  # never stop the word: Opus, the safe side for his Fable line
+            builder = {"builder": "opus", "model": MODEL["opus"], "attempt": "opus", "why": "the builder line failed (%s: %s); Opus, the safe side" % (type(e).__name__, e),
+                       "PF": None, "f": None, "PF_why": "not worked out"}
     if "--json" in a:
-        print(json.dumps({"word": word, "why": why, "step": step, "unclean": pend, "rows": out_rows}))
+        print(json.dumps({"word": word, "why": why, "step": step, "builder": builder, "unclean": pend, "rows": out_rows}))
     else:
         print(word)
         print("why: " + why)
         print("step: " + step)
+        if builder:
+            print("builder: %s, %s, attempt %s (%s; %s)" % (builder["builder"], builder["model"], builder["attempt"], builder["why"], builder["PF_why"]))
         if pend:
             print("unclean: " + json.dumps(pend))
         for key, text in out_rows:
