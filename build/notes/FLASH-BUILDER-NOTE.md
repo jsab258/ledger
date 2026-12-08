@@ -38,6 +38,12 @@ Nothing here is live. The branch changes tools, a brief and a draft prompt; it d
 - Step 9 gains the flash_cost.py command with --write; the session line's "builder": "flash", "builder_model", "builder_tokens" (fresh input, cache reads, cache writes, output), "builder_ms", "builder_dollars" and "price_window"; the saved output as build/flash/RUN.json. "May touch" adds build/flash/.
 - Test: read only; the commands it gives are the ones flash_cost.py's selftest runs and trial 2 ran. No Flash slice has run under it.
 
+### 3b. harness/handoff.schema.json and handoff_check.py: a Flash builder's hand-off
+
+- What: the hand-off's model list gains "DeepSeek V4.1 Flash". Without it every Flash slice's HANDOFF.json would fail the check at step 6 and be rewritten as paused, whatever the builder did. Failure notes and oracle rulings stay the verifier's, Claude Opus 5.5 only. build.md's Flash paragraph tells the slice brief to name the model.
+- Test: python3 harness/handoff_check.py --selftest, 12 of 12 hold (10 before): a slice hand-off by the Flash builder valid; planted: a failure note naming the Flash model invalid. Run here with jsonschema 4.26.0 in the second account's own venv. harness/README.md still says 10 cases, left so it does not meet pc2/tools-eff's change to the same line; whichever lands second sets the count.
+- These are harness files: STATE.json's harness_frozen says only a verifier amends harness/, with an audit line (BUILD-METHOD 4.12). They land on stage-1-build directly, with that line, never through a step branch.
+
 ### 4. production/lane/advisor/jobs/HEARTBEAT-PROMPT-STAGE1-FLASH.md (draft, for him)
 
 - The full hourly prompt from lane-2026-11 (2685475c7) with two changes: the opening's "No web fetches." gains that the Flash builder's calls to DeepSeek are not the session's fetches, and step 4e allows the claude -p Flash builder beside the subagent. Every changed sentence is listed below the prompt, old and new.
@@ -67,7 +73,7 @@ With cap_week_from set, the cap lapses at the next Monday 13:00 reset and Flash 
 
 - GNU timeout with --kill-after (macOS has no timeout).
 - claude -p through DeepSeek's endpoint, which needs the environment's proxy and its secret; the paths under /home/claude.
-- In selftest_all.sh on this Mac: handoff_check.py checked nothing (jsonschema is not installed; PyPI timed out); cleanup.sh 5 of 6 (its test ages a folder with GNU touch -d); codebase_map.py 4 of 5 (the base build's map, in this sparse checkout without the game code). None of those three files changed here. leak_scan.py 6 of 6 once tools/lane/checkers was in the checkout.
+- In selftest_all.sh on this Mac: handoff_check.py 12 of 12 (jsonschema installed in the venv later in the run); cleanup.sh 5 of 6 (its test ages a folder with GNU touch -d); codebase_map.py 4 of 5 (the base build's map, in this sparse checkout without the game code). None of those three files changed here. leak_scan.py 6 of 6 once tools/lane/checkers was in the checkout.
 
 ## What the advisor checks before landing it under the lease
 
