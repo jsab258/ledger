@@ -82,6 +82,7 @@ import {
 } from './player.js';
 import {
   initTraffic,
+  makeSpareBodies,
   stepTraffic,
   clearTraffic,
   freshTraffic,
@@ -418,7 +419,7 @@ async function boot() {
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
-  hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), soundsAfterStep: { ...TICKLOG.sounds } });
+  hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   hook.door = makeDoor({
     G,
     build: BUILD_ID,
@@ -1177,7 +1178,10 @@ function fixedStep() {
     // the page's work after the step, timed apart and kept in the trace: the frame pays for it, the logic step does not
     const s0 = stopwatch(),
       made = makeHeldSounds();
-    if (made) TICKLOG.noteSounds(stopwatch() - s0, made, G.t);
+    if (made) TICKLOG.noteAfter('sounds', stopwatch() - s0, made, G.t);
+    const b0 = stopwatch(),
+      bodies = makeSpareBodies(); // the next car's body, made ready outside the step (drive.js)
+    if (bodies) TICKLOG.noteAfter('car bodies', stopwatch() - b0, bodies, G.t);
   }
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.

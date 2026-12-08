@@ -33,6 +33,40 @@ const KINDS_ = [
 export function initTraffic(scene) {
   T.scene = scene;
   T.list = [];
+  // a body made ready for each kind of car and for the bus's two blinds, before the first step (see bodyFor)
+  for (const k of KINDS_) WANTED.push([k[0], k[1], {}]);
+  for (const blind of BUS_BLINDS) WANTED.push(['bus', BUS_COLOUR, { blind }]);
+  makeSpareBodies();
+}
+// A body ready for the next car of each kind and colour (8.11.1, TP-06.2; TECH-PLAN 5: what is drawn is the
+// page's work, after the steps). Building a car's picture took 3 to 7 ms of the logic step on the cloud's
+// machine every time a car came into the street. The page now builds one ahead, outside the step: when the
+// traffic is first set up, and again after any step that took one (the shell calls makeSpareBodies and times it
+// apart). A car that comes takes the ready body; only if none is ready is one built in the step, as before.
+// A body is a picture: nothing of the world is in it but its kind's length and width, the same for every body
+// of that kind, so the same seed and keys give the same street whether a body was ready or not.
+const SPARE = new Map(), // kind, colour and blind -> a body not yet on the street
+  WANTED = []; // the kinds whose ready body was taken, or never made
+const BUS_COLOUR = '#1f3f7a',
+  BUS_BLINDS = ['14 STATION', '14 QUAY ST'];
+const spareKey = (kind, color, o) => kind + '|' + color + '|' + ((o && o.blind) || '');
+function bodyFor(kind, color, o) {
+  const key = spareKey(kind, color, o),
+    ready = SPARE.get(key);
+  if (ready) SPARE.delete(key);
+  WANTED.push([kind, color, o]);
+  return ready || buildCar(kind, color, Object.assign({ driver: true }, o));
+}
+export function makeSpareBodies() {
+  let made = 0;
+  while (WANTED.length) {
+    const [kind, color, o] = WANTED.shift(),
+      key = spareKey(kind, color, o);
+    if (SPARE.has(key)) continue;
+    SPARE.set(key, buildCar(kind, color, Object.assign({ driver: true }, o)));
+    made++;
+  }
+  return made;
 }
 // round 6: a lamp post (the column, not a wall bracket) stands in the way of the cab
 const postAt = (x, z, r) => {
@@ -433,7 +467,7 @@ export function exitPoint() {
 // Other people's cars, and the corporation bus.
 function spawn(kind, color, route, o = {}) {
   const pts = ROUTES[route];
-  const car = buildCar(kind, color, Object.assign({ driver: true }, o));
+  const car = bodyFor(kind, color, o);
   T.scene.add(car.g);
   const v = {
     car,
@@ -465,7 +499,7 @@ function spawn(kind, color, route, o = {}) {
   return v;
 }
 export function spawnBusLeaving() {
-  const v = spawn('bus', '#1f3f7a', 'E', { blind: '14 STATION' });
+  const v = spawn('bus', BUS_COLOUR, 'E', { blind: BUS_BLINDS[0] });
   if (v) {
     v.i = 3;
     v.x = -1.9;
@@ -499,7 +533,7 @@ export function stepTraffic(dt) {
   if (T.bus <= 0) {
     T.bus = rnd(TRAFFIC.nextBusAfterRealSecondsAtLeast, TRAFFIC.nextBusAfterRealSecondsAtMost);
     if (h >= TRAFFIC.busesFromHour && h < TRAFFIC.busesUntilHour && !T.list.some((v) => v.bus))
-      spawn('bus', '#1f3f7a', chance(0.5) ? 'E' : 'B', { blind: chance(0.5) ? '14 STATION' : '14 QUAY ST' });
+      spawn('bus', BUS_COLOUR, chance(0.5) ? 'E' : 'B', { blind: chance(0.5) ? BUS_BLINDS[0] : BUS_BLINDS[1] });
   }
   for (let k = T.list.length - 1; k >= 0; k--) {
     const v = T.list[k],

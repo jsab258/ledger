@@ -102,10 +102,11 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   const t = createTickLog(600, ['only part']);
   const laps = new Float64Array(1);
   t.note(SPIKE_AT_MS / 2, 0, laps, 1, 0, 600, '');
-  t.noteSounds(SPIKE_AT_MS * 3, 7, 600.5);
-  t.noteSounds(SPIKE_AT_MS / 4, 1, 601);
-  const s = t.sounds;
-  check('the making of sounds after a step is kept apart from the step: counted, its slowest named, and never in the step\'s own time', s.steps === 2 && s.made === 8 && s.slowSteps === 1 && s.worstMs === SPIKE_AT_MS * 3 && s.worstTick === 1 && s.worstGameMinute === 600.5 && s.worstMade === 7 && t.read().worstMs === SPIKE_AT_MS / 2 && t.slow.steps === 0, s);
+  t.noteAfter('sounds', SPIKE_AT_MS * 3, 7, 600.5);
+  t.noteAfter('sounds', SPIKE_AT_MS / 4, 1, 601);
+  t.noteAfter('car bodies', SPIKE_AT_MS * 2, 1, 602);
+  const s = t.after.sounds;
+  check('the page\'s work after a step is kept apart from the step, by kind: counted, its slowest named, and never in the step\'s own time', s.steps === 2 && s.made === 8 && s.slowSteps === 1 && s.worstMs === SPIKE_AT_MS * 3 && s.worstTick === 1 && s.worstGameMinute === 600.5 && s.worstMade === 7 && t.after['car bodies'].made === 1 && t.after['car bodies'].worstMs === SPIKE_AT_MS * 2 && t.read().worstMs === SPIKE_AT_MS / 2 && t.slow.steps === 0, t.after);
   // the stand-in sound context: every part made is counted, and a started source is a sound really made
   const made = { osc: 0, started: 0, order: [] };
   const param = () => ({ value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {}, linearRampToValueAtTime() {}, setTargetAtTime() {}, cancelScheduledValues() {} });

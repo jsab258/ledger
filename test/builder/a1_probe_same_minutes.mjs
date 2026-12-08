@@ -7,7 +7,10 @@
 // one reading only did nothing the others did not do, so its time was a pause (the machine's, or the browser
 // clearing its memory), falling on whatever ran. AT_MS is the line counted from (4 for the logic step's budget).
 // The game minute of a logic step is read at its end, so with the wait key held one step covers a tenth of a
-// minute; readings are matched to that tenth. Not a driver and not an oracle: it reads printed timings only.
+// minute; readings are matched to that tenth. A step counts as slow from AT_MS up, so the same work can show in
+// one reading at 4.5 ms and miss the line in the other at 3.5: read the parts named before calling a step a pause
+// (the traffic's steps of B-032 fell at the same minutes in both readings, some over the line and some under).
+// Not a driver and not an oracle: it reads printed timings only.
 import fs from 'node:fs';
 const [atArg, ...files] = process.argv.slice(2);
 const at = Number(atArg);
@@ -20,7 +23,7 @@ const readings = files.map((f) => {
   if (!line) throw new Error('no reading in ' + f);
   const j = JSON.parse(line);
   if (!Array.isArray(j.slowAll)) throw new Error(f + ' has no slowAll list: make it with the present a1_probe_spikes.mjs');
-  return { file: f.split('/').pop(), seed: j.seed, wait: j.wait, settle: j.settle, p999: j.window.p999, over4: j.window.stepsAt4msOrMore, keptAll: j.slowAll.length < 64 || j.slowAll[j.slowAll.length - 1][1] < at, slow: j.slowAll.filter((q) => q[1] >= at) };
+  return { file: f.split('/').pop(), seed: j.seed, wait: j.wait, settle: j.settle, p999: j.window.p999, over4: j.window.stepsAt4msOrMore, keptAll: j.slowAll.length >= j.trace.slowSteps || (j.slowAll.length > 0 && j.slowAll[j.slowAll.length - 1][1] < at), slow: j.slowAll.filter((q) => q[1] >= at) };
 });
 const same = readings.every((r) => r.seed === readings[0].seed && r.wait === readings[0].wait && r.settle === readings[0].settle);
 const key = (q) => (Math.round(q[0] * 10) / 10).toFixed(1);
