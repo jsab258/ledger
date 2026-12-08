@@ -1,5 +1,6 @@
 // Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 9.13.3 (the shell: the fixed step and its stopwatch, TP-01's trace of
-// spikes by the part of the step that took the time, TP-06.1's frame log read by the frame loop, FAULTS on screen).
+// spikes by the part of the step that took the time, TP-06.1's frame log read by the frame loop, FAULTS on screen;
+// TP-02.4 for A2: the readers that only show a system's event, kept out of src/game/).
 // LEDGER: a week on Quay Street. Boot, the frame loop, menus.
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
