@@ -79,3 +79,23 @@ production/lane/build-plan/D25-DATA-1.md lists what was chosen and what the advi
 - Juris's line set, owed for stage 3.
 
 What needs him from this run: nothing new beyond the advisor's checks in TOOLS-B4-NOTE.md and D25-DATA-1.md. All three jobs F, G and H are done, so the allowance did not run out before the end.
+
+## Fifth run
+
+ACCT2-NIGHT-5, 8 December 2026. Job M first, then the NIGHT-4 jobs (their paragraphs are under "Fourth run", as NIGHT-4 asks).
+
+### Job M: the Flash builder (pc2/flash-builder, from stage-1-build 2b0984cb5)
+
+The build can now be told to build with DeepSeek V4.1 Flash, his pick A of 20:33. Nothing is live: the branch changes tools, a brief and a draft prompt, not STATE.json, and without a "flash" block in STATE.json the heartbeat behaves as before.
+
+- heartbeat.py: the builder: line can name Flash. A step not yet green gets Flash for its first attempt, from A4a on; A3 and the trial steps keep their builder. After one failed Flash attempt the next goes to the Fable plan's builder under the Fable guard. The weekly cap comes only from his words; when the week's spend plus one slice would pass it, Claude builds and the line says so. Selftests: 117 of 117 hold, 25 of them for Flash, with planted bad cases.
+- tools/lane/build/flash_cost.py (new): splits a slice's tokens into fresh input, cache reads, cache writes and output, prices them at DeepSeek's own prices (read 8 Dec 2026, peak and off-peak), and adds the dollars to the week's total. It never uses the dollar figure Claude Code prints. Selftests: 13 of 13 hold.
+- build/briefs/build.md: on Flash, the builder is the claude -p command from trial 2, pointed at DeepSeek with its variables set for that command only, under a timeout inside the slice; same slice brief, hand-off and checks after. The output is saved as build/flash/RUN.json and the session line logs the tokens, the dollars and the price window.
+- production/lane/advisor/jobs/HEARTBEAT-PROMPT-STAGE1-FLASH.md: the full hourly prompt with two changes (step 4e allows the Flash command beside the subagent; the web-fetch rule says the builder's DeepSeek calls are not the session's fetches), and every changed sentence, old and new. It is on pc2/flash-builder only. The advisor shows it to him in full before anything changes.
+- build/notes/FLASH-BUILDER-NOTE.md: each change and its test, the flash block to add to STATE.json, what runs only on Linux, and what the advisor checks before landing it under the lease.
+
+What needs him:
+- The cap's words. The brief says US$15 a week from his trial budget, but his own words for a weekly US$15 are not in the repository (only the advisor's line of 20:45, and his "about US$5 to 15" for the trial, once). The heartbeat refuses Flash until his sentence is quoted in the block.
+- His yes to the prompt in full before the hourly task changes.
+
+What the advisor checks: that the hourly task runs where claude -p reaches DeepSeek and can push (the runner checked at 12:55 could not push); a merge with pc2/tools-b4, which also changes heartbeat.py; selftest_all.sh on the build machine; one Flash slice by hand on a copy. On this Mac, handoff_check (no jsonschema), cleanup.sh's GNU touch case and codebase_map's base-build case could not hold; none of those files changed.
