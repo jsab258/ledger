@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "brief_version": 1,
+ "made": "2026-12-08T08:09:59+01:00",
+ "by": "his PC (Pocket)",
+ "files": [
+  {
+   "id": "s1.stf.goods.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.goods.sheila_dunn.01.wav",
+   "bytes": 179564,
+   "length_s": 3.74,
+   "sha256": "ff34b9a5073a1476fe92fd4e7d94ac58048450156f35faea500e3cea67ee7029",
+   "watermark": 1.0,
+   "rms_db": -26.6
+  }
+ ],
+ "held": []
+}
