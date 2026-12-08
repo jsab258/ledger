@@ -6,7 +6,7 @@
 // drains tickMs; TP-01's trace of spikes keeps a slow step with its parts; TP-06.1's and TP-06.6's budget rows
 // judge each reading against its own data row.
 import { install } from '../../harness/clock.mjs';
-import { CLOCK_OPTIONS, STEP_SECONDS, chance, clock, clockState, restoreClock, minuteOfTick, tickOfMinute, TICKS_PER_GAME_MINUTE } from '../../src/game/time.js';
+import { CLOCK_OPTIONS, STEP_SECONDS, START_GAME_MINUTE, chance, clock, clockState, restoreClock, tickOfMinute, TICKS_PER_GAME_MINUTE } from '../../src/game/time.js';
 import { createBank, createJobQueue, createTickLog, createPassTimes, MAX_STEPS_A_FRAME, worldStepsFor, FAST_STEPS_CAP, budgetRows, SPIKE_AT_MS, SPIKE_KEEP, LOGIC_P999_MS, TOWN_STEP_MAX_MS, FRAME_MEDIAN_MS, FRAME_WORST_MS, FRAME_NEVER_OVER_MS } from '../../src/game/step.js';
 
 const results = [];
@@ -24,7 +24,8 @@ check('a one-second frame owes at most ' + MAX_STEPS_A_FRAME + ' steps, and the 
 const c = clock(); const m0 = c.gameMinutes, r0 = c.realSeconds;
 for (let i = 0; i < 7200; i++) c.step();
 check('7,200 steps are 120 real seconds and 60 game minutes', Math.abs(c.realSeconds - r0 - 120) < 1e-6 && Math.abs(c.gameMinutes - m0 - 60) < 1e-6 && TICKS_PER_GAME_MINUTE === 120 && Math.abs(STEP_SECONDS - 1 / 60) < 1e-12, [c.realSeconds - r0, c.gameMinutes - m0]);
-check('a game minute and its tick agree both ways', tickOfMinute(minuteOfTick(14040)) === 14040, null);
+// the minute a tick stands for is worked out here from the data's own figures (the game itself never asks it)
+check('a game minute and its tick agree both ways', tickOfMinute(START_GAME_MINUTE + 14040 / TICKS_PER_GAME_MINUTE) === 14040 && tickOfMinute(START_GAME_MINUTE) === 0, null);
 // 4. the job queue: the result lands at the due tick, with a slow and a fast stopwatch alike
 const run = (msAPiece) => {
   let now = 0; const world = []; const q = createJobQueue(() => now);
