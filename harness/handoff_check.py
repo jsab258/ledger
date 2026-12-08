@@ -6,6 +6,8 @@
   python harness/handoff_check.py --selftest           a clean slice hand-off, a clean failure note and planted faults
 Run it from the build branch's own files (the session's trusted copy), never from the builder's working copy.
 Exit codes: 0 valid; 1 invalid (each error printed); 3 nothing checked (no file, or no jsonschema module).
+A slice hand-off with no working_note (EFFICIENCY-1 change 3) is still valid, so hand-offs written before the note
+existed still pass; it prints "NOTE: no working note" and build.md step 6 has the session write one.
 """
 import copy, json, os, sys
 
@@ -21,6 +23,13 @@ def validator():
     schema = json.load(open(SCHEMA, encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(schema)
     return jsonschema.Draft202012Validator(schema)
+
+
+def note_warning(doc):
+    """A line when a slice hand-off has no working note, else None (a warning, never an error)."""
+    if isinstance(doc, dict) and doc.get("kind") == "slice" and "working_note" not in doc:
+        return "NOTE: no working note: the next slice's brief falls back to next_action and files_touched"
+    return None
 
 
 def check(doc, v, step=None):
@@ -65,6 +74,13 @@ def selftest():
     no_lens = copy.deepcopy(CLEAN_SLICE)
     del no_lens["open_items"]["player_moments"]
     fable_note = dict(copy.deepcopy(CLEAN_NOTE), model="Claude Fable 5.2")
+    WN = {"built": ["the fixed step and its job queue"], "next": ["move the path search into the job queue"],
+          "files": ["src/game/step.js: the step and queue"], "tests_ran": [{"test": "test/oracles/A1/run.mjs --only O2", "result": "fail, p99.9 5.1 ms"}]}
+    with_note = dict(copy.deepcopy(CLEAN_SLICE), working_note=WN)
+    note_no_next = dict(copy.deepcopy(CLEAN_SLICE), working_note={k: v_ for k, v_ in WN.items() if k != "next"})
+    note_long = dict(copy.deepcopy(CLEAN_SLICE), working_note=dict(WN, built=["x" * 401]))
+    note_many = dict(copy.deepcopy(CLEAN_SLICE), working_note=dict(WN, next=["step %d" % i for i in range(13)]))
+    note_extra = dict(copy.deepcopy(CLEAN_SLICE), working_note=dict(WN, transcript="the whole context pasted"))
     note_no_screen = copy.deepcopy(CLEAN_NOTE)
     del note_no_screen["screenshot"]
     cases = [
@@ -78,6 +94,11 @@ def selftest():
         ("planted: a failure note by the builder's model", fable_note, None, False),
         ("planted: a failure note with no screenshot field", note_no_screen, None, False),
         ("planted: another step's hand-off on this branch", CLEAN_SLICE, "A2", False),
+        ("clean: a slice's hand-off with its working note", with_note, None, True),
+        ("planted: a working note with nothing next", note_no_next, None, False),
+        ("planted: a working note line over 400 characters", note_long, None, False),
+        ("planted: a working note of 13 next lines (short on purpose)", note_many, None, False),
+        ("planted: a working note with a field the schema does not name", note_extra, None, False),
     ]
     bad = 0
     for name, doc, step, want in cases:
@@ -85,7 +106,14 @@ def selftest():
         ok = (not errs) == want
         bad += not ok
         print(("ok   " if ok else "FAIL ") + name + ("" if ok else " (errors: %s)" % errs[:3]))
-    print("%d of %d hold" % (len(cases) - bad, len(cases)))
+    warn = [("a slice with no note is warned of", note_warning(CLEAN_SLICE) is not None),
+            ("a slice with its note is not", note_warning(with_note) is None),
+            ("a failure note is not (it has no working note)", note_warning(CLEAN_NOTE) is None)]
+    for name, ok in warn:
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + "note warning: " + name)
+    n = len(cases) + len(warn)
+    print("%d of %d hold" % (n - bad, n))
     return 1 if bad else 0
 
 
@@ -112,6 +140,8 @@ def main():
         print("INVALID: " + e)
     if not errs:
         print("VALID: %s, %s, attempt %s" % (doc.get("kind"), doc.get("step"), doc.get("attempt")))
+        if note_warning(doc):
+            print(note_warning(doc))
     return 1 if errs else 0
 
 

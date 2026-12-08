@@ -54,7 +54,9 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
 - handoff.schema.json and handoff_check.py: build/HANDOFF.json in its three kinds (the builder's slice hand-off with
   the lens card's open items, the verifier's failure note, the verifier's oracle ruling), checked at every slice's
   end and in every verification (4.2, 4.5 point 7); --step STEP names the branch's step. Run it from the build
-  branch's own files, never the builder's copy. python harness/handoff_check.py --selftest (10 cases).
+  branch's own files, never the builder's copy. A slice hand-off may carry the builder's short working_note (what
+  is built, what is next, which files matter, which tests ran; EFFICIENCY-1 change 3); without one it is still valid
+  and the check prints a NOTE line. python harness/handoff_check.py --selftest (18 cases).
 - hooks/pre-commit: the builder's hook, the read-only guard then tools/lane/build/commit_guard.sh (files over
   500 KB, images outside build/FINISH/ and build/diag/; bash tools/lane/build/commit_guard.sh --selftest).
 - whitelist-base.json (make_base_whitelist.mjs): the base build's own rooms, homes and edges, in the prototype's
