@@ -1,4 +1,5 @@
 // Sound made in the page: rain, the river, gulls, a ship's horn far off, the office radio, footsteps that carry at night, a sparse score.
+// Also holds, for 8.11.1 and TP-06.2 (TP-05): a sound asked for inside a logic step is made when the step has ended (holdSounds, makeHeldSounds).
 import { G } from './state.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';

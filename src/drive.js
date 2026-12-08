@@ -1,4 +1,5 @@
 // Arcade driving and light traffic. Britain drives on the left.
+// Also holds, for 8.11.1 and TP-06.2 (TP-05): the next car's body is made ready outside the logic step (bodyFor, makeSpareBodies).
 import { G, hour } from './state.js';
 import { hyp, clamp, rnd, pick, chance, angDiff } from './util.js';
 import { blocked, ROUTES, BUS_STOPS, POSTS, whatBlocks , ROADS } from './map.js';
@@ -54,7 +55,7 @@ function bodyFor(kind, color, o) {
   const key = spareKey(kind, color, o),
     ready = SPARE.get(key);
   if (ready) SPARE.delete(key);
-  WANTED.push([kind, color, o]);
+  if (!WANTED.some((w) => spareKey(w[0], w[1], w[2]) === key)) WANTED.push([kind, color, o]); // one asking a kind: never more waiting than there are kinds
   return ready || buildCar(kind, color, Object.assign({ driver: true }, o));
 }
 export function makeSpareBodies() {

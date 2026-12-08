@@ -2,35 +2,31 @@
  "kind": "slice",
  "step": "A1",
  "attempt": 2,
- "slice": 1,
- "run": "hb-20261208-0444-build",
+ "slice": 2,
+ "run": "hb-20261208-0544-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-08T05:17+01:00",
+ "written": "2026-12-08T06:15+01:00",
  "status": "paused",
  "what_changed": [
-  "No real build was made in this slice: there is no ready-made start in this session (no compiled town, no art, no pinned packages) and nothing was fetched. Nothing below is a reading of the game. Every reading in play is of a scratch page WITHOUT the real town, which says so in FAULTS and can never pass as the game; it was made outside the repository with this machine's own bundler (the same version as the pinned one) and the repository's own copy of the drawing library, with thirteen grey stand-in pictures so the oracles' page server would not stop. Nothing of it is committed.",
-  "Homes named for TP-01 and TP-06.1 (the failure note's next action), each with code behind the name. First lines of src/game/step.js and src/main.js now carry both ids.",
-  "TP-01, the trace of spikes (B-028): the tick log now keeps a trace. The shell laps its own stopwatch after each part of a logic step (the job queue, the page's own work, the once-a-second work, Frank's own step, people and the clock, the story, the systems with the town in them, fights, traffic, the autosave, the camera). Every step at or over 1 ms (data row tech.spike_trace_at_ms) is counted by the part that took the most of it; the latest 64 and the slowest 64 (tech.spike_trace_keep_steps) are kept whole with the game minute, the town step's share, how many world steps the logic step ran, the slowest of those, and the slowest minute, hourly or daily pass of one system (src/game/core.js times those passes with the shell's stopwatch; the every-step pass is not timed). The page gives it as LEDGER.spikes(). Timings only: no outcome reads them and none is saved.",
-  "TP-06.1, the frame's budget rows (B-028): one function reads each budget against its own data row (the frame's median, 99.9th percentile and slowest frame against 16.7, 25 and 33.3 ms; the logic step's median and 99.9th percentile against 1 and 4 ms; the town step's worst over the same ticks against 2 ms). A row with fewer than 600 ticks behind it is not judged and never passed. The page gives them as LEDGER.budgets(). perf() through the door is unchanged, and the monitors' two paths (tick_ms, town_ms) are unchanged.",
-  "The game's side of the amended O2 (the ruling of hb-20261208-0244-verify), read on the scratch page with a new probe, test/builder/a1_probe_spikes.mjs, on both seeds: launch; one Enter through the door starts the new game and the ferry shot (control() then says a cut scene runs, input does not move Frank); one Escape ends the shot and control() says input moves Frank at once, with no tick between (with the shot left to run, control comes by ticks alone after 1,200 single ticks, its 20 seconds); then 6,000 single steps at walking pace. The town step's time was a number on every one of the 6,000 ticks (none missing), 6,000 tick times were logged, perf() gave the same 99.9th percentile as the tick times and the harness's own clock said not under-reported. NOT read, because it needs the compiled town: that the town is stepped on its hourly call (a reading above 0) and that its worst is at most 2 ms. On the scratch page the town step reads 0 on every tick, as it must with no town.",
-  "The amended O2's window as a proxy (scratch page, no town, the cloud's machine, alone): seed 1990, twice: the logic step's median 0.2 ms, 99th 0.8 and 0.9, 99.9th percentile 3.0 ms both times, worst 12.3 and 8.8 ms, 2 steps at 4 ms or more each time; seed 20261207: median 0.3 ms, 99.9th percentile 2.6 ms, worst 8.5 ms, 1 step at 4 ms or more. The trace names them: the first step of play is the slowest every time (8.5 to 12.3 ms, every part slow at once: the page's code running for the first time); the hour's step at 16:00 took 3.4 to 4.0 ms, 2.8 to 3.2 ms of it the systems' hourly passes; one autosave took 2.7 ms. The step with the camera's first run, during the ferry shot and before the window, took 5.6 and 5.8 ms.",
-  "The wait key (B-019, the audit's leaning), read the same way with the key held for the 6,000 steps (scratch page, seed 1990, twice): the logic step's median 0.6 and 0.7 ms, 99.9th percentile 4.4 and 4.5 ms, worst 12.4 and 15.3 ms, 10 and 11 steps at 4 ms or more. The trace of the second reading: seven of the eleven fell in the first 53 steps (first runs of the page's code, twelve world steps at a time); three were one system's pass (the Ledger system's hourly pass at 18:00 and 19:00, 2.0 and 3.0 ms: the chapel bell, a sound made for each stroke inside the step; the rivals' minute pass at 22:00, 3.2 ms); one was a plain sum. So B-019's words that the slow steps are the machine's pauses alone do not hold on this page: some are named work (B-029). A last reading with the first 600 steps of play taken at walking pace before the window (the probe's settle=600), then the wait key held for 6,000 steps: median 0.6 ms, 99.9th percentile 3.5 ms, worst 5.3 ms, 3 steps at 4 ms or more: inside the line once the first runs are out of the window (one reading, B-030). The cap stays at 12: these are readings without the town, and no number was guessed.",
-  "A restore of a hand-over save made at the title now gives the same record back (attempt 1's open finding). src/main.js loadWeek put the story's and the shell's counters back only for a save in play; it now does so for the title too, and the view with them (where the camera looked, how his feet carried him), which the same probe showed was the next difference. Read on the scratch page with test/builder/a1_probe_scene_load.mjs (seed 1990, at=1: a title save restored while the ferry shot ran): with the counters put back the record still differed from its twin's, at the view; with the view put back too the page is clean after the load and the record is the same as the twin's, no difference.",
-  "A builder's helper, test/builder/a1_scratch_page.mjs, makes such a scratch page in one command (node test/builder/a1_scratch_page.mjs OUT_DIR /opt/npm-tools/node_modules): the same entry and options as build.mjs --scratch-no-town, an empty town, the mark that makes the page say it is not the game, and an empty file standing in for each art file so the oracles' page server keeps serving. It refuses to write inside the repository. Tried: the page it makes starts and the probe runs on it.",
-  "A save from before the real town now opens its town on the page's one compiled code, as every other town does (B-027's leftover; src/game/town.js). Not read: it needs the compiled town.",
-  "What stops the world about 17 game hours after a new game (attempt 1 read the stop and not the cause): a new probe, test/builder/a1_probe_stop.mjs, prints the pause's own reason. On the scratch page (seed 1990, the wait key held) the one pause seen fell at 09:00 on Tuesday, 17.4 game hours after the new game, and its reason reads 'dead on his feet: to bed' (the start's own scene: Frank, awake too long, is put to bed and time is passed to the morning). Without the town the world then went on: 30 game hours passed with no stop. On the real build attempt 1 read it stopped for good; why is still to be read there.",
-  "Checks run in this slice, on this slice's last code. O5, the determinism lint, twice: pass, 0 in 119 simulation files (with this machine's own parser, version 8.18.0 where the pin is 8.19.0: the repository's copy of the parser has no program files, so the lint cannot run on its default path here). O8, the layers, twice: pass, 119 files, none calling upward. node test/builder/a1_fixed_step.mjs: 19 checks pass (10 of them new: the trace and the budget rows). node test/builder/a1_save_migration.mjs: all 23 cases hold. python3 harness/data_validator.py --data data: 0 failures. The read-only guard and the commit guard: clean at each commit. The play oracles run on the scratch page as plumbing checks only, never as passes of the game: O4 held on both seeds (each hour 7,200 ticks, 120 real seconds, 60 game minutes); O2 as written, at the title, held (99.9th percentile 2.1 and 1.9 ms, perf() 1.7 and 1.9 ms, not under-reported, the town step 0 with no town); O7 held on both seeds (the same record, 12 readings); O3: on both seeds the two weeks gave the same record (the same digest twice a seed), the world moved and the save was made, and it failed only as a scratch page must, on the page's own notice in FAULTS at every reading and the empty town's page error; O6 failed the same way (FAULTS not empty at the start; the planted fault was shown); O1 has nothing to check. These say the plumbing still holds with this slice's changes; none is a pass of the game."
+  "No real build was made in this slice either: the session's toolchain fetch was refused again, there is no ready-made start (no compiled town, no art, no pinned packages) and nothing was fetched. Nothing below is a reading of the game. Every reading in play is of a scratch page WITHOUT the real town, made outside the repository by test/builder/a1_scratch_page.mjs with this machine's own bundler; it says in FAULTS that it is not the game and can never pass as it. Nothing of it is committed. So the step is still not ready to verify: O1, O2, O3, O4, O6 and O7 have not been run on the game since attempt 1.",
+  "What the slice did instead (the last hand-off's fallback): mended, on the scratch page, two costs that sit inside the logic step on any build, and made the trace say more. Both mends move the page's own work out of the logic step to the end of the same step, timed apart and kept in the trace; neither changes anything in the world.",
+  "Sounds are made after the step (B-031). The chapel bell made one tone for each stroke inside the Ledger system's hourly pass: read again here on the hand-over code, 4.1 ms at 17:00 and 4.4 ms at 20:00 while waiting, each alone over the 4 ms line (five and eight strokes; measured apart after the change, a tone takes about a third of a millisecond). Now any sound asked for inside a logic step (bell, doors, footsteps, voices, the radio) is made by the page when that step has ended, in the order asked; the asking is kept in the mix's record at once, as before, so what is heard and when are unchanged; a sound asked for outside a step is made at once; a making that fails goes to FAULTS. After the change no hourly pass of the Ledger system is among the slow steps kept in four waiting readings; the bell's five hours read 9.2 to 11.7 ms in all after their steps (30 tones, the slowest 2.3 to 3.7 ms). At walking pace the hour's step at 16:00 (3.4 to 4.0 ms in slice 1) read 2.1 ms or less and 2.5 ms.",
+  "A ready body for the next car (B-032). The trace and a comparison of two readings of one seed showed that each time a car or the bus came, its picture was built inside the logic step by the traffic's own step: 3.0 to 7.3 ms each, at the same game minutes in both readings (937.6, 938.1, 941.5, 946.0, 987.3, 990.8, 1065.8, 1332.6), so the world's work and not pauses. At walking pace two of the five steps at 4 ms or more in the amended O2's window were car bodies (4.9 and 4.1 ms), and a car comes every 5 to 14 seconds by day. Now the page keeps one body built ahead for each kind and colour of car and the bus's two blinds (all of them before the first step, a new one after any step that took one, outside the step); a car that comes takes it; if none is ready one is built in the step as before. No number added. After the change, four readings at walking pace on two seeds: no traffic step at 4 ms or more in three of them and one in the fourth (4.3 ms at game minute 978.7, a minute that was not slow in the other reading of that seed: by that sign a pause, not a body), with 10 or 11 bodies made after their steps each time (12.7 to 20.5 ms in all, the slowest 5.4 ms); while waiting (seed 1990) 3 traffic steps at 4 ms or more where there were 10 and 11 (65 bodies made after their steps, 87.6 ms in all, slowest 3.0 ms). The street's logic still reads a car's facing and size off its picture, which is why the body is made ahead and not later (see the cannots).",
+  "The trace says more (TP-01; B-033). Its part 'people and the clock' is now three: the clock, the weather and people's steps and paths; what people see; gossip and fading memories (a lap handed down from the shell, as the systems' passes have; src/clock.js reads no machine clock). LEDGER.spikes() now gives the page's work after the step by kind (afterStep). The spikes probe prints every slow step the trace kept, and a new probe, test/builder/a1_probe_same_minutes.mjs, compares two readings of one seed and the same keys by game minute: work the world does is slow at the same minute in both; a pause is not.",
+  "The amended O2's window as a proxy, after both mends (scratch page, no town, the cloud's machine, alone, 6,000 single steps at walking pace after one Enter and one Escape). Seed 1990, first reading: median 0.3 ms, 99th 1.3, 99.9th percentile 3.7 ms, worst 95.4 ms, 6 steps at 4 ms or more (0 of them traffic), perf() 3.7 ms, not under-reported, the time of the town step a number on all 6000 ticks (0 each time: no town in the page); 10 car bodies made after their steps (18.0 ms in all, the slowest 3.2 ms). Seed 1990, second reading: median 0.3 ms, 99th 0.9, 99.9th percentile 3.3 ms, worst 13.2 ms, 3 steps at 4 ms or more (0 of them traffic), perf() 3.3 ms, not under-reported, the time of the town step a number on all 6000 ticks (0 each time: no town in the page); 10 car bodies made after their steps (13.5 ms in all, the slowest 2.0 ms). Seed 20261207: median 0.3 ms, 99th 0.9, 99.9th percentile 2.7 ms, worst 9.5 ms, 2 steps at 4 ms or more (0 of them traffic), perf() 2.7 ms, not under-reported, the time of the town step a number on all 6000 ticks (0 each time: no town in the page); 11 car bodies made after their steps (20.5 ms in all, the slowest 5.4 ms). Seed 20261207 again, on the slice's last code: median 0.3 ms, 99th 0.8, 99.9th percentile 3.5 ms, worst 8.8 ms, 5 steps at 4 ms or more (1 of them traffic), perf() 3.5 ms, not under-reported, the time of the town step a number on all 6000 ticks (0 each time: no town in the page); 11 car bodies made after their steps (12.7 ms in all, the slowest 2.3 ms). Before the ready bodies, with the sounds already out (seed 1990, one reading): median 0.3 ms, 99.9th percentile 3.1 ms, worst 9.5 ms, 5 steps at 4 ms or more, two of them car bodies. The first reading after the mends holds one stall of 95.4 ms under 'what people see' that no other reading has: the machine's. Apart from the first step of play, the slow steps of the walking readings fall at different game minutes each time.",
+  "Waiting (the wait key held for the 6,000 steps, seed 1990, same page and machine), for B-019's audit. This session's machine read slower than slice 1's, so compare only inside this session. The hand-over code: median 0.9 ms, 99.9th percentile 6.4 ms, 39 steps at 4 ms or more. With the sounds out: 6.8, 6.1 and 7.6 ms (30, 26 and 39 steps). With the ready bodies too: 5.5 ms, worst 12.2 ms, 25 steps at 4 ms or more (median 0.9 ms), and on the slice's last code 5.1 ms, worst 24.1 ms (the first step of play), 12 steps (median 0.8 ms). Those two compared by game minute: only the first step of play is slow in both, the other 36 slow steps fell at minutes not slow in the other reading, and the traffic's slow steps, which before the ready bodies fell at the same eight minutes in both readings, now share none (B-034). So waiting at the cap of 12 is still over the 4 ms line here. The two readings after both mends (5.5 and 5.1 ms) are below all four before them (6.1 to 7.6 ms), but two runs of the same code differed by 1.5 ms, so that is a sign and no more; what is shown is that the named work has left the step. Before the ready bodies, of the 68 slow steps kept in the two readings of the same code, 5 game minutes were slow in both (the first step of play, one car body, and three under a different part each time); 58 steps fell at minutes that were not slow in the other reading (the systems, traffic, people's steps, what people see, the story, Frank's own step, each in its turn). One step read 8.0 ms under the job queue with no job in it. That is the picture of pauses, though the same work can show at 4.5 ms in one reading and 3.5 in the other, so it is not proof. The cap stays at 12 and no number was guessed.",
+  "The autosave, named by the trace (3.8 ms of one step in one walking reading), was measured apart on the scratch page and left alone: making the save's text (49,570 characters) took 0.5 to 2.3 ms, once 4.8 ms, in twelve tries; storing it 0.1 to 0.2 ms after a first 1.1 ms. The cost is the text, which has to be the world at one step, so it cannot be put after the step as the sounds were.",
+  "Checks on this slice's last code (after the last change to src/, a small one: the list of bodies asked for is bounded and three files name their ids in their first lines). O5, the determinism lint: pass (with this machine's own parser, as in slice 1). O8, the layers: pass. node test/builder/a1_fixed_step.mjs: 23 checks pass (four new: the page's work after a step is kept apart by kind; a sound is made at once outside a step, held inside one, and every held sound is really made at the step's end, none dropped, read with a stand-in for the browser's sound context). node test/builder/a1_save_migration.mjs: all 23 cases hold. On the scratch page, as plumbing checks only and never passes of the game: O7 passes on both seeds (the same record after a restore); O4 passes on both seeds (7,200 ticks, 120 real seconds, 60 game minutes, twice); O6 fails only as a scratch page must (FAULTS not empty at the start, the page's own notice; the planted fault was shown). The read-only guard and the commit guard: clean at each commit. python3 harness/data_validator.py --data data: 0 failures (no data row changed in this slice). NOT run in this slice: O3 on any page (a week twice on two seeds takes longer than the slice had left), and O2 as written on the scratch page (the probe read the amended O2's window instead)."
  ],
  "files_touched": [
-  "src/main.js",
+  "src/audio.js",
+  "src/clock.js",
+  "src/drive.js",
   "src/game/step.js",
-  "src/game/core.js",
-  "src/game/town.js",
-  "data/tune.json",
+  "src/main.js",
   "test/builder/a1_fixed_step.mjs",
   "test/builder/a1_probe_spikes.mjs",
-  "test/builder/a1_probe_stop.mjs",
-  "test/builder/a1_scratch_page.mjs",
+  "test/builder/a1_probe_same_minutes.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -38,27 +34,27 @@
  "failing_oracles": [
   {
    "oracle": "O1",
-   "last_error": "not run: no ready-made start in this session to check against its hashes"
+   "last_error": "not run: no ready-made start in this session to check against its hashes (ready_start.py check: NOTHING CHECKED)"
   },
   {
    "oracle": "O2",
-   "last_error": "not run on the game in this slice: no compiled town (no ready-made start in this session, and the session may not fetch the toolchain). Ruled amend by hb-20261208-0244-verify, the amendment not yet committed; the game's side of the amended reading (Enter, Escape, control, the town step read on every tick, perf) was checked on a scratch page, the town's hourly call could not be"
+   "last_error": "not run on the game in this slice: no compiled town (no ready-made start, and the session may not fetch the toolchain). Ruled amend by hb-20261208-0244-verify, the amendment not yet committed; its path by keys and its readings were checked on a scratch page only, and the town's hourly call could not be"
   },
   {
    "oracle": "O3",
-   "last_error": "not run on the game in this slice: no compiled town (no ready-made start in this session, and the session may not fetch the toolchain)"
+   "last_error": "not run on the game in this slice: no compiled town. Not run on the scratch page either in this slice (slice 1 ran it there on the code before this slice)"
   },
   {
    "oracle": "O4",
-   "last_error": "not run on the game in this slice: no compiled town (no ready-made start in this session, and the session may not fetch the toolchain)"
+   "last_error": "not run on the game in this slice: no compiled town (no ready-made start, and the session may not fetch the toolchain)"
   },
   {
    "oracle": "O6",
-   "last_error": "not run on the game in this slice: no compiled town (no ready-made start in this session, and the session may not fetch the toolchain)"
+   "last_error": "not run on the game in this slice: no compiled town (no ready-made start, and the session may not fetch the toolchain)"
   },
   {
    "oracle": "O7",
-   "last_error": "not run on the game in this slice: no compiled town (no ready-made start in this session, and the session may not fetch the toolchain)"
+   "last_error": "not run on the game in this slice: no compiled town. On the scratch page it passes on both seeds with this slice's code, which is plumbing only"
   }
  ],
  "open_items": {
@@ -71,12 +67,25 @@
    "A player who leaves the game at the title for a long time (carried): the street runs on behind the title and the clock with it.",
    "A player who closes the tab during a save (carried): 8.11.3's never losing the last good save is not touched in A1.",
    "A mouse press through the door, a pad at the end screen and in the files box, a pad button to skip the ferry shot (carried).",
-   "A camera on a screen faster than 60 a second (carried): figures and camera are not yet placed between two steps by the leftover share (TECH-PLAN 5)."
+   "A camera on a screen faster than 60 a second (carried): figures and camera are not yet placed between two steps by the leftover share (TECH-PLAN 5).",
+   "Two cars of one kind and colour coming within one step of each other (seen in no reading): the second finds no ready body and is built in the step as before. How many ready bodies a kind should have is not designed; one was taken as the smallest."
   ],
   "cannots": [
    {
-    "what": "Cannot build the real game in this slice: no ready-made start (no compiled town, no art, no pinned packages) and the session may not fetch the toolchain. So O1, O2, O3, O4, O6 and O7 cannot be run on the game, and nothing about the town's hourly call can be read.",
-    "workaround_tried": "A scratch page without the town, for plumbing only, made outside the repository with this machine's own bundler and the repository's copy of the drawing library; it says in FAULTS that it is not the game. It showed that the page starts and steps with this slice's changes, that the amended O2's path by keys works, and what the trace reads. It proves nothing of the town."
+    "what": "Cannot build the real game in this slice: no ready-made start (no compiled town, no art, no pinned packages) and the session may not fetch the toolchain. So O1, O2, O3, O4, O6 and O7 cannot be run on the game, and nothing about the town's hourly call can be read. Second slice running.",
+    "workaround_tried": "A scratch page without the town, for plumbing and for mending what sits in the logic step on any build (test/builder/a1_scratch_page.mjs, this machine's own bundler, outside the repository). It proves nothing of the town and nothing read on it is a reading of the game."
+   },
+   {
+    "what": "Cannot make a car's body after the car has come: the street's logic reads a car's facing, its length and width and whether it is solid off its picture (src/drive.js: vehicleAt, carDepth, footClear, the crash's test), so a car with no body yet would have no size and no facing.",
+    "workaround_tried": "A ready body built ahead, outside the step, one a kind (B-032): the car takes it when it comes. Taking the world's facts off the picture is a layer fault (9.13.1) that O8 does not read (it reads src/game/ only); listed for the verifier and for the step that rebuilds traffic."
+   },
+   {
+    "what": "Cannot bring waiting inside the 4 ms line on the cloud's machine (B-019): after both mends the 99.9th percentile read 5.5 and 5.1 ms with the cap at 12 (6.4 ms on the hand-over code in this session).",
+    "workaround_tried": "The two named costs were taken out of the step and the rest compared by game minute across two readings: nearly all of it falls at different minutes each time. The cap was left at 12 and no number guessed; it wants the real build's reading and a reading on his PC (B-033)."
+   },
+   {
+    "what": "Cannot run O3 on this slice's code inside the slice: a game week twice on two seeds is about 4.8 million steps.",
+    "workaround_tried": "O7 on the scratch page (the same record after a restore, both seeds) and the builder's tests stand in. Neither mend touches the world (no saved field, no draw of chance moved), but O3 must be run on the real build before hand-over."
    },
    {
     "what": "Cannot run node build.mjs --scratch-no-town here: the repository's copy of the bundler (tools/lane/prototype/project/node_modules) has no program for this machine, and the same folder's parser has no program files, so the lint's default path fails too.",
@@ -85,10 +94,6 @@
    {
     "what": "Cannot run the oracles' own page server on a folder that lacks a file the page asks for (carried from attempt 1, met again): test/oracles/A1/lib.mjs writes the 200 header before it reads the file and the server stops. A scratch folder has no art, so every probe stopped at the first picture.",
     "workaround_tried": "Stand-in files were put in the scratch folder, outside the repository (grey pictures for this slice's readings; the helper now writes empty files, which serve as well); the page then draws its simple figures. The oracle's file was not touched; for the verifier to weigh."
-   },
-   {
-    "what": "Cannot settle the wait key's cap (B-019): with the cap at 12 the logic step's 99.9th percentile read 4.4 and 4.5 ms on the scratch page (6.3 and 3.8 ms on the real build in attempt 1), and the town adds work on the minute and the hour that the scratch page lacks.",
-    "workaround_tried": "The trace now names what the slow steps are (first runs in the first second of play; the bell's sound in the Ledger system's hourly pass; the rivals' minute pass), so the remedy can be weighed on the real build. The cap was left at 12 and no number guessed (B-029)."
    },
    {
     "what": "Cannot put the town's hourly call on the job queue, or show it holds 2 ms (carried, B-026 and B-027): the compiled town does an hour in one call, and nothing of it could be read without the compiled town.",
@@ -105,41 +110,39 @@
   ],
   "number_sources": [
    {
-    "row": "tech.spike_trace_at_ms 1",
-    "source": "builder's first value (B-028): the line B-019's scratch trace counted from; a timing line for the log only"
-   },
-   {
-    "row": "tech.spike_trace_keep_steps 64",
-    "source": "builder's first value (B-028): the trace's own length"
-   },
-   {
-    "row": "the frame's rows read by budgetRows (16.7, 25, 33.3 ms), the logic step's (1, 4 ms), the town step's (2 ms), perf()'s least ticks (600)",
-    "source": "data rows already in data/tune.json from 8.11.1 and 9.13.3, unchanged; which reading 'worst 25 ms' is (the 99.9th percentile) is B-028's choice"
+    "row": "no new number in this slice",
+    "source": "the ready bodies are one a kind with no row; the comparing probe takes its line (4 ms, data row tech.logic_p999_ms) as a word on its command line; the trace's rows (tech.spike_trace_at_ms 1, tech.spike_trace_keep_steps 64) are slice 1's, builder's first values (B-028), unchanged"
    },
    {
     "row": "tech.fast_steps_per_logic_step_cap 12",
-    "source": "builder's first value (B-019), unchanged (B-029)"
+    "source": "builder's first value (B-019), unchanged (B-029, B-033)"
    },
    {
-    "row": "the rows named in attempt 1's hand-offs (clock, tech, time, screen, title, tech.town_warm_up_game_hours)",
+    "row": "a car every 5 to 14 real seconds, a bus every 70 to 110 (src/rules.js traffic rows)",
+    "source": "the start's own rows, unchanged; quoted in B-032 only to say how often a body is built"
+   },
+   {
+    "row": "the rows named in earlier hand-offs (clock, tech, time, screen, title, tech.town_warm_up_game_hours)",
     "source": "unchanged"
    }
   ],
   "proxies": [
    "A scratch page without the real town stood in for the game in every reading in play of this slice. The real thing was not reachable.",
    "This machine's own bundler, browser driver and parser stood in for the pinned packages of the ready-made start (the bundler is the pinned version; the parser is 8.18.0 where the pin is 8.19.0). None was checked by hash.",
-   "Thirteen grey pictures stood in for the art, and the page's simple figures for its people.",
-   "The cloud's machine (two cores, the picture drawn in software) stood in for his PC in every timing.",
+   "Empty files stood in for the art, and the page's simple figures for its people.",
+   "The cloud's machine (two cores, the picture drawn in software) stood in for his PC in every timing, and it read slower in this session than in slice 1 (waiting: median 0.9 ms against 0.6 to 0.7), so this slice's numbers are compared only with each other.",
    "Single steps with a monitor reading after each stood in for play at 60 steps a second.",
-   "The frame's budget rows were read only as far as 'not judged' or the cloud's software frames: they mean his PC's frames (8.11.1).",
-   "Timings were read alone on the machine. One reading taken while another browser ran beside it (3,000 steps at walking pace) held 5 steps at 4 ms or more, where the readings alone held 1 or 2 in 6,000: it is not counted, and it says the amended O2 must be read alone too.",
-   "Two readings on one seed, and one on the other, stood in for the amended O2's window; one seed (1990) for the wait key and for what stops the world.",
-   "The determinism lint reads only src/game/ and the bridge (carried): a clean lint is not yet a clean simulation. The laps added in this slice sit in the shell and in a stopwatch handed down, as the town's does."
+   "A stand-in for the browser's sound context (it counts what is made) stood in for real sound in the builder's test of the held sounds; on the scratch page the real context made them, and the trace counted 30 tones for the bell's five hours.",
+   "One or two readings a case stood in for the amended O2 and for the wait key; the same code read 6.1 and 7.6 ms twice while waiting, so one reading settles nothing.",
+   "A step slow in one reading and not in the other was taken as a pause; the same work can read just over the line once and just under it the next time, so that is a sign and not a proof.",
+   "O7 on the scratch page stood in for O3 and O7 on the game.",
+   "The determinism lint reads only src/game/ and the bridge (carried): a clean lint is not yet a clean simulation. This slice's laps are a stopwatch handed down by the shell, as the town's and the systems' are."
   ],
   "player_moments": [
    "No driver was written (A1 proves no story).",
-   "The first step after the ferry shot is the slowest of the game on this machine (8.5 to 12.3 ms on the scratch page): one long step at the cut to play, under one frame's length.",
-   "About 17 game hours after a new game, with no key pressed or the wait key held, Frank is put to bed, dead on his feet, at 09:00 the next morning. On the real build attempt 1 found the world waiting after it; what waits there is still not read.",
+   "The first step after the ferry shot is still the slowest of the game on this machine (8.8 to 24.1 ms on the scratch page in this session): one long step at the cut to play.",
+   "A car or the bus coming into the street no longer costs the step its body; a sound is heard as before.",
+   "About 17 game hours after a new game, with no key pressed or the wait key held, Frank is put to bed at 09:00 the next morning (carried from slice 1; on the real build attempt 1 found the world waiting after it, still not read).",
    "Car two is locked at the start; the nearest two people could not be reached for a word in attempt 1's walk; the traffic passes 12 times as fast while he waits; a pad cannot skip the ferry shot (all carried, none read again)."
   ]
  },
@@ -154,11 +157,12 @@
   }
  ],
  "decision_lines": [
-  "B-028",
-  "B-029",
-  "B-030"
+  "B-031",
+  "B-032",
+  "B-033",
+  "B-034"
  ],
- "minutes": 34.0,
+ "minutes": 31.0,
  "faults": [],
- "next_action": "For the next slice, which needs the ready-made start (without it nothing more can be shown, and the advisor's word on the start is what the step waits for). (1) Check the start and build: python3 tools/lane/build/ready_start.py check --out /home/claude/ready-start; node build.mjs --out DIST (outside the repository). (2) Run every oracle on the real build twice: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start. This slice changed the shell's step (stopwatch laps), the systems' pass loop (a stopwatch round the minute, hourly and daily passes), the title restore and the old-save town: O3 and O7 must still give the same record. (3) Read the amended O2's window on the real build, alone on the machine, both seeds: node test/builder/a1_probe_spikes.mjs DIST LOG 1990 6000, and again with 20261207. Wanted: reachedPlay true; town missing 0; town above0 at least 1 (the first hourly call falls about 2,880 steps after control); town worst at most 2 ms; the window's p999 under 4 ms. The trace in its output names any slow step by part and by system pass. Read it alone on the machine: a browser beside it adds slow steps. (4) The wait key: the same probe with a fifth word, wait, and again with a sixth, settle=600, which starts the window ten seconds into play. If the 99.9th percentile stands over 4 ms, mend what the trace names before touching the cap: the chapel bell's sound made for each stroke inside the Ledger system's hourly pass (src/game/ledgerx.js hourly; src/audio.js sfx), the rivals' minute pass (src/game/rivals.js showMoves), the systems' hourly passes together on the hour (2.8 to 3.2 ms in one step with no town); put them on the job queue with a due step that follows from the clock alone, so a save between needs no new field, or let the page make the sound after the step. Lower tech.fast_steps_per_logic_step_cap only if it still stands over, and write the reading into B-019's audit. (5) The title restore: node test/builder/a1_probe_scene_load.mjs DIST LOGDIR 1990 at=1 should read sameAsTwin true on the real build as it does on the scratch page. (6) What stops the world: node test/builder/a1_probe_stop.mjs DIST LOG 1990 30 prints the pause's reason and the words of any box; on the scratch page it is the bed scene at 09:00 on Tuesday and the world goes on. (7) Still open from attempt 1 and not touched: the town's hourly call on the job queue if it reads over 2 ms (B-026, B-027); a week with and without speed-up; a restore made inside a talk box, the Ledger and the pause box; places() and road(); the mouse through the door; a pad button for the ferry shot. Then hand over as ready to verify only with the oracles passing twice on a real build. If there is still no ready-made start: make a scratch page (node test/builder/a1_scratch_page.mjs OUT_DIR /opt/npm-tools/node_modules; the probes with NODE_PATH=/opt/npm-tools/node_modules; the lint with LEDGER_NODE_MODULES=/opt/npm-tools/node_modules) and mend on it what the trace names in (4), since those costs are on any build, keeping every sound really played; nothing read on a scratch page counts as a reading of the game, and the step cannot be handed over as ready until a real build has been read."
+ "next_action": "The step waits on the ready-made start (the advisor's word): without a real build nothing more can be shown and it cannot be handed over as ready. With it: (1) python3 tools/lane/build/ready_start.py check --out /home/claude/ready-start; node build.mjs --out DIST (outside the repository). (2) Every oracle on the real build twice: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start. Slices 1 and 2 of this attempt changed the shell's step (laps; sounds and car bodies made after the step), the systems' pass loop, the world step's laps, the title restore and the old-save town: O3 and O7 must still give the same record, and O3 has not been run on slice 2's code at all. (3) The amended O2's window, alone on the machine, both seeds: node test/builder/a1_probe_spikes.mjs DIST LOG 1990 6000, and with 20261207. Wanted: reachedPlay true; town missing 0; town above0 at least 1; town worst at most 2 ms; the window's p999 under 4 ms; no traffic step among the slow steps (afterStep shows the car bodies and the sounds made outside the step). (4) The wait key: the same probe with a fifth word, wait, twice on one seed, then node test/builder/a1_probe_same_minutes.mjs 4 OUT_A OUT_B. A step slow at the same game minute and part in both is work to mend; write the reading into B-019's audit and lower tech.fast_steps_per_logic_step_cap only if the 99.9th percentile still stands over 4 ms once the named work is out. Named and not yet mended: the autosave (3.8 ms of one step in one reading, every 75 seconds of play; measured apart, making the save's text of 49,570 characters takes 0.5 to 2.3 ms and once 4.8 ms, storing it 0.1 to 0.2 ms after a first 1.1 ms, so the cost is the text, which must be the world at one step: it cannot simply go after the step, and cutting it up is A6's matter); the first step of play (8.8 to 24.1 ms, first runs of the page's code); a system's every-step pass about 10.5 game minutes into a wait (about 5 ms at game minute 946.5 in two of five readings, not named because the every-step pass is not timed by system: time it under a probe's switch if it shows again); the step after 17:00 while waiting (3.1 and 4.4 ms under the systems in two readings, not in the later ones). (5) Still open from slice 1 and attempt 1: the title restore on the real build (a1_probe_scene_load.mjs DIST LOGDIR 1990 at=1 wants sameAsTwin true); what stops the world about 17 game hours in (a1_probe_stop.mjs); the town's hourly call on the job queue if it reads over 2 ms (B-026, B-027); a week with and without speed-up; a restore made inside a talk box, the Ledger and the pause box; places() and road(); the mouse through the door; a pad button for the ferry shot. Hand over as ready to verify only with the oracles passing twice on a real build. If there is still no ready-made start: make a scratch page (node test/builder/a1_scratch_page.mjs OUT_DIR /opt/npm-tools/node_modules; probes with NODE_PATH=/opt/npm-tools/node_modules; the lint with LEDGER_NODE_MODULES=/opt/npm-tools/node_modules), run O3 on it for this slice's code (leave it running: about 4.8 million steps), and time the systems' every-step pass by system under a probe's switch to name the work at game minute 946.5; nothing read on a scratch page counts as a reading of the game."
 }

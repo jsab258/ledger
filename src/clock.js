@@ -1,4 +1,5 @@
 // Advances the simulation: clock, weather, people, witnesses, gossip, fading.
+// Also holds, for TP-01: the world step's laps for the trace of spikes (simStopwatch), handed down by the shell.
 import { clamp, lerp, rnd, pick } from './util.js';
 import { G, hour, SECS_PER_HOUR } from './state.js';
 import { stepPeople } from './routines.js';
