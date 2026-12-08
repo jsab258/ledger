@@ -10663,10 +10663,10 @@
   },
   {
    "key": "tech.fast_steps_per_logic_step_cap",
-   "value": 12,
+   "value": 8,
    "unit": "count",
    "group": "tech",
-   "src": "builder's first value (the start's waiting speed, 12 times, kept as 12 whole steps: 8.11.2 asks for more fixed steps, never bigger ones)",
+   "src": "builder's first value, lowered by a reading (B-041): the start's waiting speed was 12 times and 8.11.2 asks for more fixed steps, never bigger ones; on the real build 12 whole steps a logic step read 4.2 and 4.1 ms at the 99.9th percentile while waiting against 8.11.1's 4 ms, and 8 read 3.5 ms",
    "basis": "real",
    "chosen": true,
    "status": "working",
