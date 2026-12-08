@@ -1,7 +1,9 @@
+// Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 9.13.3 (the shell: the fixed step and its stopwatch, TP-01's trace of
+// spikes by the part of the step that took the time, TP-06.1's frame log read by the frame loop, FAULTS on screen).
 // LEDGER: a week on Quay Street. Boot, the frame loop, menus.
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
-import { createBank, createJobQueue, createTickLog, worldStepsFor } from './game/step.js';
+import { createBank, createJobQueue, createTickLog, worldStepsFor, budgetRows } from './game/step.js';
 import { STEP_SECONDS, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
 import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
@@ -412,6 +414,10 @@ async function boot() {
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
   hook.stepBy = hook.step;
   hook.step = fixedStep;
+  // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
+  // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
+  hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
+  hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })) });
   hook.door = makeDoor({
     G,
     build: BUILD_ID,
@@ -1116,7 +1122,21 @@ const TITLE_T = num('title.shows_game_minute'); // the title's evening, as the p
 const stopwatch = () => performance.now();
 const BANK = createBank();
 const JOBS = createJobQueue(stopwatch);
-const TICKLOG = createTickLog(num('tech.tick_log_keep_ticks'));
+// The parts of a logic step, for the trace of spikes (TP-01). The shell laps its stopwatch after each part and
+// hands the laps to the tick log, which keeps them only for a slow step. The laps are read for the log alone.
+const STEP_PARTS = ['the job queue', 'the page (shot, clocks, timers, boxes)', 'the once-a-second work', "Frank's own step", 'people and the clock', 'the story', 'the systems (the town in them)', 'fights', 'traffic', 'the autosave', 'the camera'];
+const [P_JOBS, P_PAGE, P_SECOND, P_FRANK, P_PEOPLE, P_STORY, P_SYSTEMS, P_FIGHT, P_TRAFFIC, P_SAVE, P_CAMERA] = STEP_PARTS.map((_, i) => i);
+const LAPS = new Float64Array(STEP_PARTS.length);
+let lapAt = 0,
+  worldStepsRun = 0,
+  worstWorldMs = 0;
+function lap(part) {
+  const now = stopwatch();
+  LAPS[part] += now - lapAt;
+  lapAt = now;
+  return now;
+}
+const TICKLOG = createTickLog(num('tech.tick_log_keep_ticks'), STEP_PARTS);
 const FRAMELOG = createTickLog(num('tech.tick_log_keep_ticks'));
 Object.defineProperty(G, 'perfLog', { value: TICKLOG, enumerable: false }); // never saved: the save writes its own list of keys
 townStopwatch(stopwatch);
@@ -1126,11 +1146,17 @@ let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, th
 function fixedStep() {
   stepsSinceDraw++;
   const t0 = stopwatch();
+  LAPS.fill(0);
+  lapAt = t0;
+  worldStepsRun = 0;
+  worstWorldMs = 0;
   JOBS.due(clock().tick);
+  lap(P_JOBS);
   logic(STEP_SECONDS);
   JOBS.work();
+  lap(P_JOBS);
   const town = JOBS.close() + townSpentMs();
-  TICKLOG.note(stopwatch() - t0, town);
+  TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t);
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
@@ -1183,10 +1209,13 @@ function logic(dt) {
   ferryShotStep(dt);
   clocksStep();
   tickTimers(dt); // fades and goodbyes: timed by the game's steps, so they end in a hidden tab and in a stepped test
+  lap(P_PAGE);
 
   if (ph === 'title') {
     simStep(dt);
+    lap(P_PEOPLE);
     stepTraffic(dt);
+    lap(P_TRAFFIC);
     return;
   }
   dialogTick(dt);
@@ -1210,34 +1239,49 @@ function logic(dt) {
       slowT = 0;
       syncOpen();
       if (askTick(!ui.modal && !F.on && !G.tom.inCar && !G.story.fare)) showAsk();
-    }
+      lap(P_SECOND);
+    } else lap(P_PAGE);
     // while the ferry comes in nothing is his to do: the move keys, the stick and the wait key are not read
     // (before this a key held through the shot walked him off unseen, or ran the clock on)
     if (!ui.shot) stepPlayer(dt);
     footsteps(dt);
+    lap(P_FRANK);
     // Speed-up (the wait key) runs more whole fixed steps, never bigger ones (8.11.2; TECH-PLAN 5): each is
     // the step the world takes at walking pace, the street's traffic with it, so an hour waited through is
     // the same hour. The count is capped by a data row (game/step.js), never by a stopwatch.
     const n = worldStepsFor(G.fast);
     for (let i = 0; i < n; i++) {
-      if (i) stepTraffic(dt); // the traffic keeps the world's step: one of its own after each world step
+      const w0 = lapAt;
+      if (i) {
+        stepTraffic(dt); // the traffic keeps the world's step: one of its own after each world step
+        lap(P_TRAFFIC);
+      }
       simStep(dt);
+      lap(P_PEOPLE);
       storyStep(dt);
+      lap(P_STORY);
       gameStep(dt); // the whole game's systems (game/core.js)
+      const w1 = lap(P_SYSTEMS);
+      worldStepsRun++;
+      if (w1 - w0 > worstWorldMs) worstWorldMs = w1 - w0; // the slowest world step of this logic step, for the trace
       if (G.paused) break;
     }
     fightStep(dt);
+    lap(P_FIGHT);
     stepTraffic(dt);
+    lap(P_TRAFFIC);
     autoT += dt;
     if (autoT > 75 && !F.on) {
       autoT = 0;
       saveNow(false);
+      lap(P_SAVE);
     }
-  }
+  } else lap(P_PAGE);
   // The camera's turn and place, once a logic step at the fixed step (8.11.2, L5): Frank's keys are read
   // against where it looks, so the same keys give the same walk at any frame rate. Paused or not, as the
   // frame loop did before.
   stepCamera(dt);
+  lap(P_CAMERA);
 }
 let lastBank = 0,
   lastFrame = 0,

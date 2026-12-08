@@ -3,10 +3,11 @@
 // Cases: the same real time banked at 30, 60 and 144 frames a second owes the same steps; a long frame owes
 // at most five; a job's result enters the world at its due tick whatever the stopwatch says; a stream of
 // chance put back from a save draws what it would have drawn; the tick log keeps its own ring when a reader
-// drains tickMs.
+// drains tickMs; TP-01's trace of spikes keeps a slow step with its parts; TP-06.1's and TP-06.6's budget rows
+// judge each reading against its own data row.
 import { install } from '../../harness/clock.mjs';
 import { CLOCK_OPTIONS, STEP_SECONDS, chance, clock, clockState, restoreClock, minuteOfTick, tickOfMinute, TICKS_PER_GAME_MINUTE } from '../../src/game/time.js';
-import { createBank, createJobQueue, createTickLog, MAX_STEPS_A_FRAME, worldStepsFor, FAST_STEPS_CAP } from '../../src/game/step.js';
+import { createBank, createJobQueue, createTickLog, MAX_STEPS_A_FRAME, worldStepsFor, FAST_STEPS_CAP, budgetRows, SPIKE_AT_MS, SPIKE_KEEP, LOGIC_P999_MS, TOWN_STEP_MAX_MS, FRAME_MEDIAN_MS, FRAME_WORST_MS, FRAME_NEVER_OVER_MS } from '../../src/game/step.js';
 
 const results = [];
 const check = (what, ok, detail) => results.push({ what, ok: !!ok, detail });
@@ -54,6 +55,41 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   install(globalThis, 1990, CLOCK_OPTIONS);
   for (let logicStep = 0; logicStep < n; logicStep++) for (let i = worldStepsFor(1); i > 0; i--) clock().step();
   check('one sped-up logic step leaves the clock where that many steps at walking pace leave it', fast[0] === clock().tick && fast[1] === clock().gameMinutes && fast[0] === n, fast);
+}
+
+// 8. TP-01, the trace of spikes: a slow step is kept with what each part took and counted by its heaviest part;
+// a quick step leaves no trace; the trace keeps only its latest steps; the readers' records are untouched
+{
+  const parts = ['first part', 'second part', 'third part'];
+  const t = createTickLog(600, parts);
+  const laps = new Float64Array(3);
+  const step = (ms, a, b, c, town = 0, world = 1, worst = 0, minute = 0) => { laps[0] = a; laps[1] = b; laps[2] = c; t.note(ms, town, laps, world, worst, minute); };
+  for (let i = 0; i < 50; i++) step(SPIKE_AT_MS / 4, SPIKE_AT_MS / 8, SPIKE_AT_MS / 16, SPIKE_AT_MS / 16);
+  check('a quick step leaves no trace', t.spikes.length === 0 && t.slow.steps === 0 && t.ticks === 50, t.slow);
+  step(SPIKE_AT_MS * 5, SPIKE_AT_MS, SPIKE_AT_MS * 3.5, SPIKE_AT_MS / 2, 0.75, 12, SPIKE_AT_MS * 3, 14040.5);
+  const k = t.spikes[0];
+  check('a slow step is kept with its parts, its heaviest part, the town share, the world steps and the game minute', t.spikes.length === 1 && k.heaviest === 'second part' && k.parts['second part'] === SPIKE_AT_MS * 3.5 && k.parts['first part'] === SPIKE_AT_MS && k.ms === SPIKE_AT_MS * 5 && k.townMs === 0.75 && k.worldSteps === 12 && k.worstWorldStepMs === SPIKE_AT_MS * 3 && k.gameMinute === 14040.5 && k.tick === 51 && t.slow.heaviest['second part'] === 1, k);
+  step(SPIKE_AT_MS, SPIKE_AT_MS, 0, 0);
+  check('a step exactly at the line is kept, and a part that took nothing is left out', t.spikes.length === 2 && t.spikes[1].heaviest === 'first part' && !('second part' in t.spikes[1].parts), t.spikes[1]);
+  for (let i = 0; i < SPIKE_KEEP + 10; i++) step(SPIKE_AT_MS * 2, 0, 0, SPIKE_AT_MS * 2);
+  check('the trace keeps its latest ' + SPIKE_KEEP + ' slow steps and still counts every one', t.spikes.length === SPIKE_KEEP && t.slow.steps === SPIKE_KEEP + 12 && t.slow.heaviest['third part'] === SPIKE_KEEP + 10 && t.spikes[SPIKE_KEEP - 1].tick === t.ticks, [t.spikes.length, t.slow]);
+  const plain = createTickLog(600);
+  plain.note(SPIKE_AT_MS * 9, 0);
+  check('a log given no parts keeps no trace (the frame log)', plain.spikes.length === 0 && plain.slow.steps === 0 && plain.read().worstMs === SPIKE_AT_MS * 9, plain.slow);
+  const r8 = t.read();
+  check('the reading holds the town step\'s worst over the same ticks', r8.townWorstMs === 0.75 && r8.ticks === t.ticks, r8);
+}
+// 9. TP-06.1 and TP-06.6, the budget rows: each reading against its own data row; too few ticks is not judged
+{
+  const good = { ticks: 6000, medianMs: 0.2, p99Ms: 0.8, p999Ms: LOGIC_P999_MS - 0.1, worstMs: 7, townWorstMs: TOWN_STEP_MAX_MS };
+  const frames = { ticks: 6000, medianMs: FRAME_MEDIAN_MS, p99Ms: 20, p999Ms: FRAME_WORST_MS, worstMs: FRAME_NEVER_OVER_MS };
+  const by = (rows) => Object.fromEntries(rows.map((q) => [q.row, q]));
+  const a = by(budgetRows(good, frames));
+  check('six budget rows, the frame\'s three among them, each inside at its own line', Object.keys(a).length === 6 && ['tech.frame_median_ms', 'tech.frame_worst_ms', 'tech.frame_never_over_ms', 'tech.logic_median_ms', 'tech.logic_p999_ms', 'tech.town_step_max_ms'].every((key) => a[key] && a[key].inside === true), a);
+  const bad = by(budgetRows({ ...good, p999Ms: LOGIC_P999_MS, townWorstMs: TOWN_STEP_MAX_MS + 0.1 }, { ...frames, medianMs: FRAME_MEDIAN_MS + 0.1, p999Ms: FRAME_WORST_MS + 0.1, worstMs: FRAME_NEVER_OVER_MS + 0.1 }));
+  check('a build fails at the budget itself: the logic step at its line is outside (it must be under), the others just over theirs', bad['tech.logic_p999_ms'].inside === false && bad['tech.town_step_max_ms'].inside === false && bad['tech.frame_median_ms'].inside === false && bad['tech.frame_worst_ms'].inside === false && bad['tech.frame_never_over_ms'].inside === false && bad['tech.logic_median_ms'].inside === true, bad);
+  const few = by(budgetRows({ ...good, ticks: 599 }, null));
+  check('too few ticks, or no frames at all, is not judged: never passed', few['tech.logic_p999_ms'].inside === null && few['tech.frame_median_ms'].inside === null && few['tech.frame_median_ms'].readMs === null, few);
 }
 
 for (const x of results) console.log((x.ok ? 'PASS ' : 'FAIL ') + x.what + (x.ok ? '' : ' ' + JSON.stringify(x.detail)));

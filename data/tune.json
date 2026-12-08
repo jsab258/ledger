@@ -10682,6 +10682,28 @@
    "chosen": true,
    "status": "working",
    "note": "A1: read on the real build in play, the first hourly call took 2.6 ms without it and 0.9 ms with two hours of it. Nothing of the throwaway town reaches the world."
+  },
+  {
+   "key": "tech.spike_trace_at_ms",
+   "value": 1,
+   "unit": "ms",
+   "group": "tech",
+   "src": "builder's first value (B-028: TP-01's trace of spikes keeps every logic step at or over this; B-019's scratch trace counted the steps at 1 ms or more)",
+   "basis": "real",
+   "chosen": true,
+   "status": "working",
+   "note": "A1: a logic step this slow or slower is kept in the tick log with what each part of it took. Read only for the log; no outcome reads it."
+  },
+  {
+   "key": "tech.spike_trace_keep_steps",
+   "value": 64,
+   "unit": "count",
+   "group": "tech",
+   "src": "builder's first value (B-028: how many of the latest slow steps the trace keeps in full; every slow step is still counted by its heaviest part)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working",
+   "note": "A1: the trace's own length. Never saved."
   }
  ]
 }

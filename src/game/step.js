@@ -1,4 +1,5 @@
-// Builds: 8.11.2 8.11.1 TP-05 TP-06.2 TP-06.6 (the fixed step, the accumulator, the job queue, the tick log).
+// Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 TP-06.6 (the fixed step, the accumulator, the job queue, the tick log;
+// TP-01 the trace of spikes; TP-06.1 the frame's budget rows beside the logic step's and the town step's).
 // Logic runs in whole steps of one length. A frame's elapsed time is banked and spent in whole steps, at
 // most a set number a frame: beyond that the game slows, it never spirals. Heavy work is cut into pieces
 // and spread over frames by the job queue, inside its allowance a frame. A job's result enters the world
@@ -12,6 +13,12 @@ export const JOB_MS_A_FRAME = num('tech.job_queue_ms_per_frame');
 export const LOGIC_P999_MS = num('tech.logic_p999_ms');
 export const TOWN_STEP_MAX_MS = num('tech.town_step_max_ms');
 export const FAST_STEPS_CAP = num('tech.fast_steps_per_logic_step_cap');
+export const FRAME_MEDIAN_MS = num('tech.frame_median_ms');
+export const FRAME_WORST_MS = num('tech.frame_worst_ms');
+export const FRAME_NEVER_OVER_MS = num('tech.frame_never_over_ms');
+export const LOGIC_MEDIAN_MS = num('tech.logic_median_ms');
+export const SPIKE_AT_MS = num('tech.spike_trace_at_ms');
+export const SPIKE_KEEP = num('tech.spike_trace_keep_steps');
 
 // Speed-up (the wait key): how many whole world steps one logic step runs when time is to run `times` as
 // fast. More fixed steps, never a bigger one (8.11.2; TECH-PLAN 5), and never more than the cap, which is a
@@ -107,30 +114,86 @@ export function createJobQueue(stopwatch = () => 0) {
 
 // The tick log: every logic step's time, as the shell measured it. The monitors drain tickMs; the game
 // keeps its own ring for perf(), so a reader never empties the other's record. Never saved.
-export function createTickLog(keep) {
+//
+// The trace of spikes (TP-01: the measured baseline's first item; 8.11.1 "the spikes, not the average, are the
+// fault; their cause is untraced"). When the shell hands in what each part of a step took (parts: their names;
+// laps: their times in that order), every step at or over the trace's line (a data row) is counted by the part
+// that took the most of it, and the latest of them are kept whole: the log's own tick, the game minute, the time,
+// the town step's share, how many world steps it ran (more than one while he waits) and the slowest of them. One
+// part named again and again is heavy work for the job queue; every part named in its turn is the machine
+// pausing on whatever ran. Read only by perf's readers; no outcome reads it.
+export function createTickLog(keep, parts = null) {
   const ring = new Float64Array(keep);
+  const townRing = new Float64Array(keep);
   let n = 0;
+  const r2 = (v) => Math.round(v * 100) / 100;
   const log = {
     tickMs: [],
     townMs: 0,
     ticks: 0,
-    note(ms, townMs) {
+    spikes: [], // the latest slow steps, oldest first
+    slow: { atMs: SPIKE_AT_MS, steps: 0, heaviest: {} }, // every slow step since the page opened, by its heaviest part
+    note(ms, townMs, laps, worldSteps, worstWorldMs, gameMinute) {
       log.tickMs.push(ms);
       if (log.tickMs.length > keep) log.tickMs.splice(0, log.tickMs.length - keep);
       log.townMs = townMs;
       ring[n % keep] = ms;
+      townRing[n % keep] = townMs;
       n++;
       log.ticks = n;
+      if (parts && laps && ms >= SPIKE_AT_MS) {
+        const took = {};
+        let top = parts[0],
+          most = -1;
+        for (let i = 0; i < parts.length; i++) {
+          const v = laps[i];
+          if (v > 0) took[parts[i]] = r2(v);
+          if (v > most) {
+            most = v;
+            top = parts[i];
+          }
+        }
+        log.slow.steps++;
+        log.slow.heaviest[top] = (log.slow.heaviest[top] || 0) + 1;
+        log.spikes.push({ tick: n, gameMinute: Number.isFinite(gameMinute) ? r2(gameMinute) : null, ms: r2(ms), townMs: r2(townMs), worldSteps: worldSteps | 0, worstWorldStepMs: r2(worstWorldMs || 0), heaviest: top, parts: took });
+        if (log.spikes.length > SPIKE_KEEP) log.spikes.shift();
+      }
     },
-    // median, 99th, 99.9th and worst over the last `over` ticks kept
+    // median, 99th, 99.9th and worst over the last `over` ticks kept, and the town step's worst over the same ticks
     read(over = keep) {
       const k = Math.min(n, keep, over);
       const a = new Float64Array(k);
-      for (let i = 0; i < k; i++) a[i] = ring[(n - 1 - i + keep * 2) % keep];
+      let townWorstMs = 0;
+      for (let i = 0; i < k; i++) {
+        const at = (n - 1 - i + keep * 2) % keep;
+        a[i] = ring[at];
+        if (townRing[at] > townWorstMs) townWorstMs = townRing[at];
+      }
       a.sort();
       const at = (p) => (k ? a[Math.min(k - 1, Math.ceil(p * k) - 1)] : 0);
-      return { ticks: k, medianMs: at(0.5), p99Ms: at(0.99), p999Ms: at(0.999), worstMs: k ? a[k - 1] : 0 };
+      return { ticks: k, medianMs: at(0.5), p99Ms: at(0.99), p999Ms: at(0.999), worstMs: k ? a[k - 1] : 0, townWorstMs };
     },
   };
   return log;
+}
+
+// The budget rows (8.11.1: "each budget is a row the gate reads; a build fails at the budget itself"). TP-06.1
+// is the frame's three rows (median, worst, never over), TP-06.2 the logic step's two, and the town step's one
+// stands beside them; TP-06.6 is the rule that each is read against its own data row and none against another's.
+// logic and frame are what a tick log's read() gives. A row with too few ticks behind it (under perf()'s least,
+// 9.13.3) is not judged: inside is null, never true. The frame's rows mean his PC's frames (8.11.1: the cloud's
+// software frames cannot judge feel), so a reader says which machine the readings are from.
+export function budgetRows(logic, frame, leastTicks = num('tech.perf_window_ticks')) {
+  const row = (key, budgetMs, from, readMs, under) => {
+    const judged = !!from && from.ticks >= leastTicks && Number.isFinite(readMs);
+    return { row: key, budgetMs, readMs: judged ? readMs : null, ticks: from ? from.ticks : 0, inside: judged ? (under ? readMs < budgetMs : readMs <= budgetMs) : null };
+  };
+  return [
+    row('tech.frame_median_ms', FRAME_MEDIAN_MS, frame, frame && frame.medianMs, false),
+    row('tech.frame_worst_ms', FRAME_WORST_MS, frame, frame && frame.p999Ms, false),
+    row('tech.frame_never_over_ms', FRAME_NEVER_OVER_MS, frame, frame && frame.worstMs, false),
+    row('tech.logic_median_ms', LOGIC_MEDIAN_MS, logic, logic && logic.medianMs, false),
+    row('tech.logic_p999_ms', LOGIC_P999_MS, logic, logic && logic.p999Ms, true),
+    row('tech.town_step_max_ms', TOWN_STEP_MAX_MS, logic, logic && logic.townWorstMs, false),
+  ];
 }
