@@ -65,6 +65,14 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "the job queue is wired into the logic step but never fed (no add() anywhere), so the hourly town call, path planning and gossip run whole in one step; the bank's alpha is never read, so the renderer does not interpolate between steps"
+    },
+    {
+     "n": 2,
+     "from": "A2 verification, check 5 (hb-20261208-1844-verify)",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "position guard, off the base list, in the first 6,000 ticks of New game on both seeds, identical on the green A1 build 05c48fb6de88 and on A2: Norman comes onto the street with no spawn point serving him; Nora leaves the tearoom not by its doors and goes into a home on no whitelist; Kevin goes into Mickey's and Julie into the grocer away from their doors. The finding's verifier judges whether the whitelist or the movement is wrong.",
+     "seen": "verifier's scratch run of harness/monitors/monitors.mjs with harness/whitelist.json, one snapshot a tick, ticks 2,220 to 3,761"
     }
    ]
   },
@@ -77,7 +85,7 @@
     1.0
    ],
    "mark": "volume (trial), Opus",
-   "status": "ready",
+   "status": "green",
    "attempts": 1,
    "slices": 2,
    "slices_left": 2,
@@ -108,6 +116,16 @@
      "verdict": "amended",
      "why": "calibration moved from town.hour (no longer sent once A2 leaves it unheard, B-055) to the oracle's own __a2probe.beat sent through the copy's bus at each record point; still red on stage-1-build's head (nine dead, calibration live and dead), passes on stage-1-wip/A2 at 662fab829, both seeds; window kept as written, O1 judges what nothing reads"
     }
+   },
+   "green_commit": "e6ba2c82caf56090565a4a0b7eec11d9568947ba",
+   "verified": {
+    "at": "2026-12-08T19:23:00+01:00",
+    "by": "hb-20261208-1844-verify",
+    "attempt": 1,
+    "result": "green",
+    "checks": "1 guard clean (merge base 95ef05ec), no file over 500 KB, no image, no force-push, hand-off faults empty; 2 O1 dead rules 0 (0+0+0+0+0+0), O2 43 readers none dead, calibration live and dead, base digests repeat (afeee2fda6f50170, 5a281a9912f132a3), O3 town files unchanged and its ten checks pass, twice with the same record from seeds 1990 and 20261207; 3 none (two seeds); 4 all eleven A1 oracles pass on the A2 build (A1-O2 alone twice: p999 2.5 to 3.7 ms, town worst 1.0 to 1.4 ms; a first O2 run beside another browser read the town at 4.5 ms and is set aside as the verifier's own load); 5 door outputs valid (49,146 lines), FAULTS empty, dead rules 0, determinism lint clean, monitors over 6,000 ticks of New game on both seeds: the base list's Ledger-line trace kinds (until C4) and five position-guard breaches off the base list that the green A1 build 05c48fb6de88 shows identically (A1 finding 2, not A2's failure); 6 B-047 to B-059 all accepted, no new doors, spawn points, triggers or money holders, cover check 0 failures; 7 code homes for TP-02.2 and TP-02.4, a1_save_migration 23 cases, hand-off valid",
+    "build": "553280727412",
+    "merged_from": "stage-1-wip/A2 at 899bf377 brought up to date by e06ade50 (DECISIONS.md conflict resolved by appending)"
    }
   },
   {
@@ -1401,6 +1419,10 @@
   {
    "at": "2026-12-08T12:46:50+01:00",
    "what": "review 1: one finding against A1 (8.11.2 thin: job queue never fed, no interpolation)"
+  },
+  {
+   "at": "2026-12-08T19:23:00+01:00",
+   "what": "A1 finding 2: five position-guard breaches off the base list on the green A1 build, found in A2's check 5"
   }
  ],
  "progress": [
@@ -1414,6 +1436,17 @@
    "attempts": 2,
    "builder_minutes": 341,
    "builder": "Claude Fable 5.2 at maximum effort"
+  },
+  {
+   "at": "2026-12-08T19:23:00+01:00",
+   "step": "A2",
+   "event": "first green",
+   "by": "hb-20261208-1844-verify",
+   "commit": "e6ba2c82caf56090565a4a0b7eec11d9568947ba",
+   "share": 1.2,
+   "attempts": 1,
+   "builder_minutes": 94,
+   "builder": "Claude Opus 5.5 at maximum effort"
   }
  ],
  "side_list": [],
