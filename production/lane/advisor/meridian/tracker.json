@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08T07:55:00+01:00",
+ "updated": "2026-12-08T19:45:00+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. Overnight A1 was held up by a missing starter kit in fresh sessions (fixed 07:37); A1 is on its second try.",
- "done": 0,
+ "status": "Stage 1 build running. A1 and A2 green (2 of 60 steps, 2.9 of 100 shares); the checker now tests each new step's tests before a builder is paid.",
+ "done": 2.9,
  "parts": [
   {
    "key": "A",
    "name": "Thin slice",
    "what": "walk off the ferry, talk, save, the first story's core",
    "share": 10.6,
-   "done": 0
+   "done": 2.9
   },
   {
    "key": "B",
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "Step A1, the start: second try; its first real test runs now that every session assembles the starter kit.",
- "next": "Steps A2 to A6 (rules, data, Quay Street, walking off the ferry, Sheila, saving), then the labs (B1 to B9). Your first test: the labs page after B9.",
+ "now": "Step A3 opening (the checker writes its tests).",
+ "next": "Steps A3 to A6, then the look (C5 to C7), then the labs (B1 to B9). Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
