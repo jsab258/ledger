@@ -1,80 +1,153 @@
 {
  "kind": "slice",
- "step": "A2",
+ "step": "A3",
  "attempt": 1,
- "slice": 2,
- "run": "hb-20261208-1743-build",
+ "slice": 1,
+ "run": "hb-20261208-2044-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-08T18:39+01:00",
+ "written": "2026-12-08T21:24:10+01:00",
  "status": "ready to verify",
  "what_changed": [
-  "THE AMENDED A2 ORACLES PASS ON THE BRANCH, BOTH SEEDS, TWICE WITH THE SAME RECORD (the verifier's amendment of A2-O2 on flag B-056, from origin/stage-1-build, run against the code handed over): A2-O1 DEAD RULES: 0 (0 + 0 + 0 + 0 + 0 + 0); A2-O2 on seeds 1990 and 20261207: 43 readers, 0 fired in the window, 0 dead, 0 page errors, untagged 4 = the shell's plain sites 4, calibration live and dead, base digest the same twice (afeee2fda6f50170 for 1990, 5a281a9912f132a3 for 20261207, the same before and after this slice's changes); A2-O3: the town's files byte for byte, one-sim tests: all passed (10 checks). The game handed over builds as 553280727412 (the build the A1 oracles ran on; main.js's header comment, edited after, leaves the minified build the same).",
-  "FOUR READERS THAT ONLY SHOW SOMETHING LEFT THE SYSTEMS (B-058): reading every reader the simulation registered (48 at the slice's start, none of them reached in O2's window) found four that change nothing in the simulation whenever they fire: feel.js's three sounds shown in words (crime.damage, crime.bark, crime.entered: a caption when the player has that assist on, nothing when it is off, its default) and crew.js's orders' hint at the first recruit (acts.beat firstRecruit: one line on screen). Moved word for word to the shell, src/main.js after its imports, registered once through core.js's on(); main.js's header names TP-02.4 for them. The static check sees the shell (without that reader crime.bark reads as unheard), and A2-O2 counts the shell's sites as presentation.",
-  "AN EMPTY READER REMOVED (B-059): crime.js's on('econ.week', () => {}), carried from the prototype, changed nothing whatever the week brought; econ.week keeps firm.js's and rivals.js's readers. src/game/ now registers 43 readers.",
-  "HOW THE ORACLES WERE RUN: a scratch tree at /home/claude/a2-work/repo made by git archive of the branch's own files (src data test harness build tools/lane production/lane production/specs ue-probe/perception-golden content build.mjs package.json package-lock.json) with test/oracles/A2/ taken from origin/stage-1-build by git archive (byte for byte the amended set; nothing under test/oracles written in the branch), src/ then replaced by the worktree's own src/ (diff -r clean); from that tree: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules LEDGER_READY_START=/home/claude/ready-start A2_LOG_DIR=/home/claude/a2-work/logs/a2 NODE_PATH=/home/claude/.npm-global/lib/node_modules:/home/claude/ready-start/node_modules node test/oracles/A2/run.mjs --out RESULT.json (NODE_PATH because the ready-made start holds no playwright; the cloud machine's global install has it, with its browsers in /opt/pw-browsers). The A1 oracles the same way: node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start, with DIST built by the game's own build.mjs from that tree.",
-  "REGRESSION ON THE CODE HANDED OVER: all eleven A1 oracles pass on the new build 553280727412 (O1, O5, O8, O4, O6, O2 tick budget, O7, O3 one game week twice from one seed with the same record on both seeds, O9, O10, O11). Builder checks: a1_fixed_step 36 pass; a1_save_migration all 23 cases hold; data validator 0 failures; determinism lint 0 in 118 simulation files; numbers lint 618 over the record (657 at the opening, 619 after slice 1; no file higher than at the opening); eslint no-undef over src/game and src/main.js finds nothing new (only the build's own defines and data.js's import attributes, as before); the read-only guard (trusted copy) clean over the branch since its merge base. At the slice's start the same suite passed on slice 1's build 44c31ea3c450 too.",
-  "A BUILDER'S PROBE OVER A GAME WEEK (test/builder/a2_probe_week_readers.mjs, on A2-O2's tagged scratch copy of the game): one week of unattended play from New game, seed 1990, fires five readers: book.js and dial.js on act.menace, ledgerx.js on act.end, rivals.js and firm.js on econ.week; FAULTS empty at every hourly reading, no page error. Judging each of them alone over the week failed as a method, not on the game's code: on the tagged copy the week did not repeat, neither across fresh pages (base digests 2129a372e1adb08a, 6e5b5260185c3ced, 816f1eafb855f73b) nor within one page restoring the same save (816f1eafb855f73b then 0c955fcd8f4e3d0b; 2129a372e1adb08a then 89288d6cbc6eb252, two probe pages running at once), and a page crashed three times after two to six week-long runs. On the plain build of the same code, two fresh pages from New game with the same seed and keys gave the same hourly world record and the same save (its real-time 'at' dropped) at all 169 readings of the week, run one after the other on a quiet machine. No reader was judged over the week."
+  "data/: the blueprint's data homes carried by test/builder/a3_carry.py (289 JSON files plus tools/ and map-topdown.svg); 2,693 records without src mended from their own source field, their group's src or their file's sources (map.json's three groups name their design rows, B-063); cover.json and verbs.json given formats in data/schemas.json and the 120 s clock (B-060); lines/shared-street.json split in order into it and shared-street-2.json for the 500 KB cap (B-061). Validator: 0 failures over 289 files, 0 of 9,631 records without src. data/tune.json kept as the game's (A1).",
+  "Every sweep row homed: test/builder/a3_homes.py names 19 rows' part ids in the src of the records holding their figures; 2.12.3's soft key written onto the Harbour Board clerk's file from the part's words (B-062). O4: 0 of 155.",
+  "The game reads every home: src/game/spine_files.js (made by test/builder/a3_spine_index.py; rerun it when a data file is added or removed) bundles each JSON file of data/ as its text (tune.json and fares.json through data.js and tune/fares.js); src/game/spine.js parses each once on first use and checks at start that each states tune.json's game hour and each person his src, its faults shown by main.js. O1: 0 homes unread. Bundled as object literals the data had put about 0.9 s on the time to title here; as text the title comes as before (A1-O11 5,123 and 5,090 ms against 5,713 and 5,165 on the A2 build, B-067).",
+  "The 14 fares: src/game/tune/fares.js reads the 22 lines it shares with the blueprint's rides from data/fares.json by ride id and place (said()); FARES is identical at runtime (B-066).",
+  "The numbers lint clean: test/builder/a3_numbers.mjs moved all 778 literals of the 47 files over the record into data/tune.json rows (group code.<file>, src naming file and line, builder's first value; clock.game_minutes_per_hour, clock.game_minutes_per_day and clock.real_seconds_per_real_minute shared units), read back by num() as module constants (B-064, its count corrected by B-068). 563 new rows.",
+  "One owner per fact: test/builder/a3_tune_homes.mjs made the 211 tune-table numbers data/tune.json also carries read from it (the 77 exports identical at runtime, B-065)."
  ],
  "files_touched": [
-  "src/main.js",
-  "src/game/feel.js",
+  "build/DECISIONS.md",
+  "build/HANDOFF.json",
+  "build/PROGRESS.md",
+  "src/clock.js",
+  "src/drive.js",
+  "src/fares.js",
+  "src/game/acts.js",
+  "src/game/back.js",
+  "src/game/book.js",
+  "src/game/carry.js",
+  "src/game/cars.js",
+  "src/game/core.js",
+  "src/game/count.js",
   "src/game/crew.js",
   "src/game/crime.js",
-  "test/builder/a2_probe_week_readers.mjs",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
+  "src/game/dial.js",
+  "src/game/econ.js",
+  "src/game/endings.js",
+  "src/game/fares.js",
+  "src/game/feel.js",
+  "src/game/fightx.js",
+  "src/game/firm.js",
+  "src/game/foot.js",
+  "src/game/hour1.js",
+  "src/game/jobsx.js",
+  "src/game/law.js",
+  "src/game/ledgerx.js",
+  "src/game/life.js",
+  "src/game/outfit.js",
+  "src/game/pieces/crew.js",
+  "src/game/pieces/eyes.js",
+  "src/game/pieces/fights.js",
+  "src/game/pieces/jobs.js",
+  "src/game/pieces/law.js",
+  "src/game/pieces/life.js",
+  "src/game/pieces/money.js",
+  "src/game/pieces/rise.js",
+  "src/game/pieces/rivals.js",
+  "src/game/pieces/story.js",
+  "src/game/pieces/talk.js",
+  "src/game/rise.js",
+  "src/game/rivals.js",
+  "src/game/spine.js",
+  "src/game/spine_files.js",
+  "src/game/step.js",
+  "src/game/time.js",
+  "src/game/town.js",
+  "src/game/traces.js",
+  "src/game/tune/cars.js",
+  "src/game/tune/dial.js",
+  "src/game/tune/fares.js",
+  "src/game/tune/feel.js",
+  "src/game/tune/fightx.js",
+  "src/game/tune/foot.js",
+  "src/game/tune/law.js",
+  "src/game/tune/rise.js",
+  "src/game/tune/rivals.js",
+  "src/game/walks.js",
+  "src/ledger.js",
+  "src/main.js",
+  "src/player.js",
+  "src/scenes.js",
+  "test/builder/a1_fixed_step.mjs",
+  "test/builder/a3_carry.py",
+  "test/builder/a3_homes.py",
+  "test/builder/a3_numbers.mjs",
+  "test/builder/a3_spine_index.py",
+  "test/builder/a3_tune_homes.mjs",
+  "data/ (297 files: the 35 homes of the Builds line, see a3_carry.py)",
   "build/HANDOFF.json"
  ],
  "failing_oracles": [],
  "open_items": {
   "not_designed": [
-   "The crew's 'drive' order: the order list offers it and a man who drives answers with a nod; nothing follows (no crewman drives in the game). Listed, not built (B-047).",
-   "A new coat or a barber changing his look so that those who saw the old one lose the mark (ER-COAT-01): the shops sell them; nothing read the record, so it is removed until the step that builds being recognised (B-049).",
-   "Paying a crewman his cut (A40), using a bought constable, and the mix of fighter types in written fights: no game path called them; removed until the step that builds the caller (B-048).",
-   "The hour budget booked by activity (ER-CORE-06): only a test hook read it; removed (B-049).",
-   "A real fight's fall against a hard edge within three seconds of a blow: no fight in the game asked the fall rule; the fighting steps own it, from the prototype (B-054).",
-   "The talk piece's pad and line rules (padCan, lineFree, claims, decide, reply, plain): the game's talk never called them; the talk steps bring them back if the design wants them (B-051)."
+   "A3 plays nothing. A player will meet the old fare table's hours, pick-up places and way texts, which the blueprint's rides redesign (ids by person, hours as windows); the fares system's step takes the rides (B-066).",
+   "The 512 numbers only the tune tables (src/game/tune/) hold have no data row yet; whether they move into data/tune.json (at 476,651 of 512,000 bytes) or a second tune file with its own format is open."
   ],
   "cannots": [
    {
-    "what": "Judging each reader alone over a game week (the builder's own probe, beyond A2-O2's window) could not be done in the slice: on A2-O2's tagged copy a week-long run did not repeat itself.",
-    "workaround_tried": "Tried three ways: one page with a save restored before each run (as O2 does), which crashed the page on its seventh game week; a fresh page for each run, which gave different base digests for the same seed and keys; and one page per group of readers with the save restored, whose two base runs differed within the page (two pages running at once) and one of which crashed on its third week. Checked against the plain build: two fresh pages, one after the other, gave the same hourly world record and save over the whole week, so the cause is not shown to be the game's; it is not found. A2-O1 and A2-O2 do not rest on this."
+    "what": "lines/shared-street.json cannot be one file under the 500 KB cap (1,088,203 bytes; 882,520 compact).",
+    "workaround_tried": "compact JSON first; still over, so split in order into two parts read as one bank (B-061)."
+   },
+   {
+    "what": "map.json cannot carry its file's whole sources on each of its 2,214 records without src (1,655,274 bytes).",
+    "workaround_tried": "compact JSON with the whole sources; then each group's own design rows, 452,929 bytes (B-063)."
+   },
+   {
+    "what": "A2-O3 (the town goldens) cannot run in this copy: ue-probe/perception-golden is outside the sparse set (ENOENT).",
+    "workaround_tried": "none possible here; A3 changed no town file (src/game/sim and the bridge untouched); the verifier's full checkout runs it."
    }
   ],
   "number_sources": [
    {
-    "row": "No new number in this slice. The orders' hint keeps its 10 seconds on screen, moved with its line from crew.js to main.js (presentation, the same value).",
-    "source": "crew.js as slice 1 handed it over (the prototype's line)."
+    "row": "data/tune.json code.* and code.top.* rows (563)",
+    "source": "builder's first value: each the value written in code at the A3 opening, its src naming the file and line"
    },
    {
-    "row": "src/game/tune/rivals.js learnsHarmlessFromNewsworthy 0.3 (slice 1, B-057)",
-    "source": "the prototype's rivals.js act listener (20 Nov), the same value moved from code into data with its src."
+    "row": "data/tune.json clock.game_minutes_per_hour 60, clock.game_minutes_per_day 1440, clock.real_seconds_per_real_minute 60",
+    "source": "builder's first value: units of the game clock (law 5, the 120 s hour)"
    },
    {
-    "row": "src/game/tune/town.js killingFromCrimeLevel 3 (slice 1, B-057)",
-    "source": "kinds.js's own scale (crime 0 none, 1 minor, 2 violence, 3 killing)."
+    "row": "data/people/christine_pickering.json soft_keys",
+    "source": "2.12.3's standard (no number)"
+   },
+   {
+    "row": "data/schemas.json cover.json revolver_through 0 to 1",
+    "source": "cover.json's how_to_read (a chance), CS-37"
    }
   ],
   "proxies": [
-   "The oracles were run from a scratch tree (the branch's own files by git archive, the amended test/oracles/A2 from origin/stage-1-build, src/ from the worktree), not from the worktree itself; the game files are the worktree's own.",
-   "The week probe judges readers on A2-O2's tagged scratch copy of the game, not the game itself (the copy differs only by the tags, the switch and the oracle's calibration)."
+   "map.json's 2,214 records without src name their group's design rows (from the sweep's titles and fields), not each record's own row.",
+   "The 563 code.* tune keys are named from their place in the code (the code line in each row's note), not from a design row; the step building each system should rename and source them.",
+   "Several sweep rows' part ids were added to whole groups of records (every person with a temper for 2.14 and 2.5.3, every principal for 3.2.1 and regular for 3.2.3, every job for GD-08, every side story for 3.3, every crowd zone for 3.2.4 and 5.1.5), as the sweep names a home rather than a record."
   ],
   "player_moments": [
-   "A player who gives a driving crewman the 'drive' order sees a nod and nothing after it: a dead end, as before this step (B-047).",
-   "No driver ran in this slice: A2 proves no story. In the oracles' windows and the probe's week Frank stands where he came off the ferry while the town lives around him; nothing there blocks or loses a player, and nothing a player meets changed in this slice (the captions and the hint read and come as before)."
+   "None judged: A3 proves no story and its oracles play nothing; A1's runs from New game on the A3 build reached control with FAULTS empty (all 11 A1 oracles pass on the final A3 build f00a4714b85a, the week's digests the same twice at both seeds (d825cffb7495 at 1990, 4ae154fd8cfe at 20261207); time to title 5,123 and 5,090 ms, then 6,002 and 5,047 ms, against 5,713 and 5,165 ms on the A2 build). The bundle is 7,811 KB (2,496 KB on the A2 build), the data travelling as text; the time to title is as before here and is judged on his PC (8.11.1, 5 s)."
   ]
  },
- "owed_art": [
-  {
-   "what": "The seven lettering faces as local files (Oswald, Alfa Slab One, Playfair Display, Fredoka, Yellowtail, Courier Prime, Patrick Hand; index.html also named Special Elite and UnifrakturCook)",
-   "why": "Carried from A1 (B-002): the start loaded them from the web, which is a page error in the checks' browser. System faces stand in until they come. Never fetched."
-  }
- ],
+ "owed_art": [],
  "decision_lines": [
-  "B-058",
-  "B-059"
+  "B-060",
+  "B-061",
+  "B-062",
+  "B-063",
+  "B-064",
+  "B-065",
+  "B-066",
+  "B-067",
+  "B-068"
  ],
- "minutes": 55.0,
+ "flagged_oracles": [],
+ "minutes": 42.0,
  "faults": [],
- "next_action": "FOR THE VERIFIER: verify A2. The amended A2 oracles pass on the branch, both seeds, twice with the same record; the A1 oracles pass on the new build. Audit B-047 to B-059, in particular B-058 (four readers that only show something moved from src/game to the shell's main.js, by TECH-PLAN 2 layer 5 and O2's own count of shell sites as presentation; the other way, if that reading is overturned, is to drop the crime.bark event and show its caption at the bark through out.js) and B-059 (an empty econ.week reader removed). Worth knowing before acts enter the windows (A4 on), from the builder's reading, not from a run: three readers act on only some of the events they hear (dial.js moves the dial on a gun among the menaces; book.js on a named debtor fronted or a deed done in the street; firm.js's weekly sync only when the drivers' count has moved since the firm last changed), so in a window where their event comes without their case O2's rule would read them as changing nothing. For the verifier's eye, an observation the builder could not settle: on A2-O2's tagged copy, week-long runs did not repeat (within a page restoring one save, and across pages) and pages crashed after a few game weeks; the plain game repeated its week across two pages on a quiet machine, and A1-O3 passes. Whether a week from New game repeats under load is worth a look before windows grow past a day. IF A2 IS SENT BACK, the next slice starts from the verifier's note on this branch; 2 slices remain on this attempt."
+ "next_action": "Verifier: A3's four oracles pass twice with the same record on this branch (node test/oracles/A3/run.mjs). A1 on the A3 build (node build.mjs --out DIST; node test/oracles/A1/run.mjs DIST): all 11 A1 oracles pass on the final A3 build f00a4714b85a, the week's digests the same twice at both seeds (d825cffb7495 at 1990, 4ae154fd8cfe at 20261207); time to title 5,123 and 5,090 ms, then 6,002 and 5,047 ms, against 5,713 and 5,165 ms on the A2 build. A2-O1 dead rules 0 and A2-O2 live readers pass on the final branch, A2-O2's base digests (afeee2fda6f50170 at 1990, 5a281a9912f132a3 at 20261207) the same as at A2 green, so the moved numbers changed nothing in the world record or the save; A2-O3 needs ue-probe/ (outside this copy; no town file changed). If a further slice is wanted: (1) the 512 numbers only src/game/tune/ holds into data with src, which first needs room: data/tune.json is at 476,651 of the 512,000-byte cap, so split it by group (each part in data/schemas.json) or write it compact; (2) rename and source the 563 code.* rows as their systems are built; (3) after adding or removing any data file, rerun python3 test/builder/a3_spine_index.py (O1 reads the bundle)."
 }
