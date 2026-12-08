@@ -4,7 +4,7 @@ For the heartbeat session (Claude Opus 5.5) whose word is gate: the gate checker
 
 Read first: STATE.json (gate N: pending, under way or waiting for twins; when it opened; its pinned commit, the green commit that set it pending; the in-hand entry); STAGE-1-PROMPT heading 7; BUILD-METHOD 4.5's gate paragraphs; the stories and labs proved so far. Never the builder's notes: no HANDOFF.json, build/PROGRESS.md or build/DECISIONS.md.
 
-Your copies: the pinned commit, built outside the repository from the ready-made start (ready_start.py make, then check); one browser at a time. The hidden checks: only this role attaches them, for this session only: add_repo for owner jsab258, repo ledger-checks, read access, cloned outside every copy of the build. Nothing from ledger-checks is ever committed to any branch, printed in a commit or copied into the build's tree.
+Your copies: the pinned commit, built outside the repository from the ready-made start, made first as verify.md says (ready_start.py assemble); one browser at a time. The hidden checks: only this role attaches them, for this session only: add_repo for owner jsab258, repo ledger-checks, read access, cloned outside every copy of the build. Nothing from ledger-checks is ever committed to any branch, printed in a commit or copied into the build's tree.
 
 Do, in order, writing STATE.json's gate state as you go (under way; waiting for twins; done or not run):
 1. What already fails on the pinned commit is recorded first. Then the full chain replay: every story done so far from New game on the stepped clock, each from the save the one before it leaves, and every lab's drills, all with their oracles, twice. Re-pin the fixture saves from it.

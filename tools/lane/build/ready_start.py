@@ -14,6 +14,11 @@ command checks its copy against that file and stops on any difference.
       compare --out against harness/ready-start.json; exit 0 only when every file matches
   python tools/lane/build/ready_start.py selftest
       plant a one-byte change, a missing file and an extra file in a copy; each must be caught
+  python tools/lane/build/ready_start.py assemble --art D [--out D]
+      what every fresh cloud session does first (8 Dec 2026): the compiled town from harness/ready-start/one-sim.wasm
+      (kept in the repository, since a cloud session may not fetch the toolchain that makes it), the art from D (the
+      13 files read from the published page with the Artifact tool), node_modules by npm ci from the prototype's
+      lock; then check against harness/ready-start.json, never writing it. Exit as check.
 
 node_modules is checked as a tree: every file's path, size and hash, folded into one digest and one
 digest per package, so a changed, missing or added file anywhere in it fails the check, and the failure
@@ -210,9 +215,65 @@ def selftest(out):
     return 0 if all(ok for _, ok in results) else 1
 
 
+STORED_WASM = os.path.join(REPO, "harness", "ready-start", "one-sim.wasm")
+ART_FILES = ["people.jpg", "people.txt", "people_lo.jpg", "tx_plaster_d.jpg", "tx_plaster_n.jpg", "tx_plaza_d.jpg",
+             "tx_plaza_n.jpg", "tx_road_d.jpg", "tx_road_n.jpg", "tx_stone_d.jpg", "tx_stone_n.jpg", "tx_wood_d.jpg",
+             "tx_wood_n.jpg"]
+
+
+def assemble(a):
+    """Gather the ready-made start in a fresh session from what it can reach, then check it; the manifest is never written."""
+    if not os.path.isfile(STORED_WASM):
+        print("NOTHING ASSEMBLED: no stored compiled town at harness/ready-start/one-sim.wasm")
+        return 3
+    art = os.path.abspath(a.art or "")
+    missing = [n for n in ART_FILES if not os.path.isfile(os.path.join(art, n))]
+    if missing:
+        print("NOTHING ASSEMBLED: art missing from %s: %s (read them from the published page with the Artifact tool)" % (art, ", ".join(missing)))
+        return 3
+    out = os.path.abspath(a.out)
+    if out == REPO or out.startswith(REPO + os.sep):
+        print("the ready-made start must live outside the repository")
+        return 2
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(os.path.join(out, "wasm"))
+    os.makedirs(os.path.join(out, "art"))
+    shutil.copy2(STORED_WASM, os.path.join(out, "wasm", "one-sim.wasm"))
+    for n in ART_FILES:
+        shutil.copy2(os.path.join(art, n), os.path.join(out, "art", n))
+    lock_dir = os.path.join(PROTO, "project")
+    work = tempfile.mkdtemp(prefix="ready-start-npm-")
+    for n in ("package.json", "package-lock.json"):
+        src = os.path.join(lock_dir, n)
+        if not os.path.isfile(src):
+            got = None
+            for repo in (REPO, os.environ.get("LEDGER_CLONE", "/home/claude/ledger")):
+                for ref in ("origin/stage-1-build", "HEAD"):
+                    r = subprocess.run(["git", "-C", repo, "show", ref + ":tools/lane/prototype/project/" + n],
+                                       capture_output=True)
+                    if r.returncode == 0:
+                        got = r.stdout
+                        break
+                if got is not None:
+                    break
+            if got is None:
+                print("NOTHING ASSEMBLED: the prototype's %s is not readable" % n)
+                return 3
+            open(os.path.join(work, n), "wb").write(got)
+        else:
+            shutil.copy2(src, work)
+    subprocess.run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=work, check=True,
+                   stdout=subprocess.DEVNULL)
+    shutil.move(os.path.join(work, "node_modules"), os.path.join(out, "node_modules"))
+    shutil.rmtree(work, ignore_errors=True)
+    return report(check(out), out)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["make", "check", "selftest"])
+    ap.add_argument("what", choices=["make", "check", "selftest", "assemble"])
+    ap.add_argument("--art", default=None)
     ap.add_argument("--wasm", default=DEFAULT_WASM)
     ap.add_argument("--assets", default=DEFAULT_ASSETS)
     ap.add_argument("--out", default=DEFAULT_OUT)
@@ -221,6 +282,8 @@ def main():
         return make(a)
     if a.what == "check":
         return report(check(a.out), a.out)
+    if a.what == "assemble":
+        return assemble(a)
     return selftest(a.out)
 
 
