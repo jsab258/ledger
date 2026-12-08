@@ -10,11 +10,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 87,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 120,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
@@ -24,11 +24,11 @@
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
    },
    "last_slice": {
-    "run": "hb-20261207-2344-build",
-    "n": 3,
-    "status": "paused",
-    "checkpoint": "4058ae992",
-    "note": "on the scratch page without the town (the compiled town did not build in this session), O2, O4, O5, O7 and O8 pass, O6 fails only on the scratch page's own line, O3 not run; the wait key's 12 fixed steps break the 4 ms budget (7.1 ms at worst) and are left for the verifier; a load during a written scene leaves its box up (slice 4's first item); O1 unchecked, the ready-made start still absent, so the builder says A1 cannot finish in slice 4 without it"
+    "run": "hb-20261208-0043-build",
+    "n": 4,
+    "status": "ready to verify",
+    "checkpoint": "f8e63cc81",
+    "note": "the session made the ready-made start this slice (town compiled, art from the prototype's page, node_modules) and it checked clean against harness/ready-start.json; the builder reports O1 to O8 passing on the real build; open: the wait key's 99.9th percentile over 4 ms (6.3 and 3.8 ms), the town's hourly call not on the job queue (first call 0.8 to 0.9 ms after warming, B-027), speed-up compared over 17.4 game hours not a week, B-020's five"
    }
   },
   {
@@ -987,6 +987,17 @@
    "did": "slice 3 of A1: builder returned paused; read-only guard, hand-off check and commit guard clean; toolchains fetched for the compiled town but its build failed (script not found from the session's copy)",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "4058ae992"
+  },
+  {
+   "run": "hb-20261208-0043-build",
+   "role": "build",
+   "step": "A1",
+   "start": "2026-12-08T00:44:05+01:00",
+   "end": "2026-12-08T01:23:00+01:00",
+   "minutes": 39,
+   "did": "slice 4 of A1: ready-made start made and checked clean; builder returned ready to verify; read-only guard, hand-off check and commit guard clean",
+   "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
+   "checkpoint": "f8e63cc81"
   }
  ],
  "reviews": [],
