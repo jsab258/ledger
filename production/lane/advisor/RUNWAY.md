@@ -16,5 +16,6 @@ The advisor's list, checked at every morning and evening summary against the bui
 | C30 | D25's watchman and grey van in data before C30 may choose D25; Juris Kalnins's people file | advisor | owed |
 | gate 1 (after B9) | The hidden twins for gate 1 in ledger-checks; leak_scan.py skipping the private repository's own files; his labs page (about 20 minutes of his notes) | advisor, then him | owed |
 | gate 2 (after C16) | His decision on the prototype's size: stages 2 and 3 in the browser in full, or only what is new there (deepened systems, key story scenes judged in play) with the rest straight into Unreal; brought with stage 1's measured costs and the efficiency trend (his ok, 8 Dec 09:58) | advisor, then him | owed |
+| after A1's oracles are hardened (before A2) | DeepSeek trial 2 (his yes 12:31): V4.1 Flash and V4 Pro side by side, the live build's own brief, judged by oracles, guard and a blind read; he pastes one line into a claude.ai/code session in his environment | advisor, then him | brief ready |
 | any time | Ron's and Darren's acted voice reference within his rules (no paid service, no hiring), or his call | advisor | owed |
 | any week | "Unless he approves more allowance": a per-week ceiling in STATE.json that heartbeat.py honours, set only by his words | advisor (next tools batch) | owed |
