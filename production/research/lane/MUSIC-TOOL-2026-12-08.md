@@ -1,0 +1,68 @@
+# The music tool for the radio's instrumentals (8 December 2026)
+
+Job PC-BRIEF-1, step 4. BUILD-METHOD 4.13: stage 1's 10 to 12 period-style instrumentals are made on his PC "with a local music tool on the licence allowlist"; his PC's order (n07-5) asks for "the music tool the advisor names". Method: CLAUDE.md's research method (questions first, primary sources, each claim with its link and the date read, unverified marked, what was not reached listed, one fresh reviewer).
+
+## Verdict
+
+Stable Audio Open 1.0 (Stability AI), run locally with Stability's own stable-audio-tools code or in ComfyUI. It is the one local tool the allowlist names whose weights licence admits a commercial game: the Stability AI Community License (last updated 5 July 2024) grants a revocable, royalty-free licence for commercial use to a maker whose annual revenue, with his affiliates', is under US$1,000,000, after a registration with Stability AI; as between him and Stability AI he owns the outputs "to the extent permitted by applicable law", which promises no copyright in them. Its code (stable-audio-tools) is MIT.
+
+Shortfalls first:
+- Running it on his graphics card is unverified. AMD's ROCm on Windows (7.2.1) does not list the RX 6700 for PyTorch; a DirectML or ZLUDA route is not confirmed by any source read. What is confirmed is that the model's own code falls back to the processor when no CUDA card is present, so it runs locally on Windows on the processor at an unmeasured speed. The first instrumental (order item n07-5) is the measurement: try the card through ComfyUI first, the processor if that fails, and record the time per piece.
+- Each piece is at most 47 seconds. A radio instrumental longer than that must be looped or joined in the edit; whether that sounds right is for his ear (SND-38).
+- Registration: commercial use needs a registration with Stability AI (stability.ai/community-license) before the first file that ships. That is his sign-in, so it is his to do.
+- Attribution is a reading, not settled. Section 4(a) asks for the licence notice and "Powered by Stability AI" on a related website when the model or a derivative is distributed "or a product or service that uses any portion of them". Outputs are not derivative works, so a game shipping only the audio files is read as outside it; one line, "Powered by Stability AI", in the game's credits and THIRD-PARTY.md costs nothing and removes the doubt, and is recommended.
+- If revenue, with affiliates, ever passes US$1,000,000, the licence ends, an enterprise licence must be asked for, and section 4(f) requires deleting and ceasing use of the model; the licence does not say what happens to outputs already shipped.
+- The weights are gated on Hugging Face: the terms are accepted there, with his account, before the download.
+
+## The questions, written before any search
+
+1. Which music tools does the allowlist name, and what does it require of them?
+2. What licence covers MusicGen's code, and what covers its weights?
+3. What licence covers Stable Audio Open's weights (1.0 and Small), with what conditions for a commercial game, and what licence covers its code?
+4. Does ElevenLabs Music run locally?
+5. Can the chosen tool run on Windows on his card, an AMD Radeon RX 6700 with 10 GB, and if not, how else locally?
+6. What does it make: length, sample rate, channels?
+7. If no listed tool qualified, or one qualified poorly, what is the nearest candidate and what does it lack?
+
+## Findings
+
+1. The allowlist (ledger-v2/research/license-allowlist.md, last changed 30 Nov 2026, read 8 Dec 2026). Header: "law; verify weights license, not code license; recheck at ship". Ship-safe item 5: "Music: self-hosted MusicGen (MIT) or Stable Audio Open; ElevenLabs Music if adopted. Final pick re-verified when radio production starts (open-questions 4)." Process 2: "New tool adoption requires a decision record citing the weights license." Never ship 6 bars Suno or Udio output. The project's own records note the weights check was never done (production/research/pre-production/2-FEASIBILITY.md row 29; CREDITS-MAP.md: "the final weights-licence check is owed when radio production starts").
+
+2. MusicGen fails on its weights. The MusicGen model card: "Code is released under MIT, model weights are released under CC-BY-NC 4.0." Its primary intended use is "research on AI-based music generation" (https://facebookresearch.github.io/audiocraft/model_cards/MUSICGEN_MODEL_CARD.html, read 8 Dec 2026). The AudioCraft README names the same two files, LICENSE (MIT, code) and LICENSE_weights (CC-BY-NC 4.0, weights) (https://raw.githubusercontent.com/facebookresearch/audiocraft/main/README.md, read 8 Dec 2026). The allowlist's "(MIT)" is the code licence; a non-commercial weights licence does not admit a commercial game, so MusicGen is out, by the allowlist's own header.
+
+3. Stable Audio Open passes on its weights, with conditions.
+   - Model card (https://huggingface.co/stabilityai/stable-audio-open-1.0, read 8 Dec 2026): licence "stable-audio-community", the Stability AI Community License; "For commercial use, please refer to https://stability.ai/license"; up to 47 s, stereo, 44.1 kHz, about 1B parameters; trained on 486,492 recordings from Freesound and the Free Music Archive under CC0, CC BY or CC Sampling+; code stable-audio-tools; the example code uses "cuda" if available, otherwise "cpu".
+   - The licence text (https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md, read 8 Dec 2026): "STABILITY AI COMMUNITY LICENSE AGREEMENT", "Last Updated: July 5, 2024". Section 3 grants a "non-exclusive, worldwide, non-transferable, non-sublicensable, revocable and royalty-free limited license" for any Commercial Purpose; "You must register with Stability AI at (https://stability.ai/community-license)"; if You or Your Affiliates generate more than USD $1,000,000 in annual revenue, "any licenses granted to You under this Agreement shall terminate as of such date" and an enterprise licence must be requested. Section 4(a): "If You distribute or make available the Stability AI Materials or a Derivative Work to a third party, or a product or service that uses any portion of them, You shall" keep the notice and display "Powered by Stability AI" on a related website. Derivative Works exclude "the output of any Model", so the reading here is that a game shipping only the audio files is outside 4(a); that reading is not settled, hence the credits line recommended above. Section 4(b): use, "including any output or results", must comply with applicable laws, including trade control laws. Section 4(c): "As between You and Stability AI, You own any outputs generated from the Models or Derivative Works to the extent permitted by applicable law." Section 4(f): on termination, "You shall delete and cease use of any Stability AI Materials or Derivative Works." Outputs may not be used "to create or improve any foundational generative AI model". Use follows Stability's Acceptable Use Policy (not read; listed below).
+   - Stability's licence page (https://stability.ai/license, read 8 Dec 2026): the Community licence is "For researchers, developers, small businesses, and creators with less than $1M in annual revenue".
+   - Stable Audio Open Small (https://huggingface.co/stabilityai/stable-audio-open-small, read 8 Dec 2026): the same Community License; 0.5B parameters, up to 11 s, stereo, 44.1 kHz, tuned for Arm processors. Too short for radio pieces; a fallback only if 1.0 will not run.
+   - Code: stable-audio-tools shows an MIT licence and a LICENSE file (https://github.com/Stability-AI/stable-audio-tools, read 8 Dec 2026; the copyright line was not visible on the page). Its README asks for Python 3.10 and PyTorch 2.5 or later and says nothing of AMD, Windows or ROCm (https://raw.githubusercontent.com/Stability-AI/stable-audio-tools/main/README.md, read 8 Dec 2026).
+   - ComfyUI loads the same model as stable-audio-open-1.0.safetensors (2.3 GB) with t5-base as its text encoder (https://docs.comfy.org/tutorials/audio/stable-audio/stable-audio-1, read 8 Dec 2026); ComfyUI's own licence was not read here (it is a tool on his PC, never shipped; read it before install).
+
+4. ElevenLabs Music is an online service, not a local tool, so it does not meet 4.13's "local music tool". Not read at source today (unverified as worded; the allowlist itself lists it only "if adopted").
+
+5. His card. The project's records say his PC has an AMD Radeon RX 6700 with about 10 GB and no NVIDIA card (production/research notes on TRELLIS and HY-MOTION; the Pocket helper runs on DirectML). AMD's ROCm Windows support matrix (ROCm 7.2.1) lists PyTorch on Windows for gfx1200 and gfx1201 (RX 9070, RX 9060 XT, AI PRO R9700), gfx1100 (RX 7900 XTX, PRO W7900) and gfx1101 (RX 7700) only; no RX 6000 card (https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compatibility/compatibilityrad/windows/windows_compatibility.html, read 8 Dec 2026). So the CUDA-or-ROCm path is closed on this card. No source read today confirms Stable Audio Open on a DirectML or ZLUDA build of ComfyUI on an RX 6000 card: unverified. The processor path is confirmed by the model card's code; its speed is not measured.
+
+6. Output: Stable Audio Open 1.0 makes up to 47 s of 44.1 kHz stereo (model card, above). The radio filter in the game's mix takes the files dry (4.13), so they are delivered dry and the game narrows them.
+
+7. Nearest candidates, each lacking a place on the allowlist by name:
+   - Stable Audio 3.0, Small-Music (and Medium), released 20 May 2026 as open weights under the same Stability AI Community License, trained "on fully licensed data", Small-Music up to 2:00 and able to run on a processor, Medium up to about 6:20 (https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models, read 8 Dec 2026; https://blog.comfy.org/p/stable-audio-3-day-0-support, read 8 Dec 2026; https://huggingface.co/stabilityai/stable-audio-3-medium, read 8 Dec 2026, licence "stable-audio-community", 2B parameters). Better suited to two-minute radio pieces, but the allowlist names "Stable Audio Open", a different model line, so it needs a decision record citing its weights licence (allowlist process 2) before use. The Small-Music card itself was not read, and the reviewer reports that the Medium page's licence link may lead to the older Stable Audio Open text: read the licence file that actually ships with the weights before any such record.
+   - ACE-Step 1.5, which AMD's post of 4 Feb 2026 calls MIT-licensed and "free for commercial use", runs through ComfyUI on ROCm 7.2 and names only the Radeon AI PRO R9700 and Ryzen AI Max+ (https://www.amd.com/en/blogs/2026/commercial-grade-ai-music-generation-on-amd-ryzen-ai-and-radeon-ace-step-1-5.html, read 8 Dec 2026). It lacks a place on the allowlist, its weights licence was not read at its own source, and its AMD route needs ROCm, which this card lacks on Windows.
+
+## Not reached or not confirmed
+
+- A run of any music tool on his PC (the cloud cannot reach it; the first instrumental is that measurement).
+- Stable Audio Open on DirectML or ZLUDA on an RX 6000 card; its speed on his processor.
+- ElevenLabs Music's terms (not read today).
+- ComfyUI's licence; the stable-audio-tools copyright line; the Stable Audio 3.0 Small-Music model card and the licence file shipped with Stable Audio 3.0's weights; ACE-Step's own weights licence.
+- Stability's Acceptable Use Policy (stability.ai/use-policy), which the licence incorporates: not read; read it before the first piece.
+- Note on dates: the fetch tool served stored copies of several pages, retrieved between 5 and 8 December 2026; each was read on 8 December 2026.
+
+## What the PC does with it
+
+The instrumentals' briefs (period, tempo, instruments, length) come with the radio writing job before step C2c (4.13). Until then, the PC prepares only the route: accept the model's terms on Hugging Face, register for the Community License (his sign-in), install, and make one test piece to measure the card or processor route. Once registered, and only then, each piece carries its tool and licence line (SND-22): "Stable Audio Open 1.0, Stability AI Community License (5 July 2024), commercial use under US$1M revenue, registered <date>".
+
+Records: the adoption is recorded in DECISIONS.md (8 Dec 2026, PC-BRIEF-1) citing the weights licence, as the allowlist's process 2 asks. The allowlist's item 5 still reads "self-hosted MusicGen (MIT)", which is MusicGen's code licence; its weights are CC-BY-NC 4.0, so the line is open for correction by whoever keeps the allowlist.
+
+## Review
+
+One fresh reviewer (a separate headless Claude Opus 5.5 session, read-only, 8 Dec 2026) checked the licence claims against the allowlist and the cited sources. Verdict: the choice of Stable Audio Open 1.0 stands. Its two must-fixes were applied: output ownership now carries "to the extent permitted by applicable law", and the attribution trigger is quoted in full and marked a reading, with a credits line recommended. Its smaller points were applied too: affiliates, revocability, termination and deletion; section 4(b); the unread Acceptable Use Policy listed; "the one local tool"; the SND-22 tag only after registration; the Stable Audio 3.0 licence link caution; the decision record and the allowlist's MusicGen line. It confirmed the licence date, the commercial grant, registration, the outputs' exclusion from derivative works, the no-training clause, the model's length, rate and size, the training data's licences, the gated download, and MusicGen's non-commercial weights.
