@@ -29,7 +29,18 @@ reading", "steps": [{"id", "share", "planned_hours", "status": todo | red | buil
 run", "opened"}], "sessions": [{"role", "step", "start", "end", "minutes"}], "reviews": [{"at_builder_minutes"}],
 "failure_events": [{"at", "what"}], "progress": [{"at", "step"}], "side_list": [...], "harness_due": [{"piece",
 "before"}], "lab_notes": {"page_up": time, "arrived": bool}, "unclean_stops": [{"run", "role", "step", "claimed",
-"found", "by", "lease", "checkpoints_since_handoff", "console_errors"}], "blocks_cleared": [{"step", "at", "why"}]}.
+"found", "by", "lease", "checkpoints_since_handoff", "console_errors"}], "blocks_cleared": [{"step", "at", "why"}],
+"week_ceiling": {"percent", "week_from", "words", "set_at", "source"}}.
+
+The week's ceiling (8 Dec 2026, TOOLS-B4). The allowance rule stops at 85 (P + r < 85). STATE.json's
+"week_ceiling" puts another number in its place for one week, and is written only from his own words: "words"
+quotes him (the number must appear in them), "source" says where he said it (his page's row and time, or the
+DECISIONS.md line), "set_at" when it was written, "week_from" the Monday 13:00 reset of the week it is for (left
+out: the reset before set_at). heartbeat.py honours it only while week_from is the current week's reset, so it
+lapses at the next Monday reset with nothing to clear. A percent outside 1 to 100, no words, words without the
+number, or a week_from that is not a Monday 13:00 reset: the field is ignored, 85 holds, and the why says so. The
+fallback (readings over 24 hours old) keeps its 75, or his ceiling when that is lower. The Fable line (95) is not
+touched by it.
 
 Unclean stops (4.6). A stamp neither live nor stopped (dead: not refreshed for 12 minutes; expired: claimed 85
 minutes ago or more) is an unclean stop of the run, role and step it names. Until STATE.json holds that run in
@@ -88,6 +99,7 @@ WORK_ROLES = ("build", "verify", "review", "gate")
 REAL_BUILD, REAL_LEASE = "stage-1-build", "stage-1-lease"
 _COUNT_UNCLEAN = True  # the selftest turns it off once, as its planted fault
 _COUNT_UNCLEAN_FABLE = True  # likewise for the unclean builds in the Fable meter
+_HONOUR_WEEK_CEILING = True  # the selftest turns it off once, as its planted fault
 
 
 def t(s):
@@ -144,9 +156,44 @@ def burn_rate(state, counted):
     return min(rates[-1], R_DEFAULT), "newest build-only interval"
 
 
+def week_ceiling(state, now):
+    """(ceiling, note): his ceiling for the current week from STATE.json's week_ceiling, else 85. The note is empty
+    when there is no field, and names the field's week, or why it was ignored, when there is one."""
+    wc = (state or {}).get("week_ceiling")
+    if not wc or not _HONOUR_WEEK_CEILING:
+        return CEILING, ""
+    reset = last_reset(now)
+    try:
+        pct = wc.get("percent")
+        if isinstance(pct, bool) or not isinstance(pct, (int, float)) or not 1 <= pct <= 100:
+            return CEILING, "week_ceiling ignored: percent %r is not a number from 1 to 100" % (pct,)
+        words = str(wc.get("words") or "").strip()
+        if not words:
+            return CEILING, "week_ceiling ignored: no words of his"
+        num = ("%g" % pct)
+        if not re.search(r"(?<![\d.])%s(?!\d|\.\d)" % re.escape(num), words):
+            return CEILING, "week_ceiling ignored: %s is not in his words" % num
+        if wc.get("week_from"):
+            wf = t(wc["week_from"])
+            if last_reset(wf) != wf:
+                return CEILING, "week_ceiling ignored: week_from %s is not a Monday 13:00 reset" % wc["week_from"]
+        elif wc.get("set_at"):
+            wf = last_reset(t(wc["set_at"]))
+        else:
+            return CEILING, "week_ceiling ignored: neither week_from nor set_at"
+    except (AttributeError, TypeError, ValueError) as e:
+        return CEILING, "week_ceiling ignored: %s" % e
+    if wf != reset:
+        return CEILING, "week_ceiling for the week from %s has lapsed or not begun" % wf.astimezone(ZURICH).isoformat(timespec="minutes")
+    return float(pct), "his ceiling for the week from %s" % wf.astimezone(ZURICH).isoformat(timespec="minutes")
+
+
 def allowance(state, readings, now):
     """(ok, why, rows)."""
     reset = last_reset(now)
+    ceiling, cnote = week_ceiling(state, now)
+    cnote = "; " + cnote if cnote else ""
+    fallback = min(FALLBACK_CEILING, ceiling)
     counted = [r for r in readings if r["at"] >= reset and r["at"] <= now]
     newest_any = max((r for r in readings if r["at"] <= now), key=lambda r: r["at"], default=None)
     age_h = (now - newest_any["at"]).total_seconds() / 3600 if newest_any else None
@@ -157,15 +204,15 @@ def allowance(state, readings, now):
         base = counted[-1] if counted else None
         p0, since = (base["percent"], base["at"]) if base else (0.0, reset)
         P = p0 + session_hours(state, since, now) * R_DEFAULT
-        ok = P + R_DEFAULT < FALLBACK_CEILING
-        return ok, "fallback (newest reading %s): P %.1f, P + 12 %s 75" % ("none" if newest_any is None else "%.0f h old" % age_h, P, "<" if ok else ">="), []
+        ok = P + R_DEFAULT < fallback
+        return ok, "fallback (newest reading %s): P %.1f, P + 12 %s %g%s" % ("none" if newest_any is None else "%.0f h old" % age_h, P, "<" if ok else ">=", fallback, cnote), []
     if not counted:
         return False, "no reading since the reset of %s; the newest is %.0f hours old" % (reset.isoformat(), age_h), []
     r, why_r = burn_rate(state, counted)
     base = counted[-1]
     P = base["percent"] + session_hours(state, base["at"], now) * r
-    ok = P + r < CEILING
-    return ok, "P %.1f (reading %.0f%% + session hours x r %.1f, %s), P + r %s 85" % (P, base["percent"], r, why_r, "<" if ok else ">="), []
+    ok = P + r < ceiling
+    return ok, "P %.1f (reading %.0f%% + session hours x r %.1f, %s), P + r %s %g%s" % (P, base["percent"], r, why_r, "<" if ok else ">=", ceiling, cnote), []
 
 
 def fable_from_rows(rows):
@@ -672,9 +719,59 @@ def selftest():
     bad += bad_refs
     n_builder, bad_builder = builder_selftest()
     bad += bad_builder
-    total = len(cases) + 4 + n_unclean + n_refs + n_builder
+    n_week, bad_week = week_ceiling_selftest(S, stopped)
+    bad += bad_week
+    total = len(cases) + 4 + n_unclean + n_refs + n_builder + n_week
     print("%d of %d hold" % (total - bad, total))
     return 1 if bad else 0
+
+
+def week_ceiling_selftest(S, stopped):
+    """His ceiling for one week (TOOLS-B4): in place of 85 for that week only, set from his words, lapsing at the
+    Monday 13:00 reset. Then the planted fault: the field not honoured, which the raised-ceiling case must catch."""
+    global _HONOUR_WEEK_CEILING
+    now = t("2026-12-09T10:00:00+01:00")  # a Wednesday; the week's reset is Monday 7 Dec 13:00
+    rd = lambda at, p: {"at": t(at), "percent": p, "build_only": False}
+    r80 = [rd("2026-12-09T09:30:00+01:00", 80)]  # P 80, P + r 92: over 85
+    r50 = [rd("2026-12-09T09:30:00+01:00", 50)]  # P 50, P + r 62
+    old = [rd("2026-12-08T04:00:00+01:00", 30)]  # 30 h old: the fallback, P 30, P + 12 42
+    W = lambda pct=95, words="Let it run to 95 this week.", **kw: dict({"percent": pct, "week_from": "2026-12-07T13:00:00+01:00", "words": words,
+                                                                    "set_at": "2026-12-09T09:00:00+01:00", "source": "his page, 9 Dec 09:00"}, **kw)
+    nowk = lambda d: {k: v for k, v in d.items() if k != "week_from"}
+    cases = [
+        ("week ceiling: none, a reading of 80 waits (85)", S(), r80, now, "wait", " 85"),
+        ("week ceiling: his 95 for this week lets it build", S(week_ceiling=W()), r80, now, "build", None),
+        ("week ceiling: his 95 for last week has lapsed (85)", S(week_ceiling=W(week_from="2026-11-30T13:00:00+01:00")), r80, now, "wait", "allowance: P 80.0"),
+        ("week ceiling: still his on Monday 12:59, before the reset", S(week_ceiling=W()), [rd("2026-12-14T12:30:00+01:00", 80)], t("2026-12-14T12:59:00+01:00"), "build", None),
+        ("week ceiling: lapsed at Monday 13:00, the reset (85)", S(week_ceiling=W()), [rd("2026-12-14T13:05:00+01:00", 80)], t("2026-12-14T13:10:00+01:00"), "wait", "allowance: P 80.0"),
+        ("week ceiling: words without the number are not his setting (85)", S(week_ceiling=W(words="Let it run longer this week.")), r80, now, "wait", " 85"),
+        ("week ceiling: 195 in his words does not set 95 (85)", S(week_ceiling=W(words="Row 195: let it run.")), r80, now, "wait", " 85"),
+        ("week ceiling: no words (85)", S(week_ceiling=W(words="")), r80, now, "wait", " 85"),
+        ("week ceiling: 150 is not a percent (85)", S(week_ceiling=W(pct=150, words="150")), r80, now, "wait", " 85"),
+        ("week ceiling: week_from not a Monday 13:00 reset (85)", S(week_ceiling=W(week_from="2026-12-08T09:00:00+01:00")), r80, now, "wait", " 85"),
+        ("week ceiling: no week_from, set_at this week counts for this week", S(week_ceiling=nowk(W())), r80, now, "build", None),
+        ("week ceiling: no week_from, set_at last week has lapsed (85)", S(week_ceiling=nowk(W(set_at="2026-12-06T20:00:00+01:00"))), r80, now, "wait", " 85"),
+        ("week ceiling: his 60 holds it lower (62 waits)", S(week_ceiling=W(pct=60, words="Stop at 60% this week.")), r50, now, "wait", " 60"),
+        ("week ceiling: without it 62 builds", S(), r50, now, "build", None),
+        ("week ceiling: his 40 lowers the fallback's 75 (42 waits)", S(week_ceiling=W(pct=40, words="40 this week, no more.")), old, now, "wait", " 40"),
+        ("week ceiling: his 95 leaves the fallback at 75", S(week_ceiling=W()), old, now, "build", None),
+    ]
+    bad = 0
+    for name, state, readings, at, want, has in cases:
+        word, why, _ = decide(state, stopped, readings, at)
+        ok = word == want and (has is None or has in why)
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + name + ": " + word + ("" if ok else " (wanted %s with %r; %s)" % (want, has, why)))
+    # planted: the field not honoured; the raised-ceiling case must then wait
+    _HONOUR_WEEK_CEILING = False
+    try:
+        word, why, _ = decide(S(week_ceiling=W()), stopped, r80, now)
+    finally:
+        _HONOUR_WEEK_CEILING = True
+    ok = word == "wait"
+    bad += not ok
+    print(("ok   " if ok else "FAIL ") + "planted: his ceiling not honoured, the 95 case is caught (it waits): " + word)
+    return len(cases) + 1, bad
 
 
 def unclean_selftest(now, S, stopped, fresh):

@@ -10,7 +10,7 @@ Every number below is a first value for the loops to retune unless it carries a 
 
 ## 1. Shortfalls first
 
-1. No feel number is measured. Draw, aim settle, sway, recoil and aim return, rate of fire, reload, the empty click cue: all wait on the footage measuring on the PC (section 5.3). The one sway figure here (about 1.0 degree steady) is derived from the combat simulator's gun table, not from footage or from life.
+1. No feel number is measured from life. Draw, aim settle, sway, recoil and aim return, rate of fire, reload, the empty click cue: all wait on the footage measuring on the PC (section 5.3). Since 7 Dec the footage pass gives the revolver's rate of fire, reload and aim return as leads from game footage (section 5.3). The one sway figure here (about 1.0 degree steady) is derived from the combat simulator's gun table, not from footage or from life.
 2. The sound bands rest on thin real figures. The open-country reach comes from one television test (Indiana State Police with a .45 pistol and an AR-15, not a .38 revolver or a shotgun, May 2017) and one vendor blog with no method and no date (ShotSpotter, now SoundThinking). The scaling into a town by day uses the Core's own distance law and an assumed gap of about 20 dB between a quiet range and a town street by day: that gap is judgement, not read at source. No 1990 background level for a British port street was read; the 1990 National Noise Incidence Study was reached only as shares of dwellings above 55 and 65 dB (Hansard and the BRE abstract). The sawn-off's factor over the revolver (1.4) is judgement. No source was found on how far off people recognise a gunshot as a gunshot; the near band's edge is judgement built on the echo research.
 3. Pinning by fear rests on 1970s US Army research about rifle and machine-gun rounds passing soldiers in the field (Kubala and Warnick 1979, a review). It is not about pistols in a street. In that data the .45 pistol was the second least frightening weapon tested, after a flechette round.
 4. Soft cover rests on one study: 9 mm, .22 and .44 Magnum at 15 ft against a modern police car door (Fogleman and others, 2005). Not a .38 Special, not a 1990 British car, and nothing on shotgun pellets through doors or wooden stalls.
@@ -249,17 +249,17 @@ Checked out: blind-fire tricks as a player verb beyond the rule (out: only men a
 
 ### 5.3 What still waits on the footage measuring on the PC
 
-Each is a tune.json row with a working value today, marked owed. Measure in RDR2 (revolvers, a double-barrelled sawn-off) and GTA V (a revolver, a sawn-off), and GTA VI first if it is installed (rulings of 17 and 23 Nov: the higher bar wins). KCD2 is the bar for finish but holds no revolver or shotgun, so it gives no numbers here.
+Each is a tune.json row with a working value today, marked owed. The footage pass of 7 Dec 2026 (feel-footage-2026-12/ROWS-GUNS.md, applied to tune.json by FEEL-ROWS-1 on 8 Dec) gave three of them (aim return, rate of fire, the revolver's reload) as leads, kept the draw and the click cue, and added the sawn-off's reload, each marked in the table; the rest stay owed. Measure in RDR2 (revolvers, a double-barrelled sawn-off) and GTA V (a revolver, a sawn-off), and GTA VI first if it is installed (rulings of 17 and 23 Nov: the higher bar wins). KCD2 is the bar for finish but holds no revolver or shotgun, so it gives no numbers here.
 
 | Row | Working value | What to measure |
 |---|---|---|
-| gun.draw_s | 1.5 s | press to the gun up from under a coat |
+| gun.draw_s | 1.5 s (kept by the footage pass: RDR2's 0.13 to 0.16 s open-holster draw, a lead, does not fit a coat) | press to the gun up from under a coat |
 | gun.aim_time_s | 0.4 s | gun up to aim settled (the readable raise of CS-36) |
 | gun.recoil_deg | 3 | barrel kick per shot, revolver and sawn-off apart |
-| gun.aim_return_s | 0.5 s | kick back to settled |
-| gun.rate_of_fire_per_s | 1.5 | aimed shots a second at a man at 8 m |
-| gun.reload_s | 3 s | to be split: per round for the revolver, break and two for the sawn-off |
-| gun.empty_click_cue_s | 0.3 s | click to the hand's reaction |
+| gun.aim_return_s | 0.1 s (footage pass, GTA V, a lead; was 0.5 s) | kick back to settled |
+| gun.rate_of_fire_per_s | 2.0 for the revolver (footage pass, GTA V and RDR Online, each a lead: the fastest checked cadence, which may be capped by the player's pace; was 1.5) | aimed shots a second at a man at 8 m |
+| gun.reload_s | 2.7 s for the revolver from empty, band 2.3 to 2.7 (footage pass, GTA V and RDR2, each a lead; was 3 s); the sawn-off's break and two in gun.reload_sawn_off_s, 0.9 s (a lead, the lab choosing within 0.9 to 2.1) | to be split: per round for the revolver (not read) |
+| gun.empty_click_cue_s | 0.3 s (kept by the footage pass as a design value, none found) | click to the hand's reaction |
 | gun.hit_chance_by_distance, gun.hit_chance_moving_modifier | 0.9, 0.5 | replaced by sway rows (gun.sway_steady_deg and its factors); kept until the range lab fits them |
 | gun.leg_shot_stops_runner_s, gun.arm_shot_disarms_chance | 1, 0.8 | CS-31 already decides these by zone; measure only the stagger and drop timings |
 | new: gun.sway_steady_deg | 1.0 | sway when settled, by footage of a still aim |

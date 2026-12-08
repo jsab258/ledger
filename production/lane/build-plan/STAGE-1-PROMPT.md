@@ -270,7 +270,7 @@ Routes: P R.
 Builds: 1.3.8 1.3.12 CS-29 CS-30 RT-11 FIT-P17 FIT-P18 CS-04 CS-09 CS-11 6.11.4 LAB-RING-1V1 LAB-RING-2V1 LAB-RING-RON LAB-RING-KNIFE LAB-RING-TAKEDOWN LAB-RING-TEMPERS CS-06 1.3.6.
 Reads: CS-03; build/notes/SCOUT-fight-ring.md; blueprint/combat/SIM.
 Proves: lab-fight.
-Finish: the six drills whole by pad; careful and masher bots, 2,000 runs a drill and temper; decided fights within 5 points of results.json (careful two on one about 43% won, the masher under 10%; the careful choke about 87%).
+Finish: the six drills whole by pad; careful and masher bots, 2,000 runs a drill and temper; decided fights within 5 points of results.json (careful two on one about 40% won, the masher under 10%; the careful choke about 87%).
 Routes: P R.
 
 ### B6 Sight and sound
@@ -292,7 +292,7 @@ Routes: P R.
 ### B8 The player's gun
 2.1; 1.2 to 1.8 h; first, Fable.
 Builds: 6.11.6 LAB-RANGE-TARGETS LAB-RANGE-MOVING LAB-RANGE-REVOLVER-SAWNOFF LAB-RANGE-HEARD-AFAR CS-23 RT-10 CS-46 CS-45 GF-RELOAD GF-SHOT-BANDS 1.3.10.
-Reads: CS-31 AX-05; blueprint/combat/GUNFIGHT-RULES-2026-12.md; data/verbs.json, sounds.json.
+Reads: CS-31 AX-05; blueprint/combat/GUNFIGHT-RULES-2026-12.md; data/verbs.json, sounds.json, tune.json.
 Proves: lab-range.
 Finish: the four drills whole; 2,000 aimed shots a case within 5 points of the simulator (revolver: arm at 3 m 63%, legs at 8 m 47%, body at 8 m 79%); six shots then the click; CS-45's golden band rows; every shot heard by mix().
 Routes: P R.

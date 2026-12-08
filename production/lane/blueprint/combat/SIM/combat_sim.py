@@ -35,7 +35,7 @@ from collections import Counter, defaultdict
 TUNE = {
     # CS-02 actions: wind-up s, recovery s, wind cost, force, line (the zone it is aimed at)
     "act": {
-        "jab":    dict(wu=0.32, rec=0.25, wind=0.12, force=1.0, kind="blunt"),
+        "jab":    dict(wu=0.22, rec=0.25, wind=0.12, force=1.0, kind="blunt"),   # tune fight.jab_lands_s, band 0.16 to 0.27 (FEEL-ROWS-1, 8 Dec 2026); was 0.32
         "heavy":  dict(wu=0.74, rec=0.50, wind=0.20, force=2.6, kind="blunt"),
         "kick":   dict(wu=0.55, rec=0.45, wind=0.10, force=1.7, kind="blunt"),
         "stamp":  dict(wu=0.60, rec=0.40, wind=0.09, force=1.3, kind="blunt"),   # boot on a downed man
