@@ -5,16 +5,16 @@
  "slice": 1,
  "run": "hb-20261208-1544-build",
  "model": "Claude Opus 5.5",
- "written": "2026-12-08T16:23+01:00",
+ "written": "2026-12-08T16:27+01:00",
  "status": "oracle flagged",
  "what_changed": [
   "THE DEAD-RULES CHECK READS 0 (A2-O1 passes): DEAD RULES: 0 (0 + 0 + 0 + 0 + 0 + 0), where the opening read 231 (30 + 109 + 25 + 56 + 2 + 9). Every dead rule was removed with a decision line or its reading made plain; none was met by a write made for the check.",
-  "Kind 3, events nobody heard (25): each emit removed (B-047). Kind 6, exports nothing called (9): removed with their hook entries; dial.dialAt and feel.assistOn kept unexported for the test hooks that read them (B-048). Kind 4, saved fields written and never read (57, with acts.beatLog and fightx.lastMix that the first removals left): removed from fresh() with every write; no field added, so the save version stays (B-049). Kind 1, rule functions never called (36, then crew.pay, fights.mixAllowed, law.boughtMan, life.named left by B-048, and fights.fall by B-054): removed; the debts piece, never imported, deleted whole; the prototype keeps every one (B-051). Kind 5 (2): the officer's log line moved to where he sets off; the unpaid driver's Ledger line written in the day's own loop (B-052). Kind 2, returned fields no caller read (113): 103 removed from the pieces, every gameOver among them (his ruling of 12 Oct); three readings the check could not see made plain (the hold-up and the inspection hand their outcome out of the scene; the dial's memory handed back field by field) (B-054).",
-  "THE IDLE READERS (A2-O2): 0 dead of 48 on both seeds, where the opening read 9. The act event goes out under families by the kind's own facts (act.crime, act.killing, act.damage, act.menace), each heard only by systems that act on it (B-050). The rivals read what their own people saw from those people's memories each game minute, at the act's own time (B-053; their 0.3 newsworthiness floor moved into src/game/tune/rivals.js as learnsHarmlessFromNewsworthy with its src). The real town's hour gives its news as town.ellis and town.taken, which law hears; town.hour had no reader left and is no longer emitted; the town's unread asks, tea and last removed (B-055).",
+  "Kind 3, events nobody heard (25): each emit removed (B-047). Kind 6, exports nothing called (9): removed with their hook entries; dial.dialAt and feel.assistOn kept unexported for the test hooks that read them (B-048). Kind 4, saved fields written and never read (57, with acts.beatLog and fightx.lastMix that the first removals left): removed from fresh() with every write; no field added, so the save version stays (B-049). Kind 1, rule functions never called (30 at the opening; 6 more left by the first removals: crew.pay, fights.mixAllowed, law.boughtMan and life.named by B-048, life.budget and story.deadWeek by B-049; and fights.fall by B-054: 37 in all): removed; the debts piece, never imported, deleted whole; the prototype keeps every one (B-051). Kind 5 (2): the officer's log line moved to where he sets off; the unpaid driver's Ledger line written in the day's own loop (B-052). Kind 2, returned fields no caller read (113): 103 removed from the pieces, every gameOver among them (his ruling of 12 Oct); three readings the check could not see made plain (the hold-up and the inspection hand their outcome out of the scene; the dial's memory handed back field by field) (B-054).",
+  "THE IDLE READERS (A2-O2): 0 dead of 48 on both seeds, where the opening read 9. The act event goes out under families by the kind's own facts (act.crime, act.killing, act.damage, act.menace; the killing level read from src/game/tune/town.js), each heard only by systems that act on it (B-050). The rivals read what their own people saw from those people's memories each game minute, at the act's own time (B-053; their 0.3 newsworthiness floor moved into src/game/tune/rivals.js as learnsHarmlessFromNewsworthy with its src). The real town's hour gives its news as town.ellis and town.taken, which law hears; town.hour had no reader left and is no longer emitted; the town's unread asks, tea and last removed (B-055).",
   "A2-O2 FAILS ONLY ON ITS CALIBRATION, FLAGGED IMPOSSIBLE (B-056): its two calibration readers are planted on town.hour, which the step's own finish leaves without a reader (kept with no reader, A2-O1 counts it; kept with a reader, that reader would have to change state at hours carrying no news, a fake write). On the branch, both seeds: 48 readers, 0 fired in the window, 0 dead, 0 untagged, no page error, base digest the same twice (68a7b372cabe2003 for 1990, 53b7a604dad157fa for 20261207), calibration not reached.",
   "Behaviour that changed, for the audit: the rivals now learn of the inheritance through Kevin and Rita, who are told of it at New game (party to it); the old listener never heard that act (the probe read the Widow's and Cammack's sightings of it at 936 in O2's window, B-053). The officer's line is logged when he sets off. The 'drive' crew order still ends at the man's nod. Nothing else a player meets changed: in O2's window the base digest changed only with these and with the calibration's own line in G.log.",
-  "A2-O3 passes (the town's files byte for byte; one-sim tests: all passed, 10 checks). Builder checks on the code handed over: a1_fixed_step 36 pass; a1_save_migration all 23 cases hold; data validator 0 failures; determinism lint 0 in 118 simulation files (with --modules the ready-made start's node_modules; A1-O5 read exit 1 in the builder's run only because LEDGER_NODE_MODULES was not set there); eslint no-undef over src/game clean. A1 oracles on the new build: O7 and O8 pass; A1-O3 (one game week twice from one seed, FAULTS empty at every reading) and A1-O9 were still running on the build at the hand-off's writing; see the line after this one if they ended.",
-  "Ran outside the repository: the build from the ready-made start by the game's own build.mjs into /home/claude/a2-work/dist (the last build b21d7fbf73de before the final data move; the oracles were run from a scratch copy of the tree at /home/claude/a2-work/repo with build.mjs, package.json and the files A2-O3 guards taken from git, because the worktree's sparse set leaves them out). New builder's probe test/builder/a2_probe_acts.mjs: the acts and town hours in O2's window, the tellings passed, the rivals' sightings."
+  "A2-O3 passes (the town's files byte for byte; one-sim tests: all passed, 10 checks). Builder checks on the code handed over: a1_fixed_step 36 pass; a1_save_migration all 23 cases hold; data validator 0 failures; determinism lint 0 in 118 simulation files (with --modules the ready-made start's node_modules; A1-O5 read exit 1 in the builder's run only because LEDGER_NODE_MODULES was not set there); eslint no-undef over src/game clean. A1 oracles on the new build: O7 and O8 pass; A1-O9 passes; A1-O3 passes on both seeds (one game week twice from one seed: the same record, digests d825cffb7495 for 1990 and 4ae154fd8cfe for 20261207, new because the save is smaller and the rivals now hear the inheritance; FAULTS empty at every reading; the world moved; the save made; no page error), on build b21d7fbf73de, which differs from the code handed over only by two numbers moved into tune data with the same values.",
+  "Ran outside the repository: the build from the ready-made start by the game's own build.mjs into /home/claude/a2-work/dist (the last build 44c31ea3c450, from the code handed over; the oracles were run from a scratch copy of the tree at /home/claude/a2-work/repo with build.mjs, package.json and the files A2-O3 guards taken from git, because the worktree's sparse set leaves them out). New builder's probe test/builder/a2_probe_acts.mjs: the acts and town hours in O2's window, the tellings passed, the rivals' sightings."
  ],
  "files_touched": [
   "src/game/core.js",
@@ -44,6 +44,7 @@
   "src/game/traces.js",
   "src/game/walks.js",
   "src/game/tune/rivals.js",
+  "src/game/tune/town.js",
   "src/game/pieces/crew.js",
   "src/game/pieces/debts.js (deleted)",
   "src/game/pieces/eyes.js",
@@ -85,7 +86,11 @@
   "number_sources": [
    {
     "row": "src/game/tune/rivals.js learnsHarmlessFromNewsworthy 0.3",
-    "source": "the prototype's rivals.js act listener (20 Nov), the same value moved from code into data with its src (B-053); no other number added."
+    "source": "the prototype's rivals.js act listener (20 Nov), the same value moved from code into data with its src (B-053)."
+   },
+   {
+    "row": "src/game/tune/town.js killingFromCrimeLevel 3",
+    "source": "kinds.js's own scale (crime 0 none, 1 minor, 2 violence, 3 killing), for the act hook's killing family (B-050); no other number added. The numbers lint over src/ reads 619 over the record where the opening read 657, no file higher than it was."
    }
   ],
   "proxies": [
@@ -112,7 +117,8 @@
   "B-053",
   "B-054",
   "B-055",
-  "B-056"
+  "B-056",
+  "B-057"
  ],
  "flagged_oracles": [
   {
@@ -120,7 +126,7 @@
    "decision_line": "B-056"
   }
  ],
- "minutes": 39.0,
+ "minutes": 43.0,
  "faults": [],
  "next_action": "FOR THE VERIFIER: rule on A2-O2 (B-056). A2-O1 and A2-O3 pass on the branch; A2-O2 reads 0 dead readers of 48 on both seeds and fails only because its calibration readers sit on town.hour, which no longer exists: its one reader acted only on news, was narrowed to town.ellis and town.taken, and an event nobody hears is a dead rule. The builder's suggestion: plant the two calibration readers on an event the oracle emits itself in the copy (for instance in core.js's hourly pass), the rest as written; and, since nothing fires in O2's window now, consider a window with a seen crime, a menace or a damage in it, so that O2 judges live readers too. Audit B-047 to B-056 (the removals, the act families, the rivals reading their own people's memories, the town's news under its own names). IF O2 IS AMENDED AND STILL RED, the next slice starts from the amended O2's reading on this branch (node test/oracles/A2/run.mjs, the ready-made start, LEDGER_NODE_MODULES set); 3 slices remain on this attempt."
 }
