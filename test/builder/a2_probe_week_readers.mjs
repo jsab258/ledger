@@ -10,7 +10,9 @@
 // (its real-time "at" dropped) at the end. The base run lists the readers fired; each fired reader (or each named
 // by --only) is then switched off alone, and a run that gives the base digest changed nothing in the stretch.
 // --base-only stops after the base run. Each result is printed on stderr as it comes; the whole on stdout.
-//   node test/builder/a2_probe_week_readers.mjs READERS_BUILD [--seed N] [--hours H] [--base-only] [--only T1,T2]
+// --one-page plays every run in one page, restoring a save made at control before each (as A2-O2 does; keep it to
+// four week-long runs a page: one page crashed on its seventh).
+//   node test/builder/a2_probe_week_readers.mjs READERS_BUILD [--seed N] [--hours H] [--base-only] [--only T1,T2] [--one-page]
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -27,16 +29,25 @@ const saveState = (text) => { try { const o = JSON.parse(text); if (o && typeof 
 const paths = JSON.parse(readFileSync(join(HARNESS, 'monitor-paths.json'), 'utf8'));
 const started = Date.now();
 
-async function run(off) {
+const onePage = args.includes('--one-page');
+let shared = null;
+async function start() {
   const g = await openGame(join(root, 'dist'), { seed, log: join(tmpdir(), `a2-probe-week-${seed}.jsonl`), extra: [join(root, 'a2-readers.js')] });
+  const key = (control, action) => g.door.press({ device: 'keyboard', control, action });
+  await key('Enter', 'tap');
+  await g.door.tick({ steps: 1 });
+  await key('Escape', 'tap');
+  let n = 0, c = await g.door.control();
+  while (!(c && c.movesFrank) && n < 2400) { await g.door.tick({ steps: 1 }); n++; c = await g.door.control(); }
+  if (!(c && c.movesFrank)) throw new Error('control() never said movesFrank');
+  if (onePage) { const sv = await g.door.save({ name: 'a2-week-base' }); if (!sv || sv.ok !== true) throw new Error('door.save failed'); }
+  return { g, key, n };
+}
+async function run(off) {
+  if (onePage && !shared) shared = await start();
+  const { g, key, n } = onePage ? shared : await start();
   try {
-    const key = (control, action) => g.door.press({ device: 'keyboard', control, action });
-    await key('Enter', 'tap');
-    await g.door.tick({ steps: 1 });
-    await key('Escape', 'tap');
-    let n = 0, c = await g.door.control();
-    while (!(c && c.movesFrank) && n < 2400) { await g.door.tick({ steps: 1 }); n++; c = await g.door.control(); }
-    if (!(c && c.movesFrank)) throw new Error('control() never said movesFrank');
+    if (onePage) { const rs = await g.door.restore({ name: 'a2-week-base' }); if (!rs || rs.ok !== true) throw new Error('door.restore failed'); }
     await g.page.evaluate((o) => { window.__a2Readers.off = new Set(o); window.__a2Readers.fired = {}; }, off);
     await g.page.evaluate((pp) => { window.__mon = window.__ledgerMonitor.create(pp); }, paths);
     const rec = [];
@@ -50,7 +61,7 @@ async function run(off) {
     rec.push({ t: end.t, save: createHash('sha256').update(saveState(end.save)).digest('hex') });
     return { digest: createHash('sha256').update(JSON.stringify(rec)).digest('hex').slice(0, 16), fired: end.fired, t: end.t, faults, ticksToControl: n, pageErrors: g.errors.length };
   } finally {
-    await g.close();
+    if (!onePage) await g.close();
   }
 }
 
@@ -70,3 +81,4 @@ if (!args.includes('--base-only')) {
 }
 out.realSeconds = Math.round((Date.now() - started) / 1000);
 console.log(JSON.stringify(out, null, 1));
+if (shared) await shared.g.close();
