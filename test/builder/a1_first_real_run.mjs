@@ -12,7 +12,8 @@
 // The report is written again after every stage: a run cut short still leaves what it read, in one place.
 // Stages, in this order (the short and the doubtful first, the week last of each round):
 //   start, build, tests, oracles-1 (all but O3), window-SEED (the amended O2's window, each seed), title-restore,
-//   week-1 (O3), oracles-2, week-2, wait-a, wait-b, wait-compare, stop, door (every door log against the contract)
+//   week-1 (O3), oracles-2, week-2, wait-a, wait-b, wait-compare, speed-up, stop, door (every door log against
+//   the door contract)
 // --scratch: no check and no build; the stages run on a scratch page WITHOUT the town (test/builder/
 // a1_scratch_page.mjs), to try this file's own plumbing. The report then says in its first line that nothing in
 // it is a reading of the game. --ticks N shortens the window and waiting stages (for that trial only).
@@ -66,7 +67,11 @@ const zurichNow = () => {
 };
 const until = argOf('--until');
 const untilSeconds = until ? Number(until.split(':')[0]) * 3600 + Number(until.split(':')[1]) * 60 : null;
-const secondsLeft = () => (untilSeconds === null ? null : untilSeconds - zurichNow().seconds);
+const secondsLeft = () => {
+  if (untilSeconds === null) return null;
+  const d = untilSeconds - zurichNow().seconds;
+  return d < -12 * 3600 ? d + 24 * 3600 : d; // a time limit just past midnight, given before it
+};
 
 const env = (stage) => ({
   ...process.env,
@@ -225,6 +230,23 @@ stage('wait-compare', [['node', 'test/builder/a1_probe_same_minutes.mjs', String
   const j = lastJson(o[0].stdout);
   const both = j.slowAtTheSameGameMinuteInEveryReading || [];
   return { ok: null, both, inOneOnly: j.slowInOneReadingOnly, reading: `waiting, two readings of seed ${WAIT_SEED}: ${both.length} game minutes slow in both (work to mend: ${both.slice(0, 6).map((r) => `${r.gameMinute} ${r.steps[0][2]}`).join(', ') || 'none'}); ${j.slowInOneReadingOnly.steps} slow in one only (pauses by that sign)` };
+});
+// B-019 names the only differences waiting may leave: six counts of true seconds on Frank's side (how long he
+// stood, the seconds booked on foot and waiting, a hint shown, when a thing happened in played seconds, his own
+// car's count since a knock). Anything else that differs is the world's, and a fault.
+const TRUE_SECONDS = [/^\.g\.tom\.still$/, /^\.g\.x\.feel\.hints\./, /^\.g\.x\.life\.happened\.\d+\.playedSeconds$/, /^\.g\.x\.life\.booked\.(foot|waiting)$/, /^\.save\.traffic\.crashCool$/];
+stage('speed-up', [['node', 'test/builder/a1_probe_wait.mjs', dist, path.join(out, 'door-logs', 'speed-up'), String(WAIT_SEED)]], (o) => {
+  const lines = o[0].stdout.split('\n');
+  const d = lines.find((l) => l.startsWith('differences between'));
+  const n = d ? Number(d.split(':').pop()) : NaN;
+  const paths = lines.filter((l) => /^\s+\.\S+: /.test(l)).map((l) => l.trim().split(': ')[0]);
+  const others = paths.filter((q) => !TRUE_SECONDS.some((k) => k.test(q)));
+  return {
+    ok: Number.isFinite(n) && paths.length === n && others.length === 0,
+    differences: n,
+    others,
+    reading: `one stretch at walking pace and waited through (8.11.2: more fixed steps, never bigger ones): ${Number.isFinite(n) ? `${n} differences in the whole state, ${paths.length - others.length} of them counts of true seconds on Frank's side (B-019), ${paths.length === n ? others.length : 'not all listed, at least ' + others.length} of the world${others.length ? ': ' + others.slice(0, 4).join(', ') : ''}` : 'not read'}; ${(lines[0] || '').slice(0, 140)}`,
+  };
 });
 stage('stop', [['node', 'test/builder/a1_probe_stop.mjs', dist, path.join(out, 'door-logs', 'stop.jsonl'), String(WAIT_SEED)]], (o) => {
   const j = lastJson(o[0].stdout);
