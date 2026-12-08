@@ -246,7 +246,7 @@ function freeAt(nodeId, cap) { return (standCap.get(nodeId) || 0) < cap; }
 function chooseTarget(p, from) {
   const sheltered = weather !== 'dry';
   const r = rnd(), standShare = sheltered ? 0.55 : 0.5;
-  if (r < standShare) {
+  if (r < standShare && !crowded) {
     const options = [];
     if (freeAt(busNode, 5)) options.push([busNode, sheltered ? 3 : 1.5]);
     for (const d of shopDoors) if (d !== from && freeAt(d, 2) && (!p.group || p.group.size <= 2)) options.push([d, sheltered ? 1.2 : 0.6]);
@@ -275,16 +275,27 @@ function inView(x, z, r = 1) {
   sphere.center.set(x, 1, z); sphere.radius = r;
   return frustum.intersectsSphere(sphere) && camera.position.distanceTo(sphere.center) < 70;
 }
-let spawnWait = 0;
+let spawnWait = 0, thinWait = 0, crowded = false;
+const THIN_GAP_S = 1.5;            // when over the band, one person goes in every 1.5 s
+function goIn(p) { // send a walker or stander in at the nearest door on its own side of the street
+  releaseStand(p); p.goingIn = true;
+  const side = Math.sign(p.z) || 1, from = nearestLine(side, p.x);
+  const door = doorNodes.filter(d => nodes[d].s === side).reduce((b, d) => Math.abs(nodes[d].x - p.x) < Math.abs(nodes[b].x - p.x) ? d : b, doorNodes.find(d => nodes[d].s === side));
+  p.plan = { node: door, stand: false };
+  const r = route(from, door); p.path = r.length > 1 ? r : [from, door]; p.pi = 1; p.state = 'walk';
+}
 function spawnTick(dt) {
   spawnWait -= dt;
   const t = target(), vis = people.filter(p => p.vis).length;
   // arriving: out of view, near enough, and heading this way
   const coming = people.filter(p => !p.vis && Math.abs(p.x - camera.position.x) < 45 && p.state === 'walk' && Math.sign(camera.position.x - p.x) === Math.sign(Math.cos(p.heading))).length;
   const aim = Math.round((t.min + t.max) / 2);
-  if (vis > t.max) { // too many in view: the longest standers move on (nobody is deleted in view)
-    const st = people.filter(p => p.state === 'stand' && p.vis && !p.leader).sort((a, b) => a.dwell - b.dwell);
-    if (st[0]) st[0].dwell = Math.min(st[0].dwell, 1.5);
+  crowded = vis > t.max; thinWait -= dt;
+  if (crowded && thinWait <= 0) { // too many in view: one at a time, the nearest-done goes in at the nearest door (nobody is deleted in view)
+    const cand = people.filter(p => p.vis && !p.leader && !p.goingIn && (p.state === 'stand' || p.state === 'walk'))
+      .sort((a, b) => (a.state === 'stand' ? a.dwell : 200) - (b.state === 'stand' ? b.dwell : 200));
+    if (cand[0]) goIn(cand[0]);
+    thinWait = THIN_GAP_S;
   }
   if (spawnWait > 0 || vis + coming >= Math.max(aim, t.min) || people.length > 60) return;
   // where: a street end or a door, out of view and at least SPAWN_MIN_DIST away
@@ -295,6 +306,15 @@ function spawnTick(dt) {
   const group = size > 1 ? { id: ++groupSeq, size } : null;
   const lead = makePerson({ group });
   lead.x = N.x; lead.z = N.z; setPlan(lead, from);
+  if (vis < aim) { // short of the band: this arrival is bound somewhere in view, so it walks into sight rather than away
+    const seen = ends.concat(doorNodes, [busNode]).filter(n => n !== from && inView(nodes[n].x, nodes[n].z, 1));
+    if (seen.length) {
+      releaseStand(lead);
+      const t2 = pick(seen), stand = (t2 === busNode && freeAt(busNode, 5)) || (shopDoors.includes(t2) && freeAt(t2, 2) && size <= 2 && rnd() < 0.5);
+      lead.plan = { node: t2, stand }; lead.path = route(from, t2); lead.pi = 1;
+      if (stand) standCap.set(t2, (standCap.get(t2) || 0) + size);
+    }
+  }
   for (let i = 1; i < size; i++) { const f = makePerson({ group, leader: lead, slot: i }); f.x = N.x - i * 0.3; f.z = N.z; f.speed = lead.speed; }
   spawnWait = SPAWN_GAP_S;
 }
