@@ -1,0 +1,631 @@
+{
+ "file": "test/oracles/A4a/s01-places.json",
+ "made": "2026-12-09, verifier hb-20261208-2343-verify (opening A4a)",
+ "what": "The places S01 names and A4a draws, each with its map.json outline (map frame: x east, y north, metres) and the fixed camera stands the keyframes are taken from. A place counts as drawn when meshes whose own centre lies within its outline's bounds grown by centre_grow m, no wider than max_span m (its own extent plus 4 m, so neither a neighbour, a town-wide ground nor a building drawn off its plot counts), and, for a building, topping at least 2.4 m a storey (min_top), cover min_share of a 1 m grid over the outline.",
+ "places": [
+  {
+   "id": "ferry_landing",
+   "label": "the ferry landing",
+   "outline": [
+    [
+     4,
+     -7.625
+    ],
+    [
+     26,
+     -7.625
+    ],
+    [
+     26,
+     -28
+    ],
+    [
+     4,
+     -28
+    ]
+   ],
+   "building": false,
+   "storeys": null,
+   "min_share": 0.85,
+   "min_top": null,
+   "max_span": 26,
+   "source": "SPINE-CARDS S01 (the ferry landing, 9.20 chalked); map.json plots ferry_landing",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "landing_shelter",
+   "label": "the landing shelter",
+   "outline": [
+    [
+     1,
+     -7.2
+    ],
+    [
+     5,
+     -7.2
+    ],
+    [
+     5,
+     -5.2
+    ],
+    [
+     1,
+     -5.2
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 8,
+   "source": "map.json plots landing_shelter (on the landing S01 names)",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_mickeys",
+   "label": "Mickey's office",
+   "outline": [
+    [
+     125.125,
+     7.5
+    ],
+    [
+     133.125,
+     7.5
+    ],
+    [
+     133.125,
+     13.5
+    ],
+    [
+     125.125,
+     13.5
+    ]
+   ],
+   "building": true,
+   "storeys": 2,
+   "min_share": 0.85,
+   "min_top": 4.8,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Mickey's office, its doorway); canon D19; map.json plots qs_mickeys",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_mickeys_yard",
+   "label": "Mickey's yard",
+   "outline": [
+    [
+     133.125,
+     7.5
+    ],
+    [
+     148.75,
+     7.5
+    ],
+    [
+     148.75,
+     13.5
+    ],
+    [
+     133.125,
+     13.5
+    ]
+   ],
+   "building": false,
+   "storeys": null,
+   "min_share": 0.85,
+   "min_top": null,
+   "max_span": 19.625,
+   "source": "BUILD-METHOD 4.1 row A4a (Mickey's office and yard); map.json plots qs_mickeys_yard",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_laveracks",
+   "label": "Quay Street: Laverack's",
+   "outline": [
+    [
+     125.125,
+     13.5
+    ],
+    [
+     133.125,
+     13.5
+    ],
+    [
+     133.125,
+     19.5
+    ],
+    [
+     125.125,
+     19.5
+    ]
+   ],
+   "building": true,
+   "storeys": 2,
+   "min_share": 0.85,
+   "min_top": 4.8,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_ritas",
+   "label": "Quay Street: Rita's",
+   "outline": [
+    [
+     125.125,
+     19.5
+    ],
+    [
+     133.125,
+     19.5
+    ],
+    [
+     133.125,
+     25.5
+    ],
+    [
+     125.125,
+     25.5
+    ]
+   ],
+   "building": true,
+   "storeys": 2,
+   "min_share": 0.85,
+   "min_top": 4.8,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_empty_unit",
+   "label": "Quay Street: the empty unit",
+   "outline": [
+    [
+     125.125,
+     25.5
+    ],
+    [
+     133.125,
+     25.5
+    ],
+    [
+     133.125,
+     31.5
+    ],
+    [
+     125.125,
+     31.5
+    ]
+   ],
+   "building": true,
+   "storeys": 2,
+   "min_share": 0.85,
+   "min_top": 4.8,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_launderette",
+   "label": "Quay Street: the Washeteria",
+   "outline": [
+    [
+     125.125,
+     31.5
+    ],
+    [
+     133.125,
+     31.5
+    ],
+    [
+     133.125,
+     37.5
+    ],
+    [
+     125.125,
+     37.5
+    ]
+   ],
+   "building": true,
+   "storeys": 2,
+   "min_share": 0.85,
+   "min_top": 4.8,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_grocer",
+   "label": "Quay Street: Hook Stores",
+   "outline": [
+    [
+     125.125,
+     37.5
+    ],
+    [
+     133.125,
+     37.5
+    ],
+    [
+     133.125,
+     43.5
+    ],
+    [
+     125.125,
+     43.5
+    ]
+   ],
+   "building": true,
+   "storeys": 2,
+   "min_share": 0.85,
+   "min_top": 4.8,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_chandler",
+   "label": "Quay Street: the chandlery",
+   "outline": [
+    [
+     125.125,
+     44.5
+    ],
+    [
+     133.125,
+     44.5
+    ],
+    [
+     133.125,
+     50.5
+    ],
+    [
+     125.125,
+     50.5
+    ]
+   ],
+   "building": true,
+   "storeys": 2,
+   "min_share": 0.85,
+   "min_top": 4.8,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_ada",
+   "label": "Quay Street: Ada's",
+   "outline": [
+    [
+     106.875,
+     7.5
+    ],
+    [
+     114.875,
+     7.5
+    ],
+    [
+     114.875,
+     13.5
+    ],
+    [
+     106.875,
+     13.5
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_cottage_4",
+   "label": "Quay Street: 4 Quay Street",
+   "outline": [
+    [
+     106.875,
+     13.5
+    ],
+    [
+     114.875,
+     13.5
+    ],
+    [
+     114.875,
+     19.5
+    ],
+    [
+     106.875,
+     19.5
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_cottage_6",
+   "label": "Quay Street: 6 Quay Street",
+   "outline": [
+    [
+     106.875,
+     19.5
+    ],
+    [
+     114.875,
+     19.5
+    ],
+    [
+     114.875,
+     25.5
+    ],
+    [
+     106.875,
+     25.5
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_pearts",
+   "label": "Quay Street: Peart's",
+   "outline": [
+    [
+     106.875,
+     28.5
+    ],
+    [
+     114.875,
+     28.5
+    ],
+    [
+     114.875,
+     34.5
+    ],
+    [
+     106.875,
+     34.5
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_ironmonger",
+   "label": "Quay Street: the ironmonger's",
+   "outline": [
+    [
+     106.875,
+     34.5
+    ],
+    [
+     114.875,
+     34.5
+    ],
+    [
+     114.875,
+     40.5
+    ],
+    [
+     106.875,
+     40.5
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_copper_kettle",
+   "label": "Quay Street: the Copper Kettle",
+   "outline": [
+    [
+     106.875,
+     40.5
+    ],
+    [
+     114.875,
+     40.5
+    ],
+    [
+     114.875,
+     46.5
+    ],
+    [
+     106.875,
+     46.5
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 12.0,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "qs_corner_store",
+   "label": "Quay Street: the builder's store",
+   "outline": [
+    [
+     106.875,
+     47.0
+    ],
+    [
+     114.875,
+     47.0
+    ],
+    [
+     114.875,
+     55.5
+    ],
+    [
+     106.875,
+     55.5
+    ]
+   ],
+   "building": true,
+   "storeys": 1,
+   "min_share": 0.85,
+   "min_top": 2.4,
+   "max_span": 12.5,
+   "source": "SPINE-CARDS S01 (Quay Street up to Mickey's); BUILD-METHOD 4.1 row A4a (Quay Street); map.json plots",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "rank_ferry",
+   "label": "the landing's rank",
+   "outline": [
+    [
+     4,
+     -4.65
+    ],
+    [
+     24,
+     -4.65
+    ],
+    [
+     24,
+     -2.15
+    ],
+    [
+     4,
+     -2.15
+    ]
+   ],
+   "building": false,
+   "storeys": null,
+   "min_share": 0.85,
+   "min_top": null,
+   "max_span": 24,
+   "source": "SPINE-CARDS S01 (the landing's rank; the rank outside with car two); map.json cab_ranks rank_ferry",
+   "centre_grow": 1.0
+  },
+  {
+   "id": "rank_mickeys",
+   "label": "the rank outside Mickey's",
+   "outline": [
+    [
+     121.55,
+     9.5
+    ],
+    [
+     124.05,
+     9.5
+    ],
+    [
+     124.05,
+     14.5
+    ],
+    [
+     121.55,
+     14.5
+    ]
+   ],
+   "building": false,
+   "storeys": null,
+   "min_share": 0.85,
+   "min_top": null,
+   "max_span": 9.0,
+   "source": "SPINE-CARDS S01 (the landing's rank; the rank outside with car two); map.json cab_ranks rank_mickeys",
+   "centre_grow": 1.0
+  }
+ ],
+ "stands": [
+  {
+   "id": "landing",
+   "note": "the ferry landing from the quay road",
+   "eye": [
+    15,
+    8,
+    6
+   ],
+   "look": [
+    15,
+    -15,
+    0
+   ]
+  },
+  {
+   "id": "quay_street_from_quay",
+   "note": "Quay Street from the quay, looking east",
+   "eye": [
+    100,
+    0,
+    5
+   ],
+   "look": [
+    140,
+    10,
+    2
+   ]
+  },
+  {
+   "id": "mickeys_front",
+   "note": "Mickey's front and its rank",
+   "eye": [
+    118,
+    3,
+    4
+   ],
+   "look": [
+    129,
+    10.5,
+    2.5
+   ]
+  },
+  {
+   "id": "mickeys_yard",
+   "note": "the yard behind Mickey's",
+   "eye": [
+    141,
+    2,
+    8
+   ],
+   "look": [
+    141,
+    10.5,
+    0
+   ]
+  },
+  {
+   "id": "mickeys_office_inside",
+   "note": "inside Mickey's office, the front room S01 enters, looking back from the counter",
+   "eye": [
+    131.5,
+    10.5,
+    1.6
+   ],
+   "look": [
+    125.5,
+    10.0,
+    1.2
+   ]
+  }
+ ],
+ "not_here": "S01's shape card also names the rows and the tenfoot (SPINE-CARDS S01: place the rows, the tenfoot, the landing). map.json has no plot, road or landmark by either name and no plot for Julie's step (the terraces' ginnel is foot-only, 1.5 m, so not the tenfoot a car backs down). A4a's scope is BUILD-METHOD 4.1's row (the street, the ferry landing and quay, Mickey's office and yard and the rooms S01 enters); the rows and the tenfoot go to the step that builds S01's drive, where the map gap is settled (audit line in build/DECISIONS.md, 9 Dec)."
+}

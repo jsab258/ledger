@@ -196,13 +196,23 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "PENDING",
+   "opened": {
+    "at": "2026-12-09T00:10:00+01:00",
+    "by": "hb-20261208-2343-verify (sources and plan by hb-20261208-2144-verify)",
+    "oracles": "test/oracles/A4a/ (O1 to O4), run by node test/oracles/A4a/run.mjs DIST; O3's judged half by A4A_VERDICTS",
+    "mark": "first, Fable: checked, a capability the build has not made (no 3D town from map.json on any branch); kept",
+    "note": "All four red on 7a6563a8 (build f00a4714b85a), both seeds: O1 and O2 no scene drawn through an attached renderer; O3 and O4 the game has not attached its renderer, so no fixed camera can be placed. Calibrated on scratch builds outside the repository: with attach(renderer) added, O1 measures 0 to 0.0023 against 0.85 and O2 0 of 28 doors (the prototype's town is not in map.json's frame), O3's machine screens pass and its red is the judge's (no Quay Street at the stands), O4 passes (kept as a regression guard for the walk); a stub town on the plots passes O1, O2, O4 and O3's machine screens; planted faults (a plot moved 20 m, a storey low, one town plane, a door off the whitelist, a door moved 5 m, a door missing, a black box over a stand) each failed by its oracle on both seeds.",
+    "harness": "harness/reads/reads.js amended (view, drawn, doors), audit line in build/DECISIONS.md; the game owes attach(renderer), its world in map.json's frame and each door marked userData.ledgerDoor with its whitelist id",
+    "scope": "the rows and the tenfoot of S01's shape card left to the step that builds S01's drive (no plot or road in map.json); audit line"
+   }
   },
   {
    "id": "A4",
@@ -1715,25 +1725,15 @@
    "by": "hb-20261208-1643-verify",
    "what": "A2-O2 amended on flag B-056: calibration readers on the oracle's own event __a2probe.beat instead of town.hour",
    "why": "town.hour is left unheard by A2's own finish and no longer sent, so the calibration could not be reached without a fake write"
+  },
+  {
+   "at": "2026-12-09T00:10:00+01:00",
+   "by": "hb-20261208-2343-verify",
+   "what": "harness/reads/reads.js: view (a fixed camera in map frame), drawn (meshes over an outline) and doors (objects marked with their whitelist id), for A4a's oracles",
+   "why": "A4a's Finish asks for fixed-camera keyframes and places drawn on their plots; the door gives no world positions and no camera call, and A4a precedes A4's walk"
   }
  ],
- "in_hand": {
-  "job": "open A4a",
-  "by": "hb-20261208-2144-verify",
-  "at": "2026-12-08T22:10:00+01:00",
-  "on": "stage-1-build 43c9026e (A3 green recorded)",
-  "done": "A3 green at 572fe57d; the opening of A4a begun, nothing committed under test/oracles/A4a/ yet",
-  "sources_read": "STAGE-1-PROMPT 5 A4a (Builds 4.1.1 4.1.5 4.2.1 4.3.1 5.3.1 D19 INV-22 INV-23 INV-24; Reads harness/whitelist.json; Finish: every place S01 names drawn on its map.json plot; every door whitelisted and tied to its building; fixed-camera keyframes pass the rubric; no black frame); BUILD-METHOD 4.1 table row A4a (Quay Street, the ferry landing and quay, Mickey's office and yard and the rooms S01 enters, from the building kits by the street build rules on map.json's plots and road plan; two seeds); part.py on all nine ids; SPINE-CARDS S01 and F1 (places: the ferry landing with 9.20 chalked and its rank, Quay Street up to Mickey's, Mickey's office, its doorway and the rank outside with car two, the rows and the tenfoot for F1)",
-  "mark": "first, Fable: a capability the build has not made (no 3D town from map.json on any branch, BUILD-METHOD 4.1); keep",
-  "facts_found": [
-   "data/map.json (A3) holds plots 187 (each with outline, place, street, number, enterable), doors 201 (each with plot), name_plates 20, landmarks 16, roads 15, cab_ranks 3, lamp_columns 91, graph; harness/whitelist.json holds doors 201 each with its building (= map plot id) and spaces mapping rooms to plots, so 'tied to its building' can be read as each drawn door's plot equal to the whitelist door's building and placed within the door radius of its x, y",
-   "On the A3 build f00a4714b85a after New game (seed 1990, Escape, 60 ticks): door.places() returns no places and door.road() no edges or doorways; a page screenshot under the stepped clock is all black, so the 'no black frame' oracle must take its pictures the way harness/keyframes.mjs does (its clean set on the A1 build was not black) and the calibration must show the red comes from the missing street, not from the stepped clock drawing nothing",
-   "The game still runs in the prototype's own frame (Kevin at x 7.2, y 36 near Mickey's, where map.json puts Mickey's door at x 125.1, y 9.15): A1 finding 2's position-guard breaches against the map-frame whitelist may come from this frame mismatch; A4a's town from map.json is where it should close, so an A4a oracle may read the doors drawn in map.json's frame",
-   "The door contract has no camera call (launch, press, tick, save, restore, screen, mix, perf, places, road, control), so 'fixed-camera keyframes' must be reached through the door alone: either fixed views the game offers to a player (a photo or look-about key named in data/ui-text.json, if any) or Frank walked by door.press to fixed stands on map.json's graph with the camera's own follow; settle which before writing O3, since a camera call would need a harness amendment with an audit line (4.12). harness/keyframes.mjs takes up to 12 shots 250 ms apart and keeps the first that is not flat or 98% near black, and on the stepped clock a keyframe is taken after at least one step following any input (keyframe-rubric.json count.rule)"
-  ],
-  "oracle_plan": "O1 every S01 place (the ferry landing, the landing's rank, Quay Street, Mickey's office front and its rank, Mickey's office room, the yard, the rows and the tenfoot as map.json names them) drawn within its plot outline, read through the door (places() name plates and landmarks, road() edges and doorways) and the harness reads, from two seeds; O2 every door the game draws is on harness/whitelist.json with its building and within its radius, and every whitelist door on Quay Street, the landing and Mickey's drawn; O3 fixed-camera keyframes (at least the landing, Quay Street from the quay, Mickey's front, the office inside) pass harness/keyframes.mjs's machine screens and the judged rubric, both seeds; O4 no black frame over the keyframes and a walk of frames (mean luminance and spread above the keyframe rubric's black threshold). Each with planted faults on scratch builds (a plot moved, a door off the whitelist, a camera blacked out) and calibrated on stage-1-build's head as heading 4 asks",
-  "next": "the next verify session writes O1 to O4 in test/oracles/A4a/ from this plan and their source lines, runs them red on both seeds, calibrates and commits 'A4a tests red'; sessions on this opening: 1 of 3"
- },
+ "in_hand": {},
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
