@@ -77,7 +77,9 @@ const env = (stage) => ({
   ...process.env,
   LEDGER_NODE_MODULES: modules,
   ...(ready ? { LEDGER_READY_START: ready } : {}),
-  NODE_PATH: [modules, process.env.NODE_PATH].filter(Boolean).join(path.delimiter),
+  // the browser driver: on a real build the session's own comes first, as when the verifier runs the oracles
+  // (the pinned packages hold none); for a scratch trial the folder given comes first
+  NODE_PATH: (scratch ? [modules, process.env.NODE_PATH] : [process.env.NODE_PATH, modules]).filter(Boolean).join(path.delimiter),
   A1_LOG_DIR: path.join(out, 'door-logs', stage),
 });
 const report = { step: 'A1', what: scratch ? 'SCRATCH PAGE WITHOUT THE TOWN: nothing below is a reading of the game' : 'the real build from the ready-made start', started: zurichNow().text, readyStart: ready, dist, modules, lines: { 'tech.logic_p999_ms': LOGIC_LINE, 'tech.town_step_max_ms': TOWN_LINE, windowTicks: WINDOW_TICKS }, seeds: SEEDS, stages: [] };
@@ -161,10 +163,19 @@ const oracles = (id, ids) => {
     return { ok: failed.length === 0 && Object.keys(r.pass).length === ids.length, record: r, reading: `${Object.keys(r.pass).filter((k) => r.pass[k]).join(' ') || 'none'} pass${failed.length ? '; ' + failed.join(' ') + ' FAIL' : ''}${r.timings.O2 ? '; O2 read ' + r.timings.O2.map((d) => `${r2(d.p999)} ms (town worst ${r2(d.townWorst)} ms)`).join(' and ') : ''}` };
   });
 };
+// where two details differ, by name: 'O2 (0.ticksLogged: 6005 | 6000)' tells the builder what to look at
+const firstDifferences = (x, y, at = '', found = []) => {
+  if (found.length >= 3 || x === y) return found;
+  if (x && y && typeof x === 'object' && typeof y === 'object') for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) firstDifferences(x[k], y[k], at ? at + '.' + k : k, found);
+  else found.push(`${at}: ${String(JSON.stringify(x)).slice(0, 40)} | ${String(JSON.stringify(y)).slice(0, 40)}`);
+  return found;
+};
 const sameTwice = (a, b) => {
   if (!a.record || !b.record) return null;
   const ids = Object.keys(a.record.pass);
-  const differ = ids.filter((k) => a.record.pass[k] !== b.record.pass[k] || a.record.steady[k] !== b.record.steady[k]);
+  const differ = ids
+    .filter((k) => a.record.pass[k] !== b.record.pass[k] || a.record.steady[k] !== b.record.steady[k])
+    .map((k) => `${k} (${a.record.steady[k] === b.record.steady[k] ? 'pass' : firstDifferences(JSON.parse(a.record.steady[k] || 'null'), JSON.parse(b.record.steady[k] || 'null')).slice(0, 3).join('; ')})`);
   return { ids, bothPass: ids.filter((k) => a.record.pass[k] && b.record.pass[k]), differ };
 };
 

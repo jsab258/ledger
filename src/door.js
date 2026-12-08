@@ -36,6 +36,10 @@ export function makeDoor(x) {
       if (Number.isInteger(a.width) && Number.isInteger(a.height) && a.width > 0 && a.height > 0) x.sizeTo(a.width, a.height);
       x.freshTitle(); // the world as the page first shows it, made again from this seed
       clock().set(tickOfMinute(x.G.t));
+      // the logs start afresh with the launch: what the page stepped and drew before it, on the machine's
+      // clock, is no part of this launch's record (B-038)
+      x.tickLog.fresh();
+      x.frameLog.fresh();
       await x.ready();
       if (a.save) {
         const r = await door.restore({ name: a.save });

@@ -239,6 +239,19 @@ export function createTickLog(keep, parts = null) {
         }
       }
     },
+    // A launch starts the log afresh (B-038): its record then holds that launch's own steps and no step the page
+    // ran on the machine's clock before the launch, whose count differs from one opening of the page to the next.
+    fresh() {
+      log.tickMs.length = 0;
+      log.townMs = 0;
+      n = 0;
+      log.ticks = 0;
+      log.spikes.length = 0;
+      log.slowest.length = 0;
+      log.slow.steps = 0;
+      for (const k of Object.keys(log.slow.heaviest)) delete log.slow.heaviest[k];
+      for (const k of Object.keys(log.after)) delete log.after[k];
+    },
     // median, 99th, 99.9th and worst over the last `over` ticks kept, and the town step's worst over the same ticks
     read(over = keep) {
       const k = Math.min(n, keep, over);

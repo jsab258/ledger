@@ -154,12 +154,29 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   const plain = p.take();
   check('with the switch off the answer is the slowest pass alone, as before, and the next step starts afresh', plain === 'two.hourly ' + a * 3 + ' ms' && p.take() === '', [plain]);
   check('the switch turns on and says so', p.everyStep(true) === true && p.times('step'), null);
-  for (let i = 0; i < 12; i++) p.note('one.step', a); // twelve world steps of one system, none the slowest alone
+  const n = FAST_STEPS_CAP; // as many world steps as one logic step runs while waiting (the data row's count)
+  for (let i = 0; i < n; i++) p.note('one.step', a); // one system's pass at every world step, none the slowest alone
   p.note('two.step', a * 2);
   const all = p.take();
-  check('with the switch on the answer also names the pass that took the most in all the logic step\'s world steps', all === 'two.step ' + a * 2 + ' ms; most in all: one.step ' + a * 12 + ' ms in 12 calls' && p.take() === '', [all]);
+  check('with the switch on the answer also names the pass that took the most in all the logic step\'s world steps', n > 2 && all === 'two.step ' + a * 2 + ' ms; most in all: one.step ' + a * n + ' ms in ' + n + ' calls' && p.take() === '', [all]);
   p.note('one.step', a);
   check('the switch turns off again and what was added up is dropped', p.everyStep(false) === false && !p.times('step') && p.take() === 'one.step ' + a + ' ms' && p.take() === '', null);
+}
+
+// 12. B-038: a launch starts the tick log afresh, so its record holds that launch's own steps and none the page
+// ran before it. The list the monitors drain stays the same list (they read it by its path each time).
+{
+  const t = createTickLog(600, ['only part']);
+  const laps = new Float64Array(1);
+  const list = t.tickMs;
+  for (let i = 0; i < 5; i++) t.note(SPIKE_AT_MS * 2, SPIKE_AT_MS, laps, 1, 0, 600 + i, '');
+  t.noteAfter('sounds', SPIKE_AT_MS, 1, 600);
+  const before = [t.tickMs.length, t.ticks, t.slow.steps, t.spikes.length, t.slowest.length, t.read().ticks];
+  t.fresh();
+  const r = t.read();
+  check('a launch starts the tick log afresh: no tick time, no count, no trace and no after-step work is left from before it', before.join() === '5,5,5,5,5,5' && t.tickMs === list && list.length === 0 && t.ticks === 0 && t.townMs === 0 && t.slow.steps === 0 && Object.keys(t.slow.heaviest).length === 0 && t.spikes.length === 0 && t.slowest.length === 0 && Object.keys(t.after).length === 0 && r.ticks === 0 && r.worstMs === 0 && r.townWorstMs === 0, [before, r]);
+  t.note(SPIKE_AT_MS / 2, 0, laps, 1, 0, 700, '');
+  check('and the first step after it is the log\'s first', t.ticks === 1 && t.tickMs.length === 1 && t.read().ticks === 1 && t.read().worstMs === SPIKE_AT_MS / 2, [t.ticks]);
 }
 
 for (const x of results) console.log((x.ok ? 'PASS ' : 'FAIL ') + x.what + (x.ok ? '' : ' ' + JSON.stringify(x.detail)));
