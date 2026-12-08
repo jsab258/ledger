@@ -77,13 +77,20 @@
     1.0
    ],
    "mark": "volume (trial), Opus",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 3,
-   "builder": "opus, trial"
+   "builder": "opus, trial",
+   "opened": {
+    "at": "2026-12-08T15:20:00+01:00",
+    "by": "hb-20261208-1443-verify",
+    "oracles": "test/oracles/A2/ (O1 to O3), run by node test/oracles/A2/run.mjs",
+    "mark": "volume (trial), Opus: checked, kept as heading 4 names A2 and A3 the trial on Claude Opus 5.5 (the builder: line decides the model)",
+    "note": "O1 red (DEAD RULES 231: 30 + 109 + 25 + 56 + 2 + 9); O2 red on both seeds (9 of 48 simulation listeners fired in the window, all 9 change nothing; its planted calibration readers judged live and dead); O3 passes, kept as a regression guard. The game's part of harness/reads (attach(renderer), data-door marks on the title's words) checked: A2 reads no people or words, so it stays owed by the first step that needs them (A4 onward)"
+   }
   },
   {
    "id": "A3",
