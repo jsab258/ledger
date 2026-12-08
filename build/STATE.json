@@ -12,9 +12,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 2,
-   "slices": 5,
-   "slices_left": 1,
-   "builder_minutes": 283,
+   "slices": 6,
+   "slices_left": 0,
+   "builder_minutes": 341,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
@@ -24,12 +24,12 @@
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
    },
    "last_slice": {
-    "run": "hb-20261208-0843-build",
-    "n": 5,
+    "run": "hb-20261208-0944-build",
+    "n": 6,
     "attempt": 2,
     "status": "paused",
-    "checkpoint": "e8ea4405b",
-    "note": "ready-made start assembled and matching its manifest; two small mends made (B-042); the one-run command read build 1e1666a8e316, the code handed over: all eight oracles passed twice with the same record (O3 digests de6def81faad and 90896fbcadf2 again), the amended O2 window held on both seeds (99.9th 2.9 and 2.7 ms, town step at most 0.9 and 1.1 ms); waiting at the cap of 8 read 4.6 and 4.3 ms, over the 4 ms line, so paused; next: cap from 8 to 4 (scratch readings 3.2 and 3.4 ms), then the one command; the hand-off slice field reads 4 because harness/handoff.schema.json allows 1 to 4 only (B-043 names it the fifth); read-only guard, hand-off check and commit guard clean"
+    "checkpoint": "ede346143",
+    "note": "ready-made start assembled and matching its manifest; waiting cap from 8 to 4 in data (B-045); the one command read build 05c48fb6de88: all eight oracles passed twice with the same record, but waiting read 4.6 and 5.6 ms against the 4 ms line and the walking-pace window held in one reading of three (the machine ran about a third slower than in slice 5); a scratch copy outside the repository with the autosave's text made after the step passed O2, O7 and O3 with the branch's digests and took the autosave step from 4.9 to under 1.1 ms (B-046); next_action names that change first; read-only guard, hand-off check and commit guard clean; the hand-off slice field reads 4 because the schema allows 1 to 4 only"
    },
    "last_attempt": {
     "attempt": 1,
@@ -42,7 +42,12 @@
     "carried": "O2 ruled amend (in_hand o2_ruling, kept as a1_carry) and the audit leanings on B-001 to B-027; TP-01 and TP-06.1 still need named homes"
    },
    "need": 9,
-   "builder": "fable"
+   "builder": "fable",
+   "attempt_builder": {
+    "attempt": 2,
+    "builder": "fable",
+    "why": "planned; PF 36.0 + one slice 9.3 < 95"
+   }
   },
   {
    "id": "A2",
@@ -1214,6 +1219,21 @@
    "did": "attempt 2 slice 5 of A1: ready-made start assembled and checked; builder returned paused at 09:18; guards, hand-off check and commit guard clean",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "e8ea4405b"
+  },
+  {
+   "run": "hb-20261208-0944-build",
+   "role": "build",
+   "step": "A1",
+   "start": "2026-12-08T09:44:46+01:00",
+   "end": "2026-12-08T10:47:00+01:00",
+   "minutes": 62,
+   "did": "attempt 2 slice 6 of A1: ready-made start assembled and checked; builder returned paused at 10:44; guards, hand-off check and commit guard clean; slices_left now 0",
+   "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
+   "checkpoint": "ede346143",
+   "builder": "fable",
+   "builder_why": "planned; PF 36.0 + one slice 9.3 < 95; reading 36% at 2026-12-08T09:39+01:00, f 7.0 (the plan's estimate)",
+   "builder_tokens": 258032,
+   "builder_ms": 3484646
   }
  ],
  "reviews": [],
@@ -1321,6 +1341,10 @@
   "plan": "production/lane/build-plan/FABLE-PLAN-1.md (lane-2026-11)",
   "made_by": "heartbeat.py --apply-plan",
   "made_at": "2026-12-08T09:20:00+01:00",
-  "extra": []
+  "extra": [],
+  "last_reading": {
+   "at": "2026-12-08T09:39+01:00",
+   "percent": 36
+  }
  }
 }
