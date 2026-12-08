@@ -1250,9 +1250,9 @@
    "role": "verify",
    "step": "A1",
    "start": "2026-12-08T11:43:21+01:00",
-   "end": "2026-12-08T12:19:00+01:00",
-   "minutes": 36,
-   "did": "ready-made start assembled and checked; O2 amended and seen to fail its two planted faults; seven checks passed; A1 green; next step A2 not opened (opening left to the next verify firing)",
+   "end": "2026-12-08T12:23:00+01:00",
+   "minutes": 40,
+   "did": "ready-made start assembled and checked; O2 amended and seen to fail its two planted faults; seven checks passed; A1 green. A2 not opened: harness_due lists keyframe capture and its rubric before A2, and a review may be due at this green (A1 builder minutes 341); about 40 minutes were left, too few to build that piece with its planted fault, so both are left whole to the next verify firing",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
