@@ -19,7 +19,7 @@
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
     "by": "hb-20261207-2043-verify",
-    "oracles": "test/oracles/A1/ (O1 to O8), run by node test/oracles/A1/run.mjs DIST",
+    "oracles": "test/oracles/A1/ (O1 to O11; O9 to O11 added 8 Dec by hb-20261208-1443-verify), run by node test/oracles/A1/run.mjs DIST",
     "mark": "first, Fable: checked, a capability the build has not made",
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
    },
@@ -1362,7 +1362,16 @@
   },
   {
    "piece": "A1 oracle hardening: a shadow build (stage-1-trial-ds/A1, DeepSeek, 8 Dec) passed all eight A1 oracles twice while its keys reached nothing, its control() door answered a hardcoded movesFrank: true, its frame loop never stepped the game and nothing launched on page load (blind review, advisor). Add oracles that prove control by input reaching movement through the door, real frames advancing the clock within the per-frame cap, and launch on load; a door answer must report observed state, never assert its own success. Run them on the green A1 build too; a fail reopens A1.",
-   "before": "A2"
+   "before": "A2",
+   "status": "done",
+   "done": {
+    "at": "2026-12-08T14:57:00+01:00",
+    "by": "hb-20261208-1443-verify",
+    "files": "test/oracles/A1/o9-input-moves-frank.mjs, o10-real-frames.mjs, o11-launch-on-load.mjs, frames.js; lib.mjs, run.mjs, README.md",
+    "caught": "on scratch builds of the real game, seeds 1990 and 20261207: keys that reach nothing and control() hardcoded movesFrank true (O9); a frame loop that never steps and the 5-a-frame cap removed (O10); the loop started only by door.launch (O11)",
+    "clean": "all three passed twice on the green A1 build 05c48fb6de88, both seeds; A1 stays green",
+    "harness_minutes": 14
+   }
   }
  ],
  "lab_notes": {},
@@ -1430,6 +1439,12 @@
    "by": "hb-20261208-1344-verify",
    "what": "harness: keyframe capture and its rubric added (harness_due before A2)",
    "why": "BUILD-METHOD 4.12: built just in time before the first review that reads keyframes and before A2"
+  },
+  {
+   "at": "2026-12-08T14:57:00+01:00",
+   "by": "hb-20261208-1443-verify",
+   "what": "A1 oracles O9 (input moves Frank, control() as seen), O10 (real frames step the game within 5 a frame; tick steps what it says) and O11 (launch on load) added (harness_due before A2)",
+   "why": "advisor amendment of 8 Dec 12:26: a shadow build passed O1 to O8 with dead keys, a hardcoded control() answer, a loop that never stepped and nothing launched on load"
   }
  ],
  "in_hand": {},

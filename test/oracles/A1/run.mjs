@@ -19,6 +19,9 @@ const ORACLES = [
   ['O2', 'o2-tick-budget.mjs', () => [dist]],
   ['O7', 'o7-reload-never-rerolls.mjs', () => [dist]],
   ['O3', 'o3-week-same-record.mjs', () => [dist]],
+  ['O9', 'o9-input-moves-frank.mjs', () => [dist]],
+  ['O10', 'o10-real-frames.mjs', () => [dist]],
+  ['O11', 'o11-launch-on-load.mjs', () => [dist]],
 ];
 const only = argOf('--only') ? argOf('--only').split(',') : null;
 const results = [];

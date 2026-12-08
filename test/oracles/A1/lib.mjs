@@ -49,7 +49,9 @@ export async function serve(dist) {
 }
 
 // One browser, one page, the reads and the collector installed, the door opened and launched.
-export async function openGame(dist, { seed, clock = 'stepped', log, width = 1280, height = 720 }) {
+// extra: further init scripts installed before the game loads (O9 to O11's frame recorder); launch: false opens
+// the page and the door without calling launch (O11: what the page does on load by itself).
+export async function openGame(dist, { seed, clock = 'stepped', log, width = 1280, height = 720, extra = [], launch = true }) {
   const { chromium } = require('playwright');
   const { openDoor, installReads } = await import(join(HARNESS, 'door-record.mjs'));
   const server = await serve(dist);
@@ -57,13 +59,16 @@ export async function openGame(dist, { seed, clock = 'stepped', log, width = 128
   const context = await browser.newContext({ viewport: { width, height } });
   await installReads(context);
   await context.addInitScript({ path: join(HARNESS, 'monitors', 'collect.js') });
+  for (const x of extra) await context.addInitScript({ path: x });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
+  const openedAt = Date.now();
   await page.goto(server.url);
   await page.waitForFunction('window.LEDGER && window.LEDGER.door', null, { timeout: 120000 });
   const door = openDoor(page, log);
+  if (!launch) { const close = async () => { await browser.close(); server.close(); }; return { page, door, launched: null, errors, close, openedAt }; }
   const launched = await door.launch({ seed, clock, width, height });
   const paths = JSON.parse(readFileSync(join(HARNESS, 'monitor-paths.json'), 'utf8'));
   await page.evaluate((p) => { window.__mon = window.__ledgerMonitor.create(p); window.__mon.wrapStep(); }, paths);
