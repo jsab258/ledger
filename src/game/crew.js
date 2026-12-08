@@ -290,8 +290,3 @@ register({
 on('law.arrested', () => {
   for (const id of withHim()) man(id).arrested = true;
 });
-// Act II: the first recruit. From now he has people to send: he is told how, once.
-on('acts.beat', ({ id }) => {
-  if (id !== 'firstRecruit') return;
-  tell('He has people now. The digits give an order to whoever is with him or nearest: 1 with me, 2 wait here, 3 watch that, 4 fetch him, 5 take this there, 6 drive, 7 lean on him.', '', 10);
-});

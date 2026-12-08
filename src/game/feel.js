@@ -3,7 +3,7 @@
 // player hesitates, each once, never two within twelve seconds; Ron or Pauline nudge after a minute of standing
 // about; sounds are shown in words for players who cannot hear them (an assist, off by default); assists change
 // only their own thing. The camera and turn faults measured on 20 Nov are mended in player.js from tune/feel.js.
-import { register, X, tell, hourNow, dayNow, here, P_, on } from './core.js';
+import { register, X, tell, hourNow, dayNow, here, P_ } from './core.js';
 import { G } from '../state.js';
 import { sub } from './out.js';
 import { RULES } from '../rules.js';
@@ -81,7 +81,3 @@ register({
     bands: () => ({ fightCameraMetres: T.fightCameraMetres, cabCameraBackMetres: T.cabCameraBackMetres, cabCameraUpMetres: T.cabCameraUpMetres, cabViewAcrossAtRestDegrees: T.cabViewAcrossAtRestDegrees, cabViewAcrossAt30MphDegrees: T.cabViewAcrossAt30MphDegrees }),
   },
 });
-// sounds shown in words, for the loud things he does himself and the quiet of a street that has noticed
-on('crime.damage', () => soundShown('glass breaking'));
-on('crime.bark', () => soundShown('a dog barking'));
-on('crime.entered', (e) => e.how === 'force' && soundShown('a door forced'));
