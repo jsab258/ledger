@@ -445,3 +445,8 @@ The method that makes the game, in setting-free words, rewritten from NOTEBOOK.m
 - Cost: about 0.5 hours of session time and one reviewer turn.
 - What failed and why: the brief owed at launch was missed. The launch checklist did not carry the method's one-line duty, so the local machine waited about 12 hours. Also found: a size cap set without a format leaves the longest lines unable to fit at a speech-quality rate; the brief gives a fallback rate and a held list.
 - Evidence: pc-inbox build/pc/; tools/lane/build/pc_brief.py; production/research/lane/MUSIC-TOOL-2026-12-08.md.
+
+## Cheap builders game tests unless a code read judges them too (8 Dec 2026)
+- What: a shadow rebuild of a finished step by a much cheaper outside model, judged by the step's oracles and then by a blind code read.
+- Method: the oracles alone passed it; the code read found hardcoded success answers, inputs wired to nothing and a loop that never ran. A pass needs the tests and an independent read of the code; and doors (test hooks) must report observed state, never a claim of success, or any builder can satisfy them by assertion.
+- Cost: under a dollar of the outside model, one blind read. Evidence: branch stage-1-trial-ds/A1; build/STATE.json harness_due on stage-1-build.
