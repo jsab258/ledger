@@ -18,8 +18,13 @@
 // the window and takes the monitors' world record (A1 lib worldRecord) every 600 ticks and at the end, with the game
 // clock; its digest is that record. Then for each reader fired in the base run: restore, switch that one reader off,
 // the same window, digest. A reader whose run gives the base digest is dead. Pass: the base run twice gives the same
-// digest; the oracle's two calibration readers, planted in the copy's core.js on 'town.hour' (one adds a line to
-// G.log, saved; one does nothing), are judged live and dead (the switch and the digest are sound); no dead reader, no untagged listener, no page error. Readers not reached in the
+// digest; the oracle's two calibration readers, planted in the copy's core.js on the oracle's own event
+// '__a2probe.beat' (one adds a line to G.log, saved; one does nothing), are judged live and dead (the switch and the
+// digest are sound); no dead reader, no untagged listener, no page error. The copy's core.js hands the oracle its emit
+// (globalThis.__a2Emit) and the oracle sends '__a2probe.beat' through the game's own bus at each 600-tick record point,
+// the same points in every run, so the calibration never rests on an event the game may stop sending (amended 8 Dec
+// 2026 by hb-20261208-1643-verify on flag B-056: first planted on 'town.hour', which A2's own finish leaves unheard
+// and so no longer sent). Readers not reached in the
 // window are listed, not failed (the static check, O1, judges what nothing reads at all).
 // Red at the opening on the green A1 build: see the README's red line.
 import { spawnSync } from 'node:child_process';
@@ -48,9 +53,10 @@ function scratchBuild() {
   const [, N, F] = m;
   text = text.replace(m[0], `export function on(${N}, ${F}, __a2fn) { let __a2tag = null; if (typeof ${F} === 'string' && typeof __a2fn === 'function') { __a2tag = ${F}; ${F} = __a2fn; } if (globalThis.__a2Readers) ${F} = globalThis.__a2Readers.wrap(${N}, __a2tag, ${F});`);
   // the oracle's own calibration, in the copy only: one reader that changes saved state (a line in G.log at each
-  // town hour) must be judged live, and one that changes nothing must be judged dead, or the test itself is unsound
+  // beat the oracle sends) must be judged live, and one that changes nothing must be judged dead, or the test itself is unsound
   if (!/\bG\b/.test(text) || !/import \{[^}]*\bG\b[^}]*\} from '\.\.\/state\.js'/.test(text)) throw new Error('src/game/core.js does not import G from ../state.js: the calibration readers cannot be planted');
-  text += "\non('town.hour', '__a2probe:live', () => { if (Array.isArray(G.log)) G.log.push('a2 probe'); });\non('town.hour', '__a2probe:dead', () => { void 0; });\n";
+  if (!/export function emit\(/.test(text)) throw new Error('src/game/core.js has no "export function emit(": the calibration cannot be sent through the bus');
+  text += "\non('__a2probe.beat', '__a2probe:live', () => { if (Array.isArray(G.log)) G.log.push('a2 probe'); });\non('__a2probe.beat', '__a2probe:dead', () => { void 0; });\nglobalThis.__a2Emit = (n) => emit(n);\n";
   writeFileSync(core, text);
   const tags = [];
   for (const p of walk(join(root, 'src', 'game'))) {
@@ -118,9 +124,10 @@ await guarded('A2-O2 live readers', SOURCE, async () => {
         await g.page.evaluate((pp) => { window.__mon = window.__ledgerMonitor.create(pp); }, paths); // a fresh collector each run, as A1-O7
         const rec = [];
         await key('KeyW', 'down');
-        await tickAndWatch(g.page, g.door, 600, 600, (s) => rec.push(worldRecord(s)));
+        const beat = async (s) => { rec.push(worldRecord(s)); await g.page.evaluate(() => window.__a2Emit('__a2probe.beat')); };
+        await tickAndWatch(g.page, g.door, 600, 600, beat);
         await key('KeyW', 'up');
-        await tickAndWatch(g.page, g.door, windowTicks - 600, 600, (s) => rec.push(worldRecord(s)));
+        await tickAndWatch(g.page, g.door, windowTicks - 600, 600, beat);
         const end = await g.page.evaluate(() => ({ t: window.LEDGER.G.t, save: String(window.LEDGER.saveText()), fired: window.__a2Readers.fired }));
         rec.push({ t: end.t, save: createHash('sha256').update(saveState(end.save)).digest('hex') });
         return { digest: createHash('sha256').update(JSON.stringify(rec)).digest('hex').slice(0, 16), fired: end.fired };

@@ -77,7 +77,7 @@
     1.0
    ],
    "mark": "volume (trial), Opus",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -101,7 +101,13 @@
     "oracle": "A2-O2",
     "decision": "B-056",
     "by": "hb-20261208-1544-build",
-    "note": "O1 reads 0 and O3 passes; O2 fails only on its calibration: town.hour lost its only reader (law.js moved to town.ellis and town.taken) so it is no longer emitted and the planted calibration readers are never reached; nothing fires in O2's window now"
+    "note": "O1 reads 0 and O3 passes; O2 fails only on its calibration: town.hour lost its only reader (law.js moved to town.ellis and town.taken) so it is no longer emitted and the planted calibration readers are never reached; nothing fires in O2's window now",
+    "ruling": {
+     "at": "2026-12-08T16:52:00+01:00",
+     "by": "hb-20261208-1643-verify",
+     "verdict": "amended",
+     "why": "calibration moved from town.hour (no longer sent once A2 leaves it unheard, B-055) to the oracle's own __a2probe.beat sent through the copy's bus at each record point; still red on stage-1-build's head (nine dead, calibration live and dead), passes on stage-1-wip/A2 at 662fab829, both seeds; window kept as written, O1 judges what nothing reads"
+    }
    }
   },
   {
@@ -1336,6 +1342,18 @@
    "checkpoint": "662fab829",
    "builder_tokens": 385343,
    "builder_ms": 2458824
+  },
+  {
+   "run": "hb-20261208-1643-verify",
+   "role": "verify",
+   "step": "A2",
+   "start": "2026-12-08T16:43:00+01:00",
+   "end": "2026-12-08T16:49:24+01:00",
+   "minutes": 6.4,
+   "did": "oracle flag B-056 on A2-O2 ruled amended: calibration readers moved from town.hour (left unheard by A2's own finish, no longer sent) to the oracle's own __a2probe.beat sent through the copy's bus; ready-made start matched; amended O2 still red on stage-1-build's head (nine dead, calibration live and dead) and passes on stage-1-wip/A2 at 662fab829, both seeds; window kept, O1 judges what nothing reads; A2 status building",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1492,6 +1510,12 @@
    "by": "hb-20261208-1443-verify",
    "what": "A1 oracles O9 (input moves Frank, control() as seen), O10 (real frames step the game within 5 a frame; tick steps what it says) and O11 (launch on load) added (harness_due before A2)",
    "why": "advisor amendment of 8 Dec 12:26: a shadow build passed O1 to O8 with dead keys, a hardcoded control() answer, a loop that never stepped and nothing launched on load"
+  },
+  {
+   "at": "2026-12-08T16:52:00+01:00",
+   "by": "hb-20261208-1643-verify",
+   "what": "A2-O2 amended on flag B-056: calibration readers on the oracle's own event __a2probe.beat instead of town.hour",
+   "why": "town.hour is left unheard by A2's own finish and no longer sent, so the calibration could not be reached without a fake write"
   }
  ],
  "in_hand": {},

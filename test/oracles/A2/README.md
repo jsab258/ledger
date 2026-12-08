@@ -16,7 +16,7 @@ Run: `node test/oracles/A2/run.mjs [--out RESULT.json] [--only O1,O3]`
 | Id | Checks | Source line |
 |---|---|---|
 | O1 | harness/dead_rules.mjs over the game's src/ reads "DEAD RULES: 0", each of its six kinds 0 | A2 Finish "the dead-rules check reads zero"; TECH-PLAN 2 layer 4; TP-02.2; TP-02.4; DEAD-RULES-1345.md |
-| O2 | every listener the simulation registers by on('event', fn), switched off alone on a scratch copy over the same seeded window from New game (two and a bit game hours, Frank walking), changes the digest of the monitors' world record and the whole save; the base run twice gives one digest; the oracle's planted calibration readers judged live and dead; no untagged listener; readers not reached in the window listed, not failed | A2 Finish "a reader counting only if it changes simulation state"; TECH-PLAN 2 layer 4; deadReaders() |
+| O2 | every listener the simulation registers by on('event', fn), switched off alone on a scratch copy over the same seeded window from New game (two and a bit game hours, Frank walking), changes the digest of the monitors' world record and the whole save; the base run twice gives one digest; the oracle's planted calibration readers, on its own event '__a2probe.beat' sent through the game's bus at each 600-tick record point, judged live and dead; no untagged listener; readers not reached in the window listed, not failed | A2 Finish "a reader counting only if it changes simulation state"; TECH-PLAN 2 layer 4; deadReaders() |
 | O3 | (regression guard, already passing) the town's files byte for byte as at the opening, and the town's own checks through the game's bridge and the ready-made start's compiled town (T2 to T12 against the C# Core's rows) all pass | A2 Finish "the town's goldens unchanged"; TECH-PLAN 2 layer 3 |
 
 Red on stage-1-build at the opening (04950c39 plus the A1 hardening, the green A1 build 05c48fb6de88): O1 fails
@@ -29,3 +29,13 @@ Notes for the verifier who checks A2: the whole save is read by LEDGER.saveText(
 time the save was written) dropped; a reader is judged only if it fired in the window, so one that is live only in
 later play is listed under notReached and judged by O1's static reading; an event's listeners are tagged by file,
 line and event name on the copy, so a builder who moves a listener changes its tag, never its judgement.
+
+Amended 8 December 2026 by hb-20261208-1643-verify on flag B-056 (stage-1-wip/A2, hb-20261208-1544-build): O2's
+calibration readers were planted on 'town.hour', which A2's own finish leaves with no reader and so no longer sent;
+they now listen on the oracle's own '__a2probe.beat', sent through the game's bus by the copy's core.js emit at each
+record point. Proved before freezing again: on stage-1-build's head (the A1 build) O2 still fails as at the opening,
+both seeds, with the same nine dead readers and the calibration live and dead; on stage-1-wip/A2 at 662fab829 it
+passes, both seeds (48 readers, none fired in the window, 0 dead, 0 untagged, calibration live and dead, base digest
+the same twice). The window is kept as written: on the branch no game reader fires in it, so O2 judges only that the
+switch and digest are sound and that nothing fired is dead; O1's static count judges the rest, and dead rules stay an
+invariant that later steps whose windows hold acts (A4 on) run again.
