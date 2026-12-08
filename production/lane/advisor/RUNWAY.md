@@ -12,7 +12,7 @@ The advisor's list, checked at every morning and evening summary against the bui
 | B7 and C2c | The second Opus trial: opus with a Fable rescue (in STATE) | heartbeat | set |
 | C1 (crowd) | The crowd scout, Fable at maximum effort (BUILD-METHOD 4.8) | advisor | owed |
 | C1, C3, C19, C21, C28, C30, C32 | Story rounds 2 and 3 (ADOPT-1) | advisor | landed 7 Dec 22:21 |
-| C2c (radio) | The radio writing job (links, bulletins, adverts, music briefs; 4.13), then the PC brief's radio items; his Stability registration (sign-in) before the PC downloads the music model; the station's new voices on a listening page for his casting yes | advisor, then him | owed |
+| C2c (radio) | The radio writing job (links, bulletins, adverts, music briefs; 4.13), then the PC brief's radio items; (his Hugging Face access and Stability registration done 8 Dec 13:36); the station's new voices on a listening page for his casting yes | advisor, then him | owed |
 | C30 | D25's watchman and grey van in data before C30 may choose D25; Juris Kalnins's people file | advisor | owed |
 | gate 1 (after B9) | The hidden twins for gate 1 in ledger-checks; leak_scan.py skipping the private repository's own files; his labs page (about 20 minutes of his notes) | advisor, then him | owed |
 | gate 2 (after C16) | His decision on the prototype's size: stages 2 and 3 in the browser in full, or only what is new there (deepened systems, key story scenes judged in play) with the rest straight into Unreal; brought with stage 1's measured costs and the efficiency trend (his ok, 8 Dec 09:58) | advisor, then him | owed |
