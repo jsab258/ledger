@@ -1277,6 +1277,18 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-1344-verify",
+   "role": "verify",
+   "step": "A2",
+   "start": "2026-12-08T13:44:00+01:00",
+   "end": "2026-12-08T14:01:33+01:00",
+   "minutes": 17.6,
+   "did": "harness piece: keyframe capture and its rubric built, caught on one planted fault per criterion and passed clean on the A1 build from two seeds, committed e864b6f34 with an audit line, marked done in harness_due (22 minutes harness work, the rest the ready-made start and reading). A2 still unopened: the A1 oracle hardening is still due before it, and review 1's finding 1 is open against A1",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1331,7 +1343,18 @@
   },
   {
    "piece": "keyframe capture and its rubric",
-   "before": "A2"
+   "before": "A2",
+   "status": "done",
+   "done": {
+    "at": "2026-12-08T14:01:33+01:00",
+    "by": "hb-20261208-1344-verify",
+    "commit": "e864b6f34",
+    "files": "harness/keyframes.mjs, keyframe-rubric.json, keyframe_rubric.py, tests/keyframes_test.mjs",
+    "caught": "one planted fault per criterion on the A1 build 05c48fb6de88, seeds 1990 and 20261207 (picture blacked out, name over nobody, prompt off the edge, expectation unmet), each by its own screen alone; a frozen picture; a judge's pass over a machine fail refused",
+    "clean": "a set of six on the same build passed every machine screen and the judged rubric, both seeds (16 of 16 checks); selftest 11 cases",
+    "harness_minutes": 22,
+    "carried": "the game never calls __ledgerReads.attach(renderer): screen() lists no people though Frank is drawn and the canvas read-back reads 1.0; the title's menu words carry no data-door marks. The game's part of harness/reads, owed by the step that first needs people or words read (A2 onward); the verifier opening A2 checks it."
+   }
   },
   {
    "piece": "mock-bot conformance test",
@@ -1373,8 +1396,8 @@
   "note": "BUILD-METHOD 4.6 launch: every step todo; the first firing opens A1."
  },
  "harness_frozen": {
-  "tree": "9e35ed41ce36857e6648292db984b045dd75ff8d",
-  "from": "70556e76ed2c36bb94cfaf75831fb46e7b9f5ce9",
+  "tree": "6c96f495b67d59c69a2c3f1543931dd4430ff350",
+  "from": "e864b6f34",
   "rule": "only a verifier amends harness/, with an audit line (4.12)"
  },
  "amendments": [
@@ -1401,6 +1424,12 @@
    "by": "advisor",
    "what": "harness_due: A1 oracle hardening before A2",
    "why": "a blind review of a shadow build showed A1's oracles can be passed by hardcoded door answers and a loop that never steps"
+  },
+  {
+   "at": "2026-12-08T14:01:33+01:00",
+   "by": "hb-20261208-1344-verify",
+   "what": "harness: keyframe capture and its rubric added (harness_due before A2)",
+   "why": "BUILD-METHOD 4.12: built just in time before the first review that reads keyframes and before A2"
   }
  ],
  "in_hand": {},
