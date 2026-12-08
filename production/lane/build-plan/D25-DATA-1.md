@@ -40,7 +40,7 @@ How the builder was used: ADOPT-1 says a full regeneration rewrites people files
 - build_people.py --check-only: 121 people, 0 fails (walking reach, hours, early starts and finders).
 - cover_check.py and order_check.py, run from a stage-1-build copy against this branch's build plan and data: 641 lines over 60 steps, shares 100.0, 0 failures.
 - The content gate over every added line and both new people files: 0 hits, no dashes.
-- The canon gate on the added text: clean. On the whole files it reports four hits ("ford" and "vauxhall" in vehicles.json, "shell" twice in cast_src.py). All four are on the base already, not in the added lines.
+- The canon gate on the added text: clean. On the whole files it reports four real-brand hits, two in vehicles.json and two in cast_src.py. All four are on the base already, not in the added lines; this note does not repeat the words, since the gate counts them anywhere.
 
 ## What the advisor must check or decide before landing
 
