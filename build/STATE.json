@@ -203,7 +203,7 @@
    "builder_minutes": 0,
    "need": 10,
    "builder": "fable",
-   "red_commit": "PENDING",
+   "red_commit": "d08ba86a1d9ee9aa77c9d6b8e990690e2db1c729",
    "opened": {
     "at": "2026-12-09T00:10:00+01:00",
     "by": "hb-20261208-2343-verify (sources and plan by hb-20261208-2144-verify)",
@@ -1503,6 +1503,18 @@
    "end": "2026-12-08T22:48:49+01:00",
    "minutes": 4.8,
    "did": "review 2, code only (no story or lab green): five pieces by seed from A2 and A3, three real (tune/law.js, check_map.py, tune/rivals.js), two thin: pieces/crew.js (A2: poaching and the paid-short sign unreachable, four crew-cut numbers unread) and data/tools/validate_data.py (A3: fails 3 and skips 2 checks in the game tree); two findings, A2 and A3 out of the green count until mended; record build/REVIEWS/review-2.json; in_hand left as the verifier wrote it",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-2343-verify",
+   "role": "verify",
+   "step": "A4a",
+   "start": "2026-12-08T23:43:00+01:00",
+   "end": "2026-12-09T00:07:33+01:00",
+   "minutes": 24.6,
+   "did": "A4a opened (session 2 of the opening): ready-made start matched; O1 to O4 written in test/oracles/A4a/ from the plan in in_hand and their source lines; harness/reads/reads.js amended (view, drawn, doors) with an audit line, reads_test passing; all four red on 7a6563a8 both seeds; calibrated on scratch builds (attach only, a stub town on the plots) and seven planted faults; the rows and the tenfoot left to S01's drive step with an audit line; 'A4a tests red' at d08ba86a1d9ee9aa77c9d6b8e990690e2db1c729",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
