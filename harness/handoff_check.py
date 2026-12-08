@@ -86,6 +86,8 @@ def selftest():
     cases = [
         ("clean: a slice's hand-off", CLEAN_SLICE, None, True),
         ("clean: a verifier's failure note", CLEAN_NOTE, None, True),
+        ("clean: a slice's hand-off by the Flash builder", dict(copy.deepcopy(CLEAN_SLICE), model="DeepSeek V4.1 Flash"), None, True),
+        ("planted: a failure note by the Flash builder's model", dict(copy.deepcopy(CLEAN_NOTE), model="DeepSeek V4.1 Flash"), None, False),
         ("clean: an oracle flagged with its flag", dict(flagged, flagged_oracles=[{"oracle": "test/oracles/A1/x.mjs", "decision_line": "B-002"}]), None, True),
         ("planted: status oracle flagged with no flagged oracle", flagged, None, False),
         ("planted: a status word outside the three", bad_word, None, False),

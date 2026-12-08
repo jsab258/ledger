@@ -81,6 +81,27 @@ attempt, no rescue); "opus, second trial, fable rescue" (B7 and C2c); "opus, fab
      on opus, outside the second trial: fable (spare) if PF + its hours + the week's Fable steps left + the reserve
      stays under the line; else opus;
   4. the guard: fable only while PF + one slice stays under the line (95); else opus, with PF named.
+
+The Flash builder (8 Dec 2026, his pick A of 20:33, the mixed week; RULINGS 8 Dec, AI spend; ACCT2-NIGHT-5 job M).
+With a "flash" block in STATE.json, the builder: line may name "flash, DeepSeek V4.1 Flash (deepseek-flash)"; the
+session then starts the builder as build.md's claude -p command pointed at DeepSeek, not as a subagent. Without the
+block nothing changes. The rule, worked out after the Claude line above:
+  a. only a step of STATE.json's steps at or after A4a in their order, not green, whose "builder" does not say
+     "trial" (A2, A3, B7 and C2c keep theirs); side tasks keep the Claude line;
+  b. an attempt already begun on Flash (attempt_builder) stays Flash; one begun on Fable or Opus stays Claude;
+  c. a new attempt is Flash only if it is the step's first; after one failed Flash attempt the next attempt takes
+     the Claude line above (the Fable plan, its rescue rule and the guard; a failed Flash attempt is not an Opus
+     failure, so it gives no Fable rescue by itself);
+  d. the cap: the block's cap_dollars is a weekly cap set only from his words (cap_words must quote him and hold
+     the number; cap_week_from, if given, must be the current week's Monday 13:00 reset, else the cap has lapsed);
+     with no valid cap Flash is never used. The week's spend is the sum of the block's slices since the reset; if
+     it plus one slice (the dearest Flash slice since the reset, or US$1.00 before one is recorded) would pass the
+     cap, Flash is skipped and the Claude line builds, the line saying so. A skipped slice of a Flash attempt keeps
+     the attempt word flash.
+STATE.json's "flash": {"model": "deepseek-flash", "from_step": "A4a", "rescue", "cap_dollars", "cap_words",
+"cap_source", "cap_week_from" (optional), "week_from", "week_dollars", "slices": [{"run", "step", "at", "window",
+"tokens": {"fresh_input", "cache_read", "cache_write", "output"}, "dollars"}]}. tools/lane/build/flash_cost.py prices
+a slice from the claude -p JSON output and writes it there. A Flash build session is never Fable time.
 """
 import datetime as dt, json, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
@@ -90,7 +111,9 @@ LIVE_REFRESH_MIN, EXPIRE_MIN = 12, 85  # 8 Dec 2026: the hard limit 80 minutes a
 HARD_MIN = 80
 FABLE_LINE, FABLE_RESERVE, FABLE_F = 95.0, 15.0, 7.0  # his Fable line (RULINGS 8 Dec); the plan's reserve and estimate
 SECOND_TRIAL = ("B7", "C2c")  # his yes 2A, 8 Dec: Opus builds them, each with a Fable rescue
-MODEL = {"fable": "Claude Fable 5.2", "opus": "Claude Opus 5.5"}
+MODEL = {"fable": "Claude Fable 5.2", "opus": "Claude Opus 5.5", "flash": "DeepSeek V4.1 Flash (deepseek-flash)"}
+FLASH_FROM, FLASH_SLICE_DEFAULT = "A4a", 1.0  # his pick A: Flash from A4a on; US$ a slice before one is recorded (trial 2: about 0.2 to 0.4; chosen high, the safe side)
+_FLASH_CAP_CHECK = True  # the selftest turns it off once, as its planted fault
 R_DEFAULT, CEILING, FALLBACK_CEILING = 12.0, 85.0, 75.0
 FRESH_H, FALLBACK_MAX_H = 24, 96
 REVIEW_EVERY_MIN, BREAKER_EVENTS, WAIT_H = 120, 3, 24
@@ -226,6 +249,8 @@ def session_builder(s):
     if s.get("role") != "build":
         return None
     b = str(s.get("builder") or "").lower()
+    if b.startswith("flash"):
+        return "flash"
     if b.startswith(("fable", "opus")):
         return b.split(",")[0].split()[0]
     text = str(s.get("builder_model") or "")
@@ -256,7 +281,7 @@ def unclean_fable_spans(state):
         entry = step_entry(state, u.get("step")) or {}
         planned = planned_builder(entry) if entry else "fable"
         ab = entry.get("attempt_builder") or {}
-        if ("trial" in planned and "second" not in planned) or (ab.get("attempt") == int(entry.get("attempts") or 1) and ab.get("builder") == "opus"):
+        if ("trial" in planned and "second" not in planned) or (ab.get("attempt") == int(entry.get("attempts") or 1) and ab.get("builder") in ("opus", "flash")):
             continue
         a = t(u["claimed"])
         b = min(t(u["refreshed"]) if u.get("refreshed") else a + dt.timedelta(minutes=HARD_MIN), a + dt.timedelta(minutes=HARD_MIN))
@@ -349,8 +374,72 @@ def trial_verdict(state):
     return "opus enough" if "opus enough" in text else ("fable leads" if "fable leads" in text else None)
 
 
+def flash_cap(state, now):
+    """(cap or None, why): the weekly DeepSeek cap from his words (rule d)."""
+    fb = state.get("flash") or {}
+    cap = fb.get("cap_dollars")
+    if isinstance(cap, bool) or not isinstance(cap, (int, float)) or cap <= 0:
+        return None, "no weekly DeepSeek cap in STATE.json's flash block"
+    words = str(fb.get("cap_words") or "").strip()
+    num = "%g" % cap
+    if not words or not re.search(r"(?<![\d.])%s(?!\d|\.\d)" % re.escape(num), words):
+        return None, "the weekly DeepSeek cap US$%s is not in his words (cap_words)" % num
+    if fb.get("cap_week_from") and t(fb["cap_week_from"]) != last_reset(now):
+        return None, "the weekly DeepSeek cap was set for the week from %s and has lapsed" % fb["cap_week_from"]
+    return float(cap), "cap US$%s" % num
+
+
+def flash_spend(state, now):
+    """(spent, one_slice, n): the week's DeepSeek dollars from the flash block's slices since the reset."""
+    reset = last_reset(now)
+    week = [x for x in (state.get("flash") or {}).get("slices", []) if x.get("at") and reset <= t(x["at"]) <= now]
+    dollars = [float(x.get("dollars") or 0) for x in week]
+    return sum(dollars), (max(dollars) if dollars else FLASH_SLICE_DEFAULT), len(week)
+
+
+def flash_choice(state, step_id, now):
+    """(use, why, started): use None when Flash does not apply (the Claude line stands as it is); True for Flash;
+    False when Flash applied but was skipped (why says so). started: this attempt began on Flash."""
+    fb = state.get("flash")
+    if not fb:
+        return None, "", False
+    entry = step_entry(state, step_id)
+    ids = [s.get("id") for s in state.get("steps", [])]
+    first = fb.get("from_step") or FLASH_FROM
+    if not entry or entry.get("id") not in ids or first not in ids or ids.index(entry["id"]) < ids.index(first):
+        return None, "", False
+    if entry.get("status") == "green" or "trial" in planned_builder(entry):
+        return None, "", False
+    attempt = int(entry.get("attempts") or 1)
+    ab = entry.get("attempt_builder") or {}
+    started = ab.get("builder") if ab.get("attempt") == attempt else None
+    if started in ("fable", "opus"):
+        return None, "", False
+    if started != "flash" and attempt > 1:
+        return None, "", False
+    cap, cwhy = flash_cap(state, now)
+    if cap is None:
+        return False, "Flash skipped: " + cwhy, started == "flash"
+    spent, one, n = flash_spend(state, now)
+    if _FLASH_CAP_CHECK and spent + one > cap:
+        return False, "Flash skipped: the week's DeepSeek US$%.2f (%d slice%s) + one slice US$%.2f would pass the %s" % (spent, n, "" if n == 1 else "s", one, cwhy), started == "flash"
+    lead = "this attempt began on Flash" if started == "flash" else "first attempt on Flash (his pick A, 8 Dec)"
+    return True, "%s; the week's DeepSeek US$%.2f + one slice US$%.2f within the %s" % (lead, spent, one, cwhy), started == "flash"
+
+
 def choose_builder(state, step_id, fable, now):
     """{"builder", "model", "why", "PF", "f"}: the builder for this slice (the module's note). Never a wait."""
+    res = _choose_claude(state, step_id, fable, now)
+    use, why, started = flash_choice(state, step_id, now)
+    if use is None:
+        return res
+    if use:
+        return dict(res, builder="flash", model=MODEL["flash"], attempt="flash", why=why)
+    return dict(res, why=why + "; " + res["why"], attempt="flash" if started else res["attempt"])
+
+
+def _choose_claude(state, step_id, fable, now):
+    """The Claude builder (Fable or Opus) for this slice, as before the Flash builder."""
     fb = state.get("fable") or {}
     line = float(fb.get("line") or FABLE_LINE)
     reserve = float(fb.get("reserve") if fb.get("reserve") is not None else FABLE_RESERVE)
@@ -721,7 +810,9 @@ def selftest():
     bad += bad_builder
     n_week, bad_week = week_ceiling_selftest(S, stopped)
     bad += bad_week
-    total = len(cases) + 4 + n_unclean + n_refs + n_builder + n_week
+    n_flash, bad_flash = flash_selftest()
+    bad += bad_flash
+    total = len(cases) + 4 + n_unclean + n_refs + n_builder + n_week + n_flash
     print("%d of %d hold" % (total - bad, total))
     return 1 if bad else 0
 
@@ -817,6 +908,81 @@ def unclean_selftest(now, S, stopped, fresh):
         bad += not ok
         print(("ok   " if ok else "FAIL ") + name + ("" if ok else "\n       " + got[:300]))
     return len(out), bad
+
+
+def flash_selftest():
+    """The Flash builder (ACCT2-NIGHT-5 job M): first attempts from A4a on, trials kept, the Claude line after one failed
+    Flash attempt, the weekly cap from his words, with planted cases."""
+    global _FLASH_CAP_CHECK
+    now = t("2026-12-09T10:00:00+01:00")  # a Wednesday; the reset was Monday 7 Dec 13:00
+    fr = [{"at": t("2026-12-09T09:00:00+01:00"), "percent": 40}]
+    steps = [{"id": "A1", "mark": "first, Fable", "status": "green", "builder": "fable", "planned_hours": [0.9, 1.4]},
+             {"id": "A2", "mark": "volume (trial), Opus", "status": "green", "builder": "opus, trial", "planned_hours": [0.7, 1.0]},
+             {"id": "A3", "mark": "volume (trial), Opus", "status": "red", "builder": "opus, trial", "planned_hours": [0.7, 1.0], "attempts": 1},
+             {"id": "A4a", "mark": "first, Fable", "status": "todo", "builder": "fable", "planned_hours": [1.0, 1.4], "attempts": 1},
+             {"id": "B7", "mark": "first, Fable", "status": "todo", "builder": "opus, second trial, fable rescue", "planned_hours": [0.7, 1.1], "attempts": 1},
+             {"id": "B9", "mark": "volume", "status": "todo", "builder": "opus, fable rescue", "planned_hours": [0.7, 1.1], "attempts": 1}]
+    FB = lambda **kw: dict({"model": "deepseek-flash", "from_step": "A4a", "cap_dollars": 15, "cap_words": "his DeepSeek trial budget, US$15 a week (test words)",
+                            "cap_source": "selftest", "slices": []}, **kw)
+    sl = lambda at, d, step="A4a": {"run": "r", "step": step, "at": at, "window": "peak", "dollars": d}
+    def S(edit=None, flash="default", **kw):
+        st = {"state": "running", "steps": json.loads(json.dumps(steps)), "sessions": [], "fable": {"line": 95, "reserve": 15, "f": 7.0, "week_steps": ["A1", "A4a"]}}
+        if flash == "default":
+            st["flash"] = FB()
+        elif flash is not None:
+            st["flash"] = flash
+        for x in st["steps"]:
+            x.update((edit or {}).get(x["id"], {}))
+        st.update(kw)
+        return st
+    out = []
+    def case(name, state, step, want, why=None, attempt=None):
+        b = choose_builder(state, step, fr, now)
+        ok = b["builder"] == want and (why is None or why in b["why"]) and (attempt is None or b["attempt"] == attempt)
+        out.append((name, ok, "%s, attempt %s: %s" % (b["builder"], b["attempt"], b["why"])))
+        return b
+    case("flash: no flash block, A4a stays as the Fable plan says", S(flash=None), "A4a", "fable", "planned")
+    case("flash: A4a's first attempt is Flash", S(), "A4a", "flash", "first attempt on Flash", "flash")
+    case("flash: a volume step's first attempt (B9) is Flash", S(), "B9", "flash", "first attempt on Flash")
+    case("flash planted: A3, the open Opus trial, keeps Opus", S(), "A3", "opus", "trial")
+    case("flash planted: the second trial (B7) keeps its Opus start", S(), "B7", "opus", "planned")
+    case("flash planted: a step before A4a that is not a trial keeps the Claude line", S({"A3": {"builder": "opus, fable rescue", "mark": "volume"}}), "A3", "fable")
+    case("flash planted: a side task (not one of the steps) keeps the Claude line", S(), "side-1", "fable")
+    case("flash planted: after one failed Flash attempt, A4a's second attempt is the plan's Fable",
+         S({"A4a": {"attempts": 2, "attempt_builder": {"attempt": 1, "builder": "flash"}}}), "A4a", "fable", "planned", "fable")
+    case("flash planted: after one failed Flash attempt, B9's second attempt is the plan's Opus (after 'opus enough'), not a Fable rescue",
+         S({"B9": {"attempts": 2, "attempt_builder": {"attempt": 1, "builder": "flash"}}}, trial={"verdict": "opus enough"}), "B9", "opus", "planned", "opus")
+    case("flash: ... and before the trial's row the plan gives that volume step Fable (4.8)",
+         S({"B9": {"attempts": 2, "attempt_builder": {"attempt": 1, "builder": "flash"}}}), "B9", "fable", "volume before the trial")
+    case("flash: an attempt begun on Flash stays Flash on its next slice", S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "flash"}}}), "A4a", "flash", "began on Flash")
+    case("flash planted: an attempt begun on Fable stays Fable", S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "fable"}}}), "A4a", "fable", "began on Fable")
+    case("flash planted: the week's US$14.50 + one slice US$1.00 would pass the cap US$15: Claude builds, the line says so",
+         S(flash=FB(slices=[sl("2026-12-08T10:00:00+01:00", 14.5)])), "A4a", "fable", "Flash skipped: the week's DeepSeek US$14.50")
+    case("flash planted: a skipped slice of an attempt begun on Flash keeps the attempt word flash",
+         S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "flash"}}}, flash=FB(slices=[sl("2026-12-08T10:00:00+01:00", 14.5)])), "A4a", "fable", "Flash skipped", "flash")
+    case("flash: last week's US$20 does not count against this week's cap", S(flash=FB(slices=[sl("2026-12-05T10:00:00+01:00", 20)])), "A4a", "flash")
+    case("flash: one slice is the dearest this week (US$2.50 + 2.00 > 4 skips)", S(flash=FB(cap_dollars=4, cap_words="4 dollars", slices=[sl("2026-12-08T10:00:00+01:00", 0.5), sl("2026-12-08T11:00:00+01:00", 2.0)])), "A4a", "fable", "would pass")
+    case("flash: ... and within a cap of US$5 it is Flash", S(flash=FB(cap_dollars=5, cap_words="5 dollars", slices=[sl("2026-12-08T10:00:00+01:00", 0.5), sl("2026-12-08T11:00:00+01:00", 2.0)])), "A4a", "flash")
+    case("flash planted: no cap, no Flash", S(flash=FB(cap_dollars=None)), "A4a", "fable", "no weekly DeepSeek cap")
+    case("flash planted: a cap not in his words, no Flash", S(flash=FB(cap_words="his trial budget")), "A4a", "fable", "not in his words")
+    case("flash planted: 115 in his words does not set 15", S(flash=FB(cap_words="row 115")), "A4a", "fable", "not in his words")
+    case("flash planted: a cap set for last week has lapsed", S(flash=FB(cap_week_from="2026-11-30T13:00:00+01:00")), "A4a", "fable", "lapsed")
+    case("flash: a cap set for this week holds", S(flash=FB(cap_week_from="2026-12-07T13:00:00+01:00")), "A4a", "flash")
+    _FLASH_CAP_CHECK = False
+    try:
+        b = choose_builder(S(flash=FB(slices=[sl("2026-12-08T10:00:00+01:00", 14.5)])), "A4a", fr, now)
+    finally:
+        _FLASH_CAP_CHECK = True
+    out.append(("flash planted: with the cap check turned off, the US$14.50 case goes to Flash (caught)", b["builder"] == "flash", str(b)))
+    out.append(("flash: a Flash build session is not Fable time", session_builder({"role": "build", "builder": "flash", "model": "Claude Opus 5.5 (session); builder DeepSeek V4.1 Flash"}) == "flash"
+                and fable_hours({"sessions": [{"role": "build", "builder": "flash", "start": "2026-12-09T06:00:00+01:00", "end": "2026-12-09T08:00:00+01:00"}]},
+                                t("2026-12-09T05:00:00+01:00"), now) == 0, ""))
+    ustop = {"run": "hb-u", "role": "build", "step": "A4a", "claimed": "2026-12-09T08:00:00+01:00", "found": "2026-12-09T09:44:00+01:00", "lease": "dead"}
+    b = choose_builder(S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "flash"}}}, unclean_stops=[ustop]), "A4a", [{"at": t("2026-12-09T07:50:00+01:00"), "percent": 40}], now)
+    out.append(("flash planted: an unclean Flash build is not Fable time (PF stays 40)", b["PF"] == 40.0, str(b)))
+    for name, ok, info in out:
+        print(("ok   " if ok else "FAIL ") + name + ("" if ok else " (" + info + ")"))
+    return len(out), sum(1 for _, ok, _ in out if not ok)
 
 
 def builder_selftest():
