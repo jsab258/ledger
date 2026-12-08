@@ -1,4 +1,4 @@
-# REVIEW-LANDING-1: the three branches as they would land together (9 Dec 2026)
+# REVIEW-LANDING-1: the three branches as they would land together (8 to 9 Dec 2026)
 
 A fresh review by the second account's sixth run (ACCT2-NIGHT-6, job N), in a new Claude Code session on his work Mac that did not write any of the code. Reviewed: pc2/tools-b4 (9ad964781), pc2/tools-eff (10574fec7) and pc2/flash-builder (546c1fc79), merged in that order onto a scratch branch from origin/stage-1-build (ef650472a). Read against ACCT2-NIGHT-3 job G, ACCT2-NIGHT-4 job I, ACCT2-NIGHT-5 job M, EFFICIENCY-1 (pc2/efficiency), build/briefs/*.md and BUILD-METHOD 4.6 to 4.8. Line numbers are those of the merged scratch branch, kept as the first commit of pc2/review-fixes.
 
@@ -72,6 +72,25 @@ heartbeat.py conflicts when flash-builder lands after tools-b4 (above). The reso
 - The working note is optional (old hand-offs still pass) and bounded (12 lines, 400 characters, no extra fields).
 - token_split.py reads token counts only.
 - The prompt draft: the only changes are the opening's web-fetch sentence and step 4e, as its own list says; nothing else in the prompt moved (word diff).
+
+## The fixes on pc2/review-fixes
+
+Cut from the merged scratch branch, so its first commit is the three branches merged with the hand merge of finding 8; then one commit a finding: flash_cost.py and unreadable output (3a, with two planted cases, 15 of 15 hold); build.md's credentials and saved record (5); build.md step 9's builder words (9); the slice brief's CLAUDE.md line (7); the Flash builder run in the background (1; the prompt draft's step 4e needs the same change and is his to read, so it is left to the advisor); step 1b's "already pass" (6); harness/README.md's selftest count (notes section below). selftest_all.sh after them: all hold but cleanup.sh's macOS-only case. Findings 2, 3b and c and 4 need code in heartbeat.py and push.sh with selftests, and are left for a builder or the advisor.
+
+## The three notes, read after the findings above
+
+Read only after the findings were written. One disclosure: an early search of the clone for the ceiling's field names printed four single lines of TOOLS-B4-NOTE.md and FLASH-BUILDER-NOTE.md (the field list, the conflict and the cap's placeholder) before the notes were read; nothing else of them was seen.
+
+Claims found untrue, or true only in part:
+- FLASH-BUILDER-NOTE.md, section 2: "With no token counts in the output it exits 3; with --write it still records the slice at US$1.00." Untrue for an empty or cut-short output: flash_cost.py raises and records nothing (finding 3a). Section 3 sends exactly that case (a timeout, exit 124 or 137) to step 9.
+- FLASH-BUILDER-NOTE.md, section 3: the command runs "under GNU timeout running to the claim plus 76 minutes" in the foreground. Not so in a Claude Code session, whose shell stops a foreground command after at most 10 minutes (finding 1). The note says no Flash slice has run under it, which is true.
+- FLASH-BUILDER-NOTE.md, section 1: "A Flash build session never counts as Fable time (unclean_fable_spans skips it)." True for the current attempt only: unclean_fable_spans (heartbeat.py, the attempt_builder test) skips an unclean stop when the step's current attempt began on Flash; an unclean Flash stop on attempt 1, read after attempt 2 has begun on Fable, is counted as Fable time. Opus had the same gap before this branch.
+- FLASH-BUILDER-NOTE.md, section 3b: harness/README.md "whichever lands second sets the count". Neither branch does: flash-builder leaves the line, so after both land it says 18 while the selftest gives 20. Fixed on pc2/review-fixes.
+- TOOLS-EFF-NOTE.md, section 1: "If the only failure is that the oracles already pass, the step is set ready." build.md step 1b does not say "only": it acts on any last line that says the oracles already pass, and preflight.py's last line lists every failed check (finding 6).
+- TOOLS-EFF-NOTE.md, shortfall 3: the build.md edits were "placed apart" from flash-builder's and merge cleanly. True, but the merged step 9 then carries Flash words that still say "(fable or opus)" for the attempt word (finding 9).
+- TOOLS-B4-NOTE.md, check 7: data/tune.json "checked against the harness schema by hand, not by handoff_check.py. A handoff_check.py run on the build's machine confirms it." handoff_check.py checks HANDOFF.json only; the data check is harness/data_validator.py, which this review ran: 0 failures in 289 files.
+
+Claims checked and found true: the 17 week-ceiling cases and 109 of 109 on tools-b4 alone; the 25 Flash cases and 117 of 117 on flash-builder alone; the one conflict and 134 of 134 merged; 1,038 rows in data/tune.json on tools-b4 with the build's own rows kept; the simulator byte for byte and check_windups.py; src/rules.js:539 and src/game/tune/fightx.js:12 holding the old jab figures (0.28 and 0.3), left for B4; the prompt draft changing two lines only; handoff_check.py's 18 cases on tools-eff alone.
 
 ## What could not be checked on the Mac, and why
 
