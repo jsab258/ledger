@@ -1,0 +1,72 @@
+{
+ "id": "juris_kalnins",
+ "cast_id": null,
+ "called": "Juris",
+ "name": "Juris Kalnins",
+ "age": 26,
+ "sex": "m",
+ "role": "Boat-hand of the timber ship held at the wall; aboard and unseen in stage 1; over the side in the ship's boat for the hour a night the captain rides (D25)",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.78,
+  "b": 0.5,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#7a7068"
+  ],
+  "top": [
+   "pea_coat",
+   "#1c2230",
+   "#1c2230"
+  ],
+  "bot": [
+   "trousers",
+   "#1c2230"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.2,
+  "mouth": 0.2,
+  "law": 0.3,
+  "grudge": 0.1
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "means not to be aboard when the ship is towed; thanks Frank in eleven practised words and asks for nothing (SIDE-CARDS D25; values chosen 8 Dec 2026, ACCT2-NIGHT-3 job H)",
+ "home": "fishing_basin_north",
+ "sched": [
+  [
+   0.0,
+   "fishing_basin_north",
+   "aboard"
+  ],
+  [
+   21.0,
+   "fishing_basin_north",
+   "over the side in the ship's boat while the captain rides (unseen)"
+  ],
+  [
+   22.0,
+   "fishing_basin_north",
+   "aboard"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Juris Kalnins, 26, boat-hand of the timber ship held at the basin wall. Means not to be aboard when she is towed.",
+  "speak": "TO WRITE (story lane)",
+  "life": "TO WRITE (story lane)"
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "story round 2: SIDE-CARDS D25, OWED-TO-DESIGN line 20 (named, a seaman's coat already in the crowd, no new art); BLUEPRINT-03 3.2.3 follow-up (stage 3: returns at S24, S28, S60, S61; in stage 1 aboard and unseen). Line set owed (stage 3); not written here",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

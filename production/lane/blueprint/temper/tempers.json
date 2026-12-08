@@ -111,6 +111,26 @@
    "keepsQuiet": "friend",
    "why": "formal, courteous ship's master (CAST)"
   },
+  "agents_watchman": {
+   "nerve": 0.5,
+   "greed": 0.4,
+   "mouth": 0.3,
+   "law": 0.6,
+   "grudge": 0.2,
+   "regard": 0.3,
+   "keepsQuiet": "owner",
+   "why": "paid by the shipping agent to see that nobody leaves a held ship; follows at a distance and never overtakes (SIDE-CARDS D25; values chosen 8 Dec 2026, ACCT2-NIGHT-3 job H)"
+  },
+  "juris_kalnins": {
+   "nerve": 0.6,
+   "greed": 0.2,
+   "mouth": 0.2,
+   "law": 0.3,
+   "grudge": 0.1,
+   "regard": 0.3,
+   "keepsQuiet": "friend",
+   "why": "means not to be aboard when the ship is towed; thanks Frank in eleven practised words and asks for nothing (SIDE-CARDS D25; values chosen 8 Dec 2026, ACCT2-NIGHT-3 job H)"
+  },
   "barry_coult": {
    "nerve": 0.8,
    "greed": 0.6,

@@ -1,0 +1,82 @@
+{
+ "id": "agents_watchman",
+ "cast_id": null,
+ "called": "the shipping agent's watchman",
+ "name": "(never named)",
+ "age": 50,
+ "sex": "m",
+ "role": "The shipping agent's night watchman on the timber ship held at the wall; follows her master ashore in a small grey van, never overtaking, every night until the tow (D25)",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.76,
+  "b": 0.55,
+  "skin": 0,
+  "hair": [
+   "flatcap",
+   "#4a4a48"
+  ],
+  "top": [
+   "overcoat",
+   "#3a3c40",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2c30"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.4,
+  "mouth": 0.3,
+  "law": 0.6,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "owner",
+ "temper_why": "paid by the shipping agent to see that nobody leaves a held ship; follows at a distance and never overtakes (SIDE-CARDS D25; values chosen 8 Dec 2026, ACCT2-NIGHT-3 job H)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "fishing_basin_north",
+   "the grey van by the ship's ladder, watching the held ship (until the tow, Saturday 10 Nov)"
+  ],
+  [
+   6.0,
+   "edge_north",
+   "home in town"
+  ],
+  [
+   20.0,
+   "fishing_basin_north",
+   "the grey van by the ship's ladder, watching the held ship (until the tow, Saturday 10 Nov)"
+  ],
+  [
+   21.0,
+   "rank_mickeys",
+   "by car: the grey van behind the captain's cab on the dock road, at a distance, never overtaking (D25)"
+  ],
+  [
+   22.0,
+   "fishing_basin_north",
+   "by car: the grey van back by the ship's ladder, watching"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "The shipping agent's watchman, paid to see that nobody leaves the timber ship held at the wall. Never named. Seen as a small grey van behind the captain's cab on the dock road.",
+  "speak": "TO WRITE (story lane)",
+  "life": "TO WRITE (story lane)"
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "story round 2: SIDE-CARDS D25 (the van is the shipping agent's watchman), OWED-TO-DESIGN line 19; BLUEPRINT-12 G23 follow-up (one routine with a real end, by G12's car line). Chosen here: his age, his look (no new art) and his watch hours at the ship (20:00 to 06:00, the night). Real end: the ship is towed on Saturday 10 Nov 1990 (game week 4); after it he has no row on the Hook",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

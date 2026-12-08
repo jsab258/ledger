@@ -175,9 +175,10 @@ KEEPER = re.compile(r'(opening|papers in|Sunday papers|the fryers|the urn|club n
 FOOT_CAP_M = 250        # CLK-03: a person's places lie within about 200 m of walking; 250 m tolerance (chosen)
 MODE_MPS = {'by bike': 5.0, 'by car': 9.0, 'by cab': 9.0, 'on foot': None}
 CARS = {'danny_cammack', 'craig_fewson', 'maureen_jensen', 'geoffrey_agar', 'keith_garbutt', 'eric_tharratt', 'harry_holt', 'bernard_gill',
-        'clive_ackroyd', 'wes_akers', 'steve_brannigan', 'barry_coult', 'ray_spink', 'kenny_varley', 'simon_ombler', 'trevor_garton', 'kevin_needham', 'terry_hodgson'}
+        'clive_ackroyd', 'wes_akers', 'steve_brannigan', 'barry_coult', 'ray_spink', 'kenny_varley', 'simon_ombler', 'trevor_garton', 'kevin_needham', 'terry_hodgson',
+        'agents_watchman'}  # D25's grey van (vehicles.json special_vehicles.watchman_van)
 NIGHT = {'terry_hodgson', 'norman_dent', 'maggie_firth', 'pc_haigh', 'old_firm_man', 'wes_akers', 'steve_brannigan', 'sandra_newbould', 'janet_lumb',
-         'eddie_birtwhistle', 'tony_marsden', 'brenda_laverack', 'dougie_saltmarsh'}
+         'eddie_birtwhistle', 'tony_marsden', 'brenda_laverack', 'dougie_saltmarsh', 'agents_watchman'}
 EARLIEST = {'default': 5 * 60, 'dock': 4 * 60}   # chosen: nobody leaves home before 05:00, dock and fish-dock men 04:00
 HOME_KINDS = {'flat', 'home', 'boarding_house'}
 def is_home(p, place):

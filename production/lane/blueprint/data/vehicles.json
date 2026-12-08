@@ -604,6 +604,25 @@
    "home_place": "pp_cammack_car",
    "chosen": true,
    "hit_rule": "RT2-08: as the Widow's van"
+  },
+  "watchman_van": {
+   "steering_lock": false,
+   "src": "story round 2: SIDE-CARDS D25 (a small grey van behind the captain's cab on the dock road every night, never overtaking; it is the shipping agent's watchman); BLUEPRINT-12 G23 follow-up (the van as a row in vehicles.json); OWED-TO-DESIGN line 19. Written 8 Dec 2026 (ACCT2-NIGHT-3 job H, a draft)",
+   "id": "watchman_van",
+   "role": "watch_vehicle",
+   "owner": "agents_watchman",
+   "owner_person_ref": true,
+   "model": "stanbridge_carrier",
+   "model_note": "the card says small; the data's only van is the Stanbridge Carrier (4.8 m), so it stands in until a smaller van model is chosen (no new model invented here)",
+   "colour": "silver_grey",
+   "livery": "plain, no lettering",
+   "plate": "D614 RVK",
+   "first_reg_year_letter": "D",
+   "wear": 2,
+   "base": "fishing_basin_north",
+   "follows": "Captain Ozols's hour to nowhere (lines/frank.json decision ozols_hour): behind Frank's cab on the dock road at a distance, never overtaking; when Frank refuses, it walks its engine after the captain on the quay. Routine: routines.json agents_watchman",
+   "until": "the tow: Saturday 10 November 1990 (game week 4); not on the Hook after it",
+   "chosen": true
   }
  },
  "boot": {

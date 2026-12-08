@@ -3230,6 +3230,60 @@
    "src": "STORY-FRAME 4 item 17 (proposed); ship's berth provisional (the map has no ship berth: fishing_basin_north stands in)"
   },
   {
+   "person": "agents_watchman",
+   "rows": [
+    {
+     "from": "00:00",
+     "place": "fishing_basin_north",
+     "act": "the grey van by the ship's ladder, watching the held ship (until the tow, Saturday 10 Nov)"
+    },
+    {
+     "from": "06:00",
+     "place": "edge_north",
+     "act": "home in town"
+    },
+    {
+     "from": "20:00",
+     "place": "fishing_basin_north",
+     "act": "the grey van by the ship's ladder, watching the held ship (until the tow, Saturday 10 Nov)"
+    },
+    {
+     "from": "21:00",
+     "place": "rank_mickeys",
+     "act": "by car: the grey van behind the captain's cab on the dock road, at a distance, never overtaking (D25)"
+    },
+    {
+     "from": "22:00",
+     "place": "fishing_basin_north",
+     "act": "by car: the grey van back by the ship's ladder, watching"
+    }
+   ],
+   "longest_walk_m": 432,
+   "src": "story round 2: SIDE-CARDS D25 (the van is the shipping agent's watchman), OWED-TO-DESIGN line 19; BLUEPRINT-12 G23 follow-up (one routine with a real end, by G12's car line). Chosen here: his age, his look (no new art) and his watch hours at the ship (20:00 to 06:00, the night). Real end: the ship is towed on Saturday 10 Nov 1990 (game week 4); after it he has no row on the Hook"
+  },
+  {
+   "person": "juris_kalnins",
+   "rows": [
+    {
+     "from": "00:00",
+     "place": "fishing_basin_north",
+     "act": "aboard"
+    },
+    {
+     "from": "21:00",
+     "place": "fishing_basin_north",
+     "act": "over the side in the ship's boat while the captain rides (unseen)"
+    },
+    {
+     "from": "22:00",
+     "place": "fishing_basin_north",
+     "act": "aboard"
+    }
+   ],
+   "longest_walk_m": 0,
+   "src": "story round 2: SIDE-CARDS D25, OWED-TO-DESIGN line 20 (named, a seaman's coat already in the crowd, no new art); BLUEPRINT-03 3.2.3 follow-up (stage 3: returns at S24, S28, S60, S61; in stage 1 aboard and unseen). Line set owed (stage 3); not written here"
+  },
+  {
    "person": "stathers",
    "rows": [
     {

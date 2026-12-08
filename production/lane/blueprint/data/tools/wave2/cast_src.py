@@ -439,6 +439,24 @@ add(id="arvids_ozols", n="Arvids Ozols", a=58, s="m", k="minor", cid=None, calle
               speak="Formal English, long pauses, a sailor's courtesy.", life="Aboard his ship at the basin wall.", rivals="None. He wants an hour of moving."),
     src="STORY-FRAME 4 item 17 (proposed); ship's berth provisional (the map has no ship berth: fishing_basin_north stands in)",
     rt="daily|00:00 fishing_basin_north aboard; 21:00 rank_mickeys his cab to nowhere; 22:00 fishing_basin_north aboard")
+# D25's owed data (story round 2, adopted 7 Dec 2026; BLUEPRINT-12 G23 and BLUEPRINT-03 3.2.3 follow-ups; ADOPT-1 shortfall 1).
+# Written 8 Dec 2026 (ACCT2-NIGHT-3 job H, a draft): the two people and their routines only. Their temper rows are in
+# temper/tempers.json; the van is special_vehicles.watchman_van in vehicles.json. Neither routine has a date field: the
+# watchman's ends with the tow on Saturday 10 Nov 1990 (game week 4), written in its acts and src.
+add(id="agents_watchman", n="(never named)", a=50, s="m", k="minor", cid=None, called="the shipping agent's watchman", proto=None, v=None,
+    r="The shipping agent's night watchman on the timber ship held at the wall; follows her master ashore in a small grey van, never overtaking, every night until the tow (D25)",
+    home="edge_north", die=True, t=None, inv=True,
+    look=L(1.76, 0.55, 0, "flatcap", "#4a4a48", "overcoat", "#3a3c40", "#2a2a2a", "trousers", "#2a2c30"),
+    card=dict(who="The shipping agent's watchman, paid to see that nobody leaves the timber ship held at the wall. Never named. Seen as a small grey van behind the captain's cab on the dock road."),
+    src="story round 2: SIDE-CARDS D25 (the van is the shipping agent's watchman), OWED-TO-DESIGN line 19; BLUEPRINT-12 G23 follow-up (one routine with a real end, by G12's car line). Chosen here: his age, his look (no new art) and his watch hours at the ship (20:00 to 06:00, the night). Real end: the ship is towed on Saturday 10 Nov 1990 (game week 4); after it he has no row on the Hook",
+    rt="daily|00:00 fishing_basin_north the grey van by the ship's ladder, watching the held ship (until the tow, Saturday 10 Nov); 06:00 edge_north home in town; 20:00 fishing_basin_north the grey van by the ship's ladder, watching the held ship (until the tow, Saturday 10 Nov); 21:00 rank_mickeys the grey van behind the captain's cab on the dock road, at a distance, never overtaking (D25); 22:00 fishing_basin_north the grey van back by the ship's ladder, watching")
+add(id="juris_kalnins", n="Juris Kalnins", a=26, s="m", k="minor", cid=None, called="Juris", proto=None, v=None,
+    r="Boat-hand of the timber ship held at the wall; aboard and unseen in stage 1; over the side in the ship's boat for the hour a night the captain rides (D25)",
+    home="fishing_basin_north", die=True, t=None, inv=True,
+    look=L(1.78, 0.5, 0, "short", "#7a7068", "pea_coat", "#1c2230", "#1c2230", "trousers", "#1c2230"),
+    card=dict(who="Juris Kalnins, 26, boat-hand of the timber ship held at the basin wall. Means not to be aboard when she is towed."),
+    src="story round 2: SIDE-CARDS D25, OWED-TO-DESIGN line 20 (named, a seaman's coat already in the crowd, no new art); BLUEPRINT-03 3.2.3 follow-up (stage 3: returns at S24, S28, S60, S61; in stage 1 aboard and unseen). Line set owed (stage 3); not written here",
+    rt="daily|00:00 fishing_basin_north aboard; 21:00 fishing_basin_north over the side in the ship's boat while the captain rides (unseen); 22:00 fishing_basin_north aboard")
 add(id="stathers", n="Frank Stathers", a=46, s="m", k="rival_man", cid=None, called="Stathers", inv="frame", proto=None, v=None,
     r="The Widow's lieutenant at the dock gate", home="d_cs_17", die=True, fb="the Widow takes the gate herself; her next man is Mark Billany",
     t=(0.75, 0.7, 0.1), quiet=True, fight="big_man",
