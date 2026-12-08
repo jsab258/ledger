@@ -6,6 +6,7 @@ The advisor's list, checked at every morning and evening summary against the bui
 |---|---|---|---|
 | every Monday 07:28 | The weekly re-plan (BUILD-METHOD 4.6): Fable rate f and the overall rate from last week's readings, builder hours the build actually had, cost per green share, slice length tuned from the token log, the Fable assignments for the coming week written into STATE.json under the lease, one efficiency change with its measured reason, the tracker's weekly measure | advisor (Monday morning summary) | standing |
 | A4a (Fable this week) | Fable meter readings arriving in rows ("Fable: M%") | PC reading task (advisor 436, 438) | asked |
+| when the PC has work again | Re-enable the weekly order task (paused 8 Dec, his pick) | advisor | paused |
 | when his PC switches | The reading-only PC task live (his hands at the PC, item on his page) | him | PC writes the item after Sheila's lines |
 | B4 (fight core) | FEEL-ROWS-1 brought up (tune.json and the texts); the combat simulator's jab moved into the new band and results.json remade (B5's finish reads it); B8's Reads line to add data/tune.json | advisor | rows on lane; sim and Reads owed |
 | B7 and C2c | The second Opus trial: opus with a Fable rescue (in STATE) | heartbeat | set |
