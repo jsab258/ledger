@@ -12,9 +12,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 2,
-   "slices": 3,
-   "slices_left": 3,
-   "builder_minutes": 212,
+   "slices": 4,
+   "slices_left": 2,
+   "builder_minutes": 247,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
@@ -24,12 +24,12 @@
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
    },
    "last_slice": {
-    "run": "hb-20261208-0644-build",
-    "n": 3,
+    "run": "hb-20261208-0744-build",
+    "n": 4,
     "attempt": 2,
     "status": "paused",
-    "checkpoint": "2578bf5a8",
-    "note": "no ready-made start again (none at /home/claude/ready-start; this slice may not make one); O1, O2, O3, O4, O6, O7 not run on a real build; done on a scratch page: the first real run is one command and one report (test/builder/a1_first_real_run.mjs, tried end to end on the scratch page, B-035); it found and mended O2 counting the pre-launch steps (6,005 against 6,000; B-038); O3 same week twice on both seeds on scratch; O5 and O8 pass; read-only guard, hand-off check and commit guard clean"
+    "checkpoint": "7a0afc603",
+    "note": "first slice with the ready-made start (assembled and matching its manifest); on the real build all eight oracles passed twice with the same record and the amended O2 window held on both seeds (99.9th 2.0 ms, town step above 0, at most 1.4 ms); waiting read 4.2 and 4.1 ms, so tech.fast_steps_per_logic_step_cap lowered from 12 to 8 (B-041), after which only O1 O4 O5 O6 O7 O8 were run once; O2 and O3 not run on the build handed over; next: two small mends named in next_action, then the one-run command, then ready to verify; read-only guard, hand-off check and commit guard clean"
    },
    "last_attempt": {
     "attempt": 1,
@@ -1072,6 +1072,17 @@
    "builder_model": "Claude Fable 5.2, maximum effort",
    "checkpoint": "2578bf5a8",
    "note": "slice 3 paused, blocked on the ready-made start; guards clean"
+  },
+  {
+   "run": "hb-20261208-0744-build",
+   "role": "build",
+   "step": "A1",
+   "start": "2026-12-08T07:45:08+01:00",
+   "end": "2026-12-08T08:24:00+01:00",
+   "minutes": 39,
+   "did": "attempt 2 slice 4 of A1: ready-made start assembled and checked; builder returned paused at 08:21; guards, hand-off check and commit guard clean",
+   "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
+   "checkpoint": "7a0afc603"
   }
  ],
  "reviews": [],
