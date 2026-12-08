@@ -101,6 +101,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 1 Oct: Mickey's people (Ron, Sheila) never go to the police about one of their own, handling it privately. A neighbour who sees Frank put a window in reports him, unless on his side (Ada's tea, a friend) or talked round (asked to keep quiet, or threatened).
 - 7 Dec: story rounds 2 and 3 adopted as written (round 3 on round 2): week seven's three nights (his 1 Dec pick) become one run round the Hook on the last afternoon, ending on the brow; each close ends on its last scene, no codas; Danny, given Mickey's page, leaves on the boat; the books hold at five when the line written at the search says what the first line says, or there is none. The story is judged next in play (decision 43, 7.0 floor per aspect).
 - 7 Dec, build order: his first hands-on test is the labs page after B9 (A4 too early for him); the three look steps (C5 the grade and the light, C6 wet streets and rain, C7 night and air) run before the labs, after A6.
+- 8 Dec, the build's usage rate: nights with his PC quiet count as build-only stretches (the PC's small use counted as the build's, so the rate errs high).
 
 ## What the game is
 
