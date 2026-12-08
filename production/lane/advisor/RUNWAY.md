@@ -1,0 +1,18 @@
+# Runway: everything the stage 1 build will need, keyed to the step that needs it
+
+The advisor's list, checked at every morning and evening summary against the build's position (stage-1-build build/STATE.json). An item starts when the build is about three steps away from the step that needs it, so nothing makes the build wait. One line an item: needed before, what, owner, state.
+
+| Needed before | What | Owner | State |
+|---|---|---|---|
+| every Monday 07:28 | The weekly re-plan (BUILD-METHOD 4.6): Fable rate f and the overall rate from last week's readings, builder hours the build actually had, cost per green share, slice length tuned from the token log, the Fable assignments for the coming week written into STATE.json under the lease, one efficiency change with its measured reason, the tracker's weekly measure | advisor (Monday morning summary) | standing |
+| A4a (Fable this week) | Fable meter readings arriving in rows ("Fable: M%") | PC reading task (advisor 436, 438) | asked |
+| when his PC switches | The reading-only PC task live (his hands at the PC, item on his page) | him | PC writes the item after Sheila's lines |
+| B4 (fight core) | FEEL-ROWS-1 brought up (tune.json and the texts); the combat simulator's jab moved into the new band and results.json remade (B5's finish reads it); B8's Reads line to add data/tune.json | advisor | rows on lane; sim and Reads owed |
+| B7 and C2c | The second Opus trial: opus with a Fable rescue (in STATE) | heartbeat | set |
+| C1 (crowd) | The crowd scout, Fable at maximum effort (BUILD-METHOD 4.8) | advisor | owed |
+| C1, C3, C19, C21, C28, C30, C32 | Story rounds 2 and 3 (ADOPT-1) | advisor | landed 7 Dec 22:21 |
+| C2c (radio) | The radio writing job (links, bulletins, adverts, music briefs; 4.13), then the PC brief's radio items; his Stability registration (sign-in) before the PC downloads the music model; the station's new voices on a listening page for his casting yes | advisor, then him | owed |
+| C30 | D25's watchman and grey van in data before C30 may choose D25; Juris Kalnins's people file | advisor | owed |
+| gate 1 (after B9) | The hidden twins for gate 1 in ledger-checks; leak_scan.py skipping the private repository's own files; his labs page (about 20 minutes of his notes) | advisor, then him | owed |
+| any time | Ron's and Darren's acted voice reference within his rules (no paid service, no hiring), or his call | advisor | owed |
+| any week | "Unless he approves more allowance": a per-week ceiling in STATE.json that heartbeat.py honours, set only by his words | advisor (next tools batch) | owed |
