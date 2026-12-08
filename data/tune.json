@@ -10671,6 +10671,17 @@
    "chosen": true,
    "status": "working",
    "note": "A1: the most whole world steps one logic step runs while time is sped up (the wait key). A count, never a stopwatch reading, so the same keys give the same world on any machine. To be lowered if the logic step's 99.9th percentile leaves its 4 ms budget with it."
+  },
+  {
+   "key": "tech.town_warm_up_game_hours",
+   "value": 2,
+   "unit": "count",
+   "group": "tech",
+   "src": "builder's first value (B-027: the hours a throwaway town lives while the page loads, so the real town's first hourly call is not the compiled code's first run)",
+   "basis": "real",
+   "chosen": true,
+   "status": "working",
+   "note": "A1: read on the real build in play, the first hourly call took 2.6 ms without it and 0.9 ms with two hours of it. Nothing of the throwaway town reaches the world."
   }
  ]
 }

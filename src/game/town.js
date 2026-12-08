@@ -10,6 +10,7 @@
 //   the police        who went to the police over the damage, DS Ellis's mornings, the arrest and its hours
 //   the save          the town travels in the save as G.x.town.saved; a save from before it opens a fresh town
 import { register, emit, on } from './core.js';
+import { num } from './data.js';
 import { G } from '../state.js';
 import { clamp } from '../util.js';
 import { KINDS } from '../kinds.js';
@@ -21,6 +22,24 @@ import castJson from './sim/hook-cast.txt';
 import { openTown, openTownFromOldSave, PROTOTYPE_TO_CAST, CAST_TO_PROTOTYPE, PROTOTYPE_ACTS, NightAnswer, WeekAnswer } from './sim/one-sim-bridge.mjs';
 
 const T = RULES.game.town;
+// The town's code is compiled once for the page, and every town opened runs that same compiled code with a
+// memory of its own. While the page loads a throwaway town lives through its first hours, so the real town's
+// first hourly call is not the compiled code's first run, inside a logic step (8.11.1: the town step at most
+// 2 ms a frame; read at 2.6 ms before this, B-026 and B-027). The throwaway town is dropped: nothing of it
+// reaches the world, and a town draws on no chance but its own rules'.
+const WARM_HOURS = num('tech.town_warm_up_game_hours');
+let compiled = null;
+const townCode = () =>
+  compiled ||
+  (compiled = WebAssembly.compile(wasmBytes).then(async (code) => {
+    try {
+      const warm = await openTown({ wasm: code, castJson, startMinute: 0 });
+      for (let h = 1; h <= WARM_HOURS; h++) warm.tick(h * 60 + 1); // each hour's call and the talk of the minute after it
+    } catch (e) {
+      console.error('GAME FAULT town: the warm-up town failed: ' + String((e && e.message) || e));
+    }
+    return code;
+  }));
 const S = { town: null, opening: null, queue: [], fault: null, gen: 0, lost: null, hours: 0 };
 const X = () => G.x.town;
 
@@ -196,13 +215,13 @@ register({
       }
     };
     const wasm = wasmBytes;
-    if (x.saved) open(gen, () => openTown({ wasm, castJson, saved: x.saved }));
+    if (x.saved) open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson, saved: x.saved })));
     else if (G.events.length > 1 && G.t > RULES.time.weekStartsGameMinute + 1)
       // a save from before the town was the real one: a fresh town at its clock, told what its people saw with their own eyes
       open(gen, () =>
         openTownFromOldSave({ wasm, castJson, old: { t: G.t, minds: G.minds, events: G.events }, areaOf: (E) => areaNow(E.x, E.z, 'street'), wordsOf: (E) => (KINDS[E.kind] ? wordsOf(E) : 'he was seen') }),
       );
-    else open(gen, () => openTown({ wasm, castJson, startMinute: Math.floor(G.t) }));
+    else open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson, startMinute: Math.floor(G.t) })));
   },
   step() {
     if (S.town) sync();
