@@ -1,0 +1,197 @@
+<title>LEDGER Fable Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision page for one reader, read on a phone
+   IDEA a printed scientific plate: one measured figure, callouts, a dense key
+   PICTURE the Fable meter in a full week (bar to the 95 line), then all 60 steps as need bars in build order
+   COLOUR white ground, ink, carmine for Fable, prussian for Opus; night ground
+   TYPE Literata display and text
+   LAYOUT laptop: title across, problem and rule left, meter right; strip full width; phone: title, problem, rule, meter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555b66,#a3a9b4);--rule:light-dark(#d9dce2,#2b313b);--soft:light-dark(#f4f5f7,#171b22);--fab:light-dark(#c1121f,#ff6b74);--fabsoft:light-dark(#f8dadd,#4a1c22);--opu:light-dark(#0b4f8a,#79b4ee);--opusoft:light-dark(#d8e6f3,#16304a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:4px 0 14px;font-weight:700}
+h2{font-size:clamp(21px,2.6vw,27px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;font-weight:600}
+p{margin:0 0 10px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+.top{display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.top{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+ol.rule{margin:0 0 6px;padding-left:22px}
+ol.rule li{margin-bottom:6px}
+.k{font-weight:600}
+.fab{color:var(--fab)}
+.opu{color:var(--opu)}
+.panel{align-self:start;background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.meter{position:relative;height:34px;border:1px solid var(--rule);background:var(--bg);margin:26px 0 30px;border-radius:3px}
+.meter span{position:absolute;top:0;bottom:0}
+.m-used{background:var(--fab)}
+.m-res{background:repeating-linear-gradient(135deg,var(--fab) 0 3px,var(--fabsoft) 3px 7px)}
+.m-line{border-left:2px solid var(--ink)}
+.m-lab{position:absolute;font-size:13px;white-space:nowrap;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.figs b{display:block;font-size:clamp(22px,3vw,28px);line-height:1.1;font-variant-numeric:tabular-nums}
+.figs small{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 8px}
+.sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.sw.F{background:var(--fab)}
+.sw.f{background:var(--fabsoft);border:1.5px solid var(--fab)}
+.sw.O{background:var(--opu)}
+.sw.T{background:var(--opusoft);border:1.5px solid var(--opu)}
+.fig{position:relative;height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Literata,Georgia,serif;fill:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+td.id{font-weight:600;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td .why{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+tr.wk td{background:var(--soft);font-weight:600;font-size:14px;border-bottom:1px solid var(--rule)}
+tr.wk td span{font-weight:400;color:var(--mute)}
+.chip{display:inline-block;font-size:13px;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.chip.F{background:var(--fab);color:var(--bg)}
+.chip.f{background:var(--fabsoft);color:var(--ink);border:1px solid var(--fab)}
+.chip.O{background:var(--opu);color:var(--bg)}
+.chip.T{background:var(--opusoft);color:var(--ink);border:1px solid var(--opu)}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.big{font-size:clamp(26px,3.6vw,34px);font-weight:700;line-height:1.1;display:block;margin-bottom:4px}
+.dec{border:1px solid var(--rule);border-left:4px solid var(--fab);border-radius:4px;padding:14px 16px;background:var(--bg)}
+.dec h3{font-size:18px;margin:0 0 8px}
+.dec p{font-size:15px}
+.rec{font-weight:600}
+@media(max-width:600px){.top>div:first-child .note{display:none}table{font-size:14px}th,td{padding:6px 4px}.figs b{font-size:21px}}
+</style>
+
+<div class="band"><div class="wrap">
+<p class="meta">LEDGER stage 1, 8 Dec 2026. Nothing in the running build changes until he decides.</p>
+<h1>Fable can be planned ahead. At today's rate every new-kind step fits, only just.</h1>
+<div class="top">
+<div>
+<p><span class="k">The problem.</span> Fable has its own weekly meter, with his line at 95%; it read 34% on Tuesday morning. Switching to Opus only when it runs out would leave the hardest steps to chance.</p>
+<p class="k" style="margin-bottom:4px">The rule</p>
+<ol class="rule">
+<li>Each Monday the week's Fable (95, less 15 kept for rescues) goes to that week's new-kind steps, highest need first; the rest, and volume steps once the trial allows, run on <span class="opu k">Opus</span>.</li>
+<li>An Opus step that fails its first check is rescued on <span class="fab k">Fable</span> while the reserve has room (not the A2 and A3 trial).</li>
+<li>If Fable would cross 95, that slice runs on Opus with a note; nothing waits.</li>
+</ol>
+<p class="note">A new-kind step builds something the game does not have yet. Need is scored 0 to 12: how new it is, how much rests on feel, look or behaviour no test fully checks, how much later work stands on it, and how costly a weak version would be to redo.</p>
+</div>
+<div class="panel">
+<p class="k" style="margin:0">The fullest week's Fable meter, at the estimated rate</p>
+<div class="meter" id="meter" aria-label="Planned steps about 78, reserve 15, line 95">
+<span class="m-used" style="left:0;width:78%"></span>
+<span class="m-res" style="left:78%;width:15%"></span>
+<span class="m-line" style="left:95%"></span>
+<span class="m-lab" style="left:0;top:-21px">planned Fable steps, week of 21 Dec, about 78</span>
+<span class="m-lab" style="right:0;top:-21px">line 95</span>
+<span class="m-lab" style="right:8%;top:36px">15 kept for rescues</span>
+</div>
+<div class="figs">
+<div><b>11.4 h</b><small>Fable builder hours a week at about 7 points an hour</small></div>
+<div><b>22.9 h</b><small>if Fable costs half that</small></div>
+<div><b>5.7 h</b><small>if it costs double</small></div>
+</div>
+<p class="note">The weekly overall meter lets the build have only about 11 builder hours a week, so at 7 points an hour every new-kind step fits on Fable, with under 3 points to spare in the weeks of 14 and 21 Dec. From about 7.2 points an hour, or with more builder hours a week, the lowest-need steps move to Opus first; at double the rate 25 of the 42 keep Fable. The rate is one reading, re-measured each week.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>The 60 steps in build order: 42 on Fable, 18 on Opus</h2>
+<div class="key">
+<span><span class="sw F"></span>Fable, kept even at double the rate</span>
+<span><span class="sw f"></span>Fable now, Opus if Fable costs double</span>
+<span><span class="sw O"></span>Opus, Fable rescue</span>
+<span><span class="sw T"></span>Opus, the trial</span>
+</div>
+<div class="fig" id="strip" role="img" aria-label="Need score of each step, coloured by model, grouped by week"></div>
+<p class="note">Bar height is the step's need score, 0 to 12: how new it is, how much rests on feel, look or behaviour no test fully checks, how much later work stands on it, and how costly a weak version would be to redo. A new-kind step builds something the game does not have yet. Which steps move at double the rate depends on each week's mix, so a few need-6 steps keep Fable while some need-9 steps move. Weeks run Monday to Monday from the 13:00 reset; a step sits in the week its planned hours fall in, at about 11 builder hours a week.</p>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="wrap">
+<h2>What it means for the end of December</h2>
+<div class="cols">
+<div><span class="big">26 steps</span><p>by 31 December at planned hours: about 43 of the 100 shares, the labs done with gate 1, the look, the crowd and the radio. At double the planned hours (A1 has run near three times so far, mostly a harness fault), about 14 steps and 23 shares.</p></div>
+<div><span class="big">Mid-February</span><p>for stage 1 at planned hours, with the quarter kept for fix rounds; late April at double. The whole prototype by 31 December stays out of reach.</p></div>
+<div><span class="big">The weekly meter</span><p>sets the pace, not Fable: the build spends its weekly share in about two days of hourly firings, then waits for Monday. Opus speeds it only if Opus proves cheaper per finished step, which the A2 and A3 trial measures.</p></div>
+</div>
+<p class="note">All figures are estimates from one Fable reading, one overnight measurement of the weekly meter and the planned hours; none counts failed attempts.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Every step, week by week</h2>
+<div class="scroll"><table>
+<thead><tr><th>Step</th><th>What it builds, and why it needs Fable or not</th><th style="text-align:right">Need</th><th>Model</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2>Two decisions</h2>
+<div class="cols">
+<div class="dec">
+<h3>1. Adopt the Fable plan?</h3>
+<p><span class="rec">A (recommended):</span> yes. Fable goes by need within each week's budget, the rest on Opus with a Fable rescue, and nothing waits. At today's rate every new-kind step stays on Fable; if Fable proves dearer, the lowest-need steps move first. A yes also changes the method's model rule and the heartbeat task's prompt, which only his ask can change.</p>
+<p><span class="k">B:</span> a fixed line instead: Fable only for the 25 steps scoring 9 or more, even in weeks when more would fit; the 95 guard still applies.</p>
+</div>
+<div class="dec">
+<h3>2. A small second trial on new work?</h3>
+<p><span class="rec">A (recommended):</span> yes. Opus builds two low-need new-kind steps, the stealth yard and the radio station, each with a Fable rescue. If both pass first time at no more cost, steps scoring 6 or under may move to Opus when it is cheaper. The gain alone is small; the point is to learn whether Opus is close on new work.</p>
+<p><span class="k">B:</span> no. Every new-kind step stays on Fable while the budget allows.</p>
+</div>
+</div>
+<p class="note">With no answer, today's rule stands (every new-kind step on Fable), which at today's rate is what the plan gives anyway.</p>
+</div></div>
+
+<script>
+{
+const S=[["A1", "The start and the fixed step", "first", 9, "F", 1, "the fixed step, clock and timing every later step stands on; all checks are numbers"], ["A2", "Dead rules to zero", "volume (trial)", 3, "T", 1, "clearing dead rules in code that exists; a script counts the result"], ["A3", "The data spine", "volume (trial)", 6, "T", 1, "loading and checking data files to schemas; many readers, but a checker tests it whole"], ["A4a", "Quay Street from the map", "first", 10, "F", 1, "the first 3D street from the map; every later street step and look builds on it"], ["A4", "Walking off the ferry", "first", 11, "F", 2, "walking, camera and input: the feel every minute of play rests on"], ["A5", "Talking to Sheila", "first", 10, "F", 2, "the first talk: the path every later conversation extends"], ["A6", "Saving and loading", "first", 9, "f", 2, "the save and its converters; a weak format costs a migration at every later record"], ["C5", "The grade and the light", "first", 10, "F", 2, "the grade and the light: judged by eye, and every later view is judged on it"], ["C6", "Wet streets and rain", "first", 7, "f", 2, "wet rows on C5's materials: mostly look, little that builds on it"], ["C7", "Night and air", "first", 7, "f", 2, "night on C5's light: mostly look, little that builds on it"], ["B1", "The Labs menu and the walking lab", "first", 6, "f", 2, "the labs frame (menu, reset, notes) that every lab reuses; checks are plain"], ["B2", "The cab", "first", 10, "F", 2, "the first car on a fixed physics step: driving, fares and chases all rest on it"], ["B3", "The driving yard", "first", 9, "F", 3, "driving feel tuned in six drills on B2's car"], ["B4", "The fight core", "first", 12, "F", 3, "the fight core: feel, timing and weight, reused by the ring, the town's fights and the guns"], ["B5", "The fight ring", "first, scout", 9, "f", 3, "the ring's bots and tempers on B4's core; feel judged, shares tested (scout note done)"], ["B6", "Sight and sound", "first", 10, "F", 3, "the sight and sound map: stealth, witnesses, memory and recognition all read it"], ["B7", "The stealth yard", "first", 6, "f", 3, "glance and foot tail on B6's map; a small new behaviour"], ["B8", "The player's gun", "first", 9, "f", 3, "the player's gun: new aiming and shot rules, feel judged; the range's next steps build on it"], ["B8b", "Armed men and cover", "first", 7, "f", 3, "armed men and cover on B8's rules"], ["B8c", "Crews, flanks and the hunt", "first", 7, "f", 4, "crews and flanks: group behaviour judged by eye; the range only in stage 1"], ["B9", "The labs page", "volume", 1, "O", 4, "publishing a page of built labs"], ["C1", "The crowd", "first, scout", 11, "F", 4, "the crowd and schedules: people's behaviour and look, every world line rests on it (crowd scout before it)"], ["C1b", "Bodies, faces and clothes", "first", 7, "F", 4, "bodies, faces and clothes from the existing pack: look judged, little builds on it"], ["C2", "Sheila's walk-round", "volume", 3, "O", 4, "a walk-round on the routine and talk paths already built"], ["C2b", "The Hook's sound", "first", 6, "f", 4, "the Hook's sound loops and walls; heard, judged partly by ear"], ["C2c", "The radio station", "first", 5, "f", 4, "the radio station's hours and filter; plain checks"], ["C3", "The act menu", "first", 11, "F", 4, "the act menu and the deed record: every talk and every memory reads deeds"], ["C4", "The Ledger", "first", 10, "F", 5, "the Ledger and its trace from deeds; the trace is an invariant from here"], ["C7b", "The rest of the Hook and its traffic", "first", 7, "f", 5, "traffic and the rest of the map; fares, chases and the day shift drive on it"], ["C8", "Fares by landmark", "first", 10, "F", 5, "money as a thing and recorded flows: every later money step and the invariant rest on it"], ["C8b", "The radio set and the telephone", "volume", 2, "O", 5, "the radio set and phone on proven sound paths"], ["C9", "The watch, the clocks and dusk", "volume", 2, "O", 5, "clocks and dusk on the proven clock"], ["C10", "Ron's ask", "first", 9, "f", 5, "jobs, asks, decisions and the wait key: a new kind of system"], ["C11", "The coat and the drawer", "first", 10, "F", 5, "things with owners: searching, theft and the coat slot all rest on it"], ["C12", "One owner per fact", "volume", 4, "O", 5, "one owner per fact: a tidy-up of existing code; checks are plain"], ["C13", "The constable", "first", 10, "F", 6, "the constable: a person's judgement of what he saw, staged by routine, not by Frank"], ["C14", "Chase and search", "first", 6, "f", 6, "chase and search on the street graph and C13's constable"], ["C15", "Fail forward", "first", 9, "f", 6, "fail forward: what each failure opens is story staging no oracle fully tests"], ["C16", "The yard, the lanes and the landing", "volume", 4, "O", 6, "S05 on systems already built; gate 2 follows"], ["C17", "The debt book", "first", 10, "F", 6, "the ledger of obligations: debts and the economy every later deal reads"], ["C18", "Fronting up", "first", 9, "f", 6, "ties decide who gathers and steps in: people's behaviour, read again later"], ["C19", "It comes back", "first", 12, "F", 6, "memory, news and the town's reading of Frank: the heart of the game, all later stories rest on it"], ["C20", "The count and the wash", "first", 6, "F", 7, "the count and the wash on C8's money flows"], ["C21", "Every act on suggested lines", "volume", 2, "O", 7, "more acts on the proven suggested-line path"], ["C22", "Every act by pad and typed", "volume", 2, "O", 7, "more acts by pad and typed on proven paths"], ["C23", "The day shift", "volume", 3, "O", 7, "S07 on fares and systems already built"], ["C24", "Lee's £15 three ways", "first", 7, "F", 7, "three routes and watchers' reading: staging judged"], ["C25", "The first fight in the town", "first", 9, "F", 7, "bystanders gather and step in: people's behaviour, the first fight in the town"], ["C26", "The named witness", "first", 9, "F", 7, "recognition by relationship: behaviour, and later witness logic builds on it"], ["C27", "Searching a downed man", "first", 5, "f", 7, "searching a downed man on C11's owned things"], ["C28", "The town by hour and weather", "volume", 4, "O", 8, "the town by hour and weather on C1's crowd"], ["C29", "Happenings", "first", 6, "F", 8, "happenings by repeat rules"], ["C30", "A side story", "volume", 3, "O", 8, "one side story on systems already built"], ["C31", "Minding", "volume", 2, "O", 8, "the minding job by its data"], ["C32", "Hold-ups, light", "first", 6, "F", 8, "a weapon drawn at a counter answered by the rules"], ["C33", "The quiet routes", "volume", 3, "O", 8, "quiet routes on proven stealth and locks"], ["C34", "The counter lift and the coat slot", "first", 6, "F", 8, "the counter lift and the coat slot on owned things"], ["D1", "The guards over every story", "volume", 2, "O", 8, "guards run over every story"], ["D2", "The first-hour bars", "volume", 2, "O", 8, "first-hour bars measured on the stepped clock"], ["D3", "Replay and hand-off", "volume", 2, "O", 9, "the chain replay and the hand-off"]];
+const WKS=[[1, "to 14 Dec", 4.5, 51], [2, "14 to 21 Dec", 10.9, 76], [3, "21 to 28 Dec", 11.1, 78], [4, "28 Dec to 4 Jan", 11.1, 71], [5, "4 to 11 Jan", 10.8, 55], [6, "11 to 18 Jan", 10.6, 64], [7, "18 to 25 Jan", 11.2, 49], [8, "25 Jan to 1 Feb", 11.0, 27], [9, "1 to 8 Feb", 1.8, 0]];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const NAME={F:"Fable",f:"Fable",O:"Opus, rescue",T:"Opus, trial"};
+const TIP={F:"",f:"Opus at double",O:"",T:""};
+const rows=document.getElementById("rows");
+let html="";
+for(const w of WKS){
+  html+=`<tr class="wk"><td colspan="4">Week ${w[0]}, ${esc(w[1])} <span>about ${w[2]} builder hours; Fable meter about ${w[3]} by its end</span></td></tr>`;
+  for(const s of S.filter(x=>x[5]===w[0])){
+    html+=`<tr><td class="id">${esc(s[0])}</td><td>${esc(s[1])}<span class="why">${esc(s[2])}: ${esc(s[6])}</span></td><td class="n">${s[3]}</td><td><span class="chip ${s[4]}">${NAME[s[4]]}</span>${TIP[s[4]]?`<span class="why">${TIP[s[4]]}</span>`:""}</td></tr>`;
+  }
+}
+rows.innerHTML=html;
+const box=document.getElementById("strip");
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight,L=26,R=4,T=10,B=26;
+  const weeks=[...new Set(S.map(s=>s[5]))];
+  const gap=Math.max(4,Math.min(12,W/90));
+  const slot=(W-L-R-gap*(weeks.length-1))/S.length;
+  const bw=Math.max(2,slot*0.72);
+  const y=v=>T+(H-T-B)*(1-v/12);
+  let out="";
+  for(const g of [3,6,9,12]){out+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end">${g}</text>`;}
+  out+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  let x=L,prev=null,start=L;
+  const lab=[];
+  S.forEach((s,i)=>{
+    if(prev!==null&&s[5]!==prev){lab.push([prev,start,x]);x+=gap;start=x;}
+    const c=s[4],h=y(0)-y(s[3]);
+    const fill=c==="F"?"var(--fab)":c==="f"?"var(--fabsoft)":c==="O"?"var(--opu)":"var(--opusoft)";
+    const stroke=c==="f"?"var(--fab)":c==="T"?"var(--opu)":"none";
+    out+=`<rect x="${(x+(slot-bw)/2).toFixed(1)}" y="${y(s[3]).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"><title>${esc(s[0]+" "+s[1]+": need "+s[3]+", "+NAME[c])}</title></rect>`;
+    x+=slot;prev=s[5];
+  });
+  lab.push([prev,start,x]);
+  for(const [w,a,b] of lab){out+=`<text x="${((a+b)/2).toFixed(1)}" y="${H-8}" text-anchor="middle">${W<520?w:"W"+w}</text>`;}
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${out}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>

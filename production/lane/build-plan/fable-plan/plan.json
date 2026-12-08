@@ -1,0 +1,2142 @@
+{
+ "steps": [
+  {
+   "id": "A1",
+   "title": "The start and the fixed step",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 0,
+   "A": 3,
+   "R": 3,
+   "score": 9,
+   "why": "the fixed step, clock and timing every later step stands on; all checks are numbers",
+   "week": 0,
+   "week_a1": 0,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "A2",
+   "title": "Dead rules to zero",
+   "mark": "volume (trial), Opus",
+   "kind": "trial",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 1,
+   "J": 0,
+   "A": 1,
+   "R": 1,
+   "score": 3,
+   "why": "clearing dead rules in code that exists; a script counts the result",
+   "week": 0,
+   "week_a1": 0,
+   "at7": "Opus (trial)",
+   "at14": "Opus (trial)",
+   "at35": "Opus (trial)",
+   "at7_lowm": "Opus (trial)",
+   "at14_lowm": "Opus (trial)"
+  },
+  {
+   "id": "A3",
+   "title": "The data spine",
+   "mark": "volume (trial), Opus",
+   "kind": "trial",
+   "share": 1.3,
+   "hours": [
+    0.7,
+    1.1
+   ],
+   "N": 1,
+   "J": 0,
+   "A": 3,
+   "R": 2,
+   "score": 6,
+   "why": "loading and checking data files to schemas; many readers, but a checker tests it whole",
+   "week": 0,
+   "week_a1": 0,
+   "at7": "Opus (trial)",
+   "at14": "Opus (trial)",
+   "at35": "Opus (trial)",
+   "at7_lowm": "Opus (trial)",
+   "at14_lowm": "Opus (trial)"
+  },
+  {
+   "id": "A4a",
+   "title": "Quay Street from the map",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 2,
+   "A": 3,
+   "R": 2,
+   "score": 10,
+   "why": "the first 3D street from the map; every later street step and look builds on it",
+   "week": 0,
+   "week_a1": 1,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "A4",
+   "title": "Walking off the ferry",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 3,
+   "A": 3,
+   "R": 2,
+   "score": 11,
+   "why": "walking, camera and input: the feel every minute of play rests on",
+   "week": 1,
+   "week_a1": 1,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "A5",
+   "title": "Talking to Sheila",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 2,
+   "A": 3,
+   "R": 2,
+   "score": 10,
+   "why": "the first talk: the path every later conversation extends",
+   "week": 1,
+   "week_a1": 1,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "A6",
+   "title": "Saving and loading",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.3,
+   "hours": [
+    0.7,
+    1.1
+   ],
+   "N": 3,
+   "J": 0,
+   "A": 3,
+   "R": 3,
+   "score": 9,
+   "why": "the save and its converters; a weak format costs a migration at every later record",
+   "week": 1,
+   "week_a1": 1,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C5",
+   "title": "The grade and the light",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 10,
+   "why": "the grade and the light: judged by eye, and every later view is judged on it",
+   "week": 1,
+   "week_a1": 2,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C6",
+   "title": "Wet streets and rain",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 1,
+   "R": 1,
+   "score": 7,
+   "why": "wet rows on C5's materials: mostly look, little that builds on it",
+   "week": 1,
+   "week_a1": 2,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C7",
+   "title": "Night and air",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 1,
+   "R": 1,
+   "score": 7,
+   "why": "night on C5's light: mostly look, little that builds on it",
+   "week": 1,
+   "week_a1": 2,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B1",
+   "title": "The Labs menu and the walking lab",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 1,
+   "A": 2,
+   "R": 1,
+   "score": 6,
+   "why": "the labs frame (menu, reset, notes) that every lab reuses; checks are plain",
+   "week": 1,
+   "week_a1": 2,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B2",
+   "title": "The cab",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 2,
+   "A": 3,
+   "R": 2,
+   "score": 10,
+   "why": "the first car on a fixed physics step: driving, fares and chases all rest on it",
+   "week": 1,
+   "week_a1": 3,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B3",
+   "title": "The driving yard",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "driving feel tuned in six drills on B2's car",
+   "week": 2,
+   "week_a1": 3,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B4",
+   "title": "The fight core",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 3,
+   "J": 3,
+   "A": 3,
+   "R": 3,
+   "score": 12,
+   "why": "the fight core: feel, timing and weight, reused by the ring, the town's fights and the guns",
+   "week": 2,
+   "week_a1": 3,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "B5",
+   "title": "The fight ring",
+   "mark": "first, scout, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "the ring's bots and tempers on B4's core; feel judged, shares tested (scout note done)",
+   "week": 2,
+   "week_a1": 4,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "B6",
+   "title": "Sight and sound",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 1,
+   "A": 3,
+   "R": 3,
+   "score": 10,
+   "why": "the sight and sound map: stealth, witnesses, memory and recognition all read it",
+   "week": 2,
+   "week_a1": 4,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "B7",
+   "title": "The stealth yard",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.3,
+   "hours": [
+    0.7,
+    1.1
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 1,
+   "R": 1,
+   "score": 6,
+   "why": "glance and foot tail on B6's map; a small new behaviour",
+   "week": 2,
+   "week_a1": 4,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B8",
+   "title": "The player's gun",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 3,
+   "J": 2,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "the player's gun: new aiming and shot rules, feel judged; the range's next steps build on it",
+   "week": 2,
+   "week_a1": 4,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B8b",
+   "title": "Armed men and cover",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 2,
+   "R": 1,
+   "score": 7,
+   "why": "armed men and cover on B8's rules",
+   "week": 2,
+   "week_a1": 5,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B8c",
+   "title": "Crews, flanks and the hunt",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 1,
+   "R": 1,
+   "score": 7,
+   "why": "crews and flanks: group behaviour judged by eye; the range only in stage 1",
+   "week": 3,
+   "week_a1": 5,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "B9",
+   "title": "The labs page",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 0.9,
+   "hours": [
+    0.5,
+    0.8
+   ],
+   "N": 0,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 1,
+   "why": "publishing a page of built labs",
+   "week": 3,
+   "week_a1": 5,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C1",
+   "title": "The crowd",
+   "mark": "first, scout, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 3,
+   "A": 3,
+   "R": 2,
+   "score": 11,
+   "why": "the crowd and schedules: people's behaviour and look, every world line rests on it (crowd scout before it)",
+   "week": 3,
+   "week_a1": 5,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C1b",
+   "title": "Bodies, faces and clothes",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 1,
+   "R": 1,
+   "score": 7,
+   "why": "bodies, faces and clothes from the existing pack: look judged, little builds on it",
+   "week": 3,
+   "week_a1": 6,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C2",
+   "title": "Sheila's walk-round",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.3,
+   "hours": [
+    0.7,
+    1.1
+   ],
+   "N": 1,
+   "J": 2,
+   "A": 0,
+   "R": 0,
+   "score": 3,
+   "why": "a walk-round on the routine and talk paths already built",
+   "week": 3,
+   "week_a1": 6,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C2b",
+   "title": "The Hook's sound",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 1,
+   "R": 1,
+   "score": 6,
+   "why": "the Hook's sound loops and walls; heard, judged partly by ear",
+   "week": 3,
+   "week_a1": 6,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C2c",
+   "title": "The radio station",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 1,
+   "A": 1,
+   "R": 1,
+   "score": 5,
+   "why": "the radio station's hours and filter; plain checks",
+   "week": 3,
+   "week_a1": 6,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C3",
+   "title": "The act menu",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 3,
+   "J": 2,
+   "A": 3,
+   "R": 3,
+   "score": 11,
+   "why": "the act menu and the deed record: every talk and every memory reads deeds",
+   "week": 3,
+   "week_a1": 7,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C4",
+   "title": "The Ledger",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 3,
+   "J": 2,
+   "A": 3,
+   "R": 2,
+   "score": 10,
+   "why": "the Ledger and its trace from deeds; the trace is an invariant from here",
+   "week": 4,
+   "week_a1": 7,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C7b",
+   "title": "The rest of the Hook and its traffic",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 2,
+   "R": 1,
+   "score": 7,
+   "why": "traffic and the rest of the map; fares, chases and the day shift drive on it",
+   "week": 4,
+   "week_a1": 7,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C8",
+   "title": "Fares by landmark",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 3,
+   "J": 1,
+   "A": 3,
+   "R": 3,
+   "score": 10,
+   "why": "money as a thing and recorded flows: every later money step and the invariant rest on it",
+   "week": 4,
+   "week_a1": 8,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C8b",
+   "title": "The radio set and the telephone",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "the radio set and phone on proven sound paths",
+   "week": 4,
+   "week_a1": 8,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C9",
+   "title": "The watch, the clocks and dusk",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "clocks and dusk on the proven clock",
+   "week": 4,
+   "week_a1": 8,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C10",
+   "title": "Ron's ask",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 2,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "jobs, asks, decisions and the wait key: a new kind of system",
+   "week": 4,
+   "week_a1": 8,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C11",
+   "title": "The coat and the drawer",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 1,
+   "A": 3,
+   "R": 3,
+   "score": 10,
+   "why": "things with owners: searching, theft and the coat slot all rest on it",
+   "week": 4,
+   "week_a1": 8,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C12",
+   "title": "One owner per fact",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 1,
+   "J": 0,
+   "A": 2,
+   "R": 1,
+   "score": 4,
+   "why": "one owner per fact: a tidy-up of existing code; checks are plain",
+   "week": 4,
+   "week_a1": 9,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C13",
+   "title": "The constable",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 3,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 10,
+   "why": "the constable: a person's judgement of what he saw, staged by routine, not by Frank",
+   "week": 5,
+   "week_a1": 9,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C14",
+   "title": "Chase and search",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 1,
+   "R": 1,
+   "score": 6,
+   "why": "chase and search on the street graph and C13's constable",
+   "week": 5,
+   "week_a1": 9,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C15",
+   "title": "Fail forward",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "fail forward: what each failure opens is story staging no oracle fully tests",
+   "week": 5,
+   "week_a1": 10,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C16",
+   "title": "The yard, the lanes and the landing",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 1,
+   "J": 2,
+   "A": 0,
+   "R": 1,
+   "score": 4,
+   "why": "S05 on systems already built; gate 2 follows",
+   "week": 5,
+   "week_a1": 10,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C17",
+   "title": "The debt book",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 3,
+   "J": 1,
+   "A": 3,
+   "R": 3,
+   "score": 10,
+   "why": "the ledger of obligations: debts and the economy every later deal reads",
+   "week": 5,
+   "week_a1": 10,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C18",
+   "title": "Fronting up",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "ties decide who gathers and steps in: people's behaviour, read again later",
+   "week": 5,
+   "week_a1": 10,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C19",
+   "title": "It comes back",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 3,
+   "J": 3,
+   "A": 3,
+   "R": 3,
+   "score": 12,
+   "why": "memory, news and the town's reading of Frank: the heart of the game, all later stories rest on it",
+   "week": 5,
+   "week_a1": 11,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C20",
+   "title": "The count and the wash",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 1,
+   "R": 1,
+   "score": 6,
+   "why": "the count and the wash on C8's money flows",
+   "week": 6,
+   "week_a1": 11,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C21",
+   "title": "Every act on suggested lines",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "more acts on the proven suggested-line path",
+   "week": 6,
+   "week_a1": 11,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C22",
+   "title": "Every act by pad and typed",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "more acts by pad and typed on proven paths",
+   "week": 6,
+   "week_a1": 11,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C23",
+   "title": "The day shift",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 1,
+   "J": 2,
+   "A": 0,
+   "R": 0,
+   "score": 3,
+   "why": "S07 on fares and systems already built",
+   "week": 6,
+   "week_a1": 12,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C24",
+   "title": "Lee's \u00a315 three ways",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 1,
+   "R": 1,
+   "score": 7,
+   "why": "three routes and watchers' reading: staging judged",
+   "week": 6,
+   "week_a1": 12,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C25",
+   "title": "The first fight in the town",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "bystanders gather and step in: people's behaviour, the first fight in the town",
+   "week": 6,
+   "week_a1": 12,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C26",
+   "title": "The named witness",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 3,
+   "A": 2,
+   "R": 2,
+   "score": 9,
+   "why": "recognition by relationship: behaviour, and later witness logic builds on it",
+   "week": 6,
+   "week_a1": 12,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C27",
+   "title": "Searching a downed man",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 1,
+   "A": 1,
+   "R": 1,
+   "score": 5,
+   "why": "searching a downed man on C11's owned things",
+   "week": 6,
+   "week_a1": 13,
+   "at7": "Fable",
+   "at14": "Opus, Fable rescue",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C28",
+   "title": "The town by hour and weather",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 1,
+   "J": 2,
+   "A": 0,
+   "R": 1,
+   "score": 4,
+   "why": "the town by hour and weather on C1's crowd",
+   "week": 7,
+   "week_a1": 13,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C29",
+   "title": "Happenings",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 1,
+   "R": 1,
+   "score": 6,
+   "why": "happenings by repeat rules",
+   "week": 7,
+   "week_a1": 13,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C30",
+   "title": "A side story",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 1,
+   "J": 2,
+   "A": 0,
+   "R": 0,
+   "score": 3,
+   "why": "one side story on systems already built",
+   "week": 7,
+   "week_a1": 13,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C31",
+   "title": "Minding",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "the minding job by its data",
+   "week": 7,
+   "week_a1": 14,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C32",
+   "title": "Hold-ups, light",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 1,
+   "R": 1,
+   "score": 6,
+   "why": "a weapon drawn at a counter answered by the rules",
+   "week": 7,
+   "week_a1": 14,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "C33",
+   "title": "The quiet routes",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 1,
+   "J": 2,
+   "A": 0,
+   "R": 0,
+   "score": 3,
+   "why": "quiet routes on proven stealth and locks",
+   "week": 7,
+   "week_a1": 14,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "C34",
+   "title": "The counter lift and the coat slot",
+   "mark": "first, Fable",
+   "kind": "first",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 2,
+   "J": 2,
+   "A": 1,
+   "R": 1,
+   "score": 6,
+   "why": "the counter lift and the coat slot on owned things",
+   "week": 7,
+   "week_a1": 14,
+   "at7": "Fable",
+   "at14": "Fable",
+   "at35": "Fable",
+   "at7_lowm": "Fable",
+   "at14_lowm": "Fable"
+  },
+  {
+   "id": "D1",
+   "title": "The guards over every story",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.7,
+   "hours": [
+    0.9,
+    1.4
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "guards run over every story",
+   "week": 7,
+   "week_a1": 14,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "D2",
+   "title": "The first-hour bars",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 1.2,
+   "hours": [
+    0.7,
+    1.0
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "first-hour bars measured on the stepped clock",
+   "week": 7,
+   "week_a1": 15,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  },
+  {
+   "id": "D3",
+   "title": "Replay and hand-off",
+   "mark": "volume, Fable or Opus",
+   "kind": "volume",
+   "share": 2.1,
+   "hours": [
+    1.2,
+    1.8
+   ],
+   "N": 1,
+   "J": 1,
+   "A": 0,
+   "R": 0,
+   "score": 2,
+   "why": "the chain replay and the hand-off",
+   "week": 8,
+   "week_a1": 15,
+   "at7": "Opus, Fable rescue",
+   "at14": "Opus, Fable rescue",
+   "at35": "Opus, Fable rescue",
+   "at7_lowm": "Opus, Fable rescue",
+   "at14_lowm": "Opus, Fable rescue"
+  }
+ ],
+ "weekly": {
+  "central": {
+   "3.5": {
+    "0": {
+     "budget_h": 13.1,
+     "fable_h": 2.4,
+     "fable_pts": 42.4,
+     "n": 4,
+     "first_h": 2.4
+    },
+    "1": {
+     "budget_h": 22.9,
+     "fable_h": 10.9,
+     "fable_pts": 38.1,
+     "n": 8,
+     "first_h": 10.9
+    },
+    "2": {
+     "budget_h": 22.9,
+     "fable_h": 11.1,
+     "fable_pts": 38.9,
+     "n": 7,
+     "first_h": 11.1
+    },
+    "3": {
+     "budget_h": 21.9,
+     "fable_h": 9.2,
+     "fable_pts": 35.7,
+     "n": 8,
+     "first_h": 9.2
+    },
+    "4": {
+     "budget_h": 22.9,
+     "fable_h": 7.8,
+     "fable_pts": 27.3,
+     "n": 8,
+     "first_h": 7.8
+    },
+    "5": {
+     "budget_h": 22.9,
+     "fable_h": 9.2,
+     "fable_pts": 32.2,
+     "n": 7,
+     "first_h": 9.2
+    },
+    "6": {
+     "budget_h": 22.9,
+     "fable_h": 7.0,
+     "fable_pts": 24.5,
+     "n": 8,
+     "first_h": 7.0
+    },
+    "7": {
+     "budget_h": 22.9,
+     "fable_h": 3.8,
+     "fable_pts": 13.3,
+     "n": 9,
+     "first_h": 3.8
+    },
+    "8": {
+     "budget_h": 22.9,
+     "fable_h": 0.0,
+     "fable_pts": 0.0,
+     "n": 1,
+     "first_h": 0
+    }
+   },
+   "7.0": {
+    "0": {
+     "budget_h": 6.6,
+     "fable_h": 2.4,
+     "fable_pts": 50.8,
+     "n": 4,
+     "first_h": 2.4
+    },
+    "1": {
+     "budget_h": 11.4,
+     "fable_h": 10.9,
+     "fable_pts": 76.3,
+     "n": 8,
+     "first_h": 10.9
+    },
+    "2": {
+     "budget_h": 11.4,
+     "fable_h": 11.1,
+     "fable_pts": 77.7,
+     "n": 7,
+     "first_h": 11.1
+    },
+    "3": {
+     "budget_h": 10.4,
+     "fable_h": 9.2,
+     "fable_pts": 71.4,
+     "n": 8,
+     "first_h": 9.2
+    },
+    "4": {
+     "budget_h": 11.4,
+     "fable_h": 7.8,
+     "fable_pts": 54.6,
+     "n": 8,
+     "first_h": 7.8
+    },
+    "5": {
+     "budget_h": 11.4,
+     "fable_h": 9.2,
+     "fable_pts": 64.4,
+     "n": 7,
+     "first_h": 9.2
+    },
+    "6": {
+     "budget_h": 11.4,
+     "fable_h": 7.0,
+     "fable_pts": 49.0,
+     "n": 8,
+     "first_h": 7.0
+    },
+    "7": {
+     "budget_h": 11.4,
+     "fable_h": 3.8,
+     "fable_pts": 26.6,
+     "n": 9,
+     "first_h": 3.8
+    },
+    "8": {
+     "budget_h": 11.4,
+     "fable_h": 0.0,
+     "fable_pts": 0.0,
+     "n": 1,
+     "first_h": 0
+    }
+   },
+   "14.0": {
+    "0": {
+     "budget_h": 3.3,
+     "fable_h": 2.4,
+     "fable_pts": 67.6,
+     "n": 4,
+     "first_h": 2.4
+    },
+    "1": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 8,
+     "first_h": 10.9
+    },
+    "2": {
+     "budget_h": 5.7,
+     "fable_h": 5.0,
+     "fable_pts": 70.0,
+     "n": 7,
+     "first_h": 11.1
+    },
+    "3": {
+     "budget_h": 4.7,
+     "fable_h": 4.6,
+     "fable_pts": 78.4,
+     "n": 8,
+     "first_h": 9.2
+    },
+    "4": {
+     "budget_h": 5.7,
+     "fable_h": 5.0,
+     "fable_pts": 70.0,
+     "n": 8,
+     "first_h": 7.8
+    },
+    "5": {
+     "budget_h": 5.7,
+     "fable_h": 5.0,
+     "fable_pts": 70.0,
+     "n": 7,
+     "first_h": 9.2
+    },
+    "6": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 8,
+     "first_h": 7.0
+    },
+    "7": {
+     "budget_h": 5.7,
+     "fable_h": 3.8,
+     "fable_pts": 53.2,
+     "n": 9,
+     "first_h": 3.8
+    },
+    "8": {
+     "budget_h": 5.7,
+     "fable_h": 0.0,
+     "fable_pts": 0.0,
+     "n": 1,
+     "first_h": 0
+    }
+   }
+  },
+  "a1pace": {
+   "3.5": {
+    "0": {
+     "budget_h": 13.1,
+     "fable_h": 1.0,
+     "fable_pts": 37.5,
+     "n": 3,
+     "first_h": 1.0
+    },
+    "1": {
+     "budget_h": 22.9,
+     "fable_h": 10.6,
+     "fable_pts": 37.1,
+     "n": 4,
+     "first_h": 10.6
+    },
+    "2": {
+     "budget_h": 22.9,
+     "fable_h": 11.2,
+     "fable_pts": 39.2,
+     "n": 4,
+     "first_h": 11.2
+    },
+    "3": {
+     "budget_h": 22.9,
+     "fable_h": 10.0,
+     "fable_pts": 35.0,
+     "n": 3,
+     "first_h": 10.0
+    },
+    "4": {
+     "budget_h": 22.9,
+     "fable_h": 11.4,
+     "fable_pts": 39.9,
+     "n": 4,
+     "first_h": 11.4
+    },
+    "5": {
+     "budget_h": 21.9,
+     "fable_h": 10.0,
+     "fable_pts": 38.5,
+     "n": 4,
+     "first_h": 10.0
+    },
+    "6": {
+     "budget_h": 22.9,
+     "fable_h": 8.4,
+     "fable_pts": 29.4,
+     "n": 4,
+     "first_h": 8.4
+    },
+    "7": {
+     "budget_h": 22.9,
+     "fable_h": 10.0,
+     "fable_pts": 35.0,
+     "n": 3,
+     "first_h": 10.0
+    },
+    "8": {
+     "budget_h": 22.9,
+     "fable_h": 9.2,
+     "fable_pts": 32.2,
+     "n": 5,
+     "first_h": 9.2
+    },
+    "9": {
+     "budget_h": 22.9,
+     "fable_h": 6.4,
+     "fable_pts": 22.4,
+     "n": 3,
+     "first_h": 6.4
+    },
+    "10": {
+     "budget_h": 22.9,
+     "fable_h": 9.2,
+     "fable_pts": 32.2,
+     "n": 4,
+     "first_h": 9.2
+    },
+    "11": {
+     "budget_h": 22.9,
+     "fable_h": 5.6,
+     "fable_pts": 19.6,
+     "n": 4,
+     "first_h": 5.6
+    },
+    "12": {
+     "budget_h": 22.9,
+     "fable_h": 8.4,
+     "fable_pts": 29.4,
+     "n": 4,
+     "first_h": 8.4
+    },
+    "13": {
+     "budget_h": 22.9,
+     "fable_h": 5.6,
+     "fable_pts": 19.6,
+     "n": 4,
+     "first_h": 5.6
+    },
+    "14": {
+     "budget_h": 22.9,
+     "fable_h": 4.8,
+     "fable_pts": 16.8,
+     "n": 5,
+     "first_h": 4.8
+    },
+    "15": {
+     "budget_h": 22.9,
+     "fable_h": 0.0,
+     "fable_pts": 0.0,
+     "n": 2,
+     "first_h": 0
+    }
+   },
+   "7.0": {
+    "0": {
+     "budget_h": 6.6,
+     "fable_h": 1.0,
+     "fable_pts": 41.0,
+     "n": 3,
+     "first_h": 1.0
+    },
+    "1": {
+     "budget_h": 11.4,
+     "fable_h": 10.6,
+     "fable_pts": 74.2,
+     "n": 4,
+     "first_h": 10.6
+    },
+    "2": {
+     "budget_h": 11.4,
+     "fable_h": 11.2,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 11.2
+    },
+    "3": {
+     "budget_h": 11.4,
+     "fable_h": 10.0,
+     "fable_pts": 70.0,
+     "n": 3,
+     "first_h": 10.0
+    },
+    "4": {
+     "budget_h": 11.4,
+     "fable_h": 11.4,
+     "fable_pts": 79.8,
+     "n": 4,
+     "first_h": 11.4
+    },
+    "5": {
+     "budget_h": 10.4,
+     "fable_h": 10.0,
+     "fable_pts": 77.0,
+     "n": 4,
+     "first_h": 10.0
+    },
+    "6": {
+     "budget_h": 11.4,
+     "fable_h": 8.4,
+     "fable_pts": 58.8,
+     "n": 4,
+     "first_h": 8.4
+    },
+    "7": {
+     "budget_h": 11.4,
+     "fable_h": 10.0,
+     "fable_pts": 70.0,
+     "n": 3,
+     "first_h": 10.0
+    },
+    "8": {
+     "budget_h": 11.4,
+     "fable_h": 9.2,
+     "fable_pts": 64.4,
+     "n": 5,
+     "first_h": 9.2
+    },
+    "9": {
+     "budget_h": 11.4,
+     "fable_h": 6.4,
+     "fable_pts": 44.8,
+     "n": 3,
+     "first_h": 6.4
+    },
+    "10": {
+     "budget_h": 11.4,
+     "fable_h": 9.2,
+     "fable_pts": 64.4,
+     "n": 4,
+     "first_h": 9.2
+    },
+    "11": {
+     "budget_h": 11.4,
+     "fable_h": 5.6,
+     "fable_pts": 39.2,
+     "n": 4,
+     "first_h": 5.6
+    },
+    "12": {
+     "budget_h": 11.4,
+     "fable_h": 8.4,
+     "fable_pts": 58.8,
+     "n": 4,
+     "first_h": 8.4
+    },
+    "13": {
+     "budget_h": 11.4,
+     "fable_h": 5.6,
+     "fable_pts": 39.2,
+     "n": 4,
+     "first_h": 5.6
+    },
+    "14": {
+     "budget_h": 11.4,
+     "fable_h": 4.8,
+     "fable_pts": 33.6,
+     "n": 5,
+     "first_h": 4.8
+    },
+    "15": {
+     "budget_h": 11.4,
+     "fable_h": 0.0,
+     "fable_pts": 0.0,
+     "n": 2,
+     "first_h": 0
+    }
+   },
+   "14.0": {
+    "0": {
+     "budget_h": 3.3,
+     "fable_h": 1.0,
+     "fable_pts": 48.0,
+     "n": 3,
+     "first_h": 1.0
+    },
+    "1": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 10.6
+    },
+    "2": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 11.2
+    },
+    "3": {
+     "budget_h": 5.7,
+     "fable_h": 3.6,
+     "fable_pts": 50.4,
+     "n": 3,
+     "first_h": 10.0
+    },
+    "4": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 11.4
+    },
+    "5": {
+     "budget_h": 4.7,
+     "fable_h": 2.8,
+     "fable_pts": 53.2,
+     "n": 4,
+     "first_h": 10.0
+    },
+    "6": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 8.4
+    },
+    "7": {
+     "budget_h": 5.7,
+     "fable_h": 3.6,
+     "fable_pts": 50.4,
+     "n": 3,
+     "first_h": 10.0
+    },
+    "8": {
+     "budget_h": 5.7,
+     "fable_h": 3.6,
+     "fable_pts": 50.4,
+     "n": 5,
+     "first_h": 9.2
+    },
+    "9": {
+     "budget_h": 5.7,
+     "fable_h": 3.6,
+     "fable_pts": 50.4,
+     "n": 3,
+     "first_h": 6.4
+    },
+    "10": {
+     "budget_h": 5.7,
+     "fable_h": 3.6,
+     "fable_pts": 50.4,
+     "n": 4,
+     "first_h": 9.2
+    },
+    "11": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 5.6
+    },
+    "12": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 8.4
+    },
+    "13": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 4,
+     "first_h": 5.6
+    },
+    "14": {
+     "budget_h": 5.7,
+     "fable_h": 4.8,
+     "fable_pts": 67.2,
+     "n": 5,
+     "first_h": 4.8
+    },
+    "15": {
+     "budget_h": 5.7,
+     "fable_h": 0.0,
+     "fable_pts": 0.0,
+     "n": 2,
+     "first_h": 0
+    }
+   }
+  },
+  "lowm": {
+   "3.5": {
+    "0": {
+     "budget_h": 13.1,
+     "fable_h": 3.8,
+     "fable_pts": 47.3,
+     "n": 5,
+     "first_h": 3.8
+    },
+    "1": {
+     "budget_h": 22.9,
+     "fable_h": 13.1,
+     "fable_pts": 45.9,
+     "n": 9,
+     "first_h": 13.1
+    },
+    "2": {
+     "budget_h": 21.9,
+     "fable_h": 12.1,
+     "fable_pts": 45.9,
+     "n": 9,
+     "first_h": 12.1
+    },
+    "3": {
+     "budget_h": 22.9,
+     "fable_h": 11.0,
+     "fable_pts": 38.5,
+     "n": 10,
+     "first_h": 11.0
+    },
+    "4": {
+     "budget_h": 22.9,
+     "fable_h": 10.6,
+     "fable_pts": 37.1,
+     "n": 9,
+     "first_h": 10.6
+    },
+    "5": {
+     "budget_h": 22.9,
+     "fable_h": 8.4,
+     "fable_pts": 29.4,
+     "n": 10,
+     "first_h": 8.4
+    },
+    "6": {
+     "budget_h": 22.9,
+     "fable_h": 2.4,
+     "fable_pts": 8.4,
+     "n": 8,
+     "first_h": 2.4
+    }
+   },
+   "7.0": {
+    "0": {
+     "budget_h": 6.6,
+     "fable_h": 3.8,
+     "fable_pts": 60.6,
+     "n": 5,
+     "first_h": 3.8
+    },
+    "1": {
+     "budget_h": 11.4,
+     "fable_h": 10.3,
+     "fable_pts": 72.1,
+     "n": 9,
+     "first_h": 13.1
+    },
+    "2": {
+     "budget_h": 10.4,
+     "fable_h": 9.6,
+     "fable_pts": 74.2,
+     "n": 9,
+     "first_h": 12.1
+    },
+    "3": {
+     "budget_h": 11.4,
+     "fable_h": 11.0,
+     "fable_pts": 77.0,
+     "n": 10,
+     "first_h": 11.0
+    },
+    "4": {
+     "budget_h": 11.4,
+     "fable_h": 10.6,
+     "fable_pts": 74.2,
+     "n": 9,
+     "first_h": 10.6
+    },
+    "5": {
+     "budget_h": 11.4,
+     "fable_h": 8.4,
+     "fable_pts": 58.8,
+     "n": 10,
+     "first_h": 8.4
+    },
+    "6": {
+     "budget_h": 11.4,
+     "fable_h": 2.4,
+     "fable_pts": 16.8,
+     "n": 8,
+     "first_h": 2.4
+    }
+   },
+   "14.0": {
+    "0": {
+     "budget_h": 3.3,
+     "fable_h": 2.4,
+     "fable_pts": 67.6,
+     "n": 5,
+     "first_h": 3.8
+    },
+    "1": {
+     "budget_h": 5.7,
+     "fable_h": 5.7,
+     "fable_pts": 79.8,
+     "n": 9,
+     "first_h": 13.1
+    },
+    "2": {
+     "budget_h": 4.7,
+     "fable_h": 4.2,
+     "fable_pts": 72.8,
+     "n": 9,
+     "first_h": 12.1
+    },
+    "3": {
+     "budget_h": 5.7,
+     "fable_h": 5.4,
+     "fable_pts": 75.6,
+     "n": 10,
+     "first_h": 11.0
+    },
+    "4": {
+     "budget_h": 5.7,
+     "fable_h": 4.6,
+     "fable_pts": 64.4,
+     "n": 9,
+     "first_h": 10.6
+    },
+    "5": {
+     "budget_h": 5.7,
+     "fable_h": 5.6,
+     "fable_pts": 78.4,
+     "n": 10,
+     "first_h": 8.4
+    },
+    "6": {
+     "budget_h": 5.7,
+     "fable_h": 2.4,
+     "fable_pts": 33.6,
+     "n": 8,
+     "first_h": 2.4
+    }
+   }
+  }
+ }
+}
