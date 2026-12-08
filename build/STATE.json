@@ -12,9 +12,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 2,
-   "slices": 4,
-   "slices_left": 2,
-   "builder_minutes": 247,
+   "slices": 5,
+   "slices_left": 1,
+   "builder_minutes": 283,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
@@ -24,12 +24,12 @@
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
    },
    "last_slice": {
-    "run": "hb-20261208-0744-build",
-    "n": 4,
+    "run": "hb-20261208-0843-build",
+    "n": 5,
     "attempt": 2,
     "status": "paused",
-    "checkpoint": "7a0afc603",
-    "note": "first slice with the ready-made start (assembled and matching its manifest); on the real build all eight oracles passed twice with the same record and the amended O2 window held on both seeds (99.9th 2.0 ms, town step above 0, at most 1.4 ms); waiting read 4.2 and 4.1 ms, so tech.fast_steps_per_logic_step_cap lowered from 12 to 8 (B-041), after which only O1 O4 O5 O6 O7 O8 were run once; O2 and O3 not run on the build handed over; next: two small mends named in next_action, then the one-run command, then ready to verify; read-only guard, hand-off check and commit guard clean"
+    "checkpoint": "e8ea4405b",
+    "note": "ready-made start assembled and matching its manifest; two small mends made (B-042); the one-run command read build 1e1666a8e316, the code handed over: all eight oracles passed twice with the same record (O3 digests de6def81faad and 90896fbcadf2 again), the amended O2 window held on both seeds (99.9th 2.9 and 2.7 ms, town step at most 0.9 and 1.1 ms); waiting at the cap of 8 read 4.6 and 4.3 ms, over the 4 ms line, so paused; next: cap from 8 to 4 (scratch readings 3.2 and 3.4 ms), then the one command; the hand-off slice field reads 4 because harness/handoff.schema.json allows 1 to 4 only (B-043 names it the fifth); read-only guard, hand-off check and commit guard clean"
    },
    "last_attempt": {
     "attempt": 1,
@@ -1083,6 +1083,17 @@
    "did": "attempt 2 slice 4 of A1: ready-made start assembled and checked; builder returned paused at 08:21; guards, hand-off check and commit guard clean",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "7a0afc603"
+  },
+  {
+   "run": "hb-20261208-0843-build",
+   "role": "build",
+   "step": "A1",
+   "start": "2026-12-08T08:43:00+01:00",
+   "end": "2026-12-08T09:22:00+01:00",
+   "minutes": 39,
+   "did": "attempt 2 slice 5 of A1: ready-made start assembled and checked; builder returned paused at 09:18; guards, hand-off check and commit guard clean",
+   "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
+   "checkpoint": "e8ea4405b"
   }
  ],
  "reviews": [],
