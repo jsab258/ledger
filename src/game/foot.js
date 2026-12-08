@@ -57,18 +57,15 @@ async function manners() {
   if (i < 4) {
     const m = E.manner(['nod', 'greeting', 'hard look', 'oi'][i]);
     const Ev = act(kinds[i], P.anon ? { name: P.def.desc } : { target: P.id, noiseR: i === 3 ? T.reachMetres.shout : 0 });
-    X('foot').manners.push({ kind: kinds[i], to: P.id, e: Ev.id, t: Math.round(G.t) });
     P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
     if (i === 3) {
       P.pauseT = m.stopsSeconds; // stops a walker for about 2 s and turns him round
-      emit('foot.oi', P);
     }
     bubble(P, ['A nod back.', P.mind.regard < -0.2 ? 'Is it.' : hourNow() < 12 ? 'Morning.' : hourNow() < 18 ? 'Afternoon.' : 'Evening.', P.def.nerve > 0.6 ? 'Help you?' : '...', 'What?'][i], RULES.game.feel.hintAfterStandingStillRealSeconds);
   } else if (i === 4) {
     // rung 4 of the ladder: hands on him (Tom's own line: never a woman, anyone of sixty or over, or the priest)
     if (P.def.sex === 'f' || (P.def.age || 0) >= 60 || P.id === 'walsh') return tell('Not her. Not him. That is his own line.', '');
     const Ev = act('shove', P.anon ? { name: P.def.desc } : { target: P.id, noiseR: T.reachMetres.shout / 2 });
-    X('foot').manners.push({ kind: 'shove', to: P.id, e: Ev.id, t: Math.round(G.t) });
     P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
     P.pauseT = 1.5;
     if (G.hooks.sfx) G.hooks.sfx('thud');
@@ -106,7 +103,6 @@ function stone() {
     }
   }
   act('noise_made', { silent: true });
-  X('foot').stones.push({ t: Math.round(G.t), turned });
   tell(turned.length ? 'A stone skitters down the street. A head turns to it.' : 'A stone skitters down the street. Nobody near enough to hear.', '');
   return true;
 }
@@ -158,7 +154,6 @@ function tailEvent(ev) {
       tell('"You following me?"', P.def.name);
       write(`${P.def.name} made him on the tail.`, { who: tl.id, how: 'Said to his face' });
     }
-    x.tails.push({ id: tl.id, ended: tl.st.ended, learned: tl.st.learned || null, doubtFirst: !!tl.st.doubt || tl.st.ended !== 'made', t: Math.round(G.t) });
     emit('foot.tail', { id: tl.id, ended: tl.st.ended, learned: tl.st.learned || null });
     x.tail = null;
     S.tail = null;
@@ -207,7 +202,6 @@ function chaseStep(dt) {
   S.chase = null;
   P.hurry = 0;
   P.route = null;
-  X('foot').chases.push({ id: c.id, st: r.st, seconds: Math.round(c.seconds), t: Math.round(G.t) });
   if (r.st === 'caught') {
     P.hold = true;
     act('collared', { target: c.id });
@@ -245,14 +239,13 @@ function trespassStep(dt) {
   else {
     act('trespass', { place: p.name, told: [owner.id] }); // the warnings reset; the sighting is kept for good
     tell('"Right. I am fetching somebody."', owner.def.name);
-    emit('foot.trespass', { place: p.id, owner: owner.id });
     S.tres = null;
   }
 }
 
 register({
   id: 'foot',
-  fresh: () => ({ torch: false, scarf: false, belongs: false, beatenDay: -99, manners: [], stones: [], vaults: [], tails: [], chases: [], warnings: [], tail: null }),
+  fresh: () => ({ torch: false, scarf: false, belongs: false, beatenDay: -99, vaults: [], tail: null }),
   loaded() {
     G.hooks.seen = seen;
     G.hooks.target = target;

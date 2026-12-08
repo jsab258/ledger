@@ -2,7 +2,7 @@
 // A39; parts 3.1.4, 3.1.5, 3.2.5, 3.2.7, 7.15): three shown (the Kingdom, the Straight Life, Burn Both), the five
 // built states kept underneath. Every cost that decides the ending shows its sign before it decides, and no ending
 // lands while Tom's own reading says things are quiet. Then the close, the credits, and the town as it stands.
-import { register, X, write, tell, hourNow, dayNow, here, P_, emit, on, PLACES } from './core.js';
+import { register, X, write, tell, hourNow, dayNow, here, P_, on, PLACES } from './core.js';
 import { G, setPaused } from '../state.js';
 import { attached } from '../seeing.js';
 import { KINDS } from '../kinds.js';
@@ -104,7 +104,6 @@ async function land() {
       sign(kind, kind === 'police' ? 'A police car at the kerb on Quay Street, and his description said aloud.' : kind === 'inspector' ? 'The inspector has stopped being courteous.' : "Sheila: \"I can't make this add up any more, and I'm done trying.\"");
       tell(kind === 'police' ? 'A police car at the kerb on Quay Street, and his description said aloud.' : 'Sheila shuts the fare book. "I can\'t make this add up any more."', '', 8);
     }
-    x.owedShownT = G.t;
     x.landAfterT = G.t + 1440;
     return;
   }
@@ -127,12 +126,11 @@ async function land() {
   await fade(false);
   setPaused(false, 'after the ending: the town goes on');
   G.story.objective = 'The story is told. The town goes on.';
-  emit('endings.done', x.done);
 }
 
 register({
   id: 'endings',
-  fresh: () => ({ friend: { honestVisits: 0, lieCaught: false, who: null }, lastVisit: {}, visits: [], done: null, landAfterT: null, owedShownT: null, friendSaid: false, lostSaid: false }),
+  fresh: () => ({ friend: { honestVisits: 0, lieCaught: false, who: null }, lastVisit: {}, visits: [], done: null, landAfterT: null, friendSaid: false, lostSaid: false }),
   hourly() {
     const x = X('endings');
     if (!x.done && x.landAfterT != null && G.t >= x.landAfterT && !G.paused) land();

@@ -38,7 +38,6 @@ async function act1End(choice) {
   await fade(false);
   setPaused(false, 'Act II has begun');
   G.story.objective = 'The firm is his to grow: the board in the office, the people on the street, and whoever comes asking.';
-  emit('act.begin', { act: 2 });
 }
 // ---- Act II: beats fire on states, never on days (3.1.2) ----
 function beats() {
@@ -46,7 +45,6 @@ function beats() {
   const due = S_.beats(state(), x.fired);
   for (const b of due.slice(0, 1)) {
     x.fired.push(b.id);
-    x.beatLog.push({ id: b.id, t: Math.round(G.t), week: x.weeksInAct2 });
     tell(b.says, '', 8);
     write(b.says, { key: 'beat:' + b.id, how: 'Saw it himself' });
     if (b.id === 'realBook') write("Mickey's real book: everything he ran, in his own hand. The landing, the doors, who was paid and who paid.", { key: 'realbook', who: 'sheila', how: 'Sheila showed him' });
@@ -74,7 +72,6 @@ function act3Begin() {
   letter('vat', 'H.M. Customs and Excise', 'Inspection of records: Mickey\'s Cars', `Dear Mr Nowak,\nAn officer of this Department will call at your premises on each of five mornings, beginning the day after tomorrow, to inspect the records of the business under the Value Added Tax Act 1983.\nYou are asked to have the following to hand: ${T.inspectionItems.join('; ')}.\nI am, Sir, your obedient servant.`);
   tell('A buff envelope on the mat at the office, On Her Majesty\'s Service. It is very courteous.', '', 8);
   emit('act.end', { act: 2 });
-  emit('act.begin', { act: 3 });
 }
 async function inspectionMorning() {
   const x = X('acts'),
@@ -109,7 +106,6 @@ async function inspectionMorning() {
   if (r.done) {
     I.done = true;
     I.result = S_.inspectionResult(I.grades);
-    x.inspectionDone = true;
     write(`The inspection is over: ${I.result}.`, { key: 'inspresult', how: 'Saw it himself' });
     emit('act.end', { act: 3 });
     emit('acts.inspected', { result: I.result });
@@ -123,7 +119,6 @@ async function ellisTrade() {
     await say('ellis', 'You have a week with the Excise in your office, Mr Nowak. I can make my part of it smaller. Tell me about the dock gate.');
     return choose('ellis', 'Nobody need know where I heard it.', ['Give her the Widow.', 'Say nothing.']);
   });
-  x.traded = i === 0;
   if (i === 0) {
     G.x.law.ellis.stage = Math.max(0, G.x.law.ellis.stage - 1);
     sign('telling', 'It is said on the quay that Nowak talks to the police.');
@@ -149,7 +144,7 @@ async function successor() {
 
 register({
   id: 'acts',
-  fresh: () => ({ act: 1, kept: false, answer: null, act2StartDay: null, weeksInAct2: 0, fired: [], beatLog: [], deadWeeks: [], sitDownDone: false, insp: null, inspectionDone: false, tradeOffered: false, traded: false, successorOffered: null, handedOver: null, collision: null }),
+  fresh: () => ({ act: 1, kept: false, answer: null, act2StartDay: null, weeksInAct2: 0, fired: [], sitDownDone: false, insp: null, tradeOffered: false, successorOffered: null, handedOver: null, collision: null }),
   loaded() {
     G.hooks.act1End = act1End;
   },
@@ -177,9 +172,6 @@ register({
   daily(d) {
     const x = X('acts');
     if (x.act !== 2 || (d - x.act2StartDay) % 7 !== 0 || d === x.act2StartDay) return;
-    const w = x.weeksInAct2;
-    const week = { beats: x.beatLog.filter((b) => b.week === w).length, rivalMoves: G.x.rivals.moves.filter((m) => m.t >= (d - 7) * 1440).length, jobs: Object.values(G.x.jobsx.jobs).filter((j) => j.offeredT >= (d - 7) * 1440).length };
-    if (S_.deadWeek(week)) x.deadWeeks.push(w); // a week with nothing in it is a fault in the writing (7.4)
     x.weeksInAct2++;
   },
   hook: {

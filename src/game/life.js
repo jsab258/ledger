@@ -1,7 +1,7 @@
 // LEDGER, the whole game: the system "life". The town's days (DESIGN 2 and 6; A18 to A20, A38; parts 2.1.2, 2.1.4,
 // 2.1.6, 2.4.2, 2.4.5, 2.5.5, 2.16, 2.19, 3.7, 7.5, 7.12, 7.14): the calendar and who it puts on the street, the
 // paper twice a week, street happenings placed by state, bodies and the missing, and play time booked by activity.
-import { register, X, write, tell, hourNow, dayNow, here, P_, emit, on, tomXZ } from './core.js';
+import { register, X, write, tell, hourNow, dayNow, here, P_, on, tomXZ } from './core.js';
 import { G } from '../state.js';
 import { hyp, esc, DAYS } from '../util.js';
 import { act, remember } from '../events.js';
@@ -42,7 +42,6 @@ function printPaper(d) {
       if (P && !P.dead && !P.mind.by[l.e]) remember(P, G.ev[l.e], { src: 'told', from: 'alison', who: /\bTom\b/.test(l.text) ? 'tom' : 'man', sure: l.sure * T.paperStrengthTimes, heat: KINDS[G.ev[l.e].kind].sev, hop: 2 });
     }
   }
-  if (p.lines.length) emit('life.paper', { day: d, lines: p.lines });
 }
 function readPaper() {
   const x = X('life'),
@@ -88,7 +87,6 @@ async function happening(h) {
   log.taken = c[1];
   if (h.returns && c[1] !== 'walked_past') x.returns.push({ id: h.id, dueT: G.t + T.happeningReturnsAfterGameDays * 1440, text: h.returns });
   x.live = null;
-  emit('life.happening', { id: h.id, taken: c[1] });
 }
 // ---- bodies and the missing (2.16): a body is never wiped; a missing routine becomes the town's question ----
 function bodies(d) {
@@ -106,17 +104,9 @@ function bodies(d) {
 
 register({
   id: 'life',
-  fresh: () => ({ papers: {}, printed: {}, read: {}, happened: [], live: null, returns: [], bodies: [], booked: { foot: 0, driving: 0, talk: 0, jobs: 0, fights: 0, ledger: 0, waiting: 0 }, lastNewPlayed: 0, calSaid: -1 }),
+  fresh: () => ({ papers: {}, printed: {}, read: {}, happened: [], live: null, returns: [], bodies: [], calSaid: -1 }),
   loaded() {
     G.hooks.crowd = crowd;
-  },
-  step(dt) {
-    // play time booked by activity (ER-CORE-06): what the hour budget is measured from
-    const x = X('life'),
-      t = G.tom,
-      modal = G.hooks.modal ? G.hooks.modal() : null;
-    const k = G.fast > 1 ? 'waiting' : modal === 'talk' || modal === 'dialog' ? 'talk' : modal === 'ledger' || modal ? 'ledger' : G.hooks.fighting && G.hooks.fighting() ? 'fights' : t.inCar ? 'driving' : G.x.crime.inside || (G.story.job && G.story.job.carrying) ? 'jobs' : 'foot';
-    x.booked[k] += dt;
   },
   minute(m) {
     if (m % T.happeningCheckedEveryGameMinutes === 0) placeHappenings();
@@ -156,7 +146,6 @@ register({
     printPaper,
     placeHappenings,
     happening: (id) => happening(T.happenings.find((q) => q.id === id)),
-    budget: () => L.budget(X('life').booked),
     hot: (kind, days) => L.hot(kind, days),
   },
 });

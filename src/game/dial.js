@@ -2,7 +2,7 @@
 // 2.6.6): the game starts with no gun in the Hook. Guns come only through people. The dial is a fact in the town's
 // memory, not a meter: Fists, Shown, Fired, War. It never moves on a deed nobody saw or heard; it falls one step
 // only after two quiet game weeks, and never back to Fists. Guns stay rare. Rules: pieces/rise.js.
-import { register, X, write, tell, hourNow, P_, emit, on } from './core.js';
+import { register, X, write, tell, hourNow, P_, on } from './core.js';
 import { G } from '../state.js';
 import { hyp, quid } from '../util.js';
 import { act } from '../events.js';
@@ -30,10 +30,9 @@ function move(what, seenOrHeard, by) {
   if (x.d.at > before && x.d.at >= 2) ellisEvent('detective crime reported');
   if (x.d.at === 3) setFareShare(means.nightFaresShare, null); // night fares fall while it lasts
   if (before === 3 && x.d.at < 3) setFareShare(1, null);
-  emit('dial.moved', { at: x.d.at, means });
   return true;
 }
-export const dialAt = () => X('dial').d.at;
+const dialAt = () => X('dial').d.at; // the test hook's reading
 // A gun reaches him only through a person, or once, found at Mickey's (DESIGN 7).
 async function gunAt(how, from) {
   const x = X('dial');
@@ -60,7 +59,7 @@ function fire() {
 
 register({
   id: 'dial',
-  fresh: () => ({ d: { at: 0, top: 0, quietSinceT: null, who: null }, log: [], shots: [], gunThrough: null, foundAtMickeys: false, armedCrew: false }),
+  fresh: () => ({ d: { at: 0, top: 0, quietSinceT: null, who: null }, log: [], shots: [], gunThrough: null, foundAtMickeys: false}),
   hourly(h) {
     if (h % T.quietCheckedEveryGameHours === 0) move('quiet', true);
   },
@@ -71,7 +70,6 @@ register({
     if (t.space === 'mickeys' && rung >= T.mickeysGunFromRung && !x.foundAtMickeys && !has('gun')) out.push({ k: 'G', t: "The bottom drawer of Mickey's desk", run: async () => {
       const i = await scene(() => choose('', 'Under the real book, wrapped in a duster: a revolver, old, oiled, loaded. Mickey never fired it. Everything changes if this goes out of this room.', ['Take it.', 'Leave it where it is.']));
       if (i === 0) gunAt('found');
-      else x.leftIt = true;
     } });
     if (t.armed && has('gun') && t.space === 'street') out.push({ k: 'G', t: 'Fire it', run: fire });
   },
@@ -84,7 +82,6 @@ register({
     gunAt,
     fire,
     armCrew: () => {
-      X('dial').armedCrew = true;
       act('armed_crew', { silent: true, told: ['ron', 'lee'].filter((id) => P_(id)) });
       return move('crew armed', true, 'tom');
     },

@@ -36,7 +36,6 @@ function climbAll() {
     if (!r.climbed) continue;
     x.r[id] = Object.assign(r.rival, { lastT: G.t });
     x.moves.push({ id, rung: r.rival.rung, name: r.rung, trace: r.trace, show: r.show, t: Math.round(G.t), shownT: null });
-    emit('rivals.climbed', { id, rung: r.rival.rung });
   }
 }
 // Each rung is said to his face or shown on his street (ER-RIV-02). Until it has been, the rival cannot climb again.
@@ -82,13 +81,11 @@ async function pressure(m, P) {
   x.r[m.id] = R.shown(r.rival);
   x.answers.push({ id: m.id, rung: m.rung, choice: r.flow ? 'pay' : r.rival.answered[m.rung], t: Math.round(G.t) });
   write(`${called(m.id)}'s pressure: ${Rv.pressure}. ${r.flow ? 'Paid.' : r.then[0].toUpperCase() + r.then.slice(1)}.`, { how: 'Did it', key: 'pressure:' + m.id + ':' + m.rung });
-  emit('rivals.answered', { id: m.id, choice: x.answers[x.answers.length - 1].choice });
 }
 // What a threat does, each to its own ledger: his people, his clean money, his cover.
 function threat(id) {
   const x = X('rivals');
   x.threats.push({ id, t: Math.round(G.t) });
-  emit('rivals.threat', { id });
   if (id === 'widow') {
     const men = G.x.crew.men,
       worst = Object.keys(men).filter((k) => men[k].in && !['sheila', 'ron', 'pauline'].includes(k)).sort((a, b) => men[a].loyalty - men[b].loyalty)[0];

@@ -3,7 +3,7 @@
 // searching a man who is down, fighter types so written fights differ, and the boxing club: sparring with the
 // gloves on, no stakes, no blood, the fall rule off. Guard, slip, counter and breath are the prototype's own keys
 // (K, Space, J after either); their rules are held to pieces/fights.js.
-import { register, X, write, tell, hourNow, P_, emit, PLACES } from './core.js';
+import { register, X, write, tell, hourNow, P_, PLACES } from './core.js';
 import { G } from '../state.js';
 import { hyp, angDiff } from '../util.js';
 import { act } from '../events.js';
@@ -33,7 +33,6 @@ function quietHotspot(out) {
     P.route = null;
     P.moving = false;
     const Ev = act('quiet_blow', { target: P.id, weapon: has('cosh') ? 'cosh' : t.weapon });
-    X('fightx').quiet.push({ who: P.id, e: Ev.id, sawShape: (Ev.wit || []).length, t: Math.round(G.t) });
     write(`Put ${P.def.name} down from behind. He never saw who.`, { who: P.id, how: 'Did it' });
   } });
 }
@@ -76,24 +75,13 @@ async function spar() {
   });
   const fall = F.fall({ surface: 'wall', secondsSinceBlow: 0, sparring: true }, 0);
   act('sparred', { silent: true, told: ['ron'].filter((id) => P_(id) && !P_(id).dead) });
-  x.spars.push({ won: mine > his, dies: fall.dies, stakes: 0, t: Math.round(G.t) });
   write('Three rounds with the gloves on at the boxing club. No money in it, and nobody hurt.', { key: 'spar:' + Math.floor(G.t / 1440), how: 'Did it' });
-  emit('fightx.sparred', { won: mine > his });
 }
 // No two written fights running use the same mix of fighter types (ER-TYPES-01).
-export function fightMix(ids) {
-  const x = X('fightx');
-  const types = ids.map((id) => T.typeOf[id] || 'brawler');
-  const ok = F.mixAllowed(types, x.lastMix);
-  if (!ok && types.length) types[0] = types[0] === 'brawler' ? 'boxer' : 'brawler'; // the writing changes one man's kind rather than repeat
-  x.lastMix = types.slice().sort().join('+');
-  x.mixes.push(x.lastMix);
-  return types;
-}
 
 register({
   id: 'fightx',
-  fresh: () => ({ quiet: [], searched: {}, spars: [], lastMix: '', mixes: [] }),
+  fresh: () => ({ searched: {}}),
   step(dt) {
     const d = S.doing,
       t = G.tom;
@@ -114,7 +102,6 @@ register({
   hook: {
     x: () => X('fightx'),
     spar,
-    fightMix,
     finishDoing: () => {
       const d = S.doing;
       S.doing = null;

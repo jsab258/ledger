@@ -39,7 +39,6 @@ function custody(a, ran, E) {
     x.charges.push({ offence, t: Math.round(G.t), e: E ? E.id : null });
     ellisEvent('charge');
   }
-  x.arrests.push({ offence, hours, ends: c.ends, t: Math.round(G.t) });
   if (E) x.takenFor[E.id] = 1;
   emit('law.arrested', { offence, hours, ends: c.ends });
   return { hours, ends: c.ends === 'cautioned' ? 'A caution, and the door.' : c.ends === 'charged, bail' ? 'Charged, and bailed to come back.' : 'Charged. It is written down now, and it stays written.' };
@@ -167,7 +166,6 @@ async function challenge(P, cause, items) {
   // he calls out first, always: heard and shown before anything is put to him
   sub(cause.backAtTheSpot ? '"You. Stop there."' : '"You, there. Hold on a minute."', 'The constable', 'face', 3);
   if (G.hooks.sfx) G.hooks.sfx('shout', 0.6);
-  x.calledOutPlayed = G.played;
   await new Promise((res) => after(T.callsOutBeforeHeActsRealSeconds, res));
   const weak = !cause.weaponShown && !cause.bloodied && !items.some((i) => i.unlawful) && !t.carry;
   const bought = x.bought.harker && x.bought.harker.paid;
@@ -221,7 +219,6 @@ function chaseStep(dt) {
   const r = EYES.fns.chase({ metres: seeable ? d : 99, unseenSeconds: c.unseen, seconds: c.seconds });
   if (r.st === 'on') return;
   S.chase = null;
-  x.chases.push({ st: r.st, seconds: Math.round(c.seconds), t: Math.round(G.t) });
   if (r.st === 'caught') {
     const items = carried();
     for (const i of items.filter((q) => q.unlawful)) drop(i.id);
@@ -346,7 +343,6 @@ async function trafficStop(why) {
   const i = await scene(() => choose('', 'A blue light in the mirror, and two tones of the horn. The patrol car wants him to pull over.', ['Pull over.', 'Put his foot down.']));
   if (i === 0) {
     G.car.v = 0;
-    x.plateNoted = true;
     act('stopped_car', {});
     const bought = x.bought.harker && x.bought.harker.paid;
     await scene(() => say('PC Harker', bought ? 'Mr Nowak. Mind how you go. I never saw you.' : `${why === 'hit' ? 'You have knocked somebody down.' : 'That is no way to drive a hire car.'} I have your plate. Consider yourself cautioned.`));
@@ -380,7 +376,6 @@ function carChaseStep(dt) {
   if (c.slow >= T.carChaseCaughtAfterRealSeconds && los) st = 'caught';
   if (st === 'on') return;
   S.carChase = null;
-  x.carChases.push({ st, seconds: Math.round(c.seconds), t: Math.round(G.t) });
   if (st === 'caught') {
     G.car.v = 0;
     G.story.arrest = { e: null, violent: false, offence: 'damage', due: G.t, by: [], ran: true };
@@ -388,7 +383,6 @@ function carChaseStep(dt) {
   } else {
     tell('The blue light is gone from the mirror. They have the plate, all the same.', '');
     write('Would not stop for the patrol car, and lost it. They have the cab now, if not the driver.', { how: 'Did it' });
-    x.plateNoted = true;
     ellisEvent('talk');
   }
 }
@@ -402,13 +396,6 @@ export function buy(id) {
   act('paid_officer', { name: m.name, silent: true });
   write(`${m.name} took ${quid(m.pricePence)}. He ${m.limit}, and nothing more.`, { how: 'Did it' });
   return true;
-}
-export function useBought(id, ask, colleagueSaw) {
-  const x = X('law'),
-    b = x.bought[id] || {};
-  const r = L.boughtMan(id, ask, { paid: b.paid, used: b.used, colleagueSaw });
-  if (r.does) b.used = (b.used || 0) + 1;
-  return r;
 }
 // ---- the office searched (A13): once, with notice the evening before ----
 function officeSearchStep() {
@@ -432,7 +419,7 @@ function officeSearchStep() {
 
 register({
   id: 'law',
-  fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, arrests: [], takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -1e9, challenges: [], chases: [], stops: [], carChases: [], stoppedT: -1e9, plateNoted: false, manhuntArrest: false, oneCase: false }),
+  fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -1e9, challenges: [], stops: [], stoppedT: -1e9, manhuntArrest: false, oneCase: false }),
   loaded() {
     G.hooks.custody = custody;
     S.beat = S.chase = S.carChase = null;
@@ -474,7 +461,6 @@ register({
     ellisEvent,
     custody: (offence, o) => L.custody(offence, o),
     buy,
-    useBought,
     patrolAt,
     patrolSees,
     trafficStop,

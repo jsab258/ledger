@@ -44,7 +44,6 @@ const S = { town: null, opening: null, queue: [], fault: null, gen: 0, lost: nul
 const X = () => G.x.town;
 
 export const townReady = () => S.opening || Promise.resolve(!!S.town);
-export const townOpen = () => !!S.town;
 export const inRealCast = (id) => !!PROTOTYPE_TO_CAST[id];
 export { NightAnswer, WeekAnswer };
 
@@ -134,7 +133,6 @@ function hour(h) {
   if (h.taken) x.taken = { how: h.taken, t: h.minute, until: h.heldUntil, shown: false };
   x.asks = h.asks;
   x.tea = h.tea;
-  x.stories = h.stories;
   x.last = { day: h.day, hour: h.hour, ellisFirst: h.ellisFirst, takenFirst: h.takenFirst };
   emit('town.hour', h);
   told();
@@ -198,7 +196,7 @@ function acted(E) {
 
 register({
   id: 'town',
-  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, asks: null, tea: null, stories: 0, last: null, deeds: [], chains: [], refused: [], answered: {} }),
+  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, asks: null, tea: null, last: null, deeds: [], chains: [], refused: [], answered: {} }),
   loaded(x) {
     const gen = ++S.gen;
     S.queue = [];
@@ -264,9 +262,6 @@ export function townAnswerAsk(askDay, answer) {
   if (x.answered['ask' + askDay]) return;
   x.answered['ask' + askDay] = answer;
   run((town) => town.answerAsk(askDay, answer, G.t));
-}
-export function townTeaMinute() {
-  run((town) => town.teaMinute(G.t));
 }
 export function townWeekGive(answer) {
   run((town) => {

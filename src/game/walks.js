@@ -91,7 +91,6 @@ function setOff(w) {
   P.hold = true;
   P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z); // a look at him first
   logLine(P.def.name + ' set off for the phone box about: ' + KINDS[E.kind].truth(E), 'police');
-  emit('walks.setoff', { who: P.id, e: E.id });
 }
 function seenGoing(w, P) {
   if (w.seenGoing || !(tomNotices(P) || inView(P))) return;
@@ -110,7 +109,6 @@ function told(w) {
   P.mind.stmtGiven = 1;
   // ER-POL-01: no arrest without a named statement, and never twice for one deed
   const may = LAW.fns.mayArrest({ takenFor: !!(G.x.law && G.x.law.takenFor[E.id]), officerSaw: false, statements: [{ namesHim: !w.aftermath && attached(P.mind.by[E.id] || {}), signed: true }] });
-  x.statements.push({ who: P.id, e: E.id, t: w.toldT, arrest: may.may, why: may.why });
   if (may.may) statementMade(E, P.id);
   if (w.seenGoing) write(`${tomName(P)} made the call. It is on record now: ${KINDS[E.kind].mine(E).toLowerCase()}.`, { key: 'walktold' + w.n, who: P.id, how: 'Saw it himself', ev: E.id });
   emit('walks.told', { who: P.id, e: E.id, arrest: may.may, aftermath: !!w.aftermath });
@@ -168,7 +166,7 @@ async function reach(w) {
 
 register({
   id: 'walks',
-  fresh: () => ({ n: 1, walks: [], statements: [], reached: [] }),
+  fresh: () => ({ n: 1, walks: [], reached: [] }),
   loaded() {
     G.hooks.morningWalk = (E, ids) => {
       E.stmt = [];

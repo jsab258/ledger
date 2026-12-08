@@ -100,7 +100,6 @@ function searchStart(site, c) {
   G.tom.noiseP = Math.max(G.tom.noiseP, r.noiseMetres);
   begin('Searching ' + c.name, r.seconds, () => {
     x.searched[site.place + ':' + c.id] = Math.round(G.t);
-    x.searches.push({ site: site.place, c: c.id, seconds: r.seconds, dark, torch: x.torchOn, t: Math.round(G.t) });
     const Sv = act('searched', { thing: c.name, place: site.name });
     if (c.holds) earn(c.holds.pence, true, c.holds.why);
     if (c.goods) x.goods.push(Object.assign({ takenT: G.t, from: site.place }, c.goods));
@@ -161,16 +160,13 @@ function pocketHotspot(out) {
         P.ang = Math.atan2(t.x - P.x, t.z - P.z); // his head turns first: there is a moment to stop
         begin('His head is turning', r.headTurnsFirstBySeconds, () => {
           act('pocket', { target: P.id });
-          x.lifts.push({ from: P.id, felt: true, t: Math.round(G.t) });
           tell('"Oi. What do you think you are doing?"', P.def.name);
-          emit('crime.felt', { P });
         });
       } else
         begin('Easing it out', r.holdSeconds, () => {
           x.lifted[P.id] = Math.round(G.t);
           const Lv = act('pocket', { name: P.def.name, silent: true, unfelt: true });
           emit('crime.lifted', { e: Lv.id, from: P.id, missedBy: (dayNow() + 1) * 1440 + 7 * 60 });
-          x.lifts.push({ from: P.id, felt: false, suspects: r.suspects, missedBy: (dayNow() + 1) * 1440 + 7 * 60, t: Math.round(G.t) });
           take(T.pockets[P.id], { key: T.things[T.pockets[P.id]].key });
           write(`Lifted ${T.things[T.pockets[P.id]].name} from ${P.def.name}'s pocket. It will be missed by morning.`, { who: P.id, how: 'Did it' });
         });
@@ -237,7 +233,6 @@ function dogStep() {
     return tell('The dog takes the scrap of fish and lies down with it.', '');
   }
   x.dogBarkedT = G.t;
-  x.barks.push(Math.round(G.t));
   t.noiseP = Math.max(t.noiseP, E.reach('bark', hourNow(), raining()));
   act('dog_barked', { place: "Iveson's yard", silent: true });
   tell("Iveson's dog goes off at the end of its chain.", '');
@@ -314,7 +309,7 @@ async function holdup(shop, keeper, gun) {
 
 register({
   id: 'crime',
-  fresh: () => ({ pockets: [], stored: [], goods: [], facts: {}, cased: {}, searched: {}, searches: [], entries: [], inside: null, marks: [], damaged: {}, lifted: {}, lifts: [], haggles: [], refused: {}, purse: { rita: RULES.game.shops.shops.rita.pursePence }, heldUp: [], holdups: [], torchOn: false, bloody: false, dogQuietUntilT: 0, dogBarkedT: -99, barks: [], allowed: {} }),
+  fresh: () => ({ pockets: [], stored: [], goods: [], facts: {}, cased: {}, searched: {}, entries: [], inside: null, marks: [], damaged: {}, lifted: {}, haggles: [], refused: {}, purse: { rita: RULES.game.shops.shops.rita.pursePence }, heldUp: [], holdups: [], torchOn: false, bloody: false, dogQuietUntilT: 0, dogBarkedT: -99, allowed: {} }),
   loaded(x) {
     S.doing = null;
     setTorch(x.torchOn);

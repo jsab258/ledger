@@ -58,7 +58,6 @@ async function hit({ P, speed, others = [] }) {
     act('hit_and_run', { target: P.anon ? undefined : P.id, name: P.def.name, noiseR: RULES.game.foot.reachMetres.cab });
     // the firm's name pays: people ring the other firm for a while (ER-DRIVE-10)
     if (firmCar()) setFareShare(r.firmFaresShare, G.t + r.forGameDays * 1440);
-    x.hitAndRun = { t: G.t, untilT: G.t + r.forGameDays * 1440 };
     write(`Drove off from ${name} lying in the road. It is a hit-and-run now: the car will be described, and the firm's name with it.`, { how: 'Did it' });
     emit('cars.reckless', { why: 'hit', x: G.car.x, z: G.car.z });
     hospital(P, h);
@@ -75,7 +74,6 @@ function hospital(P, h) {
 function crash({ speed }) {
   const x = X('cars'),
     r = LIFE.fns.crash(speed * T.mphPerMetrePerSecond);
-  x.crashes.push({ mph: Math.round(speed * T.mphPerMetrePerSecond), stage: r.stage, t: Math.round(G.t) });
   if (!r.drives && !x.wrecked) {
     x.wrecked = { t: G.t, played: G.played, backT: (dayNow() + 1) * 1440 + T.carFetchedBackAtHour * 60 };
     tell('The front is in. It will not drive on. He can get out [F]; the firm will fetch it, and it is off the road till tomorrow.', '', 8);
@@ -99,7 +97,6 @@ function horn() {
   }
   const night = hourNow() >= RULES.game.foot.nightFromHour || hourNow() < RULES.game.foot.nightUntilHour;
   if (night) act('horn_night', { silent: true, told: r.heardBy.filter((id) => G.people[id] && !G.people[id].anon && G.people[id].awake).slice(0, 6) });
-  x.horns.push({ heard: r.heardBy.length, fare: r.fareComesOutWithinSeconds, night, t: Math.round(G.t) });
   if (r.fareComesOutWithinSeconds && f) {
     f.hornT = G.played;
     tell('A door opens down the street. The fare is coming out.', '');
@@ -128,7 +125,6 @@ async function rideWith(D) {
   t.z = pz;
   if (G.hooks.snapCam) G.hooks.snapCam();
   act('rode', { target: D.id, dest: 'to ' + p.name, silent: true, told: [D.id] });
-  X('cars').rides.push({ by: D.id, to: p.id, gameMinutes: Math.round((G.t - t0) * 100) / 100, wanted: r.gameMinutes });
   tell(`${D.def.name} drops him at ${p.name} and pulls away.`, '');
 }
 // ---- repairs, plates and paint (A24): Shaun Hewson's paint makes a car not look like a cab ----
@@ -144,7 +140,6 @@ async function respray() {
   write("Shaun Hewson resprayed car two dark blue and took the roof sign off. Nobody who saw the white cab will know this car.", { who: 'shaun', how: 'Did it' });
 }
 // A sighting of a deed done from the car names the car, unless the paint has changed since (ER-PAINT-01).
-export const carNamed = (sightingT) => LIFE.fns.named({ sawCar: true, paint: X('cars').resprayed && sightingT < X('cars').resprayed.t ? 'white' : X('cars').resprayed ? 'dark blue' : 'white', plate: 'E412' }, { paint: X('cars').resprayed ? 'dark blue' : 'white', plate: 'E412', roofSign: !X('cars').resprayed });
 // ---- taking a parked car (A27): only parked cars, never one with somebody in it; loud; about 6 s ----
 function takeHotspot(out) {
   const t = G.tom,
@@ -176,7 +171,7 @@ function leaveTaken() {
 
 register({
   id: 'cars',
-  fresh: () => ({ hits: [], crashes: [], horns: [], rides: [], wrecked: null, resprayed: null, taken: null, takenBefore: {}, left: [], inHospital: {}, ambulance: null, hitAndRun: null, edge: [] }),
+  fresh: () => ({ hits: [], wrecked: null, resprayed: null, taken: null, takenBefore: {}, left: [], inHospital: {}, ambulance: null, edge: [] }),
   step(dt) {
     if (G.paused) return;
     const t = G.tom,
@@ -251,7 +246,6 @@ register({
     horn,
     rideWith: (id) => rideWith(G.people[id]),
     respray,
-    carNamed,
     carHit: (speed, aimed) => LAW.fns.carHit(speed, aimed),
   },
 });

@@ -34,7 +34,6 @@ export function recruit(id, road) {
   if (!r.ok) return r;
   Object.assign(m, { in: true, loyalty: r.loyalty, ceiling: r.ceiling, road });
   write(`${nameOf(id)} works for him now: ${r.brings}. ${road === 'need' ? 'Taken on for what was needed, which holds.' : 'Taken on by what he had over him, which is brittle.'}`, { who: P_(id) ? id : undefined, how: 'Agreed it' });
-  emit('crew.recruited', { id, road });
   return r;
 }
 // ---- orders in the field (1.7.1): two inputs at most, answered in voice or body within a second ----
@@ -63,8 +62,7 @@ function giveOrder(n) {
     m.carrying = it;
     m.knows++;
     write(`Gave ${nameOf(id)} ${it.name} to take round. He knows what it is now.`, { who: id, how: 'Did it' });
-  } else if (what === 'drive') emit('crew.drive', { id });
-  else if (what === 'lean on him' && tgt) lean(id, tgt);
+  } else if (what === 'lean on him' && tgt) lean(id, tgt);
   return true;
 }
 function lean(id, tgt) {
@@ -72,7 +70,6 @@ function lean(id, tgt) {
   tgt.mind.fear = clamp(tgt.mind.fear + T.fearFromLeaning, 0, 1);
   m.knows++;
   act('leaned', { target: tgt.id, through: nameOf(id), silent: true, told: [id, tgt.id] });
-  X('crew').sent.push({ verb: 'lean on him', through: id, target: tgt.id, chain: [{ who: 'tom', how: 'gave the order' }, { who: id, how: 'did it' }, { who: tgt.id, how: 'it was done to' }], t: Math.round(G.t) });
 }
 // ---- a man at his side (A16): follows at about 2 m, never in a doorway, one more man in the odds ----
 // ---- men at his side in a fight (A16, part 1.7.4): he takes the second man, so two against two is a fair fight ----
@@ -112,7 +109,6 @@ function sideFight(f, live, dt, putDown) {
         f.heldBy = null;
         P.hold = false;
         tell(`${nameOf(P.id)} has put his man down.`, '', 4);
-        X('crew').sideFights.push({ man: P.id, foe: Q.id || Q.def.name, won: true, t: Math.round(G.t) });
         return true;
       }
     } else {
@@ -124,7 +120,6 @@ function sideFight(f, live, dt, putDown) {
         m.hurt = 0;
         f.heldBy = null;
         tell(`${nameOf(P.id)} is down. The second man turns back to Tom.`, '', 5);
-        X('crew').sideFights.push({ man: P.id, foe: Q.id || Q.def.name, won: false, t: Math.round(G.t) });
         return false;
       }
     }
@@ -191,12 +186,8 @@ export function sendNow(verb, through, target, toldTwice) {
     if (man(target).loyalty <= 0.15) Object.assign(man(target), { in: false, fate: 'expelled' });
   } else if (verb === 'send men at a rival property') emit('crew.struck', { rival: target, through });
   else if (verb === 'have someone vouch for him') x.vouched[target || 'the Harbour Board'] = through;
-  else if (verb === 'frame someone' && P) x.framed = { who: target, through, t: Math.round(G.t) };
-  else if (verb === 'point a plan at a person' && P) x.planned = { who: target, through };
   const Ev = seed('sent', [through].concat(P ? [target] : []).filter((id) => G.people[id]), { through: nameOf(through), verb, name: P ? P.def.name : target || '' });
-  x.sent.push({ verb, through, target: target || null, chain: [{ who: 'tom', how: 'gave the order' }, { who: through, how: 'did it' }].concat(target ? [{ who: target, how: 'it was done to' }] : []), e: Ev.id, t: Math.round(G.t) });
   write(r.line[0].toUpperCase() + r.line.slice(1) + ' He knows, now.', { who: G.people[through] ? through : undefined, how: 'Gave the order', ev: Ev.id });
-  emit('crew.sent', { verb, through, target });
   return r;
 }
 async function sendScene() {
@@ -233,7 +224,6 @@ function strains() {
     if (s.breaks) {
       const fate = C.fate({ loyalty: m.loyalty }, { broke: true, arrested: m.arrested, rivalNear: s.to === 'talks to a rival' });
       Object.assign(m, { in: false, with: false, fate });
-      x.fates.push({ id, fate, signShownT: m.signShownT, t: Math.round(G.t) });
       write(`${nameOf(id)} has gone: ${fate}. The sign was there to read.`, { who: G.people[id] ? id : undefined, how: 'Found out' });
       if (fate === 'talks to the police') ellisEvent('detective crime reported');
       emit('crew.broke', { id, fate, knows: m.knows });
@@ -246,27 +236,11 @@ function strains() {
     }
   }
 }
-// ---- the cut (A40) ----
-export function payCut(id, takePence, paidPence) {
-  const m = man(id);
-  if (!m) return null;
-  if (paidPence > 0 && !pay(paidPence, false, 'the cut, to ' + nameOf(id))) paidPence = 0;
-  const r = C.pay({ name: nameOf(id), loyalty: m.loyalty, loyaltyCeiling: m.ceiling ?? T.men[id].loyaltyCeiling }, takePence, paidPence);
-  m.loyalty = r.loyalty;
-  m.paidShort = r.short;
-  X('crew').cuts.push({ id, take: takePence, cut: r.cut, paid: paidPence, short: r.short, t: Math.round(G.t) });
-  if (r.short) {
-    tell(`"About my cut, boss. It was ${quid(r.cut)} we said."`, nameOf(id));
-    write(`${nameOf(id)} was paid short of his cut, and asked for it.`, { who: G.people[id] ? id : undefined, how: 'Said to his face' });
-  }
-  return r;
-}
 
 register({
   id: 'crew',
-  fresh: () => ({ men: Object.fromEntries(Object.entries(T.men).map(([id, m]) => [id, { in: !!m.inherited, loyalty: m.loyalty, knows: 0, signShown: false, with: false, post: null, fate: 'holds' }])), orders: [], sent: [], fates: [], cuts: [], sideFights: [], vouched: {}, framed: null, planned: null, ianPaid: false }),
+  fresh: () => ({ men: Object.fromEntries(Object.entries(T.men).map(([id, m]) => [id, { in: !!m.inherited, loyalty: m.loyalty, knows: 0, signShown: false, with: false, post: null, fate: 'holds' }])), orders: [], vouched: {}, ianPaid: false }),
   loaded(x) {
-    x.sideFights = x.sideFights || [];
     G.hooks.sideMen = () => C.atSide(sideMenNow().map((id) => ({ id }))).hisSide - 1;
     G.hooks.sideFight = sideFight;
   },
@@ -308,7 +282,6 @@ register({
     order: giveOrder,
     send: sendNow,
     strains,
-    payCut,
     withHim,
     // ER-RISE-01: nothing of loyalty or nerve is a number on screen: the hook is the only place they are read
     man: (id) => man(id),

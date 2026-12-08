@@ -23,17 +23,16 @@ export function hint(id, text) {
 // Sound shown (A6, 8.4.1): a short word when he makes a loud noise or the street goes quiet. What he hears, never what anybody knows.
 export function soundShown(word) {
   if (!G.settings.soundShown) return false;
-  X('feel').captions.push({ word, t: Math.round(G.t) });
   sub('[' + word + ']', '', 'over', 3);
   return true;
 }
 // The assists (A6): each changes only its own thing, all off by default.
 export const ASSISTS = { seeingOutline: 'eyes', slowerFights: 'slowFights', drivingHelp: 'driveHelp', longerWalks: 'longWalks', hintsAgain: 'hintsAgain', soundShown: 'soundShown' };
-export const assistOn = (name) => !!G.settings[ASSISTS[name]];
+const assistOn = (name) => !!G.settings[ASSISTS[name]]; // the test hook's reading
 
 register({
   id: 'feel',
-  fresh: () => ({ hints: {}, captions: [], nudges: 0, firstFareSaid: false }),
+  fresh: () => ({ hints: {}, nudges: 0, firstFareSaid: false }),
   loaded(x) {
     // a new game or a loaded one starts its own count: nothing of the game before it holds a hint back
     S.idle = 0;
