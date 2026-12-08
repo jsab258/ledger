@@ -90,7 +90,8 @@
     "oracles": "test/oracles/A2/ (O1 to O3), run by node test/oracles/A2/run.mjs",
     "mark": "volume (trial), Opus: checked, kept as heading 4 names A2 and A3 the trial on Claude Opus 5.5 (the builder: line decides the model)",
     "note": "O1 red (DEAD RULES 231: 30 + 109 + 25 + 56 + 2 + 9); O2 red on both seeds (9 of 48 simulation listeners fired in the window, all 9 change nothing; its planted calibration readers judged live and dead); O3 passes, kept as a regression guard. The game's part of harness/reads (attach(renderer), data-door marks on the title's words) checked: A2 reads no people or words, so it stays owed by the first step that needs them (A4 onward)"
-   }
+   },
+   "red_commit": "d4f832a4a29dc3740432a56387ec005ab12f9d59"
   },
   {
    "id": "A3",
@@ -1293,6 +1294,18 @@
    "end": "2026-12-08T14:01:33+01:00",
    "minutes": 17.6,
    "did": "harness piece: keyframe capture and its rubric built, caught on one planted fault per criterion and passed clean on the A1 build from two seeds, committed e864b6f34 with an audit line, marked done in harness_due (22 minutes harness work, the rest the ready-made start and reading). A2 still unopened: the A1 oracle hardening is still due before it, and review 1's finding 1 is open against A1",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-1443-verify",
+   "role": "verify",
+   "step": "A2",
+   "start": "2026-12-08T14:43:00+01:00",
+   "end": "2026-12-08T15:19:48+01:00",
+   "minutes": 36.8,
+   "did": "the A1 oracle hardening done (O9 input moves Frank and control() as seen, O10 real frames step the game within 5 a frame, O11 launch on load; each caught its planted faults, all passed twice on the green A1 build, A1 stays green, 14 harness minutes); then opened A2: three oracles, O1 and O2 seen red, O3 a regression guard, committed as A2 tests red",
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
