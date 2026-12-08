@@ -137,7 +137,7 @@
     1.1
    ],
    "mark": "volume (trial), Opus",
-   "status": "ready",
+   "status": "green",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -156,6 +156,17 @@
     "attempt": 1,
     "builder": "opus",
     "why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T20:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)"
+   },
+   "green_commit": "572fe57d99eeec0eb66b6a52cf9b1b7e361fe57f",
+   "verified": {
+    "at": "2026-12-08T22:09:00+01:00",
+    "by": "hb-20261208-2144-verify",
+    "attempt": 1,
+    "result": "green",
+    "checks": "1 read-only guard clean (merge base 2b0984cb), commit guard clean, no force-push, hand-off faults empty; 2 O1 homes missing 0, validator 0 failures over 289 files (0 of 9,631 records without src), homes unread 0; O2 numbers lint 0 over in 116 files; O3 fares not carried 0 of 14, written strings absent 0 of 2,255; O4 0 of 155 sweep rows unhomed; twice with the same record (static readings, seeds do not apply); 3 none (no story; static); 4 all eleven A1 oracles pass on the A3 build (O2 p999 2.3 and 2.9 ms, then 3.8 and 2.2 ms, town worst at most 2.0 ms; O11 title 4,884 and 5,123 ms; O5 rerun with the ready-made start's modules named), A2 O1 dead rules 0, O2 43 readers none dead, base digests unchanged, O3 town goldens 10 of 10; 5 door outputs valid (24,838 lines), FAULTS empty, dead rules 0, determinism and numbers lints clean, validator 0, monitors over 6,000 ticks of New game on both seeds show only the base list's Ledger-line trace kind (until C4) and A1 finding 2's five position-guard breaches, at the same ticks as on the A2 build; 6 B-060 to B-068 accepted, cover check 0 failures, no new money holders or triggers in code; 7 code homes recorded in COVERAGE-1.csv (8.9, 9.6 and TP-02.1 not named in any file's opening line, carried), no save bump, hand-off valid",
+    "build": "f00a4714b85a",
+    "merged_from": "stage-1-wip/A3 at 1a150008, one merge commit",
+    "carried": "tune.json near the 500 KB cap (a second tune file at the next step adding rows); mechanical code.* row names renamed by each system's step; the old fare table gives way to the rides at C8; 8.9, 9.6 and TP-02.1 to be named in their files' opening lines"
    }
   },
   {
@@ -1501,6 +1512,17 @@
    "share": 1.2,
    "attempts": 1,
    "builder_minutes": 94,
+   "builder": "Claude Opus 5.5 at maximum effort"
+  },
+  {
+   "at": "2026-12-08T22:09:00+01:00",
+   "step": "A3",
+   "event": "first green",
+   "by": "hb-20261208-2144-verify",
+   "commit": "572fe57d99eeec0eb66b6a52cf9b1b7e361fe57f",
+   "share": 1.3,
+   "attempts": 1,
+   "builder_minutes": 38.2,
    "builder": "Claude Opus 5.5 at maximum effort"
   }
  ],
