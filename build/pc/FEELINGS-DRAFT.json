@@ -1,0 +1,1487 @@
+{
+ "version": 1,
+ "made": "2026-12-08",
+ "by": "ACCT2-NIGHT-2 job D (Claude Opus 5.5, his work Mac), a draft for the advisor",
+ "from": "pc-inbox build/pc/BRIEF.json (2026-12-08T07:54+01:00), scenes from stage-1-build production/lane/blueprint/data/lines",
+ "feelings": [
+  {
+   "name": "calm",
+   "for_the_director": "Level and unhurried, the everyday voice: a remark, a greeting, a report or plain advice, warm where the line is kind."
+  },
+  {
+   "name": "joke",
+   "for_the_director": "Light and cheeky, playing for a smile: a dry aside, a tease, patter or a sales pitch; the timing matters more than the volume."
+  },
+  {
+   "name": "upset",
+   "for_the_director": "Hurt or troubled, held in rather than shown off: regret, grief, wounded pride or a wince of pain; slower, lower energy."
+  },
+  {
+   "name": "threat",
+   "for_the_director": "Cold and steady, meant to land: a warning or pressure on someone, never shouted unless the line is marked raised; the menace is in the calm."
+  },
+  {
+   "name": "wary",
+   "for_the_director": "Low and guarded, keeping something back: careful words after trouble, a confidence, a scheme or a sound in the night; near a murmur when the line is marked hushed."
+  },
+  {
+   "name": "nervous",
+   "for_the_director": "Afraid and trying not to show it: quick, a little high, eager to please or to be left out of it."
+  },
+  {
+   "name": "stern",
+   "for_the_director": "Firm disapproval: a reproach or a line drawn, said straight to the face, with no menace and no shouting."
+  },
+  {
+   "name": "alarm",
+   "for_the_director": "Startled and sharp, the first second of a surprise: a bump, a crash or a shout to stop someone; louder and quicker than the rest."
+  }
+ ],
+ "lines": [
+  {
+   "id": "way.mickeys.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.chapel.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.caff.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.cold_stores.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.dock_gate.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.ferry_landing.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.basin_bridge.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.burned_warehouse.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.fish_dock.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.boxing_club.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.car_lot.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.harbour_board.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.snooker_hall.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.school.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.old_pub.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "way.basin.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.06",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.07",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.08",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.09",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-nowak.10",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.06",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.07",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.08",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.greet-frank.09",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.bumped.01",
+   "feeling": "alarm",
+   "why": "The \"Oi\" is a yelp at being knocked into, not a challenge: startled first, then fussing over the jacket."
+  },
+  {
+   "id": "darren.bumped.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.bumped.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.bumped.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.bumped.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.bumped.06",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.bumped.07",
+   "feeling": "alarm",
+   "why": ""
+  },
+  {
+   "id": "darren.bumped.08",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.06",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.07",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.08",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.rain-starts.09",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.04",
+   "feeling": "joke",
+   "why": "Comic self-pity in a shower of rain, not distress: his pager and he are wet, nothing worse."
+  },
+  {
+   "id": "darren.in-rain.05",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.06",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.07",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.08",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.in-rain.09",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-noise.01",
+   "feeling": "alarm",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-noise.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-noise.03",
+   "feeling": "nervous",
+   "why": "Said just after a crime nearby is heard: he means it, and wants no part of it."
+  },
+  {
+   "id": "darren.crime-noise.04",
+   "feeling": "nervous",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-noise.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-noise.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-noise.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-noise.08",
+   "feeling": "nervous",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.02",
+   "feeling": "nervous",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.03",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.05",
+   "feeling": "nervous",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.06",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-shape.08",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-face.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-face.02",
+   "feeling": "threat",
+   "why": "Shouted (delivery raised) at the culprit as they go: \"Nice face\" is a warning, not a compliment."
+  },
+  {
+   "id": "darren.crime-face.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-face.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-face.05",
+   "feeling": "nervous",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-face.06",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-face.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.crime-face.08",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.02",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.03",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.04",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.05",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.06",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.after-deed.08",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.way.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.way.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.way.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.way.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.way.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.way.06",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.way.07",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.way.08",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.03",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "darren.farewell.08",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.03",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.05",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.07",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.08",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.09",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-nowak.10",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.03",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.06",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.07",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.08",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.09",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.greet-frank.10",
+   "feeling": "joke",
+   "why": "A fond tease of a man he likes (regard likes), not a complaint about him."
+  },
+  {
+   "id": "ron.bumped.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.bumped.02",
+   "feeling": "alarm",
+   "why": ""
+  },
+  {
+   "id": "ron.bumped.03",
+   "feeling": "upset",
+   "why": "A wince: the knock has caught his back, so it is pain, not anger at the one who bumped him."
+  },
+  {
+   "id": "ron.bumped.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.bumped.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.bumped.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.bumped.07",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.bumped.08",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.03",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.05",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.07",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.08",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.rain-starts.09",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.07",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.08",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.in-rain.09",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.02",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.03",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.04",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.05",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.06",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-noise.08",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.02",
+   "feeling": "alarm",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.03",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.04",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.05",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.06",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-shape.08",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-face.01",
+   "feeling": "threat",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-face.02",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-face.03",
+   "feeling": "alarm",
+   "why": "Raised: a shout to stop the culprit in the moment, startled and sharp, not slow menace."
+  },
+  {
+   "id": "ron.crime-face.04",
+   "feeling": "threat",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-face.05",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-face.06",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-face.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.crime-face.08",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.02",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.03",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.04",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.05",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.06",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.07",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.after-deed.08",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.03",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.05",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.07",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "ron.farewell.08",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.l02.ron_kirby.01",
+   "feeling": "upset",
+   "why": "Ron was late, and the old firm's man came to the office door because of it: he is owning a fault, not just naming the man."
+  },
+  {
+   "id": "s1.l02.ron_kirby.02",
+   "feeling": "upset",
+   "why": ""
+  },
+  {
+   "id": "s1.l02.ron_kirby.03",
+   "feeling": "wary",
+   "why": "Night, in the office: he hands Frank the choice that could end Mickey's arrangement, low and careful."
+  },
+  {
+   "id": "s1.l02.ron_kirby.04",
+   "feeling": "upset",
+   "why": "What thirty years of carrying bought Mickey, who is dead: plain words over grief."
+  },
+  {
+   "id": "s1.l02.ron_kirby.05",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.fail_forward.ron_kirby.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.fail_forward.ron_kirby.03",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.fail_forward.ron_kirby.04",
+   "feeling": "calm",
+   "why": "After Frank lost the fight with Lee: Ron offers to stand with him next time, said gently to Frank, not as a threat."
+  },
+  {
+   "id": "s1.fail_forward.darren_milner.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.name_said.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.ron_kirby.02",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.darren_milner.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.ron_kirby.03",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.darren_milner.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.ron_kirby.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.ron_kirby.05",
+   "feeling": "calm",
+   "why": "He offers to collect from Lee alone so Frank need not be there: matter-of-fact to Frank, the menace is for later."
+  },
+  {
+   "id": "s1.lead.darren_milner.03",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.ron_kirby.06",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.lead.ron_kirby.07",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.03",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.04",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.05",
+   "feeling": "threat",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.06",
+   "feeling": "threat",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.07",
+   "feeling": "threat",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.08",
+   "feeling": "stern",
+   "why": "To Lee, at his door: an appeal to his late father's standards, reproach rather than menace."
+  },
+  {
+   "id": "s1.route.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.route.darren_milner.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.09",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.route.ron_kirby.10",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.route.darren_milner.03",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.route.darren_milner.04",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.route.darren_milner.05",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.route.darren_milner.06",
+   "feeling": "joke",
+   "why": "An act to keep the constable talking: bright and innocent on purpose, not nervous."
+  },
+  {
+   "id": "s1.key_fact.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.key_fact.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.key_fact.ron_kirby.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.key_fact.darren_milner.02",
+   "feeling": "nervous",
+   "why": "The notebook is the debt list and he owes twenty-two pounds: the joke covers real worry."
+  },
+  {
+   "id": "s1.stf.carry.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.carry.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.run.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.run.darren_milner.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.cab_landing.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.cab_landing.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.stopped.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.stopped.darren_milner.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.stopped.darren_milner.02",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.refusal.ron_kirby.01",
+   "feeling": "upset",
+   "why": "He says what was done and keeps his opinion: hurt held down, not a reproach out loud."
+  },
+  {
+   "id": "s1.stf.refusal.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.refusal.darren_milner.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.drive.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.collar.ron_kirby.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.collar.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.fight_won.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.fight_won.ron_kirby.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.fight_won.darren_milner.01",
+   "feeling": "nervous",
+   "why": "His regard is afraid after seeing the fight: the flattery is fear, not warmth."
+  },
+  {
+   "id": "s1.stf.fight_lost.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.helped_up.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.helped_up.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.blow_downed.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.blow_downed.ron_kirby.02",
+   "feeling": "stern",
+   "why": "Regard angry: he draws his own line and goes back to the door; a threat to nobody."
+  },
+  {
+   "id": "s1.stf.blow_downed.darren_milner.01",
+   "feeling": "nervous",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.search_downed.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.search_downed.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.hard_look.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.hard_look.darren_milner.01",
+   "feeling": "upset",
+   "why": "He was the one given the hard look in front of the rank: wounded pride, half for show."
+  },
+  {
+   "id": "s1.stf.threat.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.threat.darren_milner.01",
+   "feeling": "nervous",
+   "why": "Regard afraid: asked as a joke, meant as a real question about his own safety."
+  },
+  {
+   "id": "s1.stf.terms.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.terms.ron_kirby.02",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.mercy.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.mercy.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.goods.ron_kirby.01",
+   "feeling": "upset",
+   "why": "Ron has run car two's engine every morning since Mickey died: grief under the plain words."
+  },
+  {
+   "id": "s1.stf.goods.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.minding.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.minding.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.free_fare.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.lie.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.lie.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.lie.darren_milner.02",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.window.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.window.darren_milner.01",
+   "feeling": "wary",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.door_forced.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.theft.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.theft.darren_milner.01",
+   "feeling": "joke",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.robbery.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.robbery.darren_milner.01",
+   "feeling": "nervous",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.hit_helped.ron_kirby.01",
+   "feeling": "calm",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.hit_helped.darren_milner.01",
+   "feeling": "calm",
+   "why": "For once no joke: he means the praise."
+  },
+  {
+   "id": "s1.stf.hit_run.ron_kirby.01",
+   "feeling": "stern",
+   "why": ""
+  },
+  {
+   "id": "s1.stf.hit_run.darren_milner.01",
+   "feeling": "wary",
+   "why": ""
+  }
+ ],
+ "count": {
+  "calm": 94,
+  "joke": 94,
+  "alarm": 6,
+  "nervous": 11,
+  "wary": 54,
+  "threat": 6,
+  "upset": 7,
+  "stern": 15
+ }
+}
