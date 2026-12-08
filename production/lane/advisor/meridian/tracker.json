@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-07T22:25:00+01:00",
+ "updated": "2026-12-08T07:55:00+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running since 20:07. Story round 3 and the look-first order are in the build.",
+ "status": "Stage 1 build running. Overnight A1 was held up by a missing starter kit in fresh sessions (fixed 07:37); A1 is on its second try.",
  "done": 0,
  "parts": [
   {
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "Step A1, the start: tests written; the builder (Fable, maximum effort) has done its first slice of four. Then A2 to A6, then the look (light, rain, night), then the labs.",
+ "now": "Step A1, the start: second try; its first real test runs now that every session assembles the starter kit.",
  "next": "Steps A2 to A6 (rules, data, Quay Street, walking off the ferry, Sheila, saving), then the labs (B1 to B9). Your first test: the labs page after B9.",
  "gates": [
   {
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 25% at 19:23 (your PC's reading). Until a night reading marked build only arrives, the build counts 12% for each hour of its own work, a cautious figure that would pause it after about 5 build hours this week; real readings will show the true burn.",
+ "allowance": "This week: 40% at 07:24 (your PC's reading). Overnight the build cost about 2.7 points per build hour, the PC's quiet use counted in. With that rate the build can run on to near 85%.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
