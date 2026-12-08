@@ -54,3 +54,7 @@ Nothing here is live until it lands under the lease.
 3. After merging with pc2/flash-builder, if both land: build.md read whole, and tools/lane/build/selftest_all.sh on the build machine, all holding.
 4. One subagent slice: token_split.py finds its transcript by agentId and prints four counts.
 5. That a builder already mid-attempt when this lands is not hurt: its old hand-off stays valid, and the next slice's brief falls back to next_action and files_touched.
+
+## Gates
+
+The content gate finds nothing in this note. The canon gate finds one line in preflight.py: its selftest sets a git identity key in a scratch repository, a computing term the gate reads as the era's. harness/readonly_guard.py and tools/lane/build/lease.py carry the same line and give the same finding (three between them), so it was left as they have it. Nothing in the game reads it.
