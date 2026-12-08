@@ -8,7 +8,9 @@ row. Allowance: 14% at 16:32 (his reading from the usage page). Build only since
 A reading is "Allowance: N%" with an optional "at HH:MM" (the time he read it, on the row's date; otherwise the
 row's own time). THE BUILD ONLY MARK: "Build only since the last reading: yes" (any case), written only when the
 poster knows no other work of his ran in between (overnight, the PC idle, no advisor job); "no", or no mark, is
-not build only. Only readings after the last Monday 13:00 Zurich count (heartbeat.py works out the reset).
+not build only. "Build only since HH:MM: yes" (8 Dec 2026, his choice that nights with his PC quiet count as build
+only; the PC's small use then counts as the build's, so the rate errs high, the safe side) marks the whole stretch from
+the reading at HH:MM, whatever readings came between. Only readings after the last Monday 13:00 Zurich count (heartbeat.py works out the reset).
 
 HOW A SESSION READS IT. The session (a scheduled heartbeat firing) queries the collection with its ArtifactData
 tool (action query, order_by at desc, limit 40, out_dir a scratch folder) and passes the folder or file here:
@@ -26,6 +28,9 @@ SOURCE = {"artifact": "https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8", "coll
           "query": {"order_by": {"field": "at", "direction": "desc"}, "limit": 40}}
 READ = re.compile(r"Allowance:\s*(\d+(?:\.\d+)?)\s*%(?:\s*at\s*(\d{1,2}):(\d{2}))?")
 BUILD_ONLY = re.compile(r"build only since the last reading:\s*(yes|no)", re.I)
+# 8 Dec 2026 (his choice: nights with his PC quiet count as build only): "Build only since HH:MM: yes" names the
+# reading the interval starts from, so the PC's readings in between do not cut it into pieces too short to measure.
+BUILD_ONLY_SINCE = re.compile(r"build only since (\d{1,2}):(\d{2}):\s*yes", re.I)
 
 
 def load_rows(path):
@@ -59,7 +64,15 @@ def parse(rows):
                 read_at -= dt.timedelta(days=1)
             at = read_at
         bo = BUILD_ONLY.search(text)
-        out.append({"id": r.get("id"), "at": at, "percent": float(m.group(1)), "build_only": bool(bo and bo.group(1).lower() == "yes")})
+        rec = {"id": r.get("id"), "at": at, "percent": float(m.group(1)), "build_only": bool(bo and bo.group(1).lower() == "yes")}
+        bs = BUILD_ONLY_SINCE.search(text)
+        if bs:
+            local = at.astimezone(hb.ZURICH)
+            since = local.replace(hour=int(bs.group(1)), minute=int(bs.group(2)), second=0, microsecond=0)
+            if since > local:
+                since -= dt.timedelta(days=1)
+            rec["build_only"], rec["since"] = True, since
+        out.append(rec)
     return sorted(out, key=lambda x: x["at"])
 
 

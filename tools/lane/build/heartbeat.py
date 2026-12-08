@@ -87,9 +87,15 @@ def burn_rate(state, counted):
     """r: the newest build-only interval's rate (ends in a build-only reading, at least two session hours),
     capped at 12 unless the two newest intervals are both above 12; 12 until one is measured."""
     rates = []
-    for prev, cur in zip(counted, counted[1:]):
-        if not cur["build_only"]:
+    for i, cur in enumerate(counted):
+        if i == 0 or not cur["build_only"]:
             continue
+        prev = counted[i - 1]
+        if cur.get("since") is not None:  # "build only since HH:MM": the stretch from the reading at that time
+            starts = [r for r in counted[:i] if r["at"] <= cur["since"] + dt.timedelta(minutes=1)]
+            if not starts:
+                continue
+            prev = starts[-1]
         hrs = session_hours(state, prev["at"], cur["at"])
         if hrs >= 2:
             rates.append((cur["percent"] - prev["percent"]) / hrs)
@@ -389,6 +395,14 @@ def selftest():
     ok = abs(r1 - 9) < 1e-9 and r2 == 12 and abs(r3 - 15) < 1e-9
     bad += not ok
     print(("ok   " if ok else "FAIL ") + "burn rate: 9 measured is used, 15 once capped at 12, 15 twice used (%.1f, %.1f, %.1f)" % (r1, r2, r3))
+    # "build only since HH:MM": the stretch runs from the reading at that time across the readings between (8 Dec)
+    r4, _ = burn_rate(st, [rd("2026-12-08T00:00:00+01:00", 10), rd("2026-12-08T01:00:00+01:00", 11), rd("2026-12-08T02:00:00+01:00", 12),
+                           dict(rd("2026-12-08T03:30:00+01:00", 16, True), since=t("2026-12-08T00:00:00+01:00"))])
+    r5, _ = burn_rate(st, [rd("2026-12-08T00:00:00+01:00", 10), rd("2026-12-08T01:00:00+01:00", 11), rd("2026-12-08T02:00:00+01:00", 12),
+                           rd("2026-12-08T03:30:00+01:00", 16, True)])
+    ok = abs(r4 - 2) < 1e-9 and r5 == 12
+    bad += not ok
+    print(("ok   " if ok else "FAIL ") + "burn rate over a marked stretch: since 00:00 gives 2 over three session hours; unmarked short intervals keep 12 (%.1f, %.1f)" % (r4, r5))
     rows = readings_from_rows([{"at": "2026-12-07T16:32:00+01:00", "text": "Allowance: 14%. build only since the last reading: yes"}, {"at": "2026-12-07T17:00:00+01:00", "text": "Build row."}])
     ok = len(rows) == 1 and rows[0]["percent"] == 14 and rows[0]["build_only"]
     bad += not ok
