@@ -180,5 +180,73 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   check('and the first step after it is the log\'s first', t.ticks === 1 && t.tickMs.length === 1 && t.read().ticks === 1 && t.read().worstMs === SPIKE_AT_MS / 2, [t.ticks]);
 }
 
+// 13. B-042: a minding job's clock (1.6.5) counts one step of time a world step, at walking pace and while he
+// waits alike (the speed-up is more whole steps, 8.11.2, so the waiting speed is never counted a second time).
+// The system's own text is run here, src/game/jobsx.js as it stands, with the neighbours that reach the page's
+// files stood in (core, state, events, money, out, way, foot); its rules, its jobs, its piece and the clock are
+// the real ones. Every job with a minding step is stood through twice from 18:00: once at walking pace, once waiting.
+{
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { RULES } = await import('../../src/rules.js');
+  const { JOBS } = await import('../../src/game/tune/jobsx.js');
+  const home = new URL('../../src/game/', import.meta.url);
+  const real = ['../rules.js', './tune/jobsx.js', './pieces/jobs.js', '../util.js'];
+  const G = { t: 0, fast: 1, paused: false, tom: { space: null }, car: {}, story: { objective: '', flags: {} }, x: { crime: { goods: [], haggles: [] }, foot: {} } };
+  const xs = {};
+  const got = { system: null, earned: [], acts: [] };
+  globalThis.__a1Neighbours = {
+    './core.js': { register: (sys) => { got.system = sys; }, X: (id) => xs[id], write() {}, tell() {}, hourNow: () => (G.t / 60) % 24, dayNow: () => Math.floor(G.t / 1440), here: () => null, P_: () => null, emit() {}, on() {}, PLACES: new Proxy({}, { get: () => ({ x: 0, z: 0, name: 'the place' }) }), tomXZ: () => [0, 0] },
+    '../state.js': { G },
+    '../events.js': { act: (what) => got.acts.push(what) },
+    '../money.js': { earn: (pence) => got.earned.push(pence) },
+    './out.js': { choose() {}, scene() {}, say() {} },
+    './way.js': { direct() {}, goalDone() {} },
+    './foot.js': { startTail() {} },
+  };
+  const text = readFileSync(new URL('jobsx.js', home), 'utf8');
+  const lines = text.split('\n').filter((l) => l.startsWith('import '));
+  const stood = text.replace(/^import \{([^}]*)\} from '([^']*)';$/gm, (m, names, from) => (real.includes(from) ? 'import {' + names + "} from '" + new URL(from, home).href + "';" : 'const {' + names.replace(/ as /g, ': ') + "} = globalThis.__a1Neighbours['" + from + "'];"));
+  let loaded = '';
+  try { await import('data:text/javascript;base64,' + Buffer.from(stood).toString('base64')); } catch (e) { loaded = String(e && e.message); }
+  const sys = got.system;
+  check('the jobs system loads under Node with its neighbours stood in, every import line read', !loaded && !!sys && sys.id === 'jobsx' && lines.length === 11 && !/^import [^\n]*from '\.{1,2}\//m.test(stood), [loaded, lines.length]);
+  const waitTimes = RULES.tom.waitingTimeRunsTimes;
+  const day = 1440, six = 18 * 60;
+  const stand = (id, fast) => {
+    install(globalThis, 1990, CLOCK_OPTIONS);
+    const from = Math.floor(START_GAME_MINUTE / day) * day + six + (START_GAME_MINUTE % day > six ? day : 0);
+    clock().set(tickOfMinute(from));
+    xs.jobsx = sys.fresh(); got.earned.length = 0; got.acts.length = 0;
+    G.fast = 1; G.t = clock().gameMinutes;
+    sys.hook.start(id);
+    const job = sys.hook.job(id), spec = JOBS.find((j) => j.id === id);
+    const want = spec.steps.find((st) => st.mind).mind.minutes;
+    job.step = spec.steps.findIndex((st) => st.mind);
+    G.fast = fast;
+    let worldSteps = 0, logicSteps = 0, worstDrift = 0;
+    const m0 = clock().gameMinutes;
+    while (job.st === 'taken' && worldSteps < want * TICKS_PER_GAME_MINUTE * 3) {
+      logicSteps++;
+      for (let i = worldStepsFor(G.fast); i > 0 && job.st === 'taken'; i--) {
+        clock().step(); G.t = clock().gameMinutes; worldSteps++;
+        sys.step(STEP_SECONDS);
+        worstDrift = Math.max(worstDrift, Math.abs(job.mindT - (clock().gameMinutes - m0)));
+      }
+    }
+    return { id, fast, st: job.st, want, worldSteps, logicSteps, minutes: clock().gameMinutes - m0, mindT: job.mindT, worstDrift, earned: got.earned.slice(), acts: got.acts.slice() };
+  };
+  const ids = sys ? JOBS.filter((j) => j.steps.some((st) => st.mind)).map((j) => j.id) : [];
+  const runs = ids.map((id) => [stand(id, 1), stand(id, waitTimes)]);
+  const near = (a, b, by) => Math.abs(a - b) <= by;
+  check('there are minding jobs to stand through, and the waiting speed is more than walking pace', ids.length >= 1 && waitTimes > 1 && worldStepsFor(waitTimes) > 1, [ids, waitTimes]);
+  check('a minding job is done after its own minutes of the town\'s clock, at walking pace', runs.length > 0 && runs.every(([a]) => a.st === 'done' && near(a.worldSteps, a.want * TICKS_PER_GAME_MINUTE, 1) && near(a.minutes, a.want, 0.02) && a.worstDrift < 1e-6 && a.acts.includes('minded')), runs.map(([a]) => a));
+  check('waited through, the same job takes the same world steps and the same minutes of the clock, in fewer logic steps: the waiting speed is not counted twice', runs.length > 0 && runs.every(([a, b]) => b.st === 'done' && b.worldSteps === a.worldSteps && b.minutes === a.minutes && b.mindT === a.mindT && b.worstDrift < 1e-6 && b.logicSteps < a.logicSteps && near(b.logicSteps, a.worldSteps / worldStepsFor(waitTimes), 1)), runs.map(([, b]) => b));
+  check('and it pays the same either way (the minding family is paid by the minutes stood)', runs.length > 0 && runs.every(([a, b]) => JSON.stringify(a.earned) === JSON.stringify(b.earned)) && runs.some(([a]) => a.earned.length === 1 && a.earned[0] > 0), runs.map(([a, b]) => [a.id, a.earned, b.earned]));
+  // and no system counts by the waiting speed: its only reader in the systems names the waiting state
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(new URL(d.name + '/', dir)) : d.name.endsWith('.js') ? [new URL(d.name, dir)] : []));
+  const counted = walk(home).flatMap((u) => readFileSync(u, 'utf8').split('\n').map((l, i) => [u.pathname.split('/src/game/')[1] + ':' + (i + 1), l])).filter(([, l]) => /G\.fast/.test(l) && !/G\.fast\s*>\s*1\s*\?/.test(l));
+  check('no system in src/game/ counts anything by the waiting speed', counted.length === 0, counted.map(([at]) => at));
+}
+
 for (const x of results) console.log((x.ok ? 'PASS ' : 'FAIL ') + x.what + (x.ok ? '' : ' ' + JSON.stringify(x.detail)));
 process.exit(results.every((x) => x.ok) ? 0 : 1);

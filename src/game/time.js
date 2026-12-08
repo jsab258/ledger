@@ -17,14 +17,7 @@ function held() {
 }
 export const hasClock = () => !!(globalThis.__ledgerClock && globalThis.__ledgerClock.clock);
 export const clock = () => held().clock;
-// One fixed logic step of world time; returns the game minute it is now.
-export function stepClock() {
-  const c = held().clock;
-  c.step();
-  return c.gameMinutes;
-}
-// The game minute a tick stands for, and the tick a saved game minute stands for (a save holds the minute).
-export const minuteOfTick = (tick) => START_GAME_MINUTE + tick / TICKS_PER_GAME_MINUTE;
+// The tick a saved game minute stands for (a save holds the minute).
 export const tickOfMinute = (minute) => Math.max(0, Math.round((minute - START_GAME_MINUTE) * TICKS_PER_GAME_MINUTE));
 
 // Named streams of chance: a draw in one never shifts another. Kept per installed clock, so a new launch
