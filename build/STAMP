@@ -3,6 +3,6 @@
  "role": "advisor",
  "step": "A1",
  "claimed": "2026-12-08T07:22:43+00:00",
- "refreshed": "2026-12-08T07:22:43+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-08T07:22:48+00:00",
+ "state": "stopped"
 }
