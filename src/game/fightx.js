@@ -73,7 +73,6 @@ async function spar() {
     }
     await say('The trainer', mine > his ? 'You read him. That is all boxing is. Come again.' : 'You swung first every time. He was waiting for it. Come again.');
   });
-  const fall = F.fall({ surface: 'wall', secondsSinceBlow: 0, sparring: true }, 0);
   act('sparred', { silent: true, told: ['ron'].filter((id) => P_(id) && !P_(id).dead) });
   write('Three rounds with the gloves on at the boxing club. No money in it, and nobody hurt.', { key: 'spar:' + Math.floor(G.t / 1440), how: 'Did it' });
 }

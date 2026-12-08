@@ -483,10 +483,11 @@ on('walks.told', ({ e, aftermath }) => {
   afterDeed(E, E.kind === 'kill');
   if (E.kind === 'kill' && !aftermath) ellisEvent('witnessed killing');
 });
-on('town.hour', (h) => {
+// the real town's hour says DS Ellis comes, or that he is taken (game/town.js)
+on('town.ellis', (h) => ellisEvent(h.ellis === 'talk' ? 'talk' : 'detective crime reported'));
+on('town.taken', (h) => {
   const x = X('law');
-  if (h.ellis) ellisEvent(h.ellis === 'talk' ? 'talk' : 'detective crime reported');
-  if (h.taken && !G.story.arrest) {
+  if (!G.story.arrest) {
     // the real town's ten o'clock: he is taken for the damage. The prototype plays the scene; the hours are the offence's.
     const d = (G.x.town.deeds.find((q) => q.deed) || {}).e;
     if (!(d && x.takenFor[d]) && d && (G.ev[d].stmt || []).length) G.story.arrest = { e: d || null, violent: false, offence: 'damage', due: G.t, by: G.x.town.went.map((w) => w.who), town: h.taken };

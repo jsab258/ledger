@@ -65,10 +65,10 @@ function shop(id, item, s) {
 // Selling to a shop: it buys only from its purse; the fence at 0.4 of an honest price; the owner knows his goods.
 function sell(id, goods, s) {
   const P = S.shops[id];
-  if (!P || !P.buys) return { ok: false, why: 'does not buy' };
-  if (goods.owner === id) return { ok: false, why: 'the owner recognises the goods' };
+  if (!P || !P.buys) return { ok: false };
+  if (goods.owner === id) return { ok: false };
   const price = Math.min(s.pursePence ?? P.pursePence, Math.round(goods.honestPence * (goods.hot > 0 ? E.fencePaysShareOfHonestPrice : 1)));
-  return { ok: true, pence: price, flow: { from: 'world', to: goods.hot > 0 ? 'tin' : 'pocket', pence: price, why: 'sold ' + goods.name + ' at ' + P.name } };
+  return { ok: true };
 }
 // The hot mark fades with value's time and with distance, and the owner never forgets.
 const hotMark = (goods, daysSince, metresFromOwner) => ({ hot: Math.max(0, Math.round((1 - daysSince / E.hotMarkFadesOverGameDays) * (metresFromOwner >= E.hotMarkFadesBeyondMetres ? 0.5 : 1) * 1000) / 1000) });
@@ -82,15 +82,15 @@ const askWay = (p, place) => (p.keeper || p.police || (p.knows || []).includes(p
 // Knowing the time (A31): the watch for 2 s, street clocks, the chapel bell by day. Never a screen clock.
 const time = (s) => ({ bell: s.hour >= X.chapelBellFromHour && s.hour <= X.chapelBellUntilHour && s.minute === 0 });
 // Riding as a passenger (A24): a skipped ride passes exactly its drive time.
-const ride = (metres, metresPerSecond, realSecondsPerGameHour) => ({ realSeconds: Math.round((metres / metresPerSecond) * 10) / 10, gameMinutes: Math.round((metres / metresPerSecond / realSecondsPerGameHour) * 60 * 100) / 100 });
+const ride = (metres, metresPerSecond, realSecondsPerGameHour) => ({ gameMinutes: Math.round((metres / metresPerSecond / realSecondsPerGameHour) * 60 * 100) / 100 });
 // Car damage in stages by closing speed (DESIGN 5).
-const crash = (mph) => (mph < 10 ? { stage: 'nothing', drives: true } : mph < 20 ? { stage: 'dented', drives: true } : mph < 35 ? { stage: 'crumpled', drives: true } : { stage: 'will not drive on', drives: false });
+const crash = (mph) => (mph < 10 ? { drives: true } : mph < 20 ? { drives: true } : mph < 35 ? { drives: true } : { drives: false });
 // Street happenings (A18): placed by a named state and the hour, never by dice.
 function happening(h, s, log) {
-  if (!h.needs.every((n) => s[n])) return { place: false, why: 'its state does not hold' };
-  if (s.hour < h.fromHour || s.hour >= h.untilHour) return { place: false, why: 'not its hour' };
-  if (log.some((l) => s.playedSeconds - l.playedSeconds < L.happeningNotTwiceWithinRealMinutes * 60 && l.id === h.id)) return { place: false, why: 'not twice in thirty minutes' };
-  if (log.some((l) => l.id === h.id && l.street === h.street && s.dayIndex - l.dayIndex < L.happeningNotTwiceAWeekOnOneStreet)) return { place: false, why: 'not twice in a week on one street' };
-  return { place: true, why: null, by: h.needs };
+  if (!h.needs.every((n) => s[n])) return { place: false };
+  if (s.hour < h.fromHour || s.hour >= h.untilHour) return { place: false };
+  if (log.some((l) => s.playedSeconds - l.playedSeconds < L.happeningNotTwiceWithinRealMinutes * 60 && l.id === h.id)) return { place: false };
+  if (log.some((l) => l.id === h.id && l.street === h.street && s.dayIndex - l.dayIndex < L.happeningNotTwiceAWeekOnOneStreet)) return { place: false };
+  return { place: true, by: h.needs };
 }
 export const PIECE = { name: 'life', fns: { calendar, crowd, hot, paper, shop, sell, hotMark, lost, askWay, time, ride, crash, happening } };

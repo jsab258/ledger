@@ -22,7 +22,7 @@ const NAMES = RULES.game.rise.dial;
 function move(what, seenOrHeard, by) {
   const x = X('dial'),
     before = x.d.at;
-  x.d = R.dial(x.d, { what, seenOrHeard, t: G.t, by });
+  x.d = R.dial({ at: x.d.at, top: x.d.top, quietSinceT: x.d.quietSinceT, who: x.d.who }, { what, seenOrHeard, t: G.t, by });
   if (x.d.at === before) return false;
   const means = R.dialMeans(x.d.at);
   x.log.push({ at: x.d.at, what, t: Math.round(G.t) });

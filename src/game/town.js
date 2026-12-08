@@ -3,7 +3,8 @@
 // holds no town rule. It hands the town the clock each step, tells it what he was seen doing, and hands back
 // what each hour did. What changed for the player is in production/lane/ONE-SHOT-SIM-DIFFERENCES.md.
 //
-//   every step        town.tick(G.t, area): the hours that began come back and are given out as 'town.hour'
+//   every step        town.tick(G.t, area): the hours that began come back; their news is given out as 'town.found',
+//                     'town.went', 'town.ellis' and 'town.taken'
 //   a sighting        seeing.js witness() -> G.hooks.sighted: one call a witness, at the rung his memory supports
 //   damage            the week's one deed (the first act of a kind marked damage), with everyone who saw it
 //   what people know  the nine people of both casts are told by the real town's talk, never by gossip.js
@@ -134,7 +135,9 @@ function hour(h) {
   x.asks = h.asks;
   x.tea = h.tea;
   x.last = { day: h.day, hour: h.hour, ellisFirst: h.ellisFirst, takenFirst: h.takenFirst };
-  emit('town.hour', h);
+  // the hour's news for the rest of the game, each under its own name (A2, B-055): DS Ellis comes, or he is taken
+  if (h.ellis) emit('town.ellis', h);
+  if (h.taken) emit('town.taken', h);
   told();
 }
 // What the real town's talk has passed to the people of both casts becomes their memory here: a telling, from whom,
@@ -177,7 +180,7 @@ function sighted(P, E, r) {
 // An act is over: if it damaged a thing, it is the week's deed (the first), with everyone who saw it done.
 // An act of his goes out under the families its kind belongs to (KINDS: crime, damage, how it reads), so that each
 // system hears only the acts it acts on, never every act to throw most away (TECH-PLAN 2 layer 4; A2, B-047): a crime,
-// a killing, damage, menace. The rivals still hear every act, until they hear only what their own people saw.
+// a killing, damage, menace. The rivals hear nothing from here: they read what their own people saw (game/rivals.js).
 function actHeard(E) {
   const k = KINDS[E.kind];
   if (!k) return;
@@ -185,7 +188,6 @@ function actHeard(E) {
   if (k.crime >= 3) emit('act.killing', E);
   if (k.damage) emit('act.damage', E);
   if (k.val < 0) emit('act.menace', E);
-  emit('act', E);
 }
 // damage by hand: the deed the real town's week follows
 function acted(E) {

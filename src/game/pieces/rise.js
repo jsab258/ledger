@@ -10,7 +10,7 @@ function rung(h) {
   if (h.answeredSheila && h.cars >= T.rung2.cars && h.recruits >= T.rung2.recruits) r = 2;
   if (r === 2 && h.cars >= T.rung3.cars && h.fronts >= T.rung3.fronts && h.rounds >= T.rung3.rounds && h.contract && h.nightDesk) r = 3;
   if (r === 3 && h.fronts >= T.rung4.fronts && h.rounds >= T.rung4.rounds && h.menAtTheGate && h.brief) r = 4;
-  return { rung: r, name: T.rungs[r].name, opens: T.rungs.slice(1, r + 1).flatMap((x) => x.opens), office: T.office[r] };
+  return { rung: r };
 }
 // A step never goes back: the rung he has reached is the highest he ever held.
 const reached = (was, now) => Math.max(was, now);
@@ -83,29 +83,29 @@ const firmFares = (f, hitAndRunFareShare = 1) => ({ carsOut: f.cars.filter((c) =
 // Fronts and rounds: money and trouble reach him only through the named man; short if the man is.
 function front(id, s) {
   const F = T.fronts[id];
-  if (!F) return { ok: false, why: 'no such front' };
-  if (!s.held) return { ok: false, why: 'not his' };
+  if (!F) return {  };
+  if (!s.held) return {  };
   const pence = Math.round(T.frontPaysPencePerWeek * (s.manShort ? 0.5 : 1));
-  return { ok: true, through: F.man, pence, trouble: s.trouble ? { reaches: 'through ' + F.man, what: s.trouble } : null, screen: null };
+  return { through: F.man, pence, trouble: s.trouble ? { reaches: 'through ' + F.man, what: s.trouble } : null };
 }
 // Hold-ups (A41): rare and late, loud, always witnessed, never a game over.
 function holdupMay(s) {
-  if (s.rung < T.holdupFromRung) return { may: false, why: 'not before the rise has begun' };
-  if (!s.weaponOut) return { may: false, why: 'only with a weapon out, on the held key' };
-  if (s.gun && !s.gunThrough) return { may: false, why: 'a gun reaches him only through a person' };
-  if (!T.holdupTargets.includes(s.target)) return { may: false, why: 'only places with a till and people with a purse' };
-  if (s.keeper && (s.keeper.age >= 60 || s.keeper.priest)) return { may: false, why: 'nobody under the content rule' };
-  if ((s.heldUpBefore || []).includes(s.target)) return { may: false, why: 'never the same place twice' };
-  if (s.thisWeek >= T.holdupOneAWeekThenShopsShut && s.streetOnEdge) return { may: false, why: 'every shop on the street has shut early' };
-  return { may: true, why: null, rung: 6 };
+  if (s.rung < T.holdupFromRung) return { may: false };
+  if (!s.weaponOut) return { may: false };
+  if (s.gun && !s.gunThrough) return { may: false };
+  if (!T.holdupTargets.includes(s.target)) return { may: false };
+  if (s.keeper && (s.keeper.age >= 60 || s.keeper.priest)) return { may: false };
+  if ((s.heldUpBefore || []).includes(s.target)) return { may: false };
+  if (s.thisWeek >= T.holdupOneAWeekThenShopsShut && s.streetOnEdge) return { may: false };
+  return { may: true };
 }
 function holdup(s, input) {
   const till = s.tillPence;
-  const base = { witnesses: ['keeper'].concat(s.inside || []), loud: 'shout', reported: !T.holdupNeverReports.includes(s.target), offence: 'robbery', dial: s.gun ? 'gun seen' : null };
+  const base = { witnesses: ['keeper'].concat(s.inside || []), reported: !T.holdupNeverReports.includes(s.target) };
   if (input === 'go') return Object.assign(base, { outcome: 'walked away', take: 0, flow: null });
   if (s.keeperNerve >= 0.7 && input !== 'threaten again') return Object.assign(base, { outcome: 'the keeper stands: a fight on the ladder', take: 0, flow: null });
   if (s.keeperNerve >= 0.5 && input === 'wait' && !s.waited) return Object.assign(base, { outcome: 'stalls', take: 0, flow: null });
-  return Object.assign(base, { outcome: 'given', take: till, seconds: input === 'threaten again' ? T.holdupThreatenedRealSeconds : T.holdupTillGivenRealSeconds, flow: till > 0 ? { from: 'world', to: 'tin', pence: till, why: 'taken from the till at ' + s.target } : null });
+  return Object.assign(base, { outcome: 'given', take: till, flow: till > 0 ? { from: 'world', to: 'tin', pence: till, why: 'taken from the till at ' + s.target } : null });
 }
 const till = (hour) => (hour < 12 ? T.tillPenceByHour.morning : hour < 16 ? T.tillPenceByHour.afternoon : T.tillPenceByHour.evening);
 export const PIECE = { name: 'rise', fns: { rung, reached, calls, door, dial, dialMeans, gun, firm, firmFresh, firmFares, front, holdupMay, holdup, till } };

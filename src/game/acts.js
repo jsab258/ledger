@@ -78,8 +78,8 @@ async function inspectionMorning() {
     I = x.insp;
   const books = { booksOffPence: G.money.booksOff, sheilaTrusts: state().sheilaTrusts, sheilaSaidWhereItHolds: I.sheilaSaid };
   const item = T.inspectionItems[I.day];
-  let r;
-  await scene(async () => {
+  const r = await scene(async () => {
+    let r;
     if (books.sheilaTrusts && !I.sheilaSaid && G.money.booksOff > 0) {
       await say('sheila', 'Before he comes. Weeks three and five are where it does not add up. Give him four first. He will tire before he gets back to them.');
       I.sheilaSaid = true;
@@ -90,6 +90,7 @@ async function inspectionMorning() {
     const i = left > 0 ? await choose('The inspector', 'I can wait while you find it.', ['Produce it.', `Ask for the request in writing (${left === 1 ? 'he will do that once more' : 'he will do that twice'}).`]) : await choose('The inspector', 'You have had it in writing twice, Mr Nowak. This morning I must see it.', ['Produce it.']);
     r = S_.inspect(I.day, books, i === 0 ? 'produce' : 'in writing', I.inWriting);
     await say('The inspector', r.grade === 'put off a day' ? 'In writing. Certainly. You shall have it by the second post.' : r.grade === 'holds' ? 'Thank you. That is in order.' : r.grade === 'questions' ? 'I see. I shall want to look at this page again, Mr Nowak.' : 'These figures are not a record of a taxi business, Mr Nowak. I think you know that.');
+    return r;
   });
   I.steps = (I.steps || []).concat([{ day: I.day, item, grade: r.grade, t: Math.round(G.t) }]);
   if (r.grade === 'put off a day') {

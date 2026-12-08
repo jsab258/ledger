@@ -21,9 +21,9 @@ const book = () => (G.x.crime.facts.real_book ? "what Mickey paid them, week by 
 const KNOWS = { widow: () => (G.x.fares.learned.gate_tax ? "who takes the money in the hut at the dock gate" : book()), agar: () => (G.x.crime.facts.agar_licence ? "who wrote the complaint on the Board's paper" : book()), cammack: () => (G.x.crime.facts.rita_book ? "whose lads are in Rita's book every week" : book()) };
 
 // Something one of a rival's own people saw or heard of him (ER-RIV-01).
-export function learns(id, by, what, e) {
+export function learns(id, by, what, e, t = G.t) {
   const x = X('rivals');
-  const r = R.learns(id, x.r[id], { by, what, t: G.t, e });
+  const r = R.learns(id, x.r[id], { by, what, t, e });
   if (r.took) x.r[id] = r.rival;
   return r.took;
 }
@@ -174,7 +174,11 @@ async function fixer() {
 register({
   id: 'rivals',
   fresh: () => ({ r: R.fresh(), moves: [], answers: [], threats: [], fixer: [], truces: 0, sitDown: null, meeting: null, inspectUntilT: null }),
+  loaded() {
+    for (const k in LOOKED) delete LOOKED[k];
+  },
   minute(m) {
+    eyesSaw();
     if (m % 5 === 0) showMoves();
     const x = X('rivals');
     if (x.inspectUntilT && G.t >= x.inspectUntilT) {
@@ -200,13 +204,29 @@ register({
     trace: () => X('rivals').moves.map((m) => ({ id: m.id, rung: m.name, trace: m.trace })),
   },
 });
-// a rival learns only through its own people: what one of them saw him do, or heard on the radio
-on('act', (E) => {
-  const k = KINDS[E.kind];
-  if (!k || k.word || (k.val >= 0 && k.sev < 0.3)) return;
-  const saw = new Set([...(E.wit || []), ...(E.party || [])]);
-  for (const id in T.rivals) for (const eye of T.rivals[id].eyes) if (saw.has(eye)) learns(id, eye, k.truth(E).replace(/^Tom /, 'he '), E.id);
-});
+// A rival learns only through its own people: what one of them saw him do or was party to (read here from their own
+// memories, each game minute, at the act's own time), or heard on the radio (below). Nothing tells the rivals of every
+// act any more (A2, B-053). LOOKED is not saved: after a load each memory is weighed again against the sightings kept.
+const LOOKED = {};
+function eyesSaw() {
+  const x = X('rivals');
+  for (const id in T.rivals)
+    for (const eye of T.rivals[id].eyes) {
+      const P = G.people[eye];
+      if (!P || !P.mind || !P.mind.by) continue;
+      const looked = LOOKED[id + ':' + eye] || (LOOKED[id + ':' + eye] = new Set());
+      for (const e in P.mind.by) {
+        if (looked.has(e)) continue;
+        looked.add(e);
+        const m = P.mind.by[e],
+          E = G.ev[e],
+          k = E && KINDS[E.kind];
+        if (!k || (m.src !== 'saw' && m.src !== 'self') || k.word || (k.val >= 0 && k.sev < 0.3)) continue;
+        if (x.r[id].sightings.some((s) => s.by === eye && s.e === E.id)) continue;
+        learns(id, eye, k.truth(E).replace(/^Tom /, 'he '), E.id, E.t);
+      }
+    }
+}
 on('fare.done', ({ f, P }) => {
   // the radio nobody can help overhearing: his day driver hears every fare he takes
   if (G.x.crew.men.kevin.in && f && f.id && ['wait', 'parcel', 'tail_hal'].includes(f.id)) learns('widow', 'kevin', 'he took an odd fare off the radio (' + f.id + ')', null);

@@ -284,15 +284,16 @@ async function holdup(shop, keeper, gun) {
     p = PLACES[shop],
     inside = G.named.concat(G.crowd).filter((P) => P !== keeper && P.space === G.tom.space && !P.gone);
   const s = { target: shop, tillPence: Math.min(x.purse[shop] ?? RISE.fns.till(hourNow()), RISE.fns.till(hourNow())), keeperNerve: keeper.def.nerve ?? 0.4, inside: inside.map((P) => P.id), gun };
-  let r,
-    waited = false;
-  await scene(async () => {
+  let waited = false;
+  const r = await scene(async () => {
+    let r;
     for (let n = 0; n < 3; n++) {
       const i = await choose('', n ? `${keeper.anon ? 'The keeper' : keeper.def.name} has not moved. "There is nothing in it," and both of them know there is.` : `"The till. Now." ${p.name} goes very quiet.`, ['Wait.', 'Threaten again.', 'Go.']);
       r = RISE.fns.holdup(Object.assign({ waited }, s), ['wait', 'threaten again', 'go'][i]);
       waited = true;
       if (r.outcome !== 'stalls') break;
     }
+    return r;
   });
   const Ev = act('holdup', { place: p.name, weapon: gun ? 'gun' : G.tom.weapon || 'weapon', told: [keeper.id].concat(s.inside).filter((id) => G.people[id]), noiseR: E.reach('shout', hourNow(), raining()) });
   x.heldUp.push(shop);

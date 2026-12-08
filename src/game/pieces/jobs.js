@@ -83,5 +83,5 @@ const timing = (window, t) => (!window ? { st: 'open' } : t < window.fromT ? { s
 // Law 6: no set piece twice in thirty minutes of play. log: [{ kind, playedSeconds }]
 const mayStage = (kind, log, playedSeconds) => !log.some((l) => l.kind === kind && playedSeconds - l.playedSeconds < T.setPieceNotTwiceWithinRealMinutes * 60);
 // Minding: standing with somebody is recorded as "stood with" and pays by the hour once it has lasted.
-const minding = (gameMinutes) => ({ counts: gameMinutes >= T.minding.countsAfterGameMinutes, pence: gameMinutes >= T.minding.countsAfterGameMinutes ? Math.round((gameMinutes / 60) * T.minding.paysPencePerGameHour) : 0, fact: 'stood with' });
+const minding = (gameMinutes) => ({ pence: gameMinutes >= T.minding.countsAfterGameMinutes ? Math.round((gameMinutes / 60) * T.minding.paysPencePerGameHour) : 0 });
 export const PIECE = { name: 'jobs', fns: { validate, start, advance, timing, mayStage, minding } };

@@ -233,7 +233,6 @@ function trespassStep(dt) {
   const r = E.trespass(p, hourNow(), S.tres.seconds);
   if (r.stage === S.tres.stage) return;
   S.tres.stage = r.stage;
-  X('foot').warnings.push({ place: p.id, stage: r.stage, t: Math.round(G.t) });
   if (r.stage === 'warns') tell('"We are shut. Out you go."', owner.def.name);
   else if (r.stage === 'warns again') tell('"I will not tell you again."', owner.def.name);
   else {

@@ -33,14 +33,6 @@ function breath(fastJabs, restedSeconds) {
   const empty = spent >= T.breathEmptyAfterFastJabs;
   return { empty, blowsTakeTimes: empty ? T.emptyBlowsSlowerTimes : 1, sign: empty ? 'breathing hard, guard dropping' : spent > T.breathEmptyAfterFastJabs / 2 ? 'breathing through his mouth' : null };
 }
-// The fall rule (ruling 30 Oct): fists alone never kill. A fall against a kerb, wall or step within 3 s of a blow
-// can, rarely. A car strike is never such a blow; water never kills; in the boxing club the rule is off.
-function fall(s, roll) {
-  if (s.byCar || s.sparring || s.surface === 'water') return { why: s.byCar ? 'a car never kills' : s.sparring ? 'gloves on' : 'water never kills' };
-  if (!T.hardSurfaces.includes(s.surface)) return { why: 'no hard edge' };
-  if (!(s.secondsSinceBlow <= T.fallKillsWithinRealSecondsOfABlow)) return { why: 'no blow in the 3 s before' };
-  return { why: 'a fall against a ' + s.surface };
-}
 // The prototype's standing rule (QUESTIONS 2, awaiting his ruling): no hands on a woman, anyone of sixty or over, or the priest.
 const mayLayHandsOn = (p) => !(p.woman || p.age >= T.refusesToLayHandsOnAge || p.priest);
-export const PIECE = { name: 'fights', fns: { odds, stands, incoming, counter, breath, fall, mayLayHandsOn } };
+export const PIECE = { name: 'fights', fns: { odds, stands, incoming, counter, breath, mayLayHandsOn } };

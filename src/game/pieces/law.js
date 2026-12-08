@@ -5,10 +5,10 @@ import { TUNE as T } from '../tune/law.js';
 
 // ER-POL-01: no arrest without a named statement or an officer who saw it; never twice for one deed.
 function mayArrest(deed) {
-  if (deed.takenFor) return { may: false, why: 'never taken twice for one deed' };
-  if (deed.officerSaw) return { may: true, why: 'an officer saw it' };
-  if ((deed.statements || []).some((s) => s.namesHim && s.signed)) return { may: true, why: 'a signed statement names him' };
-  return { may: false, why: 'talk alone brings questions, never an arrest' };
+  if (deed.takenFor) return { may: false };
+  if (deed.officerSaw) return { may: true };
+  if ((deed.statements || []).some((s) => s.namesHim && s.signed)) return { may: true };
+  return { may: false };
 }
 // What an arrest costs: game hours by the offence, a caution or a charge; never the game.
 function custody(offence, s = {}) {
@@ -33,7 +33,7 @@ const manhuntArrest = (file, t) => file.stage === 3 && file.signShown && file.si
 function challenge(s) {
   const cause = s.carryingAtNight || s.running || s.bloodied || s.trespassing || s.weaponShown;
   if (!cause) return { challenges: false };
-  return { challenges: true, answers: ['stand and be searched', 'run', 'a word'] };
+  return { challenges: true };
 }
 function answerChallenge(answer, s) {
   if (answer === 'stand and be searched') return { result: 'searched', finds: (s.carried || []).slice(), keeps: (s.carried || []).filter((c) => c.unlawful).map((c) => c.id) };
@@ -46,14 +46,14 @@ function answerChallenge(answer, s) {
 function stop(s) {
   const reckless = s.hit || s.onPavement || (s.redLightAtSpeed && true) || s.speed > T.speedLimitMetresPerSecond * T.recklessFarOverSpeedShare;
   if (!reckless || !s.inOfficersSight) return { stops: false };
-  return { stops: true, refuse: 'a chase' };
+  return { stops: true };
 }
 // The office searched (A13): never without the sign the evening before; what is stored there counts.
 function officeSearch(s, t) {
-  if (s.stage < 2) return { may: false, why: 'she is not investigating' };
-  if (s.done) return { may: false, why: 'once only' };
-  if (s.noticeT == null) return { may: false, why: 'no notice given' };
-  if (t - s.noticeT < T.officeSearchNoticeGameHours * 60) return { may: false, why: 'the notice was this evening' };
+  if (s.stage < 2) return { may: false };
+  if (s.done) return { may: false };
+  if (s.noticeT == null) return { may: false };
+  if (t - s.noticeT < T.officeSearchNoticeGameHours * 60) return { may: false };
   return { may: true, finds: (s.stored || []).filter((x) => x.unlawful).map((x) => x.id) };
 }
 // A street on edge (A37): three seen deeds on one street within two game days.
@@ -62,7 +62,7 @@ function onEdge(deeds, street, t) {
   const last = deeds.filter((d) => d.street === street && d.seen).reduce((m, d) => Math.max(m, d.t), -1e9);
   const burst = deeds.filter((d) => d.street === street && d.seen && last - d.t <= T.edgeWithinGameDays * 1440).length >= T.edgeDeeds;
   const edge = recent.length >= T.edgeDeeds || (burst && t - last <= T.edgeEasesAfterGameDays * 1440);
-  return { onEdge: edge, beatVisitsTimes: edge ? T.edgeBeatVisitsTimes : 1, shows: edge ? ['doors locked earlier', 'windows watched longer', 'shops shut early'] : [] };
+  return { onEdge: edge, beatVisitsTimes: edge ? T.edgeBeatVisitsTimes : 1 };
 }
 // Police after a deed (A36).
 const afterDeed = (deed) => (!deed.reported ? { officer: false } : { officer: true, withinGameMinutes: T.officerAtTheSpotWithinGameMinutes, tape: !!deed.body, torchAtNight: true, ellisNextMorning: !!deed.body, watchedUntilHour: T.spotWatchedUntilHour });
@@ -73,8 +73,8 @@ function carHit(speed, aimed) {
   return { hurt, dies: false, rung: aimed ? 7 : null, hospitalDays: T.hospitalDaysByHurt[hurt], choiceWithinSeconds: 2, choices: ['stop and help', 'drive off'] };
 }
 function afterHit(choice) {
-  if (choice === 'stop and help') return { chase: false, firmFaresShare: 1 };
-  return { told: "a Mickey's cab knocked her down and never stopped", firmFaresShare: T.hitAndRunFareShare, forGameDays: T.hitAndRunCostsFirmGameDays };
+  if (choice === 'stop and help') return { firmFaresShare: 1 };
+  return { firmFaresShare: T.hitAndRunFareShare, forGameDays: T.hitAndRunCostsFirmGameDays };
 }
 const ambulance = (calledT) => ({ arrivesT: calledT + T.ambulanceArrivesGameMinutes });
 export const PIECE = { name: 'law', fns: { mayArrest, custody, ellis, manhuntArrest, challenge, answerChallenge, stop, officeSearch, onEdge, afterDeed, carHit, afterHit, ambulance } };

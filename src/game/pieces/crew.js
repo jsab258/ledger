@@ -32,7 +32,7 @@ function strain(man, s = {}) {
   const share = load / man.nerve;
   const shows = share >= T.signAtShareOfNerve;
   const breaks = share >= 1 && !!s.signShown; // never before his sign has been shown
-  return { load: Math.round(load * 1000) / 1000, sign: shows ? T.signs[s.paidShort ? 1 : s.arrested ? 2 : 0] : null, breaks, to: breaks ? (s.arrested ? 'talks to the police' : s.rivalNear ? 'talks to a rival' : 'frightened off') : null };
+  return { sign: shows ? T.signs[s.paidShort ? 1 : s.arrested ? 2 : 0] : null, breaks, to: breaks ? (s.arrested ? 'talks to the police' : s.rivalNear ? 'talks to a rival' : 'frightened off') : null };
 }
 // A man at his side (A16): one more man in the odds, a witness seen with him, never in the doorway.
 const atSide = (men) => ({ hisSide: 1 + men.length });
