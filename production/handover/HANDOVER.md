@@ -2,12 +2,12 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-07 22:04 (hourly run; gate GO, last Stopped 22:03)
+**Started:** 2026-12-08 03:52 (hourly run; gate GO, last Stopped 03:39)
 
-**Next due:** n07-5 (route done; allowance readings from Tue 8 Dec: night and morning, build-only; pc_media status hourly), n07-6 (DAILY 8 Dec by 19:00; his page item hourly-task-text-2026-12-07 open), n07-3 (fists by Thu 10 Dec, guns by Fri 11 Dec: rows written and reviewed; optional readings done or tried). Allowance 30% at 22:05, stop at 85%.
-**Row due:** hourly; last row 2026-12-07-2214-hourly (next by about 23:10). Page read 22:05: verdicts nothing after 21:02 UTC; advisor nothing after 434 (acked 21:36). Open items: hourly-task-text-2026-12-07. Space 22:10: C 93 GB, F 24 GB, GO for the night build.
-**Uncommitted:** none of this session's. The office-print PNGs, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-07 22:12 (nothing actionable left in the order tonight: no PC brief, his tap pending, DAILY due 8 Dec; history 100k, under)
+**Next due:** n07-5 (route done; allowance readings from Tue 8 Dec: night and morning, build-only; pc_media status hourly), n07-6 (DAILY 8 Dec by 19:00; his page item hourly-task-text-2026-12-07 open), n07-3 (fists by Thu 10 Dec, guns by Fri 11 Dec: rows written and reviewed; optional readings done or tried). allowance 33% at 00:23, stop at 85%.
+**Row due:** hourly; last row 2026-12-08-0426-hourly (at 04:26). Page read 04:24: verdicts nothing after 22:40 UTC; advisor nothing after 434 (acked 21:36). Open items: hourly-task-text-2026-12-07 (live task still */15 at 04:00, not yet applied). Space 23:38: C 93 GB, F 24 GB.
+**Uncommitted:** none of this session's (readings, DECISIONS 03:38, NOW, time log committed with this stop). The office-print PNGs, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-08 04:25 (morning reading 2 taken after the pictures: 35%, 22% Fable; n07-5's 8 Dec readings done; hourly row 04:26; nothing else actionable before the day: no PC brief, his tap pending, DAILY due by 19:00; history UNDER)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
@@ -52,9 +52,10 @@ The one file a fresh session starts from. Rewritten at each stop; cap 1,800 word
 
 ## Next, in order
 
-0. `python tools/timelog.py start n07-5`; read verdicts after 2026-12-07T21:05 UTC and advisor after 21:36+01:00 (slug 1VZHkCBAHdw8HBdNHrByL8).
-1. Hourly row due about 22:45; space check before the night build by 23:30.
-2. n07-5: pc_media status each hour; night and morning build-only allowance readings from Tue 8 Dec (the order's 4.13 text). Radio instrumental waits for the advisor's music tool; the two radio voices need the writing lane's lines.
+- Done 04:25: morning reading 2 (35%, 22% Fable, after the pictures ended 04:24:41); all four 8 Dec build-only readings taken, 0 points over build and pictures. Morning pictures filmed and pushed by their job at 04:24.
+0. `python tools/timelog.py start n07-6`; read verdicts after 2026-12-08T03:24 UTC and advisor after 21:36+01:00 (slug 1VZHkCBAHdw8HBdNHrByL8).
+1. Hourly row due about 05:26.
+2. n07-5: pc_media status each hour (none at 03:55); readings for 8 Dec done; repeat both pairs nightly. Radio instrumental waits for the advisor's music tool; the two radio voices need the writing lane's lines.
 3. n07-6: DAILY 8 Dec by 19:00; act on his tap on the hourly-task item.
 4. n07-3: nothing owed; a second game's single-blow reel or F7 group count only if a clean clip turns up (tried: RDR2 field fight, GTA V JRpfOfqLDNw, RDR2 W8Nmt_qaJxc, GTA IV 4dwnLhKfe04).
 5. Then the order's waiting list.
