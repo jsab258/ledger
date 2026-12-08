@@ -10,7 +10,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "verifying",
    "attempts": 1,
    "slices": 4,
    "slices_left": 0,
@@ -998,6 +998,16 @@
    "did": "slice 4 of A1: ready-made start made and checked clean; builder returned ready to verify; read-only guard, hand-off check and commit guard clean",
    "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
    "checkpoint": "f8e63cc81"
+  },
+  {
+   "run": "hb-20261208-0145-verify",
+   "role": "verify",
+   "step": "A1",
+   "start": "2026-12-08T01:45:00+01:00",
+   "end": "2026-12-08T01:49:04+01:00",
+   "minutes": 4.1,
+   "did": "began the check of A1: guards clean, O5 and O8 passing twice, hand-off valid; the play oracles not run because the ready-made start could not be made in this session (toolchain fetch refused by the session's permission check); in-hand entry written",
+   "model": "Claude Opus 5.5"
   }
  ],
  "reviews": [],
@@ -1060,5 +1070,28 @@
    "what": "bring-up from lane-2026-11: story rounds 2 and 3 adopted (ADOPT-1), the look steps C5, C6, C7 moved after A6 and before B1 (LOOK-FIRST-1); harness/whitelist.json remade, only routines.json's source hash changed",
    "why": "his answers of 7 Dec 20:38 (round 3: A) and 21:3x (Look before the labs)"
   }
- ]
+ ],
+ "in_hand": {
+  "step": "A1",
+  "role": "verify",
+  "by": "hb-20261208-0145-verify",
+  "at": "2026-12-08T01:49:04+01:00",
+  "check": "BUILD-METHOD 4.5, first verification of attempt 1",
+  "commits": {
+   "wip": "f8e63cc81 (origin/stage-1-wip/A1)",
+   "build": "5318f73da (origin/stage-1-build)"
+  },
+  "results": {
+   "1 guards": "clean: readonly_guard.py from the trusted copy, base the merge-base 7b9c885e4, head origin/stage-1-wip/A1; HANDOFF.json faults empty; no changed file over 500 KB (largest data/tune.json 260,842 bytes); no image added; DECISIONS.md and PROGRESS.md only added to; checkpoints all ancestors of the head (no force-push)",
+   "2 oracles": "partial: O5 (determinism lint, 0 in 119 simulation files, acorn 8.19.0 as pinned) and O8 (layers, 119 files, none upward) passed twice with the same record; O1, O2, O3, O4, O6 and O7 not run: no ready-made start in this session",
+   "3 second route": "not run (A1 has none: two seeds, inside O2, O3, O4, O6, O7)",
+   "4 regression": "not run (no story before A1)",
+   "5 invariants": "not run (need the real build)",
+   "6 audits": "read, not yet written: B-001 to B-027. To weigh at green: B-019 and B-024 (with the wait key held the logic step's 99.9th percentile read 6.3 to 7.1 ms by the builder, over the 4 ms line); B-020 and B-025 (five things a save drops and the timers it drops, against law 5; may belong to A6); B-026 and B-027 (town's first hourly call mended to 0.8 to 0.9 ms, two readings only)",
+   "7 code homes and hand-off": "handoff_check.py: VALID (slice, A1, attempt 1); code homes not yet read"
+  },
+  "o2_question": "The builder asks whether O2 should read in play: as written it ticks 6,000 from launch, at the title, where the town is not stepped, so its town reading of 0 ms says nothing of play. The finish line (logic 99.9th under 4 ms over 6,000 ticks, town at most 2 ms a frame) is about play. The next verifier rules on it (amend O2 to read from a new game in play, through an hourly town call and a held wait, with its planted fault, by a commit on stage-1-build; or keep it and write why) before judging check 2.",
+  "blocker_this_session": "The ready-made start could not be made: the session's permission check refused the toolchain fetch for the compiled town (one-sim.sh setup), twice. Without it no real build, so no play oracle could run.",
+  "next": "Make the ready-made start (ready_start.py make, then check), build DIST by node build.mjs outside the repository, settle the O2 question, then run run.mjs twice and compare, then checks 5 to 7."
+ }
 }
