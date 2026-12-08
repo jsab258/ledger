@@ -4,14 +4,13 @@
 // every draw comes from the harness's seeded source (STAGE-1-PROMPT heading 2).
 // It never imports src/render/, ui.js or audio.js (blueprint 9.13.1, TP-05).
 
-const EPS = 1e-9;
-
 // Move one person one step toward (tx, tz). Returns true when they arrive.
+// A step of zero distance (already there) arrives too, so no tolerance literal
+// is needed and there is no division by zero.
 function arrive(person, tx, tz, speed, dt) {
   const dx = tx - person.x;
   const dz = tz - person.z;
   const dist = Math.hypot(dx, dz);
-  if (dist < EPS) return true;
   const step = speed * dt;
   if (dist <= step) {
     person.x = tx;

@@ -1,0 +1,16 @@
+{
+  "file": "town.json",
+  "version": 1,
+  "src": "builder's first value (A1's street is a stand-in for the fixed step; the real map and places are later steps)",
+  "numbers": {
+    "street.xMin": { "value": -20, "unit": "m", "src": "builder's first value" },
+    "street.xMax": { "value": 20, "unit": "m", "src": "builder's first value" },
+    "street.z": { "value": 0, "unit": "m", "src": "builder's first value" },
+    "street.frankPatrolA": { "value": -8, "unit": "m", "src": "builder's first value" },
+    "street.frankPatrolB": { "value": 8, "unit": "m", "src": "builder's first value" },
+    "street.carX": { "value": 4.1, "unit": "m", "src": "builder's first value" },
+    "street.carZ": { "value": 37.4, "unit": "m", "src": "builder's first value" },
+    "street.walkerWaypointsMin": { "value": 2, "unit": "count", "src": "builder's first value" },
+    "street.walkerWaypointsMax": { "value": 3, "unit": "count", "src": "builder's first value" }
+  }
+}

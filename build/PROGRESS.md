@@ -10,3 +10,4 @@ Built the game from nothing (src/, data/, the game's own build files) around the
 - presentation (src/render/render.js, src/ui.js, src/audio.js): a top-down street view and the FAULTS panel;
 - build.mjs assembles DIST and stamps the git sha as the build id.
 Oracles O1 to O8 pass individually (O1 hash, O2 tick budget, O3 week same record, O4 game hour, O5 determinism lint, O6 faults on screen, O7 reload, O8 layers). Full suite twice pending at wrap-up.
+Numbers live in data (data/tune.json, data/town.json), each with its src; the numbers lint and dead rules read zero.

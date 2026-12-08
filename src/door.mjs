@@ -20,14 +20,16 @@ function timing(list) {
   return { medianMs: median(list), p99Ms: percentile(list, 0.99), p999Ms: percentile(list, 0.999), worstMs: list.length ? Math.max(...list) : 0 };
 }
 
-// Numbers from data/tune.json, flattened to key -> value (each number lives in
-// data with its src; the code only reads them).
+// Numbers from data/tune.json and data/town.json, flattened to key -> value
+// (each number lives in data with its src; the code only reads them).
 async function loadNumbers(state) {
   if (state.numbers) return state.numbers;
-  const res = await fetch('./data/tune.json');
-  const data = await res.json();
   const m = {};
-  for (const [key, n] of Object.entries(data.numbers)) m[key] = n.value;
+  for (const file of ['tune.json', 'town.json']) {
+    const res = await fetch('./data/' + file);
+    const data = await res.json();
+    for (const [key, n] of Object.entries(data.numbers)) m[key] = n.value;
+  }
   state.numbers = m;
   return m;
 }

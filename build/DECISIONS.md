@@ -26,3 +26,9 @@ Why: the monitor's people map must hold records and the crowd must move; no name
 What was silent: A1's town is small, so TECH-PLAN 5's job queue has no heavy call to spread.
 Choice: the hourly call runs whole in the tick where the hour turns; the 2 ms a frame allowance holds because the work is far under it.
 Why: the step block's finish ("the town step at most 2 ms a frame") is met by the measured town step; spreading nothing is the smallest reading. Test: A1 O2 (townWorst under 2 ms).
+
+## B-006 (2026-12-08T10:55, A1, rows street.* in data/town.json)
+What was silent: the step block names no map for A1, so the street's shape has no source.
+Choice: a straight stand-in street (extent, the lead's patrol, the car's spot, the walkers' waypoint count), all builder's first values in data/town.json.
+Why: the fixed step needs somewhere to walk to prove "the world moves" and the position guard; the real map is a later step. Test: A1 O3 (the world moves), numbers lint (no number in code).
+
