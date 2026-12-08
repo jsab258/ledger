@@ -35,8 +35,11 @@ POCKET_PY = pathlib.Path("F:/LedgerTools/pocket-tts/env/Scripts/python.exe")
 MARK_PY = pathlib.Path("F:/LedgerTools/voice-env-export/Scripts/python.exe")
 SPEAK = ROOT / "tools" / "voice-live" / "speak_lines_pocket.py"
 MARK = ROOT / "tools" / "voice-live" / "watermark_wav.py"
-CAST = {"ron": "rocco", "sheila": "lena", "darren": "sam"}
-MAX_BYTES = 500 * 1024
+CAST = {"ron": "rocco", "sheila": "lena", "darren": "sam",            # the brief names speakers by character id (8 Dec)
+        "ron_kirby": "rocco", "sheila_dunn": "lena", "darren_milner": "sam"}
+PROMPTS = ROOT / "game-design" / "pocket-voices"                       # Darren's Pocket recast (VCTK p286, 26 Oct)
+RATE, LOW_RATE, EDGE_S = 24000, 16000, 0.25                           # build/pc/README.md: 24 kHz, 16 kHz when over 500 KB
+MAX_BYTES = 500_000                                  # the size guard's media/pc/ limit (git-size-guard.py)
 FLOOR_DB = -45.0
 
 
@@ -51,6 +54,11 @@ def remote_json(branch, path):
     git("fetch", "-q", "origin", branch, check=False)
     r = subprocess.run(["git", "show", "origin/%s:%s" % (branch, path)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def done_ids(manifest):
+    m = manifest or {}
+    return {r["id"] for r in (m.get("files") or m.get("items") or [])}
 
 
 def rms_db(wav):
@@ -78,9 +86,28 @@ def check_item(item, wav, mark):
         faults.append("RMS %.1f dBFS, under %.0f" % (level, FLOOR_DB))
     if not mark or mark.get("marked", 0) < 0.5:
         faults.append("watermark does not read back")
-    row = {"id": item["id"], "path": item["path"], "seconds": secs, "bytes": size,
+    row = {"id": item["id"], "path": item["path"], "bytes": size, "length_s": secs,
            "sha256": hashlib.sha256(wav.read_bytes()).hexdigest(), "watermark": (mark or {}).get("marked"), "rms_db": level}
     return row, faults
+
+
+def shape(src, dst):
+    """build/pc/README.md 3-4: mono, silence at each end trimmed to about a quarter second, 24 kHz, or 16 kHz when
+    16-bit at 24 kHz would reach 500 KB; written as float, the watermark step writes the 16-bit file."""
+    import numpy as np
+    import soundfile as sf
+    data, sr = sf.read(str(src), dtype="float32")
+    if data.ndim > 1:
+        data = data.mean(axis=1)
+    loud = np.flatnonzero(np.abs(data) > max(1e-4, float(np.abs(data).max()) * 0.02))
+    if len(loud):
+        pad = int(EDGE_S * sr)
+        data = data[max(0, loud[0] - pad):loud[-1] + pad]
+    rate = RATE if len(data) / sr * RATE * 2 + 44 < MAX_BYTES else LOW_RATE
+    if rate != sr:
+        t = np.arange(int(len(data) * rate / sr)) * (sr / rate)
+        data = np.interp(t, np.arange(len(data)), data).astype("float32")
+    sf.write(str(dst), data, rate, subtype="FLOAT")
 
 
 def make_voices(items, out):
@@ -90,13 +117,15 @@ def make_voices(items, out):
         d = out / job["id"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "jobs.json").write_text(json.dumps([{"who": job["who"], "lines": job["lines"]}]), encoding="utf-8")
-        r = subprocess.run([str(POCKET_PY), str(SPEAK), str(d / "jobs.json")], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run([str(POCKET_PY), str(SPEAK), str(d / "jobs.json"), "--prompts", str(PROMPTS)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         wav = d / ("%s-1.wav" % job["who"])
         if r.returncode or not wav.exists():
             made[job["id"]] = (None, "Pocket failed: %s" % (r.stderr.strip().splitlines() or ["no output"])[-1][:200])
             continue
+        shaped = d / "shaped.wav"
+        shape(wav, shaped)
         marked = d / "marked.wav"
-        m = subprocess.run([str(MARK_PY), "-I", str(MARK), str(wav), str(marked)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        m = subprocess.run([str(MARK_PY), "-I", str(MARK), str(shaped), str(marked)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         line = [x for x in m.stdout.splitlines() if x.startswith("{")]
         made[job["id"]] = (marked if marked.exists() else None, json.loads(line[-1]) if line else None)
     return made
@@ -110,7 +139,7 @@ def run(args):
     if not brief:
         print("pcMedia brief=none outcome=WAIT (no build/pc/BRIEF.json on origin/pc-inbox yet)")
         return 0
-    done = {r["id"] for r in ((remote_json(branch, "build/pc/MANIFEST.json") or {}).get("items") or [])}
+    done = done_ids(remote_json(branch, "build/pc/MANIFEST.json"))
     stamp = datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S")
     out = WORK / stamp
     out.mkdir(parents=True, exist_ok=True)
@@ -129,13 +158,13 @@ def run(args):
         else:
             rows.append(row)
             staged.append((wav, item["path"]))
-    manifest = {"brief": brief.get("brief"), "made": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-                "items": rows, "owed": owed}
+    manifest = {"version": 1, "brief_version": brief.get("version"), "made": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                "by": "his PC (Pocket)", "files": rows, "held": owed}
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     pushed = "no"
     if rows and not dry:
         pushed = publish(branch, staged, manifest, out)
-    print("pcMedia brief=%s made=%d owed=%d pushed=%s work=%s" % (brief.get("brief"), len(rows), len(owed), pushed, out.as_posix()))
+    print("pcMedia brief=%s made=%d owed=%d pushed=%s work=%s" % (brief.get("version"), len(rows), len(owed), pushed, out.as_posix()))
     for o in owed:
         print("  owed %s: %s" % (o["id"], o["why"]))
     return 0 if not [o for o in owed if o["id"] in {v["id"] for v in voice}] else 1
@@ -157,15 +186,15 @@ def publish(branch, staged, manifest, out):
     if mpath.exists():
         old = json.loads(mpath.read_text(encoding="utf-8"))
     for wav, rel in staged:
-        dst = tree / "media" / "pc" / rel
+        dst = tree / rel if rel.startswith("media/pc/") else tree / "media" / "pc" / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(wav.read_bytes())
-    keep = [r for r in old.get("items", []) if r["id"] not in {x["id"] for x in manifest["items"]}]
-    merged = dict(manifest, items=keep + manifest["items"])
+    keep = [r for r in old.get("files", old.get("items", [])) if r["id"] not in {x["id"] for x in manifest["files"]}]
+    merged = dict(manifest, files=keep + manifest["files"])
     mpath.parent.mkdir(parents=True, exist_ok=True)
     mpath.write_text(json.dumps(merged, indent=1), encoding="utf-8")
     git("add", "media", "build", cwd=tree)
-    git("commit", "-q", "-m", "PC media for brief %s: %d made, %d owed" % (manifest["brief"], len(manifest["items"]), len(manifest["owed"])), cwd=tree)
+    git("commit", "-q", "-m", "PC media for brief %s: %d made, %d held" % (manifest["brief_version"], len(manifest["files"]), len(manifest["held"])), cwd=tree)
     git("push", "-q", "origin", "HEAD:refs/heads/" + branch, cwd=tree)
     head = git("rev-parse", "--short", "HEAD", cwd=tree).strip()
     git("worktree", "remove", "--force", str(tree), check=False)
@@ -178,11 +207,11 @@ def status():
     if not brief:
         print("pcMedia brief=none (no build/pc/BRIEF.json on origin/pc-inbox yet)")
         return 0
-    done = {r["id"] for r in ((remote_json("pc-results", "build/pc/MANIFEST.json") or {}).get("items") or [])}
+    done = done_ids(remote_json("pc-results", "build/pc/MANIFEST.json"))
     kinds = {}
     for i in brief["items"]:
         kinds.setdefault(i.get("kind"), [0, 0])[i["id"] in done] += 1
-    print("pcMedia brief=%s %s" % (brief.get("brief"), " ".join("%s=%d owed/%d made" % (k, v[0], v[1]) for k, v in kinds.items())))
+    print("pcMedia brief=%s %s" % (brief.get("version"), " ".join("%s=%d owed/%d made" % (k, v[0], v[1]) for k, v in kinds.items())))
     return 0
 
 

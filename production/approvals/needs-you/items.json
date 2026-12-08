@@ -640,6 +640,49 @@
      "Done (recommended)"
     ]
    ],
+   "state": "done",
+   "closed": "2026-12-08 08:32, done at the PC (08:30): the hourly task now carries its new text and runs at minutes 1, 16, 31 and 46; saved text checked identical to its source"
+  },
+  {
+   "id": "music-tool-signup-2026-12-08",
+   "added": "2026-12-08 08:14",
+   "tag": "ACTION",
+   "his_hands": true,
+   "only_you": "sign-in",
+   "tried": "Both sign-ups need your own account; the session may not sign in for you.",
+   "title": "Two free sign-ups for the radio's music tool",
+   "text": "Accept the music model's terms on Hugging Face and fill in Stability AI's free registration, both with your own account.",
+   "why": [
+    "The radio's music comes from Stable Audio Open, free for a game under US$1M revenue.",
+    "The download and its use in the game both need these two steps first."
+   ],
+   "steps": [
+    "Open the Hugging Face link below, signed in as yourself, and tap the button to agree and access the model",
+    "Open the Stability AI link below and fill in the free registration form",
+    "Tap Done below"
+   ],
+   "links": [
+    {
+     "label": "Hugging Face: Stable Audio Open 1.0",
+     "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0"
+    },
+    {
+     "label": "Stability AI: free registration",
+     "url": "https://stability.ai/community-license"
+    },
+    {
+     "label": "This page",
+     "url": "https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8"
+    }
+   ],
+   "blocks": "the one test piece of radio music (order item n07-5); nothing else waits",
+   "recommendation": "Do both when convenient (about 5 minutes).",
+   "options": [
+    [
+     "done",
+     "Done (recommended)"
+    ]
+   ],
    "state": "open"
   }
  ]

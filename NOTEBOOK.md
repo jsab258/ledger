@@ -3438,3 +3438,12 @@ Scan of commit messages on lane-2026-11 and wip since 23 Nov 18:00, and of the c
 - Cost: about 0.2 h.
 - Failed: a whole-frame sheet at 400 px cells could not read the prompt text (a full-width crop of one frame did); prompts sit mid-left, not top-left.
 - Evidence: production/research/feel-footage-2026-12/READINGS-FISTS.md; F:/LedgerTools/game-inputs/footage/UvXYFveO6cY/.
+
+### 2026-12-08 08:15, answering a remote brief's real format before the first push (ANY)
+- Made: the PC's answer to the cloud's first voice brief (343 lines): one route line pushed, one speaker's lines voiced, two held.
+- Method: before running a hand-off tool built against a self-written test brief, diff it against the real brief and its README field by field (speaker ids, path roots, manifest field names, audio format, which reference each speaker uses), fix every gap, dry-run one item, check the file's format, then push one item before the rest; hold whatever a standing rule still lacks an input for, and say why in the reply.
+- Tools: tools/pc_media.py (Pocket, the watermark step, git worktree on the results branch).
+- Target and check: build/pc/README.md (mono, 16-bit, 24 kHz or 16 kHz past 500 KB, ends trimmed, inside length_s); the route line came out 3.74 s, 180 KB, watermark 1.0.
+- Cost: about 0.2 h.
+- Failed: the tool built on 7 Dec against its own test brief would have held every line (speaker names ron/sheila/darren against ron_kirby/sheila_dunn/darren_milner), nested paths as media/pc/media/pc/, written the wrong manifest shape, and voiced Darren with his old cast clip instead of his recast reference; nothing checks the words by speech-to-text on this PC yet.
+- Evidence: tools/pc_media.py; pc-results bb507b3e3; F:/LedgerTools/game-inputs/pc-media/2026-12-08-080947/.

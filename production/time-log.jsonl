@@ -1239,3 +1239,23 @@
 {"event": "stop", "at": "2026-12-08T01:08:46", "note": ""}
 {"event": "start", "at": "2026-12-08T03:52:37", "task": "n07-5", "phase": "0", "kind": "production"}
 {"event": "stop", "at": "2026-12-08T04:25:22", "note": ""}
+{"event": "start", "at": "2026-12-08T04:38:15", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T04:38:43", "note": ""}
+{"event": "start", "at": "2026-12-08T05:07:52", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T05:09:00", "note": ""}
+{"event": "start", "at": "2026-12-08T05:38:43", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T05:38:55", "note": ""}
+{"event": "start", "at": "2026-12-08T05:52:56", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T05:53:48", "note": ""}
+{"event": "start", "at": "2026-12-08T06:08:06", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T06:08:24", "note": ""}
+{"event": "start", "at": "2026-12-08T06:22:26", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T06:22:45", "note": ""}
+{"event": "start", "at": "2026-12-08T06:38:20", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T06:38:48", "note": ""}
+{"event": "start", "at": "2026-12-08T07:23:31", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T07:24:14", "note": ""}
+{"event": "start", "at": "2026-12-08T08:07:58", "task": "n07-6", "phase": "0", "kind": "production"}
+{"event": "start", "at": "2026-12-08T08:10:57", "task": "n07-5", "phase": "0", "kind": "production"}
+{"event": "start", "at": "2026-12-08T08:12:54", "task": "n07-5", "phase": "0", "kind": "production"}
+{"event": "stop", "at": "2026-12-08T08:43:28", "note": ""}
