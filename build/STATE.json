@@ -57,7 +57,16 @@
     "checks": "1 guard clean (merge base 7b9c885e); 2 all eight oracles, O2 as amended, twice with the same record (O2 p999 3.0/2.2 then 3.5/2.4 ms, town worst 0.9 to 1.4 ms, first hourly call in every window; O3 digests de6def81faad and 90896fbcadf2); 3 none (two seeds); 4 nothing before A1; 5 door outputs valid (25,524 lines), monitors only the Ledger-line trace kind (until C4), dead rules 231 of the base 232 (until A2), determinism lint 0, FAULTS empty; 6 B-001 to B-046 all accepted, two carried (waiting inside 4 ms on his PC; saves made mid-scene to A6); 7 code homes for all 16 rows, migration test 23 cases, hand-off valid",
     "build": "05c48fb6de88",
     "amended_oracle": "O2 on the ruling in a1_carry, commit bb10d5f4"
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 1",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "the job queue is wired into the logic step but never fed (no add() anywhere), so the hourly town call, path planning and gossip run whole in one step; the bank's alpha is never read, so the renderer does not interpolate between steps"
+    }
+   ]
   },
   {
    "id": "A2",
@@ -1256,13 +1265,49 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-1244-review",
+   "role": "review",
+   "step": "review-1",
+   "start": "2026-12-08T12:44:18+01:00",
+   "end": "2026-12-08T12:47:09+01:00",
+   "minutes": 2.9,
+   "did": "review 1, code only (no story or lab green): five pieces by seed, four real, src/game/step.js thin; one finding against A1 (8.11.2: job queue never fed, no interpolation); record build/REVIEWS/review-1.json",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
- "reviews": [],
+ "reviews": [
+  {
+   "n": 1,
+   "at": "2026-12-08T12:46:50+01:00",
+   "by": "hb-20261208-1244-review",
+   "at_builder_minutes": 341,
+   "played": "none (no story or lab green yet): code only",
+   "code": "src/game/step.js thin; src/clock.js, src/game/time.js, src/drive.js, src/game/core.js real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A1",
+     "kind": "thin",
+     "row": "8.11.2",
+     "what": "the job queue is wired into the logic step but never fed (no add() anywhere), so the hourly town call, path planning and gossip run whole in one step; the bank's alpha is never read, so the renderer does not interpolate between steps",
+     "review": "build/REVIEWS/review-1.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-1.json"
+  }
+ ],
  "failure_events": [
   {
    "at": "2026-12-08T03:45:55+01:00",
    "what": "A1 attempt 1: verification not finished after three sessions (no ready-made start in verify sessions)"
+  },
+  {
+   "at": "2026-12-08T12:46:50+01:00",
+   "what": "review 1: one finding against A1 (8.11.2 thin: job queue never fed, no interpolation)"
   }
  ],
  "progress": [

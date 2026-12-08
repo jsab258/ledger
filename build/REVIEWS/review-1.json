@@ -1,0 +1,57 @@
+{
+  "n": 1,
+  "run": "hb-20261208-1244-review",
+  "by": "Claude Opus 5.5",
+  "at": "2026-12-08T13:05:00+01:00",
+  "head": "stage-1-build at the A1 green commit ece63f88852a123e2b32d12c66a1135259d68dbb",
+  "at_builder_minutes": 341,
+  "green_so_far": ["A1"],
+  "played": [],
+  "played_note": "No story or lab is green yet (A1 proves no story), so this review read code only, as STAGE-1-PROMPT heading 7 and the brief say. No browser was started and no keyframe taken; the keyframe capture is itself still due before A2.",
+  "keyframes": [],
+  "code_seed": "2355827708 (the first 8 hex digits of sha256 of the run id), Python random.sample of 5 from the 13 pieces A1's builder wrote or changed after its first checkpoint: src/door.js, src/game/step.js, src/clock.js, src/save_convert.js with src/people_save.js, src/game/town.js, src/game/core.js, src/audio.js, src/drive.js, src/saving.js, src/main.js (launch and frame loop), src/ui.js (FAULTS on screen), build.mjs, src/game/time.js",
+  "code": [
+    {
+      "piece": "src/game/step.js",
+      "rows": "8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 TP-06.6",
+      "call": "thin",
+      "why": "The accumulator (createBank), the speed-up cap (worldStepsFor), the tick log with its trace of spikes, and the budget rows are real: main.js's frame loop banks real time and spends it in whole steps through LEDGER.step, at most the data row's steps a frame, and perf() reads the rows against their own data rows. Two parts of 8.11.2 are built but never used. The job queue (createJobQueue) is made in main.js and its due(), work() and close() are called every step, but nothing anywhere calls add(): no job is ever queued, so the town's hourly call, path planning and gossip, which 8.11.2 and TECH-PLAN 5 say are spread over frames at 2 ms a frame, all still run whole inside the logic step (game/town.js sync() and clock.js simStep's gossipTick). And the bank's alpha, which the file says the renderer uses to place each figure between its last two step positions, is read nowhere; render/sync.js has no interpolation. The budget is met today without them, but the code claims a mechanism it does not run."
+    },
+    {
+      "piece": "src/clock.js (simStep and the skip)",
+      "rows": "L5 8.11.2",
+      "call": "real",
+      "why": "The game minute is taken from the one stepped clock each step and the clock is reset from G.t when a load or new week moved the minute; the periodic gossip and fading passes are counted off clock marks crossed (crossed()), never off a sum kept beside the clock, so the same seed gives the same week. Weather draws go through util.js rnd and pick, whose source main.js sets to the run's seeded world stream. The laps for the trace are handed in by the shell and no outcome reads them. The HIDING guard keeps Frank from being left away after nested skips."
+    },
+    {
+      "piece": "src/game/time.js (A1 edits)",
+      "rows": "L5 7.13 CLK-06 9.13.1",
+      "call": "real",
+      "why": "The save now carries the run's seed with the tick and each named stream's draw count; restoreClock re-forks each stream and runs off its draws, so a reload never rerolls, and a save made under another seed restores its tick with every stream at its start rather than a meaningless draw count. Dead helpers (stepClock, minuteOfTick) were removed. Running off draws is linear in the draw count, acceptable at stage 1's week length."
+    },
+    {
+      "piece": "src/drive.js (A1 edits)",
+      "rows": "8.11.1 TP-06.2 TP-05 L5",
+      "call": "real",
+      "why": "A car's body is built ahead of need outside the logic step (makeSpareBodies, called and timed by the shell after each step) and a spawn takes the ready body, falling back to building it in the step only if none is ready; the body carries no world state beyond its kind's size, so the street is the same either way. trafficState and restoreTraffic save and restore every moving car and bus as plain data with its route and the kind, colour and blind needed to rebuild its body, and a version 4 save gets an empty street with the first timers."
+    },
+    {
+      "piece": "src/game/core.js (A1 edits)",
+      "rows": "TP-01 9.13.3",
+      "call": "real",
+      "why": "Each system's minute, hourly and daily pass is timed one system at a time with the stopwatch the shell hands in, so a slow step can name the pass that caused it; the every-step pass is timed only when a probe switches it on, and the times go to the trace only. A fault hook lets the older files put a fault into FAULTS, once each and capped, so faults reach the screen."
+    }
+  ],
+  "findings": [
+    {
+      "n": 1,
+      "step": "A1",
+      "kind": "thin",
+      "piece": "src/game/step.js with src/main.js",
+      "row": "8.11.2",
+      "what": "The job queue is wired into the logic step but never fed: no caller of add() exists, so the town's hourly call, path planning for more than 3 people and gossip run whole inside one logic step instead of being spread over frames at 2 ms a frame. The accumulator's alpha is never read, so the renderer does not place figures between their last two step positions as 8.11.2 says.",
+      "reproduce": "grep the build for JOBS.add or any add({ on the queue made by createJobQueue: none. grep for .alpha on the bank: none. An oracle could count the queue's jobs over a game hour that includes the hourly town call (expect at least one queued and applied at its due step) and check a drawn figure's position between two steps lies between its two step positions."
+    }
+  ],
+  "other_notes": "The harness_due item on control by input, real frames and launch on load (from the shadow build) is a verifier's piece; from reading only, this build's frame loop does step the game through LEDGER.step from banked real time and its boot runs on page load. That is a reading, not a proof."
+}
