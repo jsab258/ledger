@@ -55,7 +55,7 @@ function readingHTML() {
 
 register({
   id: 'ledgerx',
-  fresh: () => ({ signs: [], letters: [], watchT: -1e9, bellHour: -1, hints: {} }),
+  fresh: () => ({ signs: [], letters: [], hints: {} }),
   loaded() {
     ui.hooks.close = () => closePanel(); // a panel's own button to put it away
   },
@@ -64,12 +64,10 @@ register({
     if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.settings.soundShown && G.tom.space === 'street') tell(`[the chapel bell: ${hourWords(h)}]`, '');
     // heard in the mix, by its strokes, wherever he is in the Hook (louder near the chapel)
     if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.hooks.sfx) G.hooks.sfx('bell:' + (h % 12 || 12), G.tom.space === 'street' ? 0.5 : 0.2);
-    X('ledgerx').bellHour = h;
   },
   key(code) {
     if (code === 'KeyN') {
       // the watch: a glance at his wrist, the hour for two seconds, no screen clock (ER-TIME-01)
-      X('ledgerx').watchT = G.played;
       showWatch(hourNow(), `${hourWords(hourNow())}, ${DAYS[dayNow() % 7]}`, T.watchShowsRealSeconds);
       if (G.hooks.sfx) G.hooks.sfx('cloth', 0.05);
       return true;

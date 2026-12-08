@@ -2,7 +2,7 @@
 // 2.15.3): the chalkboard in the office with a line for each car and driver; a car bought from a man selling one;
 // a driver hired; ranks won by being there; accounts; one other firm on the ranks. Run on the board and through
 // people, never a screen of numbers. Rules: pieces/rise.js.
-import { register, X, write, tell, hourNow, dayNow, P_, emit, on, PLACES } from './core.js';
+import { register, X, write, tell, hourNow, dayNow, P_, on, PLACES } from './core.js';
 import { G } from '../state.js';
 import { hyp, esc, quid } from '../util.js';
 import { act } from '../events.js';
@@ -37,7 +37,6 @@ function boardHTML() {
 }
 async function board() {
   const x = X('firm');
-  x.boardOpens++;
   const idle = x.f.cars.filter((c) => c.driver);
   const i = await scene(() => choose('', 'The chalkboard: a line for each car and driver, and the week\'s fares.', ['Read it.', 'Put a car on a rank.', 'Hire a driver for a car without one.', 'Leave it to Pauline.']));
   if (i === 0) return panel(boardHTML(), 'board');
@@ -73,7 +72,6 @@ async function buyCar() {
   const r = apply({ what: 'buy car', seller: 'the man at the lot on the north road' });
   act('bought_car', { silent: true, told: ['sheila', 'pauline'] });
   write(`Bought a car for the firm at the lot on the north road: ${quid(cost)}. It is on the board, without a driver.`, { kind: 'money', how: 'Did it' });
-  emit('firm.car', { cars: r.firm.cars.length });
 }
 // An account adds fares to the book (the cold-store shift contract first).
 async function account() {
@@ -87,12 +85,11 @@ async function account() {
   if (i !== 0) return;
   apply({ what: 'account', name: next });
   write(`Mickey's has ${next} now. It earns, and it explains money.`, { who: 'susan', how: 'Agreed it' });
-  emit('firm.account', { name: next });
 }
 
 register({
   id: 'firm',
-  fresh: () => ({ f: F.firmFresh(), boardOpens: 0, otherFirmOnRank: true, wonSaid: {} }),
+  fresh: () => ({ f: F.firmFresh(), otherFirmOnRank: true}),
   loaded() {
     sync();
   },
@@ -108,9 +105,8 @@ register({
         write(`The firm holds ${R.ranks[r].name} now: a car of his has been there every day.`, { how: 'Pauline says' });
         if (r === 'north') x.otherFirmOnRank = false;
       }
-    x.f.cars.forEach((c, i) => {
-      if (drivers[i] && !c.driver) write(`${DRIVER[drivers[i]] || drivers[i]} has stopped driving for him: unpaid.`, { how: 'Sheila says' });
-    });
+    // a driver the day's money did not pay has stopped (the day's rule took him off his car): the book says who
+    for (const [i, c] of x.f.cars.entries()) if (drivers[i] && !c.driver) write(`${DRIVER[drivers[i]] || drivers[i]} has stopped driving for him: unpaid.`, { how: 'Sheila says' });
     // an account's fares go into the book each day
     const fr = F.firmFares(x.f, G.x.econ.fareShare);
     if (fr.accountFares) {

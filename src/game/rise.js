@@ -1,7 +1,7 @@
 // LEDGER, the whole game: the system "rise". He rises in position, never in numbers (DESIGN 14; parts 2.12.1 to
 // 2.12.5, 7.7): money, crew, property, clothes, access. Four rungs; the name each person uses; greetings by regard;
 // an office that changes; doors that open on soft keys. No rung, standing or heat is ever on screen.
-import { register, X, write, tell, hourNow, dayNow, here, P_, emit, on } from './core.js';
+import { register, X, write, tell, hourNow, dayNow, here, P_, on } from './core.js';
 import { G } from '../state.js';
 import { RULES } from '../rules.js';
 import { PIECE as RISE } from './pieces/rise.js';
@@ -25,9 +25,7 @@ function climb() {
   const now = R.reached(x.rung, r.rung);
   if (now === x.rung) return;
   x.rung = now;
-  x.reachedT[now] = Math.round(G.t);
   write(`The firm is not what it was a month ago: ${T.rungs[now].name}. What opens: ${T.rungs[now].opens.join('; ')}.`, { key: 'rung:' + now, how: 'His own reading' });
-  emit('rise.rung', { rung: now });
 }
 // Each step up the name ladder is heard within a game day of being reached (ER-RISE-02).
 function hearName() {
@@ -62,7 +60,6 @@ export function takeFront(id, how) {
   x.fronts.push(id);
   G.x.econ.fronts = x.fronts.length;
   write(`A share of ${F.name} is his now, got by ${how}. It is run by its own keeper, who answers to him.`, { how: 'Agreed it', key: 'front:' + id });
-  emit('rise.front', { id });
   return true;
 }
 function weekly() {
@@ -73,7 +70,6 @@ function weekly() {
     G.money.dirty += r.pence;
     G.money.earnedDirty += r.pence;
     G.hooks.flow('world', 'tin', r.pence, 'the share from ' + T.fronts[id].name);
-    x.frontLog.push({ id, through: r.through, pence: r.pence, trouble: r.trouble, t: Math.round(G.t) });
     const who = P_(r.through);
     write(`${who && !who.anon ? who.def.name : 'The keeper'} brought the week's share from ${T.fronts[id].name}${r.trouble ? ', and says ' + r.trouble.what : ''}.`, { how: 'Brought to him', kind: 'money' });
   }
@@ -86,7 +82,7 @@ function weekly() {
 
 register({
   id: 'rise',
-  fresh: () => ({ rung: 1, reachedT: { 1: 0 }, heard: {}, calledBy: {}, fronts: [], rounds: [], frontLog: [], nightDesk: false, greeted: {} }),
+  fresh: () => ({ rung: 1, heard: {}, calledBy: {}, fronts: [], rounds: [], nightDesk: false, greeted: {} }),
   minute(m) {
     if (m % 10 === 0) hearName();
     // greetings by regard: said or done as he passes, at most now and then, and remembered a day (ER-TALK-02)

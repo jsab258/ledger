@@ -1,5 +1,6 @@
 // Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 9.13.3 (the shell: the fixed step and its stopwatch, TP-01's trace of
-// spikes by the part of the step that took the time, TP-06.1's frame log read by the frame loop, FAULTS on screen).
+// spikes by the part of the step that took the time, TP-06.1's frame log read by the frame loop, FAULTS on screen;
+// TP-02.4 for A2: the readers that only show a system's event, kept out of src/game/).
 // LEDGER: a week on Quay Street. Boot, the frame loop, menus.
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
@@ -11,7 +12,8 @@ import { townStopwatch, townSpentMs, townReady } from './game/town.js';
 import { R } from './util.js';
 import { showFaults } from './ui.js';
 import { gameStep, gameLoaded, gameHook } from './game/index.js';
-import { passStopwatch, slowestPass, everyStepPassTimed } from './game/core.js';
+import { passStopwatch, slowestPass, everyStepPassTimed, on, tell } from './game/core.js';
+import { soundShown } from './game/feel.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
@@ -101,6 +103,18 @@ import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
 import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds } from './audio.js';
 import { initSave, saveNow, findSave, restore, saveWhere } from './saving.js';
+
+// What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
+// nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
+// Sounds shown in words (the assist, A6), for the loud things he does himself and the quiet of a street that has noticed.
+on('crime.damage', () => soundShown('glass breaking'));
+on('crime.bark', () => soundShown('a dog barking'));
+on('crime.entered', (e) => e.how === 'force' && soundShown('a door forced'));
+// Act II: the first recruit. From now he has people to send: he is told how, once.
+on('acts.beat', ({ id }) => {
+  if (id !== 'firstRecruit') return;
+  tell('He has people now. The digits give an order to whoever is with him or nearest: 1 with me, 2 wait here, 3 watch that, 4 fetch him, 5 take this there, 6 drive, 7 lean on him.', '', 10);
+});
 
 let scene,
   camera,

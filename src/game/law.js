@@ -39,7 +39,6 @@ function custody(a, ran, E) {
     x.charges.push({ offence, t: Math.round(G.t), e: E ? E.id : null });
     ellisEvent('charge');
   }
-  x.arrests.push({ offence, hours, ends: c.ends, t: Math.round(G.t) });
   if (E) x.takenFor[E.id] = 1;
   emit('law.arrested', { offence, hours, ends: c.ends });
   return { hours, ends: c.ends === 'cautioned' ? 'A caution, and the door.' : c.ends === 'charged, bail' ? 'Charged, and bailed to come back.' : 'Charged. It is written down now, and it stays written.' };
@@ -167,7 +166,6 @@ async function challenge(P, cause, items) {
   // he calls out first, always: heard and shown before anything is put to him
   sub(cause.backAtTheSpot ? '"You. Stop there."' : '"You, there. Hold on a minute."', 'The constable', 'face', 3);
   if (G.hooks.sfx) G.hooks.sfx('shout', 0.6);
-  x.calledOutPlayed = G.played;
   await new Promise((res) => after(T.callsOutBeforeHeActsRealSeconds, res));
   const weak = !cause.weaponShown && !cause.bloodied && !items.some((i) => i.unlawful) && !t.carry;
   const bought = x.bought.harker && x.bought.harker.paid;
@@ -221,7 +219,6 @@ function chaseStep(dt) {
   const r = EYES.fns.chase({ metres: seeable ? d : 99, unseenSeconds: c.unseen, seconds: c.seconds });
   if (r.st === 'on') return;
   S.chase = null;
-  x.chases.push({ st: r.st, seconds: Math.round(c.seconds), t: Math.round(G.t) });
   if (r.st === 'caught') {
     const items = carried();
     for (const i of items.filter((q) => q.unlawful)) drop(i.id);
@@ -251,7 +248,6 @@ function afterDeed(E, body) {
   // one officer: a graver deed, or the first, has him
   if (!x.spot || (r.tape && !x.spot.tape)) x.spot = { x: E.x, z: E.z, e: E.id, st: 'sent', arriveByT: G.t + r.withinGameMinutes, staysUntilT: null, tape: r.tape, torch: r.torchAtNight, seen: false };
   if (r.ellisNextMorning) x.ellisDue = { t: (dayNow() + 1) * 1440 + T.ellisNextMorningAtHour * 60, what: 'body' };
-  logLine('An officer is sent to the spot: ' + KINDS[E.kind].truth(E), 'police');
 }
 function spotStep() {
   const x = X('law'),
@@ -270,6 +266,8 @@ function spotStep() {
     goToPoint(P, sp.x, sp.z, sp.speed);
     sp.st = 'going';
     S.beat = null;
+    // the log says so when he sets off, not when the deed is reported
+    if (G.ev[sp.e]) logLine('An officer is sent to the spot: ' + KINDS[G.ev[sp.e].kind].truth(G.ev[sp.e]), 'police');
   } else if (sp.st === 'going') {
     if (!P.route && d > 3) goToPoint(P, sp.x, sp.z, sp.speed || T.officerToTheSpotMetresPerSecond);
     if (d <= 3 || (G.t >= sp.arriveByT && tomFar)) {
@@ -346,7 +344,6 @@ async function trafficStop(why) {
   const i = await scene(() => choose('', 'A blue light in the mirror, and two tones of the horn. The patrol car wants him to pull over.', ['Pull over.', 'Put his foot down.']));
   if (i === 0) {
     G.car.v = 0;
-    x.plateNoted = true;
     act('stopped_car', {});
     const bought = x.bought.harker && x.bought.harker.paid;
     await scene(() => say('PC Harker', bought ? 'Mr Nowak. Mind how you go. I never saw you.' : `${why === 'hit' ? 'You have knocked somebody down.' : 'That is no way to drive a hire car.'} I have your plate. Consider yourself cautioned.`));
@@ -361,8 +358,7 @@ async function trafficStop(why) {
 function carChaseStep(dt) {
   const c = S.carChase;
   if (!c) return;
-  const [tx, tz] = tomXZ(),
-    x = X('law');
+  const [tx, tz] = tomXZ();
   c.seconds += dt;
   c.trail.push([tx, tz]);
   // the patrol car follows his trail a little way behind: break its line of sight and it loses him
@@ -380,7 +376,6 @@ function carChaseStep(dt) {
   if (c.slow >= T.carChaseCaughtAfterRealSeconds && los) st = 'caught';
   if (st === 'on') return;
   S.carChase = null;
-  x.carChases.push({ st, seconds: Math.round(c.seconds), t: Math.round(G.t) });
   if (st === 'caught') {
     G.car.v = 0;
     G.story.arrest = { e: null, violent: false, offence: 'damage', due: G.t, by: [], ran: true };
@@ -388,7 +383,6 @@ function carChaseStep(dt) {
   } else {
     tell('The blue light is gone from the mirror. They have the plate, all the same.', '');
     write('Would not stop for the patrol car, and lost it. They have the cab now, if not the driver.', { how: 'Did it' });
-    x.plateNoted = true;
     ellisEvent('talk');
   }
 }
@@ -402,13 +396,6 @@ export function buy(id) {
   act('paid_officer', { name: m.name, silent: true });
   write(`${m.name} took ${quid(m.pricePence)}. He ${m.limit}, and nothing more.`, { how: 'Did it' });
   return true;
-}
-export function useBought(id, ask, colleagueSaw) {
-  const x = X('law'),
-    b = x.bought[id] || {};
-  const r = L.boughtMan(id, ask, { paid: b.paid, used: b.used, colleagueSaw });
-  if (r.does) b.used = (b.used || 0) + 1;
-  return r;
 }
 // ---- the office searched (A13): once, with notice the evening before ----
 function officeSearchStep() {
@@ -432,7 +419,7 @@ function officeSearchStep() {
 
 register({
   id: 'law',
-  fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, arrests: [], takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -1e9, challenges: [], chases: [], stops: [], carChases: [], stoppedT: -1e9, plateNoted: false, manhuntArrest: false, oneCase: false }),
+  fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -1e9, challenges: [], stops: [], stoppedT: -1e9, manhuntArrest: false, oneCase: false }),
   loaded() {
     G.hooks.custody = custody;
     S.beat = S.chase = S.carChase = null;
@@ -474,7 +461,6 @@ register({
     ellisEvent,
     custody: (offence, o) => L.custody(offence, o),
     buy,
-    useBought,
     patrolAt,
     patrolSees,
     trafficStop,
@@ -486,9 +472,7 @@ register({
   },
 });
 // every seen crime counts toward a street on edge; a reported one brings an officer to its spot
-on('act', (E) => {
-  const k = KINDS[E.kind];
-  if (!k || k.crime < 1) return;
+on('act.crime', (E) => {
   X('law').deeds.push({ street: /Quay Street/.test(E.zone) ? 'Quay Street' : E.zone, seen: (E.wit || []).length > 0 || (E.party || []).length > 0, t: G.t, e: E.id });
   if (X('law').deeds.length > 60) X('law').deeds.shift();
 });
@@ -499,10 +483,11 @@ on('walks.told', ({ e, aftermath }) => {
   afterDeed(E, E.kind === 'kill');
   if (E.kind === 'kill' && !aftermath) ellisEvent('witnessed killing');
 });
-on('town.hour', (h) => {
+// the real town's hour says DS Ellis comes, or that he is taken (game/town.js)
+on('town.ellis', (h) => ellisEvent(h.ellis === 'talk' ? 'talk' : 'detective crime reported'));
+on('town.taken', (h) => {
   const x = X('law');
-  if (h.ellis) ellisEvent(h.ellis === 'talk' ? 'talk' : 'detective crime reported');
-  if (h.taken && !G.story.arrest) {
+  if (!G.story.arrest) {
     // the real town's ten o'clock: he is taken for the damage. The prototype plays the scene; the hours are the offence's.
     const d = (G.x.town.deeds.find((q) => q.deed) || {}).e;
     if (!(d && x.takenFor[d]) && d && (G.ev[d].stmt || []).length) G.story.arrest = { e: d || null, violent: false, offence: 'damage', due: G.t, by: G.x.town.went.map((w) => w.who), town: h.taken };

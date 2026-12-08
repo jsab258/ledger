@@ -1,9 +1,12 @@
+// Builds: TP-02.4 (the act hook: each act goes out under the families its kind belongs to, act.crime, act.killing,
+// act.damage and act.menace; the real town's hour as town.found, town.went, town.ellis and town.taken; A2).
 // LEDGER, the whole game: the system "town". THE BRIDGE TO THE GAME'S REAL TOWN CODE (way A, his decision):
 // the game's own C++ town rules, compiled for the browser (tools/lane/one-sim), run inside this page. This file
 // holds no town rule. It hands the town the clock each step, tells it what he was seen doing, and hands back
 // what each hour did. What changed for the player is in production/lane/ONE-SHOT-SIM-DIFFERENCES.md.
 //
-//   every step        town.tick(G.t, area): the hours that began come back and are given out as 'town.hour'
+//   every step        town.tick(G.t, area): the hours that began come back; their news is given out as 'town.found',
+//                     'town.went', 'town.ellis' and 'town.taken'
 //   a sighting        seeing.js witness() -> G.hooks.sighted: one call a witness, at the rung his memory supports
 //   damage            the week's one deed (the first act of a kind marked damage), with everyone who saw it
 //   what people know  the nine people of both casts are told by the real town's talk, never by gossip.js
@@ -44,7 +47,6 @@ const S = { town: null, opening: null, queue: [], fault: null, gen: 0, lost: nul
 const X = () => G.x.town;
 
 export const townReady = () => S.opening || Promise.resolve(!!S.town);
-export const townOpen = () => !!S.town;
 export const inRealCast = (id) => !!PROTOTYPE_TO_CAST[id];
 export { NightAnswer, WeekAnswer };
 
@@ -132,11 +134,9 @@ function hour(h) {
   }
   if (h.ellis) x.ellis = { why: h.ellis, t: h.minute, shown: false };
   if (h.taken) x.taken = { how: h.taken, t: h.minute, until: h.heldUntil, shown: false };
-  x.asks = h.asks;
-  x.tea = h.tea;
-  x.stories = h.stories;
-  x.last = { day: h.day, hour: h.hour, ellisFirst: h.ellisFirst, takenFirst: h.takenFirst };
-  emit('town.hour', h);
+  // the hour's news for the rest of the game, each under its own name (A2, B-055): DS Ellis comes, or he is taken
+  if (h.ellis) emit('town.ellis', h);
+  if (h.taken) emit('town.taken', h);
   told();
 }
 // What the real town's talk has passed to the people of both casts becomes their memory here: a telling, from whom,
@@ -177,9 +177,19 @@ function sighted(P, E, r) {
   run((town) => town.saw(what));
 }
 // An act is over: if it damaged a thing, it is the week's deed (the first), with everyone who saw it done.
-function acted(E) {
+// An act of his goes out under the families its kind belongs to (KINDS: crime, damage, how it reads), so that each
+// system hears only the acts it acts on, never every act to throw most away (TECH-PLAN 2 layer 4; A2, B-047): a crime,
+// a killing, damage, menace. The rivals hear nothing from here: they read what their own people saw (game/rivals.js).
+function actHeard(E) {
   const k = KINDS[E.kind];
-  if (!k.damage) return;
+  if (!k) return;
+  if (k.crime >= 1) emit('act.crime', E);
+  if (k.crime >= T.killingFromCrimeLevel) emit('act.killing', E);
+  if (k.damage) emit('act.damage', E);
+  if (k.val < 0) emit('act.menace', E);
+}
+// damage by hand: the deed the real town's week follows
+function acted(E) {
   const x = X();
   // a passer-by of the crowd is nobody of the cast: the town is told only of people it can name (they are dropped by the bridge too)
   const wit = (E.wit || []).filter((id) => G.people[id] && !G.people[id].anon).map((id) => ({ id, rung: rungOf(G.people[id].mind.by[E.id] || { who: 'man' }) }));
@@ -198,13 +208,13 @@ function acted(E) {
 
 register({
   id: 'town',
-  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, asks: null, tea: null, stories: 0, last: null, deeds: [], chains: [], refused: [], answered: {} }),
+  fresh: () => ({ saved: null, fed: {}, went: [], ellis: null, taken: null, deeds: [], chains: [], refused: [], answered: {} }),
   loaded(x) {
     const gen = ++S.gen;
     S.queue = [];
     S.lost = null;
     G.hooks.sighted = sighted;
-    G.hooks.acted = (E) => emit('act', E); // every system may hear of an act: on('act', fn)
+    G.hooks.acted = actHeard; // every system hears the acts it acts on, by family (act.crime and the others below)
     G.hooks.townPair = (A, B) => inRealCast(A.id) && inRealCast(B.id); // gossip.js leaves these to the real town
     G.hooks.townEllis = () => (S.town || S.opening ? !!(x.ellis && !x.ellis.shown && G.t - x.ellis.t < T.ellisComesWithinGameHoursOfTheTownSayingSo * 60) : null);
     G.hooks.townEllisShown = () => x.ellis && (x.ellis.shown = true);
@@ -265,12 +275,9 @@ export function townAnswerAsk(askDay, answer) {
   x.answered['ask' + askDay] = answer;
   run((town) => town.answerAsk(askDay, answer, G.t));
 }
-export function townTeaMinute() {
-  run((town) => town.teaMinute(G.t));
-}
 export function townWeekGive(answer) {
   run((town) => {
     if (town.weekAsksNow(G.t) && town.weekAsk(G.t)) town.weekGive(answer, G.t);
   });
 }
-on('act', acted);
+on('act.damage', acted);

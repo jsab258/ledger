@@ -1,5 +1,7 @@
 // The numbers of the system "town": plain data, imports nothing. Units in the names, as rules.js.
 export const TUNE = {
+  // the act hook's killing family: the crime level of a killing (kinds.js: 0 none, 1 minor, 2 violence, 3 killing; A2, B-050)
+  killingFromCrimeLevel: 3,
   // how the prototype's memory of a sighting reads as the real town's rung (BRIDGE.md, "the bridge's reading")
   faceRungAboveFaceScore: 0.2,
   rungRecognised: 4,

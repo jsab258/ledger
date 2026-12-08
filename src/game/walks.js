@@ -91,7 +91,6 @@ function setOff(w) {
   P.hold = true;
   P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z); // a look at him first
   logLine(P.def.name + ' set off for the phone box about: ' + KINDS[E.kind].truth(E), 'police');
-  emit('walks.setoff', { who: P.id, e: E.id });
 }
 function seenGoing(w, P) {
   if (w.seenGoing || !(tomNotices(P) || inView(P))) return;
@@ -102,15 +101,13 @@ function seenGoing(w, P) {
 }
 function told(w) {
   const P = G.people[w.who],
-    E = G.ev[w.e],
-    x = X('walks');
+    E = G.ev[w.e];
   w.st = 'told';
   w.toldT = Math.round(G.t);
   spare(P);
   P.mind.stmtGiven = 1;
   // ER-POL-01: no arrest without a named statement, and never twice for one deed
   const may = LAW.fns.mayArrest({ takenFor: !!(G.x.law && G.x.law.takenFor[E.id]), officerSaw: false, statements: [{ namesHim: !w.aftermath && attached(P.mind.by[E.id] || {}), signed: true }] });
-  x.statements.push({ who: P.id, e: E.id, t: w.toldT, arrest: may.may, why: may.why });
   if (may.may) statementMade(E, P.id);
   if (w.seenGoing) write(`${tomName(P)} made the call. It is on record now: ${KINDS[E.kind].mine(E).toLowerCase()}.`, { key: 'walktold' + w.n, who: P.id, how: 'Saw it himself', ev: E.id });
   emit('walks.told', { who: P.id, e: E.id, arrest: may.may, aftermath: !!w.aftermath });
@@ -168,7 +165,7 @@ async function reach(w) {
 
 register({
   id: 'walks',
-  fresh: () => ({ n: 1, walks: [], statements: [], reached: [] }),
+  fresh: () => ({ n: 1, walks: [], reached: [] }),
   loaded() {
     G.hooks.morningWalk = (E, ids) => {
       E.stmt = [];
@@ -221,9 +218,8 @@ register({
   },
 });
 // every plainly seen crime: whoever means to tell sets off, after a moment in which he can see them make their mind up
-on('act', (E) => {
-  const k = KINDS[E.kind];
-  if (!k || k.crime < 1 || E.stmt !== undefined) return;
+on('act.crime', (E) => {
+  if (E.stmt !== undefined) return;
   const ids = [...new Set([...(E.wit || []), ...(E.party || [])])].filter((id) => G.people[id] && !G.people[id].anon && wouldTell(G.people[id], E));
   if (!ids.length) return; // nobody means to tell now; somebody who places him later goes in the morning (police.js nightly)
   E.stmt = [];

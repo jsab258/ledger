@@ -1,3 +1,4 @@
+// Builds: TP-02.2 (layer 2: a pure rule piece; every function is called by game code and every field it returns is read; A2).
 // RULE PIECE: the story's spine (DESIGN 16, A7). Pure. Unreal ports it and passes test/cases/story.json.
 // Act II's beats fire on states, never on days. Act III is one deciding step each morning, graded by what the
 // books hold. The endings are states, never picked from a list; every cost that decides the ending shows its
@@ -18,19 +19,17 @@ function beats(s, fired) {
   });
   return A.beats.filter((b) => !fired.includes(b.id) && holds(b.when)).map((b) => ({ id: b.id, says: b.says }));
 }
-// No dead weeks (7.4): a week of Act II with no beat, no rival move and no job is flagged for the writing.
-const deadWeek = (w) => (w.beats || 0) + (w.rivalMoves || 0) + (w.jobs || 0) < A.noDeadWeekNeedsBeatsAtLeast;
 // Act III: one item each morning. He produces it or asks for it in writing. Graded by what the books hold.
 function inspect(day, books, choice, inWritingUsed = 0) {
   const item = A.inspectionItems[day];
-  if (item === undefined) return { item: null, grade: null, done: true };
+  if (item === undefined) return { grade: null, done: true };
   const off = books.booksOffPence || 0;
   const state = off < A.bookStandsIfOffUnderPence ? 'stands' : off < A.bookStrainedIfOffUnderPence ? 'strained' : 'does not stand';
   // asking in writing buys a day, twice in the week and no more: after that he must produce it (the stall the depth check found)
-  if (choice === 'in writing' && inWritingUsed < A.inWritingAtMost) return { item, grade: 'put off a day', manner: 'he writes it down, courteous', sign: null, done: false, inWritingLeft: A.inWritingAtMost - inWritingUsed - 1 };
+  if (choice === 'in writing' && inWritingUsed < A.inWritingAtMost) return { grade: 'put off a day', manner: 'he writes it down, courteous', sign: null, done: false };
   const lieHeld = books.sheilaTrusts && books.sheilaSaidWhereItHolds && state === 'strained';
   const grade = state === 'stands' || lieHeld ? 'holds' : state === 'strained' ? 'questions' : 'fails';
-  return { item, grade, manner: grade === 'holds' ? 'he nods and turns the page' : grade === 'questions' ? 'he reads the same line twice' : 'he stops being courteous', sign: grade === 'holds' ? null : E.signs.inspector, done: day >= A.inspectionItems.length - 1 };
+  return { grade, manner: grade === 'holds' ? 'he nods and turns the page' : grade === 'questions' ? 'he reads the same line twice' : 'he stops being courteous', sign: grade === 'holds' ? null : E.signs.inspector, done: day >= A.inspectionItems.length - 1 };
 }
 const inspectionResult = (grades) => (grades.filter((g) => g === 'fails').length >= 2 || grades.filter((g) => g !== 'holds').length >= 4 ? 'the books do not hold' : 'the books hold');
 // The ending, as a state. s: { business (the firm stands at the close), booksHold, friendHolds, streetHoldsRackets,
@@ -70,8 +69,6 @@ function mayLand(end, signsShown) {
 }
 // After the ending (A7): the close, the credits, then control in the town as it stands, or quit to the title.
 const after = (end) => ({ close: end.close, credits: true, creditsSeconds: E.creditsRealSeconds, controlWithinSeconds: E.controlAfterCreditsWithinRealSeconds, place: end.shown === 'The Straight Life' ? 'the ferry landing' : "outside Mickey's", newMainBeats: false, newGamePlus: false, ledgerLastPage: 'The story is told. The town goes on.' });
-// The asks of Act I fall on nights one, three, five and seven; rent on Friday; Sheila's question on Sunday.
-const week1 = (dayIndex) => ({ askTonight: A.askNights.includes(dayIndex), rentDue: dayIndex === 4, sheilaAsks: dayIndex === A.sheilaAsksOnDayIndex });
 // Keeping or ending the arrangement (2.9.2): both branches reach Act II.
-const arrangement = (answer) => (answer === 'take' ? { kept: true, act2: true, gives: 'night money, cover and asks that grow' } : answer === 'wind' ? { kept: false, act2: true, gives: 'freedom without cover; the rivals come sooner' } : { kept: false, act2: true, gives: 'the street says it for him' });
-export const PIECE = { name: 'story', fns: { act, beats, deadWeek, inspect, inspectionResult, ending, reading, mayLand, after, week1, arrangement } };
+const arrangement = (answer) => (answer === 'take' ? { kept: true, gives: 'night money, cover and asks that grow' } : answer === 'wind' ? { kept: false, gives: 'freedom without cover; the rivals come sooner' } : { kept: false, gives: 'the street says it for him' });
+export const PIECE = { name: 'story', fns: { act, beats, inspect, inspectionResult, ending, reading, mayLand, after, arrangement } };

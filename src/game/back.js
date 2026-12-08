@@ -153,7 +153,6 @@ function faces(x) {
   if (D && kn.length && !D.chat && !D.moving && inView(D, T.saysWithinMetres) && !ui.subs.length) {
     const [line, what] = darrenLine(x.things.filter((th) => th.knows.darren && G.t - th.t < 2880));
     for (const th of kn) th.saidBy.darren = Math.round(G.t);
-    x.saidT = G.t;
     D.ang = Math.atan2(t.x - D.x, t.z - D.z);
     D.mind.look = T.lookHeldRealSeconds;
     sub(line, D.def.name, 'face', 7);
@@ -182,7 +181,6 @@ function faces(x) {
   if (x.turn && G.played >= x.turn.at) {
     const P = P_(x.turn.id);
     if (P) P.alert = { x: P.x - (t.x - P.x), z: P.z - (t.z - P.z), t: T.backTurnedRealSeconds };
-    x.avoided = (x.avoided || []).concat([x.turn.id]);
     x.turn = null;
   }
 }
@@ -191,7 +189,7 @@ G.hooks.happened = (what) => happened(what);
 
 register({
   id: 'back',
-  fresh: () => ({ things: [], courierOut: false, courierLeavesAt: 0, ronBackAt: 0, saidT: 0, offer: false, offerAt: 0, opened: false, turn: null, avoided: [] }),
+  fresh: () => ({ things: [], courierOut: false, courierLeavesAt: 0, ronBackAt: 0, offer: false, offerAt: 0, opened: false, turn: null}),
   step() {
     const x = X('back');
     // the offer stands until he has opened the Ledger after it was made (the count of openings is the game's own)

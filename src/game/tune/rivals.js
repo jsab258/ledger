@@ -7,6 +7,7 @@ export const TUNE = {
     cammack: { name: 'Danny Cammack', called: 'Cammack', ground: 'the new crew', goesAfter: 'his cover', eyes: ['rita'], pressure: 'trouble on Quay Street that brings heat he did not earn', second: 'a window of his own put in', damagePence: 4000 },
   },
   climbsOnSightingsAtLeast: 2, // things one of its people saw or heard, per rung
+  learnsHarmlessFromNewsworthy: 0.3, // a harmless act (reads 0 or better) is news to a rival from this newsworthiness up; below it, nothing (the prototype's rivals.js, 20 Nov; moved to data in A2, B-053)
   rungNotSoonerThanGameDays: 2,
   answers: ['pay', 'defy', 'counter with what he knows'],
   fixer: { name: 'Keith Garbutt', readPence: 2000, meetingPence: 5000, trucePence: 20000, truces: 1, truceLastsGameDays: 14 },

@@ -58,7 +58,6 @@ function handOver() {
   else t.carry = null;
   x.envelope = 'done';
   X('outfit').envelope = 'done';
-  x.doneT = Math.round(G.t);
   happened('made', [T.landingManIs]); // the outfit's man was there: he knows, and Ron will have it from him
   earn(T.firstCutPence, true, "his cut of the landing's envelope");
   sub(`Right. ${money(T.firstCutPence).replace('£', '')} pounds, that's yours. Tell Ron it's the same again Wednesday.`, 'The man by the shelter', 'face', 6);
@@ -70,7 +69,6 @@ function handOver() {
     [mx, mz] = AT();
   if (hyp(c.x, c.z, mx, mz) < T.cabAtTheLandingWithinMetres) {
     const saw = G.named.concat(G.crowd).filter((P) => !P.gone && P.space === 'street' && hyp(P.x, P.z, c.x, c.z) < RULES.game.outfit.cabNamedWithinMetres && (!G.env.los || G.env.los(P.x, P.z, c.x, c.z)));
-    x.cabSeenBy = saw.map((P) => P.id);
     for (const P of saw) P.mind.look = Math.max(P.mind.look || 0, 2.5);
     noted(saw.length > 1 ? "Mickey's cab was seen at the landing, he thinks: the sign on its roof says whose it is." : "The man at the landing has seen Mickey's cab there: the sign on its roof says whose it is.");
     write("Took the cab to the landing: quick, but whoever saw it there saw Mickey's name on its roof.", { key: 'carry1-cab', how: 'His own reading' });
@@ -80,7 +78,6 @@ function handOver() {
 function lost(x, how) {
   x.envelope = how;
   X('outfit').envelope = how;
-  x.lostT = Math.round(G.t);
   if (how === 'police') happened('searched'); // whoever could see the quay just then saw the constable at his coat
   happened('missed', [T.landingManIs]); // their man stood waiting, and knows that much
   if (how === 'police') write('The constable has the envelope. The landing is missed tonight, and the men behind it will hear so from their own man.', { key: 'carry1-lost', how: 'It happened to him' });
@@ -93,12 +90,11 @@ async function sleep() {
   write('Slept in the flat over the office.', { key: 'slept-' + d, how: 'He did it' });
   await passTime(d * 1440 + T.wakesAtHour * 60, 'Morning comes up grey over the water.');
   sub('Saved.', '', 'over', 3); // the save note: sleeping saves the game
-  X('carry').slept = (X('carry').slept || 0) + 1;
 }
 
 register({
   id: 'carry',
-  fresh: () => ({ envelope: null, manOut: false, asked: false, doneT: 0, lostT: 0, cabSeenBy: null, slept: 0 }),
+  fresh: () => ({ envelope: null, manOut: false, asked: false}),
   loaded(x) {
     x.manOut = false; // a load puts nobody at the shelter: he is put there again if the landing is open
   },

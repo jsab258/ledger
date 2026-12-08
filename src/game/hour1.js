@@ -48,8 +48,6 @@ function passing(x) {
     if (hyp(px, pz, t.x, t.z) > T.passingLineWithinMetres) continue;
     if (P.space === 'street' && G.env && G.env.los && !G.env.los(t.x, t.z, px, pz)) continue;
     x.passed[id] = Math.round(G.played * 10) / 10;
-    x.passedT = x.passedT || {};
-    x.passedT[id] = G.t;
     meet(P);
     fl()[d.flag] = 1;
     P.mind.look = Math.max(P.mind.look || 0, T.headTurnLastsRealSeconds + 1.5);

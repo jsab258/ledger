@@ -1,3 +1,5 @@
+// Builds: TP-02.4 (layer 4: systems speak only through on() and emit() with named events, each heard by a system
+// that acts on it, or through exported reads; no event, saved field or export the game never uses; A2).
 // LEDGER, the whole game (the one-shot of 20 Nov 2026). The core every system plugs into.
 //
 // A system is one file under src/game/ that calls register({ id, ... }) once, when it is imported from
@@ -116,7 +118,6 @@ export function gameLoaded() {
     if (FAULTS.length < 200 && !FAULTS.includes(line)) FAULTS.push(line);
   };
   for (const s of SYSTEMS) if (s.loaded) guard(s.id + '.loaded', () => s.loaded(G.x[s.id]));
-  emit('loaded');
 }
 export function gameStep(dt) {
   ensureX();
@@ -232,7 +233,6 @@ export const write = (text, o = {}) => note(text, o.kind || 'note', o.key, { who
 // Words on screen, low: what somebody says, or what he notices.
 export const tell = (text, who = '', secs) => sub(text, who, who ? '' : 'over', secs);
 export const tomXZ = () => (G.tom.inCar ? [G.car.x, G.car.z] : [G.tom.x, G.tom.z]);
-export const tomNear = (x, z, r) => G.tom.space === 'street' && hyp(tomXZ()[0], tomXZ()[1], x, z) <= r;
 // Is this person here with him, awake and able to answer?
 export const here = (P, r) => !!P && !P.dead && !P.gone && P.awake !== false && P.space === G.tom.space && hyp(P.x, P.z, G.tom.x, G.tom.z) <= r;
 // Can he see this person now? In front of him as the old rule has it, or simply close with a clear line: a man

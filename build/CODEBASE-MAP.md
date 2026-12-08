@@ -1,6 +1,6 @@
 # Codebase map
 
-Made by tools/lane/build/codebase_map.py from the source (175 files). Regenerated at each green step; never edited by hand.
+Made by tools/lane/build/codebase_map.py from the source (174 files). Regenerated at each green step; never edited by hand.
 
 Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.js, G.x.book by src/game/book.js, G.x.carry by src/game/carry.js, G.x.cars by src/game/cars.js, G.x.count by src/game/count.js, G.x.crew by src/game/crew.js, G.x.crime by src/game/crime.js, G.x.dial by src/game/dial.js, G.x.econ by src/game/econ.js, G.x.endings by src/game/endings.js, G.x.fares by src/game/fares.js, G.x.feel by src/game/feel.js, G.x.fightx by src/game/fightx.js, G.x.firm by src/game/firm.js, G.x.foot by src/game/foot.js, G.x.hour1 by src/game/hour1.js, G.x.jobsx by src/game/jobsx.js, G.x.law by src/game/law.js, G.x.ledgerx by src/game/ledgerx.js, G.x.life by src/game/life.js, G.x.outfit by src/game/outfit.js, G.x.rise by src/game/rise.js, G.x.rivals by src/game/rivals.js, G.x.shops by src/game/shops.js, G.x.town by src/game/town.js, G.x.traces by src/game/traces.js, G.x.walks by src/game/walks.js, G.x.way by src/game/way.js
 
@@ -24,7 +24,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/ledger.js: exports book, bookFaults, closeEntry, entry, hearName, heardCall, heardNames, knownNames, learnName, ledgerSeen, ledgerSelf, ledgerTalking, meet, moneyNow, note, openNow, strike, syncOpen, truthTable, wordEvent
 - src/ledger_screen.js: exports LS, PARTS, believedLine, drawMap, gkey, her, how, jumpTo, ledgerClick, ledgerHTML, ledgerInput, ledgerRows, low, peoplePages, real, slipHTML, stamp, tomKnows
 - src/light.js: exports CELL, FERRY, GW, bake, field, lightAt, lightState, lightWord
-- src/main.js: no exports
+- src/main.js: hears acts.beat, crime.bark, crime.damage, crime.entered
 - src/map.js: exports BLD, BOUNDS, BUS_STOPS, DECKS, DESTS, EXITS, FURN, GLOWS, INSIDE, LAMPS, NODES, PAVE, POSTS, PROPS, ROADS, ROOMS, ROUTES, SETTS, SHADE, SPOTS, TALL, WALLS, WATER, WINDOWS, ZONES, bigThingAt, blocked, cameraWalls, freeSpot, groundY, los, nearNode, path, roomAt, roomPos, roomSightBlocked, spotNode, thinThingAt, whatBlocks, zoneAt
 - src/measures.js: exports ASKS, M, activeAsk, askFor, askMark, askSkip, askTick, measures, notedShown, tabPressed, talkEnded, visitEnd, visitStart
 - src/money.js: exports earn, flow, pay, wash, washCap
@@ -87,7 +87,6 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/game/kinds/town.js: exports KINDS_ADD
 - src/game/kinds/way.js: exports KINDS_ADD
 - src/game/pieces/crew.js: exports PIECE
-- src/game/pieces/debts.js: exports PIECE
 - src/game/pieces/eyes.js: exports PIECE
 - src/game/pieces/fights.js: exports PIECE
 - src/game/pieces/jobs.js: exports PIECE

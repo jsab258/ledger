@@ -77,7 +77,7 @@ on('crime.found', (d) => d.e && leaveTrace('missing', 'the ' + d.thing + ' at ' 
 // a pocket picked unfelt: missed by morning, by its owner
 on('crime.lifted', (d) => leaveTrace('pocket', 'an empty pocket', G.ev[d.e], { owner: d.from, ownerOnly: true, notBefore: d.missedBy }));
 // a body lies where it fell until somebody's day brings them past it
-on('act', (E) => E.kind === 'kill' && leaveTrace('body', 'a man lying on ' + E.zone, E, {}));
+on('act.killing', (E) => leaveTrace('body', 'a man lying on ' + E.zone, E, {}));
 // the real town names who found the week's damage: that person holds the aftermath
 on('town.found', (f) => {
   const x = X('traces'),

@@ -2,7 +2,7 @@
 // 3.4.3, 1.2.7): few and chosen, each a person with something going on, about half with one wrinkle (the talker, the
 // parcel, the tail, the runner, the wait, the hurry, the face), each feeding the crime. No meter, no ratings; a fare
 // ends at the door; no two fares in a week alike. Pauline gives the way by landmark and says it again on a key.
-import { register, X, write, tell, hourNow, dayNow, P_, emit, on, PLACES } from './core.js';
+import { register, X, write, tell, hourNow, dayNow, P_, on, PLACES } from './core.js';
 import { G } from '../state.js';
 import { hyp, quid } from '../util.js';
 import { act } from '../events.js';
@@ -81,7 +81,6 @@ async function fireAsk(F_, P) {
     await scene(() => say('alison', 'The street says a lamp went over. The street always says a lamp went over. I think your uncle knew whose lamp.'));
     write('Alison Sedman, of the Mail, thinks Mickey knew who started the warehouse fire. The street says a lamp went over.', { who: 'alison', how: 'Alison said', key: 'firestreet' });
   } else if (i === 2) act('drove_quiet', { silent: true, told: ['alison'] });
-  emit('fares.alison', { answer: ['honest', 'asked', 'silent'][i] });
 }
 // The fare's ending, by its wrinkle. Returns what he is paid (the fare itself is always the game's own).
 async function drop(f, P, D) {
@@ -96,7 +95,6 @@ async function drop(f, P, D) {
     x.learned[F_.learn.fact] = Math.round(G.t);
     write(F_.learn.text, { key: 'fare:' + F_.learn.fact, who: F_.who || undefined, how: (F_.who ? P.def.name : 'A fare') + ' said, in the cab' });
     if (F_.learn.place) know(F_.learn.place, 'a fare said');
-    emit('fares.learned', { fact: F_.learn.fact });
   }
   if (F_.wrinkle === 'hurry') {
     const made = G.played <= c.deadline;

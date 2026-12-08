@@ -66,7 +66,6 @@ function finishing(x, dt) {
       S.busy = false;
       S.goalKey = null;
       x.shown = Math.round(G.t);
-      x.shownPlayed = Math.round(G.played);
       write("Mickey's debt book: Darren Milner £22, Wayne Harrison £30, Lee Drewery £15, Julie Kettlewell £9, Dennis Iveson £80. £156. Rent £18, Friday.", { kind: 'debts', key: 'debt-book', who: 'sheila', how: 'Sheila showed him the book' });
       openBook();
     }
@@ -156,7 +155,6 @@ function afterDeed(E) {
     GATHER.until = G.played + T.gathersForRealSeconds;
     GATHER.from = [nearest.x, nearest.z];
     goToPoint(nearest, nearest.x + (t.x - nearest.x) * k, nearest.z + (t.z - nearest.z) * k);
-    X('book').gathered = { id: nearest.id, t: Math.round(G.t) };
   }
 }
 function gatherStep() {
@@ -166,7 +164,6 @@ function gatherStep() {
   P.hold = false;
   P.hurry = 1;
   P.goalKey = null; // back to his own routine
-  X('book').gathered.back = Math.round(G.t);
 }
 
 // The first night's staging, held by state: Sheila sits on at her desk until she has shown him the debt book, and Darren
@@ -206,7 +203,7 @@ function staging(x) {
 
 register({
   id: 'book',
-  fresh: () => ({ fin: 0, said: 0, saidAt: 0, shown: 0, purse: {}, looked: {}, paidIn: {}, darren: null, gathered: null, strikeAsked: {} }),
+  fresh: () => ({ fin: 0, said: 0, saidAt: 0, shown: 0, purse: {}, looked: {}, paidIn: {}, darren: null}),
   loaded(x) {
     GATHER.P = null;
     // the first night's people are where the staging has them after a load too (a save holds no routine overrides)
@@ -290,7 +287,7 @@ register({
   },
   hook: { x: () => X('book'), bookHTML, names: NAMES, where: WHERE, finish: FINISH.map((f) => ({ at: f.at, thing: f.thing })) },
 });
-on('act', (E) => {
+on('act.menace', (E) => {
   frontedUp(E);
   afterDeed(E);
 });

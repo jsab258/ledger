@@ -3,7 +3,7 @@
 // searching and taking, goods with a hot mark and the fence, a hand in a pocket, damage by hand, casing a place, a
 // torch, the yard dog, getting rid of things, the pockets and the office drawer, and holding a place up.
 // No lockpicking, no search game: a press, a time, a noise at its reach, and what the town then holds.
-import { register, X, write, tell, hourNow, dayNow, here, P_, emit, on, PLACES } from './core.js';
+import { register, X, write, tell, hourNow, dayNow, here, P_, emit, PLACES } from './core.js';
 import { G } from '../state.js';
 import { hyp, angDiff, quid } from '../util.js';
 import { act } from '../events.js';
@@ -100,7 +100,6 @@ function searchStart(site, c) {
   G.tom.noiseP = Math.max(G.tom.noiseP, r.noiseMetres);
   begin('Searching ' + c.name, r.seconds, () => {
     x.searched[site.place + ':' + c.id] = Math.round(G.t);
-    x.searches.push({ site: site.place, c: c.id, seconds: r.seconds, dark, torch: x.torchOn, t: Math.round(G.t) });
     const Sv = act('searched', { thing: c.name, place: site.name });
     if (c.holds) earn(c.holds.pence, true, c.holds.why);
     if (c.goods) x.goods.push(Object.assign({ takenT: G.t, from: site.place }, c.goods));
@@ -161,16 +160,13 @@ function pocketHotspot(out) {
         P.ang = Math.atan2(t.x - P.x, t.z - P.z); // his head turns first: there is a moment to stop
         begin('His head is turning', r.headTurnsFirstBySeconds, () => {
           act('pocket', { target: P.id });
-          x.lifts.push({ from: P.id, felt: true, t: Math.round(G.t) });
           tell('"Oi. What do you think you are doing?"', P.def.name);
-          emit('crime.felt', { P });
         });
       } else
         begin('Easing it out', r.holdSeconds, () => {
           x.lifted[P.id] = Math.round(G.t);
           const Lv = act('pocket', { name: P.def.name, silent: true, unfelt: true });
           emit('crime.lifted', { e: Lv.id, from: P.id, missedBy: (dayNow() + 1) * 1440 + 7 * 60 });
-          x.lifts.push({ from: P.id, felt: false, suspects: r.suspects, missedBy: (dayNow() + 1) * 1440 + 7 * 60, t: Math.round(G.t) });
           take(T.pockets[P.id], { key: T.things[T.pockets[P.id]].key });
           write(`Lifted ${T.things[T.pockets[P.id]].name} from ${P.def.name}'s pocket. It will be missed by morning.`, { who: P.id, how: 'Did it' });
         });
@@ -237,7 +233,6 @@ function dogStep() {
     return tell('The dog takes the scrap of fish and lies down with it.', '');
   }
   x.dogBarkedT = G.t;
-  x.barks.push(Math.round(G.t));
   t.noiseP = Math.max(t.noiseP, E.reach('bark', hourNow(), raining()));
   act('dog_barked', { place: "Iveson's yard", silent: true });
   tell("Iveson's dog goes off at the end of its chain.", '');
@@ -289,15 +284,16 @@ async function holdup(shop, keeper, gun) {
     p = PLACES[shop],
     inside = G.named.concat(G.crowd).filter((P) => P !== keeper && P.space === G.tom.space && !P.gone);
   const s = { target: shop, tillPence: Math.min(x.purse[shop] ?? RISE.fns.till(hourNow()), RISE.fns.till(hourNow())), keeperNerve: keeper.def.nerve ?? 0.4, inside: inside.map((P) => P.id), gun };
-  let r,
-    waited = false;
-  await scene(async () => {
+  let waited = false;
+  const r = await scene(async () => {
+    let r;
     for (let n = 0; n < 3; n++) {
       const i = await choose('', n ? `${keeper.anon ? 'The keeper' : keeper.def.name} has not moved. "There is nothing in it," and both of them know there is.` : `"The till. Now." ${p.name} goes very quiet.`, ['Wait.', 'Threaten again.', 'Go.']);
       r = RISE.fns.holdup(Object.assign({ waited }, s), ['wait', 'threaten again', 'go'][i]);
       waited = true;
       if (r.outcome !== 'stalls') break;
     }
+    return r;
   });
   const Ev = act('holdup', { place: p.name, weapon: gun ? 'gun' : G.tom.weapon || 'weapon', told: [keeper.id].concat(s.inside).filter((id) => G.people[id]), noiseR: E.reach('shout', hourNow(), raining()) });
   x.heldUp.push(shop);
@@ -314,7 +310,7 @@ async function holdup(shop, keeper, gun) {
 
 register({
   id: 'crime',
-  fresh: () => ({ pockets: [], stored: [], goods: [], facts: {}, cased: {}, searched: {}, searches: [], entries: [], inside: null, marks: [], damaged: {}, lifted: {}, lifts: [], haggles: [], refused: {}, purse: { rita: RULES.game.shops.shops.rita.pursePence }, heldUp: [], holdups: [], torchOn: false, bloody: false, dogQuietUntilT: 0, dogBarkedT: -99, barks: [], allowed: {} }),
+  fresh: () => ({ pockets: [], stored: [], goods: [], facts: {}, cased: {}, searched: {}, entries: [], inside: null, marks: [], damaged: {}, lifted: {}, haggles: [], refused: {}, purse: { rita: RULES.game.shops.shops.rita.pursePence }, heldUp: [], holdups: [], torchOn: false, bloody: false, dogQuietUntilT: 0, dogBarkedT: -99, allowed: {} }),
   loaded(x) {
     S.doing = null;
     setTorch(x.torchOn);
@@ -386,4 +382,3 @@ register({
     marks: () => X('crime').marks,
   },
 });
-on('econ.week', () => {});
