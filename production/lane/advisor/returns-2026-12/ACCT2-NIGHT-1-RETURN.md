@@ -80,6 +80,33 @@ production/lane/build-plan/D25-DATA-1.md lists what was chosen and what the advi
 
 What needs him from this run: nothing new beyond the advisor's checks in TOOLS-B4-NOTE.md and D25-DATA-1.md. All three jobs F, G and H are done, so the allowance did not run out before the end.
 
+## Fourth run
+
+ACCT2-NIGHT-4's three jobs, done on 8 December 2026 in the same session as the fifth run (after its job M), as NIGHT-5 asks. None had a branch before.
+
+### Job I: EFFICIENCY-1's changes 2 and 3 and the token split (pc2/tools-eff, from stage-1-build 2b0984cb5)
+
+- Change 2, a preflight for every slice: tools/lane/build/preflight.py checks, before the builder starts, that the ready-made start still matches, the merge of stage-1-build is clean, the step's oracles run red on the builder's copy, and no harness piece due before the step is open. build.md's new step 1b runs it; on a failure the session exits as the start rule does, counting no slice or attempt, and step 1 no longer lets a slice go on without the merge. Selftests: 23 of 23 hold, with planted bad cases for each check.
+- Change 3, resume rather than restart: the hand-off may carry a short working note (what is built, what is next, which files matter, which tests ran). The schema and handoff_check take it (18 of 18 hold); without one a hand-off stays valid and the check says so, so A2's live hand-off still passes. The slice brief now opens with the note and names the rest by path.
+- Section 4's logging: tools/lane/build/token_split.py splits a builder's tokens into fresh input, cache reads, cache writes and output from the subagent's own transcript, found by the agentId the Agent tool returns (9 of 9 hold; it also read a real transcript on this Mac, counts only).
+- build/notes/TOOLS-EFF-NOTE.md: each change, its test, what the advisor checks. Two points for him or the advisor: the hand-off files are harness files, so a verifier lands them with an audit line; and the preflight stops the oracles at 15 minutes, which the long browser oracle sets may need more of.
+
+### Job J: how big stages 2 and 3 are (pc2/gate2-sizing, from lane-2026-11)
+
+production/lane/build-plan/GATE2-SIZING-1.md, facts and figures only, no recommendation:
+- The stages side by side: 15, 24 and 17 stories; 474, 162 and 125 rows of their own in STAGES.csv; 15 systems deepened in stage 2 and 10 in stage 3; stage 1's 100 shares split 74.1 first of its kind and 25.9 volume; what stage 1 builds that the later stages reuse.
+- Shares for stages 2 and 3 are an estimate, by the rule that they grow as stage 1 grew when cut into steps: about 124 to 136 and 91 to 100.
+- At EFFICIENCY-1's 6 and 12 points a share and 85 points a week: option A (both stages in full in the browser) about 15 to 33 weeks before the fix-round quarter; option B (only what is new) about 9 to 25 weeks, with the left-out stories moving to Unreal at a cost no record measures. What each leaves untested is listed, among it that under option B the later stages would not end playable from the ferry in the browser, as his ruling of 25 November says each stage does.
+- What cannot be sized yet, and what stage 1's next weeks will tell (the trial, C4, gate 1, the Flash week).
+
+### Job K: the radio fold (pc2/radio-fold, from pc-inbox 6c467cdfe)
+
+build/pc/BRIEF.json is version 2: the 343 voice lines unchanged, plus the 223 radio items, folded by script (build/pc/radio_fold.py) under the advisor's decisions of 8 Dec 16:45. The station's 210 spoken items are marked owed his casting, so the PC makes no file for them. The 13 music items are Ogg Vorbis. The headline that named Birkenhead's MP now says "Birkenhead's MP". When each item plays went to build/pc/RADIO-PLAY.json, and the PC README says what version 2 adds. Both gates are clean over all 566 items, and the fold's check caught five planted faults.
+
+build/pc/RADIO-FOLD-NOTE.md gives the data line for the advisor to change under the lease. It is timetables.json, radio_lines.rules[1], on stage-1-build (line 2213), which still says the radio carries no real news. Next to it, the station is still unnamed in timetables.json rules[0] and in sounds.json.
+
+What needs him from the fourth run: nothing new. The advisor's checks are in the three notes.
+
 ## Fifth run
 
 ACCT2-NIGHT-5, 8 December 2026. Job M first, then the NIGHT-4 jobs (their paragraphs are under "Fourth run", as NIGHT-4 asks).
@@ -98,4 +125,6 @@ What needs him:
 - The cap's words. The brief says US$15 a week from his trial budget, but his own words for a weekly US$15 are not in the repository (only the advisor's line of 20:45, and his "about US$5 to 15" for the trial, once). The heartbeat refuses Flash until his sentence is quoted in the block.
 - His yes to the prompt in full before the hourly task changes.
 
-What the advisor checks: that the hourly task runs where claude -p reaches DeepSeek and can push (the runner checked at 12:55 could not push); a merge with pc2/tools-b4, which also changes heartbeat.py; selftest_all.sh on the build machine; one Flash slice by hand on a copy. On this Mac, handoff_check (no jsonschema), cleanup.sh's GNU touch case and codebase_map's base-build case could not hold; none of those files changed.
+What the advisor checks: that the hourly task runs where claude -p reaches DeepSeek and can push (the runner checked at 12:55 could not push); a merge with pc2/tools-b4, which also changes heartbeat.py; selftest_all.sh on the build machine; one Flash slice by hand on a copy. Later in the run a Flash hand-off was given its model name in the hand-off schema (without it every Flash slice would be paused at step 6); with jsonschema installed in the second account's venv, handoff_check holds 12 of 12. On this Mac, cleanup.sh's GNU touch case and codebase_map's base-build case could not hold; neither file changed. A trial merge with pc2/tools-b4 gives one small conflict in heartbeat.py's selftest total, resolved in the note (134 of 134 hold merged); with pc2/tools-eff it is clean.
+
+All four jobs of this run are done: M on pc2/flash-builder, and the fourth run's I, J and K on pc2/tools-eff, pc2/gate2-sizing and pc2/radio-fold. The allowance did not run out. What needs him: the Flash cap's words and his yes to the Flash prompt, both above under job M.
