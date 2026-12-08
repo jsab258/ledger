@@ -1,0 +1,67 @@
+{
+  "kind": "slice",
+  "step": "A1",
+  "attempt": 3,
+  "slice": 1,
+  "run": "ds-trial-A1-20261208",
+  "model": "Claude Fable 5.2",
+  "written": "2026-12-08T10:36",
+  "status": "ready to verify",
+  "what_changed": [
+    "built the game from nothing around the harness's fixed contract: the fixed 1/60 s logic step, the world at the frozen monitor paths, the test door, the FAULTS panel and build.mjs",
+    "the lead is Frank Nowak (ruling 24 Nov) at the frozen record path LEDGER.G.tom, plus four anonymous walkers who move by the fixed step",
+    "one game week twice from one seed gives the same record; a save and restore gives back the same world; a game hour is 7,200 steps (120 real seconds)"
+  ],
+  "files_touched": [
+    "build.mjs",
+    "index.html",
+    "src/clock.mjs",
+    "src/buildid.mjs",
+    "src/main.js",
+    "src/door.mjs",
+    "src/ui.js",
+    "src/audio.js",
+    "src/game/world.mjs",
+    "src/game/sim.mjs",
+    "src/render/render.js",
+    "data/tune.json",
+    "data/people.json",
+    "test/drivers/a1-fixed-step.mjs",
+    "build/DECISIONS.md",
+    "build/PROGRESS.md"
+  ],
+  "failing_oracles": [],
+  "open_items": {
+    "not_designed": [
+      "walking into a building or place (no places are open; A1 proves no story)",
+      "talking to the walkers or the lead (no talk acts before any story)",
+      "driving the car (the cab is not built in A1)",
+      "opening the Ledger notebook or pausing (menus are later steps)"
+    ],
+    "cannots": [
+      { "what": "no sourced walking speed is named by the step block's sources", "workaround_tried": "a builder's first value in data/tune.json (decision line B-002)" },
+      { "what": "no starting pocket pence is sourced before any story", "workaround_tried": "0 pence, a builder's first value, with the tin at DECISIONS 39's 27 pounds (B-003)" }
+    ],
+    "number_sources": [
+      { "row": "clock.realSecondsPerGameHour", "source": "BLUEPRINT-07 7.13; RULINGS 24 Nov" },
+      { "row": "step.logicStepSeconds", "source": "blueprint 8.11.2 (1/60 s)" },
+      { "row": "walk.speedMetersPerSecond", "source": "builder's first value" },
+      { "row": "people.walkerCount", "source": "builder's first value" },
+      { "row": "money.tinPence", "source": "DECISIONS 39" },
+      { "row": "money.pocketPence", "source": "builder's first value" }
+    ],
+    "proxies": [
+      "a top-down dot view (DOM canvas) stands in for the town picture; the browser look (blueprint 5.12) is a later step"
+    ],
+    "player_moments": [
+      "a player on the street has nothing to do but watch the walkers and the lead walk; the fixed step is the whole of A1, so boredom is expected until the first story step opens places and talk"
+    ]
+  },
+  "owed_art": [
+    { "what": "the real street picture (the Hook's look, blueprint 5.12) and the town's places", "why": "A1 proves the fixed step, not the look; the top-down dot view stands in and no art was fetched" }
+  ],
+  "decision_lines": ["B-001", "B-002", "B-003", "B-004", "B-005"],
+  "minutes": 45,
+  "faults": [],
+  "next_action": "a verifier runs node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start twice; both runs pass O1 to O8 on this build (build.mjs --out /home/claude/ds-dist)"
+}

@@ -1,0 +1,17 @@
+{
+  "file": "tune.json",
+  "version": 1,
+  "src": "production/lane/blueprint/data/tune.json (numbers); production/lane/blueprint/TECH-PLAN.md 5 and 6",
+  "numbers": {
+    "clock.realSecondsPerGameHour": { "value": 120, "unit": "s", "src": "BLUEPRINT-07 7.13; RULINGS 24 Nov clock decision" },
+    "clock.realSecondsPerGameMinute": { "value": 2, "unit": "s", "src": "BLUEPRINT-07 7.13 (derived: 120 s / 60 min)" },
+    "clock.stepsPerGameHour": { "value": 7200, "unit": "steps", "src": "blueprint 8.11.2 (1/60 s step, 120 s hour)" },
+    "step.logicStepSeconds": { "value": 0.016666666666666666, "unit": "s", "src": "blueprint 8.11.2 fixed 1/60 s step" },
+    "step.maxStepsPerFrame": { "value": 5, "unit": "steps", "src": "TECH-PLAN section 5 (at most 5 steps a frame)" },
+    "town.jobQueueMillisPerFrame": { "value": 2, "unit": "ms", "src": "TECH-PLAN section 5 and 6 (2 ms a frame)" },
+    "walk.speedMetersPerSecond": { "value": 1.4, "unit": "m/s", "src": "builder's first value" },
+    "people.walkerCount": { "value": 4, "unit": "people", "src": "builder's first value" },
+    "money.tinPence": { "value": 2700, "unit": "pence", "src": "DECISIONS 39 (the tin holds 27 pounds)" },
+    "money.pocketPence": { "value": 0, "unit": "pence", "src": "builder's first value" }
+  }
+}

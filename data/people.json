@@ -1,0 +1,16 @@
+{
+  "file": "people.json",
+  "version": 1,
+  "src": "RULINGS 24 Nov (the lead is Frank Nowak); canon.md (no children, Britain 1990)",
+  "note": "A1 proves no story: the cast here is the lead only, plus anonymous walkers made by code (data/people.json holds no other named person). The frozen monitor path names the lead's record LEDGER.G.tom (the prototype's lead id); the person's name is Frank Nowak.",
+  "people": [
+    {
+      "id": "frank",
+      "called": "Frank",
+      "name": "Frank Nowak",
+      "record": "tom",
+      "role": "lead",
+      "src": "RULINGS 24 Nov (the lead is Frank Nowak, any Tom is stale)"
+    }
+  ]
+}
