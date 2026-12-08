@@ -1,8 +1,8 @@
 {
- "run": "hb-20261208-0145-verify",
+ "run": "hb-20261208-0244-verify",
  "role": "verify",
  "step": "A1",
- "claimed": "2026-12-08T00:45:05+00:00",
- "refreshed": "2026-12-08T00:49:17+00:00",
- "state": "stopped"
+ "claimed": "2026-12-08T01:44:28+00:00",
+ "refreshed": "2026-12-08T01:44:28+00:00",
+ "state": "claimed"
 }
