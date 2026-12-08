@@ -137,13 +137,21 @@
     1.1
    ],
    "mark": "volume (trial), Opus",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 6,
-   "builder": "opus, trial"
+   "builder": "opus, trial",
+   "red_commit": "9145409f147ef335e4481a0bd4f4fa85b9a8a760",
+   "opened": {
+    "at": "2026-12-08T19:50:36+01:00",
+    "by": "hb-20261208-1943-verify",
+    "oracles": "test/oracles/A3/ (O1 to O4), run by node test/oracles/A3/run.mjs",
+    "mark": "volume (trial), Opus: checked, kept as heading 4 names A2 and A3 the trial on Claude Opus 5.5 (the builder: line decides the model)",
+    "note": "All four red on 9c3a1f19, same record twice: O1 34 of 35 homes missing, 31 homes unread by the bundle; O2 618 numbers over the record in 47 of 114 files; O3 14 of 14 fares and 2,255 of 2,255 written strings not carried; O4 129 of 155 sweep rows not homed. Calibrated on copies of the blueprint data (O1 validator 2,699 failures there, O4 22 rows unhomed there; O3 passes on a copy with the fare texts moved, O4 on one with src extended) and each caught a planted fault alone. Static readings: A3 plays nothing, so seeds do not apply."
+   }
   },
   {
    "id": "A4a",
@@ -1400,6 +1408,18 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-1943-verify",
+   "role": "verify",
+   "step": "A3",
+   "start": "2026-12-08T19:43:30+01:00",
+   "end": "2026-12-08T19:50:36+01:00",
+   "minutes": 7.1,
+   "did": "A3 opened red (9145409f): ready-made start matched; four oracles written from the in-hand entry, each naming its source line, red twice with the same record on stage-1-build 9c3a1f19, calibrated and each caught a planted fault; O3 takes the 14 fares from the blueprint fares.json rides that carry the prototype table (the blueprint wins where they differ); in_hand cleared",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1579,15 +1599,7 @@
    "why": "town.hour is left unheard by A2's own finish and no longer sent, so the calibration could not be reached without a fake write"
   }
  ],
- "in_hand": {
-  "job": "open A3",
-  "by": "hb-20261208-1844-verify",
-  "at": "2026-12-08T19:30:00+01:00",
-  "on": "stage-1-build 96d8f6ac (A2 green recorded)",
-  "oracles_written": "none yet",
-  "found": "Read: A3's block, its parts by part.py (TP-02.1, TP-03.1 to TP-03.5, TP-03.7, 9.13.2, 9.6, 8.9) and its coverage rows. On the head the game's own data/ holds only tune.json; harness/data_validator.py with --data data reads 0 failures in 1 file, so an oracle that only runs the validator over data/ would pass now and prove nothing: it must also require every data file in A3's Builds list present in data/, and that the game loads its records from there (every loaded record, the Finish). The validator on its default (the blueprint data) reads 2,699 failures in 289 files, 2,693 of 9,660 records without src. harness/numbers.mjs reads 618 numbers over the record in 47 of 114 files (red). Sources for the carry-over oracles: production/lane/blueprint/data/fares.json (keys file, version, clock, sources, rules, counts, open_points, fare_people; no top-level fares list, so the 14 fares are to be found in its rules or counts), production/lane/blueprint/data-sweep/DATA-SWEEP.csv (437 rows; part_id, data_file, fields_and_format) for one data home per sweep figure; the written strings from data/ui-text.json and data/ledger-texts.json as the blueprint data has them.",
-  "next": "write O1 (validator over data/ 0 failures, every Builds file present and every record with src, loaded by the game), O2 (numbers lint 0), O3 (the 14 fares and the written strings carried over, values from their source files), O4 (each sweep figure in one data home); see each red, calibrate on stage-1-build's head (A3 proves no story: static checks, plus any runtime load check on seeds 1990 and 20261207), plant a fault in each, commit A3 tests red"
- },
+ "in_hand": null,
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
