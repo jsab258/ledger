@@ -1,0 +1,304 @@
+{
+ "file": "cover.json",
+ "version": "2026-12-07 first values (status working); car_zones added 7 Dec by GUN-CLOSE-1",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "source": "COVER-PENETRATION-2026-12.md sections 5 and 7.1 (job P, 3 Dec 2026), as amended by REVIEW-GUNFIGHT-COVER-2026-12.md",
+ "how_to_read": "One row per material class (CS-37). revolver_through is the chance a revolver shot gets through at 30 degrees or more; revolver_harm_drop is levels of harm lost (CS-31). bird_* are birdshot harm drops by the muzzle's distance to the cover (massed within 3 m, near 3 to 5 m, far beyond 5 m) or 'stop'. Under 10 degrees every class glances (tune cover.glance_below_deg). angle_rule true: 10 to 30 degrees halves the chance and drops harm one more. deflect_deg bends the aim after a shot that gets through (downward for a windscreen). impact_sound and through_sound are keys sounds.json owes (hand-over). The research's SG column is not written: one round per gun. car_zones maps each zone of a car to its class (CS-37; COVER-PENETRATION-2026-12.md section 5); a tyre and the fuel tank were added by GUN-CLOSE-1 (7 Dec 2026) as first values, and car_gaps holds the gap under a car, which is no cover and carries no class. A zone's impact_sound or break, where given, replaces its class's; cover.impact.tyre is a key sounds.json owes.",
+ "rows": [
+  {
+   "class": "masonry",
+   "hard": true,
+   "band_unit": "cm",
+   "band_min": 10,
+   "band_max": null,
+   "revolver_through": 0,
+   "revolver_harm_drop": null,
+   "bird_massed": "stop",
+   "bird_near": "stop",
+   "bird_far": "stop",
+   "angle_rule": false,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "none",
+   "impact_sound": "cover.impact.masonry",
+   "through_sound": null,
+   "basis": "Kashuba; Gun Tests 2015; FM 3-06.11"
+  },
+  {
+   "class": "heavy_metal",
+   "hard": true,
+   "band_unit": "mm",
+   "band_min": 5,
+   "band_max": null,
+   "revolver_through": 0,
+   "revolver_harm_drop": null,
+   "bird_massed": "stop",
+   "bird_near": "stop",
+   "bird_far": "stop",
+   "angle_rule": false,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "none",
+   "impact_sound": "cover.impact.heavy_metal",
+   "through_sound": null,
+   "basis": "Police magazine (engine, rims); judgement for bollard and plating",
+   "note": "timber over 15 cm counts here"
+  },
+  {
+   "class": "plate_steel",
+   "hard": false,
+   "band_unit": "mm",
+   "band_min": 1.5,
+   "band_max": 4,
+   "revolver_through": 0.3,
+   "revolver_harm_drop": 2,
+   "bird_massed": "stop",
+   "bird_near": "stop",
+   "bird_far": "stop",
+   "angle_rule": true,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "holes",
+   "impact_sound": "cover.impact.plate_steel",
+   "through_sound": "cover.through",
+   "basis": "unverified: judgement on Industeel and Police magazine"
+  },
+  {
+   "class": "car_body",
+   "hard": false,
+   "band_unit": "none",
+   "band_min": null,
+   "band_max": null,
+   "revolver_through": 0.75,
+   "revolver_harm_drop": 0,
+   "bird_massed": 1,
+   "bird_near": "stop",
+   "bird_far": "stop",
+   "angle_rule": true,
+   "deflect_deg": 3,
+   "deflect_down": false,
+   "break": "holes",
+   "impact_sound": "cover.impact.car_body",
+   "through_sound": "cover.through",
+   "basis": "Fogleman 2005; Police magazine; Speer; birdshot first values"
+  },
+  {
+   "class": "sheet_metal",
+   "hard": false,
+   "band_unit": "mm",
+   "band_min": 0,
+   "band_max": 1.2,
+   "revolver_through": 0.95,
+   "revolver_harm_drop": 0,
+   "bird_massed": 1,
+   "bird_near": 2,
+   "bird_far": "stop",
+   "angle_rule": true,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "holes",
+   "impact_sound": "cover.impact.sheet_metal",
+   "through_sound": "cover.through",
+   "basis": "Speer (two 20 gauge sheets); first values"
+  },
+  {
+   "class": "glass",
+   "hard": false,
+   "band_unit": "none",
+   "band_min": null,
+   "band_max": null,
+   "revolver_through": 1.0,
+   "revolver_harm_drop": 0,
+   "bird_massed": 1,
+   "bird_near": 1,
+   "bird_far": 2,
+   "angle_rule": true,
+   "deflect_deg": 2,
+   "deflect_down": false,
+   "break": "shatters",
+   "impact_sound": "cover.impact.glass",
+   "through_sound": "cover.through",
+   "basis": "Police magazine; judgement (Kunz 2012 used as direction only)",
+   "note": "revolver: the first shot through a whole pane drops harm by 1, later shots full; birdshot far band: 2 lower to 10 m, stopped beyond; toughened glass bursts to cubes, plate glass falls in shards"
+  },
+  {
+   "class": "windscreen",
+   "hard": false,
+   "band_unit": "none",
+   "band_min": null,
+   "band_max": null,
+   "revolver_through": 0.8,
+   "revolver_harm_drop": 1,
+   "bird_massed": 2,
+   "bird_near": "stop",
+   "bird_far": "stop",
+   "angle_rule": true,
+   "deflect_deg": 5,
+   "deflect_down": true,
+   "break": "crazes",
+   "impact_sound": "cover.impact.windscreen",
+   "through_sound": "cover.through",
+   "basis": "Speer; Police magazine; Diaczuk 2017; harm drop 1 a first value"
+  },
+  {
+   "class": "board",
+   "hard": false,
+   "band_unit": "cm",
+   "band_min": 0,
+   "band_max": 5,
+   "revolver_through": 1.0,
+   "revolver_harm_drop": 0,
+   "bird_massed": 1,
+   "bird_near": 2,
+   "bird_far": "stop",
+   "angle_rule": false,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "holes",
+   "impact_sound": "cover.impact.board",
+   "through_sound": "cover.through",
+   "basis": "Speer; Gun Tests 2015; McHale 2015",
+   "note": "birdshot massed drops 1 through boards to cover.bird_massed_board_max_cm (2.5), near drops 2 to cover.bird_near_board_max_cm (1.5); thicker boards stop it"
+  },
+  {
+   "class": "heavy_timber",
+   "hard": false,
+   "band_unit": "cm",
+   "band_min": 5,
+   "band_max": 15,
+   "revolver_through": 0.5,
+   "revolver_harm_drop": 2,
+   "bird_massed": "stop",
+   "bird_near": "stop",
+   "bird_far": "stop",
+   "angle_rule": false,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "holes",
+   "impact_sound": "cover.impact.heavy_timber",
+   "through_sound": "cover.through",
+   "basis": "Gun Tests 2015 (6 in of pine); first values"
+  },
+  {
+   "class": "partition",
+   "hard": false,
+   "band_unit": "walls",
+   "band_min": 1,
+   "band_max": null,
+   "revolver_through": 1.0,
+   "revolver_harm_drop": 0,
+   "bird_massed": 1,
+   "bird_near": 2,
+   "bird_far": 2,
+   "angle_rule": false,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "holes",
+   "impact_sound": "cover.impact.partition",
+   "through_sound": "cover.through",
+   "basis": "Gun Tests 2015; Speer; first values",
+   "steps": [
+    {
+     "walls": 1,
+     "revolver_through": 1.0,
+     "revolver_harm_drop": 0
+    },
+    {
+     "walls": 2,
+     "revolver_through": 1.0,
+     "revolver_harm_drop": 0
+    },
+    {
+     "walls": 3,
+     "revolver_through": 1.0,
+     "revolver_harm_drop": 1
+    }
+   ],
+   "note": "birdshot: one wall only (massed 1, near 2, far 2 to 10 m, stopped beyond); lath and plaster unverified"
+  },
+  {
+   "class": "packed",
+   "hard": false,
+   "band_unit": "cm",
+   "band_min": 0,
+   "band_max": null,
+   "revolver_through": null,
+   "revolver_harm_drop": null,
+   "bird_massed": "stop",
+   "bird_near": "stop",
+   "bird_far": "stop",
+   "angle_rule": false,
+   "deflect_deg": 0,
+   "deflect_down": false,
+   "break": "holes",
+   "impact_sound": "cover.impact.packed",
+   "through_sound": "cover.through",
+   "basis": "Gun Tests 2022 (water); McHale (gelatin); FM 3-06.11 (books); first values",
+   "steps": [
+    {
+     "depth_cm_max": 30,
+     "revolver_through": 1.0,
+     "revolver_harm_drop": 1
+    },
+    {
+     "depth_cm_max": 60,
+     "revolver_through": 0.5,
+     "revolver_harm_drop": 2
+    },
+    {
+     "depth_cm_max": null,
+     "revolver_through": 0,
+     "revolver_harm_drop": null
+    }
+   ]
+  }
+ ],
+ "car_zones": [
+  {
+   "zone": "engine_end_and_wheels",
+   "class": "heavy_metal",
+   "basis": "COVER-PENETRATION-2026-12.md section 5"
+  },
+  {
+   "zone": "body",
+   "class": "car_body",
+   "what": "doors, wings, boot, roof, bonnet away from the engine",
+   "basis": "COVER-PENETRATION-2026-12.md section 5"
+  },
+  {
+   "zone": "windscreen",
+   "class": "windscreen",
+   "note": "glass if toughened",
+   "basis": "COVER-PENETRATION-2026-12.md section 5"
+  },
+  {
+   "zone": "side_and_rear_windows",
+   "class": "glass",
+   "basis": "COVER-PENETRATION-2026-12.md section 5"
+  },
+  {
+   "zone": "tyre",
+   "class": "heavy_metal",
+   "impact_sound": "cover.impact.tyre",
+   "break": "none",
+   "basis": "GUN-CLOSE-1, first value",
+   "note": "Stops a shot as the wheel behind it does, with a dull thud; stays up in the release (a flat and its pull wait for the gun depth pass, decision 56)."
+  },
+  {
+   "zone": "fuel_tank",
+   "class": "car_body",
+   "basis": "GUN-CLOSE-1, first value",
+   "note": "A shot never makes it leak, burn or explode (explosions out, his ruling of 24 Nov); a car set alight is G18's fire."
+  }
+ ],
+ "car_gaps": [
+  {
+   "gap": "under",
+   "clear": true,
+   "basis": "GUN-CLOSE-1, first value",
+   "note": "Not a zone and no class: no cover. The car's collision leaves the gap under its sill open, so a low line passes under the car to whatever is behind or beneath it."
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "id": "night_lodger",
+ "n": 3,
+ "title": "The night lodger",
+ "giver": "ian_megginson",
+ "tone": "light",
+ "act": "I",
+ "opens_when": "Frank has slept a night at the office, and Ian has passed the door",
+ "waits": "until the next night",
+ "empire_tie": "a man: Darren at the yard (the yard in week six); paid by the night, he sells what he sees to Rita from the first night he stays; the turn (week 3 or 4): Darren at the counter with the man at the yard gate at four",
+ "steps": [
+  {
+   "id": "found",
+   "at": "mickeys",
+   "who": "ian_megginson",
+   "verb": "found on foot, no marker",
+   "lines": [
+    "Anybody with a hairpin and an hour."
+   ],
+   "next": [
+    "s1"
+   ]
+  },
+  {
+   "id": "s1",
+   "at": "mickeys",
+   "who": "ian_megginson",
+   "verb": "the scratched lock",
+   "lines": [
+    "TO WRITE (story lane)"
+   ],
+   "next": [
+    "s2"
+   ]
+  },
+  {
+   "id": "s2",
+   "at": "dents_warehouses",
+   "who": "norman_dent",
+   "verb": "Norman saw a light at three",
+   "lines": [
+    "TO WRITE (story lane)"
+   ],
+   "next": [
+    "s3"
+   ]
+  },
+  {
+   "id": "s3",
+   "at": "mickeys_yard",
+   "who": "darren_milner",
+   "verb": "Darren asleep in the spare car, under Mickey's travelling rug",
+   "lines": [
+    "TO WRITE (story lane)"
+   ],
+   "next": [
+    "ends"
+   ]
+  }
+ ],
+ "ends": [
+  {
+   "id": "end_1",
+   "choice": "throw him out",
+   "sets": [
+    "darren_says_frank_hard"
+   ],
+   "town_keeps": "how he treats a man with nowhere to go",
+   "lines": [
+    "TO WRITE (story lane)"
+   ]
+  },
+  {
+   "id": "end_2",
+   "choice": "let him stay as a night eye, paid by the night",
+   "sets": [
+    "darren_night_eye",
+    "darren_is_franks",
+    "darren_paid_by_night"
+   ],
+   "town_keeps": "Darren becomes his, and talks about it; paid by the night, he sells to whoever pays",
+   "lines": [
+    "TO WRITE (story lane)"
+   ]
+  },
+  {
+   "id": "end_4",
+   "choice": "give him the yard as a job, with a wage in the book",
+   "sets": [
+    "darren_yard_man",
+    "darren_on_wage",
+    "darren_is_franks"
+   ],
+   "town_keeps": "whether the new owner paid for him or hired him",
+   "lines": [
+    "Yard man. I've never had one. Mickey had a dog."
+   ]
+  },
+  {
+   "id": "end_3",
+   "choice": "new lock",
+   "sets": [
+    "lock_changed"
+   ],
+   "town_keeps": "Ian's bill",
+   "lines": [
+    "TO WRITE (story lane)"
+   ]
+  }
+ ],
+ "selection": "must keep: the frame ties it to a return (STORY-FRAME 4, 5, 7)",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "production/lane/story/paper/SIDE-CARDS.md D03 (rebuilt by story round 2, adopted 7 Dec 2026); was game-design/side-stories-2026-11-08.md story 3; 3.3"
+}

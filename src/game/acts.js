@@ -11,6 +11,21 @@ import { PIECE as STORY } from './pieces/story.js';
 import { letter, sign } from './ledgerx.js';
 import { townWeekGive, WeekAnswer, townAnswerAsk, NightAnswer } from './town.js';
 import { ellisEvent } from './law.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_A = num('code.acts.a');
+const N_ACT = num('code.acts.act');
+const N_ADVANCE_TO_ARG_0 = num('code.acts.advance_to_arg_0');
+const N_DAILY = num('code.acts.daily');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_H_14 = num('code.acts.h_14');
+const N_H_17 = num('code.acts.h_17');
+const N_H_9 = num('code.acts.h_9');
+const N_LENGTH = num('code.acts.length');
+const N_LOYALTY = num('code.acts.loyalty');
+const N_REGARD = num('code.acts.regard');
+const N_TELL_ARG_2 = num('code.acts.tell_arg_2');
 
 const T = RULES.game.acts;
 const S_ = STORY.fns;
@@ -18,7 +33,7 @@ const S_ = STORY.fns;
 // What Act II's beats read: the firm, the crew, the rivals, the law and the friendship, as they stand.
 function state() {
   const x = X('acts');
-  return { cars: G.x.firm.f.cars.length, recruits: Object.values(G.x.crew.men).filter((m) => m.in).length - 6, sheilaTrusts: P_('sheila') && P_('sheila').mind.regard >= 0.2 && G.x.rise.rung >= 2, rivals: G.x.rivals.r, ellisStage: G.x.law.ellis.stage, fireAsked: !!G.ledger.notes.find((n) => n.key === 'firestreet') || !!G.story.flags.alison, friendship: G.x.endings.friend.honestVisits, nightWork: G.x.jobsx ? Object.values(G.x.jobsx.jobs).filter((j) => j.st === 'done').length + (G.story.flags.job1 === 'done' ? 1 : 0) + (G.story.flags.job2 === 'done' ? 1 : 0) : 0, keptArrangement: x.kept, rung: G.x.rise.rung, weeks: x.weeksInAct2 };
+  return { cars: G.x.firm.f.cars.length, recruits: Object.values(G.x.crew.men).filter((m) => m.in).length - N_LENGTH, sheilaTrusts: P_('sheila') && P_('sheila').mind.regard >= N_REGARD && G.x.rise.rung >= 2, rivals: G.x.rivals.r, ellisStage: G.x.law.ellis.stage, fireAsked: !!G.ledger.notes.find((n) => n.key === 'firestreet') || !!G.story.flags.alison, friendship: G.x.endings.friend.honestVisits, nightWork: G.x.jobsx ? Object.values(G.x.jobsx.jobs).filter((j) => j.st === 'done').length + (G.story.flags.job1 === 'done' ? 1 : 0) + (G.story.flags.job2 === 'done' ? 1 : 0) : 0, keptArrangement: x.kept, rung: G.x.rise.rung, weeks: x.weeksInAct2 };
 }
 // ---- Act I ends on his answer (2.9.2): both branches reach Act II ----
 async function act1End(choice) {
@@ -32,7 +47,7 @@ async function act1End(choice) {
   emit('act.end', { act: 1 });
   x.act = 2;
   x.act2StartDay = dayNow() + 1;
-  advanceTo((dayNow() + 1) * 1440 + 8 * 60);
+  advanceTo((dayNow() + 1) * N_GAME_MINUTES_PER_DAY + N_ADVANCE_TO_ARG_0 * N_GAME_MINUTES_PER_HOUR);
   write(`Told Sheila: ${choice === 'take' ? 'taking it on, all of it' : choice === 'wind' ? 'winding it down, just the cabs' : 'nothing'}. That means ${a.gives}.`, { key: 'act1end', who: 'sheila', how: 'Did it' });
   if (G.hooks.save) G.hooks.save();
   await fade(false);
@@ -45,7 +60,7 @@ function beats() {
   const due = S_.beats(state(), x.fired);
   for (const b of due.slice(0, 1)) {
     x.fired.push(b.id);
-    tell(b.says, '', 8);
+    tell(b.says, '', N_TELL_ARG_2);
     write(b.says, { key: 'beat:' + b.id, how: 'Saw it himself' });
     if (b.id === 'realBook') write("Mickey's real book: everything he ran, in his own hand. The landing, the doors, who was paid and who paid.", { key: 'realbook', who: 'sheila', how: 'Sheila showed him' });
     if (b.id === 'collision') collision();
@@ -67,10 +82,10 @@ async function collision() {
 // ---- Act III: the inspection week, one deciding step each morning (3.1.3) ----
 function act3Begin() {
   const x = X('acts');
-  x.act = 3;
+  x.act = N_ACT;
   x.insp = { letterT: G.t, startDay: dayNow() + T.act3LetterNoticeGameDays, day: 0, grades: [], inWriting: 0, done: false };
   letter('vat', 'H.M. Customs and Excise', 'Inspection of records: Mickey\'s Cars', `Dear Mr Nowak,\nAn officer of this Department will call at your premises on each of five mornings, beginning the day after tomorrow, to inspect the records of the business under the Value Added Tax Act 1983.\nYou are asked to have the following to hand: ${T.inspectionItems.join('; ')}.\nI am, Sir, your obedient servant.`);
-  tell('A buff envelope on the mat at the office, On Her Majesty\'s Service. It is very courteous.', '', 8);
+  tell('A buff envelope on the mat at the office, On Her Majesty\'s Service. It is very courteous.', '', N_TELL_ARG_2);
   emit('act.end', { act: 2 });
 }
 async function inspectionMorning() {
@@ -108,7 +123,7 @@ async function inspectionMorning() {
     I.done = true;
     I.result = S_.inspectionResult(I.grades);
     write(`The inspection is over: ${I.result}.`, { key: 'inspresult', how: 'Saw it himself' });
-    emit('act.end', { act: 3 });
+    emit('act.end', { act: N_ACT });
     emit('acts.inspected', { result: I.result });
   }
 }
@@ -130,7 +145,7 @@ async function ellisTrade() {
 async function successor() {
   const x = X('acts'),
     men = G.x.crew.men;
-  const id = ['julie', 'ron'].find((k) => men[k].in && men[k].loyalty >= 0.6);
+  const id = ['julie', 'ron'].find((k) => men[k].in && men[k].loyalty >= N_LOYALTY);
   if (!id) return;
   x.successorOffered = id;
   const name = RULES.game.crew.men[id].name;
@@ -163,16 +178,16 @@ register({
     if (x.act === 2) {
       beats();
       const a = S_.act({ answeredSheila: true, weeksInAct2: x.weeksInAct2, sitDownDone: x.sitDownDone, inspectionDone: false });
-      if (a === 3 && !G.paused) act3Begin();
-    } else if (x.act === 3 && x.insp && !x.insp.done) {
-      if (d >= x.insp.startDay && h === 9 && x.insp.lastDay !== d && !G.paused) inspectionMorning();
-      if (d >= x.insp.startDay + 1 && h === 14 && !x.tradeOffered && G.x.law.ellis.stage >= 1 && !G.paused) ellisTrade();
-      if (d >= x.insp.startDay + 2 && h === 17 && !x.successorOffered && !G.paused) successor();
+      if (a === N_A && !G.paused) act3Begin();
+    } else if (x.act === N_ACT && x.insp && !x.insp.done) {
+      if (d >= x.insp.startDay && h === N_H_9 && x.insp.lastDay !== d && !G.paused) inspectionMorning();
+      if (d >= x.insp.startDay + 1 && h === N_H_14 && !x.tradeOffered && G.x.law.ellis.stage >= 1 && !G.paused) ellisTrade();
+      if (d >= x.insp.startDay + 2 && h === N_H_17 && !x.successorOffered && !G.paused) successor();
     }
   },
   daily(d) {
     const x = X('acts');
-    if (x.act !== 2 || (d - x.act2StartDay) % 7 !== 0 || d === x.act2StartDay) return;
+    if (x.act !== 2 || (d - x.act2StartDay) % N_DAILY !== 0 || d === x.act2StartDay) return;
     x.weeksInAct2++;
   },
   hook: {

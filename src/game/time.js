@@ -3,10 +3,12 @@
 // source, which the launch door puts on globalThis.__ledgerClock (harness/clock.mjs). Nothing in src/game/
 // reads the machine's clock or its random numbers.
 import { num, REAL_SECONDS_PER_GAME_HOUR } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
 
 export const STEP_SECONDS = 1 / num('tech.fixed_step_hz');
 export const START_GAME_MINUTE = num('time.week_starts_game_minute');
-export const TICKS_PER_GAME_MINUTE = REAL_SECONDS_PER_GAME_HOUR / 60 / STEP_SECONDS;
+export const TICKS_PER_GAME_MINUTE = REAL_SECONDS_PER_GAME_HOUR / N_GAME_MINUTES_PER_HOUR / STEP_SECONDS;
 // What the launch door hands to the harness's install(), so the clock and the data agree.
 export const CLOCK_OPTIONS = { stepSeconds: STEP_SECONDS, secondsPerGameHour: REAL_SECONDS_PER_GAME_HOUR, startGameMinute: START_GAME_MINUTE };
 

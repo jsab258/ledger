@@ -7,6 +7,9 @@ import { KINDS } from './kinds.js';
 import { eye, attached } from './seeing.js';
 import { feel, BR, mkEvent } from './events.js';
 import { callName } from './gossip.js';
+import { num } from './game/data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_SLICE_ARG_0 = num('code.top.ledger.slice_arg_0');
 const NAME = RULES.naming;
 
 export function ledgerSelf(E) {
@@ -479,7 +482,7 @@ function closedWhy(key) {
   if (key === 'tin') return 'Nothing left in the tin';
   if (key === 'agar') return 'Paid';
   if (key.startsWith('debt:')) {
-    const d = G.debts[key.slice(5)];
+    const d = G.debts[key.slice(N_SLICE_ARG_0)];
     return d && d.st === 'forgiven' ? 'Struck out of the book' : 'Paid';
   }
   return 'Settled';
@@ -521,7 +524,7 @@ export function syncOpen() {
   }
   for (const e of B.entries)
     if (e.kind === 'open' && !e.closed && !e.struck && !keys.has(e.key)) {
-      const debtor = /^debt:/.test(e.key) ? G.debts[e.key.slice(5)] : null;
+      const debtor = /^debt:/.test(e.key) ? G.debts[e.key.slice(N_SLICE_ARG_0)] : null;
       if (debtor && debtor.st === 'open') continue; // a debt still owing is never ruled off (the one-shot: it read "Closed: Paid")
       closeEntry(e, closedWhy(e.key));
     }

@@ -1,0 +1,147 @@
+{
+ "id": "kevin_needham",
+ "cast_id": "ferko",
+ "called": "Kevin",
+ "name": "Kevin Needham",
+ "age": 36,
+ "sex": "m",
+ "role": "The day driver on Mickey's rank, car one; the Widow's eyes among the regulars",
+ "kind": "firm",
+ "voice": null,
+ "look": {
+  "h": 1.78,
+  "b": 0.5,
+  "skin": 1,
+  "hair": [
+   "short",
+   "#3a2a1a"
+  ],
+  "top": [
+   "leather",
+   "#3a2a22",
+   "#1a1a1a"
+  ],
+  "bot": [
+   "jeans",
+   "#39445a"
+  ],
+  "x": [
+   "tash"
+  ]
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.6,
+  "mouth": 0.9,
+  "law": 0.3,
+  "grudge": 0.6
+ },
+ "regard": 0.45,
+ "keepsQuiet": "owner",
+ "temper_why": "moaning, talkative; skims 42 miles a week; the Widow's eyes; wants to be asked (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "mon"
+  ],
+  [
+   6.0,
+   "rank_mickeys",
+   "car one",
+   "mon"
+  ],
+  [
+   12.25,
+   "mickeys_yard",
+   "his dinner in the yard, car one beside him with her roof sign on the back seat (Ron's clutch lesson from week 2)",
+   "mon"
+  ],
+  [
+   13.0,
+   "widow_base",
+   "by car: car one, roof sign off: the Widow's Monday errand through her gate (D01, Mickey's arrangement)",
+   "mon"
+  ],
+  [
+   13.75,
+   "rank_mickeys",
+   "by car: car one",
+   "mon"
+  ],
+  [
+   18.0,
+   "edge_north",
+   "home",
+   "mon"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "tue-sat"
+  ],
+  [
+   6.0,
+   "rank_mickeys",
+   "car one",
+   "tue-sat"
+  ],
+  [
+   12.5,
+   "caff",
+   "his break",
+   "tue-sat"
+  ],
+  [
+   13.75,
+   "rank_mickeys",
+   "car one",
+   "tue-sat"
+  ],
+  [
+   18.0,
+   "edge_north",
+   "home",
+   "tue-sat"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "sun"
+  ],
+  [
+   6.0,
+   "rank_mickeys",
+   "car one",
+   "sun"
+  ],
+  [
+   18.0,
+   "edge_north",
+   "home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "driver",
+ "lines": {
+  "own": "lines/own-kevin_needham.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Mickey's day driver, eight years in the same seat.",
+  "speak": "Easy, matey, a moaner about the weather and the fares.",
+  "life": "Lives out past the station. Worries the office will shut.",
+  "fire": "He was in bed. Terry had the night car.",
+  "rivals": "He has driven Agar's clerk and never had a tip.",
+  "secret": "Tells the Widow's people what goes out over Mickey's radio; she is his landlord at the gate (2.10.2)."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; 3.2.2; 2.10.2; 2.14; 2.5.3",
+ "fallback_role": "a car short until a driver is hired",
+ "fight_kind": "brawler"
+}

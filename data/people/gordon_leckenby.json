@@ -1,0 +1,84 @@
+{
+ "id": "gordon_leckenby",
+ "cast_id": "dario",
+ "called": "Gordon",
+ "name": "Gordon Leckenby",
+ "age": 55,
+ "sex": "m",
+ "role": "A ferryman; holds the parcel that came back",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.78,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "flatcap",
+   "#5a5048"
+  ],
+  "top": [
+   "jersey",
+   "#1c2a40",
+   "#1c2a40"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": [
+   "beard"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.3,
+  "mouth": 0.4,
+  "law": 0.7,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the first face; rings the ambulance (CAST)",
+ "home": "d_nr_42",
+ "sched": [
+  [
+   0.0,
+   "d_nr_42",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   6.0,
+   "ferry_landing",
+   "by bike: the first boat",
+   "mon-sat"
+  ],
+  [
+   17.25,
+   "d_nr_42",
+   "by bike: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_42",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "lines/own-gordon_leckenby.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Gordon Leckenby, 55, crews the Meridian Ferry. Talks only about the weather.",
+  "speak": "The weather, at length.",
+  "life": "42 North Road. The first boat at twenty to seven.",
+  "rivals": "Sees the last boat's cargo and the men who meet it."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon regular; side story 18; 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "the role passes to another, or the thread closes"
+}

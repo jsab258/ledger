@@ -15,6 +15,11 @@ import { tomName } from './out.js';
 import { RULES } from '../rules.js';
 import { PIECE as EYES } from './pieces/eyes.js';
 import { walkFor } from './walks.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_LENGTH = num('code.traces.length');
+const N_T = num('code.traces.t');
+const N_TELL_ARG_2 = num('code.traces.tell_arg_2');
 
 const T = RULES.game.foot.trace;
 export function leaveTrace(kind, what, E, o = {}) {
@@ -22,7 +27,7 @@ export function leaveTrace(kind, what, E, o = {}) {
   if (!E || x.list.some((q) => q.e === E.id && q.kind === kind)) return null;
   const tr = { n: x.n++, kind, what, e: E.id, x: o.x ?? E.x, z: o.z ?? E.z, owner: o.owner || null, place: o.place || null, t: Math.round(G.t), notBefore: Math.round(o.notBefore || G.t + T.notFoundBeforeGameMinutes), ownerOnly: !!o.ownerOnly, hidden: !!o.hidden, found: null, notBy: [] };
   x.list.push(tr);
-  if (x.list.length > 80) x.list.splice(0, x.list.length - 80);
+  if (x.list.length > N_LENGTH) x.list.splice(0, x.list.length - N_LENGTH);
   return tr;
 }
 const able = (P) => P && !P.dead && !P.gone && !P.anon && P.awake !== false && !P.def.police && !P.fight && !P.down;
@@ -36,7 +41,7 @@ function passing(tr) {
     if (tr.ownerOnly && !owner) continue;
     const atPlace = owner && pl && pl.room && P.space === pl.room;
     const near = P.space === 'street' && hyp(P.x, P.z, tr.x, tr.z) <= (owner ? T.ownerFindsWithinMetres : T.foundWithinMetres) && G.env.los(P.x, P.z, tr.x, tr.z);
-    if (tr.kind === 'pocket' ? owner : atPlace || near) out.push({ id: P.id, t: owner ? G.t - 0.5 : G.t });
+    if (tr.kind === 'pocket' ? owner : atPlace || near) out.push({ id: P.id, t: owner ? G.t - N_T : G.t });
   }
   return out;
 }
@@ -48,7 +53,7 @@ function find(tr, by, atT) {
   // the aftermath only: somebody did this, never who (unless they saw it done themselves)
   if (!P.mind.by[E.id]) remember(P, E, { src: 'saw', who: 'man', sure: T.aftermathSure, heat: clamp(KINDS[E.kind].sev + T.aftermathHeatAdded, 0, 1) }).aftermath = 1;
   logLine(P.def.name + ' found ' + tr.what, 'police');
-  if (tomNotices(P)) tell(`${tomName(P)} has stopped at ${tr.what}, and is looking up and down the street.`, '', 6);
+  if (tomNotices(P)) tell(`${tomName(P)} has stopped at ${tr.what}, and is looking up and down the street.`, '', N_TELL_ARG_2);
   emit('traces.found', { n: tr.n, by, kind: tr.kind, e: tr.e, what: tr.what });
   // and tells as a witness would: unless the police have it already, off to the phone box
   if (!(E.stmt && E.stmt.length) && tr.kind !== 'pocket') walkFor(E, P, { aftermath: tr.what });

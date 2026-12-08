@@ -1,0 +1,489 @@
+{
+ "file": "lines/own-dennis_iveson.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/dennis_iveson.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Dennis Iveson's own street lines: once a day each (3.6.3). 30 needed, 32 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "dennis_iveson.own.to_write",
+   "who": "dennis_iveson",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/dennis_iveson.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "dennis_iveson.s1.greeting_stranger.01",
+   "who": "dennis_iveson",
+   "situation": "greeting.stranger",
+   "text": "Scales are honest. Dog isn't. What've you brought?",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger at the yard gate"
+  },
+  {
+   "id": "dennis_iveson.s1.greeting_owner.01",
+   "who": "dennis_iveson",
+   "situation": "greeting.owner",
+   "text": "Ha! Mickey's nephew. Eighty pound walks slow, doesn't it?",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting once he knows the owner; his 80 pounds on the book"
+  },
+  {
+   "id": "dennis_iveson.s1.greeting_regard_afraid.01",
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.afraid",
+   "text": "Steady. I'm sixty-two and the dog's deaf. We're no bother.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of Frank"
+  },
+  {
+   "id": "dennis_iveson.s1.greeting_regard_angry.01",
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.angry",
+   "text": "I weigh things for a living. I've weighed you. Light.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with Frank"
+  },
+  {
+   "id": "dennis_iveson.s1.greeting_regard_appearance.01",
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.appearance",
+   "text": "A suit in a scrap yard. Either I'm being bought or buried.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank in the black funeral suit"
+  },
+  {
+   "id": "dennis_iveson.s1.greeting_regard_appearance.02",
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.appearance",
+   "text": "You're rusting. Stand still long enough and I'll weigh you in.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "Frank soaked"
+  },
+  {
+   "id": "dennis_iveson.s1.greeting_regard_neutral.01",
+   "who": "dennis_iveson",
+   "situation": "greeting.regard.neutral",
+   "text": "Come to sell or come to argue? I've time for both.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "an ordinary day in the yard"
+  },
+  {
+   "id": "dennis_iveson.s1.everyday.01",
+   "who": "dennis_iveson",
+   "situation": "everyday",
+   "text": "I buy what the docks throw away. Lately that's the docks.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "work; his card's saying"
+  },
+  {
+   "id": "dennis_iveson.s1.everyday.02",
+   "who": "dennis_iveson",
+   "situation": "everyday",
+   "text": "Forty year in scrap. It all comes to me in the end.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "work and the street"
+  },
+  {
+   "id": "dennis_iveson.s1.at_work.01",
+   "who": "dennis_iveson",
+   "situation": "at_work",
+   "text": "Lead's lead. I don't ask it which roof.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself at the scales (his card: buys anything)"
+  },
+  {
+   "id": "dennis_iveson.s1.at_work.02",
+   "who": "dennis_iveson",
+   "situation": "at_work",
+   "text": "A ship's bell. Somebody's sold me a ship's bell. Where's the ship?",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, sorting the yard"
+  },
+  {
+   "id": "dennis_iveson.s1.in_rain.01",
+   "who": "dennis_iveson",
+   "situation": "in_rain",
+   "text": "Dog won't come out in it. Lad won't go in. Wrong way round.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "rain in the yard; the lad is his yard hand"
+  },
+  {
+   "id": "dennis_iveson.s1.bumped.01",
+   "who": "dennis_iveson",
+   "situation": "bumped",
+   "text": "Whoa! I'm not scrap. Not till I say.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into him"
+  },
+  {
+   "id": "dennis_iveson.s1.after_deed.01",
+   "who": "dennis_iveson",
+   "situation": "after_deed",
+   "text": "Mickey's car, backwards, down a tenfoot. Bend her next time. I pay cash.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "drive"
+   },
+   "for": "the day of F1, held from the street's telling",
+   "when": {
+    "until_day": "mon",
+    "path": [
+     "f1_driven"
+    ]
+   }
+  },
+  {
+   "id": "dennis_iveson.s1.after_deed.02",
+   "who": "dennis_iveson",
+   "situation": "after_deed",
+   "text": "By Christmas, I'm told. I've a yard full of what men meant by Christmas.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "boast"
+   },
+   "for": "Frank's speech on the rank, come round from Darren",
+   "when": {
+    "story": [
+     "want_speech_said"
+    ]
+   }
+  },
+  {
+   "id": "dennis_iveson.s1.after_deed.03",
+   "who": "dennis_iveson",
+   "situation": "after_deed",
+   "text": "Forgave a debt, I hear. That word'll cost you more than the debt did.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "Frank struck out another debtor's line"
+  },
+  {
+   "id": "dennis_iveson.s1.crime_face.01",
+   "who": "dennis_iveson",
+   "situation": "crime_face",
+   "text": "I see everything that's not nailed down. That included.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he sees a deed of Frank's and knows the face"
+  },
+  {
+   "id": "dennis_iveson.s1.crime_noise.01",
+   "who": "dennis_iveson",
+   "situation": "crime_noise",
+   "text": "Good hinges on that door, by the sound. Pity.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a door forced somewhere near, heard and not seen"
+  },
+  {
+   "id": "dennis_iveson.s1.ask.01",
+   "who": "dennis_iveson",
+   "situation": "ask",
+   "text": "When one of them cabs dies, and one will, she comes to me.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "he wants first refusal on the office's cars as scrap"
+  },
+  {
+   "id": "dennis_iveson.s1.refuse.01",
+   "who": "dennis_iveson",
+   "situation": "refuse",
+   "text": "Ha. No. I sell to anyone. Favours are a different trade.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "turning Frank down"
+  },
+  {
+   "id": "dennis_iveson.s1.gossip.01",
+   "who": "dennis_iveson",
+   "situation": "gossip",
+   "text": "Cammack's playing at it. Loud motor, new shoes. I've outlasted better.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Danny Cammack; his own opinion"
+  },
+  {
+   "id": "dennis_iveson.s1.gossip.02",
+   "who": "dennis_iveson",
+   "situation": "gossip",
+   "text": "Iron out of No. 4, inside the week, cheap. The feller selling wore a tie.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "likes"
+    ]
+   },
+   "for": "his piece of the warehouse fire, first hand: he bought it (the seller was Agar's clerk, not named); only at ease with Frank"
+  },
+  {
+   "id": "dennis_iveson.s1.farewell.01",
+   "who": "dennis_iveson",
+   "situation": "farewell",
+   "text": "Fetch me something heavy next time.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
+  },
+  {
+   "id": "dennis_iveson.s1.farewell.02",
+   "who": "dennis_iveson",
+   "situation": "farewell",
+   "text": "Shut the gate behind you. That dog's a wanderer.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends in the yard"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.01",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Ha! The eighty. Mickey'd ask, have a cup of tea, and go home without it. I miss him.",
+   "once": "day",
+   "words": 18,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 1 of 8: asked for it the first time"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.02",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "{amount}. That's what's in the pocket. The rest is in iron, and iron's slow.",
+   "once": "day",
+   "words": 14,
+   "tokens": [
+    "amount"
+   ],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 2 of 8: pays part; template, {amount} is what he chose to have on him"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.03",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "There's your eighty. The lad pays me back a fiver a Friday. He'll know whose it was.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 3 of 8: pays in full, and says where it will come from (his yard hand's wages)"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.04",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Friday week. The whole eighty, one lump. I'm good for it. Ask anybody I owe.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 4 of 8: asks for time with a sum and a day"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.05",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "No. You asked nicely. Nobody ever had eighty pound off me asking nicely.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 5 of 8: refuses"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.06",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Money's dull. Battery for car two, near new. Save Ron running her every morning.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 6 of 8: offers scrap parts instead of money"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.07",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "Eighty pound, struck out, the lad tells me. Either you can't count or you want something. Which?",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "debt 7 of 8: he has heard his line was struck through"
+  },
+  {
+   "id": "dennis_iveson.s1.debt.08",
+   "who": "dennis_iveson",
+   "situation": "debt",
+   "text": "No need for a face like that. You'll get it. I'll remember how you asked, mind.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-dennis_iveson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "threat"
+   },
+   "for": "debt 8 of 8: after a hard look or a shove; he pays, and keeps it in mind"
+  }
+ ]
+}

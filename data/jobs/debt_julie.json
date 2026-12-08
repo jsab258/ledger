@@ -1,0 +1,77 @@
+{
+ "id": "debt_julie",
+ "kind": "collection",
+ "name": "Mickey's debt book: Julie, 9 pounds",
+ "giver": "sheila_dunn",
+ "act_min": 1,
+ "rung_min": 1,
+ "when": "day two: the debt book",
+ "window": null,
+ "offer": [
+  "Mickey's debt book, the page for Julie."
+ ],
+ "steps": [
+  {
+   "id": "find",
+   "at": "home_cl_9",
+   "verb": "find the debtor where the routine has him: at home, 9 Chapel Lane, mornings and after 14:30",
+   "keys": [
+    {
+     "way": "talk",
+     "how": "the routine (ask Ron where he'll be)"
+    },
+    {
+     "way": "watch",
+     "how": "wait for him there"
+    },
+    {
+     "way": "choice",
+     "how": "send Darren to fetch him"
+    }
+   ],
+   "fail": null,
+   "words": "Julie Kettlewell. £9. Friday 3 August 1990. A week's float when the laundry shut the presses and held back her last pay. She cannot pay it, and will not ask.",
+   "lines": [
+    "Julie Kettlewell. £9. Friday 3 August 1990. A week's float when the laundry shut the presses and held back her last pay. She cannot pay it, and will not ask."
+   ]
+  },
+  {
+   "id": "collect",
+   "at": "home_cl_9",
+   "verb": "collect: cannot pay: mercy or shame",
+   "keys": [
+    {
+     "way": "choice",
+     "how": "strike it out (mercy)"
+    },
+    {
+     "way": "choice",
+     "how": "take what she has (shame, told on the street)"
+    },
+    {
+     "way": "choice",
+     "how": "give her work (the night desk later)"
+    }
+   ],
+   "fail": null,
+   "words": "The rent man calls at six, and the whole of Chapel Lane watches her door. She would rather nobody told her they do.",
+   "lines": [
+    "The rent man calls at six, and the whole of Chapel Lane watches her door. She would rather nobody told her they do."
+   ]
+  }
+ ],
+ "pay": {
+  "to": "tin",
+  "pence": 0,
+  "pays_in": "nothing: she cannot pay; 'take what she has' is a few shillings and the street's shame"
+ },
+ "ledger": "Julie Kettlewell. £9. Friday 3 August 1990. A week's float when the laundry shut the presses and held back her last pay. She cannot pay it, and will not ask. The rent man calls at six, and the whole of Chapel Lane watches her door. She would rather nobody told her they do.",
+ "returns": "squeezing or letting a debt go is told on the street within a game day",
+ "people": [
+  "julie_kettlewell"
+ ],
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "BLUEPRINT-02 2.8.1; BLUEPRINT-03 3.5.2; STORY-FRAME 7 (worked examples 1 and 2); GD-08"
+}

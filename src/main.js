@@ -8,6 +8,7 @@ import { createBank, createJobQueue, createTickLog, worldStepsFor, budgetRows } 
 import { STEP_SECONDS, clock, tickOfMinute, chance, hasClock, restoreClock, seedNow } from './game/time.js';
 import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
+import { spineFaults } from './game/spine.js';
 import { townStopwatch, townSpentMs, townReady } from './game/town.js';
 import { R } from './util.js';
 import { showFaults } from './ui.js';
@@ -426,6 +427,8 @@ async function boot() {
     game: gameHook(),
   });
   // The stage 1 door (9.13.3). LEDGER.step is one fixed logic step; the door's tick and the frame loop both go through it.
+  // a data file off the game hour or a person with no src is a fault at start (A3, the data spine)
+  for (const f of spineFaults()) gameHook().faults.push(f);
   // a page built without the compiled town (build.mjs --scratch-no-town) says so, so it can never pass as the game
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
   hook.stepBy = hook.step;

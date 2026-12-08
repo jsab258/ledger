@@ -1,0 +1,89 @@
+{
+ "id": "gerald_thwaite",
+ "cast_id": null,
+ "called": "Gerald",
+ "name": "Gerald Thwaite",
+ "age": 66,
+ "sex": "m",
+ "role": "A retired accountant who goes to the bowls club in town on Saturday afternoons and comes home late",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.74,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "balding",
+   "#c0bab0"
+  ],
+  "top": [
+   "blazer",
+   "#2a2a4a",
+   "#c0a040"
+  ],
+  "bot": [
+   "trousers",
+   "#5a5a5a"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.2,
+  "mouth": 0.4,
+  "law": 0.8,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "retired accountant (card)",
+ "home": "d_cl_22",
+ "sched": [
+  [
+   0.0,
+   "d_cl_22",
+   "asleep",
+   "sat"
+  ],
+  [
+   13.5,
+   "d_cl_22",
+   "waiting for a car",
+   "sat"
+  ],
+  [
+   14.0,
+   "edge_north",
+   "by cab: the bowls club",
+   "sat"
+  ],
+  [
+   21.5,
+   "d_cl_22",
+   "home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_cl_22",
+   "asleep",
+   "mon-fri,sun"
+  ]
+ ],
+ "speaker_kind": "pensioner",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Gerald Thwaite, 66, did Mickey's books before Sheila took over the figures and never forgave him. Says so.",
+  "speak": "Precise, bitter, comic.",
+  "life": "A retired accountant who goes to the bowls club in town on Saturday afternoons and comes home late",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3"
+}

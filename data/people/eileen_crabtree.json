@@ -1,0 +1,95 @@
+{
+ "id": "eileen_crabtree",
+ "cast_id": null,
+ "called": "Eileen",
+ "name": "Eileen Crabtree",
+ "age": 39,
+ "sex": "f",
+ "role": "A hairdresser from town who does Sylvia's and Ada's hair at home on Fridays",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.62,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "big_perm",
+   "#c0802a"
+  ],
+  "top": [
+   "jacket",
+   "#c03a6a",
+   "#f0e0e0"
+  ],
+  "bot": [
+   "skirt",
+   "#2a2a30"
+  ],
+  "x": [
+   "case"
+  ]
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.3,
+  "mouth": 0.9,
+  "law": 0.5,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "hairdresser to Sylvia and Ada (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "fri"
+  ],
+  [
+   9.5,
+   "boarding_house",
+   "Sylvia's set",
+   "fri"
+  ],
+  [
+   11.0,
+   "adas",
+   "Ada's set",
+   "fri"
+  ],
+  [
+   12.5,
+   "rank_mickeys",
+   "waiting for a car",
+   "fri"
+  ],
+  [
+   13.0,
+   "edge_north",
+   "home in town",
+   "fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon-thu,sat,sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Eileen Crabtree, 39, does home perms. Carries the Hook's gossip into town and back.",
+  "speak": "Chatty, salon voice.",
+  "life": "A hairdresser from town who does Sylvia's and Ada's hair at home on Fridays",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3"
+}

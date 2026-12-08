@@ -1,0 +1,95 @@
+{
+ "id": "shane_boddy",
+ "cast_id": null,
+ "called": "Shane",
+ "name": "Shane Boddy",
+ "age": 23,
+ "sex": "m",
+ "role": "One of Danny's crew; sold the chapel's lead to Iveson",
+ "kind": "rival_man",
+ "voice": null,
+ "look": {
+  "h": 1.79,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "spiky",
+   "#c09050"
+  ],
+  "top": [
+   "shell",
+   "#2a5a8a",
+   "#e0e0e0"
+  ],
+  "bot": [
+   "trackies",
+   "#2a2360"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.8,
+  "mouth": 0.6,
+  "law": 0.1,
+  "grudge": 0.3
+ },
+ "regard": 0.15,
+ "keepsQuiet": "anyone",
+ "temper_why": "sold the chapel's lead to Iveson (card)",
+ "home": "d_nr_34",
+ "sched": [
+  [
+   0.0,
+   "d_nr_34",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   12.0,
+   "cammack_base",
+   "the lock-ups",
+   "mon-sat"
+  ],
+  [
+   17.0,
+   "phone_parade",
+   "by bike: the corner by the phone box",
+   "mon-sat"
+  ],
+  [
+   20.0,
+   "snooker_hall",
+   "the tables",
+   "mon-sat"
+  ],
+  [
+   22.5,
+   "d_nr_34",
+   "by bike: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_34",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "casual_worker",
+ "lines": {
+  "own": "lines/own-shane_boddy.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Shane Boddy, 23, Danny's crew. Did the chapel roof's lead with Wes and sold it to Dennis Iveson.",
+  "speak": "Loud, cocky, laughs too long.",
+  "life": "34 North Road with his mother.",
+  "rivals": "Danny's man; Rita fences for him."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 2.10.2; side story 23 (two of Danny's men); 2.14; 2.5.3",
+ "fallback_role": "his head's next man",
+ "fight_kind": "brawler"
+}

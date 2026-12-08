@@ -1,0 +1,406 @@
+{
+ "file": "lines/own-sylvia_rennison.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/sylvia_rennison.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Sylvia Rennison's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "sylvia_rennison.own.to_write",
+   "who": "sylvia_rennison",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/sylvia_rennison.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "sylvia_rennison.s1.greeting_stranger.01",
+   "who": "sylvia_rennison",
+   "situation": "greeting.stranger",
+   "text": "Vacancies, yes. Twenty-five pounds a week, in advance. Wipe your feet.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "Frank with his suitcase on her step, before she knows whose he is"
+  },
+  {
+   "id": "sylvia_rennison.s1.greeting_owner.01",
+   "who": "sylvia_rennison",
+   "situation": "greeting.owner",
+   "text": "Mrs Rennison. Your drivers ring my bell. Horns are for boats.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting on the step of Regent House"
+  },
+  {
+   "id": "sylvia_rennison.s1.greeting_owner.02",
+   "who": "sylvia_rennison",
+   "situation": "greeting.owner",
+   "text": "The new owner. Miss Suddaby lodges here. You'll know that.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "June Suddaby is staying at Regent House"
+  },
+  {
+   "id": "sylvia_rennison.s1.greeting_regard_afraid.01",
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.afraid",
+   "text": "My lodgers can hear me from every landing. Good day.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "she fears Frank and says who is within call"
+  },
+  {
+   "id": "sylvia_rennison.s1.greeting_regard_angry.01",
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.angry",
+   "text": "Not on my step. I've swept off better than you.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "she is angry with Frank"
+  },
+  {
+   "id": "sylvia_rennison.s1.greeting_regard_appearance.01",
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.appearance",
+   "text": "A black suit, three weeks after. Well. It's the thought.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank is in the funeral suit"
+  },
+  {
+   "id": "sylvia_rennison.s1.greeting_regard_neutral.01",
+   "who": "sylvia_rennison",
+   "situation": "greeting.regard.neutral",
+   "text": "The card says vacancies. It doesn't say for whom.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "at her door"
+  },
+  {
+   "id": "sylvia_rennison.s1.everyday.01",
+   "who": "sylvia_rennison",
+   "situation": "everyday",
+   "text": "Mr Agar holds my mortgage. Nothing against him in this hall.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about the house and who holds it"
+  },
+  {
+   "id": "sylvia_rennison.s1.at_work.01",
+   "who": "sylvia_rennison",
+   "situation": "at_work",
+   "text": "Step first. A house is judged by its step.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself, scrubbing the step"
+  },
+  {
+   "id": "sylvia_rennison.s1.in_rain.01",
+   "who": "sylvia_rennison",
+   "situation": "in_rain",
+   "text": "Rain. They'll bring half the quay in on their boots.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "on her step in the rain"
+  },
+  {
+   "id": "sylvia_rennison.s1.bumped.01",
+   "who": "sylvia_rennison",
+   "situation": "bumped",
+   "text": "This is a doorstep, not a thoroughfare.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into her on the step"
+  },
+  {
+   "id": "sylvia_rennison.s1.after_deed.01",
+   "who": "sylvia_rennison",
+   "situation": "after_deed",
+   "text": "Miss Grummitt saw you at the landing. Mickey's hours, she said.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "carry_seen"
+   },
+   "for": "from Tuesday, if Frank took the envelope down in the suit (the ferry clerk lodges with her); carry_seen: carried in the suit, Karen told Sylvia (scene 03)",
+   "when": {
+    "from_day": "tue",
+    "path": [
+     "carry_in_suit"
+    ]
+   }
+  },
+  {
+   "id": "sylvia_rennison.s1.after_deed.02",
+   "who": "sylvia_rennison",
+   "situation": "after_deed",
+   "text": "Forty-one doors. Mine has a bell. Kindly use it.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "boast"
+   },
+   "for": "from Tuesday, after Monday night's speech got round",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "want_speech_said"
+    ]
+   }
+  },
+  {
+   "id": "sylvia_rennison.s1.crime_face.01",
+   "who": "sylvia_rennison",
+   "situation": "crime_face",
+   "text": "I watched you do that. I don't forget faces. Or arrears.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "she saw Frank do it from her step and knows him"
+  },
+  {
+   "id": "sylvia_rennison.s1.crime_noise.01",
+   "who": "sylvia_rennison",
+   "situation": "crime_noise",
+   "text": "Not one of mine. I know mine by their tread.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise on the quay; she knows every lodger's tread"
+  },
+  {
+   "id": "sylvia_rennison.s1.ask.01",
+   "who": "sylvia_rennison",
+   "situation": "ask",
+   "text": "My lodger from Cammack's owes three Fridays. I'd like a word had.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "Danny's man, three weeks behind (Friday means Friday)"
+  },
+  {
+   "id": "sylvia_rennison.s1.refuse.01",
+   "who": "sylvia_rennison",
+   "situation": "refuse",
+   "text": "Rent's Friday, and Friday means Friday.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "anybody asks her for time; the casting sheet's own line"
+  },
+  {
+   "id": "sylvia_rennison.s1.refuse.02",
+   "who": "sylvia_rennison",
+   "situation": "refuse",
+   "text": "Nobody goes up to Miss Suddaby. She comes down, or doesn't.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "Frank asks to see June in her room"
+  },
+  {
+   "id": "sylvia_rennison.s1.gossip.01",
+   "who": "sylvia_rennison",
+   "situation": "gossip",
+   "text": "Cammack's man took your cab Monday, twenty to ten. Never came in.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "from Tuesday, if the envelope reached the landing: the fare the torch stopped on",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "carbon_at_landing"
+    ]
+   }
+  },
+  {
+   "id": "sylvia_rennison.s1.gossip.02",
+   "who": "sylvia_rennison",
+   "situation": "gossip",
+   "text": "Cammack's man is back. Hand strapped, and nothing to say.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "from Wednesday, if the envelope reached the landing on Monday",
+   "when": {
+    "from_day": "wed",
+    "story": [
+     "carbon_at_landing"
+    ]
+   }
+  },
+  {
+   "id": "sylvia_rennison.s1.gossip.03",
+   "who": "sylvia_rennison",
+   "situation": "gossip",
+   "text": "Two firemen lodged here, the week of the fire. Silent at breakfast.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the fire, what she holds"
+  },
+  {
+   "id": "sylvia_rennison.s1.farewell.01",
+   "who": "sylvia_rennison",
+   "situation": "farewell",
+   "text": "I notice who calls at this house, and when.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends on her step"
+  },
+  {
+   "id": "sylvia_rennison.s1.farewell.02",
+   "who": "sylvia_rennison",
+   "situation": "farewell",
+   "text": "That will do. I've beds to turn.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; she goes in"
+  },
+  {
+   "id": "sylvia_rennison.s1.farewell.03",
+   "who": "sylvia_rennison",
+   "situation": "farewell",
+   "text": "Twenty-six years. I know a payer by his boots. Good day.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-sylvia_rennison.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends, and she has thawed a little"
+  }
+ ]
+}

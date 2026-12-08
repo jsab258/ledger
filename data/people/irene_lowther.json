@@ -1,0 +1,81 @@
+{
+ "id": "irene_lowther",
+ "cast_id": "selma",
+ "called": "Irene",
+ "name": "Irene Lowther",
+ "age": 52,
+ "sex": "f",
+ "role": "A laundress at the laundry",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.6,
+  "b": 0.5,
+  "skin": 0,
+  "hair": [
+   "set",
+   "#6a5a4a"
+  ],
+  "top": [
+   "overall",
+   "#7a9aa8",
+   "#e8e4dc"
+  ],
+  "bot": [
+   "skirt",
+   "#30303a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.3,
+  "mouth": 0.8,
+  "law": 0.4,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "laundress (card)",
+ "home": "d_nr_33",
+ "sched": [
+  [
+   0.0,
+   "d_nr_33",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   7.75,
+   "launderette",
+   "the sorting room",
+   "mon-fri"
+  ],
+  [
+   16.0,
+   "d_nr_33",
+   "home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_33",
+   "asleep",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "laundry_worker",
+ "lines": {
+  "own": "lines/own-irene_lowther.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Irene Lowther, 52, a laundress. Knows whose sheets come in with what on them, and says nothing.",
+  "speak": "Few words, pursed lips, 'I couldn't say, love.'",
+  "life": "33 North Road.",
+  "rivals": "Keeps out of it."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "hook-cast.json selma (unnamed; named here); 2.14; 2.5.3; 3.2.3"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "victor_tasker",
+ "cast_id": null,
+ "called": "the laundry's owner",
+ "name": "Victor Tasker",
+ "age": 60,
+ "sex": "m",
+ "role": "Owns the laundry; held back Julie's last weeks' money",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.7,
+  "b": 0.7,
+  "skin": 0,
+  "hair": [
+   "comb_over",
+   "#8a8078"
+  ],
+  "top": [
+   "suit",
+   "#4a4038",
+   "#e0d8c8"
+  ],
+  "bot": [
+   "trousers",
+   "#4a4038"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.8,
+  "mouth": 0.5,
+  "law": 0.6,
+  "grudge": 0.6
+ },
+ "regard": 0.25,
+ "keepsQuiet": "friend",
+ "temper_why": "laundry owner who held back Julie's money (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon-fri"
+  ],
+  [
+   9.5,
+   "launderette",
+   "the office",
+   "mon-fri"
+  ],
+  [
+   12.5,
+   "edge_north",
+   "home in town",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "laundry_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Victor Tasker, 60, owns the laundry (the Washeteria and its back rooms). Held back the laid-off girls' last weeks.",
+  "speak": "Pompous, aggrieved.",
+  "life": "Up in town; the laundry office mornings.",
+  "rivals": "Complains to the Harbour Board clerk."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: side story 9 (the laundry's owner); the steam laundry and the Washeteria are one place on wave 1's map; 2.14; 2.5.3"
+}

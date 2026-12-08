@@ -1,0 +1,106 @@
+{
+ "id": "old_firm_man",
+ "cast_id": "outfit_man",
+ "called": "the old firm's man",
+ "name": "(never named: canon)",
+ "age": 59,
+ "sex": "m",
+ "role": "One of the old firm Mickey's arrangement was with; at the ferry landing after ten; the one old hand who stays on",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.74,
+  "b": 0.5,
+  "skin": 0,
+  "hair": [
+   "flatcap",
+   "#4a4a48"
+  ],
+  "top": [
+   "overcoat",
+   "#22242a",
+   "#3a3a3a"
+  ],
+  "bot": [
+   "trousers",
+   "#22242a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.9,
+  "greed": 0.3,
+  "mouth": 0.05,
+  "law": 0.0,
+  "grudge": 0.8
+ },
+ "regard": 0.3,
+ "keepsQuiet": "owner",
+ "temper_why": "loyal to Mickey thirty years: \"Not on here. Thirty year.\" (CAST)",
+ "home": "edge_west",
+ "sched": [
+  [
+   0.0,
+   "ferry_landing",
+   "the landing",
+   "mon-sat"
+  ],
+  [
+   1.25,
+   "edge_west",
+   "gone along the quay",
+   "mon-sat"
+  ],
+  [
+   9.0,
+   "caff",
+   "a tea in the corner",
+   "mon-sat"
+  ],
+  [
+   9.75,
+   "edge_west",
+   "gone",
+   "mon-sat"
+  ],
+  [
+   21.75,
+   "ferry_landing",
+   "the landing",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "ferry_landing",
+   "the landing",
+   "sun"
+  ],
+  [
+   1.25,
+   "edge_west",
+   "gone along the quay",
+   "sun"
+  ],
+  [
+   21.75,
+   "ferry_landing",
+   "the landing",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "A man of the old firm that worked the landing before the three rivals were anybody. Says 'Mickey's?' and nothing more.",
+  "speak": "Two words at a time.",
+  "life": "Comes and goes by the landing.",
+  "rivals": "The old firm needs its envelope and no talk; fears daylight."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon (never named); STORY-FRAME 2; hook-cast.json outfit_man; 2.14; 2.5.3",
+ "fallback_role": "the landing stands empty until the highest rival fills it (STORY-FRAME 5 Act IIa)"
+}

@@ -7,6 +7,14 @@ import { sub } from './out.js';
 import { pay, earn } from '../money.js';
 import { RULES } from '../rules.js';
 import { PIECE as MONEY } from './pieces/money.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_D = num('code.econ.d');
+const N_H_23 = num('code.econ.h_23');
+const N_H_8 = num('code.econ.h_8');
+const N_LENGTH = num('code.econ.length');
+const N_SPLICE_ARG_1 = num('code.econ.splice_arg_1');
+const N_SUB_FACE_ARG_3 = num('code.econ.sub_face_arg_3');
 
 const T = RULES.game.econ;
 const M = MONEY.fns;
@@ -14,7 +22,7 @@ const M = MONEY.fns;
 function flow(from, to, pence, why) {
   const x = X('econ');
   x.flows.push({ from, to, pence, why, t: Math.round(G.t) });
-  if (x.flows.length > 600) x.old += x.flows.splice(0, 200).length;
+  if (x.flows.length > N_LENGTH) x.old += x.flows.splice(0, N_SPLICE_ARG_1).length;
   if (to !== 'world') x.sum[to] += pence;
   if (from !== 'world') x.sum[from] -= pence;
 }
@@ -28,7 +36,7 @@ export function balances() {
 export function inWords() {
   const m = G.money,
     d = dayNow();
-  const rent = M.rentState(d % 7, hourNow(), !!G.story.flags.rent || X('econ').rentPaidWeek === Math.floor(d / 7));
+  const rent = M.rentState(d % N_D, hourNow(), !!G.story.flags.rent || X('econ').rentPaidWeek === Math.floor(d / N_D));
   return {
     pocket: M.words(m.clean),
     tin: M.words(m.dirty),
@@ -63,7 +71,7 @@ register({
         G.money.fares += pence;
         G.money.sinceWash += pence;
         const who = ['pauline', 'sheila', 'terry', 'kevin'].map((id) => G.people[id]).find((P) => P && P.space === 'mickeys' && !P.gone);
-        sub(`The other car has paid in: ${M.words(pence)}, for the fare book.`, who ? who.def.name : 'A slip on the counter', 'face', 6);
+        sub(`The other car has paid in: ${M.words(pence)}, for the fare book.`, who ? who.def.name : 'A slip on the counter', 'face', N_SUB_FACE_ARG_3);
         write(`The firm's other car paid in ${M.words(pence)}. It is in the fare book and his pocket.`, { key: 'firm-' + dayNow(), how: who ? who.def.name + ' says' : 'A slip on the counter' });
       }
     }
@@ -82,14 +90,14 @@ register({
   hourly(h, d) {
     const x = X('econ');
     // the firm drives without him: at the end of each day its own drivers' fares go into the book (the lazy path)
-    if (h === 23 && !x.firmDays[d]) {
+    if (h === N_H_23 && !x.firmDays[d]) {
       x.firmDays[d] = 1;
       const pence = M.firmDay(x.drivers, x.fareShare);
       if (pence > 0) x.firmDue = (x.firmDue || 0) + pence; // paid in at the office: he has it when he is next there
     }
     // Monday morning from the second week: the drivers' wages and the cars' upkeep come out of the fare book
-    const week = Math.floor(d / 7);
-    if (d % 7 === 0 && h === 8 && week >= 1 && x.wagesWeek < week) {
+    const week = Math.floor(d / N_D);
+    if (d % N_D === 0 && h === N_H_8 && week >= 1 && x.wagesWeek < week) {
       x.wagesWeek = week;
       const due = M.weekCosts(x.cars, x.drivers) - T.rentPence;
       if (pay(due, true, "the week's wages and upkeep")) {

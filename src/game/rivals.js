@@ -11,6 +11,18 @@ import { choose, scene, say } from './out.js';
 import { RULES } from '../rules.js';
 import { PIECE as RIV } from './pieces/rivals.js';
 import { letter, sign } from './ledgerx.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_HOUR_NOW_14 = num('code.rivals.hour_now_14');
+const N_HOUR_NOW_17 = num('code.rivals.hour_now_17');
+const N_H_12 = num('code.rivals.h_12');
+const N_H_9 = num('code.rivals.h_9');
+const N_LOYALTY = num('code.rivals.loyalty');
+const N_M = num('code.rivals.m');
+const N_RUNG = num('code.rivals.rung');
+const N_TELL_ARG_2_7 = num('code.rivals.tell_arg_2_7');
+const N_TELL_ARG_2_8 = num('code.rivals.tell_arg_2_8');
 
 const T = RULES.game.rivals;
 const R = RIV.fns;
@@ -30,7 +42,7 @@ export function learns(id, by, what, e, t = G.t) {
 function climbAll() {
   const x = X('rivals');
   for (const id in x.r) {
-    const sooner = G.story.flags.choice === 'wind' ? T.rivalsComeSoonerIfArrangementEndedGameDays * 1440 : 0;
+    const sooner = G.story.flags.choice === 'wind' ? T.rivalsComeSoonerIfArrangementEndedGameDays * N_GAME_MINUTES_PER_DAY : 0;
     if (!R.standing(x.sitDown, id, x.r[id].rung).mayClimb) continue; // what the sit-down settled stands (3.5.5)
     const r = R.climb(id, x.r[id], G.t + (x.r[id].rung === 0 ? sooner : 0));
     if (!r.climbed) continue;
@@ -48,16 +60,16 @@ async function showMoves() {
     Rv = T.rivals[m.id];
   if (sh.how === 'said to his face') {
     const P = (sh.by && P_(sh.by) && here(P_(sh.by), RULES.game.law.signHeardWithinMetres) ? P_(sh.by) : null) || G.named.find((Q) => Rv.eyes.includes(Q.id) && here(Q, RULES.game.law.signHeardWithinMetres));
-    if (!P && m.rung < 3) return; // it waits for one of its people to be near him
+    if (!P && m.rung < N_RUNG) return; // it waits for one of its people to be near him
     m.shownT = Math.round(G.t);
     if (sh.pressure) return pressure(m, P);
     if (sh.sitDown) return sitDown(m);
-    tell('"' + sh.line + '"', P.def.name, 7);
+    tell('"' + sh.line + '"', P.def.name, N_TELL_ARG_2_7);
     write(`${P.def.name} says ${sh.line[0].toLowerCase() + sh.line.slice(1)}`, { who: P.id, how: 'Said to his face', key: 'rival:' + m.id + ':' + m.rung });
   } else {
     if (t.space !== 'street' && t.space !== 'mickeys') return;
     m.shownT = Math.round(G.t);
-    tell(sh.line, '', 8);
+    tell(sh.line, '', N_TELL_ARG_2_8);
     write(sh.line + (sh.threat ? ` That is ${called(m.id)}.` : ''), { how: 'Saw it himself', key: 'rival:' + m.id + ':' + m.rung });
     if (sh.threat) threat(m.id);
   }
@@ -89,11 +101,11 @@ function threat(id) {
   if (id === 'widow') {
     const men = G.x.crew.men,
       worst = Object.keys(men).filter((k) => men[k].in && !['sheila', 'ron', 'pauline'].includes(k)).sort((a, b) => men[a].loyalty - men[b].loyalty)[0];
-    if (worst && men[worst].loyalty < 0.5) {
+    if (worst && men[worst].loyalty < N_LOYALTY) {
       Object.assign(men[worst], { in: false, fate: 'poached' });
       write(`${RULES.game.crew.men[worst].name} drives for the Widow now.`, { how: 'Found out', key: 'poached:' + worst });
     }
-  } else if (id === 'agar') G.x.econ.drivers = Math.max(1, G.x.econ.drivers - 1), (x.inspectUntilT = G.t + 2 * 1440);
+  } else if (id === 'agar') G.x.econ.drivers = Math.max(1, G.x.econ.drivers - 1), (x.inspectUntilT = G.t + 2 * N_GAME_MINUTES_PER_DAY);
   else if (G.x.law) G.x.law.deeds.push({ street: 'Quay Street', seen: true, t: G.t }, { street: 'Quay Street', seen: true, t: G.t }, { street: 'Quay Street', seen: true, t: G.t }); // heat he did not earn
 }
 // ---- the sit-down (3.5.5): one head; accept, defy, or counter with what he knows ----
@@ -121,12 +133,12 @@ function standingWeek() {
   if (sd.how === 'under') {
     if (pay(sd.tributePencePerWeek, false, sd.headCalled + "'s share, Friday")) {
       sd.weeksPaid++;
-      tell(`A man of ${sd.headCalled}'s is at the counter for the Friday envelope. ${quid(sd.tributePencePerWeek)} goes up the hill.`, '', 8);
+      tell(`A man of ${sd.headCalled}'s is at the counter for the Friday envelope. ${quid(sd.tributePencePerWeek)} goes up the hill.`, '', N_TELL_ARG_2_8);
       write(`Friday: ${quid(sd.tributePencePerWeek)} to ${sd.headCalled}. That is what being under him costs, and what keeps the other two off.`, { how: 'Did it', key: 'tribute:' + sd.weeksPaid });
     } else {
       // he has not got it: the head's second move comes, as for any man who does not pay
       sd.weeksShort++;
-      tell(`The Friday envelope for ${sd.headCalled} is short. His man looks at it, and leaves it on the counter.`, '', 8);
+      tell(`The Friday envelope for ${sd.headCalled} is short. His man looks at it, and leaves it on the counter.`, '', N_TELL_ARG_2_8);
       write(`Could not make ${sd.headCalled}'s Friday share. It will be answered.`, { how: 'Did it', key: 'tributeshort:' + sd.weeksShort });
       threat(sd.head);
     }
@@ -135,10 +147,10 @@ function standingWeek() {
 function standingDay() {
   const x = X('rivals'),
     sd = x.sitDown;
-  if (!sd || sd.how !== 'war' || G.t - sd.lastThreatT < sd.headThreatEveryGameDays * 1440) return;
+  if (!sd || sd.how !== 'war' || G.t - sd.lastThreatT < sd.headThreatEveryGameDays * N_GAME_MINUTES_PER_DAY) return;
   sd.lastThreatT = G.t;
   const Rv = T.rivals[sd.head];
-  tell(`${sd.headCalled} again: ${Rv.second}.`, '', 8);
+  tell(`${sd.headCalled} again: ${Rv.second}.`, '', N_TELL_ARG_2_8);
   write(`At war with ${sd.headCalled}: ${Rv.second}. It will come every week until one of them stops.`, { how: 'Saw it himself', key: 'war:' + Math.round(G.t) });
   threat(sd.head);
 }
@@ -179,7 +191,7 @@ register({
   },
   minute(m) {
     eyesSaw();
-    if (m % 5 === 0) showMoves();
+    if (m % N_M === 0) showMoves();
     const x = X('rivals');
     if (x.inspectUntilT && G.t >= x.inspectUntilT) {
       x.inspectUntilT = null;
@@ -187,11 +199,11 @@ register({
     }
   },
   hourly(h) {
-    if (h === 9 && (G.x.acts ? G.x.acts.act : 1) >= 2) climbAll();
-    if (h === 12) standingDay();
+    if (h === N_H_9 && (G.x.acts ? G.x.acts.act : 1) >= 2) climbAll();
+    if (h === N_H_12) standingDay();
   },
   hotspots(out) {
-    if (G.tom.space === 'tearoom' && hourNow() >= 14 && hourNow() < 17 && G.x.acts && G.x.acts.fired.includes('rivalNoticed')) out.push({ k: 'T', t: "Keith Garbutt's table", run: fixer });
+    if (G.tom.space === 'tearoom' && hourNow() >= N_HOUR_NOW_14 && hourNow() < N_HOUR_NOW_17 && G.x.acts && G.x.acts.fired.includes('rivalNoticed')) out.push({ k: 'T', t: "Keith Garbutt's table", run: fixer });
   },
   hook: {
     x: () => X('rivals'),

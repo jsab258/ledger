@@ -9,6 +9,15 @@ import { RULES } from '../rules.js';
 import { PIECE as STORY } from './pieces/story.js';
 import { PIECE as LIFE } from './pieces/life.js';
 import { inWords } from './econ.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_BELL = num('code.ledgerx.bell');
+const N_DAY_NOW = num('code.ledgerx.day_now');
+const N_H = num('code.ledgerx.h');
+const N_SFX_ARG_1_0P2 = num('code.ledgerx.sfx_arg_1_0p2');
+const N_SFX_ARG_1_0P5 = num('code.ledgerx.sfx_arg_1_0p5');
+const N_SFX_CLOTH_ARG_1 = num('code.ledgerx.sfx_cloth_arg_1');
+const N_SLICE_ARG_1 = num('code.ledgerx.slice_arg_1');
 
 const T = RULES.game.ledgerx;
 
@@ -16,7 +25,7 @@ const T = RULES.game.ledgerx;
 export function sign(kind, text) {
   const x = X('ledgerx');
   if (!x.signs.some((s) => s.kind === kind && s.text === text)) x.signs.push({ kind, text, t: Math.round(G.t) });
-  write(text, { key: 'sign:' + kind + ':' + text.slice(0, 40), how: 'Saw it himself' });
+  write(text, { key: 'sign:' + kind + ':' + text.slice(0, N_SLICE_ARG_1), how: 'Saw it himself' });
 }
 export const signsShown = () => [...new Set(X('ledgerx').signs.map((s) => s.kind))];
 // Tom's reading: how things stand as he sees them, on request and at each act's end.
@@ -63,13 +72,13 @@ register({
     // the chapel bell strikes the hours by day (A31); it is a sound, shown in words only with "sound shown" on
     if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.settings.soundShown && G.tom.space === 'street') tell(`[the chapel bell: ${hourWords(h)}]`, '');
     // heard in the mix, by its strokes, wherever he is in the Hook (louder near the chapel)
-    if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.hooks.sfx) G.hooks.sfx('bell:' + (h % 12 || 12), G.tom.space === 'street' ? 0.5 : 0.2);
+    if (LIFE.fns.time({ hour: h, minute: 0 }).bell && G.hooks.sfx) G.hooks.sfx('bell:' + (h % N_H || N_BELL), G.tom.space === 'street' ? N_SFX_ARG_1_0P5 : N_SFX_ARG_1_0P2);
   },
   key(code) {
     if (code === 'KeyN') {
       // the watch: a glance at his wrist, the hour for two seconds, no screen clock (ER-TIME-01)
-      showWatch(hourNow(), `${hourWords(hourNow())}, ${DAYS[dayNow() % 7]}`, T.watchShowsRealSeconds);
-      if (G.hooks.sfx) G.hooks.sfx('cloth', 0.05);
+      showWatch(hourNow(), `${hourWords(hourNow())}, ${DAYS[dayNow() % N_DAY_NOW]}`, T.watchShowsRealSeconds);
+      if (G.hooks.sfx) G.hooks.sfx('cloth', N_SFX_CLOTH_ARG_1);
       return true;
     }
     if (code === 'Period') {

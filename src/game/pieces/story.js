@@ -5,9 +5,16 @@
 // sign before it decides, and no ending lands while Tom's own reading says things are quiet.
 import { TUNE as A } from '../tune/acts.js';
 import { TUNE as E } from '../tune/endings.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_ACT_3 = num('code.pieces.story.act_3');
+const N_ACT_4 = num('code.pieces.story.act_4');
+const N_LENGTH = num('code.pieces.story.length');
+const N_M_INDEX_3 = num('code.pieces.story.m_index_3');
+const N_M_INDEX_4 = num('code.pieces.story.m_index_4');
 
 // Which act it is. s: { answeredSheila, cars, weeks, sitDownDone, inspectionDone }
-const act = (s) => (!s.answeredSheila ? 1 : s.inspectionDone ? 4 : s.sitDownDone || s.weeksInAct2 >= A.act2AtMostGameWeeks ? 3 : 2);
+const act = (s) => (!s.answeredSheila ? 1 : s.inspectionDone ? N_ACT_4 : s.sitDownDone || s.weeksInAct2 >= A.act2AtMostGameWeeks ? N_ACT_3 : 2);
 // Act II's beats: every beat whose state holds and has not fired, in the written order.
 function beats(s, fired) {
   const anyRivalRung = Math.max(0, ...Object.values(s.rivals || {}).map((r) => r.rung || 0));
@@ -15,7 +22,7 @@ function beats(s, fired) {
   const holds = (expr) => expr.split('&&').every((c) => {
     const m = /^\s*(!?)(\w+)\s*(>=)?\s*(\d+)?\s*$/.exec(c);
     const v = env[m[2]];
-    return m[3] ? v >= +m[4] : m[1] ? !v : !!v;
+    return m[N_M_INDEX_3] ? v >= +m[N_M_INDEX_4] : m[1] ? !v : !!v;
   });
   return A.beats.filter((b) => !fired.includes(b.id) && holds(b.when)).map((b) => ({ id: b.id, says: b.says }));
 }
@@ -31,7 +38,7 @@ function inspect(day, books, choice, inWritingUsed = 0) {
   const grade = state === 'stands' || lieHeld ? 'holds' : state === 'strained' ? 'questions' : 'fails';
   return { grade, manner: grade === 'holds' ? 'he nods and turns the page' : grade === 'questions' ? 'he reads the same line twice' : 'he stops being courteous', sign: grade === 'holds' ? null : E.signs.inspector, done: day >= A.inspectionItems.length - 1 };
 }
-const inspectionResult = (grades) => (grades.filter((g) => g === 'fails').length >= 2 || grades.filter((g) => g !== 'holds').length >= 4 ? 'the books do not hold' : 'the books hold');
+const inspectionResult = (grades) => (grades.filter((g) => g === 'fails').length >= 2 || grades.filter((g) => g !== 'holds').length >= N_LENGTH ? 'the books do not hold' : 'the books hold');
 // The ending, as a state. s: { business (the firm stands at the close), booksHold, friendHolds, streetHoldsRackets,
 // hunted (a manhunt for a killing), handedOver (to someone who can keep it), charged }
 function ending(s) {

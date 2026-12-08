@@ -1,0 +1,604 @@
+{
+ "file": "lines/own-brenda_laverack.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/brenda_laverack.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Brenda Laverack's own street lines: once a day each (3.6.3). 60 needed, 36 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "brenda_laverack.own.to_write",
+   "who": "brenda_laverack",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/brenda_laverack.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
+   "words": 44
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_stranger.01",
+   "who": "brenda_laverack",
+   "situation": "greeting.stranger",
+   "text": "Cab? Next door. Two minutes, they'll say. Bring a chair.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "Frank off the boat with his case, before she knows whose he is"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_owner.01",
+   "who": "brenda_laverack",
+   "situation": "greeting.owner",
+   "text": "Morning, next door. Brenda. Smell's mine, noise is Pauline's.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "first meeting; her shop shares a wall with the office"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_owner.02",
+   "who": "brenda_laverack",
+   "situation": "greeting.owner",
+   "text": "Mickey's nephew? You don't favour him. That's a compliment.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "her first good look at Frank"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_owner.03",
+   "who": "brenda_laverack",
+   "situation": "greeting.owner",
+   "text": "Twenty year younger, love, and your fish would be free.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "likes"
+    ]
+   },
+   "for": "a tease across the counter once she has taken to Frank"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_regard_afraid.01",
+   "who": "brenda_laverack",
+   "situation": "greeting.regard.afraid",
+   "text": "Look at that. Me, gone quiet. You've done that.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "she fears Frank: the town's mouth with nothing to say"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_regard_angry.01",
+   "who": "brenda_laverack",
+   "situation": "greeting.regard.angry",
+   "text": "I've nowt for you today. No fish, no news.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "she is angry with Frank and withholds both her trades"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_regard_appearance.01",
+   "who": "brenda_laverack",
+   "situation": "greeting.regard.appearance",
+   "text": "You want ice on that. I've a shopful. Come here.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank is bloodied"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_regard_appearance.02",
+   "who": "brenda_laverack",
+   "situation": "greeting.regard.appearance",
+   "text": "That's Mickey's coat walking. Gave me a turn, love.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank is in Mickey's coat"
+  },
+  {
+   "id": "brenda_laverack.s1.greeting_regard_neutral.01",
+   "who": "brenda_laverack",
+   "situation": "greeting.regard.neutral",
+   "text": "Now then. Cod, haddock, or just the news?",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "at her counter"
+  },
+  {
+   "id": "brenda_laverack.s1.everyday.01",
+   "who": "brenda_laverack",
+   "situation": "everyday",
+   "text": "Haddock's dear this week and it's not even good haddock.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "at her counter; the casting sheet's own line"
+  },
+  {
+   "id": "brenda_laverack.s1.everyday.02",
+   "who": "brenda_laverack",
+   "situation": "everyday",
+   "text": "Cod's two pound sixty. I pay what Jensen's shed says.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "prices, and who sets them on the fish dock"
+  },
+  {
+   "id": "brenda_laverack.s1.everyday.03",
+   "who": "brenda_laverack",
+   "situation": "everyday",
+   "text": "That fire smoked my shop a week. Day's fish, gone.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the warehouse fire, as far as it touched her"
+  },
+  {
+   "id": "brenda_laverack.s1.everyday.04",
+   "who": "brenda_laverack",
+   "situation": "everyday",
+   "text": "Two berths to close, says the Pilot. Wraps cod lovely.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "from Tuesday: the week's first Pilot and its headline",
+   "when": {
+    "from_day": "tue",
+    "until_week": 1
+   }
+  },
+  {
+   "id": "brenda_laverack.s1.at_work.01",
+   "who": "brenda_laverack",
+   "situation": "at_work",
+   "text": "Three boxes ordered, three paid for. Count them again, Brenda.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself over the morning's boxes; her order has been coming up short"
+  },
+  {
+   "id": "brenda_laverack.s1.at_work.02",
+   "who": "brenda_laverack",
+   "situation": "at_work",
+   "text": "Ron's dinner to one side. He'll be in at twelve.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "to herself before dinner time"
+  },
+  {
+   "id": "brenda_laverack.s1.in_rain.01",
+   "who": "brenda_laverack",
+   "situation": "in_rain",
+   "text": "Rain's doing my step for me. First help all week.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "she hoses her step every morning"
+  },
+  {
+   "id": "brenda_laverack.s1.bumped.01",
+   "who": "brenda_laverack",
+   "situation": "bumped",
+   "text": "Steady, love. Knife in this hand, haddock in that.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into her at the shop door"
+  },
+  {
+   "id": "brenda_laverack.s1.bumped.02",
+   "who": "brenda_laverack",
+   "situation": "bumped",
+   "text": "Mind the box! That's Ada's bit of fish you're wearing.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into her while she carries an order"
+  },
+  {
+   "id": "brenda_laverack.s1.after_deed.01",
+   "who": "brenda_laverack",
+   "situation": "after_deed",
+   "text": "Backwards down the tenfoot. I've told it nine times already.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "drive"
+   },
+   "for": "after the two real minutes and the tenfoot (deed F1), from Monday noon",
+   "when": {
+    "path": [
+     "f1_driven"
+    ]
+   }
+  },
+  {
+   "id": "brenda_laverack.s1.after_deed.02",
+   "who": "brenda_laverack",
+   "situation": "after_deed",
+   "text": "I've rung for a car for my sister. Blame yourself.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "drive"
+   },
+   "for": "after deed F1: the office telephone rings more than it did",
+   "when": {
+    "path": [
+     "f1_driven"
+    ]
+   }
+  },
+  {
+   "id": "brenda_laverack.s1.after_deed.03",
+   "who": "brenda_laverack",
+   "situation": "after_deed",
+   "text": "Let a debt keep? I've said clever, not soft.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "mercy"
+   },
+   "for": "a debt left to stand, such as Julie Kettlewell's nine pounds"
+  },
+  {
+   "id": "brenda_laverack.s1.after_deed.04",
+   "who": "brenda_laverack",
+   "situation": "after_deed",
+   "text": "Out at ten, Mrs Rennison says. Same as your uncle.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "carry_seen"
+   },
+   "for": "from Wednesday, if Frank took the envelope down in the suit (Karen told Sylvia, Sylvia told her)",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "carry_in_suit"
+    ]
+   }
+  },
+  {
+   "id": "brenda_laverack.s1.after_deed.05",
+   "who": "brenda_laverack",
+   "situation": "after_deed",
+   "text": "You put the wind up him. Half my queue watched.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "threat"
+   },
+   "for": "a threat made in the street, as when the debts are collected"
+  },
+  {
+   "id": "brenda_laverack.s1.crime_face.01",
+   "who": "brenda_laverack",
+   "situation": "crime_face",
+   "text": "I saw that. I've never kept a thing quiet yet.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "she saw Frank do it and knows him"
+  },
+  {
+   "id": "brenda_laverack.s1.crime_noise.01",
+   "who": "brenda_laverack",
+   "situation": "crime_noise",
+   "text": "What was that? Watch the till.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise up the street; she goes to her door"
+  },
+  {
+   "id": "brenda_laverack.s1.ask.01",
+   "who": "brenda_laverack",
+   "situation": "ask",
+   "text": "Car to the fish dock, half four. Real half four.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "her dawn fare from North Road to the boxes"
+  },
+  {
+   "id": "brenda_laverack.s1.ask.02",
+   "who": "brenda_laverack",
+   "situation": "ask",
+   "text": "My fish order's coming up short. Come down one dawn.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "her boxes are being signed for under her name (Haddock's dear)"
+  },
+  {
+   "id": "brenda_laverack.s1.refuse.01",
+   "who": "brenda_laverack",
+   "situation": "refuse",
+   "text": "Keep it quiet? You've come to the wrong shop, love.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks her to keep something to herself"
+  },
+  {
+   "id": "brenda_laverack.s1.gossip.01",
+   "who": "brenda_laverack",
+   "situation": "gossip",
+   "text": "White hatchback, lifting your boat fares. No sign. Cammack's.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "what she has watched at the landing"
+  },
+  {
+   "id": "brenda_laverack.s1.gossip.02",
+   "who": "brenda_laverack",
+   "situation": "gossip",
+   "text": "Ron's in every dinner time. Says less than my cod.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Ron Kirby"
+  },
+  {
+   "id": "brenda_laverack.s1.gossip.03",
+   "who": "brenda_laverack",
+   "situation": "gossip",
+   "text": "Mrs Rennison bought a fillet short today. Somebody's bed's empty.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Tuesday, if the envelope reached the landing: Danny's lodger was out all night",
+   "when": {
+    "from_day": "tue",
+    "until_day": "tue",
+    "story": [
+     "carbon_at_landing"
+    ]
+   }
+  },
+  {
+   "id": "brenda_laverack.s1.gossip.04",
+   "who": "brenda_laverack",
+   "situation": "gossip",
+   "text": "Julie Kettlewell. Twelve years on the presses, twelve weeks' notice.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Julie, one of the five names in the debt book"
+  },
+  {
+   "id": "brenda_laverack.s1.gossip.05",
+   "who": "brenda_laverack",
+   "situation": "gossip",
+   "text": "Mickey's two minutes meant when he'd finished his tea.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "answers what Mickey was like"
+  },
+  {
+   "id": "brenda_laverack.s1.farewell.01",
+   "who": "brenda_laverack",
+   "situation": "farewell",
+   "text": "Ta-ra, next door. Bang on the wall.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "a talk ends at her shop"
+  },
+  {
+   "id": "brenda_laverack.s1.farewell.02",
+   "who": "brenda_laverack",
+   "situation": "farewell",
+   "text": "Go on. It'll be round the parade by dinner.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "a talk ends; whatever was said will be passed on"
+  },
+  {
+   "id": "brenda_laverack.s1.farewell.03",
+   "who": "brenda_laverack",
+   "situation": "farewell",
+   "text": "Go careful, love. I've just hosed that.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-brenda_laverack.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "a talk ends on her wet step"
+  }
+ ]
+}

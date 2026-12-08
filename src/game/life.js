@@ -12,6 +12,26 @@ import { RULES } from '../rules.js';
 import { PIECE as LIFE } from './pieces/life.js';
 import { PIECE as EYES } from './pieces/eyes.js';
 import { ellisEvent } from './law.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_CROWD_ARG_3 = num('code.life.crowd_arg_3');
+const N_CROWD_DRY_ARG_3 = num('code.life.crowd_dry_arg_3');
+const N_D = num('code.life.d');
+const N_FLOOR = num('code.life.floor');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_HYP = num('code.life.hyp');
+const N_H_15 = num('code.life.h_15');
+const N_H_18 = num('code.life.h_18');
+const N_H_22 = num('code.life.h_22');
+const N_H_22P5 = num('code.life.h_22p5');
+const N_H_5 = num('code.life.h_5');
+const N_H_6 = num('code.life.h_6');
+const N_H_7 = num('code.life.h_7');
+const N_H_8 = num('code.life.h_8');
+const N_N = num('code.life.n');
+const N_SEV = num('code.life.sev');
+const N_TELL_ARG_2 = num('code.life.tell_arg_2');
+const N_WEEKDAY = num('code.life.weekday');
 
 const T = RULES.game.life;
 const L = LIFE.fns;
@@ -22,15 +42,15 @@ export const today = () => L.calendar(dayNow());
 function crowd(base) {
   const h = hourNow(),
     w = G.weather.kind;
-  const plain = L.crowd(h, 'dry', 0, 100) || 1;
-  return Math.max(base ? 1 : 0, Math.round((base * L.crowd(h, w, dayNow(), 100)) / plain));
+  const plain = L.crowd(h, 'dry', 0, N_CROWD_DRY_ARG_3) || 1;
+  return Math.max(base ? 1 : 0, Math.round((base * L.crowd(h, w, dayNow(), N_CROWD_ARG_3)) / plain));
 }
 // ---- the paper (A19): twice a week; every printed line traces to what Alison saw or was told ----
 function printPaper(d) {
   const x = X('life'),
     A = P_('alison');
   if (!A || x.papers[d]) return;
-  const holds = A.mind.mem.filter((m) => KINDS[G.ev[m.e].kind] && !KINDS[G.ev[m.e].kind].priv && !KINDS[G.ev[m.e].kind].word && (KINDS[G.ev[m.e].kind].sev >= 0.3) && !x.printed[m.e]).map((m) => ({ words: KINDS[G.ev[m.e].kind].truth(G.ev[m.e]), src: m.src === 'told' ? 'told by ' + (m.from || 'somebody') : m.src === 'heard' ? 'heard it' : 'saw it', e: m.e, sure: m.sure, namesHim: attached(m) }));
+  const holds = A.mind.mem.filter((m) => KINDS[G.ev[m.e].kind] && !KINDS[G.ev[m.e].kind].priv && !KINDS[G.ev[m.e].kind].word && (KINDS[G.ev[m.e].kind].sev >= N_SEV) && !x.printed[m.e]).map((m) => ({ words: KINDS[G.ev[m.e].kind].truth(G.ev[m.e]), src: m.src === 'told' ? 'told by ' + (m.from || 'somebody') : m.src === 'heard' ? 'heard it' : 'saw it', e: m.e, sure: m.sure, namesHim: attached(m) }));
   const p = L.paper(holds, d);
   if (!p.out) return;
   x.papers[d] = { lines: p.lines, t: Math.round(G.t) };
@@ -48,7 +68,7 @@ function readPaper() {
     d = Object.keys(x.papers).map(Number).sort((a, b) => b - a)[0];
   const p = x.papers[d];
   x.read[d] = true;
-  panel(`<h2>The paper, ${DAYS[d % 7]}</h2><p>The local page.</p>${p.lines.length ? p.lines.map((l) => `<p>${esc(l.text)}.</p>`).join('') : '<p>Tides, a jumble sale at the chapel hall, and the Harbour Board minutes.</p>'}<p><button data-act="close">Fold it</button></p>`, 'paper');
+  panel(`<h2>The paper, ${DAYS[d % N_D]}</h2><p>The local page.</p>${p.lines.length ? p.lines.map((l) => `<p>${esc(l.text)}.</p>`).join('') : '<p>Tides, a jumble sale at the chapel hall, and the Harbour Board minutes.</p>'}<p><button data-act="close">Fold it</button></p>`, 'paper');
   for (const l of p.lines) if (/Tom|Mickey's/.test(l.text)) write(`The paper has it: ${l.text}.`, { key: 'paper:' + l.e, who: 'alison', how: 'Read it in the paper' });
 }
 // ---- street happenings (A18): placed by the town's state and the hour, never by dice ----
@@ -59,19 +79,19 @@ function states() {
     const P = P_(id);
     return !!P && !P.gone && !P.dead && P.space === 'street';
   };
-  return { grocerOpen: h >= 8 && h < 18 && c.weekday !== 6, darrenOut: out('darren'), evening: h >= 18, noraHome: !!P_('nora') && P_('nora').space === 'home', marketDay: c.weekday === T.marketDayWeekday, ferryHour: h >= 15 && h < 22.5, normanOnRow: out('norman'), night: h >= 22 || h < 5, sylviaHome: !!P_('sylvia') && P_('sylvia').space !== 'street' };
+  return { grocerOpen: h >= N_H_8 && h < N_H_18 && c.weekday !== N_WEEKDAY, darrenOut: out('darren'), evening: h >= N_H_18, noraHome: !!P_('nora') && P_('nora').space === 'home', marketDay: c.weekday === T.marketDayWeekday, ferryHour: h >= N_H_15 && h < N_H_22P5, normanOnRow: out('norman'), night: h >= N_H_22 || h < N_H_5, sylviaHome: !!P_('sylvia') && P_('sylvia').space !== 'street' };
 }
 function placeHappenings() {
   const x = X('life');
   if (x.live) {
-    if (G.t - x.live.t > 90) x.live = null; // it drifts away if nobody takes it up
+    if (G.t - x.live.t > N_N) x.live = null; // it drifts away if nobody takes it up
     return;
   }
   const s = Object.assign(states(), { hour: hourNow(), playedSeconds: G.played, dayIndex: dayNow() });
   const [tx, tz] = tomXZ();
   for (const h of T.happenings) {
     const r = L.happening(h, s, x.happened);
-    if (!r.place || hyp(tx, tz, h.at[0], h.at[1]) > 70) continue;
+    if (!r.place || hyp(tx, tz, h.at[0], h.at[1]) > N_HYP) continue;
     x.live = { id: h.id, t: G.t, by: r.by };
     x.happened.push({ id: h.id, street: h.street, playedSeconds: G.played, dayIndex: dayNow(), by: r.by, taken: null });
     return;
@@ -85,7 +105,7 @@ async function happening(h) {
   write(c[2], { how: 'Did it', who: h.who && G.people[h.who] && !G.people[h.who].anon ? h.who : undefined });
   const log = x.happened[x.happened.length - 1];
   log.taken = c[1];
-  if (h.returns && c[1] !== 'walked_past') x.returns.push({ id: h.id, dueT: G.t + T.happeningReturnsAfterGameDays * 1440, text: h.returns });
+  if (h.returns && c[1] !== 'walked_past') x.returns.push({ id: h.id, dueT: G.t + T.happeningReturnsAfterGameDays * N_GAME_MINUTES_PER_DAY, text: h.returns });
   x.live = null;
 }
 // ---- bodies and the missing (2.16): a body is never wiped; a missing routine becomes the town's question ----
@@ -94,10 +114,10 @@ function bodies(d) {
   for (const b of x.bodies) {
     if (b.found || b.asked) continue;
     // lying where a routine passes it is found by whoever really passes (game/traces.js); never found, he is missed
-    if (d - Math.floor(b.t / 1440) >= T.missingAskedAfterGameDays) {
+    if (d - Math.floor(b.t / N_GAME_MINUTES_PER_DAY) >= T.missingAskedAfterGameDays) {
       b.asked = Math.round(G.t);
       ellisEvent('talk');
-      write(`People are asking where ${b.name} has got to. Nobody has seen ${b.sex === 'f' ? 'her' : 'him'} since ${DAYS[Math.floor(b.t / 1440) % 7]}.`, { key: 'missing:' + b.id, how: 'The street says' });
+      write(`People are asking where ${b.name} has got to. Nobody has seen ${b.sex === 'f' ? 'her' : 'him'} since ${DAYS[Math.floor(b.t / N_GAME_MINUTES_PER_DAY) % N_FLOOR]}.`, { key: 'missing:' + b.id, how: 'The street says' });
     }
   }
 }
@@ -114,19 +134,19 @@ register({
     for (const r of x.returns)
       if (!r.done && G.t >= r.dueT && G.tom.space === 'street' && !G.paused) {
         r.done = true; // a stranger he helped turns up days later with a small favour (A18)
-        tell(r.text, '', 8);
+        tell(r.text, '', N_TELL_ARG_2);
         write(r.text, { how: 'A man he once helped said' });
       }
   },
   hourly(h, d) {
     const x = X('life'),
       c = L.calendar(d);
-    if (h === 6 && c.paperOut) printPaper(d);
-    if (h === 7 && x.calSaid !== d && c.is.length) {
+    if (h === N_H_6 && c.paperOut) printPaper(d);
+    if (h === N_H_7 && x.calSaid !== d && c.is.length) {
       x.calSaid = d;
       write(`${DAYS[c.weekday]}: ${c.is.join('; ')}.`, { key: 'cal:' + d, how: 'The day it is' });
     }
-    if (h === 7) bodies(d);
+    if (h === N_H_7) bodies(d);
   },
   hotspots(out) {
     const x = X('life'),

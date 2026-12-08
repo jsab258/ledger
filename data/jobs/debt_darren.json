@@ -1,0 +1,77 @@
+{
+ "id": "debt_darren",
+ "kind": "collection",
+ "name": "Mickey's debt book: Darren, 22 pounds",
+ "giver": "sheila_dunn",
+ "act_min": 1,
+ "rung_min": 1,
+ "when": "day two: Sheila opens Mickey's debt book on the counter",
+ "window": null,
+ "offer": [
+  "Mickey's debt book, the page for Darren."
+ ],
+ "steps": [
+  {
+   "id": "find",
+   "at": "rank_mickeys",
+   "verb": "find the debtor where the routine has him: 12:30 to 13:30 and 16:00 to 19:00 at the rank (routines.json)",
+   "keys": [
+    {
+     "way": "talk",
+     "how": "the routine (ask Ron where he'll be)"
+    },
+    {
+     "way": "watch",
+     "how": "wait for him there"
+    },
+    {
+     "way": "choice",
+     "how": "send Darren to fetch him"
+    }
+   ],
+   "fail": null,
+   "words": "Darren Milner. £22. Tuesday 8 May 1990. Lent against the bits he did for the office, messages and watching a door. Pays in what he hears, never cash.",
+   "lines": [
+    "Darren Milner. £22. Tuesday 8 May 1990. Lent against the bits he did for the office, messages and watching a door. Pays in what he hears, never cash."
+   ]
+  },
+  {
+   "id": "collect",
+   "at": "rank_mickeys",
+   "verb": "collect: pays in what he hears",
+   "keys": [
+    {
+     "way": "threat",
+     "how": "front him up at the rank"
+    },
+    {
+     "way": "choice",
+     "how": "take what he hears instead"
+    },
+    {
+     "way": "choice",
+     "how": "strike the debt out"
+    }
+   ],
+   "fail": null,
+   "words": "Darren sells what he hears at Rita's before dinner. He is down at Cammack's lock-ups most evenings, and he would not like Ron to know it.",
+   "lines": [
+    "Darren sells what he hears at Rita's before dinner. He is down at Cammack's lock-ups most evenings, and he would not like Ron to know it."
+   ]
+  }
+ ],
+ "pay": {
+  "to": "tin",
+  "pence": 0,
+  "pays_in": "what he hears (a hook or a tip), never cash (ECONOMY 5.3)"
+ },
+ "ledger": "Darren Milner. £22. Tuesday 8 May 1990. Lent against the bits he did for the office, messages and watching a door. Pays in what he hears, never cash. Darren sells what he hears at Rita's before dinner. He is down at Cammack's lock-ups most evenings, and he would not like Ron to know it.",
+ "returns": "squeezing or letting a debt go is told on the street within a game day",
+ "people": [
+  "darren_milner"
+ ],
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "BLUEPRINT-02 2.8.1; BLUEPRINT-03 3.5.2; STORY-FRAME 7 (worked examples 1 and 2); GD-08"
+}

@@ -3,6 +3,11 @@
 // The ladder the street watches, the odds, the other man's nerve, how a fight ends, defence without icons, breath
 // without a bar, and the fall rule. Tom cannot die. The feel (frames, camera, sound) is not here.
 import { TUNE as T } from '../tune/fightx.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_NERVE = num('code.pieces.fights.nerve');
+const N_PRESSURE = num('code.pieces.fights.pressure');
+const N_ROUND = num('code.pieces.fights.round');
 
 // What the odds are called, by count: fair, deadly, a beating (and the same the other way round).
 function odds(hisSide, theirSide) {
@@ -13,7 +18,7 @@ function odds(hisSide, theirSide) {
 function stands(man, s) {
   const pressure = s.rung * T.nervePressurePerRung + Math.max(0, (s.against || 1) - (s.withHim || 1)) * T.nervePressurePerExtraManAgainst + (s.hurt || 0) * T.nervePressurePerHurt + (s.weaponShown ? T.nervePressureWeaponShown : 0);
   const nerve = man.nerve + (s.watched ? T.nerveWatchedStandsLongerBy : 0) + (s.cornered ? T.nerveCorneredStandsLongerBy : 0);
-  return { stands: pressure < nerve, pressure: Math.round(pressure * 1000) / 1000, nerve: Math.round(nerve * 1000) / 1000 };
+  return { stands: pressure < nerve, pressure: Math.round(pressure * N_PRESSURE) / N_ROUND, nerve: Math.round(nerve * N_NERVE) / N_ROUND };
 }
 // Defence (A29): what an incoming blow does by what he was doing when it landed.
 function incoming(blow, doing, sinceTellSeconds) {

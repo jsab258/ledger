@@ -1,0 +1,106 @@
+{
+ "id": "leslie_cotterill",
+ "cast_id": "jelena",
+ "called": "Les",
+ "name": "Leslie Cotterill",
+ "age": 50,
+ "sex": "m",
+ "role": "A locksmith who works the pawn's counter in the mornings and the yard in the afternoons",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.72,
+  "b": 0.55,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#6a6058"
+  ],
+  "top": [
+   "overall",
+   "#3a4a5a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.4,
+  "mouth": 0.2,
+  "law": 0.3,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "locksmith on the pawn's counter (card)",
+ "home": "d_nr_38",
+ "sched": [
+  [
+   0.0,
+   "d_nr_38",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   8.75,
+   "ritas",
+   "key cutting",
+   "mon-fri"
+  ],
+  [
+   13.0,
+   "iveson_yard",
+   "by bike: odd jobs at the yard",
+   "mon-fri"
+  ],
+  [
+   17.0,
+   "d_nr_38",
+   "home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_38",
+   "asleep",
+   "sat"
+  ],
+  [
+   8.75,
+   "ritas",
+   "key cutting",
+   "sat"
+  ],
+  [
+   12.0,
+   "d_nr_38",
+   "home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_38",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "tradesman",
+ "lines": {
+  "own": "lines/own-leslie_cotterill.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Les Cotterill, 50, cuts keys at Rita's counter mornings and works with Ian at the yard afternoons. Older and slower than Ian, and more careful whose keys he cuts.",
+  "speak": "Slow, cautious, 'depends whose door'.",
+  "life": "38 North Road.",
+  "rivals": "Has cut a key for Danny once and regrets it."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "hook-cast.json jelena (unnamed; named here); 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "the role passes to another, or the thread closes"
+}

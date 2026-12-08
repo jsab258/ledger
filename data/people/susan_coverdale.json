@@ -1,0 +1,118 @@
+{
+ "id": "susan_coverdale",
+ "cast_id": "tibor",
+ "called": "Miss Coverdale",
+ "name": "Susan Coverdale",
+ "age": 38,
+ "sex": "f",
+ "role": "A customs officer who lives past Rita's; Agar's eyes",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.69,
+  "b": 0.4,
+  "skin": 1,
+  "hair": [
+   "short",
+   "#2a2018"
+  ],
+  "top": [
+   "tunic",
+   "#1c2540",
+   "#c9b04a"
+  ],
+  "bot": [
+   "trousers",
+   "#1c2540"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.5,
+  "mouth": 0.2,
+  "law": 0.5,
+  "grudge": 0.4
+ },
+ "regard": 0.25,
+ "keepsQuiet": "friend",
+ "temper_why": "customs officer; Agar's eyes (card)",
+ "home": "d_nr_14",
+ "sched": [
+  [
+   0.0,
+   "d_nr_14",
+   "asleep",
+   "mon,wed,fri"
+  ],
+  [
+   8.5,
+   "customs",
+   "by bike: the customs house",
+   "mon,wed,fri"
+  ],
+  [
+   17.25,
+   "ritas",
+   "by bike: past the window",
+   "mon,wed,fri"
+  ],
+  [
+   19.0,
+   "d_nr_14",
+   "home",
+   "mon,wed,fri"
+  ],
+  [
+   0.0,
+   "d_nr_14",
+   "asleep",
+   "tue,thu"
+  ],
+  [
+   8.5,
+   "customs",
+   "by bike: the customs house",
+   "tue,thu"
+  ],
+  [
+   17.25,
+   "bus_stop_qs",
+   "by bike: letters for the solicitor's in town",
+   "tue,thu"
+  ],
+  [
+   17.5,
+   "edge_north",
+   "by bus: Agar's office in town",
+   "tue,thu"
+  ],
+  [
+   19.5,
+   "d_nr_14",
+   "home",
+   "tue,thu"
+  ],
+  [
+   0.0,
+   "d_nr_14",
+   "asleep",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "lines/own-susan_coverdale.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "A customs officer at the Harbour Office. She meets every ferry, the last one at half past ten at night, and goes off duty at eleven.",
+  "speak": "Correct, cool, observant. Civil service patience. Notices bags.",
+  "life": "Six years on the Meridian landing. Knows the ferry crews and which passengers travel light.",
+  "fire": "There were goods under bond in No. 4. The paperwork does not match what burned. She has told Ellis so.",
+  "rivals": "She has stopped the Widow's lorries twice and found nothing either time."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; 2.10.2; side story 19; 2.14; 2.5.3; 3.2.3"
+}

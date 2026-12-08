@@ -1,0 +1,95 @@
+{
+ "id": "peter_tang",
+ "cast_id": "takeaway_m",
+ "called": "Mr Tang",
+ "name": "Peter Tang",
+ "age": 44,
+ "sex": "m",
+ "role": "Keeps the takeaway on the parade with his wife; came from the New Territories in 1968",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.7,
+  "b": 0.45,
+  "skin": 5,
+  "hair": [
+   "short",
+   "#14141a"
+  ],
+  "top": [
+   "apron",
+   "#f0f0ec",
+   "#f0f0ec"
+  ],
+  "bot": [
+   "trousers",
+   "#22222a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.1,
+  "mouth": 0.3,
+  "law": 0.5,
+  "grudge": 0.4
+ },
+ "regard": 0.35,
+ "keepsQuiet": "friend",
+ "temper_why": "keeps the takeaway; steady, honest trade (card)",
+ "home": "d_bp_5",
+ "sched": [
+  [
+   0.0,
+   "d_bp_5",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   10.0,
+   "grocer",
+   "the day's veg",
+   "mon-sat"
+  ],
+  [
+   11.0,
+   "d_bp_5",
+   "the kitchen, prep",
+   "mon-sat"
+  ],
+  [
+   16.5,
+   "tangs_takeaway",
+   "the counter",
+   "mon-sat"
+  ],
+  [
+   23.75,
+   "d_bp_5",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_bp_5",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "lines/own-peter_tang.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Peter Tang, 44, keeps the takeaway on the parade with his wife Lily. Came from the New Territories in 1968.",
+  "speak": "Polite, careful, dry sense of humour. northern vowels after twenty years.",
+  "life": "Came from Hong Kong in 1969. Buys vegetables at Copper Row market every morning. The late trade means he sees who is about at eleven.",
+  "fire": "They were still up. He saw the glow and rang 999 from the phone box.",
+  "rivals": "Cammack's lads come in late, loud, and pay. Agar is his landlord and the rent went up in spring."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; side stories 4, 12; 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "Lily keeps the takeaway; Mickey's Friday ends (side story 4)"
+}

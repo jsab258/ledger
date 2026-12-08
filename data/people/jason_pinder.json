@@ -1,0 +1,95 @@
+{
+ "id": "jason_pinder",
+ "cast_id": null,
+ "called": "the lad",
+ "name": "Jason Pinder",
+ "age": 20,
+ "sex": "m",
+ "role": "The newest of Danny's crew; put the caff's window in",
+ "kind": "rival_man",
+ "voice": null,
+ "look": {
+  "h": 1.74,
+  "b": 0.3,
+  "skin": 0,
+  "hair": [
+   "curtains",
+   "#8a6a4a"
+  ],
+  "top": [
+   "shell",
+   "#6a2a6a",
+   "#2ab3a6"
+  ],
+  "bot": [
+   "trackies",
+   "#2a2a40"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.6,
+  "mouth": 0.8,
+  "law": 0.1,
+  "grudge": 0.4
+ },
+ "regard": 0.15,
+ "keepsQuiet": "nobody",
+ "temper_why": "the newest of Danny's crew; put the caff's window in and brags (card)",
+ "home": "d_nr_28",
+ "sched": [
+  [
+   0.0,
+   "d_nr_28",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   11.5,
+   "cammack_base",
+   "the lock-ups",
+   "mon-sat"
+  ],
+  [
+   17.0,
+   "phone_parade",
+   "by bike: the corner",
+   "mon-sat"
+  ],
+  [
+   21.0,
+   "tangs_takeaway",
+   "outside at closing",
+   "mon-sat"
+  ],
+  [
+   23.0,
+   "d_nr_28",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_28",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "lines/own-jason_pinder.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Jason Pinder, 20, the newest of Danny's crew. Put Grace's window in for a dare. The one Frank can turn.",
+  "speak": "Nervous bravado, 'I never'.",
+  "life": "28 North Road with his gran.",
+  "rivals": "Danny's newest; low loyalty (STORY-FRAME 4 item 15)."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: side story 11 (a young man of about twenty); STORY-FRAME 4 item 15; 2.14; 2.5.3",
+ "fallback_role": "his head's next man",
+ "fight_kind": "wiry"
+}

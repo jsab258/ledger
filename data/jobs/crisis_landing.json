@@ -1,0 +1,77 @@
+{
+ "id": "crisis_landing",
+ "kind": "tail",
+ "name": "The landing, by night",
+ "giver": "pauline_kitching",
+ "act_min": 2,
+ "rung_min": 3,
+ "when": "after the Landing, when the landing post's man is leaned on (his silence on Pauline's radio)",
+ "window": null,
+ "offer": [
+  "Pauline, on the radio: the landing's not answering."
+ ],
+ "steps": [
+  {
+   "id": "find",
+   "at": "ferry_landing",
+   "verb": "his man has stopped answering; a load is due on the last boat",
+   "keys": [
+    {
+     "way": "choice",
+     "how": "the tea stall (Maggie Firth saw the van)"
+    },
+    {
+     "way": "watch",
+     "how": "Karen at the ticket window"
+    },
+    {
+     "way": "watch",
+     "how": "the snooker hall's window"
+    }
+   ],
+   "fail": null,
+   "words": "TO WRITE (story lane)",
+   "lines": [
+    "TO WRITE (story lane)"
+   ]
+  },
+  {
+   "id": "snatch",
+   "at": "ferry_landing",
+   "verb": "Craig Fewson has him in a van: a tail and a snatch on the night quay",
+   "keys": [
+    {
+     "way": "route",
+     "how": "by the road"
+    },
+    {
+     "way": "route",
+     "how": "by the water"
+    },
+    {
+     "way": "talk",
+     "how": "trade for him"
+    }
+   ],
+   "fail": null,
+   "words": "TO WRITE (story lane)",
+   "lines": [
+    "TO WRITE (story lane)"
+   ]
+  }
+ ],
+ "pay": {
+  "to": "tin",
+  "note": "the post held or lost",
+  "pence": 0
+ },
+ "ledger": "TO WRITE (story lane)",
+ "returns": "TO WRITE (story lane)",
+ "people": [
+  "craig_fewson"
+ ],
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "STORY-FRAME 5 Act IIb (crisis one); the danger: a gun shown; GD-08"
+}

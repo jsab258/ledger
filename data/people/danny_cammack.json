@@ -1,0 +1,114 @@
+{
+ "id": "danny_cammack",
+ "cast_id": "danny",
+ "called": "Danny",
+ "name": "Danny Cammack",
+ "age": 27,
+ "sex": "m",
+ "role": "Head of the new crew; drove car two for Mickey; the main opponent",
+ "kind": "principal",
+ "voice": "p243",
+ "look": {
+  "h": 1.78,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#3a2a1a"
+  ],
+  "top": [
+   "leather",
+   "#1a1a1e",
+   "#8a2a2a"
+  ],
+  "bot": [
+   "jeans",
+   "#2a3550"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.8,
+  "greed": 0.8,
+  "mouth": 0.9,
+  "law": 0.05,
+  "grudge": 0.9
+ },
+ "regard": 0.15,
+ "keepsQuiet": "nobody",
+ "temper_why": "quick, needling, cannot be second; spends money unearned; loudest rival if refused (CAST)",
+ "home": "d_nr_40",
+ "sched": [
+  [
+   0.0,
+   "d_nr_40",
+   "his flat",
+   "mon-sat"
+  ],
+  [
+   11.0,
+   "cammack_base",
+   "the lock-ups",
+   "mon-sat"
+  ],
+  [
+   15.0,
+   "rank_north",
+   "watching the other rank",
+   "mon-sat"
+  ],
+  [
+   16.5,
+   "cammack_base",
+   "the lock-ups",
+   "mon-sat"
+  ],
+  [
+   20.0,
+   "snooker_hall",
+   "by car: holding court",
+   "mon-sat"
+  ],
+  [
+   22.5,
+   "d_nr_40",
+   "by car: his flat",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_40",
+   "his flat",
+   "sun"
+  ],
+  [
+   13.0,
+   "cammack_base",
+   "the lock-ups",
+   "sun"
+  ],
+  [
+   18.0,
+   "d_nr_40",
+   "his flat",
+   "sun"
+  ]
+ ],
+ "speaker_kind": null,
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "authored scenes and live talk only (a rival head: the bank's no_kind)"
+ },
+ "card": {
+  "who": "Danny Cammack, 27. Drove car two, Mickey's own car, and never gave the key back. Thinks the office should have been his. Runs the new crew from the lock-ups behind North Road.",
+  "speak": "Quick, funny, needling. Calls Frank 'nephew'. Prices every door out loud.",
+  "life": "A flat on North Road; the lock-ups by day; Quay Street by night when he wants noise.",
+  "rivals": "Wants the Hook's name and to hear the old firms say it. Fears being somebody's driver again.",
+  "secret": "Still has his key to car two."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; STORY-FRAME 3 (decision of 24 Nov: the main opponent; drove Mickey's own car); casting danny-cammack; 2.14; 2.5.3; 3.2.1",
+ "fallback_role": "Craig Fewson takes his ladder at the same rung, his key and his grudge",
+ "fight_kind": "wiry"
+}

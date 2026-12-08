@@ -1,0 +1,122 @@
+{
+ "id": "lee_drewery",
+ "cast_id": "joey",
+ "called": "Lee",
+ "name": "Lee Drewery",
+ "age": 24,
+ "sex": "m",
+ "role": "Casual on the quay; the Widow's eyes; owes 15 pounds and stands for it",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.79,
+  "b": 0.4,
+  "skin": 2,
+  "hair": [
+   "short",
+   "#b98a4a"
+  ],
+  "top": [
+   "donkey",
+   "#252a33",
+   "#e07a1a"
+  ],
+  "bot": [
+   "jeans",
+   "#3a4560"
+  ],
+  "x": [
+   "woolly"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.3,
+  "mouth": 0.6,
+  "law": 0.2,
+  "grudge": 0.3
+ },
+ "regard": 0.35,
+ "keepsQuiet": "friend",
+ "temper_why": "cheerful; owes 15 and stands for it; the Widow's eyes (CAST)",
+ "home": "d_nr_12",
+ "sched": [
+  [
+   0.0,
+   "d_nr_12",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   5.92,
+   "dock_gate",
+   "by bike: the pen at six",
+   "mon-sat"
+  ],
+  [
+   8.0,
+   "fish_dock",
+   "by bike: what work there is",
+   "mon-sat"
+  ],
+  [
+   12.0,
+   "rank_mickeys",
+   "by bike: sat on the bollard",
+   "mon-sat"
+  ],
+  [
+   15.0,
+   "fishing_quay_east",
+   "a line off the quay",
+   "mon-sat"
+  ],
+  [
+   18.0,
+   "ritas",
+   "the step after closing",
+   "mon-sat"
+  ],
+  [
+   19.75,
+   "d_nr_12",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_12",
+   "asleep",
+   "sun"
+  ],
+  [
+   14.0,
+   "fishing_quay_east",
+   "a line off the quay",
+   "sun"
+  ],
+  [
+   17.0,
+   "d_nr_12",
+   "home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "casual_worker",
+ "lines": {
+  "own": "lines/own-lee_drewery.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "A casual on the quay: fish boxes, ice, whatever the Widow's foreman calls for that morning. He owes Mickey's book fifteen pounds for fares.",
+  "speak": "Young, wary, short answers. Opens up if you are straight with him.",
+  "life": "His dad was a docker till 1989. He stands at the fish dock at six hoping to be picked.",
+  "fire": "He was sent to shift boxes out of No. 3 next morning. Nobody said why No. 3.",
+  "rivals": "The Widow's foreman picks him or does not. Cammack's lads have offered him easier money."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; 2.8.1; 2.10.2; STORY-FRAME 4; 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "the role passes to another, or the thread closes",
+ "fight_kind": "brawler"
+}

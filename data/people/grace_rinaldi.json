@@ -1,0 +1,112 @@
+{
+ "id": "grace_rinaldi",
+ "cast_id": "cafe",
+ "called": "Grace",
+ "name": "Grace Rinaldi",
+ "age": 58,
+ "sex": "f",
+ "role": "Keeps the caff, her Italian father's before her",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.6,
+  "b": 0.65,
+  "skin": 6,
+  "hair": [
+   "bun",
+   "#3a3030"
+  ],
+  "top": [
+   "apron",
+   "#8a2a2a",
+   "#f2ead8"
+  ],
+  "bot": [
+   "skirt",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.8,
+  "greed": 0.1,
+  "mouth": 0.7,
+  "law": 0.4,
+  "grudge": 0.9
+ },
+ "regard": 0.35,
+ "keepsQuiet": "friend",
+ "temper_why": "warm, bossy, fierce; forgets nobody (CAST, wave 2 review)",
+ "home": "d_bp_3",
+ "sched": [
+  [
+   0.0,
+   "d_bp_3",
+   "asleep",
+   "mon-thu"
+  ],
+  [
+   6.0,
+   "caff",
+   "opening up",
+   "mon-thu"
+  ],
+  [
+   15.5,
+   "d_bp_3",
+   "home",
+   "mon-thu"
+  ],
+  [
+   0.0,
+   "d_bp_3",
+   "asleep",
+   "fri-sat"
+  ],
+  [
+   6.0,
+   "caff",
+   "opening up",
+   "fri-sat"
+  ],
+  [
+   22.25,
+   "d_bp_3",
+   "home",
+   "fri-sat"
+  ],
+  [
+   0.0,
+   "d_bp_3",
+   "asleep",
+   "sun"
+  ],
+  [
+   10.0,
+   "chapel",
+   "by bike: Mass",
+   "sun"
+  ],
+  [
+   13.25,
+   "d_bp_3",
+   "by bike: home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "lines/own-grace_rinaldi.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "She keeps Rinaldi's, the caff on the corner of Chapel Lane. Half the street has breakfast there and she hears all of it.",
+  "speak": "Motherly, bossy, quick. Feeds first and asks after.",
+  "life": "Her father came from Italy and opened the caff in 1936. She lives over it. Opens at six for the dock.",
+  "fire": "She fed the firemen till four. One of them said it burned too clean.",
+  "rivals": "The Widow's foreman breakfasts at the window table. Agar's clerk has never set foot in the place."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; side story 11; 2.14; 2.5.3; 3.2.3"
+}

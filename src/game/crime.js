@@ -17,6 +17,24 @@ import { PIECE as LIFE } from './pieces/life.js';
 import { PIECE as RISE } from './pieces/rise.js';
 import { setTorch } from './foot.js';
 import { target as aimedAt } from '../fight.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_AGE = num('code.crime.age');
+const N_CONTAINER_WITHIN_METRES = num('code.crime.container_within_metres');
+const N_D = num('code.crime.d');
+const N_DOG_BARKED_T = num('code.crime.dog_barked_t');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_HERE_ARG_1 = num('code.crime.here_arg_1');
+const N_HOT = num('code.crime.hot');
+const N_HYP = num('code.crime.hyp');
+const N_MISSED_BY = num('code.crime.missed_by');
+const N_NERVE = num('code.crime.nerve');
+const N_N_3 = num('code.crime.n_3');
+const N_N_5 = num('code.crime.n_5');
+const N_REGARD = num('code.crime.regard');
+const N_T = num('code.crime.t');
+const N_TELL_ARG_2 = num('code.crime.tell_arg_2');
 
 const T = RULES.game.crime;
 const F = RULES.game.foot;
@@ -53,7 +71,7 @@ function wayIn(site, how) {
     p = PLACES[site.place];
   if (how === 'force') {
     const Ev = act('forced_door', { thing: 'the door of ' + site.name, noiseR: E.reach('forcedDoor', hourNow(), raining()) });
-    x.marks.push({ what: 'the forced door of ' + site.name, place: site.place, untilT: G.t + T.damageShowsGameDays * 1440, e: Ev.id });
+    x.marks.push({ what: 'the forced door of ' + site.name, place: site.place, untilT: G.t + T.damageShowsGameDays * N_GAME_MINUTES_PER_DAY, e: Ev.id });
     emit('crime.damage', { e: Ev.id, owner: p.owner, thing: 'the door of ' + site.name, place: site.place });
   }
   x.entries.push({ site: site.place, how, t: Math.round(G.t) });
@@ -105,7 +123,7 @@ function searchStart(site, c) {
     if (c.goods) x.goods.push(Object.assign({ takenT: G.t, from: site.place }, c.goods));
     if (c.fact) x.facts[c.fact] = Math.round(G.t);
     write(c.line, { key: 'found:' + site.place + ':' + c.id, how: 'Found it' });
-    tell(c.line, '', 7);
+    tell(c.line, '', N_TELL_ARG_2);
     emit('crime.found', { site: site.place, c: c.id, fact: c.fact || null, pence: c.holds ? c.holds.pence : 0, e: c.holds || c.goods ? Sv.id : null, thing: c.name });
   });
 }
@@ -120,8 +138,8 @@ async function fence() {
     x.refused.rita = dayNow();
     return scene(() => say('rita', `That is off my own shelf. Get out of my shop.`));
   }
-  const hot = LIFE.fns.hotMark(g, (G.t - g.takenT) / 1440, 0).hot > 0.5;
-  const buyer = { purse: x.purse.rita, honestPrice: g.honestPence, fence: true, hot, likes: P_('rita').mind.regard > 0.3 };
+  const hot = LIFE.fns.hotMark(g, (G.t - g.takenT) / N_GAME_MINUTES_PER_DAY, 0).hot > N_HOT;
+  const buyer = { purse: x.purse.rita, honestPrice: g.honestPence, fence: true, hot, likes: P_('rita').mind.regard > N_REGARD };
   let st = null,
     r = TALK.fns.haggle(buyer, st, 'open');
   st = r.state;
@@ -166,7 +184,7 @@ function pocketHotspot(out) {
         begin('Easing it out', r.holdSeconds, () => {
           x.lifted[P.id] = Math.round(G.t);
           const Lv = act('pocket', { name: P.def.name, silent: true, unfelt: true });
-          emit('crime.lifted', { e: Lv.id, from: P.id, missedBy: (dayNow() + 1) * 1440 + 7 * 60 });
+          emit('crime.lifted', { e: Lv.id, from: P.id, missedBy: (dayNow() + 1) * N_GAME_MINUTES_PER_DAY + N_MISSED_BY * N_GAME_MINUTES_PER_HOUR });
           take(T.pockets[P.id], { key: T.things[T.pockets[P.id]].key });
           write(`Lifted ${T.things[T.pockets[P.id]].name} from ${P.def.name}'s pocket. It will be missed by morning.`, { who: P.id, how: 'Did it' });
         });
@@ -226,7 +244,7 @@ function dogStep() {
     x = X('crime'),
     p = PLACES.scrap;
   if (t.space !== 'street' || hyp(t.x, t.z, p.x, p.z) > T.dogBarksWithinMetres) return;
-  if (E.trespass(p, hourNow(), 0).stage === 'free' || G.t < x.dogQuietUntilT || G.t - x.dogBarkedT < 5) return;
+  if (E.trespass(p, hourNow(), 0).stage === 'free' || G.t < x.dogQuietUntilT || G.t - x.dogBarkedT < N_N_5) return;
   if (has('scrap')) {
     drop('scrap');
     x.dogQuietUntilT = G.t + T.dogQuietForGameMinutes;
@@ -275,7 +293,7 @@ function holdupHotspot(out) {
   const owner = G.people[PLACES[shop].owner];
   const keeper = owner && owner.space === t.space && !owner.gone ? owner : G.named.concat(G.crowd).find((P) => P.space === t.space && P.keeper);
   const gun = has('gun');
-  const may = RISE.fns.holdupMay({ rung: G.x.rise ? G.x.rise.rung : 1, weaponOut: true, gun, gunThrough: gun ? G.x.dial && G.x.dial.gunThrough : null, target: shop, keeper: keeper ? { age: keeper.def.age || 40, priest: keeper.id === 'walsh' } : null, heldUpBefore: x.heldUp, thisWeek: x.holdups.filter((h) => Math.floor(h.t / 10080) === Math.floor(G.t / 10080)).length, streetOnEdge: !!(G.x.law && G.x.law.edge) });
+  const may = RISE.fns.holdupMay({ rung: G.x.rise ? G.x.rise.rung : 1, weaponOut: true, gun, gunThrough: gun ? G.x.dial && G.x.dial.gunThrough : null, target: shop, keeper: keeper ? { age: keeper.def.age || N_AGE, priest: keeper.id === 'walsh' } : null, heldUpBefore: x.heldUp, thisWeek: x.holdups.filter((h) => Math.floor(h.t / N_T) === Math.floor(G.t / N_T)).length, streetOnEdge: !!(G.x.law && G.x.law.edge) });
   if (!may.may || !keeper) return;
   out.push({ k: 'G', t: 'Hold the place up', run: () => holdup(shop, keeper, gun) });
 }
@@ -283,11 +301,11 @@ async function holdup(shop, keeper, gun) {
   const x = X('crime'),
     p = PLACES[shop],
     inside = G.named.concat(G.crowd).filter((P) => P !== keeper && P.space === G.tom.space && !P.gone);
-  const s = { target: shop, tillPence: Math.min(x.purse[shop] ?? RISE.fns.till(hourNow()), RISE.fns.till(hourNow())), keeperNerve: keeper.def.nerve ?? 0.4, inside: inside.map((P) => P.id), gun };
+  const s = { target: shop, tillPence: Math.min(x.purse[shop] ?? RISE.fns.till(hourNow()), RISE.fns.till(hourNow())), keeperNerve: keeper.def.nerve ?? N_NERVE, inside: inside.map((P) => P.id), gun };
   let waited = false;
   const r = await scene(async () => {
     let r;
-    for (let n = 0; n < 3; n++) {
+    for (let n = 0; n < N_N_3; n++) {
       const i = await choose('', n ? `${keeper.anon ? 'The keeper' : keeper.def.name} has not moved. "There is nothing in it," and both of them know there is.` : `"The till. Now." ${p.name} goes very quiet.`, ['Wait.', 'Threaten again.', 'Go.']);
       r = RISE.fns.holdup(Object.assign({ waited }, s), ['wait', 'threaten again', 'go'][i]);
       waited = true;
@@ -310,7 +328,7 @@ async function holdup(shop, keeper, gun) {
 
 register({
   id: 'crime',
-  fresh: () => ({ pockets: [], stored: [], goods: [], facts: {}, cased: {}, searched: {}, entries: [], inside: null, marks: [], damaged: {}, lifted: {}, haggles: [], refused: {}, purse: { rita: RULES.game.shops.shops.rita.pursePence }, heldUp: [], holdups: [], torchOn: false, bloody: false, dogQuietUntilT: 0, dogBarkedT: -99, allowed: {} }),
+  fresh: () => ({ pockets: [], stored: [], goods: [], facts: {}, cased: {}, searched: {}, entries: [], inside: null, marks: [], damaged: {}, lifted: {}, haggles: [], refused: {}, purse: { rita: RULES.game.shops.shops.rita.pursePence }, heldUp: [], holdups: [], torchOn: false, bloody: false, dogQuietUntilT: 0, dogBarkedT: -N_DOG_BARKED_T, allowed: {} }),
   loaded(x) {
     S.doing = null;
     setTorch(x.torchOn);
@@ -321,7 +339,7 @@ register({
       x = X('crime');
     const d = S.doing;
     if (d) {
-      if (hyp(t.x, t.z, d.x, d.z) > 0.6) S.doing = null; // he moved off: nothing is taken, nothing is found
+      if (hyp(t.x, t.z, d.x, d.z) > N_HYP) S.doing = null; // he moved off: nothing is taken, nothing is found
       else if ((d.left -= dt) <= 0) {
         S.doing = null;
         d.done();
@@ -329,7 +347,7 @@ register({
     }
     if (x.inside) {
       const s = Object.values(T.sites).find((q) => q.place === x.inside);
-      if (s.room ? t.space !== s.room : hyp(t.x, t.z, s.door[0], s.door[1]) > T.containerWithinMetres * 3) x.inside = null;
+      if (s.room ? t.space !== s.room : hyp(t.x, t.z, s.door[0], s.door[1]) > T.containerWithinMetres * N_CONTAINER_WITHIN_METRES) x.inside = null;
     }
     dogStep();
   },
@@ -338,7 +356,7 @@ register({
     x.marks = x.marks.filter((m) => m.untilT === null || m.untilT > G.t); // a forced door shows for a day; a window until mended
   },
   daily(d) {
-    if (d % 7 === 0) X('crime').purse = { rita: RULES.game.shops.shops.rita.pursePence }; // the weekly restock
+    if (d % N_D === 0) X('crime').purse = { rita: RULES.game.shops.shops.rita.pursePence }; // the weekly restock
   },
   key(code) {
     if (code !== 'KeyI' || G.tom.inCar) return false;
@@ -357,7 +375,7 @@ register({
     casingHotspot(out);
     ridHotspots(out);
     holdupHotspot(out);
-    if (G.tom.space === 'rita' && X('crime').goods.length && here(P_('rita'), 6) && X('crime').refused.rita === undefined) out.push({ k: 'T', t: "Show Rita what he has to sell", run: fence });
+    if (G.tom.space === 'rita' && X('crime').goods.length && here(P_('rita'), N_HERE_ARG_1) && X('crime').refused.rita === undefined) out.push({ k: 'T', t: "Show Rita what he has to sell", run: fence });
   },
   hook: {
     x: () => X('crime'),

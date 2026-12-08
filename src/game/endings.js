@@ -14,6 +14,18 @@ import { RULES } from '../rules.js';
 import { PIECE as STORY } from './pieces/story.js';
 import { PIECE as TALK } from './pieces/talk.js';
 import { sign, signsShown, reading } from './ledgerx.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_FROM_HOUR_10 = num('code.endings.from_hour_10');
+const N_FROM_HOUR_12 = num('code.endings.from_hour_12');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_STAGE = num('code.endings.stage');
+const N_SURE = num('code.endings.sure');
+const N_T = num('code.endings.t');
+const N_TELL_ARG_2 = num('code.endings.tell_arg_2');
+const N_UNTIL_HOUR_14 = num('code.endings.until_hour_14');
+const N_UNTIL_HOUR_20 = num('code.endings.until_hour_20');
+const N_X = num('code.endings.x');
+const N_Z = num('code.endings.z');
 
 const T = RULES.game.endings;
 const S_ = STORY.fns;
@@ -32,19 +44,19 @@ const ASKS = {
     ['Is it going to be all right, that firm of yours?', 'Thank you for not dressing it up.', 'You would say that to the paper.'],
   ],
 };
-const FRIENDS = { ada: { place: 'ada', fromHour: 10, untilHour: 20 }, alison: { place: 'caff', fromHour: 12, untilHour: 14 } };
+const FRIENDS = { ada: { place: 'ada', fromHour: N_FROM_HOUR_10, untilHour: N_UNTIL_HOUR_20 }, alison: { place: 'caff', fromHour: N_FROM_HOUR_12, untilHour: N_UNTIL_HOUR_14 } };
 
 // How many people hold his rackets as fact: told or seen, attached to him, a crime (never a number on screen).
 function streetHoldsRackets() {
   let n = 0;
-  for (const P of G.named) if (P.mind.mem.some((m) => attached(m) && KINDS[G.ev[m.e].kind] && KINDS[G.ev[m.e].kind].crime >= 1 && m.sure > 0.4)) n++;
+  for (const P of G.named) if (P.mind.mem.some((m) => attached(m) && KINDS[G.ev[m.e].kind] && KINDS[G.ev[m.e].kind].crime >= 1 && m.sure > N_SURE)) n++;
   return n >= T.streetHoldsRacketsAsFactAtTellers;
 }
 // The state the ending is read from.
 export function endState() {
   const a = G.x.acts,
     x = X('endings');
-  const hunted = G.x.law.ellis.stage >= 3 && G.x.law.charges.some((c) => c.offence === 'killing');
+  const hunted = G.x.law.ellis.stage >= N_STAGE && G.x.law.charges.some((c) => c.offence === 'killing');
   const business = a.answer !== 'wind' && G.x.firm.f.cars.some((c) => c.driver) && !a.handedOver;
   return { business, booksHold: a.insp ? a.insp.result === 'the books hold' : G.money.booksOff < RULES.game.acts.bookStrainedIfOffUnderPence, friendHolds: TALK.fns.friendship(x.friend) === 'holds', streetHoldsRackets: streetHoldsRackets(), hunted, handedOver: !!a.handedOver, charged: G.x.law.charges.length > 0, under: !!(G.x.rivals.sitDown && G.x.rivals.sitDown.how === 'under') };
 }
@@ -53,7 +65,7 @@ export const endingNow = () => S_.ending(endState());
 async function visit(id) {
   const x = X('endings'),
     P = P_(id);
-  const lastNight = P.mind.mem.find((m) => attached(m) && KINDS[G.ev[m.e].kind].crime >= 1 && G.t - m.t < 2 * 1440);
+  const lastNight = P.mind.mem.find((m) => attached(m) && KINDS[G.ev[m.e].kind].crime >= 1 && G.t - m.t < 2 * N_GAME_MINUTES_PER_DAY);
   const v = TALK.fns.visit({ routineAllows: true, lastVisitT: x.lastVisit[id] ?? null, knowsOfLastNight: !!lastNight }, G.t);
   x.lastVisit[id] = G.t;
   const cooler = /cooler/.test(v.door);
@@ -102,9 +114,9 @@ async function land() {
     for (const s of may.owed) {
       const kind = Object.keys(T.signs).find((k) => T.signs[k] === s);
       sign(kind, kind === 'police' ? 'A police car at the kerb on Quay Street, and his description said aloud.' : kind === 'inspector' ? 'The inspector has stopped being courteous.' : "Sheila: \"I can't make this add up any more, and I'm done trying.\"");
-      tell(kind === 'police' ? 'A police car at the kerb on Quay Street, and his description said aloud.' : 'Sheila shuts the fare book. "I can\'t make this add up any more."', '', 8);
+      tell(kind === 'police' ? 'A police car at the kerb on Quay Street, and his description said aloud.' : 'Sheila shuts the fare book. "I can\'t make this add up any more."', '', N_TELL_ARG_2);
     }
-    x.landAfterT = G.t + 1440;
+    x.landAfterT = G.t + N_GAME_MINUTES_PER_DAY;
     return;
   }
   x.done = { built: end.built, shown: end.shown, turn: end.turn, close: end.close, t: Math.round(G.t), reading: reading().expects, signs: signsShown() };
@@ -120,7 +132,7 @@ async function land() {
   const p = PLACES[end.shown === 'The Straight Life' ? 'landing' : 'mickeys'];
   const t = G.tom;
   if (t.space !== 'street' && G.hooks.leaveRoom) G.hooks.leaveRoom();
-  Object.assign(t, { space: 'street', inCar: false, x: p.x - 2.5, z: p.z + (p.id === 'landing' ? 0 : 2.5) });
+  Object.assign(t, { space: 'street', inCar: false, x: p.x - N_X, z: p.z + (p.id === 'landing' ? 0 : N_Z) });
   x.done.placed = p.id;
   if (G.hooks.save) G.hooks.save();
   await fade(false);
@@ -157,7 +169,7 @@ register({
   },
 });
 on('acts.inspected', () => {
-  X('endings').landAfterT = G.t + 60; // the books open; then it ends as the state says
+  X('endings').landAfterT = G.t + N_T; // the books open; then it ends as the state says
 });
 // the evening at Ada's with Ron at the door (Act II's one sure collision): staying is a true thing done in front of her
 on('acts.collision', ({ stayed }) => {

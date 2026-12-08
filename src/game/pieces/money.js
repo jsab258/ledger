@@ -3,6 +3,14 @@
 // Every pound is a flow between two named pots, so no money comes from nowhere (ER-MONEY-01):
 //   pots: 'world' (everybody else), 'pocket' (clean money on him and in the fare book), 'tin' (night money)
 import { TUNE as T } from '../tune/econ.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_NUMBER = num('code.pieces.money.number');
+const N_N_10 = num('code.pieces.money.n_10');
+const N_N_100 = num('code.pieces.money.n_100');
+const N_N_1000 = num('code.pieces.money.n_1000');
+const N_N_20 = num('code.pieces.money.n_20');
+const N_P = num('code.pieces.money.p');
 
 // What the fare book can hide: ten pounds, plus a share of the fares really driven since the last wash, plus the fronts.
 const washCap = (sinceWashPence, fronts = 0) => T.washedSafelyPence + Math.round(sinceWashPence * T.washedSafelyShareOfFares) + fronts * T.frontAddsWashPencePerWeek;
@@ -15,16 +23,16 @@ const rentState = (dayIndex, hour, paid) => (paid ? 'paid' : dayIndex < T.rentDu
 const ONES = ['nought', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 function number(n) {
-  if (n < 20) return ONES[n];
-  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
-  if (n < 1000) return ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' and ' + number(n % 100) : '');
-  return number(Math.floor(n / 1000)) + ' thousand' + (n % 1000 ? (n % 1000 < 100 ? ' and ' : ' ') + number(n % 1000) : '');
+  if (n < N_N_20) return ONES[n];
+  if (n < N_N_100) return TENS[Math.floor(n / N_N_10)] + (n % N_N_10 ? '-' + ONES[n % N_N_10] : '');
+  if (n < N_N_1000) return ONES[Math.floor(n / N_N_100)] + ' hundred' + (n % N_N_100 ? ' and ' + number(n % N_N_100) : '');
+  return number(Math.floor(n / N_N_1000)) + ' thousand' + (n % N_N_1000 ? (n % N_N_1000 < N_NUMBER ? ' and ' : ' ') + number(n % N_N_1000) : '');
 }
 function words(pence) {
   const p = Math.round(pence / T.roundWordsToPence) * T.roundWordsToPence;
   if (p === 0) return pence > 0 ? 'a few pence' : 'nothing';
-  const pounds = Math.floor(p / 100),
-    rest = p % 100;
+  const pounds = Math.floor(p / N_P),
+    rest = p % N_P;
   const exact = p === pence ? '' : 'about ';
   if (!pounds) return exact + number(rest) + ' pence';
   return exact + number(pounds) + (pounds === 1 ? ' pound' : ' pounds') + (rest ? ' ' + number(rest) : '');

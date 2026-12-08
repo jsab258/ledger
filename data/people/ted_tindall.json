@@ -1,0 +1,88 @@
+{
+ "id": "ted_tindall",
+ "cast_id": null,
+ "called": "Ted",
+ "name": "Ted Tindall",
+ "age": 52,
+ "sex": "m",
+ "role": "A Harbour Board pilot who needs the landing at all hours",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.8,
+  "b": 0.55,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#7a7068"
+  ],
+  "top": [
+   "pea_coat",
+   "#1c2230",
+   "#c0a040"
+  ],
+  "bot": [
+   "trousers",
+   "#1c2230"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.2,
+  "mouth": 0.4,
+  "law": 0.5,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "Harbour Board pilot (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon,wed,fri"
+  ],
+  [
+   5.0,
+   "rank_north",
+   "waiting for a car",
+   "mon,wed,fri"
+  ],
+  [
+   6.0,
+   "ferry_landing",
+   "by cab: the pilot launch",
+   "mon,wed,fri"
+  ],
+  [
+   14.0,
+   "edge_north",
+   "home in town",
+   "mon,wed,fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "tue,thu,sat,sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Ted Tindall, 52, Harbour Board pilot. Brings ships in and wants to be at the launch ten minutes ago.",
+  "speak": "Clipped, urgent.",
+  "life": "A Harbour Board pilot who needs the landing at all hours",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

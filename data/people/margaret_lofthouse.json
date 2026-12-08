@@ -1,0 +1,89 @@
+{
+ "id": "margaret_lofthouse",
+ "cast_id": null,
+ "called": "the poster woman",
+ "name": "Margaret Lofthouse",
+ "age": 47,
+ "sex": "f",
+ "role": "Organiser for Meridian Against the Poll Tax (the town's own invented campaign); from Fairview",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.66,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#5a3a2a"
+  ],
+  "top": [
+   "anorak",
+   "#6a2a2a",
+   "#e0d8c8"
+  ],
+  "bot": [
+   "jeans",
+   "#3a4a66"
+  ],
+  "x": [
+   "posters"
+  ]
+ },
+ "temper": {
+  "nerve": 0.8,
+  "greed": 0.1,
+  "mouth": 0.8,
+  "law": 0.3,
+  "grudge": 0.6
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "organiser against the poll tax (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "mon,wed,fri"
+  ],
+  [
+   7.0,
+   "mickeys",
+   "a poster on the glass",
+   "mon,wed,fri"
+  ],
+  [
+   8.0,
+   "bus_stop_qs",
+   "leaflets at the bus stop",
+   "mon,wed,fri"
+  ],
+  [
+   10.0,
+   "edge_north",
+   "home",
+   "mon,wed,fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "tue,thu,sat,sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Margaret Lofthouse, 47, from Fairview, organises the town's campaign against the poll tax. Paste bucket and a roll of posters.",
+  "speak": "Brisk, cheerful, certain.",
+  "life": "Comes down on the bus mornings.",
+  "rivals": "None of the three; the council."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: side story 14; letters-and-print.json (Meridian Against the Poll Tax); 2.14; 2.5.3"
+}

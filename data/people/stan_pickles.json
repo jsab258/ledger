@@ -1,0 +1,82 @@
+{
+ "id": "stan_pickles",
+ "cast_id": null,
+ "called": "the works man",
+ "name": "Stan Pickles",
+ "age": 57,
+ "sex": "m",
+ "role": "The Harbour Board's works man, who can get a lamp seen to for a favour",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.74,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "flatcap",
+   "#5a5048"
+  ],
+  "top": [
+   "donkey",
+   "#2a2e36",
+   "#e0c040"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.7,
+  "mouth": 0.6,
+  "law": 0.2,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "works man who sees to a lamp for money (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "mon-fri"
+  ],
+  [
+   7.5,
+   "harbour_board",
+   "the works yard",
+   "mon-fri"
+  ],
+  [
+   16.5,
+   "edge_north",
+   "home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "tradesman",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Stan Pickles, 57, the Harbour Board's works man. A lamp, a bollard, a gate: for a favour.",
+  "speak": "Slow, 'I'll see what I can do'.",
+  "life": "The Board's yard by the dock gate.",
+  "rivals": "Owes the Widow, like most at the gate."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: side story 30 (the harbour office's works man); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

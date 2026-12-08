@@ -1,0 +1,118 @@
+{
+ "id": "june_suddaby",
+ "cast_id": "june",
+ "called": "June",
+ "name": "June Suddaby",
+ "age": 38,
+ "sex": "f",
+ "role": "Mickey's daughter, back for the funeral; a better claim than Frank's to the name on the board",
+ "kind": "principal",
+ "voice": "p277",
+ "look": {
+  "h": 1.68,
+  "b": 0.35,
+  "skin": 0,
+  "hair": [
+   "bob",
+   "#4a3020"
+  ],
+  "top": [
+   "mac",
+   "#8c7a5a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "trousers",
+   "#2c2c34"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.1,
+  "mouth": 0.2,
+  "law": 0.5,
+  "grudge": 0.8
+ },
+ "regard": 0.25,
+ "keepsQuiet": "friend",
+ "temper_why": "cool, clipped, wants nothing; estranged daughter (CAST)",
+ "home": "boarding_house",
+ "sched": [
+  [
+   0.0,
+   "boarding_house",
+   "her room",
+   "mon-fri"
+  ],
+  [
+   10.0,
+   "mickeys",
+   "his things",
+   "mon-fri"
+  ],
+  [
+   11.5,
+   "tea_room",
+   "alone",
+   "mon-fri"
+  ],
+  [
+   13.0,
+   "boarding_house",
+   "her room",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "boarding_house",
+   "her room",
+   "sat"
+  ],
+  [
+   11.0,
+   "ferry_landing",
+   "the boat over and back",
+   "sat"
+  ],
+  [
+   15.0,
+   "boarding_house",
+   "her room",
+   "sat"
+  ],
+  [
+   0.0,
+   "boarding_house",
+   "her room",
+   "sun"
+  ],
+  [
+   9.5,
+   "chapel",
+   "by bike: Mass and a candle",
+   "sun"
+  ],
+  [
+   13.5,
+   "boarding_house",
+   "by bike: her room",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "lines/own-june_suddaby.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Mickey Suddaby's estranged daughter, back from the south for the funeral and staying at Regent House for now. She wants nothing from the office and says so.",
+  "speak": "Cool, clipped, tired. Polite the way you are to a stranger. Does not ask Frank about himself.",
+  "life": "Stayed on at Regent House past the funeral, sorting her father's things, with no date to leave.",
+  "fire": "She was not here. She says her father always had a reason to be out at night.",
+  "rivals": "Knows the names from growing up. Agar did her father's conveyancing. She wants none of it."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; STORY-FRAME 4; 2.14; 2.5.3; 3.2.1"
+}

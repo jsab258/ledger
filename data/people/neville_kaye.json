@@ -1,0 +1,120 @@
+{
+ "id": "neville_kaye",
+ "cast_id": null,
+ "called": "Neville",
+ "name": "Neville Kaye",
+ "age": 41,
+ "sex": "m",
+ "role": "A commercial traveller in paint who stops at Regent House on Mondays and needs the station on Wednesdays",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.78,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "parted",
+   "#4a3a2a"
+  ],
+  "top": [
+   "suit",
+   "#4a4a50",
+   "#e0d8c8"
+  ],
+  "bot": [
+   "trousers",
+   "#4a4a50"
+  ],
+  "x": [
+   "case"
+  ]
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.4,
+  "mouth": 0.6,
+  "law": 0.5,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "travelling paint salesman (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "on the road",
+   "mon"
+  ],
+  [
+   18.0,
+   "boarding_house",
+   "his room for two nights",
+   "mon"
+  ],
+  [
+   0.0,
+   "boarding_house",
+   "his room",
+   "tue"
+  ],
+  [
+   9.0,
+   "ironmonger",
+   "his order book",
+   "tue"
+  ],
+  [
+   11.0,
+   "chandlery",
+   "his order book",
+   "tue"
+  ],
+  [
+   13.0,
+   "boarding_house",
+   "his room",
+   "tue"
+  ],
+  [
+   0.0,
+   "boarding_house",
+   "his room",
+   "wed"
+  ],
+  [
+   8.5,
+   "boarding_house",
+   "waiting for a car",
+   "wed"
+  ],
+  [
+   9.0,
+   "edge_north",
+   "by cab: the station",
+   "wed"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "on the road",
+   "thu-sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Neville Kaye, 41, sells marine paint up and down the coast. Thinks every town is the same except this one.",
+  "speak": "Salesman's bonhomie, a joke per mile.",
+  "life": "A commercial traveller in paint who stops at Regent House on Mondays and needs the station on Wednesdays",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

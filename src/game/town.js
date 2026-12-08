@@ -23,6 +23,12 @@ import { AREA_OF_ROOM, AREA_OF_ZONE } from './tune/town.js';
 import wasmBytes from './sim/one-sim.wasm';
 import castJson from './sim/hook-cast.txt';
 import { openTown, openTownFromOldSave, PROTOTYPE_TO_CAST, CAST_TO_PROTOTYPE, PROTOTYPE_ACTS, NightAnswer, WeekAnswer } from './sim/one-sim-bridge.mjs';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_I = num('code.town.i');
+const N_LENGTH_40 = num('code.town.length_40');
+const N_LENGTH_400 = num('code.town.length_400');
+const N_SLICE_ARG_1 = num('code.town.slice_arg_1');
 
 const T = RULES.game.town;
 // The town's code is compiled once for the page, and every town opened runs that same compiled code with a
@@ -37,7 +43,7 @@ const townCode = () =>
   (compiled = WebAssembly.compile(wasmBytes).then(async (code) => {
     try {
       const warm = await openTown({ wasm: code, castJson, startMinute: 0 });
-      for (let h = 1; h <= WARM_HOURS; h++) warm.tick(h * 60 + 1); // each hour's call and the talk of the minute after it
+      for (let h = 1; h <= WARM_HOURS; h++) warm.tick(h * N_GAME_MINUTES_PER_HOUR + 1); // each hour's call and the talk of the minute after it
     } catch (e) {
       console.error('GAME FAULT town: the warm-up town failed: ' + String((e && e.message) || e));
     }
@@ -98,8 +104,8 @@ function run(fn) {
     sync();
     return fn(S.town);
   } catch (e) {
-    X().refused.push(String((e && e.message) || e).slice(0, 200));
-    if (X().refused.length > 40) X().refused.shift();
+    X().refused.push(String((e && e.message) || e).slice(0, N_SLICE_ARG_1));
+    if (X().refused.length > N_LENGTH_40) X().refused.shift();
     return undefined;
   }
 }
@@ -161,7 +167,7 @@ function told() {
       hop: k.hops,
     });
     x.chains.push({ who: id, e: E.id, from: k.from, hops: k.hops, t: Math.round(G.t) });
-    if (x.chains.length > 400) x.chains.shift();
+    if (x.chains.length > N_LENGTH_400) x.chains.shift();
   }
 }
 // A witness saw him: told to the town once a witness and event, and again only if he was then seen better.
@@ -216,7 +222,7 @@ register({
     G.hooks.sighted = sighted;
     G.hooks.acted = actHeard; // every system hears the acts it acts on, by family (act.crime and the others below)
     G.hooks.townPair = (A, B) => inRealCast(A.id) && inRealCast(B.id); // gossip.js leaves these to the real town
-    G.hooks.townEllis = () => (S.town || S.opening ? !!(x.ellis && !x.ellis.shown && G.t - x.ellis.t < T.ellisComesWithinGameHoursOfTheTownSayingSo * 60) : null);
+    G.hooks.townEllis = () => (S.town || S.opening ? !!(x.ellis && !x.ellis.shown && G.t - x.ellis.t < T.ellisComesWithinGameHoursOfTheTownSayingSo * N_GAME_MINUTES_PER_HOUR) : null);
     G.hooks.townEllisShown = () => x.ellis && (x.ellis.shown = true);
     G.hooks.beforeSave = () => {
       if (S.town && gen === S.gen) {
@@ -255,7 +261,7 @@ register({
     chain(personId, eventId) {
       const out = [];
       let id = personId;
-      for (let i = 0; i < 12 && id; i++) {
+      for (let i = 0; i < N_I && id; i++) {
         const P = G.people[id],
           m = P && P.mind.by[eventId];
         if (!m) break;

@@ -1,0 +1,102 @@
+{
+ "id": "sylvia_rennison",
+ "cast_id": "sanja",
+ "called": "Mrs Rennison",
+ "name": "Sylvia Rennison",
+ "age": 64,
+ "sex": "f",
+ "role": "Keeps Regent House, the boarding house; a lodger of Danny's three weeks behind",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.6,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "set",
+   "#9a8a7a"
+  ],
+  "top": [
+   "blouse",
+   "#5a6a7a",
+   "#e8e0d0"
+  ],
+  "bot": [
+   "skirt",
+   "#3a3540"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.7,
+  "greed": 0.5,
+  "mouth": 0.6,
+  "law": 0.4,
+  "grudge": 0.8
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "\"Friday means Friday\"; Danny's lodger three weeks behind (CAST)",
+ "home": "boarding_house",
+ "sched": [
+  [
+   0.0,
+   "boarding_house",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   6.5,
+   "boarding_house",
+   "breakfasts",
+   "mon-fri"
+  ],
+  [
+   10.5,
+   "laveracks",
+   "fish for the lodgers",
+   "mon-fri"
+  ],
+  [
+   11.75,
+   "boarding_house",
+   "the house",
+   "mon-fri"
+  ],
+  [
+   22.0,
+   "boarding_house",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "boarding_house",
+   "asleep",
+   "sat-sun"
+  ],
+  [
+   6.5,
+   "boarding_house",
+   "breakfasts and the step",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "lines/own-sylvia_rennison.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Sylvia Rennison, 64, a widow who keeps Regent House, the boarding house on the quay. House rules first. One of Danny Cammack's lot is three weeks behind with his rent.",
+  "speak": "Starched, sharp, house rules first. Thaws for a lodger who pays and wipes his feet.",
+  "life": "Twenty-six years of lodgers: ferry crews, reps, men between ships. Knows what time every lodger comes in.",
+  "fire": "Two of her lodgers were firemen that week. They would not talk at breakfast.",
+  "rivals": "Mr Agar holds her mortgage and she will not hear a word against him in the hall."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; side story 27; 2.14; 2.5.3; 3.2.3"
+}

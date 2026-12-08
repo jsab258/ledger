@@ -1,0 +1,414 @@
+{
+ "file": "lines/own-norman_dent.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/norman_dent.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Norman Dent's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "norman_dent.own.to_write",
+   "who": "norman_dent",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/norman_dent.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "norman_dent.s1.greeting_stranger.01",
+   "who": "norman_dent",
+   "situation": "greeting.stranger",
+   "text": "We are shut. The whole row. I only mind it.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ],
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a stranger on the warehouse row after dark"
+  },
+  {
+   "id": "norman_dent.s1.greeting_owner.01",
+   "who": "norman_dent",
+   "situation": "greeting.owner",
+   "text": "Terry said there was a new man. Mickey's nephew. Aye.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting once Terry has told him"
+  },
+  {
+   "id": "norman_dent.s1.greeting_owner.02",
+   "who": "norman_dent",
+   "situation": "greeting.owner",
+   "text": "Mickey's. I know your cars. Terry brings my paper in one.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "on the row at night"
+  },
+  {
+   "id": "norman_dent.s1.greeting_regard_neutral.01",
+   "who": "norman_dent",
+   "situation": "greeting.regard.neutral",
+   "text": "Quiet tonight. I'd say if it weren't. Well. I couldn't say.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ],
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "his walk of the row"
+  },
+  {
+   "id": "norman_dent.s1.greeting_regard_afraid.01",
+   "who": "norman_dent",
+   "situation": "greeting.regard.afraid",
+   "text": "I saw nowt. I've said nowt. I'm only the torch.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him"
+  },
+  {
+   "id": "norman_dent.s1.greeting_regard_angry.01",
+   "who": "norman_dent",
+   "situation": "greeting.regard.angry",
+   "text": "You've no call on my row. I answer for every door.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "after trouble on the row"
+  },
+  {
+   "id": "norman_dent.s1.greeting_regard_appearance.01",
+   "who": "norman_dent",
+   "situation": "greeting.regard.appearance",
+   "text": "That coat's wet to the lining. Hut's dry. I've tea.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is wet"
+  },
+  {
+   "id": "norman_dent.s1.everyday.01",
+   "who": "norman_dent",
+   "situation": "everyday",
+   "text": "Rats know my hours. They cross when I've gone by.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "the row at night"
+  },
+  {
+   "id": "norman_dent.s1.everyday.02",
+   "who": "norman_dent",
+   "situation": "everyday",
+   "text": "Men on this row, once. Now I hear my boots.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the row; the docks gone quiet"
+  },
+  {
+   "id": "norman_dent.s1.at_work.01",
+   "who": "norman_dent",
+   "situation": "at_work",
+   "text": "One. Two. Three. And what's left of four.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, counting the doors by torch"
+  },
+  {
+   "id": "norman_dent.s1.at_work.02",
+   "who": "norman_dent",
+   "situation": "at_work",
+   "text": "On the hour. Not five to, not five past. They'd know.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, setting off along the row"
+  },
+  {
+   "id": "norman_dent.s1.in_rain.01",
+   "who": "norman_dent",
+   "situation": "in_rain",
+   "text": "Rain's company, of a sort. It doesn't want owt.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "raining on the row"
+  },
+  {
+   "id": "norman_dent.s1.bumped.01",
+   "who": "norman_dent",
+   "situation": "bumped",
+   "text": "Oh! Don't come up quiet on me. Not here.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he walks into him"
+  },
+  {
+   "id": "norman_dent.s1.after_deed.01",
+   "who": "norman_dent",
+   "situation": "after_deed",
+   "text": "I saw a shape. A shape's all I've said.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a deed on the row he holds as a noise and a shape"
+  },
+  {
+   "id": "norman_dent.s1.crime_face.01",
+   "who": "norman_dent",
+   "situation": "crime_face",
+   "text": "That's you. Torch right on you. I can't put that back.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a deed seen by torch, the face known"
+  },
+  {
+   "id": "norman_dent.s1.crime_noise.01",
+   "who": "norman_dent",
+   "situation": "crime_noise",
+   "text": "Who's that? We are shut. I'm not coming to look.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a noise on the row"
+  },
+  {
+   "id": "norman_dent.s1.ask.01",
+   "who": "norman_dent",
+   "situation": "ask",
+   "text": "Stop a minute. I've a flask, and nobody to waste it on.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "he wants company"
+  },
+  {
+   "id": "norman_dent.s1.ask.02",
+   "who": "norman_dent",
+   "situation": "ask",
+   "text": "See Terry, tell him I've had no paper tonight.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "night"
+    ]
+   },
+   "for": "Terry brings his paper in the night car"
+  },
+  {
+   "id": "norman_dent.s1.refuse.01",
+   "who": "norman_dent",
+   "situation": "refuse",
+   "text": "The fire? I was at the far end, by number one. I saw the glow.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked about the fire; the account he always gives, and no more"
+  },
+  {
+   "id": "norman_dent.s1.gossip.01",
+   "who": "norman_dent",
+   "situation": "gossip",
+   "text": "A light shows in the empty one, nights. I've not been asked to look.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: lights in an empty warehouse (the crates, D22); whose he does not say"
+  },
+  {
+   "id": "norman_dent.s1.gossip.02",
+   "who": "norman_dent",
+   "situation": "gossip",
+   "text": "Van stood empty on the cold-store road, Monday night. Whose, I couldn't say.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds from Monday night if the envelope went down: the unlit van (scene 03)",
+   "when": {
+    "story": [
+     "carbon_at_landing"
+    ]
+   }
+  },
+  {
+   "id": "norman_dent.s1.gossip.03",
+   "who": "norman_dent",
+   "situation": "gossip",
+   "text": "My wage comes signed from Agar's office. Who owns the row, I couldn't say.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: who signs his cheque"
+  },
+  {
+   "id": "norman_dent.s1.farewell.01",
+   "who": "norman_dent",
+   "situation": "farewell",
+   "text": "I'm on while seven, if you're passing.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a talk ends"
+  },
+  {
+   "id": "norman_dent.s1.farewell.02",
+   "who": "norman_dent",
+   "situation": "farewell",
+   "text": "Goodnight. You saw me awake. You'd say so.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-norman_dent.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "night"
+    ]
+   },
+   "for": "a talk ends, late"
+  }
+ ]
+}

@@ -14,10 +14,24 @@ import { stopWaiting } from '../player.js';
 import { take, has } from './crime.js';
 import { walkInOffice } from './hour1.js';
 import { carriedWords } from './ledgerx.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_DT = num('code.outfit.dt');
+const N_HOUR_NOW = num('code.outfit.hour_now');
+const N_HYP = num('code.outfit.hyp');
+const N_MAT = num('code.outfit.mat');
+const N_RON_STANDS_AT_METRES = num('code.outfit.ron_stands_at_metres');
+const N_ROOM_POS_MICKEYS_ARG_1 = num('code.outfit.room_pos_mickeys_arg_1');
+const N_ROOM_POS_MICKEYS_ARG_2 = num('code.outfit.room_pos_mickeys_arg_2');
+const N_STREET_0P8 = num('code.outfit.street_0p8');
+const N_STREET_1P6 = num('code.outfit.street_1p6');
+const N_SUB_ARG_3_3P5 = num('code.outfit.sub_arg_3_3p5');
+const N_SUB_ARG_3_4 = num('code.outfit.sub_arg_3_4');
+const N_SUB_ARG_3_8 = num('code.outfit.sub_arg_3_8');
 
 const T = RULES.game.outfit;
 const fl = () => G.story.flags;
-const dark = () => hourNow() >= T.ronComesFromHour || hourNow() < 5;
+const dark = () => hourNow() >= T.ronComesFromHour || hourNow() < N_HOUR_NOW;
 export const LANDING_WORDS = 'the ferry landing, the shelter under the last lamp past the Harbour Office clock';
 
 const KEEP = ['What is in the envelope?', 'Who are they, Ron?'];
@@ -86,8 +100,8 @@ async function ask() {
     if (R) {
       R.busy = false;
       R.space = 'street';
-      R.x = ROOMS.mickeys.street[0] - 0.8;
-      R.z = ROOMS.mickeys.street[1] + 1.6;
+      R.x = ROOMS.mickeys.street[0] - N_STREET_0P8;
+      R.z = ROOMS.mickeys.street[1] + N_STREET_1P6;
       R.goalKey = null;
     }
   }
@@ -103,7 +117,7 @@ function ronComes(x, dt) {
     R.gone = false;
     R.awake = true;
     R.space = 'mickeys';
-    [R.x, R.z] = roomPos('mickeys', ROOMS.mickeys.mat[0], ROOMS.mickeys.mat[1] - 0.6);
+    [R.x, R.z] = roomPos('mickeys', ROOMS.mickeys.mat[0], ROOMS.mickeys.mat[1] - N_MAT);
     stopWaiting(); // a wait always stops for a man at the door
     if (G.hooks.sfx) G.hooks.sfx('door');
   }
@@ -111,13 +125,13 @@ function ronComes(x, dt) {
     lx = t.x - r.ox,
     lz = t.z - r.oz,
     d = hyp(R.x, R.z, t.x, t.z);
-  if (d > T.ronStandsAtMetres + 0.3) {
+  if (d > T.ronStandsAtMetres + N_RON_STANDS_AT_METRES) {
     const k = (d - T.ronStandsAtMetres) / d;
     walkInOffice(R, [R.x - r.ox + (lx - (R.x - r.ox)) * k, R.z - r.oz + (lz - (R.z - r.oz)) * k], dt);
     return;
   }
   R.moving = false;
-  R.ang += angDiff(R.ang, Math.atan2(t.x - R.x, t.z - R.z)) * Math.min(1, dt * 6);
+  R.ang += angDiff(R.ang, Math.atan2(t.x - R.x, t.z - R.z)) * Math.min(1, dt * N_DT);
   if (!ui.modal && !x.asking) ask();
 }
 
@@ -159,8 +173,8 @@ register({
         if (R && x.coming && !x.put && R.busy && R.space === 'mickeys') {
           R.busy = false;
           R.space = 'street';
-          R.x = ROOMS.mickeys.street[0] - 0.8;
-          R.z = ROOMS.mickeys.street[1] + 1.6;
+          R.x = ROOMS.mickeys.street[0] - N_STREET_0P8;
+          R.z = ROOMS.mickeys.street[1] + N_STREET_1P6;
           R.goalKey = null;
           x.coming = 0;
         }
@@ -179,8 +193,8 @@ register({
       x.told = true;
       const S = P_('sheila'),
         here = S && S.space === 'mickeys' && !S.gone;
-      if (here) sub("Ron was in with something for the landing and you were not here. He has left it in my drawer. I have said nothing and I know nothing.", 'Sheila Dunn', 'face', 8);
-      else sub("A note on the counter, in Sheila's hand: Ron came. You were out. It is in the drawer. I know nothing about it. S.D.", '', 'over', 8);
+      if (here) sub("Ron was in with something for the landing and you were not here. He has left it in my drawer. I have said nothing and I know nothing.", 'Sheila Dunn', 'face', N_SUB_ARG_3_8);
+      else sub("A note on the counter, in Sheila's hand: Ron came. You were out. It is in the drawer. I know nothing about it. S.D.", '', 'over', N_SUB_ARG_3_8);
       write("Ron's ask for the landing went unanswered: he was out. Ron left the envelope with Sheila; it is in the drawer.", { key: 'ask1-left', who: 'ron', how: here ? 'Sheila says' : "Sheila's note" });
     }
   },
@@ -197,22 +211,22 @@ register({
         k: 'T',
         t: 'Put the envelope under the coat',
         run: () => {
-          if (!t.coat) return sub('Nowhere to hide it: the dark coat is not on him.', '', 'over', 4);
+          if (!t.coat) return sub('Nowhere to hide it: the dark coat is not on him.', '', 'over', N_SUB_ARG_3_4);
           if (take('envelope')) {
             t.carry = null;
-            sub('The envelope goes under the coat, flat against his ribs.', '', 'over', 3.5);
+            sub('The envelope goes under the coat, flat against his ribs.', '', 'over', N_SUB_ARG_3_3P5);
           }
         },
       });
     if (t.space === 'mickeys' && x.ask1 === 'yes' && !t.hasCoat && !out.some((o) => /dark coat/.test(o.t))) {
-      const [hx, hz] = roomPos('mickeys', 1.1, -3.2);
-      if (hyp(t.x, t.z, hx, hz) < 1.5)
+      const [hx, hz] = roomPos('mickeys', N_ROOM_POS_MICKEYS_ARG_1, -N_ROOM_POS_MICKEYS_ARG_2);
+      if (hyp(t.x, t.z, hx, hz) < N_HYP)
         out.push({
           k: 'E',
           t: 'Take the dark coat from its hook',
           run: () => {
             t.hasCoat = true;
-            sub("Mickey's dark coat, off its hook. C puts it on.", '', 'over', 4);
+            sub("Mickey's dark coat, off its hook. C puts it on.", '', 'over', N_SUB_ARG_3_4);
           },
         });
     }
@@ -225,7 +239,7 @@ register({
           run: () => {
             if (take('crowbar')) {
               x.crowbar = 'taken';
-              sub("Mickey's crowbar, off its nail. Under the coat with it.", '', 'over', 3.5);
+              sub("Mickey's crowbar, off its nail. Under the coat with it.", '', 'over', N_SUB_ARG_3_3P5);
             }
           },
         });

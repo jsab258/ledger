@@ -14,6 +14,11 @@ import { PIECE as EYES } from './pieces/eyes.js';
 import { has, take } from './crime.js';
 import { ellisEvent } from './law.js';
 import { setFareShare } from './econ.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_AT = num('code.dial.at');
+const N_BEFORE = num('code.dial.before');
+const N_SLICE_ARG_1 = num('code.dial.slice_arg_1');
 
 const T = RULES.game.dial;
 const R = RISE.fns;
@@ -28,8 +33,8 @@ function move(what, seenOrHeard, by) {
   x.log.push({ at: x.d.at, what, t: Math.round(G.t) });
   write(x.d.at > before ? `The town knows there ${x.d.at === 1 ? 'is a gun on the Hook' : x.d.at === 2 ? 'has been shooting on the Hook' : 'are armed men on both sides now'}. ${x.d.who === 'tom' ? 'It remembers who brought it in.' : ''}` : 'Two quiet weeks. The street has stopped looking over its shoulder quite so much.', { key: 'dial:' + x.d.at + ':' + Math.round(G.t), how: 'The street says' });
   if (x.d.at > before && x.d.at >= 2) ellisEvent('detective crime reported');
-  if (x.d.at === 3) setFareShare(means.nightFaresShare, null); // night fares fall while it lasts
-  if (before === 3 && x.d.at < 3) setFareShare(1, null);
+  if (x.d.at === N_AT) setFareShare(means.nightFaresShare, null); // night fares fall while it lasts
+  if (before === N_BEFORE && x.d.at < N_AT) setFareShare(1, null);
   return true;
 }
 const dialAt = () => X('dial').d.at; // the test hook's reading
@@ -51,7 +56,7 @@ function fire() {
     x = X('dial');
   const reach = EYES.fns.reach('shot', hourNow(), G.weather.rain > RULES.weather.rainingAboveRain);
   const heard = G.named.filter((P) => !P.gone && !P.dead && hyp(P.x, P.z, t.x, t.z) <= reach).map((P) => P.id);
-  act('shot_fired', { noiseR: reach, told: heard.slice(0, 12) });
+  act('shot_fired', { noiseR: reach, told: heard.slice(0, N_SLICE_ARG_1) });
   x.shots.push({ heard: heard.length, reach, t: Math.round(G.t) });
   move(x.shots.length > 1 ? 'second shooting' : 'shot heard', heard.length > 0, 'tom');
   return { heard: heard.length, reach };

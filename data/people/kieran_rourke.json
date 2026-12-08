@@ -1,0 +1,100 @@
+{
+ "id": "kieran_rourke",
+ "cast_id": "goran",
+ "called": "Kieran",
+ "name": "Kieran Rourke",
+ "age": 44,
+ "sex": "m",
+ "role": "A customs assistant on the docks; knows the bonded store",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.76,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#5a3a28"
+  ],
+  "top": [
+   "tunic",
+   "#1c2540",
+   "#c9b04a"
+  ],
+  "bot": [
+   "trousers",
+   "#1c2540"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.5,
+  "mouth": 0.2,
+  "law": 0.4,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "customs assistant who knows the bonded store (card)",
+ "home": "d_nr_41",
+ "sched": [
+  [
+   0.0,
+   "d_nr_41",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   7.75,
+   "customs",
+   "by bike: the docks",
+   "mon-fri"
+  ],
+  [
+   17.0,
+   "d_nr_41",
+   "by bike: home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_41",
+   "asleep",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_41",
+   "asleep",
+   "sun"
+  ],
+  [
+   9.5,
+   "chapel",
+   "Mass",
+   "sun"
+  ],
+  [
+   13.0,
+   "d_nr_41",
+   "home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "lines/own-kieran_rourke.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Kieran Rourke, 44, a customs assistant on the docks for twenty years. Counts the bonded store's tobacco.",
+  "speak": "Plain, careful, a counter of things: 'that's eleven, not twelve'.",
+  "life": "41 North Road; the caff two evenings.",
+  "rivals": "Has watched the Widow's loads come through for years."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "hook-cast.json goran (unnamed; named here); 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "the role passes to another, or the thread closes"
+}

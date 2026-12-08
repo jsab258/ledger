@@ -1,0 +1,109 @@
+{
+ "id": "christine_pickering",
+ "cast_id": "bruno",
+ "called": "Mrs Pickering",
+ "name": "Christine Pickering",
+ "age": 39,
+ "sex": "f",
+ "role": "A clerk at the Harbour Board's counter",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.66,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "bob",
+   "#6a4a30"
+  ],
+  "top": [
+   "blouse",
+   "#e0d8c8",
+   "#2a3a5a"
+  ],
+  "bot": [
+   "skirt",
+   "#2a3a5a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.2,
+  "greed": 0.3,
+  "mouth": 0.3,
+  "law": 0.7,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "harbour clerk with the lease file (CAST)",
+ "home": "d_nr_9",
+ "sched": [
+  [
+   0.0,
+   "d_nr_9",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   8.75,
+   "harbour_board",
+   "by bike: the counter, sandwiches at her desk",
+   "mon-fri"
+  ],
+  [
+   16.75,
+   "d_nr_9",
+   "by bike: home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_9",
+   "asleep",
+   "sat"
+  ],
+  [
+   10.0,
+   "newsagent",
+   "the Saturday paper and a chat",
+   "sat"
+  ],
+  [
+   11.5,
+   "d_nr_9",
+   "home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_9",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "lines/own-christine_pickering.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Christine Pickering, 39, clerk at the Harbour Board's counter. Noticed a stranger asking who holds the yard's lease.",
+  "speak": "Formal, kind, notices manners.",
+  "life": "9 North Road; the newsagent's at dinner.",
+  "rivals": "Types the Board's letters, some of them to Mr Agar."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon regular; side story 20; 2.14; 2.5.3; 3.2.3",
+ "soft_keys": [
+  {
+   "id": "harbour_board_counter",
+   "place": "harbour_board",
+   "door": "d_dock_3",
+   "outfit_required": "the decent jacket or better (refused in the arrival clothes)",
+   "state_required": "clean (refused bloodied or filthy)",
+   "src": "2.12.3 (the Harbour Board's counter refuses him in the arrival clothes and lets him in with the decent jacket; any door that opens to him clean refuses him bloodied or filthy)"
+  }
+ ]
+}

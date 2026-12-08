@@ -1,0 +1,99 @@
+{
+ "id": "sid_bulmer",
+ "cast_id": null,
+ "called": "the trainer",
+ "name": "Sid Bulmer",
+ "age": 61,
+ "sex": "m",
+ "role": "The boxing club's head trainer; men who train there can be recruited",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.72,
+  "b": 0.65,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#a09a90"
+  ],
+  "top": [
+   "tracksuit",
+   "#2a2a4a",
+   "#e0e0e0"
+  ],
+  "bot": [
+   "trackies",
+   "#2a2a4a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.9,
+  "greed": 0.4,
+  "mouth": 0.3,
+  "law": 0.2,
+  "grudge": 0.5
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "boxing club trainer (card)",
+ "home": "d_nr_15",
+ "sched": [
+  [
+   0.0,
+   "d_nr_15",
+   "asleep",
+   "mon,wed,fri"
+  ],
+  [
+   17.5,
+   "boxing_club",
+   "by bike: the club night",
+   "mon,wed,fri"
+  ],
+  [
+   22.0,
+   "d_nr_15",
+   "by bike: home",
+   "mon,wed,fri"
+  ],
+  [
+   0.0,
+   "d_nr_15",
+   "asleep",
+   "sat"
+  ],
+  [
+   9.5,
+   "boxing_club",
+   "by bike: Saturday morning",
+   "sat"
+  ],
+  [
+   13.25,
+   "d_nr_15",
+   "by bike: home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_15",
+   "asleep",
+   "tue,thu,sun"
+  ]
+ ],
+ "speaker_kind": "anyone",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Sid Bulmer, 61, head trainer at the boxing club. Fought for the area title in 1952.",
+  "speak": "Gruff, short, 'hands up'.",
+  "life": "15 North Road.",
+  "rivals": "Keeps the club neutral ground."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: places.json boxing_club (head trainer); 2.11.1; 2.14; 2.5.3"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "pat_stainton",
+ "cast_id": "iva",
+ "called": "Pat",
+ "name": "Pat Stainton",
+ "age": 45,
+ "sex": "f",
+ "role": "A presser at the laundry",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.62,
+  "b": 0.55,
+  "skin": 0,
+  "hair": [
+   "perm",
+   "#7a5a3a"
+  ],
+  "top": [
+   "overall",
+   "#7a9aa8",
+   "#e8e4dc"
+  ],
+  "bot": [
+   "skirt",
+   "#30303a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.2,
+  "greed": 0.3,
+  "mouth": 0.6,
+  "law": 0.4,
+  "grudge": 0.5
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "presser at the laundry (card)",
+ "home": "d_nr_31",
+ "sched": [
+  [
+   0.0,
+   "d_nr_31",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   7.75,
+   "launderette",
+   "the presses",
+   "mon-fri"
+  ],
+  [
+   17.0,
+   "d_nr_31",
+   "home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_31",
+   "asleep",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "laundry_worker",
+ "lines": {
+  "own": "lines/own-pat_stainton.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Pat Stainton, 45, works the presses at the laundry. Julie's friend until the summer lay-offs.",
+  "speak": "Tired, kind, quick to laugh at herself.",
+  "life": "31 North Road. The presses eight to five.",
+  "rivals": "Keeps out of it."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "hook-cast.json iva (unnamed; named here); 2.14; 2.5.3; 3.2.3"
+}

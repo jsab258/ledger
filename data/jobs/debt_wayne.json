@@ -1,0 +1,77 @@
+{
+ "id": "debt_wayne",
+ "kind": "collection",
+ "name": "Mickey's debt book: Wayne, 30 pounds",
+ "giver": "sheila_dunn",
+ "act_min": 1,
+ "rung_min": 1,
+ "when": "day two: the debt book",
+ "window": null,
+ "offer": [
+  "Mickey's debt book, the page for Wayne."
+ ],
+ "steps": [
+  {
+   "id": "find",
+   "at": "ritas_back_room",
+   "verb": "find the debtor where the routine has him: 10:00 to 16:00 in Rita's back room",
+   "keys": [
+    {
+     "way": "talk",
+     "how": "the routine (ask Ron where he'll be)"
+    },
+    {
+     "way": "watch",
+     "how": "wait for him there"
+    },
+    {
+     "way": "choice",
+     "how": "send Darren to fetch him"
+    }
+   ],
+   "fail": null,
+   "words": "Wayne Harrison. £30. Friday 22 June 1990. Lent to Wayne out of the tin. He works Rita's back room. Takes it in goods, and haggles.",
+   "lines": [
+    "Wayne Harrison. £30. Friday 22 June 1990. Lent to Wayne out of the tin. He works Rita's back room. Takes it in goods, and haggles."
+   ]
+  },
+  {
+   "id": "collect",
+   "at": "ritas_back_room",
+   "verb": "collect: pays in goods from the pawn's back room, haggled",
+   "keys": [
+    {
+     "way": "talk",
+     "how": "haggle for goods in Rita's back room"
+    },
+    {
+     "way": "threat",
+     "how": "front him up on the step"
+    },
+    {
+     "way": "choice",
+     "how": "send Ron"
+    }
+   ],
+   "fail": null,
+   "words": "There is a carriage clock on Rita's back shelf that is not in her book. Wayne knows it, and Rita never forgets her own goods.",
+   "lines": [
+    "There is a carriage clock on Rita's back shelf that is not in her book. Wayne knows it, and Rita never forgets her own goods."
+   ]
+  }
+ ],
+ "pay": {
+  "to": "pocket",
+  "pence": 0,
+  "pays_in": "goods from the pawn's back room to 30 pounds' value, haggled; sold on at a fence's third"
+ },
+ "ledger": "Wayne Harrison. £30. Friday 22 June 1990. Lent to Wayne out of the tin. He works Rita's back room. Takes it in goods, and haggles. There is a carriage clock on Rita's back shelf that is not in her book. Wayne knows it, and Rita never forgets her own goods.",
+ "returns": "squeezing or letting a debt go is told on the street within a game day",
+ "people": [
+  "wayne_harrison"
+ ],
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "BLUEPRINT-02 2.8.1; BLUEPRINT-03 3.5.2; STORY-FRAME 7 (worked examples 1 and 2); GD-08"
+}

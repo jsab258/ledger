@@ -4,6 +4,10 @@
 // (waiting, open, done, failed, skipped). Offered by a person on a state; three keys to every lock; windows, not
 // minutes; failure continues; authored, never rolled.
 import { TUNE as T } from '../tune/jobsx.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_REAL_SECONDS_PER_REAL_MINUTE = num('clock.real_seconds_per_real_minute');
 
 // A job's spec is checked once, when written (the six laws and ER-JOB-01 to 05, ER-REACH-01). Returns the faults.
 function validate(spec) {
@@ -17,7 +21,7 @@ function validate(spec) {
   for (const s of spec.steps || []) {
     if (!s.landmark) bad.push('ER-JOB-01: step ' + s.id + ' names no landmark');
     if ((s.directions || []).length < T.directionsAtLeast) bad.push('ER-JOB-02: step ' + s.id + ' has under two sources of direction');
-    if (s.window && s.window.untilT - s.window.fromT < T.windowAtLeastGameHours * 60) bad.push('ER-JOB-04: step ' + s.id + ' has a window under two game hours');
+    if (s.window && s.window.untilT - s.window.fromT < T.windowAtLeastGameHours * N_GAME_MINUTES_PER_HOUR) bad.push('ER-JOB-04: step ' + s.id + ' has a window under two game hours');
     if (!s.line) bad.push('step ' + s.id + ' has no Ledger line');
     else if (s.line.split(/\s+/).length > T.ledgerLineWordsAtMost) bad.push('step ' + s.id + ' has a Ledger line too long');
     if (s.decides && (s.outcomes || []).length < 2) bad.push('step ' + s.id + ' decides with under two outcomes');
@@ -82,7 +86,7 @@ function advance(spec, job, ev) {
 // Windows, not minutes: is he in time, early (with a "wait until"), or late?
 const timing = (window, t) => (!window ? { st: 'open' } : t < window.fromT ? { st: 'early' } : t <= window.untilT ? { st: 'open' } : { st: 'late' });
 // Law 6: no set piece twice in thirty minutes of play. log: [{ kind, playedSeconds }]
-const mayStage = (kind, log, playedSeconds) => !log.some((l) => l.kind === kind && playedSeconds - l.playedSeconds < T.setPieceNotTwiceWithinRealMinutes * 60);
+const mayStage = (kind, log, playedSeconds) => !log.some((l) => l.kind === kind && playedSeconds - l.playedSeconds < T.setPieceNotTwiceWithinRealMinutes * N_REAL_SECONDS_PER_REAL_MINUTE);
 // Minding: standing with somebody is recorded as "stood with" and pays by the hour once it has lasted.
-const minding = (gameMinutes) => ({ pence: gameMinutes >= T.minding.countsAfterGameMinutes ? Math.round((gameMinutes / 60) * T.minding.paysPencePerGameHour) : 0 });
+const minding = (gameMinutes) => ({ pence: gameMinutes >= T.minding.countsAfterGameMinutes ? Math.round((gameMinutes / N_GAME_MINUTES_PER_HOUR) * T.minding.paysPencePerGameHour) : 0 });
 export const PIECE = { name: 'jobs', fns: { validate, start, advance, timing, mayStage, minding } };

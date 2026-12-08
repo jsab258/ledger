@@ -1,0 +1,114 @@
+{
+ "id": "ian_megginson",
+ "cast_id": "luka",
+ "called": "Ian",
+ "name": "Ian Megginson",
+ "age": 34,
+ "sex": "m",
+ "role": "A locksmith and repairman at the yard; locks for the crew",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.75,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#3a2a1a"
+  ],
+  "top": [
+   "overall",
+   "#3a4a5a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "jeans",
+   "#30384a"
+  ],
+  "x": [
+   "toolbag"
+  ]
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.4,
+  "mouth": 0.2,
+  "law": 0.4,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "locksmith; saw the yard lights (CAST)",
+ "home": "d_nr_8",
+ "sched": [
+  [
+   0.0,
+   "d_nr_8",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   7.5,
+   "iveson_yard",
+   "by bike: the workshop",
+   "mon-fri"
+  ],
+  [
+   17.0,
+   "d_nr_8",
+   "by bike: home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_8",
+   "asleep",
+   "sat"
+  ],
+  [
+   9.0,
+   "ironmonger",
+   "odd jobs",
+   "sat"
+  ],
+  [
+   12.0,
+   "d_nr_8",
+   "home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_8",
+   "asleep",
+   "sun"
+  ],
+  [
+   10.0,
+   "allotments",
+   "by bike: his plot",
+   "sun"
+  ],
+  [
+   13.5,
+   "d_nr_8",
+   "by bike: home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "tradesman",
+ "lines": {
+  "own": "lines/own-ian_megginson.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Ian Megginson, 34, locksmith and repairman. Says Mickey's front lock is 'anybody with a hairpin and an hour'.",
+  "speak": "Matter-of-fact, proud of his trade.",
+  "life": "8 North Road. The allotments on Sundays.",
+  "rivals": "Will open anything for whoever pays."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon regular; 2.11.1; side story 3; 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "the role passes to another, or the thread closes"
+}
