@@ -1,137 +1,44 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "A1",
  "attempt": 1,
- "slice": 4,
- "run": "hb-20261208-0043-build",
- "model": "Claude Fable 5.2",
- "written": "2026-12-08T01:21+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "The real game was built for the first time in this step. The ready-made start checks clean (ready_start.py check exits 0, which is O1). node build.mjs built the page with the compiled town and the 13 art files into a folder outside the repository, three times: build 9742eb5b4ca8 (the code as this slice found it), build 3631eb131b38 (this slice's code before its last change) and build 27843fcb6a1d (the code handed over). Nothing of DIST, the art or node_modules is committed.",
-  "On build 9742eb5b4ca8 all eight oracles passed on the real build by run.mjs: O1; O5 (0 in 119 simulation files); O8 (119 files, none calling upward); O4 (both seeds: each hour 7,200 ticks, 120 real seconds, 60 game minutes); O6 (FAULTS empty at the start and the planted fault shown, both seeds); O2 (6,000 ticks a seed, 99.9th percentile 1.6 ms on seed 1990 and 1.9 ms on seed 20261207, perf() the same, not under-reported, the town step read on every tick at 0 ms); O7 (both seeds the same, 12 readings); O3 (both seeds: the two weeks give the same record, digests 90c408dcc27a and 0057254fecab, no fault reading, the world moved, no page error).",
-  "On build 3631eb131b38 (this slice's code before its last change) all eight passed again by run.mjs on the real DIST: O2 6,000 ticks a seed, 99.9th percentile 2.6 ms on seed 1990 and 2.0 ms on seed 20261207, perf() the same, not under-reported, the town step 0 ms on every tick; O3 both seeds the same record (digests de6def81faad and 90896fbcadf2; they differ from the first build's because the save now holds the lines on the page), no fault reading, the world moved, no page error; O7 both seeds the same, 12 readings; O4 and O6 as before.",
-  "On build 27843fcb6a1d, the build handed over (the last change, B-027, in it), run.mjs on the real DIST read: passed O1, O5, O8, O4, O6, O2, O7, O3; none failed. O2 seed 1990: 6000 ticks, 99.9th percentile 2.1 ms, perf() 2.1 ms, under-reported no, town step worst 0 ms; O2 seed 20261207: 6000 ticks, 99.9th percentile 1.2 ms, perf() 1.2 ms, under-reported no, town step worst 0 ms; O3 seed 1990: same record yes, digest de6def81faad, fault readings 0, moved yes, page errors 0; O3 seed 20261207: same record yes, digest 90896fbcadf2, fault readings 0, moved yes, page errors 0.",
-  "A load now drops whatever was running on the page (item 1; B-025). Before this a load made while a written scene ran left its box up and its code going on the loaded world. Now a load, and the door's fresh world, first shut the Ledger and any box, end the ferry shot unanswered, drop a talk in hand with nothing decided, put the written line away unanswered so its scene never goes on, drop every one of the game's own timers unfired and let the pause go. src/ui.js dropScenes and scene, src/talk.js dropTalk, src/main.js loadWeek, freshTitle and dropShot.",
-  "Whether a line someone says shows on the page is now counted in the game's own steps (B-025). It was read off the machine's clock (the quiet between two people saying the same line), and the street reads the lines on the page before it next speaks, so the same keys could have given another street on a slower machine. The determinism lint does not read this file. src/ui.js bubble.",
-  "The save now holds the lines up on the page and who last said which line, with the other counters and still as version 5 (B-025). A save made before them loads with no line up. Two more cases in test/builder/a1_save_migration.mjs (23 in all, all passing).",
-  "Item 1 read in play on the real build (seed 1990, by keys through the door, test/builder/a1_probe_walk.mjs). Plain run: a new game, a walk to his car, a save on the way, the car's key on the locked car, Ron and Norman tried, Kevin's written scene opened, its first line taken, the box after it left by Escape, a wait; restored and the same keys again: no difference in the whole state straight after the restore or at the end, no page error, FAULTS empty. With the restore made inside Kevin's scene (a choice of four lines up, the world paused, control() saying a line is picked and a cut scene runs): after the load no box is up, nothing is paused and control is back; no difference straight after the restore; and the second pass ends in the same state as the plain run, field for field.",
-  "The town step read in play on the real build for the first time (B-026; test/builder/a1_probe_town.mjs, seed 1990, a new game by keys, single steps, alone on the machine). Over 14,400 steps at walking pace (two game hours): the logic step's median 0.2 ms, 99th percentile 0.8 ms, 99.9th percentile 2.9 ms, worst 7.2 ms; the town step read on every tick, its 99.9th percentile 0.2 ms, but the first hourly call took 2.6 ms, over the 2 ms line; the second took 0.5 ms. With the wait key held (3,000 logic steps, five game hours): the first hourly call again 2.6 ms, the next four 0.7, 0.6, under 0.5 and 0.5 ms. The hourly call was not put on the job queue (B-026 says why).",
-  "The town's first hour mended in part (B-027): the town's code is now compiled once for the page and a throwaway town lives through its first two hours while the page loads, so the real town's first hourly call is no longer the compiled code's first run. Read on a scratch build with the same change, in play, alone on the machine (seed 1990, 3,000 single steps): the first hourly call took 0.9 ms, against 2.6 ms before. Read again on the build handed over (27843fcb6a1d), in play, seed 1990, 3,000 single steps, with the week oracle running beside it: the first hourly call took 0.8 ms and the town step was never over 2 ms. Two readings after the change in all, one of them alone; the later hours, the second seed and a load were not read after it. The walking probe on the build handed over (seed 1990) reads no difference straight after the restore or at the end, no page error, and the same end state, by its digest with keys in order (e5ffbfde3b53), as the build before the change: the warm-up does not touch the world. src/game/town.js townCode; data/tune.json tech.town_warm_up_game_hours 2.",
-  "With and without speed-up on the real build (item 4; test/builder/a1_probe_wait.mjs, seed 1990, build 3631eb131b38): asked for one game day, the stretch compared is 17.4 game hours, because about then the world stopped in both runs and stayed stopped with no key pressed. At walking pace and waited through, the two runs end at the same tick with the same people, weather, events, Ledger, money and traffic; six counts of true seconds on Frank's side differ, as they must (how long he stood still, a hint's count, seconds played, time booked on foot and waiting, a crash rest).",
-  "The logic step in play, as read: over 14,400 single steps from a new game its 99.9th percentile was 2.9 ms (worst 7.2 ms), alone on the machine. Over only the first 3,000 steps of a new game the third worst step was 8.1 ms alone (the scratch build) and 5.7 ms beside the week oracle (the build handed over): the first seconds of play hold a few slow steps. A window of exactly 6,000 steps in play was not read. O2 reads 6,000 steps at the title.",
-  "Waiting inside the budget read on the real build (item 3): not held. With the wait key down the logic step's 99.9th percentile read 6.3 ms over 3,000 single steps alone on the machine (worst 12.5 ms), and 3.8 ms by perf() over the last 6,000 steps of the long wait with another browser running beside it. The cap stays at 12 (B-019).",
-  "New builder's probes in test/builder/: a1_probe_town (the town step and the logic step in play, tick by tick, with or without the wait key) and a1_probe_scene_load (a load made at a chosen stage of a new game, compared with a twin that loaded with nothing running; it also lists the stages: the ferry shot, then play, with no written line on the way). a1_probe_walk takes \"inside\" (the restore made inside whatever the use key opened) and its digests are now taken with keys in order. Read on the real build with a1_probe_scene_load (seed 1990, at=1): a save restored while the ferry shot ran leaves the page clean (see the finding below).",
-  "Found and not mended: a restore of a hand-over save made at the title does not put the story's counters and the shell's own counters back (src/main.js loadWeek returns for the title before it restores them). Read on the real build with test/builder/a1_probe_scene_load.mjs (seed 1990, at=1): a title save, a new game begun, the save restored while the ferry shot ran. The page is clean after the load (the shot ended, the title back, no box, nothing paused, no fault, no page error), but 3,600 steps later the save's counters differ from those of a twin that restored the same save with nothing running (the story's step count 0.17 against 0, two rests 7.0 against 8 and 9.0 against 10). Everything before those counters in the record is the same. A new game sets these counters afresh, so the world played after such a load is not touched; what differs is a save taken at the title. O7 restores at the title too, where the story does not step, and passes.",
-  "Checks at the end on this slice's code: node test/builder/a1_fixed_step.mjs (9 cases pass); node test/builder/a1_save_migration.mjs (23 cases pass); the determinism lint with LEDGER_NODE_MODULES set (0 in 119 files); o8-layers (none upward); python3 harness/data_validator.py --data data (0 failures)."
- ],
- "files_touched": [
-  "src/ui.js",
-  "src/talk.js",
-  "src/main.js",
-  "src/game/town.js",
-  "data/tune.json",
-  "test/builder/a1_save_migration.mjs",
-  "test/builder/a1_probe_walk.mjs",
-  "test/builder/a1_probe_town.mjs",
-  "test/builder/a1_probe_scene_load.mjs",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "Saving in the middle of something: a player will save, or the autosave will fall, with a fare aboard, during DS Ellis's visit, during an arrest, in a fight or at the wheel. The save still drops those five on purpose and a load undoes them (B-020). The same holds for a timer running at the save (a person held while DS Ellis asks, the goodbye before a talk shuts, June's fare offer): the save does not hold it and a load now drops it (B-025). What a reload gives back there, or whether a save waits for the moment to pass, is not designed.",
-   "A load or a save while the ferry comes in: a load now ends the shot. A save made during the shot comes back in play with control at once, since the shot's own time is not in the save. Whether a save may be made there is not designed.",
-   "Waiting inside the logic budget: a player will hold the wait key and expect the street to run on. Twelve whole steps a logic step keep the start's waiting speed, but on the real build the logic step's 99.9th percentile was then read at 6.3 ms and at 3.8 ms on the cloud's machine (B-019). How fast waiting may run, and what it shows (cars pass 12 times as fast while he waits, where the start showed 3), is not designed.",
-   "A save too old or too new to read: version 4 is brought forward, anything else is refused quietly. What the player is told is not designed.",
-   "A player who leaves the game at the title for a long time: the street runs on behind the title and the clock with it.",
-   "A player who closes the tab during a save: 8.11.3's never losing the last good save is not touched in A1.",
-   "A mouse press through the door: the door answers the keyboard and the pad; the mouse (look, a blow by the button) is not wired.",
-   "A pad at the end screen and in the files box: before play the pad works the title and its boxes; the end screen and the files box were not tried.",
-   "A camera on a screen faster than 60 a second: it moves in logic steps, as the figures do; placing both between two steps by the leftover share (TECH-PLAN 5) is not built."
-  ],
-  "cannots": [
-   {
-    "what": "Cannot cut the real town's hourly call up on the job queue: the compiled town does an hour in one call (B-026). Its first call after a new game took 2.6 ms in play, read twice, against the town step's 2 ms.",
-    "workaround_tried": "The town's code is now compiled once and run once on a throwaway town while the page loads (B-027): the first hourly call then read 0.9 ms, once, on a scratch build with the same change. The later hourly calls took 0.5 to 0.7 ms before it. Whether the hour should still go on the queue, with its due step held in the save, is for the verifier to weigh."
-   },
-   {
-    "what": "Cannot show by O2 that the town step holds in play: O2 launches and ticks at the title, where the town is not stepped, so it reads 0 ms on every tick and passes. The oracle was not touched.",
-    "workaround_tried": "The builder's probe reads the town step in play after each single step, through the same monitors. For the verifier to weigh whether O2 should read it in play."
-   },
-   {
-    "what": "Cannot hold the logic step under 4 ms at the 99.9th percentile while the wait key is held, with the cap at 12, on the cloud's machine.",
-    "workaround_tried": "Read twice on the real build: 6.3 ms over 3,000 single steps alone on the machine (a 99.9th percentile over 3,000 steps is its third worst step), and 3.8 ms by perf() over 6,000 steps with another browser beside it. At walking pace it holds (2.9 ms over 14,400 steps in play; 1.6 and 1.9 ms at the title in O2). Left at 12 with the numbers; B-019 and B-024 stand."
-   },
-   {
-    "what": "Cannot read a whole week with and without speed-up in play with no key pressed: about 17 game hours after a new game the world stopped in both runs and stayed stopped for the rest of the steps. What stopped it was not read.",
-    "workaround_tried": "The 17.4 game hours before the stop were compared instead (the same world but for six counts of true seconds). O3 reads the title's week, which runs on."
-   },
-   {
-    "what": "Cannot drive in a new game by keys alone without playing the story: car two is locked until the keys are fetched from the office.",
-    "workaround_tried": "The walking probe presses the car's key at the cab and reads that nothing changes. The wheel was not read in play; a save at the wheel is one of B-020's five."
-   },
-   {
-    "what": "Cannot run the oracles' own server on a page that asks for a file it lacks (the files box asks for files.json): test/oracles/A1/lib.mjs writes the 200 header before it reads the file and the server stops.",
-    "workaround_tried": "The boxes probe leaves the files box out unless told the folder holds the file. For the verifier to weigh; the oracle was not touched. Not read again in this slice."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "tech.town_warm_up_game_hours 2",
-    "source": "builder's first value (B-027): two hours of a throwaway town while the page loads; the first hourly call read 0.9 ms with it and 2.6 ms without"
-   },
-   {
-    "row": "the quiet between two people saying the same line (10 seconds)",
-    "source": "the start's own value in src/rules.js (talk.sameBubbleQuietRealSeconds), unchanged; now counted in the game's steps instead of the machine's clock (B-025)"
-   },
-   {
-    "row": "the save's version (5, unchanged)",
-    "source": "a version number, not a tuned value: the lines on the page join version 5, this step's own, with none pinned yet (B-025, as B-018)"
-   },
-   {
-    "row": "tech.fast_steps_per_logic_step_cap 12",
-    "source": "builder's first value (B-019), unchanged"
-   },
-   {
-    "row": "the rows named in the earlier hand-offs (clock, tech, time, screen, title)",
-    "source": "unchanged: data rows from the blueprint's tune.json or builder's first values, as listed there"
-   }
-  ],
-  "proxies": [
-   "The cloud's machine (two cores, the picture drawn in software) stood in for his PC in every timing.",
-   "Single steps with a monitor reading after each stood in for play at 60 steps a second when the town step and the logic step were read in play.",
-   "O2's 0 ms for the town step is the title's, where the town does not run: it is not a reading of the town in play. The builder's probe is.",
-   "17.4 game hours stood in for a week in the reading with and without speed-up, on one seed (1990).",
-   "One walk by keys on seed 1990 stood in for play in the reload readings: a walk to his car, the car's key on a locked car, a written scene with Kevin, a talk box, a wait. Nobody drove or fought and no story ran (A1 proves none). The restore inside something running was read inside a written scene and during the ferry shot only: a restore inside a talk box, the Ledger or the pause box runs the same code but was not read.",
-   "The first town reading of this slice (1.5 ms for the first hourly call) was taken while the week oracle ran beside it and is not counted; the two readings of 2.6 ms were taken alone.",
-   "The determinism lint reads only src/game/ and the bridge; the start keeps much of its simulation and its page words in src/*.js. This slice found one more read of the machine's clock there that decided what the street does (src/ui.js bubble, mended). On the real clock a subtitle's safety end is still read off the machine's clock (src/ui.js hud; not on the stepped clock). A clean lint is not yet a clean simulation.",
-   "The digest the walking probe printed was first taken over the text as written, where a person made by a load holds the same fields in another order than one made by a new game; the two end states were then compared field by field (no difference) and the probe now sorts the keys."
-  ],
-  "player_moments": [
-   "No driver was written (A1 proves no story).",
-   "A new game starts with car two locked: a player who walks to the cab and presses its key is told the keys are in the office.",
-   "In the walking probe on seed 1990 the nearest person (Ron) and the next (Norman) could not be reached for a word however Frank walked at them; only the third (Kevin) could. A player who walks up to the nearest person and presses the use key may get nothing and not know why.",
-   "About 17 game hours after a new game, with no key pressed, the world stopped and waited (both runs). A player who leaves the game running overnight finds it waiting; what waits there was not read.",
-   "Before this slice a player who loaded a saved week while a written line was up kept the old box on the new world, and answering it ran the old scene on (B-025).",
-   "While he waits the traffic passes 12 times as fast; the start showed 3. A player may find that odd to watch.",
-   "A player with a pad cannot skip the ferry shot: Escape, Enter and Space end it, no pad button does, so he watches all 20 seconds."
-  ]
- },
- "owed_art": [
+ "run": "hb-20261208-0344-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-08T03:45+01:00",
+ "check": "2 oracles (not finished: the third verify session without a real build)",
+ "seed": null,
+ "game_time": null,
+ "faults": [],
+ "console_errors": [],
+ "invariant": null,
+ "last_screen": null,
+ "screenshot": null,
+ "failing_oracles": [
   {
-   "what": "The seven lettering faces as local files (Oswald, Alfa Slab One, Playfair Display, Fredoka, Yellowtail, Courier Prime, Patrick Hand; index.html also named Special Elite and UnifrakturCook)",
-   "why": "The start loaded them from the web, which is a page error in the checks' browser (B-002). They are not in the ready-made start; system faces stand in until they come. Never fetched."
+   "oracle": "O1",
+   "last_error": "not run: no ready-made start in a verify session"
+  },
+  {
+   "oracle": "O2",
+   "last_error": "not run: no real build; ruled amend (read in play across the first hourly town call), amendment not yet committed"
+  },
+  {
+   "oracle": "O3",
+   "last_error": "not run: no real build"
+  },
+  {
+   "oracle": "O4",
+   "last_error": "not run: no real build"
+  },
+  {
+   "oracle": "O6",
+   "last_error": "not run: no real build"
+  },
+  {
+   "oracle": "O7",
+   "last_error": "not run: no real build"
   }
  ],
- "decision_lines": [
-  "B-025",
-  "B-026",
-  "B-027"
- ],
- "minutes": 37.0,
- "faults": [],
- "next_action": "For the verifier, as it stands (no slice is left in this attempt). Every oracle passes on the real build handed over (27843fcb6a1d), and passed on the two builds before it. The town's first hourly call, read at 2.6 ms in play before the last change, read 0.9 and 0.8 ms after it (B-027; two readings, one of them alone on the machine). Still open and listed below: the logic step with the wait key held reads over 4 ms, and the first seconds of play hold a few slow steps. A word is wanted on whether O2 should read the town step in play: it reads it at the title, where the town is not stepped, so its 0 ms says nothing of play. Then, for the builder, in this order. (0) src/main.js loadWeek: put the story's and the shell's counters back before it returns for a title hand-over (found in this slice, not mended), and read a1_probe_scene_load.mjs DIST LOGDIR 1990 at=1 again: its record should equal the twin's. (1) The town's first hour (B-027): read it again on the build handed over, alone on the machine, on both seeds and after a load (node test/builder/a1_probe_town.mjs DIST LOG 1990 14400: the first hourly call falls at step 2,580); if it stands over 2 ms anywhere, the hour has to be cut inside the compiled town or put on the job queue with its due step held in the save. A save from before the real town still opens its town from the bytes (src/game/town.js loaded): give it the compiled code too. (1b) The logic step over exactly 6,000 steps in play from a new game, alone on the machine (a1_probe_town.mjs DIST LOG 1990 6000): the first seconds of play hold a few slow steps, read at 8.1 and 5.7 ms as the third worst of 3,000. (2) Waiting inside the 4 ms budget (B-019): 6.3 and 3.8 ms read on the real build with the cap at 12; read it again alone over 6,000 steps (a1_probe_town.mjs DIST LOG 1990 6000 wait) and settle the cap. (3) B-020's five (a fare aboard, Ellis's visit, an arrest's stage, a fight, the wheel) and the timers running at a save (B-025): save each, or hold the save until the moment has passed; the verifier's or the advisor's word is wanted on which. (4) A whole week with and without speed-up in play: find what stops the world about 17 game hours after a new game and answer it by keys (test/builder/a1_probe_wait.mjs DIST LOGDIR 1990 1209600). (5) A restore made inside a talk box, the Ledger and the pause box, read as the written scene was (a1_probe_walk.mjs with inside). (6) places() and road() from what is drawn (src/door.js; nothing reported yet). (7) A mouse press through the door; the files box and the end screen by keys and pad; a pad button to skip the ferry shot. Check with: python3 tools/lane/build/ready_start.py check --out /home/claude/ready-start; node build.mjs --out DIST (outside the repository); LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/A1/run.mjs DIST --ready-start /home/claude/ready-start; node test/builder/a1_fixed_step.mjs; node test/builder/a1_save_migration.mjs; node test/oracles/A1/o8-layers.mjs; python3 harness/data_validator.py --data data; and the probes in test/builder/ (a1_probe_town, a1_probe_walk with and without inside, a1_probe_wait, a1_probe_scene_load, a1_probe_boxes)."
+ "why": "BUILD-METHOD 4.6: a verification still unfinished after three sessions fails as not finished and counts as a failed verification. What took the time: three verify sessions (01:45, 02:44, 03:44) could not make the ready-made start, because the compiled town (one-sim.wasm) needs the pinned wasi-sdk download, which verify sessions may not fetch, and no stored copy exists on any branch. The builder's work is not judged faulty by this note: guards clean, O5 and O8 passed twice, hand-off valid.",
+ "next_action": "For the builder, before handing over again: name homes for TP-01 (measured baseline: trace spikes) and TP-06.1 (frame budget) in the first lines of the files that carry them, or the next check 7 fails as written; bring the branch up to date with stage-1-build. For the advisor: give verify sessions the ready-made start (a stored copy of the three, checked by ready_start.py check, or the fetch allowed); without it every verification ends the same way."
 }
