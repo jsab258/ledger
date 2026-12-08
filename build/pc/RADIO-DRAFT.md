@@ -1,21 +1,21 @@
 # The radio's words and music briefs (draft)
 
-ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json, made from it by build/pc/radio_draft.py. Nothing here is voiced: the station's two voices are new and are cast only on his yes.
+ACCT2-NIGHT-1 job A, with ACCT2-NIGHT-2 job E's national headlines and fixes, 2026-12-08T16:47+01:00. A readable copy of RADIO-DRAFT.json, made from it by build/pc/radio_draft.py. Nothing here is voiced: the station's two voices are new and are cast only on his yes.
 
 ## Notes
 
 - Written by ACCT2-NIGHT-1 job A on his work Mac, 8 to 9 December 2026, from stage-1-build's data (production/lane/blueprint/data) by build/pc/radio_draft.py, which checks every stated fact against that data and refuses to write if one disagrees. A draft for the advisor, never a brief his PC acts on until the advisor moves it into BRIEF.json.
 - Shape: each item has BRIEF.json's fields (id, kind, speaker, words or music, length_s, path). When and how an item plays is in the top-level 'play' map, keyed by id, so the items keep that shape.
 - Nothing here is to be voiced yet: the station's two voices (radio_presenter, radio_newsreader) are new and are cast only on his yes (blueprint 5.6.1, BUILD-METHOD 4.13). Until then each spoken item plays silence for its length and its text stands as the brief.
-- The station's name is PROPOSED, not minted: 'Lodestar Radio', on 102.6. sounds.json radio.stage_1.station.name is null and says the name is minted on the brand list (letters-and-print.json) and run through canon-gate. A web search on 8 Dec 2026 found no UK station of that name (to be confirmed by the advisor). It appears only in the idents, two links and the closedown; changing STATION and DIAL in the script and running it again changes every item.
+- The station's name, 'Lodestar Radio' on 102.6 FM, was decided by the advisor on 8 Dec 16:45 (point 1); earlier it was only proposed. sounds.json radio.stage_1.station.name is null and says the name is minted on the brand list (letters-and-print.json) and run through canon-gate. A web search on 8 Dec 2026 found no UK station of that name (to be confirmed by the advisor). It appears only in the idents, two links and the closedown; changing STATION and DIAL in the script and running it again changes every item.
 - The programme grid and its three named presenters in sounds.json belong to Cutter FM, the pirate station that comes later, so this draft names no presenter and gives the programmes plain names (breakfast, dinner time dedications, teatime, late, Saturday, Sunday morning). The grid's hours are kept.
 - Dedications: timetables.json radio_lines.dedications wants named adults 'flagged for the air' and at least 6 lines a kind; no person in data/people has such a flag, so these 10 name nobody and stay colour only. Named dedications wait for the flag.
-- News: only fixed items of the Pilot's issues; none marked story_check, none of the optional items about the lead. Left out because the data disagrees with itself: issue_02_d (market days, which timetables.json says lose to Thursday), issue_10_e (the Washeteria's last wash at 10.30 pm, against places.json's 16:30 from 16 Nov), issue_14_d (Rovers away at Northwold on 1 Dec, against timetables.json's home game), and issue_08_d (it hints at who was paid for the glass). Film titles at the Tivoli are not said (no title check was possible). No real national news is read: timetables.json radio_lines says 'no real news', while canon (7 Dec) allows real 1990 national events in bulletins; the advisor may add them later.
+- News: only fixed items of the Pilot's issues; none marked story_check, none of the optional items about the lead. Left out because the data disagrees with itself: issue_02_d (market days, which timetables.json says lose to Thursday), issue_10_e (the Washeteria's last wash at 10.30 pm, against places.json's 16:30 from 16 Nov), issue_14_d (Rovers away at Northwold on 1 Dec, against timetables.json's home game), and issue_08_d (it hints at who was paid for the glass). Film titles at the Tivoli are not said (no title check was possible). National headlines (second run): the advisor decided on 8 Dec 16:45 (point 3) that bulletins may carry a few real 1990 national headlines, dated to the game's own days. Six are added, two for each of Monday 15, Tuesday 16 and Wednesday 17 October 1990, each from Hansard or the Nobel Committee's press release; their sources, links and dates read are in build/pc/RADIO-NATIONAL-SOURCES.md, never in the words, and the script refuses to write if a headline's id, words, link or day disagrees with that file. timetables.json radio_lines still says 'no real news' and wants changing in the radio fold.
 - Weather: always right (light-weather.json weather.radio_forecast). Today is 5 next-six-hours cases times 3 rest-of-day cases (15), tomorrow 3 cases times with or without a bright spell (6), each picked from the seeded draw itself, never from the day type alone, so no piece can be wrong. The sea area keeps timetables.json's four table rows (the bright spell has its own row), figures said as words, so the test that compares the sea line with its row should compare the words with the figures spelt out.
 - Ferry pieces are made from timetables.json ferry by the script (BUILD-METHOD 4.13: never typed); the Sunday line is checked to equal ferry.sun.
 - Adverts name only businesses places.json holds and the Tivoli (minted). Left out: the two pawnbrokers, Metcalfe's, the second-hand shop, the snooker hall, Agar's agents, Iveson's yard and the dock firms, each because it carries a story or crime use in the data, and all tobacco. The Washeteria's advert stops on 15 Nov and the Tivoli's on 28 Nov.
 - Music: 11 period instrumentals (5.7.1: 10 to 12) and 2 jingle beds. Eight are tunes sounds.json already holds; three are new (Basin Top Shuffle, Weighhouse Lane, Tannery Row), titled after places canon and the data already hold, with no act: their titles need the brand check, and an act only if the advisor wants one. The data's act for Blue Hour Waltz, 'The Hallam Trio', is not said on air: Radio Hallam was a real local station, so the name should be looked at.
-- Music file size: BUILD-METHOD 4.13 refuses any file over 500 KB. A WAV of 16-bit mono at 24 kHz holds only about 10 seconds in 500 KB, so the briefs ask for loops of 45 to 75 s as Ogg Vorbis, mono, about 48 kbit/s (about 270 to 450 KB). The format is a proposal for the advisor; README's WAV rule covers voices only.
+- Music file size: BUILD-METHOD 4.13 refuses any file over 500 KB. A WAV of 16-bit mono at 24 kHz holds only about 10 seconds in 500 KB, so the briefs ask for loops of 45 to 75 s as Ogg Vorbis, mono, about 48 kbit/s (about 270 to 450 KB). The advisor accepted Ogg Vorbis on 8 Dec 16:45 (point 4), and every music brief now names it as its file format; README's WAV rule covers voices only.
 - Length of spoken items: pc_brief.py's rule (2.5 words a second, plus or minus 30%).
 
 ## Idents (5)
@@ -84,7 +84,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 | ded.get_well.01 | presenter | Get well soon to a regular at the Copper Kettle, from the ladies at the window table. | 4.7 to 8.9 | when dedication; programme dinner_dedications; kind get_well; pick at most 4 a programme, by the day's seed |
 | ded.get_well.02 | presenter | A get well soon to a gentleman in the Infirmary, from his neighbours on Quay Street. | 4.4 to 8.4 | when dedication; programme dinner_dedications; kind get_well; pick at most 4 a programme, by the day's seed |
 
-## News (47)
+## News (53)
 
 | id | speaker | words | seconds | plays |
 |---|---|---|---|---|
@@ -135,6 +135,12 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 | news.dobsons_price | newsreader | Fish and chips at Dobson's on Back Parade go up five pence, to one pound sixty-five. Mr Dobson says he's sorry for it. | 6.4 to 12.0 | when hourly bulletin; from 1990-11-27; until 1990-12-02; source issue_13_b |
 | news.boxing_best | newsreader | The Hook's boxing club says its night on the sixteenth was its best attended for six years. | 4.7 to 8.9 | when hourly bulletin; from 1990-11-27; until 1990-12-02; source issue_13_c |
 | news.tivoli_new | newsreader | The Tivoli's new programme runs until Wednesday the fifth of December. All seats two pounds eighty. | 4.4 to 8.4 | when hourly bulletin; from 1990-11-29; until 1990-12-02; source issue_14_c |
+| news.nat.1990-10-15.nobel_peace | newsreader | The Soviet president, Mikhail Gorbachev, has been awarded this year's Nobel Peace Prize. The Norwegian Nobel Committee made the announcement in Oslo on Monday. | 6.7 to 12.5 | when hourly bulletin, after the local items; from 1990-10-15@16:00; until 1990-10-16; source build/pc/RADIO-NATIONAL-SOURCES.md |
+| news.nat.1990-10-15.erm_statement | newsreader | The Chancellor, John Major, told the Commons on Monday that joining the European exchange rate mechanism will help bring inflation down. He said there will be no further cut in interest rates until it is safe to make one. | 10.9 to 20.3 | when hourly bulletin, after the local items; from 1990-10-15@16:00; until 1990-10-16; source build/pc/RADIO-NATIONAL-SOURCES.md |
+| news.nat.1990-10-16.gulf_brigade | newsreader | The Prime Minister told MPs on Tuesday that a full armoured brigade is on its way to the Gulf: about eleven thousand people in all, with its support staff. | 8.1 to 15.1 | when hourly bulletin, after the local items; from 1990-10-16@16:00; until 1990-10-17; source build/pc/RADIO-NATIONAL-SOURCES.md |
+| news.nat.1990-10-16.new_member | newsreader | Edward O'Hara took his seat in the Commons on Tuesday, as the new Member for Knowsley South. | 4.7 to 8.9 | when hourly bulletin, after the local items; from 1990-10-16@16:00; until 1990-10-17; source build/pc/RADIO-NATIONAL-SOURCES.md |
+| news.nat.1990-10-17.cammell_laird | newsreader | The proposed sale of the Cammell Laird shipyard at Birkenhead was announced on Wednesday. The town's MP, Frank Field, told the Commons two thousand jobs are at stake. | 7.8 to 14.6 | when hourly bulletin, after the local items; from 1990-10-17@16:00; until 1990-10-18; source build/pc/RADIO-NATIONAL-SOURCES.md |
+| news.nat.1990-10-17.by_elections | newsreader | The Commons moved on Wednesday to hold by-elections in Bootle and in Bradford North, after the deaths of both their MPs. | 5.8 to 11.0 | when hourly bulletin, after the local items; from 1990-10-17@16:00; until 1990-10-18; source build/pc/RADIO-NATIONAL-SOURCES.md |
 
 ## Weather (30)
 
@@ -267,6 +273,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: two clean electric guitars, one arpeggiated, one strummed; electric four-string low guitar; live drum kit, light snare
 - Feel: a walk home under streetlights; bright chords, wistful lead
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_lamp_light_walk.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_quay_gate_shuffle: Quay Gate Shuffle
@@ -277,6 +284,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: acoustic guitar strummed hard; clean electric guitar; upright-sounding low strings, plucked; brushed snare and kick
 - Feel: bouncy, brisk, a slight swing (0.15)
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_quay_gate_shuffle.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_ropewalk_rain: Ropewalk Rain
@@ -287,6 +295,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: felt piano; soft synth pad; fretless four-string low guitar; a single soft kick
 - Feel: slow, rain on a window, restrained
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_ropewalk_rain.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_quay_dance: Quay Dance
@@ -297,6 +306,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: drum machine kick on every beat; open hi-hat on the off-beat; handclap; squelching resonant low synth line (the acid sound); square-wave lead stab; string pad
 - Feel: four to the floor, hypnotic, no vocal samples
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_quay_dance.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_fog_signal: Fog Signal
@@ -307,6 +317,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: analogue polysynth pad; square-wave lead; sequenced low synth line; drum machine with gated snare
 - Feel: cool, steady, a foghorn-like low pad note
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_fog_signal.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_slow_kettle: Slow Kettle
@@ -317,16 +328,18 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: off-beat guitar skank; round electric low-string line; organ bubble; one-drop drums with rimshot
 - Feel: lilting, warm, unhurried
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_slow_kettle.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_heavy_bag_boogie: Heavy Bag Boogie
 
 - Act: The Tallow Boys
-- Period: British pub rock and boogie, late 1980s
+- Period: British blues-boogie rock, late 1980s
 - Tempo: 132 bpm, E mixolydian, 4/4
 - Instruments: overdriven electric guitar, power chords; boogie low line on four-string guitar; rock drum kit; honky-tonk piano
 - Feel: hard, driving, for the boxing club's radio
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_heavy_bag_boogie.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_blue_hour_waltz: Blue Hour Waltz
@@ -337,6 +350,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: piano; upright double-size string instrument, plucked; brushes on snare and ride
 - Feel: late, soft, slightly melancholy
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_blue_hour_waltz.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_basin_top_shuffle: Basin Top Shuffle
@@ -347,6 +361,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: shuffling live breakbeat with tambourine; wah-wah guitar; Hammond-style organ; melodic four-string low guitar
 - Feel: loose, hazy, swaggering; no vocal and no sampled drum break from any record
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_basin_top_shuffle.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_weighhouse_lane: Weighhouse Lane
@@ -357,6 +372,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: electric piano; funk low line on four-string guitar, no slap; muted rhythm guitar; drum machine with live hi-hat; soft saxophone lead
 - Feel: smooth, daytime, easy
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_weighhouse_lane.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### tune_tannery_row: Tannery Row
@@ -367,6 +383,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: chorused clean electric guitar; sustained lead guitar; synth strings; electric four-string low guitar; big-room drums
 - Feel: a slow build to a soaring last minute; evening
 - Length: 45.0 to 75.0 s, loops cleanly; media/pc/radio/music/radio.tune_tannery_row.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### jingle.bed.01: station ident bed
@@ -377,6 +394,7 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: bright synth brass stab; low synth line; drum machine fill; a rising four-note motif (D, F sharp, A, D, as sounds.json jingle_tide_theme)
 - Feel: upbeat, ends on a held chord for a spoken ident; no sung words
 - Length: 5.0 to 8.0 s; media/pc/radio/music/radio.jingle.bed.01.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 
 ### jingle.bed.02: news bed
@@ -387,5 +405,6 @@ ACCT2-NIGHT-1 job A, 2026-12-08T16:06+01:00. A readable copy of RADIO-DRAFT.json
 - Instruments: pulsing synth; low tom hits; short brass sting at the end
 - Feel: urgent but short, room for 'news, on the hour' over it; no words
 - Length: 6.0 to 9.0 s; media/pc/radio/music/radio.jingle.bed.02.ogg
+- File format: Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)
 - Rules: no vocals, no lyrics; no real song, band, melody, sample or sound-alike of a named artist; no reverb, no radio filter: the game adds the small-speaker filter (SND-23).
 

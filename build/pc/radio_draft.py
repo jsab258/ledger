@@ -27,7 +27,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 
-STATION = "Lodestar Radio"          # PROPOSED, not minted: see notes
+STATION = "Lodestar Radio"          # decided by the advisor, 8 Dec 16:45, point 1
 DIAL = "one oh two point six"      # PROPOSED with the name
 PRESENTER = "radio_presenter"      # new voice, uncast
 NEWSREADER = "radio_newsreader"    # new voice, uncast
@@ -169,6 +169,21 @@ NEWS = [
     ("news.tivoli_new", "The Tivoli's new programme runs until Wednesday the fifth of December. All seats two pounds eighty.", "issue_14_c", "1990-11-29", "1990-12-02"),
 ]
 
+# National headlines (advisor's decision, 8 Dec 16:45, point 3): real 1990 events of the
+# game's own days, factual, each with its primary source in RADIO-NATIONAL-SOURCES.md
+# (never in the words). check_facts refuses any whose id or link is missing there, or
+# whose day is not one of stage 1's days.
+STAGE1_DAYS = ["1990-10-15", "1990-10-16", "1990-10-17"]
+NATIONAL = [
+    ("news.nat.1990-10-15.nobel_peace", "The Soviet president, Mikhail Gorbachev, has been awarded this year's Nobel Peace Prize. The Norwegian Nobel Committee made the announcement in Oslo on Monday.", "1990-10-15@16:00", "1990-10-16"),
+    ("news.nat.1990-10-15.erm_statement", "The Chancellor, John Major, told the Commons on Monday that joining the European exchange rate mechanism will help bring inflation down. He said there will be no further cut in interest rates until it is safe to make one.", "1990-10-15@16:00", "1990-10-16"),
+    ("news.nat.1990-10-16.gulf_brigade", "The Prime Minister told MPs on Tuesday that a full armoured brigade is on its way to the Gulf: about eleven thousand people in all, with its support staff.", "1990-10-16@16:00", "1990-10-17"),
+    ("news.nat.1990-10-16.new_member", "Edward O'Hara took his seat in the Commons on Tuesday, as the new Member for Knowsley South.", "1990-10-16@16:00", "1990-10-17"),
+    ("news.nat.1990-10-17.cammell_laird", "The proposed sale of the Cammell Laird shipyard at Birkenhead was announced on Wednesday. The town's MP, Frank Field, told the Commons two thousand jobs are at stake.", "1990-10-17@16:00", "1990-10-18"),
+    ("news.nat.1990-10-17.by_elections", "The Commons moved on Wednesday to hold by-elections in Bootle and in Bradford North, after the deaths of both their MPs.", "1990-10-17@16:00", "1990-10-18"),
+]
+WEEKDAY = {"1990-10-15": "Monday", "1990-10-16": "Tuesday", "1990-10-17": "Wednesday"}
+
 NEWS_FRAME = [
     ("news.open", NEWSREADER, "The news. Here on the Hook and around Meridian.", {"when": "after ident.05, every bulletin"}),
     ("news.none", NEWSREADER, "A quiet day for news in Meridian.", {"when": "a bulletin with no item in its window"}),
@@ -265,7 +280,7 @@ MUSIC = [
      "instruments": ["off-beat guitar skank", "round electric low-string line", "organ bubble", "one-drop drums with rimshot"],
      "feel": "lilting, warm, unhurried"},
     {"id": "tune_heavy_bag_boogie", "title": "Heavy Bag Boogie", "act": "The Tallow Boys",
-     "period": "British pub rock and boogie, late 1980s", "tempo_bpm": 132, "key": "E mixolydian", "meter": "4/4",
+     "period": "British blues-boogie rock, late 1980s", "tempo_bpm": 132, "key": "E mixolydian", "meter": "4/4",
      "instruments": ["overdriven electric guitar, power chords", "boogie low line on four-string guitar", "rock drum kit", "honky-tonk piano"],
      "feel": "hard, driving, for the boxing club's radio"},
     {"id": "tune_blue_hour_waltz", "title": "Blue Hour Waltz", "act": "(the data's act, see notes)",
@@ -403,6 +418,19 @@ def check_facts(data):
             if f:
                 need(f["opponent"] in words, "news %s: opponent" % nid)
                 need((f["home_away"] == "away") == ("away" in words), "news %s: home or away" % nid)
+    src_md = (HERE / "RADIO-NATIONAL-SOURCES.md").read_text()
+    rows_md = {ln.split("|")[1].strip(): ln for ln in src_md.splitlines() if ln.startswith("| news.nat.")}
+    for nid, words, a, b in NATIONAL:
+        day = nid.split(".")[2]
+        need(day in STAGE1_DAYS, "national %s: not a stage 1 day" % nid)
+        need(a.startswith(day) and b > day, "national %s: window does not start on its day" % nid)
+        need(WEEKDAY.get(day, "?") in words, "national %s: names a day other than its own" % nid)
+        ln = rows_md.get(nid)
+        need(ln is not None, "national %s: no row in RADIO-NATIONAL-SOURCES.md" % nid)
+        if ln:
+            need("https://" in ln and "8 Dec 2026" in ln, "national %s: no link or no date read" % nid)
+            need(words in ln, "national %s: words differ from the sources file" % nid)
+    need(set(rows_md) == {n[0] for n in NATIONAL}, "sources file rows differ from NATIONAL")
     tunes = {t["id"]: t for t in load(data, "sounds.json")["radio"]["tunes"]}
     for m in MUSIC:
         if m["id"] in tunes:
@@ -443,6 +471,9 @@ def build(data):
         voice(iid, sp, w, p, rows, plays)
     for iid, w, src, a, b in NEWS:
         voice(iid, NEWSREADER, w, {"when": "hourly bulletin", "from": a, "until": b, "source": src}, rows, plays)
+    for iid, w, a, b in NATIONAL:
+        voice(iid, NEWSREADER, w, {"when": "hourly bulletin, after the local items", "from": a, "until": b,
+                                   "source": "build/pc/RADIO-NATIONAL-SOURCES.md"}, rows, plays)
     for iid, w, p in WX_FRAME:
         voice(iid, NEWSREADER, w, p, rows, plays)
     for nk, nw in NEXT.items():
@@ -466,6 +497,7 @@ def build(data):
                       "made": "on his PC with the allowlist's music tool (Stable Audio Open or MusicGen, weights licence re-verified first)",
                       "dry": "no reverb, no radio filter: the game adds the small-speaker filter (SND-23)",
                       "loop": m["id"].startswith("tune_"),
+                      "format": "Ogg Vorbis, mono, about 48 kbit/s, under 500 KB (advisor's decision, 8 Dec 16:45, point 4)",
                       "never": "no real song, band, melody, sample or sound-alike of a named artist"})
         rows.append({"id": "radio." + m["id"], "kind": "music", "speaker": None, "music": brief,
                      "length_s": m.get("length_s", MUSIC_LENGTH), "path": "media/pc/radio/music/radio.%s.ogg" % m["id"]})
@@ -481,15 +513,15 @@ NOTES = [
     "Written by ACCT2-NIGHT-1 job A on his work Mac, 8 to 9 December 2026, from stage-1-build's data (production/lane/blueprint/data) by build/pc/radio_draft.py, which checks every stated fact against that data and refuses to write if one disagrees. A draft for the advisor, never a brief his PC acts on until the advisor moves it into BRIEF.json.",
     "Shape: each item has BRIEF.json's fields (id, kind, speaker, words or music, length_s, path). When and how an item plays is in the top-level 'play' map, keyed by id, so the items keep that shape.",
     "Nothing here is to be voiced yet: the station's two voices (radio_presenter, radio_newsreader) are new and are cast only on his yes (blueprint 5.6.1, BUILD-METHOD 4.13). Until then each spoken item plays silence for its length and its text stands as the brief.",
-    "The station's name is PROPOSED, not minted: 'Lodestar Radio', on 102.6. sounds.json radio.stage_1.station.name is null and says the name is minted on the brand list (letters-and-print.json) and run through canon-gate. A web search on 8 Dec 2026 found no UK station of that name (to be confirmed by the advisor). It appears only in the idents, two links and the closedown; changing STATION and DIAL in the script and running it again changes every item.",
+    "The station's name, 'Lodestar Radio' on 102.6 FM, was decided by the advisor on 8 Dec 16:45 (point 1); earlier it was only proposed. sounds.json radio.stage_1.station.name is null and says the name is minted on the brand list (letters-and-print.json) and run through canon-gate. A web search on 8 Dec 2026 found no UK station of that name (to be confirmed by the advisor). It appears only in the idents, two links and the closedown; changing STATION and DIAL in the script and running it again changes every item.",
     "The programme grid and its three named presenters in sounds.json belong to Cutter FM, the pirate station that comes later, so this draft names no presenter and gives the programmes plain names (breakfast, dinner time dedications, teatime, late, Saturday, Sunday morning). The grid's hours are kept.",
     "Dedications: timetables.json radio_lines.dedications wants named adults 'flagged for the air' and at least 6 lines a kind; no person in data/people has such a flag, so these 10 name nobody and stay colour only. Named dedications wait for the flag.",
-    "News: only fixed items of the Pilot's issues; none marked story_check, none of the optional items about the lead. Left out because the data disagrees with itself: issue_02_d (market days, which timetables.json says lose to Thursday), issue_10_e (the Washeteria's last wash at 10.30 pm, against places.json's 16:30 from 16 Nov), issue_14_d (Rovers away at Northwold on 1 Dec, against timetables.json's home game), and issue_08_d (it hints at who was paid for the glass). Film titles at the Tivoli are not said (no title check was possible). No real national news is read: timetables.json radio_lines says 'no real news', while canon (7 Dec) allows real 1990 national events in bulletins; the advisor may add them later.",
+    "News: only fixed items of the Pilot's issues; none marked story_check, none of the optional items about the lead. Left out because the data disagrees with itself: issue_02_d (market days, which timetables.json says lose to Thursday), issue_10_e (the Washeteria's last wash at 10.30 pm, against places.json's 16:30 from 16 Nov), issue_14_d (Rovers away at Northwold on 1 Dec, against timetables.json's home game), and issue_08_d (it hints at who was paid for the glass). Film titles at the Tivoli are not said (no title check was possible). National headlines (second run): the advisor decided on 8 Dec 16:45 (point 3) that bulletins may carry a few real 1990 national headlines, dated to the game's own days. Six are added, two for each of Monday 15, Tuesday 16 and Wednesday 17 October 1990, each from Hansard or the Nobel Committee's press release; their sources, links and dates read are in build/pc/RADIO-NATIONAL-SOURCES.md, never in the words, and the script refuses to write if a headline's id, words, link or day disagrees with that file. timetables.json radio_lines still says 'no real news' and wants changing in the radio fold.",
     "Weather: always right (light-weather.json weather.radio_forecast). Today is 5 next-six-hours cases times 3 rest-of-day cases (15), tomorrow 3 cases times with or without a bright spell (6), each picked from the seeded draw itself, never from the day type alone, so no piece can be wrong. The sea area keeps timetables.json's four table rows (the bright spell has its own row), figures said as words, so the test that compares the sea line with its row should compare the words with the figures spelt out.",
     "Ferry pieces are made from timetables.json ferry by the script (BUILD-METHOD 4.13: never typed); the Sunday line is checked to equal ferry.sun.",
     "Adverts name only businesses places.json holds and the Tivoli (minted). Left out: the two pawnbrokers, Metcalfe's, the second-hand shop, the snooker hall, Agar's agents, Iveson's yard and the dock firms, each because it carries a story or crime use in the data, and all tobacco. The Washeteria's advert stops on 15 Nov and the Tivoli's on 28 Nov.",
     "Music: 11 period instrumentals (5.7.1: 10 to 12) and 2 jingle beds. Eight are tunes sounds.json already holds; three are new (Basin Top Shuffle, Weighhouse Lane, Tannery Row), titled after places canon and the data already hold, with no act: their titles need the brand check, and an act only if the advisor wants one. The data's act for Blue Hour Waltz, 'The Hallam Trio', is not said on air: Radio Hallam was a real local station, so the name should be looked at.",
-    "Music file size: BUILD-METHOD 4.13 refuses any file over 500 KB. A WAV of 16-bit mono at 24 kHz holds only about 10 seconds in 500 KB, so the briefs ask for loops of 45 to 75 s as Ogg Vorbis, mono, about 48 kbit/s (about 270 to 450 KB). The format is a proposal for the advisor; README's WAV rule covers voices only.",
+    "Music file size: BUILD-METHOD 4.13 refuses any file over 500 KB. A WAV of 16-bit mono at 24 kHz holds only about 10 seconds in 500 KB, so the briefs ask for loops of 45 to 75 s as Ogg Vorbis, mono, about 48 kbit/s (about 270 to 450 KB). The advisor accepted Ogg Vorbis on 8 Dec 16:45 (point 4), and every music brief now names it as its file format; README's WAV rule covers voices only.",
     "Length of spoken items: pc_brief.py's rule (2.5 words a second, plus or minus 30%).",
 ]
 
@@ -523,7 +555,7 @@ def gate(rows):
 
 def write_md(doc, rows, plays):
     L = ["# The radio's words and music briefs (draft)", "",
-         "ACCT2-NIGHT-1 job A, %s. A readable copy of RADIO-DRAFT.json, made from it by build/pc/radio_draft.py. Nothing here is voiced: the station's two voices are new and are cast only on his yes." % doc["made"], "",
+         "ACCT2-NIGHT-1 job A, with ACCT2-NIGHT-2 job E's national headlines and fixes, %s. A readable copy of RADIO-DRAFT.json, made from it by build/pc/radio_draft.py. Nothing here is voiced: the station's two voices are new and are cast only on his yes." % doc["made"], "",
          "## Notes", ""]
     L += ["- " + n for n in doc["notes"]]
     groups = [("Idents", "radio.ident."), ("Presenter links", "radio.link."), ("Dedications", "radio.ded."),
@@ -546,6 +578,7 @@ def write_md(doc, rows, plays):
               "- Instruments: %s" % "; ".join(m["instruments"]),
               "- Feel: %s" % m["feel"],
               "- Length: %s to %s s%s; %s" % (r["length_s"][0], r["length_s"][1], ", loops cleanly" if m["loop"] else "", r["path"]),
+              "- File format: %s" % m["format"],
               "- Rules: no vocals, no lyrics; %s; %s." % (m["never"], m["dry"]), ""]
     return "\n".join(L) + "\n"
 
