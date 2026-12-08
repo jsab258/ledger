@@ -77,11 +77,11 @@
     1.0
    ],
    "mark": "volume (trial), Opus",
-   "status": "red",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 41,
    "need": 3,
    "builder": "opus, trial",
    "opened": {
@@ -91,7 +91,18 @@
     "mark": "volume (trial), Opus: checked, kept as heading 4 names A2 and A3 the trial on Claude Opus 5.5 (the builder: line decides the model)",
     "note": "O1 red (DEAD RULES 231: 30 + 109 + 25 + 56 + 2 + 9); O2 red on both seeds (9 of 48 simulation listeners fired in the window, all 9 change nothing; its planted calibration readers judged live and dead); O3 passes, kept as a regression guard. The game's part of harness/reads (attach(renderer), data-door marks on the title's words) checked: A2 reads no people or words, so it stays owed by the first step that needs them (A4 onward)"
    },
-   "red_commit": "d4f832a4a29dc3740432a56387ec005ab12f9d59"
+   "red_commit": "d4f832a4a29dc3740432a56387ec005ab12f9d59",
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T14:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)"
+   },
+   "flag": {
+    "oracle": "A2-O2",
+    "decision": "B-056",
+    "by": "hb-20261208-1544-build",
+    "note": "O1 reads 0 and O3 passes; O2 fails only on its calibration: town.hour lost its only reader (law.js moved to town.ellis and town.taken) so it is no longer emitted and the planted calibration readers are never reached; nothing fires in O2's window now"
+   }
   },
   {
    "id": "A3",
@@ -1309,6 +1320,22 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-1544-build",
+   "role": "build",
+   "step": "A2",
+   "start": "2026-12-08T15:44:47+01:00",
+   "end": "2026-12-08T16:30:00+01:00",
+   "minutes": 45.2,
+   "did": "A2 slice 1 (attempt 1): ready-made start matched; builder returned oracle flagged (A2-O2 calibration, B-056); O1 dead rules 231 to 0, O3 passes; read-only guard and commit guard clean on the pushed branch",
+   "model": "Claude Opus 5.5",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5, maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T14:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "checkpoint": "662fab829",
+   "builder_tokens": 385343,
+   "builder_ms": 2458824
   }
  ],
  "reviews": [
@@ -1503,8 +1530,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-08T09:39+01:00",
-   "percent": 36
+   "at": "2026-12-08T14:14+01:00",
+   "percent": 39
   }
  }
 }
