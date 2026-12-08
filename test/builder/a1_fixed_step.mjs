@@ -190,7 +190,7 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   const { RULES } = await import('../../src/rules.js');
   const { JOBS } = await import('../../src/game/tune/jobsx.js');
   const home = new URL('../../src/game/', import.meta.url);
-  const real = ['../rules.js', './tune/jobsx.js', './pieces/jobs.js', '../util.js'];
+  const real = ['../rules.js', './tune/jobsx.js', './pieces/jobs.js', '../util.js', './data.js']; // data.js: its numbers from data/tune.json (A3)
   const G = { t: 0, fast: 1, paused: false, tom: { space: null }, car: {}, story: { objective: '', flags: {} }, x: { crime: { goods: [], haggles: [] }, foot: {} } };
   const xs = {};
   const got = { system: null, earned: [], acts: [] };
@@ -209,7 +209,7 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   let loaded = '';
   try { await import('data:text/javascript;base64,' + Buffer.from(stood).toString('base64')); } catch (e) { loaded = String(e && e.message); }
   const sys = got.system;
-  check('the jobs system loads under Node with its neighbours stood in, every import line read', !loaded && !!sys && sys.id === 'jobsx' && lines.length === 11 && !/^import [^\n]*from '\.{1,2}\//m.test(stood), [loaded, lines.length]);
+  check('the jobs system loads under Node with its neighbours stood in, every import line read', !loaded && !!sys && sys.id === 'jobsx' && lines.length === 12 && !/^import [^\n]*from '\.{1,2}\//m.test(stood), [loaded, lines.length]);
   const waitTimes = RULES.tom.waitingTimeRunsTimes;
   const day = 1440, six = 18 * 60;
   const stand = (id, fast) => {
