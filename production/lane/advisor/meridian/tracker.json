@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 40% at 07:24 (your PC's reading). Overnight the build cost about 2.7 points per build hour, the PC's quiet use counted in. With that rate the build can run on to near 85%.",
+ "allowance": "This week: 52% at 18:14 (your PC's reading). The build costs about 2.7 points per build hour, so it reaches 85% around Wednesday evening and then waits for Monday 13:00, unless you approve more.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -102,15 +102,19 @@
    "items": [
     [
      "cloud",
-     "Steps A1 to A3 (plumbing, nothing to see yet)"
+     "Done: A1 and A2 green; tougher tests on A1 after a fake-passing trial build"
     ],
     [
      "you",
-     "Read the story page and say yes or no to round 3 (week seven's cut)"
+     "Done: round 3 adopted"
     ],
     [
-     "pc",
-     "Gun feel and fist-fight timings measured from footage"
+     "me",
+     "Done: DeepSeek trial 2 (Flash passed in two tries, Opus in one, V4 Pro did not pass)"
+    ],
+    [
+     "me",
+     "Done: second account's spare allowance: radio words, voice options, efficiency study, tools for the fight step"
     ]
    ]
   },
@@ -228,10 +232,6 @@
   [
    "Two new radio voices on a listening page (your casting)",
    "the radio work starts"
-  ],
-  [
-   "The crowd scout (Fable at max)",
-   "before the crowd step"
   ]
  ]
 }
