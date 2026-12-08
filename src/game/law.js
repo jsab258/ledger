@@ -248,7 +248,6 @@ function afterDeed(E, body) {
   // one officer: a graver deed, or the first, has him
   if (!x.spot || (r.tape && !x.spot.tape)) x.spot = { x: E.x, z: E.z, e: E.id, st: 'sent', arriveByT: G.t + r.withinGameMinutes, staysUntilT: null, tape: r.tape, torch: r.torchAtNight, seen: false };
   if (r.ellisNextMorning) x.ellisDue = { t: (dayNow() + 1) * 1440 + T.ellisNextMorningAtHour * 60, what: 'body' };
-  logLine('An officer is sent to the spot: ' + KINDS[E.kind].truth(E), 'police');
 }
 function spotStep() {
   const x = X('law'),
@@ -267,6 +266,8 @@ function spotStep() {
     goToPoint(P, sp.x, sp.z, sp.speed);
     sp.st = 'going';
     S.beat = null;
+    // the log says so when he sets off, not when the deed is reported
+    if (G.ev[sp.e]) logLine('An officer is sent to the spot: ' + KINDS[G.ev[sp.e].kind].truth(G.ev[sp.e]), 'police');
   } else if (sp.st === 'going') {
     if (!P.route && d > 3) goToPoint(P, sp.x, sp.z, sp.speed || T.officerToTheSpotMetresPerSecond);
     if (d <= 3 || (G.t >= sp.arriveByT && tomFar)) {
@@ -357,8 +358,7 @@ async function trafficStop(why) {
 function carChaseStep(dt) {
   const c = S.carChase;
   if (!c) return;
-  const [tx, tz] = tomXZ(),
-    x = X('law');
+  const [tx, tz] = tomXZ();
   c.seconds += dt;
   c.trail.push([tx, tz]);
   // the patrol car follows his trail a little way behind: break its line of sight and it loses him
@@ -472,9 +472,7 @@ register({
   },
 });
 // every seen crime counts toward a street on edge; a reported one brings an officer to its spot
-on('act', (E) => {
-  const k = KINDS[E.kind];
-  if (!k || k.crime < 1) return;
+on('act.crime', (E) => {
   X('law').deeds.push({ street: /Quay Street/.test(E.zone) ? 'Quay Street' : E.zone, seen: (E.wit || []).length > 0 || (E.party || []).length > 0, t: G.t, e: E.id });
   if (X('law').deeds.length > 60) X('law').deeds.shift();
 });

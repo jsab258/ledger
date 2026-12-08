@@ -101,8 +101,7 @@ function seenGoing(w, P) {
 }
 function told(w) {
   const P = G.people[w.who],
-    E = G.ev[w.e],
-    x = X('walks');
+    E = G.ev[w.e];
   w.st = 'told';
   w.toldT = Math.round(G.t);
   spare(P);
@@ -219,9 +218,8 @@ register({
   },
 });
 // every plainly seen crime: whoever means to tell sets off, after a moment in which he can see them make their mind up
-on('act', (E) => {
-  const k = KINDS[E.kind];
-  if (!k || k.crime < 1 || E.stmt !== undefined) return;
+on('act.crime', (E) => {
+  if (E.stmt !== undefined) return;
   const ids = [...new Set([...(E.wit || []), ...(E.party || [])])].filter((id) => G.people[id] && !G.people[id].anon && wouldTell(G.people[id], E));
   if (!ids.length) return; // nobody means to tell now; somebody who places him later goes in the morning (police.js nightly)
   E.stmt = [];

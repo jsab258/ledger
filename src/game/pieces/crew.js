@@ -1,16 +1,15 @@
 // RULE PIECE: crew (DESIGN 12, A16, A40). Pure. Unreal ports it and passes test/cases/crew.json.
 // His power is people. Crew act on orders; an accomplice is the risk, not the alibi; the sign comes before the break.
 import { TUNE as T } from '../tune/crew.js';
-import { TUNE as E } from '../tune/econ.js';
 
 // An order in the field: two inputs at most, answered within a second; a man who cannot do it says why (ER-CREW-01).
 function order(what, man, s = {}) {
-  if (!T.orders.includes(what)) return { ok: false, says: 'no such order', inputs: 0 };
-  if (!man || man.gone) return { ok: false, says: 'nobody there to tell', inputs: 2 };
-  if (what === 'drive' && !man.drives) return { ok: false, says: '"I never learned, boss."', inputs: 2 };
-  if (what === 'lean on him' && man.nerve < 0.4) return { ok: false, says: '"Not me. Get Ron."', inputs: 2 };
-  if (what === 'take this there' && !s.thing) return { ok: false, says: '"Take what?"', inputs: 2 };
-  return { ok: true, says: 'a nod', inputs: 2, answeredWithinSeconds: T.orderAnsweredWithinRealSeconds, alwaysBrakesForPeople: what === 'drive', undoable: true };
+  if (!T.orders.includes(what)) return { ok: false, says: 'no such order' };
+  if (!man || man.gone) return { ok: false, says: 'nobody there to tell' };
+  if (what === 'drive' && !man.drives) return { ok: false, says: '"I never learned, boss."' };
+  if (what === 'lean on him' && man.nerve < 0.4) return { ok: false, says: '"Not me. Get Ron."' };
+  if (what === 'take this there' && !s.thing) return { ok: false, says: '"Take what?"' };
+  return { ok: true, says: 'a nod' };
 }
 // A sent verb (Act II): each goes through a named man and leaves a chain the town can trace; the accomplice knows.
 function send(verb, through, target, s = {}) {
@@ -35,17 +34,8 @@ function strain(man, s = {}) {
   const breaks = share >= 1 && !!s.signShown; // never before his sign has been shown
   return { load: Math.round(load * 1000) / 1000, sign: shows ? T.signs[s.paidShort ? 1 : s.arrested ? 2 : 0] : null, breaks, to: breaks ? (s.arrested ? 'talks to the police' : s.rivalNear ? 'talks to a rival' : 'frightened off') : null };
 }
-// Crew pay and the cut (A40): paid short his loyalty falls and he asks for it first.
-function pay(man, takePence, paidPence) {
-  const cut = Math.round(takePence * E.crewCutShareOfTake);
-  const short = paidPence < cut * E.paidShortBelowShareOfCut;
-  const loyalty = Math.max(0, Math.min(man.loyaltyCeiling ?? 1, man.loyalty + (short ? -E.paidShortLoyaltyLost : E.paidFairLoyaltyGained)));
-  return { cut, short, loyalty: Math.round(loyalty * 1000) / 1000, asksFirst: short ? 'he asks for his cut' : null, flow: { from: 'tin', to: 'world', pence: paidPence, why: 'the cut, to ' + (man.name || 'his man') } };
-}
 // A man at his side (A16): one more man in the odds, a witness seen with him, never in the doorway.
-const atSide = (men) => ({ hisSide: 1 + men.length, seenWith: men.map((m) => m.id), blocksDoor: false, lagsAtMostSeconds: T.lagsAtMostRealSeconds });
-// Crew never do what cannot be undone unless told (ER-CREW-04).
-const mayDo = (act, told) => !['kill', 'weapon used', 'burn'].includes(act) || told === act;
+const atSide = (men) => ({ hisSide: 1 + men.length });
 // Every fate is reached by a state, never a roll.
 function fate(man, s) {
   if (s.killed) return 'killed';
@@ -56,4 +46,4 @@ function fate(man, s) {
   if (s.rivalOffer && man.loyalty < 0.4) return 'poached';
   return 'holds';
 }
-export const PIECE = { name: 'crew', fns: { order, send, recruit, strain, pay, atSide, mayDo, fate } };
+export const PIECE = { name: 'crew', fns: { order, send, recruit, strain, atSide, fate } };

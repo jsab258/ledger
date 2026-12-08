@@ -79,7 +79,7 @@ function advance(spec, job, ev) {
   return { job: j, line: null };
 }
 // Windows, not minutes: is he in time, early (with a "wait until"), or late?
-const timing = (window, t) => (!window ? { st: 'open', waitUntilT: null } : t < window.fromT ? { st: 'early', waitUntilT: window.fromT } : t <= window.untilT ? { st: 'open', waitUntilT: null } : { st: 'late', waitUntilT: null });
+const timing = (window, t) => (!window ? { st: 'open' } : t < window.fromT ? { st: 'early' } : t <= window.untilT ? { st: 'open' } : { st: 'late' });
 // Law 6: no set piece twice in thirty minutes of play. log: [{ kind, playedSeconds }]
 const mayStage = (kind, log, playedSeconds) => !log.some((l) => l.kind === kind && playedSeconds - l.playedSeconds < T.setPieceNotTwiceWithinRealMinutes * 60);
 // Minding: standing with somebody is recorded as "stood with" and pays by the hour once it has lasted.

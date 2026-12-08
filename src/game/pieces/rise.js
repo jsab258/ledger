@@ -86,7 +86,7 @@ function front(id, s) {
   if (!F) return { ok: false, why: 'no such front' };
   if (!s.held) return { ok: false, why: 'not his' };
   const pence = Math.round(T.frontPaysPencePerWeek * (s.manShort ? 0.5 : 1));
-  return { ok: true, through: F.man, pence, washAddsPence: E.frontAddsWashPencePerWeek, trouble: s.trouble ? { reaches: 'through ' + F.man, what: s.trouble } : null, screen: null };
+  return { ok: true, through: F.man, pence, trouble: s.trouble ? { reaches: 'through ' + F.man, what: s.trouble } : null, screen: null };
 }
 // Hold-ups (A41): rare and late, loud, always witnessed, never a game over.
 function holdupMay(s) {
@@ -101,11 +101,11 @@ function holdupMay(s) {
 }
 function holdup(s, input) {
   const till = s.tillPence;
-  const base = { witnesses: ['keeper'].concat(s.inside || []), atFaceDistance: true, loud: 'shout', reported: !T.holdupNeverReports.includes(s.target), toldTo: T.holdupNeverReports.includes(s.target) ? 'their own people: a rival hears of it' : 'the police, at once', offence: 'robbery', ellisStagePlus: 1, dial: s.gun ? 'gun seen' : null, shopRefusesHimForGood: true, streetServesColdGameDays: T.streetServesColdGameDays, gameOver: false };
+  const base = { witnesses: ['keeper'].concat(s.inside || []), loud: 'shout', reported: !T.holdupNeverReports.includes(s.target), offence: 'robbery', dial: s.gun ? 'gun seen' : null };
   if (input === 'go') return Object.assign(base, { outcome: 'walked away', take: 0, flow: null });
   if (s.keeperNerve >= 0.7 && input !== 'threaten again') return Object.assign(base, { outcome: 'the keeper stands: a fight on the ladder', take: 0, flow: null });
   if (s.keeperNerve >= 0.5 && input === 'wait' && !s.waited) return Object.assign(base, { outcome: 'stalls', take: 0, flow: null });
-  return Object.assign(base, { outcome: 'given', take: till, seconds: input === 'threaten again' ? T.holdupThreatenedRealSeconds : T.holdupTillGivenRealSeconds, worseInEveryMemory: input === 'threaten again', flow: till > 0 ? { from: 'world', to: 'tin', pence: till, why: 'taken from the till at ' + s.target } : null, notesHotGameDays: T.holdupNotesHotGameDays });
+  return Object.assign(base, { outcome: 'given', take: till, seconds: input === 'threaten again' ? T.holdupThreatenedRealSeconds : T.holdupTillGivenRealSeconds, flow: till > 0 ? { from: 'world', to: 'tin', pence: till, why: 'taken from the till at ' + s.target } : null });
 }
 const till = (hour) => (hour < 12 ? T.tillPenceByHour.morning : hour < 16 ? T.tillPenceByHour.afternoon : T.tillPenceByHour.evening);
 export const PIECE = { name: 'rise', fns: { rung, reached, calls, door, dial, dialMeans, gun, firm, firmFresh, firmFares, front, holdupMay, holdup, till } };

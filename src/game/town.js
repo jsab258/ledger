@@ -175,9 +175,20 @@ function sighted(P, E, r) {
   run((town) => town.saw(what));
 }
 // An act is over: if it damaged a thing, it is the week's deed (the first), with everyone who saw it done.
-function acted(E) {
+// An act of his goes out under the families its kind belongs to (KINDS: crime, damage, how it reads), so that each
+// system hears only the acts it acts on, never every act to throw most away (TECH-PLAN 2 layer 4; A2, B-047): a crime,
+// a killing, damage, menace. The rivals still hear every act, until they hear only what their own people saw.
+function actHeard(E) {
   const k = KINDS[E.kind];
-  if (!k.damage) return;
+  if (!k) return;
+  if (k.crime >= 1) emit('act.crime', E);
+  if (k.crime >= 3) emit('act.killing', E);
+  if (k.damage) emit('act.damage', E);
+  if (k.val < 0) emit('act.menace', E);
+  emit('act', E);
+}
+// damage by hand: the deed the real town's week follows
+function acted(E) {
   const x = X();
   // a passer-by of the crowd is nobody of the cast: the town is told only of people it can name (they are dropped by the bridge too)
   const wit = (E.wit || []).filter((id) => G.people[id] && !G.people[id].anon).map((id) => ({ id, rung: rungOf(G.people[id].mind.by[E.id] || { who: 'man' }) }));
@@ -202,7 +213,7 @@ register({
     S.queue = [];
     S.lost = null;
     G.hooks.sighted = sighted;
-    G.hooks.acted = (E) => emit('act', E); // every system may hear of an act: on('act', fn)
+    G.hooks.acted = actHeard; // every system hears the acts it acts on: on('act.crime', fn) and the other families
     G.hooks.townPair = (A, B) => inRealCast(A.id) && inRealCast(B.id); // gossip.js leaves these to the real town
     G.hooks.townEllis = () => (S.town || S.opening ? !!(x.ellis && !x.ellis.shown && G.t - x.ellis.t < T.ellisComesWithinGameHoursOfTheTownSayingSo * 60) : null);
     G.hooks.townEllisShown = () => x.ellis && (x.ellis.shown = true);
@@ -268,4 +279,4 @@ export function townWeekGive(answer) {
     if (town.weekAsksNow(G.t) && town.weekAsk(G.t)) town.weekGive(answer, G.t);
   });
 }
-on('act', acted);
+on('act.damage', acted);

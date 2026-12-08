@@ -105,9 +105,8 @@ register({
         write(`The firm holds ${R.ranks[r].name} now: a car of his has been there every day.`, { how: 'Pauline says' });
         if (r === 'north') x.otherFirmOnRank = false;
       }
-    x.f.cars.forEach((c, i) => {
-      if (drivers[i] && !c.driver) write(`${DRIVER[drivers[i]] || drivers[i]} has stopped driving for him: unpaid.`, { how: 'Sheila says' });
-    });
+    // a driver the day's money did not pay has stopped (the day's rule took him off his car): the book says who
+    for (const [i, c] of x.f.cars.entries()) if (drivers[i] && !c.driver) write(`${DRIVER[drivers[i]] || drivers[i]} has stopped driving for him: unpaid.`, { how: 'Sheila says' });
     // an account's fares go into the book each day
     const fr = F.firmFares(x.f, G.x.econ.fareShare);
     if (fr.accountFares) {

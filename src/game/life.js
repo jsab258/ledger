@@ -155,8 +155,7 @@ on('traces.found', (f) => {
   b.found = { by: f.by, t: Math.round(G.t) };
   write(`They have found ${b.name} at ${b.zone}. ${P_(f.by) ? P_(f.by).def.name + ' came on him' : 'Somebody came on him'}.`, { key: 'body:' + b.id, how: 'The street says' });
 });
-on('act', (E) => {
-  if (E.kind !== 'kill') return;
+on('act.killing', (E) => {
   const P = G.people[E.target];
   X('life').bodies.push({ id: E.id, name: E.name || 'a man', sex: P ? P.def.sex : 'm', zone: E.zone, t: G.t, hidden: false, found: null, asked: null });
 });

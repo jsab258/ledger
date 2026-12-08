@@ -88,7 +88,7 @@ register({
   },
 });
 // a gun seen is news across town: a weapon out that is a gun, in anybody's sight
-on('act', (E) => {
+on('act.menace', (E) => {
   if (E.kind === 'weapon_out' && E.weapon === 'gun') move('gun seen', (E.wit || []).length + (E.party || []).length > 0, 'tom');
   if (E.kind === 'holdup' && E.weapon === 'gun') move('gun seen', true, 'tom');
 });

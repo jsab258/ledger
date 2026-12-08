@@ -287,7 +287,7 @@ register({
   },
   hook: { x: () => X('book'), bookHTML, names: NAMES, where: WHERE, finish: FINISH.map((f) => ({ at: f.at, thing: f.thing })) },
 });
-on('act', (E) => {
+on('act.menace', (E) => {
   frontedUp(E);
   afterDeed(E);
 });

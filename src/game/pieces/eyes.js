@@ -22,10 +22,6 @@ function caught(s) {
   const glance = T.glanceRealSeconds * ((s.peopleNear || 0) >= T.amongPeopleAtLeast ? T.amongPeopleGlanceTimes : 1) / (s.running ? T.runningNoticedTimesFaster : 1);
   return { rung, what: RUNGS[rung], glanceSeconds: rung ? Math.round(glance * 1000) / 1000 : null };
 }
-// The head turns at the start of the time it takes to know him, not the end (ER-EYES-03).
-const cue = () => ({ headTurnsAtSeconds: 0, knowsAtSeconds: T.knowingRealSeconds, warningSeconds: T.knowingRealSeconds, enough: T.knowingRealSeconds >= T.cueBeforeKnowingRealSecondsAtLeast });
-// A man stopped who belongs (sitting, smoking, at the bus stop) draws no second look; one standing about at night does.
-const secondLook = (s) => !s.belongs && s.night && s.standingAbout;
 // How far a noise carries: the act, the hour, the rain.
 function reach(act, hour, rain, slow) {
   const night = hour >= T.nightFromHour || hour < T.nightUntilHour;
@@ -38,10 +34,10 @@ const hears = (metres, act, hour, rain) => metres <= reach(act, hour, rain);
 // The horn (A32): everyone inside its reach hears it; a waiting fare inside 15 m comes out within 10 s.
 const horn = (s) => ({ heardBy: s.listeners.filter((l) => l.metres <= reach('horn', s.hour, s.rain)).map((l) => l.id), fareComesOutWithinSeconds: s.fareMetres != null && s.fareMetres <= T.hornFareComesWithinMetres ? T.hornFareComesWithinRealSeconds : null, alarmsPolice: false });
 // A thrown stone or a rattled bin (A23): a watcher inside the reach turns to it and remembers a noise.
-const drawn = (metres, what, hour, rain) => (hears(metres, what, hour, rain) ? { turns: true, forSeconds: T.noiseHoldsAWatcherRealSeconds, remembers: 'a noise' } : { turns: false, forSeconds: 0, remembers: null });
+const drawn = (metres, what, hour, rain) => (hears(metres, what, hour, rain) ? { turns: true, forSeconds: T.noiseHoldsAWatcherRealSeconds } : { turns: false, forSeconds: 0 });
 // Street manners (A10): each gesture is an act, answered within a second.
 const MANNERS = { nod: { rung: 0, answer: 'a nod back' }, greeting: { rung: 0, answer: 'a word back' }, 'hard look': { rung: 1, answer: 'looks away or holds it' }, shove: { rung: 4, answer: 'steps back or squares up' }, oi: { rung: 0, answer: 'stops and turns', stopsSeconds: T.oiStopsAWalkerRealSeconds } };
-const manner = (g) => (MANNERS[g] ? Object.assign({ act: g, answeredWithinSeconds: T.mannersAnsweredWithinRealSeconds, remembered: true }, MANNERS[g]) : null);
+const manner = (g) => (MANNERS[g] ? Object.assign({ act: g }, MANNERS[g]) : null);
 // Tails (A2). state: { doubt: 0|1, ended: null }. ev: { rung (what the target caught on a look back), arrived, stopped, cabBehindTimes }
 function tail(state, ev) {
   const s = Object.assign({ doubt: 0, ended: null, learned: null }, state);
@@ -61,25 +57,14 @@ function chase(s) {
   if (s.seconds >= T.chaseEndsWithinRealSeconds) return { st: 'lost', why: 'he gives it up' };
   return { st: 'on', why: null };
 }
-// A whole straight chase in numbers: a pursuer on a direct line catches; one who lags loses (ER-PURSUE-02).
-function pursuit(startMetres, pursuerSpeedShare, tomRunMetresPerSecond) {
-  const runner = tomRunMetresPerSecond * T.runnerSpeedShareOfToms,
-    closing = tomRunMetresPerSecond * pursuerSpeedShare - runner;
-  if (closing > 0) {
-    const t = (startMetres - T.collarWithinMetres) / closing;
-    return t <= T.chaseEndsWithinRealSeconds ? { st: 'caught', seconds: Math.round(t * 10) / 10 } : { st: 'lost', seconds: T.chaseEndsWithinRealSeconds };
-  }
-  const t = closing < 0 ? (T.lostBeyondMetres - startMetres) / -closing : T.chaseEndsWithinRealSeconds;
-  return { st: 'lost', seconds: Math.round(Math.min(t, T.chaseEndsWithinRealSeconds) * 10) / 10 };
-}
 // Vaulting (A26): set places only, under 1.2 m, running.
 const vault = (s) => (s.setPlace && s.heightMetres < T.vaultUnderMetres && s.running ? { vaults: true, seconds: s.pursuer ? T.pursuerVaultTakesRealSeconds : T.vaultTakesRealSeconds } : { vaults: false, seconds: 0 });
 // Searching (A4, A33): time by container, doubled in the dark without a torch; the noise by container.
-const search = (container, s = {}) => ({ seconds: (T.searchRealSeconds[container] || T.searchRealSeconds.desk) * (s.dark && !s.torch ? T.searchInTheDarkTimes : 1), noiseMetres: s.forced ? T.reachMetres.forcedCupboard * (s.night ? 1 : 0.5) : T.reachMetres.drawer, beamSeenFromStreet: !!(s.torch && s.window), needsHold: true, puzzle: false });
+const search = (container, s = {}) => ({ seconds: (T.searchRealSeconds[container] || T.searchRealSeconds.desk) * (s.dark && !s.torch ? T.searchInTheDarkTimes : 1), noiseMetres: s.forced ? T.reachMetres.forcedCupboard * (s.night ? 1 : 0.5) : T.reachMetres.drawer, beamSeenFromStreet: !!(s.torch && s.window) });
 // Lifting from a pocket (A34): fixed limits, never a roll.
 function lift(s) {
   const felt = s.attentive || s.light > T.liftGoodLightAbove || s.peopleNear < T.liftCrowdAtLeast;
-  return { felt, headTurnsFirstBySeconds: felt ? T.headTurnsBeforeFeltRealSeconds : null, holdSeconds: T.liftHoldRealSeconds, missedBy: 'next morning', suspects: felt ? ['tom'] : s.noticedNear || [] };
+  return { felt, headTurnsFirstBySeconds: felt ? T.headTurnsBeforeFeltRealSeconds : null, holdSeconds: T.liftHoldRealSeconds, missedBy: 'next morning' };
 }
 // Finding an unseen deed (A38): the first person whose routine passes the trace finds it and holds only the aftermath.
 function found(deed, passers) {
@@ -88,7 +73,7 @@ function found(deed, passers) {
   return first ? { by: first.id, atT: first.t, holds: 'aftermath' } : { by: null, atT: null, holds: null };
 }
 // Taking a parked car (A27): only empty parked cars, loud, six seconds; reported when its owner finds it gone.
-const takeCar = (car) => (car.someoneInIt || !car.parked ? { can: false, why: 'never a car with somebody in it' } : { can: true, seconds: T.takeCarRealSeconds, noise: 'brokenGlass', roofSign: false, reportedWhen: 'its owner finds it gone', namedAs: car.plate });
+const takeCar = (car) => (car.someoneInIt || !car.parked ? { why: 'never a car with somebody in it' } : { seconds: T.takeCarRealSeconds, noise: 'brokenGlass' });
 // Trespass (A10): the label of the ground and the hour give the warnings, in order.
 function trespass(place, hour, secondsThere) {
   const open = place.label === 'public' || (place.label === 'hours' && hour >= place.openFromHour && hour < place.openUntilHour);
@@ -101,7 +86,7 @@ function trespass(place, hour, secondsThere) {
 // Marks that last (A21): bruises three game days, a limp one; caught like any give-away while they last.
 const marks = (daysSinceBeaten) => ({ bruised: daysSinceBeaten < T.bruisesLastGameDays, limp: daysSinceBeaten < T.limpLastsGameDays });
 // Casing (A23): watched long enough, a place's hours, key holder and open way are learned as the routines have them.
-const cased = (minutesWatched, place) => (minutesWatched >= T.casingLearnsAfterGameMinutes ? { learned: true, hours: [place.openFromHour, place.openUntilHour], keyHolder: place.keyHolder, openWay: place.openWay } : { learned: false });
+const cased = (minutesWatched, place) => (minutesWatched >= T.casingLearnsAfterGameMinutes ? { learned: true, hours: [place.openFromHour, place.openUntilHour], openWay: place.openWay } : { learned: false });
 // The walk (DESIGN 2 "The walk", ER-EYES-04): a witness who means to tell sets off and is seen going. No phones in
 // pockets in 1990: the walk is the timer, and until it ends nothing is on record. s: { metres, inHisSight, onEdge }
 function walk(s) {
@@ -142,4 +127,4 @@ function reached(choice, s) {
   }
   return out(false);
 }
-export const PIECE = { name: 'eyes', fns: { walk, reached, caught, cue, secondLook, reach, hears, horn, drawn, manner, tail, chase, pursuit, vault, search, lift, found, takeCar, trespass, marks, cased } };
+export const PIECE = { name: 'eyes', fns: { walk, reached, caught, reach, hears, horn, drawn, manner, tail, chase, vault, search, lift, found, takeCar, trespass, marks, cased } };
