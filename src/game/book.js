@@ -13,6 +13,28 @@ import { act } from '../events.js';
 import { hyp, angDiff, pounds, quid, cap, clamp } from '../util.js';
 import { send, release, goToPoint, placeAll } from '../routines.js';
 import { walkInOffice } from './hour1.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_AT_0P8 = num('code.book.at_0p8');
+const N_AT_2P3 = num('code.book.at_2p3');
+const N_AT_2P5 = num('code.book.at_2p5');
+const N_AT_3P4 = num('code.book.at_3p4');
+const N_AT_4P4 = num('code.book.at_4p4');
+const N_AT_5P7 = num('code.book.at_5p7');
+const N_DIRTY = num('code.book.dirty');
+const N_DT = num('code.book.dt');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_ND = num('code.book.nd');
+const N_N_3P2 = num('code.book.n_3p2');
+const N_N_5 = num('code.book.n_5');
+const N_ROOM_POS_MICKEYS_ARG_1 = num('code.book.room_pos_mickeys_arg_1');
+const N_ROOM_POS_MICKEYS_ARG_2 = num('code.book.room_pos_mickeys_arg_2');
+const N_ROUND_100 = num('code.book.round_100');
+const N_ROUND_6 = num('code.book.round_6');
+const N_SECS = num('code.book.secs');
+const N_SUB_ARG_3 = num('code.book.sub_arg_3');
+const N_SUB_FACE_ARG_3 = num('code.book.sub_face_arg_3');
+const N_SUB_SHEILA_DUNN_ARG_3 = num('code.book.sub_sheila_dunn_arg_3');
 
 const T = RULES.game.econ,
   H = RULES.game.hour1;
@@ -29,10 +51,10 @@ const WHERE = {
 
 // ---- 4:30 Sheila finishes, at the things themselves ----
 const FINISH = [
-  { at: [3.4, -0.8], thing: 'the fare book', line: () => `${cap(pounds(G.money.fares || 0))} for the fare book, then. It goes down there, with the hour and the name. First clean money this week.` },
-  { at: [5.7, -2.3], thing: "the locked door of Mickey's inner office", line: () => "And that door is still shut. Ask me again when I know you." },
-  { at: [4.4, 2.5], thing: 'the stair to the flat', line: () => "Your bed is made up, up there. The tin for anything that never saw a meter is under it." },
-  { at: [3.4, -0.8], thing: 'the debt book', line: () => "And this is his other book. The debts. Five names, a hundred and fifty-six pounds between them, and not one of them paying. The rent is eighteen pounds, Friday. You will want some of this in by then." },
+  { at: [N_AT_3P4, -N_AT_0P8], thing: 'the fare book', line: () => `${cap(pounds(G.money.fares || 0))} for the fare book, then. It goes down there, with the hour and the name. First clean money this week.` },
+  { at: [N_AT_5P7, -N_AT_2P3], thing: "the locked door of Mickey's inner office", line: () => "And that door is still shut. Ask me again when I know you." },
+  { at: [N_AT_4P4, N_AT_2P5], thing: 'the stair to the flat', line: () => "Your bed is made up, up there. The tin for anything that never saw a meter is under it." },
+  { at: [N_AT_3P4, -N_AT_0P8], thing: 'the debt book', line: () => "And this is his other book. The debts. Five names, a hundred and fifty-six pounds between them, and not one of them paying. The rent is eighteen pounds, Friday. You will want some of this in by then." },
 ];
 function finishing(x, dt) {
   const t = G.tom,
@@ -42,7 +64,7 @@ function finishing(x, dt) {
   if (x.fin === 0) {
     // it begins when he is back in the office after the first fare (or the evening has gone by without one)
     const back = G.money.fareCount > 0 || G.t > RULES.time.weekStartsGameMinute + T.sheilaFinishesWithoutAFareAfterGameMinutes;
-    if (h1.round <= 6 || !back || t.space !== 'mickeys' || S.space !== 'mickeys') return;
+    if (h1.round <= N_ROUND_6 || !back || t.space !== 'mickeys' || S.space !== 'mickeys') return;
     x.fin = 1;
     x.said = 0;
     release(S);
@@ -51,16 +73,16 @@ function finishing(x, dt) {
   S.busy = true;
   const stop = FINISH[x.fin - 1];
   if (!walkInOffice(S, stop.at, dt)) return;
-  S.ang += angDiff(S.ang, Math.atan2(t.x - S.x, t.z - S.z)) * Math.min(1, dt * 6);
+  S.ang += angDiff(S.ang, Math.atan2(t.x - S.x, t.z - S.z)) * Math.min(1, dt * N_DT);
   x.waitT = x.said < x.fin ? (x.waitT || 0) + dt : 0;
-  if (x.said < x.fin && (x.waitT > H.sheilaCallsHimOnAfterRealSeconds || hyp(S.x, S.z, t.x, t.z) <= H.sheilaSpeaksWhenHeIsWithinMetres) && !ui.modal && !ui.subs.some((s) => s.t > s.secs - 1.2)) {
+  if (x.said < x.fin && (x.waitT > H.sheilaCallsHimOnAfterRealSeconds || hyp(S.x, S.z, t.x, t.z) <= H.sheilaSpeaksWhenHeIsWithinMetres) && !ui.modal && !ui.subs.some((s) => s.t > s.secs - N_SECS)) {
     x.waitT = 0;
     x.said = x.fin;
     x.saidAt = G.played;
     const line = stop.line();
-    sub(line, 'Sheila Dunn', 'face', 7);
+    sub(line, 'Sheila Dunn', 'face', N_SUB_SHEILA_DUNN_ARG_3);
     write('Sheila Dunn, at ' + stop.thing + ': "' + line + '"', { key: 'finish-' + x.fin, who: 'sheila', how: 'said to his face' });
-  } else if (x.said === x.fin && G.played - x.saidAt > (x.fin === FINISH.length ? 5 : 3.2)) {
+  } else if (x.said === x.fin && G.played - x.saidAt > (x.fin === FINISH.length ? N_N_5 : N_N_3P2)) {
     x.fin++;
     if (x.fin > FINISH.length) {
       S.busy = false;
@@ -97,7 +119,7 @@ function frontedUp(E) {
   if (!E || !E.target || !NAMES[E.target]) return;
   if (!x.shown) {
     // he has not seen the book yet, so he does not know what is owed: the man says so himself, and nothing is taken
-    if ((E.kind === 'hard_look' || E.kind === 'shove') && G.debts[E.target] && G.debts[E.target].st === 'open') sub(E.kind === 'shove' ? "Oi! What's that for? If it's Mickey's book, go and ask Sheila what I owe before you start." : "What? If it's about Mickey's book, Sheila's got it. Ask her.", NAMES[E.target], 'face', 5);
+    if ((E.kind === 'hard_look' || E.kind === 'shove') && G.debts[E.target] && G.debts[E.target].st === 'open') sub(E.kind === 'shove' ? "Oi! What's that for? If it's Mickey's book, go and ask Sheila what I owe before you start." : "What? If it's about Mickey's book, Sheila's got it. Ask her.", NAMES[E.target], 'face', N_SUB_FACE_ARG_3);
     return;
   }
   const id = E.target,
@@ -106,13 +128,13 @@ function frontedUp(E) {
   if (!d || d.st !== 'open' || !P) return;
   if (E.kind === 'hard_look') {
     x.looked[id] = Math.round(G.t);
-    if (id === 'darren') sub("All right, chief. All right. It's the twenty-two, I know it is.", NAMES[id], 'face', 4);
+    if (id === 'darren') sub("All right, chief. All right. It's the twenty-two, I know it is.", NAMES[id], 'face', N_SUB_ARG_3);
     return;
   }
   if (E.kind !== 'shove') return;
   if (!x.looked[id] || G.t - x.looked[id] > T.hardLookHoldsGameMinutes) {
     // hands on him out of nowhere: he steps back and does not pay. The ladder is climbed a rung at a time.
-    sub("Oi! Hands off. What's that for?", NAMES[id], 'face', 4);
+    sub("Oi! Hands off. What's that for?", NAMES[id], 'face', N_SUB_ARG_3);
     return;
   }
   const purse = x.purse[id] == null ? T.debts[id].pursePence : x.purse[id],
@@ -124,10 +146,10 @@ function frontedUp(E) {
     earn(amt, true, NAMES[id] + ' paid on the debt book');
     P.mind.regard = clamp(P.mind.regard - T.squeezedRegardLost, -1, 1);
     P.mind.fear = clamp((P.mind.fear || 0) + T.squeezedFearGained, 0, 1);
-    sub(d.owed > 0 ? `Here. ${cap(pounds(amt))}. That's every penny on me. The rest stands, I know it stands.` : `Here. ${cap(pounds(amt))}. That's us square.`, NAMES[id], 'face', 5);
+    sub(d.owed > 0 ? `Here. ${cap(pounds(amt))}. That's every penny on me. The rest stands, I know it stands.` : `Here. ${cap(pounds(amt))}. That's us square.`, NAMES[id], 'face', N_SUB_FACE_ARG_3);
     write(`Fronted up ${NAMES[id]} in the street: a hard look, then a shove. He paid ${quid(amt).replace(/\.00$/, '')}${d.owed > 0 ? '; ' + quid(d.owed).replace(/\.00$/, '') + ' stays on the book' : ''}. It is in the tin.`, { key: 'front-' + id + '-' + Math.round(G.t), who: id, how: 'He did it' });
     act('debt_paid', { target: id, silent: true });
-  } else sub("I've nothing on me. Turn me upside down if you like.", NAMES[id], 'face', 4);
+  } else sub("I've nothing on me. Turn me upside down if you like.", NAMES[id], 'face', N_SUB_ARG_3);
   if (id === 'darren') x.darren = x.darren || 'fronted';
 }
 // ---- after a deed, people near look; one gathers and drifts back (2.5.3) ----
@@ -137,7 +159,7 @@ function afterDeed(E) {
   if (!DEEDS[E.kind] || G.tom.space !== 'street') return;
   const t = G.tom;
   let nearest = null,
-    nd = 1e9;
+    nd = N_ND;
   for (const P of G.named.concat(G.crowd)) {
     if (P.gone || P.dead || P.space !== 'street' || P.id === E.target || P.talking) continue;
     const d = hyp(P.x, P.z, t.x, t.z);
@@ -171,9 +193,9 @@ function gatherStep() {
 function staging(x) {
   const S = P_('sheila'),
     D = P_('darren'),
-    after = X('hour1').round > 6;
+    after = X('hour1').round > N_ROUND_6;
   let sent = false;
-  if (dayNow() !== 0 && G.t > 1440 + T.firstNightStagingEndsAtGameMinute) {
+  if (dayNow() !== 0 && G.t > N_GAME_MINUTES_PER_DAY + T.firstNightStagingEndsAtGameMinute) {
     for (const P of [S, D, P_('ron')]) if (P && P.override && (P.override.where === 'pave' || P.override.where === 'rank' || P.override.where === 'mickeys:sheila') && P.override.until === undefined) release(P);
     return false;
   }
@@ -259,7 +281,7 @@ register({
         parts = [`${quid(m.clean)} in his pocket.`];
       if (m.washed > 0) parts.push(`${quid(m.fares + m.washed)} in the fare book this week, ${quid(m.washed).replace(/\.00$/, '')} of it put through from the tin.`);
       else if (m.fares > 0) parts.push(`${quid(m.fares)} of fares in the fare book this week.`);
-      if (fl().tour) parts.push(m.dirty > 0 ? `The tin has about ${quid(Math.round(m.dirty / 100) * 100).replace(/\.00$/, '')} in it.` : 'The tin is empty.');
+      if (fl().tour) parts.push(m.dirty > 0 ? `The tin has about ${quid(Math.round(m.dirty / N_DIRTY) * N_ROUND_100).replace(/\.00$/, '')} in it.` : 'The tin is empty.');
       parts.push(`Rent, ${quid(RULES.money.rentPence).replace(/\.00$/, '')}, Friday.`);
       if (b.shown) {
         for (const id in NAMES) {
@@ -281,7 +303,7 @@ register({
     const t = G.tom,
       x = X('book');
     if (t.space === 'mickeys' && x.shown) {
-      const [bx, bz] = roomPos('mickeys', 3.4, -0.8);
+      const [bx, bz] = roomPos('mickeys', N_ROOM_POS_MICKEYS_ARG_1, -N_ROOM_POS_MICKEYS_ARG_2);
       if (hyp(t.x, t.z, bx, bz) < H.thingWithinMetres) out.push({ k: 'G', t: "Read Mickey's debt book", run: openBook });
     }
   },

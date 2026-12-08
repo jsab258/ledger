@@ -14,6 +14,41 @@ import { send, release, placeAll } from '../routines.js';
 import { hint } from './feel.js';
 import { fareOffer, fareAccept } from '../fares.js';
 import { FARES } from './tune/fares.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_ABS = num('code.hour1.abs');
+const N_AT_0P6 = num('code.hour1.at_0p6');
+const N_AT_0P8 = num('code.hour1.at_0p8');
+const N_AT_0P9 = num('code.hour1.at_0p9');
+const N_AT_1P2 = num('code.hour1.at_1p2');
+const N_AT_1P6 = num('code.hour1.at_1p6');
+const N_AT_1P7 = num('code.hour1.at_1p7');
+const N_AT_2P3 = num('code.hour1.at_2p3');
+const N_AT_2P5 = num('code.hour1.at_2p5');
+const N_AT_3P4 = num('code.hour1.at_3p4');
+const N_AT_4P4 = num('code.hour1.at_4p4');
+const N_AT_5P3 = num('code.hour1.at_5p3');
+const N_AT_5P7 = num('code.hour1.at_5p7');
+const N_D = num('code.hour1.d');
+const N_DOORWAY_0P5 = num('code.hour1.doorway_0p5');
+const N_DOORWAY_1P5 = num('code.hour1.doorway_1p5');
+const N_DT = num('code.hour1.dt');
+const N_HEAD_TURN_LASTS_REAL_SECONDS = num('code.hour1.head_turn_lasts_real_seconds');
+const N_HOUR_NOW = num('code.hour1.hour_now');
+const N_N = num('code.hour1.n');
+const N_PLAYED = num('code.hour1.played');
+const N_ROUND_10 = num('code.hour1.round_10');
+const N_ROUND_6 = num('code.hour1.round_6');
+const N_SECS = num('code.hour1.secs');
+const N_SIDE_GOAL_0P2 = num('code.hour1.side_goal_0p2');
+const N_SIDE_GOAL_0P5 = num('code.hour1.side_goal_0p5');
+const N_SIDE_NOW = num('code.hour1.side_now');
+const N_SUB_ARG_3 = num('code.hour1.sub_arg_3');
+const N_SUB_FACE_ARG_3 = num('code.hour1.sub_face_arg_3');
+const N_SUB_PAULINE_ON_THE_RADIO_ARG_3 = num('code.hour1.sub_pauline_on_the_radio_arg_3');
+const N_SUB_SHEILA_DUNN_ARG_3 = num('code.hour1.sub_sheila_dunn_arg_3');
+const N_WEEK_STARTS_GAME_MINUTE = num('code.hour1.week_starts_game_minute');
+const N_Z = num('code.hour1.z');
 
 const T = RULES.game.hour1;
 const fl = () => G.story.flags;
@@ -35,7 +70,7 @@ function passing(x) {
   }
   for (const id of ['ron', 'june']) { // (Darren is held on the pavement by the debt book's own rule: game/book.js)
     const P = P_(id);
-    if (P && P.override && P.override.where === STAGED[id] && (x.round > 6 || G.t > RULES.time.weekStartsGameMinute + T.stagingEndsAfterGameMinutes)) release(P);
+    if (P && P.override && P.override.where === STAGED[id] && (x.round > N_ROUND_6 || G.t > RULES.time.weekStartsGameMinute + T.stagingEndsAfterGameMinutes)) release(P);
   }
   if (t.space !== 'street' || t.inCar) return;
   for (const id in PASSING) {
@@ -47,13 +82,13 @@ function passing(x) {
     const [px, pz] = posOf(P);
     if (hyp(px, pz, t.x, t.z) > T.passingLineWithinMetres) continue;
     if (P.space === 'street' && G.env && G.env.los && !G.env.los(t.x, t.z, px, pz)) continue;
-    x.passed[id] = Math.round(G.played * 10) / 10;
+    x.passed[id] = Math.round(G.played * N_PLAYED) / N_ROUND_10;
     meet(P);
     fl()[d.flag] = 1;
-    P.mind.look = Math.max(P.mind.look || 0, T.headTurnLastsRealSeconds + 1.5);
+    P.mind.look = Math.max(P.mind.look || 0, T.headTurnLastsRealSeconds + N_HEAD_TURN_LASTS_REAL_SECONDS);
     hearName(P, d.line); // he has the name once they have said it
     if (heardNames()[P.id]) learnName(P.id);
-    sub(d.line, d.who, 'face', 6);
+    sub(d.line, d.who, 'face', N_SUB_FACE_ARG_3);
     write(d.who + ' spoke to him as he came up Quay Street: "' + d.line + '"', { key: 'passing-' + id, who: id, how: 'said to his face' });
     return; // one at a time: no two lines on top of each other
   }
@@ -74,29 +109,29 @@ function headsTurn(x) {
 // ---- 1:45 Sheila's walk-round: six lines, each said at the thing it is about, walking with him ----
 // Places in the office's own metres. She walks to the thing, waits there for him, says its line when he is beside her.
 const ROUND = [
-  { at: [1.6, 0.6], thing: 'the counter', line: "You'll be the nephew. Sheila Dunn. I kept your uncle's books thirty-one years. Come round, I'll show you what he left." },
-  { at: [3.4, -0.8], thing: 'the fare book', line: "The fare book. Every fare Pauline calls goes in it. That's the clean money, such as it is." },
-  { at: [5.7, -2.3], thing: "the locked door of Mickey's inner office", line: "That door stays shut. His own office. You'll see inside when I've decided what you are." },
-  { at: [4.4, 2.5], thing: 'the stair to the flat', line: "The flat's up there, his things still in it. Yours now. The rent on all of it is eighteen pounds, Friday." },
-  { at: [5.3, 0.9], thing: 'the yard door', line: "The yard, through there. Two ways out of this building. Your uncle liked a choice." },
-  { at: [-1.7, -1.2], thing: 'the radio', line: "The radio. Nobody in this building can help overhearing it. Remember that before you say anything near it." },
+  { at: [N_AT_1P6, N_AT_0P6], thing: 'the counter', line: "You'll be the nephew. Sheila Dunn. I kept your uncle's books thirty-one years. Come round, I'll show you what he left." },
+  { at: [N_AT_3P4, -N_AT_0P8], thing: 'the fare book', line: "The fare book. Every fare Pauline calls goes in it. That's the clean money, such as it is." },
+  { at: [N_AT_5P7, -N_AT_2P3], thing: "the locked door of Mickey's inner office", line: "That door stays shut. His own office. You'll see inside when I've decided what you are." },
+  { at: [N_AT_4P4, N_AT_2P5], thing: 'the stair to the flat', line: "The flat's up there, his things still in it. Yours now. The rent on all of it is eighteen pounds, Friday." },
+  { at: [N_AT_5P3, N_AT_0P9], thing: 'the yard door', line: "The yard, through there. Two ways out of this building. Your uncle liked a choice." },
+  { at: [-N_AT_1P7, -N_AT_1P2], thing: 'the radio', line: "The radio. Nobody in this building can help overhearing it. Remember that before you say anything near it." },
 ];
-const DOORWAY = [0.5, 1.5]; // the gap in the partition between the front office and the back room, in the office's own metres
+const DOORWAY = [N_DOORWAY_0P5, N_DOORWAY_1P5]; // the gap in the partition between the front office and the back room, in the office's own metres
 const PAULINE_FARE = "I've Father Walsh wanting the priest's house, by the chapel, and no car in. Car two's on the rank, love. Keys are on the hook.";
 // Walk somebody across the office to a place in its own metres, by the doorway in the partition. True when there.
 export function walkInOffice(S, at, dt) {
   const r = ROOMS.mickeys;
   const sideNow = S.x - r.ox < DOORWAY[0] ? -1 : 1,
     sideGoal = at[0] < DOORWAY[0] ? -1 : 1,
-    via = sideNow !== sideGoal ? [DOORWAY[0] + sideGoal * 0.5, DOORWAY[1]] : at;
-  if (sideNow !== sideGoal && Math.abs(S.z - r.oz - DOORWAY[1]) > 0.5) via[0] = DOORWAY[0] + sideNow * 0.7; // first to the doorway on her own side
+    via = sideNow !== sideGoal ? [DOORWAY[0] + sideGoal * N_SIDE_GOAL_0P5, DOORWAY[1]] : at;
+  if (sideNow !== sideGoal && Math.abs(S.z - r.oz - DOORWAY[1]) > N_ABS) via[0] = DOORWAY[0] + sideNow * N_SIDE_NOW; // first to the doorway on her own side
   const [gx, gz] = roomPos('mickeys', via[0], via[1]),
     d = hyp(S.x, S.z, gx, gz);
-  if (via !== at && d <= 0.15) {
-    S.x += sideGoal * 0.2; // through the doorway
+  if (via !== at && d <= N_D) {
+    S.x += sideGoal * N_SIDE_GOAL_0P2; // through the doorway
     return false;
   }
-  if (d > 0.15) {
+  if (d > N_D) {
     const step = Math.min(d, T.sheilaWalksMetresPerSecond * dt);
     S.ang = Math.atan2(gx - S.x, gz - S.z);
     S.x += ((gx - S.x) / d) * step;
@@ -126,15 +161,15 @@ function walkRound(x, dt) {
   S.busy = true; // hers to walk while the round lasts (her routine takes her back after)
   const stop = ROUND[x.round - 1];
   if (!walkInOffice(S, stop.at, dt)) return;
-  S.ang += angDiff(S.ang, Math.atan2(t.x - S.x, t.z - S.z)) * Math.min(1, dt * 6);
+  S.ang += angDiff(S.ang, Math.atan2(t.x - S.x, t.z - S.z)) * Math.min(1, dt * N_DT);
   x.waitT = x.said < x.round ? (x.waitT || 0) + dt : 0;
-  if (x.said < x.round && (x.round === 1 || x.waitT > T.sheilaCallsHimOnAfterRealSeconds || hyp(S.x, S.z, t.x, t.z) <= T.sheilaSpeaksWhenHeIsWithinMetres) && !ui.modal && !ui.subs.some((s) => s.t > s.secs - 1.2)) {
+  if (x.said < x.round && (x.round === 1 || x.waitT > T.sheilaCallsHimOnAfterRealSeconds || hyp(S.x, S.z, t.x, t.z) <= T.sheilaSpeaksWhenHeIsWithinMetres) && !ui.modal && !ui.subs.some((s) => s.t > s.secs - N_SECS)) {
     x.waitT = 0;
     x.said = x.round;
     x.saidAt = G.played;
-    sub(stop.line, 'Sheila Dunn', 'face', 6.5);
+    sub(stop.line, 'Sheila Dunn', 'face', N_SUB_SHEILA_DUNN_ARG_3);
     write('Sheila Dunn, at ' + stop.thing + ': "' + stop.line + '"', { key: 'round-' + x.round, who: 'sheila', how: 'said to his face' });
-  } else if (x.said === x.round && G.played - x.saidAt > 3.2) {
+  } else if (x.said === x.round && G.played - x.saidAt > N_N) {
     x.round++;
     if (x.round > ROUND.length) endOfRound(x, S);
   }
@@ -150,7 +185,7 @@ function endOfRound(x, S) {
   if (Pa) meet(Pa);
   G.car.keys = true;
   if (G.tom.carry === 'suitcase') G.tom.carry = null;
-  sub(PAULINE_FARE, 'Pauline Kitching, at the radio', 'face', 8);
+  sub(PAULINE_FARE, 'Pauline Kitching, at the radio', 'face', N_SUB_ARG_3);
   if (G.hooks.sfx) G.hooks.sfx('radio');
   write("Pauline Kitching has a fare and no car: Father Walsh, for the priest's house by the chapel. Car two is on the rank outside Mickey's; its keys were on the hook.", { key: 'first-fare-offered', who: 'pauline', how: 'said to his face' });
   G.story.objective = "Car two is on the rank outside Mickey's. Father Walsh wants the priest's house, by the chapel.";
@@ -163,7 +198,7 @@ register({
   fresh: () => ({ passed: {}, turned: {}, round: 0, said: 0, saidAt: 0 }),
   loaded(x) {
     // the first hour's people stand where the staging has them on the Monday afternoon (their routines take over after)
-    if (dayNow() === 0 && hourNow() < 17 && G.t < RULES.time.weekStartsGameMinute + 5 && !x.staged) {
+    if (dayNow() === 0 && hourNow() < N_HOUR_NOW && G.t < RULES.time.weekStartsGameMinute + N_WEEK_STARTS_GAME_MINUTE && !x.staged) {
       x.staged = 1;
       for (const id in STAGED) if (P_(id)) send(P_(id), STAGED[id], 'idle');
       placeAll(); // they are standing there when the ferry comes in
@@ -177,7 +212,7 @@ register({
       headsTurn(x);
       passing(x);
       // standing still on the quay before he has found the street: the way, by its landmark, once
-      if (!x.round && G.tom.space === 'street' && G.tom.still > RULES.game.feel.hintAfterStandingStillRealSeconds && G.tom.z > 44) hint('way', 'Quay Street is up the quay to the east, past the Harbour Office clock. Mickey\'s is at the quay end, under the blue sign.');
+      if (!x.round && G.tom.space === 'street' && G.tom.still > RULES.game.feel.hintAfterStandingStillRealSeconds && G.tom.z > N_Z) hint('way', 'Quay Street is up the quay to the east, past the Harbour Office clock. Mickey\'s is at the quay end, under the blue sign.');
     }
     walkRound(x, dt);
     // 2:30 the first verb with the hands: he sits in car two and the fare Pauline gave at the radio is his
@@ -188,12 +223,12 @@ register({
       }
       const f = G.story.fare;
       if (f && f.st === 'offer') {
-        x.fare1 = Math.round(G.played * 10) / 10;
+        x.fare1 = Math.round(G.played * N_PLAYED) / N_ROUND_10;
         fl().firstFare = 1;
         fareAccept();
         const F_ = FARES.find((q) => q.id === f.id);
         if (f.who) learnName(f.who); // Pauline has said who it is
-        sub((F_ && F_.toPickUp) || 'He is waiting, love.', 'Pauline, on the radio', 'face', 10);
+        sub((F_ && F_.toPickUp) || 'He is waiting, love.', 'Pauline, on the radio', 'face', N_SUB_PAULINE_ON_THE_RADIO_ARG_3);
         if (G.hooks.sfx) G.hooks.sfx('radio');
       }
     }

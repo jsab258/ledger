@@ -8,6 +8,20 @@ import { PIECE as RISE } from './pieces/rise.js';
 import { PIECE as TALK } from './pieces/talk.js';
 import { recruits } from './crew.js';
 import { marked } from './foot.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_D = num('code.rise.d');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_HOUR_NOW_17 = num('code.rise.hour_now_17');
+const N_HOUR_NOW_8 = num('code.rise.hour_now_8');
+const N_LAST_GREET_PLAYED = num('code.rise.last_greet_played');
+const N_M_10 = num('code.rise.m_10');
+const N_M_3 = num('code.rise.m_3');
+const N_REGARD = num('code.rise.regard');
+const N_RUNG_3 = num('code.rise.rung_3');
+const N_RUNG_4 = num('code.rise.rung_4');
+const N_SOME_ARG_0 = num('code.rise.some_arg_0');
+const N_TELL_ARG_2 = num('code.rise.tell_arg_2');
 
 const T = RULES.game.rise;
 const R = RISE.fns;
@@ -32,9 +46,9 @@ function hearName() {
   const x = X('rise'),
     t = G.tom;
   if (x.heard[x.rung] || x.rung < 2 || G.paused || t.inCar) return;
-  const P = G.named.find((Q) => here(Q, RULES.game.law.signHeardWithinMetres) && !Q.def.police && Q.mind.fam > RULES.naming.familiarityAtLeastOnceMet && !(Q.id === 'sheila' && Q.mind.regard < 0.2));
+  const P = G.named.find((Q) => here(Q, RULES.game.law.signHeardWithinMetres) && !Q.def.police && Q.mind.fam > RULES.naming.familiarityAtLeastOnceMet && !(Q.id === 'sheila' && Q.mind.regard < N_REGARD));
   if (!P) return;
-  const c = R.calls({ id: P.id, knowsHim: true, close: ['ron', 'darren'].includes(P.id), trusts: P.mind.regard >= 0.2, calledBefore: x.calledBy[P.id] || 0 }, x.rung);
+  const c = R.calls({ id: P.id, knowsHim: true, close: ['ron', 'darren'].includes(P.id), trusts: P.mind.regard >= N_REGARD, calledBefore: x.calledBy[P.id] || 0 }, x.rung);
   x.calledBy[P.id] = c.level;
   x.heard[x.rung] = { by: P.id, name: c.name, t: Math.round(G.t) };
   tell(`"Morning, ${c.name}."`, P.def.name);
@@ -43,14 +57,14 @@ function hearName() {
 // How a person greets him (2.12.4): by what they hold of him, and by where he stands.
 export function greetingOf(P) {
   const m = marked();
-  return TALK.fns.greeting({ knowsHim: P.mind.fam > RULES.naming.familiarityAtLeastOnceMet, fear: P.mind.fear, regard: P.mind.regard, rung: X('rise').rung, marked: m.bruised, coatByDay: G.tom.coat && hourNow() > 8 && hourNow() < 17 });
+  return TALK.fns.greeting({ knowsHim: P.mind.fam > RULES.naming.familiarityAtLeastOnceMet, fear: P.mind.fear, regard: P.mind.regard, rung: X('rise').rung, marked: m.bruised, coatByDay: G.tom.coat && hourNow() > N_HOUR_NOW_8 && hourNow() < N_HOUR_NOW_17 });
 }
 const GREET = { afraid: ['He steps off the pavement to let him by.', '"Mr Nowak." Eyes down.'], angry: ['"You have a nerve, walking down here."', 'A door shuts as he passes.'], 'knows and likes him': ['"All right, Tom?"', 'A hand raised from across the road.'], 'his appearance': ['"Somebody has been at your face."', '"That coat again."'], neutral: ['A glance, and on.', '"Morning."'], 'a nod to a man who matters': ['A nod, held a moment longer than a stranger gives.', 'He holds the shop door.'], 'a door held': ['The door is held for him.', '"After you, Mr Nowak."'] };
 // Access as soft keys (2.12.3): a door opens on any one of its keys.
-const DOORS = { dockgate: { keys: ['rung', 'introduction'], rung: 3 }, harbourcounter: { keys: ['rung', 'dress', 'introduction'], rung: 3, outfit: 2 }, solicitor: { keys: ['rung', 'dress'], rung: 3, outfit: 2 }, realbook: { keys: ['trust'] }, ritaback: { keys: ['rung', 'introduction'], rung: 2 }, sitdown: { keys: ['rung', 'appointment'], rung: 4 } };
+const DOORS = { dockgate: { keys: ['rung', 'introduction'], rung: N_RUNG_3 }, harbourcounter: { keys: ['rung', 'dress', 'introduction'], rung: N_RUNG_3, outfit: 2 }, solicitor: { keys: ['rung', 'dress'], rung: N_RUNG_3, outfit: 2 }, realbook: { keys: ['trust'] }, ritaback: { keys: ['rung', 'introduction'], rung: 2 }, sitdown: { keys: ['rung', 'appointment'], rung: N_RUNG_4 } };
 export function door(id) {
   const x = X('rise');
-  return R.door(DOORS[id], { rung: x.rung, outfit: G.x.shops.outfit, introduction: !!Object.keys(G.x.crew.vouched).length, appointment: !!G.x.rivals.meeting, trust: P_('sheila') && P_('sheila').mind.regard >= 0.2 && x.rung >= 2 });
+  return R.door(DOORS[id], { rung: x.rung, outfit: G.x.shops.outfit, introduction: !!Object.keys(G.x.crew.vouched).length, appointment: !!G.x.rivals.meeting, trust: P_('sheila') && P_('sheila').mind.regard >= N_REGARD && x.rung >= 2 });
 }
 // Fronts and rounds (A15): held through a named man; money and trouble reach him only through that man.
 export function takeFront(id, how) {
@@ -65,7 +79,7 @@ export function takeFront(id, how) {
 function weekly() {
   const x = X('rise');
   for (const id of x.fronts) {
-    const trouble = G.x.rivals.threats.some((t) => G.t - t.t < 7 * 1440) ? 'two men sat in all afternoon and bought nothing' : null;
+    const trouble = G.x.rivals.threats.some((t) => G.t - t.t < N_SOME_ARG_0 * N_GAME_MINUTES_PER_DAY) ? 'two men sat in all afternoon and bought nothing' : null;
     const r = R.front(id, { held: true, manShort: G.x.law && G.x.law.edge, trouble });
     G.money.dirty += r.pence;
     G.money.earnedDirty += r.pence;
@@ -84,13 +98,13 @@ register({
   id: 'rise',
   fresh: () => ({ rung: 1, heard: {}, calledBy: {}, fronts: [], rounds: [], nightDesk: false, greeted: {} }),
   minute(m) {
-    if (m % 10 === 0) hearName();
+    if (m % N_M_10 === 0) hearName();
     // greetings by regard: said or done as he passes, at most now and then, and remembered a day (ER-TALK-02)
     const x = X('rise'),
       t = G.tom;
-    if (m % 3 || G.paused || t.inCar || t.space !== 'street') return;
+    if (m % N_M_3 || G.paused || t.inCar || t.space !== 'street') return;
     const P = G.named.find((Q) => here(Q, RULES.game.ledgerx.remarkWithinMetres) && !Q.def.police && x.greeted[Q.id] !== dayNow());
-    if (!P || G.played - (x.lastGreetPlayed || -99) < RULES.game.ledgerx.streetTalkAtMostEveryRealSeconds) return;
+    if (!P || G.played - (x.lastGreetPlayed || -N_LAST_GREET_PLAYED) < RULES.game.ledgerx.streetTalkAtMostEveryRealSeconds) return;
     const g = greetingOf(P);
     x.greeted[P.id] = dayNow();
     x.lastGreetPlayed = G.played;
@@ -107,12 +121,12 @@ register({
     }
   },
   daily(d) {
-    if (d % 7 === 0) weekly();
+    if (d % N_D === 0) weekly();
   },
   hotspots(out) {
     const t = G.tom,
       x = X('rise');
-    if (t.space === 'mickeys') out.push({ k: 'G', t: 'Look round the office', run: () => tell('The office: ' + T.office[x.rung] + '.', '', 7) });
+    if (t.space === 'mickeys') out.push({ k: 'G', t: 'Look round the office', run: () => tell('The office: ' + T.office[x.rung] + '.', '', N_TELL_ARG_2) });
     for (const id in T.fronts) {
       const F = T.fronts[id];
       if (x.rung >= 2 && !x.fronts.includes(id) && t.space === id && G.money.dirty + G.money.clean >= F.sharePence) out.push({ k: 'G', t: 'Buy into ' + F.name, run: () => {

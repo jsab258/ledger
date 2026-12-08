@@ -14,6 +14,24 @@ import { RULES } from '../rules.js';
 import { PIECE as CREW } from './pieces/crew.js';
 import { target as aimedAt } from '../fight.js';
 import { ellisEvent } from './law.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_COS = num('code.crew.cos');
+const N_D = num('code.crew.d');
+const N_FEAR_FROM_LEANING = num('code.crew.fear_from_leaning');
+const N_H = num('code.crew.h');
+const N_HYP = num('code.crew.hyp');
+const N_LOYALTY_0P15 = num('code.crew.loyalty_0p15');
+const N_LOYALTY_0P3 = num('code.crew.loyalty_0p3');
+const N_N_120 = num('code.crew.n_120');
+const N_N_3 = num('code.crew.n_3');
+const N_SIN = num('code.crew.sin');
+const N_SLICE_ARG_1 = num('code.crew.slice_arg_1');
+const N_T = num('code.crew.t');
+const N_TELL_ARG_2_4 = num('code.crew.tell_arg_2_4');
+const N_TELL_ARG_2_5 = num('code.crew.tell_arg_2_5');
+const N_TELL_ARG_2_7 = num('code.crew.tell_arg_2_7');
+const N_X = num('code.crew.x');
 
 const T = RULES.game.crew;
 const C = CREW.fns;
@@ -51,7 +69,7 @@ function giveOrder(n) {
   const r = C.order(what, { nerve: T.men[id].nerve, drives: ['kevin', 'terry', 'julie'].includes(id), gone: P.gone }, { thing: G.x.crime.pockets[0] });
   x.orders.push({ what, to: id, ok: r.ok, says: r.says, t: Math.round(G.t) });
   P.ang = Math.atan2(t.x - P.x, t.z - P.z);
-  bubble(P, r.ok ? ['Right, boss.', 'Aye.', 'On it.'][n % 3] : r.says.replace(/"/g, ''), RULES.game.feel.hintAfterStandingStillRealSeconds);
+  bubble(P, r.ok ? ['Right, boss.', 'Aye.', 'On it.'][n % N_N_3] : r.says.replace(/"/g, ''), RULES.game.feel.hintAfterStandingStillRealSeconds);
   if (!r.ok) return true;
   if (what === 'with me') Object.assign(m, { with: true, post: null }), Object.assign(P, { override: null, hold: false });
   else if (what === 'wait here') Object.assign(m, { with: false }), Object.assign(P, { hold: true, route: null });
@@ -89,7 +107,7 @@ function sideFight(f, live, dt, putDown) {
     P.ang = Math.atan2(Q.x - P.x, Q.z - P.z);
     Q.fight.mode = 'guard';
     if (d > T.sideFightsWithinMetres) {
-      if (!P.route) goToPoint(P, Q.x + Math.sin(Q.ang) * 1.1, Q.z + Math.cos(Q.ang) * 1.1, RULES.tom.runningMetresPerSecond);
+      if (!P.route) goToPoint(P, Q.x + Math.sin(Q.ang) * N_SIN, Q.z + Math.cos(Q.ang) * N_COS, RULES.tom.runningMetresPerSecond);
       return true;
     }
     P.route = null;
@@ -108,7 +126,7 @@ function sideFight(f, live, dt, putDown) {
         putDown(f);
         f.heldBy = null;
         P.hold = false;
-        tell(`${nameOf(P.id)} has put his man down.`, '', 4);
+        tell(`${nameOf(P.id)} has put his man down.`, '', N_TELL_ARG_2_4);
         return true;
       }
     } else {
@@ -119,7 +137,7 @@ function sideFight(f, live, dt, putDown) {
         m.with = false;
         m.hurt = 0;
         f.heldBy = null;
-        tell(`${nameOf(P.id)} is down. The second man turns back to Tom.`, '', 5);
+        tell(`${nameOf(P.id)} is down. The second man turns back to Tom.`, '', N_TELL_ARG_2_5);
         return false;
       }
     }
@@ -134,7 +152,7 @@ function sideFight(f, live, dt, putDown) {
   if (!free.length || r.hisSide < 2) return false;
   f.heldBy = free[0];
   man(free[0]).knows++; // he was in it: he knows what it was about
-  tell(`${nameOf(free[0])} takes the second man.`, '', 4);
+  tell(`${nameOf(free[0])} takes the second man.`, '', N_TELL_ARG_2_4);
   return true;
 }
 function sideStep() {
@@ -147,16 +165,16 @@ function sideStep() {
     if (m.with && t.space === 'street' && P.space === 'street' && !P.fight && !P.down && !(G.hooks.fighting && G.hooks.fighting() && P.hold)) {
       const d = hyp(P.x, P.z, t.x, t.z);
       if (d > T.followsFartherThanMetres && (!P.route || d > T.orderWithinMetres)) goToPoint(P, t.x - Math.sin(t.ang) * T.followsAtMetres, t.z - Math.cos(t.ang) * T.followsAtMetres, d > T.orderWithinMetres ? RULES.tom.runningMetresPerSecond : undefined);
-      if (d > 40) Object.assign(P, { x: t.x - Math.sin(t.ang) * T.followsAtMetres, z: t.z - Math.cos(t.ang) * T.followsAtMetres, route: null }); // never lags more than a few seconds, never fails the job
-      if (!m.seenWithT || G.t - m.seenWithT > 120) {
+      if (d > N_D) Object.assign(P, { x: t.x - Math.sin(t.ang) * T.followsAtMetres, z: t.z - Math.cos(t.ang) * T.followsAtMetres, route: null }); // never lags more than a few seconds, never fails the job
+      if (!m.seenWithT || G.t - m.seenWithT > N_N_120) {
         m.seenWithT = G.t;
         act('stood_with', { name: nameOf(id), silent: false }); // "Tom and Ron were at the gate" is a sighting
       }
     }
     if (m.fetch) {
       const Q = P_(m.fetch);
-      if (Q && hyp(P.x, P.z, Q.x, Q.z) < 3) {
-        goToPoint(Q, t.x + 1.5, t.z);
+      if (Q && hyp(P.x, P.z, Q.x, Q.z) < N_HYP) {
+        goToPoint(Q, t.x + N_X, t.z);
         m.fetch = null;
         m.with = true;
       }
@@ -175,15 +193,15 @@ export function sendNow(verb, through, target, toldTwice) {
   if (verb === 'have a man hurt' && P) {
     P.hurt = T.hurtFromSending;
     P.down = true;
-    P.downT = G.t + 600;
+    P.downT = G.t + N_T;
     P.mind.fear = clamp(P.mind.fear + T.fearFromLeaning, 0, 1);
-  } else if (verb === 'lean on a witness' && P) P.mind.fear = clamp(P.mind.fear + T.fearFromLeaning * 1.5, 0, 1);
+  } else if (verb === 'lean on a witness' && P) P.mind.fear = clamp(P.mind.fear + T.fearFromLeaning * N_FEAR_FROM_LEANING, 0, 1);
   else if (verb === 'move or hide a body') {
     const b = G.x.life.bodies.find((q) => !q.found && !q.hidden);
     if (b) b.hidden = true;
   } else if (verb === 'dock, expel or beat one of his own' && man(target)) {
-    man(target).loyalty = clamp(man(target).loyalty - 0.3, 0, 1);
-    if (man(target).loyalty <= 0.15) Object.assign(man(target), { in: false, fate: 'expelled' });
+    man(target).loyalty = clamp(man(target).loyalty - N_LOYALTY_0P3, 0, 1);
+    if (man(target).loyalty <= N_LOYALTY_0P15) Object.assign(man(target), { in: false, fate: 'expelled' });
   } else if (verb === 'send men at a rival property') emit('crew.struck', { rival: target, through });
   else if (verb === 'have someone vouch for him') x.vouched[target || 'the Harbour Board'] = through;
   const Ev = seed('sent', [through].concat(P ? [target] : []).filter((id) => G.people[id]), { through: nameOf(through), verb, name: P ? P.def.name : target || '' });
@@ -197,7 +215,7 @@ async function sendScene() {
   const verb = T.verbs[v];
   const w = await scene(() => choose('', 'Through whom?', mine.map(nameOf).concat(['Nobody.'])));
   if (w >= mine.length) return;
-  const near = G.named.filter((P) => !P.def.police && P.id !== mine[w] && !P.dead).slice(0, 7);
+  const near = G.named.filter((P) => !P.def.police && P.id !== mine[w] && !P.dead).slice(0, N_SLICE_ARG_1);
   const rivals = ['widow', 'agar', 'cammack'];
   const tl = verb === 'send men at a rival property' ? rivals : verb === 'dock, expel or beat one of his own' ? mine.filter((id) => id !== mine[w]) : verb === 'move or hide a body' || verb === 'have someone vouch for him' ? [null] : near.map((P) => P.id);
   let target = tl[0];
@@ -231,7 +249,7 @@ function strains() {
       m.signShown = true;
       m.signShownT = Math.round(G.t);
       m.sign = s.sign;
-      tell(`${nameOf(id)}: ${s.sign}.`, '', 7);
+      tell(`${nameOf(id)}: ${s.sign}.`, '', N_TELL_ARG_2_7);
       write(`Something is wrong with ${nameOf(id)}: ${s.sign}.`, { who: G.people[id] ? id : undefined, how: 'Saw it himself' });
     }
   }
@@ -248,7 +266,7 @@ register({
     if (!G.paused) sideStep();
   },
   hourly(h) {
-    if (h % 6 === 0) strains();
+    if (h % N_H === 0) strains();
   },
   key(code) {
     const m = /^Digit([1-7])$/.exec(code);

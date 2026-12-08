@@ -7,6 +7,15 @@
 // Real time is read only by the stopwatch the shell hands in, and only for the tick log: no outcome reads it.
 import { num } from './data.js';
 import { STEP_SECONDS } from './time.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_AT_ARG_0_0P5 = num('code.step.at_arg_0_0p5');
+const N_AT_ARG_0_0P99 = num('code.step.at_arg_0_0p99');
+const N_AT_ARG_0_0P999 = num('code.step.at_arg_0_0p999');
+const N_DUE = num('code.step.due');
+const N_FLOOR_ARG_0 = num('code.step.floor_arg_0');
+const N_ROUND = num('code.step.round');
+const N_V = num('code.step.v');
+const N_X = num('code.step.x');
 
 export const MAX_STEPS_A_FRAME = num('tech.max_steps_per_frame');
 export const JOB_MS_A_FRAME = num('tech.job_queue_ms_per_frame');
@@ -31,7 +40,7 @@ export function createPassTimes() {
     slowMs = 0,
     everyStep = false;
   const sums = new Map(); // filled only while the probe's switch is on
-  const r2 = (x) => Math.round(x * 100) / 100;
+  const r2 = (x) => Math.round(x * N_X) / N_ROUND;
   return {
     everyStep(on) {
       everyStep = !!on;
@@ -87,7 +96,7 @@ export function createBank() {
   return {
     spend(frameSeconds) {
       banked += Math.max(0, frameSeconds);
-      let steps = Math.floor(banked / STEP_SECONDS + 1e-9);
+      let steps = Math.floor(banked / STEP_SECONDS + N_FLOOR_ARG_0);
       if (steps > MAX_STEPS_A_FRAME) {
         steps = MAX_STEPS_A_FRAME;
         banked = 0; // the frame was too long: the game slows by the time left over
@@ -145,7 +154,7 @@ export function createJobQueue(stopwatch = () => 0) {
           continue;
         }
         let guard = 0;
-        while (!job.done && guard++ < 1e6) job.done = job.piece() === true;
+        while (!job.done && guard++ < N_DUE) job.done = job.piece() === true;
         job.apply();
         jobs.splice(i, 1);
         applied++;
@@ -179,7 +188,7 @@ export function createTickLog(keep, parts = null) {
   const ring = new Float64Array(keep);
   const townRing = new Float64Array(keep);
   let n = 0;
-  const r2 = (v) => Math.round(v * 100) / 100;
+  const r2 = (v) => Math.round(v * N_V) / N_ROUND;
   const log = {
     tickMs: [],
     townMs: 0,
@@ -264,7 +273,7 @@ export function createTickLog(keep, parts = null) {
       }
       a.sort();
       const at = (p) => (k ? a[Math.min(k - 1, Math.ceil(p * k) - 1)] : 0);
-      return { ticks: k, medianMs: at(0.5), p99Ms: at(0.99), p999Ms: at(0.999), worstMs: k ? a[k - 1] : 0, townWorstMs };
+      return { ticks: k, medianMs: at(N_AT_ARG_0_0P5), p99Ms: at(N_AT_ARG_0_0P99), p999Ms: at(N_AT_ARG_0_0P999), worstMs: k ? a[k - 1] : 0, townWorstMs };
     },
   };
   return log;

@@ -11,6 +11,52 @@ import { buildCar, carLights } from './render/cars.js';
 import { S } from './render/sync.js';
 import { RULES } from './rules.js';
 import * as QR from './qr/cab.js';
+import { num } from './game/data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_ABS_0P001 = num('code.top.drive.abs_0p001');
+const N_ABS_0P05 = num('code.top.drive.abs_0p05');
+const N_ABS_0P3 = num('code.top.drive.abs_0p3');
+const N_ABS_0P6 = num('code.top.drive.abs_0p6');
+const N_ABS_1EM6 = num('code.top.drive.abs_1em6');
+const N_AXLES = num('code.top.drive.axles');
+const N_BLOCKED_ARG_2 = num('code.top.drive.blocked_arg_2');
+const N_CAB_HALF_WIDTH_METRES_0P3 = num('code.top.drive.cab_half_width_metres_0p3');
+const N_CAB_HALF_WIDTH_METRES_0P45 = num('code.top.drive.cab_half_width_metres_0p45');
+const N_CHANCE_ARG_0 = num('code.top.drive.chance_arg_0');
+const N_COS = num('code.top.drive.cos');
+const N_D_2P2 = num('code.top.drive.d_2p2');
+const N_D_99 = num('code.top.drive.d_99');
+const N_FX = num('code.top.drive.fx');
+const N_FZ = num('code.top.drive.fz');
+const N_HYP_0P02 = num('code.top.drive.hyp_0p02');
+const N_HYP_12 = num('code.top.drive.hyp_12');
+const N_I = num('code.top.drive.i');
+const N_K_0P5 = num('code.top.drive.k_0p5');
+const N_K_1P55 = num('code.top.drive.k_1p55');
+const N_K_9 = num('code.top.drive.k_9');
+const N_LAST_INDEX = num('code.top.drive.last_index');
+const N_LEN = num('code.top.drive.len');
+const N_MAX_ARG_0 = num('code.top.drive.max_arg_0');
+const N_N_0P25 = num('code.top.drive.n_0p25');
+const N_N_1P2 = num('code.top.drive.n_1p2');
+const N_N_3P2 = num('code.top.drive.n_3p2');
+const N_PF_2P25 = num('code.top.drive.pf_2p25');
+const N_PF_2P35 = num('code.top.drive.pf_2p35');
+const N_R_1P2 = num('code.top.drive.r_1p2');
+const N_R_1P5 = num('code.top.drive.r_1p5');
+const N_SHAKE_ARG_0 = num('code.top.drive.shake_arg_0');
+const N_SIN = num('code.top.drive.sin');
+const N_V = num('code.top.drive.v');
+const N_WHAT_BLOCKS_ARG_2 = num('code.top.drive.what_blocks_arg_2');
+const N_WORKED_CLEAR_AFTER_REAL_SECONDS = num('code.top.drive.worked_clear_after_real_seconds');
+const N_X_0P3 = num('code.top.drive.x_0p3');
+const N_X_0P35 = num('code.top.drive.x_0p35');
+const N_X_1P55 = num('code.top.drive.x_1p55');
+const N_X_1P9 = num('code.top.drive.x_1p9');
+const N_Y = num('code.top.drive.y');
+const N_Z_0P3 = num('code.top.drive.z_0p3');
+const N_Z_14 = num('code.top.drive.z_14');
+const N_Z_1P55 = num('code.top.drive.z_1p55');
 const TRAFFIC = RULES.traffic;
 const DRIVING = RULES.driving;
 
@@ -79,11 +125,11 @@ function trafficAt(x, z, r, self, parkedOnly) {
   for (const v of S.traffic) {
     if (v === self || !v.car.g.visible || (parkedOnly && !v.parked)) continue;
     if (hyp(x, z, v.x, v.z) < r + v.r) return v;
-    if (v.car.len > 5) {
+    if (v.car.len > N_LEN) {
       const a = v.car.g.rotation.y;
       for (const k of [-1, 1])
         if (
-          hyp(x, z, v.x + Math.sin(a) * k * v.car.len * 0.3, v.z + Math.cos(a) * k * v.car.len * 0.3) <
+          hyp(x, z, v.x + Math.sin(a) * k * v.car.len * N_X_0P3, v.z + Math.cos(a) * k * v.car.len * N_Z_0P3) <
           r + v.r
         )
           return v;
@@ -146,7 +192,7 @@ export function vehicleAt(x, z, y) {
   }
   return false;
 }
-const AXLES = [1.55, 0, -1.55];
+const AXLES = [N_AXLES, 0, -N_AXLES];
 // would the cab, standing here at this heading, be in something solid?
 function poseHit(x, z, ang, fixedOnly) {
   const fx = Math.sin(ang),
@@ -248,8 +294,8 @@ export function stepCar(dt, inp) {
   }
   // The car is the driving study's (qr/cab.js). It is sat where the game's car stands whenever the game has moved
   // the car itself (getting in, a load, a car fetched back or worked clear).
-  if (!QR.CAB.live || !CAB.last || hyp(c.x, c.z, CAB.last[0], CAB.last[1]) > 0.02 || Math.abs(c.ang - CAB.last[2]) > 0.001) QR.seat(c);
-  else if (Math.abs(c.v - CAB.last[3]) > 1e-6) QR.setSpeed(c, c.v); // the game itself has changed its speed (a wreck rolling to rest, a test's own run-up)
+  if (!QR.CAB.live || !CAB.last || hyp(c.x, c.z, CAB.last[0], CAB.last[1]) > N_HYP_0P02 || Math.abs(c.ang - CAB.last[2]) > N_ABS_0P001) QR.seat(c);
+  else if (Math.abs(c.v - CAB.last[N_LAST_INDEX]) > N_ABS_1EM6) QR.setSpeed(c, c.v); // the game itself has changed its speed (a wreck rolling to rest, a test's own run-up)
   const thr = inp.y,
     hb = inp.hb,
     cars = G.x && G.x.cars,
@@ -260,8 +306,8 @@ export function stepCar(dt, inp) {
   CAB.steer = -QR.CAB.k.steer; // the eased wheel, for the picture and the tests (positive to the right, as before)
   c.braking = (thr < 0 && c.v > DRIVING.brakeLightsAboveMetresPerSecond) || hb;
   const near = [];
-  for (const v of S.traffic) if (v.car.g.visible && hyp(v.x, v.z, c.x, c.z) < 12) near.push(v);
-  QR.stepCab(dt, dead ? { kx: inp.kx, x: inp.x, y: -0.4, hb: false } : inp, dead ? 0 : 1 - c.dmg * DRIVING.damageSlowsByShare, near);
+  for (const v of S.traffic) if (v.car.g.visible && hyp(v.x, v.z, c.x, c.z) < N_HYP_12) near.push(v);
+  QR.stepCab(dt, dead ? { kx: inp.kx, x: inp.x, y: -N_Y, hb: false } : inp, dead ? 0 : 1 - c.dmg * DRIVING.damageSlowsByShare, near);
   QR.read(c);
   // never inside the town: water, the edge of the map, anything the solver did not hold (a rare deep overlap)
   if (deepIn(c)) {
@@ -275,30 +321,30 @@ export function stepCar(dt, inp) {
   for (const h of QR.CAB.hits) {
     if (h.v <= DRIVING.crashAboveMetresPerSecond || T.crashCool > 0) continue;
     T.crashCool = DRIVING.crashCountedEveryRealSeconds;
-    const what = h.kind === 'post' ? 'a lamp post' : h.kind === 'parked' ? 'a parked car' : h.kind === 'car' ? 'a car in the road' : whatBlocks(h.x, h.z, 0.6) || hitWhat(c, dt),
+    const what = h.kind === 'post' ? 'a lamp post' : h.kind === 'parked' ? 'a parked car' : h.kind === 'car' ? 'a car in the road' : whatBlocks(h.x, h.z, N_WHAT_BLOCKS_ARG_2) || hitWhat(c, dt),
       worst = c.dmg >= DRIVING.damageAtMost;
     c.dmg = Math.min(DRIVING.damageAtMost, c.dmg + 1);
     act('crash', { noiseR: DRIVING.crashNoiseCarriesMetres });
     if (G.hooks.emit) G.hooks.emit('cars.crash', { speed: h.v, what }); // the whole game: from about 35 mph it will not drive on (game/cars.js)
     if (G.hooks.sfx) G.hooks.sfx('crash');
-    if (G.hooks.shake) G.hooks.shake(0.5);
+    if (G.hooks.shake) G.hooks.shake(N_SHAKE_ARG_0);
     sub(atOnce(worst ? AT_ONCE.crash.again : AT_ONCE.crash['dent' + c.dmg] || AT_ONCE.crash.again, { what }), '', 'over', DRIVING.crashLineShowsRealSeconds);
   }
   // never stranded (ER-DRIVE-01, the cab fix of 20 Nov): pressing and not moving, with no room to roll either way,
   // the cab is worked clear onto the nearest open ground
-  if (!dead && Math.abs(thr) > DRIVING.workedClearThrottleAbove && Math.abs(c.v) < 0.3) {
+  if (!dead && Math.abs(thr) > DRIVING.workedClearThrottleAbove && Math.abs(c.v) < N_ABS_0P3) {
     if (!CAB.boxed) CAB.boxed = [c.x, c.z];
     CAB.jam += dt;
     if (hyp(c.x, c.z, CAB.boxed[0], CAB.boxed[1]) > DRIVING.boxedInBelowMetresOfPlay) {
       CAB.boxed = null;
       CAB.jam = 0;
-    } else if (CAB.jam > DRIVING.workedClearAfterRealSeconds * 3 && playAlong(c, 1, DRIVING.boxedInLooksMetres) + playAlong(c, -1, DRIVING.boxedInLooksMetres) < DRIVING.boxedInBelowMetresOfPlay && workClear(c)) {
+    } else if (CAB.jam > DRIVING.workedClearAfterRealSeconds * N_WORKED_CLEAR_AFTER_REAL_SECONDS && playAlong(c, 1, DRIVING.boxedInLooksMetres) + playAlong(c, -1, DRIVING.boxedInLooksMetres) < DRIVING.boxedInBelowMetresOfPlay && workClear(c)) {
       CAB.boxed = null;
       CAB.jam = 0;
       QR.seat(c);
       sub(AT_ONCE.jam.clear, '', 'over', DRIVING.crashLineShowsRealSeconds);
     }
-  } else if (Math.abs(c.v) > 0.6) {
+  } else if (Math.abs(c.v) > N_ABS_0P6) {
     CAB.boxed = null;
     CAB.jam = 0;
   }
@@ -313,8 +359,8 @@ export function stepCar(dt, inp) {
       pdz = P.z - c.z,
       pf = pdx * fx + pdz * fz,
       pl = pdx * fz - pdz * fx,
-      d = hyp(P.x, P.z, c.x + fx * 1.7 * Math.sign(c.v || 1), c.z + fz * 1.7 * Math.sign(c.v || 1)),
-      flank = Math.abs(pl) < DRIVING.cabHalfWidthMetres + 0.3 && pf > -2.25 && pf < 2.35 && Math.abs(c.v) > 0.05;
+      d = hyp(P.x, P.z, c.x + fx * N_FX * Math.sign(c.v || 1), c.z + fz * N_FZ * Math.sign(c.v || 1)),
+      flank = Math.abs(pl) < DRIVING.cabHalfWidthMetres + N_CAB_HALF_WIDTH_METRES_0P3 && pf > -N_PF_2P25 && pf < N_PF_2P35 && Math.abs(c.v) > N_ABS_0P05;
     if (d > DRIVING.hitsAPersonWithinMetres && !flank) continue;
     if (Math.abs(c.v) > DRIVING.knocksDownAboveMetresPerSecond) {
       P.down = true;
@@ -351,7 +397,7 @@ export function stepCar(dt, inp) {
       c.v = 0;
       // he steps out from the side of the car, clear of it
       const side = pl >= 0 ? 1 : -1,
-        out = Math.max(0.5, DRIVING.cabHalfWidthMetres + 0.45 - Math.abs(pl));
+        out = Math.max(N_MAX_ARG_0, DRIVING.cabHalfWidthMetres + N_CAB_HALF_WIDTH_METRES_0P45 - Math.abs(pl));
       const px = P.x + fz * side * out,
         pz = P.z - fx * side * out;
       if (!blocked(px, pz)) {
@@ -371,7 +417,7 @@ export function stepCar(dt, inp) {
 function deepIn(c) {
   const fx = Math.sin(c.ang),
     fz = Math.cos(c.ang);
-  for (const k of AXLES) if (blocked(c.x + fx * k, c.z + fz * k, 0.25)) return true;
+  for (const k of AXLES) if (blocked(c.x + fx * k, c.z + fz * k, N_BLOCKED_ARG_2)) return true;
   return false;
 }
 export function nearCar(d = DRIVING.nearTheCabWithinMetres) {
@@ -424,12 +470,12 @@ export function clearGround(x, z, rad, most, step, ok = () => true) {
 // which side of the car is nearer a pavement: 1 its right, -1 its left
 function nearerKerb(c) {
   const d = (s) => {
-    for (let k = 1.55; k < 9; k += 0.5) {
+    for (let k = N_K_1P55; k < N_K_9; k += N_K_0P5) {
       const x = c.x + -Math.cos(c.ang) * s * k,
         z = c.z + Math.sin(c.ang) * s * k;
       if (!ROADS.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1)) return k;
     }
-    return 99;
+    return N_D_99;
   };
   return d(1) <= d(-1) ? 1 : -1;
 }
@@ -437,19 +483,19 @@ export function exitPoint() {
   const c = G.car,
     R = DRIVING.exitBodyRadiusMetres;
   // the one-shot: he gets out on the kerb side when that door is clear, by the road side when it is not
-  const sideX = (s) => c.x + -Math.cos(c.ang) * s * 1.55,
-    sideZ = (s) => c.z + Math.sin(c.ang) * s * 1.55,
+  const sideX = (s) => c.x + -Math.cos(c.ang) * s * N_X_1P55,
+    sideZ = (s) => c.z + Math.sin(c.ang) * s * N_Z_1P55,
     onRoad = (x, z) => ROADS.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1),
     kerb = onRoad(sideX(1), sideZ(1)) && !onRoad(sideX(-1), sideZ(-1)) ? -1 : !onRoad(sideX(1), sideZ(1)) && onRoad(sideX(-1), sideZ(-1)) ? 1 : nearerKerb(c);
   for (const [s, k] of [
     [kerb, 0],
     [-kerb, 0],
-    [kerb, 1.2],
-    [-kerb, 1.2],
-    [0, -3.2],
+    [kerb, N_N_1P2],
+    [-kerb, N_N_1P2],
+    [0, -N_N_3P2],
   ]) {
-    const x = c.x + -Math.cos(c.ang) * s * 1.55 + Math.sin(c.ang) * (s ? k : -3.2),
-      z = c.z + Math.sin(c.ang) * s * 1.55 + Math.cos(c.ang) * (s ? k : -3.2);
+    const x = c.x + -Math.cos(c.ang) * s * N_X_1P55 + Math.sin(c.ang) * (s ? k : -N_SIN),
+      z = c.z + Math.sin(c.ang) * s * N_Z_1P55 + Math.cos(c.ang) * (s ? k : -N_COS);
     if (footClear(x, z, R)) return [x, z];
   }
   // round 6 (ER-DRIVE-07): a blocked door never traps him. No door has clear ground: he climbs out to the nearest
@@ -482,7 +528,7 @@ function spawn(kind, color, route, o = {}) {
       kind === 'bus'
         ? TRAFFIC.busTopMetresPerSecond
         : rnd(TRAFFIC.carTopMetresPerSecondAtLeast, TRAFFIC.carTopMetresPerSecondAtMost),
-    r: kind === 'bus' ? 1.5 : 1.2,
+    r: kind === 'bus' ? N_R_1P5 : N_R_1P2,
     stop: 0,
     bus: kind === 'bus',
     made: { kind, color, o }, // what the save needs to build its body again
@@ -502,9 +548,9 @@ function spawn(kind, color, route, o = {}) {
 export function spawnBusLeaving() {
   const v = spawn('bus', BUS_COLOUR, 'E', { blind: BUS_BLINDS[0] });
   if (v) {
-    v.i = 3;
-    v.x = -1.9;
-    v.z = 14;
+    v.i = N_I;
+    v.x = -N_X_1P9;
+    v.z = N_Z_14;
     v.ang = Math.PI;
   }
 }
@@ -534,7 +580,7 @@ export function stepTraffic(dt) {
   if (T.bus <= 0) {
     T.bus = rnd(TRAFFIC.nextBusAfterRealSecondsAtLeast, TRAFFIC.nextBusAfterRealSecondsAtMost);
     if (h >= TRAFFIC.busesFromHour && h < TRAFFIC.busesUntilHour && !T.list.some((v) => v.bus))
-      spawn('bus', BUS_COLOUR, chance(0.5) ? 'E' : 'B', { blind: chance(0.5) ? BUS_BLINDS[0] : BUS_BLINDS[1] });
+      spawn('bus', BUS_COLOUR, chance(N_CHANCE_ARG_0) ? 'E' : 'B', { blind: chance(N_CHANCE_ARG_0) ? BUS_BLINDS[0] : BUS_BLINDS[1] });
   }
   for (let k = T.list.length - 1; k >= 0; k--) {
     const v = T.list[k],
@@ -614,11 +660,11 @@ export function stepTraffic(dt) {
     );
     v.x += fx * v.v * dt;
     v.z += fz * v.v * dt;
-    if (d < 2.2) v.i++;
+    if (d < N_D_2P2) v.i++;
     v.car.g.position.set(v.x, 0, v.z);
     v.car.g.rotation.y = v.ang;
-    for (const w of v.car.wheels) w.rotation.x += (v.v * dt) / 0.35;
-    carLights(v.car, n > 0.25, sp < v.v - 0.5);
+    for (const w of v.car.wheels) w.rotation.x += (v.v * dt) / N_X_0P35;
+    carLights(v.car, n > N_N_0P25, sp < v.v - N_V);
     v.car.g.visible = t.space === 'street';
   }
 }

@@ -10,6 +10,12 @@ import { pay } from '../money.js';
 import { choose, scene, say, panel } from './out.js';
 import { RULES } from '../rules.js';
 import { PIECE as RISE } from './pieces/rise.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_DAY_NOW = num('code.firm.day_now');
+const N_DOOR_WITHIN_METRES = num('code.firm.door_within_metres');
+const N_HOUR_NOW_17 = num('code.firm.hour_now_17');
+const N_HOUR_NOW_9 = num('code.firm.hour_now_9');
 
 const T = RULES.game.firm;
 const R = RULES.game.rise;
@@ -54,7 +60,7 @@ async function board() {
 function hire() {
   const x = X('firm');
   if (!x.f.cars.some((c) => !c.driver)) return tell('Every car has its driver.', '');
-  const who = G.x.crew.men.julie.in && !x.f.cars.some((c) => c.driver === 'julie') ? 'julie' : Math.floor(dayNow() / 7) >= T.strangerDriverFromWeek && !x.f.cars.some((c) => c.driver === 'stranger') ? 'stranger' : null;
+  const who = G.x.crew.men.julie.in && !x.f.cars.some((c) => c.driver === 'julie') ? 'julie' : Math.floor(dayNow() / N_DAY_NOW) >= T.strangerDriverFromWeek && !x.f.cars.some((c) => c.driver === 'stranger') ? 'stranger' : null;
   if (!who) return tell('Nobody to put in it yet. A driver comes from his own people, or asks at the counter.', '');
   apply({ what: 'hire', who });
   write(`${DRIVER[who][0].toUpperCase() + DRIVER[who].slice(1)} has the spare car now.`, { how: 'Agreed it' });
@@ -122,7 +128,7 @@ register({
     const t = G.tom,
       x = X('firm');
     if (t.space === 'mickeys') out.push({ k: out.some((o) => o.k === 'T') ? 'G' : 'T', t: 'The board', run: board });
-    if (t.space === 'street' && hyp(t.x, t.z, PLACES.lot.x, PLACES.lot.z) < RULES.game.crime.doorWithinMetres + 3 && hourNow() >= 9 && hourNow() < 17) out.push({ k: 'T', t: 'The used-car lot', run: buyCar });
+    if (t.space === 'street' && hyp(t.x, t.z, PLACES.lot.x, PLACES.lot.z) < RULES.game.crime.doorWithinMetres + N_DOOR_WITHIN_METRES && hourNow() >= N_HOUR_NOW_9 && hourNow() < N_HOUR_NOW_17) out.push({ k: 'T', t: 'The used-car lot', run: buyCar });
     if (t.space === 'harbour' && (G.x.rise ? G.x.rise.rung : 1) >= T.contractFromRung && G.x.fares.learned.contract_lead && x.f.accounts.length < R.accounts.length && P_('susan') && P_('susan').space === 'harbour') out.push({ k: 'T', t: 'Ask about the account', run: account });
   },
   hook: {

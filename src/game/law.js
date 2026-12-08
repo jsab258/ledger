@@ -20,6 +20,39 @@ import { PIECE as LAW } from './pieces/law.js';
 import { PIECE as EYES } from './pieces/eyes.js';
 import { carried, drop, stored } from './crime.js';
 import { sign } from './ledgerx.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_ANG = num('code.law.ang');
+const N_BEAT_HEARD_WITHIN_METRES = num('code.law.beat_heard_within_metres');
+const N_CAR_CHASE = num('code.law.car_chase');
+const N_CHALLENGED_T = num('code.law.challenged_t');
+const N_D_1P25 = num('code.law.d_1p25');
+const N_D_3 = num('code.law.d_3');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_HOUR_NOW_17 = num('code.law.hour_now_17');
+const N_HOUR_NOW_9 = num('code.law.hour_now_9');
+const N_HURT = num('code.law.hurt');
+const N_HYP = num('code.law.hyp');
+const N_IN_VIEW_ARG_1_30 = num('code.law.in_view_arg_1_30');
+const N_IN_VIEW_ARG_1_9 = num('code.law.in_view_arg_1_9');
+const N_LENGTH_4000 = num('code.law.length_4000');
+const N_LENGTH_60 = num('code.law.length_60');
+const N_MAX_ARG_0 = num('code.law.max_arg_0');
+const N_MAX_ARG_1 = num('code.law.max_arg_1');
+const N_METRES_40 = num('code.law.metres_40');
+const N_METRES_99 = num('code.law.metres_99');
+const N_OWED = num('code.law.owed');
+const N_REGARD = num('code.law.regard');
+const N_SFX_SHOUT_ARG_1 = num('code.law.sfx_shout_arg_1');
+const N_SPLICE_ARG_1 = num('code.law.splice_arg_1');
+const N_STAGE = num('code.law.stage');
+const N_STEP_T = num('code.law.step_t');
+const N_STOPPED_T = num('code.law.stopped_t');
+const N_SUB_THE_CONSTABLE_ARG_3 = num('code.law.sub_the_constable_arg_3');
+const N_T = num('code.law.t');
+const N_TELL_ARG_2 = num('code.law.tell_arg_2');
+const N_UNSEEN = num('code.law.unseen');
 
 const T = RULES.game.law;
 const L = LAW.fns;
@@ -56,14 +89,14 @@ function ellisSigns() {
     f = x.ellis,
     t = G.tom;
   if (f.signShown) {
-    if (f.owed && f.owed > f.stage) ellisEvent(f.owed === 3 ? 'witnessed killing' : f.owed === 2 ? 'body' : 'talk'); // the next step, now its sign was seen
+    if (f.owed && f.owed > f.stage) ellisEvent(f.owed === N_OWED ? 'witnessed killing' : f.owed === 2 ? 'body' : 'talk'); // the next step, now its sign was seen
     return;
   }
   if (G.paused || t.inCar) return;
   let shown = null;
   if (f.stage === 1) {
     // her name in the street's talk: somebody near him says it
-    const P = G.named.find((Q) => here(Q, T.signHeardWithinMetres) && !Q.def.police && Q.mind.regard > -0.5);
+    const P = G.named.find((Q) => here(Q, T.signHeardWithinMetres) && !Q.def.police && Q.mind.regard > -N_REGARD);
     if (P) {
       tell('"That detective has been asking about you. Ellis, her name is."', P.def.name);
       shown = 'DS Ellis has been asking the street about him. ' + P.def.name + ' said so.';
@@ -72,13 +105,13 @@ function ellisSigns() {
     tell('"Mr Nowak? DS Ellis would like a word, when it suits. And she will want to see round the office. Tomorrow."', 'PC Ibbotson');
     x.search.noticeT = G.t; // the sign the evening before any search (ER-SEARCHED-01)
     shown = 'An officer at the office door: DS Ellis is investigating, and the office is to be looked at tomorrow.';
-  } else if (f.stage === 3 && t.space === 'street') {
+  } else if (f.stage === N_STAGE && t.space === 'street') {
     tell('A police car at the kerb on Quay Street, the window down. "A man of about thirty, dark coat, from the cab office."', '');
     shown = 'A police car on Quay Street, and his description said aloud. They are looking for him.';
   }
   if (shown) {
     x.ellis = L.ellis(x.ellis, { what: 'sign shown' }, G.t);
-    sign(f.stage === 3 ? 'police' : 'ellis', shown);
+    sign(f.stage === N_STAGE ? 'police' : 'ellis', shown);
   }
 }
 // ---- the nightly beat (2.6.1) and the challenge with three answers (2.6.2, A13) ----
@@ -140,18 +173,18 @@ function beatStep(dt) {
     S.heard = G.played;
     tell(freshLine(BEAT_HEARD, 'The constable. His beat.'), '');
   }
-  if (d > T.beatHeardWithinMetres * 1.5) S.beat.warned = false;
+  if (d > T.beatHeardWithinMetres * N_BEAT_HEARD_WITHIN_METRES) S.beat.warned = false;
   // his boots on the setts: in the mix at their distance, before he is near enough to challenge (2.6.1)
   S.stepT = (S.stepT || 0) - dt;
   if (d < T.beatHeardWithinMetres && P.moving && S.stepT <= 0) {
-    S.stepT = 0.55;
-    if (G.hooks.heard) G.hooks.heard('steps', Math.max(0.05, 0.6 * (1 - d / T.beatHeardWithinMetres)), 'the constable');
+    S.stepT = N_STEP_T;
+    if (G.hooks.heard) G.hooks.heard('steps', Math.max(N_MAX_ARG_0, N_MAX_ARG_1 * (1 - d / T.beatHeardWithinMetres)), 'the constable');
   }
   if (G.t - x.challengedT < T.challengeAgainAfterGameMinutes || G.played - S.heard < T.announcesBeforeChallengeRealSeconds) return;
   const s = sense(P, tomTarget());
   if (!s.see || d > T.challengeWithinMetres) return;
   const items = carried();
-  const cause = { carryingAtNight: !!t.carry || items.some((i) => i.unlawful) || items.length >= 2, running: t.run, bloodied: !!(G.x.crime && G.x.crime.bloody) || t.hurt > 0.5, trespassing: false, weaponShown: !!t.armed };
+  const cause = { carryingAtNight: !!t.carry || items.some((i) => i.unlawful) || items.length >= 2, running: t.run, bloodied: !!(G.x.crime && G.x.crime.bloody) || t.hurt > N_HURT, trespassing: false, weaponShown: !!t.armed };
   const c = L.challenge(cause);
   if (!c.challenges) return;
   x.challengedT = G.t;
@@ -164,8 +197,8 @@ async function challenge(P, cause, items) {
   P.hold = true;
   P.ang = Math.atan2(t.x - P.x, t.z - P.z);
   // he calls out first, always: heard and shown before anything is put to him
-  sub(cause.backAtTheSpot ? '"You. Stop there."' : '"You, there. Hold on a minute."', 'The constable', 'face', 3);
-  if (G.hooks.sfx) G.hooks.sfx('shout', 0.6);
+  sub(cause.backAtTheSpot ? '"You. Stop there."' : '"You, there. Hold on a minute."', 'The constable', 'face', N_SUB_THE_CONSTABLE_ARG_3);
+  if (G.hooks.sfx) G.hooks.sfx('shout', N_SFX_SHOUT_ARG_1);
   await new Promise((res) => after(T.callsOutBeforeHeActsRealSeconds, res));
   const weak = !cause.weaponShown && !cause.bloodied && !items.some((i) => i.unlawful) && !t.carry;
   const bought = x.bought.harker && x.bought.harker.paid;
@@ -205,7 +238,7 @@ function chaseStep(dt) {
     d = hyp(P.x, P.z, t.x, t.z),
     los = seeable && G.env.los(P.x, P.z, t.x, t.z);
   // where sight broke he does not know which way the man went: at that place he checks, a breath, before he runs on
-  if (los && c.unseen > 0.6) c.pause = T.constableLooksAboutRealSeconds;
+  if (los && c.unseen > N_UNSEEN) c.pause = T.constableLooksAboutRealSeconds;
   c.unseen = los ? 0 : c.unseen + dt;
   if (los || c.lx === undefined) (c.lx = t.x), (c.lz = t.z); // the last place the constable saw him: all he knows
   if (c.pause > 0) {
@@ -216,7 +249,7 @@ function chaseStep(dt) {
   } else if (los && (!P.route || c.seconds % 1 < dt))
     // a big man in a greatcoat: he runs hard for a short while, and then he is blown and it shows in his pace
     goToPoint(P, t.x, t.z, c.seconds < T.constableBlownAfterRealSeconds ? T.constableRunsMetresPerSecond : T.constableBlownMetresPerSecond);
-  const r = EYES.fns.chase({ metres: seeable ? d : 99, unseenSeconds: c.unseen, seconds: c.seconds });
+  const r = EYES.fns.chase({ metres: seeable ? d : N_METRES_99, unseenSeconds: c.unseen, seconds: c.seconds });
   if (r.st === 'on') return;
   S.chase = null;
   if (r.st === 'caught') {
@@ -229,7 +262,7 @@ function chaseStep(dt) {
     x.watched.push({ x: Math.round(c.lx), z: Math.round(c.lz), untilT: G.t + RULES.game.foot.constableLooksRoundGameMinutes, why: 'the constable lost him here' });
     tell('No boots behind him now. He has lost him.', '');
     // and he does walk there: to the last place he saw him, to stand and look about for the hour
-    if (!x.spot) x.spot = { x: Math.round(c.lx), z: Math.round(c.lz), e: null, st: 'going', arriveByT: G.t + 30, staysUntilT: null, tape: false, torch: true, seen: true, speed: T.officerToTheSpotMetresPerSecond };
+    if (!x.spot) x.spot = { x: Math.round(c.lx), z: Math.round(c.lz), e: null, st: 'going', arriveByT: G.t + N_T, staysUntilT: null, tape: false, torch: true, seen: true, speed: T.officerToTheSpotMetresPerSecond };
     P.route = null;
     write('Ran from the constable on Quay Street and lost him. He saw a man; whether he saw a face is another thing.', { how: 'Did it' });
     ellisEvent('talk');
@@ -243,11 +276,11 @@ function afterDeed(E, body) {
   if (!E || x.watched.some((w) => w.e === E.id)) return;
   const r = L.afterDeed({ reported: true, body });
   if (!r.officer) return;
-  const untilT = (dayNow() + (hourNow() >= r.watchedUntilHour ? 1 : 0)) * 1440 + r.watchedUntilHour * 60;
+  const untilT = (dayNow() + (hourNow() >= r.watchedUntilHour ? 1 : 0)) * N_GAME_MINUTES_PER_DAY + r.watchedUntilHour * N_GAME_MINUTES_PER_HOUR;
   x.watched.push({ x: E.x, z: E.z, untilT, why: KINDS[E.kind].mine(E), tape: r.tape, e: E.id, tapeSeen: false });
   // one officer: a graver deed, or the first, has him
   if (!x.spot || (r.tape && !x.spot.tape)) x.spot = { x: E.x, z: E.z, e: E.id, st: 'sent', arriveByT: G.t + r.withinGameMinutes, staysUntilT: null, tape: r.tape, torch: r.torchAtNight, seen: false };
-  if (r.ellisNextMorning) x.ellisDue = { t: (dayNow() + 1) * 1440 + T.ellisNextMorningAtHour * 60, what: 'body' };
+  if (r.ellisNextMorning) x.ellisDue = { t: (dayNow() + 1) * N_GAME_MINUTES_PER_DAY + T.ellisNextMorningAtHour * N_GAME_MINUTES_PER_HOUR, what: 'body' };
 }
 function spotStep() {
   const x = X('law'),
@@ -256,23 +289,23 @@ function spotStep() {
     t = G.tom;
   if (!sp || !P || P.dead || S.chase || (G.story.arrest && G.story.arrest.st)) return;
   const d = hyp(P.x, P.z, sp.x, sp.z),
-    tomFar = t.space !== 'street' || hyp(P.x, P.z, t.x, t.z) > 60;
+    tomFar = t.space !== 'street' || hyp(P.x, P.z, t.x, t.z) > N_HYP;
   if (sp.st === 'sent') {
     if (P.gone || P.space !== 'street') Object.assign(P, { override: null, gone: false, space: 'street', awake: true, x: RULES.police.arrivesAtXMetres, z: RULES.police.arrivesAtZMetres });
     P.override = null;
     P.route = null;
     // he is to be there inside the time the rule gives: a walk if that will do it, else at the double
-    sp.speed = Math.min(T.constableRunsMetresPerSecond, Math.max(T.officerToTheSpotMetresPerSecond, (d * 1.25) / Math.max(1, (sp.arriveByT - G.t) / gameMinPerSec())));
+    sp.speed = Math.min(T.constableRunsMetresPerSecond, Math.max(T.officerToTheSpotMetresPerSecond, (d * N_D_1P25) / Math.max(1, (sp.arriveByT - G.t) / gameMinPerSec())));
     goToPoint(P, sp.x, sp.z, sp.speed);
     sp.st = 'going';
     S.beat = null;
     // the log says so when he sets off, not when the deed is reported
     if (G.ev[sp.e]) logLine('An officer is sent to the spot: ' + KINDS[G.ev[sp.e].kind].truth(G.ev[sp.e]), 'police');
   } else if (sp.st === 'going') {
-    if (!P.route && d > 3) goToPoint(P, sp.x, sp.z, sp.speed || T.officerToTheSpotMetresPerSecond);
-    if (d <= 3 || (G.t >= sp.arriveByT && tomFar)) {
+    if (!P.route && d > N_D_3) goToPoint(P, sp.x, sp.z, sp.speed || T.officerToTheSpotMetresPerSecond);
+    if (d <= N_D_3 || (G.t >= sp.arriveByT && tomFar)) {
       // he is there inside the time the rule gives; nobody is put anywhere while he could be seen walking
-      if (d > 3) {
+      if (d > N_D_3) {
         const f = freeSpot(sp.x, sp.z) || [sp.x, sp.z];
         Object.assign(P, { x: f[0], z: f[1] });
       }
@@ -283,7 +316,7 @@ function spotStep() {
   } else if (sp.st === 'there') {
     P.hold = true;
     // he looks about him the whole time he stands there, and round at any step close by
-    P.ang = inView(P, 9) ? Math.atan2(t.x - P.x, t.z - P.z) : P.ang + 0.02;
+    P.ang = inView(P, N_IN_VIEW_ARG_1_9) ? Math.atan2(t.x - P.x, t.z - P.z) : P.ang + N_ANG;
     if (G.t >= sp.staysUntilT) {
       x.spot = null;
       P.hold = false;
@@ -293,10 +326,10 @@ function spotStep() {
     }
   }
   // what he can read of it: the man at the spot, the torch at night, the tape
-  if (!sp.seen && sp.st !== 'sent' && (tomNotices(P) || inView(P, 30)) && hyp(P.x, P.z, t.x, t.z) < T.beatHeardWithinMetres * 1.5) {
+  if (!sp.seen && sp.st !== 'sent' && (tomNotices(P) || inView(P, N_IN_VIEW_ARG_1_30)) && hyp(P.x, P.z, t.x, t.z) < T.beatHeardWithinMetres * N_BEAT_HEARD_WITHIN_METRES) {
     sp.seen = true;
     const where = sp.st === 'there' ? 'standing where it happened' : 'walking down to where it happened';
-    tell(night() && sp.torch ? `A torch, going slowly over the ground. The constable is ${where}.` : `The constable is ${where}, his notebook out.`, '', 7);
+    tell(night() && sp.torch ? `A torch, going slowly over the ground. The constable is ${where}.` : `The constable is ${where}, his notebook out.`, '', N_TELL_ARG_2);
     write(`A constable at the spot (${x.watched.find((w) => w.e === sp.e)?.why.toLowerCase() || 'what was done'}). Somebody rang them. That ground is watched until morning.`, { key: 'spot' + sp.e, how: 'Saw it himself', ev: sp.e });
   }
 }
@@ -310,7 +343,7 @@ function watchedStep() {
   if (!w) return;
   if (w.tape && !w.tapeSeen && G.env.los(tx, tz, w.x, w.z)) {
     w.tapeSeen = true;
-    tell('Blue and white tape across the way, tied off on a drainpipe. Nobody is getting through there today.', '', 7);
+    tell('Blue and white tape across the way, tied off on a drainpipe. Nobody is getting through there today.', '', N_TELL_ARG_2);
     write('Police tape where it happened. A detective comes for that, in the morning.', { key: 'tape' + w.e, how: 'Saw it himself', ev: w.e });
   }
   const P = P_('pc');
@@ -339,7 +372,7 @@ export function patrolSees(x, z) {
 }
 async function trafficStop(why) {
   const x = X('law');
-  if (S.carChase || G.t - x.stoppedT < 30) return;
+  if (S.carChase || G.t - x.stoppedT < N_CAR_CHASE) return;
   x.stoppedT = G.t;
   const i = await scene(() => choose('', 'A blue light in the mirror, and two tones of the horn. The patrol car wants him to pull over.', ['Pull over.', 'Put his foot down.']));
   if (i === 0) {
@@ -368,11 +401,11 @@ function carChaseStep(dt) {
     acc += hyp(c.trail[i][0], c.trail[i][1], c.trail[i - 1][0], c.trail[i - 1][1]);
     back = c.trail[i - 1];
   }
-  if (c.trail.length > 4000) c.trail.splice(0, 2000);
+  if (c.trail.length > N_LENGTH_4000) c.trail.splice(0, N_SPLICE_ARG_1);
   const los = G.env.los(back[0], back[1], tx, tz);
   c.unseen = los ? 0 : c.unseen + dt;
   c.slow = G.tom.inCar && Math.abs(G.car.v) < T.carChaseCaughtBelowMetresPerSecond ? c.slow + dt : 0;
-  let st = EYES.fns.chase({ metres: los ? T.carChaseFollowsMetresBehind : 40, unseenSeconds: c.unseen, seconds: c.seconds, fromBehind: false }).st;
+  let st = EYES.fns.chase({ metres: los ? T.carChaseFollowsMetresBehind : N_METRES_40, unseenSeconds: c.unseen, seconds: c.seconds, fromBehind: false }).st;
   if (c.slow >= T.carChaseCaughtAfterRealSeconds && los) st = 'caught';
   if (st === 'on') return;
   S.carChase = null;
@@ -401,7 +434,7 @@ export function buy(id) {
 function officeSearchStep() {
   const x = X('law');
   const r = L.officeSearch({ stage: x.ellis.stage, noticeT: x.search.noticeT, done: x.search.done, stored: stored() }, G.t);
-  if (!r.may || hourNow() < 9 || hourNow() > 17) return;
+  if (!r.may || hourNow() < N_HOUR_NOW_9 || hourNow() > N_HOUR_NOW_17) return;
   x.search.done = true;
   x.search.found = r.finds;
   act('office_searched', { silent: true, told: ['sheila', 'pauline'] });
@@ -419,7 +452,7 @@ function officeSearchStep() {
 
 register({
   id: 'law',
-  fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -1e9, challenges: [], stops: [], stoppedT: -1e9, manhuntArrest: false, oneCase: false }),
+  fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spot: null, ellisDue: null, deeds: [], edge: false, bought: {}, search: { noticeT: null, done: false, found: [] }, challengedT: -N_CHALLENGED_T, challenges: [], stops: [], stoppedT: -N_STOPPED_T, manhuntArrest: false, oneCase: false }),
   loaded() {
     G.hooks.custody = custody;
     S.beat = S.chase = S.carChase = null;
@@ -474,7 +507,7 @@ register({
 // every seen crime counts toward a street on edge; a reported one brings an officer to its spot
 on('act.crime', (E) => {
   X('law').deeds.push({ street: /Quay Street/.test(E.zone) ? 'Quay Street' : E.zone, seen: (E.wit || []).length > 0 || (E.party || []).length > 0, t: G.t, e: E.id });
-  if (X('law').deeds.length > 60) X('law').deeds.shift();
+  if (X('law').deeds.length > N_LENGTH_60) X('law').deeds.shift();
 });
 // a deed is reported when a walk to the phone box ends: an officer to the spot; a killing somebody saw moves DS Ellis
 on('walks.told', ({ e, aftermath }) => {
@@ -499,7 +532,7 @@ on('crime.holdup', ({ e, r }) => {
     afterDeed(E, false);
     ellisEvent('detective crime reported');
     // a robbery with a witness at face distance: a statement next morning, twelve hours if he is taken for it
-    G.story.arrest = G.story.arrest || { e, violent: true, offence: 'robbery', due: (dayNow() + 1) * 1440 + T.robberyStatementNextDayAtHour * 60, by: [] };
+    G.story.arrest = G.story.arrest || { e, violent: true, offence: 'robbery', due: (dayNow() + 1) * N_GAME_MINUTES_PER_DAY + T.robberyStatementNextDayAtHour * N_GAME_MINUTES_PER_HOUR, by: [] };
   }
 });
 on('cars.reckless', ({ why, x, z }) => {

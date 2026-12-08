@@ -22,6 +22,24 @@ import { nightly } from './police.js';
 import { ellisClock, arrestNow } from './police.js';
 import { RULES } from './rules.js';
 import { gameHotspots, gameBeatFor, gameMatters, freshLine, sameKeyAsOne } from './game/index.js';
+import { num } from './game/data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_BUBBLE_ARG_2_3 = num('code.top.scenes.bubble_arg_2_3');
+const N_BUBBLE_ARG_2_4 = num('code.top.scenes.bubble_arg_2_4');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_REAL_SECONDS = num('code.top.scenes.real_seconds');
+const N_S = num('code.top.scenes.s');
+const N_SUB_ARG_3_3P5 = num('code.top.scenes.sub_arg_3_3p5');
+const N_SUB_ARG_3_4 = num('code.top.scenes.sub_arg_3_4');
+const N_SUB_ARG_3_5 = num('code.top.scenes.sub_arg_3_5');
+const N_SUB_ARG_3_6 = num('code.top.scenes.sub_arg_3_6');
+const N_SUB_ARG_3_8 = num('code.top.scenes.sub_arg_3_8');
+const N_SUB_FACE_ARG_3 = num('code.top.scenes.sub_face_arg_3');
+const N_SUB_OVERHEARD_ARG_3 = num('code.top.scenes.sub_overheard_arg_3');
+const N_SUB_SAVED_ARG_3 = num('code.top.scenes.sub_saved_arg_3');
+const N_TOM_AT_ARG_0 = num('code.top.scenes.tom_at_arg_0');
+const N_TOM_AT_ARG_1 = num('code.top.scenes.tom_at_arg_1');
 const STORY = RULES.story;
 const LAD = RULES.ladder;
 
@@ -304,7 +322,7 @@ const ask15 = () =>
     );
     if (i === 0) {
       startJob(2);
-      send(P_('wayne'), 'ritaside', 'smoke', G.t + 60 * STORY.wayneStaysOutGameHours);
+      send(P_('wayne'), 'ritaside', 'smoke', G.t + N_GAME_MINUTES_PER_HOUR * STORY.wayneStaysOutGameHours);
       await say(
         'ron',
         'After ten. Same rules. Rita works late with her light on, mind. That window sees the whole corner.',
@@ -352,7 +370,7 @@ const ask2 = () =>
     if (i === 0) {
       fl().ask2 = 'yes';
       act('job_yes', { silent: true, told: [via] });
-      send(P_('dennis'), 'scrap', 'work', G.t + 60 * STORY.dennisAtTheYardGameHours);
+      send(P_('dennis'), 'scrap', 'work', G.t + N_GAME_MINUTES_PER_HOUR * STORY.dennisAtTheYardGameHours);
       await say(
         via,
         via === 'ron'
@@ -684,7 +702,7 @@ export async function endWeek(choice) {
       : 'By Saturday dinner time the whole of Quay Street knows what you said in that back room.',
   );
   st.endT = Math.round(G.t);
-  advanceTo(G.t + STORY.afterTheChoiceGameHours * 60);
+  advanceTo(G.t + STORY.afterTheChoiceGameHours * N_GAME_MINUTES_PER_HOUR);
   nightly(day());
   if (G.hooks.save) G.hooks.save();
   if (G.hooks.end) G.hooks.end();
@@ -752,7 +770,7 @@ function ronEyes(dry) {
   const led = G.ledger.acts;
   for (let i = G.events.length - 1; i >= 0 && out.length < 2; i--) {
     const E = G.events[i];
-    if (G.t - E.t > 1440 * STORY.saysToFaceWithinGameDays || KINDS[E.kind].noself) continue;
+    if (G.t - E.t > N_GAME_MINUTES_PER_DAY * STORY.saysToFaceWithinGameDays || KINDS[E.kind].noself) continue;
     const a = led.find((x) => x.e === E.id);
     for (const id of E.wit) {
       const W = G.people[id];
@@ -1340,7 +1358,7 @@ function mattersFor(P) {
             send(P, 'laundrygate', 'idle', G.t + STORY.juneWaitsGameMinutes);
             sub("I'll be outside Regent House in a few minutes. Bring the car round.", tomName(P));
             after(STORY.juneFareOfferedAfterRealSeconds, () =>
-              fareOffer({ from: 'Regent House', sx: s[0], sz: s[1] + 14, dest: 'station', who: 'june' }),
+              fareOffer({ from: 'Regent House', sx: s[0], sz: s[1] + N_S, dest: 'station', who: 'june' }),
             );
           },
         },
@@ -1405,7 +1423,7 @@ function fightOver() {
 async function teaSit() {
   if (!pay(REST.teaAtTheCaffPence, true)) return sub("You haven't twenty pence.", '', 'over');
   const here = G.named.filter((p) => p.space === 'caff' && !p.gone);
-  sub(`${tomName(P_('grace'))} puts a mug down in front of you. You sit, and listen.`, '', 'over', 3.5);
+  sub(`${tomName(P_('grace'))} puts a mug down in front of you. You sit, and listen.`, '', 'over', N_SUB_ARG_3_3P5);
   await pausedWhile('tea at the caff', async () => {
     await fade(true);
     advanceTo(G.t + REST.teaAtTheCaffGameMinutes, false);
@@ -1418,7 +1436,7 @@ async function teaSit() {
     ),
   );
   if (talkers.length >= 2) {
-    sub(`${tomName(talkers[0])} and ${tomName(talkers[1])} stop talking when you look up.`, '', 'over', 5);
+    sub(`${tomName(talkers[0])} and ${tomName(talkers[1])} stop talking when you look up.`, '', 'over', N_SUB_ARG_3_5);
     note(
       `${tomName(talkers[0])} and ${tomName(talkers[1])} had their heads together at Rinaldi's and stopped when Tom looked up.`,
       'talking',
@@ -1439,7 +1457,7 @@ function paper() {
 }
 function overhear(force) {
   const o = pick(OVERHEARD.filter((x) => (force ? x.n : true)));
-  sub(o.s, 'overheard', 'over', 5);
+  sub(o.s, 'overheard', 'over', N_SUB_OVERHEARD_ARG_3);
   if (o.n) note(o.n, 'rival', 'ov:' + o.k, { how: 'Overheard it' });
   overCool = rnd(STORY.overheardEveryRealSecondsAtLeast, STORY.overheardEveryRealSecondsAtMost);
 }
@@ -1461,7 +1479,7 @@ export function hotspots() {
         t: 'Take the dark coat from its hook',
         run: () => {
           t.hasCoat = true;
-          sub("Mickey's dark coat, off its hook. C puts it on.", '', 'over', 4);
+          sub("Mickey's dark coat, off its hook. C puts it on.", '', 'over', N_SUB_ARG_3_4);
         },
       });
     if (at(INSIDE.photograph))
@@ -1473,7 +1491,7 @@ export function hotspots() {
             "Michael Suddaby. A cap, a trawler's bow behind him, a look that gives nothing away.",
             '',
             'over',
-            5,
+            N_SUB_ARG_3_5,
           ),
       });
     if (at(INSIDE.backDoor) && !endReady())
@@ -1575,8 +1593,8 @@ function comebacks() {
   heardCall(best);
   best.mind.look = STORY.looksAfterSayingRealSeconds;
   best.alert = { x: t.x, z: t.z, t: STORY.alertAfterSayingRealSeconds };
-  sub(line, tomName(best), 'face', 6.5);
-  bubble(best, '“…”', 4);
+  sub(line, tomName(best), 'face', N_SUB_FACE_ARG_3);
+  bubble(best, '“…”', N_BUBBLE_ARG_2_4);
   sayCool = G.t + STORY.saysToFaceEveryGameMinutes;
   if (G.hooks.sfx) G.hooks.sfx('face');
   logLine(`${best.def.name} said it to his face: ${line}`, 'face');
@@ -1613,7 +1631,7 @@ function marks() {
         hyp(P.x, P.z, t.x, t.z) > STORY.hailsWithinMetres
       )
         continue;
-      const now = worldClock().realSeconds * 1000; // L5: the world's own clock, never the machine's (the rest goes into the save with him)
+      const now = worldClock().realSeconds * N_REAL_SECONDS; // L5: the world's own clock, never the machine's (the rest goes into the save with him)
       if ((P.hailAt || 0) > now) continue;
       P.hailAt = now + STORY.hailsAgainAfterRealMilliseconds;
       P.mind.look = Math.max(P.mind.look || 0, STORY.looksAfterHailingRealSeconds);
@@ -1621,7 +1639,7 @@ function marks() {
         P.react = 'point';
         P.reactT = STORY.pointShowsRealSeconds;
       }
-      sub(HAIL[id][(d + (P.hailN = (P.hailN || 0) + 1)) % HAIL[id].length], tomName(P), '', 4);
+      sub(HAIL[id][(d + (P.hailN = (P.hailN || 0) + 1)) % HAIL[id].length], tomName(P), '', N_SUB_ARG_3_4);
     }
   if (endReady() && !G.story.ended) {
     const S = P_('sheila');
@@ -1693,12 +1711,12 @@ function proximity() {
   if (
     !f.adaSaw &&
     t.space === 'street' &&
-    tomAt(-6.5, 32, STORY.adaSeesWithinMetres) &&
+    tomAt(-N_TOM_AT_ARG_0, N_TOM_AT_ARG_1, STORY.adaSeesWithinMetres) &&
     P_('ada').atWindow &&
     nightF() < STORY.adaSpeaksBelowNight
   ) {
     f.adaSaw = 1;
-    sub("You'll be the Suddaby nephew. You've his walk.", 'A voice from the window above', 'face', 6);
+    sub("You'll be the Suddaby nephew. You've his walk.", 'A voice from the window above', 'face', N_SUB_ARG_3_6);
     note("An old woman sits at the window opposite Mickey's. She knew Tom by his walk.", 'note', 'adawin', {
       who: 'ada',
     });
@@ -1709,7 +1727,7 @@ function proximity() {
     hour() < STORY.adaInvitesUntilHour &&
     !f.teaInvited &&
     t.space === 'street' &&
-    tomAt(-6.5, 32, STORY.adaInvitesWithinMetres) &&
+    tomAt(-N_TOM_AT_ARG_0, N_TOM_AT_ARG_1, STORY.adaInvitesWithinMetres) &&
     P_('ada').atWindow
   )
     return adaInvite();
@@ -1737,7 +1755,7 @@ function ambient(dt) {
         bubble(
           P,
           freshLine(P.keeper ? P.def.bark : nightF() > STORY.nightVoicesAboveNight ? BARKS.night : BARKS.day, 'Aye.'),
-          3,
+          N_BUBBLE_ARG_2_3,
         );
         barkCool = rnd(STORY.barksEveryRealSecondsAtLeast, STORY.barksEveryRealSecondsAtMost);
         break;
@@ -1772,7 +1790,7 @@ function lads(dt) {
       fl().ask1 === 'no' ||
       fl().ask2 === 'no';
   if (ladT === 0) {
-    bubble(near[0], freshLine(BARKS.lads, 'Oi.'), 4);
+    bubble(near[0], freshLine(BARKS.lads, 'Oi.'), N_BUBBLE_ARG_2_4);
     near.forEach((p) => {
       p.alert = { x: t.x, z: t.z, t: STORY.ladsAlertRealSeconds };
     });
@@ -1820,7 +1838,7 @@ export function clock() {
     P_('ada').mind.regard = clamp(P_('ada').mind.regard - STORY.adaRegardLostForTheSnub, -1, 1);
   }
   // "Friday, by six": the rent is late from six on Friday evening, as Mrs Rennison says
-  const rentLateFrom = MONEY.rentDueDayIndex * 1440 + MONEY.rentLateFromHour * 60;
+  const rentLateFrom = MONEY.rentDueDayIndex * N_GAME_MINUTES_PER_DAY + MONEY.rentLateFromHour * N_GAME_MINUTES_PER_HOUR;
   if (G.t >= rentLateFrom && !f.rent && !f.rentLate) {
     f.rentLate = 1;
     seed('rent_late', ['sylvia']);
@@ -1839,7 +1857,7 @@ export function clock() {
       'Word from over the road: Ada says you are to come for your tea at seven. She says she does not ask twice.',
       'Passed along the street',
       'face',
-      8,
+      N_SUB_ARG_3_8,
     );
     note("Ada, at the window opposite Mickey's, wants Tom for tea at seven on Wednesday.", 'note', 'adatea', {
       who: 'ada',
@@ -1905,7 +1923,7 @@ export function storyStep(dt) {
     !fl().act1Done &&
     !G.paused
   ) {
-    sub('You never went in. Sheila locked the door and went home. That is an answer as well.', '', 'over', 6);
+    sub('You never went in. Sheila locked the door and went home. That is an answer as well.', '', 'over', N_SUB_ARG_3_6);
     endWeek('silent');
   }
 }
@@ -1915,12 +1933,12 @@ async function collapse() {
     await fade(true, 'You are dead on your feet.\nYou get as far as your bed.');
     if (t.inCar) t.inCar = false;
     if (G.hooks.enterRoom) G.hooks.enterRoom('flat', true); // his bed is in the flat over the office (the one-shot)
-    advanceTo(day() * 1440 + REST.wakesAfterCollapseAtHour * 60);
+    advanceTo(day() * N_GAME_MINUTES_PER_DAY + REST.wakesAfterCollapseAtHour * N_GAME_MINUTES_PER_HOUR);
     t.hurt = Math.max(0, t.hurt - REST.collapseHealsHurtBy);
     await fade(false);
   });
   if (G.hooks.save) G.hooks.save();
-  sub('Saved.', '', 'over', 3);
+  sub('Saved.', '', 'over', N_SUB_SAVED_ARG_3);
 }
 export function initStory() {
   Object.assign(G.hooks, {

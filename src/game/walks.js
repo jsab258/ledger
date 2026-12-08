@@ -18,6 +18,21 @@ import { ROOMS, SPOTS, freeSpot } from '../map.js';
 import { RULES } from '../rules.js';
 import { PIECE as EYES } from './pieces/eyes.js';
 import { PIECE as LAW } from './pieces/law.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_ARRIVES_WITHIN_METRES = num('code.walks.arrives_within_metres');
+const N_CLAMP_ARG_2 = num('code.walks.clamp_arg_2');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_HURRY = num('code.walks.hurry');
+const N_HYP = num('code.walks.hyp');
+const N_IN_VIEW_ARG_1_40 = num('code.walks.in_view_arg_1_40');
+const N_IN_VIEW_ARG_1_45 = num('code.walks.in_view_arg_1_45');
+const N_LENGTH = num('code.walks.length');
+const N_METRES_PER_SECOND = num('code.walks.metres_per_second');
+const N_NERVE = num('code.walks.nerve');
+const N_TELL_ARG_2_5 = num('code.walks.tell_arg_2_5');
+const N_TELL_ARG_2_7 = num('code.walks.tell_arg_2_7');
 
 const W = RULES.game.foot.walk;
 const PHONE = () => SPOTS.phone;
@@ -39,8 +54,8 @@ function statementMade(E, id) {
     violent = KINDS[E.kind].crime >= RULES.police.violentFromCrimeLevel;
   E.stmt = E.stmt || [];
   if (!E.stmt.includes(id)) E.stmt.push(id);
-  let due = Math.floor(G.t / 1440) * 1440 + W.officerComesNextAtHour * 60;
-  while (due < G.t + W.officerComesAtLeastGameHoursAfter * 60) due += 1440;
+  let due = Math.floor(G.t / N_GAME_MINUTES_PER_DAY) * N_GAME_MINUTES_PER_DAY + W.officerComesNextAtHour * N_GAME_MINUTES_PER_HOUR;
+  while (due < G.t + W.officerComesAtLeastGameHoursAfter * N_GAME_MINUTES_PER_HOUR) due += N_GAME_MINUTES_PER_DAY;
   const a = st.arrest;
   if (a && !a.st) {
     const worse = !a.e || !G.ev[a.e] || KINDS[E.kind].crime > KINDS[G.ev[a.e].kind].crime;
@@ -58,7 +73,7 @@ function plan(E, ids, atT) {
   const sure = (id) => (G.people[id].mind.by[E.id] || {}).sure || 0;
   ids = ids.filter((id) => !x.walks.some((w) => w.who === id && w.e === E.id)).sort((a, b) => sure(b) - sure(a)).slice(0, W.walkersAtMostADeed);
   ids.forEach((who, i) => x.walks.push({ n: x.n++, who, e: E.id, st: 'means', atT: atT + i * W.nextWitnessAfterGameMinutes, asked: false }));
-  if (x.walks.length > 60) x.walks.splice(0, x.walks.length - 60);
+  if (x.walks.length > N_LENGTH) x.walks.splice(0, x.walks.length - N_LENGTH);
   return ids;
 }
 // Somebody who found what was left (game/traces.js), or whom the real town's own rules send over the week's damage.
@@ -84,7 +99,7 @@ function setOff(w) {
     Object.assign(P, { space: 'street', gone: false, awake: true, atWindow: false, x: f[0], z: f[1], override: null });
   }
   const ph = PHONE(),
-    seen = tomNotices(P) || inView(P, 40);
+    seen = tomNotices(P) || inView(P, N_IN_VIEW_ARG_1_40);
   const r = EYES.fns.walk({ metres: hyp(P.x, P.z, ph[0], ph[1]), inHisSight: seen, onEdge: !!(G.x.law && G.x.law.edge) });
   Object.assign(w, { st: 'going', startedPlayed: G.played, startedT: G.t, standsUntil: G.played + r.standsFirstSeconds, dueT: G.t + r.lastsSeconds * gameMinPerSec(), moving: false, seenGoing: false, inSight: seen });
   P.route = null;
@@ -96,7 +111,7 @@ function seenGoing(w, P) {
   if (w.seenGoing || !(tomNotices(P) || inView(P))) return;
   w.seenGoing = true;
   const E = G.ev[w.e];
-  tell(w.moving ? `${tomName(P)} is walking fast up Quay Street and not looking round. The phone box is that way.` : `${tomName(P)} has stopped dead, looking straight at him. Then at the phone box up the street.`, '', 7);
+  tell(w.moving ? `${tomName(P)} is walking fast up Quay Street and not looking round. The phone box is that way.` : `${tomName(P)} has stopped dead, looking straight at him. Then at the phone box up the street.`, '', N_TELL_ARG_2_7);
   write(`${tomName(P)} ${w.aftermath ? 'found it' : 'saw it'} (${KINDS[E.kind].mine(E).toLowerCase()}) and set off for the phone box. Until that call is made, nothing is on record.`, { key: 'walk' + w.n, who: P.id, how: 'Saw it himself', ev: E.id });
 }
 function told(w) {
@@ -122,8 +137,8 @@ async function reach(w) {
   const was = { route: P.route, hold: P.hold };
   P.route = null;
   P.hold = true;
-  const s = { regard: P.mind.regard, nerve: P.def.nerve == null ? 0.5 : P.def.nerve, venal: P.def.venal || 0, upright: !!P.def.upright, crime: k.crime, damage: !!k.damage, askedBefore: w.asked, pocketPence: G.money.clean + G.money.dirty };
-  const price = W.payPenceByCrime[clamp(k.crime, 1, 3)];
+  const s = { regard: P.mind.regard, nerve: P.def.nerve == null ? N_NERVE : P.def.nerve, venal: P.def.venal || 0, upright: !!P.def.upright, crime: k.crime, damage: !!k.damage, askedBefore: w.asked, pocketPence: G.money.clean + G.money.dirty };
+  const price = W.payPenceByCrime[clamp(k.crime, 1, N_CLAMP_ARG_2)];
   const opts = [['talk round', `Talk ${name} round.`]];
   if (price) opts.push(['pay', `Put ${quid(price)} in ${name}'s hand.`]);
   opts.push(['threaten', 'Say what happens to people who talk.']);
@@ -156,7 +171,7 @@ async function reach(w) {
     write(`Stopped ${name} on the way to the phone box (${choice === 'pay' ? 'money' : choice === 'threaten' ? 'a threat' : choice === 'put it right' ? 'paid for the mending' : 'talked round'}). No call was made. ${r.streetStillTalks ? 'The street will still hear of it.' : ''}`, { key: 'walkstop' + w.n, who: P.id, how: 'Did it', ev: E.id });
     emit('walks.stopped', { who: P.id, e: E.id, how: choice, aftermath: !!w.aftermath });
   } else {
-    if (r.sooner) P.hurry = 1.5;
+    if (r.sooner) P.hurry = N_HURRY;
     P.hold = was.hold;
     w.moving = false; // she picks her way up again
     if (r.sooner) w.standsUntil = G.played;
@@ -169,8 +184,8 @@ register({
   loaded() {
     G.hooks.morningWalk = (E, ids) => {
       E.stmt = [];
-      const d = Math.floor(G.t / 1440) * 1440 + W.morningWalkAtHour * 60;
-      plan(E, ids, d > G.t ? d : d + 1440);
+      const d = Math.floor(G.t / N_GAME_MINUTES_PER_DAY) * N_GAME_MINUTES_PER_DAY + W.morningWalkAtHour * N_GAME_MINUTES_PER_HOUR;
+      plan(E, ids, d > G.t ? d : d + N_GAME_MINUTES_PER_DAY);
     };
     G.hooks.walkBeat = (P) => {
       const w = walkOf(P);
@@ -194,20 +209,20 @@ register({
       }
       seenGoing(w, P);
       const d = hyp(P.x, P.z, ph[0], ph[1]);
-      const far = G.tom.space !== 'street' || hyp(P.x, P.z, G.tom.x, G.tom.z) > 45;
+      const far = G.tom.space !== 'street' || hyp(P.x, P.z, G.tom.x, G.tom.z) > N_HYP;
       if (w.st === 'going') {
-        if (G.played >= w.standsUntil && (!w.moving || (!P.route && d > W.arrivesWithinMetres * 2.5))) {
+        if (G.played >= w.standsUntil && (!w.moving || (!P.route && d > W.arrivesWithinMetres * N_ARRIVES_WITHIN_METRES))) {
           w.moving = true;
-          goToPoint(P, ph[0], ph[1], W.metresPerSecond * (P.hurry > 1 ? 1.4 : 1));
+          goToPoint(P, ph[0], ph[1], W.metresPerSecond * (P.hurry > 1 ? N_METRES_PER_SECOND : 1));
         }
-        if (d <= W.arrivesWithinMetres || (G.t >= w.dueT + W.overdueGameMinutes && (d <= W.arrivesWithinMetres * 2.5 || !inView(P, 45))) || (far && G.t >= w.dueT)) {
-          if (d > W.arrivesWithinMetres * 2.5) Object.assign(P, { x: ph[0], z: ph[1] });
+        if (d <= W.arrivesWithinMetres || (G.t >= w.dueT + W.overdueGameMinutes && (d <= W.arrivesWithinMetres * N_ARRIVES_WITHIN_METRES || !inView(P, N_IN_VIEW_ARG_1_45))) || (far && G.t >= w.dueT)) {
+          if (d > W.arrivesWithinMetres * N_ARRIVES_WITHIN_METRES) Object.assign(P, { x: ph[0], z: ph[1] });
           w.st = 'calling';
           w.callUntilT = Math.max(G.t, w.dueT - W.phoneCallRealSeconds * gameMinPerSec()) + W.phoneCallRealSeconds * gameMinPerSec();
           P.route = null;
           P.hold = true;
           P.ang = ph[2] || 0;
-          if (tomNotices(P) || inView(P)) tell(`${tomName(P)} is in the phone box, the door pulled to.`, '', 5);
+          if (tomNotices(P) || inView(P)) tell(`${tomName(P)} is in the phone box, the door pulled to.`, '', N_TELL_ARG_2_5);
         }
       } else if (w.st === 'calling' && G.t >= w.callUntilT) told(w);
     }

@@ -9,6 +9,13 @@ import { los, zoneAt } from './map.js';
 import { lightAt, bake } from './light.js';
 import { RULES } from './rules.js';
 import { clock, tickOfMinute, STEP_SECONDS } from './game/time.js';
+import { num } from './game/data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_ABS = num('code.top.clock.abs');
+const N_FLOOR_ARG_0 = num('code.top.clock.floor_arg_0');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_MIN_ARG_1 = num('code.top.clock.min_arg_1');
+const N_N = num('code.top.clock.n');
 
 const WX = RULES.weather,
   TICK = RULES.ticking;
@@ -55,7 +62,7 @@ export function simStep(dt) {
   // L5: the game minute is the stepped clock's own, never a sum kept beside it. A step of dt real seconds
   // is that many whole clock ticks (one, in the fixed step).
   const c = clock();
-  if (Math.abs(c.gameMinutes - G.t) > 1e-6) c.set(tickOfMinute(G.t)); // the minute was set (a new week, a load): the clock follows it
+  if (Math.abs(c.gameMinutes - G.t) > N_ABS) c.set(tickOfMinute(G.t)); // the minute was set (a new week, a load): the clock follows it
   for (let i = Math.max(1, Math.round(dt / STEP_SECONDS)); i > 0; i--) c.step();
   const dm = c.gameMinutes - G.t;
   G.t = c.gameMinutes;
@@ -75,7 +82,7 @@ export function simStep(dt) {
 }
 // How many whole marks of `every` game minutes the clock passed in its last dm minutes.
 function crossed(now, dm, every) {
-  return Math.floor(now / every + 1e-9) - Math.floor((now - dm) / every + 1e-9);
+  return Math.floor(now / every + N_FLOOR_ARG_0) - Math.floor((now - dm) / every + N_FLOOR_ARG_0);
 }
 // Skip a stretch of time with nobody watching Tom (sleeping, custody): routines and gossip still run.
 export function skipTo(tEnd, hidden = true) {
@@ -85,8 +92,8 @@ export function skipTo(tEnd, hidden = true) {
   HIDING.depth++;
   let guard = 0;
   try {
-    while (G.t < tEnd && guard++ < 20000)
-      simStep(Math.min(TICK.longestSkipStepRealSeconds, ((tEnd - G.t) * SECS_PER_HOUR) / 60 + 0.01));
+    while (G.t < tEnd && guard++ < N_N)
+      simStep(Math.min(TICK.longestSkipStepRealSeconds, ((tEnd - G.t) * SECS_PER_HOUR) / N_GAME_MINUTES_PER_HOUR + N_MIN_ARG_1));
   } finally {
     HIDING.depth--;
     t.space = sp;

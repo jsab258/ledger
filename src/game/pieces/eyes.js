@@ -3,6 +3,18 @@
 // passes test/cases/eyes.json. The real town code holds the canonical perception (its rows pass in the browser
 // copy); this piece holds the parts of being seen that are new in the design and not yet behind the town's door.
 import { TUNE as T } from '../tune/foot.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_CRIME = num('code.pieces.eyes.crime');
+const N_FORCED_CUPBOARD = num('code.pieces.eyes.forced_cupboard');
+const N_GLANCE = num('code.pieces.eyes.glance');
+const N_M = num('code.pieces.eyes.m');
+const N_MIN_ARG_0 = num('code.pieces.eyes.min_arg_0');
+const N_ROUND_100 = num('code.pieces.eyes.round_100');
+const N_ROUND_1000 = num('code.pieces.eyes.round_1000');
+const N_RUNG_3 = num('code.pieces.eyes.rung_3');
+const N_RUNG_4 = num('code.pieces.eyes.rung_4');
+const N_RUNG_5 = num('code.pieces.eyes.rung_5');
 
 const RUNGS = ['nothing', 'someone', 'a shape', 'a mark', 'a face', 'recognised'];
 // What a watcher catches of him. s: { metres, light (0..1), knowsHim, lineOfSight, still, inDoorway, backTurned,
@@ -14,14 +26,14 @@ function caught(s) {
   const reach = (m) => m * light; // light scales how far each rung is caught (DESIGN 2)
   let rung = 0;
   if (s.metres <= reach(T.shapeAtMetres)) rung = 2;
-  if (s.metres <= reach(T.markAtMetres) && (s.coat || s.marked || s.scarfAndHat || s.carrying)) rung = 3;
-  if (s.metres <= reach(T.faceAtMetres) && !s.backTurned && !s.scarfAndHat) rung = 4;
-  if (s.knowsHim && s.metres <= reach(T.recognisedAtMetres) && !s.backTurned && !s.scarfAndHat && rung >= 2) rung = 5;
+  if (s.metres <= reach(T.markAtMetres) && (s.coat || s.marked || s.scarfAndHat || s.carrying)) rung = N_RUNG_3;
+  if (s.metres <= reach(T.faceAtMetres) && !s.backTurned && !s.scarfAndHat) rung = N_RUNG_4;
+  if (s.knowsHim && s.metres <= reach(T.recognisedAtMetres) && !s.backTurned && !s.scarfAndHat && rung >= 2) rung = N_RUNG_5;
   if (s.inDoorway && s.still && !s.torchOn && s.metres > T.stillShapeOnlyBeyondMetres) rung = Math.min(rung, 2);
   // a second coat breaks the mark rung for anybody who saw the first (ER-COAT-01)
-  if (s.sawOldCoat && s.newCoatSince && rung === 3) rung = 2;
+  if (s.sawOldCoat && s.newCoatSince && rung === N_RUNG_3) rung = 2;
   const glance = T.glanceRealSeconds * ((s.peopleNear || 0) >= T.amongPeopleAtLeast ? T.amongPeopleGlanceTimes : 1) / (s.running ? T.runningNoticedTimesFaster : 1);
-  return { rung, what: RUNGS[rung], glanceSeconds: rung ? Math.round(glance * 1000) / 1000 : null };
+  return { rung, what: RUNGS[rung], glanceSeconds: rung ? Math.round(glance * N_GLANCE) / N_ROUND_1000 : null };
 }
 // How far a noise carries: the act, the hour, the rain.
 function reach(act, hour, rain, slow) {
@@ -29,7 +41,7 @@ function reach(act, hour, rain, slow) {
   let m = act === 'footstep' ? (night ? T.nightFootstepMetres : 0) : (T.reachMetres[act] || 0) * (night ? T.nightReachTimes : 1);
   if (act === 'footstep' && slow) m *= T.slowWalkHalvesFootsteps;
   if (rain) m *= T.rainReachTimes;
-  return Math.round(m * 100) / 100;
+  return Math.round(m * N_M) / N_ROUND_100;
 }
 const hears = (metres, act, hour, rain) => metres <= reach(act, hour, rain);
 // The horn (A32): everyone inside its reach hears it; a waiting fare inside 15 m comes out within 10 s.
@@ -37,7 +49,7 @@ const horn = (s) => ({ heardBy: s.listeners.filter((l) => l.metres <= reach('hor
 // A thrown stone or a rattled bin (A23): a watcher inside the reach turns to it and remembers a noise.
 const drawn = (metres, what, hour, rain) => (hears(metres, what, hour, rain) ? { turns: true, forSeconds: T.noiseHoldsAWatcherRealSeconds } : { turns: false, forSeconds: 0 });
 // Street manners (A10): each gesture is an act, answered within a second.
-const MANNERS = { nod: { rung: 0, answer: 'a nod back' }, greeting: { rung: 0, answer: 'a word back' }, 'hard look': { rung: 1, answer: 'looks away or holds it' }, shove: { rung: 4, answer: 'steps back or squares up' }, oi: { rung: 0, answer: 'stops and turns', stopsSeconds: T.oiStopsAWalkerRealSeconds } };
+const MANNERS = { nod: { rung: 0, answer: 'a nod back' }, greeting: { rung: 0, answer: 'a word back' }, 'hard look': { rung: 1, answer: 'looks away or holds it' }, shove: { rung: N_RUNG_4, answer: 'steps back or squares up' }, oi: { rung: 0, answer: 'stops and turns', stopsSeconds: T.oiStopsAWalkerRealSeconds } };
 const manner = (g) => (MANNERS[g] ? Object.assign({  }, MANNERS[g]) : null);
 // Tails (A2). state: { doubt: 0|1, ended: null }. ev: { rung (what the target caught on a look back), arrived, stopped, cabBehindTimes }
 function tail(state, ev) {
@@ -45,8 +57,8 @@ function tail(state, ev) {
   if (s.ended) return s;
   if (ev.stopped) return Object.assign(s, { ended: 'he stopped' });
   if (ev.arrived) return Object.assign(s, { ended: 'arrived', learned: ev.arrived });
-  const mark = ev.rung === 3 || (ev.cabBehindTimes || 0) >= T.cabBehindTwiceIsADoubt;
-  if (ev.rung >= 4) return s.doubt ? Object.assign(s, { ended: 'made' }) : Object.assign(s, { doubt: 1, sign: 'a look back held' }); // the doubt always comes first (ER-TAIL-02)
+  const mark = ev.rung === N_RUNG_3 || (ev.cabBehindTimes || 0) >= T.cabBehindTwiceIsADoubt;
+  if (ev.rung >= N_RUNG_4) return s.doubt ? Object.assign(s, { ended: 'made' }) : Object.assign(s, { doubt: 1, sign: 'a look back held' }); // the doubt always comes first (ER-TAIL-02)
   if (mark) return Object.assign(s, { doubt: 1, sign: 'a change of pace' });
   return s; // a shape is nothing; losing sight is not failing (ER-TAIL-01)
 }
@@ -61,7 +73,7 @@ function chase(s) {
 // Vaulting (A26): set places only, under 1.2 m, running.
 const vault = (s) => (s.setPlace && s.heightMetres < T.vaultUnderMetres && s.running ? { vaults: true, seconds: s.pursuer ? T.pursuerVaultTakesRealSeconds : T.vaultTakesRealSeconds } : { vaults: false, seconds: 0 });
 // Searching (A4, A33): time by container, doubled in the dark without a torch; the noise by container.
-const search = (container, s = {}) => ({ seconds: (T.searchRealSeconds[container] || T.searchRealSeconds.desk) * (s.dark && !s.torch ? T.searchInTheDarkTimes : 1), noiseMetres: s.forced ? T.reachMetres.forcedCupboard * (s.night ? 1 : 0.5) : T.reachMetres.drawer, beamSeenFromStreet: !!(s.torch && s.window) });
+const search = (container, s = {}) => ({ seconds: (T.searchRealSeconds[container] || T.searchRealSeconds.desk) * (s.dark && !s.torch ? T.searchInTheDarkTimes : 1), noiseMetres: s.forced ? T.reachMetres.forcedCupboard * (s.night ? 1 : N_FORCED_CUPBOARD) : T.reachMetres.drawer, beamSeenFromStreet: !!(s.torch && s.window) });
 // Lifting from a pocket (A34): fixed limits, never a roll.
 function lift(s) {
   const felt = s.attentive || s.light > T.liftGoodLightAbove || s.peopleNear < T.liftCrowdAtLeast;
@@ -110,8 +122,8 @@ function reached(choice, s) {
     return ok ? out(true, { regardBy: W.talkedRoundRegardBy }) : out(false, { regardBy: W.talkFailedRegardBy });
   }
   if (choice === 'pay') {
-    const price = W.payPenceByCrime[Math.min(3, Math.max(1, s.crime))];
-    if (s.upright || s.venal < W.payNeedsVenal || s.crime >= 3) return out(false, { regardBy: W.payRefusedRegardBy, makesAnAct: 'bribe_try', sooner: true });
+    const price = W.payPenceByCrime[Math.min(N_MIN_ARG_0, Math.max(1, s.crime))];
+    if (s.upright || s.venal < W.payNeedsVenal || s.crime >= N_CRIME) return out(false, { regardBy: W.payRefusedRegardBy, makesAnAct: 'bribe_try', sooner: true });
     if (s.pocketPence < price) return out(false, { costPence: 0, short: true });
     return out(true, { costPence: price, bought: true });
   }

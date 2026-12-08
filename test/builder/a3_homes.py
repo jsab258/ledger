@@ -5,7 +5,7 @@ each rule below names the record or records in the sweep's home that hold the ro
 and adds the part id to their src, once. Run after a3_carry.py; it changes nothing on a second run.
   python3 test/builder/a3_homes.py
 2.12.3's figures (door, outfit required, state required) were in no people file: the one door the part names, the
-Harbour Board's counter, is written onto its clerk's file from the part's own words (B-003)."""
+Harbour Board's counter, is written onto its clerk's file from the part's own words (B-062)."""
 import glob, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

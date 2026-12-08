@@ -4,8 +4,12 @@
 // same ladder, never skipping a rung, each rung said to his face or shown on his street. Every pressure has three
 // answers and none ends the game. No faction is a number.
 import { TUNE as T } from '../tune/rivals.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_LAST_T = num('code.pieces.rivals.last_t');
 
-const fresh = () => Object.fromEntries(Object.keys(T.rivals).map((id) => [id, { rung: 0, shown: true, lastT: -1e9, sightings: [], answered: {}, truceUntilT: null }]));
+const fresh = () => Object.fromEntries(Object.keys(T.rivals).map((id) => [id, { rung: 0, shown: true, lastT: -N_LAST_T, sightings: [], answered: {}, truceUntilT: null }]));
 // Something one of a rival's own people saw or heard of him. Anything else never reaches the rival (ER-RIV-01).
 function learns(id, r, sighting) {
   const R = T.rivals[id];
@@ -17,7 +21,7 @@ function climb(id, r, t) {
   if (r.rung >= T.ladder.length - 1) return { rival: r, climbed: false };
   if (!r.shown) return { rival: r, climbed: false };
   if (r.truceUntilT != null && t < r.truceUntilT) return { rival: r, climbed: false };
-  if (t - r.lastT < T.rungNotSoonerThanGameDays * 1440) return { rival: r, climbed: false };
+  if (t - r.lastT < T.rungNotSoonerThanGameDays * N_GAME_MINUTES_PER_DAY) return { rival: r, climbed: false };
   const fresh = r.sightings.filter((s) => s.t > r.lastT);
   if (fresh.length < T.climbsOnSightingsAtLeast) return { rival: r, climbed: false };
   const rung = r.rung + 1;
@@ -44,7 +48,7 @@ function fixer(buy, s) {
   const F = T.fixer;
   if (buy === 'read') return s.pocketPence >= F.readPence ? { ok: true, pence: F.readPence, read: { rung: T.ladder[s.rival.rung], knows: s.rival.sightings.map((x) => x.what) } } : { ok: false, why: 'he has not got it' };
   if (buy === 'meeting') return s.pocketPence >= F.meetingPence ? { ok: true, pence: F.meetingPence } : { ok: false, why: 'he has not got it' };
-  if (buy === 'truce') return s.trucesSold >= F.truces ? { ok: false, why: 'one truce only' } : s.pocketPence >= F.trucePence ? { ok: true, pence: F.trucePence, truceUntilT: s.t + F.truceLastsGameDays * 1440 } : { ok: false, why: 'he has not got it' };
+  if (buy === 'truce') return s.trucesSold >= F.truces ? { ok: false, why: 'one truce only' } : s.pocketPence >= F.trucePence ? { ok: true, pence: F.trucePence, truceUntilT: s.t + F.truceLastsGameDays * N_GAME_MINUTES_PER_DAY } : { ok: false, why: 'he has not got it' };
   return { ok: false, why: 'he sells three things' };
 }
 // The sit-down that ends Act II: one head; accept, defy, or counter with what he knows. The answer is a standing

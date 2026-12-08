@@ -20026,7 +20026,7 @@
    ]
   },
   "verbs.json": {
-   "x-made": "by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-001) from the file as it stands (item 10c, 1 Dec 2026; controls approved 7 Dec): the blueprint's schemas.json named no format for it",
+   "x-made": "by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-060) from the file as it stands (item 10c, 1 Dec 2026; controls approved 7 Dec): the blueprint's schemas.json named no format for it",
    "type": "object",
    "required": [
     "about",
@@ -20133,7 +20133,7 @@
    }
   },
   "cover.json": {
-   "x-made": "by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-001) from the file as it stands (job P, 3 Dec 2026; CS-37 one row per material class): the blueprint's schemas.json named no format for it",
+   "x-made": "by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-060) from the file as it stands (job P, 3 Dec 2026; CS-37 one row per material class): the blueprint's schemas.json named no format for it",
    "type": "object",
    "required": [
     "file",

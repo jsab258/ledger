@@ -15,12 +15,24 @@ import { PIECE as JOBS } from './pieces/jobs.js';
 import { take } from './crime.js';
 import { startChase } from './foot.js';
 import { know } from './way.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_D = num('code.fares.d');
+const N_DAY_NOW = num('code.fares.day_now');
+const N_HOURS = num('code.fares.hours');
+const N_HYP = num('code.fares.hyp');
+const N_LENGTH = num('code.fares.length');
+const N_SUB_ARG_3_5 = num('code.fares.sub_arg_3_5');
+const N_SUB_ARG_3_6 = num('code.fares.sub_arg_3_6');
+const N_SUB_ARG_3_7 = num('code.fares.sub_arg_3_7');
+const N_SUB_PAULINE_ON_THE_RADIO_ARG_3 = num('code.fares.sub_pauline_on_the_radio_arg_3');
+const N_T = num('code.fares.t');
 
 const T = RULES.game.fares;
 const S = { cur: null };
-const week = () => Math.floor(dayNow() / 7);
+const week = () => Math.floor(dayNow() / N_DAY_NOW);
 const evening = (h = hourNow()) => h >= T.eveningFromHour;
-const inHours = (f, h) => (h >= f.hours[0] && h < f.hours[1]) || (f.hours[1] > 24 && h < f.hours[1] - 24);
+const inHours = (f, h) => (h >= f.hours[0] && h < f.hours[1]) || (f.hours[1] > N_HOURS && h < f.hours[1] - N_HOURS);
 
 // The next fare Pauline has: one that fits the hour and the state, and has not been driven this week.
 function next() {
@@ -30,7 +42,7 @@ function next() {
     rung = G.x.rise ? G.x.rise.rung : 1;
   const today = x.log.filter((l) => l.day === d);
   if (today.filter((l) => l.evening === evening()).length >= (evening() ? T.eveningFaresAtMost : T.dayFaresAtMost)) return null; // few and chosen
-  const f = FARES.find((q) => inHours(q, h) && (!q.days || q.days.includes(d % 7)) && (!q.fromRung || rung >= q.fromRung) && !x.log.some((l) => l.id === q.id && l.week === week()) && (!q.who || (P_(q.who) && !P_(q.who).dead && !P_(q.who).gone)) && JOBS.fns.mayStage(q.wrinkle, x.log.filter((l) => l.wrinkle !== 'none' && l.wrinkle !== 'talker').map((l) => ({ kind: l.wrinkle, playedSeconds: l.played })), G.played));
+  const f = FARES.find((q) => inHours(q, h) && (!q.days || q.days.includes(d % N_D)) && (!q.fromRung || rung >= q.fromRung) && !x.log.some((l) => l.id === q.id && l.week === week()) && (!q.who || (P_(q.who) && !P_(q.who).dead && !P_(q.who).gone)) && JOBS.fns.mayStage(q.wrinkle, x.log.filter((l) => l.wrinkle !== 'none' && l.wrinkle !== 'talker').map((l) => ({ kind: l.wrinkle, playedSeconds: l.played })), G.played));
   if (!f) return null;
   const s = SPOTS[f.spot];
   x.log.push({ id: f.id, wrinkle: f.wrinkle, week: week(), day: d, evening: evening(), played: G.played, st: 'offered' });
@@ -46,8 +58,8 @@ function pickup({ f, P }) {
   S.cur = { id: F_.id, t: 0, said: 0, pid: P.id, deadline: F_.wrinkle === 'hurry' ? G.played + T.hurryRealSeconds : null };
   logOf(F_.id).st = 'carrying';
   // the radio is the guide: Pauline gives the way by landmark (ER-DRIVE-09); R says it again
-  sub(F_.way, 'Pauline, on the radio', 'face', 10);
-  know(DESTS[F_.to] ? Object.keys(PLACES).find((id) => hyp(PLACES[id].x, PLACES[id].z, DESTS[F_.to].p[0], DESTS[F_.to].p[1]) < 14) || 'mickeys' : 'mickeys', 'Pauline said');
+  sub(F_.way, 'Pauline, on the radio', 'face', N_SUB_PAULINE_ON_THE_RADIO_ARG_3);
+  know(DESTS[F_.to] ? Object.keys(PLACES).find((id) => hyp(PLACES[id].x, PLACES[id].z, DESTS[F_.to].p[0], DESTS[F_.to].p[1]) < N_HYP) || 'mickeys' : 'mickeys', 'Pauline said');
 }
 // What the fare has to say, in the back, while he drives.
 function rideStep(dt) {
@@ -59,7 +71,7 @@ function rideStep(dt) {
   c.t += dt;
   const due = [T.talkerSpeaksAfterRealSeconds, T.talkerSecondLineAfterRealSeconds];
   if (c.said < F_.lines.length && c.said < due.length && c.t >= due[c.said] && !G.paused) {
-    sub(F_.lines[c.said], nameOf(P), '', 6);
+    sub(F_.lines[c.said], nameOf(P), '', N_SUB_ARG_3_6);
     c.said++;
     if (c.said === 1 && F_.wrinkle === 'parcel') parcelAsk(F_, P);
     if (c.said === 1 && F_.ask === 'fire') fireAsk(F_, P);
@@ -99,8 +111,8 @@ async function drop(f, P, D) {
   if (F_.wrinkle === 'hurry') {
     const made = G.played <= c.deadline;
     L.made = made;
-    if (made) sub('"You have saved me a night in this town." A handful of change over the fare.', nameOf(P), '', 5);
-    else sub('"That was my boat." He counts the fare out to the penny.', nameOf(P), '', 5);
+    if (made) sub('"You have saved me a night in this town." A handful of change over the fare.', nameOf(P), '', N_SUB_ARG_3_5);
+    else sub('"That was my boat." He counts the fare out to the penny.', nameOf(P), '', N_SUB_ARG_3_5);
     return { paid: f.pay + (made ? T.hurryTipPence : 0) };
   }
   if (F_.wrinkle === 'runner') {
@@ -109,14 +121,14 @@ async function drop(f, P, D) {
     P.z = G.car.z + T.runnerBoltsMetres;
     P.anonRunner = true;
     x.runner = { pid: P.id, pay: f.pay };
-    sub('The back door is open and he is gone, running. [F] to get out after him.', '', 'over', 6);
+    sub('The back door is open and he is gone, running. [F] to get out after him.', '', 'over', N_SUB_ARG_3_6);
     startChase(P.id, { why: 'runner' });
     return { paid: 0, noFareAct: true };
   }
   if (F_.wrinkle === 'wait') {
     x.waiting = { pid: P.id, untilPlayed: G.played + T.waitRealSeconds, x: G.car.x, z: G.car.z, pay: f.pay };
-    P.override = { where: 'off', act: 'idle', until: G.t + 30 };
-    sub('He is out and through the door before the cab has stopped rocking. The engine is running.', '', 'over', 6);
+    P.override = { where: 'off', act: 'idle', until: G.t + N_T };
+    sub('He is out and through the door before the cab has stopped rocking. The engine is running.', '', 'over', N_SUB_ARG_3_6);
     return { paid: 0, noFareAct: true };
   }
   if (F_.wrinkle === 'tail') return { paid: f.pay };
@@ -142,7 +154,7 @@ function waitStep() {
   G.money.fares += w.pay;
   G.money.sinceWash += w.pay;
   earn(T.waitPaysPence, true, 'for keeping the engine running');
-  sub('"Go. Not fast." He has something under his coat that he did not have before. Six pounds over the fare, folded small.', 'The fare', '', 7);
+  sub('"Go. Not fast." He has something under his coat that he did not have before. Six pounds over the fare, folded small.', 'The fare', '', N_SUB_ARG_3_7);
   write('Kept the engine running outside the Harbour Office while a fare was in and out with something under his coat. Six pounds for it, in the tin. Anybody watching saw a Mickey\'s cab wait.', { how: 'Did it' });
 }
 function parcelHotspot(out) {
@@ -177,7 +189,7 @@ register({
     if (code !== 'KeyR' || !G.tom.inCar || !G.story.fare) return false;
     const F_ = spec(G.story.fare);
     // before the pick-up it is the way to the fare; after, the way to where the fare is going
-    if (F_) sub(G.story.fare.st === 'pickup' && F_.toPickUp ? F_.toPickUp : F_.way, 'Pauline, on the radio', 'face', 10);
+    if (F_) sub(G.story.fare.st === 'pickup' && F_.toPickUp ? F_.toPickUp : F_.way, 'Pauline, on the radio', 'face', N_SUB_PAULINE_ON_THE_RADIO_ARG_3);
     if (F_ && G.hooks.sfx) G.hooks.sfx('radio');
     return !!F_;
   },
@@ -190,7 +202,7 @@ register({
     next,
     current: () => S.cur,
     // every fare's words alone are enough to arrive: its way names the destination's landmark words (ER-DRIVE-09)
-    wayFaults: () => FARES.filter((f) => !f.way || f.way.split(' ').length < 8 || !DESTS[f.to] || !SPOTS[f.spot]).map((f) => f.id),
+    wayFaults: () => FARES.filter((f) => !f.way || f.way.split(' ').length < N_LENGTH || !DESTS[f.to] || !SPOTS[f.spot]).map((f) => f.id),
   },
 });
 on('fare.pickup', pickup);

@@ -7,9 +7,20 @@ import { register, X, tell, hourNow, dayNow, here, P_ } from './core.js';
 import { G } from '../state.js';
 import { sub } from './out.js';
 import { RULES } from '../rules.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_HOUR_NOW = num('code.feel.hour_now');
+const N_LAST_HINT_PLAYED = num('code.feel.last_hint_played');
+const N_MAX_ARG_0 = num('code.feel.max_arg_0');
+const N_NUDGES = num('code.feel.nudges');
+const N_SUB_ARG_3_3 = num('code.feel.sub_arg_3_3');
+const N_SUB_ARG_3_6 = num('code.feel.sub_arg_3_6');
+const N_SUB_ARG_3_7 = num('code.feel.sub_arg_3_7');
+const N_SUB_ARG_3_8 = num('code.feel.sub_arg_3_8');
+const N_Z = num('code.feel.z');
 
 const T = RULES.game.feel;
-const S = { lastHintPlayed: -99, idle: 0, about: 0 };
+const S = { lastHintPlayed: -N_LAST_HINT_PLAYED, idle: 0, about: 0 };
 
 // A first hint: once, only if hints are on, never two within twelve seconds (ER-FIRST-03).
 export function hint(id, text) {
@@ -17,13 +28,13 @@ export function hint(id, text) {
   if (x.hints[id] || G.settings.hints === false || G.played - S.lastHintPlayed < T.hintsNotTwoWithinRealSeconds + 1) return false;
   x.hints[id] = Math.round(G.played);
   S.lastHintPlayed = G.played;
-  sub(text, '', 'over', 7);
+  sub(text, '', 'over', N_SUB_ARG_3_7);
   return true;
 }
 // Sound shown (A6, 8.4.1): a short word when he makes a loud noise or the street goes quiet. What he hears, never what anybody knows.
 export function soundShown(word) {
   if (!G.settings.soundShown) return false;
-  sub('[' + word + ']', '', 'over', 3);
+  sub('[' + word + ']', '', 'over', N_SUB_ARG_3_3);
   return true;
 }
 // The assists (A6): each changes only its own thing, all off by default.
@@ -38,7 +49,7 @@ register({
     S.idle = 0;
     S.about = 0;
     S.sinceStart = 0;
-    S.lastHintPlayed = Math.max(-99, ...Object.values(x.hints || {}).map((v) => +v || 0));
+    S.lastHintPlayed = Math.max(-N_MAX_ARG_0, ...Object.values(x.hints || {}).map((v) => +v || 0));
   },
   step(dt) {
     if (G.paused || G.story.phase !== 'play') return;
@@ -49,26 +60,26 @@ register({
     // the hands-on run's fault: a newcomer who never stood still was never told the keys. The first hint comes a few
     // seconds after he has control, whatever he is doing; the rest still wait for a pause.
     S.sinceStart = (S.sinceStart || 0) + dt;
-    if (S.idle > 0 && !x.hints.move && (x.hints.way || dayNow() > 0 || G.tom.space !== 'street' || G.tom.z <= 44)) hint('move', 'W A S D to walk. The mouse looks about. Shift runs. L opens the Ledger.');
+    if (S.idle > 0 && !x.hints.move && (x.hints.way || dayNow() > 0 || G.tom.space !== 'street' || G.tom.z <= N_Z)) hint('move', 'W A S D to walk. The mouse looks about. Shift runs. L opens the Ledger.');
     else if (S.idle > 0 && !x.hints.keys && x.hints.move) hint('keys', 'E uses what is in front of him. N is his watch. M is street manners. Comma is the paper map. Full stop is how things stand.');
     // Ron or Pauline nudge after a minute of standing about (DESIGN 15, teaching)
     S.about = t.still > 1 && !t.inCar && G.story.objective ? S.about + dt : 0;
     if (S.about > T.nudgeAfterStandingAboutRealSeconds) {
       S.about = 0;
       const P = [P_('ron'), P_('pauline'), P_('sheila')].find((Q) => Q && here(Q, RULES.game.ledgerx.remarkWithinMetres * 2));
-      if (P && x.nudges < 6) {
+      if (P && x.nudges < N_NUDGES) {
         x.nudges++;
-        sub(G.story.objective, P.def.name, '', 6);
+        sub(G.story.objective, P.def.name, '', N_SUB_ARG_3_6);
       }
     }
     // the first verbs, each named the first time it can mean something
     if (t.inCar && !x.hints.car) hint('car', 'W and S drive, A and D steer, Space is the handbrake. H is the horn, B looks back, R has Pauline say the way again.');
-    if (!t.inCar && t.light < RULES.game.foot.stillInDoorwayLightAtMost && hourNow() > 20 && !x.hints.dark) hint('dark', 'In the dark, standing still is the hiding. Z held walks slowly and quietly. B sits or leans, like a man with a reason to be there.');
+    if (!t.inCar && t.light < RULES.game.foot.stillInDoorwayLightAtMost && hourNow() > N_HOUR_NOW && !x.hints.dark) hint('dark', 'In the dark, standing still is the hiding. Z held walks slowly and quietly. B sits or leans, like a man with a reason to be there.');
     if (G.x.crime.pockets.length && !x.hints.pockets) hint('pockets', 'Two things under the coat is all it hides. The rest goes in the locked drawer at the office.');
     // the first hour: once Sheila has shown him round, Pauline has a fare and no car (DESIGN 15, minute 2:30)
     if (G.story.flags.tour && !x.firstFareSaid && dayNow() === 0 && !G.story.fare) {
       x.firstFareSaid = true;
-      sub('"I have Father Walsh wanting the priest\'s house and no car in. Car two is on the rank, love, if you can drive."', 'Pauline, at the radio', '', 8);
+      sub('"I have Father Walsh wanting the priest\'s house and no car in. Car two is on the rank, love, if you can drive."', 'Pauline, at the radio', '', N_SUB_ARG_3_8);
       G.story.fareCool = 0;
       if (!/Darren|Ron|bag|landing/.test(G.story.objective || '')) G.story.objective = 'Car two is on the rank outside. Father Walsh wants the priest\'s house, by the chapel.';
     }

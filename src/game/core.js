@@ -27,11 +27,23 @@ import { F } from '../fight.js';
 import { hyp } from '../util.js';
 import { chance } from './time.js';
 import { createPassTimes } from './step.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_CLOSE_METRES = num('code.core.close_metres');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_LENGTH = num('code.core.length');
+const N_M = num('code.core.m');
+const N_MINUTES_A_TEST_STEP = num('code.core.minutes_a_test_step');
+const N_N_180 = num('code.core.n_180');
+const N_N_400 = num('code.core.n_400');
+const N_SAID_LONG_SHARE = num('code.core.said_long_share');
+const N_SAID_ONCE_FROM_WORDS = num('code.core.said_once_from_words');
 
 export const SYSTEMS = [];
 export const FAULTS = []; // a fault inside one system never stops the game; every one is kept here, and tests assert none
 const LISTEN = {};
-const MINUTES_A_TEST_STEP = 20; // a test's skip of time gives the systems their minutes as it goes
+const MINUTES_A_TEST_STEP = N_MINUTES_A_TEST_STEP; // a test's skip of time gives the systems their minutes as it goes
 let lastMin = -1;
 
 export function register(sys) {
@@ -50,7 +62,7 @@ function guard(what, fn) {
     return fn();
   } catch (e) {
     const line = what + ': ' + ((e && e.stack) || e);
-    if (FAULTS.length < 200) FAULTS.push(line);
+    if (FAULTS.length < N_LENGTH) FAULTS.push(line);
     console.error('GAME FAULT ' + line);
     return undefined;
   }
@@ -102,8 +114,8 @@ export function freshLine(list, fallback) {
   if (l && wordsIn(l) >= SAID_ONCE_FROM_WORDS) said[l] = 1;
   return l;
 }
-const SAID_ONCE_FROM_WORDS = 5,
-  SAID_LONG_SHARE = 0.6;
+const SAID_ONCE_FROM_WORDS = N_SAID_ONCE_FROM_WORDS,
+  SAID_LONG_SHARE = N_SAID_LONG_SHARE;
 // After a new game starts or a save is loaded.
 export function gameLoaded() {
   ensureX();
@@ -115,7 +127,7 @@ export function gameLoaded() {
   // a fault the older files meet (a save that cannot carry a number) is kept with the systems' own, once each
   G.hooks.fault = (what, text) => {
     const line = what + ': ' + text;
-    if (FAULTS.length < 200 && !FAULTS.includes(line)) FAULTS.push(line);
+    if (FAULTS.length < N_LENGTH && !FAULTS.includes(line)) FAULTS.push(line);
   };
   for (const s of SYSTEMS) if (s.loaded) guard(s.id + '.loaded', () => s.loaded(G.x[s.id]));
 }
@@ -127,18 +139,18 @@ export function gameStep(dt) {
   let n = 0;
   // every minute is given once, also across a skip of time (capped: a skip of days gives its hours and days, and the
   // minutes of its last two hours)
-  if (m - lastMin > 180) {
-    for (let t = lastMin + 1; t <= m - 120; t++) {
-      if (t % 60 === 0) each('hourly', Math.floor((t % 1440) / 60), Math.floor(t / 1440));
-      if (t % 1440 === 0) each('daily', Math.floor(t / 1440));
+  if (m - lastMin > N_N_180) {
+    for (let t = lastMin + 1; t <= m - N_M; t++) {
+      if (t % N_GAME_MINUTES_PER_HOUR === 0) each('hourly', Math.floor((t % N_GAME_MINUTES_PER_DAY) / N_GAME_MINUTES_PER_HOUR), Math.floor(t / N_GAME_MINUTES_PER_DAY));
+      if (t % N_GAME_MINUTES_PER_DAY === 0) each('daily', Math.floor(t / N_GAME_MINUTES_PER_DAY));
     }
-    lastMin = m - 120;
+    lastMin = m - N_M;
   }
-  while (lastMin < m && n++ < 400) {
+  while (lastMin < m && n++ < N_N_400) {
     lastMin++;
     each('minute', lastMin);
-    if (lastMin % 60 === 0) each('hourly', Math.floor((lastMin % 1440) / 60), Math.floor(lastMin / 1440));
-    if (lastMin % 1440 === 0) each('daily', Math.floor(lastMin / 1440));
+    if (lastMin % N_GAME_MINUTES_PER_HOUR === 0) each('hourly', Math.floor((lastMin % N_GAME_MINUTES_PER_DAY) / N_GAME_MINUTES_PER_HOUR), Math.floor(lastMin / N_GAME_MINUTES_PER_DAY));
+    if (lastMin % N_GAME_MINUTES_PER_DAY === 0) each('daily', Math.floor(lastMin / N_GAME_MINUTES_PER_DAY));
   }
 }
 export function gameHotspots(out) {
@@ -225,8 +237,8 @@ export function addPlace(p) {
 }
 
 // ---------- small things every system uses ----------
-export const hourNow = () => (G.t % 1440) / 60;
-export const dayNow = () => Math.floor(G.t / 1440);
+export const hourNow = () => (G.t % N_GAME_MINUTES_PER_DAY) / N_GAME_MINUTES_PER_HOUR;
+export const dayNow = () => Math.floor(G.t / N_GAME_MINUTES_PER_DAY);
 export const P_ = (id) => G.people[id];
 // A line in Tom's Ledger: only what he saw, heard or was told. o: { kind, key (written once), who, how, ev }
 export const write = (text, o = {}) => note(text, o.kind || 'note', o.key, { who: o.who, how: o.how, ev: o.ev });
@@ -237,4 +249,4 @@ export const tomXZ = () => (G.tom.inCar ? [G.car.x, G.car.z] : [G.tom.x, G.tom.z
 export const here = (P, r) => !!P && !P.dead && !P.gone && P.awake !== false && P.space === G.tom.space && hyp(P.x, P.z, G.tom.x, G.tom.z) <= r;
 // Can he see this person now? In front of him as the old rule has it, or simply close with a clear line: a man
 // notices who is a few strides off whichever way the camera looks.
-export const inView = (P, closeMetres = 12) => !!P && !P.gone && P.space === G.tom.space && !G.tom.inCar && hyp(P.x, P.z, G.tom.x, G.tom.z) <= closeMetres && G.env.los(G.tom.x, G.tom.z, P.x, P.z);
+export const inView = (P, closeMetres = N_CLOSE_METRES) => !!P && !P.gone && P.space === G.tom.space && !G.tom.inCar && hyp(P.x, P.z, G.tom.x, G.tom.z) <= closeMetres && G.env.los(G.tom.x, G.tom.z, P.x, P.z);

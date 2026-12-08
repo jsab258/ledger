@@ -12,6 +12,23 @@ import { RULES } from '../rules.js';
 import { PIECE as EYES } from './pieces/eyes.js';
 import { VAULTS, PLACE_LIST } from './tune/way.js';
 import { target as aimedAt } from '../fight.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_BEATEN_DAY = num('code.foot.beaten_day');
+const N_FAM = num('code.foot.fam');
+const N_HOUR_NOW_12 = num('code.foot.hour_now_12');
+const N_HOUR_NOW_18 = num('code.foot.hour_now_18');
+const N_I_3 = num('code.foot.i_3');
+const N_I_4 = num('code.foot.i_4');
+const N_I_5 = num('code.foot.i_5');
+const N_N = num('code.foot.n');
+const N_NERVE_0P5 = num('code.foot.nerve_0p5');
+const N_NERVE_0P6 = num('code.foot.nerve_0p6');
+const N_PAUSE_T = num('code.foot.pause_t');
+const N_REGARD = num('code.foot.regard');
+const N_T = num('code.foot.t');
+const N_TELL_ARG_2 = num('code.foot.tell_arg_2');
+const N_V = num('code.foot.v');
 
 const T = RULES.game.foot;
 const E = EYES.fns;
@@ -54,22 +71,22 @@ async function manners() {
   const list = ['A nod.', 'Good day.', 'A hard look.', '"Oi!"', 'A shove.', 'Ask the way.', 'Never mind.'];
   const i = await scene(() => choose('', 'To ' + (P.anon ? P.def.desc : P.def.name) + ':', list));
   const kinds = ['nod', 'greet', 'hard_look', 'called_out'];
-  if (i < 4) {
+  if (i < N_I_4) {
     const m = E.manner(['nod', 'greeting', 'hard look', 'oi'][i]);
-    const Ev = act(kinds[i], P.anon ? { name: P.def.desc } : { target: P.id, noiseR: i === 3 ? T.reachMetres.shout : 0 });
+    const Ev = act(kinds[i], P.anon ? { name: P.def.desc } : { target: P.id, noiseR: i === N_I_3 ? T.reachMetres.shout : 0 });
     P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
-    if (i === 3) {
+    if (i === N_I_3) {
       P.pauseT = m.stopsSeconds; // stops a walker for about 2 s and turns him round
     }
-    bubble(P, ['A nod back.', P.mind.regard < -0.2 ? 'Is it.' : hourNow() < 12 ? 'Morning.' : hourNow() < 18 ? 'Afternoon.' : 'Evening.', P.def.nerve > 0.6 ? 'Help you?' : '...', 'What?'][i], RULES.game.feel.hintAfterStandingStillRealSeconds);
-  } else if (i === 4) {
+    bubble(P, ['A nod back.', P.mind.regard < -N_REGARD ? 'Is it.' : hourNow() < N_HOUR_NOW_12 ? 'Morning.' : hourNow() < N_HOUR_NOW_18 ? 'Afternoon.' : 'Evening.', P.def.nerve > N_NERVE_0P6 ? 'Help you?' : '...', 'What?'][i], RULES.game.feel.hintAfterStandingStillRealSeconds);
+  } else if (i === N_I_4) {
     // rung 4 of the ladder: hands on him (Tom's own line: never a woman, anyone of sixty or over, or the priest)
-    if (P.def.sex === 'f' || (P.def.age || 0) >= 60 || P.id === 'walsh') return tell('Not her. Not him. That is his own line.', '');
+    if (P.def.sex === 'f' || (P.def.age || 0) >= N_N || P.id === 'walsh') return tell('Not her. Not him. That is his own line.', '');
     const Ev = act('shove', P.anon ? { name: P.def.desc } : { target: P.id, noiseR: T.reachMetres.shout / 2 });
     P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
-    P.pauseT = 1.5;
+    P.pauseT = N_PAUSE_T;
     if (G.hooks.sfx) G.hooks.sfx('thud');
-  } else if (i === 5) {
+  } else if (i === N_I_5) {
     const g = G.x.way.goal;
     if (!g) return tell('He has nowhere he is looking for.', '');
     emit('way.ask', { P, place: g.id });
@@ -143,7 +160,7 @@ function tailEvent(ev) {
   const P = P_(tl.id);
   if (tl.st.doubt && !before && P) {
     P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
-    P.pauseT = 1.5;
+    P.pauseT = N_PAUSE_T;
     tell(`${P.def.name} looks back, and holds it a moment too long.`, '');
   }
   if (tl.st.ended) {
@@ -168,7 +185,7 @@ function tailStep(dt) {
   if (!P || P.gone || P.dead) return;
   tl.lookIn -= dt;
   if (tl.lookIn > 0) return;
-  tl.lookIn = T.targetLooksBackEveryRealSecondsAtLeast + (T.targetLooksBackEveryRealSecondsAtMost - T.targetLooksBackEveryRealSecondsAtLeast) * (1 - (P.def.nerve ?? 0.5));
+  tl.lookIn = T.targetLooksBackEveryRealSecondsAtLeast + (T.targetLooksBackEveryRealSecondsAtMost - T.targetLooksBackEveryRealSecondsAtLeast) * (1 - (P.def.nerve ?? N_NERVE_0P5));
   const d = hyp(P.x, P.z, t.x, t.z);
   const r = E.caught({ metres: d, light: t.light, knowsHim: P.mind.fam > RULES.naming.familiarityAtLeastOnceMet, lineOfSight: G.env.los(P.x, P.z, t.x, t.z) && P.space === t.space, coat: t.coat, still: t.still > 1, inDoorway: t.light <= T.stillInDoorwayLightAtMost, peopleNear: 0, inCar: t.inCar });
   tailEvent({ rung: r.rung });
@@ -207,7 +224,7 @@ function chaseStep(dt) {
     act('collared', { target: c.id });
     tell('A hand on his collar. He stops.', '');
   } else {
-    send(P, 'home', 'idle', G.t + 120); // he goes home or to a friend, where he can be found later
+    send(P, 'home', 'idle', G.t + N_T); // he goes home or to a friend, where he can be found later
     tell(`${P.def.name} is gone. He will be somewhere he knows.`, '');
     write(`Lost ${P.def.name} on foot. He will have gone home.`, { who: c.id, how: 'Saw it himself' });
   }
@@ -244,7 +261,7 @@ function trespassStep(dt) {
 
 register({
   id: 'foot',
-  fresh: () => ({ torch: false, scarf: false, belongs: false, beatenDay: -99, vaults: [], tail: null }),
+  fresh: () => ({ torch: false, scarf: false, belongs: false, beatenDay: -N_BEATEN_DAY, vaults: [], tail: null }),
   loaded() {
     G.hooks.seen = seen;
     G.hooks.target = target;
@@ -254,7 +271,7 @@ register({
   step(dt) {
     if (G.paused) return;
     const t = G.tom;
-    if (X('foot').belongs && (t.v > 0.2 || t.inCar)) X('foot').belongs = false;
+    if (X('foot').belongs && (t.v > N_V || t.inCar)) X('foot').belongs = false;
     vaultStep(dt);
     tailStep(dt);
     chaseStep(dt);
@@ -271,7 +288,7 @@ register({
     seen: (personId) => {
       const P = P_(personId),
         t = G.tom;
-      return E.caught({ metres: hyp(P.x, P.z, t.x, t.z), light: t.light, knowsHim: P.mind.fam > 0.5, coat: t.coat, still: t.still > 1, inDoorway: t.light <= T.stillInDoorwayLightAtMost });
+      return E.caught({ metres: hyp(P.x, P.z, t.x, t.z), light: t.light, knowsHim: P.mind.fam > N_FAM, coat: t.coat, still: t.still > 1, inDoorway: t.light <= T.stillInDoorwayLightAtMost });
     },
     startTail,
     tailEvent,
@@ -287,6 +304,6 @@ register({
 });
 on('fight.beaten', () => {
   X('foot').beatenDay = dayNow();
-  tell('A split lip, and one eye closing. It will show for three days, and the leg will not run properly before tomorrow.', '', 8);
+  tell('A split lip, and one eye closing. It will show for three days, and the leg will not run properly before tomorrow.', '', N_TELL_ARG_2);
   write('Beaten. The face will show it for three days: people will place him by it. The leg is bad until tomorrow.', { key: 'marks' + dayNow(), how: 'Felt it' });
 }); // bruises and a cut lip for three game days, a limp for one (A21)

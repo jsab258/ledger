@@ -12,12 +12,28 @@ import { SPOTS } from '../map.js';
 import { hyp } from '../util.js';
 import { note } from '../ledger.js';
 import { send, goToPoint } from '../routines.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_DARREN = num('code.back.darren');
+const N_FLOOR = num('code.back.floor');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_HYP_3 = num('code.back.hyp_3');
+const N_HYP_60 = num('code.back.hyp_60');
+const N_SOME_ARG_0 = num('code.back.some_arg_0');
+const N_SUB_FACE_ARG_3 = num('code.back.sub_face_arg_3');
+const N_T_120 = num('code.back.t_120');
+const N_T_600 = num('code.back.t_600');
+const N_UNTIL = num('code.back.until');
+const N_X_0P8 = num('code.back.x_0p8');
+const N_X_0P9 = num('code.back.x_0p9');
+const N_Z = num('code.back.z');
 
 const T = RULES.game.back;
 const O = RULES.game.outfit;
 const courier = () => G.people[O.landingManIs];
 const nameOf = (id) => (id === O.landingManIs ? "the outfit's man" : G.people[id] ? G.people[id].def.name : id);
-const clock = (t) => { const h = Math.floor((t % 1440) / 60), m = Math.floor(t % 60); return `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][Math.floor(t / 1440) % 7]} ${h}:${String(m).padStart(2, '0')}`; };
+const clock = (t) => { const h = Math.floor((t % N_GAME_MINUTES_PER_DAY) / N_GAME_MINUTES_PER_HOUR), m = Math.floor(t % N_GAME_MINUTES_PER_HOUR); return `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][Math.floor(t / N_GAME_MINUTES_PER_DAY) % N_FLOOR]} ${h}:${String(m).padStart(2, '0')}`; };
 
 // Who can see Tom now: named people (not the police) and the outfit's man, on the street, awake, with a clear line.
 // Under a lamp he is seen from far along the quay; in the dark only from close by.
@@ -38,7 +54,7 @@ function whoSees() {
 // Something has happened that the outfit's people will talk of. what: 'made' | 'missed' | 'searched' | 'ran'.
 export function happened(what, saw) {
   const x = X('back');
-  if (x.things.some((th) => th.what === what && dayNow() * 1440 - th.t < 1440 && G.t - th.t < 600)) return null;
+  if (x.things.some((th) => th.what === what && dayNow() * N_GAME_MINUTES_PER_DAY - th.t < N_GAME_MINUTES_PER_DAY && G.t - th.t < N_SOME_ARG_0)) return null;
   const th = { id: x.things.length + 1, what, t: Math.round(G.t), knows: {}, chain: [], saidBy: {}, looked: {} };
   for (const id of saw || whoSees()) th.knows[id] = { how: 'saw', t: th.t };
   x.things.push(th);
@@ -69,7 +85,7 @@ const pending = (a, b) => X('back').things.some((th) => th.knows[a] && !th.knows
 const together = (A, B, d) => A && B && !A.gone && !B.gone && A.space === 'street' && B.space === 'street' && hyp(A.x, A.z, B.x, B.z) < d;
 
 // Keep a man at a spot while there is something for him to do there (sent again when the last sending has run out).
-const keep = (P, where) => { if (!(P.override && P.override.where === where && G.t < P.override.until - 5)) send(P, where, 'idle', G.t + T.heldGameMinutes); };
+const keep = (P, where) => { if (!(P.override && P.override.where === where && G.t < P.override.until - N_UNTIL)) send(P, where, 'idle', G.t + T.heldGameMinutes); };
 // The morning's road: the outfit's man to Ron at the rank, Ron to Darren on the pavement. Each walks it.
 function road(x) {
   const M = courier(),
@@ -85,10 +101,10 @@ function road(x) {
   if (pending(M.id, 'ron')) {
     // Ron is at the rank early: he is waiting to hear how the night went
     keep(R, 'rank');
-    const atRank = R.space === 'street' && !R.moving && hyp(R.x, R.z, SPOTS.rank[0], SPOTS.rank[1]) < 3;
+    const atRank = R.space === 'street' && !R.moving && hyp(R.x, R.z, SPOTS.rank[0], SPOTS.rank[1]) < N_HYP_3;
     if (!x.courierOut && atRank) {
       // he comes up from the quay; never put down where Tom could watch him appear
-      const from = T.courierComesFrom.find(([sx, sz]) => G.tom.space !== 'street' || !G.env.los(G.tom.x, G.tom.z, sx, sz) || hyp(G.tom.x, G.tom.z, sx, sz) > 60);
+      const from = T.courierComesFrom.find(([sx, sz]) => G.tom.space !== 'street' || !G.env.los(G.tom.x, G.tom.z, sx, sz) || hyp(G.tom.x, G.tom.z, sx, sz) > N_HYP_60);
       if (from) {
         Object.assign(M, { override: null, gone: false, space: 'street', x: from[0], z: from[1], awake: true, state: 'idle', inCar: false, route: null, moving: false });
         x.courierOut = true;
@@ -100,20 +116,20 @@ function road(x) {
         M.moving = false;
         pass(M, R, 'at the rank');
         x.courierLeavesAt = G.played + T.headsTogetherRealSeconds;
-      } else if (!M.route || !M.moving) goToPoint(M, R.x + 0.9, R.z + 0.9);
+      } else if (!M.route || !M.moving) goToPoint(M, R.x + N_X_0P9, R.z + N_Z);
     }
     return;
   }
   if (x.courierOut && G.played >= (x.courierLeavesAt || 0)) {
     x.courierOut = false;
     M.hold = false;
-    M.override = { where: 'off', act: 'idle', until: G.t + 600 };
+    M.override = { where: 'off', act: 'idle', until: G.t + N_T_600 };
     M.goalKey = '';
   }
   if (pending('ron', 'darren')) {
     if (R.chat) return; // still hearing it
     keep(D, 'pave');
-    const dAt = D.space === 'street' && !D.moving && hyp(D.x, D.z, SPOTS.pave[0], SPOTS.pave[1]) < 3;
+    const dAt = D.space === 'street' && !D.moving && hyp(D.x, D.z, SPOTS.pave[0], SPOTS.pave[1]) < N_HYP_3;
     if (!dAt) return;
     if (together(R, D, T.tellsWithinMetres)) {
       R.route = null;
@@ -122,14 +138,14 @@ function road(x) {
       x.ronBackAt = G.played + T.headsTogetherRealSeconds;
     } else if (!R.route || !R.moving) {
       R.override = null;
-      goToPoint(R, D.x + 0.8, D.z + 0.9);
+      goToPoint(R, D.x + N_X_0P8, D.z + N_Z);
     }
     return;
   }
   if (x.ronBackAt && G.played >= x.ronBackAt) {
     x.ronBackAt = 0;
     R.hold = false;
-    send(R, 'rank', 'idle', G.t + 120);
+    send(R, 'rank', 'idle', G.t + N_T_120);
   }
   // Darren keeps to the pavement until he has said it
   const unsaid = x.things.some((th) => th.knows.darren && !th.saidBy.darren);
@@ -151,11 +167,11 @@ function faces(x) {
   const D = P_('darren'),
     kn = x.things.filter((th) => th.knows.darren && !th.saidBy.darren);
   if (D && kn.length && !D.chat && !D.moving && inView(D, T.saysWithinMetres) && !ui.subs.length) {
-    const [line, what] = darrenLine(x.things.filter((th) => th.knows.darren && G.t - th.t < 2880));
+    const [line, what] = darrenLine(x.things.filter((th) => th.knows.darren && G.t - th.t < N_DARREN));
     for (const th of kn) th.saidBy.darren = Math.round(G.t);
     D.ang = Math.atan2(t.x - D.x, t.z - D.z);
     D.mind.look = T.lookHeldRealSeconds;
-    sub(line, D.def.name, 'face', 7);
+    sub(line, D.def.name, 'face', N_SUB_FACE_ARG_3);
     if (G.hooks.sfx) G.hooks.sfx('face');
     G.stats.comebacks++;
     note(`Darren Milner knows he ${what}. He said so to his face, outside Mickey's; he had it from Ron.`, 'note', 'back-darren-' + dayNow(), { who: 'darren', how: 'Said to his face', sure: 'sure' });

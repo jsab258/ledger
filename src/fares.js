@@ -10,6 +10,12 @@ import { setMarker } from './render/sync.js';
 import { fl } from './work.js';
 import { earn } from './money.js';
 import { RULES } from './rules.js';
+import { num } from './game/data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_HYP = num('code.top.fares.hyp');
+const N_SUB_ARG_3 = num('code.top.fares.sub_arg_3');
+const N_SUB_FACE_ARG_3 = num('code.top.fares.sub_face_arg_3');
+const N_SUB_PAULINE_ON_THE_RADIO_ARG_3 = num('code.top.fares.sub_pauline_on_the_radio_arg_3');
 const CROWD = RULES.crowd;
 
 const FARE = RULES.fares;
@@ -63,7 +69,7 @@ export function fareOffer(special, quiet) {
   f.t = FARE.offerStandsRealSeconds;
   st.fare = f;
   if (!quiet) {
-    sub(`Car wanted, ${f.from} to ${D.n}. ${f.who ? 'Asked for you, love.' : 'Any car.'}`, 'Pauline, on the radio', 'face', 6);
+    sub(`Car wanted, ${f.from} to ${D.n}. ${f.who ? 'Asked for you, love.' : 'Any car.'}`, 'Pauline, on the radio', 'face', N_SUB_PAULINE_ON_THE_RADIO_ARG_3);
     if (G.hooks.sfx) G.hooks.sfx('radio');
   }
   fareUI();
@@ -98,7 +104,7 @@ export function fareAccept() {
   P.route = null;
   P.moving = false;
   P.gone = false;
-  if (!(P.space === 'street' && !P.gone && hyp(P.x, P.z, f.sx, f.sz) < 12)) {
+  if (!(P.space === 'street' && !P.gone && hyp(P.x, P.z, f.sx, f.sz) < N_HYP)) {
     // (a fare not already waiting there is put there: the crowd's fares, and named ones away from their pick-up)
     P.space = 'street';
     P.x = f.sx;
@@ -114,7 +120,7 @@ export function fareAccept() {
       "Car two? That you, love? Go on then. Don't take the long way, they notice.",
       'Pauline, on the radio',
       'over',
-      6,
+      N_SUB_ARG_3,
     );
   }
   fareUI();
@@ -262,7 +268,7 @@ async function fareDone(f, P, D) {
     G.money.fares += paid;
     G.money.sinceWash += paid;
     // the fare is spoken by the one who pays it, in words; then it is in the fare book (the Ledger's Money page says so)
-    sub(`${cap1(pounds(paid))}. ${paid === f.pay ? 'There you are.' : 'That is what there is.'}`, tomName(P), 'face', 4);
+    sub(`${cap1(pounds(paid))}. ${paid === f.pay ? 'There you are.' : 'That is what there is.'}`, tomName(P), 'face', N_SUB_FACE_ARG_3);
     if (G.hooks.sfx) G.hooks.sfx('coin');
     note(`A fare: ${f.who && !P.anon ? P.def.name : 'a fare'}, from ${f.from} to ${D.n}. ${cap1(pounds(paid))}, in the fare book.`, 'fare', 'fare:' + G.money.fareCount, { who: P.anon ? undefined : P.id, how: 'Paid into his hand' });
   }

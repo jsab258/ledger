@@ -4,20 +4,40 @@
 // no rung, standing or heat is ever a number on screen.
 import { TUNE as T } from '../tune/rise.js';
 import { TUNE as E } from '../tune/econ.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_AGE = num('code.pieces.rise.age');
+const N_AT = num('code.pieces.rise.at');
+const N_FRONT_PAYS_PENCE_PER_WEEK = num('code.pieces.rise.front_pays_pence_per_week');
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_HOUR_12 = num('code.pieces.rise.hour_12');
+const N_HOUR_16 = num('code.pieces.rise.hour_16');
+const N_KEEPER_NERVE_0P5 = num('code.pieces.rise.keeper_nerve_0p5');
+const N_KEEPER_NERVE_0P7 = num('code.pieces.rise.keeper_nerve_0p7');
+const N_MIN_ARG_1_3 = num('code.pieces.rise.min_arg_1_3');
+const N_MIN_ARG_1_4 = num('code.pieces.rise.min_arg_1_4');
+const N_MIN_ARG_2_3 = num('code.pieces.rise.min_arg_2_3');
+const N_MIN_ARG_2_4 = num('code.pieces.rise.min_arg_2_4');
+const N_ROUND = num('code.pieces.rise.round');
+const N_ROUND_ARG_0 = num('code.pieces.rise.round_arg_0');
+const N_RUNG_NOW = num('code.pieces.rise.rung_now');
+const N_R_3 = num('code.pieces.rise.r_3');
+const N_R_4 = num('code.pieces.rise.r_4');
+const N_TO = num('code.pieces.rise.to');
 
 // Which rung his holdings make. h: { cars, recruits, answeredSheila, fronts, rounds, contract, nightDesk, menAtTheGate, brief }
 function rung(h) {
   let r = 1;
   if (h.answeredSheila && h.cars >= T.rung2.cars && h.recruits >= T.rung2.recruits) r = 2;
-  if (r === 2 && h.cars >= T.rung3.cars && h.fronts >= T.rung3.fronts && h.rounds >= T.rung3.rounds && h.contract && h.nightDesk) r = 3;
-  if (r === 3 && h.fronts >= T.rung4.fronts && h.rounds >= T.rung4.rounds && h.menAtTheGate && h.brief) r = 4;
+  if (r === 2 && h.cars >= T.rung3.cars && h.fronts >= T.rung3.fronts && h.rounds >= T.rung3.rounds && h.contract && h.nightDesk) r = N_R_3;
+  if (r === N_R_3 && h.fronts >= T.rung4.fronts && h.rounds >= T.rung4.rounds && h.menAtTheGate && h.brief) r = N_R_4;
   return { rung: r };
 }
 // A step never goes back: the rung he has reached is the highest he ever held.
 const reached = (was, now) => Math.max(was, now);
 // What a person calls him: the gate is knowing, not liking; never above the rung's own name; never back.
 function calls(p, rungNow) {
-  let n = !p.knowsHim ? 1 : Math.min(rungNow + (p.close ? 1 : 0), p.close ? 4 : 3, rungNow >= 4 && p.close ? 4 : 3);
+  let n = !p.knowsHim ? 1 : Math.min(rungNow + (p.close ? 1 : 0), p.close ? N_MIN_ARG_1_4 : N_MIN_ARG_1_3, rungNow >= N_RUNG_NOW && p.close ? N_MIN_ARG_2_4 : N_MIN_ARG_2_3);
   if (p.id === 'sheila' && !p.trusts) n = Math.min(n, 1); // Sheila withholds his name until she trusts him
   n = Math.max(n, p.calledBefore || 0);
   return { level: n, name: T.names[n] };
@@ -32,15 +52,15 @@ function dial(state, ev) {
   const s = Object.assign({ at: 0, top: 0, quietSinceT: null, who: null }, state);
   if (ev.what === 'quiet') {
     const floor = s.top > 0 ? T.dialNeverBelowAfterRising : 0;
-    if (s.at > floor && s.quietSinceT != null && ev.t - s.quietSinceT >= T.dialFallsAfterQuietGameDays * 1440) return Object.assign(s, { at: s.at - 1, quietSinceT: ev.t });
+    if (s.at > floor && s.quietSinceT != null && ev.t - s.quietSinceT >= T.dialFallsAfterQuietGameDays * N_GAME_MINUTES_PER_DAY) return Object.assign(s, { at: s.at - 1, quietSinceT: ev.t });
     return s;
   }
   if (!ev.seenOrHeard) return s; // ER-FIGHT-08
-  const to = ev.what === 'gun seen' ? 1 : ev.what === 'shot heard' ? 2 : ev.what === 'crew armed' || ev.what === 'second shooting' ? 3 : s.at;
+  const to = ev.what === 'gun seen' ? 1 : ev.what === 'shot heard' ? 2 : ev.what === 'crew armed' || ev.what === 'second shooting' ? N_TO : s.at;
   if (to > s.at) return Object.assign(s, { at: Math.min(to, s.at + (ev.what === 'shot heard' && s.at === 0 ? 2 : 1)), top: Math.max(s.top, to), quietSinceT: ev.t, who: s.who || ev.by || null });
   return Object.assign(s, { quietSinceT: ev.t });
 }
-const dialMeans = (at) => ({ name: T.dial[at], rivalsTopMenCarry: at >= 1, armedOfficersForGunCalls: at >= 2, armedCars: at >= 3 ? T.armedCarsAtWar : 0, stopAndSearch: at >= 3, shotCanKill: at >= 3, carriersPerSideAtMost: at >= 3 ? T.carriersPerSideAtWar : at >= 1 ? 1 : 0, nightFaresShare: at >= 3 ? T.warNightFaresShare : 1 });
+const dialMeans = (at) => ({ name: T.dial[at], rivalsTopMenCarry: at >= 1, armedOfficersForGunCalls: at >= 2, armedCars: at >= N_AT ? T.armedCarsAtWar : 0, stopAndSearch: at >= N_AT, shotCanKill: at >= N_AT, carriersPerSideAtMost: at >= N_AT ? T.carriersPerSideAtWar : at >= 1 ? 1 : 0, nightFaresShare: at >= N_AT ? T.warNightFaresShare : 1 });
 // A gun reaches him only through a person (bought, stolen, taken) or once, found at Mickey's.
 const gun = (how, s = {}) => (['bought', 'stolen', 'taken'].includes(how) && s.from ? { has: true, through: s.from } : how === 'found' && !s.foundBefore ? { has: true, through: "Mickey's" } : { has: false, through: null });
 // The firm: a bought car joins the board; a rank is won by days there; accounts add fares to the book.
@@ -80,13 +100,13 @@ function firm(f, ev) {
 }
 const firmFresh = () => ({ cars: [{ id: 'car1', driver: 'kevin', rank: 'mickeys' }, { id: 'car2', driver: 'terry', rank: 'mickeys' }], ranks: ['mickeys'], rankDays: {}, accounts: [], unpaidWeeks: 0 });
 // What the firm's day brings the book, with the other firm taking fares after a drive-off (and giving them back).
-const firmFares = (f, hitAndRunFareShare = 1) => ({ carsOut: f.cars.filter((c) => c.driver).length, accountFares: f.accounts.length * T.accountFaresPerDay, share: hitAndRunFareShare, toOtherFirm: Math.round((1 - hitAndRunFareShare) * 100) / 100 });
+const firmFares = (f, hitAndRunFareShare = 1) => ({ carsOut: f.cars.filter((c) => c.driver).length, accountFares: f.accounts.length * T.accountFaresPerDay, share: hitAndRunFareShare, toOtherFirm: Math.round((1 - hitAndRunFareShare) * N_ROUND_ARG_0) / N_ROUND });
 // Fronts and rounds: money and trouble reach him only through the named man; short if the man is.
 function front(id, s) {
   const F = T.fronts[id];
   if (!F) return {  };
   if (!s.held) return {  };
-  const pence = Math.round(T.frontPaysPencePerWeek * (s.manShort ? 0.5 : 1));
+  const pence = Math.round(T.frontPaysPencePerWeek * (s.manShort ? N_FRONT_PAYS_PENCE_PER_WEEK : 1));
   return { through: F.man, pence, trouble: s.trouble ? { reaches: 'through ' + F.man, what: s.trouble } : null };
 }
 // Hold-ups (A41): rare and late, loud, always witnessed, never a game over.
@@ -95,7 +115,7 @@ function holdupMay(s) {
   if (!s.weaponOut) return { may: false };
   if (s.gun && !s.gunThrough) return { may: false };
   if (!T.holdupTargets.includes(s.target)) return { may: false };
-  if (s.keeper && (s.keeper.age >= 60 || s.keeper.priest)) return { may: false };
+  if (s.keeper && (s.keeper.age >= N_AGE || s.keeper.priest)) return { may: false };
   if ((s.heldUpBefore || []).includes(s.target)) return { may: false };
   if (s.thisWeek >= T.holdupOneAWeekThenShopsShut && s.streetOnEdge) return { may: false };
   return { may: true };
@@ -104,9 +124,9 @@ function holdup(s, input) {
   const till = s.tillPence;
   const base = { witnesses: ['keeper'].concat(s.inside || []), reported: !T.holdupNeverReports.includes(s.target) };
   if (input === 'go') return Object.assign(base, { outcome: 'walked away', take: 0, flow: null });
-  if (s.keeperNerve >= 0.7 && input !== 'threaten again') return Object.assign(base, { outcome: 'the keeper stands: a fight on the ladder', take: 0, flow: null });
-  if (s.keeperNerve >= 0.5 && input === 'wait' && !s.waited) return Object.assign(base, { outcome: 'stalls', take: 0, flow: null });
+  if (s.keeperNerve >= N_KEEPER_NERVE_0P7 && input !== 'threaten again') return Object.assign(base, { outcome: 'the keeper stands: a fight on the ladder', take: 0, flow: null });
+  if (s.keeperNerve >= N_KEEPER_NERVE_0P5 && input === 'wait' && !s.waited) return Object.assign(base, { outcome: 'stalls', take: 0, flow: null });
   return Object.assign(base, { outcome: 'given', take: till, flow: till > 0 ? { from: 'world', to: 'tin', pence: till, why: 'taken from the till at ' + s.target } : null });
 }
-const till = (hour) => (hour < 12 ? T.tillPenceByHour.morning : hour < 16 ? T.tillPenceByHour.afternoon : T.tillPenceByHour.evening);
+const till = (hour) => (hour < N_HOUR_12 ? T.tillPenceByHour.morning : hour < N_HOUR_16 ? T.tillPenceByHour.afternoon : T.tillPenceByHour.evening);
 export const PIECE = { name: 'rise', fns: { rung, reached, calls, door, dial, dialMeans, gun, firm, firmFresh, firmFares, front, holdupMay, holdup, till } };

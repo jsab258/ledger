@@ -2,13 +2,17 @@
 // RULE PIECE: crew (DESIGN 12, A16, A40). Pure. Unreal ports it and passes test/cases/crew.json.
 // His power is people. Crew act on orders; an accomplice is the risk, not the alibi; the sign comes before the break.
 import { TUNE as T } from '../tune/crew.js';
+import { num } from '../data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_LOYALTY = num('code.pieces.crew.loyalty');
+const N_NERVE = num('code.pieces.crew.nerve');
 
 // An order in the field: two inputs at most, answered within a second; a man who cannot do it says why (ER-CREW-01).
 function order(what, man, s = {}) {
   if (!T.orders.includes(what)) return { ok: false, says: 'no such order' };
   if (!man || man.gone) return { ok: false, says: 'nobody there to tell' };
   if (what === 'drive' && !man.drives) return { ok: false, says: '"I never learned, boss."' };
-  if (what === 'lean on him' && man.nerve < 0.4) return { ok: false, says: '"Not me. Get Ron."' };
+  if (what === 'lean on him' && man.nerve < N_NERVE) return { ok: false, says: '"Not me. Get Ron."' };
   if (what === 'take this there' && !s.thing) return { ok: false, says: '"Take what?"' };
   return { ok: true, says: 'a nod' };
 }
@@ -44,7 +48,7 @@ function fate(man, s) {
   if (s.arrested) return 'arrested';
   if (s.broke && s.rivalNear) return 'talks to a rival';
   if (s.broke) return 'frightened off';
-  if (s.rivalOffer && man.loyalty < 0.4) return 'poached';
+  if (s.rivalOffer && man.loyalty < N_LOYALTY) return 'poached';
   return 'holds';
 }
 export const PIECE = { name: 'crew', fns: { order, send, recruit, strain, atSide, fate } };

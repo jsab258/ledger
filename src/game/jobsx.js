@@ -13,13 +13,18 @@ import { JOBS } from './tune/jobsx.js';
 import { PIECE as JOB } from './pieces/jobs.js';
 import { direct, goalDone } from './way.js';
 import { startTail } from './foot.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_GAME_MINUTES_PER_DAY = num('clock.game_minutes_per_day');
+const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
+const N_N = num('code.jobsx.n');
 
 const T = RULES.game.jobsx;
 const J = JOB.fns;
 const SPEC = Object.fromEntries(JOBS.map((j) => [j.id, j]));
 // The spec as the piece reads it: each step's window is put on the town's clock when the step opens.
 const forPiece = (s, job) => Object.assign({}, s, { steps: s.steps.map((st, i) => Object.assign({}, st, { window: job && job.windows && job.windows[i] ? job.windows[i] : undefined })) });
-export const SPEC_FAULTS = JOBS.flatMap((s) => J.validate(Object.assign({}, s, { steps: s.steps.map((st) => Object.assign({}, st, { window: st.window ? { fromT: st.window.fromHour * 60, untilT: st.window.untilHour * 60 } : undefined })) })).map((f) => s.id + ': ' + f));
+export const SPEC_FAULTS = JOBS.flatMap((s) => J.validate(Object.assign({}, s, { steps: s.steps.map((st) => Object.assign({}, st, { window: st.window ? { fromT: st.window.fromHour * N_GAME_MINUTES_PER_HOUR, untilT: st.window.untilHour * N_GAME_MINUTES_PER_HOUR } : undefined })) })).map((f) => s.id + ': ' + f));
 
 // The states that offer a job. Offered by a person, on a state, never by a marker or the clock alone (law 1).
 const WHEN = {
@@ -57,7 +62,7 @@ function apply(id, ev) {
     if (st.window) {
       // windows, not minutes: the next window of at least two game hours on the town's clock
       const d = hourNow() < st.window.untilHour ? dayNow() : dayNow() + 1;
-      job.windows[job.step] = { fromT: d * 1440 + st.window.fromHour * 60, untilT: d * 1440 + st.window.untilHour * 60 };
+      job.windows[job.step] = { fromT: d * N_GAME_MINUTES_PER_DAY + st.window.fromHour * N_GAME_MINUTES_PER_HOUR, untilT: d * N_GAME_MINUTES_PER_DAY + st.window.untilHour * N_GAME_MINUTES_PER_HOUR };
     }
     objective(job);
   }
@@ -91,7 +96,7 @@ function messages() {
   for (const spec of JOBS) {
     if (x.jobs[spec.id] || x.messaged[spec.id] || !WHEN[spec.when]()) continue;
     x.due[spec.id] = x.due[spec.id] || Math.round(G.t);
-    if (G.t - x.due[spec.id] > 240) {
+    if (G.t - x.due[spec.id] > N_N) {
       x.messaged[spec.id] = Math.round(G.t);
       const giver = P_(spec.giver);
       write(`${spec.channel === 'a message' ? 'Sheila' : 'Pauline'} took a message: ${giver.def.name} wants a word, at ${spec.channelPlace}.`, { key: 'msg:' + spec.id, who: spec.giver, how: 'A message at the office' });
@@ -130,7 +135,7 @@ function stepWatch(dt) {
       // minding (1.6.5): being seen at somebody's shoulder; the town's eyes record who stood with whom
       // each world step is one step of time: while he waits the world takes more whole steps (8.11.2), so
       // the waiting speed is never counted a second time here
-      job.mindT = (job.mindT || 0) + (dt * 60) / RULES.time.realSecondsPerGameHour;
+      job.mindT = (job.mindT || 0) + (dt * N_GAME_MINUTES_PER_HOUR) / RULES.time.realSecondsPerGameHour;
       if (job.mindT >= st.mind.minutes) {
         const m = J.minding(job.mindT);
         act('minded', { target: st.mind.with, place: p.name });

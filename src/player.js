@@ -17,6 +17,112 @@ import { setInside } from './render/effects.js';
 import { AT_ONCE } from './talk_lines.js';
 import { RULES } from './rules.js';
 import { gameKey, gameCarPrompts, freshLine } from './game/index.js';
+import { num } from './game/data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_ABS_1EM3 = num('code.top.player.abs_1em3');
+const N_ABS_2P4 = num('code.top.player.abs_2p4');
+const N_ANG = num('code.top.player.ang');
+const N_ATAN = num('code.top.player.atan');
+const N_A_0P5 = num('code.top.player.a_0p5');
+const N_A_6 = num('code.top.player.a_6');
+const N_BUBBLE_ARG_2 = num('code.top.player.bubble_arg_2');
+const N_CAB_ARM_SWING_PER_SECOND = num('code.top.player.cab_arm_swing_per_second');
+const N_CLAMP = num('code.top.player.clamp');
+const N_CLAMP_ARG_1_0P1 = num('code.top.player.clamp_arg_1_0p1');
+const N_CLAMP_ARG_1_0P12 = num('code.top.player.clamp_arg_1_0p12');
+const N_CLAMP_ARG_1_0P42 = num('code.top.player.clamp_arg_1_0p42');
+const N_CLAMP_ARG_1_0P7 = num('code.top.player.clamp_arg_1_0p7');
+const N_CLAMP_ARG_1_2P6 = num('code.top.player.clamp_arg_1_2p6');
+const N_CLAMP_ARG_2_0P7 = num('code.top.player.clamp_arg_2_0p7');
+const N_CLAMP_ARG_2_1P0 = num('code.top.player.clamp_arg_2_1p0');
+const N_CLAMP_ARG_2_1P1 = num('code.top.player.clamp_arg_2_1p1');
+const N_CLAMP_ARG_2_1P15 = num('code.top.player.clamp_arg_2_1p15');
+const N_CLAMP_ARG_2_9 = num('code.top.player.clamp_arg_2_9');
+const N_D = num('code.top.player.d');
+const N_DEEPER_ARG_0 = num('code.top.player.deeper_arg_0');
+const N_DIST_5P4 = num('code.top.player.dist_5p4');
+const N_DIST_6P4 = num('code.top.player.dist_6p4');
+const N_DT_0P7 = num('code.top.player.dt_0p7');
+const N_DT_1P2 = num('code.top.player.dt_1p2');
+const N_DT_3 = num('code.top.player.dt_3');
+const N_DX_50 = num('code.top.player.dx_50');
+const N_DX_60 = num('code.top.player.dx_60');
+const N_DY_50 = num('code.top.player.dy_50');
+const N_DY_60 = num('code.top.player.dy_60');
+const N_EXP_ARG_0 = num('code.top.player.exp_arg_0');
+const N_FX = num('code.top.player.fx');
+const N_FZ = num('code.top.player.fz');
+const N_HEAVY_WHEN_HELD_REAL_MILLISECONDS = num('code.top.player.heavy_when_held_real_milliseconds');
+const N_IDLE_0P8 = num('code.top.player.idle_0p8');
+const N_IDLE_1P2 = num('code.top.player.idle_1p2');
+const N_IDLE_1P6 = num('code.top.player.idle_1p6');
+const N_IDLE_9 = num('code.top.player.idle_9');
+const N_IN_RECT_ARG_3_0P3 = num('code.top.player.in_rect_arg_3_0p3');
+const N_IN_RECT_ARG_3_0P35 = num('code.top.player.in_rect_arg_3_0p35');
+const N_K_12 = num('code.top.player.k_12');
+const N_K_32P2 = num('code.top.player.k_32p2');
+const N_L = num('code.top.player.l');
+const N_LAST_P = num('code.top.player.last_p');
+const N_LOOK_AT_ARG_0 = num('code.top.player.look_at_arg_0');
+const N_LOOK_AT_ARG_1 = num('code.top.player.look_at_arg_1');
+const N_MAT = num('code.top.player.mat');
+const N_MAX_ARG_0_0P5 = num('code.top.player.max_arg_0_0p5');
+const N_MAX_ARG_0_0P9 = num('code.top.player.max_arg_0_0p9');
+const N_MAX_ARG_1_0P25 = num('code.top.player.max_arg_1_0p25');
+const N_MAX_ARG_1_5P2 = num('code.top.player.max_arg_1_5p2');
+const N_MIN_ARG_1 = num('code.top.player.min_arg_1');
+const N_MOVEMENT_X = num('code.top.player.movement_x');
+const N_MOVEMENT_Y = num('code.top.player.movement_y');
+const N_N = num('code.top.player.n');
+const N_PITCH_0P004 = num('code.top.player.pitch_0p004');
+const N_PITCH_0P3 = num('code.top.player.pitch_0p3');
+const N_PITCH_0P62 = num('code.top.player.pitch_0p62');
+const N_PX = num('code.top.player.px');
+const N_PY_0P3 = num('code.top.player.py_0p3');
+const N_PY_3 = num('code.top.player.py_3');
+const N_RANDOM = num('code.top.player.random');
+const N_ROOM_POS_MICKEYS_ARG_1 = num('code.top.player.room_pos_mickeys_arg_1');
+const N_ROOM_POS_MICKEYS_ARG_2 = num('code.top.player.room_pos_mickeys_arg_2');
+const N_R_0P1 = num('code.top.player.r_0p1');
+const N_R_1P5 = num('code.top.player.r_1p5');
+const N_SET_ARG_0 = num('code.top.player.set_arg_0');
+const N_SET_ARG_1 = num('code.top.player.set_arg_1');
+const N_SIGN = num('code.top.player.sign');
+const N_SIN_0P4 = num('code.top.player.sin_0p4');
+const N_SIN_1P6 = num('code.top.player.sin_1p6');
+const N_SIN_3 = num('code.top.player.sin_3');
+const N_SOLID_CAM = num('code.top.player.solid_cam');
+const N_STAIR_0P5 = num('code.top.player.stair_0p5');
+const N_STAIR_0P9 = num('code.top.player.stair_0p9');
+const N_SUB_ARG_3_2P5 = num('code.top.player.sub_arg_3_2p5');
+const N_SUB_ARG_3_3 = num('code.top.player.sub_arg_3_3');
+const N_SUB_ARG_3_3P5 = num('code.top.player.sub_arg_3_3p5');
+const N_SUB_ARG_3_4 = num('code.top.player.sub_arg_3_4');
+const N_S_0P35 = num('code.top.player.s_0p35');
+const N_S_0P45 = num('code.top.player.s_0p45');
+const N_S_0P6 = num('code.top.player.s_0p6');
+const N_TAN_ARG_0 = num('code.top.player.tan_arg_0');
+const N_TRANSFORM = num('code.top.player.transform');
+const N_TX = num('code.top.player.tx');
+const N_TY_0P15 = num('code.top.player.ty_0p15');
+const N_TY_1P35 = num('code.top.player.ty_1p35');
+const N_TY_1P5 = num('code.top.player.ty_1p5');
+const N_TY_2P6 = num('code.top.player.ty_2p6');
+const N_TY_3P4 = num('code.top.player.ty_3p4');
+const N_TZ = num('code.top.player.tz');
+const N_T_0P04 = num('code.top.player.t_0p04');
+const N_T_0P05 = num('code.top.player.t_0p05');
+const N_T_0P07 = num('code.top.player.t_0p07');
+const N_T_0P55 = num('code.top.player.t_0p55');
+const N_V = num('code.top.player.v');
+const N_WAITING = num('code.top.player.waiting');
+const N_X = num('code.top.player.x');
+const N_Y = num('code.top.player.y');
+const N_YAW_0P006 = num('code.top.player.yaw_0p006');
+const N_YAW_1P57 = num('code.top.player.yaw_1p57');
+const N_Z_24 = num('code.top.player.z_24');
+const N_Z_46 = num('code.top.player.z_46');
+const N_Z_70 = num('code.top.player.z_70');
 const SHOPS = RULES.shops;
 const PADS = RULES.pad;
 const LAD = RULES.ladder;
@@ -26,15 +132,15 @@ const STORY = RULES.story;
 export const keys = {},
   cam = {
     yaw: Math.PI,
-    pitch: 0.3,
-    dist: 5.4,
+    pitch: N_PITCH_0P3,
+    dist: N_DIST_5P4,
     px: 0,
-    py: 3,
+    py: N_PY_3,
     pz: 0,
     tx: 0,
-    ty: 1.5,
+    ty: N_TY_1P5,
     tz: 0,
-    idle: 9,
+    idle: N_IDLE_9,
     shake: 0,
   };
 const touch = { x: 0, y: 0, on: false, run: false };
@@ -132,17 +238,17 @@ export function initPlayer(cv, cameraObj) {
   addEventListener('mouseup', (e) => {
     if (mbtn === 2) fightBlock(false);
     if (mbtn === 0 && F.on && F.rung >= LAD.strikeRung && !ui.modal)
-      fightInput((worldClock().tick - mdown) * STEP_SECONDS * 1000 > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
+      fightInput((worldClock().tick - mdown) * STEP_SECONDS * N_HEAVY_WHEN_HELD_REAL_MILLISECONDS > LAD.heavyWhenHeldRealMilliseconds ? 'heavy' : 'light');
     mbtn = -1;
   });
   addEventListener('mousemove', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
     if (locked || mbtn >= 0) {
-      cam.yaw -= e.movementX * 0.0028 * G.settings.sens;
+      cam.yaw -= e.movementX * N_MOVEMENT_X * G.settings.sens;
       cam.pitch = clamp(
-        cam.pitch + e.movementY * 0.0022 * G.settings.sens * (G.settings.invertY ? -1 : 1),
-        -0.12,
-        1.15,
+        cam.pitch + e.movementY * N_MOVEMENT_Y * G.settings.sens * (G.settings.invertY ? -1 : 1),
+        -N_CLAMP_ARG_1_0P12,
+        N_CLAMP_ARG_2_1P15,
       );
       cam.idle = 0;
     }
@@ -151,7 +257,7 @@ export function initPlayer(cv, cameraObj) {
   cv.addEventListener(
     'wheel',
     (e) => {
-      cam.dist = clamp(cam.dist + Math.sign(e.deltaY) * 0.5, 2.6, 9);
+      cam.dist = clamp(cam.dist + Math.sign(e.deltaY) * N_SIGN, N_CLAMP_ARG_1_2P6, N_CLAMP_ARG_2_9);
     },
     { passive: true },
   );
@@ -217,7 +323,7 @@ function coat() {
       : 'Coat off, over your arm.',
     '',
     'over',
-    3.5,
+    N_SUB_ARG_3_3P5,
   );
   if (G.hooks.sfx) G.hooks.sfx('paper');
 }
@@ -243,14 +349,14 @@ function carKey(again) {
   if (!c.keys) return again ? null : sub('Locked. The keys will be in the office.', '', 'over');
   t.inCar = true;
   c.v = 0;
-  cam.idle = 9;
+  cam.idle = N_IDLE_9;
   feel.early = null;
   if (G.hooks.sfx) G.hooks.sfx('cardoor');
 }
 export function enterRoom(id, quiet) {
   const t = G.tom,
     r = ROOMS[id];
-  const [x, z] = roomPos(id, r.mat[0], r.mat[1] - 0.9);
+  const [x, z] = roomPos(id, r.mat[0], r.mat[1] - N_MAT);
   t.space = id;
   t.x = x;
   t.z = z;
@@ -259,8 +365,8 @@ export function enterRoom(id, quiet) {
   setInside(r);
   ui.roomName = r.name;
   cam.yaw = Math.PI;
-  cam.pitch = 0.62;
-  cam.dist = 6.4;
+  cam.pitch = N_PITCH_0P62;
+  cam.dist = N_DIST_6P4;
   snapCam();
   if (!quiet && G.hooks.sfx) G.hooks.sfx('door');
   if (G.hooks.ambience) G.hooks.ambience(id);
@@ -268,7 +374,7 @@ export function enterRoom(id, quiet) {
     const S = G.people.sylvia;
     if (S && S.space === 'home') {
       S.wake = 1;
-      sub("The stair creaks. Mrs Rennison's door stands an inch open.", '', 'over', 4);
+      sub("The stair creaks. Mrs Rennison's door stands an inch open.", '', 'over', N_SUB_ARG_3_4);
     }
   }
 }
@@ -279,11 +385,11 @@ export function leaveRoom(exit2) {
   if (r.upFrom) {
     // the one-shot: a room up a stair is left down the stair, into the room below
     enterRoom(r.upFrom, true);
-    const [sx, sz] = roomPos(r.upFrom, r.stair[0] - 0.9, r.stair[1] - 0.5);
+    const [sx, sz] = roomPos(r.upFrom, r.stair[0] - N_STAIR_0P9, r.stair[1] - N_STAIR_0P5);
     t.x = sx;
     t.z = sz;
-    t.ang = -1.57;
-    cam.yaw = -1.57;
+    t.ang = -N_ANG;
+    cam.yaw = -N_YAW_1P57;
     snapCam();
     if (G.hooks.sfx) G.hooks.sfx('stair');
     return;
@@ -296,8 +402,8 @@ export function leaveRoom(exit2) {
   setInside(null);
   ui.roomName = null;
   cam.yaw = s[2];
-  cam.pitch = 0.3;
-  cam.dist = 5.4;
+  cam.pitch = N_PITCH_0P3;
+  cam.dist = N_DIST_5P4;
   snapCam();
   if (G.hooks.sfx) G.hooks.sfx('door');
   if (G.hooks.ambience) G.hooks.ambience(null);
@@ -345,7 +451,7 @@ export function buildPrompts() {
           t: isOpen(id) ? 'Go into ' + r.name : r.name + ': shut',
           run: () => {
             if (isOpen(id)) enterRoom(id);
-            else sub('Shut. A card in the door gives the hours.', '', 'over', 2.5);
+            else sub('Shut. A card in the door gives the hours.', '', 'over', N_SUB_ARG_3_2P5);
           },
         });
     }
@@ -356,10 +462,10 @@ export function buildPrompts() {
         t: "Back door of Mickey's",
         run: () => {
           enterRoom('mickeys');
-          const [x, z] = roomPos('mickeys', 5.6, 1.6);
+          const [x, z] = roomPos('mickeys', N_ROOM_POS_MICKEYS_ARG_1, N_ROOM_POS_MICKEYS_ARG_2);
           t.x = x;
           t.z = z;
-          t.ang = -1.57;
+          t.ang = -N_ANG;
         },
       });
     if (nearCar(TOMS.cabWithinMetres)) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
@@ -371,7 +477,7 @@ export function buildPrompts() {
           run: () => {
             t.weapon = p.hand;
             fightCarried(p); // round 4: so it can break, and a broken one stays broken
-            sub('A ' + p.hand + ', to hand if it comes to that.', '', 'over', 3);
+            sub('A ' + p.hand + ', to hand if it comes to that.', '', 'over', N_SUB_ARG_3_3);
           },
         });
         break;
@@ -413,7 +519,7 @@ export function talkTo(P) {
     bubble(
       P,
       freshLine(P.def.bark || (P.lad ? BARKS.lads : nightF() > STORY.nightVoicesAboveNight ? BARKS.night : BARKS.day), 'Aye.'),
-      3.5,
+      N_BUBBLE_ARG_2,
     );
     P.mind.look = STORY.looksAfterBarkingRealSeconds;
     return;
@@ -446,9 +552,9 @@ function solidFor(x, z) {
         const d = hyp(x, z, cx, cz);
         return d < TOMS.cabBodyRadiusMetres && d < hyp(t.x, t.z, cx, cz);
       };
-    for (const k of [1.3, 0, -1.3]) if (deeper(c.x + Math.sin(c.ang) * k, c.z + Math.cos(c.ang) * k)) return true;
+    for (const k of [N_N, 0, -N_N]) if (deeper(c.x + Math.sin(c.ang) * k, c.z + Math.cos(c.ang) * k)) return true;
     if (!G.people.kevin?.gone || hour() < TOMS.kevinsCabOutFromHour || hour() > TOMS.kevinsCabBackAtHour) {
-      for (const k of [1.3, 0, -1.3]) if (deeper(4.1, 32.2 + k)) return true;
+      for (const k of [N_N, 0, -N_N]) if (deeper(N_DEEPER_ARG_0, N_K_32P2 + k)) return true;
     }
     if (footSolid(x, z, t.x, t.z, TOMS.bodyRadiusMetres)) return true;
   }
@@ -504,7 +610,7 @@ export function stepPlayer(dt) {
   let mx = kx + ax,
     my = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + touch.y;
   if (!keys.KeyZ) waitBroken = false;
-  const waiting = !!keys.KeyZ && !waitBroken && !t.inCar && !F.on && Math.abs(mx) + Math.abs(my + pad.y) < 0.1;
+  const waiting = !!keys.KeyZ && !waitBroken && !t.inCar && !F.on && Math.abs(mx) + Math.abs(my + pad.y) < N_WAITING;
   ui.wait = waiting;
   G.fast = waiting ? TOMS.waitingTimeRunsTimes : 1;
   // round 6: the pad's right stick looks about, as the mouse does
@@ -532,7 +638,7 @@ export function stepPlayer(dt) {
     stepCar(dt, { x: 0, y: 0 });
     my += pad.y;
     const l = Math.hypot(mx, my),
-      pressing = l > 0.1,
+      pressing = l > N_L,
       fighting = F.on && F.rung >= LAD.strikeRung;
     let sp = 0,
       wx = feel.wx,
@@ -626,7 +732,7 @@ export function stepPlayer(dt) {
     for (const P of G.named.concat(G.crowd)) {
       if (P.gone || P.space !== t.space || P.down || P.inCar) continue;
       const d = hyp(P.x, P.z, t.x, t.z);
-      if (d < TOMS.pushedApartWithinMetres && d > 0.01) {
+      if (d < TOMS.pushedApartWithinMetres && d > N_D) {
         const px = t.x + ((t.x - P.x) / d) * (TOMS.pushedApartWithinMetres - d),
           pz = t.z + ((t.z - P.z) / d) * (TOMS.pushedApartWithinMetres - d);
         // round 6: nobody shoulders him into a lamp post or a parked car
@@ -642,16 +748,16 @@ export function stepPlayer(dt) {
     // onto the nearest ground he can stand on
     if (solidFor(t.x, t.z)) {
       let best = null;
-      for (let r = 0.1; r <= 1.5 && !best; r += 0.1)
-        for (let k = 0; k < 12 && !best; k++) {
-          const a = (k * Math.PI) / 6,
+      for (let r = N_R_0P1; r <= N_R_1P5 && !best; r += N_R_0P1)
+        for (let k = 0; k < N_K_12 && !best; k++) {
+          const a = (k * Math.PI) / N_A_6,
             x = t.x + Math.sin(a) * r,
             z = t.z + Math.cos(a) * r;
           if (!blocked(x, z, TOMS.bodyRadiusMetres) && !(t.space === 'street' && !footClear(x, z, TOMS.bodyRadiusMetres))) best = [x, z];
         }
       if (best) {
         const d = hyp(best[0], best[1], t.x, t.z),
-          step = Math.min(d, 3 * dt);
+          step = Math.min(d, N_DT_3 * dt);
         t.x += ((best[0] - t.x) / d) * step;
         t.z += ((best[1] - t.z) / d) * step;
       }
@@ -667,7 +773,7 @@ export function stepPlayer(dt) {
   }
   lastP -= dt;
   if (lastP <= 0) {
-    lastP = 0.15;
+    lastP = N_LAST_P;
     prompts = buildPrompts();
     if (F.on) prompts = [];
     setPrompts(prompts);
@@ -675,8 +781,8 @@ export function stepPlayer(dt) {
 }
 // ---------- camera ----------
 const solidCam = (x, z) => {
-  for (const b of BLD) if (b.st > 1 && inRect(x, z, b, 0.35)) return true;
-  for (const w of WALLS) if (inRect(x, z, w, 0.3)) return true;
+  for (const b of BLD) if (b.st > 1 && inRect(x, z, b, N_IN_RECT_ARG_3_0P35)) return true;
+  for (const w of WALLS) if (inRect(x, z, w, N_IN_RECT_ARG_3_0P3)) return true;
   return false;
 };
 // Is the camera, where it stands now, inside something solid (a building, a wall, a post, a shelter's side, a vehicle)?
@@ -684,7 +790,7 @@ const solidCam = (x, z) => {
 export function cameraInside() {
   const p = camera.position;
   if (G.tom.space !== 'street') return false;
-  for (const b of BLD) if (b.st > 1 && inRect(p.x, p.z, b, 0) && p.y < 9) return 'building';
+  for (const b of BLD) if (b.st > 1 && inRect(p.x, p.z, b, 0) && p.y < N_Y) return 'building';
   for (const w of WALLS) if (inRect(p.x, p.z, w, 0)) return 'wall';
   if (thinThingAt(p.x, p.z, p.y)) return 'post or shelter';
   if (vehicleAt(p.x, p.z, p.y)) return 'vehicle';
@@ -703,38 +809,38 @@ export function stepCamera(dt) {
     cam.idle = 0;
   } else if (t.inCar) {
     // the study's sprung arm: it swings to sit behind the car, a little late in a turn, never bolted to it
-    if (cam.idle > 1.2) {
-      const w = FEELT.cabArmSwingPerSecond * (0.48 + 0.52 * clamp(Math.abs(G.car.v) / FEELT.cabArmSwingFullAtMetresPerSecond, 0, 1)),
+    if (cam.idle > N_IDLE_1P2) {
+      const w = FEELT.cabArmSwingPerSecond * (N_CAB_ARM_SWING_PER_SECOND + N_CLAMP * clamp(Math.abs(G.car.v) / FEELT.cabArmSwingFullAtMetresPerSecond, 0, 1)),
         err = angDiff(cam.yaw, G.car.ang),
-        h = Math.min(dt, 0.05);
+        h = Math.min(dt, N_MIN_ARG_1);
       cam.yawV = (cam.yawV || 0) + (w * w * err - 2 * w * (cam.yawV || 0)) * h;
       cam.yaw += cam.yawV * h;
     } else cam.yawV = 0;
-  } else if (!room && cam.idle > 1.6 && t.v > 0.5 && !F.on)
+  } else if (!room && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
     cam.yaw +=
-      clamp(angDiff(cam.yaw, t.ang), -0.7 * dt, 0.7 * dt) * (Math.abs(angDiff(cam.yaw, t.ang)) > 2.4 ? 0 : 1);
-  if (F.on && F.T && !room && cam.idle > 0.8) {
+      clamp(angDiff(cam.yaw, t.ang), -N_DT_0P7 * dt, N_DT_0P7 * dt) * (Math.abs(angDiff(cam.yaw, t.ang)) > N_ABS_2P4 ? 0 : 1);
+  if (F.on && F.T && !room && cam.idle > N_IDLE_0P8) {
     const a = Math.atan2(F.T.x - t.x, F.T.z - t.z);
-    cam.yaw += clamp(angDiff(cam.yaw, a + 0.5), -1.2 * dt, 1.2 * dt);
+    cam.yaw += clamp(angDiff(cam.yaw, a + N_A_0P5), -N_DT_1P2 * dt, N_DT_1P2 * dt);
   }
   if (room) {
-    cam.yaw = Math.PI + clamp(angDiff(Math.PI, cam.yaw), -0.7, 0.7);
-    cam.pitch = clamp(cam.pitch, 0.42, 1.0);
+    cam.yaw = Math.PI + clamp(angDiff(Math.PI, cam.yaw), -N_CLAMP_ARG_1_0P7, N_CLAMP_ARG_2_0P7);
+    cam.pitch = clamp(cam.pitch, N_CLAMP_ARG_1_0P42, N_CLAMP_ARG_2_1P0);
   }
   const tx = t.x,
     tz = t.z,
-    ty = (t.inCar ? 1.35 : 1.5) + (t.y || 0);
+    ty = (t.inCar ? N_TY_1P35 : N_TY_1P5) + (t.y || 0);
   // the one-shot: the cab's camera sits in its band (5 to 6.5 m back, 1.6 to 2.0 m up) and the fight's in its own (3.5 to 5.0 m)
   const cabPitch = Math.asin(clamp((FEELT.cabCameraUpMetres - FEELT.cabCameraTargetHeightMetres) / FEELT.cabCameraBackMetres, 0, 1));
   const fightCam = F.on && F.rung >= LAD.strikeRung && !room;
-  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room ? Math.max(cam.dist, 5.2) : fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist,
+  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room ? Math.max(cam.dist, N_MAX_ARG_1_5P2) : fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist,
     pitch = t.inCar ? cabPitch : cam.pitch;
   // the view at the wheel: 60 to 65 degrees across at rest, widening to 64 to 70 at 30 mph; on foot the street lens
   {
     const across = FEELT.cabViewAcrossAtRestDegrees + (FEELT.cabViewAcrossAt30MphDegrees - FEELT.cabViewAcrossAtRestDegrees) * clamp(Math.abs(G.car.v) / FEELT.cabViewWidensUpToMetresPerSecond, 0, 1);
-    const want = t.inCar ? (Math.atan(Math.tan((across * Math.PI) / 360) / (camera.aspect || 1)) * 360) / Math.PI : FEELT.onFootViewUpDownDegrees;
+    const want = t.inCar ? (Math.atan(Math.tan((across * Math.PI) / N_TAN_ARG_0) / (camera.aspect || 1)) * N_ATAN) / Math.PI : FEELT.onFootViewUpDownDegrees;
     const now = camera.fov + (want - camera.fov) * (cam.snap ? 1 : clamp(dt * (t.inCar ? FEELT.cabViewEasesPerSecond : FEELT.viewEasesPerSecond), 0, 1));
-    if (Math.abs(now - camera.fov) > 1e-3 && !window.LEDGER_CAM) {
+    if (Math.abs(now - camera.fov) > N_ABS_1EM3 && !window.LEDGER_CAM) {
       camera.fov = now;
       camera.updateProjectionMatrix();
     }
@@ -767,15 +873,15 @@ export function stepCamera(dt) {
     spn = Math.sin(pitch);
   let d = dist;
   if (!room) {
-    for (let s = 0.6; s <= dist; s += 0.35) {
+    for (let s = N_S_0P6; s <= dist; s += N_S_0P35) {
       if (
-        (solidCam(tx - fx * cp * s, tz - fz * cp * s) && ty + spn * s < 9) ||
+        (solidCam(tx - fx * cp * s, tz - fz * cp * s) && ty + spn * s < N_SOLID_CAM) ||
         // round 6 (ER-CAM-01, ER-DRIVE-06): nor behind a scrap heap, a stall or a crane leg, unless it looks over it
         (bigThingAt(tx - fx * cp * s, tz - fz * cp * s) && ty + spn * s < TOMS.cameraClearsBigThingsUnderMetres) ||
         thinThingAt(tx - fx * cp * s, tz - fz * cp * s, ty + spn * s) ||
         ((!t.inCar || s > RULES.game.feel.cameraAndVehicles.armClearOfOwnCabMetres) && vehicleAt(tx - fx * cp * s, tz - fz * cp * s, ty + spn * s))
       ) {
-        d = Math.max(0.9, s - 0.45);
+        d = Math.max(N_MAX_ARG_0_0P9, s - N_S_0P45);
         break;
       }
     }
@@ -784,8 +890,8 @@ export function stepCamera(dt) {
     pz = tz - fz * cp * d,
     // the one-shot: pulled in close by a wall, a post or a shelter, the camera rises and looks down, so his feet stay in frame
     squeeze = !room && !t.inCar ? clamp((dist - d) / Math.max(1, dist), 0, 1) : 0,
-    py = Math.max(0.5, ty + spn * d + (d < 2 ? 0.25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
-  const k = cam.snap ? 1 : 1 - Math.exp(-dt * 9);
+    py = Math.max(N_MAX_ARG_0_0P5, ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
+  const k = cam.snap ? 1 : 1 - Math.exp(-dt * N_EXP_ARG_0);
   cam.snap = false;
   cam.px += (px - cam.px) * k;
   cam.py += (py - cam.py) * k;
@@ -795,8 +901,8 @@ export function stepCamera(dt) {
   cam.tz += (tz - cam.tz) * k;
   cam.shake = Math.max(0, cam.shake - dt * 2);
   camera.position.set(
-    cam.px + (Math.random() - 0.5) * cam.shake * 0.3,
-    cam.py + (Math.random() - 0.5) * cam.shake * 0.3,
+    cam.px + (Math.random() - N_RANDOM) * cam.shake * N_PX,
+    cam.py + (Math.random() - N_RANDOM) * cam.shake * N_PY_0P3,
     cam.pz,
   );
   // the one-shot: the easing never leaves it inside something that has come up behind (a following car, a post passed
@@ -808,25 +914,25 @@ export function stepCamera(dt) {
     camera.position.set(px, py, pz);
     if (cameraInside()) {
       // still inside (the thing overlaps the cab's own tail): right up over the roof
-      cam.px = tx - fx * cp * 0.9;
-      cam.pz = tz - fz * cp * 0.9;
-      cam.py = ty + 2.6;
+      cam.px = tx - fx * cp * N_TX;
+      cam.pz = tz - fz * cp * N_TZ;
+      cam.py = ty + N_TY_2P6;
       camera.position.set(cam.px, cam.py, cam.pz);
       if (cameraInside()) {
         // his back is to a wall: straight over his head, looking down, until he steps away from it
-        cam.px = tx - fx * 0.12;
-        cam.pz = tz - fz * 0.12;
-        cam.py = ty + 3.4;
+        cam.px = tx - fx * N_FX;
+        cam.pz = tz - fz * N_FZ;
+        cam.py = ty + N_TY_3P4;
         camera.position.set(cam.px, cam.py, cam.pz);
       }
     }
   }
-  camera.lookAt(cam.tx, cam.ty + 0.15, cam.tz);
+  camera.lookAt(cam.tx, cam.ty + N_TY_0P15, cam.tz);
 }
 export function titleCamera(t) {
-  const z = 46 - ((t * 0.55) % 70);
-  camera.position.set(-1.6 + Math.sin(t * 0.07) * 1.6, 2.5 + Math.sin(t * 0.05) * 0.4, z);
-  camera.lookAt(1.5 + Math.sin(t * 0.04) * 3, 2.0, z - 24);
+  const z = N_Z_46 - ((t * N_T_0P55) % N_Z_70);
+  camera.position.set(-N_SET_ARG_0 + Math.sin(t * N_T_0P07) * N_SIN_1P6, N_SET_ARG_1 + Math.sin(t * N_T_0P05) * N_SIN_0P4, z);
+  camera.lookAt(N_LOOK_AT_ARG_0 + Math.sin(t * N_T_0P04) * N_SIN_3, N_LOOK_AT_ARG_1, z - N_Z_24);
 }
 // ---------- touch ----------
 function initTouch(cv) {
@@ -895,12 +1001,12 @@ function initTouch(cv) {
   stick.addEventListener('pointermove', (e) => {
     if (e.pointerId !== sid) return;
     const r = stick.getBoundingClientRect(),
-      dx = (e.clientX - r.left - 60) / 50,
-      dy = (e.clientY - r.top - 60) / 50,
+      dx = (e.clientX - r.left - N_DX_60) / N_DX_50,
+      dy = (e.clientY - r.top - N_DY_60) / N_DY_50,
       l = Math.max(1, Math.hypot(dx, dy));
     touch.x = dx / l;
     touch.y = -dy / l;
-    nub.style.transform = `translate(${touch.x * 35}px,${-touch.y * 35}px)`;
+    nub.style.transform = `translate(${touch.x * N_X}px,${-touch.y * N_TRANSFORM}px)`;
   });
   const up = (e) => {
     if (e.pointerId === sid) {
@@ -923,8 +1029,8 @@ function initTouch(cv) {
   });
   cv.addEventListener('pointermove', (e) => {
     if (e.pointerId !== lid || ui.modal) return;
-    cam.yaw -= (e.clientX - lx) * 0.006;
-    cam.pitch = clamp(cam.pitch + (e.clientY - ly) * 0.004, -0.1, 1.1);
+    cam.yaw -= (e.clientX - lx) * N_YAW_0P006;
+    cam.pitch = clamp(cam.pitch + (e.clientY - ly) * N_PITCH_0P004, -N_CLAMP_ARG_1_0P1, N_CLAMP_ARG_2_1P1);
     lx = e.clientX;
     ly = e.clientY;
     cam.idle = 0;

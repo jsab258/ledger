@@ -104,7 +104,7 @@ def dump(d):
 
 def write_json(path, d):
     """A lines bank still over the cap when compact (lines/shared-street.json, 2,042 lines) keeps its head and the
-    first lines in its own file and the rest, in order, in <stem>-2.json, -3.json: one bank, read as one (B-002)."""
+    first lines in its own file and the rest, in order, in <stem>-2.json, -3.json: one bank, read as one (B-061)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     parts = [d]
     if len(dump(d).encode('utf-8')) > CAP and isinstance(d.get('lines'), list):
@@ -119,7 +119,7 @@ def write_json(path, d):
             parts.append({'file': '%s-%d.json' % (stem, i + 1), 'version': d.get('version', ''), 'clock': d['clock'],
                           'sources': d.get('sources', []),
                           'note': 'Lines %d to %d of the bank %s.json, in order, split from it only for the 500 KB '
-                                  'file cap (A3, B-002); the game reads the parts as one bank.'
+                                  'file cap (A3, B-061); the game reads the parts as one bank.'
                                   % (i * size + 1, min(len(lines), (i + 1) * size), stem),
                           'lines': lines[i * size:(i + 1) * size]})
     for i, part in enumerate(parts):
@@ -131,10 +131,10 @@ def write_json(path, d):
 CLOCK = {'type': 'object', 'required': ['realSecondsPerGameHour'],
          'properties': {'realSecondsPerGameHour': {'type': 'integer', 'minimum': 120, 'maximum': 120}}}
 S = {'type': 'string', 'minLength': 1}
-# The two homes the blueprint's schemas.json names no format for (B-001), written from the files as they stand.
+# The two homes the blueprint's schemas.json names no format for (B-060), written from the files as they stand.
 NEW_FORMATS = {
     'verbs.json': {
-        'x-made': 'by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-001) from the file as it stands (item 10c, '
+        'x-made': 'by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-060) from the file as it stands (item 10c, '
                   '1 Dec 2026; controls approved 7 Dec): the blueprint\'s schemas.json named no format for it',
         'type': 'object', 'required': ['about', 'clock', 'verbs', 'controls'],
         'properties': {'about': S, 'clock': CLOCK,
@@ -147,7 +147,7 @@ NEW_FORMATS = {
                        'controls': {'type': 'object', 'required': ['about', 'contexts', 'rows'],
                                     'properties': {'about': S, 'rows': {'type': 'array', 'minItems': 1}}}}},
     'cover.json': {
-        'x-made': 'by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-001) from the file as it stands (job P, '
+        'x-made': 'by the A3 builder 2026-12-08 (hb-20261208-2044-build, decision B-060) from the file as it stands (job P, '
                   '3 Dec 2026; CS-37 one row per material class): the blueprint\'s schemas.json named no format for it',
         'type': 'object', 'required': ['file', 'version', 'clock', 'source', 'how_to_read', 'rows', 'car_zones', 'car_gaps'],
         'properties': {'file': {'type': 'string', 'enum': ['cover.json']}, 'version': S, 'clock': CLOCK, 'source': S,

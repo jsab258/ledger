@@ -10,6 +10,9 @@ import { flow } from '../money.js';
 import { clamp, hyp } from '../util.js';
 import { PIECE as MONEY } from './pieces/money.js';
 import { washRoom } from './econ.js';
+import { num } from './data.js';
+// numbers from data/tune.json (A3: numbers only in data files, each with its src)
+const N_DAY_NOW = num('code.count.day_now');
 
 const T = RULES.game.back;
 const W = MONEY.fns.words;
@@ -57,7 +60,7 @@ export async function count() {
     const over = Math.max(0, amt - cap);
     put(amt, over);
     if (over > 0) await say('sheila', `${cap1(W(amt))} out of the tin and into the book. It doesn't add up now, and I'm the one who has to add it. Don't make me say this twice.`);
-    else await say('sheila', `${cap1(W(amt))} out of the tin, and ${W(amt)} more in the fare book, as fares on a wet ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][dayNow() % 7]}. It goes through.`);
+    else await say('sheila', `${cap1(W(amt))} out of the tin, and ${W(amt)} more in the fare book, as fares on a wet ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][dayNow() % N_DAY_NOW]}. It goes through.`);
   });
 }
 G.hooks.count = count;
