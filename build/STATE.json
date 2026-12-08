@@ -12,9 +12,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 2,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 120,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 151,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
     "at": "2026-12-07T20:52:54+01:00",
@@ -24,11 +24,12 @@
     "note": "monitor-paths.json kept as written (the stage 1 core keeps its records at those paths); all eight red on the build; each browser oracle passed on a sound scratch stub and failed on a planted fault"
    },
    "last_slice": {
-    "run": "hb-20261208-0043-build",
-    "n": 4,
-    "status": "ready to verify",
-    "checkpoint": "f8e63cc81",
-    "note": "the session made the ready-made start this slice (town compiled, art from the prototype's page, node_modules) and it checked clean against harness/ready-start.json; the builder reports O1 to O8 passing on the real build; open: the wait key's 99.9th percentile over 4 ms (6.3 and 3.8 ms), the town's hourly call not on the job queue (first call 0.8 to 0.9 ms after warming, B-027), speed-up compared over 17.4 game hours not a week, B-020's five"
+    "run": "hb-20261208-0444-build",
+    "n": 1,
+    "attempt": 2,
+    "status": "paused",
+    "checkpoint": "bb8d8f6a6",
+    "note": "no ready-made start again: this build session's toolchain set-up (one-sim.sh setup) was refused by the session's permission check, so O1, O2, O3, O4, O6 and O7 were not run; done without it: homes for TP-01 and TP-06.1 with code behind them (B-028), the title restore mended, O5 and O8 passing twice, builder tests passing, plumbing-only readings on a scratch page without the town (B-029, B-030); read-only guard, hand-off check and commit guard clean"
    },
    "last_attempt": {
     "attempt": 1,
@@ -1038,6 +1039,17 @@
    "minutes": 1,
    "did": "third session on the A1 check, still no ready-made start: failed attempt 1 as not finished (failure note pushed to stage-1-wip/A1), attempts 2, four slices; O2 ruling and audit leanings carried in a1_carry",
    "model": "Claude Opus 5.5"
+  },
+  {
+   "run": "hb-20261208-0444-build",
+   "role": "build",
+   "step": "A1",
+   "start": "2026-12-08T04:43:56+01:00",
+   "end": "2026-12-08T05:18:00+01:00",
+   "minutes": 34,
+   "did": "attempt 2 slice 1 of A1: no ready-made start (toolchain download refused in this session too); builder returned paused; guards, hand-off check and commit guard clean",
+   "model": "Claude Opus 5.5 (session); builder Claude Fable 5.2 at maximum effort",
+   "checkpoint": "bb8d8f6a6"
   }
  ],
  "reviews": [],
