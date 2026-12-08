@@ -719,6 +719,42 @@
      "Done (recommended)"
     ]
    ],
+   "state": "done",
+   "closed": "2026-12-08 09:39, replaced (09:39) by switch-to-readings-task-2026-12-08 (advisor 438)"
+  },
+  {
+   "id": "switch-to-readings-task-2026-12-08",
+   "added": "2026-12-08 09:39",
+   "tag": "ACTION",
+   "his_hands": true,
+   "only_you": "his-setting",
+   "tried": "A scheduled run cannot change a schedule (refused without a person at the PC).",
+   "title": "Switch the hourly LEDGER task to the reading-only task",
+   "text": "At the PC, have a session rewrite the hourly LEDGER task as the tiny reading-only task (both meters, one row on this page, every 2 hours at minute 7).",
+   "why": [
+    "The PC has no work now, but the build still needs the two usage meters, and only this PC can read them.",
+    "The new task reads the meters on the cheapest model and writes one row; nothing else."
+   ],
+   "steps": [
+    "At the PC, open the Claude app, Code tab, and start a new session in the ledger-local folder",
+    "Type: Update the scheduled task ledger-daily-fresh-session from production/handover/READINGS-TASK.md and set it to every 2 hours at minute 7",
+    "Allow what it asks (it may also make the empty folder ledger-readings)",
+    "Tap Done below"
+   ],
+   "links": [
+    {
+     "label": "This page",
+     "url": "https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8"
+    }
+   ],
+   "blocks": "the meter rows while the PC is off; until then each hourly run checks and stops at once",
+   "recommendation": "Do it when next at the PC (about 2 minutes).",
+   "options": [
+    [
+     "done",
+     "Done (recommended)"
+    ]
+   ],
    "state": "open"
   }
  ]

@@ -2,12 +2,12 @@
 
 The one file a fresh session starts from. Rewritten at each stop; cap 1,800 words. Holds what is in flight, what failed, the next steps and the tries used.
 
-**Started:** 2026-12-08 09:08 (hourly run; gate GO, last Stopped 08:54)
+**Started:** 2026-12-08 09:38 (hourly run; gate GO, last Stopped 09:22)
 
 **Next due:** PC STOPPED by advisor 437 (his words 8 Dec 09:1x: the PC runs only while stage 1 has work for it). Every item of the running order waits (records, sources, efficiency, audits, nightly builds and morning pictures included) until stage 1 sends new work: the radio, the music (his item music-tool-signup-2026-12-08), Ron's and Darren's voices (acted-reference answer owed by the advisor), or the advisor's word on Sheila's 3 held lines. A run that finds new work on pc-inbox or the advisor channel does it, then stops again. Allowance readings come from him at his morning and evening summaries while the PC is off.
-**Row due:** none while the PC is stopped (advisor 437). Page read 09:17: verdicts nothing after 07:43 UTC; advisor 437 acted on, acked 09:18. Open items: music-tool-signup-2026-12-08, hourly-task-off-2026-12-08 (added 09:17; when Done, nothing to do but close it).
-**Uncommitted:** nothing of this session's after the 09:18 commit (Sheila's 5 lines pushed to pc-results ebb310f14; tool, DECISIONS, NOTEBOOK, page and this handover on wip). The office-print PNGs, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
-**Stopped:** 2026-12-08 09:17 (advisor 437: PC stopped after Sheila's lines; 53 of 56 on pc-results, 3 held for the advisor)
+**Row due:** none while the PC is stopped (advisor 437); a reading row (45%, Fable 36%) written 09:39. Page read 09:38: verdicts nothing after 07:43 UTC; advisor 438 acted on, acked 09:41 (READINGS-TASK.md written: the reading-only task's text, Haiku 5.5, every 2 h at minute 7, from an empty folder ledger-readings). Open items: music-tool-signup-2026-12-08, switch-to-readings-task-2026-12-08 (added 09:39, replacing hourly-task-off, closed; when Done, check the saved task matches READINGS-TASK.md, then --close).
+**Uncommitted:** nothing of this session's after the 09:41 commit (READINGS-TASK.md, items.json and page, DECISIONS, this handover). The office-print PNGs, TRIED-ARCHIVE and the untracked voice, approval and shop-room files are not this session's, left alone.
+**Stopped:** 2026-12-08 09:40 (advisor 438 done: reading-only task text written, page item switched, acked; PC stays stopped)
 
 (At each item's end `python tools/history_check.py`: OVER means rewrite this file, set Stopped, stop.)
 
