@@ -1,8 +1,8 @@
 {
- "run": "advisor-tools2-20261208-0933",
- "role": "advisor",
+ "run": "hb-20261208-0944-build",
+ "role": "build",
  "step": "A1",
- "claimed": "2026-12-08T08:33:14+00:00",
- "refreshed": "2026-12-08T08:33:18+00:00",
- "state": "stopped"
+ "claimed": "2026-12-08T08:44:44+00:00",
+ "refreshed": "2026-12-08T08:44:44+00:00",
+ "state": "claimed"
 }
