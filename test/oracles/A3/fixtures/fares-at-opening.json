@@ -1,0 +1,191 @@
+{
+ "src": "src/game/tune/fares.js FARES at stage-1-build 9c3a1f19 (the A3 opening), frozen by hb-20261208-1943-verify",
+ "fares": [
+  {
+   "id": "priest",
+   "hours": [
+    15,
+    23
+   ],
+   "wrinkle": "none",
+   "texts": [
+    "He's at the Infirmary, love. Down to the quay and turn right, along past the Harbour Office clock and the ferry landing; the Infirmary's the last building, with the lamp over its door.",
+    "Father Walsh for the priest's house. Back along the quay, left up Quay Street, over the crossing and past the caff; the chapel with the green door is on your left, his house by the gate with the slippers on the step.",
+    "Your uncle drove me this road a hundred times. He never once let me pay.",
+    "Sit up straight in that seat. The street is looking at who is in it."
+   ]
+  },
+  {
+   "id": "brenda_dawn",
+   "hours": [
+    5,
+    8
+   ],
+   "wrinkle": "talker",
+   "texts": [
+    "Brenda Laverack for the fish dock. Down to the quay, turn left, along past the yard; the stacked boxes and the ice hut.",
+    "Iveson's lad chains the crane gap at five sharp, every night since the fire. Before that anybody could walk in.",
+    "Not that I'd know what anybody wanted in a scrap yard.",
+    "Brenda says Iveson's lad chains the gap by the crane at five every evening. Before five the yard is open at the back."
+   ]
+  },
+  {
+   "id": "shift",
+   "hours": [
+    17,
+    18.5
+   ],
+   "wrinkle": "talker",
+   "texts": [
+    "Three off the packing shift at the fish dock, for Regent House. Back along the quay and up Quay Street; the VACANCIES card.",
+    "The cold store wants a firm that turns up. The one they have is late every other morning.",
+    "Ask at the Harbour Office. It is their contract to give.",
+    "The packing shift say the cold store wants a cab firm that turns up, and the Harbour Office gives the contract."
+   ]
+  },
+  {
+   "id": "lodger_ferry",
+   "hours": [
+    20.5,
+    22.2
+   ],
+   "wrinkle": "hurry",
+   "texts": [
+    "A lodger at Regent House for the last ferry. Straight down Quay Street to the quay and right; the shelter under the last lamp.",
+    "The last boat. If I miss it I am in this town another night.",
+    "That is the hooter. He will not wait."
+   ]
+  },
+  {
+   "id": "alison_fire",
+   "hours": [
+    9,
+    17
+   ],
+   "wrinkle": "face",
+   "texts": [
+    "Alison Sedman, the Mail, for the warehouse row. Down to the quay, left, past the yard; the black shell with the boarded doors.",
+    "You are Mickey Suddaby's nephew. Did he ever say what he saw, the night of the fire?",
+    "He was on the rank that night. Everybody says so, and nobody says what he saw."
+   ]
+  },
+  {
+   "id": "parcel",
+   "hours": [
+    18,
+    23
+   ],
+   "wrinkle": "parcel",
+   "texts": [
+    "A gentleman at the station for Quay Street. Down Copper Row, over the bridge, and he will say when.",
+    "You are from Mickey's. Good. Mickey used to take a thing round for me."
+   ]
+  },
+  {
+   "id": "runner",
+   "hours": [
+    21,
+    24
+   ],
+   "wrinkle": "runner",
+   "texts": [
+    "One at the market end for Chapel Lane. Over the bridge, down Quay Street, right at the caff.",
+    "Just along here. Anywhere here."
+   ]
+  },
+  {
+   "id": "wait",
+   "hours": [
+    19,
+    23
+   ],
+   "wrinkle": "wait",
+   "texts": [
+    "A man at the corner by Rita's for the Harbour Office. Down Quay Street, right on the quay; the stone office with the clock.",
+    "Pull in past the door. Keep the engine running. Two minutes."
+   ]
+  },
+  {
+   "id": "tail_hal",
+   "hours": [
+    18,
+    22
+   ],
+   "wrinkle": "tail",
+   "texts": [
+    "Wayne Harrison at Rita's side door, the back lane. He will tell you where.",
+    "See Metcalfe's van? Stay behind it. Not close. I want to know where he goes of a night.",
+    "There. The smoke house door. Every Tuesday, I knew it.",
+    "Followed Hal Metcalfe for Wayne: Hal goes to the smoke house door by the landing after dark."
+   ]
+  },
+  {
+   "id": "norman_night",
+   "hours": [
+    20,
+    22
+   ],
+   "wrinkle": "talker",
+   "texts": [
+    "Norman Dent, the watchman, from Chapel Lane for the warehouse row. Down to the quay and left.",
+    "Nights on the row, you see who comes. A van at number nine, two in the morning, Tuesdays and Fridays.",
+    "I write nothing down. I am paid to watch warehouses, not people.",
+    "Norman Dent says a van comes to number nine on the warehouse row at two in the morning, Tuesdays and Fridays."
+   ]
+  },
+  {
+   "id": "doctor_night",
+   "hours": [
+    22,
+    26
+   ],
+   "wrinkle": "talker",
+   "texts": [
+    "The old doctor at the quay end for the Infirmary. Along the quay to the west road; the lit porch.",
+    "I stitch what comes to my door and I ask nothing. Fifteen pounds, and I remember every face.",
+    "The retired doctor on the quay stitches without asking, for fifteen pounds. He remembers every face."
+   ]
+  },
+  {
+   "id": "julie_work",
+   "hours": [
+    8,
+    12
+   ],
+   "wrinkle": "talker",
+   "texts": [
+    "Julie Kettlewell from Chapel Lane for the market. Up Quay Street and over the bridge.",
+    "I drove a van for the bakery four years, till they laid us off. I can drive anything.",
+    "If you ever want a driver who turns up.",
+    "Julie Kettlewell drove a bakery van four years and wants work. She would drive for the firm."
+   ]
+  },
+  {
+   "id": "susan_face",
+   "hours": [
+    12,
+    17
+   ],
+   "wrinkle": "face",
+   "texts": [
+    "Miss Coverdale at the Harbour Office for Copper Row. Up Quay Street and over the bridge; she will want the bank.",
+    "Mr Agar asks after the firm. He takes an interest in who holds a private-hire licence on the Hook.",
+    "It was only a remark, Mr Nowak."
+   ]
+  },
+  {
+   "id": "kevin_gate",
+   "hours": [
+    6,
+    9
+   ],
+   "wrinkle": "talker",
+   "texts": [
+    "A docker for the dock gate. Down to the quay, left, right along to Dock Road; the hut and the striped pole.",
+    "Your day driver pays at the gate now, same as the rest. Mrs Jensen's man takes it off them in the hut.",
+    "You did not hear that from me.",
+    "A docker says the Widow's man takes money off every cab driver at the dock gate, Kevin among them."
+   ]
+  }
+ ]
+}
