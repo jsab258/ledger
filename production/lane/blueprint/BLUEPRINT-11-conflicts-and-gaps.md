@@ -1254,6 +1254,11 @@ Not counted as a gap: the checklist check's note that OUT-08 reads wider than it
 - 9.14, his timeline of 7 Dec (the browser prototype by the end of 2026): out of reach on the priors by about ten times (build-plan/EFFICIENCY-PLAN-2026-12.md); its levers 4 (more capacity) and 5 (a smaller prototype, not a smaller game) are his, and the first measured step costs this week decide how far off it is.
 - Names (run 9's gap, still open): the Widow's lieutenant is still Frank Stathers in the frame, the cards and CAST (13 lines in STORY-FRAME, SYSTEMS-THE-STORY-NEEDS, SPINE-CARDS, SIDE-CARDS and CAST, and 16 in blueprint/data, on 7 Dec); the rename is owed before stage 1's data freezes.
 
+### Footage rows (8 Dec, FEEL-ROWS-1)
+
+- From the fist footage pass (feel-footage-2026-12/ROWS-FISTS.md, 7 Dec 2026), not designed yet, what a player will try: hitting a man while he gets up, between landing and standing (1.3.1, 1.3.7; tune.json now times the fall, fight.blow_to_ground_s, and the rise, fight.down_to_standing_s, but no rule says what a blow in between does); holding a blow back to bait the counter (1.3.2; no row and no rule).
+- 1.3.1 and 1.3.2 together, after the footage pass: a jab whose movement starts about 0.22 s before contact cannot be read 0.45 s ahead from that movement alone, so what a jab gives away before it moves (shoulders, feet, breath), and how far ahead, is open; the fresh review of FEEL-ROWS-1 (8 Dec) found it.
+
 ## Source traces not found
 
 - 1.1.3: not found: an on-foot door time of under 2 s. The 2 s figure in the sources is for car doors (ER-DRIVE-07); the rest (5 s never stuck, no jump) is found.
