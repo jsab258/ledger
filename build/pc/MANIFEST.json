@@ -1,7 +1,7 @@
 {
  "version": 1,
  "brief_version": 1,
- "made": "2026-12-08T08:35:59+01:00",
+ "made": "2026-12-08T09:16:02+01:00",
  "by": "his PC (Pocket)",
  "files": [
   {
@@ -435,6 +435,51 @@
    "sha256": "bc0e0306d5d87b5f40e078e4b44437e2fffc39d0f9cd259b7c93816379674360",
    "watermark": 1.0,
    "rms_db": -26.6
+  },
+  {
+   "id": "s1.l01.sheila_dunn.05",
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.05.wav",
+   "bytes": 367244,
+   "length_s": 7.65,
+   "sha256": "67551a002fd3859242fe6b00c7d6b98813453de71536f26fbffc7b18150aa53d",
+   "watermark": 1.0,
+   "rms_db": -29.7
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.05",
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.05.wav",
+   "bytes": 283724,
+   "length_s": 5.91,
+   "sha256": "cf316e1ade9cdc1bead9d64af5674f2a995245d8cbbdd315c32f6fdbb0b5a564",
+   "watermark": 1.0,
+   "rms_db": -31.1
+  },
+  {
+   "id": "s1.claim.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.01.wav",
+   "bytes": 259244,
+   "length_s": 5.4,
+   "sha256": "97d56a4d84994ebb2a0dc4bb706be086ec8eb363069e02e184ff0bfd3611c101",
+   "watermark": 1.0,
+   "rms_db": -29.3
+  },
+  {
+   "id": "s1.claim.sheila_dunn.02",
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.02.wav",
+   "bytes": 274124,
+   "length_s": 5.71,
+   "sha256": "99c50a2731eab0ad30cce5c5fd7345ddcad3cccc420538885a644c9287525c22",
+   "watermark": 1.0,
+   "rms_db": -29.7
+  },
+  {
+   "id": "s1.fail_forward.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.fail_forward.sheila_dunn.01.wav",
+   "bytes": 465164,
+   "length_s": 9.69,
+   "sha256": "2d3e6b7e7b879616d4a467d5604b108cdb9328e5c0a6dd6af4ae9fea707dae52",
+   "watermark": 1.0,
+   "rms_db": -29.3
   }
  ],
  "held": [
@@ -443,28 +488,8 @@
    "why": "lasts 4.66 s, outside 5.6-10.4"
   },
   {
-   "id": "s1.l01.sheila_dunn.05",
-   "why": "lasts 7.35 s, outside 7.5-14.1"
-  },
-  {
    "id": "s1.the_count.sheila_dunn.03",
    "why": "lasts 9.16 s, outside 10.0-18.8"
-  },
-  {
-   "id": "s1.the_count.sheila_dunn.05",
-   "why": "lasts 5.40 s, outside 5.8-11.0"
-  },
-  {
-   "id": "s1.claim.sheila_dunn.01",
-   "why": "lasts 5.14 s, outside 5.3-9.9"
-  },
-  {
-   "id": "s1.claim.sheila_dunn.02",
-   "why": "lasts 5.29 s, outside 5.6-10.4"
-  },
-  {
-   "id": "s1.fail_forward.sheila_dunn.01",
-   "why": "lasts 9.39 s, outside 9.5-17.7"
   },
   {
    "id": "s1.stf.blow_downed.sheila_dunn.01",
