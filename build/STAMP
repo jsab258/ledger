@@ -1,8 +1,8 @@
 {
- "run": "hb-20261208-1143-verify",
- "role": "verify",
- "step": "A1",
- "claimed": "2026-12-08T10:43:59+00:00",
- "refreshed": "2026-12-08T11:11:19+00:00",
- "state": "stopped"
+ "run": "advisor-oracles-20261208-1226",
+ "role": "advisor",
+ "step": "A2",
+ "claimed": "2026-12-08T11:26:40+00:00",
+ "refreshed": "2026-12-08T11:26:40+00:00",
+ "state": "claimed"
 }
