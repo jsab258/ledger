@@ -1,0 +1,71 @@
+{
+  "n": 2,
+  "run": "hb-20261208-2244-review",
+  "by": "Claude Opus 5.5",
+  "at": "2026-12-08T22:48:49+01:00",
+  "head": "stage-1-build ef650472a; code read at the A3 green commit 572fe57d99eeec0eb66b6a52cf9b1b7e361fe57f",
+  "at_builder_minutes": 473.2,
+  "green_so_far": ["A1", "A2", "A3"],
+  "played": [],
+  "played_note": "No story or lab is green yet (A1 to A3 prove no story), so this review read code only, as STAGE-1-PROMPT heading 7 and the brief say. No browser was started and no keyframe taken.",
+  "keyframes": [],
+  "code_seed": "4149242281 (the first 8 hex digits of sha256 of the run id), Python random.Random(seed).sample of 5 from the 68 code files (.js, .mjs, .py, outside build/, test/, production/, harness/ and tools/) that A2 (ece63f88 to e6ba2c82) or A3 (e6ba2c82 to 572fe57d) changed or added",
+  "code": [
+    {
+      "piece": "src/game/pieces/crew.js",
+      "built_by": "A2 and A3",
+      "rows": "TP-02.2 TP-02.4 (DESIGN 12, A16, A40)",
+      "call": "thin",
+      "why": "The dead fields and functions the machine check named are gone, and the removal of the crew's cut (crew.pay, with the system's payCut) is recorded in B-048 with the step that brings it back. But what is left still holds two rules that can never change simulation state. fate() reads s.rivalOffer for poaching against the new loyalty row (code.pieces.crew.loyalty), yet its only caller (game/crew.js strains()) never passes rivalOffer, so a man is never poached. strain() picks the paid-short sign (signs[1]) on s.paidShort, yet since pay() went nothing sets m.paidShort, so that sign is never shown. And the four crew-cut numbers in src/game/tune/econ.js (crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost, paidFairLoyaltyGained) now have no reader at all. The machine check reads zero because it cannot see an input no caller supplies or a table number nobody reads; by A2's own finish (a reader counts only if it changes simulation state) these are dead. game/crew.js's header still promises 'the cut'."
+    },
+    {
+      "piece": "data/tools/validate_data.py",
+      "built_by": "A3",
+      "rows": "TP-03.x data/tools/",
+      "call": "thin",
+      "why": "Carried unchanged from the blueprint (its own header says 24 Nov) into a tree it no longer fits. Run on the A3 tree (python3 -I data/tools/validate_data.py) it reports 337 passed and 3 failed: the paper map's marks and its hidden places (data/paper-map.svg was not carried) and the temper home (temper/tempers.json not carried, so 0 against 119 people). Two cross-file checks skip without a word because their helpers were not carried (the key book's build_keys.py and wave2/check_wave2.py). Nothing runs it: the deciding validator is harness/data_validator.py, which copied its dialect and skips data/tools/. So the file claims to validate every data file and does not, in place."
+    },
+    {
+      "piece": "src/game/tune/law.js",
+      "built_by": "A3",
+      "rows": "9.6 TP-03.x (one home for each number)",
+      "call": "real",
+      "why": "Each of the 50 law numbers data/tune.json carries is read from there by num(), none read from a key that is missing, and all 48 whose src names the prototype field hold the value the A2 file held (checked by evaluating the A2 table against the rows; the two keys with spaces in the field name compared by hand: 14 and 6.7, as before). The numbers tune.json does not carry (prices, beat hours, the beat's and patrol's points, the kinds) stay in the tune table, which the harness's numbers lint names as a table home (harness/numbers.mjs TABLES), so that is within the frozen rule, not a gap of the step."
+    },
+    {
+      "piece": "data/tools/check_map.py",
+      "built_by": "A3",
+      "rows": "data/map.json 4.1",
+      "call": "real",
+      "why": "Carried from the blueprint unchanged, and it fits: run on the A3 map (with shapely and networkx) it passes all 187 checks with the two known open points on the cuts' lengths as warnings. Its checks are geometry, not counts: lengths and widths against G1, the loops' lengths on the graph, one driving graph, every door reachable on foot from Mickey's, every door on its plot's outline and facing its street, no plot overlapping a road, the water or another plot."
+    },
+    {
+      "piece": "src/game/tune/rivals.js",
+      "built_by": "A2 and A3",
+      "rows": "TP-02.x B-053; 9.6",
+      "call": "real",
+      "why": "A2 moved the newsworthiness floor for a harmless act (0.3) out of game/rivals.js into the table with its source named, and game/rivals.js reads it there. A3's seven num() reads match the A2 values (0 differ) and every one has a reader in pieces/rivals.js or game/rivals.js."
+    }
+  ],
+  "findings": [
+    {
+      "n": 1,
+      "step": "A2",
+      "kind": "thin",
+      "piece": "src/game/pieces/crew.js with src/game/crew.js and src/game/tune/econ.js",
+      "row": "TP-02.2 TP-02.4",
+      "what": "Two crew rules can never change simulation state and four numbers have no reader: fate() reads s.rivalOffer (poaching) but no caller passes it; strain() reads s.paidShort for the paid-short sign but nothing sets m.paidShort since pay() was removed (B-048); crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost and paidFairLoyaltyGained in tune/econ.js are read nowhere. The dead-rules count reads zero only because the machine check cannot see an input no caller supplies or an unread table number.",
+      "reproduce": "git grep rivalOffer and paidShort over src at 572fe57d: each is only read, never written or passed; git grep for the four econ names: only their definitions. A live oracle could drive a crew man past his strain on both seeds and count the signs and fates reached against those the piece can return."
+    },
+    {
+      "n": 2,
+      "step": "A3",
+      "kind": "thin",
+      "piece": "data/tools/validate_data.py",
+      "row": "TP-03.x data/tools/",
+      "what": "The carried blueprint validator fails 3 of its checks in the game's tree (paper-map.svg and temper/tempers.json not carried) and silently skips the key-book and wave 2 cross-file checks whose helpers were not carried; nothing runs it, so a builder or verifier who did would read a broken tool as a data fault. Either carry what it needs, cut the checks that belong to later steps with a word saying so, or remove it in favour of harness/data_validator.py.",
+      "reproduce": "git archive 572fe57d data ledger/Assets/Scripts/Core/ContentWords.cs into an empty folder and run python3 -I data/tools/validate_data.py: 337 passed, 3 failed."
+    }
+  ],
+  "other_notes": "A1 findings 1 and 2 stay open and were not re-read. Pieces chosen by seed fell mostly on tables and tools; A3's own new code (src/game/spine.js and src/game/spine_files.js) was not drawn this time and is a candidate for the next review."
+}

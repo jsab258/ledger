@@ -126,7 +126,16 @@
     "checks": "1 guard clean (merge base 95ef05ec), no file over 500 KB, no image, no force-push, hand-off faults empty; 2 O1 dead rules 0 (0+0+0+0+0+0), O2 43 readers none dead, calibration live and dead, base digests repeat (afeee2fda6f50170, 5a281a9912f132a3), O3 town files unchanged and its ten checks pass, twice with the same record from seeds 1990 and 20261207; 3 none (two seeds); 4 all eleven A1 oracles pass on the A2 build (A1-O2 alone twice: p999 2.5 to 3.7 ms, town worst 1.0 to 1.4 ms; a first O2 run beside another browser read the town at 4.5 ms and is set aside as the verifier's own load); 5 door outputs valid (49,146 lines), FAULTS empty, dead rules 0, determinism lint clean, monitors over 6,000 ticks of New game on both seeds: the base list's Ledger-line trace kinds (until C4) and five position-guard breaches off the base list that the green A1 build 05c48fb6de88 shows identically (A1 finding 2, not A2's failure); 6 B-047 to B-059 all accepted, no new doors, spawn points, triggers or money holders, cover check 0 failures; 7 code homes for TP-02.2 and TP-02.4, a1_save_migration 23 cases, hand-off valid",
     "build": "553280727412",
     "merged_from": "stage-1-wip/A2 at 899bf377 brought up to date by e06ade50 (DECISIONS.md conflict resolved by appending)"
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 2",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "Two crew rules can never change simulation state and four numbers have no reader: fate() reads s.rivalOffer (poaching) but no caller passes it; strain() reads s.paidShort for the paid-short sign but nothing sets m.paidShort since pay() was removed (B-048); crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost and paidFairLoyaltyGained in tune/econ.js are read nowhere. The dead-rules count reads zero only because the machine check cannot see an input no caller supplies or an unread table number."
+    }
+   ]
   },
   {
    "id": "A3",
@@ -167,7 +176,16 @@
     "build": "f00a4714b85a",
     "merged_from": "stage-1-wip/A3 at 1a150008, one merge commit",
     "carried": "tune.json near the 500 KB cap (a second tune file at the next step adding rows); mechanical code.* row names renamed by each system's step; the old fare table gives way to the rides at C8; 8.9, 9.6 and TP-02.1 to be named in their files' opening lines"
-   }
+   },
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 2",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The carried blueprint validator fails 3 of its checks in the game's tree (paper-map.svg and temper/tempers.json not carried) and silently skips the key-book and wave 2 cross-file checks whose helpers were not carried; nothing runs it, so a builder or verifier who did would read a broken tool as a data fault. Either carry what it needs, cut the checks that belong to later steps with a word saying so, or remove it in favour of harness/data_validator.py."
+    }
+   ]
   },
   {
    "id": "A4a",
@@ -1466,6 +1484,18 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-2244-review",
+   "role": "review",
+   "step": "review-2",
+   "start": "2026-12-08T22:44:00+01:00",
+   "end": "2026-12-08T22:48:49+01:00",
+   "minutes": 4.8,
+   "did": "review 2, code only (no story or lab green): five pieces by seed from A2 and A3, three real (tune/law.js, check_map.py, tune/rivals.js), two thin: pieces/crew.js (A2: poaching and the paid-short sign unreachable, four crew-cut numbers unread) and data/tools/validate_data.py (A3: fails 3 and skips 2 checks in the game tree); two findings, A2 and A3 out of the green count until mended; record build/REVIEWS/review-2.json; in_hand left as the verifier wrote it",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1487,6 +1517,33 @@
     }
    ],
    "record": "build/REVIEWS/review-1.json"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-08T22:48:38+01:00",
+   "by": "hb-20261208-2244-review",
+   "at_builder_minutes": 473.2,
+   "played": "none (no story or lab green yet): code only",
+   "code": "src/game/pieces/crew.js thin (A2); data/tools/validate_data.py thin (A3); src/game/tune/law.js, data/tools/check_map.py, src/game/tune/rivals.js real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A2",
+     "kind": "thin",
+     "row": "TP-02.2 TP-02.4",
+     "what": "Two crew rules can never change simulation state and four numbers have no reader: fate() reads s.rivalOffer (poaching) but no caller passes it; strain() reads s.paidShort for the paid-short sign but nothing sets m.paidShort since pay() was removed (B-048); crewCutShareOfTake, paidShortBelowShareOfCut, paidShortLoyaltyLost and paidFairLoyaltyGained in tune/econ.js are read nowhere. The dead-rules count reads zero only because the machine check cannot see an input no caller supplies or an unread table number.",
+     "review": "build/REVIEWS/review-2.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "row": "TP-03.x data/tools/",
+     "what": "The carried blueprint validator fails 3 of its checks in the game's tree (paper-map.svg and temper/tempers.json not carried) and silently skips the key-book and wave 2 cross-file checks whose helpers were not carried; nothing runs it, so a builder or verifier who did would read a broken tool as a data fault. Either carry what it needs, cut the checks that belong to later steps with a word saying so, or remove it in favour of harness/data_validator.py.",
+     "review": "build/REVIEWS/review-2.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-2.json"
   }
  ],
  "failure_events": [
@@ -1501,6 +1558,10 @@
   {
    "at": "2026-12-08T19:23:00+01:00",
    "what": "A1 finding 2: five position-guard breaches off the base list on the green A1 build, found in A2's check 5"
+  },
+  {
+   "at": "2026-12-08T22:48:38+01:00",
+   "what": "review 2: two findings, one against A2 (crew piece: poaching and the paid-short sign unreachable, four crew-cut numbers unread) and one against A3 (data/tools/validate_data.py fails 3 and skips 2 checks in the game tree)"
   }
  ],
  "progress": [
