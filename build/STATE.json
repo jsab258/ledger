@@ -77,11 +77,11 @@
     1.0
    ],
    "mark": "volume (trial), Opus",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 41,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 94,
    "need": 3,
    "builder": "opus, trial",
    "opened": {
@@ -1354,6 +1354,22 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-1743-build",
+   "role": "build",
+   "step": "A2",
+   "start": "2026-12-08T17:43:56+01:00",
+   "end": "2026-12-08T18:39:44+01:00",
+   "minutes": 55.8,
+   "did": "A2 slice 2 (attempt 1): ready-made start matched; the merge of stage-1-build into the builder's copy hit a conflict in build/DECISIONS.md only and was aborted, so the builder ran the amended A2 oracles from a scratch tree; builder returned ready to verify: A2-O1 dead rules 0, A2-O2 passes both seeds (43 readers, 0 dead, calibration live and dead), A2-O3 passes, all eleven A1 oracles pass; five readers that change no state removed or moved to the presentation layer (B-058, B-059, for the verifier to audit); its week probe found five readers firing in a game week it could not judge one at a time (noted in HANDOFF.json); read-only guard and commit guard clean on the pushed branch; DECISIONS.md conflict between stage-1-wip/A2 and stage-1-build left for the merge",
+   "model": "Claude Opus 5.5",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5, maximum effort",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T16:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "checkpoint": "899bf377e",
+   "builder_tokens": 260489,
+   "builder_ms": 3201254
   }
  ],
  "reviews": [
@@ -1554,7 +1570,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-08T14:14+01:00",
+   "at": "2026-12-08T16:14+01:00",
    "percent": 39
   }
  }
