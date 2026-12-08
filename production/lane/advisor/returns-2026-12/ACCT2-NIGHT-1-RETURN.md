@@ -22,3 +22,36 @@ Job E, the radio's national headlines and two fixes: done as a draft (branch pc2
 - Wednesday: the proposed sale of Cammell Laird, and by-elections for Bootle and Bradford North.
 
 Each headline is read from Hansard or the Nobel Committee's press release, with its link and the date read, in build/pc/RADIO-NATIONAL-SOURCES.md. radio_draft.py now refuses to write if a headline's words, link, date read or day disagree with that file. The canon gate flags the Prime Minister's surname as a brand token, so she is called "the Prime Minister". "Pub rock" became "blues-boogie rock", and every one of the 13 music briefs names Ogg Vorbis as its file format. The draft now holds 223 items. Content gate: 0 hits over 3,619 words; canon gate clean. The BBC's "On this day" pages were not used, and the 16 October press digest was not read because its link starts a download. The Kegworth report's publication date could not be confirmed, so it was left out. timetables.json's "no real news" line wants changing in the radio fold.
+
+## Third run
+
+ACCT2-NIGHT-3, run on 8 December 2026 in the same session, straight after the second run's jobs D and E, under the same rules.
+
+Job F, the efficiency study: done (branch pc2/efficiency, from lane-2026-11, pushed at 16:52). production/lane/build-plan/EFFICIENCY-1.md, about 2,880 words, measures where the build's time and allowance went and ranks what to change.
+
+Time. Of 1,223 minutes of wall clock, sessions ran 552 (45%): build 434, verify 115 and review 3. Six of A1's ten build sessions (210 of its 389 minutes) started without the ready-made start. A1 used 341 builder minutes against the 54 to 84 planned. From A1 green to A2 open took 183 minutes, with 63 minutes of sessions in them.
+
+Allowance. The build made 2.7 points a build session hour. Fable has made about 3 points a builder hour since 08:31, against the plan's 7. A green share costs about 12 points, or about 6 without the waste; this is an estimate. So the allowance binds, not the clock.
+
+The ranked changes:
+1. calibrate the oracles before a step's first slice;
+2. a preflight for every slice;
+3. resume a stopped slice rather than restart it;
+4. plan Fable from the measured rate;
+5. scale effort down for volume steps, as a trial.
+
+Each change has its sources and the date read. The last section lists what the logs do not record. The canon gate is clean.
+
+Job G, TOOLS-B4: done as a draft (branch pc2/tools-b4, from stage-1-build at c0f8f0c9, pushed at 17:14). No lane-only file needed a change, so there is no pc2/tools-b4-lane. The four changes, each with its test:
+
+1. FEEL-ROWS-1 brought up. The twelve files came whole from lane-2026-11. Each was first checked to be identical on stage-1-build to lane's version before the job. The build's own data/tune.json holds the blueprint's rows plus 11 of its own, so FEEL-ROWS-1's 19 changed and 9 new rows were merged into it rather than copied over it. Its 11 rows were kept, for 1,038 in all. Tests: validate_data passes (356 checks, 0 failed); cover_check and order_check give 641 lines over 60 steps with 0 failures; the merged file fits the harness's tune schema.
+2. The simulator's jab. Its wind-up moved from 0.32 s to 0.22 s, inside the new band of 0.16 to 0.27. results.json and results-print.txt were remade and reproduce byte for byte. A new check_windups.py runs CS-03's test: it passes now and fails on the old value. B5's finish now quotes the careful two on one at about 40% won (was 43%).
+3. B8's Reads line now includes data/tune.json.
+4. A per-week ceiling. heartbeat.py honours STATE.json's week_ceiling in place of 85 for its own week only, and the ceiling lapses at the Monday 13:00 reset. It must quote his words, with the number in them; otherwise it is ignored and 85 holds. Tests: 17 new selftest cases, and heartbeat's selftest passes 109 of 109.
+
+build/notes/TOOLS-B4-NOTE.md lists what the advisor must check before landing:
+- selftest_all.sh must pass on the build's machine. On this Mac, macOS's touch fails one cleanup.sh case, and jsonschema could not be installed because PyPI timed out.
+- Code copies of the old jab are left for B4 or the advisor, to change together: src/rules.js lightWindUpRealSeconds 0.28, src/game/tune/fightx.js jabLandsRealSeconds 0.3, and the gate's planted fault "jab-too-slow", which patches that exact rules.js text.
+- Three texts quote the old simulator figures.
+- The ceiling's two choices are his: a lower ceiling also lowers the fallback's 75, and the number must appear in his words.
+- After landing, mirror the simulator and STAGE-1-PROMPT.md to lane-2026-11.
