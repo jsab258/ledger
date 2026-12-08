@@ -3,6 +3,6 @@
  "role": "verify",
  "step": "A3",
  "claimed": "2026-12-08T20:44:33+00:00",
- "refreshed": "2026-12-08T20:44:33+00:00",
- "state": "claimed"
+ "refreshed": "2026-12-08T20:49:39+00:00",
+ "state": "alive"
 }
