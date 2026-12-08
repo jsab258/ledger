@@ -11,7 +11,7 @@ import { townStopwatch, townSpentMs, townReady } from './game/town.js';
 import { R } from './util.js';
 import { showFaults } from './ui.js';
 import { gameStep, gameLoaded, gameHook } from './game/index.js';
-import { passStopwatch, slowestPass } from './game/core.js';
+import { passStopwatch, slowestPass, everyStepPassTimed } from './game/core.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
@@ -420,6 +420,9 @@ async function boot() {
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
+  // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
+  // trace alone. Off unless asked; timings only, nothing of the world.
+  hook.everyStepPassTimed = (on) => everyStepPassTimed(on);
   hook.door = makeDoor({
     G,
     build: BUILD_ID,

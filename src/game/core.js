@@ -24,6 +24,7 @@ import { sub, ui, choose, scene } from './out.js';
 import { F } from '../fight.js';
 import { hyp } from '../util.js';
 import { chance } from './time.js';
+import { createPassTimes } from './step.js';
 
 export const SYSTEMS = [];
 export const FAULTS = []; // a fault inside one system never stops the game; every one is kept here, and tests assert none
@@ -59,35 +60,27 @@ export function ensureX() {
   return G.x;
 }
 export const X = (id) => ensureX()[id];
-// The passes' times, for the trace of spikes (TP-01; game/step.js). The shell hands in the stopwatch: the
-// simulation reads no machine clock of its own, and no outcome reads these times. The minute, hourly and daily
-// passes are timed one system at a time (they come once a game minute at most), so a slow step on the hour can
-// name the system whose pass it was; the every-step pass and the prompts' pass are not timed here.
-let watch = null,
-  slowPass = '',
-  slowMs = 0;
+// The passes' times, for the trace of spikes (TP-01; game/step.js createPassTimes). The shell hands in the
+// stopwatch: the simulation reads no machine clock of its own, and no outcome reads these times. The minute,
+// hourly and daily passes are timed one system at a time (they come once a game minute at most), so a slow step
+// on the hour can name the system whose pass it was; the every-step pass and the prompts' pass are not timed
+// here, unless a probe asks (everyStepPassTimed, B-035): then the every-step pass is timed one system at a time
+// as well. Off in play: two readings of the stopwatch for each system at every step are a cost of their own.
+// On or off the world is the same: the times go to the trace and nowhere else.
+let watch = null;
+const PASSES = createPassTimes();
 export function passStopwatch(fn) {
   watch = typeof fn === 'function' ? fn : null;
 }
-export function slowestPass() {
-  const r = slowPass ? slowPass + ' ' + Math.round(slowMs * 100) / 100 + ' ms' : '';
-  slowPass = '';
-  slowMs = 0;
-  return r;
-}
+export const everyStepPassTimed = (on) => PASSES.everyStep(on);
+export const slowestPass = () => PASSES.take();
 const each = (name, ...a) => {
-  const timed = watch !== null && (name === 'minute' || name === 'hourly' || name === 'daily');
+  const timed = watch !== null && PASSES.times(name);
   for (const s of SYSTEMS)
     if (s[name]) {
       const t0 = timed ? watch() : 0;
       guard(s.id + '.' + name, () => s[name](...a));
-      if (timed) {
-        const ms = watch() - t0;
-        if (ms > slowMs) {
-          slowMs = ms;
-          slowPass = s.id + '.' + name;
-        }
-      }
+      if (timed) PASSES.note(s.id + '.' + name, watch() - t0);
     }
 };
 // ---- a spoken line is not said twice (the consequence checker's rule: five words or more, never again) ----

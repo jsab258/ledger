@@ -20,6 +20,58 @@ export const LOGIC_MEDIAN_MS = num('tech.logic_median_ms');
 export const SPIKE_AT_MS = num('tech.spike_trace_at_ms');
 export const SPIKE_KEEP = num('tech.spike_trace_keep_steps');
 
+// The systems' passes, timed for the trace of spikes (TP-01; core.js hands each pass's time in). It keeps the
+// slowest single pass of the logic step by name. The minute, hourly and daily passes are always timed. The
+// every-step pass is timed only when a probe asks (B-035): then the times of one logic step are also added up
+// by system and pass, since while waiting a logic step runs the every-step pass several times, and the answer
+// names the one that took the most in all. take() gives the logic step's answer and starts the next afresh.
+// Timings only: nothing of the world reads them.
+export function createPassTimes() {
+  let slowPass = '',
+    slowMs = 0,
+    everyStep = false;
+  const sums = new Map(); // filled only while the probe's switch is on
+  const r2 = (x) => Math.round(x * 100) / 100;
+  return {
+    everyStep(on) {
+      everyStep = !!on;
+      sums.clear();
+      return everyStep;
+    },
+    times: (name) => name === 'minute' || name === 'hourly' || name === 'daily' || (everyStep && name === 'step'),
+    note(pass, ms) {
+      if (ms > slowMs) {
+        slowMs = ms;
+        slowPass = pass;
+      }
+      if (everyStep) {
+        const q = sums.get(pass);
+        if (q) {
+          q.ms += ms;
+          q.calls++;
+        } else sums.set(pass, { ms, calls: 1 });
+      }
+    },
+    take() {
+      let r = slowPass ? slowPass + ' ' + r2(slowMs) + ' ms' : '';
+      if (everyStep && sums.size) {
+        let top = '',
+          most = null;
+        for (const [k, q] of sums)
+          if (most === null || q.ms > most.ms) {
+            top = k;
+            most = q;
+          }
+        r += (r ? '; ' : '') + 'most in all: ' + top + ' ' + r2(most.ms) + ' ms in ' + most.calls + (most.calls === 1 ? ' call' : ' calls');
+      }
+      sums.clear();
+      slowPass = '';
+      slowMs = 0;
+      return r;
+    },
+  };
+}
+
 // Speed-up (the wait key): how many whole world steps one logic step runs when time is to run `times` as
 // fast. More fixed steps, never a bigger one (8.11.2; TECH-PLAN 5), and never more than the cap, which is a
 // count and not a stopwatch reading: the same keys give the same world on a slow machine and a fast one.

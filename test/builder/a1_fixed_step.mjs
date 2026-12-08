@@ -7,7 +7,7 @@
 // judge each reading against its own data row.
 import { install } from '../../harness/clock.mjs';
 import { CLOCK_OPTIONS, STEP_SECONDS, chance, clock, clockState, restoreClock, minuteOfTick, tickOfMinute, TICKS_PER_GAME_MINUTE } from '../../src/game/time.js';
-import { createBank, createJobQueue, createTickLog, MAX_STEPS_A_FRAME, worldStepsFor, FAST_STEPS_CAP, budgetRows, SPIKE_AT_MS, SPIKE_KEEP, LOGIC_P999_MS, TOWN_STEP_MAX_MS, FRAME_MEDIAN_MS, FRAME_WORST_MS, FRAME_NEVER_OVER_MS } from '../../src/game/step.js';
+import { createBank, createJobQueue, createTickLog, createPassTimes, MAX_STEPS_A_FRAME, worldStepsFor, FAST_STEPS_CAP, budgetRows, SPIKE_AT_MS, SPIKE_KEEP, LOGIC_P999_MS, TOWN_STEP_MAX_MS, FRAME_MEDIAN_MS, FRAME_WORST_MS, FRAME_NEVER_OVER_MS } from '../../src/game/step.js';
 
 const results = [];
 const check = (what, ok, detail) => results.push({ what, ok: !!ok, detail });
@@ -140,6 +140,26 @@ check('at walking pace one world step a logic step; sped up, whole steps up to t
   check('outside a step a sound is made at once (five strokes, five tones)', atOnce === 5, atOnce);
   check('inside a step the asking is kept at once and nothing is made until the step ends', heldOsc === 0 && asked === 3 && audio.MIX[mix0 + 1].n === 'bell:12' && audio.MIX[mix0 + 2].n === 'door', [heldOsc, asked]);
   check('at the step\'s end every held sound is really made, none dropped (twelve strokes, the door\'s tone and its noise), and the hold is over', n === 14 && afterOsc === 13 && again === 2 && audio.makeHeldSounds() === 0, [n, afterOsc, again]);
+}
+
+// 11. B-035: the systems' passes timed for the trace. The minute, hourly and daily passes are always timed and the
+// slowest is named; the every-step pass is timed only under the probe's switch, and then the logic step's answer
+// also names the system and pass that took the most in all its world steps. Each answer starts the next afresh.
+{
+  const p = createPassTimes();
+  const a = SPIKE_AT_MS;
+  check('the every-step pass is not timed unless a probe asks; the minute, hourly and daily passes always are', !p.times('step') && p.times('minute') && p.times('hourly') && p.times('daily') && !p.times('hotspots'), null);
+  p.note('one.minute', a);
+  p.note('two.hourly', a * 3);
+  const plain = p.take();
+  check('with the switch off the answer is the slowest pass alone, as before, and the next step starts afresh', plain === 'two.hourly ' + a * 3 + ' ms' && p.take() === '', [plain]);
+  check('the switch turns on and says so', p.everyStep(true) === true && p.times('step'), null);
+  for (let i = 0; i < 12; i++) p.note('one.step', a); // twelve world steps of one system, none the slowest alone
+  p.note('two.step', a * 2);
+  const all = p.take();
+  check('with the switch on the answer also names the pass that took the most in all the logic step\'s world steps', all === 'two.step ' + a * 2 + ' ms; most in all: one.step ' + a * 12 + ' ms in 12 calls' && p.take() === '', [all]);
+  p.note('one.step', a);
+  check('the switch turns off again and what was added up is dropped', p.everyStep(false) === false && !p.times('step') && p.take() === 'one.step ' + a + ' ms' && p.take() === '', null);
 }
 
 for (const x of results) console.log((x.ok ? 'PASS ' : 'FAIL ') + x.what + (x.ok ? '' : ' ' + JSON.stringify(x.detail)));
