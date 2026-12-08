@@ -10,10 +10,10 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "verifying",
-   "attempts": 1,
-   "slices": 4,
-   "slices_left": 0,
+   "status": "building",
+   "attempts": 2,
+   "slices": 0,
+   "slices_left": 4,
    "builder_minutes": 120,
    "red_commit": "40edca8e269242833b428b1e80f0d4f7c3a04a19",
    "opened": {
@@ -29,6 +29,16 @@
     "status": "ready to verify",
     "checkpoint": "f8e63cc81",
     "note": "the session made the ready-made start this slice (town compiled, art from the prototype's page, node_modules) and it checked clean against harness/ready-start.json; the builder reports O1 to O8 passing on the real build; open: the wait key's 99.9th percentile over 4 ms (6.3 and 3.8 ms), the town's hourly call not on the job queue (first call 0.8 to 0.9 ms after warming, B-027), speed-up compared over 17.4 game hours not a week, B-020's five"
+   },
+   "last_attempt": {
+    "attempt": 1,
+    "result": "attempt failed",
+    "as": "not finished",
+    "at": "2026-12-08T03:45:55+01:00",
+    "by": "hb-20261208-0344-verify",
+    "why": "three verify sessions without the ready-made start (the compiled town cannot be made in a verify session: its toolchain download is not allowed there and no stored copy exists); O1, O2, O3, O4, O6, O7 and checks 3 to 5 never ran; guards clean, O5 and O8 passed twice, hand-off valid",
+    "failure_note": "build/HANDOFF.json on stage-1-wip/A1 at 0736d7ca3",
+    "carried": "O2 ruled amend (in_hand o2_ruling, kept as a1_carry) and the audit leanings on B-001 to B-027; TP-01 and TP-06.1 still need named homes"
    }
   },
   {
@@ -1018,10 +1028,25 @@
    "minutes": 6.6,
    "did": "went on with the A1 check: ready-made start again not possible (wasi-sdk fetch refused, no stored compiled town found); ruled on O2 (amend: read in play across the first hourly town call), not yet committed; read all 27 decision lines with leanings; checked code homes (TP-01 and TP-06.1 unnamed); in-hand entry updated",
    "model": "Claude Opus 5.5"
+  },
+  {
+   "run": "hb-20261208-0344-verify",
+   "role": "verify",
+   "step": "A1",
+   "start": "2026-12-08T03:44:00+01:00",
+   "end": "2026-12-08T03:45:55+01:00",
+   "minutes": 1,
+   "did": "third session on the A1 check, still no ready-made start: failed attempt 1 as not finished (failure note pushed to stage-1-wip/A1), attempts 2, four slices; O2 ruling and audit leanings carried in a1_carry",
+   "model": "Claude Opus 5.5"
   }
  ],
  "reviews": [],
- "failure_events": [],
+ "failure_events": [
+  {
+   "at": "2026-12-08T03:45:55+01:00",
+   "what": "A1 attempt 1: verification not finished after three sessions (no ready-made start in verify sessions)"
+  }
+ ],
  "progress": [],
  "side_list": [],
  "harness_due": [
@@ -1081,32 +1106,9 @@
    "why": "his answers of 7 Dec 20:38 (round 3: A) and 21:3x (Look before the labs)"
   }
  ],
- "in_hand": {
-  "step": "A1",
-  "role": "verify",
-  "by": "hb-20261208-0244-verify",
-  "at": "2026-12-08T02:50:33+01:00",
-  "check": "BUILD-METHOD 4.5, first verification of attempt 1",
-  "commits": {
-   "wip": "f8e63cc81 (origin/stage-1-wip/A1, unmoved)",
-   "build": "d3d657a7a (origin/stage-1-build, only the in-hand STATE commit since 5318f73da)"
-  },
-  "results": {
-   "1 guards": "clean: readonly_guard.py from the trusted copy, base the merge-base 7b9c885e4, head origin/stage-1-wip/A1; HANDOFF.json faults empty; no changed file over 500 KB (largest data/tune.json 260,842 bytes); no image added; DECISIONS.md and PROGRESS.md only added to; checkpoints all ancestors of the head (no force-push)",
-   "2 oracles": "partial: O5 (determinism lint, 0 in 119 simulation files, acorn 8.19.0 as pinned) and O8 (layers, 119 files, none upward) passed twice with the same record; O1, O2, O3, O4, O6 and O7 not run: no ready-made start in this session Second session (hb-20261208-0244-verify): still not run, same cause (see blocker_this_session).",
-   "3 second route": "not run (A1 has none: two seeds, inside O2, O3, O4, O6, O7)",
-   "4 regression": "not run (no story before A1)",
-   "5 invariants": "not run (need the real build)",
-   "6 audits": "Read all 27 (B-001 to B-027). Leanings to confirm at green, not yet written as audit lines: accept B-001 to B-018 and B-021 to B-023 and B-025 (each keeps law 5 or the import rule, with a builder test or probe named); B-024 accept (a note only). To weigh with a reading: B-019 (the wait key's cap 12 puts the logic step's 99.9th at 5.7 to 7.1 ms against 8.11.1's 4 ms; leaning overturn in part: the speed-up must stay inside the budget, either by fewer world steps a logic step or by spreading them, unless a clean reading shows the spikes are the cloud machine's alone); B-020 and B-025's tail (saves made mid-fare, mid-visit, mid-arrest, mid-fight, at the wheel and with a timer running do not give the same world back: leaning accept as an open item carried to A6 and the steps that build those scenes, with a line in A6's oracles, since law 5 is A6's finish); B-026 and B-027 (the first hourly town call after a new game: 2.6 ms, then 0.9 ms after the warm-up, one reading; to be read by the amended O2, see o2_ruling).",
-   "7 code homes and hand-off": "handoff_check.py: VALID (slice, A1, attempt 1). Code homes, read from the first lines of every file in src/, build.mjs and harness/: 14 of A1's 16 rows are named (L5 7.13 CLK-06 8.11.1 8.11.2 9.13.1 9.13.3 TP-02.5 TP-05 TP-06.2 TP-06.6 TP-08.3 TP-08.4 TP-09). TP-01 (measured baseline: trace spikes, STAGES.csv) and TP-06.1 (Budget: frame) are named by no file's opening lines; B-019's trace and B-008 and B-013's frame work touch them in words. If still unnamed at check 7, that check fails as written (a failure note for the builder to name their homes), unless the verifier rules a test or probe file a fair home. COVERAGE-1.csv differences between the branch and stage-1-build are the advisor's LOOK-FIRST-1 notes only, cured by bringing the branch up to date."
-  },
-  "o2_question": "The builder asks whether O2 should read in play: as written it ticks 6,000 from launch, at the title, where the town is not stepped, so its town reading of 0 ms says nothing of play. The finish line (logic 99.9th under 4 ms over 6,000 ticks, town at most 2 ms a frame) is about play. The next verifier rules on it (amend O2 to read from a new game in play, through an hourly town call and a held wait, with its planted fault, by a commit on stage-1-build; or keep it and write why) before judging check 2.",
-  "blocker_this_session": "Second session in a row: the compiled town (one-sim.wasm) cannot be made in a verify session. The pinned wasi-sdk download from GitHub was refused by the session's permission check (02:45; the session before was refused the same fetch twice), and no copy of one-sim.wasm exists on any branch or on the prototype's published page (its files listed: art, source and notes only). Without it no real build, so O1, O2, O3, O4, O6 and O7 and checks 3 to 5 cannot run. The build sessions could make it (slice 4 did); verify sessions so far cannot. One more session without it and this check fails as 'not finished' through no fault of the builder's. For the advisor: a way for a verify session to get the ready-made start (a stored copy of the three, checked by ready_start.py check, or the fetch allowed) is needed before the next verify firing.",
-  "next": "If the ready-made start can be had: ready_start.py check; build DIST by node build.mjs outside the repository; commit the O2 amendment (o2_ruling) after seeing it catch both planted faults; run run.mjs twice and compare; checks 5 to 7; the audit lines. If it cannot be had: record the third session and fail the attempt as 'not finished' as the brief says, naming the cause, so the advisor's fallback can act.",
-  "sessions_on_this_check": [
-   "hb-20261208-0145-verify",
-   "hb-20261208-0244-verify"
-  ],
+ "in_hand": {},
+ "a1_carry": {
+  "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
    "by": "hb-20261208-0244-verify",
    "ruling": "amend",
@@ -1114,6 +1116,9 @@
    "amended_expectations": "For each seed: launch, New game by Enter through the door, tick until control() says input moves Frank (or the ferry shot is ended by Escape as a player may), then 6,000 single ticks at walking pace placed so the window holds at least the first hourly town call after the new game (start it at most 6,000 ticks before that hour's tick) and every tick's town_ms is read. Pass: at least 6,000 tick times logged, their 99.9th under 4 ms, perf() agrees and not under-reported, town_ms read on every tick, at least one town_ms reading above 0 (the town was stepped), the worst at most 2 ms, no page error. The wait key is not held in O2 (the finish line names the logic step over 6,000 ticks, not the speed-up); B-019's speed-up is weighed in the audit.",
    "planted_fault": "a scratch copy whose town step is padded to 3 ms on its hourly call must fail; a scratch copy whose town is never stepped must fail on the 'above 0' line.",
    "state": "ruled, not yet committed: an amended oracle must be seen to catch its planted fault on a real build before it is frozen, and no build could be made in this session. The next verifier with a ready-made start commits the amendment to stage-1-build with an audit line naming this ruling, then runs check 2."
-  }
+  },
+  "audit_leanings": "Read all 27 (B-001 to B-027). Leanings to confirm at green, not yet written as audit lines: accept B-001 to B-018 and B-021 to B-023 and B-025 (each keeps law 5 or the import rule, with a builder test or probe named); B-024 accept (a note only). To weigh with a reading: B-019 (the wait key's cap 12 puts the logic step's 99.9th at 5.7 to 7.1 ms against 8.11.1's 4 ms; leaning overturn in part: the speed-up must stay inside the budget, either by fewer world steps a logic step or by spreading them, unless a clean reading shows the spikes are the cloud machine's alone); B-020 and B-025's tail (saves made mid-fare, mid-visit, mid-arrest, mid-fight, at the wheel and with a timer running do not give the same world back: leaning accept as an open item carried to A6 and the steps that build those scenes, with a line in A6's oracles, since law 5 is A6's finish); B-026 and B-027 (the first hourly town call after a new game: 2.6 ms, then 0.9 ms after the warm-up, one reading; to be read by the amended O2, see o2_ruling).",
+  "code_homes": "handoff_check.py: VALID (slice, A1, attempt 1). Code homes, read from the first lines of every file in src/, build.mjs and harness/: 14 of A1's 16 rows are named (L5 7.13 CLK-06 8.11.1 8.11.2 9.13.1 9.13.3 TP-02.5 TP-05 TP-06.2 TP-06.6 TP-08.3 TP-08.4 TP-09). TP-01 (measured baseline: trace spikes, STAGES.csv) and TP-06.1 (Budget: frame) are named by no file's opening lines; B-019's trace and B-008 and B-013's frame work touch them in words. If still unnamed at check 7, that check fails as written (a failure note for the builder to name their homes), unless the verifier rules a test or probe file a fair home. COVERAGE-1.csv differences between the branch and stage-1-build are the advisor's LOOK-FIRST-1 notes only, cured by bringing the branch up to date.",
+  "for_the_advisor": "Verify sessions need the ready-made start (a stored copy of the compiled town, art and node_modules checked by ready_start.py check, or the toolchain fetch allowed in verify sessions). Until then every verification of a playing step ends as not finished, and three such events since the last progress trip the thrashing breaker."
  }
 }
