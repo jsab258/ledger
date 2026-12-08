@@ -137,11 +137,11 @@
     1.1
    ],
    "mark": "volume (trial), Opus",
-   "status": "red",
+   "status": "ready",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 38.2,
    "need": 6,
    "builder": "opus, trial",
    "red_commit": "9145409f147ef335e4481a0bd4f4fa85b9a8a760",
@@ -151,6 +151,11 @@
     "oracles": "test/oracles/A3/ (O1 to O4), run by node test/oracles/A3/run.mjs",
     "mark": "volume (trial), Opus: checked, kept as heading 4 names A2 and A3 the trial on Claude Opus 5.5 (the builder: line decides the model)",
     "note": "All four red on 9c3a1f19, same record twice: O1 34 of 35 homes missing, 31 homes unread by the bundle; O2 618 numbers over the record in 47 of 114 files; O3 14 of 14 fares and 2,255 of 2,255 written strings not carried; O4 129 of 155 sweep rows not homed. Calibrated on copies of the blueprint data (O1 validator 2,699 failures there, O4 22 rows unhomed there; O3 passes on a copy with the fare texts moved, O4 on one with src extended) and each caught a planted fault alone. Static readings: A3 plays nothing, so seeds do not apply."
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T20:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)"
    }
   },
   {
@@ -1420,6 +1425,24 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261208-2044-build",
+   "role": "build",
+   "step": "A3",
+   "start": "2026-12-08T20:44:30+01:00",
+   "end": "2026-12-08T21:27:00+01:00",
+   "minutes": 42.5,
+   "did": "A3 slice 1 (attempt 1): ready-made start matched; one Opus builder at maximum effort returned ready to verify: the four A3 oracles pass twice with the same record by its own run (O1 0 missing, 0 validator failures, 0 unread; O2 0 over; O3 14 of 14 fares, 0 of 2,255 strings missing; O4 0 of 155 unhomed); A1 oracles and A2-O1, A2-O2 pass by its run, A2-O3 not run (needs ue-probe outside the copy); decision lines B-060 to B-068. Read-only guard clean in the copy and over the pushed branch; commit guard clean; hand-off valid",
+   "model": "Claude Opus 5.5",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "trial: Opus for every attempt, no rescue (4.8); reading 39% at 2026-12-08T20:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "checkpoint": "1a1500084c87b7650b783a10d52d07feb1b13fd5",
+   "builder_tokens": 298062,
+   "builder_ms": 2289838,
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1635,7 +1658,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-08T16:14+01:00",
+   "at": "2026-12-08T20:14+01:00",
    "percent": 39
   }
  }
