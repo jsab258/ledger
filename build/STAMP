@@ -3,6 +3,6 @@
  "role": "build",
  "step": "A1",
  "claimed": "2026-12-08T04:44:14+00:00",
- "refreshed": "2026-12-08T05:09:55+00:00",
- "state": "alive"
+ "refreshed": "2026-12-08T05:13:48+00:00",
+ "state": "stopped"
 }
