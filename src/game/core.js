@@ -62,7 +62,7 @@ export const X = (id) => ensureX()[id];
 // The passes' times, for the trace of spikes (TP-01; game/step.js). The shell hands in the stopwatch: the
 // simulation reads no machine clock of its own, and no outcome reads these times. The minute, hourly and daily
 // passes are timed one system at a time (they come once a game minute at most), so a slow step on the hour can
-// name the system whose pass it was; the every-step pass is not timed here.
+// name the system whose pass it was; the every-step pass and the prompts' pass are not timed here.
 let watch = null,
   slowPass = '',
   slowMs = 0;
@@ -76,7 +76,7 @@ export function slowestPass() {
   return r;
 }
 const each = (name, ...a) => {
-  const timed = watch !== null && name !== 'step';
+  const timed = watch !== null && (name === 'minute' || name === 'hourly' || name === 'daily');
   for (const s of SYSTEMS)
     if (s[name]) {
       const t0 = timed ? watch() : 0;

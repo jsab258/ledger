@@ -1047,9 +1047,10 @@ function loadWeek(json, phase, ownSeed = false) {
     if (ownSeed && Number.isInteger(c.seed) && c.seed >>> 0 !== seedNow()) installClock(c.seed);
     restoreClock(c);
   }
-  // The counters kept beside the world (the story's, the shell's own, the use key's rest) go back whatever the
-  // phase. Before this a hand-over save made at the title came back without them: restored while something ran,
-  // a save taken later at the title held other counters than its twin's (found in attempt 1, slice 4).
+  // The counters kept beside the world (the story's, the shell's own, the use key's rest) and the view go back
+  // whatever the phase. Before this a hand-over save made at the title came back without them: restored while
+  // something ran, a save taken later at the title held other counters, and another camera, than its twin's
+  // (the counters found in attempt 1, slice 4; the view by the same probe once the counters were mended).
   const countersBack = () => {
     // the use key's rest after a scene is counted from the seconds played, which a load sets back: a mark left
     // from before the load would stop the same key at the same moment after it (found by the walking probe)
@@ -1065,6 +1066,7 @@ function loadWeek(json, phase, ownSeed = false) {
   if (phase === 'title') {
     // a hand-over save made at the title (the door's): the same world, still at the title
     G.story.phase = 'title';
+    restoreHands(got.view); // where the camera looked and how his feet carried him are in the save too
     countersBack();
     showTitle();
     return true;
