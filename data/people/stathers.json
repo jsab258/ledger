@@ -1,0 +1,107 @@
+{
+ "id": "stathers",
+ "cast_id": null,
+ "called": "Stathers",
+ "name": "Frank Stathers",
+ "age": 46,
+ "sex": "m",
+ "role": "The Widow's lieutenant at the dock gate",
+ "kind": "rival_man",
+ "voice": null,
+ "look": {
+  "h": 1.86,
+  "b": 0.85,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#3a3a3a"
+  ],
+  "top": [
+   "donkey",
+   "#1c1f26",
+   "#3c4350"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.8,
+  "greed": 0.3,
+  "mouth": 0.1,
+  "law": 0.05,
+  "grudge": 0.8
+ },
+ "regard": 0.1,
+ "keepsQuiet": "anyone",
+ "temper_why": "flat, slow, loyal to the Widow; misspells Nowak on purpose (CAST)",
+ "home": "d_cs_17",
+ "sched": [
+  [
+   0.0,
+   "d_cs_17",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   5.5,
+   "dock_gate",
+   "by bike: the pen",
+   "mon-sat"
+  ],
+  [
+   9.0,
+   "widow_base",
+   "by bike: the office below hers",
+   "mon-sat"
+  ],
+  [
+   13.0,
+   "dock_gate",
+   "by bike: the hut and the tax",
+   "mon-sat"
+  ],
+  [
+   18.0,
+   "d_cs_17",
+   "by bike: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_cs_17",
+   "asleep",
+   "sun"
+  ],
+  [
+   10.0,
+   "chapel",
+   "by bike: Mass, behind her",
+   "sun"
+  ],
+  [
+   13.25,
+   "d_cs_17",
+   "by bike: home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "lines/own-stathers.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Stathers, 46, the Widow's man at the dock gate. Picks the pen at six. Offers Ron his old place in front of Frank.",
+  "speak": "Flat, slow, 'Mrs Jensen says'.",
+  "life": "17 Cold Store Road; the gate from half past five.",
+  "rivals": "The Widow's lieutenant: takes her ladder at the same rung if she is gone (RT2-05; she can be hurt or killed like anyone, Frank's line being dropped by his ruling of 24 Nov)."
+ },
+ "can_die": true,
+ "invented": "proposed by the story frame",
+ "src": "STORY-FRAME 4 item 18 names him Frank Stathers; the story lane keeps the name on purpose (CAST-CHANGES R4 and K5: 'There's one Frank on this gate, and he was here first.'; everyone else says Stathers); the data's Vic undone 30 Nov (CONTRADICTIONS 1b, queue item 3); 2.14; 2.5.3",
+ "fallback_role": "the Widow takes the gate herself; her next man is Mark Billany",
+ "fight_kind": "big_man"
+}

@@ -1,0 +1,95 @@
+{
+ "id": "mandy_calvert",
+ "cast_id": "marta",
+ "called": "Mandy",
+ "name": "Mandy Calvert",
+ "age": 24,
+ "sex": "f",
+ "role": "Rita's clerk: the tickets and the book",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.63,
+  "b": 0.35,
+  "skin": 0,
+  "hair": [
+   "permed_long",
+   "#c09060"
+  ],
+  "top": [
+   "jumper",
+   "#4a8aa0",
+   "#f0e8d8"
+  ],
+  "bot": [
+   "skirt",
+   "#2a2a30"
+  ],
+  "x": [
+   "earrings"
+  ]
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.5,
+  "mouth": 0.5,
+  "law": 0.2,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "Rita's clerk (card)",
+ "home": "d_nr_37",
+ "sched": [
+  [
+   0.0,
+   "d_nr_37",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   9.0,
+   "ritas",
+   "by bike: the tickets",
+   "mon-sat"
+  ],
+  [
+   11.0,
+   "ritas",
+   "the step",
+   "mon-sat"
+  ],
+  [
+   11.25,
+   "ritas",
+   "the tickets",
+   "mon-sat"
+  ],
+  [
+   17.25,
+   "d_nr_37",
+   "by bike: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_37",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "lines/own-mandy_calvert.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Mandy Calvert, 24, writes the pawn tickets at Rita's. Knows whose watch came in when.",
+  "speak": "Bored, chatty once started.",
+  "life": "37 North Road, with her nan.",
+  "rivals": "Fancies one of Danny's lads and will not say which."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "hook-cast.json marta (unnamed; named here); 2.14; 2.5.3; 3.2.3"
+}

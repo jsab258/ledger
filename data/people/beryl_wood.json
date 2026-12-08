@@ -1,0 +1,75 @@
+{
+ "id": "beryl_wood",
+ "cast_id": null,
+ "called": "the launderette woman",
+ "name": "Beryl Wood",
+ "age": 48,
+ "sex": "f",
+ "role": "Minds the Washeteria's front: the machines, the change, the late hours to 23:00",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.62,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "perm",
+   "#9a6a40"
+  ],
+  "top": [
+   "tabard",
+   "#4a8aa0",
+   "#e8e4dc"
+  ],
+  "bot": [
+   "trousers",
+   "#30303a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.4,
+  "mouth": 0.8,
+  "law": 0.4,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "minds the Washeteria front all day (card)",
+ "home": "d_cl_11",
+ "sched": [
+  [
+   0.0,
+   "d_cl_11",
+   "asleep",
+   "mon-sun"
+  ],
+  [
+   7.75,
+   "launderette",
+   "by bike: the front",
+   "mon-sun"
+  ],
+  [
+   23.25,
+   "d_cl_11",
+   "by bike: home",
+   "mon-sun"
+  ]
+ ],
+ "speaker_kind": "anyone",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Beryl Wood, 48, minds the Washeteria's front for Mr Tasker. Change for the machines and the street's news.",
+  "speak": "Gossipy, warm.",
+  "life": "11 Chapel Lane.",
+  "rivals": "None."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: places.json launderette ('the Washeteria's keeper'); 2.14; 2.5.3"
+}

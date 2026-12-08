@@ -1,0 +1,83 @@
+{
+ "id": "geoffrey_agar",
+ "cast_id": "aldous",
+ "called": "Mr Agar",
+ "name": "Geoffrey Agar",
+ "age": 62,
+ "sex": "m",
+ "role": "Solicitor and honorary alderman; the old-money machine; Agar & Co, the letting agents",
+ "kind": "principal",
+ "voice": "p226",
+ "look": {
+  "h": 1.76,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "swept",
+   "#c0bab0"
+  ],
+  "top": [
+   "suit",
+   "#2a2a34",
+   "#e8e4dc"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a34"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.8,
+  "mouth": 0.3,
+  "law": 0.6,
+  "grudge": 0.8
+ },
+ "regard": 0.15,
+ "keepsQuiet": "friend",
+ "temper_why": "soft and courteous, writes everything, uses the law as a weapon; spells the name wrong (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "tue,fri"
+  ],
+  [
+   10.0,
+   "agar_base",
+   "the agents' back room",
+   "tue,fri"
+  ],
+  [
+   12.5,
+   "edge_north",
+   "back to town",
+   "tue,fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon,wed,thu,sat,sun"
+  ]
+ ],
+ "speaker_kind": null,
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "authored scenes and live talk only (a rival head: the bank's no_kind)"
+ },
+ "card": {
+  "who": "Geoffrey Agar, 62, solicitor and honorary alderman. Agar & Co let half the Hook. Wants the cold-store road quiet and bought before the docks are redeveloped.",
+  "speak": "Courteous, slow, every sentence a letter. Never raises his voice; sends paper instead.",
+  "life": "Lives up in town. Calls at the agents' office on Cold Store Road on Tuesdays and Fridays.",
+  "rivals": "Fears his name in print."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; STORY-FRAME 2 and 4; casting geoffrey-agar; 2.14; 2.5.3; 3.2.1"
+}

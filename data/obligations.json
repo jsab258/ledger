@@ -1,0 +1,88 @@
+{
+ "file": "obligations.json",
+ "version": "2026-12-07",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "production/lane/blueprint/foundation/FOUNDATION.md B.8 (the ledger of obligations: the record, its fields and the starting rows)",
+  "production/lane/story/paper/CAST.md (Ron Kirby, Rita Welburn, Hal Metcalfe)",
+  "production/lane/story/paper/SIDE-CARDS.md D19 Looking costs nothing",
+  "production/lane/story/paper/scenes/14-the-night-between.md (Rita's line)",
+  "production/lane/blueprint/data/side-stories/looking_costs_nothing.json",
+  "production/lane/blueprint/questions/measure-followup-2026-12/OWED-DATA.md (B1-C-07)"
+ ],
+ "format": {
+  "row": "one row per obligation, the fields of FOUNDATION B.8: obligation_id, kind, parties (party and side), terms (per party), due, security, on_fall, record, made_by, state, late, history",
+  "money": "pence",
+  "made_by": "build, with src, for starting rows",
+  "held_as_fact": "never stored on the row: the parties hold the making deed, anyone else through holdings (B.8)"
+ },
+ "rows": [
+  {
+   "obligation_id": "ob_ron_watch_pledge",
+   "kind": "debt",
+   "kind_note": "a pledge at the pawn: money lent against a thing she holds, read as a debt secured on that thing (one of B.8's stage 1 kinds; chosen)",
+   "parties": [
+    {
+     "party": "ritas",
+     "party_kind": "business",
+     "acting_through": "rita_welburn",
+     "side": "is owed"
+    },
+    {
+     "party": "ron_kirby",
+     "party_kind": "person",
+     "side": "owes"
+    }
+   ],
+   "terms": {
+    "ron_kirby": {
+     "money_pence": 1400,
+     "once": true,
+     "plus": "the pawn's charge for the time held (Rita: \"Fourteen pound and the fortnight\"); its sum is not set",
+     "how_paid": "notes, at Rita's counter"
+    },
+    "ritas": {
+     "goods": "Mickey's watch, handed back to whoever pays the sum and the charge (SIDE-CARDS D19; scene 14: Frank may redeem it for Ron at her door on the night between)",
+     "thing": "thing_mickeys_watch",
+     "meanwhile": "shown in her window to be looked at, not sold"
+    }
+   },
+   "due": {
+    "at": "the end of the ticket, six months from the pledge",
+    "within_run": false
+   },
+   "security": {
+    "thing": "thing_mickeys_watch",
+    "on_breach": "the watch is Rita's to sell once the ticket runs out"
+   },
+   "on_fall": "the kinds table's default (not yet written)",
+   "record": "thing_pawn_ticket_mickeys_watch",
+   "record_note": "the pawn ticket, Ron's",
+   "made_by": "build",
+   "made_when": "the week Mickey died, for the funeral flowers, before Frank lands on Monday 15 October 1990; the day is not set",
+   "made_minute": null,
+   "state": "open",
+   "late": {
+    "count": 0,
+    "last_minute": null
+   },
+   "history": [],
+   "held_note": "Rita and Ron hold the making; Hal Metcalfe knows who pawned it (CAST), a build holding for the people pass, not stored here",
+   "src": "story/paper/CAST.md (Ron Kirby's ties: Mickey's watch, pawned by Ron for the funeral flowers; Rita Welburn: holds Mickey's watch in her window; her line \"Fourteen pound and the fortnight\"); SIDE-CARDS D19 (the ticket runs six months, past the end of the game; shown, not sold); side-stories/looking_costs_nothing.json (\"Mickey's watch came in the week he died\")",
+   "chosen": true,
+   "chosen_note": "the kind, the thing ids and the place of payment are chosen; the sum and the ticket's term are the story's"
+  }
+ ],
+ "owed_rows": [
+  "B.8's other starting rows are not yet moved here: Mickey's debt book's five debts (156 pounds; rooms.json c_mickeys_sheila_desk, jobs debt_darren and its four fellows) and the rent (a lease: Mickey's firm owes 18 pounds each Friday to its landlord through Agar & Co's agent, timetables.json); then the jobs and timetables name the obligation id instead of repeating amounts (B.8, one home per fact)"
+ ],
+ "open_points": [
+  "The pledge's day is not set in CAST or the frame (only the week Mickey died, before the funeral Frank missed): story lane.",
+  "The pawn's charge on top of the 14 pounds (\"and the fortnight\") has no sum: economy or story lane.",
+  "side-stories/looking_costs_nothing.json says the ticket runs a month; SIDE-CARDS D19, the newer paper, says six months, past the end of the game: this row follows SIDE-CARDS; the side-story file should change to match.",
+  "Whether the watch was the estate's or Ron's to pledge is not stated (CAST: the arrangement was Mickey's to carry); it bears on B.1's sale by a non-owner: story lane.",
+  "thing_mickeys_watch and thing_pawn_ticket_mickeys_watch wait for things.json (FOUNDATION D); schemas.json has no format for this file yet."
+ ]
+}

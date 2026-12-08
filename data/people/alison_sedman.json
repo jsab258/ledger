@@ -1,0 +1,96 @@
+{
+ "id": "alison_sedman",
+ "cast_id": "noor",
+ "called": "Alison",
+ "name": "Alison Sedman",
+ "age": 30,
+ "sex": "f",
+ "role": "A reporter on the Meridian Pilot; the fire",
+ "kind": "principal",
+ "voice": null,
+ "look": {
+  "h": 1.66,
+  "b": 0.3,
+  "skin": 2,
+  "hair": [
+   "long",
+   "#7a3b22"
+  ],
+  "top": [
+   "anorak",
+   "#2f5a54",
+   "#e2d9c2"
+  ],
+  "bot": [
+   "jeans",
+   "#3a4a66"
+  ],
+  "x": [
+   "bag"
+  ]
+ },
+ "temper": {
+  "nerve": 0.8,
+  "greed": 0.1,
+  "mouth": 0.7,
+  "law": 0.6,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "nobody",
+ "temper_why": "curious, prints only what she knows (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "tue,thu"
+  ],
+  [
+   9.5,
+   "newsagent",
+   "asking",
+   "tue,thu"
+  ],
+  [
+   10.5,
+   "rank_mickeys",
+   "waiting for a car",
+   "tue,thu"
+  ],
+  [
+   11.5,
+   "burned_warehouse",
+   "by cab: the fire (her fare to the warehouse row)",
+   "tue,thu"
+  ],
+  [
+   13.0,
+   "edge_north",
+   "back to the paper",
+   "tue,thu"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon,wed,fri-sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "A reporter on the local paper, the Meridian Pilot. She will not drop the warehouse fire, though her editor has told her to.",
+  "speak": "Quick, warm, direct. Asks one question more than is polite. Laughs easily and means it.",
+  "life": "Meridian born. Takes her tea at Rinaldi's and stands looking at the ruin of No. 4 most mornings.",
+  "fire": "She wrote the first report. The insurance on No. 4 was raised a month before it burned. A cab was seen on the row that night. Her editor wants it left.",
+  "rivals": "Agar sits on the board that owns her paper's building. She has never got a quote out of the Widow. Cammack sends the paper adverts for his video shop."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; STORY-FRAME 4; 2.14; 2.5.3; 3.2.1"
+}

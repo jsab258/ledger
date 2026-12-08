@@ -1,0 +1,81 @@
+{
+ "id": "joyce_ellerby",
+ "cast_id": null,
+ "called": "Mrs Ellerby",
+ "name": "Joyce Ellerby",
+ "age": 55,
+ "sex": "f",
+ "role": "Keeps the Copper Kettle tea room",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.62,
+  "b": 0.55,
+  "skin": 0,
+  "hair": [
+   "set",
+   "#b0a090"
+  ],
+  "top": [
+   "blouse",
+   "#e8d8e0",
+   "#8a5a6a"
+  ],
+  "bot": [
+   "skirt",
+   "#4a4048"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.2,
+  "mouth": 0.8,
+  "law": 0.6,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the Copper Kettle tea room (card)",
+ "home": "d_cl_4",
+ "sched": [
+  [
+   0.0,
+   "d_cl_4",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   8.5,
+   "tea_room",
+   "by bike: the urn",
+   "mon-sat"
+  ],
+  [
+   17.75,
+   "d_cl_4",
+   "by bike: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_cl_4",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Joyce Ellerby, 55, keeps the Copper Kettle. Doilies and opinions.",
+  "speak": "Genteel, nosy.",
+  "life": "4 Chapel Lane.",
+  "rivals": "None."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: places.json tea_room (unnamed keeper); 2.14; 2.5.3"
+}

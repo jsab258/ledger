@@ -1,0 +1,385 @@
+{
+ "file": "lines/own-hal_metcalfe.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/hal_metcalfe.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Henry Metcalfe's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "hal_metcalfe.own.to_write",
+   "who": "hal_metcalfe",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/hal_metcalfe.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "hal_metcalfe.s1.greeting_stranger.01",
+   "who": "hal_metcalfe",
+   "situation": "greeting.stranger",
+   "text": "Good morning. Were you sent, or are you browsing?",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ],
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "a stranger in his doorway; most who come are sent"
+  },
+  {
+   "id": "hal_metcalfe.s1.greeting_owner.01",
+   "who": "hal_metcalfe",
+   "situation": "greeting.owner",
+   "text": "The new owner. I'd heard. What had you heard about me?",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting in the shop"
+  },
+  {
+   "id": "hal_metcalfe.s1.greeting_regard_afraid.01",
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.afraid",
+   "text": "I've a poor memory for faces. Shall we leave it at that?",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "he fears Frank and offers to forget"
+  },
+  {
+   "id": "hal_metcalfe.s1.greeting_regard_angry.01",
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.angry",
+   "text": "Was there something? No. I didn't think there was.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "he is angry with Frank and will not serve him"
+  },
+  {
+   "id": "hal_metcalfe.s1.greeting_regard_appearance.01",
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.appearance",
+   "text": "There's blood on your collar. Had you noticed? Others will.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank is bloodied"
+  },
+  {
+   "id": "hal_metcalfe.s1.greeting_regard_neutral.01",
+   "who": "hal_metcalfe",
+   "situation": "greeting.regard.neutral",
+   "text": "Good afternoon. The tray's as you see it. Always is.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ],
+    "time": [
+     "afternoon"
+    ]
+   },
+   "for": "at the one tray in his window"
+  },
+  {
+   "id": "hal_metcalfe.s1.everyday.01",
+   "who": "hal_metcalfe",
+   "situation": "everyday",
+   "text": "Bought and sold, the window says. The first word's true.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the coin shop that sells no coins"
+  },
+  {
+   "id": "hal_metcalfe.s1.everyday.02",
+   "who": "hal_metcalfe",
+   "situation": "everyday",
+   "text": "I take my tea up the street. Grace's is all ears.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "why he walks past the caff next door to the Copper Kettle at half twelve"
+  },
+  {
+   "id": "hal_metcalfe.s1.at_work.01",
+   "who": "hal_metcalfe",
+   "situation": "at_work",
+   "text": "Back door bolted? Bolted. Good.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, checking the alley door"
+  },
+  {
+   "id": "hal_metcalfe.s1.in_rain.01",
+   "who": "hal_metcalfe",
+   "situation": "in_rain",
+   "text": "Rain. Good. It keeps people from looking in.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "at his window in the rain"
+  },
+  {
+   "id": "hal_metcalfe.s1.bumped.01",
+   "who": "hal_metcalfe",
+   "situation": "bumped",
+   "text": "Was the pavement not wide enough for you?",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into him on the quay"
+  },
+  {
+   "id": "hal_metcalfe.s1.after_deed.01",
+   "who": "hal_metcalfe",
+   "situation": "after_deed",
+   "text": "Forty-one doors, I'm told. Which number was mine?",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "boast"
+   },
+   "for": "from Tuesday, after Monday night's speech got round",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "want_speech_said"
+    ]
+   }
+  },
+  {
+   "id": "hal_metcalfe.s1.after_deed.02",
+   "who": "hal_metcalfe",
+   "situation": "after_deed",
+   "text": "The parade will have it tomorrow. I had it today.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "any deed he holds; he hears a day before the street"
+  },
+  {
+   "id": "hal_metcalfe.s1.crime_face.01",
+   "who": "hal_metcalfe",
+   "situation": "crime_face",
+   "text": "I didn't see that. Remember, later, that I didn't.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he saw Frank do it and knows him; he never goes to the police"
+  },
+  {
+   "id": "hal_metcalfe.s1.crime_noise.01",
+   "who": "hal_metcalfe",
+   "situation": "crime_noise",
+   "text": "Did you hear something? No. Nor did I.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise on the quay"
+  },
+  {
+   "id": "hal_metcalfe.s1.ask.01",
+   "who": "hal_metcalfe",
+   "situation": "ask",
+   "text": "Come on a Monday. Bring a paper. I'll say what's said.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "his Mondays; what the street says of the new owner, a day early"
+  },
+  {
+   "id": "hal_metcalfe.s1.refuse.01",
+   "who": "hal_metcalfe",
+   "situation": "refuse",
+   "text": "The fire? I've no opinion. I'll say it again. No opinion.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks about the warehouse fire"
+  },
+  {
+   "id": "hal_metcalfe.s1.refuse.02",
+   "who": "hal_metcalfe",
+   "situation": "refuse",
+   "text": "The back door's for people I've never met. You, I've met.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks to come by the alley door, or what is left there"
+  },
+  {
+   "id": "hal_metcalfe.s1.refuse.03",
+   "who": "hal_metcalfe",
+   "situation": "refuse",
+   "text": "Who pawned what? What makes you think I'd know?",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks who pledged the watch at Rita's"
+  },
+  {
+   "id": "hal_metcalfe.s1.gossip.01",
+   "who": "hal_metcalfe",
+   "situation": "gossip",
+   "text": "A watch in Rita's window. I know who brought it. Do you?",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "Mickey's watch; he knows who pledged it and does not say"
+  },
+  {
+   "id": "hal_metcalfe.s1.gossip.02",
+   "who": "hal_metcalfe",
+   "situation": "gossip",
+   "text": "Mickey's daughter takes tea alone at the Copper Kettle. Daily.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "about June Suddaby, whom he sees there every dinner time"
+  },
+  {
+   "id": "hal_metcalfe.s1.farewell.01",
+   "who": "hal_metcalfe",
+   "situation": "farewell",
+   "text": "If you're asked, we talked about coins.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends in the shop"
+  },
+  {
+   "id": "hal_metcalfe.s1.farewell.02",
+   "who": "hal_metcalfe",
+   "situation": "farewell",
+   "text": "Close the door gently. The bell's the loudest thing I own.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; Frank leaves the shop"
+  },
+  {
+   "id": "hal_metcalfe.s1.farewell.03",
+   "who": "hal_metcalfe",
+   "situation": "farewell",
+   "text": "Good afternoon. Monday, if you've a mind.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-hal_metcalfe.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "afternoon"
+    ]
+   },
+   "for": "a talk ends; his Mondays stand open"
+  }
+ ]
+}

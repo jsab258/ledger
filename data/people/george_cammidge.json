@@ -1,0 +1,81 @@
+{
+ "id": "george_cammidge",
+ "cast_id": null,
+ "called": "the chandler",
+ "name": "George Cammidge",
+ "age": 67,
+ "sex": "m",
+ "role": "Keeps the ship's chandlery on Quay Street; owns the radios Darren is selling",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.72,
+  "b": 0.5,
+  "skin": 0,
+  "hair": [
+   "beard",
+   "#d0ccc4"
+  ],
+  "top": [
+   "jersey",
+   "#1c2a40",
+   "#1c2a40"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.5,
+  "mouth": 0.2,
+  "law": 0.4,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the chandlery (card)",
+ "home": "d_cl_8",
+ "sched": [
+  [
+   0.0,
+   "d_cl_8",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   8.75,
+   "chandlery",
+   "by cab: the shop",
+   "mon-sat"
+  ],
+  [
+   17.75,
+   "d_cl_8",
+   "by cab: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_cl_8",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "pensioner",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "George Cammidge, 67, the chandler. Rope, paraffin and tinned goods for boats that rarely come.",
+  "speak": "Salty, slow.",
+  "life": "8 Chapel Lane.",
+  "rivals": "None."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: places.json chandlery (unnamed keeper); side story 13; 2.14; 2.5.3"
+}

@@ -1,0 +1,1175 @@
+{
+ "file": "cast.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "tools/wave2/cast_src.py",
+  "STORY-FRAME-2026-11-26 sections 3 and 4",
+  "production/cloud-week/town/people.json (44)",
+  "production/specs/hook-cast.json (41)",
+  "tools/lane/prototype/project/src/cast.js (28 looks and cards)",
+  "game-design/town-traits-draft-2026-09-29.md (temper figures)",
+  "tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+ ],
+ "counts": {
+  "people": 119,
+  "by_kind": {
+   "principal": 14,
+   "firm": 3,
+   "regular": 33,
+   "minor": 49,
+   "rival_man": 12,
+   "officer": 8
+  },
+  "by_origin": {
+   "canon or earlier cast files": 45,
+   "invented here": 63,
+   "proposed by the frame": 11
+  }
+ },
+ "cover_rule": "none: Frank's line on women, anyone of sixty or over and the priest is dropped (RULINGS 24 Nov), so everyone but Frank can be killed or hospitalised (can_die true); who does a dead person's job is seats.json's (BLUEPRINT-02 2.14.2), and no card fixes the fate of a person play can reach (BLUEPRINT-12 G22, M3-3).",
+ "name_ladder": [
+  "the new owner",
+  "Nowak",
+  "Frank",
+  "Frankie"
+ ],
+ "name_ladder_note": "Decision of 24 Nov: the lead is Frank Nowak (Polish father, British mother, Mickey Suddaby's nephew). Nobody says Tom or Tommy. The frame's 'three people say Tommy at the fourth rung' becomes Frankie: the Widow to own him, Danny to needle him, Ron once, if ever. Danny's own needle is 'nephew', outside the ladder.",
+ "fighter_kinds": {
+  "rule": "1.3.12: every fight's men are one of five kinds; a big man has the most hidden capacity and a knife man the least; no two fights in a row use the same mix. guards and rushes are shares of the time; takes is hidden capacity against an average man's 1.0.",
+  "boxer": {
+   "guards": 0.7,
+   "rushes": 0.2,
+   "takes": 1.0,
+   "keeps_distance": false,
+   "src": "prototype fightx.js"
+  },
+  "brawler": {
+   "guards": 0.1,
+   "rushes": 0.8,
+   "takes": 1.0,
+   "keeps_distance": false,
+   "src": "prototype fightx.js"
+  },
+  "big_man": {
+   "guards": 0.3,
+   "rushes": 0.3,
+   "takes": 1.6,
+   "keeps_distance": false,
+   "src": "prototype fightx.js ('big man')"
+  },
+  "knife_man": {
+   "guards": 0.2,
+   "rushes": 0.55,
+   "takes": 0.75,
+   "keeps_distance": true,
+   "src": "prototype fightx.js 'knife' (takes 0.9 there); lowered to 0.75 so a knife man has the least capacity, as 1.3.12 says (chosen)"
+  },
+  "wiry": {
+   "guards": 0.4,
+   "rushes": 0.3,
+   "takes": 0.85,
+   "keeps_distance": false,
+   "slips_and_runs": true,
+   "src": "1.3.12 (from the fit check: a wiry one who slips and runs); figures chosen here"
+  },
+  "note": "Each person who fights carries fight_kind in people/<id>.json. Capacities are working values until the fights are measured (1.3.12 is pending a reference-game study)."
+ },
+ "residents_rule": {
+  "ruling": "His ruling: the 200 to 300 residents beyond the named cast are added after the first loops. Not made now; this is the rule that will make them.",
+  "count": "200 to 300 in all, made in one seeded pass (seed written into the file) so the same town comes out every time.",
+  "homes": "One to three adults to each map.json plot whose use is home and which no named person holds (people/<id>.json home), no plot over its storeys times two.",
+  "ages": "18 to 90 only (no children anywhere). Spread for a 1990 northern port with the docks run down: about a third 60 and over, a fifth 18 to 29.",
+  "names": "First names and surnames drawn from a list of 1990 northern English port names with Irish (about one in eight), Polish (about one in twenty-five, mostly 60 and over: the post-war settlers and their children) and other origins as production/casting research gives; never a name already in people/; never a real public figure.",
+  "work": "From the places.json staff each place needs and the crowd.json bands: dock and cold-store shifts, shop staff, retired. Every resident's routine follows routines.json's rules and is checked by tools/wave2/build_people.py's reach and hours check.",
+  "kind": "passer; temper (nerve, greed, mouth, law, grudge) drawn in the seeded pass from temper/TEMPER-MODEL.md section 5's town spread by age and work, each resident at least one dial at 0.2 or under or 0.8 or over; regard 0.3; keepsQuiet friend.",
+  "lines": "Shared street lines by speaker kind only (lines/shared-street.json); no own lines.",
+  "look": "crowd.json's 1990 look tables.",
+  "content": "No alcohol or gambling in any routine or line, no children, every brand fictional (the content rule)."
+ },
+ "people": [
+  {
+   "id": "frank_nowak",
+   "name": "Frank Nowak",
+   "called": "the new owner",
+   "kind": "principal",
+   "age": 32,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ron_kirby",
+   "name": "Ron Kirby",
+   "called": "Ron",
+   "kind": "principal",
+   "age": 58,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "sheila_dunn",
+   "name": "Sheila Dunn",
+   "called": "Sheila",
+   "kind": "principal",
+   "age": 53,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "pauline_kitching",
+   "name": "Pauline Kitching",
+   "called": "Pauline",
+   "kind": "firm",
+   "age": 44,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "kevin_needham",
+   "name": "Kevin Needham",
+   "called": "Kevin",
+   "kind": "firm",
+   "age": 36,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "terry_hodgson",
+   "name": "Terry Hodgson",
+   "called": "Terry",
+   "kind": "firm",
+   "age": 52,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "darren_milner",
+   "name": "Darren Milner",
+   "called": "Darren",
+   "kind": "principal",
+   "age": 25,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "danny_cammack",
+   "name": "Danny Cammack",
+   "called": "Danny",
+   "kind": "principal",
+   "age": 27,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "maureen_jensen",
+   "name": "Maureen Jensen",
+   "called": "the Widow",
+   "kind": "principal",
+   "age": 57,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "carol_ellis",
+   "name": "Carol Ellis",
+   "called": "DS Ellis",
+   "kind": "principal",
+   "age": 40,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "geoffrey_agar",
+   "name": "Geoffrey Agar",
+   "called": "Mr Agar",
+   "kind": "principal",
+   "age": 62,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "keith_garbutt",
+   "name": "Keith Garbutt",
+   "called": "the Fixer",
+   "kind": "principal",
+   "age": 48,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ada_vane",
+   "name": "Ada Vane",
+   "called": "Ada",
+   "kind": "principal",
+   "age": 78,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "june_suddaby",
+   "name": "June Suddaby",
+   "called": "June",
+   "kind": "principal",
+   "age": 38,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "brendan_walsh",
+   "name": "Brendan Walsh",
+   "called": "Father Walsh",
+   "kind": "principal",
+   "age": 61,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "alison_sedman",
+   "name": "Alison Sedman",
+   "called": "Alison",
+   "kind": "principal",
+   "age": 30,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "philip_danby",
+   "name": "Philip Danby",
+   "called": "Mr Danby",
+   "kind": "principal",
+   "age": 33,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "brenda_laverack",
+   "name": "Brenda Laverack",
+   "called": "Brenda",
+   "kind": "regular",
+   "age": 50,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "lee_drewery",
+   "name": "Lee Drewery",
+   "called": "Lee",
+   "kind": "regular",
+   "age": 24,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "rita_welburn",
+   "name": "Rita Welburn",
+   "called": "Rita",
+   "kind": "regular",
+   "age": 56,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "wayne_harrison",
+   "name": "Wayne Harrison",
+   "called": "Wayne",
+   "kind": "regular",
+   "age": 27,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "hal_metcalfe",
+   "name": "Henry Metcalfe",
+   "called": "Hal",
+   "kind": "regular",
+   "age": 66,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "susan_coverdale",
+   "name": "Susan Coverdale",
+   "called": "Miss Coverdale",
+   "kind": "regular",
+   "age": 38,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "nora_cronin",
+   "name": "Nora Cronin",
+   "called": "Mrs Cronin",
+   "kind": "regular",
+   "age": 67,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "winifred_duggleby",
+   "name": "Winifred Duggleby",
+   "called": "Mrs Duggleby",
+   "kind": "regular",
+   "age": 76,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "doreen_harland",
+   "name": "Doreen Harland",
+   "called": "Doreen",
+   "kind": "regular",
+   "age": 61,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "pat_stainton",
+   "name": "Pat Stainton",
+   "called": "Pat",
+   "kind": "regular",
+   "age": 45,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "irene_lowther",
+   "name": "Irene Lowther",
+   "called": "Irene",
+   "kind": "regular",
+   "age": 52,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "julie_kettlewell",
+   "name": "Julie Kettlewell",
+   "called": "Julie",
+   "kind": "regular",
+   "age": 29,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "tracey_scarth",
+   "name": "Tracey Scarth",
+   "called": "Tracey",
+   "kind": "regular",
+   "age": 28,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "stanley_hirst",
+   "name": "Stanley Hirst",
+   "called": "Mr Hirst",
+   "kind": "regular",
+   "age": 63,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "mandy_calvert",
+   "name": "Mandy Calvert",
+   "called": "Mandy",
+   "kind": "regular",
+   "age": 24,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "leslie_cotterill",
+   "name": "Leslie Cotterill",
+   "called": "Les",
+   "kind": "regular",
+   "age": 50,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "colin_mastin",
+   "name": "Colin Mastin",
+   "called": "Colin",
+   "kind": "regular",
+   "age": 41,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "albert_suggitt",
+   "name": "Albert Suggitt",
+   "called": "Albert",
+   "kind": "regular",
+   "age": 78,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "kieran_rourke",
+   "name": "Kieran Rourke",
+   "called": "Kieran",
+   "kind": "regular",
+   "age": 44,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "gary_mawer",
+   "name": "Gary Mawer",
+   "called": "Gary",
+   "kind": "regular",
+   "age": 29,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ian_megginson",
+   "name": "Ian Megginson",
+   "called": "Ian",
+   "kind": "regular",
+   "age": 34,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "christine_pickering",
+   "name": "Christine Pickering",
+   "called": "Mrs Pickering",
+   "kind": "regular",
+   "age": 39,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "karen_grummitt",
+   "name": "Karen Grummitt",
+   "called": "Karen",
+   "kind": "regular",
+   "age": 25,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "gordon_leckenby",
+   "name": "Gordon Leckenby",
+   "called": "Gordon",
+   "kind": "regular",
+   "age": 55,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "sylvia_rennison",
+   "name": "Sylvia Rennison",
+   "called": "Mrs Rennison",
+   "kind": "regular",
+   "age": 64,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "edith_stockill",
+   "name": "Edith Stockill",
+   "called": "Mrs Stockill",
+   "kind": "regular",
+   "age": 79,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "shaun_hewson",
+   "name": "Shaun Hewson",
+   "called": "Shaun",
+   "kind": "regular",
+   "age": 26,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "dawn_pybus",
+   "name": "Dawn Pybus",
+   "called": "Dawn",
+   "kind": "regular",
+   "age": 27,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "dennis_iveson",
+   "name": "Dennis Iveson",
+   "called": "Dennis",
+   "kind": "regular",
+   "age": 62,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "norman_dent",
+   "name": "Norman Dent",
+   "called": "Norman",
+   "kind": "regular",
+   "age": 57,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "grace_rinaldi",
+   "name": "Grace Rinaldi",
+   "called": "Grace",
+   "kind": "regular",
+   "age": 58,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "peter_tang",
+   "name": "Peter Tang",
+   "called": "Mr Tang",
+   "kind": "regular",
+   "age": 44,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "lily_tang",
+   "name": "Lily Tang",
+   "called": "Mrs Tang",
+   "kind": "regular",
+   "age": 41,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "old_firm_man",
+   "name": "(never named: canon)",
+   "called": "the old firm's man",
+   "kind": "minor",
+   "age": 59,
+   "invented": false,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "simon_ombler",
+   "name": "Simon Ombler",
+   "called": "Mr Ombler",
+   "kind": "rival_man",
+   "age": 44,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "alan_sowerby",
+   "name": "Alan Sowerby",
+   "called": "Mr Sowerby",
+   "kind": "minor",
+   "age": 51,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "cyril_pashby",
+   "name": "Cyril Pashby",
+   "called": "the Man in Black",
+   "kind": "minor",
+   "age": 71,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "arvids_ozols",
+   "name": "Arvids Ozols",
+   "called": "Captain Ozols",
+   "kind": "minor",
+   "age": 58,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "stathers",
+   "name": "Frank Stathers",
+   "called": "Stathers",
+   "kind": "rival_man",
+   "age": 46,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "mark_billany",
+   "name": "Mark Billany",
+   "called": "Billany",
+   "kind": "rival_man",
+   "age": 31,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "steve_brannigan",
+   "name": "Steve Brannigan",
+   "called": "Brannigan",
+   "kind": "rival_man",
+   "age": 38,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "dougie_saltmarsh",
+   "name": "Dougie Saltmarsh",
+   "called": "Dougie",
+   "kind": "rival_man",
+   "age": 29,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "craig_fewson",
+   "name": "Craig Fewson",
+   "called": "Fewson",
+   "kind": "rival_man",
+   "age": 25,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "shane_boddy",
+   "name": "Shane Boddy",
+   "called": "Shane",
+   "kind": "rival_man",
+   "age": 23,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "wes_akers",
+   "name": "Wes Akers",
+   "called": "Wes",
+   "kind": "rival_man",
+   "age": 26,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "jason_pinder",
+   "name": "Jason Pinder",
+   "called": "the lad",
+   "kind": "rival_man",
+   "age": 20,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "barry_coult",
+   "name": "Barry Coult",
+   "called": "Coult",
+   "kind": "rival_man",
+   "age": 42,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ray_spink",
+   "name": "Ray Spink",
+   "called": "Spink",
+   "kind": "rival_man",
+   "age": 37,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "kenny_varley",
+   "name": "Kenny Varley",
+   "called": "Varley",
+   "kind": "rival_man",
+   "age": 33,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "eric_tharratt",
+   "name": "Eric Tharratt",
+   "called": "Mr Tharratt",
+   "kind": "minor",
+   "age": 54,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "derek_hebblewhite",
+   "name": "Derek Hebblewhite",
+   "called": "Mr Hebblewhite",
+   "kind": "officer",
+   "age": 49,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "trevor_garton",
+   "name": "Trevor Garton",
+   "called": "PC Garton",
+   "kind": "officer",
+   "age": 34,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "graham_wardell",
+   "name": "Graham Wardell",
+   "called": "DC Wardell",
+   "kind": "officer",
+   "age": 37,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "neil_screeton",
+   "name": "Neil Screeton",
+   "called": "Iveson's lad",
+   "kind": "minor",
+   "age": 26,
+   "invented": "proposed by the story frame",
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "pc_ibbotson",
+   "name": "Martin Ibbotson",
+   "called": "the constable",
+   "kind": "officer",
+   "age": 29,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "pc_haigh",
+   "name": "Brian Haigh",
+   "called": "the other constable",
+   "kind": "officer",
+   "age": 45,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "sgt_bellwood",
+   "name": "Roy Bellwood",
+   "called": "the custody sergeant",
+   "kind": "officer",
+   "age": 52,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "clive_ackroyd",
+   "name": "Clive Ackroyd",
+   "called": "Clive",
+   "kind": "minor",
+   "age": 48,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "malcolm_ruddock",
+   "name": "Malcolm Ruddock",
+   "called": "Ruddock",
+   "kind": "minor",
+   "age": 39,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "alf_garside",
+   "name": "Alf Garside",
+   "called": "the ship's cook",
+   "kind": "minor",
+   "age": 57,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "bernard_gill",
+   "name": "Bernard Gill",
+   "called": "the car-lot man",
+   "kind": "minor",
+   "age": 55,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "leonard_askew",
+   "name": "Leonard Askew",
+   "called": "Mr Askew",
+   "kind": "minor",
+   "age": 58,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "aidan_keogh",
+   "name": "Aidan Keogh",
+   "called": "the old doctor",
+   "kind": "minor",
+   "age": 69,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "harry_holt",
+   "name": "Harry Holt",
+   "called": "Holt",
+   "kind": "minor",
+   "age": 50,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "phil_rawling",
+   "name": "Phil Rawling",
+   "called": "the glazier",
+   "kind": "minor",
+   "age": 44,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "wilf_hardcastle",
+   "name": "Wilf Hardcastle",
+   "called": "the bird man",
+   "kind": "minor",
+   "age": 72,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "edna_coulson",
+   "name": "Edna Coulson",
+   "called": "the cleaner",
+   "kind": "minor",
+   "age": 59,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "bill_huxtable",
+   "name": "Bill Huxtable",
+   "called": "Bill",
+   "kind": "minor",
+   "age": 48,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "jimmy_raw",
+   "name": "Jimmy Raw",
+   "called": "a docker",
+   "kind": "minor",
+   "age": 35,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ken_swales",
+   "name": "Ken Swales",
+   "called": "a docker",
+   "kind": "minor",
+   "age": 40,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "eddie_birtwhistle",
+   "name": "Eddie Birtwhistle",
+   "called": "the porter",
+   "kind": "minor",
+   "age": 46,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "victor_tasker",
+   "name": "Victor Tasker",
+   "called": "the laundry's owner",
+   "kind": "minor",
+   "age": 60,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "margaret_lofthouse",
+   "name": "Margaret Lofthouse",
+   "called": "the poster woman",
+   "kind": "minor",
+   "age": 47,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "stan_pickles",
+   "name": "Stan Pickles",
+   "called": "the works man",
+   "kind": "minor",
+   "age": 57,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "rodney_usher",
+   "name": "Rodney Usher",
+   "called": "the shipping clerk",
+   "kind": "minor",
+   "age": 33,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "douglas_fenwick",
+   "name": "Douglas Fenwick",
+   "called": "the officer who never reports",
+   "kind": "officer",
+   "age": 56,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "anthony_raine",
+   "name": "Anthony Raine",
+   "called": "the brief",
+   "kind": "minor",
+   "age": 45,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "dobson",
+   "name": "Walter Dobson",
+   "called": "Mr Dobson",
+   "kind": "minor",
+   "age": 53,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "peart",
+   "name": "Herbert Peart",
+   "called": "Mr Peart",
+   "kind": "minor",
+   "age": 62,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "arthur_brigham",
+   "name": "Arthur Brigham",
+   "called": "the grocer",
+   "kind": "minor",
+   "age": 58,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "tadeusz_wrona",
+   "name": "Tadeusz Wrona",
+   "called": "Mr Wrona",
+   "kind": "minor",
+   "age": 64,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "joyce_ellerby",
+   "name": "Joyce Ellerby",
+   "called": "Mrs Ellerby",
+   "kind": "minor",
+   "age": 55,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "george_cammidge",
+   "name": "George Cammidge",
+   "called": "the chandler",
+   "kind": "minor",
+   "age": 67,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "vince_lazenby",
+   "name": "Vince Lazenby",
+   "called": "the snooker man",
+   "kind": "minor",
+   "age": 49,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "sid_bulmer",
+   "name": "Sid Bulmer",
+   "called": "the trainer",
+   "kind": "minor",
+   "age": 61,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "maggie_firth",
+   "name": "Maggie Firth",
+   "called": "the tea-stall woman",
+   "kind": "minor",
+   "age": 50,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ernest_shillito",
+   "name": "Ernest Shillito",
+   "called": "the barber",
+   "kind": "minor",
+   "age": 63,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "beryl_wood",
+   "name": "Beryl Wood",
+   "called": "the launderette woman",
+   "kind": "minor",
+   "age": 48,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "joe_cairns",
+   "name": "Joe Cairns",
+   "called": "the second-hand man",
+   "kind": "minor",
+   "age": 70,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "harold_stead",
+   "name": "Harold Stead",
+   "called": "Harold",
+   "kind": "minor",
+   "age": 74,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "dorothy_kirkup",
+   "name": "Dorothy Kirkup",
+   "called": "Dorothy",
+   "kind": "minor",
+   "age": 69,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "neville_kaye",
+   "name": "Neville Kaye",
+   "called": "Neville",
+   "kind": "minor",
+   "age": 41,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "sandra_newbould",
+   "name": "Sandra Newbould",
+   "called": "Sandra",
+   "kind": "minor",
+   "age": 34,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "tony_marsden",
+   "name": "Tony Marsden",
+   "called": "Tony",
+   "kind": "minor",
+   "age": 38,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "janet_lumb",
+   "name": "Janet Lumb",
+   "called": "Janet",
+   "kind": "minor",
+   "age": 43,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "gerald_thwaite",
+   "name": "Gerald Thwaite",
+   "called": "Gerald",
+   "kind": "minor",
+   "age": 66,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "kathleen_moran",
+   "name": "Kathleen Moran",
+   "called": "Kathleen",
+   "kind": "minor",
+   "age": 58,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ahmed_rashid",
+   "name": "Ahmed Rashid",
+   "called": "Ahmed",
+   "kind": "minor",
+   "age": 46,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "ted_tindall",
+   "name": "Ted Tindall",
+   "called": "Ted",
+   "kind": "minor",
+   "age": 52,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "eileen_crabtree",
+   "name": "Eileen Crabtree",
+   "called": "Eileen",
+   "kind": "minor",
+   "age": 39,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "terence_bould",
+   "name": "Terence Bould",
+   "called": "Terence",
+   "kind": "minor",
+   "age": 29,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  },
+  {
+   "id": "pc_ackrill",
+   "name": "Stuart Ackrill",
+   "called": "the late-turn constable",
+   "kind": "officer",
+   "age": 33,
+   "invented": true,
+   "src": "tools/wave2/cast_src.py; STORY-FRAME-2026-11-26 sections 3 and 4; production/cloud-week/town/people.json (44); production/specs/hook-cast.json (41); tools/lane/prototype/project/src/cast.js (28 looks and cards); game-design/town-traits-draft-2026-09-29.md (temper figures); tools/lane/prototype/project/src/game/tune/fightx.js (fighter kinds)"
+  }
+ ],
+ "open_points": [
+  "The story lane's CAST.md and CAST-CHANGES.md had not landed when this file was made; every name marked proposed by the frame, and every invented one, is open to them.",
+  "Frank Stathers keeps his name (story lane CAST-CHANGES R4, K5: the gate line in scene 08; everyone else says Stathers); the earlier Vic is undone (CONTRADICTIONS 1b, 30 Nov).",
+  "Wave 1 placeholders replaced here: the cold-store manager 'Norman' becomes Eric Tharratt (frame); the Harbour Board 'clerk Susan' is Christine Pickering (canon regular, side story 20; Susan Coverdale is the customs officer); the bought officers' prototype hints PC Harker and DC Pollitt become the frame's PC Trevor Garton and DC Graham Wardell; Portside Cars' owner Len Wardle becomes Clive Ackroyd so he is not mistaken for DC Wardell.",
+  "Prototype card texts that named a real police force or city (Humberside CID, Hull vowels) are scrubbed to CID and northern vowels.",
+  "After the fresh review can_die followed Frank's line; that line is dropped by his ruling of 24 Nov, so can_die is true for everyone but Frank (consistency read K2, 1 Dec 2026), and RT2-05's rival-head and Iveson fallbacks can fire by Frank's hand like any other.",
+  "Renamed after the fresh review to end name clashes (all invented here): Dorothy Garbett to Dorothy Kirkup, Gerald Pashley to Gerald Thwaite, Leonard Tasker to Victor Tasker, Len Ackroyd to Clive Ackroyd, Len Garside to Alf Garside, Ronald Peart to Herbert Peart, Tadeusz Nowicki to Tadeusz Wrona, Ken Dobbin to Ken Swales, Janet Ruddle to Janet Lumb, Ray Kitson to Roy Bellwood, Raymond Kaye to Neville Kaye, Brian Tindall to Ted Tindall, Norman Shillito to Ernest Shillito, Ian Ibbotson to Martin Ibbotson; Paddy Rourke to Kieran Rourke and Pat Brannigan to Steve Brannigan (also rewritten so no Irish person is a type).",
+  "Rival heads (Danny, the Widow, Agar, Garbutt) keep no own street lines: they speak in authored scenes and live talk (the old bank's no_kind). Every other person names a speaker_kind for the shared lines.",
+  "Wave 1 files still to fix (outside this job): places.json shows the player 'Tom's flat above the office' (should be 'the flat above the office'); places.json keeps a second pawnbroker, Harrison's (waynes_pawn), though Wayne is Rita's back-room hand; the Tangs' takeaway is in neither map.json nor places.json."
+ ]
+}

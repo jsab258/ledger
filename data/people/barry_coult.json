@@ -1,0 +1,89 @@
+{
+ "id": "barry_coult",
+ "cast_id": null,
+ "called": "Coult",
+ "name": "Barry Coult",
+ "age": 42,
+ "sex": "m",
+ "role": "A bailiff from away, hired on Agar's paper; leads the men at the cold store",
+ "kind": "rival_man",
+ "voice": null,
+ "look": {
+  "h": 1.88,
+  "b": 0.85,
+  "skin": 0,
+  "hair": [
+   "shaved",
+   "#3a3a3a"
+  ],
+  "top": [
+   "car_coat",
+   "#2a2a2a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.8,
+  "greed": 0.6,
+  "mouth": 0.3,
+  "law": 0.6,
+  "grudge": 0.5
+ },
+ "regard": 0.1,
+ "keepsQuiet": "anyone",
+ "temper_why": "bailiff from away on Agar's paper: the law on his side (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "from away",
+   "tue,fri"
+  ],
+  [
+   10.0,
+   "agar_base",
+   "his instructions",
+   "tue,fri"
+  ],
+  [
+   11.25,
+   "cold_stores",
+   "the yard",
+   "tue,fri"
+  ],
+  [
+   15.0,
+   "edge_north",
+   "gone",
+   "tue,fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "from away",
+   "mon,wed,thu,sat,sun"
+  ]
+ ],
+ "speaker_kind": "tradesman",
+ "lines": {
+  "own": "lines/own-barry_coult.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Barry Coult, 42, a certificated bailiff from away who does what Agar's paper says. Leads the men who shut the cold store's door man in.",
+  "speak": "Officious, 'I've a warrant for that'.",
+  "life": "Comes and goes in a van from up the coast.",
+  "rivals": "Agar's man while the paper lasts."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 2.10.2; STORY-FRAME 5 (men from away, hired on Agar's paper); 2.14; 2.5.3",
+ "fallback_role": "his head's next man",
+ "fight_kind": "big_man"
+}

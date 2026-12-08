@@ -1,0 +1,588 @@
+{
+ "file": "lines/own-rita_welburn.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/rita_welburn.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Rita Welburn's own street lines: once a day each (3.6.3). 60 needed, 36 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "rita_welburn.own.to_write",
+   "who": "rita_welburn",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/rita_welburn.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
+   "words": 44
+  },
+  {
+   "id": "rita_welburn.s1.greeting_stranger.01",
+   "who": "rita_welburn",
+   "situation": "greeting.stranger",
+   "text": "I'll look at it. Looking costs you nothing.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger with something in his hand; the casting sheet's own line"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_stranger.02",
+   "who": "rita_welburn",
+   "situation": "greeting.stranger",
+   "text": "Off the boat? They generally find me by Thursday.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a new face; rent day on the street is Friday"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_owner.01",
+   "who": "rita_welburn",
+   "situation": "greeting.owner",
+   "text": "Mickey's nephew. I'm Rita. I lend. I don't give.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting at her counter"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_owner.02",
+   "who": "rita_welburn",
+   "situation": "greeting.owner",
+   "text": "I've valued you already. Two cars, bad debts, one suit.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "she prices people; what Frank came into"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_regard_afraid.01",
+   "who": "rita_welburn",
+   "situation": "greeting.regard.afraid",
+   "text": "There's a grille between us. Thirty years it's been enough.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "she fears Frank and stays behind the grille"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_regard_angry.01",
+   "who": "rita_welburn",
+   "situation": "greeting.regard.angry",
+   "text": "You'll get the price I give people I don't like.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "she is angry with Frank"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_regard_appearance.01",
+   "who": "rita_welburn",
+   "situation": "greeting.regard.appearance",
+   "text": "You're bleeding on my step. I don't lend on that.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank is bloodied"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_regard_appearance.02",
+   "who": "rita_welburn",
+   "situation": "greeting.regard.appearance",
+   "text": "Wet suits lose a third. Come in before yours does.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "Frank is soaked in the funeral suit"
+  },
+  {
+   "id": "rita_welburn.s1.greeting_regard_neutral.01",
+   "who": "rita_welburn",
+   "situation": "greeting.regard.neutral",
+   "text": "Take your time. Everything here's waited longer than you.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "at her counter"
+  },
+  {
+   "id": "rita_welburn.s1.everyday.01",
+   "who": "rita_welburn",
+   "situation": "everyday",
+   "text": "Wedding rings, since the docks went. More than I'll sell.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "what comes over her counter now"
+  },
+  {
+   "id": "rita_welburn.s1.everyday.02",
+   "who": "rita_welburn",
+   "situation": "everyday",
+   "text": "I do my books at night. Lit windows see plenty.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "why her window is lit late"
+  },
+  {
+   "id": "rita_welburn.s1.everyday.03",
+   "who": "rita_welburn",
+   "situation": "everyday",
+   "text": "Not what it's worth. What I'll lend. Different sum.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "how the pawn works, in her words"
+  },
+  {
+   "id": "rita_welburn.s1.at_work.01",
+   "who": "rita_welburn",
+   "situation": "at_work",
+   "text": "Wind them all, Rita. A stopped watch looks unlucky.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself at the window; Mickey's watch is among them"
+  },
+  {
+   "id": "rita_welburn.s1.at_work.02",
+   "who": "rita_welburn",
+   "situation": "at_work",
+   "text": "Stanley prices aloud. I'll break him of it yet.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself, about her appraiser"
+  },
+  {
+   "id": "rita_welburn.s1.in_rain.01",
+   "who": "rita_welburn",
+   "situation": "in_rain",
+   "text": "Rain fills this shop. Nobody pledges in sunshine.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "at her door in the rain"
+  },
+  {
+   "id": "rita_welburn.s1.bumped.01",
+   "who": "rita_welburn",
+   "situation": "bumped",
+   "text": "Careful. I put a value on everything, myself included.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into her"
+  },
+  {
+   "id": "rita_welburn.s1.after_deed.01",
+   "who": "rita_welburn",
+   "situation": "after_deed",
+   "text": "You went down at ten. I keep late books.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "carry"
+   },
+   "for": "the envelope carried to the landing; she watched the rank from her lit window",
+   "when": {
+    "path": [
+     "carry_by_frank"
+    ]
+   }
+  },
+  {
+   "id": "rita_welburn.s1.after_deed.02",
+   "who": "rita_welburn",
+   "situation": "after_deed",
+   "text": "Mickey's runs the Hook, I hear. I'd not lend on it yet.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "boast"
+   },
+   "for": "from Tuesday, after Monday night's speech got round",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "want_speech_said"
+    ]
+   }
+  },
+  {
+   "id": "rita_welburn.s1.after_deed.03",
+   "who": "rita_welburn",
+   "situation": "after_deed",
+   "text": "Paid where it showed. That buys more than it costs.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "payment"
+   },
+   "for": "Frank paid somebody where the street could see"
+  },
+  {
+   "id": "rita_welburn.s1.crime_face.01",
+   "who": "rita_welburn",
+   "situation": "crime_face",
+   "text": "That was you. The police won't hear. Somebody will.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "she saw Frank do it and knows him; she never goes to the police, and tells her own people instead"
+  },
+  {
+   "id": "rita_welburn.s1.crime_noise.01",
+   "who": "rita_welburn",
+   "situation": "crime_noise",
+   "text": "Glass. Not mine, or I'd know the cost already.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a window goes somewhere on the street"
+  },
+  {
+   "id": "rita_welburn.s1.ask.01",
+   "who": "rita_welburn",
+   "situation": "ask",
+   "text": "Look in my window. That watch kept your uncle's time.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "Mickey's watch, pledged the week he died; she wants it looked at"
+  },
+  {
+   "id": "rita_welburn.s1.ask.02",
+   "who": "rita_welburn",
+   "situation": "ask",
+   "text": "Say what you carried. I'll say what it fetches.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "carry"
+   },
+   "for": "fishing after the envelope; she does not say for whom",
+   "when": {
+    "path": [
+     "carry_by_frank"
+    ]
+   }
+  },
+  {
+   "id": "rita_welburn.s1.ask.03",
+   "who": "rita_welburn",
+   "situation": "ask",
+   "text": "Friday's rent day. Come up short, I lend on suits.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "week one: eighteen pounds due on Friday",
+   "when": {
+    "until_day": "fri"
+   }
+  },
+  {
+   "id": "rita_welburn.s1.refuse.01",
+   "who": "rita_welburn",
+   "situation": "refuse",
+   "text": "Who brought it in? That's what the ticket's for.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks who pledged the watch"
+  },
+  {
+   "id": "rita_welburn.s1.refuse.02",
+   "who": "rita_welburn",
+   "situation": "refuse",
+   "text": "Back room? Not for a man I met this week.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks after the back room before she knows him"
+  },
+  {
+   "id": "rita_welburn.s1.refuse.03",
+   "who": "rita_welburn",
+   "situation": "refuse",
+   "text": "Mr Cammack? A customer. So are you, if you like.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank asks her about Danny Cammack"
+  },
+  {
+   "id": "rita_welburn.s1.refuse.04",
+   "who": "rita_welburn",
+   "situation": "refuse",
+   "text": "Don't bring it warm. I'll not look at it warm.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "robbery"
+   },
+   "for": "goods from a deed the street is still talking about"
+  },
+  {
+   "id": "rita_welburn.s1.gossip.01",
+   "who": "rita_welburn",
+   "situation": "gossip",
+   "text": "Darren Milner's been in selling. Ask him before teatime.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "afternoon"
+    ]
+   },
+   "for": "Monday, Wednesday and Friday; Darren owes the office twenty-two pounds",
+   "when": {
+    "days": [
+     "mon",
+     "wed",
+     "fri"
+    ]
+   }
+  },
+  {
+   "id": "rita_welburn.s1.gossip.02",
+   "who": "rita_welburn",
+   "situation": "gossip",
+   "text": "A warehouse padlock key, pledged the week after the fire. I didn't ask.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the fire, what she holds: a pledge nobody has come back for"
+  },
+  {
+   "id": "rita_welburn.s1.gossip.03",
+   "who": "rita_welburn",
+   "situation": "gossip",
+   "text": "Cammack's lads brought car stereos. Not to my front door.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Danny's crew; as near as she comes to saying it"
+  },
+  {
+   "id": "rita_welburn.s1.gossip.04",
+   "who": "rita_welburn",
+   "situation": "gossip",
+   "text": "The customs officer slows at my window. Everybody's somebody's eyes.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Susan Coverdale, who rides past at a quarter past five; how the street watches"
+  },
+  {
+   "id": "rita_welburn.s1.gossip.05",
+   "who": "rita_welburn",
+   "situation": "gossip",
+   "text": "Danny Cammack drove Mickey's car nine years. He'd call it a claim.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "about Danny and car two"
+  },
+  {
+   "id": "rita_welburn.s1.farewell.01",
+   "who": "rita_welburn",
+   "situation": "farewell",
+   "text": "Off you go. I'll see you pass the window.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends at her counter"
+  },
+  {
+   "id": "rita_welburn.s1.farewell.02",
+   "who": "rita_welburn",
+   "situation": "farewell",
+   "text": "Come back when it's worth my looking.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends with nothing pledged"
+  },
+  {
+   "id": "rita_welburn.s1.farewell.03",
+   "who": "rita_welburn",
+   "situation": "farewell",
+   "text": "Goodnight. I'll be at the books a while yet.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-rita_welburn.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a talk ends at her lit window after closing"
+  }
+ ]
+}

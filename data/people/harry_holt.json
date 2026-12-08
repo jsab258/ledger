@@ -1,0 +1,100 @@
+{
+ "id": "harry_holt",
+ "cast_id": null,
+ "called": "Holt",
+ "name": "Harry Holt",
+ "age": 50,
+ "sex": "m",
+ "role": "Keeps Holt's garage on Cold Store Road; the tyre man and the recovery truck",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.78,
+  "b": 0.7,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#4a4038"
+  ],
+  "top": [
+   "overall",
+   "#3a4a3a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.5,
+  "mouth": 0.2,
+  "law": 0.3,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the garage (card)",
+ "home": "d_nr_18",
+ "sched": [
+  [
+   0.0,
+   "d_nr_18",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   7.75,
+   "garage",
+   "by car: the workshop",
+   "mon-fri"
+  ],
+  [
+   17.75,
+   "d_nr_18",
+   "by car: home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_18",
+   "asleep",
+   "sat"
+  ],
+  [
+   7.75,
+   "garage",
+   "by car: Saturday mornings",
+   "sat"
+  ],
+  [
+   12.25,
+   "d_nr_18",
+   "by car: home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_18",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Harry Holt, 50, keeps the garage on Cold Store Road. Mends what the rivals break, for money and a day.",
+  "speak": "Cheerful, oily, quotes by the hour.",
+  "life": "18 North Road.",
+  "rivals": "Mends everybody's cars."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "wave 1 places.json Holt (surname kept); first name invented; RT-06 (the tyre man); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

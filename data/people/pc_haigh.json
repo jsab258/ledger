@@ -1,0 +1,132 @@
+{
+ "id": "pc_haigh",
+ "cast_id": null,
+ "called": "the other constable",
+ "name": "Brian Haigh",
+ "age": 45,
+ "sex": "m",
+ "role": "The night beat constable (police.json's beat, 22:00 to 06:00); takes the day beat if Ibbotson is gone",
+ "kind": "officer",
+ "voice": null,
+ "look": {
+  "h": 1.8,
+  "b": 0.7,
+  "skin": 0,
+  "hair": [
+   "helmet",
+   "#14161c"
+  ],
+  "top": [
+   "tunic",
+   "#14161c",
+   "#c9c9c9"
+  ],
+  "bot": [
+   "trousers",
+   "#14161c"
+  ],
+  "x": [
+   "torch"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.2,
+  "mouth": 0.3,
+  "law": 0.85,
+  "grudge": 0.4
+ },
+ "regard": 0.2,
+ "keepsQuiet": "nobody",
+ "temper_why": "the night beat; steady (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "mickeys",
+   "the night beat (police.json)",
+   "mon-thu"
+  ],
+  [
+   6.0,
+   "police_station",
+   "off duty",
+   "mon-thu"
+  ],
+  [
+   6.5,
+   "edge_north",
+   "asleep",
+   "mon-thu"
+  ],
+  [
+   21.5,
+   "police_station",
+   "parade",
+   "mon-thu"
+  ],
+  [
+   22.0,
+   "mickeys",
+   "the night beat (police.json)",
+   "mon-thu"
+  ],
+  [
+   0.0,
+   "mickeys",
+   "the night beat (police.json)",
+   "fri"
+  ],
+  [
+   6.0,
+   "police_station",
+   "off duty",
+   "fri"
+  ],
+  [
+   6.5,
+   "edge_north",
+   "rest days",
+   "fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "rest days",
+   "sat"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "rest day",
+   "sun"
+  ],
+  [
+   21.5,
+   "police_station",
+   "parade",
+   "sun"
+  ],
+  [
+   22.0,
+   "mickeys",
+   "the night beat (police.json)",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "night_shift",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "PC Brian Haigh, 45, walks the Hook's night beat: the short round past Mickey's door, then the landing leg.",
+  "speak": "Slow, heavy, 'now then', a cough before he turns a corner.",
+  "life": "The station; the night beat.",
+  "rivals": "Honest, and tired of the Hook."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 2.6.1 (the beat constable's night round); RT2-05 (the second constable); timetables beat; 2.14; 2.5.3",
+ "fallback_role": "a constable from town"
+}

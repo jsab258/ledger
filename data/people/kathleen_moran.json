@@ -1,0 +1,89 @@
+{
+ "id": "kathleen_moran",
+ "cast_id": null,
+ "called": "Kathleen",
+ "name": "Kathleen Moran",
+ "age": 58,
+ "sex": "f",
+ "role": "An Irish cook at the priests' house in town who comes to the Hook's chapel on Sundays",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.6,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "set",
+   "#9a8a7a"
+  ],
+  "top": [
+   "coat",
+   "#4a5a4a",
+   "#d0c8b8"
+  ],
+  "bot": [
+   "skirt",
+   "#3a3a40"
+  ],
+  "x": [
+   "headscarf"
+  ]
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.1,
+  "mouth": 0.6,
+  "law": 0.6,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "a cook who comes back to the chapel (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "sun"
+  ],
+  [
+   9.0,
+   "chapel",
+   "Mass",
+   "sun"
+  ],
+  [
+   12.0,
+   "chapel",
+   "waiting for a car",
+   "sun"
+  ],
+  [
+   12.5,
+   "edge_north",
+   "by cab: home in town",
+   "sun"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon-sat"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Kathleen Moran, 58, a cook at a works canteen in town who comes back to the Hook's chapel, where she was married.",
+  "speak": "Brisk, warm, talks about the canteen.",
+  "life": "An Irish cook at the priests' house in town who comes to the Hook's chapel on Sundays",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3"
+}

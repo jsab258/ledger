@@ -1,0 +1,108 @@
+{
+ "id": "rodney_usher",
+ "cast_id": null,
+ "called": "the shipping clerk",
+ "name": "Rodney Usher",
+ "age": 33,
+ "sex": "m",
+ "role": "A Harbour Board clerk who sells the times of shipments (RT-03)",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.76,
+  "b": 0.35,
+  "skin": 0,
+  "hair": [
+   "parted",
+   "#3a2a1a"
+  ],
+  "top": [
+   "suit",
+   "#4a4a50",
+   "#e0d8c8"
+  ],
+  "bot": [
+   "trousers",
+   "#4a4a50"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.9,
+  "mouth": 0.6,
+  "law": 0.1,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "sells the times of shipments (RT-0x, card)",
+ "home": "d_nr_10",
+ "sched": [
+  [
+   0.0,
+   "d_nr_10",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   8.75,
+   "harbour_board",
+   "by bike: the back office",
+   "mon-fri"
+  ],
+  [
+   17.0,
+   "snooker_hall",
+   "by bike: the tables",
+   "mon-fri"
+  ],
+  [
+   20.0,
+   "d_nr_10",
+   "home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_nr_10",
+   "asleep",
+   "sat"
+  ],
+  [
+   14.0,
+   "snooker_hall",
+   "the tables",
+   "sat"
+  ],
+  [
+   18.0,
+   "d_nr_10",
+   "home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_10",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Rodney Usher, 33, a clerk in the Harbour Board's back office. Knows every ship's time and sells them at the snooker hall.",
+  "speak": "Smarmy, whispering.",
+  "life": "10 North Road.",
+  "rivals": "Sells to the Widow too."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: RT-03 (a clerk who sells times of shipments); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

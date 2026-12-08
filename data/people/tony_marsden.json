@@ -1,0 +1,94 @@
+{
+ "id": "tony_marsden",
+ "cast_id": null,
+ "called": "Tony",
+ "name": "Tony Marsden",
+ "age": 38,
+ "sex": "m",
+ "role": "A fishing-boat skipper who wants the fish dock before dawn on landing days",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.8,
+  "b": 0.65,
+  "skin": 0,
+  "hair": [
+   "woolly",
+   "#2a2a30"
+  ],
+  "top": [
+   "smock",
+   "#c06a2a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "waders",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.8,
+  "greed": 0.4,
+  "mouth": 0.4,
+  "law": 0.3,
+  "grudge": 0.5
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "fishing-boat skipper (card)",
+ "home": "d_nr_20",
+ "sched": [
+  [
+   0.0,
+   "d_nr_20",
+   "asleep",
+   "mon,wed,fri"
+  ],
+  [
+   3.5,
+   "d_nr_20",
+   "waiting for a car",
+   "mon,wed,fri"
+  ],
+  [
+   4.5,
+   "fish_dock",
+   "by cab: his boat",
+   "mon,wed,fri"
+  ],
+  [
+   12.0,
+   "caff",
+   "by bike: dinner",
+   "mon,wed,fri"
+  ],
+  [
+   15.0,
+   "d_nr_20",
+   "home",
+   "mon,wed,fri"
+  ],
+  [
+   0.0,
+   "d_nr_20",
+   "asleep",
+   "tue,thu,sat,sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Tony Marsden, 38, skippers one of the last three boats landing at the fish dock. Pays in cash and haddock.",
+  "speak": "Few words, all of them about quotas.",
+  "life": "A fishing-boat skipper who wants the fish dock before dawn on landing days",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

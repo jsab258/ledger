@@ -1,0 +1,88 @@
+{
+ "id": "ahmed_rashid",
+ "cast_id": null,
+ "called": "Ahmed",
+ "name": "Ahmed Rashid",
+ "age": 46,
+ "sex": "m",
+ "role": "Keeps a corner shop in town; buys stock at the Thursday market",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.74,
+  "b": 0.6,
+  "skin": 4,
+  "hair": [
+   "short",
+   "#1a1a1a"
+  ],
+  "top": [
+   "anorak",
+   "#3a4a3a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "trousers",
+   "#3a3630"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.2,
+  "mouth": 0.5,
+  "law": 0.5,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "keeps a corner shop in town; buys stock at the Thursday mark (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "thu"
+  ],
+  [
+   7.5,
+   "market_stalls_quay",
+   "the barrows",
+   "thu"
+  ],
+  [
+   9.0,
+   "rank_mickeys",
+   "waiting for a car with boxes",
+   "thu"
+  ],
+  [
+   9.5,
+   "edge_north",
+   "back to his shop",
+   "thu"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon-wed,fri-sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Ahmed Rashid, 46, came from Mirpur in 1966, keeps a corner shop in town. Buys at the barrows on Thursdays and takes a cab back with the boxes.",
+  "speak": "Dry, in a hurry, counts his boxes twice.",
+  "life": "Keeps a corner shop in town; buys stock at the Thursday market",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

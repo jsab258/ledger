@@ -1,0 +1,102 @@
+{
+ "id": "colin_mastin",
+ "cast_id": "stipe",
+ "called": "Colin",
+ "name": "Colin Mastin",
+ "age": 41,
+ "sex": "m",
+ "role": "A crane driver on the docks; offered night work off the books",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.8,
+  "b": 0.65,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#4a3a2a"
+  ],
+  "top": [
+   "donkey",
+   "#2a2e36",
+   "#e07a1a"
+  ],
+  "bot": [
+   "jeans",
+   "#30384a"
+  ],
+  "x": [
+   "flatcap"
+  ]
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.7,
+  "mouth": 0.2,
+  "law": 0.1,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "anyone",
+ "temper_why": "offers night berths off the books for the Widow's cut (CAST)",
+ "home": "d_cs_7",
+ "sched": [
+  [
+   0.0,
+   "d_cs_7",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   5.75,
+   "dock_gate",
+   "by bike: in at six, the cranes inside",
+   "mon-fri"
+  ],
+  [
+   17.5,
+   "d_cs_7",
+   "by bike: home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_cs_7",
+   "asleep",
+   "sat"
+  ],
+  [
+   5.75,
+   "dock_gate",
+   "by bike: Saturday morning",
+   "sat"
+  ],
+  [
+   12.5,
+   "d_cs_7",
+   "by bike: home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_cs_7",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "lines/own-colin_mastin.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Colin Mastin, 41, drives a crane inside the gate. The Widow's people have offered dockers night work off the books.",
+  "speak": "Straight, slow, asks a straight question and waits.",
+  "life": "7 Cold Store Road; the gate at six.",
+  "rivals": "Works under the Widow's tax like every man at the gate."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon regular; side story 15; 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "the role passes to another, or the thread closes"
+}

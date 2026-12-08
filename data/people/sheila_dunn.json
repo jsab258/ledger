@@ -1,0 +1,223 @@
+{
+ "id": "sheila_dunn",
+ "cast_id": "lena",
+ "called": "Sheila",
+ "name": "Sheila Dunn",
+ "age": 53,
+ "sex": "f",
+ "role": "Mickey's bookkeeper for thirty-one years; the book",
+ "kind": "principal",
+ "voice": "p267",
+ "look": {
+  "h": 1.62,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "set",
+   "#6b6258"
+  ],
+  "top": [
+   "cardigan",
+   "#5b4a57",
+   "#d8d2c2"
+  ],
+  "bot": [
+   "skirt",
+   "#3b3a40"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.1,
+  "mouth": 0.1,
+  "law": 0.3,
+  "grudge": 0.7
+ },
+ "regard": 0.6,
+ "keepsQuiet": "owner",
+ "temper_why": "dry, guarded, withholds; the red book; leaves if asked three times (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home across the river",
+   "mon-wed"
+  ],
+  [
+   8.5,
+   "mickeys",
+   "the counter and the book",
+   "mon-wed"
+  ],
+  [
+   12.5,
+   "caff",
+   "her dinner",
+   "mon-wed"
+  ],
+  [
+   13.75,
+   "mickeys",
+   "the counter and the book",
+   "mon-wed"
+  ],
+  [
+   17.5,
+   "bus_stop_qs",
+   "the bus home",
+   "mon-wed"
+  ],
+  [
+   18.0,
+   "edge_north",
+   "home",
+   "mon-wed"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home across the river",
+   "thu"
+  ],
+  [
+   8.5,
+   "newsagent",
+   "the pension counter",
+   "thu"
+  ],
+  [
+   9.25,
+   "mickeys",
+   "the counter and the book",
+   "thu"
+  ],
+  [
+   12.5,
+   "caff",
+   "her dinner",
+   "thu"
+  ],
+  [
+   13.75,
+   "mickeys",
+   "the counter and the book",
+   "thu"
+  ],
+  [
+   17.5,
+   "bus_stop_qs",
+   "the bus home",
+   "thu"
+  ],
+  [
+   18.0,
+   "edge_north",
+   "home",
+   "thu"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home across the river",
+   "fri"
+  ],
+  [
+   8.5,
+   "mickeys",
+   "the counter and the book",
+   "fri"
+  ],
+  [
+   12.5,
+   "caff",
+   "her dinner",
+   "fri"
+  ],
+  [
+   13.75,
+   "mickeys",
+   "the counter, the book and Friday's reckoning",
+   "fri"
+  ],
+  [
+   17.75,
+   "bus_stop_qs",
+   "the bus home",
+   "fri"
+  ],
+  [
+   18.25,
+   "edge_north",
+   "home",
+   "fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home across the river",
+   "sat"
+  ],
+  [
+   8.5,
+   "mickeys",
+   "the counter and the book",
+   "sat"
+  ],
+  [
+   13.0,
+   "bus_stop_qs",
+   "the bus home",
+   "sat"
+  ],
+  [
+   13.5,
+   "edge_north",
+   "home",
+   "sat"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home across the river",
+   "sun"
+  ],
+  [
+   10.0,
+   "mickeys",
+   "Sunday: the week's nights read back",
+   "sun"
+  ],
+  [
+   13.0,
+   "bus_stop_qs",
+   "the bus home",
+   "sun"
+  ],
+  [
+   13.5,
+   "edge_north",
+   "home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Mickey Suddaby's bookkeeper for 31 years, a widow. She kept his boat's settling sheets, then the cab office books. She promised Mickey she would size up whoever inherited.",
+  "speak": "Dry, watchful, short sentences, deadpan. Never raises her voice. Never explains herself twice.",
+  "life": "Lives over the river, comes in on the bus. Widowed nine years. Has her dinner at Rinaldi's caff at half twelve. Trusts Pauline on the radio and nobody else much.",
+  "fire": "Says only that the fare book shows nothing for that night.",
+  "rivals": "Agar holds the freehold on the parade and sends a clerk for the rent. The Widow Jensen runs the fish dock. Cammack's lot are new and loud. Keith Garbutt carries messages between them; Mickey's arrangement was with Garbutt.",
+  "secret": "Mickey's arrangement was with the old firm at the landing, from before the three rivals were anybody; Garbutt only carries messages. She has kept the true count of every night in her own hand."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; casting sheila-dunn SHEET; STORY-FRAME 3; 2.14; 2.5.3; 3.2.1"
+}

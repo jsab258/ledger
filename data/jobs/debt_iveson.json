@@ -1,0 +1,104 @@
+{
+ "id": "debt_iveson",
+ "kind": "collection",
+ "name": "Mickey's debt book: Dennis, 80 pounds",
+ "giver": "sheila_dunn",
+ "act_min": 1,
+ "rung_min": 1,
+ "when": "day two: the debt book; Darren's tip about the tin box when he owes the office",
+ "window": null,
+ "offer": [
+  "Mickey's debt book, the page for Dennis.",
+  "Darren's tip (prototype jobsx.js hut): 'Iveson keeps it in a tin box in the hut. The lad chains the gap at five. Not that I'm telling you anything.'"
+ ],
+ "steps": [
+  {
+   "id": "find",
+   "at": "iveson_yard",
+   "verb": "find the debtor where the routine has him: 07:30 to 17:15 in the yard; the hut at 12:00",
+   "keys": [
+    {
+     "way": "talk",
+     "how": "the routine (ask Ron where he'll be)"
+    },
+    {
+     "way": "watch",
+     "how": "wait for him there"
+    },
+    {
+     "way": "choice",
+     "how": "send Darren to fetch him"
+    }
+   ],
+   "fail": null,
+   "words": "Dennis Iveson. £80. Friday 3 August 1990. Lent against his yard, scrap and ironwork. He has it, and laughs when asked.",
+   "lines": [
+    "Dennis Iveson. £80. Friday 3 August 1990. Lent against his yard, scrap and ironwork. He has it, and laughs when asked."
+   ]
+  },
+  {
+   "id": "collect",
+   "at": "iveson_hut",
+   "verb": "collect: has the money, a yard and a yard hand; three keys",
+   "keys": [
+    {
+     "way": "threat",
+     "how": "front up the yard hand, Neil Screeton, or Dennis himself (62; Frank's line is dropped by his ruling of 24 Nov, so a threat reaches him like anyone)"
+    },
+    {
+     "way": "force",
+     "how": "the hut at night for the tin box (the back way before five, or force)"
+    },
+    {
+     "way": "threat",
+     "how": "lean on what he bought out of the burned warehouse (words)"
+    }
+   ],
+   "fail": null,
+   "words": "Dennis bought ironwork out of the ruin of No. 4, cheap, from Agar's clerk, the same week it burned. He would not like to hear that Mickey knows whose clerk.",
+   "lines": [
+    "Dennis bought ironwork out of the ruin of No. 4, cheap, from Agar's clerk, the same week it burned. He would not like to hear that Mickey knows whose clerk."
+   ]
+  },
+  {
+   "id": "box",
+   "at": "iveson_hut",
+   "verb": "the tin box under the bench: eighty pounds, the debt closed",
+   "keys": [
+    {
+     "way": "choice",
+     "how": "open it"
+    },
+    {
+     "way": "choice",
+     "how": "take it whole"
+    },
+    {
+     "way": "watch",
+     "how": "leave it and look"
+    }
+   ],
+   "fail": null,
+   "words": "The tin box: eighty pounds.",
+   "lines": [
+    "The tin box: eighty pounds."
+   ]
+  }
+ ],
+ "pay": {
+  "to": "tin",
+  "pence": 8000,
+  "note": "a debtor pays only what his purse holds; the rest stays on the book (3.5.2)"
+ },
+ "ledger": "Dennis Iveson. £80. Friday 3 August 1990. Lent against his yard, scrap and ironwork. He has it, and laughs when asked. Dennis bought ironwork out of the ruin of No. 4, cheap, from Agar's clerk, the same week it burned. He would not like to hear that Mickey knows whose clerk.",
+ "returns": "squeezing or letting a debt go is told on the street within a game day",
+ "people": [
+  "dennis_iveson",
+  "neil_screeton",
+  "norman_dent"
+ ],
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "BLUEPRINT-02 2.8.1; BLUEPRINT-03 3.5.2; STORY-FRAME 7 (worked examples 1 and 2); GD-08"
+}

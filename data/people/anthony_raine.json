@@ -1,0 +1,65 @@
+{
+ "id": "anthony_raine",
+ "cast_id": null,
+ "called": "the brief",
+ "name": "Anthony Raine",
+ "age": 45,
+ "sex": "m",
+ "role": "A solicitor, Agar's man: the brief who can argue Ron out as a messenger, at his fee",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.8,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "swept",
+   "#4a3a2a"
+  ],
+  "top": [
+   "suit",
+   "#202028",
+   "#e8e4dc"
+  ],
+  "bot": [
+   "trousers",
+   "#202028"
+  ],
+  "x": [
+   "briefcase"
+  ]
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.6,
+  "mouth": 0.3,
+  "law": 0.8,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "Agar's brief (card)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "up in town"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Anthony Raine, 45, a criminal solicitor who takes Agar's referrals. Can make a messenger of a man, at his fee.",
+  "speak": "Smooth, quick, bills by the quarter hour.",
+  "life": "Up in town; the station's interview rooms.",
+  "rivals": "Agar's man."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: STORY-FRAME 5 (the brief is Agar's man); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

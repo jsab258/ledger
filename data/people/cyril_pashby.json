@@ -1,0 +1,95 @@
+{
+ "id": "cyril_pashby",
+ "cast_id": null,
+ "called": "the Man in Black",
+ "name": "Cyril Pashby",
+ "age": 71,
+ "sex": "m",
+ "role": "Walks behind every old docker's coffin and marks the funeral out of ten, aloud",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.7,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "balding",
+   "#d0ccc4"
+  ],
+  "top": [
+   "overcoat",
+   "#101012",
+   "#101012"
+  ],
+  "bot": [
+   "trousers",
+   "#101012"
+  ],
+  "x": [
+   "black_hat"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.2,
+  "mouth": 0.6,
+  "law": 0.4,
+  "grudge": 0.5
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "solemn, deadpan; marks every funeral out of ten (CAST)",
+ "home": "d_cl_33",
+ "sched": [
+  [
+   0.0,
+   "d_cl_33",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   10.0,
+   "chapel",
+   "the steps",
+   "mon-sat"
+  ],
+  [
+   12.5,
+   "d_cl_33",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_cl_33",
+   "asleep",
+   "sun"
+  ],
+  [
+   9.5,
+   "chapel",
+   "Mass, in black",
+   "sun"
+  ],
+  [
+   12.0,
+   "d_cl_33",
+   "home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "pensioner",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Cyril Pashby, 71, a retired docker known only as the Man in Black. Walks behind every old docker's coffin and marks the funeral out of ten, aloud.",
+  "speak": "Solemn, deadpan, a mark out of ten for everything.",
+  "life": "33 Chapel Lane. The chapel steps whenever there is a funeral.",
+  "rivals": "Marks them all."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "STORY-FRAME 4 item 16 (the role proposed; the name invented here); 2.14; 2.5.3"
+}

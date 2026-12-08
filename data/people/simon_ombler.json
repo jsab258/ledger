@@ -1,0 +1,84 @@
+{
+ "id": "simon_ombler",
+ "cast_id": null,
+ "called": "Mr Ombler",
+ "name": "Simon Ombler",
+ "age": 44,
+ "sex": "m",
+ "role": "Agar's managing clerk; signs his letters; Agar's lieutenant on the ladder",
+ "kind": "rival_man",
+ "voice": null,
+ "look": {
+  "h": 1.75,
+  "b": 0.35,
+  "skin": 0,
+  "hair": [
+   "parted",
+   "#4a3a2a"
+  ],
+  "top": [
+   "suit",
+   "#3a3a40",
+   "#e8e4dc"
+  ],
+  "bot": [
+   "trousers",
+   "#3a3a40"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.5,
+  "mouth": 0.2,
+  "law": 0.7,
+  "grudge": 0.5
+ },
+ "regard": 0.2,
+ "keepsQuiet": "friend",
+ "temper_why": "Agar's clerk; signs his letters (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "mon-fri"
+  ],
+  [
+   9.25,
+   "agar_base",
+   "the front office",
+   "mon-fri"
+  ],
+  [
+   17.25,
+   "edge_north",
+   "home in town",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "home in town",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "lines/own-simon_ombler.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Simon Ombler, 44, Mr Agar's managing clerk. Signs the letters. Keeps the cold-store book in the back room.",
+  "speak": "Thin, polite, 'I am instructed to say'.",
+  "life": "Up in town; the agents' office on Cold Store Road weekdays.",
+  "rivals": "Agar's lieutenant: takes his ladder at the same rung if Agar falls (RT2-05)."
+ },
+ "can_die": true,
+ "invented": "proposed by the story frame",
+ "src": "STORY-FRAME 4 (proposed); 2.10.2 (a named lieutenant); 2.14; 2.5.3",
+ "fallback_role": "the agents' senior partner's letters come by post"
+}

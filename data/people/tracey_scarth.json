@@ -1,0 +1,119 @@
+{
+ "id": "tracey_scarth",
+ "cast_id": "katarina",
+ "called": "Tracey",
+ "name": "Tracey Scarth",
+ "age": 28,
+ "sex": "f",
+ "role": "A seamstress: alterations at the laundry and a stall on the market",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.65,
+  "b": 0.35,
+  "skin": 0,
+  "hair": [
+   "permed_long",
+   "#3a2418"
+  ],
+  "top": [
+   "cardigan",
+   "#8a3a6a",
+   "#e8d8c8"
+  ],
+  "bot": [
+   "jeans",
+   "#3a4a66"
+  ],
+  "x": [
+   "pins"
+  ]
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.3,
+  "mouth": 0.7,
+  "law": 0.5,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "saw a young man run, and says so (CAST)",
+ "home": "d_nr_19",
+ "sched": [
+  [
+   0.0,
+   "d_nr_19",
+   "asleep",
+   "mon-wed,fri"
+  ],
+  [
+   9.0,
+   "launderette",
+   "alterations",
+   "mon-wed,fri"
+  ],
+  [
+   17.0,
+   "d_nr_19",
+   "home",
+   "mon-wed,fri"
+  ],
+  [
+   0.0,
+   "d_nr_19",
+   "asleep",
+   "thu"
+  ],
+  [
+   7.5,
+   "market_stalls_quay",
+   "her stall",
+   "thu"
+  ],
+  [
+   16.25,
+   "d_nr_19",
+   "home",
+   "thu"
+  ],
+  [
+   0.0,
+   "d_nr_19",
+   "asleep",
+   "sat"
+  ],
+  [
+   9.0,
+   "launderette",
+   "alterations",
+   "sat"
+  ],
+  [
+   13.0,
+   "d_nr_19",
+   "home",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_nr_19",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "laundry_worker",
+ "lines": {
+  "own": "lines/own-tracey_scarth.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Tracey Scarth, 28, does alterations in the laundry's back room and has a stall on the Thursday market. Sees every coat on the Hook.",
+  "speak": "Sharp, teasing, talks with pins in her mouth.",
+  "life": "19 North Road.",
+  "rivals": "Has seen Danny's lads run past her window."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon regular; side stories 5, 11; 2.14; 2.5.3; 3.2.3"
+}

@@ -1,0 +1,90 @@
+{
+ "id": "edith_stockill",
+ "cast_id": "hana",
+ "called": "Mrs Stockill",
+ "name": "Edith Stockill",
+ "age": 79,
+ "sex": "f",
+ "role": "A retired shipping clerk who writes letters and fills in forms at the newsagent's pension counter",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.54,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "bun",
+   "#e8e4dc"
+  ],
+  "top": [
+   "coat",
+   "#4a5a6a",
+   "#d0c8b8"
+  ],
+  "bot": [
+   "skirt",
+   "#3a3a40"
+  ],
+  "x": [
+   "glasses",
+   "handbag"
+  ]
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.1,
+  "mouth": 0.6,
+  "law": 0.7,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "writes letters for the street (card)",
+ "home": "d_cl_12",
+ "sched": [
+  [
+   0.0,
+   "d_cl_12",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   9.25,
+   "adas",
+   "by cab: a word at Ada's window",
+   "mon-sat"
+  ],
+  [
+   10.0,
+   "newsagent",
+   "the pension counter",
+   "mon-sat"
+  ],
+  [
+   14.0,
+   "d_cl_12",
+   "by cab: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_cl_12",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "pensioner",
+ "lines": {
+  "own": "lines/own-edith_stockill.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Edith Stockill, 79, forty years a shipping clerk. Writes the street's letters at the pension counter for nothing.",
+  "speak": "Exact, dry, a clerk's sentences.",
+  "life": "12 Chapel Lane.",
+  "rivals": "'Everybody round here talks.'"
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon regular; side story 24; 2.14; 2.5.3; 3.2.3"
+}

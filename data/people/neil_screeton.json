@@ -1,0 +1,89 @@
+{
+ "id": "neil_screeton",
+ "cast_id": null,
+ "called": "Iveson's lad",
+ "name": "Neil Screeton",
+ "age": 26,
+ "sex": "m",
+ "role": "Iveson's yard hand; chains the crane gap at five",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.9,
+  "b": 0.9,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#6a4a2a"
+  ],
+  "top": [
+   "overall",
+   "#4a3a2a",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "jeans",
+   "#30384a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.3,
+  "mouth": 0.2,
+  "law": 0.2,
+  "grudge": 0.6
+ },
+ "regard": 0.25,
+ "keepsQuiet": "friend",
+ "temper_why": "one line and a wheel brace; his debt stopped from his pay (CAST)",
+ "home": "d_nr_26",
+ "sched": [
+  [
+   0.0,
+   "d_nr_26",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   7.5,
+   "iveson_yard",
+   "the yard",
+   "mon-sat"
+  ],
+  [
+   17.0,
+   "iveson_yard",
+   "chains the gap",
+   "mon-sat"
+  ],
+  [
+   19.5,
+   "d_nr_26",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_26",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Neil Screeton, 26, Dennis Iveson's yard hand. Chains the crane gap at five every evening since the fire.",
+  "speak": "Slow, literal, keeps count.",
+  "life": "26 North Road.",
+  "rivals": "Iveson's lad; the hardest fight in the yard if fronted up (STORY-FRAME 7)."
+ },
+ "can_die": true,
+ "invented": "proposed by the story frame",
+ "src": "STORY-FRAME 7 worked example 2 (proposed); 2.8.1 (a yard hand in his twenties); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes",
+ "fight_kind": "big_man"
+}

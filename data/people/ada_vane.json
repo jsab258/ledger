@@ -1,0 +1,132 @@
+{
+ "id": "ada_vane",
+ "cast_id": "ada",
+ "called": "Ada",
+ "name": "Ada Vane",
+ "age": 78,
+ "sex": "f",
+ "role": "The old woman at her window opposite Mickey's",
+ "kind": "principal",
+ "voice": null,
+ "look": {
+  "h": 1.52,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "bun",
+   "#d9d6d0"
+  ],
+  "top": [
+   "cardigan",
+   "#7a8f9a",
+   "#e9e2d0"
+  ],
+  "bot": [
+   "skirt",
+   "#4a4a52"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.7,
+  "greed": 0.1,
+  "mouth": 0.5,
+  "law": 0.9,
+  "grudge": 0.7
+ },
+ "regard": 0.35,
+ "keepsQuiet": "friend",
+ "temper_why": "sees everything, rings the night desk; her tea is not offered twice (CAST, card)",
+ "home": "adas",
+ "sched": [
+  [
+   0.0,
+   "adas",
+   "asleep",
+   "mon-wed,fri-sat"
+  ],
+  [
+   8.0,
+   "adas",
+   "at her window",
+   "mon-wed,fri-sat"
+  ],
+  [
+   10.0,
+   "grocer",
+   "her shopping",
+   "mon-wed,fri-sat"
+  ],
+  [
+   10.75,
+   "laveracks",
+   "a bit of fish",
+   "mon-wed,fri-sat"
+  ],
+  [
+   11.25,
+   "adas",
+   "at her window",
+   "mon-wed,fri-sat"
+  ],
+  [
+   0.0,
+   "adas",
+   "asleep",
+   "thu"
+  ],
+  [
+   8.0,
+   "adas",
+   "at her window",
+   "thu"
+  ],
+  [
+   9.5,
+   "newsagent",
+   "her pension",
+   "thu"
+  ],
+  [
+   10.25,
+   "grocer",
+   "her shopping",
+   "thu"
+  ],
+  [
+   11.0,
+   "adas",
+   "at her window",
+   "thu"
+  ],
+  [
+   0.0,
+   "adas",
+   "asleep",
+   "sun"
+  ],
+  [
+   8.0,
+   "adas",
+   "at her window (Father Walsh brings her communion)",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "pensioner",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "An old widow who keeps a window on Quay Street, opposite Mickey's, and sees everything. She knew Mickey Suddaby forty years. Her invitation to tea is not given twice.",
+  "speak": "Plain, sharp, unhurried. Says what she saw and when. Kind underneath, and not to be fooled.",
+  "life": "Her husband was lost off a trawler in 1968. She goes to the chapel on a Wednesday and to Laverack's for fish on a Friday. The rest of the time she is at the window.",
+  "fire": "Saw the sky go orange over the row from her window at two in the morning, and a car come down Quay Street after with no lights on.",
+  "rivals": "Remembers Agar's father, who was worse. Has no time for Cammack's lot. Says Maureen Jensen earned every boat she has."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; STORY-FRAME 4 (surname); 2.14; 2.5.3; 3.2.1"
+}

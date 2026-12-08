@@ -1,0 +1,84 @@
+{
+ "id": "sgt_bellwood",
+ "cast_id": null,
+ "called": "the custody sergeant",
+ "name": "Roy Bellwood",
+ "age": 52,
+ "sex": "m",
+ "role": "The custody sergeant: three goes at 'Nowak'",
+ "kind": "officer",
+ "voice": null,
+ "look": {
+  "h": 1.78,
+  "b": 0.75,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#a09a90"
+  ],
+  "top": [
+   "shirt",
+   "#e8e8f0",
+   "#14161c"
+  ],
+  "bot": [
+   "trousers",
+   "#14161c"
+  ],
+  "x": [
+   "stripes"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.15,
+  "mouth": 0.4,
+  "law": 0.9,
+  "grudge": 0.3
+ },
+ "regard": 0.2,
+ "keepsQuiet": "nobody",
+ "temper_why": "custody sergeant; gruff, by the book (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "off duty",
+   "mon-fri"
+  ],
+  [
+   6.0,
+   "police_station",
+   "the custody desk",
+   "mon-fri"
+  ],
+  [
+   18.0,
+   "edge_north",
+   "off duty",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "rest days",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Sergeant Roy Bellwood, 52, the custody desk. Cannot say Nowak; tries three times.",
+  "speak": "Weary, comic, by the book.",
+  "life": "The station's custody desk.",
+  "rivals": "Has seen every face on the Hook through the hatch."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: STORY-FRAME 5 (the sergeant's three goes at Nowak); 2.14; 2.5.3",
+ "fallback_role": "another custody sergeant from town"
+}

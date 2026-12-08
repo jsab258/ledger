@@ -1,0 +1,2084 @@
+{
+ "file": "fares.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "BLUEPRINT-03 3.4.1; BLUEPRINT-07 FIT-G7, 7.14",
+  "tools/lane/prototype/project/src/game/tune/fares.js (14 rides with words)",
+  "game-design/side-stories-2026-11-08.md (fares inside side stories)",
+  "STORY-FRAME-2026-11-26",
+  "economy: a fare is 60p plus 80p a mile, a quarter more at night and on Sunday (his ruling of 24 Nov, advisor 372; economy pass 4b)"
+ ],
+ "rules": {
+  "offer": "Pauline calls the fares Frank is offered; each is a named person going where their routine takes them at that hour (routines.json). A fare lasts 1 to 2 real minutes.",
+  "wrinkles": "Every fare after the first teaching fare carries one of seven wrinkles: talker, parcel, tail, runner, wait, hurry, face; never the same wrinkle twice running (7.14) and no fare person rides with the same lines twice in a playthrough (FIT-G7). The fare picker enforces 'twice running'; this file gives each ride its wrinkle.",
+  "pay": "60p flag fall plus 80p a mile, a quarter more after 22:00 and on Sunday (his ruling of 24 Nov, advisor 372; corrected by the economy pass 4b, 30 Nov 2026); drivers keep half of their own fares (his pick of 24 Nov).",
+  "second_ride": "The second ride is offered only once its offered_when holds: changed by what Frank has done."
+ },
+ "counts": {
+  "fare_people": 40,
+  "rides": 80,
+  "wrinkles": {
+   "none": 1,
+   "talker": 27,
+   "hurry": 11,
+   "runner": 4,
+   "face": 15,
+   "parcel": 9,
+   "wait": 10,
+   "tail": 3
+  },
+  "rides_with_words": 31
+ },
+ "open_points": [
+  "Lines for most rides are TO WRITE for the story lane; the 14 prototype rides keep their words (renamed for the lead).",
+  "Rides whose from or to is off the Hook (edge_north, police_station, infirmary, copper_row_market) are driven to the soft edge and end there (2.2, soft edges)."
+ ],
+ "fare_people": [
+  {
+   "id": "brendan_walsh",
+   "person": "brendan_walsh",
+   "name": "Brendan Walsh",
+   "rides": [
+    {
+     "id": "brendan_walsh.1",
+     "n": 1,
+     "from": "infirmary",
+     "to": "priests_house",
+     "wrinkle": null,
+     "when": {
+      "hours": "22:00-22:30",
+      "days": "mon,wed-sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "The priest's house on Chapel Lane. You'll know it by the slippers on the step.",
+      "Your uncle drove me this road a hundred times. He never once let me pay.",
+      "Sit up straight in that seat. The street is looking at who is in it.",
+      "You'll take {amount} from me, son. I lost that argument a hundred times. I mean to win one.",
+      "Your uncle's in the chapel yard, the new end. Come up in daylight and I'll show you.",
+      "The man who let me pay. I slept the sounder for it."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js priest (the first teaching fare)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "brendan_walsh.2",
+     "n": 2,
+     "from": "edge_north",
+     "to": "priests_house",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "20:30-22:30",
+      "days": "daily",
+      "offered_when": "after Nora's word (side story 22): he guesses, and says nothing"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 22"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js priest (the first teaching fare)"
+  },
+  {
+   "id": "brenda_laverack",
+   "person": "brenda_laverack",
+   "name": "Brenda Laverack",
+   "rides": [
+    {
+     "id": "brenda_laverack.1",
+     "n": 1,
+     "from": "d_nr_5",
+     "to": "fish_dock",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "04:30-05:00",
+      "days": "mon,tue,wed,thu,fri,sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Fish dock, love. I like my haddock before the whole dock's had its thumbs in it.",
+      "Iveson's lad chains the crane gap at five sharp, every night since the fire. Before that anybody could walk in.",
+      "Not that I'd know what anybody wanted in a scrap yard.",
+      "That's {amount}, love, and keep the coppers. Anything else I owe you, I'll pay in news.",
+      "Here'll do. Now let's see how many of my boxes have grown legs this morning.",
+      "Out before the gulls and never a moan. I've told my whole queue."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js brenda_dawn",
+     "fitted_from": {
+      "from": "laveracks",
+      "to": "fish_dock",
+      "hours": "05:00-08:00",
+      "days": "mon-sat"
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "brenda_laverack.2",
+     "n": 2,
+     "from": "fish_dock",
+     "to": "laveracks",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "07:00-08:15",
+      "days": "mon-sat",
+      "offered_when": "after Haddock's dear (side story 8): her version of how he sorted it"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 8"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js brenda_dawn"
+  },
+  {
+   "id": "malcolm_ruddock",
+   "person": "malcolm_ruddock",
+   "name": "Malcolm Ruddock",
+   "rides": [
+    {
+     "id": "malcolm_ruddock.1",
+     "n": 1,
+     "from": "cold_stores",
+     "to": "d_cs_5",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "13:30-14:00",
+      "days": "mon,tue,wed,thu,fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Number five, Cold Store Road, when you're ready. No hurry on my account. Lovely clean car.",
+      "The cold store wants a firm that turns up. The one they have is late every other morning.",
+      "Ask at the Harbour Office. It is their contract to give.",
+      "There's {amount}. And if that contract should come your way, you will remember who mentioned it.",
+      "Mr Tharratt runs the shift. I only hold the keys. All of them, as it happens.",
+      "I've said nothing to Mr Tharratt about our little talk. Naturally."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js shift (three off the packing shift, spoken for by the deputy)",
+     "fitted_from": {
+      "from": "cold_stores",
+      "to": "boarding_house",
+      "hours": "17:30-18:30",
+      "days": "mon-fri"
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "malcolm_ruddock.2",
+     "n": 2,
+     "from": "d_cs_5",
+     "to": "cold_stores",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "05:00-05:30",
+      "days": "mon-fri",
+      "offered_when": "after the contract is won or lost"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 5 five mornings"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js shift (three off the packing shift, spoken for by the deputy)"
+  },
+  {
+   "id": "terence_bould",
+   "person": "terence_bould",
+   "name": "Terence Bould",
+   "rides": [
+    {
+     "id": "terence_bould.1",
+     "n": 1,
+     "from": "boarding_house",
+     "to": "ferry_landing",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "21:30-22:30",
+      "days": "sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "The last boat. If I miss it I am in this town another night.",
+      "That is the hooter. He will not wait."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js lodger_ferry"
+    },
+    {
+     "id": "terence_bould.2",
+     "n": 2,
+     "from": "ferry_landing",
+     "to": "harbour_board",
+     "wrinkle": "runner",
+     "when": {
+      "hours": "10:00-11:00",
+      "days": "mon-fri",
+      "offered_when": "after a berth: he says goodbye, or does not"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "3.4.1 (a lodger for the last ferry)",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js lodger_ferry"
+  },
+  {
+   "id": "alison_sedman",
+   "person": "alison_sedman",
+   "name": "Alison Sedman",
+   "rides": [
+    {
+     "id": "alison_sedman.1",
+     "n": 1,
+     "from": "rank_mickeys",
+     "to": "burned_warehouse",
+     "wrinkle": "face",
+     "when": {
+      "hours": "10:30-11:30",
+      "days": "tue,thu",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "The burned warehouse, please. Take your time. I was hoping it would be you.",
+      "You are Mickey Suddaby's nephew. Did he ever say what he saw, the night of the fire?",
+      "He was on the rank that night. Everybody says so, and nobody says what he saw.",
+      "That's {amount}, out of my own purse. My editor wouldn't sign for this road.",
+      "If anything comes back to you, I take my tea at Rinaldi's. I'm easy to find.",
+      "I always ask twice. Did Mickey ever say what he saw?"
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js alison_fire; STORY-FRAME 5 Act I (Alison's fare to the warehouse row)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "alison_sedman.2",
+     "n": 2,
+     "from": "burned_warehouse",
+     "to": "edge_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "11:00-13:00",
+      "days": "tue,thu",
+      "offered_when": "after the page about the fire (Mickey's real book): what she asks next"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 4 item 10"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js alison_fire; STORY-FRAME 5 Act I (Alison's fare to the warehouse row)"
+  },
+  {
+   "id": "neville_kaye",
+   "person": "neville_kaye",
+   "name": "Neville Kaye",
+   "rides": [
+    {
+     "id": "neville_kaye.1",
+     "n": 1,
+     "from": "edge_north",
+     "to": "boarding_house",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "17:30-19:00",
+      "days": "mon",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Regent House, on the quay. Neville Kaye, marine paint. Rust never has a bad year, thank God.",
+      "You are from Mickey's. Good. Mickey used to take a thing round for me.",
+      "I call on forty towns. Thirty-nine are the same town. Yours is the other one.",
+      "Call it {amount}, and something for the errand. Mickey never asked what was in it. Lovely man.",
+      "It's on your back seat, address on the label. Any time tonight. No message. There never is.",
+      "Squire. Did my little errand get there? Don't tell me. Just nod."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js parcel (a gentleman at the station)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "neville_kaye.2",
+     "n": 2,
+     "from": "boarding_house",
+     "to": "edge_north",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "08:30-09:00",
+      "days": "wed",
+      "offered_when": "if Frank opened the parcel: he knows"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "7.14 (the parcel)"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js parcel (a gentleman at the station)"
+  },
+  {
+   "id": "shane_boddy",
+   "person": "shane_boddy",
+   "name": "Shane Boddy",
+   "rides": [
+    {
+     "id": "shane_boddy.1",
+     "n": 1,
+     "from": "snooker_hall",
+     "to": "d_nr_34",
+     "wrinkle": "runner",
+     "when": {
+      "hours": "22:00-22:30",
+      "days": "fri,sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Just along here. Anywhere here."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js runner"
+    },
+    {
+     "id": "shane_boddy.2",
+     "n": 2,
+     "from": "phone_parade",
+     "to": "cammack_base",
+     "wrinkle": "face",
+     "when": {
+      "hours": "17:00-19:00",
+      "days": "mon-sat",
+      "offered_when": "if Frank let the runner go, or caught him"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "7.14 (the runner)",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js runner"
+  },
+  {
+   "id": "rodney_usher",
+   "person": "rodney_usher",
+   "name": "Rodney Usher",
+   "rides": [
+    {
+     "id": "rodney_usher.1",
+     "n": 1,
+     "from": "snooker_hall",
+     "to": "d_nr_10",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "19:30-20:00",
+      "days": "mon-fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Ten North Road, if you'd be so kind. By way of Dock Road. I've left something on my desk.",
+      "Pull in past the door. Keep the engine running. Two minutes.",
+      "You saw a man fetch his flask. If anybody should ask. Not that they will.",
+      "I make it {amount}. And this is for your patience. Dock Road needn't go in the book, need it?",
+      "Usher, Harbour Board, back office. I know what's due in and when. People find that useful. Goodnight.",
+      "If you ever want a boat's time, I'm cheaper than being surprised."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js wait",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "rodney_usher.2",
+     "n": 2,
+     "from": "harbour_board",
+     "to": "snooker_hall",
+     "wrinkle": "runner",
+     "when": {
+      "hours": "17:00-17:30",
+      "days": "mon-fri",
+      "offered_when": "after the wait: what he carried out of the Board"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "RT-03 (a clerk who sells times)"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js wait"
+  },
+  {
+   "id": "wayne_harrison",
+   "person": "wayne_harrison",
+   "name": "Wayne Harrison",
+   "rides": [
+    {
+     "id": "wayne_harrison.1",
+     "n": 1,
+     "from": "ritas",
+     "to": "ferry_landing",
+     "wrinkle": "tail",
+     "when": {
+      "hours": "18:00-22:00",
+      "days": "tue",
+      "offered_when": "a Tuesday after dark, Wayne at Rita's side door (a scene: his routine is set aside for the ride)"
+     },
+     "lines": [
+      "Don't ask where yet. Just get us pointing at the quay and look bored.",
+      "See Metcalfe's van? Stay behind it. Not close. I want to know where he goes of a night.",
+      "There. The smoke house door. Every Tuesday, I knew it.",
+      "What is it, {amount}? There, cash. Don't tell your book. It'll get ideas.",
+      "Now I know something Rita doesn't. First time for everything.",
+      "Tuesday never happened. Unless you want a radio. Then it happened lovely."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js tail_hal",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "wayne_harrison.2",
+     "n": 2,
+     "from": "snooker_hall",
+     "to": "d_nr_27",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "21:30-22:00",
+      "days": "mon-sat",
+      "offered_when": "after the tail: Hal knows, or does not"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "7.14 (the tail)"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js tail_hal"
+  },
+  {
+   "id": "norman_dent",
+   "person": "norman_dent",
+   "name": "Norman Dent",
+   "rides": [
+    {
+     "id": "norman_dent.1",
+     "n": 1,
+     "from": "d_cl_20",
+     "to": "dents_warehouses",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "19:00-19:30",
+      "days": "daily",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Warehouse row, the number one end. I've a bike. I just fancied a bit of company first.",
+      "Nights on the row, you see who comes. A van at number nine, two in the morning, Tuesdays and Fridays.",
+      "I write nothing down. I am paid to watch warehouses, not people.",
+      "Is it {amount}? Fair enough. Worth it for the talk. I'll not hear a voice now till seven.",
+      "Forget the van, if you like. I only said it because somebody was listening.",
+      "You drove me. I looked for your lights last night. Nothing came."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js norman_night",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "norman_dent.2",
+     "n": 2,
+     "from": "dents_warehouses",
+     "to": "d_cl_20",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "07:00-07:30",
+      "days": "daily",
+      "offered_when": "after side story 31 (Nothing moves but me): what he saw of Frank"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 31",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js norman_night"
+  },
+  {
+   "id": "aidan_keogh",
+   "person": "aidan_keogh",
+   "name": "Aidan Keogh",
+   "rides": [
+    {
+     "id": "aidan_keogh.1",
+     "n": 1,
+     "from": "doctors",
+     "to": "infirmary",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "22:00-02:00",
+      "days": "daily",
+      "offered_when": "a night call to casualty (a scene: his routine is set aside for the ride)"
+     },
+     "lines": [
+      "The Infirmary, the casualty porch. I sent them a man tonight. I want to see what they've made of him.",
+      "I stitch what comes to my door and I ask nothing. Fifteen pounds, and I remember every face.",
+      "They call it retired. It's the same work in worse light, and nobody sends a nurse.",
+      "There's your {amount}. I don't haggle. Nobody haggles with me either, at the hours they knock.",
+      "Don't come to my door, if you can help it. If you can't, knock twice and hold still.",
+      "The cab driver. I remember faces. I'd prefer to know yours socially."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js doctor_night",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "aidan_keogh.2",
+     "n": 2,
+     "from": "infirmary",
+     "to": "doctors",
+     "wrinkle": "face",
+     "when": {
+      "hours": "23:00-02:00",
+      "days": "daily",
+      "offered_when": "after the yard (week six): he has stitched Frank's arm, or not"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 5 the yard"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js doctor_night"
+  },
+  {
+   "id": "julie_kettlewell",
+   "person": "julie_kettlewell",
+   "name": "Julie Kettlewell",
+   "rides": [
+    {
+     "id": "julie_kettlewell.1",
+     "n": 1,
+     "from": "newsagent",
+     "to": "market_stalls_quay",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "09:00-09:30",
+      "days": "thu",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "I drove a van for the bakery four years, till they laid us off. I can drive anything.",
+      "If you ever want a driver who turns up."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js julie_work (her fare: the slate decision, 2.8.1)"
+    },
+    {
+     "id": "julie_kettlewell.2",
+     "n": 2,
+     "from": "edge_north",
+     "to": "d_cl_9",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "14:30-15:00",
+      "days": "tue,sat",
+      "offered_when": "after the night desk is offered, or not"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 4 item 6"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js julie_work (her fare: the slate decision, 2.8.1)"
+  },
+  {
+   "id": "susan_coverdale",
+   "person": "susan_coverdale",
+   "name": "Susan Coverdale",
+   "rides": [
+    {
+     "id": "susan_coverdale.1",
+     "n": 1,
+     "from": "customs",
+     "to": "bus_stop_qs",
+     "wrinkle": "face",
+     "when": {
+      "hours": "17:00-17:15",
+      "days": "tue,thu",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "The bus stop on Quay Street. You came off the boat with one suitcase. I meet every boat.",
+      "Mr Agar asks after the firm. He takes an interest in who holds a private-hire licence on the Hook.",
+      "It was only a remark. I make a good many.",
+      "You will find that is {amount}, to the penny. I never tip. In my work one neither gives nor takes.",
+      "I shall say the car was clean and the driver civil. If I am asked.",
+      "You're still here. I notice who never gets back on the boat."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js susan_face (rung 2)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "susan_coverdale.2",
+     "n": 2,
+     "from": "customs",
+     "to": "d_nr_14",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "21:00-23:00",
+      "days": "mon-fri",
+      "offered_when": "her late turns (side story 19): two or three nights"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 19",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js susan_face (rung 2)"
+  },
+  {
+   "id": "bill_huxtable",
+   "person": "bill_huxtable",
+   "name": "Bill Huxtable",
+   "rides": [
+    {
+     "id": "bill_huxtable.1",
+     "n": 1,
+     "from": "d_nr_1",
+     "to": "fish_dock",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "04:35-05:05",
+      "days": "mon,tue,wed,thu,fri,sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Mornin'. Fish dock. I like to be at the pen before the pen is.",
+      "Mrs Jensen's man takes a fiver off every van at the gate hut. Cabs'll be next, you watch.",
+      "You did not hear that from me.",
+      "Here's your {amount}. Tell Ron Kirby that Bill said mornin'. He'll know which.",
+      "Drop me here. Turn up at the pen in a cab and you're not picked for a month.",
+      "It's you. You still never heard it from me."
+     ],
+     "src": "tools/lane/prototype/project/src/game/tune/fares.js kevin_gate (rung 2)",
+     "fitted_from": {
+      "from": "bus_stop_qs",
+      "to": "dock_gate",
+      "hours": "05:00-05:45",
+      "days": "mon-sat"
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "bill_huxtable.2",
+     "n": 2,
+     "from": "dock_gate",
+     "to": "d_nr_1",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "14:00-15:00",
+      "days": "mon-sat",
+      "offered_when": "after Frank's man stands the gate"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "RT-03"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; tools/lane/prototype/project/src/game/tune/fares.js kevin_gate (rung 2)"
+  },
+  {
+   "id": "harold_stead",
+   "person": "harold_stead",
+   "name": "Harold Stead",
+   "rides": [
+    {
+     "id": "harold_stead.1",
+     "n": 1,
+     "from": "d_cl_15",
+     "to": "infirmary",
+     "wrinkle": "tail",
+     "when": {
+      "hours": "09:30-10:00",
+      "days": "tue,fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "The Infirmary, lad, for my chest. Ebb's running, if you want to know. Nobody ever does.",
+      "There's been a car in your wake since Chapel Lane. I don't like how he keeps station.",
+      "Ease her down and see if he comes past. If he won't, he's yours. Same as a boat.",
+      "There's {amount}. I never owed a man a penny, afloat or ashore, and I'll not start in a cab.",
+      "An hour blowing down a tube, now. I'd sooner take a pilot out in a gale.",
+      "There you are, lad. Who was that astern of you? Did you ever find out?"
+     ],
+     "src": "invented fare person",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "harold_stead.2",
+     "n": 2,
+     "from": "infirmary",
+     "to": "d_cl_15",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "11:30-12:00",
+      "days": "tue,fri",
+      "offered_when": "the second week: he asks for 'Mickey's lad' by name"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented fare person"
+  },
+  {
+   "id": "dorothy_kirkup",
+   "person": "dorothy_kirkup",
+   "name": "Dorothy Kirkup",
+   "rides": [
+    {
+     "id": "dorothy_kirkup.1",
+     "n": 1,
+     "from": "d_cl_17",
+     "to": "edge_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "13:30-14:00",
+      "days": "wed",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "My sister's, dear, in town. Wednesdays. I go for her sake, not his.",
+      "My sister's husband salts his dinner before he tastes it. Thirty years. I've said nothing.",
+      "Between you and me, the doctor at the end house took his plate down and never stopped. People knock late.",
+      "Here's {amount}. Don't tell my sister what it cost. She thinks I come on the bus.",
+      "Wish me luck. Three hours, and he's had all week to think of things to say.",
+      "My Wednesday driver. Between you and me, dear, you were the best of it. My sister's husband was in."
+     ],
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "dorothy_kirkup.2",
+     "n": 2,
+     "from": "edge_north",
+     "to": "d_cl_17",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "17:30-18:00",
+      "days": "wed",
+      "offered_when": "what she carries back from her sister's"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "sandra_newbould",
+   "person": "sandra_newbould",
+   "name": "Sandra Newbould",
+   "rides": [
+    {
+     "id": "sandra_newbould.1",
+     "n": 1,
+     "from": "d_cl_19",
+     "to": "infirmary",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "20:30-21:00",
+      "days": "mon-fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Infirmary, casualty door. It's gone half eight and I'm on at nine. Don't spare it.",
+      "Handover's nine sharp. If I'm not there, the lates can't leave, and one of them has a bus.",
+      "You can go faster than that. I've seen what happens when people do. Go faster anyway.",
+      "Take {amount} out of that and keep the rest. I've no time to be given change.",
+      "That's me till seven. If you pass a woman asleep standing up at the bus stop, wave.",
+      "You drove me in. I don't say thanks on the way in. Consider it said."
+     ],
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "sandra_newbould.2",
+     "n": 2,
+     "from": "infirmary",
+     "to": "d_cl_19",
+     "wrinkle": "face",
+     "when": {
+      "hours": "07:00-07:30",
+      "days": "mon-fri",
+      "offered_when": "after anybody of Frank's comes into casualty"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "tony_marsden",
+   "person": "tony_marsden",
+   "name": "Tony Marsden",
+   "rides": [
+    {
+     "id": "tony_marsden.1",
+     "n": 1,
+     "from": "d_nr_20",
+     "to": "fish_dock",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "04:00-04:30",
+      "days": "mon,wed,fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Fish dock. Four o'clock, and the fish still aboard. Quick as you can.",
+      "Sale's at six. What's not on the dock by then goes for fish meal. Pennies.",
+      "Haddock quota's cut again. I can catch them. I'm just not allowed to land them.",
+      "It's {amount}, is it? Cash, today. Ask me again when the quota's gone.",
+      "Three boats still land here. The ministry would be happier with two.",
+      "Mondays, Wednesdays, Fridays, four o'clock. While they leave me a quota."
+     ],
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "tony_marsden.2",
+     "n": 2,
+     "from": "fish_dock",
+     "to": "d_nr_20",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "12:00-14:00",
+      "days": "mon,wed,fri",
+      "offered_when": "paid in haddock if the catch was poor"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "janet_lumb",
+   "person": "janet_lumb",
+   "name": "Janet Lumb",
+   "rides": [
+    {
+     "id": "janet_lumb.1",
+     "n": 1,
+     "from": "d_cl_21",
+     "to": "edge_north",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "17:30-18:00",
+      "days": "mon-fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "The Exchange, please. The side entrance, where the cleaners go in. We are not permitted the front.",
+      "Four floors of offices. I know every man in that building by his waste-paper basket.",
+      "Stop at the pillar box, please. Leave the engine going. If I'm given time to think, I shan't post it.",
+      "I have {amount} ready in my glove. I do not rummage in a cab.",
+      "Well, it's posted. I feel sick. That generally means it was the right thing.",
+      "They have not answered my letter yet. I am being extremely dignified about it."
+     ],
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "janet_lumb.2",
+     "n": 2,
+     "from": "edge_north",
+     "to": "d_cl_21",
+     "wrinkle": "face",
+     "when": {
+      "hours": "01:00-01:30",
+      "days": "mon-fri",
+      "offered_when": "after Danby's friendship moves (she knows him)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "gerald_thwaite",
+   "person": "gerald_thwaite",
+   "name": "Gerald Thwaite",
+   "rides": [
+    {
+     "id": "gerald_thwaite.1",
+     "n": 1,
+     "from": "d_cl_22",
+     "to": "edge_north",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "13:30-14:00",
+      "days": "sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented (did Mickey's books before Sheila)"
+    },
+    {
+     "id": "gerald_thwaite.2",
+     "n": 2,
+     "from": "edge_north",
+     "to": "d_cl_22",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "21:00-21:30",
+      "days": "sat",
+      "offered_when": "after Sheila trusts Frank: his bitterness changes"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented (did Mickey's books before Sheila)"
+  },
+  {
+   "id": "kathleen_moran",
+   "person": "kathleen_moran",
+   "name": "Kathleen Moran",
+   "rides": [
+    {
+     "id": "kathleen_moran.1",
+     "n": 1,
+     "from": "chapel",
+     "to": "edge_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "12:00-12:30",
+      "days": "sun",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    },
+    {
+     "id": "kathleen_moran.2",
+     "n": 2,
+     "from": "chapel",
+     "to": "edge_north",
+     "wrinkle": "face",
+     "when": {
+      "hours": "12:00-12:30",
+      "days": "sun",
+      "offered_when": "after Remembrance Sunday (the pen's backs to Ron)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "ahmed_rashid",
+   "person": "ahmed_rashid",
+   "name": "Ahmed Rashid",
+   "rides": [
+    {
+     "id": "ahmed_rashid.1",
+     "n": 1,
+     "from": "market_stalls_quay",
+     "to": "rank_mickeys",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "08:30-09:00",
+      "days": "thu",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented",
+     "fitted_from": {
+      "from": "market_stalls_quay",
+      "to": "edge_north",
+      "hours": "09:00-09:30",
+      "days": "thu"
+     }
+    },
+    {
+     "id": "ahmed_rashid.2",
+     "n": 2,
+     "from": "market_stalls_quay",
+     "to": "edge_north",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "09:00-09:30",
+      "days": "thu",
+      "offered_when": "haggles the fare a second time, or does not"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "ted_tindall",
+   "person": "ted_tindall",
+   "name": "Ted Tindall",
+   "rides": [
+    {
+     "id": "ted_tindall.1",
+     "n": 1,
+     "from": "rank_north",
+     "to": "ferry_landing",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "05:30-06:00",
+      "days": "mon,wed,fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Ferry landing, the pilot launch. Half five already. Go.",
+      "Ship anchored off, waiting for me. Miss the tide and she sits there twelve hours.",
+      "Launch leaves at six with me or without. It has never once left without.",
+      "Whatever it comes to. I claim it all back off the Board. Some firm ought to have that account.",
+      "If they ring for Tindall at any hour, send whoever's awake. I tip for awake.",
+      "Can't stop. There's always a ship, and I'm always ten minutes behind her."
+     ],
+     "src": "invented",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "ted_tindall.2",
+     "n": 2,
+     "from": "ferry_landing",
+     "to": "edge_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "13:30-14:00",
+      "days": "mon,wed,fri",
+      "offered_when": "what ships he brought in (the Widow's loads)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "eileen_crabtree",
+   "person": "eileen_crabtree",
+   "name": "Eileen Crabtree",
+   "rides": [
+    {
+     "id": "eileen_crabtree.1",
+     "n": 1,
+     "from": "adas",
+     "to": "edge_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "12:30-13:00",
+      "days": "fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented"
+    },
+    {
+     "id": "eileen_crabtree.2",
+     "n": 2,
+     "from": "boarding_house",
+     "to": "edge_north",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "11:00-11:30",
+      "days": "fri",
+      "offered_when": "carries the Hook's gossip about Frank into town"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "invented",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; invented"
+  },
+  {
+   "id": "arvids_ozols",
+   "person": "arvids_ozols",
+   "name": "Arvids Ozols",
+   "rides": [
+    {
+     "id": "arvids_ozols.1",
+     "n": 1,
+     "from": "rank_mickeys",
+     "to": "fishing_basin_north",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "21:00-22:00",
+      "days": "daily",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "To nowhere, please. One hour.",
+      "It does not matter which road. Only that it moves. My ship has forgotten how.",
+      "Here, please. Stop, but do not switch off. I wish to hear an engine working.",
+      "I regret I have no English money. I have the ship's store. Sprats, in oil. Honest fish.",
+      "Thank you. You keep a steady course. Tomorrow, the same, if you permit.",
+      "On the second meeting one gives a name. Ozols. Master of that ship. For now."
+     ],
+     "src": "STORY-FRAME 4 item 17 (paid in tinned fish)",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "arvids_ozols.2",
+     "n": 2,
+     "from": "rank_mickeys",
+     "to": "fishing_basin_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "21:00-22:00",
+      "days": "daily",
+      "offered_when": "his last hour to nowhere, the week the timber ship is towed out (STORY-FRAME 5 week 4)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 5"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; STORY-FRAME 4 item 17 (paid in tinned fish)"
+  },
+  {
+   "id": "carol_ellis",
+   "person": "carol_ellis",
+   "name": "Carol Ellis",
+   "rides": [
+    {
+     "id": "carol_ellis.1",
+     "n": 1,
+     "from": "fish_dock",
+     "to": "police_station",
+     "wrinkle": "face",
+     "when": {
+      "hours": "20:00-23:00",
+      "days": "daily",
+      "offered_when": "raining, after dark, Ellis has met Frank once (side story 7)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 7 (A ride for the sergeant)",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    },
+    {
+     "id": "carol_ellis.2",
+     "n": 2,
+     "from": "mickeys",
+     "to": "police_station",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "09:00-12:00",
+      "days": "daily",
+      "offered_when": "after the search: a live talk in the back of a cab"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 3 Ellis",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 7 (A ride for the sergeant)"
+  },
+  {
+   "id": "derek_hebblewhite",
+   "person": "derek_hebblewhite",
+   "name": "Derek Hebblewhite",
+   "rides": [
+    {
+     "id": "derek_hebblewhite.1",
+     "n": 1,
+     "from": "harbour_board",
+     "to": "edge_north",
+     "wrinkle": "face",
+     "when": {
+      "hours": "14:00-16:00",
+      "days": "mon-fri",
+      "offered_when": "week four: a fare who asks for a receipt"
+     },
+     "lines": [
+      "The same bollard?"
+     ],
+     "src": "STORY-FRAME 4 item 19",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    },
+    {
+     "id": "derek_hebblewhite.2",
+     "n": 2,
+     "from": "mickeys",
+     "to": "edge_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "16:00-17:00",
+      "days": "mon-fri",
+      "offered_when": "Act III: the inspector's mornings"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 5 Act III",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; STORY-FRAME 4 item 19"
+  },
+  {
+   "id": "june_suddaby",
+   "person": "june_suddaby",
+   "name": "June Suddaby",
+   "rides": [
+    {
+     "id": "june_suddaby.1",
+     "n": 1,
+     "from": "boarding_house",
+     "to": "mickeys",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "09:30-10:00",
+      "days": "mon,tue,wed,thu,fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Quay Street. The office. There's a drawer of his I haven't done.",
+      "Thank you for the lift. I meant what I said. I want nothing from it.",
+      "But whatever you turn that office into, do it with your eyes open. He never did.",
+      "I pay my fare. Take the {amount}. And put it in the book like anybody else's.",
+      "I won't be long. I never take my coat off in there.",
+      "That drawer's done. There was nothing in it for either of us."
+     ],
+     "src": "prototype fares.js (June's lift)",
+     "fitted_from": {
+      "from": "mickeys",
+      "to": "ferry_landing",
+      "hours": "10:00-12:00",
+      "days": "mon-sat"
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "june_suddaby.2",
+     "n": 2,
+     "from": "ferry_landing",
+     "to": "boarding_house",
+     "wrinkle": "face",
+     "when": {
+      "hours": "15:00-16:00",
+      "days": "sat",
+      "offered_when": "after the ferry parcel (side story 18)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 18"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; prototype fares.js (June's lift)"
+  },
+  {
+   "id": "karen_grummitt",
+   "person": "karen_grummitt",
+   "name": "Karen Grummitt",
+   "rides": [
+    {
+     "id": "karen_grummitt.1",
+     "n": 1,
+     "from": "boarding_house",
+     "to": "ferry_landing",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "17:00-17:15",
+      "days": "thu",
+      "offered_when": "a car at five on Thursday, with her case (side story 28)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 28 (One way)",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    },
+    {
+     "id": "karen_grummitt.2",
+     "n": 2,
+     "from": "ferry_landing",
+     "to": "boarding_house",
+     "wrinkle": "face",
+     "when": {
+      "hours": "19:00-19:30",
+      "days": "mon-sat",
+      "offered_when": "if she stayed: she hates the Hook a little more, and him"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 28"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 28 (One way)"
+  },
+  {
+   "id": "edith_stockill",
+   "person": "edith_stockill",
+   "name": "Edith Stockill",
+   "rides": [
+    {
+     "id": "edith_stockill.1",
+     "n": 1,
+     "from": "d_cl_12",
+     "to": "adas",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "08:45-09:15",
+      "days": "mon,tue,wed,thu,fri,sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Two, Quay Street. Mrs Vane expects me at a quarter past nine. I have never been late.",
+      "Mrs Vane sees the whole street from that window. She repeats one part in ten. That part is correct.",
+      "Forty years a shipping clerk. A manifest never gossiped. I cannot say as much for Chapel Lane.",
+      "That is {amount}. The same as every morning. I keep a note of it, from habit.",
+      "Thank you. Prompt, and no conversation I had to repair. I shall ask for you.",
+      "I have you down as punctual and discreet. Do not make me amend it."
+     ],
+     "src": "side story 24",
+     "fitted_from": {
+      "from": "d_cl_12",
+      "to": "newsagent",
+      "hours": "09:00-10:00",
+      "days": "mon-sat"
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "edith_stockill.2",
+     "n": 2,
+     "from": "newsagent",
+     "to": "d_cl_12",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "13:30-14:00",
+      "days": "mon-sat",
+      "offered_when": "after the will: she trusts him, or has heard it back"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 24"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 24"
+  },
+  {
+   "id": "winifred_duggleby",
+   "person": "winifred_duggleby",
+   "name": "Winifred Duggleby",
+   "rides": [
+    {
+     "id": "winifred_duggleby.1",
+     "n": 1,
+     "from": "chapel",
+     "to": "copper_row_market",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "10:00-12:00",
+      "days": "sat",
+      "offered_when": "the lilies (side story 21)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 21 (Lilies)",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    },
+    {
+     "id": "winifred_duggleby.2",
+     "n": 2,
+     "from": "copper_row_market",
+     "to": "chapel",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "11:00-13:00",
+      "days": "sat",
+      "offered_when": "with the lilies or without"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 21",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 21 (Lilies)"
+  },
+  {
+   "id": "sylvia_rennison",
+   "person": "sylvia_rennison",
+   "name": "Sylvia Rennison",
+   "rides": [
+    {
+     "id": "sylvia_rennison.1",
+     "n": 1,
+     "from": "boarding_house",
+     "to": "laveracks",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "10:00-10:30",
+      "days": "mon-fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Laverack's, Quay Street. Yes, I could walk. Not with this, and not past every window on the quay.",
+      "It stays on my knee, thank you. And you needn't look at it in your mirror.",
+      "Miss Suddaby breakfasts at eight and says thank you. Some I could name do neither.",
+      "So that is {amount} to be driven round one corner. I shall pay it. I shan't forget it.",
+      "The fish shop door, and not a yard past it. You brought a landlady to buy fish. Nothing else.",
+      "The fish shop. Fish was all that was bought. I trust we agree."
+     ],
+     "src": "side story 27",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "sylvia_rennison.2",
+     "n": 2,
+     "from": "laveracks",
+     "to": "boarding_house",
+     "wrinkle": "face",
+     "when": {
+      "hours": "11:00-11:30",
+      "days": "mon-fri",
+      "offered_when": "she repeats his phrase word for word (side story 27)"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 27",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 27"
+  },
+  {
+   "id": "hal_metcalfe",
+   "person": "hal_metcalfe",
+   "name": "Henry Metcalfe",
+   "rides": [
+    {
+     "id": "hal_metcalfe.1",
+     "n": 1,
+     "from": "metcalfes",
+     "to": "ritas",
+     "wrinkle": "tail",
+     "when": {
+      "hours": "10:45-11:00",
+      "days": "mon",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Rita's, Quay Street. Not directly. Is that a difficult instruction?",
+      "Is there a car behind us? Don't turn round. Is there?",
+      "Take the next turning. Any turning. Now, is he still there?",
+      "You'll say {amount}. And what's the charge for not asking me who that was? Nothing? Good.",
+      "Mondays I call on Rita. Everybody knows it. So why follow a man where everybody knows he's going?",
+      "You drove me on Monday. Has anybody asked you about it? Who?"
+     ],
+     "src": "side story 26",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "hal_metcalfe.2",
+     "n": 2,
+     "from": "ritas",
+     "to": "metcalfes",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "11:45-12:00",
+      "days": "mon",
+      "offered_when": "a day before Frank would hear it: what the street says of him"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 26"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 26"
+  },
+  {
+   "id": "christine_pickering",
+   "person": "christine_pickering",
+   "name": "Christine Pickering",
+   "rides": [
+    {
+     "id": "christine_pickering.1",
+     "n": 1,
+     "from": "harbour_board",
+     "to": "d_nr_9",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "16:45-17:15",
+      "days": "mon-fri",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "North Road, please, number nine. Home. It has been a long day of other people's forms.",
+      "Every yard and berth on the Hook has a file at our counter. Few ask. One remembers who.",
+      "You'd be surprised who says please at a counter. It's rarely the ones in good coats.",
+      "There is {amount}. The extra is because you were civil. I like to mark it when people are.",
+      "I'm at the Board's counter nine till half past four. People forget we're allowed to help.",
+      "I've a form for most things. Not for thanking a driver. So, thank you."
+     ],
+     "src": "side story 20",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "christine_pickering.2",
+     "n": 2,
+     "from": "newsagent",
+     "to": "d_nr_9",
+     "wrinkle": "face",
+     "when": {
+      "hours": "11:30-12:00",
+      "days": "sat",
+      "offered_when": "after All on the forms: manners, or money pressed on her"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 20"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 20"
+  },
+  {
+   "id": "philip_danby",
+   "person": "philip_danby",
+   "name": "Philip Danby",
+   "rides": [
+    {
+     "id": "philip_danby.1",
+     "n": 1,
+     "from": "allotments",
+     "to": "d_cl_29",
+     "wrinkle": "runner",
+     "when": {
+      "hours": "18:00-18:30",
+      "days": "mon,tue,wed,thu,fri,sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Chapel Lane, twenty-nine. I'd walk, only there's a sack of leeks. Sorry. You didn't ask.",
+      "I've a plot up there. Mostly I stand about on it. The standing about's coming on well.",
+      "Actually, the corner will do. It's awkward to turn at mine. Well, it isn't, very. But the corner.",
+      "I've nothing on me. I knew at the gate and couldn't find the sentence. It's in a jar indoors. Wait.",
+      "Right. This is me. Thank you. Goodnight. Sorry.",
+      "About the other evening. I've thought of little else. That tells you about my evenings."
+     ],
+     "src": "STORY-FRAME 4 item 10",
+     "fitted_from": {
+      "from": "allotments",
+      "to": "d_cl_29",
+      "hours": "17:30-18:00",
+      "days": "mon-sat"
+     },
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "philip_danby.2",
+     "n": 2,
+     "from": "d_cl_29",
+     "to": "ferry_landing",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "10:30-11:00",
+      "days": "sun",
+      "offered_when": "the friendship's next step, or its end"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 4 item 10"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; STORY-FRAME 4 item 10"
+  },
+  {
+   "id": "doreen_harland",
+   "person": "doreen_harland",
+   "name": "Doreen Harland",
+   "rides": [
+    {
+     "id": "doreen_harland.1",
+     "n": 1,
+     "from": "d_cl_25",
+     "to": "launderette",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "05:15-05:45",
+      "days": "mon-sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "The laundry, love, sharp as you like. It's gone quarter past five and that boiler won't light itself.",
+      "No steam by six and the whole shift stands idle. Not in my time it hasn't, and not today.",
+      "That collar's been washed in a sink. I can tell from here. Fetch it in, I'll put it right.",
+      "Here you are, {amount}. Mind, it's damp. Everything I own's been through that laundry.",
+      "Boiler. If that window's steamed by six, I've won again.",
+      "You never fetched that shirt in, love. I'm still looking at the collar."
+     ],
+     "src": "side stories 9, 10",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "doreen_harland.2",
+     "n": 2,
+     "from": "launderette",
+     "to": "d_cl_25",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "13:45-14:15",
+      "days": "mon-fri",
+      "offered_when": "the laundry's hampers (side story 10) if taken"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 10"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side stories 9, 10"
+  },
+  {
+   "id": "eric_tharratt",
+   "person": "eric_tharratt",
+   "name": "Eric Tharratt",
+   "rides": [
+    {
+     "id": "eric_tharratt.1",
+     "n": 1,
+     "from": "edge_north",
+     "to": "cold_stores",
+     "wrinkle": "hurry",
+     "when": {
+      "hours": "05:00-05:30",
+      "days": "mon-fri",
+      "offered_when": "after the third on-time morning"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 5 the contract"
+    },
+    {
+     "id": "eric_tharratt.2",
+     "n": 2,
+     "from": "cold_stores",
+     "to": "edge_north",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "17:45-18:15",
+      "days": "mon-fri",
+      "offered_when": "after five mornings: then he'll talk"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 6 the next want"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; STORY-FRAME 5 the contract"
+  },
+  {
+   "id": "maureen_jensen",
+   "person": "maureen_jensen",
+   "name": "Maureen Jensen",
+   "rides": [
+    {
+     "id": "maureen_jensen.1",
+     "n": 1,
+     "from": "widow_base",
+     "to": "dock_gate",
+     "wrinkle": "face",
+     "when": {
+      "hours": "08:00-17:00",
+      "days": "mon-sat",
+      "offered_when": "Act III item 4: the Widow in the back of his cab"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 5 Act III",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    },
+    {
+     "id": "maureen_jensen.2",
+     "n": 2,
+     "from": "d_cs_19",
+     "to": "mickeys",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "21:00-23:00",
+      "days": "daily",
+      "offered_when": "the night he comes back from casualty: she has not walked up Quay Street in years"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "STORY-FRAME 3 the Widow",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; STORY-FRAME 5 Act III"
+  },
+  {
+   "id": "keith_garbutt",
+   "person": "keith_garbutt",
+   "name": "Keith Garbutt",
+   "rides": [
+    {
+     "id": "keith_garbutt.1",
+     "n": 1,
+     "from": "snooker_hall",
+     "to": "edge_north",
+     "wrinkle": "wait",
+     "when": {
+      "hours": "21:30-22:30",
+      "days": "mon-sat",
+      "offered_when": "first ride"
+     },
+     "lines": [
+      "Town, please. I'll say where when we're nearer. It's not secrecy. It's habit.",
+      "There goes the pager. Pull in at the box, would you? Leave her running. Three minutes.",
+      "Sorry about that. Somebody asking what somebody else would take. I only carry the question.",
+      "Let's say {amount}, and ten per cent. A tip's an opinion. A percentage is arithmetic.",
+      "This'll do me. You waited and you didn't fidget. I'll remember the car.",
+      "We've not been introduced, and there's no hurry. I know the car, and how you take a corner."
+     ],
+     "src": "2.10.4",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "keith_garbutt.2",
+     "n": 2,
+     "from": "caff",
+     "to": "edge_north",
+     "wrinkle": "face",
+     "when": {
+      "hours": "11:30-12:00",
+      "days": "mon-sat",
+      "offered_when": "after the truce is spent: he is careful what he says in a cab"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "2.10.4"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; 2.10.4"
+  },
+  {
+   "id": "margaret_lofthouse",
+   "person": "margaret_lofthouse",
+   "name": "Margaret Lofthouse",
+   "rides": [
+    {
+     "id": "margaret_lofthouse.1",
+     "n": 1,
+     "from": "mickeys",
+     "to": "edge_north",
+     "wrinkle": "parcel",
+     "when": {
+      "hours": "09:30-10:00",
+      "days": "mon,wed,fri",
+      "offered_when": "with her posters (side story 14)"
+     },
+     "lines": [
+      "Town, please, the Exchange end. Posters across the back seat. The paste I'll hold.",
+      "The parcel's not posters. It's other people's worries, and it stays tied. Don't take offence.",
+      "Your window's the best pitch on Quay Street. Somebody keeps peeling me off. I've more paste than they've patience.",
+      "I've {amount} here. I don't grudge a fare. A fare you get something for.",
+      "Thursdays, half seven, the chapel hall. Come, or send your big man off the door. He'd fill two chairs.",
+      "You never did say which side you're on. I'm patient. Ask the council."
+     ],
+     "src": "side story 14",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds",
+     "line_slots": [
+      "fare.in",
+      "fare.ride",
+      "fare.ride",
+      "fare.pay",
+      "fare.out",
+      "fare.after"
+     ],
+     "lines_src": "production/lane/writing/stage1/drafts/fares-stage1.json (job w1, 1 Dec 2026); kept prototype words where marked"
+    },
+    {
+     "id": "margaret_lofthouse.2",
+     "n": 2,
+     "from": "market_stalls_quay",
+     "to": "edge_north",
+     "wrinkle": "talker",
+     "when": {
+      "hours": "09:30-10:00",
+      "days": "mon,wed,fri",
+      "offered_when": "which side of the window the office is on"
+     },
+     "lines": [
+      "TO WRITE (story lane)"
+     ],
+     "src": "side story 14",
+     "scene_ride": "the rider's routine is set aside for this ride: a scene, offered only when its condition holds"
+    }
+   ],
+   "src": "3.4.1; FIT-G7; side story 14"
+  }
+ ]
+}

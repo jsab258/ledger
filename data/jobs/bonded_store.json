@@ -1,0 +1,53 @@
+{
+ "id": "bonded_store",
+ "kind": "break_in",
+ "name": "The bonded store",
+ "giver": "kieran_rourke",
+ "act_min": 2,
+ "rung_min": 3,
+ "when": "rung 3; Kieran Rourke's count told",
+ "window": null,
+ "offer": [
+  "TO WRITE (story lane)"
+ ],
+ "steps": [
+  {
+   "id": "in",
+   "at": "customs",
+   "verb": "the bonded store: tobacco and boxed goods, never drink",
+   "keys": [
+    {
+     "way": "choice",
+     "how": "Kieran's count and a night"
+    },
+    {
+     "way": "choice",
+     "how": "Fenwick looks away"
+    },
+    {
+     "way": "force",
+     "how": "force (a place of risk)"
+    }
+   ],
+   "fail": null,
+   "words": "TO WRITE (story lane)",
+   "lines": [
+    "TO WRITE (story lane)"
+   ]
+  }
+ ],
+ "pay": {
+  "to": "tin",
+  "band_note": "tobacco 100 pounds a case (economy EC-07)"
+ },
+ "ledger": "TO WRITE (story lane)",
+ "returns": "TO WRITE (story lane)",
+ "people": [
+  "kieran_rourke",
+  "douglas_fenwick"
+ ],
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "RT-03 customs (the bonded store); GD-08"
+}

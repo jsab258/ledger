@@ -1,0 +1,1244 @@
+{
+ "file": "line-situations.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "lines/*.json",
+  "BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+ ],
+ "speaker_kinds": {
+  "shopkeeper": {
+   "what": "somebody behind a counter or in a doorway: the fish shop, the pawn, the coin shop, the caff, the takeaway, the boarding house",
+   "members": [
+    "brenda_laverack",
+    "rita_welburn",
+    "wayne_harrison",
+    "hal_metcalfe",
+    "grace_rinaldi",
+    "peter_tang",
+    "lily_tang",
+    "sylvia_rennison",
+    "stanley_hirst",
+    "mandy_calvert"
+   ]
+  },
+  "dock_worker": {
+   "what": "dockside and quayside hands: the crane, the yard, the fish dock, the scrap, the ferry",
+   "members": [
+    "colin_mastin",
+    "dennis_iveson",
+    "gordon_leckenby"
+   ]
+  },
+  "pensioner": {
+   "what": "the old of the street: retired, on the pension, the chapel's women, the net-mender",
+   "members": [
+    "ada_vane",
+    "edith_stockill",
+    "albert_suggitt",
+    "winifred_duggleby",
+    "nora_cronin"
+   ]
+  },
+  "office_worker": {
+   "what": "desks and counters of paper: the books, the radio and phone, the harbour office, customs, the paper, the ferry's ticket desk, the rent collector's round",
+   "members": [
+    "sheila_dunn",
+    "alison_sedman",
+    "pauline_kitching",
+    "christine_pickering",
+    "susan_coverdale",
+    "philip_danby",
+    "kieran_rourke",
+    "karen_grummitt",
+    "dawn_pybus"
+   ]
+  },
+  "driver": {
+   "what": "wheels for hire or for the firm: the cab on Mickey's rank, the bus, the lorry",
+   "members": [
+    "kevin_needham",
+    "terry_hodgson"
+   ]
+  },
+  "laundry_worker": {
+   "what": "the steam laundry's floor and the seamstress's bench: presses, folding, pins and thread",
+   "members": [
+    "doreen_harland",
+    "tracey_scarth",
+    "pat_stainton",
+    "irene_lowther"
+   ]
+  },
+  "tradesman": {
+   "what": "somebody who mends, makes or paints for a living: locks, engines, signs, wiring, welding, print",
+   "members": [
+    "ian_megginson",
+    "shaun_hewson",
+    "leslie_cotterill",
+    "gary_mawer"
+   ]
+  },
+  "night_shift": {
+   "what": "those who work while the street sleeps: the watchman, the janitor, the guard, the nurse coming off a shift",
+   "members": [
+    "norman_dent"
+   ]
+  },
+  "casual_worker": {
+   "what": "no steady work in 1990: casual days on the quay, laid off, looking for anything",
+   "members": [
+    "lee_drewery",
+    "julie_kettlewell"
+   ]
+  },
+  "anyone": {
+   "what": "any resident who knows the place: the shared directions, one set of words per place (a place's facts are the place's, not a kind's)",
+   "members": []
+  }
+ },
+ "extra_kinds": {
+  "passenger": "whoever rides with Frank (Ron, a crewman, a fare who knows the town)",
+  "rival_head": "Danny, the Widow, Agar (authored scenes)",
+  "fare_person": "fares.json people",
+  "giver": "a side story's giver",
+  "anyone": "any speaker",
+  "van_man": "the old firm's van man at the landing (no name, no cast voice; plain text)"
+ },
+ "regards": [
+  "afraid",
+  "angry",
+  "likes",
+  "appearance",
+  "neutral"
+ ],
+ "standings": [
+  "stranger",
+  "owner",
+  "nowak",
+  "frank",
+  "portsman"
+ ],
+ "standing_note": "stranger: knows nothing of him (shows nothing, 2.4.3); owner, nowak, frank, portsman: the four rungs (7.7). portsman is the fourth rung, where people still say Frank or Mr Nowak; Frankie is for three people only.",
+ "situations": [
+  {
+   "situation": "after_deed",
+   "lines": 154,
+   "live_when": "within a game day of a deed the speaker holds"
+  },
+  {
+   "situation": "asked_way",
+   "lines": 262,
+   "live_when": "Frank asks the way"
+  },
+  {
+   "situation": "at_work",
+   "lines": 102,
+   "live_when": "the speaker at a work row of his routine"
+  },
+  {
+   "situation": "bumped",
+   "lines": 135,
+   "live_when": "Frank walks into the speaker"
+  },
+  {
+   "situation": "crime_face",
+   "lines": 125,
+   "live_when": "a deed seen with a face known"
+  },
+  {
+   "situation": "crime_noise",
+   "lines": 122,
+   "live_when": "a deed heard, not seen"
+  },
+  {
+   "situation": "crime_shape",
+   "lines": 104,
+   "live_when": "a deed seen as a shape"
+  },
+  {
+   "situation": "decision.ron-ask",
+   "lines": 2,
+   "live_when": "the talk screen, a decision (3.6.5)"
+  },
+  {
+   "situation": "decision.ron-tell-them-no",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5)"
+  },
+  {
+   "situation": "decision.sheila-week",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5)"
+  },
+  {
+   "situation": "decision.sheila-week-takeover",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5)"
+  },
+  {
+   "situation": "decision.sheila-week-winddown",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5)"
+  },
+  {
+   "situation": "decision.sheila-week-wontsay",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5)"
+  },
+  {
+   "situation": "direction",
+   "lines": 147,
+   "live_when": "a passenger in Frank's car or at his side in a chase or a fare"
+  },
+  {
+   "situation": "everyday",
+   "lines": 125,
+   "live_when": "any hour, no event (the floor that keeps 14 situations live)"
+  },
+  {
+   "situation": "farewell",
+   "lines": 156,
+   "live_when": "a talk ends"
+  },
+  {
+   "situation": "fixed",
+   "lines": 3,
+   "live_when": "authored beats"
+  },
+  {
+   "situation": "greeting.frank",
+   "lines": 124,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "greeting.nowak",
+   "lines": 122,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "greeting.owner",
+   "lines": 147,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "greeting.regard.afraid",
+   "lines": 92,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "greeting.regard.angry",
+   "lines": 95,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "greeting.regard.appearance",
+   "lines": 103,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "greeting.regard.neutral",
+   "lines": 90,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "greeting.stranger",
+   "lines": 130,
+   "live_when": "Frank comes within 7 m of the speaker; rung by standing, regard by what the speaker holds of him"
+  },
+  {
+   "situation": "in_rain",
+   "lines": 139,
+   "live_when": "raining"
+  },
+  {
+   "situation": "know.comment",
+   "lines": 70,
+   "live_when": "the knowing ladder (2.4.3): the step matches what the speaker holds"
+  },
+  {
+   "situation": "know.confront",
+   "lines": 70,
+   "live_when": "the knowing ladder (2.4.3): the step matches what the speaker holds"
+  },
+  {
+   "situation": "know.refuse",
+   "lines": 70,
+   "live_when": "the knowing ladder (2.4.3): the step matches what the speaker holds"
+  },
+  {
+   "situation": "man_down",
+   "lines": 70,
+   "live_when": "a body or a man down within sight"
+  },
+  {
+   "situation": "neighbours",
+   "lines": 70,
+   "live_when": "two speakers within 7 m who know each other"
+  },
+  {
+   "situation": "rain_starts",
+   "lines": 117,
+   "live_when": "the weather turns to rain"
+  },
+  {
+   "situation": "story.car_two",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.decisions",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.endings",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.fares",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.frankie",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.happenings",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.name_said",
+   "lines": 9,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.next_want",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.night_one",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.pauline_air",
+   "lines": 21,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.rival_rungs",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.ron_way",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.said_to_face",
+   "lines": 269,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.side_stories",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_habit",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_landing",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_line",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_night_between",
+   "lines": 2,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_turn",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_visit",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_watch",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.the_yard",
+   "lines": 1,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "story.voice",
+   "lines": 10,
+   "live_when": "authored scenes (the story lane)"
+  },
+  {
+   "situation": "suggest.greet",
+   "lines": 6,
+   "live_when": "the talk screen (3.6.6)"
+  },
+  {
+   "situation": "suggest.leave",
+   "lines": 7,
+   "live_when": "the talk screen (3.6.6)"
+  },
+  {
+   "situation": "suggest.personal",
+   "lines": 10,
+   "live_when": "the talk screen (3.6.6)"
+  },
+  {
+   "situation": "talk_of_deeds",
+   "lines": 70,
+   "live_when": "bystanders within 7 m of each other, a deed of his in their memory"
+  },
+  {
+   "situation": "voice.ron",
+   "lines": 16,
+   "live_when": "authored moments only"
+  },
+  {
+   "situation": "ask",
+   "lines": 42,
+   "live_when": "the person's own ask of Frank, from their card"
+  },
+  {
+   "situation": "debt",
+   "lines": 35,
+   "live_when": "a debtor's own words about their debt (OL-31)"
+  },
+  {
+   "situation": "gossip",
+   "lines": 67,
+   "live_when": "the person passes on something they hold, at the strength they hold it"
+  },
+  {
+   "situation": "own",
+   "lines": 55,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "refuse",
+   "lines": 41,
+   "live_when": "the person turns Frank down"
+  },
+  {
+   "situation": "story.L01",
+   "lines": 7,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.L02",
+   "lines": 5,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.L03",
+   "lines": 11,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.L04",
+   "lines": 17,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.ada_window",
+   "lines": 6,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.claim",
+   "lines": 5,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.fail_forward",
+   "lines": 11,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.key_fact",
+   "lines": 16,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.lead",
+   "lines": 29,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.route",
+   "lines": 49,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.self_way",
+   "lines": 4,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.the_count",
+   "lines": 15,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "story.window_way",
+   "lines": 12,
+   "live_when": "authored story lines, stage 1 (job w1): see the line's \"for\""
+  },
+  {
+   "situation": "decision.s1.f1_call",
+   "lines": 7,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.june_quiet",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.ron_ask",
+   "lines": 15,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.landing_name",
+   "lines": 10,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.constable_stop",
+   "lines": 16,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.book_line",
+   "lines": 18,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.book_fare_pay",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.debt_darren",
+   "lines": 14,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.count_wash",
+   "lines": 15,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.count_same",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.fare_runner",
+   "lines": 9,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.fare_parcel",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.fare_wait",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.fare_off_book",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.fare_hurry",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.debt_lee",
+   "lines": 16,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.lee_stands",
+   "lines": 8,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.lee_fight_end",
+   "lines": 12,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.lee_search",
+   "lines": 9,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.lee_money_claim",
+   "lines": 9,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.debt_julie",
+   "lines": 14,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.debt_wayne",
+   "lines": 12,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.debt_iveson",
+   "lines": 13,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.mind_julie",
+   "lines": 10,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.sheila_message",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.happening",
+   "lines": 11,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.ada_tea",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.envelope_claim",
+   "lines": 6,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.two_minutes",
+   "lines": 8,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.night_lodger",
+   "lines": 9,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.name_on_board",
+   "lines": 9,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.twelve_weeks",
+   "lines": 9,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "decision.s1.ozols_hour",
+   "lines": 7,
+   "live_when": "the talk screen, a decision (3.6.5), stage 1"
+  },
+  {
+   "situation": "act.offer",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.threat",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.promise",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.claim",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.lie",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.rumour",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.bluff",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.question",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.agree",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.refuse",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.insult",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.give_thing",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  },
+  {
+   "situation": "act.knock",
+   "lines": 3,
+   "live_when": "the talk screen, the act menu (3.6.6)"
+  }
+ ],
+ "story_states": [
+  {
+   "id": "envelope_down",
+   "means": "Monday night's envelope reached the old firm's man at the landing, carried by Frank or by a go-between; never set by Ron walking down Frank's refusal (ask_refused)",
+   "set_by": "scene 03 (S03, the envelope at the landing), night one; set when the man takes the envelope",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "want_speech_said",
+   "means": "Frank's fixed want speech has been said (by Christmas, Mickey's runs the Hook; forty-one doors; every fare after dark in the book)",
+   "set_by": "scene 02 (S02, the ask on the rank); on the Ron-dead variant said to the old firm's man or to Darren (HEADERS L02)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "sheila_gone",
+   "means": "Sheila is dead or gone before Tuesday morning, so Pauline asks the half line from the radio desk",
+   "set_by": "HEADERS L04 variant (OL-01), read at a quarter past eight on Tuesday; only Frank's acts can make it so",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "barred_at_graces",
+   "means": "Grace has barred Frank from the caff for a week after a lift felt at her tables",
+   "set_by": "N05 failure 5 (FAIL-FORWARD rule, a lift felt at the caff); clears after seven game days",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "count_done",
+   "means": "Sheila's first count has been done (with Frank or without him)",
+   "set_by": "N01, the count (card 7), at the end of the first count",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "count_done_twice",
+   "means": "Sheila has done two counts",
+   "set_by": "N01, the count (card 7), at the end of the second count",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "go_between_sent",
+   "means": "on an earlier ask night Frank sent a go-between down with the envelope",
+   "set_by": "cards 3 and 9, the go-between route, at the end of that night",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "ask_missed_twice",
+   "means": "two ask nights have passed with no envelope at the landing",
+   "set_by": "card 9 (S03 fails into: the asks come again on nights 3, 5 and 7), at one in the morning of the second missed night",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "old_man_hurt_or_held",
+   "means": "the old firm's man is hurt or held on an ask night, so the van man takes the envelope",
+   "set_by": "play (any deed or arrest that leaves the old man unable to stand at the landing); cards 3 and 9 fallback",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "rent_told",
+   "means": "Frank has already been told the rent: eighteen pounds by Friday, or the landlord has the keys",
+   "set_by": "scene 01 talk, or anyone who says it before Sheila does (OL-35, L01)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "grave_known",
+   "means": "Frank already knows where Mickey lies (he went up to the chapel yard, or was told)",
+   "set_by": "scene 01 talk or a visit to the chapel yard before he comes in (OL-35, L01)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "office_door_tried",
+   "means": "Frank has already tried the handle of Mickey's locked office",
+   "set_by": "the office door touched in scene 01 before Sheila speaks of it (OL-35, L01)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "envelope_hour_known",
+   "means": "Frank already knows where Mickey took the envelope and at what hour (the landing, after ten)",
+   "set_by": "scene 01 or 02 talk before Ron says it (OL-35, L02)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "left_alone_said",
+   "means": "Frank has already said what the arrangement bought (left alone)",
+   "set_by": "scene 02, Frank's own words before Ron's (OL-35, L02)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "dark_coat_chosen",
+   "means": "Frank has already thought of a dark coat for the dark before Ron offers one",
+   "set_by": "scene 02, a dark coat put on before the ask (OL-35, L02)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carbon_last_line_read",
+   "means": "Frank has read the carbon's last line himself, or it is a later ask night",
+   "set_by": "scene 03, the envelope opened before the landing (schemer), or a later ask night (OL-35, L03)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "envelope_return_known",
+   "means": "Frank already knows the empty envelope comes back",
+   "set_by": "a carry already made (scene 03 on an earlier night), or Ron told him (OL-35, L03)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "job_told",
+   "means": "Frank has already said what last night's job was, to Pauline or to Sheila, before the count",
+   "set_by": "scene 04 talk (OL-35, L04)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "book_rule_said",
+   "means": "Frank has already said in his own words that nothing is left out of the book",
+   "set_by": "any talk before scene 04 (OL-35, L04)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "mickey_went_himself_known",
+   "means": "Frank already knows that Mickey carried the envelope himself and had no line in the book",
+   "set_by": "scene 02 or 03 talk before scene 04 (OL-35, L04)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "debt_names_known",
+   "means": "Frank has already met some of the debt book's five names on the street",
+   "set_by": "any talk with Julie, Darren, Lee, Wayne or Dennis about their debt before scene 04 (OL-35, L04)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "pink_seen_gone",
+   "means": "Frank watched the pink carbon go down to the landing, so he knows the half line stands there too",
+   "set_by": "scene 03 carry by Frank, or the envelope opened (OL-35, L04)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "tin_night_money",
+   "means": "the tin holds money that no fare explains",
+   "set_by": "the carry paid, or money put in the tin (N01, S06) (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "lee_hook_held",
+   "means": "Frank holds, from Darren or the caff, that Lee carries word to Stathers",
+   "set_by": "a told holding (N03, card) (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "iveson_fire_iron_held",
+   "means": "Frank holds that Iveson bought iron out of the burned warehouse",
+   "set_by": "a told holding (debt_iveson) (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "victim_in_infirmary",
+   "means": "the person Frank's car knocked down was taken to the Infirmary, where Father Walsh sees them on his sick calls",
+   "set_by": "the car rule (canon; S20) when Frank stops to help or an ambulance comes (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carbon_at_landing",
+   "means": "Monday night's carbon was read at the landing and the van went: set when the envelope reaches the man, and also when Ron walks Frank's no down (scene 03: 'van and all')",
+   "set_by": "scene 03, either way the landing is met (job w1b re-check)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  }
+ ],
+ "paths": [
+  {
+   "id": "f1_driven",
+   "means": "F1: Frank took car two off Ron and drove Julie to the 9.20 (\"Tell her two minutes\"; the tenfoot backwards); the deed is drive",
+   "set_by": "scene 01 (S01, F1 Real ones), the talker route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "f1_walked",
+   "means": "F1: Frank let the call go and Julie walked to the boat (\"Set off walking, love\")",
+   "set_by": "scene 01 (S01, F1 Real ones), the ghost route or the call left unsaid",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "f1_boat_asked",
+   "means": "F1: Frank asked Gordon to hold the 9.20 for Julie",
+   "set_by": "scene 01 (F1's schemer lead, Gordon at the brow)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "ask_at_door",
+   "means": "L02 fallback: Ron was late, and the old firm's man brought the ask to the office door himself",
+   "set_by": "scene 02 fallback (S02 carriers)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_by_frank",
+   "means": "Frank carried the envelope down to the landing himself (the deed is carry)",
+   "set_by": "scene 03 (cards 3 and 9), on the night the line speaks of",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_in_suit",
+   "means": "Frank carried the envelope down in the black funeral suit and Karen Grummitt saw him (the deed is carry_seen)",
+   "set_by": "scene 03, the carry made in the suit",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_by_go_between",
+   "means": "somebody else carried the envelope down for Frank (Ron, Kevin or Terry)",
+   "set_by": "cards 3 and 9, the go-between route; set together with the carrier's own path id",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_by_ron",
+   "means": "Ron carried the envelope down in Frank's place",
+   "set_by": "cards 3 and 9, the go-between route (Ron carries for Frank). Not set when Ron walks down Frank's no (that is ask_refused, which never sets envelope_down; scene 03: 'they're done with us')",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_by_kevin",
+   "means": "Kevin carried the envelope down in Frank's place",
+   "set_by": "cards 3 and 9 go-between route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_by_terry",
+   "means": "Terry carried the envelope down in Frank's place",
+   "set_by": "cards 3 and 9 go-between route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_stopped",
+   "means": "PC Haigh stopped Frank on the way down with the envelope",
+   "set_by": "scene 03 variant (HEADERS L03; BLUEPRINT-02 2.6.1, the constable's stop)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "envelope_handed_back",
+   "means": "PC Haigh found the carbon, ruled it no offence and handed it back; it cost Frank time",
+   "set_by": "HEADERS L03 variant, the search with nothing said against him",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "envelope_not_found",
+   "means": "PC Haigh searched and found nothing, or nothing showed, and let him go",
+   "set_by": "HEADERS L03 variant",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "envelope_seized",
+   "means": "PC Haigh kept the envelope for a week after catching a lie (the deed is seized)",
+   "set_by": "N05 failure 1 and WI-P03 (the lie found out at the stop); scene 03 variant",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_missed",
+   "means": "the envelope did not reach the landing by one in the morning (Frank late, or not there at all)",
+   "set_by": "scene 03 fails into (S03): refused, brought empty, late past one or never carried",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_haigh_talked",
+   "means": "Darren kept PC Haigh talking at the rank end while Frank went down",
+   "set_by": "card 3's second schemer way",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "l04_kept_away",
+   "means": "Frank kept away from the counter on Tuesday morning, so Sheila asks from the stairs at noon and finishes the line at five",
+   "set_by": "scene 04 fallback (S04 carriers)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "count_absent",
+   "means": "Frank never came to the count, so Sheila put through the safe sum without him",
+   "set_by": "N01, the count (card 7), the ghost route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "darren_by_ron",
+   "means": "Ron collected Darren's twenty-two pounds alone",
+   "set_by": "card 5, the ghost route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "darren_story",
+   "means": "Darren carried a story for part of his debt",
+   "set_by": "card 5, the schemer route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "lee_by_ron",
+   "means": "Ron filled Lee's doorway alone for the fifteen pounds",
+   "set_by": "card 6, the ghost route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "lee_via_stathers",
+   "means": "Stathers was told of Lee's debt, to pay it or refuse",
+   "set_by": "card 6, the schemer route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "runner_at_address",
+   "means": "the day shift's runner was knocked up at his booked address by Ron or a driver",
+   "set_by": "card 8, the ghost route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "runner_collared",
+   "means": "Frank caught the runner by the collar",
+   "set_by": "card 8, the talker route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "runner_landlady",
+   "means": "the runner's landlady (Mrs Rennison) was told",
+   "set_by": "card 8, the schemer route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "julie_door_frank",
+   "means": "Frank stood at Julie's door himself when the rent man came on Wednesday at six (the deed is minding)",
+   "set_by": "card 10, the talker route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "julie_door_dawn",
+   "means": "Dawn Pybus was told before six that Julie is under Mickey's eye",
+   "set_by": "card 10, the schemer route",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "message_missed",
+   "means": "the meeting Sheila's message named was missed (the deed is missed)",
+   "set_by": "card 11, the ghost route let lapse, or the hour not kept",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "ask_refused",
+   "means": "Frank told Ron no and held to it when asked twice; Ron walked the answer down alone",
+   "set_by": "scene 02, the ask on the rank (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "ask_waiting",
+   "means": "the ask was heard and not answered that night",
+   "set_by": "scene 02, the ask left standing (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "landing_name_refused",
+   "means": "at the landing Frank would not answer to \"Mickey's\" and was sent away",
+   "set_by": "scene 03 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "line_fare",
+   "means": "the line in the book was written as a fare",
+   "set_by": "scene 04 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "line_truth",
+   "means": "the line in the book was written as the truth",
+   "set_by": "scene 04 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "line_blank",
+   "means": "the line in the book was left blank",
+   "set_by": "scene 04 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_in_cab",
+   "means": "Frank took the envelope down in car two with no fare booked (exclusive of carry_fare_cover)",
+   "set_by": "scene 03, the cab route (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_fare_cover",
+   "means": "Frank took the envelope down on a booked fare for the last boat (exclusive of carry_in_cab)",
+   "set_by": "scene 03, the cab route (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_dark_way",
+   "means": "Frank took the yards' lane, the dark way, with the envelope",
+   "set_by": "S05 branch 2 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_in_coat",
+   "means": "he carried it in Ron's dark coat, so a distant watcher holds a shape, not a face",
+   "set_by": "S04, the coat (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "carry_ran",
+   "means": "he ran when PC Haigh called out on the carry",
+   "set_by": "S05 branch 4 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "ran_lost",
+   "means": "on that run he got clear",
+   "set_by": "S05 branch 4 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "ran_caught",
+   "means": "on that run Haigh collared and searched him",
+   "set_by": "S05 branch 4 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "envelope_opened",
+   "means": "he looked inside the envelope before the landing",
+   "set_by": "scene 03 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "envelope_empty",
+   "means": "he brought the envelope down with nothing in it",
+   "set_by": "scene 03 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "van_followed",
+   "means": "he followed the van from the landing",
+   "set_by": "scene 03 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "fight_lee",
+   "means": "the fight was with Lee Drewery over his fifteen pounds",
+   "set_by": "S08 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "search_took",
+   "means": "he took something off the man he searched",
+   "set_by": "N04 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "search_left",
+   "means": "he went through the pockets and took nothing",
+   "set_by": "N04 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "on_darren",
+   "means": "the debtor the deed was done to was Darren Milner",
+   "set_by": "S03 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "on_lee",
+   "means": "the debtor given terms was Lee Drewery",
+   "set_by": "N03 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "goods_wayne",
+   "means": "the goods taken were Wayne's fourteen-inch portable for his thirty pounds",
+   "set_by": "debt book, Tuesday (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "goods_dennis",
+   "means": "the goods taken were Dennis Iveson's battery for car two",
+   "set_by": "debt book, Tuesday (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "free_fare_walsh",
+   "means": "the fare he would not charge was Father Walsh's ride home from the Infirmary",
+   "set_by": "fares (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "claim_paid",
+   "means": "he told Sheila a debtor had paid when he had not",
+   "set_by": "N04, the claim to Sheila (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "bluff_ron",
+   "means": "he told Lee that Ron was round the corner when Ron was at the rank",
+   "set_by": "N03 (job w1b)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  },
+  {
+   "id": "julie_purse_taken",
+   "means": "Frank took what was in Julie Kettlewell's purse for her nine pounds",
+   "set_by": "debt book, Julie at her door (debt_julie, take) (job w1b review)",
+   "src": "lines/*.json; BLUEPRINT FIT-F19, 3.6.3, 3.6.4, 2.4.3, 2.12.4"
+  }
+ ],
+ "when_note": "A line's \"when\" (lines/README.md) names story states and paths from these two lists; every key of it must hold (story and path are all-of lists). Added by job w1b, 1 Dec 2026 (production/lane/writing/stage1/drafts-w1b/CONDITION-FIELD.md)."
+}

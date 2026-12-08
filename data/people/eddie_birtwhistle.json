@@ -1,0 +1,89 @@
+{
+ "id": "eddie_birtwhistle",
+ "cast_id": null,
+ "called": "the porter",
+ "name": "Eddie Birtwhistle",
+ "age": 46,
+ "sex": "m",
+ "role": "The fish-dock porter who signs for Brenda's boxes and takes them under her name",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.72,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "woolly",
+   "#2a2a30"
+  ],
+  "top": [
+   "smock",
+   "#3a6a8a",
+   "#e8e8e8"
+  ],
+  "bot": [
+   "waders",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.8,
+  "mouth": 0.5,
+  "law": 0.1,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "anyone",
+ "temper_why": "fish-dock porter who takes a cut (CAST)",
+ "home": "d_nr_4",
+ "sched": [
+  [
+   0.0,
+   "d_nr_4",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   4.75,
+   "fish_dock",
+   "by bike: the boxes",
+   "mon-sat"
+  ],
+  [
+   11.0,
+   "caff",
+   "by bike: his dinner",
+   "mon-sat"
+  ],
+  [
+   13.5,
+   "d_nr_4",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_4",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Eddie Birtwhistle, 46, porter on the fish dock. Signs for boxes, and lately signs for some twice.",
+  "speak": "Wheedling, 'more than my job's worth'.",
+  "life": "4 North Road.",
+  "rivals": "Pays Dougie Saltmarsh the porters' cut."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: side story 8 (the porter); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes",
+ "fight_kind": "wiry"
+}

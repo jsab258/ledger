@@ -1,0 +1,511 @@
+{
+ "file": "lines/own-julie_kettlewell.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/julie_kettlewell.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Julie Kettlewell's own street lines: once a day each (3.6.3). 30 needed, 32 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "julie_kettlewell.own.to_write",
+   "who": "julie_kettlewell",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/julie_kettlewell.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "julie_kettlewell.s1.greeting_stranger.01",
+   "who": "julie_kettlewell",
+   "situation": "greeting.stranger",
+   "text": "Whatever you're selling, I've a drawer full and no money.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger at her step"
+  },
+  {
+   "id": "julie_kettlewell.s1.greeting_owner.01",
+   "who": "julie_kettlewell",
+   "situation": "greeting.owner",
+   "text": "If it's the nine, you said Friday. Ron Kirby heard you.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "drive"
+   },
+   "for": "Frank comes near on Tuesday or Wednesday after F1, where he told her the nine would keep till Friday",
+   "when": {
+    "from_day": "tue",
+    "until_day": "wed",
+    "path": [
+     "f1_driven"
+    ]
+   }
+  },
+  {
+   "id": "julie_kettlewell.s1.greeting_regard_afraid.01",
+   "who": "julie_kettlewell",
+   "situation": "greeting.regard.afraid",
+   "text": "That's near enough. I've good hearing.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of Frank; on her own step"
+  },
+  {
+   "id": "julie_kettlewell.s1.greeting_regard_angry.01",
+   "who": "julie_kettlewell",
+   "situation": "greeting.regard.angry",
+   "text": "I walked for that boat. Your car sat warm the whole time.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "he let her call go on the first morning (F1 not driven); D09's opening",
+   "when": {
+    "path": [
+     "f1_walked"
+    ]
+   }
+  },
+  {
+   "id": "julie_kettlewell.s1.greeting_regard_angry.02",
+   "who": "julie_kettlewell",
+   "situation": "greeting.regard.angry",
+   "text": "Come for the bus fare and all?",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ],
+    "deed": "threat"
+   },
+   "for": "after he took what was in her purse for the nine",
+   "when": {
+    "path": [
+     "julie_purse_taken"
+    ]
+   }
+  },
+  {
+   "id": "julie_kettlewell.s1.greeting_regard_appearance.01",
+   "who": "julie_kettlewell",
+   "situation": "greeting.regard.appearance",
+   "text": "That suit wants pressing. I'd do it for nowt, to keep my hand in.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank in the black funeral suit"
+  },
+  {
+   "id": "julie_kettlewell.s1.greeting_regard_neutral.01",
+   "who": "julie_kettlewell",
+   "situation": "greeting.regard.neutral",
+   "text": "Still here. Still skint. Still not asking.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "an ordinary day"
+  },
+  {
+   "id": "julie_kettlewell.s1.everyday.01",
+   "who": "julie_kettlewell",
+   "situation": "everyday",
+   "text": "They're emptying the Hook a building at a time. I was in one.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "work and the street; her card's saying"
+  },
+  {
+   "id": "julie_kettlewell.s1.everyday.02",
+   "who": "julie_kettlewell",
+   "situation": "everyday",
+   "text": "Poll tax, rent, the electric. Everybody wants me. Nobody's hiring me.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "prices, October 1990"
+  },
+  {
+   "id": "julie_kettlewell.s1.at_work.01",
+   "who": "julie_kettlewell",
+   "situation": "at_work",
+   "text": "Driver wanted, clean licence. I've that. Own van. I've not that.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "to herself, reading the cards in the newsagent's window"
+  },
+  {
+   "id": "julie_kettlewell.s1.in_rain.01",
+   "who": "julie_kettlewell",
+   "situation": "in_rain",
+   "text": "I'm nithered. Stood here like washing nobody's fetched in.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "rain, on a step or at the kiosk"
+  },
+  {
+   "id": "julie_kettlewell.s1.bumped.01",
+   "who": "julie_kettlewell",
+   "situation": "bumped",
+   "text": "Watch the coat. It's to see me through to spring.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into her"
+  },
+  {
+   "id": "julie_kettlewell.s1.after_deed.01",
+   "who": "julie_kettlewell",
+   "situation": "after_deed",
+   "text": "I made my ten o'clock. First time anything from Mickey's was early.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "drive"
+   },
+   "for": "after F1, where she caught the 9.20 boat",
+   "when": {
+    "path": [
+     "f1_driven"
+    ]
+   }
+  },
+  {
+   "id": "julie_kettlewell.s1.after_deed.02",
+   "who": "julie_kettlewell",
+   "situation": "after_deed",
+   "text": "Fists, I hear. Mickey never hit anybody. He just stopped their cars.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "fight"
+   },
+   "for": "after a fight of Frank's she has heard of"
+  },
+  {
+   "id": "julie_kettlewell.s1.after_deed.03",
+   "who": "julie_kettlewell",
+   "situation": "after_deed",
+   "text": "Rent man looked at you and said nowt. I'd pay to see that again.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "minding"
+   },
+   "for": "after Frank stood at her door when the rent man came (Wednesday at six)",
+   "when": {
+    "from_day": "wed",
+    "path": [
+     "julie_door_frank"
+    ]
+   }
+  },
+  {
+   "id": "julie_kettlewell.s1.crime_face.01",
+   "who": "julie_kettlewell",
+   "situation": "crime_face",
+   "text": "Skint, I am. Blind, I'm not. I saw that.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "she sees a deed of Frank's and knows the face"
+  },
+  {
+   "id": "julie_kettlewell.s1.crime_noise.01",
+   "who": "julie_kettlewell",
+   "situation": "crime_noise",
+   "text": "Whoever that is, tell them I've nowt worth breaking in for.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed heard from the rows, not seen"
+  },
+  {
+   "id": "julie_kettlewell.s1.ask.01",
+   "who": "julie_kettlewell",
+   "situation": "ask",
+   "text": "Rent man's at six. He brings a friend. I've nobody to bring.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning",
+     "afternoon"
+    ]
+   },
+   "for": "her way of asking him to stand at her door (the minding job)"
+  },
+  {
+   "id": "julie_kettlewell.s1.ask.02",
+   "who": "julie_kettlewell",
+   "situation": "ask",
+   "text": "Not tick. A car when I ring. I'll have the fare in my hand.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "she wants her cars back; Mickey stopped them in August"
+  },
+  {
+   "id": "julie_kettlewell.s1.refuse.01",
+   "who": "julie_kettlewell",
+   "situation": "refuse",
+   "text": "No. Skint's not the same as for sale.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "turning Frank down"
+  },
+  {
+   "id": "julie_kettlewell.s1.gossip.01",
+   "who": "julie_kettlewell",
+   "situation": "gossip",
+   "text": "They kept our last weeks' money back. Doreen Harland saw them packets made up.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about the laundry (D09); the packets held at second hand, from Doreen"
+  },
+  {
+   "id": "julie_kettlewell.s1.gossip.02",
+   "who": "julie_kettlewell",
+   "situation": "gossip",
+   "text": "Agar's office did the laundry's paperwork. Nobody got what they were owed. Somebody did.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Agar's firm and the laundry; her own reading of it"
+  },
+  {
+   "id": "julie_kettlewell.s1.farewell.01",
+   "who": "julie_kettlewell",
+   "situation": "farewell",
+   "text": "If you hear of owt, I'm the blue step.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; 9 Chapel Lane"
+  },
+  {
+   "id": "julie_kettlewell.s1.farewell.02",
+   "who": "julie_kettlewell",
+   "situation": "farewell",
+   "text": "Go on. I've a window full of cards to read.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; the job cards at the newsagent's"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.01",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "It's nine pound. I've known the number since August. Knowing's all I can do about it.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 1 of 8: asked for it the first time"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.02",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "That's {amount}. Count it. I did, three times. It didn't grow.",
+   "once": "day",
+   "words": 11,
+   "tokens": [
+    "amount"
+   ],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 2 of 8: pays part, in small coin; template, {amount} is what her purse held"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.03",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "Nine pound, every penny. And if anybody asks, I paid it. I wasn't let off.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 3 of 8: pays in full"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.04",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "Two pound a Friday. Four Fridays and the odd pound after. I'll not miss one.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 4 of 8: asks for time with a sum and a day"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.05",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "There's a queue for what I've not got. The rent man's ahead of you.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 5 of 8: refuses"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.06",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "I can't pay it. I can drive it off. Days, nights, anything you've got with wheels on.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 6 of 8: offers her driving instead of money"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.07",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "My nine's struck through, I'm told. I'd sooner have paid. Don't go telling it as a kindness.",
+   "once": "day",
+   "words": 17,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "debt 7 of 8: she has heard her line was struck through"
+  },
+  {
+   "id": "julie_kettlewell.s1.debt.08",
+   "who": "julie_kettlewell",
+   "situation": "debt",
+   "text": "Do what you like. You can't frighten money into a purse. I've tried.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-julie_kettlewell.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "threat"
+   },
+   "for": "debt 8 of 8: after a hard look or a shove"
+  }
+ ]
+}

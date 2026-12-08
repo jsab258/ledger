@@ -1,0 +1,82 @@
+{
+ "id": "vince_lazenby",
+ "cast_id": null,
+ "called": "the snooker man",
+ "name": "Vince Lazenby",
+ "age": 49,
+ "sex": "m",
+ "role": "Keeps the snooker hall on the quay",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.76,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "slicked",
+   "#2a2a2a"
+  ],
+  "top": [
+   "waistcoat",
+   "#2a2a2a",
+   "#e8e4dc"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.6,
+  "mouth": 0.4,
+  "law": 0.1,
+  "grudge": 0.5
+ },
+ "regard": 0.3,
+ "keepsQuiet": "anyone",
+ "temper_why": "keeps the snooker hall on the quay (card)",
+ "home": "d_nr_13",
+ "sched": [
+  [
+   0.0,
+   "d_nr_13",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   10.75,
+   "snooker_hall",
+   "by bike: opening up",
+   "mon-sat"
+  ],
+  [
+   22.75,
+   "d_nr_13",
+   "by bike: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_13",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Vince Lazenby, 49, keeps the snooker hall. Danny holds court at his back table; he lets him.",
+  "speak": "Laconic, 'table four's free'.",
+  "life": "13 North Road.",
+  "rivals": "Rents tables to all three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: places.json snooker_hall (unnamed keeper); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

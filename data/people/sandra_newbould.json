@@ -1,0 +1,87 @@
+{
+ "id": "sandra_newbould",
+ "cast_id": null,
+ "called": "Sandra",
+ "name": "Sandra Newbould",
+ "age": 34,
+ "sex": "f",
+ "role": "A night nurse at the Infirmary from Chapel Lane",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.64,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "ponytail",
+   "#5a3a20"
+  ],
+  "top": [
+   "coat",
+   "#2a3a5a",
+   "#e0e0e8"
+  ],
+  "bot": [
+   "skirt",
+   "#2a3a5a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.1,
+  "mouth": 0.4,
+  "law": 0.7,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "night nurse (card)",
+ "home": "d_cl_19",
+ "sched": [
+  [
+   0.0,
+   "infirmary",
+   "the night shift",
+   "mon-fri"
+  ],
+  [
+   7.5,
+   "d_cl_19",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   20.5,
+   "d_cl_19",
+   "waiting for a car",
+   "mon-fri"
+  ],
+  [
+   21.0,
+   "infirmary",
+   "the night shift",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_cl_19",
+   "asleep",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "night_shift",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Sandra Newbould, 34, nights on casualty. Has stitched half the Hook and recognises the other half.",
+  "speak": "Brisk, tired, unshockable.",
+  "life": "A night nurse at the Infirmary from Chapel Lane",
+  "rivals": "None of the three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 3.4.1 (40 fare people); 2.14; 2.5.3"
+}

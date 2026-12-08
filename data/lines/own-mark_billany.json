@@ -1,0 +1,390 @@
+{
+ "file": "lines/own-mark_billany.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/mark_billany.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Mark Billany's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "mark_billany.own.to_write",
+   "who": "mark_billany",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/mark_billany.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "mark_billany.s1.greeting_stranger.01",
+   "who": "mark_billany",
+   "situation": "greeting.stranger",
+   "text": "Whose are you, then?",
+   "once": "day",
+   "words": 4,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger at the gate or on the ferry rank"
+  },
+  {
+   "id": "mark_billany.s1.greeting_owner.01",
+   "who": "mark_billany",
+   "situation": "greeting.owner",
+   "text": "Mickey's, then. I'd heard a suit. Nobody said black.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting once he knows who he is"
+  },
+  {
+   "id": "mark_billany.s1.greeting_owner.02",
+   "who": "mark_billany",
+   "situation": "greeting.owner",
+   "text": "So you're what Mickey left. She'll want to know what you're like.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "on the ferry rank"
+  },
+  {
+   "id": "mark_billany.s1.greeting_regard_neutral.01",
+   "who": "mark_billany",
+   "situation": "greeting.regard.neutral",
+   "text": "Afternoon. Nothing owing, nothing said.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ],
+    "time": [
+     "afternoon"
+    ]
+   },
+   "for": "on the ferry rank"
+  },
+  {
+   "id": "mark_billany.s1.greeting_regard_afraid.01",
+   "who": "mark_billany",
+   "situation": "greeting.regard.afraid",
+   "text": "All right. I'm stood where I'm paid to stand.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "after he has been hit or faced down"
+  },
+  {
+   "id": "mark_billany.s1.greeting_regard_angry.01",
+   "who": "mark_billany",
+   "situation": "greeting.regard.angry",
+   "text": "I'll not say it to you. I'll say it to her.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "holding a grudge"
+  },
+  {
+   "id": "mark_billany.s1.greeting_regard_appearance.01",
+   "who": "mark_billany",
+   "situation": "greeting.regard.appearance",
+   "text": "Mickey's coat. He told her no in that for thirty year. Politely.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is in Mickey's coat"
+  },
+  {
+   "id": "mark_billany.s1.everyday.01",
+   "who": "mark_billany",
+   "situation": "everyday",
+   "text": "Fourteen stood the pen this morning. I count them. Something to count.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the dock gate; the call at six"
+  },
+  {
+   "id": "mark_billany.s1.everyday.02",
+   "who": "mark_billany",
+   "situation": "everyday",
+   "text": "Dinner's two fifty at Rinaldi's. I've never been asked for it.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "prices; his dinner at the caff"
+  },
+  {
+   "id": "mark_billany.s1.at_work.01",
+   "who": "mark_billany",
+   "situation": "at_work",
+   "text": "Fiver off the blue one. That's us straight till Monday.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, taking the week's tax off a cab"
+  },
+  {
+   "id": "mark_billany.s1.at_work.02",
+   "who": "mark_billany",
+   "situation": "at_work",
+   "text": "Two paid, one owing, and Mickey's, which I'm told doesn't count.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, counting the rank"
+  },
+  {
+   "id": "mark_billany.s1.in_rain.01",
+   "who": "mark_billany",
+   "situation": "in_rain",
+   "text": "Rain. Only thing here I've not been told to charge for.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "raining on the rank or at the gate"
+  },
+  {
+   "id": "mark_billany.s1.bumped.01",
+   "who": "mark_billany",
+   "situation": "bumped",
+   "text": "Now you've walked into the one man here who'd mention it.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he walks into him"
+  },
+  {
+   "id": "mark_billany.s1.after_deed.01",
+   "who": "mark_billany",
+   "situation": "after_deed",
+   "text": "Heard you've been collecting. That's my trade. I like watching a beginner.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "deed": "payment"
+   },
+   "for": "a debt collected"
+  },
+  {
+   "id": "mark_billany.s1.after_deed.02",
+   "who": "mark_billany",
+   "situation": "after_deed",
+   "text": "They say you can use your hands. Good. So can the gate.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "fight"
+   },
+   "for": "a fight he was told of"
+  },
+  {
+   "id": "mark_billany.s1.crime_face.01",
+   "who": "mark_billany",
+   "situation": "crime_face",
+   "text": "That's seen. She'll have it by five.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed seen; he reports at the net store at five"
+  },
+  {
+   "id": "mark_billany.s1.crime_noise.01",
+   "who": "mark_billany",
+   "situation": "crime_noise",
+   "text": "Not my side of the gate, that. Not my money either.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise heard from the gate or the rank"
+  },
+  {
+   "id": "mark_billany.s1.ask.01",
+   "who": "mark_billany",
+   "situation": "ask",
+   "text": "Five pound a car a week, this rank. I've not seen yours to ask.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "time": [
+     "afternoon"
+    ]
+   },
+   "for": "the Widow's tax on the ferry rank"
+  },
+  {
+   "id": "mark_billany.s1.refuse.01",
+   "who": "mark_billany",
+   "situation": "refuse",
+   "text": "Favours get written down, with her. Ask anybody she's done one.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked for a favour"
+  },
+  {
+   "id": "mark_billany.s1.refuse.02",
+   "who": "mark_billany",
+   "situation": "refuse",
+   "text": "Mrs Jensen's not in to you. Nor anybody. That's what I'm for.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked to see the Widow"
+  },
+  {
+   "id": "mark_billany.s1.gossip.01",
+   "who": "mark_billany",
+   "situation": "gossip",
+   "text": "Your day driver eats where we eat. Friendly feller.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "holds: Kevin at the caff with the Widow's men"
+  },
+  {
+   "id": "mark_billany.s1.gossip.02",
+   "who": "mark_billany",
+   "situation": "gossip",
+   "text": "Ron Kirby stood our pen before he stood your door. He'll not have said.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "holds: Ron and the dock gate"
+  },
+  {
+   "id": "mark_billany.s1.farewell.01",
+   "who": "mark_billany",
+   "situation": "farewell",
+   "text": "I'll know your cars when I see them. Go on.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "a talk ends"
+  },
+  {
+   "id": "mark_billany.s1.farewell.02",
+   "who": "mark_billany",
+   "situation": "farewell",
+   "text": "Mind where you stand on this quay. It's all somebody's.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-mark_billany.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
+  }
+ ]
+}

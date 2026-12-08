@@ -1,0 +1,744 @@
+{
+ "file": "lines/own-lee_drewery.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/lee_drewery.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Lee Drewery's own street lines: once a day each (3.6.3). 60 needed, 47 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "lee_drewery.own.to_write",
+   "who": "lee_drewery",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 24 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/lee_drewery.json); stage 1's 36 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (60 for the twelve most seen)",
+   "words": 44
+  },
+  {
+   "id": "lee_drewery.s1.greeting_stranger.01",
+   "who": "lee_drewery",
+   "situation": "greeting.stranger",
+   "text": "If you're hiring, I'm Lee. If you're not, I'm busy.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger on the quay or the fish dock"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_stranger.02",
+   "who": "lee_drewery",
+   "situation": "greeting.stranger",
+   "text": "Mind your shoes. That's not rain you're stood in.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger at the fish dock, among the boxes and the ice"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_owner.01",
+   "who": "lee_drewery",
+   "situation": "greeting.owner",
+   "text": "Lee Drewery. Fifteen pound, in your book. Saves you looking.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "first meeting once he knows the owner; his 15 pounds still on the book"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_owner.02",
+   "who": "lee_drewery",
+   "situation": "greeting.owner",
+   "text": "That's your bollard I sit on. Mickey never charged.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "at Mickey's rank at dinner time, sat on the bollard"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_regard_afraid.01",
+   "who": "lee_drewery",
+   "situation": "greeting.regard.afraid",
+   "text": "I'll shift off the bollard. Have it. It's warm.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of Frank; sat on a bollard at the rank or the quay's edge"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_regard_afraid.02",
+   "who": "lee_drewery",
+   "situation": "greeting.regard.afraid",
+   "text": "I've seen your hands. I don't need telling twice.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of Frank after blows he saw or took"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_regard_angry.01",
+   "who": "lee_drewery",
+   "situation": "greeting.regard.angry",
+   "text": "Quay's long enough for two. Use the other end.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with Frank"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_regard_angry.02",
+   "who": "lee_drewery",
+   "situation": "greeting.regard.angry",
+   "text": "Come to see how it's mending? Have a good look.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ],
+    "deed": "fight"
+   },
+   "for": "the day after Frank put him down; his marks showing",
+   "when": {
+    "path": [
+     "fight_lee"
+    ]
+   }
+  },
+  {
+   "id": "lee_drewery.s1.greeting_regard_appearance.01",
+   "who": "lee_drewery",
+   "situation": "greeting.regard.appearance",
+   "text": "That suit. Who's died? Oh. Aye. Sorry.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "Frank in the black funeral suit"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_regard_appearance.02",
+   "who": "lee_drewery",
+   "situation": "greeting.regard.appearance",
+   "text": "Wetter than the fish. And they're used to it.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "Frank soaked"
+  },
+  {
+   "id": "lee_drewery.s1.greeting_regard_neutral.01",
+   "who": "lee_drewery",
+   "situation": "greeting.regard.neutral",
+   "text": "Not picked this morning. How's yours going?",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ],
+    "time": [
+     "morning",
+     "afternoon"
+    ]
+   },
+   "for": "an ordinary day he was not picked"
+  },
+  {
+   "id": "lee_drewery.s1.everyday.01",
+   "who": "lee_drewery",
+   "situation": "everyday",
+   "text": "Timber ship's still on the wall. Gulls have stopped looking.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the timber ship held at the wall (game weeks 1 to 4)",
+   "when": {
+    "until_week": 4
+   }
+  },
+  {
+   "id": "lee_drewery.s1.everyday.02",
+   "who": "lee_drewery",
+   "situation": "everyday",
+   "text": "Dad was a docker till eighty-nine. I'm whatever's wanted at six.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "work, said flat; his card's father"
+  },
+  {
+   "id": "lee_drewery.s1.everyday.03",
+   "who": "lee_drewery",
+   "situation": "everyday",
+   "text": "Fish and chips if I'm picked. Chips if I'm not.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "prices and his day"
+  },
+  {
+   "id": "lee_drewery.s1.at_work.01",
+   "who": "lee_drewery",
+   "situation": "at_work",
+   "text": "Haddock's dear, Brenda says. Not at this end of it.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, shifting fish boxes"
+  },
+  {
+   "id": "lee_drewery.s1.at_work.02",
+   "who": "lee_drewery",
+   "situation": "at_work",
+   "text": "Stand straight. Look keen. Not too keen.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning"
+    ]
+   },
+   "for": "to himself, waiting to be picked at six"
+  },
+  {
+   "id": "lee_drewery.s1.in_rain.01",
+   "who": "lee_drewery",
+   "situation": "in_rain",
+   "text": "Soaked by seven, not picked. Could've been dry and not picked.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "morning",
+     "afternoon"
+    ],
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "rain on a day he was not picked"
+  },
+  {
+   "id": "lee_drewery.s1.in_rain.02",
+   "who": "lee_drewery",
+   "situation": "in_rain",
+   "text": "Boxes weigh double wet. Pay doesn't.",
+   "once": "day",
+   "words": 6,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "rain at the fish dock"
+  },
+  {
+   "id": "lee_drewery.s1.bumped.01",
+   "who": "lee_drewery",
+   "situation": "bumped",
+   "text": "You walk like a foreman. Straight through.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into him"
+  },
+  {
+   "id": "lee_drewery.s1.bumped.02",
+   "who": "lee_drewery",
+   "situation": "bumped",
+   "text": "Careful. I bruise, and I'm on show at six.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "Frank walks into him; he is looked over at six each morning"
+  },
+  {
+   "id": "lee_drewery.s1.after_deed.01",
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "Backwards down the tenfoot. I can't get my bike down it forwards.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "drive"
+   },
+   "for": "the day of F1 (car two reversed down the tenfoot), held from the street's telling",
+   "when": {
+    "until_day": "mon",
+    "path": [
+     "f1_driven"
+    ]
+   }
+  },
+  {
+   "id": "lee_drewery.s1.after_deed.02",
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "Saw that from the bollard. So did Ron. Ron said nowt. That's worse.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "shove"
+   },
+   "for": "a shove or blows on Mickey's rank that he watched from the bollard"
+  },
+  {
+   "id": "lee_drewery.s1.after_deed.03",
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "You counted forty-one doors. The one that counts is a gate.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "boast"
+   },
+   "for": "Frank's speech on the rank (forty-one doors), come round to him from Darren; he means the dock gate",
+   "when": {
+    "story": [
+     "want_speech_said"
+    ]
+   }
+  },
+  {
+   "id": "lee_drewery.s1.after_deed.04",
+   "who": "lee_drewery",
+   "situation": "after_deed",
+   "text": "You let a debt go. I'm not asking for mine.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "Frank struck out another debtor's line; his own 15 pounds still stands"
+  },
+  {
+   "id": "lee_drewery.s1.crime_face.01",
+   "who": "lee_drewery",
+   "situation": "crime_face",
+   "text": "I know you. Mickey's. I'll not shout it, nor forget it.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "he sees a deed of Frank's and knows the face"
+  },
+  {
+   "id": "lee_drewery.s1.crime_noise.01",
+   "who": "lee_drewery",
+   "situation": "crime_noise",
+   "text": "That wasn't a box going over. Boxes don't shout.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed heard from the fish dock or the quay, not seen"
+  },
+  {
+   "id": "lee_drewery.s1.ask.01",
+   "who": "lee_drewery",
+   "situation": "ask",
+   "text": "Any work going, I'll do it. Carry, sweep, mind a door. I can stand.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "he wants work (his card: he stands at six hoping to be picked)"
+  },
+  {
+   "id": "lee_drewery.s1.ask.02",
+   "who": "lee_drewery",
+   "situation": "ask",
+   "text": "Your cars want washing. Fifty pence each. I bring my own bucket.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "he wants any paid job off the office"
+  },
+  {
+   "id": "lee_drewery.s1.refuse.01",
+   "who": "lee_drewery",
+   "situation": "refuse",
+   "text": "No. I'm seen doing that, I'm not picked. Simple.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "turning down a job or a favour the quay would see"
+  },
+  {
+   "id": "lee_drewery.s1.refuse.02",
+   "who": "lee_drewery",
+   "situation": "refuse",
+   "text": "Ask Ron. If Ron says do it, I'll think about it.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "turning Frank down; careful with Ron"
+  },
+  {
+   "id": "lee_drewery.s1.gossip.01",
+   "who": "lee_drewery",
+   "situation": "gossip",
+   "text": "Three weeks Ron sat in that car with the engine going. Nobody laughed. Not at Ron.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Ron Kirby and car two since Mickey died; seen himself"
+  },
+  {
+   "id": "lee_drewery.s1.gossip.02",
+   "who": "lee_drewery",
+   "situation": "gossip",
+   "text": "Morning after the fire they had me shifting boxes out of No. 3. Nobody said why No. 3.",
+   "once": "day",
+   "words": 18,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "likes"
+    ]
+   },
+   "for": "his piece of the warehouse fire, first hand; only once Frank has been straight with him"
+  },
+  {
+   "id": "lee_drewery.s1.gossip.03",
+   "who": "lee_drewery",
+   "situation": "gossip",
+   "text": "Rita prices everything. Sit on her step long enough, she prices you.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "about Rita Welburn; he sits on her step after closing"
+  },
+  {
+   "id": "lee_drewery.s1.farewell.01",
+   "who": "lee_drewery",
+   "situation": "farewell",
+   "text": "You know where I sit.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends; he does not hide from the office"
+  },
+  {
+   "id": "lee_drewery.s1.farewell.02",
+   "who": "lee_drewery",
+   "situation": "farewell",
+   "text": "Six comes early. I'll be there either way.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "time": [
+     "evening",
+     "night"
+    ]
+   },
+   "for": "a talk ends late in the day"
+  },
+  {
+   "id": "lee_drewery.s1.farewell.03",
+   "who": "lee_drewery",
+   "situation": "farewell",
+   "text": "Owt wants lifting, shout.",
+   "once": "day",
+   "words": 4,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends civilly"
+  },
+  {
+   "id": "lee_drewery.s1.debt.01",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "It's fifteen. I've never said it wasn't, and I've never crossed the road.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 1 of 8: asked for it the first time"
+  },
+  {
+   "id": "lee_drewery.s1.debt.02",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "There's {amount}. That's my pocket emptied. You've my word for the rest.",
+   "once": "day",
+   "words": 12,
+   "tokens": [
+    "amount"
+   ],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 2 of 8: pays part; template, {amount} is what his pocket held"
+  },
+  {
+   "id": "lee_drewery.s1.debt.03",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Fifteen. All there. Now strike it through where I can watch.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 3 of 8: pays in full"
+  },
+  {
+   "id": "lee_drewery.s1.debt.04",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Five tonight. Five each Friday till it's done. Two Fridays. You'll not have to come looking.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 4 of 8: time with a sum and a day; the talk way's terms"
+  },
+  {
+   "id": "lee_drewery.s1.debt.05",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "It's not there to give. I'm not running. What's left is up to you.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 5 of 8: refuses"
+  },
+  {
+   "id": "lee_drewery.s1.debt.06",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Let me work it off. Three days' lifting, your hours. You keep the wage.",
+   "once": "day",
+   "words": 14,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "debt 6 of 8: offers work instead of money"
+  },
+  {
+   "id": "lee_drewery.s1.debt.07",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Mine's struck through, they say. I stood for that fifteen. Now I owe you and can't count it.",
+   "once": "day",
+   "words": 18,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "mercy"
+   },
+   "for": "debt 7 of 8: he has heard his line was struck through"
+  },
+  {
+   "id": "lee_drewery.s1.debt.08",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "I get looked over at six every morning by harder than you. I'm still stood here.",
+   "once": "day",
+   "words": 16,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "threat"
+   },
+   "for": "debt 8 of 8: after a hard look or a shove; the force way, he stands"
+  },
+  {
+   "id": "lee_drewery.s1.debt.09",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "Face'll mend by Friday. What the quay saw you do won't.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "fight"
+   },
+   "for": "the force way, next day: he stood and was hurt"
+  },
+  {
+   "id": "lee_drewery.s1.debt.10",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "You've said it once. Here's your money. Now there's no call to say it twice.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "threat"
+   },
+   "for": "the cunning way: a fact he would not want told (his word carried to Stathers for the Widow, or the easier money Cammack's lads offered him), put to him quietly; he pays"
+  },
+  {
+   "id": "lee_drewery.s1.debt.11",
+   "who": "lee_drewery",
+   "situation": "debt",
+   "text": "You've been paid. So who told you? I'd like to thank him.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-lee_drewery.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "threat"
+   },
+   "for": "the cunning way, next day: cold, and asks who told"
+  }
+ ]
+}

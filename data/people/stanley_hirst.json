@@ -1,0 +1,83 @@
+{
+ "id": "stanley_hirst",
+ "cast_id": "ines",
+ "called": "Mr Hirst",
+ "name": "Stanley Hirst",
+ "age": 63,
+ "sex": "m",
+ "role": "Rita's appraiser; a loupe in his waistcoat",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.7,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "balding",
+   "#b0aaa0"
+  ],
+  "top": [
+   "waistcoat",
+   "#4a4038",
+   "#e8e0d0"
+  ],
+  "bot": [
+   "trousers",
+   "#3a3630"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.6,
+  "mouth": 0.2,
+  "law": 0.2,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "Rita's appraiser (card)",
+ "home": "d_nr_35",
+ "sched": [
+  [
+   0.0,
+   "d_nr_35",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   9.0,
+   "ritas",
+   "by bike: the appraising",
+   "mon-sat"
+  ],
+  [
+   17.25,
+   "d_nr_35",
+   "by bike: home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_35",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "lines/own-stanley_hirst.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Stanley Hirst, 63, appraises for Rita. Thirty years a jeweller's man in town before that.",
+  "speak": "Dry, exact, prices aloud.",
+  "life": "35 North Road.",
+  "rivals": "Knows what Danny's lads bring in and what it is worth."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "hook-cast.json ines (unnamed; named here); 2.14; 2.5.3; 3.2.3"
+}

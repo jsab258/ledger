@@ -1,0 +1,374 @@
+{
+ "file": "label-table.json",
+ "version": "2026-12-07",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "production/lane/blueprint/BLUEPRINT-12-general-rules.md G26 (the system pass line: rows L01 to L21; L06 widened by item 10b, 1 Dec 2026)",
+  "production/lane/blueprint/foundation/FOUNDATION.md B.3 (the label table is data; the bought and the faked rows; rules 3, 5 and 6)",
+  "production/lane/blueprint/questions/measure-followup-2026-12/OWED-DATA.md (H-E07)"
+ ],
+ "rule": "Each row is a condition on the deed's own fields and the labels it adds on the five words (feared, trusted, quiet, cruel, generous). Every row that applies sums, held at minus 2 to plus 2 a word; written once by the deed writer when the deed is written, never by hand per deed; read for deeds whose actor as held is Frank or Frank's man on his business (FOUNDATION B.3 rule 1) and, for regard, by G07. A mark's for names who takes it; every holder means each holder of the deed. All values are balance figures for temper_sim.",
+ "plateau": "Kindness plateaus (G27): positive trusted and generous marks one holder holds from the same row (L07 to L09, L15, L16, L21) within four game weeks count as one mark, the heaviest (FOUNDATION B.3 rule 3).",
+ "stages": "Stage 1: first-hand rows L01 to L08, L14, L15 (L06's widened mark with them); stage 2: told marks; stage 3: L18 to L21 (G26's stage line).",
+ "rows": [
+  {
+   "id": "L01",
+   "marks": [
+    {
+     "when": "force used (a blow, a killing, a fire on a person)",
+     "for": "every holder",
+     "labels": {
+      "feared": 2
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L02",
+   "marks": [
+    {
+     "when": "a weapon shown",
+     "for": "every holder",
+     "labels": {
+      "feared": 2
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L03",
+   "marks": [
+    {
+     "when": "harm beyond need (GV-06: a downed or yielded man struck)",
+     "for": "every holder",
+     "labels": {
+      "cruel": 2
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L04",
+   "marks": [
+    {
+     "when": "a threat in words",
+     "for": "every holder",
+     "labels": {
+      "feared": 1
+     }
+    },
+    {
+     "when": "a held deed of kind shadowing (1.1.6's chaos rerun line)",
+     "for": "the man watched only",
+     "labels": {
+      "feared": 1
+     },
+     "note": "reads as L04 (C5-15)"
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L05",
+   "marks": [
+    {
+     "when": "refusing a fight, running from one, or silence to a rival's visit, in front of watchers",
+     "for": "every holder",
+     "labels": {
+      "feared": -1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L06",
+   "marks": [
+    {
+     "when": "a threat whose due passes with nothing done (R17's missed deed)",
+     "for": "every holder",
+     "labels": {
+      "feared": -1
+     }
+    },
+    {
+     "when": "a collection Frank's side must make and does not make (FOUNDATION B.8's whose-act line: the debtor holds a did-not-come deed)",
+     "for": "that debtor alone",
+     "labels": {
+      "feared": -1
+     },
+     "limit": "once an obligation row, until the next call is made",
+     "first_value": true,
+     "src": "H-E07; BLUEPRINT-12 G26 follow-up (item 10b, 1 Dec 2026); FOUNDATION B.8 (whose act is expected)"
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L07",
+   "marks": [
+    {
+     "when": "a promise kept",
+     "for": "every holder",
+     "labels": {
+      "trusted": 1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L08",
+   "marks": [
+    {
+     "when": "a debt paid on the day",
+     "for": "every holder",
+     "labels": {
+      "trusted": 1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L09",
+   "marks": [
+    {
+     "when": "a confidence kept (written when the one who confided learns it held)",
+     "for": "every holder",
+     "labels": {
+      "trusted": 1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L10",
+   "marks": [
+    {
+     "when": "a lie found out (G03)",
+     "for": "every holder",
+     "labels": {
+      "trusted": -1
+     }
+    },
+    {
+     "when": "a lie found out (G03)",
+     "for": "a holder who was lied to",
+     "labels": {
+      "trusted": -2
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L11",
+   "marks": [
+    {
+     "when": "a promise broken",
+     "for": "every holder",
+     "labels": {
+      "trusted": -1
+     }
+    },
+    {
+     "when": "a promise broken",
+     "for": "the one it was made to",
+     "labels": {
+      "trusted": -2
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L12",
+   "marks": [
+    {
+     "when": "a man given up",
+     "for": "every holder",
+     "labels": {
+      "trusted": -2
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L13",
+   "marks": [
+    {
+     "when": "no fuss and no face seen (the actor named only later by a telling)",
+     "for": "every holder",
+     "labels": {
+      "quiet": 1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L14",
+   "marks": [
+    {
+     "when": "a public scene (three or more first-hand watchers not party to it, or a shout)",
+     "for": "every holder",
+     "labels": {
+      "quiet": -1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L15",
+   "marks": [
+    {
+     "when": "money, goods or help given with nothing asked, worth a day or more of the receiver's own money (2.5.2's measure of his money, read in days)",
+     "for": "every holder",
+     "labels": {
+      "generous": 2
+     },
+     "first_value": true
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L16",
+   "marks": [
+    {
+     "when": "a small kindness (a cigarette, a tea, a lift, a fish, any gift worth less than L15's line)",
+     "for": "every holder",
+     "labels": {
+      "generous": 1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L17",
+   "marks": [
+    {
+     "when": "mercy (a yielded man let go when he could have been hurt)",
+     "for": "every holder",
+     "labels": {
+      "cruel": -1
+     },
+     "first_value": true
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data)"
+  },
+  {
+   "id": "L18",
+   "marks": [
+    {
+     "when": "a bribe taken",
+     "for": "the bribed man",
+     "labels": {
+      "trusted": 1,
+      "generous": 1
+     }
+    },
+    {
+     "when": "a bribe taken",
+     "for": "a watcher of law 0.5 or more who sees it",
+     "labels": {
+      "trusted": -1,
+      "quiet": -1
+     }
+    }
+   ],
+   "src": "FOUNDATION B.3, data (the rows for the bought and the faked)"
+  },
+  {
+   "id": "L19",
+   "marks": [
+    {
+     "when": "a forgery (made only through a person, G13)",
+     "for": "the forger",
+     "labels": {
+      "trusted": 1,
+      "quiet": 1
+     }
+    },
+    {
+     "when": "a forgery (made only through a person, G13)",
+     "for": "anyone who later holds that it was forged",
+     "labels": {
+      "trusted": -2
+     }
+    }
+   ],
+   "src": "FOUNDATION B.3, data (the rows for the bought and the faked)"
+  },
+  {
+   "id": "L20",
+   "marks": [
+    {
+     "when": "a frame (a planted thing or a claimed deed against another man), while unfound",
+     "for": "every holder",
+     "labels": {}
+    },
+    {
+     "when": "a frame, once a holder learns Frank was behind it",
+     "for": "that holder",
+     "labels": {
+      "trusted": -2,
+      "cruel": 1
+     }
+    },
+    {
+     "when": "a frame, once a holder learns Frank was behind it, and the framed man was charged",
+     "for": "that holder",
+     "labels": {
+      "trusted": -2,
+      "cruel": 2
+     }
+    }
+   ],
+   "src": "FOUNDATION B.3, data (the rows for the bought and the faked)"
+  },
+  {
+   "id": "L21",
+   "marks": [
+    {
+     "when": "amends (B.3 rule 5): a payment back",
+     "for": "every holder",
+     "labels": {
+      "generous": 1
+     }
+    },
+    {
+     "when": "amends: an apology with something given",
+     "for": "every holder",
+     "labels": {
+      "trusted": 1
+     }
+    },
+    {
+     "when": "amends: a public act on his behalf",
+     "for": "every holder",
+     "labels": {
+      "generous": 1,
+      "trusted": 1
+     }
+    }
+   ],
+   "src": "BLUEPRINT-12 G26, system pass line (the label table's rows as data); FOUNDATION B.3 rule 5"
+  }
+ ],
+ "open_points": [
+  "This file did not exist before item 10b's owed rows (7 Dec 2026); it is made from G26's rows as written, with L06 widened (H-E07). schemas.json has no format for it yet.",
+  "G26's stage line names neither stage 1 nor stage 3 for L09 to L13, L16 and L17; read them as stage 2 unless the build plan says otherwise."
+ ]
+}

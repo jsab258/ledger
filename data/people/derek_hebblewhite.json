@@ -1,0 +1,85 @@
+{
+ "id": "derek_hebblewhite",
+ "cast_id": null,
+ "called": "Mr Hebblewhite",
+ "name": "Derek Hebblewhite",
+ "age": 49,
+ "sex": "m",
+ "role": "VAT officer, Customs and Excise; Act III's inspector; first met in week four as a fare who asks for a receipt",
+ "kind": "officer",
+ "voice": null,
+ "look": {
+  "h": 1.74,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "parted",
+   "#6a6058"
+  ],
+  "top": [
+   "raincoat",
+   "#8a8070",
+   "#3a3a40"
+  ],
+  "bot": [
+   "trousers",
+   "#3a3a40"
+  ],
+  "x": [
+   "glasses",
+   "briefcase"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.05,
+  "mouth": 0.2,
+  "law": 0.9,
+  "grudge": 0.4
+ },
+ "regard": 0.25,
+ "keepsQuiet": "nobody",
+ "temper_why": "polite, unhurried, never sits; the VAT man (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "up in town",
+   "mon-fri"
+  ],
+  [
+   9.0,
+   "mickeys",
+   "the inspection, week seven only (calendar: 26 to 30 Nov)",
+   "mon-fri"
+  ],
+  [
+   10.0,
+   "edge_north",
+   "up in town",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "edge_north",
+   "up in town",
+   "sat-sun"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Derek Hebblewhite, 49, VAT officer. Reads dents and receipts. Spells Nowak right.",
+  "speak": "Polite, unhurried, 'produce it, or ask for it in writing'.",
+  "life": "Up in town; at the counter on the inspection mornings.",
+  "rivals": "Customs and Excise wants books that match."
+ },
+ "can_die": true,
+ "invented": "proposed by the story frame",
+ "src": "STORY-FRAME 4 item 19, 5 Act III (proposed); 2.14; 2.5.3",
+ "fallback_role": "another VAT officer sent from town; the inspection runs on (STORY-FRAME 5 Act III never depends on one killable person)"
+}

@@ -1,0 +1,107 @@
+{
+ "id": "wes_akers",
+ "cast_id": null,
+ "called": "Wes",
+ "name": "Wes Akers",
+ "age": 26,
+ "sex": "m",
+ "role": "One of Danny's crew; the car radios in the empty warehouse",
+ "kind": "rival_man",
+ "voice": null,
+ "look": {
+  "h": 1.76,
+  "b": 0.4,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#2a2018"
+  ],
+  "top": [
+   "leather",
+   "#1a1a1e",
+   "#1a1a1e"
+  ],
+  "bot": [
+   "jeans",
+   "#2a3550"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.7,
+  "greed": 0.6,
+  "mouth": 0.3,
+  "law": 0.05,
+  "grudge": 0.5
+ },
+ "regard": 0.15,
+ "keepsQuiet": "anyone",
+ "temper_why": "Danny's man with the car radios (card)",
+ "home": "d_nr_32",
+ "sched": [
+  [
+   0.0,
+   "net_loft",
+   "the crates",
+   "mon-sat"
+  ],
+  [
+   2.5,
+   "d_nr_32",
+   "by car: asleep",
+   "mon-sat"
+  ],
+  [
+   13.0,
+   "cammack_base",
+   "the lock-ups",
+   "mon-sat"
+  ],
+  [
+   22.5,
+   "net_loft",
+   "the crates",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "net_loft",
+   "the crates",
+   "sun"
+  ],
+  [
+   2.5,
+   "d_nr_32",
+   "by car: asleep",
+   "sun"
+  ],
+  [
+   14.0,
+   "cammack_base",
+   "the lock-ups",
+   "sun"
+  ],
+  [
+   18.0,
+   "d_nr_32",
+   "home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "casual_worker",
+ "lines": {
+  "own": "lines/own-wes_akers.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Wes Akers, 26, Danny's crew. Keeps the car radios in the empty warehouse on the row.",
+  "speak": "Quiet, flat, carries a blade he never shows first.",
+  "life": "32 North Road.",
+  "rivals": "Danny's man."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: 2.10.2; side stories 23, 31; 2.14; 2.5.3",
+ "fallback_role": "his head's next man",
+ "fight_kind": "knife_man"
+}

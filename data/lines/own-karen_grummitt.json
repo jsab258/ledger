@@ -1,0 +1,376 @@
+{
+ "file": "lines/own-karen_grummitt.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/karen_grummitt.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Karen Grummitt's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "karen_grummitt.own.to_write",
+   "who": "karen_grummitt",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/karen_grummitt.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "karen_grummitt.s1.greeting_stranger.01",
+   "who": "karen_grummitt",
+   "situation": "greeting.stranger",
+   "text": "Single or return? Think about it. Most don't.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger at the ticket window"
+  },
+  {
+   "id": "karen_grummitt.s1.greeting_owner.01",
+   "who": "karen_grummitt",
+   "situation": "greeting.owner",
+   "text": "You came over on a single. I notice singles.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "at the ticket window, once she knows who he is"
+  },
+  {
+   "id": "karen_grummitt.s1.greeting_owner.02",
+   "who": "karen_grummitt",
+   "situation": "greeting.owner",
+   "text": "Your uncle came down every other night. Never bought a ticket.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "at the ticket window"
+  },
+  {
+   "id": "karen_grummitt.s1.greeting_regard_neutral.01",
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.neutral",
+   "text": "Same boats, same faces. You're the only new thing this week.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "at the ticket window, week one",
+   "when": {
+    "until_week": 1
+   }
+  },
+  {
+   "id": "karen_grummitt.s1.greeting_regard_afraid.01",
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.afraid",
+   "text": "Window's shutting. Come back when there's a queue.",
+   "once": "day",
+   "words": 8,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him; she wants people about"
+  },
+  {
+   "id": "karen_grummitt.s1.greeting_regard_angry.01",
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.angry",
+   "text": "Exact money or go without. I've no change for you.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with him"
+  },
+  {
+   "id": "karen_grummitt.s1.greeting_regard_appearance.01",
+   "who": "karen_grummitt",
+   "situation": "greeting.regard.appearance",
+   "text": "That's my ledge you're raining on. It was dry.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is wet"
+  },
+  {
+   "id": "karen_grummitt.s1.everyday.01",
+   "who": "karen_grummitt",
+   "situation": "everyday",
+   "text": "I've sold more ways out than anybody. Still sat here.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "her work; the Hook"
+  },
+  {
+   "id": "karen_grummitt.s1.everyday.02",
+   "who": "karen_grummitt",
+   "situation": "everyday",
+   "text": "Returns, mostly. Even leaving the Hook's only for the day.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "her work; the Hook"
+  },
+  {
+   "id": "karen_grummitt.s1.everyday.03",
+   "who": "karen_grummitt",
+   "situation": "everyday",
+   "text": "They ask me for a cab. I used to say Mickey's.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "the boat's fares and the empty rank"
+  },
+  {
+   "id": "karen_grummitt.s1.at_work.01",
+   "who": "karen_grummitt",
+   "situation": "at_work",
+   "text": "Float's right. It's always right. Nothing else here is.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to herself, cashing up"
+  },
+  {
+   "id": "karen_grummitt.s1.in_rain.01",
+   "who": "karen_grummitt",
+   "situation": "in_rain",
+   "text": "Dry on the other side. I sell the tickets, I'd know.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "raining on the landing"
+  },
+  {
+   "id": "karen_grummitt.s1.after_deed.01",
+   "who": "karen_grummitt",
+   "situation": "after_deed",
+   "text": "My queue was on about you. I don't listen for nothing.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed the boat queue has"
+  },
+  {
+   "id": "karen_grummitt.s1.crime_face.01",
+   "who": "karen_grummitt",
+   "situation": "crime_face",
+   "text": "Well. That's worth something. Depends who asks, and what with.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed seen from the window"
+  },
+  {
+   "id": "karen_grummitt.s1.crime_noise.01",
+   "who": "karen_grummitt",
+   "situation": "crime_noise",
+   "text": "I heard nothing. I'd the shutter down.",
+   "once": "day",
+   "words": 7,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise on the landing"
+  },
+  {
+   "id": "karen_grummitt.s1.ask.01",
+   "who": "karen_grummitt",
+   "situation": "ask",
+   "text": "Some of what I see's free. The rest is priced, like fish.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "she wants paying for what she tells"
+  },
+  {
+   "id": "karen_grummitt.s1.ask.02",
+   "who": "karen_grummitt",
+   "situation": "ask",
+   "text": "If I ring for a car and a case, keep me out of your book.",
+   "once": "day",
+   "words": 15,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "she owes a fortnight at Regent House and wants out"
+  },
+  {
+   "id": "karen_grummitt.s1.refuse.01",
+   "who": "karen_grummitt",
+   "situation": "refuse",
+   "text": "Not for that. Try me Friday, when it's gone off.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "offered too little for what she holds"
+  },
+  {
+   "id": "karen_grummitt.s1.gossip.01",
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "A man's stood under my overhang since before I was born. Never sails.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: the man by the ticket window on boat nights"
+  },
+  {
+   "id": "karen_grummitt.s1.gossip.02",
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "Mickey's daughter came over for the funeral. Still not bought a ticket back.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "holds: June at Regent House"
+  },
+  {
+   "id": "karen_grummitt.s1.gossip.03",
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "A van meets the last boat, back doors open, engine running. I sell tickets. I don't sell vans.",
+   "once": "day",
+   "words": 18,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: a van meets the last boat (scene 03's van; she does not know whose)"
+  },
+  {
+   "id": "karen_grummitt.s1.gossip.04",
+   "who": "karen_grummitt",
+   "situation": "gossip",
+   "text": "Lad on my landing never came home Monday. Mrs Rennison's counting his breakfasts.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds from Tuesday if the envelope went down: the lodger not home (scene 03)",
+   "when": {
+    "from_day": "tue",
+    "story": [
+     "carbon_at_landing"
+    ]
+   }
+  },
+  {
+   "id": "karen_grummitt.s1.farewell.01",
+   "who": "karen_grummitt",
+   "situation": "farewell",
+   "text": "If you go over, go single. Take it from me.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends at the window"
+  },
+  {
+   "id": "karen_grummitt.s1.farewell.02",
+   "who": "karen_grummitt",
+   "situation": "farewell",
+   "text": "Back to watching the water go the other way.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-karen_grummitt.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends at the window"
+  }
+ ]
+}

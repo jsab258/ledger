@@ -1,0 +1,113 @@
+{
+ "id": "winifred_duggleby",
+ "cast_id": "magda",
+ "called": "Mrs Duggleby",
+ "name": "Winifred Duggleby",
+ "age": 76,
+ "sex": "f",
+ "role": "Retired; cleans the chapel and does its flowers",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.55,
+  "b": 0.45,
+  "skin": 0,
+  "hair": [
+   "set",
+   "#e0dcd4"
+  ],
+  "top": [
+   "coat",
+   "#6a5a6a",
+   "#d8d0c0"
+  ],
+  "bot": [
+   "skirt",
+   "#3a3640"
+  ],
+  "x": [
+   "headscarf"
+  ]
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.1,
+  "mouth": 0.6,
+  "law": 0.7,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "cleans the chapel, does its flowers (CAST)",
+ "home": "d_cl_16",
+ "sched": [
+  [
+   0.0,
+   "d_cl_16",
+   "asleep",
+   "mon-fri"
+  ],
+  [
+   8.0,
+   "chapel",
+   "the flowers and the brass",
+   "mon-fri"
+  ],
+  [
+   11.5,
+   "d_cl_16",
+   "home",
+   "mon-fri"
+  ],
+  [
+   15.0,
+   "adas",
+   "by cab: a cup with Ada",
+   "mon-fri"
+  ],
+  [
+   18.5,
+   "d_cl_16",
+   "by cab: home",
+   "mon-fri"
+  ],
+  [
+   0.0,
+   "d_cl_16",
+   "asleep",
+   "sat"
+  ],
+  [
+   0.0,
+   "d_cl_16",
+   "asleep",
+   "sun"
+  ],
+  [
+   9.5,
+   "chapel",
+   "Mass",
+   "sun"
+  ],
+  [
+   12.0,
+   "d_cl_16",
+   "home",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "pensioner",
+ "lines": {
+  "own": "lines/own-winifred_duggleby.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Winifred Duggleby, 76, a widow who cleans the chapel and does its flowers. Her husband's anniversary falls this month.",
+  "speak": "Precise, proper, a little deaf on purpose. 'Nobody does that any more.'",
+  "life": "16 Chapel Lane. The chapel every weekday morning.",
+  "rivals": "Has heard of all three and approves of none."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon regular; side stories 21, 23; 2.14; 2.5.3; 3.2.3"
+}

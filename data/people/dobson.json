@@ -1,0 +1,82 @@
+{
+ "id": "dobson",
+ "cast_id": null,
+ "called": "Mr Dobson",
+ "name": "Walter Dobson",
+ "age": 53,
+ "sex": "m",
+ "role": "Keeps Dobson's chip shop on Back Parade",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.74,
+  "b": 0.8,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#6a5a4a"
+  ],
+  "top": [
+   "whites",
+   "#f0f0ec",
+   "#f0f0ec"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.4,
+  "mouth": 0.8,
+  "law": 0.5,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the chip shop (card)",
+ "home": "chip_shop",
+ "sched": [
+  [
+   0.0,
+   "chip_shop",
+   "asleep upstairs",
+   "mon-sat"
+  ],
+  [
+   10.5,
+   "chip_shop",
+   "the fryers",
+   "mon-sat"
+  ],
+  [
+   23.75,
+   "chip_shop",
+   "asleep upstairs",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "chip_shop",
+   "asleep upstairs",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Walter Dobson, 53, fries on Back Parade. Opens Sundays from 11 November.",
+  "speak": "Jolly, loud, 'salt and vinegar?'",
+  "life": "Above the shop.",
+  "rivals": "Feeds all three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "wave 1 places.json and timetables (Mr Dobson); first name invented; 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

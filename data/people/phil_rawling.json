@@ -1,0 +1,63 @@
+{
+ "id": "phil_rawling",
+ "cast_id": null,
+ "called": "the glazier",
+ "name": "Phil Rawling",
+ "age": 44,
+ "sex": "m",
+ "role": "The glazier: puts in what the Widow's men put out, for money and a day",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.76,
+  "b": 0.5,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#5a4a3a"
+  ],
+  "top": [
+   "overall",
+   "#d8d0c0",
+   "#3a3a3a"
+  ],
+  "bot": [
+   "trousers",
+   "#3a3a3a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.7,
+  "mouth": 0.4,
+  "law": 0.2,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the glazier who puts in what is put out, for money (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "up in town"
+  ]
+ ],
+ "speaker_kind": "tradesman",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Phil Rawling, 44, glazier from town with a van and a rack. Comes the next day.",
+  "speak": "Tuts, 'that's a big pane'.",
+  "life": "Up in town.",
+  "rivals": "Fixes everybody's windows."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: RT-06 (the glazier); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

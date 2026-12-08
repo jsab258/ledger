@@ -1,0 +1,86 @@
+{
+ "id": "norman_dent",
+ "cast_id": "filip",
+ "called": "Norman",
+ "name": "Norman Dent",
+ "age": 57,
+ "sex": "m",
+ "role": "The night watchman on the warehouse row",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.71,
+  "b": 0.6,
+  "skin": 1,
+  "hair": [
+   "woolly",
+   "#2a2a30"
+  ],
+  "top": [
+   "duffel",
+   "#3a3a30",
+   "#2a2a2a"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.3,
+  "mouth": 0.9,
+  "law": 0.6,
+  "grudge": 0.2
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "lonely, glad of company, sees everything; his description goes in Ellis's notebook (CAST)",
+ "home": "d_cl_20",
+ "sched": [
+  [
+   0.0,
+   "dents_warehouses",
+   "his round of the row"
+  ],
+  [
+   2.0,
+   "net_loft",
+   "by bike: his round: the net loft"
+  ],
+  [
+   4.0,
+   "burned_warehouse",
+   "his round: the burned warehouse"
+  ],
+  [
+   7.0,
+   "d_cl_20",
+   "by bike: home to bed"
+  ],
+  [
+   19.5,
+   "dents_warehouses",
+   "by bike: his round of the row"
+  ]
+ ],
+ "speaker_kind": "night_shift",
+ "lines": {
+  "own": "lines/own-norman_dent.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "The night watchman on the warehouse row. He has a hut and a brazier on the quay and walks the row on the hour.",
+  "speak": "Nervous, mumbling, says \"I couldn't say\" a great deal.",
+  "life": "Ex-docker, kept on as watchman when the rest went. Terry Hodgson brings him a paper at night.",
+  "fire": "He was the watchman the night No. 4 burned. He says he was at the far end, by No. 1, and saw the glow.",
+  "rivals": "He is paid by the company that owns the row. The cheque is signed by Agar's office.",
+  "secret": "He saw one of Mickey's cars pull away from No. 4 with its lights off, and he had been told to be at the far end."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; 2.11.1; side story 31; 2.14; 2.5.3; 3.2.3",
+ "fallback_role": "the role passes to another, or the thread closes",
+ "fight_kind": "big_man"
+}

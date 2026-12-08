@@ -1,0 +1,88 @@
+{
+ "id": "lily_tang",
+ "cast_id": "takeaway_f",
+ "called": "Mrs Tang",
+ "name": "Lily Tang",
+ "age": 41,
+ "sex": "f",
+ "role": "The takeaway's front and its books",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.58,
+  "b": 0.4,
+  "skin": 5,
+  "hair": [
+   "bob",
+   "#14141a"
+  ],
+  "top": [
+   "cardigan",
+   "#b0304a",
+   "#f0f0ec"
+  ],
+  "bot": [
+   "trousers",
+   "#22222a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.1,
+  "mouth": 0.5,
+  "law": 0.5,
+  "grudge": 0.4
+ },
+ "regard": 0.35,
+ "keepsQuiet": "friend",
+ "temper_why": "quick, warm to regulars; counts Ron's Friday (CAST)",
+ "home": "d_bp_5",
+ "sched": [
+  [
+   0.0,
+   "d_bp_5",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   11.0,
+   "d_bp_5",
+   "the books",
+   "mon-sat"
+  ],
+  [
+   16.5,
+   "tangs_takeaway",
+   "the front",
+   "mon-sat"
+  ],
+  [
+   23.75,
+   "d_bp_5",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_bp_5",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "lines/own-lily_tang.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "She and her husband Peter keep the Golden River takeaway and live over it. She takes the orders at the hatch.",
+  "speak": "Bright, quick, teasing. Remembers every order.",
+  "life": "Does the washing at the Washeteria in the morning and the orders at night. Knows who orders for one now who used to order for two.",
+  "fire": "She remembers the smell more than the sight.",
+  "rivals": "She keeps the rent book and knows what Agar's clerk is like on the doorstep."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; side story 4; 2.14; 2.5.3; 3.2.3"
+}

@@ -1,0 +1,95 @@
+{
+ "id": "peart",
+ "cast_id": null,
+ "called": "Mr Peart",
+ "name": "Herbert Peart",
+ "age": 62,
+ "sex": "m",
+ "role": "Keeps Peart's, the newsagent and tobacconist, with the pension counter",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.7,
+  "b": 0.55,
+  "skin": 0,
+  "hair": [
+   "balding",
+   "#a09a90"
+  ],
+  "top": [
+   "cardigan",
+   "#6a5a40",
+   "#d8d0c0"
+  ],
+  "bot": [
+   "trousers",
+   "#3a3630"
+  ],
+  "x": [
+   "glasses"
+  ]
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.3,
+  "mouth": 0.8,
+  "law": 0.5,
+  "grudge": 0.3
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the newsagent (card)",
+ "home": "newsagent",
+ "sched": [
+  [
+   0.0,
+   "newsagent",
+   "asleep upstairs",
+   "mon-sat"
+  ],
+  [
+   5.75,
+   "newsagent",
+   "the papers in",
+   "mon-sat"
+  ],
+  [
+   18.25,
+   "newsagent",
+   "upstairs",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "newsagent",
+   "asleep upstairs",
+   "sun"
+  ],
+  [
+   6.75,
+   "newsagent",
+   "Sunday papers",
+   "sun"
+  ],
+  [
+   12.25,
+   "newsagent",
+   "upstairs",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Herbert Peart, 62, the newsagent. Witness to half the street's wills. The Pilot on the counter at six.",
+  "speak": "Gossip by headline.",
+  "life": "Over the shop.",
+  "rivals": "Sells papers to all three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "wave 1 places.json and rooms (Peart); first name invented; 2.14; 2.5.3"
+}

@@ -1,0 +1,103 @@
+{
+ "id": "mark_billany",
+ "cast_id": null,
+ "called": "Billany",
+ "name": "Mark Billany",
+ "age": 31,
+ "sex": "m",
+ "role": "The Widow's taxman at the gate and on the ferry rank",
+ "kind": "rival_man",
+ "voice": null,
+ "look": {
+  "h": 1.8,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#5a3a20"
+  ],
+  "top": [
+   "donkey",
+   "#1c1f26",
+   "#e07a1a"
+  ],
+  "bot": [
+   "jeans",
+   "#30384a"
+  ],
+  "x": [
+   "cap"
+  ]
+ },
+ "temper": {
+  "nerve": 0.3,
+  "greed": 0.6,
+  "mouth": 0.8,
+  "law": 0.05,
+  "grudge": 0.7
+ },
+ "regard": 0.15,
+ "keepsQuiet": "anyone",
+ "temper_why": "mouthy until hit; the Widow's taxman (CAST)",
+ "home": "boarding_house",
+ "sched": [
+  [
+   0.0,
+   "boarding_house",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   6.0,
+   "dock_gate",
+   "by bike: the tax hut",
+   "mon-sat"
+  ],
+  [
+   12.0,
+   "caff",
+   "by bike: dinner",
+   "mon-sat"
+  ],
+  [
+   13.0,
+   "rank_ferry",
+   "the tax on the ferry rank",
+   "mon-sat"
+  ],
+  [
+   17.0,
+   "widow_base",
+   "by bike: the take",
+   "mon-sat"
+  ],
+  [
+   21.0,
+   "boarding_house",
+   "by bike: his room",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "boarding_house",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "dock_worker",
+ "lines": {
+  "own": "lines/own-mark_billany.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Mark Billany, 31, collects the Widow's tax off the cabs at the dock gate and the ferry rank.",
+  "speak": "Mouthy until hit.",
+  "life": "15 Cold Store Road.",
+  "rivals": "The Widow's man."
+ },
+ "can_die": true,
+ "invented": "proposed by the story frame",
+ "src": "STORY-FRAME 7 worked example 3 (proposed); 2.14; 2.5.3",
+ "fallback_role": "his head's next man",
+ "fight_kind": "brawler"
+}

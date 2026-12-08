@@ -1,0 +1,150 @@
+{
+ "id": "julie_kettlewell",
+ "cast_id": "tanja",
+ "called": "Julie",
+ "name": "Julie Kettlewell",
+ "age": 29,
+ "sex": "f",
+ "role": "Laid off from the laundry's presses; owes 9 pounds she cannot pay; can drive; the likeliest night desk",
+ "kind": "regular",
+ "voice": null,
+ "look": {
+  "h": 1.64,
+  "b": 0.35,
+  "skin": 2,
+  "hair": [
+   "perm",
+   "#c9a05a"
+  ],
+  "top": [
+   "denim",
+   "#4a6a9a",
+   "#e8e0d0"
+  ],
+  "bot": [
+   "jeans",
+   "#30405a"
+  ],
+  "x": [
+   "bag"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.2,
+  "mouth": 0.4,
+  "law": 0.4,
+  "grudge": 0.8
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "proud, sharp; her last weeks' money held back (CAST)",
+ "home": "d_cl_9",
+ "sched": [
+  [
+   0.0,
+   "d_cl_9",
+   "asleep",
+   "mon,wed,fri"
+  ],
+  [
+   8.5,
+   "newsagent",
+   "by bike: the cards in the window",
+   "mon,wed,fri"
+  ],
+  [
+   9.5,
+   "launderette",
+   "asking after work",
+   "mon,wed,fri"
+  ],
+  [
+   11.0,
+   "caff",
+   "a tea she makes last",
+   "mon,wed,fri"
+  ],
+  [
+   14.5,
+   "d_cl_9",
+   "by bike: home",
+   "mon,wed,fri"
+  ],
+  [
+   18.0,
+   "d_cl_9",
+   "the rent man at six",
+   "mon,wed,fri"
+  ],
+  [
+   0.0,
+   "d_cl_9",
+   "asleep",
+   "thu"
+  ],
+  [
+   8.5,
+   "newsagent",
+   "by bike: the cards in the window",
+   "thu"
+  ],
+  [
+   9.5,
+   "market_stalls_quay",
+   "looking",
+   "thu"
+  ],
+  [
+   13.0,
+   "d_cl_9",
+   "by bike: home",
+   "thu"
+  ],
+  [
+   0.0,
+   "d_cl_9",
+   "asleep",
+   "tue,sat"
+  ],
+  [
+   8.5,
+   "newsagent",
+   "by bike: the cards in the window",
+   "tue,sat"
+  ],
+  [
+   9.5,
+   "edge_north",
+   "into town for work",
+   "tue,sat"
+  ],
+  [
+   15.0,
+   "d_cl_9",
+   "home",
+   "tue,sat"
+  ],
+  [
+   0.0,
+   "d_cl_9",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "casual_worker",
+ "lines": {
+  "own": "lines/own-julie_kettlewell.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Julie Kettlewell, 29, laid off from the laundry's presses in the summer; the laundry runs on with fewer hands. Owes Mickey's nine pounds she cannot pay. Can drive anything.",
+  "speak": "Friendly, tired, proud about money. Makes a joke of being skint.",
+  "life": "Rents 9 Chapel Lane, the house with the blue step. The cards in the newsagent's window every morning.",
+  "fire": "The laundry shut the same month. She says the Hook is being emptied one building at a time.",
+  "rivals": "Agar's firm handled the laundry's closing. Nobody got what they were owed."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; 2.8.1; 2.11.1; STORY-FRAME 4; 2.14; 2.5.3; 3.2.3"
+}

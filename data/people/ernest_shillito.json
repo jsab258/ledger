@@ -1,0 +1,81 @@
+{
+ "id": "ernest_shillito",
+ "cast_id": null,
+ "called": "the barber",
+ "name": "Ernest Shillito",
+ "age": 63,
+ "sex": "m",
+ "role": "The barber on Chapel Lane",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.7,
+  "b": 0.5,
+  "skin": 0,
+  "hair": [
+   "brylcreem",
+   "#c0bab0"
+  ],
+  "top": [
+   "white_coat",
+   "#f0f0ec",
+   "#f0f0ec"
+  ],
+  "bot": [
+   "trousers",
+   "#2a2a2a"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.5,
+  "greed": 0.3,
+  "mouth": 0.8,
+  "law": 0.4,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the barber (card)",
+ "home": "d_cl_10",
+ "sched": [
+  [
+   0.0,
+   "d_cl_10",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   8.75,
+   "barber",
+   "the chair",
+   "mon-sat"
+  ],
+  [
+   17.25,
+   "d_cl_10",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_cl_10",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Ernest Shillito, 63, cuts hair on Chapel Lane. Hears more than Hal and tells more.",
+  "speak": "Chatty, 'something for the weekend'.",
+  "life": "10 Chapel Lane.",
+  "rivals": "Cuts all three."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: places.json barber (unnamed keeper); 2.14; 2.5.3"
+}

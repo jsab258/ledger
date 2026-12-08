@@ -1,0 +1,366 @@
+{
+ "file": "lines/own-ian_megginson.json",
+ "version": "wave2-2026-11-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "people/ian_megginson.json (card: who, speak)",
+  "production/lane/writing/stage1/drafts/ (job w1, 1 Dec 2026: stage 1 own lines)"
+ ],
+ "open_points": [],
+ "note": "Ian Megginson's own street lines: once a day each (3.6.3). 30 needed, 24 written (stage 1 by job w1).",
+ "lines": [
+  {
+   "id": "ian_megginson.own.to_write",
+   "who": "ian_megginson",
+   "situation": "own",
+   "once": "day",
+   "text": "TO WRITE (story lane): 6 more own street lines for the rungs stage 1 does not reach (nowak, frank, portsman; greetings, gossip and deeds at those rungs), in the voice of the card (people/ian_megginson.json); stage 1's 24 are written (job w1, 1 Dec 2026).",
+   "src": "BLUEPRINT-03 3.2.3, 3.6.3; FIT-L01 (30 for a regular)",
+   "words": 44
+  },
+  {
+   "id": "ian_megginson.s1.greeting_stranger.01",
+   "who": "ian_megginson",
+   "situation": "greeting.stranger",
+   "text": "Locked out, or want something opening? I do both.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "stranger"
+    ]
+   },
+   "for": "a stranger near his bench or his bike"
+  },
+  {
+   "id": "ian_megginson.s1.greeting_owner.01",
+   "who": "ian_megginson",
+   "situation": "greeting.owner",
+   "text": "I told your uncle about that front lock. Now I've told you.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "passing Mickey's door"
+  },
+  {
+   "id": "ian_megginson.s1.greeting_regard_neutral.01",
+   "who": "ian_megginson",
+   "situation": "greeting.regard.neutral",
+   "text": "Nothing broken? Give it time.",
+   "once": "day",
+   "words": 5,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "neutral"
+    ]
+   },
+   "for": "passing with the tool bag"
+  },
+  {
+   "id": "ian_megginson.s1.greeting_regard_afraid.01",
+   "who": "ian_megginson",
+   "situation": "greeting.regard.afraid",
+   "text": "Only tools in the bag. My name's punched in every one.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "afraid"
+    ]
+   },
+   "for": "afraid of him"
+  },
+  {
+   "id": "ian_megginson.s1.greeting_regard_angry.01",
+   "who": "ian_megginson",
+   "situation": "greeting.regard.angry",
+   "text": "I'll still do your lock right. Just not say good morning.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ],
+    "regard": [
+     "angry"
+    ]
+   },
+   "for": "angry with him"
+  },
+  {
+   "id": "ian_megginson.s1.greeting_regard_appearance.01",
+   "who": "ian_megginson",
+   "situation": "greeting.regard.appearance",
+   "text": "That knuckle's split. You'll not turn a key tomorrow.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "regard": [
+     "appearance"
+    ]
+   },
+   "for": "he is bloodied"
+  },
+  {
+   "id": "ian_megginson.s1.everyday.01",
+   "who": "ian_megginson",
+   "situation": "everyday",
+   "text": "Les Cotterill asks whose door it is. I ask which lock.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "his trade; the other locksmith at the yard"
+  },
+  {
+   "id": "ian_megginson.s1.everyday.02",
+   "who": "ian_megginson",
+   "situation": "everyday",
+   "text": "Three levers, this whole street. Rita's is five. She knows why.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "the locks of Quay Street"
+  },
+  {
+   "id": "ian_megginson.s1.everyday.03",
+   "who": "ian_megginson",
+   "situation": "everyday",
+   "text": "Nobody's bought a better lock this year. That tells you the year.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "prices and the street"
+  },
+  {
+   "id": "ian_megginson.s1.at_work.01",
+   "who": "ian_megginson",
+   "situation": "at_work",
+   "text": "Up you come. One more. There. Three levers, like I said.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "to himself, at a lock"
+  },
+  {
+   "id": "ian_megginson.s1.in_rain.01",
+   "who": "ian_megginson",
+   "situation": "in_rain",
+   "text": "Doors swell in this. Three to free by Friday.",
+   "once": "day",
+   "words": 9,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "weather": [
+     "rain"
+    ]
+   },
+   "for": "raining"
+  },
+  {
+   "id": "ian_megginson.s1.bumped.01",
+   "who": "ian_megginson",
+   "situation": "bumped",
+   "text": "Mind the bag. There's files in there would open your leg.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "he walks into him"
+  },
+  {
+   "id": "ian_megginson.s1.after_deed.01",
+   "who": "ian_megginson",
+   "situation": "after_deed",
+   "text": "Somebody's got in somewhere. Who's not my business. How is.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "deed": "search"
+   },
+   "for": "a break-in he has heard of"
+  },
+  {
+   "id": "ian_megginson.s1.crime_face.01",
+   "who": "ian_megginson",
+   "situation": "crime_face",
+   "text": "I look at hands, in this trade. I'll know yours.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a deed seen"
+  },
+  {
+   "id": "ian_megginson.s1.crime_noise.01",
+   "who": "ian_megginson",
+   "situation": "crime_noise",
+   "text": "I know that sound. Something opened that didn't want opening.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a noise heard"
+  },
+  {
+   "id": "ian_megginson.s1.ask.01",
+   "who": "ian_megginson",
+   "situation": "ask",
+   "text": "Let me change that front lock. At cost. It offends me.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "Mickey's front door"
+  },
+  {
+   "id": "ian_megginson.s1.refuse.01",
+   "who": "ian_megginson",
+   "situation": "refuse",
+   "text": "I don't say whose keys I've cut. You'll be glad, one day.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked who has a key to something"
+  },
+  {
+   "id": "ian_megginson.s1.refuse.02",
+   "who": "ian_megginson",
+   "situation": "refuse",
+   "text": "I'll not fit a cheap one. I'd have to walk past it.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "asked for the cheapest lock"
+  },
+  {
+   "id": "ian_megginson.s1.gossip.01",
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "New padlock on the net store. Not mine. Better than mine.",
+   "once": "day",
+   "words": 11,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: the Widow's net store on the quay"
+  },
+  {
+   "id": "ian_megginson.s1.gossip.02",
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "Les Cotterill cut Danny Cammack a key once. He's not been easy since.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: a key cut for Danny; for what, he does not know"
+  },
+  {
+   "id": "ian_megginson.s1.gossip.03",
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "Dennis Iveson pays out of his coat all day. It never runs dry.",
+   "once": "day",
+   "words": 13,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "holds: Iveson has money (his bench is in Iveson's yard)"
+  },
+  {
+   "id": "ian_megginson.s1.gossip.04",
+   "who": "ian_megginson",
+   "situation": "gossip",
+   "text": "Your front lock's been tried. Fresh scratches. A hairpin, and no patience.",
+   "once": "day",
+   "words": 12,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "conditions": {
+    "standing": [
+     "owner"
+    ]
+   },
+   "for": "holds from Tuesday: the scratched lock (D03's sign)",
+   "when": {
+    "from_day": "tue"
+   }
+  },
+  {
+   "id": "ian_megginson.s1.farewell.01",
+   "who": "ian_megginson",
+   "situation": "farewell",
+   "text": "Sundays I'm on the allotment. Locks keep till Monday. Mostly.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
+  },
+  {
+   "id": "ian_megginson.s1.farewell.02",
+   "who": "ian_megginson",
+   "situation": "farewell",
+   "text": "If it sticks, don't force it. I'm at Iveson's yard.",
+   "once": "day",
+   "words": 10,
+   "tokens": [],
+   "src": "production/lane/writing/stage1/drafts/own-ian_megginson.json (job w1, 1 Dec 2026)",
+   "stage1": true,
+   "for": "a talk ends"
+  }
+ ]
+}

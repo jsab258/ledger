@@ -1,0 +1,90 @@
+{
+ "id": "pauline_kitching",
+ "cast_id": "zlata",
+ "called": "Pauline",
+ "name": "Pauline Kitching",
+ "age": 44,
+ "sex": "f",
+ "role": "Mickey's dispatcher: the radio and the phone",
+ "kind": "firm",
+ "voice": "p280",
+ "look": {
+  "h": 1.6,
+  "b": 0.6,
+  "skin": 0,
+  "hair": [
+   "perm",
+   "#8a5a2a"
+  ],
+  "top": [
+   "jumper",
+   "#b3476a",
+   "#f0e0c8"
+  ],
+  "bot": [
+   "trousers",
+   "#2e2e3a"
+  ],
+  "x": [
+   "earrings"
+  ]
+ },
+ "temper": {
+  "nerve": 0.6,
+  "greed": 0.2,
+  "mouth": 0.7,
+  "law": 0.2,
+  "grudge": 0.3
+ },
+ "regard": 0.6,
+ "keepsQuiet": "owner",
+ "temper_why": "brisk, funny, the radio all day; Mickey's dispatcher (CAST)",
+ "home": "edge_north",
+ "sched": [
+  [
+   0.0,
+   "edge_north",
+   "home"
+  ],
+  [
+   7.0,
+   "mickeys",
+   "the radio"
+  ],
+  [
+   12.0,
+   "rank_mickeys",
+   "a cigarette by the rank"
+  ],
+  [
+   12.33,
+   "mickeys",
+   "the radio"
+  ],
+  [
+   19.0,
+   "bus_stop_qs",
+   "the bus home"
+  ],
+  [
+   19.5,
+   "edge_north",
+   "home"
+  ]
+ ],
+ "speaker_kind": "office_worker",
+ "lines": {
+  "own": "lines/own-pauline_kitching.json",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Mickey's dispatcher. She runs the radio and the phone in the front office and every fare goes through her.",
+  "speak": "Warm, brisk, calls everyone love. Talks to the radio and the room at once.",
+  "life": "Eleven years on Mickey's radio. Knows every regular fare by voice.",
+  "fire": "The radio log for that night has Terry down to the ferry at one, and nothing else. She did not work nights.",
+  "rivals": "The Widow's office books cars on account and pays monthly. Agar's clerk wants a receipt for everything."
+ },
+ "can_die": true,
+ "invented": false,
+ "src": "canon; 3.2.2; 2.14; 2.5.3"
+}

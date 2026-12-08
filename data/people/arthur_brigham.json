@@ -1,0 +1,82 @@
+{
+ "id": "arthur_brigham",
+ "cast_id": null,
+ "called": "the grocer",
+ "name": "Arthur Brigham",
+ "age": 58,
+ "sex": "m",
+ "role": "Keeps Hook Stores, the grocer",
+ "kind": "minor",
+ "voice": null,
+ "look": {
+  "h": 1.72,
+  "b": 0.65,
+  "skin": 0,
+  "hair": [
+   "short",
+   "#8a8078"
+  ],
+  "top": [
+   "brown_coat",
+   "#6a5038",
+   "#e0d8c8"
+  ],
+  "bot": [
+   "trousers",
+   "#3a3630"
+  ],
+  "x": []
+ },
+ "temper": {
+  "nerve": 0.4,
+  "greed": 0.3,
+  "mouth": 0.8,
+  "law": 0.5,
+  "grudge": 0.4
+ },
+ "regard": 0.3,
+ "keepsQuiet": "friend",
+ "temper_why": "the grocer (card)",
+ "home": "d_nr_6",
+ "sched": [
+  [
+   0.0,
+   "d_nr_6",
+   "asleep",
+   "mon-sat"
+  ],
+  [
+   8.5,
+   "grocer",
+   "opening up",
+   "mon-sat"
+  ],
+  [
+   17.75,
+   "d_nr_6",
+   "home",
+   "mon-sat"
+  ],
+  [
+   0.0,
+   "d_nr_6",
+   "asleep",
+   "sun"
+  ]
+ ],
+ "speaker_kind": "shopkeeper",
+ "lines": {
+  "own": "none: shared lines only",
+  "shared": "lines/shared-street.json (who = speaker_kind)"
+ },
+ "card": {
+  "who": "Arthur Brigham, 58, keeps Hook Stores. Knows every shoplifter by sight.",
+  "speak": "Fussy, polite, counts change twice.",
+  "life": "6 North Road.",
+  "rivals": "None."
+ },
+ "can_die": true,
+ "invented": true,
+ "src": "invented: places.json grocer (unnamed keeper); 2.14; 2.5.3",
+ "fallback_role": "the role passes to another of the same trade, or the thread closes"
+}

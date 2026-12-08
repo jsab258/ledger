@@ -1,0 +1,54 @@
+{
+ "id": "tail_coverdale",
+ "kind": "tail",
+ "name": "Where Miss Coverdale goes",
+ "giver": "sheila_dunn",
+ "act_min": 2,
+ "rung_min": 2,
+ "when": "rung 2 and Agar's licence letter has come; Sheila at the counter",
+ "window": null,
+ "offer": [
+  "Somebody at the Harbour Office is writing letters about our licence. I would like to know who she takes them to."
+ ],
+ "steps": [
+  {
+   "id": "follow",
+   "at": "bus_stop_qs",
+   "verb": "follow her from the customs house at 17:15 on a Tuesday or Thursday to the bus and the solicitor's in town",
+   "keys": [
+    {
+     "way": "route",
+     "how": "on foot to the bus stop"
+    },
+    {
+     "way": "route",
+     "how": "by cab behind the bus"
+    },
+    {
+     "way": "choice",
+     "how": "send Darren"
+    }
+   ],
+   "fail": null,
+   "words": "Followed Susan Coverdale to the bus for town, with letters for the solicitor's: Agar's.",
+   "lines": [
+    "Followed Susan Coverdale to the bus for town, with letters for the solicitor's: Agar's."
+   ]
+  }
+ ],
+ "pay": {
+  "to": "tin",
+  "note": "a hook: Susan is Agar's eyes (2.10.2)",
+  "pence": 0
+ },
+ "ledger": "Sheila wants to know who Susan Coverdale takes her letters to.",
+ "returns": "Susan looks back every 20 to 40 s; a face she knows ends the tail",
+ "people": [
+  "susan_coverdale",
+  "geoffrey_agar"
+ ],
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "prototype jobsx.js tail_susan; 2.10.2; 3.5.4; GD-08"
+}
