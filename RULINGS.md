@@ -103,7 +103,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 - 7 Dec, build order: his first hands-on test is the labs page after B9 (A4 too early for him); the three look steps (C5 the grade and the light, C6 wet streets and rain, C7 night and air) run before the labs, after A6.
 - 8 Dec, the build's usage rate: nights with his PC quiet count as build-only stretches (the PC's small use counted as the build's, so the rate errs high).
 - 8 Dec, Fable: the weekly Fable meter has its own line at 95%; which steps get Fable is planned ahead within that budget, not switched when it runs out.
-- 8 Dec, his PC: it runs only while stage 1 has work for it (voices, the radio, music, measuring for coming steps); otherwise its hourly task is off, and his morning and evening readings feed the build.
+- 8 Dec, his PC: it runs only while stage 1 has work for it (voices, the radio, music, measuring for coming steps); otherwise its hourly task becomes a tiny reading-only task (both meters every 2 hours; his pick, 09:31).
 
 ## What the game is
 
