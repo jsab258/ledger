@@ -20,7 +20,7 @@ and its window is "mixed".
 Prints one JSON object: builder_tokens {fresh_input, cache_read, cache_write, output}, builder_ms, num_turns,
 is_error, models (as the output names them), window, rates, dollars. With --write it also adds the slice to
 STATE.json's flash block (slices, week_from, week_dollars: the sum since the Monday 13:00 reset) and writes the file.
-When OUT.json holds no token counts it prints an error and exits 3; with --write it then still adds the slice, with
+When OUT.json holds no token counts, or cannot be read as JSON (empty or cut short, as after a timeout), it prints an error and exits 3; with --write it then still adds the slice, with
 builder_tokens "not reported" and US$1.00 (heartbeat.py's estimate before a slice is recorded), the safe side.
 """
 import datetime as dt, json, os, sys
@@ -131,6 +131,13 @@ def selftest():
     s2 = json.load(open(os.path.join(d, "s.json")))
     chk("planted: no token counts with --write exits 3 and records US$1.00, tokens not reported",
         r.returncode == 3 and s2["flash"]["week_dollars"] == 1.0 and s2["flash"]["slices"][0]["tokens"] == "not reported", r.stdout + r.stderr)
+    for label, body in (("an empty output (a timed-out slice)", ""), ("a cut-short output", '{"type": "result", "is_err')):
+        open(os.path.join(d, "o.json"), "w").write(body)
+        json.dump({"flash": {"slices": []}}, open(os.path.join(d, "s.json"), "w"))
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), os.path.join(d, "o.json"), "--start", "2026-12-09T07:30:00+01:00", "--end", "2026-12-09T08:40:00+01:00",
+                            "--state", os.path.join(d, "s.json"), "--run", "hb-y", "--step", "A4a", "--write"], capture_output=True, text=True)
+        s3 = json.load(open(os.path.join(d, "s.json")))
+        chk("planted: %s with --write exits 3 and records US$1.00" % label, r.returncode == 3 and s3["flash"]["week_dollars"] == 1.0, r.stdout + r.stderr)
     sp, one, n = heartbeat.flash_spend(st, t("2026-12-09T14:00:00+01:00"))
     chk("heartbeat reads the same week's spend from the slices (0.72, the dearest slice 0.48, 2 slices)", abs(sp - 0.72) < 1e-9 and one == 0.48 and n == 2, str((sp, one, n)))
     bad = 0
@@ -149,7 +156,13 @@ def main():
     if not a or a[0].startswith("--") or not arg("--start") or not arg("--end"):
         print(__doc__)
         return 2
-    out = json.load(open(a[0], encoding="utf-8"))
+    try:
+        out = json.load(open(a[0], encoding="utf-8"))
+        if not isinstance(out, dict):
+            raise ValueError("not a JSON object")
+    except (OSError, ValueError) as e:  # empty or cut short (a timed-out or killed slice): no token counts, the safe side
+        print("unreadable output %s: %s" % (a[0], e))
+        out = {}
     start, end = t(arg("--start")), t(arg("--end"))
     state = json.load(open(arg("--state"), encoding="utf-8")) if arg("--state") else {}
     rec = slice_record(out, start, end, (state.get("flash") or {}).get("cn_holidays") or ())
