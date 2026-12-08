@@ -20,7 +20,7 @@ Run: `node test/oracles/A1/run.mjs DIST [--ready-start DIR] [--out RESULT.json] 
 | Id | Checks | Source line |
 |---|---|---|
 | O1 | the ready-made start matches harness/ready-start.json (ready_start.py check exits 0) | A1 Finish "the start matches its hash"; 9.13.3; TP-09 |
-| O2 | over 6,000 ticks, the game's own tick log's 99.9th percentile under 4 ms, not under-reported against the harness clock, perf() p999 under 4 ms; the town step read every tick and never over 2 ms | A1 Finish; FINISH-1 "Logic step"; 8.11.1; 8.11.2; TP-06.2 |
+| O2 | (amended 8 Dec) from New game by Enter, the ferry shot ended by Escape, control reached: 6,000 single ticks at walking pace holding the first hourly town call; the game's own tick log's 99.9th percentile under 4 ms, not under-reported against the harness clock, perf() p999 under 4 ms; the town step read every tick, above 0 at least once and never over 2 ms; no page error | A1 Finish; FINISH-1 "Logic step"; 8.11.1; 8.11.2; TP-06.2 |
 | O3 | one game week (1,209,600 steps) twice from one seed: the monitors' read at every game hour and the end save's size identical; the world moves; FAULTS empty; no page error | A1 Finish "one game week twice from one seed gives the same record"; law 5; 9.13.1; L5 |
 | O4 | the harness clock installed for the launch seed at a 1/60 s step; 7,200 steps are exactly 120 real seconds and 60 game minutes, twice | A1 Finish "a game hour takes 120 real seconds"; ruling of 24 Nov; 8.11.2 |
 | O5 | the determinism lint over src/game/ and the town's bridge exits 0 (3, nothing read, fails) | A1 Finish "the determinism lint clean"; heading 2 build rules |
@@ -32,3 +32,11 @@ Red on stage-1-build at the opening (no game built yet): all eight fail (O1 noth
 O8 no simulation files, O2 to O4, O6, O7 no built game). Each browser oracle was also run on a scratch stub page
 outside the repository: it passed on a sound stub and failed on a planted fault (a 45-second hour for O4, a reroll
 on restore for O7, no FAULTS panel for O6, a 3 ms town step for O2, Math.random in the step for O3 and O7).
+
+Audit line, 8 December 2026, verifier hb-20261208-1143-verify: O2 amended on the ruling of hb-20261208-0244-verify
+(STATE.json a1_carry o2_ruling). As first written O2 ticked 6,000 steps from launch at the title, where the town is
+never stepped (town_ms 0 on every tick) and no hourly town call can fall in 50 game minutes, so it proved nothing of
+play. The amended O2 reaches play as a player does and places its window over the first hourly town call after the
+new game (B-026). Seen on scratch builds of the real game outside the repository, both seeds: the town step padded
+to 3 ms on its hourly call fails (town worst 3.8 and 4.2 ms); the town never stepped fails (no reading above 0).
+Frozen again from this commit; read-only to the builder.
