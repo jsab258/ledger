@@ -1,7 +1,7 @@
 {
  "version": 1,
  "brief_version": 1,
- "made": "2026-12-08T08:09:59+01:00",
+ "made": "2026-12-08T08:35:59+01:00",
  "by": "his PC (Pocket)",
  "files": [
   {
@@ -12,7 +12,463 @@
    "sha256": "ff34b9a5073a1476fe92fd4e7d94ac58048450156f35faea500e3cea67ee7029",
    "watermark": 1.0,
    "rms_db": -26.6
+  },
+  {
+   "id": "s1.l01.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.01.wav",
+   "bytes": 336684,
+   "length_s": 10.52,
+   "sha256": "4db421ab2c8314614c104cb8b3418824368fa5a483c3878beeed9a90176aa5e5",
+   "watermark": 1.0,
+   "rms_db": -26.7
+  },
+  {
+   "id": "s1.l01.sheila_dunn.02",
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.02.wav",
+   "bytes": 412844,
+   "length_s": 8.6,
+   "sha256": "9f7e597c97874a2cd0dc77c0ca0d2cd16ca10c40a2d66cccd01349a46c08d66f",
+   "watermark": 1.0,
+   "rms_db": -26.3
+  },
+  {
+   "id": "s1.l04.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.01.wav",
+   "bytes": 467084,
+   "length_s": 9.73,
+   "sha256": "6b79e85840552ea968f38a386f699e268f9678e7c47719b5a3902116ea01f3b8",
+   "watermark": 1.0,
+   "rms_db": -26.7
+  },
+  {
+   "id": "s1.l04.sheila_dunn.02",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.02.wav",
+   "bytes": 325004,
+   "length_s": 6.77,
+   "sha256": "462340714ef8fa20346c6a29323621982c55f27c1cb5418efe7a937eb4b166e7",
+   "watermark": 1.0,
+   "rms_db": -27.0
+  },
+  {
+   "id": "s1.l04.sheila_dunn.03",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.03.wav",
+   "bytes": 277964,
+   "length_s": 5.79,
+   "sha256": "1f238f8ec2511d76bfbd447a449dc7b55f961a518551a8262ea53242e8af1398",
+   "watermark": 1.0,
+   "rms_db": -26.7
+  },
+  {
+   "id": "s1.l01.sheila_dunn.03",
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.03.wav",
+   "bytes": 399404,
+   "length_s": 12.48,
+   "sha256": "991e6ed119aefbfa782e4e2268922afea43218362ac92e09dcb3c10a81d20363",
+   "watermark": 1.0,
+   "rms_db": -26.9
+  },
+  {
+   "id": "s1.l01.sheila_dunn.04",
+   "path": "media/pc/voice/sheila_dunn/s1.l01.sheila_dunn.04.wav",
+   "bytes": 375884,
+   "length_s": 7.83,
+   "sha256": "38294453935110a9228309ef2397196a34972677ade85483aa573547cc27bbe0",
+   "watermark": 1.0,
+   "rms_db": -26.7
+  },
+  {
+   "id": "s1.l04.sheila_dunn.05",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.05.wav",
+   "bytes": 345164,
+   "length_s": 7.19,
+   "sha256": "099eca55c261a2b5ff9bf98428bc831b675fa83df57e90ffedecdc8d13fc23cf",
+   "watermark": 1.0,
+   "rms_db": -27.7
+  },
+  {
+   "id": "s1.l04.sheila_dunn.06",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.06.wav",
+   "bytes": 428204,
+   "length_s": 8.92,
+   "sha256": "8bdc18d444bf5ce6c8236e642ab525daa38604da4d2ab4eee8b50aa9fbaba5f4",
+   "watermark": 1.0,
+   "rms_db": -26.9
+  },
+  {
+   "id": "s1.l04.sheila_dunn.07",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.07.wav",
+   "bytes": 407084,
+   "length_s": 8.48,
+   "sha256": "5815f696dca470021de0fcc28211f92c55450022292a80d4443b7eb762dcb1e1",
+   "watermark": 1.0,
+   "rms_db": -27.2
+  },
+  {
+   "id": "s1.l04.sheila_dunn.08",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.08.wav",
+   "bytes": 379244,
+   "length_s": 7.9,
+   "sha256": "c8b4f10e4118c543054ba7b1d21444b6fafce1cbe3ecc1841355068a4a31bdf3",
+   "watermark": 1.0,
+   "rms_db": -26.4
+  },
+  {
+   "id": "s1.l04.sheila_dunn.09",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.09.wav",
+   "bytes": 497324,
+   "length_s": 10.36,
+   "sha256": "9eacc71757b6184fa77da96731a6566725d650b8f4075d4c59f39c7657be8544",
+   "watermark": 1.0,
+   "rms_db": -27.2
+  },
+  {
+   "id": "s1.l04.sheila_dunn.10",
+   "path": "media/pc/voice/sheila_dunn/s1.l04.sheila_dunn.10.wav",
+   "bytes": 336524,
+   "length_s": 7.01,
+   "sha256": "bc0d738f4c69d14400580a42c35e6595022611736ad95e8af2824ff6125921e5",
+   "watermark": 1.0,
+   "rms_db": -27.3
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.04",
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.04.wav",
+   "bytes": 331724,
+   "length_s": 6.91,
+   "sha256": "0ce1692d74a28cccf4284730154fce601c21a7125a72a00a0799d28be5ea4a58",
+   "watermark": 1.0,
+   "rms_db": -26.7
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.10",
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.10.wav",
+   "bytes": 351404,
+   "length_s": 7.32,
+   "sha256": "9d64dda956db015c19f0d10d917aa3333980c9b89959d72e2d13852b10f88cd8",
+   "watermark": 1.0,
+   "rms_db": -27.6
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.11",
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.11.wav",
+   "bytes": 70124,
+   "length_s": 1.46,
+   "sha256": "45fa87cd859dca979ad4c5ba349ca5ed861de873d1d1a241cdcb2d52219bccd0",
+   "watermark": 1.0,
+   "rms_db": -26.7
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.13",
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.13.wav",
+   "bytes": 285644,
+   "length_s": 5.95,
+   "sha256": "c45bea3cb363564d6ea3b912a12c5775d151d92ec197e1854f026e6ce3b4d8d8",
+   "watermark": 1.0,
+   "rms_db": -27.4
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.14",
+   "path": "media/pc/voice/sheila_dunn/s1.the_count.sheila_dunn.14.wav",
+   "bytes": 378284,
+   "length_s": 7.88,
+   "sha256": "2e5ec76b29580a33cfb45e368124e500cc014749c122a8c2b5f558fb0286ba75",
+   "watermark": 1.0,
+   "rms_db": -26.3
+  },
+  {
+   "id": "s1.claim.sheila_dunn.03",
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.03.wav",
+   "bytes": 228044,
+   "length_s": 4.75,
+   "sha256": "45bc27f4495047ae00280035a9f49c68476a1b1e7a6070b125be2ed5295d5fe4",
+   "watermark": 1.0,
+   "rms_db": -26.8
+  },
+  {
+   "id": "s1.claim.sheila_dunn.04",
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.04.wav",
+   "bytes": 383084,
+   "length_s": 7.98,
+   "sha256": "c496aeec7c73fd6a174579a7734508544a35fd2e149b513858d200560f4020b3",
+   "watermark": 1.0,
+   "rms_db": -26.9
+  },
+  {
+   "id": "s1.claim.sheila_dunn.05",
+   "path": "media/pc/voice/sheila_dunn/s1.claim.sheila_dunn.05.wav",
+   "bytes": 249164,
+   "length_s": 5.19,
+   "sha256": "634617e90f93b89e6224b8c9e6fae722603e3e490d496a4590438e60d782b47c",
+   "watermark": 1.0,
+   "rms_db": -27.8
+  },
+  {
+   "id": "s1.fail_forward.sheila_dunn.02",
+   "path": "media/pc/voice/sheila_dunn/s1.fail_forward.sheila_dunn.02.wav",
+   "bytes": 382764,
+   "length_s": 11.96,
+   "sha256": "c7d9ddeadf238ec85f53bbedd6a9dbc4beeb6ab0b34ca9b301253669008d5056",
+   "watermark": 1.0,
+   "rms_db": -26.5
+  },
+  {
+   "id": "s1.fail_forward.sheila_dunn.03",
+   "path": "media/pc/voice/sheila_dunn/s1.fail_forward.sheila_dunn.03.wav",
+   "bytes": 419084,
+   "length_s": 8.73,
+   "sha256": "b3387b9b3df8726a5ce744e583daa08df8b5c6d55aa7431a8ea3a4d7437db344",
+   "watermark": 1.0,
+   "rms_db": -25.8
+  },
+  {
+   "id": "s1.lead.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.01.wav",
+   "bytes": 325004,
+   "length_s": 6.77,
+   "sha256": "06701e41a57d4a675a9eb59cefbcea6e933525880b37bdbfc9423b31f650841b",
+   "watermark": 1.0,
+   "rms_db": -26.4
+  },
+  {
+   "id": "s1.lead.sheila_dunn.02",
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.02.wav",
+   "bytes": 382604,
+   "length_s": 7.97,
+   "sha256": "c4710df56137176ce559d238f5b8b5d2e9e756b570f06a23296c84359beb4092",
+   "watermark": 1.0,
+   "rms_db": -26.5
+  },
+  {
+   "id": "s1.lead.sheila_dunn.03",
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.03.wav",
+   "bytes": 281804,
+   "length_s": 5.87,
+   "sha256": "9fbdae3ef29a7602859faa527c4d956b27831fcf49b4a3914731f22007e58661",
+   "watermark": 1.0,
+   "rms_db": -26.4
+  },
+  {
+   "id": "s1.lead.sheila_dunn.04",
+   "path": "media/pc/voice/sheila_dunn/s1.lead.sheila_dunn.04.wav",
+   "bytes": 380684,
+   "length_s": 7.93,
+   "sha256": "be2b3f3a7bb16a02b67cfe4ff4db16ccfeef2c17325fbedf1c7f200e1bb6abb4",
+   "watermark": 1.0,
+   "rms_db": -27.2
+  },
+  {
+   "id": "s1.route.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.route.sheila_dunn.01.wav",
+   "bytes": 293804,
+   "length_s": 6.12,
+   "sha256": "aefeed32646ace81422e739b25d7aaac70fc07f54db2f3549896a74db09a49c1",
+   "watermark": 1.0,
+   "rms_db": -27.6
+  },
+  {
+   "id": "s1.route.sheila_dunn.02",
+   "path": "media/pc/voice/sheila_dunn/s1.route.sheila_dunn.02.wav",
+   "bytes": 403244,
+   "length_s": 8.4,
+   "sha256": "68edf450fa8157f6b0c1ba09b04126897e3c34d3f57043e6e3e4d0373071d61b",
+   "watermark": 1.0,
+   "rms_db": -27.7
+  },
+  {
+   "id": "s1.route.sheila_dunn.03",
+   "path": "media/pc/voice/sheila_dunn/s1.route.sheila_dunn.03.wav",
+   "bytes": 241004,
+   "length_s": 5.02,
+   "sha256": "0359f93a6d5ed5d9fc3b755929ea11aa7724047f74c8d6166840cada582f1213",
+   "watermark": 1.0,
+   "rms_db": -28.2
+  },
+  {
+   "id": "s1.key_fact.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.key_fact.sheila_dunn.01.wav",
+   "bytes": 339404,
+   "length_s": 7.07,
+   "sha256": "1eeb467ecc012ce75a7ce345762db47cd749ce8ebcbd0aa408240fe97e6ac258",
+   "watermark": 1.0,
+   "rms_db": -25.2
+  },
+  {
+   "id": "s1.key_fact.sheila_dunn.02",
+   "path": "media/pc/voice/sheila_dunn/s1.key_fact.sheila_dunn.02.wav",
+   "bytes": 301964,
+   "length_s": 6.29,
+   "sha256": "54950f818a7dab297dc98b2a6e01e8cf461a06fe59cd622fb4e2532512022d88",
+   "watermark": 1.0,
+   "rms_db": -26.6
+  },
+  {
+   "id": "s1.stf.cab_landing.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.cab_landing.sheila_dunn.01.wav",
+   "bytes": 200684,
+   "length_s": 4.18,
+   "sha256": "2f7034efd39df08970d6b64914504f55a52e1a8b80a40d30faced70db3aad4d0",
+   "watermark": 1.0,
+   "rms_db": -25.4
+  },
+  {
+   "id": "s1.stf.refusal.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.refusal.sheila_dunn.01.wav",
+   "bytes": 190124,
+   "length_s": 3.96,
+   "sha256": "2083e76207d00a331a950f7b18d4624d29c00bc932a781bcac88679a8026475f",
+   "watermark": 1.0,
+   "rms_db": -27.3
+  },
+  {
+   "id": "s1.stf.fight_won.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.fight_won.sheila_dunn.01.wav",
+   "bytes": 239084,
+   "length_s": 4.98,
+   "sha256": "24813a60687652258c8d7457865ef9bd7a9009f212f8110b6c71989ad2eb16e5",
+   "watermark": 1.0,
+   "rms_db": -28.8
+  },
+  {
+   "id": "s1.stf.fight_lost.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.fight_lost.sheila_dunn.01.wav",
+   "bytes": 240044,
+   "length_s": 5.0,
+   "sha256": "5b41c021eba479c404358c63441692271058dc72469ac0a50df7e65e3914639d",
+   "watermark": 1.0,
+   "rms_db": -27.0
+  },
+  {
+   "id": "s1.stf.search_downed.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.search_downed.sheila_dunn.01.wav",
+   "bytes": 196364,
+   "length_s": 4.09,
+   "sha256": "7487eeb65aaa40194a902f964305b09a083f8929741584dded1b8b2e018fdf83",
+   "watermark": 1.0,
+   "rms_db": -25.9
+  },
+  {
+   "id": "s1.stf.hard_look.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.hard_look.sheila_dunn.01.wav",
+   "bytes": 169964,
+   "length_s": 3.54,
+   "sha256": "087b930ba95a760a159ea575bc19ad1b73dafb779e8227d9314a7f3daf401983",
+   "watermark": 1.0,
+   "rms_db": -27.4
+  },
+  {
+   "id": "s1.stf.threat.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.threat.sheila_dunn.01.wav",
+   "bytes": 202604,
+   "length_s": 4.22,
+   "sha256": "97c792c649a862219457dd539c7da2b11b2f8df7e1c1e8fedf44fee5d0274cc6",
+   "watermark": 1.0,
+   "rms_db": -26.8
+  },
+  {
+   "id": "s1.stf.terms.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.terms.sheila_dunn.01.wav",
+   "bytes": 239084,
+   "length_s": 4.98,
+   "sha256": "a35890a4aebdbc1db715f2bebe1818f4950966a7fa13c3e76ded5d819633f34c",
+   "watermark": 1.0,
+   "rms_db": -28.1
+  },
+  {
+   "id": "s1.stf.mercy.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.mercy.sheila_dunn.01.wav",
+   "bytes": 189164,
+   "length_s": 3.94,
+   "sha256": "fdc506de5c333910318a1cd43f5666fe47464b7421774cdfc78504eb5576c6ee",
+   "watermark": 1.0,
+   "rms_db": -27.9
+  },
+  {
+   "id": "s1.stf.free_fare.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.free_fare.sheila_dunn.01.wav",
+   "bytes": 220364,
+   "length_s": 4.59,
+   "sha256": "d59f3400a25ee9e456702c3ca9a6487212b375fa6551bdc1b5d93604b97cf011",
+   "watermark": 1.0,
+   "rms_db": -26.0
+  },
+  {
+   "id": "s1.stf.lie.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.lie.sheila_dunn.01.wav",
+   "bytes": 260204,
+   "length_s": 5.42,
+   "sha256": "2f0df173ce5276d620ba7f2ae07674dfceeaeaca6a61b7574fe9861bbcdea81c",
+   "watermark": 1.0,
+   "rms_db": -28.4
+  },
+  {
+   "id": "s1.stf.door_forced.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.door_forced.sheila_dunn.01.wav",
+   "bytes": 193484,
+   "length_s": 4.03,
+   "sha256": "1d3a83e1e16bbf3005c670f200cca8840408c2394d7cb025482d810e8a50ab7f",
+   "watermark": 1.0,
+   "rms_db": -26.4
+  },
+  {
+   "id": "s1.stf.theft.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.theft.sheila_dunn.01.wav",
+   "bytes": 201164,
+   "length_s": 4.19,
+   "sha256": "da34c2f57d4f62170684822783f112c8fa9957c2b3e1535125ba6642ed0367ef",
+   "watermark": 1.0,
+   "rms_db": -27.5
+  },
+  {
+   "id": "s1.stf.hit_helped.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.hit_helped.sheila_dunn.01.wav",
+   "bytes": 207884,
+   "length_s": 4.33,
+   "sha256": "887ea7506cdd6534cc88c7d0d9d7f2da96f4c57b4d1819c267f59edee852e63f",
+   "watermark": 1.0,
+   "rms_db": -26.6
+  },
+  {
+   "id": "s1.stf.hit_run.sheila_dunn.01",
+   "path": "media/pc/voice/sheila_dunn/s1.stf.hit_run.sheila_dunn.01.wav",
+   "bytes": 225644,
+   "length_s": 4.7,
+   "sha256": "bc0e0306d5d87b5f40e078e4b44437e2fffc39d0f9cd259b7c93816379674360",
+   "watermark": 1.0,
+   "rms_db": -26.6
   }
  ],
- "held": []
+ "held": [
+  {
+   "id": "s1.l04.sheila_dunn.04",
+   "why": "lasts 4.66 s, outside 5.6-10.4"
+  },
+  {
+   "id": "s1.l01.sheila_dunn.05",
+   "why": "lasts 7.35 s, outside 7.5-14.1"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.03",
+   "why": "lasts 9.16 s, outside 10.0-18.8"
+  },
+  {
+   "id": "s1.the_count.sheila_dunn.05",
+   "why": "lasts 5.40 s, outside 5.8-11.0"
+  },
+  {
+   "id": "s1.claim.sheila_dunn.01",
+   "why": "lasts 5.14 s, outside 5.3-9.9"
+  },
+  {
+   "id": "s1.claim.sheila_dunn.02",
+   "why": "lasts 5.29 s, outside 5.6-10.4"
+  },
+  {
+   "id": "s1.fail_forward.sheila_dunn.01",
+   "why": "lasts 9.39 s, outside 9.5-17.7"
+  },
+  {
+   "id": "s1.stf.blow_downed.sheila_dunn.01",
+   "why": "lasts 2.59 s, outside 2.8-5.2"
+  }
+ ]
 }
