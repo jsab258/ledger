@@ -197,10 +197,10 @@
    ],
    "mark": "first, Fable",
    "status": "ready",
-   "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 99,
+   "attempts": 2,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 141,
    "need": 10,
    "builder": "fable",
    "red_commit": "d08ba86a1d9ee9aa77c9d6b8e990690e2db1c729",
@@ -214,9 +214,9 @@
     "scope": "the rows and the tenfoot of S01's shape card left to the step that builds S01's drive (no plot or road in map.json); audit line"
    },
    "attempt_builder": {
-    "attempt": 1,
+    "attempt": 2,
     "builder": "fable",
-    "why": "planned; PF 39.0 + one slice 9.3 < 95; reading 39% at 2026-12-09T00:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)"
+    "why": "planned; PF 47.0 + one slice 6.3 < 95; reading 47% at 2026-12-09T04:14+01:00 + 0.00 Fable builder hours x f 4.7 (measured, the newest of 2 intervals)"
    },
    "amended": {
     "at": "2026-12-09T01:55:00+01:00",
@@ -226,6 +226,19 @@
     "ruling": "Verification of attempt 1 slice 1 stopped at check 2 on the builder's flags, not failed: the harness's frame mirrored map.json (the harbour drawn north of The Quay), so the reads now take world z = minus map y; the landing stand moved out of the snooker hall's plot to map (15, 2, 6) and the office stand into the front room at (129.9, 10.5, 1.6). Under the amended oracles the slice 1 build fails O1 (0 cells every place) and O2 (doors 15 to 33 m off); a scratch copy mirrored back by one parent group passes O1, O2, O4 and O3's machine screens. Not counted as a failed attempt; slices_left unchanged.",
     "next_action": "Builder, slice 2: draw the map's town with map y to world minus z (not a mirroring scale, so lettering still reads true and the prototype's offset still clears it), then O1 to O4 on both seeds. With the landing stand now outside quay_snooker, B-072's reason for leaving The Quay's north side undrawn is gone; drawing it is the builder's choice within 4.1.5 (a fixed camera's view along the street ends on a building or a turn).",
     "judge_notes_slice1": "Slice 1's six frames a seed (before the amendment) were readable, nobody misplaced, no words, each matching its note; the end frame is the prototype's town under Frank (B-069), allowed until A4's walk. Not a verdict record: the next verification judges the new build's frames."
+   },
+   "verified": {
+    "at": "2026-12-09T04:21:20+01:00",
+    "by": "hb-20261209-0343-verify",
+    "attempt": 1,
+    "result": "failed",
+    "checks": "1 guards clean (read-only guard over merge base 1b9ac74a to f37b34dd, commit guard, append-only, hand-off valid, faults empty); 2 O1 (19 places at 1.0), O2 (50 drawn, 28 owed, none missing), O4 (worst 0.185) twice, O3 judged on both seeds (all six frames pass all four criteria; verdicts kept outside git, the seeds' frames within 1.1% of pixels) twice; 3 none (two seeds); 4 all eleven A1 oracles pass (O2 p999 2.1 and 2.2 ms), A2-O2 and O3 (10 of 10 goldens) pass, A3's four pass; A2-O1 FAILS: DEAD RULES 2 (kind 6), spine.townMap and spine.townRooms exported from src/game/spine.js and called only by src/render/maptown.js, 0 on stage-1-build's head; 5 the monitors over 6,000 ticks and the door-output check not finished (the session's machine restarted); 6 B-069 to B-077 accepted (B-069's frame sentence and B-072 superseded by B-074 and B-075; B-069's offset of the prototype's town goes at A4), cover check 0 failures, no new money holders or triggers; 7 code homes for all nine rows in src/render/maptown.js, no save bump",
+    "build": "ce85f9d01c7e",
+    "failure_note": "stage-1-wip/A4a 12b29e9d (merged up to date with stage-1-build first, d5c09f2c)"
+   },
+   "attempt_failed_1": {
+    "at": "2026-12-09T04:21:20+01:00",
+    "check": "4 and 5: dead rules zero (A2-O1)"
    }
   },
   {
@@ -1574,6 +1587,33 @@
    "builder_tokens": 381168,
    "builder_ms": 2509871,
    "checkpoint": "f37b34dd"
+  },
+  {
+   "run": "hb-20261209-0343-verify",
+   "role": "verify",
+   "step": "A4a",
+   "start": "2026-12-09T03:43:00+01:00",
+   "end": "2026-12-09T04:21:20+01:00",
+   "minutes": 38.3,
+   "did": "A4a attempt 1 verified and failed: ready-made start matched; stage-1-wip/A4a brought up to date; build ce85f9d01c7e matched the builder's; A4a O1 to O4 pass twice on both seeds with O3 judged; A1 all eleven, A2-O2, A2-O3 and A3's four pass; A2-O1 dead rules 2 (two src/game exports read only by the drawing); failure note pushed to stage-1-wip/A4a (12b29e9d); status building, attempts 2, slices_left 4; monitors over 6,000 ticks not finished after a machine restart",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0443-build",
+   "role": "build",
+   "step": "A4a",
+   "start": "2026-12-09T04:43:53+01:00",
+   "end": "2026-12-09T05:28:30+01:00",
+   "minutes": 44.6,
+   "did": "A4a attempt 2 slice 1: ready-made start matched; builder (Claude Fable 5.2, maximum effort) 04:45 to 05:27, returned ready to verify; townMap and townRooms taken out of src/game/spine.js, the drawing reads map.json and rooms.json and its tune text rows itself (B-078); builder reports dead rules 0, A4a O1, O2, O4 pass and O3 machine screens pass on both seeds (judge owed), A1 eleven, A2 three and A3 four pass, monitors over 6,000 ticks both seeds with only known breaches, door outputs pass door_check; flags: A2-O3 needs ue-probe/perception-golden and production/specs outside the builder's sparse copy (passed in a scratch tree), a stall of about 2.3 s after the title while the town is built (A1-O11 still passes), data.js text() exported with no caller for the verifier to rule on; hand-off valid; read-only guard and commit guard clean in the copy and over the pushed range",
+   "model": "Claude Opus 5.5 (session), Claude Fable 5.2 (builder)",
+   "builder": "fable",
+   "builder_why": "planned; PF 47.0 + one slice 6.3 < 95; reading 47% at 2026-12-09T04:14+01:00 + 0.00 Fable builder hours x f 4.7 (measured, the newest of 2 intervals)",
+   "builder_tokens": 333967,
+   "builder_ms": 2503027,
+   "checkpoint": "57ad5af9"
   }
  ],
  "reviews": [
@@ -1843,8 +1883,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T02:14+01:00",
-   "percent": 44
+   "at": "2026-12-09T04:14+01:00",
+   "percent": 47
   }
  }
 }
