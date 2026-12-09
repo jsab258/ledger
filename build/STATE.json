@@ -957,7 +957,7 @@
   },
   {
    "id": "C24",
-   "title": "Lee's \u00a315 three ways",
+   "title": "Lee's £15 three ways",
    "share": 1.7,
    "planned_hours": [
     0.9,
@@ -1766,7 +1766,17 @@
  "harness_due": [
   {
    "piece": "perturbations for second routes",
-   "before": "A4"
+   "before": "A4",
+   "status": "done",
+   "done": {
+    "at": "2026-12-09T07:53:00+01:00",
+    "by": "hb-20261209-0744-verify",
+    "files": "harness/perturb.mjs, harness/tests/perturb_test.mjs, harness/README.md",
+    "built": "P, S, R; H and N refused by name (due before C5)",
+    "caught": "on the real game, seeds 1990 and 20261207: a door pad that reaches nothing fails P; a load landing 30 steps past its save fails S and R",
+    "clean": "P, S and R pass on stage-1-build's head (build e1c6e562d229), both seeds; 35 offline cases",
+    "harness_minutes": 9
+   }
   },
   {
    "piece": "keyframe capture and its rubric",
@@ -1799,6 +1809,10 @@
     "clean": "all three passed twice on the green A1 build 05c48fb6de88, both seeds; A1 stays green",
     "harness_minutes": 14
    }
+  },
+  {
+   "piece": "perturbations H and N (another hour in the window, night, by the wait key), in harness/perturb.mjs beside P, S and R",
+   "before": "C5"
   }
  ],
  "lab_notes": {},
