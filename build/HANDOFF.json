@@ -1,153 +1,159 @@
 {
  "kind": "slice",
- "step": "A3",
+ "step": "A4a",
  "attempt": 1,
  "slice": 1,
- "run": "hb-20261208-2044-build",
- "model": "Claude Opus 5.5",
- "written": "2026-12-08T21:24:10+01:00",
+ "run": "hb-20261209-0044-build",
+ "model": "Claude Fable 5.2",
+ "written": "2026-12-09T01:42:00+01:00",
  "status": "ready to verify",
  "what_changed": [
-  "data/: the blueprint's data homes carried by test/builder/a3_carry.py (289 JSON files plus tools/ and map-topdown.svg); 2,693 records without src mended from their own source field, their group's src or their file's sources (map.json's three groups name their design rows, B-063); cover.json and verbs.json given formats in data/schemas.json and the 120 s clock (B-060); lines/shared-street.json split in order into it and shared-street-2.json for the 500 KB cap (B-061). Validator: 0 failures over 289 files, 0 of 9,631 records without src. data/tune.json kept as the game's (A1).",
-  "Every sweep row homed: test/builder/a3_homes.py names 19 rows' part ids in the src of the records holding their figures; 2.12.3's soft key written onto the Harbour Board clerk's file from the part's words (B-062). O4: 0 of 155.",
-  "The game reads every home: src/game/spine_files.js (made by test/builder/a3_spine_index.py; rerun it when a data file is added or removed) bundles each JSON file of data/ as its text (tune.json and fares.json through data.js and tune/fares.js); src/game/spine.js parses each once on first use and checks at start that each states tune.json's game hour and each person his src, its faults shown by main.js. O1: 0 homes unread. Bundled as object literals the data had put about 0.9 s on the time to title here; as text the title comes as before (A1-O11 5,123 and 5,090 ms against 5,713 and 5,165 on the A2 build, B-067).",
-  "The 14 fares: src/game/tune/fares.js reads the 22 lines it shares with the blueprint's rides from data/fares.json by ride id and place (said()); FARES is identical at runtime (B-066).",
-  "The numbers lint clean: test/builder/a3_numbers.mjs moved all 778 literals of the 47 files over the record into data/tune.json rows (group code.<file>, src naming file and line, builder's first value; clock.game_minutes_per_hour, clock.game_minutes_per_day and clock.real_seconds_per_real_minute shared units), read back by num() as module constants (B-064, its count corrected by B-068). 563 new rows.",
-  "One owner per fact: test/builder/a3_tune_homes.mjs made the 211 tune-table numbers data/tune.json also carries read from it (the 77 exports identical at runtime, B-065)."
+  "src/render/maptown.js (new; opens with its row ids): the town drawn from data/map.json in the map's own frame as the harness reads it. The road plan (INV-23): The Quay, Quay Street, the yards' lane, the gap and the ginnel as ribbons with pavements and kerbs cut where a carriageway crosses, Quay Street's climb from map.json's built note (flat 12 m, then up 3.0 m), the quay's edge with its cope, wall, bollards, ladders and the water. Quay Street's 14 buildings from the kit (5.3.1, 4.1.1): brick carcass, slate roof with a stack on the party wall, sash windows with sills and lintels, shopfronts with fascia, pilasters, stall riser and window, house fronts, backs with a door and a window; each stands at its street's level at its front door. Their 13 yards (the east side's with walls, copings and gates; the west side's gardens walled on their own outlines, with their gates onto the ginnel), Mickey's with its back fence at the vault place, its two bays, shed and outhouse from data/rooms.json. The ferry landing as a deck on piles with rails, barred gates and a gangway, its shelter, both ranks, lamp columns, kiosks, the pillar box, bin, bus stop pole, bench and name plates, each where map.json puts it.",
+  "Mickey's office built inside (4.3.1, INV-24), from data/rooms.json: plate glass and a glazed door onto the street, lino, linings, ceiling and tubes, partitions on the rooms' outlines with a doorway at each connection (the one toward the back room a half-glazed screen with its door open, B-071), and every object of its ground-floor rooms at its place: counter, flap, fare book, telephone, ashtray, radio desk and sets, chair, Sheila's desk, cabinets, bench, boards, the kettle on its shelf.",
+  "Doors: 39 drawn, every whitelist door of the plots drawn and no other, each at its whitelist place and marked userData.ledgerDoor with its id, once; all 28 owed for S01's places are among them (O2: 0 missing, 0 off, both seeds).",
+  "src/render/effects.js, core.js, sync.js, src/main.js: the renderer is attached to the harness reads (window.__ledgerReads.attach). The prototype's town, which Frank still walks, hangs under the scene 3,000 m south of the map's (B-069): its cameras hang with it, its lamp map, water and rain read places less the offset, name tags add it, the sun's target and the sky light are kept true, and the sky is drawn round any camera at the far plane. The map's town is built once the title is up (about 0.5 s here).",
+  "data/tune.json: 28 rows in group kit (test/builder/a4a_kit_rows.py, safe to run again, written in as text so no other row changes), each with its src; src/game/spine.js: townMap() and townRooms() read data/map.json and data/rooms.json.",
+  "test/builder/a4a_look.mjs: the builder's check (one seed, in play as the oracles reach it): every S01 place's drawn share, the doors against the whitelist, page errors, and a picture from each fixed stand and the game's own camera, with six further views on --more, saved outside the repository.",
+  "Results on the final build cd5fff47bf4f (commit 65b2d22e), node test/oracles/A4a/run.mjs: O1 passes (each of the 19 places at 1.0, both seeds); O2 passes (39 doors drawn, the 28 owed all there, none off its place or drawn twice); O4 passes (20 pictures a seed, worst near black 0.284 against 0.9); O3 takes six frames a seed with every machine screen passing (worst near black 0.285, least luma spread 37.1 against 6) and fails only as judge owed. The three builds before it (d440236ba047, c17d777ef96b, 4a3cddb4a642) gave the same passes. Builder's checks on the final source: determinism lint 0 in 120 files, numbers lint 0 over, data validator 0 failures in 289 files, A3's four oracles pass, the read-only and commit guards clean at every commit. A1-O6 and O9 pass on the build before the last (4a3cddb4a642: faults on screen, input moves Frank; the last change touched only the gardens' walls in maptown.js); A1-O10 and O11 passed on an earlier build of this slice (b573fe73026c: real frames, launch on load), before the later looks-only changes."
  ],
  "files_touched": [
   "build/DECISIONS.md",
   "build/HANDOFF.json",
   "build/PROGRESS.md",
-  "src/clock.js",
-  "src/drive.js",
-  "src/fares.js",
-  "src/game/acts.js",
-  "src/game/back.js",
-  "src/game/book.js",
-  "src/game/carry.js",
-  "src/game/cars.js",
-  "src/game/core.js",
-  "src/game/count.js",
-  "src/game/crew.js",
-  "src/game/crime.js",
-  "src/game/dial.js",
-  "src/game/econ.js",
-  "src/game/endings.js",
-  "src/game/fares.js",
-  "src/game/feel.js",
-  "src/game/fightx.js",
-  "src/game/firm.js",
-  "src/game/foot.js",
-  "src/game/hour1.js",
-  "src/game/jobsx.js",
-  "src/game/law.js",
-  "src/game/ledgerx.js",
-  "src/game/life.js",
-  "src/game/outfit.js",
-  "src/game/pieces/crew.js",
-  "src/game/pieces/eyes.js",
-  "src/game/pieces/fights.js",
-  "src/game/pieces/jobs.js",
-  "src/game/pieces/law.js",
-  "src/game/pieces/life.js",
-  "src/game/pieces/money.js",
-  "src/game/pieces/rise.js",
-  "src/game/pieces/rivals.js",
-  "src/game/pieces/story.js",
-  "src/game/pieces/talk.js",
-  "src/game/rise.js",
-  "src/game/rivals.js",
+  "data/tune.json",
   "src/game/spine.js",
-  "src/game/spine_files.js",
-  "src/game/step.js",
-  "src/game/time.js",
-  "src/game/town.js",
-  "src/game/traces.js",
-  "src/game/tune/cars.js",
-  "src/game/tune/dial.js",
-  "src/game/tune/fares.js",
-  "src/game/tune/feel.js",
-  "src/game/tune/fightx.js",
-  "src/game/tune/foot.js",
-  "src/game/tune/law.js",
-  "src/game/tune/rise.js",
-  "src/game/tune/rivals.js",
-  "src/game/walks.js",
-  "src/ledger.js",
   "src/main.js",
-  "src/player.js",
-  "src/scenes.js",
-  "test/builder/a1_fixed_step.mjs",
-  "test/builder/a3_carry.py",
-  "test/builder/a3_homes.py",
-  "test/builder/a3_numbers.mjs",
-  "test/builder/a3_spine_index.py",
-  "test/builder/a3_tune_homes.mjs",
-  "data/ (297 files: the 35 homes of the Builds line, see a3_carry.py)",
-  "build/HANDOFF.json"
+  "src/render/core.js",
+  "src/render/effects.js",
+  "src/render/maptown.js",
+  "src/render/sync.js",
+  "test/builder/a4a_kit_rows.py",
+  "test/builder/a4a_look.mjs"
  ],
- "failing_oracles": [],
+ "failing_oracles": [
+  {
+   "oracle": "A4a-O3 fixed-camera keyframes",
+   "last_error": "judge owed: no verdicts record (A4A_VERDICTS). The machine screens pass at both seeds, six frames a seed; the judged half is the verifier's."
+  }
+ ],
  "open_items": {
   "not_designed": [
-   "A3 plays nothing. A player will meet the old fare table's hours, pick-up places and way texts, which the blueprint's rides redesign (ids by person, hours as windows); the fares system's step takes the rides (B-066).",
-   "The 512 numbers only the tune tables (src/game/tune/) hold have no data row yet; whether they move into data/tune.json (at 476,651 of 512,000 bytes) or a second tune file with its own format is open."
+   "Frank cannot reach the map's town: he still walks the prototype's, 3,000 m off, and the game's own camera never shows the new street. A player will expect to walk from the landing up Quay Street and into Mickey's; ground height on the hill, walls that stop him, the quay edge (4.2.4), doors that open and the camera inside the new rooms are the walk's (A4), none built here.",
+   "Night on the map's town: its lamp columns are drawn but give no light there (the prototype's lamp map does not cover it), so after dark it would stand unlit. Pools of lamp light on the map's street are not built; the 20 November fault of a yard black at night would return the day Frank walks there.",
+   "Rain on the map's ground: the wet, mirroring street is the prototype's ground shader; the map's roads and pavements are plain and would not show wet.",
+   "No boat lies at the map's landing and no car stands on either rank: both are the simulation's things, placed by play, not by the drawing.",
+   "Only the ground floor of Mickey's has an inside. A player will try the stair to the flat, the other shops and Ada's door; they are solid.",
+   "The buildings of The Quay (the smoke house, the snooker hall, Regent House, Rinaldi's, Metcalfe's, the second-hand shop), Back Parade and North Road are not drawn, so the view along the quay and up Quay Street ends in haze, not on a building (4.1.5)."
   ],
   "cannots": [
    {
-    "what": "lines/shared-street.json cannot be one file under the 500 KB cap (1,088,203 bytes; 882,520 compact).",
-    "workaround_tried": "compact JSON first; still over, so split in order into two parts read as one bank (B-061)."
+    "what": "The prototype's town and the map's cannot stand in one picture: they fill the same ground, and the harness's fixed cameras draw whatever the game's scene holds.",
+    "workaround_tried": "Looked for a way to leave the prototype's coordinates alone (two scenes, layers, hiding by camera): each either shows both towns from a fixed stand or makes the game answer the test's camera. Moved everything the prototype draws bodily under the scene instead and mended the six places that read world positions (B-069)."
    },
    {
-    "what": "map.json cannot carry its file's whole sources on each of its 2,214 records without src (1,655,274 bytes).",
-    "workaround_tried": "compact JSON with the whole sources; then each group's own design rows, 452,929 bytes (B-063)."
+    "what": "The harness's frame cannot be map.json's without mirroring it (world z = map y with y up).",
+    "workaround_tried": "None is the builder's to make: the oracles measure in that frame. Built as read, signs painted to read true, flagged in B-070 for the verifier before A4."
    },
    {
-    "what": "A2-O3 (the town goldens) cannot run in this copy: ue-probe/perception-golden is outside the sparse set (ENOENT).",
-    "workaround_tried": "none possible here; A3 changed no town file (src/game/sim and the bridge untouched); the verifier's full checkout runs it."
+    "what": "The fixed stand 'landing' cannot see the landing once the snooker hall is drawn: it lies inside that plot, 6 m up.",
+    "workaround_tried": "Drew every plot in reach first and saw the inside of the hall's roof from the stand; then drew only this step's streets (B-072)."
+   },
+   {
+    "what": "The fixed stand 'mickeys_office_inside' cannot see the front room through the wall data/rooms.json puts between them: it stands in the back room.",
+    "workaround_tried": "First build drew the wall plain, the open door leaf across the view; then a half-glazed screen with the door swung into the back room (B-071)."
+   },
+   {
+    "what": "Mickey's rank cannot be painted whole on the road: its line in map.json lies 0.2 m from the kerb, so a 2.5 m bay runs 1.05 m onto the pavement.",
+    "workaround_tried": "First draped the paint over the kerb (the word smeared across the step); now the rank's mesh spans its strip as A4a-O1 measures it and the bay and word are painted on the carriageway part only."
+   },
+   {
+    "what": "The time to title could not be compared with A3's record (5,123 and 5,090 ms): this box now gives 9,269 and 7,186 ms for the A3 build itself.",
+    "workaround_tried": "Timed both builds here back to back with A1-O11: the A3 build 9,269 and 7,186 ms, this slice's 7,872 and 8,342 ms; measured the map town's own build at about 0.5 s and moved it to after the title."
    }
   ],
   "number_sources": [
    {
-    "row": "data/tune.json code.* and code.top.* rows (563)",
-    "source": "builder's first value: each the value written in code at the A3 opening, its src naming the file and line"
+    "row": "data/tune.json kit.parade.ground_m 3.4, kit.parade.upper_m 2.8, kit.terrace.storey_m 2.925",
+    "source": "a part's standard: 5.3.1 prior research, TERRACE-KIT-TABLE"
    },
    {
-    "row": "data/tune.json clock.game_minutes_per_hour 60, clock.game_minutes_per_day 1440, clock.real_seconds_per_real_minute 60",
-    "source": "builder's first value: units of the game clock (law 5, the 120 s hour)"
+    "row": "data/tune.json kit.window.width_m 1.03, kit.window.height_m 1.65",
+    "source": "a part's standard: 5.3.1 TERRACE-KIT-TABLE (1.00 to 1.06 by 1.62 to 1.69 m), the middle taken"
    },
    {
-    "row": "data/people/christine_pickering.json soft_keys",
-    "source": "2.12.3's standard (no number)"
+    "row": "data/tune.json kit.quay.cope_deep_m 0.3, kit.quay.cope_proud_m 0.05",
+    "source": "a part's standard: 4.2.1 prior research south-quay (the 50 mm is chosen there, no source)"
    },
    {
-    "row": "data/schemas.json cover.json revolver_through 0 to 1",
-    "source": "cover.json's how_to_read (a chance), CS-37"
+    "row": "data/tune.json kit.quay_street.flat_m 12",
+    "source": "a data row: data/map.json roads quay_street built.climb_note"
+   },
+   {
+    "row": "data/tune.json kit.yard.gate_m 1.6",
+    "source": "a data row: data/rooms.json mickeys_yard gate_quay w"
+   },
+   {
+    "row": "data/tune.json kit.door.width_m 0.9",
+    "source": "a data row (data/rooms.json inner doors, w 0.9), used for every door: builder's first value"
+   },
+   {
+    "row": "data/tune.json kit.door.height_m 2.0, kit.roof.pitch_deg 32, kit.yard.wall_m 2.0, kit.shelter.height_m 2.6, kit.rank.width_m 2.5, kit.landing.gangway_m 3.0",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/tune.json kit.hill.full_m 31, kit.hill.zero_m 60",
+    "source": "builder's first value: how far Quay Street's climb carries to ways with no levels in map.json"
+   },
+   {
+    "row": "data/tune.json kit.zone.x0_m -20, x1_m 175, y0_m -30, y1_m 82; kit.streets; kit.interiors",
+    "source": "builder's first value for the reach; kit.streets from the step block (Quay Street), kit.interiors from INV-24 (Mickey's office)"
+   },
+   {
+    "row": "data/tune.json kit.old_town.offset_z_m -3000",
+    "source": "builder's first value (B-069)"
+   },
+   {
+    "row": "data/tune.json kit.shopfront.riser_m 0.55, kit.shopfront.head_m 2.5, kit.shopfront.pier_m 0.35",
+    "source": "builder's first value"
+   },
+   {
+    "row": "src/render/maptown.js: colours, trims a few centimetres proud, wall and partition thicknesses, the heights of furniture by kind, the sizes of street furniture",
+    "source": "builder's first value, kept in the drawing code as looks (presentation, which the numbers lint does not read); a later slice may move the sizes into kit rows"
    }
   ],
   "proxies": [
-   "map.json's 2,214 records without src name their group's design rows (from the sweep's titles and fields), not each record's own row.",
-   "The 563 code.* tune keys are named from their place in the code (the code line in each row's note), not from a design row; the step building each system should rename and source them.",
-   "Several sweep rows' part ids were added to whole groups of records (every person with a temper for 2.14 and 2.5.3, every principal for 3.2.1 and regular for 3.2.3, every job for GD-08, every side story for 3.3, every crowd zone for 3.2.4 and 5.1.5), as the sweep names a home rather than a record."
+   "Parts 4.1.5 and 4.2.1 were read in their own text; of the sections they cite one hop deep, 4.2.4, G10, G12, G20 and 5.11 were read in part and the rest only by heading.",
+   "The pictures were judged by the builder's own eye on one seed (five stands, the game's camera, six further views), not against photographs, the Hook sheet or KCD2 frames, none of which is in this copy.",
+   "A1's oracles were run in part (O6 and O9 on the build before the last, O10 and O11 on an earlier one); the week's record, the save and the tick budget (A1-O2, O3, O7) and A2's oracles were not run in this slice and are left to the verifier."
   ],
   "player_moments": [
-   "None judged: A3 proves no story and its oracles play nothing; A1's runs from New game on the A3 build reached control with FAULTS empty (all 11 A1 oracles pass on the final A3 build f00a4714b85a, the week's digests the same twice at both seeds (d825cffb7495 at 1990, 4ae154fd8cfe at 20261207); time to title 5,123 and 5,090 ms, then 6,002 and 5,047 ms, against 5,713 and 5,165 ms on the A2 build). The bundle is 7,811 KB (2,496 KB on the A2 build), the data travelling as text; the time to title is as before here and is judged on his PC (8.11.1, 5 s)."
+   "No driver plays in A4a. At the game's own camera Frank stands on the prototype's landing as before; nothing shows a player that the new street exists and he cannot walk to it.",
+   "From the landing stand a lamp column of The Quay (lamp_quay_road_1, x 15) stands straight in front of the camera, down the middle of the picture."
   ]
  },
- "owed_art": [],
+ "owed_art": [
+  {
+   "what": "Photographed brick (Flemish bond), slate, sett, flagstone and timber for the building kit",
+   "why": "5.3.1: photographs win on shape and material. The ready-made start holds only the prototype's five ground and wall pictures, so the kit's surfaces are drawn in code by the game's own texture makers."
+  },
+  {
+   "what": "The Hook sheet's measured colours for brick, stone and paint",
+   "why": "5.3.1 and R7: measured values and the Hook sheet win on colour. The sheet is not in this copy; colours are first values in the drawing code."
+  },
+  {
+   "what": "Marcellus SC for the street name plates",
+   "why": "map.json name_plates ask for it (4.1.3, his ruling of 30 Sep); the page loads no such face, so the plates use its serif."
+  }
+ ],
  "decision_lines": [
-  "B-060",
-  "B-061",
-  "B-062",
-  "B-063",
-  "B-064",
-  "B-065",
-  "B-066",
-  "B-067",
-  "B-068"
+  "B-069",
+  "B-070",
+  "B-071",
+  "B-072",
+  "B-073"
  ],
  "flagged_oracles": [],
- "minutes": 42.0,
+ "minutes": 57.0,
  "faults": [],
- "next_action": "Verifier: A3's four oracles pass twice with the same record on this branch (node test/oracles/A3/run.mjs). A1 on the A3 build (node build.mjs --out DIST; node test/oracles/A1/run.mjs DIST): all 11 A1 oracles pass on the final A3 build f00a4714b85a, the week's digests the same twice at both seeds (d825cffb7495 at 1990, 4ae154fd8cfe at 20261207); time to title 5,123 and 5,090 ms, then 6,002 and 5,047 ms, against 5,713 and 5,165 ms on the A2 build. A2-O1 dead rules 0 and A2-O2 live readers pass on the final branch, A2-O2's base digests (afeee2fda6f50170 at 1990, 5a281a9912f132a3 at 20261207) the same as at A2 green, so the moved numbers changed nothing in the world record or the save; A2-O3 needs ue-probe/ (outside this copy; no town file changed). If a further slice is wanted: (1) the 512 numbers only src/game/tune/ holds into data with src, which first needs room: data/tune.json is at 476,651 of the 512,000-byte cap, so split it by group (each part in data/schemas.json) or write it compact; (2) rename and source the 563 code.* rows as their systems are built; (3) after adding or removing any data file, rerun python3 test/builder/a3_spine_index.py (O1 reads the bundle)."
+ "next_action": "Verifier: build with node build.mjs --out DIST and run node test/oracles/A4a/run.mjs DIST. O1, O2 and O4 pass at both seeds; O3's machine screens pass and its judged half is yours (keyframes in build/artifacts/keyframes/A4a). Three flags to rule on first, each a decision line: B-070, the harness frame mirrors the map (cheapest to settle before A4); B-071, the office stand is in the back room, so the screen is half-glazed; B-072, the landing stand is inside the snooker hall's plot, so The Quay's buildings are left undrawn. If a further slice is wanted, in this order: (1) the kit on plots off the square and on The Quay, Back Parade and North Road, once the landing stand is settled, so views end on buildings (4.1.5); (2) lamp light and the wet ground on the map's town; (3) the shopfront's three measures into the kit rows, and kerb stones, gutters and downpipes; (4) the map's levels as one ground-height reading for A4's walk. node test/builder/a4a_look.mjs DIST OUT --more gives the pictures."
 }

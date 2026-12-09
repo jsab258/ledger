@@ -730,17 +730,52 @@ export function buildMapTown(scene, offset) {
     root.add(g);
     mapTown.places.set(p.id, g);
     const b = p.bb, Lv = levelOf(p, (b.y0 + b.y1) / 2) + 0.02;
+    const wallH = K('yard.wall_m'), gateW = K('yard.gate_m');
     if (!isRect(p, b)) {
       const s = new THREE.Shape(p.outline.map((q) => new THREE.Vector2(q[0], q[1])));
       const geo = new THREE.ShapeGeometry(s).rotateX(Math.PI / 2).translate(0, Lv, 0);
       const uv = geo.attributes.uv;
       for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 2, uv.getY(i) / 2);
       put(g, [geo], M.setts, 'yard ground');
+      // its walls on its own outline, a gap at each gate; an edge against a building is left, and of two yards
+      // sharing a line the one with the longer edge walls it
+      const walls = [], tops = [];
+      const others = plots.filter((q) => q !== p && !q.building);
+      const longBox = (len, h, thick) => {
+        const geo2 = new THREE.BoxGeometry(len, h, thick), uv2 = geo2.attributes.uv, pp = geo2.attributes.position, nn = geo2.attributes.normal;
+        for (let i = 0; i < uv2.count; i++) uv2.setXY(i, (Math.abs(nn.getX(i)) > 0.5 ? pp.getZ(i) : pp.getX(i)) / 2.4, (Math.abs(nn.getY(i)) > 0.5 ? pp.getZ(i) : pp.getY(i)) / 2.4);
+        return geo2;
+      };
+      p.outline.forEach((a, i) => {
+        const c = p.outline[(i + 1) % p.outline.length];
+        const len = Math.hypot(c[0] - a[0], c[1] - a[1]), ux = (c[0] - a[0]) / len, uy = (c[1] - a[1]) / len;
+        const mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
+        if (len < 0.05 || built.some((q) => mx >= q.bb.x0 - 0.01 && mx <= q.bb.x1 + 0.01 && my >= q.bb.y0 - 0.01 && my <= q.bb.y1 + 0.01)) return;
+        const flatEdge = a[0] === c[0] || a[1] === c[1];
+        const shared = flatEdge && others.some((q) => q.outline.some((e, j) => {
+          const f = q.outline[(j + 1) % q.outline.length], l2 = Math.hypot(f[0] - e[0], f[1] - e[1]);
+          const same = a[1] === c[1] ? e[1] === f[1] && e[1] === a[1] && Math.min(e[0], f[0]) < Math.max(a[0], c[0]) && Math.max(e[0], f[0]) > Math.min(a[0], c[0]) : e[0] === f[0] && e[0] === a[0] && Math.min(e[1], f[1]) < Math.max(a[1], c[1]) && Math.max(e[1], f[1]) > Math.min(a[1], c[1]);
+          return same && (l2 > len + 0.001 || (Math.abs(l2 - len) <= 0.001 && q.id < p.id));
+        }));
+        if (shared) return;
+        const gaps = (doorsOf.get(p.id) || []).map((q) => ({ t: (q.x - a[0]) * ux + (q.y - a[1]) * uy, off: Math.abs((q.x - a[0]) * uy - (q.y - a[1]) * ux) })).filter((q) => q.off < 0.2 && q.t > 0 && q.t < len).map((q) => [q.t - gateW / 2, q.t + gateW / 2]).sort((x, y) => x[0] - y[0]);
+        let s0 = 0;
+        for (const [g0, g1] of [...gaps, [len, len]]) {
+          if (g0 - s0 > 0.05) {
+            const mid = (s0 + g0) / 2, ang = -Math.atan2(uy, ux);
+            walls.push(longBox(g0 - s0, wallH, 0.22).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH / 2, a[1] + uy * mid));
+            tops.push(new THREE.BoxGeometry(g0 - s0, 0.07, 0.3).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH + 0.035, a[1] + uy * mid));
+          }
+          s0 = g1;
+        }
+      });
+      put(g, walls, M.brick.soot, 'yard walls');
+      put(g, tops, M.trim, 'yard copings');
+      for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, wallH - 0.1);
       return;
     }
     put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, Lv + 0.1, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, -0.1, 2)], M.setts, 'yard ground');
     const ds = doorsOf.get(p.id) || [];
-    const wallH = K('yard.wall_m'), gateW = K('yard.gate_m');
     const bricks = [], fences = [], copes = [];
     for (const [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
       const vert = ax === bx2, key = [ax, ay, bx2, by2].join();
