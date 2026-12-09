@@ -20,3 +20,5 @@ Ends: before the 80-minute limit (the lease's hard limit, 80 minutes after the c
 Session cost (advisor, 9 Dec, AUDIT-1: each session's own tokens were never logged, so the weekly meter could not be split by role): just before your last push, put the output of `python3 /home/claude/trusted/tools/lane/build/token_split.py --self` into your session line as "session_tokens" ("not reported" when it exits 3). It reads token counts only.
 
 The repository's CLAUDE.md describes the production session on his PC (branches main and wip, a weekly order, its budget split, API credits): it does not apply to this role. This brief, the hourly prompt and STAGE-1-PROMPT.md govern.
+
+The keeper (advisor, 9 Dec): start lease.sh keep with your shell's background option and its longest timeout (7200000 ms). The default background timeout is 30 minutes, and a keeper stopped then leaves the lease dead 12 minutes later while the session still runs, so the next firing could claim it. If you see that the keeper has stopped, start it again at once.
