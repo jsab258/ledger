@@ -1,177 +1,27 @@
 {
- "kind": "slice",
+ "kind": "failure note",
  "step": "A6",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261209-1842-build",
- "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-09T19:10+01:00",
- "status": "ready to verify",
- "what_changed": [
-  "The first save of a new game now says once, in data/ui-text.json's own words, that the game saves itself: one line at the top of the page for six real seconds, then taken off. data/tune.json holds the six as tech.first_save_notice_real_s (builder's first value). A6-O3 passes on both seeds: shown from the first save at second 0, in one unbroken span, gone before the second save at 75 s.",
-  "The pause menu opens with Resume in hand (data/ui-text.json menu.pause.resume, the first item's default focus), so one Enter carries on; the focused button carries a visible ring (AX-06). A6-O4 passes on both seeds: Esc pauses at the first step, the focused item reads Resume, Enter resumes at the first step and W moves Frank.",
-  "The version 5 save now holds three fields beside the clock: content, the version of every one of the 289 data files the page carries (the 287 the data spine bundles as text, plus tune.json and fares.json; the job, person, side-story and verbs files that state no version of their own take the data pack's, 2026-11-24); districts, each of data/map.json's 7 with its state; and seed, the run's clock seed. restore() and the converters treat a save without them as having none; the version stays 5. A6-O5 passes on both seeds.",
-  "O1 and O2, the step's regression guards, still pass on both seeds: a version 4 save converts, Continue gives control at the saved place and the next save is version 5 at or after the saved minute; quitting to the title, closing the page, reopening with its storage and Continuing gives the unbroken run's same next ten minutes (identical world records over 36,000 steps)."
- ],
- "files_touched": [
-  "src/saving.js",
-  "src/ui.js",
-  "src/main.js",
-  "src/game/spine.js",
-  "src/game/mapwalk.js",
-  "src/design_notes.js",
-  "src/index.html",
-  "data/tune.json",
-  "build/DECISIONS.md",
-  "build/PROGRESS.md",
-  "build/HANDOFF.json"
- ],
- "failing_oracles": [],
- "open_items": {
-  "not_designed": [
-   "AX-07's eight manual slots with a picture, the three rotating autosaves and the 100 interrupted writes are not built: there is one save key and one save, overwritten by each write, with no write-new-then-swap. The A6 README puts these at the gates, not in A6's Finish line.",
-   "6.4's Save and Load screens do not exist: Continue loads the newest save; there are no slots to choose, name or delete, and no confirm before overwriting.",
-   "7.8's 'an autosave after every deed, consequence and job step' is today the 75 s timer, the save at a new game's start and the save at Quit to the title; the per-deed and act-start saves are not wired.",
-   "AX-04's five audio sliders (master, voices, effects, the street, music), mono, voices clear and loud-noise softening are not built; the settings page has only the existing volume and music.",
-   "AX-09's 'read menus aloud' switch, its first-menu offer and the speech events for every menu item and Ledger line are not built.",
-   "D35's short opening on later new games is not built: every New game plays the full ferry shot.",
-   "TP-06.5's memory and save-size budget is measured on day one only (about 76,000 characters against 8.11.3's 200,000 cap); no week-7 soak.",
-   "The ten minutes A6-O2 compares is S01's core; no other story save has been walked through quit and Continue yet."
-  ],
-  "cannots": [
-   {
-    "what": "A save cannot name a version of its own for the job, person and side-story files: 206 of the 289 data files state no version.",
-    "workaround_tried": "The save names each of them with the data pack's version (data/tune.json's 2026-11-24), the version that built them, and B-088 records it; a later data wave that versions those files replaces it with their own."
-   },
-   {
-    "what": "A continued week does not say the first-save line: nothing saved marks that the line was ever said, and a load cannot know whether it is the player's first.",
-    "workaround_tried": "The line is said at a new game's first save only (B-089), the path A6-O3 tests; a saved once-mark is not built."
-   },
-   {
-    "what": "The save is one localStorage key overwritten in place, so a tab closed mid-write can leave no good save; AX-07's write-new-then-swap is not built.",
-    "workaround_tried": "None shipped: AX-07's slots and rotation are listed for a later A6 slice. The write is small and synchronous (about 76,000 characters)."
-   }
-  ],
-  "number_sources": [
-   {
-    "row": "data/tune.json tech.first_save_notice_real_s 6 s",
-    "source": "builder's first value (A6): the time to read the 63-character permanence line at 24 px"
-   },
-   {
-    "row": "save content 289 entries",
-    "source": "the data folder's 289 data files: the 287 in src/game/spine_files.js's TEXTS plus tune.json and fares.json; schemas.json is the schema, not saved content"
-   },
-   {
-    "row": "save districts 7",
-    "source": "data/map.json districts (the Hook walked, six soft edge)"
-   },
-   {
-    "row": "save under 200,000 characters at week 7",
-    "source": "8.11.3 standard; the day-one save A6-O5 reads is about 76,000"
-   },
-   {
-    "row": "save version 5",
-    "source": "8.11.3 depth audit; src/save_convert.js SAVE_VERSION, A1's"
-   }
-  ],
-  "proxies": [
-   "The notice's six seconds was chosen from the line's length, not from a player's reading test; the verifier's pictures are the deciding look.",
-   "The districts' states are read from data/map.json at each save, because no rule in play changes a district's state yet; no proxy stands for that fact."
-  ],
-  "player_moments": [
-   "At New game a line at the top of the page says the game saves itself while the street starts; a player walking off may not read it, and nothing is blocked.",
-   "Esc opens Paused with Resume in hand; Enter carries on and a second Esc also closes; nothing destructive sits beside Resume.",
-   "A player looking for a Load screen finds only Continue on the title and no slot list.",
-   "After Quit to the title and Continue the world stands where it was left, and the same next ten minutes follow.",
-   "A player who quits by closing the tab rather than by Quit to the title may lose up to 75 seconds of play; nothing on the page says so."
-  ]
- },
- "owed_art": [
+ "run": "hb-20261209-1946-verify",
+ "model": "Claude Opus 5.5",
+ "written": "2026-12-09T20:30+01:00",
+ "check": "3 the second route, and 7 code homes for its rows",
+ "seed": 20261207,
+ "game_time": "the first world reading after Continue (reading 1 of 60, character 3,823 of 245,788), S01's core after the walk to Mickey's door",
+ "faults": [],
+ "console_errors": [],
+ "invariant": null,
+ "last_screen": "CONTINUE: MONDAY (the title's focused item before Continue); the run then reached control at step 44 and read 60 records, faults 0, page errors 0",
+ "screenshot": null,
+ "failing_oracles": [
   {
-   "what": "Photographed brick (Flemish bond), slate, sett, flagstone and timber for the building kit",
-   "why": "5.3.1: photographs win on shape and material. The ready-made start holds only the prototype's five ground and wall pictures, so the kit's surfaces are drawn in code by the game's own texture makers (carried from A4a)."
+   "oracle": "A6-O2 under route R (check 3)",
+   "last_error": "seed 20261207, route R by pick (mark 1499, replay 600, applied): the continued run's world record differs from the unbroken run's at character 3,823 (3,824 once), in the first reading after Continue. Three of three runs of node test/oracles/A6/run.mjs DIST --route pick failed so (19:55, 20:06 and 20:10, two with --only O2), then the same command passed at 20:20; single-seed runs and copies of the runner passed eight times. On stage-1-build's head (build 68db394671b9) the same command passed every time it ran (twice at the opening, once today with --only O2, three single-seed runs). The A6 build (308ba44864b4) therefore carries a load whose result is not fixed by the save alone: something the continued page reads at Continue (wall-clock time, a real-second timer, page load order or the new content, districts or seed fields) changes the first minute's world. O2 passed twice with the same record without the route (check 2 clean), so look at what route R's in-page save and restore at step 1,499 leaves behind that the quit-to-title save then carries, and at anything in the new save path that is not on the stepped clock."
   },
   {
-   "what": "The Hook sheet's measured colours for brick, stone and paint",
-   "why": "5.3.1 and R7: measured values and the Hook sheet win on colour. The sheet is not in this copy; colours are first values in the drawing code (carried from A4a)."
-  },
-  {
-   "what": "Marcellus SC for the street name plates",
-   "why": "map.json name_plates ask for it (4.1.3, his ruling of 30 Sep); the page loads no such face, so the plates use its serif (carried from A4a)."
-  },
-  {
-   "what": "The ferry and its gangway at the map's landing",
-   "why": "S01 opens with the boat docking and Frank on the gangway; the drawing has no boat at the map's landing yet (carried from A4a)."
-  },
-  {
-   "what": "Sheila's face and talking mouth for the browser's light form",
-   "why": "5.2.4 and 5.2.9: her face must not be broken when she talks; the browser draws the low-poly figure and shows the subtitle, and the voice-driven face is the Unreal form. No face art is in this copy, and none may be fetched."
+   "oracle": "check 7, code homes",
+   "last_error": "A6's Builds line lists twelve rows; six have no code home in this build, by the hand-off's own list: AX-07 (eight manual slots with a picture, day, hour and place; three rotating autosaves; write new then swap, so a cut save always leaves a good one; quitting saves is built), AX-09 (the 'read menus aloud' switch, off by default and offered on the first menu, speaking the focused item and its value), AX-04 (five sliders master, voices, effects, the street, music; mono; voices clear; loud noise softening; each changing only its own bus), D35 (a short opening on later new games), 6.4 (the save and load screens of Title, pause, settings, save and load, credits) and 7.8 (an autosave after every deed, consequence and job step, beside the 75 s timer). The oracles' README leaves these out of O1 to O5 because A6's Finish line does not name them, but 4.5 point 7 asks that every row the step builds has a code home, and nothing later builds them (COVERAGE-1.csv: built_in_step A6 for all twelve). The first-save line also now tells the player 'The game saves itself after every deed.', which is untrue until 7.8's per-deed save is wired."
   }
  ],
- "decision_lines": [
-  "B-088",
-  "B-089"
- ],
- "minutes": 26.0,
- "faults": [],
- "working_note": {
-  "built": [
-   "This slice built the three capabilities A6's opening note named red and kept O1 and O2 green. It did not start the step's other rows (AX-04, AX-09, D35, slots and rotation, per-deed saves).",
-   "The first save of a new game says data/ui-text.json menus.permanence_lines permanence.autosave once: src/ui.js firstSaveNotice() puts a #firstsave element at the top of the page and after() takes it off after data/tune.json tech.first_save_notice_real_s (6 s); src/main.js calls it after startNew()'s saveNow(false).",
-   "The pause menu's first button is data/ui-text.json's Resume, marked data-focus; src/ui.js panel() focuses the marked item on opening, and src/index.html gives focused panel buttons a visible ring.",
-   "src/saving.js serialize() writes content (src/game/spine.js contentVersions() plus tune.json and fares.json), districts (src/game/mapwalk.js districtStates()) and seed (game/time.js seedNow()); the version stays 5 and restore() ignores them when absent."
-  ],
-  "next": [
-   "Verifier: build with node build.mjs --out DIST, then node test/oracles/A6/run.mjs DIST on both seeds and with --route pick. All five pass here on build 308ba44864b4.",
-   "Then the targeted regressions: A5's O1 to O4 (the story just before), A4's O1 to O4, A1's O1, O4, O6, O9 and O11, A2-O1, and A4a's O1, O2 and O4 if wanted; A3's O1, O3 and O4 and the save migration test are already clean.",
-   "The step's remaining capabilities for later slices: AX-04's audio sliders, AX-09's menu narration, D35's short opening on later new games, AX-07's eight slots with pictures and three rotating autosaves with the write-new-then-swap, 7.8's per-deed and act-start saves, and 6.4's Save and Load screens.",
-   "Owed data: the job, person and side-story files state no version; a later data wave that gives each file its own replaces the pack version B-088 records."
-  ],
-  "files": [
-   "src/saving.js: serialize() now writes content, districts and seed (B-088)",
-   "src/game/spine.js: contentVersions(pack) reads every data file's version from the spine's parsed texts",
-   "src/game/mapwalk.js: districtStates() reads data/map.json's districts and their state",
-   "src/ui.js: firstSaveNotice() and the panel default-focus",
-   "src/main.js: the firstSaveNotice() call after the new game's first save",
-   "src/design_notes.js: pauseHTML's first item is Resume with data-focus",
-   "src/index.html: #firstsave and the focused-button ring",
-   "data/tune.json: tech.first_save_notice_real_s 6",
-   "build/DECISIONS.md: B-088 (the save's three fields) and B-089 (the notice's once and six seconds)"
-  ],
-  "tests_ran": [
-   {
-    "test": "node test/oracles/A6/run.mjs /tmp/distA6 (both seeds)",
-    "result": "O1 to O5 pass both seeds: v4 converts (control at step 44, 0 m off, next save v5); v3 refused; notice at seconds 0 to 5 once; Resume focus and Enter at the first step; save v5, content 289, districts 7, launch seed, under 200,000 chars; records equal; faults 0."
-   },
-   {
-    "test": "node test/oracles/A6/run.mjs /tmp/distA6 --route pick",
-    "result": "O2 passes both seeds, route applied complete and untold: 1990 P (pad), 20261207 R (save at 1499, replay 600, restore); records 245,721 and 245,788 equal across unbroken and continued; faults 0."
-   },
-   {
-    "test": "A5, A4, A1 O1/O4/O6/O9/O11, A2-O1, A4a O1/O2/O4",
-    "result": "A5-O1 to O4 pass both seeds; A4-O1 to O4 pass (1,200 steps to control; 8,350 to the door, 0 walls; input at 2 steps; 835 samples, nothing inside); A1-O1, O4, O6, O9, O11 pass; A2-O1 pass; A4a-O1, O2, O4 pass (50 doors, 28 owed, none missing; 20 pictures a seed)."
-   },
-   {
-    "test": "python3 test/oracles/A3/o1_spine.py; o3_carried.py; o4_sweep.py",
-    "result": "O1 pass (validator 0 failures in 289 files, 0 of 9,631 records without src), O3 pass (14 fares, 2,255 strings), O4 pass (0 of 155 sweep rows unhomed)"
-   },
-   {
-    "test": "node test/builder/a1_save_migration.mjs",
-    "result": "pass, all 23 cases hold (a version 5 save made before the lines were held; the seed, tick and draws; the same stream under the same seed; another seed starts every stream afresh)"
-   },
-   {
-    "test": "node harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
-    "result": "NUMBERS LINT: 0 numbers over the record in 0 of 118 files"
-   },
-   {
-    "test": "node harness/dead_rules.mjs --src src --modules /home/claude/ready-start/node_modules",
-    "result": "DEAD RULES: 0 (0 + 0 + 0 + 0 + 0 + 0)"
-   },
-   {
-    "test": "LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/A1/o5-determinism-lint.mjs",
-    "result": "pass: DETERMINISM LINT: 0 in 122 simulation files"
-   }
-  ]
- },
- "next_action": "Verifier: build with node build.mjs --out DIST and run node test/oracles/A6/run.mjs DIST on both seeds and with --route pick; all five pass here on build 308ba44864b4. Then the targeted regressions (A5 O1 to O4, A4 O1 to O4, A1 O1/O4/O6/O9/O11, A2-O1, A4a O1/O2/O4) and the audits, including B-088 (the save's content, districts and seed) and B-089 (the first-save line). The step's remaining rows for later slices are AX-04's sliders, AX-09's narration, D35's short opening, AX-07's slots and rotating autosaves with the write-new-then-swap, 7.8's per-deed saves, and 6.4's Save and Load screens."
+ "next_action": "Attempt 2 on stage-1-wip/A6 (brought up to date with stage-1-build by this note's merge). First find and remove what makes S01's core continued under route R differ from the unbroken run on seed 20261207 (node test/oracles/A6/run.mjs DIST --route pick, run several times; it must pass every time, as it does on the head). Then give the six unhomed rows their smallest playable forms, each system file opening with its row ids: 7.8 an autosave after each deed, consequence and job step; AX-07 eight manual slots with picture, day, hour and place on a save and load screen (6.4), three rotating autosaves, write to a new key then swap, a confirm before overwrite or delete, New game never overwriting a slot; AX-04 the five sliders and three switches on their own buses; AX-09 the read-menus-aloud switch through the browser's speech voice; D35 a shorter ferry opening on any New game after the first. Keep O1 to O5 passing on both seeds. Data rows for every new number, decision lines for every silent choice."
 }
