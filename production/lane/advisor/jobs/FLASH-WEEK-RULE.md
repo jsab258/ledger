@@ -1,0 +1,18 @@
+# The Flash week: what decides it, fixed before the numbers come in (9 Dec 2026, 10:45)
+
+His pick (9 Dec 10:36): Flash runs its first week, to Wednesday 16 Dec, and stops then unless the saving is big. His condition: "we need to be sure the audit wasn't biased". AUDIT-1's estimate (Flash saves only 15 to 27% of a step's Claude cost) mixes an upper bound from the trial ("at most 2 points" for the Opus slice, from a meter window that held other use) with per-share costs taken from meter changes that include the advisor's own daytime work. It is not used to decide. Neither is the advisor's own estimate of "around half". Only the measurements below decide, read the same way for every builder, whoever reads them.
+
+## The measures (all mechanical; no reader's judgement)
+
+1. Claude points per green share, Flash steps against the steps Claude built (A1 to A4a and any later step built by Fable or Opus): from his PC's two-hourly readings over stretches where nothing but the build runs (nights, and any day stretch the register marks quiet), each step's points the meter rise over the sessions that built and checked it, every attempt and failed session counted against its step.
+2. The same split from the logs: each session's own tokens (session_tokens, from 9 Dec) and the builder's (builder_tokens, flash_cost.py for Flash), by role, so the share the builder takes is measured, not estimated.
+3. Quality, mechanically: attempts and slices to green, oracle passes on the first verification, and review findings counted only where the quoted lines exist in the code (as trial 2's rule 4).
+4. Money: DeepSeek dollars per green share from flash_cost.py, checked against his DeepSeek bill.
+
+## The rule
+
+Flash continues past 16 Dec only if measure 1 shows Claude points per green share down by more than half on Flash steps (his condition for Max plus Flash to beat Ultra alone), with measure 3 no worse than the Claude-built steps. Otherwise the flash block is removed on 16 Dec and Ultra alone continues, with no DeepSeek spend on top (RULINGS 8 Dec, AI spend). Too few Flash steps or quiet stretches to tell by 16 Dec counts as not shown: he decides then whether one more week is worth about US$15.
+
+## Bias guards
+
+The numbers come from the meter and the logs, not from a Claude session's opinion. The advisor reports every Flash step and every Claude step on the same table, the figures and their sources shown, with nothing left out (trial 2's rule 7). Where a review calls Flash work thin, the quoted lines are checked mechanically before the finding counts.
