@@ -7,7 +7,7 @@
  "written": "2026-12-09T20:30+01:00",
  "check": "3 the second route, and 7 code homes for its rows",
  "seed": 20261207,
- "game_time": "the first world reading after Continue (reading 1 of 60, character 3,823 of 245,788), S01's core after the walk to Mickey's door",
+ "game_time": "the first world reading after Continue (reading 1 of 60), S01's core after the walk to Mickey's door; caught in detail at character 1,053: terry's y",
  "faults": [],
  "console_errors": [],
  "invariant": null,
@@ -16,7 +16,7 @@
  "failing_oracles": [
   {
    "oracle": "A6-O2 under route R (check 3)",
-   "last_error": "seed 20261207, route R by pick (mark 1499, replay 600, applied): the continued run's world record differs from the unbroken run's at character 3,823 (3,824 once), in the first reading after Continue. Three of three runs of node test/oracles/A6/run.mjs DIST --route pick failed so (19:55, 20:06 and 20:10, two with --only O2), then the same command passed at 20:20; single-seed runs and copies of the runner passed eight times. On stage-1-build's head (build 68db394671b9) the same command passed every time it ran (twice at the opening, once today with --only O2, three single-seed runs). The A6 build (308ba44864b4) therefore carries a load whose result is not fixed by the save alone: something the continued page reads at Continue (wall-clock time, a real-second timer, page load order or the new content, districts or seed fields) changes the first minute's world. O2 passed twice with the same record without the route (check 2 clean), so look at what route R's in-page save and restore at step 1,499 leaves behind that the quit-to-title save then carries, and at anything in the new save path that is not on the stepped clock."
+   "last_error": "seed 20261207, route R by pick (mark 1499, replay 600, applied): the continued run's world record differs from the unbroken run's at character 3,823 (3,824 once), in the first reading after Continue. Three of three runs of node test/oracles/A6/run.mjs DIST --route pick failed so (19:55, 20:06 and 20:10, two with --only O2), then the same command passed at 20:20; single-seed runs and copies of the runner passed eight times. On stage-1-build's head (build 68db394671b9) the same command passed every time it ran (twice at the opening, once today with --only O2, three single-seed runs). The A6 build (308ba44864b4) therefore carries a load whose result is not fixed by the save alone: something the continued page reads at Continue (wall-clock time, a real-second timer, page load order or the new content, districts or seed fields) changes the first minute's world. O2 passed twice with the same record without the route (check 2 clean), so look at what route R's in-page save and restore at step 1,499 leaves behind that the quit-to-title save then carries, and at anything in the new save path that is not on the stepped clock. Caught once more at 20:33 in a copy of the runner (first difference at character 1,053): every person the same but terry, walking on the street, whose y reads -50.297 in the unbroken run and -49.577 in the continued one, 0.72 m further on at the first reading after Continue, about half a second of his walk; so a walking person's place or progress is not carried exactly by the quit-to-title save and Continue in some runs."
   },
   {
    "oracle": "check 7, code homes",
