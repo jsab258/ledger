@@ -286,7 +286,8 @@
     "build": "61725b1385a0",
     "merged_from": "stage-1-wip/A4 at 20686c80 brought up to date (827b356e), one merge commit",
     "carried": "old pre-A4 saves hold prototype coordinates with no converter; merged street things single meshes; A1 O2 town-step noise on this box; seven rows homed in untouched prototype code; A4a O3 judged half not judged in this regression"
-   }
+   },
+   "green_commit": "4bc145c2bd6a8649a92827396db00bbc284a97a6"
   },
   {
    "id": "A5",
@@ -1738,6 +1739,25 @@
     "output": 11583
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1148-verify",
+   "role": "verify",
+   "step": "A4",
+   "start": "2026-12-09T11:48:00+01:00",
+   "end": "2026-12-09T12:40:00+01:00",
+   "minutes": 52,
+   "did": "A4 attempt 1 (built on DeepSeek V4.1 Flash) verified green (4bc145c2): ready-made start matched; stage-1-wip/A4 brought up to date; guards clean; build 61725b1385a0 matched the builder's; A4 O1 to O4 twice on both seeds, the second route by pick (P on 1990, R on 20261207); A1 to A4a regression pass but A1 O2's town-step noise, seen on the head too; monitors as on the head; B-079 to B-081 accepted; drivers frozen, map, coverage and progress updated; the trial entry (opus enough) and its row written. A5 not opened (time), in in_hand",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 171,
+    "cache_read": 10176622,
+    "cache_write": 133235,
+    "output": 30013,
+    "total": 10340041,
+    "messages": 88
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2020,7 +2040,15 @@
    "why": "the builder's flags B-070, B-071, B-072: the opening's frame mirrored data/map.json; the landing stand stood inside quay_snooker's plot, the office stand in the back room against its note"
   }
  ],
- "in_hand": null,
+ "in_hand": {
+  "by": "hb-20261209-1148-verify",
+  "at": "2026-12-09T12:39:00+01:00",
+  "job": "open A5 (Talking to Sheila)",
+  "state": "not begun: A4 went green at 12:37 with about 30 minutes left, too few to write and calibrate browser oracles on both seeds; the next verify opens A5 from its block, the parts and S01's Must happen lines",
+  "commits": {
+   "stage-1-build": "4bc145c2bd6a"
+  }
+ },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
