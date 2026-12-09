@@ -112,6 +112,8 @@ HARD_MIN = 80
 FABLE_LINE, FABLE_RESERVE, FABLE_F = 95.0, 15.0, 7.0  # his Fable line (RULINGS 8 Dec); the plan's reserve and estimate
 SECOND_TRIAL = ("B7", "C2c")  # his yes 2A, 8 Dec: Opus builds them, each with a Fable rescue
 MODEL = {"fable": "Claude Fable 5.2", "opus": "Claude Opus 5.5", "flash": "DeepSeek V4.1 Flash (deepseek-flash)"}
+NOBUILD_PREFIXES = ("no ready-made start", "preflight failed", "flash builder not available")  # clean exits that build nothing (REVIEW-LANDING-1 finding 2)
+NOBUILD_BREAK = 2  # two in a row on one step: wait, a row, the advisor clears it
 FLASH_FROM, FLASH_SLICE_DEFAULT = "A4a", 1.0  # his pick A: Flash from A4a on; US$ a slice before one is recorded (trial 2: about 0.2 to 0.4; chosen high, the safe side)
 _FLASH_CAP_CHECK = True  # the selftest turns it off once, as its planted fault
 R_DEFAULT, CEILING, FALLBACK_CEILING = 12.0, 85.0, 75.0
@@ -394,7 +396,69 @@ def flash_spend(state, now):
     reset = last_reset(now)
     week = [x for x in (state.get("flash") or {}).get("slices", []) if x.get("at") and reset <= t(x["at"]) <= now]
     dollars = [float(x.get("dollars") or 0) for x in week]
-    return sum(dollars), (max(dollars) if dollars else FLASH_SLICE_DEFAULT), len(week)
+    priced = {x.get("run") for x in (state.get("flash") or {}).get("slices", []) if x.get("run")}
+    for r in unpriced_flash_runs(state, reset, now, priced):  # REVIEW-LANDING-1 finding 3b and 3c: spend never recorded
+        dollars.append(FLASH_SLICE_DEFAULT)
+    return sum(dollars), (max(dollars) if dollars else FLASH_SLICE_DEFAULT), len(dollars)
+
+
+def unpriced_flash_runs(state, since, until, priced):
+    """Runs this week that spent DeepSeek money flash_cost.py never priced: a Flash build session line (also one that
+    ended "Flash builder not available", which may have spent before DeepSeek refused) or an unclean build stop on an
+    attempt recorded as Flash, whose run has no slice in the flash block. Each is counted at FLASH_SLICE_DEFAULT."""
+    out, seen = [], set()
+    for x in state.get("sessions", []):
+        if x.get("role") != "build" or not x.get("start") or not (since <= t(x["start"]) <= until):
+            continue
+        flashy = session_builder(x) == "flash" or str(x.get("did") or "").strip().lower().startswith("flash builder not available")
+        if flashy and x.get("run") not in priced:
+            out.append(x.get("run")); seen.add(x.get("run"))
+    for u in state.get("unclean_stops", []):
+        if u.get("role") != "build" or not u.get("claimed") or u.get("run") in priced or u.get("run") in seen:
+            continue
+        if not (since <= t(u["claimed"]) <= until):
+            continue
+        entry = step_entry(state, u.get("step")) or {}
+        ab = entry.get("attempt_builder") or {}
+        if ab.get("builder") == "flash":
+            out.append(u.get("run"))
+    return out
+
+
+def flash_unavailable(state, now):
+    """The newest build session this week that ended "Flash builder not available", unless the flash block's
+    available_again (the advisor's) is later; None otherwise. One such session sets Flash aside for the week
+    (REVIEW-LANDING-1 finding 2), so a refused key or an empty balance does not repeat every hour."""
+    reset = last_reset(now)
+    hits = [x for x in state.get("sessions", []) if x.get("role") == "build" and x.get("start") and reset <= t(x["start"]) <= now
+            and str(x.get("did") or "").strip().lower().startswith("flash builder not available")]
+    if not hits:
+        return None
+    last = max(hits, key=lambda x: t(x["start"]))
+    again = (state.get("flash") or {}).get("available_again")
+    if again and t(again) > t(last["start"]):
+        return None
+    return last
+
+
+def nobuild_run(state, step):
+    """The newest unbroken run of build sessions on a step that ended without building (NOBUILD_PREFIXES), newest
+    last; a build session on the step that built anything, or the advisor's clearing (blocks_cleared) after the
+    newest, breaks it."""
+    run = []
+    for x in reversed(state.get("sessions", [])):
+        if x.get("role") != "build" or x.get("step") != step:
+            continue
+        if str(x.get("did") or "").strip().lower().startswith(NOBUILD_PREFIXES):
+            run.append(x)
+        else:
+            break
+    run.reverse()
+    if run:
+        newest = t(run[-1].get("end") or run[-1].get("start"))
+        if any(c.get("step") == step and c.get("at") and t(c["at"]) > newest for c in state.get("blocks_cleared", [])):
+            return []
+    return run
 
 
 def flash_choice(state, step_id, now):
@@ -417,6 +481,9 @@ def flash_choice(state, step_id, now):
         return None, "", False
     if started != "flash" and attempt > 1:
         return None, "", False
+    gone = flash_unavailable(state, now)
+    if gone:
+        return False, "Flash skipped: the Flash builder was not available at %s this week (%s); the advisor clears it" % (gone.get("run"), str(gone.get("did"))[:120]), started == "flash"
     cap, cwhy = flash_cap(state, now)
     if cap is None:
         return False, "Flash skipped: " + cwhy, started == "flash"
@@ -664,6 +731,12 @@ def decide(state, stamp, readings, now):
         if stt in ("ready", "verifying", "oracle flagged", "attempt failed", "escalated") or (stt in ("red", "building") and s.get("slices_left", 1) <= 0):
             return "verify", "%s: %s" % (s["id"], stt), rows
         if stt in ("red", "building"):
+            nb = nobuild_run(state, s["id"])
+            if len(nb) >= NOBUILD_BREAK:
+                why = "paused: %d build sessions in a row on %s ended without building" % (len(nb), s["id"])
+                row = ("nobuild-%s-%s" % (s["id"], nb[-1].get("run")), "Build row. Paused: %d build sessions in a row on %s ended without building (last: %s). The advisor clears it."
+                       % (len(nb), s["id"], str(nb[-1].get("did"))[:160]))
+                return side_word(state, rows + [row]) or ("wait", why, rows + [row])
             return "build", "%s: %s, %d slices left" % (s["id"], stt, s.get("slices_left", 0)), rows
         if stt == "todo":
             return "verify", "%s needs opening" % s["id"], rows
@@ -747,6 +820,10 @@ def selftest():
         ("fallback ends: newest 100 h old", S(), stopped, [rd("2026-12-05T06:00:00+01:00", 10)], "wait"),
         ("thrashing: three failure events since the last progress", S(failure_events=[{"at": "2026-12-09T0%d:00:00+01:00" % i, "what": "e%d" % i} for i in (1, 2, 3)]), stopped, fresh, "wait"),
         ("two failure events do not trip the breaker", S(failure_events=[{"at": "2026-12-09T0%d:00:00+01:00" % i, "what": "e%d" % i} for i in (1, 2)]), stopped, fresh, "build"),
+        ("no-build planted: two build sessions on the step that ended 'preflight failed' pause the build", S(sessions=[{"run": "hb-p%d" % i, "role": "build", "step": "A2", "start": "2026-12-09T0%d:00:00+01:00" % i, "did": "preflight failed: merge"} for i in (7, 8)]), stopped, fresh, "wait"),
+        ("no-build: one such session does not", S(sessions=[{"run": "hb-p7", "role": "build", "step": "A2", "start": "2026-12-09T07:00:00+01:00", "did": "no ready-made start: x"}]), stopped, fresh, "build"),
+        ("no-build: a building session between them breaks the run", S(sessions=[{"run": "hb-p6", "role": "build", "step": "A2", "start": "2026-12-09T06:00:00+01:00", "did": "Flash builder not available: 401"}, {"run": "hb-s", "role": "build", "step": "A2", "start": "2026-12-09T07:00:00+01:00", "did": "A2 slice 1: ready"}, {"run": "hb-p8", "role": "build", "step": "A2", "start": "2026-12-09T08:00:00+01:00", "did": "preflight failed: x"}]), stopped, fresh, "build"),
+        ("no-build: the advisor's clearing after the two ends the pause", S(sessions=[{"run": "hb-p%d" % i, "role": "build", "step": "A2", "start": "2026-12-09T0%d:00:00+01:00" % i, "did": "preflight failed: merge"} for i in (7, 8)], blocks_cleared=[{"step": "A2", "at": "2026-12-09T09:00:00+01:00", "why": "x"}]), stopped, fresh, "build"),
         ("a gate pending", S(gates=[{"n": 1, "state": "pending"}]), stopped, fresh, "gate"),
         ("a gate waiting for its twins under 24 h", S(gates=[{"n": 1, "state": "waiting for twins", "opened": "2026-12-09T01:00:00+01:00"}]), stopped, fresh, "wait"),
         ("a gate waiting for its twins over 24 h: the gate checker writes them", S(gates=[{"n": 1, "state": "waiting for twins", "opened": "2026-12-08T01:00:00+01:00"}]), stopped, fresh, "gate"),
@@ -980,6 +1057,20 @@ def flash_selftest():
     ustop = {"run": "hb-u", "role": "build", "step": "A4a", "claimed": "2026-12-09T08:00:00+01:00", "found": "2026-12-09T09:44:00+01:00", "lease": "dead"}
     b = choose_builder(S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "flash"}}}, unclean_stops=[ustop]), "A4a", [{"at": t("2026-12-09T07:50:00+01:00"), "percent": 40}], now)
     out.append(("flash planted: an unclean Flash build is not Fable time (PF stays 40)", b["PF"] == 40.0, str(b)))
+    # REVIEW-LANDING-1 findings 2 and 3: unavailable Flash set aside for the week; unpriced Flash runs counted
+    na = {"run": "hb-na", "role": "build", "step": "A4a", "start": "2026-12-09T07:00:00+01:00", "end": "2026-12-09T07:05:00+01:00", "did": "Flash builder not available: HTTP 402"}
+    case("flash planted: one 'Flash builder not available' this week sets Flash aside (Claude builds)", S(sessions=[na]), "A4a", "fable", "not available")
+    case("flash: the advisor's available_again after it brings Flash back", S(sessions=[na], flash=FB(available_again="2026-12-09T08:00:00+01:00")), "A4a", "flash")
+    case("flash: last week's 'not available' does not count", S(sessions=[dict(na, start="2026-12-04T07:00:00+01:00")]), "A4a", "flash")
+    fsess = {"run": "hb-f", "role": "build", "step": "A4a", "builder": "flash", "start": "2026-12-09T06:00:00+01:00", "end": "2026-12-09T07:00:00+01:00", "did": "A4a slice 1"}
+    spent, one, n = flash_spend(S(sessions=[fsess], flash=FB(cap_dollars=15, slices=[sl("2026-12-08T10:00:00+01:00", 14.2)])), now)
+    out.append(("flash planted: a Flash session with no priced slice counts US$1.00 (14.20 + 1.00)", abs(spent - 15.2) < 1e-9 and n == 2, "%s %s %s" % (spent, one, n)))
+    case("flash planted: ... so the next slice would pass the cap and Claude builds", S(sessions=[fsess], flash=FB(slices=[sl("2026-12-08T10:00:00+01:00", 13.5)])), "A4a", "fable", "would pass")
+    priced = dict(fsess); spent2, _, _ = flash_spend(S(sessions=[priced], flash=FB(slices=[dict(sl("2026-12-09T06:30:00+01:00", 0.3), run="hb-f")])), now)
+    out.append(("flash: a Flash session whose run is priced is not counted twice", abs(spent2 - 0.3) < 1e-9, str(spent2)))
+    uf = {"run": "hb-uf", "role": "build", "step": "A4a", "claimed": "2026-12-09T08:00:00+01:00", "found": "2026-12-09T09:44:00+01:00", "lease": "dead"}
+    spent3, _, _ = flash_spend(S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "flash"}}}, unclean_stops=[uf]), now)
+    out.append(("flash planted: an unclean Flash stop with no priced slice counts US$1.00", abs(spent3 - 1.0) < 1e-9, str(spent3)))
     for name, ok, info in out:
         print(("ok   " if ok else "FAIL ") + name + ("" if ok else " (" + info + ")"))
     return len(out), sum(1 for _, ok, _ in out if not ok)
