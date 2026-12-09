@@ -1,8 +1,8 @@
 {
- "run": "advisor-keeper-20261209-1911",
- "role": "advisor",
- "step": "keeper",
- "claimed": "2026-12-09T18:11:53+00:00",
- "refreshed": "2026-12-09T18:11:58+00:00",
- "state": "stopped"
+ "run": "hb-20261209-1946-verify",
+ "role": "verify",
+ "step": "A6",
+ "claimed": "2026-12-09T18:46:02+00:00",
+ "refreshed": "2026-12-09T18:46:02+00:00",
+ "state": "claimed"
 }
