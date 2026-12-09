@@ -1,5 +1,5 @@
 // Renderer, weather and time of day: overcast sky, real dusk, sodium lamps striking, rain, mist, gulls, the Humber.
-import { THREE, U, lampMapTexture, noiseTex, blobTex } from './core.js';
+import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex } from './core.js';
 import { stepExtras } from './extras.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -56,20 +56,35 @@ const tmp = new THREE.Color(),
 
 export function initRenderer(cv) {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
+  // the harness reads what is drawn through this renderer (harness/reads: attach, view, drawn, doors)
+  if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
+  // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
+  // OLD); its cameras hang there too, so every place the game sets stays in the prototype's own frame.
+  scene.position.copy(OLD);
+  scene.updateMatrixWorld(true);
   camera = new THREE.PerspectiveCamera(56, 1.6, 0.2, 620);
   camera.layers.enable(1);
   reflCam = new THREE.PerspectiveCamera(56, 1.6, 0.2, 700);
+  for (const c of [camera, reflCam]) {
+    scene.add(c);
+    const la = c.lookAt;
+    c.lookAt = function (x, y, z) {
+      return x && x.isVector3 ? la.call(this, x.x + OLD.x, x.y + OLD.y, x.z + OLD.z) : la.call(this, x + OLD.x, y + OLD.y, z + OLD.z);
+    };
+  }
   lampMapTexture();
   noiseTex();
   hemi = new THREE.HemisphereLight(0xc2ccd4, 0x57524b, 1);
+  hemi.position.set(-OLD.x, 1 - OLD.y, -OLD.z); // its place in the world is its direction: straight up
   scene.add(hemi);
   sun = new THREE.DirectionalLight(0xe4eaee, 1);
   sun.position.set(-60, 90, 40);
   scene.add(sun);
+  scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
   scene.add(fill);
   roomLight = new THREE.PointLight(0xffd9a0, 0, 30, 1.0);
@@ -91,7 +106,7 @@ export function initRenderer(cv) {
         tNoise: U.tNoise,
       },
       vertexShader:
-        'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
       fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
         vec2 p = d.xz / (h + 0.18), u1 = p * 0.07 + vec2(uTime * 0.0016, uTime * 0.0006), u2 = p * 0.19 + vec2(uTime * 0.0042, -uTime * 0.0011);
@@ -113,11 +128,11 @@ export function initRenderer(cv) {
     fog: true,
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { cSky: { value: col('#8a9096') } }]),
     vertexShader:
-      '#include <fog_pars_vertex>\nvarying vec3 vWp; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vWp = wp.xyz; vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
+      '#include <fog_pars_vertex>\nuniform vec3 uOld; varying vec3 vWp; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vWp = wp.xyz - uOld; vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
     fragmentShader: `#include <fog_pars_fragment>
-      uniform vec3 cSky; uniform float uTime; uniform sampler2D tNoise; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uSodium; varying vec3 vWp;
+      uniform vec3 uOld; uniform vec3 cSky; uniform float uTime; uniform sampler2D tNoise; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uSodium; varying vec3 vWp;
       void main(){ vec2 n = (texture2D(tNoise, vWp.xz * 0.045 + vec2(uTime * 0.011, uTime * 0.017)).rg - 0.5) + (texture2D(tNoise, vWp.xz * 0.16 - vec2(uTime * 0.021, uTime * 0.013)).ba - 0.5) * 0.6;
-        vec3 V = normalize(cameraPosition - vWp); float fres = 0.03 + 0.97 * pow(1.0 - max(V.y, 0.0), 4.0);
+        vec3 V = normalize(cameraPosition - uOld - vWp); float fres = 0.03 + 0.97 * pow(1.0 - max(V.y, 0.0), 4.0);
         vec3 c = mix(vec3(0.010, 0.017, 0.018), cSky, clamp(fres * 0.8 + n.x * 0.25, 0.0, 1.0));
         float dq = max(vWp.z - 62.0, 0.0);
         float lamp = texture2D(uLampMap, (vec2(vWp.x + n.x * (5.0 + dq * 0.35), 49.0 + n.y * 3.0) - uLampOrg) * uLampInv).r * uLampOn.x;
@@ -128,7 +143,7 @@ export function initRenderer(cv) {
         #include <fog_fragment>
       }`,
   });
-  for (const k of ['uTime', 'tNoise', 'uLampMap', 'uLampOrg', 'uLampInv', 'uLampOn', 'uSodium'])
+  for (const k of ['uTime', 'tNoise', 'uLampMap', 'uLampOrg', 'uLampInv', 'uLampOn', 'uSodium', 'uOld'])
     wm.uniforms[k] = U[k];
   water = new THREE.Group();
   for (const w of WATER) {
@@ -218,6 +233,7 @@ function mkRain(n) {
     blending: THREE.AdditiveBlending,
     uniforms: {
       uCam: { value: new THREE.Vector3() },
+      uOld: U.uOld,
       uAmt: { value: 0.3 },
       uTime: U.uTime,
       uLampMap: U.uLampMap,
@@ -227,10 +243,10 @@ function mkRain(n) {
       uSodium: U.uSodium,
       uDay: { value: 1 },
     },
-    vertexShader: `attribute float aEnd; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
+    vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
       void main(){ vec3 p = position; float sp = 17.0 + fract(p.x * 7.13) * 7.0; p.y = mod(p.y - uTime * sp, 20.0); p.xz = mod(p.xz - uCam.xz + 22.0, 44.0) - 22.0 + uCam.xz; p.y += uCam.y - 7.0;
         p += vec3(0.05, 1.0, 0.02) * aEnd * (0.35 + 0.5 * uAmt); vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
-        vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
+        vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
     fragmentShader:
       'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.05 + 0.2 * uDay) + uSodium * vL * 0.9; gl_FragColor = vec4(c * vA, 1.0); }',
   });

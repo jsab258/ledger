@@ -11,6 +11,18 @@
 // The game's part is two calls: window.__ledgerReads.attach(renderer) once, after making its three.js
 // renderer, and naming each sound source (source.ledgerSound = 'door.creak'). Everything else is
 // measured here. Frozen with harness/: only a verifier amends it, with an audit line.
+// Amended 9 Dec 2026 by verifier hb-20261208-2343-verify for A4a's fixed cameras (audit line in build/DECISIONS.md):
+//   - view({eye, look, fovDeg}) draws the scene the game last handed its renderer from a fixed camera the harness
+//     places, in map.json's frame (x east, y north, z up, metres; to the drawn world, right-handed with y up:
+//     world x = map x, world y = map z, world z = minus map y, so north is world -z and the map is not mirrored;
+//     amended 9 Dec 2026 by hb-20261209-0143-verify, B-070's flag); view(null) gives the game's own camera back. It changes no
+//     game state: it swaps only the camera handed to the attached renderer's render call.
+//   - drawn({outline, minTop, maxSpan, centreGrow}) reads the visible meshes of the world scene (skinned people left
+//     out): the share of a 1 m grid over the outline (map frame) covered by the world bounds of meshes whose top is
+//     at least minTop m, no wider than maxSpan m, and whose centre lies within the outline's bounds grown by
+//     centreGrow m.
+//   - doors() lists the visible objects the game marks as doors (object.userData.ledgerDoor = the whitelist id),
+//     each with its world centre in map frame. Marking each door so is the game's third part, from A4a on.
 (() => {
   if (window.__ledgerReads) return;
   const CONFIG = {
@@ -30,7 +42,7 @@
   const rafOrig = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : null;
 
   // ---------- drawn frames ----------
-  const st = { frame: 0, renders: new Map(), canvas: null, black: 1, blackFrame: -1, pendingRead: false };
+  const st = { frame: 0, renders: new Map(), canvas: null, black: 1, blackFrame: -1, pendingRead: false, view: null };
   function readBlack() {
     st.pendingRead = false;
     const c = st.canvas;
@@ -51,6 +63,13 @@
     renderer.__ledgerAttached = true;
     st.canvas = renderer.domElement || null;
     renderer.render = function (scene, camera) {
+      if (st.view && camera && camera.isPerspectiveCamera && typeof camera.clone === 'function') {
+        const v = st.view, c = camera.clone();
+        c.fov = v.fovDeg; c.near = 0.1; c.far = Math.max(camera.far || 0, 2000);
+        c.position.set(v.eye[0], v.eye[2], -v.eye[1]); c.up.set(0, 1, 0); c.lookAt(v.look[0], v.look[2], -v.look[1]);
+        c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+        camera = c; arguments[1] = c;
+      }
       const r = orig.apply(this, arguments);
       st.renders.set(scene, { camera, t: nowOrig(), frame: st.frame });
       if (!st.pendingRead && (st.blackFrame < 0 || st.frame - st.blackFrame >= CONFIG.blackEveryFrames)) {
@@ -166,6 +185,87 @@
     return people.slice(0, 200);
   }
 
+  // ---------- the fixed camera and the scene as drawn (A4a) ----------
+  function view(spec) {
+    if (spec == null) { st.view = null; return { ok: true, view: null }; }
+    const num3 = (a) => Array.isArray(a) && a.length === 3 && a.every((n) => Number.isFinite(n));
+    if (!num3(spec.eye) || !num3(spec.look)) return { ok: false, error: 'view needs eye and look as [x, y, z] in map frame' };
+    st.view = { eye: spec.eye.slice(), look: spec.look.slice(), fovDeg: Number.isFinite(spec.fovDeg) ? spec.fovDeg : 50 };
+    return { ok: true, view: st.view, attached: !!st.canvas };
+  }
+  // The world scene: of the scenes the renderer has been handed (the stepped clock draws only when stepped, so no age
+  // limit), the one drawn through a perspective camera with the most objects (a post-processing pass draws its own
+  // small scene through an orthographic camera, last).
+  function worldScene() {
+    let best = null, bn = -1;
+    for (const [scene, r] of st.renders) {
+      if (!r.camera || !r.camera.isPerspectiveCamera) continue;
+      let n = 0; scene.traverse(() => { n++; });
+      if (n > bn) { bn = n; best = scene; }
+    }
+    return best;
+  }
+  function meshBoxes() {
+    const out = [];
+    const scene = worldScene();
+    if (!scene) return null;
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => {
+      if (!o.isMesh || o.isSkinnedMesh || !shown(o) || !o.geometry) return;
+      const g = o.geometry; if (!g.boundingBox && g.computeBoundingBox) g.computeBoundingBox();
+      const b = g.boundingBox; if (!b) return;
+      const e = o.matrixWorld.elements; let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+        const w = [e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]];
+        for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], w[i]); hi[i] = Math.max(hi[i], w[i]); }
+      }
+      if (!lo.every(Number.isFinite) || !hi.every(Number.isFinite)) return;
+      // map frame: x = world x, y = minus world z, z = world y
+      out.push({ x0: lo[0], x1: hi[0], y0: -hi[2], y1: -lo[2], top: hi[1], span: Math.max(hi[0] - lo[0], hi[2] - lo[2]) });
+    });
+    return out;
+  }
+  function inPoly(pt, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  function drawn(spec) {
+    const boxes = meshBoxes();
+    if (!boxes) return { ok: false, error: 'no scene drawn through an attached renderer', share: 0, cells: 0 };
+    const poly = spec && spec.outline, minTop = spec && Number.isFinite(spec.minTop) ? spec.minTop : -Infinity;
+    const maxSpan = spec && Number.isFinite(spec.maxSpan) ? spec.maxSpan : Infinity;
+    if (!Array.isArray(poly) || poly.length < 3) return { ok: false, error: 'drawn needs an outline', share: 0, cells: 0 };
+    const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
+    let cells = 0, hit = 0;
+    // centreGrow: only meshes whose own centre lies within the outline's bounds grown by this many metres count, so
+    // a building drawn off its plot, or a neighbour's or the ground's, never covers it
+    const g = spec && Number.isFinite(spec.centreGrow) ? spec.centreGrow : Infinity;
+    const bx0 = Math.min(...xs) - g, bx1 = Math.max(...xs) + g, by0 = Math.min(...ys) - g, by1 = Math.max(...ys) + g;
+    const use = boxes.filter((b) => { const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; return b.top >= minTop && b.span <= maxSpan && cx >= bx0 && cx <= bx1 && cy >= by0 && cy <= by1; });
+    for (let x = Math.min(...xs) + 0.5; x < Math.max(...xs); x += 1) for (let y = Math.min(...ys) + 0.5; y < Math.max(...ys); y += 1) {
+      if (!inPoly([x, y], poly)) continue;
+      cells++;
+      if (use.some((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1)) hit++;
+    }
+    return { ok: true, share: cells ? +(hit / cells).toFixed(4) : 0, cells, meshes: boxes.length };
+  }
+  function doors() {
+    const scene = worldScene();
+    if (!scene) return { ok: false, error: 'no scene drawn through an attached renderer', doors: [] };
+    const list = [];
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => {
+      const id = o.userData && o.userData.ledgerDoor; if (!id || !shown(o)) return;
+      const e = o.matrixWorld.elements;
+      list.push({ id: String(id).slice(0, 64), x: +e[12].toFixed(3), y: +(-e[14]).toFixed(3), z: +e[13].toFixed(3) });
+    });
+    return { ok: true, doors: list.slice(0, 2000) };
+  }
+
   function screen() {
     const w = readWords();
     return {
@@ -275,6 +375,6 @@
   }
 
   Object.defineProperty(window, '__ledgerReads', {
-    value: Object.freeze({ attach, screen, mix, config: Object.freeze({ ...CONFIG }) }), writable: false, configurable: false,
+    value: Object.freeze({ attach, screen, mix, view, drawn, doors, config: Object.freeze({ ...CONFIG }) }), writable: false, configurable: false,
   });
 })();

@@ -1,0 +1,60 @@
+{
+  "n": 3,
+  "run": "hb-20261209-0643-review",
+  "by": "Claude Opus 5.5",
+  "at": "2026-12-09T06:45:58+01:00",
+  "head": "stage-1-build 403f2afd; code read at the A4a green commit fe14dcb14eeb84131774a3ba56115e2015ec0a07",
+  "at_builder_minutes": 614.2,
+  "green_so_far": [
+    "A1",
+    "A2",
+    "A3",
+    "A4a"
+  ],
+  "played": [],
+  "played_note": "No story or lab is green yet: A1, A2, A3 and A4a each prove no story (A4a's fixed-camera keyframes are its own oracle, already judged by its verifier), so this review read code only, as STAGE-1-PROMPT heading 7 and the brief say. No browser was started and no keyframe taken. The perturbations harness piece is also not yet built (harness_due, before A4).",
+  "keyframes": [],
+  "code_seed": "4202804337 (the first 8 hex digits of sha256 of the run id), Python random.Random(seed).sample of 5 from the 6 code files (.js, .mjs, .py, outside build/, test/, production/, harness/ and tools/) that A4a (572fe57d to fe14dcb1) changed or added; the one not drawn is src/render/maptown.js (1,110 new lines), which the next review should weigh if it is still unread",
+  "code": [
+    {
+      "piece": "src/render/core.js",
+      "built_by": "A4a",
+      "rows": "4.2.1 D19",
+      "call": "real",
+      "why": "Adds OLD, the prototype town's offset (0, 0, kit.old_town.offset_z_m = -3000 m, read from data/tune.json with its src naming B-069), and the uOld uniform, and takes it off in lampLight before the lamp map is read, so the old town's lamp light still lands where its lamp map says. A small change that does what it claims; the number has one home."
+    },
+    {
+      "piece": "src/render/effects.js",
+      "built_by": "A4a",
+      "rows": "4.2.1 D19 (and the harness's attach)",
+      "call": "real",
+      "why": "Hands the renderer to the harness's reads (attach), hangs the whole prototype scene and both cameras under the scene at OLD, and keeps every frame-dependent part consistent: camera and reflection-camera lookAt take prototype places and add OLD; the hemisphere light is placed at minus OLD plus up so its world direction stays straight up; the sun's target is added to the scene so its direction is kept; water, rain and lamp shaders subtract uOld before reading lamp-map or noise places; the sky now ignores the camera's translation (xyww), so it stays a backdrop 3 km away. Checked against the reflection pass (reflCam.matrixWorld carries OLD, mirror plane unchanged as OLD.y is 0) and the rain's uCam (local, prototype frame): no part reads a world place in the wrong frame. Scaffolding until Frank's walk moves onto the map, but working scaffolding, not a stub."
+    },
+    {
+      "piece": "src/render/sync.js",
+      "built_by": "A4a",
+      "rows": "4.2.1",
+      "call": "real",
+      "why": "toScreen adds OLD before projecting, so speech bubbles and name tags (its only caller, ui.js, passes simulation places in the prototype's frame) stay over their people now the cameras live in the moved scene. One line, correct."
+    },
+    {
+      "piece": "src/main.js",
+      "built_by": "A4a",
+      "rows": "4.1.1 8.11.1",
+      "call": "real",
+      "why": "Builds the map's town (buildMapTown with the scene, OLD and the renderer) 60 ms after the title is shown, so the title is not delayed (8.11.1), and imports gfx and OLD for it. The wiring the step needed and nothing more."
+    },
+    {
+      "piece": "src/game/spine.js",
+      "built_by": "A4a",
+      "rows": "TP-03.x (A2 dead rules)",
+      "call": "real",
+      "why": "A4a changed only its header: a note that the town's drawing reads map.json's and rooms.json's texts on its own side, so every export of the spine is one the game itself calls. Checked true: src/render/maptown.js imports the two texts directly and parses them when the town is built, and calls nothing under src/game but num(). The data still has one home each; only the reader is a second one, on the presentation side, which the dead-rules rule allows."
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "The prototype's town is still drawn, 3 km south of the map's town, and Frank still walks there (B-069); the camera's far plane (620 m) keeps the two apart. A4 is where the walk moves onto the map; until then play is not on the map's town.",
+    "maptown.js bundles data/tune.json as a JSON object and harness/whitelist.json into the game; within the step's Reads, noted only."
+  ]
+}

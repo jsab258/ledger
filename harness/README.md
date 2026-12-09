@@ -74,3 +74,16 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   node harness/tests/keyframes_test.mjs DIST OUT [--seed N] (16 checks: a clean set on the real game, one planted
   fault per criterion caught by its own screen alone, a frozen picture, the bundle, the count and the cap);
   python3 harness/keyframe_rubric.py --selftest (11 cases).
+- perturb.mjs (verifier hb-20261209-0744-verify, the piece due before A4): the perturbations for second routes (4.5
+  point 3, 4.12). pickRoute(routes, seed) picks one of the step block's Routes by seed (none gives null; all is H N P S
+  R); pickMark(seed, lo, hi) a mark in logic steps inside the caller's window (the story's window, before its
+  consequence), never outside it; perturb(door, {route, mark, replay}) gives back {door, applied}: a door with exactly
+  the door's calls, handed to the driver in place of the recorder's, and applied(), kept apart from it, saying what
+  the harness did (complete false: not a second route). P sends each key or mouse press as the pad press VERB-BOOK's
+  "The pad, first values" binds to it (the map frozen in the file; W A S D the left stick, Z a light touch, Shift a
+  stick click at press and release); a key with no single pad press stops the run with "P cannot carry" (route P not
+  valid for that driver; never against the game). S saves at the mark and restores at once. R saves at the mark and
+  restores it after replay steps, so a cue-driven driver meets the consequence again. H and N are not built: asked
+  for, they throw; due before C5. Test: node harness/tests/perturb_test.mjs [--dist CLEAN --fault-pad DIST
+  --fault-restore DIST] (35 offline cases; live, both seeds: P, S and R pass on the clean game, a door pad that reaches
+  nothing fails P, a load that lands 30 steps off where it was saved fails S and R).
