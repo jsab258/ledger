@@ -1672,6 +1672,20 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0944-build",
+   "role": "build",
+   "step": "A4",
+   "start": "2026-12-09T09:44:40+01:00",
+   "end": "2026-12-09T09:46:02+01:00",
+   "minutes": 1.4,
+   "did": "preflight failed: oracles: the oracles wrote no result file. Ready-made start matched; builder's copy made from stage-1-build and merged cleanly; no harness piece open. The fault reported by hb-20261209-0844-build is still unmended: test/oracles/A4/run.mjs (unchanged since 6a008be0) writes its --out file as a JSON list, while preflight.py reads an object with a results key, so it reads no results whatever the game does. The oracles were run with no built game this time (DIST missing in the copy), which does not change the outcome. No builder started, no slice or attempt counted; the runner or the preflight wants mending by the verifier or advisor before the next build firing, or every build firing on A4 stops here.",
+   "builder": "fable",
+   "builder_why": "planned; PF 50.3 + one slice 5.4 < 95; reading 50% at 2026-12-09T08:14+01:00 + 0.07 Fable builder hours x f 4.1 (measured, the newest of 2 intervals)",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
