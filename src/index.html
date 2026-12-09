@@ -107,6 +107,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #firstsave{position:fixed;left:50%;top:64px;transform:translateX(-50%);max-width:min(1100px,calc(100vw - 48px));text-align:center;padding:7px 12px;background:rgba(10,10,12,.82);color:#efe7d0;font:24px/1.3 'Special Elite',monospace;border-left:3px solid #d8b84a;pointer-events:none;z-index:5}
 /* AX-06: the focused item is always visible, on every button of a panel and of the title. */
 #book button:focus,#tmenu button:focus{outline:3px solid #d8b84a;outline-offset:2px}
+/* 6.4, AX-07: the save and load screens: one row a save, its picture at the left, large still targets */
+.saves{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.saverow{display:flex;align-items:stretch;gap:10px}
+.saverow .btn{text-align:left;flex:1 1 auto;min-height:56px}
+.saverow .btn[data-act="savedel"]{flex:0 0 auto}
+.saverow .btn:disabled{opacity:.55;cursor:default}
+.savepic{flex:0 0 96px;width:96px;height:54px;object-fit:cover;background:rgba(0,0,0,.18);display:block}
 #talk .acts .opt{font-size:13px;padding:4px 8px}
 #talk .ai{font-size:11px;color:#666;margin-top:6px}
 /* big panels */

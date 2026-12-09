@@ -10,7 +10,7 @@ import { NOTES } from './design_notes_text.js';
 // ---------- paper panels ----------
 export const pauseHTML =
   () => `<h1>Mickey's Cars</h1><p>Paused.</p><div class="row" style="flex-direction:column;align-items:flex-start">
-  <button class="btn" data-act="back" data-focus="1">Resume</button><button class="btn alt" data-act="ledger">The Ledger [L]</button><button class="btn alt" data-act="save">Save</button><button class="btn alt" data-act="settings">Settings</button><button class="btn alt" data-act="how">How the town watches, and the keys</button>
+  <button class="btn" data-act="back" data-focus="1">Resume</button><button class="btn alt" data-act="ledger">The Ledger [L]</button><button class="btn alt" data-act="saves" data-arg="save">Save game</button><button class="btn alt" data-act="saves" data-arg="load">Load game</button><button class="btn alt" data-act="settings">Settings</button><button class="btn alt" data-act="how">How the town watches, and the keys</button>
   <button class="btn alt" data-act="reportline">Report the last line heard</button><button class="btn alt" data-act="credits">Credits</button><button class="btn alt" data-act="totitle">Save and quit to the title</button></div><p id="saved"></p>`;
 
 export const howHTML = () => `<h1>How the town watches</h1><div class="cols"><div>

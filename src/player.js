@@ -233,6 +233,7 @@ export function initPlayer(cv, cameraObj) {
       ui.pad = false; // round 6: back on the keys, the prompts show the keys again
       ui.pk = null;
     }
+    ui.keyNow = e; // A6: the press in hand, so a screen this press brings up does not take the same press again (main.js toTitle)
     onKey(e.code);
     if (['Space', 'ArrowUp', 'ArrowDown'].includes(e.code) && e.target.tagName !== 'INPUT')
       e.preventDefault();
