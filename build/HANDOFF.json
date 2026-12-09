@@ -1,118 +1,112 @@
 {
  "kind": "slice",
- "step": "A4",
+ "step": "A5",
  "attempt": 1,
  "slice": 1,
- "run": "hb-20261209-1043-build",
+ "run": "hb-20261209-1444-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-09T11:50+01:00",
- "status": "ready to verify",
+ "written": "2026-12-09T15:26+01:00",
+ "status": "oracle flagged",
  "what_changed": [
-  "New game puts Frank on the map's ferry landing (data/map.json plot ferry_landing, map x 15, y -18) facing north, and the walk is in the map's frame: src/main.js startNew reads the new hour1.arrivesAtMap* rows, sets the camera's start yaw to that facing, and the ferry shot now comes in over the map's harbour toward the landing.",
-  "src/game/mapwalk.js (new): the walk's ground (a way's level, a kerb, the made ground), its walls (building plots, the sea except the landing deck, the street's tall things), its rooms and doors, and the road cue. It reads data/map.json, data/rooms.json, data/ui-text.json and harness/whitelist.json (each the one copy the bundle already holds) and takes no clock or chance: the determinism lint reads 0 in 121 files.",
-  "data/tune.json: 13 new kit rows (kit.walk.*, kit.door.inside_m, kit.road.sense_m, kit.door.sense_m, kit.land.cell_m, kit.walk.edge_m) and seven code.mapwalk rows (unit conversions, rounding and the door contract's caps), each with its src. src/game/tune/hour1.js gains arrivesAtMapXMetres 15, arrivesAtMapYMetres -18, arrivesAtMapFacingRadians 0.",
-  "src/player.js: movement, collision, ground and the camera are in the map's frame (north is ang 0; his right hand is +x; the camera's scene-local z is 3,000 minus map y). His paces are the data's: feel.walk_mps 1.6, feel.slow_walk_mps 0.9, feel.run_mps 5.5, feel.holdall_run_mps 5.3, replacing the prototype's 1.85 and 4.5 (1.1.1, FIT-G4). The straight-to-the-side and mouse, pad and touch look signs are turned to the map's frame.",
-  "src/player.js: the map's doors give their prompts within the use key's reach, their words from data/ui-text.json's door records (\"Go into Mickey's\"); E puts Frank in the ground-floor room its door serves (data/rooms.json), facing in, and a map room's camera and walls stay inside that room's outline. The prompt element is now marked data-door=\"prompt\" (with its key), so the harness's screen() reads what a player sees.",
-  "src/door.js and src/main.js: the door's owed places() now reports the drawn fascias and name plates with their place on the page (0 to 1), their band by distance and lit false; road() reports the way ahead as its centre line drawn to the page (edges), the drivable ways near him as their bearing in his view (branches) and the whitelist doors within reach as screen points (doorways). Both are the contract's own shape (harness/door-contract.schema.json) and never a world position (B-081).",
-  "src/render/sync.js: Frank's figure and his shadow are placed and turned in the map's frame; the people, cars and the cab stay where they were, in the prototype's town 3,000 m off (B-069).",
-  "src/render/maptown.js: every way's surface is laid in six-metre pieces, the same triangles and materials, so a piece's box is its own few metres of ground and the camera's clip test reads a pavement, not a hillside (B-080). Nothing drawn changes.",
-  "test/drivers/S01/walk.mjs (new): presses New game, waits for control, holds W and steers with A and D: to the street along the road ahead drawn on the page, to the corner by the QUAY STREET plate when it is near, then to the MICKEY'S fascia; it stops when the harness reads a prompt naming Mickey's and returns it. It presses only the keyboard, steers by cues and never counts ticks, so a harness reload or the pad in place of its keys leaves it walking.",
-  "test/builder/a4_walk_probe.mjs (new): the builder's own probe of the driver's path, cues and prompts on one seed.",
-  "Under the step's second routes (harness/perturb.mjs, --route pick): seed 1990 runs P (pad for keys) and seed 20261207 runs R (save at the mark 1499, replay 600, restore, walk on); A4-O2 passes on both (see the tests).",
-  "On the build of this slice (61725b1385a0), both seeds (1990 and 20261207): A4-O1 passes (control at 1,200 steps, 20.0 s; Frank on the landing at x 15, y -18); A4-O2 passes (8,350 steps, 835 samples, fastest 10-step move 0.267 m against 1.008 allowed, no building entered, 2.00 m from the door, the prompt \"Go into Mickey's\" read by the harness, in his room one step after E, FAULTS empty, no page error); A4-O3 passes (still 0 m in 60 steps, his step starts by the 2nd step on keys and pad, turns by the 1st, stops by the 1st; held step 0.0267 m, 1.6 m/s); A4-O4 passes (582 samples, 574 and 707 solids, nothing entered, no body within 0.35 m). A1-O9 passes (KeyW 3.139 m in 120 ticks, KeyS 3.052 m back, paused moves him not). Numbers lint 0 over in 117 files, determinism lint 0 in 121, DEAD RULES 0 and A2-O1 passes, A3-O1, O3 and O4 pass (validator 0 failures in 289 files)."
+  "Sheila and Pauline now stand in the map's Mickey's office while Frank is in it: a new simulation module src/game/mapstand.js puts the named people whose routine has them in the room's place (data/rooms.json rooms[].place: mickeys) at the room's counter in the map's frame, the first at its west end and the next beside, behind the counter edge by the room's own object sizes; leaving restores them exactly as they stood in the prototype's frame (B-083). Frank is not moved.",
+  "src/render/sync.js draws a map room's people in the map's frame (world x = map x, world z = minus map y, turned by pi minus ang, standing on the room's floor), as Frank is drawn; the prototype's people are unchanged.",
+  "The map's use key at Sheila opens the free talk: the prompt reads \"Talk to Sheila Dunn\" and the talk panel title \"SHEILA DUNN\". In a map room the use key at a person opens talk rather than the prototype's written scene (the tour), which is staged for the prototype's rooms and is C-step work; in the prototype's rooms the beat is called as before (B-082).",
+  "Sheila's name is known before she speaks: entering Mickey's office marks it known and notes it from Mickey's letter, which Frank carries and which says \"Sheila knows the book\" (B-084). The map room's street door is not offered while a person is within talking distance, so E at her is one press and open talk, not a \"Which?\" question.",
+  "src/index.html and src/ui.js: the talk panel is a page element marked data-door=\"panel\" with its title in data-door=\"title\"; each line said is data-door=\"subtitle\" with data-door=\"speaker\" (Frank for his lines, her name for hers) and data-door=\"line\", at 17 px (6.1.2, AX-01; the oracle's window floor is 16 px). The old \"You:\" prefix is gone, and each spoken line asks the audio hook for its voice, so a line is heard once its file has come and shows as text until then.",
+  "src/talk.js: the suggested lines and Leave are on the talk screen from its first moment (6.7 \"suggested lines ... Leave always there\"); Tab still moves to Frank's own words and back. The first-hour opening acts are the data's six greet lines (data/lines/frank.json suggest.greet), shown with the personal line and Leave.",
+  "test/drivers/S01/to-sheila.mjs (new): reuses the frozen test/drivers/S01/walk.mjs to Mickey's door, presses E there once, waits for the office by its prompt words, then walks left (north, along the counter) by keys and stops the moment the prompt names Sheila. It presses nothing at Sheila (the oracle presses E), reads no position and counts no ticks; its loops are the harness's patience only.",
+  "On the final build both seeds: A5-O1 to O4 pass (talk opens at the 1st step, the panel holds a greet line and Leave, Frank moves 0 m in talk, Frank's and Sheila's subtitles show at the 1st step, Escape leaves at the 1st step and W moves at the 2nd, pause at the 1st, FAULTS empty, no page error). They pass again with --route pick (seed 1990 R, 20261207 P) and with --route S at both seeds.",
+  "A4-O1 to O4 pass with and without --route pick; A4a-O1, O2 and O4 pass; A1-O9, A2-O1 and A3's O1, O3, O4 pass; numbers lint 0 in 118 files, determinism lint 0 in 122 simulation files, DEAD RULES 0."
  ],
  "files_touched": [
   "build/DECISIONS.md",
   "build/HANDOFF.json",
   "build/PROGRESS.md",
   "data/tune.json",
-  "src/door.js",
-  "src/game/mapwalk.js",
-  "src/game/tune/hour1.js",
-  "src/main.js",
+  "src/game/mapstand.js",
+  "src/index.html",
   "src/player.js",
-  "src/render/maptown.js",
   "src/render/sync.js",
+  "src/talk.js",
   "src/ui.js",
-  "test/builder/a4_walk_probe.mjs",
-  "test/drivers/S01/walk.mjs"
+  "test/drivers/S01/to-sheila.mjs"
  ],
  "failing_oracles": [],
  "open_items": {
   "not_designed": [
-   "The people, cars, fares and story are still in the prototype's town 3,000 m off (B-069): on the map's street a player meets nobody, no traffic, no rank car and no Sheila. A4 proves the walk; the town's people and traffic moving onto the map is later work.",
-   "The first hour's story beats cannot run on the map yet: Sheila's walk-round, the people in passing and the fare all stand at prototype coordinates, so after the door opens the office is empty.",
-   "Only rooms that data/rooms.json gives a ground-floor room behind their door answer E: Mickey's office is one, its neighbours' shops are others. A player will try the snooker hall, Regent House, Rinaldi's, Metcalfe's, the second-hand shop and Dobson's enterable doors and the yard gate; some answer, some stand solid (A4a's open item, unchanged).",
-   "Inside Mickey's only the office is reachable: the stair to the flat, the inner office, the back room and the yard have no stair or thing prompts yet (1.1.3 stairs, 1.6.8 things).",
-   "The quay edge (4.2.4): the water stops him, but there is no fall, no climb out and no ladder use; he can stand at the cope.",
-   "Night and weather on the map's town are not built (A4a's items): no lamp light, no wet ground and no rain there, so after dark the drawn street stands unlit and dry. The step's own darkness falls after this walk, but a player who waits would see it.",
-   "Running, crouch, vaulting and the set climbing places are not wired to the map's town; only walk, slow walk, run and the use key are (1.1.1's crouch and 1.1.8's vaulting are later rows).",
-   "A second person, a car or a moving thing on the map's street: collisions with people and cars are the prototype's and there is nothing of theirs to meet on the map yet."
+   "Sheila's walk-round (S01 Does 6) is not staged in the map's frame: E at her opens the free talk, so her six tour lines at the counter, the fare book, the locked door, the stair, the yard door and the radio, and her decision about the inner office, do not play. The tour card stands in src/scenes.js; the step that stages the written scenes in the map's frame should call it (B-082).",
+   "Pauline at the radio is in the office and drawn, but a player who talks to her gets a free talk, not her written intro or the fare she holds (S01 Must happen \"Pauline at the radio has a fare and no car\"); it is the same written-scene gap.",
+   "The office's own things (the fare book, the bench, the noticeboard, the locked drawer) have records and prompts in data/rooms.json but no use-key action here; a player will press E at them and be offered nothing or the talk of whoever stands near.",
+   "The \"Front up\" Q prompt is offered beside every person, Sheila included; pressing it in the office starts the prototype's front-up action on a 53-year-old bookkeeper. Nothing in A5's system gives Q a meaning in the new office.",
+   "Faces and mouths (5.2.4, 5.2.9) are Unreal-only in the blueprint; the browser's light form draws the figure and shows the subtitle, with no lip movement and no glance before an answer.",
+   "A voice file for any line of Sheila's has not come (build/pc/MEDIA.json is absent; B-084's letter note is text only). The talk plays the game's placeholder voice tone with every subtitle; the fold that would play a recorded file per line (BUILD-METHOD 4.13) is not built.",
+   "Live talk is off in this view (no sample hook): the talk is the written path, with the game's own decisions; typed own words still work but are not A5's finish line.",
+   "The talk screen's other acts (the ten suggested-line acts of C3, the AI notice before the first talk, the line report, the clock read on the watch) are C-step rows and not built here; the note above the talk is the prototype's existing once-only notice."
   ],
   "cannots": [
    {
-    "what": "The prototype's town and the map's cannot stand in one picture (B-069): the people, the cab and the traffic are drawn in the prototype's frame, so nothing of them can appear on the map's street without moving their systems.",
-    "workaround_tried": "Kept the prototype's town and its systems 3,000 m off, as A4a did, and moved only the walk: Frank, the camera, the collision, the ground, the doors and the rooms are the map's. The two never share a frame; the fixed stands and the game's camera each see one."
+    "what": "The map's town and the prototype's town are still two frames (B-069). The people who live in the prototype (their routine, their minds, the story's checks such as \"P.space === 'mickeys'\") cannot be in the map's room at the same time: while Frank is in the office, their saved space is the map room's id.",
+    "workaround_tried": "src/game/mapstand.js translates the one room's people into the map's frame only while Frank is in it and puts them back on leaving; the drawing draws them in the map's frame. Story code that reads their space during those minutes sees mickeys_office, not mickeys; the first-hour story's written scenes are the ones that do this, and they are not called on the map (B-082)."
    },
    {
-    "what": "The camera's clip test reads drawn boxes, and A4-O4 found the camera inside a pavement's box at Quay Street's junction: the whole west pavement was one mesh, so its box spanned the 50.76 m climb from 0.12 to 3.18 m up.",
-    "workaround_tried": "Laid each way's surface in six-metre pieces in src/render/maptown.js (same triangles, same materials); O4 then reads nothing inside at either seed. The merged street things (lamp columns, bollards) are still single meshes whose box spans the town; the test skips them only because their span is over 60 m, and the camera's keep-out uses the map data's own radii, so this is named for the verifier."
+    "what": "A person's routine is still timed in the prototype's schedule: at 17.30 Sheila's slot changes to the bus stop, whose place is a prototype street spot, and a person stood in the map office would plan a walk from map coordinates toward prototype coordinates. Nobody is on the map long enough in A5's runs (about 3 minutes) to see it.",
+    "workaround_tried": "None shipped. The map frame and the prototype frame need one bridge or one town before a whole hour can be played in the office; named as the next step's work after A5."
    },
    {
-    "what": "An old version 5 save made before A4 puts Frank on the prototype's street at prototype coordinates; this build reads every save's x and z as the map's frame, so such a save would restore him at a place that is not his, and no converter was shipped (no saved field was added, only the frame its two numbers mean).",
-    "workaround_tried": "None. Named for the verifier to rule: the build's own saves (made after A4) are consistent, and the oracles' saves are made within the run."
+    "what": "The written first-hour scenes (the tour, Pauline's intro, the fare) are staged as dialogue boxes in the prototype's rooms with its camera and props; they cannot run in the map's office without restaging.",
+    "workaround_tried": "The use key opens the free talk in a map room (B-082); the scenes wait for the step that stages them in the map's frame. The talk system's own decision staging (decision()) exists and is not used for the tour."
    },
    {
-    "what": "The second route (harness/perturb.mjs P pad for keys, R a reload) was run by the builder on both seeds after the walk passed: 1990 takes P and 20261207 R (pickRoute), and both passed (see what_changed). The verifier's --route pick is still the deciding run.",
-    "workaround_tried": "The driver steers only by the drawn fascias and plates, the road ahead and the prompt, and never by a tick count; a restore puts back his place and the camera's look (handsState), and the next poll reads the restored world."
+    "what": "No voice file has come: build/pc/MEDIA.json is absent, so no line can be heard as a recorded voice. AX-02's and BY's rule for a line with no audio is the written line alone; the oracle passes with the subtitle and the game's placeholder tone.",
+    "workaround_tried": "Every talk line calls the existing audio hook (audio.voice), so mix() carries a voice sound and a later recorded file can be played in its place; the subtitle never waits on audio (6.1.2, decision 63)."
    },
    {
-    "what": "A1, A2 and A4a were not all re-run on this build by the builder in this slice; the lints, A2-O1 and A3's four oracles were.",
-    "workaround_tried": "Ran the non-browser oracles and the numbers and determinism lints on the final source; A4a's pictures are unchanged in geometry but not re-shot here, and A1's browser oracles are the verifier's."
+    "what": "The second route was run by the builder (P, S and R through harness/perturb.mjs); the verifier's --route pick is still the deciding run. The A5 driver's search for Sheila is a left turn along the counter stopped by the prompt, not a path read.",
+    "workaround_tried": "The driver reuses the frozen walk driver to the door and stops only on the harness's prompt words; it never reads a position and presses E only at the door."
+   },
+   {
+    "what": "The A5 driver's own path is frozen by build/frozen-drivers.json, which freezes the whole folder test/drivers/S01/ (written at A4 green), while the A5 README requires the new driver test/drivers/S01/to-sheila.mjs. The read-only guard refuses every file under a frozen folder, so the builder's commit hook refused the driver and only the lease checkpoint a549fb9ce carried it; a guard run over the step's red commit to head reads it as a guarded change.",
+    "workaround_tried": "The driver is written and every A5 oracle passes with it present (both seeds, --route pick, --route S). The slice is ended \"oracle flagged\" with B-085 \"IMPOSSIBLE\" asking the verifier to freeze the file test/drivers/S01/walk.mjs rather than its folder, or to exempt a new file the step's README names. No game change is needed."
    }
   ],
   "number_sources": [
    {
-    "row": "data/tune.json feel.walk_mps 1.6, feel.slow_walk_mps 0.9, feel.run_mps 5.5, feel.holdall_run_mps 5.3",
-    "source": "a data row: 1.1.1; FIT-G4 (already in the file; the walk now reads them instead of the prototype's 1.85 and 4.5)"
+    "row": "data/tune.json code.mapstand.stand_off_m 0.37",
+    "source": "builder's first value (A5): Tom's body radius 0.32 m (TOMS.bodyRadiusMetres, src/rules.js) plus 0.05 m clear of the counter"
    },
    {
-    "row": "data/tune.json kit.walk.lamp_m 0.11, bollard_m 0.2, phone_box_m 0.49, dustbin_m 0.26, pillar_box_m 0.27, bus_stop_m 0.05, bench_m 0.8",
-    "source": "the drawing's own sizes in src/render/maptown.js, read into the walk so a step and the camera keep clear of what is drawn"
+    "row": "data/tune.json code.mapstand.counter_share 0.25",
+    "source": "builder's first value (A5): the first person stands a quarter of the counter's length left of its middle, the far end where the book is"
    },
    {
-    "row": "data/tune.json kit.walk.camera_m 0.12, kit.door.inside_m 0.9, kit.road.sense_m 160, kit.door.sense_m 14, kit.land.cell_m 16, kit.walk.edge_m 0.45",
-    "source": "builder's first value (A4, slice 1); edge_m is written but not yet read"
+    "row": "the stand spot (126.52, 11.82) gives 1.49 m between Frank and Sheila",
+    "source": "5.2.4 \"Frank stands about 1.5 m from a speaker\", met by the room's counter and the two data rows above"
    },
    {
-    "row": "data/tune.json code.mapwalk.deg_per_pi 180, round_10 10, round_1000 1000, edges_at_most 64, branches_at_most 8, doorways_at_most 64, edge_step_segments 8",
-    "source": "unit conversions, roundings and the door contract's own caps, carried from the code or the frozen schema (basis code), so the numbers lint reads the files as holding none"
+    "row": "talk subtitle text 17 px; speaker 17 px",
+    "source": "6.1.2 and AX-01 \"never under 24 units\" (24 px at 1080p, 16 px in the oracle's 1280 by 720 window); look, in src/index.html, not a data number"
    },
    {
-    "row": "src/game/tune/hour1.js arrivesAtMapXMetres 15, arrivesAtMapYMetres -18, arrivesAtMapFacingRadians 0",
-    "source": "a data row: data/map.json plot ferry_landing (outline x 4 to 26, y -28 to -7.625); the point is the middle of the deck's north half, facing the quay"
+    "row": "the person's prompt within 2.7 m and the door's within 2.2 m",
+    "source": "existing rule rows, TOMS.talksWithinMetres and TOMS.doorWithinMetres in src/rules.js, unchanged"
    },
    {
-    "row": "the use key's reach for a map door (TOMS.doorWithinMetres 2.2)",
-    "source": "an existing rule row, src/rules.js, unchanged; the prompt shows inside it and the whitelist's door radius is 2.5"
-   },
-   {
-    "row": "the fascia height for the door's places cue (kit.parade.ground_m 3.4)",
-    "source": "an existing data row (the kit's ground storey); the sign sits at the top of it as the drawing puts it"
+    "row": "the lead's spoken name Frank",
+    "source": "canon of 24 Nov (the lead is Frank Nowak; data/people/frank_nowak.json, data/cast.json name_ladder_note); not a number"
    }
   ],
   "proxies": [
-   "The walk's feel (camera, pace, turn) was judged by the oracles' numbers, not by eye: no picture of the game's own camera on the map's street was looked at in this slice, and the twelve A4a keyframes are the verifier's.",
-   "The driver's steering is the drawn fascias and plates (by their place on the page), the road ahead drawn to the page, and the prompt; all three are what a player sees. The driver knows the route by the plate's words (QUAY STREET) and the fascia's (MICKEY'S), not by a position read.",
-   "The player's collision with the street's things uses the sizes the drawing uses (read into data rows), not the drawn mesh boxes; the camera's keep-out likewise. This is a model of the drawing, not a read of it.",
-   "A1, A2 and A4a were not re-run by the builder on this build (see cannots); the verifier's runs are the deciding ones."
+   "The room's look and Sheila's figure were seen in one screenshot of the builder's own probe (she stands behind the counter, facing the room; Frank's third-person camera can hide her when he stands directly in front of her). The verifier's keyframes are the deciding pictures.",
+   "The 5.2.4 staging (both facing each other, about 1.5 m) is judged by the monitor's distance and the stand angle, not by a face or lip check; the browser has no talking face.",
+   "The driver's approach is by cue (the prompt naming Sheila) but the route between the door and her is a blind left turn along the counter, not a read of the room; the frozen walk driver supplies the street route.",
+   "The talk's audio is the prototype's placeholder tone, not a recorded voice; the written line is the real thing here."
   ],
   "player_moments": [
-   "From control to the door the walk is 5,825 steps, about 97 real seconds: 18 m north off the landing, about 105 m east along The Quay, then about 9 m up Quay Street. A player does it by sight of the drawn street; the driver does it by the cue.",
-   "The street is empty: no people, no cars, no rank, no Sheila, because the town's people are still 3,000 m off (B-069). It is quiet rather than broken, but a player expecting S01's arrival will find nobody. The way up is read from the fascias and the QUAY STREET plate, as a visitor would.",
-   "The ferry shot now looks over the map's harbour toward the landing, and there is no ferry or gangway drawn at the landing (A4a's owed art): the shot is the water and the quay, with nothing coming in.",
-   "At the door the prompt reads \"Go into Mickey's\" and E puts him inside in one step; the office is drawn bare of Sheila and Pauline, so the first hour's scene cannot follow.",
-   "At night the drawn street is unlit (no lamp light on the map yet), so a player who waits until dark sees a black street with the sky's light only."
+   "A player walks up the quay, into Mickey's, and finds the office furnished and lit with Sheila behind the counter and Pauline at the radio; the prompt names Sheila from the door and E opens a talk with three suggested lines and Leave.",
+   "The camera stands behind Frank, so from the doorway Sheila is hidden by his body until he turns or steps aside; a player may think the office is empty for a moment.",
+   "The tour does not play: a player who knows S01 expects Sheila's walk-round and her six lines at the things; instead she answers as an ordinary talk. Pauline's fare is likewise not there.",
+   "The Q \"Front up\" prompt sits beside the talk prompt in the office; it is the prototype's action and has no place in this room.",
+   "In talk the clock holds, Enter says the highlighted greet line, her answer shows as a subtitle with her name, and Escape leaves with W walking at the next step; no key is swallowed."
   ]
  },
  "owed_art": [
@@ -131,91 +125,116 @@
   {
    "what": "The ferry and its gangway at the map's landing",
    "why": "S01 opens with the boat docking and Frank on the gangway; the drawing has no boat at the map's landing yet (A4a's open item, now seen in the ferry shot where the harbour is empty)."
+  },
+  {
+   "what": "Sheila's face and talking mouth for the browser's light form",
+   "why": "5.2.4 and 5.2.9: her face must not be broken when she talks; the browser draws the low-poly figure and shows the subtitle, and the voice-driven face is the Unreal form. No face art is in this copy, and none may be fetched."
   }
  ],
  "decision_lines": [
-  "B-079",
-  "B-080",
-  "B-081"
+  "B-082",
+  "B-083",
+  "B-084"
  ],
- "flagged_oracles": [],
- "minutes": 56.0,
+ "flagged_oracles": [
+  {
+   "oracle": "A5-O1",
+   "decision_line": "B-085"
+  },
+  {
+   "oracle": "A5-O2",
+   "decision_line": "B-085"
+  },
+  {
+   "oracle": "A5-O3",
+   "decision_line": "B-085"
+  },
+  {
+   "oracle": "A5-O4",
+   "decision_line": "B-085"
+  }
+ ],
+ "minutes": 42.0,
  "faults": [],
  "working_note": {
   "built": [
-   "Frank's walk is on the map's town: startNew puts him on the landing (map x 15, y -18) facing north; the map's frame is the simulation's for the walk, and the prototype's town stays 3,000 m off.",
-   "src/game/mapwalk.js is the walk's reader and home: ground, walls (plots, sea but the landing deck, tall street things), rooms, doors and the road cue; it reads map.json, rooms.json, ui-text.json and the whitelist, no clock or chance.",
-   "The door's places() reports the drawn fascias and name plates with their place on the page, and road() the way ahead and the ways near him as screen edges and angles, the contract's own shape; test/drivers/S01/walk.mjs presses New game, holds W, walks by them to the QUAY STREET plate and the MICKEY'S fascia and stops on the prompt, by keys alone and by cues.",
-   "Map doors prompt in ui-text's words, marked data-door; E enters the room the door serves (rooms.json); a map room's camera and walls use its outline. Way surfaces are laid in six-metre pieces so the camera's clip test is honest (B-080).",
-   "On the final build both seeds: A4-O1 to O4 pass; numbers lint 0, determinism lint 0, DEAD RULES 0, A2-O1 passes, A3-O1, O3 and O4 pass."
+   "Sheila and Pauline stand in the map's Mickey's office while Frank is there (src/game/mapstand.js): the named people whose routine has them in the room's place, at its counter in the map's frame, restored on leaving; src/render/sync.js draws them in the map frame.",
+   "The use key at Sheila opens the free talk; the map room's door is not offered while a person is in reach, so E is one press. In the map's rooms the prototype's written scenes are not called (B-082).",
+   "Sheila's name is known from Mickey's letter, noted with how \"Mickey's letter\" (B-084), so the prompt and panel name her before she speaks.",
+   "The talk panel is data-door panel/title with the suggested lines and Leave shown at once; each spoken line is a subtitle with speaker and line at 17 px, and asks the audio hook for its voice.",
+   "test/drivers/S01/to-sheila.mjs: frozen walk driver to the door, E, a left turn along the counter stopped by the prompt naming Sheila; no key at Sheila.",
+   "On the final build both seeds: A5-O1 to O4 pass, again with --route pick (1990 R, 20261207 P) and --route S; A4-O1 to O4 pass with and without --route pick; A4a-O1, O2, O4; A1-O9; A2-O1; A3-O1, O3, O4; numbers 0, determinism 0, dead rules 0."
   ],
   "next": [
-   "Run A1's browser oracles (especially O2's tick budget on the map's collision and O9's input) and A4a's four on this build; if the strip split moved a pixel, A4a-O4 is the check.",
-   "Run A4 with --route pick (P and R) as the verifier will; the driver was designed for it but this slice did not run it.",
-   "Rule on the old version 5 saves (see cannots): a converter or a version bump may be owed before green.",
-   "Next step in the walk itself: the stairs and things inside Mickey's (1.1.3, 1.6.8), and the quay edge (4.2.4), when their steps come.",
-   "A4's other Builds rows are for the slices after this one: locomotion and interaction animation (5.2.1, 5.2.3, 5.2.7), the camera rig by state and the cut scene's skip (5.8.1, 5.8.2), the prompt's hold (6.1.1), teaching (6.5), controls and the input options (6.6, AX-05), pause focus (AX-10), the door sounds (TP-06.4) and the assists (G24). The walk and its camera are built; those are not.",
-   "The door's places() could report the landmarks too once the map draws them as words; today only the fascias and plates are drawn (B-081)."
+   "Verifier: build with node build.mjs --out DIST, then node test/oracles/A5/run.mjs DIST on both seeds, with --route pick (and S if wanted). The A5 driver is not yet frozen.",
+   "Rule on B-082: the map's rooms open free talk, so S01's walk-round and the other written first-hour scenes do not play in the new office. The next A5 slice can stage the tour in the map's frame or restage it in the talk panel.",
+   "Rule on B-083: while Frank is in a map room the people's saved space is the map room's id; a whole hour in the office would need a bridge for their routines (the 17.30 bus stop is the first).",
+   "The office's own things (fare book, bench, noticeboard, locked drawer, the stair and the yard) have no use-key actions yet; 1.1.3 stairs and 1.6.8 things are later work.",
+   "A5's remaining rows are the light face form (5.2.4, 5.2.9), the voice files with MEDIA.json (5.6.1 to 5.6.3, 8.6.1), AX-02's subtitle options and the recorded-voice path; the written path and the subtitle marks are built.",
+   "Remove or rule on the \"Front up\" Q prompt in the office: it is the prototype's action and has no meaning in A5's talk.",
+   "Run the rest of the regressions if the verifier wants them: A1's other browser oracles, A2's browser oracles, A2-O3's scratch tree. The builder ran A1-O9, A2-O1 and A3 only."
   ],
   "files": [
-   "src/game/mapwalk.js: the walk's whole model of the map's town (ground, walls, rooms, doors, the signs, the road cue)",
-   "src/player.js: the map's movement, collision, camera, map doors and rooms; his paces from data",
-   "src/main.js: startNew's map landing and the ferry shot; loadWeek's map room; the places and road cues",
-   "src/door.js: places() and road() now answer the contract's own shape (B-081)",
-   "src/render/maptown.js: strips split for the clip test; no drawn change",
-   "src/render/sync.js: Tom's figure and shadow in the map's frame",
-   "src/ui.js: prompt marked data-door for the harness",
-   "data/tune.json: the new kit.walk/kit.door/kit.road/kit.land rows and code.mapwalk rows",
-   "src/game/tune/hour1.js: the map landing's arrival rows",
-   "test/drivers/S01/walk.mjs: the S01 walk driver (keys alone, cues only)",
-   "test/builder/a4_walk_probe.mjs: the builder's path probe"
+   "src/game/mapstand.js: the map room's people, their counter spots and the letter's name (B-083, B-084)",
+   "src/player.js: enterMapRoom/leaveMapRoom call mapstand; the room's door prompt yields to a person; talkTo opens talk in a map room",
+   "src/render/sync.js: people drawn in the map frame in a map room",
+   "src/talk.js: suggested lines and Leave open from the first moment of a talk (6.7)",
+   "src/ui.js: talkLine draws data-door subtitle/speaker/line and asks the voice hook",
+   "src/index.html: the talk panel's data-door marks, the speaker's style and 17 px subtitle text",
+   "data/tune.json: code.mapstand.stand_off_m 0.37 and counter_share 0.25",
+   "test/drivers/S01/to-sheila.mjs: the S01 driver to Sheila (reuses walk.mjs; stops on the prompt)",
+   "build/DECISIONS.md: B-082 the map's written scenes wait, B-083 the room's people, B-084 the letter's name and the one-press use key"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/A4/run.mjs DIST (both seeds)",
-    "result": "O1, O2, O3 and O4 pass at 1990 and 20261207 (O2 8,350 steps, atDoorM 2.00, walls 0, in Mickey's one step after E; O3 held step 0.0267; O4 835 samples, nothing inside)"
+    "test": "node test/oracles/A5/run.mjs /tmp/distA5 (both seeds)",
+    "result": "O1, O2, O3, O4 pass at 1990 and 20261207 (talk at step 1, greet + Leave, 0 m moved, both subtitles at step 1, 17 px drawn as 24, Escape at step 1, W at step 2, pause at step 1, no page error)"
    },
    {
-    "test": "node harness/numbers.mjs --root .",
-    "result": "NUMBERS LINT: 0 numbers over the record in 0 of 117 files"
+    "test": "node test/oracles/A5/run.mjs /tmp/distA5 --route pick",
+    "result": "passes at both seeds: 1990 on R (save mark 1936, replay 600, restore), 20261207 on P (pad for the keys), the route complete, same talk record"
    },
    {
-    "test": "node harness/dead_rules.mjs --src src",
+    "test": "node test/oracles/A5/run.mjs /tmp/distA5 --route S",
+    "result": "passes at both seeds (save mark 1936 and 1499, restore, same talk record)"
+   },
+   {
+    "test": "node test/oracles/A4/run.mjs /tmp/distA5 and --route pick",
+    "result": "O1 to O4 pass at both seeds with and without the route (O2 8,350 steps, 2.00 m, walls 0; O4 835 samples, nothing inside)"
+   },
+   {
+    "test": "node test/oracles/A4a/run.mjs /tmp/distA5 --only O1,O2,O4",
+    "result": "O1, O2 and O4 pass at both seeds (50 doors, 28 owed, none missing; 20 pictures a seed, worst near black 0.1785 and 0.1797)"
+   },
+   {
+    "test": "node harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
+    "result": "NUMBERS LINT: 0 numbers over the record in 0 of 118 files"
+   },
+   {
+    "test": "node harness/dead_rules.mjs --src src --modules /home/claude/ready-start/node_modules",
     "result": "DEAD RULES: 0 (0 + 0 + 0 + 0 + 0 + 0)"
    },
    {
-    "test": "node test/oracles/A2/o1-dead-rules-zero.mjs /tmp/distA4",
-    "result": "pass, exit 0, DEAD RULES: 0"
+    "test": "node test/oracles/A1/o5-determinism-lint.mjs",
+    "result": "DETERMINISM LINT: 0 in 122 simulation files"
    },
    {
-    "test": "node test/oracles/A1/o5-determinism-lint.mjs",
-    "result": "pass, DETERMINISM LINT: 0 in 121 simulation files"
+    "test": "node test/oracles/A1/o9-input-moves-frank.mjs /tmp/distA5",
+    "result": "pass at both seeds (KeyW 3.139 m, KeyS 3.052 m in 120 ticks, paused 0, no page error)"
+   },
+   {
+    "test": "node test/oracles/A2/o1-dead-rules-zero.mjs /tmp/distA5",
+    "result": "pass, exit 0, DEAD RULES: 0"
    },
    {
     "test": "python3 test/oracles/A3/o1_spine.py; o3_carried.py; o4_sweep.py",
     "result": "O1 pass (validator 0 failures in 289 files), O3 pass, O4 pass"
    },
    {
-    "test": "node test/oracles/A4/run.mjs DIST --only O2 --route pick",
-    "result": "passes at both seeds: 1990 on P (pad for keys, 8,410 steps, 2.04 m), 20261207 on R (save at mark 1499, replay 600, restore, 8,950 steps, 2.00 m); the route applied complete, walls 0, in Mickey's one step after E"
-   },
-   {
-    "test": "python3 harness/door_check.py (the run's log, from the last launch)",
-    "result": "0 problems in 5,652 lines (places and road answers in the door contract's shape)"
-   },
-   {
-    "test": "node test/oracles/A4a/run.mjs DIST --only O1,O2,O4",
-    "result": "O1, O2 and O4 pass at both seeds on the strip-split drawing (50 doors, 28 owed, none missing; 20 pictures a seed, worst near black 0.1806 and 0.1792)"
-   },
-   {
-    "test": "node test/oracles/A1/o9-input-moves-frank.mjs /tmp/distA4",
-    "result": "pass at both seeds (KeyW 3.139 m and KeyS 3.052 m in 120 ticks, paused 0, no page error)"
-   },
-   {
-    "test": "node test/builder/a4_walk_probe.mjs /tmp/distA4 1990",
-    "result": "driver returned named true at 2.0 m in 8,350 ticks, no page error"
+    "test": "test/builder probes (scratchpad only, not committed)",
+    "result": "the office holds Sheila at 126.52, 11.82 and Pauline at 127.68, 11.82 in mickeys_office; Frank's stop 1.49 m from Sheila at 126.06, 9.45; the talk panel reads SHEILA DUNN with the three lines; screenshots looked at, no page error"
    }
   ]
  },
- "next_action": "Verifier: build with node build.mjs --out DIST, then node test/oracles/A4/run.mjs DIST on both seeds and again with --route pick. The walk is in the map's frame now (B-079) and the door's places() and road() answer the contract's own shape (B-081): Frank starts on map.json's landing, his paces are the data's (1.6, 0.9, 5.5), the door's road() is the promised cue and the driver (test/drivers/S01/walk.mjs) steers by it and by screen().prompts, by keys alone. O2 and O4 need the strips split in maptown (B-080); A4a-O4 should be run to confirm the split changed no picture. Two things for the audit: the old version 5 saves made before A4 (no converter shipped; see cannots) and the second route P/R, unrun by the builder this slice. Then the regressions: A1 (O2's tick budget with the map's collision, O9, O10, O11), A2 and A3, A4a's four. The A4a hand-off's next list still stands after this slice: the town's build taken off the moment after the title; lamp light and wet ground on the map; the land's surfaces; the ground-height reading for the walk; The Quay east of 188 m."
+ "next_action": "Verifier: first rule on B-085 (IMPOSSIBLE). The A5 README requires a new driver at test/drivers/S01/to-sheila.mjs, but build/frozen-drivers.json freezes test/drivers/S01/, so the read-only guard refuses the file (a lease checkpoint carried it as a549fb9ce). Freeze test/drivers/S01/walk.mjs rather than its folder, or exempt the new file, then run the guard and the oracles. The build itself is ready: with the driver present, node test/oracles/A5/run.mjs DIST passes O1 to O4 on both seeds and again with --route pick (the builder also ran --route S); the talk is built as B-082 (the map's rooms open the free talk; the written first-hour scenes wait), B-083 (the office's people stand in it in the map's frame) and B-084 (Sheila's name from Mickey's letter; the in-room door prompt yields to a person) describe. Then the regressions: A4 with and without --route pick, A4a's four, A1's browser oracles, A2's, A3's, and the numbers, determinism and dead-rules checks. test/drivers/S01/to-sheila.mjs is not yet frozen."
 }
