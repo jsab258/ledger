@@ -5,10 +5,10 @@
  "slice": 1,
  "run": "hb-20261209-2046-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-09T21:44+01:00",
+ "written": "2026-12-09T21:43+01:00",
  "status": "paused",
  "what_changed": [
-  "The failure's cause is found and mended. It was not the save: the door's places() and road() cues read the camera's matrix as last drawn, and on the stepped clock frames are drawn by the machine's clock, so the frozen S01 walk took 8,950 steps on a quiet machine and 8,960 on a busy one (seed 20261207, route R). O2's two runs then stood on different walks (Frank 0.11 m apart; terry, out of sight at three times pace, 0.72 m). The cues now bring the matrix up to date themselves; the walk is 8,910 steps every time (B-090).",
+  "The failure's cause is found and mended. It was not the save: the door's places() and road() cues read the camera's matrix as last drawn, and on the stepped clock frames are drawn by the machine's clock, so the frozen S01 walk took 8,950 steps on a quiet machine and 8,960 on a busy one (seed 20261207, route R). O2's two runs then stood on different walks (Frank 0.11 m apart; terry, out of sight at 3.2 times pace, 0.72 m). The cues now bring the matrix up to date themselves; the walk is 8,910 steps every time (B-090).",
   "Enter on 'Save and quit to the title' was taken twice: the title's own key handler pressed its first item on the same press, so a new game began behind the title and would have written over the saved week once its ferry came in. The title now leaves alone the press that brought it up (B-091).",
   "Under the pause menu and its paper pages the page's timers and the camera's step now stand still, so a week saved from the pause menu is the week as it stood at the pause (the saved view's idle count had been the pause's length further on) (B-092).",
   "AX-07 and 6.4: three rotating autosaves and eight slots of the player's own, each in a key of its own, written whole and read back before the index names it; Save game and Load game screens by keys alone, each slot with its picture, game day and hour, place and rung in words; a question, No in hand, before a save is replaced, deleted or loaded over play; New game never writes into a slot (B-094, B-095, B-097).",
@@ -130,7 +130,7 @@
   "B-096",
   "B-097"
  ],
- "minutes": 58,
+ "minutes": 57,
  "faults": [],
  "working_note": {
   "built": [
@@ -169,12 +169,12 @@
     "result": "O1 to O5 pass: v4 converts (control at step 44, 0 m, next save v5 at 940.0), v3 refused; saves at seconds 0, 8, 83, 158; notice seconds 0 to 5, once; Resume in hand, resumed at step 1; save v5, content 289, districts 7, seed, 75,593 and 75,813 chars; faults 0."
    },
    {
-    "test": "node test/oracles/A6/run.mjs DIST --route pick --only O2, PASSES more",
+    "test": "node test/oracles/A6/run.mjs DIST --route pick --only O2, twice more (three passes in all, other browsers running beside)",
     "result": "O2 pass each time with the same records: 245,709 (seed 1990, route P) and 245,696 (seed 20261207, route R, mark 1499), unbroken equal to continued, control at step 44, page errors 0."
    },
    {
-    "test": "node test/builder/a6_continue_probe.mjs DIST --seed 20261207 --route R (before the mend, build 308ba44864b4, three browsers at once)",
-    "result": "walk 8,950 steps in most runs, 8,960 in two of ten; in those two the unbroken and continued weeks differ (t, Frank 0.11 m, terry 0.72 m). The stored save equals the save text at control in every run."
+    "test": "node test/builder/a6_continue_probe.mjs DIST --seed 20261207 --route R (before the mend, build 308ba44864b4, up to three browsers at once)",
+    "result": "twelve runs: the walk is 8,950 steps, but 8,960 on one side in two runs, and in those two the unbroken and continued weeks differ (t, Frank 0.11 m, terry 0.72 m). The stored save equals the save text at control after Continue in every run; only the view's idle count is 37 steps on."
    },
    {
     "test": "node test/builder/a6_continue_probe.mjs DIST --seed 20261207 --route R --runs U,C (after the mend, nine runs, three browsers at once) and --runs U,V,C on build 979f06845992",
@@ -197,8 +197,8 @@
     "result": "A5-O1 to O4 pass on both seeds."
    },
    {
-    "test": "node test/oracles/A1/run.mjs DIST --only O1,O4,O6,O9,O11,O7; o8-layers; A2 o1-dead-rules-zero; A4a O1,O2,O4",
-    "result": "A1-O1, O4, O6, O7, O9, O11 pass; A1-O8 pass (122 simulation files, none upward); A2-O1 pass (dead rules 0); A4a: see the progress line. A1-O2 (tick budget), O3 and O10 were not run this slice."
+    "test": "node test/oracles/A1/run.mjs DIST --only O1,O4,O6,O9,O11,O7; o2-tick-budget; o8-layers; o10-real-frames; A2 o1-dead-rules-zero; A4a O1,O2,O4",
+    "result": "A1-O1, O4, O6, O7, O9, O10, O11 pass; A1-O2 pass (p99.9 3.4 and 2.4 ms against 4, town worst 1.4 ms, another browser running beside); A1-O8 pass; A2-O1 pass (dead rules 0); A4a-O1, O2, O4 pass. A1-O3 (the week twice) was started and stopped unfinished at the slice's end: not judged."
    },
    {
     "test": "python3 test/oracles/A3/o1_spine.py; o2_numbers.py; o3_carried.py; o4_sweep.py",
@@ -210,5 +210,5 @@
    }
   ]
  },
- "next_action": "Next builder slice on stage-1-wip/A6 (attempt 2, slice 2): build the two rows still without a code home, AX-04 (five sliders and three switches, each on its own bus in src/audio.js, checked by the gains at 0 and 100) and AX-09 (the read-menus-aloud switch, off by default, offered on the first title menu, speaking the focused item and its value), with data rows and decision lines; mark the paper panel for the door and write the save and load play drivers in test/drivers/A6; then rerun node test/oracles/A6/run.mjs DIST --route pick several times with test/builder/a6_continue_probe.mjs, a6_saves_check.mjs and a6_cut_write_check.mjs, and A1-O2, O3 and O10, which this slice did not run, and hand to the verifier. O1 to O5 pass now on build 979f06845992; the step is paused only for those two rows."
+ "next_action": "Next builder slice on stage-1-wip/A6 (attempt 2, slice 2): build the two rows still without a code home, AX-04 (five sliders and three switches, each on its own bus in src/audio.js, checked by the gains at 0 and 100) and AX-09 (the read-menus-aloud switch, off by default, offered on the first title menu, speaking the focused item and its value), with data rows and decision lines; mark the paper panel for the door and write the save and load play drivers in test/drivers/A6; then rerun node test/oracles/A6/run.mjs DIST --route pick several times with test/builder/a6_continue_probe.mjs, a6_saves_check.mjs and a6_cut_write_check.mjs, and A1-O3 (the week twice), which this slice did not run to its end, and hand to the verifier. O1 to O5 pass now on build 979f06845992; the step is paused only for those two rows."
 }
