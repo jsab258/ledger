@@ -250,11 +250,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "ready",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 37,
    "need": 11,
    "builder": "fable",
    "red_commit": "6a008be074f50d1dc26a8606696d6e4ff0f89c5a",
@@ -264,6 +264,18 @@
     "oracles": "test/oracles/A4/ (O1 to O4), run by node test/oracles/A4/run.mjs DIST [--route P|R|pick]",
     "mark": "first, Fable: checked, a capability the build has not made (control comes at the prototype's place, not on the landing)",
     "note": "O1 red (control 20.0 s, at x -55, y 73.5, off the landing), O2 and O4 red (no driver test/drivers/S01/walk.mjs; its contract in the README), O3 passes and is kept as a regression guard; harness/reads gained camera() and boxes(); O4's body test and O2's wall test uncalibrated on the head (frames differ), checked against their sources at the first verification"
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15"
+   },
+   "last_slice": {
+    "run": "hb-20261209-1043-build",
+    "slice": 1,
+    "status": "ready to verify",
+    "checkpoint": "20686c800",
+    "builder": "flash"
    }
   },
   {
@@ -1686,6 +1698,36 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1043-build",
+   "role": "build",
+   "step": "A4",
+   "start": "2026-12-09T10:43:59+01:00",
+   "end": "2026-12-09T11:23:09+01:00",
+   "minutes": 39.2,
+   "did": "A4 attempt 1 slice 1 on Flash: ready-made start matched, preflight OK (4 of 4 red), builder ran 10:45:40 to 11:22:29 (359 turns, exit 0) and returned ready to verify (B-079 to B-081; the builder reports all four A4 oracles green and the second routes passing; it names for the verifier that old pre-A4 saves carry prototype coordinates with no converter and that A1's and A2's browser oracles were not re-run). Read-only guard clean in the copy and over the pushed branch, commit guard clean, hand-off valid; checkpoint 20686c800 on stage-1-wip/A4.",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$0.00 + one slice US$1.00 within the cap US$15; reading 50% at 2026-12-09T10:13+01:00",
+   "builder_tokens": {
+    "fresh_input": 317416,
+    "cache_read": 110073088,
+    "cache_write": 0,
+    "output": 209983
+   },
+   "builder_ms": 2203159,
+   "builder_dollars": 1.0076,
+   "price_window": "mixed, priced at peak",
+   "checkpoint": "20686c800",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 70,
+    "cache_read": 2693010,
+    "cache_write": 65459,
+    "output": 11583
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1997,7 +2039,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T08:14+01:00",
+   "at": "2026-12-09T10:13+01:00",
    "percent": 50
   }
  },
@@ -2007,6 +2049,22 @@
   "cap_dollars": 15,
   "cap_words": "$15 per week for now but after the first week we'll decide how to combine claude and deepseek and how to save mney",
   "cap_source": "his chat, 8 Dec 2026 22:16 (DECISIONS.md); his pick A of 20:33: Flash first on every step, Fable or Opus after one failed Flash attempt",
-  "slices": []
+  "slices": [
+   {
+    "run": "hb-20261209-1043-build",
+    "step": "A4",
+    "at": "2026-12-09T10:45:40+01:00",
+    "window": "mixed",
+    "tokens": {
+     "fresh_input": 317416,
+     "cache_read": 110073088,
+     "cache_write": 0,
+     "output": 209983
+    },
+    "dollars": 1.0076
+   }
+  ],
+  "week_from": "2026-12-07T13:00:00+01:00",
+  "week_dollars": 1.0076
  }
 }
