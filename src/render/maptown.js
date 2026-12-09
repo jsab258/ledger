@@ -12,10 +12,19 @@ import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, ca
 // is parsed when the town is built.
 import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
-import { num, text } from '../game/data.js';
+import { num } from '../game/data.js';
+import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
 const K = (k) => num('kit.' + k);
+// A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
+// from the same data/tune.json the game's reader holds: the drawing calls nothing under src/game that the game
+// itself does not call.
+const KT = (k) => {
+  const row = TUNE.numbers.find((n) => n.key === 'kit.' + k);
+  if (!row || typeof row.value !== 'string') throw new Error('data/tune.json holds no text called kit.' + k);
+  return row.value;
+};
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const hash = (s, salt = '') => {
   let h = 2166136261;
@@ -468,7 +477,7 @@ export function buildMapTown(scene, offset, renderer) {
     return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
   };
   const isRect = (p, b) => p.outline.length === 4 && p.outline.every((q) => (q[0] === b.x0 || q[0] === b.x1) && (q[1] === b.y0 || q[1] === b.y1));
-  const streets = new Set(text('kit.streets').split(' '));
+  const streets = new Set(KT('streets').split(' '));
   const inReach = MAP.plots.map((p) => Object.assign({}, p, { bb: bb(p) })).filter((p) => p.bb.x1 >= ZONE.x0 && p.bb.x0 <= ZONE.x1 && p.bb.y1 >= ZONE.y0 && p.bb.y0 <= ZONE.y1);
   const first = inReach.filter((p) => streets.has(p.street) || p.on_quay_apron);
   const touches = (a, b) => a.x0 <= b.x1 + 0.01 && a.x1 >= b.x0 - 0.01 && a.y0 <= b.y1 + 0.01 && a.y1 >= b.y0 - 0.01;
@@ -512,7 +521,7 @@ export function buildMapTown(scene, offset, renderer) {
     const doors = ds.map((q) => Object.assign({}, q, { x: (q.x - cx) * cos + (q.y - cy) * sin, y: -(q.x - cx) * sin + (q.y - cy) * cos, facing: (q.facing == null ? 180 : q.facing + (turn * 180) / Math.PI), lvl: levelOf(p, q.y, q.x) }));
     return { bb: { x0: -w / 2, x1: w / 2, y0: -half, y1: half }, doors, level: levelOf(p, fd ? fd.y : cy, fd ? fd.x : cx), turn, cx, cy };
   }
-  const interiors = new Set(text('kit.interiors').split(' '));
+  const interiors = new Set(KT('interiors').split(' '));
   const sash = [K('window.width_m'), K('window.height_m')];
   const doorW = K('door.width_m'), doorH = K('door.height_m');
 
