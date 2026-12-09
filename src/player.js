@@ -18,6 +18,22 @@ import { AT_ONCE } from './talk_lines.js';
 import { RULES } from './rules.js';
 import { gameKey, gameCarPrompts, freshLine } from './game/index.js';
 import { num } from './game/data.js';
+// A4: the walk is on map.json's town (src/game/mapwalk.js), and his paces are the data's (1.1.1; FIT-G4)
+import {
+  blocked as mapBlocked,
+  blockedInRoom,
+  groundAt,
+  roadAhead,
+  doorById,
+  doorRoomOf,
+  roomExists,
+  roomOutline,
+  roomName,
+  polyDist,
+} from './game/mapwalk.js';
+const WALK_MPS = num('feel.walk_mps');
+const SLOW_WALK_MPS = num('feel.slow_walk_mps');
+const RUN_MPS = num('feel.run_mps');
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_ABS_1EM3 = num('code.top.player.abs_1em3');
 const N_ABS_2P4 = num('code.top.player.abs_2p4');
@@ -544,10 +560,12 @@ function useKey(k, again) {
 // who finds himself inside one (put back from a save made at the wheel, a car that rolled over where he stood) can
 // always walk out.
 function solidFor(x, z) {
-  if (blocked(x, z, TOMS.bodyRadiusMetres)) return true;
-  if (G.tom.space === 'street') {
+  const t = G.tom;
+  // A4: in a room of the map's town, the room's own walls; on its street, the map's buildings and things
+  if (t.space !== 'street' && roomExists(t.space)) return blockedInRoom(t.space, x, z, TOMS.bodyRadiusMetres);
+  if (t.space === 'street') {
+    if (mapBlocked(x, z, TOMS.bodyRadiusMetres)) return true;
     const c = G.car,
-      t = G.tom,
       deeper = (cx, cz) => {
         const d = hyp(x, z, cx, cz);
         return d < TOMS.cabBodyRadiusMetres && d < hyp(t.x, t.z, cx, cz);
@@ -556,7 +574,6 @@ function solidFor(x, z) {
     if (!G.people.kevin?.gone || hour() < TOMS.kevinsCabOutFromHour || hour() > TOMS.kevinsCabBackAtHour) {
       for (const k of [N_N, 0, -N_N]) if (deeper(N_DEEPER_ARG_0, N_K_32P2 + k)) return true;
     }
-    if (footSolid(x, z, t.x, t.z, TOMS.bodyRadiusMetres)) return true;
   }
   return false;
 }
@@ -710,17 +727,19 @@ export function stepPlayer(dt) {
       // something solid, puts him on the nearest clear ground.
       if (pressing && hyp(t.x, t.z, x0, z0) < TOMS.stuckIfSlowerThanMetresPerSecond * dt) {
         feel.stuck += dt;
-        if (feel.stuck > TOMS.stuckAfterRealSeconds && !footClear(t.x, t.z, TOMS.bodyRadiusMetres)) {
-          const p = clearGround(
-            t.x,
-            t.z,
-            TOMS.bodyRadiusMetres,
-            TOMS.clearGroundSearchMetres,
-            TOMS.clearGroundStepMetres,
-          );
-          if (p) {
-            t.x = p[0];
-            t.z = p[1];
+        if (feel.stuck > TOMS.stuckAfterRealSeconds && solidFor(t.x, t.z)) {
+          // A4: on the map's town, the nearest ground he can stand on (the same spiral the prototype used)
+          let best = null;
+          for (let r = N_R_0P1; r <= TOMS.clearGroundSearchMetres && !best; r += TOMS.clearGroundStepMetres)
+            for (let k = 0; k < N_K_12 && !best; k++) {
+              const a = (k * Math.PI) / N_A_6,
+                x = t.x + Math.sin(a) * r,
+                z = t.z + Math.cos(a) * r;
+              if (!solidFor(x, z)) best = [x, z];
+            }
+          if (best) {
+            t.x = best[0];
+            t.z = best[1];
             sub(AT_ONCE.jam.foot, '', 'over');
           }
           feel.stuck = 0;
@@ -753,7 +772,7 @@ export function stepPlayer(dt) {
           const a = (k * Math.PI) / N_A_6,
             x = t.x + Math.sin(a) * r,
             z = t.z + Math.cos(a) * r;
-          if (!blocked(x, z, TOMS.bodyRadiusMetres) && !(t.space === 'street' && !footClear(x, z, TOMS.bodyRadiusMetres))) best = [x, z];
+          if (!solidFor(x, z)) best = [x, z];
         }
       if (best) {
         const d = hyp(best[0], best[1], t.x, t.z),
@@ -763,7 +782,7 @@ export function stepPlayer(dt) {
       }
     }
   }
-  t.y = groundY(t.x, t.z);
+  t.y = t.space === 'street' ? groundAt(t.x, t.z) : roomExists(t.space) ? 0 : groundY(t.x, t.z);
   // round 6 (ER-INPUT-01): a press made a moment before the thing came into reach is taken when it does
   if (feel.early) {
     feel.early.t -= dt;

@@ -1,9 +1,13 @@
 // The numbers of the system "hour1": the first hour as staged (ONE-SHOT-PROMPT, section 4). Plain data, imports nothing.
 export const TUNE = {
   ferryShotRealSeconds: 20, // one shot, skippable (Escape)
-  arrivesAtXMetres: -55, // the foot of the gangway, on the pontoon
+  arrivesAtXMetres: -55, // the prototype's foot of the gangway, on the pontoon (before A4)
   arrivesAtZMetres: 73.5,
   arrivesFacingRadians: 3.14159, // looking up the gangway to the quay
+  // A4: the map's ferry landing (data/map.json plot ferry_landing, x 4 to 26, y -28 to -7.625), facing north up the quay
+  arrivesAtMapXMetres: 15,
+  arrivesAtMapYMetres: -18,
+  arrivesAtMapFacingRadians: 0,
   passingLineWithinMetres: 9, // a line in passing is said once, the first time he comes this near in sight
   headsTurnWithinMetres: 14, // people on the quay turn their heads as he passes
   headTurnLastsRealSeconds: 2.5,
