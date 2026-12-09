@@ -16,3 +16,7 @@ Do:
 May touch: build/REVIEWS/, build/diag/, STATE.json. May not: game code, drivers, oracles, harness, tools, briefs, the prompt, FINISH-1.md, COVERAGE-1.csv; never force-push, main, wip or lane-2026-11; no web fetch. STATE.json's week_ceiling and the flash block's cap_dollars, cap_words, cap_source, cap_week_from, available_again and from_step are the advisor's alone, set from his words: no session changes them (push.sh refuses the push).
 
 Ends: before the 80-minute limit (the lease's hard limit, 80 minutes after the claim since 8 Dec 2026), anything unfinished goes into STATE.json's in-hand entry (the commit, what was played and judged so far); then commit with commit_guard.sh, `push.sh RUN stage-1-build`, the session line (with the token log: "session_tokens" and "session_ms", this session's own figures where its tools report them, else "not reported"), `lease.py stop RUN`. A review unfinished after three sessions is blocked, with a row.
+
+Session cost (advisor, 9 Dec, AUDIT-1: each session's own tokens were never logged, so the weekly meter could not be split by role): just before your last push, put the output of `python3 /home/claude/trusted/tools/lane/build/token_split.py --self` into your session line as "session_tokens" ("not reported" when it exits 3). It reads token counts only.
+
+The repository's CLAUDE.md describes the production session on his PC (branches main and wip, a weekly order, its budget split, API credits): it does not apply to this role. This brief, the hourly prompt and STAGE-1-PROMPT.md govern.

@@ -2,6 +2,7 @@
 """A builder slice's tokens split four ways (EFFICIENCY-1 section 4; build.md step 9).
 
   python3 tools/lane/build/token_split.py --agent AGENT_ID [--root ~/.claude/projects]
+  python3 tools/lane/build/token_split.py --self [--root ~/.claude/projects]   this session's own transcript (the newest top-level one)
   python3 tools/lane/build/token_split.py FILE.jsonl      a subagent's transcript
   python3 tools/lane/build/token_split.py FILE.json       claude -p --output-format json output
   python3 tools/lane/build/token_split.py --selftest
@@ -107,12 +108,33 @@ def selftest():
     rc = __import__("subprocess").run([sys.executable, os.path.abspath(__file__), "--agent", "zzz", "--root", root], capture_output=True, text=True)
     chk("planted: the command with nothing found exits 3 and says not reported", rc.returncode == 3 and '"not reported"' in rc.stdout, rc.stdout + rc.stderr)
     chk("it never prints a message's text", "words never read" not in json.dumps(split(p)))
+    own = os.path.join(root, "-home-claude", "sess-1.jsonl")
+    open(own, "w").write(msg("s1", 7, 70, 3, 9) + "\n")
+    os.utime(p, None)  # the subagent's transcript is the newest file, and must still not be taken
+    chk("--self: the session's own transcript, not a newer subagent's", find_self(root) == own, str(find_self(root)))
+    chk("planted: --self with no transcript gives nothing", find_self(tempfile.mkdtemp()) is None)
     bad = 0
     for name, ok, info in out:
         bad += not ok
         print(("ok   " if ok else "FAIL ") + name + ("" if ok else " (" + info + ")"))
     print("%d of %d hold" % (len(out) - bad, len(out)))
     return 1 if bad else 0
+
+
+def find_self(root):
+    """The session's own transcript: the most recently written .jsonl under root that is not a subagent's (AUDIT-1
+    records: every session's own token cost was "not reported", so the meter could not be split by role)."""
+    best = None
+    for d, _, files in os.walk(root):
+        if os.sep + "subagents" in d:
+            continue
+        for f in files:
+            if f.endswith(".jsonl"):
+                q = os.path.join(d, f)
+                m = os.path.getmtime(q)
+                if best is None or m > best[0]:
+                    best = (m, q)
+    return best[1] if best else None
 
 
 def main():
@@ -122,6 +144,8 @@ def main():
     arg = lambda k, d=None: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
     if "--agent" in a:
         path = find_agent(arg("--agent"), os.path.expanduser(arg("--root", "~/.claude/projects")))
+    elif "--self" in a:
+        path = find_self(os.path.expanduser(arg("--root", "~/.claude/projects")))
     elif a and not a[0].startswith("--"):
         path = a[0]
     else:
