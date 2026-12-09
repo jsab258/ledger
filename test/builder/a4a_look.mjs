@@ -41,6 +41,12 @@ try {
     { id: 'more-backs-from-the-lane', eye: [150, 20, 3], look: [133, 32, 3] },
     { id: 'more-landing-deck', eye: [15, -9, 1.7], look: [15, -28, 0.5] },
     { id: 'more-office-from-the-door', eye: [125.8, 9.2, 1.6], look: [130, 11.5, 1.1] },
+    { id: 'more-quay-north-side-west', eye: [70, -2, 1.7], look: [20, 10, 4] },
+    { id: 'more-quay-north-side-east', eye: [140, -2, 1.7], look: [180, 8, 3] },
+    { id: 'more-head-of-the-street', eye: [120, 44, 5], look: [130, 70, 6] },
+    { id: 'more-over-the-top', eye: [100, 95, 22], look: [135, 55, 2] },
+    { id: 'more-east-of-the-lane', eye: [172, 30, 6], look: [140, 45, 2] },
+    { id: 'more-gardens-from-the-ginnel', eye: [70, 22, 3], look: [100, 30, 2] },
   ];
   if (process.argv.includes('--more')) for (const s of MORE) {
     await standAt(g, s);

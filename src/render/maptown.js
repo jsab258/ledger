@@ -347,7 +347,9 @@ export function buildMapTown(scene, offset) {
   };
   const distTo = (r, x, y) => nearOn(r, x, y).d;
   const onCarriageway = (x, y, but) => drivable.some((r) => r !== but && distTo(r, x, y) < r.carriageway_m / 2 - 0.01);
-  // the height of the made ground at a point: a carriageway, a pavement (its kerb up) or the quay's strip
+  // the height of the made ground at a point: a carriageway, a pavement (its kerb up) or the quay's strip; off every
+  // way, the land between them (set once the land is laid, further down)
+  let landAt = () => 0;
   function surface(x, y) {
     let side = null;
     for (const r of MAP.roads) {
@@ -357,7 +359,7 @@ export function buildMapTown(scene, offset) {
       const w = Math.max(r.left && r.left.width_m ? r.left.width_m : 0, r.right && r.right.width_m ? r.right.width_m : 0);
       if (d <= half + w && side == null) side = z + ((r.left && r.left.kind === 'pavement') || (r.right && r.right.kind === 'pavement') ? r.kerb_upstand_m || 0 : 0);
     }
-    return side == null ? 0 : side;
+    return side == null ? landAt(x, y) : side;
   }
   function strip(sts, a, b, lift, tile, skip) {
     const pos = [], uv = [], idx = [];
@@ -389,6 +391,7 @@ export function buildMapTown(scene, offset) {
       }
     return pos.length ? shape(pos, uv, idx) : null;
   }
+  const SKIRT = 0.7; // how far a way's edge and a garden wall run down into the land (a look, not a measure)
   const G = new THREE.Group();
   G.name = 'ground';
   root.add(G);
@@ -399,12 +402,16 @@ export function buildMapTown(scene, offset) {
     const half = r.carriageway_m / 2, up = order * 0.002;
     lay[r.foot_only ? 'setts' : 'asphalt'].push(strip(sts, -half, half, up, 2));
     for (const [sideOf, sgn] of [[r.left, 1], [r.right, -1]]) {
-      if (!sideOf || !sideOf.width_m) continue;
+      const cut = (x, y) => onCarriageway(x, y, r);
+      if (!sideOf || !sideOf.width_m) {
+        lay.setts.push(curtain(sts, sgn * half, up - SKIRT, up, cut)); // a way with no side: its own edge down to the land
+        continue;
+      }
       const a = sgn > 0 ? half : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half;
       const kerb = sideOf.kind === 'pavement' ? r.kerb_upstand_m || 0 : 0;
-      const cut = (x, y) => onCarriageway(x, y, r);
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(strip(sts, a, b, kerb + up, 2, cut));
       if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut));
+      lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }
     // the turn of a way at each inner point of its line
     if (!r.foot_only) r.pts.slice(1, -1).forEach(([x, y]) => inZone(x, y) && lay.asphalt.push(new THREE.CircleGeometry(half, 20).rotateX(-Math.PI / 2).translate(x, roadLevel(r, x, y, { seg: 0, f: 0 }) + up + 0.001, -y)));
@@ -415,7 +422,7 @@ export function buildMapTown(scene, offset) {
     list.forEach((g, i) => put(G, [g], M[k], k + ' ' + i));
   }
   // the land under everything, the quay wall, its cope and the water (4.2.1)
-  put(G, [flat(ZONE.x0 - 80, -7.6, ZONE.x1 + 120, ZONE.y1 + 160, -0.06, 2)], M.setts, 'made ground');
+  put(G, [flat(ZONE.x0 - 80, -7.6, ZONE.x1 + 120, ZONE.y1 + 160, -0.4, 2)], M.setts, 'made ground');
   for (const e of MAP.quay_edges) {
     const [[ax, ay], [bx, by]] = e.pts;
     if (ay !== by || Math.max(ax, bx) < ZONE.x0 || Math.min(ax, bx) > ZONE.x1 + 120) continue;
@@ -459,25 +466,60 @@ export function buildMapTown(scene, offset) {
   const touches = (a, b) => a.x0 <= b.x1 + 0.01 && a.x1 >= b.x0 - 0.01 && a.y0 <= b.y1 + 0.01 && a.y1 >= b.y0 - 0.01;
   const plots = first.concat(inReach.filter((p) => !first.includes(p) && !p.building && first.some((q) => q.building && touches(p.bb, q.bb))));
   const kerbOf = (id) => (road(id) && road(id).kerb_upstand_m) || 0;
-  function levelOf(p, y) {
+  function levelOf(p, y, x) {
     if (p.street === QS.id) return hill(y);
     if (!p.street) return hill(y) * reach((p.bb.x0 + p.bb.x1) / 2);
     const r = road(p.street);
-    if (r && Array.isArray(r.z) && r.z.some((v) => v !== 0)) return r.z[0];
+    // a street with levels in map.json: its level at the nearest point of its line
+    if (r && Array.isArray(r.z) && r.z.some((v) => v !== 0)) {
+      const px = x == null ? (p.bb.x0 + p.bb.x1) / 2 : x;
+      return roadLevel(r, px, y, nearOn(r, px, y));
+    }
     return 0;
+  }
+  // a plot that is a rectangle turned off the map's square (Back Parade's): built square in its own frame, its front
+  // to the frame's south, then turned as a whole to stand on its outline
+  const turnedRect = (p) => {
+    const o = p.outline;
+    if (o.length !== 4) return false;
+    return o.every((a, i) => {
+      const b = o[(i + 1) % 4], c = o[(i + 2) % 4];
+      return Math.abs((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) < 0.05;
+    });
+  };
+  function siteOf(p) {
+    const ds = doorsOf.get(p.id) || [], fd = ds.find((d) => d.kind === 'front') || ds[0], o = p.outline;
+    const cx = (o[0][0] + o[1][0] + o[2][0] + o[3][0]) / 4, cy = (o[0][1] + o[1][1] + o[2][1] + o[3][1]) / 4;
+    let front = 0, least = Infinity;
+    o.forEach((a, i) => {
+      const c = o[(i + 1) % 4], d = fd ? Math.hypot((a[0] + c[0]) / 2 - fd.x, (a[1] + c[1]) / 2 - fd.y) : i;
+      if (d < least) {
+        least = d;
+        front = i;
+      }
+    });
+    const a = o[front], c = o[(front + 1) % 4];
+    const nx = (a[0] + c[0]) / 2 - cx, ny = (a[1] + c[1]) / 2 - cy, half = Math.hypot(nx, ny), w = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    const turn = Math.atan2(nx / half, -ny / half), cos = Math.cos(turn), sin = Math.sin(turn);
+    const doors = ds.map((q) => Object.assign({}, q, { x: (q.x - cx) * cos + (q.y - cy) * sin, y: -(q.x - cx) * sin + (q.y - cy) * cos, facing: (q.facing == null ? 180 : q.facing + (turn * 180) / Math.PI), lvl: levelOf(p, q.y, q.x) }));
+    return { bb: { x0: -w / 2, x1: w / 2, y0: -half, y1: half }, doors, level: levelOf(p, fd ? fd.y : cy, fd ? fd.x : cx), turn, cx, cy };
   }
   const interiors = new Set(text('kit.interiors').split(' '));
   const sash = [K('window.width_m'), K('window.height_m')];
   const doorW = K('door.width_m'), doorH = K('door.height_m');
 
-  function building(p) {
+  function building(p, site) {
     const g = new THREE.Group();
     g.name = p.id;
     g.userData.ledgerPlace = p.id;
     root.add(g);
     mapTown.places.set(p.id, g);
-    const { x0, x1, y0, y1 } = p.bb, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    const ds = doorsOf.get(p.id) || [];
+    if (site) {
+      g.rotation.y = site.turn; // a turn of the map by t is a turn about the world's y by t
+      g.position.set(site.cx, 0, -site.cy);
+    }
+    const { x0, x1, y0, y1 } = site ? site.bb : p.bb, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const ds = site ? site.doors : doorsOf.get(p.id) || [];
     const fd = ds.find((d) => d.kind === 'front') || ds[0];
     let n = fd && fd.facing != null ? bearing(fd.facing) : null;
     if (!n) {
@@ -490,7 +532,7 @@ export function buildMapTown(scene, offset) {
     const st = p.storeys || 1;
     const gh = kind === 'shop' ? K('parade.ground_m') : K('terrace.storey_m'), uh = kind === 'shop' ? K('parade.upper_m') : K('terrace.storey_m');
     const H = gh + (st - 1) * uh;
-    const Lv = levelOf(p, fd ? fd.y : cy) + (kind === 'plain' && !fd ? 0 : kerbOf(p.street));
+    const Lv = (site ? site.level : levelOf(p, fd ? fd.y : cy, fd ? fd.x : cx)) + (kind === 'plain' && !fd ? 0 : kerbOf(p.street));
     const at = (u, v) => [cx + r[0] * u + n[0] * v, cy + r[1] * u + n[1] * v];
     const uOf = (q) => (q.x - cx) * r[0] + (q.y - cy) * r[1];
     const fq = (qw, qh, u, z, proud, face = 1) => {
@@ -551,7 +593,8 @@ export function buildMapTown(scene, offset) {
       const [fb, ff] = p.use === 'empty_shop' ? ['#6f6a5e', '#3a352c'] : pickBy(FASCIAS, p.id, 'fascia');
       const name = p.use === 'empty_shop' ? '' : p.name.replace(/^the /, '').toUpperCase();
       const sub = p.use === 'empty_shop' ? '' : p.use.replace(/_/g, ' ').toUpperCase();
-      put(g, [fq(w - 0.1, 0.62, 0, head + 0.36, 0.09)], L({ map: signTex(name, sub === name ? '' : sub, fb, ff, pickBy(FONTS, p.id, 'font'), 1024, 128) }), 'fascia');
+      const bare = (t) => t.replace(/[^A-Z]/g, '');
+      put(g, [fq(w - 0.1, 0.62, 0, head + 0.36, 0.09)], L({ map: signTex(name, bare(name).includes(bare(sub)) ? '' : sub, fb, ff, pickBy(FONTS, p.id, 'font'), 1024, 128) }), 'fascia');
       const fr = paint(fb);
       put(g, [bx(pier, 0.12, head + 0.7, -hw + pier / 2, hd + 0.06, 0), bx(pier, 0.12, head + 0.7, hw - pier / 2, hd + 0.06, 0), bx(w, 0.16, 0.08, 0, hd + 0.08, head + 0.68), bx(w - 2 * pier, 0.1, riser, 0, hd + 0.05, 0)], fr, 'shopfront frame');
       // the glass each side of the door
@@ -591,7 +634,7 @@ export function buildMapTown(scene, offset) {
     for (const q of ds) {
       const big = q.kind === 'loading' || q.kind === 'garage' || q.kind === 'workshop';
       const look = big || q.kind === 'back' || kind === 'plain' ? { kind: 'planks', col: pickBy(['#3b3327', '#2f3a33', '#4a2f24'], q.id, 'd') } : kind === 'shop' ? { kind: 'glazed', col: pickBy(FASCIAS, p.id, 'fascia')[0] } : { kind: 'panel', col: pickBy(DOORS, q.id, 'd') };
-      doorLeaf(g, q, levelOf(p, q.y) + (q.kind === 'front' ? kerbOf(p.street) : 0) + 0.02, look, big ? 2.4 : doorW, big ? 2.4 : doorH);
+      doorLeaf(g, q, (q.lvl == null ? levelOf(p, q.y, q.x) : q.lvl) + (q.kind === 'front' ? kerbOf(p.street) : 0) + 0.02, look, big ? 2.4 : doorW, big ? 2.4 : doorH);
     }
     if (inside) interior(g, p, Lv, { n, r, at, hw, hd, gh, wallT, pier, riser, head });
     return g;
@@ -768,7 +811,7 @@ export function buildMapTown(scene, offset) {
         for (const [g0, g1] of [...gaps, [len, len]]) {
           if (g0 - s0 > 0.05) {
             const mid = (s0 + g0) / 2, ang = Math.atan2(uy, ux);
-            walls.push(longBox(g0 - s0, wallH, 0.22).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH / 2, -(a[1] + uy * mid)));
+            walls.push(longBox(g0 - s0, wallH + SKIRT, 0.22).rotateY(ang).translate(a[0] + ux * mid, Lv + (wallH - SKIRT) / 2, -(a[1] + uy * mid)));
             tops.push(new THREE.BoxGeometry(g0 - s0, 0.07, 0.3).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH + 0.035, -(a[1] + uy * mid)));
           }
           s0 = g1;
@@ -879,6 +922,7 @@ export function buildMapTown(scene, offset) {
   for (const p of plots) {
     if (p.building && p.use === 'shelter') shelter(p);
     else if (p.building && isRect(p, p.bb)) building(p);
+    else if (p.building && turnedRect(p)) building(p, siteOf(p));
     else if (p.building) {
       // a plot off the square: its carcass alone, walls on its own outline (its front waits for the kit's turn)
       const g = new THREE.Group();
@@ -890,6 +934,48 @@ export function buildMapTown(scene, offset) {
       for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, levelOf(p, q.y) + 0.02 + 3.0, { kind: 'panel', col: pickBy(DOORS, q.id, 'd') }, doorW, doorH);
     } else if (p.use === 'landing') landing(p);
     else yard(p);
+  }
+
+  // ---------- the land between (INV-23): one ground through every way's levels, kept under each plot's floor ----------
+  {
+    const pts = MAP.roads.flatMap((r) => stations(r).flat());
+    const floors = plots.map((p) => {
+      const ds = doorsOf.get(p.id) || [], fd = ds.find((d) => d.kind === 'front') || ds[0], my = (p.bb.y0 + p.bb.y1) / 2;
+      return { b: p.bb, z: p.use === 'landing' ? 0 : p.building ? levelOf(p, fd ? fd.y : my, fd ? fd.x : (p.bb.x0 + p.bb.x1) / 2) : levelOf(p, my) };
+    });
+    const step = 1.5, near = step * 1.42 + 0.2;
+    const groundAt = (x, y) => {
+      let sw = 0, sz = 0;
+      for (const q of pts) {
+        const d2 = (q.x - x) ** 2 + (q.y - y) ** 2 + 1, wgt = 1 / (d2 * d2);
+        sw += wgt;
+        sz += wgt * q.z;
+      }
+      let z = (sw ? sz / sw : 0) - 0.09;
+      // within a cell of a plot the land keeps under that plot's floor, so no slope shows through a yard or a room
+      for (const f of floors) if (x > f.b.x0 - near && x < f.b.x1 + near && y > f.b.y0 - near && y < f.b.y1 + near) z = Math.min(z, f.z - 0.08);
+      return z;
+    };
+    const run = (a, b, before, after) => {
+      const out = before.map((d) => a - d);
+      for (let v = a; v < b - 0.01; v += step) out.push(v);
+      out.push(b);
+      return out.concat(after.map((d) => b + d));
+    };
+    const xs = run(ZONE.x0, ZONE.x1, [80, 40, 20, 10], [10, 20, 40, 80, 120]), ys = run(MAP.quay_edges[0].pts[0][1] + 0.3, ZONE.y1, [], [10, 20, 40, 80, 160]);
+    const pos = [], uv = [], idx = [];
+    for (const x of xs)
+      for (const y of ys) {
+        pos.push([x, y, groundAt(x, y)]);
+        uv.push([x / 2, y / 2]);
+      }
+    for (let i = 0; i < xs.length - 1; i++)
+      for (let j = 0; j < ys.length - 1; j++) {
+        const a = i * ys.length + j, c = a + ys.length;
+        idx.push(a, a + 1, c, a + 1, c + 1, c);
+      }
+    put(G, [shape(pos, uv, idx)], M.setts, 'the land');
+    landAt = (x, y) => groundAt(x, y) - 0.02; // a thing off the ways stands a touch into the land, never over it
   }
 
   // ---------- the ranks (4.2.1; canon: a rank outside) ----------
@@ -936,8 +1022,9 @@ export function buildMapTown(scene, offset) {
   }
   for (const q of MAP.bollards) {
     if (!inZone(q.x, q.y)) continue;
-    add('#1b1d1e', cyl(0.15, 0.2, 0.5, q.x, q.y, 0.05, 10));
-    add('#1b1d1e', cyl(0.24, 0.15, 0.14, q.x, q.y, 0.55, 10));
+    const z = surface(q.x, q.y);
+    add('#1b1d1e', cyl(0.15, 0.2, 0.5, q.x, q.y, z + 0.05, 10));
+    add('#1b1d1e', cyl(0.24, 0.15, 0.14, q.x, q.y, z + 0.55, 10));
   }
   for (const q of MAP.quay_ladders) {
     if (!inZone(q.x, q.y)) continue;

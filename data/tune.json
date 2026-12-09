@@ -17090,10 +17090,10 @@
   },
   {
    "key": "kit.zone.x1_m",
-   "value": 175,
+   "value": 188,
    "unit": "m",
    "group": "kit",
-   "src": "builder's first value (A4a): the part of the map drawn so far",
+   "src": "builder's first value (A4a): the part of the map drawn so far (to the east end of the second-hand shop on The Quay)",
    "basis": "none",
    "chosen": true,
    "status": "working"
@@ -17160,10 +17160,10 @@
   },
   {
    "key": "kit.streets",
-   "value": "quay_street",
+   "value": "quay_street quay_road back_parade north_road",
    "unit": "",
    "group": "kit",
-   "src": "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01); the streets whose plots are drawn so far, a space between ids; the quay's apron plots (the landing, its shelter) come with them",
+   "src": "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01) and 4.1.5 (a view along the street ends on a building or a turn: The Quay's north side, the head of Quay Street on Back Parade and the foot of North Road); the streets whose plots are drawn so far within kit.zone, a space between ids; the quay's apron plots (the landing, its shelter) come with them",
    "basis": "real",
    "chosen": false,
    "status": "working"

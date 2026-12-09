@@ -31,7 +31,7 @@ ROWS = [
  ('kit.shopfront.riser_m', 0.55, 'm', FIRST + ': the stall riser under a shop window', 'none'),
  ('kit.shopfront.head_m', 2.5, 'm', FIRST + ': the head of a shop window, the fascia over it', 'none'),
  ('kit.shopfront.pier_m', 0.35, 'm', FIRST + ': the pier each side of a shopfront', 'none'),
- ('kit.streets', 'quay_street', '', "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01); the streets whose plots are drawn so far, a space between ids; the quay's apron plots (the landing, its shelter) come with them", 'real'),
+ ('kit.streets', 'quay_street quay_road back_parade north_road', '', "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01) and 4.1.5 (a view along the street ends on a building or a turn: The Quay's north side, the head of Quay Street on Back Parade and the foot of North Road); the streets whose plots are drawn so far within kit.zone, a space between ids; the quay's apron plots (the landing, its shelter) come with them", 'real'),
  ('kit.interiors', 'qs_mickeys', '', "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids", 'real'),
 ]
 text = P.read_text(encoding='utf8')
