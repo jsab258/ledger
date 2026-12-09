@@ -71,6 +71,9 @@ from Sheila by the page, not a driver), on the head:
   O4 red: no subtitle in 180 steps after Enter; mix() carried 8 to 9 ambient sounds, not judged (no voice arrived).
 The threshold of 6 steps for E and Escape is ER-INPUT-01's own; the head's E answered at the 6th step, on the line, so
 a build that answers later than 100 ms fails by the rule itself, not by noise (the stepped clock gives the same count
-on every run). Each red above comes from a missing capability (no prompt, panel, subtitle or leave), not from a
+on every run). The probes hear: on the same scratch run, seed 1990, with a prompt, a talk panel (title "Sheila Dunn", "Hello there.",
+"Leave") and two subtitles (Frank, Sheila) planted as page elements with the harness's marks at 18 px, O1's prompt
+and panel, O2's greeting and Leave and O4's two speakers and 18 px all read true; Escape still left nothing, so O3 stayed
+red, as it must. Each red above comes from a missing capability (no prompt, panel, subtitle or leave), not from a
 threshold; the panel, prompt and subtitle reads are the harness's frozen data-door marks, which the builder must
 draw (harness/reads/reads.js), and A4's prompt passed through the same read.

@@ -298,13 +298,21 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "c349ee82d1ba421850d18b9f97404c621a7d9ecb",
+   "opened": {
+    "at": "2026-12-09T12:49:00+01:00",
+    "by": "hb-20261209-1243-verify",
+    "oracles": "test/oracles/A5/ (O1 to O4, one talk per seed judged four ways), run by node test/oracles/A5/run.mjs DIST [--route P|S|R|pick]",
+    "mark": "first, Fable: checked, a capability the build has not made (E beside Sheila gives a paused, line-picking state with no talk panel, prompt or subtitle, and Escape does not leave it)",
+    "note": "all four red on the head for want of the driver test/drivers/S01/to-sheila.mjs (its contract in the README); calibrated on both seeds with a scratch placement at Sheila: O1 red on prompt and panel, O2 on no panel, O3 on Escape leaving nothing, O4 on no subtitle; the reads checked on planted marked elements (all heard); S01's opening acts read as the greeting and Leave (README)"
+   }
   },
   {
    "id": "A6",
@@ -1758,6 +1766,23 @@
     "messages": 88
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1243-verify",
+   "role": "verify",
+   "step": "A5",
+   "start": "2026-12-09T12:43:00+01:00",
+   "end": "2026-12-09T12:51:05+01:00",
+   "minutes": 8.1,
+   "did": "opened A5 (Talking to Sheila): ready-made start matched; oracles O1 to O4 written in test/oracles/A5/ and committed as A5 tests red (c349ee82); all red on the head for want of the driver; calibrated on both seeds with a scratch placement at Sheila and checked on planted marked elements; STATE A5 red, attempt 1, slices_left 4",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 109,
+    "cache_read": 5888736,
+    "cache_write": 125531,
+    "output": 32638
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2040,15 +2065,7 @@
    "why": "the builder's flags B-070, B-071, B-072: the opening's frame mirrored data/map.json; the landing stand stood inside quay_snooker's plot, the office stand in the back room against its note"
   }
  ],
- "in_hand": {
-  "by": "hb-20261209-1148-verify",
-  "at": "2026-12-09T12:39:00+01:00",
-  "job": "open A5 (Talking to Sheila)",
-  "state": "not begun: A4 went green at 12:37 with about 30 minutes left, too few to write and calibrate browser oracles on both seeds; the next verify opens A5 from its block, the parts and S01's Must happen lines",
-  "commits": {
-   "stage-1-build": "4bc145c2bd6a"
-  }
- },
+ "in_hand": null,
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
