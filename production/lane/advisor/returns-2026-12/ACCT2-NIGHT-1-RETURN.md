@@ -157,7 +157,7 @@ Done for the three areas the map ranks highest, each pushed on its own: producti
 
 ### Job R: the old efficiency lessons against today's build (pc2/audit-1, 5c1b77b49)
 
-Done: production/lane/audit/AUDIT-1-EFFICIENCY-LESSONS.md weighs 29 lessons from waste-lessons, RECIPE, DECISIONS, his rulings, EFFICIENCY-PLAN and EFFICIENCY-1 against stage-1-build at ae57655bc. 19 are applied in whole or in part, 1 does not apply, and 9 are not applied. First finding: his efficiency ruling of 11 Nov ("the most important philosophy of this entire project") moved on 24 Nov from RULINGS.md to RULINGS-ENFORCED.md, which exists only on wip. So the cloud build's rulings carry neither it nor the 15% records line, the small pictures or the once-a-day startup edits. Ranked by saving:
+Done: production/lane/audit/AUDIT-1-EFFICIENCY-LESSONS.md weighs 29 lessons from waste-lessons, RECIPE, DECISIONS, his rulings, EFFICIENCY-PLAN and EFFICIENCY-1 against stage-1-build at ae57655bc. 15 are applied, 7 in part, 6 not, and 1 does not apply. First finding: his efficiency ruling of 11 Nov ("the most important philosophy of this entire project") moved on 24 Nov from RULINGS.md to RULINGS-ENFORCED.md, which exists only on wip. So the cloud build's rulings carry neither it nor the 15% records line, the small pictures or the once-a-day startup edits. Ranked by saving:
 1. Verify's mechanical work off Opus. Verify sessions take 33% of session minutes, about 2.6 points a green share; the estimate is about 120 points over the stage.
 2. Oracle calibration still missed A4a's frame and plot faults after a paid 58-minute slice.
 3. A cap and a history file for STATE.json (80.8 KB, growing about 690 bytes a session).
