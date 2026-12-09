@@ -1,8 +1,8 @@
 {
- "run": "hb-20261209-0744-verify",
- "role": "verify",
+ "run": "advisor-land-20261209-0807",
+ "role": "advisor",
  "step": "A4",
- "claimed": "2026-12-09T06:44:02+00:00",
- "refreshed": "2026-12-09T07:05:33+00:00",
- "state": "stopped"
+ "claimed": "2026-12-09T07:07:46+00:00",
+ "refreshed": "2026-12-09T07:07:46+00:00",
+ "state": "claimed"
 }
