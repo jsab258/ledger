@@ -1,12 +1,13 @@
 // Builds: A6 (AX-07 standard 3, "power cut during save x 100: a good save always loads and equals one of the last
 // two good states"): the builder's own check. A week is played and saved 100 times by Save and quit to the title.
-// Each save is cut at a point drawn by the run's own seeded source: before the newest week's key is written, half
-// way through it, before or half way through the rotating autosave, before or half way through the index, or not
-// at all; after the cut nothing more is written, as when a process dies. The page is then loaded afresh (a new
-// process reading the storage as it was left), the title must offer Continue, and Continue must load either the
-// save just made or the last good one before it. By keys through the door's press; the browser's storage is cut
-// by an init script that stands in for the power cut (a browser cannot be killed inside one setItem).
-//   node test/builder/a6_cut_100_check.mjs DIST [--seed N] [--saves N]
+// Each save is cut at a point drawn by the run's own seeded source: before the newest week's key is written,
+// before the rotating autosave, before the index, or not at all; after the cut nothing more is written, as when a
+// process dies between two writes (a browser's storage sets a key whole or not at all). The page is then loaded
+// afresh (a new process reading the storage as it was left), the title must offer Continue, and Continue must
+// load one of the last two good states: a state is good once a save of it has stood whole in the storage.
+// --half is a harsher model than a browser gives: half the cuts leave the key half written.
+// By keys through the door's press; the cut is made by an init script that stands in for the power cut.
+//   node test/builder/a6_cut_100_check.mjs DIST [--seed N] [--saves N] [--half]
 // Prints one JSON line a save and a last line { pass }. Exit 0 when every save holds. Not an oracle.
 import { join } from 'node:path';
 import { writeFileSync, mkdtempSync } from 'node:fs';
@@ -17,7 +18,8 @@ const args = process.argv.slice(2);
 const dist = args[0];
 const argOf = (n, d) => (args.includes(n) ? Number(args[args.indexOf(n) + 1]) : d);
 const seed = argOf('--seed', 1990),
-  SAVES = argOf('--saves', 100);
+  SAVES = argOf('--saves', 100),
+  HALF = args.includes('--half');
 const LOGS = mkdtempSync(join(tmpdir(), 'a6-cut100-'));
 // the stand-in for the power cut: the plan for the next save is in the tab's session storage (it outlives a reload)
 const cutter = join(LOGS, 'cutter.js');
@@ -106,6 +108,10 @@ try {
   await tick(1);
   await press('Escape'); // the opening shot
   if ((await toControl()) === null) throw new Error('no control after New game');
+  const goodStates = []; // the game minute of every state that has stood whole in the storage, oldest first
+  const noteGood = (t) => {
+    if (t !== null && !goodStates.some((x) => Math.abs(x - t) < 0.5)) goodStates.push(t);
+  };
   for (let i = 1; i <= SAVES; i++) {
     await tick(150); // a little more than a game minute, so two saves are never the same minute
     await press('Escape');
@@ -113,8 +119,9 @@ try {
     const thisT = await gameT();
     const good = await newestWhole(); // the last good state before this save
     const lastGood = good ? good.t : null;
+    noteGood(lastGood); // the game's own autosaves in play are good states too
     const at = 1 + Math.floor(rnd() * 4), // 1 to 3: the write cut; 4: a whole save
-      half = rnd() < 0.5,
+      half = rnd() < 0.5 && HALF,
       share = 0.1 + rnd() * 0.8;
     await g.page.evaluate((p) => sessionStorage.setItem('a6.cut', JSON.stringify(p)), { at, half, share });
     if (!(await take(/quit to the title/i))) throw new Error('save ' + i + ': no Quit to the title on the pause menu');
@@ -126,6 +133,9 @@ try {
     await g.door.launch({ seed, clock: 'stepped', width: 1280, height: 720 });
     await tick(2);
     const offers = /continue/i.test(await pageText());
+    const after = await newestWhole(); // what the cut left: this save is a good state if it stands whole in any key
+    if (after && Math.abs(after.t - thisT) < 0.5) noteGood(thisT);
+    const lastTwo = goodStates.slice(-2);
     let loaded = null,
       which = 'none';
     if (offers) {
@@ -142,9 +152,10 @@ try {
       }
       // the loaded minute against the two good states (one step of the clock is 1/120 of a game minute)
       const near = (a) => a !== null && loaded !== null && Math.abs(loaded - a) < 0.5;
-      which = near(thisT) ? 'this save' : near(lastGood) ? 'the last good save' : 'neither';
+      which = near(thisT) ? 'this save' : near(lastGood) ? 'the last good save' : lastTwo.some(near) ? 'the good save before the last' : 'neither';
     }
-    const okNow = offers && (which === 'this save' || which === 'the last good save');
+    // AX-07: the week that loads is one of the last two good states
+    const okNow = offers && lastTwo.some((t) => loaded !== null && Math.abs(loaded - t) < 0.5);
     // the first save cut before anything is written leaves no save at all: nothing to load is right then
     const noneYet = lastGood === null && at === 1 && !offers;
     const ok = okNow || noneYet;
@@ -152,7 +163,7 @@ try {
     console.log(JSON.stringify(rows[rows.length - 1]));
     if (!ok) {
       pass = false;
-      why = `save ${i}: cut at ${WHERE[at]}${half ? ' (half written)' : ''}; Continue offered ${offers}; loaded minute ${loaded}, this save ${thisT}, last good ${lastGood}${good ? ' in ' + good.key : ''}`;
+      why = `save ${i}: cut at ${WHERE[at]}${half ? ' (half written)' : ''}; Continue offered ${offers}; loaded minute ${loaded}, this save ${thisT}, last good ${lastGood}${good ? ' in ' + good.key : ''}; the last two good states ${lastTwo.join(' and ')}`;
       break;
     }
     if (noneYet) {
@@ -173,10 +184,11 @@ await g.close();
 const by = {};
 for (const r of rows) {
   const k = r.cut + (r.half ? ', half written' : r.half === false ? ', not written' : '');
-  by[k] = by[k] || { saves: 0, loadedThis: 0, loadedLastGood: 0 };
+  by[k] = by[k] || { saves: 0, loadedThis: 0, loadedLastGood: 0, loadedTheOneBefore: 0 };
   by[k].saves++;
   if (r.loaded === 'this save') by[k].loadedThis++;
   if (r.loaded === 'the last good save') by[k].loadedLastGood++;
+  if (r.loaded === 'the good save before the last') by[k].loadedTheOneBefore++;
 }
-console.log(JSON.stringify({ pass: pass && rows.length === SAVES, saves: rows.length, of: SAVES, by, why, pageErrors: g.errors.filter((e) => !/the write was cut|after the cut/.test(e)).slice(0, 3) }));
+console.log(JSON.stringify({ pass: pass && rows.length === SAVES, saves: rows.length, of: SAVES, seed, halfWritten: HALF, by, why, pageErrors: g.errors.filter((e) => !/the write was cut|after the cut/.test(e)).slice(0, 3) }));
 process.exit(pass && rows.length === SAVES ? 0 : 1);
