@@ -166,3 +166,46 @@ Done: production/lane/audit/AUDIT-1-EFFICIENCY-LESSONS.md weighs 29 lessons from
 6. Small first-round review pictures.
 
 Measures still missing: no session line says which efficiency changes were in force (changes 1 to 4 and Flash landed within a day), the token split was logged on 0 of 3 slices since it landed, and every session's own tokens are "not reported". Nothing needed him.
+
+### Part 2: the four remaining areas in depth (pc2/audit-1, 5fde4a94d to b4a2fe028)
+
+Done, one file each, pushed after each. All dates and costs are ESTIMATES unless the file marks them measured.
+
+Forecast and money (AUDIT-1-DEEP-forecast-money.md). Measured from STATE.json:
+- four steps' builder minutes run 0.71 to 4.94 times their planned hours, 2.5 in all;
+- sessions take 1.69 times the builder minutes;
+- the two build-only nights gave 2.7 and 1.6 points a session hour;
+- the cost is about 4.4 to 7.9 points a green share, against GATE2-SIZING-1's 6 to 12.
+
+What follows from that:
+- Stage 1 ends about early February to late May 2027, the middle mid-March. The browser stages end about June 2027 to mid-2028, the middle about October 2027.
+- Unreal is meant to fill 2027 on the same allowance, unsized.
+- His Monday choice between Max with Flash and Ultra alone: his condition is that Flash halves Claude per step. The builder is 59% of session minutes, and by trial 2's price about 15 to 27% of a step's points, so the records lean against meeting it. The measure that would settle it, a session's own points, is "not reported".
+- The Flash cap stands with no lapse, so after 14 Dec it sits on top of Ultra.
+- forecast.py cannot read STATE.json.
+- The release plan's markdown copy (D45) does not exist.
+
+Stage 2's schedule (AUDIT-1-DEEP-stage2-schedule.md):
+- The eleven gaps as jobs come to about 85 to 185 points, one to two weeks of the whole allowance by stage 1's own design-queue cost.
+- At the advisor's cap of 8 to 10 a week that is 9 to 23 weeks, against stage 1's 7.5 to 23.7.
+- Gate 2 falls at 65.5 of 100 shares, leaving about 3 to 9 weeks for the scope-dependent finish check and prompt, which also needs stage 1's fix list.
+- Ten gaps can start now in either gate 2 option. Gap 1 is his.
+
+Stage 3 and the loops (AUDIT-1-DEEP-stage3-loops.md):
+- Stage 3 passes none of the five tests in full:
+  - 26 of 95 part rows have no coverage row;
+  - stale data;
+  - no lines;
+  - S25 to S36 are the 20 Nov text with "Tom" 15 times, and each of N16 to N20 has a design gap;
+  - guns in the town wait by his ruling, with four gun questions his.
+- Its design is about 60 to 135 points, with no list.
+- The loops have contents listed in five places (265 content shortfalls, 25 routed rows, 282 lines, the voice hookup, the 2D look) but no plan, size or place against the Unreal year.
+
+Records (AUDIT-1-DEEP-records.md):
+- RULINGS exists in three copies (build 5,035, lane 5,181, wip 4,853). The build's copy lacks the four 8 Dec rulings.
+- None of the copies the build can reach carries the 24 rulings moved to RULINGS-ENFORCED.md on wip. Among them are the allowlist, efficiency and the cast voices.
+- CLAUDE.md binds every session that loads it. Only the builder is told it does not apply, and its branch, budget and API lines contradict the build's.
+- Five of his 8 Dec answers, including the weekly one-change loop, are only in the register.
+- RECIPE is about twice its cap on every branch.
+
+Nothing needed him beyond what the files list as his decisions.
