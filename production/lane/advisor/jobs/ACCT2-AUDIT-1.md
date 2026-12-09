@@ -14,3 +14,7 @@ Write production/lane/audit/AUDIT-1-MAP.md:
 3. Cross-cutting: the allowance and money plan against the whole path (his ruling of 8 Dec: AI spend at Ultra's price or under); his decisions owed and not yet asked; records that disagree with each other or with his rulings; documents over their caps.
 4. For part 2: the five to eight areas that most need a deep audit, each with what to read and what question to answer, sized at about one to one and a half points of this account each.
 Facts and evidence only, every claim with its file; no story decisions (they go to the advisor); recommendations only as the kind of job that would close a gap. A paragraph headed "Audit part 1" in the return file on pc2/return at the end.
+
+## Job Q, straight after job P: the deep audit of the top three areas (branch pc2/audit-1)
+
+Take the three areas that part 1's section 4 ranks highest and audit each in depth, one at a time, as section 4 describes it (what to read, the question to answer): read the files in full, check every claim against its source, and find the gaps inside that area. Write production/lane/audit/AUDIT-1-DEEP-<area>.md for each: the findings ranked by when they would hold the work up and how big they are, each with its evidence and the kind of job that would close it. Push after each area. The remaining areas wait for part 2 after Friday. A paragraph for job Q in the return file under "Audit part 1".
