@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A4a: the building kit's measures as rows of data/tune.json (group kit), each with its src. Run again safely: a
-row already there is left as it is. Numbers only in data files (STAGE-1-PROMPT heading 2)."""
+row already there is left as it is, and no other row is rewritten. Numbers only in data files (STAGE-1-PROMPT heading 2)."""
 import json, pathlib
 P = pathlib.Path(__file__).resolve().parents[2] / 'data' / 'tune.json'
 FIRST = "builder's first value (A4a)"
@@ -28,16 +28,23 @@ ROWS = [
  ('kit.zone.y0_m', -30, 'm', FIRST + ": the part of the map drawn so far", 'none'),
  ('kit.zone.y1_m', 82, 'm', FIRST + ": the part of the map drawn so far", 'none'),
  ('kit.old_town.offset_z_m', -3000, 'm', FIRST + ": where the prototype's town is kept, out of sight of the map's, until Frank's walk moves onto the map (B-069)", 'none'),
+ ('kit.shopfront.riser_m', 0.55, 'm', FIRST + ': the stall riser under a shop window', 'none'),
+ ('kit.shopfront.head_m', 2.5, 'm', FIRST + ': the head of a shop window, the fascia over it', 'none'),
+ ('kit.shopfront.pier_m', 0.35, 'm', FIRST + ': the pier each side of a shopfront', 'none'),
  ('kit.streets', 'quay_street', '', "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01); the streets whose plots are drawn so far, a space between ids; the quay's apron plots (the landing, its shelter) come with them", 'real'),
  ('kit.interiors', 'qs_mickeys', '', "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids", 'real'),
 ]
-d = json.loads(P.read_text(encoding='utf8'))
+text = P.read_text(encoding='utf8')
+d = json.loads(text)
 have = {n['key'] for n in d['numbers']}
-added = 0
-for key, value, unit, src, basis in ROWS:
-    if key in have:
-        continue
-    d['numbers'].append({'key': key, 'value': value, 'unit': unit, 'group': 'kit', 'src': src, 'basis': basis, 'chosen': basis == 'none', 'status': 'working'})
-    added += 1
-P.write_text(json.dumps(d, indent=1, ensure_ascii=False) + '\n', encoding='utf8')
-print('kit rows added:', added)
+rows = [{'key': key, 'value': value, 'unit': unit, 'group': 'kit', 'src': src, 'basis': basis, 'chosen': basis == 'none', 'status': 'working'} for key, value, unit, src, basis in ROWS if key not in have]
+# the new rows are written in after the last one, as text, so no other row's bytes change
+TAIL = '\n ]\n}'
+body = text.rstrip('\n')
+assert body.endswith(TAIL) and list(d)[-1] == 'numbers', 'data/tune.json no longer ends with its numbers'
+if rows:
+    add = ',\n'.join('\n'.join('  ' + line for line in json.dumps(r, indent=1, ensure_ascii=False).split('\n')) for r in rows)
+    out = body[:-len(TAIL)] + ',\n' + add + TAIL + '\n'
+    json.loads(out)
+    P.write_text(out, encoding='utf8')
+print('kit rows added:', len(rows))

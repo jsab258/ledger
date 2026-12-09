@@ -330,22 +330,24 @@ export function buildMapTown(scene, offset) {
     return out;
   }
   const drivable = MAP.roads.filter((r) => r.drivable);
-  const distTo = (r, x, y) => {
-    let best = Infinity;
+  const nearOn = (r, x, y) => {
+    const best = { d: Infinity, seg: 0, f: 0 };
     for (let s = 0; s < r.pts.length - 1; s++) {
       const [ax, ay] = r.pts[s], [bx, by] = r.pts[s + 1];
       const l2 = (bx - ax) ** 2 + (by - ay) ** 2, f = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / l2, 0, 1);
-      best = Math.min(best, Math.hypot(x - ax - (bx - ax) * f, y - ay - (by - ay) * f));
+      const d = Math.hypot(x - ax - (bx - ax) * f, y - ay - (by - ay) * f);
+      if (d < best.d) Object.assign(best, { d, seg: s, f });
     }
     return best;
   };
+  const distTo = (r, x, y) => nearOn(r, x, y).d;
   const onCarriageway = (x, y, but) => drivable.some((r) => r !== but && distTo(r, x, y) < r.carriageway_m / 2 - 0.01);
   // the height of the made ground at a point: a carriageway, a pavement (its kerb up) or the quay's strip
   function surface(x, y) {
     let side = null;
     for (const r of MAP.roads) {
-      const d = distTo(r, x, y), half = r.carriageway_m / 2;
-      const z = r.id === QS.id || !Array.isArray(r.z) ? (r.id === QS.id ? hill(y) : hill(y) * reach(x)) : 0;
+      const at = nearOn(r, x, y), d = at.d, half = r.carriageway_m / 2;
+      const z = roadLevel(r, x, y, at);
       if (d <= half) return z;
       const w = Math.max(r.left && r.left.width_m ? r.left.width_m : 0, r.right && r.right.width_m ? r.right.width_m : 0);
       if (d <= half + w && side == null) side = z + ((r.left && r.left.kind === 'pavement') || (r.right && r.right.kind === 'pavement') ? r.kerb_upstand_m || 0 : 0);
@@ -454,6 +456,7 @@ export function buildMapTown(scene, offset) {
   const kerbOf = (id) => (road(id) && road(id).kerb_upstand_m) || 0;
   function levelOf(p, y) {
     if (p.street === QS.id) return hill(y);
+    if (!p.street) return hill(y) * reach((p.bb.x0 + p.bb.x1) / 2);
     const r = road(p.street);
     if (r && Array.isArray(r.z) && r.z.some((v) => v !== 0)) return r.z[0];
     return 0;
@@ -498,7 +501,7 @@ export function buildMapTown(scene, offset) {
     const stone = [], sashes = [], trims = [];
     // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
     const shell = [];
-    const pier = 0.35, riser = 0.55, head = 2.5, wallT = 0.25;
+    const pier = K('shopfront.pier_m'), riser = K('shopfront.riser_m'), head = K('shopfront.head_m'), wallT = 0.25;
     if (!inside) shell.push(tbox(x1 - x0, y1 - y0, H + Lv + 0.1, cx, cy, -0.1));
     else {
       shell.push(tbox(x1 - x0, y1 - y0, H - gh + 0.1, cx, cy, Lv + gh - 0.1), tbox(x1 - x0, y1 - y0, Lv + 0.1, cx, cy, -0.1));
@@ -574,6 +577,8 @@ export function buildMapTown(scene, offset) {
     // the back: a window a floor, clear of the back door
     const back = ds.find((q) => q.kind === 'back');
     for (let f = 0; f < st; f++) win(back && f === 0 ? clamp(-uOf(back) + (uOf(back) > 0 ? 1.9 : -1.9), -hw + 0.8, hw - 0.8) * -1 : hw / 2, (f === 0 ? 0 : gh + (f - 1) * uh) + 1.0, -1);
+    // cast-iron rainwater goods: a gutter along each eaves and a pipe down by the party wall
+    put(g, [bx(w, 0.11, 0.1, 0, hd + 0.3, H - 0.06), bx(w, 0.11, 0.1, 0, -hd - 0.3, H - 0.06), bx(0.08, 0.08, H - 0.1, -hw + 0.16, hd + 0.07, 0), bx(0.08, 0.3, 0.08, -hw + 0.16, hd + 0.18, H - 0.12), bx(0.08, 0.08, H - 0.1, hw - 0.16, -hd - 0.07, 0), bx(0.08, 0.3, 0.08, hw - 0.16, -hd - 0.18, H - 0.12)], M.iron, 'gutters and pipes');
     put(g, sashes, M.sash, 'windows');
     put(g, stone, M.trim, 'sills and lintels');
     put(g, trims, kind === 'shop' ? paint('#d8d2c0') : paint('#8a5a3c'), 'trim');
