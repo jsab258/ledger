@@ -196,11 +196,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 57,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 99,
    "need": 10,
    "builder": "fable",
    "red_commit": "d08ba86a1d9ee9aa77c9d6b8e990690e2db1c729",
@@ -1559,6 +1559,21 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0245-build",
+   "role": "build",
+   "step": "A4a",
+   "start": "2026-12-09T02:43:57+01:00",
+   "end": "2026-12-09T03:27:55+01:00",
+   "minutes": 44.0,
+   "did": "A4a attempt 1 slice 2: ready-made start matched; builder (Claude Fable 5.2, maximum effort) 02:45 to 03:27, returned ready to verify; the map's town drawn with map y to world minus z (a quarter turn, no mirror, B-074), The Quay's north side, the head of Quay Street and the foot of North Road built (B-075, B-072 withdrawn), one ground through the ways' levels (B-076), the office glass reflecting the street (B-077); 50 whitelist doors drawn, the 28 owed among them; builder reports O1, O2, O4 pass and O3 machine screens pass on both seeds (judge owed), A1-O6, O9, O10, O11 pass; hand-off valid; read-only guard and commit guard clean over the pushed range; the run id is hb-20261209-0245-build though the claim was at 02:43:57",
+   "model": "Claude Opus 5.5 (session), Claude Fable 5.2 (builder)",
+   "builder": "fable",
+   "builder_why": "planned; PF 44.0 + one slice 9.3 < 95; reading 44% at 2026-12-09T02:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (4.0), the higher of it and 7.0)",
+   "builder_tokens": 381168,
+   "builder_ms": 2509871,
+   "checkpoint": "f37b34dd"
   }
  ],
  "reviews": [
@@ -1828,8 +1843,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T00:14+01:00",
-   "percent": 39
+   "at": "2026-12-09T02:14+01:00",
+   "percent": 44
   }
  }
 }
