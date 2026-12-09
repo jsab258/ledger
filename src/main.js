@@ -40,6 +40,7 @@ import {
   panel,
   closePanel,
   noted,
+  firstSaveNotice,
   titleMenu,
   loaded,
   loadMsg,
@@ -970,6 +971,7 @@ async function startNew() {
   snapCam();
   setPaused(false, 'the new game has started');
   saveNow(false);
+  firstSaveNotice(); // A6: the first save says once that the game saves itself
 }
 const CLOCKS = [];
 function addClock(name, x, y, z, ry, r) {

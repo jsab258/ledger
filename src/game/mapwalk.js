@@ -14,6 +14,9 @@ import { num } from './data.js';
 const MAP = JSON.parse(MAP_TEXT);
 const ROOMS = JSON.parse(ROOMS_TEXT).rooms;
 const UI = JSON.parse(UI_TEXT);
+// A6 (8.11.3's depth audit): the districts present in the town, with their state, for the save. The home of the
+// list is data/map.json; nothing in play changes a district's state yet, so the data's stands as it is.
+export const districtStates = () => Object.fromEntries(MAP.districts.map((d) => [d.id, d.state]));
 const K = (k) => num('kit.' + k);
 
 export const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };

@@ -1541,6 +1541,15 @@
    "chosen": false
   },
   {
+   "key": "tech.first_save_notice_real_s",
+   "value": 6,
+   "unit": "s",
+   "group": "tech",
+   "src": "A6 Finish (the first save says once that the game saves itself); builder's first value",
+   "basis": "real",
+   "chosen": false
+  },
+  {
    "key": "tech.autosave_rotating",
    "value": 3,
    "unit": "count",

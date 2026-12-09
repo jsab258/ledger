@@ -9,14 +9,29 @@ import { heardCall, knownNames, hearName, learnName, heardNames } from './ledger
 import { lightWord } from './light.js';
 import { toScreen } from './render/sync.js';
 import { groundY } from './map.js';
+import { num } from './game/data.js';
+import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
 
 const $ = (id) => document.getElementById(id);
+const UI = JSON.parse(UI_TEXT);
+const FIRST_SAVE_NOTICE_S = num('tech.first_save_notice_real_s');
 // What stands open on the screen is kept below the systems (game/out.js), so no system imports this file.
 import { ui, plug } from './game/out.js';
 export { ui };
 export const noted = (text) => {
   if (ui.notes.length < 40) ui.notes.push(text);
 };
+// A6 (A6 Finish; data/ui-text.json permanence.autosave): the first save says once that the game saves itself.
+// One line at the top of the page, clear of the subtitles, gone after a few seconds of play; the caller says it once.
+export function firstSaveNotice() {
+  const row = ((UI.menus && UI.menus.permanence_lines) || []).find((r) => r.id === 'permanence.autosave');
+  if (!row || !row.text) return;
+  const el = document.createElement('div');
+  el.id = 'firstsave';
+  el.textContent = row.text;
+  document.body.appendChild(el);
+  after(FIRST_SAVE_NOTICE_S, () => el.remove());
+}
 export const tomName = (P) => (P.anon ? cap(P.def.desc) : knownNames()[P.id] ? P.def.name : cap(P.def.desc));
 const DATE = (d) => `${DAYS3[d % 7].toUpperCase()} ${15 + d} OCT 1990`;
 
@@ -631,6 +646,15 @@ export function panel(html, name = 'panel') {
   ui.modal = name;
   setPaused(true, 'a panel is open: ' + name);
   if (G.story.phase === 'title') show('title', false);
+  // AX-06 (the focused item is always visible): a panel's marked default focus, the pause menu's Resume, stands
+  // in hand from the moment it opens, so one press with no arrow first carries on.
+  const first = $('book').querySelector('[data-focus]');
+  if (first)
+    try {
+      first.focus();
+    } catch (e) {
+      /* nothing to focus */
+    }
 }
 export function closePanel() {
   show('panel', false);

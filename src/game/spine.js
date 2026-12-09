@@ -38,3 +38,22 @@ export function spineFaults() {
   }
   return out;
 }
+
+// A6 (8.11.3's depth audit; R23): the version of every data file the page carries, so a save names the content it
+// was made with. A file that states a version of its own names it; the job, person and side-story files state none,
+// so the data pack's version (data/tune.json's, read by the caller) stands for them until each file has its own.
+export function contentVersions(pack) {
+  const out = {};
+  for (const rel of Object.keys(TEXTS)) {
+    let v = pack;
+    try {
+      const d = readData(rel);
+      const ver = d && d.version;
+      if ((typeof ver === 'string' && ver !== '') || typeof ver === 'number') v = ver;
+    } catch (e) {
+      /* a file that will not parse is a fault at start (spineFaults); the pack's version stands here */
+    }
+    out['data/' + rel] = v;
+  }
+  return out;
+}

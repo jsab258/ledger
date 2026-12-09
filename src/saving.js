@@ -2,7 +2,11 @@
 import { G, VERSION, setPaused, TALLY } from './state.js';
 import { convertSave, CONVERTS_FROM } from './save_convert.js';
 import { packPeople, unsavable } from './people_save.js';
-import { hasClock, clockState } from './game/time.js';
+import { hasClock, clockState, seedNow } from './game/time.js';
+import { contentVersions } from './game/spine.js';
+import { districtStates } from './game/mapwalk.js';
+import TUNE from '../data/tune.json' with { type: 'json' };
+import FARES from '../data/fares.json' with { type: 'json' };
 
 const KEYS = [
   'v',
@@ -29,6 +33,7 @@ const LS = 'ledger.save.v' + VERSION,
   LS_OLDER = CONVERTS_FROM.sort((a, b) => b - a).map((v) => 'ledger.save.v' + v), // an older save in this browser is found and brought forward
   CH = 150000;
 const S = { db: null, uid: null, ready: false, busy: false, queued: null, last: 0 };
+let CONTENT = null; // A6: the data files' versions, the same for the page's life (read once, then kept)
 export async function initSave() {
   try {
     if (window.claude && window.claude.use) {
@@ -75,6 +80,15 @@ export function serialize() {
     fault('the people could not be saved: ' + String((e && e.message) || e).slice(0, 200));
   }
   o.clock = hasClock() ? clockState() : null;
+  // A6 (8.11.3's depth audit; A6 Records): the content the save was made with, the districts present and their
+  // state, and the run's one seed (R18). A save from before them has none, and every reader treats that as absent.
+  o.content = CONTENT || (CONTENT = Object.assign(contentVersions(TUNE.version), {
+    // the two data files the spine does not carry as text (they travel as JSON: data.js and tune/fares.js)
+    'data/tune.json': TUNE.version,
+    'data/fares.json': FARES.version,
+  }));
+  o.districts = districtStates();
+  o.seed = hasClock() ? seedNow() : null;
   o.traffic = G.hooks.trafficState ? G.hooks.trafficState() : null; // the moving cars and their timers (drive.js)
   o.view = G.hooks.viewState ? G.hooks.viewState() : null; // where the camera looks and how his feet carry him (player.js handsState)
   o.timers = G.hooks.timersState ? G.hooks.timersState() : null; // the story's and the shell's own counters (scenes.js, main.js)
