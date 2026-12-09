@@ -275,28 +275,28 @@
    "id": "A4",
    "title": "Walking off the ferry",
    "share": 1.7,
-   "state": "here",
-   "who": "Flash first, then Fable"
+   "state": "done",
+   "who": "built by Flash (DeepSeek)"
   },
   {
    "id": "A5",
    "title": "Talking to Sheila",
    "share": 1.7,
-   "state": "next",
-   "who": "Flash first, then Fable"
+   "state": "done",
+   "who": "built by Flash (DeepSeek)"
   },
   {
    "id": "A6",
    "title": "Saving and loading",
    "share": 1.3,
-   "state": "ahead",
+   "state": "here",
    "who": "Flash first, then Fable"
   },
   {
    "id": "C5",
    "title": "The grade and the light",
    "share": 1.7,
-   "state": "ahead",
+   "state": "next",
    "who": "Flash first, then Fable"
   },
   {
@@ -662,6 +662,62 @@
    "share": 2.1,
    "state": "ahead",
    "who": "Flash first, then Opus"
+  }
+ ],
+ "systems": [
+  {
+   "id": "hands",
+   "name": "Moving, driving, fighting and guns",
+   "done": 16,
+   "total": 193
+  },
+  {
+   "id": "labs",
+   "name": "The feel labs",
+   "done": 0,
+   "total": 29
+  },
+  {
+   "id": "town",
+   "name": "The town: people's days, laws and rules",
+   "done": 4,
+   "total": 91
+  },
+  {
+   "id": "story",
+   "name": "Story and people",
+   "done": 11,
+   "total": 57
+  },
+  {
+   "id": "place",
+   "name": "The place",
+   "done": 11,
+   "total": 27
+  },
+  {
+   "id": "look",
+   "name": "Look and sound",
+   "done": 12,
+   "total": 61
+  },
+  {
+   "id": "ui",
+   "name": "Interface and the Ledger",
+   "done": 8,
+   "total": 26
+  },
+  {
+   "id": "shape",
+   "name": "The game's shape and pacing",
+   "done": 3,
+   "total": 40
+  },
+  {
+   "id": "tech",
+   "name": "Saving, speed and the machinery",
+   "done": 45,
+   "total": 117
   }
  ]
 }

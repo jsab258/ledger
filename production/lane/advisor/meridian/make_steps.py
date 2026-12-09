@@ -1,12 +1,63 @@
 #!/usr/bin/env python3
 """Fill tracker.json's "steps" (the 60 steps in build order) from stage-1-build's build/STATE.json.
 
-  python3 make_steps.py STATE.json tracker.json
+  python3 make_steps.py STATE.json tracker.json [COVERAGE-1.csv]
 
 Each step: id, title, share, state (done, here, next, ahead, set aside) and who builds it, in plain words.
 Flash gets the first try on every step from A4a on except the trials (his pick A, 8 Dec 2026)."""
+import csv
 import json
 import sys
+
+SYSTEMS = [
+    ("hands", "Moving, driving, fighting and guns"),
+    ("labs", "The feel labs"),
+    ("town", "The town: people's days, laws and rules"),
+    ("story", "Story and people"),
+    ("place", "The place"),
+    ("look", "Look and sound"),
+    ("ui", "Interface and the Ledger"),
+    ("shape", "The game's shape and pacing"),
+    ("tech", "Saving, speed and the machinery"),
+]
+BY_CHAPTER = {"1": "hands", "2": "town", "3": "story", "4": "place", "5": "look", "6": "ui", "7": "shape", "8": "tech", "9": "tech", "10": "tech"}
+
+
+def system_of(row):
+    """Which system a coverage row belongs to, from its blueprint home (else its first part's chapter)."""
+    h = row.get("blueprint_home", "")
+    parts = row.get("blueprint_parts", "").split()
+    if "6.11" in h:
+        return "labs"
+    for key, sysid in (("BLUEPRINT-01-", "hands"), ("VERB-BOOK", "hands"), ("verbs.json", "hands"), ("COMBAT", "hands"),
+                       ("INVENTORY", "hands"), ("BLUEPRINT-02-", "town"), ("BLUEPRINT-12", "town"), ("RULES-R", "town"),
+                       ("BLUEPRINT-03-", "story"), ("ONE-SHOT", "story"), ("NEW-STORIES", "story"), ("SIGNATURE", "story"),
+                       ("BLUEPRINT-04-", "place"), ("BLUEPRINT-05-", "look"), ("sounds.json", "look"),
+                       ("BLUEPRINT-06-", "ui"), ("BLUEPRINT-07-", "shape"), ("GTA VI", "shape"), ("BLUEPRINT-08-", "tech"),
+                       ("BLUEPRINT-09-", "tech"), ("TECH-PLAN", "tech"), ("FOUNDATION", "tech")):
+        if key in h:
+            return sysid
+    for p in parts:
+        head = p.split(".")[0]
+        if head in BY_CHAPTER:
+            return BY_CHAPTER[head]
+        if p.startswith(("AX-",)):
+            return "ui"
+        if p.startswith(("CS-", "GV-", "GD-")):
+            return "hands"
+        if p.startswith(("L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8")):
+            return "town"
+    return "story" if row.get("kind") == "play story" else "tech"
+
+
+def systems(coverage_path):
+    tally = {k: [0, 0] for k, _ in SYSTEMS}
+    for r in csv.DictReader(open(coverage_path, encoding="utf-8")):
+        k = system_of(r)
+        tally[k][1] += 1
+        if r.get("status") == "green":
+            tally[k][0] += 1
+    return [{"id": k, "name": n, "done": tally[k][0], "total": tally[k][1]} for k, n in SYSTEMS]
 
 HERE = ("red", "building", "ready", "verifying", "oracle flagged", "attempt failed", "escalated")
 
@@ -49,6 +100,8 @@ def main(state_path, tracker_path):
         out.append({"id": s.get("id"), "title": s.get("title", ""), "share": s.get("share", 0), "state": state,
                     "who": who(s, bool(fb), seen)})
     tr["steps"] = out
+    if len(sys.argv) > 3:
+        tr["systems"] = systems(sys.argv[3])
     json.dump(tr, open(tracker_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("%d steps, %d done" % (len(out), sum(1 for x in out if x["state"] == "done")))
 
