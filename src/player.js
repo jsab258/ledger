@@ -36,6 +36,7 @@ import {
   cameraBlocked,
   DOORS,
 } from './game/mapwalk.js';
+import { standInRoom, unstandRoom } from './game/mapstand.js';
 const WALK_MPS = num('feel.walk_mps');
 const SLOW_WALK_MPS = num('feel.slow_walk_mps');
 const RUN_MPS = num('feel.run_mps');
@@ -397,6 +398,8 @@ export function enterMapRoom(doorId, quiet) {
   cam.pitch = N_PITCH_0P62;
   cam.dist = N_DIST_6P4;
   snapCam();
+  // A5: the people whose routine has them in this room stand in it while he is here (the map's frame; B-083)
+  standInRoom(e.room);
   if (!quiet && G.hooks.sfx) G.hooks.sfx('door');
   return true;
 }
@@ -408,6 +411,7 @@ export function leaveMapRoom() {
     lx = e.x - d.x,
     ly = e.y - d.y,
     l = Math.hypot(lx, ly) || 1;
+  unstandRoom(t.space);
   t.space = 'street';
   t.x = d.x - (lx / l) * DOOR_STEP_M;
   t.z = d.y - (ly / l) * DOOR_STEP_M;
@@ -530,11 +534,13 @@ export function buildPrompts() {
         break;
       }
   } else if (roomExists(t.space)) {
-    // A4: in one of the map's rooms, the street door is the way out (the door itself, from inside)
+    // A4: in one of the map's rooms, the street door is the way out (the door itself, from inside).
+    // A5: a person within talking distance is offered instead: in a small room the use key goes to the
+    // person he stands at, and the door behind him is not put in the same press.
     const d = doorOfRoom(t.space);
     if (d) {
       const e = doorRoomOf(d.id);
-      if (hyp(t.x, t.z, e.x, e.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
+      if (hyp(t.x, t.z, e.x, e.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E'))
         out.push({ k: 'E', t: 'Leave ' + roomName(t.space) + ' by the street door', run: () => leaveMapRoom() });
     }
   } else {

@@ -78,7 +78,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #talk .log{max-height:26vh;overflow-y:auto;font-family:'Special Elite',monospace;font-size:15px;line-height:1.35;margin-bottom:8px;-webkit-user-select:text;user-select:text}
 #talk .log p{margin:0 0 6px}
 #talk .log .me{color:#3a4a7a}
-#talk .log .me:before{content:"You: ";font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.06em}
+#talk .log .me:before{content:none}
+/* 6.1.2 and AX-01: a spoken line is a subtitle, its speaker named, never under 24 units (16 px in the
+   oracle's 1280 by 720 window; 17 px here leaves the line above the floor) */
+#talk .log p[data-door="subtitle"]{font-size:17px;line-height:1.4}
+#talk .log p[data-door="subtitle"] [data-door="speaker"]{font-family:Oswald,sans-serif;font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-right:8px}
+#talk .log p[data-door="subtitle"] [data-door="line"]{font-size:17px}
 #talk .log .sys{color:#7a6a3a;font-size:12.5px;font-family:'Courier Prime',monospace}
 #talk .inrow{display:flex;gap:8px}
 #talk input{flex:1;font:16px 'Courier Prime',monospace;padding:7px 9px;border:1.5px solid #111;background:#f6f1e2;color:#111;-webkit-user-select:text;user-select:text;outline:0}
@@ -221,7 +226,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div id="news" class="slip hidden"></div>
 <div id="dialog" class="slip hidden"><div class="who"><span id="dwho"></span><span id="dcall"></span></div><div class="txt" id="dtxt"></div><div class="opts" id="dopts"></div><div class="more" id="dmore">[E] or click</div></div>
-<div id="talk" class="slip hidden"><div class="who"><span id="twho"></span><span id="tcall"></span></div><div class="log" id="tlog"></div><div class="lines hidden" id="tlines"></div><div class="talkfoot"><div id="tslip" class="hidden"></div><div class="typing"><div class="inrow"><input id="tin" maxlength="240" placeholder="Say something in your own words." autocomplete="off"><button class="btn" id="tsend">Say</button><button class="btn alt" id="tbye" style="border:1.5px solid #111;background:transparent;color:#111">Leave</button><button class="btn alt" id="treport" data-act="report" style="border:1.5px solid #111;background:transparent;color:#111">Report a line</button></div><div class="hint" id="thint"></div></div></div><div class="acts" id="tacts"></div><div class="ai" id="tai"></div></div>
+<div id="talk" class="slip hidden" data-door="panel"><div class="who"><span id="twho" data-door="title"></span><span id="tcall"></span></div><div class="log" id="tlog"></div><div class="lines hidden" id="tlines"></div><div class="talkfoot"><div id="tslip" class="hidden"></div><div class="typing"><div class="inrow"><input id="tin" maxlength="240" placeholder="Say something in your own words." autocomplete="off"><button class="btn" id="tsend">Say</button><button class="btn alt" id="tbye" style="border:1.5px solid #111;background:transparent;color:#111">Leave</button><button class="btn alt" id="treport" data-act="report" style="border:1.5px solid #111;background:transparent;color:#111">Report a line</button></div><div class="hint" id="thint"></div></div></div><div class="acts" id="tacts"></div><div class="ai" id="tai"></div></div>
 <div id="panel" class="hidden"><div class="book slip" id="book"></div></div>
 <div id="ledgerp" class="hidden"><div class="book slip" id="lbook"></div></div>
 <div id="touch" class="hidden"><div class="stick" id="stick"><i></i></div><div class="tb" id="tb"></div></div>

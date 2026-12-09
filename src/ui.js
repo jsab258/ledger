@@ -565,7 +565,22 @@ export function setTalkActs() {
 export function talkLine(cls, text) {
   const p = document.createElement('p');
   p.className = cls;
-  p.textContent = text;
+  // 6.1.2 and AX-01: every line said in a talk is a subtitle with its speaker named; the harness reads these
+  // marks as the words a player sees. 'sys' is the game's own note, not a spoken line.
+  if (cls === 'me' || cls === 'npc') {
+    p.setAttribute('data-door', 'subtitle');
+    const who = cls === 'me' ? 'Frank' : ui.talkP ? tomName(ui.talkP) : '';
+    const line = document.createElement('span');
+    line.setAttribute('data-door', 'line');
+    line.textContent = text;
+    if (who) {
+      const sp = document.createElement('span');
+      sp.setAttribute('data-door', 'speaker');
+      sp.textContent = who;
+      p.append(sp, line);
+    } else p.appendChild(line);
+    if (ui.hooks.voice) ui.hooks.voice(who, text); // a line is heard once its file has come; until then, text alone
+  } else p.textContent = text;
   $('tlog').appendChild(p);
   $('tlog').scrollTop = 1e6;
   return p;
