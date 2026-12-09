@@ -1,6 +1,7 @@
-// Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 9.13.3 (the shell: the fixed step and its stopwatch, TP-01's trace of
+// Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 9.13.3 D35 7.8 6.4 AX-09 (the shell: the fixed step and its stopwatch, TP-01's trace of
 // spikes by the part of the step that took the time, TP-06.1's frame log read by the frame loop, FAULTS on screen;
-// TP-02.4 for A2: the readers that only show a system's event, kept out of src/game/).
+// TP-02.4 for A2: the readers that only show a system's event, kept out of src/game/; for A6: D35's short opening on
+// later new games, 7.8's autosave after each deed, consequence and job step, and 6.4's save and load acts).
 // LEDGER: a week on Quay Street. Boot, the frame loop, menus.
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
@@ -10,7 +11,7 @@ import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
 import { spineFaults } from './game/spine.js';
 import { townStopwatch, townSpentMs, townReady } from './game/town.js';
-import { R } from './util.js';
+import { R, esc } from './util.js';
 import { showFaults } from './ui.js';
 import { gameStep, gameLoaded, gameHook } from './game/index.js';
 import { passStopwatch, slowestPass, everyStepPassTimed, on, tell } from './game/core.js';
@@ -23,7 +24,7 @@ import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
-import { G, resetState, day, hour, setPaused, PAUSE } from './state.js';
+import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
 import { initEnv, simStep, neverLeftAway, simStopwatch } from './clock.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
@@ -40,6 +41,7 @@ import {
   panel,
   closePanel,
   noted,
+  firstSaveNotice,
   titleMenu,
   loaded,
   loadMsg,
@@ -106,8 +108,11 @@ import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
-import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds } from './audio.js';
-import { initSave, saveNow, findSave, restore, saveWhere } from './saving.js';
+import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds, applySoundOptions } from './audio.js';
+import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrate.js';
+import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
+import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
+import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -192,7 +197,7 @@ async function boot() {
   G.hooks.viewState = handsState;
   // and the counters kept beside the world: the story's (when the street next speaks) and the shell's own
   // (sceneEnded: when the last written scene ended, by the seconds played; the use key rests a moment after it)
-  G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, unheld: unheldPause, sceneEnded: Number.isFinite(ui.sceneEndedAt) ? ui.sceneEndedAt : null, words: wordsState() });
+  G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, deed: deedDue, unheld: unheldPause, sceneEnded: Number.isFinite(ui.sceneEndedAt) ? ui.sceneEndedAt : null, words: wordsState() });
   initUI(camera);
   initPlayer(cv, camera);
   initStory();
@@ -319,8 +324,15 @@ async function boot() {
       saveNow(true);
       toTitle();
     },
+    // 6.4, AX-07: the save and load screens (the pause menu's Save game and Load game; the title's Load game)
+    saves: (arg) => openSaves(arg === 'load' ? 'load' : 'save'),
+    savepick: (arg) => savePick(arg),
+    savedel: (arg) => saveAsk('delete', 'slot', +arg),
+    saveyes: () => saveYes(),
+    saveno: () => openSaves(SAVESCREEN.mode),
     new: (arg, b) => {
-      if (saveInfo && !sure(b, 'a new week replaces the saved one')) return;
+      // AX-07: a new game never writes into the eight slots; its autosaves take the three rotating places
+      if (saveInfo && !sure(b, "start a new game: the slots stay, the autosaves become the new game's")) return;
       startNew();
     },
     cont: continueWeek,
@@ -356,6 +368,21 @@ async function boot() {
       panel(settingsHTML(), 'settings');
       bindSettings(onSetting);
     },
+    // AX-09: the offer on the first menu. The question, No in hand; either answer is kept and the offer goes
+    // (the switch stays in Settings, under Reading aloud).
+    readoffer: () => {
+      const o = narrationOffer();
+      if (!o) return;
+      panel(`<h1>${esc(axRow(READ_SWITCHES[0].id).label)}</h1><p>${esc(o.text)}</p><div class="row"><button class="btn" data-act="readanswer" data-arg="no" data-focus="1">${esc(o.no)}</button><button class="btn alt" data-act="readanswer" data-arg="yes">${esc(o.yes)}</button></div>`, 'readoffer');
+    },
+    readanswer: (arg) => {
+      G.settings.readMenus = arg === 'yes';
+      G.settings.readAsked = true;
+      saveSettings();
+      if (G.settings.readMenus) speak(axRow(READ_SWITCHES[0].id).label + ', ' + ON_OFF[0], 'offer');
+      back();
+      if (G.story.phase === 'title') showTitle();
+    },
   });
   addEventListener('resize', () => resize(false));
   // The title works by keys alone (and so through the door's press, whose keys are not a person's own and
@@ -363,6 +390,10 @@ async function boot() {
   // or the first when none is.
   addEventListener('keydown', (e) => {
     if (G.story.phase !== 'title' || e.repeat) return;
+    // A6 (AX-06, AX-07; 1.1.1 one press is one choice): the press that brought the title up (Enter on "Quit to
+    // the title") is not also a press on the title. Before this the same Enter took the title's first item, and
+    // a new game began behind the title and, once its ferry had come in, wrote over the saved week.
+    if (e === titleKey) return;
     if (ui.modal) {
       // A box behind the title is worked by keys as a box in play is: the arrows move between its buttons,
       // Enter presses the one in hand, Escape shuts it. (The game's own key handler does nothing before play,
@@ -387,6 +418,7 @@ async function boot() {
     }
   });
   initTalk();
+  initNarration(); // AX-09
   initSave().then(async () => {
     saveInfo = await findSave();
     if (G.story.phase === 'title') showTitle();
@@ -464,7 +496,10 @@ async function boot() {
     tickLog: TICKLOG,
     frameLog: FRAMELOG,
     frames: () => frames,
-    roadCue: () => roadAhead(G.tom.x, G.tom.z, cam.yaw, screenOfMap),
+    roadCue: () => {
+      viewNow();
+      return roadAhead(G.tom.x, G.tom.z, cam.yaw, screenOfMap);
+    },
     placesCue,
     control: () => ({
       // the ferry shot is the one watched thing: while it runs nothing is his to do, and the door says so
@@ -528,6 +563,10 @@ function onSetting(k) {
   if (k === 'touch') show('touch', G.settings.touch && G.story.phase === 'play');
   // AX-02 (B-087): the subtitle options are marks on the page's root; the stylesheet answers them.
   if (k === 'subSize' || k === 'subBox' || k === 'subSpeaker' || k === 'chatterSubs') applySubtitleOptions();
+  // AX-04: a volume or a sound switch is set on its own bus at once (src/audio.js)
+  if (VOLUMES.some((v) => v.key === k) || SOUND_SWITCHES.some((w) => w.key === k)) applySoundOptions();
+  // AX-09: once the switch has been set by hand the first menu's offer has its answer
+  if (k === READ_SWITCHES[0].key) G.settings.readAsked = true;
 }
 // ---------- the Ledger screen ----------
 // Opens anywhere with L and closes with L or Esc. It pauses the game, or the talk or written line under it,
@@ -547,6 +586,7 @@ function drawLedger() {
   }
   const page = el.querySelector('.lpg.on');
   if (page && page.scrollIntoView) page.scrollIntoView({ block: 'nearest' });
+  narrateLedger(el); // AX-09: the part, the page and the line in hand, said as they change
 }
 function openLedger(device = 'keyboard', part) {
   if (G.story.phase !== 'play' || ui.modal === 'ledger') return false;
@@ -572,6 +612,7 @@ function openLedger(device = 'keyboard', part) {
 }
 function closeLedger() {
   if (ui.modal !== 'ledger') return;
+  narrateLedgerShut();
   show('ledgerp', false);
   visitEnd();
   if (G.settings.ledgerPart !== LS.part) {
@@ -887,6 +928,7 @@ function showTitle() {
     });
   items.push(
     { t: 'New game', act: 'new', alt: !!saveInfo },
+    ...(saveInfo ? [{ t: LOAD_GAME, act: 'saves', arg: 'load', alt: 1 }] : []),
     { t: 'How the town watches', act: 'titlehow', alt: 1 },
     { t: 'Subtitles', act: 'titlesettings', alt: 1 },
     { t: 'Settings', act: 'titlesettings', alt: 1 },
@@ -895,11 +937,122 @@ function showTitle() {
     { t: 'Credits', act: 'titlecredits', alt: 1 },
     { t: 'Quit', act: 'quit', alt: 1 },
   );
+  // AX-09: read menus aloud is offered on the first menu, until it is answered here or set in Settings. It
+  // stands last, so the title's first item (Continue, or New game) is the one a first Enter takes, as before.
+  const offer = narrationOffer();
+  // It is drawn in the title's lower corner, out of the column, so the menu is no taller for it.
+  if (offer && !G.settings.readAsked) items.push({ t: offer.text, act: 'readoffer', alt: 1, cls: 'offer' });
   titleMenu(items, true);
+  // with the switch on the first item is in hand as the title comes up, so it is said without a key first
+  if (G.settings.readMenus && !ui.modal) {
+    const first = document.querySelector('#tmenu button');
+    if (first) first.focus();
+  }
 }
+// ---------- 6.4, AX-07: the save and load screens ----------
+// Save game (from the pause menu): the eight slots; an empty one is saved into at once, a filled one asks first.
+// Load game (from the pause menu and the title): the three autosaves and the filled slots; in play it asks first,
+// since what was done since the last save is lost. Delete asks first. Back goes one level up (the pause menu or
+// the title). All by keys alone: the arrows move, Enter takes the one in hand, and No is in hand at a question.
+const LOAD_GAME = LOAD_TITLE; // data/ui-text.json: the title's Load game and the pause menu's are the same words
+const SAVESCREEN = { mode: 'save', ask: null };
+// the place on a save's line (data/ui-text.json save_slots.place_source): the room he is in, else the nearest
+// street name plate of the map (game/mapwalk.js PLATES)
+function placeNow() {
+  const t = G.tom;
+  if (t.space !== 'street' && ui.roomName) return ui.roomName;
+  let best = '',
+    bd = Infinity;
+  for (const q of PLATES) {
+    const d = Math.hypot(q.x - t.x, q.y - t.z);
+    if (d < bd) {
+      bd = d;
+      best = q.text;
+    }
+  }
+  return best || t.zone || '';
+}
+SAVES.facts = () => ({
+  place: placeNow(),
+  rung: rungWords(G.x && G.x.rise && G.x.rise.rung ? G.x.rise.rung : 1, 'Frank'),
+});
+function openSaves(mode, note) {
+  SAVESCREEN.mode = mode;
+  SAVESCREEN.ask = null;
+  panel(savesHTML(mode, listSaves(), note), 'saves');
+}
+function savePick(arg) {
+  const [kind, num] = String(arg).split(':'),
+    n = +num,
+    list = listSaves(),
+    row = (kind === 'auto' ? list.autos : list.slots).find((r) => r.n === n);
+  if (SAVESCREEN.mode === 'save') {
+    if (kind !== 'slot') return;
+    if (row && row.meta) return saveAsk('replace', 'slot', n);
+    return saveInto(n);
+  }
+  if (!row || !row.meta || row.meta.bad) return;
+  if (G.story.phase === 'title') return loadSaved(savedText(kind, n));
+  saveAsk('load', kind, n);
+}
+function saveAsk(what, kind, n) {
+  SAVESCREEN.ask = { what, kind, n };
+  panel(confirmHTML(what, kind === 'auto' ? SAVE_WORDS.auto(n) : SAVE_WORDS.slot(n)), 'saves');
+}
+function saveYes() {
+  const a = SAVESCREEN.ask;
+  SAVESCREEN.ask = null;
+  if (!a) return openSaves(SAVESCREEN.mode);
+  if (a.what === 'replace') return saveInto(a.n);
+  if (a.what === 'delete') {
+    deleteSlot(a.n);
+    return openSaves(SAVESCREEN.mode);
+  }
+  return loadSaved(savedText(a.kind, a.n));
+}
+function saveInto(n) {
+  const ok = saveToSlot(n, pictureNow());
+  openSaves('save', ok ? SAVE_WORDS.saved : 'Could not save here.');
+}
+// A slot's picture: the view as it stands, drawn now and read small (data/ui-text.json save_slots.picture).
+const PIC_W = num('tech.save_picture_width_px'),
+  PIC_Q = num('tech.save_picture_quality');
+let picCv = null;
+function pictureNow() {
+  if (window.LEDGER_NORENDER) return null;
+  try {
+    const src = gfx().renderer.domElement;
+    if (!src || !src.width) return null;
+    frame(0, time, drawCostS > 0 ? drawCostS : undefined);
+    if (!picCv) picCv = document.createElement('canvas');
+    picCv.width = PIC_W;
+    picCv.height = Math.max(1, Math.round((PIC_W * src.height) / src.width));
+    picCv.getContext('2d').drawImage(src, 0, 0, picCv.width, picCv.height);
+    return picCv.toDataURL('image/jpeg', PIC_Q);
+  } catch (e) {
+    return null;
+  }
+}
+// One saved week put back from the save and load screen, as Continue puts the newest back.
+async function loadSaved(text) {
+  if (!text) return openSaves(SAVESCREEN.mode, SAVE_WORDS.corrupt);
+  initAudio();
+  titleMenu([], false);
+  closePanel();
+  let ok = false;
+  await pausedWhile('loading a saved week', async () => {
+    await fade(true);
+    ok = loadWeek(text, undefined, true);
+  });
+  await fade(false);
+  if (!ok) return G.story.phase === 'title' ? showTitle() : undefined;
+  if (G.story.ended) showEnd();
+}
+let titleKey = null; // the key press during which the title last came up (see the title's key handler)
 function toTitle() {
   unlock();
   closePanel();
+  titleKey = ui.keyNow || null;
   G.story.phase = 'title';
   show('hud', false);
   show('touch', false);
@@ -970,6 +1123,10 @@ async function startNew() {
   snapCam();
   setPaused(false, 'the new game has started');
   saveNow(false);
+  autoT = 0;
+  deedSeen = deedMark();
+  deedDue = false;
+  firstSaveNotice(); // A6: the first save says once that the game saves itself
 }
 const CLOCKS = [];
 function addClock(name, x, y, z, ry, r) {
@@ -1010,12 +1167,29 @@ function clocksStep() {
   }
 }
 // The one watched thing in the game: the port coming nearer from the ferry's rail. It ends by itself, or at once on Escape.
-const SHOT = { on: false, t: 0, done: null };
+const SHOT = { on: false, t: 0, len: 0, done: null };
+// D35 (his decision; BLUEPRINT-12): a short opening on later new games. The first New game in this browser
+// watches the ferry come in for its whole length (game/tune/hour1.js ferryShotRealSeconds); any New game after it,
+// or one begun while a saved week exists, sees the same shot run in tech.short_opening_real_s. Escape still ends
+// either at once. The count of new games begun is the shell's own note in the browser's storage, beside the
+// settings: it is no part of a week or of its save.
+const STARTED_KEY = 'ledger.started';
+function laterNewGame() {
+  let n = 0;
+  try {
+    n = +localStorage.getItem(STARTED_KEY) || 0;
+    localStorage.setItem(STARTED_KEY, String(n + 1));
+  } catch (e) {
+    /* storage unavailable: every opening is the first */
+  }
+  return n > 0 || !!saveInfo;
+}
 function ferryShot() {
   return new Promise((res) => {
     SHOT.on = true;
     ui.shot = true;
     SHOT.t = 0;
+    SHOT.len = laterNewGame() ? num('tech.short_opening_real_s') : RULES.game.hour1.ferryShotRealSeconds;
     const skip = (e) => {
       if (e.code !== 'Escape' && e.code !== 'Enter' && e.code !== 'Space') return;
       e.stopImmediatePropagation();
@@ -1049,7 +1223,7 @@ function ferryShotStep(dt) {
   if (!SHOT.on) return;
   SHOT.t += dt;
   const T = RULES.game.hour1,
-    k = Math.min(1, SHOT.t / T.ferryShotRealSeconds),
+    k = Math.min(1, SHOT.t / SHOT.len),
     e = k * k * (3 - 2 * k);
   // from out on the water in to the landing, the gangway ahead
   // A4: the shot comes in over the map's harbour toward the landing (map frame; the camera's scene-local z is
@@ -1064,7 +1238,7 @@ function ferryShotStep(dt) {
     mz(-16),
     62,
   ];
-  if (SHOT.t >= T.ferryShotRealSeconds) SHOT.done();
+  if (SHOT.t >= SHOT.len) SHOT.done();
 }
 // Put a saved week back: the state, then the people rebuilt around their restored memories (each mind gets its
 // index again), then the room and the camera. Continue and the test hook both come through here.
@@ -1098,6 +1272,8 @@ function loadWeek(json, phase, ownSeed = false) {
   // something ran, a save taken later at the title held other counters, and another camera, than its twin's
   // (the counters found in attempt 1, slice 4; the view by the same probe once the counters were mended).
   const countersBack = () => {
+    deedSeen = deedMark(); // 7.8: the loaded week's deeds are in its save already
+    deedDue = false;
     // the use key's rest after a scene is counted from the seconds played, which a load sets back: a mark left
     // from before the load would stop the same key at the same moment after it (found by the walking probe)
     ui.sceneEndedAt = got.timers && Number.isFinite(got.timers.sceneEnded) ? got.timers.sceneEnded : null;
@@ -1106,6 +1282,7 @@ function loadWeek(json, phase, ownSeed = false) {
       restoreStoryTimers(got.timers.story);
       if (Number.isFinite(got.timers.slow)) slowT = got.timers.slow;
       if (Number.isFinite(got.timers.auto)) autoT = got.timers.auto;
+      deedDue = !!got.timers.deed; // 7.8: a deed whose save was still due when the week was saved (absent before A6: none)
       if (Number.isFinite(got.timers.unheld)) unheldPause = got.timers.unheld;
     }
   };
@@ -1260,7 +1437,15 @@ const screenOfMap = (mx, up, my) => {
   if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return null;
   return { x: +x.toFixed(3), y: +y.toFixed(3) };
 };
+// A6 (L5, R18; 9.13.3's experience pass): a cue is of this step's view. The camera's place and turn are set every
+// logic step (player.js stepCamera), but its matrix was brought up to date only when a frame was drawn, and on the
+// stepped clock frames are drawn by the machine's clock: a cue read between two frames saw the last step's turn,
+// one read just after a frame saw this step's. The S01 walk then steered a step differently now and then (8,950
+// steps to Mickey's door, or 8,960 on a busy machine: test/builder/a6_continue_probe.mjs), so the same seed and the
+// same keys did not always give the same walk. The cue now brings the matrix up to date itself.
+const viewNow = () => camera.updateMatrixWorld();
 function placesCue() {
+  viewNow();
   const t = G.tom,
     out = [];
   const put = (text, kind, x, y, up) => {
@@ -1306,12 +1491,33 @@ function freshTitle() {
 
 let slowT = 0,
   unheldPause = 0;
+// 7.8: what shows that a deed, a consequence or a job step has happened since the last look: the count of deeds
+// made (events.js), the Ledger's lines, the job in hand and its step, and the money moved (game/econ.js flows).
+const DEED_SAVE_GAP_S = num('tech.deed_save_gap_real_s');
+let deedSeen = '',
+  deedDue = false;
+function deedMark() {
+  const j = G.story.job,
+    x = G.x || {},
+    b = G.ledger && G.ledger.book,
+    e = x.econ;
+  return [G.nextE, b && b.entries ? b.entries.length : 0, j ? j.n + ':' + j.st : '', e && e.flows ? (e.old || 0) + e.flows.length : 0].join('|');
+}
 const UNHELD_PAUSE_FAULT_S = num('tech.unheld_pause_fault_real_s');
+// A6 (L5, R18; 8.11.3; AX-07 quitting saves): while the pause menu or one of its paper pages stands over the
+// game, nothing the save holds moves. The world was already stopped; the page's own timers (a subtitle's and a
+// bubble's time left, the goodbyes) and the camera's idle count ran on under the menu, so a week saved from the
+// pause menu was not the week as it stood at the pause: Continue then gave another next ten minutes than play
+// unbroken would have (found by test/builder/a6_continue_probe.mjs: the saved view's idle count was the pause's
+// length further on). A written line's box, a talk and the Ledger are not paper pages: their timers run as before.
+const NOT_PAPER = new Set(['dialog', 'talk', 'ledger']);
+const heldUnderPaper = () => G.story.phase === 'play' && G.paused && !!ui.modal && !NOT_PAPER.has(ui.modal) && !ui.inScene;
 function logic(dt) {
   const ph = G.story.phase;
+  const held = heldUnderPaper();
   ferryShotStep(dt);
   clocksStep();
-  tickTimers(dt); // fades and goodbyes: timed by the game's steps, so they end in a hidden tab and in a stepped test
+  if (!held) tickTimers(dt); // fades and goodbyes: timed by the game's steps, so they end in a hidden tab and in a stepped test
   lap(P_PAGE);
 
   if (ph === 'title') {
@@ -1374,16 +1580,25 @@ function logic(dt) {
     stepTraffic(dt);
     lap(P_TRAFFIC);
     autoT += dt;
-    if (autoT > 75 && !F.on) {
+    // 7.8: an autosave after every deed, consequence and job step, beside the timer (8.11.3). A deed marks the
+    // save due; it is made once DEED_SAVE_GAP_S of play have passed since the last autosave (a run of deeds is
+    // one save, and a crash loses at most the last deed: AX-07), and never in a fight.
+    const mark = deedMark();
+    if (mark !== deedSeen) {
+      deedSeen = mark;
+      deedDue = true;
+    }
+    if ((autoT > 75 || (deedDue && autoT >= DEED_SAVE_GAP_S)) && !F.on) {
       autoT = 0;
+      deedDue = false;
       saveNow(false);
       lap(P_SAVE);
     }
   } else lap(P_PAGE);
   // The camera's turn and place, once a logic step at the fixed step (8.11.2, L5): Frank's keys are read
   // against where it looks, so the same keys give the same walk at any frame rate. Paused or not, as the
-  // frame loop did before.
-  stepCamera(dt);
+  // frame loop did before. Under the pause menu and its pages it stands (see heldUnderPaper).
+  if (!held) stepCamera(dt);
   lap(P_CAMERA);
 }
 let lastBank = 0,

@@ -1541,6 +1541,78 @@
    "chosen": false
   },
   {
+   "key": "tech.first_save_notice_real_s",
+   "value": 6,
+   "unit": "s",
+   "group": "tech",
+   "src": "A6 Finish (the first save says once that the game saves itself); builder's first value",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "tech.deed_save_gap_real_s",
+   "value": 8,
+   "unit": "s",
+   "group": "tech",
+   "src": "7.8 (an autosave after every deed); AX-07 (a crash loses at most the last deed); builder's first value",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "tech.short_opening_real_s",
+   "value": 5,
+   "unit": "s",
+   "group": "tech",
+   "src": "D35 (a short opening on later new games); builder's first value",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "tech.save_picture_width_px",
+   "value": 192,
+   "unit": "px",
+   "group": "tech",
+   "src": "AX-07 (a slot's picture, reduced; ui-text save_slots.picture under 40 KB); builder's first value",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "tech.save_picture_quality",
+   "value": 0.6,
+   "unit": "share",
+   "group": "tech",
+   "src": "AX-07 (a slot's picture, JPEG); builder's first value",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "date.week_starts_year",
+   "value": 1990,
+   "unit": "year",
+   "group": "tech",
+   "src": "canon (Britain, 1990); ui-text save_slots.game_date_example",
+   "basis": "game",
+   "chosen": false
+  },
+  {
+   "key": "date.week_starts_month",
+   "value": 10,
+   "unit": "month",
+   "group": "tech",
+   "src": "ui-text save_slots.game_date_example (Mon 15 Oct)",
+   "basis": "game",
+   "chosen": false
+  },
+  {
+   "key": "date.week_starts_day",
+   "value": 15,
+   "unit": "day",
+   "group": "tech",
+   "src": "ui-text save_slots.game_date_example (Mon 15 Oct)",
+   "basis": "game",
+   "chosen": false
+  },
+  {
    "key": "tech.autosave_rotating",
    "value": 3,
    "unit": "count",
@@ -17530,6 +17602,34 @@
    "group": "code.mapstand",
    "src": "builder's first value (A5): where along its counter the first person stands, as the share of the counter's length from its middle (a quarter, so the bookkeeper stands at the counter's far end where the book is)",
    "basis": "none",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "audio.voices_clear_lift_db",
+   "value": 6,
+   "unit": "dB",
+   "group": "audio",
+   "src": "AX-04 (voices clear lifts voices over the street by 6 dB)",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "audio.slider_step",
+   "value": 5,
+   "unit": "",
+   "group": "audio",
+   "src": "AX-04 (five sliders, each 0 to 100); builder's first value: one press of an arrow key moves a slider by five",
+   "basis": "none",
+   "chosen": false
+  },
+  {
+   "key": "code.narrate.log_keeps",
+   "value": 500,
+   "unit": "",
+   "group": "code.narrate",
+   "src": "AX-09 (the menu walk's log of speech events); builder's first value: how many the page keeps",
+   "basis": "code",
    "chosen": false,
    "status": "working"
   }
