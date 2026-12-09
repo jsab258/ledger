@@ -13,8 +13,9 @@
 // measured here. Frozen with harness/: only a verifier amends it, with an audit line.
 // Amended 9 Dec 2026 by verifier hb-20261208-2343-verify for A4a's fixed cameras (audit line in build/DECISIONS.md):
 //   - view({eye, look, fovDeg}) draws the scene the game last handed its renderer from a fixed camera the harness
-//     places, in map.json's frame (x east, y north, z up, metres; to the world as the monitors read Frank: world
-//     x = map x, world y = map z, world z = map y); view(null) gives the game's own camera back. It changes no
+//     places, in map.json's frame (x east, y north, z up, metres; to the drawn world, right-handed with y up:
+//     world x = map x, world y = map z, world z = minus map y, so north is world -z and the map is not mirrored;
+//     amended 9 Dec 2026 by hb-20261209-0143-verify, B-070's flag); view(null) gives the game's own camera back. It changes no
 //     game state: it swaps only the camera handed to the attached renderer's render call.
 //   - drawn({outline, minTop, maxSpan, centreGrow}) reads the visible meshes of the world scene (skinned people left
 //     out): the share of a 1 m grid over the outline (map frame) covered by the world bounds of meshes whose top is
@@ -65,7 +66,7 @@
       if (st.view && camera && camera.isPerspectiveCamera && typeof camera.clone === 'function') {
         const v = st.view, c = camera.clone();
         c.fov = v.fovDeg; c.near = 0.1; c.far = Math.max(camera.far || 0, 2000);
-        c.position.set(v.eye[0], v.eye[2], v.eye[1]); c.up.set(0, 1, 0); c.lookAt(v.look[0], v.look[2], v.look[1]);
+        c.position.set(v.eye[0], v.eye[2], -v.eye[1]); c.up.set(0, 1, 0); c.lookAt(v.look[0], v.look[2], -v.look[1]);
         c.updateProjectionMatrix(); c.updateMatrixWorld(true);
         camera = c; arguments[1] = c;
       }
@@ -219,8 +220,8 @@
         for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], w[i]); hi[i] = Math.max(hi[i], w[i]); }
       }
       if (!lo.every(Number.isFinite) || !hi.every(Number.isFinite)) return;
-      // map frame: x = world x, y = world z, z = world y
-      out.push({ x0: lo[0], x1: hi[0], y0: lo[2], y1: hi[2], top: hi[1], span: Math.max(hi[0] - lo[0], hi[2] - lo[2]) });
+      // map frame: x = world x, y = minus world z, z = world y
+      out.push({ x0: lo[0], x1: hi[0], y0: -hi[2], y1: -lo[2], top: hi[1], span: Math.max(hi[0] - lo[0], hi[2] - lo[2]) });
     });
     return out;
   }
@@ -260,7 +261,7 @@
     scene.traverse((o) => {
       const id = o.userData && o.userData.ledgerDoor; if (!id || !shown(o)) return;
       const e = o.matrixWorld.elements;
-      list.push({ id: String(id).slice(0, 64), x: +e[12].toFixed(3), y: +e[14].toFixed(3), z: +e[13].toFixed(3) });
+      list.push({ id: String(id).slice(0, 64), x: +e[12].toFixed(3), y: +(-e[14]).toFixed(3), z: +e[13].toFixed(3) });
     });
     return { ok: true, doors: list.slice(0, 2000) };
   }
