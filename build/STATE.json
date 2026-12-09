@@ -298,11 +298,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 39.2,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 72.9,
    "need": 10,
    "builder": "fable",
    "red_commit": "c349ee82d1ba421850d18b9f97404c621a7d9ecb",
@@ -320,7 +320,7 @@
    },
    "flag_ruling": {
     "flag": "B-085",
-    "at": "2026-12-09T16:00:00+01:00",
+    "at": "2026-12-09T15:49:00+01:00",
     "by": "hb-20261209-1545-verify",
     "ruling": "oracle kept; freeze amended to test/drivers/S01/walk.mjs alone (guard reads file entries)"
    }
@@ -1846,6 +1846,53 @@
     "output": 14154
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1545-verify",
+   "role": "verify",
+   "step": "A5",
+   "start": "2026-12-09T15:45:00+01:00",
+   "end": "2026-12-09T15:51:00+01:00",
+   "minutes": 6.0,
+   "did": "ruled on A5's oracle flag B-085: oracles kept; the freeze amended, harness/readonly_guard.py reading a frozen-drivers entry that names a file as that file alone (selftest 15 of 15) and build/frozen-drivers.json listing test/drivers/S01/walk.mjs, so the new test/drivers/S01/to-sheila.mjs is the builder's; audit line in build/DECISIONS.md; stage-1-wip/A5 brought up to date (stage-1-build's DECISIONS lines first, B-082 to B-085 after), the read-only guard over it now clean; A5 status building",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 57,
+    "cache_read": 2128293,
+    "cache_write": 66334,
+    "output": 12239
+   },
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1644-build",
+   "role": "build",
+   "step": "A5",
+   "start": "2026-12-09T16:44:00+01:00",
+   "end": "2026-12-09T17:19:52+01:00",
+   "minutes": 35.9,
+   "did": "A5 slice 2 on the Flash builder (16:45 to 17:19, exit 0, 130 turns): status ready to verify. After the B-085 ruling the builder rebuilt and reports A5's O1 to O4 passing on both seeds, with --route pick and S, and its regressions green; it also gated the Front up Q prompt out of map rooms (B-086) and added AX-02's subtitle options (B-087). Ready-made start matched; preflight OK (oracles not run there: the runner needs a built game); read-only guard, hand-off check and commit guard clean over the pushed branch. The keeper's first run was stopped by the shell's 30-minute background limit at 17:16 and restarted at once; no checkpoint was lost.",
+   "model": "Claude Opus 5.5",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "attempt flash (this attempt began on Flash); the week's DeepSeek US$2.24 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T16:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)",
+   "checkpoint": "aa71c85d7",
+   "builder_tokens": {
+    "fresh_input": 130283,
+    "cache_read": 13142016,
+    "cache_write": 0,
+    "output": 61193
+   },
+   "builder_ms": 2003998,
+   "builder_dollars": 0.0957,
+   "price_window": "off-peak",
+   "session_tokens": {
+    "fresh_input": 64,
+    "cache_read": 2573143,
+    "cache_write": 66287,
+    "output": 10671
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2128,7 +2175,7 @@
    "why": "the builder's flags B-070, B-071, B-072: the opening's frame mirrored data/map.json; the landing stand stood inside quay_snooker's plot, the office stand in the back room against its note"
   },
   {
-   "at": "2026-12-09T16:00:00+01:00",
+   "at": "2026-12-09T15:49:00+01:00",
    "by": "hb-20261209-1545-verify",
    "what": "harness/readonly_guard.py: a frozen-drivers entry naming a file freezes that file alone; build/frozen-drivers.json lists test/drivers/S01/walk.mjs instead of the folder",
    "why": "flag B-085: A5's oracle asks for a new driver in test/drivers/S01/, which A4's folder freeze refused; A4's green verified walk.mjs only"
@@ -2170,7 +2217,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T14:13+01:00",
+   "at": "2026-12-09T16:13+01:00",
    "percent": 50
   }
  },
@@ -2206,10 +2253,23 @@
      "output": 111834
     },
     "dollars": 0.2313
+   },
+   {
+    "run": "hb-20261209-1644-build",
+    "step": "A5",
+    "at": "2026-12-09T16:45:45+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 130283,
+     "cache_read": 13142016,
+     "cache_write": 0,
+     "output": 61193
+    },
+    "dollars": 0.0957
    }
   ],
   "week_from": "2026-12-07T13:00:00+01:00",
-  "week_dollars": 1.2389,
+  "week_dollars": 1.3346,
   "skip_steps": [
    "C5",
    "C6",
