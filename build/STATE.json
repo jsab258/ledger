@@ -320,7 +320,7 @@
    },
    "flag_ruling": {
     "flag": "B-085",
-    "at": "2026-12-09T16:00:00+01:00",
+    "at": "2026-12-09T15:49:00+01:00",
     "by": "hb-20261209-1545-verify",
     "ruling": "oracle kept; freeze amended to test/drivers/S01/walk.mjs alone (guard reads file entries)"
    }
@@ -1846,6 +1846,23 @@
     "output": 14154
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1545-verify",
+   "role": "verify",
+   "step": "A5",
+   "start": "2026-12-09T15:45:00+01:00",
+   "end": "2026-12-09T15:51:00+01:00",
+   "minutes": 6.0,
+   "did": "ruled on A5's oracle flag B-085: oracles kept; the freeze amended, harness/readonly_guard.py reading a frozen-drivers entry that names a file as that file alone (selftest 15 of 15) and build/frozen-drivers.json listing test/drivers/S01/walk.mjs, so the new test/drivers/S01/to-sheila.mjs is the builder's; audit line in build/DECISIONS.md; stage-1-wip/A5 brought up to date (stage-1-build's DECISIONS lines first, B-082 to B-085 after), the read-only guard over it now clean; A5 status building",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 57,
+    "cache_read": 2128293,
+    "cache_write": 66334,
+    "output": 12239
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2128,7 +2145,7 @@
    "why": "the builder's flags B-070, B-071, B-072: the opening's frame mirrored data/map.json; the landing stand stood inside quay_snooker's plot, the office stand in the back room against its note"
   },
   {
-   "at": "2026-12-09T16:00:00+01:00",
+   "at": "2026-12-09T15:49:00+01:00",
    "by": "hb-20261209-1545-verify",
    "what": "harness/readonly_guard.py: a frozen-drivers entry naming a file freezes that file alone; build/frozen-drivers.json lists test/drivers/S01/walk.mjs instead of the folder",
    "why": "flag B-085: A5's oracle asks for a new driver in test/drivers/S01/, which A4's folder freeze refused; A4's green verified walk.mjs only"
