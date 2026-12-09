@@ -28,6 +28,7 @@ ROWS = [
  ('kit.zone.y0_m', -30, 'm', FIRST + ": the part of the map drawn so far", 'none'),
  ('kit.zone.y1_m', 82, 'm', FIRST + ": the part of the map drawn so far", 'none'),
  ('kit.old_town.offset_z_m', -3000, 'm', FIRST + ": where the prototype's town is kept, out of sight of the map's, until Frank's walk moves onto the map (B-069)", 'none'),
+ ('kit.streets', 'quay_street', '', "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01); the streets whose plots are drawn so far, a space between ids; the quay's apron plots (the landing, its shelter) come with them", 'real'),
  ('kit.interiors', 'qs_mickeys', '', "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids", 'real'),
 ]
 d = json.loads(P.read_text(encoding='utf8'))

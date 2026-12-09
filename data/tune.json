@@ -17137,6 +17137,16 @@
    "basis": "real",
    "chosen": false,
    "status": "working"
+  },
+  {
+   "key": "kit.streets",
+   "value": "quay_street",
+   "unit": "",
+   "group": "kit",
+   "src": "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01); the streets whose plots are drawn so far, a space between ids; the quay's apron plots (the landing, its shelter) come with them",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
   }
  ]
 }

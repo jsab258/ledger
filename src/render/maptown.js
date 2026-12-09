@@ -399,7 +399,11 @@ export function buildMapTown(scene, offset) {
     return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
   };
   const isRect = (p, b) => p.outline.length === 4 && p.outline.every((q) => (q[0] === b.x0 || q[0] === b.x1) && (q[1] === b.y0 || q[1] === b.y1));
-  const plots = MAP.plots.map((p) => Object.assign({}, p, { bb: bb(p) })).filter((p) => p.bb.x1 >= ZONE.x0 && p.bb.x0 <= ZONE.x1 && p.bb.y1 >= ZONE.y0 && p.bb.y0 <= ZONE.y1);
+  const streets = new Set(text('kit.streets').split(' '));
+  const inReach = MAP.plots.map((p) => Object.assign({}, p, { bb: bb(p) })).filter((p) => p.bb.x1 >= ZONE.x0 && p.bb.x0 <= ZONE.x1 && p.bb.y1 >= ZONE.y0 && p.bb.y0 <= ZONE.y1);
+  const first = inReach.filter((p) => streets.has(p.street) || p.on_quay_apron);
+  const touches = (a, b) => a.x0 <= b.x1 + 0.01 && a.x1 >= b.x0 - 0.01 && a.y0 <= b.y1 + 0.01 && a.y1 >= b.y0 - 0.01;
+  const plots = first.concat(inReach.filter((p) => !first.includes(p) && !p.building && first.some((q) => q.building && touches(p.bb, q.bb))));
   const kerbOf = (id) => (road(id) && road(id).kerb_upstand_m) || 0;
   function levelOf(p, y) {
     if (p.street === QS.id) return hill(y);
@@ -543,14 +547,27 @@ export function buildMapTown(scene, offset) {
   };
   const TOPS = new Set(['counter', 'desk', 'table', 'shelf', 'cabinet', 'furniture']);
   const FLATS = new Set(['noticeboard', 'board', 'photograph']);
-  function furnish(g, room, Lv, along) {
+  function furnish(g, room, Lv) {
     const by = new Map();
+    const fdoor = mapDoor.get(room.frame_door);
+    const along = Math.abs(bearing(fdoor ? fdoor.facing : 0)[0]) > 0.5; // w runs along the entry wall, d inward (rooms.json frame)
+    const col = (c) => by.get(c) || by.set(c, []).get(c);
     const rect = (o) => (along ? [o.d, o.w] : [o.w, o.d]);
     for (const o of room.objects || []) {
       const [sx, sy] = rect(o);
       if (FLATS.has(o.kind)) {
         const thin = Math.min(sx, sy) === sx;
         (by.get(o.kind === 'board' ? '#2f3b33' : '#a58a5c') || by.set(o.kind === 'board' ? '#2f3b33' : '#a58a5c', []).get(o.kind === 'board' ? '#2f3b33' : '#a58a5c')).push(box(thin ? 0.04 : sx, thin ? sy : 0.04, o.kind === 'photograph' ? 0.5 : 0.8, o.x, o.y, Lv + 1.25));
+        continue;
+      }
+      if (o.kind === 'bay') {
+        col('#c9c6b4').push(box(sx, 0.08, 0.012, o.x, o.y - sy / 2, Lv), box(sx, 0.08, 0.012, o.x, o.y + sy / 2, Lv), box(0.08, sy, 0.012, o.x - sx / 2, o.y, Lv), box(0.08, sy, 0.012, o.x + sx / 2, o.y, Lv));
+        continue;
+      }
+      if (o.kind === 'shed') {
+        put(g, [tbox(sx, sy, 1.9, o.x, o.y, Lv, 1.2)], M.planks, 'shed');
+        col('#2a2c2b').push(box(sx + 0.24, sy + 0.24, 0.07, o.x, o.y, Lv + 1.9));
+        col('#3b3327').push(box(Math.min(0.8, sx - 0.3), 0.03, 1.7, o.x, o.y - sy / 2 - 0.01, Lv));
         continue;
       }
       const look = LOOKS[o.kind];
@@ -588,57 +605,55 @@ export function buildMapTown(scene, offset) {
     })();
     put(g, [side(1), side(-1), back, fq(F.pier - t, ceil, -F.hw + (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(F.pier - t, ceil, F.hw - (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(2 * F.hw - 2 * F.pier, ceil - F.head, 0, (ceil + F.head) / 2, F.hd - t - 0.005)], M.plaster, 'linings');
     // partitions between its rooms, a doorway at each connection; glazed above the rail toward a back room
-    const edges = new Map();
-    for (const q of rooms) {
-      const b = bb(q);
-      for (const [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
-        if ((ax === bx2 && (ax <= x0 + 0.01 || ax >= x1 - 0.01)) || (ay === by2 && (ay <= y0 + 0.01 || ay >= y1 - 0.01))) continue;
-        const key = [ax, ay, bx2, by2].join();
-        const e = edges.get(key) || edges.set(key, { ax, ay, bx: bx2, by: by2, rooms: [] }).get(key);
-        e.rooms.push(q);
-      }
-    }
     const solid = [], rails = [], panes = [], leaves = [];
     const conns = rooms.flatMap((q) => (q.connections || []).map((c) => Object.assign({ from: q }, c)));
-    const front = rooms.find((q) => q.door === (doorsOf.get(p.id) || []).find((d) => d.kind === 'front')?.id && q.frame_door === q.door && q.category) || rooms[0];
-    for (const e of edges.values()) {
-      const vert = e.ax === e.bx, len = vert ? e.by - e.ay : e.bx - e.ax;
-      const other = rooms.find((q) => q !== front && bb(q)[vert ? 'x0' : 'y0'] === (vert ? e.ax : e.ay) && (vert ? bb(q).y0 <= e.ay + 0.01 && bb(q).y1 >= e.by - 0.01 : bb(q).x0 <= e.ax + 0.01 && bb(q).x1 >= e.bx - 0.01));
-      const glazed = e.rooms.includes(front) && other && other.room_kind === 'back_room';
-      const gaps = [];
-      const seen = new Set();
-      for (const c of conns) {
-        const on = vert ? Math.abs(c.x - e.ax) < 0.06 && c.y > e.ay && c.y < e.by : Math.abs(c.y - e.ay) < 0.06 && c.x > e.ax && c.x < e.bx;
-        if (!on || seen.has(c.door_id)) continue;
-        seen.add(c.door_id);
-        const s = (vert ? c.y - e.ay : c.x - e.ax) - doorW / 2;
-        gaps.push([s, s + doorW]);
-        const open = !c.locked && glazed;
-        const lx = vert ? e.ax + (open ? doorW / 2 : 0) : e.ax + s + (open ? 0 : doorW / 2), ly = vert ? e.ay + s + (open ? 0 : doorW / 2) : e.ay + (open ? doorW / 2 : 0);
-        leaves.push(box(vert !== open ? 0.045 : doorW, vert !== open ? doorW : 0.045, doorH, lx, ly, Lv));
+    const fid = ((doorsOf.get(p.id) || []).find((q) => q.kind === 'front') || {}).id;
+    const front = rooms.find((q) => q.door === fid && (q.connections || []).length > 1) || rooms[0];
+    const fb = bb(front), done = new Set();
+    for (const q of rooms) {
+      if (q === front) continue;
+      const b = bb(q);
+      for (const [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
+        const vert = ax === bx2, key = [ax, ay, bx2, by2].join();
+        if (done.has(key) || (vert ? ax <= x0 + 0.01 || ax >= x1 - 0.01 : ay <= y0 + 0.01 || ay >= y1 - 0.01)) continue;
+        done.add(key);
+        const onFront = vert ? Math.abs(ax - fb.x0) < 0.01 || Math.abs(ax - fb.x1) < 0.01 : Math.abs(ay - fb.y0) < 0.01 || Math.abs(ay - fb.y1) < 0.01;
+        const glazed = onFront && q.room_kind === 'back_room';
+        const into = vert ? Math.sign((b.x0 + b.x1) / 2 - ax) : Math.sign((b.y0 + b.y1) / 2 - ay);
+        const len = vert ? by2 - ay : bx2 - ax, gaps = [], seen = new Set();
+        for (const c of conns) {
+          const on = vert ? Math.abs(c.x - ax) < 0.06 && c.y > ay && c.y < by2 : Math.abs(c.y - ay) < 0.06 && c.x > ax && c.x < bx2;
+          if (!on || seen.has(c.door_id)) continue;
+          seen.add(c.door_id);
+          const s0 = (vert ? c.y - ay : c.x - ax) - doorW / 2;
+          gaps.push([s0, s0 + doorW]);
+          if (!c.locked && glazed) leaves.push(vert ? box(doorW, 0.045, doorH, ax + (into * doorW) / 2, ay + s0 + doorW, Lv) : box(0.045, doorW, doorH, ax + s0 + doorW, ay + (into * doorW) / 2, Lv));
+          else leaves.push(vert ? box(0.045, doorW, doorH, ax, ay + s0 + doorW / 2, Lv) : box(doorW, 0.045, doorH, ax + s0 + doorW / 2, ay, Lv));
+        }
+        gaps.sort((a2, c) => a2[0] - c[0]);
+        const piece = (a2, c, z0, z1, list, thick) => {
+          if (c - a2 < 0.02) return;
+          const mid = (a2 + c) / 2;
+          list.push(box(vert ? thick : c - a2, vert ? c - a2 : thick, z1 - z0, vert ? ax : ax + mid, vert ? ay + mid : ay, Lv + z0));
+        };
+        let s0 = 0;
+        for (const [a2, c] of [...gaps, [len, len]]) {
+          if (glazed) {
+            piece(s0, a2, 0, 1.0, rails, 0.1);
+            piece(s0, a2, 1.0, doorH, panes, 0.02);
+            const bars = Math.max(1, Math.round((a2 - s0) / 0.7));
+            for (let k = 0; k <= bars && a2 - s0 > 0.1; k++) piece(s0 + ((a2 - s0) * k) / bars - 0.025, s0 + ((a2 - s0) * k) / bars + 0.025, 1.0, doorH, rails, 0.07);
+          } else piece(s0, a2, 0, doorH, solid, 0.1);
+          s0 = c;
+        }
+        piece(0, len, doorH, ceil, glazed ? rails : solid, 0.1);
       }
-      gaps.sort((a, b) => a[0] - b[0]);
-      let s = 0;
-      const piece = (a, b, z0, z1, list, thick) => {
-        if (b - a < 0.02) return;
-        const m = (a + b) / 2;
-        list.push(box(vert ? thick : b - a, vert ? b - a : thick, z1 - z0, vert ? e.ax : e.ax + m, vert ? e.ay + m : e.ay, Lv + z0));
-      };
-      for (const [a, b] of [...gaps, [len, len]]) {
-        if (glazed) {
-          piece(s, a, 0, 1.0, rails, 0.1);
-          piece(s, a, 1.0, doorH, panes, 0.02);
-          for (let k = s; k <= a + 0.001; k += Math.max(0.3, (a - s) / Math.max(1, Math.round((a - s) / 0.7)))) piece(k - 0.025, k + 0.025, 1.0, doorH, rails, 0.07);
-        } else piece(s, a, 0, doorH, solid, 0.1);
-        s = b;
-      }
-      piece(0, len, doorH, ceil, glazed ? rails : solid, 0.1);
     }
     put(g, solid, M.plaster, 'partitions');
     put(g, rails, paint('#4d3a26'), 'screen');
     put(g, panes, M.glass, 'screen glass');
     put(g, leaves, paint('#4a3824'), 'inner doors');
-    for (const q of rooms) furnish(g, q, Lv, along);
+    for (const q of rooms) furnish(g, q, Lv);
     // the tubes over the room (rooms.json light: fluorescent tubes)
     const fr = bb(front);
     put(g, [box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.35, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08), box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.75, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08)], M.tube, 'tubes');
@@ -662,10 +677,10 @@ export function buildMapTown(scene, offset) {
       put(g, [geo], M.setts, 'yard ground');
       return;
     }
-    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, Lv + 0.1, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, -0.1, 2)], M.concrete, 'yard ground');
+    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, Lv + 0.1, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, -0.1, 2)], M.setts, 'yard ground');
     const ds = doorsOf.get(p.id) || [];
     const wallH = K('yard.wall_m'), gateW = K('yard.gate_m');
-    const bricks = [], fences = [];
+    const bricks = [], fences = [], copes = [];
     for (const [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
       const vert = ax === bx2, key = [ax, ay, bx2, by2].join();
       if (wallsDone.has(key)) continue;
@@ -678,18 +693,26 @@ export function buildMapTown(scene, offset) {
         if (c[0] - s > 0.05) {
           const m = (s + c[0]) / 2, h = vault ? vault.height_m : wallH;
           (vault ? fences : bricks).push(tbox(vert ? (vault ? 0.06 : 0.22) : c[0] - s, vert ? c[0] - s : vault ? 0.06 : 0.22, h, vert ? ax : ax + m, vert ? ay + m : ay, Lv));
+          if (!vault) copes.push(box(vert ? 0.3 : c[0] - s, vert ? c[0] - s : 0.3, 0.07, vert ? ax : ax + m, vert ? ay + m : ay, Lv + h));
         }
         s = c[1];
       }
     }
     put(g, bricks, M.brick.soot, 'yard walls');
+    put(g, copes, M.trim, 'yard copings');
     put(g, fences, M.planks, 'yard fence');
     for (const q of ds) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, K('yard.wall_m') - 0.1);
     for (const room of ROOMS.rooms.filter((q) => q.plot === p.id && Array.isArray(q.outline))) {
       if (room.height_m > 0) {
         const rb = bb(room);
         put(g, [tbox(rb.x1 - rb.x0, rb.y1 - rb.y0, room.height_m, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv)], M.brick.soot, 'outhouse ' + room.id);
-      } else furnish(g, room, Lv, true);
+        put(g, [box(rb.x1 - rb.x0 + 0.2, rb.y1 - rb.y0 + 0.2, 0.08, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv + room.height_m)], paint('#2f3336'), 'outhouse roof');
+        if (Array.isArray(room.entry_door_world)) {
+          const [ex, ey] = room.entry_door_world, cxr = (rb.x0 + rb.x1) / 2, cyr = (rb.y0 + rb.y1) / 2;
+          const out = Math.abs(ex - cxr) / (rb.x1 - rb.x0) > Math.abs(ey - cyr) / (rb.y1 - rb.y0) ? [Math.sign(ex - cxr), 0] : [0, Math.sign(ey - cyr)];
+          put(g, [quad(0.7, 1.85, ex + out[0] * 0.02, ey + out[1] * 0.02, Lv + 0.93, out[0], out[1])], texMat('doorplanks#3b3327', () => doorTex('planks', '#3b3327'), { side: THREE.DoubleSide }), 'outhouse door');
+        }
+      } else furnish(g, room, Lv);
     }
   }
   function landing(p) {
@@ -718,7 +741,15 @@ export function buildMapTown(scene, offset) {
     put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway');
     for (const q of doorsOf.get(p.id) || []) {
       const n = bearing(q.facing || 0);
-      const m = new THREE.Mesh(mergeGeometries([box(n[0] ? 0.06 : 1.4, n[0] ? 1.4 : 0.06, 1.15, n[0] ? 0 : -1.5 - 0.7 * 0, n[0] ? -1.5 : 0, 0).translate(n[0] ? 0 : -0.75, 0, n[0] ? -0.75 : 0), box(n[0] ? 0.06 : 1.4, n[0] ? 1.4 : 0.06, 1.15, 0, 0, 0).translate(n[0] ? 0 : 2.25, 0, n[0] ? 2.25 : 0), box(0.14, 0.14, 1.4, n[0] ? 0 : -1.55, n[0] ? -1.55 : 0, 0), box(0.14, 0.14, 1.4, n[0] ? 0 : 1.55, n[0] ? 1.55 : 0, 0)], false), M.iron);
+      // a pair of barred iron gates, hung on their posts and standing open onto the deck
+      const bars = [];
+      const part = (alongEdge, alongOut, h, e, o, z) => bars.push(n[0] ? box(alongOut, alongEdge, h, -n[0] * o, e, z) : box(alongEdge, alongOut, h, e, -n[1] * o, z));
+      for (const side of [-1, 1]) {
+        part(0.14, 0.14, 1.4, side * 1.55, 0, 0);
+        for (const z of [0.2, 1.05]) part(0.04, 1.4, 0.05, side * 1.55, 0.75, z);
+        for (let i = 0; i < 7; i++) part(0.03, 0.03, 0.9, side * 1.55, 0.15 + i * 0.2, 0.2);
+      }
+      const m = new THREE.Mesh(mergeGeometries(bars, false), M.iron);
       m.position.set(q.x, 0.02, q.y);
       m.name = 'door ' + q.id;
       m.userData.ledgerDoor = q.id;
@@ -764,13 +795,13 @@ export function buildMapTown(scene, offset) {
   for (const rk of MAP.cab_ranks) {
     const [[ax, ay], [bx2, by2]] = rk.pts;
     if (!inZone(ax, ay)) continue;
-    const half = K('rank.width_m') / 2, len = Math.hypot(bx2 - ax, by2 - ay), dx = (bx2 - ax) / len, dy = (by2 - ay) / len;
+    const half = K('rank.width_m') / 2 + 0.03, len = Math.hypot(bx2 - ax, by2 - ay), dx = (bx2 - ax) / len, dy = (by2 - ay) / len;
     const nu = Math.max(2, Math.round(len)), nv = 10, pos = [], uv = [], idx = [];
     for (let i = 0; i <= nu; i++)
       for (let j = 0; j <= nv; j++) {
         const x = ax + dx * len * (i / nu) - dy * half * (2 * (j / nv) - 1), y = ay + dy * len * (i / nu) + dx * half * (2 * (j / nv) - 1);
         pos.push([x, y, surface(x, y) + 0.015]);
-        uv.push([i / nu, j / nv]);
+        uv.push([1 - i / nu, 1 - j / nv]);
       }
     for (let i = 0; i < nu; i++)
       for (let j = 0; j < nv; j++) {

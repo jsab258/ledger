@@ -1,5 +1,5 @@
 // Puts the simulation on screen: one figure per person, Tom's two coats, the cabs, ground markers, speech bubbles.
-import { THREE } from './core.js';
+import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
 import { setBlobs } from './effects.js';
@@ -356,7 +356,7 @@ export function setMarker(x, z) {
 // Project a world point to screen for bubbles and name tags.
 const v = new THREE.Vector3();
 export function toScreen(x, y, z, camera) {
-  v.set(x, y, z).project(camera);
+  v.set(x + OLD.x, y + OLD.y, z + OLD.z).project(camera); // the prototype's frame to the world (core.js OLD)
   if (v.z > 1) return null;
   return [(v.x * 0.5 + 0.5) * window.innerWidth, (-v.y * 0.5 + 0.5) * window.innerHeight, v.z];
 }
