@@ -1,0 +1,49 @@
+# AUDIT-1-DEEP-gates: gates and hidden checks (audit part 1, job Q, area 2)
+
+Written 9 December 2026 by the second account's audit session (ACCT2-AUDIT-1, job Q), branch pc2/audit-1. The area as AUDIT-1-MAP.md section 4 sets it. The question: for gates 1 to 5 and the finish run, is the checking material (twins, drivers, leak scan, catch-rate floor) ready before each gate opens, written by whom, and blind? Facts with their files; recommendations only as the kind of job that would close a gap; sizes and dates marked ESTIMATE are this audit's.
+
+Read whole: production/lane/checkers/HIDDEN-CHECKS-SPEC.md (lane-2026-11 11df33849); BUILD-METHOD.md 4.4 and 4.5; stage-1-build a7cfc5377's build/briefs/gate.md. Read in part: tools/lane/checkers/hidden.py (its verdict) and tools/lane/build/leak_scan.py (its head) on stage-1-build; HEARTBEAT-PROMPT-STAGE1.md (by search); STATE.json (gates, harness_due); ADVISOR-COMMITMENTS.md (7 Dec 15:00, 8 Dec 12:55, 9 Dec 08:56); DECISIONS.md (7 Dec 15:15, 18:20, 20:05); GUARDS.md D7, D9, D10; FINISH-1.md sections 1, 5 and 6; COVERAGE-1.csv (lab drill rows counted). Not read: the private repository jsab258/ledger-checks (this session did not open it); CHECKERS-PROVEN.md beyond what BUILD-METHOD quotes.
+
+## Shortfalls first
+
+1. Whether the hourly task's environment can attach ledger-checks today is not recorded anywhere this session could read; finding 1 rests on the last record of that environment.
+2. Gate dates are ESTIMATES from FABLE-PLAN-1.md's rate (26 steps by 31 December).
+
+## The gates as planned
+
+Gates fall after B9 (labs), C16 (S05), C26 (S08), C34 (N06) and D3, the finish run (BUILD-METHOD 4.5; STATE.json gates 1 to 5, all "not yet"). Each: the full New-Game chain replay twice; the twins from ledger-checks after their drivers' sanity check; the mock-bot conformance test; the leak scan; 5 to 8 keyframes per story or lab (BUILD-METHOD 4.5; gate.md). Only the gate checker attaches ledger-checks, by add_repo, read access (gate.md, "Your copies"). Twins missing when a gate opens: it runs the rest, waits, and after 24 hours writes the twins itself from the story prose (option 2), committing only the redacted record and fingerprints (BUILD-METHOD 4.4, 4.5; gate.md step 2). Gate 1 (B9, step 21 of 60) falls about 20 to 31 December (ESTIMATE) and runs inside the 24-hour wait for his lab notes (BUILD-METHOD 4.5).
+
+## Findings, ranked by when they would hold the work up and how big they are
+
+1. The gate checker may no longer be able to reach ledger-checks. Size: small to check, possibly his hands to mend. When: gate 1, about late December (ESTIMATE).
+   - Evidence: gate.md: "The hidden checks: only this role attaches them, for this session only: add_repo for owner jsab258, repo ledger-checks, read access". HEARTBEAT-PROMPT-STAGE1.md line 5: "if an add_repo tool is present, call it ..., else go on". The hourly build moved on 9 Dec to the DeepSeek runner, trig_01Ghdtqmmc6GXxG5stG5HNGE, with Repository jsab258/ledger set by him (ADVISOR-COMMITMENTS.md 9 Dec 08:56). The last check of that runner found "the repository is not among the runner's sources and it has no add_repo" (ADVISOR-COMMITMENTS.md 8 Dec 12:55, RUNNER-CHECK-1). No later record says ledger-checks was added to that environment or that add_repo is now present.
+   - Effect if it cannot: every gate waits 24 hours, then falls to option 2 (twins written in the gate session from prose, not fingerprinted by the advisor's manifest), and leak_scan.py cannot run its --checks pass ("with --checks (a clone of ledger-checks, in checker sessions only)", leak_scan.py's head). Gates 1 to 4 would each add a day of waiting and the twins' writing to gate sessions.
+   - Kind of job: tooling (a one-firing check on the runner that it can attach and read ledger-checks, before B9), and, if it cannot, his hands to add the repository to that environment's sources.
+
+2. Gate 1's twins have no brief, no date, and the records disagree on who writes them. Size: medium. When: before gate 1 opens.
+   - Evidence of the change: "the hidden twins for gates 1 and 2 move from account 2 to fresh main-account helpers (blind, and no ferrying; his word of 7 Dec 13:52). Cost counts against the build's share" (ADVISOR-COMMITMENTS.md 7 Dec 15:00). Evidence of the old text still standing: BUILD-METHOD.md section 1 point 6 ("written in chat on his second Claude account"), 4.4 ("written gate by gate in chat on his second Claude account") and section 7 point 1. RUNWAY.md's gate 1 row: owed, advisor then him, no date. No job file for twins in production/lane/advisor/jobs/ (listing searched for twin, gate and check).
+   - What they must cover: gate 1 has no story yet (S01 is whole at C4, FINISH-1.md item 1), so its twins are the labs': 29 lab drills (COVERAGE-1.csv rows of kind "lab drill"), each with twins "another seed, pad for keys, Reset mid-drill" (FINISH-1.md section 5), with their own cue-based drivers written from the frozen door contract and the labs' specifications, never from the build (BUILD-METHOD 4.4). The advisor runs hidden.py manifest as he commits them (BUILD-METHOD 4.4).
+   - Blindness: DECISIONS.md 7 Dec 15:15 found that helpers inside the advisor's session carry the LEDGER CLAUDE.md or memory, and used headless sessions in an empty folder for blind readers. For twins the binding rule is "never from the build" (BUILD-METHOD 4.4), which a helper able to fetch stage-1-build could break unless its brief and tools bar it.
+   - Kind of job: writing (a twins brief: inputs limited to harness/door-contract.schema.json, the lab specifications and drills, no access to stage-1-build's src/ or test/; output 29 drills' twins with drivers and a canary per file, as HIDDEN-CHECKS-SPEC point 3 asks), then the commit and manifest by the advisor. BUILD-METHOD 4.4 and section 7 brought to the 7 Dec change (writing, small).
+
+3. The checkers' catch rate is not re-proven before gate 1, and no list carries it. Size: medium. When: before gate 1 (the guard's own date).
+   - Evidence: "On 14 fresh planted faults, all the checkers together caught 4 for certain (29%)" (BUILD-METHOD section 1 point 1). GUARDS.md D7: "To add: a planted-fault round on the phase 0 harness, catch-rate floor for an automatic go", owner cloud, state partial, date gate 1. PREMORTEM-2026-12-07.md way 7: "Checkers catch a third ... not re-proven since 23 Nov". The calibration of 7 Dec tested model checkers reading commit diffs (five fakes caught by verifier and reviewer; DECISIONS.md 7 Dec 20:05), not the gate's play checks finding planted faults in a running build. RUNWAY.md has no row.
+   - Kind of job: data (a planted-fault round run through the stage 1 harness on a trial branch, the planted lists kept out of the builder's tree as leak_scan.py requires), and a decision of the advisor on the floor.
+
+4. The hidden-checks spec the gate brief draws on was written for the one-shot and keeps its half-pass verdict. Size: small. When: the finish run (if the verdict tool is used there).
+   - Evidence: HIDDEN-CHECKS-SPEC.md (23 Nov) describes "the 41 play stories as prose in the giant prompt", a run "at hour 48", and step 6: "go when at least half of the first-week checks really work". tools/lane/checkers/hidden.py on stage-1-build: `def verdict(results, need=0.5)`, last changed 23 Nov (2b38104db). FINISH-1.md item 1: "Every hidden twin passes on both runs". BUILD-METHOD 4.5 runs gates by "HIDDEN-CHECKS-SPEC steps 1 to 6"; gate.md says "Drawn from ... HIDDEN-CHECKS-SPEC steps 1 to 6; where they say more, they win" and its own steps use redact, not verdict.
+   - Effect: none at gates 1 to 4 as gate.md is written; at the finish run a checker following the spec's step 6 or hidden.py's default would apply a half-pass rule against FINISH-1's all-pass rule.
+   - Kind of job: writing (the spec's verdict line brought to FINISH-1) and tooling (hidden.py's default, or a finish-run call with --need 1.0), under the lease since tools/lane/checkers/ is guarded (BUILD-METHOD 4.4).
+
+5. The mock-bot conformance test is due before B9 and not yet built. Size: small. When: gate 1.
+   - Evidence: STATE.json harness_due: "mock-bot conformance test", before B9, status none. It checks drift between the door contract and the PC's bots (BUILD-METHOD 4.8), which do not exist yet (AUDIT-1-DEEP-finish-line.md finding 1). On a list with a step; recorded so part 2 need not re-check it.
+
+6. Perturbations H and N (another hour, night) for stories' second routes and twins are due before C5 and not yet built. Size: small. When: C5 (step 8 of 60, close).
+   - Evidence: STATE.json harness_due: "perturbations H and N ... in harness/perturb.mjs beside P, S and R", before C5, status none; the perturbations piece done 9 Dec 07:53 built P, S, R and refused H and N by name. On a list with a step.
+
+7. The gates' own cost is unmeasured and outside the shares. Size: data. When: gate 1 measures it.
+   - Evidence: "Gates sit outside the 100 shares" (BUILD-METHOD 4.5); a gate may take up to eight gate sessions (gate.md); the overhead multiplier m is a prior of 1.6 "until gate 1 measures it" (BUILD-METHOD 4.7). Five gates and the finish run's model-played checks (AUDIT-1-DEEP-finish-line.md finding 2) are inside or beyond m. Planned to be measured; recorded for the whole-path forecast (AUDIT-1-MAP.md section 4, area 4).
+
+## What this means for the question
+
+Not ready, and not yet owned in a dated job: gate 1's twins (finding 2) and the catch-rate round (finding 3). Possibly broken by the move of 9 December: the gate checker's route to ledger-checks (finding 1), which would turn every gate into a 24-hour wait and option 2. On lists with steps: the mock-bot conformance test and perturbations H and N. The finish run's verdict rule needs one line brought to FINISH-1 (finding 4).
