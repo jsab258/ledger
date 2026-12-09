@@ -221,7 +221,7 @@
       }
       if (!lo.every(Number.isFinite) || !hi.every(Number.isFinite)) return;
       // map frame: x = world x, y = minus world z, z = world y
-      out.push({ x0: lo[0], x1: hi[0], y0: -hi[2], y1: -lo[2], top: hi[1], span: Math.max(hi[0] - lo[0], hi[2] - lo[2]) });
+      out.push({ x0: lo[0], x1: hi[0], y0: -hi[2], y1: -lo[2], z0: lo[1], top: hi[1], span: Math.max(hi[0] - lo[0], hi[2] - lo[2]) });
     });
     return out;
   }
@@ -368,6 +368,27 @@
     const n = s.ledgerSound || (s.buffer && s.buffer.ledgerSound) || (s.mediaElement && s.mediaElement.dataset && s.mediaElement.dataset.ledgerSound) || 'unnamed';
     return String(n).toLowerCase().replace(/[^a-z0-9_.-]/g, '_').slice(0, 80) || 'unnamed';
   };
+  // ---------- the game's own camera and the solid meshes (A4: the camera never enters a wall, body or car) ----------
+  // camera(): where the world scene was last drawn from, in map frame (x east, y north, z up), with the frame it was
+  // drawn in; null before any world drawing. A fixed view(spec) camera is the harness's, never reported here.
+  function camera() {
+    const scene = worldScene();
+    if (!scene) return { ok: false, error: 'no scene drawn through an attached renderer' };
+    const r = st.renders.get(scene);
+    const c = r && r.camera;
+    if (!c || !c.isPerspectiveCamera) return { ok: false, error: 'no perspective camera drew the world' };
+    if (st.view) return { ok: false, error: 'a fixed harness view is in place (view(null) first)' };
+    c.updateMatrixWorld(true);
+    const e = c.matrixWorld.elements;
+    return { ok: true, x: +e[12].toFixed(3), y: +(-e[14]).toFixed(3), z: +e[13].toFixed(3), frame: r.frame, fovDeg: c.fov };
+  }
+  // boxes(): the world boxes of the shown, unskinned meshes (as drawn() counts them), map frame, at most 20,000.
+  function boxes() {
+    const b = meshBoxes();
+    if (!b) return { ok: false, error: 'no scene drawn through an attached renderer', boxes: [] };
+    return { ok: true, boxes: b.slice(0, 20000).map((m) => ({ x0: +m.x0.toFixed(3), x1: +m.x1.toFixed(3), y0: +m.y0.toFixed(3), y1: +m.y1.toFixed(3), z0: +m.z0.toFixed(3), top: +m.top.toFixed(3), span: +m.span.toFixed(3) })) };
+  }
+
   function mix() {
     const sounds = [];
     for (const [s, h] of heard) sounds.push({ name: soundName(s), levelDb: +Math.max(-120, Math.min(20, h.levelDb)).toFixed(1), heardMs: Math.round(h.heardMs) });
@@ -375,6 +396,6 @@
   }
 
   Object.defineProperty(window, '__ledgerReads', {
-    value: Object.freeze({ attach, screen, mix, view, drawn, doors, config: Object.freeze({ ...CONFIG }) }), writable: false, configurable: false,
+    value: Object.freeze({ attach, screen, mix, view, drawn, doors, camera, boxes, config: Object.freeze({ ...CONFIG }) }), writable: false, configurable: false,
   });
 })();

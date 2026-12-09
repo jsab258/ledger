@@ -1,0 +1,3942 @@
+{
+ "file": "test/oracles/A4/buildings.json",
+ "made": "2026-12-09, verifier hb-20261209-0744-verify (opening A4), copied once from data/map.json plots (building true) at stage-1-build 3ddc0afb; the oracles never read data/ at run time (BUILD-METHOD 4.4)",
+ "what": "Every building plot's outline in map.json's frame (metres, origin the ferry landing, x east, y north) and the rooms of it from harness/whitelist.json, so A4-O2 can tell a walk along the street from a walk through a wall.",
+ "buildings": [
+  {
+   "id": "qs_mickeys",
+   "outline": [
+    [
+     125.125,
+     7.5
+    ],
+    [
+     133.125,
+     7.5
+    ],
+    [
+     133.125,
+     13.5
+    ],
+    [
+     125.125,
+     13.5
+    ]
+   ],
+   "rooms": [
+    "mickeys_office",
+    "mickeys_back_room",
+    "mickeys_inner_office",
+    "mickeys_stair_hall",
+    "flat_kitchen",
+    "flat_living",
+    "flat_bedroom"
+   ],
+   "src": "data/map.json plots qs_mickeys"
+  },
+  {
+   "id": "qs_laveracks",
+   "outline": [
+    [
+     125.125,
+     13.5
+    ],
+    [
+     133.125,
+     13.5
+    ],
+    [
+     133.125,
+     19.5
+    ],
+    [
+     125.125,
+     19.5
+    ]
+   ],
+   "rooms": [
+    "laveracks_front",
+    "laveracks_back"
+   ],
+   "src": "data/map.json plots qs_laveracks"
+  },
+  {
+   "id": "qs_ritas",
+   "outline": [
+    [
+     125.125,
+     19.5
+    ],
+    [
+     133.125,
+     19.5
+    ],
+    [
+     133.125,
+     25.5
+    ],
+    [
+     125.125,
+     25.5
+    ]
+   ],
+   "rooms": [
+    "ritas_shop",
+    "ritas_back_room"
+   ],
+   "src": "data/map.json plots qs_ritas"
+  },
+  {
+   "id": "qs_empty_unit",
+   "outline": [
+    [
+     125.125,
+     25.5
+    ],
+    [
+     133.125,
+     25.5
+    ],
+    [
+     133.125,
+     31.5
+    ],
+    [
+     125.125,
+     31.5
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots qs_empty_unit"
+  },
+  {
+   "id": "qs_launderette",
+   "outline": [
+    [
+     125.125,
+     31.5
+    ],
+    [
+     133.125,
+     31.5
+    ],
+    [
+     133.125,
+     37.5
+    ],
+    [
+     125.125,
+     37.5
+    ]
+   ],
+   "rooms": [
+    "launderette_front",
+    "launderette_back"
+   ],
+   "src": "data/map.json plots qs_launderette"
+  },
+  {
+   "id": "qs_grocer",
+   "outline": [
+    [
+     125.125,
+     37.5
+    ],
+    [
+     133.125,
+     37.5
+    ],
+    [
+     133.125,
+     43.5
+    ],
+    [
+     125.125,
+     43.5
+    ]
+   ],
+   "rooms": [
+    "grocer_front",
+    "grocer_back"
+   ],
+   "src": "data/map.json plots qs_grocer"
+  },
+  {
+   "id": "qs_chandler",
+   "outline": [
+    [
+     125.125,
+     44.5
+    ],
+    [
+     133.125,
+     44.5
+    ],
+    [
+     133.125,
+     50.5
+    ],
+    [
+     125.125,
+     50.5
+    ]
+   ],
+   "rooms": [
+    "chandlery"
+   ],
+   "src": "data/map.json plots qs_chandler"
+  },
+  {
+   "id": "qs_ada",
+   "outline": [
+    [
+     106.875,
+     7.5
+    ],
+    [
+     114.875,
+     7.5
+    ],
+    [
+     114.875,
+     13.5
+    ],
+    [
+     106.875,
+     13.5
+    ]
+   ],
+   "rooms": [
+    "ada_front_room",
+    "ada_kitchen"
+   ],
+   "src": "data/map.json plots qs_ada"
+  },
+  {
+   "id": "qs_cottage_4",
+   "outline": [
+    [
+     106.875,
+     13.5
+    ],
+    [
+     114.875,
+     13.5
+    ],
+    [
+     114.875,
+     19.5
+    ],
+    [
+     106.875,
+     19.5
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots qs_cottage_4"
+  },
+  {
+   "id": "qs_cottage_6",
+   "outline": [
+    [
+     106.875,
+     19.5
+    ],
+    [
+     114.875,
+     19.5
+    ],
+    [
+     114.875,
+     25.5
+    ],
+    [
+     106.875,
+     25.5
+    ]
+   ],
+   "rooms": [
+    "home_qs_cottage_6"
+   ],
+   "src": "data/map.json plots qs_cottage_6"
+  },
+  {
+   "id": "qs_pearts",
+   "outline": [
+    [
+     106.875,
+     28.5
+    ],
+    [
+     114.875,
+     28.5
+    ],
+    [
+     114.875,
+     34.5
+    ],
+    [
+     106.875,
+     34.5
+    ]
+   ],
+   "rooms": [
+    "newsagent_front",
+    "newsagent_back"
+   ],
+   "src": "data/map.json plots qs_pearts"
+  },
+  {
+   "id": "qs_ironmonger",
+   "outline": [
+    [
+     106.875,
+     34.5
+    ],
+    [
+     114.875,
+     34.5
+    ],
+    [
+     114.875,
+     40.5
+    ],
+    [
+     106.875,
+     40.5
+    ]
+   ],
+   "rooms": [
+    "ironmonger_front",
+    "ironmonger_back"
+   ],
+   "src": "data/map.json plots qs_ironmonger"
+  },
+  {
+   "id": "qs_copper_kettle",
+   "outline": [
+    [
+     106.875,
+     40.5
+    ],
+    [
+     114.875,
+     40.5
+    ],
+    [
+     114.875,
+     46.5
+    ],
+    [
+     106.875,
+     46.5
+    ]
+   ],
+   "rooms": [
+    "tea_room"
+   ],
+   "src": "data/map.json plots qs_copper_kettle"
+  },
+  {
+   "id": "qs_corner_store",
+   "outline": [
+    [
+     106.875,
+     47.0
+    ],
+    [
+     114.875,
+     47.0
+    ],
+    [
+     114.875,
+     55.5
+    ],
+    [
+     106.875,
+     55.5
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots qs_corner_store"
+  },
+  {
+   "id": "quay_smokehouse",
+   "outline": [
+    [
+     2,
+     6.625
+    ],
+    [
+     12,
+     6.625
+    ],
+    [
+     12,
+     22.625
+    ],
+    [
+     2,
+     22.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots quay_smokehouse"
+  },
+  {
+   "id": "quay_snooker",
+   "outline": [
+    [
+     13,
+     6.625
+    ],
+    [
+     33,
+     6.625
+    ],
+    [
+     33,
+     24.625
+    ],
+    [
+     13,
+     24.625
+    ]
+   ],
+   "rooms": [
+    "snooker_hall"
+   ],
+   "src": "data/map.json plots quay_snooker"
+  },
+  {
+   "id": "quay_regent",
+   "outline": [
+    [
+     34,
+     6.625
+    ],
+    [
+     44,
+     6.625
+    ],
+    [
+     44,
+     22.625
+    ],
+    [
+     34,
+     22.625
+    ]
+   ],
+   "rooms": [
+    "regent_hall",
+    "regent_room_2"
+   ],
+   "src": "data/map.json plots quay_regent"
+  },
+  {
+   "id": "quay_caff",
+   "outline": [
+    [
+     45,
+     6.625
+    ],
+    [
+     58.5,
+     6.625
+    ],
+    [
+     58.5,
+     22.625
+    ],
+    [
+     45,
+     22.625
+    ]
+   ],
+   "rooms": [
+    "caff",
+    "caff_back"
+   ],
+   "src": "data/map.json plots quay_caff"
+  },
+  {
+   "id": "quay_metcalfes",
+   "outline": [
+    [
+     162,
+     6.625
+    ],
+    [
+     172,
+     6.625
+    ],
+    [
+     172,
+     20.625
+    ],
+    [
+     162,
+     20.625
+    ]
+   ],
+   "rooms": [
+    "metcalfes_shop",
+    "metcalfes_back"
+   ],
+   "src": "data/map.json plots quay_metcalfes"
+  },
+  {
+   "id": "quay_secondhand",
+   "outline": [
+    [
+     174,
+     6.625
+    ],
+    [
+     186,
+     6.625
+    ],
+    [
+     186,
+     20.625
+    ],
+    [
+     174,
+     20.625
+    ]
+   ],
+   "rooms": [
+    "secondhand_shop",
+    "secondhand_store"
+   ],
+   "src": "data/map.json plots quay_secondhand"
+  },
+  {
+   "id": "quay_chandler_store",
+   "outline": [
+    [
+     190,
+     6.625
+    ],
+    [
+     208,
+     6.625
+    ],
+    [
+     208,
+     22.625
+    ],
+    [
+     190,
+     22.625
+    ]
+   ],
+   "rooms": [
+    "chandler_store"
+   ],
+   "src": "data/map.json plots quay_chandler_store"
+  },
+  {
+   "id": "quay_ships_stores",
+   "outline": [
+    [
+     232,
+     6.625
+    ],
+    [
+     241,
+     6.625
+    ],
+    [
+     241,
+     18.625
+    ],
+    [
+     232,
+     18.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots quay_ships_stores"
+  },
+  {
+   "id": "quay_net_store",
+   "outline": [
+    [
+     487,
+     6.625
+    ],
+    [
+     512,
+     6.625
+    ],
+    [
+     512,
+     19.125
+    ],
+    [
+     487,
+     19.125
+    ]
+   ],
+   "rooms": [
+    "widow_net_store",
+    "widow_dock_office"
+   ],
+   "src": "data/map.json plots quay_net_store"
+  },
+  {
+   "id": "quay_fish_merchants",
+   "outline": [
+    [
+     514,
+     6.625
+    ],
+    [
+     531,
+     6.625
+    ],
+    [
+     531,
+     18.125
+    ],
+    [
+     514,
+     18.125
+    ]
+   ],
+   "rooms": [
+    "fish_merchants_office"
+   ],
+   "src": "data/map.json plots quay_fish_merchants"
+  },
+  {
+   "id": "quay_boxing",
+   "outline": [
+    [
+     210,
+     10.025
+    ],
+    [
+     230,
+     10.025
+    ],
+    [
+     230,
+     30.025
+    ],
+    [
+     210,
+     30.025
+    ]
+   ],
+   "rooms": [
+    "boxing_hall"
+   ],
+   "src": "data/map.json plots quay_boxing"
+  },
+  {
+   "id": "dock_customs",
+   "outline": [
+    [
+     503,
+     22
+    ],
+    [
+     532.875,
+     22
+    ],
+    [
+     532.875,
+     48
+    ],
+    [
+     503,
+     48
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots dock_customs"
+  },
+  {
+   "id": "dock_bonded",
+   "outline": [
+    [
+     487,
+     22
+    ],
+    [
+     501,
+     22
+    ],
+    [
+     501,
+     48
+    ],
+    [
+     487,
+     48
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots dock_bonded"
+  },
+  {
+   "id": "dock_harbour_board",
+   "outline": [
+    [
+     503,
+     52
+    ],
+    [
+     532.875,
+     52
+    ],
+    [
+     532.875,
+     80
+    ],
+    [
+     503,
+     80
+    ]
+   ],
+   "rooms": [
+    "harbour_board_counter"
+   ],
+   "src": "data/map.json plots dock_harbour_board"
+  },
+  {
+   "id": "dock_gate",
+   "outline": [
+    [
+     547.125,
+     200
+    ],
+    [
+     555.125,
+     200
+    ],
+    [
+     555.125,
+     220
+    ],
+    [
+     547.125,
+     220
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots dock_gate"
+  },
+  {
+   "id": "dent_1",
+   "outline": [
+    [
+     485.625,
+     90
+    ],
+    [
+     532.875,
+     90
+    ],
+    [
+     532.875,
+     150
+    ],
+    [
+     485.625,
+     150
+    ]
+   ],
+   "rooms": [
+    "dent_warehouse_office"
+   ],
+   "src": "data/map.json plots dent_1"
+  },
+  {
+   "id": "dent_2",
+   "outline": [
+    [
+     485.625,
+     160
+    ],
+    [
+     532.875,
+     160
+    ],
+    [
+     532.875,
+     200
+    ],
+    [
+     485.625,
+     200
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots dent_2"
+  },
+  {
+   "id": "dent_3",
+   "outline": [
+    [
+     485.625,
+     230
+    ],
+    [
+     532.875,
+     230
+    ],
+    [
+     532.875,
+     300
+    ],
+    [
+     485.625,
+     300
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots dent_3"
+  },
+  {
+   "id": "dent_4",
+   "outline": [
+    [
+     485.625,
+     306
+    ],
+    [
+     532.875,
+     306
+    ],
+    [
+     532.875,
+     343.375
+    ],
+    [
+     485.625,
+     343.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots dent_4"
+  },
+  {
+   "id": "dock_gate_sheds",
+   "outline": [
+    [
+     503,
+     202
+    ],
+    [
+     532.875,
+     202
+    ],
+    [
+     532.875,
+     222
+    ],
+    [
+     503,
+     222
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots dock_gate_sheds"
+  },
+  {
+   "id": "cold_stores",
+   "outline": [
+    [
+     300,
+     356.625
+    ],
+    [
+     334,
+     356.625
+    ],
+    [
+     334,
+     372
+    ],
+    [
+     346,
+     372
+    ],
+    [
+     346,
+     356.625
+    ],
+    [
+     470,
+     356.625
+    ],
+    [
+     470,
+     392
+    ],
+    [
+     300,
+     392
+    ]
+   ],
+   "rooms": [
+    "cold_store_office"
+   ],
+   "src": "data/map.json plots cold_stores"
+  },
+  {
+   "id": "lot_hut",
+   "outline": [
+    [
+     192,
+     384
+    ],
+    [
+     200,
+     384
+    ],
+    [
+     200,
+     393
+    ],
+    [
+     192,
+     393
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots lot_hut"
+  },
+  {
+   "id": "cs_garage",
+   "outline": [
+    [
+     476,
+     356.625
+    ],
+    [
+     532.875,
+     356.625
+    ],
+    [
+     532.875,
+     392
+    ],
+    [
+     476,
+     392
+    ]
+   ],
+   "rooms": [
+    "garage_workshop",
+    "garage_office"
+   ],
+   "src": "data/map.json plots cs_garage"
+  },
+  {
+   "id": "cs_house_2",
+   "outline": [
+    [
+     208,
+     356.625
+    ],
+    [
+     217,
+     356.625
+    ],
+    [
+     217,
+     365.625
+    ],
+    [
+     208,
+     365.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_house_2"
+  },
+  {
+   "id": "cs_house_3",
+   "outline": [
+    [
+     219,
+     356.625
+    ],
+    [
+     228,
+     356.625
+    ],
+    [
+     228,
+     365.625
+    ],
+    [
+     219,
+     365.625
+    ]
+   ],
+   "rooms": [
+    "home_cs_house_3"
+   ],
+   "src": "data/map.json plots cs_house_3"
+  },
+  {
+   "id": "cs_house_4",
+   "outline": [
+    [
+     230,
+     356.625
+    ],
+    [
+     239,
+     356.625
+    ],
+    [
+     239,
+     365.625
+    ],
+    [
+     230,
+     365.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_house_4"
+  },
+  {
+   "id": "cs_house_5",
+   "outline": [
+    [
+     241,
+     356.625
+    ],
+    [
+     250,
+     356.625
+    ],
+    [
+     250,
+     365.625
+    ],
+    [
+     241,
+     365.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_house_5"
+  },
+  {
+   "id": "cs_house_6",
+   "outline": [
+    [
+     252,
+     356.625
+    ],
+    [
+     261,
+     356.625
+    ],
+    [
+     261,
+     365.625
+    ],
+    [
+     252,
+     365.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_house_6"
+  },
+  {
+   "id": "cs_house_7",
+   "outline": [
+    [
+     263,
+     356.625
+    ],
+    [
+     272,
+     356.625
+    ],
+    [
+     272,
+     365.625
+    ],
+    [
+     263,
+     365.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_house_7"
+  },
+  {
+   "id": "cs_house_8",
+   "outline": [
+    [
+     274,
+     356.625
+    ],
+    [
+     283,
+     356.625
+    ],
+    [
+     283,
+     365.625
+    ],
+    [
+     274,
+     365.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_house_8"
+  },
+  {
+   "id": "cs_house_9",
+   "outline": [
+    [
+     285,
+     356.625
+    ],
+    [
+     294,
+     356.625
+    ],
+    [
+     294,
+     365.625
+    ],
+    [
+     285,
+     365.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_house_9"
+  },
+  {
+   "id": "cs_agar",
+   "outline": [
+    [
+     268,
+     325
+    ],
+    [
+     290,
+     325
+    ],
+    [
+     290,
+     343.375
+    ],
+    [
+     268,
+     343.375
+    ]
+   ],
+   "rooms": [
+    "agar_front_office",
+    "agar_back_room"
+   ],
+   "src": "data/map.json plots cs_agar"
+  },
+  {
+   "id": "cs_workshop_1",
+   "outline": [
+    [
+     296,
+     322
+    ],
+    [
+     310,
+     322
+    ],
+    [
+     310,
+     343.375
+    ],
+    [
+     296,
+     343.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_workshop_1"
+  },
+  {
+   "id": "cs_workshop_2",
+   "outline": [
+    [
+     312,
+     322
+    ],
+    [
+     326,
+     322
+    ],
+    [
+     326,
+     343.375
+    ],
+    [
+     312,
+     343.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cs_workshop_2"
+  },
+  {
+   "id": "basin_wh_1",
+   "outline": [
+    [
+     240.324,
+     35.128
+    ],
+    [
+     235.782,
+     74.87
+    ],
+    [
+     213.924,
+     72.372
+    ],
+    [
+     218.466,
+     32.63
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots basin_wh_1"
+  },
+  {
+   "id": "basin_wh_2",
+   "outline": [
+    [
+     235.101,
+     80.831
+    ],
+    [
+     230.559,
+     120.572
+    ],
+    [
+     208.701,
+     118.074
+    ],
+    [
+     213.243,
+     78.333
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots basin_wh_2"
+  },
+  {
+   "id": "basin_wh_3",
+   "outline": [
+    [
+     230.105,
+     124.546
+    ],
+    [
+     227.72,
+     145.411
+    ],
+    [
+     205.862,
+     142.913
+    ],
+    [
+     208.247,
+     122.048
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots basin_wh_3"
+  },
+  {
+   "id": "basin_wh_4",
+   "outline": [
+    [
+     226.812,
+     153.359
+    ],
+    [
+     222.156,
+     194.094
+    ],
+    [
+     200.299,
+     191.596
+    ],
+    [
+     204.954,
+     150.861
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots basin_wh_4"
+  },
+  {
+   "id": "basin_wh_5",
+   "outline": [
+    [
+     221.475,
+     200.055
+    ],
+    [
+     216.479,
+     243.77
+    ],
+    [
+     194.621,
+     241.272
+    ],
+    [
+     199.617,
+     197.557
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots basin_wh_5"
+  },
+  {
+   "id": "iveson_hut",
+   "outline": [
+    [
+     236.975,
+     301.651
+    ],
+    [
+     244.975,
+     301.651
+    ],
+    [
+     244.975,
+     307.651
+    ],
+    [
+     236.975,
+     307.651
+    ]
+   ],
+   "rooms": [
+    "iveson_hut"
+   ],
+   "src": "data/map.json plots iveson_hut"
+  },
+  {
+   "id": "burned_warehouse",
+   "outline": [
+    [
+     300,
+     260.625
+    ],
+    [
+     360,
+     260.625
+    ],
+    [
+     360,
+     300
+    ],
+    [
+     300,
+     300
+    ]
+   ],
+   "rooms": [
+    "burned_warehouse_shell"
+   ],
+   "src": "data/map.json plots burned_warehouse"
+  },
+  {
+   "id": "bt_wh_3",
+   "outline": [
+    [
+     266,
+     260.625
+    ],
+    [
+     296,
+     260.625
+    ],
+    [
+     296,
+     300
+    ],
+    [
+     266,
+     300
+    ]
+   ],
+   "rooms": [
+    "net_loft"
+   ],
+   "src": "data/map.json plots bt_wh_3"
+  },
+  {
+   "id": "bt_wh_7",
+   "outline": [
+    [
+     366,
+     260.625
+    ],
+    [
+     410,
+     260.625
+    ],
+    [
+     410,
+     300
+    ],
+    [
+     366,
+     300
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots bt_wh_7"
+  },
+  {
+   "id": "bt_wh_9",
+   "outline": [
+    [
+     416,
+     260.625
+    ],
+    [
+     470,
+     260.625
+    ],
+    [
+     470,
+     300
+    ],
+    [
+     416,
+     300
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots bt_wh_9"
+  },
+  {
+   "id": "nr_2",
+   "outline": [
+    [
+     144.375,
+     84
+    ],
+    [
+     153.375,
+     84
+    ],
+    [
+     153.375,
+     90
+    ],
+    [
+     144.375,
+     90
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_2"
+  },
+  {
+   "id": "nr_4",
+   "outline": [
+    [
+     144.375,
+     90.0
+    ],
+    [
+     153.375,
+     90.0
+    ],
+    [
+     153.375,
+     96.0
+    ],
+    [
+     144.375,
+     96.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_4"
+  },
+  {
+   "id": "nr_6",
+   "outline": [
+    [
+     144.375,
+     96.0
+    ],
+    [
+     153.375,
+     96.0
+    ],
+    [
+     153.375,
+     102.0
+    ],
+    [
+     144.375,
+     102.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_6"
+  },
+  {
+   "id": "nr_8",
+   "outline": [
+    [
+     144.375,
+     102.0
+    ],
+    [
+     153.375,
+     102.0
+    ],
+    [
+     153.375,
+     108.0
+    ],
+    [
+     144.375,
+     108.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_8"
+  },
+  {
+   "id": "nr_10",
+   "outline": [
+    [
+     144.375,
+     108.0
+    ],
+    [
+     153.375,
+     108.0
+    ],
+    [
+     153.375,
+     114.0
+    ],
+    [
+     144.375,
+     114.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_10"
+  },
+  {
+   "id": "nr_12",
+   "outline": [
+    [
+     144.375,
+     114.0
+    ],
+    [
+     153.375,
+     114.0
+    ],
+    [
+     153.375,
+     120.0
+    ],
+    [
+     144.375,
+     120.0
+    ]
+   ],
+   "rooms": [
+    "home_nr_12"
+   ],
+   "src": "data/map.json plots nr_12"
+  },
+  {
+   "id": "nr_14",
+   "outline": [
+    [
+     144.375,
+     120.0
+    ],
+    [
+     153.375,
+     120.0
+    ],
+    [
+     153.375,
+     126.0
+    ],
+    [
+     144.375,
+     126.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_14"
+  },
+  {
+   "id": "nr_wayne",
+   "outline": [
+    [
+     143.375,
+     128
+    ],
+    [
+     153.375,
+     128
+    ],
+    [
+     153.375,
+     140
+    ],
+    [
+     143.375,
+     140
+    ]
+   ],
+   "rooms": [
+    "waynes_pawn",
+    "waynes_back_room"
+   ],
+   "src": "data/map.json plots nr_wayne"
+  },
+  {
+   "id": "nr_18",
+   "outline": [
+    [
+     144.375,
+     142
+    ],
+    [
+     153.375,
+     142
+    ],
+    [
+     153.375,
+     148
+    ],
+    [
+     144.375,
+     148
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_18"
+  },
+  {
+   "id": "nr_20",
+   "outline": [
+    [
+     144.375,
+     148.0
+    ],
+    [
+     153.375,
+     148.0
+    ],
+    [
+     153.375,
+     154.0
+    ],
+    [
+     144.375,
+     154.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_20"
+  },
+  {
+   "id": "nr_22",
+   "outline": [
+    [
+     144.375,
+     154.0
+    ],
+    [
+     153.375,
+     154.0
+    ],
+    [
+     153.375,
+     160.0
+    ],
+    [
+     144.375,
+     160.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_22"
+  },
+  {
+   "id": "nr_24",
+   "outline": [
+    [
+     144.375,
+     160.0
+    ],
+    [
+     153.375,
+     160.0
+    ],
+    [
+     153.375,
+     166.0
+    ],
+    [
+     144.375,
+     166.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_24"
+  },
+  {
+   "id": "nr_26",
+   "outline": [
+    [
+     144.375,
+     166.0
+    ],
+    [
+     153.375,
+     166.0
+    ],
+    [
+     153.375,
+     172.0
+    ],
+    [
+     144.375,
+     172.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_26"
+  },
+  {
+   "id": "nr_28",
+   "outline": [
+    [
+     144.375,
+     172.0
+    ],
+    [
+     153.375,
+     172.0
+    ],
+    [
+     153.375,
+     178.0
+    ],
+    [
+     144.375,
+     178.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_28"
+  },
+  {
+   "id": "nr_30",
+   "outline": [
+    [
+     144.375,
+     178.0
+    ],
+    [
+     153.375,
+     178.0
+    ],
+    [
+     153.375,
+     184.0
+    ],
+    [
+     144.375,
+     184.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_30"
+  },
+  {
+   "id": "nr_32",
+   "outline": [
+    [
+     144.375,
+     184.0
+    ],
+    [
+     153.375,
+     184.0
+    ],
+    [
+     153.375,
+     190.0
+    ],
+    [
+     144.375,
+     190.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_32"
+  },
+  {
+   "id": "nr_34",
+   "outline": [
+    [
+     144.375,
+     190.0
+    ],
+    [
+     153.375,
+     190.0
+    ],
+    [
+     153.375,
+     196.0
+    ],
+    [
+     144.375,
+     196.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_34"
+  },
+  {
+   "id": "nr_corner_shop",
+   "outline": [
+    [
+     143.375,
+     198
+    ],
+    [
+     153.375,
+     198
+    ],
+    [
+     153.375,
+     210
+    ],
+    [
+     143.375,
+     210
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_corner_shop"
+  },
+  {
+   "id": "nr_38",
+   "outline": [
+    [
+     144.375,
+     212
+    ],
+    [
+     153.375,
+     212
+    ],
+    [
+     153.375,
+     218
+    ],
+    [
+     144.375,
+     218
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_38"
+  },
+  {
+   "id": "nr_40",
+   "outline": [
+    [
+     144.375,
+     218.0
+    ],
+    [
+     153.375,
+     218.0
+    ],
+    [
+     153.375,
+     224.0
+    ],
+    [
+     144.375,
+     224.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_40"
+  },
+  {
+   "id": "nr_42",
+   "outline": [
+    [
+     144.375,
+     224.0
+    ],
+    [
+     153.375,
+     224.0
+    ],
+    [
+     153.375,
+     230.0
+    ],
+    [
+     144.375,
+     230.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_42"
+  },
+  {
+   "id": "nr_44",
+   "outline": [
+    [
+     144.375,
+     230.0
+    ],
+    [
+     153.375,
+     230.0
+    ],
+    [
+     153.375,
+     236.0
+    ],
+    [
+     144.375,
+     236.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_44"
+  },
+  {
+   "id": "nr_46",
+   "outline": [
+    [
+     144.375,
+     236.0
+    ],
+    [
+     153.375,
+     236.0
+    ],
+    [
+     153.375,
+     242.0
+    ],
+    [
+     144.375,
+     242.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_46"
+  },
+  {
+   "id": "nr_48",
+   "outline": [
+    [
+     144.375,
+     242.0
+    ],
+    [
+     153.375,
+     242.0
+    ],
+    [
+     153.375,
+     248.0
+    ],
+    [
+     144.375,
+     248.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_48"
+  },
+  {
+   "id": "nr_50",
+   "outline": [
+    [
+     144.375,
+     338
+    ],
+    [
+     153.375,
+     338
+    ],
+    [
+     153.375,
+     344
+    ],
+    [
+     144.375,
+     344
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_50"
+  },
+  {
+   "id": "nr_52",
+   "outline": [
+    [
+     144.375,
+     344.0
+    ],
+    [
+     153.375,
+     344.0
+    ],
+    [
+     153.375,
+     350.0
+    ],
+    [
+     144.375,
+     350.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_52"
+  },
+  {
+   "id": "nr_54",
+   "outline": [
+    [
+     144.375,
+     350.0
+    ],
+    [
+     153.375,
+     350.0
+    ],
+    [
+     153.375,
+     356.0
+    ],
+    [
+     144.375,
+     356.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_54"
+  },
+  {
+   "id": "nr_56",
+   "outline": [
+    [
+     144.375,
+     356.0
+    ],
+    [
+     153.375,
+     356.0
+    ],
+    [
+     153.375,
+     362.0
+    ],
+    [
+     144.375,
+     362.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_56"
+  },
+  {
+   "id": "nr_58",
+   "outline": [
+    [
+     144.375,
+     362.0
+    ],
+    [
+     153.375,
+     362.0
+    ],
+    [
+     153.375,
+     368.0
+    ],
+    [
+     144.375,
+     368.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_58"
+  },
+  {
+   "id": "nr_60",
+   "outline": [
+    [
+     144.375,
+     368.0
+    ],
+    [
+     153.375,
+     368.0
+    ],
+    [
+     153.375,
+     374.0
+    ],
+    [
+     144.375,
+     374.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_60"
+  },
+  {
+   "id": "nr_62",
+   "outline": [
+    [
+     144.375,
+     374.0
+    ],
+    [
+     153.375,
+     374.0
+    ],
+    [
+     153.375,
+     380.0
+    ],
+    [
+     144.375,
+     380.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_62"
+  },
+  {
+   "id": "nr_64",
+   "outline": [
+    [
+     144.375,
+     380.0
+    ],
+    [
+     153.375,
+     380.0
+    ],
+    [
+     153.375,
+     386.0
+    ],
+    [
+     144.375,
+     386.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_64"
+  },
+  {
+   "id": "nr_66",
+   "outline": [
+    [
+     144.375,
+     386.0
+    ],
+    [
+     153.375,
+     386.0
+    ],
+    [
+     153.375,
+     392.0
+    ],
+    [
+     144.375,
+     392.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_66"
+  },
+  {
+   "id": "nr_68",
+   "outline": [
+    [
+     144.375,
+     392.0
+    ],
+    [
+     153.375,
+     392.0
+    ],
+    [
+     153.375,
+     398.0
+    ],
+    [
+     144.375,
+     398.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_68"
+  },
+  {
+   "id": "nr_1",
+   "outline": [
+    [
+     166.625,
+     72
+    ],
+    [
+     175.625,
+     72
+    ],
+    [
+     175.625,
+     78
+    ],
+    [
+     166.625,
+     78
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_1"
+  },
+  {
+   "id": "nr_3",
+   "outline": [
+    [
+     166.625,
+     78.0
+    ],
+    [
+     175.625,
+     78.0
+    ],
+    [
+     175.625,
+     84.0
+    ],
+    [
+     166.625,
+     84.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_3"
+  },
+  {
+   "id": "nr_5",
+   "outline": [
+    [
+     166.625,
+     84.0
+    ],
+    [
+     175.625,
+     84.0
+    ],
+    [
+     175.625,
+     90.0
+    ],
+    [
+     166.625,
+     90.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_5"
+  },
+  {
+   "id": "nr_7",
+   "outline": [
+    [
+     166.625,
+     90.0
+    ],
+    [
+     175.625,
+     90.0
+    ],
+    [
+     175.625,
+     96.0
+    ],
+    [
+     166.625,
+     96.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_7"
+  },
+  {
+   "id": "nr_9",
+   "outline": [
+    [
+     166.625,
+     96.0
+    ],
+    [
+     175.625,
+     96.0
+    ],
+    [
+     175.625,
+     102.0
+    ],
+    [
+     166.625,
+     102.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_9"
+  },
+  {
+   "id": "nr_builders",
+   "outline": [
+    [
+     166.625,
+     104
+    ],
+    [
+     182.625,
+     104
+    ],
+    [
+     182.625,
+     146
+    ],
+    [
+     166.625,
+     146
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_builders"
+  },
+  {
+   "id": "nr_13",
+   "outline": [
+    [
+     166.625,
+     153
+    ],
+    [
+     175.625,
+     153
+    ],
+    [
+     175.625,
+     159
+    ],
+    [
+     166.625,
+     159
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_13"
+  },
+  {
+   "id": "nr_15",
+   "outline": [
+    [
+     166.625,
+     159.0
+    ],
+    [
+     175.625,
+     159.0
+    ],
+    [
+     175.625,
+     165.0
+    ],
+    [
+     166.625,
+     165.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_15"
+  },
+  {
+   "id": "nr_17",
+   "outline": [
+    [
+     166.625,
+     165.0
+    ],
+    [
+     175.625,
+     165.0
+    ],
+    [
+     175.625,
+     171.0
+    ],
+    [
+     166.625,
+     171.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_17"
+  },
+  {
+   "id": "nr_19",
+   "outline": [
+    [
+     166.625,
+     171.0
+    ],
+    [
+     175.625,
+     171.0
+    ],
+    [
+     175.625,
+     177.0
+    ],
+    [
+     166.625,
+     177.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_19"
+  },
+  {
+   "id": "nr_21",
+   "outline": [
+    [
+     166.625,
+     177.0
+    ],
+    [
+     175.625,
+     177.0
+    ],
+    [
+     175.625,
+     183.0
+    ],
+    [
+     166.625,
+     183.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_21"
+  },
+  {
+   "id": "nr_23",
+   "outline": [
+    [
+     166.625,
+     183.0
+    ],
+    [
+     175.625,
+     183.0
+    ],
+    [
+     175.625,
+     189.0
+    ],
+    [
+     166.625,
+     189.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_23"
+  },
+  {
+   "id": "nr_25",
+   "outline": [
+    [
+     166.625,
+     189.0
+    ],
+    [
+     175.625,
+     189.0
+    ],
+    [
+     175.625,
+     195.0
+    ],
+    [
+     166.625,
+     195.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_25"
+  },
+  {
+   "id": "nr_27",
+   "outline": [
+    [
+     166.625,
+     195.0
+    ],
+    [
+     175.625,
+     195.0
+    ],
+    [
+     175.625,
+     201.0
+    ],
+    [
+     166.625,
+     201.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_27"
+  },
+  {
+   "id": "nr_old_pub",
+   "outline": [
+    [
+     166.625,
+     204
+    ],
+    [
+     180.625,
+     204
+    ],
+    [
+     180.625,
+     222
+    ],
+    [
+     166.625,
+     222
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_old_pub"
+  },
+  {
+   "id": "nr_31",
+   "outline": [
+    [
+     166.625,
+     226
+    ],
+    [
+     175.625,
+     226
+    ],
+    [
+     175.625,
+     232
+    ],
+    [
+     166.625,
+     232
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_31"
+  },
+  {
+   "id": "nr_33",
+   "outline": [
+    [
+     166.625,
+     232.0
+    ],
+    [
+     175.625,
+     232.0
+    ],
+    [
+     175.625,
+     238.0
+    ],
+    [
+     166.625,
+     238.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_33"
+  },
+  {
+   "id": "nr_35",
+   "outline": [
+    [
+     166.625,
+     238.0
+    ],
+    [
+     175.625,
+     238.0
+    ],
+    [
+     175.625,
+     244.0
+    ],
+    [
+     166.625,
+     244.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_35"
+  },
+  {
+   "id": "nr_37",
+   "outline": [
+    [
+     166.625,
+     244.0
+    ],
+    [
+     175.625,
+     244.0
+    ],
+    [
+     175.625,
+     250.0
+    ],
+    [
+     166.625,
+     250.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_37"
+  },
+  {
+   "id": "nr_39",
+   "outline": [
+    [
+     166.625,
+     250.0
+    ],
+    [
+     175.625,
+     250.0
+    ],
+    [
+     175.625,
+     256.0
+    ],
+    [
+     166.625,
+     256.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_39"
+  },
+  {
+   "id": "nr_41",
+   "outline": [
+    [
+     166.625,
+     256.0
+    ],
+    [
+     175.625,
+     256.0
+    ],
+    [
+     175.625,
+     262.0
+    ],
+    [
+     166.625,
+     262.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_41"
+  },
+  {
+   "id": "nr_43",
+   "outline": [
+    [
+     166.625,
+     262.0
+    ],
+    [
+     175.625,
+     262.0
+    ],
+    [
+     175.625,
+     268.0
+    ],
+    [
+     166.625,
+     268.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_43"
+  },
+  {
+   "id": "nr_45",
+   "outline": [
+    [
+     166.625,
+     268.0
+    ],
+    [
+     175.625,
+     268.0
+    ],
+    [
+     175.625,
+     274.0
+    ],
+    [
+     166.625,
+     274.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_45"
+  },
+  {
+   "id": "nr_47",
+   "outline": [
+    [
+     166.625,
+     274.0
+    ],
+    [
+     175.625,
+     274.0
+    ],
+    [
+     175.625,
+     280.0
+    ],
+    [
+     166.625,
+     280.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_47"
+  },
+  {
+   "id": "nr_49",
+   "outline": [
+    [
+     166.625,
+     280.0
+    ],
+    [
+     175.625,
+     280.0
+    ],
+    [
+     175.625,
+     286.0
+    ],
+    [
+     166.625,
+     286.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_49"
+  },
+  {
+   "id": "cammack_lockups_s",
+   "outline": [
+    [
+     166.625,
+     290
+    ],
+    [
+     190.625,
+     290
+    ],
+    [
+     190.625,
+     299
+    ],
+    [
+     166.625,
+     299
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cammack_lockups_s"
+  },
+  {
+   "id": "cammack_lockups",
+   "outline": [
+    [
+     166.625,
+     301
+    ],
+    [
+     190.625,
+     301
+    ],
+    [
+     190.625,
+     320
+    ],
+    [
+     166.625,
+     320
+    ]
+   ],
+   "rooms": [
+    "cammack_lockup"
+   ],
+   "src": "data/map.json plots cammack_lockups"
+  },
+  {
+   "id": "nr_53",
+   "outline": [
+    [
+     166.625,
+     324
+    ],
+    [
+     175.625,
+     324
+    ],
+    [
+     175.625,
+     330
+    ],
+    [
+     166.625,
+     330
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_53"
+  },
+  {
+   "id": "nr_55",
+   "outline": [
+    [
+     166.625,
+     330.0
+    ],
+    [
+     175.625,
+     330.0
+    ],
+    [
+     175.625,
+     336.0
+    ],
+    [
+     166.625,
+     336.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_55"
+  },
+  {
+   "id": "nr_57",
+   "outline": [
+    [
+     166.625,
+     336.0
+    ],
+    [
+     175.625,
+     336.0
+    ],
+    [
+     175.625,
+     342.0
+    ],
+    [
+     166.625,
+     342.0
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots nr_57"
+  },
+  {
+   "id": "bp_chippy",
+   "outline": [
+    [
+     124.325,
+     64.922
+    ],
+    [
+     133.087,
+     66.981
+    ],
+    [
+     131.028,
+     75.742
+    ],
+    [
+     122.266,
+     73.683
+    ]
+   ],
+   "rooms": [
+    "chip_shop"
+   ],
+   "src": "data/map.json plots bp_chippy"
+  },
+  {
+   "id": "bp_house_3",
+   "outline": [
+    [
+     134.06,
+     67.21
+    ],
+    [
+     140.874,
+     68.811
+    ],
+    [
+     138.816,
+     77.572
+    ],
+    [
+     132.001,
+     75.971
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots bp_house_3"
+  },
+  {
+   "id": "bp_house_5",
+   "outline": [
+    [
+     141.848,
+     69.04
+    ],
+    [
+     148.662,
+     70.641
+    ],
+    [
+     146.603,
+     79.402
+    ],
+    [
+     139.789,
+     77.801
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots bp_house_5"
+  },
+  {
+   "id": "chapel",
+   "outline": [
+    [
+     -20,
+     268.625
+    ],
+    [
+     14,
+     268.625
+    ],
+    [
+     14,
+     292.625
+    ],
+    [
+     -20,
+     292.625
+    ]
+   ],
+   "rooms": [
+    "chapel"
+   ],
+   "src": "data/map.json plots chapel"
+  },
+  {
+   "id": "chapel_hall",
+   "outline": [
+    [
+     -20,
+     294.625
+    ],
+    [
+     14,
+     294.625
+    ],
+    [
+     14,
+     308.625
+    ],
+    [
+     -20,
+     308.625
+    ]
+   ],
+   "rooms": [
+    "chapel_hall"
+   ],
+   "src": "data/map.json plots chapel_hall"
+  },
+  {
+   "id": "priests_house",
+   "outline": [
+    [
+     18,
+     265.625
+    ],
+    [
+     28,
+     265.625
+    ],
+    [
+     28,
+     275.625
+    ],
+    [
+     18,
+     275.625
+    ]
+   ],
+   "rooms": [
+    "priests_front_room"
+   ],
+   "src": "data/map.json plots priests_house"
+  },
+  {
+   "id": "cl_barber",
+   "outline": [
+    [
+     32,
+     265.625
+    ],
+    [
+     38,
+     265.625
+    ],
+    [
+     38,
+     274.625
+    ],
+    [
+     32,
+     274.625
+    ]
+   ],
+   "rooms": [
+    "barber"
+   ],
+   "src": "data/map.json plots cl_barber"
+  },
+  {
+   "id": "cl_7",
+   "outline": [
+    [
+     40,
+     265.625
+    ],
+    [
+     46,
+     265.625
+    ],
+    [
+     46,
+     274.625
+    ],
+    [
+     40,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_7"
+  },
+  {
+   "id": "cl_9",
+   "outline": [
+    [
+     46,
+     265.625
+    ],
+    [
+     52,
+     265.625
+    ],
+    [
+     52,
+     274.625
+    ],
+    [
+     46,
+     274.625
+    ]
+   ],
+   "rooms": [
+    "home_cl_9"
+   ],
+   "src": "data/map.json plots cl_9"
+  },
+  {
+   "id": "cl_11",
+   "outline": [
+    [
+     52,
+     265.625
+    ],
+    [
+     58,
+     265.625
+    ],
+    [
+     58,
+     274.625
+    ],
+    [
+     52,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_11"
+  },
+  {
+   "id": "cl_13",
+   "outline": [
+    [
+     58,
+     265.625
+    ],
+    [
+     64,
+     265.625
+    ],
+    [
+     64,
+     274.625
+    ],
+    [
+     58,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_13"
+  },
+  {
+   "id": "cl_15",
+   "outline": [
+    [
+     64,
+     265.625
+    ],
+    [
+     70,
+     265.625
+    ],
+    [
+     70,
+     274.625
+    ],
+    [
+     64,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_15"
+  },
+  {
+   "id": "cl_17",
+   "outline": [
+    [
+     72,
+     265.625
+    ],
+    [
+     78,
+     265.625
+    ],
+    [
+     78,
+     274.625
+    ],
+    [
+     72,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_17"
+  },
+  {
+   "id": "cl_19",
+   "outline": [
+    [
+     78,
+     265.625
+    ],
+    [
+     84,
+     265.625
+    ],
+    [
+     84,
+     274.625
+    ],
+    [
+     78,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_19"
+  },
+  {
+   "id": "cl_21",
+   "outline": [
+    [
+     84,
+     265.625
+    ],
+    [
+     90,
+     265.625
+    ],
+    [
+     90,
+     274.625
+    ],
+    [
+     84,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_21"
+  },
+  {
+   "id": "cl_23",
+   "outline": [
+    [
+     90,
+     265.625
+    ],
+    [
+     96,
+     265.625
+    ],
+    [
+     96,
+     274.625
+    ],
+    [
+     90,
+     274.625
+    ]
+   ],
+   "rooms": [
+    "doctor_front_room"
+   ],
+   "src": "data/map.json plots cl_23"
+  },
+  {
+   "id": "cl_25",
+   "outline": [
+    [
+     96,
+     265.625
+    ],
+    [
+     102,
+     265.625
+    ],
+    [
+     102,
+     274.625
+    ],
+    [
+     96,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_25"
+  },
+  {
+   "id": "cl_27",
+   "outline": [
+    [
+     102,
+     265.625
+    ],
+    [
+     108,
+     265.625
+    ],
+    [
+     108,
+     274.625
+    ],
+    [
+     102,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_27"
+  },
+  {
+   "id": "cl_29",
+   "outline": [
+    [
+     108,
+     265.625
+    ],
+    [
+     114,
+     265.625
+    ],
+    [
+     114,
+     274.625
+    ],
+    [
+     108,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_29"
+  },
+  {
+   "id": "cl_31",
+   "outline": [
+    [
+     114,
+     265.625
+    ],
+    [
+     120,
+     265.625
+    ],
+    [
+     120,
+     274.625
+    ],
+    [
+     114,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_31"
+  },
+  {
+   "id": "cl_33",
+   "outline": [
+    [
+     120,
+     265.625
+    ],
+    [
+     126,
+     265.625
+    ],
+    [
+     126,
+     274.625
+    ],
+    [
+     120,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_33"
+  },
+  {
+   "id": "cl_35",
+   "outline": [
+    [
+     126,
+     265.625
+    ],
+    [
+     132,
+     265.625
+    ],
+    [
+     132,
+     274.625
+    ],
+    [
+     126,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_35"
+  },
+  {
+   "id": "school",
+   "outline": [
+    [
+     0,
+     224.375
+    ],
+    [
+     60,
+     224.375
+    ],
+    [
+     60,
+     248.375
+    ],
+    [
+     0,
+     248.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots school"
+  },
+  {
+   "id": "cl_4",
+   "outline": [
+    [
+     64,
+     245.375
+    ],
+    [
+     70,
+     245.375
+    ],
+    [
+     70,
+     254.375
+    ],
+    [
+     64,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_4"
+  },
+  {
+   "id": "cl_6",
+   "outline": [
+    [
+     70,
+     245.375
+    ],
+    [
+     76,
+     245.375
+    ],
+    [
+     76,
+     254.375
+    ],
+    [
+     70,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_6"
+  },
+  {
+   "id": "cl_8",
+   "outline": [
+    [
+     76,
+     245.375
+    ],
+    [
+     82,
+     245.375
+    ],
+    [
+     82,
+     254.375
+    ],
+    [
+     76,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_8"
+  },
+  {
+   "id": "cl_10",
+   "outline": [
+    [
+     82,
+     245.375
+    ],
+    [
+     88,
+     245.375
+    ],
+    [
+     88,
+     254.375
+    ],
+    [
+     82,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_10"
+  },
+  {
+   "id": "cl_12",
+   "outline": [
+    [
+     88,
+     245.375
+    ],
+    [
+     94,
+     245.375
+    ],
+    [
+     94,
+     254.375
+    ],
+    [
+     88,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_12"
+  },
+  {
+   "id": "cl_14",
+   "outline": [
+    [
+     94,
+     245.375
+    ],
+    [
+     100,
+     245.375
+    ],
+    [
+     100,
+     254.375
+    ],
+    [
+     94,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_14"
+  },
+  {
+   "id": "cl_16",
+   "outline": [
+    [
+     100,
+     245.375
+    ],
+    [
+     106,
+     245.375
+    ],
+    [
+     106,
+     254.375
+    ],
+    [
+     100,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_16"
+  },
+  {
+   "id": "cl_18",
+   "outline": [
+    [
+     106,
+     245.375
+    ],
+    [
+     112,
+     245.375
+    ],
+    [
+     112,
+     254.375
+    ],
+    [
+     106,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_18"
+  },
+  {
+   "id": "cl_20",
+   "outline": [
+    [
+     112,
+     245.375
+    ],
+    [
+     118,
+     245.375
+    ],
+    [
+     118,
+     254.375
+    ],
+    [
+     112,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_20"
+  },
+  {
+   "id": "cl_22",
+   "outline": [
+    [
+     118,
+     245.375
+    ],
+    [
+     124,
+     245.375
+    ],
+    [
+     124,
+     254.375
+    ],
+    [
+     118,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_22"
+  },
+  {
+   "id": "cl_24",
+   "outline": [
+    [
+     124,
+     245.375
+    ],
+    [
+     130,
+     245.375
+    ],
+    [
+     130,
+     254.375
+    ],
+    [
+     124,
+     254.375
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_24"
+  },
+  {
+   "id": "pigeon_loft",
+   "outline": [
+    [
+     -60,
+     198.375
+    ],
+    [
+     -48,
+     198.375
+    ],
+    [
+     -48,
+     204.375
+    ],
+    [
+     -60,
+     204.375
+    ]
+   ],
+   "rooms": [
+    "pigeon_loft"
+   ],
+   "src": "data/map.json plots pigeon_loft"
+  },
+  {
+   "id": "cl_w_0",
+   "outline": [
+    [
+     -76,
+     265.625
+    ],
+    [
+     -69,
+     265.625
+    ],
+    [
+     -69,
+     274.625
+    ],
+    [
+     -76,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_w_0"
+  },
+  {
+   "id": "cl_w_1",
+   "outline": [
+    [
+     -68,
+     265.625
+    ],
+    [
+     -61,
+     265.625
+    ],
+    [
+     -61,
+     274.625
+    ],
+    [
+     -68,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_w_1"
+  },
+  {
+   "id": "cl_w_2",
+   "outline": [
+    [
+     -60,
+     265.625
+    ],
+    [
+     -53,
+     265.625
+    ],
+    [
+     -53,
+     274.625
+    ],
+    [
+     -60,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_w_2"
+  },
+  {
+   "id": "cl_w_3",
+   "outline": [
+    [
+     -52,
+     265.625
+    ],
+    [
+     -45,
+     265.625
+    ],
+    [
+     -45,
+     274.625
+    ],
+    [
+     -52,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_w_3"
+  },
+  {
+   "id": "cl_w_4",
+   "outline": [
+    [
+     -44,
+     265.625
+    ],
+    [
+     -37,
+     265.625
+    ],
+    [
+     -37,
+     274.625
+    ],
+    [
+     -44,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_w_4"
+  },
+  {
+   "id": "cl_w_5",
+   "outline": [
+    [
+     -36,
+     265.625
+    ],
+    [
+     -29,
+     265.625
+    ],
+    [
+     -29,
+     274.625
+    ],
+    [
+     -36,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_w_5"
+  },
+  {
+   "id": "cl_w_6",
+   "outline": [
+    [
+     -28,
+     265.625
+    ],
+    [
+     -21,
+     265.625
+    ],
+    [
+     -21,
+     274.625
+    ],
+    [
+     -28,
+     274.625
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots cl_w_6"
+  },
+  {
+   "id": "landing_shelter",
+   "outline": [
+    [
+     1,
+     -7.2
+    ],
+    [
+     5,
+     -7.2
+    ],
+    [
+     5,
+     -5.2
+    ],
+    [
+     1,
+     -5.2
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots landing_shelter"
+  },
+  {
+   "id": "ice_hut",
+   "outline": [
+    [
+     500,
+     -7.0
+    ],
+    [
+     506,
+     -7.0
+    ],
+    [
+     506,
+     -4.8
+    ],
+    [
+     500,
+     -4.8
+    ]
+   ],
+   "rooms": [],
+   "src": "data/map.json plots ice_hut"
+  }
+ ]
+}
