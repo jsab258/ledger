@@ -2,51 +2,43 @@
  "kind": "slice",
  "step": "A5",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261209-1444-build",
+ "slice": 2,
+ "run": "hb-20261209-1644-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-09T15:26+01:00",
- "status": "oracle flagged",
+ "written": "2026-12-09T17:22+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "Sheila and Pauline now stand in the map's Mickey's office while Frank is in it: a new simulation module src/game/mapstand.js puts the named people whose routine has them in the room's place (data/rooms.json rooms[].place: mickeys) at the room's counter in the map's frame, the first at its west end and the next beside, behind the counter edge by the room's own object sizes; leaving restores them exactly as they stood in the prototype's frame (B-083). Frank is not moved.",
-  "src/render/sync.js draws a map room's people in the map's frame (world x = map x, world z = minus map y, turned by pi minus ang, standing on the room's floor), as Frank is drawn; the prototype's people are unchanged.",
-  "The map's use key at Sheila opens the free talk: the prompt reads \"Talk to Sheila Dunn\" and the talk panel title \"SHEILA DUNN\". In a map room the use key at a person opens talk rather than the prototype's written scene (the tour), which is staged for the prototype's rooms and is C-step work; in the prototype's rooms the beat is called as before (B-082).",
-  "Sheila's name is known before she speaks: entering Mickey's office marks it known and notes it from Mickey's letter, which Frank carries and which says \"Sheila knows the book\" (B-084). The map room's street door is not offered while a person is within talking distance, so E at her is one press and open talk, not a \"Which?\" question.",
-  "src/index.html and src/ui.js: the talk panel is a page element marked data-door=\"panel\" with its title in data-door=\"title\"; each line said is data-door=\"subtitle\" with data-door=\"speaker\" (Frank for his lines, her name for hers) and data-door=\"line\", at 17 px (6.1.2, AX-01; the oracle's window floor is 16 px). The old \"You:\" prefix is gone, and each spoken line asks the audio hook for its voice, so a line is heard once its file has come and shows as text until then.",
-  "src/talk.js: the suggested lines and Leave are on the talk screen from its first moment (6.7 \"suggested lines ... Leave always there\"); Tab still moves to Frank's own words and back. The first-hour opening acts are the data's six greet lines (data/lines/frank.json suggest.greet), shown with the personal line and Leave.",
-  "test/drivers/S01/to-sheila.mjs (new): reuses the frozen test/drivers/S01/walk.mjs to Mickey's door, presses E there once, waits for the office by its prompt words, then walks left (north, along the counter) by keys and stops the moment the prompt names Sheila. It presses nothing at Sheila (the oracle presses E), reads no position and counts no ticks; its loops are the harness's patience only.",
-  "On the final build both seeds: A5-O1 to O4 pass (talk opens at the 1st step, the panel holds a greet line and Leave, Frank moves 0 m in talk, Frank's and Sheila's subtitles show at the 1st step, Escape leaves at the 1st step and W moves at the 2nd, pause at the 1st, FAULTS empty, no page error). They pass again with --route pick (seed 1990 R, 20261207 P) and with --route S at both seeds.",
-  "A4-O1 to O4 pass with and without --route pick; A4a-O1, O2 and O4 pass; A1-O9, A2-O1 and A3's O1, O3, O4 pass; numbers lint 0 in 118 files, determinism lint 0 in 122 simulation files, DEAD RULES 0."
+  "No game change is needed for the oracles: on the slice's final build 68db394671b9 all four A5 oracles pass at both seeds and again with --route pick and --route S, so this slice's work is the verification run plus two of the step's open Builds rows.",
+  "Q \"Front up\" is no longer offered in the map's rooms (B-086). The prompt (src/player.js buildPrompts), the Q key and the touch Front button all take the same gate: the prototype's front-up is staged in the prototype's rooms, and in the map's Mickey's office it drew the street outside the shopfront instead of the room (the builder's probe). In the prototype's rooms the verb stands as before.",
+  "AX-02's four subtitle options are built (B-087): a Subtitles section is first in Settings and a Subtitles button on the title menu opens it. Size is three steps from the data (Small, Standard, Large), drawn 24, 26 and 32 px at the page's window (the data's 34, 39 and 48 units, Small raised to the house floor); box is none, behind the line (half, the default) or full width; the speaker's name is on by default and can be turned off; the street-chatter switch stands. applySubtitleOptions() (src/ui.js) sets three marks on the page's root and src/index.html answers them for the street's subtitles and the talk's."
  ],
  "files_touched": [
-  "build/DECISIONS.md",
-  "build/HANDOFF.json",
-  "build/PROGRESS.md",
-  "data/tune.json",
-  "src/game/mapstand.js",
-  "src/index.html",
   "src/player.js",
-  "src/render/sync.js",
-  "src/talk.js",
+  "src/state.js",
   "src/ui.js",
-  "test/drivers/S01/to-sheila.mjs"
+  "src/main.js",
+  "src/index.html",
+  "build/DECISIONS.md",
+  "build/PROGRESS.md",
+  "build/HANDOFF.json"
  ],
  "failing_oracles": [],
  "open_items": {
   "not_designed": [
    "Sheila's walk-round (S01 Does 6) is not staged in the map's frame: E at her opens the free talk, so her six tour lines at the counter, the fare book, the locked door, the stair, the yard door and the radio, and her decision about the inner office, do not play. The tour card stands in src/scenes.js; the step that stages the written scenes in the map's frame should call it (B-082).",
    "Pauline at the radio is in the office and drawn, but a player who talks to her gets a free talk, not her written intro or the fare she holds (S01 Must happen \"Pauline at the radio has a fare and no car\"); it is the same written-scene gap.",
-   "The office's own things (the fare book, the bench, the noticeboard, the locked drawer) have records and prompts in data/rooms.json but no use-key action here; a player will press E at them and be offered nothing or the talk of whoever stands near.",
-   "The \"Front up\" Q prompt is offered beside every person, Sheila included; pressing it in the office starts the prototype's front-up action on a 53-year-old bookkeeper. Nothing in A5's system gives Q a meaning in the new office.",
+   "The office's own things (the fare book, the bench, the noticeboard, the locked drawer, the stair and the yard) have records and prompts in data/rooms.json but no use-key action in the map room yet; 1.1.3 stairs and 1.6.8 things are later work.",
    "Faces and mouths (5.2.4, 5.2.9) are Unreal-only in the blueprint; the browser's light form draws the figure and shows the subtitle, with no lip movement and no glance before an answer.",
-   "A voice file for any line of Sheila's has not come (build/pc/MEDIA.json is absent; B-084's letter note is text only). The talk plays the game's placeholder voice tone with every subtitle; the fold that would play a recorded file per line (BUILD-METHOD 4.13) is not built.",
+   "No voice file for any line has come (build/pc/MEDIA.json is absent). The talk plays the game's placeholder voice tone with every subtitle; the fold that would play a recorded file per line (BUILD-METHOD 4.13) is not built, and AX-02's \"the line plus 0.3 s\" hold belongs to that voiced path (decision 63).",
    "Live talk is off in this view (no sample hook): the talk is the written path, with the game's own decisions; typed own words still work but are not A5's finish line.",
-   "The talk screen's other acts (the ten suggested-line acts of C3, the AI notice before the first talk, the line report, the clock read on the watch) are C-step rows and not built here; the note above the talk is the prototype's existing once-only notice."
+   "The talk screen's other acts (the ten suggested-line acts of C3, the AI notice before the first talk, the line report, the clock read on the watch) are C-step rows and not built here; the note above the talk is the prototype's existing once-only notice.",
+   "AX-01's 100 to 200 per cent text scaling and the screenshot checks at four window sizes are C-step layout checks (the A5 README says so); this slice builds AX-02's four options at the page's fixed floor sizes, not the scale setting.",
+   "The street-chatter subtitle switch is present, but no street chatter is drawn in the map's frame (the prototype's street remarks are its own); the switch waits for the system it gates."
   ],
   "cannots": [
    {
     "what": "The map's town and the prototype's town are still two frames (B-069). The people who live in the prototype (their routine, their minds, the story's checks such as \"P.space === 'mickeys'\") cannot be in the map's room at the same time: while Frank is in the office, their saved space is the map room's id.",
-    "workaround_tried": "src/game/mapstand.js translates the one room's people into the map's frame only while Frank is in it and puts them back on leaving; the drawing draws them in the map's frame. Story code that reads their space during those minutes sees mickeys_office, not mickeys; the first-hour story's written scenes are the ones that do this, and they are not called on the map (B-082)."
+    "workaround_tried": "src/game/mapstand.js translates the one room's people into the map's frame only while Frank is in it and puts them back on leaving; the drawing draws them in the map's frame. Story code that reads their space during those minutes sees mickeys_office, not mickeys; the first-hour story's written scenes are the ones that do this, and they are not called on the map (B-082). The front-up act cannot be staged in the map room either (B-086)."
    },
    {
     "what": "A person's routine is still timed in the prototype's schedule: at 17.30 Sheila's slot changes to the bus stop, whose place is a prototype street spot, and a person stood in the map office would plan a walk from map coordinates toward prototype coordinates. Nobody is on the map long enough in A5's runs (about 3 minutes) to see it.",
@@ -61,12 +53,8 @@
     "workaround_tried": "Every talk line calls the existing audio hook (audio.voice), so mix() carries a voice sound and a later recorded file can be played in its place; the subtitle never waits on audio (6.1.2, decision 63)."
    },
    {
-    "what": "The second route was run by the builder (P, S and R through harness/perturb.mjs); the verifier's --route pick is still the deciding run. The A5 driver's search for Sheila is a left turn along the counter stopped by the prompt, not a path read.",
-    "workaround_tried": "The driver reuses the frozen walk driver to the door and stops only on the harness's prompt words; it never reads a position and presses E only at the door."
-   },
-   {
-    "what": "The A5 driver's own path is frozen by build/frozen-drivers.json, which freezes the whole folder test/drivers/S01/ (written at A4 green), while the A5 README requires the new driver test/drivers/S01/to-sheila.mjs. The read-only guard refuses every file under a frozen folder, so the builder's commit hook refused the driver and only the lease checkpoint a549fb9ce carried it; a guard run over the step's red commit to head reads it as a guarded change.",
-    "workaround_tried": "The driver is written and every A5 oracle passes with it present (both seeds, --route pick, --route S). The slice is ended \"oracle flagged\" with B-085 \"IMPOSSIBLE\" asking the verifier to freeze the file test/drivers/S01/walk.mjs rather than its folder, or to exempt a new file the step's README names. No game change is needed."
+    "what": "The prototype's fight can be started in a prototype room but has no staging in the map's frame: started in the map office, it drew the street outside the shopfront (the builder's probe). The map's street has no prototype people on it, so no other map place offers it in practice.",
+    "workaround_tried": "The front-up prompt, the Q key and the touch button are gated off in map rooms (B-086); the map room's act is the talk. The fight's staging in the map frame is later work with the fight rows, not A5's."
    }
   ],
   "number_sources": [
@@ -79,33 +67,29 @@
     "source": "builder's first value (A5): the first person stands a quarter of the counter's length left of its middle, the far end where the book is"
    },
    {
-    "row": "the stand spot (126.52, 11.82) gives 1.49 m between Frank and Sheila",
-    "source": "5.2.4 \"Frank stands about 1.5 m from a speaker\", met by the room's counter and the two data rows above"
+    "row": "AX-02 subtitle sizes 24, 26 and 32 px",
+    "source": "data/ui-text.json ax.subtitle_size: the steps 34, 39 and 48 units; at the page's 1280 by 720 window (24 units = 16 px) they are 22.7, 26 and 32 px, so Small is raised to the 24 px house floor. Box, speaker and chatter defaults are the data's chosen rows (Half box, on, on)"
    },
    {
-    "row": "talk subtitle text 17 px; speaker 17 px",
-    "source": "6.1.2 and AX-01 \"never under 24 units\" (24 px at 1080p, 16 px in the oracle's 1280 by 720 window); look, in src/index.html, not a data number"
+    "row": "talk subtitle text 26 px at Standard; 24 px at Small; 32 px at Large",
+    "source": "AX-01 \"never under 24 units\" as src/index.html applies it (24 px floor); the oracle's 1280 by 720 window reads 26 px at the default"
    },
    {
     "row": "the person's prompt within 2.7 m and the door's within 2.2 m",
     "source": "existing rule rows, TOMS.talksWithinMetres and TOMS.doorWithinMetres in src/rules.js, unchanged"
-   },
-   {
-    "row": "the lead's spoken name Frank",
-    "source": "canon of 24 Nov (the lead is Frank Nowak; data/people/frank_nowak.json, data/cast.json name_ladder_note); not a number"
    }
   ],
   "proxies": [
-   "The room's look and Sheila's figure were seen in one screenshot of the builder's own probe (she stands behind the counter, facing the room; Frank's third-person camera can hide her when he stands directly in front of her). The verifier's keyframes are the deciding pictures.",
-   "The 5.2.4 staging (both facing each other, about 1.5 m) is judged by the monitor's distance and the stand angle, not by a face or lip check; the browser has no talking face.",
-   "The driver's approach is by cue (the prompt naming Sheila) but the route between the door and her is a blind left turn along the counter, not a read of the room; the frozen walk driver supplies the street route.",
-   "The talk's audio is the prototype's placeholder tone, not a recorded voice; the written line is the real thing here."
+   "The map room's look, Sheila's place behind the counter and the talk's subtitles were seen in builder screenshots of the probe; the verifier's keyframes are the deciding pictures.",
+   "AX-02's three sizes, three boxes and the speaker's on/off were read as computed styles in the builder's probe (32 px, transparent box, the speaker span display none; 26 px, the half box, FRANK and SHEILA DUNN named), not judged on screenshots at four window sizes (a C-step check).",
+   "The talk's audio is the prototype's placeholder tone, not a recorded voice; the written line is the real thing here.",
+   "The Q fix was seen in one probe at Sheila (the prompt gone, Q a no-op); no oracle covers the prototype rooms' front-up, which is unchanged by the gate."
   ],
   "player_moments": [
-   "A player walks up the quay, into Mickey's, and finds the office furnished and lit with Sheila behind the counter and Pauline at the radio; the prompt names Sheila from the door and E opens a talk with three suggested lines and Leave.",
+   "A player walks up the quay, into Mickey's, and finds the office furnished and lit with Sheila behind the counter and Pauline at the radio; the prompt names Sheila from the door and E opens a talk with three suggested lines and Leave. No Q \"Front up\" prompt sits beside her now.",
    "The camera stands behind Frank, so from the doorway Sheila is hidden by his body until he turns or steps aside; a player may think the office is empty for a moment.",
    "The tour does not play: a player who knows S01 expects Sheila's walk-round and her six lines at the things; instead she answers as an ordinary talk. Pauline's fare is likewise not there.",
-   "The Q \"Front up\" prompt sits beside the talk prompt in the office; it is the prototype's action and has no place in this room.",
+   "A player who opens Subtitles from the title can make the talk's and the street's lines larger or smaller, put a box behind them or take the speaker's name away, before any sound plays; the choices are kept.",
    "In talk the clock holds, Enter says the highlighted greet line, her answer shows as a subtitle with her name, and Escape leaves with W walking at the next step; no key is swallowed."
   ]
  },
@@ -124,7 +108,7 @@
   },
   {
    "what": "The ferry and its gangway at the map's landing",
-   "why": "S01 opens with the boat docking and Frank on the gangway; the drawing has no boat at the map's landing yet (A4a's open item, now seen in the ferry shot where the harbour is empty)."
+   "why": "S01 opens with the boat docking and Frank on the gangway; the drawing has no boat at the map's landing yet (carried from A4a)."
   },
   {
    "what": "Sheila's face and talking mouth for the browser's light form",
@@ -132,79 +116,65 @@
   }
  ],
  "decision_lines": [
-  "B-082",
-  "B-083",
-  "B-084"
+  "B-086",
+  "B-087"
  ],
- "flagged_oracles": [
-  {
-   "oracle": "A5-O1",
-   "decision_line": "B-085"
-  },
-  {
-   "oracle": "A5-O2",
-   "decision_line": "B-085"
-  },
-  {
-   "oracle": "A5-O3",
-   "decision_line": "B-085"
-  },
-  {
-   "oracle": "A5-O4",
-   "decision_line": "B-085"
-  }
- ],
- "minutes": 42.0,
+ "minutes": 38.0,
  "faults": [],
  "working_note": {
   "built": [
-   "Sheila and Pauline stand in the map's Mickey's office while Frank is there (src/game/mapstand.js): the named people whose routine has them in the room's place, at its counter in the map's frame, restored on leaving; src/render/sync.js draws them in the map frame.",
-   "The use key at Sheila opens the free talk; the map room's door is not offered while a person is in reach, so E is one press. In the map's rooms the prototype's written scenes are not called (B-082).",
-   "Sheila's name is known from Mickey's letter, noted with how \"Mickey's letter\" (B-084), so the prompt and panel name her before she speaks.",
-   "The talk panel is data-door panel/title with the suggested lines and Leave shown at once; each spoken line is a subtitle with speaker and line at 17 px, and asks the audio hook for its voice.",
-   "test/drivers/S01/to-sheila.mjs: frozen walk driver to the door, E, a left turn along the counter stopped by the prompt naming Sheila; no key at Sheila.",
-   "On the final build both seeds: A5-O1 to O4 pass, again with --route pick (1990 R, 20261207 P) and --route S; A4-O1 to O4 pass with and without --route pick; A4a-O1, O2, O4; A1-O9; A2-O1; A3-O1, O3, O4; numbers 0, determinism 0, dead rules 0."
+   "This slice verified the step on its final build 68db394671b9 and closed two open Builds rows; it did not restart the A5 work of slice 1.",
+   "Q \"Front up\" is gated off in the map's rooms (B-086): src/player.js buildPrompts, the KeyQ handler and the touch Front button all require !roomExists(G.tom.space). The prototype's rooms keep the verb.",
+   "AX-02's four subtitle options (B-087): src/state.js holds subSize (Small/Standard/Large), subBox (No box/Half box/Full box) and subSpeaker (on/off); src/ui.js puts a Subtitles section first in settingsHTML and applySubtitleOptions() sets the root's data marks; src/main.js adds a Subtitles title button; src/index.html draws 24/26/32 px, none/half/full boxes, speaker off.",
+   "The defaults are the data's: Standard (26 px), Half box, speaker on, chatter on. A5-O4 reads 26 px at the default, above its 16 px floor."
   ],
   "next": [
-   "Verifier: build with node build.mjs --out DIST, then node test/oracles/A5/run.mjs DIST on both seeds, with --route pick (and S if wanted). The A5 driver is not yet frozen.",
+   "Verifier: build with node build.mjs --out DIST, then node test/oracles/A5/run.mjs DIST on both seeds, with --route pick (and S if wanted). The A5 driver test/drivers/S01/to-sheila.mjs is now the builder's own path (walk.mjs frozen alone) and everything is green here.",
    "Rule on B-082: the map's rooms open free talk, so S01's walk-round and the other written first-hour scenes do not play in the new office. The next A5 slice can stage the tour in the map's frame or restage it in the talk panel.",
    "Rule on B-083: while Frank is in a map room the people's saved space is the map room's id; a whole hour in the office would need a bridge for their routines (the 17.30 bus stop is the first).",
    "The office's own things (fare book, bench, noticeboard, locked drawer, the stair and the yard) have no use-key actions yet; 1.1.3 stairs and 1.6.8 things are later work.",
-   "A5's remaining rows are the light face form (5.2.4, 5.2.9), the voice files with MEDIA.json (5.6.1 to 5.6.3, 8.6.1), AX-02's subtitle options and the recorded-voice path; the written path and the subtitle marks are built.",
-   "Remove or rule on the \"Front up\" Q prompt in the office: it is the prototype's action and has no meaning in A5's talk.",
-   "Run the rest of the regressions if the verifier wants them: A1's other browser oracles, A2's browser oracles, A2-O3's scratch tree. The builder ran A1-O9, A2-O1 and A3 only."
+   "A5's remaining rows: the light face form (5.2.4, 5.2.9), the voice files with MEDIA.json (5.6.1 to 5.6.3, 8.6.1) and the recorded-voice path. The written path, the subtitle marks and AX-02's options are built.",
+   "AX-02's street-chatter switch is present but nothing in the map's frame draws street chatter yet; it waits for that system.",
+   "Run the rest of the regressions if the verifier wants them: A1's other browser oracles (O2, O3, O7), A2's browser oracles, A2-O3's scratch tree. This slice ran A4 with and without --route pick, A4a O1/O2/O4, A1-O9, A1-O1/O4/O6/O8/O11, A2-O1, A3 O1/O3/O4 and the three lints."
   ],
   "files": [
-   "src/game/mapstand.js: the map room's people, their counter spots and the letter's name (B-083, B-084)",
-   "src/player.js: enterMapRoom/leaveMapRoom call mapstand; the room's door prompt yields to a person; talkTo opens talk in a map room",
-   "src/render/sync.js: people drawn in the map frame in a map room",
-   "src/talk.js: suggested lines and Leave open from the first moment of a talk (6.7)",
-   "src/ui.js: talkLine draws data-door subtitle/speaker/line and asks the voice hook",
-   "src/index.html: the talk panel's data-door marks, the speaker's style and 17 px subtitle text",
-   "data/tune.json: code.mapstand.stand_off_m 0.37 and counter_share 0.25",
-   "test/drivers/S01/to-sheila.mjs: the S01 driver to Sheila (reuses walk.mjs; stops on the prompt)",
-   "build/DECISIONS.md: B-082 the map's written scenes wait, B-083 the room's people, B-084 the letter's name and the one-press use key"
+   "src/player.js: the Q front-up gate by roomExists in buildPrompts, KeyQ and the touch button (B-086)",
+   "src/state.js: subSize, subBox and subSpeaker defaults beside chatterSubs (B-087)",
+   "src/ui.js: the Subtitles section first in settingsHTML, applySubtitleOptions() and its call in initUI",
+   "src/main.js: applySubtitleOptions imported and called on the three subtitle keys; the Subtitles title-menu button",
+   "src/index.html: the AX-02 CSS (sizes 24/26/32 px, box none/half/full, speaker off) keyed on data-subsize/subbox/subspeaker",
+   "src/game/mapstand.js: slice 1's people in a map room (B-083), unchanged this slice",
+   "test/drivers/S01/to-sheila.mjs: the A5 driver (builder's own path; walk.mjs alone is frozen)",
+   "build/DECISIONS.md: B-086 the front-up gate, B-087 AX-02's options; B-082 to B-085 from slice 1"
   ],
   "tests_ran": [
    {
     "test": "node test/oracles/A5/run.mjs /tmp/distA5 (both seeds)",
-    "result": "O1, O2, O3, O4 pass at 1990 and 20261207 (talk at step 1, greet + Leave, 0 m moved, both subtitles at step 1, 17 px drawn as 24, Escape at step 1, W at step 2, pause at step 1, no page error)"
+    "result": "O1 to O4 pass at 1990 and 20261207 (talk at step 1, greet + Leave, 0 m moved, both subtitles at step 1 at 26 px, Escape at step 1, W at step 2, pause at step 1, FAULTS 0, no page error)"
    },
    {
-    "test": "node test/oracles/A5/run.mjs /tmp/distA5 --route pick",
-    "result": "passes at both seeds: 1990 on R (save mark 1936, replay 600, restore), 20261207 on P (pad for the keys), the route complete, same talk record"
+    "test": "node test/oracles/A5/run.mjs /tmp/distA5 --route pick and --route S",
+    "result": "passes at both seeds for each route (same talk record; the route applied under the driver)"
    },
    {
-    "test": "node test/oracles/A5/run.mjs /tmp/distA5 --route S",
-    "result": "passes at both seeds (save mark 1936 and 1499, restore, same talk record)"
-   },
-   {
-    "test": "node test/oracles/A4/run.mjs /tmp/distA5 and --route pick",
-    "result": "O1 to O4 pass at both seeds with and without the route (O2 8,350 steps, 2.00 m, walls 0; O4 835 samples, nothing inside)"
+    "test": "node test/oracles/A4/run.mjs /tmp/distA5 (both seeds) and --route pick",
+    "result": "O1 to O4 pass with and without the route (O2 8,350 steps, 2.00 m, walls 0; O4 835 samples, nothing inside)"
    },
    {
     "test": "node test/oracles/A4a/run.mjs /tmp/distA5 --only O1,O2,O4",
-    "result": "O1, O2 and O4 pass at both seeds (50 doors, 28 owed, none missing; 20 pictures a seed, worst near black 0.1785 and 0.1797)"
+    "result": "O1, O2 and O4 pass (50 doors, 28 owed, none missing; 20 pictures a seed)"
+   },
+   {
+    "test": "node test/oracles/A1/o9-input-moves-frank.mjs /tmp/distA5",
+    "result": "pass at both seeds (KeyW 3.139 m, KeyS 3.052 m, paused 0, no page error)"
+   },
+   {
+    "test": "node test/oracles/A2/o1-dead-rules-zero.mjs /tmp/distA5",
+    "result": "pass, exit 0, DEAD RULES: 0 (0 + 0 + 0 + 0 + 0 + 0)"
+   },
+   {
+    "test": "python3 test/oracles/A3/o1_spine.py; o3_carried.py; o4_sweep.py",
+    "result": "O1 pass (validator 0 failures in 289 files, 0 of 9,631 records without src), O3 pass (14 fares, 2,255 strings), O4 pass (0 of 155 sweep rows unhomed)"
    },
    {
     "test": "node harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
@@ -215,26 +185,18 @@
     "result": "DEAD RULES: 0 (0 + 0 + 0 + 0 + 0 + 0)"
    },
    {
-    "test": "node test/oracles/A1/o5-determinism-lint.mjs",
-    "result": "DETERMINISM LINT: 0 in 122 simulation files"
+    "test": "LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/A1/o5-determinism-lint.mjs",
+    "result": "pass: DETERMINISM LINT: 0 in 122 simulation files"
    },
    {
-    "test": "node test/oracles/A1/o9-input-moves-frank.mjs /tmp/distA5",
-    "result": "pass at both seeds (KeyW 3.139 m, KeyS 3.052 m in 120 ticks, paused 0, no page error)"
-   },
-   {
-    "test": "node test/oracles/A2/o1-dead-rules-zero.mjs /tmp/distA5",
-    "result": "pass, exit 0, DEAD RULES: 0"
-   },
-   {
-    "test": "python3 test/oracles/A3/o1_spine.py; o3_carried.py; o4_sweep.py",
-    "result": "O1 pass (validator 0 failures in 289 files), O3 pass, O4 pass"
+    "test": "node test/oracles/A1/run.mjs /tmp/distA5 --only O1,O4,O6,O8,O11",
+    "result": "all five pass (the start hash matches; 7,200 steps are 120 real seconds and 60 game minutes twice; FAULTS empty and a planted fault drawn; the layers clean; the page starts by itself on load, the title with New game and the picture drawn, no page error)"
    },
    {
     "test": "test/builder probes (scratchpad only, not committed)",
-    "result": "the office holds Sheila at 126.52, 11.82 and Pauline at 127.68, 11.82 in mickeys_office; Frank's stop 1.49 m from Sheila at 126.06, 9.45; the talk panel reads SHEILA DUNN with the three lines; screenshots looked at, no page error"
+    "result": "Q at Sheila: before, prompts E Talk to Sheila Dunn + Q Front up, Q started F.on; after, E alone, Q no-op, faults 0. AX-02: title lists Subtitles; Settings' first section has the 4 controls; Large + No box + off drew 32 px, transparent, no speaker; Standard 26 px, half box, names shown."
    }
   ]
  },
- "next_action": "Verifier: first rule on B-085 (IMPOSSIBLE). The A5 README requires a new driver at test/drivers/S01/to-sheila.mjs, but build/frozen-drivers.json freezes test/drivers/S01/, so the read-only guard refuses the file (a lease checkpoint carried it as a549fb9ce). Freeze test/drivers/S01/walk.mjs rather than its folder, or exempt the new file, then run the guard and the oracles. The build itself is ready: with the driver present, node test/oracles/A5/run.mjs DIST passes O1 to O4 on both seeds and again with --route pick (the builder also ran --route S); the talk is built as B-082 (the map's rooms open the free talk; the written first-hour scenes wait), B-083 (the office's people stand in it in the map's frame) and B-084 (Sheila's name from Mickey's letter; the in-room door prompt yields to a person) describe. Then the regressions: A4 with and without --route pick, A4a's four, A1's browser oracles, A2's, A3's, and the numbers, determinism and dead-rules checks. test/drivers/S01/to-sheila.mjs is not yet frozen."
+ "next_action": "Verifier: build with node build.mjs --out DIST and run node test/oracles/A5/run.mjs DIST on both seeds and with --route pick (and S if wanted); all four pass here on build 68db394671b9, and the driver test/drivers/S01/to-sheila.mjs is now clean to commit (walk.mjs frozen alone). Then the targeted regressions (A4 with and without --route pick, A4a's four, A1's and A2's browser oracles, A3's, the numbers, determinism and dead-rules checks) and the audits, including B-086 (the front-up gate) and B-087 (AX-02's options). The step's remaining rows are the light face form, the voice files with MEDIA.json and the recorded-voice path; the written first-hour scenes in the map's frame wait on B-082/B-083."
 }
