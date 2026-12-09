@@ -16,3 +16,7 @@ Flash continues past 16 Dec only if measure 1 shows Claude points per green shar
 ## Bias guards
 
 The numbers come from the meter and the logs, not from a Claude session's opinion. The advisor reports every Flash step and every Claude step on the same table, the figures and their sources shown, with nothing left out (trial 2's rule 7). Where a review calls Flash work thin, the quoted lines are checked mechanically before the finding counts.
+
+## Added 9 Dec 21:15, at his word that the advisor has not been objective without his pushback
+
+The table and the advisor's recommendation also go to a DeepSeek reader (V4 Pro, from the DeepSeek environment, as trial 2's second reader) with the builders' names kept as they are and the question "does the recommendation follow from the table, and is anything in it tilted?"; where it disagrees with the advisor, he sees both. The advisor's recommendation is shown apart from the rule's verdict and marked as the advisor's.
