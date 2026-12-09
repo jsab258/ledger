@@ -196,11 +196,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 2,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 99,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 141,
    "need": 10,
    "builder": "fable",
    "red_commit": "d08ba86a1d9ee9aa77c9d6b8e990690e2db1c729",
@@ -214,9 +214,9 @@
     "scope": "the rows and the tenfoot of S01's shape card left to the step that builds S01's drive (no plot or road in map.json); audit line"
    },
    "attempt_builder": {
-    "attempt": 1,
+    "attempt": 2,
     "builder": "fable",
-    "why": "planned; PF 39.0 + one slice 9.3 < 95; reading 39% at 2026-12-09T00:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)"
+    "why": "planned; PF 47.0 + one slice 6.3 < 95; reading 47% at 2026-12-09T04:14+01:00 + 0.00 Fable builder hours x f 4.7 (measured, the newest of 2 intervals)"
    },
    "amended": {
     "at": "2026-12-09T01:55:00+01:00",
@@ -1599,6 +1599,21 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0443-build",
+   "role": "build",
+   "step": "A4a",
+   "start": "2026-12-09T04:43:53+01:00",
+   "end": "2026-12-09T05:28:30+01:00",
+   "minutes": 44.6,
+   "did": "A4a attempt 2 slice 1: ready-made start matched; builder (Claude Fable 5.2, maximum effort) 04:45 to 05:27, returned ready to verify; townMap and townRooms taken out of src/game/spine.js, the drawing reads map.json and rooms.json and its tune text rows itself (B-078); builder reports dead rules 0, A4a O1, O2, O4 pass and O3 machine screens pass on both seeds (judge owed), A1 eleven, A2 three and A3 four pass, monitors over 6,000 ticks both seeds with only known breaches, door outputs pass door_check; flags: A2-O3 needs ue-probe/perception-golden and production/specs outside the builder's sparse copy (passed in a scratch tree), a stall of about 2.3 s after the title while the town is built (A1-O11 still passes), data.js text() exported with no caller for the verifier to rule on; hand-off valid; read-only guard and commit guard clean in the copy and over the pushed range",
+   "model": "Claude Opus 5.5 (session), Claude Fable 5.2 (builder)",
+   "builder": "fable",
+   "builder_why": "planned; PF 47.0 + one slice 6.3 < 95; reading 47% at 2026-12-09T04:14+01:00 + 0.00 Fable builder hours x f 4.7 (measured, the newest of 2 intervals)",
+   "builder_tokens": 333967,
+   "builder_ms": 2503027,
+   "checkpoint": "57ad5af9"
   }
  ],
  "reviews": [
@@ -1868,8 +1883,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T02:14+01:00",
-   "percent": 44
+   "at": "2026-12-09T04:14+01:00",
+   "percent": 47
   }
  }
 }
