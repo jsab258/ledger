@@ -193,18 +193,64 @@ function shopWinTex(use, id) {
   x.fill();
   return tex(c, false);
 }
-function rankTex(word) {
-  const c = canvas(512, 64), x = c.getContext('2d');
+function rankTex(word, from) {
+  // `from`: the share of the strip's width, from its kerb side, that lies on a pavement and takes no paint
+  const H = 128, c = canvas(512, H), x = c.getContext('2d'), y0 = Math.round(from * H) + 6, h = H - 6 - y0;
   x.strokeStyle = 'rgba(214,190,70,0.85)';
   x.lineWidth = 6;
   x.setLineDash([26, 10]);
-  x.strokeRect(6, 6, 500, 52);
+  x.strokeRect(6, y0, 500, h);
   x.setLineDash([]);
   x.fillStyle = 'rgba(214,190,70,0.8)';
-  x.font = '700 34px Oswald, Impact, sans-serif';
+  x.font = `700 ${Math.round(h * 0.62)}px Oswald, Impact, sans-serif`;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
-  x.fillText(word, 256, 34);
+  x.fillText(word, 256, y0 + h / 2 + 2);
+  return tex(c, false);
+}
+
+function faceTex(kind) {
+  const c = canvas(256, 128), x = c.getContext('2d');
+  if (kind === 'board') {
+    x.fillStyle = '#24312b';
+    x.fillRect(0, 0, 256, 128);
+    x.strokeStyle = 'rgba(232,230,214,0.75)';
+    x.lineWidth = 2;
+    for (let r = 0; r < 5; r++) {
+      x.beginPath();
+      for (let i = 0; i <= 22; i++) x.lineTo(14 + i * 10.4, 22 + r * 21 + Math.sin(i * 1.7 + r * 2.3) * 3 * ((i + r) % 3 ? 1 : 0.2));
+      x.stroke();
+    }
+    x.strokeStyle = '#6b5236';
+    x.lineWidth = 8;
+    x.strokeRect(4, 4, 248, 120);
+  } else if (kind === 'noticeboard') {
+    x.fillStyle = '#a07f4f';
+    x.fillRect(0, 0, 256, 128);
+    const papers = [[14, 12, 70, 96, '#e9e4d2'], [92, 10, 54, 40, '#d9d3b8'], [92, 58, 60, 56, '#efe9d6'], [160, 14, 82, 50, '#e2ddc8'], [166, 72, 60, 44, '#cfd6c9']];
+    for (const [px, py, pw, ph, col] of papers) {
+      x.fillStyle = col;
+      x.fillRect(px, py, pw, ph);
+      x.fillStyle = 'rgba(40,40,40,0.5)';
+      for (let l = 0; l < Math.floor(ph / 9) - 1; l++) x.fillRect(px + 5, py + 7 + l * 9, pw - 10 - ((l * 7) % 15), 2);
+    }
+  } else if (kind === 'radio') {
+    x.fillStyle = '#2b2e2c';
+    x.fillRect(0, 0, 256, 128);
+    x.fillStyle = '#15171a';
+    for (let i = 0; i < 9; i++) x.fillRect(16, 18 + i * 10, 96, 5);
+    x.fillStyle = '#c9c4ac';
+    for (const [dx, dy] of [[150, 40], [200, 40], [150, 92], [200, 92]]) {
+      x.beginPath();
+      x.arc(dx, dy, 15, 0, 7);
+      x.fill();
+    }
+    x.fillStyle = '#7a2a24';
+    x.fillRect(228, 14, 14, 8);
+  } else {
+    x.fillStyle = '#d6d0bc';
+    x.fillRect(0, 0, 256, 128);
+  }
   return tex(c, false);
 }
 
@@ -233,6 +279,7 @@ export function buildMapTown(scene, offset) {
     flags: ground(groundTex('flags').map),
     setts: ground(groundTex('setts').map),
     planks: ground(plainTex('planks')),
+    boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),
     plaster: L({ color: '#cbbf9f', side: THREE.DoubleSide }),
@@ -517,6 +564,7 @@ export function buildMapTown(scene, offset) {
       put(g, panes, inside ? M.glass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
       put(g, [fq(doorW + 0.16, head - doorH, fu, (head + doorH) / 2, inside ? -wallT / 2 : 0.04)], inside ? M.glass : paint('#20262a'), 'fanlight');
       if (inside) trims.push(bx(doorW + 0.16, wallT, 0.06, fu, hd - wallT / 2, doorH));
+      else put(g, [fq(doorW + 0.1, doorH, fu, doorH / 2, 0.03)], paint('#1b2023'), 'shop behind the door');
       for (let f = 1; f < st; f++) for (const u of slots(perFloor)) win(u, gh + (f - 1) * uh + 0.85, 1);
     } else if (kind === 'house') {
       for (let f = 0; f < st; f++) for (const u of slots(perFloor, f === 0 ? fu : null)) win(u, f * uh + 0.9, 1);
@@ -541,8 +589,8 @@ export function buildMapTown(scene, offset) {
 
   // ---------- a room the story goes into (4.3.1; INV-24), from data/rooms.json ----------
   const LOOKS = {
-    counter: [1.05, '#5b4632'], bench: [0.45, '#6a2f27'], desk: [0.75, '#4f3b28'], table: [0.72, '#5a4630'], cabinet: [1.32, '#6f7673'], cupboard: [0.9, '#55452f'], furniture: [0.6, '#b3ab97'], chair: [0.46, '#3a3a36'],
-    safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], radio: [0.24, '#2a2c2b'], lamp: [0.45, '#3f4a44'],
+    counter: [1.05, 'boards'], bench: [0.45, '#6a2f27'], desk: [0.75, 'boards'], table: [0.72, 'boards'], cabinet: [1.32, '#6f7673'], cupboard: [0.9, 'boards'], furniture: [0.6, '#b3ab97'], chair: [0.46, '#3a3a36'],
+    safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], radio: [0.24, 'radio'], lamp: [0.45, '#3f4a44'],
     tin: [0.12, '#4a5a48'], shed: [2.0, '#4a3b28'], bin: [0.75, '#7f8684'], stand: [1.7, '#3b2a1c'], mat: [0.02, '#5a4a36'],
   };
   const TOPS = new Set(['counter', 'desk', 'table', 'shelf', 'cabinet', 'furniture']);
@@ -557,7 +605,7 @@ export function buildMapTown(scene, offset) {
       const [sx, sy] = rect(o);
       if (FLATS.has(o.kind)) {
         const thin = Math.min(sx, sy) === sx;
-        (by.get(o.kind === 'board' ? '#2f3b33' : '#a58a5c') || by.set(o.kind === 'board' ? '#2f3b33' : '#a58a5c', []).get(o.kind === 'board' ? '#2f3b33' : '#a58a5c')).push(box(thin ? 0.04 : sx, thin ? sy : 0.04, o.kind === 'photograph' ? 0.5 : 0.8, o.x, o.y, Lv + 1.25));
+        col(o.kind === 'photograph' ? '#3b2a1c' : o.kind).push(box(thin ? 0.04 : sx, thin ? sy : 0.04, o.kind === 'photograph' ? 0.5 : 0.8, o.x, o.y, Lv + 1.25));
         continue;
       }
       if (o.kind === 'bay') {
@@ -581,7 +629,7 @@ export function buildMapTown(scene, offset) {
       if (o.kind === 'counter') (by.get('#8f8672') || by.set('#8f8672', []).get('#8f8672')).push(box(sx + 0.06, sy + 0.06, 0.04, o.x, o.y, z + look[0]));
       if (/kettle/.test(o.id)) (by.get('#b7bcbc') || by.set('#b7bcbc', []).get('#b7bcbc')).push(cyl(0.08, 0.1, 0.2, o.x, o.y, z + 0.05, 10));
     }
-    for (const [col, list] of by) put(g, list, paint(col), 'things ' + col);
+    for (const [c, list] of by) put(g, list, c === 'boards' ? M.boards : c[0] === '#' ? paint(c) : texMat('face ' + c, () => faceTex(c)), 'things ' + c);
   }
   function interior(g, p, Lv, F) {
     const rooms = ROOMS.rooms.filter((q) => q.plot === p.id && q.floor === 0 && Array.isArray(q.outline));
@@ -613,10 +661,18 @@ export function buildMapTown(scene, offset) {
     for (const q of rooms) {
       if (q === front) continue;
       const b = bb(q);
-      for (const [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
+      for (let [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
         const vert = ax === bx2, key = [ax, ay, bx2, by2].join();
         if (done.has(key) || (vert ? ax <= x0 + 0.01 || ax >= x1 - 0.01 : ay <= y0 + 0.01 || ay >= y1 - 0.01)) continue;
         done.add(key);
+        // a partition stops at the inner face of the outer walls
+        if (vert) {
+          ay = Math.max(ay, y0 + t);
+          by2 = Math.min(by2, y1 - t);
+        } else {
+          ax = Math.max(ax, x0 + t);
+          bx2 = Math.min(bx2, x1 - t);
+        }
         const onFront = vert ? Math.abs(ax - fb.x0) < 0.01 || Math.abs(ax - fb.x1) < 0.01 : Math.abs(ay - fb.y0) < 0.01 || Math.abs(ay - fb.y1) < 0.01;
         const glazed = onFront && q.room_kind === 'back_room';
         const into = vert ? Math.sign((b.x0 + b.x1) / 2 - ax) : Math.sign((b.y0 + b.y1) / 2 - ay);
@@ -801,14 +857,17 @@ export function buildMapTown(scene, offset) {
       for (let j = 0; j <= nv; j++) {
         const x = ax + dx * len * (i / nu) - dy * half * (2 * (j / nv) - 1), y = ay + dy * len * (i / nu) + dx * half * (2 * (j / nv) - 1);
         pos.push([x, y, surface(x, y) + 0.015]);
-        uv.push([1 - i / nu, 1 - j / nv]);
+        uv.push([i / nu, 1 - j / nv]); // read from the carriageway's side
       }
     for (let i = 0; i < nu; i++)
       for (let j = 0; j < nv; j++) {
         const a = i * (nv + 1) + j, c = a + nv + 1;
         idx.push(a, a + 1, c, a + 1, c + 1, c);
       }
-    const m = put(root, [shape(pos, uv, idx)], L({ map: rankTex('TAXIS'), transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), rk.id);
+    let raised = 0;
+    const low = surface(ax - dy * half * -0.9 + dx * len * 0.5, ay + dx * half * -0.9 + dy * len * 0.5), lowB = surface(ax - dy * half * 0.9 + dx * len * 0.5, ay + dx * half * 0.9 + dy * len * 0.5);
+    for (let j = 0; j <= nv; j++) if (surface(ax + dx * len * 0.5 - dy * half * (2 * (j / nv) - 1), ay + dy * len * 0.5 + dx * half * (2 * (j / nv) - 1)) > Math.min(low, lowB) + 0.05) raised++;
+    const m = put(root, [shape(pos, uv, idx)], L({ map: rankTex('TAXIS', Math.min(0.7, raised / (nv + 1))), transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), rk.id);
     m.userData.ledgerPlace = rk.id;
     mapTown.places.set(rk.id, m);
   }

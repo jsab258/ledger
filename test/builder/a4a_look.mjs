@@ -33,6 +33,19 @@ try {
     await standAt(g, s);
     await save(g, join(out, `${seed}-${s.id}.png`), 'stand ' + s.id);
   }
+  // the builder's own further looks (never the oracle's stands): up and down the street, the backs, the west fronts
+  const MORE = [
+    { id: 'more-up-the-street', eye: [120, 6, 1.7], look: [120, 40, 3] },
+    { id: 'more-down-the-street', eye: [120, 54, 5.2], look: [120, 20, 1] },
+    { id: 'more-west-fronts', eye: [123.5, 30, 3.2], look: [112, 40, 2.5] },
+    { id: 'more-backs-from-the-lane', eye: [150, 20, 3], look: [133, 32, 3] },
+    { id: 'more-landing-deck', eye: [15, -9, 1.7], look: [15, -28, 0.5] },
+    { id: 'more-office-from-the-door', eye: [125.8, 9.2, 1.6], look: [130, 11.5, 1.1] },
+  ];
+  if (process.argv.includes('--more')) for (const s of MORE) {
+    await standAt(g, s);
+    await save(g, join(out, `${seed}-${s.id}.png`), s.id);
+  }
   await g.page.evaluate(() => window.__ledgerReads.view(null));
   await g.door.tick({ steps: 2 });
   await save(g, join(out, `${seed}-own-camera.png`), 'own camera');
