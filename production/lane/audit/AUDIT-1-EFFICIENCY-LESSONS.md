@@ -68,7 +68,7 @@ Columns:
 | L15 | Every row names its model, checked (DECISIONS 14 Nov 21:40) | yes | partly. builder and builder_why are on every build line; the session's own model is not logged or checked |
 | L16 | Fetch fresh before quoting (RECIPE 30 Nov, a stale local copy misled helpers) | yes | yes. Merge of origin/stage-1-build, the preflight (build.md 1, 1b) |
 | L17 | Cheap builders pass tests unless a code read judges them (RECIPE 8 Dec) | yes | yes. The reviewer reads five code pieces (review.md 3); doors report state (harness_due) |
-| L18 | One change at a time, kept or dropped on its numbers (his ruling 5 and 7 Nov; RULINGS 8 Nov "moved only after a matching three-task replay"; DECISIONS 8 Dec 09:25 "leaner slice briefs trialled on two steps before becoming the rule") | yes | no. See below |
+| L18 | One change at a time, kept or dropped on its numbers (his ruling 5 and 7 Nov; RULINGS 8 Nov "moved only after a matching three-task replay"; DECISIONS 8 Dec 09:25 "leaner slice briefs trialled on two steps before becoming the rule"; his yes of 8 Dec 10:00 to "one change a week tried on two steps, kept only if the cost per green share falls", ADVISOR-COMMITMENTS.md) | yes | no. See below |
 | L19 | Small pictures for first-round reviews, full size only for final ones (his ruling 11 Nov, RULINGS-ENFORCED) | yes | no. review.md takes 5 to 8 keyframes of each of three stories (15 to 24) with no size for judging; only kept pictures are capped (500 KB) |
 | L20 | Startup files edited at most once a day (his ruling 11 Nov, RULINGS-ENFORCED) | yes, read as briefs and trusted tools | no. 14 commits touched build/briefs on 8 Dec. See the cost below |
 | L21 | Records and process under about 15% of spend, measured every Monday (his ruling 11 Nov, RULINGS-ENFORCED) | yes | no measure. m by minutes is 1.45 (EFFICIENCY-1), but that counts verify and review, not records. No line separates records work |
@@ -137,7 +137,7 @@ Since A4, first attempts are built by Flash (DeepSeek, paid in dollars under his
 7. Tag every session line with the efficiency changes in force (L18).
    - Changes 2 and 3 and the token split landed in one commit (fa751c366, 8 Dec 21:15), change 1 four hours earlier (a03286b4a), the measured f at 09:33 (c76bc1467), and Flash from A4 on 9 Dec (ae57655bc).
    - A4a ran under changes 1 to 4 together, and A4 adds a new builder model.
-   - No change's saving can be separated, and none was trialled on two steps first as the 8 Dec 09:25 decision said for leaner briefs.
+   - No change's saving can be separated, and none was trialled on two steps first, as the 8 Dec 09:25 decision said for leaner briefs and as his yes of 8 Dec 10:00 to the weekly experiment loop (one change a week on two steps) says for every change.
    - Kind of job: a "changes" field on each session line, and a staggered order for the next ones.
 8. Mend the token split (L14).
    - token_split.py is in the build brief (step 7), yet 0 of 3 slices since carry builder_tokens_split.
