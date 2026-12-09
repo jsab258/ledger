@@ -366,7 +366,7 @@ Routes: H P S.
 Builds: L1 RT2-03 2.14.1 3.2.6 3.6.6 3.6.7 3.6.8 RT-14 8.8 10.11 R01 R20 R21 R22 ai-brain/BRAIN-SWITCH.md verb:talk-ask verb:talk-agree verb:talk-refuse verb:talk-offer verb:talk-threaten verb:talk-promise verb:talk-claim verb:talk-smalltalk verb:talk-leave.
 Reads: 6.7 3.6.1; FOUNDATION B.5; data/line-situations.json, lines/frank.json.
 Proves: S01's talk lines.
-Finish: S01's talk by keys, by pad and typed; all ten talk acts on the menu with a named person; a typed line is at most one act, and one matching no suggested line is none; the AI notice once before the first talk; every act a deed.
+Finish: S01's talk by keys, by pad and typed; all ten talk acts on the menu with a named person; a typed line is at most one act, and one matching no suggested line is none; the AI notice once before the first talk; every act a deed. (Amended 9 Dec 2026 by the advisor, from his question of 21:38 about a fetch job in another game.) Each reply's request also holds what the person can see on Frank at that moment (the thing in his hand or holdall, a weapon out, marks or blood, the coat) and what the person is waiting on from him (a job's hand-over, a debt, a promise), each marked here or not; a reply may name either, and says where a missing thing is only if the person saw it put there (he got out of the cab and shut the boot in sight), as for every fact.
 Routes: P S R. Records: the deed record's first fields; save bump.
 
 ### C4 The Ledger
@@ -462,7 +462,7 @@ Routes: all.
 Builds: S05 1.1.8 1.6.7 3.5.1 4.3.4 GD-03 CLK-04 7.17 INV-17 G14 G25 GV5 SM-08 verb:vault verb:drop verb:give-thing.
 Reads: 2.6.1 1.4.1 1.4.2 2.2.3; data/jobs/envelope_landing.json.
 Proves: S05, SM-08.
-Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds. From C7 (LOOK-FIRST-1): the yard, the lane behind the warehouses and the landing readable at night along S05's dark way, the 5 m disc round Frank above 0.05.
+Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds. From C7 (LOOK-FIRST-1): the yard, the lane behind the warehouses and the landing readable at night along S05's dark way, the 5 m disc round Frank above 0.05. (Amended 9 Dec 2026 by the advisor, with C3's line on what a person sees on Frank.) Frank reaching the landing with the envelope anywhere but on him (the cab's boot, the coat left in the cab, dropped on the way): the man asks for it rather than going on as if it came, and mentions the cab only if he saw Frank leave it there; fetched and handed over, the job goes on as written; S05 by the cab route twice with the envelope left in the boot.
 Routes: all.
 
 ### C17 The debt book
