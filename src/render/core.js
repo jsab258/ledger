@@ -4,9 +4,14 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BOUNDS } from '../map.js';
 import { field, GW, GH, FERRY, bake } from '../light.js';
+import { num } from '../game/data.js';
 
 export { THREE };
+// A4a (4.2.1, D19): the prototype's town is kept this far from the map's, which stands in map.json's own frame, until
+// Frank's walk moves onto the map (B-069). Its lamp map, water and rain read places in its own frame (world less this).
+export const OLD = new THREE.Vector3(0, 0, num('kit.old_town.offset_z_m'));
 export const U = {
+  uOld: { value: OLD },
   uLampMap: { value: null },
   uLampOrg: { value: new THREE.Vector2(BOUNDS.x0, BOUNDS.z0) },
   uLampInv: { value: new THREE.Vector2(1 / (GW * 0.75), 1 / (GH * 0.75)) },
@@ -27,9 +32,10 @@ export const U = {
   uNight: { value: 0 },
 };
 const LAMP_PARS = `
-uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside;
+uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
 varying vec3 vWp;
 vec3 lampLight(vec3 wp){
+  wp -= uOld;
   vec3 wn = normalize(cross(dFdx(wp), dFdy(wp)));
   vec4 l = texture2D(uLampMap, (wp.xz + wn.xz * 0.8 - uLampOrg) * uLampInv);
   float fo = uFerry.w * pow(max(0.0, 1.0 - distance(wp.xz, uFerry.xy) / uFerry.z), 1.5) * 0.95;
