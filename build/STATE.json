@@ -957,7 +957,7 @@
   },
   {
    "id": "C24",
-   "title": "Lee's £15 three ways",
+   "title": "Lee's \u00a315 three ways",
    "share": 1.7,
    "planned_hours": [
     0.9,
@@ -1626,6 +1626,18 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0643-review",
+   "role": "review",
+   "step": "review-3",
+   "start": "2026-12-09T06:43:00+01:00",
+   "end": "2026-12-09T06:45:58+01:00",
+   "minutes": 3.0,
+   "did": "review 3 at 614.2 builder minutes: no story or lab green, so code only; five A4a pieces drawn by seed (core.js, effects.js, sync.js, main.js, spine.js) all real; no findings; maptown.js left for the next review",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1674,6 +1686,16 @@
     }
    ],
    "record": "build/REVIEWS/review-2.json"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-09T06:45:58+01:00",
+   "by": "hb-20261209-0643-review",
+   "at_builder_minutes": 614.2,
+   "played": "none (no story or lab green yet): code only",
+   "code": "src/render/core.js, src/render/effects.js, src/render/sync.js, src/main.js, src/game/spine.js real (all A4a)",
+   "findings": [],
+   "record": "build/REVIEWS/review-3.json"
   }
  ],
  "failure_events": [
