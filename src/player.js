@@ -36,6 +36,7 @@ import {
   cameraBlocked,
   DOORS,
 } from './game/mapwalk.js';
+import { standInRoom, unstandRoom } from './game/mapstand.js';
 const WALK_MPS = num('feel.walk_mps');
 const SLOW_WALK_MPS = num('feel.slow_walk_mps');
 const RUN_MPS = num('feel.run_mps');
@@ -317,8 +318,9 @@ export function onKey(code) {
   else if (code === 'KeyT') useKey('T');
   else if (code === 'KeyF') carKey();
   else if (code === 'KeyQ') {
+    // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
-    if (P && !G.tom.inCar) frontUp(P);
+    if (P && !G.tom.inCar && !roomExists(G.tom.space)) frontUp(P);
   } else if (code === 'KeyR') {
     if (F.on) climb();
   } else if (code === 'KeyX') backDown();
@@ -397,6 +399,8 @@ export function enterMapRoom(doorId, quiet) {
   cam.pitch = N_PITCH_0P62;
   cam.dist = N_DIST_6P4;
   snapCam();
+  // A5: the people whose routine has them in this room stand in it while he is here (the map's frame; B-083)
+  standInRoom(e.room);
   if (!quiet && G.hooks.sfx) G.hooks.sfx('door');
   return true;
 }
@@ -408,6 +412,7 @@ export function leaveMapRoom() {
     lx = e.x - d.x,
     ly = e.y - d.y,
     l = Math.hypot(lx, ly) || 1;
+  unstandRoom(t.space);
   t.space = 'street';
   t.x = d.x - (lx / l) * DOOR_STEP_M;
   t.z = d.y - (ly / l) * DOOR_STEP_M;
@@ -499,7 +504,10 @@ export function buildPrompts() {
         run: () => talkTo(P),
         person: true,
       });
-    if (!P.keeper) out.push({ k: 'Q', t: 'Front up' });
+    // B-086: the front-up act is staged in the prototype's rooms (the opponent's place in the fight, the
+    // camera, the room's props); a map room draws its people from mapstand (B-083) and has no fight staging,
+    // so the Q prompt is not offered there. The talk is the map room's act (6.7).
+    if (!P.keeper && !roomExists(t.space)) out.push({ k: 'Q', t: 'Front up' });
   }
   // the hands-on run's fault: Ron wanted a word, stood beside Tom at the office door, and E only went through the
   // door. Somebody who has something to say to him and stands within reach is offered before a door, whichever way
@@ -530,11 +538,13 @@ export function buildPrompts() {
         break;
       }
   } else if (roomExists(t.space)) {
-    // A4: in one of the map's rooms, the street door is the way out (the door itself, from inside)
+    // A4: in one of the map's rooms, the street door is the way out (the door itself, from inside).
+    // A5: a person within talking distance is offered instead: in a small room the use key goes to the
+    // person he stands at, and the door behind him is not put in the same press.
     const d = doorOfRoom(t.space);
     if (d) {
       const e = doorRoomOf(d.id);
-      if (hyp(t.x, t.z, e.x, e.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
+      if (hyp(t.x, t.z, e.x, e.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E'))
         out.push({ k: 'E', t: 'Leave ' + roomName(t.space) + ' by the street door', run: () => leaveMapRoom() });
     }
   } else {
@@ -583,7 +593,10 @@ export function talkTo(P) {
   P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
   unlock();
   const b = beatFor(P);
-  if (b) b();
+  // A5: the written story scenes are staged in the prototype's rooms (dialogue boxes, its camera, its props);
+  // in a room of the map's town the use key opens the free talk. The tour and the other first-hour scenes wait
+  // for the step that stages them in the map's frame (open item in build/HANDOFF.json).
+  if (b && !roomExists(G.tom.space)) b();
   else startTalk(P);
 }
 function useKey(k, again) {
@@ -1022,7 +1035,7 @@ function initTouch(cv) {
       'Front',
       () => {
         const P = target();
-        if (P) frontUp(P);
+        if (P && !roomExists(G.tom.space)) frontUp(P); // B-086: no fronting up in a map room
       },
     ],
     [

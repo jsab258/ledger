@@ -631,7 +631,9 @@ function reset(P) {
   T.hist = [];
   T.used = new Set();
   T.lines = [];
-  T.open = false;
+  // 6.7: the suggested lines and Leave are on the screen from the first moment of a talk; Tab goes to his
+  // own words and back. A5 builds 6.7, so they are shown at once (on a pad they always were, 3.6.6).
+  T.open = true;
   T.sel = 0;
   T.said = 0;
   T.turn = 0;

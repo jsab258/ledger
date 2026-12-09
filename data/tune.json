@@ -17512,6 +17512,26 @@
    "basis": "code",
    "chosen": false,
    "status": "working"
+  },
+  {
+   "key": "code.mapstand.stand_off_m",
+   "value": 0.37,
+   "unit": "m",
+   "group": "code.mapstand",
+   "src": "builder's first value (A5): the gap between a counter's edge and the person stood behind it; Tom's body radius is 0.32 m (src/rules.js TOMS.bodyRadiusMetres) and 0.05 m keeps a hand clear of the counter",
+   "basis": "none",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "code.mapstand.counter_share",
+   "value": 0.25,
+   "unit": "",
+   "group": "code.mapstand",
+   "src": "builder's first value (A5): where along its counter the first person stands, as the share of the counter's length from its middle (a quarter, so the bookkeeper stands at the counter's far end where the book is)",
+   "basis": "none",
+   "chosen": false,
+   "status": "working"
   }
  ]
 }

@@ -60,7 +60,7 @@ CS-13,blueprint part,B4,lab-fight,test/oracles/B4/,test/drivers/lab-fight/,twins
 CS-16,blueprint part,C11,S04,test/oracles/C11/,test/drivers/S04/,twins of S05 off the path,,todo,CS-16,BLUEPRINT-01..06 (filed under its parts-tree part),S05,C11:S04:CS-16,oracle,"Light in stage 1 (owner 3 Dec), full in stage 3: a carried thing is evidence a witness can see on Frank and a search can find, with no body moved or hidden. Built here for verb:carry (C11)."
 CS-17,blueprint part,C26,S08,test/oracles/C26/,test/drivers/S08/,twins of N03 off the path,,todo,CS-17,BLUEPRINT-01..06 (filed under its parts-tree part),N03,C26:S08:CS-17,oracle,
 1.3.12,blueprint part,B5,lab-fight,test/oracles/B5/,test/drivers/lab-fight/,twins of S08 off the path,,todo,1.3.12,BLUEPRINT-01-hands,S08,B5:lab-fight:1.3.12,oracle,
-CS-25,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,CS-25,BLUEPRINT-01..06 (filed under its parts-tree part),S01,A5:S01:CS-25,oracle,Subtitles and settings from S01 (A5); the fight assists are read again at B5 and C25.
+CS-25,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,"src/ui.js; src/state.js (subtitle settings, AX-02; not named in its opening line)",green,CS-25,BLUEPRINT-01..06 (filed under its parts-tree part),S01,A5:S01:CS-25,oracle,Subtitles and settings from S01 (A5); the fight assists are read again at B5 and C25.
 CS-26,blueprint part,B4,lab-fight,test/oracles/B4/,test/drivers/lab-fight/,twins of S08 off the path,,todo,CS-26,BLUEPRINT-01..06 (filed under its parts-tree part),S08,B4:lab-fight:CS-26,oracle,Fight sound and animation (owner's fix 3: the fight's sound in B4).
 CS-28,blueprint part,B7,lab-stealth,test/oracles/B7/,test/drivers/lab-stealth/,twins of S05 off the path,,todo,CS-28,BLUEPRINT-01..06 (filed under its parts-tree part),S05,B7:lab-stealth:CS-28,oracle,"Light in stage 1 (owner 3 Dec), full in stage 2: the edges a player tries while hiding in S05's chase, behind a car or in a doorway, answered by the rule. Built here for verb:hide (B7)."
 CS-29,blueprint part,B5,lab-fight,test/oracles/B5/,test/drivers/lab-fight/,twins of S08 off the path,,todo,CS-29,BLUEPRINT-01..06 (filed under its parts-tree part),S08,B5:lab-fight:CS-29,oracle,
@@ -158,7 +158,7 @@ FIT-F20,blueprint part,C23,S07,test/oracles/C23/,test/drivers/S07/,twins of S07 
 3.5.6,blueprint part,C10,S04,test/oracles/C10/,test/drivers/S04/,twins of S05 off the path,,todo,3.5.6,BLUEPRINT-03-story,S05,C10:S04:3.5.6,oracle,"The job template and its step states are opened with the first job (Ron's ask), before N05 fails it at C13."
 3.5.7,blueprint part,C10,S04,test/oracles/C10/,test/drivers/S04/,twins of S04 off the path,,todo,3.5.7,BLUEPRINT-03-story,S04,C10:S04:3.5.7,oracle,
 GD-08,blueprint part,C10,S04,test/oracles/C10/,test/drivers/S04/,twins of S04 off the path,,todo,GD-08,BLUEPRINT-01..06 (filed under its parts-tree part),S04,C10:S04:GD-08,oracle,
-3.6.1,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,3.6.1,BLUEPRINT-03-story,S01,A5:S01:3.6.1,oracle,Live talk runs only on his PC; in the cloud the talk screen uses the written path.
+3.6.1,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/talk.js; src/ui.js openTalk (the written path); src/game/mapstand.js,green,3.6.1,BLUEPRINT-03-story,S01,A5:S01:3.6.1,oracle,Live talk runs only on his PC; in the cloud the talk screen uses the written path.
 3.6.3,blueprint part,C1,S01,test/oracles/C1/,test/drivers/S01/,twins of S01 off the path,,todo,3.6.3,BLUEPRINT-03-story,S01,C1:S01:3.6.3,oracle,
 3.6.4,blueprint part,C28,S09,test/oracles/C28/,test/drivers/S09/,twins of S09 off the path,,todo,3.6.4,BLUEPRINT-03-story,S09,C28:S09:3.6.4,oracle,
 3.6.5,blueprint part,C10,S04,test/oracles/C10/,test/drivers/S04/,twins of S03 off the path,,todo,3.6.5,BLUEPRINT-03-story,S03,C10:S04:3.6.5,oracle,
@@ -200,12 +200,12 @@ FIT-P45,blueprint part,C1,S01,test/oracles/C1/,test/drivers/S01/,twins of S01 of
 5.2.1,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,"src/render/rig.js (prototype, not named in its opening line)",green,5.2.1,BLUEPRINT-05-looks-sound,S01,A4:S01:5.2.1,visual rubric,
 5.2.2,blueprint part,B4,lab-fight,test/oracles/B4/,test/drivers/lab-fight/,twins of S08 off the path,,todo,5.2.2,BLUEPRINT-05-looks-sound,S08,B4:lab-fight:5.2.2,visual rubric,
 5.2.3,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,"src/render/rig.js (prototype, not named in its opening line)",green,5.2.3,BLUEPRINT-05-looks-sound,S01,A4:S01:5.2.3,visual rubric,
-5.2.4,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,5.2.4,BLUEPRINT-05-looks-sound,S01,A5:S01:5.2.4,visual rubric,
+5.2.4,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,"src/game/mapstand.js; src/render/sync.js (light form: the figure at about 1.5 m, no face)",green,5.2.4,BLUEPRINT-05-looks-sound,S01,A5:S01:5.2.4,visual rubric,
 5.2.5,blueprint part,C1b,S01,test/oracles/C1b/,test/drivers/S01/,twins of S01 off the path,,todo,5.2.5,BLUEPRINT-05-looks-sound,S01,C1b:S01:5.2.5,visual rubric,"Bodies, faces, hair and clothes: C1b, split from C1 (job O)."
 5.2.6,blueprint part,C19,S06,test/oracles/C19/,test/drivers/S06/,twins of S06 off the path,,todo,5.2.6,BLUEPRINT-05-looks-sound,S06,C19:S06:5.2.6,visual rubric,"S03 to S06 in STAGES; what a body shows comes from the memory store, built at C19, so S06 is its first proof."
 5.2.7,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,"src/render/rig.js (prototype, not named in its opening line)",green,5.2.7,BLUEPRINT-05-looks-sound,S01,A4:S01:5.2.7,visual rubric,
 5.2.8,blueprint part,B4,lab-fight,test/oracles/B4/,test/drivers/lab-fight/,twins of S08 off the path,,todo,5.2.8,BLUEPRINT-05-looks-sound,S08,B4:lab-fight:5.2.8,visual rubric,
-5.2.9,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,5.2.9,BLUEPRINT-05-looks-sound,S01,A5:S01:5.2.9,visual rubric,
+5.2.9,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,light form only: no mouth in the browser (Unreal-only); the subtitle in src/ui.js,green,5.2.9,BLUEPRINT-05-looks-sound,S01,A5:S01:5.2.9,visual rubric,
 5.3.1,blueprint part,A4a,S01,test/oracles/A4a/,none at A4a (two seeds); played by test/drivers/S01/ from that story's steps,twins of S01 off the path,src/render/maptown.js,green,5.3.1,BLUEPRINT-05-looks-sound,S01,A4a:S01:5.3.1,visual rubric,"Quay Street's 3D town from data/map.json, built at A4a before A4 walks it (job O). Step proves no story: its oracle runs from two seeds (M5)."
 5.3.2,blueprint part,C6,S01,test/oracles/C6/,test/drivers/S01/,twins of S01 off the path,,todo,5.3.2,BLUEPRINT-05-looks-sound,S01,C6:S01:5.3.2,visual rubric,
 5.3.3,blueprint part,C6,S01,test/oracles/C6/,test/drivers/S01/,twins of S01 off the path,,todo,5.3.3,BLUEPRINT-05-looks-sound,S01,C6:S01:5.3.3,visual rubric,
@@ -220,9 +220,9 @@ FIT-P45,blueprint part,C1,S01,test/oracles/C1/,test/drivers/S01/,twins of S01 of
 5.5.5,blueprint part,B3,lab-driving,test/oracles/B3/,test/drivers/lab-driving/,twins of S02 off the path,,todo,5.5.5,BLUEPRINT-05-looks-sound,S02,B3:lab-driving:5.5.5,oracle,Owner's fix 3: car sound with gear changes in the driving yard.
 5.5.6,blueprint part,B4,lab-fight,test/oracles/B4/,test/drivers/lab-fight/,twins of S08 off the path,,todo,5.5.6,BLUEPRINT-05-looks-sound,S08,B4:lab-fight:5.5.6,oracle,Owner's fix 3: fight sound in B4.
 5.5.7,blueprint part,C2b,S01,test/oracles/C2b/,test/drivers/S01/,twins of S01 off the path,,todo,5.5.7,BLUEPRINT-05-looks-sound,S01,C2b:S01:5.5.7,oracle,
-5.6.1,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,5.6.1,BLUEPRINT-05-looks-sound,S01,A5:S01:5.6.1,oracle,"Prepared voice lines of Ron, Sheila and Darren made on his PC (4.13); the subtitle alone until a file arrives."
-5.6.2,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,5.6.2,BLUEPRINT-05-looks-sound,S01,A5:S01:5.6.2,oracle,Made on his PC with its watermark (4.13); the build checks each arrival.
-5.6.3,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,5.6.3,BLUEPRINT-05-looks-sound,S01,A5:S01:5.6.3,oracle,
+5.6.1,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/audio.js (placeholder voice with each subtitle; the file fold of 4.13 owed; not named in its opening line),green,5.6.1,BLUEPRINT-05-looks-sound,S01,A5:S01:5.6.1,oracle,"Prepared voice lines of Ron, Sheila and Darren made on his PC (4.13); the subtitle alone until a file arrives."
+5.6.2,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/audio.js (owed: the arrival check of a PC file; not named in its opening line),green,5.6.2,BLUEPRINT-05-looks-sound,S01,A5:S01:5.6.2,oracle,Made on his PC with its watermark (4.13); the build checks each arrival.
+5.6.3,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/audio.js; src/ui.js (subtitle alone until a file comes; not named in its opening line),green,5.6.3,BLUEPRINT-05-looks-sound,S01,A5:S01:5.6.3,oracle,
 5.7.1,blueprint part,C2c,S01,test/oracles/C2c/,test/drivers/S01/,twins of S01 off the path,,todo,5.7.1,BLUEPRINT-05-looks-sound,S01,C2c:S01:5.7.1,oracle,
 FIT-P09,blueprint part,C2c,S01,test/oracles/C2c/,test/drivers/S01/,twins of S01 off the path,,todo,FIT-P09,BLUEPRINT-01..06 (filed under its parts-tree part),S01,C2c:S01:FIT-P09,oracle,
 5.8.1,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,src/game/mapwalk.js,green,5.8.1,BLUEPRINT-05-looks-sound,S01,A4:S01:5.8.1,oracle,
@@ -236,7 +236,7 @@ GV-06,blueprint part,C26,S08,test/oracles/C26/,test/drivers/S08/,twins of S08 of
 5.11.3,blueprint part,C1b,S01,test/oracles/C1b/,test/drivers/S01/,twins of S01 off the path,,todo,5.11.3,BLUEPRINT-05-looks-sound,S01,C1b:S01:5.11.3,visual rubric,"Bodies, faces, hair and clothes: C1b, split from C1 (job O)."
 5.11.4,blueprint part,C7,S01,test/oracles/C7/,test/drivers/S01/,twins of S01 off the path,,todo,5.11.4,BLUEPRINT-05-looks-sound,S01,C7:S01:5.11.4,visual rubric,"Built at C7, before B1 (LOOK-FIRST-1); the standards for what the cab (B2), C1 and C1b add are checked at C1b."
 6.1.1,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,"src/player.js; src/ui.js (prompt, data-door)",green,6.1.1,BLUEPRINT-06-interface,S01,A4:S01:6.1.1,oracle,
-6.1.2,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,6.1.2,BLUEPRINT-06-interface,S01,A5:S01:6.1.2,oracle,
+6.1.2,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/ui.js; src/index.html; src/game/mapstand.js,green,6.1.2,BLUEPRINT-06-interface,S01,A5:S01:6.1.2,oracle,
 6.1.3,blueprint part,C19,S06,test/oracles/C19/,test/drivers/S06/,twins of S06 off the path,,todo,6.1.3,BLUEPRINT-06-interface,S06,C19:S06:6.1.3,oracle,
 6.1.5,blueprint part,C9,S02,test/oracles/C9/,test/drivers/S02/,twins of S02 off the path,,todo,6.1.5,BLUEPRINT-06-interface,S02,C9:S02:6.1.5,oracle,
 6.2.1,blueprint part,C4,S01,test/oracles/C4/,test/drivers/S01/,twins of S06 off the path,,todo,6.2.1,BLUEPRINT-06-interface,S06,C4:S01:6.2.1,oracle,
@@ -246,7 +246,7 @@ GV-06,blueprint part,C26,S08,test/oracles/C26/,test/drivers/S08/,twins of S08 of
 6.4,blueprint part,A6,S01,test/oracles/A6/,test/drivers/S01/,twins of S06 off the path,,todo,6.4,BLUEPRINT-06-interface,S06,A6:S01:6.4,oracle,
 6.5,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,src/game/feel.js,green,6.5,BLUEPRINT-06-interface,S01,A4:S01:6.5,oracle,
 6.6,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S09 off the path,src/player.js; src/game/dial.js,green,6.6,BLUEPRINT-06-interface,S09,A4:S01:6.6,oracle,
-6.7,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,6.7,BLUEPRINT-06-interface,S01,A5:S01:6.7,oracle,
+6.7,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/ui.js openTalk; src/talk.js; src/player.js talkTo; src/game/mapstand.js,green,6.7,BLUEPRINT-06-interface,S01,A5:S01:6.7,oracle,
 RT-14,blueprint part,C3,S01,test/oracles/C3/,test/drivers/S01/,twins of N02 off the path,,todo,RT-14,BLUEPRINT-01..06 (filed under its parts-tree part),N02,C3:S01:RT-14,oracle,
 6.9,blueprint part,C8,S02,test/oracles/C8/,test/drivers/S02/,twins of S02 off the path,,todo,6.9,BLUEPRINT-06-interface,S02,C8:S02:6.9,oracle,
 6.10,blueprint part,C2,S01,test/oracles/C2/,test/drivers/S01/,twins of S01 off the path,,todo,6.10,BLUEPRINT-06-interface,S01,C2:S01:6.10,oracle,"Light in stage 1 (owner 3 Dec), full in stage 2: reading a letter or paper Frank holds, its words on screen. Built here for verb:read (C2)."
@@ -262,7 +262,7 @@ GD-05,blueprint part,C30,S09,test/oracles/C30/,test/drivers/S09/,twins of S09 of
 GD-02,blueprint part,C28,S09,test/oracles/C28/,test/drivers/S09/,twins of S09 off the path,,todo,GD-02,BLUEPRINT-07-shape,S09,C28:S09:GD-02,oracle,
 FIT-F32,blueprint part,C29,S09,test/oracles/C29/,test/drivers/S09/,twins of S09 off the path,,todo,FIT-F32,BLUEPRINT-07-shape,S09,C29:S09:FIT-F32,oracle,
 7.13,blueprint part,A1,S02,test/oracles/A1/,none at A1 (two seeds); played by test/drivers/S02/ from that story's steps; the harness monitors,twins of S02 off the path,src/game/data.js src/game/time.js,green,7.13,BLUEPRINT-07-shape,S02,A1:S02:7.13,invariant,Step proves no story: its oracle runs from two seeds (M5).
-RT-18,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,RT-18,BLUEPRINT-07-shape,S01,A5:S01:RT-18,oracle,
+RT-18,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,"src/main.js (paused in talk; prototype, not named in its opening line)",green,RT-18,BLUEPRINT-07-shape,S01,A5:S01:RT-18,oracle,
 RT2-20,blueprint part,C8,S02,test/oracles/C8/,test/drivers/S02/,twins of S02 off the path,,todo,RT2-20,BLUEPRINT-07-shape,S02,C8:S02:RT2-20,oracle,
 CLK-01,blueprint part,D2,S01,test/oracles/D2/,none at D2 (two seeds); played by test/drivers/S01/ from that story's steps,twins of S01 off the path,,todo,CLK-01,BLUEPRINT-07-shape,S01,D2:S01:CLK-01,oracle,Step proves no story: its oracle runs from two seeds (M5).
 CLK-02,blueprint part,C23,S07,test/oracles/C23/,test/drivers/S07/,twins of S07 off the path,,todo,CLK-02,BLUEPRINT-07-shape,S07,C23:S07:CLK-02,oracle,
@@ -285,8 +285,8 @@ OUT-10,blueprint part,D1,S37-S41,test/oracles/D1/,test/drivers/<every story>/ (g
 OUT-11,blueprint part,D1,S37-S41,test/oracles/D1/,test/drivers/<every story>/ (guards); the harness monitors,guard twins over every story,,todo,OUT-11,BLUEPRINT-07-shape,S37-S41,D1:S37-S41:OUT-11,invariant,An absence: checked over every story at D1 and as an invariant or scan from A1.
 OUT-12,blueprint part,D1,S37-S41,test/oracles/D1/,test/drivers/<every story>/ (guards); the harness monitors,"watch line: Frank never dies, no game over",,todo,OUT-12,BLUEPRINT-07-shape,S37-S41,D1:S37-S41:OUT-12,invariant,An absence: checked over every story at D1 and as an invariant or scan from A1.
 OUT-13,blueprint part,D1,S37-S41,test/oracles/D1/,test/drivers/<every story>/ (guards); the harness monitors,fixed scan: children,,todo,OUT-13,BLUEPRINT-07-shape,S37-S41,D1:S37-S41:OUT-13,invariant,An absence: checked over every story at D1 and as an invariant or scan from A1.
-AX-01,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,AX-01,BLUEPRINT-08-technical,S01,A5:S01:AX-01,oracle,
-AX-02,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,AX-02,BLUEPRINT-08-technical,S01,A5:S01:AX-02,oracle,
+AX-01,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/ui.js; src/index.html,green,AX-01,BLUEPRINT-08-technical,S01,A5:S01:AX-01,oracle,
+AX-02,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/ui.js; src/state.js; src/main.js,green,AX-02,BLUEPRINT-08-technical,S01,A5:S01:AX-02,oracle,
 AX-03,blueprint part,C25,S08,test/oracles/C25/,test/drivers/S08/,twins of S08 off the path,,todo,AX-03,BLUEPRINT-08-technical,S08,C25:S08:AX-03,oracle,
 AX-04,blueprint part,A6,S01,test/oracles/A6/,test/drivers/S01/,twins of S06 off the path,,todo,AX-04,BLUEPRINT-08-technical,S06,A6:S01:AX-04,oracle,
 AX-05,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,"src/ui.js; src/state.js (prototype, not named in its opening line)",green,AX-05,BLUEPRINT-08-technical,S01,A4:S01:AX-05,oracle,
@@ -294,7 +294,7 @@ AX-06,blueprint part,A6,S01,test/oracles/A6/,test/drivers/S01/,twins of S06 off 
 AX-07,blueprint part,A6,S01,test/oracles/A6/,test/drivers/S01/,twins of S06 off the path,,todo,AX-07,BLUEPRINT-08-technical,S06,A6:S01:AX-07,oracle,
 AX-09,blueprint part,A6,S01,test/oracles/A6/,test/drivers/S01/,twins of S06 off the path,,todo,AX-09,BLUEPRINT-08-technical,S06,A6:S01:AX-09,oracle,
 AX-10,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S01 off the path,"src/main.js; src/ui.js (pause on blur, prototype, not named in its opening line)",green,AX-10,BLUEPRINT-08-technical,S01,A4:S01:AX-10,oracle,
-8.6.1,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,8.6.1,BLUEPRINT-08-technical,S01,A5:S01:8.6.1,oracle,
+8.6.1,blueprint part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,src/audio.js; src/ui.js (the written line plays; not named in its opening line),green,8.6.1,BLUEPRINT-08-technical,S01,A5:S01:8.6.1,oracle,
 8.8,blueprint part,C3,S01,test/oracles/C3/,test/drivers/S01/; the harness monitors,fixed scan: content,,todo,8.8,BLUEPRINT-08-technical,S01,C3:S01:8.8,invariant,The runtime content guard on every suggested and typed line; the content scan also runs from A1.
 8.9,blueprint part,A3,S01,test/oracles/A3/,none at A3 (two seeds); played by test/drivers/S01/ from that story's steps; the harness monitors,twins of S01 off the path,data/ui-text.json data/ledger-texts.json src/game/spine.js,green,8.9,BLUEPRINT-08-technical,S01,A3:S01:8.9,invariant,Step proves no story: its oracle runs from two seeds (M5).
 8.10,blueprint part,A4,S01,test/oracles/A4/,test/drivers/S01/,twins of S08 off the path,src/game/mapwalk.js,green,8.10,BLUEPRINT-08-technical,S08,A4:S01:8.10,oracle,
@@ -341,7 +341,7 @@ CS-14,combat part,C25,S08,test/oracles/C25/,test/drivers/S08/,twins of S08 off t
 CS-15,combat part,C25,S08,test/oracles/C25/,test/drivers/S08/,twins of N05 off the path,,todo,CS-15,combat/COMBAT-SYSTEM.md,N05,C25:S08:CS-15:combat,oracle,
 CS-16,combat part,C11,S04,test/oracles/C11/,test/drivers/S04/,twins of S05 off the path,,todo,CS-16,combat/COMBAT-SYSTEM.md,S05,C11:S04:CS-16:combat,oracle,"Light in stage 1 (owner 3 Dec), full in stage 3: a carried thing is evidence a witness can see on Frank and a search can find, with no body moved or hidden. Built here for verb:carry (C11)."
 CS-17,combat part,C26,S08,test/oracles/C26/,test/drivers/S08/,twins of N03 off the path,,todo,CS-17,combat/COMBAT-SYSTEM.md,N03,C26:S08:CS-17:combat,oracle,
-CS-25,combat part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,,todo,CS-25,combat/COMBAT-SYSTEM.md,S01,A5:S01:CS-25:combat,oracle,
+CS-25,combat part,A5,S01,test/oracles/A5/,test/drivers/S01/,twins of S01 off the path,"src/ui.js; src/state.js (subtitle settings, AX-02; not named in its opening line)",green,CS-25,combat/COMBAT-SYSTEM.md,S01,A5:S01:CS-25:combat,oracle,
 CS-28,combat part,B7,lab-stealth,test/oracles/B7/,test/drivers/lab-stealth/,twins of S05 off the path,,todo,CS-28,combat/COMBAT-SYSTEM.md,S05,B7:lab-stealth:CS-28:combat,oracle,"Light in stage 1 (owner 3 Dec), full in stage 2: the edges a player tries while hiding in S05's chase, behind a car or in a doorway, answered by the rule. Built here for verb:hide (B7)."
 CS-29,combat part,B5,lab-fight,test/oracles/B5/,test/drivers/lab-fight/,twins of S08 off the path,,todo,CS-29,combat/COMBAT-SYSTEM.md,S08,B5:lab-fight:CS-29:combat,oracle,
 CS-30,combat part,B5,lab-fight,test/oracles/B5/,test/drivers/lab-fight/,twins of S08 off the path,,todo,CS-30,combat/COMBAT-SYSTEM.md,S08,B5:lab-fight:CS-30:combat,oracle,
@@ -376,7 +376,7 @@ INV-26,inventory item,B2,lab-driving,test/oracles/B2/,test/drivers/lab-driving/,
 INV-27,inventory item,C11,S04,test/oracles/C11/,test/drivers/S04/,data checks; twins of S04,,todo,5.1.4 1.6.6,INVENTORY.md,S04,C11:S04:INV-27,oracle,
 INV-28,inventory item,C1,S01,test/oracles/C1/,test/drivers/S01/,data checks; twins of S01,,todo,FIT-P45,INVENTORY.md,S01,C1:S01:INV-28,oracle,
 INV-29,inventory item,C9,S02,test/oracles/C9/,test/drivers/S02/,data checks; twins of S02,,todo,5.5.7,INVENTORY.md,S02,C9:S02:INV-29,oracle,
-INV-30,inventory item,A5,S01,test/oracles/A5/,test/drivers/S01/,data checks; twins of S01,,todo,3.6.1,INVENTORY.md,S01,A5:S01:INV-30,oracle,
+INV-30,inventory item,A5,S01,test/oracles/A5/,test/drivers/S01/,data checks; twins of S01,src/talk.js; src/ui.js (S01 talk on the written path; not named in its opening line),green,3.6.1,INVENTORY.md,S01,A5:S01:INV-30,oracle,
 INV-32,inventory item,P0,,harness/ (phase 0),none,data checks; twins of S01,,todo,9.13.3,INVENTORY.md,S01,P0:INV-32,invariant,"Not game code: met by phase 0 or the method (harness, tools, forecast, records)."
 INV-33,inventory item,P0,,harness/ (phase 0),none,data checks,,todo,9.10,INVENTORY.md,,P0:INV-33,invariant,"Not game code: met by phase 0 or the method (harness, tools, forecast, records)."
 TP-01,tech plan item,A1,S01,test/oracles/A1/,none at A1 (two seeds); played by test/drivers/S01/ from that story's steps,twins of S01 off the path,src/clock.js src/game/step.js src/main.js,green,8.11.1,TECH-PLAN.md,S01,A1:S01:TP-01,oracle,Step proves no story: its oracle runs from two seeds (M5).

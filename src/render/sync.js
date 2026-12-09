@@ -175,19 +175,23 @@ export function syncActors(dt, camera) {
   for (const P of G.named.concat(G.crowd)) {
     const c = S.chars[P.id];
     if (!c) continue;
+    // A5: a person who stands in a room of the map's town (src/game/mapstand.js) is drawn in the map's frame,
+    // as Frank is; everyone else stays in the prototype's town.
+    const roomMap = roomExists(P.space);
+    const zScene = roomMap ? -P.z - OLD.z : P.z;
     const vis =
       !P.gone &&
       !P.dead &&
       P.space === t.space &&
       P.space !== 'home' &&
-      hyp(P.x, P.z, cx, cz) < 110 &&
+      hyp(P.x, zScene, cx, cz) < 110 &&
       !P.inCar;
     c.mesh.visible = vis;
     if (!vis) continue;
-    const y = groundY(P.x, P.z);
-    c.mesh.position.set(P.x, y, P.z);
-    c.mesh.rotation.y = P.ang;
-    const dist = hyp(P.x, P.z, cx, cz),
+    const y = roomMap ? 0 : groundY(P.x, P.z);
+    c.mesh.position.set(P.x, y, zScene);
+    c.mesh.rotation.y = roomMap ? Math.PI - P.ang : P.ang;
+    const dist = hyp(P.x, zScene, cx, cz),
       near = dist < 60;
     c.lodFar = dist > LOD.far;
     if (near) {
@@ -232,7 +236,7 @@ export function syncActors(dt, camera) {
         c.held = P.weapon;
       }
     }
-    blobs.push([P.x, y, P.z, P.down ? 1.6 : 0.85]);
+    blobs.push([P.x, y, zScene, P.down ? 1.6 : 0.85]);
   }
   // at the windows: somebody stood at the glass, and the head follows him when the seeing rule says they have him
   if (S.busts) {

@@ -1,3 +1,4 @@
 [
- "test/drivers/S01/walk.mjs"
+ "test/drivers/S01/walk.mjs",
+ "test/drivers/S01/to-sheila.mjs"
 ]
