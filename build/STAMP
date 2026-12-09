@@ -1,8 +1,8 @@
 {
- "run": "advisor-audit-20261209-1033",
- "role": "advisor",
+ "run": "hb-20261209-1043-build",
+ "role": "build",
  "step": "A4",
- "claimed": "2026-12-09T09:33:25+00:00",
- "refreshed": "2026-12-09T09:33:31+00:00",
- "state": "stopped"
+ "claimed": "2026-12-09T09:43:57+00:00",
+ "refreshed": "2026-12-09T09:43:57+00:00",
+ "state": "claimed"
 }
