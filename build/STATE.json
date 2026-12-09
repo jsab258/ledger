@@ -1614,6 +1614,18 @@
    "builder_tokens": 333967,
    "builder_ms": 2503027,
    "checkpoint": "57ad5af9"
+  },
+  {
+   "run": "hb-20261209-0544-verify",
+   "role": "verify",
+   "step": "A4a",
+   "start": "2026-12-09T05:44:00+01:00",
+   "end": "2026-12-09T06:25:00+01:00",
+   "minutes": 41,
+   "did": "A4a attempt 2 verified green (fe14dcb1, recorded f8dcbd2f): ready-made start matched; stage-1-wip/A4a brought up to date; guards clean; build e1c6e562d229 matched the builder's; A4a O1 to O4 twice with the same record on both seeds, O3 judged on all twelve frames; A1 all eleven, A2 three and A3 four pass; dead rules 0; monitors over 6,000 ticks twice show only the base list and A1 finding 2, door outputs valid, one tick-budget reading of 4.3 ms taken as box noise (head 3.7 the same way; src/game unchanged) and carried to A4; B-078 accepted; coverage, codebase map and progress updated. The perturbations piece due before A4 not begun beyond a survey, carried in in_hand",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1858,7 +1870,14 @@
    "why": "the builder's flags B-070, B-071, B-072: the opening's frame mirrored data/map.json; the landing stand stood inside quay_snooker's plot, the office stand in the back room against its note"
   }
  ],
- "in_hand": {},
+ "in_hand": {
+  "by": "hb-20261209-0544-verify",
+  "at": "2026-12-09T06:24:00+01:00",
+  "job": "harness piece due before A4: perturbations for second routes (BUILD-METHOD 4.12, 4.5 point 3), then A4's opening",
+  "state": "not begun beyond a survey; about 35 minutes were left before the wrap-up after A4a green, too few to build the piece, catch it on two planted faults and pass it on a clean build (one A1 run takes about 10 minutes in this box)",
+  "found": "the door contract already takes press with device keyboard, mouse or pad (harness/door-contract.schema.json pressArgs) and save, restore; src/main.js reads a doorPad beside navigator.getGamepads(), so pad for keys can go through the door's pad device or a stubbed Gamepad; the pad map is VERB-BOOK.md's (production/lane/blueprint). A4's Routes are P and R.",
+  "plan": "harness/perturb.mjs: a wrapper over an opened game's door that the driver never sees, picking one route by seed from the step block's Routes line and never outside the story's window; P turns each keyboard press into the pad control VERB-BOOK maps to it; R saves before the consequence the step names and restores, then lets the driver go on; S saves and continues mid-way; H and N spend the wait key within the window. Planted faults: a scratch build that ignores pad input must fail under P; a scratch build whose restore rerolls must fail under R. Clean: A1 to A4a oracles still pass with each route applied where valid. Then mark it done in harness_due, audit line, and open A4."
+ },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
