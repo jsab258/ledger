@@ -241,5 +241,427 @@
    "Two new radio voices on a listening page (your casting)",
    "the radio work starts"
   ]
+ ],
+ "steps": [
+  {
+   "id": "A1",
+   "title": "The start and the fixed step",
+   "share": 1.7,
+   "state": "done",
+   "who": "built by Fable"
+  },
+  {
+   "id": "A2",
+   "title": "Dead rules to zero",
+   "share": 1.2,
+   "state": "done",
+   "who": "built by Opus"
+  },
+  {
+   "id": "A3",
+   "title": "The data spine",
+   "share": 1.3,
+   "state": "done",
+   "who": "built by Opus"
+  },
+  {
+   "id": "A4a",
+   "title": "Quay Street from the map",
+   "share": 1.7,
+   "state": "done",
+   "who": "built by Fable"
+  },
+  {
+   "id": "A4",
+   "title": "Walking off the ferry",
+   "share": 1.7,
+   "state": "here",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "A5",
+   "title": "Talking to Sheila",
+   "share": 1.7,
+   "state": "next",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "A6",
+   "title": "Saving and loading",
+   "share": 1.3,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C5",
+   "title": "The grade and the light",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C6",
+   "title": "Wet streets and rain",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C7",
+   "title": "Night and air",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B1",
+   "title": "The Labs menu and the walking lab",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B2",
+   "title": "The cab",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B3",
+   "title": "The driving yard",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B4",
+   "title": "The fight core",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B5",
+   "title": "The fight ring",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B6",
+   "title": "Sight and sound",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B7",
+   "title": "The stealth yard",
+   "share": 1.3,
+   "state": "ahead",
+   "who": "Opus (trial)"
+  },
+  {
+   "id": "B8",
+   "title": "The player's gun",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B8b",
+   "title": "Armed men and cover",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B8c",
+   "title": "Crews, flanks and the hunt",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "B9",
+   "title": "The labs page",
+   "share": 0.9,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C1",
+   "title": "The crowd",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C1b",
+   "title": "Bodies, faces and clothes",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C2",
+   "title": "Sheila's walk-round",
+   "share": 1.3,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C2b",
+   "title": "The Hook's sound",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C2c",
+   "title": "The radio station",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Opus (trial)"
+  },
+  {
+   "id": "C3",
+   "title": "The act menu",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C4",
+   "title": "The Ledger",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C7b",
+   "title": "The rest of the Hook and its traffic",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C8",
+   "title": "Fares by landmark",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C8b",
+   "title": "The radio set and the telephone",
+   "share": 1.2,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C9",
+   "title": "The watch, the clocks and dusk",
+   "share": 1.2,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C10",
+   "title": "Ron's ask",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C11",
+   "title": "The coat and the drawer",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C12",
+   "title": "One owner per fact",
+   "share": 1.2,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C13",
+   "title": "The constable",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C14",
+   "title": "Chase and search",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C15",
+   "title": "Fail forward",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C16",
+   "title": "The yard, the lanes and the landing",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C17",
+   "title": "The debt book",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C18",
+   "title": "Fronting up",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C19",
+   "title": "It comes back",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C20",
+   "title": "The count and the wash",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C21",
+   "title": "Every act on suggested lines",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C22",
+   "title": "Every act by pad and typed",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C23",
+   "title": "The day shift",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C24",
+   "title": "Lee's £15 three ways",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C25",
+   "title": "The first fight in the town",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C26",
+   "title": "The named witness",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C27",
+   "title": "Searching a downed man",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C28",
+   "title": "The town by hour and weather",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C29",
+   "title": "Happenings",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C30",
+   "title": "A side story",
+   "share": 1.2,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C31",
+   "title": "Minding",
+   "share": 1.2,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C32",
+   "title": "Hold-ups, light",
+   "share": 1.2,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "C33",
+   "title": "The quiet routes",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "C34",
+   "title": "The counter lift and the coat slot",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Fable"
+  },
+  {
+   "id": "D1",
+   "title": "The guards over every story",
+   "share": 1.7,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "D2",
+   "title": "The first-hour bars",
+   "share": 1.2,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  },
+  {
+   "id": "D3",
+   "title": "Replay and hand-off",
+   "share": 2.1,
+   "state": "ahead",
+   "who": "Flash first, then Opus"
+  }
  ]
 }

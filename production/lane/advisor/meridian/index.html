@@ -85,6 +85,16 @@ h2{font:800 20px/1.2 var(--display)}
 .who.you{background:var(--brick);border-color:var(--brick);color:var(--surface)}
 .who.acct2{border-style:dashed}
 .road{list-style:none;margin:0;padding:0}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
+.steps .sid{font:700 13px/1.4 var(--mono);color:var(--muted)}
+.steps .stt{font-size:15px;min-width:0}
+.steps .sw{grid-column:2/4;font-size:12.5px;color:var(--muted)}
+.steps .sx{font:600 12px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.steps li.done .sid{color:var(--ok)} .steps li.done .stt{color:var(--muted)}
+.steps li.here{background:color-mix(in srgb,var(--brick) 10%,transparent)} .steps li.here .sid{color:var(--brick)}
+.steps li.next .sid{color:var(--line)}
+.steps .grp{display:block;padding:14px 0 4px;font:800 13px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
 .stop{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-bottom:14px}
 .stop::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:5px;background:var(--line)}
 .stop:first-child::before{top:10px}
@@ -152,6 +162,12 @@ footer{border-top:1px solid var(--rule);padding-top:12px}
   </section>
 
   <section style="display:grid;gap:10px">
+    <h2>The 60 steps</h2>
+    <p class="small" id="stepsNote">In build order. A share is the step's part of stage 1, out of 100. Done steps are green, the step being built is marked, and the next is in blue.</p>
+    <ul class="steps" id="steps"></ul>
+  </section>
+
+  <section style="display:grid;gap:10px">
     <h2>When the cost gets checked</h2>
     <ul class="ul" id="checks"></ul>
   </section>
@@ -211,6 +227,19 @@ footer{border-top:1px solid var(--rule);padding-top:12px}
     }
     const road = $("road"); road.replaceChildren();
     for (const s of d.road || []){ const li = el("li", "stop " + (s.state || "")); li.append(el("i")); const b = el("div"); b.append(el("b", null, s.name)); if (s.what) b.append(el("span", null, s.what)); li.append(b); road.append(li); }
+    const steps = $("steps"); steps.replaceChildren();
+    const grpName = {A: "A. Thin slice", B: "B. Labs", C: "C. Stories", D: "D. Checks"};
+    let lastG = null, seenC = false;
+    for (const x of d.steps || []){
+      const g = (x.id || "?")[0];
+      if (g !== lastG){ const name = (g === "C" && !seenC) ? "The street's look (C5 to C7, moved early)" : (grpName[g] || g); if (g === "C") seenC = true; const gl = el("li"); gl.style.display = "block"; gl.style.padding = "0"; gl.style.border = "0"; gl.append(el("span", "grp", name)); steps.append(gl); lastG = g; }
+      const li = el("li", x.state || "");
+      li.append(el("span", "sid", x.id), el("span", "stt", x.title || ""), el("span", "sx", (x.share != null ? x.share.toFixed(1) : "")));
+      const sw = el("span", "sw", (x.state === "done" ? "done, " : x.state === "here" ? "being built now, " : x.state === "next" ? "next, " : "") + (x.who || ""));
+      li.append(sw); steps.append(li);
+    }
+    const nd = (d.steps || []).filter(x => x.state === "done").length;
+    if ((d.steps || []).length) $("stepsNote").textContent = nd + " of " + d.steps.length + " done. In build order; a step's number on the right is its share of stage 1, out of 100.";
     const ch = $("checks"); ch.replaceChildren(); for (const c of d.checkpoints || []) ch.append(el("li", null, c));
     const wt = $("waits"); wt.replaceChildren(); for (const [w, u] of d.waiting || []){ const li = el("li"); li.append(el("span", null, w), el("span", "u", "Waits until " + u)); wt.append(li); }
     if (d.updated){ const t = new Date(d.updated); $("updated").textContent = "Updated " + t.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"}) + ", " + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ". Numbers are verified build progress, never estimates."; }
