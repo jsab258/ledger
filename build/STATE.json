@@ -2062,6 +2062,23 @@
     "output": 9067
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-2343-verify",
+   "role": "verify",
+   "step": "A6",
+   "start": "2026-12-09T23:44:00+01:00",
+   "end": "2026-12-10T00:27:00+01:00",
+   "minutes": 43,
+   "did": "A6 attempt 2 verified green (6e15bf1be): ready-made start matched; stage-1-wip/A6 brought up to date (b65e5808) and pushed; all seven checks pass on build 57f40ab2b0b3 (O1 to O5 twice on both seeds with the same record; second route P on 1990 and R on 20261207, and O2 under R on 20261207, attempt 1's failing case, three more times with three or four browsers at once; A1 to A5 regression, A1 O2 alone after load noise; door outputs 136,340 lines valid; monitors the same kinds as the head; B-090 to B-102 accepted; all twelve rows homed). Codebase map, coverage and progress updated; no driver to freeze. Then the harness piece due before C5: routes H and N by the wait key (73ce52758), caught on a planted dead wait, clean on both seeds. C5 not opened (time): in_hand.",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 217,
+    "cache_read": 14833817,
+    "cache_write": 176200,
+    "output": 48374
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2378,7 +2395,13 @@
    "why": "flag B-085: A5's oracle asks for a new driver in test/drivers/S01/, which A4's folder freeze refused; A4's green verified walk.mjs only"
   }
  ],
- "in_hand": null,
+ "in_hand": {
+  "what": "open C5 (the grade and the light), the next step after A6 green; not begun (time), no oracle file written",
+  "by": "hb-20261209-2343-verify",
+  "at": "2026-12-10T00:25:00+01:00",
+  "on": "stage-1-build 73ce52758 (A6 green 6e15bf1be, then the harness routes H and N)",
+  "notes": "C5's routes are H and P; H is now built (harness/perturb.mjs: the caller gives clock() from LEDGER.G.t, night() from LEDGER.lampsOn() at 1, and the story's window). Read the parts with the copy's own tools/lane/blueprint path: python3 tools/lane/build/part.py from the worktree (the trusted copy has no blueprint folder and finds nothing). 5.12.2's S lines give the Finish numbers: by day the street's mean display luminance with adaptation on never above the same frame at the pin alone; street to shop settles within three time constants (4.5 s). The look code is src/render/effects.js (grade pass, renderer.toneMappingExposure). A4a's O4 (no black frame) and the keyframe rubric (harness/keyframes.mjs) are there to reuse for 'no black frame in any S01 place' and 'the rubric'. A5's and A6's runners give the browser plumbing (test/oracles/A6/a6lib.mjs)."
+ },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
