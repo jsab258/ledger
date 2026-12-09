@@ -5,7 +5,7 @@ Written 9 December 2026 by the second account (ACCT2-WEEK-1, job S1), on branch 
 ## Shortfalls first
 
 1. Nothing here has run on the build's Linux machine or on a real step's copy. The selftest ran on his work Mac with stand-in runners, a stand-in build and stand-in lints, and with the real read-only guard and the real commit guard on a scratch repository. The first real run is the first check after landing; see "Only on the build's machine" below.
-2. The monitors part of check 5 uses harness/monitors/run_base.mjs, which idles the town for --ticks logic steps. It was written for the base build (it waits for LEDGER.G.story.phase to read "play"). Whether it runs on today's stage 1 build is unchecked. If it does not, the script prints "monitors on the branch did not run" as flagged, never as a pass. The verifiers' own monitor runs walk the step's driver ("monitors over 6,000 walking ticks on both seeds", A4 and A5), so that run stays with the verifier in this version (below).
+2. The monitors part of check 5 uses harness/monitors/run_base.mjs, which idles the town for --ticks logic steps. It was written for the base build: it waits for LEDGER.G.story.phase to read "play", steps 0.05 s a tick where stage 1 steps 1/60 s, and loads Playwright relative to the harness folder rather than the ready-made start (the review's finding 8). Whether it runs on today's stage 1 build is unchecked, and it probably does not without a small amendment. If it does not, the script prints "monitors on the branch did not run" as flagged, never as a pass. The verifiers' own monitor runs walk the step's driver ("monitors over 6,000 walking ticks on both seeds", A4 and A5), so that run stays with the verifier in this version (below).
 3. The regression set is every green step before the step being checked, once each. That is what the verifiers have run so far (A4, A5 and A6 all ran A1 to the step before). It is wider than 4.5 point 4 needs once stories start (S01, the story before, and stories sharing an edited part id). When C steps begin, the verifier should name the set with --regress, or a later change should read it from COVERAGE-1.csv.
 4. A crash of the step's own runner is flagged, not failed. A crash may be the game's or the harness's, and only the second costs no attempt; the verifier decides. It is never read as a pass.
 5. Check 2's "same record" compares every oracle's detail as text. A detail that carries a reading of the driver's polls (A4's O2 end distance, A5's ambient sound count) will be flagged every time. That is the right default (the verifier ruled each of these by hand), but it means most real runs will end "flagged", not "pass", until such readings leave the verdict detail or the runners mark them.
@@ -16,7 +16,7 @@ Written 9 December 2026 by the second account (ACCT2-WEEK-1, job S1), on branch 
 - tools/lane/build/verify_mech.py (new). One command:
   `python3 /home/claude/trusted/tools/lane/build/verify_mech.py STEP --copy YOUR_COPY --state build/STATE.json --out /home/claude/verify-STEP.json`
   It writes one verdict file (JSON) and prints about 40 lines: one line a check with its status (pass, fail, flagged, n/a or not run) and detail, then "VERIFY-MECH: pass", "flagged" or "fail". Exit 0 pass, 1 fail, 2 flagged or incomplete, 3 usage.
-- build/briefs/verify.md: the "Check a step" bullet. The session still brings the step's branch up to date by hand (a conflict needs judgement), then starts the command in the background and does check 6's reading while it runs. It reads only the printed summary, rules on what is flagged and does the checks that stay its own. If the command breaks it checks by hand as before. Its session line gains "verify_mech": {verdict, minutes, flagged}. The in-hand entry at the 80-minute limit carries the verdict file, so the next session can go on with --resume. Every other line of verify.md is unchanged.
+- build/briefs/verify.md: the "Check a step" bullet.  The session still brings the step's branch up to date by hand (a conflict needs judgement), then starts the command in the background and does check 6's reading while it runs. It reads only the printed summary, rules on what is flagged and does the checks that stay its own. If the command breaks it checks by hand as before. Its session line gains "verify_mech": {verdict, minutes, flagged}. The in-hand entry at the 80-minute limit carries the verdict file, so the next session can go on with --resume. Every other line of verify.md is unchanged.
 - tools/lane/build/selftest_all.sh: runs verify_mech.py --selftest.
 
 ## What moves to the script, check by check
@@ -47,7 +47,7 @@ Written 9 December 2026 by the second account (ACCT2-WEEK-1, job S1), on branch 
 
 ## How it was tested
 
-`python3 tools/lane/build/verify_mech.py --selftest`: 18 of 18 hold on his work Mac (9 Dec, about 12 s). A scratch repository with a stage-1-build branch, a step branch, an earlier green step A8 and the step A9, stand-in runners in Python (the script takes --node) and stand-in tools in a scratch trusted folder. The real read-only guard and commit guard are copied in.
+`python3 tools/lane/build/verify_mech.py --selftest`: 24 of 24 hold on his work Mac (9 Dec, about 20 s), after the review's fixes below. A scratch repository with a stage-1-build branch, a step branch, an earlier green step A8 and the step A9, stand-in runners in Python (the script takes --node) and stand-in tools in a scratch trusted folder. The real read-only guard and commit guard are copied in.
 - Clean: every check passes, the only flag being the builder's new decision line B-101; check 2 ran per seed on both seeds; check 3 ran the second route; check 4 ran A8.
 - Planted, each caught:
   - a failing oracle (check 2 fails, verdict fail);
@@ -64,7 +64,31 @@ Written 9 December 2026 by the second account (ACCT2-WEEK-1, job S1), on branch 
   - a row with no code home (check 7 flagged);
   - the budget passed (every check not run, verdict never pass);
   - --resume keeping a finished check.
+- Added after the review, each planted and caught:
+  - a second route whose record says it was not applied (flagged);
+  - the door logs read from where the runners write them (STEP_LOG_DIR);
+  - `BRIDGE_SAVE_VERSION = 2` added (flagged for its converter);
+  - a tracked file left modified in the copy (start fails);
+  - the verdict file written check by check;
+  - --resume after a guard breach still stopping the checks that run code.
 - First version's own fault, found by the selftest: the stand-in runner's header was not valid Python, so every run crashed and the clean case read "flagged", not "pass". The crash was caught as a crash, which is the behaviour wanted.
+
+## The fresh review and what changed after it
+
+A fresh helper reviewed the first version against BUILD-METHOD 4.5, the old bullet, the A4 and A5 verified entries and the tools it calls (9 Dec). It found nothing dropped from the old bullet and twelve faults, all mended in the second commit except where said:
+1. Door logs were looked for in COPY/build/artifacts, while the runners write them to the system temp folder (A1 common-logs.mjs, A4 a4lib.mjs, A6 a6lib.mjs): check 5's door check would never have run. Now every step's STEP_LOG_DIR points into SCRATCH/doorlogs, and the temp folder is read as well.
+2. The save-version pattern missed BRIDGE_SAVE_VERSION and a data file's "version": now any "version...: N" or "= N" in src/ is flagged.
+3. Check 3 passed on verdicts alone; the A4 and A5 verifiers checked "route applied". Now the record must show it, or the check is flagged.
+4. The head worktree re-applied a cone-mode sparse list as --no-cone, dropping build.mjs and package.json, so the head never built. Now it keeps the copy's mode.
+5. --resume after a guard breach ran the copy's code. Now a kept breach stops those checks.
+6. The verdict file was written only at the end. Now after every check.
+7. Check 6's data words needed exact quoted keys and missed "routine" and key_holder, door_id and the like. Now any key or value containing them is listed.
+8. The monitors' page errors and "not measured" were ignored. Now each counts as a kind. Whether run_base.mjs runs on stage 1 at all is shortfall 2, not mended.
+9. The oracles ran on the working tree while the guards checked the branch. Now the start fails if tracked files differ from HEAD or HEAD holds commits from neither branch, and --resume also keys on the tree.
+10. A guard that crashed (exit 1 with no GUARDED line) read as a breach. Now it is flagged as broken.
+11. A failed build stopped check 1. Now check 1 always runs.
+12. A malformed HANDOFF.json read as "faults empty". Now it fails check 1.
+Not mended: the script does not compare its build id with the one the builder recorded (not a 4.5 check; the A4 verifier did).
 
 ## How to measure the saving on two steps (his one-change rule)
 
@@ -93,7 +117,7 @@ Written 9 December 2026 by the second account (ACCT2-WEEK-1, job S1), on branch 
   - every browser oracle and the monitors (Playwright's Chromium in the ready-made start's node_modules);
   - the lints with the ready-made start's acorn;
   - the hand-off and door checks, which need the jsonschema module that the build machine has.
-- The head worktree the script makes in its scratch folder (git worktree add --no-checkout, then the copy's own sparse patterns, then reset --hard). On the Mac this ran only on a non-sparse scratch repository.
+- The head worktree the script makes in its scratch folder (git worktree add --no-checkout, then the copy's own sparse patterns in its own mode, cone or not, then reset --hard). Tested on the Mac on a cone-mode worktree of stage-1-build (below), not in the selftest.
 - Run times: a verifier's checks took 40 to 52 minutes by hand. The script's own time on a real step is unknown. It stops starting checks at --budget (45 minutes by default), so the session keeps time for its judgement inside the 80-minute limit. Steps whose checks run longer go on in the next session with --resume.
 
 ## What the advisor checks before landing
