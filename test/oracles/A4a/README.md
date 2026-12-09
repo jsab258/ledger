@@ -14,8 +14,9 @@ tick, the ferry shot ended by Escape, single ticks until control() says movesFra
 The door contract gives no world positions and has no camera call, and A4a comes before A4's walk. So the harness
 reads them itself (harness/reads/reads.js, amended 9 Dec for A4a, audit line in build/DECISIONS.md):
 - `view({eye, look, fovDeg})` swaps the camera handed to the game's renderer for a fixed one the harness places at a
-  stand in map.json's frame (x east, y north, z up; to the world as the monitors read Frank: world x = map x, world
-  y = map z, world z = map y); `view(null)` gives the game's camera back. No game state changes.
+  stand in map.json's frame (x east, y north, z up; to the drawn world, right-handed with y up: world x = map x,
+  world y = map z, world z = minus map y, so north is world -z; amended 9 Dec, see below); `view(null)` gives the
+  game's camera back. No game state changes.
 - `drawn({outline, minTop, maxSpan, centreGrow})` measures the meshes of the world scene over a plot's outline.
 - `doors()` lists objects the game marks `userData.ledgerDoor = <whitelist id>`, with their centres in map frame.
 
@@ -55,3 +56,23 @@ Calibration on scratch builds of the same source outside the repository (ready-m
   storey low (O1, 0 of 48); one town-wide plane for the open plots (O1); a door off the whitelist (O2); Mickey's front
   door moved 5 m (O2, 5.00 m over 2.5); Mickey's front door missing (O2, 1 of 28); a black box over Mickey's front stand
   (O3 keyframe 3 scene_readable, near black 1.0; O4 stand mickeys_front 1.0).
+
+## Amendment, 9 Dec 2026 (hb-20261209-0143-verify, at attempt 1's verification)
+
+Two flags from the builder's slice 1 (build/DECISIONS.md B-070 and B-072, with B-071), checked against their sources:
+- The frame (B-070). The opening wrote world z = map y with y up. In a right-handed renderer that is the map's mirror
+  image: data/map.json's frame (FIT-G1; 4.2.1) puts the harbour south of The Quay (water y under -7.6), yet from the
+  stand looking east along the quay the sea came out on the left, and from the landing stand the shelter (x 1 to 5)
+  stood left of a camera at x 15 looking south. The harness was wrong, not the map. Amended in harness/reads/reads.js
+  (view, drawn, doors): world z = minus map y. Frank's record (monitor-paths.json frank: x, z) is the simulation's,
+  not the drawing's, and is not touched.
+- The landing stand (B-072). It stood at map (15, 8, 6), inside the snooker hall's plot (quay_snooker, y 6.625 to
+  24.625), so drawing The Quay's north side shut it in a roof. Moved to (15, 2, 6), over The Quay's carriageway,
+  same look. The office stand (B-071) stood at x 131.5, in the back room (rooms.json x 130.325 to 133.125) though
+  its note says the front room; moved to (129.9, 10.5, 1.6), inside the front room by the counter, same look.
+
+Calibration of the amendment, both seeds, ready-made start: on the slice 1 build (cd5fff47bf4f, drawn in the old
+mirrored frame) O1 red on every place (0 cells) and O2 red (every door 15 to 33 m off), O4 passes; on a scratch copy
+of the same source outside the repository with the map's town mirrored back (one parent group, z scale -1) O1 and O2
+pass and O4 passes, O3's machine screens pass with the moved stands (the landing deck and the front room's counter and
+window in view). reads_test passes. The planted faults of the opening are unchanged in kind.
