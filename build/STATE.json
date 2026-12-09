@@ -387,7 +387,8 @@
    "attempt_failed_1": {
     "at": "2026-12-09T20:27:00+01:00",
     "check": "3 the second route (O2 under R unstable on seed 20261207) and 7 code homes (six of twelve Builds rows unhomed)"
-   }
+   },
+   "green_commit": "6e15bf1bee23c7d384c33ca2244184f35b11515b"
   },
   {
    "id": "C5",
