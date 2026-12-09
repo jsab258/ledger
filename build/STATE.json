@@ -333,7 +333,8 @@
     "build": "68db394671b9",
     "merged_from": "stage-1-wip/A5 at aa71c85d brought up to date (6e8783f6), one merge commit",
     "carried": "src/game/mapstand.js is a frame bridge to remove when the people move into the map's frame; the position guard does not see the stand-in move into a map room; Sheila's walk-round and Pauline's scene not staged on the map (C2); no voice files yet, subtitle alone; seven rows homed in prototype code not named in its opening line; A4a O3 judged half not judged in this regression"
-   }
+   },
+   "green_commit": "fc8b6909c36deb64dfaee37ad955c71f477f768c"
   },
   {
    "id": "A6",
@@ -344,13 +345,21 @@
     1.1
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 9,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "8b0dbcf5f7119fa9fad4f8eeb50cd2b489d6ad74",
+   "opened": {
+    "at": "2026-12-09T18:33:00+01:00",
+    "by": "hb-20261209-1743-verify",
+    "oracles": "test/oracles/A6/ (O1 to O5), run by node test/oracles/A6/run.mjs DIST [--route P|R|pick] [--only O1,O3]",
+    "mark": "first, Fable: checked, capabilities the build has not made (no first-save notice, no pause-menu focus or Resume by Enter, no content versions, district keys or seed in the save); version 5 and the converter from 4 stand since A1",
+    "note": "O3, O4 and O5 red on both seeds on fc8b6909c (build 68db394671b9): the notice never shown (saves at 0, 75 and 150 s), the pause menu with no focus and Enter not resuming, the save with no content, districts or seed; O1 and O2 pass and are kept as regression guards (O2 closes the page and reopens it with the game's storage, mended before the opening after the same-page form passed a planted load fault; the kept form is red on it at character 447); reads checked on planted page words and planted save fields; routes P and R by pick applied under the walk, O2 passing under both"
+   }
   },
   {
    "id": "C5",
@@ -1901,6 +1910,23 @@
     "cache_read": 2573143,
     "cache_write": 66287,
     "output": 10671
+   },
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1743-verify",
+   "role": "verify",
+   "step": "A5",
+   "start": "2026-12-09T17:43:00+01:00",
+   "end": "2026-12-09T18:32:57+01:00",
+   "minutes": 49,
+   "did": "A5 verified green (fc8b6909c): ready-made start matched; stage-1-wip/A5 brought up to date; all seven checks pass on build 68db394671b9 (O1 to O4 twice on both seeds, second route R on 1990 and P on 20261207, A1 to A4 regression, monitors as on the head plus a scratch run over the whole talk, B-082 to B-087 accepted); to-sheila.mjs frozen, codebase map, coverage and progress updated. Then A6 opened (8b0dbcf5): O1 to O5 written and calibrated, O3 to O5 red, O1 and O2 regression guards; STATE A6 red, attempt 1, slices_left 4. The lease keeper was stopped by the shell's 30-minute background limit at about 18:14 and restarted at once.",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 235,
+    "cache_read": 17632866,
+    "cache_write": 200599,
+    "output": 75582
    },
    "session_ms": "not reported"
   }
