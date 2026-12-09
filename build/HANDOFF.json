@@ -2,31 +2,27 @@
  "kind": "slice",
  "step": "A4a",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261209-0044-build",
+ "slice": 2,
+ "run": "hb-20261209-0245-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-09T01:42:00+01:00",
+ "written": "2026-12-09T03:25:52+01:00",
  "status": "ready to verify",
  "what_changed": [
-  "src/render/maptown.js (new; opens with its row ids): the town drawn from data/map.json in the map's own frame as the harness reads it. The road plan (INV-23): The Quay, Quay Street, the yards' lane, the gap and the ginnel as ribbons with pavements and kerbs cut where a carriageway crosses, Quay Street's climb from map.json's built note (flat 12 m, then up 3.0 m), the quay's edge with its cope, wall, bollards, ladders and the water. Quay Street's 14 buildings from the kit (5.3.1, 4.1.1): brick carcass, slate roof with a stack on the party wall, sash windows with sills and lintels, shopfronts with fascia, pilasters, stall riser and window, house fronts, backs with a door and a window; each stands at its street's level at its front door. Their 13 yards (the east side's with walls, copings and gates; the west side's gardens walled on their own outlines, with their gates onto the ginnel), Mickey's with its back fence at the vault place, its two bays, shed and outhouse from data/rooms.json. The ferry landing as a deck on piles with rails, barred gates and a gangway, its shelter, both ranks, lamp columns, kiosks, the pillar box, bin, bus stop pole, bench and name plates, each where map.json puts it.",
-  "Mickey's office built inside (4.3.1, INV-24), from data/rooms.json: plate glass and a glazed door onto the street, lino, linings, ceiling and tubes, partitions on the rooms' outlines with a doorway at each connection (the one toward the back room a half-glazed screen with its door open, B-071), and every object of its ground-floor rooms at its place: counter, flap, fare book, telephone, ashtray, radio desk and sets, chair, Sheila's desk, cabinets, bench, boards, the kettle on its shelf.",
-  "Doors: 39 drawn, every whitelist door of the plots drawn and no other, each at its whitelist place and marked userData.ledgerDoor with its id, once; all 28 owed for S01's places are among them (O2: 0 missing, 0 off, both seeds).",
-  "src/render/effects.js, core.js, sync.js, src/main.js: the renderer is attached to the harness reads (window.__ledgerReads.attach). The prototype's town, which Frank still walks, hangs under the scene 3,000 m south of the map's (B-069): its cameras hang with it, its lamp map, water and rain read places less the offset, name tags add it, the sun's target and the sky light are kept true, and the sky is drawn round any camera at the far plane. The map's town is built once the title is up (about 0.5 s here).",
-  "data/tune.json: 28 rows in group kit (test/builder/a4a_kit_rows.py, safe to run again, written in as text so no other row changes), each with its src; src/game/spine.js: townMap() and townRooms() read data/map.json and data/rooms.json.",
-  "test/builder/a4a_look.mjs: the builder's check (one seed, in play as the oracles reach it): every S01 place's drawn share, the doors against the whitelist, page errors, and a picture from each fixed stand and the game's own camera, with six further views on --more, saved outside the repository.",
-  "Results on the final build cd5fff47bf4f (commit 65b2d22e), node test/oracles/A4a/run.mjs: O1 passes (each of the 19 places at 1.0, both seeds); O2 passes (39 doors drawn, the 28 owed all there, none off its place or drawn twice); O4 passes (20 pictures a seed, worst near black 0.284 against 0.9); O3 takes six frames a seed with every machine screen passing (worst near black 0.285, least luma spread 37.1 against 6) and fails only as judge owed. The three builds before it (d440236ba047, c17d777ef96b, 4a3cddb4a642) gave the same passes. Builder's checks on the final source: determinism lint 0 in 120 files, numbers lint 0 over, data validator 0 failures in 289 files, A3's four oracles pass, the read-only and commit guards clean at every commit. A1-O6 and O9 pass on the build before the last (4a3cddb4a642: faults on screen, input moves Frank; the last change touched only the gardens' walls in maptown.js); A1-O10 and O11 passed on an earlier build of this slice (b573fe73026c: real frames, launch on load), before the later looks-only changes."
+  "src/render/maptown.js: the map's town is drawn with map y to world minus z, as the amended harness reads it (the verifier's ruling on B-070), by a quarter turn and never a mirroring scale (B-074). Every helper turns map places that way: faces by a turn about the upright, free meshes with their triangles taken the other way round, door leaves, garden walls and plot outlines turned; a building's own right is the right hand of someone facing its front; the rank's word is laid left to right as read from the carriageway. Lettering reads true (seen on Mickey's, Laverack's, Dobson's, the chandlery and Mickey's rank). The prototype's town keeps its offset and now lies 3,000 m north of the map's.",
+  "The scope is wider, so views along the street end on a building or a turn (4.1.5; B-075, with B-072 withdrawn): within the zone (its east edge now 188 m) The Quay's north side (the smoke house, the snooker hall, Regent House, Rinaldi's, Metcalfe's, the second-hand shop), Back Parade (Dobson's, numbers 3 and 5) and the foot of North Road (numbers 1 and 3) are built with the kit, each whitelist door of theirs at its place: 50 doors drawn in all, the 28 owed among them. Back Parade's plots, turned off the map's square, are built square in their own frame and turned as a whole. A plot on a street with levels in map.json stands at that street's level at its front door. A fascia leaves the use off when the name already says it.",
+  "The land between the ways (INV-23; B-076): one ground through every way's levels, kept under each plot's floor, in place of the flat plain that left Back Parade, North Road and the yards' lane up to about 3.8 m in the air. Ways have skirts down to it, garden walls run into it, bollards and street things off the ways stand on it.",
+  "Mickey's plate glass reflects the street (4.3.1, real glass; B-077): one picture of the street all round is taken once from just outside the window when the map's town is built (src/main.js hands the renderer over); the outer face of the glass carries it, the inner face a plain tint, and it fades as night comes on. The view out from the counter is unchanged.",
+  "data/tune.json: kit.streets now names quay_street, quay_road, back_parade and north_road; kit.zone.x1_m is 188 (was 175); two new rows, kit.land.step_m 1.5 and kit.land.skirt_m 0.7, each with its src (test/builder/a4a_kit_rows.py, safe to run again).",
+  "test/builder/a4a_look.mjs: the seed is taken apart from the flags (--more used to be read as the seed, so the pictures were never taken), and seven further views are added: both ends of The Quay's north side, the head of the street, over the top, east of the lane, the gardens from the ginnel, the office glass from the street.",
+  "Results on the final build ce85f9d01c7e (commit 256fb8da), node test/oracles/A4a/run.mjs, both seeds: O1 passes (each of the 19 places at 1.0); O2 passes (50 doors drawn, the 28 owed all there, none off its place or drawn twice); O4 passes (20 pictures a seed, worst near black 0.1838 against 0.9); O3 takes six frames a seed with every machine screen passing (worst near black 0.1814, least luma spread 36.1 against 6) and fails only as judge owed. A1-O6, O9, O10 and O11 pass on the same build (faults on screen, input moves Frank, real frames, launch on load). Builder's checks on the final source: determinism lint 0 in 120 files, numbers lint 0 over, data validator 0 failures in 289 files, A3's four oracles pass, the read-only and commit guards clean at every commit. Three earlier builds of this slice gave the same A4a passes (1903423bd8fb the turn alone, 5b5385e38679 with the wider town and the land, 74843f602b2e with the land's rows)."
  ],
  "files_touched": [
   "build/DECISIONS.md",
   "build/HANDOFF.json",
   "build/PROGRESS.md",
   "data/tune.json",
-  "src/game/spine.js",
   "src/main.js",
-  "src/render/core.js",
-  "src/render/effects.js",
   "src/render/maptown.js",
-  "src/render/sync.js",
   "test/builder/a4a_kit_rows.py",
   "test/builder/a4a_look.mjs"
  ],
@@ -38,97 +34,90 @@
  ],
  "open_items": {
   "not_designed": [
-   "Frank cannot reach the map's town: he still walks the prototype's, 3,000 m off, and the game's own camera never shows the new street. A player will expect to walk from the landing up Quay Street and into Mickey's; ground height on the hill, walls that stop him, the quay edge (4.2.4), doors that open and the camera inside the new rooms are the walk's (A4), none built here.",
-   "Night on the map's town: its lamp columns are drawn but give no light there (the prototype's lamp map does not cover it), so after dark it would stand unlit. Pools of lamp light on the map's street are not built; the 20 November fault of a yard black at night would return the day Frank walks there.",
-   "Rain on the map's ground: the wet, mirroring street is the prototype's ground shader; the map's roads and pavements are plain and would not show wet.",
+   "Frank cannot reach the map's town: he still walks the prototype's, 3,000 m off, and the game's own camera never shows the new streets. A player will expect to walk from the landing up Quay Street and into Mickey's; ground height on the hill, walls that stop him, the quay edge (4.2.4), doors that open and the camera inside the new rooms are the walk's (A4), none built here.",
+   "Night on the map's town: its lamp columns are drawn but give no light there (the prototype's lamp map does not cover it), so after dark it would stand unlit. The 20 November fault of a yard black at night would return the day Frank walks there.",
+   "Rain on the map's ground: the wet, mirroring street is the prototype's ground shader; the map's roads, pavements and land are plain and would not show wet, and no rain falls at the fixed stands.",
    "No boat lies at the map's landing and no car stands on either rank: both are the simulation's things, placed by play, not by the drawing.",
-   "Only the ground floor of Mickey's has an inside. A player will try the stair to the flat, the other shops and Ada's door; they are solid.",
-   "The buildings of The Quay (the smoke house, the snooker hall, Regent House, Rinaldi's, Metcalfe's, the second-hand shop), Back Parade and North Road are not drawn, so the view along the quay and up Quay Street ends in haze, not on a building (4.1.5)."
+   "Only the ground floor of Mickey's has an inside (INV-24). map.json marks the snooker hall, Regent House, Rinaldi's, Metcalfe's, the second-hand shop and Dobson's enterable; a player will try their doors, the stair to the flat and Ada's door, and all are solid.",
+   "The land between the ways is setts everywhere: no grass, earth, steps or retaining walls. A player leaving the ways finds a paved hillside, and a level shelf about 2 m wide cut round each plot on its uphill side.",
+   "The town stops at the zone's edge: The Quay east of 188 m and west of the smoke house, the west side of North Road and everything north of number 3 are not drawn. A player looking east along The Quay sees it run into haze past the second-hand shop.",
+   "The picture in Mickey's glass is one moment of the street: a passing car or person is not mirrored in it, and the other shops' windows are painted, not glass."
   ],
   "cannots": [
    {
     "what": "The prototype's town and the map's cannot stand in one picture: they fill the same ground, and the harness's fixed cameras draw whatever the game's scene holds.",
-    "workaround_tried": "Looked for a way to leave the prototype's coordinates alone (two scenes, layers, hiding by camera): each either shows both towns from a fixed stand or makes the game answer the test's camera. Moved everything the prototype draws bodily under the scene instead and mended the six places that read world positions (B-069)."
+    "workaround_tried": "As in slice 1 (B-069): everything the prototype draws hangs under the scene, moved bodily; kept in this slice, the offset unchanged."
    },
    {
-    "what": "The harness's frame cannot be map.json's without mirroring it (world z = map y with y up).",
-    "workaround_tried": "None is the builder's to make: the oracles measure in that frame. Built as read, signs painted to read true, flagged in B-070 for the verifier before A4."
+    "what": "The mirrored drawing of slice 1 cannot be put right by one parent group: the old frame and the true one differ by a mirror, and a mirroring scale turns lettering and left and right about.",
+    "workaround_tried": "Weighed the verifier's scratch (one parent group, z scale minus 1), which passed O1 and O2 but would mirror every sign; turned each helper of the drawing instead and checked the signs and the rank's word by eye."
    },
    {
-    "what": "The fixed stand 'landing' cannot see the landing once the snooker hall is drawn: it lies inside that plot, 6 m up.",
-    "workaround_tried": "Drew every plot in reach first and saw the inside of the hall's roof from the stand; then drew only this step's streets (B-072)."
+    "what": "The view east along The Quay cannot end on a building or a turn: map.json runs it straight for 540 m.",
+    "workaround_tried": "Drew its north side as far as the second-hand shop (188 m); past that the haze closes the view. Drawing further east is the next plots' turn (the chandler's store starts at 190 m)."
    },
    {
-    "what": "The fixed stand 'mickeys_office_inside' cannot see the front room through the wall data/rooms.json puts between them: it stands in the back room.",
-    "workaround_tried": "First build drew the wall plain, the open door leaf across the view; then a half-glazed screen with the door swung into the back room (B-071)."
+    "what": "The street's picture in the glass could not be left for the renderer to make ready when first drawn: it came out black.",
+    "workaround_tried": "Two builds with the glass stronger each time showed no picture; a scratch build read the picture back and found the street in it; it is now made ready at once when taken, and shows."
+   },
+   {
+    "what": "The land cannot follow its slope right up to a plot: each plot is a level terrace, so sloping land would show through a yard or a room on its uphill side.",
+    "workaround_tried": "Reckoned before building that land laid by the ways' levels alone would stand up to 0.13 m over Laverack's yard floor at its uphill edge; so within a cell of a plot it keeps under that plot's floor, seen clean in the yard stand and five other pictures."
    },
    {
     "what": "Mickey's rank cannot be painted whole on the road: its line in map.json lies 0.2 m from the kerb, so a 2.5 m bay runs 1.05 m onto the pavement.",
-    "workaround_tried": "First draped the paint over the kerb (the word smeared across the step); now the rank's mesh spans its strip as A4a-O1 measures it and the bay and word are painted on the carriageway part only."
-   },
-   {
-    "what": "The time to title could not be compared with A3's record (5,123 and 5,090 ms): this box now gives 9,269 and 7,186 ms for the A3 build itself.",
-    "workaround_tried": "Timed both builds here back to back with A1-O11: the A3 build 9,269 and 7,186 ms, this slice's 7,872 and 8,342 ms; measured the map town's own build at about 0.5 s and moved it to after the title."
+    "workaround_tried": "As in slice 1: the rank's mesh spans its strip as A4a-O1 measures it and the bay and word are painted on the carriageway part only."
    }
   ],
   "number_sources": [
    {
-    "row": "data/tune.json kit.parade.ground_m 3.4, kit.parade.upper_m 2.8, kit.terrace.storey_m 2.925",
+    "row": "data/tune.json kit.zone.x1_m 188 (was 175)",
+    "source": "builder's first value: the east end of the second-hand shop on The Quay (data/map.json plot quay_secondhand, x 174 to 186)"
+   },
+   {
+    "row": "data/tune.json kit.streets quay_street quay_road back_parade north_road",
+    "source": "a part's standard: the step block (Quay Street) and 4.1.5 (a view along the street ends on a building or a turn)"
+   },
+   {
+    "row": "data/tune.json kit.land.step_m 1.5, kit.land.skirt_m 0.7",
+    "source": "builder's first value"
+   },
+   {
+    "row": "the levels plots stand at on Back Parade and North Road",
+    "source": "a data row: data/map.json roads back_parade z 3.0 to 3.6, north_road z from 3.6"
+   },
+   {
+    "row": "src/render/maptown.js: the land's clearances (9, 8 and 2 cm), its weighting (inverse fourth power, softened by a metre) and its reach round a plot; the glass's strength 1.6, its half share of the view, its fade at night, the picture's size and where it is taken from",
+    "source": "builder's first value, kept in the drawing code as looks (presentation, which the numbers lint does not read)"
+   },
+   {
+    "row": "data/tune.json kit.parade.ground_m 3.4, kit.parade.upper_m 2.8, kit.terrace.storey_m 2.925, kit.window.width_m 1.03, kit.window.height_m 1.65 (slice 1, unchanged)",
     "source": "a part's standard: 5.3.1 prior research, TERRACE-KIT-TABLE"
    },
    {
-    "row": "data/tune.json kit.window.width_m 1.03, kit.window.height_m 1.65",
-    "source": "a part's standard: 5.3.1 TERRACE-KIT-TABLE (1.00 to 1.06 by 1.62 to 1.69 m), the middle taken"
-   },
-   {
-    "row": "data/tune.json kit.quay.cope_deep_m 0.3, kit.quay.cope_proud_m 0.05",
+    "row": "data/tune.json kit.quay.cope_deep_m 0.3, kit.quay.cope_proud_m 0.05 (slice 1, unchanged)",
     "source": "a part's standard: 4.2.1 prior research south-quay (the 50 mm is chosen there, no source)"
    },
    {
-    "row": "data/tune.json kit.quay_street.flat_m 12",
-    "source": "a data row: data/map.json roads quay_street built.climb_note"
+    "row": "data/tune.json kit.quay_street.flat_m 12, kit.yard.gate_m 1.6 (slice 1, unchanged)",
+    "source": "a data row: data/map.json roads quay_street built.climb_note; data/rooms.json mickeys_yard gate_quay w"
    },
    {
-    "row": "data/tune.json kit.yard.gate_m 1.6",
-    "source": "a data row: data/rooms.json mickeys_yard gate_quay w"
-   },
-   {
-    "row": "data/tune.json kit.door.width_m 0.9",
-    "source": "a data row (data/rooms.json inner doors, w 0.9), used for every door: builder's first value"
-   },
-   {
-    "row": "data/tune.json kit.door.height_m 2.0, kit.roof.pitch_deg 32, kit.yard.wall_m 2.0, kit.shelter.height_m 2.6, kit.rank.width_m 2.5, kit.landing.gangway_m 3.0",
+    "row": "data/tune.json kit.door.*, kit.roof.pitch_deg, kit.yard.wall_m, kit.shelter.height_m, kit.rank.width_m, kit.landing.gangway_m, kit.hill.*, kit.zone.x0_m, y0_m and y1_m, kit.old_town.offset_z_m, kit.shopfront.* (slice 1, unchanged)",
     "source": "builder's first value"
-   },
-   {
-    "row": "data/tune.json kit.hill.full_m 31, kit.hill.zero_m 60",
-    "source": "builder's first value: how far Quay Street's climb carries to ways with no levels in map.json"
-   },
-   {
-    "row": "data/tune.json kit.zone.x0_m -20, x1_m 175, y0_m -30, y1_m 82; kit.streets; kit.interiors",
-    "source": "builder's first value for the reach; kit.streets from the step block (Quay Street), kit.interiors from INV-24 (Mickey's office)"
-   },
-   {
-    "row": "data/tune.json kit.old_town.offset_z_m -3000",
-    "source": "builder's first value (B-069)"
-   },
-   {
-    "row": "data/tune.json kit.shopfront.riser_m 0.55, kit.shopfront.head_m 2.5, kit.shopfront.pier_m 0.35",
-    "source": "builder's first value"
-   },
-   {
-    "row": "src/render/maptown.js: colours, trims a few centimetres proud, wall and partition thicknesses, the heights of furniture by kind, the sizes of street furniture",
-    "source": "builder's first value, kept in the drawing code as looks (presentation, which the numbers lint does not read); a later slice may move the sizes into kit rows"
    }
   ],
   "proxies": [
-   "Parts 4.1.5 and 4.2.1 were read in their own text; of the sections they cite one hop deep, 4.2.4, G10, G12, G20 and 5.11 were read in part and the rest only by heading.",
-   "The pictures were judged by the builder's own eye on one seed (five stands, the game's camera, six further views), not against photographs, the Hook sheet or KCD2 frames, none of which is in this copy.",
-   "A1's oracles were run in part (O6 and O9 on the build before the last, O10 and O11 on an earlier one); the week's record, the save and the tick budget (A1-O2, O3, O7) and A2's oracles were not run in this slice and are left to the verifier."
+   "The pictures were judged by the builder's own eye on one seed (the five stands, the game's camera and thirteen further views), not against photographs, the Hook sheet or KCD2 frames, none of which is in this copy.",
+   "Of the parts, 4.1.5, 4.2.1, 4.1.1 and 4.3.1 were read again at their heads in this slice and the rest (5.3.1, D19, INV-22 to INV-24) skimmed; the sections they cite one hop deep were not opened again.",
+   "The land's fit under the plots was checked by eye in six pictures (the yard stand, the lane, the gardens, the head of the street, over the top, The Quay), not measured at every plot.",
+   "A1's oracles were run in part (O6, O9, O10, O11 on the final build); the week's record, the save and the tick budget (A1-O2, O3, O7) and A2's oracles were not run in this slice and are left to the verifier."
   ],
   "player_moments": [
-   "No driver plays in A4a. At the game's own camera Frank stands on the prototype's landing as before; nothing shows a player that the new street exists and he cannot walk to it.",
-   "From the landing stand a lamp column of The Quay (lamp_quay_road_1, x 15) stands straight in front of the camera, down the middle of the picture."
+   "No driver plays in A4a. At the game's own camera Frank stands on the prototype's landing as before; nothing shows a player that the new streets exist and he cannot walk to them.",
+   "The end frame shows the prototype's town in rain while the fixed stands show the map's town dry: side by side they read as two different places and two different afternoons.",
+   "From the stand looking east from the quay, a lamp column and a cottage's gable stand close to the camera and fill the left third of the picture.",
+   "At the landing stand, map.json's quay ladder ladder_sea_west_3 (x 11.667) falls inside the landing's width, so its rails stand at the deck's inner edge beside the gates, where no one could climb out. Drawn as the map has it; the ladder's place is the map's owner's to move."
   ]
  },
  "owed_art": [
@@ -146,14 +135,13 @@
   }
  ],
  "decision_lines": [
-  "B-069",
-  "B-070",
-  "B-071",
-  "B-072",
-  "B-073"
+  "B-074",
+  "B-075",
+  "B-076",
+  "B-077"
  ],
  "flagged_oracles": [],
- "minutes": 57.0,
+ "minutes": 45.0,
  "faults": [],
- "next_action": "Verifier: build with node build.mjs --out DIST and run node test/oracles/A4a/run.mjs DIST. O1, O2 and O4 pass at both seeds; O3's machine screens pass and its judged half is yours (keyframes in build/artifacts/keyframes/A4a). Three flags to rule on first, each a decision line: B-070, the harness frame mirrors the map (cheapest to settle before A4); B-071, the office stand is in the back room, so the screen is half-glazed; B-072, the landing stand is inside the snooker hall's plot, so The Quay's buildings are left undrawn. If a further slice is wanted, in this order: (1) the kit on plots off the square and on The Quay, Back Parade and North Road, once the landing stand is settled, so views end on buildings (4.1.5); (2) lamp light and the wet ground on the map's town; (3) the shopfront's three measures into the kit rows, and kerb stones, gutters and downpipes; (4) the map's levels as one ground-height reading for A4's walk. node test/builder/a4a_look.mjs DIST OUT --more gives the pictures."
+ "next_action": "Verifier: build with node build.mjs --out DIST and run node test/oracles/A4a/run.mjs DIST. O1, O2 and O4 pass at both seeds; O3's machine screens pass and its judged half is yours (keyframes in build/artifacts/keyframes/A4a). Decision lines to audit: B-074 (the turn), B-075 (the wider scope, B-072 withdrawn), B-076 (the land), B-077 (the glass); B-069, B-071 and B-073 stand from slice 1. If a further slice is wanted, in this order: (1) lamp light and the wet ground on the map's town, so night and rain look as the prototype's do; (2) the land's surfaces (grass, earth, steps, kerb stones) in place of setts everywhere; (3) the ground-height reading for A4's walk in simulation code, by the land's rule or a better one; (4) The Quay east of 188 m. node test/builder/a4a_look.mjs DIST OUT --more gives the builder's pictures."
 }
