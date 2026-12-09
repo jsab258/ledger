@@ -345,10 +345,10 @@
     1.1
    ],
    "mark": "first, Fable",
-   "status": "ready",
-   "attempts": 1,
+   "status": "building",
+   "attempts": 2,
    "slices": 1,
-   "slices_left": 3,
+   "slices_left": 4,
    "builder_minutes": 24,
    "need": 9,
    "builder": "fable",
@@ -364,6 +364,19 @@
     "attempt": 1,
     "builder": "flash",
     "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.33 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T18:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)"
+   },
+   "verified": {
+    "at": "2026-12-09T20:27:00+01:00",
+    "by": "hb-20261209-1946-verify",
+    "attempt": 1,
+    "result": "attempt failed",
+    "checks": "1 read-only guard clean (merge base bc5c3938 to origin/stage-1-wip/A6 75b7450a), commit guard clean, append-only DECISIONS and PROGRESS, no file over 500 KB (data/tune.json 501,289 bytes, under the 512,000 cap), hand-off valid, no force-push; 2 O1 to O5 pass twice on both seeds with the same record (build 308ba44864b4); 3 second route by pick (P on 1990, R on 20261207, mark 1499): O2 failed on 20261207 in three of three runs of the oracle runner (first difference at character 3,823 or 3,824, the first reading after Continue), then passed in the fourth and in eight single-seed or copied runs; stage-1-build's head (68db394671b9) passed every such run; 4 and 5 not run in the browser after check 3 failed (static: determinism lint 0, numbers lint 0, data validator 0 failures in 289 files, static dead-rules count 232 as on the head, cover check 0 failures); 6 B-088 and B-089 read: B-088 accepted (the Records line itself fixes version 5 with the three fields, so no bump), B-089 accepted for its timing, but its line promises a save after every deed that 7.8 has not built; 7 failed: AX-07, AX-09, AX-04, D35, 6.4's save and load screens and 7.8's per-deed autosave have no code home",
+    "build": "308ba44864b4",
+    "note": "failure note on stage-1-wip/A6 at 7524cbe1 (brought up to date with stage-1-build by c63ef37e); the caught difference: terry, walking, 0.72 m further on at the first reading after Continue"
+   },
+   "attempt_failed_1": {
+    "at": "2026-12-09T20:27:00+01:00",
+    "check": "3 the second route (O2 under R unstable on seed 20261207) and 7 code homes (six of twelve Builds rows unhomed)"
    }
   },
   {
@@ -1964,6 +1977,23 @@
     "output": 12261
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1946-verify",
+   "role": "verify",
+   "step": "A6",
+   "start": "2026-12-09T19:46:00+01:00",
+   "end": "2026-12-09T20:37:00+01:00",
+   "minutes": 51,
+   "did": "A6 attempt 1 verified and failed: ready-made start matched; stage-1-wip/A6 brought up to date; check 1 clean; O1 to O5 pass twice on both seeds with the same record (build 308ba44864b4); check 3 failed: O2 under route R on seed 20261207 differs after Continue in three of three oracle-runner runs and one of eight other runs (terry, walking, 0.72 m on), while stage-1-build's head passed every such run; check 7 failed: AX-07, AX-09, AX-04, D35, 6.4's save and load screens and 7.8's per-deed autosave have no code home; checks 4 and 5 not run in the browser. Failure note pushed to stage-1-wip/A6 (7524cbe1); status building, attempts 2, slices_left 4.",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 164,
+    "cache_read": 9824711,
+    "cache_write": 134799,
+    "output": 33565
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2040,6 +2070,10 @@
   {
    "at": "2026-12-08T22:48:38+01:00",
    "what": "review 2: two findings, one against A2 (crew piece: poaching and the paid-short sign unreachable, four crew-cut numbers unread) and one against A3 (data/tools/validate_data.py fails 3 and skips 2 checks in the game tree)"
+  },
+  {
+   "at": "2026-12-09T20:27:00+01:00",
+   "what": "A6 attempt 1 failed verification: check 3 (O2 under route R not stable on seed 20261207, stable on the head) and check 7 (AX-07, AX-09, AX-04, D35, 6.4 save and load screens, 7.8 per-deed autosave without a code home)"
   }
  ],
  "progress": [
