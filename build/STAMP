@@ -1,8 +1,8 @@
 {
- "run": "advisor-retry-20261209-2251",
- "role": "advisor",
- "step": "retry",
- "claimed": "2026-12-09T21:51:30+00:00",
- "refreshed": "2026-12-09T21:51:35+00:00",
- "state": "stopped"
+ "run": "hb-20261209-2343-verify",
+ "role": "verify",
+ "step": "A6",
+ "claimed": "2026-12-09T22:44:00+00:00",
+ "refreshed": "2026-12-09T22:44:00+00:00",
+ "state": "claimed"
 }
