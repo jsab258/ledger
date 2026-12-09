@@ -196,7 +196,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "green",
    "attempts": 2,
    "slices": 1,
    "slices_left": 3,
@@ -228,18 +228,18 @@
     "judge_notes_slice1": "Slice 1's six frames a seed (before the amendment) were readable, nobody misplaced, no words, each matching its note; the end frame is the prototype's town under Frank (B-069), allowed until A4's walk. Not a verdict record: the next verification judges the new build's frames."
    },
    "verified": {
-    "at": "2026-12-09T04:21:20+01:00",
-    "by": "hb-20261209-0343-verify",
-    "attempt": 1,
-    "result": "failed",
-    "checks": "1 guards clean (read-only guard over merge base 1b9ac74a to f37b34dd, commit guard, append-only, hand-off valid, faults empty); 2 O1 (19 places at 1.0), O2 (50 drawn, 28 owed, none missing), O4 (worst 0.185) twice, O3 judged on both seeds (all six frames pass all four criteria; verdicts kept outside git, the seeds' frames within 1.1% of pixels) twice; 3 none (two seeds); 4 all eleven A1 oracles pass (O2 p999 2.1 and 2.2 ms), A2-O2 and O3 (10 of 10 goldens) pass, A3's four pass; A2-O1 FAILS: DEAD RULES 2 (kind 6), spine.townMap and spine.townRooms exported from src/game/spine.js and called only by src/render/maptown.js, 0 on stage-1-build's head; 5 the monitors over 6,000 ticks and the door-output check not finished (the session's machine restarted); 6 B-069 to B-077 accepted (B-069's frame sentence and B-072 superseded by B-074 and B-075; B-069's offset of the prototype's town goes at A4), cover check 0 failures, no new money holders or triggers; 7 code homes for all nine rows in src/render/maptown.js, no save bump",
-    "build": "ce85f9d01c7e",
-    "failure_note": "stage-1-wip/A4a 12b29e9d (merged up to date with stage-1-build first, d5c09f2c)"
+    "at": "2026-12-09T06:23:00+01:00",
+    "by": "hb-20261209-0544-verify",
+    "attempt": 2,
+    "result": "green",
+    "checks": "1 guards clean (read-only guard over merge base 492a2362 to 57ad5af9, commit guard, append-only, hand-off valid, faults empty, no file over 500 KB); 2 O1 (19 places at 1.0), O2 (50 drawn, 28 owed, none missing), O4 (worst 0.1847) twice with the same record, O3 judged on both seeds (all twelve frames pass all four criteria; verdicts kept outside git; frames of the two judged runs identical but the end frame, 0.85 per cent); 3 none (two seeds); 4 all eleven A1 oracles pass (O5 with the ready-made start's node_modules), A2 O1 (dead rules 0), O2, O3 (10 of 10 goldens) and A3's four pass; 5 the monitors over 6,000 ticks walking, both seeds, twice: only the base list's Ledger-line kind and A1 finding 2's five position-guard breaches, door outputs valid, tick budget 3.8 and 4.3 then 3.7 and 3.5 ms (head 2.5 and 3.7 ms the same way; src/game unchanged; carried to A4); 6 B-078 accepted, cover check 0 failures, no new triggers, money holders, deeds or spawn points; 7 code homes for all nine rows in src/render/maptown.js, no save bump",
+    "build": "e1c6e562d229"
    },
    "attempt_failed_1": {
     "at": "2026-12-09T04:21:20+01:00",
     "check": "4 and 5: dead rules zero (A2-O1)"
-   }
+   },
+   "green_commit": "fe14dcb14eeb84131774a3ba56115e2015ec0a07"
   },
   {
    "id": "A4",
@@ -1715,6 +1715,17 @@
    "attempts": 1,
    "builder_minutes": 38.2,
    "builder": "Claude Opus 5.5 at maximum effort"
+  },
+  {
+   "at": "2026-12-09T06:23:00+01:00",
+   "step": "A4a",
+   "event": "first green",
+   "by": "hb-20261209-0544-verify",
+   "commit": "fe14dcb14eeb84131774a3ba56115e2015ec0a07",
+   "share": 1.7,
+   "attempts": 2,
+   "builder_minutes": 141,
+   "builder": "Claude Fable 5.2 at maximum effort"
   }
  ],
  "side_list": [],

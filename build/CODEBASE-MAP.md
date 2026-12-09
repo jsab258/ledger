@@ -1,6 +1,6 @@
 # Codebase map
 
-Made by tools/lane/build/codebase_map.py from the source (176 files). Regenerated at each green step; never edited by hand.
+Made by tools/lane/build/codebase_map.py from the source (177 files). Regenerated at each green step; never edited by hand.
 
 Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.js, G.x.book by src/game/book.js, G.x.carry by src/game/carry.js, G.x.cars by src/game/cars.js, G.x.count by src/game/count.js, G.x.crew by src/game/crew.js, G.x.crime by src/game/crime.js, G.x.dial by src/game/dial.js, G.x.econ by src/game/econ.js, G.x.endings by src/game/endings.js, G.x.fares by src/game/fares.js, G.x.feel by src/game/feel.js, G.x.fightx by src/game/fightx.js, G.x.firm by src/game/firm.js, G.x.foot by src/game/foot.js, G.x.hour1 by src/game/hour1.js, G.x.jobsx by src/game/jobsx.js, G.x.law by src/game/law.js, G.x.ledgerx by src/game/ledgerx.js, G.x.life by src/game/life.js, G.x.outfit by src/game/outfit.js, G.x.rise by src/game/rise.js, G.x.rivals by src/game/rivals.js, G.x.shops by src/game/shops.js, G.x.town by src/game/town.js, G.x.traces by src/game/traces.js, G.x.walks by src/game/walks.js, G.x.way by src/game/way.js
 
@@ -131,10 +131,11 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/qr/world.js: exports SURF, baseY, env, groundY, hillSlope, puddleAt, surfaceType, weatherNow
 - src/render/actors.js: exports buildChar, holdProp, poseChar, realiseChar
 - src/render/cars.js: exports buildCar, carLights, setCarEnv
-- src/render/core.js: exports Batch, THREE, U, blobTex, boxG, brickTex, canvas, font, glowTex, groundTex, lampMapTexture, lit, mat, mergeGeometries, noiseTex, plainTex, planeXZ, shopInsideTex, signTex, slateTex, tex, textTex, wallBox, windowTex, xform
+- src/render/core.js: exports Batch, OLD, THREE, U, blobTex, boxG, brickTex, canvas, font, glowTex, groundTex, lampMapTexture, lit, mat, mergeGeometries, noiseTex, plainTex, planeXZ, shopInsideTex, signTex, slateTex, tex, textTex, wallBox, windowTex, xform
 - src/render/effects.js: exports benchmark, frame, fx, gfx, initRenderer, resize, setBlobs, setInside, setQuality
 - src/render/extras.js: exports aerial, buildExtras, extraMaterials, hash2, numUV, posterUV, stepExtras
 - src/render/figures.js: exports BONE, buildChar, holdProp, poseChar
+- src/render/maptown.js: exports buildMapTown, mapTown
 - src/render/rig.js: exports buildCharR, holdPropR, loadPeople, peopleInfo, peopleReady, poseCharR, poseClip, realiseChar
 - src/render/rooms.js: exports buildRooms, rooms
 - src/render/sync.js: exports LOD, S, buildActors, charOf, setMarker, syncActors, toScreen
