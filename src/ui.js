@@ -741,7 +741,7 @@ export function titleMenu(items, on) {
     $('tmenu').innerHTML = items
       .map(
         (i) =>
-          `<button class="btn ${i.alt ? 'alt' : ''}" data-act="${i.act}" data-arg="${i.arg || ''}">${esc(i.t)}</button>`,
+          `<button class="btn ${i.alt ? 'alt' : ''}${i.cls ? ' ' + i.cls : ''}" data-act="${i.act}" data-arg="${i.arg || ''}">${esc(i.t)}</button>`,
       )
       .join('');
 }

@@ -940,7 +940,8 @@ function showTitle() {
   // AX-09: read menus aloud is offered on the first menu, until it is answered here or set in Settings. It
   // stands last, so the title's first item (Continue, or New game) is the one a first Enter takes, as before.
   const offer = narrationOffer();
-  if (offer && !G.settings.readAsked) items.push({ t: offer.text, act: 'readoffer', alt: 1 });
+  // It is drawn in the title's lower corner, out of the column, so the menu is no taller for it.
+  if (offer && !G.settings.readAsked) items.push({ t: offer.text, act: 'readoffer', alt: 1, cls: 'offer' });
   titleMenu(items, true);
   // with the switch on the first item is in hand as the title comes up, so it is said without a key first
   if (G.settings.readMenus && !ui.modal) {
