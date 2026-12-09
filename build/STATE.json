@@ -1866,7 +1866,14 @@
  "lab_notes": {},
  "readings_used": [],
  "unclean_stops": [],
- "blocks_cleared": [],
+ "blocks_cleared": [
+  {
+   "step": "A4",
+   "at": "2026-12-09T09:55:49+01:00",
+   "why": "advisor: the two A4 build sessions stopped at the pre-check because preflight.py read only the {results} form and A4's runner writes a bare list; preflight.py now reads both (selftest 25 of 25)",
+   "by": "advisor"
+  }
+ ],
  "shares_sum": 100.0,
  "launch": {
   "at": "2026-12-07T20:06:51+01:00",

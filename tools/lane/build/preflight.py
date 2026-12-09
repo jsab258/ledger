@@ -82,7 +82,9 @@ def check_oracles(step, copy, ready_start, out, minutes, only=None, extra=(), no
     if code == "not started":
         return False, "the oracles could not start: %s" % text[:200], None
     try:
-        res = json.load(open(out, encoding="utf-8")).get("results") or []
+        data = json.load(open(out, encoding="utf-8"))
+        # a step's runner writes either {"step", "results": [...]} (A1 to A3) or a bare list of results (A4): both are read
+        res = data if isinstance(data, list) else (data.get("results") or [])
     except (OSError, ValueError, AttributeError):
         return False, "the oracles wrote no result file (exit %s: %s)" % (code, last_line(text)), None
     if not res:
@@ -186,6 +188,11 @@ def selftest():
     chk("oracles planted: an oracle that crashed (no result line) fails", r[0] is False and "O1" in r[1], r[1])
     oracle_set([])
     chk("oracles planted: an empty result set fails", check_oracles("A4", copy, "/rs", res_out, 1, node=py)[0] is False)
+    open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("import json,sys\na=sys.argv\nopen(a[a.index('--out')+1],'w').write(json.dumps([{'oracle':'O1','pass':False,'detail':'x'},{'oracle':'O2','pass':True,'detail':'y'}]))\nsys.exit(1)\n")
+    r = check_oracles("A4", copy, "/rs", res_out, 1, node=py)
+    chk("oracles: a runner that writes a bare list of results (A4's form) is read: 1 of 2 red", r[0] is True and "1 of 2" in r[1], r[1])
+    open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("import json,sys\na=sys.argv\nopen(a[a.index('--out')+1],'w').write(json.dumps([]))\nsys.exit(1)\n")
+    chk("oracles planted: an empty bare list fails", check_oracles("A4", copy, "/rs", res_out, 1, node=py)[0] is False)
     open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("import sys\nsys.exit(1)\n")
     chk("oracles planted: no result file fails", check_oracles("A4", copy, "/rs", res_out, 1, node=py)[0] is False)
     oracle_set([{"oracle": "O1", "pass": False, "detail": "x"}], sleep=5)
