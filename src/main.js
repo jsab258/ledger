@@ -1,6 +1,7 @@
-// Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 9.13.3 (the shell: the fixed step and its stopwatch, TP-01's trace of
+// Builds: 8.11.2 8.11.1 TP-01 TP-05 TP-06.1 TP-06.2 9.13.3 D35 7.8 6.4 (the shell: the fixed step and its stopwatch, TP-01's trace of
 // spikes by the part of the step that took the time, TP-06.1's frame log read by the frame loop, FAULTS on screen;
-// TP-02.4 for A2: the readers that only show a system's event, kept out of src/game/).
+// TP-02.4 for A2: the readers that only show a system's event, kept out of src/game/; for A6: D35's short opening on
+// later new games, 7.8's autosave after each deed, consequence and job step, and 6.4's save and load acts).
 // LEDGER: a week on Quay Street. Boot, the frame loop, menus.
 import { installHook } from './hook.js';
 import { makeDoor, installClock, playersSeed } from './door.js';
@@ -109,7 +110,7 @@ import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
 import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds } from './audio.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
-import { savesHTML, confirmHTML, rungWords, SAVE_WORDS } from './save_screen.js';
+import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
 
 // What the screen shows when a system says something happened (TECH-PLAN 2 layer 5; A2, B-058): these readers change
 // nothing in the simulation, only what is shown, so they live in the shell, not in src/game/.
@@ -919,10 +920,26 @@ function showTitle() {
 // Load game (from the pause menu and the title): the three autosaves and the filled slots; in play it asks first,
 // since what was done since the last save is lost. Delete asks first. Back goes one level up (the pause menu or
 // the title). All by keys alone: the arrows move, Enter takes the one in hand, and No is in hand at a question.
-const LOAD_GAME = 'Load game'; // data/ui-text.json menu.title.load
+const LOAD_GAME = LOAD_TITLE; // data/ui-text.json: the title's Load game and the pause menu's are the same words
 const SAVESCREEN = { mode: 'save', ask: null };
+// the place on a save's line (data/ui-text.json save_slots.place_source): the room he is in, else the nearest
+// street name plate of the map (game/mapwalk.js PLATES)
+function placeNow() {
+  const t = G.tom;
+  if (t.space !== 'street' && ui.roomName) return ui.roomName;
+  let best = '',
+    bd = Infinity;
+  for (const q of PLATES) {
+    const d = Math.hypot(q.x - t.x, q.y - t.z);
+    if (d < bd) {
+      bd = d;
+      best = q.text;
+    }
+  }
+  return best || t.zone || '';
+}
 SAVES.facts = () => ({
-  place: G.tom.space !== 'street' && ui.roomName ? ui.roomName : G.tom.zone || '',
+  place: placeNow(),
   rung: rungWords(G.x && G.x.rise && G.x.rise.rung ? G.x.rise.rung : 1, 'Frank'),
 });
 function openSaves(mode, note) {

@@ -12,8 +12,8 @@ const W = UI.save_slots,
   B = UI.menus.buttons;
 const idText = (list, id) => ((list || []).find((r) => r.id === id) || {}).text || '';
 const CONFIRM = (id) => (UI.menus.confirms || []).find((r) => r.id === id) || { text: '' };
-export const SAVE_TITLE = idText(UI.menus.pause, 'menu.pause.save') || 'Save game',
-  LOAD_TITLE = idText(UI.menus.pause, 'menu.pause.load') || 'Load game';
+export const SAVE_TITLE = idText(UI.menus.pause.items, 'menu.pause.save') || 'Save game',
+  LOAD_TITLE = idText(UI.menus.pause.items, 'menu.pause.load') || 'Load game';
 const MIN_A_DAY = num('clock.game_minutes_per_day');
 const two = (n) => String(n).padStart(2, '0');
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] === undefined ? m : o[k]));
