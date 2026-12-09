@@ -15,6 +15,6 @@ Do, in order, writing STATE.json's gate state as you go (under way; waiting for 
 
 A gate whose run fails twice, or with no verdict after eight gate sessions (allowance pauses not counted), is "not run" and joins the next gate, keeping the findings already recorded; a second gate not run in a row: STATE.json blocked, with a row.
 
-May touch: build/GATES/, build/diag/gate-N/, test/fixtures/saves/ (the re-pin), STATE.json. May not: game code, drivers, oracles, harness, tools, briefs, the prompt, FINISH-1.md, COVERAGE-1.csv; never force-push, main, wip or lane-2026-11; no web fetch.
+May touch: build/GATES/, build/diag/gate-N/, test/fixtures/saves/ (the re-pin), STATE.json. May not: game code, drivers, oracles, harness, tools, briefs, the prompt, FINISH-1.md, COVERAGE-1.csv; never force-push, main, wip or lane-2026-11; no web fetch. STATE.json's week_ceiling and the flash block's cap_dollars, cap_words, cap_source, cap_week_from, available_again and from_step are the advisor's alone, set from his words: no session changes them (push.sh refuses the push).
 
 Ends: before the 80-minute limit (the lease's hard limit, 80 minutes after the claim since 8 Dec 2026), anything unfinished goes into STATE.json's in-hand entry (the pinned commit, the runs and results so far); then commit with commit_guard.sh, `push.sh RUN stage-1-build`, the session line (with the token log: "session_tokens" and "session_ms", this session's own figures where its tools report them, else "not reported"), `lease.py stop RUN`.
