@@ -1658,6 +1658,20 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0844-build",
+   "role": "build",
+   "step": "A4",
+   "start": "2026-12-09T08:44:00+01:00",
+   "end": "2026-12-09T08:48:18+01:00",
+   "minutes": 4.3,
+   "did": "preflight failed: oracles: the oracles wrote no result file. Ready-made start matched; builder's copy made from stage-1-build and merged cleanly; the game built (a99be27cb8a9) and A4's oracles ran on it with DIST as the oracle argument: O1, O2 and O4 red, O3 passing, as opened. The fault is a format mismatch: test/oracles/A4/run.mjs writes its --out file as a JSON list of results, while preflight.py reads an object with a results key, so it reads no results. No builder started, no slice or attempt counted; for the verifier or advisor to mend (runner or preflight).",
+   "builder": "fable",
+   "builder_why": "planned; PF 50.0 + one slice 5.4 < 95; reading 50% at 2026-12-09T08:14+01:00",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1962,8 +1976,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T04:14+01:00",
-   "percent": 47
+   "at": "2026-12-09T08:14+01:00",
+   "percent": 50
   }
  }
 }
