@@ -259,10 +259,11 @@ function faceTex(kind) {
   return tex(c, false);
 }
 
-export const mapTown = { root: null, doors: new Map(), places: new Map() };
+export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null };
 
-// The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame.
-export function buildMapTown(scene, offset) {
+// The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
+// `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
+export function buildMapTown(scene, offset, renderer) {
   const MAP = townMap();
   const ROOMS = townRooms();
   const root = new THREE.Group();
@@ -290,6 +291,9 @@ export function buildMapTown(scene, offset) {
     plaster: L({ color: '#cbbf9f', side: THREE.DoubleSide }),
     sash: L({ map: sashTex() }),
     glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
+    // plate glass seen from the street: its outer face carries the street's reflection, its inner face a plain tint
+    streetGlass: new THREE.MeshStandardMaterial({ color: '#c9d4d6', transparent: true, opacity: 0.34, roughness: 0.02, metalness: 1, depthWrite: false }),
+    glassInner: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.BackSide }),
     water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
     iron: paint('#1b1d1e'),
     trim: paint('#b9b2a0'),
@@ -391,7 +395,7 @@ export function buildMapTown(scene, offset) {
       }
     return pos.length ? shape(pos, uv, idx) : null;
   }
-  const SKIRT = 0.7; // how far a way's edge and a garden wall run down into the land (a look, not a measure)
+  const SKIRT = K('land.skirt_m'); // how far a way's edge and a garden wall run down into the land
   const G = new THREE.Group();
   G.name = 'ground';
   root.add(G);
@@ -612,7 +616,11 @@ export function buildMapTown(scene, offset) {
         panes.push(q);
         trims.push(bx(0.07, 0.1, head - riser, a, hd + 0.02, riser), bx(0.07, 0.1, head - riser, b, hd + 0.02, riser));
       }
-      put(g, panes, inside ? M.glass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
+      put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
+      if (inside) {
+        put(g, panes, M.glassInner, 'shop glass, inner face');
+        if (!mapTown.glassAt) mapTown.glassAt = [...at(0, hd + 0.6), Lv + 1.5]; // just outside the glass, at eye height
+      }
       put(g, [fq(doorW + 0.16, head - doorH, fu, (head + doorH) / 2, inside ? -wallT / 2 : 0.04)], inside ? M.glass : paint('#20262a'), 'fanlight');
       if (inside) trims.push(bx(doorW + 0.16, wallT, 0.06, fu, hd - wallT / 2, doorH));
       else put(g, [fq(doorW + 0.1, doorH, fu, doorH / 2, 0.03)], paint('#1b2023'), 'shop behind the door');
@@ -924,14 +932,16 @@ export function buildMapTown(scene, offset) {
     else if (p.building && isRect(p, p.bb)) building(p);
     else if (p.building && turnedRect(p)) building(p, siteOf(p));
     else if (p.building) {
-      // a plot off the square: its carcass alone, walls on its own outline (its front waits for the kit's turn)
+      // a plot of some other shape: its carcass alone, walls on its own outline, at its street's level (no such
+      // plot stands in the zone yet; the kit's front for it waits until one does)
       const g = new THREE.Group();
       g.name = p.id;
       root.add(g);
       const s = new THREE.Shape(p.outline.map((q) => new THREE.Vector2(q[0], q[1])));
-      const h = K('terrace.storey_m') * (p.storeys || 1) + 3.7;
+      const first = (doorsOf.get(p.id) || [])[0], lv = levelOf(p, first ? first.y : (p.bb.y0 + p.bb.y1) / 2, first ? first.x : undefined);
+      const h = lv + K('terrace.storey_m') * (p.storeys || 1) + 0.1;
       put(g, [new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.1, 0)], L({ map: M.brick.soot.map, side: THREE.DoubleSide }), 'carcass');
-      for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, levelOf(p, q.y) + 0.02 + 3.0, { kind: 'panel', col: pickBy(DOORS, q.id, 'd') }, doorW, doorH);
+      for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, levelOf(p, q.y, q.x) + 0.02, { kind: 'panel', col: pickBy(DOORS, q.id, 'd') }, doorW, doorH);
     } else if (p.use === 'landing') landing(p);
     else yard(p);
   }
@@ -943,7 +953,7 @@ export function buildMapTown(scene, offset) {
       const ds = doorsOf.get(p.id) || [], fd = ds.find((d) => d.kind === 'front') || ds[0], my = (p.bb.y0 + p.bb.y1) / 2;
       return { b: p.bb, z: p.use === 'landing' ? 0 : p.building ? levelOf(p, fd ? fd.y : my, fd ? fd.x : (p.bb.x0 + p.bb.x1) / 2) : levelOf(p, my) };
     });
-    const step = 1.5, near = step * 1.42 + 0.2;
+    const step = K('land.step_m'), near = step * 1.42 + 0.2;
     const groundAt = (x, y) => {
       let sw = 0, sz = 0;
       for (const q of pts) {
@@ -1064,6 +1074,18 @@ export function buildMapTown(scene, offset) {
     if (!inZone(q.x, q.y)) continue;
     const t = toward(q.x, q.y, q.road);
     put(root, [quad(1.1, 0.24, q.x + t[0] * 0.03, q.y + t[1] * 0.03, surface(q.x, q.y) + 2.5, t[0], t[1])], L({ map: textTex([q.text], { bg: '#e9e6da', fg: '#17191a', w: 256, h: 56, font: 'serif' }) }), 'plate ' + q.id);
+  }
+  // real glass reflecting the street (4.3.1; his ruling of 4 Oct): one picture of the street all round, taken once
+  // from just outside the office's window, is what its plate glass reflects
+  if (renderer && mapTown.glassAt) {
+    const target = new THREE.WebGLCubeRenderTarget(256), eye = new THREE.CubeCamera(0.2, 400, target);
+    const [gx, gy, gz] = mapTown.glassAt;
+    eye.position.set(gx, gz, -gy);
+    M.streetGlass.visible = false;
+    eye.update(renderer, scene);
+    M.streetGlass.visible = true;
+    M.streetGlass.envMap = target.texture;
+    M.streetGlass.needsUpdate = true;
   }
   return root;
 }

@@ -17177,6 +17177,26 @@
    "basis": "real",
    "chosen": false,
    "status": "working"
+  },
+  {
+   "key": "kit.land.step_m",
+   "value": 1.5,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): the mesh of the land between the ways, which runs through every way's levels (INV-23)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.land.skirt_m",
+   "value": 0.7,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): how far a way's edge and a garden wall run down into the land",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
   }
  ]
 }

@@ -33,6 +33,8 @@ ROWS = [
  ('kit.shopfront.pier_m', 0.35, 'm', FIRST + ': the pier each side of a shopfront', 'none'),
  ('kit.streets', 'quay_street quay_road back_parade north_road', '', "A4a step block (Quay Street from the map; D19 and INV-22: the map fixed from S01) and 4.1.5 (a view along the street ends on a building or a turn: The Quay's north side, the head of Quay Street on Back Parade and the foot of North Road); the streets whose plots are drawn so far within kit.zone, a space between ids; the quay's apron plots (the landing, its shelter) come with them", 'real'),
  ('kit.interiors', 'qs_mickeys', '', "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids", 'real'),
+ ('kit.land.step_m', 1.5, 'm', FIRST + ": the mesh of the land between the ways, which runs through every way's levels (INV-23)", 'none'),
+ ('kit.land.skirt_m', 0.7, 'm', FIRST + ": how far a way's edge and a garden wall run down into the land", 'none'),
 ]
 text = P.read_text(encoding='utf8')
 d = json.loads(text)

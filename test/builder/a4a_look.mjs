@@ -41,6 +41,7 @@ try {
     { id: 'more-backs-from-the-lane', eye: [150, 20, 3], look: [133, 32, 3] },
     { id: 'more-landing-deck', eye: [15, -9, 1.7], look: [15, -28, 0.5] },
     { id: 'more-office-from-the-door', eye: [125.8, 9.2, 1.6], look: [130, 11.5, 1.1] },
+    { id: 'more-office-glass-from-the-street', eye: [121.5, 5.5, 1.6], look: [125.1, 11.5, 1.7] },
     { id: 'more-quay-north-side-west', eye: [70, -2, 1.7], look: [20, 10, 4] },
     { id: 'more-quay-north-side-east', eye: [140, -2, 1.7], look: [180, 8, 3] },
     { id: 'more-head-of-the-street', eye: [120, 44, 5], look: [130, 70, 6] },
