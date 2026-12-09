@@ -22,11 +22,23 @@
 //   R  a reload before the consequence: at the mark the harness saves; after `replay` further steps (the consequence
 //      lies inside them) it restores that save, putting the game back to the mark, and the driver, which steers by
 //      cues and never by tick counts (BUILD-METHOD 4.4), goes on from there and meets the consequence again.
-//   H, N  another hour in the window and night, by the wait key: not built in this piece (no step before C5 lists
-//      them); asking for either throws, so it is never silently skipped. Due before C5 opens (STATE.json harness_due).
+//   H  another hour in the window, by the wait key: before the driver's first press or tick, the harness holds the
+//      wait (Frank standing, no other key down) until the game clock reads at least an hour on, lets it go, and hands
+//      the game to the driver. The caller gives clock() (the game minute, read by the monitor channel; the driver
+//      never sees it) and window [lo, hi] (the story's window in game minutes): an hour that would end past hi is
+//      refused with a RouteError, never shortened. The verifier picks again; it never counts against the game.
+//   N  night, by the wait key: the same, until the caller's night() reads true (the lamps fully lit, read by the
+//      monitor channel), and refused if the window ends first.
+//   For H and N a wait that does not bring the clock on is a RouteError naming it ("the wait key does not bring the
+//      clock on"), so a dead wait key is never mistaken for a pass and a long idle stand is never passed off as a
+//      wait: the clock must run at least twice its idle pace over the wait (idle: a game minute in 120 logic steps;
+//      measured at C5's opening, a waited hour took 1,801 steps, four times idle, and N from minute 936 to the lamps
+//      fully lit 6,241), and the target must come within maxWaitSteps (12,000 by default). waitKey is the game's wait as bound when the route runs
+//      (default KeyZ held standing still, src/player.js at C5's opening; the binding home's B held sitting,
+//      data/verbs.json key.wait, comes with sitting at C2, and the caller then passes it after sitting down).
 // The mark is a count of logic steps the driver has ticked since the wrapper was made; pickMark chooses it by seed
 // inside the window the caller gives (the step's story window, before its consequence), never outside it.
-export const BUILT = ['P', 'S', 'R'];
+export const BUILT = ['H', 'N', 'P', 'S', 'R'];
 export const ROUTES = ['H', 'N', 'P', 'S', 'R'];
 const CALLS = ['launch', 'press', 'tick', 'save', 'restore', 'screen', 'mix', 'perf', 'places', 'road', 'control'];
 
@@ -89,12 +101,15 @@ function hash(seed, salt) {
 
 // door: what openDoor (harness/door-record.mjs) returned. onApplied(event): awaited after each thing the harness
 // does (the tests read the monitor channel there; drivers never see it).
-export function perturb(door, { route, mark, replay = 600, onApplied } = {}) {
+export function perturb(door, { route, mark, replay = 600, onApplied, clock, night, window: win, waitKey = 'KeyZ', maxWaitSteps = 12000, waitChunk = 30, idleStepsPerMinute = 120 } = {}) {
   if (route == null) return { door, applied: () => ({ route: null, complete: false, events: [] }) };
   if (!ROUTES.includes(route)) throw new RouteError(`no such route: ${route}`);
   if (!BUILT.includes(route)) throw new RouteError(`route ${route} is not built yet (harness/perturb.mjs; due before C5)`);
   if ((route === 'S' || route === 'R') && !(Number.isInteger(mark) && mark >= 1)) throw new RouteError(`route ${route} needs a mark (pickMark)`);
   if (route === 'R' && !(Number.isInteger(replay) && replay >= 1)) throw new RouteError('route R needs replay, a whole number of steps');
+  if ((route === 'H' || route === 'N') && typeof clock !== 'function') throw new RouteError(`route ${route} needs clock(), the game minute by the monitor channel`);
+  if ((route === 'H' || route === 'N') && !(Array.isArray(win) && win.length === 2 && win[0] <= win[1])) throw new RouteError(`route ${route} needs window [lo, hi], the story's window in game minutes`);
+  if (route === 'N' && typeof night !== 'function') throw new RouteError('route N needs night(), read by the monitor channel');
   const events = [];
   const note = async (e) => { events.push(e); if (onApplied) await onApplied(e); };
   const out = {};
@@ -143,6 +158,41 @@ export function perturb(door, { route, mark, replay = 600, onApplied } = {}) {
       await note({ route, key: k, action: a.action, pad });
       return r;
     };
+  } else if (route === 'H' || route === 'N') {
+    // before the driver's first press or tick: hold the wait until the hour (H) or night (N), then hand over
+    let done = false, from = null, to = null, steps = 0;
+    const wait = async () => {
+      if (done) return;
+      done = true;
+      from = await clock();
+      if (from < win[0] || from > win[1]) throw new RouteError(`route ${route}: the game minute ${from} is outside the window [${win[0]}, ${win[1]}]`);
+      const target = route === 'H' ? from + 60 : null;
+      if (route === 'H' && target > win[1]) throw new RouteError(`route H: an hour from minute ${from} ends past the window's ${win[1]}`);
+      const reached = async () => (route === 'H' ? (await clock()) >= target : !!(await night()));
+      await door.press({ device: 'keyboard', control: waitKey, action: 'down' });
+      await note({ route, at: 0, did: 'wait', key: waitKey, from });
+      try {
+        while (!(await reached())) {
+          if (steps >= maxWaitSteps) throw new RouteError(`route ${route}: the wait key does not bring the clock on (minute ${from} to ${await clock()} in ${steps} steps)`);
+          const r = await door.tick({ steps: waitChunk });
+          if (!r || r.ok !== true) throw new RouteError('tick failed under the route: ' + JSON.stringify(r).slice(0, 200));
+          steps += waitChunk;
+          if ((await clock()) > win[1]) throw new RouteError(`route ${route}: the window ended at ${win[1]} before ${route === 'H' ? 'the hour' : 'night'}`);
+        }
+      } finally {
+        await door.press({ device: 'keyboard', control: waitKey, action: 'up' });
+      }
+      const gained = (await clock()) - from;
+      if (gained < (2 * steps) / idleStepsPerMinute) throw new RouteError(`route ${route}: the wait key does not bring the clock on (${gained.toFixed(1)} game minutes in ${steps} steps, idle pace ${(steps / idleStepsPerMinute).toFixed(1)})`);
+      const t1 = await door.tick({ steps: 1 });
+      if (!t1 || t1.ok !== true) throw new RouteError('tick failed under the route: ' + JSON.stringify(t1).slice(0, 200));
+      steps += 1;
+      to = await clock();
+      await note({ route, at: 0, did: 'handed over', from, to, steps });
+    };
+    out.press = async (a) => { await wait(); return door.press(a); };
+    out.tick = async (a) => { await wait(); return door.tick(a); };
+    applied = () => ({ route, from, to, steps, complete: done && to != null, events: events.slice() });
   } else {
     // S and R: split the driver's ticks at the mark (and, for R, at the mark plus replay)
     let saved = false, restored = false;

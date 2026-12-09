@@ -2261,7 +2261,17 @@
   },
   {
    "piece": "perturbations H and N (another hour in the window, night, by the wait key), in harness/perturb.mjs beside P, S and R",
-   "before": "C5"
+   "before": "C5",
+   "status": "done",
+   "done": {
+    "at": "2026-12-10T00:20:00+01:00",
+    "by": "hb-20261209-2343-verify",
+    "files": "harness/perturb.mjs, harness/tests/perturb_test.mjs, harness/README.md",
+    "built": "H and N by the wait key (KeyZ standing today; the binding home's B held sitting passed as waitKey once C2 builds sitting), clock and night read by the caller from the monitor channel, refused outside the story's window or when the clock runs under twice its idle pace",
+    "caught": "a scratch build whose wait runs time at idle pace fails H on seeds 1990 and 20261207",
+    "clean": "H (1,801 steps, minute 936 to 996) and N (6,241 steps, to 1144) pass on build 57f40ab2b0b3, both seeds, with P, S and R; 40 offline cases",
+    "harness_minutes": 9
+   }
   }
  ],
  "lab_notes": {},

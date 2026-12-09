@@ -1,7 +1,7 @@
 // Tests of harness/perturb.mjs, the perturbations for second routes (BUILD-METHOD 4.12: caught on one planted fault,
 // passing a clean build, before first use). Written by the verifier hb-20261209-0744-verify.
 //   node harness/tests/perturb_test.mjs                      the offline cases (a recording stand-in door)
-//   node harness/tests/perturb_test.mjs --dist CLEAN [--fault-pad DIST] [--fault-restore DIST] [--seeds 1990,20261207]
+//   node harness/tests/perturb_test.mjs --dist CLEAN [--fault-pad DIST] [--fault-restore DIST] [--fault-wait DIST] [--seeds 1990,20261207]
 // The live cases open the real game through test/oracles/A1/lib.mjs (reads, collector and recorder installed) and
 // read Frank only by the monitor channel. Planted faults are scratch builds outside the repository: --fault-pad a
 // game whose door pad never reaches the input layer (route P must fail); --fault-restore a game whose load does not
@@ -38,7 +38,32 @@ function standIn() {
   let inside = true; for (let s = 0; s < 500; s++) { const m = pickMark(s, 300, 900); if (m < 300 || m > 900) inside = false; }
   check('pickMark never leaves its window', inside);
   check('pickMark refuses an empty window', await throws(() => pickMark(1, 50, 10), /no mark/));
-  check('H and N are refused, not skipped', await throws(() => perturb(standIn().d, { route: 'H' }), /not built/) && await throws(() => perturb(standIn().d, { route: 'N' }), /not built/));
+  check('H and N without clock or window are refused, not skipped', await throws(() => perturb(standIn().d, { route: 'H' }), /needs clock/) && await throws(() => perturb(standIn().d, { route: 'N', clock: async () => 0, window: [0, 9] }), /needs night/) && await throws(() => perturb(standIn().d, { route: 'H', clock: async () => 0 }), /needs window/));
+  // a stand-in clock: each tick moves the minute on by perStep while the wait key is down, by 1/120 otherwise
+  const clocked = (perStep, start = 936) => {
+    const { d, got } = standIn(); let t = start, down = false;
+    const press0 = d.press, tick0 = d.tick;
+    d.press = async (a) => { if (a.control === 'KeyZ') down = a.action === 'down'; return press0(a); };
+    d.tick = async (a) => { t += a.steps * (down ? perStep : 1 / 120); return tick0(a); };
+    return { d, got, clock: async () => t };
+  };
+  {
+    const c = clocked(0.1); const { door, applied } = perturb(c.d, { route: 'H', clock: c.clock, window: [900, 1200] });
+    await door.press({ device: 'keyboard', control: 'KeyW', action: 'down' });
+    const a = applied(); const first = c.got.findIndex(([k, x]) => k === 'press' && x.control === 'KeyW');
+    check('H waits an hour before the driver\'s first press, then hands over', a.complete && a.to - a.from >= 60 && first > 0 && c.got.slice(0, first).every(([k, x]) => k !== 'press' || x.control === 'KeyZ'), JSON.stringify({ from: a.from, to: a.to, steps: a.steps }));
+    check('H lets the wait key go before the driver moves', c.got.slice(0, first).filter(([k, x]) => k === 'press').map(([, x]) => x.action).join() === 'down,up');
+  }
+  { const c = clocked(0.1); const { door } = perturb(c.d, { route: 'H', clock: c.clock, window: [900, 980] }); check('H refuses an hour that ends past the window', await throws(() => door.tick({ steps: 1 }), /past the window/)); }
+  { const c = clocked(0); const { door } = perturb(c.d, { route: 'H', clock: c.clock, window: [900, 1400], maxWaitSteps: 3000 }); check('H: a wait key that does not bring the clock on is a RouteError, not a pass', await throws(() => door.tick({ steps: 1 }), /does not bring the clock on/)); }
+  { const c = clocked(1 / 120); const { door } = perturb(c.d, { route: 'H', clock: c.clock, window: [900, 1400] }); check('H: an idle stand that reaches the hour at idle pace is a RouteError, not a wait', await throws(() => door.tick({ steps: 1 }), /does not bring the clock on/)); }
+  {
+    const c = clocked(0.1); let nightAt = 1100; const { door, applied } = perturb(c.d, { route: 'N', clock: c.clock, night: async () => (await c.clock()) >= nightAt, window: [900, 1400], maxWaitSteps: 4000 });
+    await door.tick({ steps: 5 }); const a = applied();
+    check('N waits until night() and hands over', a.complete && a.to >= 1100, JSON.stringify({ from: a.from, to: a.to }));
+    const c2 = clocked(0.1); const { door: d2 } = perturb(c2.d, { route: 'N', clock: c2.clock, night: async () => false, window: [900, 1000], maxWaitSteps: 4000 });
+    check('N refuses when the window ends before night', await throws(() => d2.tick({ steps: 1 }), /window ended/));
+  }
   check('S without a mark is refused', await throws(() => perturb(standIn().d, { route: 'S' }), /needs a mark/));
 
   // P: keys become VERB-BOOK's pad presses
@@ -136,6 +161,32 @@ if (dist) {
       return { reached: true, a, b, mid, marks, applied: applied(), dist: Math.hypot(b.x - a.x, b.y - a.y), errors: g.errors.length };
     } finally { await g.close(); }
   };
+  // H and N: in control, wrapped, the driver holds W for 240 steps; the harness's wait comes first. Frank must stand
+  // through the wait (within 0.05 m) and then walk; the clock read only by the monitor channel (LEDGER.G.t), night as
+  // the lamps fully lit (LEDGER.lampsOn() at 1, the value the picture uses)
+  const hCase = async (d, seed, route) => {
+    const g = await openGame(resolve(d), { seed, log: join(logs, `${route}-${seed}-${Date.now()}.jsonl`) });
+    try {
+      if (!(await toControl(g.door))) return { ok: false, r: { reached: false } };
+      const frank = frankOf(g); const clock = async () => g.page.evaluate(() => window.LEDGER.G.t);
+      const night = async () => g.page.evaluate(() => window.LEDGER.lampsOn() >= 1);
+      let atHand = null;
+      const t0 = await clock();
+      const { door, applied } = perturb(g.door, { route, clock, night, window: [t0, t0 + 720], onApplied: async (e) => { if (e.did === 'handed over') atHand = await frank(); } });
+      const a = await frank();
+      try {
+        await door.press({ device: 'keyboard', control: 'KeyW', action: 'down' });
+        await door.tick({ steps: 240 });
+        await door.press({ device: 'keyboard', control: 'KeyW', action: 'up' });
+        await door.tick({ steps: 1 });
+      } catch (e) { return { ok: false, r: { error: String(e.message || e), applied: applied() } }; }
+      const b = await frank(); const ap = applied();
+      const stood = atHand && Math.hypot(atHand.x - a.x, atHand.y - a.y) <= 0.05;
+      const walked = Math.hypot(b.x - atHand.x, b.y - atHand.y) >= 1;
+      const target = route === 'H' ? ap.to - ap.from >= 60 : await night();
+      return { ok: ap.complete && stood && walked && target && g.errors.length === 0, r: { from: ap.from, to: ap.to, steps: ap.steps, stood, walked, errors: g.errors.length } };
+    } finally { await g.close(); }
+  };
   const near = (p, q, tol) => Math.hypot(p.x - q.x, p.y - q.y) <= tol;
   const pCase = async (d, seed) => { const r = await run(d, seed, 'P'); return { ok: r.reached && r.dist >= 1 && r.applied.complete && r.errors === 0, r }; };
   // S: the walk ends where the plain walk ends (save and continue changes nothing)
@@ -155,6 +206,10 @@ if (dist) {
     const p = await pCase(dist, seed); check(`clean ${seed}: route P passes`, p.ok, fmt({ dist: p.r.dist, events: p.r.applied && p.r.applied.events.length }));
     const s = await sCase(dist, seed, plain); check(`clean ${seed}: route S passes`, s.ok, fmt({ end: s.r.b, plain: plain.b }));
     const r = await rCase(dist, seed, plain); check(`clean ${seed}: route R passes`, r.ok, fmt({ save: r.r.save_at, restore: r.r.restore_at, end: r.r.mid && r.r.mid[3], plain180: r.r.plain_180 }));
+    const h = await hCase(dist, seed, 'H'); check(`clean ${seed}: route H passes (an hour by the wait key, Frank standing, then the walk)`, h.ok, fmt(h.r));
+    const n = await hCase(dist, seed, 'N'); check(`clean ${seed}: route N passes (night by the wait key, then the walk)`, n.ok, fmt(n.r));
+    const fw = argOf('--fault-wait');
+    if (fw) { const x = await hCase(fw, seed, 'H'); check(`planted ${seed}: a wait key that does not run time fails route H`, !x.ok && /does not bring the clock on/.test(x.r.error || ''), fmt(x.r)); }
     const fp = argOf('--fault-pad');
     if (fp) { const x = await pCase(fp, seed); check(`planted ${seed}: a pad that reaches nothing fails route P`, !x.ok, fmt({ dist: x.r.dist })); }
     const fr = argOf('--fault-restore');

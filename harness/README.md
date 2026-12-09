@@ -83,7 +83,12 @@ frozen: the read-only guard rejects any builder change here; only a verifier ame
   "The pad, first values" binds to it (the map frozen in the file; W A S D the left stick, Z a light touch, Shift a
   stick click at press and release); a key with no single pad press stops the run with "P cannot carry" (route P not
   valid for that driver; never against the game). S saves at the mark and restores at once. R saves at the mark and
-  restores it after replay steps, so a cue-driven driver meets the consequence again. H and N are not built: asked
-  for, they throw; due before C5. Test: node harness/tests/perturb_test.mjs [--dist CLEAN --fault-pad DIST
-  --fault-restore DIST] (35 offline cases; live, both seeds: P, S and R pass on the clean game, a door pad that reaches
-  nothing fails P, a load that lands 30 steps off where it was saved fails S and R).
+  restores it after replay steps, so a cue-driven driver meets the consequence again. H and N (built before C5 by
+  hb-20261209-2343-verify): before the driver's first press or tick the harness holds the wait key (KeyZ standing
+  still today; the binding home's B held sitting once C2 builds sitting, passed as waitKey) until the clock, given as
+  clock() by the caller from the monitor channel, reads an hour on (H) or the caller's night() reads true (N), then
+  lets go and hands over; refused with a RouteError if the story's window [lo, hi] would be left, or if the clock does
+  not run at least twice its idle pace (a dead wait key or an idle stand). Test: node harness/tests/perturb_test.mjs
+  [--dist CLEAN --fault-pad DIST --fault-restore DIST --fault-wait DIST] (40 offline cases; live, both seeds: P, S,
+  R, H and N pass on the clean game, a door pad that reaches nothing fails P, a load that lands 30 steps off where it
+  was saved fails S and R, a wait that does not run time fails H).
