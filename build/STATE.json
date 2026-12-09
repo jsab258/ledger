@@ -196,11 +196,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "ready",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 57,
    "need": 10,
    "builder": "fable",
    "red_commit": "d08ba86a1d9ee9aa77c9d6b8e990690e2db1c729",
@@ -212,6 +212,11 @@
     "note": "All four red on 7a6563a8 (build f00a4714b85a), both seeds: O1 and O2 no scene drawn through an attached renderer; O3 and O4 the game has not attached its renderer, so no fixed camera can be placed. Calibrated on scratch builds outside the repository: with attach(renderer) added, O1 measures 0 to 0.0023 against 0.85 and O2 0 of 28 doors (the prototype's town is not in map.json's frame), O3's machine screens pass and its red is the judge's (no Quay Street at the stands), O4 passes (kept as a regression guard for the walk); a stub town on the plots passes O1, O2, O4 and O3's machine screens; planted faults (a plot moved 20 m, a storey low, one town plane, a door off the whitelist, a door moved 5 m, a door missing, a black box over a stand) each failed by its oracle on both seeds.",
     "harness": "harness/reads/reads.js amended (view, drawn, doors), audit line in build/DECISIONS.md; the game owes attach(renderer), its world in map.json's frame and each door marked userData.ledgerDoor with its whitelist id",
     "scope": "the rows and the tenfoot of S01's shape card left to the step that builds S01's drive (no plot or road in map.json); audit line"
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "fable",
+    "why": "planned; PF 39.0 + one slice 9.3 < 95; reading 39% at 2026-12-09T00:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)"
    }
   },
   {
@@ -1518,6 +1523,21 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0044-build",
+   "role": "build",
+   "step": "A4a",
+   "start": "2026-12-09T00:44:00+01:00",
+   "end": "2026-12-09T01:42:25+01:00",
+   "minutes": 58.4,
+   "did": "A4a attempt 1 slice 1: ready-made start matched; builder (Claude Fable 5.2, maximum effort) 00:45 to 01:42, returned ready to verify; the town drawn from map.json (src/render/maptown.js), 39 whitelist doors marked, renderer attached; builder reports O1, O2, O4 pass and O3 machine screens pass (judge owed); decision lines B-069 to B-073 (B-070 mirrored frame, B-071 office stand, B-072 landing stand flagged for the verifier); hand-off valid; read-only guard and commit guard clean over the pushed range",
+   "model": "Claude Opus 5.5 (session), Claude Fable 5.2 (builder)",
+   "builder": "fable",
+   "builder_why": "planned; PF 39.0 + one slice 9.3 < 95; reading 39% at 2026-12-09T00:14+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (2.9), the higher of it and 7.0)",
+   "builder_tokens": 443652,
+   "builder_ms": 3358463,
+   "checkpoint": "8d17aede"
   }
  ],
  "reviews": [
@@ -1781,7 +1801,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-08T20:14+01:00",
+   "at": "2026-12-09T00:14+01:00",
    "percent": 39
   }
  }
