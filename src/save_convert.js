@@ -1,4 +1,5 @@
-// Builds: L5 TP-08.3 (the save's version and its converters).
+// Builds: L5 TP-08.3 R23 (the save's version and its converters; R23: what a person holds, agreed or saw is
+// carried across versions by the converter for the save's version, and a save with no converter is refused).
 // A save names its version. An older save is brought forward one version at a time by the converter for
 // its version; a save with no converter is refused, never guessed at. Pure data in, pure data out: no
 // clock, no chance, no page, so the migration test runs it under Node (test/builder/a1_save_migration.mjs).

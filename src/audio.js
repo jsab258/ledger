@@ -1,7 +1,7 @@
-// Sound made in the page: rain, the river, gulls, a ship's horn far off, the office radio, footsteps that carry at night, a sparse score.
-// Also holds, for 8.11.1 and TP-06.2 (TP-05): a sound asked for inside a logic step is made when the step has ended (holdSounds, makeHeldSounds).
 // Builds: AX-04 (five volumes, each on a bus of its own: everything, voices, effects, the street, music; mono;
 // voices clear; soften loud noises; a level meter on every bus for the check at 0 and 100: soundDesk).
+// Sound made in the page: rain, the river, gulls, a ship's horn far off, the office radio, footsteps that carry at night, a sparse score.
+// Also holds, for 8.11.1 and TP-06.2 (TP-05): a sound asked for inside a logic step is made when the step has ended (holdSounds, makeHeldSounds).
 import { G } from './state.js';
 import { num } from './game/data.js';
 import { VOLUMES, volumeShare } from './ax_options.js';
@@ -172,7 +172,7 @@ export function applySoundOptions() {
 // AX-04's level meters, for the check with each slider at 0 and 100 (the test hook's sound()): one meter on
 // each bus, fed by what the bus sends out, dry and wet together; one on the master; and one on the difference
 // between the two ears, which is silent when the sound is mono. Made the first time they are asked for, so play
-// carries none. ins gives a check the ways into each bus, to put a steady tone of its own on it.
+// carries none. ins and wets give a check the ways into each bus, to put a steady tone of its own on it.
 let desk = null;
 export function soundDesk() {
   const c = A.ctx;
@@ -227,6 +227,7 @@ export function soundDesk() {
     ctx: c,
     ins: { voices: voiceIn, effects: sfxBus, street: amb, music: radioBus },
     wets: { voices: BUS.voices.wet, effects: BUS.effects.wet, street: BUS.street.wet, music: BUS.music.wet },
+    make: sfx, // a named sound, asked for as the game asks (the softening check: a thud against a door)
   };
 }
 // A sound asked for inside a logic step is made by the page once that step has ended (TECH-PLAN 5: what is

@@ -1,5 +1,6 @@
-// Builds: 7.8 AX-07 8.11.3 TP-04 R18 (the save: the newest week, three rotating autosaves, eight slots of the
-// player's own, each written whole to a key of its own and only then named in the index).
+// Builds: 7.8 AX-07 8.11.3 TP-04 TP-06.5 R18 (the save: the newest week, three rotating autosaves, eight slots of
+// the player's own, each written whole to a key of its own and only then named in the index; TP-06.5: a save over
+// its size budget, data/tune.json tech.save_chars_max_week7, is a fault said out loud).
 // Saving the week. To the viewer's Claude account when the page can (so it follows them between devices), and to this browser as well.
 import { G, VERSION, setPaused, TALLY } from './state.js';
 import { convertSave, CONVERTS_FROM } from './save_convert.js';
@@ -215,9 +216,12 @@ async function pushRemote(json) {
     pushRemote(q);
   }
 }
+// TP-06.5, 8.11.3: the save's size budget (under 200,000 characters at week 7), read from the data row
+const SAVE_CHARS_MAX = TUNE.numbers.find((n) => n.key === 'tech.save_chars_max_week7').value;
 export function saveNow(remoteToo = true) {
   if (G.story.phase !== 'play' && G.story.phase !== 'end') return false;
   const json = serialize();
+  if (json.length > SAVE_CHARS_MAX && G.hooks.fault) G.hooks.fault('save', `the save is ${json.length} characters, over its budget of ${SAVE_CHARS_MAX}`);
   let ok = false;
   try {
     localStorage.setItem(LS, json);

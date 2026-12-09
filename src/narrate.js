@@ -30,10 +30,30 @@ export function speak(text, why = 'item') {
   if (SPOKEN.length > LOG_KEEPS) SPOKEN.splice(0, SPOKEN.length - LOG_KEEPS);
   return true;
 }
+// an element's words as written: where the page only draws them in capitals, the words themselves are said
+function wordsOf(el) {
+  let caps = false;
+  try {
+    caps = getComputedStyle(el).textTransform === 'uppercase';
+  } catch (e) {
+    /* not drawn */
+  }
+  if (!caps) return clean(el.innerText || el.textContent);
+  const parts = [],
+    walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) parts.push(walk.currentNode.textContent);
+  return clean(parts.join(' '));
+}
+// parts said one after another: a full stop between them where a part does not already end in one
+const said = (parts) =>
+  parts
+    .filter(Boolean)
+    .map((p, i, all) => (i < all.length - 1 && !/[.?!:]$/.test(p) ? p + '.' : p))
+    .join(' ');
 const isField = (el) => el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA';
 // an item's name: a button's own words; a field's label without the field
 function nameOf(el) {
-  if (!isField(el)) return clean(el.innerText || el.textContent);
+  if (!isField(el)) return wordsOf(el);
   const lab = el.closest('label');
   if (lab) {
     let t = '';
@@ -66,12 +86,12 @@ function itemWords(el) {
         if (n.querySelector('button, input, select') || n.matches('button, input, select')) break;
         if (/^(H1|H2|P)$/.test(n.tagName)) parts.push(clean(n.textContent));
       }
-      head = parts.filter(Boolean).join('. ');
+      head = said(parts);
     }
   }
   const name = nameOf(el),
     value = valueOf(el);
-  return [head, value ? name + ', ' + value : name].filter(Boolean).join('. ');
+  return said([head, value ? name + ', ' + value : name]);
 }
 export function initNarration() {
   document.addEventListener('focusin', (e) => {
@@ -98,12 +118,12 @@ export function narrateLedger(el) {
   if (!G.settings.readMenus || !el) return;
   const text = (sel) => {
     const n = el.querySelector(sel);
-    return n ? clean(n.innerText || n.textContent) : '';
+    return n ? wordsOf(n) : '';
   };
   const head = [text('button.on[data-part]'), text('.lpg.on')].filter(Boolean).join(', '),
     line = text('.le.cur');
   if (head === ledgerHead && line === ledgerLine) return;
-  const words = [head !== ledgerHead ? head : '', line].filter(Boolean).join('. ');
+  const words = said([head !== ledgerHead ? head : '', line]);
   ledgerHead = head;
   ledgerLine = line;
   speak(words || head, 'ledger');
@@ -115,5 +135,5 @@ export function narrateLedgerShut() {
 // The prompts in play (ax.read_prompts): said when the set of prompts on screen changes.
 export function narratePrompts(list) {
   if (!G.settings.readPrompts || !list || !list.length) return;
-  speak(list.map((p) => p.k + ', ' + p.t).join('. '), 'prompt');
+  speak(said(list.map((p) => p.k + ', ' + p.t)), 'prompt');
 }
