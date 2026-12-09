@@ -28,6 +28,7 @@ import { initEnv, simStep, neverLeftAway, simStopwatch } from './clock.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
+import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES } from './game/mapwalk.js';
 import { buildActors, syncActors } from './render/sync.js';
 import { loadPeople, peopleInfo, buildCharR, poseCharR, poseClip } from './render/rig.js';
 import {
@@ -462,6 +463,8 @@ async function boot() {
     tickLog: TICKLOG,
     frameLog: FRAMELOG,
     frames: () => frames,
+    roadCue: () => roadAhead(G.tom.x, G.tom.z, cam.yaw, screenOfMap),
+    placesCue,
     control: () => ({
       // the ferry shot is the one watched thing: while it runs nothing is his to do, and the door says so
       movesFrank: G.story.phase === 'play' && !G.paused && !ui.modal && !ui.inScene && !ui.shot,
@@ -943,13 +946,15 @@ async function startNew() {
   const t = G.tom;
   // the one-shot (DESIGN 15, built to the recommended answer of QUESTIONS 4): he arrives by ferry, at the landing,
   // and walks up the quay to Quay Street. Control comes as soon as the letter is read.
-  t.x = RULES.game.hour1.arrivesAtXMetres;
-  t.z = RULES.game.hour1.arrivesAtZMetres;
-  t.ang = RULES.game.hour1.arrivesFacingRadians;
+  // A4: the landing is the map's own (data/map.json ferry_landing), in the map's frame (x east, z north); north is ang 0.
+  t.x = RULES.game.hour1.arrivesAtMapXMetres;
+  t.z = RULES.game.hour1.arrivesAtMapYMetres;
+  t.ang = RULES.game.hour1.arrivesAtMapFacingRadians;
+  t.y = 0;
   t.space = 'street';
   setInside(null);
   ui.roomName = null;
-  cam.yaw = RULES.game.hour1.arrivesFacingRadians;
+  cam.yaw = RULES.game.hour1.arrivesAtMapFacingRadians; // A4: the map's frame, north is 0
   cam.pitch = 0.24;
   cam.dist = 5.4;
   snapCam();
@@ -1043,7 +1048,18 @@ function ferryShotStep(dt) {
     k = Math.min(1, SHOT.t / T.ferryShotRealSeconds),
     e = k * k * (3 - 2 * k);
   // from out on the water in to the landing, the gangway ahead
-  window.LEDGER_CAM = [T.arrivesAtXMetres + 14 * (1 - e), 7 - 3.5 * e, 112 - 30 * e, T.arrivesAtXMetres, 2.2, 58, 62];
+  // A4: the shot comes in over the map's harbour toward the landing (map frame; the camera's scene-local z is
+  // 3,000 minus the map's y, as core.js OLD keeps the prototype's town 3,000 m off)
+  const mz = (y) => -y - OLD.z;
+  window.LEDGER_CAM = [
+    T.arrivesAtMapXMetres + 14 * (1 - e),
+    7 - 3.5 * e,
+    mz(-38 - 24 * e),
+    T.arrivesAtMapXMetres,
+    2.2,
+    mz(-16),
+    62,
+  ];
   if (SHOT.t >= T.ferryShotRealSeconds) SHOT.done();
 }
 // Put a saved week back: the state, then the people rebuilt around their restored memories (each mind gets its
@@ -1103,6 +1119,14 @@ function loadWeek(json, phase, ownSeed = false) {
   if (r) {
     setInside(r);
     ui.roomName = r.name;
+    cam.yaw = Math.PI;
+    cam.pitch = 0.62;
+    cam.dist = 6.4;
+  } else if (roomExists(t.space)) {
+    // A4: a room of the map's town; its light and its name are the room's own
+    const c = roomCentre(t.space);
+    setInside({ k: c ? c.k : 'office', ox: c ? c.x : t.x, oz: c ? -c.y - OLD.z : -t.z - OLD.z });
+    ui.roomName = roomName(t.space);
     cam.yaw = Math.PI;
     cam.pitch = 0.62;
     cam.dist = 6.4;
@@ -1222,6 +1246,30 @@ function present() {
 }
 // The launch's width and height: the window is asked to take that size (a desktop window does; a tab keeps
 // its own) and the picture is fitted to whatever window there is.
+// A4: a map point (x east, y north, up) to where it stands on the page, 0 to 1 each way, or null when it is behind
+// the camera or outside the frame. The door's places and road cues are what a player sees, never a world position.
+const screenOfMap = (mx, up, my) => {
+  const v = new THREE.Vector3(mx, up, -my).project(camera);
+  if (v.z > 1) return null;
+  const x = (v.x + 1) / 2,
+    y = (1 - v.y) / 2;
+  if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return null;
+  return { x: +x.toFixed(3), y: +y.toFixed(3) };
+};
+function placesCue() {
+  const t = G.tom,
+    out = [];
+  const put = (text, kind, x, y, up) => {
+    const d = Math.hypot(x - t.x, y - t.z);
+    if (d > 80) return;
+    const at = screenOfMap(x, groundAt(x, y) + up, y);
+    if (!at) return;
+    out.push({ text, kind, at, band: d < 15 ? 'near' : d < 40 ? 'middle' : 'far', lit: false });
+  };
+  for (const q of SIGNS) put(q.text, 'sign', q.x, q.y, 3.4); // the fascia's height in the kit (kit.parade.ground_m)
+  for (const q of PLATES) put(q.text, 'name_plate', q.x, q.y, 2.5);
+  return out.slice(0, 200);
+}
 function sizeTo(w, h) {
   G.settings.layout = w + ' x ' + h;
   onSetting('layout');

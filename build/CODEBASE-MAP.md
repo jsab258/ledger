@@ -1,6 +1,6 @@
 # Codebase map
 
-Made by tools/lane/build/codebase_map.py from the source (177 files). Regenerated at each green step; never edited by hand.
+Made by tools/lane/build/codebase_map.py from the source (178 files). Regenerated at each green step; never edited by hand.
 
 Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.js, G.x.book by src/game/book.js, G.x.carry by src/game/carry.js, G.x.cars by src/game/cars.js, G.x.count by src/game/count.js, G.x.crew by src/game/crew.js, G.x.crime by src/game/crime.js, G.x.dial by src/game/dial.js, G.x.econ by src/game/econ.js, G.x.endings by src/game/endings.js, G.x.fares by src/game/fares.js, G.x.feel by src/game/feel.js, G.x.fightx by src/game/fightx.js, G.x.firm by src/game/firm.js, G.x.foot by src/game/foot.js, G.x.hour1 by src/game/hour1.js, G.x.jobsx by src/game/jobsx.js, G.x.law by src/game/law.js, G.x.ledgerx by src/game/ledgerx.js, G.x.life by src/game/life.js, G.x.outfit by src/game/outfit.js, G.x.rise by src/game/rise.js, G.x.rivals by src/game/rivals.js, G.x.shops by src/game/shops.js, G.x.town by src/game/town.js, G.x.traces by src/game/traces.js, G.x.walks by src/game/walks.js, G.x.way by src/game/way.js
 
@@ -29,7 +29,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/measures.js: exports ASKS, M, activeAsk, askFor, askMark, askSkip, askTick, measures, notedShown, tabPressed, talkEnded, visitEnd, visitStart
 - src/money.js: exports earn, flow, pay, wash, washCap
 - src/people_save.js: exports packPeople, unpackPeople, unsavable
-- src/player.js: exports buildPrompts, cameraInside, enterRoom, handsState, initPlayer, keys, leaveRoom, onKey, pad, restoreHands, snapCam, standable, stepCamera, stepPlayer, stopWaiting, talkTo, titleCamera, unlock
+- src/player.js: exports buildPrompts, cameraInside, enterMapRoom, enterRoom, handsState, initPlayer, keys, leaveMapRoom, leaveRoom, onKey, pad, restoreHands, snapCam, standable, stepCamera, stepPlayer, stopWaiting, talkTo, titleCamera, unlock
 - src/police.js: exports arrestNow, ellisClock, ellisStep, nightly, policeStep, statements, wouldTell
 - src/routines.js: exports TRIPS, gameMinPerSec, goToPoint, initPeople, isNear, placeAll, randomLook, release, resolve, send, slot, stepPeople, stepPerson
 - src/rules.js: exports RULES
@@ -43,7 +43,7 @@ Facts and their owners: G.x.acts by src/game/acts.js, G.x.back by src/game/back.
 - src/ui.js: exports $, DATE, advance, after, bindSettings, bubble, choose, closePanel, closeTalk, dialogNow, dialogTick, dropScenes, fade, hud, initUI, key, loadMsg, loaded, news, noted, openTalk, panel, pickOpt, restoreWords, saveSettings, say, scene, setPrompts, setTalkActs, setTalkLines, setTalkSlip, settingsHTML, show, showFaults, showWatch, sub, talkBusy, talkHead, talkLine, tickTimers, titleMenu, tomName, ui, wordsState
 - src/util.js: exports DAYS, DAYS3, R, SHOW, TAU, angDiff, cap, chance, clamp, clipWords, clockText, countWords, dateText, esc, hhmm, hourWords, hyp, inRect, lerp, listAnd, money, pick, pounds, quid, rnd, rng, segRect, showPick, showRnd, smooth
 - src/work.js: exports advanceTo, beaten, fl, passTime, rest, tomAt, workStep; emits fight.beaten
-- src/game/ (41 files, folded): systems acts, back, book, carry, cars, count, crew, crime, dial, econ, endings, fares, feel, fightx, firm, foot, hour1, jobsx, law, ledgerx, life, outfit, rise, rivals, shops, town, traces, walks, way
+- src/game/ (42 files, folded): systems acts, back, book, carry, cars, count, crew, crime, dial, econ, endings, fares, feel, fightx, firm, foot, hour1, jobsx, law, ledgerx, life, outfit, rise, rivals, shops, town, traces, walks, way
 - src/game/cast/acts.js: exports CAST_ADD
 - src/game/cast/cars.js: exports CAST_ADD
 - src/game/cast/crew.js: exports CAST_ADD

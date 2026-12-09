@@ -250,7 +250,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "ready",
+   "status": "green",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -276,6 +276,16 @@
     "status": "ready to verify",
     "checkpoint": "20686c800",
     "builder": "flash"
+   },
+   "verified": {
+    "at": "2026-12-09T12:45:00+01:00",
+    "by": "hb-20261209-1148-verify",
+    "attempt": 1,
+    "result": "green",
+    "checks": "1 read-only guard clean (merge base 61296421 to origin/stage-1-wip/A4 20686c80), append-only DECISIONS and PROGRESS, no new file over 500 KB, hand-off valid with faults empty, no force-push; 2 O1 to O4 pass twice on both seeds (build 61725b1385a0, the builder's); verdicts the same, O1 and O3 records identical, O2's seed 20261207 end 0.08 m apart between runs (2.07 and 2.00 m from the door) and O4's solids count 708 and 574 on seed 1990, readings of the driver's polls, not of the verdicts; 3 the second route by pick, P on seed 1990 and R on seed 20261207, O2 and O4 pass, route applied; 4 S01 is A4's own walk; A1's eleven pass but O2 (tick budget), which failed on one seed in 2 of 7 runs on this build (town step worst 2.6 and 2.7 ms on single frames) and in 1 of 6 on stage-1-build's head (2.2 ms), the town path untouched by the step: box noise, carried; A2 O1 to O3 pass (O3 once production/specs and the goldens were in the copy), A3 O1 to O4 pass, A4a O1, O2 and O4 pass, O3's machine half passes and its judged half was not judged (no verdict record, frames kept outside git); 5 door outputs valid (78,652 lines), the monitors over 6,000 ticks walking on both seeds: the base list's two Ledger-line kinds, A1 finding 2's five position-guard kinds and the Ledger-line kind 'Nobody saw' (counted from C4), all identical on the head, page errors 0, run once each; determinism and numbers lints clean by the builder's report and A1 O5 and A3 O2 here; 6 B-079 to B-081 accepted, cover check 0 failures, no new triggers, money holders, deeds or spawn points; 7 code homes in COVERAGE-1.csv, seven rows in prototype code named in no opening line, carried; no save bump",
+    "build": "61725b1385a0",
+    "merged_from": "stage-1-wip/A4 at 20686c80 brought up to date (827b356e), one merge commit",
+    "carried": "old pre-A4 saves hold prototype coordinates with no converter; merged street things single meshes; A1 O2 town-step noise on this box; seven rows homed in untouched prototype code; A4a O3 judged half not judged in this regression"
    }
   },
   {
@@ -1850,6 +1860,13 @@
    "attempts": 2,
    "builder_minutes": 141,
    "builder": "Claude Fable 5.2 at maximum effort"
+  },
+  {
+   "step": "A4",
+   "at": "2026-12-09T12:45:00+01:00",
+   "by": "hb-20261209-1148-verify",
+   "share": 1.7,
+   "note": "first green, attempt 1, built on DeepSeek V4.1 Flash"
   }
  ],
  "side_list": [],
@@ -2066,5 +2083,34 @@
   ],
   "week_from": "2026-12-07T13:00:00+01:00",
   "week_dollars": 1.0076
+ },
+ "trial": {
+  "verdict": "opus enough",
+  "at": "2026-12-09T12:45:00+01:00",
+  "by": "hb-20261209-1148-verify",
+  "figures": {
+   "opus": {
+    "model": "Claude Opus 5.5",
+    "steps": [
+     "A2",
+     "A3"
+    ],
+    "builder_minutes": 132.2,
+    "shares": 2.5,
+    "minutes_per_green_share": 52.9,
+    "green_at_first_verification": "2 of 2"
+   },
+   "fable": {
+    "model": "Claude Fable 5.2",
+    "steps": [
+     "A1"
+    ],
+    "builder_minutes": 341,
+    "shares": 1.7,
+    "minutes_per_green_share": 200.6,
+    "green_at_first_verification": "0 of 1"
+   },
+   "note": "A4 was built by DeepSeek V4.1 Flash, not Claude Fable 5.2 (his pick A, 8 Dec), so the Fable side holds A1 alone; beside it, A4a on Fable 141 minutes for 1.7 shares (82.9 a share), green at the second verification, and A4 on Flash 37 minutes for 1.7 (21.8 a share), green at the first. The gap is over a third either way."
+  }
  }
 }

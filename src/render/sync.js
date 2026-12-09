@@ -7,6 +7,7 @@ import { rooms } from './rooms.js';
 import { town } from './town.js';
 import { G, hour } from '../state.js';
 import { groundY } from '../map.js';
+import { groundAt, roomExists } from '../game/mapwalk.js';
 import { hyp, clamp, angDiff } from '../util.js';
 import { nightF } from '../seeing.js';
 
@@ -287,9 +288,12 @@ export function syncActors(dt, camera) {
       tc.held = null;
     }
   } else if (tc.mesh.visible) {
-    const y = groundY(t.x, t.z);
-    tc.mesh.position.set(t.x, y, t.z);
-    tc.mesh.rotation.y = t.ang;
+    // A4: on the map's town he stands in map.json's frame; the drawing keeps world z = minus map y, so his
+    // scene-local z is 3,000 minus it, and his heading turns the same way (a figure faces local +z)
+    const onMap = t.space === 'street' || roomExists(t.space);
+    const y = onMap ? (t.space === 'street' ? groundAt(t.x, t.z) : 0) : groundY(t.x, t.z);
+    tc.mesh.position.set(t.x, y, onMap ? -t.z - OLD.z : t.z);
+    tc.mesh.rotation.y = onMap ? Math.PI - t.ang : t.ang;
     const a = S.tomAnim;
     a.v = t.v;
     a.run = t.run && t.v > 2.4;
@@ -305,7 +309,7 @@ export function syncActors(dt, camera) {
       holdProp(tc, held);
       tc.held = held;
     }
-    blobs.push([t.x, y, t.z, 0.9]);
+    blobs.push([t.x, y, onMap ? -t.z - OLD.z : t.z, 0.9]);
   }
   // the cabs
   const c = G.car,
