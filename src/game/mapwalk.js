@@ -182,6 +182,18 @@ export function doorRoomOf(id) {
   return e ? { room: e.room, x: doorById.get(id).x + e.nx * K('door.inside_m'), y: doorById.get(id).y + e.ny * K('door.inside_m') } : null;
 }
 export const roomExists = (id) => ROOM.has(id);
+const roomToDoor = new Map();
+for (const [id, e] of doorRoom) if (!roomToDoor.has(e.room)) roomToDoor.set(e.room, id);
+export function doorOfRoom(roomId) {
+  const id = roomToDoor.get(roomId);
+  return id ? doorById.get(id) : null;
+}
+export function roomCentre(id) {
+  const r = ROOM.get(id);
+  if (!r || !Array.isArray(r.outline)) return null;
+  const b = bbox(r.outline);
+  return { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, k: r.room_kind || 'office' };
+}
 export function roomOutline(id) {
   const r = ROOM.get(id);
   return r && Array.isArray(r.outline) ? r.outline : null;
@@ -192,18 +204,11 @@ export function roomName(id) {
 }
 
 // ---------- the walk ----------
-const edge = K('walk.edge_m');
 export function blocked(x, y, rad) {
   if (!inZone(x, y)) return true;
   if (SEA && inPoly(x, y, SEA.poly) && !onLanding(x, y)) return true;
   for (const b of nearBuildings(x, y)) if (polyDist(x, y, b.outline) < rad) return true;
   for (const t of nearThings(x, y)) if (Math.hypot(x - t.x, y - t.y) < t.r + rad) return true;
-  // the quay's edge: he keeps a step back from the water
-  if (SEA) {
-    let d = Infinity;
-    for (let i = 0, j = SEA.poly.length - 1; i < SEA.poly.length; j = i++) d = Math.min(d, segDist(x, y, SEA.poly[j][0], SEA.poly[j][1], SEA.poly[i][0], SEA.poly[i][1]));
-    if (d < edge && !onLanding(x, y)) return true;
-  }
   return false;
 }
 // A room's own walls: inside its outline, clear of the sides. Its things are not walked through (a box each).

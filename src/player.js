@@ -14,6 +14,7 @@ import { hotspots, beatFor } from './scenes.js';
 import { fareAccept } from './fares.js';
 import { startTalk } from './talk.js';
 import { setInside } from './render/effects.js';
+import { OLD } from './render/core.js';
 import { AT_ONCE } from './talk_lines.js';
 import { RULES } from './rules.js';
 import { gameKey, gameCarPrompts, freshLine } from './game/index.js';
@@ -26,14 +27,21 @@ import {
   roadAhead,
   doorById,
   doorRoomOf,
+  doorOfRoom,
   roomExists,
   roomOutline,
   roomName,
+  roomCentre,
   polyDist,
+  cameraBlocked,
+  DOORS,
 } from './game/mapwalk.js';
 const WALK_MPS = num('feel.walk_mps');
 const SLOW_WALK_MPS = num('feel.slow_walk_mps');
 const RUN_MPS = num('feel.run_mps');
+const HOLDALL_RUN_MPS = num('feel.holdall_run_mps');
+const DOOR_STEP_M = num('kit.door.inside_m');
+const CAMERA_CLEAR_M = num('kit.walk.camera_m');
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_ABS_1EM3 = num('code.top.player.abs_1em3');
 const N_ABS_2P4 = num('code.top.player.abs_2p4');
@@ -260,7 +268,7 @@ export function initPlayer(cv, cameraObj) {
   addEventListener('mousemove', (e) => {
     if (ui.modal || G.story.phase !== 'play') return;
     if (locked || mbtn >= 0) {
-      cam.yaw -= e.movementX * N_MOVEMENT_X * G.settings.sens;
+      cam.yaw += e.movementX * N_MOVEMENT_X * G.settings.sens; // A4: map frame, yaw grows to the right
       cam.pitch = clamp(
         cam.pitch + e.movementY * N_MOVEMENT_Y * G.settings.sens * (G.settings.invertY ? -1 : 1),
         -N_CLAMP_ARG_1_0P12,
@@ -369,6 +377,50 @@ function carKey(again) {
   feel.early = null;
   if (G.hooks.sfx) G.hooks.sfx('cardoor');
 }
+// A4: a door of map.json's town puts him in its room, at the door, facing in (1.1.3: in or out in under 2 s)
+export function enterMapRoom(doorId, quiet) {
+  const t = G.tom,
+    e = doorRoomOf(doorId);
+  if (!e) return false;
+  const d = doorById.get(doorId);
+  t.space = e.room;
+  t.x = e.x;
+  t.z = e.y;
+  t.y = 0;
+  t.ang = Math.atan2(e.x - d.x, e.y - d.y);
+  t.inCar = false;
+  const c = roomCentre(e.room),
+    light = { k: c ? c.k : 'office', ox: c ? c.x : e.x, oz: c ? -c.y - OLD.z : -e.y - OLD.z };
+  setInside(light);
+  ui.roomName = roomName(e.room);
+  cam.yaw = t.ang;
+  cam.pitch = N_PITCH_0P62;
+  cam.dist = N_DIST_6P4;
+  snapCam();
+  if (!quiet && G.hooks.sfx) G.hooks.sfx('door');
+  return true;
+}
+export function leaveMapRoom() {
+  const t = G.tom,
+    d = doorOfRoom(t.space);
+  if (!d) return false;
+  const e = doorRoomOf(d.id),
+    lx = e.x - d.x,
+    ly = e.y - d.y,
+    l = Math.hypot(lx, ly) || 1;
+  t.space = 'street';
+  t.x = d.x - (lx / l) * DOOR_STEP_M;
+  t.z = d.y - (ly / l) * DOOR_STEP_M;
+  t.ang = Math.atan2(-lx, -ly);
+  setInside(null);
+  ui.roomName = null;
+  cam.yaw = t.ang;
+  cam.pitch = N_PITCH_0P3;
+  cam.dist = N_DIST_5P4;
+  snapCam();
+  if (G.hooks.sfx) G.hooks.sfx('door');
+  return true;
+}
 export function enterRoom(id, quiet) {
   const t = G.tom,
     r = ROOMS[id];
@@ -456,34 +508,13 @@ export function buildPrompts() {
     const W = G.named.find((Q) => !Q.gone && !Q.dead && !Q.down && Q.space === t.space && hyp(Q.x, Q.z, t.x, t.z) < TOMS.talksWithinMetres && beatFor(Q));
     if (W) out.push({ k: 'E', t: 'Talk to ' + tomName(W).replace(/^A /, 'a ').replace(/^The /, 'the ') + ' (a word)', run: () => talkTo(W), person: true });
   }
-  // doors
+  // doors (A4: the map's own, from harness/whitelist.json and data/ui-text.json; 1.6.8 Standard)
   if (t.space === 'street') {
-    for (const id in ROOMS) {
-      const r = ROOMS[id];
-      if (r.locked) continue;
-      if (hyp(t.x, t.z, r.street[0], r.street[1]) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
-        out.push({
-          k: 'E',
-          t: isOpen(id) ? 'Go into ' + r.name : r.name + ': shut',
-          run: () => {
-            if (isOpen(id)) enterRoom(id);
-            else sub('Shut. A card in the door gives the hours.', '', 'over', N_SUB_ARG_3_2P5);
-          },
-        });
+    for (const d of DOORS) {
+      if (!doorRoomOf(d.id)) continue;
+      if (hyp(t.x, t.z, d.x, d.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
+        out.push({ k: 'E', t: d.text || 'Go in', run: () => enterMapRoom(d.id) });
     }
-    const y = ROOMS.mickeys.exit2.street;
-    if (hyp(t.x, t.z, y[0], y[1]) < TOMS.yardDoorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
-      out.push({
-        k: 'E',
-        t: "Back door of Mickey's",
-        run: () => {
-          enterRoom('mickeys');
-          const [x, z] = roomPos('mickeys', N_ROOM_POS_MICKEYS_ARG_1, N_ROOM_POS_MICKEYS_ARG_2);
-          t.x = x;
-          t.z = z;
-          t.ang = -N_ANG;
-        },
-      });
     if (nearCar(TOMS.cabWithinMetres)) out.push({ k: 'E', t: G.car.keys ? "Get in car two, by the driver's door" : 'Car two (locked: the keys are in the office)', run: () => carKey(), car: true });
     for (const p of PROPS)
       if (p.hand && !p.broken && hyp(t.x, t.z, p.x, p.z) < p.r + TOMS.reachesAThingWithinMetres && t.weapon !== p.hand) {
@@ -498,6 +529,14 @@ export function buildPrompts() {
         });
         break;
       }
+  } else if (roomExists(t.space)) {
+    // A4: in one of the map's rooms, the street door is the way out (the door itself, from inside)
+    const d = doorOfRoom(t.space);
+    if (d) {
+      const e = doorRoomOf(d.id);
+      if (hyp(t.x, t.z, e.x, e.y) < TOMS.doorWithinMetres && !out.some((o) => o.k === 'E' && !o.person))
+        out.push({ k: 'E', t: 'Leave ' + roomName(t.space) + ' by the street door', run: () => leaveMapRoom() });
+    }
   } else {
     const r = ROOMS[t.space];
     if (r) {
@@ -632,7 +671,7 @@ export function stepPlayer(dt) {
   G.fast = waiting ? TOMS.waitingTimeRunsTimes : 1;
   // round 6: the pad's right stick looks about, as the mouse does
   if (pad.cx || pad.cy) {
-    cam.yaw -= pad.cx * PADS.lookRadiansPerSecond * dt;
+    cam.yaw += pad.cx * PADS.lookRadiansPerSecond * dt;
     cam.pitch = clamp(
       cam.pitch + pad.cy * PADS.pitchRadiansPerSecond * dt * (G.settings.invertY ? -1 : 1),
       PADS.pitchAtLeastRadians,
@@ -665,8 +704,8 @@ export function stepPlayer(dt) {
       my /= Math.max(1, l);
       const fx = Math.sin(cam.yaw),
         fz = Math.cos(cam.yaw),
-        rx = -Math.cos(cam.yaw),
-        rz = Math.sin(cam.yaw);
+        rx = Math.cos(cam.yaw),
+        rz = -Math.sin(cam.yaw); // A4: map frame, his right hand
       wx = fx * my + rx * mx;
       wz = fz * my + rz * mx;
       const run =
@@ -678,8 +717,8 @@ export function stepPlayer(dt) {
         (fighting
           ? TOMS.fightingMetresPerSecond
           : run
-            ? TOMS.runningMetresPerSecond * (G.hooks.limp ? G.hooks.limp() : 1)
-            : TOMS.walkingMetresPerSecond) *
+            ? (t.carry ? HOLDALL_RUN_MPS : RUN_MPS) * (G.hooks.limp ? G.hooks.limp() : 1)
+            : WALK_MPS) *
         (1 - t.hurt * TOMS.hurtSlowsByShare) *
         Math.min(1, l) *
         (F.st === 'block' ? TOMS.blockingSlowsToShare : 1);
@@ -688,7 +727,7 @@ export function stepPlayer(dt) {
       if (!fighting) {
         const off = Math.abs(angDiff(t.ang, Math.atan2(wx, wz)));
         if (off > FEELT.turnSlowsAboveRadians) sp *= clamp(1 - (off - FEELT.turnSlowsAboveRadians) / (Math.PI - FEELT.turnSlowsAboveRadians), FEELT.turnSlowestShare, 1);
-        if (keys.KeyZ) sp = Math.min(sp, TOMS.walkingMetresPerSecond * RULES.game.foot.slowWalkShareOfWalk); // Z held while moving: walking slowly (A1)
+        if (keys.KeyZ) sp = Math.min(sp, SLOW_WALK_MPS); // Z held while moving: walking slowly (1.1.1, G4)
         t.slow = !!keys.KeyZ;
       }
       if (!fighting)
@@ -821,7 +860,8 @@ export function snapCam() {
 const FEELT = RULES.game.feel; // the camera and turn faults measured on 20 Nov, mended (game/tune/feel.js)
 export function stepCamera(dt) {
   const t = G.tom,
-    room = t.space !== 'street' ? ROOMS[t.space] : null;
+    room = t.space !== 'street' ? ROOMS[t.space] : null,
+    mapRoom = t.space !== 'street' && roomExists(t.space) ? t.space : null;
   cam.idle += dt;
   if (t.inCar && keys.KeyB) {
     cam.yaw = G.car.ang + Math.PI; // the one-shot: B held at the wheel looks back through the rear window (A24)
@@ -835,7 +875,7 @@ export function stepCamera(dt) {
       cam.yawV = (cam.yawV || 0) + (w * w * err - 2 * w * (cam.yawV || 0)) * h;
       cam.yaw += cam.yawV * h;
     } else cam.yawV = 0;
-  } else if (!room && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
+  } else if (!room && !mapRoom && cam.idle > N_IDLE_1P6 && t.v > N_V && !F.on)
     cam.yaw +=
       clamp(angDiff(cam.yaw, t.ang), -N_DT_0P7 * dt, N_DT_0P7 * dt) * (Math.abs(angDiff(cam.yaw, t.ang)) > N_ABS_2P4 ? 0 : 1);
   if (F.on && F.T && !room && cam.idle > N_IDLE_0P8) {
@@ -846,13 +886,14 @@ export function stepCamera(dt) {
     cam.yaw = Math.PI + clamp(angDiff(Math.PI, cam.yaw), -N_CLAMP_ARG_1_0P7, N_CLAMP_ARG_2_0P7);
     cam.pitch = clamp(cam.pitch, N_CLAMP_ARG_1_0P42, N_CLAMP_ARG_2_1P0);
   }
+  if (mapRoom) cam.pitch = clamp(cam.pitch, N_CLAMP_ARG_1_0P42, N_CLAMP_ARG_2_1P0);
   const tx = t.x,
     tz = t.z,
     ty = (t.inCar ? N_TY_1P35 : N_TY_1P5) + (t.y || 0);
   // the one-shot: the cab's camera sits in its band (5 to 6.5 m back, 1.6 to 2.0 m up) and the fight's in its own (3.5 to 5.0 m)
   const cabPitch = Math.asin(clamp((FEELT.cabCameraUpMetres - FEELT.cabCameraTargetHeightMetres) / FEELT.cabCameraBackMetres, 0, 1));
-  const fightCam = F.on && F.rung >= LAD.strikeRung && !room;
-  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room ? Math.max(cam.dist, N_MAX_ARG_1_5P2) : fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist,
+  const fightCam = F.on && F.rung >= LAD.strikeRung && !room && !mapRoom;
+  const dist = t.inCar ? FEELT.cabCameraBackMetres / Math.cos(cabPitch) : room || mapRoom ? Math.max(cam.dist, N_MAX_ARG_1_5P2) : fightCam ? Math.min(cam.dist, FEELT.fightCameraMetres) : cam.dist,
     pitch = t.inCar ? cabPitch : cam.pitch;
   // the view at the wheel: 60 to 65 degrees across at rest, widening to 64 to 70 at 30 mph; on foot the street lens
   {
@@ -891,24 +932,30 @@ export function stepCamera(dt) {
     cp = Math.cos(pitch),
     spn = Math.sin(pitch);
   let d = dist;
-  if (!room) {
+  if (!room && !mapRoom) {
+    // A4: on the map's town the arm keeps clear of the buildings' outlines and the tall street things (1.1.2)
     for (let s = N_S_0P6; s <= dist; s += N_S_0P35) {
-      if (
-        (solidCam(tx - fx * cp * s, tz - fz * cp * s) && ty + spn * s < N_SOLID_CAM) ||
-        // round 6 (ER-CAM-01, ER-DRIVE-06): nor behind a scrap heap, a stall or a crane leg, unless it looks over it
-        (bigThingAt(tx - fx * cp * s, tz - fz * cp * s) && ty + spn * s < TOMS.cameraClearsBigThingsUnderMetres) ||
-        thinThingAt(tx - fx * cp * s, tz - fz * cp * s, ty + spn * s) ||
-        ((!t.inCar || s > RULES.game.feel.cameraAndVehicles.armClearOfOwnCabMetres) && vehicleAt(tx - fx * cp * s, tz - fz * cp * s, ty + spn * s))
-      ) {
+      if (cameraBlocked(tx - fx * cp * s, tz - fz * cp * s, CAMERA_CLEAR_M)) {
         d = Math.max(N_MAX_ARG_0_0P9, s - N_S_0P45);
         break;
+      }
+    }
+  } else if (mapRoom) {
+    // indoors the arm stays inside the room's own walls (ER-CAM-01)
+    const out = roomOutline(mapRoom);
+    if (out) {
+      for (let s = N_S_0P35; s <= dist; s += N_S_0P35) {
+        if (polyDist(tx - fx * cp * s, tz - fz * cp * s, out) > -TOMS.roomCameraKeepsOffWallsMetres) {
+          d = Math.max(N_MAX_ARG_0_0P9, s - N_S_0P45);
+          break;
+        }
       }
     }
   }
   const px = tx - fx * cp * d,
     pz = tz - fz * cp * d,
     // the one-shot: pulled in close by a wall, a post or a shelter, the camera rises and looks down, so his feet stay in frame
-    squeeze = !room && !t.inCar ? clamp((dist - d) / Math.max(1, dist), 0, 1) : 0,
+    squeeze = !room && !mapRoom && !t.inCar ? clamp((dist - d) / Math.max(1, dist), 0, 1) : 0,
     py = Math.max(N_MAX_ARG_0_0P5, ty + spn * d + (d < 2 ? N_MAX_ARG_1_0P25 : 0)) + squeeze * FEELT.squeezedCameraRisesMetres;
   const k = cam.snap ? 1 : 1 - Math.exp(-dt * N_EXP_ARG_0);
   cam.snap = false;
@@ -919,34 +966,38 @@ export function stepCamera(dt) {
   cam.ty += (ty - squeeze * FEELT.squeezedCameraLooksDownMetres - cam.ty) * k;
   cam.tz += (tz - cam.tz) * k;
   cam.shake = Math.max(0, cam.shake - dt * 2);
+  // map frame to the drawn world (A4): world x = map x, world y = up, world z = minus map y; the camera rides in
+  // the scene, which carries the prototype's town 3,000 m away, so its scene-local z is 3,000 minus the map's y
+  const camZ = (z) => -z - OLD.z;
   camera.position.set(
     cam.px + (Math.random() - N_RANDOM) * cam.shake * N_PX,
     cam.py + (Math.random() - N_RANDOM) * cam.shake * N_PY_0P3,
-    cam.pz,
+    camZ(cam.pz),
   );
   // the one-shot: the easing never leaves it inside something that has come up behind (a following car, a post passed
   // on a bend): it goes at once to the clear place the arm found
-  if (!room && cameraInside()) {
+  const insideNow = () => (mapRoom ? false : cameraBlocked(cam.px, cam.pz, 0));
+  if (!room && !mapRoom && insideNow()) {
     cam.px = px;
     cam.py = py;
     cam.pz = pz;
-    camera.position.set(px, py, pz);
-    if (cameraInside()) {
+    camera.position.set(px, py, camZ(pz));
+    if (insideNow()) {
       // still inside (the thing overlaps the cab's own tail): right up over the roof
       cam.px = tx - fx * cp * N_TX;
       cam.pz = tz - fz * cp * N_TZ;
       cam.py = ty + N_TY_2P6;
-      camera.position.set(cam.px, cam.py, cam.pz);
-      if (cameraInside()) {
+      camera.position.set(cam.px, cam.py, camZ(cam.pz));
+      if (insideNow()) {
         // his back is to a wall: straight over his head, looking down, until he steps away from it
         cam.px = tx - fx * N_FX;
         cam.pz = tz - fz * N_FZ;
         cam.py = ty + N_TY_3P4;
-        camera.position.set(cam.px, cam.py, cam.pz);
+        camera.position.set(cam.px, cam.py, camZ(cam.pz));
       }
     }
   }
-  camera.lookAt(cam.tx, cam.ty + N_TY_0P15, cam.tz);
+  camera.lookAt(cam.tx, cam.ty + N_TY_0P15, camZ(cam.tz));
 }
 export function titleCamera(t) {
   const z = N_Z_46 - ((t * N_T_0P55) % N_Z_70);
@@ -1048,7 +1099,7 @@ function initTouch(cv) {
   });
   cv.addEventListener('pointermove', (e) => {
     if (e.pointerId !== lid || ui.modal) return;
-    cam.yaw -= (e.clientX - lx) * N_YAW_0P006;
+    cam.yaw += (e.clientX - lx) * N_YAW_0P006;
     cam.pitch = clamp(cam.pitch + (e.clientY - ly) * N_PITCH_0P004, -N_CLAMP_ARG_1_0P1, N_CLAMP_ARG_2_1P1);
     lx = e.clientX;
     ly = e.clientY;

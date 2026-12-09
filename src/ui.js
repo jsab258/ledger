@@ -207,8 +207,9 @@ export function setPrompts(list) {
   const k = list.map((p) => p.k + p.t).join('|');
   if (k === ui.pk) return;
   ui.pk = k;
+  // A4: a prompt is a page element marked data-door, so the harness's screen() reads the words a player sees
   $('prompt').innerHTML = list
-    .map((p) => `<div><kbd>${ui.pad ? PAD_NAMES[p.k] || p.k : p.k}</kbd>${esc(p.t)}</div>`)
+    .map((p) => `<div data-door="prompt"><kbd data-door="key">${ui.pad ? PAD_NAMES[p.k] || p.k : p.k}</kbd>${esc(p.t)}</div>`)
     .join('');
 }
 // A line heard on the street. cls: 'face' when it is said to him about him, 'over' when overheard.
