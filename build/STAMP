@@ -1,8 +1,8 @@
 {
- "run": "hb-20261209-2150-build",
- "role": "build",
- "step": "A6",
- "claimed": "2026-12-09T20:50:33+00:00",
- "refreshed": "2026-12-09T21:47:21+00:00",
- "state": "stopped"
+ "run": "advisor-retry-20261209-2251",
+ "role": "advisor",
+ "step": "retry",
+ "claimed": "2026-12-09T21:51:30+00:00",
+ "refreshed": "2026-12-09T21:51:30+00:00",
+ "state": "claimed"
 }
