@@ -1,23 +1,27 @@
 {
  "kind": "slice",
- "step": "A5",
+ "step": "A6",
  "attempt": 1,
- "slice": 2,
- "run": "hb-20261209-1644-build",
+ "slice": 1,
+ "run": "hb-20261209-1842-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-09T17:22+01:00",
+ "written": "2026-12-09T19:10+01:00",
  "status": "ready to verify",
  "what_changed": [
-  "No game change is needed for the oracles: on the slice's final build 68db394671b9 all four A5 oracles pass at both seeds and again with --route pick and --route S, so this slice's work is the verification run plus two of the step's open Builds rows.",
-  "Q \"Front up\" is no longer offered in the map's rooms (B-086). The prompt (src/player.js buildPrompts), the Q key and the touch Front button all take the same gate: the prototype's front-up is staged in the prototype's rooms, and in the map's Mickey's office it drew the street outside the shopfront instead of the room (the builder's probe). In the prototype's rooms the verb stands as before.",
-  "AX-02's four subtitle options are built (B-087): a Subtitles section is first in Settings and a Subtitles button on the title menu opens it. Size is three steps from the data (Small, Standard, Large), drawn 24, 26 and 32 px at the page's window (the data's 34, 39 and 48 units, Small raised to the house floor); box is none, behind the line (half, the default) or full width; the speaker's name is on by default and can be turned off; the street-chatter switch stands. applySubtitleOptions() (src/ui.js) sets three marks on the page's root and src/index.html answers them for the street's subtitles and the talk's."
+  "The first save of a new game now says once, in data/ui-text.json's own words, that the game saves itself: one line at the top of the page for six real seconds, then taken off. data/tune.json holds the six as tech.first_save_notice_real_s (builder's first value). A6-O3 passes on both seeds: shown from the first save at second 0, in one unbroken span, gone before the second save at 75 s.",
+  "The pause menu opens with Resume in hand (data/ui-text.json menu.pause.resume, the first item's default focus), so one Enter carries on; the focused button carries a visible ring (AX-06). A6-O4 passes on both seeds: Esc pauses at the first step, the focused item reads Resume, Enter resumes at the first step and W moves Frank.",
+  "The version 5 save now holds three fields beside the clock: content, the version of every one of the 289 data files the page carries (the 287 the data spine bundles as text, plus tune.json and fares.json; the job, person, side-story and verbs files that state no version of their own take the data pack's, 2026-11-24); districts, each of data/map.json's 7 with its state; and seed, the run's clock seed. restore() and the converters treat a save without them as having none; the version stays 5. A6-O5 passes on both seeds.",
+  "O1 and O2, the step's regression guards, still pass on both seeds: a version 4 save converts, Continue gives control at the saved place and the next save is version 5 at or after the saved minute; quitting to the title, closing the page, reopening with its storage and Continuing gives the unbroken run's same next ten minutes (identical world records over 36,000 steps)."
  ],
  "files_touched": [
-  "src/player.js",
-  "src/state.js",
+  "src/saving.js",
   "src/ui.js",
   "src/main.js",
+  "src/game/spine.js",
+  "src/game/mapwalk.js",
+  "src/design_notes.js",
   "src/index.html",
+  "data/tune.json",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -25,72 +29,61 @@
  "failing_oracles": [],
  "open_items": {
   "not_designed": [
-   "Sheila's walk-round (S01 Does 6) is not staged in the map's frame: E at her opens the free talk, so her six tour lines at the counter, the fare book, the locked door, the stair, the yard door and the radio, and her decision about the inner office, do not play. The tour card stands in src/scenes.js; the step that stages the written scenes in the map's frame should call it (B-082).",
-   "Pauline at the radio is in the office and drawn, but a player who talks to her gets a free talk, not her written intro or the fare she holds (S01 Must happen \"Pauline at the radio has a fare and no car\"); it is the same written-scene gap.",
-   "The office's own things (the fare book, the bench, the noticeboard, the locked drawer, the stair and the yard) have records and prompts in data/rooms.json but no use-key action in the map room yet; 1.1.3 stairs and 1.6.8 things are later work.",
-   "Faces and mouths (5.2.4, 5.2.9) are Unreal-only in the blueprint; the browser's light form draws the figure and shows the subtitle, with no lip movement and no glance before an answer.",
-   "No voice file for any line has come (build/pc/MEDIA.json is absent). The talk plays the game's placeholder voice tone with every subtitle; the fold that would play a recorded file per line (BUILD-METHOD 4.13) is not built, and AX-02's \"the line plus 0.3 s\" hold belongs to that voiced path (decision 63).",
-   "Live talk is off in this view (no sample hook): the talk is the written path, with the game's own decisions; typed own words still work but are not A5's finish line.",
-   "The talk screen's other acts (the ten suggested-line acts of C3, the AI notice before the first talk, the line report, the clock read on the watch) are C-step rows and not built here; the note above the talk is the prototype's existing once-only notice.",
-   "AX-01's 100 to 200 per cent text scaling and the screenshot checks at four window sizes are C-step layout checks (the A5 README says so); this slice builds AX-02's four options at the page's fixed floor sizes, not the scale setting.",
-   "The street-chatter subtitle switch is present, but no street chatter is drawn in the map's frame (the prototype's street remarks are its own); the switch waits for the system it gates."
+   "AX-07's eight manual slots with a picture, the three rotating autosaves and the 100 interrupted writes are not built: there is one save key and one save, overwritten by each write, with no write-new-then-swap. The A6 README puts these at the gates, not in A6's Finish line.",
+   "6.4's Save and Load screens do not exist: Continue loads the newest save; there are no slots to choose, name or delete, and no confirm before overwriting.",
+   "7.8's 'an autosave after every deed, consequence and job step' is today the 75 s timer, the save at a new game's start and the save at Quit to the title; the per-deed and act-start saves are not wired.",
+   "AX-04's five audio sliders (master, voices, effects, the street, music), mono, voices clear and loud-noise softening are not built; the settings page has only the existing volume and music.",
+   "AX-09's 'read menus aloud' switch, its first-menu offer and the speech events for every menu item and Ledger line are not built.",
+   "D35's short opening on later new games is not built: every New game plays the full ferry shot.",
+   "TP-06.5's memory and save-size budget is measured on day one only (about 76,000 characters against 8.11.3's 200,000 cap); no week-7 soak.",
+   "The ten minutes A6-O2 compares is S01's core; no other story save has been walked through quit and Continue yet."
   ],
   "cannots": [
    {
-    "what": "The map's town and the prototype's town are still two frames (B-069). The people who live in the prototype (their routine, their minds, the story's checks such as \"P.space === 'mickeys'\") cannot be in the map's room at the same time: while Frank is in the office, their saved space is the map room's id.",
-    "workaround_tried": "src/game/mapstand.js translates the one room's people into the map's frame only while Frank is in it and puts them back on leaving; the drawing draws them in the map's frame. Story code that reads their space during those minutes sees mickeys_office, not mickeys; the first-hour story's written scenes are the ones that do this, and they are not called on the map (B-082). The front-up act cannot be staged in the map room either (B-086)."
+    "what": "A save cannot name a version of its own for the job, person and side-story files: 206 of the 289 data files state no version.",
+    "workaround_tried": "The save names each of them with the data pack's version (data/tune.json's 2026-11-24), the version that built them, and B-088 records it; a later data wave that versions those files replaces it with their own."
    },
    {
-    "what": "A person's routine is still timed in the prototype's schedule: at 17.30 Sheila's slot changes to the bus stop, whose place is a prototype street spot, and a person stood in the map office would plan a walk from map coordinates toward prototype coordinates. Nobody is on the map long enough in A5's runs (about 3 minutes) to see it.",
-    "workaround_tried": "None shipped. The map frame and the prototype frame need one bridge or one town before a whole hour can be played in the office; named as the next step's work after A5."
+    "what": "A continued week does not say the first-save line: nothing saved marks that the line was ever said, and a load cannot know whether it is the player's first.",
+    "workaround_tried": "The line is said at a new game's first save only (B-089), the path A6-O3 tests; a saved once-mark is not built."
    },
    {
-    "what": "The written first-hour scenes (the tour, Pauline's intro, the fare) are staged as dialogue boxes in the prototype's rooms with its camera and props; they cannot run in the map's office without restaging.",
-    "workaround_tried": "The use key opens the free talk in a map room (B-082); the scenes wait for the step that stages them in the map's frame. The talk system's own decision staging (decision()) exists and is not used for the tour."
-   },
-   {
-    "what": "No voice file has come: build/pc/MEDIA.json is absent, so no line can be heard as a recorded voice. AX-02's and BY's rule for a line with no audio is the written line alone; the oracle passes with the subtitle and the game's placeholder tone.",
-    "workaround_tried": "Every talk line calls the existing audio hook (audio.voice), so mix() carries a voice sound and a later recorded file can be played in its place; the subtitle never waits on audio (6.1.2, decision 63)."
-   },
-   {
-    "what": "The prototype's fight can be started in a prototype room but has no staging in the map's frame: started in the map office, it drew the street outside the shopfront (the builder's probe). The map's street has no prototype people on it, so no other map place offers it in practice.",
-    "workaround_tried": "The front-up prompt, the Q key and the touch button are gated off in map rooms (B-086); the map room's act is the talk. The fight's staging in the map frame is later work with the fight rows, not A5's."
+    "what": "The save is one localStorage key overwritten in place, so a tab closed mid-write can leave no good save; AX-07's write-new-then-swap is not built.",
+    "workaround_tried": "None shipped: AX-07's slots and rotation are listed for a later A6 slice. The write is small and synchronous (about 76,000 characters)."
    }
   ],
   "number_sources": [
    {
-    "row": "data/tune.json code.mapstand.stand_off_m 0.37",
-    "source": "builder's first value (A5): Tom's body radius 0.32 m (TOMS.bodyRadiusMetres, src/rules.js) plus 0.05 m clear of the counter"
+    "row": "data/tune.json tech.first_save_notice_real_s 6 s",
+    "source": "builder's first value (A6): the time to read the 63-character permanence line at 24 px"
    },
    {
-    "row": "data/tune.json code.mapstand.counter_share 0.25",
-    "source": "builder's first value (A5): the first person stands a quarter of the counter's length left of its middle, the far end where the book is"
+    "row": "save content 289 entries",
+    "source": "the data folder's 289 data files: the 287 in src/game/spine_files.js's TEXTS plus tune.json and fares.json; schemas.json is the schema, not saved content"
    },
    {
-    "row": "AX-02 subtitle sizes 24, 26 and 32 px",
-    "source": "data/ui-text.json ax.subtitle_size: the steps 34, 39 and 48 units; at the page's 1280 by 720 window (24 units = 16 px) they are 22.7, 26 and 32 px, so Small is raised to the 24 px house floor. Box, speaker and chatter defaults are the data's chosen rows (Half box, on, on)"
+    "row": "save districts 7",
+    "source": "data/map.json districts (the Hook walked, six soft edge)"
    },
    {
-    "row": "talk subtitle text 26 px at Standard; 24 px at Small; 32 px at Large",
-    "source": "AX-01 \"never under 24 units\" as src/index.html applies it (24 px floor); the oracle's 1280 by 720 window reads 26 px at the default"
+    "row": "save under 200,000 characters at week 7",
+    "source": "8.11.3 standard; the day-one save A6-O5 reads is about 76,000"
    },
    {
-    "row": "the person's prompt within 2.7 m and the door's within 2.2 m",
-    "source": "existing rule rows, TOMS.talksWithinMetres and TOMS.doorWithinMetres in src/rules.js, unchanged"
+    "row": "save version 5",
+    "source": "8.11.3 depth audit; src/save_convert.js SAVE_VERSION, A1's"
    }
   ],
   "proxies": [
-   "The map room's look, Sheila's place behind the counter and the talk's subtitles were seen in builder screenshots of the probe; the verifier's keyframes are the deciding pictures.",
-   "AX-02's three sizes, three boxes and the speaker's on/off were read as computed styles in the builder's probe (32 px, transparent box, the speaker span display none; 26 px, the half box, FRANK and SHEILA DUNN named), not judged on screenshots at four window sizes (a C-step check).",
-   "The talk's audio is the prototype's placeholder tone, not a recorded voice; the written line is the real thing here.",
-   "The Q fix was seen in one probe at Sheila (the prompt gone, Q a no-op); no oracle covers the prototype rooms' front-up, which is unchanged by the gate."
+   "The notice's six seconds was chosen from the line's length, not from a player's reading test; the verifier's pictures are the deciding look.",
+   "The districts' states are read from data/map.json at each save, because no rule in play changes a district's state yet; no proxy stands for that fact."
   ],
   "player_moments": [
-   "A player walks up the quay, into Mickey's, and finds the office furnished and lit with Sheila behind the counter and Pauline at the radio; the prompt names Sheila from the door and E opens a talk with three suggested lines and Leave. No Q \"Front up\" prompt sits beside her now.",
-   "The camera stands behind Frank, so from the doorway Sheila is hidden by his body until he turns or steps aside; a player may think the office is empty for a moment.",
-   "The tour does not play: a player who knows S01 expects Sheila's walk-round and her six lines at the things; instead she answers as an ordinary talk. Pauline's fare is likewise not there.",
-   "A player who opens Subtitles from the title can make the talk's and the street's lines larger or smaller, put a box behind them or take the speaker's name away, before any sound plays; the choices are kept.",
-   "In talk the clock holds, Enter says the highlighted greet line, her answer shows as a subtitle with her name, and Escape leaves with W walking at the next step; no key is swallowed."
+   "At New game a line at the top of the page says the game saves itself while the street starts; a player walking off may not read it, and nothing is blocked.",
+   "Esc opens Paused with Resume in hand; Enter carries on and a second Esc also closes; nothing destructive sits beside Resume.",
+   "A player looking for a Load screen finds only Continue on the title and no slot list.",
+   "After Quit to the title and Continue the world stands where it was left, and the same next ten minutes follow.",
+   "A player who quits by closing the tab rather than by Quit to the title may lose up to 75 seconds of play; nothing on the page says so."
   ]
  },
  "owed_art": [
@@ -116,65 +109,55 @@
   }
  ],
  "decision_lines": [
-  "B-086",
-  "B-087"
+  "B-088",
+  "B-089"
  ],
- "minutes": 38.0,
+ "minutes": 26.0,
  "faults": [],
  "working_note": {
   "built": [
-   "This slice verified the step on its final build 68db394671b9 and closed two open Builds rows; it did not restart the A5 work of slice 1.",
-   "Q \"Front up\" is gated off in the map's rooms (B-086): src/player.js buildPrompts, the KeyQ handler and the touch Front button all require !roomExists(G.tom.space). The prototype's rooms keep the verb.",
-   "AX-02's four subtitle options (B-087): src/state.js holds subSize (Small/Standard/Large), subBox (No box/Half box/Full box) and subSpeaker (on/off); src/ui.js puts a Subtitles section first in settingsHTML and applySubtitleOptions() sets the root's data marks; src/main.js adds a Subtitles title button; src/index.html draws 24/26/32 px, none/half/full boxes, speaker off.",
-   "The defaults are the data's: Standard (26 px), Half box, speaker on, chatter on. A5-O4 reads 26 px at the default, above its 16 px floor."
+   "This slice built the three capabilities A6's opening note named red and kept O1 and O2 green. It did not start the step's other rows (AX-04, AX-09, D35, slots and rotation, per-deed saves).",
+   "The first save of a new game says data/ui-text.json menus.permanence_lines permanence.autosave once: src/ui.js firstSaveNotice() puts a #firstsave element at the top of the page and after() takes it off after data/tune.json tech.first_save_notice_real_s (6 s); src/main.js calls it after startNew()'s saveNow(false).",
+   "The pause menu's first button is data/ui-text.json's Resume, marked data-focus; src/ui.js panel() focuses the marked item on opening, and src/index.html gives focused panel buttons a visible ring.",
+   "src/saving.js serialize() writes content (src/game/spine.js contentVersions() plus tune.json and fares.json), districts (src/game/mapwalk.js districtStates()) and seed (game/time.js seedNow()); the version stays 5 and restore() ignores them when absent."
   ],
   "next": [
-   "Verifier: build with node build.mjs --out DIST, then node test/oracles/A5/run.mjs DIST on both seeds, with --route pick (and S if wanted). The A5 driver test/drivers/S01/to-sheila.mjs is now the builder's own path (walk.mjs frozen alone) and everything is green here.",
-   "Rule on B-082: the map's rooms open free talk, so S01's walk-round and the other written first-hour scenes do not play in the new office. The next A5 slice can stage the tour in the map's frame or restage it in the talk panel.",
-   "Rule on B-083: while Frank is in a map room the people's saved space is the map room's id; a whole hour in the office would need a bridge for their routines (the 17.30 bus stop is the first).",
-   "The office's own things (fare book, bench, noticeboard, locked drawer, the stair and the yard) have no use-key actions yet; 1.1.3 stairs and 1.6.8 things are later work.",
-   "A5's remaining rows: the light face form (5.2.4, 5.2.9), the voice files with MEDIA.json (5.6.1 to 5.6.3, 8.6.1) and the recorded-voice path. The written path, the subtitle marks and AX-02's options are built.",
-   "AX-02's street-chatter switch is present but nothing in the map's frame draws street chatter yet; it waits for that system.",
-   "Run the rest of the regressions if the verifier wants them: A1's other browser oracles (O2, O3, O7), A2's browser oracles, A2-O3's scratch tree. This slice ran A4 with and without --route pick, A4a O1/O2/O4, A1-O9, A1-O1/O4/O6/O8/O11, A2-O1, A3 O1/O3/O4 and the three lints."
+   "Verifier: build with node build.mjs --out DIST, then node test/oracles/A6/run.mjs DIST on both seeds and with --route pick. All five pass here on build 308ba44864b4.",
+   "Then the targeted regressions: A5's O1 to O4 (the story just before), A4's O1 to O4, A1's O1, O4, O6, O9 and O11, A2-O1, and A4a's O1, O2 and O4 if wanted; A3's O1, O3 and O4 and the save migration test are already clean.",
+   "The step's remaining capabilities for later slices: AX-04's audio sliders, AX-09's menu narration, D35's short opening on later new games, AX-07's eight slots with pictures and three rotating autosaves with the write-new-then-swap, 7.8's per-deed and act-start saves, and 6.4's Save and Load screens.",
+   "Owed data: the job, person and side-story files state no version; a later data wave that gives each file its own replaces the pack version B-088 records."
   ],
   "files": [
-   "src/player.js: the Q front-up gate by roomExists in buildPrompts, KeyQ and the touch button (B-086)",
-   "src/state.js: subSize, subBox and subSpeaker defaults beside chatterSubs (B-087)",
-   "src/ui.js: the Subtitles section first in settingsHTML, applySubtitleOptions() and its call in initUI",
-   "src/main.js: applySubtitleOptions imported and called on the three subtitle keys; the Subtitles title-menu button",
-   "src/index.html: the AX-02 CSS (sizes 24/26/32 px, box none/half/full, speaker off) keyed on data-subsize/subbox/subspeaker",
-   "src/game/mapstand.js: slice 1's people in a map room (B-083), unchanged this slice",
-   "test/drivers/S01/to-sheila.mjs: the A5 driver (builder's own path; walk.mjs alone is frozen)",
-   "build/DECISIONS.md: B-086 the front-up gate, B-087 AX-02's options; B-082 to B-085 from slice 1"
+   "src/saving.js: serialize() now writes content, districts and seed (B-088)",
+   "src/game/spine.js: contentVersions(pack) reads every data file's version from the spine's parsed texts",
+   "src/game/mapwalk.js: districtStates() reads data/map.json's districts and their state",
+   "src/ui.js: firstSaveNotice() and the panel default-focus",
+   "src/main.js: the firstSaveNotice() call after the new game's first save",
+   "src/design_notes.js: pauseHTML's first item is Resume with data-focus",
+   "src/index.html: #firstsave and the focused-button ring",
+   "data/tune.json: tech.first_save_notice_real_s 6",
+   "build/DECISIONS.md: B-088 (the save's three fields) and B-089 (the notice's once and six seconds)"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/A5/run.mjs /tmp/distA5 (both seeds)",
-    "result": "O1 to O4 pass at 1990 and 20261207 (talk at step 1, greet + Leave, 0 m moved, both subtitles at step 1 at 26 px, Escape at step 1, W at step 2, pause at step 1, FAULTS 0, no page error)"
+    "test": "node test/oracles/A6/run.mjs /tmp/distA6 (both seeds)",
+    "result": "O1 to O5 pass both seeds: v4 converts (control at step 44, 0 m off, next save v5); v3 refused; notice at seconds 0 to 5 once; Resume focus and Enter at the first step; save v5, content 289, districts 7, launch seed, under 200,000 chars; records equal; faults 0."
    },
    {
-    "test": "node test/oracles/A5/run.mjs /tmp/distA5 --route pick and --route S",
-    "result": "passes at both seeds for each route (same talk record; the route applied under the driver)"
+    "test": "node test/oracles/A6/run.mjs /tmp/distA6 --route pick",
+    "result": "O2 passes both seeds, route applied complete and untold: 1990 P (pad), 20261207 R (save at 1499, replay 600, restore); records 245,721 and 245,788 equal across unbroken and continued; faults 0."
    },
    {
-    "test": "node test/oracles/A4/run.mjs /tmp/distA5 (both seeds) and --route pick",
-    "result": "O1 to O4 pass with and without the route (O2 8,350 steps, 2.00 m, walls 0; O4 835 samples, nothing inside)"
-   },
-   {
-    "test": "node test/oracles/A4a/run.mjs /tmp/distA5 --only O1,O2,O4",
-    "result": "O1, O2 and O4 pass (50 doors, 28 owed, none missing; 20 pictures a seed)"
-   },
-   {
-    "test": "node test/oracles/A1/o9-input-moves-frank.mjs /tmp/distA5",
-    "result": "pass at both seeds (KeyW 3.139 m, KeyS 3.052 m, paused 0, no page error)"
-   },
-   {
-    "test": "node test/oracles/A2/o1-dead-rules-zero.mjs /tmp/distA5",
-    "result": "pass, exit 0, DEAD RULES: 0 (0 + 0 + 0 + 0 + 0 + 0)"
+    "test": "A5, A4, A1 O1/O4/O6/O9/O11, A2-O1, A4a O1/O2/O4",
+    "result": "A5-O1 to O4 pass both seeds; A4-O1 to O4 pass (1,200 steps to control; 8,350 to the door, 0 walls; input at 2 steps; 835 samples, nothing inside); A1-O1, O4, O6, O9, O11 pass; A2-O1 pass; A4a-O1, O2, O4 pass (50 doors, 28 owed, none missing; 20 pictures a seed)."
    },
    {
     "test": "python3 test/oracles/A3/o1_spine.py; o3_carried.py; o4_sweep.py",
     "result": "O1 pass (validator 0 failures in 289 files, 0 of 9,631 records without src), O3 pass (14 fares, 2,255 strings), O4 pass (0 of 155 sweep rows unhomed)"
+   },
+   {
+    "test": "node test/builder/a1_save_migration.mjs",
+    "result": "pass, all 23 cases hold (a version 5 save made before the lines were held; the seed, tick and draws; the same stream under the same seed; another seed starts every stream afresh)"
    },
    {
     "test": "node harness/numbers.mjs --root . --modules /home/claude/ready-start/node_modules",
@@ -187,16 +170,8 @@
    {
     "test": "LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/A1/o5-determinism-lint.mjs",
     "result": "pass: DETERMINISM LINT: 0 in 122 simulation files"
-   },
-   {
-    "test": "node test/oracles/A1/run.mjs /tmp/distA5 --only O1,O4,O6,O8,O11",
-    "result": "all five pass (the start hash matches; 7,200 steps are 120 real seconds and 60 game minutes twice; FAULTS empty and a planted fault drawn; the layers clean; the page starts by itself on load, the title with New game and the picture drawn, no page error)"
-   },
-   {
-    "test": "test/builder probes (scratchpad only, not committed)",
-    "result": "Q at Sheila: before, prompts E Talk to Sheila Dunn + Q Front up, Q started F.on; after, E alone, Q no-op, faults 0. AX-02: title lists Subtitles; Settings' first section has the 4 controls; Large + No box + off drew 32 px, transparent, no speaker; Standard 26 px, half box, names shown."
    }
   ]
  },
- "next_action": "Verifier: build with node build.mjs --out DIST and run node test/oracles/A5/run.mjs DIST on both seeds and with --route pick (and S if wanted); all four pass here on build 68db394671b9, and the driver test/drivers/S01/to-sheila.mjs is now clean to commit (walk.mjs frozen alone). Then the targeted regressions (A4 with and without --route pick, A4a's four, A1's and A2's browser oracles, A3's, the numbers, determinism and dead-rules checks) and the audits, including B-086 (the front-up gate) and B-087 (AX-02's options). The step's remaining rows are the light face form, the voice files with MEDIA.json and the recorded-voice path; the written first-hour scenes in the map's frame wait on B-082/B-083."
+ "next_action": "Verifier: build with node build.mjs --out DIST and run node test/oracles/A6/run.mjs DIST on both seeds and with --route pick; all five pass here on build 308ba44864b4. Then the targeted regressions (A5 O1 to O4, A4 O1 to O4, A1 O1/O4/O6/O9/O11, A2-O1, A4a O1/O2/O4) and the audits, including B-088 (the save's content, districts and seed) and B-089 (the first-save line). The step's remaining rows for later slices are AX-04's sliders, AX-09's narration, D35's short opening, AX-07's slots and rotating autosaves with the write-new-then-swap, 7.8's per-deed saves, and 6.4's Save and Load screens."
 }
