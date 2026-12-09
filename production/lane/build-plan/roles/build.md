@@ -33,3 +33,7 @@ May touch: src/, data/, the game's own build files, test/drivers/ (not frozen on
 May not: harness/, test/oracles/, test/fixtures/, the tools, the briefs, the prompt, FINISH-1.md, COVERAGE-1.csv or the rest of build/. It never pushes, starts a subagent, attaches a repository, fetches from the web, calls a model API, or fetches or commits art (missing art is owed in HANDOFF.json).
 
 Ends: by returning its status with HANDOFF.json valid and committed. The session pushes.
+
+Session cost (advisor, 9 Dec, AUDIT-1: each session's own tokens were never logged, so the weekly meter could not be split by role): just before your last push, put the output of `python3 /home/claude/trusted/tools/lane/build/token_split.py --self` into your session line as "session_tokens" ("not reported" when it exits 3). It reads token counts only.
+
+The repository's CLAUDE.md describes the production session on his PC (branches main and wip, a weekly order, its budget split, API credits): it does not apply to this role. This brief, the hourly prompt and STAGE-1-PROMPT.md govern.

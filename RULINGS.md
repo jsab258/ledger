@@ -38,6 +38,7 @@ His binding rulings in force; the later stands; canon.md outranks them. Done, re
 ## Sources, licences and money
 
 - 16 Sep: Purchases and accounts are his alone; nothing for the street or cars; 1 Nov: no new hardware. 12 Nov: programs he approves on his page the builder installs into LedgerTools. 29 Sep: no paid voice service.
+- 8 Dec, efficiency loop: one change a week, tried on two steps, kept only if the cost per green share falls; the trend on the tracker. Plan: Ultra; no API credits, no second subscription for now, Google AI Plus kept.
 - 8 Dec, AI spend: the total stays at Ultra's price or under; an outside model (DeepSeek) is added only to do the same for less or more for the same, never on top (Max plus DeepSeek is the candidate, decided after the mixed week's measured saving).
 - 28 Sep: The relay, when needed, runs on his Hetzner server.
 - 3 Oct, narrowed 13 Oct: Nothing marked NoAI (Fab's "Allows usage with AI: No") is used, even as reference, except Epic's own Fab content (Game Animation Sample, MetaHuman garments, Quixel Megascans); no other seller's, construction presets included. A clause only against AI training (Unreal's, Mixamo's, CLO's) is fine while nothing we send trains a model. Sources and licences in THIRD-PARTY.md. 7 Oct: he deletes the NoAI folders himself.
