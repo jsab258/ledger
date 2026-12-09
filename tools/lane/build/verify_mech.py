@@ -1,0 +1,838 @@
+#!/usr/bin/env python3
+"""The verifier's mechanical checks in one command (AUDIT-1 efficiency lesson 1; build/notes/VERIFY-MECH-NOTE.md).
+
+  python3 tools/lane/build/verify_mech.py STEP --copy DIR [--trusted /home/claude/trusted]
+          [--state build/STATE.json] [--ready-start /home/claude/ready-start] [--base origin/stage-1-build]
+          [--branch origin/stage-1-wip/STEP] [--out /home/claude/verify-STEP.json] [--scratch /home/claude/vm-STEP]
+          [--minutes 20] [--budget 45] [--ticks 6000] [--regress A1,A4] [--only c2,c4] [--resume] [--node node]
+  python3 tools/lane/build/verify_mech.py --selftest
+
+COPY is the verifier's own worktree of stage-1-wip/STEP, already brought up to date with stage-1-build (verify.md:
+a merge needs judgement when it conflicts, so the session makes it). The command then runs, in BUILD-METHOD 4.5's
+order, every check a verifier has run by hand since A1, and writes one verdict file:
+  start  the ready-made start still matches (ready_start.py check), and the copy is up to date with BASE;
+  build  the game built from the copy (node build.mjs --out SCRATCH/dist), its build id;
+  c1     the guards: the read-only guard from the trusted copy over merge-base(BRANCH, BASE)..BRANCH; the commit
+         guard over the same range; HANDOFF.json's faults empty; the pushed history kept (the red commit and every
+         checkpoint STATE.json records for STEP are ancestors of BRANCH: a force-push breaks that);
+  c2     the step's oracles twice on each seed (once per seed with --seed where the runner takes it, else the whole
+         runner twice); the pass lists compared run by run, and every detail; a verdict that differs between runs is
+         re-run (--reruns) and reported as "k of n" passes;
+  c3     the second route: the runner once more with --route pick, where it takes --route; else n/a (steps that prove
+         no story or lab run two seeds instead, 4.5);
+  c4     the targeted regression: every green step before STEP (or --regress), its oracles once; a failure re-run once,
+         then, if it still fails, run on stage-1-build's head built the same way: failing there too is flagged (a
+         finding or the box's noise, the verifier's ruling, 4.5 "Findings"), passing there is this step's failure;
+  c5     the invariants a script can run: door outputs of every run against the contract (door_check.py), the
+         determinism lint, the numbers lint and the data validator (from A3), the static dead-rules count (from A2),
+         and the monitors (monitors/run_base.mjs, twice, --ticks logic steps) on the branch's build and the head's,
+         every breach kind the head does not show flagged;
+  c6     the audits' inputs: the new build/DECISIONS.md lines (always flagged for the verifier's ruling), the coverage
+         check (cover_check.py), the data files the step changed and their added lines naming triggers, overrides,
+         goals, money holders, deeds, doors or spawn points (flagged for reading);
+  c7     the hand-off check (handoff_check.py --step), the step's COVERAGE-1.csv rows with no code home yet and no
+         touched file naming them (flagged for the verifier to home by reading), and any save version changed in the
+         diff (flagged: its converter and migration test are the verifier's to see).
+Each check's status is pass, fail, flagged, n/a or not run (with its reason). The verdict: fail when any check
+fails; flagged when any is flagged or a check that applies did not run; pass only when every check that applies
+passed. A guard breach in c1 stops every later check that runs the copy's code (its oracles cannot be trusted).
+Nothing here rules: what is flagged goes to the verifier's judgement, and so do the checks verify.md keeps.
+
+Output: --out (JSON: step, commits, build ids, checks), and on stdout at most about 40 lines: one line a check, the
+flagged and failed details, then "VERIFY-MECH: pass|flagged|fail". --budget minutes after the start no new check
+begins (the rest "not run: budget"); with --resume a later run keeps every check already in --out whose BRANCH and
+BASE commits are unchanged (the tree checked is their merge) and runs the rest. Exit 0 pass; 1 fail; 2 flagged or incomplete; 3 usage or nothing run.
+It writes only --out, --scratch (builds, results, a head worktree it removes at the end) and the oracles' own
+build/artifacts/ logs inside COPY, which the runners write today.
+"""
+import glob, json, os, re, shutil, subprocess, sys, tempfile, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SEEDS_DEFAULT = [1990, 20261207]          # test/oracles/A1/lib.mjs SEEDS; read from there when present
+FROM = {"dead_rules": "A2", "numbers": "A3", "data_validator": "A3"}   # BUILD-METHOD 4.5 "Invariants from their step"
+DATA_WORDS = re.compile(r'"(trigger|triggers|override|overrides|goal|goals|inject|holder|holders|deed|deeds|door|doors|spawn|spawns)"', re.I)
+SAVE_RX = re.compile(r"\b(SAVE_VERSION|saveVersion|SAVE_V)\b\s*[=:]\s*\d+|\bversion\s*:\s*\d+", re.I)
+
+
+# ---- running things ------------------------------------------------------------------------------------------
+def run(cmd, cwd=None, timeout=None, env=None):
+    try:
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
+    except subprocess.TimeoutExpired:
+        return "timeout", ""
+    except OSError as e:
+        return "not started", str(e)
+
+
+def last_line(text):
+    lines = [x for x in (text or "").strip().splitlines() if x.strip()]
+    return lines[-1][:240] if lines else "no output"
+
+
+def git(copy, *a, runner=run):
+    return runner(["git", "-C", copy] + list(a))
+
+
+def is_ancestor(copy, a, b, runner=run):
+    return git(copy, "merge-base", "--is-ancestor", a, b, runner=runner)[0] == 0
+
+
+def check(status, detail, **more):
+    d = {"status": status, "detail": detail}
+    d.update(more)
+    return d
+
+
+# ---- reading a step's runner -----------------------------------------------------------------------------------
+def runner_shape(copy, step):
+    """What the step's run.mjs takes, from its header: (path or None, needs DIST, takes --seed, takes --route)."""
+    p = os.path.join(copy, "test", "oracles", step, "run.mjs")
+    if not os.path.exists(p):
+        return None, False, False, False
+    head = open(p, encoding="utf-8", errors="replace").read(1500)
+    return p, "run.mjs DIST" in head, "--seed" in head, "--route" in head
+
+
+def seeds_of(copy):
+    try:
+        m = re.search(r"SEEDS\s*=\s*\[([0-9,\s]+)\]", open(os.path.join(copy, "test", "oracles", "A1", "lib.mjs"), encoding="utf-8").read())
+        return [int(x) for x in m.group(1).split(",") if x.strip()] if m else SEEDS_DEFAULT
+    except OSError:
+        return SEEDS_DEFAULT
+
+
+def read_results(out):
+    """A runner's result file in any of its three shapes (preflight.py reads the same): {oracle: (pass, detail)}."""
+    try:
+        data = json.load(open(out, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    res = data if isinstance(data, list) else (data.get("results") or data.get("verdicts") or []) if isinstance(data, dict) else []
+    got = {}
+    for r in res:
+        if isinstance(r, dict):
+            got[str(r.get("oracle", "?"))] = (bool(r.get("pass")), json.dumps(r.get("detail"), sort_keys=True))
+    return got
+
+
+class Ctx:
+    def __init__(self, step, copy, trusted, state, ready, base, branch, scratch, minutes, budget, ticks, node,
+                 reruns=2, runner=run, regress=None):
+        self.step, self.copy, self.trusted, self.state = step, copy, trusted, state
+        self.ready, self.base, self.branch, self.scratch = ready, base, branch, scratch
+        self.minutes, self.budget, self.ticks, self.node, self.reruns = minutes, budget, ticks, node, reruns
+        self.runner, self.regress, self.t0 = runner, regress, time.time()
+        self.dist = {}          # "branch" / "head" -> dist folder
+        self.build_ids = {}
+        self.head_copy = None
+        self.n = 0              # result files written
+        self.env = dict(os.environ, LEDGER_READY_START=ready, LEDGER_NODE_MODULES=os.path.join(ready, "node_modules"))
+
+    def over_budget(self):
+        return (time.time() - self.t0) / 60.0 > self.budget
+
+    def tool(self, *rel):
+        return os.path.join(self.trusted, *rel)
+
+    def oracle_run(self, copy, step, dist_key, seed=None, route=None, label=""):
+        """One run of a step's runner: (results or None, crash text or None)."""
+        p, needs_dist, takes_seed, takes_route = runner_shape(copy, step)
+        if not p:
+            return None, "no runner at test/oracles/%s/run.mjs" % step
+        self.n += 1
+        out = os.path.join(self.scratch, "res-%s-%s-%d.json" % (step, label or "run", self.n))
+        if os.path.exists(out):
+            os.remove(out)
+        cmd = [self.node, p]
+        if needs_dist:
+            if dist_key not in self.dist:
+                return None, "no build to give the runner"
+            cmd.append(self.dist[dist_key])
+        cmd += ["--out", out]
+        if seed is not None and takes_seed:
+            cmd += ["--seed", str(seed)]
+        if route and takes_route:
+            cmd += ["--route", route]
+        code, text = self.runner(cmd, cwd=copy, timeout=self.minutes * 60, env=self.env)
+        if code == "timeout":
+            return None, "crash: did not finish within %g minutes" % self.minutes
+        if code == "not started":
+            return None, "crash: could not start: %s" % text[:160]
+        got = read_results(out)
+        if not got:
+            return None, "crash: exit %s, no result file or no result in it: %s" % (code, last_line(text))
+        dead = [o for o, (ok, d) in got.items() if d.strip('"').startswith("no result line")]
+        if dead:
+            return None, "crash: oracles with no result line: %s" % ", ".join(dead[:6])
+        return got, None
+
+    def build(self, key, copy):
+        if key in self.dist:
+            return True, self.build_ids.get(key, "")
+        dist = os.path.join(self.scratch, "dist-" + key)
+        shutil.rmtree(dist, ignore_errors=True)
+        code, text = self.runner([self.node, "build.mjs", "--out", dist, "--ready-start", self.ready], cwd=copy,
+                                 timeout=self.minutes * 60, env=self.env)
+        m = re.search(r"\bbuild ([0-9a-f]{6,})", text or "")
+        if code != 0 or not m or "NO REAL TOWN" in (text or ""):
+            return False, "the game's build failed (exit %s): %s" % (code, last_line(text))
+        self.dist[key], self.build_ids[key] = dist, m.group(1)
+        return True, m.group(1)
+
+    def head(self):
+        """A detached worktree of BASE in SCRATCH, made once, for runs on stage-1-build's head."""
+        if self.head_copy:
+            return self.head_copy
+        wt = os.path.join(self.scratch, "head")
+        if os.path.isdir(wt):
+            git(self.copy, "worktree", "remove", "--force", wt, runner=self.runner)
+            shutil.rmtree(wt, ignore_errors=True)
+        # the same folders as the verifier's own sparse copy, so the head is never a full checkout of the repository
+        code, pats = git(self.copy, "sparse-checkout", "list", runner=self.runner)
+        pats = [p for p in (pats or "").splitlines() if p.strip()] if code == 0 else []
+        code, text = git(self.copy, "worktree", "add", "--no-checkout", "--detach", wt, self.base, runner=self.runner)
+        if code != 0:
+            return None
+        if pats:
+            git(wt, "sparse-checkout", "set", "--no-cone", *pats, runner=self.runner)
+        if git(wt, "reset", "-q", "--hard", runner=self.runner)[0] != 0:
+            return None
+        self.head_copy = wt
+        return wt
+
+    def cleanup(self):
+        if self.head_copy:
+            git(self.copy, "worktree", "remove", "--force", self.head_copy, runner=self.runner)
+
+
+# ---- the checks --------------------------------------------------------------------------------------------------
+def c_start(c):
+    code, text = c.runner([sys.executable, c.tool("tools", "lane", "build", "ready_start.py"), "check", "--out", c.ready])
+    if code != 0:
+        return check("fail", "the ready-made start: ready_start.py check exit %s: %s" % (code, last_line(text)))
+    if git(c.copy, "rev-parse", "-q", "--verify", "MERGE_HEAD", runner=c.runner)[0] == 0:
+        return check("fail", "a merge is in progress in the copy")
+    if not is_ancestor(c.copy, c.base, "HEAD", c.runner):
+        return check("fail", "%s is not merged into the copy: bring stage-1-wip/%s up to date first" % (c.base, c.step))
+    if not is_ancestor(c.copy, c.branch, "HEAD", c.runner):
+        return check("fail", "the copy does not hold %s (a different branch checked out?)" % c.branch)
+    return check("pass", "the ready-made start matches; %s merged into the copy" % c.base)
+
+
+def c_build(c):
+    ok, info = c.build("branch", c.copy)
+    return check("pass", "built from the copy: build %s" % info, build=info) if ok else check("fail", info)
+
+
+def step_record(state, step):
+    for s in state.get("steps", []):
+        if s.get("id") == step:
+            return s
+    return {}
+
+
+def c1(c):
+    out, bad, flag = [], [], []
+    code, mb = git(c.copy, "merge-base", c.branch, c.base, runner=c.runner)
+    mb = (mb or "").strip()
+    if code != 0 or not mb:
+        return check("fail", "no merge base of %s and %s" % (c.branch, c.base))
+    code, text = c.runner([sys.executable, c.tool("harness", "readonly_guard.py"), "--repo", c.copy, "--base", mb, "--head", c.branch])
+    if code == 0:
+        out.append("read-only guard clean (%s..%s)" % (mb[:8], c.branch))
+    elif code == 1:
+        bad.append("read-only guard: " + "; ".join(l for l in text.splitlines() if l.startswith("GUARDED"))[:400])
+    else:
+        flag.append("read-only guard did not compare (exit %s): %s" % (code, last_line(text)))
+    code, text = c.runner(["bash", c.tool("tools", "lane", "build", "commit_guard.sh"), mb, c.branch], cwd=c.copy)
+    if code == 0:
+        out.append("commit guard clean")
+    elif code == 1:
+        bad.append("commit guard: " + "; ".join(l for l in text.splitlines() if l.startswith("REFUSED"))[:400])
+    else:
+        flag.append("commit guard did not run (exit %s)" % code)
+    code, text = git(c.copy, "show", "%s:build/HANDOFF.json" % c.branch, runner=c.runner)
+    try:
+        faults = json.loads(text).get("faults") if code == 0 else None
+    except (ValueError, AttributeError):
+        faults = None
+    if faults:
+        bad.append("HANDOFF.json lists faults the builder's guard restored: %s" % json.dumps(faults)[:300])
+    elif code == 0:
+        out.append("hand-off faults empty")
+    rec = step_record(c.state, c.step)
+    pins = [("red commit", rec.get("red_commit"))] + [("checkpoint", (rec.get("last_slice") or {}).get("checkpoint"))]
+    lost = [("%s %s" % (k, v[:9])) for k, v in pins if v and not is_ancestor(c.copy, v, c.branch, c.runner)]
+    if lost:
+        bad.append("not in the pushed history of %s (a force-push?): %s" % (c.branch, ", ".join(lost)))
+    else:
+        out.append("history kept (red commit and last checkpoint in %s)" % c.branch)
+    if bad:
+        return check("fail", "; ".join(bad + flag), merge_base=mb, breach=True)
+    if flag:
+        return check("flagged", "; ".join(flag + out), merge_base=mb)
+    return check("pass", "; ".join(out), merge_base=mb)
+
+
+def twice(c, copy, step, key, label, seed=None, route=None):
+    """Run twice and compare; re-run a verdict that differs. Returns (status, detail, results of run 1)."""
+    a, ea = c.oracle_run(copy, step, key, seed, route, label + "-1")
+    b, eb = c.oracle_run(copy, step, key, seed, route, label + "-2")
+    if ea or eb:
+        return "flagged", ea or eb, a
+    fails = sorted(o for o in a if not a[o][0])
+    flips = sorted(o for o in set(a) | set(b) if (a.get(o) or (None,))[0] != (b.get(o) or (None,))[0])
+    if flips:
+        tally = {o: [a.get(o, (False,))[0], b.get(o, (False,))[0]] for o in flips}
+        for _ in range(c.reruns):
+            r, er = c.oracle_run(copy, step, key, seed, route, label + "-re")
+            for o in flips:
+                tally[o].append(bool(r and r.get(o, (False,))[0]))
+        return "flagged", "flaky: " + "; ".join("%s passed %d of %d" % (o, sum(v), len(v)) for o, v in tally.items()), a
+    if fails:
+        return "fail", "red twice: " + "; ".join("%s %s" % (o, a[o][1][:160]) for o in fails), a
+    diffs = sorted(o for o in a if a[o][1] != b.get(o, (None, None))[1])
+    if diffs:
+        return "flagged", "all pass twice; records differ in %s (the verifier judges whether a verdict reads them): %s" % (
+            ", ".join(diffs), "; ".join("%s: %s / %s" % (o, a[o][1][:90], b[o][1][:90]) for o in diffs[:3])), a
+    return "pass", "%d oracles pass twice, records identical" % len(a), a
+
+
+def c2(c):
+    p, needs_dist, takes_seed, _ = runner_shape(c.copy, c.step)
+    if not p:
+        return check("fail", "no oracles at test/oracles/%s/run.mjs" % c.step)
+    parts, worst = [], "pass"
+    order = {"pass": 0, "flagged": 1, "fail": 2}
+    seeds = seeds_of(c.copy) if takes_seed else [None]
+    for s in seeds:
+        st, det, _ = twice(c, c.copy, c.step, "branch", "c2-%s" % (s or "all"), seed=s)
+        parts.append(("seed %s: " % s if s is not None else "") + det)
+        worst = max(worst, st, key=order.get)
+    how = "per seed" if takes_seed else ("the runner's own seeds" if needs_dist else "static (seeds do not apply)")
+    return check(worst, "%s; %s" % (how, " | ".join(parts)))
+
+
+def c3(c):
+    p, _, _, takes_route = runner_shape(c.copy, c.step)
+    if not takes_route:
+        return check("n/a", "the runner takes no --route: no second route (4.5: such steps run two seeds instead, c2)")
+    got, err = c.oracle_run(c.copy, c.step, "branch", route="pick", label="c3")
+    if err:
+        return check("flagged", err)
+    fails = sorted(o for o in got if not got[o][0])
+    if not fails:
+        return check("pass", "route pick: %d pass; %s" % (len(got), "; ".join("%s %s" % (o, got[o][1][:80]) for o in list(got)[:2])))
+    again, _ = c.oracle_run(c.copy, c.step, "branch", route="pick", label="c3-re")
+    if again and all(again.get(o, (False,))[0] for o in fails):
+        return check("flagged", "route pick: %s failed once and passed on the re-run (noise or a flaky route)" % ", ".join(fails))
+    return check("fail", "route pick: " + "; ".join("%s %s" % (o, got[o][1][:160]) for o in fails))
+
+
+def c4(c):
+    steps = [s.get("id") for s in c.state.get("steps", [])]
+    if c.regress:
+        want = c.regress
+    else:
+        i = steps.index(c.step) if c.step in steps else len(steps)
+        want = [s.get("id") for s in c.state.get("steps", [])[:i] if s.get("status") == "green"]
+    if not want:
+        return check("n/a", "no green step before %s" % c.step)
+    lines, worst = [], "pass"
+    order = {"pass": 0, "flagged": 1, "fail": 2}
+    for s in want:
+        if c.over_budget():
+            lines.append("%s not run: budget" % s)
+            worst = max(worst, "flagged", key=order.get)
+            continue
+        got, err = c.oracle_run(c.copy, s, "branch", label="c4-" + s)
+        fails = sorted(o for o in (got or {}) if not got[o][0])
+        if not err and not fails:
+            lines.append("%s %d pass" % (s, len(got)))
+            continue
+        got2, err2 = c.oracle_run(c.copy, s, "branch", label="c4re-" + s)
+        fails2 = sorted(o for o in (got2 or {}) if not got2[o][0])
+        if not err2 and not fails2:
+            lines.append("%s: %s failed once, passed on the re-run (noise or flaky)" % (s, err or ", ".join(fails)))
+            worst = max(worst, "flagged", key=order.get)
+            continue
+        hc = c.head()
+        ok_h, _ = c.build("head", hc) if hc else (False, "")
+        if not ok_h:
+            lines.append("%s: %s; the head could not be built to compare" % (s, err2 or ", ".join(fails2)))
+            worst = max(worst, "flagged", key=order.get)
+            continue
+        hg, he = c.oracle_run(hc, s, "head", label="c4head-" + s)
+        hf = sorted(o for o in (hg or {}) if not hg[o][0])
+        if he or set(hf) & set(fails2):
+            lines.append("%s: %s fails on the head too (a finding against %s, or the box's noise: the verifier rules)" % (
+                s, err2 or ", ".join(fails2), s))
+            worst = max(worst, "flagged", key=order.get)
+        else:
+            lines.append("%s: %s fails twice here and passes on the head: %s" % (
+                s, err2 or ", ".join(fails2), "; ".join("%s %s" % (o, got2[o][1][:120]) for o in fails2[:3]) if got2 else ""))
+            worst = "fail"
+    return check(worst, "; ".join(lines), regressed=want)
+
+
+def kinds_of(path):
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return {r["kind"] for r in d.get("runtime", []) if (r.get("run1") or r.get("run2"))}
+
+
+def after(state, step, frm):
+    ids = [s.get("id") for s in state.get("steps", [])]
+    return step not in ids or frm not in ids or ids.index(step) >= ids.index(frm)
+
+
+def c5(c, started):
+    lines, bad, flag = [], [], []
+    logs = [p for p in glob.glob(os.path.join(c.copy, "build", "artifacts", "*.jsonl")) if os.path.getmtime(p) >= started]
+    p, needs_dist, _, _ = runner_shape(c.copy, c.step)
+    if logs:
+        code, text = c.runner([sys.executable, c.tool("harness", "door_check.py")] + logs)
+        (lines if code == 0 else bad if code == 1 else flag).append("door outputs: " + last_line(text))
+    elif needs_dist:
+        flag.append("no door log written by this run's oracles (build/artifacts/*.jsonl)")
+    mods = os.path.join(c.ready, "node_modules")
+    lints = [("determinism lint", [c.node, c.tool("harness", "determinism_lint.mjs"), "--root", c.copy, "--modules", mods], None)]
+    if after(c.state, c.step, FROM["numbers"]):
+        lints.append(("numbers lint", [c.node, c.tool("harness", "numbers.mjs"), "--root", c.copy, "--modules", mods], None))
+    if after(c.state, c.step, FROM["data_validator"]):
+        lints.append(("data validator", [sys.executable, c.tool("harness", "data_validator.py"), "--data", os.path.join(c.copy, "data")], None))
+    if after(c.state, c.step, FROM["dead_rules"]):
+        lints.append(("dead rules", [c.node, c.tool("harness", "dead_rules.mjs"), "--src", os.path.join(c.copy, "src"), "--modules", mods, "--max", "0"], None))
+    for name, cmd, _ in lints:
+        code, text = c.runner(cmd, cwd=c.copy, timeout=c.minutes * 60, env=c.env)
+        (lines if code == 0 else bad if code == 1 else flag).append("%s: %s" % (name, last_line(text)))
+    if needs_dist and "branch" in c.dist:
+        mon = {}
+        for key in ("branch", "head"):
+            copy = c.copy if key == "branch" else c.head()
+            if key == "head" and not (copy and c.build("head", copy)[0]):
+                flag.append("monitors: the head could not be built to compare")
+                break
+            out = os.path.join(c.scratch, "monitors-%s.json" % key)
+            code, text = c.runner([c.node, c.tool("harness", "monitors", "run_base.mjs"), c.dist[key], out, "--ticks", str(c.ticks),
+                                   "--whitelist", c.tool("harness", "whitelist.json")], cwd=copy, timeout=c.minutes * 60, env=c.env)
+            mon[key] = kinds_of(out) if code in (0, 1) else None
+            if mon[key] is None:
+                flag.append("monitors on the %s did not run (exit %s): %s" % (key, code, last_line(text)))
+                break
+        if mon.get("branch") is not None and mon.get("head") is not None:
+            new = sorted(mon["branch"] - mon["head"])
+            if new:
+                flag.append("monitors: breach kinds the head does not show (a failure unless the verifier finds them on the "
+                            "base list or not yet due): " + "; ".join(new[:8]))
+            else:
+                lines.append("monitors: %d breach kinds over %d ticks twice, all shown on the head too" % (len(mon["branch"]), c.ticks))
+    st = "fail" if bad else "flagged" if flag else "pass"
+    return check(st, "; ".join(bad + flag + lines))
+
+
+def added_lines(c, mb, path_spec):
+    code, text = git(c.copy, "diff", "-U0", mb, c.branch, "--", *path_spec, runner=c.runner)
+    out, cur = [], None
+    for l in (text or "").splitlines():
+        if l.startswith("+++ "):
+            cur = l[6:] if l.startswith("+++ b/") else None
+        elif l.startswith("+") and not l.startswith("+++") and cur:
+            out.append((cur, l[1:]))
+    return out
+
+
+def c6(c, mb):
+    lines, bad, flag = [], [], []
+    dec = [t for _, t in added_lines(c, mb, ["build/DECISIONS.md"]) if t.strip()]
+    ids = sorted(set(re.findall(r"\bB-\d{3,}\b", "\n".join(dec))))
+    if dec:
+        flag.append("%d new decision lines to accept or overturn (%s)" % (len(dec), ", ".join(ids) or "no ids"))
+    else:
+        lines.append("no new decision lines")
+    code, text = c.runner([sys.executable, c.tool("tools", "lane", "build", "cover_check.py"), "--coverage",
+                           os.path.join(c.copy, "production", "lane", "build-plan", "COVERAGE-1.csv")], cwd=c.copy)
+    (lines if code == 0 else bad if code == 1 else flag).append("cover check: " + last_line(text))
+    data = added_lines(c, mb, ["data/"])
+    hits = {}
+    for f, t in data:
+        for w in DATA_WORDS.findall(t):
+            hits.setdefault(f, set()).add(w.lower())
+    if hits:
+        flag.append("data lines to read for staging, money and doors: " + "; ".join("%s (%s)" % (f, ", ".join(sorted(w))) for f, w in sorted(hits.items())[:8]))
+    else:
+        lines.append("data: %d added lines, none naming triggers, overrides, goals, holders, deeds, doors or spawns" % len(data))
+    st = "fail" if bad else "flagged" if flag else "pass"
+    return check(st, "; ".join(bad + flag + lines))
+
+
+def c7(c, mb):
+    lines, bad, flag = [], [], []
+    hand = os.path.join(c.scratch, "HANDOFF-%s.json" % c.step)
+    code, text = git(c.copy, "show", "%s:build/HANDOFF.json" % c.branch, runner=c.runner)
+    if code == 0:
+        open(hand, "w", encoding="utf-8").write(text)
+        code, text = c.runner([sys.executable, c.tool("harness", "handoff_check.py"), hand, "--step", c.step])
+        (lines if code == 0 else bad if code == 1 else flag).append("hand-off: " + last_line(text))
+    else:
+        bad.append("no build/HANDOFF.json on %s" % c.branch)
+    cov = os.path.join(c.copy, "production", "lane", "build-plan", "COVERAGE-1.csv")
+    rows = []
+    try:
+        import csv
+        rows = [r for r in csv.DictReader(open(cov, encoding="utf-8")) if r.get("built_in_step") == c.step]
+    except OSError:
+        flag.append("COVERAGE-1.csv not read")
+    code, changed = git(c.copy, "diff", "--name-only", mb, c.branch, runner=c.runner)
+    touched = [f for f in (changed or "").split() if f.startswith(("src/", "data/"))]
+    text_of = {}
+    for f in touched:
+        try:
+            text_of[f] = open(os.path.join(c.copy, f), encoding="utf-8", errors="replace").read()
+        except OSError:
+            pass
+    unhomed = [r["id"] for r in rows if not (r.get("code_home") or "").strip()
+               and not any(re.search(r"(?<![\w.-])%s(?![\w-])" % re.escape(r["id"]), t) for t in text_of.values())]
+    if unhomed:
+        flag.append("%d of %d rows with no code home yet and no touched file naming them: %s (home each by reading, or fail check 7)" % (
+            len(unhomed), len(rows), ", ".join(unhomed[:12])))
+    else:
+        lines.append("%d rows: each homed or named in a touched file" % len(rows))
+    saves = [(f, t.strip()[:80]) for f, t in added_lines(c, mb, ["src/"]) if SAVE_RX.search(t)]
+    if saves:
+        flag.append("a save version may have changed (%s): its converter and a migration test on every pinned save to see" % "; ".join("%s: %s" % s for s in saves[:3]))
+    else:
+        lines.append("no save version line changed")
+    st = "fail" if bad else "flagged" if flag else "pass"
+    return check(st, "; ".join(bad + flag + lines))
+
+
+ORDER = ["start", "build", "c1", "c2", "c3", "c4", "c5", "c6", "c7"]
+NEEDS_CODE = {"build", "c2", "c3", "c4", "c5"}
+
+
+def verify(c, only=None, prior=None):
+    started = time.time() - 1
+    res = {"step": c.step, "copy_head": git(c.copy, "rev-parse", "HEAD", runner=c.runner)[1].strip(),
+           "base": git(c.copy, "rev-parse", c.base, runner=c.runner)[1].strip(),
+           "branch": git(c.copy, "rev-parse", c.branch, runner=c.runner)[1].strip(), "checks": {}}
+    keep = {}
+    # the tree checked is the merge of BRANCH and BASE, the same whichever session made the merge commit
+    if prior and prior.get("branch") == res["branch"] and prior.get("base") == res["base"]:
+        keep = {k: v for k, v in prior.get("checks", {}).items() if v.get("status") in ("pass", "fail", "flagged", "n/a")}
+    os.makedirs(c.scratch, exist_ok=True)
+    stop = None
+    mb = None
+    for k in ORDER:
+        if only and k not in only and k not in ("start", "build"):
+            res["checks"][k] = check("not run", "not asked (--only)")
+            continue
+        if k in keep and k not in ("start", "build"):
+            res["checks"][k] = dict(keep[k], resumed=True)
+            if k == "c1":
+                mb = keep[k].get("merge_base")
+            continue
+        if stop and (k in NEEDS_CODE or k == "c1"):
+            res["checks"][k] = check("not run", stop)
+            continue
+        if c.over_budget():
+            res["checks"][k] = check("not run", "budget: %g minutes passed" % c.budget)
+            continue
+        if k == "start":
+            r = c_start(c)
+            if r["status"] != "pass":
+                stop = "the start failed: nothing proves anything without it"
+        elif k == "build":
+            if not runner_shape(c.copy, c.step)[1]:
+                r = check("n/a", "the step's runner takes no build (static oracles)")
+            else:
+                r = c_build(c)
+                if r["status"] != "pass":
+                    stop = "the game did not build"
+        elif k == "c1":
+            r = c1(c)
+            mb = r.get("merge_base")
+            if r.get("breach"):
+                stop = "check 1 found a guarded change: the copy's oracles cannot be trusted"
+        elif k == "c2":
+            r = c2(c)
+        elif k == "c3":
+            r = c3(c)
+        elif k == "c4":
+            r = c4(c)
+        elif k == "c5":
+            r = c5(c, started)
+        elif k in ("c6", "c7"):
+            if not mb:
+                r = check("not run", "no merge base (check 1 did not run)")
+            else:
+                r = c6(c, mb) if k == "c6" else c7(c, mb)
+        res["checks"][k] = r
+    res["builds"] = dict(c.build_ids)
+    st = [v["status"] for v in res["checks"].values()]
+    res["verdict"] = "fail" if "fail" in st else "flagged" if ("flagged" in st or "not run" in st) else "pass"
+    res["minutes"] = round((time.time() - c.t0) / 60.0, 1)
+    c.cleanup()
+    return res
+
+
+def summary(res):
+    out = ["verify_mech %s: copy %s, base %s, branch %s, builds %s, %s min" % (
+        res["step"], res["copy_head"][:9], res["base"][:9], res["branch"][:9], res.get("builds") or "none", res.get("minutes"))]
+    for k in ORDER:
+        v = res["checks"].get(k)
+        if v:
+            out.append("%-5s %-8s %s" % (k, v["status"], v["detail"][:600]))
+    out.append("VERIFY-MECH: " + res["verdict"])
+    return "\n".join(out)
+
+
+# ---- the selftest: planted faults on a scratch repository and stand-in tools -----------------------------------
+def selftest():
+    ok_all = []
+    def chk(name, ok, info=""):
+        ok_all.append((name, bool(ok), info))
+    d = tempfile.mkdtemp(prefix="vm-selftest-")
+    os.environ["VM_SELFTEST_DIR"] = d
+    py = sys.executable
+    trusted = os.path.join(d, "trusted")
+    os.makedirs(os.path.join(trusted, "tools", "lane", "build"))
+    os.makedirs(os.path.join(trusted, "harness", "monitors"))
+    real = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+    shutil.copy(os.path.join(real, "harness", "readonly_guard.py"), os.path.join(trusted, "harness"))
+    shutil.copy(os.path.join(HERE, "commit_guard.sh"), os.path.join(trusted, "tools", "lane", "build"))
+    stub = lambda rel, body: open(os.path.join(trusted, rel), "w").write("import sys,os,json\n" + body)
+    stub("tools/lane/build/ready_start.py", "sys.exit(0)\n")
+    stub("tools/lane/build/cover_check.py", "print('cover check: 0 failures');sys.exit(0)\n")
+    stub("harness/handoff_check.py", "d=json.load(open(sys.argv[1]));print('valid' if d.get('kind') else 'invalid');sys.exit(0 if d.get('kind') else 1)\n")
+    stub("harness/door_check.py", "print('door outputs pass the contract: %d lines' % sum(1 for f in sys.argv[1:] for _ in open(f)));sys.exit(0)\n")
+    for lint in ("determinism_lint.mjs", "numbers.mjs", "dead_rules.mjs"):
+        stub("harness/" + lint, "print('clean');sys.exit(0)\n")
+    stub("harness/data_validator.py", "print('0 failures');sys.exit(0)\n")
+    # monitors: the branch build shows a new kind when the copy holds MONITOR_FAULT
+    stub("harness/monitors/run_base.mjs",
+         "dist,out=sys.argv[1],sys.argv[2]\nk=['pos guard X']+(['money flow with no deed'] if os.path.exists(os.path.join(os.getcwd(),'MONITOR_FAULT')) else [])\n"
+         "json.dump({'runtime':[{'kind':x,'run1':1,'run2':1} for x in k]},open(out,'w'));sys.exit(0)\n")
+    open(os.path.join(trusted, "harness", "whitelist.json"), "w").write("{}")
+
+    repo = os.path.join(d, "copy")
+    os.makedirs(repo)
+    g = lambda *a: subprocess.run(["git", "-C", repo] + list(a), capture_output=True, text=True)
+    g("init", "-q", "-b", "stage-1-build")
+    g("config", "user.email", "t@t.invalid")
+    g("config", "user.name", "t")
+    os.makedirs(os.path.join(repo, "test", "oracles", "A8"))
+    os.makedirs(os.path.join(repo, "test", "oracles", "A9"))
+    os.makedirs(os.path.join(repo, "build"))
+    os.makedirs(os.path.join(repo, "src"))
+    os.makedirs(os.path.join(repo, "production", "lane", "build-plan"))
+    open(os.path.join(repo, "production", "lane", "build-plan", "COVERAGE-1.csv"), "w").write(
+        "id,kind,built_in_step,code_home\nR1,row,A9,\nR2,row,A9,src/old.js\n")
+    # build.mjs stand-in: prints a build id; MODE file in the copy steers the oracles
+    open(os.path.join(repo, "build.mjs"), "w").write(
+        "import sys,os\no=sys.argv[sys.argv.index('--out')+1]\nos.makedirs(o,exist_ok=True)\nprint('built ledger.js 1 KB build abcdef123456')\n")
+    runner_py = (
+        "# node test/oracles/%s/run.mjs DIST [--out RESULT.json] [--seed N] [--route P|R|pick]\n"
+        "import sys,os,json\na=sys.argv\nout=a[a.index('--out')+1]\nmode=open('MODE').read().strip() if os.path.exists('MODE') else 'clean'\n"
+        "step=%r\ncnt=os.path.join(os.path.dirname(out),'count-'+step)\nn=int(open(cnt).read()) if os.path.exists(cnt) else 0\nopen(cnt,'w').write(str(n+1))\n"
+        "os.makedirs('build/artifacts',exist_ok=True)\nopen('build/artifacts/door-'+step+'.jsonl','a').write(json.dumps({'call':'x'})+'\\n')\n"
+        "if mode=='crash' and step=='A9':\n    sys.exit(7)\n"
+        "o2=True\nif step=='A9' and mode=='red': o2=False\nif step=='A9' and mode=='flaky': o2=(n%%2==0)\n"
+        "if step=='A8' and (mode=='regress' or os.path.exists(os.path.join(os.environ.get('VM_SELFTEST_DIR','/nonexistent'),'EVERYWHERE'))): o2=False\n"
+        "json.dump([{'oracle':step+'-O1','pass':True,'detail':'ok'},{'oracle':step+'-O2','pass':o2,'detail':'d' if o2 else 'door unreached'}],open(out,'w'))\n"
+        "sys.exit(0 if o2 else 1)\n")
+    for s in ("A8", "A9"):
+        open(os.path.join(repo, "test", "oracles", s, "run.mjs"), "w").write(runner_py % (s, s))
+    open(os.path.join(repo, "build", "DECISIONS.md"), "w").write("# Decisions\n")
+    open(os.path.join(repo, "build", "HANDOFF.json"), "w").write(json.dumps({"kind": "slice", "step": "A9"}))
+    g("add", "-A")
+    g("commit", "-q", "-m", "A9 tests red")
+    red = g("rev-parse", "HEAD").stdout.strip()
+    g("checkout", "-q", "-b", "wip")
+    open(os.path.join(repo, "src", "talk.js"), "w").write("// R1 home\nexport const x = 0;\n")
+    open(os.path.join(repo, "build", "DECISIONS.md"), "a").write("- B-101 the builder's decision\n")
+    g("add", "-A")
+    g("commit", "-q", "-m", "builder slice")
+    state = {"steps": [{"id": "A8", "status": "green"}, {"id": "A9", "status": "ready", "red_commit": red,
+                                                         "last_slice": {"checkpoint": g("rev-parse", "HEAD").stdout.strip()}}]}
+
+    def ctx(**kw):
+        sc = tempfile.mkdtemp(dir=d)
+        c = Ctx("A9", repo, trusted, kw.get("state", state), os.path.join(d, "rs"), "stage-1-build", "wip", sc,
+                0.5, kw.get("budget", 30), 100, py, reruns=2)
+        return c
+
+    def mode(m):
+        p = os.path.join(repo, "MODE")
+        if m:
+            open(p, "w").write(m)
+        elif os.path.exists(p):
+            os.remove(p)
+
+    mode(None)
+    r = verify(ctx())
+    chk("clean: every check passes or is flagged only for the verifier's rulings (B-101, row R1 homed by talk.js)",
+        r["verdict"] == "flagged" and all(v["status"] in ("pass", "n/a") for k, v in r["checks"].items() if k != "c6")
+        and "B-101" in r["checks"]["c6"]["detail"], summary(r))
+    chk("clean: c2 ran per seed, both seeds", "seed 1990" in r["checks"]["c2"]["detail"] and "seed 20261207" in r["checks"]["c2"]["detail"], r["checks"]["c2"]["detail"])
+    chk("clean: c3 ran the second route", r["checks"]["c3"]["status"] == "pass", r["checks"]["c3"]["detail"])
+    chk("clean: c4 ran A8 as the regression", "A8 2 pass" in r["checks"]["c4"]["detail"], r["checks"]["c4"]["detail"])
+
+    mode("red")
+    r = verify(ctx())
+    chk("planted: a failing oracle fails c2 and the verdict", r["checks"]["c2"]["status"] == "fail" and r["verdict"] == "fail"
+        and "A9-O2" in r["checks"]["c2"]["detail"], summary(r))
+
+    mode("flaky")
+    r = verify(ctx())
+    chk("planted: an oracle passing once in two is flagged flaky with its count, never a pass",
+        r["checks"]["c2"]["status"] == "flagged" and "flaky" in r["checks"]["c2"]["detail"] and "A9-O2 passed" in r["checks"]["c2"]["detail"]
+        and r["verdict"] != "pass", r["checks"]["c2"]["detail"])
+
+    mode("crash")
+    r = verify(ctx())
+    chk("planted: a crashing runner (exit 7, no result) is caught as a crash, never a pass",
+        r["checks"]["c2"]["status"] == "flagged" and "crash" in r["checks"]["c2"]["detail"] and r["verdict"] != "pass", r["checks"]["c2"]["detail"])
+
+    # an earlier step failing on this branch only: MODE sits in the copy, not in the head's worktree
+    mode("regress")
+    r = verify(ctx())
+    chk("planted: an earlier step failing twice here and passing on the head fails c4 (this step's regression)",
+        r["checks"]["c4"]["status"] == "fail" and "passes on the head" in r["checks"]["c4"]["detail"], r["checks"]["c4"]["detail"])
+    mode(None)
+    # an earlier step failing everywhere, the head included
+    open(os.path.join(d, "EVERYWHERE"), "w").write("x")
+    r = verify(ctx())
+    chk("planted: an earlier step failing here and on the head is flagged (a finding or noise), not this step's fail",
+        r["checks"]["c4"]["status"] == "flagged" and "on the head too" in r["checks"]["c4"]["detail"], r["checks"]["c4"]["detail"])
+    os.remove(os.path.join(d, "EVERYWHERE"))
+
+    # monitors: a new breach kind on the branch build only
+    open(os.path.join(repo, "MONITOR_FAULT"), "w").write("x")
+    r = verify(ctx())
+    chk("planted: a monitor breach kind the head does not show is flagged", r["checks"]["c5"]["status"] == "flagged"
+        and "money flow with no deed" in r["checks"]["c5"]["detail"], r["checks"]["c5"]["detail"])
+    os.remove(os.path.join(repo, "MONITOR_FAULT"))
+
+    # a guard breach: the builder edits its own oracle
+    open(os.path.join(repo, "test", "oracles", "A9", "run.mjs"), "a").write("# loosened\n")
+    g("commit", "-q", "-am", "builder loosens the oracle")
+    st2 = json.loads(json.dumps(state))
+    r = verify(ctx(state=st2))
+    chk("planted: a guard breach (the builder edits its oracle) fails c1 and stops every check that runs the copy",
+        r["checks"]["c1"]["status"] == "fail" and "GUARDED" in r["checks"]["c1"]["detail"]
+        and all(r["checks"][k]["status"] == "not run" for k in ("c2", "c3", "c4", "c5")) and r["verdict"] == "fail", summary(r))
+    g("reset", "-q", "--hard", "HEAD~1")
+
+    # a force-push: the recorded checkpoint is no longer in the branch
+    st3 = json.loads(json.dumps(state))
+    g("checkout", "-q", "-b", "lost", "stage-1-build")
+    open(os.path.join(repo, "lost.txt"), "w").write("x")
+    g("add", "-A")
+    g("commit", "-q", "-m", "x")
+    lost = g("rev-parse", "HEAD").stdout.strip()
+    g("checkout", "-q", "wip")
+    st3["steps"][1]["last_slice"]["checkpoint"] = lost
+    r = verify(ctx(state=st3))
+    chk("planted: a checkpoint missing from the branch (a force-push) fails c1", r["checks"]["c1"]["status"] == "fail"
+        and "force-push" in r["checks"]["c1"]["detail"], r["checks"]["c1"]["detail"])
+
+    # a hand-off fault restored by the builder's guard
+    h = json.load(open(os.path.join(repo, "build", "HANDOFF.json")))
+    h["faults"] = [{"path": "harness/x", "restored": True}]
+    open(os.path.join(repo, "build", "HANDOFF.json"), "w").write(json.dumps(h))
+    g("commit", "-q", "-am", "hand-off with a fault")
+    r = verify(ctx())
+    chk("planted: a fault in HANDOFF.json fails c1 though it was restored", r["checks"]["c1"]["status"] == "fail"
+        and "faults" in r["checks"]["c1"]["detail"], r["checks"]["c1"]["detail"])
+    g("reset", "-q", "--hard", "HEAD~1")
+
+    # a file over 500 KB
+    open(os.path.join(repo, "src", "big.js"), "w").write("x" * 600000)
+    g("add", "-A")
+    g("commit", "-q", "-m", "big")
+    r = verify(ctx())
+    chk("planted: a file over 500 KB fails c1 by the commit guard", r["checks"]["c1"]["status"] == "fail"
+        and "REFUSED" in r["checks"]["c1"]["detail"], r["checks"]["c1"]["detail"])
+    g("reset", "-q", "--hard", "HEAD~1")
+
+    # the copy not up to date with the base
+    g("checkout", "-q", "stage-1-build")
+    open(os.path.join(repo, "build", "STATE.note"), "w").write("verifier moved the base")
+    g("add", "-A")
+    g("commit", "-q", "-m", "base moves")
+    g("checkout", "-q", "wip")
+    r = verify(ctx())
+    chk("planted: a copy not brought up to date fails the start and runs nothing else",
+        r["checks"]["start"]["status"] == "fail" and r["checks"]["c2"]["status"] == "not run", r["checks"]["start"]["detail"])
+    g("merge", "-q", "--no-edit", "stage-1-build")
+
+    # a row with no home: R1's naming file removed
+    os.remove(os.path.join(repo, "src", "talk.js"))
+    open(os.path.join(repo, "src", "talk2.js"), "w").write("export const y = 1;\n")
+    g("add", "-A")
+    g("commit", "-q", "-m", "talk moved")
+    r = verify(ctx())
+    chk("planted: a row with no code home and no touched file naming it is flagged in c7",
+        r["checks"]["c7"]["status"] == "flagged" and "R1" in r["checks"]["c7"]["detail"], r["checks"]["c7"]["detail"])
+
+    # the budget: nothing new starts after it
+    r = verify(ctx(budget=-1))
+    chk("planted: past the budget every check is 'not run', and the verdict is never pass",
+        all(v["status"] == "not run" for v in r["checks"].values()) and r["verdict"] == "flagged", summary(r))
+
+    # resume: a finished check is kept when the commits have not moved
+    c = ctx()
+    r1 = verify(c, only={"c1"})
+    r2 = verify(ctx(), prior=r1, only={"c1", "c6"})
+    chk("resume: c1 kept from the earlier run with the same commits", r2["checks"]["c1"].get("resumed") is True, json.dumps(r2["checks"]["c1"]))
+
+    shutil.rmtree(d, ignore_errors=True)
+    bad = 0
+    for name, ok, info in ok_all:
+        bad += not ok
+        print(("ok   " if ok else "FAIL ") + name + ("" if ok else "\n       " + str(info)[:1500]))
+    print("%d of %d hold" % (len(ok_all) - bad, len(ok_all)))
+    return 1 if bad else 0
+
+
+def main():
+    a = sys.argv[1:]
+    if "--selftest" in a:
+        return selftest()
+    arg = lambda k, dflt=None: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else dflt
+    if not a or a[0].startswith("--") or not arg("--copy"):
+        print(__doc__)
+        return 3
+    step = a[0]
+    copy = os.path.abspath(arg("--copy"))
+    state_path = arg("--state", os.path.join(copy, "build", "STATE.json"))
+    try:
+        state = json.load(open(state_path, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print("VERIFY-MECH: nothing run: STATE.json not read (%s)" % e)
+        return 3
+    out = arg("--out", "/home/claude/verify-%s.json" % step)
+    c = Ctx(step, copy, arg("--trusted", "/home/claude/trusted"), state, arg("--ready-start", "/home/claude/ready-start"),
+            arg("--base", "origin/stage-1-build"), arg("--branch", "origin/stage-1-wip/%s" % step),
+            arg("--scratch", "/home/claude/vm-%s" % step), float(arg("--minutes", "20")), float(arg("--budget", "45")),
+            int(arg("--ticks", "6000")), arg("--node", "node"), int(arg("--reruns", "2")),
+            regress=[x for x in (arg("--regress") or "").split(",") if x] or None)
+    prior = None
+    if "--resume" in a and os.path.exists(out):
+        try:
+            prior = json.load(open(out, encoding="utf-8"))
+        except ValueError:
+            prior = None
+    only = set(x for x in (arg("--only") or "").split(",") if x) or None
+    res = verify(c, only, prior)
+    json.dump(res, open(out, "w", encoding="utf-8"), indent=1)
+    print(summary(res))
+    return {"pass": 0, "fail": 1}.get(res["verdict"], 2)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
