@@ -36,3 +36,7 @@ export function spineFaults() {
   }
   return out;
 }
+
+// The town's plan and its rooms (A4a: 4.1.1, 4.2.1, 4.3.1, INV-22 to INV-24), read by the town's drawing.
+export const townMap = () => readData('map.json');
+export const townRooms = () => readData('rooms.json');

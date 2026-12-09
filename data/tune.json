@@ -14755,7 +14755,7 @@
   },
   {
    "key": "code.step.floor_arg_0",
-   "value": 1e-9,
+   "value": 1e-09,
    "unit": "",
    "group": "code.step",
    "src": "carried from code at A3 (hb-20261208-2044-build): src/game/step.js line 90; builder's first value",
@@ -16240,7 +16240,7 @@
   },
   {
    "key": "code.top.drive.abs_1em6",
-   "value": 0.000001,
+   "value": 1e-06,
    "unit": "",
    "group": "code.top.drive",
    "src": "carried from code at A3 (hb-20261208-2044-build): src/drive.js line 252; builder's first value",
@@ -16801,7 +16801,7 @@
   },
   {
    "key": "code.top.clock.abs",
-   "value": 0.000001,
+   "value": 1e-06,
    "unit": "",
    "group": "code.top.clock",
    "src": "carried from code at A3 (hb-20261208-2044-build): src/clock.js line 58; builder's first value",
@@ -16812,7 +16812,7 @@
   },
   {
    "key": "code.top.clock.floor_arg_0",
-   "value": 1e-9,
+   "value": 1e-09,
    "unit": "",
    "group": "code.top.clock",
    "src": "carried from code at A3 (hb-20261208-2044-build): src/clock.js line 78; builder's first value",
@@ -16897,6 +16897,246 @@
    "chosen": false,
    "status": "working",
    "note": "const d = G.debts[key.slice(5)];"
+  },
+  {
+   "key": "kit.parade.ground_m",
+   "value": 3.4,
+   "unit": "m",
+   "group": "kit",
+   "src": "5.3.1 prior research TERRACE-KIT-TABLE (parade 3.4 m and 2.8 m)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.parade.upper_m",
+   "value": 2.8,
+   "unit": "m",
+   "group": "kit",
+   "src": "5.3.1 prior research TERRACE-KIT-TABLE (parade 3.4 m and 2.8 m)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.terrace.storey_m",
+   "value": 2.925,
+   "unit": "m",
+   "group": "kit",
+   "src": "5.3.1 prior research TERRACE-KIT-TABLE (storey 2,925 mm)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.window.width_m",
+   "value": 1.03,
+   "unit": "m",
+   "group": "kit",
+   "src": "5.3.1 prior research TERRACE-KIT-TABLE (windows 1.00 to 1.06 m wide)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.window.height_m",
+   "value": 1.65,
+   "unit": "m",
+   "group": "kit",
+   "src": "5.3.1 prior research TERRACE-KIT-TABLE (windows 1.62 to 1.69 m high)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.quay.cope_deep_m",
+   "value": 0.3,
+   "unit": "m",
+   "group": "kit",
+   "src": "4.2.1 prior research south-quay (granite cope 0.60 across, 0.30 deep)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.quay.cope_proud_m",
+   "value": 0.05,
+   "unit": "m",
+   "group": "kit",
+   "src": "4.2.1 prior research south-quay (cope 50 mm proud; chosen there, no source)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.quay_street.flat_m",
+   "value": 12,
+   "unit": "m",
+   "group": "kit",
+   "src": "data/map.json roads quay_street built.climb_note (flat for the first 12 m, then 1 in 12 to the top)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.yard.gate_m",
+   "value": 1.6,
+   "unit": "m",
+   "group": "kit",
+   "src": "data/rooms.json mickeys_yard gate_quay (w 1.6)",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "kit.door.width_m",
+   "value": 0.9,
+   "unit": "m",
+   "group": "kit",
+   "src": "data/rooms.json inner doors (w 0.9); builder's first value (A4a)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.door.height_m",
+   "value": 2.0,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.roof.pitch_deg",
+   "value": 32,
+   "unit": "deg",
+   "group": "kit",
+   "src": "builder's first value (A4a)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.yard.wall_m",
+   "value": 2.0,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.shelter.height_m",
+   "value": 2.6,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a); over the 2.4 m a storey A4a-O1 asks",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.rank.width_m",
+   "value": 2.5,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a); a car's bay, the width A4a-O1's outlines give the ranks",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.landing.gangway_m",
+   "value": 3.0,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.hill.full_m",
+   "value": 31,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): ways with no levels in map.json take Quay Street's climb in full within this of its centre line (the yards' lane lies 30 m off)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.hill.zero_m",
+   "value": 60,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): and none of it beyond this",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.zone.x0_m",
+   "value": -20,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): the part of the map drawn so far (S01's places and their neighbours)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.zone.x1_m",
+   "value": 175,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): the part of the map drawn so far",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.zone.y0_m",
+   "value": -30,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): the part of the map drawn so far",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.zone.y1_m",
+   "value": 82,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): the part of the map drawn so far",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.old_town.offset_z_m",
+   "value": -3000,
+   "unit": "m",
+   "group": "kit",
+   "src": "builder's first value (A4a): where the prototype's town is kept, out of sight of the map's, until Frank's walk moves onto the map (B-069)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "kit.interiors",
+   "value": "qs_mickeys",
+   "unit": "",
+   "group": "kit",
+   "src": "INV-24 (enterable rooms: 1, S01 Mickey's office); plots whose rooms are built, a space between ids",
+   "basis": "real",
+   "chosen": false,
+   "status": "working"
   }
  ]
 }

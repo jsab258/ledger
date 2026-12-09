@@ -1,0 +1,847 @@
+// Builds: 4.1.1 4.1.5 4.2.1 4.3.1 5.3.1 D19 INV-22 INV-23 INV-24 (A4a, Quay Street from the map).
+// The town drawn from data/map.json on its plots and road plan, in the map's own frame as the harness reads it:
+// world x = map x (east), world y = map z (up), world z = map y (north). Doors come only from harness/whitelist.json
+// (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
+// the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
+// stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
+import { THREE, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
+import { townMap, townRooms } from '../game/spine.js';
+import { num, text } from '../game/data.js';
+import WL from '../../harness/whitelist.json' with { type: 'json' };
+
+const K = (k) => num('kit.' + k);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hash = (s, salt = '') => {
+  let h = 2166136261;
+  for (const ch of s + salt) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) / 4294967296;
+};
+const pickBy = (list, s, salt) => list[Math.floor(hash(s, salt) * list.length) % list.length];
+const SHOPS = new Set(['cab_office', 'fishmonger', 'pawnbroker', 'empty_shop', 'launderette', 'grocer', 'ship_chandler', 'newsagent', 'ironmonger', 'tea_room', 'caff', 'coin_shop', 'second_hand_shop', 'chip_shop']);
+const HOUSES = new Set(['home', 'boarding_house']);
+const FASCIAS = [['#1d2a5c', '#f3e9c6'], ['#5a1f1a', '#e9c96a'], ['#27402f', '#efe6c8'], ['#e8e2d0', '#1f4a6b'], ['#2b6f7c', '#fff6da'], ['#3a3a38', '#e6dcc0'], ['#6f4f1c', '#f4ecd2']];
+const DOORS = ['#27402f', '#5a1f1a', '#1d2a5c', '#3b2a1c', '#15181a', '#6b6b61'];
+const FONTS = ['cab', 'slab', 'serif', 'round'];
+
+// ---------- geometry (map x, map y, height) ----------
+const quad = (w, h, x, y, z, nx, ny) => {
+  const g = new THREE.PlaneGeometry(w, h);
+  g.rotateY(Math.atan2(nx, ny));
+  g.translate(x, z, y);
+  return g;
+};
+const box = (sx, sy, h, x, y, z0) => {
+  const g = new THREE.BoxGeometry(sx, h, sy);
+  g.translate(x, z0 + h / 2, y);
+  return g;
+};
+const tbox = (sx, sy, h, x, y, z0, tile) => wallBox(sx, h, sy, x, z0 + h / 2, y, tile);
+const cyl = (r0, r1, h, x, y, z0, seg = 10) => {
+  const g = new THREE.CylinderGeometry(r0, r1, h, seg);
+  g.translate(x, z0 + h / 2, y);
+  return g;
+};
+const flat = (x0, y0, x1, y1, z, tile = 2) => {
+  const g = new THREE.PlaneGeometry(x1 - x0, y1 - y0);
+  g.rotateX(-Math.PI / 2);
+  g.translate((x0 + x1) / 2, z, (y0 + y1) / 2);
+  const uv = g.attributes.uv, p = g.attributes.position;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / tile, p.getZ(i) / tile);
+  return g;
+};
+// a free mesh from points [x, y, z] (map frame), its uvs and triangles
+const shape = (pts, uvs, idx) => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap((p) => [p[0], p[2], p[1]]), 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs.flat(), 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+};
+function put(parent, geos, material, name) {
+  const list = geos.filter(Boolean);
+  if (!list.length) return null;
+  const g = list.length === 1 ? list[0] : mergeGeometries(list, false);
+  const m = new THREE.Mesh(g, material);
+  m.name = name || '';
+  parent.add(m);
+  return m;
+}
+
+// ---------- drawn textures ----------
+function sashTex() {
+  const c = canvas(128, 208), x = c.getContext('2d');
+  x.fillStyle = '#e9e5d8'; // white frames (4.1.1, R6)
+  x.fillRect(0, 0, 128, 208);
+  for (let s = 0; s < 2; s++)
+    for (let k = 0; k < 2; k++) {
+      const px = 9 + k * 57, py = 9 + s * 98, pw = 53, ph = 92;
+      const g = x.createLinearGradient(0, py, 0, py + ph);
+      g.addColorStop(0, '#7d8d93');
+      g.addColorStop(0.4, '#2c3840');
+      g.addColorStop(1, '#161d22');
+      x.fillStyle = g;
+      x.fillRect(px, py, pw, ph);
+      if (s === 1) {
+        x.fillStyle = 'rgba(226,220,200,0.5)';
+        x.fillRect(px, py + 16, pw, ph - 16);
+      }
+    }
+  x.strokeStyle = 'rgba(40,36,30,0.55)';
+  x.lineWidth = 2;
+  x.strokeRect(1, 1, 126, 206);
+  return tex(c, false);
+}
+function doorTex(kind, col) {
+  const c = canvas(96, 208), x = c.getContext('2d');
+  x.fillStyle = col;
+  x.fillRect(0, 0, 96, 208);
+  x.strokeStyle = 'rgba(0,0,0,0.45)';
+  x.lineWidth = 2;
+  if (kind === 'glazed') {
+    x.clearRect(12, 14, 72, 116);
+    x.fillStyle = 'rgba(150,172,178,0.3)';
+    x.fillRect(12, 14, 72, 116);
+    x.strokeRect(12, 14, 72, 116);
+    x.strokeRect(12, 142, 72, 52);
+    x.fillStyle = '#b9a66a';
+    x.fillRect(78, 112, 6, 26);
+  } else if (kind === 'planks') {
+    for (let i = 12; i < 96; i += 12) {
+      x.beginPath();
+      x.moveTo(i, 0);
+      x.lineTo(i, 208);
+      x.stroke();
+    }
+    x.fillStyle = 'rgba(0,0,0,0.25)';
+    x.fillRect(0, 30, 96, 12);
+    x.fillRect(0, 160, 96, 12);
+  } else {
+    for (const [px, py, pw, ph] of [[12, 12, 30, 78], [54, 12, 30, 78], [12, 118, 30, 76], [54, 118, 30, 76]]) {
+      x.fillStyle = 'rgba(0,0,0,0.18)';
+      x.fillRect(px, py, pw, ph);
+      x.strokeRect(px, py, pw, ph);
+    }
+    x.fillStyle = '#b9a66a';
+    x.fillRect(30, 98, 36, 8);
+    x.beginPath();
+    x.arc(82, 110, 4, 0, 7);
+    x.fill();
+  }
+  x.strokeRect(1, 1, 94, 206);
+  return tex(c, false);
+}
+function shopWinTex(use, id) {
+  const c = canvas(256, 128), x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 128);
+  if (use === 'empty_shop') {
+    // bare glass dressed with card, cardboard and a fallen blind, never painted over (4.1.1, R5)
+    g.addColorStop(0, '#59605c');
+    g.addColorStop(1, '#2b2d28');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 256, 128);
+    x.fillStyle = '#8a6f4a';
+    x.fillRect(18, 40, 74, 88);
+    x.fillStyle = '#74603f';
+    x.fillRect(150, 58, 92, 70);
+    x.fillStyle = '#cfc6a8';
+    x.beginPath();
+    x.moveTo(96, 0);
+    x.lineTo(232, 0);
+    x.lineTo(246, 44);
+    x.lineTo(104, 20);
+    x.fill();
+    x.fillStyle = '#e9e4d2';
+    x.fillRect(104, 62, 40, 26);
+    x.fillStyle = '#222';
+    x.font = '700 13px Georgia, serif';
+    x.fillText('TO LET', 108, 80);
+  } else {
+    g.addColorStop(0, '#4a4a40');
+    g.addColorStop(0.5, '#2b2822');
+    g.addColorStop(1, '#17150f');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 256, 128);
+    const cols = ['#b8a070', '#7d8a8c', '#a55a40', '#d8d0b8', '#5f7a55', '#8a6a8a', '#c9b24a'];
+    for (let row = 0; row < 3; row++) {
+      x.fillStyle = 'rgba(210,190,150,0.25)';
+      x.fillRect(6, 46 + row * 28, 244, 2);
+      for (let i = 0; i < 11; i++) {
+        const hh = 8 + hash(id, 'h' + row + i) * 16, ww = 10 + hash(id, 'w' + row + i) * 10;
+        x.fillStyle = pickBy(cols, id, 'c' + row + i);
+        x.globalAlpha = 0.75;
+        x.fillRect(10 + i * 22, 46 + row * 28 - hh, ww, hh);
+      }
+      x.globalAlpha = 1;
+    }
+  }
+  x.fillStyle = 'rgba(200,214,220,0.13)'; // the street in the glass
+  x.beginPath();
+  x.moveTo(0, 0);
+  x.lineTo(120, 0);
+  x.lineTo(40, 128);
+  x.lineTo(0, 128);
+  x.fill();
+  x.beginPath();
+  x.moveTo(170, 0);
+  x.lineTo(205, 0);
+  x.lineTo(140, 128);
+  x.lineTo(112, 128);
+  x.fill();
+  return tex(c, false);
+}
+function rankTex(word) {
+  const c = canvas(512, 64), x = c.getContext('2d');
+  x.strokeStyle = 'rgba(214,190,70,0.85)';
+  x.lineWidth = 6;
+  x.setLineDash([26, 10]);
+  x.strokeRect(6, 6, 500, 52);
+  x.setLineDash([]);
+  x.fillStyle = 'rgba(214,190,70,0.8)';
+  x.font = '700 34px Oswald, Impact, sans-serif';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillText(word, 256, 34);
+  return tex(c, false);
+}
+
+export const mapTown = { root: null, doors: new Map(), places: new Map() };
+
+// The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame.
+export function buildMapTown(scene, offset) {
+  const MAP = townMap();
+  const ROOMS = townRooms();
+  const root = new THREE.Group();
+  root.name = 'map town';
+  if (offset) root.position.set(-offset.x, 0, -offset.z);
+  scene.add(root);
+  mapTown.root = root;
+  const L = (o) => new THREE.MeshLambertMaterial(o);
+  const ground = (t) => L({ map: t, side: THREE.DoubleSide });
+  const paints = new Map();
+  const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));
+  const texed = new Map();
+  const texMat = (key, make, o = {}) => texed.get(key) || (texed.set(key, L(Object.assign({ map: make() }, o))), texed.get(key));
+  const M = {
+    brick: { soot: L({ map: brickTex('soot') }), red: L({ map: brickTex('red') }), yellow: L({ map: brickTex('yellow') }) },
+    stone: L({ map: brickTex('stone') }),
+    slate: L({ map: slateTex(), side: THREE.DoubleSide }),
+    asphalt: ground(groundTex('asphalt').map),
+    flags: ground(groundTex('flags').map),
+    setts: ground(groundTex('setts').map),
+    planks: ground(plainTex('planks')),
+    lino: ground(plainTex('lino')),
+    concrete: ground(plainTex('concrete')),
+    plaster: L({ color: '#cbbf9f', side: THREE.DoubleSide }),
+    sash: L({ map: sashTex() }),
+    glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
+    water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
+    iron: paint('#1b1d1e'),
+    trim: paint('#b9b2a0'),
+    wood: paint('#5a4630'),
+    tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
+  };
+
+  // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
+  const road = (id) => MAP.roads.find((r) => r.id === id);
+  const QS = road('quay_street');
+  const qsX = QS.pts[0][0], qsY0 = QS.pts[1][1], qsLen = QS.built.length_m, qsFlat = K('quay_street.flat_m');
+  const qsTop = QS.pts[QS.pts.length - 1][1], qsTopZ = QS.z[QS.z.length - 1];
+  const hill = (y) => (y <= qsY0 + qsLen ? clamp((y - qsY0 - qsFlat) / (qsLen - qsFlat), 0, 1) * QS.built.climb_m : QS.built.climb_m + (qsTopZ - QS.built.climb_m) * clamp((y - qsY0 - qsLen) / Math.max(0.01, qsTop - qsY0 - qsLen), 0, 1));
+  const reach = (x) => clamp(1 - (Math.abs(x - qsX) - K('hill.full_m')) / (K('hill.zero_m') - K('hill.full_m')), 0, 1);
+  const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };
+  const inZone = (x, y) => x >= ZONE.x0 && x <= ZONE.x1 && y >= ZONE.y0 && y <= ZONE.y1;
+  function roadLevel(r, x, y, t) {
+    if (r.id === QS.id) return hill(y);
+    if (Array.isArray(r.z)) {
+      if (r.z.every((v) => v === 0)) return 0;
+      return r.z[t.seg] + (r.z[t.seg + 1] - r.z[t.seg]) * t.f;
+    }
+    return hill(y) * reach(x);
+  }
+  // stations along a road: a point a metre, each with its left-hand normal and its level
+  function stations(r) {
+    const out = [];
+    for (let s = 0; s < r.pts.length - 1; s++) {
+      const [ax, ay] = r.pts[s], [bx, by] = r.pts[s + 1];
+      const len = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(len)), dx = (bx - ax) / len, dy = (by - ay) / len;
+      const seg = [];
+      for (let i = 0; i <= n; i++) {
+        const f = i / n, x = ax + (bx - ax) * f, y = ay + (by - ay) * f;
+        if (!inZone(x, y)) {
+          if (seg.length > 1) out.push(seg.splice(0));
+          seg.length = 0;
+          continue;
+        }
+        seg.push({ x, y, z: roadLevel(r, x, y, { seg: s, f }), nx: -dy, ny: dx });
+      }
+      if (seg.length > 1) out.push(seg);
+    }
+    return out;
+  }
+  const drivable = MAP.roads.filter((r) => r.drivable);
+  const distTo = (r, x, y) => {
+    let best = Infinity;
+    for (let s = 0; s < r.pts.length - 1; s++) {
+      const [ax, ay] = r.pts[s], [bx, by] = r.pts[s + 1];
+      const l2 = (bx - ax) ** 2 + (by - ay) ** 2, f = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / l2, 0, 1);
+      best = Math.min(best, Math.hypot(x - ax - (bx - ax) * f, y - ay - (by - ay) * f));
+    }
+    return best;
+  };
+  const onCarriageway = (x, y, but) => drivable.some((r) => r !== but && distTo(r, x, y) < r.carriageway_m / 2 - 0.01);
+  // the height of the made ground at a point: a carriageway, a pavement (its kerb up) or the quay's strip
+  function surface(x, y) {
+    let side = null;
+    for (const r of MAP.roads) {
+      const d = distTo(r, x, y), half = r.carriageway_m / 2;
+      const z = r.id === QS.id || !Array.isArray(r.z) ? (r.id === QS.id ? hill(y) : hill(y) * reach(x)) : 0;
+      if (d <= half) return z;
+      const w = Math.max(r.left && r.left.width_m ? r.left.width_m : 0, r.right && r.right.width_m ? r.right.width_m : 0);
+      if (d <= half + w && side == null) side = z + ((r.left && r.left.kind === 'pavement') || (r.right && r.right.kind === 'pavement') ? r.kerb_upstand_m || 0 : 0);
+    }
+    return side == null ? 0 : side;
+  }
+  function strip(sts, a, b, lift, tile, skip) {
+    const pos = [], uv = [], idx = [];
+    for (const seg of sts)
+      for (let i = 0; i < seg.length - 1; i++) {
+        const s = seg[i], t = seg[i + 1], m = (a + b) / 2;
+        if (skip && skip((s.x + t.x) / 2 + s.nx * m, (s.y + t.y) / 2 + s.ny * m)) continue;
+        const n = pos.length;
+        for (const [p, o] of [[s, a], [s, b], [t, a], [t, b]]) {
+          pos.push([p.x + p.nx * o, p.y + p.ny * o, p.z + lift]);
+          uv.push([(p.x + p.nx * o) / tile, (p.y + p.ny * o) / tile]);
+        }
+        idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
+      }
+    return pos.length ? shape(pos, uv, idx) : null;
+  }
+  function curtain(sts, o, z0, z1, skip) {
+    const pos = [], uv = [], idx = [];
+    for (const seg of sts)
+      for (let i = 0; i < seg.length - 1; i++) {
+        const s = seg[i], t = seg[i + 1];
+        if (skip && skip((s.x + t.x) / 2 + s.nx * o, (s.y + t.y) / 2 + s.ny * o)) continue;
+        const n = pos.length;
+        for (const [p, z] of [[s, z0], [s, z1], [t, z0], [t, z1]]) {
+          pos.push([p.x + p.nx * o, p.y + p.ny * o, p.z + z]);
+          uv.push([(p.x + p.y) / 2, z]);
+        }
+        idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
+      }
+    return pos.length ? shape(pos, uv, idx) : null;
+  }
+  const G = new THREE.Group();
+  G.name = 'ground';
+  root.add(G);
+  const lay = { asphalt: [], flags: [], setts: [] };
+  MAP.roads.forEach((r, order) => {
+    const sts = stations(r);
+    if (!sts.length) return;
+    const half = r.carriageway_m / 2, up = order * 0.002;
+    lay[r.foot_only ? 'setts' : 'asphalt'].push(strip(sts, -half, half, up, 2));
+    for (const [sideOf, sgn] of [[r.left, 1], [r.right, -1]]) {
+      if (!sideOf || !sideOf.width_m) continue;
+      const a = sgn > 0 ? half : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half;
+      const kerb = sideOf.kind === 'pavement' ? r.kerb_upstand_m || 0 : 0;
+      const cut = (x, y) => onCarriageway(x, y, r);
+      lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(strip(sts, a, b, kerb + up, 2, cut));
+      if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut));
+    }
+    // the turn of a way at each inner point of its line
+    if (!r.foot_only) r.pts.slice(1, -1).forEach(([x, y]) => inZone(x, y) && lay.asphalt.push(new THREE.CircleGeometry(half, 20).rotateX(-Math.PI / 2).translate(x, roadLevel(r, x, y, { seg: 0, f: 0 }) + up + 0.001, y)));
+  });
+  for (const k of Object.keys(lay)) {
+    const list = lay[k].filter(Boolean);
+    for (const g of list) if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
+    list.forEach((g, i) => put(G, [g], M[k], k + ' ' + i));
+  }
+  // the land under everything, the quay wall, its cope and the water (4.2.1)
+  put(G, [flat(ZONE.x0 - 80, -7.6, ZONE.x1 + 120, ZONE.y1 + 160, -0.06, 2)], M.setts, 'made ground');
+  for (const e of MAP.quay_edges) {
+    const [[ax, ay], [bx, by]] = e.pts;
+    if (ay !== by || Math.max(ax, bx) < ZONE.x0 || Math.min(ax, bx) > ZONE.x1 + 120) continue;
+    const x0 = Math.max(Math.min(ax, bx), ZONE.x0 - 80), x1 = Math.min(Math.max(ax, bx), ZONE.x1 + 120);
+    put(G, [tbox(x1 - x0, e.cope_m, K('quay.cope_deep_m'), (x0 + x1) / 2, ay + e.cope_m / 2, K('quay.cope_proud_m') - K('quay.cope_deep_m'))], M.stone, 'cope ' + e.id);
+    put(G, [tbox(x1 - x0, 0.5, e.drop_to_water_m + 2, (x0 + x1) / 2, ay + 0.25, -e.drop_to_water_m - 2 - 0.25)], M.stone, 'quay wall ' + e.id);
+  }
+  const drop = MAP.quay_edges[0].drop_to_water_m;
+  put(G, [flat(ZONE.x0 - 600, -1600, ZONE.x1 + 900, -7.3, -drop, 6)], M.water, 'the harbour');
+
+  // ---------- doors: only the whitelist's, each once ----------
+  const mapDoor = new Map(MAP.doors.map((d) => [d.id, d]));
+  const doorsOf = new Map();
+  for (const d of WL.doors) {
+    if (!doorsOf.has(d.building)) doorsOf.set(d.building, []);
+    doorsOf.get(d.building).push(Object.assign({}, mapDoor.get(d.id) || {}, d));
+  }
+  const bearing = (deg) => [Math.round(Math.sin((deg * Math.PI) / 180)), Math.round(Math.cos((deg * Math.PI) / 180))];
+  function doorLeaf(parent, d, z, look, wide, high) {
+    const n = bearing(d.facing || 0);
+    const key = look.kind + look.col;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, high), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }));
+    m.rotation.y = Math.atan2(n[0], n[1]);
+    m.position.set(d.x + n[0] * 0.05, z + high / 2, d.y + n[1] * 0.05);
+    m.name = 'door ' + d.id;
+    m.userData.ledgerDoor = d.id;
+    parent.add(m);
+    mapTown.doors.set(d.id, m);
+    return m;
+  }
+
+  // ---------- plots ----------
+  const bb = (p) => {
+    const xs = p.outline.map((q) => q[0]), ys = p.outline.map((q) => q[1]);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  };
+  const isRect = (p, b) => p.outline.length === 4 && p.outline.every((q) => (q[0] === b.x0 || q[0] === b.x1) && (q[1] === b.y0 || q[1] === b.y1));
+  const plots = MAP.plots.map((p) => Object.assign({}, p, { bb: bb(p) })).filter((p) => p.bb.x1 >= ZONE.x0 && p.bb.x0 <= ZONE.x1 && p.bb.y1 >= ZONE.y0 && p.bb.y0 <= ZONE.y1);
+  const kerbOf = (id) => (road(id) && road(id).kerb_upstand_m) || 0;
+  function levelOf(p, y) {
+    if (p.street === QS.id) return hill(y);
+    const r = road(p.street);
+    if (r && Array.isArray(r.z) && r.z.some((v) => v !== 0)) return r.z[0];
+    return 0;
+  }
+  const interiors = new Set(text('kit.interiors').split(' '));
+  const sash = [K('window.width_m'), K('window.height_m')];
+  const doorW = K('door.width_m'), doorH = K('door.height_m');
+
+  function building(p) {
+    const g = new THREE.Group();
+    g.name = p.id;
+    g.userData.ledgerPlace = p.id;
+    root.add(g);
+    mapTown.places.set(p.id, g);
+    const { x0, x1, y0, y1 } = p.bb, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const ds = doorsOf.get(p.id) || [];
+    const fd = ds.find((d) => d.kind === 'front') || ds[0];
+    let n = fd && fd.facing != null ? bearing(fd.facing) : null;
+    if (!n) {
+      const r = road(p.street);
+      n = r && Math.abs(r.pts[0][1] - cy) > Math.abs(r.pts[0][0] - cx) ? [0, Math.sign(r.pts[0][1] - cy) || -1] : [Math.sign(((r && r.pts[0][0]) || 0) - cx) || 1, 0];
+    }
+    const along = Math.abs(n[0]) > 0.5, r = [n[1], -n[0]];
+    const w = along ? y1 - y0 : x1 - x0, d = along ? x1 - x0 : y1 - y0, hw = w / 2, hd = d / 2;
+    const kind = SHOPS.has(p.use) ? 'shop' : HOUSES.has(p.use) ? 'house' : 'plain';
+    const st = p.storeys || 1;
+    const gh = kind === 'shop' ? K('parade.ground_m') : K('terrace.storey_m'), uh = kind === 'shop' ? K('parade.upper_m') : K('terrace.storey_m');
+    const H = gh + (st - 1) * uh;
+    const Lv = levelOf(p, fd ? fd.y : cy) + (kind === 'plain' && !fd ? 0 : kerbOf(p.street));
+    const at = (u, v) => [cx + r[0] * u + n[0] * v, cy + r[1] * u + n[1] * v];
+    const uOf = (q) => (q.x - cx) * r[0] + (q.y - cy) * r[1];
+    const fq = (qw, qh, u, z, proud, face = 1) => {
+      const [x, y] = at(u, face * (hd + proud));
+      return quad(qw, qh, x, y, Lv + z, n[0] * face, n[1] * face);
+    };
+    const bx = (ar, an, h, u, v, z) => {
+      const [x, y] = at(u, v);
+      return box(along ? an : ar, along ? ar : an, h, x, y, Lv + z);
+    };
+    const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
+    const inside = interiors.has(p.id);
+    const stone = [], sashes = [], trims = [];
+    // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
+    const shell = [];
+    const pier = 0.35, riser = 0.55, head = 2.5, wallT = 0.25;
+    if (!inside) shell.push(tbox(x1 - x0, y1 - y0, H + Lv + 0.1, cx, cy, -0.1));
+    else {
+      shell.push(tbox(x1 - x0, y1 - y0, H - gh + 0.1, cx, cy, Lv + gh - 0.1), tbox(x1 - x0, y1 - y0, Lv + 0.1, cx, cy, -0.1));
+      const wallPiece = (ar, an, h, u, v, z) => {
+        const [x, y] = at(u, v);
+        return tbox(along ? an : ar, along ? ar : an, h, x, y, Lv + z);
+      };
+      shell.push(wallPiece(w, wallT, gh, 0, -hd + wallT / 2, 0), wallPiece(wallT, d, gh, -hw + wallT / 2, 0, 0), wallPiece(wallT, d, gh, hw - wallT / 2, 0, 0));
+      shell.push(wallPiece(pier, wallT, gh, -hw + pier / 2, hd - wallT / 2, 0), wallPiece(pier, wallT, gh, hw - pier / 2, hd - wallT / 2, 0), wallPiece(w, wallT, gh - head, 0, hd - wallT / 2, head));
+    }
+    put(g, shell, brick, 'carcass');
+    // the roof: slate, ridge along the street, a stack on the party wall
+    const rise = hd * Math.tan((K('roof.pitch_deg') * Math.PI) / 180), o = 0.25, top = Lv + H;
+    const P3 = (u, v, z) => [...at(u, v), z];
+    const rp = [P3(-hw, hd + o, top), P3(hw, hd + o, top), P3(hw, 0, top + rise), P3(-hw, 0, top + rise), P3(-hw, -hd - o, top), P3(hw, -hd - o, top)];
+    const sl = Math.hypot(hd + o, rise) / 2;
+    put(g, [shape(rp, [[0, 0], [w / 2, 0], [w / 2, sl], [0, sl], [0, 0], [w / 2, 0]], [0, 1, 2, 0, 2, 3, 4, 3, 2, 4, 2, 5])], M.slate, 'roof');
+    put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [[0, 0], [1.6, 1], [3.2, 0], [0, 0], [3.2, 0], [1.6, 1]], [0, 1, 2, 3, 4, 5])], L({ map: brick.map, side: THREE.DoubleSide }), 'gables');
+    if (kind !== 'plain' || st > 1) {
+      put(g, [(() => {
+        const [x, y] = at(hw - 0.4, 0);
+        return tbox(along ? 0.9 : 0.55, along ? 0.55 : 0.9, 1.5, x, y, top + rise - 0.4);
+      })()], brick, 'stack');
+      for (const k of [-0.2, 0.2]) trims.push(cyl(0.1, 0.13, 0.4, ...at(hw - 0.4, k), top + rise + 1.1));
+    }
+    // the front (5.3.1: shopfront kit, sash window; 4.1.1)
+    const win = (u, z, face) => {
+      sashes.push(fq(sash[0], sash[1], u, z + sash[1] / 2, 0.03, face));
+      stone.push(fq(sash[0] + 0.3, 0.16, u, z - 0.08, 0.045, face), fq(sash[0] + 0.3, 0.2, u, z + sash[1] + 0.1, 0.045, face));
+    };
+    const fu = fd ? clamp(uOf(fd), -hw + doorW / 2 + 0.1, hw - doorW / 2 - 0.1) : null;
+    const slots = (count, avoid) => {
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const u = -hw + (w * (i + 0.5)) / count;
+        if (avoid == null || Math.abs(u - avoid) > sash[0] / 2 + doorW / 2 + 0.2) out.push(u);
+      }
+      return out;
+    };
+    const perFloor = Math.max(1, Math.round(w / 3));
+    if (kind === 'shop') {
+      const [fb, ff] = p.use === 'empty_shop' ? ['#6f6a5e', '#3a352c'] : pickBy(FASCIAS, p.id, 'fascia');
+      const name = p.use === 'empty_shop' ? '' : p.name.replace(/^the /, '').toUpperCase();
+      const sub = p.use === 'empty_shop' ? '' : p.use.replace(/_/g, ' ').toUpperCase();
+      put(g, [fq(w - 0.1, 0.62, 0, head + 0.36, 0.09)], L({ map: signTex(name, sub === name ? '' : sub, fb, ff, pickBy(FONTS, p.id, 'font'), 1024, 128) }), 'fascia');
+      const fr = paint(fb);
+      put(g, [bx(pier, 0.12, head + 0.7, -hw + pier / 2, hd + 0.06, 0), bx(pier, 0.12, head + 0.7, hw - pier / 2, hd + 0.06, 0), bx(w, 0.16, 0.08, 0, hd + 0.08, head + 0.68), bx(w - 2 * pier, 0.1, riser, 0, hd + 0.05, 0)], fr, 'shopfront frame');
+      // the glass each side of the door
+      const spans = [];
+      const a0 = -hw + pier, a1 = hw - pier, dl = fu - doorW / 2 - 0.08, dr = fu + doorW / 2 + 0.08;
+      if (dl - a0 > 0.4) spans.push([a0, dl]);
+      if (a1 - dr > 0.4) spans.push([dr, a1]);
+      const panes = [];
+      for (const [a, b] of spans) {
+        const q = fq(b - a, head - riser, (a + b) / 2, (head + riser) / 2, inside ? -wallT / 2 : 0.04);
+        if (!inside) {
+          const uv = q.attributes.uv;
+          for (let i = 0; i < uv.count; i++) uv.setX(i, (a - a0) / (a1 - a0) + (uv.getX(i) * (b - a)) / (a1 - a0));
+        }
+        panes.push(q);
+        trims.push(bx(0.07, 0.1, head - riser, a, hd + 0.02, riser), bx(0.07, 0.1, head - riser, b, hd + 0.02, riser));
+      }
+      put(g, panes, inside ? M.glass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
+      put(g, [fq(doorW + 0.16, head - doorH, fu, (head + doorH) / 2, inside ? -wallT / 2 : 0.04)], inside ? M.glass : paint('#20262a'), 'fanlight');
+      if (inside) trims.push(bx(doorW + 0.16, wallT, 0.06, fu, hd - wallT / 2, doorH));
+      for (let f = 1; f < st; f++) for (const u of slots(perFloor)) win(u, gh + (f - 1) * uh + 0.85, 1);
+    } else if (kind === 'house') {
+      for (let f = 0; f < st; f++) for (const u of slots(perFloor, f === 0 ? fu : null)) win(u, f * uh + 0.9, 1);
+      if (fu != null) stone.push(fq(doorW + 0.3, 0.22, fu, doorH + 0.14, 0.045), fq(doorW + 0.5, 0.16, fu, 0.02, 0.2));
+      if (p.use === 'boarding_house') put(g, [fq(Math.min(w - 1, 4), 0.5, 0, uh + 0.3, 0.06)], L({ map: signTex(p.name.toUpperCase(), '', '#e8e2d0', '#2a2a28', 'serif', 512, 64) }), 'board');
+    } else if (st > 1) for (const u of slots(perFloor)) win(u, uh + 0.9, 1);
+    // the back: a window a floor, clear of the back door
+    const back = ds.find((q) => q.kind === 'back');
+    for (let f = 0; f < st; f++) win(back && f === 0 ? clamp(-uOf(back) + (uOf(back) > 0 ? 1.9 : -1.9), -hw + 0.8, hw - 0.8) * -1 : hw / 2, (f === 0 ? 0 : gh + (f - 1) * uh) + 1.0, -1);
+    put(g, sashes, M.sash, 'windows');
+    put(g, stone, M.trim, 'sills and lintels');
+    put(g, trims, kind === 'shop' ? paint('#d8d2c0') : paint('#8a5a3c'), 'trim');
+    // its doors, each at its whitelist place
+    for (const q of ds) {
+      const big = q.kind === 'loading' || q.kind === 'garage' || q.kind === 'workshop';
+      const look = big || q.kind === 'back' || kind === 'plain' ? { kind: 'planks', col: pickBy(['#3b3327', '#2f3a33', '#4a2f24'], q.id, 'd') } : kind === 'shop' ? { kind: 'glazed', col: pickBy(FASCIAS, p.id, 'fascia')[0] } : { kind: 'panel', col: pickBy(DOORS, q.id, 'd') };
+      doorLeaf(g, q, levelOf(p, q.y) + (q.kind === 'front' ? kerbOf(p.street) : 0) + 0.02, look, big ? 2.4 : doorW, big ? 2.4 : doorH);
+    }
+    if (inside) interior(g, p, Lv, { n, r, at, hw, hd, gh, wallT, pier, riser, head });
+    return g;
+  }
+
+  // ---------- a room the story goes into (4.3.1; INV-24), from data/rooms.json ----------
+  const LOOKS = {
+    counter: [1.05, '#5b4632'], bench: [0.45, '#6a2f27'], desk: [0.75, '#4f3b28'], table: [0.72, '#5a4630'], cabinet: [1.32, '#6f7673'], cupboard: [0.9, '#55452f'], furniture: [0.6, '#b3ab97'], chair: [0.46, '#3a3a36'],
+    safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], radio: [0.24, '#2a2c2b'], lamp: [0.45, '#3f4a44'],
+    tin: [0.12, '#4a5a48'], shed: [2.0, '#4a3b28'], bin: [0.75, '#7f8684'], stand: [1.7, '#3b2a1c'], mat: [0.02, '#5a4a36'],
+  };
+  const TOPS = new Set(['counter', 'desk', 'table', 'shelf', 'cabinet', 'furniture']);
+  const FLATS = new Set(['noticeboard', 'board', 'photograph']);
+  function furnish(g, room, Lv, along) {
+    const by = new Map();
+    const rect = (o) => (along ? [o.d, o.w] : [o.w, o.d]);
+    for (const o of room.objects || []) {
+      const [sx, sy] = rect(o);
+      if (FLATS.has(o.kind)) {
+        const thin = Math.min(sx, sy) === sx;
+        (by.get(o.kind === 'board' ? '#2f3b33' : '#a58a5c') || by.set(o.kind === 'board' ? '#2f3b33' : '#a58a5c', []).get(o.kind === 'board' ? '#2f3b33' : '#a58a5c')).push(box(thin ? 0.04 : sx, thin ? sy : 0.04, o.kind === 'photograph' ? 0.5 : 0.8, o.x, o.y, Lv + 1.25));
+        continue;
+      }
+      const look = LOOKS[o.kind];
+      if (!look) continue;
+      const under = (room.objects || []).find((q) => q !== o && TOPS.has(q.kind) && LOOKS[q.kind] && Math.abs(o.x - q.x) <= rect(q)[0] / 2 + 0.01 && Math.abs(o.y - q.y) <= rect(q)[1] / 2 + 0.01 && rect(q)[0] * rect(q)[1] > sx * sy);
+      const z = Lv + (o.kind === 'shelf' ? 1.3 : under ? (under.kind === 'shelf' ? 1.35 : LOOKS[under.kind][0]) : 0);
+      const list = by.get(look[1]) || by.set(look[1], []).get(look[1]);
+      if (o.kind === 'bin') list.push(cyl(0.26, 0.22, look[0], o.x, o.y, z, 12));
+      else list.push(box(sx, sy, look[0], o.x, o.y, z));
+      if (o.kind === 'chair' || o.kind === 'bench') list.push(box(o.kind === 'bench' && sx > sy ? sx : Math.min(sx, 0.08), o.kind === 'bench' && sx > sy ? 0.08 : sy, 0.5, o.x - (o.kind === 'bench' && sx > sy ? 0 : sx / 2 - 0.04), o.y - (o.kind === 'bench' && sx > sy ? sy / 2 - 0.04 : 0), z + look[0]));
+      if (o.kind === 'counter') (by.get('#8f8672') || by.set('#8f8672', []).get('#8f8672')).push(box(sx + 0.06, sy + 0.06, 0.04, o.x, o.y, z + look[0]));
+      if (/kettle/.test(o.id)) (by.get('#b7bcbc') || by.set('#b7bcbc', []).get('#b7bcbc')).push(cyl(0.08, 0.1, 0.2, o.x, o.y, z + 0.05, 10));
+    }
+    for (const [col, list] of by) put(g, list, paint(col), 'things ' + col);
+  }
+  function interior(g, p, Lv, F) {
+    const rooms = ROOMS.rooms.filter((q) => q.plot === p.id && q.floor === 0 && Array.isArray(q.outline));
+    if (!rooms.length) return;
+    const { x0, x1, y0, y1 } = p.bb, t = F.wallT, along = Math.abs(F.n[0]) > 0.5;
+    const ceil = Math.max(...rooms.map((q) => q.height_m || 0));
+    put(g, [flat(x0 + t, y0 + t, x1 - t, y1 - t, Lv + 0.012, 1.2)], M.lino, 'floor');
+    put(g, [flat(x0 + t, y0 + t, x1 - t, y1 - t, Lv + ceil, 2)], M.plaster, 'ceiling');
+    // the linings of the outer walls, the front's round its glass
+    const fq = (qw, qh, u, z, v) => {
+      const [x, y] = F.at(u, v);
+      return quad(qw, qh, x, y, Lv + z, -F.n[0], -F.n[1]);
+    };
+    const side = (s) => {
+      const [x, y] = F.at(s * (F.hw - t - 0.005), 0);
+      return quad(2 * F.hd - 2 * t, ceil, x, y, Lv + ceil / 2, -F.r[0] * s, -F.r[1] * s);
+    };
+    const back = (() => {
+      const [x, y] = F.at(0, -F.hd + t + 0.005);
+      return quad(2 * F.hw - 2 * t, ceil, x, y, Lv + ceil / 2, F.n[0], F.n[1]);
+    })();
+    put(g, [side(1), side(-1), back, fq(F.pier - t, ceil, -F.hw + (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(F.pier - t, ceil, F.hw - (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(2 * F.hw - 2 * F.pier, ceil - F.head, 0, (ceil + F.head) / 2, F.hd - t - 0.005)], M.plaster, 'linings');
+    // partitions between its rooms, a doorway at each connection; glazed above the rail toward a back room
+    const edges = new Map();
+    for (const q of rooms) {
+      const b = bb(q);
+      for (const [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
+        if ((ax === bx2 && (ax <= x0 + 0.01 || ax >= x1 - 0.01)) || (ay === by2 && (ay <= y0 + 0.01 || ay >= y1 - 0.01))) continue;
+        const key = [ax, ay, bx2, by2].join();
+        const e = edges.get(key) || edges.set(key, { ax, ay, bx: bx2, by: by2, rooms: [] }).get(key);
+        e.rooms.push(q);
+      }
+    }
+    const solid = [], rails = [], panes = [], leaves = [];
+    const conns = rooms.flatMap((q) => (q.connections || []).map((c) => Object.assign({ from: q }, c)));
+    const front = rooms.find((q) => q.door === (doorsOf.get(p.id) || []).find((d) => d.kind === 'front')?.id && q.frame_door === q.door && q.category) || rooms[0];
+    for (const e of edges.values()) {
+      const vert = e.ax === e.bx, len = vert ? e.by - e.ay : e.bx - e.ax;
+      const other = rooms.find((q) => q !== front && bb(q)[vert ? 'x0' : 'y0'] === (vert ? e.ax : e.ay) && (vert ? bb(q).y0 <= e.ay + 0.01 && bb(q).y1 >= e.by - 0.01 : bb(q).x0 <= e.ax + 0.01 && bb(q).x1 >= e.bx - 0.01));
+      const glazed = e.rooms.includes(front) && other && other.room_kind === 'back_room';
+      const gaps = [];
+      const seen = new Set();
+      for (const c of conns) {
+        const on = vert ? Math.abs(c.x - e.ax) < 0.06 && c.y > e.ay && c.y < e.by : Math.abs(c.y - e.ay) < 0.06 && c.x > e.ax && c.x < e.bx;
+        if (!on || seen.has(c.door_id)) continue;
+        seen.add(c.door_id);
+        const s = (vert ? c.y - e.ay : c.x - e.ax) - doorW / 2;
+        gaps.push([s, s + doorW]);
+        const open = !c.locked && glazed;
+        const lx = vert ? e.ax + (open ? doorW / 2 : 0) : e.ax + s + (open ? 0 : doorW / 2), ly = vert ? e.ay + s + (open ? 0 : doorW / 2) : e.ay + (open ? doorW / 2 : 0);
+        leaves.push(box(vert !== open ? 0.045 : doorW, vert !== open ? doorW : 0.045, doorH, lx, ly, Lv));
+      }
+      gaps.sort((a, b) => a[0] - b[0]);
+      let s = 0;
+      const piece = (a, b, z0, z1, list, thick) => {
+        if (b - a < 0.02) return;
+        const m = (a + b) / 2;
+        list.push(box(vert ? thick : b - a, vert ? b - a : thick, z1 - z0, vert ? e.ax : e.ax + m, vert ? e.ay + m : e.ay, Lv + z0));
+      };
+      for (const [a, b] of [...gaps, [len, len]]) {
+        if (glazed) {
+          piece(s, a, 0, 1.0, rails, 0.1);
+          piece(s, a, 1.0, doorH, panes, 0.02);
+          for (let k = s; k <= a + 0.001; k += Math.max(0.3, (a - s) / Math.max(1, Math.round((a - s) / 0.7)))) piece(k - 0.025, k + 0.025, 1.0, doorH, rails, 0.07);
+        } else piece(s, a, 0, doorH, solid, 0.1);
+        s = b;
+      }
+      piece(0, len, doorH, ceil, glazed ? rails : solid, 0.1);
+    }
+    put(g, solid, M.plaster, 'partitions');
+    put(g, rails, paint('#4d3a26'), 'screen');
+    put(g, panes, M.glass, 'screen glass');
+    put(g, leaves, paint('#4a3824'), 'inner doors');
+    for (const q of rooms) furnish(g, q, Lv, along);
+    // the tubes over the room (rooms.json light: fluorescent tubes)
+    const fr = bb(front);
+    put(g, [box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.35, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08), box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.75, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08)], M.tube, 'tubes');
+  }
+
+  // ---------- open plots: yards, the landing ----------
+  const built = plots.filter((p) => p.building);
+  const wallsDone = new Set();
+  function yard(p) {
+    const g = new THREE.Group();
+    g.name = p.id;
+    g.userData.ledgerPlace = p.id;
+    root.add(g);
+    mapTown.places.set(p.id, g);
+    const b = p.bb, Lv = levelOf(p, (b.y0 + b.y1) / 2) + 0.02;
+    if (!isRect(p, b)) {
+      const s = new THREE.Shape(p.outline.map((q) => new THREE.Vector2(q[0], q[1])));
+      const geo = new THREE.ShapeGeometry(s).rotateX(Math.PI / 2).translate(0, Lv, 0);
+      const uv = geo.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 2, uv.getY(i) / 2);
+      put(g, [geo], M.setts, 'yard ground');
+      return;
+    }
+    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, Lv + 0.1, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, -0.1, 2)], M.concrete, 'yard ground');
+    const ds = doorsOf.get(p.id) || [];
+    const wallH = K('yard.wall_m'), gateW = K('yard.gate_m');
+    const bricks = [], fences = [];
+    for (const [ax, ay, bx2, by2] of [[b.x0, b.y0, b.x1, b.y0], [b.x0, b.y1, b.x1, b.y1], [b.x0, b.y0, b.x0, b.y1], [b.x1, b.y0, b.x1, b.y1]]) {
+      const vert = ax === bx2, key = [ax, ay, bx2, by2].join();
+      if (wallsDone.has(key)) continue;
+      wallsDone.add(key);
+      if (built.some((q) => (vert ? (q.bb.x0 === ax || q.bb.x1 === ax) && q.bb.y0 < by2 && q.bb.y1 > ay : (q.bb.y0 === ay || q.bb.y1 === ay) && q.bb.x0 < bx2 && q.bb.x1 > ax))) continue;
+      const vault = MAP.vault_places.find((v) => (vert ? Math.abs(v.x - ax) < 0.1 && v.y > ay && v.y < by2 : Math.abs(v.y - ay) < 0.1 && v.x > ax && v.x < bx2));
+      const len = vert ? by2 - ay : bx2 - ax, gaps = ds.filter((q) => (vert ? Math.abs(q.x - ax) < 0.1 : Math.abs(q.y - ay) < 0.1)).map((q) => (vert ? q.y - ay : q.x - ax)).sort((a, c) => a - c);
+      let s = 0;
+      for (const c of [...gaps.map((m) => [m - gateW / 2, m + gateW / 2]), [len, len]]) {
+        if (c[0] - s > 0.05) {
+          const m = (s + c[0]) / 2, h = vault ? vault.height_m : wallH;
+          (vault ? fences : bricks).push(tbox(vert ? (vault ? 0.06 : 0.22) : c[0] - s, vert ? c[0] - s : vault ? 0.06 : 0.22, h, vert ? ax : ax + m, vert ? ay + m : ay, Lv));
+        }
+        s = c[1];
+      }
+    }
+    put(g, bricks, M.brick.soot, 'yard walls');
+    put(g, fences, M.planks, 'yard fence');
+    for (const q of ds) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, K('yard.wall_m') - 0.1);
+    for (const room of ROOMS.rooms.filter((q) => q.plot === p.id && Array.isArray(q.outline))) {
+      if (room.height_m > 0) {
+        const rb = bb(room);
+        put(g, [tbox(rb.x1 - rb.x0, rb.y1 - rb.y0, room.height_m, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv)], M.brick.soot, 'outhouse ' + room.id);
+      } else furnish(g, room, Lv, true);
+    }
+  }
+  function landing(p) {
+    const g = new THREE.Group();
+    g.name = p.id;
+    g.userData.ledgerPlace = p.id;
+    root.add(g);
+    mapTown.places.set(p.id, g);
+    const b = p.bb, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, 0.3, cx, cy, -0.3, 2)], M.planks, 'landing deck');
+    const iron = [], piles = [];
+    for (let x = b.x0 + 1; x <= b.x1 - 1 + 0.01; x += 4) for (let y = b.y0 + 1; y <= b.y1 - 1 + 0.01; y += 4.5) piles.push(cyl(0.22, 0.26, drop + 2, x, y, -drop - 2.3, 8));
+    put(g, piles, M.wood, 'piles');
+    const rail = (ax, ay, bx2, by2) => {
+      const len = Math.hypot(bx2 - ax, by2 - ay), k = Math.max(1, Math.round(len / 2));
+      for (let i = 0; i <= k; i++) iron.push(box(0.07, 0.07, 1.1, ax + ((bx2 - ax) * i) / k, ay + ((by2 - ay) * i) / k, 0));
+      for (const z of [0.55, 1.05]) iron.push(box(Math.abs(bx2 - ax) + 0.05, Math.abs(by2 - ay) + 0.05, 0.05, (ax + bx2) / 2, (ay + by2) / 2, z));
+    };
+    const gap = K('landing.gangway_m') / 2;
+    rail(b.x0 + 0.1, b.y0 + 0.1, b.x0 + 0.1, b.y1 - 0.1);
+    rail(b.x1 - 0.1, b.y0 + 0.1, b.x1 - 0.1, b.y1 - 0.1);
+    rail(b.x0 + 0.1, b.y0 + 0.1, cx - gap, b.y0 + 0.1);
+    rail(cx + gap, b.y0 + 0.1, b.x1 - 0.1, b.y0 + 0.1);
+    put(g, iron, M.iron, 'landing rails');
+    // the gangway down to the boat's berth at the seaward end
+    put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway');
+    for (const q of doorsOf.get(p.id) || []) {
+      const n = bearing(q.facing || 0);
+      const m = new THREE.Mesh(mergeGeometries([box(n[0] ? 0.06 : 1.4, n[0] ? 1.4 : 0.06, 1.15, n[0] ? 0 : -1.5 - 0.7 * 0, n[0] ? -1.5 : 0, 0).translate(n[0] ? 0 : -0.75, 0, n[0] ? -0.75 : 0), box(n[0] ? 0.06 : 1.4, n[0] ? 1.4 : 0.06, 1.15, 0, 0, 0).translate(n[0] ? 0 : 2.25, 0, n[0] ? 2.25 : 0), box(0.14, 0.14, 1.4, n[0] ? 0 : -1.55, n[0] ? -1.55 : 0, 0), box(0.14, 0.14, 1.4, n[0] ? 0 : 1.55, n[0] ? 1.55 : 0, 0)], false), M.iron);
+      m.position.set(q.x, 0.02, q.y);
+      m.name = 'door ' + q.id;
+      m.userData.ledgerDoor = q.id;
+      g.add(m);
+      mapTown.doors.set(q.id, m);
+    }
+  }
+  function shelter(p) {
+    const g = new THREE.Group();
+    g.name = p.id;
+    g.userData.ledgerPlace = p.id;
+    root.add(g);
+    mapTown.places.set(p.id, g);
+    const b = p.bb, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, w = b.x1 - b.x0, d = b.y1 - b.y0, h = K('shelter.height_m');
+    const open = cy < 0 ? 1 : -1; // open toward the road it serves
+    put(g, [box(w + 0.3, d + 0.3, 0.1, cx, cy, h)], paint('#2f3a33'), 'shelter roof');
+    const posts = [], panels = [], panes = [];
+    for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]]) posts.push(box(0.1, 0.1, h, x, y, 0));
+    const by = open > 0 ? b.y0 : b.y1;
+    panels.push(box(w, 0.05, 0.9, cx, by, 0), box(0.05, d, 0.9, b.x0, cy, 0), box(0.05, d, 0.9, b.x1, cy, 0), box(w - 0.4, 0.4, 0.06, cx, by + open * 0.3, 0.45));
+    panes.push(box(w, 0.02, h - 1.0, cx, by, 0.95), box(0.02, d, h - 1.0, b.x0, cy, 0.95), box(0.02, d, h - 1.0, b.x1, cy, 0.95));
+    put(g, posts, M.iron, 'shelter posts');
+    put(g, panels, paint('#2f3a33'), 'shelter panels');
+    put(g, panes, M.glass, 'shelter glass');
+  }
+  for (const p of plots) {
+    if (p.building && p.use === 'shelter') shelter(p);
+    else if (p.building && isRect(p, p.bb)) building(p);
+    else if (p.building) {
+      // a plot off the square: its carcass alone, walls on its own outline (its front waits for the kit's turn)
+      const g = new THREE.Group();
+      g.name = p.id;
+      root.add(g);
+      const s = new THREE.Shape(p.outline.map((q) => new THREE.Vector2(q[0], q[1])));
+      const h = K('terrace.storey_m') * (p.storeys || 1) + 3.7;
+      put(g, [new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, h - 0.1, 0)], L({ map: M.brick.soot.map, side: THREE.DoubleSide }), 'carcass');
+      for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, levelOf(p, q.y) + 0.02 + 3.0, { kind: 'panel', col: pickBy(DOORS, q.id, 'd') }, doorW, doorH);
+    } else if (p.use === 'landing') landing(p);
+    else yard(p);
+  }
+
+  // ---------- the ranks (4.2.1; canon: a rank outside) ----------
+  for (const rk of MAP.cab_ranks) {
+    const [[ax, ay], [bx2, by2]] = rk.pts;
+    if (!inZone(ax, ay)) continue;
+    const half = K('rank.width_m') / 2, len = Math.hypot(bx2 - ax, by2 - ay), dx = (bx2 - ax) / len, dy = (by2 - ay) / len;
+    const nu = Math.max(2, Math.round(len)), nv = 10, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= nu; i++)
+      for (let j = 0; j <= nv; j++) {
+        const x = ax + dx * len * (i / nu) - dy * half * (2 * (j / nv) - 1), y = ay + dy * len * (i / nu) + dx * half * (2 * (j / nv) - 1);
+        pos.push([x, y, surface(x, y) + 0.015]);
+        uv.push([i / nu, j / nv]);
+      }
+    for (let i = 0; i < nu; i++)
+      for (let j = 0; j < nv; j++) {
+        const a = i * (nv + 1) + j, c = a + nv + 1;
+        idx.push(a, a + 1, c, a + 1, c + 1, c);
+      }
+    const m = put(root, [shape(pos, uv, idx)], L({ map: rankTex('TAXIS'), transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), rk.id);
+    m.userData.ledgerPlace = rk.id;
+    mapTown.places.set(rk.id, m);
+  }
+
+  // ---------- the street's things, each where the map puts it ----------
+  const things = new Map();
+  const add = (col, geo) => (things.get(col) || things.set(col, []).get(col)).push(geo);
+  const toward = (x, y, id) => {
+    const r = road(id);
+    if (!r) return [0, -1];
+    const d0 = distTo(r, x, y), ex = distTo(r, x + 0.5, y) - d0, ey = distTo(r, x, y + 0.5) - d0;
+    return Math.abs(ex) > Math.abs(ey) ? [-Math.sign(ex), 0] : [0, -Math.sign(ey)];
+  };
+  for (const c of MAP.lamp_columns) {
+    if (!inZone(c.x, c.y)) continue;
+    const z = surface(c.x, c.y), h = c.height_m, t = toward(c.x, c.y, c.road);
+    add('#8f8d84', cyl(0.07, 0.11, h, c.x, c.y, z, 8));
+    add('#8f8d84', box(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
+    add('#3a3d3b', box(t[0] ? 0.62 : 0.2, t[0] ? 0.2 : 0.62, 0.16, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.12));
+    add('#d9b36a', box(t[0] ? 0.5 : 0.14, t[0] ? 0.14 : 0.5, 0.05, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.17));
+  }
+  for (const q of MAP.bollards) {
+    if (!inZone(q.x, q.y)) continue;
+    add('#1b1d1e', cyl(0.15, 0.2, 0.5, q.x, q.y, 0.05, 10));
+    add('#1b1d1e', cyl(0.24, 0.15, 0.14, q.x, q.y, 0.55, 10));
+  }
+  for (const q of MAP.quay_ladders) {
+    if (!inZone(q.x, q.y)) continue;
+    for (const s of [-0.22, 0.22]) add('#1b1d1e', box(0.05, 0.05, drop + 1.1, q.x + s, q.y - 0.08, -drop));
+    for (let z = -drop + 0.3; z < 0.9; z += 0.3) add('#1b1d1e', box(0.44, 0.04, 0.04, q.x, q.y - 0.08, z));
+  }
+  for (const q of MAP.phone_boxes) {
+    if (!inZone(q.x, q.y)) continue;
+    const z = surface(q.x, q.y);
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('#8d9391', box(0.07, 0.07, 2.1, q.x + sx * 0.42, q.y + sy * 0.42, z));
+    add('#2a2d2c', box(0.98, 0.98, 0.16, q.x, q.y, z + 2.1));
+    add('#8d9391', box(0.9, 0.9, 0.08, q.x, q.y, z));
+    add('#33383a', box(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
+    put(root, [box(0.84, 0.84, 1.95, q.x, q.y, z + 0.1)], M.glass, 'kiosk glass ' + q.id);
+  }
+  for (const q of MAP.street_furniture) {
+    if (!inZone(q.x, q.y)) continue;
+    const z = surface(q.x, q.y);
+    if (q.kind === 'pillar_box') {
+      add('#8f1d18', cyl(0.24, 0.24, 1.35, q.x, q.y, z + 0.12, 14));
+      add('#17191a', cyl(0.27, 0.27, 0.12, q.x, q.y, z, 14));
+      add('#8f1d18', cyl(0.12, 0.28, 0.14, q.x, q.y, z + 1.47, 14));
+    } else if (q.kind === 'dustbin') {
+      add('#7f8684', cyl(0.24, 0.2, 0.7, q.x, q.y, z, 12));
+      add('#6f7674', cyl(0.26, 0.26, 0.05, q.x, q.y, z + 0.7, 12));
+    } else if (q.kind === 'bus_stop') {
+      add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
+      add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
+    } else if (q.kind === 'bench') {
+      add('#3f3526', box(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
+      add('#3f3526', box(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));
+      for (const s of [-0.7, 0.7]) add('#1b1d1e', box(0.06, 0.4, 0.42, q.x + s, q.y, z));
+    }
+  }
+  for (const [col, list] of things) put(root, list, paint(col), 'street things ' + col);
+  for (const q of MAP.name_plates) {
+    if (!inZone(q.x, q.y)) continue;
+    const t = toward(q.x, q.y, q.road);
+    put(root, [quad(1.1, 0.24, q.x + t[0] * 0.03, q.y + t[1] * 0.03, surface(q.x, q.y) + 2.5, t[0], t[1])], L({ map: textTex([q.text], { bg: '#e9e6da', fg: '#17191a', w: 256, h: 56, font: 'serif' }) }), 'plate ' + q.id);
+  }
+  return root;
+}
