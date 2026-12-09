@@ -2146,7 +2146,21 @@
    }
   ],
   "week_from": "2026-12-07T13:00:00+01:00",
-  "week_dollars": 1.0076
+  "week_dollars": 1.0076,
+  "skip_steps": [
+   "C5",
+   "C6",
+   "C7",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B8",
+   "B8b",
+   "B8c"
+  ],
+  "skip_why": "his 9 Dec 14:00: look and feel steps go to Fable at maximum (tests cannot judge look or feel); a blind three-way comparison (Fable, Opus, Flash) on C5 and B1 decides the rest"
  },
  "trial": {
   "verdict": "opus enough",

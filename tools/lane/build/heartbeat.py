@@ -474,6 +474,8 @@ def flash_choice(state, step_id, now):
         return None, "", False
     if entry.get("status") == "green" or "trial" in planned_builder(entry):
         return None, "", False
+    if entry.get("id") in (fb.get("skip_steps") or []):  # his 9 Dec 14:00: look and feel steps on Fable at maximum, not Flash
+        return None, "", False
     attempt = int(entry.get("attempts") or 1)
     ab = entry.get("attempt_builder") or {}
     started = ab.get("builder") if ab.get("attempt") == attempt else None
@@ -1058,6 +1060,7 @@ def flash_selftest():
     b = choose_builder(S({"A4a": {"attempt_builder": {"attempt": 1, "builder": "flash"}}}, unclean_stops=[ustop]), "A4a", [{"at": t("2026-12-09T07:50:00+01:00"), "percent": 40}], now)
     out.append(("flash planted: an unclean Flash build is not Fable time (PF stays 40)", b["PF"] == 40.0, str(b)))
     # REVIEW-LANDING-1 findings 2 and 3: unavailable Flash set aside for the week; unpriced Flash runs counted
+    case("flash: a step in the flash block's skip_steps (a look or feel step) keeps its Claude builder", S(flash=FB(skip_steps=["A4a"])), "A4a", "fable")
     na = {"run": "hb-na", "role": "build", "step": "A4a", "start": "2026-12-09T07:00:00+01:00", "end": "2026-12-09T07:05:00+01:00", "did": "Flash builder not available: HTTP 402"}
     case("flash planted: one 'Flash builder not available' this week sets Flash aside (Claude builds)", S(sessions=[na]), "A4a", "fable", "not available")
     case("flash: the advisor's available_again after it brings Flash back", S(sessions=[na], flash=FB(available_again="2026-12-09T08:00:00+01:00")), "A4a", "flash")

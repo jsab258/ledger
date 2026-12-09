@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 GUARDED = [("week_ceiling",), ("flash", "cap_dollars"), ("flash", "cap_words"), ("flash", "cap_source"),
-           ("flash", "cap_week_from"), ("flash", "available_again"), ("flash", "from_step")]
+           ("flash", "cap_week_from"), ("flash", "available_again"), ("flash", "from_step"), ("flash", "skip_steps")]
 
 
 def pick(d, path):
