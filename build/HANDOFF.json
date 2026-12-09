@@ -1,27 +1,214 @@
 {
- "kind": "failure note",
+ "kind": "slice",
  "step": "A6",
- "attempt": 1,
- "run": "hb-20261209-1946-verify",
- "model": "Claude Opus 5.5",
- "written": "2026-12-09T20:30+01:00",
- "check": "3 the second route, and 7 code homes for its rows",
- "seed": 20261207,
- "game_time": "the first world reading after Continue (reading 1 of 60), S01's core after the walk to Mickey's door; caught in detail at character 1,053: terry's y",
- "faults": [],
- "console_errors": [],
- "invariant": null,
- "last_screen": "CONTINUE: MONDAY (the title's focused item before Continue); the run then reached control at step 44 and read 60 records, faults 0, page errors 0",
- "screenshot": null,
- "failing_oracles": [
+ "attempt": 2,
+ "slice": 1,
+ "run": "hb-20261209-2046-build",
+ "model": "Claude Fable 5.2",
+ "written": "2026-12-09T21:44+01:00",
+ "status": "paused",
+ "what_changed": [
+  "The failure's cause is found and mended. It was not the save: the door's places() and road() cues read the camera's matrix as last drawn, and on the stepped clock frames are drawn by the machine's clock, so the frozen S01 walk took 8,950 steps on a quiet machine and 8,960 on a busy one (seed 20261207, route R). O2's two runs then stood on different walks (Frank 0.11 m apart; terry, out of sight at three times pace, 0.72 m). The cues now bring the matrix up to date themselves; the walk is 8,910 steps every time (B-090).",
+  "Enter on 'Save and quit to the title' was taken twice: the title's own key handler pressed its first item on the same press, so a new game began behind the title and would have written over the saved week once its ferry came in. The title now leaves alone the press that brought it up (B-091).",
+  "Under the pause menu and its paper pages the page's timers and the camera's step now stand still, so a week saved from the pause menu is the week as it stood at the pause (the saved view's idle count had been the pause's length further on) (B-092).",
+  "AX-07 and 6.4: three rotating autosaves and eight slots of the player's own, each in a key of its own, written whole and read back before the index names it; Save game and Load game screens by keys alone, each slot with its picture, game day and hour, place and rung in words; a question, No in hand, before a save is replaced, deleted or loaded over play; New game never writes into a slot (B-094, B-095, B-097).",
+  "7.8: an autosave after each deed, consequence and job step (a mark over the deeds made, the Ledger's lines, the job's step and the money moved), made once 8 s of play have passed since the last autosave, never in a fight, beside the 75 s timer. The first save's line is true when shown (B-093).",
+  "D35: on a later New game the ferry shot runs in 5 s in place of 20; the first New game is unchanged (B-096).",
+  "Not built this slice: AX-04's five sliders and three switches, and AX-09's read-menus-aloud switch."
+ ],
+ "files_touched": [
+  "src/main.js",
+  "src/player.js",
+  "src/saving.js",
+  "src/save_screen.js",
+  "src/design_notes.js",
+  "src/index.html",
+  "data/tune.json",
+  "test/builder/a6_continue_probe.mjs",
+  "test/builder/a6_saves_check.mjs",
+  "build/DECISIONS.md",
+  "build/PROGRESS.md",
+  "build/HANDOFF.json"
+ ],
+ "failing_oracles": [],
+ "open_items": {
+  "not_designed": [
+   "AX-04 is not built: the settings page still has one volume and the old music level. Its five sliders (master, voices, effects, the street, music), mono, voices clear (+6 dB) and loud noise softening need buses of their own in src/audio.js (voices now share the world bus with effects; reverb sends pass the bus gains by).",
+   "AX-09 is not built: no read-menus-aloud switch, no offer on the first menu, no speech of the focused item and its value.",
+   "AX-07's test of 100 saves cut at random points is not run: the page cannot be killed mid-write through the door, and the browser's storage sets a key whole or not at all. The write order is built for it (B-094); a harness that kills the browser during saves is the verifier's or a later step's.",
+   "An earlier game's autosaves: a new game's third autosave takes the last of them (B-095). A player will expect to find the old game on the Load screen for good unless told; the title's question says it, a rule on how many games' autosaves to keep is not designed.",
+   "A player will want to name a slot, see more than eight, or sort them: none is designed. Autosaves show no picture (B-094).",
+   "The save screens cannot be driven through the door yet: the paper panel is not marked data-door, so screen() does not report its words. The builder's check reads the page instead; a play driver in test/drivers/ needs that mark and a regression run over every oracle that reads panels.",
+   "The Ledger still runs the page's timers and the camera's idle count while it is open (B-092 holds only the paper pages); nothing is saved from inside the Ledger, so no save is wrong by it.",
+   "TP-06.5: with eleven saves kept a browser holds about 0.8 million characters on day one; at 8.11.3's 200,000 a save it would be 2.6 million, near a browser's allowance. Not soaked to week 7."
+  ],
+  "cannots": [
+   {
+    "what": "An autosave cannot carry a picture without drawing a frame inside a logic step.",
+    "workaround_tried": "Only the player's own slots carry one, drawn at the moment of saving from the pause menu, where the step's budget is not spent (B-094)."
+   },
+   {
+    "what": "A browser has no files to write and rename.",
+    "workaround_tried": "A key of its own for every save, written whole, read back, and only then named in the index; a slot's save goes through a spare key first (B-094)."
+   },
+   {
+    "what": "The failure could not be made to show on a quiet machine: the same command passed here once before any change.",
+    "workaround_tried": "Three browsers at once made the walk vary within ten runs; the probe (test/builder/a6_continue_probe.mjs) then showed the walk's steps and every saved field side by side (B-090)."
+   },
+   {
+    "what": "A continued week does not say the first-save line: nothing saved marks that the line was ever said (carried from slice 1, B-089).",
+    "workaround_tried": "The line is said at a new game's first save only, the path A6-O3 tests."
+   }
+  ],
+  "number_sources": [
+   {
+    "row": "data/tune.json tech.deed_save_gap_real_s 8 s",
+    "source": "builder's first value (7.8; longer than the first-save notice's 6 s)"
+   },
+   {
+    "row": "data/tune.json tech.short_opening_real_s 5 s",
+    "source": "builder's first value (D35)"
+   },
+   {
+    "row": "data/tune.json tech.save_picture_width_px 192 and tech.save_picture_quality 0.6",
+    "source": "builder's first values (AX-07; data/ui-text.json save_slots.picture, under 40 KB)"
+   },
+   {
+    "row": "data/tune.json date.week_starts_year 1990, date.week_starts_month 10, date.week_starts_day 15",
+    "source": "data/ui-text.json save_slots.game_date_example (Mon 15 Oct) and canon (1990)"
+   },
+   {
+    "row": "eight slots and three autosaves",
+    "source": "data/ui-text.json save_slots.manual_slots and autosave_slots (6.4, AX-07)"
+   },
+   {
+    "row": "the 75 s autosave timer",
+    "source": "8.11.3 (unchanged; the literal in src/main.js stands as before this step)"
+   }
+  ],
+  "proxies": [
+   "The save screens were checked by reading the page's focus, words and storage from a builder's test, not through the door's screen(), since the paper panel is not marked for the door.",
+   "AX-07's cut-write standard is stood in for by the write order and a read-back, not by 100 killed writes.",
+   "A slot's picture was checked as a small JPEG in the index (about 1,200 characters under the software renderer), not looked at."
+  ],
+  "player_moments": [
+   "After Quit to the title the player may press Enter again at once: it now takes Continue, the title's first item, as he would expect.",
+   "On the Save game page the focus opens on Back, below eight slots: one press up or down reaches a slot, but a player may expect Slot 1 in hand.",
+   "A save's place reads as the street plate writes it, in capitals (THE QUAY), beside words in ordinary case.",
+   "With the pause menu open a subtitle now waits; it is still on the page when he resumes."
+  ]
+ },
+ "owed_art": [
   {
-   "oracle": "A6-O2 under route R (check 3)",
-   "last_error": "seed 20261207, route R by pick (mark 1499, replay 600, applied): the continued run's world record differs from the unbroken run's at character 3,823 (3,824 once), in the first reading after Continue. Three of three runs of node test/oracles/A6/run.mjs DIST --route pick failed so (19:55, 20:06 and 20:10, two with --only O2), then the same command passed at 20:20; single-seed runs and copies of the runner passed eight times. On stage-1-build's head (build 68db394671b9) the same command passed every time it ran (twice at the opening, once today with --only O2, three single-seed runs). The A6 build (308ba44864b4) therefore carries a load whose result is not fixed by the save alone: something the continued page reads at Continue (wall-clock time, a real-second timer, page load order or the new content, districts or seed fields) changes the first minute's world. O2 passed twice with the same record without the route (check 2 clean), so look at what route R's in-page save and restore at step 1,499 leaves behind that the quit-to-title save then carries, and at anything in the new save path that is not on the stepped clock. Caught once more at 20:33 in a copy of the runner (first difference at character 1,053): every person the same but terry, walking on the street, whose y reads -50.297 in the unbroken run and -49.577 in the continued one, 0.72 m further on at the first reading after Continue, about half a second of his walk; so a walking person's place or progress is not carried exactly by the quit-to-title save and Continue in some runs."
+   "what": "Photographed brick (Flemish bond), slate, sett, flagstone and timber for the building kit",
+   "why": "5.3.1: photographs win on shape and material. The ready-made start holds only the prototype's five ground and wall pictures, so the kit's surfaces are drawn in code by the game's own texture makers (carried from A4a)."
   },
   {
-   "oracle": "check 7, code homes",
-   "last_error": "A6's Builds line lists twelve rows; six have no code home in this build, by the hand-off's own list: AX-07 (eight manual slots with a picture, day, hour and place; three rotating autosaves; write new then swap, so a cut save always leaves a good one; quitting saves is built), AX-09 (the 'read menus aloud' switch, off by default and offered on the first menu, speaking the focused item and its value), AX-04 (five sliders master, voices, effects, the street, music; mono; voices clear; loud noise softening; each changing only its own bus), D35 (a short opening on later new games), 6.4 (the save and load screens of Title, pause, settings, save and load, credits) and 7.8 (an autosave after every deed, consequence and job step, beside the 75 s timer). The oracles' README leaves these out of O1 to O5 because A6's Finish line does not name them, but 4.5 point 7 asks that every row the step builds has a code home, and nothing later builds them (COVERAGE-1.csv: built_in_step A6 for all twelve). The first-save line also now tells the player 'The game saves itself after every deed.', which is untrue until 7.8's per-deed save is wired."
+   "what": "The Hook sheet's measured colours for brick, stone and paint",
+   "why": "5.3.1 and R7: measured values and the Hook sheet win on colour. The sheet is not in this copy; colours are first values in the drawing code (carried from A4a)."
+  },
+  {
+   "what": "Marcellus SC for the street name plates",
+   "why": "map.json name_plates ask for it (4.1.3, his ruling of 30 Sep); the page loads no such face, so the plates use its serif (carried from A4a)."
+  },
+  {
+   "what": "The ferry and its gangway at the map's landing",
+   "why": "S01 opens with the boat docking and Frank on the gangway; the drawing has no boat at the map's landing yet (carried from A4a)."
+  },
+  {
+   "what": "Sheila's face and talking mouth for the browser's light form",
+   "why": "5.2.4 and 5.2.9: her face must not be broken when she talks; the browser draws the low-poly figure and shows the subtitle, and the voice-driven face is the Unreal form. No face art is in this copy, and none may be fetched (carried from A5)."
   }
  ],
- "next_action": "Attempt 2 on stage-1-wip/A6 (brought up to date with stage-1-build by this note's merge). First find and remove what makes S01's core continued under route R differ from the unbroken run on seed 20261207 (node test/oracles/A6/run.mjs DIST --route pick, run several times; it must pass every time, as it does on the head). Then give the six unhomed rows their smallest playable forms, each system file opening with its row ids: 7.8 an autosave after each deed, consequence and job step; AX-07 eight manual slots with picture, day, hour and place on a save and load screen (6.4), three rotating autosaves, write to a new key then swap, a confirm before overwrite or delete, New game never overwriting a slot; AX-04 the five sliders and three switches on their own buses; AX-09 the read-menus-aloud switch through the browser's speech voice; D35 a shorter ferry opening on any New game after the first. Keep O1 to O5 passing on both seeds. Data rows for every new number, decision lines for every silent choice."
+ "decision_lines": [
+  "B-090",
+  "B-091",
+  "B-092",
+  "B-093",
+  "B-094",
+  "B-095",
+  "B-096",
+  "B-097"
+ ],
+ "minutes": 58,
+ "faults": [],
+ "working_note": {
+  "built": [
+   "Attempt 2 slice 1. The flaky O2 was the walk, not the save: the door's places() and road() cues read the camera matrix as last drawn. src/main.js viewNow() now updates it in the cue (B-090). Walk: 8,910 steps, every run.",
+   "One press, one choice at Quit to the title: src/player.js sets ui.keyNow; src/main.js toTitle() keeps titleKey and the title's key handler skips that press (B-091).",
+   "src/main.js heldUnderPaper(): in play, under a paper panel, tickTimers and stepCamera are skipped (B-092).",
+   "src/saving.js: rotate() (auto.1 to 3 and the index), saveToSlot, deleteSlot, listSaves, savedText, SAVES (count, facts), local() falling back to the newest readable autosave or slot (B-094).",
+   "src/save_screen.js: savesHTML, confirmHTML, gameDate, realTime, rungWords, from data/ui-text.json. src/main.js: openSaves, savePick, saveAsk, saveYes, saveInto, pictureNow, loadSaved, placeNow; hooks saves, savepick, savedel, saveyes, saveno (B-097).",
+   "7.8: src/main.js deedMark(), deedSeen, deedDue and DEED_SAVE_GAP_S in logic(); timers.deed saved and restored (B-093).",
+   "D35: src/main.js laterNewGame() and SHOT.len (B-096).",
+   "Not built: AX-04 and AX-09."
+  ],
+  "next": [
+   "AX-04 in src/audio.js: a voices bus (voice() now uses the world bus), an effects gain over sfxBus and the world effects, a street gain after amb, music as it is, master; reverb sends scaled by their bus so a slider at 0 is silent.",
+   "AX-04 switches: mono by master.channelCount 1; voices clear as +6 dB on the voices bus; loud softening scaling any sound louder than a door slam. Settings rows and words from data/ui-text.json accessibility.options (ax.vol_*, ax.mono, ax.voices_clear, ax.loud_softening).",
+   "AX-09: settings key readMenus (off), a focusin listener speaking the focused item and its value through speechSynthesis, the offer menu.first.narration on the first title (put it last so the title's first item stays New game or Continue).",
+   "Mark the paper panel for the door (data-door panel and title), rerun every oracle that reads panels, then write test/drivers/A6 save and load drivers.",
+   "Then hand to the verifier: node test/oracles/A6/run.mjs DIST --route pick several times, the probe, the saves check, and the regressions named in tests_ran.",
+   "If the verifier wants the 100 cut writes: a builder's test that throws inside localStorage.setItem at random points and checks Continue loads one of the last two good saves."
+  ],
+  "files": [
+   "src/main.js: viewNow, heldUnderPaper, titleKey, the save screens' acts, deedMark, laterNewGame",
+   "src/saving.js: the rotating autosaves, the slots, the index, local()",
+   "src/save_screen.js: the Save game and Load game pages and their words",
+   "src/player.js: ui.keyNow in the key listener",
+   "src/design_notes.js: pauseHTML has Save game and Load game",
+   "src/index.html: the save rows' styles",
+   "data/tune.json: seven new rows (deed gap, short opening, picture, the week's date); 503 KB of 512",
+   "test/builder/a6_continue_probe.mjs: walk steps and every saved field, unbroken against continued",
+   "test/builder/a6_saves_check.mjs: 19 checks of the screens, rotation, quit, D35",
+   "build/DECISIONS.md: B-090 to B-097"
+  ],
+  "tests_ran": [
+   {
+    "test": "node test/oracles/A6/run.mjs DIST --route pick (build 979f06845992, both seeds)",
+    "result": "O1 to O5 pass: v4 converts (control at step 44, 0 m, next save v5 at 940.0), v3 refused; saves at seconds 0, 8, 83, 158; notice seconds 0 to 5, once; Resume in hand, resumed at step 1; save v5, content 289, districts 7, seed, 75,593 and 75,813 chars; faults 0."
+   },
+   {
+    "test": "node test/oracles/A6/run.mjs DIST --route pick --only O2, PASSES more",
+    "result": "O2 pass each time with the same records: 245,709 (seed 1990, route P) and 245,696 (seed 20261207, route R, mark 1499), unbroken equal to continued, control at step 44, page errors 0."
+   },
+   {
+    "test": "node test/builder/a6_continue_probe.mjs DIST --seed 20261207 --route R (before the mend, build 308ba44864b4, three browsers at once)",
+    "result": "walk 8,950 steps in most runs, 8,960 in two of ten; in those two the unbroken and continued weeks differ (t, Frank 0.11 m, terry 0.72 m). The stored save equals the save text at control in every run."
+   },
+   {
+    "test": "node test/builder/a6_continue_probe.mjs DIST --seed 20261207 --route R --runs U,C (after the mend, nine runs, three browsers at once) and --runs U,V,C on build 979f06845992",
+    "result": "walk 8,910 steps in all 21 walks; every comparison equal: the stored save is the walk's end, Continue gives it back, and 600 steps on the continued week equals the unbroken one in every saved field."
+   },
+   {
+    "test": "node test/builder/a6_saves_check.mjs DIST",
+    "result": "pass, 19 of 19: eight empty slots; a slot's save whole with day, hour, place, rung and a JPEG picture; replace, delete and load ask first, No in hand; Back one level up; three autosaves rotate; Quit to the title leaves the title up; a later New game: 300 steps to control, the slot kept."
+   },
+   {
+    "test": "node test/builder/a6_cut_write_check.mjs DIST",
+    "result": "pass, 4 of 4: with the newest key cut in half Continue loads the newest autosave; with that cut too, the one before; with only the oldest autosave whole and no index, that one."
+   },
+   {
+    "test": "node test/oracles/A4/run.mjs DIST, and --route pick --only O2,O4",
+    "result": "A4-O1 to O4 pass (1,200 steps to control on the first New game; the walk reaches Mickey's door; input within 6 steps; the camera never inside), and O2 and O4 pass under the picked routes."
+   },
+   {
+    "test": "node test/oracles/A5/run.mjs DIST",
+    "result": "A5-O1 to O4 pass on both seeds."
+   },
+   {
+    "test": "node test/oracles/A1/run.mjs DIST --only O1,O4,O6,O9,O11,O7; o8-layers; A2 o1-dead-rules-zero; A4a O1,O2,O4",
+    "result": "A1-O1, O4, O6, O7, O9, O11 pass; A1-O8 pass (122 simulation files, none upward); A2-O1 pass (dead rules 0); A4a: see the progress line. A1-O2 (tick budget), O3 and O10 were not run this slice."
+   },
+   {
+    "test": "python3 test/oracles/A3/o1_spine.py; o2_numbers.py; o3_carried.py; o4_sweep.py",
+    "result": "all pass: validator 0 failures over 289 files, 0 of 9,631 records without src; numbers lint clean; 14 fares, 2,255 strings; 0 of 155 sweep rows unhomed."
+   },
+   {
+    "test": "node harness/numbers.mjs; node harness/dead_rules.mjs; node test/oracles/A1/o5-determinism-lint.mjs; node test/builder/a1_save_migration.mjs",
+    "result": "NUMBERS LINT 0 over the record in 118 files; DEAD RULES 0; DETERMINISM LINT 0 in 122 simulation files; migration test: all 23 cases hold."
+   }
+  ]
+ },
+ "next_action": "Next builder slice on stage-1-wip/A6 (attempt 2, slice 2): build the two rows still without a code home, AX-04 (five sliders and three switches, each on its own bus in src/audio.js, checked by the gains at 0 and 100) and AX-09 (the read-menus-aloud switch, off by default, offered on the first title menu, speaking the focused item and its value), with data rows and decision lines; mark the paper panel for the door and write the save and load play drivers in test/drivers/A6; then rerun node test/oracles/A6/run.mjs DIST --route pick several times with test/builder/a6_continue_probe.mjs, a6_saves_check.mjs and a6_cut_write_check.mjs, and A1-O2, O3 and O10, which this slice did not run, and hand to the verifier. O1 to O5 pass now on build 979f06845992; the step is paused only for those two rows."
 }
