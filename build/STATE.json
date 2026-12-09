@@ -298,11 +298,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 39.2,
    "need": 10,
    "builder": "fable",
    "red_commit": "c349ee82d1ba421850d18b9f97404c621a7d9ecb",
@@ -312,6 +312,11 @@
     "oracles": "test/oracles/A5/ (O1 to O4, one talk per seed judged four ways), run by node test/oracles/A5/run.mjs DIST [--route P|S|R|pick]",
     "mark": "first, Fable: checked, a capability the build has not made (E beside Sheila gives a paused, line-picking state with no talk panel, prompt or subtitle, and Escape does not leave it)",
     "note": "all four red on the head for want of the driver test/drivers/S01/to-sheila.mjs (its contract in the README); calibrated on both seeds with a scratch placement at Sheila: O1 red on prompt and panel, O2 on no panel, O3 on Escape leaving nothing, O4 on no subtitle; the reads checked on planted marked elements (all heard); S01's opening acts read as the greeting and Leave (README)"
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.01 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T14:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)"
    }
   },
   {
@@ -1802,6 +1807,39 @@
     "output": 6487
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1444-build",
+   "role": "build",
+   "step": "A5",
+   "start": "2026-12-09T14:44:50+01:00",
+   "end": "2026-12-09T15:31:00+01:00",
+   "minutes": 46.2,
+   "did": "A5 slice 1 on the Flash builder (14:47 to 15:26, exit 0, 205 turns): status oracle flagged. The builder reports A5's O1 to O4 passing on both seeds with its driver present, and with --route pick and S, and A4, A4a, A1, A2, A3 and the lints still green; it flags B-085: A5's README asks for a new driver at test/drivers/S01/to-sheila.mjs, but build/frozen-drivers.json freezes the folder test/drivers/S01/, so the driver is a guarded change. The checkpoint carries the driver; the read-only guard over the pushed branch records it as the one fault left (GUARDED test/drivers/S01/to-sheila.mjs: a frozen driver); commit guard clean; hand-off valid. For the verifier: rule on B-085 (freeze walk.mjs alone or exempt the new file), then check.",
+   "model": "Claude Opus 5.5",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.01 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T14:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)",
+   "checkpoint": "197ba5c62",
+   "builder_tokens": {
+    "fresh_input": 259404,
+    "cache_read": 41767936,
+    "cache_write": 0,
+    "output": 111834
+   },
+   "builder_ms": 2343723,
+   "builder_dollars": 0.2313,
+   "price_window": "off-peak",
+   "guard_faults": [
+    "GUARDED test/drivers/S01/to-sheila.mjs: a frozen driver (read-only guard, merge-base to origin/stage-1-wip/A5)"
+   ],
+   "session_tokens": {
+    "fresh_input": 90,
+    "cache_read": 3813737,
+    "cache_write": 80546,
+    "output": 14154
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2120,7 +2158,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T10:13+01:00",
+   "at": "2026-12-09T14:13+01:00",
    "percent": 50
   }
  },
@@ -2143,10 +2181,23 @@
      "output": 209983
     },
     "dollars": 1.0076
+   },
+   {
+    "run": "hb-20261209-1444-build",
+    "step": "A5",
+    "at": "2026-12-09T14:47:00+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 259404,
+     "cache_read": 41767936,
+     "cache_write": 0,
+     "output": 111834
+    },
+    "dollars": 0.2313
    }
   ],
   "week_from": "2026-12-07T13:00:00+01:00",
-  "week_dollars": 1.0076,
+  "week_dollars": 1.2389,
   "skip_steps": [
    "C5",
    "C6",
