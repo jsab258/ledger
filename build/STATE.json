@@ -287,7 +287,16 @@
     "merged_from": "stage-1-wip/A4 at 20686c80 brought up to date (827b356e), one merge commit",
     "carried": "old pre-A4 saves hold prototype coordinates with no converter; merged street things single meshes; A1 O2 town-step noise on this box; seven rows homed in untouched prototype code; A4a O3 judged half not judged in this regression"
    },
-   "green_commit": "4bc145c2bd6a8649a92827396db00bbc284a97a6"
+   "green_commit": "4bc145c2bd6a8649a92827396db00bbc284a97a6",
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 4",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The title page does not fit a 1280 by 720 window: the paragraph under Quit is cut by the bottom edge mid-sentence and the LEDGER plate meets the top edge. Its words carry no data-door marks, so the harness's machine screen passes it unseen (carried in harness_due since the keyframe piece). Rubric fail: interface legible and unclipped."
+    }
+   ]
   },
   {
    "id": "A5",
@@ -334,7 +343,16 @@
     "merged_from": "stage-1-wip/A5 at aa71c85d brought up to date (6e8783f6), one merge commit",
     "carried": "src/game/mapstand.js is a frame bridge to remove when the people move into the map's frame; the position guard does not see the stand-in move into a map room; Sheila's walk-round and Pauline's scene not staged on the map (C2); no voice files yet, subtitle alone; seven rows homed in prototype code not named in its opening line; A4a O3 judged half not judged in this regression"
    },
-   "green_commit": "fc8b6909c36deb64dfaee37ad955c71f477f768c"
+   "green_commit": "fc8b6909c36deb64dfaee37ad955c71f477f768c",
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 4",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The talk with Sheila does not show Sheila. In every office and talk frame of talk-H-20261207 (frames 3 to 6) and walk-N-1990 frame 6 the harness reads one head, Frank's back, while the prompt and the panel name her; by the monitor channel Frank stops 2.41 m from her where 5.2.4 asks about 1.5 m with both facing. While the talk is open the use prompt and her earlier bark subtitle stay drawn above the panel, and the free-text field's hint is cut to 'Say something in your'. Rubric fails: action matching state and interface unclipped."
+    }
+   ]
   },
   {
    "id": "A6",
@@ -2080,6 +2098,23 @@
     "output": 48374
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261210-0044-review",
+   "role": "review",
+   "step": "review-4",
+   "start": "2026-12-10T00:44:00+01:00",
+   "end": "2026-12-10T00:57:22+01:00",
+   "minutes": 13.4,
+   "did": "review 4: S01's walk, first talk and core played off their own routes (N, H, S) from the ready-made start on build 57f40ab2b0b3, 20 keyframes judged (rubric check: 0 problems, 15 fails, all placed), five code pieces read (all real); two findings, against A5 (Sheila never on screen in the talk) and A4 (the title page cut by the frame); night owed to C7 and a stale keyframe capture noted for a verifier",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 171,
+    "cache_read": 11711202,
+    "cache_write": 172581,
+    "output": 47384
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2138,6 +2173,33 @@
    "code": "src/render/core.js, src/render/effects.js, src/render/sync.js, src/main.js, src/game/spine.js real (all A4a)",
    "findings": [],
    "record": "build/REVIEWS/review-3.json"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-10T00:56:54+01:00",
+   "by": "hb-20261210-0044-review",
+   "at_builder_minutes": 858.1,
+   "played": "S01's walk at night (route N, seed 1990), S01's first talk an hour later (route H, seed 20261207), S01's core after a save and restore mid-walk (route S, seed 1990); 20 keyframes judged",
+   "code": "src/saving.js, src/main.js (A4 to A6 additions), src/save_screen.js, src/game/mapwalk.js (A4 to A6 additions), src/ax_options.js: all real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "rubric",
+     "rows": "5.2.4 6.7 6.1.2",
+     "what": "The talk with Sheila does not show Sheila. In every office and talk frame of talk-H-20261207 (frames 3 to 6) and walk-N-1990 frame 6 the harness reads one head, Frank's back, while the prompt and the panel name her; by the monitor channel Frank stops 2.41 m from her where 5.2.4 asks about 1.5 m with both facing. While the talk is open the use prompt and her earlier bark subtitle stay drawn above the panel, and the free-text field's hint is cut to 'Say something in your'. Rubric fails: action matching state and interface unclipped.",
+     "review": "build/REVIEWS/review-4.json"
+    },
+    {
+     "n": 2,
+     "step": "A4",
+     "kind": "rubric",
+     "rows": "1.1.1 6.1.1",
+     "what": "The title page does not fit a 1280 by 720 window: the paragraph under Quit is cut by the bottom edge mid-sentence and the LEDGER plate meets the top edge. Its words carry no data-door marks, so the harness's machine screen passes it unseen (carried in harness_due since the keyframe piece). Rubric fail: interface legible and unclipped.",
+     "review": "build/REVIEWS/review-4.json"
+    }
+   ],
+   "record": "build/REVIEWS/review-4.json"
   }
  ],
  "failure_events": [
@@ -2160,6 +2222,10 @@
   {
    "at": "2026-12-09T20:27:00+01:00",
    "what": "A6 attempt 1 failed verification: check 3 (O2 under route R not stable on seed 20261207, stable on the head) and check 7 (AX-07, AX-09, AX-04, D35, 6.4 save and load screens, 7.8 per-deed autosave without a code home)"
+  },
+  {
+   "at": "2026-12-10T00:56:54+01:00",
+   "what": "review 4: two findings, one against A5 (Sheila never on screen in the talk, 2.41 m off where 5.2.4 asks about 1.5 m; stale prompt and bark over the talk panel; the field hint cut) and one against A4 (the title page cut by the 1280 by 720 frame, its words unmarked for the machine screen)"
   }
  ],
  "progress": [
