@@ -250,13 +250,21 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 11,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "6a008be074f50d1dc26a8606696d6e4ff0f89c5a",
+   "opened": {
+    "at": "2026-12-09T08:07:00+01:00",
+    "by": "hb-20261209-0744-verify",
+    "oracles": "test/oracles/A4/ (O1 to O4), run by node test/oracles/A4/run.mjs DIST [--route P|R|pick]",
+    "mark": "first, Fable: checked, a capability the build has not made (control comes at the prototype's place, not on the landing)",
+    "note": "O1 red (control 20.0 s, at x -55, y 73.5, off the landing), O2 and O4 red (no driver test/drivers/S01/walk.mjs; its contract in the README), O3 passes and is kept as a regression guard; harness/reads gained camera() and boxes(); O4's body test and O2's wall test uncalibrated on the head (frames differ), checked against their sources at the first verification"
+   }
   },
   {
    "id": "A5",
@@ -1638,6 +1646,18 @@
    "model": "Claude Opus 5.5",
    "session_tokens": "not reported",
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-0744-verify",
+   "role": "verify",
+   "step": "A4",
+   "start": "2026-12-09T07:44:00+01:00",
+   "end": "2026-12-09T08:09:00+01:00",
+   "minutes": 25,
+   "did": "harness piece: the perturbations for second routes (P, S, R; H and N due before C5), caught on two planted faults and clean on both seeds (9 harness minutes); then A4 opened: tests red at 6a008be0",
+   "model": "Claude Opus 5.5",
+   "session_tokens": "not reported",
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -1906,14 +1926,7 @@
    "why": "the builder's flags B-070, B-071, B-072: the opening's frame mirrored data/map.json; the landing stand stood inside quay_snooker's plot, the office stand in the back room against its note"
   }
  ],
- "in_hand": {
-  "by": "hb-20261209-0544-verify",
-  "at": "2026-12-09T06:24:00+01:00",
-  "job": "harness piece due before A4: perturbations for second routes (BUILD-METHOD 4.12, 4.5 point 3), then A4's opening",
-  "state": "not begun beyond a survey; about 35 minutes were left before the wrap-up after A4a green, too few to build the piece, catch it on two planted faults and pass it on a clean build (one A1 run takes about 10 minutes in this box)",
-  "found": "the door contract already takes press with device keyboard, mouse or pad (harness/door-contract.schema.json pressArgs) and save, restore; src/main.js reads a doorPad beside navigator.getGamepads(), so pad for keys can go through the door's pad device or a stubbed Gamepad; the pad map is VERB-BOOK.md's (production/lane/blueprint). A4's Routes are P and R.",
-  "plan": "harness/perturb.mjs: a wrapper over an opened game's door that the driver never sees, picking one route by seed from the step block's Routes line and never outside the story's window; P turns each keyboard press into the pad control VERB-BOOK maps to it; R saves before the consequence the step names and restores, then lets the driver go on; S saves and continues mid-way; H and N spend the wait key within the window. Planted faults: a scratch build that ignores pad input must fail under P; a scratch build whose restore rerolls must fail under R. Clean: A1 to A4a oracles still pass with each route applied where valid. Then mark it done in harness_due, audit line, and open A4."
- },
+ "in_hand": null,
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
