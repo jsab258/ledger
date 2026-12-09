@@ -298,7 +298,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -317,6 +317,12 @@
     "attempt": 1,
     "builder": "flash",
     "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.01 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T14:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)"
+   },
+   "flag_ruling": {
+    "flag": "B-085",
+    "at": "2026-12-09T16:00:00+01:00",
+    "by": "hb-20261209-1545-verify",
+    "ruling": "oracle kept; freeze amended to test/drivers/S01/walk.mjs alone (guard reads file entries)"
    }
   },
   {
@@ -2120,6 +2126,12 @@
    "by": "hb-20261209-0143-verify",
    "what": "harness/reads/reads.js frame (world z = minus map y) and two A4a stands in test/oracles/A4a/s01-places.json",
    "why": "the builder's flags B-070, B-071, B-072: the opening's frame mirrored data/map.json; the landing stand stood inside quay_snooker's plot, the office stand in the back room against its note"
+  },
+  {
+   "at": "2026-12-09T16:00:00+01:00",
+   "by": "hb-20261209-1545-verify",
+   "what": "harness/readonly_guard.py: a frozen-drivers entry naming a file freezes that file alone; build/frozen-drivers.json lists test/drivers/S01/walk.mjs instead of the folder",
+   "why": "flag B-085: A5's oracle asks for a new driver in test/drivers/S01/, which A4's folder freeze refused; A4's green verified walk.mjs only"
   }
  ],
  "in_hand": null,

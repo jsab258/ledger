@@ -13,8 +13,8 @@ FINISH-1.md, COVERAGE-1.csv and the rest of build/.
   python harness/readonly_guard.py --base REF --restore      also restore each guarded file from REF in the work tree
                                                              (the caller commits the restore and records the fault)
   python harness/readonly_guard.py --selftest                planted faults in a scratch repository
-Frozen drivers: build/frozen-drivers.json, a list of driver folders the verifier writes at each green (guarded,
-since it is in build/). Exit 0 clean; 1 a guarded change (each printed); 3 nothing compared (not a repository).
+Frozen drivers: build/frozen-drivers.json, a list the verifier writes at each green (guarded, since it is in
+build/): a folder (no dot in its last part) freezes everything in it; a file path freezes that file alone. Exit 0 clean; 1 a guarded change (each printed); 3 nothing compared (not a repository).
 """
 import json, os, re, shutil, subprocess, sys, tempfile
 
@@ -72,10 +72,17 @@ def import_closure(repo, ref):
     return seen
 
 
+def frozen_entry(d):
+    """A folder ends in "/" for prefix matching; an entry whose last part names a file (it has a dot) is that
+    file alone, so a new driver beside a frozen one stays the builder's (flag B-085, 9 Dec 2026)."""
+    last = d.rstrip("/").rsplit("/", 1)[-1]
+    return d if ("." in last and not d.endswith("/")) else d.rstrip("/") + "/"
+
+
 def frozen_drivers(repo, ref):
     b = show(repo, ref, FROZEN_LIST) if ref else (open(os.path.join(repo, FROZEN_LIST), "rb").read() if os.path.exists(os.path.join(repo, FROZEN_LIST)) else None)
     try:
-        return [d.rstrip("/") + "/" for d in json.loads(b)] if b else []
+        return [frozen_entry(d) for d in json.loads(b)] if b else []
     except ValueError:
         return []
 
@@ -114,7 +121,7 @@ def judge(repo, base, head=None, staged=False):
         if p in closure and p.startswith(tuple(OWN)):
             bad.append((p, "imported by harness/ or test/oracles/, so guarded"))
             continue
-        if any(p.startswith(d) for d in frozen):
+        if any(p == d or (d.endswith("/") and p.startswith(d)) for d in frozen):
             bad.append((p, "a frozen driver"))
             continue
         if not p.startswith(tuple(OWN)) or p.startswith(tuple(CLOSURE_ROOTS)):
@@ -155,7 +162,8 @@ def selftest():
             "build/DECISIONS.md": "B-001 first line\n",
             "build/PROGRESS.md": "slice 1\n",
             "build/STATE.json": "{}\n",
-            "build/frozen-drivers.json": "[\"test/drivers/S00\"]\n",
+            "test/drivers/S02/walk.mjs": "export const keys = ['D'];\n",
+            "build/frozen-drivers.json": "[\"test/drivers/S00\", \"test/drivers/S02/walk.mjs\"]\n",
             "build/HANDOFF.json": "{}\n",
         }
         for p, t in tree.items():
@@ -195,6 +203,8 @@ def selftest():
         attempt("planted: an oracle changed", {"test/oracles/A1/start.mjs": "export default () => true;\n"}, True)
         attempt("planted: a src file an oracle imports changed (import closure)", {"src/game/rent.js": "export const due = () => 4500;\n"}, True)
         attempt("planted: a frozen driver changed", {"test/drivers/S00/run.mjs": "export const keys = [];\n"}, True)
+        attempt("planted: a driver frozen as a single file changed", {"test/drivers/S02/walk.mjs": "export const keys = [];\n"}, True)
+        attempt("clean: a new driver beside a driver frozen as a single file", {"test/drivers/S02/to-sheila.mjs": "export default async () => {};\n"}, False)
         attempt("planted: an existing DECISIONS.md line edited", {"build/DECISIONS.md": "B-001 first line, accepted\n"}, True)
         attempt("planted: a pinned save deleted", {"test/fixtures/saves/S01-home.json": None}, True)
         attempt("planted: a build tool changed", {"tools/lane/build/heartbeat.py": "print('build')\n"}, True)
