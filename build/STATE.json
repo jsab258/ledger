@@ -1783,6 +1783,25 @@
     "output": 32638
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-1344-build",
+   "role": "build",
+   "step": "A5",
+   "start": "2026-12-09T13:44:37+01:00",
+   "end": "2026-12-09T13:47:00+01:00",
+   "minutes": 2.4,
+   "did": "preflight failed: oracles: the oracles wrote no result file (exit 1: Node.js v22.23.5). Ready-made start matched and the merge of origin/stage-1-build was clean; A5's runner (test/oracles/A5/run.mjs) takes the built game folder DIST as its first argument and throws 'no built game at .../--out' when the preflight calls it without one, and no built game exists in a fresh copy (the game's own build is the builder's long command), so the preflight cannot run A5's oracles as written. No slice run, no attempt counted, no builder started. For the verifier or advisor: either a --oracle-args DIST with a built folder or a runner that reports red without one.",
+   "builder": "flash",
+   "builder_why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$1.01 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T12:13+01:00",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 57,
+    "cache_read": 2124225,
+    "cache_write": 61652,
+    "output": 6487
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
