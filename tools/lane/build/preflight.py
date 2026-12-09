@@ -72,6 +72,15 @@ def check_oracles(step, copy, ready_start, out, minutes, only=None, extra=(), no
     script = os.path.join(copy, "test", "oracles", step, "run.mjs")
     if not os.path.exists(script):
         return False, "no oracles at test/oracles/%s/run.mjs in the builder's copy" % step, None
+    if not extra:
+        try:
+            head = open(script, encoding="utf-8").read(600)
+        except OSError:
+            head = ""
+        if "run.mjs DIST" in head:
+            # A4 and A5's runners take the built game folder first; with none given the check is not run here
+            # (the verifier ran and calibrated these oracles when it opened the step), never failed on it
+            return True, "oracles not run here: the runner takes the built game (DIST) and none was given; the verifier calibrated them at opening", None
     if os.path.exists(out):
         os.remove(out)
     cmd = [node, script] + list(extra) + ["--out", out] + (["--only", only] if only else [])
@@ -84,7 +93,7 @@ def check_oracles(step, copy, ready_start, out, minutes, only=None, extra=(), no
     try:
         data = json.load(open(out, encoding="utf-8"))
         # a step's runner writes either {"step", "results": [...]} (A1 to A3) or a bare list of results (A4): both are read
-        res = data if isinstance(data, list) else (data.get("results") or [])
+        res = data if isinstance(data, list) else (data.get("results") or data.get("verdicts") or [])  # A5 writes {verdicts, records}
     except (OSError, ValueError, AttributeError):
         return False, "the oracles wrote no result file (exit %s: %s)" % (code, last_line(text)), None
     if not res:
@@ -193,6 +202,12 @@ def selftest():
     chk("oracles: a runner that writes a bare list of results (A4's form) is read: 1 of 2 red", r[0] is True and "1 of 2" in r[1], r[1])
     open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("import json,sys\na=sys.argv\nopen(a[a.index('--out')+1],'w').write(json.dumps([]))\nsys.exit(1)\n")
     chk("oracles planted: an empty bare list fails", check_oracles("A4", copy, "/rs", res_out, 1, node=py)[0] is False)
+    open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("// node test/oracles/A5/run.mjs DIST [--out RESULT.json]\nimport json,sys\nsys.exit(9)\n")
+    r = check_oracles("A4", copy, "/rs", res_out, 1, node=py)
+    chk("oracles: a runner that takes DIST, with none given, is not run here and does not fail the slice", r[0] is True and "not run here" in r[1], r[1])
+    open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("import json,sys\na=sys.argv\nopen(a[a.index('--out')+1],'w').write(json.dumps({'verdicts':[{'oracle':'O1','pass':False},{'oracle':'O2','pass':False}],'records':[]}))\nsys.exit(1)\n")
+    r = check_oracles("A4", copy, "/rs", res_out, 1, node=py)
+    chk("oracles: A5's {verdicts, records} form is read: 2 of 2 red", r[0] is True and "2 of 2" in r[1], r[1])
     open(os.path.join(copy, "test", "oracles", "A4", "run.mjs"), "w").write("import sys\nsys.exit(1)\n")
     chk("oracles planted: no result file fails", check_oracles("A4", copy, "/rs", res_out, 1, node=py)[0] is False)
     oracle_set([{"oracle": "O1", "pass": False, "detail": "x"}], sleep=5)
