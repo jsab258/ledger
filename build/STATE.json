@@ -345,11 +345,11 @@
     1.1
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 2,
-   "slices": 1,
-   "slices_left": 4,
-   "builder_minutes": 24,
+   "slices": 3,
+   "slices_left": 2,
+   "builder_minutes": 134,
    "need": 9,
    "builder": "fable",
    "red_commit": "8b0dbcf5f7119fa9fad4f8eeb50cd2b489d6ad74",
@@ -361,9 +361,9 @@
     "note": "O3, O4 and O5 red on both seeds on fc8b6909c (build 68db394671b9): the notice never shown (saves at 0, 75 and 150 s), the pause menu with no focus and Enter not resuming, the save with no content, districts or seed; O1 and O2 pass and are kept as regression guards (O2 closes the page and reopens it with the game's storage, mended before the opening after the same-page form passed a planted load fault; the kept form is red on it at character 447); reads checked on planted page words and planted save fields; routes P and R by pick applied under the walk, O2 passing under both"
    },
    "attempt_builder": {
-    "attempt": 1,
-    "builder": "flash",
-    "why": "first attempt on Flash (his pick A, 8 Dec); the week's DeepSeek US$2.33 + one slice US$1.01 within the cap US$15; reading 50% at 2026-12-09T18:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)"
+    "attempt": 2,
+    "builder": "fable",
+    "why": "planned; PF 50.0 + one slice 5.1 < 95; reading 50% at 2026-12-09T20:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)"
    },
    "verified": {
     "at": "2026-12-09T20:27:00+01:00",
@@ -1994,6 +1994,64 @@
     "output": 33565
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-2046-build",
+   "role": "build",
+   "step": "A6",
+   "start": "2026-12-09T20:46:21+01:00",
+   "end": "2026-12-09T21:43:20+01:00",
+   "minutes": 57,
+   "did": "A6 slice 2 (attempt 2, its first slice) on the Fable builder: ready-made start matched, preflight passed, builder ran 20:48 to 21:42 and returned paused. It reports the route R difference mended at its cause (the door's cues read a stale camera matrix, so the frozen walk's step count varied with machine load; B-090), two more save-path faults mended (Enter taken twice on Save and quit, B-091; timers and camera running under the pause menu, B-092), and AX-07, 6.4, 7.8 and D35 built; AX-04 and AX-09 not yet built. It reports O1 to O5 passing on both seeds under --route pick on build 979f06845992. Read-only guard and commit guard clean on the builder's copy and on the pushed branch; hand-off valid.",
+   "model": "Claude Opus 5.5",
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "planned; PF 50.0 + one slice 5.1 < 95; reading 50% at 2026-12-09T20:13+01:00 + 0.00 Fable builder hours x f 3.8 (measured, the newest of 2 intervals)",
+   "builder_tokens": 416347,
+   "builder_ms": 3282373,
+   "builder_tokens_split": {
+    "fresh_input": 289,
+    "cache_read": 38909464,
+    "cache_write": 414404,
+    "output": 207324
+   },
+   "checkpoint": "f4ba04713",
+   "session_tokens": {
+    "fresh_input": 76,
+    "cache_read": 2845157,
+    "cache_write": 70664,
+    "output": 11016
+   },
+   "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261209-2150-build",
+   "role": "build",
+   "step": "A6",
+   "start": "2026-12-09T21:50:00+01:00",
+   "end": "2026-12-09T22:49:00+01:00",
+   "minutes": 59,
+   "did": "A6 slice 3 (attempt 2, its second slice) on the Fable builder: ready-made start matched, preflight passed, builder ran 21:52 to 22:46 and returned ready to verify. It reports AX-04 (four buses, five sliders, three switches) and AX-09 (read menus aloud) built, TP-06.5 and R23 given code homes, so all twelve Builds rows have one; O1 to O5 passing under routes P, R and pick on both seeds, O2 under route R on 20261207 seven times with three or four browsers at once, and the earlier steps' oracles passing. It names one limit left open (B-102: a harsher cut than a browser gives could bring back an older save) and that it did not run ready_start.py make, since that writes a harness path. Read-only guard and commit guard clean on the builder's copy and on the pushed branch; hand-off valid.",
+   "model": "Claude Opus 5.5",
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 53.6 + one slice 5.1 < 95; reading 50% at 2026-12-09T20:13+01:00 + 0.95 Fable builder hours x f 3.8 (measured, the newest of 2 intervals))",
+   "builder_tokens": 344237,
+   "builder_ms": 3269276,
+   "builder_tokens_split": {
+    "fresh_input": 203,
+    "cache_read": 23071748,
+    "cache_write": 342385,
+    "output": 167804
+   },
+   "checkpoint": "4395917ab",
+   "session_tokens": {
+    "fresh_input": 59,
+    "cache_read": 2107890,
+    "cache_write": 61847,
+    "output": 9067
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2329,7 +2387,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T18:13+01:00",
+   "at": "2026-12-09T20:13+01:00",
    "percent": 50
   }
  },
