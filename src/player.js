@@ -589,7 +589,10 @@ export function talkTo(P) {
   P.ang = Math.atan2(G.tom.x - P.x, G.tom.z - P.z);
   unlock();
   const b = beatFor(P);
-  if (b) b();
+  // A5: the written story scenes are staged in the prototype's rooms (dialogue boxes, its camera, its props);
+  // in a room of the map's town the use key opens the free talk. The tour and the other first-hour scenes wait
+  // for the step that stages them in the map's frame (open item in build/HANDOFF.json).
+  if (b && !roomExists(G.tom.space)) b();
   else startTalk(P);
 }
 function useKey(k, again) {
