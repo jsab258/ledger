@@ -1,6 +1,8 @@
 // Builds: 4.1.1 4.1.5 4.2.1 4.3.1 5.3.1 D19 INV-22 INV-23 INV-24 (A4a, Quay Street from the map).
 // The town drawn from data/map.json on its plots and road plan, in the map's own frame as the harness reads it:
-// world x = map x (east), world y = map z (up), world z = map y (north). Doors come only from harness/whitelist.json
+// world x = map x (east), world y = map z (up), world z = minus map y (north is world -z). That is a quarter turn of
+// the map, never its mirror image: every helper below takes map places and turns them, so lettering reads true and
+// left stays left (the verifier's ruling of 9 Dec on B-070). Doors come only from harness/whitelist.json
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
@@ -29,35 +31,38 @@ const FONTS = ['cab', 'slab', 'serif', 'round'];
 // ---------- geometry (map x, map y, height) ----------
 const quad = (w, h, x, y, z, nx, ny) => {
   const g = new THREE.PlaneGeometry(w, h);
-  g.rotateY(Math.atan2(nx, ny));
-  g.translate(x, z, y);
+  g.rotateY(Math.atan2(nx, -ny)); // the face looks along (nx, ny) on the map; seen from there its left is on the left
+  g.translate(x, z, -y);
   return g;
 };
 const box = (sx, sy, h, x, y, z0) => {
   const g = new THREE.BoxGeometry(sx, h, sy);
-  g.translate(x, z0 + h / 2, y);
+  g.translate(x, z0 + h / 2, -y);
   return g;
 };
-const tbox = (sx, sy, h, x, y, z0, tile) => wallBox(sx, h, sy, x, z0 + h / 2, y, tile);
+const tbox = (sx, sy, h, x, y, z0, tile) => wallBox(sx, h, sy, x, z0 + h / 2, -y, tile);
 const cyl = (r0, r1, h, x, y, z0, seg = 10) => {
   const g = new THREE.CylinderGeometry(r0, r1, h, seg);
-  g.translate(x, z0 + h / 2, y);
+  g.translate(x, z0 + h / 2, -y);
   return g;
 };
 const flat = (x0, y0, x1, y1, z, tile = 2) => {
   const g = new THREE.PlaneGeometry(x1 - x0, y1 - y0);
   g.rotateX(-Math.PI / 2);
-  g.translate((x0 + x1) / 2, z, (y0 + y1) / 2);
+  g.translate((x0 + x1) / 2, z, -(y0 + y1) / 2);
   const uv = g.attributes.uv, p = g.attributes.position;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / tile, p.getZ(i) / tile);
   return g;
 };
-// a free mesh from points [x, y, z] (map frame), its uvs and triangles
+// a free mesh from points [x, y, z] (map frame), its uvs and triangles. The triangles are listed as they turn seen
+// from below or behind on the map (as this file first wrote them), so each is taken the other way round here.
 const shape = (pts, uvs, idx) => {
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap((p) => [p[0], p[2], p[1]]), 3));
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap((p) => [p[0], p[2], -p[1]]), 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs.flat(), 2));
-  g.setIndex(idx);
+  const turned = [];
+  for (let i = 0; i < idx.length; i += 3) turned.push(idx[i], idx[i + 2], idx[i + 1]);
+  g.setIndex(turned);
   g.computeVertexNormals();
   return g;
 };
@@ -402,7 +407,7 @@ export function buildMapTown(scene, offset) {
       if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut));
     }
     // the turn of a way at each inner point of its line
-    if (!r.foot_only) r.pts.slice(1, -1).forEach(([x, y]) => inZone(x, y) && lay.asphalt.push(new THREE.CircleGeometry(half, 20).rotateX(-Math.PI / 2).translate(x, roadLevel(r, x, y, { seg: 0, f: 0 }) + up + 0.001, y)));
+    if (!r.foot_only) r.pts.slice(1, -1).forEach(([x, y]) => inZone(x, y) && lay.asphalt.push(new THREE.CircleGeometry(half, 20).rotateX(-Math.PI / 2).translate(x, roadLevel(r, x, y, { seg: 0, f: 0 }) + up + 0.001, -y)));
   });
   for (const k of Object.keys(lay)) {
     const list = lay[k].filter(Boolean);
@@ -433,8 +438,8 @@ export function buildMapTown(scene, offset) {
     const n = bearing(d.facing || 0);
     const key = look.kind + look.col;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, high), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }));
-    m.rotation.y = Math.atan2(n[0], n[1]);
-    m.position.set(d.x + n[0] * 0.05, z + high / 2, d.y + n[1] * 0.05);
+    m.rotation.y = Math.atan2(n[0], -n[1]);
+    m.position.set(d.x + n[0] * 0.05, z + high / 2, -(d.y + n[1] * 0.05));
     m.name = 'door ' + d.id;
     m.userData.ledgerDoor = d.id;
     parent.add(m);
@@ -479,7 +484,7 @@ export function buildMapTown(scene, offset) {
       const r = road(p.street);
       n = r && Math.abs(r.pts[0][1] - cy) > Math.abs(r.pts[0][0] - cx) ? [0, Math.sign(r.pts[0][1] - cy) || -1] : [Math.sign(((r && r.pts[0][0]) || 0) - cx) || 1, 0];
     }
-    const along = Math.abs(n[0]) > 0.5, r = [n[1], -n[0]];
+    const along = Math.abs(n[0]) > 0.5, r = [-n[1], n[0]]; // r: to the right hand of someone facing the front
     const w = along ? y1 - y0 : x1 - x0, d = along ? x1 - x0 : y1 - y0, hw = w / 2, hd = d / 2;
     const kind = SHOPS.has(p.use) ? 'shop' : HOUSES.has(p.use) ? 'house' : 'plain';
     const st = p.storeys || 1;
@@ -518,8 +523,8 @@ export function buildMapTown(scene, offset) {
     const P3 = (u, v, z) => [...at(u, v), z];
     const rp = [P3(-hw, hd + o, top), P3(hw, hd + o, top), P3(hw, 0, top + rise), P3(-hw, 0, top + rise), P3(-hw, -hd - o, top), P3(hw, -hd - o, top)];
     const sl = Math.hypot(hd + o, rise) / 2;
-    put(g, [shape(rp, [[0, 0], [w / 2, 0], [w / 2, sl], [0, sl], [0, 0], [w / 2, 0]], [0, 1, 2, 0, 2, 3, 4, 3, 2, 4, 2, 5])], M.slate, 'roof');
-    put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [[0, 0], [1.6, 1], [3.2, 0], [0, 0], [3.2, 0], [1.6, 1]], [0, 1, 2, 3, 4, 5])], L({ map: brick.map, side: THREE.DoubleSide }), 'gables');
+    put(g, [shape(rp, [[0, 0], [w / 2, 0], [w / 2, sl], [0, sl], [0, 0], [w / 2, 0]], [0, 2, 1, 0, 3, 2, 4, 2, 3, 4, 5, 2])], M.slate, 'roof');
+    put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [[0, 0], [1.6, 1], [3.2, 0], [0, 0], [3.2, 0], [1.6, 1]], [0, 2, 1, 3, 5, 4])], L({ map: brick.map, side: THREE.DoubleSide }), 'gables');
     if (kind !== 'plain' || st > 1) {
       put(g, [(() => {
         const [x, y] = at(hw - 0.4, 0);
@@ -733,7 +738,7 @@ export function buildMapTown(scene, offset) {
     const wallH = K('yard.wall_m'), gateW = K('yard.gate_m');
     if (!isRect(p, b)) {
       const s = new THREE.Shape(p.outline.map((q) => new THREE.Vector2(q[0], q[1])));
-      const geo = new THREE.ShapeGeometry(s).rotateX(Math.PI / 2).translate(0, Lv, 0);
+      const geo = new THREE.ShapeGeometry(s).rotateX(-Math.PI / 2).translate(0, Lv, 0);
       const uv = geo.attributes.uv;
       for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 2, uv.getY(i) / 2);
       put(g, [geo], M.setts, 'yard ground');
@@ -762,9 +767,9 @@ export function buildMapTown(scene, offset) {
         let s0 = 0;
         for (const [g0, g1] of [...gaps, [len, len]]) {
           if (g0 - s0 > 0.05) {
-            const mid = (s0 + g0) / 2, ang = -Math.atan2(uy, ux);
-            walls.push(longBox(g0 - s0, wallH, 0.22).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH / 2, a[1] + uy * mid));
-            tops.push(new THREE.BoxGeometry(g0 - s0, 0.07, 0.3).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH + 0.035, a[1] + uy * mid));
+            const mid = (s0 + g0) / 2, ang = Math.atan2(uy, ux);
+            walls.push(longBox(g0 - s0, wallH, 0.22).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH / 2, -(a[1] + uy * mid)));
+            tops.push(new THREE.BoxGeometry(g0 - s0, 0.07, 0.3).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH + 0.035, -(a[1] + uy * mid)));
           }
           s0 = g1;
         }
@@ -846,7 +851,7 @@ export function buildMapTown(scene, offset) {
         for (let i = 0; i < 7; i++) part(0.03, 0.03, 0.9, side * 1.55, 0.15 + i * 0.2, 0.2);
       }
       const m = new THREE.Mesh(mergeGeometries(bars, false), M.iron);
-      m.position.set(q.x, 0.02, q.y);
+      m.position.set(q.x, 0.02, -q.y);
       m.name = 'door ' + q.id;
       m.userData.ledgerDoor = q.id;
       g.add(m);
@@ -881,7 +886,7 @@ export function buildMapTown(scene, offset) {
       root.add(g);
       const s = new THREE.Shape(p.outline.map((q) => new THREE.Vector2(q[0], q[1])));
       const h = K('terrace.storey_m') * (p.storeys || 1) + 3.7;
-      put(g, [new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, h - 0.1, 0)], L({ map: M.brick.soot.map, side: THREE.DoubleSide }), 'carcass');
+      put(g, [new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.1, 0)], L({ map: M.brick.soot.map, side: THREE.DoubleSide }), 'carcass');
       for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, levelOf(p, q.y) + 0.02 + 3.0, { kind: 'panel', col: pickBy(DOORS, q.id, 'd') }, doorW, doorH);
     } else if (p.use === 'landing') landing(p);
     else yard(p);
@@ -897,7 +902,7 @@ export function buildMapTown(scene, offset) {
       for (let j = 0; j <= nv; j++) {
         const x = ax + dx * len * (i / nu) - dy * half * (2 * (j / nv) - 1), y = ay + dy * len * (i / nu) + dx * half * (2 * (j / nv) - 1);
         pos.push([x, y, surface(x, y) + 0.015]);
-        uv.push([i / nu, 1 - j / nv]); // read from the carriageway's side
+        uv.push([1 - i / nu, 1 - j / nv]); // read from the carriageway's side, left to right
       }
     for (let i = 0; i < nu; i++)
       for (let j = 0; j < nv; j++) {

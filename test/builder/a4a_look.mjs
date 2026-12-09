@@ -1,7 +1,7 @@
 // A4a builder's check (not an oracle): one seed, in play as the A4a oracles reach it; prints each S01 place's drawn
 // share, the doors drawn against the whitelist, any page error, and saves a picture from each fixed stand and from
 // the game's own camera into OUT (a folder outside the repository: pictures are never committed).
-//   node test/builder/a4a_look.mjs DIST OUT [seed]
+//   node test/builder/a4a_look.mjs DIST OUT [seed] [--more]
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLACES, WHITELIST, REPO, openInPlay, standAt, picture } from '../oracles/A4a/a4alib.mjs';
@@ -12,7 +12,7 @@ const save = async (g, file, what) => {
   writeFileSync(file, await g.page.screenshot({ type: 'png' }));
   console.log(`${what}: near black ${m.nearBlack}, luma spread ${m.lumaStd}, blank shots ${m.blankShots}`);
 };
-const [dist, out, seedArg] = process.argv.slice(2);
+const [dist, out, seedArg] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const seed = Number(seedArg || 1990);
 mkdirSync(out, { recursive: true });
 const g = await openInPlay(dist, seed, 'look');
