@@ -6,6 +6,8 @@
 // pays a string and not 4 MB of object literals before its title, and each is parsed once on first use. The system
 // that first uses a home adds its reader here (a missing file a fault at start, never a default written in code); a
 // lines bank split for the file cap (lines/shared-street.json, then -2.json) is read as one bank, its parts in order.
+// Nothing here is offered to presentation alone: the town's drawing (src/render/maptown.js) reads the texts of
+// map.json and rooms.json on its own side, so every export of this file is one the game itself calls (A2: dead rules).
 import { TEXTS } from './spine_files.js';
 import { REAL_SECONDS_PER_GAME_HOUR } from './data.js';
 
@@ -36,7 +38,3 @@ export function spineFaults() {
   }
   return out;
 }
-
-// The town's plan and its rooms (A4a: 4.1.1, 4.2.1, 4.3.1, INV-22 to INV-24), read by the town's drawing.
-export const townMap = () => readData('map.json');
-export const townRooms = () => readData('rooms.json');

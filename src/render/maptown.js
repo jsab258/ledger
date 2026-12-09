@@ -7,7 +7,11 @@
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
-import { townMap, townRooms } from '../game/spine.js';
+// The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
+// presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
+// is parsed when the town is built.
+import MAP_TEXT from '../../data/map.json' with { type: 'text' };
+import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import { num, text } from '../game/data.js';
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
@@ -264,8 +268,8 @@ export const mapTown = { root: null, doors: new Map(), places: new Map(), glassA
 // The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
 // `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
 export function buildMapTown(scene, offset, renderer) {
-  const MAP = townMap();
-  const ROOMS = townRooms();
+  const MAP = JSON.parse(MAP_TEXT);
+  const ROOMS = JSON.parse(ROOMS_TEXT);
   const root = new THREE.Group();
   root.name = 'map town';
   if (offset) root.position.set(-offset.x, 0, -offset.z);
