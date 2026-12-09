@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-09T07:45:00+01:00",
+ "updated": "2026-12-09T19:45:00+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. A1 to A4a green (4 of 60 steps, 5.9 of 100 shares); A4a, the first step drawing Quay Street from the map, needed a second attempt. Review 3: all five pieces read are real.",
- "done": 5.9,
+ "status": "Stage 1 build running. A1 to A5 green (9.3 of 100 shares); A4 and A5 built by DeepSeek Flash, each passing its check; A6 built by Flash and waiting for its check.",
+ "done": 9.3,
  "parts": [
   {
    "key": "A",
    "name": "Thin slice",
    "what": "walk off the ferry, talk, save, the first story's core",
    "share": 10.6,
-   "done": 5.9
+   "done": 9.3
   },
   {
    "key": "B",
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "Step A4 opening (walking off the ferry); the checker first builds the perturbation tests due before A4.",
- "next": "A4 to A6, then the look (C5 to C7), then the labs (B1 to B9). From today, if the switch goes in: DeepSeek Flash gets the first try on each step, Fable or Opus after one failed try.",
+ "now": "A6, saving the game: built by Flash, checked at 19:42.",
+ "next": "C5 to C7, the street's look, on Fable at maximum (with a blind comparison against Opus and Flash on C5), then the labs (B1 to B9). Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 61% at 06:14 (your PC's reading). Overnight, with only the build running, it cost 7 points in 8 hours (Fable 11 points). At that pace the 85% stop comes around Thursday morning; Flash should stretch it.",
+ "allowance": "This week: 64% at 18:13 (your PC's reading): 3 points in 12 hours today for three Flash-built steps and their checks, my own work included. DeepSeek this week: US$1.50 of your US$15 cap.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
