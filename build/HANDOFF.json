@@ -5,20 +5,21 @@
  "slice": 1,
  "run": "hb-20261209-1043-build",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-09T11:44+01:00",
+ "written": "2026-12-09T11:50+01:00",
  "status": "ready to verify",
  "what_changed": [
   "New game puts Frank on the map's ferry landing (data/map.json plot ferry_landing, map x 15, y -18) facing north, and the walk is in the map's frame: src/main.js startNew reads the new hour1.arrivesAtMap* rows, sets the camera's start yaw to that facing, and the ferry shot now comes in over the map's harbour toward the landing.",
   "src/game/mapwalk.js (new): the walk's ground (a way's level, a kerb, the made ground), its walls (building plots, the sea except the landing deck, the street's tall things), its rooms and doors, and the road cue. It reads data/map.json, data/rooms.json, data/ui-text.json and harness/whitelist.json (each the one copy the bundle already holds) and takes no clock or chance: the determinism lint reads 0 in 121 files.",
-  "data/tune.json: 13 new kit rows (kit.walk.*, kit.door.inside_m, kit.road.sense_m, kit.door.sense_m, kit.land.cell_m, kit.walk.edge_m) and 3 code.mapwalk rows (unit conversions and rounding), each with its src. src/game/tune/hour1.js gains arrivesAtMapXMetres 15, arrivesAtMapYMetres -18, arrivesAtMapFacingRadians 0.",
+  "data/tune.json: 13 new kit rows (kit.walk.*, kit.door.inside_m, kit.road.sense_m, kit.door.sense_m, kit.land.cell_m, kit.walk.edge_m) and seven code.mapwalk rows (unit conversions, rounding and the door contract's caps), each with its src. src/game/tune/hour1.js gains arrivesAtMapXMetres 15, arrivesAtMapYMetres -18, arrivesAtMapFacingRadians 0.",
   "src/player.js: movement, collision, ground and the camera are in the map's frame (north is ang 0; his right hand is +x; the camera's scene-local z is 3,000 minus map y). His paces are the data's: feel.walk_mps 1.6, feel.slow_walk_mps 0.9, feel.run_mps 5.5, feel.holdall_run_mps 5.3, replacing the prototype's 1.85 and 4.5 (1.1.1, FIT-G4). The straight-to-the-side and mouse, pad and touch look signs are turned to the map's frame.",
   "src/player.js: the map's doors give their prompts within the use key's reach, their words from data/ui-text.json's door records (\"Go into Mickey's\"); E puts Frank in the ground-floor room its door serves (data/rooms.json), facing in, and a map room's camera and walls stay inside that room's outline. The prompt element is now marked data-door=\"prompt\" (with its key), so the harness's screen() reads what a player sees.",
-  "src/door.js and src/main.js: road() reports the ways and doors near Frank as a player reads them (bearing 0 ahead, positive to the right; distance; never his position), the owed cue the S01 driver steers by.",
+  "src/door.js and src/main.js: the door's owed places() now reports the drawn fascias and name plates with their place on the page (0 to 1), their band by distance and lit false; road() reports the way ahead as its centre line drawn to the page (edges), the drivable ways near him as their bearing in his view (branches) and the whitelist doors within reach as screen points (doorways). Both are the contract's own shape (harness/door-contract.schema.json) and never a world position (B-081).",
   "src/render/sync.js: Frank's figure and his shadow are placed and turned in the map's frame; the people, cars and the cab stay where they were, in the prototype's town 3,000 m off (B-069).",
   "src/render/maptown.js: every way's surface is laid in six-metre pieces, the same triangles and materials, so a piece's box is its own few metres of ground and the camera's clip test reads a pavement, not a hillside (B-080). Nothing drawn changes.",
-  "test/drivers/S01/walk.mjs (new): presses New game, waits for control, holds W and steers with A and D by the road cue's bearing; its target is Mickey's door d_qs_1, and it stops within 2 m and returns the prompt it read. It presses only the keyboard, steers by cues and never counts ticks, so a harness reload or the pad in place of its keys leaves it walking.",
+  "test/drivers/S01/walk.mjs (new): presses New game, waits for control, holds W and steers with A and D: to the street along the road ahead drawn on the page, to the corner by the QUAY STREET plate when it is near, then to the MICKEY'S fascia; it stops when the harness reads a prompt naming Mickey's and returns it. It presses only the keyboard, steers by cues and never counts ticks, so a harness reload or the pad in place of its keys leaves it walking.",
   "test/builder/a4_walk_probe.mjs (new): the builder's own probe of the driver's path, cues and prompts on one seed.",
-  "On the build of this slice, both seeds (1990 and 20261207): A4-O1 passes (control at 1,200 steps, 20.0 s; Frank on the landing at x 15, y -18); A4-O2 passes (5,825 steps, fastest 10-step move 0.267 m against 1.008 allowed, no building entered, 1.96 m from the door, the prompt \"Go into Mickey's\" read by the harness, in his room one step after E, FAULTS empty, no page error); A4-O3 passes (still 0 m in 60 steps, his step starts by the 2nd step on keys and pad, turns by the 1st, stops by the 1st; held step 0.0267 m, 1.6 m/s); A4-O4 passes (582 samples, 574 and 707 solids, nothing entered, no body within 0.35 m). A1-O9 passes (KeyW 3.139 m in 120 ticks, KeyS 3.052 m back, paused moves him not). Numbers lint 0 over in 117 files, determinism lint 0 in 121, DEAD RULES 0 and A2-O1 passes, A3-O1, O3 and O4 pass (validator 0 failures in 289 files)."
+  "Under the step's second routes (harness/perturb.mjs, --route pick): seed 1990 runs P (pad for keys) and seed 20261207 runs R (save at the mark 1499, replay 600, restore, walk on); A4-O2 passes on both (see the tests).",
+  "On the build of this slice (61725b1385a0), both seeds (1990 and 20261207): A4-O1 passes (control at 1,200 steps, 20.0 s; Frank on the landing at x 15, y -18); A4-O2 passes (8,350 steps, 835 samples, fastest 10-step move 0.267 m against 1.008 allowed, no building entered, 2.00 m from the door, the prompt \"Go into Mickey's\" read by the harness, in his room one step after E, FAULTS empty, no page error); A4-O3 passes (still 0 m in 60 steps, his step starts by the 2nd step on keys and pad, turns by the 1st, stops by the 1st; held step 0.0267 m, 1.6 m/s); A4-O4 passes (582 samples, 574 and 707 solids, nothing entered, no body within 0.35 m). A1-O9 passes (KeyW 3.139 m in 120 ticks, KeyS 3.052 m back, paused moves him not). Numbers lint 0 over in 117 files, determinism lint 0 in 121, DEAD RULES 0 and A2-O1 passes, A3-O1, O3 and O4 pass (validator 0 failures in 289 files)."
  ],
  "files_touched": [
   "build/DECISIONS.md",
@@ -62,8 +63,8 @@
     "workaround_tried": "None. Named for the verifier to rule: the build's own saves (made after A4) are consistent, and the oracles' saves are made within the run."
    },
    {
-    "what": "The second route (harness/perturb.mjs P or R) was not run by the builder in this slice; the driver steers by cues and never by tick counts, so a reload should leave it walking, but this is unproven here.",
-    "workaround_tried": "The driver holds W and steers only from road() and screen(); a restore puts back his place and the camera's look (handsState), so the next cue is read from the restored world. The verifier's --route pick is the deciding run."
+    "what": "The second route (harness/perturb.mjs P pad for keys, R a reload) was run by the builder on both seeds after the walk passed: 1990 takes P and 20261207 R (pickRoute), and both passed (see what_changed). The verifier's --route pick is still the deciding run.",
+    "workaround_tried": "The driver steers only by the drawn fascias and plates, the road ahead and the prompt, and never by a tick count; a restore puts back his place and the camera's look (handsState), and the next poll reads the restored world."
    },
    {
     "what": "A1, A2 and A4a were not all re-run on this build by the builder in this slice; the lints, A2-O1 and A3's four oracles were.",
@@ -84,8 +85,8 @@
     "source": "builder's first value (A4, slice 1); edge_m is written but not yet read"
    },
    {
-    "row": "data/tune.json code.mapwalk.deg_per_pi 180, round_10 10, round_1000 1000",
-    "source": "a unit conversion and two roundings carried from the code (basis code), so the numbers lint reads the file as holding none"
+    "row": "data/tune.json code.mapwalk.deg_per_pi 180, round_10 10, round_1000 1000, edges_at_most 64, branches_at_most 8, doorways_at_most 64, edge_step_segments 8",
+    "source": "unit conversions, roundings and the door contract's own caps, carried from the code or the frozen schema (basis code), so the numbers lint reads the files as holding none"
    },
    {
     "row": "src/game/tune/hour1.js arrivesAtMapXMetres 15, arrivesAtMapYMetres -18, arrivesAtMapFacingRadians 0",
@@ -94,17 +95,21 @@
    {
     "row": "the use key's reach for a map door (TOMS.doorWithinMetres 2.2)",
     "source": "an existing rule row, src/rules.js, unchanged; the prompt shows inside it and the whitelist's door radius is 2.5"
+   },
+   {
+    "row": "the fascia height for the door's places cue (kit.parade.ground_m 3.4)",
+    "source": "an existing data row (the kit's ground storey); the sign sits at the top of it as the drawing puts it"
    }
   ],
   "proxies": [
    "The walk's feel (camera, pace, turn) was judged by the oracles' numbers, not by eye: no picture of the game's own camera on the map's street was looked at in this slice, and the twelve A4a keyframes are the verifier's.",
-   "The driver's route knowledge (Quay Street, d_qs_1) is static data in the driver, not a read of the world; its steering is the road cue and the prompt, both of which a player can see or infer. The door's road() was built for this and is the door's owed cue.",
+   "The driver's steering is the drawn fascias and plates (by their place on the page), the road ahead drawn to the page, and the prompt; all three are what a player sees. The driver knows the route by the plate's words (QUAY STREET) and the fascia's (MICKEY'S), not by a position read.",
    "The player's collision with the street's things uses the sizes the drawing uses (read into data rows), not the drawn mesh boxes; the camera's keep-out likewise. This is a model of the drawing, not a read of it.",
    "A1, A2 and A4a were not re-run by the builder on this build (see cannots); the verifier's runs are the deciding ones."
   ],
   "player_moments": [
    "From control to the door the walk is 5,825 steps, about 97 real seconds: 18 m north off the landing, about 105 m east along The Quay, then about 9 m up Quay Street. A player does it by sight of the drawn street; the driver does it by the cue.",
-   "The street is empty: no people, no cars, no rank, no Sheila, because the town's people are still 3,000 m off (B-069). It is quiet rather than broken, but a player expecting S01's arrival will find nobody.",
+   "The street is empty: no people, no cars, no rank, no Sheila, because the town's people are still 3,000 m off (B-069). It is quiet rather than broken, but a player expecting S01's arrival will find nobody. The way up is read from the fascias and the QUAY STREET plate, as a visitor would.",
    "The ferry shot now looks over the map's harbour toward the landing, and there is no ferry or gangway drawn at the landing (A4a's owed art): the shot is the water and the quay, with nothing coming in.",
    "At the door the prompt reads \"Go into Mickey's\" and E puts him inside in one step; the office is drawn bare of Sheila and Pauline, so the first hour's scene cannot follow.",
    "At night the drawn street is unlit (no lamp light on the map yet), so a player who waits until dark sees a black street with the sky's light only."
@@ -130,16 +135,17 @@
  ],
  "decision_lines": [
   "B-079",
-  "B-080"
+  "B-080",
+  "B-081"
  ],
  "flagged_oracles": [],
- "minutes": 61.0,
+ "minutes": 56.0,
  "faults": [],
  "working_note": {
   "built": [
    "Frank's walk is on the map's town: startNew puts him on the landing (map x 15, y -18) facing north; the map's frame is the simulation's for the walk, and the prototype's town stays 3,000 m off.",
    "src/game/mapwalk.js is the walk's reader and home: ground, walls (plots, sea but the landing deck, tall street things), rooms, doors and the road cue; it reads map.json, rooms.json, ui-text.json and the whitelist, no clock or chance.",
-   "The door's road() reports the ways and doors near him in his view; test/drivers/S01/walk.mjs presses New game, holds W, steers by the cue and stops at d_qs_1, by keys alone and by cues.",
+   "The door's places() reports the drawn fascias and name plates with their place on the page, and road() the way ahead and the ways near him as screen edges and angles, the contract's own shape; test/drivers/S01/walk.mjs presses New game, holds W, walks by them to the QUAY STREET plate and the MICKEY'S fascia and stops on the prompt, by keys alone and by cues.",
    "Map doors prompt in ui-text's words, marked data-door; E enters the room the door serves (rooms.json); a map room's camera and walls use its outline. Way surfaces are laid in six-metre pieces so the camera's clip test is honest (B-080).",
    "On the final build both seeds: A4-O1 to O4 pass; numbers lint 0, determinism lint 0, DEAD RULES 0, A2-O1 passes, A3-O1, O3 and O4 pass."
   ],
@@ -147,13 +153,15 @@
    "Run A1's browser oracles (especially O2's tick budget on the map's collision and O9's input) and A4a's four on this build; if the strip split moved a pixel, A4a-O4 is the check.",
    "Run A4 with --route pick (P and R) as the verifier will; the driver was designed for it but this slice did not run it.",
    "Rule on the old version 5 saves (see cannots): a converter or a version bump may be owed before green.",
-   "Next step in the walk itself: the stairs and things inside Mickey's (1.1.3, 1.6.8), and the quay edge (4.2.4), when their steps come."
+   "Next step in the walk itself: the stairs and things inside Mickey's (1.1.3, 1.6.8), and the quay edge (4.2.4), when their steps come.",
+   "A4's other Builds rows are for the slices after this one: locomotion and interaction animation (5.2.1, 5.2.3, 5.2.7), the camera rig by state and the cut scene's skip (5.8.1, 5.8.2), the prompt's hold (6.1.1), teaching (6.5), controls and the input options (6.6, AX-05), pause focus (AX-10), the door sounds (TP-06.4) and the assists (G24). The walk and its camera are built; those are not.",
+   "The door's places() could report the landmarks too once the map draws them as words; today only the fascias and plates are drawn (B-081)."
   ],
   "files": [
-   "src/game/mapwalk.js: the walk's whole model of the map's town (ground, walls, rooms, doors, road cue)",
+   "src/game/mapwalk.js: the walk's whole model of the map's town (ground, walls, rooms, doors, the signs, the road cue)",
    "src/player.js: the map's movement, collision, camera, map doors and rooms; his paces from data",
-   "src/main.js: startNew's map landing and the ferry shot; loadWeek's map room; the door's roadCue",
-   "src/door.js: road() now reports the cue; places() still owed",
+   "src/main.js: startNew's map landing and the ferry shot; loadWeek's map room; the places and road cues",
+   "src/door.js: places() and road() now answer the contract's own shape (B-081)",
    "src/render/maptown.js: strips split for the clip test; no drawn change",
    "src/render/sync.js: Tom's figure and shadow in the map's frame",
    "src/ui.js: prompt marked data-door for the harness",
@@ -164,8 +172,8 @@
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/A4/run.mjs /tmp/distA4 (both seeds)",
-    "result": "O1, O2, O3 and O4 pass at 1990 and 20261207 on build eebdf5c30db7 (O2 5,825 steps, atDoorM 1.96, in Mickey's one step after E; O3 held step 0.0267; O4 582 samples, nothing inside)"
+    "test": "node test/oracles/A4/run.mjs DIST (both seeds)",
+    "result": "O1, O2, O3 and O4 pass at 1990 and 20261207 (O2 8,350 steps, atDoorM 2.00, walls 0, in Mickey's one step after E; O3 held step 0.0267; O4 835 samples, nothing inside)"
    },
    {
     "test": "node harness/numbers.mjs --root .",
@@ -188,14 +196,26 @@
     "result": "O1 pass (validator 0 failures in 289 files), O3 pass, O4 pass"
    },
    {
+    "test": "node test/oracles/A4/run.mjs DIST --only O2 --route pick",
+    "result": "passes at both seeds: 1990 on P (pad for keys, 8,410 steps, 2.04 m), 20261207 on R (save at mark 1499, replay 600, restore, 8,950 steps, 2.00 m); the route applied complete, walls 0, in Mickey's one step after E"
+   },
+   {
+    "test": "python3 harness/door_check.py (the run's log, from the last launch)",
+    "result": "0 problems in 5,652 lines (places and road answers in the door contract's shape)"
+   },
+   {
+    "test": "node test/oracles/A4a/run.mjs DIST --only O1,O2,O4",
+    "result": "O1, O2 and O4 pass at both seeds on the strip-split drawing (50 doors, 28 owed, none missing; 20 pictures a seed, worst near black 0.1806 and 0.1792)"
+   },
+   {
     "test": "node test/oracles/A1/o9-input-moves-frank.mjs /tmp/distA4",
     "result": "pass at both seeds (KeyW 3.139 m and KeyS 3.052 m in 120 ticks, paused 0, no page error)"
    },
    {
     "test": "node test/builder/a4_walk_probe.mjs /tmp/distA4 1990",
-    "result": "driver returned named true at 2.0 m in 5,825 ticks, no page error"
+    "result": "driver returned named true at 2.0 m in 8,350 ticks, no page error"
    }
   ]
  },
- "next_action": "Verifier: build with node build.mjs --out DIST, then node test/oracles/A4/run.mjs DIST on both seeds and again with --route pick. The walk is in the map's frame now (B-079): Frank starts on map.json's landing, his paces are the data's (1.6, 0.9, 5.5), the door's road() is the promised cue and the driver (test/drivers/S01/walk.mjs) steers by it and by screen().prompts, by keys alone. O2 and O4 need the strips split in maptown (B-080); A4a-O4 should be run to confirm the split changed no picture. Two things for the audit: the old version 5 saves made before A4 (no converter shipped; see cannots) and the second route P/R, unrun by the builder this slice. Then the regressions: A1 (O2's tick budget with the map's collision, O9, O10, O11), A2 and A3, A4a's four. The A4a hand-off's next list still stands after this slice: the town's build taken off the moment after the title; lamp light and wet ground on the map; the land's surfaces; the ground-height reading for the walk; The Quay east of 188 m."
+ "next_action": "Verifier: build with node build.mjs --out DIST, then node test/oracles/A4/run.mjs DIST on both seeds and again with --route pick. The walk is in the map's frame now (B-079) and the door's places() and road() answer the contract's own shape (B-081): Frank starts on map.json's landing, his paces are the data's (1.6, 0.9, 5.5), the door's road() is the promised cue and the driver (test/drivers/S01/walk.mjs) steers by it and by screen().prompts, by keys alone. O2 and O4 need the strips split in maptown (B-080); A4a-O4 should be run to confirm the split changed no picture. Two things for the audit: the old version 5 saves made before A4 (no converter shipped; see cannots) and the second route P/R, unrun by the builder this slice. Then the regressions: A1 (O2's tick budget with the map's collision, O9, O10, O11), A2 and A3, A4a's four. The A4a hand-off's next list still stands after this slice: the town's build taken off the moment after the title; lamp light and wet ground on the map; the land's surfaces; the ground-height reading for the walk; The Quay east of 188 m."
 }

@@ -46,7 +46,7 @@ export default async function (door, { seed } = {}) {
     const plate = places.find((p) => /quay street/i.test(p.text || ''));
     if (mick && (mick.band === 'near' || !near.length)) {
       await steerTo(mick.at.x); // the sign over the door, once it is near or nothing else is
-    } else if (plate && plate.at.y < 0.86) {
+    } else if (plate && plate.band === 'near' && plate.at.y < 0.9) {
       await steerTo(plate.at.x); // the street's name plate at the corner: walk to it, then up the street
     } else {
       const rd = await door.road();
