@@ -18,6 +18,15 @@ const K = (k) => num('kit.' + k);
 
 export const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };
 const inZone = (x, y) => x >= ZONE.x0 && x <= ZONE.x1 && y >= ZONE.y0 && y <= ZONE.y1;
+const DEG_PER_PI = num('code.mapwalk.deg_per_pi');
+const R10 = num('code.mapwalk.round_10');
+const R1000 = num('code.mapwalk.round_1000');
+const EDGES_MAX = num('code.mapwalk.edges_at_most');
+const BRANCHES_MAX = num('code.mapwalk.branches_at_most');
+const DOORWAYS_MAX = num('code.mapwalk.doorways_at_most');
+const EDGE_STEP = num('code.mapwalk.edge_step_segments');
+const tenth = (v) => Math.round(v * R10) / R10;
+const degree = (a) => Math.round((a * DEG_PER_PI) / Math.PI);
 
 // ---------- the lie of the land, as the drawing lays it (INV-23) ----------
 const QS = MAP.roads.find((r) => r.id === 'quay_street');
@@ -30,7 +39,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const hill = (y) =>
   y <= qsY0 + qsLen
     ? clamp((y - qsY0 - qsFlat) / (qsLen - qsFlat), 0, 1) * QS.built.climb_m
-    : QS.built.climb_m + (qsTopZ - QS.built.climb_m) * clamp((y - qsY0 - qsLen) / Math.max(0.01, qsTop - qsY0 - qsLen), 0, 1);
+    : QS.built.climb_m + (qsTopZ - QS.built.climb_m) * clamp((y - qsY0 - qsLen) / Math.max(Number.EPSILON, qsTop - qsY0 - qsLen), 0, 1);
 const reach = (x) => clamp(1 - (Math.abs(x - QS.pts[0][0]) - K('hill.full_m')) / (K('hill.zero_m') - K('hill.full_m')), 0, 1);
 function roadLevel(r, x, y, seg, f) {
   if (r.id === QS.id) return hill(y);
@@ -147,7 +156,7 @@ const LANDING = MAP.plots.find((p) => p.use === 'landing');
 const onLanding = (x, y) => !!LANDING && inPoly(x, y, LANDING.outline);
 
 // ---------- doors and rooms ----------
-const bearingOf = (deg) => [Math.round(Math.sin((deg * Math.PI) / 180) * 1000) / 1000, Math.round(Math.cos((deg * Math.PI) / 180) * 1000) / 1000];
+const bearingOf = (deg) => [Math.round(Math.sin((deg * Math.PI) / DEG_PER_PI) * R1000) / R1000, Math.round(Math.cos((deg * Math.PI) / DEG_PER_PI) * R1000) / R1000];
 const doorText = new Map();
 for (const d of (UI.prompts && UI.prompts.door_records) || []) if (d.place) doorText.set(d.place, d.text);
 export const DOORS = WL.doors.map((d) => {
@@ -171,7 +180,7 @@ for (const d of DOORS) {
   for (const rid of b.rooms) {
     const r = ROOM.get(rid);
     if (!r || !r.outline) continue;
-    const d2 = polyDist(d.x + n[0] * 0.8, d.y + n[1] * 0.8, r.outline);
+    const d2 = polyDist(d.x + n[0] * K('door.inside_m'), d.y + n[1] * K('door.inside_m'), r.outline);
     if (d2 < bestD) { bestD = d2; best = r; }
   }
   if (best) doorRoom.set(d.id, { room: best.id, nx: n[0], ny: n[1], plot: plot ? plot.id : null });
@@ -202,6 +211,25 @@ export function roomName(id) {
   const r = ROOM.get(id);
   return r ? r.name : null;
 }
+
+// ---------- what is written on the street: the fascias and the name plates (the door's places cue) ----------
+export const SIGNS = [];
+for (const p of MAP.plots) {
+  if (!p.building || !p.name) continue;
+  const r = MAP.roads.find((q) => q.id === p.street);
+  const b = bbox(p.outline);
+  let best = { d: Infinity, x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 };
+  if (r) {
+    for (let i = 0, j = p.outline.length - 1; i < p.outline.length; j = i++) {
+      const mx = (p.outline[i][0] + p.outline[j][0]) / 2,
+        my = (p.outline[i][1] + p.outline[j][1]) / 2;
+      const d = nearOn(r, mx, my).d;
+      if (d < best.d) best = { d, x: mx, y: my };
+    }
+  }
+  SIGNS.push({ text: p.name.toUpperCase(), x: best.x, y: best.y });
+}
+export const PLATES = MAP.name_plates.map((q) => ({ text: q.text, x: q.x, y: q.y }));
 
 // ---------- the walk ----------
 export function blocked(x, y, rad) {
@@ -237,38 +265,58 @@ const wrap = (a) => {
   return a;
 };
 const bearingTo = (x, y, tx, ty) => Math.atan2(tx - x, ty - y);
-export function roadAhead(x, y, yaw) {
+export function roadAhead(x, y, yaw, screenOf) {
   const sense = K('road.sense_m');
-  const on = [];
-  let nearest = null;
-  for (const r of MAP.roads) {
-    const at = nearOn(r, x, y), half = r.carriageway_m / 2;
-    const w = Math.max(r.left && r.left.width_m ? r.left.width_m : 0, r.right && r.right.width_m ? r.right.width_m : 0);
-    const [ax, ay] = r.pts[at.seg], [bx, by] = r.pts[at.seg + 1];
-    const px = ax + (bx - ax) * at.f, py = ay + (by - ay) * at.f;
-    const rec = { id: r.id, name: r.name, bearingDeg: Math.round((wrap(bearingTo(x, y, px, py) - yaw) * 180) / Math.PI), distanceM: Math.round(at.d * 10) / 10 };
-    if (at.d <= half + w) on.push(rec);
-    if (!nearest || at.d < nearest.distanceM) nearest = rec;
+  const drivable = MAP.roads.filter((r) => r.drivable);
+  let nearest = null,
+    nearestD = Infinity;
+  for (const r of drivable) {
+    const at = nearOn(r, x, y);
+    if (at.d < nearestD) { nearestD = at.d; nearest = r; }
   }
+  // the edges of the way under or nearest him, ahead: its centre line sampled and drawn to the screen
+  const edges = [];
+  if (nearest) {
+    const here = nearOn(nearest, x, y);
+    let last = null;
+    for (let s = 1; s <= EDGES_MAX; s++) {
+      const t = Math.min(1, here.f + s / Math.max(1, nearest.pts.length - 1) / EDGE_STEP);
+      const seg = Math.min(nearest.pts.length - 2, here.seg + Math.floor((here.f + s / EDGE_STEP) % 1));
+      const [ax, ay] = nearest.pts[here.seg], [bx, by] = nearest.pts[here.seg + 1];
+      const f = Math.min(1, here.f + s / EDGE_STEP);
+      const px = ax + (bx - ax) * f, py = ay + (by - ay) * f;
+      const at = screenOf(px, groundAt(px, py), py);
+      if (at && last) edges.push({ from: last, to: at });
+      if (at) last = at;
+      if (f >= 1) break;
+    }
+  }
+  // the drivable ways near him besides the one he stands on, nearest first, as their bearing in his view
   const branches = [];
-  for (const r of MAP.roads) {
+  for (const r of drivable) {
+    if (r === nearest) continue;
     const at = nearOn(r, x, y);
     if (at.d > sense) continue;
     const [ax, ay] = r.pts[at.seg], [bx, by] = r.pts[at.seg + 1];
     const px = ax + (bx - ax) * at.f, py = ay + (by - ay) * at.f;
-    if (on.some((o) => o.id === r.id)) continue;
-    branches.push({ id: r.id, name: r.name, bearingDeg: Math.round((wrap(bearingTo(x, y, px, py) - yaw) * 180) / Math.PI), distanceM: Math.round(at.d * 10) / 10 });
+    branches.push({ d: at.d, screenAngleDeg: degree(wrap(bearingTo(x, y, px, py) - yaw)) });
   }
-  branches.sort((a, b) => a.distanceM - b.distanceM);
-  const ds = K('door.sense_m');
+  branches.sort((a, b) => a.d - b.d);
   const doorways = [];
   for (const d of DOORS) {
     const dd = Math.hypot(d.x - x, d.y - y);
-    if (dd > ds) continue;
-    doorways.push({ id: d.id, text: d.text, building: d.building, bearingDeg: Math.round((wrap(bearingTo(x, y, d.x, d.y) - yaw) * 180) / Math.PI), distanceM: Math.round(dd * 10) / 10 });
+    if (dd > sense) continue;
+    const at = screenOf(d.x, groundAt(d.x, d.y), d.y);
+    if (at) doorways.push({ d: dd, at });
   }
-  doorways.sort((a, b) => a.distanceM - b.distanceM);
-  return { mode: 'foot', on, nearest, branches: branches.slice(0, 6), doorways: doorways.slice(0, 4), obstacles: [] };
+  doorways.sort((a, b) => a.d - b.d);
+  return {
+    mode: 'foot',
+    edges: edges.slice(0, EDGES_MAX),
+    branches: branches.slice(0, BRANCHES_MAX).map((b) => ({ screenAngleDeg: b.screenAngleDeg })),
+    obstacles: [],
+    doorways: doorways.slice(0, DOORWAYS_MAX).map((q) => ({ at: q.at })),
+  };
 }
 
 // the camera keeps clear of the same walls and posts (1.1.2: never inside a wall, body or car)

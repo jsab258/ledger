@@ -378,12 +378,21 @@ export function buildMapTown(scene, offset, renderer) {
     }
     return side == null ? landAt(x, y) : side;
   }
+  // A way's surface, in pieces of a few metres: a long strip on a hill would have one box as tall as the hill,
+  // and the camera's clip test (1.1.2, harness reads boxes()) would read it as a wall across the street (A4).
   function strip(sts, a, b, lift, tile, skip) {
-    const pos = [], uv = [], idx = [];
+    const out = [];
+    let pos = [], uv = [], idx = [], run = 0;
+    const flush = () => {
+      if (pos.length) out.push(shape(pos, uv, idx));
+      pos = []; uv = []; idx = []; run = 0;
+    };
     for (const seg of sts)
       for (let i = 0; i < seg.length - 1; i++) {
         const s = seg[i], t = seg[i + 1], m = (a + b) / 2;
         if (skip && skip((s.x + t.x) / 2 + s.nx * m, (s.y + t.y) / 2 + s.ny * m)) continue;
+        if (run >= 6) flush();
+        run++;
         const n = pos.length;
         for (const [p, o] of [[s, a], [s, b], [t, a], [t, b]]) {
           pos.push([p.x + p.nx * o, p.y + p.ny * o, p.z + lift]);
@@ -391,7 +400,8 @@ export function buildMapTown(scene, offset, renderer) {
         }
         idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
       }
-    return pos.length ? shape(pos, uv, idx) : null;
+    flush();
+    return out;
   }
   function curtain(sts, o, z0, z1, skip) {
     const pos = [], uv = [], idx = [];
@@ -417,7 +427,7 @@ export function buildMapTown(scene, offset, renderer) {
     const sts = stations(r);
     if (!sts.length) return;
     const half = r.carriageway_m / 2, up = order * 0.002;
-    lay[r.foot_only ? 'setts' : 'asphalt'].push(strip(sts, -half, half, up, 2));
+    lay[r.foot_only ? 'setts' : 'asphalt'].push(...strip(sts, -half, half, up, 2));
     for (const [sideOf, sgn] of [[r.left, 1], [r.right, -1]]) {
       const cut = (x, y) => onCarriageway(x, y, r);
       if (!sideOf || !sideOf.width_m) {
@@ -426,7 +436,7 @@ export function buildMapTown(scene, offset, renderer) {
       }
       const a = sgn > 0 ? half : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half;
       const kerb = sideOf.kind === 'pavement' ? r.kerb_upstand_m || 0 : 0;
-      lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(strip(sts, a, b, kerb + up, 2, cut));
+      lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(...strip(sts, a, b, kerb + up, 2, cut));
       if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut));
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }

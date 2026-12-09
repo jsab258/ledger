@@ -17442,6 +17442,76 @@
    "basis": "none",
    "chosen": true,
    "status": "working"
+  },
+  {
+   "key": "code.mapwalk.deg_per_pi",
+   "value": 180,
+   "unit": "",
+   "group": "code.mapwalk",
+   "src": "A4, slice 1: the unit conversion of a bearing in radians to degrees (a unit conversion, not a rule)",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "code.mapwalk.round_10",
+   "value": 10,
+   "unit": "",
+   "group": "code.mapwalk",
+   "src": "A4, slice 1: a tenth of a metre, the road cue's rounding",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "code.mapwalk.round_1000",
+   "value": 1000,
+   "unit": "",
+   "group": "code.mapwalk",
+   "src": "A4, slice 1: a millimetre, the road cue's rounding",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "code.mapwalk.edges_at_most",
+   "value": 64,
+   "unit": "",
+   "group": "code.mapwalk",
+   "src": "A4, slice 1: the door contract's cap on the road cue's edges (harness/door-contract.schema.json)",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "code.mapwalk.branches_at_most",
+   "value": 8,
+   "unit": "",
+   "group": "code.mapwalk",
+   "src": "A4, slice 1: the door contract's cap on the road cue's branches",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "code.mapwalk.doorways_at_most",
+   "value": 64,
+   "unit": "",
+   "group": "code.mapwalk",
+   "src": "A4, slice 1: the door contract's cap on the road cue's doorways",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
+  },
+  {
+   "key": "code.mapwalk.edge_step_segments",
+   "value": 8,
+   "unit": "",
+   "group": "code.mapwalk",
+   "src": "A4, slice 1: how many one-metre stations the road cue samples between screen points",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
   }
  ]
 }

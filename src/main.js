@@ -28,7 +28,7 @@ import { initEnv, simStep, neverLeftAway, simStopwatch } from './clock.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
-import { roomExists, roomCentre, roomName, roadAhead } from './game/mapwalk.js';
+import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES } from './game/mapwalk.js';
 import { buildActors, syncActors } from './render/sync.js';
 import { loadPeople, peopleInfo, buildCharR, poseCharR, poseClip } from './render/rig.js';
 import {
@@ -463,7 +463,8 @@ async function boot() {
     tickLog: TICKLOG,
     frameLog: FRAMELOG,
     frames: () => frames,
-    roadCue: () => roadAhead(G.tom.x, G.tom.z, cam.yaw),
+    roadCue: () => roadAhead(G.tom.x, G.tom.z, cam.yaw, screenOfMap),
+    placesCue,
     control: () => ({
       // the ferry shot is the one watched thing: while it runs nothing is his to do, and the door says so
       movesFrank: G.story.phase === 'play' && !G.paused && !ui.modal && !ui.inScene && !ui.shot,
@@ -1245,6 +1246,30 @@ function present() {
 }
 // The launch's width and height: the window is asked to take that size (a desktop window does; a tab keeps
 // its own) and the picture is fitted to whatever window there is.
+// A4: a map point (x east, y north, up) to where it stands on the page, 0 to 1 each way, or null when it is behind
+// the camera or outside the frame. The door's places and road cues are what a player sees, never a world position.
+const screenOfMap = (mx, up, my) => {
+  const v = new THREE.Vector3(mx, up, -my).project(camera);
+  if (v.z > 1) return null;
+  const x = (v.x + 1) / 2,
+    y = (1 - v.y) / 2;
+  if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return null;
+  return { x: +x.toFixed(3), y: +y.toFixed(3) };
+};
+function placesCue() {
+  const t = G.tom,
+    out = [];
+  const put = (text, kind, x, y, up) => {
+    const d = Math.hypot(x - t.x, y - t.z);
+    if (d > 80) return;
+    const at = screenOfMap(x, groundAt(x, y) + up, y);
+    if (!at) return;
+    out.push({ text, kind, at, band: d < 15 ? 'near' : d < 40 ? 'middle' : 'far', lit: false });
+  };
+  for (const q of SIGNS) put(q.text, 'sign', q.x, q.y, 3.4); // the fascia's height in the kit (kit.parade.ground_m)
+  for (const q of PLATES) put(q.text, 'name_plate', q.x, q.y, 2.5);
+  return out.slice(0, 200);
+}
 function sizeTo(w, h) {
   G.settings.layout = w + ' x ' + h;
   onSetting('layout');

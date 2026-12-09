@@ -94,9 +94,9 @@ export function makeDoor(x) {
       const t = ({ medianMs, p99Ms, p999Ms, worstMs }) => ({ medianMs, p99Ms, p999Ms, worstMs });
       return { ticks: logic.ticks, logic: t(logic), frame: t(frame) };
     },
-    // Owed: the signs, plates and landmarks drawn this frame (9.13.3's experience pass). None reported yet.
+    // The signs and name plates drawn this frame, where they stand on the page (9.13.3's experience pass; A4).
     places() {
-      return { frame: frameNow(), places: [] };
+      return { frame: frameNow(), places: x.placesCue ? x.placesCue() : [] };
     },
     // The road or pavement ahead as a player reads it (9.13.3's experience pass; A4): the ways he stands on and
     // near, their direction in his view (0 ahead, positive right), and the doors near him. Never his position.
