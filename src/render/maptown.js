@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
+import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
 import { townMap, townRooms } from '../game/spine.js';
 import { num, text } from '../game/data.js';
 import WL from '../../harness/whitelist.json' with { type: 'json' };
@@ -292,7 +292,7 @@ export function buildMapTown(scene, offset, renderer) {
     sash: L({ map: sashTex() }),
     glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
     // plate glass seen from the street: its outer face carries the street's reflection, its inner face a plain tint
-    streetGlass: new THREE.MeshStandardMaterial({ color: '#c9d4d6', transparent: true, opacity: 0.34, roughness: 0.02, metalness: 1, depthWrite: false }),
+    streetGlass: new THREE.MeshStandardMaterial({ color: '#dfe6e6', transparent: true, opacity: 0.5, roughness: 0.02, metalness: 1, envMapIntensity: 1.6, depthWrite: false }),
     glassInner: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.BackSide }),
     water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
     iron: paint('#1b1d1e'),
@@ -616,8 +616,11 @@ export function buildMapTown(scene, offset, renderer) {
         panes.push(q);
         trims.push(bx(0.07, 0.1, head - riser, a, hd + 0.02, riser), bx(0.07, 0.1, head - riser, b, hd + 0.02, riser));
       }
-      put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
+      const pane = put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
       if (inside) {
+        // the picture in the glass is taken by day: it fades as night comes on, so no day sky shows in it after dark
+        const full = M.streetGlass.envMapIntensity;
+        if (pane) pane.onBeforeRender = () => (M.streetGlass.envMapIntensity = full * (1 - 0.92 * U.uNight.value));
         put(g, panes, M.glassInner, 'shop glass, inner face');
         if (!mapTown.glassAt) mapTown.glassAt = [...at(0, hd + 0.6), Lv + 1.5]; // just outside the glass, at eye height
       }
@@ -1084,8 +1087,11 @@ export function buildMapTown(scene, offset, renderer) {
     M.streetGlass.visible = false;
     eye.update(renderer, scene);
     M.streetGlass.visible = true;
-    M.streetGlass.envMap = target.texture;
+    // made ready for a smooth material here and now, not in the middle of a later frame
+    const maker = new THREE.PMREMGenerator(renderer);
+    M.streetGlass.envMap = maker.fromCubemap(target.texture).texture;
     M.streetGlass.needsUpdate = true;
+    target.dispose();
   }
   return root;
 }
