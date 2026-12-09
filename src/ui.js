@@ -10,6 +10,8 @@ import { lightWord } from './light.js';
 import { toScreen } from './render/sync.js';
 import { groundY } from './map.js';
 import { num } from './game/data.js';
+import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, axDefaults } from './ax_options.js';
+import { narratePrompts } from './narrate.js';
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
 
 const $ = (id) => document.getElementById(id);
@@ -48,8 +50,23 @@ export function initUI(camera) {
   $('dialog').addEventListener('click', (e) => {
     if (!e.target.closest('.opt')) advance();
   });
+  // AX-04, AX-09: the audio rows' and the read-aloud switches' defaults are the data's (ui-text.json), under
+  // whatever the player has stored. A setting stored before the five sliders (one volume and a music level,
+  // each nought to one) is carried over as the same share of its slider, once, and the old keys go.
+  Object.assign(G.settings, axDefaults());
   try {
-    Object.assign(G.settings, JSON.parse(localStorage.getItem('ledger.settings') || '{}'));
+    const kept = JSON.parse(localStorage.getItem('ledger.settings') || '{}');
+    for (const [old, row] of [
+      ['vol', VOLUMES[0]],
+      ['music', VOLUMES[VOLUMES.length - 1]],
+    ]) {
+      if (typeof kept[old] === 'number' && kept[row.key] === undefined) {
+        const r = axRow(row.id);
+        kept[row.key] = Math.round(r.min + clamp(kept[old], 0, 1) * (r.max - r.min));
+      }
+      delete kept[old];
+    }
+    Object.assign(G.settings, kept);
   } catch (e) {
     /* no storage */
   }
@@ -239,6 +256,7 @@ export function setPrompts(list) {
   $('prompt').innerHTML = list
     .map((p) => `<div data-door="prompt"><kbd data-door="key">${ui.pad ? PAD_NAMES[p.k] || p.k : p.k}</kbd>${esc(p.t)}</div>`)
     .join('');
+  narratePrompts(list.map((p) => ({ k: ui.pad ? PAD_NAMES[p.k] || p.k : p.k, t: p.t }))); // AX-09: the prompts read aloud, when asked for
 }
 // A line heard on the street. cls: 'face' when it is said to him about him, 'over' when overheard.
 export function sub(text, who, cls = '', secs) {
@@ -745,7 +763,19 @@ export function settingsHTML() {
   <h2>Play</h2><label>Mouse sensitivity ${rng('sens', 0.3, 2.5)}</label><label>Invert vertical look ${chk('invertY')}</label><label>Touch controls ${chk('touch')}</label><label>Show key prompts ${chk('prompts')}</label><label>Show first hints ${chk('hints')}</label>
   <h2>Assists (each changes only its own thing)</h2><label>Seeing: outline the people he can see who are facing him ${chk('eyes')}</label><label>Slower fights ${chk('slowFights')}</label><label>Driving help ${chk('driveHelp')}</label><label>Longer walks for a witness ${chk('longWalks')}</label><label>Hints again ${chk('hintsAgain')}</label><label>Sound shown in words ${chk('soundShown')}</label>
   <h2>Live talk</h2><label>Let an AI voice what people say when he talks freely ${chk('liveTalk')}</label><p>The game always decides what happens. With this off, people answer in their written lines.</p>
-  <h2>Sound</h2><label>Volume ${rng('vol', 0, 1)}</label><div class="row"><button class="btn" data-act="back">Back</button></div>`;
+  <h2>Sound</h2>${VOLUMES.map((v) => {
+    // AX-04: five sliders, each 0 to 100, each its own bus (the words, ends and defaults are ui-text.json's rows)
+    const r = axRow(v.id);
+    return `<label title="${esc(r.line)}">${esc(r.label)} <input type="range" data-set="${v.key}" min="${r.min}" max="${r.max}" step="${num('audio.slider_step')}" value="${s[v.key]}"></label>`;
+  }).join('')}${SOUND_SWITCHES.map((w) => {
+    const r = axRow(w.id);
+    return `<label title="${esc(r.line)}">${esc(r.label)} ${chk(w.key)}</label>`;
+  }).join('')}
+  <h2>Reading aloud</h2>${READ_SWITCHES.map((w) => {
+    // AX-09: read menus aloud, and the prompts in play, each off until asked for
+    const r = axRow(w.id);
+    return `<label title="${esc(r.line)}">${esc(r.label)} ${chk(w.key)}</label>`;
+  }).join('')}<div class="row"><button class="btn" data-act="back">Back</button></div>`;
 }
 export function bindSettings(onChange) {
   $('book')

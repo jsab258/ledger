@@ -39,6 +39,8 @@ import { book, bookFaults, knownNames, openNow, moneyNow, syncOpen, ledgerSeen }
 import { LS, PARTS, ledgerRows, peoplePages } from './ledger_screen.js';
 import { measures, activeAsk } from './measures.js';
 import { serialize } from './saving.js';
+import { soundDesk } from './audio.js';
+import { SPOKEN } from './narrate.js';
 import { makeChecks } from './checks.js';
 import { frontUp as fightFrontUp, setOn as fightSetOn, input as fightInput, block as fightBlock, climb as fightClimb, end as fightEnd, grab as fightGrab, faceOf as fightFaceOf, handProps as fightHandProps, carried as fightCarried } from './fight.js';
 
@@ -676,6 +678,10 @@ export function installHook(x) {
     pauseFaults: () => PAUSE.faults,
     saveText: serialize,
     wait,
+    // AX-04: the level meters on each bus, the gains as set, and the ways in (for the check at 0 and 100)
+    sound: soundDesk,
+    // AX-09: the speech events asked for, oldest first (the menu walk's log)
+    spoken: () => SPOKEN.map((s) => Object.assign({}, s)),
   };
   hook.check = makeChecks(hook, x);
   window.LEDGER = hook;

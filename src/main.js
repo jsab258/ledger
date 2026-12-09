@@ -11,7 +11,7 @@ import { unpackPeople } from './people_save.js';
 import { num } from './game/data.js';
 import { spineFaults } from './game/spine.js';
 import { townStopwatch, townSpentMs, townReady } from './game/town.js';
-import { R } from './util.js';
+import { R, esc } from './util.js';
 import { showFaults } from './ui.js';
 import { gameStep, gameLoaded, gameHook } from './game/index.js';
 import { passStopwatch, slowestPass, everyStepPassTimed, on, tell } from './game/core.js';
@@ -108,7 +108,9 @@ import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
 import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
-import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds } from './audio.js';
+import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds, applySoundOptions } from './audio.js';
+import { initNarration, narrateLedger, narrateLedgerShut, speak } from './narrate.js';
+import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, narrationOffer, ON_OFF } from './ax_options.js';
 import { initSave, saveNow, findSave, restore, saveWhere, saveToSlot, deleteSlot, listSaves, savedText, SAVES } from './saving.js';
 import { savesHTML, confirmHTML, rungWords, SAVE_WORDS, LOAD_TITLE } from './save_screen.js';
 
@@ -366,6 +368,21 @@ async function boot() {
       panel(settingsHTML(), 'settings');
       bindSettings(onSetting);
     },
+    // AX-09: the offer on the first menu. The question, No in hand; either answer is kept and the offer goes
+    // (the switch stays in Settings, under Reading aloud).
+    readoffer: () => {
+      const o = narrationOffer();
+      if (!o) return;
+      panel(`<h1>${esc(axRow(READ_SWITCHES[0].id).label)}</h1><p>${esc(o.text)}</p><div class="row"><button class="btn" data-act="readanswer" data-arg="no" data-focus="1">${esc(o.no)}</button><button class="btn alt" data-act="readanswer" data-arg="yes">${esc(o.yes)}</button></div>`, 'readoffer');
+    },
+    readanswer: (arg) => {
+      G.settings.readMenus = arg === 'yes';
+      G.settings.readAsked = true;
+      saveSettings();
+      if (G.settings.readMenus) speak(axRow(READ_SWITCHES[0].id).label + ', ' + ON_OFF[0], 'offer');
+      back();
+      if (G.story.phase === 'title') showTitle();
+    },
   });
   addEventListener('resize', () => resize(false));
   // The title works by keys alone (and so through the door's press, whose keys are not a person's own and
@@ -401,6 +418,7 @@ async function boot() {
     }
   });
   initTalk();
+  initNarration(); // AX-09
   initSave().then(async () => {
     saveInfo = await findSave();
     if (G.story.phase === 'title') showTitle();
@@ -545,6 +563,10 @@ function onSetting(k) {
   if (k === 'touch') show('touch', G.settings.touch && G.story.phase === 'play');
   // AX-02 (B-087): the subtitle options are marks on the page's root; the stylesheet answers them.
   if (k === 'subSize' || k === 'subBox' || k === 'subSpeaker' || k === 'chatterSubs') applySubtitleOptions();
+  // AX-04: a volume or a sound switch is set on its own bus at once (src/audio.js)
+  if (VOLUMES.some((v) => v.key === k) || SOUND_SWITCHES.some((w) => w.key === k)) applySoundOptions();
+  // AX-09: once the switch has been set by hand the first menu's offer has its answer
+  if (k === READ_SWITCHES[0].key) G.settings.readAsked = true;
 }
 // ---------- the Ledger screen ----------
 // Opens anywhere with L and closes with L or Esc. It pauses the game, or the talk or written line under it,
@@ -564,6 +586,7 @@ function drawLedger() {
   }
   const page = el.querySelector('.lpg.on');
   if (page && page.scrollIntoView) page.scrollIntoView({ block: 'nearest' });
+  narrateLedger(el); // AX-09: the part, the page and the line in hand, said as they change
 }
 function openLedger(device = 'keyboard', part) {
   if (G.story.phase !== 'play' || ui.modal === 'ledger') return false;
@@ -589,6 +612,7 @@ function openLedger(device = 'keyboard', part) {
 }
 function closeLedger() {
   if (ui.modal !== 'ledger') return;
+  narrateLedgerShut();
   show('ledgerp', false);
   visitEnd();
   if (G.settings.ledgerPart !== LS.part) {
@@ -913,7 +937,16 @@ function showTitle() {
     { t: 'Credits', act: 'titlecredits', alt: 1 },
     { t: 'Quit', act: 'quit', alt: 1 },
   );
+  // AX-09: read menus aloud is offered on the first menu, until it is answered here or set in Settings. It
+  // stands last, so the title's first item (Continue, or New game) is the one a first Enter takes, as before.
+  const offer = narrationOffer();
+  if (offer && !G.settings.readAsked) items.push({ t: offer.text, act: 'readoffer', alt: 1 });
   titleMenu(items, true);
+  // with the switch on the first item is in hand as the title comes up, so it is said without a key first
+  if (G.settings.readMenus && !ui.modal) {
+    const first = document.querySelector('#tmenu button');
+    if (first) first.focus();
+  }
 }
 // ---------- 6.4, AX-07: the save and load screens ----------
 // Save game (from the pause menu): the eight slots; an empty one is saved into at once, a filled one asks first.

@@ -17604,6 +17604,34 @@
    "basis": "none",
    "chosen": false,
    "status": "working"
+  },
+  {
+   "key": "audio.voices_clear_lift_db",
+   "value": 6,
+   "unit": "dB",
+   "group": "audio",
+   "src": "AX-04 (voices clear lifts voices over the street by 6 dB)",
+   "basis": "real",
+   "chosen": false
+  },
+  {
+   "key": "audio.slider_step",
+   "value": 5,
+   "unit": "",
+   "group": "audio",
+   "src": "AX-04 (five sliders, each 0 to 100); builder's first value: one press of an arrow key moves a slider by five",
+   "basis": "none",
+   "chosen": false
+  },
+  {
+   "key": "code.narrate.log_keeps",
+   "value": 500,
+   "unit": "",
+   "group": "code.narrate",
+   "src": "AX-09 (the menu walk's log of speech events); builder's first value: how many the page keeps",
+   "basis": "code",
+   "chosen": false,
+   "status": "working"
   }
  ]
 }

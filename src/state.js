@@ -120,8 +120,8 @@ export const G = Object.assign(freshState(), {
     longWalks: false,
     hintsAgain: false,
     soundShown: false,
-    vol: 0.8,
-    music: 0.6,
+    // AX-04, AX-09: the five volumes, mono, voices clear, soften loud noises and the two read-aloud switches
+    // take their defaults from data/ui-text.json's rows (src/ax_options.js axDefaults, set in ui.js initUI)
     sens: 1,
     invertY: false,
     touch: false,

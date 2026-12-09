@@ -1,15 +1,29 @@
 // Sound made in the page: rain, the river, gulls, a ship's horn far off, the office radio, footsteps that carry at night, a sparse score.
 // Also holds, for 8.11.1 and TP-06.2 (TP-05): a sound asked for inside a logic step is made when the step has ended (holdSounds, makeHeldSounds).
+// Builds: AX-04 (five volumes, each on a bus of its own: everything, voices, effects, the street, music; mono;
+// voices clear; soften loud noises; a level meter on every bus for the check at 0 and 100: soundDesk).
 import { G } from './state.js';
+import { num } from './game/data.js';
+import { VOLUMES, volumeShare } from './ax_options.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
 
 const A = { ctx: null, room: null };
+// AX-04: the buses. Every sound goes out through exactly one of four (voices, effects, the street, music), dry by
+// the bus's out and wet (its share of the one reverb) by the bus's wet, both set by that bus's slider and by
+// nothing else; the four meet in the master, which the first slider and the mono switch set. So a slider at 0
+// leaves its bus silent, echo and all, and moves no other bus.
+const BUS = {}; // voices, effects, street, music: { out, wet }
+const WET = new Map(); // a dry way in (sfxBus, world, voiceIn, amb, mus, radioBus) -> its bus's wet
+const applied = {}; // what was last set on the nodes, so a change is made once, at once
 let master,
   amb,
   sfxBus,
   world,
   worldWet,
+  voiceIn,
+  voiceWet,
+  radioBus,
   mus,
   rev,
   rainG,
@@ -38,19 +52,33 @@ export function initAudio() {
   }
   const c = A.ctx;
   master = c.createGain();
-  master.gain.value = G.settings.vol;
   master.connect(c.destination);
+  for (const name of ['voices', 'effects', 'street', 'music']) {
+    const out = c.createGain(),
+      wet = c.createGain();
+    out.connect(master);
+    BUS[name] = { out, wet };
+  }
+  // the street: rain, the river, the hum of the town, gulls, the far horn
   amb = c.createBiquadFilter();
   amb.type = 'lowpass';
   amb.frequency.value = 18000;
-  amb.connect(master);
+  amb.connect(BUS.street.out);
+  // effects: the page's own small sounds (sfxBus) and the world's doors, blows and cars (world, which carries
+  // further at night and less in rain)
   sfxBus = c.createGain();
-  sfxBus.connect(master);
+  sfxBus.connect(BUS.effects.out);
   world = c.createGain();
-  world.connect(master);
+  world.connect(BUS.effects.out);
+  // voices carry as the world's sounds do, on a way of their own
+  voiceIn = c.createGain();
+  voiceIn.connect(BUS.voices.out);
+  // music: the score (quieter indoors) and the radio
   mus = c.createGain();
-  mus.gain.value = G.settings.music * 0.5;
-  mus.connect(master);
+  mus.gain.value = 0.5;
+  mus.connect(BUS.music.out);
+  radioBus = c.createGain();
+  radioBus.connect(BUS.music.out);
   // a plain reverb from decaying noise
   const len = c.sampleRate * 2.6,
     ir = c.createBuffer(2, len, c.sampleRate);
@@ -64,10 +92,17 @@ export function initAudio() {
   rg.gain.value = 0.5;
   rev.connect(rg);
   rg.connect(master);
+  for (const name in BUS) BUS[name].wet.connect(rev);
   worldWet = c.createGain();
   worldWet.gain.value = 0.1;
   world.connect(worldWet);
-  worldWet.connect(rev);
+  worldWet.connect(BUS.effects.wet);
+  voiceWet = c.createGain();
+  voiceWet.gain.value = 0.1;
+  voiceIn.connect(voiceWet);
+  voiceWet.connect(BUS.voices.wet);
+  WET.set(sfxBus, BUS.effects.wet).set(world, BUS.effects.wet).set(voiceIn, BUS.voices.wet);
+  WET.set(amb, BUS.street.wet).set(mus, BUS.music.wet).set(radioBus, BUS.music.wet);
   noiseBuf = c.createBuffer(1, c.sampleRate * 3, c.sampleRate);
   const nd = noiseBuf.getChannelData(0);
   for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
@@ -99,8 +134,100 @@ export function initAudio() {
   engG.gain.value = 0;
   engO.connect(engF);
   engF.connect(engG);
-  engG.connect(master);
+  engG.connect(BUS.effects.out); // a car is an effect (ax.vol_effects: doors, blows, cars and the rest)
   engO.start();
+  applySoundOptions();
+}
+// AX-04: the five sliders and two of the three switches, set on the nodes at once and exactly (a slider at 0 is a
+// gain of 0, not a fade towards it). Each slider sets its own bus alone; voices clear lifts the voices bus by
+// tune.json audio.voices_clear_lift_db; mono folds the master to one channel, which the output plays in both
+// ears. (Soften loud noises is at the making of each sound: softenFor, below.) Called when a setting changes and
+// every frame; it writes only what has changed.
+const VOICES_CLEAR = Math.pow(10, num('audio.voices_clear_lift_db') / 20); // decibels to a gain
+export function applySoundOptions() {
+  if (!A.ctx) return;
+  const s = G.settings,
+    set = (name, param, v) => {
+      if (applied[name] === v) return;
+      applied[name] = v;
+      param.cancelScheduledValues(A.ctx.currentTime);
+      param.value = v;
+    };
+  for (const row of VOLUMES) {
+    const k = volumeShare(s, row);
+    if (row.bus === 'master') set('master', master.gain, k);
+    else {
+      const v = row.bus === 'voices' && s.voicesClear ? k * VOICES_CLEAR : k;
+      set(row.bus + '.out', BUS[row.bus].out.gain, v);
+      set(row.bus + '.wet', BUS[row.bus].wet.gain, v);
+    }
+  }
+  const mono = !!s.mono;
+  if (applied.mono !== mono) {
+    applied.mono = mono;
+    master.channelCountMode = mono ? 'explicit' : 'max';
+    master.channelCount = mono ? 1 : 2;
+  }
+}
+// AX-04's level meters, for the check with each slider at 0 and 100 (the test hook's sound()): one meter on
+// each bus, fed by what the bus sends out, dry and wet together; one on the master; and one on the difference
+// between the two ears, which is silent when the sound is mono. Made the first time they are asked for, so play
+// carries none. ins gives a check the ways into each bus, to put a steady tone of its own on it.
+let desk = null;
+export function soundDesk() {
+  const c = A.ctx;
+  if (!c) return null;
+  if (!desk) {
+    const quiet = c.createGain(); // keeps the meters running and adds nothing to what is heard
+    quiet.gain.value = 0;
+    quiet.connect(c.destination);
+    const meter = (...from) => {
+      const an = c.createAnalyser();
+      for (const n of from) n.connect(an);
+      an.connect(quiet);
+      return { an, buf: new Float32Array(an.fftSize) };
+    };
+    desk = { meters: {} };
+    for (const name in BUS) desk.meters[name] = meter(BUS[name].out, BUS[name].wet);
+    desk.meters.master = meter(master);
+    // the two ears as the output hears them: one channel is played in both
+    const ears = c.createGain(),
+      split = c.createChannelSplitter(2),
+      minus = c.createGain(),
+      diff = c.createGain();
+    ears.channelCountMode = 'explicit';
+    ears.channelCount = 2;
+    minus.gain.value = -1;
+    master.connect(ears);
+    ears.connect(split);
+    split.connect(diff, 0);
+    split.connect(minus, 1);
+    minus.connect(diff);
+    desk.meters.ears_apart = meter(diff);
+  }
+  const levels = {};
+  for (const name in desk.meters) {
+    const m = desk.meters[name];
+    m.an.getFloatTimeDomainData(m.buf);
+    let sum = 0,
+      peak = 0;
+    for (let i = 0; i < m.buf.length; i++) {
+      sum += m.buf[i] * m.buf[i];
+      peak = Math.max(peak, Math.abs(m.buf[i]));
+    }
+    levels[name] = { rms: Math.sqrt(sum / m.buf.length), peak };
+  }
+  const gains = { master: master.gain.value };
+  for (const name in BUS) gains[name] = BUS[name].out.gain.value;
+  return {
+    levels,
+    gains,
+    mono: master.channelCount === 1,
+    softening: !!G.settings.loudSoftening,
+    ctx: c,
+    ins: { voices: voiceIn, effects: sfxBus, street: amb, music: radioBus },
+    wets: { voices: BUS.voices.wet, effects: BUS.effects.wet, street: BUS.street.wet, music: BUS.music.wet },
+  };
 }
 // A sound asked for inside a logic step is made by the page once that step has ended (TECH-PLAN 5: what is
 // shown is read after the steps; 9.13.1: presentation is a layer of its own; 8.11.1 and TP-06.2: the logic
@@ -130,8 +257,18 @@ function env(g, t, a, peak, d) {
   g.gain.exponentialRampToValueAtTime(peak, t + a);
   g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
 }
+// AX-04, soften loud noises: a sound whose own loudness (LOUD, below) is over a slammed door's is made at the
+// door's, every part of it by the same share, so a bang keeps its shape and loses its height. softK is that
+// share while sfx() makes one sound's parts, and one otherwise. Only the making changes: what was asked for and
+// how far it carries (heard, the noise rules) are as before (G24: an assist changes nothing in the world).
+let softK = 1;
+const softenFor = (name) => (G.settings.loudSoftening && LOUD[name] > LOUD.door ? LOUD.door / LOUD[name] : 1);
 function tone(type, f0, f1, dur, vol, o = {}) {
-  if (held) return void held.push(() => tone(type, f0, f1, dur, vol, o));
+  const v = vol * softK;
+  if (held) return void held.push(() => makeTone(type, f0, f1, dur, v, o));
+  makeTone(type, f0, f1, dur, v, o);
+}
+function makeTone(type, f0, f1, dur, vol, o) {
   const c = A.ctx,
     t = c.currentTime + (o.at || 0),
     os = c.createOscillator(),
@@ -141,18 +278,24 @@ function tone(type, f0, f1, dur, vol, o = {}) {
   if (f1) os.frequency.exponentialRampToValueAtTime(f1, t + dur);
   env(g, t, o.a || 0.01, vol, dur);
   os.connect(g);
-  g.connect(o.dry === false ? rev : o.bus || sfxBus);
+  const dry = o.bus || sfxBus,
+    wet = WET.get(dry) || BUS.effects.wet; // the echo goes out by the same bus as the sound
+  g.connect(o.dry === false ? wet : dry);
   if (o.wet) {
     const w = c.createGain();
     w.gain.value = o.wet;
     g.connect(w);
-    w.connect(rev);
+    w.connect(wet);
   }
   os.start(t);
   os.stop(t + dur + (o.a || 0.01) + 0.1);
 }
 function burst(freq, q, dur, vol, o = {}) {
-  if (held) return void held.push(() => burst(freq, q, dur, vol, o));
+  const v = vol * softK;
+  if (held) return void held.push(() => makeBurst(freq, q, dur, v, o));
+  makeBurst(freq, q, dur, v, o);
+}
+function makeBurst(freq, q, dur, vol, o) {
   const c = A.ctx,
     t = c.currentTime + (o.at || 0),
     s = c.createBufferSource(),
@@ -166,12 +309,13 @@ function burst(freq, q, dur, vol, o = {}) {
   env(g, t, o.a || 0.004, vol, dur);
   s.connect(f);
   f.connect(g);
-  g.connect(o.bus || sfxBus);
+  const dry = o.bus || sfxBus;
+  g.connect(dry);
   if (o.wet) {
     const w = c.createGain();
     w.gain.value = o.wet;
     g.connect(w);
-    w.connect(rev);
+    w.connect(WET.get(dry) || BUS.effects.wet);
   }
   s.start(t, Math.random() * 2);
   s.stop(t + dur + 0.2);
@@ -187,7 +331,7 @@ export function voice(who, text, loud = 0.6) {
   if (!A.ctx) return;
   const n = Math.min(14, Math.max(2, Math.round(String(text).length / 9)));
   const base = 110 + ((String(who).length * 37) % 90);
-  for (let i = 0; i < n; i++) tone('sawtooth', base + rnd(-14, 26), base + rnd(-20, 20), 0.09, 0.05 * loud, { at: i * 0.11, bus: world, a: 0.01 });
+  for (let i = 0; i < n; i++) tone('sawtooth', base + rnd(-14, 26), base + rnd(-20, 20), 0.09, 0.05 * loud, { at: i * 0.11, bus: voiceIn, a: 0.01 });
 }
 const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
 export function sfx(name, loud) {
@@ -197,6 +341,14 @@ export function sfx(name, loud) {
     for (let i = 0; i < +name.slice(5); i++) tone('sine', 523, 0, 1.4, 0.12 * (loud || 0.5) * 2, { at: i * 1.1, bus: world, wet: 0.7 });
     return;
   }
+  softK = softenFor(name);
+  try {
+    sfxParts(name, loud);
+  } finally {
+    softK = 1;
+  }
+}
+function sfxParts(name, loud) {
   switch (name) {
     case 'tick':
       burst(3200, 3, 0.02, 0.03);
@@ -263,10 +415,11 @@ export function sfx(name, loud) {
   }
 }
 function radio() {
-  burst(2200, 2, 0.09, 0.14);
+  // AX-04: the radio is on the music bus (ax.vol_music sets the radio and any music)
+  burst(2200, 2, 0.09, 0.14, { bus: radioBus });
   for (let i = 0; i < 7; i++)
-    tone('sawtooth', rnd(150, 240), rnd(140, 260), 0.1, 0.035, { at: 0.12 + i * 0.13, bus: sfxBus });
-  burst(2200, 2, 0.06, 0.1, { at: 1.1 });
+    tone('sawtooth', rnd(150, 240), rnd(140, 260), 0.1, 0.035, { at: 0.12 + i * 0.13, bus: radioBus });
+  burst(2200, 2, 0.06, 0.1, { at: 1.1, bus: radioBus });
 }
 const SCALE = [146.83, 174.61, 196, 220, 261.63, 293.66, 349.23, 392, 440]; // D minor, mostly
 // Footsteps: his own are as loud as their reach (listen at three in the morning and you will hear the rule). Stepped
@@ -289,8 +442,8 @@ export function audioStep(dt) {
     inside = t.space !== 'street',
     now = c.currentTime,
     title = G.story.phase === 'title';
-  master.gain.setTargetAtTime(G.settings.vol, now, 0.2);
-  mus.gain.setTargetAtTime(G.settings.music * (inside ? 0.3 : 0.5), now, 0.5);
+  applySoundOptions(); // AX-04: the sliders and switches, each on its own bus
+  mus.gain.setTargetAtTime(inside ? 0.3 : 0.5, now, 0.5); // the score, quieter indoors; its slider is the music bus
   amb.frequency.setTargetAtTime(inside ? 700 : t.inCar ? 1800 : 18000, now, 0.2);
   // noise, said with sound alone: the same rule as the noise radius. Footsteps, a car door, a shout carry at night and in quiet
   // streets, and drown under rain and the noon street
@@ -299,6 +452,8 @@ export function audioStep(dt) {
     A.carry = k;
     world.gain.setTargetAtTime(0.34 + 0.62 * k, now, 0.4);
     worldWet.gain.setTargetAtTime(inside ? 0.05 : 0.07 * k * k, now, 0.4);
+    voiceIn.gain.setTargetAtTime(0.34 + 0.62 * k, now, 0.4); // a voice carries as any sound of the world does
+    voiceWet.gain.setTargetAtTime(inside ? 0.05 : 0.07 * k * k, now, 0.4);
   }
   const quay = clamp(1 - Math.abs((t.inCar ? G.car.z : inside ? 0 : t.z) - 62) / 60, 0, 1);
   rainG.gain.setTargetAtTime(w.rain * 0.5 * (inside ? 0.5 : 1), now, 0.5);
@@ -351,8 +506,8 @@ export function audioStep(dt) {
     if (!inside) {
       const two = Math.random() < 0.4 ? [0, 3.4] : [0];
       for (const at of two) {
-        tone('sawtooth', 87, 86, 2.6, 0.065, { at, a: 0.5, dry: false });
-        tone('sawtooth', 110, 109, 2.6, 0.05, { at, a: 0.5, dry: false });
+        tone('sawtooth', 87, 86, 2.6, 0.065, { at, a: 0.5, dry: false, bus: amb });
+        tone('sawtooth', 110, 109, 2.6, 0.05, { at, a: 0.5, dry: false, bus: amb });
       }
     }
   }
@@ -387,7 +542,7 @@ export function audioStep(dt) {
       os.connect(f);
       f.connect(g);
       g.connect(mus);
-      g.connect(rev);
+      g.connect(BUS.music.wet);
       os.start(now);
       os.stop(now + 11.5);
     }
