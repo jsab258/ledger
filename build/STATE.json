@@ -2000,5 +2000,13 @@
    "at": "2026-12-09T08:14+01:00",
    "percent": 50
   }
+ },
+ "flash": {
+  "model": "deepseek-flash",
+  "from_step": "A4a",
+  "cap_dollars": 15,
+  "cap_words": "$15 per week for now but after the first week we'll decide how to combine claude and deepseek and how to save mney",
+  "cap_source": "his chat, 8 Dec 2026 22:16 (DECISIONS.md); his pick A of 20:33: Flash first on every step, Fable or Opus after one failed Flash attempt",
+  "slices": []
  }
 }
