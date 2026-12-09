@@ -46,6 +46,7 @@ import {
   fade,
   settingsHTML,
   bindSettings,
+  applySubtitleOptions,
   sub,
   $,
   saveSettings,
@@ -525,6 +526,8 @@ function onSetting(k) {
   if (k === 'bright') document.getElementById('c').style.filter = 'brightness(' + (G.settings.bright || 1) + ')';
   if (k === 'quality') setQuality(G.settings.quality);
   if (k === 'touch') show('touch', G.settings.touch && G.story.phase === 'play');
+  // AX-02 (B-087): the subtitle options are marks on the page's root; the stylesheet answers them.
+  if (k === 'subSize' || k === 'subBox' || k === 'subSpeaker' || k === 'chatterSubs') applySubtitleOptions();
 }
 // ---------- the Ledger screen ----------
 // Opens anywhere with L and closes with L or Esc. It pauses the game, or the talk or written line under it,
@@ -885,6 +888,7 @@ function showTitle() {
   items.push(
     { t: 'New game', act: 'new', alt: !!saveInfo },
     { t: 'How the town watches', act: 'titlehow', alt: 1 },
+    { t: 'Subtitles', act: 'titlesettings', alt: 1 },
     { t: 'Settings', act: 'titlesettings', alt: 1 },
     { t: 'Design notes', act: 'titlenotes', alt: 1 },
     { t: 'Source and files', act: 'titlefiles', alt: 1 },

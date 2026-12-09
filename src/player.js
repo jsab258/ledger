@@ -318,8 +318,9 @@ export function onKey(code) {
   else if (code === 'KeyT') useKey('T');
   else if (code === 'KeyF') carKey();
   else if (code === 'KeyQ') {
+    // B-086: no fronting up in a map room (the act has no staging there; the talk is its act).
     const P = target();
-    if (P && !G.tom.inCar) frontUp(P);
+    if (P && !G.tom.inCar && !roomExists(G.tom.space)) frontUp(P);
   } else if (code === 'KeyR') {
     if (F.on) climb();
   } else if (code === 'KeyX') backDown();
@@ -503,7 +504,10 @@ export function buildPrompts() {
         run: () => talkTo(P),
         person: true,
       });
-    if (!P.keeper) out.push({ k: 'Q', t: 'Front up' });
+    // B-086: the front-up act is staged in the prototype's rooms (the opponent's place in the fight, the
+    // camera, the room's props); a map room draws its people from mapstand (B-083) and has no fight staging,
+    // so the Q prompt is not offered there. The talk is the map room's act (6.7).
+    if (!P.keeper && !roomExists(t.space)) out.push({ k: 'Q', t: 'Front up' });
   }
   // the hands-on run's fault: Ron wanted a word, stood beside Tom at the office door, and E only went through the
   // door. Somebody who has something to say to him and stands within reach is offered before a door, whichever way
@@ -1031,7 +1035,7 @@ function initTouch(cv) {
       'Front',
       () => {
         const P = target();
-        if (P) frontUp(P);
+        if (P && !roomExists(G.tom.space)) frontUp(P); // B-086: no fronting up in a map room
       },
     ],
     [

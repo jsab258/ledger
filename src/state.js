@@ -107,6 +107,13 @@ export const G = Object.assign(freshState(), {
     reduceMotion: false,
     prompts: true,
     chatterSubs: true,
+    // AX-02 (B-087): the subtitle options, as data/ui-text.json ax.subtitle_* gives them. Size is three
+    // steps (Small 34, Standard 39, Large 48 units; read at 1280 by 720 as 22.7, 26, 32 px, Small raised to
+    // the house floor of 24 px); the box is none, behind the line only (half) or the full width; the
+    // speaker's name is on by default for named people.
+    subSize: 'Standard',
+    subBox: 'Half box',
+    subSpeaker: 'on',
     eyes: false,
     slowFights: false,
     driveHelp: false,

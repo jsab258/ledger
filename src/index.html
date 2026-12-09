@@ -189,6 +189,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 #docket,#hp,#plate,#expo,#fare,#ladder,#waitbar,#obj,#ask,#news{display:none !important}
 /* nothing under 24 units, at any window size */
 #subs .s,#subs .s.over,#subs .s b,#prompt div,#noted,#dialog,#dialog *,#talk,#talk *,#book,#book *,#lbook,#lbook *,#tmenu .btn,#title .foot,#title .s,#fade,#loadmsg,#watch{font-size:24px !important;line-height:1.3 !important}
+/* AX-02 (B-087): the subtitle options. The data's three sizes are 34, 39 and 48 units (ui-text.json
+   ax.subtitle_size); at the page's window that is about 23, 26 and 32 px, and Small is raised to the house
+   floor of 24 px above. The box is none, behind the line (half) or the full width; the speaker's name can be
+   turned off. Each mark is set by applySubtitleOptions() from the settings. */
+html[data-subsize="small"] #subs .s,html[data-subsize="small"] #subs .s.over,html[data-subsize="small"] #subs .s b,html[data-subsize="small"] #talk .log p[data-door="subtitle"],html[data-subsize="small"] #talk .log p[data-door="subtitle"] *{font-size:24px !important}
+html[data-subsize="standard"] #subs .s,html[data-subsize="standard"] #subs .s.over,html[data-subsize="standard"] #subs .s b,html[data-subsize="standard"] #talk .log p[data-door="subtitle"],html[data-subsize="standard"] #talk .log p[data-door="subtitle"] *{font-size:26px !important}
+html[data-subsize="large"] #subs .s,html[data-subsize="large"] #subs .s.over,html[data-subsize="large"] #subs .s b,html[data-subsize="large"] #talk .log p[data-door="subtitle"],html[data-subsize="large"] #talk .log p[data-door="subtitle"] *{font-size:32px !important}
+html[data-subbox="nobox"] #subs .s,html[data-subbox="nobox"] #talk .log p[data-door="subtitle"]{background:transparent !important;text-shadow:0 1px 4px #000}
+html[data-subbox="half"] #subs .s{background:rgba(8,8,10,.8) !important;width:auto;max-width:100%}
+html[data-subbox="half"] #talk .log p[data-door="subtitle"]{background:rgba(8,8,10,.5) !important;display:inline-block;max-width:100%;padding:2px 8px;border-radius:2px}
+html[data-subbox="full"] #subs .s{background:rgba(8,8,10,.88) !important;display:block;width:100%;box-sizing:border-box}
+html[data-subbox="full"] #talk .log p[data-door="subtitle"]{background:rgba(8,8,10,.75) !important;display:block;width:100%;box-sizing:border-box;padding:2px 8px}
+html[data-subspeaker="off"] #subs .s b,html[data-subspeaker="off"] [data-door="speaker"]{display:none !important}
 #book h1,#lbook h1{font-size:34px !important}
 #book h2,#lbook h2{font-size:28px !important}
 #subs{width:min(1100px,calc(100vw - 48px)) !important;bottom:calc(22px + var(--lift,0px)) !important}
