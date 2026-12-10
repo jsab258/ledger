@@ -419,9 +419,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 178,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 228,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -2274,6 +2274,35 @@
     "output": 10047
    },
    "note": "slice 3 paused (60 builder minutes): motion blur switch with its Settings row, bevels on free-standing pieces, the contact shadow's lens mended (frames from slice 2's build to be made again before judging), brick tile without repeating dark runs, pass targets disposed on rebuild; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed. A1 tick budget failed once in three runs (town step 3.3 ms against 2 on seed 20261207, chained after A5), passed twice alone; A6 oracles not run. Not built: shared paint layer, texture baker recipes, label atlas, kerb and sill bevels, grime beyond the map town. Read-only guard, hand-off check and the guards over the pushed branch clean; the keeper's last checkpoint holds the hand-off."
+  },
+  {
+   "run": "hb-20261210-1254-build",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T12:54:54+01:00",
+   "end": "2026-12-10T13:49:00+01:00",
+   "minutes": 54,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 67.0 + one slice 4.7 < 95; reading 65% at 2026-12-10T12:14+01:00 + 0.55 Fable builder hours x f 3.6 (measured, the newest of 5 intervals))",
+   "checkpoint": "5f501347b",
+   "slice": 4,
+   "status": "paused",
+   "builder_tokens": 287278,
+   "builder_ms": 3025885,
+   "builder_tokens_split": {
+    "fresh_input": 214,
+    "cache_read": 21303536,
+    "cache_write": 285999,
+    "output": 126520
+   },
+   "session_tokens": {
+    "fresh_input": 53,
+    "cache_read": 1979522,
+    "cache_write": 65819,
+    "output": 8496
+   },
+   "note": "slice 4 paused (50 builder minutes), the attempt's last: worn paint layer on the map town's painted timber and iron (B-124), kerb and sill bevels (B-125), relief normal maps on brick, stone and ground tiles (B-126), motion blur run on low and medium; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed (judge frames from build 24b1aa03c480 only); A1 O1, O6, O8, O9, O11, A4a (O3 judge owed), A5 and A6 pass; A1 tick budget passes run by itself (failed once on the build before, run beside other commands). Not built: the texture baker, the label atlas, grime beyond the map town. Read-only, hand-off and commit guards clean; slices_left now 0."
   }
  ],
  "reviews": [
@@ -2663,8 +2692,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T10:14+01:00",
-   "percent": 63
+   "at": "2026-12-10T12:14+01:00",
+   "percent": 65
   }
  },
  "flash": {
