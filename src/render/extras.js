@@ -652,6 +652,10 @@ export function buildExtras(root, M, town) {
 }
 const _c = new THREE.Color(),
   _d = new THREE.Color();
+// C5: the backdrop shown or hidden for the camera's space alone (the eye-adaptation meter's render, look.js)
+export function extrasShown(inside) {
+  if (X.E) X.E.visible = !inside;
+}
 export function stepExtras(dt, t, n, w, hour, hor, fog, cam, inside) {
   if (!X.E) return;
   X.E.visible = !inside;

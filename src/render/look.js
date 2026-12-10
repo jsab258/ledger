@@ -23,9 +23,15 @@ const A = {
   inMin: num('look.adapt_indoor_min'),
   inMax: num('look.adapt_indoor_max'),
   every: num('look.adapt_meter_every_steps'),
+  roomSteps: num('look.adapt_room_meter_steps'),
   mw: num('look.adapt_meter_width_px'),
   mh: num('look.adapt_meter_height_px'),
   agx: num('look.tonemap_agx_share'),
+  vigTerm: num('look.vignette_light_term'),
+  vigClamp: num('look.vignette_clamp'),
+  vigIn: num('look.vignette_inner_radius'),
+  vigCorner: num('look.vignette_corner_radius'),
+  grainDay: num('look.grain_day'),
   acesIn: num('look.tonemap_aces_input_scale'),
 };
 const SUNSET = num('look.sunset_elevation_deg'),
@@ -119,6 +125,13 @@ const mixRow = (a, b, f) => {
   return o;
 };
 const copyRow = (a) => mixRow(a, a, 0);
+// a per-state number of colour_grade (vignette base, grain) by the same mix as the grade
+function byState(table, state, elev) {
+  if (state === 'day') return table.day;
+  if (state === 'night' || state === 'small_hours') return table.night;
+  const f = Math.max(0, Math.min(1, (SUNSET - elev) / (SUNSET - NAUTICAL)));
+  return f < 0.5 ? table.day + (table.dusk - table.day) * (f / 0.5) : table.dusk + (table.night - table.dusk) * ((f - 0.5) / 0.5);
+}
 export function gradeOf(state, elev) {
   if (state === 'day') return copyRow(ROWS.day);
   if (state === 'night' || state === 'small_hours') return copyRow(ROWS.night);
@@ -214,6 +227,7 @@ const L = {
   grade: copyRow(ROWS.day),
   wb: [1, 1, 1],
   since: 1e9,
+  sinceTurn: 0,
   metered: false,
   logAvg: null,
 };
@@ -258,9 +272,10 @@ function weights() {
   return W;
 }
 function meter(gfx) {
-  const { renderer, scene, camera, meterRender } = gfx;
+  const { renderer, scene, camera, meterRender, setLights } = gfx;
   if (!renderer || !scene || !camera || !meterRender) return null;
   meterParts();
+  if (setLights) setLights(); // the room's light or the street's, as the next drawn frame will have it
   const old = renderer.getRenderTarget();
   renderer.setRenderTarget(meterRT);
   renderer.clear();
@@ -295,7 +310,9 @@ export function lookStep(dt, gameHour, indoor, gfx) {
   const turned = !!indoor !== L.indoor;
   settle(gameHour, indoor);
   L.since++;
-  if (gfx && (turned || !L.metered || L.since >= A.every)) {
+  L.sinceTurn = turned ? 0 : L.sinceTurn + 1;
+  const held = L.indoor && L.metered && L.sinceTurn > A.roomSteps; // a room's level is held once the camera has settled
+  if (gfx && !held && (turned || !L.metered || L.since >= A.every)) {
     const lg = meter(gfx);
     if (lg !== null) {
       L.since = 0;
@@ -312,6 +329,19 @@ export function lookStep(dt, gameHour, indoor, gfx) {
   L.target = Math.max(lo, Math.min(hi, L.target));
   L.adaptation += (L.target - L.adaptation) * (1 - Math.exp(-dt / A.tau));
   L.adaptation = Math.max(lo, Math.min(hi, L.adaptation));
+}
+// 5.12.2 steps 6 and 8 for the last pass: the vignette's corner darkness by state plus the light term at Frank
+// (colour_grade.vignette; AX-11's light cue), and the grain's amplitude by state (the note's 0.02 by day, scaled by
+// colour_grade.grain's ratios).
+export function lastPassUniforms(pass, lightAtFrank) {
+  const u = pass.uniforms;
+  const base = byState(colour_grade.vignette.base_by_state, L.state, L.elev);
+  u.uVig.value = Math.min(A.vigClamp, base + A.vigTerm * (1 - Math.max(0, Math.min(1, lightAtFrank))));
+  u.uVigIn.value = A.vigIn;
+  u.uVigCorner.value = A.vigCorner;
+  const gi = colour_grade.grain.intensity_by_state;
+  u.uGrain.value = (A.grainDay * byState(gi, L.state, L.elev)) / gi.day;
+  u.uGrainFps.value = colour_grade.grain.fps;
 }
 // The pass's uniforms for this frame (no change to any state: a frame drawn twice is the same frame).
 export function lookUniforms(pass, gameHour, indoor) {

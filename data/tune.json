@@ -17832,6 +17832,66 @@
    "basis": "none",
    "chosen": false,
    "note": "The hour of the clock change."
+  },
+  {
+   "key": "look.vignette_light_term",
+   "value": 0.25,
+   "unit": "darkness",
+   "group": "look",
+   "src": "light-weather.json colour_grade.vignette.light_term (\"corner darkness = base + 0.25 * (1 - light value at Tom), clamp 0.7\"); 5.12.2 step 6",
+   "basis": "none",
+   "chosen": false,
+   "note": "Corner darkness added per unit of shadow at Frank (AX-11 light cue)."
+  },
+  {
+   "key": "look.vignette_clamp",
+   "value": 0.7,
+   "unit": "darkness",
+   "group": "look",
+   "src": "light-weather.json colour_grade.vignette.light_term (clamp 0.7); 5.12.2 step 6",
+   "basis": "none",
+   "chosen": false,
+   "note": "Corner darkness never above this."
+  },
+  {
+   "key": "look.vignette_inner_radius",
+   "value": 0.3,
+   "unit": "screen",
+   "group": "look",
+   "src": "builder's first value (C5, B-113): 5.12.2 gives the corner's darkness, not the falloff",
+   "basis": "none",
+   "chosen": true,
+   "note": "The vignette starts at this distance from the centre (height-scaled screen units)."
+  },
+  {
+   "key": "look.vignette_corner_radius",
+   "value": 0.751,
+   "unit": "screen",
+   "group": "look",
+   "src": "builder's first value (C5, B-113): the corner's distance in the same units, so the corner darkness is the data's",
+   "basis": "none",
+   "chosen": true,
+   "note": "The vignette reaches its full corner darkness here."
+  },
+  {
+   "key": "look.grain_day",
+   "value": 0.02,
+   "unit": "amplitude",
+   "group": "look",
+   "src": "5.12.2 step 8, code note 2.10 (note value: day maps to 0.02; dusk and night keep colour_grade.grain ratios, chosen 13c)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Grain amplitude by day; by state it scales with colour_grade.grain.intensity_by_state."
+  },
+  {
+   "key": "look.adapt_room_meter_steps",
+   "value": 60,
+   "unit": "steps",
+   "group": "look",
+   "src": "builder's first value (C5, B-114)",
+   "basis": "none",
+   "chosen": true,
+   "note": "In a room the meter reads for this many logic steps after the camera comes in (the camera settles), then the room's level is held for the visit: people moving in a small room never pump the exposure."
   }
  ]
 }

@@ -4,7 +4,7 @@
 // encodes sRGB and the last pass keeps the vignette, grain, hurt and fade. The sky is the overcast gradient alone:
 // 5.12.9's list leaves the sky's moving noise layers out (the sky's photograph is owed art).
 import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex } from './core.js';
-import { stepExtras } from './extras.js';
+import { stepExtras, extrasShown } from './extras.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -15,7 +15,7 @@ import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
 import { WATER } from '../map.js';
-import { makeLookPass, lookUniforms, lookRenderer } from './look.js';
+import { makeLookPass, lookUniforms, lastPassUniforms, lookRenderer } from './look.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -296,13 +296,18 @@ export function resize(rebuild) {
         uFade: { value: 1 },
         uNight: { value: 0 },
         uLight: { value: 1 },
+        uVig: { value: 0.3 },
+        uVigIn: { value: 0.3 },
+        uVigCorner: { value: 0.75 },
+        uGrain: { value: 0.02 },
+        uGrainFps: { value: 24 },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; uniform float uVig; uniform float uVigIn; uniform float uVigCorner; uniform float uGrain; uniform float uGrainFps; varying vec2 vUv;
         void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
-          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12)); float vig = smoothstep(mix(0.70, 1.04, uLight), mix(0.13, 0.34, uLight), vd); c *= mix(mix(0.20, 0.74, uLight) - 0.07 * uNight, 1.0, vig);
-          float g = fract(sin(dot(vUv * vec2(1920.0, 1080.0) + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453); c += (g - 0.5) * 0.04;
+          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12)); float v = smoothstep(uVigIn, uVigCorner, vd); float vig = 1.0 - v; c *= 1.0 - uVig * v;
+          float g = fract(sin(dot(vUv * vec2(1920.0, 1080.0) + floor(uTime * uGrainFps) * 61.0, vec2(12.9898, 78.233))) * 43758.5453); c += (g - 0.5) * 2.0 * uGrain;
           c = mix(c, vec3(0.22, 0.0, 0.0), uHurt * (1.0 - vig) * 0.85); gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
     composer.addPass(grade);
@@ -392,14 +397,15 @@ let acc = 0,
   cool = 0;
 // cost: what a drawn frame truly cost in seconds, when the caller knows better than dt (the stepped clock, where
 // most frames rest and dt is only the time since the last resting frame).
-export function frame(dt, t, cost) {
+// The scene's light for the hour and the camera's space (street or room): every drawn frame sets it, and so does the
+// eye-adaptation meter before its small render (look.js), so the meter never reads a room under the street's light.
+function setLights() {
   const s = lightState(),
     h = hour(),
     n = s.n,
     w = G.weather,
     ins = fx.inside;
   const dusk = Math.exp(-Math.pow((h - 18.0) / 0.85, 2)) + Math.exp(-Math.pow((h - 7.0) / 0.8, 2)) * 0.8;
-  U.uTime.value = t;
   U.uWet.value = w.wet;
   U.uRain.value = w.rain;
   U.uNight.value = n;
@@ -452,12 +458,19 @@ export function frame(dt, t, cost) {
   fill.intensity = ins ? 0 : n * 5;
   fill.position.copy(camera.position);
   fill.position.y += 1.5;
-  stepExtras(dt, t, n, w, h, hor, scene.fog.color, camera, ins);
   sky.position.copy(camera.position);
   sky.visible = !ins;
   water.visible = !ins;
-  // rain
   rain.visible = !ins && w.rain > 0.03;
+  extrasShown(ins);
+  if (ins) U.uReflOn.value = 0; // no street reflections in a room (renderReflection sets it again each drawn frame)
+  return { s, h, n, w, ins, dusk, hor };
+}
+export function frame(dt, t, cost) {
+  U.uTime.value = t;
+  const { s, h, n, w, ins, hor } = setLights();
+  stepExtras(dt, t, n, w, h, hor, scene.fog.color, camera, ins);
+  // rain
   rain.material.uniforms.uCam.value.copy(camera.position);
   rain.material.uniforms.uAmt.value = w.rain;
   rain.material.uniforms.uDay.value = 1 - n * 0.85;
@@ -532,6 +545,7 @@ export function frame(dt, t, cost) {
   grade.uniforms.uNight.value = n;
   grade.uniforms.uLight.value = fx.light;
   lookUniforms(lookPass, h, ins);
+  lastPassUniforms(grade, fx.light);
   renderReflection();
   composer.render(dt);
   // hold the frame rate by trading resolution
@@ -601,4 +615,4 @@ export function benchmark(n = 40) {
     gpu: dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : 'unknown card',
   };
 }
-export const gfx = () => ({ renderer, scene, camera, meterRender });
+export const gfx = () => ({ renderer, scene, camera, meterRender, setLights });
