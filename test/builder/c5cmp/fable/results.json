@@ -1,0 +1,63 @@
+{
+ "arm": "fable",
+ "step": "C5",
+ "builder_model": "Claude Fable 5.2 (the live build's subagent)",
+ "source": "stage-1-build's STATE.json (C5 entry and its build session lines), read 10 Dec 2026 15:20 Swiss time",
+ "status": "green",
+ "attempt": 1,
+ "slices": 4,
+ "builder_minutes": 228,
+ "green_commit": "d2b95ffd3316e8a3edff3e45c286463a6f3fd39f",
+ "build_id": "24b1aa03c480",
+ "slices_detail": [
+  {
+   "run": "hb-20261210-0443-build",
+   "minutes": 56,
+   "tokens": 407562
+  },
+  {
+   "run": "hb-20261210-0818-build",
+   "minutes": 71,
+   "tokens": 367709
+  },
+  {
+   "run": "hb-20261210-1142-build",
+   "minutes": 64,
+   "tokens": 377678
+  },
+  {
+   "run": "hb-20261210-1254-build",
+   "minutes": 54,
+   "tokens": 287278
+  }
+ ],
+ "builder_tokens_total": 1440227,
+ "tokens_note": "four slices counted; the 07:50 session started no builder (1 minute, no tokens)",
+ "dollars": "not applicable (Claude subscription, not metered per slice)",
+ "oracles": "the live verifier hb-20261210-1449-verify: O1 to O8 twice on both seeds with the same record on build 24b1aa03c480, O6 and O8 judged and passed (green)",
+ "frames": {
+  "where": "build/diag/c5cmp/fable/ on branch c5cmp-flash-build",
+  "files": [
+   "o6-1990-01.jpg",
+   "o6-1990-02.jpg",
+   "o6-1990-03.jpg",
+   "o6-1990-04.jpg",
+   "o6-1990-05.jpg",
+   "o6-1990-06.jpg",
+   "o6-20261207-01.jpg",
+   "o6-20261207-02.jpg",
+   "o6-20261207-03.jpg",
+   "o6-20261207-04.jpg",
+   "o6-20261207-05.jpg",
+   "o6-20261207-06.jpg",
+   "street-to-shop-1990-02.jpg",
+   "street-to-shop-1990-03.jpg",
+   "street-to-shop-20261207-02.jpg",
+   "street-to-shop-20261207-03.jpg"
+  ],
+  "from": "stage-1-build at 12c2c10d6 (C5 green, C6 opening only; built here as build 24b1aa03c480, the verified build), its own test/oracles/C5 run with --only O6,O8 in this session: O6's keyframes (harness/keyframes.mjs) and O8's uncoloured frames 02 and 03, both seeds, the same stands, seeds and camera as the Flash arm's frames",
+  "format": "JPEG, 1600 px wide from 1280 by 720 captures, each under 500 KB"
+ },
+ "opus_frames_note": "the Opus arm's results file says its frames were not committed; they were captured the same way in this session from c5cmp-opus-wip/C5 at 48a6d6680 (build 079b5e37a5dd, the same build id its results name) and committed under build/diag/c5cmp/opus/ on c5cmp-flash-build",
+ "not_judged": "The look is not judged here; the blind judges' reports are in test/builder/c5cmp/judging/."
+}
