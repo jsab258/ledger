@@ -106,6 +106,7 @@ let meterOk = false;
 let target = 1.0; // the eye's target: set when the place or the state changes, then held (B-115)
 let envKey = '';
 let needTarget = true;
+let envElapsed = 0; // step time since the place or state changed, so a late reading still counts from the change
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const luma709 = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -142,6 +143,7 @@ export function resetLook() {
   target = 1.0;
   envKey = '';
   needTarget = true;
+  envElapsed = 0;
 }
 export const setLookIndoor = (on) => {
   indoor = !!on;
@@ -202,7 +204,11 @@ export function meterPicture(src) {
         // The eye's target is set when the place or the light state changes, then held: a real eye adjusts to a
         // new room, it does not retarget with every sway of the view (B-115).
         target = clamp(Math.pow(Math.max(K.key, 1e-4) / Math.max(meterAvg, 1e-4), K.power), indoor ? K.inMin : K.outMin, indoor ? K.inMax : K.outMax);
+        // the eye began adjusting at the change; the reading that sets its target came a frame or two later, so
+        // the steps since the change are paid now, at the same time constant (B-115)
+        if (envElapsed > 0) adaptation += (target - adaptation) * (1 - Math.exp(-envElapsed / Math.max(K.tau, 1e-3)));
         needTarget = false;
+        envElapsed = 0;
       }
     }
   } catch (e) {
@@ -210,7 +216,6 @@ export function meterPicture(src) {
   }
 }
 export const meterReading = () => ({ average: meterAvg, ok: meterOk });
-try { if (typeof window !== 'undefined') window.__meter = meterReading; } catch (e) {}
 
 // One logic step of the eye: the factor to the power 0.85 from key over the average, clamped outdoors 0.6 to
 // 1.0 so adaptation never brightens the street; indoors 0.6 to 2.0 (5.12.2 step 2). dt is step time.
@@ -220,7 +225,9 @@ export function lookStep(dt) {
   if (key !== envKey) {
     envKey = key;
     needTarget = true;
+    envElapsed = 0;
   }
+  if (needTarget) envElapsed += dt;
   const k = 1 - Math.exp(-dt / Math.max(K.tau, 1e-3));
   adaptation += (target - adaptation) * k;
   if (!(adaptation >= K.outMin && adaptation <= K.inMax)) adaptation = clamp(adaptation, K.outMin, K.inMax);

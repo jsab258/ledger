@@ -8,11 +8,12 @@
  "written": "2026-12-10T12:50+01:00",
  "status": "paused",
  "what_changed": [
-  "The look chain is built in src/render/look.js and src/render/effects.js. The exposure pin comes from data/light-weather.json elevation_keys.curves.exposure_pin, keyed by the sun's centre elevation (NOAA, Hull, BST then GMT) and interpolated in log space; eye adaptation advances with the game's logic step (never the frame's), a 7 by 5 centre-weighted log average of the scene's linear radiance, drawn into a small half-float target once per drawn frame at key 0.12, power 0.85, time constant 1.5 s, clamped outdoors 0.6 to 1.0 and indoors 0.6 to 2.0.",
+  "The look chain is built in src/render/look.js and src/render/effects.js. The exposure pin comes from data/light-weather.json elevation_keys.curves.exposure_pin, keyed by the sun's centre elevation (NOAA, Hull, BST then GMT) and interpolated in log space. Eye adaptation advances with the game's logic step (never the frame's): a 7 by 5 centre-weighted log average of the drawn picture with the tone map undone and the exposure divided out (so the eye measures the scene, not its own exposure), key 0.12, power 0.85, time constant 1.5 s, clamped outdoors 0.6 to 1.0 and indoors 0.6 to 2.0; the target is set when the place or the light state changes and held, with the steps before the reading paid at the same constant (B-114, B-115).",
   "The colour grade reads colour_grade.by_state (white balance, contrast, saturation, lift, gamma, gain) and by_weather's multipliers; the tone map is a fixed ACES (Hill fit, input x 1.3) and AgX blend at 0.25 AgX; three.js's own tone mapping is off. Bloom runs before exposure in high range; the tone curve is the file's points as a 256-step table; vignette, chromatic aberration and grain use the note's values mapped from the file's, as 5.12.2 says.",
   "window.LEDGER.look() returns the state (state, indoor, adaptation, pin, sunElevationDeg, the six grade fields, toneMap.agx, rendererToneMapping 'none'); look({ adaptation: false | true }) is the look switch, never saved. O2 passes on both seeds.",
   "The sky shader's two noise-driven cloud layers are removed (5.12.9's list, O7); the sky is a plain overcast gradient with its dusk glow. The design notes' wording no longer says cloud decks.",
-  "World lettering: the six faces the town draws (Oswald, Alfa Slab One, Playfair Display, Fraunces, Yesteryear, Courier Prime) are listed in data/letters-and-print.json world_faces with the 1990 letter each stands in for and their dated photographs owed. Fredoka and Yellowtail, not among the research's fonts for any letter, are replaced by Fraunces and Yesteryear. The font files themselves are owed art; the page cannot load them yet, so O5's page half waits."
+  "World lettering: the six faces the town draws (Oswald, Alfa Slab One, Playfair Display, Fraunces, Yesteryear, Courier Prime) are listed in data/letters-and-print.json world_faces with the 1990 letter each stands in for and their dated photographs owed. Fredoka and Yellowtail, not among the research's fonts for any letter, are replaced by Fraunces and Yesteryear. The font files themselves are owed art; the page cannot load them yet, so O5's page half waits.",
+  "B-114 and B-115 record the eye's final method: the canvas read with the tone map undone, the target latched at a change, and the delay before the reading paid at the same 1.5 s constant. O3 passes on both seeds."
  ],
  "files_touched": [
   "src/render/look.js",
@@ -44,8 +45,8 @@
   ],
   "cannots": [
    {
-    "what": "The composer's high-range target cannot be read cheaply after the last pass, and reading the displayed canvas fed the eye its own exposure.",
-    "workaround_tried": "Once per drawn frame the scene is drawn into a 7 by 5 half-float target and read back; the eye measures its linear radiance before exposure (B-112), so its own exposure does not feed back. It is one extra small scene pass per drawn frame, on a clock where frames are already throttled."
+    "what": "The composer's high-range target cannot be read cheaply after the last pass, and an extra small scene render cost a second scene pass on every drawn frame, so the reading came too rarely for the eye to settle (B-114 tried it; O3 failed).",
+    "workaround_tried": "The eye reads the drawn canvas scaled to 7 by 5, undoes the ACES Hill tone map and divides the exposure out, which recovers the scene's radiance without the feedback that the plain canvas read showed (O3 failed at 146% and 135% of the step there). The target is latched at a place or state change, so a sway of the view does not retarget the eye (B-115); O3 now passes at 4.8% and 1.4%."
    },
    {
     "what": "No font files may be fetched or committed (build rules; B-002, B-113), so the page loads no face and the system fallbacks stand in.",
@@ -79,7 +80,7 @@
    }
   ],
   "proxies": [
-   "The eye's average is the scene's radiance read from a 7 by 5 half-float render target, not the composer's full-size target.",
+   "The eye's average is the scene's radiance estimated from the drawn picture with the tone map undone and the exposure divided out (B-114, B-115), not a full-size high-range read.",
    "O2 checks look()'s reported data; the grade's look on screen is O6's judge half, not yet judged.",
    "The picture's brightness against the head was not measured this slice: look.pin_scale is a chosen first value, not a measured match."
   ],
@@ -106,7 +107,9 @@
   "B-110",
   "B-111",
   "B-112",
-  "B-113"
+  "B-113",
+  "B-114",
+  "B-115"
  ],
  "working_note": {
   "built": [
