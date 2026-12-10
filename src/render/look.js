@@ -1,0 +1,356 @@
+// Builds: 5.12.2 (steps 2 to 4: the exposure pin, eye adaptation, the grade and the tone map) 5.4.1 (the day one
+// stop darker, never brightened) 5.4.3 (one colour grade, light-weather.json colour_grade's numbers) 5.10.
+// The look's state as plain data for the harness (window.LEDGER.look, test/oracles/C5/README.md). Render code only:
+// nothing here is saved or read by the simulation. Adaptation advances with the logic step (lookStep), never the
+// frame, so a frame drawn twice with no step between is the same frame and one seed reads the same twice (A1).
+// Numbers: light-weather.json (the pin, the browser unit, the grade, the place and calendar) and data/tune.json
+// look.* (adaptation and tone map rows, each with its src).
+import { elevation_keys, colour_grade, location, calendar } from '../../data/light-weather.json';
+import { num } from '../game/data.js';
+import { THREE } from './core.js';
+import { G } from '../state.js';
+
+const CURVES = elevation_keys.curves;
+const A = {
+  key: num('look.adapt_key'),
+  power: num('look.adapt_power'),
+  tau: num('look.adapt_time_constant_s'),
+  gw: num('look.adapt_grid_w'),
+  gh: num('look.adapt_grid_h'),
+  sigma: num('look.adapt_centre_sigma'),
+  outMin: num('look.adapt_outdoor_min'),
+  outMax: num('look.adapt_outdoor_max'),
+  inMin: num('look.adapt_indoor_min'),
+  inMax: num('look.adapt_indoor_max'),
+  every: num('look.adapt_meter_every_steps'),
+  mw: num('look.adapt_meter_width_px'),
+  mh: num('look.adapt_meter_height_px'),
+  agx: num('look.tonemap_agx_share'),
+  acesIn: num('look.tonemap_aces_input_scale'),
+};
+const SUNSET = num('look.sunset_elevation_deg'),
+  NAUTICAL = num('look.nautical_elevation_deg'),
+  SMALL_UNTIL = num('look.small_hours_until_game_hour'),
+  BST_ENDS_DAY = num('look.bst_ends_story_day'),
+  BST_ENDS_HOUR = num('look.bst_ends_game_hour');
+
+// a curve of elevation_keys at an elevation: linear, or in log space where the curve says so; held at the end keys
+export function curveAt(c, elev) {
+  const k = [...c.keys].sort((a, b) => a[0] - b[0]);
+  if (elev <= k[0][0]) return k[0][1];
+  if (elev >= k[k.length - 1][0]) return k[k.length - 1][1];
+  for (let i = 0; i < k.length - 1; i++) {
+    const [e0, v0] = k[i],
+      [e1, v1] = k[i + 1];
+    if (elev >= e0 && elev <= e1) {
+      const f = (elev - e0) / (e1 - e0);
+      return c.log ? Math.exp(Math.log(v0) + f * (Math.log(v1) - Math.log(v0))) : v0 + f * (v1 - v0);
+    }
+  }
+  return k[k.length - 1][1];
+}
+
+// The sun's centre elevation (degrees, no refraction) at the game's minute: NOAA's solar equations, from the calendar's
+// first day (light-weather.json calendar.starts), the clock (local civil time, BST until the story day and hour of the
+// clock change, then GMT) and the place (location). Pure arithmetic on the game clock.
+function daysFromCivil(y, m, d) {
+  y -= m <= 2 ? 1 : 0;
+  const era = Math.floor(y / 400),
+    yoe = y - era * 400,
+    doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1,
+    doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+  return era * 146097 + doe - 719468; // days since 1970-01-01
+}
+const [CY, CM, CD] = calendar.starts.split('-').map(Number);
+const JD0 = daysFromCivil(CY, CM, CD) + 2440587.5; // Julian day at 00:00 UTC on the first day
+const RAD = Math.PI / 180;
+export function sunElevation(t = G.t) {
+  const dayN = Math.floor(t / 1440),
+    local = t - dayN * 1440;
+  const bst = dayN < BST_ENDS_DAY - 1 || (dayN === BST_ENDS_DAY - 1 && local < BST_ENDS_HOUR * 60);
+  const utcMin = local - (bst ? 60 : 0);
+  const jd = JD0 + dayN + utcMin / 1440,
+    T = (jd - 2451545.0) / 36525;
+  const L0 = (((280.46646 + T * (36000.76983 + T * 0.0003032)) % 360) + 360) % 360,
+    M = 357.52911 + T * (35999.05029 - 0.0001537 * T),
+    e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const C =
+    Math.sin(M * RAD) * (1.914602 - T * (0.004817 + 0.000014 * T)) +
+    Math.sin(2 * M * RAD) * (0.019993 - 0.000101 * T) +
+    Math.sin(3 * M * RAD) * 0.000289;
+  const omega = 125.04 - 1934.136 * T,
+    lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * RAD);
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60,
+    eps = eps0 + 0.00256 * Math.cos(omega * RAD);
+  const decl = Math.asin(Math.sin(eps * RAD) * Math.sin(lambda * RAD));
+  const y = Math.pow(Math.tan((eps * RAD) / 2), 2);
+  const eqt =
+    (4 / RAD) *
+    (y * Math.sin(2 * L0 * RAD) -
+      2 * e * Math.sin(M * RAD) +
+      4 * e * y * Math.sin(M * RAD) * Math.cos(2 * L0 * RAD) -
+      0.5 * y * y * Math.sin(4 * L0 * RAD) -
+      1.25 * e * e * Math.sin(2 * M * RAD));
+  const tst = (((utcMin + eqt + 4 * location.lon_deg_e) % 1440) + 1440) % 1440,
+    ha = tst / 4 - 180;
+  const lat = location.lat_deg_n * RAD;
+  const cz = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha * RAD);
+  return 90 - Math.acos(Math.max(-1, Math.min(1, cz))) / RAD;
+}
+
+// light-weather.json's state at an elevation and clock: day above sunset; after noon, dusk to nautical dusk, then
+// night to 00:00; before noon, small hours to 05:00 and on to nautical dawn (B-110), then dawn to sunrise.
+export function stateOf(elev, gameHour) {
+  if (elev > SUNSET) return 'day';
+  if (gameHour >= 12) return elev > NAUTICAL ? 'dusk' : 'night';
+  if (gameHour < SMALL_UNTIL || elev <= NAUTICAL) return 'small_hours';
+  return 'dawn';
+}
+
+// The grade now applied: colour_grade.by_state for day, dusk and night; across dusk and dawn a linear mix by
+// elevation from the day row at sunset through the dusk row half way to the night row at nautical (B-110, the
+// file's state_for_elevation); small hours read the night row. by_weather is C6's (B-110).
+const FIELDS = ['white_balance_K', 'contrast', 'saturation', 'lift_rgb', 'gamma_rgb', 'gain_rgb'];
+const ROWS = colour_grade.by_state;
+const mixRow = (a, b, f) => {
+  const o = {};
+  for (const k of FIELDS) o[k] = Array.isArray(a[k]) ? a[k].map((x, i) => x + (b[k][i] - x) * f) : a[k] + (b[k] - a[k]) * f;
+  return o;
+};
+const copyRow = (a) => mixRow(a, a, 0);
+export function gradeOf(state, elev) {
+  if (state === 'day') return copyRow(ROWS.day);
+  if (state === 'night' || state === 'small_hours') return copyRow(ROWS.night);
+  const f = Math.max(0, Math.min(1, (SUNSET - elev) / (SUNSET - NAUTICAL)));
+  return f < 0.5 ? mixRow(ROWS.day, ROWS.dusk, f / 0.5) : mixRow(ROWS.dusk, ROWS.night, (f - 0.5) / 0.5);
+}
+
+// White balance as a von Kries scale from D65 to the daylight locus at K (CIE daylight chromaticity, then XYZ to
+// linear sRGB), normalised to keep luminance: a camera balanced to K neutralises light of that colour.
+function locusRGB(K) {
+  const T = Math.max(4000, Math.min(25000, K));
+  const x =
+    T <= 7000
+      ? -4.607e9 / (T * T * T) + 2.9678e6 / (T * T) + 0.09911e3 / T + 0.244063
+      : -2.0064e9 / (T * T * T) + 1.9018e6 / (T * T) + 0.24748e3 / T + 0.23704;
+  const y = -3.0 * x * x + 2.87 * x - 0.275;
+  const X = x / y,
+    Z = (1 - x - y) / y;
+  return [3.2406 * X - 1.5372 - 0.4986 * Z, -0.9689 * X + 1.8758 + 0.0415 * Z, 0.0557 * X - 0.204 + 1.057 * Z];
+}
+const D65 = locusRGB(6504);
+export function whiteBalance(K) {
+  const w = locusRGB(K),
+    m = D65.map((d, i) => d / w[i]);
+  const l = 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2];
+  return m.map((v) => v / l);
+}
+
+// The look pass: exposure (pin x browser unit x adaptation), then colour_grade.order: white balance, lift gamma and
+// gain, the tone curve (contrast about mid grey), saturation, then the tone map (ACES Hill fit, input x 1.3, blended
+// with AgX at 0.25 AgX, AgX's look at 1.0); colour_grade.tone_curve's points after it, in display range (B-110).
+// The renderer's own tone mapping is off; OutputPass only encodes sRGB after this.
+const TC = colour_grade.tone_curve.points_in_out;
+export function makeLookPass(ShaderPass) {
+  return new ShaderPass({
+    uniforms: {
+      tDiffuse: { value: null },
+      uExposure: { value: 1 },
+      uWB: { value: new THREE.Vector3(1, 1, 1) },
+      uLift: { value: new THREE.Vector3() },
+      uGamma: { value: new THREE.Vector3(1, 1, 1) },
+      uGain: { value: new THREE.Vector3(1, 1, 1) },
+      uContrast: { value: 1 },
+      uSat: { value: 1 },
+      uAgx: { value: A.agx },
+      uAcesIn: { value: A.acesIn },
+      uCurveX: { value: TC.map((p) => p[0]) },
+      uCurveY: { value: TC.map((p) => p[1]) },
+    },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uExposure; uniform vec3 uWB; uniform vec3 uLift; uniform vec3 uGamma; uniform vec3 uGain;
+      uniform float uContrast; uniform float uSat; uniform float uAgx; uniform float uAcesIn; uniform float uCurveX[${TC.length}]; uniform float uCurveY[${TC.length}]; varying vec2 vUv;
+      vec3 rrtOdt(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }
+      vec3 aces(vec3 c){
+        const mat3 inM = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777);
+        const mat3 outM = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602);
+        return clamp(outM * rrtOdt(inM * (c * uAcesIn)), 0.0, 1.0); }
+      vec3 agxContrast(vec3 x){ vec3 x2 = x * x; vec3 x4 = x2 * x2; return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232; }
+      vec3 agx(vec3 c){
+        const mat3 m = mat3(0.842479062253094, 0.0423282422610123, 0.0423756549057051, 0.0784335999999992, 0.878468636469772, 0.0784336, 0.0792237451477643, 0.0791661274605434, 0.879142973793104);
+        const mat3 mi = mat3(1.19687900512017, -0.0528968517574562, -0.0529716355144438, -0.0980208811401368, 1.15190312990417, -0.0980434501171241, -0.0990297440797205, -0.0989611768448433, 1.15107367264116);
+        const float lo = -12.47393; const float hi = 4.026069;
+        vec3 v = m * c; v = clamp(log2(max(v, vec3(1e-10))), lo, hi); v = (v - lo) / (hi - lo); v = agxContrast(v);
+        v = mi * v; return clamp(pow(max(v, vec3(0.0)), vec3(2.2)), 0.0, 1.0); }
+      float curve(float x){ float y = uCurveY[0];
+        for (int i = 0; i < ${TC.length - 1}; i++) { if (x >= uCurveX[i]) y = mix(uCurveY[i], uCurveY[i + 1], clamp((x - uCurveX[i]) / (uCurveX[i + 1] - uCurveX[i]), 0.0, 1.0)); }
+        return y; }
+      void main(){ vec3 c = max(texture2D(tDiffuse, vUv).rgb, vec3(0.0)) * uExposure;
+        c *= uWB;
+        c = pow(max(uGain * c + uLift * (1.0 - min(c, vec3(1.0))), vec3(0.0)), 1.0 / uGamma);
+        c = 0.18 * pow(c / 0.18 + 1e-6, vec3(uContrast));
+        float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(l), c, uSat), vec3(0.0));
+        c = mix(aces(c), agx(c), uAgx);
+        c = vec3(curve(c.r), curve(c.g), curve(c.b));
+        gl_FragColor = vec4(c, 1.0); }`,
+  });
+}
+
+// Eye adaptation (5.12.2 step 2): a 7 by 5 grid of the picture before exposure, centre-weighted, log average; the
+// factor (key / average) to the power 0.85, clamped outdoors 0.6 to 1.0 (never brighter than the pin) and indoors
+// 0.6 to 2.0; eased with a 1.5 s time constant on the logic step. The meter renders the scene small from the game's
+// camera every few steps and at once when the camera's space turns (street to room), so the stepped clock reads the
+// same each run; the frame never moves it.
+const L = {
+  adaptation: 1,
+  target: 1,
+  on: true,
+  indoor: false,
+  elev: 0,
+  state: 'day',
+  pin: 1,
+  unit: 1,
+  grade: copyRow(ROWS.day),
+  wb: [1, 1, 1],
+  since: 1e9,
+  metered: false,
+  logAvg: null,
+};
+let meterRT = null,
+  gridRT = null,
+  gridScene = null,
+  gridCam = null,
+  gridMat = null,
+  gridPx = null;
+function meterParts() {
+  if (meterRT) return;
+  meterRT = new THREE.WebGLRenderTarget(A.mw, A.mh, { type: THREE.HalfFloatType });
+  gridRT = new THREE.WebGLRenderTarget(A.gw, A.gh, { type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+  gridMat = new THREE.ShaderMaterial({
+    uniforms: { tSrc: { value: meterRT.texture }, uGrid: { value: new THREE.Vector2(A.gw, A.gh) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    // each cell: the mean of log2 luminance over 6 by 6 taps inside it, packed in 16 bits (red high, green low)
+    fragmentShader: `uniform sampler2D tSrc; uniform vec2 uGrid; varying vec2 vUv;
+      void main(){ vec2 cell = floor(vUv * uGrid); float s = 0.0;
+        for (int j = 0; j < 6; j++) for (int i = 0; i < 6; i++) {
+          vec2 uv = (cell + (vec2(float(i), float(j)) + 0.5) / 6.0) / uGrid;
+          vec3 c = max(texture2D(tSrc, uv).rgb, vec3(0.0)); s += log2(dot(c, vec3(0.2126, 0.7152, 0.0722)) + 1e-5); }
+        float v = clamp((s / 36.0 + 16.0) / 24.0, 0.0, 1.0) * 255.0; float hi = floor(v);
+        gl_FragColor = vec4(hi / 255.0, fract(v), 0.0, 1.0); }`,
+    depthTest: false,
+    depthWrite: false,
+  });
+  gridScene = new THREE.Scene();
+  gridScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), gridMat));
+  gridCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  gridPx = new Uint8Array(A.gw * A.gh * 4);
+}
+const W = [];
+function weights() {
+  if (W.length) return W;
+  for (let j = 0; j < A.gh; j++)
+    for (let i = 0; i < A.gw; i++) {
+      const dx = ((i + 0.5) / A.gw) * 2 - 1,
+        dy = ((j + 0.5) / A.gh) * 2 - 1;
+      W.push(Math.exp(-(dx * dx + dy * dy) / (2 * A.sigma * A.sigma)));
+    }
+  return W;
+}
+function meter(gfx) {
+  const { renderer, scene, camera } = gfx;
+  if (!renderer || !scene || !camera) return null;
+  meterParts();
+  const old = renderer.getRenderTarget();
+  renderer.setRenderTarget(meterRT);
+  renderer.clear();
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(gridRT);
+  renderer.render(gridScene, gridCam);
+  renderer.readRenderTargetPixels(gridRT, 0, 0, A.gw, A.gh, gridPx);
+  renderer.setRenderTarget(old);
+  const w = weights();
+  let s = 0,
+    sw = 0;
+  for (let k = 0; k < A.gw * A.gh; k++) {
+    const v = (gridPx[k * 4] + gridPx[k * 4 + 1] / 255) / 255;
+    s += w[k] * (v * 24 - 16);
+    sw += w[k];
+  }
+  return s / sw; // log2 of the weighted log-average luminance before exposure
+}
+
+// The look's numbers now: the elevation, state, pin, unit and grade (cheap; called on each step and frame).
+function settle(gameHour, indoor) {
+  L.elev = sunElevation();
+  L.state = stateOf(L.elev, gameHour);
+  L.pin = curveAt(CURVES.exposure_pin, L.elev);
+  L.unit = curveAt(CURVES.browser_exposure_unit, L.elev);
+  L.grade = gradeOf(L.state, L.elev);
+  L.wb = whiteBalance(L.grade.white_balance_K);
+  L.indoor = !!indoor;
+}
+// One logic step (STEP_SECONDS): meter when due, then ease adaptation toward its target.
+export function lookStep(dt, gameHour, indoor, gfx) {
+  const turned = !!indoor !== L.indoor;
+  settle(gameHour, indoor);
+  L.since++;
+  if (gfx && (turned || !L.metered || L.since >= A.every)) {
+    const lg = meter(gfx);
+    if (lg !== null) {
+      L.since = 0;
+      L.metered = true;
+      L.logAvg = lg;
+      const avg = Math.pow(2, lg) * L.pin * L.unit;
+      const lo = L.indoor ? A.inMin : A.outMin,
+        hi = L.indoor ? A.inMax : A.outMax;
+      L.target = Math.max(lo, Math.min(hi, Math.pow(A.key / Math.max(avg, 1e-6), A.power)));
+    }
+  }
+  const lo = L.indoor ? A.inMin : A.outMin,
+    hi = L.indoor ? A.inMax : A.outMax;
+  L.target = Math.max(lo, Math.min(hi, L.target));
+  L.adaptation += (L.target - L.adaptation) * (1 - Math.exp(-dt / A.tau));
+  L.adaptation = Math.max(lo, Math.min(hi, L.adaptation));
+}
+// The pass's uniforms for this frame (no change to any state: a frame drawn twice is the same frame).
+export function lookUniforms(pass, gameHour, indoor) {
+  if (!L.metered) settle(gameHour, indoor);
+  const u = pass.uniforms,
+    g = L.grade;
+  u.uExposure.value = L.pin * L.unit * (L.on ? L.adaptation : 1);
+  u.uWB.value.set(L.wb[0], L.wb[1], L.wb[2]);
+  u.uLift.value.fromArray(g.lift_rgb);
+  u.uGamma.value.fromArray(g.gamma_rgb);
+  u.uGain.value.fromArray(g.gain_rgb);
+  u.uContrast.value = g.contrast;
+  u.uSat.value = g.saturation;
+}
+// window.LEDGER.look(): the state; look({ adaptation: false | true }) switches adaptation for the pictures (the pin
+// alone) from the next drawn frame, with no logic step; a look switch, never saved.
+export function look(opts) {
+  if (opts && typeof opts.adaptation === 'boolean') L.on = opts.adaptation;
+  const g = L.grade;
+  return {
+    state: L.state,
+    indoor: L.indoor,
+    adaptation: +L.adaptation.toFixed(6),
+    adaptationOn: L.on,
+    target: +L.target.toFixed(6),
+    pin: +L.pin.toFixed(6),
+    unit: +L.unit.toFixed(6),
+    exposure: +(L.pin * L.unit * (L.on ? L.adaptation : 1)).toFixed(6),
+    sunElevationDeg: +L.elev.toFixed(4),
+    meterLog2: L.logAvg === null ? null : +L.logAvg.toFixed(4),
+    grade: {
+      white_balance_K: g.white_balance_K,
+      contrast: g.contrast,
+      saturation: g.saturation,
+      lift_rgb: [...g.lift_rgb],
+      gamma_rgb: [...g.gamma_rgb],
+      gain_rgb: [...g.gain_rgb],
+    },
+    toneMap: { agx: A.agx, acesInput: A.acesIn },
+    rendererToneMapping: lookRenderer.toneMapping,
+  };
+}
+export const lookRenderer = { toneMapping: 'unknown' };
