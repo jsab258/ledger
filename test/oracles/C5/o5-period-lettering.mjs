@@ -5,21 +5,25 @@
 // 1.1, its licence text shipped beside the font) and 14 (Special Elite, Apache 2.0, the browser prototype only).
 // Expected, each seed, from New game through 600 ticks of play (the textures the street draws by then):
 //   - every face asked for when the game draws text on a texture canvas (fonts-init.js) is listed in
-//     data/letters-and-print.json world_faces, each entry {family, photo, photo_date, licence}: photo naming the dated
-//     photograph the face is taken from, photo_date a date in 1990 or before (YYYY or YYYY-MM-DD), licence "OFL 1.1",
-//     or "Apache 2.0" for Special Elite alone;
+//     data/letters-and-print.json world_faces, each row passing o5-faces-rule.mjs: stands_in_for names a 1990 letter
+//     of 4-SIGNAGE-AND-WEAR.md A2 and the face is among that letter's fonts; a dated photograph named (photo,
+//     photo_date 1986 to 1992) or owed (photo_owed, listed as owed art); licence "OFL 1.1", or "Apache 2.0" for
+//     Special Elite alone. (Amended 10 Dec 2026, flag B-109: before, every row had to name its own photograph dated
+//     1990 or before, which no record in the repository holds and no builder may fetch.)
 //   - every such face is a font face the page has loaded (document.fonts, status "loaded"), so no fallback face
 //     (Georgia, Impact, a system face) draws the lettering;
 //   - every font file the page fetched came from the game's own folder (no web font service), and the game's folder
 //     holds an OFL licence text when any face is OFL (a file whose name has OFL or LICENSE/LICENCE in it).
-// Planted faults (calibration): a face missing from world_faces; a face listed but not loaded (the system fallback).
+// Planted faults (calibration): a face missing from world_faces; a face listed but not loaded (the system fallback);
+// (amendment) a face under a letter whose fonts do not hold it; a row with neither photo nor photo_owed; a photo dated 1985.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { distOf, SEEDS, guarded, report, openGame, LOGS, REPO } from './c5lib.mjs';
+import { faceRow } from './o5-faces-rule.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const NAME = 'C5-O5 period lettering';
-const SOURCE = 'STAGE-1-PROMPT 5 C5 Finish (period lettering); 5.12.9 item 12; 5.12.5 Labels; licence allowlist items 7 and 14';
+const SOURCE = 'STAGE-1-PROMPT 5 C5 Finish (period lettering); 5.12.9 item 12; 5.12.5 Labels; 4-SIGNAGE-AND-WEAR.md A2; licence allowlist items 7 and 14';
 const files = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? files(join(d, f)) : [join(d, f)]));
 await guarded(NAME, SOURCE, async () => {
   const dist = distOf(process.argv);
@@ -27,12 +31,8 @@ await guarded(NAME, SOURCE, async () => {
   const listed = Array.isArray(lp.world_faces) ? lp.world_faces : [];
   const misses = [], measured = {};
   if (!listed.length) misses.push('data/letters-and-print.json has no world_faces list');
-  for (const f of listed) {
-    if (!f.family || !f.photo) misses.push(`world_faces ${JSON.stringify(f).slice(0, 80)}: family and photo owed`);
-    const y = parseInt(String(f.photo_date || '').slice(0, 4), 10);
-    if (!(y >= 1800 && y <= 1990)) misses.push(`world_faces ${f.family}: photo_date ${f.photo_date} not 1990 or before`);
-    if (!(f.licence === 'OFL 1.1' || (f.licence === 'Apache 2.0' && /special elite/i.test(f.family || '')))) misses.push(`world_faces ${f.family}: licence ${f.licence} not on the allowlist`);
-  }
+  const owedArt = [];
+  for (const f of listed) { const r = faceRow(f); misses.push(...r.misses); owedArt.push(...r.owed); }
   const names = new Set(listed.map((f) => String(f.family).toLowerCase()));
   const distFiles = files(dist).map((p) => p.slice(dist.length + 1));
   for (const seed of SEEDS) {
@@ -60,5 +60,5 @@ await guarded(NAME, SOURCE, async () => {
     } finally { await g.close(); }
   }
   if (listed.some((f) => f.licence === 'OFL 1.1') && !distFiles.some((p) => /OFL|LICEN[CS]E/i.test(p))) misses.push("no OFL licence text in the game's folder");
-  report(NAME, SOURCE, misses.length === 0, { misses: [...new Set(misses)].slice(0, 40), measured });
+  report(NAME, SOURCE, misses.length === 0, { misses: [...new Set(misses)].slice(0, 40), owed_art: owedArt, measured });
 });
