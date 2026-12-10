@@ -417,11 +417,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 41,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 62.6,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -2205,6 +2205,31 @@
     "cache_write": 71050,
     "output": 12922
    }
+  },
+  {
+   "run": "c5cmp-20261210-1244-flash",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T12:44:26+01:00",
+   "end": null,
+   "minutes": null,
+   "slice": 2,
+   "status": "ready",
+   "did": "C5 comparison, flash arm, slice 2 (attempt 1): ready-made start matched, preflight OK, builder DeepSeek V4.1 Flash by claude -p for 21.6 minutes (12:45:52 to 13:07:28), exit 0, 251 turns, returned ready to verify. Builder reports O1 to O5 and O7 green on both seeds (O5 by loading five OFL faces from the repository's production/fonts, copied by build.mjs, the script face dropped: B-116); O6 and O8 machine halves green with judges owed; owed art five dated photographs and the Hook sheet's colours. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid.",
+   "model": "Claude Opus 5.5",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "fixed by the C5 comparison's arm (flash), his pick of 9 Dec: the one claude -p command build.md step 4 gives for the Flash builder, on DeepSeek's endpoint",
+   "checkpoint": "f6ec79702",
+   "builder_tokens": {
+    "fresh_input": 183335,
+    "cache_read": 37948160,
+    "cache_write": 0,
+    "output": 98822
+   },
+   "builder_ms": 1292812,
+   "builder_dollars": 0.2006,
+   "price_window": "off-peak"
   }
  ],
  "reviews": [
@@ -2663,10 +2688,23 @@
      "output": 113785
     },
     "dollars": 0.2173
+   },
+   {
+    "run": "c5cmp-20261210-1244-flash",
+    "step": "C5",
+    "at": "2026-12-10T12:45:52+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 183335,
+     "cache_read": 37948160,
+     "cache_write": 0,
+     "output": 98822
+    },
+    "dollars": 0.2006
    }
   ],
   "week_from": "2026-12-07T13:00:00+01:00",
-  "week_dollars": 1.7157,
+  "week_dollars": 1.9163,
   "skip_steps": [
    "C5",
    "C6",
