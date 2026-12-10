@@ -73,9 +73,21 @@ export function grimed(mat, name = 'default') {
 }
 // 5.12.5's S line: every building piece or prop under a root that has no vertex grime or whose material has no macro
 // row. Glass, water and light tubes are not pieces (see-through or unlit materials are passed over).
-export function surfacesWithout(root) {
-  const out = { pieces: 0, without_grime: [], without_macro_row: [] };
+// elsewhere: what else the scene draws that is a surface of the same kinds and stands outside that root (the old
+// prototype town, its props, cars, figures), counted by its top group's name, so what is not yet covered shows.
+export function surfacesWithout(root, scene) {
+  const out = { pieces: 0, without_grime: [], without_macro_row: [], elsewhere: {} };
   if (!root) return out;
+  const surface = (o) => o.isMesh && o.material && !o.material.transparent && !o.material.isMeshBasicMaterial && !o.material.isShaderMaterial;
+  if (scene)
+    for (const top of scene.children) {
+      if (top === root || !top.visible) continue;
+      let n = 0;
+      top.traverseVisible((o) => {
+        if (surface(o) && !o.geometry.attributes.aGrime) n++;
+      });
+      if (n) out.elsewhere[top.name || top.type] = (out.elsewhere[top.name || top.type] || 0) + n;
+    }
   root.traverse((o) => {
     if (!o.isMesh || !o.material || o.material.transparent || o.material.isMeshBasicMaterial || o.material.isShaderMaterial) return;
     if (o.material.isMeshStandardMaterial && !o.material.userData.macro && o.material.metalness > 0) return; // water

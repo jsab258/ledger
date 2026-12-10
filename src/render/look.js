@@ -68,6 +68,15 @@ export const LOOK = {
   fxaa: [lookNum('look.fxaa_edge_min'), lookNum('look.fxaa_edge_share'), lookNum('look.fxaa_subpixel')],
   sharpen: lookNum('look.sharpen'),
   sharpenEase: [lookNum('look.sharpen_ease_from'), lookNum('look.sharpen_ease_to')],
+  contact: {
+    taps: lookNum('look.contact_taps'),
+    radius: lookNum('look.contact_radius'),
+    bias: lookNum('look.contact_bias'),
+    fade: lookNum('look.contact_fade_m'),
+    lit: lookNum('look.contact_lit'),
+    tint: lookNum('look.contact_tint'),
+    share: lookNum('look.contact_share'),
+  },
   rendererToneMapping: null, // the renderer's own word on its tone mapping, set by effects.js when it is made
 };
 

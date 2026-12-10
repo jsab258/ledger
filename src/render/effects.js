@@ -6,6 +6,7 @@ import { stepExtras } from './extras.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { BloomChain } from './bloom.js';
+import { ContactShadow } from './contact.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter } from './look.js';
@@ -25,6 +26,7 @@ let renderer,
   bloom,
   grade,
   finish,
+  contact,
   sky,
   sun,
   hemi,
@@ -35,9 +37,9 @@ let renderer,
   blobs,
   roomLight;
 const QUAL = {
-  low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0 },
-  medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0 },
-  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 4 },
+  low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0, contact: false },
+  medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0, contact: true },
+  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 4, contact: true },
 };
 const col = (h) => new THREE.Color(h);
 const C = {
@@ -322,9 +324,14 @@ export function resize(rebuild) {
   if (rebuild || !composer) {
     if (composer) composer.dispose();
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
+    // 5.12.5: the contact shadow reads the scene's depth, so the picture's target carries a depth picture
+    if (fx.Q.contact) rt.depthTexture = new THREE.DepthTexture(pw, ph);
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
     composer.addPass(new MeasurePass());
+    // after the measure: the contact shadow fades by the exposed picture, and eye adaptation must not chase it
+    contact = fx.Q.contact ? new ContactShadow(camera, LOOK.contact) : null;
+    if (contact) composer.addPass(contact);
     // 5.12.2 step 1: bloom in high range, after the measure and before exposure (bloom.js)
     bloom = new BloomChain(LOOK.bloom);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
@@ -400,7 +407,8 @@ export function resize(rebuild) {
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uRes; uniform vec3 uEdge; uniform float uSharp; uniform vec2 uEase; uniform float uGrain; uniform float uSeed; uniform float uFade; varying vec2 vUv;
         const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
-        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        // grain and dither want noise with no pattern in it: a sine hash wove a visible hatch across the sky
+        float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
         vec3 at(float x, float y){ return texture2D(tDiffuse, vUv + vec2(x, y) / uRes).rgb; }
         float lum(vec2 uv){ return dot(texture2D(tDiffuse, uv).rgb, LUMA); }
         void main(){ vec2 px = 1.0 / uRes;
@@ -439,8 +447,8 @@ export function resize(rebuild) {
           c += (m - (d + u + l + r) * 0.25) * uSharp * (1.0 - smoothstep(uEase.x, uEase.y, range));   // the unsharp mask
           c = clamp(c, 0.0, 1.0);
           float lc = dot(c, LUMA);
-          c += (hash(vUv * uRes + uSeed * 61.0) - 0.5) * 2.0 * uGrain * smoothstep(0.0, 0.12, lc) * (1.0 - 0.6 * smoothstep(0.6, 1.0, lc));
-          c += (hash(vUv * uRes + 17.0) - 0.5) * (2.0 / 255.0);
+          c += (hash(floor(vUv * uRes) + uSeed * 61.0) - 0.5) * 2.0 * uGrain * smoothstep(0.0, 0.12, lc) * (1.0 - 0.6 * smoothstep(0.6, 1.0, lc));
+          c += (hash(floor(vUv * uRes) + 17.0) - 0.5) * (2.0 / 255.0);
           gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
     composer.addPass(finish);
@@ -670,6 +678,7 @@ export function frame(dt, t, cost) {
     gu = grade.uniforms,
     fu = finish.uniforms,
     sp = LOOK.splitShadow;
+  if (contact) contact.exposure = L.exposure;
   if (bloom) {
     bloom.strength = L.bloomMix;
     bloom.halation = LOOK.halation;
