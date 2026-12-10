@@ -2211,11 +2211,11 @@
    "role": "build",
    "step": "C5",
    "start": "2026-12-10T12:44:26+01:00",
-   "end": null,
-   "minutes": null,
+   "end": "2026-12-10T13:30:19+01:00",
+   "minutes": 45.9,
    "slice": 2,
    "status": "ready",
-   "did": "C5 comparison, flash arm, slice 2 (attempt 1): ready-made start matched, preflight OK, builder DeepSeek V4.1 Flash by claude -p for 21.6 minutes (12:45:52 to 13:07:28), exit 0, 251 turns, returned ready to verify. Builder reports O1 to O5 and O7 green on both seeds (O5 by loading five OFL faces from the repository's production/fonts, copied by build.mjs, the script face dropped: B-116); O6 and O8 machine halves green with judges owed; owed art five dated photographs and the Hook sheet's colours. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid.",
+   "did": "C5 comparison, flash arm, slice 2 (attempt 1): ready-made start matched, preflight OK, builder DeepSeek V4.1 Flash by claude -p for 21.6 minutes (12:45:52 to 13:07:28), exit 0, 251 turns, returned ready to verify. Builder reports O1 to O5 and O7 green on both seeds (O5 by loading five OFL faces from the repository's production/fonts, copied by build.mjs, the script face dropped: B-116); O6 and O8 machine halves green with judges owed; owed art five dated photographs and the Hook sheet's colours. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid. Then the arm's results (step 7 of the comparison task) on c5cmp-flash-wip/C5 at f6ec79702, build 5bc259bf09e6: C5's oracles run twice, each run on both seeds: O1 to O5 and O7 pass in both runs, O6 and O8 machine halves pass and fail only as judge owed (for the blind judge). Results file test/builder/c5cmp/flash/results.json (checkpoint 23345391f). The 16 JPEG previews (O6's six keyframes a seed, and street to shop at Mickey's door and inside, a seed) are under build/diag/c5cmp/flash/ on this branch, since commit_guard.sh refuses images under test/builder/.",
    "model": "Claude Opus 5.5",
    "builder": "flash",
    "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
@@ -2229,7 +2229,14 @@
    },
    "builder_ms": 1292812,
    "builder_dollars": 0.2006,
-   "price_window": "off-peak"
+   "price_window": "off-peak",
+   "results": "test/builder/c5cmp/flash/results.json on c5cmp-flash-wip/C5",
+   "session_tokens": {
+    "fresh_input": 123,
+    "cache_read": 5995030,
+    "cache_write": 105547,
+    "output": 23094
+   }
   }
  ],
  "reviews": [
