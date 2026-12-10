@@ -20,6 +20,8 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
+import { look, lookStep } from './render/look.js';
+import { world_faces as WORLD_FACES } from '../data/letters-and-print.json';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
@@ -140,18 +142,19 @@ const cv = document.getElementById('c');
 async function boot() {
   loadMsg('lettering the fascias');
   try {
+    // C5 (5.12.9 item 12): the world's faces from data/letters-and-print.json world_faces, each file served from
+    // the game's own fonts folder (owed art until it is there; a face that does not load falls back and says so)
+    const here = typeof __LEDGER_FONTS__ !== 'undefined' ? __LEDGER_FONTS__ : [];
+    const faces = WORLD_FACES.flatMap((f) =>
+      f.files.map((file) => {
+        if (!here.includes(file)) return console.warn('world face owed (art not in this build): ' + f.family + ' ' + file);
+        const ff = new FontFace(f.family, `url(${file})`, { weight: String(f.weight) });
+        document.fonts.add(ff);
+        return ff.load().catch(() => console.warn('world face not loaded (owed art): ' + f.family + ' ' + file));
+      }),
+    );
     await Promise.race([
-      Promise.all(
-        [
-          '700 20px Oswald',
-          '400 20px "Alfa Slab One"',
-          '900 20px "Playfair Display"',
-          '600 20px Fredoka',
-          '400 20px Yellowtail',
-          '700 20px "Courier Prime"',
-          '400 16px "Patrick Hand"',
-        ].map((f) => document.fonts.load(f)),
-      ),
+      Promise.all([...faces, document.fonts.load('400 16px "Patrick Hand"')]),
       new Promise((r) => setTimeout(r, 2800)),
     ]);
   } catch (e) {
@@ -472,6 +475,7 @@ async function boot() {
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
   hook.stepBy = hook.step;
   hook.step = fixedStep;
+  hook.look = look; // C5 (5.12.2): the look's state; look({ adaptation }) switches adaptation for the pictures, never saved
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
@@ -1401,6 +1405,8 @@ function fixedStep() {
     lap(P_JOBS);
     logic(STEP_SECONDS);
     JOBS.work();
+    // C5 (5.12.2 step 2): eye adaptation moves with the logic step, its meter reading the game's camera (render only)
+    lookStep(STEP_SECONDS, hour(), fx.inside, window.LEDGER_NORENDER ? null : gfx());
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();
     TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t, slowestPass());

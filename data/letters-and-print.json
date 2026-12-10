@@ -4678,5 +4678,79 @@
    "{called}": "Frankie"
   },
   "note": "Defaults set to canon of 24 Nov (the lead is Frank Nowak; the ladder: the new owner, Nowak, Frank, Frankie). formal_first is Frank until canon gives a longer form (open point)."
- }
+ },
+ "world_faces": [
+  {
+   "family": "Oswald",
+   "stands_in_for": "condensed gothic capitals (news bills, gig bills)",
+   "licence": "OFL 1.1",
+   "photo_owed": "a sign or bill in this letter photographed in a British street, dated 1986 to 1992 (4-SIGNAGE-AND-WEAR.md A2, 'Use photographs dated 1986 to 1992 for any sign'); owed art, matched at the look's review",
+   "files": [
+    "fonts/Oswald-Bold.ttf"
+   ],
+   "weight": 700,
+   "use": "cab plates, plain lettering, bill heads, TO LET boards",
+   "src": "4-SIGNAGE-AND-WEAR.md A2 (the 1990 letter each OFL face stands in for); 5.12.9 item 12; 5.12.5 Labels; licence allowlist item 7; the font files are owed art (Google's fonts repository, never fetched by the build), served from the game's fonts folder with OFL.txt"
+  },
+  {
+   "family": "Alfa Slab One",
+   "stands_in_for": "Egyptian and slab (signwriters' block letters)",
+   "licence": "OFL 1.1",
+   "photo_owed": "a sign or bill in this letter photographed in a British street, dated 1986 to 1992 (4-SIGNAGE-AND-WEAR.md A2, 'Use photographs dated 1986 to 1992 for any sign'); owed art, matched at the look's review",
+   "files": [
+    "fonts/AlfaSlabOne-Regular.ttf"
+   ],
+   "weight": 400,
+   "use": "slab fascias",
+   "src": "4-SIGNAGE-AND-WEAR.md A2 (the 1990 letter each OFL face stands in for); 5.12.9 item 12; 5.12.5 Labels; licence allowlist item 7; the font files are owed art (Google's fonts repository, never fetched by the build), served from the game's fonts folder with OFL.txt"
+  },
+  {
+   "family": "Playfair Display",
+   "stands_in_for": "classical roman, gilt or signwritten",
+   "licence": "OFL 1.1",
+   "photo_owed": "a sign or bill in this letter photographed in a British street, dated 1986 to 1992 (4-SIGNAGE-AND-WEAR.md A2, 'Use photographs dated 1986 to 1992 for any sign'); owed art, matched at the look's review",
+   "files": [
+    "fonts/PlayfairDisplay-Black.ttf"
+   ],
+   "weight": 900,
+   "use": "serif fascias, house numbers, small print on bills",
+   "src": "4-SIGNAGE-AND-WEAR.md A2 (the 1990 letter each OFL face stands in for); 5.12.9 item 12; 5.12.5 Labels; licence allowlist item 7; the font files are owed art (Google's fonts repository, never fetched by the build), served from the game's fonts folder with OFL.txt"
+  },
+  {
+   "family": "Bagel Fat One",
+   "stands_in_for": "Cooper Black, Souvenir, Windsor (1970s and 80s refits)",
+   "licence": "OFL 1.1",
+   "photo_owed": "a sign or bill in this letter photographed in a British street, dated 1986 to 1992 (4-SIGNAGE-AND-WEAR.md A2, 'Use photographs dated 1986 to 1992 for any sign'); owed art, matched at the look's review",
+   "files": [
+    "fonts/BagelFatOne-Regular.ttf"
+   ],
+   "weight": 400,
+   "use": "rounded fascias of the 1970s and 80s refits (in place of Fredoka, which the research does not list)",
+   "src": "4-SIGNAGE-AND-WEAR.md A2 (the 1990 letter each OFL face stands in for); 5.12.9 item 12; 5.12.5 Labels; licence allowlist item 7; the font files are owed art (Google's fonts repository, never fetched by the build), served from the game's fonts folder with OFL.txt"
+  },
+  {
+   "family": "Yesteryear",
+   "stands_in_for": "scripts",
+   "licence": "OFL 1.1",
+   "photo_owed": "a sign or bill in this letter photographed in a British street, dated 1986 to 1992 (4-SIGNAGE-AND-WEAR.md A2, 'Use photographs dated 1986 to 1992 for any sign'); owed art, matched at the look's review",
+   "files": [
+    "fonts/Yesteryear-Regular.ttf"
+   ],
+   "weight": 400,
+   "use": "script fascias (in place of Yellowtail, which the research does not list)",
+   "src": "4-SIGNAGE-AND-WEAR.md A2 (the 1990 letter each OFL face stands in for); 5.12.9 item 12; 5.12.5 Labels; licence allowlist item 7; the font files are owed art (Google's fonts repository, never fetched by the build), served from the game's fonts folder with OFL.txt"
+  },
+  {
+   "family": "Courier Prime",
+   "stands_in_for": "typewriter",
+   "licence": "OFL 1.1",
+   "photo_owed": "a sign or bill in this letter photographed in a British street, dated 1986 to 1992 (4-SIGNAGE-AND-WEAR.md A2, 'Use photographs dated 1986 to 1992 for any sign'); owed art, matched at the look's review",
+   "files": [
+    "fonts/CourierPrime-Bold.ttf"
+   ],
+   "weight": 700,
+   "use": "typed cards and notices",
+   "src": "4-SIGNAGE-AND-WEAR.md A2 (the 1990 letter each OFL face stands in for); 5.12.9 item 12; 5.12.5 Labels; licence allowlist item 7; the font files are owed art (Google's fonts repository, never fetched by the build), served from the game's fonts folder with OFL.txt"
+  }
+ ]
 }

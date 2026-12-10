@@ -99,12 +99,13 @@ export function sunElevation(t = G.t) {
 }
 
 // light-weather.json's state at an elevation and clock: day above sunset; after noon, dusk to nautical dusk, then
-// night to 00:00; before noon, small hours to 05:00 and on to nautical dawn (B-110), then dawn to sunrise.
+// night to 00:00; before noon, small hours to 05:00, night from then to nautical dawn (the file's hourly rows), then
+// dawn to sunrise.
 export function stateOf(elev, gameHour) {
   if (elev > SUNSET) return 'day';
   if (gameHour >= 12) return elev > NAUTICAL ? 'dusk' : 'night';
-  if (gameHour < SMALL_UNTIL || elev <= NAUTICAL) return 'small_hours';
-  return 'dawn';
+  if (gameHour < SMALL_UNTIL) return 'small_hours';
+  return elev <= NAUTICAL ? 'night' : 'dawn';
 }
 
 // The grade now applied: colour_grade.by_state for day, dusk and night; across dusk and dawn a linear mix by
@@ -257,15 +258,15 @@ function weights() {
   return W;
 }
 function meter(gfx) {
-  const { renderer, scene, camera } = gfx;
-  if (!renderer || !scene || !camera) return null;
+  const { renderer, scene, camera, meterRender } = gfx;
+  if (!renderer || !scene || !camera || !meterRender) return null;
   meterParts();
   const old = renderer.getRenderTarget();
   renderer.setRenderTarget(meterRT);
   renderer.clear();
-  renderer.render(scene, camera);
+  meterRender(scene, camera);
   renderer.setRenderTarget(gridRT);
-  renderer.render(gridScene, gridCam);
+  meterRender(gridScene, gridCam);
   renderer.readRenderTargetPixels(gridRT, 0, 0, A.gw, A.gh, gridPx);
   renderer.setRenderTarget(old);
   const w = weights();

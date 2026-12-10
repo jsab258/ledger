@@ -42,6 +42,20 @@ const town = {
   },
 };
 fs.mkdirSync(out, { recursive: true });
+// C5 (5.12.9 item 12): the world's period faces and their OFL text, from the ready-made start's art when the art
+// supplier has put them there (art/fonts); owed, never fetched, when not. The page is told which files it has, so it
+// never asks for one that is not there.
+const fontsIn = path.join(art, 'fonts'),
+  fontsHere = [];
+if (fs.existsSync(fontsIn)) {
+  fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
+  for (const f of fs.readdirSync(fontsIn))
+    if (/\.(ttf|otf|woff2?)$|OFL|LICEN[CS]E/i.test(f)) {
+      fs.copyFileSync(path.join(fontsIn, f), path.join(out, 'fonts', f));
+      fontsHere.push('fonts/' + f);
+    }
+}
+const fontsOwed = !fontsHere.some((f) => /\.(ttf|otf|woff2?)$/i.test(f));
 const outfile = path.join(out, 'ledger.js');
 await build({
   entryPoints: [path.join(HERE, 'src', 'main.js')],
@@ -53,7 +67,7 @@ await build({
   logLevel: 'warning',
   nodePaths: mods,
   loader: { '.txt': 'text' },
-  define: { __LEDGER_BUILD__: JSON.stringify(TOKEN), __LEDGER_NO_TOWN__: JSON.stringify(!haveTown) },
+  define: { __LEDGER_BUILD__: JSON.stringify(TOKEN), __LEDGER_NO_TOWN__: JSON.stringify(!haveTown), __LEDGER_FONTS__: JSON.stringify(fontsHere) },
   plugins: [town],
 });
 // the build's id: the hash of the bundle as built, written into it afterwards
@@ -66,5 +80,6 @@ const ART = /^(people(_lo)?\.jpg|people\.txt|tx_(road|plaza|wood|plaster|stone)_
 if (fs.existsSync(art)) {
   for (const f of fs.readdirSync(art)) if (ART.test(f)) fs.copyFileSync(path.join(art, f), path.join(out, f));
 } else owed.push('the art (13 picture and rig files) is not in this build: owed, never fetched');
+if (fontsOwed) owed.push('the world faces (data/letters-and-print.json world_faces: six OFL font files and OFL.txt) are not in this build: owed, never fetched');
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
 console.log(`built ${outfile} ${kb(outfile)} build ${id}${haveTown ? '' : ' | NO REAL TOWN (scratch)'}${owed.length ? ' | ' + owed.join('; ') : ''}`);
