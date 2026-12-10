@@ -5,7 +5,7 @@
  "slice": 2,
  "run": "hb-20261210-0818-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-10T09:21+01:00",
+ "written": "2026-12-10T09:26+01:00",
  "status": "paused",
  "what_changed": [
   "Bloom is now the part's own chain (5.12.2 step 1) in place of the library's bloom pass: six levels from half size, a 13-tap downsample with a Karis average on the first, a 9-tap tent upsample, 0.62 between levels, the scene clamped at 400, and an energy-conserving mix by state (0.065 by day, 0.091 at dusk, 0.117 by night), the red channel mixing a tenth more for halation. New file src/render/bloom.js.",
@@ -16,7 +16,8 @@
   "The look's new numbers live in a new data file, data/look.json (33 number rows and two material rows, each with its src), because data/tune.json stands at the file cap. Its schema is in data/schemas.json and the spine index lists it.",
   "The build ships the lettering faces again. Slice 1 wrote that step of build.mjs and it was never committed, so a fresh copy built a game with no fonts folder. It is committed now and reads the working tree or the repository's objects already on the machine, never the network.",
   "The five lettering rows (world_faces) name the 1990 letter in the research's own words and state the dated photograph as owed, as the ruling on flag B-109 asks. C5-O5 now passes.",
-  "Decision lines B-112 to B-118. Not built yet, in the part's own list: the motion blur switch (5.12.2), bevels, the shared paint layer, the texture baker and its recipes, the label atlas, and grime on the old prototype town, its props and cars (5.12.5)."
+  "Eye adaptation's dead band is 0.08, not 0.03 (data/tune.json look.adapt_dead_band, B-119): on the build with the contact shadow the office's target moved once after the eye had settled, two measures of a still room 3% apart, and C5-O3 failed on one seed. At 0.08 both seeds hold one target.",
+  "Decision lines B-112 to B-119. Not built yet, in the part's own list: the motion blur switch (5.12.2), bevels, the shared paint layer, the texture baker and its recipes, the label atlas, and grime on the old prototype town, its props and cars (5.12.5)."
  ],
  "files_touched": [
   "src/render/bloom.js",
@@ -29,6 +30,7 @@
   "src/main.js",
   "src/game/spine_files.js",
   "data/look.json",
+  "data/tune.json",
   "data/schemas.json",
   "data/letters-and-print.json",
   "build.mjs",
@@ -114,6 +116,10 @@
     "source": "5.12.5 (note values)"
    },
    {
+    "row": "look.adapt_dead_band 0.08 (was 0.03)",
+    "source": "builder's value set by measure (B-119): two measures of the still office stood 3% apart"
+   },
+   {
     "row": "look.contact_share 1.4",
     "source": "builder's first value (B-117), set by eye at Mickey's front"
    },
@@ -187,11 +193,18 @@
   "B-115",
   "B-116",
   "B-117",
-  "B-118"
+  "B-118",
+  "B-119"
  ],
- "minutes": 63,
- "faults": [],
- "next_action": "The builder's next slice, on stage-1-wip/C5 at build 8bfaaa37a27b (commit: C5 slice 2 hand-off): finish 5.12.2 and 5.12.5 in the order of the working note's next list (the motion blur switch with its Settings row; bevels; the shared paint layer; the texture baker, brick first; the label atlas; grime beyond the map town), rerunning the C5 oracles after each, C5-O3 first. Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges. If the attempt's hours send the step to the verifier as it stands, the verifier should know that 5.12.2's motion blur switch and 5.12.5's bevels, paint layer, texture baker and label atlas are not built, and that A1's tick budget was not read on this build at the hand-off (it passed on slice 1's build; the chain now draws about seventeen more small passes a frame).",
+ "minutes": 67,
+ "faults": [
+  {
+   "path": "build/DECISIONS.md",
+   "reason": "an existing line moved: the advisor's union merge (e5990f883) put B-103 to B-111 before the B-109 ruling's audit line, so the file was not append-only from the merge base",
+   "restored": "from 0b1ca2c91, with B-103 to B-119 appended again at the end, unchanged"
+  }
+ ],
+ "next_action": "The builder's next slice, on stage-1-wip/C5 at build 8bfaaa37a27b (commit: C5 slice 2 hand-off): finish 5.12.2 and 5.12.5 in the order of the working note's next list (the motion blur switch with its Settings row; bevels; the shared paint layer; the texture baker, brick first; the label atlas; grime beyond the map town), rerunning the C5 oracles after each, C5-O3 first. Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges. If the attempt's hours send the step to the verifier as it stands, the verifier should know that 5.12.2's motion blur switch and 5.12.5's bevels, paint layer, texture baker and label atlas are not built, and that A1's tick budget passes but stands nearer its limit than on slice 1's build (logic 99.9th percentile 3.1 and 2.9 ms against 4, from 2.3 and 2.1).",
  "working_note": {
   "built": [
    "Final build 8bfaaa37a27b. Chain in src/render/effects.js resize(): RenderPass, MeasurePass, ContactShadow (contact.js, when fx.Q.contact; the target then carries a DepthTexture), BloomChain (bloom.js), the look ShaderPass (grade), the final ShaderPass (finish: FXAA, unsharp, grain, dither, fade). frame() sets bloom.strength, contact.exposure, uSplit and the finish uniforms from lookNow().",
@@ -204,7 +217,7 @@
    "Lints need their module path: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules for harness/numbers.mjs, determinism_lint.mjs and the oracles; harness/dead_rules.mjs --src src --modules /home/claude/ready-start/node_modules. The test server dies on any missing file (a 404), so a build without DIST/fonts stops every oracle at once."
   ],
   "next": [
-   "5.12.2 Switches: the motion blur switch, off by default: camera-only reprojection (9 taps, at most 0.018 of the screen, sky skipped, shutter min(0.5, (1/190) / frame time)), with its Settings row (ui-text.json has AX-03's row; follow COLOUR_FILTER in ax_options.js and ui.js). The scene's depth is the depthTexture of the buffer RenderPass drew into (ContactShadow reads it as readBuffer.depthTexture): hand that on.",
+   "5.12.2 Switches: the motion blur switch, off by default: camera-only reprojection (9 taps, at most 0.018 of the screen, sky skipped, shutter min(0.5, (1/190) / frame time)), with its Settings row (ui-text.json has AX-03's row; follow COLOUR_FILTER in ax_options.js and ui.js). The scene's depth is the depthTexture of the buffer RenderPass drew into: hand it on.",
    "5.12.5 bevels: 0.02 m on boxes so edges catch light (maptown.js box, tbox, cyl; core.js wallBox): kerbs, sills, copings, lamp columns and bins first. Keep uvs in metres and run test/builder/c5_grime_list.mjs after.",
    "5.12.5 the shared paint layer on painted shopfronts, doors and railings (cars at B2): chips in clusters, scratches, an oxide halo, rust runs stepping down four times by 0.034, chalk, dirt film, wash streaks; roughness = base + chalk x 0.26 + dirt x 0.3. The map town's materials are Lambert (colour only). Add it to grime.js's patch by a material row.",
    "5.12.5 the texture baker: today's tiles are canvas drawings (core.js brickTex, groundTex, slateTex, plainTex). Recipes: asphalt, concrete, brick, rust, paint, glass, paving flags, granite kerbs, pebbledash, slate, painted timber; uvs in metres; brick courses 85 to 88 mm. Brick reads as coarse blocks with the same dark runs every tile: start there. The wet rows are C6's.",
@@ -236,8 +249,16 @@
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5/run.mjs DIST, all eight in two calls (final build 8bfaaa37a27b, both seeds)",
-    "result": "O1 pass (19 pairs a seed, worst lift 0.00062 and 0.00122 against 0.008); O2 pass; O3 pass (1.00 to 1.4619 and 1.4560 at 4.5 s, finals 1.4854 and 1.4792, 4.84% and 4.83% left against 6%); O4 pass (153 pictures a seed, worst near-black 0.298 and 0.299 against 0.9); O5 pass (five photographs owed); O7 pass"
+    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3 (final build 8bfaaa37a27b, both seeds)",
+    "result": "O1 pass (19 pairs a seed, worst lift 0.00062 and 0.00122 against 0.008); O2 pass; O3 pass (1.00 to 1.4619 and 1.4560 at 4.5 s, finals 1.4854 and 1.4792, 4.84% and 4.83% left against 6%)"
+   },
+   {
+    "test": "node test/oracles/C5/run.mjs DIST --only O4,O5,O7 (final build, both seeds)",
+    "result": "O4 pass (153 pictures a seed, worst near-black 0.298 and 0.299 against 0.9); O5 pass (five faces used, loaded and served; five photographs listed as owed art); O7 pass (189 files)"
+   },
+   {
+    "test": "a second pass: node test/oracles/C5/run.mjs DIST --only O1,O2,O3 (final build, both seeds)",
+    "result": "O1 pass (worst lift 0.0013 and 0.00077); O2 pass; O3 pass again (finals 1.4803 and 1.4912, 4.82% and 4.84% left). The finals differ a little between passes: the measure follows drawn frames (B-105)"
    },
    {
     "test": "the same run: O6 and O8",
@@ -265,7 +286,7 @@
    },
    {
     "test": "node test/oracles/A6/run.mjs DIST (final build, both seeds); node test/oracles/A1/o2-tick-budget.mjs DIST by itself",
-    "result": "A6 O1 to O5 pass. The tick budget was still running at the hand-off: not read on this build (2.3 and 2.1 ms against 4 on slice 1's build)"
+    "result": "A6 O1 to O5 pass. Tick budget pass: logic 99.9th percentile 3.1 and 2.9 ms against 4 (2.3 and 2.1 on slice 1's build, so nearer the limit); town step worst 1.1 and 1.2 ms against 2"
    },
    {
     "test": "harness/numbers.mjs, harness/determinism_lint.mjs, test/oracles/A1/o5-determinism-lint.mjs (with LEDGER_NODE_MODULES), harness/dead_rules.mjs --src src --modules ..., python3 harness/data_validator.py --data data",
