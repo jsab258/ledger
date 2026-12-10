@@ -1,5 +1,6 @@
 // Renderer plumbing: shared uniforms, the lamp-light patch every material gets, wet-ground reflections,
 // procedural textures drawn in code, and a geometry batcher.
+import { worldFont } from './faces.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BOUNDS } from '../map.js';
@@ -199,10 +200,27 @@ export function noiseTex() {
   U.tNoise.value = t;
   return t;
 }
-export function brickTex(kind) {
+// courseMm (5.12.5): the height of one course with its joint. When given, the tile (2.4 m, wallBox's own) holds
+// that many courses to the nearest whole one, and the tile carries no dark runs: runs drawn into a tile come round
+// again every tile along a wall, and the wall's staining is the macro row's world-space noise (grime.js).
+// reliefGain (the map town, with courseMm): the tile also carries its relief as texture.userData.normal, a normal map
+// from a height picture drawn with the bricks (faces high, joints low). 5.12.5: the baker's height and normal map,
+// done on the tile's own canvas until the baker bakes it on the graphics card.
+export function brickTex(kind, courseMm, reliefGain) {
   const S = 512,
     c = canvas(S, S),
     x = c.getContext('2d');
+  const hc = courseMm && reliefGain ? canvas(S, S) : null,
+    hx = hc && hc.getContext('2d');
+  if (hx) {
+    hx.fillStyle = '#000';
+    hx.fillRect(0, 0, S, S);
+    hx.fillStyle = '#fff';
+  }
+  const done = (t) => {
+    if (hc) t.userData.normal = normalFrom(hc, reliefGain);
+    return t;
+  };
   const P =
     {
       soot: ['#3a322c', ['#5a4a40', '#4f3f33', '#463c36', '#66483c', '#57504a', '#3d3531']],
@@ -218,22 +236,25 @@ export function brickTex(kind) {
         const w = 110 + rr() * 70;
         x.fillStyle = jit('#77705f', 0.25);
         x.fillRect(px + 2, (r * S) / 6 + 2, w - 4, S / 6 - 4);
+        if (hx) hx.fillRect(px + 2, (r * S) / 6 + 2, w - 4, S / 6 - 4);
         px += w;
       }
     }
     speckle(x, S, 5000, 0.18);
-    for (let i = 0; i < 30; i++) {
+    // with courseMm (the map town) no dark runs are drawn into the tile: they came round again every tile, and the
+    // wall's staining is the macro row's world-space noise (B-123, B-124)
+    for (let i = 0; i < (courseMm ? 0 : 30); i++) {
       const g = x.createLinearGradient(0, 0, 0, S);
       g.addColorStop(0, 'rgba(15,12,10,0.25)');
       g.addColorStop(1, 'rgba(15,12,10,0)');
       x.fillStyle = g;
       x.fillRect(rr() * S, 0, 6 + rr() * 22, S * rr());
     }
-    return tex(c);
+    return done(tex(c));
   }
   x.fillStyle = P[0];
   x.fillRect(0, 0, S, S);
-  const rows = 32,
+  const rows = courseMm ? Math.round((WALL_TILE_M * 1000) / courseMm) : 32,
     bw = S / 10,
     bh = S / rows;
   for (let r = 0; r < rows; r++)
@@ -241,20 +262,21 @@ export function brickTex(kind) {
       const bx = i * bw + (r % 2 ? bw / 2 : 0);
       x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.3);
       x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
+      if (hx) hx.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (rr() < 0.12) {
         x.fillStyle = 'rgba(0,0,0,0.3)';
         x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       }
     }
   speckle(x, S, 9000, 0.22);
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 26 && !courseMm; i++) {
     const g = x.createLinearGradient(0, 0, 0, S);
     g.addColorStop(0, 'rgba(8,7,6,0.3)');
     g.addColorStop(1, 'rgba(8,7,6,0)');
     x.fillStyle = g;
     x.fillRect(rr() * S, 0, 5 + rr() * 30, S * (0.3 + rr() * 0.7));
   }
-  return tex(c);
+  return done(tex(c));
 }
 export function slateTex() {
   const S = 256,
@@ -284,12 +306,10 @@ export function groundTex(kind) {
     x.fillRect(0, 0, S, S);
     speckle(x, S, 26000, 0.35, '90,90,95');
     speckle(x, S, 16000, 0.4);
-    for (let i = 0; i < 9; i++) {
-      x.fillStyle = `rgba(${rr() < 0.5 ? '10,10,12' : '60,60,64'},${0.12 + rr() * 0.14})`;
-      x.beginPath();
-      x.ellipse(rr() * S, rr() * S, 30 + rr() * 90, 20 + rr() * 50, rr() * 3, 0, 7);
-      x.fill();
-    }
+    // 5.12.5: no large patch is drawn into the tile (nine once were, and the street showed them again every tile);
+    // the road's patches are its macro row's noise in world space (grime.js). The draws the patches took from the
+    // seeded source are still taken, so every texture made after this one is as it was.
+    for (let i = 0; i < 9 * 7; i++) rr();
     for (let i = 0; i < 9000; i++) {
       const v = 100 + rr() * 60;
       hx.fillStyle = `rgb(${v},${v},${v})`;
@@ -520,16 +540,8 @@ export function shopInsideTex() {
   }
   return tex(c, true);
 }
-const FONTS = {
-  cab: '700 %px Oswald, Impact, sans-serif',
-  slab: '400 %px "Alfa Slab One", Georgia, serif',
-  serif: '900 %px "Playfair Display", Georgia, serif',
-  round: '600 %px Fredoka, "Arial Rounded MT Bold", sans-serif',
-  script: '400 %px Yellowtail, "Brush Script MT", cursive',
-  type: '700 %px "Courier Prime", monospace',
-  plain: '700 %px Oswald, sans-serif',
-};
-export const font = (k, px) => (FONTS[k] || FONTS.serif).replace('%', px);
+// C5 (5.12.9 item 12): the world's lettering is drawn only in the listed period faces (faces.js)
+export const font = (k, px) => worldFont(k, px);
 // A painted fascia, hand lettered, weathered.
 export function signTex(text, sub, bg, fg, fontKey, w = 1024, h = 128, o = {}) {
   const c = canvas(w, h),
@@ -684,17 +696,103 @@ export function xform(geo, x, y, z, ry = 0, rx = 0, rz = 0, sx = 1, sy = 1, sz =
   return geo;
 }
 export const boxG = (w, h, d, x, y, z, ry = 0) => xform(new THREE.BoxGeometry(w, h, d), x, y, z, ry);
-// A box whose uv follows world size, so brick and stone keep their scale.
-export function wallBox(w, h, d, x, y, z, tile = 2.4) {
-  const g = new THREE.BoxGeometry(w, h, d),
+export const WALL_TILE_M = 2.4; // a wall tile's side in metres: wallBox's uv, and the brick tile's courses
+// 5.12.5 (rounded edges): a box with its twelve edges cut back by a bevel of b metres so they catch light: six
+// faces set in by b, a strip at 45 degrees along each edge and a small triangle at each corner (44 triangles for
+// a plain box's 12). Indexed, with position, normal and uv as BoxGeometry has them, so it merges with other
+// pieces. userData.uvAxis holds, for each vertex, the axis (0 x, 1 y, 2 z) of the face its uv belongs to, which
+// wallBox reads for its uv in metres.
+export function bevelBoxG(w, h, d, b) {
+  const half = [w / 2, h / 2, d / 2],
+    pos = [],
+    nor = [],
+    uvs = [],
+    axis = [],
+    idx = [];
+  const U_AX = [2, 0, 0],
+    V_AX = [1, 2, 1]; // a face's two uv axes: across and up
+  // a corner's point on the face across axis a: the corner moved in by b along the other two axes
+  const P = (s, a) => [0, 1, 2].map((k) => s[k] * (half[k] - (k === a ? 0 : b)));
+  const vert = (p, n, a) => {
+    pos.push(p[0], p[1], p[2]);
+    nor.push(n[0], n[1], n[2]);
+    uvs.push(p[U_AX[a]] / (2 * half[U_AX[a]]) + 0.5, p[V_AX[a]] / (2 * half[V_AX[a]]) + 0.5);
+    axis.push(a);
+    return pos.length / 3 - 1;
+  };
+  // three or four points as a fan, turned so that it faces along n
+  const poly = (pts, n, a) => {
+    const len = Math.hypot(n[0], n[1], n[2]),
+      nn = [n[0] / len, n[1] / len, n[2] / len],
+      e1 = [0, 1, 2].map((k) => pts[1][k] - pts[0][k]),
+      e2 = [0, 1, 2].map((k) => pts[2][k] - pts[0][k]);
+    const facing = (e1[1] * e2[2] - e1[2] * e2[1]) * nn[0] + (e1[2] * e2[0] - e1[0] * e2[2]) * nn[1] + (e1[0] * e2[1] - e1[1] * e2[0]) * nn[2];
+    const at = (facing < 0 ? pts.slice().reverse() : pts).map((q) => vert(q, nn, a));
+    for (let k = 1; k + 1 < at.length; k++) idx.push(at[0], at[k], at[k + 1]);
+  };
+  const S = [-1, 1];
+  for (let a = 0; a < 3; a++)
+    for (const s of S) {
+      // a face, set in from its four edges
+      const u = (a + 1) % 3,
+        v = (a + 2) % 3,
+        n = [0, 0, 0],
+        c = (su, sv) => {
+          const t = [0, 0, 0];
+          t[a] = s;
+          t[u] = su;
+          t[v] = sv;
+          return P(t, a);
+        };
+      n[a] = s;
+      poly([c(-1, -1), c(1, -1), c(1, 1), c(-1, 1)], n, a);
+    }
+  for (let c = 0; c < 3; c++) {
+    // the strips along axis c, between the faces across the other two axes
+    const a = (c + 1) % 3,
+      e = (c + 2) % 3;
+    for (const sa of S)
+      for (const se of S) {
+        const t0 = [0, 0, 0],
+          t1 = [0, 0, 0],
+          n = [0, 0, 0];
+        t0[a] = t1[a] = n[a] = sa;
+        t0[e] = t1[e] = n[e] = se;
+        t0[c] = -1;
+        t1[c] = 1;
+        poly([P(t0, a), P(t1, a), P(t1, e), P(t0, e)], n, a);
+      }
+  }
+  for (const sx of S) for (const sy of S) for (const sz of S) poly([P([sx, sy, sz], 0), P([sx, sy, sz], 1), P([sx, sy, sz], 2)], [sx, sy, sz], 0);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx);
+  g.userData.uvAxis = axis;
+  return g;
+}
+// 5.12.5 (rounded edges): an upright cylinder (or cone's slice) with its top and bottom rims cut back by b metres.
+// The side is turned from a four-point outline, so its shading runs smoothly into the cut rims; the caps are flat.
+export function bevelCylG(rTop, rBottom, h, seg, b) {
+  const V = (x, y) => new THREE.Vector2(x, y);
+  const side = new THREE.LatheGeometry([V(rBottom - b, -h / 2), V(rBottom, -h / 2 + b), V(rTop, h / 2 - b), V(rTop - b, h / 2)], seg);
+  const top = new THREE.CircleGeometry(rTop - b, seg, -Math.PI / 2).rotateX(-Math.PI / 2).translate(0, h / 2, 0);
+  const bottom = new THREE.CircleGeometry(rBottom - b, seg, Math.PI / 2).rotateX(Math.PI / 2).translate(0, -h / 2, 0);
+  return mergeGeometries([side, top, bottom], false);
+}
+// A box whose uv follows world size, so brick and stone keep their scale. bevel: 5.12.5's cut edges, in metres.
+export function wallBox(w, h, d, x, y, z, tile = WALL_TILE_M, bevel = 0) {
+  const g = bevel > 0 ? bevelBoxG(w, h, d, bevel) : new THREE.BoxGeometry(w, h, d),
     uv = g.attributes.uv,
     p = g.attributes.position,
-    n = g.attributes.normal;
+    n = g.attributes.normal,
+    ax = g.userData.uvAxis;
   for (let i = 0; i < uv.count; i++) {
-    const nx = Math.abs(n.getX(i)),
-      ny = Math.abs(n.getY(i));
-    const u = nx > 0.5 ? p.getZ(i) + z : p.getX(i) + x,
-      v = ny > 0.5 ? p.getZ(i) + z : p.getY(i) + y;
+    // the face the vertex belongs to: across x, across y (a top or a bottom) or across z
+    const a = ax ? ax[i] : Math.abs(n.getX(i)) > 0.5 ? 0 : Math.abs(n.getY(i)) > 0.5 ? 1 : 2;
+    const u = a === 0 ? p.getZ(i) + z : p.getX(i) + x,
+      v = a === 1 ? p.getZ(i) + z : p.getY(i) + y;
     uv.setXY(i, u / tile, v / tile);
   }
   return xform(g, x, y, z);

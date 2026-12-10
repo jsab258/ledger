@@ -1,0 +1,158 @@
+// Builds: 5.12.5 (C5: grime per vertex, contact darkening and world-space variation on the map town's pieces).
+// Each building piece and prop is baked once at load (grimeBake): every vertex carries the piece's foot (its lowest
+// point), the piece's own tint and whether it is a standing piece at all. The material (grimed) then draws, from
+// its four-number macro row of data/look.json (colour variation, roughness variation, noise frequency a metre,
+// grime amount): colour variation by noise in world space, so no tile repeats across a wall or a road; a dirt film
+// by the grime amount; upward faces of standing pieces brighter; and the bottom 0.2 m of every standing piece
+// darkened with a slight brown tint, which is what grounds it. Ground surfaces take the variation and no foot band.
+// A material row that also carries paint amounts (chips, scratches, chalk, dirt) takes the shared paint layer on
+// top: chips in clusters showing the undercoat, an oxide halo round each chip, rust runs stepping down from it,
+// scratches, chalking, a dirt film and the streaks rain washes through it; on a material that has a roughness,
+// roughness = base + chalk x 0.26 + dirt x 0.3. All of it is drawn in world space and fades before a pixel is wider
+// than its detail, so it cannot shimmer far off.
+// Presentation only. surfacesWithout() is the part's S line: the pieces with no bake or no macro row.
+import { THREE } from './core.js';
+import { lookNum, lookMacro, lookPaint } from './look.js';
+
+const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
+  FOOT_M = lookNum('look.grime_contact_height_m'),
+  FOOT_RGB = lookNum('look.grime_contact_rgb'),
+  UP_GAIN = lookNum('look.grime_up_gain'),
+  PIECE_TINT = lookNum('look.grime_piece_tint'),
+  FILM = lookNum('look.grime_film_share'),
+  DEFAULT_GRIME = lookMacro('default')[3],
+  P_CHIP = lookNum('look.paint_chip'),
+  P_UNDER = lookNum('look.paint_under_rgb'),
+  P_OXIDE = lookNum('look.paint_oxide_rgb'),
+  P_SCRATCH = lookNum('look.paint_scratch'),
+  P_STREAK = lookNum('look.paint_streak'),
+  P_TONE = lookNum('look.paint_tone'),
+  P_RUN_M = lookNum('look.paint_run_step_m'),
+  P_RUNS = Math.round(lookNum('look.paint_run_steps')),
+  P_ROUGH = [lookNum('look.paint_rough_chalk'), lookNum('look.paint_rough_dirt')];
+const frac = (v) => v - Math.floor(v);
+// One piece, before it is merged with others: its foot, its own tint (from where it stands, so the same every
+// load) and whether it stands (ground surfaces and pieces lower than the row's height take no foot band).
+export function grimeBake(geo, standing = true) {
+  if (!geo || !geo.attributes || !geo.attributes.position) return geo;
+  geo.computeBoundingBox();
+  const b = geo.boundingBox,
+    n = geo.attributes.position.count,
+    a = new Float32Array(n * 3),
+    tint = frac(Math.sin(b.min.x * 12.9898 + b.min.z * 78.233 + b.max.y * 37.719 + b.max.x * 4.581) * 43758.5453) * 2 - 1,
+    stands = standing && b.max.y - b.min.y > MIN_PIECE_M ? 1 : 0;
+  for (let i = 0; i < n; i++) {
+    a[i * 3] = b.min.y;
+    a[i * 3 + 1] = tint;
+    a[i * 3 + 2] = stands;
+  }
+  geo.setAttribute('aGrime', new THREE.BufferAttribute(a, 3));
+  return geo;
+}
+const PARS_V = 'attribute vec3 aGrime;\nvarying vec3 vGp;\nvarying vec4 vGr;';
+const MAIN_V = `{ vec4 gp_ = vec4(transformed, 1.0);
+#ifdef USE_INSTANCING
+  gp_ = instanceMatrix * gp_;
+#endif
+  vGp = (modelMatrix * gp_).xyz;
+  vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, normalize(mat3(modelMatrix) * normal).y); }`;
+const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; varying vec3 vGp; varying vec4 vGr;
+float gHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float gNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(gHash(i), gHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 0.0)), gHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+             mix(mix(gHash(i + vec3(0.0, 0.0, 1.0)), gHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 1.0)), gHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }`;
+// uGrimeK: the foot band's height, the upward gain, the piece tint's share, the film's share
+const MAIN_F = `float gFine = gNoise(vGp * uMacro.z), gWide = gNoise(vGp * uMacro.z * 0.23 + 17.0);
+  diffuseColor.rgb *= 1.0 + uMacro.x * ((gFine * 0.5 + gWide * 0.5) * 2.0 - 1.0) + uGrimeK.z * vGr.y;`;
+const FOOT_F = `diffuseColor.rgb *= 1.0 - uMacro.w * uGrimeK.w * gWide;
+  diffuseColor.rgb *= 1.0 + uGrimeK.y * max(vGr.w, 0.0) * vGr.z;
+  diffuseColor.rgb *= 1.0 - uFoot * uMacro.w * vGr.z * (1.0 - smoothstep(0.0, uGrimeK.x, vGr.x)) * (0.75 + 0.5 * gFine);`;
+// The shared paint layer. uPaint: the row's chips, scratches, chalk and dirt. uChip: cluster frequency a metre, chip
+// frequency a metre, the share of the noise a full cluster chips, the halo's width in that noise. uPaintK: the run's
+// step in metres, the scratch's frequency along and across, the streak's frequency along. Scratches lie between knee
+// and hand height on a standing piece. uPaintT: chalk's pull to
+// grey, chalk's lift, dirt's darkening, the share of the film a streak washes off.
+const PAINT_PARS_F = `uniform vec4 uPaint; uniform vec4 uChip; uniform vec4 uPaintK; uniform vec4 uPaintT; uniform vec3 uUnder; uniform vec3 uOxide; uniform float uStreakDown;`;
+const PAINT_F = `float pPx = length(fwidth(vGp));
+  float pNear = 1.0 - smoothstep(0.3, 0.9, pPx * uChip.y);
+  float pWall = 1.0 - smoothstep(0.5, 0.9, abs(vGr.w));
+  float pAlong = vGp.x + vGp.z;
+  float pLow = (1.0 - smoothstep(0.0, 1.0, vGr.x)) * vGr.z;
+  float pTh = 1.0 - uChip.z * uPaint.x * smoothstep(0.5, 0.76, gNoise(vGp * uChip.x + 31.0)) * (1.0 + 0.6 * pLow);
+  float pN = gNoise(vGp * uChip.y);
+  float pChipM = smoothstep(pTh, pTh + 0.02, pN) * pNear;
+  float pHalo = smoothstep(pTh - uChip.w, pTh, pN) * pNear * (1.0 - pChipM);
+  float pRun = 0.0;
+  for (int k = 1; k <= P_RUNS; k++) {
+    float pUp = gNoise((vGp + vec3(0.0, float(k) * uPaintK.x, 0.0)) * uChip.y);
+    pRun = max(pRun, smoothstep(pTh, pTh + 0.02, pUp) * (1.0 - float(k) / float(P_RUNS + 1)));
+  }
+  pRun *= pWall * pNear * (1.0 - pChipM);
+  float pScr = smoothstep(0.86, 0.9, gNoise(vec3(pAlong * uPaintK.y, vGp.y * uPaintK.z, 3.7))) * uPaint.y * pWall * (1.0 - smoothstep(0.3, 0.9, pPx * uPaintK.z))
+    * smoothstep(0.15, 0.45, vGr.x) * (1.0 - smoothstep(1.0, 1.4, vGr.x)) * vGr.z;
+  float pStreak = smoothstep(0.55, 0.78, gNoise(vec3(pAlong * uPaintK.w, vGp.y * uStreakDown, 9.1))) * pWall * (1.0 - smoothstep(0.3, 0.9, pPx * uPaintK.w));
+  float pChalk = uPaint.z * (0.5 + 0.5 * gWide) * (1.0 - 0.5 * pStreak);
+  float pDirt = uPaint.w * (0.35 + 0.65 * gFine) * (1.0 + 0.5 * pLow) * (1.0 - uPaintT.w * pStreak);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) + uPaintT.y), pChalk * uPaintT.x);
+  diffuseColor.rgb *= 1.0 - uPaintT.z * pDirt * (uFoot / uFoot.z);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uUnder * (0.8 + 0.4 * gFine), max(pChipM, pScr * 0.5));
+  diffuseColor.rgb = mix(diffuseColor.rgb, uOxide, clamp(pHalo * 0.8 + pRun * 0.6, 0.0, 0.85) * uPaint.x);`;
+const PAINT_ROUGH_F = 'roughnessFactor = clamp(roughnessFactor + pChalk * uRough.x + pDirt * uRough.y, 0.04, 1.0);';
+const ROUGH_F = 'roughnessFactor = clamp(roughnessFactor * (1.0 + uMacro.y * (gFine * 2.0 - 1.0)), 0.04, 1.0);';
+// A material with its macro row (by name; the default row where the data names none for it), and with the shared
+// paint layer where that row carries paint amounts.
+export function grimed(mat, name = 'default') {
+  const row = lookMacro(name),
+    pr = lookPaint(name);
+  mat.userData.macro = row;
+  if (pr) mat.userData.paint = pr;
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
+    sh.uniforms.uFoot = { value: new THREE.Vector3(...FOOT_RGB.map((v) => (1 - v) / DEFAULT_GRIME)) };
+    sh.uniforms.uGrimeK = { value: new THREE.Vector4(FOOT_M, UP_GAIN, PIECE_TINT, FILM) };
+    if (pr) {
+      sh.uniforms.uPaint = { value: new THREE.Vector4(pr[0], pr[1], pr[2], pr[3]) };
+      sh.uniforms.uChip = { value: new THREE.Vector4(P_CHIP[0], P_CHIP[1], P_CHIP[2], P_CHIP[3]) };
+      sh.uniforms.uPaintK = { value: new THREE.Vector4(P_RUN_M, P_SCRATCH[0], P_SCRATCH[1], P_STREAK[0]) };
+      sh.uniforms.uStreakDown = { value: P_STREAK[1] };
+      sh.uniforms.uPaintT = { value: new THREE.Vector4(P_TONE[0], P_TONE[1], P_TONE[2], P_STREAK[2]) };
+      sh.uniforms.uUnder = { value: new THREE.Vector3(...P_UNDER) };
+      sh.uniforms.uOxide = { value: new THREE.Vector3(...P_OXIDE) };
+      sh.uniforms.uRough = { value: new THREE.Vector2(P_ROUGH[0], P_ROUGH[1]) };
+    }
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>\n' + MAIN_V);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\n' + PARS_F + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : ''))
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + MAIN_F + (pr ? '\n' + PAINT_F : '') + '\n' + FOOT_F)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ROUGH_F + (pr ? '\n' + PAINT_ROUGH_F : ''));
+  };
+  mat.customProgramCacheKey = () => 'grime' + row.join(',') + (pr ? 'paint' + pr.join(',') : '');
+  return mat;
+}
+// 5.12.5's S line: every building piece or prop under a root that has no vertex grime or whose material has no macro
+// row. Glass, water and light tubes are not pieces (see-through or unlit materials are passed over).
+// elsewhere: what else the scene draws that is a surface of the same kinds and stands outside that root (the old
+// prototype town, its props, cars, figures), counted by its top group's name, so what is not yet covered shows.
+export function surfacesWithout(root, scene) {
+  const out = { pieces: 0, without_grime: [], without_macro_row: [], elsewhere: {} };
+  if (!root) return out;
+  const surface = (o) => o.isMesh && o.material && !o.material.transparent && !o.material.isMeshBasicMaterial && !o.material.isShaderMaterial;
+  if (scene)
+    for (const top of scene.children) {
+      if (top === root || !top.visible) continue;
+      let n = 0;
+      top.traverseVisible((o) => {
+        if (surface(o) && !o.geometry.attributes.aGrime) n++;
+      });
+      if (n) out.elsewhere[top.name || top.type] = (out.elsewhere[top.name || top.type] || 0) + n;
+    }
+  root.traverse((o) => {
+    if (!o.isMesh || !o.material || o.material.transparent || o.material.isMeshBasicMaterial || o.material.isShaderMaterial) return;
+    if (o.material.isMeshStandardMaterial && !o.material.userData.macro && o.material.metalness > 0) return; // water
+    out.pieces++;
+    const what = o.name || (o.parent && o.parent.name) || 'unnamed';
+    if (!o.geometry.attributes.aGrime) out.without_grime.push(what);
+    if (!o.material.userData.macro) out.without_macro_row.push(what);
+  });
+  return out;
+}

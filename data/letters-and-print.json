@@ -4678,5 +4678,87 @@
    "{called}": "Frankie"
   },
   "note": "Defaults set to canon of 24 Nov (the lead is Frank Nowak; the ladder: the new owner, Nowak, Frank, Frankie). formal_first is Frank until canon gives a longer form (open point)."
- }
+ },
+ "world_faces": [
+  {
+   "id": "face_oswald",
+   "family": "Oswald",
+   "weight": "200 700",
+   "file": "production/fonts/oswald/Oswald[wght].ttf",
+   "served": "fonts/Oswald.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/oswald/OFL.txt",
+   "licence_served": "fonts/OFL-Oswald.txt",
+   "stands_in_for": "condensed gothic capitals (news bills, gig bills)",
+   "use": "the cab office front, the yard gate, letting boards",
+   "photo": null,
+   "photo_date": null,
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
+   "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
+  },
+  {
+   "id": "face_alfa_slab_one",
+   "family": "Alfa Slab One",
+   "weight": "400",
+   "file": "production/fonts/alfa-slab-one/AlfaSlabOne-Regular.ttf",
+   "served": "fonts/AlfaSlabOne.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/alfa-slab-one/OFL.txt",
+   "licence_served": "fonts/OFL-AlfaSlabOne.txt",
+   "stands_in_for": "Egyptian and slab (signwriters' block letters)",
+   "use": "trade fascias",
+   "photo": null,
+   "photo_date": null,
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
+   "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
+  },
+  {
+   "id": "face_marcellus_sc",
+   "family": "Marcellus SC",
+   "weight": "400",
+   "file": "production/fonts/marcellus-sc/MarcellusSC-Regular.ttf",
+   "served": "fonts/MarcellusSC.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/marcellus-sc/OFL.txt",
+   "licence_served": "fonts/OFL-MarcellusSC.txt",
+   "stands_in_for": "classical roman, gilt or signwritten",
+   "use": "street name plates, signwritten fascias and boards",
+   "photo": null,
+   "photo_date": null,
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
+   "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7; his ruling of 30 Sep (Marcellus SC on the street name plates)"
+  },
+  {
+   "id": "face_fraunces",
+   "family": "Fraunces",
+   "weight": "100 900",
+   "file": "production/fonts/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+   "served": "fonts/Fraunces.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/fraunces/OFL.txt",
+   "licence_served": "fonts/OFL-Fraunces.txt",
+   "stands_in_for": "Cooper Black, Souvenir, Windsor (1970s and 80s refits)",
+   "use": "cafe, launderette and hairdresser fascias; the script fascias too until a script face is in the repository",
+   "photo": null,
+   "photo_date": null,
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
+   "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
+  },
+  {
+   "id": "face_courier_prime",
+   "family": "Courier Prime",
+   "weight": "700",
+   "file": "production/fonts/courier-prime/CourierPrime-Bold.ttf",
+   "served": "fonts/CourierPrime-Bold.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/courier-prime/OFL.txt",
+   "licence_served": "fonts/OFL-CourierPrime.txt",
+   "stands_in_for": "typewriter",
+   "use": "typed notices",
+   "photo": null,
+   "photo_date": null,
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
+   "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
+  }
+ ]
 }
