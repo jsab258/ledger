@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T16:25:00+01:00",
+ "updated": "2026-12-10T19:59+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. A1 to A6 and C5 green (12.3 of 100 shares). C5 green at 15:00 on Fable (four sessions); C6, wet streets and rain, being built on Fable.",
+ "status": "Stage 1 build running. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
  "parts": [
   {
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "C6, wet streets and rain: Fable's first session since 15:57. The blind look comparison on C5 is done: Fable first, Opus second, Flash third, the gap small; from now on look steps go to Flash first, with Fable as the last resort.",
- "next": "C7 (night and air) and the labs (B1 to B9), the look steps on Flash first. A look recipe from Saltline and outside research before C7. Your first test: the labs page after B9.",
+ "now": "C6, Wet streets and rain: a test is being ruled on (try 1 on Fable, 2 building sessions so far).",
+ "next": "Then C7 Night and air, B1 The Labs menu and the walking lab, B2 The cab. Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 81% at 16:14 (your PC's reading), Fable 70%. The build waits at the 85% line until Monday 13:00. DeepSeek this week: about US$1.92 of your US$15 cap (the comparison's Flash arm included).",
+ "allowance": "This week: 82% at 18:14 (your PC's reading), Fable 72%. The build holds back at the 85% line; whether to raise it this week to finish C6 is your call tonight. DeepSeek this week: about US$1.92 of your US$15 cap.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -308,7 +308,7 @@
    "title": "Wet streets and rain",
    "share": 1.7,
    "state": "here",
-   "who": "Flash twice, then Fable"
+   "who": "Fable (this try)"
   },
   {
    "id": "C7",
@@ -725,8 +725,8 @@
   }
  ],
  "eta": {
-  "text": "Around 2 Jan (range 1 Jan to 6 Jan).",
-  "basis": "From the last 48 hours: 10.6 shares green (0.22 an hour while running), about 2.7 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 12.3 of 100 done, 87.7 to go. The range is that speed 30% faster or slower. Rough: 8 green steps so far.",
-  "at": "2026-12-10T16:17+01:00"
+  "text": "Around 4 Jan (range 4 Jan to 9 Jan).",
+  "basis": "From the last 48 hours: 9.4 shares green (0.20 an hour while running), about 3.0 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 12.3 of 100 done, 87.7 to go. The range is that speed 30% faster or slower. Rough: 8 green steps so far.",
+  "at": "2026-12-10T19:59+01:00"
  }
 }

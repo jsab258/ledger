@@ -154,9 +154,9 @@ def auto_text(st, tr):
     cur = next((x for x in steps if x.get("status") in WORDS), None)
     if cur:
         ab = (cur.get("attempt_builder") or {}).get("builder")
-        tr["now"] = "%s, %s: %s%s (try %s, %s sessions so far)." % (cur["id"], cur.get("title", ""), WORDS[cur["status"]],
-                     (" on " + {"fable": "Fable", "opus": "Opus", "flash": "Flash"}.get(ab, ab)) if ab else "",
-                     cur.get("attempts") or 1, cur.get("slices") or 0)
+        tr["now"] = "%s, %s: %s (try %s%s, %s building sessions so far)." % (cur["id"], cur.get("title", ""), WORDS[cur["status"]],
+                     cur.get("attempts") or 1, (" on " + {"fable": "Fable", "opus": "Opus", "flash": "Flash"}.get(ab, ab)) if ab else "",
+                     cur.get("slices") or 0)
     after = [x for x in steps if x.get("status") not in ("green",) and x is not cur][:3]
     if after:
         tr["next"] = "Then " + ", ".join("%s %s" % (x["id"], x.get("title", "")) for x in after) + ". Your first test: the labs page after B9."
