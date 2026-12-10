@@ -1,8 +1,8 @@
 {
- "run": "advisor-merge-20261210-0757",
- "role": "advisor",
- "step": "merge",
- "claimed": "2026-12-10T06:57:44+00:00",
- "refreshed": "2026-12-10T06:58:14+00:00",
- "state": "stopped"
+ "run": "hb-20261210-0818-build",
+ "role": "build",
+ "step": "C5",
+ "claimed": "2026-12-10T07:18:50+00:00",
+ "refreshed": "2026-12-10T07:18:50+00:00",
+ "state": "claimed"
 }
