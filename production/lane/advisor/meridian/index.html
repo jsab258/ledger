@@ -138,6 +138,7 @@ footer{border-top:1px solid var(--rule);padding-top:12px}
     <dl class="lines">
       <div><dt>Now</dt><dd id="now"></dd></div>
       <div><dt>Next</dt><dd id="next"></dd></div>
+      <div><dt>Finish</dt><dd><span id="eta"></span><br><span class="small" id="etaBasis"></span></dd></div>
     </dl>
     <div class="gates" id="gates" aria-label="Gates"></div>
     <p class="allow" id="allow"></p>
@@ -214,6 +215,7 @@ footer{border-top:1px solid var(--rule);padding-top:12px}
       bars.append(r);
     }
     $("now").textContent = d.now || ""; $("next").textContent = d.next || "";
+    const eta = d.eta || {}; $("eta").textContent = eta.text || "Not measured yet."; $("etaBasis").textContent = eta.basis || "";
     const g = $("gates"); g.replaceChildren();
     for (const x of d.gates || []){ const n = el("div", "gate " + (x.state || "")); n.append(el("i"), el("span", null, x.name), el("small", null, x.after || "")); g.append(n); }
     $("allow").textContent = d.allowance || "";

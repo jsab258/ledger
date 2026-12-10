@@ -719,5 +719,10 @@
    "done": 52,
    "total": 117
   }
- ]
+ ],
+ "eta": {
+  "text": "Around 31 Dec (range 30 Dec to 6 Jan).",
+  "basis": "From the last 48 hours: 10.6 shares green (0.22 an hour while running), about 2.5 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 10.6 of 100 done, 89.4 to go. The range is that speed 30% faster or slower. Rough: 7 green steps so far.",
+  "at": "2026-12-10T08:20+01:00"
+ }
 }

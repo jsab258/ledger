@@ -6,6 +6,10 @@
 Each step: id, title, share, state (done, here, next, ahead, set aside) and who builds it, in plain words.
 Flash gets the first try on every step from A4a on except the trials (his pick A, 8 Dec 2026)."""
 import csv
+import datetime
+import glob
+import os
+import re
 import json
 import sys
 
@@ -79,6 +83,59 @@ def who(step, flash_on, flash_from_seen, skip=()):
     return b.split(",")[0].capitalize() if b else ""
 
 
+def _ts(x):
+    return datetime.datetime.fromisoformat(x)
+
+
+def readings_from(rows_dir):
+    """The PC's reading rows ("Allowance: 71% at 08:14"), as (time, percent), oldest first."""
+    out = []
+    for f in glob.glob(os.path.join(rows_dir, "*reading*.json")):
+        d = json.load(open(f, encoding="utf-8"))
+        m = re.search(r"Allowance: (\d+)%", d.get("text", ""))
+        if m and d.get("at"):
+            out.append((_ts(d["at"]), int(m.group(1))))
+    return sorted(out)
+
+
+def eta(st, rows_dir, now, window_h=48, line=85, reset_wd=0, reset_h=13):
+    """Finish estimate from measured speed: shares green in the last window_h hours (clock) and allowance points per
+    share over the same window (all use of the account, the advisor's included); walked hour by hour, pausing at the
+    week's line until Monday 13:00. Returns a dict for the tracker, every number from the real path."""
+    greens = [(_ts(e["at"]), float(e.get("share") or 0)) for e in st.get("progress", []) if e.get("at")]
+    done = sum(sh for _, sh in greens)
+    left = 100.0 - done
+    since = now - datetime.timedelta(hours=window_h)
+    win = sum(sh for t, sh in greens if t >= since)
+    rd = readings_from(rows_dir) if rows_dir else []
+    a = [r for r in rd if r[0] >= since]
+    if win <= 0 or len(a) < 2:
+        return {"text": "Not measured yet: too few green steps or readings in the last %d hours." % window_h}
+    per_h = win / window_h
+    pts = max(0.1, (a[-1][1] - a[0][1]) / win)
+    allow_now = rd[-1][1]
+
+    def walk(rate):
+        t, used, rem = now, allow_now, left
+        while rem > 0 and t < now + datetime.timedelta(days=200):
+            t += datetime.timedelta(hours=1)
+            if t.weekday() == reset_wd and t.hour == reset_h:
+                used = 0
+            if used + rate * pts <= line:
+                rem -= rate
+                used += rate * pts
+        return t
+    mid, fast, slow = walk(per_h), walk(per_h * 1.3), walk(per_h * 0.7)
+    f = lambda d: "%d %s" % (d.day, d.strftime("%b"))
+    return {"text": "Around %s (range %s to %s)." % (f(mid), f(fast), f(slow)),
+            "basis": ("From the last %d hours: %.1f shares green (%.2f an hour while running), about %.1f points of the "
+                      "weekly allowance a share (all use of the account, mine included); the build waits at the week's "
+                      "%d%% line until Monday 13:00, counted. %.1f of 100 done, %.1f to go. The range is that speed 30%% "
+                      "faster or slower. Rough: %d green steps so far.") % (window_h, win, per_h, pts, line, done, left,
+                                                                            len(greens)),
+            "at": now.isoformat(timespec="minutes")}
+
+
 def main(state_path, tracker_path):
     st = json.load(open(state_path, encoding="utf-8"))
     tr = json.load(open(tracker_path, encoding="utf-8"))
@@ -104,6 +161,10 @@ def main(state_path, tracker_path):
     tr["steps"] = out
     if len(sys.argv) > 3:
         tr["systems"] = systems(sys.argv[3])
+    if len(sys.argv) > 4:  # the reading rows' folder (ArtifactData query of his page's "reports", out_dir)
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
+        tr["eta"] = eta(st, sys.argv[4], now)
+    tr["done"] = round(sum(float(e.get("share") or 0) for e in st.get("progress", [])), 1)
     json.dump(tr, open(tracker_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("%d steps, %d done" % (len(out), sum(1 for x in out if x["state"] == "done")))
 
