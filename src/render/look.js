@@ -135,7 +135,9 @@ export function sunAt(t) {
     ha = solarMin / 4 - 180,
     lat = LW.location.lat_deg_n * RAD;
   const cosZ = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha * RAD);
-  return { elevation: 90 - Math.acos(clamp(cosZ, -1, 1)) / RAD, morning: ha < 0 };
+  // C6 (the bright spell's low sun): the sun's bearing too, compass degrees from north through east
+  const azimuth = (Math.atan2(Math.sin(ha * RAD), Math.cos(ha * RAD) * Math.sin(lat) - Math.tan(decl) * Math.cos(lat)) / RAD + 540) % 360;
+  return { elevation: 90 - Math.acos(clamp(cosZ, -1, 1)) / RAD, morning: ha < 0, azimuth };
 }
 
 // The state of light-weather.json (states, less "state_") at an elevation and clock hour: day above sunset, dusk and
@@ -170,7 +172,14 @@ function gradeAt(state, elev) {
 // measured on a drawn frame; value: the factor now applied; on: the look switch (off draws the pin alone).
 const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false };
 const K_STEP = 1 - Math.exp(-STEP_S / TAU_S);
-const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
+const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [A.floor != null ? Math.max(OUT_MIN, Math.min(A.floor, OUT_MAX)) : OUT_MIN, OUT_MAX]);
+// C6 (5.12.2 step 2, the bright spell): while a spell is lit the eye may not close further than this share of where
+// it stood on the grey day as the spell opened, so the low sun clips to glare and the shaded street keeps its level.
+const SPELL_KEEP = lookNum('look.spell_exposure_keep');
+export function lookSpell(on) {
+  if (!!on === (A.floor != null)) return;
+  A.floor = on ? SPELL_KEEP * A.value : null;
+}
 
 // The browser scene's light, in the pin's units (B-103): by day one fixed share; at dusk and night the prototype's
 // lamps and windows are not yet on the data's curves (C7), so the share rises as the pin falls and their picture

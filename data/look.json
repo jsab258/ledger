@@ -459,6 +459,122 @@
    ],
    "unit": "",
    "src": "5.3.2 prior research (measured reflectances: wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22) over light-weather.json wet_street_table's shares at wetness 1 (0.72, 0.57): dry asphalt 0.097 to 0.111 and dry flags 0.228 to 0.386; the middles 0.104 and 0.30, and setts 0.25: builder's first values inside those bands (B-130)"
+  },
+  {
+   "id": "look.spell_min_elevation_deg",
+   "value": 2,
+   "unit": "deg",
+   "src": "builder's first value (B-132: a bright spell is lit only with the sun this far above the horizon; light-weather.json bright_spell opens only by day)"
+  },
+  {
+   "id": "look.spell_exposure_keep",
+   "value": 0.9,
+   "unit": "",
+   "src": "builder's first value (B-132), from 5.12.2 step 2 (the shaded street keeps at least 0.8 of the grey day's level, a first value chosen 7 Dec): the eye may close to 0.9 of where it stood as the spell opened, which leaves room for the tone curve"
+  },
+  {
+   "id": "look.spell_sun_rgb",
+   "value": [
+    1.0,
+    0.86,
+    0.66
+   ],
+   "unit": "",
+   "src": "builder's first value (B-132: the colour of low autumn sun; light-weather.json bright_spell gives no colour)"
+  },
+  {
+   "id": "look.spell_shadow",
+   "value": [
+    2048,
+    90,
+    0.0015,
+    0.2,
+    4
+   ],
+   "unit": "",
+   "src": "builder's first values (B-132: the shadow picture's size in pixels, its half width in metres round the camera, its depth bias, its bias along the surface's normal in metres, and the blur a shadow_softness of 1 would add)"
+  },
+  {
+   "id": "look.rain_most",
+   "value": 9000,
+   "unit": "",
+   "src": "5.12.4 (note value: the most drawn is round(9,000 x the preset's rain density))"
+  },
+  {
+   "id": "look.rain_density",
+   "value": [
+    0.5,
+    0.8,
+    1
+   ],
+   "unit": "",
+   "src": "5.12.7 (rain density by preset: low 0.5, medium 0.8, high 1)"
+  },
+  {
+   "id": "look.rain_box_m",
+   "value": [
+    26,
+    15,
+    26
+   ],
+   "unit": "m",
+   "src": "5.12.4 (note value: a 26 by 15 by 26 m box that wraps round the camera)"
+  },
+  {
+   "id": "look.rain_velocity_m_s",
+   "value": [
+    -2.6,
+    -9.4,
+    1.1
+   ],
+   "unit": "m/s",
+   "src": "5.12.4 (note value: velocity (-2.6, -9.4, 1.1) m/s)"
+  },
+  {
+   "id": "look.rain_drop",
+   "value": [
+    0.82,
+    1.18,
+    0.03,
+    0.004
+   ],
+   "unit": "",
+   "src": "5.12.4 (note values: each drop x 0.82 to 1.18; length 0.03 x speed); the drop's own width 0.004 m: builder's first value (B-133)"
+  },
+  {
+   "id": "look.rain_fade",
+   "value": [
+    0.7,
+    2.6,
+    0.75
+   ],
+   "unit": "",
+   "src": "5.12.4 (note values: drops fade in from 0.7 to 2.6 m; width never under a pixel, distance x pixel size x 0.75)"
+  },
+  {
+   "id": "look.rain_light",
+   "value": [
+    0.15,
+    1.9,
+    0.72
+   ],
+   "unit": "",
+   "src": "5.12.4 (note values: ambient the air's colour x 0.15; backlight the light's colour x 1.9 x a Henyey-Greenstein phase with g 0.72)"
+  },
+  {
+   "id": "look.rain_share_per_s",
+   "value": 0.8,
+   "unit": "",
+   "src": "5.12.4 (note value: on a change of spell the share eases toward its target at 0.8 a second)"
+  },
+  {
+   "id": "look.wet_glint",
+   "value": [
+    300,
+    6
+   ],
+   "unit": "",
+   "src": "builder's first values (B-134: how sharp the low sun's glint is in the wet film, and how far the film's small waves tilt it; light-weather.json bright_spell glare_on_wet gives no figure)"
   }
  ],
  "materials": [

@@ -7,7 +7,7 @@
 // materials take no wetness. Frank's clothes carry his coat's wetness indoors and dry at the data's rate.
 // The wet read and its look switch (window.LEDGER.wet) are here too. Presentation only: never game state, never saved.
 import { THREE, U } from './core.js';
-import { lookNum } from './look.js';
+import { lookNum, sunAt } from './look.js';
 import { G } from '../state.js';
 import LW_TEXT from '../../data/light-weather.json' with { type: 'text' };
 import LOOK_TEXT from '../../data/look.json' with { type: 'text' };
@@ -40,7 +40,8 @@ const SHARE = lookNum('look.wet_shelter_share'),
   DRY_IN = lookNum('look.wet_carried_dries_per_game_minute'),
   MARGIN_M = lookNum('look.wet_outdoor_margin_m'),
   SCAN_FRAMES = Math.round(lookNum('look.wet_scan_frames')),
-  CLIP_M = lookNum('look.mirror_clip_offset_m');
+  CLIP_M = lookNum('look.mirror_clip_offset_m'),
+  SPELL_MIN_EL = lookNum('look.spell_min_elevation_deg');
 export const MIRROR_CLIP_M = CLIP_M;
 const KINDS = ['asphalt', 'paving', 'kerbstone', 'glass', 'metal', 'paint', 'default'];
 // The row of a kind. Asphalt, flags and kerb: LEDGER's data wins (light-weather.json wet_street_table at wetness 1:
@@ -75,11 +76,25 @@ function stateNow() {
     wetness: over.wetness != null ? over.wetness : clamp01(w.wet != null ? w.wet : p.wetness_target),
     puddles: over.puddles != null ? over.puddles : clamp01(w.puddles != null ? w.puddles : TABLE.get(weather).puddle_level),
     rainLevel: over.weather ? p.rain_level : w.rain != null ? w.rain : p.rain_level,
-    // the bright spell's own light (the low sun, its shadows, its exposure) is not built yet: until it is, no spell is
-    // lit, whatever the switch asks, and the read says so
-    brightSpell: false,
-    brightSpellAsked: over.brightSpell != null ? over.brightSpell : !!w.brightSpell,
+    // a spell is lit only by day; its sun stands where the real sun stood as it opened, held for the spell
+    ...spellNow(over.brightSpell != null ? over.brightSpell : !!w.brightSpell),
   };
+}
+
+// The bright spell's sun (light-weather.json bright_spell: the real elevation for the date and the hour the spell opens,
+// held fixed for the spell; no moving sun). dir: toward the sun in the drawn world (x east, y up, z minus north).
+let spell = null;
+function spellNow(asked) {
+  if (!asked) spell = null;
+  else if (!spell) {
+    const s = sunAt(G.t);
+    if (s.elevation > SPELL_MIN_EL) {
+      const el = (s.elevation * Math.PI) / 180,
+        az = (s.azimuth * Math.PI) / 180;
+      spell = { sunElevationDeg: s.elevation, sunAzimuthDeg: s.azimuth, sun: [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)] };
+    }
+  }
+  return spell ? { brightSpell: true, ...spell } : { brightSpell: false };
 }
 
 // ---------- the sheltered boxes (5.12.1 Dry under awnings), map frame ----------
@@ -90,7 +105,10 @@ export function wetShelter(box) {
 const uShMin = { value: Array.from({ length: BOXES }, () => new THREE.Vector3(1e9, 1e9, 1e9)) },
   uShMax = { value: Array.from({ length: BOXES }, () => new THREE.Vector3(-1e9, -1e9, -1e9)) },
   uWetG = { value: new THREE.Vector4(0, 0, SHARE, EDGE_M) }, // puddle level, rain level, the share under cover, the soft edge
-  uWetV = { value: 0 }; // 0 the picture, 1 the wetness view, 2 the sunlit view
+  uWetV = { value: 0 }, // 0 the picture, 1 the wetness view, 2 the sunlit view
+  uWetSun = { value: new THREE.Vector4(0, 1, 0, 0) }, // toward the spell's sun, and whether a spell is lit
+  uWetSunC = { value: new THREE.Color(0, 0, 0) }, // the spell's sun's light (the lights' owner sets it)
+  uWetS = { value: new THREE.Vector2(...lookNum('look.wet_glint')) }; // the glint's sharpness, and the film's small waves
 function nearestBoxes(e) {
   const cx = e[12],
     cy = -e[14];
@@ -116,7 +134,7 @@ const MAIN_V = 'vWetP = (inverse(viewMatrix) * mvPosition).xyz; vWetN = (vec4(tr
 // uWetRow: the material's wet row. uWetA: the wetness applied to it now, its absolute wet roughness (0: the row's
 // multiplier), whether it is the ground.
 const PARS_F = `uniform vec4 uWetRow; uniform vec4 uWetA; uniform vec4 uWetG; uniform float uWetV; uniform vec3 uWetShMin[WET_BOXES]; uniform vec3 uWetShMax[WET_BOXES];
-uniform vec4 uWetK; uniform vec4 uWetP; uniform vec4 uWetL;
+uniform vec4 uWetK; uniform vec4 uWetP; uniform vec4 uWetL; uniform vec4 uWetSun; uniform vec3 uWetSunC; uniform vec2 uWetS;
 varying vec3 vWetP; varying vec3 vWetN;
 #ifdef WET_GROUND
 uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uReflOn; uniform sampler2D tNoise; uniform float uTime;
@@ -170,10 +188,30 @@ const GROUND_F = `#ifdef WET_GROUND
     float wBl = mix(0.03, 0.004, wetPud);
     vec3 wRf = vec3(0.0);
     for (int i = 0; i < 5; i++) wRf += texture2D(tRefl, wUv + vec2(0.0, (float(i) - 2.0) * wBl)).rgb;
-    outgoingLight += wRf * 0.2 * uReflOn * wF * max(wetPud, smoothstep(0.5, 1.0, wetK) * uWetL.w);
+    float wGloss = max(wetPud, smoothstep(0.5, 1.0, wetK) * uWetL.w);
+    outgoingLight += wRf * 0.2 * uReflOn * wF * wGloss;
+    // the bright spell's glare on what is wet (light-weather.json bright_spell glare_on_wet): the low sun's own
+    // glint in the film and the puddles, where its shadow picture says the sun reaches
+    if (uWetSun.w > 0.5) {
+      float wSh = 1.0;
+#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+      wSh = receiveShadow ? getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]) : 1.0;
+#endif
+      vec3 wN = normalize(vec3(wJit.x * uWetS.y, 1.0, wJit.y * uWetS.y));
+      float wSp = pow(max(dot(wN, normalize(wV + uWetSun.xyz)), 0.0), uWetS.x) * (uWetS.x + 8.0) * 0.0398;
+      outgoingLight += uWetSunC * wSp * wF * wGloss * wSh;
+    }
   }
 #endif`;
-const VIEW_F = `if (uWetV > 0.5) gl_FragColor = vec4(vec3(uWetV > 1.5 ? 0.0 : wetK), 1.0);`;
+// the views: the applied wetness; or white where the spell's sun reaches the surface directly (it faces the sun and
+// nothing shades it)
+const VIEW_F = `if (uWetV > 0.5) {
+    float wetSh = 1.0;
+#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+    wetSh = receiveShadow ? getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]) : 1.0;
+#endif
+    gl_FragColor = vec4(vec3(uWetV > 1.5 ? uWetSun.w * step(0.02, dot(wetN, uWetSun.xyz)) * wetSh : wetK), 1.0);
+  }`;
 const uWetK = { value: new THREE.Vector4(UP[0], UP[1], SPLASH_M, SAT) },
   uWetP = { value: new THREE.Vector4(PUDDLE[0], PUDDLE[1], PUDDLE[2], FLAT) },
   uWetL = { value: new THREE.Vector4(DAMP[0], DAMP[1], LADDER[0], LADDER[1]) };
@@ -196,7 +234,7 @@ function patch(m, name) {
     key = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh, renderer) {
     if (before) before.call(this, sh, renderer);
-    Object.assign(sh.uniforms, { uWetRow: e.uRow, uWetA: e.uA, uWetG, uWetV, uWetShMin: uShMin, uWetShMax: uShMax, uWetK, uWetP, uWetL });
+    Object.assign(sh.uniforms, { uWetRow: e.uRow, uWetA: e.uA, uWetG, uWetV, uWetShMin: uShMin, uWetShMax: uShMax, uWetK, uWetP, uWetL, uWetSun, uWetSunC, uWetS });
     if (ground) Object.assign(sh.uniforms, { tRefl: U.tRefl, uReflMat: U.uReflMat, uReflOn: U.uReflOn, tNoise: U.tNoise, uTime: U.uTime });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>\n' + MAIN_V);
     sh.fragmentShader = sh.fragmentShader
@@ -238,6 +276,9 @@ function scan(scene) {
       for (const m of mats) {
         if (!isLit(m)) continue;
         const e = REG.get(m.uuid) || patch(m, o.name || (o.parent && o.parent.name));
+        // the spell's sun: every lit surface takes its shadows, and every solid one casts them
+        if (!o.receiveShadow) o.receiveShadow = true;
+        if (!o.castShadow && !m.transparent) o.castShadow = true;
         if (!shown || e.outdoor) continue;
         if (inside === null) {
           if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
@@ -290,11 +331,20 @@ export function wetFrame(scene, camera) {
   for (const e of REG.values()) e.uA.value.x = !e.outdoor ? 0 : e.carried ? W.coat : s.wetness;
   uWetG.value.x = s.puddles;
   uWetG.value.y = s.rainLevel;
+  if (s.brightSpell) uWetSun.value.set(s.sun[0], s.sun[1], s.sun[2], 1);
+  else uWetSun.value.w = 0;
   nearestBoxes(camera.matrixWorld.elements);
   return s;
 }
 // The views (the look switch's view): the scene drawn straight to the screen with the post chain bypassed, each lit
 // pixel its applied wetness as an untoned grey; what is not a lit surface (the sky, glass, rain, lights) is left out.
+// what the streaks read of the wet state (the nearest sheltered boxes), and the streaks' own count for the wet read
+// (5.12.4's S line: streak count and share logged by weather)
+export const wetUniforms = () => ({ boxes: BOXES, uWetShMin: uShMin, uWetShMax: uShMax, uWetSunC });
+let streaks = null;
+export function wetRain(log) {
+  streaks = log;
+}
 export const wetView = () => W.view;
 const hidden = [];
 export function wetDrawView(renderer, scene, camera) {
@@ -344,6 +394,7 @@ export function wetSwitch(o, scene) {
     ...s,
     coat: W.coat,
     view: W.view,
+    streaks: streaks ? { ...streaks } : null,
     materials: [...REG.values()].map((e) => ({ uuid: e.mat.uuid, name: e.name, kind: e.kind, outdoor: e.outdoor, wetRow: e.outdoor ? e.row.slice() : null, wetness: !e.outdoor ? 0 : e.carried ? W.coat : s.wetness })),
     sheltered: sheltered.map((b) => ({ id: b.id, kind: b.kind, min: b.min.slice(), max: b.max.slice() })),
   };
