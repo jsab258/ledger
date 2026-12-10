@@ -1,394 +1,291 @@
 {
  "kind": "slice",
- "step": "C5",
+ "step": "C6",
  "attempt": 1,
- "slice": 4,
- "run": "hb-20261210-1254-build",
+ "slice": 1,
+ "run": "hb-20261210-1557-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-10T13:48+01:00",
- "status": "paused",
+ "written": "2026-12-10T16:59+01:00",
+ "status": "oracle flagged",
  "what_changed": [
-  "Worn paint (5.12.5, the shared paint layer): painted timber (shopfront frames, trims, door leaves) and painted iron (railings, gutters, lamp columns, bins, bollards, the pillar box, the phone box's frame, the shelter) in the map town now show chips in clusters with the undercoat under them, an oxide halo round each chip, rust runs stepping down four times by 0.034 m, scratches between knee and hand height, chalking, a dirt film and the streaks rain washes through it. It is drawn in world space, so it never tiles, and fades before a pixel is wider than its detail. Each material row of data/look.json sets its own amounts (rows paint and paint_iron). Plain colours that are not paint (stone sills and copings, the piles, furniture, felt roofs) keep the default row. Decision line B-124.",
-  "The part's roughness formula (base + chalk x 0.26 + dirt x 0.3) is in the same patch for any material that has a roughness. The map town's painted materials have none (they are Lambert), so it shows first on B2's cars.",
-  "Kerbs catch light (5.12.5, rounded edges): the kerb's face stops 0.02 m short of the pavement and a sloped band joins them. Sills, lintels and door steps were flat panels standing off the wall with nothing behind them; they are now bevelled blocks with tops, undersides and ends. Decision line B-125.",
-  "The quay wall's stone tile no longer carries dark runs drawn into it (they came round every 2.4 m), as the brick tile stopped doing in slice 3.",
-  "The motion blur switch was tried on the low and medium presets (slice 3 ran the high preset only): no fault, no console error, and the pictures at rest, turned and from the player's own camera are sound on both. Two builder's probes are kept for whoever looks next: test/builder/c5_presets_probe.mjs (that check) and test/builder/c5_close_views.mjs (close pictures from fixed cameras).",
-  "Brick reads as brick close to (5.12.5, the baker's height and normal map, in part): the brick and stone tiles draw a height picture with their bricks and carry it as a normal map, so each brick has a lit top edge and a dark lower one and the joints sit back. The road, the flags and the setts take the normal maps their makers already drew, which the map town had never used. Decision line B-126. This is not the baker: the tiles are still drawn on canvases.",
-  "Not built, in 5.12.5's own list: the texture baker itself (tiles baked on the graphics card from shared noise recipes into colour, roughness and metalness, and height; its eleven recipes; size by preset) and the label atlas. Grime and paint cover the map town only: the old prototype town, cars and figures carry none."
+  "Wetness on every lit material (5.12.1): a new module, src/render/wet.js, walks the scene and puts one wet patch on every lit material, whoever made it (the map town, figures, cars, rooms). Each material has a kind and a wet row of four numbers in data/look.json. The street's one wetness value darkens and saturates the colour, flattens the normal on faces turned up, streaks upright faces and wets the bottom half metre of standing pieces. Roughness and rain beads act only on materials that have a roughness; the map town's are Lambert, so they do not show there yet. Decision line B-127.",
+  "The wet read and its look switch: window.LEDGER.wet() gives the weather, wetness, puddle level, rain level, bright spell, Frank's coat, every material with its kind, row and wetness, the sheltered boxes and the streaks' count. wet({...}) sets the weather, wetness, puddles, bright spell and coat for the look alone, and draws the wetness view or the sunlit view. Never saved.",
+  "The ground at measured values (5.3.2): the road tile was about five times too dark and the flags two. Each ground material's colour is now set at load so its dry reflectance is the data's (asphalt 0.104, flags and kerb 0.30, setts 0.25), and the wet rows of light-weather.json darken from there (wet asphalt 0.075, wet flags 0.171). The road reads as worn grey asphalt, lighter than C5 left it. Kerbs have a material of their own. Decision line B-130.",
+  "Puddles and the mirror (5.12.3): the map town's ground had no mirror at all. Its ground materials now hold water in the noise picture's hollows by the puddle level and mirror the street through the film and the puddles. The mirror is drawn from the camera truly drawn, clipped at the road plane, so nothing at or under the ground shows in it. Decision line B-129.",
+  "Dry under cover (5.12.1): a shelter carries a box, its roof's own plan from its floor to the roof's underside; inside it the wetness is times 0.12, and the fade from wet to dry, 0.3 m wide, lies outside the roof's edge, so the shelter's own posts and panels are dry too. The landing shelter has one. Rain does not fall under its roof. Decision line B-128.",
+  "Rain (5.12.4): the streaks are rebuilt as the part says: thin quads in a box round the camera drawn, at most 9,000 times the preset's density, their share by the rain level (rain all, drizzle about half, none when dry), eased over time, lit by the air and by the key light, removed under cover. Decision line B-133.",
+  "The bright spell (5.3.3): a low sun can be lit by the look switch. It stands where the real sun stands at that minute, casts the game's first real shadows, lights brick and pavement in a warm colour and glints on wet ground and the harbour. The shade keeps the grey day's light, and the eye may not close by more than a tenth while a spell is lit. The game's own weather does not open spells yet. Decision lines B-132 and B-134.",
+  "Frank's coat (5.12.1): it wets in rain and dries 0.1 a game minute indoors, so it is not dry the moment he steps into a shop. Decision line B-131.",
+  "Not built yet, in C6's own list: 4.8's weather by the data (day types, spells, bright spells opening by the seed, the road wetting and drying at the data's rates, puddles filling and draining); the bus shelter on Quay Street and its box; boxes for awnings, porches, recesses and car undersides (the map town draws none of the first three); the drip band; splashes, drips and ripples; the sun's disc and a broken sky in a spell; the mirror on the hill; authored puddle hollows by street; the sky's reflection on walls and glass; wet rows for car paint by name."
  ],
  "files_touched": [
-  "src/render/grime.js",
-  "src/render/look.js",
+  "src/render/wet.js",
+  "src/render/effects.js",
   "src/render/maptown.js",
-  "src/render/core.js",
+  "src/render/look.js",
+  "src/render/sync.js",
+  "src/main.js",
   "data/look.json",
   "data/schemas.json",
-  "test/builder/c5_close_views.mjs",
-  "test/builder/c5_presets_probe.mjs",
+  "test/builder/c6_wet_views.mjs",
+  "test/builder/c6_flicker_probe.mjs",
+  "test/builder/c6_bench.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
  "failing_oracles": [
   {
-   "oracle": "C5-O6",
-   "last_error": "judge owed: no verdicts record (C5_VERDICTS). On the final build 24b1aa03c480 the machine screens pass on all twelve keyframes (near black 0.0075 to 0.1546, luma spread 33.6 to 52.4). The keyframes must be made on this build before they are judged: earlier builds lack the worn paint, the kerb and sill bevels and the relief, and slice 2's carried false dark bands (B-122)."
+   "oracle": "C6-O4",
+   "last_error": "no sheltered box holds shelter_bus_qs (116.4, 34.5): the bus shelter is drawn as a pole alone, the builder's to build. Flagged in part by B-135, on the final build 8958e36285e4, both seeds, at the landing shelter: the wetness view reads 0.500 on the control points, under 0.8 (one control point lies over the harbour and one is behind the shelter's panels from every camera); 75 wet readings of 18,000 inside, all from the south camera, which stands over the harbour and reads the quay's wall and cope (0.26 to 0.57); streaks inside in 0.30 and 0.33 per cent of readings against 0.2 (drops falling between the camera and the shelter), 1.0 per cent on the control points."
   },
   {
-   "oracle": "C5-O8",
-   "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS). 40 frames with cues were made on the final build and pass the machine screens."
+   "oracle": "C6-O6",
+   "last_error": "judge owed: no verdicts record (C6_VERDICTS)"
   }
  ],
  "open_items": {
   "not_designed": [
-   "A player who dislikes film grain, the colour fringe at the frame's edge or the sharpening will look for a switch: colour_grade.switches lists grain and vignette, but data/ui-text.json has no row for either, and nothing is designed for the fringe or the sharpening (AX-03 covers shake, bob, blur and field of view).",
-   "The Settings page still has the prototype's Brightness slider (0.7 to 1.4, a filter on the whole picture): a player can brighten the day past the pin with it. Whether a display setting may do that under the 29 Oct ruling is not designed.",
-   "A player on the low preset loses the contact shadow and bloom, so things sit less firmly on the street; the preset's words on the Settings page do not say what each preset drops.",
-   "With the red edge gone (5.12.9 item 6) a hurt Frank has no cue in the picture at all. What shows that he is hurt is for the fight steps to design.",
-   "A player leaving a dim shop sees the street at the pin at once: there is no moment of glare. The part designs only the way in.",
-   "The colour-blind filter has no strength setting and no preview; the Settings page covers the picture while it is changed.",
-   "A player who stands in a doorway half in and half out gets the room's range or the street's by the camera's space alone; a view through a shop window from the street is not designed as its own case.",
-   "The Settings row for soft focus (AX-03, a row of ui-text.json) is not on the page: depth of field is off in the browser, so there is nothing for it to switch.",
-   "A player who turns motion blur on will expect passing cars and people to blur as well: the part blurs by the camera's move alone, and the row's line says only \"Blur when things move fast\". Frank and his own car, which move with the camera, are blurred as if they stood still in the street; nothing is designed to leave them sharp.",
-   "Motion blur has no strength setting, only on and off.",
-   "A player who scrapes a car along railings or kicks a bin will expect a new mark where he did it: the paint layer's wear is fixed by place, and 5.3.2's damage kept until mended has no way into it yet.",
-   "A player who sees a shop repainted or a door replaced in the story will expect its chips and runs to be gone: a material row's amounts cannot change for one building."
+   "A player who stands under a shop's fascia or in a doorway in the rain will expect to stay dry and to see dry ground there: the map draws no canopied doorway (data/map.json shelter_rule says so), and no box exists for one.",
+   "A player caught in rain will look for an umbrella or a hat, and will expect Frank to hunch or hurry: nothing is designed for what Frank himself does in rain beyond a wet coat.",
+   "A player who drives through a puddle will expect a splash and a wet arc behind the car, and one who steps in a puddle a wet shoe sound: 5.12.4 names footsteps and landings, not cars or what shows on Frank.",
+   "A player who comes out of a shop into a bright spell will expect to squint for a moment: the eye's floor in a spell is designed, the glare on coming out is not (C5 listed the same for the grey day).",
+   "A player who waits in a bright spell will expect to see the street dry: the data gives a drying rate of twice the day's, but no part says how drying shows (patches, steam, the shade drying last).",
+   "A player who sees a wet coat on Frank will expect people to remark on it or a shopkeeper to mind the floor: the coat's wetness is a look only, and nothing reads it.",
+   "A player will expect other people's coats and cars that have stood in rain to stay wet indoors or under cover for a while: only Frank's figure carries a value of its own.",
+   "A player who looks at the sun in a spell will expect a disc and a bright sky round it: the data says sun_disc true, and nothing is designed for how the photographed sky changes in a spell."
   ],
   "cannots": [
    {
-    "what": "The bottom 0.2 m of a piece cannot be held in vertex colour: the town's pieces are boxes with vertices only at their corners, so a band baked per vertex smears up the whole wall.",
-    "workaround_tried": "The bake carries each piece's foot per vertex and the material draws the band per pixel from it (B-115). A piece merged from several before it reaches the bake takes its foot from the lowest of them, so on the hill of Quay Street some bands may sit low."
+    "what": "Wet roughness, rain beads and specular anti-aliasing cannot show on the map town: its materials are Lambert, which has no roughness or specular.",
+    "workaround_tried": "The patch runs its roughness and bead steps on any material that has a roughness (cars, the harbour's water); on Lambert ground the mirror and, in a spell, the sun's glint are added to the lit colour by the patch itself (B-129, B-134). Walls and paint get the colour change alone."
    },
    {
-    "what": "The contact shadow cannot be applied to ambient light alone: the browser renderer lights a pixel in one pass and the post chain sees only the result.",
-    "workaround_tried": "The part's own fade on lit pixels (smoothstep 0.16 to 0.85 of luma times exposure) stands for it (B-117). On the grey day nearly every pixel is ambient, which is the case the part describes; a bright spell was not looked at."
+    "what": "The sheltered boxes cannot all be read by the patch at once: a uniform list is fixed in length.",
+    "workaround_tried": "The eight boxes nearest the camera drawn are handed over each frame (look.wet_shelter_boxes); a farther shelter's floor draws wet until it is among them (B-128)."
    },
    {
-    "what": "The chain's cost on a graphics card cannot be measured here: the test browser draws in software.",
-    "workaround_tried": "The logic tick budget was run by itself on the final build (see tests_ran); the frame rows of 8.11.1 on his PC stay unmeasured. The chain adds about seventeen small passes (bloom thirteen, contact two, the final pass, the measure)."
+    "what": "The bus shelter of data/map.json shelters (shelter_bus_qs) could not be drawn in this slice: the map town draws the stop as a pole alone, the kit's shelter is built from a plot's box on flat ground, and a new piece on the pavement has no collision in the simulation.",
+    "workaround_tried": "Looked at where it would stand: the stop is at 116.4, 34.5 on Quay Street's west pavement (2 m wide, at the hill's level of about 1.9 m), at the party wall between Pearts and the ironmonger, their doors at y 31.5 and 37.5. Left for the next slice with those facts; C6-O4 stays red on it."
    },
    {
-    "what": "look().adaptation is not bit for bit the same in two runs on one seed: which steps get a new measure follows the machine's drawn frames on the stepped clock (carried from slice 1, B-105).",
-    "workaround_tried": "Unchanged: adaptation moves only on the step clock, the measure is taken ahead of the contact shadow so nothing new feeds it, and the 3% dead band stays on."
+    "what": "The mirror cannot follow Quay Street's hill: it is one plane at map height 0.",
+    "workaround_tried": "None yet. On the flat (the quay road, the landing, the foot of Quay Street) it is right; up the hill the mirrored street is wrong by the hill's height (B-129)."
    },
    {
-    "what": "The pin does not yet rule dusk and night, the sky cannot be a photograph, and no script face is in the repository (all carried from slice 1: B-103, B-107, B-110, B-111).",
-    "workaround_tried": "Unchanged. With the new bloom the night reads as it did, a little brighter in the mean (four views 0.0134 to 0.0362 against 0.0124 to 0.0329), still near black between its lights: C7 builds it."
+    "what": "A fixed test view replaced the mirror's camera with its own lens, since the harness swaps any perspective camera inside the renderer's draw call.",
+    "workaround_tried": "The mirror is handed to the renderer as a plain camera with its matrices set, built from the copy of the camera the scene was truly drawn through (B-129, after B-122)."
    },
    {
-    "what": "The builder cannot give the judged halves of C5-O6 and C5-O8 (a judge on Opus, a fresh reviewer).",
-    "workaround_tried": "The machine halves were run on the final build and pass; the builder looked at the six day pictures, the office, crops of the wall foot and the sky, and one night frame itself."
+    "what": "The sunlit view cannot use three.js's shadow mask helper: this version (0.187) does not give it to the lit materials.",
+    "workaround_tried": "The view and the glint read the sun's shadow picture by the same lookup the light itself uses (getShadow on the first shadow-casting directional light)."
    },
    {
-    "what": "The blur cannot be seen here as a player would see it: the stepped clock draws frames most of a second apart, so the shutter's share of a turn is about 0.006 where 60 frames a second gives 0.32.",
-    "workaround_tried": "The probe turns a fixed view 60 degrees between two drawn frames and reads edge sharpness in the street's band straight after the game draws each frame: with the switch on the turn's frame read 0.59 to 0.76 of the same view at rest over six passes, with it off 0.84 to 1.15 over eleven (rain streaks, grain, walkers and the picture's size stepping down move the measure by themselves)."
+    "what": "An existing decision line cannot be corrected: the builder wrote B-128 to B-131 with times a few minutes ahead of the clock, tried to set them right after they were committed, and the commit hook refused the change.",
+    "workaround_tried": "The file was put back to its committed lines and the true time is noted in B-132. Listed under faults as well."
    },
    {
-    "what": "A bevel cannot be cut on pieces that meet flush (a building's shell, walls built of lengths between door gaps) without a groove along every joint, and kerbs and sills cannot take the box bevel at all: a kerb is the pavement strip's upstand and a sill a flat panel on the wall.",
-    "workaround_tried": "The bevel was first cut on every box (build c26eef22af17), then moved to the pieces that stand free once the wall lengths were read in the code (B-121). Kerbs and sills are listed for the next slice with where they are made. Slice 4: the kerb's top is sloped by a band in the kerb's own piece and sills, lintels and door steps are bevelled blocks (B-125); a building's shell and walls built of lengths stay sharp."
+    "what": "C5's oracles could not all be rerun alone on the final build inside the slice.",
+    "workaround_tried": "C5-O1, O3 and O4 were run on an earlier build of the slice beside other browsers, and C5-O1 once more on a later one: O3 and O4 pass; C5-O1 failed both times at walk 40 with its shots one frame behind the steps (tests_ran). The builder's probe shows the game's own picture is steady from step to step. Run alone on the final build, C5-O1 passes on both seeds. C5-O2, O5 and O7 and the earlier steps' oracles were not rerun."
    },
    {
-    "what": "A test's fixed view cannot be told from the game's own camera by the passes: the harness swaps the camera inside the renderer's draw call.",
-    "workaround_tried": "The scene notes the camera it is truly drawn through as it is drawn (scene.onBeforeRender), and the contact shadow and the blur read that copy (B-122)."
-   },
-   {
-    "what": "The paint layer's roughness formula cannot show on the map town's painted pieces: their materials are Lambert, which has no roughness.",
-    "workaround_tried": "The formula is in the patch at the roughness step of any Standard material that takes a paint row (B-124), so it is built and waits for B2's cars. It was not seen running: no painted Standard material exists yet."
-   },
-   {
-    "what": "The paint layer's noise cannot ride on a piece that moves: it is read in world space, so the wear would slide across a moving car or a swinging door.",
-    "workaround_tried": "Every painted piece in the map town stands still (door leaves are fixed planes), so nothing slides now. B2's cars must hand the layer the piece's own space: one varying in src/render/grime.js (vGp) is the place."
-   },
-   {
-    "what": "The texture baker and the label atlas of 5.12.5 could not be built in the attempt's four slices.",
-    "workaround_tried": "Slices 3 and 4 mended what the drawn tiles showed worst: the brick tile's course height and its repeating runs (B-123), the stone tile's runs (B-124), and relief on brick, stone and the ground tiles from their own height pictures (B-126). Signs keep their separate canvas textures; only signTex distresses them. Both are named first in the working note's next list."
+    "what": "The cost of the wet patch, the shadows and the rain on a graphics card cannot be measured here: the test browser draws in software.",
+    "workaround_tried": "The game's own benchmark was run on this machine beside other work: the head 508 ms a frame, this build 472 ms in the game's own drizzle, 603 ms in full rain, 687 ms in a bright spell (the shadow picture is drawn only then). 8.11.1's rows on his PC stay unmeasured."
    }
   ],
   "number_sources": [
    {
-    "row": "look.bloom_levels 6, look.bloom_level_blend 0.62, look.bloom_clamp 400, look.bloom_day_mix 0.065 (dusk 0.091, night 0.117 by the data's ratios), halation 0.1",
-    "source": "5.12.2 step 1 (note values); light-weather.json colour_grade.bloom_halation, read as it stands"
+    "row": "material rows' wet: default 0.42, 0.38, 0.5, 0; paint and paint_iron 0.05, 0.62, 0.65, 0.7; metal 0, 0.7, 0.55, 0.5; asphalt 0.45, 0.3, 0.5, 0; glass 0, 1, 0, 0",
+    "source": "5.12.1 (note values: the note's rows)"
    },
    {
-    "row": "look.split_shadow_rgb 0.80, 1.01, 1.13; look.split_from 0.03; look.split_to 0.55; look.split_night_shadow_share 0.5",
-    "source": "5.12.2 step 5 (note values; chosen 13c for the night share)"
+    "row": "material rows paving and kerbstone: wet 0.43, 1, 0.5, 0; asphalt's darkening in use 0.28; wet roughness targets 0.06, 0.10, 0.15",
+    "source": "light-weather.json wet_street_table at wetness 1, read at load (LEDGER data wins, 5.12.1); vertical wetness and beads from the note's asphalt row"
    },
    {
-    "row": "look.chromatic_aberration 0.0013; look.fxaa_edge_min 0.0312; look.fxaa_edge_share 0.10; look.sharpen 0.3",
-    "source": "5.12.2 steps 7 and 8 (note values)"
+    "row": "look.wet_shelter_share 0.12; look.wet_shelter_edge_m 0.3; look.wet_up_from_to 0.15, 0.85; look.wet_splash_band_m 0.5; look.wet_saturation 0.5; look.wet_normal_flatten 0.45; look.wet_dampness_share 0.8, 0.2; look.wet_carried_dries_per_game_minute 0.1; look.mirror_clip_offset_m 0.01",
+    "source": "5.12.1 and 5.12.3 (note values and values chosen 13c or 7 Dec)"
    },
    {
-    "row": "look.fxaa_subpixel 0.5; look.sharpen_ease_from 0.15; look.sharpen_ease_to 0.45",
-    "source": "builder's first values (B-114)"
+    "row": "look.wet_puddle 1.25, 0.035, 0.01; look.wet_ladder 0.5, 0.55",
+    "source": "the ramp 0.035 and the soaked band's 0.5: 5.12.3 (note values); the hollow's scale, the shore's noise and the film's share of the mirror: builder's first values (B-129)"
    },
    {
-    "row": "look.grime_contact_height_m 0.2; materials default 0.14, 0.1, 0.8, 0.2",
-    "source": "5.12.5 (note values)"
+    "row": "look.ground_dry_albedo 0.104, 0.3, 0.25",
+    "source": "5.3.2 prior research (wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22) over wet_street_table's shares; the middles of the bands, and setts: builder's first values (B-130)"
    },
    {
-    "row": "look.grime_contact_rgb 0.62, 0.57, 0.5; look.grime_up_gain 0.08; look.grime_piece_tint 0.05; look.grime_film_share 0.35; look.grime_min_piece_m 0.3; materials asphalt 0.2, 0.1, 0.3, 0.3",
-    "source": "builder's first values (B-115, B-116)"
+    "row": "look.wet_shelter_roof_over_m 0.15; look.wet_shelter_boxes 8; look.wet_outdoor_margin_m 20; look.wet_scan_frames 30",
+    "source": "the kit's own roof as built; builder's first values (B-127, B-128)"
    },
    {
-    "row": "look.contact_taps 12, 3; look.contact_radius 0.9, 0.6, 0.4, 12; look.contact_bias 0.015, 0.004; look.contact_fade_m 70, 140; look.contact_lit 0.16, 0.85, 0.95, 0.8; look.contact_tint 0, 0.03, 0.07",
-    "source": "5.12.5 (note values)"
+    "row": "look.rain_most 9000; look.rain_density 0.5, 0.8, 1; look.rain_box_m 26, 15, 26; look.rain_velocity_m_s -2.6, -9.4, 1.1; look.rain_drop 0.82, 1.18, 0.03; look.rain_fade 0.7, 2.6, 0.75; look.rain_light 0.15, 1.9, 0.72; look.rain_share_per_s 0.8",
+    "source": "5.12.4 and 5.12.7 (note values)"
    },
    {
-    "row": "look.adapt_dead_band 0.08 (was 0.03)",
-    "source": "builder's value set by measure (B-119): two measures of the still office stood 3% apart"
+    "row": "look.rain_drop's fourth number, a drop's own width 0.004 m",
+    "source": "builder's first value (B-133)"
    },
    {
-    "row": "look.contact_share 1.4",
-    "source": "builder's first value (B-117), set by eye at Mickey's front"
+    "row": "the spell's light: 3.0 times the overcast key, softness 0.35, the sun's real elevation and bearing as the spell opens",
+    "source": "light-weather.json bright_spell (key_light_mult_over_overcast, shadow_softness, sun_elevation), sun_anchors and location, read at load"
    },
    {
-    "row": "numbers written in presentation code, not rows: FXAA's walk (seven steps of one and two pixels, the quarter gradient), the two noise hashes, the wide noise at 0.23 of the row's frequency, the foot band's noise share, the occlusion's floor of 0.02 and its reach of twice the radius, the blur's seven offsets and its depth tolerance",
-    "source": "published formulas, or builder's first values in src/render/ (which the numbers lint does not read)"
+    "row": "look.spell_min_elevation_deg 2; look.spell_exposure_keep 0.9; look.spell_sun_rgb 1.0, 0.86, 0.66; look.spell_shadow 2048, 90, 0.0015, 0.2, 4; look.wet_glint 300, 6",
+    "source": "builder's first values (B-132, B-134); the keep of 0.9 from 5.12.2 step 2's 0.8 with room for the tone curve"
    },
    {
-    "row": "look.motion_blur_taps 9; look.motion_blur_max_screen 0.018; look.motion_blur_shutter_max 0.5; look.motion_blur_shutter_hz 190",
-    "source": "5.12.2 Switches (note values)"
+    "row": "the coat's wetting: 0.1 a game minute in rain, 0.05 in drizzle",
+    "source": "light-weather.json wet_road.wetting (the road's own rates), read at load (B-131)"
    },
    {
-    "row": "look.motion_blur_cut_m_s 60",
-    "source": "builder's first value (B-120): no car in the town is that fast, so a camera faster than this has cut"
+    "row": "numbers written in presentation code this slice, not rows: the patch's noise frequencies and thresholds (the streak's 9 and 0.7 a metre, the beads' 170 and 410 from the part, the upright face's edge 0.35, the fade by pixel size), the puddle noise's two scales (0.037, 0.151, as the old patch), the mirror's five taps and blur, the ripple's and jitter's sizes, the Fresnel floor 0.04, the mirror's 3 cm cut-off (5.12.3), the glint's normalising constant, the box edge fade of the streaks (0.8 to 1), the shadow picture's far plane and the sun's distance",
+    "source": "the parts' note values where named; otherwise builder's first values in src/render/ (which the numbers lint does not read)"
    },
    {
-    "row": "look.bevel_m 0.02",
-    "source": "5.12.5 (note value)"
-   },
-   {
-    "row": "look.bevel_min_side_bevels 3",
-    "source": "builder's first value (B-121)"
-   },
-   {
-    "row": "look.brick_course_mm 86 (28 courses of 85.7 mm in the 2.4 m tile)",
-    "source": "5.12.5 (course height 85 to 88 mm, 5.3.1's prior research)"
-   },
-   {
-    "row": "numbers written in presentation code this slice, not rows: the blur's least length (0.00001 of the screen), the sky's depth test (0.999999, as the contact shadow's), the bevelled box's and cylinder's own geometry, the wall tile's 2.4 m (core.js WALL_TILE_M, as it stood in wallBox), the probe's turn of 60 degrees and its tolerances",
-    "source": "builder's first values in src/render/ and test/builder/ (which the numbers lint does not read)"
-   },
-   {
-    "row": "look.paint_run_step_m 0.034; look.paint_run_steps 4; look.paint_rough_chalk 0.26; look.paint_rough_dirt 0.3",
-    "source": "5.12.5 (note values)"
-   },
-   {
-    "row": "look.paint_chip 0.9, 24, 0.24, 0.07; look.paint_under_rgb 0.2, 0.17, 0.14; look.paint_oxide_rgb 0.13, 0.055, 0.025; look.paint_scratch 2.5, 90; look.paint_streak 22, 0.6, 0.6; look.paint_tone 0.5, 0.06, 0.45",
-    "source": "builder's first values (B-124), set by eye close to Mickey's front, a lamp column and the pillar box"
-   },
-   {
-    "row": "materials paint: macro 0.14, 0.1, 0.8, 0.2, paint 0.6, 0.4, 0.35, 0.4; materials paint_iron: macro the same, paint 1.0, 0.3, 0.2, 0.5",
-    "source": "macro: 5.12.5's default row (note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124)"
-   },
-   {
-    "row": "numbers written in presentation code this slice, not rows: the paint layer's thresholds and edges (where a cluster begins, a chip's edge, the scratch's band of 0.15 to 1.4 m, the fade by pixel size), its noise offsets, and the block's depth into the wall (three bevels, from look.bevel_min_side_bevels)",
-    "source": "builder's first values in src/render/ (which the numbers lint does not read)"
-   },
-   {
-    "row": "look.brick_relief 3, 0.7",
-    "source": "builder's first values (B-126): the joint's gain in the walling tile's normal map and the strength of every tile's normal map in the map town, set by eye close to a house wall on Quay Street"
-   },
-   {
-    "row": "numbers that stand in presentation code from before this slice and are now used by the map town: the ground tiles' own normal map gains (asphalt 1.2, flags 1.5, setts 2.4, core.js groundTex)",
-    "source": "the prototype's values in src/render/core.js, as they stood"
-   },
-   {
-    "row": "data/tune.json unchanged at its cap; data/look.json now 47 number rows and 4 material rows (default, asphalt, paint, paint_iron)",
-    "source": "measured; new look rows go into data/look.json (B-112)"
+    "row": "data/look.json now 76 number rows and 8 material rows; data/tune.json untouched",
+    "source": "measured; C6's rows go into data/look.json (B-112)"
    }
   ],
   "proxies": [
-   "Every picture was looked at in the test browser's software renderer at 1280 by 720: the six day stands, Mickey's office inside, crops of the wall foot, the shop fronts and the sky, and one night frame at the landing. None was put beside the Hook sheet or the KCD2 frames (neither is in this copy).",
-   "The contact share (1.4), the grime values and the road's row were set from pictures at Mickey's front and from the quay in drizzle alone; no other street, hour or weather was looked at with them, and no bright spell.",
-   "Dusk and night were measured (picture means and near-black shares at the stands); only the landing's night frame was looked at.",
-   "That every piece carries grime was read from the page's own count (look({ surfaces: true })), not from pictures of each piece; the foot band was seen at Mickey's front, the yard and the office.",
-   "The motion of grain, of the fringe and of FXAA while the camera turns was not watched: only still frames were made.",
-   "The motion blur was judged by a measure of edge sharpness and by the pass's own state, on the high preset alone and at the stepped clock's long frame gap. Nobody watched it move; on the low and medium presets it was only run, not measured (slice 4).",
-   "The bevels were looked at in the stand pictures, three close views (the phone box at the landing, the pavement at Mickey's front, the yard wall from the street) and Mickey's office; most bevelled pieces were not looked at one by one, and none at dusk or night.",
-   "The contact shadow's mend was seen in one before and after pair (the pavement at Mickey's front from a fixed view); its share (1.4) was not looked at again on the player's own camera.",
-   "The brick tile's change was looked at in two close views and the street stands by day in drizzle only.",
-   "The paint layer was looked at in seven close pictures by day in drizzle (Mickey's front twice, a lamp column's foot, the pillar box twice, a boarded shopfront, the landing's rails) and in the stand picture of Mickey's front, in the software renderer at 1280 by 720. Doors, gutters, bins, bollards, the shelter and the phone box were not looked at one by one, and nothing at dusk or night.",
-   "The kerb's bevel and the blocks were seen in three pictures (the kerb by the pillar box, Mickey's upper windows from below, the stand at Mickey's front). No house door step was looked at close.",
-   "The low and medium presets were set through the Settings page's own change event by the builder's probe (test/builder/c5_presets_probe.mjs), not by keys: the probe's key presses are not the browser's own, which is what moves a select. The blur on them was judged by the pass's state and three pictures each, not by the motion probe's measure.",
-   "The relief was looked at in two pictures by day in drizzle (close to a house wall on Quay Street, and the stand at Mickey's front). The quay wall's stone, the setts and the road were not looked at close with it, and nothing at dusk, at night or wet.",
-   "The triangle count after this slice was not taken (slice 3 read 197,708 at the game's start): each sill, lintel and door step is now a block of 44 triangles where it was a panel of 2, and each kerb length has one more band."
+   "Every picture was looked at in the test browser's software renderer at 1280 by 720, from fixed cameras: the landing and its shelter in rain, Quay Street from its foot on the grey day, in rain, after rain and in a spell, the quay road looking west in a spell. None was put beside the Hook sheet, the KCD2 frames or a photograph of a wet overcast street (none is in this copy).",
+   "The bright spell was looked at only at the hour the opening leaves the clock at (late afternoon, the sun low in the west-south-west); no other hour or bearing was seen.",
+   "No picture was taken from the game's own camera behind Frank, where the road is seen at a low angle and the mirror matters most; the fixed stands look down on the road.",
+   "That every lit material carries a row was read from the page's own list (wet()) and C6-O1, not from a picture of each surface.",
+   "The streaks were judged from still frames; their motion was not watched as a player would see it (the stepped clock draws a frame every few steps)."
   ],
   "player_moments": [
-   "The sky is one flat grey with nothing in it: over the landing it fills a third of the frame and reads empty (the sky photograph is owed art).",
-   "The road is now an even dark sheet with soft patches and nothing on it but its markings: a long walk along Quay Street shows the player nothing new underfoot.",
-   "In Mickey's office the counter's front and Frank's back are near black (near-black share 0.28) while the walls are bright: the room still reads harsh rather than dim.",
-   "At night the map's town is near black between its few lights (near-black 0.79 to 0.96 at the stands, the yard wholly dark), as before this step: a player there is lost. C7's.",
-   "For the first four seconds inside a shop the picture is a third dimmer than it will be; a player who turns straight to the counter reads the prompt on a dark picture.",
-   "Brick walls now show joints set back and a lit edge on each brick, but every wall is still one bond drawn in one tile of flat colours, with no chipped or spalled brick: close to, it reads as new brickwork under dirt. The baker's brick recipe and the dated photographs are still owed.",
-   "With motion blur switched on, a player running or driving sees Frank and his own car smeared a little with the street, since only the camera's move is known to the blur.",
-   "A house's door step is now a block 0.2 m deep and 0.1 m high where it was a floating panel. Nothing stops Frank's feet there, so they would pass through it on the way in as they passed through the panel: not watched in this slice.",
-   "Close to a dark shopfront the chips read as pale flecks: on the first amounts they drew pale dashes up the whole pier and were cut back, but nobody has judged the cut amounts against a photograph of a 1990 shopfront."
+   "The wet road by day still reads as a matt grey sheet from above: the mirror shows only at low angles and in puddles, so from the stands the street is not yet dark and glistening.",
+   "A bright spell changes the ground and the walls but not the sky, which stays one flat grey with no sun in it: the light has no visible cause.",
+   "In a spell, looking west along the quay, the harbour and the wet setts clip to a wide white patch: it reads as glare, but large and without detail.",
+   "The landing shelter is the only dry place in the town: a player caught in rain on Quay Street finds none (the bus shelter is still a pole).",
+   "Rain adds about a twelfth to the picture's mean by day: the streaks are thin, but in full rain they may read as a light veil over the far street."
   ]
  },
- "owed_art": [
+ "owed_art": [],
+ "decision_lines": [
+  "B-127",
+  "B-128",
+  "B-129",
+  "B-130",
+  "B-131",
+  "B-132",
+  "B-133",
+  "B-134",
+  "B-135"
+ ],
+ "flagged_oracles": [
   {
-   "what": "A photograph dated 1986 to 1992 of a sign in condensed gothic capitals (news bills, gig bills), to match the face Oswald against",
-   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
-  },
-  {
-   "what": "A photograph dated 1986 to 1992 of a sign in Egyptian and slab (signwriters' block letters), to match the face Alfa Slab One against",
-   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
-  },
-  {
-   "what": "A photograph dated 1986 to 1992 of a sign in classical roman, gilt or signwritten, to match the face Marcellus SC against",
-   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
-  },
-  {
-   "what": "A photograph dated 1986 to 1992 of a sign in Cooper Black, Souvenir, Windsor (1970s and 80s refits), to match the face Fraunces against",
-   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
-  },
-  {
-   "what": "A photograph dated 1986 to 1992 of a sign in typewriter, to match the face Courier Prime against",
-   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
-  },
-  {
-   "what": "The sky photograph",
-   "why": "5.4.1 and his ruling of 15 Sep: the sky is a photograph. The ready-made start has none, so the sky is an even gradient (B-107)."
-  },
-  {
-   "what": "A signwriter's script face (OFL) for cafe and Open signs",
-   "why": "The research names Yesteryear, Lobster, Pacifico, Damion and Mr Dafoe; none is in production/fonts, so script fascias are drawn in Fraunces (B-110)."
-  },
-  {
-   "what": "The Hook sheet's measured colours and the KCD2 frames",
-   "why": "5.10: everything is judged against them. Neither is in this copy, so the grade, the grime and the contact shadow were set on the data's numbers and by eye alone."
-  },
-  {
-   "what": "Photographed brick, slate, sett, flagstone and timber for the building kit (bond, course height and slab sizes); the ferry and its gangway; Sheila's face",
-   "why": "5.12.5's baker takes its shapes from dated photographs; carried from A4a and A5: the surfaces are drawn in code, the landing has no boat, and the browser draws the low-poly figure."
+   "oracle": "C6-O4",
+   "decision_line": "B-135"
   }
  ],
- "decision_lines": [
-  "B-124",
-  "B-125",
-  "B-126"
+ "minutes": 62,
+ "faults": [
+  {
+   "path": "build/DECISIONS.md",
+   "reason": "The builder changed the times on four of its own decision lines (B-128 to B-131) after they were committed in this slice; they had been written a few minutes ahead of the clock. The commit hook's read-only guard refused the commit. Nothing guarded was ever committed: the file was put back to its committed lines, and B-132 notes the true time.",
+   "restored_from": "git checkout of build/DECISIONS.md at commit 221a265f2"
+  }
  ],
- "minutes": 56,
- "faults": [],
- "next_action": "The attempt's four slices are used, so the step goes to the verifier as it stands, on stage-1-wip/C5 at build 24b1aa03c480 (commit: C5 slice 4 hand-off). Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges, on frames made on this build. The verifier should know what is not built in 5.12.5: the texture baker itself (the tiles are still drawn on canvases; brick, stone and the ground tiles now carry normal maps from their own height pictures, B-126, which is not the baker) and the label atlas (signs are separate textures). Grime and worn paint cover the map town only. That is why this hand-off says paused and not ready. Three decision lines to audit: B-124 (the paint layer and which surfaces are painted), B-125 (kerbs, sills, lintels and steps), B-126 (relief). A1's tick budget passes on this build when run by itself with nothing else running (logic 2.8 and 2.3 ms against 4, the town's step at worst 1.1 and 1.2 ms against 2); one run on the build before, with the builder's own commands running beside it, failed on one town step of 5.2 ms at seed 20261207, as one run in three did in slice 3: run it by itself on a quiet machine. A6's oracles were run this slice (slice 3 had not): O1 to O5 pass at both seeds on this build, as do A5's four and A4a's O1, O2 and O4 (A4a-O3 is judge owed). If a builder takes this up again: the working note's next list, the baker first.",
+ "next_action": "The slice ends as oracle flagged: a verifier rules on C6-O4 (decision line B-135). At the landing shelter its control points (one over the harbour, one behind the shelter's panels from every camera), its south camera (over the harbour, reading the quay's wall) and its streak reading (through open rain in front of the shelter) cannot pass with a true view; the bus shelter's missing box in the same oracle is the builder's own and stays owed. Then the builder goes on, on stage-1-wip/C6 at build 8958e36285e4, with the working note's next list: the bus shelter first, then 4.8's weather from the data. On the final build, both seeds, C6-O1, O2, O3, O5 and O7 pass and O6 waits for its judge. C5-O1 passes alone on the final build; it failed twice on earlier builds while other browsers ran beside it, its shots one frame behind the steps. The rest of C5's oracles and the earlier steps' were not rerun on the final build.",
  "working_note": {
   "built": [
-   "Final build 24b1aa03c480. Chain in src/render/effects.js resize(): RenderPass, DepthNote (only with the blur on), MeasurePass, ContactShadow (contact.js, when fx.Q.contact), MotionBlur (motion.js, when G.settings.motionBlur), BloomChain, the look pass (grade), the final pass (finish). frame() sets every pass's uniforms from lookNow().",
-   "drawnCam (effects.js): a copy of the camera the scene was truly drawn through, taken in scene.onBeforeRender. ContactShadow and MotionBlur read it, never the game's own camera: a test's fixed view (window.__ledgerReads.view) swaps the camera inside renderer.render for its own lens (B-122).",
-   "motion.js: MotionBlur draws into its own target and copies back (needsSwap false). frame() rebuilds the chain when switch and chain disagree; setInside() calls cut(). look({ motion: true }) adds motion: { on, drawn, shutter, cut }. Settings: ax_options.js MOTION_BLUR (key motionBlur, row ax.motion_blur of ui-text.json); ui.js settingsHTML draws it in Picture.",
-   "grime.js: grimeBake(geo, standing) bakes each piece before it is merged (put() in maptown.js). grimed(mat, rowName) patches a Lambert or Standard material: MAIN_F (variation), PAINT_F (the shared paint layer, only when the row carries paint), FOOT_F (film, upward gain, foot band), PAINT_ROUGH_F at the roughness step. surfacesWithout() is the S line's list.",
-   "The paint layer's uniforms: uPaint (the row's chips, scratches, chalk, dirt), uChip, uPaintK, uPaintT, uUnder, uOxide, from look.paint_* rows. Its noise reads vGp (world space): a piece that moves (B2's cars) must hand it the piece's own space. P_RUNS (look.paint_run_steps) is a #define, the run's loop bound.",
-   "maptown.js materials: plain(c) is a plain colour on the default row; paint(c, row = 'paint') adds the paint layer ('paint' timber, 'paint_iron' iron); texMat(key, make, o, row); M.iron is paint_iron; door leaves take 'paint'. relief(t) makes a walling material with the tile's normal map; ground(t, row, normal) takes groundTex's normalMap.",
-   "Bevels: core.js bevelBoxG, bevelCylG, wallBox(..., tile, bevel). maptown.js: bbox() for pieces that stand free, box() stays sharp, tbox(..., tile, true), cyl(). curtain(sts, o, z0, z1, skip, bevel, into) slopes a kerb's top into the pavement; block() in the front's code makes sills, lintels and door steps as bbox pieces let three bevels into the wall (B-125).",
-   "Tiles: core.js brickTex(kind, courseMm, reliefGain): with courseMm the 2.4 m tile holds round(2400 / courseMm) courses and no runs (stone too); with reliefGain the texture carries userData.normal (normalFrom of a height canvas drawn with the bricks). The old prototype town (town.js) calls it without and keeps its tile.",
-   "look.js: lookNum(id), lookMacro(name), lookPaint(name) (a material row's paint amounts, or null) read data/look.json; LOOK holds the rows of every pass. data/look.json: numbers (look.*) and materials (default, asphalt, paint, paint_iron); its schema is in data/schemas.json (materials may carry paint). data/tune.json is at its cap: add nothing.",
-   "build.mjs ships the fonts and is outside the sparse set (to commit it: git update-index --no-skip-worktree build.mjs, git add --sparse build.mjs). Lints need LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules; harness/dead_rules.mjs --src src --modules that path. After adding or removing a data file run python3 test/builder/a3_spine_index.py.",
-   "Browser scripts run from the builder's folder with LEDGER_NODE_MODULES set. The page composites blank frames between ticks: read a picture as c5lib's shot() does or straight after the game's own frame call. Run A1's tick budget with nothing else running on the machine: beside other commands one town step read 5.2 ms; by itself it passes."
+   "Final build 8958e36285e4 (commit 704f09106, then B-135 and this hand-off). src/render/wet.js is the step's centre: the wet state (stateNow), the registry (scan: every lit material, its kind, its row, outdoor by the map's ground plan, reset when the scene moves), the patch (wraps each material's own onBeforeCompile), the views, the coat (wetStep), wetSwitch (LEDGER.wet).",
+   "The patch's order in a fragment: after emissivemap_fragment the colour, normal and roughness (MAIN_F); before opaque_fragment the ground's mirror and the sun's glint (GROUND_F, ground materials only); after dithering_fragment the views (VIEW_F). wetK is the pixel's applied wetness, which the wetness view draws.",
+   "A material is ground when userData.ground is set (the map town's ground()), has a kind when userData.wetKind is set, and gets the splash band when it carries the grime bake (userData.macro).",
+   "effects.js frame(): wetFrame() gives the state; the streaks, the spell's sun (spellSun, always in the scene, dark outside a spell, its shadow picture drawn only in one) and lookSpell() follow it. renderReflection() now builds the mirror from drawnCam and draws it through mirCam, a plain camera, with the oblique near plane.",
+   "The views are drawn by wetDrawView() straight to the screen with the post chain bypassed; what is not a listed opaque lit mesh is hidden for that draw (sky, glass, rain, sprites).",
+   "The game's own weather is still the prototype's (src/clock.js weatherStep: kinds dry, drizzle, rain, mist, heavy; no puddles, no spells). stateNow maps its kind to a profile by its rain level, takes puddles from wet_street_table by the weather, and never opens a spell by itself."
   ],
   "next": [
-   "5.12.5 the texture baker itself: tiles baked on the graphics card at load from shared noise recipes into colour, roughness and metalness, and height, then a normal map; size by preset. Recipes owed: asphalt, concrete, brick, rust, paint, glass, paving flags, granite kerbs, pebbledash, slate, painted timber. What stands in: canvas tiles with normal maps from their height pictures (B-126); one bond.",
-   "5.12.5 the label atlas: signs are separate canvas textures (core.js signTex and textTex, maptown.js's own); pack them in one atlas so labelled meshes merge. Distress (flecks and runs) exists only in signTex; fascias take no chips from the paint layer, so lettering stays readable.",
-   "The paint layer's amounts (rows paint and paint_iron, look.paint_*) are first values set by eye in seven close pictures by day: judge them against dated photographs of shopfronts and railings, and look at doors, gutters, bins, the shelter and the phone box, and at dusk and night. Pieces inside rooms are plain on purpose; the bench's timber takes the iron row.",
-   "Grime and paint beyond the map town: core.js Batch.add can call grimeBake and lit() can take grime.js's patch (both set onBeforeCompile: make one function do both). c5_grime_list's elsewhere count shows what is left (town 75, unnamed groups 91 at the start: the old prototype town, cars, figures). Cars are B2's, and need the paint layer in the piece's own space.",
-   "Look again at the contact shadow's share (look.contact_share 1.4) on the player's own camera now that the stands have the right lens (B-122); a bright spell was never looked at. A low close view of the flags at Mickey's front showed faint wavy bands once in this slice: look there first.",
-   "Motion blur: on low and medium it runs without fault (c5_presets_probe.mjs) but its measure (c5_motion_probe.mjs) was taken on high only; give that probe a preset. Frank and his own car move with the camera and are blurred as if they stood still: the note's method knows the camera's move alone.",
-   "Eye adaptation's measure from area averages (the bloom chain's small levels) so the picture's size under dynamic resolution cannot move it; then the dead band (0.08, B-119) can come down. C5-O3 leaves 4.9 to 5.0% of its 6% by nature (three time constants): run it at both seeds after any change to the chain.",
-   "After any change: node build.mjs --out DIST; then, with LEDGER_NODE_MODULES set, node test/oracles/C5/run.mjs DIST (O1 to O3 take four minutes, O4 four), A1 (--only O1,O6,O8,O9,O11; o2-tick-budget.mjs by itself with nothing else running, under three minutes), A4a, A5, A6 (over ten minutes). One browser at a time: stop a run by its process ids, children too.",
-   "Look at dusk and night before C7 touches them: node test/builder/c5_look_probe.mjs DIST OUT --night. Not started: the Hook sheet comparison (no sheet in this copy); Settings switches for grain and vignette (no ui-text rows); the 16-tap contact shadow of an ultra preset (no such preset); triplanar mapping (optional in the part)."
+   "After the ruling on C6-O4 (B-135): build the bus shelter of data/map.json (shelter_bus_qs at 116.4, 34.5; Quay Street's west pavement, 2 m wide, at the hill's level, about 1.9 m; party wall of Pearts and the ironmonger, doors at y 31.5 and 37.5; people stand at mp_bus_stop; nothing off a plot has collision) and give it a box with wetShelter.",
+   "4.8's weather from light-weather.json in the simulation: day types, spells, bright spells opened by the seed (0.5 after rain, 0.4 a dry day), the road wetting and drying at wet_road's rates, puddles filling and draining. G.weather gains fields: bump the save, ship the converter and a migration test. Then stateNow() reads them instead of mapping the prototype's kinds.",
+   "Rerun the regression alone, one browser: C5-O2, O5 and O7 (O1 passes alone on the final build; O3 and O4 passed on an earlier one), A1's tick budget and S01. The road is lighter now (B-130), so C5-O6's keyframes change. Find why the first shot after a fixed view can be one frame behind (C5-O1 at walk 40 under load; C6-O6's last keyframe).",
+   "The wet street from the player's own camera on Quay Street: it must read dark and glistening. Tune the film's gloss (look.wet_ladder), the puddles (look.wet_puddle) and the mirror's blur from pictures at his camera, not the stands.",
+   "The mirror on the hill: one plane at map height 0 is wrong up Quay Street. Set the plane at the ground under the camera drawn (maptown's surface()), or accept and log it as 5.12.3 says.",
+   "The bright spell's picture: the sky stays flat grey with no sun in it (sun_disc true in the data), the sun reads mild at 3 times the key, the glint is unclamped (5.12.3: 40). Drying at twice the rate in a spell. Keyframes for the judge once it reads as low sun.",
+   "5.12.4's rest: splashes on puddles, drips from eaves onto a drip band (5.12.1), the ripples' three ring layers by the rain level; removal of rain inside buildings.",
+   "Boxes for car undersides (cars move: a box each frame from src/render/cars.js), and for any awning, porch or recess a later step draws.",
+   "The puddle cover log at puddle levels 0, 0.35 and 1.0 (5.12.3's S line) in the wet read, from the same noise picture on the CPU; the streak log is in wet().streaks.",
+   "Decide whether the map town's ground and paint become Standard materials so wet roughness and beads can show (5.12.1), and give other people and cars a carried wetness of their own."
   ],
   "files": [
-   "src/render/effects.js: the composer's chain in resize(), drawnCam, frame() sets every pass's uniforms; QUAL presets (contact off on low)",
-   "src/render/motion.js: MotionBlur and DepthNote (5.12.2 Switches, AX-03)",
-   "src/render/look.js: the look's state and reads; lookNum, lookMacro, lookPaint; LOOK's rows for the passes",
-   "src/render/bloom.js: BloomChain (5.12.2 step 1)",
-   "src/render/contact.js: ContactShadow (5.12.5); needs the target's depthTexture and the drawn camera",
-   "src/render/grime.js: grimeBake, grimed (variation, the paint layer, the foot band), surfacesWithout (5.12.5)",
-   "src/render/maptown.js: put(), L(), plain(), paint(), relief(), ground(), box(), bbox(), tbox(), cyl(), curtain(), block(): where every map town piece and material is made",
-   "src/render/core.js: bevelBoxG, bevelCylG, wallBox, WALL_TILE_M; brickTex, groundTex, signTex, normalFrom (the drawn tiles the baker would replace); Batch and lit() for the old town, not yet grimed",
-   "src/ax_options.js and src/ui.js: the Settings rows read from data/ui-text.json (COLOUR_FILTER, MOTION_BLUR); settingsHTML",
-   "src/main.js: hook.look (surfaces, motion), lookStep in fixedStep",
-   "data/look.json: the look's numbers and material rows (macro, and paint where painted); data/schemas.json holds its schema",
-   "data/tune.json: the first 25 look rows; at the file cap, add nothing",
-   "data/letters-and-print.json: world_faces, the last key",
-   "build.mjs: ships DIST/fonts; outside the sparse set",
-   "test/builder/c5_motion_probe.mjs: the switch by keys and the blur by picture (its measure wobbles by a fifth by itself)",
-   "test/builder/c5_look_probe.mjs: pictures and look reads at the stands; --office, --night, --filter N",
-   "test/builder/c5_grime_list.mjs: 5.12.5's S line on the map town",
-   "test/builder/c5_close_views.mjs: close pictures from fixed cameras (paint, bevels, relief); views as JSON",
-   "test/builder/c5_presets_probe.mjs: motion blur on the low and medium presets (state, faults, three pictures each)",
-   "test/oracles/C5/README.md and o5-faces-rule.mjs: what the game owes the oracles",
-   "harness/reads/reads.js: view() and how a fixed view swaps the camera (read only)",
-   "build/DECISIONS.md: B-103 to B-126"
+   "src/render/wet.js: the wet state, registry, patch, views, coat and LEDGER.wet (new; read first)",
+   "src/render/effects.js: wetFrame and the views in frame(), mkRain (5.12.4), spellSun and its shadows, renderReflection with mirCam and the clip",
+   "src/render/maptown.js: ground() sets kind and dry reflectance; M.kerb, lay.kerb; shelter() registers its box (the roof's plan, floor at map height 0); the bus stop is a pole near line 1170",
+   "src/render/look.js: sunAt now gives azimuth; lookSpell and the eye's floor in bounds()",
+   "src/main.js: hook.wet, wetStep in the step loop; src/render/sync.js: wetFrank hands over Frank's figure",
+   "data/look.json: the wet rows on the material rows, and the look.wet_*, look.rain_*, look.spell_*, look.mirror_* and look.ground_dry_albedo numbers; data/schemas.json: the wet field",
+   "data/light-weather.json weather: read at load by wet.js (profiles, wet_street_table, wet_road) and effects.js (bright_spell, the rain profile's level)",
+   "src/clock.js weatherStep and src/rules.js weather: the prototype's weather, which 4.8 replaces (a saved field means a save bump, its converter and a migration test)",
+   "test/builder/c6_wet_views.mjs: pictures and views at any camera and wet state; c6_flicker_probe.mjs: twelve pictures a step apart; c6_bench.mjs: a frame's cost",
+   "test/oracles/C6/README.md: the contract; o4 places its cameras from the boxes wet() reports"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3 (final build 24b1aa03c480, both seeds)",
-    "result": "O1 pass (19 pairs a seed, worst lift 0.00083 and 0.0014 against 0.008); O2 pass; O3 pass (1.00 to 1.4619 and 1.4644 at 4.5 s, finals 1.486 and 1.4885, 4.96% and 4.94% left against 6%)"
+    "test": "node test/oracles/C6/run.mjs DIST (final build 8958e36285e4 unless a build is named; both seeds; C6_KEYFRAMES outside the repository)",
+    "result": "O1 pass; O2 pass; O3 pass; O4 fail; O5 pass; O6 fail; O7 pass"
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O4,O5,O7 (final build, both seeds)",
-    "result": "O4 pass (153 pictures a seed, worst near-black 0.2919 and 0.2933 against 0.9); O5 pass (five faces; five photographs listed as owed art); O7 pass (190 files)"
+    "test": "C6-O1 (every lit outdoor material has a wet row)",
+    "result": "248 lit materials drawn, 146 outdoor, all listed with rows; asphalt, paving, kerbstone, paint, glass and default kinds among them"
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O6,O8 (final build, both seeds)",
-    "result": "O6 red for the judge's record only (six keyframes a seed pass the machine screens: near black 0.0075 to 0.1546, spread 33.6 to 52.4); O8 red for the fresh reviewer's record only (40 frames with cues made)"
+    "test": "C6-O2 (wet albedo)",
+    "result": "asphalt dry 0.104, wet 0.0749; flags dry 0.30, wet 0.171; setts dry 0.25, wet 0.1425; kerb factor 0.57"
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3 on build 8c571f8f1f50 (the paint layer alone, both seeds)",
-    "result": "all three pass: worst lift 0.00064; O3 leaves 4.92% and 4.94%"
+    "test": "C6-O3 (the shaded street in a bright spell)",
+    "result": "shade against the grey day 1.13 (landing), 0.91 (Quay Street from the quay), 1.23 (Mickey's front), 1.09 (the yard), on both seeds; 0.8 asked"
    },
    {
-    "test": "node test/oracles/A1/run.mjs DIST --only O1,O6,O8,O9,O11 (final build)",
-    "result": "all five pass (start hash, faults on screen, layers, input moves Frank, launch on load)"
+    "test": "C6-O4 (dry under cover), three builds of this slice",
+    "result": "wet readings inside the landing shelter's box 3,322, then 675 (the box on its real floor), then 75 (the box the roof's own plan), of 18,000; control mean 0.50; inside streaks 0.30 and 0.33 per cent, control 1.0; flagged in part, B-135"
    },
    {
-    "test": "node test/oracles/A1/o2-tick-budget.mjs DIST by itself, nothing else running (final build)",
-    "result": "pass at both seeds: logic 99.9th percentile 2.8 and 2.3 ms against 4; the town's step at worst 1.1 and 1.2 ms against 2"
+    "test": "C6-O5 (nothing under the ground in a reflection)",
+    "result": "control probe seen in 13.1 and 6.8 per cent of the picture; sunk probe in none of 25 frames at either stand, both seeds"
    },
    {
-    "test": "the same tick budget on the build before (a16db75539ef) while the builder ran other commands beside it",
-    "result": "FAILED on seed 20261207: one town step of 5.2 ms against 2 (logic 2.5 and 2.7 ms; seed 1990 passed, town worst 0.9 ms). Nothing in this slice touches the logic step or the town"
+    "test": "C6-O6 (the bright spell's keyframes), final build",
+    "result": "machine screens pass on twelve keyframes (near black 0.006 to 0.130, luma spread 43.6 to 47.5); judge owed. On both seeds the last keyframe (the game's own camera) reads exactly as the fifth (0.1303, 47.1): it may be one frame behind; on build fb2e4be46546 they differed"
    },
    {
-    "test": "node test/oracles/A4a/run.mjs DIST (final build, both seeds)",
-    "result": "O1, O2, O4 pass (20 pictures a seed, worst near-black 0.1544 and 0.1546); O3 red for the judge's record only (A4A_VERDICTS), as in slices 1 to 3"
+    "test": "C6-O7 (Frank's coat indoors)",
+    "result": "coat 1 at Mickey's door, 0.899 one game minute inside, 0 after ten, both seeds"
    },
    {
-    "test": "node test/oracles/A5/run.mjs DIST (final build, both seeds)",
-    "result": "O1 to O4 pass"
+    "test": "node test/oracles/C5/run.mjs DIST --only O1,O3,O4 on build 42048150b452 (before the sun's glint and the shelter box changes), beside two other browsers",
+    "result": "O3 pass (4.94 and 4.93 per cent left of its 6); O4 pass (worst near-black 0.34 against 0.9); O1 failed on seed 20261207 at walk 40 on a stale picture, passed on seed 1990 (worst lift 0.0024)"
    },
    {
-    "test": "node test/oracles/A6/run.mjs DIST (final build, both seeds; six minutes)",
-    "result": "O1 to O5 pass"
+    "test": "node test/oracles/C5/run.mjs DIST --only O1 on build 60374b991f78, beside one other browser",
+    "result": "failed on seed 1990 at walk 40 the same way (0.34198 and 0.2691 with adaptation, 0.24551 at the pin alone); seed 20261207 passed"
    },
    {
-    "test": "node test/builder/c5_grime_list.mjs DIST (seed 1990; final build, and the build before the relief)",
-    "result": "pass on both: 623 pieces in the map town, none without vertex grime or a macro row; elsewhere not baked: town 75, unnamed groups 91"
+    "test": "node test/oracles/C5/run.mjs DIST --only O1, alone, on the final build 8958e36285e4",
+    "result": "pass, both seeds, worst lift 0.00463, 0.00138"
    },
    {
-    "test": "node test/builder/c5_presets_probe.mjs DIST OUT (final build and the build before, seed 1990): graphics quality low, then medium, with motion blur on",
-    "result": "no fault and no console error on either; the pass is in the chain; pictures at rest, turned 25 degrees and from the player's own camera are sound (means 0.24 to 0.31, near-black at most 0.12). Quality was set by the page's change event, not by keys"
+    "test": "node test/builder/c6_flicker_probe.mjs DIST 20261207 (build fb2e4be46546): twelve pictures one step apart at C5-O1's walk 40",
+    "result": "means spread 0.0053 in the game's drizzle, 0.0004 with no rain, 0.0001 on a dry street; a new picture shows only every four or five steps; rain adds 0.02 to the mean"
    },
    {
-    "test": "node test/builder/c5_close_views.mjs DIST OUT (seed 1990, day, drizzle): sixteen close pictures over the slice's builds, the last on the final build",
-    "result": "paint: small chips, a rusted lamp foot, no pattern (the first amounts drew pale dashes and were cut). Kerb: a lit top edge. Sills and lintels: blocks with undersides. Brick: joints set back, no shimmer; the stand's mean 0.2206 before the relief, 0.2220 after"
+    "test": "node test/builder/c6_bench.mjs DIST (the game's own benchmark, software renderer, beside other work)",
+    "result": "head 508 ms a frame; build fb2e4be46546: 472 ms as the game is, 603 ms in full rain, 687 ms in a bright spell"
    },
    {
-    "test": "harness/numbers.mjs, harness/determinism_lint.mjs, test/oracles/A1/o5-determinism-lint.mjs, harness/dead_rules.mjs --src src --modules ..., python3 harness/data_validator.py --data data (final tree)",
-    "result": "numbers 0 over the record in 118 files; determinism 0 in 122 simulation files; A1-O5 pass; dead rules 0; data 0 failures in 290 files (9,687 records, none without src)"
+    "test": "node test/builder/c6_wet_views.mjs DIST OUT (seed 1990): pictures and wetness views at the stands, the landing shelter, Quay Street and the quay road, on the grey day, in rain and drizzle, after rain and in a spell",
+    "result": "no console error and no fault on any build; the shelter's floor, posts and panels draw dry and the ground round it wet; the spell's shadow lies across Quay Street; a moire in the first shadow went with a larger bias"
+   },
+   {
+    "test": "harness/numbers.mjs, harness/determinism_lint.mjs, python3 harness/data_validator.py --data data (final tree)",
+    "result": "numbers 0 over the record in 118 files; determinism 0 in 122 simulation files; data 0 failures in 290 files, none of 9,720 records without src"
    },
    {
     "test": "node build.mjs --out DIST from the committed tree",
-    "result": "build 24b1aa03c480, the build every final oracle above ran on"
-   },
-   {
-    "test": "node test/builder/c5_motion_probe.mjs DIST OUT (seed 1990; final build, the high preset)",
-    "result": "pass: the row is turned on and off by keys alone, no fault shown; the turn's frame against the view at rest 0.67 with the switch on (10.05 against 14.99), 0.99 and 1.10 with it off"
-   },
-   {
-    "test": "node test/builder/a6_sound_and_reading_check.mjs DIST (final build; the Settings page by keys and every row read aloud)",
-    "result": "pass: 25 checks, none failed, no page error"
+    "result": "build 8958e36285e4"
    }
   ]
  }
