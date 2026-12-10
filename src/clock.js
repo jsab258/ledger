@@ -1,7 +1,6 @@
 // Advances the simulation: clock, weather, people, witnesses, gossip, fading.
 // Also holds, for TP-01: the world step's laps for the trace of spikes (simStopwatch), handed down by the shell.
-import { clamp, lerp, rnd, pick } from './util.js';
-import { G, hour, SECS_PER_HOUR } from './state.js';
+import { G, SECS_PER_HOUR } from './state.js';
 import { stepPeople } from './routines.js';
 import { perceiveTick } from './seeing.js';
 import { gossipTick, decay } from './gossip.js';
@@ -9,6 +8,7 @@ import { los, zoneAt } from './map.js';
 import { lightAt, bake } from './light.js';
 import { RULES } from './rules.js';
 import { clock, tickOfMinute, STEP_SECONDS } from './game/time.js';
+import { weatherStep } from './game/weather.js';
 import { num } from './game/data.js';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_ABS = num('code.top.clock.abs');
@@ -17,38 +17,13 @@ const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
 const N_MIN_ARG_1 = num('code.top.clock.min_arg_1');
 const N_N = num('code.top.clock.n');
 
-const WX = RULES.weather,
-  TICK = RULES.ticking;
+const TICK = RULES.ticking;
 export function initEnv(camYaw) {
   bake();
   G.env.los = los;
   G.env.lightAt = lightAt;
   G.env.zone = zoneAt;
   if (camYaw) G.env.camYaw = camYaw;
-}
-export function setWeather(kind) {
-  G.weather.kind = kind;
-  G.weather.next = G.t + rnd(WX.changesAfterGameMinutesAtLeast, WX.changesAfterGameMinutesAtMost);
-}
-function weatherStep(dm) {
-  const w = G.weather;
-  if (G.t >= w.next) {
-    const h = hour(),
-      opts =
-        h < WX.nightWeatherBeforeHour || h > WX.nightWeatherAfterHour
-          ? ['mist', 'drizzle', 'drizzle', 'rain', 'dry', 'heavy']
-          : ['drizzle', 'drizzle', 'rain', 'dry', 'dry', 'heavy', 'rain'];
-    setWeather(pick(opts.filter((k) => k !== w.kind)));
-  }
-  const aim = WX[w.kind] || WX.drizzle,
-    k = clamp(dm / WX.settlesOverGameMinutes, 0, 1);
-  w.rain = lerp(w.rain, aim.rain, k);
-  w.mist = lerp(w.mist, aim.mist, k);
-  const change =
-    w.rain > WX.rainingAboveRain
-      ? dm * WX.streetWetsPerGameMinuteOfFullRain * w.rain
-      : -dm * WX.streetDriesPerGameMinute;
-  w.wet = clamp(w.wet + change, WX.streetNeverDrierThan, 1);
 }
 // The world step's own parts, for the trace of spikes (TP-01; game/step.js). The shell hands in its lap: this
 // file reads no machine clock of its own, and no outcome reads the laps. Named here so that a slow step under
@@ -68,7 +43,7 @@ export function simStep(dt) {
   G.t = c.gameMinutes;
   const t = G.tom;
   t.zone = zoneAt(t.inCar ? G.car.x : t.x, t.inCar ? G.car.z : t.z);
-  weatherStep(dm);
+  weatherStep(G.weather, G.t, dm); // C6 (4.8): the weather by the data (src/game/weather.js)
   stepPeople(dt);
   if (lapOf) lapOf('people');
   perceiveTick(dt);

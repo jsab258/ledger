@@ -62,6 +62,7 @@ function profileNow() {
   if (over.weather && PROFILE.has(over.weather)) return over.weather;
   const w = G.weather || {};
   if (PROFILE.has(w.kind)) return w.kind;
+  if (w.kind === 'dry') return 'dry_overcast'; // the saved record's own name for the dry sky (src/game/weather.js)
   const r = w.rain || 0,
     riz = PROFILE.get('drizzle').rain_level,
     rain = PROFILE.get('rain').rain_level;

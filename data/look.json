@@ -445,6 +445,12 @@
    "src": "builder's first value (B-127: the scene is walked for new lit materials every so many drawn frames)"
   },
   {
+   "id": "look.mirror_fall_over_m",
+   "value": 3,
+   "unit": "m",
+   "src": "builder's first value (B-138: the nearest street's fall is read this far to each side of the camera for the mirror's plane)"
+  },
+  {
    "id": "look.mirror_clip_offset_m",
    "value": 0.01,
    "unit": "m",

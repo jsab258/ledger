@@ -32,7 +32,8 @@ const v4 = () => ({
 {
   const before = v4();
   const after = convertSave(JSON.parse(JSON.stringify(before)));
-  const rest = (o) => { const c = Object.assign({}, o); for (const k of ['v', 'people', 'clock', 'traffic']) delete c[k]; return c; };
+  // C6 (version 6): the weather's record also gains its puddles and bright spell on the way (test/builder/c6_weather.mjs reads those)
+  const rest = (o) => { const c = Object.assign({}, o); for (const k of ['v', 'people', 'clock', 'traffic']) delete c[k]; if (c.weather) { c.weather = Object.assign({}, c.weather); delete c.weather.puddles; delete c.weather.brightSpell; } return c; };
   check('a version 4 save becomes version ' + SAVE_VERSION + ' with people, clock and traffic marked as not held', after && after.v === SAVE_VERSION && after.people === null && after.clock === null && after.traffic === null, after && [after.v, after.people, after.clock, after.traffic]);
   check('the conversion changes nothing else in the save', after && same(rest(after), rest(before)), null);
   check('there is a converter for version 4', CONVERTS_FROM.includes(4), CONVERTS_FROM);

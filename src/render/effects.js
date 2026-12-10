@@ -16,6 +16,7 @@ import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
+import { mapTown } from './maptown.js';
 import { WATER } from '../map.js';
 import { wetFrame, wetView, wetDrawView, wetUniforms, wetRain, MIRROR_CLIP_M } from './wet.js';
 
@@ -564,6 +565,7 @@ let blankTex = null;
 // plain camera with its matrices set, so that no one takes it for the world's view. Oblique near-plane clipping at
 // the road plane (offset look.mirror_clip_offset_m): nothing at or under the ground is in the mirror. Off with the
 // camera under 3 cm.
+const MIRROR_FALL_M = lookNum('look.mirror_fall_over_m');
 const mirCam = new THREE.Camera(),
   mirPlane = new THREE.Plane(),
   mirUp = new THREE.Vector3(0, 1, 0),
@@ -573,19 +575,32 @@ const mirCam = new THREE.Camera(),
 mirCam.matrixAutoUpdate = false;
 mirCam.matrixWorldAutoUpdate = false;
 function renderReflection() {
-  const de = drawnCam.matrixWorld.elements,
-    wy = de[13];
+  const de = drawnCam.matrixWorld.elements;
+  // The mirror's plane is the street nearest the camera, with its fall (C6, 5.12.3; decision line B-138): on the
+  // quay it is the level road at height 0, as before; up Quay Street it is the street's own slope, so the wet hill
+  // mirrors what stands on it and not a street some metres lower. The map's frame is x east, y north, z up; the
+  // drawn world is x, z up as y, minus y as z.
+  const cx = de[12],
+    cz = de[14],
+    pl = mapTown.roadPlane ? mapTown.roadPlane(cx, -cz, MIRROR_FALL_M) : null,
+    h = pl ? pl.h : 0,
+    gx = pl ? pl.gx : 0,
+    gz = pl ? -pl.gy : 0;
+  mirUp.set(-gx, 1, -gz).normalize();
+  const wy = (cx * mirUp.x + de[13] * mirUp.y + cz * mirUp.z) - (cx * mirUp.x + h * mirUp.y + cz * mirUp.z); // the camera's height over the plane
   if (!reflRT || fx.inside || !(wy > 0.03)) {
     U.uReflOn.value = 0;
     return;
   }
   U.uReflOn.value = 1;
+  // the camera, its aim and its up, each mirrored in the plane
+  const mirror = (v, off) => v.addScaledVector(mirUp, -2 * (v.dot(mirUp) - off));
   v3.set(-de[8], -de[9], -de[10]).normalize();
-  const lx = de[12] - OLD.x,
-    lz = de[14] - OLD.z;
-  reflCam.position.set(lx, -wy, lz);
-  reflCam.up.set(0, -1, 0);
-  reflCam.lookAt(lx + v3.x * 10, -(wy + v3.y * 10), lz + v3.z * 10);
+  mirror(v3, 0);
+  mirror(mirAt.set(cx, de[13], cz), cx * mirUp.x + h * mirUp.y + cz * mirUp.z);
+  reflCam.position.set(mirAt.x - OLD.x, mirAt.y - OLD.y, mirAt.z - OLD.z);
+  mirror(reflCam.up.set(0, 1, 0), 0);
+  reflCam.lookAt(reflCam.position.x + v3.x * 10, reflCam.position.y + v3.y * 10, reflCam.position.z + v3.z * 10);
   reflCam.fov = drawnCam.fov;
   reflCam.aspect = drawnCam.aspect;
   reflCam.updateProjectionMatrix();
@@ -593,8 +608,10 @@ function renderReflection() {
   mirCam.matrixWorld.copy(reflCam.matrixWorld);
   mirCam.matrixWorldInverse.copy(reflCam.matrixWorld).invert();
   mirCam.projectionMatrix.copy(reflCam.projectionMatrix);
-  U.uReflMat.value.copy(bias).multiply(mirCam.projectionMatrix).multiply(mirCam.matrixWorldInverse);
-  mirPlane.setFromNormalAndCoplanarPoint(mirUp, mirAt.set(0, MIRROR_CLIP_M, 0)).applyMatrix4(mirCam.matrixWorldInverse);
+  // the ground's lookup hands over (x, 0, z): it is first lifted onto the plane
+  mat4.set(1, 0, 0, 0, gx, 0, gz, h - gx * cx - gz * cz, 0, 0, 1, 0, 0, 0, 0, 1);
+  U.uReflMat.value.copy(bias).multiply(mirCam.projectionMatrix).multiply(mirCam.matrixWorldInverse).multiply(mat4);
+  mirPlane.setFromNormalAndCoplanarPoint(mirUp, mirAt.set(cx, h + MIRROR_CLIP_M, cz)).applyMatrix4(mirCam.matrixWorldInverse);
   clipV.set(mirPlane.normal.x, mirPlane.normal.y, mirPlane.normal.z, mirPlane.constant);
   const pe = mirCam.projectionMatrix.elements;
   clipQ.set((Math.sign(clipV.x) + pe[8]) / pe[0], (Math.sign(clipV.y) + pe[9]) / pe[5], -1, (1 + pe[10]) / pe[14]);

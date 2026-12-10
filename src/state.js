@@ -19,6 +19,8 @@ export function freshState() {
       mist: WEATHER.startsMist,
       wet: WEATHER.startsWet,
       next: START_T + WEATHER.firstChangeAfterGameMinutes,
+      puddles: null, // C6 (4.8): the puddle level, set from the data at the first step (src/game/weather.js)
+      brightSpell: false, // C6 (4.8): a bright spell is lit (the day's plan by the seed)
     },
     tom: {
       x: -5.4,

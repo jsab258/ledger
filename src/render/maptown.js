@@ -297,7 +297,7 @@ function faceTex(kind) {
   return tex(c, false);
 }
 
-export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null };
+export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null, roadPlane: null };
 
 // The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
 // `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
@@ -429,6 +429,20 @@ export function buildMapTown(scene, offset, renderer) {
   // the height of the made ground at a point: a carriageway, a pavement (its kerb up) or the quay's strip; off every
   // way, the land between them (set once the land is laid, further down)
   let landAt = () => 0;
+  // C6 (5.12.3, B-138): the plane of the street nearest a map point, for the wet road's mirror: the level of the
+  // nearest road a car may drive at its own nearest point, and its fall east and north read over e metres each way.
+  // The carriageway's own level, not the pavement's or the land's: a camera over the harbour or a yard still gets
+  // the street it looks along.
+  mapTown.roadPlane = (x, y, e) => {
+    let r = null, best = Infinity;
+    for (const d of drivable) {
+      const dist = distTo(d, x, y);
+      if (dist < best) { best = dist; r = d; }
+    }
+    if (!r) return { h: 0, gx: 0, gy: 0 };
+    const lv = (px, py) => roadLevel(r, px, py, nearOn(r, px, py));
+    return { h: lv(x, y), gx: (lv(x + e, y) - lv(x - e, y)) / (2 * e), gy: (lv(x, y + e) - lv(x, y - e)) / (2 * e) };
+  };
   function surface(x, y) {
     let side = null;
     for (const r of MAP.roads) {

@@ -46,6 +46,10 @@ export function clockState() {
   return { seed: h.seed >>> 0, tick: h.clock.tick, draws };
 }
 export const seedNow = () => held().seed >>> 0;
+// A stream made afresh from the run's seed and a name, kept nowhere: for a draw that is a pure function of the two
+// (C6, 4.8: the day's weather by the seed and the day number). Its draws are not counted into a save: the same
+// seed and name always give the same draws.
+export const drawFor = (name) => held().random.fork(name);
 // Puts the clock and every stream back where the save left them. The harness's source keeps no state to
 // set, so a stream is made again from the seed and its draws are run off. A save made under another seed
 // (a hand-over launched with a seed of its own) gets its tick back and every stream at its start: a count

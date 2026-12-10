@@ -7280,6 +7280,8 @@
   "day_types": {
    "id": "day_types",
    "src": "2.1.4",
+   "draw_at": "05:00",
+   "draw_at_src": "this record's how (at 05:00 each game day draw a day type); written as a row for src/game/weather.js (C6, 4.8)",
    "hour_shares_within_day": {
     "dry_day": {
      "dry_overcast": 0.85,

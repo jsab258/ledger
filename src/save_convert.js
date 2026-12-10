@@ -3,7 +3,7 @@
 // A save names its version. An older save is brought forward one version at a time by the converter for
 // its version; a save with no converter is refused, never guessed at. Pure data in, pure data out: no
 // clock, no chance, no page, so the migration test runs it under Node (test/builder/a1_save_migration.mjs).
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 // 4 to 5 (A1): a version 5 save also holds every person's place and walk (people: one record a person,
 // src/people_save.js) and the clock's place (clock: the seed, the tick and how many draws each stream of
@@ -17,6 +17,18 @@ const CONVERTERS = {
     o.clock = null;
     o.traffic = null;
     o.v = 5;
+    return o;
+  },
+  // 5 to 6 (C6, 4.8): the weather's record also holds the puddle level and whether a bright spell is lit. A
+  // version 5 save holds neither: its puddles are left for the weather's first step to set from the data's row
+  // for the weather standing (src/game/weather.js), and no spell is lit until the day's plan lights one. Its kind,
+  // rain, mist and wetness stay as saved; from the first step the kind follows the day's plan by the seed.
+  5: (o) => {
+    if (o.weather && typeof o.weather === 'object') {
+      o.weather.puddles = null;
+      o.weather.brightSpell = false;
+    }
+    o.v = 6;
     return o;
   },
 };
