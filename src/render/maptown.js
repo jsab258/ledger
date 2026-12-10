@@ -12,7 +12,7 @@ import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, ca
 // is parsed when the town is built.
 import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
-import { num } from '../game/data.js';
+import { num, text } from '../game/data.js';
 import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
@@ -106,14 +106,32 @@ const GR = {
   uGUp: { value: num('grime.up_bright') },
 };
 const FLAT = num('grime.flat_extent_m');
+// C5 (5.12.5): the shared paint layer on painted shopfronts, doors, railings and street things (the materials the map
+// town paints, userData.paint), as the note's paint damage model: chips in clusters showing a red-grey primer, an
+// oxide stain halo round each chip, rust runs below a chip stepping down four times by 0.034 m, chalking, a dirt
+// film and wash streaks, all in world space. The town's paints are matt (Lambert), so the note's roughness rule
+// (base + chalk x 0.26 + dirt x 0.3) has no surface to change yet. Numbers: data/look.json paint.*.
+const PT = {
+  uPClusterFreq: { value: num('paint.chip_cluster_per_m') },
+  uPChipFreq: { value: num('paint.chip_per_m') },
+  uPChipAmt: { value: num('paint.chip_amount') },
+  uPHalo: { value: num('paint.oxide_halo') },
+  uPRunStep: { value: num('paint.rust_run_step_m') },
+  uPPrimer: { value: new THREE.Color(text('paint.primer_colour')) },
+  uPOxide: { value: new THREE.Color(text('paint.oxide_colour')) },
+  uPChalk: { value: num('paint.chalk') },
+  uPDirt: { value: num('paint.dirt') },
+};
 const grimedMats = new Map();
 function grimed(src) {
   if (grimedMats.has(src)) return grimedMats.get(src);
   const m = src.clone();
   m.userData = Object.assign({}, src.userData, { grime: true });
+  const painted = !!src.userData.paint;
   m.onBeforeCompile = (sh) => {
     sh.uniforms.tNoise = U.tNoise;
     Object.assign(sh.uniforms, GR);
+    if (painted) Object.assign(sh.uniforms, PT);
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nattribute float aBase; varying vec3 vGw; varying float vGh; varying float vGup;')
       .replace(
@@ -123,7 +141,7 @@ function grimed(src) {
     sh.fragmentShader = sh.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nuniform sampler2D tNoise; uniform float uGVar; uniform float uGFreq; uniform float uGAmt; uniform float uGContact; uniform float uGDark; uniform vec3 uGTint; uniform float uGUp; varying vec3 vGw; varying float vGh; varying float vGup;',
+        '#include <common>\nuniform float uPClusterFreq; uniform float uPChipFreq; uniform float uPChipAmt; uniform float uPHalo; uniform float uPRunStep; uniform vec3 uPPrimer; uniform vec3 uPOxide; uniform float uPChalk; uniform float uPDirt;\nuniform sampler2D tNoise; uniform float uGVar; uniform float uGFreq; uniform float uGAmt; uniform float uGContact; uniform float uGDark; uniform vec3 uGTint; uniform float uGUp; varying vec3 vGw; varying float vGh; varying float vGup;',
       )
       .replace(
         '#include <color_fragment>',
@@ -136,13 +154,36 @@ function grimed(src) {
           diffuseColor.rgb *= 1.0 - uGAmt * smoothstep(0.5, 0.8, d);
           float c = 1.0 - smoothstep(0.0, uGContact, vGh);
           diffuseColor.rgb *= mix(vec3(1.0), uGTint * (1.0 - uGDark), c);
-          diffuseColor.rgb *= 1.0 + uGUp * smoothstep(0.5, 0.9, vGup); }`,
+          diffuseColor.rgb *= 1.0 + uGUp * smoothstep(0.5, 0.9, vGup); }${painted ? PAINT_GLSL : ''}`,
       );
   };
-  m.customProgramCacheKey = () => 'grime1';
+  m.customProgramCacheKey = () => (painted ? 'grime1paint' : 'grime1');
   grimedMats.set(src, m);
   return m;
 }
+// the paint damage, after the grime: a chip mask from clustered world-space noise, its halo, the runs below it
+const PAINT_GLSL = `
+        { float up2 = smoothstep(0.5, 0.9, abs(vGup));
+          vec2 pw = mix(vec2(vGw.x + vGw.z, vGw.y), vGw.xz, up2);
+          float cl = smoothstep(0.5, 0.72, texture2D(tNoise, pw * uPClusterFreq * 0.25 + 0.61).r);
+          float cn = texture2D(tNoise, pw * uPChipFreq * 0.25 + 0.13).g;
+          float chip = cl * smoothstep(1.0 - uPChipAmt, 1.0 - uPChipAmt + 0.02, cn);
+          float halo = cl * smoothstep(1.0 - uPChipAmt - uPHalo, 1.0 - uPChipAmt, cn) * (1.0 - chip);
+          float run = 0.0;
+          for (int k = 1; k <= 4; k++) {
+            vec2 q = pw + vec2(0.0, float(k) * uPRunStep) * (1.0 - up2);
+            float c2 = smoothstep(0.5, 0.72, texture2D(tNoise, q * uPClusterFreq * 0.25 + 0.61).r) * smoothstep(1.0 - uPChipAmt, 1.0 - uPChipAmt + 0.02, texture2D(tNoise, q * uPChipFreq * 0.25 + 0.13).g);
+            run = max(run, c2 * (1.0 - float(k - 1) * 0.22)); }
+          run *= (1.0 - up2) * (1.0 - chip);
+          float streak = texture2D(tNoise, vec2(pw.x * 3.1, pw.y * 0.18) + 0.29).b;
+          float chalk = uPChalk * (0.6 + 0.8 * texture2D(tNoise, pw * 0.21 + 0.47).r);
+          float dirt = uPDirt * (0.5 + streak) * (1.0 - 0.5 * up2);
+          vec3 base = diffuseColor.rgb;
+          base = mix(base, vec3(dot(base, vec3(0.2126, 0.7152, 0.0722))) * 1.25 + 0.03, chalk);
+          base = mix(base, uPOxide, halo * 0.7);
+          base = mix(base, uPOxide * 0.8, run * 0.55);
+          base = mix(base, uPPrimer, chip);
+          diffuseColor.rgb = base * (1.0 - dirt); }`;
 function grimeFor(g, material) {
   if (!material || Array.isArray(material) || material.transparent || !(material.isMeshLambertMaterial || material.isMeshStandardMaterial))
     return material;
@@ -352,7 +393,7 @@ export function buildMapTown(scene, offset, renderer) {
   const L = (o) => new THREE.MeshLambertMaterial(o);
   const ground = (t) => L({ map: t, side: THREE.DoubleSide });
   const paints = new Map();
-  const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));
+  const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c, userData: { paint: true } })), paints.get(c));
   const texed = new Map();
   const texMat = (key, make, o = {}) => texed.get(key) || (texed.set(key, L(Object.assign({ map: make() }, o))), texed.get(key));
   const M = {
@@ -537,7 +578,7 @@ export function buildMapTown(scene, offset, renderer) {
     const n = bearing(d.facing || 0);
     const key = look.kind + look.col;
     const doorGeo = new THREE.PlaneGeometry(wide, high);
-    const m = new THREE.Mesh(doorGeo, grimeFor(doorGeo, texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide })));
+    const m = new THREE.Mesh(doorGeo, grimeFor(doorGeo, texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide, userData: { paint: true } })));
     m.rotation.y = Math.atan2(n[0], -n[1]);
     m.position.set(d.x + n[0] * 0.05, z + high / 2, -(d.y + n[1] * 0.05));
     m.name = 'door ' + d.id;

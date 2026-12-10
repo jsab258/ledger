@@ -580,8 +580,68 @@ export function signTex(text, sub, bg, fg, fontKey, w = 1024, h = 128, o = {}) {
       x.fillStyle = gg;
       x.fillRect(rr() * w, 0, 8 + rr() * 40, h);
     }
+    distress(x, w, h);
   }
   return tex(c, false);
+}
+// 5.12.5's labels, the note's method: a label is distressed with flecks, scratches, specks and blots. The note's
+// labels are decals erased with destination-out; a fascia board is painted wood, so here a chip shows the pale
+// undercoat beneath the paint instead of a hole. Counts scale with the board's area; every number is data/look.json's
+// (label.*), and the town's own seeded sequence (rr) places them, so a sign is the same each load.
+const LB = {
+  flecks: num('label.fleck_count'),
+  fleckPx: num('label.fleck_px_max'),
+  scratches: num('label.scratch_count'),
+  scratchPx: num('label.scratch_px_max'),
+  specks: num('label.speck_count'),
+  blots: num('label.blot_count'),
+  blotPx: num('label.blot_px_max'),
+  alpha: num('label.wear_alpha'),
+};
+function distress(x, w, h) {
+  const k = (w * h) / (1024 * 128),
+    a = LB.alpha;
+  x.save();
+  x.fillStyle = `rgba(156,146,130,${a})`; // the pale undercoat a chip shows
+  for (let i = 0, n = Math.round(LB.flecks * k); i < n; i++) {
+    const cx = rr() * w,
+      cy = rr() * h,
+      r = 0.6 + rr() * LB.fleckPx;
+    x.beginPath();
+    x.moveTo(cx + r, cy);
+    for (let j = 1; j < 6; j++) {
+      const t = (j / 6) * Math.PI * 2,
+        rj = r * (0.55 + rr() * 0.6);
+      x.lineTo(cx + Math.cos(t) * rj, cy + Math.sin(t) * rj);
+    }
+    x.closePath();
+    x.fill();
+  }
+  x.strokeStyle = `rgba(200,192,176,${a * 0.6})`; // fine scratches, lighter than the paint, mostly along the board
+  x.lineWidth = 1;
+  for (let i = 0, n = Math.round(LB.scratches * k); i < n; i++) {
+    const sx = rr() * w,
+      sy = rr() * h,
+      len = 6 + rr() * LB.scratchPx,
+      ang = (rr() - 0.5) * 0.7;
+    x.beginPath();
+    x.moveTo(sx, sy);
+    x.lineTo(sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
+    x.stroke();
+  }
+  x.fillStyle = `rgba(14,12,10,${a})`; // specks of dirt
+  for (let i = 0, n = Math.round(LB.specks * k); i < n; i++) x.fillRect(rr() * w, rr() * h, 1, 1);
+  for (let i = 0, n = Math.round(LB.blots * k); i < n; i++) {
+    const bx = rr() * w,
+      by = rr() * h,
+      br = 4 + rr() * LB.blotPx,
+      gb = x.createRadialGradient(bx, by, 0, bx, by, br);
+    gb.addColorStop(0, `rgba(20,16,12,${a * 0.5})`); // a soft stain, darkest at its heart
+    gb.addColorStop(1, 'rgba(20,16,12,0)');
+    x.fillStyle = gb;
+    x.fillRect(bx - br, by - br, br * 2, br * 2);
+  }
+  x.restore();
 }
 export function textTex(lines, o = {}) {
   // small painted notices and decals

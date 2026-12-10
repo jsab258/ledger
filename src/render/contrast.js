@@ -23,16 +23,16 @@ export const HC = {
   thingM: num('look.hc_thing_range_m'),
 };
 const LAYER = 7; // the three.js layer the edged things are drawn on for the mask, and on no other pass
-export const contrastMask = { rt: null, count: 0, on: false, why: null };
+export const contrastMask = { rt: null, count: 0, on: false };
 let blackMat = null,
   whiteMat = null;
-const tmpV = new THREE.Vector3();
+const tmpV = new THREE.Vector3(),
+  frankV = new THREE.Vector3();
 
 // The people and the usable things to edge this frame.
 function picked() {
   const out = [],
     t = G.tom;
-  contrastMask.why = { phase: G.story && G.story.phase, space: t && t.space, inCar: t && t.inCar, x: t && t.x, z: t && t.z, doors: mapTown.doors.size, nearest: null };
   if (!t || !G.story || G.story.phase !== 'play') return out;
   for (const P of G.named.concat(G.crowd)) {
     const c = S.chars[P.id];
@@ -41,15 +41,20 @@ function picked() {
     if (inView(P, T.shapeAtMetres * light)) out.push(c.mesh);
   }
   if (t.inCar || t.space !== 'street') return out;
-  // usable things on the street within reach: the map's doors (each a way in) and the firm's cab (its doors)
+  // usable things on the street within reach: the map's doors (each a way in) and the firm's cab (its doors),
+  // measured in the scene from where Frank is drawn (the map's town stands in its own frame, sync.js placeTom)
+  const fm = S.tom && S.tom.mesh && S.tom.mesh.visible ? S.tom.mesh : S.tomCoat && S.tomCoat.mesh;
+  if (!fm) return out;
+  fm.getWorldPosition(frankV);
   for (const m of mapTown.doors.values()) {
     m.getWorldPosition(tmpV);
-    const dd = hyp(tmpV.x, tmpV.z, t.x, t.z);
-    if (contrastMask.why.nearest === null || dd < contrastMask.why.nearest) contrastMask.why.nearest = dd;
-    if (dd <= HC.thingM) out.push(m);
+    if (hyp(tmpV.x, tmpV.z, frankV.x, frankV.z) <= HC.thingM) out.push(m);
   }
   const cab = S.cab && S.cab.g;
-  if (cab && cab.visible && hyp(cab.position.x, cab.position.z, t.x, t.z) <= HC.thingM) out.push(cab);
+  if (cab && cab.visible) {
+    cab.getWorldPosition(tmpV);
+    if (hyp(tmpV.x, tmpV.z, frankV.x, frankV.z) <= HC.thingM) out.push(cab);
+  }
   return out;
 }
 

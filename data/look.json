@@ -923,6 +923,176 @@
    "basis": "none",
    "chosen": false,
    "note": "High contrast: usable things (doors, the cab) are edged within this distance of Frank."
+  },
+  {
+   "key": "label.fleck_count",
+   "value": 90,
+   "unit": "per board",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "Flecks: chips of paint gone, showing the pale undercoat."
+  },
+  {
+   "key": "label.fleck_px_max",
+   "value": 3.5,
+   "unit": "px",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "Flecks: the largest chip's radius, beyond 0.6 px."
+  },
+  {
+   "key": "label.scratch_count",
+   "value": 12,
+   "unit": "per board",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "Scratches: fine light lines, mostly along the board."
+  },
+  {
+   "key": "label.scratch_px_max",
+   "value": 60,
+   "unit": "px",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "Scratches: the longest, beyond 6 px."
+  },
+  {
+   "key": "label.speck_count",
+   "value": 260,
+   "unit": "per board",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "Specks: single dots of dirt."
+  },
+  {
+   "key": "label.blot_count",
+   "value": 3,
+   "unit": "per board",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "Blots: soft dark stains."
+  },
+  {
+   "key": "label.blot_px_max",
+   "value": 26,
+   "unit": "px",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "Blots: the largest stain's radius, beyond 4 px."
+  },
+  {
+   "key": "label.wear_alpha",
+   "value": 0.55,
+   "unit": "opacity",
+   "group": "label",
+   "src": "builder's first value (C5, B-125): 5.12.5 labels, the note's method (flecks, scratches, specks and blots) with no counts given; per 1024 by 128 px of board, scaled by area",
+   "basis": "none",
+   "chosen": true,
+   "note": "How strongly the flecks, scratches, specks and blots show."
+  },
+  {
+   "key": "paint.chip_cluster_per_m",
+   "value": 0.9,
+   "unit": "per m",
+   "group": "paint",
+   "src": "builder's first value (C5, B-126): 5.12.5's shared paint layer, the note's damage model with no amounts given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: how often a cluster of chips comes, a metre."
+  },
+  {
+   "key": "paint.chip_per_m",
+   "value": 14,
+   "unit": "per m",
+   "group": "paint",
+   "src": "builder's first value (C5, B-126): 5.12.5's shared paint layer, the note's damage model with no amounts given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: the chips' own scale inside a cluster, a metre."
+  },
+  {
+   "key": "paint.chip_amount",
+   "value": 0.16,
+   "unit": "share",
+   "group": "paint",
+   "src": "builder's first value (C5, B-126): 5.12.5's shared paint layer, the note's damage model with no amounts given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: the share of a cluster's surface chipped through to the primer."
+  },
+  {
+   "key": "paint.oxide_halo",
+   "value": 0.07,
+   "unit": "share",
+   "group": "paint",
+   "src": "builder's first value (C5, B-126): 5.12.5's shared paint layer, the note's damage model with no amounts given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: the width of the oxide stain round each chip, on the same scale."
+  },
+  {
+   "key": "paint.rust_run_step_m",
+   "value": 0.034,
+   "unit": "m",
+   "group": "paint",
+   "src": "5.12.5, code note 2.7 (note value): rust runs that step down four times by 0.034",
+   "basis": "none",
+   "chosen": false,
+   "note": "Paint: a rust run steps down this far, four times, below a chip."
+  },
+  {
+   "key": "paint.primer_colour",
+   "value": "#7a5a50",
+   "unit": "colour",
+   "group": "paint",
+   "src": "5.12.5, code note 2.7 (note method: red-grey primer showing under chips); the colour is the builder's first value (B-126)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: the primer a chip shows."
+  },
+  {
+   "key": "paint.oxide_colour",
+   "value": "#5a3a24",
+   "unit": "colour",
+   "group": "paint",
+   "src": "builder's first value (C5, B-126): 5.12.5's shared paint layer, the note's damage model with no amounts given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: the oxide stain round a chip and the rust that runs from it."
+  },
+  {
+   "key": "paint.chalk",
+   "value": 0.1,
+   "unit": "share",
+   "group": "paint",
+   "src": "builder's first value (C5, B-126): 5.12.5's shared paint layer, the note's damage model with no amounts given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: chalking, the paint gone pale and flat in the weather."
+  },
+  {
+   "key": "paint.dirt",
+   "value": 0.1,
+   "unit": "share",
+   "group": "paint",
+   "src": "builder's first value (C5, B-126): 5.12.5's shared paint layer, the note's damage model with no amounts given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Paint: the dirt film with its wash streaks, darkening the paint."
   }
  ]
 }

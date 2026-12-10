@@ -36,7 +36,8 @@ try {
   res.whiteOff = await white('hc-off.png');
   await g.page.evaluate(() => { window.LEDGER.G.settings.highContrast = true; });
   res.whiteOn = await white('hc-on.png');
-  res.edged = await g.page.evaluate(() => [window.LEDGER.look().edged, window.LEDGER.look().edgedWhy]);
+  res.edged = await g.page.evaluate(() => window.LEDGER.look().edged);
+  if (!(res.edged > 0)) res.misses.push(`nothing edged at Mickey's door (${res.edged})`);
   res.promptStyle = await g.page.evaluate(() => {
     const d = document.createElement('div'); document.getElementById('prompt').appendChild(d);
     const s = getComputedStyle(d); const r = { bg: s.backgroundColor, border: s.borderTopWidth + ' ' + s.borderTopColor, bodyHc: document.body.classList.contains('hc') }; d.remove(); return r;
