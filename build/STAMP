@@ -1,8 +1,8 @@
 {
- "run": "c5cmp-20261210-1244-flash",
- "role": "build",
+ "run": "advisor-c5cmp-20261210-1430",
+ "role": "advisor",
  "step": "C5",
- "claimed": "2026-12-10T11:44:23+00:00",
- "refreshed": "2026-12-10T12:30:28+00:00",
- "state": "stopped"
+ "claimed": "2026-12-10T13:30:08+00:00",
+ "refreshed": "2026-12-10T13:30:08+00:00",
+ "state": "claimed"
 }
