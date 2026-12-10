@@ -1,8 +1,8 @@
 {
- "run": "advisor-rate-20261210-1138",
- "role": "advisor",
- "step": "rate",
- "claimed": "2026-12-10T10:38:22+00:00",
- "refreshed": "2026-12-10T10:38:26+00:00",
- "state": "stopped"
+ "run": "hb-20261210-1142-build",
+ "role": "build",
+ "step": "C5",
+ "claimed": "2026-12-10T10:43:44+00:00",
+ "refreshed": "2026-12-10T10:43:44+00:00",
+ "state": "claimed"
 }
