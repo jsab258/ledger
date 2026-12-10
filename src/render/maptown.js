@@ -1156,6 +1156,46 @@ export function buildMapTown(scene, offset, renderer) {
     add('#33383a', bbox(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
     put(root, [box(0.84, 0.84, 1.95, q.x, q.y, z + 0.1)], M.glass, 'kiosk glass ' + q.id);
   }
+  // C6 (5.12.1 Dry under awnings; data/map.json shelters, kind bus_shelter): the roofed shelter at a bus stop, a steel
+  // cantilever of the kit's own colours standing on the pavement as it falls: two posts and a half-glazed screen at the
+  // back of the pavement, a level roof out toward the kerb, a perch along the screen, and the stop's own post under the
+  // roof's front edge carrying the flag above it (the post is the one thing there a man walks round, as before). No end
+  // screens: the pavement is walked along under the roof, and nothing off a plot stops a walker. Its sheltered box is
+  // the roof's own plan, from the lowest made ground under it and its soft edge to the roof's underside (B-136).
+  function busShelter(q, sh, z) {
+    const r = drivable.filter((d) => (d.left && d.left.kind === 'pavement') || (d.right && d.right.kind === 'pavement')).sort((a, b) => distTo(a, q.x, q.y) - distTo(b, q.x, q.y))[0];
+    if (!r) return;
+    const t = toward(q.x, q.y, r.id), alongY = Math.abs(t[0]) >= Math.abs(t[1]), sgn = alongY ? Math.sign(t[0]) : Math.sign(t[1]);
+    const side = Math.max(r.left && r.left.width_m ? r.left.width_m : 0, r.right && r.right.width_m ? r.right.width_m : 0);
+    const back = r.carriageway_m / 2 + side - distTo(r, q.x, q.y); // from the stop's post to the back of the pavement
+    // u along the street, v toward the road, both from the stop's post
+    const at = (u, v) => (alongY ? [q.x + v * sgn, q.y + u] : [q.x + u, q.y + v * sgn]);
+    const size = (su, sv) => (alongY ? [sv, su] : [su, sv]);
+    const pc = (mk, su, sv, h, u, v, z0) => mk(...size(su, sv), h, ...at(u, v), z0);
+    const g = new THREE.Group();
+    g.name = sh.id;
+    root.add(g);
+    const H = K('shelter.height_m'), half = 1.65, vb = -(back - 0.22), v0 = -(back - 0.08), v1 = 0.22, edge = lookNum('look.wet_shelter_edge_m');
+    const zs = [-half - edge, half + edge].map((u) => surface(...at(u, 0))), zLow = Math.min(...zs), top = z + H;
+    const iron = paint('#2f3a33', 'paint_iron');
+    put(g, [pc(bbox, 2 * half, v1 - v0, 0.1, 0, (v0 + v1) / 2, top), pc(box, 2 * half + 0.04, 0.04, 0.16, 0, v1, top - 0.06)], iron, 'bus shelter roof');
+    const posts = [];
+    for (const u of [-half + 0.15, half - 0.15]) {
+      const zu = surface(...at(u, vb));
+      posts.push(pc(bbox, 0.1, 0.1, top - zu, u, vb, zu));
+    }
+    // the stop's own post, up through the roof's front to its flag
+    posts.push(cyl(0.04, 0.04, top + 0.75 - z, q.x, q.y, z, 8));
+    put(g, posts, M.iron, 'bus shelter posts');
+    const len = 2 * half - 0.3;
+    put(g, [pc(box, len, 0.05, z + 0.9 - zLow + 0.3, 0, vb, zLow - 0.3), pc(box, len, 0.05, 0.06, 0, vb, top - 0.06)], iron, 'bus shelter screen');
+    put(g, [pc(box, len, 0.02, top - 0.06 - (z + 0.9), 0, vb, z + 0.9)], M.glass, 'bus shelter glass');
+    // the perch: a narrow slatted seat on the screen, for the two who sit (crowd.json mp_bus_stop)
+    put(g, [pc(bbox, 1.8, 0.1, 0.04, 0, vb + 0.12, z + 0.5), pc(bbox, 1.8, 0.1, 0.04, 0, vb + 0.25, z + 0.5), pc(box, 0.05, 0.3, 0.05, -0.7, vb + 0.17, z + 0.45), pc(box, 0.05, 0.3, 0.05, 0.7, vb + 0.17, z + 0.45)], paint('#3f3526', 'paint_iron'), 'bus shelter perch');
+    put(g, [pc(box, 0.4, 0.04, 0.4, 0, 0, top + 0.32)], paint('#d9d2b8', 'paint_iron'), 'bus stop flag');
+    const [ax, ay] = at(-half, v0), [bx, by] = at(half, v1);
+    wetShelter({ id: sh.id, kind: sh.kind, min: [Math.min(ax, bx), Math.min(ay, by), zLow], max: [Math.max(ax, bx), Math.max(ay, by), top] });
+  }
   for (const q of MAP.street_furniture) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
@@ -1167,8 +1207,12 @@ export function buildMapTown(scene, offset, renderer) {
       add('#7f8684', cyl(0.24, 0.2, 0.7, q.x, q.y, z, 12));
       add('#6f7674', cyl(0.26, 0.26, 0.05, q.x, q.y, z + 0.7, 12));
     } else if (q.kind === 'bus_stop') {
-      add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
-      add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
+      const sh = (MAP.shelters || []).find((s) => s.kind === 'bus_shelter' && s.at === q.id);
+      if (sh) busShelter(q, sh, z);
+      else {
+        add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
+        add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
+      }
     } else if (q.kind === 'bench') {
       add('#3f3526', bbox(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
       add('#3f3526', bbox(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));
