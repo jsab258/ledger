@@ -136,6 +136,33 @@ def eta(st, rows_dir, now, window_h=48, line=85, reset_wd=0, reset_h=13):
             "at": now.isoformat(timespec="minutes")}
 
 
+WORDS = {"red": "tests written, building next", "building": "being built", "ready": "built, waiting for its check",
+         "verifying": "being checked", "oracle flagged": "a test is being ruled on", "attempt failed": "failed its check, building again",
+         "escalated": "on its last try"}
+
+
+def auto_text(st, tr):
+    """status, now and next written from STATE.json alone, so a session can refresh the page with no advisor."""
+    steps = st.get("steps", [])
+    green = [x for x in steps if x.get("status") == "green"]
+    prog = st.get("progress", [])
+    last = prog[-1] if prog else {}
+    title = {x.get("id"): x.get("title", "") for x in steps}
+    when = str(last.get("at", ""))[11:16]
+    tr["status"] = "Stage 1 build running. %d of %d steps green (%s of 100 shares). Latest: %s, %s, green at %s." % (
+        len(green), len(steps), tr.get("done"), last.get("step", "-"), title.get(last.get("step"), ""), when or "-")
+    cur = next((x for x in steps if x.get("status") in WORDS), None)
+    if cur:
+        ab = (cur.get("attempt_builder") or {}).get("builder")
+        tr["now"] = "%s, %s: %s%s (try %s, %s sessions so far)." % (cur["id"], cur.get("title", ""), WORDS[cur["status"]],
+                     (" on " + {"fable": "Fable", "opus": "Opus", "flash": "Flash"}.get(ab, ab)) if ab else "",
+                     cur.get("attempts") or 1, cur.get("slices") or 0)
+    after = [x for x in steps if x.get("status") not in ("green",) and x is not cur][:3]
+    if after:
+        tr["next"] = "Then " + ", ".join("%s %s" % (x["id"], x.get("title", "")) for x in after) + ". Your first test: the labs page after B9."
+    tr["updated"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).isoformat(timespec="minutes")
+
+
 def main(state_path, tracker_path):
     st = json.load(open(state_path, encoding="utf-8"))
     tr = json.load(open(tracker_path, encoding="utf-8"))
@@ -165,6 +192,8 @@ def main(state_path, tracker_path):
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
         tr["eta"] = eta(st, sys.argv[4], now)
     tr["done"] = round(sum(float(e.get("share") or 0) for e in st.get("progress", [])), 1)
+    if "--auto" in sys.argv:  # the build itself updates the page at each green (advisor, 10 Dec: he kept having to ask)
+        auto_text(st, tr)
     json.dump(tr, open(tracker_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("%d steps, %d done" % (len(out), sum(1 for x in out if x["state"] == "done")))
 
