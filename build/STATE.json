@@ -476,11 +476,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 60,
    "need": 7,
    "builder": "fable",
    "red_commit": "dfd13ed401aa972aaf8df76e840a019e51c19882",
@@ -492,6 +492,11 @@
     "note": "red on build 24b1aa03c480, both seeds, each on the missing wet() read. Calibrated on scratch copies with a planted wet(): O2 and O7 pass sound and fail each planted fault; O1 passes sound but for kerbstone (no material of its own in the head); O2 reads the head's asphalt dry 0.0208 and flags 0.1025 (wet 0.015 and 0.058 against 0.07 to 0.08 and 0.13 to 0.22); O5 passes on the head and is kept as a regression guard; O4's streak half did not separate on the head (0.02 to 0.10% inside against 2.2 to 2.4% outside) and O3's and O4's views are checked at the first verification against the game's own. Mended before the opening: a fresh-frame wait, the probe through the scene's transform, O7's minutes by the game's clock. Plan's O8 dropped (check 4 runs C5's oracles)",
     "owed": "LEDGER.wet() read and switch with views 'wetness' and 'sunlit' (README); LEDGER.scene the scene drawn",
     "carried": "tune.json near its cap (C6's rows in data/look.json, B-112); the harbour mist and distance fog to C7 (5.12.6 never fog)"
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "fable",
+    "why": "attempt fable (planned; PF 69.0 + one slice 3.7 < 95; reading 69% at 2026-12-10T14:14+01:00 + 0.00 Fable builder hours x f 2.8 (measured, the newest of 5 intervals))"
    }
   },
   {
@@ -2403,6 +2408,35 @@
    },
    "session_ms": "not reported",
    "note": "second role of the session after hb-20261210-1506-review (step 6); token figures are the whole session's"
+  },
+  {
+   "run": "hb-20261210-1557-build",
+   "role": "build",
+   "step": "C6",
+   "start": "2026-12-10T15:57:00+01:00",
+   "end": "2026-12-10T17:03:00+01:00",
+   "minutes": 66,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (planned; PF 69.0 + one slice 3.7 < 95; reading 69% at 2026-12-10T14:14+01:00 + 0.00 Fable builder hours x f 2.8 (measured, the newest of 5 intervals))",
+   "checkpoint": "74a6d5f4e",
+   "slice": 1,
+   "status": "oracle flagged",
+   "builder_tokens": 440681,
+   "builder_ms": 3629611,
+   "builder_tokens_split": {
+    "fresh_input": 244,
+    "cache_read": 35675582,
+    "cache_write": 438862,
+    "output": 223414
+   },
+   "session_tokens": {
+    "fresh_input": 63,
+    "cache_read": 2313190,
+    "cache_write": 65791,
+    "output": 10834
+   },
+   "note": "slice 1 oracle flagged (60 builder minutes): wet patch and wet rows on every lit material (src/render/wet.js, data/look.json), LEDGER.wet() read and switch with wetness and sunlit views, measured ground albedos, puddles and a clipped mirror, landing shelter box and dry mask, rain at 9,000 x density by rain level and none under cover, a switched bright spell with shadows, coat wetness; B-127 to B-135. C6 O1, O2, O3, O5, O7 pass both seeds; O6 judge owed; O4 red: no box for shelter_bus_qs (owed, the bus shelter is a pole alone) and flagged in part (B-135: control points over the harbour and behind panels, south camera over the harbour, streaks counted in the open). C5-O1 passes run alone; other regressions not rerun. Builder reports a refused uncommitted edit to its own decision line times, restored, listed under faults in HANDOFF.json. Ready-made start, preflight, read-only, hand-off and commit guards clean; slices_left now 3."
   }
  ],
  "reviews": [
@@ -2826,8 +2860,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T12:14+01:00",
-   "percent": 65
+   "at": "2026-12-10T14:14+01:00",
+   "percent": 69
   }
  },
  "flash": {
