@@ -8,6 +8,7 @@
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
+import { wetShelter } from './wet.js';
 import { lookNum } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
@@ -24,6 +25,7 @@ const K = (k) => num('kit.' + k);
 const COURSE_MM = lookNum('look.brick_course_mm');
 // 5.12.5 (rounded edges): the bevel, and the least size a piece must have every way to take it (data/look.json)
 const RELIEF = lookNum('look.brick_relief');
+const ALBEDO = lookNum('look.ground_dry_albedo'); // C6 (5.3.2): the dry reflectance of asphalt, flags and setts
 const BEVEL_M = lookNum('look.bevel_m'),
   BEVEL_MIN_M = BEVEL_M * lookNum('look.bevel_min_side_bevels');
 // A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
@@ -309,10 +311,23 @@ export function buildMapTown(scene, offset, renderer) {
   mapTown.root = root;
   // 5.12.5: every surface material carries its macro row and draws the grime its pieces are baked with
   const L = (o) => grimed(new THREE.MeshLambertMaterial(o));
-  const ground = (t, row, normal) => {
+  // C6 (5.12.1, 5.3.2): kind is the surface's wet kind (asphalt, paving, kerbstone); albedo, where given, is its dry
+  // reflectance from data/look.json: the tile's own mean (read back as drawn, linear) is brought to it by the
+  // material's colour, so the road and the flags stand at measured values and their wet rows darken from there
+  const ground = (t, row, normal, kind, albedo) => {
     const m = grimed(new THREE.MeshLambertMaterial({ map: t, normalMap: normal || null, side: THREE.DoubleSide }), row);
     if (normal) m.normalScale.set(RELIEF[1], RELIEF[1]);
     m.userData.ground = true;
+    if (kind) m.userData.wetKind = kind;
+    if (albedo && t.image) {
+      const c = canvas(64, 64), x = c.getContext('2d');
+      x.drawImage(t.image, 0, 0, 64, 64);
+      const d = x.getImageData(0, 0, 64, 64).data, lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+      let sum = 0;
+      for (let i = 0; i < d.length; i += 4) sum += 0.2126 * lin(d[i] / 255) + 0.7152 * lin(d[i + 1] / 255) + 0.0722 * lin(d[i + 2] / 255);
+      const mean = sum / (d.length / 4);
+      if (mean > 0) m.color.setScalar(albedo / mean);
+    }
     return m;
   };
   // plain(): one plain colour. paint(): the same with the shared paint layer of its material row (5.12.5): 'paint' for
@@ -339,9 +354,10 @@ export function buildMapTown(scene, offset, renderer) {
     brick: { soot: relief(brickTex('soot', COURSE_MM, RELIEF[0])), red: relief(brickTex('red', COURSE_MM, RELIEF[0])), yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0])) },
     stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
-    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
-    flags: ground(GT.flags.map, undefined, GT.flags.normalMap),
-    setts: ground(GT.setts.map, undefined, GT.setts.normalMap),
+    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap, 'asphalt', ALBEDO[0]),
+    flags: ground(GT.flags.map, undefined, GT.flags.normalMap, 'paving', ALBEDO[1]),
+    setts: ground(GT.setts.map, undefined, GT.setts.normalMap, 'paving', ALBEDO[2]),
+    kerb: ground(GT.flags.map, undefined, GT.flags.normalMap, 'kerbstone', ALBEDO[1]), // C6: the kerb's own material, so it carries its own wet row
     planks: ground(plainTex('planks')),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
@@ -358,6 +374,7 @@ export function buildMapTown(scene, offset, renderer) {
     wood: plain('#5a4630'),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
+  M.water.userData.wetKind = 'glass'; // 5.12.1: glass and water share a row
 
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
   const road = (id) => MAP.roads.find((r) => r.id === id);
@@ -472,7 +489,7 @@ export function buildMapTown(scene, offset, renderer) {
   const G = new THREE.Group();
   G.name = 'ground';
   root.add(G);
-  const lay = { asphalt: [], flags: [], setts: [] };
+  const lay = { asphalt: [], flags: [], setts: [], kerb: [] };
   MAP.roads.forEach((r, order) => {
     const sts = stations(r);
     if (!sts.length) return;
@@ -488,7 +505,7 @@ export function buildMapTown(scene, offset, renderer) {
       const kb = beveled(kerb) ? BEVEL_M : 0; // the kerb's top edge is cut back, and the pavement starts that much in
       const a = sgn > 0 ? half + kb : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half - kb;
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(...strip(sts, a, b, kerb + up, 2, cut));
-      if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut, kb, sgn));
+      if (kerb) lay.kerb.push(curtain(sts, sgn * half, up, kerb + up, cut, kb, sgn));
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }
     // the turn of a way at each inner point of its line
@@ -1009,6 +1026,11 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, posts, M.iron, 'shelter posts');
     put(g, panels, paint('#2f3a33', 'paint_iron'), 'shelter panels');
     put(g, panes, M.glass, 'shelter glass');
+    // C6 (5.12.1 Dry under awnings): the shelter's box, map frame, from its floor to the roof's underside. Its soft
+    // edge lies outside the roof's own edge, so everything under the roof, the shelter's own posts and panels
+    // among it, is dry (B-128)
+    const over = lookNum('look.wet_shelter_roof_over_m') + lookNum('look.wet_shelter_edge_m'), floor = surface(cx, cy);
+    wetShelter({ id: p.id, kind: 'shelter', min: [b.x0 - over, b.y0 - over, floor], max: [b.x1 + over, b.y1 + over, h] });
   }
   for (const p of plots) {
     if (p.building && p.use === 'shelter') shelter(p);

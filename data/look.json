@@ -4,8 +4,8 @@
  "clock": {
   "realSecondsPerGameHour": 120
  },
- "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112)",
- "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default. A material row may also carry paint: the shared paint layer's four amounts (chips, scratches, chalk, dirt); a row without it is not painted.",
+ "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112); C6 added 5.12.1's wet rows and the wet patch's numbers",
+ "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default. A material row may also carry paint: the shared paint layer's four amounts (chips, scratches, chalk, dirt); a row without it is not painted. C6: a material row's wet is 5.12.1's wet row (darkening, roughness multiplier when wet, wetness on vertical faces, rain beads), read by src/render/wet.js by the material's kind.",
  "numbers": [
   {
    "id": "look.bloom_levels",
@@ -346,6 +346,119 @@
    ],
    "unit": "",
    "src": "builder's first value (B-126: how steep a mortar joint's shoulder reads in the walling tile's normal map, and the strength of every tile's normal map in the map town, the road's, the flags' and the setts' among them)"
+  },
+  {
+   "id": "look.wet_shelter_share",
+   "value": 0.12,
+   "unit": "",
+   "src": "5.12.1 Dry under awnings (note value: inside the box the patch's wetness is multiplied by 0.12)"
+  },
+  {
+   "id": "look.wet_shelter_edge_m",
+   "value": 0.3,
+   "unit": "m",
+   "src": "5.12.1 Dry under awnings (the box's soft edge, chosen 13c)"
+  },
+  {
+   "id": "look.wet_shelter_roof_over_m",
+   "value": 0.15,
+   "unit": "m",
+   "src": "the kit's shelter roof as src/render/maptown.js builds it (0.3 m wider and deeper than its plot); read here for the sheltered box (B-128)"
+  },
+  {
+   "id": "look.wet_shelter_boxes",
+   "value": 8,
+   "unit": "",
+   "src": "builder's first value (B-128: how many of the nearest sheltered boxes the patch reads at once)"
+  },
+  {
+   "id": "look.wet_up_from_to",
+   "value": [
+    0.15,
+    0.85
+   ],
+   "unit": "",
+   "src": "5.12.1 (note values: faces turned up wet fully, smoothstep(0.15, 0.85, the normal's up part))"
+  },
+  {
+   "id": "look.wet_splash_band_m",
+   "value": 0.5,
+   "unit": "m",
+   "src": "5.12.1 (note value: walls take a splash band in their bottom 0.5 m)"
+  },
+  {
+   "id": "look.wet_saturation",
+   "value": 0.5,
+   "unit": "",
+   "src": "5.12.1 (note value: saturation rises by 1 + 0.5 x wet x darkening)"
+  },
+  {
+   "id": "look.wet_normal_flatten",
+   "value": 0.45,
+   "unit": "",
+   "src": "5.12.1 (note value: wet normals are flattened by up to 0.45 on faces turned up)"
+  },
+  {
+   "id": "look.wet_dampness_share",
+   "value": [
+    0.8,
+    0.2
+   ],
+   "unit": "",
+   "src": "5.12.3 (chosen 13c: local wetness = the wetness value x (0.8 + 0.2 x dampness))"
+  },
+  {
+   "id": "look.wet_puddle",
+   "value": [
+    1.25,
+    0.035,
+    0.01
+   ],
+   "unit": "",
+   "src": "hollow height scale and shoreline noise: builder's first values (B-129: water stands on about four tenths of the noise at puddle level 1 and only in the deepest hollows at 0.35); the ramp 0.035: 5.12.3 (note value)"
+  },
+  {
+   "id": "look.wet_ladder",
+   "value": [
+    0.5,
+    0.55
+   ],
+   "unit": "",
+   "src": "the soaked band's colour factor 0.5: 5.12.3 (note value); the film's share of the puddle's mirror between puddles: builder's first value (B-129)"
+  },
+  {
+   "id": "look.wet_carried_dries_per_game_minute",
+   "value": 0.1,
+   "unit": "",
+   "src": "5.12.1 (first value, chosen 7 Dec: people, clothes and cars dry 0.1 of wetness a game minute indoors)"
+  },
+  {
+   "id": "look.wet_outdoor_margin_m",
+   "value": 20,
+   "unit": "m",
+   "src": "builder's first value (B-127: a material is outdoor once a shown piece of it stands inside data/map.json's footprint, with this margin; the rooms are drawn far off the map)"
+  },
+  {
+   "id": "look.wet_scan_frames",
+   "value": 30,
+   "unit": "",
+   "src": "builder's first value (B-127: the scene is walked for new lit materials every so many drawn frames)"
+  },
+  {
+   "id": "look.mirror_clip_offset_m",
+   "value": 0.01,
+   "unit": "m",
+   "src": "5.12.3 (note value: oblique near-plane clipping, offset 0.01)"
+  },
+  {
+   "id": "look.ground_dry_albedo",
+   "value": [
+    0.104,
+    0.3,
+    0.25
+   ],
+   "unit": "",
+   "src": "5.3.2 prior research (measured reflectances: wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22) over light-weather.json wet_street_table's shares at wetness 1 (0.72, 0.57): dry asphalt 0.097 to 0.111 and dry flags 0.228 to 0.386; the middles 0.104 and 0.30, and setts 0.25: builder's first values inside those bands (B-130)"
   }
  ],
  "materials": [
@@ -357,7 +470,13 @@
     0.8,
     0.2
    ],
-   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount)"
+   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount); wet: 5.12.1 (note values: the default row; brick, render, slate, timber, cloth, chosen 13c)",
+   "wet": [
+    0.42,
+    0.38,
+    0.5,
+    0
+   ]
   },
   {
    "id": "asphalt",
@@ -367,7 +486,13 @@
     0.3,
     0.3
    ],
-   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile)"
+   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile); wet: 5.12.1 (note values: the asphalt row; its darkening and wet roughness are replaced in use by light-weather.json wet_street_table, LEDGER data wins)",
+   "wet": [
+    0.45,
+    0.3,
+    0.5,
+    0
+   ]
   },
   {
    "id": "paint",
@@ -383,7 +508,13 @@
     0.35,
     0.4
    ],
-   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124)"
+   "src": "5.12.5 (the shared paint layer on painted shopfronts, doors and trims; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124); wet: 5.12.1 (note values: the paint row)",
+   "wet": [
+    0.05,
+    0.62,
+    0.65,
+    0.7
+   ]
   },
   {
    "id": "paint_iron",
@@ -399,7 +530,77 @@
     0.2,
     0.5
    ],
-   "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront)"
+   "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront); wet: 5.12.1 (the paint row: painted street furniture takes it, chosen 13c)",
+   "wet": [
+    0.05,
+    0.62,
+    0.65,
+    0.7
+   ]
+  },
+  {
+   "id": "paving",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "src": "C6: paving flags and setts. macro: 5.12.5's default row (note values). wet: darkening and wet roughness from light-weather.json wet_street_table (LEDGER data wins, 5.12.1); vertical wetness and beads from the note's asphalt row",
+   "wet": [
+    0.43,
+    1,
+    0.5,
+    0
+   ]
+  },
+  {
+   "id": "kerbstone",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "src": "C6: kerbstone. macro: 5.12.5's default row (note values). wet: darkening and wet roughness from light-weather.json wet_street_table (LEDGER data wins, 5.12.1); vertical wetness 0.5 and beads 0 from the note's asphalt row, for kerb faces",
+   "wet": [
+    0.43,
+    1,
+    0.5,
+    0
+   ]
+  },
+  {
+   "id": "metal",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "src": "C6: bare metal street furniture. macro: 5.12.5's default row (note values). wet: 5.12.1 (note values: the metal row)",
+   "wet": [
+    0,
+    0.7,
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "id": "glass",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "src": "C6: glass and water. macro: 5.12.5's default row (note values; unused on glass). wet: 5.12.1 (note values: the glass and water row)",
+   "wet": [
+    0,
+    1,
+    0,
+    0
+   ]
   }
  ]
 }

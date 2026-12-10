@@ -21,6 +21,7 @@ import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from '
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
 import { lookStep, lookSwitch } from './render/look.js';
+import { wetSwitch, wetStep } from './render/wet.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown, mapTown } from './render/maptown.js';
@@ -480,6 +481,8 @@ async function boot() {
     const r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
     return o && o.motion ? { ...r, motion: fx.motion ? { on: true, drawn: fx.drawn, ...fx.motion } : { on: false, drawn: fx.drawn } } : r;
   };
+  // C6 (5.12.1): the wet read and its look switch (test/oracles/C6/README). Never game state, never saved.
+  hook.wet = (o) => wetSwitch(o, gfx().scene);
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.
@@ -1421,6 +1424,7 @@ function fixedStep() {
     // is of the place left; on the stepped clock, where frames rest, the picture is drawn now so the new place is
     // measured at once (on the real clock the frame after this step does it).
     const k0 = stopwatch();
+    wetStep(); // C6 (5.12.1): the coat wets and dries on the step clock
     if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
       syncActors(0, camera);
       frame(0, time, drawCostS > 0 ? drawCostS : undefined);

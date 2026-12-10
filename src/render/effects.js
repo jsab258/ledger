@@ -16,6 +16,7 @@ import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
 import { WATER } from '../map.js';
+import { wetFrame, wetView, wetDrawView, MIRROR_CLIP_M } from './wet.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -506,27 +507,51 @@ const mat4 = new THREE.Matrix4(),
   v3 = new THREE.Vector3(),
   bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
 let blankTex = null;
+// 5.12.3, the mirror: a camera mirrored below the road plane draws the street. It follows the camera the scene was
+// truly drawn through (a test's fixed view hands the renderer its own lens, B-122), and is itself handed over as a
+// plain camera with its matrices set, so that no one takes it for the world's view. Oblique near-plane clipping at
+// the road plane (offset look.mirror_clip_offset_m): nothing at or under the ground is in the mirror. Off with the
+// camera under 3 cm.
+const mirCam = new THREE.Camera(),
+  mirPlane = new THREE.Plane(),
+  mirUp = new THREE.Vector3(0, 1, 0),
+  mirAt = new THREE.Vector3(),
+  clipV = new THREE.Vector4(),
+  clipQ = new THREE.Vector4();
+mirCam.matrixAutoUpdate = false;
+mirCam.matrixWorldAutoUpdate = false;
 function renderReflection() {
-  if (!reflRT || fx.inside) {
+  const de = drawnCam.matrixWorld.elements,
+    wy = de[13];
+  if (!reflRT || fx.inside || !(wy > 0.03)) {
     U.uReflOn.value = 0;
     return;
   }
   U.uReflOn.value = 1;
-  camera.getWorldDirection(v3);
-  reflCam.position.set(camera.position.x, -camera.position.y, camera.position.z);
+  v3.set(-de[8], -de[9], -de[10]).normalize();
+  const lx = de[12] - OLD.x,
+    lz = de[14] - OLD.z;
+  reflCam.position.set(lx, -wy, lz);
   reflCam.up.set(0, -1, 0);
-  reflCam.lookAt(
-    camera.position.x + v3.x * 10,
-    -(camera.position.y + v3.y * 10),
-    camera.position.z + v3.z * 10,
-  );
-  reflCam.fov = camera.fov;
+  reflCam.lookAt(lx + v3.x * 10, -(wy + v3.y * 10), lz + v3.z * 10);
+  reflCam.fov = drawnCam.fov;
+  reflCam.aspect = drawnCam.aspect;
   reflCam.updateProjectionMatrix();
   reflCam.updateMatrixWorld();
-  U.uReflMat.value
-    .copy(bias)
-    .multiply(reflCam.projectionMatrix)
-    .multiply(mat4.copy(reflCam.matrixWorld).invert());
+  mirCam.matrixWorld.copy(reflCam.matrixWorld);
+  mirCam.matrixWorldInverse.copy(reflCam.matrixWorld).invert();
+  mirCam.projectionMatrix.copy(reflCam.projectionMatrix);
+  U.uReflMat.value.copy(bias).multiply(mirCam.projectionMatrix).multiply(mirCam.matrixWorldInverse);
+  mirPlane.setFromNormalAndCoplanarPoint(mirUp, mirAt.set(0, MIRROR_CLIP_M, 0)).applyMatrix4(mirCam.matrixWorldInverse);
+  clipV.set(mirPlane.normal.x, mirPlane.normal.y, mirPlane.normal.z, mirPlane.constant);
+  const pe = mirCam.projectionMatrix.elements;
+  clipQ.set((Math.sign(clipV.x) + pe[8]) / pe[0], (Math.sign(clipV.y) + pe[9]) / pe[5], -1, (1 + pe[10]) / pe[14]);
+  clipV.multiplyScalar(2 / clipV.dot(clipQ));
+  pe[2] = clipV.x;
+  pe[6] = clipV.y;
+  pe[10] = clipV.z + 1;
+  pe[14] = clipV.w;
+  mirCam.projectionMatrixInverse.copy(mirCam.projectionMatrix).invert();
   // the wet ground samples this target, so it must not be bound while the target is being drawn (no feedback loop)
   const keep = U.tRefl.value;
   U.tRefl.value = blankTex || (blankTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1));
@@ -536,7 +561,7 @@ function renderReflection() {
   const old = renderer.getRenderTarget();
   renderer.setRenderTarget(reflRT);
   renderer.clear();
-  renderer.render(scene, reflCam);
+  renderer.render(scene, mirCam);
   renderer.setRenderTarget(old);
   U.tRefl.value = keep;
   U.uReflOn.value = 1;
@@ -570,8 +595,10 @@ export function frame(dt, t, cost) {
     ins = fx.inside;
   const dusk = Math.exp(-Math.pow((h - 18.0) / 0.85, 2)) + Math.exp(-Math.pow((h - 7.0) / 0.8, 2)) * 0.8;
   U.uTime.value = t;
-  U.uWet.value = w.wet;
-  U.uRain.value = w.rain;
+  // C6 (5.12.1): the street's one wetness value, the puddle level and the rain level as the wet state has them now
+  const wetS = wetFrame(scene, drawnCam);
+  U.uWet.value = wetS.wetness;
+  U.uRain.value = wetS.rainLevel;
   U.uNight.value = n;
   U.uLampOn.value.set(s.on, s.on, s.late, s.early);
   U.uFerry.value.w = s.ferry ? 0 : 1;
@@ -627,9 +654,10 @@ export function frame(dt, t, cost) {
   sky.visible = !ins;
   water.visible = !ins;
   // rain
-  rain.visible = !ins && w.rain > 0.03;
-  rain.material.uniforms.uCam.value.copy(camera.position);
-  rain.material.uniforms.uAmt.value = w.rain;
+  rain.visible = !ins && wetS.rainLevel > 0.03; // C6: the streaks follow the wet state's rain level (the weather's own, or the look switch's)
+  // C6: the streaks' box wraps round the camera the scene was truly drawn through (a test's fixed view sees rain too)
+  rain.material.uniforms.uCam.value.setFromMatrixPosition(drawnCam.matrixWorld).sub(OLD);
+  rain.material.uniforms.uAmt.value = wetS.rainLevel;
   rain.material.uniforms.uDay.value = 1 - n * 0.85;
   // lamps strike pink, then burn orange
   for (const hh of town.halos) {
@@ -727,7 +755,9 @@ export function frame(dt, t, cost) {
   fu.uFade.value = fx.fade;
   gu.uFilter.value.set(...colourFilter());
   renderReflection();
-  composer.render(dt);
+  // the look switch's views (wetness, sunlit) are drawn straight to the screen, the post chain bypassed
+  if (wetView()) wetDrawView(renderer, scene, camera);
+  else composer.render(dt);
   // hold the frame rate by trading resolution
   const spent = cost === undefined ? dt : cost;
   acc += spent;

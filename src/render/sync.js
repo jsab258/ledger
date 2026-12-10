@@ -1,4 +1,5 @@
 // Puts the simulation on screen: one figure per person, Tom's two coats, the cabs, ground markers, speech bubbles.
+import { wetFrank } from './wet.js';
 import { THREE, OLD } from './core.js';
 import { buildChar, poseChar, holdProp, realiseChar } from './actors.js';
 import { buildCar, carLights, setCarEnv } from './cars.js';
@@ -276,6 +277,7 @@ export function syncActors(dt, camera) {
     other = coat ? S.tom : S.tomCoat;
   other.mesh.visible = false;
   tc.mesh.visible = t.space !== 'away' && (!t.inCar || !!tc.rigged);
+  wetFrank(tc.mesh); // C6 (5.12.1): his clothes carry his coat's wetness
   if (tc.mesh.visible && t.inCar) {
     // at the wheel of his cab
     const c = G.car,

@@ -20366,6 +20366,17 @@
          "type": "number",
          "minimum": 0
         }
+       },
+       "wet": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "x-made": "by the C6 builder 2026-12-10: 5.12.1's wet row (darkening, roughness multiplier when wet, wetness on vertical faces, rain beads)"
        }
       }
      }
