@@ -10,7 +10,7 @@ import { lightWord } from './light.js';
 import { toScreen } from './render/sync.js';
 import { groundY } from './map.js';
 import { num } from './game/data.js';
-import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, axRow, axDefaults } from './ax_options.js';
+import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, COLOUR_FILTER, axRow, axChoice, axDefaults } from './ax_options.js';
 import { narratePrompts } from './narrate.js';
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
 
@@ -759,7 +759,11 @@ export function settingsHTML() {
       `<input type="range" data-set="${k}" min="${a}" max="${b}" step="0.05" value="${s[k]}">`;
   const sizes = ['1280 x 720', '1600 x 900', '1920 x 1080', '1000 x 600'];
   return `<h1>Settings</h1><h2>Subtitles</h2><label>Subtitle size ${sel('subSize', ['Small', 'Standard', 'Large'])}</label><label>Subtitle box ${sel('subBox', ['No box', 'Half box', 'Full box'])}</label><label>Show who is speaking ${sel('subSpeaker', ['on', 'off'])}</label><label>Subtitles for street chatter ${chk('chatterSubs')}</label>
-  <h2>Picture</h2><label>Window size ${sel('layout', sizes)}</label><label>Graphics quality ${sel('quality', ['low', 'medium', 'high'])}</label><label>Brightness ${rng('bright', 0.7, 1.4)}</label><label>Hold the frame rate by lowering resolution ${chk('autoRes')}</label><label>Bloom on lamps and windows ${chk('bloom')}</label><label>Reduce motion (no camera shake) ${chk('reduceMotion')}</label>
+  <h2>Picture</h2><label>Window size ${sel('layout', sizes)}</label><label>Graphics quality ${sel('quality', ['low', 'medium', 'high'])}</label><label>Brightness ${rng('bright', 0.7, 1.4)}</label><label>Hold the frame rate by lowering resolution ${chk('autoRes')}</label><label>Bloom on lamps and windows ${chk('bloom')}</label><label>Reduce motion (no camera shake) ${chk('reduceMotion')}</label>${(() => {
+    // AX-11: the colour-blind filter, off to begin with (the row's words and values are ui-text.json's)
+    const r = axChoice(COLOUR_FILTER.id);
+    return `<label title="${esc(r.line)}">${esc(r.label)} ${sel(COLOUR_FILTER.key, r.values)}</label>`;
+  })()}
   <h2>Play</h2><label>Mouse sensitivity ${rng('sens', 0.3, 2.5)}</label><label>Invert vertical look ${chk('invertY')}</label><label>Touch controls ${chk('touch')}</label><label>Show key prompts ${chk('prompts')}</label><label>Show first hints ${chk('hints')}</label>
   <h2>Assists (each changes only its own thing)</h2><label>Seeing: outline the people he can see who are facing him ${chk('eyes')}</label><label>Slower fights ${chk('slowFights')}</label><label>Driving help ${chk('driveHelp')}</label><label>Longer walks for a witness ${chk('longWalks')}</label><label>Hints again ${chk('hintsAgain')}</label><label>Sound shown in words ${chk('soundShown')}</label>
   <h2>Live talk</h2><label>Let an AI voice what people say when he talks freely ${chk('liveTalk')}</label><p>The game always decides what happens. With this off, people answer in their written lines.</p>

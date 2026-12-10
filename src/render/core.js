@@ -1,5 +1,6 @@
 // Renderer plumbing: shared uniforms, the lamp-light patch every material gets, wet-ground reflections,
 // procedural textures drawn in code, and a geometry batcher.
+import { worldFont } from './faces.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BOUNDS } from '../map.js';
@@ -520,16 +521,8 @@ export function shopInsideTex() {
   }
   return tex(c, true);
 }
-const FONTS = {
-  cab: '700 %px Oswald, Impact, sans-serif',
-  slab: '400 %px "Alfa Slab One", Georgia, serif',
-  serif: '900 %px "Playfair Display", Georgia, serif',
-  round: '600 %px Fredoka, "Arial Rounded MT Bold", sans-serif',
-  script: '400 %px Yellowtail, "Brush Script MT", cursive',
-  type: '700 %px "Courier Prime", monospace',
-  plain: '700 %px Oswald, sans-serif',
-};
-export const font = (k, px) => (FONTS[k] || FONTS.serif).replace('%', px);
+// C5 (5.12.9 item 12): the world's lettering is drawn only in the listed period faces (faces.js)
+export const font = (k, px) => worldFont(k, px);
 // A painted fascia, hand lettered, weathered.
 export function signTex(text, sub, bg, fg, fontKey, w = 1024, h = 128, o = {}) {
   const c = canvas(w, h),

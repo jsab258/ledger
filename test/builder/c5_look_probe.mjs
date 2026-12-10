@@ -3,7 +3,9 @@
 // each writes the picture with eye adaptation on and at the pin alone, with the look's state. With --office it walks
 // the frozen S01 walk to Mickey's door, goes in by the use key, and writes the adaptation value every 30 steps for
 // 600 steps and the office's picture. Pictures go to OUT, a folder outside the repository; nothing is committed.
-//   node test/builder/c5_look_probe.mjs DIST OUT [--seed N] [--office]
+// With --filter N (1 to 3) the colour-blind filter's Nth choice is put into the settings straight through the page
+// (a builder's look at the picture only; the player sets it on the Settings page).
+//   node test/builder/c5_look_probe.mjs DIST OUT [--seed N] [--office] [--filter N]
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { openInPlay, openGame, standAt, PLACES, lookRead, lookSet, shot, WALK, REPO } from '../oracles/C5/c5lib.mjs';
@@ -23,6 +25,7 @@ const rows = [];
 if (!args.includes('--office')) {
   const g = await openInPlay(dist, seed, 'c5-probe');
   try {
+    if (argOf('--filter')) rows.push({ filter: await g.page.evaluate((n) => { const sel = window.LEDGER.G.settings; sel.colourFilter = ['off', 'red-green (red weak)', 'red-green (green weak)', 'blue-yellow'][n]; return sel.colourFilter; }, Number(argOf('--filter'))) });
     for (const s of PLACES.stands) {
       await standAt(g, s);
       await g.door.tick({ steps: 90 });
@@ -53,7 +56,12 @@ if (!args.includes('--office')) {
       if ((await lookRead(g.page)).indoor) flip = n;
     }
     rows.push({ at: 'flip', tick: flip, look: brief(await lookRead(g.page)) });
-    for (let n = 30; n <= 600; n += 30) {
+    for (let n = 1; n <= 90; n++) {
+      await g.door.tick({ steps: 1 });
+      const st = await lookRead(g.page);
+      if (n % 6 === 0) rows.push({ after: n, adaptation: +st.adaptation.toFixed(4), target: +st.adaptationTarget.toFixed(4), scene: +st.measuredSceneLuminance.toFixed(4) });
+    }
+    for (let n = 120; n <= 600; n += 30) {
       await g.door.tick({ steps: 30 });
       const st = await lookRead(g.page);
       rows.push({ after: n, adaptation: +st.adaptation.toFixed(4), target: +st.adaptationTarget.toFixed(4), scene: +st.measuredSceneLuminance.toFixed(4) });

@@ -1420,6 +1420,7 @@ function fixedStep() {
     // measured at once (on the real clock the frame after this step does it).
     const k0 = stopwatch();
     if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
+      syncActors(0, camera);
       frame(0, time, drawCostS > 0 ? drawCostS : undefined);
       TICKLOG.noteAfter('look', stopwatch() - k0, 1, G.t);
     }

@@ -17800,11 +17800,21 @@
    "status": "working"
   },
   {
-   "key": "look.scene_gain_inside_lift",
-   "value": 1.141,
+   "key": "look.room_light_share",
+   "value": 0.31,
    "unit": "",
    "group": "look",
-   "src": "builder's first value (B-103): the prototype's indoor exposure over its day's (1.05 over 0.92)",
+   "src": "builder's first value (B-104): the share of the prototype's room light kept in the pin's units, so a shop is dimmer than the grey street and the eye adjusts up (5.12.2 step 2)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.flip_frames_s",
+   "value": 1.5,
+   "unit": "s",
+   "group": "look",
+   "src": "builder's first value (B-105): on the stepped clock, how long after the camera changes space the picture is drawn for the look's measure",
    "basis": "none",
    "chosen": true,
    "status": "working"
@@ -17835,6 +17845,26 @@
    "src": "5.12.2 step 8 (note value: the day maps to 0.02; dusk and night keep the file's ratios)",
    "basis": "none",
    "chosen": false
+  },
+  {
+   "key": "look.colour_filter_shift",
+   "value": 0.7,
+   "unit": "",
+   "group": "look",
+   "src": "builder's first value (AX-11: three colour-blind filters; the share of the lost colour moved across)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_dead_band",
+   "value": 0.03,
+   "unit": "",
+   "group": "look",
+   "src": "builder's first value (B-105): a new measure within this share of the one held does not move eye adaptation's target",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
   }
  ]
 }

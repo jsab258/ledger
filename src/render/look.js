@@ -8,6 +8,7 @@ import LW_TEXT from '../../data/light-weather.json' with { type: 'text' };
 import { num } from '../game/data.js';
 import { G } from '../state.js';
 import { nightF } from '../seeing.js';
+import { COLOUR_FILTER, axChoice } from '../ax_options.js';
 
 const LW = JSON.parse(LW_TEXT);
 const CURVES = LW.elevation_keys.curves;
@@ -30,7 +31,8 @@ const KEY = num('look.adapt_key'),
   SMALL_HOURS_UNTIL_H = num('look.small_hours_until_h'),
   GAIN_DAY = num('look.scene_gain_day'),
   GAIN_NIGHT_LIFT = num('look.scene_gain_night_lift'),
-  GAIN_INSIDE_LIFT = num('look.scene_gain_inside_lift'),
+  FLIP_FRAMES_S = num('look.flip_frames_s'),
+  DEAD_BAND = num('look.adapt_dead_band'),
   STEP_S = 1 / num('tech.fixed_step_hz');
 export const LOOK = {
   agx: num('look.agx_share'),
@@ -43,6 +45,7 @@ export const LOOK = {
   grainDay: num('look.grain_day'),
   grainFps: GRADE.grain.fps,
   curve: GRADE.tone_curve.points_in_out,
+  roomLight: num('look.room_light_share'),
   rendererToneMapping: null, // the renderer's own word on its tone mapping, set by effects.js when it is made
 };
 
@@ -122,7 +125,7 @@ function gradeAt(state, elev) {
 
 // Eye adaptation (5.12.2 step 2). scene: the picture's centre-weighted log average of scene luminance, as last
 // measured on a drawn frame; value: the factor now applied; on: the look switch (off draws the pin alone).
-const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, wantFrame: false };
+const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, framesUntil: -1, fresh: false };
 const K_STEP = 1 - Math.exp(-STEP_S / TAU_S);
 const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
 
@@ -130,7 +133,7 @@ const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
 // lamps and windows are not yet on the data's curves (C7), so the share rises as the pin falls and their picture
 // stands until then.
 function sceneGain(pin, inside) {
-  return GAIN_DAY * (PIN_TOP / pin) * (inside ? GAIN_INSIDE_LIFT : mix(1, GAIN_NIGHT_LIFT, nightF()));
+  return GAIN_DAY * (PIN_TOP / pin) * (inside ? 1 : mix(1, GAIN_NIGHT_LIFT, nightF()));
 }
 // The look now, as plain data (the look read of the test hook; README of test/oracles/C5).
 export function lookNow() {
@@ -166,8 +169,9 @@ export function lookNow() {
   };
 }
 // One logic step of eye adaptation: toward (key / the exposed average) to its power, inside the clamp of where the
-// camera is, with the time constant on the step clock. True when the look asks for a drawn frame now (the camera's
-// space has just changed, so the last measure is of another place).
+// camera is, with the time constant on the step clock. True when the look asks for a drawn frame now: the camera's
+// space has just changed, so the last measure is of another place, and for a short while after it the new place is
+// measured as often as the look measures at all.
 export function lookStep() {
   A.steps++;
   const [lo, hi] = bounds();
@@ -177,9 +181,7 @@ export function lookStep() {
     A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside)), POWER), lo, hi);
   } else A.target = clamp(1, lo, hi);
   A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
-  const want = A.wantFrame;
-  A.wantFrame = false;
-  return want;
+  return A.steps <= A.framesUntil && lookWantsMeasure();
 }
 // The camera's space: a room or the street. Outdoors the clamp holds at once (never brighter than the pin).
 export function lookInside(inside) {
@@ -187,8 +189,9 @@ export function lookInside(inside) {
   A.inside = !!inside;
   const [lo, hi] = bounds();
   A.value = clamp(A.value, lo, hi);
-  A.wantFrame = true;
+  A.framesUntil = A.steps + FLIP_FRAMES_S / STEP_S;
   A.measuredAt = -1e9;
+  A.fresh = true;
 }
 // A drawn frame asks whether its picture should be measured (at most so many times a second of step time), and
 // hands the measure back: the cells' luminances, row by row.
@@ -206,7 +209,11 @@ export function lookMeasured(cells) {
       sum += w * Math.log(Math.max(cells[j * W + i], 1e-6));
       wsum += w;
     }
-  A.scene = Math.exp(sum / wsum);
+  // a measure within the dead band of the one held changes nothing, so the eye does not hunt with every sway of a
+  // figure; the first measure of a new place is always taken
+  const v = Math.exp(sum / wsum);
+  if (A.scene == null || A.fresh || Math.abs(v / A.scene - 1) > DEAD_BAND) A.scene = v;
+  A.fresh = false;
   A.measuredAt = A.steps;
 }
 // The look switch of the test hook: look() reads; look({ adaptation: false }) draws the pin alone from the next
@@ -214,6 +221,28 @@ export function lookMeasured(cells) {
 export function lookSwitch(o) {
   if (o && typeof o === 'object' && typeof o.adaptation === 'boolean') A.on = o.adaptation;
   return lookNow();
+}
+// AX-11: the colour-blind filters (red-green two ways, blue-yellow), offered though no cue relies on colour. Each
+// moves what its viewer cannot tell apart into what he can: the picture less the picture as he sees it (Machado,
+// Oliveira and Fernandes 2009, severity 1, linear RGB) is shifted across to the other channels by one share
+// (look.colour_filter_shift). Rows of a 3 by 3 matrix, row by row; the first choice (off) is no change.
+const SEEN_AS = [
+  null,
+  [0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998],
+  [0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.01182, 0.04294, 0.968881],
+  [1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.3039],
+];
+const FILTER_CHOICES = axChoice(COLOUR_FILTER.id).values;
+const mul3 = (a, b) => a.map((_, n) => [0, 1, 2].reduce((s, k) => s + a[Math.floor(n / 3) * 3 + k] * b[k * 3 + (n % 3)], 0));
+export function colourFilter() {
+  const I = [1, 0, 0, 0, 1, 0, 0, 0, 1],
+    n = FILTER_CHOICES.indexOf(G.settings[COLOUR_FILTER.key]),
+    seen = SEEN_AS[n];
+  if (!seen) return I;
+  const k = num('look.colour_filter_shift'),
+    lost = I.map((v, i) => v - seen[i]),
+    across = n === 3 ? [1, 0, k, 0, 1, k, 0, 0, 0] : [0, 0, 0, k, 1, 0, k, 0, 1];
+  return mul3(across, lost).map((v, i) => v + I[i]);
 }
 // The white balance as three gains in linear sRGB: light of the grade's temperature draws neutral (the camera's
 // white balance, as the shared grade's white temperature works), by the CIE daylight locus, luminance kept.

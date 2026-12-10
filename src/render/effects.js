@@ -8,7 +8,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
-import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance } from './look.js';
+import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter } from './look.js';
 import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
@@ -352,13 +352,14 @@ export function resize(rebuild) {
         uGrain: { value: 0 },
         uSeed: { value: 0 },
         uFade: { value: 1 },
+        uFilter: { value: new THREE.Matrix3() },
         uRes: { value: new THREE.Vector2(pw, ph) },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `#include <tonemapping_pars_fragment>
         uniform sampler2D tDiffuse; uniform float uExposure; uniform vec3 uWB; uniform vec3 uLift; uniform vec3 uInvGamma; uniform vec3 uGain; uniform float uContrast; uniform float uSat; uniform float uAgx; uniform float uAcesIn;
-        uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform float uGrain; uniform float uSeed; uniform float uFade; uniform vec2 uRes; varying vec2 vUv;
+        uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform float uGrain; uniform float uSeed; uniform float uFade; uniform vec2 uRes; uniform mat3 uFilter; varying vec2 vUv;
         const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
         float curve(float x){ float y = uCurveOut[4]; for (int i = 3; i >= 0; i--) { if (x <= uCurveIn[i + 1]) y = mix(uCurveOut[i], uCurveOut[i + 1], clamp((x - uCurveIn[i]) / (uCurveIn[i + 1] - uCurveIn[i]), 0.0, 1.0)); } return y; }
         vec3 enc(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0031308), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
@@ -369,6 +370,7 @@ export function resize(rebuild) {
           c = 0.18 * pow(c / 0.18, vec3(uContrast));                                       // contrast about mid grey
           c = max(mix(vec3(dot(c, LUMA)), c, uSat), 0.0);                                  // saturation
           c = mix(ACESFilmicToneMapping(c * uAcesIn), AgXToneMapping(c), uAgx);            // the tone map
+          c = clamp(uFilter * c, 0.0, 1.0);                                                // AX-11: the colour-blind filter, when asked for
           c = enc(c); c = vec3(curve(c.r), curve(c.g), curve(c.b));                        // to the display; the tone curve
           vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12));
           c *= 1.0 - uCorner * smoothstep(mix(0.13, 0.34, uLight), mix(0.70, 1.04, uLight), vd);   // the light cue: dark corners
@@ -400,7 +402,7 @@ export function setInside(room) {
   U.uInside.value = room ? 1 : 0;
   if (room) {
     roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
-    roomLight.intensity = 34;
+    roomLight.intensity = 34 * LOOK.roomLight; // the room's lamp in the pin's units (look.room_light_share; B-104)
     roomLight.color.set(
       room.k === 'chapel' ? '#ffe2b0' : room.k === 'fish' || room.k === 'laund' ? '#e8f0ff' : '#ffd9a0',
     );
@@ -507,7 +509,7 @@ export function frame(dt, t, cost) {
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = ins ? 0.3 : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
+  sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
   sun.position.set(
     camera.position.x - Math.cos(sa) * 80,
@@ -518,7 +520,7 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 : lerp(3.1, 0.62, n);
+  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n);
   if (ins) {
     hemi.color.set(0xd8cdb8);
     hemi.groundColor.set(0x4a4038);
@@ -618,6 +620,7 @@ export function frame(dt, t, cost) {
   gu.uGrain.value = L.grainAmount;
   gu.uSeed.value = L.grainFrame;
   gu.uFade.value = fx.fade;
+  gu.uFilter.value.set(...colourFilter());
   renderReflection();
   composer.render(dt);
   // hold the frame rate by trading resolution
