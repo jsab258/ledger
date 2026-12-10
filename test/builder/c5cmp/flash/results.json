@@ -1,0 +1,151 @@
+{
+ "arm": "flash",
+ "step": "C5",
+ "builder_model": "DeepSeek V4.1 Flash (deepseek-flash), by claude -p",
+ "session_model": "Claude Opus 5.5",
+ "start": "9cbb85149 (stage-1-build with C5's oracles, O5 as ruled in B-109)",
+ "head": "f6ec79702 (c5cmp-flash-wip/C5), build 5bc259bf09e6",
+ "status": "ready (ready to verify)",
+ "slices": 2,
+ "builder_minutes": 62.6,
+ "slices_detail": [
+  {
+   "run": "c5cmp-20261210-1144-flash",
+   "minutes": 41.0,
+   "tokens": {
+    "fresh_input": 192658,
+    "cache_read": 40035200,
+    "cache_write": 0,
+    "output": 113785
+   },
+   "dollars": 0.2173,
+   "window": "off-peak",
+   "status": "paused"
+  },
+  {
+   "run": "c5cmp-20261210-1244-flash",
+   "minutes": 21.6,
+   "tokens": {
+    "fresh_input": 183335,
+    "cache_read": 37948160,
+    "cache_write": 0,
+    "output": 98822
+   },
+   "dollars": 0.2006,
+   "window": "off-peak",
+   "status": "ready"
+  }
+ ],
+ "tokens_total": {
+  "fresh_input": 375993,
+  "cache_read": 77983360,
+  "cache_write": 0,
+  "output": 212607
+ },
+ "dollars_total": 0.4179,
+ "oracles": "node test/oracles/C5/run.mjs DIST, run twice; each run covers both seeds, 1990 and 20261207, on the stepped clock",
+ "runs": {
+  "run1": {
+   "C5-O1": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O2": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O3": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O4": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O5": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O6": {
+    "pass": false,
+    "misses": [
+     "judge owed: no verdicts record (C5_VERDICTS)"
+    ]
+   },
+   "C5-O7": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O8": {
+    "pass": false,
+    "misses": [
+     "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
+    ]
+   }
+  },
+  "run2": {
+   "C5-O1": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O2": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O3": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O4": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O5": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O6": {
+    "pass": false,
+    "misses": [
+     "judge owed: no verdicts record (C5_VERDICTS)"
+    ]
+   },
+   "C5-O7": {
+    "pass": true,
+    "misses": []
+   },
+   "C5-O8": {
+    "pass": false,
+    "misses": [
+     "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
+    ]
+   }
+  }
+ },
+ "judged_halves": "O6 and O8 fail in both runs only as judge owed (no verdicts record), as the oracles expect before verification; their machine halves pass. Not judged here: a separate blind judge does.",
+ "frames": {
+  "where": "build/diag/c5cmp/flash/ on branch c5cmp-flash-build (see note)",
+  "files": [
+   "o6-1990-01.jpg",
+   "o6-1990-02.jpg",
+   "o6-1990-03.jpg",
+   "o6-1990-04.jpg",
+   "o6-1990-05.jpg",
+   "o6-1990-06.jpg",
+   "o6-20261207-01.jpg",
+   "o6-20261207-02.jpg",
+   "o6-20261207-03.jpg",
+   "o6-20261207-04.jpg",
+   "o6-20261207-05.jpg",
+   "o6-20261207-06.jpg",
+   "street-to-shop-1990-02.jpg",
+   "street-to-shop-1990-03.jpg",
+   "street-to-shop-20261207-02.jpg",
+   "street-to-shop-20261207-03.jpg"
+  ],
+  "o6": "O6's keyframe capture (harness/keyframes.mjs), run 1, both seeds: 01 the ferry landing from the quay road, 02 Quay Street from the quay looking east, 03 Mickey's front and its rank, 04 the yard behind Mickey's, 05 inside Mickey's office looking back from the counter, 06 the game's own camera with control back; all fixed cameras except 06",
+  "street_to_shop": "O8's uncoloured frames 02 (at Mickey's door, the prompt to go in) and 03 (inside the office after the use key), run 1, both seeds",
+  "format": "JPEG, 1600 px wide from 1280 by 720 captures, each under 500 KB"
+ },
+ "note": "The job asks for the JPEG previews under test/builder/c5cmp/flash/, but commit_guard.sh refuses any image outside build/FINISH/ and build/diag/, and the guard is never bypassed; so this results file is here and the previews are committed under build/diag/c5cmp/flash/ on c5cmp-flash-build, which the guard allows."
+}
