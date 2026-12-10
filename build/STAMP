@@ -1,0 +1,8 @@
+{
+ "run": "c5cmp-20261210-1144-flash",
+ "role": "build",
+ "step": "C5",
+ "claimed": "2026-12-10T10:44:01+00:00",
+ "refreshed": "2026-12-10T10:44:01+00:00",
+ "state": "claimed"
+}
