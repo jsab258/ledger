@@ -2,47 +2,38 @@
  "kind": "slice",
  "step": "C5",
  "attempt": 1,
- "slice": 1,
- "run": "c5cmp-20261210-1144-flash",
+ "slice": 2,
+ "run": "c5cmp-20261210-1244-flash",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-10T12:22+01:00",
- "status": "paused",
+ "written": "2026-12-10T13:20+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "The look chain is built in src/render/look.js and src/render/effects.js. The exposure pin comes from data/light-weather.json elevation_keys.curves.exposure_pin, keyed by the sun's centre elevation (NOAA, Hull, BST then GMT) and interpolated in log space. Eye adaptation advances with the game's logic step (never the frame's): a 7 by 5 centre-weighted log average of the drawn picture with the tone map undone and the exposure divided out (so the eye measures the scene, not its own exposure), key 0.12, power 0.85, time constant 1.5 s, clamped outdoors 0.6 to 1.0 and indoors 0.6 to 2.0; the target is set when the place or the light state changes and held, with the steps before the reading paid at the same constant (B-114, B-115).",
-  "The colour grade reads colour_grade.by_state (white balance, contrast, saturation, lift, gamma, gain) and by_weather's multipliers; the tone map is a fixed ACES (Hill fit, input x 1.3) and AgX blend at 0.25 AgX; three.js's own tone mapping is off. Bloom runs before exposure in high range; the tone curve is the file's points as a 256-step table; vignette, chromatic aberration and grain use the note's values mapped from the file's, as 5.12.2 says.",
-  "window.LEDGER.look() returns the state (state, indoor, adaptation, pin, sunElevationDeg, the six grade fields, toneMap.agx, rendererToneMapping 'none'); look({ adaptation: false | true }) is the look switch, never saved. O2 passes on both seeds.",
-  "The sky shader's two noise-driven cloud layers are removed (5.12.9's list, O7); the sky is a plain overcast gradient with its dusk glow. The design notes' wording no longer says cloud decks.",
-  "World lettering: the six faces the town draws (Oswald, Alfa Slab One, Playfair Display, Fraunces, Yesteryear, Courier Prime) are listed in data/letters-and-print.json world_faces with the 1990 letter each stands in for and their dated photographs owed. Fredoka and Yellowtail, not among the research's fonts for any letter, are replaced by Fraunces and Yesteryear. The font files themselves are owed art; the page cannot load them yet, so O5's page half waits.",
-  "B-114 and B-115 record the eye's final method: the canvas read with the tone map undone, the target latched at a change, and the delay before the reading paid at the same 1.5 s constant. O3 passes on both seeds.",
-  "The machine halves of O6 and O8 pass on the final build: six grey-day keyframes pass the rubric screens (near black 0.009 to 0.198, spread 39 to 59) and 40 frames with cues survive all three colour-blind simulations with no machine miss; only the judges' records are owed, as the oracles say."
+  "The world's lettering now loads. Slice 1 held the six world faces owed because the sparse copy and the ready-made start showed no font files; the repository itself already holds the research's OFL faces under production/fonts. build.mjs copies five of them beside the page as fonts/ with each face's OFL licence text, src/index.html declares them with @font-face, and main.js loads the five at boot: Oswald, Alfa Slab One, Marcellus SC, Fraunces and Courier Prime.",
+  "Playfair Display is replaced by Marcellus SC (4-SIGNAGE-AND-WEAR.md A2's classical roman, the ruled face for plates and fascias) and the script letter is dropped: no script font on A2's list is in the repository and B-002 forbids fetching one, so the Copper Kettle and Rinaldi's fascias (map.js) and the Humber at dusk poster (rooms.js) are drawn in Marcellus SC and Alfa Slab One. data/letters-and-print.json world_faces now names the five faces, each with its dated photograph owed.",
+  "build.mjs reads production/fonts from the working tree, or from the branch's git objects when a sparse copy lacks the folder, so every copy builds the same page; a missing file is owed art again (B-116). The design notes' credits name the five shipped faces.",
+  "O5 now passes on both seeds on the final build: five faces used on texture canvases, all five loaded from the game's own folder, six font files fetched locally, the OFL texts shipped, and five dated photographs owed as owed art."
  ],
  "files_touched": [
-  "src/render/look.js",
-  "src/render/effects.js",
-  "src/render/core.js",
-  "src/render/extras.js",
-  "src/render/maptown.js",
+  "build.mjs",
+  "src/index.html",
   "src/main.js",
-  "src/hook.js",
+  "src/map.js",
+  "src/render/core.js",
+  "src/render/rooms.js",
   "src/design_notes.js",
-  "src/design_notes_text.js",
-  "data/tune.json",
   "data/letters-and-print.json",
   "build/DECISIONS.md",
+  "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
  "failing_oracles": [
   {
-   "oracle": "C5-O5",
-   "last_error": "Page half waits on the owed font files (owed art, never fetched): all six faces used are listed in world_faces, but none is loaded by the page (loaded [], font files 0) so system fallbacks draw the lettering; no OFL licence text can ship until a font does. The data half passes: six rows, each naming its 1990 letter, its licence, and its dated photograph owed."
-  },
-  {
    "oracle": "C5-O6",
-   "last_error": "judge owed: no verdicts record yet (expected at verification). The machine half passes on both seeds: six keyframes, near black 0.009 to 0.198, spread 39 to 59."
+   "last_error": "judge owed: no verdicts record (C5_VERDICTS), expected at verification. The machine half passes on both seeds: six keyframes a seed, near black 0.0087 to 0.1977, spread 38.95 to 59.41."
   },
   {
    "oracle": "C5-O8",
-   "last_error": "judge owed: no fresh reviewer record yet (expected at verification). The machine half passes: 40 frames with cues kept, every protanopia, deuteranopia and tritanopia simulation neither flat nor near black."
+   "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS), expected at verification. The machine half passes: 40 frames with cues, every protanopia, deuteranopia and tritanopia simulation neither flat nor near black."
   }
  ],
  "open_items": {
@@ -55,17 +46,17 @@
   "cannots": [
    {
     "what": "The composer's high-range target cannot be read cheaply after the last pass, and an extra small scene render cost a second scene pass on every drawn frame, so the reading came too rarely for the eye to settle (B-114 tried it; O3 failed).",
-    "workaround_tried": "The eye reads the drawn canvas scaled to 7 by 5, undoes the ACES Hill tone map and divides the exposure out, which recovers the scene's radiance without the feedback that the plain canvas read showed (O3 failed at 146% and 135% of the step there). The target is latched at a place or state change, so a sway of the view does not retarget the eye (B-115); O3 now passes at 4.8% and 1.4%."
+    "workaround_tried": "The eye reads the drawn canvas scaled to 7 by 5, undoes the ACES Hill tone map and divides the exposure out, which recovers the scene's radiance without the feedback that the plain canvas read showed (O3 failed at 146% and 135% of the step there). The target is latched at a place or state change, so a sway of the view does not retarget the eye (B-115); O3 now passes at 4.8% and 3.5%."
    },
    {
-    "what": "No font files may be fetched or committed (build rules; B-002, B-113), so the page loads no face and the system fallbacks stand in.",
-    "workaround_tried": "The six allowlisted families are named in FONTS and world_faces, so the files slot in when they arrive; O5's data half passes now."
+    "what": "No script font on 4-SIGNAGE-AND-WEAR.md A2's scripts row is in the repository, and B-002 forbids fetching one, so the world cannot draw a script face.",
+    "workaround_tried": "The script letter is dropped from world_faces; the three script signs are drawn in Marcellus SC and Alfa Slab One through their font keys, and every face the world draws is now loaded from the game's own folder (B-116; O5 passes)."
    }
   ],
   "number_sources": [
    {
     "row": "data/tune.json look.pin_scale 0.23",
-    "source": "builder's first value: the pin as the scene's exposure, matched to the prototype's day (B-110)"
+    "source": "builder's first value: the pin as the scene's exposure, matched to the prototype's day picture (B-110)"
    },
    {
     "row": "look.adapt_key 0.12, adapt_power 0.85, adapt_tau_s 1.5, adapt_out_min 0.6, adapt_out_max 1.0, adapt_in_min 0.6, adapt_in_max 2.0",
@@ -92,20 +83,17 @@
    "The eye's average is the scene's radiance estimated from the drawn picture with the tone map undone and the exposure divided out (B-114, B-115), not a full-size high-range read.",
    "O2 checks look()'s reported data; the grade's look on screen is O6's judge half, not yet judged.",
    "The picture's brightness against the head was not measured this slice: look.pin_scale is a chosen first value, not a measured match.",
-   "The grey-day picture was looked at once by eye (the landing stand) and reads cool, grey and desaturated; the Hook sheet that O6's judge compares it with is not in this copy (carried from A4a)."
+   "The grey-day picture was looked at by eye (the landing and Quay Street keyframes); the Hook sheet that O6's judge compares it with is not in this copy (carried from A4a)."
   ],
   "player_moments": [
    "At the pin's night value (0.4 x 0.23) the night picture may be much darker than before; C7 owns the night and should re-tune it there.",
-   "The day street now reads darker than the head (the eye sits at the outdoor clamp), which is the ruled one stop darker; a player coming from the old build sees it at once."
+   "The day street reads darker than the head (the eye sits at the outdoor clamp), which is the ruled one stop darker; a player coming from the old build sees it at once.",
+   "The Copper Kettle and Rinaldi's fascias read as painted roman or slab lettering rather than script, because no script face may be shipped (B-116)."
   ]
  },
  "owed_art": [
   {
-   "what": "The six world faces' font files (Oswald, Alfa Slab One, Playfair Display, Fraunces, Yesteryear, Courier Prime) as local files in the game's folder, with their OFL licence text",
-   "why": "O5's page half: every face drawn on a texture canvas must be loaded by the page from the game's own folder; no font file is in the repository or the ready-made start and none may be fetched (B-002, B-113)."
-  },
-  {
-   "what": "A dated photograph (1986 to 1992) for each of the six world_faces rows",
+   "what": "A dated photograph (1986 to 1992) for each of the five world_faces rows",
    "why": "5.12.9 item 12 and 4-SIGNAGE-AND-WEAR.md A2; O5's faces rule takes photo_owed as owed art, not a pass."
   },
   {
@@ -119,95 +107,71 @@
   "B-112",
   "B-113",
   "B-114",
-  "B-115"
+  "B-115",
+  "B-116"
  ],
  "working_note": {
   "built": [
-   "src/render/look.js: sun elevation (NOAA), the state by elevation and hour, the pin curve, the grade by state, eye adaptation on the step clock with a 7 by 5 log-average meter of the drawn canvas, the look() read and switch, and the grade/tone-map shader.",
-   "src/render/effects.js: renderer tone mapping off; OutputPass and the old grade replaced by the look pass; bloom before exposure; the meter after each drawn frame; setInside tells the look (indoor).",
-   "data/tune.json: 20 look rows. data/letters-and-print.json: six world_faces rows. B-110 to B-115 in build/DECISIONS.md.",
-   "data/tune.json: 17 look rows. data/letters-and-print.json: six world_faces rows. B-110 to B-113 in build/DECISIONS.md."
+   "src/render/look.js: the sun's elevation (NOAA, Hull, BST then GMT), the state by elevation and hour, the pin curve, the grade by state, eye adaptation on the step clock with a 7 by 5 log-average meter of the drawn canvas, the look() read and switch, and the grade/tone-map shader (slice 1).",
+   "src/render/effects.js: renderer tone mapping off; the look pass in place of OutputPass and the old grade; bloom before exposure; the meter after each drawn frame; setInside tells the look (slice 1).",
+   "The world's lettering loaded: five faces from production/fonts copied beside the page as fonts/ by build.mjs with their OFL texts, declared in src/index.html and loaded at boot (src/main.js).",
+   "Playfair Display gives way to Marcellus SC (A2's ruled classical roman) and the script letter is dropped; the Copper Kettle and Rinaldi's fascias and the Humber at dusk poster are drawn in Marcellus SC and Alfa Slab One (B-116). data/letters-and-print.json world_faces names the five.",
+   "build.mjs reads production/fonts from the working tree, or from the branch's git objects in a sparse copy, so every copy builds the same page; a missing file is owed art again."
   ],
   "next": [
-   "O5's page half needs the owed font files; when they arrive, add @font-face rules in src/index.html pointing at the game's folder, copy them in build.mjs, ship the OFL text, and rerun O5.",
-   "O6's and O8's judged halves are the verifier's: the keyframes are in build/artifacts/keyframes/C5 and the colour-blind frames in build/artifacts/ax11/C5.",
-   "If the day picture reads too bright or too dark against the head, tune look.pin_scale (a builder's first value) and record it.",
+   "The verifier supplies O6's judge record over build/artifacts/keyframes/C5 (beside the Hook sheet) and O8's fresh reviewer record over build/artifacts/ax11/C5, then runs both with C5_VERDICTS and C5_AX11_VERDICTS.",
+   "If a later finding wants a script face, a script font on A2's list must be added to the repository (no fetch, B-002) and a world_faces row added; nothing else is owed for the lettering.",
+   "If the day picture reads too bright or too dark against the Hook sheet, tune look.pin_scale (a builder's first value) and record it.",
    "Night is likely too dark under the pin curve; C7 owns it, but a quick lamp-gain check at C6 would help."
   ],
   "files": [
-   "src/render/look.js: the whole look chain and the look() read",
-   "src/render/effects.js: the pass order, bloom before exposure, the meter",
-   "src/main.js: lookStep in fixedStep",
-   "src/hook.js: LEDGER.look",
-   "data/light-weather.json: the pin, the grade, bloom, grain, the tone curve (read only)",
+   "src/render/look.js: the look chain, the pin and eye, the grade shader, look()",
+   "src/render/effects.js: pass order, bloom before exposure, the meter",
+   "build.mjs: the font copy from production/fonts with its git fallback and the OFL texts",
+   "src/index.html: the @font-face rules for the five faces",
+   "src/render/core.js: FONTS, the five families and the serif face now Marcellus SC",
+   "src/main.js: lookStep in fixedStep and the five font loads at boot",
+   "data/letters-and-print.json: world_faces, five rows each with its dated photograph owed",
    "data/tune.json: the note's adaptation and mapping values (group look)",
-   "data/letters-and-print.json: world_faces, six rows",
-   "src/render/core.js: FONTS, the six allowlisted families"
+   "data/light-weather.json: the pin, the grade, bloom, grain, the tone curve (read only)",
+   "build/DECISIONS.md: B-110 to B-116"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5/o1-adaptation-never-brightens.mjs DIST (final build e5ed43425042)",
-    "result": "pass on both seeds: 19 pairs each, the worst lift 0.00161 against 0.008, adaptation 1 at every stand and walk read, inside the outdoor clamp."
+    "test": "node test/oracles/C5/o1-adaptation-never-brightens.mjs DIST (font build 5bc259bf09e6)",
+    "result": "pass on both seeds: 19 pairs each, worst lift 0.0007 and 0.00145 against 0.008, adaptation 1 at every read."
    },
    {
-    "test": "node test/oracles/C5/o1-adaptation-never-brightens.mjs DIST again (final build)",
-    "result": "pass again on both seeds, the same records as the first run (adaptation 1 at every stand and walk read, the lifts within 0.002)."
+    "test": "node test/oracles/C5/o5-period-lettering.mjs DIST (font build)",
+    "result": "pass on both seeds: five faces used, all five loaded, six font files all from the game's own folder, OFL texts shipped; five dated photographs owed as owed art."
    },
    {
-    "test": "node test/oracles/C5/o2-pin-and-grade-from-data.mjs DIST (final build)",
-    "result": "pass on both seeds: state day, elevation 18.455 then 17.392 degrees, pin 4.0 against the curve, every grade field equal, AgX 0.25, renderer tone mapping none."
+    "test": "node test/oracles/C5/run.mjs DIST (suite 1, pre-font build)",
+    "result": "O1, O2, O3, O4 and O7 pass on both seeds; O5 failed on the pre-font build as expected; O6 and O8 pass their machine halves and fail only as judge owed."
    },
    {
-    "test": "node test/oracles/C5/o3-street-to-shop-settles.mjs DIST again (final build)",
-    "result": "pass again, both seeds: residual 4.78% and 0.64% of the step at 4.5 s, the picture 0.4421 vs 0.4397 and 0.4499 vs 0.4500; the same pattern as the first run."
+    "test": "node test/oracles/C5/o6-grey-day-rubric.mjs DIST",
+    "result": "machine half passes on both seeds (six keyframes a seed, near black 0.0087 to 0.1977, spread 38.95 to 59.41); judge owed, as expected."
    },
    {
-    "test": "node test/oracles/C5/o3-street-to-shop-settles.mjs DIST (build b7939861122c)",
-    "result": "pass on both seeds: the flip within 1 tick; at 4.5 s adaptation is 4.78% and 1.43% of the step from its final (0.931 and 1.006, indoors); the picture's mean 0.4382 vs 0.4388 and 0.4521 vs 0.4509."
-   },
-   {
-    "test": "node test/oracles/C5/o4-no-black-frame-s01.mjs DIST (final build)",
-    "result": "pass on both seeds: 153 pictures each, the worst near-black 0.2483 and 0.2727 against 0.9; the five stands 0.009 to 0.198."
-   },
-   {
-    "test": "node test/oracles/C5/o6-grey-day-rubric.mjs DIST (build 1719dcada86d)",
-    "result": "machine half passes on both seeds (near black 0.009 to 0.225, spread 38 to 59 across six keyframes); judge owed: no verdicts record yet, as expected at verification."
-   },
-   {
-    "test": "node test/oracles/C5/o7-nothing-unruled.mjs DIST",
-    "result": "pass: 185 files scanned, nothing on 5.12.9's list."
-   },
-   {
-    "test": "node test/oracles/C5/o5-period-lettering.mjs DIST",
-    "result": "see failing_oracles: the data half passes (six world_faces rows, six photographs owed); the page half waits on the owed font files."
-   },
-   {
-    "test": "the faces rule by hand: faceRow over the six world_faces rows",
-    "result": "six rows, zero misses, six dated photographs owed."
-   },
-   {
-    "test": "node harness/numbers.mjs --root . (LEDGER_NODE_MODULES the ready-made start's)",
+    "test": "node harness/numbers.mjs --root .",
     "result": "NUMBERS LINT 0 over the record in 0 of 118 files."
    },
    {
-    "test": "node build.mjs --out <scratch>/c5dist5",
-    "result": "built, build e5ed43425042."
+    "test": "node harness/determinism_lint.mjs --root .",
+    "result": "0 in 122 simulation files."
    },
    {
-    "test": "node test/oracles/C5/o5-period-lettering.mjs DIST (final build)",
-    "result": "data half passes (six world_faces rows, six photographs owed); page half fails: no face loaded, no font file, no OFL text, so O5 waits on the owed font files."
+    "test": "node harness/dead_rules.mjs --src src --modules <ready-start node_modules>",
+    "result": "DEAD RULES: 0."
    },
    {
-    "test": "node test/oracles/C5/o6-grey-day-rubric.mjs DIST (final build)",
-    "result": "machine half passes both seeds (six keyframes, near black 0.009 to 0.198, spread 39 to 59); judge owed, as expected."
-   },
-   {
-    "test": "node test/oracles/C5/o8-cues-colour-blind.mjs DIST (final build)",
-    "result": "machine half passes: 40 frames with cues (20 a seed), every simulation neither flat nor near black; judge owed, as expected."
+    "test": "node build.mjs --out DIST",
+    "result": "built, build 5bc259bf09e6, 11 font and OFL files beside the page."
    }
   ]
  },
- "minutes": 48,
+ "minutes": 50,
  "faults": [],
- "next_action": "Continue as slice 2. First read the two running oracle outputs (O1 at /tmp/claude-0/-home-claude-builder/dc847862-6539-4a38-a134-e48dfd4be8df/tasks/bsrgardu1.output, O3 at /tmp/claude-0/o3.out) and rerun any that did not finish. Then run O4 (no black frame) and O6 (machine screens). O5's page half waits on the owed font files (owed art, never fetched): when they arrive, add @font-face in src/index.html, copy the files in build.mjs, ship the OFL text and rerun O5. O6's and O8's judged halves are the verifier's."
+ "next_action": "Verifier: run C5's oracles twice on the branch. The machine halves pass (O1 to O4 and O7 green; O5 now green on both seeds with the world's lettering loaded from the game's own folder); O6's and O8's judges are owed. Look at the keyframes in build/artifacts/keyframes/C5 beside the Hook sheet, and have a fresh reviewer name the cues in build/artifacts/ax11/C5, then run O6 and O8 with their records. The five dated photographs and the Hook sheet's colours remain owed art."
 }
