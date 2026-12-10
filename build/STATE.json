@@ -417,11 +417,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "red",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 51,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -431,11 +431,6 @@
     "oracles": "test/oracles/C5/ (O1 to O8), run by node test/oracles/C5/run.mjs DIST [--only O1,O3]",
     "mark": "first, Fable: checked, capabilities the build has not made (no eye adaptation, no exposure pin or grade from light-weather.json, three.js ACES on, world lettering in unlisted faces the page never loads, a procedural cloud deck in the sky shader)",
     "note": "red on build 57f40ab2b0b3, both seeds: O1 to O3 no look() read; O5 no world_faces and seven faces unloaded; O6 no look() read and judge owed; O7 the sky shader's cloud deck (effects.js 113 and 114); O8 judge owed only (40 frames kept); O4 passes and is kept as a regression guard. Calibrated on scratch builds with a planted look(): O1 TOL mended 0.004 to 0.008 and a step added before each picture; O3 mended to 6% of the step from the street's value; planted good passes and planted faults fail on both seeds for O1, O2 and O3. Routes H and P by harness/perturb.mjs at check 3."
-   },
-   "attempt_builder": {
-    "attempt": 1,
-    "builder": "fable",
-    "why": "planned; PF 56.0 + one slice 4.1 < 95; reading 56% at 2026-12-10T04:14+01:00 + 0.00 Fable builder hours x f 3.1 (measured, the newest of 3 intervals)"
    }
   },
   {
