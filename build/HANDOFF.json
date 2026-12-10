@@ -2,31 +2,27 @@
  "kind": "slice",
  "step": "C5",
  "attempt": 1,
- "slice": 3,
- "run": "hb-20261210-1142-build",
+ "slice": 4,
+ "run": "hb-20261210-1254-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-10T12:44+01:00",
+ "written": "2026-12-10T13:55+01:00",
  "status": "paused",
  "what_changed": [
-  "Motion blur has its switch (5.12.2 Switches, AX-03): Settings, Picture, Motion blur, off to begin with, reached and turned by keys alone. Switched on, the camera's own move blurs the street: each pixel's place is rebuilt from the scene's depth and put through the last drawn frame's camera, with nine taps along a share of that line (the shutter: 1/190 s, at most half the frame's time), never longer than 0.018 of the screen. The sky is skipped and a cut draws one sharp frame. With the switch off the pass is not in the chain. New file src/render/motion.js; decision line B-120.",
-  "Edges catch light (5.12.5, rounded edges): a bevel of 0.02 m is cut on the map town's pieces that stand free (copings, roof slabs, posts, the phone box's frame, lamp arms and lanterns, benches, furniture in rooms, the quay's cope, sheds) and on the rims of cylinders (lamp columns, bins, bollards, the pillar box, piles). Thin pieces and pieces that meet their neighbours flush keep sharp edges. 6.5% more triangles at the game's start (185,628 to 197,708). Decision line B-121.",
-  "A fault mended in every picture taken from a fixed test view, the judged keyframes among them: the contact shadow rebuilt each pixel's place with the game's own camera lens while the scene was drawn through the harness's, so distances were read about twice too long and diagonal dark bands lay across the pavement. The pass now reads a copy of the camera the scene was truly drawn through. The player's own view always had the right lens. Decision line B-122.",
-  "Brick walls: the wall tile of 2.4 m now holds 28 courses of 85.7 mm (the part's 85 to 88 mm; it held 32 of 75 mm) and carries no dark runs. The runs were drawn into the tile and came round again every 2.4 m along and up every wall; the wall's staining is now the macro row's world-space noise alone. Decision line B-123.",
-  "The passes' own pictures (bloom's levels, the contact shadow's, the measure's) are disposed when the chain is rebuilt; they leaked at each change of quality (slice 2's note).",
-  "A builder's probe for the switch, test/builder/c5_motion_probe.mjs: it sets the row on the Settings page by keys alone, turns a fixed view between two drawn frames and reads the frames straight after the game draws them.",
-  "Not built yet, in 5.12.5's own list: the shared paint layer; the texture baker and its recipes (the tiles are still drawn on canvases); the label atlas; bevels on kerbs and sills (they are not boxes in this town); grime beyond the map town."
+  "Worn paint (5.12.5, the shared paint layer): painted timber (shopfront frames, trims, door leaves) and painted iron (railings, gutters, lamp columns, bins, bollards, the pillar box, the phone box's frame, the shelter) in the map town now show chips in clusters with the undercoat under them, an oxide halo round each chip, rust runs stepping down four times by 0.034 m, scratches between knee and hand height, chalking, a dirt film and the streaks rain washes through it. It is drawn in world space, so it never tiles, and fades before a pixel is wider than its detail. Each material row of data/look.json sets its own amounts (rows paint and paint_iron). Plain colours that are not paint (stone sills and copings, the piles, furniture, felt roofs) keep the default row. Decision line B-124.",
+  "The part's roughness formula (base + chalk x 0.26 + dirt x 0.3) is in the same patch for any material that has a roughness. The map town's painted materials have none (they are Lambert), so it shows first on B2's cars.",
+  "Kerbs catch light (5.12.5, rounded edges): the kerb's face stops 0.02 m short of the pavement and a sloped band joins them. Sills, lintels and door steps were flat panels standing off the wall with nothing behind them; they are now bevelled blocks with tops, undersides and ends. Decision line B-125.",
+  "The quay wall's stone tile no longer carries dark runs drawn into it (they came round every 2.4 m), as the brick tile stopped doing in slice 3.",
+  "The motion blur switch was tried on the low and medium presets (slice 3 ran the high preset only): no fault, no console error, and the pictures at rest, turned and from the player's own camera are sound on both.",
+  "Brick reads as brick close to (5.12.5, the baker's height and normal map, in part): the brick and stone tiles draw a height picture with their bricks and carry it as a normal map, so each brick has a lit top edge and a dark lower one and the joints sit back. The road, the flags and the setts take the normal maps their makers already drew, which the map town had never used. Decision line B-126. This is not the baker: the tiles are still drawn on canvases.",
+  "Not built, in 5.12.5's own list: the texture baker itself (tiles baked on the graphics card from shared noise recipes into colour, roughness and metalness, and height; its eleven recipes; size by preset) and the label atlas. Grime and paint cover the map town only: the old prototype town, cars and figures carry none."
  ],
  "files_touched": [
-  "src/render/motion.js",
-  "src/render/effects.js",
+  "src/render/grime.js",
   "src/render/look.js",
-  "src/render/core.js",
   "src/render/maptown.js",
-  "src/ax_options.js",
-  "src/ui.js",
-  "src/main.js",
+  "src/render/core.js",
   "data/look.json",
-  "test/builder/c5_motion_probe.mjs",
+  "data/schemas.json",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -34,15 +30,11 @@
  "failing_oracles": [
   {
    "oracle": "C5-O6",
-   "last_error": "judge owed: no verdicts record (C5_VERDICTS). On the final build the machine screens pass on all twelve keyframes (near black at most 0.147, luma spread at least 34). The keyframes made on slice 2's build carried false dark bands from the contact shadow (B-122): judge only frames made on this build or later."
+   "last_error": "judge owed: no verdicts record (C5_VERDICTS). On the final build 24b1aa03c480 the machine screens pass on all twelve keyframes (near black 0.0075 to 0.1546, luma spread 33.6 to 52.4). The keyframes must be made on this build before they are judged: earlier builds lack the worn paint, the kerb and sill bevels and the relief, and slice 2's carried false dark bands (B-122)."
   },
   {
    "oracle": "C5-O8",
    "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS). 40 frames with cues were made on the final build and pass the machine screens."
-  },
-  {
-   "oracle": "A1-O2",
-   "last_error": "one run in three on the final build failed: seed 20261207 had one town step of 3.3 ms against 2 (logic 99.9th percentile 1.6 ms against 4); seed 1990 passed in that run. That run came straight after A5 in a chain of runs. The two runs after it, each by itself, passed at both seeds (town worst 0.7 to 0.9 ms; logic 1.7 to 2.0 ms). Nothing in this slice touches the logic step or the town."
   }
  ],
  "open_items": {
@@ -56,7 +48,9 @@
    "A player who stands in a doorway half in and half out gets the room's range or the street's by the camera's space alone; a view through a shop window from the street is not designed as its own case.",
    "The Settings row for soft focus (AX-03, a row of ui-text.json) is not on the page: depth of field is off in the browser, so there is nothing for it to switch.",
    "A player who turns motion blur on will expect passing cars and people to blur as well: the part blurs by the camera's move alone, and the row's line says only \"Blur when things move fast\". Frank and his own car, which move with the camera, are blurred as if they stood still in the street; nothing is designed to leave them sharp.",
-   "Motion blur has no strength setting, only on and off."
+   "Motion blur has no strength setting, only on and off.",
+   "A player who scrapes a car along railings or kicks a bin will expect a new mark where he did it: the paint layer's wear is fixed by place, and 5.3.2's damage kept until mended has no way into it yet.",
+   "A player who sees a shop repainted or a door replaced in the story will expect its chips and runs to be gone: a material row's amounts cannot change for one building."
   ],
   "cannots": [
    {
@@ -94,6 +88,18 @@
    {
     "what": "A test's fixed view cannot be told from the game's own camera by the passes: the harness swaps the camera inside the renderer's draw call.",
     "workaround_tried": "The scene notes the camera it is truly drawn through as it is drawn (scene.onBeforeRender), and the contact shadow and the blur read that copy (B-122)."
+   },
+   {
+    "what": "The paint layer's roughness formula cannot show on the map town's painted pieces: their materials are Lambert, which has no roughness.",
+    "workaround_tried": "The formula is in the patch at the roughness step of any Standard material that takes a paint row (B-124), so it is built and waits for B2's cars. It was not seen running: no painted Standard material exists yet."
+   },
+   {
+    "what": "The paint layer's noise cannot ride on a piece that moves: it is read in world space, so the wear would slide across a moving car or a swinging door.",
+    "workaround_tried": "Every painted piece in the map town stands still (door leaves are fixed planes), so nothing slides now. B2's cars must hand the layer the piece's own space: one varying in src/render/grime.js (vGp) is the place."
+   },
+   {
+    "what": "The texture baker and the label atlas of 5.12.5 could not be built in the attempt's four slices.",
+    "workaround_tried": "Slices 3 and 4 mended what the drawn tiles showed worst: the brick tile's course height and its repeating runs (B-123), the stone tile's runs (B-124), and relief on brick, stone and the ground tiles from their own height pictures (B-126). Signs keep their separate canvas textures; only signTex distresses them. Both are named first in the working note's next list."
    }
   ],
   "number_sources": [
@@ -162,7 +168,31 @@
     "source": "builder's first values in src/render/ and test/builder/ (which the numbers lint does not read)"
    },
    {
-    "row": "data/tune.json unchanged at its cap; data/look.json now 36 number rows and 2 material rows",
+    "row": "look.paint_run_step_m 0.034; look.paint_run_steps 4; look.paint_rough_chalk 0.26; look.paint_rough_dirt 0.3",
+    "source": "5.12.5 (note values)"
+   },
+   {
+    "row": "look.paint_chip 0.9, 24, 0.24, 0.07; look.paint_under_rgb 0.2, 0.17, 0.14; look.paint_oxide_rgb 0.13, 0.055, 0.025; look.paint_scratch 2.5, 90; look.paint_streak 22, 0.6, 0.6; look.paint_tone 0.5, 0.06, 0.45",
+    "source": "builder's first values (B-124), set by eye close to Mickey's front, a lamp column and the pillar box"
+   },
+   {
+    "row": "materials paint: macro 0.14, 0.1, 0.8, 0.2, paint 0.6, 0.4, 0.35, 0.4; materials paint_iron: macro the same, paint 1.0, 0.3, 0.2, 0.5",
+    "source": "macro: 5.12.5's default row (note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124)"
+   },
+   {
+    "row": "numbers written in presentation code this slice, not rows: the paint layer's thresholds and edges (where a cluster begins, a chip's edge, the scratch's band of 0.15 to 1.4 m, the fade by pixel size), its noise offsets, and the block's depth into the wall (three bevels, from look.bevel_min_side_bevels)",
+    "source": "builder's first values in src/render/ (which the numbers lint does not read)"
+   },
+   {
+    "row": "look.brick_relief 3, 0.7",
+    "source": "builder's first values (B-126): the joint's gain in the walling tile's normal map and the strength of every tile's normal map in the map town, set by eye close to a house wall on Quay Street"
+   },
+   {
+    "row": "numbers that stand in presentation code from before this slice and are now used by the map town: the ground tiles' own normal map gains (asphalt 1.2, flags 1.5, setts 2.4, core.js groundTex)",
+    "source": "the prototype's values in src/render/core.js, as they stood"
+   },
+   {
+    "row": "data/tune.json unchanged at its cap; data/look.json now 47 number rows and 4 material rows (default, asphalt, paint, paint_iron)",
     "source": "measured; new look rows go into data/look.json (B-112)"
    }
   ],
@@ -175,7 +205,12 @@
    "The motion blur was judged by a measure of edge sharpness and by the pass's own state, on the high preset alone and at the stepped clock's long frame gap. Nobody watched it move, and the low and medium presets were not run with it on.",
    "The bevels were looked at in the stand pictures, three close views (the phone box at the landing, the pavement at Mickey's front, the yard wall from the street) and Mickey's office; most bevelled pieces were not looked at one by one, and none at dusk or night.",
    "The contact shadow's mend was seen in one before and after pair (the pavement at Mickey's front from a fixed view); its share (1.4) was not looked at again on the player's own camera.",
-   "The brick tile's change was looked at in two close views and the street stands by day in drizzle only."
+   "The brick tile's change was looked at in two close views and the street stands by day in drizzle only.",
+   "The paint layer was looked at in seven close pictures by day in drizzle (Mickey's front twice, a lamp column's foot, the pillar box twice, a boarded shopfront, the landing's rails) and in the stand picture of Mickey's front, in the software renderer at 1280 by 720. Doors, gutters, bins, bollards, the shelter and the phone box were not looked at one by one, and nothing at dusk or night.",
+   "The kerb's bevel and the blocks were seen in three pictures (the kerb by the pillar box, Mickey's upper windows from below, the stand at Mickey's front). No house door step was looked at close.",
+   "The low and medium presets were set through the Settings page's own change event from a one-off script, not by keys, and the blur on them was judged by the pass's state and three pictures each, not by the probe's measure.",
+   "The contact shadow's share (1.4) was not looked at again on the player's own camera, and no bright spell was looked at: carried from slice 3.",
+   "The relief was looked at in two pictures by day in drizzle (close to a house wall on Quay Street, and the stand at Mickey's front). The quay wall's stone, the setts and the road were not looked at close with it, and nothing at dusk, at night or wet."
   ],
   "player_moments": [
    "The sky is one flat grey with nothing in it: over the landing it fills a third of the frame and reads empty (the sky photograph is owed art).",
@@ -183,8 +218,10 @@
    "In Mickey's office the counter's front and Frank's back are near black (near-black share 0.28) while the walls are bright: the room still reads harsh rather than dim.",
    "At night the map's town is near black between its few lights (near-black 0.79 to 0.96 at the stands, the yard wholly dark), as before this step: a player there is lost. C7's.",
    "For the first four seconds inside a shop the picture is a third dimmer than it will be; a player who turns straight to the counter reads the prompt on a dark picture.",
-   "Brick walls no longer show the same dark runs every tile, but each brick is still a flat block of one colour in one bond, with no relief: close to a wall it reads as drawn, not as brick. The baker's brick recipe is not built.",
-   "With motion blur switched on, a player running or driving sees Frank and his own car smeared a little with the street, since only the camera's move is known to the blur."
+   "Brick walls now show joints set back and a lit edge on each brick, but every wall is still one bond drawn in one tile of flat colours, with no chipped or spalled brick: close to, it reads as new brickwork under dirt. The baker's brick recipe and the dated photographs are still owed.",
+   "With motion blur switched on, a player running or driving sees Frank and his own car smeared a little with the street, since only the camera's move is known to the blur.",
+   "A house's door step is now a block 0.2 m deep and 0.1 m high where it was a floating panel: Frank's feet pass through it on the way in, as they passed through the panel.",
+   "Close to a dark shopfront the chips read as pale flecks: on the first amounts they drew pale dashes up the whole pier and were cut back, but nobody has judged the cut amounts against a photograph of a 1990 shopfront."
   ]
  },
  "owed_art": [
@@ -226,52 +263,50 @@
   }
  ],
  "decision_lines": [
-  "B-120",
-  "B-121",
-  "B-122",
-  "B-123"
+  "B-124",
+  "B-125",
+  "B-126"
  ],
- "minutes": 60,
+ "minutes": 61,
  "faults": [],
- "next_action": "The builder's next slice (the attempt's fourth and last), on stage-1-wip/C5 at build b1fcbc029485 (commit: C5 slice 3 hand-off): the rest of 5.12.5 in the order of the working note's next list (the shared paint layer; the texture baker's recipes beyond the mended brick tile; the label atlas; bevels on kerbs and sills; grime beyond the map town), rerunning the C5 oracles after each, C5-O3 first. Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges. If the attempt's hours send the step to the verifier as it stands, the verifier should know: 5.12.5's shared paint layer, its texture baker (the tiles are still drawn) and its label atlas are not built, and kerbs and sills have no bevel; the motion blur switch was run on the high preset only; pictures from fixed views made on slice 2's build carried false dark bands from the contact shadow (B-122), so C5-O6's and O8's frames should be made again on this build before they are judged; and A1's tick budget failed once in three runs on this build (one town step of 3.3 ms on seed 20261207) and passed twice by itself, so it should be run by itself. A6's oracles were not run this slice (they take over ten minutes); the builder's own A6 check of the Settings page and reading aloud passes.",
+ "next_action": "The attempt's four slices are used, so the step goes to the verifier as it stands, on stage-1-wip/C5 at build 24b1aa03c480 (commit: C5 slice 4 hand-off). Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges, on frames made on this build. The verifier should know what is not built in 5.12.5: the texture baker itself (the tiles are still drawn on canvases; brick, stone and the ground tiles now carry normal maps from their own height pictures, B-126, which is not the baker) and the label atlas (signs are separate textures). Grime and worn paint cover the map town only. That is why this hand-off says paused and not ready. Three decision lines to audit: B-124 (the paint layer and which surfaces are painted), B-125 (kerbs, sills, lintels and steps), B-126 (relief). A1's tick budget passes on this build when run by itself with nothing else running (logic 2.8 and 2.3 ms against 4, the town's step at worst 1.1 and 1.2 ms against 2); one run on the build before, with the builder's own commands running beside it, failed on one town step of 5.2 ms at seed 20261207, as one in three did in slice 3: run it by itself on a quiet machine. PENDING If a builder takes this up again: the working note's next list, the baker first.",
  "working_note": {
   "built": [
-   "Final build b1fcbc029485. Chain in src/render/effects.js resize(): RenderPass, DepthNote (only with the blur on), MeasurePass, ContactShadow (contact.js, when fx.Q.contact), MotionBlur (motion.js, when G.settings.motionBlur), BloomChain, the look pass (grade), the final pass (finish). The target carries a DepthTexture when either needs it. frame() sets every pass's uniforms from lookNow().",
-   "drawnCam (effects.js): a copy of the camera the scene was truly drawn through, taken in scene.onBeforeRender (the mirror's drawing left out). ContactShadow and MotionBlur read it, never the game's own camera: a test's fixed view (window.__ledgerReads.view) swaps the camera inside renderer.render for its own lens (near 0.1, far 2,000, 50 degrees). B-122.",
-   "motion.js: MotionBlur draws into its own target and copies back into the read buffer (needsSwap false), so the scene's depth is never sampled while its own buffer is drawn into. DepthNote hands on the depthTexture of the buffer RenderPass drew into. frame() rebuilds the chain when switch and chain disagree; setInside() calls cut(). look({ motion: true }) adds motion: { on, drawn, shutter, cut }.",
-   "Settings: ax_options.js MOTION_BLUR (key motionBlur, row ax.motion_blur of ui-text.json), its default in axDefaults(); ui.js settingsHTML draws the row in Picture after the colour-blind filter. The probe reaches it by Escape, the arrows to Settings, Enter, the arrows to the row, Space.",
-   "Bevels: core.js bevelBoxG(w, h, d, b) (44 triangles; userData.uvAxis gives wallBox its uv in metres), bevelCylG(rTop, rBottom, h, seg, b), wallBox(..., tile, bevel). maptown.js: bbox() is the bevelled box for pieces that stand free (17 call sites), box() stays sharp (walls built of lengths), tbox(..., tile, true) bevels (the cope, the shed), cyl() bevels any cylinder three bevels across.",
-   "Brick: core.js brickTex(kind, courseMm): with courseMm the 2.4 m tile (WALL_TILE_M) holds round(2400 / courseMm) courses and no dark runs; maptown.js passes look.brick_course_mm (86, so 28 courses). The old prototype town (town.js) calls it without and keeps its tile. brickTex('stone') still draws 30 runs a tile.",
-   "src/render/look.js: lookNum(id) and lookMacro(name) read data/look.json; LOOK holds the rows of every pass (bloom, split, fringe, fxaa, sharpen, contact, motion); lookNow() adds bloomMix and splitShadow.",
-   "src/render/grime.js: grimeBake(geo, standing) bakes each piece before it is merged (put() in maptown.js); grimed(mat, rowName) patches a Lambert or Standard material with its macro row; surfacesWithout() is the S line's list and test/builder/c5_grime_list.mjs DIST prints it (623 pieces, none without).",
-   "data/look.json: numbers (look.bloom_*, split_*, fxaa_*, sharpen*, grime_*, contact_*, motion_blur_*, bevel_*, brick_course_mm) and materials (default, asphalt); its schema is in data/schemas.json. data/tune.json is at its cap: add nothing. After adding or removing a data file run python3 test/builder/a3_spine_index.py.",
-   "build.mjs ships the fonts and is outside the sparse set (to commit it: git update-index --no-skip-worktree build.mjs, git add --sparse build.mjs). Lints need LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules; harness/dead_rules.mjs --src src --modules that path. The test server dies on any missing file.",
-   "Browser scripts run from the builder's folder with LEDGER_NODE_MODULES set. The page composites blank frames between ticks: read a picture as c5lib's shot() does (again when blank) or straight after the game's own frame call (c5_motion_probe.mjs turnRead). A black picture from a one-off script is most often that, not the game."
+   "Final build 24b1aa03c480. Chain in src/render/effects.js resize(): RenderPass, DepthNote (only with the blur on), MeasurePass, ContactShadow (contact.js, when fx.Q.contact), MotionBlur (motion.js, when G.settings.motionBlur), BloomChain, the look pass (grade), the final pass (finish). frame() sets every pass's uniforms from lookNow().",
+   "drawnCam (effects.js): a copy of the camera the scene was truly drawn through, taken in scene.onBeforeRender. ContactShadow and MotionBlur read it, never the game's own camera: a test's fixed view (window.__ledgerReads.view) swaps the camera inside renderer.render for its own lens (B-122).",
+   "motion.js: MotionBlur draws into its own target and copies back (needsSwap false). frame() rebuilds the chain when switch and chain disagree; setInside() calls cut(). look({ motion: true }) adds motion: { on, drawn, shutter, cut }. Settings: ax_options.js MOTION_BLUR (key motionBlur, row ax.motion_blur of ui-text.json); ui.js settingsHTML draws it in Picture.",
+   "grime.js: grimeBake(geo, standing) bakes each piece before it is merged (put() in maptown.js). grimed(mat, rowName) patches a Lambert or Standard material: MAIN_F (variation), PAINT_F (the shared paint layer, only when the row carries paint), FOOT_F (film, upward gain, foot band), PAINT_ROUGH_F at the roughness step. surfacesWithout() is the S line's list.",
+   "The paint layer's uniforms: uPaint (the row's chips, scratches, chalk, dirt), uChip, uPaintK, uPaintT, uUnder, uOxide, from look.paint_* rows. Its noise reads vGp (world space): a piece that moves (B2's cars) must hand it the piece's own space. P_RUNS (look.paint_run_steps) is a #define, the run's loop bound.",
+   "maptown.js materials: plain(c) is a plain colour on the default row; paint(c, row = 'paint') adds the paint layer ('paint' timber, 'paint_iron' iron); texMat(key, make, o, row); M.iron is paint_iron; door leaves take 'paint'. relief(t) makes a walling material with the tile's normal map; ground(t, row, normal) takes groundTex's normalMap.",
+   "Bevels: core.js bevelBoxG, bevelCylG, wallBox(..., tile, bevel). maptown.js: bbox() for pieces that stand free, box() stays sharp, tbox(..., tile, true), cyl(). curtain(sts, o, z0, z1, skip, bevel, into) slopes a kerb's top into the pavement; block() in the front's code makes sills, lintels and door steps as bbox pieces let three bevels into the wall (B-125).",
+   "Tiles: core.js brickTex(kind, courseMm, reliefGain): with courseMm the 2.4 m tile holds round(2400 / courseMm) courses and no runs (stone too); with reliefGain the texture carries userData.normal (normalFrom of a height canvas drawn with the bricks). The old prototype town (town.js) calls it without and keeps its tile.",
+   "look.js: lookNum(id), lookMacro(name), lookPaint(name) (a material row's paint amounts, or null) read data/look.json; LOOK holds the rows of every pass. data/look.json: numbers (look.*) and materials (default, asphalt, paint, paint_iron); its schema is in data/schemas.json (materials may carry paint). data/tune.json is at its cap: add nothing.",
+   "build.mjs ships the fonts and is outside the sparse set (to commit it: git update-index --no-skip-worktree build.mjs, git add --sparse build.mjs). Lints need LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules; harness/dead_rules.mjs --src src --modules that path. After adding or removing a data file run python3 test/builder/a3_spine_index.py.",
+   "Browser scripts run from the builder's folder with LEDGER_NODE_MODULES set. The page composites blank frames between ticks: read a picture as c5lib's shot() does or straight after the game's own frame call. Run A1's tick budget with nothing else running on the machine: beside other commands one town step read 5.2 ms; by itself it passes."
   ],
   "next": [
-   "5.12.5 the shared paint layer on painted shopfronts, doors and railings (cars at B2): chips in clusters, scratches, an oxide halo, rust runs stepping down four times by 0.034, chalk, dirt film, wash streaks; roughness = base + chalk x 0.26 + dirt x 0.3. The map town's painted materials are Lambert (maptown.js paint() and L()): add the layer to grime.js's patch by a material row of data/look.json.",
-   "5.12.5 the texture baker: tiles are still canvas drawings (core.js brickTex, groundTex, slateTex, plainTex). Brick has the right course and no runs now but is flat blocks in one bond, no relief. Recipes owed: asphalt, concrete, brick, rust, paint, glass, paving flags, granite kerbs, pebbledash, slate, painted timber; uvs in metres. brickTex('stone') (the quay wall) wants the same mend as brick.",
-   "5.12.5 the label atlas: signs are separate canvas textures (core.js signTex and textTex, maptown.js's own); pack them in one atlas so labelled meshes merge. Distress (flecks and runs) exists only in signTex.",
-   "Bevels left: kerbs (maptown.js strip() and curtain() by 'kerb_upstand_m': the kerb is the pavement strip's upstand, so slope the curtain's top 0.02 m into the strip) and sills, lintels and the door step (fq() flat panels pushed into 'stone', proud 0.045 to 0.2: make them bbox pieces). Run test/builder/c5_grime_list.mjs after.",
-   "Look again at the contact shadow's share (look.contact_share 1.4) on the player's own camera now that the stands have the right lens (B-122); a bright spell was never looked at.",
-   "Motion blur: only the high preset was run with it on. Try low and medium (on low the depth picture is made for the blur alone). Frank and his own car move with the camera and are blurred as if they stood still: the note's method knows the camera's move alone.",
-   "Grime beyond the map town: core.js Batch.add can call grimeBake and lit() can take grime.js's patch (both set onBeforeCompile: make one function do both). c5_grime_list's elsewhere count shows what is left (town 74, unnamed groups about 290: the old prototype town, cars, figures). Cars are B2's.",
-   "Eye adaptation's measure from area averages (the bloom chain's small levels) so the picture's size under dynamic resolution cannot move it; then the dead band (0.08, B-119) can come down. C5-O3 leaves 5.0% of its 6% by nature (three time constants): run it at both seeds after any change to the chain.",
-   "After any change: node build.mjs --out DIST; then, with LEDGER_NODE_MODULES set, node test/oracles/C5/run.mjs DIST (O1 to O3 take three minutes, O4 four), A1 (--only O1,O6,O8,O9,O11, and o2-tick-budget.mjs by itself), A4a, A5, A6 (over ten minutes). One browser at a time: stop a run by its process ids, children too.",
-   "Look at dusk and night before C7 touches them: node test/builder/c5_look_probe.mjs DIST OUT --night. Not started: the Hook sheet comparison (no sheet in this copy); Settings switches for grain and vignette (no ui-text rows); the 16-tap contact shadow of an ultra preset (no such preset)."
+   "5.12.5 the texture baker itself: tiles baked on the graphics card at load from shared noise recipes into colour, roughness and metalness, and height, then a normal map; size by preset. Recipes owed: asphalt, concrete, brick, rust, paint, glass, paving flags, granite kerbs, pebbledash, slate, painted timber. What stands in: canvas tiles with normal maps from their height pictures (B-126); one bond.",
+   "5.12.5 the label atlas: signs are separate canvas textures (core.js signTex and textTex, maptown.js's own); pack them in one atlas so labelled meshes merge. Distress (flecks and runs) exists only in signTex; fascias take no chips from the paint layer, so lettering stays readable.",
+   "The paint layer's amounts (rows paint and paint_iron, look.paint_*) are first values set by eye in seven close pictures by day: judge them against dated photographs of shopfronts and railings, and look at doors, gutters, bins, the shelter and the phone box, and at dusk and night. Painted pieces inside rooms (screens, inner doors, furniture) are plain on purpose.",
+   "Grime and paint beyond the map town: core.js Batch.add can call grimeBake and lit() can take grime.js's patch (both set onBeforeCompile: make one function do both). c5_grime_list's elsewhere count shows what is left (town 75, unnamed groups 91 at the start: the old prototype town, cars, figures). Cars are B2's, and need the paint layer in the piece's own space.",
+   "Look again at the contact shadow's share (look.contact_share 1.4) on the player's own camera now that the stands have the right lens (B-122); a bright spell was never looked at. A low close view of the flags at Mickey's front showed faint wavy bands once in this slice: look there first.",
+   "Motion blur: on low and medium it runs without fault but its measure (test/builder/c5_motion_probe.mjs) was taken on high only; give the probe a preset. Frank and his own car move with the camera and are blurred as if they stood still: the note's method knows the camera's move alone.",
+   "Eye adaptation's measure from area averages (the bloom chain's small levels) so the picture's size under dynamic resolution cannot move it; then the dead band (0.08, B-119) can come down. C5-O3 leaves 4.9 to 5.0% of its 6% by nature (three time constants): run it at both seeds after any change to the chain.",
+   "After any change: node build.mjs --out DIST; then, with LEDGER_NODE_MODULES set, node test/oracles/C5/run.mjs DIST (O1 to O3 take four minutes, O4 four), A1 (--only O1,O6,O8,O9,O11; o2-tick-budget.mjs by itself with nothing else running, under three minutes), A4a, A5, A6 (over ten minutes). One browser at a time: stop a run by its process ids, children too.",
+   "Look at dusk and night before C7 touches them: node test/builder/c5_look_probe.mjs DIST OUT --night. Not started: the Hook sheet comparison (no sheet in this copy); Settings switches for grain and vignette (no ui-text rows); the 16-tap contact shadow of an ultra preset (no such preset); triplanar mapping (optional in the part)."
   ],
   "files": [
    "src/render/effects.js: the composer's chain in resize(), drawnCam, frame() sets every pass's uniforms; QUAL presets (contact off on low)",
    "src/render/motion.js: MotionBlur and DepthNote (5.12.2 Switches, AX-03)",
-   "src/render/look.js: the look's state and reads; lookNum, lookMacro; LOOK's rows for the passes",
+   "src/render/look.js: the look's state and reads; lookNum, lookMacro, lookPaint; LOOK's rows for the passes",
    "src/render/bloom.js: BloomChain (5.12.2 step 1)",
    "src/render/contact.js: ContactShadow (5.12.5); needs the target's depthTexture and the drawn camera",
-   "src/render/grime.js: grimeBake, grimed, surfacesWithout (5.12.5 grime, macro rows, the S line)",
-   "src/render/maptown.js: put(), L(), ground(), box(), bbox(), tbox(), cyl(): where every map town piece and material is made",
-   "src/render/core.js: bevelBoxG, bevelCylG, wallBox, WALL_TILE_M; brickTex, groundTex, signTex (the drawn tiles the baker would replace); Batch and lit() for the old town, not yet grimed",
+   "src/render/grime.js: grimeBake, grimed (variation, the paint layer, the foot band), surfacesWithout (5.12.5)",
+   "src/render/maptown.js: put(), L(), plain(), paint(), relief(), ground(), box(), bbox(), tbox(), cyl(), curtain(), block(): where every map town piece and material is made",
+   "src/render/core.js: bevelBoxG, bevelCylG, wallBox, WALL_TILE_M; brickTex, groundTex, signTex, normalFrom (the drawn tiles the baker would replace); Batch and lit() for the old town, not yet grimed",
    "src/ax_options.js and src/ui.js: the Settings rows read from data/ui-text.json (COLOUR_FILTER, MOTION_BLUR); settingsHTML",
    "src/main.js: hook.look (surfaces, motion), lookStep in fixedStep",
-   "data/look.json: the look's numbers and material rows; data/schemas.json holds its schema",
+   "data/look.json: the look's numbers and material rows (macro, and paint where painted); data/schemas.json holds its schema",
    "data/tune.json: the first 25 look rows; at the file cap, add nothing",
    "data/letters-and-print.json: world_faces, the last key",
    "build.mjs: ships DIST/fonts; outside the sparse set",
@@ -280,68 +315,68 @@
    "test/builder/c5_grime_list.mjs: 5.12.5's S line on the map town",
    "test/oracles/C5/README.md and o5-faces-rule.mjs: what the game owes the oracles",
    "harness/reads/reads.js: view() and how a fixed view swaps the camera (read only)",
-   "build/DECISIONS.md: B-103 to B-123"
+   "build/DECISIONS.md: B-103 to B-126"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3 (final build b1fcbc029485, both seeds)",
-    "result": "O1 pass (19 pairs a seed, worst lift 0.00091 and 0.00029 against 0.008); O2 pass; O3 pass (1.00 to 1.5222 and 1.4942 at 4.5 s, finals 1.5496 and 1.5201, 4.99% and 4.98% left against 6%)"
+    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3 (final build 24b1aa03c480, both seeds)",
+    "result": "O1 pass (19 pairs a seed, worst lift 0.00083 and 0.0014 against 0.008); O2 pass; O3 pass (1.00 to 1.4619 and 1.4644 at 4.5 s, finals 1.486 and 1.4885, 4.96% and 4.94% left against 6%)"
    },
    {
     "test": "node test/oracles/C5/run.mjs DIST --only O4,O5,O7 (final build, both seeds)",
-    "result": "O4 pass (153 pictures a seed, worst near-black 0.3009 and 0.301 against 0.9); O5 pass (five faces used, loaded and served; five photographs listed as owed art); O7 pass (190 files)"
+    "result": "O4 pass (153 pictures a seed, worst near-black 0.2919 and 0.2933 against 0.9); O5 pass (five faces; five photographs listed as owed art); O7 pass (190 files)"
    },
    {
-    "test": "the same six oracles on the two builds before it in this slice (c42281806971: the motion blur switch alone; d2e8e7201740: with bevels and the lens mend)",
-    "result": "O1, O2, O3 pass on both at both seeds (lift at most 0.00181; 4.87% and 5.0% left); O4, O5, O7 pass on d2e8e7201740 (worst near-black 0.3031 and 0.2999; 190 files)"
+    "test": "node test/oracles/C5/run.mjs DIST --only O6,O8 (final build, both seeds)",
+    "result": "O6 red for the judge's record only (six keyframes a seed pass the machine screens: near black 0.0075 to 0.1546, spread 33.6 to 52.4); O8 red for the fresh reviewer's record only (40 frames with cues made)"
+   },
+   {
+    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3 on build 8c571f8f1f50 (the paint layer alone, both seeds)",
+    "result": "all three pass: worst lift 0.00064; O3 leaves 4.92% and 4.94%"
    },
    {
     "test": "node test/oracles/A1/run.mjs DIST --only O1,O6,O8,O9,O11 (final build)",
     "result": "all five pass (start hash, faults on screen, layers, input moves Frank, launch on load)"
    },
    {
+    "test": "node test/oracles/A1/o2-tick-budget.mjs DIST by itself, nothing else running (final build)",
+    "result": "pass at both seeds: logic 99.9th percentile 2.8 and 2.3 ms against 4; the town's step at worst 1.1 and 1.2 ms against 2"
+   },
+   {
+    "test": "the same tick budget on the build before (a16db75539ef) while the builder ran other commands beside it",
+    "result": "FAILED on seed 20261207: one town step of 5.2 ms against 2 (logic 2.5 and 2.7 ms; seed 1990 passed, town worst 0.9 ms). Nothing in this slice touches the logic step or the town"
+   },
+   {
     "test": "node test/oracles/A4a/run.mjs DIST (final build, both seeds)",
-    "result": "O1, O2, O4 pass (20 pictures a seed, worst near-black 0.147); O3 red for the judge's record only (A4A_VERDICTS), as in slices 1 and 2"
+    "result": "O1, O2, O4 pass (20 pictures a seed, worst near-black 0.1544 and 0.1546); O3 red for the judge's record only (A4A_VERDICTS), as in slices 1 to 3"
    },
    {
     "test": "node test/oracles/A5/run.mjs DIST (final build, both seeds)",
-    "result": "O1 to O4 pass"
+    "result": "PENDING"
    },
    {
-    "test": "node test/oracles/A1/o2-tick-budget.mjs DIST, three runs on the final build",
-    "result": "run 1 (straight after A5 in a chain) FAILED on seed 20261207: one town step of 3.3 ms against 2; logic 2.4 and 1.6 ms against 4. Runs 2 and 3, each by itself: pass, logic 1.7 to 2.0 ms, town worst 0.7 to 0.9 ms (slice 2: 3.1 and 2.9; 1.1 and 1.2)"
+    "test": "node test/oracles/A6/run.mjs DIST (final build)",
+    "result": "PENDING"
    },
    {
-    "test": "node test/builder/a6_sound_and_reading_check.mjs DIST (final build; the Settings page by keys and every row read aloud)",
-    "result": "pass: 25 checks, none failed, no page error. test/oracles/A6 itself was NOT run this slice (over ten minutes); it was stopped 20 seconds in to run the tick budget again"
+    "test": "node test/builder/c5_grime_list.mjs DIST (seed 1990; build a16db75539ef, the paint layer and the kerb and sill blocks)",
+    "result": "pass: 623 pieces in the map town, none without vertex grime or a macro row; elsewhere not baked: town 75, unnamed groups 91"
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O6,O8 (final build, both seeds)",
-    "result": "O6 red for the judge's record only (six keyframes a seed pass the machine screens: near black 0.008 to 0.147, spread 34 to 53); O8 red for the fresh reviewer's record only (40 frames with cues made)"
+    "test": "one-off script, not committed (build a16db75539ef, seed 1990): graphics quality low, then medium, with motion blur on",
+    "result": "no fault and no console error on either; the pass is in the chain; pictures at rest, turned 25 degrees and from the player's own camera are sound (means 0.24 to 0.31, near-black at most 0.12). Quality was set by the page's change event, not by keys"
    },
    {
-    "test": "node test/builder/c5_motion_probe.mjs DIST OUT (seed 1990; seven runs over the slice's builds, the last two on the final build)",
-    "result": "Every run: the row is turned on and off by keys alone, Escape returns to play, no fault shown. The turn's frame against the view at rest: 0.59 to 0.76 with the switch on, 0.84 to 1.15 off. Earlier runs lost reads to a blank canvas or a size step; the probe waits those out now and its last run passes"
+    "test": "one-off close views from fixed cameras, not committed (seed 1990, day, drizzle): fifteen pictures over the slice's builds",
+    "result": "paint: small chips, a rusted lamp foot, no pattern (the first amounts drew pale dashes and were cut). Kerb: a lit top edge. Sills and lintels: blocks with undersides. Brick: joints set back, no shimmer; the stand's mean 0.2206 before the relief, 0.2220 after"
    },
    {
-    "test": "node test/builder/c5_grime_list.mjs DIST (seed 1990; the builds with bevels)",
-    "result": "pass: 623 pieces in the map town, none without vertex grime or a macro row; elsewhere not baked: town 74, unnamed groups 284 to 300"
-   },
-   {
-    "test": "node test/builder/c5_look_probe.mjs DIST OUT (seed 1990; stands; final build)",
-    "result": "day, drizzle, pin 4.0; picture means 0.186 to 0.316 (0.195 to 0.316 on slice 2's build); near-black at Mickey's front 0.22 (0.25 before the brick mend); adaptation 1.0 at the stands, 0.96 on the own camera"
-   },
-   {
-    "test": "one-off close views from fixed cameras (not committed): the pavement at Mickey's front before and after the lens mend; the phone box at the landing; a house wall on Quay Street before and after the brick mend",
-    "result": "before: diagonal dark bands across the flags; after: none, the wall foot and shop front still grounded. The phone box's posts and slabs show a lit edge. The house wall shows no runs and no repeat. Frame cost in the software renderer 457 to 480 ms; triangles 185,628 to 197,708"
-   },
-   {
-    "test": "harness/numbers.mjs, harness/determinism_lint.mjs, test/oracles/A1/o5-determinism-lint.mjs (with LEDGER_NODE_MODULES), harness/dead_rules.mjs --src src --modules ..., python3 harness/data_validator.py --data data (final tree)",
-    "result": "numbers 0 over the record in 118 files; determinism 0 in 122 simulation files; A1-O5 pass; dead rules 0; data 0 failures in 290 files (9,674 records, none without src)"
+    "test": "harness/numbers.mjs, harness/determinism_lint.mjs, test/oracles/A1/o5-determinism-lint.mjs, harness/dead_rules.mjs --src src --modules ..., python3 harness/data_validator.py --data data (final tree)",
+    "result": "numbers 0 over the record in 118 files; determinism 0 in 122 simulation files; A1-O5 pass; dead rules 0; data 0 failures in 290 files (9,687 records, none without src)"
    },
    {
     "test": "node build.mjs --out DIST from the committed tree",
-    "result": "build b1fcbc029485, the same id as the build the oracles ran on"
+    "result": "build 24b1aa03c480, the build every final oracle above ran on"
    }
   ]
  }
