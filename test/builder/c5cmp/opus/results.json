@@ -1,0 +1,148 @@
+{
+ "arm": "opus",
+ "builder_model": "Claude Opus 5.5 (one subagent, maximum effort)",
+ "step": "C5",
+ "attempt": 1,
+ "head_commit": "113f5ded",
+ "build_id": "079b5e37a5dd",
+ "seeds": [
+  1990,
+  20261207
+ ],
+ "slices": 4,
+ "builder_minutes": 186.3,
+ "builder_tokens_by_slice": [
+  305002,
+  317009,
+  312742,
+  252351
+ ],
+ "builder_tokens_total": 1187104,
+ "dollars": "not applicable (Claude subscription, not metered per slice)",
+ "oracle_runs": [
+  {
+   "run": 1,
+   "both_seeds_each_run": true,
+   "results": [
+    {
+     "oracle": "C5-O1 adaptation never brightens the day street",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O2 pin and grade from light-weather.json",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O3 street to shop settles within 4.5 s",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O4 no black frame in any S01 place",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O5 period lettering",
+     "pass": false,
+     "misses": [
+      "1990: face \"Playfair Display\" not loaded by the page, so a fallback draws it",
+      "1990: face \"Oswald\" not loaded by the page, so a fallback draws it",
+      "1990: face \"Alfa Slab One\" not loaded by the page, so a fallback draws it",
+      "1990: face \"Bagel Fat One\" not loaded by the page, so a fallback draws it"
+     ]
+    },
+    {
+     "oracle": "C5-O6 the grey-day view passes the rubric",
+     "pass": false,
+     "misses": [
+      "judge owed: no verdicts record (C5_VERDICTS)"
+     ]
+    },
+    {
+     "oracle": "C5-O7 nothing on 5.12.9's list in the look code",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O8 cues under three colour-blind simulations",
+     "pass": false,
+     "misses": [
+      "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
+     ]
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "both_seeds_each_run": true,
+   "results": [
+    {
+     "oracle": "C5-O1 adaptation never brightens the day street",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O2 pin and grade from light-weather.json",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O3 street to shop settles within 4.5 s",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O4 no black frame in any S01 place",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O5 period lettering",
+     "pass": false,
+     "misses": [
+      "1990: face \"Playfair Display\" not loaded by the page, so a fallback draws it",
+      "1990: face \"Oswald\" not loaded by the page, so a fallback draws it",
+      "1990: face \"Alfa Slab One\" not loaded by the page, so a fallback draws it",
+      "1990: face \"Bagel Fat One\" not loaded by the page, so a fallback draws it"
+     ]
+    },
+    {
+     "oracle": "C5-O6 the grey-day view passes the rubric",
+     "pass": false,
+     "misses": [
+      "judge owed: no verdicts record (C5_VERDICTS)"
+     ]
+    },
+    {
+     "oracle": "C5-O7 nothing on 5.12.9's list in the look code",
+     "pass": true,
+     "misses": []
+    },
+    {
+     "oracle": "C5-O8 cues under three colour-blind simulations",
+     "pass": false,
+     "misses": [
+      "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
+     ]
+    }
+   ]
+  }
+ ],
+ "frames": {
+  "folder": "test/builder/c5cmp/opus/frames/",
+  "from": "oracle run 1's O6 keyframes (harness/keyframes.mjs), the live verifier's stands, seeds and camera",
+  "note": "1280 x 720 as captured, not enlarged",
+  "list": [
+   "SEED-01-start: the ferry landing from the quay road",
+   "SEED-02-checkpoint: Quay Street from the quay, looking east",
+   "SEED-03-checkpoint: Mickey's front and its rank",
+   "SEED-04-checkpoint: the yard behind Mickey's",
+   "SEED-05-checkpoint: inside Mickey's office, looking back from the counter",
+   "SEED-06-end: the game's own camera, control back"
+  ]
+ },
+ "not_judged": "The look is not judged here; a separate blind judge does. O6 and O8 fail only as judge owed; O5 only for the owed font files and OFL text."
+}
