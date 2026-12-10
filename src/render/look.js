@@ -23,6 +23,10 @@ export function lookNum(id) {
 // amount); the row called default where the data names none for it.
 const MACRO_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.map((m) => [m.id, m.macro]));
 export const lookMacro = (name) => MACRO_ROWS.get(name) || MACRO_ROWS.get('default');
+// 5.12.5: the shared paint layer's amounts on a material row that carries them (chips, scratches, chalk, dirt);
+// null for a material that is not painted.
+const PAINT_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.filter((m) => Array.isArray(m.paint)).map((m) => [m.id, m.paint]));
+export const lookPaint = (name) => PAINT_ROWS.get(name) || null;
 const CURVES = LW.elevation_keys.curves;
 const GRADE = LW.colour_grade;
 const RAD = Math.PI / 180;

@@ -20357,6 +20357,15 @@
        "src": {
         "type": "string",
         "minLength": 1
+       },
+       "paint": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
        }
       }
      }

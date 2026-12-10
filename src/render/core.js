@@ -226,7 +226,9 @@ export function brickTex(kind, courseMm) {
       }
     }
     speckle(x, S, 5000, 0.18);
-    for (let i = 0; i < 30; i++) {
+    // with courseMm (the map town) no dark runs are drawn into the tile: they came round again every tile, and the
+    // wall's staining is the macro row's world-space noise (B-123, B-124)
+    for (let i = 0; i < (courseMm ? 0 : 30); i++) {
       const g = x.createLinearGradient(0, 0, 0, S);
       g.addColorStop(0, 'rgba(15,12,10,0.25)');
       g.addColorStop(1, 'rgba(15,12,10,0)');

@@ -313,13 +313,17 @@ export function buildMapTown(scene, offset, renderer) {
     m.userData.ground = true;
     return m;
   };
+  // plain(): one plain colour. paint(): the same with the shared paint layer of its material row (5.12.5): 'paint' for
+  // painted timber (shopfronts, doors, trims), 'paint_iron' for painted iron (railings, gutters, street furniture).
   const paints = new Map();
-  const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));
+  const coloured = (c, row) => paints.get(row + c) || (paints.set(row + c, grimed(new THREE.MeshLambertMaterial({ color: c }), row)), paints.get(row + c));
+  const plain = (c) => coloured(c, 'default');
+  const paint = (c, row = 'paint') => coloured(c, row);
   const texed = new Map();
-  const texMat = (key, make, o = {}) => texed.get(key) || (texed.set(key, L(Object.assign({ map: make() }, o))), texed.get(key));
+  const texMat = (key, make, o = {}, row = 'default') => texed.get(key) || (texed.set(key, grimed(new THREE.MeshLambertMaterial(Object.assign({ map: make() }, o)), row)), texed.get(key));
   const M = {
     brick: { soot: L({ map: brickTex('soot', COURSE_MM) }), red: L({ map: brickTex('red', COURSE_MM) }), yellow: L({ map: brickTex('yellow', COURSE_MM) }) },
-    stone: L({ map: brickTex('stone') }),
+    stone: L({ map: brickTex('stone', COURSE_MM) }),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
     asphalt: ground(groundTex('asphalt').map, 'asphalt'),
     flags: ground(groundTex('flags').map),
@@ -335,9 +339,9 @@ export function buildMapTown(scene, offset, renderer) {
     streetGlass: new THREE.MeshStandardMaterial({ color: '#dfe6e6', transparent: true, opacity: 0.5, roughness: 0.02, metalness: 1, envMapIntensity: 1.6, depthWrite: false }),
     glassInner: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.BackSide }),
     water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
-    iron: paint('#1b1d1e'),
-    trim: paint('#b9b2a0'),
-    wood: paint('#5a4630'),
+    iron: paint('#1b1d1e', 'paint_iron'),
+    trim: plain('#b9b2a0'),
+    wood: plain('#5a4630'),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
 
@@ -430,18 +434,23 @@ export function buildMapTown(scene, offset, renderer) {
     flush();
     return out;
   }
-  function curtain(sts, o, z0, z1, skip) {
+  // bevel: the top of the face is cut back by that much and sloped in toward `into` (+1 or -1 along the way's
+  // normal), so a kerb's top edge catches light (5.12.5, rounded edges); the strip above then starts that much in.
+  function curtain(sts, o, z0, z1, skip, bevel = 0, into = 1) {
     const pos = [], uv = [], idx = [];
     for (const seg of sts)
       for (let i = 0; i < seg.length - 1; i++) {
         const s = seg[i], t = seg[i + 1];
         if (skip && skip((s.x + t.x) / 2 + s.nx * o, (s.y + t.y) / 2 + s.ny * o)) continue;
-        const n = pos.length;
-        for (const [p, z] of [[s, z0], [s, z1], [t, z0], [t, z1]]) {
-          pos.push([p.x + p.nx * o, p.y + p.ny * o, p.z + z]);
-          uv.push([(p.x + p.y) / 2, z]);
+        const faces = bevel ? [[o, z0, o, z1 - bevel], [o, z1 - bevel, o + into * bevel, z1]] : [[o, z0, o, z1]];
+        for (const [oa, za, ob, zb] of faces) {
+          const n = pos.length;
+          for (const [p, q, z] of [[s, oa, za], [s, ob, zb], [t, oa, za], [t, ob, zb]]) {
+            pos.push([p.x + p.nx * q, p.y + p.ny * q, p.z + z]);
+            uv.push([(p.x + p.y) / 2, z]);
+          }
+          idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
         }
-        idx.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
       }
     return pos.length ? shape(pos, uv, idx) : null;
   }
@@ -461,10 +470,11 @@ export function buildMapTown(scene, offset, renderer) {
         lay.setts.push(curtain(sts, sgn * half, up - SKIRT, up, cut)); // a way with no side: its own edge down to the land
         continue;
       }
-      const a = sgn > 0 ? half : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half;
       const kerb = sideOf.kind === 'pavement' ? r.kerb_upstand_m || 0 : 0;
+      const kb = beveled(kerb) ? BEVEL_M : 0; // the kerb's top edge is cut back, and the pavement starts that much in
+      const a = sgn > 0 ? half + kb : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half - kb;
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(...strip(sts, a, b, kerb + up, 2, cut));
-      if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut));
+      if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut, kb, sgn));
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }
     // the turn of a way at each inner point of its line
@@ -498,7 +508,7 @@ export function buildMapTown(scene, offset, renderer) {
   function doorLeaf(parent, d, z, look, wide, high) {
     const n = bearing(d.facing || 0);
     const key = look.kind + look.col;
-    const m = new THREE.Mesh(grimeBake(new THREE.PlaneGeometry(wide, high)), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(grimeBake(new THREE.PlaneGeometry(wide, high)), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }, 'paint'));
     m.rotation.y = Math.atan2(n[0], -n[1]);
     m.position.set(d.x + n[0] * 0.05, z + high / 2, -(d.y + n[1] * 0.05));
     m.name = 'door ' + d.id;
@@ -597,6 +607,12 @@ export function buildMapTown(scene, offset, renderer) {
       const [x, y] = at(u, v);
       return box(along ? an : ar, along ? ar : an, h, x, y, Lv + z);
     };
+    // a sill, a lintel or a step: a block standing `proud` of the wall and let three bevels into it, its edges cut
+    // back so its top catches light (5.12.5, rounded edges); qw wide, qh high, centred at z as fq's panel is
+    const block = (qw, qh, u, z, proud, face = 1) => {
+      const dep = proud + BEVEL_MIN_M, [x, y] = at(u, face * (hd + proud - dep / 2));
+      return bbox(along ? dep : qw, along ? qw : dep, qh, x, y, Lv + z - qh / 2);
+    };
     const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
     const inside = interiors.has(p.id);
     const stone = [], sashes = [], trims = [];
@@ -631,7 +647,7 @@ export function buildMapTown(scene, offset, renderer) {
     // the front (5.3.1: shopfront kit, sash window; 4.1.1)
     const win = (u, z, face) => {
       sashes.push(fq(sash[0], sash[1], u, z + sash[1] / 2, 0.03, face));
-      stone.push(fq(sash[0] + 0.3, 0.16, u, z - 0.08, 0.045, face), fq(sash[0] + 0.3, 0.2, u, z + sash[1] + 0.1, 0.045, face));
+      stone.push(block(sash[0] + 0.3, 0.16, u, z - 0.08, 0.045, face), block(sash[0] + 0.3, 0.2, u, z + sash[1] + 0.1, 0.045, face));
     };
     const fu = fd ? clamp(uOf(fd), -hw + doorW / 2 + 0.1, hw - doorW / 2 - 0.1) : null;
     const slots = (count, avoid) => {
@@ -674,13 +690,13 @@ export function buildMapTown(scene, offset, renderer) {
         put(g, panes, M.glassInner, 'shop glass, inner face');
         if (!mapTown.glassAt) mapTown.glassAt = [...at(0, hd + 0.6), Lv + 1.5]; // just outside the glass, at eye height
       }
-      put(g, [fq(doorW + 0.16, head - doorH, fu, (head + doorH) / 2, inside ? -wallT / 2 : 0.04)], inside ? M.glass : paint('#20262a'), 'fanlight');
+      put(g, [fq(doorW + 0.16, head - doorH, fu, (head + doorH) / 2, inside ? -wallT / 2 : 0.04)], inside ? M.glass : plain('#20262a'), 'fanlight');
       if (inside) trims.push(bx(doorW + 0.16, wallT, 0.06, fu, hd - wallT / 2, doorH));
-      else put(g, [fq(doorW + 0.1, doorH, fu, doorH / 2, 0.03)], paint('#1b2023'), 'shop behind the door');
+      else put(g, [fq(doorW + 0.1, doorH, fu, doorH / 2, 0.03)], plain('#1b2023'), 'shop behind the door');
       for (let f = 1; f < st; f++) for (const u of slots(perFloor)) win(u, gh + (f - 1) * uh + 0.85, 1);
     } else if (kind === 'house') {
       for (let f = 0; f < st; f++) for (const u of slots(perFloor, f === 0 ? fu : null)) win(u, f * uh + 0.9, 1);
-      if (fu != null) stone.push(fq(doorW + 0.3, 0.22, fu, doorH + 0.14, 0.045), fq(doorW + 0.5, 0.16, fu, 0.02, 0.2));
+      if (fu != null) stone.push(block(doorW + 0.3, 0.22, fu, doorH + 0.14, 0.045), block(doorW + 0.5, 0.16, fu, 0.02, 0.2));
       if (p.use === 'boarding_house') put(g, [fq(Math.min(w - 1, 4), 0.5, 0, uh + 0.3, 0.06)], L({ map: signTex(p.name.toUpperCase(), '', '#e8e2d0', '#2a2a28', 'serif', 512, 64) }), 'board');
     } else if (st > 1) for (const u of slots(perFloor)) win(u, uh + 0.9, 1);
     // the back: a window a floor, clear of the back door
@@ -743,7 +759,7 @@ export function buildMapTown(scene, offset, renderer) {
       if (o.kind === 'counter') (by.get('#8f8672') || by.set('#8f8672', []).get('#8f8672')).push(box(sx + 0.06, sy + 0.06, 0.04, o.x, o.y, z + look[0]));
       if (/kettle/.test(o.id)) (by.get('#b7bcbc') || by.set('#b7bcbc', []).get('#b7bcbc')).push(cyl(0.08, 0.1, 0.2, o.x, o.y, z + 0.05, 10));
     }
-    for (const [c, list] of by) put(g, list, c === 'boards' ? M.boards : c[0] === '#' ? paint(c) : texMat('face ' + c, () => faceTex(c)), 'things ' + c);
+    for (const [c, list] of by) put(g, list, c === 'boards' ? M.boards : c[0] === '#' ? plain(c) : texMat('face ' + c, () => faceTex(c)), 'things ' + c);
   }
   function interior(g, p, Lv, F) {
     const rooms = ROOMS.rooms.filter((q) => q.plot === p.id && q.floor === 0 && Array.isArray(q.outline));
@@ -820,9 +836,9 @@ export function buildMapTown(scene, offset, renderer) {
       }
     }
     put(g, solid, M.plaster, 'partitions');
-    put(g, rails, paint('#4d3a26'), 'screen');
+    put(g, rails, plain('#4d3a26'), 'screen');
     put(g, panes, M.glass, 'screen glass');
-    put(g, leaves, paint('#4a3824'), 'inner doors');
+    put(g, leaves, plain('#4a3824'), 'inner doors');
     for (const q of rooms) furnish(g, q, Lv);
     // the tubes over the room (rooms.json light: fluorescent tubes)
     const fr = bb(front);
@@ -911,11 +927,11 @@ export function buildMapTown(scene, offset, renderer) {
       if (room.height_m > 0) {
         const rb = bb(room);
         put(g, [tbox(rb.x1 - rb.x0, rb.y1 - rb.y0, room.height_m, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv)], M.brick.soot, 'outhouse ' + room.id);
-        put(g, [bbox(rb.x1 - rb.x0 + 0.2, rb.y1 - rb.y0 + 0.2, 0.08, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv + room.height_m)], paint('#2f3336'), 'outhouse roof');
+        put(g, [bbox(rb.x1 - rb.x0 + 0.2, rb.y1 - rb.y0 + 0.2, 0.08, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv + room.height_m)], plain('#2f3336'), 'outhouse roof');
         if (Array.isArray(room.entry_door_world)) {
           const [ex, ey] = room.entry_door_world, cxr = (rb.x0 + rb.x1) / 2, cyr = (rb.y0 + rb.y1) / 2;
           const out = Math.abs(ex - cxr) / (rb.x1 - rb.x0) > Math.abs(ey - cyr) / (rb.y1 - rb.y0) ? [Math.sign(ex - cxr), 0] : [0, Math.sign(ey - cyr)];
-          put(g, [quad(0.7, 1.85, ex + out[0] * 0.02, ey + out[1] * 0.02, Lv + 0.93, out[0], out[1])], texMat('doorplanks#3b3327', () => doorTex('planks', '#3b3327'), { side: THREE.DoubleSide }), 'outhouse door');
+          put(g, [quad(0.7, 1.85, ex + out[0] * 0.02, ey + out[1] * 0.02, Lv + 0.93, out[0], out[1])], texMat('doorplanks#3b3327', () => doorTex('planks', '#3b3327'), { side: THREE.DoubleSide }, 'paint'), 'outhouse door');
         }
       } else furnish(g, room, Lv);
     }
@@ -970,14 +986,14 @@ export function buildMapTown(scene, offset, renderer) {
     mapTown.places.set(p.id, g);
     const b = p.bb, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, w = b.x1 - b.x0, d = b.y1 - b.y0, h = K('shelter.height_m');
     const open = cy < 0 ? 1 : -1; // open toward the road it serves
-    put(g, [bbox(w + 0.3, d + 0.3, 0.1, cx, cy, h)], paint('#2f3a33'), 'shelter roof');
+    put(g, [bbox(w + 0.3, d + 0.3, 0.1, cx, cy, h)], paint('#2f3a33', 'paint_iron'), 'shelter roof');
     const posts = [], panels = [], panes = [];
     for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]]) posts.push(bbox(0.1, 0.1, h, x, y, 0));
     const by = open > 0 ? b.y0 : b.y1;
     panels.push(box(w, 0.05, 0.9, cx, by, 0), box(0.05, d, 0.9, b.x0, cy, 0), box(0.05, d, 0.9, b.x1, cy, 0), box(w - 0.4, 0.4, 0.06, cx, by + open * 0.3, 0.45));
     panes.push(box(w, 0.02, h - 1.0, cx, by, 0.95), box(0.02, d, h - 1.0, b.x0, cy, 0.95), box(0.02, d, h - 1.0, b.x1, cy, 0.95));
     put(g, posts, M.iron, 'shelter posts');
-    put(g, panels, paint('#2f3a33'), 'shelter panels');
+    put(g, panels, paint('#2f3a33', 'paint_iron'), 'shelter panels');
     put(g, panes, M.glass, 'shelter glass');
   }
   for (const p of plots) {
@@ -1122,7 +1138,7 @@ export function buildMapTown(scene, offset, renderer) {
       for (const s of [-0.7, 0.7]) add('#1b1d1e', bbox(0.06, 0.4, 0.42, q.x + s, q.y, z));
     }
   }
-  for (const [col, list] of things) put(root, list, paint(col), 'street things ' + col);
+  for (const [col, list] of things) put(root, list, paint(col, 'paint_iron'), 'street things ' + col);
   for (const q of MAP.name_plates) {
     if (!inZone(q.x, q.y)) continue;
     const t = toward(q.x, q.y, q.road);
