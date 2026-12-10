@@ -417,11 +417,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 50,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -431,6 +431,11 @@
     "oracles": "test/oracles/C5/ (O1 to O8), run by node test/oracles/C5/run.mjs DIST [--only O1,O3]",
     "mark": "first, Fable: checked, capabilities the build has not made (no eye adaptation, no exposure pin or grade from light-weather.json, three.js ACES on, world lettering in unlisted faces the page never loads, a procedural cloud deck in the sky shader)",
     "note": "red on build 57f40ab2b0b3, both seeds: O1 to O3 no look() read; O5 no world_faces and seven faces unloaded; O6 no look() read and judge owed; O7 the sky shader's cloud deck (effects.js 113 and 114); O8 judge owed only (40 frames kept); O4 passes and is kept as a regression guard. Calibrated on scratch builds with a planted look(): O1 TOL mended 0.004 to 0.008 and a step added before each picture; O3 mended to 6% of the step from the street's value; planted good passes and planted faults fail on both seeds for O1, O2 and O3. Routes H and P by harness/perturb.mjs at check 3."
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "opus",
+    "why": "fixed by the C5 comparison's arm (opus), his pick of 9 Dec: one subagent on Claude Opus 5.5 at maximum effort"
    }
   },
   {
@@ -2167,6 +2172,36 @@
     "cache_read": 2024953,
     "cache_write": 60162,
     "output": 9913
+   }
+  },
+  {
+   "run": "c5cmp-20261210-1034-opus",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T10:34:56+01:00",
+   "end": "2026-12-10T11:27:04+01:00",
+   "minutes": 52.1,
+   "slice": 1,
+   "status": "building (paused)",
+   "did": "C5 comparison, opus arm, slice 1 (attempt 1) from 9cbb85149: ready-made start matched, preflight OK, builder on Claude Opus 5.5 at maximum effort for 50 minutes, returned paused. Builder reports O1, O2, O3, O4 and O7 green on both seeds; O6 and O8 machine screens green with judges owed; O5 red only for owed art (six OFL font files and OFL.txt). Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid.",
+   "model": "Claude Opus 5.5",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "fixed by the C5 comparison's arm (opus), his pick of 9 Dec: one subagent on Claude Opus 5.5 at maximum effort",
+   "checkpoint": "1af52df40",
+   "builder_tokens": 305002,
+   "builder_ms": 2999162,
+   "builder_tokens_split": {
+    "fresh_input": 238,
+    "cache_read": 25161343,
+    "cache_write": 302745,
+    "output": 131068
+   },
+   "session_tokens": {
+    "fresh_input": 68,
+    "cache_read": 3925209,
+    "cache_write": 81239,
+    "output": 11688
    }
   }
  ],
