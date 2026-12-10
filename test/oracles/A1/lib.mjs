@@ -40,9 +40,10 @@ export async function serve(dist) {
     try {
       const p = join(dist, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
       if (!p.startsWith(dist)) throw new Error('outside');
+      const body = readFileSync(p); // read before the head is sent, so a missing file answers 404 (amended 10 Dec 2026)
       r.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' });
-      r.end(readFileSync(p));
-    } catch { r.writeHead(404); r.end(); }
+      r.end(body);
+    } catch { if (!r.headersSent) r.writeHead(404); r.end(); }
   });
   await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
   return { url: `http://127.0.0.1:${srv.address().port}/index.html`, close: () => srv.close() };
