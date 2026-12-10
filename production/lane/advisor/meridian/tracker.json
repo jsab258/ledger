@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-09T19:45:00+01:00",
+ "updated": "2026-12-10T08:15:00+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. A1 to A5 green (9.3 of 100 shares); A4 and A5 built by DeepSeek Flash, each passing its check; A6 built by Flash and waiting for its check.",
- "done": 9.3,
+ "status": "Stage 1 build running. A1 to A6 green (10.6 of 100 shares). A6 green at 00:12 on its second try (Fable, after a failed Flash try); C5, the grade and the light, is being built on Fable at maximum.",
+ "done": 10.6,
  "parts": [
   {
    "key": "A",
    "name": "Thin slice",
    "what": "walk off the ferry, talk, save, the first story's core",
    "share": 10.6,
-   "done": 9.3
+   "done": 10.6
   },
   {
    "key": "B",
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "A6, saving the game: built by Flash, checked at 19:42.",
- "next": "C5 to C7, the street's look, on Fable at maximum (with a blind comparison against Opus and Flash on C5), then the labs (B1 to B9). Your first test: the labs page after B9.",
+ "now": "C5, the grade and the light: one Fable slice built; a test that asked for a dated photograph behind each period lettering face could never pass and was corrected; a merge fault stopped the 07:50 session and is fixed.",
+ "next": "C6 and C7 (wet streets, night) on Fable at maximum, then the labs (B1 to B9). Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 64% at 18:13 (your PC's reading): 3 points in 12 hours today for three Flash-built steps and their checks, my own work included. DeepSeek this week: US$1.50 of your US$15 cap.",
+ "allowance": "This week: 70% at 06:14 (your PC's reading), Fable 59%. At this pace the build reaches the 85% stop line around Saturday and waits for Monday 13:00. DeepSeek this week: US$1.50 of your US$15 cap.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -123,19 +123,19 @@
    "items": [
     [
      "cloud",
-     "Done overnight: A3 and A4a green (Quay Street from the map)"
-    ],
-    [
-     "me",
-     "Flash builder fixed and landed; the new hourly prompt to you"
+     "Done: A4 and A5 green, both built by Flash (DeepSeek)"
     ],
     [
      "you",
-     "Switch the build to your DeepSeek environment"
+     "Done: the build moved to your DeepSeek environment"
     ],
     [
      "acc 2",
-     "Audit of everything, part 1 (if you free the account)"
+     "Done: audit of everything; stage 2's research and must-happen lines"
+    ],
+    [
+     "you",
+     "Done: Flash gets two tries, then Opus; the look steps on Fable"
     ]
    ]
   },
@@ -144,11 +144,11 @@
    "items": [
     [
      "cloud",
-     "A4: walking off the ferry (a first look; your test is the labs page)"
+     "Done overnight: A6 green (saving and loading); C5, the grade and the light, under way on Fable"
     ],
     [
-     "pc",
-     "Fist-fight timings in, before the fight core is built"
+     "me",
+     "Done: a merge fault that stopped the 07:50 session, fixed for good"
     ]
    ]
   },
@@ -157,7 +157,7 @@
    "items": [
     [
      "cloud",
-     "A5 talking to Sheila, A6 saving; the first measured costs to you"
+     "C5 to C7, the street's look by day, in rain and at night"
     ]
    ]
   },
@@ -166,7 +166,7 @@
    "items": [
     [
      "cloud",
-     "Building until the week's 85% line, then waiting for Monday"
+     "Building until the week's 85% line (around Saturday at this pace), then waiting for Monday 13:00"
     ]
    ]
   },
@@ -289,71 +289,71 @@
    "id": "A6",
    "title": "Saving and loading",
    "share": 1.3,
-   "state": "here",
-   "who": "Flash first, then Fable"
+   "state": "done",
+   "who": "built by Fable"
   },
   {
    "id": "C5",
    "title": "The grade and the light",
    "share": 1.7,
-   "state": "next",
-   "who": "Flash first, then Fable"
+   "state": "here",
+   "who": "Fable (this try)"
   },
   {
    "id": "C6",
    "title": "Wet streets and rain",
    "share": 1.7,
-   "state": "ahead",
-   "who": "Flash first, then Fable"
+   "state": "next",
+   "who": "Fable at maximum"
   },
   {
    "id": "C7",
    "title": "Night and air",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B1",
    "title": "The Labs menu and the walking lab",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B2",
    "title": "The cab",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B3",
    "title": "The driving yard",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B4",
    "title": "The fight core",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B5",
    "title": "The fight ring",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B6",
    "title": "Sight and sound",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "B7",
@@ -367,56 +367,56 @@
    "title": "The player's gun",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B8b",
    "title": "Armed men and cover",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B8c",
    "title": "Crews, flanks and the hunt",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Fable at maximum"
   },
   {
    "id": "B9",
    "title": "The labs page",
    "share": 0.9,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C1",
    "title": "The crowd",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C1b",
    "title": "Bodies, faces and clothes",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C2",
    "title": "Sheila's walk-round",
    "share": 1.3,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C2b",
    "title": "The Hook's sound",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C2c",
@@ -430,238 +430,238 @@
    "title": "The act menu",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C4",
    "title": "The Ledger",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C7b",
    "title": "The rest of the Hook and its traffic",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C8",
    "title": "Fares by landmark",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C8b",
    "title": "The radio set and the telephone",
    "share": 1.2,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C9",
    "title": "The watch, the clocks and dusk",
    "share": 1.2,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C10",
    "title": "Ron's ask",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C11",
    "title": "The coat and the drawer",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C12",
    "title": "One owner per fact",
    "share": 1.2,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C13",
    "title": "The constable",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C14",
    "title": "Chase and search",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C15",
    "title": "Fail forward",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C16",
    "title": "The yard, the lanes and the landing",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C17",
    "title": "The debt book",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C18",
    "title": "Fronting up",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C19",
    "title": "It comes back",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C20",
    "title": "The count and the wash",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C21",
    "title": "Every act on suggested lines",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C22",
    "title": "Every act by pad and typed",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C23",
    "title": "The day shift",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C24",
    "title": "Lee's £15 three ways",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C25",
    "title": "The first fight in the town",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C26",
    "title": "The named witness",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C27",
    "title": "Searching a downed man",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C28",
    "title": "The town by hour and weather",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C29",
    "title": "Happenings",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C30",
    "title": "A side story",
    "share": 1.2,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C31",
    "title": "Minding",
    "share": 1.2,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C32",
    "title": "Hold-ups, light",
    "share": 1.2,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C33",
    "title": "The quiet routes",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "C34",
    "title": "The counter lift and the coat slot",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Fable"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "D1",
    "title": "The guards over every story",
    "share": 1.7,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "D2",
    "title": "The first-hour bars",
    "share": 1.2,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   },
   {
    "id": "D3",
    "title": "Replay and hand-off",
    "share": 2.1,
    "state": "ahead",
-   "who": "Flash first, then Opus"
+   "who": "Flash twice, then Opus"
   }
  ],
  "systems": [
@@ -680,7 +680,7 @@
   {
    "id": "town",
    "name": "The town: people's days, laws and rules",
-   "done": 4,
+   "done": 7,
    "total": 91
   },
   {
@@ -704,19 +704,19 @@
   {
    "id": "ui",
    "name": "Interface and the Ledger",
-   "done": 8,
+   "done": 9,
    "total": 26
   },
   {
    "id": "shape",
    "name": "The game's shape and pacing",
-   "done": 3,
+   "done": 4,
    "total": 40
   },
   {
    "id": "tech",
    "name": "Saving, speed and the machinery",
-   "done": 45,
+   "done": 52,
    "total": 117
   }
  ]

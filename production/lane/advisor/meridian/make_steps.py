@@ -62,7 +62,7 @@ def systems(coverage_path):
 HERE = ("red", "building", "ready", "verifying", "oracle flagged", "attempt failed", "escalated")
 
 
-def who(step, flash_on, flash_from_seen):
+def who(step, flash_on, flash_from_seen, skip=()):
     b = str(step.get("builder") or "").lower()
     ab = (step.get("attempt_builder") or {}).get("builder")
     if step.get("status") == "green":
@@ -73,7 +73,9 @@ def who(step, flash_on, flash_from_seen):
     if flash_on and flash_from_seen:
         if ab == "fable" or ab == "opus":
             return "%s (this try)" % ab.capitalize()
-        return "Flash first, then " + ("Opus" if b.startswith("opus") else "Fable")
+        if step.get("id") in skip:  # a look or feel step (the flash block's skip_steps): Fable at maximum, his pick of 9 Dec
+            return "Fable at maximum"
+        return "Flash twice, then Opus"  # his pick of 9 Dec 21:29: never Fable on a functional step
     return b.split(",")[0].capitalize() if b else ""
 
 
@@ -98,7 +100,7 @@ def main(state_path, tracker_path):
         else:
             state = "ahead"
         out.append({"id": s.get("id"), "title": s.get("title", ""), "share": s.get("share", 0), "state": state,
-                    "who": who(s, bool(fb), seen)})
+                    "who": who(s, bool(fb), seen, tuple((fb or {}).get("skip_steps") or ()))})
     tr["steps"] = out
     if len(sys.argv) > 3:
         tr["systems"] = systems(sys.argv[3])
