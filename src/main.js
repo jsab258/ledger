@@ -23,7 +23,8 @@ import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx 
 import { lookStep, lookSwitch } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
-import { buildMapTown } from './render/maptown.js';
+import { buildMapTown, mapTown } from './render/maptown.js';
+import { surfacesWithout } from './render/grime.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
@@ -472,7 +473,8 @@ async function boot() {
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
   // C5 (5.12.2): the look's read and its one switch (eye adaptation on, or the pin alone). Never game state, never saved.
-  hook.look = (o) => lookSwitch(o);
+  // look({ surfaces: true }) adds 5.12.5's list: the map town's pieces with no vertex grime or no macro row
+  hook.look = (o) => (o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root) } : lookSwitch(o));
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.

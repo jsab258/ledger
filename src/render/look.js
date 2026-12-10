@@ -19,6 +19,10 @@ export function lookNum(id) {
   if (!LOOK_ROWS.has(id)) throw new Error('data/look.json holds no number called ' + id);
   return LOOK_ROWS.get(id);
 }
+// 5.12.5: a material's four-number macro row (colour variation, roughness variation, noise frequency a metre, grime
+// amount); the row called default where the data names none for it.
+const MACRO_ROWS = new Map(JSON.parse(LOOK_TEXT).materials.map((m) => [m.id, m.macro]));
+export const lookMacro = (name) => MACRO_ROWS.get(name) || MACRO_ROWS.get('default');
 const CURVES = LW.elevation_keys.curves;
 const GRADE = LW.colour_grade;
 const RAD = Math.PI / 180;

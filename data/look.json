@@ -5,7 +5,7 @@
   "realSecondsPerGameHour": 120
  },
  "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112)",
- "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look.",
+ "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look. materials: one four-number macro row a material (colour variation, roughness variation, noise frequency a metre, grime amount), read by src/render/grime.js; a material the list does not name takes the row called default.",
  "numbers": [
   {
    "id": "look.bloom_levels",
@@ -100,6 +100,68 @@
    "value": 0.45,
    "unit": "",
    "src": "builder's first value (5.12.2 step 8: the local luma range where the unsharp mask is fully off)"
+  },
+  {
+   "id": "look.grime_contact_height_m",
+   "value": 0.2,
+   "unit": "m",
+   "src": "5.12.5 (note value: the bottom 0.2 m of a piece darkened, the contact darkening)"
+  },
+  {
+   "id": "look.grime_contact_rgb",
+   "value": [
+    0.62,
+    0.57,
+    0.5
+   ],
+   "unit": "",
+   "src": "builder's first value (5.12.5: darkened with a slight brown tint; the share of red, green and blue left at the very foot at the default grime amount)"
+  },
+  {
+   "id": "look.grime_up_gain",
+   "value": 0.08,
+   "unit": "",
+   "src": "builder's first value (5.12.5: upward faces brighter)"
+  },
+  {
+   "id": "look.grime_piece_tint",
+   "value": 0.05,
+   "unit": "",
+   "src": "builder's first value (5.12.5: the noise a piece carries of its own, lighter or darker by up to this share)"
+  },
+  {
+   "id": "look.grime_film_share",
+   "value": 0.35,
+   "unit": "",
+   "src": "builder's first value (5.12.5: the dirt film, the share of the grime amount taken off the colour where the wide noise is full)"
+  },
+  {
+   "id": "look.grime_min_piece_m",
+   "value": 0.3,
+   "unit": "m",
+   "src": "builder's first value (5.12.5: a piece lower than this, a kerb face or a step, takes no foot band of its own)"
+  }
+ ],
+ "materials": [
+  {
+   "id": "default",
+   "macro": [
+    0.14,
+    0.1,
+    0.8,
+    0.2
+   ],
+   "src": "5.12.5 (note values: the default macro row; colour variation, roughness variation, noise frequency a metre, grime amount)"
+  },
+  {
+   "id": "asphalt",
+   "macro": [
+    0.2,
+    0.1,
+    0.3,
+    0.3
+   ],
+   "src": "builder's first value (5.12.5: the road's patches are world-space noise, wider and stronger than the default row, in place of patches drawn into the tile)"
   }
  ]
 }

@@ -7,6 +7,7 @@
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
+import { grimeBake, grimed } from './grime.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
@@ -83,6 +84,8 @@ const shape = (pts, uvs, idx) => {
 function put(parent, geos, material, name) {
   const list = geos.filter(Boolean);
   if (!list.length) return null;
+  // 5.12.5: every piece carries its grime bake before it is merged (ground surfaces take no foot band)
+  for (const g of list) grimeBake(g, !material.userData.ground);
   const g = list.length === 1 ? list[0] : mergeGeometries(list, false);
   const m = new THREE.Mesh(g, material);
   m.name = name || '';
@@ -285,8 +288,13 @@ export function buildMapTown(scene, offset, renderer) {
   if (offset) root.position.set(-offset.x, 0, -offset.z);
   scene.add(root);
   mapTown.root = root;
-  const L = (o) => new THREE.MeshLambertMaterial(o);
-  const ground = (t) => L({ map: t, side: THREE.DoubleSide });
+  // 5.12.5: every surface material carries its macro row and draws the grime its pieces are baked with
+  const L = (o) => grimed(new THREE.MeshLambertMaterial(o));
+  const ground = (t, row) => {
+    const m = grimed(new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide }), row);
+    m.userData.ground = true;
+    return m;
+  };
   const paints = new Map();
   const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));
   const texed = new Map();
@@ -295,7 +303,7 @@ export function buildMapTown(scene, offset, renderer) {
     brick: { soot: L({ map: brickTex('soot') }), red: L({ map: brickTex('red') }), yellow: L({ map: brickTex('yellow') }) },
     stone: L({ map: brickTex('stone') }),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
-    asphalt: ground(groundTex('asphalt').map),
+    asphalt: ground(groundTex('asphalt').map, 'asphalt'),
     flags: ground(groundTex('flags').map),
     setts: ground(groundTex('setts').map),
     planks: ground(plainTex('planks')),
@@ -472,7 +480,7 @@ export function buildMapTown(scene, offset, renderer) {
   function doorLeaf(parent, d, z, look, wide, high) {
     const n = bearing(d.facing || 0);
     const key = look.kind + look.col;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, high), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(grimeBake(new THREE.PlaneGeometry(wide, high)), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }));
     m.rotation.y = Math.atan2(n[0], -n[1]);
     m.position.set(d.x + n[0] * 0.05, z + high / 2, -(d.y + n[1] * 0.05));
     m.name = 'door ' + d.id;
@@ -928,7 +936,7 @@ export function buildMapTown(scene, offset, renderer) {
         for (const z of [0.2, 1.05]) part(0.04, 1.4, 0.05, side * 1.55, 0.75, z);
         for (let i = 0; i < 7; i++) part(0.03, 0.03, 0.9, side * 1.55, 0.15 + i * 0.2, 0.2);
       }
-      const m = new THREE.Mesh(mergeGeometries(bars, false), M.iron);
+      const m = new THREE.Mesh(grimeBake(mergeGeometries(bars, false)), M.iron);
       m.position.set(q.x, 0.02, -q.y);
       m.name = 'door ' + q.id;
       m.userData.ledgerDoor = q.id;

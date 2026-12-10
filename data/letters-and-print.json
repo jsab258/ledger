@@ -4689,11 +4689,11 @@
    "licence": "OFL 1.1",
    "licence_text": "production/fonts/oswald/OFL.txt",
    "licence_served": "fonts/OFL-Oswald.txt",
-   "stands_in_for": "condensed gothic capitals",
+   "stands_in_for": "condensed gothic capitals (news bills, gig bills)",
    "use": "the cab office front, the yard gate, letting boards",
    "photo": null,
    "photo_date": null,
-   "photo_owed": "the dated photograph this face is taken from is not on record (build/DECISIONS.md B-109)",
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
    "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
   },
   {
@@ -4705,11 +4705,11 @@
    "licence": "OFL 1.1",
    "licence_text": "production/fonts/alfa-slab-one/OFL.txt",
    "licence_served": "fonts/OFL-AlfaSlabOne.txt",
-   "stands_in_for": "Egyptian and slab, the signwriters' block letters",
+   "stands_in_for": "Egyptian and slab (signwriters' block letters)",
    "use": "trade fascias",
    "photo": null,
    "photo_date": null,
-   "photo_owed": "the dated photograph this face is taken from is not on record (build/DECISIONS.md B-109)",
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
    "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
   },
   {
@@ -4725,7 +4725,7 @@
    "use": "street name plates, signwritten fascias and boards",
    "photo": null,
    "photo_date": null,
-   "photo_owed": "the dated photograph this face is taken from is not on record (build/DECISIONS.md B-109)",
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
    "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7; his ruling of 30 Sep (Marcellus SC on the street name plates)"
   },
   {
@@ -4737,11 +4737,11 @@
    "licence": "OFL 1.1",
    "licence_text": "production/fonts/fraunces/OFL.txt",
    "licence_served": "fonts/OFL-Fraunces.txt",
-   "stands_in_for": "Cooper Black, Souvenir and Windsor of the 1970s and 80s refits",
+   "stands_in_for": "Cooper Black, Souvenir, Windsor (1970s and 80s refits)",
    "use": "cafe, launderette and hairdresser fascias; the script fascias too until a script face is in the repository",
    "photo": null,
    "photo_date": null,
-   "photo_owed": "the dated photograph this face is taken from is not on record (build/DECISIONS.md B-109)",
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
    "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
   },
   {
@@ -4753,11 +4753,11 @@
    "licence": "OFL 1.1",
    "licence_text": "production/fonts/courier-prime/OFL.txt",
    "licence_served": "fonts/OFL-CourierPrime.txt",
-   "stands_in_for": "typewriter (IBM Courier)",
+   "stands_in_for": "typewriter",
    "use": "typed notices",
    "photo": null,
    "photo_date": null,
-   "photo_owed": "the dated photograph this face is taken from is not on record (build/DECISIONS.md B-109)",
+   "photo_owed": "a photograph dated 1986 to 1992 of a sign in this letter, to match the face against, is owed: the repository holds none (4-SIGNAGE-AND-WEAR.md A2 asks for one for any sign; flag B-109, ruled 10 Dec 2026)",
    "src": "production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (Fonts: the 1990 letter each OFL face stands in for); licence allowlist item 7"
   }
  ]

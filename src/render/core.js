@@ -285,12 +285,10 @@ export function groundTex(kind) {
     x.fillRect(0, 0, S, S);
     speckle(x, S, 26000, 0.35, '90,90,95');
     speckle(x, S, 16000, 0.4);
-    for (let i = 0; i < 9; i++) {
-      x.fillStyle = `rgba(${rr() < 0.5 ? '10,10,12' : '60,60,64'},${0.12 + rr() * 0.14})`;
-      x.beginPath();
-      x.ellipse(rr() * S, rr() * S, 30 + rr() * 90, 20 + rr() * 50, rr() * 3, 0, 7);
-      x.fill();
-    }
+    // 5.12.5: no large patch is drawn into the tile (nine once were, and the street showed them again every tile);
+    // the road's patches are its macro row's noise in world space (grime.js). The draws the patches took from the
+    // seeded source are still taken, so every texture made after this one is as it was.
+    for (let i = 0; i < 9 * 7; i++) rr();
     for (let i = 0; i < 9000; i++) {
       const v = 100 + rr() * 60;
       hx.fillStyle = `rgb(${v},${v},${v})`;
