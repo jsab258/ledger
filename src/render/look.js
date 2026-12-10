@@ -1,0 +1,233 @@
+// Builds: 5.4.1 5.4.3 5.12.2 5.10 (C5, the grade and the light). The look's state: the exposure pin, eye adaptation
+// and the colour grade, read from data/light-weather.json (the pin's curve by the sun's elevation, colour_grade by
+// state and by weather) and from the look rows of data/tune.json. Presentation only: nothing here is game state and
+// nothing is saved. Eye adaptation advances with the logic step (lookStep), never with the frame's own time, and is
+// fed by the picture's 7 by 5 grid measured on a drawn frame (effects.js). The pin is his ruling of 29 Oct (one stop
+// darker, never brightened): outdoors adaptation may darken the street but never lifts it above the pin.
+import LW_TEXT from '../../data/light-weather.json' with { type: 'text' };
+import { num } from '../game/data.js';
+import { G } from '../state.js';
+import { nightF } from '../seeing.js';
+
+const LW = JSON.parse(LW_TEXT);
+const CURVES = LW.elevation_keys.curves;
+const GRADE = LW.colour_grade;
+const RAD = Math.PI / 180;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const mix3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+
+const KEY = num('look.adapt_key'),
+  POWER = num('look.adapt_power'),
+  TAU_S = num('look.adapt_time_constant_s'),
+  OUT_MIN = num('look.adapt_outdoor_min'),
+  OUT_MAX = num('look.adapt_outdoor_max'),
+  IN_MIN = num('look.adapt_indoor_min'),
+  IN_MAX = num('look.adapt_indoor_max'),
+  MEASURE_PER_S = num('look.measure_per_s'),
+  SUNSET_DEG = num('look.sunset_elevation_deg'),
+  NIGHT_DEG = num('look.night_below_elevation_deg'),
+  SMALL_HOURS_UNTIL_H = num('look.small_hours_until_h'),
+  GAIN_DAY = num('look.scene_gain_day'),
+  GAIN_NIGHT_LIFT = num('look.scene_gain_night_lift'),
+  GAIN_INSIDE_LIFT = num('look.scene_gain_inside_lift'),
+  STEP_S = 1 / num('tech.fixed_step_hz');
+export const LOOK = {
+  agx: num('look.agx_share'),
+  acesIn: num('look.aces_input_gain'),
+  gridW: num('look.adapt_grid_wide'),
+  gridH: num('look.adapt_grid_high'),
+  centre: num('look.adapt_centre_weight'),
+  vignetteLight: num('look.vignette_light_term'),
+  vignetteClamp: num('look.vignette_clamp'),
+  grainDay: num('look.grain_day'),
+  grainFps: GRADE.grain.fps,
+  curve: GRADE.tone_curve.points_in_out,
+  rendererToneMapping: null, // the renderer's own word on its tone mapping, set by effects.js when it is made
+};
+
+// A curve of light-weather.json elevation_keys at the sun's elevation: between keys in log space where the curve
+// says so, held at its end keys (its how_to_use).
+function curveAt(name, elev) {
+  const c = CURVES[name],
+    k = [...c.keys].sort((a, b) => a[0] - b[0]);
+  if (elev <= k[0][0]) return k[0][1];
+  if (elev >= k[k.length - 1][0]) return k[k.length - 1][1];
+  for (let i = 0; i < k.length - 1; i++) {
+    const [e0, v0] = k[i],
+      [e1, v1] = k[i + 1];
+    if (elev >= e0 && elev <= e1) {
+      const f = (elev - e0) / (e1 - e0);
+      return c.log ? Math.exp(Math.log(v0) + f * (Math.log(v1) - Math.log(v0))) : mix(v0, v1, f);
+    }
+  }
+  return k[0][1];
+}
+const PIN_TOP = Math.max(...CURVES.exposure_pin.keys.map((k) => k[1]));
+
+// The sun's centre elevation in degrees at a game minute, by the NOAA solar equations the data's own rows were
+// computed with (light-weather.json sun_anchors src), at the data's place (location) from the calendar's first day;
+// the clock is local civil time, summer time or not as each day of the data says. No refraction: sunset is -0.833.
+const START_MS = Date.UTC(...LW.calendar.starts.split('-').map((v, i) => (i === 1 ? +v - 1 : +v)));
+const SUMMER_H = { BST: 1, GMT: 0 };
+export function sunAt(t) {
+  const dayN = Math.floor(t / 1440),
+    row = LW.days[clamp(dayN, 0, LW.days.length - 1)],
+    utcMin = (t % 1440) - 60 * (SUMMER_H[row.clock] || 0);
+  const jd = (START_MS + dayN * 86400000) / 86400000 + 2440587.5 + utcMin / 1440,
+    T = (jd - 2451545) / 36525;
+  const L0 = (280.46646 + T * (36000.76983 + 0.0003032 * T)) % 360,
+    M = 357.52911 + T * (35999.05029 - 0.0001537 * T),
+    ecc = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const C = Math.sin(M * RAD) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * M * RAD) * (0.019993 - 0.000101 * T) + Math.sin(3 * M * RAD) * 0.000289;
+  const om = 125.04 - 1934.136 * T,
+    lam = L0 + C - 0.00569 - 0.00478 * Math.sin(om * RAD);
+  const eps = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - 0.001813 * T))) / 60) / 60 + 0.00256 * Math.cos(om * RAD);
+  const decl = Math.asin(Math.sin(eps * RAD) * Math.sin(lam * RAD));
+  const y = Math.tan((eps * RAD) / 2) ** 2;
+  const eot = (4 / RAD) * (y * Math.sin(2 * L0 * RAD) - 2 * ecc * Math.sin(M * RAD) + 4 * ecc * y * Math.sin(M * RAD) * Math.cos(2 * L0 * RAD) - 0.5 * y * y * Math.sin(4 * L0 * RAD) - 1.25 * ecc * ecc * Math.sin(2 * M * RAD));
+  const solarMin = (((utcMin + eot + 4 * LW.location.lon_deg_e) % 1440) + 1440) % 1440,
+    ha = solarMin / 4 - 180,
+    lat = LW.location.lat_deg_n * RAD;
+  const cosZ = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha * RAD);
+  return { elevation: 90 - Math.acos(clamp(cosZ, -1, 1)) / RAD, morning: ha < 0 };
+}
+
+// The state of light-weather.json (states, less "state_") at an elevation and clock hour: day above sunset, dusk and
+// dawn from there to the night line, small hours from midnight to their end, night otherwise (colour_grade
+// state_for_elevation and each state's range).
+function stateAt(elev, morning, clockH) {
+  if (elev > SUNSET_DEG) return 'day';
+  if (elev > NIGHT_DEG) return morning ? 'dawn' : 'dusk';
+  return clockH < SMALL_HOURS_UNTIL_H ? 'small_hours' : 'night';
+}
+const FIELDS = ['white_balance_K', 'contrast', 'saturation', 'lift_rgb', 'gamma_rgb', 'gain_rgb', 'grain', 'vignette', 'bloom'];
+const copyGrade = (g) => Object.fromEntries(FIELDS.map((f) => [f, Array.isArray(g[f]) ? g[f].slice() : g[f]]));
+// The grade at an elevation: a state's own numbers in that state; through dusk and dawn a linear mix, day to dusk
+// over the first half of the fall to the night line and dusk to night over the second, the white balance by its own
+// curve (colour_grade state_for_elevation; B-103).
+function gradeAt(state, elev) {
+  const by = GRADE.by_state;
+  if (state === 'day') return copyGrade(by.day);
+  if (state === 'night' || state === 'small_hours') return copyGrade(by.night);
+  const t = clamp((SUNSET_DEG - elev) / (SUNSET_DEG - NIGHT_DEG), 0, 1),
+    a = t < 0.5 ? by.day : by.dusk,
+    b = t < 0.5 ? by.dusk : by.night,
+    f = t < 0.5 ? t * 2 : t * 2 - 1,
+    g = {};
+  for (const k of FIELDS) g[k] = Array.isArray(a[k]) ? mix3(a[k], b[k], f) : mix(a[k], b[k], f);
+  g.white_balance_K = curveAt('white_balance_K', elev);
+  return g;
+}
+
+// Eye adaptation (5.12.2 step 2). scene: the picture's centre-weighted log average of scene luminance, as last
+// measured on a drawn frame; value: the factor now applied; on: the look switch (off draws the pin alone).
+const A = { on: true, value: 1, target: 1, scene: null, inside: false, steps: 0, measuredAt: -1e9, wantFrame: false };
+const K_STEP = 1 - Math.exp(-STEP_S / TAU_S);
+const bounds = () => (A.inside ? [IN_MIN, IN_MAX] : [OUT_MIN, OUT_MAX]);
+
+// The browser scene's light, in the pin's units (B-103): by day one fixed share; at dusk and night the prototype's
+// lamps and windows are not yet on the data's curves (C7), so the share rises as the pin falls and their picture
+// stands until then.
+function sceneGain(pin, inside) {
+  return GAIN_DAY * (PIN_TOP / pin) * (inside ? GAIN_INSIDE_LIFT : mix(1, GAIN_NIGHT_LIFT, nightF()));
+}
+// The look now, as plain data (the look read of the test hook; README of test/oracles/C5).
+export function lookNow() {
+  const sun = sunAt(G.t),
+    clockH = (G.t % 1440) / 60,
+    state = stateAt(sun.elevation, sun.morning, clockH),
+    pin = curveAt('exposure_pin', sun.elevation),
+    grade = gradeAt(state, sun.elevation),
+    wk = GRADE.by_weather[G.weather && G.weather.kind] ? G.weather.kind : 'dry_overcast',
+    w = GRADE.by_weather[wk],
+    gain = sceneGain(pin, A.inside);
+  return {
+    state,
+    indoor: A.inside,
+    adaptation: A.value,
+    adaptationOn: A.on,
+    adaptationTarget: A.target,
+    pin,
+    sunElevationDeg: sun.elevation,
+    sceneGain: gain,
+    exposure: pin * gain * (A.on ? A.value : 1),
+    grade: Object.fromEntries(FIELDS.slice(0, 6).map((f) => [f, grade[f]])),
+    grain: grade.grain,
+    vignette: grade.vignette,
+    bloom: grade.bloom,
+    grainAmount: (LOOK.grainDay * grade.grain) / GRADE.by_state.day.grain,
+    grainFrame: Math.floor(A.steps * STEP_S * LOOK.grainFps),
+    weather: { id: wk, saturation_mult: w.saturation_mult, contrast_mult: w.contrast_mult, lift_blue_add: w.lift_blue_add },
+    toneMap: { agx: LOOK.agx, acesInputGain: LOOK.acesIn },
+    rendererToneMapping: LOOK.rendererToneMapping ? LOOK.rendererToneMapping() : null,
+    measuredSceneLuminance: A.scene,
+    steps: A.steps,
+  };
+}
+// One logic step of eye adaptation: toward (key / the exposed average) to its power, inside the clamp of where the
+// camera is, with the time constant on the step clock. True when the look asks for a drawn frame now (the camera's
+// space has just changed, so the last measure is of another place).
+export function lookStep() {
+  A.steps++;
+  const [lo, hi] = bounds();
+  if (A.scene != null && A.scene > 0) {
+    const sun = sunAt(G.t),
+      pin = curveAt('exposure_pin', sun.elevation);
+    A.target = clamp(Math.pow(KEY / (A.scene * pin * sceneGain(pin, A.inside)), POWER), lo, hi);
+  } else A.target = clamp(1, lo, hi);
+  A.value = clamp(A.value + (A.target - A.value) * K_STEP, lo, hi);
+  const want = A.wantFrame;
+  A.wantFrame = false;
+  return want;
+}
+// The camera's space: a room or the street. Outdoors the clamp holds at once (never brighter than the pin).
+export function lookInside(inside) {
+  if (A.inside === !!inside) return;
+  A.inside = !!inside;
+  const [lo, hi] = bounds();
+  A.value = clamp(A.value, lo, hi);
+  A.wantFrame = true;
+  A.measuredAt = -1e9;
+}
+// A drawn frame asks whether its picture should be measured (at most so many times a second of step time), and
+// hands the measure back: the cells' luminances, row by row.
+export const lookWantsMeasure = () => (A.steps - A.measuredAt) * STEP_S * MEASURE_PER_S >= 1;
+export function lookMeasured(cells) {
+  let sum = 0,
+    wsum = 0;
+  const W = LOOK.gridW,
+    H = LOOK.gridH;
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) {
+      const dx = (i + 0.5) / W - 0.5,
+        dy = (j + 0.5) / H - 0.5,
+        w = 1 + LOOK.centre * (1 - Math.min(1, 2 * Math.hypot(dx, dy)));
+      sum += w * Math.log(Math.max(cells[j * W + i], 1e-6));
+      wsum += w;
+    }
+  A.scene = Math.exp(sum / wsum);
+  A.measuredAt = A.steps;
+}
+// The look switch of the test hook: look() reads; look({ adaptation: false }) draws the pin alone from the next
+// frame, look({ adaptation: true }) puts adaptation back. Never saved.
+export function lookSwitch(o) {
+  if (o && typeof o === 'object' && typeof o.adaptation === 'boolean') A.on = o.adaptation;
+  return lookNow();
+}
+// The white balance as three gains in linear sRGB: light of the grade's temperature draws neutral (the camera's
+// white balance, as the shared grade's white temperature works), by the CIE daylight locus, luminance kept.
+export function whiteBalance(K) {
+  const rgb = (T) => {
+    const x = T <= 7000 ? -4.607e9 / T ** 3 + 2.9678e6 / T ** 2 + 99.11 / T + 0.244063 : -2.0064e9 / T ** 3 + 1.9018e6 / T ** 2 + 247.48 / T + 0.23704,
+      y = -3 * x * x + 2.87 * x - 0.275,
+      X = x / y,
+      Z = (1 - x - y) / y;
+    return [3.2406 * X - 1.5372 - 0.4986 * Z, -0.9689 * X + 1.8758 + 0.0415 * Z, 0.0557 * X - 0.204 + 1.057 * Z];
+  };
+  const a = rgb(6504),
+    b = rgb(clamp(K, 4000, 25000)),
+    g = a.map((v, i) => v / b[i]),
+    l = 0.2126 * g[0] + 0.7152 * g[1] + 0.0722 * g[2];
+  return g.map((v) => v / l);
+}

@@ -1,3 +1,5 @@
+// Builds: 5.12.2 5.4.1 5.4.3 5.12.9 AX-11 (C5: the high-range picture, one post chain for exposure, grade and tone
+// map, the sky with no cloud layer of its own, the light cue at the frame's corners).
 // Renderer, weather and time of day: overcast sky, real dusk, sodium lamps striking, rain, mist, gulls, the Humber.
 import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex } from './core.js';
 import { stepExtras } from './extras.js';
@@ -5,7 +7,8 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
+import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance } from './look.js';
 import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
@@ -58,7 +61,11 @@ export function initRenderer(cv) {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
   // the harness reads what is drawn through this renderer (harness/reads: attach, view, drawn, doors)
   if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  // 5.12.2: the scene is drawn in high range with the renderer's own tone mapping off; the one post chain below
+  // applies exposure, grade and tone map
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1;
+  LOOK.rendererToneMapping = () => (renderer.toneMapping === THREE.NoToneMapping ? 'none' : 'on');
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
@@ -102,21 +109,16 @@ export function initRenderer(cv) {
         cGlow: { value: new THREE.Color(1.0, 0.42, 0.12) },
         uGlow: { value: 0 },
         uDusk: { value: 0 },
-        uTime: U.uTime,
-        tNoise: U.tNoise,
       },
       vertexShader:
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
-      void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
-        vec2 p = d.xz / (h + 0.18), u1 = p * 0.07 + vec2(uTime * 0.0016, uTime * 0.0006), u2 = p * 0.19 + vec2(uTime * 0.0042, -uTime * 0.0011);
-        float lo = texture2D(tNoise, u1).r * 0.55 + texture2D(tNoise, u1 * 2.3 + 0.37).g * 0.3 + texture2D(tNoise, u1 * 5.1).b * 0.15;      // the high deck, slow
-        float hi = texture2D(tNoise, u2).g * 0.6 + texture2D(tNoise, u2 * 2.9 + 0.11).r * 0.4;                                             // low scud, quicker
-        float cl = smoothstep(0.3, 0.75, lo), sc = smoothstep(0.5, 0.8, hi) * 0.55;
-        c *= 0.66 + 0.52 * lo; c = mix(c, c * 0.6, sc); c += (cHor - c) * 0.25 * cl * (1.0 - h);
+      // 5.12.9 item 3: no drawn cloud of its own. An even overcast from the horizon's grey to the top's, at the level
+      // the old sky averaged (the sky photograph of 15 Sep is owed art); the dusk's glow and the town's at night stay.
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; varying vec3 vD;
+      void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
-        c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * (0.35 + 0.9 * lo); c += uDusk * vec3(0.5, 0.2, 0.25) * sc * 0.25 * west;
-        c += cGlow * uGlow * pow(1.0 - h, 7.0) * (0.5 + 0.7 * lo);
+        c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.8;
+        c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.85;
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
@@ -255,6 +257,49 @@ function mkRain(n) {
   rain.layers.set(1);
   scene.add(rain);
 }
+// 5.12.2 step 2: the picture's 7 by 5 grid for eye adaptation, read from the high-range scene before bloom and
+// exposure, on the frames the look asks for. Each cell is the mean scene luminance of its part of the picture,
+// written as a 16-bit log value so that any card can read it back.
+class MeasurePass extends Pass {
+  constructor() {
+    super();
+    this.needsSwap = false;
+    const W = LOOK.gridW,
+      H = LOOK.gridH;
+    this.rt = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    this.bytes = new Uint8Array(W * H * 4);
+    this.cells = new Float32Array(W * H);
+    this.quad = new FullScreenQuad(
+      new THREE.ShaderMaterial({
+        depthTest: false,
+        depthWrite: false,
+        uniforms: { tDiffuse: { value: null }, uCell: { value: new THREE.Vector2(1 / W, 1 / H) } },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+        fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uCell; varying vec2 vUv;
+          void main(){ float s = 0.0;
+            for (int j = 0; j < 8; j++) for (int i = 0; i < 8; i++) { vec2 o = (vec2(float(i), float(j)) + 0.5) / 8.0 - 0.5; s += dot(texture2D(tDiffuse, vUv + o * uCell).rgb, vec3(0.2126, 0.7152, 0.0722)); }
+            float v = floor(clamp((log2(max(s / 64.0, 1e-6)) + 16.0) / 32.0, 0.0, 1.0) * 65535.0), hi = floor(v / 256.0);
+            gl_FragColor = vec4(hi / 255.0, (v - hi * 256.0) / 255.0, 0.0, 1.0); }`,
+      }),
+    );
+  }
+  render(renderer, writeBuffer, readBuffer) {
+    if (!lookWantsMeasure()) return;
+    this.quad.material.uniforms.tDiffuse.value = readBuffer.texture;
+    const old = renderer.getRenderTarget();
+    renderer.setRenderTarget(this.rt);
+    this.quad.render(renderer);
+    renderer.readRenderTargetPixels(this.rt, 0, 0, LOOK.gridW, LOOK.gridH, this.bytes);
+    renderer.setRenderTarget(old);
+    for (let i = 0; i < this.cells.length; i++)
+      this.cells[i] = Math.pow(2, ((this.bytes[i * 4] * 256 + this.bytes[i * 4 + 1]) / 65535) * 32 - 16);
+    lookMeasured(this.cells);
+  }
+  dispose() {
+    this.rt.dispose();
+    this.quad.dispose();
+  }
+}
 export function setQuality(q) {
   const Q = QUAL[q] || QUAL.high;
   fx.Q = Q;
@@ -278,27 +323,59 @@ export function resize(rebuild) {
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new MeasurePass());
     bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 0.92);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
-    composer.addPass(new OutputPass());
+    // 5.12.2: one chain on the high-range picture, in the part's order (the exposure pin times eye adaptation;
+    // white balance, lift, gamma and gain, contrast and saturation from colour_grade; the tone map, ACES by the
+    // Hill fit blended with AgX; then, for the display, the grade's tone curve, the corners' light cue, grain and
+    // dither). The library's own tone map functions are used as they stand; its ACES divides by 0.6 inside, which
+    // uAcesIn carries so the input gain is the data row's.
     grade = new ShaderPass({
       uniforms: {
         tDiffuse: { value: null },
-        uTime: { value: 0 },
-        uHurt: { value: 0 },
-        uFade: { value: 1 },
-        uNight: { value: 0 },
+        toneMappingExposure: { value: 1 },
+        uExposure: { value: 1 },
+        uWB: { value: new THREE.Vector3(1, 1, 1) },
+        uLift: { value: new THREE.Vector3(0, 0, 0) },
+        uInvGamma: { value: new THREE.Vector3(1, 1, 1) },
+        uGain: { value: new THREE.Vector3(1, 1, 1) },
+        uContrast: { value: 1 },
+        uSat: { value: 1 },
+        uAgx: { value: LOOK.agx },
+        uAcesIn: { value: LOOK.acesIn * 0.6 },
+        uCurveIn: { value: LOOK.curve.map((q) => q[0]) },
+        uCurveOut: { value: LOOK.curve.map((q) => q[1]) },
+        uCorner: { value: 0 },
         uLight: { value: 1 },
+        uGrain: { value: 0 },
+        uSeed: { value: 0 },
+        uFade: { value: 1 },
+        uRes: { value: new THREE.Vector2(pw, ph) },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; varying vec2 vUv;
-        void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; float l = dot(c, vec3(0.299, 0.587, 0.114));
-          c = mix(vec3(l), c, 0.88); c *= mix(vec3(0.965, 1.0, 1.05), vec3(1.07, 0.99, 0.88), uNight); c += vec3(-0.010, 0.004, 0.016) * (1.0 - l); c += vec3(0.028, 0.010, -0.02) * smoothstep(0.45, 1.0, l);
-          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12)); float vig = smoothstep(mix(0.70, 1.04, uLight), mix(0.13, 0.34, uLight), vd); c *= mix(mix(0.20, 0.74, uLight) - 0.07 * uNight, 1.0, vig);
-          float g = fract(sin(dot(vUv * vec2(1920.0, 1080.0) + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453); c += (g - 0.5) * 0.04;
-          c = mix(c, vec3(0.22, 0.0, 0.0), uHurt * (1.0 - vig) * 0.85); gl_FragColor = vec4(c * uFade, 1.0); }`,
+      fragmentShader: `#include <tonemapping_pars_fragment>
+        uniform sampler2D tDiffuse; uniform float uExposure; uniform vec3 uWB; uniform vec3 uLift; uniform vec3 uInvGamma; uniform vec3 uGain; uniform float uContrast; uniform float uSat; uniform float uAgx; uniform float uAcesIn;
+        uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform float uGrain; uniform float uSeed; uniform float uFade; uniform vec2 uRes; varying vec2 vUv;
+        const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+        float curve(float x){ float y = uCurveOut[4]; for (int i = 3; i >= 0; i--) { if (x <= uCurveIn[i + 1]) y = mix(uCurveOut[i], uCurveOut[i + 1], clamp((x - uCurveIn[i]) / (uCurveIn[i + 1] - uCurveIn[i]), 0.0, 1.0)); } return y; }
+        vec3 enc(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0031308), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+          c *= uExposure;                                                                  // the pin times eye adaptation
+          c *= uWB; c = pow(max(c * uGain + uLift, 0.0), uInvGamma);                       // white balance; lift, gamma, gain
+          c = 0.18 * pow(c / 0.18, vec3(uContrast));                                       // contrast about mid grey
+          c = max(mix(vec3(dot(c, LUMA)), c, uSat), 0.0);                                  // saturation
+          c = mix(ACESFilmicToneMapping(c * uAcesIn), AgXToneMapping(c), uAgx);            // the tone map
+          c = enc(c); c = vec3(curve(c.r), curve(c.g), curve(c.b));                        // to the display; the tone curve
+          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12));
+          c *= 1.0 - uCorner * smoothstep(mix(0.13, 0.34, uLight), mix(0.70, 1.04, uLight), vd);   // the light cue: dark corners
+          float l = dot(c, LUMA);
+          c += (hash(vUv * uRes + uSeed * 61.0) - 0.5) * 2.0 * uGrain * smoothstep(0.0, 0.12, l) * (1.0 - 0.6 * smoothstep(0.6, 1.0, l));
+          c += (hash(vUv * uRes + 17.0) - 0.5) * (2.0 / 255.0);
+          gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
     composer.addPass(grade);
     if (reflRT) reflRT.dispose();
@@ -313,11 +390,13 @@ export function resize(rebuild) {
   }
   composer.setPixelRatio(1);
   composer.setSize(pw, ph);
+  grade.uniforms.uRes.value.set(pw, ph);
   if (reflRT)
     reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
 }
 export function setInside(room) {
   fx.inside = !!room;
+  lookInside(!!room); // 5.12.2: indoors eye adaptation has the room's range
   U.uInside.value = room ? 1 : 0;
   if (room) {
     roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
@@ -448,7 +527,6 @@ export function frame(dt, t, cost) {
   fill.position.copy(camera.position);
   fill.position.y += 1.5;
   stepExtras(dt, t, n, w, h, hor, scene.fog.color, camera, ins);
-  renderer.toneMappingExposure = ins ? 1.05 : lerp(0.92, 1.08, n);
   sky.position.copy(camera.position);
   sky.visible = !ins;
   water.visible = !ins;
@@ -522,11 +600,24 @@ export function frame(dt, t, cost) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     bloom.strength = ins ? 0.22 : 0.3 + n * 0.22 + w.mist * 0.12;
   }
-  grade.uniforms.uTime.value = t;
-  grade.uniforms.uHurt.value = fx.hurt;
-  grade.uniforms.uFade.value = fx.fade;
-  grade.uniforms.uNight.value = n;
-  grade.uniforms.uLight.value = fx.light;
+  // the look now (look.js): the pin by the sun's elevation times eye adaptation, and the grade by state and weather
+  const L = lookNow(),
+    gu = grade.uniforms,
+    g = L.grade,
+    wb = whiteBalance(g.white_balance_K);
+  gu.uExposure.value = L.exposure;
+  gu.uWB.value.set(wb[0], wb[1], wb[2]);
+  gu.uLift.value.set(g.lift_rgb[0], g.lift_rgb[1], g.lift_rgb[2] + L.weather.lift_blue_add);
+  gu.uInvGamma.value.set(1 / g.gamma_rgb[0], 1 / g.gamma_rgb[1], 1 / g.gamma_rgb[2]);
+  gu.uGain.value.set(g.gain_rgb[0], g.gain_rgb[1], g.gain_rgb[2]);
+  gu.uContrast.value = g.contrast * L.weather.contrast_mult;
+  gu.uSat.value = g.saturation * L.weather.saturation_mult;
+  // AX-11's light cue: corner darkness = the state's base + the light term x (1 - the light at Frank), clamped
+  gu.uCorner.value = clamp(L.vignette + LOOK.vignetteLight * (1 - fx.light), 0, LOOK.vignetteClamp);
+  gu.uLight.value = fx.light;
+  gu.uGrain.value = L.grainAmount;
+  gu.uSeed.value = L.grainFrame;
+  gu.uFade.value = fx.fade;
   renderReflection();
   composer.render(dt);
   // hold the frame rate by trading resolution
