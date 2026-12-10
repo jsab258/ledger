@@ -454,7 +454,8 @@
     "build": "24b1aa03c480",
     "merged_from": "stage-1-wip/C5 at 5f501347b brought up to date (ab196f267), one merge commit",
     "carried": "B-103 and B-111: dusk and night held as the prototype drew them until C7; B-107: no picture cue of being hurt, for B4; B-109 and B-110: dated photographs and script faces owed art; B-119: dead band 0.08, cause not run down; texture baker and label atlas not built (B-123, B-126), for the advisor; harbour mist and distance fog pre-existing, carried to C6 against his no-fog pick of 25 Nov; the cab radio's knob canvas on every face of its box (a content risk for C4); data/tune.json at 509,528 of 512,000 bytes; no driver to freeze, no save to pin"
-   }
+   },
+   "green_commit": "d2b95ffd3316e8a3edff3e45c286463a6f3fd39f"
   },
   {
    "id": "C6",
