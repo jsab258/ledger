@@ -463,6 +463,166 @@
    "basis": "none",
    "chosen": false,
    "note": "Dither amplitude in the final pass, against banding in the grey sky."
+  },
+  {
+   "key": "grime.macro_colour_variation",
+   "value": 0.14,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.5, code note 2.6 (note value: the default macro row 0.14, 0.1, 0.8, 0.2)",
+   "basis": "none",
+   "chosen": false,
+   "note": "World-space colour variation on every grimed material (the macro row's first number)."
+  },
+  {
+   "key": "grime.macro_roughness_variation",
+   "value": 0.1,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.5, code note 2.6 (note value: the default macro row 0.14, 0.1, 0.8, 0.2)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The macro row's second number; the map town's grimed materials are Lambert, with no roughness for it to act on yet."
+  },
+  {
+   "key": "grime.macro_noise_per_m",
+   "value": 0.8,
+   "unit": "per metre",
+   "group": "look",
+   "src": "5.12.5, code note 2.6 (note value: the default macro row 0.14, 0.1, 0.8, 0.2)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The macro row's noise frequency a metre, in world space so tiling never repeats."
+  },
+  {
+   "key": "grime.macro_grime_amount",
+   "value": 0.2,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.5, code note 2.6 (note value: the default macro row 0.14, 0.1, 0.8, 0.2)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The macro row's grime amount: how much the dirt patches darken."
+  },
+  {
+   "key": "grime.contact_height_m",
+   "value": 0.2,
+   "unit": "m",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 1 (note value: the bottom 0.2 m darkened)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Contact darkening runs from a piece's base up this far."
+  },
+  {
+   "key": "grime.contact_dark",
+   "value": 0.4,
+   "unit": "share",
+   "group": "look",
+   "src": "builder's first value (C5, B-116): the note darkens the bottom 0.2 m without a number",
+   "basis": "none",
+   "chosen": true,
+   "note": "How much darker a piece is at its very base."
+  },
+  {
+   "key": "grime.contact_tint_r",
+   "value": 1.0,
+   "unit": "multiplier",
+   "group": "look",
+   "src": "builder's first value (C5, B-116): the note's slight brown tint",
+   "basis": "none",
+   "chosen": true,
+   "note": "Contact darkening's tint, red."
+  },
+  {
+   "key": "grime.contact_tint_g",
+   "value": 0.93,
+   "unit": "multiplier",
+   "group": "look",
+   "src": "builder's first value (C5, B-116)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Contact darkening's tint, green."
+  },
+  {
+   "key": "grime.contact_tint_b",
+   "value": 0.84,
+   "unit": "multiplier",
+   "group": "look",
+   "src": "builder's first value (C5, B-116)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Contact darkening's tint, blue."
+  },
+  {
+   "key": "grime.up_bright",
+   "value": 0.06,
+   "unit": "share",
+   "group": "look",
+   "src": "builder's first value (C5, B-116): the note's upward faces brighter, without a number",
+   "basis": "none",
+   "chosen": true,
+   "note": "Faces turned up are this much brighter."
+  },
+  {
+   "key": "grime.flat_extent_m",
+   "value": 0.3,
+   "unit": "m",
+   "group": "look",
+   "src": "builder's first value (C5, B-116)",
+   "basis": "none",
+   "chosen": true,
+   "note": "A piece less tall than this (a road, flags, setts) gets the variation but no contact band."
+  },
+  {
+   "key": "look.cvd_protanopia",
+   "value": "0.152286 1.052583 -0.204868; 0.114503 0.786281 0.099216; -0.003882 -0.048116 1.051998",
+   "unit": "3 by 3 matrix, rows",
+   "group": "look",
+   "src": "AX-11 (three colour-blind filters offered); Machado, Oliveira and Fernandes 2009, severity 1, linear RGB: the same matrices C5-O8 simulates with",
+   "basis": "none",
+   "chosen": true,
+   "note": "A colour-blind filter: the picture's colour simulated through the matrix, and what that loses shifted into channels the eye still tells apart."
+  },
+  {
+   "key": "look.cvd_deuteranopia",
+   "value": "0.367322 0.860646 -0.227968; 0.280085 0.672501 0.047413; -0.01182 0.04294 0.968881",
+   "unit": "3 by 3 matrix, rows",
+   "group": "look",
+   "src": "AX-11 (three colour-blind filters offered); Machado, Oliveira and Fernandes 2009, severity 1, linear RGB: the same matrices C5-O8 simulates with",
+   "basis": "none",
+   "chosen": true,
+   "note": "A colour-blind filter: the picture's colour simulated through the matrix, and what that loses shifted into channels the eye still tells apart."
+  },
+  {
+   "key": "look.cvd_tritanopia",
+   "value": "1.255528 -0.076749 -0.178779; -0.078411 0.930809 0.147602; 0.004733 0.691367 0.3039",
+   "unit": "3 by 3 matrix, rows",
+   "group": "look",
+   "src": "AX-11 (three colour-blind filters offered); Machado, Oliveira and Fernandes 2009, severity 1, linear RGB: the same matrices C5-O8 simulates with",
+   "basis": "none",
+   "chosen": true,
+   "note": "A colour-blind filter: the picture's colour simulated through the matrix, and what that loses shifted into channels the eye still tells apart."
+  },
+  {
+   "key": "look.cvd_shift_red_green",
+   "value": "0 0 0; 0.7 1 0; 0.7 0 1",
+   "unit": "3 by 3 matrix, rows",
+   "group": "look",
+   "src": "daltonisation's error shift for red-green (Fidaner, Lin and Ozguven 2005, as recalled; unverified, B-117)",
+   "basis": "none",
+   "chosen": true,
+   "note": "A colour-blind filter: the picture's colour simulated through the matrix, and what that loses shifted into channels the eye still tells apart."
+  },
+  {
+   "key": "look.cvd_shift_blue_yellow",
+   "value": "1 0 0.7; 0 1 0.7; 0 0 0",
+   "unit": "3 by 3 matrix, rows",
+   "group": "look",
+   "src": "builder's first value (C5, B-117): the red-green shift mirrored, the blue-yellow error moved into red and green",
+   "basis": "none",
+   "chosen": true,
+   "note": "A colour-blind filter: the picture's colour simulated through the matrix, and what that loses shifted into channels the eye still tells apart."
   }
  ]
 }

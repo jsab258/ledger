@@ -32,7 +32,7 @@ import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
 import { roomExists, roomCentre, roomName, roadAhead, groundAt, SIGNS, PLATES } from './game/mapwalk.js';
-import { buildActors, syncActors } from './render/sync.js';
+import { buildActors, syncActors, placeForMeter } from './render/sync.js';
 import { loadPeople, peopleInfo, buildCharR, poseCharR, poseClip } from './render/rig.js';
 import {
   ui,
@@ -1406,7 +1406,8 @@ function fixedStep() {
     logic(STEP_SECONDS);
     JOBS.work();
     // C5 (5.12.2 step 2): eye adaptation moves with the logic step, its meter reading the game's camera (render only)
-    lookStep(STEP_SECONDS, hour(), fx.inside, window.LEDGER_NORENDER ? null : gfx());
+    // (the meter places the actors as the next drawn frame will, render only: placeForMeter, B-114)
+    lookStep(STEP_SECONDS, hour(), fx.inside, window.LEDGER_NORENDER ? null : { ...gfx(), place: placeForMeter });
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();
     TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t, slowestPass());
@@ -1666,7 +1667,6 @@ function loop(now) {
       ph === 'play' && !G.tom.inCar ? Math.min(1, Math.max(0, G.tom.light == null ? 1 : G.tom.light)) : 0.8;
     fx.light += (want - fx.light) * Math.min(1, dt * 2.2);
   } // the corners lift in light and close in in shadow
-  fx.hurt = ph === 'play' ? Math.max(0, G.tom.hurt - 0.25) * (0.75 + Math.sin(time * 5) * 0.25) : 0;
   syncActors(dt, camera);
   if (ph !== 'title') hud(dt);
   padStep();

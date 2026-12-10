@@ -42,7 +42,8 @@ let renderer,
 const QUAL = {
   low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0 },
   medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0 },
-  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 4 },
+  // 5.12.9 item 2: no 4x anti-aliasing on the high-range target; FXAA in the final pass smooths instead
+  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 0 },
 };
 const col = (h) => new THREE.Color(h);
 const C = {
@@ -294,7 +295,6 @@ export function resize(rebuild) {
       uniforms: {
         tDiffuse: { value: null },
         uTime: { value: 0 },
-        uHurt: { value: 0 },
         uFade: { value: 1 },
         uNight: { value: 0 },
         uLight: { value: 1 },
@@ -310,14 +310,14 @@ export function resize(rebuild) {
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       // in display space: chromatic aberration's fetch (radial, the radius squared), then split toning (cool shadows,
-      // by state) and the vignette on the fetched colour, then the hurt edge and the fade
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; uniform float uVig; uniform float uVigIn; uniform float uVigCorner;
+      // by state) and the vignette on the fetched colour, then the fade (5.12.9 item 6: no red edge when hurt)
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uFade; uniform float uNight; uniform float uLight; uniform float uVig; uniform float uVigIn; uniform float uVigCorner;
         uniform float uSplit; uniform vec3 uSplitSh; uniform float uSplitLo; uniform float uSplitHi; uniform float uCA; varying vec2 vUv;
         void main(){ vec2 q = vUv - 0.5; vec2 off = q * dot(q, q) * uCA;
           vec3 c = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
           float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c *= mix(mix(vec3(1.0), uSplitSh, uSplit), vec3(1.0), smoothstep(uSplitLo, uSplitHi, l));
-          float vd = length(q * vec2(1.0, 1.12)); float v = smoothstep(uVigIn, uVigCorner, vd); float vig = 1.0 - v; c *= 1.0 - uVig * v;
-          c = mix(c, vec3(0.22, 0.0, 0.0), uHurt * (1.0 - vig) * 0.85); gl_FragColor = vec4(c * uFade, 1.0); }`,
+          float vd = length(q * vec2(1.0, 1.12)); float v = smoothstep(uVigIn, uVigCorner, vd); c *= 1.0 - uVig * v;
+          gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
     composer.addPass(grade);
     finalPass = makeFinalPass(ShaderPass);
@@ -555,7 +555,6 @@ export function frame(dt, t, cost) {
     bloom.halation = b.halation;
   }
   grade.uniforms.uTime.value = t;
-  grade.uniforms.uHurt.value = fx.hurt;
   grade.uniforms.uFade.value = fx.fade;
   grade.uniforms.uNight.value = n;
   grade.uniforms.uLight.value = fx.light;

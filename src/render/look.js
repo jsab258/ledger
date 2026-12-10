@@ -6,7 +6,7 @@
 // Numbers: light-weather.json (the pin, the browser unit, the grade, the place and calendar) and data/tune.json
 // look.* (adaptation and tone map rows, each with its src).
 import { elevation_keys, colour_grade, location, calendar } from '../../data/light-weather.json';
-import { num } from '../game/data.js';
+import { num, text } from '../game/data.js';
 import { THREE } from './core.js';
 import { G } from '../state.js';
 
@@ -287,9 +287,10 @@ function weights() {
   return W;
 }
 function meter(gfx) {
-  const { renderer, scene, camera, meterRender, setLights } = gfx;
+  const { renderer, scene, camera, meterRender, setLights, place } = gfx;
   if (!renderer || !scene || !camera || !meterRender) return null;
   meterParts();
+  if (place) place(camera); // the people and Frank where the next drawn frame puts them (a room with its people in it)
   if (setLights) setLights(); // the room's light or the street's, as the next drawn frame will have it
   const old = renderer.getRenderTarget();
   renderer.setRenderTarget(meterRT);
@@ -391,10 +392,13 @@ export function makeFinalPass(ShaderPass) {
       uSharpLo: { value: A.unsharpLo },
       uSharpHi: { value: A.unsharpHi },
       uDither: { value: A.dither },
+      uCvdOn: { value: 0 },
+      uCvd: { value: new THREE.Matrix3() },
+      uCvdShift: { value: new THREE.Matrix3() },
     },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uTexel; uniform float uTime; uniform float uGrain; uniform float uGrainFps;
-      uniform float uEdgeMin; uniform float uEdge; uniform float uEdgeSharp; uniform float uSharp; uniform float uSharpLo; uniform float uSharpHi; uniform float uDither; varying vec2 vUv;
+      uniform float uEdgeMin; uniform float uEdge; uniform float uEdgeSharp; uniform float uSharp; uniform float uSharpLo; uniform float uSharpHi; uniform float uDither; uniform float uCvdOn; uniform mat3 uCvd; uniform mat3 uCvdShift; varying vec2 vUv;
       float lu(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
       vec4 tap(vec2 uv){ vec3 c = texture2D(tDiffuse, uv).rgb; return vec4(c, lu(c)); }
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -416,6 +420,7 @@ export function makeFinalPass(ShaderPass) {
         float edge = max(max(n.w, s.w), max(max(w.w, e.w), m.w)) - min(min(n.w, s.w), min(min(w.w, e.w), m.w));
         vec3 blur = (n.rgb + s.rgb + w.rgb + e.rgb) * 0.25;
         c += (m.rgb - blur) * uSharp * (1.0 - smoothstep(uSharpLo, uSharpHi, edge));
+        if (uCvdOn > 0.5) { vec3 lin = pow(clamp(c, 0.0, 1.0), vec3(2.2)); lin += uCvdShift * (lin - uCvd * lin); c = pow(clamp(lin, 0.0, 1.0), vec3(1.0 / 2.2)); }
         float l = clamp(lu(c), 0.0, 1.0);
         float g = hash(vUv * vec2(1920.0, 1080.0) + floor(uTime * uGrainFps) * 61.0);
         c += (g - 0.5) * 2.0 * uGrain * 4.0 * l * (1.0 - l);
@@ -423,10 +428,27 @@ export function makeFinalPass(ShaderPass) {
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
 }
+// AX-11's colour-blind filters (the Picture setting colourFilter, off by default): daltonisation in linear RGB, the
+// colour simulated by Machado 2009's matrix and the error shifted into channels still told apart (B-117).
+const mat3Of = (key) => {
+  const r = text(key).split(';').map((row) => row.trim().split(/\s+/).map(Number));
+  return new THREE.Matrix3().set(...r[0], ...r[1], ...r[2]);
+};
+const CVD = {
+  'red-green (protanopia)': [mat3Of('look.cvd_protanopia'), mat3Of('look.cvd_shift_red_green')],
+  'red-green (deuteranopia)': [mat3Of('look.cvd_deuteranopia'), mat3Of('look.cvd_shift_red_green')],
+  'blue-yellow (tritanopia)': [mat3Of('look.cvd_tritanopia'), mat3Of('look.cvd_shift_blue_yellow')],
+};
 export function finalPassUniforms(pass, t) {
   const u = pass.uniforms,
     gi = colour_grade.grain.intensity_by_state;
   u.uTime.value = t;
+  const f = CVD[G.settings.colourFilter];
+  u.uCvdOn.value = f ? 1 : 0;
+  if (f) {
+    u.uCvd.value.copy(f[0]);
+    u.uCvdShift.value.copy(f[1]);
+  }
   u.uGrain.value = (A.grainDay * byState(gi, L.state, L.elev)) / gi.day;
   u.uGrainFps.value = colour_grade.grain.fps;
 }

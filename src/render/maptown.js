@@ -83,10 +83,75 @@ function put(parent, geos, material, name) {
   const list = geos.filter(Boolean);
   if (!list.length) return null;
   const g = list.length === 1 ? list[0] : mergeGeometries(list, false);
-  const m = new THREE.Mesh(g, material);
+  const m = new THREE.Mesh(g, grimeFor(g, material));
   m.name = name || '';
   parent.add(m);
   return m;
+}
+
+// C5 (5.12.5): grime and world-space variation on every building piece and prop the map town puts, as the note does
+// it, done on the fragment because the town's pieces are boxes with no vertices to carry a bottom 0.2 m: the piece's
+// base (its lowest point, an attribute) gives contact darkening with a slight brown tint over its bottom 0.2 m;
+// faces turned up are a little brighter; the material's macro row (colour variation, noise frequency a metre, grime
+// amount; data/look.json grime.*) varies the colour by world-space noise so tiling never repeats. Glass and other
+// see-through materials are left alone. Pieces flatter than grime.flat_extent_m (roads, flags, setts) get the
+// variation without the contact band. Each grimed material says so in userData.grime (test/builder/C5/grime-list.mjs).
+const GR = {
+  uGVar: { value: num('grime.macro_colour_variation') },
+  uGFreq: { value: num('grime.macro_noise_per_m') },
+  uGAmt: { value: num('grime.macro_grime_amount') },
+  uGContact: { value: num('grime.contact_height_m') },
+  uGDark: { value: num('grime.contact_dark') },
+  uGTint: { value: new THREE.Vector3(num('grime.contact_tint_r'), num('grime.contact_tint_g'), num('grime.contact_tint_b')) },
+  uGUp: { value: num('grime.up_bright') },
+};
+const FLAT = num('grime.flat_extent_m');
+const grimedMats = new Map();
+function grimed(src) {
+  if (grimedMats.has(src)) return grimedMats.get(src);
+  const m = src.clone();
+  m.userData = Object.assign({}, src.userData, { grime: true });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.tNoise = U.tNoise;
+    Object.assign(sh.uniforms, GR);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aBase; varying vec3 vGw; varying float vGh; varying float vGup;')
+      .replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>\n{ vGw = (modelMatrix * vec4(transformed, 1.0)).xyz; vGh = transformed.y - aBase; vGup = normalize(mat3(modelMatrix) * objectNormal).y; }',
+      );
+    sh.fragmentShader = sh.fragmentShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform sampler2D tNoise; uniform float uGVar; uniform float uGFreq; uniform float uGAmt; uniform float uGContact; uniform float uGDark; uniform vec3 uGTint; uniform float uGUp; varying vec3 vGw; varying float vGh; varying float vGup;',
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        { float up = smoothstep(0.5, 0.9, abs(vGup));
+          vec2 uv = mix(vec2(vGw.x + vGw.z, vGw.y), vGw.xz, up) * uGFreq;
+          float n = texture2D(tNoise, uv * 0.25).r * 0.6 + texture2D(tNoise, uv * 0.9 + 0.31).g * 0.4;
+          float d = texture2D(tNoise, uv * 0.5 + 0.17).b;
+          diffuseColor.rgb *= 1.0 + (n - 0.5) * 2.0 * uGVar;
+          diffuseColor.rgb *= 1.0 - uGAmt * smoothstep(0.5, 0.8, d);
+          float c = 1.0 - smoothstep(0.0, uGContact, vGh);
+          diffuseColor.rgb *= mix(vec3(1.0), uGTint * (1.0 - uGDark), c);
+          diffuseColor.rgb *= 1.0 + uGUp * smoothstep(0.5, 0.9, vGup); }`,
+      );
+  };
+  m.customProgramCacheKey = () => 'grime1';
+  grimedMats.set(src, m);
+  return m;
+}
+function grimeFor(g, material) {
+  if (!material || Array.isArray(material) || material.transparent || !(material.isMeshLambertMaterial || material.isMeshStandardMaterial))
+    return material;
+  if (!g.attributes.position || !g.attributes.normal) return material;
+  g.computeBoundingBox();
+  const bb = g.boundingBox,
+    base = bb.max.y - bb.min.y >= FLAT ? bb.min.y : -1e4;
+  g.setAttribute('aBase', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(base), 1));
+  return grimed(material);
 }
 
 // ---------- drawn textures ----------
@@ -471,7 +536,8 @@ export function buildMapTown(scene, offset, renderer) {
   function doorLeaf(parent, d, z, look, wide, high) {
     const n = bearing(d.facing || 0);
     const key = look.kind + look.col;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, high), texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide }));
+    const doorGeo = new THREE.PlaneGeometry(wide, high);
+    const m = new THREE.Mesh(doorGeo, grimeFor(doorGeo, texMat('door' + key, () => doorTex(look.kind, look.col), { transparent: look.kind === 'glazed', side: THREE.DoubleSide })));
     m.rotation.y = Math.atan2(n[0], -n[1]);
     m.position.set(d.x + n[0] * 0.05, z + high / 2, -(d.y + n[1] * 0.05));
     m.name = 'door ' + d.id;
@@ -927,7 +993,8 @@ export function buildMapTown(scene, offset, renderer) {
         for (const z of [0.2, 1.05]) part(0.04, 1.4, 0.05, side * 1.55, 0.75, z);
         for (let i = 0; i < 7; i++) part(0.03, 0.03, 0.9, side * 1.55, 0.15 + i * 0.2, 0.2);
       }
-      const m = new THREE.Mesh(mergeGeometries(bars, false), M.iron);
+      const barGeo = mergeGeometries(bars, false);
+      const m = new THREE.Mesh(barGeo, grimeFor(barGeo, M.iron));
       m.position.set(q.x, 0.02, -q.y);
       m.name = 'door ' + q.id;
       m.userData.ledgerDoor = q.id;

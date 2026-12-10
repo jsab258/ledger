@@ -166,6 +166,56 @@ function modeFor(P) {
   return 'stand';
 }
 const SEAT = { sit: 0.0, drive: -0.08 };
+// Where a person is drawn and whether, from the game state alone: render only, no timer and no pose. Each drawn
+// frame's syncActors calls it, and so does placeForMeter, so the eye-adaptation meter's small render on a logic step
+// sees a room with its people in it before the first frame after the door is drawn (C5, B-114).
+function placePerson(P, c, t, cx, cz) {
+  // A5: a person who stands in a room of the map's town (src/game/mapstand.js) is drawn in the map's frame,
+  // as Frank is; everyone else stays in the prototype's town.
+  const roomMap = roomExists(P.space);
+  const zScene = roomMap ? -P.z - OLD.z : P.z;
+  const vis =
+    !P.gone &&
+    !P.dead &&
+    P.space === t.space &&
+    P.space !== 'home' &&
+    hyp(P.x, zScene, cx, cz) < 110 &&
+    !P.inCar;
+  c.mesh.visible = vis;
+  if (!vis) return null;
+  const y = roomMap ? 0 : groundY(P.x, P.z);
+  c.mesh.position.set(P.x, y, zScene);
+  c.mesh.rotation.y = roomMap ? Math.PI - P.ang : P.ang;
+  return { y, zScene };
+}
+// Frank on foot: which of his two figures shows, and where (A4: on the map's town he stands in map.json's frame; the
+// drawing keeps world z = minus map y, so his scene-local z is 3,000 minus it, and his heading turns the same way).
+function placeTom(t) {
+  const coat = t.coat && t.hasCoat,
+    tc = coat ? S.tomCoat : S.tom,
+    other = coat ? S.tom : S.tomCoat;
+  other.mesh.visible = false;
+  tc.mesh.visible = t.space !== 'away' && (!t.inCar || !!tc.rigged);
+  if (tc.mesh.visible && !t.inCar) {
+    const onMap = t.space === 'street' || roomExists(t.space);
+    const y = onMap ? (t.space === 'street' ? groundAt(t.x, t.z) : 0) : groundY(t.x, t.z);
+    tc.mesh.position.set(t.x, y, onMap ? -t.z - OLD.z : t.z);
+    tc.mesh.rotation.y = onMap ? Math.PI - t.ang : t.ang;
+  }
+  return tc;
+}
+// The meter's view of the actors (look.js): everyone placed as the next drawn frame will place them.
+export function placeForMeter(camera) {
+  if (!S.tom || !S.tomCoat) return;
+  const t = G.tom,
+    cx = camera.position.x,
+    cz = camera.position.z;
+  for (const P of G.named.concat(G.crowd)) {
+    const c = S.chars[P.id];
+    if (c) placePerson(P, c, t, cx, cz);
+  }
+  placeTom(t);
+}
 export function syncActors(dt, camera) {
   const t = G.tom,
     blobs = [],
@@ -175,22 +225,9 @@ export function syncActors(dt, camera) {
   for (const P of G.named.concat(G.crowd)) {
     const c = S.chars[P.id];
     if (!c) continue;
-    // A5: a person who stands in a room of the map's town (src/game/mapstand.js) is drawn in the map's frame,
-    // as Frank is; everyone else stays in the prototype's town.
-    const roomMap = roomExists(P.space);
-    const zScene = roomMap ? -P.z - OLD.z : P.z;
-    const vis =
-      !P.gone &&
-      !P.dead &&
-      P.space === t.space &&
-      P.space !== 'home' &&
-      hyp(P.x, zScene, cx, cz) < 110 &&
-      !P.inCar;
-    c.mesh.visible = vis;
-    if (!vis) continue;
-    const y = roomMap ? 0 : groundY(P.x, P.z);
-    c.mesh.position.set(P.x, y, zScene);
-    c.mesh.rotation.y = roomMap ? Math.PI - P.ang : P.ang;
+    const placed = placePerson(P, c, t, cx, cz);
+    if (!placed) continue;
+    const { y, zScene } = placed;
     const dist = hyp(P.x, zScene, cx, cz),
       near = dist < 60;
     c.lodFar = dist > LOD.far;
@@ -271,11 +308,7 @@ export function syncActors(dt, camera) {
     }
   }
   // Tom
-  const coat = t.coat && t.hasCoat,
-    tc = coat ? S.tomCoat : S.tom,
-    other = coat ? S.tom : S.tomCoat;
-  other.mesh.visible = false;
-  tc.mesh.visible = t.space !== 'away' && (!t.inCar || !!tc.rigged);
+  const tc = placeTom(t);
   if (tc.mesh.visible && t.inCar) {
     // at the wheel of his cab
     const c = G.car,
@@ -292,12 +325,7 @@ export function syncActors(dt, camera) {
       tc.held = null;
     }
   } else if (tc.mesh.visible) {
-    // A4: on the map's town he stands in map.json's frame; the drawing keeps world z = minus map y, so his
-    // scene-local z is 3,000 minus it, and his heading turns the same way (a figure faces local +z)
-    const onMap = t.space === 'street' || roomExists(t.space);
-    const y = onMap ? (t.space === 'street' ? groundAt(t.x, t.z) : 0) : groundY(t.x, t.z);
-    tc.mesh.position.set(t.x, y, onMap ? -t.z - OLD.z : t.z);
-    tc.mesh.rotation.y = onMap ? Math.PI - t.ang : t.ang;
+    // placed by placeTom (a figure faces local +z)
     const a = S.tomAnim;
     a.v = t.v;
     a.run = t.run && t.v > 2.4;
@@ -313,7 +341,7 @@ export function syncActors(dt, camera) {
       holdProp(tc, held);
       tc.held = held;
     }
-    blobs.push([t.x, y, onMap ? -t.z - OLD.z : t.z, 0.9]);
+    blobs.push([t.x, tc.mesh.position.y, tc.mesh.position.z, 0.9]); // where placeTom stood him
   }
   // the cabs
   const c = G.car,
