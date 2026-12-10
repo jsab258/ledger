@@ -17,20 +17,22 @@
 // differed by 0.0009 to 0.0048).
 // Planted faults (calibration): a time constant of 3 s; adaptation that never changes indoors where the read reports
 // a step.
-import { distOf, SEEDS, guarded, report, openGame, lookRead, shot, WALK, LOGS } from './c5lib.mjs';
+import { distOf, SEEDS, guarded, report, openGame, lookRead, shot, WALK, LOGS, routedDoor } from './c5lib.mjs';
 import { join } from 'node:path';
 const NAME = "C5-O3 street to shop settles within 4.5 s";
 const SOURCE = "STAGE-1-PROMPT 5 C5 Finish (street to shop, Mickey's front office, settles within 4.5 s); 5.12.2 S line and step 2";
 const SETTLE = 270, AFTER = 600, SETTLE_TOL = 0.01;
 await guarded(NAME, SOURCE, async () => {
   const dist = distOf(process.argv);
-  const misses = [], measured = {};
+  const misses = [], measured = {}, routes = {};
   const walk = (await import(WALK)).default;
   for (const seed of SEEDS) {
     const g = await openGame(dist, { seed, log: join(LOGS, `o3-${seed}.jsonl`) });
     try {
       if (!g.launched || g.launched.ok !== true) throw new Error('launch failed');
-      await walk(g.door, { seed });
+      const rt = await routedDoor(g, seed);
+      await walk(rt.door, { seed });
+      if (rt.route) routes[seed] = { route: rt.route, applied: rt.applied() };
       if ((await lookRead(g.page)) === null) { misses.push(`${seed}: the game has no look() read`); continue; }
       const aStreet = (await lookRead(g.page)).adaptation;
       await g.door.press({ device: 'keyboard', control: 'KeyE', action: 'tap' });
@@ -53,5 +55,5 @@ await guarded(NAME, SOURCE, async () => {
       if (Math.abs(picSettle.mean - picEnd.mean) > SETTLE_TOL) misses.push(`${seed}: the picture's mean ${picSettle.mean} at 4.5 s, ${picEnd.mean} at 10 s`);
     } finally { await g.close(); }
   }
-  report(NAME, SOURCE, misses.length === 0, { misses: misses.slice(0, 40), measured });
+  report(NAME, SOURCE, misses.length === 0, { misses: misses.slice(0, 40), measured, routes });
 });

@@ -85,3 +85,23 @@ export function watchedDoor(door, every, onBatch) {
   };
   return d;
 }
+
+// The second route (BUILD-METHOD 4.5 point 3; C5's Routes H P), added 10 Dec 2026 by hb-20261210-1350-verify: with
+// LEDGER_ROUTE set (H, P, or pick: H or P by seed through harness/perturb.mjs pickRoute), the frozen S01 walk is handed
+// a door that harness/perturb.mjs drives, the driver untold; with it unset the door is the game's own. H's clock is
+// the game minute by the monitor channel (LEDGER.G.t), its window S01's afternoon from the oracle's first read to the
+// day's lamps on in drizzle (light-weather.json days day_1990-10-15 lamps_on drizzle 18:05, minute 1085), so the
+// hour it adds stays by day. A RouteError names the route as not valid for the run and never counts against the game.
+export const S01_DAY_END_MIN = 18 * 60 + 5;
+export async function routedDoor(g, seed) {
+  const route = process.env.LEDGER_ROUTE || null;
+  if (!route) return { door: g.door, route: null, applied: () => null };
+  const { perturb, pickRoute } = await import(join(REPO, 'harness', 'perturb.mjs'));
+  const picked = route === 'pick' ? pickRoute(['H', 'P'], seed) : route;
+  const clock = async () => g.page.evaluate(() => window.LEDGER.G.t);
+  const plain = {};
+  for (const c of Object.keys(g.door)) if (typeof g.door[c] === 'function' && c !== 'logFrame') plain[c] = (a) => g.door[c](a);
+  const lo = picked === 'H' ? Math.min(await clock(), S01_DAY_END_MIN) : 0;
+  const { door, applied } = perturb(plain, { route: picked, clock, window: [lo, S01_DAY_END_MIN] });
+  return { door: Object.freeze({ ...door }), route: picked, applied };
+}

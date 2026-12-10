@@ -8,14 +8,14 @@
 //     camera, the ferry shot included) and the use key into the office with 300 ticks there (a picture every 30):
 //     the same.
 // Planted faults (calibration): the picture cleared to black; one stand inside a black box.
-import { distOf, SEEDS, guarded, report, openInPlay, openGame, standAt, PLACES, RUBRIC, shot, watchedDoor, WALK, LOGS } from './c5lib.mjs';
+import { distOf, SEEDS, guarded, report, openInPlay, openGame, standAt, PLACES, RUBRIC, shot, watchedDoor, WALK, LOGS, routedDoor } from './c5lib.mjs';
 import { join } from 'node:path';
 const NAME = 'C5-O4 no black frame in any S01 place';
 const SOURCE = 'STAGE-1-PROMPT 5 C5 Finish (no black frame in any S01 place); harness/keyframe-rubric.json; A4a-O4';
 const MAX = RUBRIC.thresholds.near_black_max;
 await guarded(NAME, SOURCE, async () => {
   const dist = distOf(process.argv);
-  const misses = [], measured = {};
+  const misses = [], measured = {}, routes = {};
   const walk = (await import(WALK)).default;
   for (const seed of SEEDS) {
     const reads = [];
@@ -29,11 +29,13 @@ await guarded(NAME, SOURCE, async () => {
     g = await openGame(dist, { seed, log: join(LOGS, `o4w-${seed}.jsonl`) });
     try {
       if (!g.launched || g.launched.ok !== true) throw new Error('launch failed');
-      await walk(watchedDoor(g.door, 60, (t) => look(g.page, `walk ${t}`)), { seed });
+      const rt = await routedDoor(g, seed);
+      await walk(watchedDoor(rt.door, 60, (t) => look(g.page, `walk ${t}`)), { seed });
+      if (rt.route) routes[seed] = { route: rt.route, applied: rt.applied() };
       await g.door.press({ device: 'keyboard', control: 'KeyE', action: 'tap' });
       for (let i = 0; i < 10; i++) { await g.door.tick({ steps: 30 }); await look(g.page, `office ${(i + 1) * 30}`); }
     } finally { await g.close(); }
     measured[seed] = { pictures: reads.length, worst: reads.length ? Math.max(...reads.map((r) => r.nearBlack)) : null, stands: reads.slice(0, PLACES.stands.length).map((r) => r.nearBlack) };
   }
-  report(NAME, SOURCE, misses.length === 0, { misses: misses.slice(0, 40), measured });
+  report(NAME, SOURCE, misses.length === 0, { misses: misses.slice(0, 40), measured, routes });
 });

@@ -177,6 +177,15 @@ def burn_rate(state, counted):
         if hrs >= 2:
             rates.append((cur["percent"] - prev["percent"]) / hrs)
     if not rates:
+        # advisor, 10 Dec: his PC's reading rows never carry a build-only mark, so r stayed at 12 an hour and the
+        # build stopped at 73% (73 + 12 = 85). Without a build-only interval, r is the whole account's rate over
+        # the newest stretch of at least four session hours since the reset: all use counted (the advisor's and his
+        # own), so it never understates the build's; still capped at 12.
+        for j in range(len(counted) - 2, -1, -1):
+            hrs = session_hours(state, counted[j]["at"], counted[-1]["at"])
+            if hrs >= 4:
+                rate = max(0.0, (counted[-1]["percent"] - counted[j]["percent"]) / hrs)
+                return min(rate, R_DEFAULT), "all use over the newest %.1f session hours (no build-only mark)" % hrs
         return R_DEFAULT, "no build-only interval measured yet"
     if len(rates) >= 2 and rates[-1] > R_DEFAULT and rates[-2] > R_DEFAULT:
         return rates[-1], "two build-only intervals in a row above 12"
@@ -842,6 +851,8 @@ def selftest():
         ("planted: an expired lease (claimed 86 minutes ago, refreshed 8 minutes ago)", S(), dict(stopped, state="alive", claimed="2026-12-09T08:34:00+01:00", refreshed="2026-12-09T09:52:00+01:00"), fresh, "build"),
         ("allowance: P + r over 85", S(sessions=[{"start": "2026-12-09T08:00:00+01:00", "end": "2026-12-09T10:00:00+01:00"}]), stopped, [rd("2026-12-09T08:00:00+01:00", 62)], "wait"),
         ("allowance: under 85 just", S(sessions=[{"start": "2026-12-09T08:00:00+01:00", "end": "2026-12-09T09:00:00+01:00"}]), stopped, [rd("2026-12-09T08:00:00+01:00", 60)], "build"),
+        ("planted, 10 Dec: unmarked readings at 73% with a slow measured rate still build (it was 73 + 12 = 85, a wait)", S(sessions=[{"start": "2026-12-08T22:00:00+01:00", "end": "2026-12-09T07:00:00+01:00"}]), stopped, [rd("2026-12-08T22:00:00+01:00", 68), rd("2026-12-09T07:00:00+01:00", 73)], "build"),
+        ("... and a fast measured rate still waits", S(sessions=[{"start": "2026-12-08T22:00:00+01:00", "end": "2026-12-09T03:00:00+01:00"}]), stopped, [rd("2026-12-08T22:00:00+01:00", 40), rd("2026-12-09T03:00:00+01:00", 80)], "wait"),
         ("fallback: newest 30 h old, projected from it at 12 an hour under 75", S(), stopped, [rd("2026-12-08T04:00:00+01:00", 30)], "build"),
         ("fallback: newest 30 h old and P + 12 over 75", S(sessions=[{"start": "2026-12-08T05:00:00+01:00", "end": "2026-12-08T08:00:00+01:00"}]), stopped, [rd("2026-12-08T04:00:00+01:00", 30)], "wait"),
         ("fallback ends: newest 100 h old", S(), stopped, [rd("2026-12-05T06:00:00+01:00", 10)], "wait"),
@@ -916,7 +927,14 @@ def selftest():
     bad += bad_week
     n_flash, bad_flash = flash_selftest()
     bad += bad_flash
-    total = len(cases) + 4 + n_unclean + n_refs + n_builder + n_week + n_flash
+    w_now = t("2026-12-10T10:42:00+01:00")
+    w_checks = [("waited: an allowance wait leaves a row keyed by the hour", waited_row("wait", "allowance: P 85.0", w_now) == [("waited-2026-12-10-10", "Build row. The build waited at 10:42: allowance: P 85.0.")]),
+                ("waited: a live lease leaves none", waited_row("wait", "the lease is live (x)", w_now) == []),
+                ("waited: a build leaves none", waited_row("build", "C5: building", w_now) == [])]
+    for name, ok in w_checks:
+        print(("ok   " if ok else "FAIL ") + name)
+        bad += 0 if ok else 1
+    total = len(cases) + 4 + n_unclean + n_refs + n_builder + n_week + n_flash + len(w_checks)
     print("%d of %d hold" % (total - bad, total))
     return 1 if bad else 0
 
@@ -1282,6 +1300,15 @@ def refs_selftest():
     return len(out), bad
 
 
+def waited_row(word, why, now):
+    """Advisor, 10 Dec: a wait left no trace, so three idle hours went unseen (the allowance fault). Every wait
+    except a live lease leaves one row with its reason, keyed by the hour, so the advisor and the tracker see it."""
+    if word != "wait" or str(why).startswith("the lease is live"):
+        return []
+    z = now.astimezone(ZURICH)
+    return [("waited-%s" % z.strftime("%Y-%m-%d-%H"), "Build row. The build waited at %s: %s." % (z.strftime("%H:%M"), str(why)[:300]))]
+
+
 def main():
     a = sys.argv[1:]
     arg = lambda n: a[a.index(n) + 1] if n in a else None
@@ -1318,6 +1345,7 @@ def main():
     if isinstance(rows, dict):
         rows = rows.get("rows") or rows.get("documents") or []
     word, why, out_rows = decide(state, stamp, readings_from_rows(rows), now)
+    out_rows = list(out_rows) + waited_row(word, why, now)
     pend = pending_unclean(state, stamp, now) if state is not None and stamp is not None else None
     step = focus(word, why, state)
     builder = None
