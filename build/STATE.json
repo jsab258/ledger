@@ -2198,6 +2198,24 @@
     "output": 13196
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261210-0750-build",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T07:50:00+01:00",
+   "end": "2026-12-10T07:51:00+01:00",
+   "minutes": 1,
+   "did": "preflight failed: merge: origin/stage-1-build is not merged into the builder's copy (a conflict aborted, or no merge made); oracles: not run: the start or the merge failed. The ready-made start matched. Merging origin/stage-1-build (609e97631) into stage-1-wip/C5 (1e337870c) conflicted in build/DECISIONS.md alone: both sides appended end lines after the 03:20 audit (the builder's B-103 to B-111; the verifier's 06:46 audit of flag B-109), so the merge was aborted as the brief says. No builder started, no slice or attempt counted; slices_left stays 3.",
+   "model": "Claude Opus 5.5",
+   "builder": "fable",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 59.0 + one slice 3.5 < 95; reading 59% at 2026-12-10T06:14+01:00 + 0.00 Fable builder hours x f 2.6 (measured, the newest of 4 intervals))",
+   "session_tokens": {
+    "fresh_input": 34,
+    "cache_read": 1117040,
+    "cache_write": 57803,
+    "output": 4364
+   }
   }
  ],
  "reviews": [
@@ -2587,8 +2605,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T04:14+01:00",
-   "percent": 56
+   "at": "2026-12-10T06:14+01:00",
+   "percent": 59
   }
  },
  "flash": {
