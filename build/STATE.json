@@ -417,11 +417,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 41,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -431,6 +431,11 @@
     "oracles": "test/oracles/C5/ (O1 to O8), run by node test/oracles/C5/run.mjs DIST [--only O1,O3]",
     "mark": "first, Fable: checked, capabilities the build has not made (no eye adaptation, no exposure pin or grade from light-weather.json, three.js ACES on, world lettering in unlisted faces the page never loads, a procedural cloud deck in the sky shader)",
     "note": "red on build 57f40ab2b0b3, both seeds: O1 to O3 no look() read; O5 no world_faces and seven faces unloaded; O6 no look() read and judge owed; O7 the sky shader's cloud deck (effects.js 113 and 114); O8 judge owed only (40 frames kept); O4 passes and is kept as a regression guard. Calibrated on scratch builds with a planted look(): O1 TOL mended 0.004 to 0.008 and a step added before each picture; O3 mended to 6% of the step from the street's value; planted good passes and planted faults fail on both seeds for O1, O2 and O3. Routes H and P by harness/perturb.mjs at check 3."
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "flash",
+    "why": "fixed by the C5 comparison's arm (flash), his pick of 9 Dec: the one claude -p command build.md step 4 gives for the Flash builder, on DeepSeek's endpoint"
    }
   },
   {
@@ -2168,6 +2173,38 @@
     "cache_write": 60162,
     "output": 9913
    }
+  },
+  {
+   "run": "c5cmp-20261210-1144-flash",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T11:44:04+01:00",
+   "end": "2026-12-10T12:27:25+01:00",
+   "minutes": 43.4,
+   "slice": 1,
+   "status": "building (paused)",
+   "did": "C5 comparison, flash arm, slice 1 (attempt 1) from 9cbb85149: ready-made start matched, preflight OK, builder DeepSeek V4.1 Flash by claude -p for 41 minutes (11:45:41 to 12:26:44), exit 0, returned paused. Builder reports O1 to O4 and O7 green on both seeds; O6 and O8 machine halves green with judges owed; O5 red only for owed art (six OFL font files, their licence text, dated photographs). Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid. builder_ms is the figure flash_cost.py prints (the output's last turn only); the wall time was 2463000 ms.",
+   "model": "Claude Opus 5.5",
+   "builder": "flash",
+   "builder_model": "DeepSeek V4.1 Flash (deepseek-flash)",
+   "builder_why": "fixed by the C5 comparison's arm (flash), his pick of 9 Dec: the one claude -p command build.md step 4 gives for the Flash builder, on DeepSeek's endpoint",
+   "checkpoint": "951f40c4a",
+   "builder_tokens": {
+    "fresh_input": 192658,
+    "cache_read": 40035200,
+    "cache_write": 0,
+    "output": 113785
+   },
+   "builder_ms": 3584,
+   "builder_wall_ms": 2463000,
+   "builder_dollars": 0.2173,
+   "price_window": "off-peak",
+   "session_tokens": {
+    "fresh_input": 105,
+    "cache_read": 3663764,
+    "cache_write": 71050,
+    "output": 12922
+   }
   }
  ],
  "reviews": [
@@ -2613,10 +2650,23 @@
      "output": 78654
     },
     "dollars": 0.1638
+   },
+   {
+    "run": "c5cmp-20261210-1144-flash",
+    "step": "C5",
+    "at": "2026-12-10T11:45:41+01:00",
+    "window": "off-peak",
+    "tokens": {
+     "fresh_input": 192658,
+     "cache_read": 40035200,
+     "cache_write": 0,
+     "output": 113785
+    },
+    "dollars": 0.2173
    }
   ],
   "week_from": "2026-12-07T13:00:00+01:00",
-  "week_dollars": 1.4984,
+  "week_dollars": 1.7157,
   "skip_steps": [
    "C5",
    "C6",
