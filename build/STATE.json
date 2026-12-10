@@ -417,11 +417,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "oracle flagged",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 51,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -431,6 +431,11 @@
     "oracles": "test/oracles/C5/ (O1 to O8), run by node test/oracles/C5/run.mjs DIST [--only O1,O3]",
     "mark": "first, Fable: checked, capabilities the build has not made (no eye adaptation, no exposure pin or grade from light-weather.json, three.js ACES on, world lettering in unlisted faces the page never loads, a procedural cloud deck in the sky shader)",
     "note": "red on build 57f40ab2b0b3, both seeds: O1 to O3 no look() read; O5 no world_faces and seven faces unloaded; O6 no look() read and judge owed; O7 the sky shader's cloud deck (effects.js 113 and 114); O8 judge owed only (40 frames kept); O4 passes and is kept as a regression guard. Calibrated on scratch builds with a planted look(): O1 TOL mended 0.004 to 0.008 and a step added before each picture; O3 mended to 6% of the step from the street's value; planted good passes and planted faults fail on both seeds for O1, O2 and O3. Routes H and P by harness/perturb.mjs at check 3."
+   },
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "fable",
+    "why": "planned; PF 56.0 + one slice 4.1 < 95; reading 56% at 2026-12-10T04:14+01:00 + 0.00 Fable builder hours x f 3.1 (measured, the newest of 3 intervals)"
    }
   },
   {
@@ -2140,6 +2145,34 @@
     "output": 66986
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261210-0443-build",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T04:43:59+01:00",
+   "end": "2026-12-10T05:40:00+01:00",
+   "minutes": 56,
+   "did": "C5 slice 1 (attempt 1): ready-made start matched, preflight OK, builder on Claude Fable 5.2 at maximum effort for 51 minutes, returned oracle flagged (C5-O5: photo and photo_date of the five world faces, no record in the repository names the dated photographs; decision line B-109). Builder reports O1, O2, O3, O4 and O7 green on both seeds, O6 and O8 machine halves green with judges owed; build.mjs at the root changed to ship fonts. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid.",
+   "model": "Claude Opus 5.5",
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "planned; PF 56.0 + one slice 4.1 < 95; reading 56% at 2026-12-10T04:14+01:00 + 0.00 Fable builder hours x f 3.1 (measured, the newest of 3 intervals)",
+   "checkpoint": "1e337870c",
+   "builder_tokens": 407562,
+   "builder_ms": 3020055,
+   "builder_tokens_split": {
+    "fresh_input": 223,
+    "cache_read": 29701555,
+    "cache_write": 405587,
+    "output": 192571
+   },
+   "session_tokens": {
+    "fresh_input": 57,
+    "cache_read": 2024953,
+    "cache_write": 60162,
+    "output": 9913
+   }
   }
  ],
  "reviews": [
@@ -2523,8 +2556,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-09T20:13+01:00",
-   "percent": 50
+   "at": "2026-12-10T04:14+01:00",
+   "percent": 56
   }
  },
  "flash": {
