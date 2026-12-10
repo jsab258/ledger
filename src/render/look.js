@@ -5,12 +5,20 @@
 // fed by the picture's 7 by 5 grid measured on a drawn frame (effects.js). The pin is his ruling of 29 Oct (one stop
 // darker, never brightened): outdoors adaptation may darken the street but never lifts it above the pin.
 import LW_TEXT from '../../data/light-weather.json' with { type: 'text' };
+import LOOK_TEXT from '../../data/look.json' with { type: 'text' };
 import { num } from '../game/data.js';
 import { G } from '../state.js';
 import { nightF } from '../seeing.js';
 import { COLOUR_FILTER, axChoice } from '../ax_options.js';
 
 const LW = JSON.parse(LW_TEXT);
+// data/look.json: the look's numbers beyond tune.json's cap (B-112). A number missing from the file is a fault at
+// start, never a default written here.
+const LOOK_ROWS = new Map(JSON.parse(LOOK_TEXT).numbers.map((n) => [n.id, n.value]));
+export function lookNum(id) {
+  if (!LOOK_ROWS.has(id)) throw new Error('data/look.json holds no number called ' + id);
+  return LOOK_ROWS.get(id);
+}
 const CURVES = LW.elevation_keys.curves;
 const GRADE = LW.colour_grade;
 const RAD = Math.PI / 180;
@@ -46,6 +54,16 @@ export const LOOK = {
   grainFps: GRADE.grain.fps,
   curve: GRADE.tone_curve.points_in_out,
   roomLight: num('look.room_light_share'),
+  bloom: { levels: lookNum('look.bloom_levels'), blend: lookNum('look.bloom_level_blend'), clamp: lookNum('look.bloom_clamp') },
+  bloomDayMix: lookNum('look.bloom_day_mix'),
+  halation: GRADE.bloom_halation.halation_red,
+  splitShadow: lookNum('look.split_shadow_rgb'),
+  splitEdges: [lookNum('look.split_from'), lookNum('look.split_to')],
+  splitNight: lookNum('look.split_night_shadow_share'),
+  fringe: lookNum('look.chromatic_aberration'),
+  fxaa: [lookNum('look.fxaa_edge_min'), lookNum('look.fxaa_edge_share'), lookNum('look.fxaa_subpixel')],
+  sharpen: lookNum('look.sharpen'),
+  sharpenEase: [lookNum('look.sharpen_ease_from'), lookNum('look.sharpen_ease_to')],
   rendererToneMapping: null, // the renderer's own word on its tone mapping, set by effects.js when it is made
 };
 
@@ -111,8 +129,8 @@ const copyGrade = (g) => Object.fromEntries(FIELDS.map((f) => [f, Array.isArray(
 // curve (colour_grade state_for_elevation; B-103).
 function gradeAt(state, elev) {
   const by = GRADE.by_state;
-  if (state === 'day') return copyGrade(by.day);
-  if (state === 'night' || state === 'small_hours') return copyGrade(by.night);
+  if (state === 'day') return { ...copyGrade(by.day), nightShare: 0 };
+  if (state === 'night' || state === 'small_hours') return { ...copyGrade(by.night), nightShare: 1 };
   const t = clamp((SUNSET_DEG - elev) / (SUNSET_DEG - NIGHT_DEG), 0, 1),
     a = t < 0.5 ? by.day : by.dusk,
     b = t < 0.5 ? by.dusk : by.night,
@@ -120,6 +138,7 @@ function gradeAt(state, elev) {
     g = {};
   for (const k of FIELDS) g[k] = Array.isArray(a[k]) ? mix3(a[k], b[k], f) : mix(a[k], b[k], f);
   g.white_balance_K = curveAt('white_balance_K', elev);
+  g.nightShare = t < 0.5 ? 0 : f; // what is the night's alone (the split tone) comes in with the night's half of the fall
   return g;
 }
 
@@ -160,6 +179,10 @@ export function lookNow() {
     vignette: grade.vignette,
     bloom: grade.bloom,
     grainAmount: (LOOK.grainDay * grade.grain) / GRADE.by_state.day.grain,
+    // step 1: the day's mix is the note's; dusk and night keep the data's ratios to the day
+    bloomMix: (LOOK.bloomDayMix * grade.bloom) / GRADE.by_state.day.bloom,
+    // step 5: the split tone's cool shadow side, off by day and at dusk, at its night share by night
+    splitShadow: LOOK.splitNight * grade.nightShare,
     grainFrame: Math.floor(A.steps * STEP_S * LOOK.grainFps),
     weather: { id: wk, saturation_mult: w.saturation_mult, contrast_mult: w.contrast_mult, lift_blue_add: w.lift_blue_add },
     toneMap: { agx: LOOK.agx, acesInputGain: LOOK.acesIn },

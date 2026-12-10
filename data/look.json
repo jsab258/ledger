@@ -1,0 +1,105 @@
+{
+ "file": "look.json",
+ "version": "1",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "source": "BLUEPRINT 5.12.2 (the browser's post chain) and 5.12.5 (surface rows); made by the C5 builder on 10 Dec 2026 because data/tune.json stands at the file cap (build/DECISIONS.md B-112)",
+ "how_to_read": "numbers: one row a number of the look (id, value, unit, src), read by src/render/look.js lookNum(). Presentation only, never game state and never saved. The exposure pin's curve and the grade by state and weather stay in light-weather.json; the first look rows (eye adaptation, the tone map, the scene's share of the pin) stay in tune.json group look.",
+ "numbers": [
+  {
+   "id": "look.bloom_levels",
+   "value": 6,
+   "unit": "",
+   "src": "5.12.2 step 1 (note value: six levels from half size)"
+  },
+  {
+   "id": "look.bloom_level_blend",
+   "value": 0.62,
+   "unit": "",
+   "src": "5.12.2 step 1 (note value: 0.62 between levels on the way up)"
+  },
+  {
+   "id": "look.bloom_clamp",
+   "value": 400,
+   "unit": "",
+   "src": "5.12.2 step 1 (note value: the scene clamped before the first level)"
+  },
+  {
+   "id": "look.bloom_day_mix",
+   "value": 0.065,
+   "unit": "",
+   "src": "5.12.2 step 1 (note value: the day's energy-conserving mix; dusk and night keep the ratios of light-weather.json colour_grade.bloom_halation.bloom_by_state, 0.091 and 0.117)"
+  },
+  {
+   "id": "look.split_shadow_rgb",
+   "value": [
+    0.8,
+    1.01,
+    1.13
+   ],
+   "unit": "",
+   "src": "5.12.2 step 5 (note values: the cool shadow side of the split tone)"
+  },
+  {
+   "id": "look.split_from",
+   "value": 0.03,
+   "unit": "",
+   "src": "5.12.2 step 5 (note value: smoothstep's low edge, display luma)"
+  },
+  {
+   "id": "look.split_to",
+   "value": 0.55,
+   "unit": "",
+   "src": "5.12.2 step 5 (note value: smoothstep's high edge, display luma)"
+  },
+  {
+   "id": "look.split_night_shadow_share",
+   "value": 0.5,
+   "unit": "",
+   "src": "5.12.2 step 5 (chosen 13c: at night the shadow side at half and the warm side off; off by day, at dusk and in a bright spell)"
+  },
+  {
+   "id": "look.chromatic_aberration",
+   "value": 0.0013,
+   "unit": "",
+   "src": "5.12.2 step 7 (note value: radial, by the radius squared; colour_grade's 0.04 maps to it)"
+  },
+  {
+   "id": "look.fxaa_edge_min",
+   "value": 0.0312,
+   "unit": "",
+   "src": "5.12.2 step 8 (note value: FXAA's lower threshold)"
+  },
+  {
+   "id": "look.fxaa_edge_share",
+   "value": 0.1,
+   "unit": "",
+   "src": "5.12.2 step 8 (note value: FXAA's threshold as a share of the brightest neighbour)"
+  },
+  {
+   "id": "look.fxaa_subpixel",
+   "value": 0.5,
+   "unit": "",
+   "src": "builder's first value (5.12.2 step 8: FXAA's sub-pixel share, how far a lone bright or dark pixel is blended; the published default is 0.75, lowered so the brick and lettering stay sharp)"
+  },
+  {
+   "id": "look.sharpen",
+   "value": 0.3,
+   "unit": "",
+   "src": "5.12.2 step 8 (note value: the unsharp mask)"
+  },
+  {
+   "id": "look.sharpen_ease_from",
+   "value": 0.15,
+   "unit": "",
+   "src": "builder's first value (5.12.2 step 8: the unsharp mask eased off on edges; the local luma range where the easing starts)"
+  },
+  {
+   "id": "look.sharpen_ease_to",
+   "value": 0.45,
+   "unit": "",
+   "src": "builder's first value (5.12.2 step 8: the local luma range where the unsharp mask is fully off)"
+  }
+ ]
+}

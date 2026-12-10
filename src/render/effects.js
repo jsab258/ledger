@@ -5,7 +5,7 @@ import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex } from './core.js';
 import { stepExtras } from './extras.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { BloomChain } from './bloom.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter } from './look.js';
@@ -24,6 +24,7 @@ let renderer,
   composer,
   bloom,
   grade,
+  finish,
   sky,
   sun,
   hemi,
@@ -324,14 +325,16 @@ export function resize(rebuild) {
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
     composer.addPass(new MeasurePass());
-    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 0.92);
+    // 5.12.2 step 1: bloom in high range, after the measure and before exposure (bloom.js)
+    bloom = new BloomChain(LOOK.bloom);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
     // 5.12.2: one chain on the high-range picture, in the part's order (the exposure pin times eye adaptation;
     // white balance, lift, gamma and gain, contrast and saturation from colour_grade; the tone map, ACES by the
-    // Hill fit blended with AgX; then, for the display, the grade's tone curve, the corners' light cue, grain and
-    // dither). The library's own tone map functions are used as they stand; its ACES divides by 0.6 inside, which
-    // uAcesIn carries so the input gain is the data row's.
+    // Hill fit blended with AgX; then, for the display, the grade's tone curve, the split tone, the corners' light
+    // cue). The scene is read with step 7's colour fringe, radial by the radius squared. The library's own tone map
+    // functions are used as they stand; its ACES divides by 0.6 inside, which uAcesIn carries so the input gain is
+    // the data row's. Step 8 (FXAA, the unsharp mask, grain, dither) is the pass after this one.
     grade = new ShaderPass({
       uniforms: {
         tDiffuse: { value: null },
@@ -349,22 +352,21 @@ export function resize(rebuild) {
         uCurveOut: { value: LOOK.curve.map((q) => q[1]) },
         uCorner: { value: 0 },
         uLight: { value: 1 },
-        uGrain: { value: 0 },
-        uSeed: { value: 0 },
-        uFade: { value: 1 },
         uFilter: { value: new THREE.Matrix3() },
-        uRes: { value: new THREE.Vector2(pw, ph) },
+        uFringe: { value: LOOK.fringe },
+        uSplit: { value: new THREE.Vector3(1, 1, 1) },
+        uSplitEdges: { value: new THREE.Vector2(LOOK.splitEdges[0], LOOK.splitEdges[1]) },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `#include <tonemapping_pars_fragment>
         uniform sampler2D tDiffuse; uniform float uExposure; uniform vec3 uWB; uniform vec3 uLift; uniform vec3 uInvGamma; uniform vec3 uGain; uniform float uContrast; uniform float uSat; uniform float uAgx; uniform float uAcesIn;
-        uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform float uGrain; uniform float uSeed; uniform float uFade; uniform vec2 uRes; uniform mat3 uFilter; varying vec2 vUv;
+        uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform mat3 uFilter; uniform float uFringe; uniform vec3 uSplit; uniform vec2 uSplitEdges; varying vec2 vUv;
         const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
         float curve(float x){ float y = uCurveOut[4]; for (int i = 3; i >= 0; i--) { if (x <= uCurveIn[i + 1]) y = mix(uCurveOut[i], uCurveOut[i + 1], clamp((x - uCurveIn[i]) / (uCurveIn[i + 1] - uCurveIn[i]), 0.0, 1.0)); } return y; }
         vec3 enc(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0031308), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
-        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-        void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+        void main(){ vec2 q = vUv - 0.5, fr = q * dot(q, q) * uFringe;                             // the colour fringe, by the radius squared
+          vec3 c = vec3(texture2D(tDiffuse, vUv + fr).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - fr).b);
           c *= uExposure;                                                                  // the pin times eye adaptation
           c *= uWB; c = pow(max(c * uGain + uLift, 0.0), uInvGamma);                       // white balance; lift, gamma, gain
           c = 0.18 * pow(c / 0.18, vec3(uContrast));                                       // contrast about mid grey
@@ -372,14 +374,76 @@ export function resize(rebuild) {
           c = mix(ACESFilmicToneMapping(c * uAcesIn), AgXToneMapping(c), uAgx);            // the tone map
           c = clamp(uFilter * c, 0.0, 1.0);                                                // AX-11: the colour-blind filter, when asked for
           c = enc(c); c = vec3(curve(c.r), curve(c.g), curve(c.b));                        // to the display; the tone curve
-          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12));
+          c *= mix(uSplit, vec3(1.0), smoothstep(uSplitEdges.x, uSplitEdges.y, dot(c, LUMA)));    // the split tone: cool shadows by night
+          float vd = length(q * vec2(1.0, 1.12));
           c *= 1.0 - uCorner * smoothstep(mix(0.13, 0.34, uLight), mix(0.70, 1.04, uLight), vd);   // the light cue: dark corners
-          float l = dot(c, LUMA);
-          c += (hash(vUv * uRes + uSeed * 61.0) - 0.5) * 2.0 * uGrain * smoothstep(0.0, 0.12, l) * (1.0 - 0.6 * smoothstep(0.6, 1.0, l));
+          gl_FragColor = vec4(c, 1.0); }`,
+    });
+    composer.addPass(grade);
+    // 5.12.2 step 8, the final pass on the display picture: FXAA, the unsharp mask eased off on edges, then grain
+    // (lighter in highlights and in black) and dither. FXAA as published (Lottes, 3.11, the quality path): a pixel
+    // is on an edge when the luma range among it and its four neighbours is over the lower threshold and over the
+    // share of the brightest; the edge's run is walked both ways and the pixel is read a part of a pixel across
+    // it, or by the sub-pixel share where it stands alone.
+    finish = new ShaderPass({
+      uniforms: {
+        tDiffuse: { value: null },
+        uRes: { value: new THREE.Vector2(pw, ph) },
+        uEdge: { value: new THREE.Vector3(LOOK.fxaa[0], LOOK.fxaa[1], LOOK.fxaa[2]) },
+        uSharp: { value: LOOK.sharpen },
+        uEase: { value: new THREE.Vector2(LOOK.sharpenEase[0], LOOK.sharpenEase[1]) },
+        uGrain: { value: 0 },
+        uSeed: { value: 0 },
+        uFade: { value: 1 },
+      },
+      vertexShader:
+        'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uRes; uniform vec3 uEdge; uniform float uSharp; uniform vec2 uEase; uniform float uGrain; uniform float uSeed; uniform float uFade; varying vec2 vUv;
+        const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        vec3 at(float x, float y){ return texture2D(tDiffuse, vUv + vec2(x, y) / uRes).rgb; }
+        float lum(vec2 uv){ return dot(texture2D(tDiffuse, uv).rgb, LUMA); }
+        void main(){ vec2 px = 1.0 / uRes;
+          vec3 m = at(0.0, 0.0), d = at(0.0, -1.0), u = at(0.0, 1.0), l = at(-1.0, 0.0), r = at(1.0, 0.0);
+          float lm = dot(m, LUMA), ld = dot(d, LUMA), lu = dot(u, LUMA), ll = dot(l, LUMA), lr = dot(r, LUMA);
+          float lo = min(lm, min(min(ld, lu), min(ll, lr))), hi = max(lm, max(max(ld, lu), max(ll, lr))), range = hi - lo;
+          vec3 c = m;
+          if (range > max(uEdge.x, hi * uEdge.y)) {
+            float dl = dot(at(-1.0, -1.0), LUMA), dr = dot(at(1.0, -1.0), LUMA), ul = dot(at(-1.0, 1.0), LUMA), ur = dot(at(1.0, 1.0), LUMA);
+            float eh = abs(-2.0 * ll + dl + ul) + abs(-2.0 * lm + ld + lu) * 2.0 + abs(-2.0 * lr + dr + ur);
+            float ev = abs(-2.0 * lu + ul + ur) + abs(-2.0 * lm + ll + lr) * 2.0 + abs(-2.0 * ld + dl + dr);
+            bool hor = eh >= ev;
+            float l1 = hor ? ld : ll, l2 = hor ? lu : lr, g1 = l1 - lm, g2 = l2 - lm;
+            bool one = abs(g1) >= abs(g2);
+            float gs = 0.25 * max(abs(g1), abs(g2)), stepLen = hor ? px.y : px.x, avg = 0.5 * ((one ? l1 : l2) + lm);
+            if (one) stepLen = -stepLen;
+            vec2 uv0 = vUv; if (hor) uv0.y += stepLen * 0.5; else uv0.x += stepLen * 0.5;
+            vec2 off = hor ? vec2(px.x, 0.0) : vec2(0.0, px.y), uv1 = uv0 - off, uv2 = uv0 + off;
+            float e1 = lum(uv1) - avg, e2 = lum(uv2) - avg;
+            bool r1 = abs(e1) >= gs, r2 = abs(e2) >= gs;
+            for (int i = 0; i < 7; i++) {
+              if (r1 && r2) break;
+              float q = i < 3 ? 1.0 : 2.0;
+              if (!r1) { uv1 -= off * q; e1 = lum(uv1) - avg; r1 = abs(e1) >= gs; }
+              if (!r2) { uv2 += off * q; e2 = lum(uv2) - avg; r2 = abs(e2) >= gs; }
+            }
+            float d1 = hor ? vUv.x - uv1.x : vUv.y - uv1.y, d2 = hor ? uv2.x - vUv.x : uv2.y - vUv.y;
+            float along = 0.5 - min(d1, d2) / (d1 + d2);
+            bool ok = (((d1 < d2) ? e1 : e2) < 0.0) != (lm < avg);
+            float sub = clamp(abs((2.0 * (ld + lu + ll + lr) + dl + dr + ul + ur) / 12.0 - lm) / range, 0.0, 1.0);
+            sub = (3.0 - 2.0 * sub) * sub * sub; sub = sub * sub * uEdge.z;
+            float o = max(ok ? along : 0.0, sub);
+            vec2 fuv = vUv; if (hor) fuv.y += o * stepLen; else fuv.x += o * stepLen;
+            c = texture2D(tDiffuse, fuv).rgb;
+          }
+          c += (m - (d + u + l + r) * 0.25) * uSharp * (1.0 - smoothstep(uEase.x, uEase.y, range));   // the unsharp mask
+          c = clamp(c, 0.0, 1.0);
+          float lc = dot(c, LUMA);
+          c += (hash(vUv * uRes + uSeed * 61.0) - 0.5) * 2.0 * uGrain * smoothstep(0.0, 0.12, lc) * (1.0 - 0.6 * smoothstep(0.6, 1.0, lc));
           c += (hash(vUv * uRes + 17.0) - 0.5) * (2.0 / 255.0);
           gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
-    composer.addPass(grade);
+    composer.addPass(finish);
     if (reflRT) reflRT.dispose();
     reflRT = fx.Q.refl
       ? new THREE.WebGLRenderTarget(
@@ -392,7 +456,7 @@ export function resize(rebuild) {
   }
   composer.setPixelRatio(1);
   composer.setSize(pw, ph);
-  grade.uniforms.uRes.value.set(pw, ph);
+  finish.uniforms.uRes.value.set(pw, ph);
   if (reflRT)
     reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
 }
@@ -600,12 +664,18 @@ export function frame(dt, t, cost) {
   }
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
-    bloom.strength = ins ? 0.22 : 0.3 + n * 0.22 + w.mist * 0.12;
   }
   // the look now (look.js): the pin by the sun's elevation times eye adaptation, and the grade by state and weather
   const L = lookNow(),
     gu = grade.uniforms,
-    g = L.grade,
+    fu = finish.uniforms,
+    sp = LOOK.splitShadow;
+  if (bloom) {
+    bloom.strength = L.bloomMix;
+    bloom.halation = LOOK.halation;
+  }
+  gu.uSplit.value.set(lerp(1, sp[0], L.splitShadow), lerp(1, sp[1], L.splitShadow), lerp(1, sp[2], L.splitShadow));
+  const g = L.grade,
     wb = whiteBalance(g.white_balance_K);
   gu.uExposure.value = L.exposure;
   gu.uWB.value.set(wb[0], wb[1], wb[2]);
@@ -617,9 +687,9 @@ export function frame(dt, t, cost) {
   // AX-11's light cue: corner darkness = the state's base + the light term x (1 - the light at Frank), clamped
   gu.uCorner.value = clamp(L.vignette + LOOK.vignetteLight * (1 - fx.light), 0, LOOK.vignetteClamp);
   gu.uLight.value = fx.light;
-  gu.uGrain.value = L.grainAmount;
-  gu.uSeed.value = L.grainFrame;
-  gu.uFade.value = fx.fade;
+  fu.uGrain.value = L.grainAmount;
+  fu.uSeed.value = L.grainFrame;
+  fu.uFade.value = fx.fade;
   gu.uFilter.value.set(...colourFilter());
   renderReflection();
   composer.render(dt);
