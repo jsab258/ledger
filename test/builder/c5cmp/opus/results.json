@@ -132,7 +132,7 @@
   }
  ],
  "frames": {
-  "folder": "test/builder/c5cmp/opus/frames/",
+  "folder": "not committed: commit_guard.sh refuses images outside build/FINISH/ and build/diag/",
   "from": "oracle run 1's O6 keyframes (harness/keyframes.mjs), the live verifier's stands, seeds and camera",
   "note": "1280 x 720 as captured, not enlarged",
   "list": [
@@ -142,7 +142,8 @@
    "SEED-04-checkpoint: the yard behind Mickey's",
    "SEED-05-checkpoint: inside Mickey's office, looking back from the counter",
    "SEED-06-end: the game's own camera, control back"
-  ]
+  ],
+  "reproduce": "node test/oracles/C5/run.mjs DIST --only O6 with C5_KEYFRAMES set, on this branch at commit 113f5ded (build 079b5e37a5dd); both runs gave the same results"
  },
  "not_judged": "The look is not judged here; a separate blind judge does. O6 and O8 fail only as judge owed; O5 only for the owed font files and OFL text."
 }
