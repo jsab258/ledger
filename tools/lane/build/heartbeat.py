@@ -851,6 +851,8 @@ def selftest():
         ("planted: an expired lease (claimed 86 minutes ago, refreshed 8 minutes ago)", S(), dict(stopped, state="alive", claimed="2026-12-09T08:34:00+01:00", refreshed="2026-12-09T09:52:00+01:00"), fresh, "build"),
         ("allowance: P + r over 85", S(sessions=[{"start": "2026-12-09T08:00:00+01:00", "end": "2026-12-09T10:00:00+01:00"}]), stopped, [rd("2026-12-09T08:00:00+01:00", 62)], "wait"),
         ("allowance: under 85 just", S(sessions=[{"start": "2026-12-09T08:00:00+01:00", "end": "2026-12-09T09:00:00+01:00"}]), stopped, [rd("2026-12-09T08:00:00+01:00", 60)], "build"),
+        ("planted, 10 Dec: unmarked readings at 73% with a slow measured rate still build (it was 73 + 12 = 85, a wait)", S(sessions=[{"start": "2026-12-08T22:00:00+01:00", "end": "2026-12-09T07:00:00+01:00"}]), stopped, [rd("2026-12-08T22:00:00+01:00", 68), rd("2026-12-09T07:00:00+01:00", 73)], "build"),
+        ("... and a fast measured rate still waits", S(sessions=[{"start": "2026-12-08T22:00:00+01:00", "end": "2026-12-09T03:00:00+01:00"}]), stopped, [rd("2026-12-08T22:00:00+01:00", 40), rd("2026-12-09T03:00:00+01:00", 80)], "wait"),
         ("fallback: newest 30 h old, projected from it at 12 an hour under 75", S(), stopped, [rd("2026-12-08T04:00:00+01:00", 30)], "build"),
         ("fallback: newest 30 h old and P + 12 over 75", S(sessions=[{"start": "2026-12-08T05:00:00+01:00", "end": "2026-12-08T08:00:00+01:00"}]), stopped, [rd("2026-12-08T04:00:00+01:00", 30)], "wait"),
         ("fallback ends: newest 100 h old", S(), stopped, [rd("2026-12-05T06:00:00+01:00", 10)], "wait"),
