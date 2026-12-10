@@ -476,7 +476,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -497,7 +497,15 @@
     "attempt": 1,
     "builder": "fable",
     "why": "attempt fable (planned; PF 69.0 + one slice 3.7 < 95; reading 69% at 2026-12-10T14:14+01:00 + 0.00 Fable builder hours x f 2.8 (measured, the newest of 5 intervals))"
-   }
+   },
+   "rulings": [
+    {
+     "at": "2026-12-10T17:42:00+01:00",
+     "by": "hb-20261210-1700-verify",
+     "flag": "B-135 (C6-O4)",
+     "ruling": "amended: no camera over the harbour, control strip on each camera's own side and on ground, inside streaks from cameras 0.2 m off the cover, 270 steps' settle; thresholds unchanged; the streak half inside a guard only (a planted rain under cover not caught); the shelter_bus_qs box stays the builder's"
+    }
+   ]
   },
   {
    "id": "C7",
@@ -2437,6 +2445,23 @@
     "output": 10834
    },
    "note": "slice 1 oracle flagged (60 builder minutes): wet patch and wet rows on every lit material (src/render/wet.js, data/look.json), LEDGER.wet() read and switch with wetness and sunlit views, measured ground albedos, puddles and a clipped mirror, landing shelter box and dry mask, rain at 9,000 x density by rain level and none under cover, a switched bright spell with shadows, coat wetness; B-127 to B-135. C6 O1, O2, O3, O5, O7 pass both seeds; O6 judge owed; O4 red: no box for shelter_bus_qs (owed, the bus shelter is a pole alone) and flagged in part (B-135: control points over the harbour and behind panels, south camera over the harbour, streaks counted in the open). C5-O1 passes run alone; other regressions not rerun. Builder reports a refused uncommitted edit to its own decision line times, restored, listed under faults in HANDOFF.json. Ready-made start, preflight, read-only, hand-off and commit guards clean; slices_left now 3."
+  },
+  {
+   "run": "hb-20261210-1700-verify",
+   "role": "verify",
+   "step": "C6",
+   "start": "2026-12-10T17:00:00+01:00",
+   "end": "2026-12-10T17:45:00+01:00",
+   "minutes": 45,
+   "job": "oracle flagged",
+   "session_tokens": {
+    "fresh_input": 142,
+    "cache_read": 7346817,
+    "cache_write": 122019,
+    "output": 33829
+   },
+   "session_ms": "not reported",
+   "note": "C6-O4 amended on the builder's flag B-135 (audit line in build/DECISIONS.md, measured values in test/oracles/C6/README.md): on build 8958e36285e4 both seeds the amended O4 fails only on the builder's own owed box for shelter_bus_qs (wet over the line 0, control wetness 0.859, control streaks 0.81% and 0.61%, inside streaks 0); planted share 1 caught; planted rain under cover not caught (0.02%), so the streak half is a guard and 5.12.4's logged streak count is owed to the next verification. Status building. Not ruled here: the builder's listed fault (a refused, uncommitted edit of its own decision lines, restored), for check 1 at verification."
   }
  ],
  "reviews": [
