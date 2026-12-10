@@ -2,146 +2,166 @@
  "kind": "slice",
  "step": "C5",
  "attempt": 1,
- "slice": 1,
- "run": "hb-20261210-0443-build",
+ "slice": 2,
+ "run": "hb-20261210-0818-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-10T05:35+01:00",
- "status": "oracle flagged",
+ "written": "2026-12-10T09:21+01:00",
+ "status": "paused",
  "what_changed": [
-  "The picture is drawn in high range with the renderer's own tone mapping off, and one chain applies the look (src/render/effects.js): the exposure pin times eye adaptation, then white balance, lift, gamma and gain, contrast and saturation from light-weather.json colour_grade by state and weather, the tone map (the library's ACES Hill fit at input x 1.3 blended with AgX at 0.25), the grade's tone curve, the light cue at the frame's corners, grain and dither.",
-  "The look's state is in a new file, src/render/look.js: the sun's centre elevation for any game minute (NOAA equations at the data's place and calendar; 18.2 degrees at 15:36 on 15 Oct), the state (day, dusk, night, small hours, dawn), the pin by the data's curve (4.0 on S01's afternoon), the grade, and eye adaptation. window.LEDGER.look() reads it and look({ adaptation: false }) draws the pin alone; it is never saved.",
-  "Eye adaptation moves every logic step with a 1.5 s constant of step time toward (0.12 over the exposed average) to the power 0.85, from a 7 by 5 centre-weighted grid of the high-range scene read on drawn frames; outdoors it is held to 0.6 to 1.0, indoors 0.6 to 2.0. On the stepped clock the picture is drawn after the step in which the camera changes space and for 1.5 s after, so the new place is measured at once.",
-  "Rooms are now dimmer than the grey street in the pin's units (one data row, look.room_light_share 0.31): going into Mickey's office the eye adjusts up from 1.0 to about 1.47, about 5% of the step still to go at 4.5 s. Before, the office measured three to four times brighter than the street and adaptation fell to its floor.",
-  "5.12.9: the sky's two noise cloud layers are out (an even overcast now; the sky photograph is owed art) and the red edge when Frank is hurt is out of the look pass. The corners carry only the light cue, by light-weather.json's line.",
-  "AX-11: the colour-blind filter is on the Settings page under Picture (off, red-green red weak, red-green green weak, blue-yellow; the words are ui-text.json's ax.colour_filter), drawn in the look pass.",
-  "Period lettering: data/letters-and-print.json has world_faces (five OFL faces of the repository's production/fonts: Oswald, Alfa Slab One, Marcellus SC, Fraunces, Courier Prime). build.mjs ships each with its OFL text in DIST/fonts; the page loads them before any sign is drawn (src/render/faces.js); every lettering call site draws in a listed face. The street name plates are in Marcellus SC as ruled on 30 Sep. A face that will not load is a fault on the page.",
-  "Twenty-five look rows in data/tune.json (group look), each with its src. Decision lines B-103 to B-111. A builder's probe for pictures and look reads: test/builder/c5_look_probe.mjs.",
-  "Flagged: C5-O5 cannot go green in the builder's hands. It asks each face for the dated photograph it is taken from, and no record in the repository holds one (B-109). Everything else O5 asks is built and read by the oracle itself: five faces used, five loaded, five font files from the game's own folder, the OFL texts shipped."
+  "Bloom is now the part's own chain (5.12.2 step 1) in place of the library's bloom pass: six levels from half size, a 13-tap downsample with a Karis average on the first, a 9-tap tent upsample, 0.62 between levels, the scene clamped at 400, and an energy-conserving mix by state (0.065 by day, 0.091 at dusk, 0.117 by night), the red channel mixing a tenth more for halation. New file src/render/bloom.js.",
+  "The look pass reads the scene with a colour fringe by the radius squared (0.0013) and adds the split tone's cool shadows, off by day and at dusk and at half strength by night. A new final pass does FXAA (the published quality path with the note's two thresholds), the unsharp mask (0.3, eased off on edges), then grain and dither. The grain's hash was changed: the old one wove a visible hatch across the sky.",
+  "Grime (5.12.5) on the map town, the street S01 plays on: every piece is baked at load with its foot, its own tint and whether it stands, and every surface material carries a four-number macro row and draws world-space colour variation, a dirt film, brighter upward faces and the bottom 0.2 m darkened brown. New file src/render/grime.js. A script lists pieces without them: 623 pieces, none.",
+  "The contact shadow from the screen (5.12.5): a half-size pass rebuilds each pixel's place from the scene's depth and darkens what stands close under other things (12 taps, radius 0.9 m growing with distance), blurred by depth and faded on lit pixels, with the part's cool tint. Walls, lamp columns, the phone box and shop fronts now sit on the pavement. Off on the low preset. New file src/render/contact.js.",
+  "The road no longer repeats: the nine patches drawn into the asphalt tile showed again every tile along Quay Street. The tile keeps its speckle and the road's patches come from its macro row's world-space noise.",
+  "The look's new numbers live in a new data file, data/look.json (33 number rows and two material rows, each with its src), because data/tune.json stands at the file cap. Its schema is in data/schemas.json and the spine index lists it.",
+  "The build ships the lettering faces again. Slice 1 wrote that step of build.mjs and it was never committed, so a fresh copy built a game with no fonts folder. It is committed now and reads the working tree or the repository's objects already on the machine, never the network.",
+  "The five lettering rows (world_faces) name the 1990 letter in the research's own words and state the dated photograph as owed, as the ruling on flag B-109 asks. C5-O5 now passes.",
+  "Decision lines B-112 to B-118. Not built yet, in the part's own list: the motion blur switch (5.12.2), bevels, the shared paint layer, the texture baker and its recipes, the label atlas, and grime on the old prototype town, its props and cars (5.12.5)."
  ],
  "files_touched": [
-  "src/render/look.js",
-  "src/render/faces.js",
+  "src/render/bloom.js",
+  "src/render/grime.js",
+  "src/render/contact.js",
   "src/render/effects.js",
-  "src/render/core.js",
-  "src/render/extras.js",
+  "src/render/look.js",
   "src/render/maptown.js",
+  "src/render/core.js",
   "src/main.js",
-  "src/ui.js",
-  "src/ax_options.js",
-  "src/design_notes_text.js",
-  "data/tune.json",
+  "src/game/spine_files.js",
+  "data/look.json",
+  "data/schemas.json",
   "data/letters-and-print.json",
   "build.mjs",
-  "test/builder/c5_look_probe.mjs",
+  "test/builder/c5_grime_list.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
  "failing_oracles": [
   {
-   "oracle": "C5-O5",
-   "last_error": "world_faces Oswald, Alfa Slab One, Marcellus SC, Fraunces, Courier Prime: photo owed and photo_date not 1990 or before (ten misses, two a face). Nothing else: five faces used, five loaded, five font files from the game's own folder, the OFL texts shipped. Flagged, B-109."
-  },
-  {
    "oracle": "C5-O6",
-   "last_error": "judge owed: no verdicts record (C5_VERDICTS). The machine screens pass on all twelve keyframes (near black at most 0.162, luma spread at least 35)."
+   "last_error": "judge owed: no verdicts record (C5_VERDICTS). On the final build the machine screens pass on all twelve keyframes (near black at most 0.175, luma spread at least 34)."
   },
   {
    "oracle": "C5-O8",
-   "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS). 40 frames with cues were made and pass the machine screens."
+   "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS). 40 frames with cues were made on the final build and pass the machine screens."
   }
  ],
  "open_items": {
   "not_designed": [
-   "A player will look for a grain switch and a vignette switch: colour_grade.switches lists both, but data/ui-text.json has no row for either, so none is on the Settings page.",
+   "A player who dislikes film grain, the colour fringe at the frame's edge or the sharpening will look for a switch: colour_grade.switches lists grain and vignette, but data/ui-text.json has no row for either, and nothing is designed for the fringe or the sharpening (AX-03 covers shake, bob, blur and field of view).",
    "The Settings page still has the prototype's Brightness slider (0.7 to 1.4, a filter on the whole picture): a player can brighten the day past the pin with it. Whether a display setting may do that under the 29 Oct ruling is not designed.",
+   "The Settings rows for soft focus and motion blur (AX-03 rows exist in ui-text.json) are not on the page: motion blur is not built yet and depth of field is off in the browser.",
+   "A player on the low preset loses the contact shadow and bloom, so things sit less firmly on the street; the preset's words on the Settings page do not say what each preset drops.",
    "With the red edge gone (5.12.9 item 6) a hurt Frank has no cue in the picture at all. What shows that he is hurt is for the fight steps to design.",
-   "A player leaving a dim shop sees the street at the pin at once: outdoors adaptation is clamped to 1.0 the moment the camera is outside, so there is no moment of glare. The part designs only the way in.",
-   "The Settings rows for soft focus and motion blur (AX-03 rows exist in ui-text.json; soft focus says on by default, while 5.12.2 has depth of field off in the browser) are not on the page: neither effect is built.",
-   "The colour-blind filter has no strength setting and no preview; a player will want to see it change while the Settings page is open (the page covers the picture).",
+   "A player leaving a dim shop sees the street at the pin at once: there is no moment of glare. The part designs only the way in.",
+   "The colour-blind filter has no strength setting and no preview; the Settings page covers the picture while it is changed.",
    "A player who stands in a doorway half in and half out gets the room's range or the street's by the camera's space alone; a view through a shop window from the street is not designed as its own case."
   ],
   "cannots": [
    {
-    "what": "C5-O5's photo and photo_date cannot be filled truthfully: the repository holds no record of which dated photograph each lettering face is taken from, and the builder may not fetch a photograph to look.",
-    "workaround_tried": "Read production/research/asset-plan/4-SIGNAGE-AND-WEAR.md (the 1990 letter each face stands in for; one dated photograph of sign-writing, no letter style named), production/reference/photographs.md (shopfronts described, not letters) and production/research/ui-design/PERIOD-PRINT-AND-FONTS.md (no 1990 photograph could be opened). Left both fields null with a photo_owed note and flagged the oracle (B-109)."
+    "what": "The bottom 0.2 m of a piece cannot be held in vertex colour: the town's pieces are boxes with vertices only at their corners, so a band baked per vertex smears up the whole wall.",
+    "workaround_tried": "The bake carries each piece's foot per vertex and the material draws the band per pixel from it (B-115). A piece merged from several before it reaches the bake takes its foot from the lowest of them, so on the hill of Quay Street some bands may sit low."
    },
    {
-    "what": "look().adaptation is not bit for bit the same in two runs on one seed: which steps get a new measure follows the machine's drawn frames on the stepped clock.",
-    "workaround_tried": "Adaptation itself moves only on the step clock; the picture is drawn at once when the camera changes space; a 3% dead band stops the target hunting; the grain's frame is counted in steps. A measuring draw inside every logic step was weighed and left (a draw's cost in the step; the harness's black-frame read would see a cleared picture). B-105."
+    "what": "The contact shadow cannot be applied to ambient light alone: the browser renderer lights a pixel in one pass and the post chain sees only the result.",
+    "workaround_tried": "The part's own fade on lit pixels (smoothstep 0.16 to 0.85 of luma times exposure) stands for it (B-117). On the grey day nearly every pixel is ambient, which is the case the part describes; a bright spell was not looked at."
    },
    {
-    "what": "The pin does not yet rule dusk and night: the prototype's lamps, windows and night sky are not on light-weather.json's curves, and a pin of 0.4 on them would draw the night black.",
-    "workaround_tried": "A scene gain that rises as the pin falls, so dusk and night stand as bright as they were (four night views within 7% of the starting build); by day the data's pin rules alone. B-103 and B-111. C7 builds the night."
+    "what": "The chain's cost on a graphics card cannot be measured here: the test browser draws in software.",
+    "workaround_tried": "The logic tick budget was run by itself on the final build (see tests_ran); the frame rows of 8.11.1 on his PC stay unmeasured. The chain adds about seventeen small passes (bloom thirteen, contact two, the final pass, the measure)."
    },
    {
-    "what": "The sky cannot be a photograph: none is in the ready-made start.",
-    "workaround_tried": "An even overcast gradient at the old sky's average level, with no drawn cloud (5.12.9 item 3). Owed art."
+    "what": "look().adaptation is not bit for bit the same in two runs on one seed: which steps get a new measure follows the machine's drawn frames on the stepped clock (carried from slice 1, B-105).",
+    "workaround_tried": "Unchanged: adaptation moves only on the step clock, the measure is taken ahead of the contact shadow so nothing new feeds it, and the 3% dead band stays on."
    },
    {
-    "what": "A script face for cafe and Open signs is not in the repository (the research's five script faces are not in production/fonts).",
-    "workaround_tried": "Script fascias are drawn in Fraunces until one arrives (B-110). Owed art."
+    "what": "The pin does not yet rule dusk and night, the sky cannot be a photograph, and no script face is in the repository (all carried from slice 1: B-103, B-107, B-110, B-111).",
+    "workaround_tried": "Unchanged. With the new bloom the night reads as it did, a little brighter in the mean (four views 0.0134 to 0.0362 against 0.0124 to 0.0329), still near black between its lights: C7 builds it."
    },
    {
     "what": "The builder cannot give the judged halves of C5-O6 and C5-O8 (a judge on Opus, a fresh reviewer).",
-    "workaround_tried": "The machine halves were run: twelve keyframes pass the four machine screens; O8's frames were made. The builder looked at six pictures itself (see proxies)."
+    "workaround_tried": "The machine halves were run on the final build and pass; the builder looked at the six day pictures, the office, crops of the wall foot and the sky, and one night frame itself."
    }
   ],
   "number_sources": [
    {
-    "row": "look.adapt_key 0.12, look.adapt_power 0.85, look.adapt_time_constant_s 1.5, look.adapt_grid_wide 7, look.adapt_grid_high 5",
-    "source": "5.12.2 step 2 (note values)"
+    "row": "look.bloom_levels 6, look.bloom_level_blend 0.62, look.bloom_clamp 400, look.bloom_day_mix 0.065 (dusk 0.091, night 0.117 by the data's ratios), halation 0.1",
+    "source": "5.12.2 step 1 (note values); light-weather.json colour_grade.bloom_halation, read as it stands"
    },
    {
-    "row": "look.adapt_outdoor_min 0.6, look.adapt_outdoor_max 1.0, look.adapt_indoor_min 0.6, look.adapt_indoor_max 2.0",
-    "source": "5.12.2 step 2 (chosen 13c; his ruling of 29 Oct for the outdoor top)"
+    "row": "look.split_shadow_rgb 0.80, 1.01, 1.13; look.split_from 0.03; look.split_to 0.55; look.split_night_shadow_share 0.5",
+    "source": "5.12.2 step 5 (note values; chosen 13c for the night share)"
    },
    {
-    "row": "look.agx_share 0.25, look.aces_input_gain 1.3, look.grain_day 0.02",
-    "source": "5.12.2 steps 4 and 8 (note values)"
+    "row": "look.chromatic_aberration 0.0013; look.fxaa_edge_min 0.0312; look.fxaa_edge_share 0.10; look.sharpen 0.3",
+    "source": "5.12.2 steps 7 and 8 (note values)"
    },
    {
-    "row": "look.sunset_elevation_deg -0.833, look.night_below_elevation_deg -12, look.small_hours_until_h 5, look.vignette_light_term 0.25, look.vignette_clamp 0.7",
-    "source": "data/light-weather.json (elevation_keys how_to_use, colour_grade state_for_elevation, states, colour_grade vignette light_term)"
+    "row": "look.fxaa_subpixel 0.5; look.sharpen_ease_from 0.15; look.sharpen_ease_to 0.45",
+    "source": "builder's first values (B-114)"
    },
    {
-    "row": "look.scene_gain_day 0.295, look.scene_gain_night_lift 1.49, look.room_light_share 0.31",
-    "source": "builder's first values (B-103, B-104, B-111), the last two set by measure"
+    "row": "look.grime_contact_height_m 0.2; materials default 0.14, 0.1, 0.8, 0.2",
+    "source": "5.12.5 (note values)"
    },
    {
-    "row": "look.adapt_centre_weight 2, look.adapt_dead_band 0.03, look.measure_per_s 10, look.flip_frames_s 1.5, look.colour_filter_shift 0.7",
-    "source": "builder's first values (B-105; AX-11)"
+    "row": "look.grime_contact_rgb 0.62, 0.57, 0.5; look.grime_up_gain 0.08; look.grime_piece_tint 0.05; look.grime_film_share 0.35; look.grime_min_piece_m 0.3; materials asphalt 0.2, 0.1, 0.3, 0.3",
+    "source": "builder's first values (B-115, B-116)"
    },
    {
-    "row": "the pin's curve, the grade by state and weather, the tone curve's five points, the grain's 24 frames a second",
-    "source": "data/light-weather.json elevation_keys.curves.exposure_pin and colour_grade, read as they stand"
+    "row": "look.contact_taps 12, 3; look.contact_radius 0.9, 0.6, 0.4, 12; look.contact_bias 0.015, 0.004; look.contact_fade_m 70, 140; look.contact_lit 0.16, 0.85, 0.95, 0.8; look.contact_tint 0, 0.03, 0.07",
+    "source": "5.12.5 (note values)"
    },
    {
-    "row": "numbers written in presentation code, not rows: the NOAA solar equations, the CIE daylight locus, the Machado 2009 matrices, mid grey 0.18, the sRGB curve, the corners' radii (carried from the prototype's grade pass), the grain's weights by brightness, the measure's 16-bit log range, each lettering kind's weight",
+    "row": "look.contact_share 1.4",
+    "source": "builder's first value (B-117), set by eye at Mickey's front"
+   },
+   {
+    "row": "numbers written in presentation code, not rows: FXAA's walk (seven steps of one and two pixels, the quarter gradient), the two noise hashes, the wide noise at 0.23 of the row's frequency, the foot band's noise share, the occlusion's floor of 0.02 and its reach of twice the radius, the blur's seven offsets and its depth tolerance",
     "source": "published formulas, or builder's first values in src/render/ (which the numbers lint does not read)"
    },
    {
-    "row": "data/tune.json is 509,528 bytes of 512,000",
-    "source": "measured; the next look rows need a home of their own (a new data file means running test/builder/a3_spine_index.py)"
+    "row": "data/tune.json unchanged at 509,528 bytes of 512,000; data/look.json 6.5 KB",
+    "source": "measured; new look rows go into data/look.json (B-112)"
    }
   ],
   "proxies": [
-   "The pictures were looked at in the test browser's software renderer at 1280 by 720: Quay Street from the quay, Mickey's front, the landing by the game's camera, Mickey's office inside, one dusk frame and one frame through the first colour filter. No picture was put beside the Hook sheet or the KCD2 frames (neither is in this copy), and no night frame was looked at, only measured.",
-   "The colour filter was switched for its picture by writing the setting through the page, not by the Settings page's keys; the Settings row itself was not driven.",
-   "The room's share (0.31) and the night lift (1.49) were set from the measure in Mickey's office and four night views alone; no other room and no other hour was measured.",
-   "Whether the faces loaded was read by C5-O5's own page hook and document.fonts; the signs were looked at in one picture (Mickey's front)."
+   "Every picture was looked at in the test browser's software renderer at 1280 by 720: the six day stands, Mickey's office inside, crops of the wall foot, the shop fronts and the sky, and one night frame at the landing. None was put beside the Hook sheet or the KCD2 frames (neither is in this copy).",
+   "The contact share (1.4), the grime values and the road's row were set from pictures at Mickey's front and from the quay in drizzle alone; no other street, hour or weather was looked at with them, and no bright spell.",
+   "Dusk and night were measured (picture means and near-black shares at the stands); only the landing's night frame was looked at.",
+   "That every piece carries grime was read from the page's own count (look({ surfaces: true })), not from pictures of each piece; the foot band was seen at Mickey's front, the yard and the office.",
+   "The motion of grain, of the fringe and of FXAA while the camera turns was not watched: only still frames were made."
   ],
   "player_moments": [
-   "The sky is one flat grey with nothing in it: over the landing it fills a third of the frame and reads empty.",
-   "In Mickey's office the counter's front and Frank's back are near black (near-black share 0.27) while the walls are bright: the room reads harsh, not dim.",
-   "At night the map's town is near black between its few lights (near-black 0.81 to 0.97 at four views, the yard wholly dark), as it was before this step: a player there is lost. C7's.",
+   "The sky is one flat grey with nothing in it: over the landing it fills a third of the frame and reads empty (the sky photograph is owed art).",
+   "Every brick wall is drawn in coarse blocks with the same dark runs every tile; close to a wall it reads as a pattern, not brick. The baker's brick recipe is not built.",
+   "The road is now an even dark sheet with soft patches and nothing on it but its markings: a long walk along Quay Street shows the player nothing new underfoot.",
+   "In Mickey's office the counter's front and Frank's back are near black (near-black share 0.28) while the walls are bright: the room still reads harsh rather than dim.",
+   "At night the map's town is near black between its few lights (near-black 0.79 to 0.96 at the stands, the yard wholly dark), as before this step: a player there is lost. C7's.",
    "For the first four seconds inside a shop the picture is a third dimmer than it will be; a player who turns straight to the counter reads the prompt on a dark picture."
   ]
  },
  "owed_art": [
   {
-   "what": "The dated photograph (1990 or before) each of the five lettering faces is taken from",
-   "why": "5.12.9 item 12 and C5-O5: lettering uses period faces from dated photographs. No record in the repository names one for any face, and the builder may not fetch photographs (B-109)."
+   "what": "A photograph dated 1986 to 1992 of a sign in condensed gothic capitals (news bills, gig bills), to match the face Oswald against",
+   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
+  },
+  {
+   "what": "A photograph dated 1986 to 1992 of a sign in Egyptian and slab (signwriters' block letters), to match the face Alfa Slab One against",
+   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
+  },
+  {
+   "what": "A photograph dated 1986 to 1992 of a sign in classical roman, gilt or signwritten, to match the face Marcellus SC against",
+   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
+  },
+  {
+   "what": "A photograph dated 1986 to 1992 of a sign in Cooper Black, Souvenir, Windsor (1970s and 80s refits), to match the face Fraunces against",
+   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
+  },
+  {
+   "what": "A photograph dated 1986 to 1992 of a sign in typewriter, to match the face Courier Prime against",
+   "why": "5.12.9 item 12 and C5-O5 as amended on flag B-109: each world face names its dated photograph or owes it. The repository holds none, and the builder may not fetch one. The row's photo_owed says so."
   },
   {
    "what": "The sky photograph",
@@ -153,120 +173,119 @@
   },
   {
    "what": "The Hook sheet's measured colours and the KCD2 frames",
-   "why": "5.10: everything is judged against them. Neither is in this copy, so the grade was built on the data's numbers and judged by eye alone (carried from A4a)."
+   "why": "5.10: everything is judged against them. Neither is in this copy, so the grade, the grime and the contact shadow were set on the data's numbers and by eye alone."
   },
   {
-   "what": "Photographed brick, slate, sett, flagstone and timber for the building kit; the ferry and its gangway; Sheila's face",
-   "why": "Carried from A4a and A5 unchanged: the surfaces are drawn in code, the landing has no boat, and the browser draws the low-poly figure."
+   "what": "Photographed brick, slate, sett, flagstone and timber for the building kit (bond, course height and slab sizes); the ferry and its gangway; Sheila's face",
+   "why": "5.12.5's baker takes its shapes from dated photographs; carried from A4a and A5: the surfaces are drawn in code, the landing has no boat, and the browser draws the low-poly figure."
   }
  ],
  "decision_lines": [
-  "B-103",
-  "B-104",
-  "B-105",
-  "B-106",
-  "B-107",
-  "B-108",
-  "B-109",
-  "B-110",
-  "B-111"
+  "B-112",
+  "B-113",
+  "B-114",
+  "B-115",
+  "B-116",
+  "B-117",
+  "B-118"
  ],
- "flagged_oracles": [
-  {
-   "oracle": "C5-O5",
-   "decision_line": "B-109"
-  }
- ],
- "minutes": 54.0,
+ "minutes": 63,
  "faults": [],
- "next_action": "Verifier: rule on B-109. C5-O5 is red only on photo and photo_date of the five rows in data/letters-and-print.json world_faces; the oracle's own read shows every face listed, loaded and served from the game's folder with its OFL text. Either his PC names a dated photograph for each face, or O5 takes the research's dated source of the letter style. Check too that the build finds production/fonts: build.mjs reads the five faces from the working tree or the repository's objects and never the network, and a face it cannot find is a fault on the page (A1-O6). Then the builder's next slice, on stage-1-wip/C5 at build 30656540b03a: 5.12.2's bloom chain (step 1), split toning at night, chromatic aberration, FXAA, sharpen and the motion blur switch (steps 5, 7, 8), then 5.12.5 (vertex grime, contact darkening, the macro rows and their script, the contact shadow, the label atlas), with every C5 oracle rerun after each. C5-O1, O2, O3, O4 and O7 pass at both seeds; O6 and O8 need their judges.",
+ "next_action": "The builder's next slice, on stage-1-wip/C5 at build 8bfaaa37a27b (commit: C5 slice 2 hand-off): finish 5.12.2 and 5.12.5 in the order of the working note's next list (the motion blur switch with its Settings row; bevels; the shared paint layer; the texture baker, brick first; the label atlas; grime beyond the map town), rerunning the C5 oracles after each, C5-O3 first. Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges. If the attempt's hours send the step to the verifier as it stands, the verifier should know that 5.12.2's motion blur switch and 5.12.5's bevels, paint layer, texture baker and label atlas are not built, and that A1's tick budget was not read on this build at the hand-off (it passed on slice 1's build; the chain now draws about seventeen more small passes a frame).",
  "working_note": {
   "built": [
-   "Final build 30656540b03a. src/render/look.js: sunAt(t) (NOAA), stateAt, gradeAt, curveAt('exposure_pin'), sceneGain, lookNow() (the read), lookStep() (adaptation, one logic step), lookInside(), lookWantsMeasure(), lookMeasured(cells), lookSwitch(o), whiteBalance(K), colourFilter(). LOOK holds the rows the shader needs.",
-   "src/render/effects.js: renderer.toneMapping off; composer = RenderPass, MeasurePass (7 by 5, 16-bit log in RGBA8, read back when lookWantsMeasure), the old UnrealBloomPass, then one ShaderPass with the whole chain (uniforms uExposure, uWB, uLift, uInvGamma, uGain, uContrast, uSat, uAgx, uAcesIn, uCurveIn/Out, uCorner, uLight, uGrain, uSeed, uFilter, uFade). frame() sets them from lookNow().",
-   "src/main.js: hook.look = lookSwitch; in fixedStep's after-step work lookStep() runs, and on the stepped clock a frame is drawn (syncActors(0), frame()) when the look asks; boot loads the world faces and pushes a fault for any that fail.",
-   "Rooms: roomLight, the indoor hemi and key are times LOOK.roomLight (0.31). sceneGain is GAIN_DAY x (the curve's top over the pin) x the night lift outdoors (1.49 by nightF), 1 indoors.",
-   "Lettering: src/render/faces.js (worldFont(kind, px), loadWorldFaces()); core.js font() calls it; extras.js and maptown.js use it; world_faces in data/letters-and-print.json; build.mjs copies fonts and OFL texts to DIST/fonts from production/fonts (working tree, else git cat-file with no lazy fetch).",
-   "AX-11: src/ax_options.js COLOUR_FILTER and axChoice(); src/ui.js adds the row under Picture; look.js colourFilter() builds the matrix; the corners' light cue is uCorner = base + 0.25 x (1 - fx.light), clamp 0.7.",
-   "Read through git from outside the sparse set, all tracked files of this repository (git may have brought their objects from its own remote; no web fetch was made): production/fonts (five faces, their OFL texts), the licence allowlist, 4-SIGNAGE-AND-WEAR.md, PERIOD-PRINT-AND-FONTS.md, production/reference/photographs.md, production/design/ui/FONTS.md.",
-   "build.mjs sits at the repository's root and is outside the sparse set: git update-index --no-skip-worktree build.mjs, git checkout -- build.mjs, and commit it with git add --sparse build.mjs. Build: node build.mjs --out DIR (half a second)."
+   "Final build 8bfaaa37a27b. Chain in src/render/effects.js resize(): RenderPass, MeasurePass, ContactShadow (contact.js, when fx.Q.contact; the target then carries a DepthTexture), BloomChain (bloom.js), the look ShaderPass (grade), the final ShaderPass (finish: FXAA, unsharp, grain, dither, fade). frame() sets bloom.strength, contact.exposure, uSplit and the finish uniforms from lookNow().",
+   "src/render/look.js: lookNum(id) and lookMacro(name) read data/look.json; LOOK holds bloom, splitShadow, splitEdges, fringe, fxaa, sharpen, sharpenEase, contact; lookNow() adds bloomMix (day mix by the grade's bloom ratio) and splitShadow (0.5 by the grade's nightShare).",
+   "src/render/grime.js: grimeBake(geo, standing) sets aGrime (foot y, tint, stands) per vertex; grimed(mat, rowName) patches a Lambert or Standard material (uMacro, uFoot, uGrimeK; world-space noise); surfacesWithout(root, scene) is the S line's list. maptown.js: put() bakes every piece, L() and ground() make every surface material grimed; ground materials carry userData.ground (no foot band).",
+   "window.LEDGER.look({ surfaces: true }) adds surfaces: { pieces, without_grime, without_macro_row, elsewhere } for the map town; test/builder/c5_grime_list.mjs DIST prints it (623 pieces, none without; elsewhere town 75 and unnamed groups 91 not baked).",
+   "data/look.json: numbers (look.bloom_*, split_*, chromatic_aberration, fxaa_*, sharpen*, grime_*, contact_*) and materials (default, asphalt). Its schema is the look.json entry of data/schemas.json. After adding or removing a data file run python3 test/builder/a3_spine_index.py.",
+   "core.js groundTex('asphalt') draws no large patches (the seeded draws are still taken); the road's patches are its macro row.",
+   "build.mjs ships fonts (world_faces file and licence_text to DIST/fonts) from the working tree or by git cat-file with GIT_NO_LAZY_FETCH. It is outside the sparse set: git update-index --no-skip-worktree build.mjs, git checkout -- build.mjs, then git add --sparse build.mjs and check git show --stat that the commit holds it.",
+   "Lints need their module path: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules for harness/numbers.mjs, determinism_lint.mjs and the oracles; harness/dead_rules.mjs --src src --modules /home/claude/ready-start/node_modules. The test server dies on any missing file (a 404), so a build without DIST/fonts stops every oracle at once."
   ],
   "next": [
-   "If the verifier rules B-109 by amending O5 or by supplying photographs: fill photo and photo_date in the five world_faces rows; nothing else in O5 is open.",
-   "5.12.2 step 1: replace UnrealBloomPass with the part's chain (six levels from half size, 13-tap downsample with a Karis average on the first, 9-tap tent upsample, 0.62 between levels, clamp 400, energy-conserving mix 0.065 by day, 0.091 dusk, 0.117 night from colour_grade.bloom_by_state ratios; halation 0.1). Bloom stays before exposure, after the measure.",
-   "5.12.2 steps 5, 7, 8: split toning (off by day and dusk; night shadow side at half), chromatic aberration at 0.0013, FXAA (0.0312, 0.10), unsharp 0.3; the motion blur switch (off by default) and Settings rows. New numbers need a home: data/tune.json has 2.4 KB left.",
-   "5.12.5: vertex grime and contact darkening on every building piece and prop (maptown.js, town.js, extras.js), the four-number macro row per material, the script that lists pieces without them (the part's S line), bevels, the contact shadow (half-size SSAO on ambient only), the label atlas. Its S line is not in C5's Finish, but the judge reads tiling and grounding in O6.",
-   "After any change: node test/oracles/C5/run.mjs DIST (O3 and O4 take about four minutes each; O1, O2, O5, O7 under two together), then A4a, A5 and A6. O3's margin is thin by nature: a pure 1.5 s lag leaves 4.98% at 4.5 s against the oracle's 6%; keep the measure prompt at the flip and the dead band on.",
-   "Look at dusk and night before C7 touches them: test/builder/c5_look_probe.mjs DIST OUT --night. The night stands as dark as it was (B-111).",
-   "Not started: the Hook sheet comparison (no sheet in this copy), the settings switches for grain and vignette (no ui-text rows), a schema entry for world_faces in data/schemas.json (the validator passes without one)."
+   "5.12.2 Switches: the motion blur switch, off by default: camera-only reprojection (9 taps, at most 0.018 of the screen, sky skipped, shutter min(0.5, (1/190) / frame time)), with its Settings row (ui-text.json has AX-03's row; follow COLOUR_FILTER in ax_options.js and ui.js). The scene's depth is the depthTexture of the buffer RenderPass drew into (ContactShadow reads it as readBuffer.depthTexture): hand that on.",
+   "5.12.5 bevels: 0.02 m on boxes so edges catch light (maptown.js box, tbox, cyl; core.js wallBox): kerbs, sills, copings, lamp columns and bins first. Keep uvs in metres and run test/builder/c5_grime_list.mjs after.",
+   "5.12.5 the shared paint layer on painted shopfronts, doors and railings (cars at B2): chips in clusters, scratches, an oxide halo, rust runs stepping down four times by 0.034, chalk, dirt film, wash streaks; roughness = base + chalk x 0.26 + dirt x 0.3. The map town's materials are Lambert (colour only). Add it to grime.js's patch by a material row.",
+   "5.12.5 the texture baker: today's tiles are canvas drawings (core.js brickTex, groundTex, slateTex, plainTex). Recipes: asphalt, concrete, brick, rust, paint, glass, paving flags, granite kerbs, pebbledash, slate, painted timber; uvs in metres; brick courses 85 to 88 mm. Brick reads as coarse blocks with the same dark runs every tile: start there. The wet rows are C6's.",
+   "5.12.5 the label atlas: signs are separate canvas textures (core.js signTex and textTex, maptown.js's own); pack them in one atlas so labelled meshes merge. Distress exists only in signTex (flecks and runs).",
+   "Grime beyond the map town: core.js Batch.add can call grimeBake and lit() can take grime.js's patch (both set onBeforeCompile: make one function do both). c5_grime_list's elsewhere count shows what is left (town 75, unnamed groups 91: the old prototype town, cars, figures). Cars are B2's.",
+   "Eye adaptation's measure: take it from area averages (the bloom chain's small levels or a mip of the scene) so the picture's size under dynamic resolution cannot move it; then the dead band (0.08, B-119) can come down. C5-O3 leaves 4.8% of its 6% by nature: run it at both seeds after any change to the chain.",
+   "Small mends: resize(true) calls composer.dispose() but not the passes' dispose(), so BloomChain's and ContactShadow's targets leak at each quality change; a geometry merged before put() takes one foot, so check the foot band on Quay Street's hill by picture; the kerb's foot band reads ragged at the landing.",
+   "After any change: node build.mjs --out DIST; LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/C5/run.mjs DIST (O3 and O4 about four minutes each; --only O3 first), then A1 (--only O1,O6,O8,O9,O11, and o2-tick-budget.mjs by itself), A4a, A5, A6 (A6 takes over ten minutes). One browser at a time: a second one can skew O3.",
+   "Look at dusk and night before C7 touches them: node test/builder/c5_look_probe.mjs DIST OUT --night. The night is near black between its lights, as before, and its sky is one orange band: C7's.",
+   "Not started: the Hook sheet comparison (no sheet in this copy); Settings switches for grain and vignette (no ui-text rows); the 16-tap contact shadow of an ultra preset (no such preset)."
   ],
   "files": [
-   "src/render/look.js: the look's state, eye adaptation, the pin, the grade, the colour filter; start here",
-   "src/render/effects.js: the composer, MeasurePass, the one look ShaderPass, frame() sets the uniforms, the sky shader",
-   "src/render/faces.js: the world's lettering faces by kind, loaded at boot",
-   "src/main.js: hook.look, lookStep() and the forced frame in fixedStep's after-step work, the faces at boot",
-   "src/ax_options.js and src/ui.js: the colour-blind filter's Settings row",
-   "src/render/core.js, extras.js, maptown.js: every lettering call site goes through worldFont",
-   "data/tune.json: the look rows (group look), 509,528 bytes of 512,000",
+   "src/render/effects.js: the composer's chain in resize(), frame() sets every pass's uniforms; QUAL presets (contact off on low)",
+   "src/render/look.js: the look's state and reads; lookNum, lookMacro; LOOK's rows for the passes",
+   "src/render/bloom.js: BloomChain (5.12.2 step 1)",
+   "src/render/contact.js: ContactShadow (5.12.5's screen contact shadow); needs the target's depthTexture",
+   "src/render/grime.js: grimeBake, grimed, surfacesWithout (5.12.5 grime, macro rows, the S line)",
+   "src/render/maptown.js: put(), L(), ground(): where every map town piece and material is made",
+   "src/render/core.js: groundTex, brickTex, signTex (the drawn tiles the baker would replace); Batch and lit() for the old town, not yet grimed",
+   "src/main.js: hook.look (surfaces), lookStep in fixedStep",
+   "data/look.json: the look's numbers and material rows; data/schemas.json holds its schema",
+   "data/tune.json: the first 25 look rows; at the file cap, add nothing",
    "data/letters-and-print.json: world_faces, the last key",
-   "data/light-weather.json: elevation_keys.curves.exposure_pin and colour_grade, read by look.js as text",
-   "build.mjs: ships DIST/fonts; outside the sparse set (see built)",
-   "test/builder/c5_look_probe.mjs: pictures and look reads at the stands, --office, --night, --filter N",
-   "test/oracles/C5/README.md: what the game owes the oracles",
-   "build/DECISIONS.md: B-103 to B-111"
+   "build.mjs: ships DIST/fonts; outside the sparse set",
+   "test/builder/c5_look_probe.mjs: pictures and look reads at the stands; --office, --night, --filter N",
+   "test/builder/c5_grime_list.mjs: 5.12.5's S line on the map town",
+   "test/oracles/C5/README.md and o5-faces-rule.mjs: what the game owes the oracles",
+   "build/DECISIONS.md: B-103 to B-118"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3,O5,O7 (final build 30656540b03a, both seeds)",
-    "result": "O1 pass (19 pairs a seed, worst lift 0.00102 and 0.00135 against 0.008); O2 pass; O3 pass (1.00 to 1.43 and 1.46 at 4.5 s, residual 4.9% and 5.1% against 6%); O7 pass; O5 red on photo and photo_date only (5 used, 5 loaded, 5 font files)"
+    "test": "node test/oracles/C5/run.mjs DIST, all eight in two calls (final build 8bfaaa37a27b, both seeds)",
+    "result": "O1 pass (19 pairs a seed, worst lift 0.00062 and 0.00122 against 0.008); O2 pass; O3 pass (1.00 to 1.4619 and 1.4560 at 4.5 s, finals 1.4854 and 1.4792, 4.84% and 4.83% left against 6%); O4 pass (153 pictures a seed, worst near-black 0.298 and 0.299 against 0.9); O5 pass (five photographs owed); O7 pass"
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O4,O6,O8 (final build 30656540b03a, both seeds)",
-    "result": "O4 pass (153 pictures a seed, worst near-black 0.268 and 0.264 against 0.9); O6 red for the judge's record only (six keyframes a seed pass the machine screens); O8 red for the fresh reviewer's record only (40 frames made)"
+    "test": "the same run: O6 and O8",
+    "result": "O6 red for the judge's record only (six keyframes a seed pass the machine screens: near black 0.008 to 0.175, spread 34 to 53); O8 red for the fresh reviewer's record only (40 frames made)"
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST, all eight, on build d3ee644dcbd2 (the final build less one row that acts at dusk and night)",
-    "result": "the same: O1, O2, O3, O4, O7 pass; O5 photo fields only; O6 and O8 judge owed"
+    "test": "node test/oracles/C5/run.mjs DIST, all eight, on build b59533cbbcc3 (the final build with the dead band at 0.03)",
+    "result": "O3 FAILED on seed 20261207 (11.9% left at 4.5 s: the target moved from 1.474 to 1.5115 after the eye had settled); seed 1990 passed (4.84%); O1 and O2 passed; mended by B-119"
    },
    {
-    "test": "node test/oracles/A1/run.mjs DIST --only O1,O2,O5,O6,O8,O9,O11 (final build, beside two other lanes)",
-    "result": "O1, O6, O8, O9, O11 pass. O2 failed under that load and O5 could not find its parser (no module path in this shell)"
+    "test": "node test/oracles/C5/run.mjs DIST on two earlier builds of this slice (the post chain alone; then with grime)",
+    "result": "O1, O2, O3, O5, O7 pass on both; O4 passes on the second (the first was not run on O4); O6 and O8 judge owed"
    },
    {
-    "test": "node test/oracles/A1/o2-tick-budget.mjs DIST by itself (final build)",
-    "result": "pass: logic 99.9th percentile 2.3 and 2.1 ms against 4; town step worst 1.6 and 1.0 ms against 2"
+    "test": "node test/oracles/A1/run.mjs DIST --only O1,O6,O8,O9,O11 (final build)",
+    "result": "all five pass (start hash, faults on screen, layers, input moves Frank, launch on load)"
    },
    {
-    "test": "LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node test/oracles/A1/o5-determinism-lint.mjs",
-    "result": "pass: 0 in 122 simulation files (the starting source fails the same way without the module path)"
+    "test": "node test/oracles/A4a/run.mjs DIST (final build, both seeds)",
+    "result": "O1, O2, O4 pass; O3 red for the judge's record only (A4A_VERDICTS), as in slice 1"
    },
    {
-    "test": "node test/oracles/A4a/run.mjs DIST (build d3ee644dcbd2, both seeds)",
-    "result": "O1, O2, O4 pass; O3 red for the judge's record only"
-   },
-   {
-    "test": "node test/oracles/A5/run.mjs DIST (build d3ee644dcbd2, both seeds)",
+    "test": "node test/oracles/A5/run.mjs DIST (final build, both seeds)",
     "result": "O1 to O4 pass"
    },
    {
-    "test": "node test/oracles/A6/run.mjs DIST (build d3ee644dcbd2, both seeds)",
-    "result": "O1 to O5 pass"
+    "test": "node test/oracles/A6/run.mjs DIST (final build, both seeds); node test/oracles/A1/o2-tick-budget.mjs DIST by itself",
+    "result": "A6 O1 to O5 pass. The tick budget was still running at the hand-off: not read on this build (2.3 and 2.1 ms against 4 on slice 1's build)"
    },
    {
-    "test": "node harness/numbers.mjs, harness/determinism_lint.mjs, harness/dead_rules.mjs --src src, python3 harness/data_validator.py --data data",
-    "result": "numbers 0 over the record; determinism 0; dead rules 0; data 0 failures in 289 files"
+    "test": "harness/numbers.mjs, harness/determinism_lint.mjs, test/oracles/A1/o5-determinism-lint.mjs (with LEDGER_NODE_MODULES), harness/dead_rules.mjs --src src --modules ..., python3 harness/data_validator.py --data data",
+    "result": "numbers 0 over the record; determinism 0 in 122 simulation files; A1-O5 pass; dead rules 0; data 0 failures in 290 files"
    },
    {
-    "test": "node test/builder/c5_look_probe.mjs DIST OUT (seed 1990; stands)",
-    "result": "day, drizzle, pin 4.0; adaptation 0.95 to 1.0 on the street; picture means 0.20 to 0.32; scene luminance 0.07 to 0.11"
+    "test": "node test/builder/c5_grime_list.mjs DIST (seed 1990)",
+    "result": "pass: 623 pieces in the map town, none without vertex grime or a macro row; elsewhere not baked: town 75, unnamed groups 91"
    },
    {
-    "test": "node test/builder/c5_look_probe.mjs DIST OUT --office (seed 1990)",
-    "result": "indoor on the tick of the use key; adaptation 1.00 to 1.4475 at 270 steps, 1.4697 at 600; office picture mean 0.274, near-black 0.27"
+    "test": "node test/builder/c5_look_probe.mjs DIST OUT (seed 1990; stands), on each build of the slice",
+    "result": "day, drizzle, pin 4.0; picture means 0.195 to 0.316 against 0.198 to 0.316 on slice 1's build; adaptation 0.95 to 1.0 on the street"
    },
    {
-    "test": "node test/builder/c5_look_probe.mjs DIST OUT --night, and a scratch night script on the starting build and the final one (20:16, seed 1990)",
-    "result": "dusk at -2.4 degrees reads sane (mean 0.20); night means 0.0173, 0.0329, 0.0326, 0.0124 against the starting build's 0.0180, 0.0335, 0.0314, 0.0132; near-black 0.81 to 0.97 on both"
+    "test": "node test/builder/c5_look_probe.mjs DIST OUT --office (seed 1990; the build before B-119)",
+    "result": "target 1.4814 from the twelfth step on and unmoved; adaptation 1.4574 at 270 steps, 1.4808 at 600; office picture mean 0.273, near-black 0.285. With the contact shadow ahead of the measure it had settled at 1.69"
+   },
+   {
+    "test": "node test/builder/c5_look_probe.mjs DIST OUT --night (seed 1990, the build with grime and the new bloom, before the contact shadow)",
+    "result": "dusk mean 0.199; night means 0.0199 (own camera), 0.0362, 0.0334, 0.0134 against slice 1's 0.0173, 0.0329, 0.0326, 0.0124; near-black 0.79 to 0.96; the yard 0.0034, wholly dark"
    }
   ]
  }
