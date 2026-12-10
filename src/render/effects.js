@@ -7,6 +7,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { BloomChain } from './bloom.js';
 import { ContactShadow } from './contact.js';
+import { MotionBlur, DepthNote } from './motion.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter } from './look.js';
@@ -27,6 +28,7 @@ let renderer,
   grade,
   finish,
   contact,
+  motion,
   sky,
   sun,
   hemi,
@@ -322,16 +324,28 @@ export function resize(rebuild) {
   const pw = Math.max(2, Math.floor(w * fx.scale)),
     ph = Math.max(2, Math.floor(h * fx.scale));
   if (rebuild || !composer) {
-    if (composer) composer.dispose();
+    if (composer) {
+      // the passes hold pictures of their own, which the composer's dispose() does not reach
+      for (const p of composer.passes) if (p.dispose) p.dispose();
+      composer.dispose();
+    }
+    // 5.12.2 Switches (AX-03): motion blur is in the chain only while its switch is on (off by default)
+    const blurOn = !!G.settings.motionBlur;
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
-    // 5.12.5: the contact shadow reads the scene's depth, so the picture's target carries a depth picture
-    if (fx.Q.contact) rt.depthTexture = new THREE.DepthTexture(pw, ph);
+    // 5.12.5: the contact shadow reads the scene's depth, so the picture's target carries a depth picture; so
+    // does motion blur's reprojection
+    if (fx.Q.contact || blurOn) rt.depthTexture = new THREE.DepthTexture(pw, ph);
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
+    const held = { depth: null };
+    if (blurOn) composer.addPass(new DepthNote(held));
     composer.addPass(new MeasurePass());
     // after the measure: the contact shadow fades by the exposed picture, and eye adaptation must not chase it
     contact = fx.Q.contact ? new ContactShadow(camera, LOOK.contact) : null;
     if (contact) composer.addPass(contact);
+    // the camera's own blur, after the measure and the contact shadow, in high range ahead of bloom (motion.js)
+    motion = blurOn ? new MotionBlur(camera, LOOK.motion, held) : null;
+    if (motion) composer.addPass(motion);
     // 5.12.2 step 1: bloom in high range, after the measure and before exposure (bloom.js)
     bloom = new BloomChain(LOOK.bloom);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
@@ -472,6 +486,7 @@ export function setInside(room) {
   fx.inside = !!room;
   lookInside(!!room); // 5.12.2: indoors eye adaptation has the room's range
   U.uInside.value = room ? 1 : 0;
+  if (motion) motion.cut(); // indoors and out are a cut: nothing moved across the screen
   if (room) {
     roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
     roomLight.intensity = 34 * LOOK.roomLight; // the room's lamp in the pin's units (look.room_light_share; B-104)
@@ -673,12 +688,16 @@ export function frame(dt, t, cost) {
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
   }
+  if (!!G.settings.motionBlur !== !!motion) resize(true); // the Settings switch (ax.motion_blur) puts the pass in or takes it out
   // the look now (look.js): the pin by the sun's elevation times eye adaptation, and the grade by state and weather
   const L = lookNow(),
     gu = grade.uniforms,
     fu = finish.uniforms,
     sp = LOOK.splitShadow;
   if (contact) contact.exposure = L.exposure;
+  if (motion) motion.time = t;
+  fx.motion = motion ? motion.state : null;
+  fx.drawn = (fx.drawn || 0) + 1; // frames drawn so far, for the builder's probe
   if (bloom) {
     bloom.strength = L.bloomMix;
     bloom.halation = LOOK.halation;

@@ -1,5 +1,5 @@
-// Builds: AX-04 AX-09 AX-11 (the audio options, the read-menus-aloud switches and the colour-blind filter as settings
-// rows). Each row's words,
+// Builds: AX-04 AX-09 AX-11 AX-03 (the audio options, the read-menus-aloud switches, the colour-blind filter and the
+// motion blur switch as settings rows). Each row's words,
 // its default and a slider's ends are data/ui-text.json's accessibility.options (ax.vol_*, ax.mono,
 // ax.voices_clear, ax.loud_softening, ax.read_menus, ax.read_prompts); no number is written here. The sound
 // itself is src/audio.js, the speech src/narrate.js, the page src/ui.js settingsHTML.
@@ -23,6 +23,8 @@ export const SOUND_SWITCHES = [
 ];
 // AX-11: the colour-blind filter, a choice of the row's own values (off first). The filter itself is src/render/look.js.
 export const COLOUR_FILTER = { key: 'colourFilter', id: 'ax.colour_filter' };
+// AX-03: the motion blur switch, off to begin with (5.12.2; the blur itself is src/render/motion.js)
+export const MOTION_BLUR = { key: 'motionBlur', id: 'ax.motion_blur' };
 export function axChoice(id) {
   const o = BY_ID.get(id);
   if (!o) throw new Error('data/ui-text.json holds no option called ' + id);
@@ -48,6 +50,7 @@ export function axDefaults() {
   const d = {};
   for (const r of [...VOLUMES, ...SOUND_SWITCHES, ...READ_SWITCHES]) d[r.key] = axRow(r.id).def;
   d[COLOUR_FILTER.key] = axChoice(COLOUR_FILTER.id).def;
+  d[MOTION_BLUR.key] = axRow(MOTION_BLUR.id).def;
   return d;
 }
 // a volume as a share of its slider's length, nought at the bottom and one at the top

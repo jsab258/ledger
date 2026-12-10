@@ -10,7 +10,7 @@ import { lightWord } from './light.js';
 import { toScreen } from './render/sync.js';
 import { groundY } from './map.js';
 import { num } from './game/data.js';
-import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, COLOUR_FILTER, axRow, axChoice, axDefaults } from './ax_options.js';
+import { VOLUMES, SOUND_SWITCHES, READ_SWITCHES, COLOUR_FILTER, MOTION_BLUR, axRow, axChoice, axDefaults } from './ax_options.js';
 import { narratePrompts } from './narrate.js';
 import UI_TEXT from '../data/ui-text.json' with { type: 'text' };
 
@@ -763,6 +763,10 @@ export function settingsHTML() {
     // AX-11: the colour-blind filter, off to begin with (the row's words and values are ui-text.json's)
     const r = axChoice(COLOUR_FILTER.id);
     return `<label title="${esc(r.line)}">${esc(r.label)} ${sel(COLOUR_FILTER.key, r.values)}</label>`;
+  })()}${(() => {
+    // AX-03: the motion blur switch, off to begin with (5.12.2 Switches; the row's words are ui-text.json's)
+    const r = axRow(MOTION_BLUR.id);
+    return `<label title="${esc(r.line)}">${esc(r.label)} ${chk(MOTION_BLUR.key)}</label>`;
   })()}
   <h2>Play</h2><label>Mouse sensitivity ${rng('sens', 0.3, 2.5)}</label><label>Invert vertical look ${chk('invertY')}</label><label>Touch controls ${chk('touch')}</label><label>Show key prompts ${chk('prompts')}</label><label>Show first hints ${chk('hints')}</label>
   <h2>Assists (each changes only its own thing)</h2><label>Seeing: outline the people he can see who are facing him ${chk('eyes')}</label><label>Slower fights ${chk('slowFights')}</label><label>Driving help ${chk('driveHelp')}</label><label>Longer walks for a witness ${chk('longWalks')}</label><label>Hints again ${chk('hintsAgain')}</label><label>Sound shown in words ${chk('soundShown')}</label>

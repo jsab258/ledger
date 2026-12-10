@@ -474,7 +474,12 @@ async function boot() {
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
   // C5 (5.12.2): the look's read and its one switch (eye adaptation on, or the pin alone). Never game state, never saved.
   // look({ surfaces: true }) adds 5.12.5's list: the map town's pieces with no vertex grime or no macro row
-  hook.look = (o) => (o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o));
+  // look({ motion: true }) adds the motion blur switch's state (5.12.2 Switches): in the chain or not, the count of
+  // frames drawn, and what the last drawn frame did (its shutter share, or a cut)
+  hook.look = (o) => {
+    const r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
+    return o && o.motion ? { ...r, motion: fx.motion ? { on: true, drawn: fx.drawn, ...fx.motion } : { on: false, drawn: fx.drawn } } : r;
+  };
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.

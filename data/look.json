@@ -205,6 +205,36 @@
    "value": 1.4,
    "unit": "",
    "src": "builder's first value (5.12.5: the scale of the occlusion sum, set by eye on Quay Street)"
+  },
+  {
+   "id": "look.motion_blur_taps",
+   "value": 9,
+   "unit": "",
+   "src": "5.12.2 Switches (note value: 9 taps along the camera's own move)"
+  },
+  {
+   "id": "look.motion_blur_max_screen",
+   "value": 0.018,
+   "unit": "share of the screen",
+   "src": "5.12.2 Switches (note value: at most 0.018 of the screen)"
+  },
+  {
+   "id": "look.motion_blur_shutter_max",
+   "value": 0.5,
+   "unit": "share of a frame",
+   "src": "5.12.2 Switches (note value: shutter min(0.5, (1/190) / frame time))"
+  },
+  {
+   "id": "look.motion_blur_shutter_hz",
+   "value": 190,
+   "unit": "1/s",
+   "src": "5.12.2 Switches (note value: an exposure of 1/190 s)"
+  },
+  {
+   "id": "look.motion_blur_cut_m_s",
+   "value": 60,
+   "unit": "m/s",
+   "src": "builder's first value (B-120: a camera that moved faster than this between two drawn frames has cut, and the frame is drawn sharp)"
   }
  ],
  "materials": [

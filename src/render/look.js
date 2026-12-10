@@ -77,6 +77,13 @@ export const LOOK = {
     tint: lookNum('look.contact_tint'),
     share: lookNum('look.contact_share'),
   },
+  motion: {
+    taps: lookNum('look.motion_blur_taps'),
+    max: lookNum('look.motion_blur_max_screen'),
+    shutterMax: lookNum('look.motion_blur_shutter_max'),
+    shutterHz: lookNum('look.motion_blur_shutter_hz'),
+    cutMS: lookNum('look.motion_blur_cut_m_s'),
+  },
   rendererToneMapping: null, // the renderer's own word on its tone mapping, set by effects.js when it is made
 };
 
