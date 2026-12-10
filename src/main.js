@@ -21,6 +21,7 @@ import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from '
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
 import { lookStep, lookSwitch } from './render/look.js';
+import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
@@ -138,25 +139,18 @@ let scene,
   prevPanel = null;
 const cv = document.getElementById('c');
 
+const FACES_WAIT_MS = 2800; // how long the start waits for the lettering faces, as it always has
 async function boot() {
   loadMsg('lettering the fascias');
+  // C5 (5.12.9 item 12; 5.12.5 Labels): the world's lettering faces come from the game's own folder and are ready
+  // before any sign is drawn; one that will not load is a fault on the page, never a silent fallback. The hand of
+  // the letters is the interface's own and is asked for as before.
+  let lostFaces = [];
   try {
-    await Promise.race([
-      Promise.all(
-        [
-          '700 20px Oswald',
-          '400 20px "Alfa Slab One"',
-          '900 20px "Playfair Display"',
-          '600 20px Fredoka',
-          '400 20px Yellowtail',
-          '700 20px "Courier Prime"',
-          '400 16px "Patrick Hand"',
-        ].map((f) => document.fonts.load(f)),
-      ),
-      new Promise((r) => setTimeout(r, 2800)),
-    ]);
+    lostFaces = await Promise.race([loadWorldFaces(), new Promise((r) => setTimeout(() => r(['the lettering faces (not loaded in time)']), FACES_WAIT_MS))]);
+    await Promise.race([document.fonts.load('400 16px "Patrick Hand"'), new Promise((r) => setTimeout(r, FACES_WAIT_MS))]);
   } catch (e) {
-    /* fall back to system faces */
+    lostFaces = ['the lettering faces'];
   }
   installClock(playersSeed()); // a player's own launch; the door's launch installs its seed instead
   R.f = () => chance('world').next(); // every draw of the game's chance comes from the run's seed
@@ -469,6 +463,7 @@ async function boot() {
   // The stage 1 door (9.13.3). LEDGER.step is one fixed logic step; the door's tick and the frame loop both go through it.
   // a data file off the game hour or a person with no src is a fault at start (A3, the data spine)
   for (const f of spineFaults()) gameHook().faults.push(f);
+  for (const f of lostFaces) gameHook().faults.push('lettering: ' + f + ' did not load from the game\'s folder, so signs are drawn in a fallback face');
   // a page built without the compiled town (build.mjs --scratch-no-town) says so, so it can never pass as the game
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
   hook.stepBy = hook.step;

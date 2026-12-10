@@ -17791,10 +17791,10 @@
   },
   {
    "key": "look.scene_gain_night_lift",
-   "value": 1.174,
+   "value": 1.49,
    "unit": "",
    "group": "look",
-   "src": "builder's first value (B-103): the prototype's night exposure over its day's (1.08 over 0.92), kept until C7",
+   "src": "builder's first value (B-103): the night's lift under the data's night grade, set so the night's pictures are as bright as the prototype's were (measured at four views), kept until C7",
    "basis": "none",
    "chosen": true,
    "status": "working"

@@ -3,9 +3,10 @@
 // each writes the picture with eye adaptation on and at the pin alone, with the look's state. With --office it walks
 // the frozen S01 walk to Mickey's door, goes in by the use key, and writes the adaptation value every 30 steps for
 // 600 steps and the office's picture. Pictures go to OUT, a folder outside the repository; nothing is committed.
+// With --night the wait key is held until dusk and then night, with the game camera's picture at each, before the stands.
 // With --filter N (1 to 3) the colour-blind filter's Nth choice is put into the settings straight through the page
 // (a builder's look at the picture only; the player sets it on the Settings page).
-//   node test/builder/c5_look_probe.mjs DIST OUT [--seed N] [--office] [--filter N]
+//   node test/builder/c5_look_probe.mjs DIST OUT [--seed N] [--office] [--filter N] [--night]
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { openInPlay, openGame, standAt, PLACES, lookRead, lookSet, shot, WALK, REPO } from '../oracles/C5/c5lib.mjs';
@@ -25,6 +26,18 @@ const rows = [];
 if (!args.includes('--office')) {
   const g = await openInPlay(dist, seed, 'c5-probe');
   try {
+    if (args.includes('--night')) {
+      // the wait key held (Z, standing still) until the look's state is dusk, a picture, then until night
+      await g.door.press({ device: 'keyboard', control: 'KeyZ', action: 'down' });
+      for (const want of ['dusk', 'night']) {
+        let st = await lookRead(g.page), n = 0;
+        while (st.state !== want && n < 400) { await g.door.tick({ steps: 600 }); st = await lookRead(g.page); n++; }
+        rows.push({ waited: want, batches: n, look: brief(st), elev: +st.sunElevationDeg.toFixed(2), gain: +st.sceneGain.toFixed(3), grade: st.grade });
+        if (want === 'night') await g.door.press({ device: 'keyboard', control: 'KeyZ', action: 'up' });
+        await g.door.tick({ steps: 120 });
+        rows.push({ at: want, pic: await shot(g.page, join(out, `${want}-own-camera.png`)) });
+      }
+    }
     if (argOf('--filter')) rows.push({ filter: await g.page.evaluate((n) => { const sel = window.LEDGER.G.settings; sel.colourFilter = ['off', 'red-green (red weak)', 'red-green (green weak)', 'blue-yellow'][n]; return sel.colourFilter; }, Number(argOf('--filter'))) });
     for (const s of PLACES.stands) {
       await standAt(g, s);
