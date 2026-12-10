@@ -1,0 +1,8 @@
+{
+ "run": "c5cmp-20261210-1034-opus",
+ "role": "build",
+ "step": "C5",
+ "claimed": "2026-12-10T09:34:56+00:00",
+ "refreshed": "2026-12-10T09:34:56+00:00",
+ "state": "claimed"
+}
