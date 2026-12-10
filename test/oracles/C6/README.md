@@ -50,7 +50,7 @@ weather themselves, where neither route changes what is read.
 | O1 | at A4a's four outdoor stands and the game's camera: every lit material drawn (walked by the oracle) listed by uuid in wet().materials, outdoor agreeing with the oracle's (mesh centre inside map.json's footprint, 20 m margin); every outdoor one with a wet row of four numbers in range; asphalt, paving and kerbstone among them; glass rows 0, 1, 0, 0 | C6 Finish "every lit outdoor material has a wet row"; 5.12.1 Standard and S line (material audit) |
 | O2 | at wet({weather: 'rain', wetness: 1}): each outdoor asphalt, paving and kerbstone material's wet factor (1 - darkening) equal to wet_street_table's rain row (0.72, 0.57, 0.57) within 0.01; the dry albedo measured by the oracle from the material's colour and colour map, times the factor: asphalt 0.07 to 0.08, paving 0.13 to 0.22 | C6 Finish; 5.3.2 prior research; 5.12.1 (darkening 0.28 and 0.43); light-weather.json wet_street_rain |
 | O3 | at the four outdoor stands after rain: the shaded pixels (the game's sunlit view under 128) in the bright spell at least 0.8 of the same pixels on the grey day, after 270 steps each; at least two stands with 10% shade a seed; some sunlit pixel somewhere | C6 Finish "the shaded street keeps 0.8 of the grey day's luminance"; 5.12.2 step 2 |
-| O4 | full rain: sheltered boxes hold the roofed map shelters (shelter_landing, shelter_bus_qs); 100 frames a seed from cameras 1 m up, 4 m off each side: floor points 0.3 m inside the edge read at most 0.12 x wetness + 0.03 in the wetness view, control points outside at least 0.8 x wetness on the mean; streaks (a point 0.06 over its lowest from that camera) inside in at most 0.2% of readings, outside in more | C6 Finish "nothing wet over 0.3 m under an awning"; 5.12.1 Dry under awnings and S line; 5.12.4 (drops removed under cover; S line) |
+| O4 | (amended 10 Dec, flag B-135) full rain: sheltered boxes hold the roofed map shelters (shelter_landing, shelter_bus_qs); 100 frames a seed shared among cameras 1 m up, each waiting 270 steps after it is placed: cameras 4 m off each side whose eye is not over map.json's water read floor points 0.3 m inside the edge (at most 0.12 x wetness + 0.03 in the wetness view) and a strip of control ground 1 to 3 m out on their own side, not over water (at least 0.8 x wetness on the mean; streaks seen there in more than 0.2% of readings); cameras 0.2 m off each side, not over water, read the inside points' streaks (a point 0.06 over its lowest from that camera, at most 0.2%; 5.12.4's drops fade in from 0.7 m, so no open-air drop is drawn in front of them). The streak half inside is a guard only: it did not separate on a planted fault (below) | C6 Finish "nothing wet over 0.3 m under an awning"; 5.12.1 Dry under awnings and S line; 5.12.4 (drops removed under cover; S line) |
 | O5 | full rain and puddles, at the landing and Quay Street from the quay: the oracle's magenta probe laid on the road seen in at least 0.5% of the picture; sunk with its top 0.4 m under the ground, in no more than 0.02% of the picture on any of 25 frames a stand | C6 Finish "nothing under the ground in a reflection"; 5.12.3 (mirror below the road plane, oblique clipping; S line 50 frames) |
 | O6 | the bright spell after rain at A4a's five stands and the game's camera: the four machine screens and the count; the judge's record (C6_VERDICTS) accepted by harness/keyframe_rubric.py, the judge adding 5.12.3's standard and the spell's (low sun on wet ground and brick, glare as glare, the street mirroring sky and buildings) beside the Hook sheet | C6 Proves; Finish (the rubric); 5.12.1 and 5.12.3 H lines; 5.3.3; BUILD-METHOD 4.12 |
 | O7 | the S01 walk to Mickey's door, wet({weather: 'rain', coat: 1}), the use key: coat above 0.85 one game minute (by LEDGER.G.t) after he is inside, at most 0.01 after ten; every indoor material's wetness 0 at both | 5.12.1 Dry under awnings (people carry wetness in, 0.1 a game minute) and its S line |
@@ -81,3 +81,27 @@ each threshold. See the audit line in build/DECISIONS.md.
 | O5 | red: no wet() read | passes: the head's reflection already shows nothing of the sunk probe in 25 frames at either stand (worst 0%); kept as a regression guard | the mirror with no clip plane not plantable on a scratch copy without the game's mirror code; the probe and its reading are calibrated by the control | control 12.9% at the landing, 6.9% at Quay Street (threshold 0.5%); with no wait for a fresh frame a stale shot showed the control's slab in a sunk frame (5.25%), mended by c6lib fresh() |
 | O6 | red: no wet() read; judge owed | as C5-O6 (the same capture and checker) | as C5-O6 | as C5-O6 |
 | O7 | red: no wet() read | passes: coat 0.90 one game minute in, 0 after ten | coat dry at once (0 at one minute); coat never dries (1 at ten) | one game minute read by LEDGER.G.t: with 120 steps taken for a minute the planted coat read 0.456 at "ten", since the room's clock does not run 120 steps a minute; mended to the game's own minute |
+
+## O4 amended, 10 December 2026 (hb-20261210-1700-verify, the builder's flag B-135 of C6 slice 1)
+
+The flag was right in its three parts, checked against 5.12.1's S line ("no wet pixel more than 0.3 m inside the mask's
+edge") and 5.12.4's ("no streak inside the mask"), neither of which asks what the opening's views read. On build
+8958e36285e4 (stage-1-wip/C6 74a6d5f4e), both seeds, the oracle as opened read: 75 inside readings over the line, all from
+the south camera, which stood over the harbour and saw the quay's wall in front of the floor; a control mean of 0.500
+(one control point over the water, one behind the shelter's panels); inside streaks 0.37% from drops falling in the
+open between camera and shelter. Two more faults found while mending: an unsettled eye after each camera move stepped
+six inside points down after ten frames (read as 3.3% streaks); one control point a camera reads too few to see rain.
+
+Mends: no camera whose eye is over map.json's water; control points a strip on the camera's own side, none over water;
+inside streaks read from cameras 0.2 m off each side, where 5.12.4's near fade (drops fade in from 0.7 to 2.6 m) draws no
+open-air drop in front; 270 steps' settle after each camera move (C5-O3's figure). Thresholds unchanged.
+
+Calibration on build 8958e36285e4, both seeds: sound, the one miss left is the builder's own (no box holds shelter_bus_qs);
+wet readings over the line 0, control wetness 0.859 (threshold 0.8), control streaks 0.81% and 0.61% (above 0.2%), inside
+streaks 0 and 0. Planted share 1 under cover (data look.wet_shelter_share 1, build 976107696d6e): failed, 7,480 wet readings
+over the line a seed. Planted rain kept under cover (the streak shader's cover term removed, build d694f898d1c8): not
+caught, inside streaks 0 and 0.02% (the landing shelter is small, and drops inside it lie within 2.6 m of every camera that
+can see its floor, so they draw faint and under the 0.06 lift; a camera under the roof sees none inside 0.7 m). The streak
+half is kept as a guard, as at the opening; 5.12.4's own S line ("streak count and share logged by weather") is the better
+reading and is owed to the next verification of C6, by the game's logged count under cover if the build gives one.
+
