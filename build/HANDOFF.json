@@ -2,36 +2,27 @@
  "kind": "slice",
  "step": "C5",
  "attempt": 1,
- "slice": 3,
- "run": "c5cmp-20261210-1255-opus",
+ "slice": 4,
+ "run": "c5cmp-20261210-1347-opus",
  "model": "Claude Opus 5.5",
- "written": "2026-12-10T13:45:00+01:00",
- "status": "paused",
+ "written": "2026-12-10T14:28:00+01:00",
+ "status": "ready to verify",
  "what_changed": [
-  "5.12.2 step 2: the eye-adaptation meter's render and pixel read left the step call. The step keeps the adaptation's maths only; the meter is page work in present(), which the door's tick and the frame loop both call once after their steps, outside LEDGER.step. It reads every 6 steps again and as soon as the camera turns street to room (B-120). A1-O2 no longer reads the step as under-reported, on either seed.",
-  "5.12.5's contact shadow (src/render/ssao.js): the scene target keeps a depth texture; half-size occlusion from depth by the note's estimator (12 taps, three-turn spiral, radius 0.9 m x (0.6 + 0.4 clamp(z/12)), bias 0.015 + 0.004 z, faded 70 to 140 m), a 7-tap bilateral blur across then down, the note's joint bilateral upsample, applied before bloom to ambient only by smoothstep(0.16, 0.85, luma x exposure), strength 0.95 x (1 - 0.8 lit), tint (0, 0.03, 0.07); off on low (B-121).",
-  "5.12.2's switches: motion blur on the Picture page, off by default; switched on, the note's camera-only reprojection (9 taps, at most 0.018 of the screen, sky skipped, shutter min(0.5, (1/190)/frame time)), drawn into its own target, a camera jump over 3 m starting afresh (B-122). The browser draws no depth of field and offers no switch for it (B-123).",
-  "AX-11 item 10b, the high-contrast switch (src/render/contrast.js), on the Picture page and off by default: a 2 px light edge and, where the light line would stand under 7 to 1 against the picture, a 2 px dark rim, round people who pass the game's own sight test (core.js inView within the shape rung's reach times the light) and round the map's doors and the cab within 15 m; a depth-tested mask, edged in the final pass; the prompt in black and white with a 2 px border (B-124).",
-  "5.12.5's labels: every sign's board gets flecks showing a pale undercoat, fine scratches, specks and soft blots after its grime streaks, from the town's seeded sequence (B-125).",
-  "5.12.5's shared paint layer on the map town's painted materials (shopfront frames, trims, railings, wood, roofs, street things and doors): chips in clusters to a red-grey primer, an oxide halo, rust runs stepping four times by 0.034 m below a chip, chalk and a dirt film with wash streaks, in world space (B-126).",
-  "Data: data/look.json gains the ao, motion_blur, hc, label and paint rows (47); data/ui-text.json's motion blur line now says the blur follows the camera. Decision lines B-120 to B-126."
+  "5.12.5 rounded edges: every box the map town puts is chamfered by 0.02 m (the note's value, at most a quarter of its thinnest side), so a lit edge shows a thin bright line; the textured walls keep square corners. Measured first: the map town's triangles 39,551 to 57,343, vertices 47,500 to 87,532, and 300 drawn steps 3.8 s to 4.6 s on this software-drawing machine (B-127).",
+  "5.12.5 the baker's new recipes, in the start's canvas baker: the 600 by 900 mm flag (the note's size), a granite kerb (0.25 m of top and its face) along every pavement's carriageway edge, slates at 250 mm and a 200 mm gauge, a faint timber grain under the paint of every shopfront frame, and pebbledash for any plot whose note names render (none on the zone yet) (B-128).",
+  "5.12.5 reflectances against 5.3.2: the start's baked asphalt and flags measured 0.020 and 0.102 dry, below 5.3.2's wet bands, which no wet layer could reach; both are now scaled in linear light to the dry level whose wet darkening (0.65, a recalled first value C6 reads too) lands mid-band: 0.115 and 0.269. The road reads mid-grey and the flags light grey under the same pin; the asphalt's per-tile patches are made faint so no repeat shows (B-128).",
+  "AX-11 10b: in one of the map's rooms the high-contrast mask now edges the way out (the room's street door) besides the people in sight; pickups and stairs are edged once the map draws them, as today the prompt's pickups are the prototype's props and the one stair is in the prototype's rooms (B-129).",
+  "5.12.5 labels' atlas: not built, with the reason: a few dozen boards among 648 meshes; it waits for the dense street of C1 and C1b (B-130).",
+  "Data: data/look.json gains bevel.box_m and 21 baker rows (sizes, colours, counts, 5.3.2's bands and the wet darkening). Builder's probes: test/builder/C5/bevel-cost.mjs, reflectance.mjs, stand-shots.mjs; contrast.mjs now goes inside Mickey's."
  ],
  "files_touched": [
-  "src/render/look.js",
-  "src/main.js",
-  "src/render/effects.js",
-  "src/render/ssao.js",
-  "src/render/motionblur.js",
-  "src/render/contrast.js",
-  "src/render/core.js",
   "src/render/maptown.js",
-  "src/state.js",
-  "src/ui.js",
-  "src/ax_options.js",
-  "src/index.html",
+  "src/render/core.js",
+  "src/render/contrast.js",
   "data/look.json",
-  "data/ui-text.json",
-  "test/builder/C5/switches.mjs",
+  "test/builder/C5/bevel-cost.mjs",
+  "test/builder/C5/reflectance.mjs",
+  "test/builder/C5/stand-shots.mjs",
   "test/builder/C5/contrast.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
@@ -40,15 +31,15 @@
  "failing_oracles": [
   {
    "oracle": "C5-O5",
-   "last_error": "1990: face \"Playfair Display\" not loaded by the page, so a fallback draws it (and the other five faces, both seeds); no OFL licence text in the game's folder: the six font files and OFL.txt are owed art"
+   "last_error": "both seeds: the six world faces (Playfair Display, Oswald, Alfa Slab One, Bagel Fat One, Yesteryear, Courier Prime) are not loaded by the page, so a fallback draws them, and no OFL text is in the game's folder: the six font files and OFL.txt are owed art"
   },
   {
    "oracle": "C5-O6",
-   "last_error": "judge owed: no verdicts record (C5_VERDICTS)"
+   "last_error": "judge owed: no verdicts record (C5_VERDICTS); the machine screens pass on all 12 keyframes"
   },
   {
    "oracle": "C5-O8",
-   "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
+   "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS); the machine part passes on 40 frames"
   }
  ],
  "open_items": {
@@ -154,17 +145,47 @@
    {
     "row": "data/look.json paint.chip_cluster_per_m, chip_per_m, chip_amount, oxide_halo, primer_colour, oxide_colour, chalk, dirt",
     "source": "builder's first value (5.12.5's paint model with no amounts, B-126)"
+   },
+   {
+    "row": "data/look.json bevel.box_m",
+    "source": "5.12.5, code note (note value: rounded boxes, bevel 0.02 m)"
+   },
+   {
+    "row": "data/look.json baker.flags_tile_m",
+    "source": "5.12.5, code note 4 (note value: UK paving flags 600 by 900 mm); slab size owed to the dated photographs (R7)"
+   },
+   {
+    "row": "data/look.json baker.asphalt_wet_lo, asphalt_wet_hi, flags_wet_lo, flags_wet_hi",
+    "source": "5.3.2 prior research (measured: wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22)"
+   },
+   {
+    "row": "data/look.json baker.wet_darkening",
+    "source": "builder's first value (Lekner and Dorf 1988, recalled, unverified; B-128)"
+   },
+   {
+    "row": "data/look.json baker.kerb_width_m, slate_width_m, slate_gauge_m, pebble_mm_min, pebble_mm_max",
+    "source": "builder's first value (period sizes recalled, unverified; B-128)"
+   },
+   {
+    "row": "data/look.json baker.kerb_tile_m, kerb_colour, kerb_dark_grains, kerb_pale_grains, pebbledash_colour, pebbles_per_tile, timber_grain",
+    "source": "builder's first value (B-128)"
+   },
+   {
+    "row": "data/look.json baker.slate_colour, slate_joint_colour, pebbledash_tile_m",
+    "source": "the start's values, kept (src/render/core.js slateTex, wallBox)"
    }
   ],
   "proxies": [
    "The browser unit's dusk and night keys stand in for night lights set in the lamp numbers (C7), so the pin's night value is reported and applied but compensated (B-111).",
    "Halation follows the lamps' on share, standing in for knowing which bright sources are sodium (B-115).",
    "Grime is drawn on the fragment from each piece's base, standing in for 5.12.5's per-vertex bake on box geometry that has no vertices to carry a 0.2 m band (B-116).",
-   "The high-contrast switch edges the map's doors and the firm's cab as the usable things, standing in for 6.1.1's full list until pickups and stairs are listed for the mask (B-124).",
-   "A fascia's flecks show a pale painted undercoat, standing in for the note's destination-out erasure on decals, which on an opaque board would show black (B-125)."
+   "A fascia's flecks show a pale painted undercoat, standing in for the note's destination-out erasure on decals, which on an opaque board would show black (B-125).",
+   "The high-contrast switch edges the map's doors and the firm's cab on the street and the way out indoors, standing in for 6.1.1's full list until the map draws pickups and stairs (B-124, B-129).",
+   "The baker's maps are colour only, drawn on 2D canvases at load, standing in for the note's GPU baker with colour, roughness and height targets, since the town's materials are matt Lambert (B-128)."
   ],
   "player_moments": [
-   "No moment blocked, lost or bored in the oracles' runs; the office settles visibly within about 3 s of the door. With high contrast on, Mickey's door and his neighbour's stand out at the S01 walk's end (seven things edged)."
+   "No moment blocked, lost or bored in the oracles' runs; the office settles visibly within about 3 s of the door. With high contrast on, Mickey's door and his neighbour's stand out at the S01 walk's end (seven things edged).",
+   "The S01 walk's 'Pick up a dustbin lid' prompt comes from the prototype's prop list (map.js PROPS); the map town draws its one dustbin from map.json elsewhere, so a player is offered a lid with no dustbin drawn near him: seen in O8's frame 1990-01, on the quay by the phone box. For the step that stages pickups on the map (B-129)."
   ]
  },
  "owed_art": [
@@ -182,51 +203,41 @@
   }
  ],
  "decision_lines": [
-  "B-120",
-  "B-121",
-  "B-122",
-  "B-123",
-  "B-124",
-  "B-125",
-  "B-126"
+  "B-127",
+  "B-128",
+  "B-129",
+  "B-130"
  ],
  "working_note": {
   "built": [
-   "5.12.2's whole chain (slices 1, 2): bloom in high range, exposure pin x unit x adaptation, colour_grade's grade, the ACES and AgX tone map, sRGB, fringe, split tone, vignette, FXAA, unsharp, grain, dither; 5.4.1, 5.4.3, 5.12.9 (O7 green); world_faces rows and loader.",
-   "The eye-adaptation meter as page work after the steps (present), every 6 steps and at each street-room turn; lookStep is maths only (B-120); A1-O2 not under-reported.",
-   "5.12.5: grime and macro variation on all 624 opaque map town pieces (slice 2); the contact shadow (ssao.js, B-121); the paint layer on painted materials (maptown.js PAINT_GLSL, B-126); label distress on every sign (core.js distress, B-125).",
-   "5.12.2's switches: motion blur, off by default, camera-only (motionblur.js, B-122); no depth-of-field switch, as the browser draws none (B-123).",
-   "AX-11: the vignette's light cue, three colour-blind filters, the high-contrast switch (contrast.js, B-124: people by inView, the doors and the cab within 15 m on the street).",
-   "Not yet in 5.12.5: the 0.02 m bevel, the baker's new recipes, the labels' one atlas; not yet in AX-11 10b: pickups and stairs, usable things indoors."
+   "5.12.2's whole chain, the meter as page work after the steps (B-120), motion blur off by default (B-122), no depth-of-field switch (B-123); 5.4.1, 5.4.3, 5.12.9 (O7 green); world_faces rows and loader (fonts owed).",
+   "5.12.5: grime and macro rows on every opaque map town piece; the contact shadow (B-121); the paint layer (B-126); label distress (B-125); the 0.02 m bevel on boxes (B-127); the baker's five new recipes and the ground calibrated to 5.3.2 (B-128); the atlas left for C1 and C1b (B-130).",
+   "AX-11: the vignette's light cue, three colour-blind filters, the high-contrast switch: people in sight, doors and the cab on the street, the way out indoors (B-124, B-129)."
   ],
   "next": [
-   "5.12.5's 0.02 m bevel on boxes (measure the frame cost first) and the baker's new recipes (paving flags, granite kerbs, pebbledash, slate roofs, painted timber shopfronts), reflectances checked against 5.3.2 (wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22).",
-   "AX-11 10b: list things he can pick up and stairs for the high-contrast mask (6.1.1) and edge usable things indoors (contrast.js picked()).",
-   "5.12.5's labels into one atlas (signs, plates, notices, fly-posters), or a decision line on why not.",
-   "Tune the paint layer and label distress against the dated photographs when they come (owed); the note's roughness rule on the cab's painted metal.",
-   "When the font files arrive in art/fonts, rebuild and run O5.",
-   "Rerun A1-O2 alone on a quiet machine: the logic step's 99.9th reads 3.6 to 4.6 ms here with other runs alongside, as the start build did (4.3 ms); the look adds nothing to the timed step."
+   "Verifier: the eight oracles twice on both seeds; the O6 judge (the grey-day view; B-128 moved the ground to 5.3.2's level, so the road reads mid-grey and the flags light grey) and the O8 reviewer; audit B-109 to B-130.",
+   "C6: the wet layer reads baker.wet_darkening and the 5.3.2 band rows, so wet asphalt and flags land in 0.07 to 0.08 and 0.13 to 0.22; check 5.12.5's S line at wetness 1 there (test/builder/C5/reflectance.mjs measures the dry level).",
+   "C1 and C1b: the labels' one atlas when the street is dense (B-130); pebbledash on any plot whose note names render; the high-contrast edge on pickups and stairs once the map draws them (B-129).",
+   "Owed: the six font files and OFL.txt (then rebuild and run O5); the dated photographs, to tune the paint layer, label distress, flag and slate sizes and the kerb; the overcast sky photograph.",
+   "Finding for the step that stages pickups on the map: the 'Pick up a dustbin lid' prompt shows on the quay with no dustbin drawn near Frank (O8 frame 1990-01): the prompt reads the prototype's props (map.js PROPS), not the map's street things."
   ],
   "files": [
-   "src/render/look.js: the look's state, sun, grade, adaptation (lookStep maths, lookMeter the read), last and final pass uniforms (the high-contrast edge), colour-blind filters",
-   "src/main.js: fixedStep calls lookStep; present() calls meterAfterSteps (the meter, B-120)",
-   "src/render/effects.js: the post chain (scene, contact shadow, motion blur, bloom, look, OutputPass, last, final) and the high-contrast mask call",
-   "src/render/ssao.js: 5.12.5's contact shadow pass",
-   "src/render/motionblur.js: 5.12.2's camera-only motion blur pass",
-   "src/render/contrast.js: AX-11 10b's mask (picked: who and what is edged)",
-   "src/render/maptown.js: grimed (grime and the paint layer, PT, PAINT_GLSL), paint(), the door material",
-   "src/render/core.js: signTex and distress (label marks)",
-   "data/look.json: every look, grime, ao, motion blur, high-contrast, label and paint number",
-   "test/builder/C5/: look-maths, means, indoor-probe, grime-list, meter-cost, switches (motion blur), contrast (high contrast)"
+   "src/render/look.js: the look's state, sun, grade, adaptation (lookStep maths, lookMeter), final pass uniforms, colour-blind filters",
+   "src/render/effects.js: the post chain and the high-contrast mask call",
+   "src/render/ssao.js, motionblur.js, contrast.js: contact shadow, camera-only blur, the high-contrast mask (picked)",
+   "src/render/maptown.js: bevelBox/box (the bevel), the ground lay (kerb, flags repeat), timber(), grimed (grime, PAINT_GLSL), the carcass finish",
+   "src/render/core.js: slateTex, kerbTex, pebbledashTex, timberTex, calibrate/dryAlbedo (5.3.2), groundTex, signTex and distress",
+   "data/look.json: every look, grime, ao, motion blur, high-contrast, label, paint, bevel and baker number",
+   "test/builder/C5/: look-maths, means, indoor-probe, grime-list, meter-cost, switches, contrast (now inside too), bevel-cost, reflectance, stand-shots"
   ],
   "tests_ran": [
    {
     "test": "build ids",
-    "result": "every line below ran on the head build 6e9a72e27f9e (commit 4e0f1009) unless it says otherwise; the hand-off commit after it changes only build/"
+    "result": "every line below ran on the head build 079b5e37a5dd (commit 9a18358c) unless it says otherwise; the hand-off commit after it changes only build/"
    },
    {
     "test": "C5-O1 (both seeds, head)",
-    "result": "pass: worst lift 0.00112 and 0.00121 against 0.008; adaptation 0.98 to 1.0 at every stand and walk read"
+    "result": "pass: worst lift 0.00179 and 0.00114 against 0.004; adaptation 0.98 to 1.0 at the stands"
    },
    {
     "test": "C5-O2 (both seeds, head)",
@@ -234,19 +245,19 @@
    },
    {
     "test": "C5-O3 (both seeds, head)",
-    "result": "pass: residual at 4.5 s 4.7% and 4.6% of the step (6% at most), meter every 6 steps; office picture 0.35655 and 0.3569 at 4.5 s against 0.35401 and 0.35857 at 10 s; settles at 0.882 and 0.910"
+    "result": "pass: residual at 4.5 s 4.68% and 4.8% of the step (6% at most); office picture 0.35863 and 0.35767 at 4.5 s against 0.3538 and 0.35738 at 10 s; settles at 0.860 and 0.885"
    },
    {
     "test": "C5-O4 (both seeds, head)",
-    "result": "pass: 153 pictures a seed, worst near-black share 0.3281 and 0.2947 against 0.9 (the contact shadow darkens creases); stands 0.014, 0.032, 0.21 to 0.22, 0.13, 0.045"
+    "result": "pass: 153 pictures a seed, worst near-black share 0.1969 and 0.2033 against 0.9; stands 0.006, 0.022, 0.163 to 0.167, 0.132 to 0.133, 0.041 to 0.042"
    },
    {
     "test": "C5-O5 (both seeds, head)",
-    "result": "FAIL: only the owed art: the six faces not loaded (no font files) and no OFL text; the faces used per sign are the rows' (Playfair Display, Oswald, Alfa Slab One, Bagel Fat One, Yesteryear, Courier Prime)"
+    "result": "FAIL: only the owed art (the six faces not loaded, no font files, no OFL text)"
    },
    {
     "test": "C5-O6 (both seeds, head, keyframes in a scratch folder)",
-    "result": "machine screens pass on 12 keyframes (near black 0.0135 to 0.2135, spread 31.5 to 49.6); judge owed: no verdicts record (C5_VERDICTS)"
+    "result": "machine screens pass on 12 keyframes (near black 0.0059 to 0.164, spread 32.6 to 46.6); judge owed"
    },
    {
     "test": "C5-O7 (head)",
@@ -254,35 +265,31 @@
    },
    {
     "test": "C5-O8 (both seeds, head)",
-    "result": "machine part passes on 40 frames with cues (prompts incl. 'Pick up a dustbin lid', 'Go into Mickey's'); judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
+    "result": "machine part passes on 40 frames with cues; judge owed"
    },
    {
     "test": "A1-O2 tick budget (regression), head, run alone",
-    "result": "pass: seed 1990 p999 2.9 ms, seed 20261207 p999 2.3 ms, under-reported false on both, town worst 1.0 ms on both"
+    "result": "pass: seed 1990 p999 2.7 ms, seed 20261207 p999 3.1 ms, under-reported false on both, town worst 0.7 and 1.2 ms, no page error"
    },
    {
-    "test": "A1-O2 with C5 oracles running alongside (builds 75cdf00fce40 and f7ce99b93fcd, the meter already moved)",
-    "result": "under-reported false on both seeds each time; p999 3.6 and 4.6 ms, then 4.1 and 4.2 ms, town worst up to 2.2 ms: contention on this machine, not the step"
+    "test": "C5-O1 and O3 on build 852798 (the bevel and the calibrated ground, before the indoor edge)",
+    "result": "pass: O1 worst lift 0.00089 (1990); O3 residual 4.81% and 4.84%"
    },
    {
-    "test": "C5-O1 and O3 on build 75cdf00fce40 (the meter move alone, every 6 steps)",
-    "result": "pass: O1 worst lift 0.00116 and 0.00134; O3 residual 4.79% and 4.78%"
+    "test": "test/builder/C5/bevel-cost.mjs (seed 1990; bevel.box_m 0 and 0.02, twice each)",
+    "result": "map town triangles 39,551 to 57,343, vertices 47,500 to 87,532; 300 drawn steps 3.85 and 3.76 s plain, 4.47 and 4.65 s bevelled (software drawing)"
    },
    {
-    "test": "test/builder/C5/switches.mjs (seed 1990, head minus the labels and paint)",
-    "result": "pass: motion blur off by default; with it on the moving picture is softer (spread 30.42 to 29.64) and the still one alike (31.68 and 31.25); no page error, no black frame (a feedback-loop black frame found and mended)"
+    "test": "test/builder/C5/reflectance.mjs (seed 1990)",
+    "result": "dry albedo before: asphalt 0.0204, flags 0.1022; after: asphalt 0.1153, flags 0.2692 (setts 0.0565, granite kerb 0.1496); wet darkening 0.65 puts them at 0.075 and 0.175, inside 5.3.2's bands"
    },
    {
-    "test": "test/builder/C5/contrast.mjs (seed 1990, after the S01 walk)",
-    "result": "pass: off by default; on, 7 things edged at Mickey's door (his door and his neighbour's drawn with the light line and the dark rim against the lit window), the prompt black and white with a 2 px border; no page error"
+    "test": "test/builder/C5/stand-shots.mjs (seed 1990, four outdoor stands)",
+    "result": "looked at by the builder: no broken edge or hole from the bevel; slates read at their size; no repeat in the calibrated road once its patches were made faint (the first calibrated build showed them)"
    },
    {
-    "test": "contact shadow A/B (O6 keyframes with and without the pass, scratch build)",
-    "result": "darkening at wall feet, kerbs, reveals and door frames; mean 0.24 to 0.70 of a level, at most 37 levels; no wash on lit faces"
-   },
-   {
-    "test": "test/builder/C5/grime-list.mjs (seed 1990, head)",
-    "result": "pass: 624 of 624 opaque map town pieces carry the grime and macro row (23 see-through left alone)"
+    "test": "test/builder/C5/contrast.mjs (seed 1990, head and the build before the indoor edge)",
+    "result": "pass both: 7 things edged at Mickey's door; inside, 3 edged on the head against 2 before (the way out added); prompt black and white; no page error"
    },
    {
     "test": "harness/data_validator.py --data data",
@@ -290,7 +297,7 @@
    }
   ]
  },
- "minutes": 50.0,
+ "minutes": 43.0,
  "faults": [],
- "next_action": "Build 5.12.5's 0.02 m bevel (after a frame-cost check) and the baker's new recipes with 5.3.2's reflectances, then list pickups and stairs for AX-11's high-contrast mask and edge usable things indoors, then the labels' atlas or a line on why not; rerun all eight oracles and A1-O2 alone on the head."
+ "next_action": "Verify C5 (attempt 1 ends here): the eight oracles twice on both seeds with the O6 judge and the O8 reviewer; O5 waits only for the six owed font files and OFL.txt. Audit B-109 to B-130, B-128 first: it raised the road and flags to 5.3.2's measured level, which moves the grey-day view."
 }
