@@ -417,11 +417,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "building",
+   "status": "ready",
    "attempts": 1,
-   "slices": 3,
-   "slices_left": 1,
-   "builder_minutes": 146.6,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 186.3,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -2262,6 +2262,37 @@
     "cache_read": 3686438,
     "cache_write": 61990,
     "output": 10255
+   }
+  },
+  {
+   "run": "c5cmp-20261210-1347-opus",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T13:47:25+01:00",
+   "end": "2026-12-10T14:53:00+01:00",
+   "minutes": 65.6,
+   "slice": 4,
+   "status": "ready (ready to verify)",
+   "did": "C5 comparison, opus arm, slice 4 (attempt 1, the last): ready-made start matched, preflight OK against the trial build branch, builder on Claude Opus 5.5 at maximum effort for 40 minutes, returned ready to verify. Builder reports 5.12.5's 0.02 m bevel on the map town's boxes (frame cost measured in software only, B-127); the baker's five new recipes and the road and flags lifted to dry reflectances whose wet values land in 5.3.2's bands, which lightens the grey-day view (B-128); AX-11's high-contrast edge on the way out indoors, pickups and stairs not drawn yet (B-129); no labels' atlas yet, why in B-130. O1 to O4 and O7 green on both seeds on the head build; O5 red only for owed font files and OFL text; O6 and O8 machine screens green with judges owed; A1-O2 alone green. Found and recorded, not built: the dustbin lid prompt on the quay reads the old prototype's props. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid. Arm results (step 7): C5's oracles run twice on build 079b5e37a5dd, both seeds each run: O1 to O4 and O7 pass in both runs; O5 fails only for owed font files; O6 and O8 fail only as judges owed. Results in test/builder/c5cmp/opus/results.json on c5cmp-opus-wip/C5. The O6 keyframe previews were made but taken back off the branch: commit_guard.sh refuses images outside build/FINISH/ and build/diag/ (they were briefly pushed in checkpoint 5ce27c34d and removed in 48a6d6680); the results file says how to make them again.",
+   "model": "Claude Opus 5.5",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "fixed by the C5 comparison's arm (opus), his pick of 9 Dec: one subagent on Claude Opus 5.5 at maximum effort",
+   "checkpoint": "48a6d6680",
+   "builder_tokens": 252351,
+   "builder_ms": 2381484,
+   "builder_tokens_split": {
+    "fresh_input": 262,
+    "cache_read": 21726854,
+    "cache_write": 250324,
+    "output": 98452
+   },
+   "results": "test/builder/c5cmp/opus/results.json",
+   "session_tokens": {
+    "fresh_input": 98,
+    "cache_read": 6245193,
+    "cache_write": 102543,
+    "output": 20214
    }
   }
  ],
