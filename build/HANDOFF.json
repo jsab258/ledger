@@ -5,14 +5,14 @@
  "slice": 4,
  "run": "hb-20261210-1254-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-10T13:55+01:00",
+ "written": "2026-12-10T13:48+01:00",
  "status": "paused",
  "what_changed": [
   "Worn paint (5.12.5, the shared paint layer): painted timber (shopfront frames, trims, door leaves) and painted iron (railings, gutters, lamp columns, bins, bollards, the pillar box, the phone box's frame, the shelter) in the map town now show chips in clusters with the undercoat under them, an oxide halo round each chip, rust runs stepping down four times by 0.034 m, scratches between knee and hand height, chalking, a dirt film and the streaks rain washes through it. It is drawn in world space, so it never tiles, and fades before a pixel is wider than its detail. Each material row of data/look.json sets its own amounts (rows paint and paint_iron). Plain colours that are not paint (stone sills and copings, the piles, furniture, felt roofs) keep the default row. Decision line B-124.",
   "The part's roughness formula (base + chalk x 0.26 + dirt x 0.3) is in the same patch for any material that has a roughness. The map town's painted materials have none (they are Lambert), so it shows first on B2's cars.",
   "Kerbs catch light (5.12.5, rounded edges): the kerb's face stops 0.02 m short of the pavement and a sloped band joins them. Sills, lintels and door steps were flat panels standing off the wall with nothing behind them; they are now bevelled blocks with tops, undersides and ends. Decision line B-125.",
   "The quay wall's stone tile no longer carries dark runs drawn into it (they came round every 2.4 m), as the brick tile stopped doing in slice 3.",
-  "The motion blur switch was tried on the low and medium presets (slice 3 ran the high preset only): no fault, no console error, and the pictures at rest, turned and from the player's own camera are sound on both.",
+  "The motion blur switch was tried on the low and medium presets (slice 3 ran the high preset only): no fault, no console error, and the pictures at rest, turned and from the player's own camera are sound on both. Two builder's probes are kept for whoever looks next: test/builder/c5_presets_probe.mjs (that check) and test/builder/c5_close_views.mjs (close pictures from fixed cameras).",
   "Brick reads as brick close to (5.12.5, the baker's height and normal map, in part): the brick and stone tiles draw a height picture with their bricks and carry it as a normal map, so each brick has a lit top edge and a dark lower one and the joints sit back. The road, the flags and the setts take the normal maps their makers already drew, which the map town had never used. Decision line B-126. This is not the baker: the tiles are still drawn on canvases.",
   "Not built, in 5.12.5's own list: the texture baker itself (tiles baked on the graphics card from shared noise recipes into colour, roughness and metalness, and height; its eleven recipes; size by preset) and the label atlas. Grime and paint cover the map town only: the old prototype town, cars and figures carry none."
  ],
@@ -23,6 +23,8 @@
   "src/render/core.js",
   "data/look.json",
   "data/schemas.json",
+  "test/builder/c5_close_views.mjs",
+  "test/builder/c5_presets_probe.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -83,7 +85,7 @@
    },
    {
     "what": "A bevel cannot be cut on pieces that meet flush (a building's shell, walls built of lengths between door gaps) without a groove along every joint, and kerbs and sills cannot take the box bevel at all: a kerb is the pavement strip's upstand and a sill a flat panel on the wall.",
-    "workaround_tried": "The bevel was first cut on every box (build c26eef22af17), then moved to the pieces that stand free once the wall lengths were read in the code (B-121). Kerbs and sills are listed for the next slice with where they are made."
+    "workaround_tried": "The bevel was first cut on every box (build c26eef22af17), then moved to the pieces that stand free once the wall lengths were read in the code (B-121). Kerbs and sills are listed for the next slice with where they are made. Slice 4: the kerb's top is sloped by a band in the kerb's own piece and sills, lintels and door steps are bevelled blocks (B-125); a building's shell and walls built of lengths stay sharp."
    },
    {
     "what": "A test's fixed view cannot be told from the game's own camera by the passes: the harness swaps the camera inside the renderer's draw call.",
@@ -202,15 +204,15 @@
    "Dusk and night were measured (picture means and near-black shares at the stands); only the landing's night frame was looked at.",
    "That every piece carries grime was read from the page's own count (look({ surfaces: true })), not from pictures of each piece; the foot band was seen at Mickey's front, the yard and the office.",
    "The motion of grain, of the fringe and of FXAA while the camera turns was not watched: only still frames were made.",
-   "The motion blur was judged by a measure of edge sharpness and by the pass's own state, on the high preset alone and at the stepped clock's long frame gap. Nobody watched it move, and the low and medium presets were not run with it on.",
+   "The motion blur was judged by a measure of edge sharpness and by the pass's own state, on the high preset alone and at the stepped clock's long frame gap. Nobody watched it move; on the low and medium presets it was only run, not measured (slice 4).",
    "The bevels were looked at in the stand pictures, three close views (the phone box at the landing, the pavement at Mickey's front, the yard wall from the street) and Mickey's office; most bevelled pieces were not looked at one by one, and none at dusk or night.",
    "The contact shadow's mend was seen in one before and after pair (the pavement at Mickey's front from a fixed view); its share (1.4) was not looked at again on the player's own camera.",
    "The brick tile's change was looked at in two close views and the street stands by day in drizzle only.",
    "The paint layer was looked at in seven close pictures by day in drizzle (Mickey's front twice, a lamp column's foot, the pillar box twice, a boarded shopfront, the landing's rails) and in the stand picture of Mickey's front, in the software renderer at 1280 by 720. Doors, gutters, bins, bollards, the shelter and the phone box were not looked at one by one, and nothing at dusk or night.",
    "The kerb's bevel and the blocks were seen in three pictures (the kerb by the pillar box, Mickey's upper windows from below, the stand at Mickey's front). No house door step was looked at close.",
-   "The low and medium presets were set through the Settings page's own change event from a one-off script, not by keys, and the blur on them was judged by the pass's state and three pictures each, not by the probe's measure.",
-   "The contact shadow's share (1.4) was not looked at again on the player's own camera, and no bright spell was looked at: carried from slice 3.",
-   "The relief was looked at in two pictures by day in drizzle (close to a house wall on Quay Street, and the stand at Mickey's front). The quay wall's stone, the setts and the road were not looked at close with it, and nothing at dusk, at night or wet."
+   "The low and medium presets were set through the Settings page's own change event by the builder's probe (test/builder/c5_presets_probe.mjs), not by keys: the probe's key presses are not the browser's own, which is what moves a select. The blur on them was judged by the pass's state and three pictures each, not by the motion probe's measure.",
+   "The relief was looked at in two pictures by day in drizzle (close to a house wall on Quay Street, and the stand at Mickey's front). The quay wall's stone, the setts and the road were not looked at close with it, and nothing at dusk, at night or wet.",
+   "The triangle count after this slice was not taken (slice 3 read 197,708 at the game's start): each sill, lintel and door step is now a block of 44 triangles where it was a panel of 2, and each kerb length has one more band."
   ],
   "player_moments": [
    "The sky is one flat grey with nothing in it: over the landing it fills a third of the frame and reads empty (the sky photograph is owed art).",
@@ -220,7 +222,7 @@
    "For the first four seconds inside a shop the picture is a third dimmer than it will be; a player who turns straight to the counter reads the prompt on a dark picture.",
    "Brick walls now show joints set back and a lit edge on each brick, but every wall is still one bond drawn in one tile of flat colours, with no chipped or spalled brick: close to, it reads as new brickwork under dirt. The baker's brick recipe and the dated photographs are still owed.",
    "With motion blur switched on, a player running or driving sees Frank and his own car smeared a little with the street, since only the camera's move is known to the blur.",
-   "A house's door step is now a block 0.2 m deep and 0.1 m high where it was a floating panel: Frank's feet pass through it on the way in, as they passed through the panel.",
+   "A house's door step is now a block 0.2 m deep and 0.1 m high where it was a floating panel. Nothing stops Frank's feet there, so they would pass through it on the way in as they passed through the panel: not watched in this slice.",
    "Close to a dark shopfront the chips read as pale flecks: on the first amounts they drew pale dashes up the whole pier and were cut back, but nobody has judged the cut amounts against a photograph of a 1990 shopfront."
   ]
  },
@@ -267,9 +269,9 @@
   "B-125",
   "B-126"
  ],
- "minutes": 61,
+ "minutes": 56,
  "faults": [],
- "next_action": "The attempt's four slices are used, so the step goes to the verifier as it stands, on stage-1-wip/C5 at build 24b1aa03c480 (commit: C5 slice 4 hand-off). Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges, on frames made on this build. The verifier should know what is not built in 5.12.5: the texture baker itself (the tiles are still drawn on canvases; brick, stone and the ground tiles now carry normal maps from their own height pictures, B-126, which is not the baker) and the label atlas (signs are separate textures). Grime and worn paint cover the map town only. That is why this hand-off says paused and not ready. Three decision lines to audit: B-124 (the paint layer and which surfaces are painted), B-125 (kerbs, sills, lintels and steps), B-126 (relief). A1's tick budget passes on this build when run by itself with nothing else running (logic 2.8 and 2.3 ms against 4, the town's step at worst 1.1 and 1.2 ms against 2); one run on the build before, with the builder's own commands running beside it, failed on one town step of 5.2 ms at seed 20261207, as one in three did in slice 3: run it by itself on a quiet machine. PENDING If a builder takes this up again: the working note's next list, the baker first.",
+ "next_action": "The attempt's four slices are used, so the step goes to the verifier as it stands, on stage-1-wip/C5 at build 24b1aa03c480 (commit: C5 slice 4 hand-off). Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges, on frames made on this build. The verifier should know what is not built in 5.12.5: the texture baker itself (the tiles are still drawn on canvases; brick, stone and the ground tiles now carry normal maps from their own height pictures, B-126, which is not the baker) and the label atlas (signs are separate textures). Grime and worn paint cover the map town only. That is why this hand-off says paused and not ready. Three decision lines to audit: B-124 (the paint layer and which surfaces are painted), B-125 (kerbs, sills, lintels and steps), B-126 (relief). A1's tick budget passes on this build when run by itself with nothing else running (logic 2.8 and 2.3 ms against 4, the town's step at worst 1.1 and 1.2 ms against 2); one run on the build before, with the builder's own commands running beside it, failed on one town step of 5.2 ms at seed 20261207, as one run in three did in slice 3: run it by itself on a quiet machine. A6's oracles were run this slice (slice 3 had not): O1 to O5 pass at both seeds on this build, as do A5's four and A4a's O1, O2 and O4 (A4a-O3 is judge owed). If a builder takes this up again: the working note's next list, the baker first.",
  "working_note": {
   "built": [
    "Final build 24b1aa03c480. Chain in src/render/effects.js resize(): RenderPass, DepthNote (only with the blur on), MeasurePass, ContactShadow (contact.js, when fx.Q.contact), MotionBlur (motion.js, when G.settings.motionBlur), BloomChain, the look pass (grade), the final pass (finish). frame() sets every pass's uniforms from lookNow().",
@@ -287,10 +289,10 @@
   "next": [
    "5.12.5 the texture baker itself: tiles baked on the graphics card at load from shared noise recipes into colour, roughness and metalness, and height, then a normal map; size by preset. Recipes owed: asphalt, concrete, brick, rust, paint, glass, paving flags, granite kerbs, pebbledash, slate, painted timber. What stands in: canvas tiles with normal maps from their height pictures (B-126); one bond.",
    "5.12.5 the label atlas: signs are separate canvas textures (core.js signTex and textTex, maptown.js's own); pack them in one atlas so labelled meshes merge. Distress (flecks and runs) exists only in signTex; fascias take no chips from the paint layer, so lettering stays readable.",
-   "The paint layer's amounts (rows paint and paint_iron, look.paint_*) are first values set by eye in seven close pictures by day: judge them against dated photographs of shopfronts and railings, and look at doors, gutters, bins, the shelter and the phone box, and at dusk and night. Painted pieces inside rooms (screens, inner doors, furniture) are plain on purpose.",
+   "The paint layer's amounts (rows paint and paint_iron, look.paint_*) are first values set by eye in seven close pictures by day: judge them against dated photographs of shopfronts and railings, and look at doors, gutters, bins, the shelter and the phone box, and at dusk and night. Pieces inside rooms are plain on purpose; the bench's timber takes the iron row.",
    "Grime and paint beyond the map town: core.js Batch.add can call grimeBake and lit() can take grime.js's patch (both set onBeforeCompile: make one function do both). c5_grime_list's elsewhere count shows what is left (town 75, unnamed groups 91 at the start: the old prototype town, cars, figures). Cars are B2's, and need the paint layer in the piece's own space.",
    "Look again at the contact shadow's share (look.contact_share 1.4) on the player's own camera now that the stands have the right lens (B-122); a bright spell was never looked at. A low close view of the flags at Mickey's front showed faint wavy bands once in this slice: look there first.",
-   "Motion blur: on low and medium it runs without fault but its measure (test/builder/c5_motion_probe.mjs) was taken on high only; give the probe a preset. Frank and his own car move with the camera and are blurred as if they stood still: the note's method knows the camera's move alone.",
+   "Motion blur: on low and medium it runs without fault (c5_presets_probe.mjs) but its measure (c5_motion_probe.mjs) was taken on high only; give that probe a preset. Frank and his own car move with the camera and are blurred as if they stood still: the note's method knows the camera's move alone.",
    "Eye adaptation's measure from area averages (the bloom chain's small levels) so the picture's size under dynamic resolution cannot move it; then the dead band (0.08, B-119) can come down. C5-O3 leaves 4.9 to 5.0% of its 6% by nature (three time constants): run it at both seeds after any change to the chain.",
    "After any change: node build.mjs --out DIST; then, with LEDGER_NODE_MODULES set, node test/oracles/C5/run.mjs DIST (O1 to O3 take four minutes, O4 four), A1 (--only O1,O6,O8,O9,O11; o2-tick-budget.mjs by itself with nothing else running, under three minutes), A4a, A5, A6 (over ten minutes). One browser at a time: stop a run by its process ids, children too.",
    "Look at dusk and night before C7 touches them: node test/builder/c5_look_probe.mjs DIST OUT --night. Not started: the Hook sheet comparison (no sheet in this copy); Settings switches for grain and vignette (no ui-text rows); the 16-tap contact shadow of an ultra preset (no such preset); triplanar mapping (optional in the part)."
@@ -313,6 +315,8 @@
    "test/builder/c5_motion_probe.mjs: the switch by keys and the blur by picture (its measure wobbles by a fifth by itself)",
    "test/builder/c5_look_probe.mjs: pictures and look reads at the stands; --office, --night, --filter N",
    "test/builder/c5_grime_list.mjs: 5.12.5's S line on the map town",
+   "test/builder/c5_close_views.mjs: close pictures from fixed cameras (paint, bevels, relief); views as JSON",
+   "test/builder/c5_presets_probe.mjs: motion blur on the low and medium presets (state, faults, three pictures each)",
    "test/oracles/C5/README.md and o5-faces-rule.mjs: what the game owes the oracles",
    "harness/reads/reads.js: view() and how a fixed view swaps the camera (read only)",
    "build/DECISIONS.md: B-103 to B-126"
@@ -352,22 +356,22 @@
    },
    {
     "test": "node test/oracles/A5/run.mjs DIST (final build, both seeds)",
-    "result": "PENDING"
+    "result": "O1 to O4 pass"
    },
    {
-    "test": "node test/oracles/A6/run.mjs DIST (final build)",
-    "result": "PENDING"
+    "test": "node test/oracles/A6/run.mjs DIST (final build, both seeds; six minutes)",
+    "result": "O1 to O5 pass"
    },
    {
-    "test": "node test/builder/c5_grime_list.mjs DIST (seed 1990; build a16db75539ef, the paint layer and the kerb and sill blocks)",
-    "result": "pass: 623 pieces in the map town, none without vertex grime or a macro row; elsewhere not baked: town 75, unnamed groups 91"
+    "test": "node test/builder/c5_grime_list.mjs DIST (seed 1990; final build, and the build before the relief)",
+    "result": "pass on both: 623 pieces in the map town, none without vertex grime or a macro row; elsewhere not baked: town 75, unnamed groups 91"
    },
    {
-    "test": "one-off script, not committed (build a16db75539ef, seed 1990): graphics quality low, then medium, with motion blur on",
+    "test": "node test/builder/c5_presets_probe.mjs DIST OUT (final build and the build before, seed 1990): graphics quality low, then medium, with motion blur on",
     "result": "no fault and no console error on either; the pass is in the chain; pictures at rest, turned 25 degrees and from the player's own camera are sound (means 0.24 to 0.31, near-black at most 0.12). Quality was set by the page's change event, not by keys"
    },
    {
-    "test": "one-off close views from fixed cameras, not committed (seed 1990, day, drizzle): fifteen pictures over the slice's builds",
+    "test": "node test/builder/c5_close_views.mjs DIST OUT (seed 1990, day, drizzle): sixteen close pictures over the slice's builds, the last on the final build",
     "result": "paint: small chips, a rusted lamp foot, no pattern (the first amounts drew pale dashes and were cut). Kerb: a lit top edge. Sills and lintels: blocks with undersides. Brick: joints set back, no shimmer; the stand's mean 0.2206 before the relief, 0.2220 after"
    },
    {
@@ -377,6 +381,14 @@
    {
     "test": "node build.mjs --out DIST from the committed tree",
     "result": "build 24b1aa03c480, the build every final oracle above ran on"
+   },
+   {
+    "test": "node test/builder/c5_motion_probe.mjs DIST OUT (seed 1990; final build, the high preset)",
+    "result": "pass: the row is turned on and off by keys alone, no fault shown; the turn's frame against the view at rest 0.67 with the switch on (10.05 against 14.99), 0.99 and 1.10 with it off"
+   },
+   {
+    "test": "node test/builder/a6_sound_and_reading_check.mjs DIST (final build; the Settings page by keys and every row read aloud)",
+    "result": "pass: 25 checks, none failed, no page error"
    }
   ]
  }
