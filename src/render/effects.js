@@ -59,7 +59,7 @@ const C = {
   hgD: col('#57524b'),
   hgN: col('#15110f'),
 };
-const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (motion blur)
+const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (contact shadow, motion blur)
 const tmp = new THREE.Color(),
   tmp2 = new THREE.Color();
 
@@ -340,16 +340,15 @@ export function resize(rebuild) {
     composer.addPass(new RenderPass(scene, camera));
     const held = { depth: null };
     if (blurOn) composer.addPass(new DepthNote(held));
-    // the camera the scene was truly drawn through (a test's fixed view hands the renderer its own), noted as the
-    // scene is drawn so the blur follows the picture's camera; the mirror's own drawing is not it
-    if (blurOn)
-      scene.onBeforeRender = (r, sc, cam, target) => {
-        if (cam && cam.isPerspectiveCamera && target !== reflRT) drawnCam.copy(cam, false);
-      };
-    else delete scene.onBeforeRender;
+    // the camera the scene was truly drawn through (a test's fixed view hands the renderer its own lens), noted as
+    // the scene is drawn, so the contact shadow rebuilds places with the picture's own lens and the blur follows
+    // the picture's own turn; the mirror's drawing is not it
+    scene.onBeforeRender = (r, sc, cam, target) => {
+      if (cam && cam.isPerspectiveCamera && target !== reflRT) drawnCam.copy(cam, false);
+    };
     composer.addPass(new MeasurePass());
     // after the measure: the contact shadow fades by the exposed picture, and eye adaptation must not chase it
-    contact = fx.Q.contact ? new ContactShadow(camera, LOOK.contact) : null;
+    contact = fx.Q.contact ? new ContactShadow(drawnCam, LOOK.contact) : null;
     if (contact) composer.addPass(contact);
     // the camera's own blur, after the measure and the contact shadow, in high range ahead of bloom (motion.js)
     motion = blurOn ? new MotionBlur(drawnCam, LOOK.motion, held) : null;

@@ -8,7 +8,8 @@
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
 import { grimeBake, grimed } from './grime.js';
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
+import { lookNum } from './look.js';
+import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -19,6 +20,9 @@ import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
 const K = (k) => num('kit.' + k);
+// 5.12.5 (rounded edges): the bevel, and the least size a piece must have every way to take it (data/look.json)
+const BEVEL_M = lookNum('look.bevel_m'),
+  BEVEL_MIN_M = BEVEL_M * lookNum('look.bevel_min_side_bevels');
 // A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
 // from the same data/tune.json the game's reader holds: the drawing calls nothing under src/game that the game
 // itself does not call.
@@ -55,9 +59,21 @@ const box = (sx, sy, h, x, y, z0) => {
   g.translate(x, z0 + h / 2, -y);
   return g;
 };
-const tbox = (sx, sy, h, x, y, z0, tile) => wallBox(sx, h, sy, x, z0 + h / 2, -y, tile);
+// 5.12.5 (rounded edges): a piece that stands free (a coping, a roof slab, a post, a bench, a bin, a lamp column)
+// and is at least three bevels across every way has its edges cut back by the bevel so they catch light. A thinner
+// piece (a rail, a pane, a mat) keeps its sharp edges, and so does a piece that meets its neighbours flush (a wall
+// built of lengths, a building's shell): box() and a plain tbox() stay sharp.
+const beveled = (...sides) => Math.min(...sides) >= BEVEL_MIN_M;
+const bbox = (sx, sy, h, x, y, z0) => {
+  if (!beveled(sx, sy, h)) return box(sx, sy, h, x, y, z0);
+  const g = bevelBoxG(sx, h, sy, BEVEL_M);
+  g.translate(x, z0 + h / 2, -y);
+  return g;
+};
+// bevel: true for a piece that stands free (a cope, a shed); a building's shell meets its neighbours flush and takes none
+const tbox = (sx, sy, h, x, y, z0, tile, bevel) => wallBox(sx, h, sy, x, z0 + h / 2, -y, tile, bevel && beveled(sx, sy, h) ? BEVEL_M : 0);
 const cyl = (r0, r1, h, x, y, z0, seg = 10) => {
-  const g = new THREE.CylinderGeometry(r0, r1, h, seg);
+  const g = beveled(2 * r0, 2 * r1, h) ? bevelCylG(r0, r1, h, seg, BEVEL_M) : new THREE.CylinderGeometry(r0, r1, h, seg);
   g.translate(x, z0 + h / 2, -y);
   return g;
 };
@@ -463,7 +479,7 @@ export function buildMapTown(scene, offset, renderer) {
     const [[ax, ay], [bx, by]] = e.pts;
     if (ay !== by || Math.max(ax, bx) < ZONE.x0 || Math.min(ax, bx) > ZONE.x1 + 120) continue;
     const x0 = Math.max(Math.min(ax, bx), ZONE.x0 - 80), x1 = Math.min(Math.max(ax, bx), ZONE.x1 + 120);
-    put(G, [tbox(x1 - x0, e.cope_m, K('quay.cope_deep_m'), (x0 + x1) / 2, ay + e.cope_m / 2, K('quay.cope_proud_m') - K('quay.cope_deep_m'))], M.stone, 'cope ' + e.id);
+    put(G, [tbox(x1 - x0, e.cope_m, K('quay.cope_deep_m'), (x0 + x1) / 2, ay + e.cope_m / 2, K('quay.cope_proud_m') - K('quay.cope_deep_m'), undefined, true)], M.stone, 'cope ' + e.id);
     put(G, [tbox(x1 - x0, 0.5, e.drop_to_water_m + 2, (x0 + x1) / 2, ay + 0.25, -e.drop_to_water_m - 2 - 0.25)], M.stone, 'quay wall ' + e.id);
   }
   const drop = MAP.quay_edges[0].drop_to_water_m;
@@ -709,8 +725,8 @@ export function buildMapTown(scene, offset, renderer) {
         continue;
       }
       if (o.kind === 'shed') {
-        put(g, [tbox(sx, sy, 1.9, o.x, o.y, Lv, 1.2)], M.planks, 'shed');
-        col('#2a2c2b').push(box(sx + 0.24, sy + 0.24, 0.07, o.x, o.y, Lv + 1.9));
+        put(g, [tbox(sx, sy, 1.9, o.x, o.y, Lv, 1.2, true)], M.planks, 'shed');
+        col('#2a2c2b').push(bbox(sx + 0.24, sy + 0.24, 0.07, o.x, o.y, Lv + 1.9));
         col('#3b3327').push(box(Math.min(0.8, sx - 0.3), 0.03, 1.7, o.x, o.y - sy / 2 - 0.01, Lv));
         continue;
       }
@@ -720,8 +736,8 @@ export function buildMapTown(scene, offset, renderer) {
       const z = Lv + (o.kind === 'shelf' ? 1.3 : under ? (under.kind === 'shelf' ? 1.35 : LOOKS[under.kind][0]) : 0);
       const list = by.get(look[1]) || by.set(look[1], []).get(look[1]);
       if (o.kind === 'bin') list.push(cyl(0.26, 0.22, look[0], o.x, o.y, z, 12));
-      else list.push(box(sx, sy, look[0], o.x, o.y, z));
-      if (o.kind === 'chair' || o.kind === 'bench') list.push(box(o.kind === 'bench' && sx > sy ? sx : Math.min(sx, 0.08), o.kind === 'bench' && sx > sy ? 0.08 : sy, 0.5, o.x - (o.kind === 'bench' && sx > sy ? 0 : sx / 2 - 0.04), o.y - (o.kind === 'bench' && sx > sy ? sy / 2 - 0.04 : 0), z + look[0]));
+      else list.push(bbox(sx, sy, look[0], o.x, o.y, z));
+      if (o.kind === 'chair' || o.kind === 'bench') list.push(bbox(o.kind === 'bench' && sx > sy ? sx : Math.min(sx, 0.08), o.kind === 'bench' && sx > sy ? 0.08 : sy, 0.5, o.x - (o.kind === 'bench' && sx > sy ? 0 : sx / 2 - 0.04), o.y - (o.kind === 'bench' && sx > sy ? sy / 2 - 0.04 : 0), z + look[0]));
       if (o.kind === 'counter') (by.get('#8f8672') || by.set('#8f8672', []).get('#8f8672')).push(box(sx + 0.06, sy + 0.06, 0.04, o.x, o.y, z + look[0]));
       if (/kettle/.test(o.id)) (by.get('#b7bcbc') || by.set('#b7bcbc', []).get('#b7bcbc')).push(cyl(0.08, 0.1, 0.2, o.x, o.y, z + 0.05, 10));
     }
@@ -855,7 +871,7 @@ export function buildMapTown(scene, offset, renderer) {
           if (g0 - s0 > 0.05) {
             const mid = (s0 + g0) / 2, ang = Math.atan2(uy, ux);
             walls.push(longBox(g0 - s0, wallH + SKIRT, 0.22).rotateY(ang).translate(a[0] + ux * mid, Lv + (wallH - SKIRT) / 2, -(a[1] + uy * mid)));
-            tops.push(new THREE.BoxGeometry(g0 - s0, 0.07, 0.3).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH + 0.035, -(a[1] + uy * mid)));
+            tops.push((beveled(g0 - s0, 0.07, 0.3) ? bevelBoxG(g0 - s0, 0.07, 0.3, BEVEL_M) : new THREE.BoxGeometry(g0 - s0, 0.07, 0.3)).rotateY(ang).translate(a[0] + ux * mid, Lv + wallH + 0.035, -(a[1] + uy * mid)));
           }
           s0 = g1;
         }
@@ -880,7 +896,7 @@ export function buildMapTown(scene, offset, renderer) {
         if (c[0] - s > 0.05) {
           const m = (s + c[0]) / 2, h = vault ? vault.height_m : wallH;
           (vault ? fences : bricks).push(tbox(vert ? (vault ? 0.06 : 0.22) : c[0] - s, vert ? c[0] - s : vault ? 0.06 : 0.22, h, vert ? ax : ax + m, vert ? ay + m : ay, Lv));
-          if (!vault) copes.push(box(vert ? 0.3 : c[0] - s, vert ? c[0] - s : 0.3, 0.07, vert ? ax : ax + m, vert ? ay + m : ay, Lv + h));
+          if (!vault) copes.push(bbox(vert ? 0.3 : c[0] - s, vert ? c[0] - s : 0.3, 0.07, vert ? ax : ax + m, vert ? ay + m : ay, Lv + h));
         }
         s = c[1];
       }
@@ -893,7 +909,7 @@ export function buildMapTown(scene, offset, renderer) {
       if (room.height_m > 0) {
         const rb = bb(room);
         put(g, [tbox(rb.x1 - rb.x0, rb.y1 - rb.y0, room.height_m, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv)], M.brick.soot, 'outhouse ' + room.id);
-        put(g, [box(rb.x1 - rb.x0 + 0.2, rb.y1 - rb.y0 + 0.2, 0.08, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv + room.height_m)], paint('#2f3336'), 'outhouse roof');
+        put(g, [bbox(rb.x1 - rb.x0 + 0.2, rb.y1 - rb.y0 + 0.2, 0.08, (rb.x0 + rb.x1) / 2, (rb.y0 + rb.y1) / 2, Lv + room.height_m)], paint('#2f3336'), 'outhouse roof');
         if (Array.isArray(room.entry_door_world)) {
           const [ex, ey] = room.entry_door_world, cxr = (rb.x0 + rb.x1) / 2, cyr = (rb.y0 + rb.y1) / 2;
           const out = Math.abs(ex - cxr) / (rb.x1 - rb.x0) > Math.abs(ey - cyr) / (rb.y1 - rb.y0) ? [Math.sign(ex - cxr), 0] : [0, Math.sign(ey - cyr)];
@@ -915,7 +931,7 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, piles, M.wood, 'piles');
     const rail = (ax, ay, bx2, by2) => {
       const len = Math.hypot(bx2 - ax, by2 - ay), k = Math.max(1, Math.round(len / 2));
-      for (let i = 0; i <= k; i++) iron.push(box(0.07, 0.07, 1.1, ax + ((bx2 - ax) * i) / k, ay + ((by2 - ay) * i) / k, 0));
+      for (let i = 0; i <= k; i++) iron.push(bbox(0.07, 0.07, 1.1, ax + ((bx2 - ax) * i) / k, ay + ((by2 - ay) * i) / k, 0));
       for (const z of [0.55, 1.05]) iron.push(box(Math.abs(bx2 - ax) + 0.05, Math.abs(by2 - ay) + 0.05, 0.05, (ax + bx2) / 2, (ay + by2) / 2, z));
     };
     const gap = K('landing.gangway_m') / 2;
@@ -952,9 +968,9 @@ export function buildMapTown(scene, offset, renderer) {
     mapTown.places.set(p.id, g);
     const b = p.bb, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, w = b.x1 - b.x0, d = b.y1 - b.y0, h = K('shelter.height_m');
     const open = cy < 0 ? 1 : -1; // open toward the road it serves
-    put(g, [box(w + 0.3, d + 0.3, 0.1, cx, cy, h)], paint('#2f3a33'), 'shelter roof');
+    put(g, [bbox(w + 0.3, d + 0.3, 0.1, cx, cy, h)], paint('#2f3a33'), 'shelter roof');
     const posts = [], panels = [], panes = [];
-    for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]]) posts.push(box(0.1, 0.1, h, x, y, 0));
+    for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]]) posts.push(bbox(0.1, 0.1, h, x, y, 0));
     const by = open > 0 ? b.y0 : b.y1;
     panels.push(box(w, 0.05, 0.9, cx, by, 0), box(0.05, d, 0.9, b.x0, cy, 0), box(0.05, d, 0.9, b.x1, cy, 0), box(w - 0.4, 0.4, 0.06, cx, by + open * 0.3, 0.45));
     panes.push(box(w, 0.02, h - 1.0, cx, by, 0.95), box(0.02, d, h - 1.0, b.x0, cy, 0.95), box(0.02, d, h - 1.0, b.x1, cy, 0.95));
@@ -1061,8 +1077,8 @@ export function buildMapTown(scene, offset, renderer) {
     if (!inZone(c.x, c.y)) continue;
     const z = surface(c.x, c.y), h = c.height_m, t = toward(c.x, c.y, c.road);
     add('#8f8d84', cyl(0.07, 0.11, h, c.x, c.y, z, 8));
-    add('#8f8d84', box(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
-    add('#3a3d3b', box(t[0] ? 0.62 : 0.2, t[0] ? 0.2 : 0.62, 0.16, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.12));
+    add('#8f8d84', bbox(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
+    add('#3a3d3b', bbox(t[0] ? 0.62 : 0.2, t[0] ? 0.2 : 0.62, 0.16, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.12));
     add('#d9b36a', box(t[0] ? 0.5 : 0.14, t[0] ? 0.14 : 0.5, 0.05, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.17));
   }
   for (const q of MAP.bollards) {
@@ -1079,10 +1095,10 @@ export function buildMapTown(scene, offset, renderer) {
   for (const q of MAP.phone_boxes) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
-    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('#8d9391', box(0.07, 0.07, 2.1, q.x + sx * 0.42, q.y + sy * 0.42, z));
-    add('#2a2d2c', box(0.98, 0.98, 0.16, q.x, q.y, z + 2.1));
-    add('#8d9391', box(0.9, 0.9, 0.08, q.x, q.y, z));
-    add('#33383a', box(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('#8d9391', bbox(0.07, 0.07, 2.1, q.x + sx * 0.42, q.y + sy * 0.42, z));
+    add('#2a2d2c', bbox(0.98, 0.98, 0.16, q.x, q.y, z + 2.1));
+    add('#8d9391', bbox(0.9, 0.9, 0.08, q.x, q.y, z));
+    add('#33383a', bbox(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
     put(root, [box(0.84, 0.84, 1.95, q.x, q.y, z + 0.1)], M.glass, 'kiosk glass ' + q.id);
   }
   for (const q of MAP.street_furniture) {
@@ -1099,9 +1115,9 @@ export function buildMapTown(scene, offset, renderer) {
       add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
       add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
     } else if (q.kind === 'bench') {
-      add('#3f3526', box(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
-      add('#3f3526', box(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));
-      for (const s of [-0.7, 0.7]) add('#1b1d1e', box(0.06, 0.4, 0.42, q.x + s, q.y, z));
+      add('#3f3526', bbox(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
+      add('#3f3526', bbox(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));
+      for (const s of [-0.7, 0.7]) add('#1b1d1e', bbox(0.06, 0.4, 0.42, q.x + s, q.y, z));
     }
   }
   for (const [col, list] of things) put(root, list, paint(col), 'street things ' + col);

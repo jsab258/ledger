@@ -235,6 +235,18 @@
    "value": 60,
    "unit": "m/s",
    "src": "builder's first value (B-120: a camera that moved faster than this between two drawn frames has cut, and the frame is drawn sharp)"
+  },
+  {
+   "id": "look.bevel_m",
+   "value": 0.02,
+   "unit": "m",
+   "src": "5.12.5 (note value: a bevel of 0.02 m on boxes, so edges catch light)"
+  },
+  {
+   "id": "look.bevel_min_side_bevels",
+   "value": 3,
+   "unit": "bevels",
+   "src": "builder's first value (B-121: a box or cylinder under three bevels across any way keeps its sharp edges)"
   }
  ],
  "materials": [
