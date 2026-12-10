@@ -1,8 +1,8 @@
 {
- "run": "advisor-look-20261210-1742",
- "role": "advisor",
- "step": "look",
- "claimed": "2026-12-10T16:42:07+00:00",
- "refreshed": "2026-12-10T16:42:12+00:00",
- "state": "stopped"
+ "run": "hb-20261210-1842-build",
+ "role": "build",
+ "step": "C6",
+ "claimed": "2026-12-10T17:44:29+00:00",
+ "refreshed": "2026-12-10T17:44:29+00:00",
+ "state": "claimed"
 }
