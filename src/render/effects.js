@@ -506,7 +506,7 @@ export function frame(dt, t, cost) {
   grade.uniforms.uFade.value = fx.fade;
   renderReflection();
   composer.render(dt);
-  meterPicture(renderer.domElement); // what the eye reads: the drawn frame, 7 by 5, for the steps that follow
+  meterPicture(renderer.domElement); // what the eye reads: the drawn frame, 7 by 5, tone map undone
   // hold the frame rate by trading resolution
   const spent = cost === undefined ? dt : cost;
   acc += spent;

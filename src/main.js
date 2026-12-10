@@ -20,7 +20,7 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
-import { lookStep } from './render/look.js';
+import { lookStep, resetLook } from './render/look.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
@@ -1477,6 +1477,7 @@ function freshTitle() {
   if (ui.modal) closePanel();
   restoreWords(null);
   freshTraffic(); // no car moving and the timers at their first values, whatever the title ran before
+  resetLook(); // the eye starts at the street's value, so a launch reads the same whatever ran before
   newWeek();
   gameLoaded();
   G.story.phase = 'title';

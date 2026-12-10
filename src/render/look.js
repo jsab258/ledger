@@ -27,6 +27,7 @@ const K = {
   vigClamp: num('look.vignette_clamp'),
   gridW: num('look.meter_grid_w'),
   gridH: num('look.meter_grid_h'),
+  split: [num('look.split_shadow_r'), num('look.split_shadow_g'), num('look.split_shadow_b')],
 };
 
 // Monday 15 October 1990, midnight, is the clock's zero (state.js). The place is Hull (light-weather.json's
@@ -102,10 +103,13 @@ let adaptation = 1.0; // the eye as it stands; 1 at a start, the street's value
 let indoor = false;
 let meterAvg = 0.18; // linear scene luminance, the last drawn frame's 7 by 5 log average
 let meterOk = false;
+let target = 1.0; // the eye's target: set when the place or the state changes, then held (B-115)
+let envKey = '';
+let needTarget = true;
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const srgbToLinear = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
 const luma709 = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+const srgbToLinear = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
 
 // Colour temperature to RGB gains against 6500 K (Tanner Helland's approximation, used only for the balance).
 const kelvinRGB = (k) => {
@@ -128,15 +132,41 @@ const wbGains = (k) => {
   return [c[0] / WB0[0], c[1] / WB0[1], c[2] / WB0[2]];
 };
 
+// A launch starts the eye afresh (look() is not saved): the same seed and acts draw the same first frame.
+export function resetLook() {
+  adaptationOn = true;
+  adaptation = 1.0;
+  indoor = false;
+  meterAvg = 0.18;
+  meterOk = false;
+  target = 1.0;
+  envKey = '';
+  needTarget = true;
+}
 export const setLookIndoor = (on) => {
   indoor = !!on;
 };
 export const lookIndoor = () => indoor;
 
-// The picture's own 7 by 5 grid, centre-weighted: a log average of the drawn frame's linear luminance
-// (5.12.2 step 2). Read once a drawn frame; adaptation uses the last reading on the steps after it.
+// The picture's own 7 by 5 grid, centre-weighted: a log average of its linear luminance, read from the
+// canvas the page has just drawn (5.12.2 step 2). The tone map is undone and the exposure divided out, so the
+// eye measures the scene and not its own exposure: without that, the target rises with every rise it causes
+// and never settles (tried first, B-114).
 let meterCanvas = null,
   meterCtx = null;
+// Inverse of the ACES Hill fit (the blend's larger share), so a display value gives back a scene value.
+const invAces = (y) => {
+  if (y <= 0) return 0;
+  if (y >= 1) return 8;
+  const a = 2.43 * y - 2.51,
+    b = 0.59 * y - 0.03,
+    c = 0.14 * y,
+    d = b * b - 4 * a * c;
+  const r1 = (-b + Math.sqrt(Math.max(0, d))) / (2 * a),
+    r2 = (-b - Math.sqrt(Math.max(0, d))) / (2 * a);
+  const r = Math.max(r1, r2);
+  return r > 0 ? r : Math.max(0, y);
+};
 export function meterPicture(src) {
   try {
     if (!meterCanvas) {
@@ -147,6 +177,9 @@ export function meterPicture(src) {
     }
     meterCtx.drawImage(src, 0, 0, K.gridW, K.gridH);
     const d = meterCtx.getImageData(0, 0, K.gridW, K.gridH).data;
+    const t = G.t,
+      elev = sunElevationDeg(t);
+    const e = Math.max(1e-4, pinAt(elev) * K.pinScale * (adaptationOn ? adaptation : 1));
     let sum = 0,
       wsum = 0,
       any = 0;
@@ -154,28 +187,40 @@ export function meterPicture(src) {
       for (let i = 0; i < K.gridW; i++) {
         const p = (j * K.gridW + i) * 4;
         const l = luma709(srgbToLinear(d[p] / 255), srgbToLinear(d[p + 1] / 255), srgbToLinear(d[p + 2] / 255));
+        const r = invAces(l) / e;
         const cx = i - (K.gridW - 1) / 2,
           cy = j - (K.gridH - 1) / 2;
         const w = Math.exp(-(cx * cx + cy * cy) / 8);
-        sum += w * Math.log(Math.max(l, 1e-4));
+        sum += w * Math.log(Math.max(r, 1e-5));
         wsum += w;
-        if (l > 0.002) any++;
+        if (Number.isFinite(r) && r > 1e-5) any++;
       }
     if (any >= 3) {
       meterAvg = Math.exp(sum / wsum);
       meterOk = true;
+      if (needTarget) {
+        // The eye's target is set when the place or the light state changes, then held: a real eye adjusts to a
+        // new room, it does not retarget with every sway of the view (B-115).
+        target = clamp(Math.pow(Math.max(K.key, 1e-4) / Math.max(meterAvg, 1e-4), K.power), indoor ? K.inMin : K.outMin, indoor ? K.inMax : K.outMax);
+        needTarget = false;
+      }
     }
   } catch (e) {
     /* the picture could not be read this frame: the last reading stands */
   }
 }
 export const meterReading = () => ({ average: meterAvg, ok: meterOk });
+try { if (typeof window !== 'undefined') window.__meter = meterReading; } catch (e) {}
 
 // One logic step of the eye: the factor to the power 0.85 from key over the average, clamped outdoors 0.6 to
 // 1.0 so adaptation never brightens the street; indoors 0.6 to 2.0 (5.12.2 step 2). dt is step time.
 export function lookStep(dt) {
-  const raw = Math.pow(Math.max(K.key, 1e-4) / Math.max(meterAvg, 1e-4), K.power);
-  const target = clamp(raw, indoor ? K.inMin : K.outMin, indoor ? K.inMax : K.outMax);
+  const t = G.t,
+    key = (indoor ? 'in:' : 'out:') + stateAt(sunElevationDeg(t), (t % 1440) / 60);
+  if (key !== envKey) {
+    envKey = key;
+    needTarget = true;
+  }
   const k = 1 - Math.exp(-dt / Math.max(K.tau, 1e-3));
   adaptation += (target - adaptation) * k;
   if (!(adaptation >= K.outMin && adaptation <= K.inMax)) adaptation = clamp(adaptation, K.outMin, K.inMax);
@@ -238,7 +283,7 @@ vec3 AgX(vec3 c){
 
 const FRAG = `uniform sampler2D tDiffuse; uniform sampler2D uCurve;
 uniform float uTime, uExposure, uAgx, uAgxGain, uContrast, uSat, uGrain, uVignette, uLight, uCA, uNight, uHurt, uFade;
-uniform vec3 uWB, uLift, uGain, uGamma;
+uniform vec3 uWB, uLift, uGain, uGamma, uSplit;
 varying vec2 vUv;
 ${AGX}
 vec3 aceHill(vec3 c){ return clamp((c*(2.51*c+0.03))/(c*(2.43*c+0.59)+0.14), 0.0, 1.0); }
@@ -264,7 +309,7 @@ void main(){
   c = mix(aceHill(c * uAgxGain), AgX(c), uAgx);  // the fixed blend: ACES and AgX at 0.25 AgX
   float lum = dot(c, vec3(0.2126,0.7152,0.0722));
   float sh = 1.0 - smoothstep(0.03, 0.55, lum);  // night: the shadow side at half, the warm side off
-  c *= mix(vec3(1.0), vec3(0.90, 1.005, 1.065), sh * uNight * 0.5);
+  c *= mix(vec3(1.0), uSplit, sh * uNight);
   float vd = length(q * vec2(1.0, 1.12)) * 2.0;
   float vig = smoothstep(mix(0.70, 1.04, uLight), mix(0.13, 0.34, uLight), vd);
   c *= mix(1.0 - uVignette, 1.0, vig);
@@ -286,6 +331,7 @@ export function makeLookPass() {
     uLift: { value: new THREE.Vector3(0, 0, 0) },
     uGain: { value: new THREE.Vector3(1, 1, 1) },
     uGamma: { value: new THREE.Vector3(1, 1, 1) },
+    uSplit: { value: new THREE.Vector3(K.split[0], K.split[1], K.split[2]) },
     uContrast: { value: 1 },
     uSat: { value: 1 },
     uAgx: { value: K.agx },

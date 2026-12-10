@@ -17802,6 +17802,36 @@
    "basis": "none",
    "chosen": true,
    "status": "working"
+  },
+  {
+   "key": "look.split_shadow_r",
+   "value": 0.9,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 5 (the note's cool shadows 0.80, 1.01, 1.13 taken halfway to white: the night shadow side at half)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.split_shadow_g",
+   "value": 1.005,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 5 (the note's cool shadows, halfway to white)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.split_shadow_b",
+   "value": 1.065,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 5 (the note's cool shadows, halfway to white)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
   }
  ]
 }
