@@ -10,7 +10,7 @@ The gap it closes: BLUEPRINT-11-conflicts-and-gaps.md line 647 (4.6.2: no design
 2. S2's research this week (production/research/lane/stage2/, five files) has no vehicle file. Nothing here rests on new research. The only period source on working vehicles in the repository is production/research/asset-plan/2-VEHICLES.md (3 Oct 2026), whose police livery is read at source there and whose ambulance and lorry looks are its own inference.
 3. Every count, time and speed below not quoted from a part or a data file is a first value, marked so.
 4. The dock truck is not in any source. What a 1990 port of this size used to move goods on the quay (a fork-lift truck is assumed here) is own knowledge, unconfirmed.
-5. The names and marks of the police force, the ambulance service, the dairy and the fish merchant are owed by the brand bible (asset-plan 2-VEHICLES.md, "Decisions this raises" item 2); none is invented here.
+5. The names and marks of the police force, the bus operator, the ambulance service and the dairy are owed by canon (asset-plan 2-VEHICLES.md line 354, "Decisions this raises" item 2). That list names no fish merchant and no fire brigade; their marks are owed too, by this design's reading. None is invented here.
 6. No vehicle has been driven in a build; handling figures are for the driving study.
 
 ## The part
@@ -30,11 +30,12 @@ Stories it serves:
 
 ## How it works
 
-1. The roster. The Hook's working vehicles in stage 2 are these, and no others (vehicles.json special_vehicles and working_vehicles, with two rows proposed):
+1. The roster. For stories S10 to S24 and N07 to N15, the Hook's working vehicles in stage 2 are these, and no others (vehicles.json special_vehicles and working_vehicles, with two rows proposed). Vehicles that only the spine and side cards bring (Danny's van, CAST.md line 26, scene 6; the watchman's small grey van, line 385, D25; the hearse, line 489, scene 17) are not on this roster; story choice 6 asks where they go.
 
 | Vehicle | Count | Model (vehicles.json) | On the map | Source |
 |---|---|---|---|---|
-| Patrol car | 1 (3 at War) | harwick_thorne saloon | all day and night on its route | 2.6.7; police.json patrol_car |
+| Patrol car | 1 (2 at War) | harwick_thorne saloon (patrol_panda; patrol_panda_two only at War) | all day and night on its route | 2.6.7; police.json patrol_car |
+| Armed response car | 0 (1 at War) | harwick_wensum estate (patrol_armed_car) | only at War | 2.6.6; police.json patrol_car.count |
 | Ambulance | 1 | stanbridge_medic | only on a call | 2.18; wv_ambulance |
 | Fire engine | 1 | none yet (row proposed) | only on a call | 4.5.1 C5-06 line; STAGES.csv G18 |
 | Delivery van | 1 | stanbridge_carrier | 07:40 to 09:15, three stops | wv_delivery_van |
@@ -48,23 +49,23 @@ Stories it serves:
 The bus and the ferry stay scenery (RULINGS 23 Sep; vehicles.json scenery_only). Traffic in stage 2 stays the stage 1 hatches; vans and lorries reach the road only as the rows above (vehicles.json traffic.one_shot_uses), until his look at the parked car passes (4.5.2).
 
 2. The look. Every working vehicle is a fictional make with no badge (canon line 216; vehicles.json fictional_note) and is built from its body class in asset-plan 2-VEHICLES.md section 2.2 (dimensions only). First values for the browser build: a box per class at the data's length and width, its colour, and the one mark that names its role.
-   - Patrol car: white, with a fluorescent amber or red stripe along each side edged in blue, a single blue lamp on a roof box reading POLICE, no crest and no force name; no Battenburg (asset-plan 2-VEHICLES.md section 2.4, read at source there). This replaces vehicles.json's "broad blue band" (see Data).
+   - Patrol car: as vehicles.json has it until he rules (white with a broad blue band, POLICE on the doors and bonnet, a blue roof lamp, no crest, no force name, no Battenburg). Three sources disagree on the 1990 look and are put before him (For him 1).
    - Ambulance: a white high-roof van conversion, blue lamps, AMBULANCE across the front, no service mark (section 2.4, inferred there). The data's orange band is unverified and is dropped until a photograph supports it.
    - Fire engine: red, a ladder on the roof, blue lamps and a bell (4.5.1 C5-06 names the bell); no brigade name.
    - Vans and lorries: plain, the fish lorry with an insulated white box (section 2.2's fish lorry), the dock gate lorry a flatbed with a sheeted load (the lorry_load sheet rule).
    - Milk float: white, open-sided, crates of glass pint bottles (vehicles.json note: no drink but milk).
    - Dock truck: a yellow fork-lift with an open cab and a counterweight (own knowledge, unconfirmed).
 3. Rounds. Each road vehicle runs its data timetable on the road graph and obeys 4.5.1's road manners (keeps left, gives way at marked junctions and crossings, never overtakes, indicates 20 m before a turn, never touches a car or a person). Speeds (first values): vans and lorries 20 to 25 mph, the milk float 10 mph (vehicles.json 4.5 m/s; asset-plan section 2.4 gives 10 to 16 mph), the patrol car as traffic on its route. At each stop the engine is off and the driver walks between the back doors and the shop door for the stop's minutes; the vehicle is then at rest of its own accord (1.2.10's follow-up line, line 222).
-4. The car rule. Every working vehicle driven by anyone but Frank always brakes for people and stops about 2 m short, as traffic does (canon lines 139 to 142; vehicles.json traffic.never_strikes_people). A working vehicle Frank drives is the player's car: it can knock a person down and hurt him, never kill, by 1.2.5's fall-by-speed bands (BLUEPRINT-01 line 161), whatever its size (first value: a van or lorry uses the car's bands unchanged).
-5. Emergency vehicles. The patrol car on a call, the ambulance and the fire engine run with lamps and siren or bell; traffic ahead pulls to the kerb until 5 s after it passes, and at a blocked lane the crew go on foot or move the thing (4.5.1's C5-06 line, BLUEPRINT-04 line 261). The patrol car is no faster than Frank's car on a straight (1.5.4; 2.6.7).
+4. The car rule. Every working vehicle driven by anyone but Frank always brakes for people and stops about 2 m short, as traffic does (canon lines 139 to 142; vehicles.json traffic.never_strikes_people). A working vehicle Frank drives is the player's car: it can knock a person down and hurt him, never kill, by 1.2.5's fall-by-speed bands (BLUEPRINT-01 line 161), whatever its size (first value: a van or lorry uses the car's bands unchanged). A strike by any vehicle is a weapon row on the one body and deed table (G19) whose harm stops at serious (1.2.5's item 10b follow-up, BLUEPRINT-01 line 167).
+5. Emergency vehicles. The patrol car on a call, the ambulance and the fire engine run with lamps and siren or bell; traffic ahead pulls to the kerb until 5 s after it passes, and at a blocked lane the crew go on foot or move the thing (4.5.1's C5-06 line, BLUEPRINT-04 line 261). The patrol car is no faster than Frank's car on a straight (1.5.4, BLUEPRINT-01 line 861; 2.6.7, BLUEPRINT-02 line 539). Stage clash: C5-06's line stages the brigade and the ambulance in stage 2 and a police car on a call in stage 3 (2.6.6), but N08 (NEW-STORIES.md line 181) needs a patrol car to come to the struck constable's last point in stage 2 (story choice 7).
 6. The ambulance. Called by a phone (2.18; RT2-19), it enters at j_north_edge about ten game minutes after the call (vehicles.json wv_ambulance: 10 game minutes, 20 real seconds), drives to the nearest road node to the hurt person, its crew of two walk in with a stretcher, load in 8 real seconds and leave by j_north_edge for the Infirmary at the soft edge. The crew are kept people (FOUNDATION B.6 level 2, first value) and hold what they saw and heard, as 2.18's wounds line says.
 7. The patrol car's crew. Two officers by the shift roster (police.json shift_roster), each a townsperson under G16. Getting out at a stop, a call or a struck constable's last point (N08), both may leave it; it is then a parked vehicle with its lamp on.
-8. Taking a working vehicle. Every road vehicle on the roster is taken by 1.2.10's one rule (BLUEPRINT-01 line 222): forced while at rest (about 6 s), or its driver pulled out once it is stopped; robbery of the vehicle, loud, always reported. Its load goes with it, hot by FOUNDATION B.1. A police car taken is police kit (CS-33, read grave, 0.7) and its crew call it in at once on the personal radio. An ambulance with a patient aboard: the attendant rides in the back and gets out by the seat rule when it stops; the patient is a person in a bed and cannot get out, so driving off with him is holding a person (G17) on top of the robbery (first value).
-9. Handling when Frank drives. First values for the driving study: van top speed 0.85 of the cab's and turning circle 1.3 times; lorry 0.65 and 1.8 times, and it fits no ginnel or yard mouth under 3 m; milk float 16 mph (asset-plan section 2.4's top); ambulance as the van; the patrol car as the cab (canon: the patrol is no faster than Frank's car).
+8. Taking a working vehicle. Every road vehicle on the roster is taken by 1.2.10's one rule (BLUEPRINT-01 line 222): forced while at rest (about 6 s), or its driver pulled out once it is stopped; robbery of the vehicle, loud, always reported. Its load goes with it, hot by FOUNDATION B.1. A police car taken is police kit (CS-33, read grave, 0.7) and its crew call it in at once on the personal radio. An ambulance with a patient aboard: the attendant rides in the back and gets out by the seat rule when it stops; the patient is a person in a bed and cannot get out. Whether driving off with him is holding a person (G17) on top of the robbery is a tone call, not settled here (story choice 8). The fire engine is not in the 1.2.10 follow-up's list of what can be taken (BLUEPRINT-01 line 222: a private car, a van, a lorry, the milk float, the ambulance, a police car); whether it can be is story choice 8 too.
+9. Handling when Frank drives. First values for the driving study: van top speed 0.85 of the cab's and turning circle 1.3 times; lorry 0.65 and 1.8 times, and it fits no ginnel or yard mouth under 3 m; milk float 16 mph (asset-plan section 2.4's top); ambulance as the van; the patrol car as the cab (1.5.4 and 2.6.7: the patrol is no faster than Frank's car). Every figure in this rule is for the driving study to set; the standard checks only that each is a data field and that the lorry fits no mouth under 3 m.
 10. The dock truck is a machine, not a road vehicle. It stays inside the cold-store yard or on the fish dock, off the road graph, at walking pace, driven by a named or kept hand in working hours and parked by its shed at night. Frank can use it as a thing (move a pallet, block a yard mouth) by the use key, never drive it on the road (first value; depth follows play, his decision 16). It is a sight blocker and a noise source while working.
 11. Cover and load. Every working vehicle blocks sight at its body size on the sight map (S18: behind a parked van nothing is caught), carries its load space by GV7 (vehicles.json load_spaces) and can carry a hidden rider by 1.1.5's follow-up line (BLUEPRINT-01 line 60).
-12. Drivers as people. A van or lorry driver or a milkman is a crowd person (FOUNDATION B.6 level 3) until he catches a slot, then kept (level 2), as happenings.json's "a van driver" and "a lorry driver" already read. A driver whose vehicle or load is taken reports it as the owner who finds his car gone does (1.2.10).
-13. Fallbacks two deep (law 7; R12). Patrol car taken, wrecked or in the pound: patrol_panda_two stands in from the next game day, then the beat on foot (first value). Ambulance taken or blocked: a second ambulance from off the map, 20 game minutes after the first was due (first value). Fire engine blocked: C5-06's foot rule. A delivery not made is a due noticed (law 5; 1.2.10's follow-up line).
+12. Drivers as people. The lorry driver and the milk-float driver are roles in CAST.md (line 499, scenes 7 and 10) and CAST-CHANGES A4 (line 33: roles that do not speak), so each is one person filling a role with a routine, kept (FOUNDATION B.6 level 2) from the start. The delivery-van driver and the other lorry drivers have no cast row: each is a crowd person (level 3) until he catches a slot, then kept, as happenings.json's "a van driver" reads (first value; story choice 9 asks which lorry the cast's driver drives). A driver whose vehicle or load is taken reports it as the owner who finds his car gone does (1.2.10). An owner whose van or lorry is taken hires one by the next working day to keep his round (first value), so the round's floor is his, not the firm's.
+13. Fallbacks two deep (law 7; R12). Patrol car taken, wrecked or in the pound: the beat goes on foot from that hour and the car's crew walk its route (first value); a replacement car comes the next game day only if vehicles.json patrol_panda_two loses its only_from_dial_state war (a data change, named below; police.json patrol_car.count agrees with the data today). Ambulance taken or blocked: a second ambulance from off the map, 20 game minutes after the first was due (first value). Fire engine blocked: C5-06's foot rule. A delivery not made is a due noticed (law 5; 1.2.10's follow-up line).
 
 ## Standard
 
@@ -74,16 +75,21 @@ The bus and the ferry stay scenery (RULINGS 23 Sep; vehicles.json scenery_only).
 - Ambulance. Pass: after a call it arrives within ten game minutes give or take one, loads within 8 real seconds and leaves by the north edge. Test: S: S20's stop-and-help branch from the phone box / C: call, arrival and departure minutes logged.
 - Emergency yield. Pass: every traffic car ahead of a vehicle on a call pulls in and waits until 5 s after it passes. Test: S: an ambulance sent through Quay Street with two traffic cars in the lane / C: their stops logged.
 - Taking. Pass: each road vehicle on the roster can be taken both ways, and each taking is reported and named by 1.2.10's rule. Test: S: one taking of each, parked and with its driver / C: a report row for each, the police car's as police kit.
-- Police livery. Pass: the patrol car shows a side stripe and a POLICE roof box, no Battenburg, no crest. Test: C: the art gate against asset-plan 2-VEHICLES.md section 2.4.
+- Police livery. Pass: the patrol car shows no Battenburg, no crest and no force name, in the livery he rules (For him 1). Test: C: the art gate.
 - Dock truck. Pass: the dock truck never leaves its yard or the fish dock and never appears on the road graph. Test: S: a week of game days / C: its positions all inside its yard polygon.
 - Cover. Pass: a man fully behind a parked working vehicle is not caught. Test: S: S18 step 2 / C: no slot written for the watcher.
+- Fallbacks. Pass: with the patrol car out of play the beat and the car's crew walk from that hour, and with the ambulance taken a second arrives 20 game minutes after the first was due. Test: S: the patrol car taken in S19; the ambulance taken after a call in S20 / C: the crew's positions on foot logged; the second ambulance's arrival minute.
+- Handling. Pass: each working vehicle's top speed share and turning circle share are data fields, and the lorry never enters a mouth under 3 m. Test: S: the lorry driven at the yards' lane mouth / C: vehicles.json read for the fields; the lorry refused by the map. The figures themselves are marked for the driving study.
+- Dock truck as a thing. Pass: the use key on a dock truck offers its acts (move a pallet, block a yard mouth) and never a drive. Test: S: Frank at the cold-store yard's fork-lift / C: the pick lists those acts only.
+- Patrol crew out. Pass: when both crew leave the patrol car it is a parked vehicle with its lamp on, takeable by 1.2.10. Test: S: N08's struck constable, the car arriving at his last point / C: the car parked, lamp on; a forced taking logged as police kit.
 
 ## Data
 
 Reads: data/vehicles.json (makes, models, special_vehicles, working_vehicles, load_spaces, taking_a_car, traffic), police.json (patrol_car, shift_roster), happenings.json (breakdown.01 to 08, crate.01 to 08), map.json (roads, the yard polygons), tune.json (traffic gaps).
 
 Needs (named, not written):
-- vehicles.json special_vehicles.patrol_panda.livery: the side stripe and roof box above, in place of "a broad blue band".
+- vehicles.json special_vehicles.patrol_panda.livery: unchanged until he rules (For him 1).
+- vehicles.json special_vehicles.patrol_panda_two.only_from_dial_state: removed, if the advisor takes rule 13's replacement car; otherwise no change.
 - vehicles.json special_vehicles.ambulance.livery: drop the orange band; "AMBULANCE across the front".
 - vehicles.json special_vehicles: a fire_engine row (model, colour, crew of four first value, enters at j_north_edge, arrival time from G18).
 - vehicles.json working_vehicles: a dock_trucks row (count 2, kind machine, yards, hours, not_on_road_graph true).
@@ -99,7 +105,9 @@ Needs (named, not written):
 - Law 5 Time: every round is a timetable; a delivery not made is a due.
 - Law 7 Story: fallbacks two deep for the patrol car and the ambulance.
 - G13: a taken vehicle's load keeps its owner and is hot by B.1.
-- G14: a working vehicle is a sight blocker and a hiding place (load space, body size).
+- G12: a working vehicle is a sight blocker on the one sight and sound map (FOUNDATION B.4).
+- G14: a working vehicle's load space is a hiding place of size class body.
+- G18: the brigade's arrival and work at a fire (BLUEPRINT-12 line 266).
 - G16: the patrol crew and the ambulance crew are townspeople under one rule set.
 - G17: driving off with a patient aboard holds a person.
 - G19: one body table for a hit by any vehicle Frank drives.
@@ -108,7 +116,7 @@ Needs (named, not written):
 - R05: the station's noted plates and the receiving yard's count are records.
 - R12: one stated condition for a crewman taken off by a deed.
 - R13: the police and the ambulance service are a few named people, not bodies.
-- R19: the firm's floor when a cab is pounded stays RT2-06's lot car; a working vehicle's owner has his own floor (a hired van, first value).
+- R19: the firm's floor when a cab is pounded stays RT2-06's lot car; a working vehicle's owner's floor is rule 12's hired van.
 
 ## Reference game method
 
@@ -127,25 +135,37 @@ None. S2's five files (ARM-LEG-GUN-FIGURES, BEAT-KIT-AND-IMPERSONATION-1990, CUS
 ## Story choices for the advisor
 
 1. S19's Must-happen line "A car with somebody in it cannot be taken (no prompt)" (ONE-SHOT-PROMPT.md line 372; kept unchanged in STAGE2-MUST-HAPPEN-DRAFT.md line 232) contradicts his ruling of 25 Nov (advisor 378; RULINGS.md line 11) and 1.2.10's follow-up line, which let a driver be pulled out. Recommendation: S19 reads "the man in the second car is pulled out once the car is stopped; loud, reported, robbery of the vehicle", and step 1's second car is a stopped car.
-2. N07's line "The ambulance comes 10 to 15 game minutes after a call" (NEW-STORIES.md line 163) against 2.18, 1.2.5 and vehicles.json's ten. Recommendation: N07 reads "about ten game minutes", so one figure runs everywhere.
+2. The ambulance's time is his: DECISIONS.md line 545 (20 Nov, DESIGN-ADDENDUM A22) sets about ten game minutes, as 2.18, 1.2.5 and vehicles.json have it. N07 (NEW-STORIES.md line 163) and CS-29's one-line list (BLUEPRINT-01 line 521) say 10 to 15. Recommendation: correct both to "about ten game minutes" under his decision.
 3. S15 step 3 "lets a van between" (ONE-SHOT-PROMPT.md line 303): in stage 2 the only scheduled van is the delivery van, 07:40 to 09:15 (the Widow's van moves only by her routine, and traffic stays hatches). Recommendation: S15's tail fare is set inside the van's round on its north road leg; otherwise the line reads "a car".
 4. STAGES.csv row 4.6.2 says S14 proves "goods off a van", but S14 (ONE-SHOT line 283; the S3 draft line 123) has no van step. Recommendation: add a step to S14, a box lifted from the delivery van's open back at its Quay Street stop (07:40), carried to Rita's; or move 4.6.2's proof to S19.
-5. Whether the van broken down across the lane (happenings.json breakdown.01) is the delivery van of the roster or a stranger's van. Recommendation: a stranger's van, so the delivery round is never broken by a happening.
+5. Whether the van broken down across the lane is the delivery van of the roster or a stranger's van. breakdown.01 (happenings.json line 352) is at mickeys_yard, 08:00 to 10:00, with "a van driver", and overlaps the delivery round (07:40 to 09:15). Recommendation: a stranger's van, so the delivery round is never broken by a happening.
+6. The story's own vehicles (Danny's van, the watchman's small grey van, the hearse): add them to vehicles.json or leave them to their cards. Recommendation: rows beside the Widow's van as story vehicles, taken and seen by the same rules, on the map only when their cards or owners' routines put them there.
+7. The patrol car on a call in stage 2 (rule 5): C5-06 stages it in stage 3, N08 needs it in stage 2. Recommendation: bring the call (drive to a point with lamp and siren) into stage 2 for N08; leave the rest of 2.6.6 at stage 3.
+8. Two tone calls in rule 8: whether driving off in an ambulance with a patient aboard is holding a person (G17), and whether the fire engine can be taken. Recommendation: the patient is held (G17), so it reads as grave as it is; the fire engine is taken by the same rule, since the follow-up reads every vehicle the map holds.
+9. Which lorry the cast's lorry driver drives (CAST.md line 499). Recommendation: the dock gate lorry, whose stops meet the pen at the gate; the fish and cold-store drivers stay crowd.
 
 ## For him
 
-1. The patrol car's look: vehicles.json's "broad blue band" against the asset plan's sourced jam-sandwich stripe. It is a look call, his by the art gate (RULINGS 21 Sep and 1 Oct, the look). Recommendation: the stripe, as the sourced 1990 livery.
+1. The patrol car's look, a look call by the art gate (RULINGS 21 Sep and 1 Oct). Three sources: vehicles.json's white with a broad blue band; BLUEPRINT-04 4.5.2's prior-research line and PRIOR-RESEARCH-INDEX.md line 365, "a white stripe"; the asset plan (2-VEHICLES.md line 105), white with a fluorescent amber or red side stripe sometimes edged in blue, read at source there, which puts the POLICE roof box on small hatchback pandas and light bars on saloons. The Hook's patrol car is a saloon (harwick_thorne). Recommendation: the asset plan's stripe with a light bar, as the sourced 1990 livery for a saloon.
+
+## The fresh review
+
+A fresh helper reviewed this draft against its sources on 10 December 2026: ten must-fix and five should-fix points, all applied. The patrol car's fallback is the beat on foot unless patrol_panda_two loses its War-only flag; the stage clash over a patrol car on a call is flagged; the ambulance time is his decision, with N07 and CS-29 to correct; the patrol car keeps its data livery until he rules on three disagreeing sources; the owed marks follow the asset plan's list; the cast's lorry and milk-float drivers are roles; the roster covers the build stories only, with the story vehicles a choice; the speed line is sourced to 1.5.4 and 2.6.7; the fire engine and the patient are tone choices; standards were added for the fallbacks, handling, the dock truck and the crew; the strike row, the armed car, G12, G18, source lines and the breakdown overlap were added.
 
 ## Sources read
 
 - BLUEPRINT-11-conflicts-and-gaps.md line 647.
 - BLUEPRINT-04-place.md 4.5.1 (lines 257 to 269, the C5-06 line 261, road manners 269), 4.5.2 (271), 4.6.1 (284), 4.6.2 (292 to 298), 4.2.3 (109 onward: the pen, the hands of smuggling).
-- BLUEPRINT-01-hands.md 1.1.5 follow-up (line 60), 1.2.5 (159), 1.2.10 (213 to 222), GV-01 and GV7 (232 to 242), 1.5.1 to 1.5.4 (826 to 870), CS-12 (771).
-- BLUEPRINT-02-town.md 2.6.7 (537 to 548), 2.18 (1679 onward), WI-P11.
+- BLUEPRINT-01-hands.md 1.1.5 follow-up (line 60), 1.2.5 (159), 1.2.10 (213 to 222), GV-01 and GV7 (232 to 242), 1.5.1 to 1.5.4 (831 to 870; 1.5.4's line 861), CS-29's list (521), 1.2.5's follow-up (167), CS-12 (771).
+- BLUEPRINT-02-town.md 2.6.7 (537 to 548; line 539), 2.6.6 (528), 2.18 (1679 onward), WI-P11.
+- BLUEPRINT-12-general-rules.md G18 (line 266).
+- DECISIONS.md line 545 (20 Nov, the ambulance).
+- story/paper/CAST.md lines 26, 385, 489 and 499; CAST-CHANGES.md line 33 (A4).
+- PRIOR-RESEARCH-INDEX.md line 365.
 - BLUEPRINT-12-general-rules.md G13 (164 onward); FOUNDATION.md A.1, A.3, B.6.
 - questions/MEASURE-FOLLOWUP-2026-12.md line 28 (item 10b's settlement of vehicles.json against 1.2.10).
 - canon.md lines 139 to 142 (cars) and 216 (fictional vehicles); RULINGS.md line 11 (25 Nov).
-- data/vehicles.json (open_points, makes, models, special_vehicles, load_spaces, taking_a_car, working_vehicles, traffic); data/police.json (patrol_car, shift_roster); data/happenings.json (breakdown, crate rows).
+- data/vehicles.json (open_points, makes, models, special_vehicles, load_spaces, taking_a_car, working_vehicles, traffic); data/police.json (patrol_car, shift_roster); data/happenings.json (breakdown rows from line 352, crate rows).
 - ONE-SHOT-PROMPT.md S14, S15, S17, S18, S19, S20 (lines 283 to 392); story/STAGE2-MUST-HAPPEN-DRAFT.md S19 and S20 (lines 225 to 262) and section 3; build-plan/NEW-STORIES.md N07, N08 (148 to 191); build-plan/STAGES.csv rows 2.18 and 4.6.2.
-- production/research/asset-plan/2-VEHICLES.md sections 2.2 and 2.4, "Decisions this raises"; period-vehicles-and-props/NOTE.md; research/lane/refmech-2026-11-20/MAFIA-DE.md; research/lane/REFERENCE-MECHANICS-2026-11-20.md; research/traffic/TRAFFIC-COST-2026-11-17.md.
+- production/research/asset-plan/2-VEHICLES.md sections 2.2 and 2.4 (line 105), "Decisions this raises" (line 354); period-vehicles-and-props/NOTE.md; research/lane/refmech-2026-11-20/MAFIA-DE.md; research/lane/REFERENCE-MECHANICS-2026-11-20.md; research/traffic/TRAFFIC-COST-2026-11-17.md.
 - production/research/lane/stage2/ (all five files, for vehicle material: none).
