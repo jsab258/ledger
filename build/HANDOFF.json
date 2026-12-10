@@ -54,7 +54,7 @@
   },
   {
    "oracle": "test/oracles/A1/o2-tick-budget.mjs (regression)",
-   "last_error": "under-reported against the harness clock: the eye-adaptation meter's read (about 26 ms in the software renderer) runs in the step call after the timed logic step; see tests_ran and B-118"
+   "last_error": "under-reported on seed 1990 at the 180-step rate: the eye-adaptation meter's read (about 26 ms in the software renderer) runs in the step call after the timed logic step (B-118, B-119); the 4 ms tail and town misses are this machine's (the start build misses them too)"
   }
  ],
  "open_items": {
@@ -235,7 +235,7 @@
     "result": "FAIL: seed 1990 p999 3.00 ms, under-reported True, town worst 1.0 ms; seed 20261207 p999 4.00 ms, under-reported False, town worst 2.2 ms"
    },
    {
-    "test": "A1-O2 tick budget on the start build 57f40ab2b0b3 (baseline, same machine)",
+    "test": "A1-O2 tick budget on the start build 57f40ab2b0b3 (baseline, this machine, run alongside C5-O1 and O3)",
     "result": "FAIL: seed 1990 p999 4.30 ms, under-reported False, town worst 2.7 ms; seed 20261207 p999 4.30 ms, under-reported False, town worst 0.7 ms"
    },
    {
