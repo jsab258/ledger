@@ -417,7 +417,7 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "oracle flagged",
+   "status": "building",
    "attempts": 1,
    "slices": 1,
    "slices_left": 3,
@@ -436,6 +436,14 @@
     "attempt": 1,
     "builder": "fable",
     "why": "planned; PF 56.0 + one slice 4.1 < 95; reading 56% at 2026-12-10T04:14+01:00 + 0.00 Fable builder hours x f 3.1 (measured, the newest of 3 intervals)"
+   },
+   "flag_ruled": {
+    "at": "2026-12-10T06:46:00+01:00",
+    "by": "hb-20261210-0644-verify",
+    "flag": "B-109",
+    "oracle": "C5-O5",
+    "ruling": "amended: a world face passes on the 1990 letter of 4-SIGNAGE-AND-WEAR.md A2 it stands in for and that letter's fonts; its dated photograph named (1986 to 1992) or owed, an owed one listed as owed art",
+    "commit": "9cbb85149"
    }
   },
   {
@@ -2173,6 +2181,23 @@
     "cache_write": 60162,
     "output": 9913
    }
+  },
+  {
+   "run": "hb-20261210-0644-verify",
+   "role": "verify",
+   "step": "C5",
+   "start": "2026-12-10T06:44:00+01:00",
+   "end": "2026-12-10T06:48:00+01:00",
+   "minutes": 4,
+   "did": "C5 oracle flag B-109 ruled: C5-O5 amended (commit 9cbb85149) to take the research's dated letter row per face, the per-face photograph named or owed as owed art; calibrated on stage-1-wip/C5's five rows (pass) and five planted faults (fail); O5's page half unchanged, not run here. Status building.",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 44,
+    "cache_read": 1579015,
+    "cache_write": 71804,
+    "output": 13196
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2518,6 +2543,12 @@
    "by": "hb-20261209-1545-verify",
    "what": "harness/readonly_guard.py: a frozen-drivers entry naming a file freezes that file alone; build/frozen-drivers.json lists test/drivers/S01/walk.mjs instead of the folder",
    "why": "flag B-085: A5's oracle asks for a new driver in test/drivers/S01/, which A4's folder freeze refused; A4's green verified walk.mjs only"
+  },
+  {
+   "at": "2026-12-10T06:46:00+01:00",
+   "by": "hb-20261210-0644-verify",
+   "what": "test/oracles/C5/o5-period-lettering.mjs and o5-faces-rule.mjs: world_faces rows judged on the research's dated letter row; the per-face photograph named (1986 to 1992) or owed as owed art",
+   "why": "the builder's flag B-109: no record holds a dated photograph per face and no builder may fetch one; 5.12.9 item 12 asks for period faces from dated sources"
   }
  ],
  "in_hand": null,
