@@ -478,11 +478,15 @@ async function boot() {
   // look({ motion: true }) adds the motion blur switch's state (5.12.2 Switches): in the chain or not, the count of
   // frames drawn, and what the last drawn frame did (its shutter share, or a cut)
   hook.look = (o) => {
+    if (o && typeof o === 'object') showSwitched = true;
     const r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
     return o && o.motion ? { ...r, motion: fx.motion ? { on: true, drawn: fx.drawn, ...fx.motion } : { on: false, drawn: fx.drawn } } : r;
   };
   // C6 (5.12.1): the wet read and its look switch (test/oracles/C6/README). Never game state, never saved.
-  hook.wet = (o) => wetSwitch(o, gfx().scene);
+  hook.wet = (o) => {
+    if (o && typeof o === 'object') showSwitched = true;
+    return wetSwitch(o, gfx().scene);
+  };
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.
@@ -1396,6 +1400,11 @@ simStopwatch((which) => lap(SIM_LAP[which]));
 let stepped = false,
   frames = 0;
 let stepsSinceDraw = 0; // logic steps since the last drawn frame: with none, the picture drawn is still the true one
+// C6: a look switch (LEDGER.look or LEDGER.wet with a setting) is shown by the very next frame. On the stepped clock
+// a frame rests for a gap after each drawn one, so a picture taken straight after a switch and one step could still
+// be the frame before the switch: the views and the adaptation switch then read one frame behind (C5-O1's walk, the
+// last hand-off's stale first shot). A switch now lifts the rest for one frame. Presentation only.
+let showSwitched = false;
 function fixedStep() {
   stepsSinceDraw++;
   const t0 = stopwatch();
@@ -1653,7 +1662,7 @@ function loop(now) {
   // On the stepped clock nothing moves in real time, so the picture is drawn at most a few times a second and
   // a gap is always left after a drawn frame: a slow renderer never keeps the door waiting behind every frame.
   // When no step has run since the last drawn frame the same picture is drawn again only after a longer rest.
-  const restFrame = stepped && now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS);
+  const restFrame = stepped && !showSwitched && now - lastDrawEnd < (stepsSinceDraw ? STEPPED_DRAW_GAP_MS : STEPPED_IDLE_DRAW_MS);
   if (window.LEDGER_NORENDER || restFrame) {
     // the picture is off or resting for this frame: the words on screen still run
     if (ph !== 'title') hud(dt);
@@ -1686,6 +1695,7 @@ function loop(now) {
   // On the stepped clock most frames rest, so the time since the last frame says nothing of what a drawn frame
   // costs: the picture's own resolution rule is given the last drawn frame's true cost instead.
   frame(dt, time, stepped && drawCostS > 0 ? drawCostS : undefined);
+  showSwitched = false;
   stepsSinceDraw = 0;
   lastDrew = true;
   lastDrawEnd = performance.now();
