@@ -8,6 +8,7 @@
 // never pass as the game.
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
@@ -66,5 +67,38 @@ const ART = /^(people(_lo)?\.jpg|people\.txt|tx_(road|plaza|wood|plaster|stone)_
 if (fs.existsSync(art)) {
   for (const f of fs.readdirSync(art)) if (ART.test(f)) fs.copyFileSync(path.join(art, f), path.join(out, f));
 } else owed.push('the art (13 picture and rig files) is not in this build: owed, never fetched');
+// The world's lettering faces: the repository's own OFL files under production/fonts, copied beside the page as
+// fonts/ (B-002, B-116). A sparse copy that lacks production/fonts reads the same files from the branch's git
+// objects, so every copy builds the same page; a missing file is owed art, never fetched.
+const FONT_FILES = [
+  ['oswald/Oswald[wght].ttf', 'Oswald.ttf'],
+  ['oswald/OFL.txt', 'OFL-Oswald.txt'],
+  ['alfa-slab-one/AlfaSlabOne-Regular.ttf', 'AlfaSlabOne-Regular.ttf'],
+  ['alfa-slab-one/OFL.txt', 'OFL-AlfaSlabOne.txt'],
+  ['marcellus-sc/MarcellusSC-Regular.ttf', 'MarcellusSC-Regular.ttf'],
+  ['marcellus-sc/OFL.txt', 'OFL-MarcellusSC.txt'],
+  ['fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf', 'Fraunces.ttf'],
+  ['fraunces/OFL.txt', 'OFL-Fraunces.txt'],
+  ['courier-prime/CourierPrime-Regular.ttf', 'CourierPrime-Regular.ttf'],
+  ['courier-prime/CourierPrime-Bold.ttf', 'CourierPrime-Bold.ttf'],
+  ['courier-prime/OFL.txt', 'OFL-CourierPrime.txt'],
+];
+fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
+const fontBytes = (rel) => {
+  const p = path.join(HERE, 'production', 'fonts', rel);
+  if (fs.existsSync(p)) return fs.readFileSync(p);
+  try {
+    return execFileSync('git', ['-C', HERE, 'show', `HEAD:production/fonts/${rel}`], { maxBuffer: 64 << 20, encoding: 'buffer' });
+  } catch (e) {
+    return null;
+  }
+};
+let fontMissing = 0;
+for (const [rel, name] of FONT_FILES) {
+  const b = fontBytes(rel);
+  if (b) fs.writeFileSync(path.join(out, 'fonts', name), b);
+  else fontMissing++;
+}
+if (fontMissing) owed.push(`the lettering faces (${fontMissing} file(s)) are not in this build: owed art, never fetched`);
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
 console.log(`built ${outfile} ${kb(outfile)} build ${id}${haveTown ? '' : ' | NO REAL TOWN (scratch)'}${owed.length ? ' | ' + owed.join('; ') : ''}`);

@@ -172,7 +172,7 @@ B('tearoom', -20, -11, -8, -3.7, {
   sub: 'TEAS · LIGHT LUNCHES',
   fb: '#7b3f2a',
   ff: '#f2e3c4',
-  font: 'script',
+  font: 'serif',
   enter: 'tearoom',
 });
 // North of Chapel Lane, east side
@@ -212,7 +212,7 @@ B('caff', -20, -33, -8, -25, {
   sub: 'CAFE · BREAKFASTS · TEAS',
   fb: '#e6dcc3',
   ff: '#9a1c1c',
-  font: 'script',
+  font: 'serif',
   enter: 'caff',
 });
 B('coin', -20, -39, -8, -33, {

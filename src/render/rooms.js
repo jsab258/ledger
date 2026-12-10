@@ -410,7 +410,7 @@ function room(scene, r) {
       2.0,
       1.0,
       0.7,
-      textTex(['Humber', 'at dusk'], { w: 128, h: 90, bg: '#6a7a8a', fg: '#d8c8a8', font: 'script' }),
+      textTex(['Humber', 'at dusk'], { w: 128, h: 90, bg: '#6a7a8a', fg: '#d8c8a8', font: 'slab' }),
     );
   } else if (k === 'pawn') {
     counter(-0.6, -1.3, 5, 0.7, '#3a3028');

@@ -146,11 +146,9 @@ async function boot() {
         [
           '700 20px Oswald',
           '400 20px "Alfa Slab One"',
-          '900 20px "Playfair Display"',
+          '400 20px "Marcellus SC"',
           '600 20px Fraunces',
-          '400 20px Yesteryear',
           '700 20px "Courier Prime"',
-          '400 16px "Patrick Hand"',
         ].map((f) => document.fonts.load(f)),
       ),
       new Promise((r) => setTimeout(r, 2800)),
