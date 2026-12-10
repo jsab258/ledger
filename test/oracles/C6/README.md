@@ -105,3 +105,34 @@ can see its floor, so they draw faint and under the 0.06 lift; a camera under th
 half is kept as a guard, as at the opening; 5.12.4's own S line ("streak count and share logged by weather") is the better
 reading and is owed to the next verification of C6, by the game's logged count under cover if the build gives one.
 
+
+## O4 amended again, 10 December 2026 (hb-20261210-1951-verify, the builder's flag B-139 of C6 slice 2)
+
+The flag was right in two of its three parts and is refused in the third, checked against 5.12.1's S line ("no wet pixel
+more than 0.3 m inside the mask's edge"), which asks about the floor under the roof, not a level plane.
+
+Accepted, level floor: the bus shelter of Quay Street stands on a pavement that rises about 0.28 m under its 3.3 m roof.
+Points laid on one level plane at the box's lowest height lie under the real ground, and the ray from a camera to such a
+point meets open pavement uphill of it. Mend: each inside point stands on the first solid surface a ray straight down from
+5 cm under the roof meets in LEDGER.scene, the box's own pieces left out; each control point on the first surface under a
+ray from 3 m over the roof; each outside camera 1.0 m over the ground under its eye, the 0.2 m cameras and every look point
+over the box's centre floor. A point no ray finds keeps the plane and is counted (measured.floorMissed); over a quarter
+missed is a miss.
+Accepted, camera in a building: the west camera of shelter_bus_qs (111.1, 34.5) stands inside a built plot (Peart's) and
+read 168 of the 392 wet readings through its walls. Mend: a camera whose eye is inside a built plot of data/map.json (not
+the shelter's own) is not used, and no control point inside one is read.
+Refused, the control streak threshold ("more than 0.2%"): it is the oracle's own check that the rain is drawn and seen on
+the open street, and it is kept. On slice 1's build 8958e36285e4, by the builder's own probe in its level mode, seed 1990,
+the landing shelter's east camera saw streaks in 40 of 1,785 control readings (2.2%; 0.81% and 0.61% over all cameras at
+the 17:42 amendment); on slice 2's final build c172c125df69, the same probe and cameras, 0 of 833, and the amended O4 reads
+0.08% on both seeds (the builder reported 0.16% and 0.21% on build 35a6f7e41004). The rain is drawn in both (wet().streaks
+about 5,900 of 9,000 after 300 steps, share 0.65 against 0.71) but is no longer seen to move between the oracle's frames.
+Slice 2 changed src/clock.js and how a look switch reaches the next drawn frame on the stepped clock (B-140); the drop is
+the build's to find, not the oracle's to lower.
+
+Calibration on build c172c125df69 (stage-1-wip/C6 938857b1c), both seeds: floor points 149, none missed; wet readings over
+the line 0 and 0; control wetness 0.881 (threshold 0.8); inside streaks 0 and 0; control streaks 0.08% and 0.08% (above
+0.2% wanted): red on the rain alone. Cameras 14 a seed, the landing's over-water one and the bus shelter's west one not
+used.
+Planted share 1 under cover (data look.wet_shelter_share 1, build ba05230222b9): failed, 7,032 wet readings over the line
+a seed, floor points all found. The other planted faults were not rerun at this amendment.
