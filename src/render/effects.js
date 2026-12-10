@@ -5,12 +5,12 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
 import { WATER } from '../map.js';
+import { makeLookPass, applyLook, bloomStrength, meterPicture, setLookIndoor } from './look.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -58,7 +58,7 @@ export function initRenderer(cv) {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
   // the harness reads what is drawn through this renderer (harness/reads: attach, view, drawn, doors)
   if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.NoToneMapping; // the tone map is the look's own (5.12.2 step 4)
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
@@ -109,14 +109,10 @@ export function initRenderer(cv) {
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
       fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
-        vec2 p = d.xz / (h + 0.18), u1 = p * 0.07 + vec2(uTime * 0.0016, uTime * 0.0006), u2 = p * 0.19 + vec2(uTime * 0.0042, -uTime * 0.0011);
-        float lo = texture2D(tNoise, u1).r * 0.55 + texture2D(tNoise, u1 * 2.3 + 0.37).g * 0.3 + texture2D(tNoise, u1 * 5.1).b * 0.15;      // the high deck, slow
-        float hi = texture2D(tNoise, u2).g * 0.6 + texture2D(tNoise, u2 * 2.9 + 0.11).r * 0.4;                                             // low scud, quicker
-        float cl = smoothstep(0.3, 0.75, lo), sc = smoothstep(0.5, 0.8, hi) * 0.55;
-        c *= 0.66 + 0.52 * lo; c = mix(c, c * 0.6, sc); c += (cHor - c) * 0.25 * cl * (1.0 - h);
+        // a plain overcast gradient: the deck is the light-weather state, not a drawn cloud (5.12.9's list)
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
-        c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * (0.35 + 0.9 * lo); c += uDusk * vec3(0.5, 0.2, 0.25) * sc * 0.25 * west;
-        c += cGlow * uGlow * pow(1.0 - h, 7.0) * (0.5 + 0.7 * lo);
+        c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.35;
+        c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.5;
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
@@ -278,28 +274,11 @@ export function resize(rebuild) {
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 0.92);
+    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.065, 0.55, 0.92);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
-    composer.addPass(new OutputPass());
-    grade = new ShaderPass({
-      uniforms: {
-        tDiffuse: { value: null },
-        uTime: { value: 0 },
-        uHurt: { value: 0 },
-        uFade: { value: 1 },
-        uNight: { value: 0 },
-        uLight: { value: 1 },
-      },
-      vertexShader:
-        'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; varying vec2 vUv;
-        void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; float l = dot(c, vec3(0.299, 0.587, 0.114));
-          c = mix(vec3(l), c, 0.88); c *= mix(vec3(0.965, 1.0, 1.05), vec3(1.07, 0.99, 0.88), uNight); c += vec3(-0.010, 0.004, 0.016) * (1.0 - l); c += vec3(0.028, 0.010, -0.02) * smoothstep(0.45, 1.0, l);
-          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12)); float vig = smoothstep(mix(0.70, 1.04, uLight), mix(0.13, 0.34, uLight), vd); c *= mix(mix(0.20, 0.74, uLight) - 0.07 * uNight, 1.0, vig);
-          float g = fract(sin(dot(vUv * vec2(1920.0, 1080.0) + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453); c += (g - 0.5) * 0.04;
-          c = mix(c, vec3(0.22, 0.0, 0.0), uHurt * (1.0 - vig) * 0.85); gl_FragColor = vec4(c * uFade, 1.0); }`,
-    });
+    // the grade and the tone map, from data: the renderer's own tone mapping is off
+    grade = new ShaderPass(makeLookPass());
     composer.addPass(grade);
     if (reflRT) reflRT.dispose();
     reflRT = fx.Q.refl
@@ -318,6 +297,7 @@ export function resize(rebuild) {
 }
 export function setInside(room) {
   fx.inside = !!room;
+  setLookIndoor(!!room);
   U.uInside.value = room ? 1 : 0;
   if (room) {
     roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
@@ -448,7 +428,6 @@ export function frame(dt, t, cost) {
   fill.position.copy(camera.position);
   fill.position.y += 1.5;
   stepExtras(dt, t, n, w, h, hor, scene.fog.color, camera, ins);
-  renderer.toneMappingExposure = ins ? 1.05 : lerp(0.92, 1.08, n);
   sky.position.copy(camera.position);
   sky.visible = !ins;
   water.visible = !ins;
@@ -520,15 +499,14 @@ export function frame(dt, t, cost) {
   }
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
-    bloom.strength = ins ? 0.22 : 0.3 + n * 0.22 + w.mist * 0.12;
+    bloom.strength = bloomStrength() * (ins ? 0.55 : 1) * (1 + w.mist * 0.3);
   }
-  grade.uniforms.uTime.value = t;
+  applyLook(grade, t, fx.light); // the state, the pin, the grade, the eye (look.js)
   grade.uniforms.uHurt.value = fx.hurt;
   grade.uniforms.uFade.value = fx.fade;
-  grade.uniforms.uNight.value = n;
-  grade.uniforms.uLight.value = fx.light;
   renderReflection();
   composer.render(dt);
+  meterPicture(renderer.domElement); // what the eye reads: the drawn frame, 7 by 5, for the steps that follow
   // hold the frame rate by trading resolution
   const spent = cost === undefined ? dt : cost;
   acc += spent;

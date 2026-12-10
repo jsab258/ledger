@@ -1,260 +1,160 @@
 {
  "kind": "slice",
- "step": "A6",
- "attempt": 2,
- "slice": 2,
- "run": "hb-20261209-2150-build",
- "model": "Claude Fable 5.2",
- "written": "2026-12-09T22:45+01:00",
- "status": "ready to verify",
+ "step": "C5",
+ "attempt": 1,
+ "slice": 1,
+ "run": "c5cmp-20261210-1144-flash",
+ "model": "DeepSeek V4.1 Flash",
+ "written": "2026-12-10T12:50+01:00",
+ "status": "paused",
  "what_changed": [
-  "AX-04 is built. src/audio.js now has four buses under the master (voices, effects, the street, music), each with a dry way out and its own share of the one reverb, both set by that bus's slider and by nothing else; the first slider sets the master. Voices have a way of their own (they shared the world's bus with doors and blows); the radio is on the music bus, the cab's engine on effects, the far horn and gulls on the street (B-098).",
-  "The three sound switches: mono folds the master to one channel played in both ears; voices clear lifts the voices bus by 6 dB (data/tune.json audio.voices_clear_lift_db); soften loud noises makes any named sound louder than a slammed door at the door's loudness, every part by the same share, and changes nothing the town hears (B-099).",
-  "The Settings page's Sound part has the five sliders (0 to 100, five a press) and the three switches, with their words, ends and defaults from data/ui-text.json accessibility.options through src/ax_options.js: 100, 100, 100, 100 and music 70. The old single volume and music level are gone; a stored one is carried over once.",
-  "Level meters on every bus, on the master and on the difference between the two ears, made only when asked for, read through the test hook's sound() (AX-04's test: meters at 0 and 100).",
-  "AX-09 is built. src/narrate.js: a read-menus-aloud switch, off by default, offered on the first title (last in the key order, drawn in the lower right corner; No in hand; the answer stored). With it on, the item in hand and its value, a new page's heading and question, a changed value, and the Ledger's part, page and line in hand are spoken through the browser's speech voice; each speech asked for is kept in a log the test hook reads (spoken()). A second switch reads the prompts in play (B-100).",
-  "TP-06.5 and R23 have code homes: the save writer checks each save against the 200,000 character budget row and keeps a fault when over; the converter file names R23 (B-101).",
-  "AX-07 standard 3 has a builder's check: 100 saves, each cut at a seeded point as a killed browser cuts (a key whole or unchanged), the page loaded afresh, Continue taken; the week that loads must be one of the last two good states (test/builder/a6_cut_100_check.mjs, B-102).",
-  "A limit found and written down, not mended: under a harsher cut than a browser gives (a key left half written), two saves running with the autosave write cut and then the newest week's key half written would bring back the third newest state. B-102 names the mend (the save order).",
-  "Every Builds row of the step now has a file that opens with its id: 6.4 7.8 AX-04 AX-06 AX-07 AX-09 8.11.3 D35 TP-04 TP-06.5 R18 R23."
+  "The look chain is built in src/render/look.js and src/render/effects.js. The exposure pin comes from data/light-weather.json elevation_keys.curves.exposure_pin, keyed by the sun's centre elevation (NOAA, Hull, BST then GMT) and interpolated in log space; eye adaptation advances with the game's logic step (never the frame's), a 7 by 5 centre-weighted log average of the last drawn frame at key 0.12, power 0.85, time constant 1.5 s, clamped outdoors 0.6 to 1.0 and indoors 0.6 to 2.0.",
+  "The colour grade reads colour_grade.by_state (white balance, contrast, saturation, lift, gamma, gain) and by_weather's multipliers; the tone map is a fixed ACES (Hill fit, input x 1.3) and AgX blend at 0.25 AgX; three.js's own tone mapping is off. Bloom runs before exposure in high range; the tone curve is the file's points as a 256-step table; vignette, chromatic aberration and grain use the note's values mapped from the file's, as 5.12.2 says.",
+  "window.LEDGER.look() returns the state (state, indoor, adaptation, pin, sunElevationDeg, the six grade fields, toneMap.agx, rendererToneMapping 'none'); look({ adaptation: false | true }) is the look switch, never saved. O2 passes on both seeds.",
+  "The sky shader's two noise-driven cloud layers are removed (5.12.9's list, O7); the sky is a plain overcast gradient with its dusk glow. The design notes' wording no longer says cloud decks.",
+  "World lettering: the six faces the town draws (Oswald, Alfa Slab One, Playfair Display, Fraunces, Yesteryear, Courier Prime) are listed in data/letters-and-print.json world_faces with the 1990 letter each stands in for and their dated photographs owed. Fredoka and Yellowtail, not among the research's fonts for any letter, are replaced by Fraunces and Yesteryear. The font files themselves are owed art; the page cannot load them yet, so O5's page half waits."
  ],
  "files_touched": [
-  "src/audio.js",
-  "src/ax_options.js",
-  "src/narrate.js",
-  "src/ui.js",
+  "src/render/look.js",
+  "src/render/effects.js",
+  "src/render/core.js",
+  "src/render/extras.js",
+  "src/render/maptown.js",
   "src/main.js",
   "src/hook.js",
-  "src/state.js",
-  "src/saving.js",
-  "src/save_convert.js",
-  "src/index.html",
+  "src/design_notes.js",
+  "src/design_notes_text.js",
   "data/tune.json",
-  "test/builder/a6_sound_and_reading_check.mjs",
-  "test/builder/a6_cut_100_check.mjs",
+  "data/letters-and-print.json",
   "build/DECISIONS.md",
-  "build/PROGRESS.md",
   "build/HANDOFF.json"
  ],
- "failing_oracles": [],
+ "failing_oracles": [
+  {
+   "oracle": "C5-O5",
+   "last_error": "Page half waits on the owed font files (owed art, never fetched): no face is loaded by the page, so a system fallback draws the lettering. The data half passes: six world_faces rows, each naming its 1990 letter, its licence and its photograph owed."
+  }
+ ],
  "open_items": {
   "not_designed": [
-   "A player who cannot see the title will not find the read-aloud offer: nothing is spoken until the switch is on, and a browser refuses speech before the first key press. How the offer reaches a blind player on the first menu is not designed.",
-   "AX-09's follow-up (item 10b) is not built here: letters, the paper, the fare book, signs and name plates read close are not read aloud (the part gives S06), nor the paper map's names (stage 2). The talk screen's suggested lines and replies are not read aloud either.",
-   "A player will want to set the speech's speed, voice and loudness; none is designed, and the five sliders do not move the system's speech voice (it is not in the page's sound).",
-   "A player moving a slider hears nothing until a sound next plays on that bus: a short test sound for each slider is not designed.",
-   "A player will expect the radio to have a volume apart from the score, and a softening level of his own choosing: neither is designed.",
-   "The save and load screens still cannot be driven through the door: the paper panel is not marked data-door, so screen() does not report its words, and there is no play driver in test/drivers/A6. The builder's checks read the page instead. Marking the panel needs a regression run over every oracle that reads panels.",
-   "An earlier game's autosaves: a new game's third autosave takes the last of them (B-095). A rule on how many games' autosaves to keep is not designed. A player will also want to name a slot, see more than eight, or sort them.",
-   "The Ledger still runs the page's timers and the camera's idle count while it is open (B-092 holds only the paper pages); nothing is saved from inside the Ledger.",
-   "TP-06.5: the save's size is now checked at every save, but not soaked to week 7, and the memory half of the budget is not built (S06's soak). With eleven saves kept a browser holds about 0.8 million characters on day one."
+   "The bright spell's low sun, its colour and the shaded street's 0.8 floor are C6's; nothing here draws a bright spell.",
+   "Night pools, the near-black share and the 5 m disc are C7's; night now follows the pin curve (0.4) and may read too dark until C7 tunes the lamps against it.",
+   "A player will want the look's own switches (depth of field and motion blur, AX-03) in Settings; neither is offered.",
+   "Nothing tells a player the screen's brightness has changed with the hour or on entering a shop; the adaptation is silent by design, but a first-time player may think the picture faulted."
   ],
   "cannots": [
    {
-    "what": "The speech cannot be heard or measured here: the test browser takes every speech call but has no voice to listen to, and the harness's mix() does not hear the system's speech voice.",
-    "workaround_tried": "Every speech asked for is kept in a log with its words and whether the browser took it; the menu walk is judged on the log (B-100)."
+    "what": "The composer's high-range target cannot be read cheaply after the last pass, so the eye's 7 by 5 grid is read from the drawn canvas by drawImage into a 7 by 5 2D canvas (B-112).",
+    "workaround_tried": "The scaled canvas read was chosen over an extra scene render at 7 by 5; it is the display picture, which is what the S line measures."
    },
    {
-    "what": "A browser cannot be killed inside one write to its storage.",
-    "workaround_tried": "An init script stands in for the power cut: it stops the chosen write and lets nothing be written after it, then the page is loaded afresh and Continue taken (test/builder/a6_cut_100_check.mjs, B-101, B-102)."
-   },
-   {
-    "what": "The save order cannot hold AX-07's rule under every chain of half-written keys: the two newest states can stand only in the newest week's key, which is written over in place. A browser's storage does not leave a key half written, so this is beyond the standard's killed process.",
-    "workaround_tried": "Tried: the harsher --half model, 75 saves, one of which fell back to the good state before the last (allowed). Not tried, for want of time to re-prove the save path: the autosave first into the unreadable or oldest place chosen by reading the places, the index next, the newest week's key last, Continue by the newest readable stamp (B-102)."
-   },
-   {
-    "what": "No gunshot exists in the build to soften (no gun in the town, decisions 52 to 57).",
-    "workaround_tried": "The rule is general (any sound louder than a slammed door) and is checked on the game's own thud against its door (B-099)."
-   },
-   {
-    "what": "An autosave cannot carry a picture without drawing a frame inside a logic step (carried).",
-    "workaround_tried": "Only the player's own slots carry one (B-094)."
-   },
-   {
-    "what": "A continued week does not say the first-save line: nothing saved marks that it was ever said (carried, B-089).",
-    "workaround_tried": "The line is said at a new game's first save only, the path A6-O3 tests."
+    "what": "No font files may be fetched or committed (build rules; B-002, B-113), so the page loads no face and the system fallbacks stand in.",
+    "workaround_tried": "The six allowlisted families are named in FONTS and world_faces, so the files slot in when they arrive; O5's data half passes now."
    }
   ],
   "number_sources": [
    {
-    "row": "data/tune.json audio.voices_clear_lift_db 6 dB",
-    "source": "AX-04's standard (voices clear lifts voices over the street by 6 dB)"
+    "row": "data/tune.json look.pin_scale 0.23",
+    "source": "builder's first value: the pin as the scene's exposure, matched to the prototype's day (B-110)"
    },
    {
-    "row": "data/tune.json audio.slider_step 5",
-    "source": "builder's first value (AX-04 gives 0 to 100 only)"
+    "row": "look.adapt_key 0.12, adapt_power 0.85, adapt_tau_s 1.5, adapt_out_min 0.6, adapt_out_max 1.0, adapt_in_min 0.6, adapt_in_max 2.0",
+    "source": "5.12.2 step 2 (the note's values, chosen 13c)"
    },
    {
-    "row": "data/tune.json code.narrate.log_keeps 500",
-    "source": "builder's first value (AX-09: the menu walk's log)"
+    "row": "look.agx_share 0.25, aces_input_gain 1.3, bloom_day_mix 0.065",
+    "source": "5.12.2 steps 1 and 4 (note values)"
    },
    {
-    "row": "the sliders' ends 0 to 100 and defaults 100, 100, 100, 100, 70",
-    "source": "data/ui-text.json accessibility.options ax.vol_* (AX-04; the defaults are marked chosen there)"
+    "row": "look.ca 0.0013, grain_day 0.02",
+    "source": "5.12.2 steps 7 and 8 (the note's values, colour_grade's 0.04 and 0.18 mapped to them, chosen 13c)"
    },
    {
-    "row": "the slammed door's loudness, 0.35",
-    "source": "src/audio.js LOUD.door as the prototype set it (a presentation file; no new number written)"
+    "row": "look.vignette_light_term 0.25, vignette_clamp 0.7, meter_grid_w 7, meter_grid_h 5",
+    "source": "light-weather.json colour_grade vignette; 5.12.2 step 2"
    },
    {
-    "row": "data/tune.json tech.save_chars_max_week7 200,000",
-    "source": "8.11.3 (the row stood unread; the save writer now reads it)"
-   },
-   {
-    "row": "data/tune.json tech.deed_save_gap_real_s 8, tech.short_opening_real_s 5, tech.save_picture_width_px 192, tech.save_picture_quality 0.6",
-    "source": "builder's first values (carried from slice 1 of this attempt)"
+    "row": "the pin, the grade, bloom, grain, the tone curve",
+    "source": "data/light-weather.json elevation_keys.curves.exposure_pin and colour_grade"
    }
   ],
   "proxies": [
-   "Reading aloud was judged on the log of speech events, not on speech heard.",
-   "The bus meters were read with a steady tone the check puts on each bus through the test hook, not with the game's own sounds alone (those vary); soften loud noises was checked on the game's own thud and door.",
-   "The power cut is an init script cutting the storage write, not a killed process.",
-   "The Settings page, the title with the offer and the offer's question were looked at as pictures in the test browser (not committed); no other screen was looked at.",
-   "The save screens were checked by reading the page's focus, words and storage, not through the door's screen() (carried)."
+   "The eye's average is read from the page's drawn canvas (the display picture), not from the high-range target.",
+   "O2 checks look()'s reported data; the grade's look on screen is O6's judge half, not yet judged.",
+   "The picture's brightness against the head was not measured this slice: look.pin_scale is a chosen first value, not a measured match."
   ],
   "player_moments": [
-   "With reading aloud on, each move cuts the last line off for the next, and the Settings page is one column of some thirty rows with no jump between headings: a chore by ear.",
-   "The offer sits in the title's lower right corner and last in the key order: one press Up from nothing in hand reaches it, but a player may not notice it.",
-   "At the defaults the radio is about 3 dB quieter than before and the whole about 2 dB louder (B-098).",
-   "On the Save game page the focus opens on Back, below eight slots (carried).",
-   "A save's place reads as the street plate writes it, in capitals, beside words in ordinary case (carried)."
+   "At the pin's night value (0.4 x 0.23) the night picture may be much darker than before; C7 owns the night and should re-tune it there.",
+   "The day street now reads darker than the head (the eye sits at the outdoor clamp), which is the ruled one stop darker; a player coming from the old build sees it at once."
   ]
  },
  "owed_art": [
   {
-   "what": "Photographed brick (Flemish bond), slate, sett, flagstone and timber for the building kit",
-   "why": "5.3.1: photographs win on shape and material. The ready-made start holds only the prototype's five ground and wall pictures, so the kit's surfaces are drawn in code by the game's own texture makers (carried from A4a)."
+   "what": "The six world faces' font files (Oswald, Alfa Slab One, Playfair Display, Fraunces, Yesteryear, Courier Prime) as local files in the game's folder, with their OFL licence text",
+   "why": "O5's page half: every face drawn on a texture canvas must be loaded by the page from the game's own folder; no font file is in the repository or the ready-made start and none may be fetched (B-002, B-113)."
   },
   {
-   "what": "The Hook sheet's measured colours for brick, stone and paint",
-   "why": "5.3.1 and R7: measured values and the Hook sheet win on colour. The sheet is not in this copy; colours are first values in the drawing code (carried from A4a)."
+   "what": "A dated photograph (1986 to 1992) for each of the six world_faces rows",
+   "why": "5.12.9 item 12 and 4-SIGNAGE-AND-WEAR.md A2; O5's faces rule takes photo_owed as owed art, not a pass."
   },
   {
-   "what": "Marcellus SC for the street name plates",
-   "why": "map.json name_plates ask for it (4.1.3, his ruling of 30 Sep); the page loads no such face, so the plates use its serif (carried from A4a)."
-  },
-  {
-   "what": "The ferry and its gangway at the map's landing",
-   "why": "S01 opens with the boat docking and Frank on the gangway; the drawing has no boat at the map's landing yet (carried from A4a)."
-  },
-  {
-   "what": "Sheila's face and talking mouth for the browser's light form",
-   "why": "5.2.4 and 5.2.9: her face must not be broken when she talks; the browser draws the low-poly figure and shows the subtitle, and the voice-driven face is the Unreal form. No face art is in this copy, and none may be fetched (carried from A5)."
+   "what": "The Hook sheet's measured colours for the grade",
+   "why": "5.10 and 5.4.3: the grey-day view is judged beside the Hook sheet, which is not in this copy (carried from A4a)."
   }
  ],
  "decision_lines": [
-  "B-098",
-  "B-099",
-  "B-100",
-  "B-101",
-  "B-102"
+  "B-110",
+  "B-111",
+  "B-112",
+  "B-113"
  ],
- "minutes": 56,
- "faults": [],
- "next_action": "Verifier (Opus): verify A6 attempt 2 on stage-1-wip/A6, final build 57f40ab2b0b3. The two rows attempt 1 still lacked are built (AX-04 in src/audio.js and src/ax_options.js; AX-09 in src/narrate.js), and every one of the twelve Builds rows has a file that opens with its id. A6-O1 to O5 pass under routes P and R and by pick on both seeds with the same records each time; O2 under route R on seed 20261207 passed seven times with three or four browsers at once. Audit decision lines B-098 to B-102 with B-090 to B-097. One limit is written down and not mended (B-102): under a cut harsher than a browser gives (a key left half written) a chain of three cut saves could bring back the third newest state; by the standard's own killed process 100 of 100 cut saves loaded the save just made or the last good one. If that limit must be closed, the next builder slice changes the save order as B-102 names and reruns every A6 oracle. Still open and not needed for the finish line: the paper panel's door mark and a save and load play driver in test/drivers/A6.",
  "working_note": {
   "built": [
-   "Attempt 2 slice 2, final build 57f40ab2b0b3. AX-04: src/audio.js BUS (voices, effects, street, music: out and wet), WET (a dry way in to its bus's wet), applySoundOptions() (sliders, voices clear, mono; exact, at once), softenFor() and softK around sfxParts(), soundDesk() (meters, gains, ins, wets, make). Voices go in by voiceIn, the radio by radioBus.",
-   "src/ax_options.js: the rows (VOLUMES, SOUND_SWITCHES, READ_SWITCHES), axRow, axDefaults, volumeShare, narrationOffer, ON_OFF, all from data/ui-text.json. src/ui.js initUI sets the defaults and carries an old vol and music over; settingsHTML has the Sound and Reading aloud parts.",
-   "AX-09: src/narrate.js speak(), SPOKEN, initNarration() (focusin, input, change), narrateLedger(), narratePrompts(). src/main.js: hooks readoffer and readanswer, the offer item in showTitle() (class offer, src/index.html), narrateLedger in drawLedger, onSetting applies sound at once.",
-   "src/hook.js: LEDGER.sound() and LEDGER.spoken(). src/saving.js: the size budget check in saveNow (TP-06.5). src/save_convert.js names R23.",
-   "Decision lines B-098 to B-102. Three data rows: audio.voices_clear_lift_db, audio.slider_step, code.narrate.log_keeps (data/tune.json is 503,574 bytes of 512,000)."
+   "src/render/look.js: sun elevation (NOAA), the state by elevation and hour, the pin curve, the grade by state, eye adaptation on the step clock with a 7 by 5 log-average meter of the drawn canvas, the look() read and switch, and the grade/tone-map shader.",
+   "src/render/effects.js: renderer tone mapping off; OutputPass and the old grade replaced by the look pass; bloom before exposure; the meter after each drawn frame; setInside tells the look (indoor).",
+   "src/main.js calls lookStep(STEP_SECONDS) in fixedStep; src/hook.js exposes LEDGER.look.",
+   "data/tune.json: 17 look rows. data/letters-and-print.json: six world_faces rows. B-110 to B-113 in build/DECISIONS.md."
   ],
   "next": [
-   "Hand to the verifier. If it fails on anything, the likely places: the title's ninth item (the offer; A1-O11 and A4-O1 hold the first item), a sound's level in mix() now that voices have a bus of their own, or a home judged too thin (TP-06.5's memory half is S06's soak).",
-   "If the verifier wants AX-07 held under half-written keys too: change src/saving.js saveNow, rotate and local as B-102 names (autosave first into the unreadable or oldest place, index, newest key last, Continue by newest readable stamp), then rerun every A6 oracle and test/builder/a6_cut_100_check.mjs --half.",
-   "Still open, not needed for the step's finish line: mark the paper panel for the door (data-door panel and title), rerun every oracle that reads panels, then write test/drivers/A6 save and load drivers.",
-   "AX-09's follow-up 10b (printed things read close) belongs with S06."
+   "Run O1 and O3 to the end (both were still running at the wrap; their processes were started and their output files are in the scratchpad), then O4 and O6's machine half.",
+   "O5's page half needs the owed font files; when they arrive, add @font-face rules in src/index.html pointing at the game's folder, copy them in build.mjs, ship the OFL text, and rerun O5.",
+   "If the day picture reads too bright or too dark against the head, tune look.pin_scale and record it; the value is a builder's first value.",
+   "Night is likely too dark under the pin curve; C7 owns it, but a quick lamp-gain check at C6 would help."
   ],
   "files": [
-   "src/audio.js: the buses, applySoundOptions, softening, soundDesk",
-   "src/ax_options.js: every AX-04 and AX-09 row read from data/ui-text.json",
-   "src/narrate.js: speech, the log, the Ledger and prompts",
-   "src/ui.js: defaults at start, the Settings rows, the offer's class on a title item",
-   "src/main.js: the offer and its answer, sound applied on a change, the Ledger's narration",
-   "src/saving.js and src/save_convert.js: TP-06.5's check and R23's home",
-   "src/index.html: the offer's place on the title",
-   "test/builder/a6_sound_and_reading_check.mjs: 25 checks of AX-04 and AX-09",
-   "test/builder/a6_cut_100_check.mjs: AX-07 standard 3 (--half for the harsher cut)",
-   "build/DECISIONS.md: B-098 to B-102"
+   "src/render/look.js: the whole look chain and the look() read",
+   "src/render/effects.js: the pass order, bloom before exposure, the meter",
+   "src/main.js: lookStep in fixedStep",
+   "src/hook.js: LEDGER.look",
+   "data/light-weather.json: the pin, the grade, bloom, grain, the tone curve (read only)",
+   "data/tune.json: the note's adaptation and mapping values (group look)",
+   "data/letters-and-print.json: world_faces, six rows",
+   "src/render/core.js: FONTS, the six allowlisted families"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/A6/run.mjs DIST --route P (final build 57f40ab2b0b3, both seeds, three or four browsers at once)",
-    "result": "pass (A6-O1, A6-O2, A6-O3, A6-O4, A6-O5), exit 0 at 22:18:40. seed 1990 route P: 245,709 unbroken, 245,709 continued; seed 20261207 route P: 245,742 unbroken, 245,742 continued"
+    "test": "node test/oracles/C5/o2-pin-and-grade-from-data.mjs DIST",
+    "result": "pass on both seeds: state day, elevation 18.455 then 17.392 degrees, pin 4.0 against the curve's 4.0, every grade field equal, AgX 0.25, renderer tone mapping none."
    },
    {
-    "test": "node test/oracles/A6/run.mjs DIST --route R (final build 57f40ab2b0b3, both seeds, three or four browsers at once)",
-    "result": "pass (A6-O1, A6-O2, A6-O3, A6-O4, A6-O5), exit 0 at 22:18:47. seed 1990 route R: 245,665 unbroken, 245,665 continued; seed 20261207 route R: 245,696 unbroken, 245,696 continued"
+    "test": "node test/oracles/C5/o7-nothing-unruled.mjs DIST",
+    "result": "pass: 185 files scanned, nothing on 5.12.9's list."
    },
    {
-    "test": "node test/oracles/A6/run.mjs DIST --route pick (final build 57f40ab2b0b3, both seeds, three or four browsers at once)",
-    "result": "pass (A6-O1, A6-O2, A6-O3, A6-O4, A6-O5), exit 0 at 22:29:28. seed 1990 route P: 245,709 unbroken, 245,709 continued; seed 20261207 route R: 245,696 unbroken, 245,696 continued"
+    "test": "node test/oracles/C5/o1-adaptation-never-brightens.mjs DIST",
+    "result": "running at the wrap (started 12:29); result in the next slice's first read."
    },
    {
-    "test": "node test/oracles/A6/run.mjs DIST --only O2, with --route pick twice and --route R up to three times, beside the other runs",
-    "result": "5 of 5 finished runs pass; seed 20261207 under route R: 5 more passes, the same record every time (245,696). With the whole runs that is 7 passes of O2 under R on that seed."
+    "test": "node test/oracles/C5/o3-street-to-shop-settles.mjs DIST",
+    "result": "running at the wrap (started 12:37); result in the next slice's first read."
    },
    {
-    "test": "node test/builder/a6_sound_and_reading_check.mjs DIST",
-    "result": "pass, 25 of 25: each slider at 0 silences its own meter, the other three within 0.02 dB; the first at 50 is 6.2 dB down; mono: the ears' difference silent; voices clear +6.0 dB; a thud softened 3.1 dB to the door's level; 97 focused items each with a speech event; the Ledger's moves said."
-   },
-   {
-    "test": "node test/builder/a6_saves_check.mjs DIST; node test/builder/a6_cut_write_check.mjs DIST",
-    "result": "pass, 19 of 19 and pass, 4 of 4: the save screens, the rotation, one press at Quit, the short opening; a cut newest key falls back to the newest whole autosave."
-   },
-   {
-    "test": "node test/builder/a6_continue_probe.mjs DIST --seed 20261207 --route R --runs U,C",
-    "result": "pass: the walk is 8,910 steps on both sides; the stored save equals the week at control after Continue; 600 steps on, the continued week equals the unbroken one in every saved field."
-   },
-   {
-    "test": "node test/builder/a6_cut_100_check.mjs DIST --saves 50, seeds 1990 and 20261207 (AX-07 standard 3 by the browser's model: a key whole or unchanged; three browsers at once)",
-    "result": "pass: 100 of 100 saves done, 72 cut between two writes, 0 failed; Continue offered every time; loaded the save just made 72 times, the last good one 28 times, the one before 0 times."
-   },
-   {
-    "test": "node test/builder/a6_cut_100_check.mjs DIST --saves 40 --seed 7 --half (harsher than a browser gives: the cut key left half written)",
-    "result": "pass: 40 of 40 saves, 0 failed, 1 loaded the good state before the last. The slice's first harsh run: 75 saves, 74 loaded the save just made or the last good one, the 75th the one before (allowed); a three-cut chain is not held (B-102)."
-   },
-   {
-    "test": "node test/oracles/A4/run.mjs DIST",
-    "result": "pass: A4-O1, A4-O2, A4-O3, A4-O4"
-   },
-   {
-    "test": "node test/oracles/A4/run.mjs DIST --route pick --only O2,O4",
-    "result": "pass: A4-O2, A4-O4"
-   },
-   {
-    "test": "node test/oracles/A5/run.mjs DIST",
-    "result": "pass: A5-O1, A5-O2, A5-O3, A5-O4"
-   },
-   {
-    "test": "node test/oracles/A1/run.mjs DIST --only O1,O4,O6,O9,O11,O7,O8,O10",
-    "result": "pass: A1-O1, A1-O8, A1-O4, A1-O6, A1-O7, A1-O9, A1-O10, A1-O11"
-   },
-   {
-    "test": "node test/oracles/A1/run.mjs DIST --only O2 (the tick budget, other browsers running beside)",
-    "result": "pass: A1-O2"
-   },
-   {
-    "test": "node test/oracles/A1/run.mjs DIST --only O3 (the week twice)",
-    "result": "pass: A1-O3"
-   },
-   {
-    "test": "node test/oracles/A4a/run.mjs DIST --only O1,O2,O4; node test/oracles/A2/run.mjs DIST --only O1",
-    "result": "pass: A4a-O1, A4a-O2, A4a-O4, A2-O1 (dead rules 0)."
-   },
-   {
-    "test": "python3 test/oracles/A3/o1_spine.py; o2_numbers.py; o3_carried.py; o4_sweep.py (after the three new data rows)",
-    "result": "all pass: validator 0 failures over 289 files, 0 of 9,631 records without src; numbers lint clean; 14 fares, 2,255 strings; 0 of 155 sweep rows unhomed."
-   },
-   {
-    "test": "node harness/numbers.mjs --root .; node harness/dead_rules.mjs --src src; node test/oracles/A1/o5-determinism-lint.mjs; node test/builder/a1_save_migration.mjs (LEDGER_NODE_MODULES set to the ready-made start's)",
-    "result": "NUMBERS LINT 0 over the record in 118 files; DEAD RULES 0; DETERMINISM LINT 0 in 122 simulation files; migration test: all 23 cases hold (run on the final source)."
-   },
-   {
-    "test": "earlier builds of this slice (896b67d2372c, ffe424eb1f7c): node test/oracles/A6/run.mjs DIST --route pick, --route P, --route R",
-    "result": "pass each time, O1 to O5 on both seeds, with the same records as the final build (245,709 P and 245,696 R on the picked routes; 245,742 P on 20261207; 245,665 R on 1990)."
+    "test": "node build.mjs --out <scratch>/c5dist",
+    "result": "built, build 49abe08ff7e1."
    }
   ]
- }
+ },
+ "minutes": 67,
+ "faults": [],
+ "next_action": "Continue as slice 2. First read the two running oracle outputs (O1 at /tmp/claude-0/-home-claude-builder/dc847862-6539-4a38-a134-e48dfd4be8df/tasks/bsrgardu1.output, O3 at /tmp/claude-0/o3.out) and rerun any that did not finish. Then run O4 (no black frame) and O6 (machine screens). O5's page half waits on the owed font files (owed art, never fetched): when they arrive, add @font-face in src/index.html, copy the files in build.mjs, ship the OFL text and rerun O5. O6's and O8's judged halves are the verifier's."
 }

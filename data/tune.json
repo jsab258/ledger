@@ -17632,6 +17632,176 @@
    "basis": "code",
    "chosen": false,
    "status": "working"
+  },
+  {
+   "key": "look.pin_scale",
+   "value": 0.23,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2; builder's first value: the pin as the scene's exposure, matched to the prototype's day picture",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_key",
+   "value": 0.12,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (the note's key, adopted 13c)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_power",
+   "value": 0.85,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (the note's power, adopted 13c)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_tau_s",
+   "value": 1.5,
+   "unit": "s",
+   "group": "look",
+   "src": "5.12.2 step 2 (the note's time constant, three of them 4.5 s)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_out_min",
+   "value": 0.6,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (outdoor clamp, chosen 13c)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_out_max",
+   "value": 1.0,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (outdoor clamp, chosen 13c: never brighter than the pin)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_in_min",
+   "value": 0.6,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (indoor range, the note's)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.adapt_in_max",
+   "value": 2.0,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (indoor range, the note's)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.agx_share",
+   "value": 0.25,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 4 (the note's blend, adopted 13c)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.aces_input_gain",
+   "value": 1.3,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 4 (Hill fit, the note's input gain)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.ca",
+   "value": 0.0013,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 7 (the note's chromatic aberration; colour_grade's 0.04 mapped to it, chosen 13c)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.grain_day",
+   "value": 0.02,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 8 (the note's grain; colour_grade's 0.18 mapped to it, chosen 13c)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.bloom_day_mix",
+   "value": 0.065,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 1 (the note's day bloom mix, chosen 13c)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.vignette_light_term",
+   "value": 0.25,
+   "unit": "",
+   "group": "look",
+   "src": "light-weather.json colour_grade vignette light_term (4.7)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.vignette_clamp",
+   "value": 0.7,
+   "unit": "",
+   "group": "look",
+   "src": "light-weather.json colour_grade vignette (clamp 0.7)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.meter_grid_w",
+   "value": 7,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (the note's 7 by 5 grid)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
+  },
+  {
+   "key": "look.meter_grid_h",
+   "value": 5,
+   "unit": "",
+   "group": "look",
+   "src": "5.12.2 step 2 (the note's 7 by 5 grid)",
+   "basis": "none",
+   "chosen": true,
+   "status": "working"
   }
  ]
 }

@@ -24,7 +24,7 @@ export const creditsHTML =
   () => `<h1>Credits</h1><p>LEDGER is Jafar Sabadia's game. This browser prototype was built in one sitting by Claude as a design testbed for the core loop.</p>
   <h2>People and motion</h2><ul><li>Bodies, faces, eyes and hair: Universal Base Characters by Quaternius, CC0 1.0 (public domain).</li><li>Animation: Universal Animation Library by Quaternius, CC0 1.0.</li><li>The 1990 clothes, hats and glasses are cut from those bodies in the page and skinned to the same skeleton.</li></ul>
   <h2>Surfaces</h2><ul><li>Cobblestone setts, rock tile floor, weathered planks, plaster and dressed stone: Poly Haven, CC0 1.0, 1024 pixel colour and normal maps.</li><li>Brick, slate, signs, windows, vehicles, the sky, the water and every sound are made in the page.</li></ul>
-  <h2>Libraries and type</h2><ul><li>three.js r187, MIT licence, the three.js authors.</li><li>Typefaces served by Google Fonts under the SIL Open Font Licence: Oswald, Playfair Display, Courier Prime, Special Elite, Alfa Slab One, Fredoka, Yellowtail, Patrick Hand, UnifrakturCook.</li></ul>
+  <h2>Libraries and type</h2><ul><li>three.js r187, MIT licence, the three.js authors.</li><li>Typefaces under the SIL Open Font Licence: Oswald, Playfair Display, Courier Prime, Special Elite, Alfa Slab One, Fraunces, Yesteryear, Patrick Hand, UnifrakturCook. Their files are owed as local files (B-002); system faces stand in until they come.</li></ul>
   <h2>Voices</h2><p>When you talk freely, replies are written live by Claude through this page, on your own Claude account. The game decides what people know and what your words do.</p><div class="row"><button class="btn" data-act="back">Back</button></div>`;
 
 export const notesHTML = () =>

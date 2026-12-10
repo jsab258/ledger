@@ -41,6 +41,7 @@ import { measures, activeAsk } from './measures.js';
 import { serialize } from './saving.js';
 import { soundDesk } from './audio.js';
 import { SPOKEN } from './narrate.js';
+import { lookRead } from './render/look.js';
 import { makeChecks } from './checks.js';
 import { frontUp as fightFrontUp, setOn as fightSetOn, input as fightInput, block as fightBlock, climb as fightClimb, end as fightEnd, grab as fightGrab, faceOf as fightFaceOf, handProps as fightHandProps, carried as fightCarried } from './fight.js';
 
@@ -682,6 +683,8 @@ export function installHook(x) {
     sound: soundDesk,
     // AX-09: the speech events asked for, oldest first (the menu walk's log)
     spoken: () => SPOKEN.map((s) => Object.assign({}, s)),
+    // C5: the look's state (5.12.2); look({ adaptation: false | true }) is the look switch, never saved
+    look: lookRead,
   };
   hook.check = makeChecks(hook, x);
   window.LEDGER = hook;

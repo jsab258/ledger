@@ -4678,5 +4678,49 @@
    "{called}": "Frankie"
   },
   "note": "Defaults set to canon of 24 Nov (the lead is Frank Nowak; the ladder: the new owner, Nowak, Frank, Frankie). formal_first is Frank until canon gives a longer form (open point)."
- }
+ },
+ "world_faces": [
+  {
+   "family": "Oswald",
+   "stands_in_for": "condensed gothic capitals (news bills, gig bills)",
+   "photo_owed": "a 1990 photograph of a news bill or gig bill in condensed gothic capitals, from the research library",
+   "licence": "OFL 1.1",
+   "src": "4-SIGNAGE-AND-WEAR.md A2; 5.12.9 item 12; 5.12.5 Labels"
+  },
+  {
+   "family": "Alfa Slab One",
+   "stands_in_for": "Egyptian and slab (signwriters' block letters)",
+   "photo_owed": "a 1990 photograph of a slab-lettered shop fascia, from the research library",
+   "licence": "OFL 1.1",
+   "src": "4-SIGNAGE-AND-WEAR.md A2; 5.12.9 item 12; 5.12.5 Labels"
+  },
+  {
+   "family": "Playfair Display",
+   "stands_in_for": "classical roman, gilt or signwritten",
+   "photo_owed": "a 1990 photograph of gilt or signwritten classical roman lettering, from the research library",
+   "licence": "OFL 1.1",
+   "src": "4-SIGNAGE-AND-WEAR.md A2; 5.12.9 item 12; 5.12.5 Labels"
+  },
+  {
+   "family": "Fraunces",
+   "stands_in_for": "Cooper Black, Souvenir, Windsor (1970s and 80s refits)",
+   "photo_owed": "a 1990 photograph of a Cooper Black, Souvenir or Windsor lettered shopfront, from the research library",
+   "licence": "OFL 1.1",
+   "src": "4-SIGNAGE-AND-WEAR.md A2; 5.12.9 item 12; 5.12.5 Labels"
+  },
+  {
+   "family": "Yesteryear",
+   "stands_in_for": "scripts",
+   "photo_owed": "a 1990 photograph of script lettering on a shopfront or painted sign, from the research library",
+   "licence": "OFL 1.1",
+   "src": "4-SIGNAGE-AND-WEAR.md A2; 5.12.9 item 12; 5.12.5 Labels"
+  },
+  {
+   "family": "Courier Prime",
+   "stands_in_for": "typewriter",
+   "photo_owed": "a 1990 photograph of typewritten lettering on a notice, from the research library",
+   "licence": "OFL 1.1",
+   "src": "4-SIGNAGE-AND-WEAR.md A2; 5.12.9 item 12; 5.12.5 Labels"
+  }
+ ]
 }

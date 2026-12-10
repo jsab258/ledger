@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
+import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries, font } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -175,7 +175,7 @@ function shopWinTex(use, id) {
     x.fillStyle = '#e9e4d2';
     x.fillRect(104, 62, 40, 26);
     x.fillStyle = '#222';
-    x.font = '700 13px Georgia, serif';
+    x.font = font('serif', 13);
     x.fillText('TO LET', 108, 80);
   } else {
     g.addColorStop(0, '#4a4a40');
@@ -220,7 +220,7 @@ function rankTex(word, from) {
   x.strokeRect(6, y0, 500, h);
   x.setLineDash([]);
   x.fillStyle = 'rgba(214,190,70,0.8)';
-  x.font = `700 ${Math.round(h * 0.62)}px Oswald, Impact, sans-serif`;
+  x.font = font('cab', Math.round(h * 0.62));
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.fillText(word, 256, y0 + h / 2 + 2);

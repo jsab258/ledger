@@ -20,6 +20,7 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
+import { lookStep } from './render/look.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
@@ -146,8 +147,8 @@ async function boot() {
           '700 20px Oswald',
           '400 20px "Alfa Slab One"',
           '900 20px "Playfair Display"',
-          '600 20px Fredoka',
-          '400 20px Yellowtail',
+          '600 20px Fraunces',
+          '400 20px Yesteryear',
           '700 20px "Courier Prime"',
           '400 16px "Patrick Hand"',
         ].map((f) => document.fonts.load(f)),
@@ -1400,6 +1401,7 @@ function fixedStep() {
     JOBS.due(clock().tick);
     lap(P_JOBS);
     logic(STEP_SECONDS);
+    lookStep(STEP_SECONDS); // the eye advances with the game's steps, never the frame's (5.12.2 step 2)
     JOBS.work();
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();
