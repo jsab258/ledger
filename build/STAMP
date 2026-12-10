@@ -1,8 +1,8 @@
 {
- "run": "advisor-waits-20261210-1246",
- "role": "advisor",
- "step": "waits",
- "claimed": "2026-12-10T11:46:23+00:00",
- "refreshed": "2026-12-10T11:46:26+00:00",
- "state": "stopped"
+ "run": "hb-20261210-1254-build",
+ "role": "build",
+ "step": "C5",
+ "claimed": "2026-12-10T11:54:52+00:00",
+ "refreshed": "2026-12-10T11:54:52+00:00",
+ "state": "claimed"
 }
