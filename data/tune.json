@@ -17858,7 +17858,7 @@
   },
   {
    "key": "look.adapt_dead_band",
-   "value": 0.03,
+   "value": 0.08,
    "unit": "",
    "group": "look",
    "src": "builder's first value (B-105): a new measure within this share of the one held does not move eye adaptation's target",
