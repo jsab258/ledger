@@ -417,13 +417,21 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
+   "opened": {
+    "at": "2026-12-10T03:18:00+01:00",
+    "by": "hb-20261210-0246-verify",
+    "oracles": "test/oracles/C5/ (O1 to O8), run by node test/oracles/C5/run.mjs DIST [--only O1,O3]",
+    "mark": "first, Fable: checked, capabilities the build has not made (no eye adaptation, no exposure pin or grade from light-weather.json, three.js ACES on, world lettering in unlisted faces the page never loads, a procedural cloud deck in the sky shader)",
+    "note": "red on build 57f40ab2b0b3, both seeds: O1 to O3 no look() read; O5 no world_faces and seven faces unloaded; O6 no look() read and judge owed; O7 the sky shader's cloud deck (effects.js 113 and 114); O8 judge owed only (40 frames kept); O4 passes and is kept as a regression guard. Calibrated on scratch builds with a planted look(): O1 TOL mended 0.004 to 0.008 and a step added before each picture; O3 mended to 6% of the step from the street's value; planted good passes and planted faults fail on both seeds for O1, O2 and O3. Routes H and P by harness/perturb.mjs at check 3."
+   }
   },
   {
    "id": "C6",
@@ -2115,6 +2123,23 @@
     "output": 47384
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261210-0246-verify",
+   "role": "verify",
+   "step": "C5",
+   "start": "2026-12-10T02:46:32+01:00",
+   "end": "2026-12-10T03:21:00+01:00",
+   "minutes": 35,
+   "did": "C5 opened (the grade and the light): ready-made start matched; eight oracles written in test/oracles/C5/ (O1 adaptation never brightens the day street, O2 pin and grade from light-weather.json, O3 street to shop settles within 4.5 s, O4 no black frame in any S01 place, O5 period lettering, O6 the grey-day rubric, O7 nothing on 5.12.9's list, O8 cues under three colour-blind simulations), red on build 57f40ab2b0b3 on both seeds, O4 passing and kept as a regression guard; calibrated on scratch builds with a planted look(), O1 and O3 mended before the opening (README, audit line); the sky shader's procedural cloud deck found by O7; status red, attempt 1, slices_left 4",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 162,
+    "cache_read": 10605094,
+    "cache_write": 169845,
+    "output": 66986
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2462,13 +2487,7 @@
    "why": "flag B-085: A5's oracle asks for a new driver in test/drivers/S01/, which A4's folder freeze refused; A4's green verified walk.mjs only"
   }
  ],
- "in_hand": {
-  "what": "open C5 (the grade and the light), the next step after A6 green; not begun (time), no oracle file written",
-  "by": "hb-20261209-2343-verify",
-  "at": "2026-12-10T00:25:00+01:00",
-  "on": "stage-1-build 73ce52758 (A6 green 6e15bf1be, then the harness routes H and N)",
-  "notes": "C5's routes are H and P; H is now built (harness/perturb.mjs: the caller gives clock() from LEDGER.G.t, night() from LEDGER.lampsOn() at 1, and the story's window). Read the parts with the copy's own tools/lane/blueprint path: python3 tools/lane/build/part.py from the worktree (the trusted copy has no blueprint folder and finds nothing). 5.12.2's S lines give the Finish numbers: by day the street's mean display luminance with adaptation on never above the same frame at the pin alone; street to shop settles within three time constants (4.5 s). The look code is src/render/effects.js (grade pass, renderer.toneMappingExposure). A4a's O4 (no black frame) and the keyframe rubric (harness/keyframes.mjs) are there to reuse for 'no black frame in any S01 place' and 'the rubric'. A5's and A6's runners give the browser plumbing (test/oracles/A6/a6lib.mjs)."
- },
+ "in_hand": null,
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
