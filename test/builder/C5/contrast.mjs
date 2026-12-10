@@ -1,7 +1,8 @@
 // C5 builder's probe (not an oracle): AX-11 item 10b, the high-contrast switch. Seed 1990, by day, in play at the
 // door of Mickey's after the frozen S01 walk (doors and people near): the game's own camera with the switch off (its default),
 // then on. Pass: off by default, no page error, and with it on the picture gains the light edge (a larger share of
-// near-white pixels) and the prompt's style turns black and white. Run: node test/builder/C5/contrast.mjs DIST [OUT]
+// near-white pixels) and the prompt's style turns black and white; then in by the use key, something is edged inside
+// (the way out, and anyone in sight). Run: node test/builder/C5/contrast.mjs DIST [OUT]
 import { distOf, openGame, WALK } from '../../oracles/C5/c5lib.mjs';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
@@ -44,6 +45,16 @@ try {
   });
   if (!(res.whiteOn > res.whiteOff + 0.0005)) res.misses.push(`no light edge drawn: near-white share ${res.whiteOff} off, ${res.whiteOn} on`);
   if (!res.promptStyle.bodyHc || res.promptStyle.bg !== 'rgb(0, 0, 0)') res.misses.push(`the prompt's contrast is not raised: ${JSON.stringify(res.promptStyle)}`);
+  // C5 slice 4 (AX-11 10b, usable things indoors): in by the use key, as O3 goes; inside, the way out (the room's
+  // street door) is edged as well as the people
+  await g.door.press({ device: 'keyboard', control: 'KeyE', action: 'tap' });
+  for (let n = 0; n < 240; n++) { await g.door.tick({ steps: 1 }); if ((await g.page.evaluate(() => window.LEDGER.look().indoor))) break; }
+  for (let n = 0; n < 60; n++) await g.door.tick({ steps: 1 });
+  res.indoor = await g.page.evaluate(() => window.LEDGER.look().indoor);
+  res.whiteIndoor = await white('hc-indoor.png');
+  res.edgedIndoor = await g.page.evaluate(() => window.LEDGER.look().edged);
+  if (!res.indoor) res.misses.push('not indoors after the use key at Mickey\'s door');
+  else if (!(res.edgedIndoor > 0)) res.misses.push(`nothing edged inside Mickey's (${res.edgedIndoor})`);
   res.errors = g.errors.slice(0, 5);
   if (g.errors.length) res.misses.push('page errors');
 } finally {

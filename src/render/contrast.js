@@ -14,6 +14,7 @@ import { TUNE as T } from '../game/tune/foot.js';
 import { S } from './sync.js';
 import { mapTown } from './maptown.js';
 import { hyp } from '../util.js';
+import { roomExists, doorOfRoom } from '../game/mapwalk.js';
 
 export const HC = {
   edgePx: num('look.hc_edge_px'),
@@ -40,12 +41,23 @@ function picked() {
     const light = Math.max(0, Math.min(1, typeof P.light === 'number' ? P.light : typeof t.light === 'number' ? t.light : 1));
     if (inView(P, T.shapeAtMetres * light)) out.push(c.mesh);
   }
-  if (t.inCar || t.space !== 'street') return out;
-  // usable things on the street within reach: the map's doors (each a way in) and the firm's cab (its doors),
-  // measured in the scene from where Frank is drawn (the map's town stands in its own frame, sync.js placeTom)
+  if (t.inCar) return out;
+  // usable things within reach, measured in the scene from where Frank is drawn (the map's town stands in its own
+  // frame, sync.js placeTom)
   const fm = S.tom && S.tom.mesh && S.tom.mesh.visible ? S.tom.mesh : S.tomCoat && S.tomCoat.mesh;
   if (!fm) return out;
   fm.getWorldPosition(frankV);
+  const near = (m) => (m.getWorldPosition(tmpV), hyp(tmpV.x, tmpV.z, frankV.x, frankV.z) <= HC.thingM);
+  if (t.space !== 'street') {
+    // C5 slice 4 (AX-11 10b, usable things indoors): in one of the map's rooms the prompt rule offers the way out,
+    // the room's street door seen from inside (player.js buildPrompts), and the people, edged above; the door's
+    // leaf is drawn both sides, so it is edged from within
+    const d = roomExists(t.space) ? doorOfRoom(t.space) : null,
+      m = d && mapTown.doors.get(d.id);
+    if (m && m.visible !== false && near(m)) out.push(m);
+    return out;
+  }
+  // on the street: the map's doors (each a way in) and the firm's cab (its doors)
   for (const m of mapTown.doors.values()) {
     m.getWorldPosition(tmpV);
     if (hyp(tmpV.x, tmpV.z, frankV.x, frankV.z) <= HC.thingM) out.push(m);

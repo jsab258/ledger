@@ -1103,6 +1103,216 @@
    "basis": "none",
    "chosen": false,
    "note": "Every box the map town puts is chamfered by this much (at most a quarter of its thinnest side), so edges catch light; 0 gives plain boxes."
+  },
+  {
+   "key": "baker.flags_tile_m",
+   "value": 1.8,
+   "unit": "m",
+   "group": "baker",
+   "src": "5.12.5, code note 4 (note value: UK paving flags 600 by 600 or 600 by 900 mm); the 600 by 900 mm flag, two across and three down the texture; the slab size is owed to the dated photographs, which win on shape (R7)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The pavement flags' texture repeat: two 0.9 m flags across, three 0.6 m courses down."
+  },
+  {
+   "key": "baker.kerb_width_m",
+   "value": 0.25,
+   "unit": "m",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers; granite kerbs of the period run 150 to 300 mm wide (recalled, unverified)",
+   "basis": "none",
+   "chosen": true,
+   "note": "The granite kerb's top along a pavement's carriageway edge (at most a third of the pavement)."
+  },
+  {
+   "key": "baker.kerb_tile_m",
+   "value": 1.0,
+   "unit": "m",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers",
+   "basis": "none",
+   "chosen": true,
+   "note": "The granite texture's repeat on the kerb."
+  },
+  {
+   "key": "baker.kerb_colour",
+   "value": "#6c6b67",
+   "unit": "colour",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers; a grey granite",
+   "basis": "none",
+   "chosen": true,
+   "note": "The granite kerb's ground colour."
+  },
+  {
+   "key": "baker.kerb_dark_grains",
+   "value": 2600,
+   "unit": "per texture",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers",
+   "basis": "none",
+   "chosen": true,
+   "note": "Dark mica grains in the 256 px granite texture."
+  },
+  {
+   "key": "baker.kerb_pale_grains",
+   "value": 3200,
+   "unit": "per texture",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers",
+   "basis": "none",
+   "chosen": true,
+   "note": "Pale feldspar and quartz grains in the 256 px granite texture."
+  },
+  {
+   "key": "baker.slate_width_m",
+   "value": 0.25,
+   "unit": "m",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers; a 500 by 250 mm roofing slate (recalled, unverified)",
+   "basis": "none",
+   "chosen": true,
+   "note": "A roof slate's width, half-bond courses."
+  },
+  {
+   "key": "baker.slate_gauge_m",
+   "value": 0.2,
+   "unit": "m",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers; a 500 mm slate at 100 mm head lap shows (500 - 100) / 2 = 200 mm a course (recalled, unverified)",
+   "basis": "none",
+   "chosen": true,
+   "note": "How much of each slate course shows."
+  },
+  {
+   "key": "baker.slate_colour",
+   "value": "#2b2e35",
+   "unit": "colour",
+   "group": "baker",
+   "src": "the start's slate colour (src/render/core.js slateTex before C5), kept",
+   "basis": "none",
+   "chosen": true,
+   "note": "A slate's blue-grey."
+  },
+  {
+   "key": "baker.slate_joint_colour",
+   "value": "#17181b",
+   "unit": "colour",
+   "group": "baker",
+   "src": "the start's slate ground (src/render/core.js slateTex before C5), kept",
+   "basis": "none",
+   "chosen": true,
+   "note": "The dark between slates."
+  },
+  {
+   "key": "baker.pebbledash_tile_m",
+   "value": 2.4,
+   "unit": "m",
+   "group": "baker",
+   "src": "the carcass walls' texture repeat (src/render/core.js wallBox default, 2.4 m), kept so the pebbles keep their size",
+   "basis": "none",
+   "chosen": true,
+   "note": "The pebbledash texture's repeat on a wall."
+  },
+  {
+   "key": "baker.pebbledash_colour",
+   "value": "#8b867b",
+   "unit": "colour",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers",
+   "basis": "none",
+   "chosen": true,
+   "note": "The render coat's colour between the pebbles."
+  },
+  {
+   "key": "baker.pebble_mm_min",
+   "value": 5,
+   "unit": "mm",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers; a dry-dash aggregate of about 5 to 10 mm (recalled, unverified)",
+   "basis": "none",
+   "chosen": true,
+   "note": "The smallest pebble."
+  },
+  {
+   "key": "baker.pebble_mm_max",
+   "value": 10,
+   "unit": "mm",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers; a dry-dash aggregate of about 5 to 10 mm (recalled, unverified)",
+   "basis": "none",
+   "chosen": true,
+   "note": "The largest pebble."
+  },
+  {
+   "key": "baker.pebbles_per_tile",
+   "value": 9000,
+   "unit": "per texture",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers",
+   "basis": "none",
+   "chosen": true,
+   "note": "Pebbles thrown into one 512 px texture."
+  },
+  {
+   "key": "baker.timber_grain",
+   "value": 0.07,
+   "unit": "opacity",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): 5.12.5's texture baker, a new recipe the code note proposes with no numbers",
+   "basis": "none",
+   "chosen": true,
+   "note": "How strongly a painted shopfront's timber grain shows through the paint."
+  },
+  {
+   "key": "baker.asphalt_wet_lo",
+   "value": 0.07,
+   "unit": "albedo",
+   "group": "baker",
+   "src": "5.3.2 prior research (measured: wet asphalt albedo 0.07 to 0.08); 5.12.5 S line",
+   "basis": "none",
+   "chosen": false,
+   "note": "5.3.2's measured wet asphalt albedo, low end."
+  },
+  {
+   "key": "baker.asphalt_wet_hi",
+   "value": 0.08,
+   "unit": "albedo",
+   "group": "baker",
+   "src": "5.3.2 prior research (measured: wet asphalt albedo 0.07 to 0.08); 5.12.5 S line",
+   "basis": "none",
+   "chosen": false,
+   "note": "5.3.2's measured wet asphalt albedo, high end."
+  },
+  {
+   "key": "baker.flags_wet_lo",
+   "value": 0.13,
+   "unit": "albedo",
+   "group": "baker",
+   "src": "5.3.2 prior research (measured: wet flags 0.13 to 0.22); 5.12.5 S line",
+   "basis": "none",
+   "chosen": false,
+   "note": "5.3.2's measured wet flag albedo, low end."
+  },
+  {
+   "key": "baker.flags_wet_hi",
+   "value": 0.22,
+   "unit": "albedo",
+   "group": "baker",
+   "src": "5.3.2 prior research (measured: wet flags 0.13 to 0.22); 5.12.5 S line",
+   "basis": "none",
+   "chosen": false,
+   "note": "5.3.2's measured wet flag albedo, high end."
+  },
+  {
+   "key": "baker.wet_darkening",
+   "value": 0.65,
+   "unit": "share",
+   "group": "baker",
+   "src": "builder's first value (C5, B-128): a soaked rough surface keeps about half to seven tenths of its dry albedo (Lekner and Dorf 1988, recalled, unverified); C6's wet layer reads the same row",
+   "basis": "none",
+   "chosen": true,
+   "note": "The share of its dry albedo a soaked ground keeps; the baker sets each ground's dry level so that its wet level falls in the middle of 5.3.2's band."
   }
  ]
 }

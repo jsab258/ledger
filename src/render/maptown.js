@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
+import { THREE, U, brickTex, slateTex, kerbTex, pebbledashTex, timberTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -460,12 +460,17 @@ export function buildMapTown(scene, offset, renderer) {
   const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c, userData: { paint: true } })), paints.get(c));
   const texed = new Map();
   const texMat = (key, make, o = {}) => texed.get(key) || (texed.set(key, L(Object.assign({ map: make() }, o))), texed.get(key));
+  // C5 (5.12.5): painted timber (a shopfront's frame): the paint's colour over the baker's faint grain, one map shared
+  let grain = null;
+  const timbers = new Map();
+  const timber = (c) => timbers.get(c) || (timbers.set(c, L({ color: c, map: (grain = grain || timberTex()), userData: { paint: true } })), timbers.get(c));
   const M = {
     brick: { soot: L({ map: brickTex('soot') }), red: L({ map: brickTex('red') }), yellow: L({ map: brickTex('yellow') }) },
     stone: L({ map: brickTex('stone') }),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
     asphalt: ground(groundTex('asphalt').map),
     flags: ground(groundTex('flags').map),
+    kerb: ground(kerbTex()),
     setts: ground(groundTex('setts').map),
     planks: ground(plainTex('planks')),
     boards: L({ map: plainTex('boards') }),
@@ -592,7 +597,10 @@ export function buildMapTown(scene, offset, renderer) {
   const G = new THREE.Group();
   G.name = 'ground';
   root.add(G);
-  const lay = { asphalt: [], flags: [], setts: [] };
+  const lay = { asphalt: [], flags: [], setts: [], kerb: [] };
+  // C5 (5.12.5): the 600 by 900 mm flag (the flags texture holds two across and three down, so its repeat is
+  // baker.flags_tile_m) and a granite kerb along every pavement's carriageway edge, baker.kerb_width_m wide on top
+  const FLAGS_TILE = num('baker.flags_tile_m'), KERB_W = num('baker.kerb_width_m'), KERB_TILE = num('baker.kerb_tile_m');
   MAP.roads.forEach((r, order) => {
     const sts = stations(r);
     if (!sts.length) return;
@@ -606,8 +614,14 @@ export function buildMapTown(scene, offset, renderer) {
       }
       const a = sgn > 0 ? half : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half;
       const kerb = sideOf.kind === 'pavement' ? r.kerb_upstand_m || 0 : 0;
-      lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(...strip(sts, a, b, kerb + up, 2, cut));
-      if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut));
+      const kw = kerb ? Math.min(KERB_W, sideOf.width_m / 3) : 0;
+      const [fa, fb] = sgn > 0 ? [a + kw, b] : [a, b - kw];
+      if (sideOf.kind === 'pavement') lay.flags.push(...strip(sts, fa, fb, kerb + up, FLAGS_TILE, cut));
+      else lay.setts.push(...strip(sts, a, b, kerb + up, 2, cut));
+      if (kerb) {
+        lay.kerb.push(...strip(sts, sgn > 0 ? half : -half - kw, sgn > 0 ? half + kw : -half, kerb + up, KERB_TILE, cut));
+        lay.kerb.push(curtain(sts, sgn * half, up, kerb + up, cut));
+      }
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }
     // the turn of a way at each inner point of its line
@@ -741,7 +755,8 @@ export function buildMapTown(scene, offset, renderer) {
       const [x, y] = at(u, v);
       return box(along ? an : ar, along ? ar : an, h, x, y, Lv + z);
     };
-    const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
+    // C5 (5.12.5): a plot whose note names render or pebbledash is finished in the baker's pebbledash, else brick
+    const brick = /pebbledash|render/i.test(p.note || '') ? texMat('pebbledash', pebbledashTex) : M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
     const inside = interiors.has(p.id);
     const stone = [], sashes = [], trims = [];
     // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
@@ -793,7 +808,7 @@ export function buildMapTown(scene, offset, renderer) {
       const sub = p.use === 'empty_shop' ? '' : p.use.replace(/_/g, ' ').toUpperCase();
       const bare = (t) => t.replace(/[^A-Z]/g, '');
       put(g, [fq(w - 0.1, 0.62, 0, head + 0.36, 0.09)], L({ map: signTex(name, bare(name).includes(bare(sub)) ? '' : sub, fb, ff, pickBy(FONTS, p.id, 'font'), 1024, 128) }), 'fascia');
-      const fr = paint(fb);
+      const fr = timber(fb);
       put(g, [bx(pier, 0.12, head + 0.7, -hw + pier / 2, hd + 0.06, 0), bx(pier, 0.12, head + 0.7, hw - pier / 2, hd + 0.06, 0), bx(w, 0.16, 0.08, 0, hd + 0.08, head + 0.68), bx(w - 2 * pier, 0.1, riser, 0, hd + 0.05, 0)], fr, 'shopfront frame');
       // the glass each side of the door
       const spans = [];

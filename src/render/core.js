@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { BOUNDS } from '../map.js';
 import { field, GW, GH, FERRY, bake } from '../light.js';
-import { num } from '../game/data.js';
+import { num, text } from '../game/data.js';
 
 export { THREE };
 // A4a (4.2.1, D19): the prototype's town is kept this far from the map's, which stands in map.json's own frame, until
@@ -256,20 +256,139 @@ export function brickTex(kind) {
   }
   return tex(c);
 }
+// C5 (5.12.5, the texture baker's new recipes; numbers in data/look.json baker.*): the roof's slates at a real
+// slate's size, laid in half bond. The roof's uvs are in metres and the texture is one metre a repeat, so a slate is
+// baker.slate_width_m wide and each course shows baker.slate_gauge_m of it; each course's tail throws a thin shadow
+// on the course below and every slate varies a little in tone and tilt.
 export function slateTex() {
   const S = 256,
     c = canvas(S, S),
     x = c.getContext('2d');
-  x.fillStyle = '#17181b';
+  const across = Math.round(1 / num('baker.slate_width_m')),
+    rows = Math.round(1 / num('baker.slate_gauge_m')),
+    sw = S / across,
+    sh = S / rows;
+  x.fillStyle = text('baker.slate_joint_colour');
   x.fillRect(0, 0, S, S);
-  for (let r = 0; r < 12; r++)
-    for (let i = -1; i < 9; i++) {
-      x.fillStyle = jit('#2b2e35', 0.35);
-      x.fillRect(i * 32 + (r % 2 ? 16 : 0) + 1, (r * S) / 12 + 1, 30, S / 12 - 1.5);
+  for (let r = 0; r < rows; r++)
+    for (let i = -1; i <= across; i++) {
+      const bx = i * sw + (r % 2 ? sw / 2 : 0),
+        by = r * sh,
+        tilt = (rr() - 0.5) * 2;
+      x.fillStyle = jit(text('baker.slate_colour'), 0.35);
+      x.beginPath();
+      x.moveTo(bx + 1, by + 1 + tilt);
+      x.lineTo(bx + sw - 1, by + 1 - tilt);
+      x.lineTo(bx + sw - 1, by + sh - 1);
+      x.lineTo(bx + 1, by + sh - 1);
+      x.fill();
+      const g = x.createLinearGradient(0, by, 0, by + sh);
+      g.addColorStop(0, 'rgba(255,255,255,0.05)');
+      g.addColorStop(0.8, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(0,0,0,0.35)');
+      x.fillStyle = g;
+      x.fillRect(bx + 1, by + 1, sw - 2, sh - 2);
     }
   speckle(x, S, 2500, 0.2);
   speckle(x, S, 300, 0.25, '120,140,90');
   return tex(c);
+}
+// C5 (5.12.5): a granite kerb, grey with black mica and pale feldspar and quartz grains, for the kerb's top and face.
+export function kerbTex() {
+  const S = 256,
+    c = canvas(S, S),
+    x = c.getContext('2d');
+  x.fillStyle = text('baker.kerb_colour');
+  x.fillRect(0, 0, S, S);
+  speckle(x, S, num('baker.kerb_dark_grains'), 0.55, '18,18,20');
+  speckle(x, S, num('baker.kerb_pale_grains'), 0.45, '214,210,200');
+  speckle(x, S, num('baker.kerb_pale_grains') / 3, 0.25, '150,120,110');
+  for (let i = 0; i < 14; i++) {
+    x.fillStyle = `rgba(${rr() < 0.5 ? '20,20,22' : '200,200,195'},${0.04 + rr() * 0.06})`;
+    x.beginPath();
+    x.ellipse(rr() * S, rr() * S, 10 + rr() * 40, 6 + rr() * 20, rr() * 3, 0, 7);
+    x.fill();
+  }
+  return tex(c);
+}
+// C5 (5.12.5): pebbledash render, small pebbles thrown into a wet render coat: each pebble a pale or dark stone with a
+// lit top and a shadow under it, over the render's own colour, one metre a repeat.
+export function pebbledashTex() {
+  const S = 512,
+    c = canvas(S, S),
+    x = c.getContext('2d'),
+    px = S / num('baker.pebbledash_tile_m') / 1000; // pixels a millimetre
+  x.fillStyle = text('baker.pebbledash_colour');
+  x.fillRect(0, 0, S, S);
+  const lo = num('baker.pebble_mm_min'),
+    hi = num('baker.pebble_mm_max');
+  for (let i = 0; i < num('baker.pebbles_per_tile'); i++) {
+    const r = ((lo + rr() * (hi - lo)) * px) / 2,
+      cx = rr() * S,
+      cy = rr() * S,
+      v = 120 + rr() * 90;
+    x.fillStyle = 'rgba(20,18,15,0.35)';
+    x.beginPath();
+    x.arc(cx + r * 0.3, cy + r * 0.45, r, 0, 7);
+    x.fill();
+    x.fillStyle = `rgb(${v},${v * 0.96},${v * 0.9})`;
+    x.beginPath();
+    x.arc(cx, cy, r, 0, 7);
+    x.fill();
+    x.fillStyle = 'rgba(255,255,250,0.18)';
+    x.beginPath();
+    x.arc(cx - r * 0.3, cy - r * 0.35, r * 0.45, 0, 7);
+    x.fill();
+  }
+  speckle(x, S, 6000, 0.15);
+  return tex(c);
+}
+// C5 (5.12.5): painted timber for shopfronts: the paint's colour comes from the material; this map is near white, with
+// the grain telegraphing faintly through the paint along the piece and the odd fine crack across it.
+export function timberTex() {
+  const S = 256,
+    c = canvas(S, S),
+    x = c.getContext('2d'),
+    a = num('baker.timber_grain');
+  x.fillStyle = '#ffffff';
+  x.fillRect(0, 0, S, S);
+  for (let i = 0; i < 90; i++) {
+    const gx = rr() * S,
+      w = 0.6 + rr() * 2.2;
+    x.strokeStyle = `rgba(0,0,0,${a * (0.3 + rr() * 0.7)})`;
+    x.lineWidth = w;
+    x.beginPath();
+    x.moveTo(gx, 0);
+    for (let y = 0; y <= S; y += 16) x.lineTo(gx + Math.sin(y / 37 + i) * 2.5, y);
+    x.stroke();
+  }
+  for (let i = 0; i < 6; i++) {
+    x.fillStyle = `rgba(0,0,0,${a * 1.5})`;
+    x.fillRect(rr() * S, rr() * S, 6 + rr() * 14, 1);
+  }
+  return tex(c);
+}
+// C5 (5.12.5 "reflectances are checked against 5.3.2's measured values"; 5.3.2 "a seeded wear layer calibrated to real
+// reflectances"): a baked ground texture is scaled, texel by texel in linear light, so that its mean albedo dry is the
+// value whose wet darkening (baker.wet_darkening, the share of its albedo a soaked surface keeps) lands in the middle
+// of 5.3.2's measured wet band (baker.<kind>_wet_lo and _hi). Its pattern is kept; only its level moves.
+const toLin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toSrgb = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
+export function dryAlbedo(kind) {
+  return (num('baker.' + kind + '_wet_lo') + num('baker.' + kind + '_wet_hi')) / 2 / num('baker.wet_darkening');
+}
+function calibrate(c, kind) {
+  const x = c.getContext('2d'),
+    img = x.getImageData(0, 0, c.width, c.height),
+    d = img.data,
+    L = new Float32Array(256);
+  for (let i = 0; i < 256; i++) L[i] = toLin(i / 255);
+  let sum = 0;
+  for (let i = 0; i < d.length; i += 4) sum += 0.2126 * L[d[i]] + 0.7152 * L[d[i + 1]] + 0.0722 * L[d[i + 2]];
+  const k = dryAlbedo(kind) / (sum / (d.length / 4));
+  for (let i = 0; i < d.length; i += 4)
+    for (let j = 0; j < 3; j++) d[i + j] = Math.round(255 * toSrgb(Math.min(1, L[d[i + j]] * k)));
+  x.putImageData(img, 0, 0);
 }
 export function groundTex(kind) {
   const S = 512,
@@ -284,8 +403,10 @@ export function groundTex(kind) {
     x.fillRect(0, 0, S, S);
     speckle(x, S, 26000, 0.35, '90,90,95');
     speckle(x, S, 16000, 0.4);
+    // faint patches only: at a calibrated level strong ones repeat every tile, and the world-space macro variation
+    // (grime.*) is what varies the road at the street camera without a repeat (5.12.5)
     for (let i = 0; i < 9; i++) {
-      x.fillStyle = `rgba(${rr() < 0.5 ? '10,10,12' : '60,60,64'},${0.12 + rr() * 0.14})`;
+      x.fillStyle = `rgba(${rr() < 0.5 ? '10,10,12' : '60,60,64'},${0.025 + rr() * 0.03})`;
       x.beginPath();
       x.ellipse(rr() * S, rr() * S, 30 + rr() * 90, 20 + rr() * 50, rr() * 3, 0, 7);
       x.fill();
@@ -295,6 +416,7 @@ export function groundTex(kind) {
       hx.fillStyle = `rgb(${v},${v},${v})`;
       hx.fillRect(rr() * S, rr() * S, 2, 2);
     }
+    calibrate(c, 'asphalt');
     return { map: tex(c), normalMap: normalFrom(h, 1.2) };
   }
   if (kind === 'flags') {
@@ -325,6 +447,7 @@ export function groundTex(kind) {
       x.arc(rr() * S, rr() * S, 1.5 + rr() * 2, 0, 7);
       x.fill();
     }
+    calibrate(c, 'flags');
     return { map: tex(c), normalMap: normalFrom(h, 1.5) };
   }
   // setts
