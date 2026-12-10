@@ -18,6 +18,8 @@ import { WATER } from '../map.js';
 import { makeLookPass, lookUniforms, lastPassUniforms, lookRenderer, makeFinalPass, finalPassUniforms, bloomOf } from './look.js';
 import { LookBloomPass } from './bloom.js';
 import { ContactShadowPass } from './ssao.js';
+import { CameraBlurPass } from './motionblur.js';
+import { renderContrastMask } from './contrast.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -28,6 +30,7 @@ let renderer,
   composer,
   bloom,
   contact,
+  blur,
   grade,
   lookPass,
   finalPass,
@@ -66,6 +69,9 @@ const C = {
 };
 const tmp = new THREE.Color(),
   tmp2 = new THREE.Color();
+let postW = 2,
+  postH = 2; // the post chain's size (the high-contrast mask is drawn at it)
+let sceneDepth = null; // the depth texture the scene pass wrote this frame (5.12.2's motion blur reads it)
 
 export function initRenderer(cv) {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
@@ -288,12 +294,25 @@ export function resize(rebuild) {
     // the scene's depth kept as a texture for 5.12.5's contact shadow (the code note: an HDR target with a depth texture)
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa, depthTexture: new THREE.DepthTexture(pw, ph) });
     composer = new EffectComposer(renderer, rt);
-    composer.addPass(new RenderPass(scene, camera));
+    // the scene pass keeps a hold of the depth it wrote, for the passes after the contact shadow (motion blur)
+    const scenePass = new RenderPass(scene, camera),
+      sceneRender = scenePass.render.bind(scenePass);
+    scenePass.render = (r, w, rb, dt, mask) => {
+      sceneRender(r, w, rb, dt, mask);
+      sceneDepth = rb.depthTexture;
+    };
+    composer.addPass(scenePass);
     contact = new ContactShadowPass();
     contact.camera = camera;
     contact.exposure = () => lookPass.uniforms.uExposure.value;
     contact.enabled = !!fx.Q.ao;
     composer.addPass(contact);
+    // 5.12.2's motion blur (AX-03), off by default: camera-only reprojection, after the contact shadow, before bloom
+    blur = new CameraBlurPass();
+    blur.camera = camera;
+    blur.depth = () => sceneDepth;
+    blur.enabled = !!G.settings.motionBlur;
+    composer.addPass(blur);
     bloom = new LookBloomPass(pw, ph);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
@@ -344,6 +363,8 @@ export function resize(rebuild) {
   composer.setPixelRatio(1);
   composer.setSize(pw, ph);
   finalPass.uniforms.uTexel.value.set(1 / pw, 1 / ph);
+  postW = pw;
+  postH = ph;
   if (reflRT)
     reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
 }
@@ -558,6 +579,11 @@ export function frame(dt, t, cost) {
   }
   lookUniforms(lookPass, h, ins);
   if (contact) contact.enabled = !!fx.Q.ao;
+  if (blur) {
+    if (!G.settings.motionBlur) blur.reset();
+    blur.enabled = !!G.settings.motionBlur;
+    blur.dt = cost === undefined ? dt : cost;
+  }
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     const b = bloomOf(ins ? 0 : s.on);
@@ -571,6 +597,7 @@ export function frame(dt, t, cost) {
   lastPassUniforms(grade, fx.light);
   finalPassUniforms(finalPass, t);
   renderReflection();
+  renderContrastMask(renderer, scene, camera, postW, postH); // AX-11 item 10b, when switched on
   composer.render(dt);
   // hold the frame rate by trading resolution
   const spent = cost === undefined ? dt : cost;

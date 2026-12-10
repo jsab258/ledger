@@ -38,6 +38,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #prompt{position:absolute;left:50%;bottom:168px;transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;align-items:center}
 #prompt div{background:rgba(12,12,14,.82);color:#f1ead6;padding:5px 12px;border:1px solid #f1ead6;font-size:14px;white-space:nowrap}
 #prompt kbd{font-family:Oswald,sans-serif;background:#f1ead6;color:#111;padding:0 6px;margin-right:8px;font-weight:700}
+/* AX-11 item 10b: the high-contrast switch raises the prompt's own contrast (pure black and white, a heavier border) */
+body.hc #prompt div{background:#000;color:#fff;border:2px solid #fff}
+body.hc #prompt kbd{background:#fff;color:#000}
 #subs{position:absolute;left:50%;bottom:calc(26px + var(--lift,0px));transform:translateX(-50%);width:min(700px,calc(100vw - 700px));min-width:280px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
 #subs .s{background:rgba(8,8,10,.8);color:#f4eedc;padding:5px 14px;font-family:'Special Elite',monospace;font-size:16.5px;line-height:1.3;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:break-word}
 @media (max-width:1040px){#subs{bottom:calc(128px + var(--lift,0px));width:calc(100vw - 40px)}#noted{top:150px;bottom:auto !important}}

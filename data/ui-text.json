@@ -5259,7 +5259,7 @@
     "id": "ax.motion_blur",
     "ax": "AX-03",
     "label": "Motion blur",
-    "line": "Blur when things move fast. Off to begin with.",
+    "line": "Blur when the camera turns or moves fast. Off to begin with.",
     "values": [
      "on",
      "off"

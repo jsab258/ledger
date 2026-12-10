@@ -128,6 +128,7 @@ export const G = Object.assign(freshState(), {
     hints: true,
     bloom: true,
     colourFilter: 'off', // AX-11: three colour-blind filters are offered; the design never relies on them
+    highContrast: false, // AX-11 item 10b: a light edge round people he can see and things he can use; off by default
     liveTalk: true,
     asks: false, // the playtest's find-the-fact asks (off: nothing of the kind is on the game's screen)
     truthView: true, // the end screen's truth beside the Ledger (a playtest view)

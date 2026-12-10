@@ -9,6 +9,7 @@ import { elevation_keys, colour_grade, location, calendar } from '../../data/lig
 import { num, text } from '../game/data.js';
 import { THREE } from './core.js';
 import { G } from '../state.js';
+import { contrastMask, HC } from './contrast.js';
 
 const CURVES = elevation_keys.curves;
 const A = {
@@ -405,10 +406,17 @@ export function makeFinalPass(ShaderPass) {
       uCvdOn: { value: 0 },
       uCvd: { value: new THREE.Matrix3() },
       uCvdShift: { value: new THREE.Matrix3() },
+      tMask: { value: null },
+      uHC: { value: 0 },
+      uHcEdge: { value: 2 },
+      uHcRim: { value: 2 },
+      uHcLight: { value: 1 },
+      uHcMin: { value: 7 },
     },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uTexel; uniform float uTime; uniform float uGrain; uniform float uGrainFps;
       uniform float uEdgeMin; uniform float uEdge; uniform float uEdgeSharp; uniform float uSharp; uniform float uSharpLo; uniform float uSharpHi; uniform float uDither; uniform float uCvdOn; uniform mat3 uCvd; uniform mat3 uCvdShift; varying vec2 vUv;
+      uniform sampler2D tMask; uniform float uHC; uniform float uHcEdge; uniform float uHcRim; uniform float uHcLight; uniform float uHcMin;
       float lu(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
       vec4 tap(vec2 uv){ vec3 c = texture2D(tDiffuse, uv).rgb; return vec4(c, lu(c)); }
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -435,6 +443,16 @@ export function makeFinalPass(ShaderPass) {
         float g = hash(vUv * vec2(1920.0, 1080.0) + floor(uTime * uGrainFps) * 61.0);
         c += (g - 0.5) * 2.0 * uGrain * 4.0 * l * (1.0 - l);
         c += (hash(vUv * vec2(1931.0, 1087.0) + floor(uTime * uGrainFps) * 17.0 + 7.0) - 0.5) * 2.0 * uDither;
+        // AX-11 item 10b, the high-contrast edge (off by default): just outside each edged shape a light line; beyond
+        // it a dark rim wherever the light line would stand under 7 to 1 against the picture behind it
+        if (uHC > 0.5 && texture2D(tMask, vUv).r < 0.5) {
+          float near = 0.0, far = 0.0;
+          for (int i = 0; i < 8; i++) { float a = float(i) * 0.7853982; vec2 d = vec2(cos(a), sin(a)) * uTexel;
+            near = max(near, texture2D(tMask, vUv + d * uHcEdge).r); far = max(far, texture2D(tMask, vUv + d * (uHcEdge + uHcRim)).r); }
+          if (near > 0.5) c = vec3(uHcLight);
+          else if (far > 0.5) { float lb = dot(pow(clamp(c, 0.0, 1.0), vec3(2.2)), vec3(0.2126, 0.7152, 0.0722));
+            if ((pow(uHcLight, 2.2) + 0.05) / (lb + 0.05) < uHcMin) c = vec3(0.0); }
+        }
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
 }
@@ -460,6 +478,13 @@ export function finalPassUniforms(pass, t) {
     u.uCvdShift.value.copy(f[1]);
   }
   u.uGrain.value = (A.grainDay * byState(gi, L.state, L.elev)) / gi.day;
+  // AX-11 item 10b: the high-contrast edge, drawn only when its mask was drawn this frame (contrast.js)
+  u.uHC.value = contrastMask.on && contrastMask.rt ? 1 : 0;
+  if (contrastMask.rt) u.tMask.value = contrastMask.rt.texture;
+  u.uHcEdge.value = HC.edgePx;
+  u.uHcRim.value = HC.rimPx;
+  u.uHcLight.value = HC.light;
+  u.uHcMin.value = HC.minContrast;
   u.uGrainFps.value = colour_grade.grain.fps;
 }
 // The pass's uniforms for this frame (no change to any state: a frame drawn twice is the same frame).
@@ -501,6 +526,8 @@ export function look(opts) {
     },
     toneMap: { agx: A.agx, acesInput: A.acesIn },
     rendererToneMapping: lookRenderer.toneMapping,
+    edged: contrastMask.on ? contrastMask.count : null,
+    edgedWhy: contrastMask.why, // AX-11 item 10b: how many things the high-contrast mask edged in the last drawn frame
   };
 }
 export const lookRenderer = { toneMapping: 'unknown' };

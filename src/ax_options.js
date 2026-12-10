@@ -24,6 +24,8 @@ export const READ_SWITCHES = [
   { key: 'readMenus', id: 'ax.read_menus' },
   { key: 'readPrompts', id: 'ax.read_prompts' },
 ];
+// AX-03 and 5.12.2: motion blur's own switch, off by default (the row's default); the Picture page draws it
+export const MOTION_SWITCHES = [{ key: 'motionBlur', id: 'ax.motion_blur' }];
 const ends = (o) => {
   const m = /(\d+)\s+to\s+(\d+)/.exec((o.values || [])[0] || '');
   return m ? [+m[1], +m[2]] : null;
@@ -38,7 +40,7 @@ export function axRow(id) {
 // the defaults of every row here, by settings key (a slider's number, a switch's on or off)
 export function axDefaults() {
   const d = {};
-  for (const r of [...VOLUMES, ...SOUND_SWITCHES, ...READ_SWITCHES]) d[r.key] = axRow(r.id).def;
+  for (const r of [...VOLUMES, ...SOUND_SWITCHES, ...READ_SWITCHES, ...MOTION_SWITCHES]) d[r.key] = axRow(r.id).def;
   return d;
 }
 // a volume as a share of its slider's length, nought at the bottom and one at the top

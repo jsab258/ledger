@@ -823,6 +823,106 @@
    "basis": "none",
    "chosen": false,
    "note": "The contact shadow is worked out at this share of the picture's width and height."
+  },
+  {
+   "key": "look.motion_blur_taps",
+   "value": 9,
+   "unit": "taps",
+   "group": "look",
+   "src": "5.12.2 switches, code note 2.3 pass 7 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Motion blur, when switched on: taps along each pixel's screen motion."
+  },
+  {
+   "key": "look.motion_blur_max_screen",
+   "value": 0.018,
+   "unit": "share of the screen",
+   "group": "look",
+   "src": "5.12.2 switches, code note 2.3 pass 7 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Motion blur, when switched on: the longest blur, as a share of the screen."
+  },
+  {
+   "key": "look.motion_blur_shutter_max",
+   "value": 0.5,
+   "unit": "share of a frame",
+   "group": "look",
+   "src": "5.12.2 switches, code note 2.3 pass 7 (note value): shutter min(0.5, (1/190) / frame time)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Motion blur, when switched on: the shutter is open at most this share of the frame."
+  },
+  {
+   "key": "look.motion_blur_shutter_s",
+   "value": 0.005263,
+   "unit": "s",
+   "group": "look",
+   "src": "5.12.2 switches, code note 2.3 pass 7 (note value): shutter min(0.5, (1/190) / frame time), 1/190 s",
+   "basis": "none",
+   "chosen": false,
+   "note": "Motion blur, when switched on: the shutter's time, divided by the frame's time."
+  },
+  {
+   "key": "look.motion_blur_cut_m",
+   "value": 3,
+   "unit": "m",
+   "group": "look",
+   "src": "builder's first value (C5, B-122): a camera jump longer than a person's stride in one drawn frame is a cut (a door, a scene), not motion",
+   "basis": "none",
+   "chosen": true,
+   "note": "Motion blur, when switched on: a camera that moved further than this in one drawn frame starts afresh with no blur."
+  },
+  {
+   "key": "look.hc_edge_px",
+   "value": 2,
+   "unit": "px",
+   "group": "look",
+   "src": "builder's first value (C5, B-124): the light line's width at the post chain's size",
+   "basis": "none",
+   "chosen": true,
+   "note": "High contrast: the light edge runs this far outside each edged shape."
+  },
+  {
+   "key": "look.hc_rim_px",
+   "value": 2,
+   "unit": "px",
+   "group": "look",
+   "src": "builder's first value (C5, B-124)",
+   "basis": "none",
+   "chosen": true,
+   "note": "High contrast: the dark rim beyond the light edge, where the background is light."
+  },
+  {
+   "key": "look.hc_light",
+   "value": 0.95,
+   "unit": "display level",
+   "group": "look",
+   "src": "builder's first value (C5, B-124): near white, so the edge never reads as a glow",
+   "basis": "none",
+   "chosen": true,
+   "note": "High contrast: the light edge's level on screen, 0 to 1."
+  },
+  {
+   "key": "look.hc_min_contrast",
+   "value": 7,
+   "unit": "contrast ratio",
+   "group": "look",
+   "src": "AX-11 follow-up item 10b (first value): at least 7 to 1 against what is behind it",
+   "basis": "none",
+   "chosen": false,
+   "note": "High contrast: where the light edge would stand under this against the picture behind it, a dark rim is drawn behind it."
+  },
+  {
+   "key": "look.hc_thing_range_m",
+   "value": 15,
+   "unit": "m",
+   "group": "look",
+   "src": "AX-11 follow-up item 10b (first value): every usable thing the prompt rule covers within 15 m",
+   "basis": "none",
+   "chosen": false,
+   "note": "High contrast: usable things (doors, the cab) are edged within this distance of Frank."
   }
  ]
 }
