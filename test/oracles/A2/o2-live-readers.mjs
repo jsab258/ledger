@@ -30,7 +30,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { REPO, HARNESS, openGame, tickAndWatch, worldRecord, SEEDS, guarded, report } from '../A1/lib.mjs';
 import { LOGS } from './common-logs.mjs';
 const SOURCE = 'STAGE-1-PROMPT 5 A2 Finish ("a reader counting only if it changes simulation state"); TECH-PLAN 2 layer 4; harness/monitors/monitors.mjs deadReaders()';
@@ -46,6 +46,20 @@ function scratchBuild() {
   if (existsSync(root)) rmSync(root, { recursive: true, force: true });
   mkdirSync(root, { recursive: true });
   for (const p of ['src', 'harness', 'data', 'content', 'build.mjs', 'package.json']) if (existsSync(join(REPO, p))) cpSync(join(REPO, p), join(root, p), { recursive: true });
+  // The lettering faces build.mjs ships since C5 (B-110, from production/fonts): taken from the working tree, else from the
+  // repository's objects already on this machine, as build.mjs takes them; without them the copy's page logs a 404 a face
+  // (amended 10 Dec 2026 by hb-20261210-1449-verify; no threshold or judgement changed).
+  const FONTS = 'production/fonts';
+  if (existsSync(join(REPO, FONTS))) cpSync(join(REPO, FONTS), join(root, FONTS), { recursive: true });
+  else {
+    const names = spawnSync('git', ['ls-tree', '-r', '--name-only', 'HEAD', FONTS], { cwd: REPO, encoding: 'utf8' }).stdout || '';
+    for (const name of names.split('\n').filter(Boolean)) {
+      const blob = spawnSync('git', ['cat-file', 'blob', 'HEAD:' + name], { cwd: REPO, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' }, maxBuffer: 64 << 20 });
+      if (blob.status !== 0) continue;
+      mkdirSync(dirname(join(root, name)), { recursive: true });
+      writeFileSync(join(root, name), blob.stdout);
+    }
+  }
   const core = join(root, 'src', 'game', 'core.js');
   let text = readFileSync(core, 'utf8');
   const m = /export function on\(\s*(\w+)\s*,\s*(\w+)\s*\)\s*\{/.exec(text);
