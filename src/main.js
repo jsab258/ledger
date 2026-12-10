@@ -20,7 +20,7 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
-import { look, lookStep } from './render/look.js';
+import { look, lookStep, lookMeter } from './render/look.js';
 import { world_faces as WORLD_FACES } from '../data/letters-and-print.json';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
@@ -1416,13 +1416,18 @@ function fixedStep() {
     const b0 = stopwatch(),
       bodies = makeSpareBodies(); // the next car's body, made ready outside the step (drive.js)
     if (bodies) TICKLOG.noteAfter('car bodies', stopwatch() - b0, bodies, G.t);
-    // C5 (5.12.2 step 2): eye adaptation moves once a logic step, after it, its meter a small render of the game's
-    // camera with the actors placed as the next drawn frame will place them (placeForMeter, B-114); page work, so its
-    // render and pixel read are timed apart from the logic step (A1's budget), as the sounds and car bodies are
-    const l0 = stopwatch();
-    if (lookStep(STEP_SECONDS, hour(), fx.inside, window.LEDGER_NORENDER ? null : { ...gfx(), place: placeForMeter }))
-      TICKLOG.noteAfter('look meter', stopwatch() - l0, 1, G.t);
+    // C5 (5.12.2 step 2): eye adaptation moves once a logic step, after it (maths only); its meter, a small render
+    // of the game's camera, is page work in present() after the steps, never inside this call (B-120)
+    lookStep(STEP_SECONDS, hour(), fx.inside);
   }
+}
+// C5 (5.12.2 step 2; B-120): the eye-adaptation meter, a small render of the game's camera with the actors placed as
+// the next drawn frame will place them (placeForMeter, B-114), read when owed. Page work after the steps, as the
+// drawn frame is: the door's tick and the frame loop both reach it through present(), outside LEDGER.step.
+function meterAfterSteps() {
+  if (window.LEDGER_NORENDER) return;
+  const l0 = stopwatch();
+  if (lookMeter({ ...gfx(), place: placeForMeter })) TICKLOG.noteAfter('look meter', stopwatch() - l0, 1, G.t);
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
@@ -1430,6 +1435,7 @@ let faultList = null;
 function present() {
   if (!faultList) faultList = gameHook().faults;
   showFaults(faultList);
+  meterAfterSteps();
   // On the stepped clock the frame loop no longer runs the words every frame: after the door's steps the
   // words on the page (prompts, bubbles, the clock, subtitles' ends) are brought up to date here, so a read
   // of the screen straight after a tick sees this tick's words.

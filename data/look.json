@@ -116,10 +116,10 @@
   },
   {
    "key": "look.adapt_meter_every_steps",
-   "value": 180,
+   "value": 6,
    "unit": "steps",
    "group": "look",
-   "src": "builder's first value (C5, B-118): every 180 logic steps (3 s) and at once at each street-room turn; a read costs about 26 ms in the harness's software renderer, so a faster rate breaks A1's budget (was 6)",
+   "src": "builder's first value (C5, B-120): every 6 logic steps (0.1 s) and as soon as the camera turns street to room or back; the read is page work after the steps (present), outside the logic step, so A1's budget no longer sets the rate (B-118's 180 undone)",
    "basis": "none",
    "chosen": true,
    "note": "The meter reads the scene every this many logic steps, and at once when the camera turns from street to room or back."
@@ -623,6 +623,206 @@
    "basis": "none",
    "chosen": true,
    "note": "A colour-blind filter: the picture's colour simulated through the matrix, and what that loses shifted into channels the eye still tells apart."
+  },
+  {
+   "key": "look.ao_taps",
+   "value": 12,
+   "unit": "taps",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 and the presets: 12 on medium and high (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow: taps in the spiral round each pixel."
+  },
+  {
+   "key": "look.ao_spiral_turns",
+   "value": 3,
+   "unit": "turns",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow: the spiral's turns."
+  },
+  {
+   "key": "look.ao_radius_m",
+   "value": 0.9,
+   "unit": "m",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow: its radius at 12 m and beyond."
+  },
+  {
+   "key": "look.ao_radius_near_share",
+   "value": 0.6,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value): R x (0.6 + 0.4 x clamp(z / 12))",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow: the share of the radius it keeps at the camera; the rest grows in by 12 m."
+  },
+  {
+   "key": "look.ao_radius_grow_z_m",
+   "value": 12,
+   "unit": "m",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value): R x (0.6 + 0.4 x clamp(z / 12))",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow: the depth by which its radius has grown to the whole."
+  },
+  {
+   "key": "look.ao_bias_m",
+   "value": 0.015,
+   "unit": "m",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value): bias 0.015 + 0.004 z",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow: the bias at the camera."
+  },
+  {
+   "key": "look.ao_bias_per_m",
+   "value": 0.004,
+   "unit": "m per m",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value): bias 0.015 + 0.004 z",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow: the bias added for each metre of depth."
+  },
+  {
+   "key": "look.ao_fade_near_m",
+   "value": 70,
+   "unit": "m",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow starts to fade out at this depth."
+  },
+  {
+   "key": "look.ao_fade_far_m",
+   "value": 140,
+   "unit": "m",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 2 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow is gone at this depth."
+  },
+  {
+   "key": "look.ao_intensity",
+   "value": 1,
+   "unit": "factor",
+   "group": "look",
+   "src": "builder's first value (C5, B-121): Scalable Ambient Obscurance's own default intensity; the code note names the estimator's falloff, not its intensity",
+   "basis": "none",
+   "chosen": true,
+   "note": "The contact shadow: the estimator's strength before the composite's."
+  },
+  {
+   "key": "look.ao_blur_tolerance",
+   "value": 0.04,
+   "unit": "share of depth",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 3 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow's 7-tap bilateral blur: a tap counts less as its depth differs from the centre's, and not at all at this share of the depth."
+  },
+  {
+   "key": "look.ao_upsample_eps",
+   "value": 0.015,
+   "unit": "share of depth",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): weight 1 / (0.015 + |dz| / z)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow's joint bilateral upsample to full size."
+  },
+  {
+   "key": "look.ao_lit_lo",
+   "value": 0.16,
+   "unit": "display luminance",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): smoothstep(0.16, 0.85, luma x exposure)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow fades on lit pixels: below this it is whole."
+  },
+  {
+   "key": "look.ao_lit_hi",
+   "value": 0.85,
+   "unit": "display luminance",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): smoothstep(0.16, 0.85, luma x exposure)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow fades on lit pixels: above this it is at its least."
+  },
+  {
+   "key": "look.ao_strength",
+   "value": 0.95,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): strength 0.95 x (1 - 0.8 x lit)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow's strength on an unlit pixel."
+  },
+  {
+   "key": "look.ao_lit_share",
+   "value": 0.8,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): strength 0.95 x (1 - 0.8 x lit)",
+   "basis": "none",
+   "chosen": false,
+   "note": "How much of the strength a fully lit pixel loses (the ambient-only rule: no grey wash on lit surfaces)."
+  },
+  {
+   "key": "look.ao_tint_r",
+   "value": 0,
+   "unit": "colour",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): tint (0, 0.03, 0.07)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow's faint cool tint, red."
+  },
+  {
+   "key": "look.ao_tint_g",
+   "value": 0.03,
+   "unit": "colour",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): tint (0, 0.03, 0.07)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow's faint cool tint, green."
+  },
+  {
+   "key": "look.ao_tint_b",
+   "value": 0.07,
+   "unit": "colour",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 pass 6 (note value): tint (0, 0.03, 0.07)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow's faint cool tint, blue."
+  },
+  {
+   "key": "look.ao_resolution",
+   "value": 0.5,
+   "unit": "share of the picture",
+   "group": "look",
+   "src": "5.12.5, code note 2.3 passes 1 to 3 (note value: half)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The contact shadow is worked out at this share of the picture's width and height."
   }
  ]
 }

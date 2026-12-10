@@ -228,8 +228,8 @@ export function makeLookPass(ShaderPass) {
 // Eye adaptation (5.12.2 step 2): a 7 by 5 grid of the picture before exposure, centre-weighted, log average; the
 // factor (key / average) to the power 0.85, clamped outdoors 0.6 to 1.0 (never brighter than the pin) and indoors
 // 0.6 to 2.0; eased with a 1.5 s time constant on the logic step. The meter renders the scene small from the game's
-// camera every few steps and at once when the camera's space turns (street to room), so the stepped clock reads the
-// same each run; the frame never moves it.
+// camera every few steps and as soon as the camera's space turns (street to room), as page work after the steps, so
+// the stepped clock reads the same each run; the frame's real time never moves it.
 const L = {
   adaptation: 1,
   target: 1,
@@ -243,6 +243,7 @@ const L = {
   wb: [1, 1, 1],
   since: 1e9,
   sinceTurn: 0,
+  owed: true,
   metered: false,
   logAvg: null,
 };
@@ -321,33 +322,39 @@ function settle(gameHour, indoor) {
   L.wb = whiteBalance(L.grade.white_balance_K);
   L.indoor = !!indoor;
 }
-// One logic step (STEP_SECONDS): meter when due, then ease adaptation toward its target. True when it metered.
-export function lookStep(dt, gameHour, indoor, gfx) {
-  let metered = false;
+// One logic step (STEP_SECONDS): ease adaptation toward its target. Maths only: the meter's render and pixel read
+// are page work after the steps (lookMeter, called where the page shows the steps' result), never inside the step
+// call, so A1's logic step neither pays for them nor hides them (B-120). A street-room turn makes a read owed.
+export function lookStep(dt, gameHour, indoor) {
   const turned = !!indoor !== L.indoor;
   settle(gameHour, indoor);
   L.since++;
   L.sinceTurn = turned ? 0 : L.sinceTurn + 1;
-  const held = L.indoor && L.metered && L.sinceTurn > A.roomSteps; // a room's level is held once the camera has settled
-  if (gfx && !held && (turned || !L.metered || L.since >= A.every)) {
-    const lg = meter(gfx);
-    if (lg !== null) {
-      metered = true;
-      L.since = 0;
-      L.metered = true;
-      L.logAvg = lg;
-      const avg = Math.pow(2, lg) * L.pin * L.unit;
-      const lo = L.indoor ? A.inMin : A.outMin,
-        hi = L.indoor ? A.inMax : A.outMax;
-      L.target = Math.max(lo, Math.min(hi, Math.pow(A.key / Math.max(avg, 1e-6), A.power)));
-    }
-  }
+  if (turned) L.owed = true;
   const lo = L.indoor ? A.inMin : A.outMin,
     hi = L.indoor ? A.inMax : A.outMax;
   L.target = Math.max(lo, Math.min(hi, L.target));
   L.adaptation += (L.target - L.adaptation) * (1 - Math.exp(-dt / A.tau));
   L.adaptation = Math.max(lo, Math.min(hi, L.adaptation));
-  return metered;
+}
+// The meter, as page work after the steps (the door's tick and the frame loop both show their steps' result once,
+// main.js present()): read when owed (a street-room turn, the first read) or every adapt_meter_every_steps steps;
+// a room's level is held once the camera has settled. The read sets the target the next steps ease toward; on the
+// stepped clock it runs at the same step counts each run. True when it metered.
+export function lookMeter(gfx) {
+  const held = L.indoor && L.metered && L.sinceTurn > A.roomSteps; // a room's level is held once the camera has settled
+  if (!gfx || held || !(L.owed || !L.metered || L.since >= A.every)) return false;
+  const lg = meter(gfx);
+  if (lg === null) return false;
+  L.since = 0;
+  L.owed = false;
+  L.metered = true;
+  L.logAvg = lg;
+  const avg = Math.pow(2, lg) * L.pin * L.unit;
+  const lo = L.indoor ? A.inMin : A.outMin,
+    hi = L.indoor ? A.inMax : A.outMax;
+  L.target = Math.max(lo, Math.min(hi, Math.pow(A.key / Math.max(avg, 1e-6), A.power)));
+  return true;
 }
 // 5.12.2 steps 6 and 8 for the last pass: the vignette's corner darkness by state plus the light term at Frank
 // (colour_grade.vignette; AX-11's light cue), and the grain's amplitude by state (the note's 0.02 by day, scaled by

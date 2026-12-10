@@ -17,6 +17,7 @@ import { town } from './town.js';
 import { WATER } from '../map.js';
 import { makeLookPass, lookUniforms, lastPassUniforms, lookRenderer, makeFinalPass, finalPassUniforms, bloomOf } from './look.js';
 import { LookBloomPass } from './bloom.js';
+import { ContactShadowPass } from './ssao.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -26,6 +27,7 @@ let renderer,
   reflRT,
   composer,
   bloom,
+  contact,
   grade,
   lookPass,
   finalPass,
@@ -40,10 +42,11 @@ let renderer,
   blobs,
   roomLight;
 const QUAL = {
-  low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0 },
-  medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0 },
+  // 5.12.5: the contact shadow from the screen (ao) is off on low, as 5.12.7 and the code note's presets have it
+  low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0, ao: false },
+  medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0, ao: true },
   // 5.12.9 item 2: no 4x anti-aliasing on the high-range target; FXAA in the final pass smooths instead
-  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 0 },
+  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 0, ao: true },
 };
 const col = (h) => new THREE.Color(h);
 const C = {
@@ -282,9 +285,15 @@ export function resize(rebuild) {
     ph = Math.max(2, Math.floor(h * fx.scale));
   if (rebuild || !composer) {
     if (composer) composer.dispose();
-    const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
+    // the scene's depth kept as a texture for 5.12.5's contact shadow (the code note: an HDR target with a depth texture)
+    const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa, depthTexture: new THREE.DepthTexture(pw, ph) });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
+    contact = new ContactShadowPass();
+    contact.camera = camera;
+    contact.exposure = () => lookPass.uniforms.uExposure.value;
+    contact.enabled = !!fx.Q.ao;
+    composer.addPass(contact);
     bloom = new LookBloomPass(pw, ph);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
@@ -548,6 +557,7 @@ export function frame(dt, t, cost) {
     g.g.rotation.z = 0.25 * g.dir;
   }
   lookUniforms(lookPass, h, ins);
+  if (contact) contact.enabled = !!fx.Q.ao;
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     const b = bloomOf(ins ? 0 : s.on);
