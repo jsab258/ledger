@@ -419,9 +419,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 118,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 178,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -2245,6 +2245,35 @@
     "output": 12632
    },
    "note": "slice 2 paused (67 builder minutes): bloom chain, split tone, fringe, FXAA, sharpen, grime and contact shadow on the map town, data/look.json, world_faces under the ruled B-109; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed. Read-only guard found build/DECISIONS.md not append-only from the merge base (the advisor's union merge placed B-103 to B-111 before the B-109 audit line); restored and the builder's lines appended again, fault in HANDOFF.json. Guards over the pushed branch clean."
+  },
+  {
+   "run": "hb-20261210-1142-build",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T11:42:51+01:00",
+   "end": "2026-12-10T12:47:00+01:00",
+   "minutes": 64,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 63.0 + one slice 4.6 < 95; reading 63% at 2026-12-10T10:14+01:00 + 0.00 Fable builder hours x f 3.4 (measured, the newest of 5 intervals))",
+   "checkpoint": "407bf8da9",
+   "slice": 3,
+   "status": "paused",
+   "builder_tokens": 377678,
+   "builder_ms": 3598499,
+   "builder_tokens_split": {
+    "fresh_input": 227,
+    "cache_read": 29024101,
+    "cache_write": 376175,
+    "output": 193577
+   },
+   "session_tokens": {
+    "fresh_input": 62,
+    "cache_read": 2274299,
+    "cache_write": 70366,
+    "output": 10047
+   },
+   "note": "slice 3 paused (60 builder minutes): motion blur switch with its Settings row, bevels on free-standing pieces, the contact shadow's lens mended (frames from slice 2's build to be made again before judging), brick tile without repeating dark runs, pass targets disposed on rebuild; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed. A1 tick budget failed once in three runs (town step 3.3 ms against 2 on seed 20261207, chained after A5), passed twice alone; A6 oracles not run. Not built: shared paint layer, texture baker recipes, label atlas, kerb and sill bevels, grime beyond the map town. Read-only guard, hand-off check and the guards over the pushed branch clean; the keeper's last checkpoint holds the hand-off."
   }
  ],
  "reviews": [
@@ -2634,8 +2663,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T08:14+01:00",
-   "percent": 59
+   "at": "2026-12-10T10:14+01:00",
+   "percent": 63
   }
  },
  "flash": {
