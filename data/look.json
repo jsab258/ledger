@@ -1,0 +1,468 @@
+{
+ "file": "look.json",
+ "version": "2026-12-10",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "sources": [
+  "5.12.2 (BLUEPRINT-05-looks-sound.md): exposure, tone map and grade for a grey British October",
+  "production/lane/blueprint/look/SALTLINE-CODE-NOTE-2026-12-01.md (the code note: 2.3 rows 8, 9 and 13; 2.10)",
+  "data/light-weather.json colour_grade, elevation_keys, states, clock_change (the shared grade and light)"
+ ],
+ "open_points": [
+  "Every row is a first value, unmeasured (5.12.2 Status); the note's values are Saltline's, checked against the Hook sheet at the gate.",
+  "The look's numbers left tune.json on 10 Dec 2026 (B-115): tune.json stood 778 bytes under the 500 KB commit cap."
+ ],
+ "numbers": [
+  {
+   "key": "look.adapt_key",
+   "value": 0.12,
+   "unit": "luminance",
+   "group": "look",
+   "src": "5.12.2 step 2, code note 2.10 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Eye adaptation key: factor = (key / log average) to the power adapt_power."
+  },
+  {
+   "key": "look.adapt_power",
+   "value": 0.85,
+   "unit": "ratio",
+   "group": "look",
+   "src": "5.12.2 step 2, code note 2.10 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Eye adaptation power on key / average."
+  },
+  {
+   "key": "look.adapt_time_constant_s",
+   "value": 1.5,
+   "unit": "s",
+   "group": "look",
+   "src": "5.12.2 step 2, code note 2.10 (note value); test/oracles/C5 README (1.5 s of step time)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Adaptation eases with this time constant on the logic step clock."
+  },
+  {
+   "key": "look.adapt_grid_w",
+   "value": 7,
+   "unit": "cells",
+   "group": "look",
+   "src": "5.12.2 step 2, code note 2.10 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Metering grid width (7 by 5, centre-weighted, log average)."
+  },
+  {
+   "key": "look.adapt_grid_h",
+   "value": 5,
+   "unit": "cells",
+   "group": "look",
+   "src": "5.12.2 step 2, code note 2.10 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Metering grid height."
+  },
+  {
+   "key": "look.adapt_centre_sigma",
+   "value": 0.5,
+   "unit": "half screens",
+   "group": "look",
+   "src": "builder's first value (C5, B-110): 5.12.2 says centre-weighted with no weight given",
+   "basis": "none",
+   "chosen": true,
+   "note": "Gaussian centre weight of the metering cells, in half-screen units."
+  },
+  {
+   "key": "look.adapt_outdoor_min",
+   "value": 0.6,
+   "unit": "factor",
+   "group": "look",
+   "src": "5.12.2 step 2 (chosen 13c)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Outdoor clamp low: adaptation may darken the day street."
+  },
+  {
+   "key": "look.adapt_outdoor_max",
+   "value": 1.0,
+   "unit": "factor",
+   "group": "look",
+   "src": "5.12.2 step 2 (chosen 13c); RULINGS 29 Oct (never brightened)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Outdoor clamp high: never brighter than the pin."
+  },
+  {
+   "key": "look.adapt_indoor_min",
+   "value": 0.6,
+   "unit": "factor",
+   "group": "look",
+   "src": "5.12.2 step 2 (note range)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Indoor clamp low."
+  },
+  {
+   "key": "look.adapt_indoor_max",
+   "value": 2.0,
+   "unit": "factor",
+   "group": "look",
+   "src": "5.12.2 step 2 (note range; chosen, DECISIONS line owed 7 Dec)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Indoor clamp high: the street to a dim shop reads as the eye adjusting."
+  },
+  {
+   "key": "look.adapt_meter_every_steps",
+   "value": 6,
+   "unit": "steps",
+   "group": "look",
+   "src": "builder's first value (C5, B-110)",
+   "basis": "none",
+   "chosen": true,
+   "note": "The meter reads the scene every this many logic steps, and at once when the camera turns from street to room or back."
+  },
+  {
+   "key": "look.adapt_meter_width_px",
+   "value": 112,
+   "unit": "px",
+   "group": "look",
+   "src": "builder's first value (C5, B-110)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Width of the small scene render the meter reads."
+  },
+  {
+   "key": "look.adapt_meter_height_px",
+   "value": 64,
+   "unit": "px",
+   "group": "look",
+   "src": "builder's first value (C5, B-110)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Height of the small scene render the meter reads."
+  },
+  {
+   "key": "look.tonemap_agx_share",
+   "value": 0.25,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.2 step 4, code note 2.3 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Tone map: a fixed blend of ACES (Hill fit) and AgX at this AgX share."
+  },
+  {
+   "key": "look.tonemap_aces_input_scale",
+   "value": 1.3,
+   "unit": "factor",
+   "group": "look",
+   "src": "5.12.2 step 4, code note 2.3 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "ACES Hill fit input scale."
+  },
+  {
+   "key": "look.sunset_elevation_deg",
+   "value": -0.833,
+   "unit": "deg",
+   "group": "look",
+   "src": "light-weather.json elevation_keys.how_to_use (\"Sunset is elevation -0.833\"); states state_day",
+   "basis": "none",
+   "chosen": false,
+   "note": "Day above this sun elevation."
+  },
+  {
+   "key": "look.nautical_elevation_deg",
+   "value": -12,
+   "unit": "deg",
+   "group": "look",
+   "src": "light-weather.json states (state_dusk to nautical dusk, -12; state_dawn from nautical dawn)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Dusk ends and dawn begins at this sun elevation."
+  },
+  {
+   "key": "look.small_hours_until_game_hour",
+   "value": 5,
+   "unit": "game hour",
+   "group": "look",
+   "src": "light-weather.json states state_small_hours (00:00 to 05:00, chosen)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Small hours end at this game hour."
+  },
+  {
+   "key": "look.bst_ends_story_day",
+   "value": 14,
+   "unit": "story day",
+   "group": "look",
+   "src": "light-weather.json clock_change (02:00 BST, Sunday 28 Oct 1990; calendar starts 15 Oct = story day 1)",
+   "basis": "none",
+   "chosen": false,
+   "note": "BST until this story day and hour, then GMT, for the sun position."
+  },
+  {
+   "key": "look.bst_ends_game_hour",
+   "value": 2,
+   "unit": "game hour",
+   "group": "look",
+   "src": "light-weather.json clock_change",
+   "basis": "none",
+   "chosen": false,
+   "note": "The hour of the clock change."
+  },
+  {
+   "key": "look.vignette_light_term",
+   "value": 0.25,
+   "unit": "darkness",
+   "group": "look",
+   "src": "light-weather.json colour_grade.vignette.light_term (\"corner darkness = base + 0.25 * (1 - light value at Tom), clamp 0.7\"); 5.12.2 step 6",
+   "basis": "none",
+   "chosen": false,
+   "note": "Corner darkness added per unit of shadow at Frank (AX-11 light cue)."
+  },
+  {
+   "key": "look.vignette_clamp",
+   "value": 0.7,
+   "unit": "darkness",
+   "group": "look",
+   "src": "light-weather.json colour_grade.vignette.light_term (clamp 0.7); 5.12.2 step 6",
+   "basis": "none",
+   "chosen": false,
+   "note": "Corner darkness never above this."
+  },
+  {
+   "key": "look.vignette_inner_radius",
+   "value": 0.3,
+   "unit": "screen",
+   "group": "look",
+   "src": "builder's first value (C5, B-113): 5.12.2 gives the corner's darkness, not the falloff",
+   "basis": "none",
+   "chosen": true,
+   "note": "The vignette starts at this distance from the centre (height-scaled screen units)."
+  },
+  {
+   "key": "look.vignette_corner_radius",
+   "value": 0.751,
+   "unit": "screen",
+   "group": "look",
+   "src": "builder's first value (C5, B-113): the corner's distance in the same units, so the corner darkness is the data's",
+   "basis": "none",
+   "chosen": true,
+   "note": "The vignette reaches its full corner darkness here."
+  },
+  {
+   "key": "look.grain_day",
+   "value": 0.02,
+   "unit": "amplitude",
+   "group": "look",
+   "src": "5.12.2 step 8, code note 2.10 (note value: day maps to 0.02; dusk and night keep colour_grade.grain ratios, chosen 13c)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Grain amplitude by day; by state it scales with colour_grade.grain.intensity_by_state."
+  },
+  {
+   "key": "look.adapt_room_meter_steps",
+   "value": 60,
+   "unit": "steps",
+   "group": "look",
+   "src": "builder's first value (C5, B-114)",
+   "basis": "none",
+   "chosen": true,
+   "note": "In a room the meter reads for this many logic steps after the camera comes in (the camera settles), then the room's level is held for the visit: people moving in a small room never pump the exposure."
+  },
+  {
+   "key": "look.bloom_day_mix",
+   "value": 0.065,
+   "unit": "mix",
+   "group": "look",
+   "src": "5.12.2 step 1, code note 2.10 item 3 (note value: day mixes at 0.065; dusk and night keep colour_grade.bloom_halation.bloom_by_state's ratios, 0.091 and 0.117, chosen 13c)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Bloom's energy-conserving mix by day; by state it scales with colour_grade.bloom_halation.bloom_by_state, and halation_red is put on the same scale (B-115)."
+  },
+  {
+   "key": "look.bloom_levels",
+   "value": 6,
+   "unit": "levels",
+   "group": "look",
+   "src": "5.12.2 step 1, code note 2.3 row 8 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Bloom's levels, the first at half size."
+  },
+  {
+   "key": "look.bloom_karis_luma_scale",
+   "value": 0.08,
+   "unit": "per luma",
+   "group": "look",
+   "src": "5.12.2 step 1, code note 2.3 row 8 (note value: Karis weight 1 / (1 + luma x 0.08) on the first level)",
+   "basis": "none",
+   "chosen": false,
+   "note": "The Karis average's weight on the first downsample, against single bright pixels flickering."
+  },
+  {
+   "key": "look.bloom_clamp",
+   "value": 400,
+   "unit": "scene value",
+   "group": "look",
+   "src": "5.12.2 step 1, code note 2.3 row 8 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Bloom's input is clamped here before the downsample."
+  },
+  {
+   "key": "look.bloom_up_mix",
+   "value": 0.62,
+   "unit": "mix",
+   "group": "look",
+   "src": "5.12.2 step 1, code note 2.3 row 9 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Each upsample mixes this much of the wider level's tent into its own level."
+  },
+  {
+   "key": "look.chromatic_aberration",
+   "value": 0.0013,
+   "unit": "screen x r squared",
+   "group": "look",
+   "src": "5.12.2 step 7, code note 2.10 item 1 (note value; colour_grade.chromatic_aberration 0.04 is on Unreal's scale and maps to it, chosen 13c)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Radial fringe: red and blue fetched at plus and minus (uv - 0.5) x r squared x this."
+  },
+  {
+   "key": "look.split_shadow_r",
+   "value": 0.8,
+   "unit": "multiplier",
+   "group": "look",
+   "src": "5.12.2 step 5, code note 2.10 item 8 (note value: cool shadows 0.80, 1.01, 1.13)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Split toning's shadow colour, red."
+  },
+  {
+   "key": "look.split_shadow_g",
+   "value": 1.01,
+   "unit": "multiplier",
+   "group": "look",
+   "src": "5.12.2 step 5, code note 2.10 item 8 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Split toning's shadow colour, green."
+  },
+  {
+   "key": "look.split_shadow_b",
+   "value": 1.13,
+   "unit": "multiplier",
+   "group": "look",
+   "src": "5.12.2 step 5, code note 2.10 item 8 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Split toning's shadow colour, blue."
+  },
+  {
+   "key": "look.split_luma_lo",
+   "value": 0.03,
+   "unit": "display luma",
+   "group": "look",
+   "src": "5.12.2 step 5, code note 2.10 item 8 (note value: smoothstep(0.03, 0.55, luma))",
+   "basis": "none",
+   "chosen": false,
+   "note": "Split toning's shadow side is full below this display luma."
+  },
+  {
+   "key": "look.split_luma_hi",
+   "value": 0.55,
+   "unit": "display luma",
+   "group": "look",
+   "src": "5.12.2 step 5, code note 2.10 item 8 (note value)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Split toning's shadow side is gone above this display luma."
+  },
+  {
+   "key": "look.split_shadow_night",
+   "value": 0.5,
+   "unit": "share",
+   "group": "look",
+   "src": "5.12.2 step 5 (chosen 13c: night, the shadow side at half; grey day, dusk and bright spell off; the warm side off in every state)",
+   "basis": "none",
+   "chosen": true,
+   "note": "Split toning's shadow side by night; by day and dusk 0, mixed through dusk as the grade is."
+  },
+  {
+   "key": "look.fxaa_edge_threshold_min",
+   "value": 0.0312,
+   "unit": "luma",
+   "group": "look",
+   "src": "5.12.2 step 8, code note 2.3 row 13 (note value): FXAA console style, the lower threshold",
+   "basis": "none",
+   "chosen": false,
+   "note": "FXAA leaves a pixel alone when its local luma range is under this."
+  },
+  {
+   "key": "look.fxaa_edge_threshold",
+   "value": 0.1,
+   "unit": "share of local max",
+   "group": "look",
+   "src": "5.12.2 step 8, code note 2.3 row 13 (note value): FXAA console style, the relative threshold",
+   "basis": "none",
+   "chosen": false,
+   "note": "FXAA leaves a pixel alone when its local luma range is under this share of the local maximum."
+  },
+  {
+   "key": "look.fxaa_edge_sharpness",
+   "value": 8.0,
+   "unit": "factor",
+   "group": "look",
+   "src": "FXAA 3.11's console default edge sharpness (Lottes, NVIDIA, 2011; the note gives only the thresholds); builder's choice",
+   "basis": "none",
+   "chosen": true,
+   "note": "How far FXAA's second pair of taps reaches along the edge."
+  },
+  {
+   "key": "look.unsharp",
+   "value": 0.3,
+   "unit": "amount",
+   "group": "look",
+   "src": "5.12.2 step 8, code note 2.3 row 13 (note value): a 4-tap unsharp mask of 0.3",
+   "basis": "none",
+   "chosen": false,
+   "note": "The final pass's sharpening amount away from edges."
+  },
+  {
+   "key": "look.unsharp_edge_lo",
+   "value": 0.04,
+   "unit": "display luma range",
+   "group": "look",
+   "src": "builder's first value (C5, B-115): the note backs the mask off on edges without a number",
+   "basis": "none",
+   "chosen": true,
+   "note": "The unsharp mask starts easing off at this local luma range."
+  },
+  {
+   "key": "look.unsharp_edge_hi",
+   "value": 0.2,
+   "unit": "display luma range",
+   "group": "look",
+   "src": "builder's first value (C5, B-115)",
+   "basis": "none",
+   "chosen": true,
+   "note": "The unsharp mask is off at and above this local luma range, so hard edges get no halo."
+  },
+  {
+   "key": "look.dither",
+   "value": 0.0039216,
+   "unit": "display value",
+   "group": "look",
+   "src": "5.12.2 step 8, code note 2.3 row 13 (note value): dither of plus or minus 1/255",
+   "basis": "none",
+   "chosen": false,
+   "note": "Dither amplitude in the final pass, against banding in the grey sky."
+  }
+ ]
+}

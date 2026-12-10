@@ -1,13 +1,13 @@
 // Renderer, weather and time of day: overcast sky, real dusk, sodium lamps striking, rain, mist, gulls, the Humber.
-// C5 (5.12.2, 5.4.1, 5.4.3, 5.12.9): the renderer's own tone mapping is off; the look pass (look.js) applies the
-// exposure pin times eye adaptation, light-weather.json's grade and the ACES and AgX tone map, then OutputPass
-// encodes sRGB and the last pass keeps the vignette, grain, hurt and fade. The sky is the overcast gradient alone:
+// C5 (5.12.2, 5.4.1, 5.4.3, 5.12.9): the renderer's own tone mapping is off; the chain is 5.12.2's: bloom in high
+// range (bloom.js), the look pass (look.js: the exposure pin times eye adaptation, light-weather.json's grade and the
+// ACES and AgX tone map), OutputPass's sRGB encode, the last pass (chromatic aberration, split toning, the vignette,
+// hurt and fade) and the final pass (FXAA, unsharp mask, grain, dither). The sky is the overcast gradient alone:
 // 5.12.9's list leaves the sky's moving noise layers out (the sky's photograph is owed art).
 import { THREE, U, OLD, lampMapTexture, noiseTex, blobTex } from './core.js';
 import { stepExtras, extrasShown } from './extras.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { clamp, lerp } from '../util.js';
@@ -15,7 +15,8 @@ import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
 import { WATER } from '../map.js';
-import { makeLookPass, lookUniforms, lastPassUniforms, lookRenderer } from './look.js';
+import { makeLookPass, lookUniforms, lastPassUniforms, lookRenderer, makeFinalPass, finalPassUniforms, bloomOf } from './look.js';
+import { LookBloomPass } from './bloom.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -27,6 +28,7 @@ let renderer,
   bloom,
   grade,
   lookPass,
+  finalPass,
   meterRender,
   sky,
   sun,
@@ -282,7 +284,7 @@ export function resize(rebuild) {
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 0.92);
+    bloom = new LookBloomPass(pw, ph);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
     lookPass = makeLookPass(ShaderPass);
@@ -299,18 +301,27 @@ export function resize(rebuild) {
         uVig: { value: 0.3 },
         uVigIn: { value: 0.3 },
         uVigCorner: { value: 0.75 },
-        uGrain: { value: 0.02 },
-        uGrainFps: { value: 24 },
+        uSplit: { value: 0 },
+        uSplitSh: { value: new THREE.Vector3(1, 1, 1) },
+        uSplitLo: { value: 0.03 },
+        uSplitHi: { value: 0.55 },
+        uCA: { value: 0 },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; uniform float uVig; uniform float uVigIn; uniform float uVigCorner; uniform float uGrain; uniform float uGrainFps; varying vec2 vUv;
-        void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
-          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12)); float v = smoothstep(uVigIn, uVigCorner, vd); float vig = 1.0 - v; c *= 1.0 - uVig * v;
-          float g = fract(sin(dot(vUv * vec2(1920.0, 1080.0) + floor(uTime * uGrainFps) * 61.0, vec2(12.9898, 78.233))) * 43758.5453); c += (g - 0.5) * 2.0 * uGrain;
+      // in display space: chromatic aberration's fetch (radial, the radius squared), then split toning (cool shadows,
+      // by state) and the vignette on the fetched colour, then the hurt edge and the fade
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; uniform float uVig; uniform float uVigIn; uniform float uVigCorner;
+        uniform float uSplit; uniform vec3 uSplitSh; uniform float uSplitLo; uniform float uSplitHi; uniform float uCA; varying vec2 vUv;
+        void main(){ vec2 q = vUv - 0.5; vec2 off = q * dot(q, q) * uCA;
+          vec3 c = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
+          float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c *= mix(mix(vec3(1.0), uSplitSh, uSplit), vec3(1.0), smoothstep(uSplitLo, uSplitHi, l));
+          float vd = length(q * vec2(1.0, 1.12)); float v = smoothstep(uVigIn, uVigCorner, vd); float vig = 1.0 - v; c *= 1.0 - uVig * v;
           c = mix(c, vec3(0.22, 0.0, 0.0), uHurt * (1.0 - vig) * 0.85); gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
     composer.addPass(grade);
+    finalPass = makeFinalPass(ShaderPass);
+    composer.addPass(finalPass);
     if (reflRT) reflRT.dispose();
     reflRT = fx.Q.refl
       ? new THREE.WebGLRenderTarget(
@@ -323,6 +334,7 @@ export function resize(rebuild) {
   }
   composer.setPixelRatio(1);
   composer.setSize(pw, ph);
+  finalPass.uniforms.uTexel.value.set(1 / pw, 1 / ph);
   if (reflRT)
     reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
 }
@@ -535,17 +547,20 @@ export function frame(dt, t, cost) {
     g.r.rotation.z = -fl;
     g.g.rotation.z = 0.25 * g.dir;
   }
+  lookUniforms(lookPass, h, ins);
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
-    bloom.strength = ins ? 0.22 : 0.3 + n * 0.22 + w.mist * 0.12;
+    const b = bloomOf(ins ? 0 : s.on);
+    bloom.strength = b.strength;
+    bloom.halation = b.halation;
   }
   grade.uniforms.uTime.value = t;
   grade.uniforms.uHurt.value = fx.hurt;
   grade.uniforms.uFade.value = fx.fade;
   grade.uniforms.uNight.value = n;
   grade.uniforms.uLight.value = fx.light;
-  lookUniforms(lookPass, h, ins);
   lastPassUniforms(grade, fx.light);
+  finalPassUniforms(finalPass, t);
   renderReflection();
   composer.render(dt);
   // hold the frame rate by trading resolution

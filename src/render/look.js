@@ -33,6 +33,21 @@ const A = {
   vigCorner: num('look.vignette_corner_radius'),
   grainDay: num('look.grain_day'),
   acesIn: num('look.tonemap_aces_input_scale'),
+  bloomDay: num('look.bloom_day_mix'),
+  ca: num('look.chromatic_aberration'),
+  splitR: num('look.split_shadow_r'),
+  splitG: num('look.split_shadow_g'),
+  splitB: num('look.split_shadow_b'),
+  splitLo: num('look.split_luma_lo'),
+  splitHi: num('look.split_luma_hi'),
+  splitNight: num('look.split_shadow_night'),
+  fxaaMin: num('look.fxaa_edge_threshold_min'),
+  fxaaEdge: num('look.fxaa_edge_threshold'),
+  fxaaSharp: num('look.fxaa_edge_sharpness'),
+  unsharp: num('look.unsharp'),
+  unsharpLo: num('look.unsharp_edge_lo'),
+  unsharpHi: num('look.unsharp_edge_hi'),
+  dither: num('look.dither'),
 };
 const SUNSET = num('look.sunset_elevation_deg'),
   NAUTICAL = num('look.nautical_elevation_deg'),
@@ -339,7 +354,79 @@ export function lastPassUniforms(pass, lightAtFrank) {
   u.uVig.value = Math.min(A.vigClamp, base + A.vigTerm * (1 - Math.max(0, Math.min(1, lightAtFrank))));
   u.uVigIn.value = A.vigIn;
   u.uVigCorner.value = A.vigCorner;
-  const gi = colour_grade.grain.intensity_by_state;
+  // step 5: split toning, the shadow side at half by night and off by day and dusk (mixed through dusk as the grade
+  // is); the warm side off in every state (chosen 13c)
+  u.uSplit.value = byState({ day: 0, dusk: 0, night: A.splitNight }, L.state, L.elev);
+  u.uSplitSh.value.set(A.splitR, A.splitG, A.splitB);
+  u.uSplitLo.value = A.splitLo;
+  u.uSplitHi.value = A.splitHi;
+  // step 7: chromatic aberration, radial with the radius squared (colour_grade's 0.04 maps to the note's 0.0013)
+  u.uCA.value = A.ca;
+}
+// Step 1's strength by state: colour_grade.bloom_halation.bloom_by_state scaled so day mixes at the note's 0.065
+// (dusk and night keep the data's ratios: 0.091, 0.117); halation_red on the same scale, while the lamps burn (B-115).
+export function bloomOf(lampsOn) {
+  const bh = colour_grade.bloom_halation,
+    scale = A.bloomDay / bh.bloom_by_state.day;
+  return {
+    strength: scale * byState(bh.bloom_by_state, L.state, L.elev),
+    halation: scale * bh.halation_red * Math.max(0, Math.min(1, lampsOn)),
+  };
+}
+// Step 8, the final pass: FXAA (console style, thresholds 0.0312 and 0.10), a 4-tap unsharp mask of 0.3 eased off on
+// edges, grain by state at 24 fps (lighter in highlights and in black) and dither of plus or minus 1/255, as the code
+// note's final pass (2.3 row 13) does them, in display space after the sRGB encode.
+export function makeFinalPass(ShaderPass) {
+  return new ShaderPass({
+    uniforms: {
+      tDiffuse: { value: null },
+      uTexel: { value: new THREE.Vector2(1 / 1280, 1 / 800) },
+      uTime: { value: 0 },
+      uGrain: { value: A.grainDay },
+      uGrainFps: { value: colour_grade.grain.fps },
+      uEdgeMin: { value: A.fxaaMin },
+      uEdge: { value: A.fxaaEdge },
+      uEdgeSharp: { value: A.fxaaSharp },
+      uSharp: { value: A.unsharp },
+      uSharpLo: { value: A.unsharpLo },
+      uSharpHi: { value: A.unsharpHi },
+      uDither: { value: A.dither },
+    },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uTexel; uniform float uTime; uniform float uGrain; uniform float uGrainFps;
+      uniform float uEdgeMin; uniform float uEdge; uniform float uEdgeSharp; uniform float uSharp; uniform float uSharpLo; uniform float uSharpHi; uniform float uDither; varying vec2 vUv;
+      float lu(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+      vec4 tap(vec2 uv){ vec3 c = texture2D(tDiffuse, uv).rgb; return vec4(c, lu(c)); }
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      vec3 fxaa(vec3 rgbM, float lumaM){
+        float lNW = tap(vUv + vec2(-0.5, -0.5) * uTexel).w, lNE = tap(vUv + vec2(0.5, -0.5) * uTexel).w + 1.0 / 384.0;
+        float lSW = tap(vUv + vec2(-0.5, 0.5) * uTexel).w, lSE = tap(vUv + vec2(0.5, 0.5) * uTexel).w;
+        float lMax = max(max(lNW, lSW), max(lNE, lSE)), lMin = min(min(lNW, lSW), min(lNE, lSE));
+        if (max(lMax, lumaM) - min(lMin, lumaM) < max(uEdgeMin, lMax * uEdge)) return rgbM;
+        float sw = lSW - lNE, se = lSE - lNW;
+        vec2 d1 = normalize(vec2(sw + se, sw - se) + 1e-6);
+        vec4 n1 = tap(vUv - d1 * uTexel * 0.5), p1 = tap(vUv + d1 * uTexel * 0.5);
+        vec2 d2 = clamp(d1 / (min(abs(d1.x), abs(d1.y)) * uEdgeSharp + 1e-6), -2.0, 2.0);
+        vec4 n2 = tap(vUv - d2 * uTexel * 2.0), p2 = tap(vUv + d2 * uTexel * 2.0);
+        vec4 a = n1 + p1, b = (n2 + p2) * 0.25 + a * 0.25;
+        return (b.w < lMin || b.w > lMax) ? a.rgb * 0.5 : b.rgb; }
+      void main(){ vec4 m = tap(vUv);
+        vec3 c = fxaa(m.rgb, m.w);
+        vec4 n = tap(vUv + vec2(0.0, -uTexel.y)), s = tap(vUv + vec2(0.0, uTexel.y)), w = tap(vUv + vec2(-uTexel.x, 0.0)), e = tap(vUv + vec2(uTexel.x, 0.0));
+        float edge = max(max(n.w, s.w), max(max(w.w, e.w), m.w)) - min(min(n.w, s.w), min(min(w.w, e.w), m.w));
+        vec3 blur = (n.rgb + s.rgb + w.rgb + e.rgb) * 0.25;
+        c += (m.rgb - blur) * uSharp * (1.0 - smoothstep(uSharpLo, uSharpHi, edge));
+        float l = clamp(lu(c), 0.0, 1.0);
+        float g = hash(vUv * vec2(1920.0, 1080.0) + floor(uTime * uGrainFps) * 61.0);
+        c += (g - 0.5) * 2.0 * uGrain * 4.0 * l * (1.0 - l);
+        c += (hash(vUv * vec2(1931.0, 1087.0) + floor(uTime * uGrainFps) * 17.0 + 7.0) - 0.5) * 2.0 * uDither;
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
+  });
+}
+export function finalPassUniforms(pass, t) {
+  const u = pass.uniforms,
+    gi = colour_grade.grain.intensity_by_state;
+  u.uTime.value = t;
   u.uGrain.value = (A.grainDay * byState(gi, L.state, L.elev)) / gi.day;
   u.uGrainFps.value = colour_grade.grain.fps;
 }

@@ -4928,6 +4928,132 @@
    ],
    "x-made": "wave 1, read from the file 2026-11-24 after its review and fixes; the hand rules in validate_data.py add what a format cannot say"
   },
+  "look.json": {
+   "type": "object",
+   "properties": {
+    "clock": {
+     "type": "object",
+     "properties": {
+      "realSecondsPerGameHour": {
+       "type": "integer"
+      }
+     }
+    },
+    "file": {
+     "type": "string"
+    },
+    "numbers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "alias_of": {
+        "type": "string"
+       },
+       "band_max": {
+        "type": "number"
+       },
+       "band_min": {
+        "type": "number"
+       },
+       "basis": {
+        "type": "string"
+       },
+       "chosen": {
+        "type": "boolean"
+       },
+       "group": {
+        "type": "string"
+       },
+       "key": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "old": {
+        "type": "object",
+        "properties": {
+         "clock": {
+          "type": "string"
+         },
+         "value": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        },
+        "required": [
+         "clock",
+         "value"
+        ]
+       },
+       "src": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "superseded_by": {
+        "type": "string"
+       },
+       "unit": {
+        "type": "string"
+       },
+       "value": {
+        "type": [
+         "array",
+         "boolean",
+         "null",
+         "number",
+         "string"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "working_value": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "basis",
+       "chosen",
+       "group",
+       "key",
+       "src",
+       "unit",
+       "value"
+      ]
+     }
+    },
+    "open_points": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "version": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "clock",
+    "file",
+    "numbers",
+    "open_points",
+    "sources",
+    "version"
+   ],
+   "x-made": "C5 (10 Dec 2026, B-115): tune.json's row format for the look's numbers (5.12.2's chain), moved out of tune.json at its 500 KB commit cap"
+  },
   "police.json": {
    "type": "object",
    "properties": {
