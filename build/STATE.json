@@ -419,9 +419,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 2,
-   "slices_left": 2,
-   "builder_minutes": 100.6,
+   "slices": 3,
+   "slices_left": 1,
+   "builder_minutes": 146.6,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -2232,6 +2232,36 @@
     "cache_read": 3990453,
     "cache_write": 76099,
     "output": 12671
+   }
+  },
+  {
+   "run": "c5cmp-20261210-1255-opus",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T12:55:05+01:00",
+   "end": "2026-12-10T13:43:24+01:00",
+   "minutes": 48.3,
+   "slice": 3,
+   "status": "building (paused)",
+   "did": "C5 comparison, opus arm, slice 3 (attempt 1): ready-made start matched, preflight OK, builder on Claude Opus 5.5 at maximum effort for 46 minutes, returned paused. Builder reports the eye-adaptation meter moved out of the step into present(), reading every 6 steps again, with A1-O2 passing alone on both seeds (B-120); 5.12.5's contact shadow (B-121), paint layer (B-126) and sign wear (B-125); the motion blur switch, off by default (B-122), and no depth of field switch since the browser draws none (B-123); AX-11's high-contrast switch, off by default (B-124); 47 new rows in data/look.json. O1 to O4 and O7 green on both seeds on the head build; O5 red only for owed font files and OFL text; O6 and O8 machine screens green with judges owed. Left for the last slice: the 0.02 m bevel, the baker's new recipes, the edge on pickups, stairs and indoor things, the labels' atlas. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid.",
+   "model": "Claude Opus 5.5",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "fixed by the C5 comparison's arm (opus), his pick of 9 Dec: one subagent on Claude Opus 5.5 at maximum effort",
+   "checkpoint": "d024f082d",
+   "builder_tokens": 312742,
+   "builder_ms": 2761857,
+   "builder_tokens_split": {
+    "fresh_input": 316,
+    "cache_read": 30753802,
+    "cache_write": 311375,
+    "output": 137322
+   },
+   "session_tokens": {
+    "fresh_input": 66,
+    "cache_read": 3686438,
+    "cache_write": 61990,
+    "output": 10255
    }
   }
  ],
