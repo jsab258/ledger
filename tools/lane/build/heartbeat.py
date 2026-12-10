@@ -177,6 +177,15 @@ def burn_rate(state, counted):
         if hrs >= 2:
             rates.append((cur["percent"] - prev["percent"]) / hrs)
     if not rates:
+        # advisor, 10 Dec: his PC's reading rows never carry a build-only mark, so r stayed at 12 an hour and the
+        # build stopped at 73% (73 + 12 = 85). Without a build-only interval, r is the whole account's rate over
+        # the newest stretch of at least four session hours since the reset: all use counted (the advisor's and his
+        # own), so it never understates the build's; still capped at 12.
+        for j in range(len(counted) - 2, -1, -1):
+            hrs = session_hours(state, counted[j]["at"], counted[-1]["at"])
+            if hrs >= 4:
+                rate = max(0.0, (counted[-1]["percent"] - counted[j]["percent"]) / hrs)
+                return min(rate, R_DEFAULT), "all use over the newest %.1f session hours (no build-only mark)" % hrs
         return R_DEFAULT, "no build-only interval measured yet"
     if len(rates) >= 2 and rates[-1] > R_DEFAULT and rates[-2] > R_DEFAULT:
         return rates[-1], "two build-only intervals in a row above 12"
