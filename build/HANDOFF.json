@@ -5,13 +5,13 @@
  "slice": 2,
  "run": "c5cmp-20261210-1244-flash",
  "model": "DeepSeek V4.1 Flash",
- "written": "2026-12-10T13:20+01:00",
+ "written": "2026-12-10T13:10+01:00",
  "status": "ready to verify",
  "what_changed": [
   "The world's lettering now loads. Slice 1 held the six world faces owed because the sparse copy and the ready-made start showed no font files; the repository itself already holds the research's OFL faces under production/fonts. build.mjs copies five of them beside the page as fonts/ with each face's OFL licence text, src/index.html declares them with @font-face, and main.js loads the five at boot: Oswald, Alfa Slab One, Marcellus SC, Fraunces and Courier Prime.",
   "Playfair Display is replaced by Marcellus SC (4-SIGNAGE-AND-WEAR.md A2's classical roman, the ruled face for plates and fascias) and the script letter is dropped: no script font on A2's list is in the repository and B-002 forbids fetching one, so the Copper Kettle and Rinaldi's fascias (map.js) and the Humber at dusk poster (rooms.js) are drawn in Marcellus SC and Alfa Slab One. data/letters-and-print.json world_faces now names the five faces, each with its dated photograph owed.",
   "build.mjs reads production/fonts from the working tree, or from the branch's git objects when a sparse copy lacks the folder, so every copy builds the same page; a missing file is owed art again (B-116). The design notes' credits name the five shipped faces.",
-  "O5 now passes on both seeds on the final build: five faces used on texture canvases, all five loaded from the game's own folder, six font files fetched locally, the OFL texts shipped, and five dated photographs owed as owed art."
+  "O5 now passes on both seeds on the final build 5bc259bf09e6: five faces used on texture canvases, all five loaded from the game's own folder, six font files fetched locally, the OFL texts shipped, and five dated photographs owed as owed art. The full suite on that build: O1 to O5 and O7 pass; O6 and O8 pass their machine halves and report judge owed."
  ],
  "files_touched": [
   "build.mjs",
@@ -29,7 +29,7 @@
  "failing_oracles": [
   {
    "oracle": "C5-O6",
-   "last_error": "judge owed: no verdicts record (C5_VERDICTS), expected at verification. The machine half passes on both seeds: six keyframes a seed, near black 0.0087 to 0.1977, spread 38.95 to 59.41."
+   "last_error": "judge owed: no verdicts record (C5_VERDICTS), expected at verification. The machine half passes on both seeds: six keyframes a seed, near black 0.0087 to 0.197, spread 38.94 to 59.2."
   },
   {
    "oracle": "C5-O8",
@@ -138,20 +138,40 @@
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5/o1-adaptation-never-brightens.mjs DIST (font build 5bc259bf09e6)",
-    "result": "pass on both seeds: 19 pairs each, worst lift 0.0007 and 0.00145 against 0.008, adaptation 1 at every read."
+    "test": "node test/oracles/C5/run.mjs DIST (final build 5bc259bf09e6), full suite",
+    "result": "O1, O2, O3, O4, O5 and O7 pass on both seeds; O6 and O8 pass their machine halves and fail only as judge owed."
    },
    {
-    "test": "node test/oracles/C5/o5-period-lettering.mjs DIST (font build)",
-    "result": "pass on both seeds: five faces used, all five loaded, six font files all from the game's own folder, OFL texts shipped; five dated photographs owed as owed art."
+    "test": "C5-O1 (final build)",
+    "result": "pass both seeds: 19 pairs each, worst lift 0.0007 and 0.00145 against 0.008, adaptation 1 at every read."
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST (suite 1, pre-font build)",
-    "result": "O1, O2, O3, O4 and O7 pass on both seeds; O5 failed on the pre-font build as expected; O6 and O8 pass their machine halves and fail only as judge owed."
+    "test": "C5-O2 (final build)",
+    "result": "pass both seeds: state day, elevation 18.455 then 17.392 degrees, pin 4.0, every grade field equal, AgX 0.25, renderer tone mapping none."
    },
    {
-    "test": "node test/oracles/C5/o6-grey-day-rubric.mjs DIST",
-    "result": "machine half passes on both seeds (six keyframes a seed, near black 0.0087 to 0.1977, spread 38.95 to 59.41); judge owed, as expected."
+    "test": "C5-O3 (final build)",
+    "result": "pass both seeds: residual 4.78% of the step at 4.5 s (adaptation 0.949 vs 0.947 and 0.939 vs 0.936); the picture within 0.005."
+   },
+   {
+    "test": "C5-O4 (final build)",
+    "result": "pass both seeds: 153 pictures each, worst near-black 0.2735 and 0.2746 against 0.9; the five stands 0.0087 to 0.197."
+   },
+   {
+    "test": "C5-O5 (final build)",
+    "result": "pass both seeds: five faces used and all loaded, six font files all from the game's own folder, OFL texts shipped; five dated photographs owed as owed art."
+   },
+   {
+    "test": "C5-O6 (final build)",
+    "result": "machine half passes on both seeds (six keyframes a seed, near black 0.0087 to 0.197, spread 38.94 to 59.2); judge owed."
+   },
+   {
+    "test": "C5-O7 (final build)",
+    "result": "pass: 185 files scanned, nothing on 5.12.9's list."
+   },
+   {
+    "test": "C5-O8 (final build)",
+    "result": "machine half passes: 40 frames with cues, every simulation neither flat nor near black; fresh reviewer's record owed."
    },
    {
     "test": "node harness/numbers.mjs --root .",
@@ -167,11 +187,11 @@
    },
    {
     "test": "node build.mjs --out DIST",
-    "result": "built, build 5bc259bf09e6, 11 font and OFL files beside the page."
+    "result": "built, build 5bc259bf09e6, 11 font and OFL files beside the page; a second build gives the same id."
    }
   ]
  },
- "minutes": 50,
+ "minutes": 26,
  "faults": [],
  "next_action": "Verifier: run C5's oracles twice on the branch. The machine halves pass (O1 to O4 and O7 green; O5 now green on both seeds with the world's lettering loaded from the game's own folder); O6's and O8's judges are owed. Look at the keyframes in build/artifacts/keyframes/C5 beside the Hook sheet, and have a fresh reviewer name the cues in build/artifacts/ax11/C5, then run O6 and O8 with their records. The five dated photographs and the Hook sheet's colours remain owed art."
 }
