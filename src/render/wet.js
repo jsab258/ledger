@@ -118,9 +118,10 @@ function nearestBoxes(e) {
   for (let i = 0; i < BOXES; i++) {
     const b = by[i] && by[i].b;
     // map frame (x east, y north, z up) to the drawn world (x, y up, z minus map y)
+    // the patch's box is the cover's own grown by the soft edge: the fade from wet to dry lies outside the cover (B-128)
     if (b) {
-      uShMin.value[i].set(b.min[0], b.min[2], -b.max[1]);
-      uShMax.value[i].set(b.max[0], b.max[2], -b.min[1]);
+      uShMin.value[i].set(b.min[0] - EDGE_M, b.min[2], -b.max[1] - EDGE_M);
+      uShMax.value[i].set(b.max[0] + EDGE_M, b.max[2], -b.min[1] + EDGE_M);
     } else {
       uShMin.value[i].set(1e9, 1e9, 1e9);
       uShMax.value[i].set(-1e9, -1e9, -1e9);
@@ -340,7 +341,7 @@ export function wetFrame(scene, camera) {
 // pixel its applied wetness as an untoned grey; what is not a lit surface (the sky, glass, rain, lights) is left out.
 // what the streaks read of the wet state (the nearest sheltered boxes), and the streaks' own count for the wet read
 // (5.12.4's S line: streak count and share logged by weather)
-export const wetUniforms = () => ({ boxes: BOXES, uWetShMin: uShMin, uWetShMax: uShMax, uWetSunC });
+export const wetUniforms = () => ({ boxes: BOXES, edge: EDGE_M, uWetShMin: uShMin, uWetShMax: uShMax, uWetSunC });
 let streaks = null;
 export function wetRain(log) {
   streaks = log;

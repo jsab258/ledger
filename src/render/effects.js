@@ -267,7 +267,7 @@ function mkRain(density) {
       depthWrite: false,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
-      defines: { WET_BOXES: wu.boxes },
+      defines: { WET_BOXES: wu.boxes, WET_EDGE: wu.edge.toFixed(3) }, // the boxes handed over are grown by the soft edge; rain stops at the cover's own edge
       uniforms: {
         uCam: { value: new THREE.Vector3() },
         uOld: U.uOld,
@@ -300,7 +300,7 @@ function mkRain(density) {
         vec3 wp = rel + uCam + normalize(cross(vel, rel)) * position.x * w;
         vec3 world = wp + uOld;
         float cover = 0.0;
-        for (int i = 0; i < WET_BOXES; i++) { vec3 a = world - uWetShMin[i], b = uWetShMax[i] - world; cover = max(cover, step(0.0, min(min(a.x, b.x), min(a.z, b.z))) * step(0.0, b.y)); }
+        for (int i = 0; i < WET_BOXES; i++) { vec3 a = world - uWetShMin[i], b = uWetShMax[i] - world; cover = max(cover, step(WET_EDGE, min(min(a.x, b.x), min(a.z, b.z))) * step(0.0, b.y)); }
         vec3 e = abs(p) / (0.5 * uBox);
         vA = (uDrop.w / w) * smoothstep(uFade.x, uFade.y, d) * (1.0 - smoothstep(0.8, 1.0, max(e.x, max(e.y, e.z)))) * (1.0 - cover) * step(0.0, world.y) * (1.0 - 0.6 * position.y);
         vL = texture2D(uLampMap, (wp.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, wp.y));

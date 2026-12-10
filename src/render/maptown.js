@@ -1026,12 +1026,11 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, posts, M.iron, 'shelter posts');
     put(g, panels, paint('#2f3a33', 'paint_iron'), 'shelter panels');
     put(g, panes, M.glass, 'shelter glass');
-    // C6 (5.12.1 Dry under awnings): the shelter's box, map frame, from its floor to the roof's underside. Its soft
-    // edge lies outside the roof's own edge, so everything under the roof, the shelter's own posts and panels
-    // among it, is dry (B-128)
-    // the floor is the shelter's own base as it is built here (map height 0, the quay's apron), not the made
-    // ground's level by the road: the first box stood 0.115 m over the real floor, and the floor under the roof drew wet
-    const over = lookNum('look.wet_shelter_roof_over_m') + lookNum('look.wet_shelter_edge_m');
+    // C6 (5.12.1 Dry under awnings): the shelter's box, map frame: its roof's own plan, from its floor to the roof's
+    // underside. The floor is the shelter's own base as it is built here (map height 0, the quay's apron), not the
+    // made ground's level by the road: the first box stood 0.115 m over the real floor, and that floor drew wet. The
+    // patch's soft edge lies outside this box (B-128), so everything under the roof is dry.
+    const over = lookNum('look.wet_shelter_roof_over_m');
     wetShelter({ id: p.id, kind: 'shelter', min: [b.x0 - over, b.y0 - over, 0], max: [b.x1 + over, b.y1 + over, h] });
   }
   for (const p of plots) {
