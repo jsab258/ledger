@@ -2303,6 +2303,23 @@
     "output": 8496
    },
    "note": "slice 4 paused (50 builder minutes), the attempt's last: worn paint layer on the map town's painted timber and iron (B-124), kerb and sill bevels (B-125), relief normal maps on brick, stone and ground tiles (B-126), motion blur run on low and medium; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed (judge frames from build 24b1aa03c480 only); A1 O1, O6, O8, O9, O11, A4a (O3 judge owed), A5 and A6 pass; A1 tick budget passes run by itself (failed once on the build before, run beside other commands). Not built: the texture baker, the label atlas, grime beyond the map town. Read-only, hand-off and commit guards clean; slices_left now 0."
+  },
+  {
+   "run": "hb-20261210-1350-verify",
+   "role": "verify",
+   "step": "C5",
+   "start": "2026-12-10T13:50:05+01:00",
+   "end": "2026-12-10T14:48:00+01:00",
+   "minutes": 58,
+   "did": "C5 check begun, not finished: ready-made start matched; stage-1-wip/C5 brought up to date in a scratch copy (not pushed); checks 1, 2, 3 and 7 pass on build 24b1aa03c480 (O6 and O8 judged: 12 keyframes and 120 colour-blind pictures pass); check 4 all but A2 O2 (A1 eleven, A3 to A6 pass); check 5 static half clean, runtime monitors not run; check 6 begun, nothing overturned. C5 oracle amendment 874a69e31: the second route hook for O3 and O4 (H refused before New game, P applied). All in in_hand for the next verify session",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 253,
+    "cache_read": 21541986,
+    "cache_write": 215204,
+    "output": 41127
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2656,7 +2673,35 @@
    "why": "the builder's flag B-109: no record holds a dated photograph per face and no builder may fetch one; 5.12.9 item 12 asks for period faces from dated sources"
   }
  ],
- "in_hand": null,
+ "in_hand": {
+  "step": "C5",
+  "job": "check (slices ran out: attempt 1 as it stands)",
+  "by": "hb-20261210-1350-verify",
+  "at": "2026-12-10T14:47:00+01:00",
+  "commits": {
+   "branch": "origin/stage-1-wip/C5 at 5f501347b",
+   "stage_1_build": "3203ca7a7 when checked; 874a69e31 after this session's oracle amendment (route hook only, the oracle files otherwise as run)",
+   "build": "24b1aa03c480 (matches the builder's)",
+   "merge_base": "git merge-base origin/stage-1-wip/C5 origin/stage-1-build"
+  },
+  "done": {
+   "1": "pass: read-only guard clean (merge base to origin/stage-1-wip/C5); append-only logs; no image added; largest data/tune.json 509,528 bytes under the 512,000 cap (B-112 moved new rows to data/look.json); hand-off valid (handoff_check.py: slice, C5, attempt 1), faults empty; no force-push (red commit c57cf1cd4 an ancestor)",
+   "2": "pass: O1 to O8 on both seeds, twice, the same pass and fail record and misses (O6 and O8 judged on run 2; run 1 had them judge owed). Picture-derived numbers differ run to run by under 0.6% (adaptation 1 against 0.9992; O3 aFinal 1.4886 against 1.4944), presentation only, the cause B-119 names (the picture measure on the software renderer); noted, not a fail",
+   "judges": "O6: all 12 keyframes (C5-1990, C5-20261207) pass all four criteria, keyframe_rubric.py 0 problems; grey-day line: cool, desaturated, never brightened, beside the Hook sheet right in kind (less shopfront colour and more haze than the sheet: art, C1b and C4). O8: 120 simulated pictures (40 frames x 3) read before any normal picture, every cue named and readable (four prompts). Records kept outside git at /home/claude/judge in that session; a new session must make the frames and judge again (they are deterministic in the machine screens: 4 of 6 stands identical between seeds)",
+   "3": "pass: route by pick H on 1990, refused by the harness's RouteError (the wait falls before the driver's first press, at the title, clock 1053, before New game sets 15:36: not valid for that run); picked again P on both seeds: O3 and O4 pass under P on 1990 and 20261207, P applied whole (complete true)",
+   "4": "nearly: A1 all eleven pass (O5 with LEDGER_NODE_MODULES set to the ready-made start's node_modules, its acorn; without it O5 cannot find acorn); A4 O1 to O4 pass (S01 from New game); A6 O1 to O5 pass (the step before); A5 O1 to O4 pass; A3 O1 to O4 pass; A4a O1, O2, O4 pass and O3's machine half passes, judged half not asked (as at A5 and A6); A2 O1 and O3 pass (O3 needs ue-probe, production/specs and tools/lane in the sparse set); A2 O2 (live readers) not reached: its scratch build's server threw ERR_HTTP_HEADERS_SENT in this copy, cause not run down (check the copy's sparse set first; it passed at A6's check)",
+   "5": "partly: dead rules 0; determinism lint 0 in 122 files; numbers lint 0 over in 118 files; data validator 0 failures in 290 files; door outputs valid (97,479 lines over the C5 runs). Not run: the runtime monitors over 6,000 ticks a seed on this build and on the head (FAULTS, tick budget, position guard, money, scans)",
+   "6": "begun: B-103 to B-126 read, none overturned so far; sky shader read against 5.12.9 (no cloud deck; harbour mist and distance fog pre-existing, unchanged, carried to C6 against his no-fog ruling of 25 Nov); cover_check clean (641 lines, shares 100.0)",
+   "7": "pass: all seven Builds rows homed (5.4.1 5.4.3 5.10 5.12.2 src/render/look.js; 5.12.5 src/render/grime.js; 5.12.9 AX-11 src/render/effects.js); no save bump; hand-off valid"
+  },
+  "left": "check 4: A2 O2 alone; check 5: the runtime monitors over 6,000 ticks a seed on this build and on the head (FAULTS, tick budget, position guard, money, scans); check 6: the audit line. Then, if all pass: C5 green (squash merge, COVERAGE-1.csv code homes and green, CODEBASE-MAP.md regenerated, STATE). If neither commit has moved, checks 1 to 3 and 7 and the rest of 4 stand; the judges' records must be made again with the frames",
+  "notes": [
+   "the cab radio's knob canvas is drawn on every face of its box (src/render/maptown.js, pre-existing), so from above two radios read as a pair of dice: a content-rule risk for C4's shop interiors",
+   "not built in 5.12.5: the texture baker and the label atlas (the hand-off says so); the Finish does not test them; for the advisor",
+   "B-107: no picture cue of being hurt now; for B4",
+   "data/tune.json at 509,528 of 512,000 bytes"
+  ]
+ },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
   "o2_ruling": {
