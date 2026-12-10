@@ -77,8 +77,8 @@ def who(step, flash_on, flash_from_seen, skip=()):
     if flash_on and flash_from_seen:
         if ab == "fable" or ab == "opus":
             return "%s (this try)" % ab.capitalize()
-        if step.get("id") in skip:  # a look or feel step (the flash block's skip_steps): Fable at maximum, his pick of 9 Dec
-            return "Fable at maximum"
+        if step.get("id") in skip:  # a look step (the flash block's look_steps): Flash first, Fable as the last resort, his pick of 10 Dec 16:08
+            return "Flash twice, then Fable"
         return "Flash twice, then Opus"  # his pick of 9 Dec 21:29: never Fable on a functional step
     return b.split(",")[0].capitalize() if b else ""
 
@@ -157,7 +157,7 @@ def main(state_path, tracker_path):
         else:
             state = "ahead"
         out.append({"id": s.get("id"), "title": s.get("title", ""), "share": s.get("share", 0), "state": state,
-                    "who": who(s, bool(fb), seen, tuple((fb or {}).get("skip_steps") or ()))})
+                    "who": who(s, bool(fb), seen, tuple((fb or {}).get("look_steps") or (fb or {}).get("skip_steps") or ()))})
     tr["steps"] = out
     if len(sys.argv) > 3:
         tr["systems"] = systems(sys.argv[3])

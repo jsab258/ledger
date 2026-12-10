@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-10T08:15:00+01:00",
+ "updated": "2026-12-10T16:25:00+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. A1 to A6 green (10.6 of 100 shares). A6 green at 00:12 on its second try (Fable, after a failed Flash try); C5, the grade and the light, is being built on Fable at maximum.",
- "done": 10.6,
+ "status": "Stage 1 build running. A1 to A6 and C5 green (12.3 of 100 shares). C5 green at 15:00 on Fable (four sessions); C6, wet streets and rain, being built on Fable.",
+ "done": 12.3,
  "parts": [
   {
    "key": "A",
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "C5, the grade and the light: one Fable slice built; a test that asked for a dated photograph behind each period lettering face could never pass and was corrected; a merge fault stopped the 07:50 session and is fixed.",
- "next": "C6 and C7 (wet streets, night) on Fable at maximum, then the labs (B1 to B9). Your first test: the labs page after B9.",
+ "now": "C6, wet streets and rain: Fable's first session since 15:57. The blind look comparison on C5 is done: Fable first, Opus second, Flash third, the gap small; from now on look steps go to Flash first, with Fable as the last resort.",
+ "next": "C7 (night and air) and the labs (B1 to B9), the look steps on Flash first. A look recipe from Saltline and outside research before C7. Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 70% at 06:14 (your PC's reading), Fable 59%. At this pace the build reaches the 85% stop line around Saturday and waits for Monday 13:00. DeepSeek this week: US$1.50 of your US$15 cap.",
+ "allowance": "This week: 81% at 16:14 (your PC's reading), Fable 70%. The build waits at the 85% line until Monday 13:00. DeepSeek this week: about US$1.92 of your US$15 cap (the comparison's Flash arm included).",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -144,11 +144,15 @@
    "items": [
     [
      "cloud",
-     "Done overnight: A6 green (saving and loading); C5, the grade and the light, under way on Fable"
+     "Done: A6 green overnight; C5 green 15:00 (Fable)"
     ],
     [
      "me",
-     "Done: a merge fault that stopped the 07:50 session, fixed for good"
+     "Done: blind look comparison on C5 (Fable, Opus, Flash): your pick and both judges C, B, A; look steps now Flash first"
+    ],
+    [
+     "me",
+     "Done: the go-straight-on change (no idle hour after a short session); a wait now leaves its reason"
     ]
    ]
   },
@@ -157,7 +161,7 @@
    "items": [
     [
      "cloud",
-     "C5 to C7, the street's look by day, in rain and at night"
+     "C6 wet streets, if the week's allowance allows; else Monday"
     ]
    ]
   },
@@ -296,57 +300,57 @@
    "id": "C5",
    "title": "The grade and the light",
    "share": 1.7,
-   "state": "here",
-   "who": "Fable (this try)"
+   "state": "done",
+   "who": "built by Fable"
   },
   {
    "id": "C6",
    "title": "Wet streets and rain",
    "share": 1.7,
-   "state": "next",
-   "who": "Fable at maximum"
+   "state": "here",
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "C7",
    "title": "Night and air",
    "share": 1.7,
-   "state": "ahead",
-   "who": "Fable at maximum"
+   "state": "next",
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B1",
    "title": "The Labs menu and the walking lab",
    "share": 1.7,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B2",
    "title": "The cab",
    "share": 1.7,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B3",
    "title": "The driving yard",
    "share": 2.1,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B4",
    "title": "The fight core",
    "share": 2.1,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B5",
    "title": "The fight ring",
    "share": 1.7,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B6",
@@ -367,21 +371,21 @@
    "title": "The player's gun",
    "share": 2.1,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B8b",
    "title": "Armed men and cover",
    "share": 2.1,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B8c",
    "title": "Crews, flanks and the hunt",
    "share": 2.1,
    "state": "ahead",
-   "who": "Fable at maximum"
+   "who": "Flash twice, then Fable"
   },
   {
    "id": "B9",
@@ -698,7 +702,7 @@
   {
    "id": "look",
    "name": "Look and sound",
-   "done": 12,
+   "done": 18,
    "total": 61
   },
   {
@@ -716,13 +720,13 @@
   {
    "id": "tech",
    "name": "Saving, speed and the machinery",
-   "done": 52,
+   "done": 53,
    "total": 117
   }
  ],
  "eta": {
-  "text": "Around 31 Dec (range 30 Dec to 6 Jan).",
-  "basis": "From the last 48 hours: 10.6 shares green (0.22 an hour while running), about 2.5 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 10.6 of 100 done, 89.4 to go. The range is that speed 30% faster or slower. Rough: 7 green steps so far.",
-  "at": "2026-12-10T08:20+01:00"
+  "text": "Around 2 Jan (range 1 Jan to 6 Jan).",
+  "basis": "From the last 48 hours: 10.6 shares green (0.22 an hour while running), about 2.7 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 12.3 of 100 done, 87.7 to go. The range is that speed 30% faster or slower. Rough: 8 green steps so far.",
+  "at": "2026-12-10T16:17+01:00"
  }
 }
