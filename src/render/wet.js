@@ -309,7 +309,14 @@ export function wetFrank(root) {
   W.frank = root || null;
 }
 // The coat on the step clock: it wets under the sky in rain at the road's own rate and dries indoors at the data's
-// (5.12.1: 0.1 of wetness a game minute, so it is not dry the moment he steps into a shop).
+// (5.12.1: 0.1 of wetness a game minute, so it is not dry the moment he steps into a shop). Under a sheltered box's
+// roof (the bus shelter, the landing's) no rain reaches it: there it neither wets nor dries.
+const frankAt = new THREE.Vector3();
+function frankUnderCover() {
+  if (!W.frank) return false;
+  W.frank.getWorldPosition(frankAt); // the drawn world: map x, map height, minus map y
+  return sheltered.some((b) => frankAt.x >= b.min[0] && frankAt.x <= b.max[0] && -frankAt.z >= b.min[1] && -frankAt.z <= b.max[1] && frankAt.y <= b.max[2]);
+}
 export function wetStep() {
   const t = G.t,
     f = G.tom;
@@ -317,7 +324,7 @@ export function wetStep() {
     const dm = t - W.coatT,
       s = stateNow();
     if (f.space !== 'street') W.coat = clamp01(W.coat - DRY_IN * dm);
-    else if (s.rainLevel > 0 && !f.inCar) W.coat = clamp01(W.coat + (s.weather === 'rain' ? ROAD.wetting.rain_per_game_minute : ROAD.wetting.drizzle_per_game_minute) * dm);
+    else if (s.rainLevel > 0 && !f.inCar && !frankUnderCover()) W.coat = clamp01(W.coat + (s.weather === 'rain' ? ROAD.wetting.rain_per_game_minute : ROAD.wetting.drizzle_per_game_minute) * dm);
   }
   W.coatT = t;
 }

@@ -69,7 +69,7 @@ await guarded(NAME, SOURCE, async () => {
         }
       }
       const per = Math.ceil(FRAMES / cams.length);
-      const byCam = {};
+      const byCam = {}, streakByCam = {};
       let frames = 0, wetOver = [], ctlWet = [], inLift = 0, inN = 0, ctlLift = 0, ctlN = 0, unseen = 0;
       for (const c of cams) {
         await view(g, c.v); await g.door.tick({ steps: SETTLE }); // the eye's adaptation settles after each camera move (C5-O3's 270 steps)
@@ -90,7 +90,8 @@ await guarded(NAME, SOURCE, async () => {
           frames++;
         }
         if (c.under) for (const s of seriesI) { const lo = Math.min(...s); for (const v of s) { inN++; if (v - lo > STREAK) inLift++; } }
-        for (const s of seriesC) { const lo = Math.min(...s); for (const v of s) { ctlN++; if (v - lo > STREAK) ctlLift++; } }
+        { let n = 0, lift = 0; for (const s of seriesC) { const lo = Math.min(...s); for (const v of s) { ctlN++; n++; if (v - lo > STREAK) { ctlLift++; lift++; } } }
+          if (n) streakByCam[`${c.box} from ${c.v.eye.map((e) => e.toFixed(1)).join(', ')}`] = `${lift} of ${n}`; }
       }
       await g.page.evaluate(() => window.__ledgerReads.view(null));
       const ctlMean = ctlWet.length ? ctlWet.reduce((a, b) => a + b, 0) / ctlWet.length : null;
@@ -100,7 +101,7 @@ await guarded(NAME, SOURCE, async () => {
       if (!inN) misses.push(`${seed}: no inside point seen from under the cover, so the streak half could not be read`);
       if (inN && inLift / inN > STREAK_SHARE) misses.push(`${seed}: streaks inside the mask in ${inLift} of ${inN} readings (${((100 * inLift) / inN).toFixed(2)}%)`);
       if (!(ctlN && ctlLift / ctlN > STREAK_SHARE)) misses.push(`${seed}: no streak seen on the open street (${ctlLift} of ${ctlN}), so the rain is not drawn or cannot be seen here`);
-      measured[seed] = { boxes: boxes.length, used: use.map((b) => b.id), cameras: cams.length, underCameras: cams.filter((c) => c.under).length, skippedOverWater: skippedWater, frames, controlPoints: ctlWet.length, wetOver: wetOver.length, wetOverByCamera: byCam, controlWetness: ctlMean && +ctlMean.toFixed(3), insideStreak: inN ? +(inLift / inN).toFixed(4) : null, controlStreak: ctlN ? +(ctlLift / ctlN).toFixed(4) : null };
+      measured[seed] = { boxes: boxes.length, used: use.map((b) => b.id), cameras: cams.length, underCameras: cams.filter((c) => c.under).length, skippedOverWater: skippedWater, frames, controlPoints: ctlWet.length, wetOver: wetOver.length, wetOverByCamera: byCam, controlStreakByCamera: streakByCam, controlWetness: ctlMean && +ctlMean.toFixed(3), insideStreak: inN ? +(inLift / inN).toFixed(4) : null, controlStreak: ctlN ? +(ctlLift / ctlN).toFixed(4) : null };
     } finally { await g.close(); }
   }
   report(NAME, SOURCE, misses.length === 0, { misses: misses.slice(0, 40), measured });
