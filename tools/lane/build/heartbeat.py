@@ -927,7 +927,14 @@ def selftest():
     bad += bad_week
     n_flash, bad_flash = flash_selftest()
     bad += bad_flash
-    total = len(cases) + 4 + n_unclean + n_refs + n_builder + n_week + n_flash
+    w_now = t("2026-12-10T10:42:00+01:00")
+    w_checks = [("waited: an allowance wait leaves a row keyed by the hour", waited_row("wait", "allowance: P 85.0", w_now) == [("waited-2026-12-10-10", "Build row. The build waited at 10:42: allowance: P 85.0.")]),
+                ("waited: a live lease leaves none", waited_row("wait", "the lease is live (x)", w_now) == []),
+                ("waited: a build leaves none", waited_row("build", "C5: building", w_now) == [])]
+    for name, ok in w_checks:
+        print(("ok   " if ok else "FAIL ") + name)
+        bad += 0 if ok else 1
+    total = len(cases) + 4 + n_unclean + n_refs + n_builder + n_week + n_flash + len(w_checks)
     print("%d of %d hold" % (total - bad, total))
     return 1 if bad else 0
 
@@ -1293,6 +1300,15 @@ def refs_selftest():
     return len(out), bad
 
 
+def waited_row(word, why, now):
+    """Advisor, 10 Dec: a wait left no trace, so three idle hours went unseen (the allowance fault). Every wait
+    except a live lease leaves one row with its reason, keyed by the hour, so the advisor and the tracker see it."""
+    if word != "wait" or str(why).startswith("the lease is live"):
+        return []
+    z = now.astimezone(ZURICH)
+    return [("waited-%s" % z.strftime("%Y-%m-%d-%H"), "Build row. The build waited at %s: %s." % (z.strftime("%H:%M"), str(why)[:300]))]
+
+
 def main():
     a = sys.argv[1:]
     arg = lambda n: a[a.index(n) + 1] if n in a else None
@@ -1329,6 +1345,7 @@ def main():
     if isinstance(rows, dict):
         rows = rows.get("rows") or rows.get("documents") or []
     word, why, out_rows = decide(state, stamp, readings_from_rows(rows), now)
+    out_rows = list(out_rows) + waited_row(word, why, now)
     pend = pending_unclean(state, stamp, now) if state is not None and stamp is not None else None
     step = focus(word, why, state)
     builder = None
