@@ -134,6 +134,15 @@ try {
   // let the eye settle on the street first, so the three passes are drawn at one exposure
   await standAt(g, stand);
   await g.door.tick({ steps: 600 });
+  // and let the picture's size settle: on a slow renderer the game lowers its resolution step by step through its
+  // first seconds (Settings, hold the frame rate), and a frame read across such a step is not like for like
+  for (let n = 0, was = -1; n < 12; n++) {
+    const w = await g.page.evaluate(() => document.getElementById('c').width);
+    if (w === was) break;
+    was = w;
+    await g.door.tick({ steps: 30 });
+    await g.page.waitForTimeout(2500);
+  }
   const off = await pass('off');
   const k1 = await setByKeys(true);
   check('the Settings page has the Motion blur row with its one plain line', !!k1.label && /Motion blur/.test(k1.label.words) && k1.label.line.length > 0, k1.label);
@@ -147,7 +156,7 @@ try {
   // the stepped clock draws frames most of a second apart, so the shutter's share of a turn is small here (about
   // 0.006; at 60 frames a second it is 0.32) and the turn is wide to make up for it
   // The measure wobbles from one frame to the next by itself (rain streaks, grain, walkers): with the switch off the
-  // turn's frame read 0.85 to 1.14 of the view at rest over six passes, with it on 0.67 to 0.76 over four.
+  // turn's frame read 0.84 to 1.15 of the view at rest over eleven passes, with it on 0.59 to 0.76 over six.
   check('with the switch off the frame drawn from a turn is as sharp as the same view at rest (edge sharpness within a fifth)', off.sameSize && Math.abs(off.moving - off.after) <= 0.2 * off.after, [off.moving, off.after]);
   check('with the switch on the frame from the turn was drawn blurred (shutter above nought, no cut)', on.turn.shutter > 0 && on.turn.cut === false, [on.turn, on.rest]);
   check('with the switch on the frame drawn from a turn has lost edge sharpness against the same view at rest (under 0.8 of it; the grain, drawn after the blur, keeps a share of the measure)', on.sameSize && on.moving < on.after * 0.8, [on.moving, on.after]);
