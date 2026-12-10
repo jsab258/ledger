@@ -1093,6 +1093,16 @@
    "basis": "none",
    "chosen": true,
    "note": "Paint: the dirt film with its wash streaks, darkening the paint."
+  },
+  {
+   "key": "bevel.box_m",
+   "value": 0.02,
+   "unit": "m",
+   "group": "look",
+   "src": "5.12.5, code note (note value: rounded edges, a bevel of 0.02 m on boxes)",
+   "basis": "none",
+   "chosen": false,
+   "note": "Every box the map town puts is chamfered by this much (at most a quarter of its thinnest side), so edges catch light; 0 gives plain boxes."
   }
  ]
 }

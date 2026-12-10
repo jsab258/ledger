@@ -48,8 +48,72 @@ const quad = (w, h, x, y, z, nx, ny) => {
   g.translate(x, z, -y);
   return g;
 };
-const box = (sx, sy, h, x, y, z0) => {
+// C5 (5.12.5 "Rounded edges: a bevel of 0.02 m on boxes, so edges catch light"): every box the map town puts is
+// chamfered by bevel.box_m (data/look.json), never more than a quarter of its thinnest side. The six faces keep
+// three.js's box layout and uvs, inset by the bevel; each of the twelve edges gets a 45-degree strip and each corner
+// a triangle, with their own normals, so a lit edge shows a thin bright line. 0 in the data gives the plain box.
+const BEVEL = num('bevel.box_m');
+function bevelBox(sx, h, sy) {
   const g = new THREE.BoxGeometry(sx, h, sy);
+  const a = [sx / 2, h / 2, sy / 2], b = Math.min(BEVEL, a[0] / 2, a[1] / 2, a[2] / 2);
+  if (!(b > 0.0005)) return g;
+  const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
+  const pos = [], nor = [], uvs = [], idx = [];
+  const faces = []; // the inset face corners: [axis of the face's normal, x, y, z, u, v]
+  for (let i = 0; i < p.count; i++) {
+    const v = [p.getX(i), p.getY(i), p.getZ(i)], m = [n.getX(i), n.getY(i), n.getZ(i)];
+    const ax = m.findIndex((c) => Math.abs(c) > 0.5);
+    for (let k = 0; k < 3; k++) if (k !== ax) v[k] = Math.sign(v[k]) * (a[k] - b);
+    pos.push(...v); nor.push(...m); uvs.push(uv.getX(i), uv.getY(i));
+    faces.push([ax, v, uv.getX(i), uv.getY(i)]);
+  }
+  for (let i = 0; i < g.index.count; i++) idx.push(g.index.getX(i));
+  const uvAt = (ax, v) => {
+    const f = faces.find((q) => q[0] === ax && Math.abs(q[1][0] - v[0]) + Math.abs(q[1][1] - v[1]) + Math.abs(q[1][2] - v[2]) < 1e-6);
+    return f ? [f[2], f[3]] : [0, 0];
+  };
+  // a flat piece (a triangle or a quad) facing out along `out`, its winding turned to face out
+  const piece = (pts, axes, out) => {
+    const l = Math.hypot(...out), o = out.map((c) => c / l), at = pos.length / 3;
+    for (let i = 0; i < pts.length; i++) {
+      pos.push(...pts[i]); nor.push(...o);
+      uvs.push(...uvAt(axes[i], pts[i]));
+    }
+    const e1 = pts[1].map((c, k) => c - pts[0][k]), e2 = pts[2].map((c, k) => c - pts[0][k]);
+    const cr = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const ok = cr[0] * o[0] + cr[1] * o[1] + cr[2] * o[2] > 0;
+    const tri = (q, r, s) => idx.push(at + q, ...(ok ? [at + r, at + s] : [at + s, at + r]));
+    tri(0, 1, 2);
+    if (pts.length === 4) tri(0, 2, 3);
+  };
+  const pt = (vals) => vals;
+  for (let k = 0; k < 3; k++) {
+    const [i, j] = [0, 1, 2].filter((q) => q !== k);
+    for (const si of [-1, 1])
+      for (const sj of [-1, 1]) {
+        const at = (ci, cj, ck) => { const v = [0, 0, 0]; v[i] = ci; v[j] = cj; v[k] = ck; return pt(v); };
+        const ik = a[k] - b;
+        const out = [0, 0, 0]; out[i] = si; out[j] = sj;
+        piece([at(si * a[i], sj * (a[j] - b), -ik), at(si * a[i], sj * (a[j] - b), ik), at(si * (a[i] - b), sj * a[j], ik), at(si * (a[i] - b), sj * a[j], -ik)], [i, i, j, j], out);
+      }
+  }
+  for (const sx_ of [-1, 1])
+    for (const sy_ of [-1, 1])
+      for (const sz_ of [-1, 1]) {
+        const s = [sx_, sy_, sz_];
+        const c = (ax) => s.map((q, k) => q * (k === ax ? a[k] : a[k] - b));
+        piece([c(0), c(1), c(2)], [0, 1, 2], s);
+      }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  out.setIndex(idx);
+  g.dispose();
+  return out;
+}
+const box = (sx, sy, h, x, y, z0) => {
+  const g = bevelBox(sx, h, sy);
   g.translate(x, z0 + h / 2, -y);
   return g;
 };
