@@ -116,10 +116,10 @@
   },
   {
    "key": "look.adapt_meter_every_steps",
-   "value": 30,
+   "value": 180,
    "unit": "steps",
    "group": "look",
-   "src": "builder's first value (C5, B-118): every 30 logic steps (0.5 s, a third of the 1.5 s time constant), so the meter's render and pixel read stay under the logic step's own time in A1's budget (was 6)",
+   "src": "builder's first value (C5, B-118): every 180 logic steps (3 s) and at once at each street-room turn; a read costs about 26 ms in the harness's software renderer, so a faster rate breaks A1's budget (was 6)",
    "basis": "none",
    "chosen": true,
    "note": "The meter reads the scene every this many logic steps, and at once when the camera turns from street to room or back."
