@@ -2,39 +2,37 @@
  "kind": "slice",
  "step": "C5",
  "attempt": 1,
- "slice": 2,
- "run": "c5cmp-20261210-1138-opus",
+ "slice": 3,
+ "run": "c5cmp-20261210-1255-opus",
  "model": "Claude Opus 5.5",
- "written": "2026-12-10T12:31:00+01:00",
+ "written": "2026-12-10T13:45:00+01:00",
  "status": "paused",
  "what_changed": [
-  "5.12.2 step 1, the note's bloom (src/render/bloom.js): in high range before exposure, six levels from half size, 13-tap downsample with a Karis average on the first, clamp 400, 9-tap tent upsample at 0.62, mixed energy-conserving at 0.065 by day (0.091 dusk, 0.117 night from colour_grade.bloom_by_state); sodium halation as a red-only mix on the same scale while the lamps burn. Replaces three.js's additive UnrealBloomPass.",
-  "5.12.2 steps 5 and 7 in the last pass: radial chromatic aberration (0.0013 x r squared) and split toning (cool shadows at half by night, off by day and dusk, the warm side off).",
-  "5.12.2 step 8, a final pass: console FXAA (0.0312, 0.10), a 4-tap unsharp mask of 0.3 eased off on edges, grain by state lighter in highlights and black (moved from the last pass), dither of 1/255.",
-  "5.12.9: the red edge when hurt removed (item 6) and the high preset's 4x MSAA on the high-range target set to 0 (item 2).",
-  "B-114's open point closed: the eye-adaptation meter places the people and Frank as the next drawn frame will (a render-only helper shared with syncActors), so the first room reads after the door match the settled level within 0.06 of a stop.",
-  "5.12.5 grime and macro variation: every opaque piece the map town puts (and its doors and yard gates) darkens over its bottom 0.2 m with a brown tint, brightens upward faces and varies colour and dirt by world-space noise at the note's default macro row; done on the fragment from each piece's base (B-116). test/builder/C5/grime-list.mjs lists any piece without it (none).",
-  "AX-11: three colour-blind filters on the Picture page (protanopia, deuteranopia, tritanopia), off by default: daltonisation in the final pass with Machado 2009's matrices, the ones C5-O8 uses (B-117).",
-  "The look's numbers moved from tune.json (778 bytes under the 500 KB commit cap) to data/look.json in the same row format, named in data/schemas.json and read by the one data reader (B-115); 35 new rows (bloom, fringe, split tone, FXAA, unsharp, dither, grime, colour-blind matrices).",
-  "The look step runs after the timed logic step as page work ('look meter' in the trace) and the meter reads every 180 steps and at each street-room turn, for A1's tick budget (B-118, B-119).",
-  "Decision lines B-115 to B-119."
+  "5.12.2 step 2: the eye-adaptation meter's render and pixel read left the step call. The step keeps the adaptation's maths only; the meter is page work in present(), which the door's tick and the frame loop both call once after their steps, outside LEDGER.step. It reads every 6 steps again and as soon as the camera turns street to room (B-120). A1-O2 no longer reads the step as under-reported, on either seed.",
+  "5.12.5's contact shadow (src/render/ssao.js): the scene target keeps a depth texture; half-size occlusion from depth by the note's estimator (12 taps, three-turn spiral, radius 0.9 m x (0.6 + 0.4 clamp(z/12)), bias 0.015 + 0.004 z, faded 70 to 140 m), a 7-tap bilateral blur across then down, the note's joint bilateral upsample, applied before bloom to ambient only by smoothstep(0.16, 0.85, luma x exposure), strength 0.95 x (1 - 0.8 lit), tint (0, 0.03, 0.07); off on low (B-121).",
+  "5.12.2's switches: motion blur on the Picture page, off by default; switched on, the note's camera-only reprojection (9 taps, at most 0.018 of the screen, sky skipped, shutter min(0.5, (1/190)/frame time)), drawn into its own target, a camera jump over 3 m starting afresh (B-122). The browser draws no depth of field and offers no switch for it (B-123).",
+  "AX-11 item 10b, the high-contrast switch (src/render/contrast.js), on the Picture page and off by default: a 2 px light edge and, where the light line would stand under 7 to 1 against the picture, a 2 px dark rim, round people who pass the game's own sight test (core.js inView within the shape rung's reach times the light) and round the map's doors and the cab within 15 m; a depth-tested mask, edged in the final pass; the prompt in black and white with a 2 px border (B-124).",
+  "5.12.5's labels: every sign's board gets flecks showing a pale undercoat, fine scratches, specks and soft blots after its grime streaks, from the town's seeded sequence (B-125).",
+  "5.12.5's shared paint layer on the map town's painted materials (shopfront frames, trims, railings, wood, roofs, street things and doors): chips in clusters to a red-grey primer, an oxide halo, rust runs stepping four times by 0.034 m below a chip, chalk and a dirt film with wash streaks, in world space (B-126).",
+  "Data: data/look.json gains the ao, motion_blur, hc, label and paint rows (47); data/ui-text.json's motion blur line now says the blur follows the camera. Decision lines B-120 to B-126."
  ],
  "files_touched": [
-  "src/render/bloom.js",
   "src/render/look.js",
-  "src/render/effects.js",
-  "src/render/sync.js",
-  "src/render/maptown.js",
   "src/main.js",
+  "src/render/effects.js",
+  "src/render/ssao.js",
+  "src/render/motionblur.js",
+  "src/render/contrast.js",
+  "src/render/core.js",
+  "src/render/maptown.js",
   "src/state.js",
   "src/ui.js",
-  "src/game/data.js",
+  "src/ax_options.js",
+  "src/index.html",
   "data/look.json",
-  "data/tune.json",
-  "data/schemas.json",
-  "test/builder/C5/grime-list.mjs",
-  "test/builder/C5/look-maths.mjs",
-  "test/builder/C5/meter-cost.mjs",
+  "data/ui-text.json",
+  "test/builder/C5/switches.mjs",
+  "test/builder/C5/contrast.mjs",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -42,7 +40,7 @@
  "failing_oracles": [
   {
    "oracle": "C5-O5",
-   "last_error": "1990: face \"Playfair Display\" not loaded by the page, so a fallback draws it; 1990: face \"Oswald\" not loaded by the page, so a fallback draws it; 1990: face \"Alfa Slab One\" not loaded by the page, so a fallback draws it; 1990: face \"Bagel Fat One\" not loaded by the page, so a fallback draws it; 1990: face \"Yesteryear\" not loaded by the page, so a fallback draws it; 1990: face \""
+   "last_error": "1990: face \"Playfair Display\" not loaded by the page, so a fallback draws it (and the other five faces, both seeds); no OFL licence text in the game's folder: the six font files and OFL.txt are owed art"
   },
   {
    "oracle": "C5-O6",
@@ -51,10 +49,6 @@
   {
    "oracle": "C5-O8",
    "last_error": "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
-  },
-  {
-   "oracle": "test/oracles/A1/o2-tick-budget.mjs (regression)",
-   "last_error": "under-reported on seed 1990 at the 180-step rate: the eye-adaptation meter's read (about 26 ms in the software renderer) runs in the step call after the timed logic step (B-118, B-119); the 4 ms tail and town misses are this machine's (the start build misses them too)"
   }
  ],
  "open_items": {
@@ -90,10 +84,6 @@
     "source": "light-weather.json states, elevation_keys.how_to_use, clock_change"
    },
    {
-    "row": "data/look.json look.adapt_centre_sigma, adapt_meter_every_steps, adapt_meter_width_px, adapt_meter_height_px, adapt_room_meter_steps, vignette_inner_radius, vignette_corner_radius",
-    "source": "builder's first value"
-   },
-   {
     "row": "light-weather.json elevation_keys.curves.browser_exposure_unit",
     "source": "builder's first value (day key from the start's approved 0.92 under three.js's ACES; dusk and night keys hold today's pictures until C7, B-111)"
    },
@@ -124,15 +114,57 @@
    {
     "row": "data/look.json look.cvd_shift_red_green",
     "source": "Fidaner, Lin and Ozguven 2005 (recalled, unverified)"
+   },
+   {
+    "row": "data/look.json look.adapt_meter_every_steps (6, B-120)",
+    "source": "builder's first value"
+   },
+   {
+    "row": "data/look.json look.ao_taps, ao_spiral_turns, ao_radius_m, ao_radius_near_share, ao_radius_grow_z_m, ao_bias_m, ao_bias_per_m, ao_fade_near_m, ao_fade_far_m, ao_blur_tolerance, ao_upsample_eps, ao_lit_lo, ao_lit_hi, ao_strength, ao_lit_share, ao_tint_r/g/b, ao_resolution",
+    "source": "5.12.5, code note 2.3 passes 1 to 3 and 6 (note values)"
+   },
+   {
+    "row": "data/look.json look.ao_intensity",
+    "source": "builder's first value (Scalable Ambient Obscurance's default, B-121)"
+   },
+   {
+    "row": "data/look.json look.motion_blur_taps, motion_blur_max_screen, motion_blur_shutter_max, motion_blur_shutter_s",
+    "source": "5.12.2 switches, code note 2.3 pass 7 (note values)"
+   },
+   {
+    "row": "data/look.json look.motion_blur_cut_m",
+    "source": "builder's first value (B-122)"
+   },
+   {
+    "row": "data/look.json look.hc_min_contrast, hc_thing_range_m",
+    "source": "AX-11 follow-up item 10b (first values: 7 to 1, 15 m)"
+   },
+   {
+    "row": "data/look.json look.hc_edge_px, hc_rim_px, hc_light",
+    "source": "builder's first value (B-124)"
+   },
+   {
+    "row": "data/look.json label.fleck_count, fleck_px_max, scratch_count, scratch_px_max, speck_count, blot_count, blot_px_max, wear_alpha",
+    "source": "builder's first value (5.12.5 labels, the note's method with no counts, B-125)"
+   },
+   {
+    "row": "data/look.json paint.rust_run_step_m",
+    "source": "5.12.5, code note 2.7 (note value 0.034)"
+   },
+   {
+    "row": "data/look.json paint.chip_cluster_per_m, chip_per_m, chip_amount, oxide_halo, primer_colour, oxide_colour, chalk, dirt",
+    "source": "builder's first value (5.12.5's paint model with no amounts, B-126)"
    }
   ],
   "proxies": [
    "The browser unit's dusk and night keys stand in for night lights set in the lamp numbers (C7), so the pin's night value is reported and applied but compensated (B-111).",
    "Halation follows the lamps' on share, standing in for knowing which bright sources are sodium (B-115).",
-   "Grime is drawn on the fragment from each piece's base, standing in for 5.12.5's per-vertex bake on box geometry that has no vertices to carry a 0.2 m band (B-116)."
+   "Grime is drawn on the fragment from each piece's base, standing in for 5.12.5's per-vertex bake on box geometry that has no vertices to carry a 0.2 m band (B-116).",
+   "The high-contrast switch edges the map's doors and the firm's cab as the usable things, standing in for 6.1.1's full list until pickups and stairs are listed for the mask (B-124).",
+   "A fascia's flecks show a pale painted undercoat, standing in for the note's destination-out erasure on decals, which on an opaque board would show black (B-125)."
   ],
   "player_moments": [
-   "No moment blocked, lost or bored in the oracles' runs; the office settles visibly within about 3 s of the door, with no dip after the first step now that the meter sees the room's people."
+   "No moment blocked, lost or bored in the oracles' runs; the office settles visibly within about 3 s of the door. With high contrast on, Mickey's door and his neighbour's stand out at the S01 walk's end (seven things edged)."
   ]
  },
  "owed_art": [
@@ -150,121 +182,107 @@
   }
  ],
  "decision_lines": [
-  "B-110",
-  "B-111",
-  "B-112",
-  "B-113",
-  "B-114",
-  "B-115",
-  "B-116",
-  "B-117",
-  "B-118",
-  "B-119"
+  "B-120",
+  "B-121",
+  "B-122",
+  "B-123",
+  "B-124",
+  "B-125",
+  "B-126"
  ],
  "working_note": {
   "built": [
-   "5.12.2's whole chain in the browser: bloom in high range (bloom.js), exposure pin x unit x adaptation, colour_grade's grade, the ACES and AgX tone map, sRGB, then fringe, split tone, vignette (last pass) and FXAA, unsharp, grain, dither (final pass).",
-   "5.4.1 (day pin, never brightened), 5.4.3 (colour_grade's numbers), 5.12.9 (cloud layers, hurt edge and 4x MSAA out; O7 green).",
-   "5.12.5 in part: grime, contact darkening and world-space macro variation on all 624 opaque map town pieces; the grime-list script. Not yet: screen-space contact shadow, paint layer, 0.02 m bevel, the baker's new recipes, labels' flecks and atlas.",
-   "AX-11 in part: the vignette's light cue, the three colour-blind filters (off by default). Not yet: the high-contrast edge (item 10b).",
-   "world_faces rows and loader; the meter's room read (B-114) closed."
+   "5.12.2's whole chain (slices 1, 2): bloom in high range, exposure pin x unit x adaptation, colour_grade's grade, the ACES and AgX tone map, sRGB, fringe, split tone, vignette, FXAA, unsharp, grain, dither; 5.4.1, 5.4.3, 5.12.9 (O7 green); world_faces rows and loader.",
+   "The eye-adaptation meter as page work after the steps (present), every 6 steps and at each street-room turn; lookStep is maths only (B-120); A1-O2 not under-reported.",
+   "5.12.5: grime and macro variation on all 624 opaque map town pieces (slice 2); the contact shadow (ssao.js, B-121); the paint layer on painted materials (maptown.js PAINT_GLSL, B-126); label distress on every sign (core.js distress, B-125).",
+   "5.12.2's switches: motion blur, off by default, camera-only (motionblur.js, B-122); no depth-of-field switch, as the browser draws none (B-123).",
+   "AX-11: the vignette's light cue, three colour-blind filters, the high-contrast switch (contrast.js, B-124: people by inView, the doors and the cab within 15 m on the street).",
+   "Not yet in 5.12.5: the 0.02 m bevel, the baker's new recipes, the labels' one atlas; not yet in AX-11 10b: pickups and stairs, usable things indoors."
   ],
   "next": [
-   "A cheaper meter so A1-O2 holds at any rate: no pixel read waiting on the GPU inside the step call (for example read the luminance grid from the meter render a fixed number of steps later with a fence, or meter on the CPU from the scene's light); then raise look.adapt_meter_every_steps back toward 6 and rerun A1-O2, C5-O1 and O3.",
-   "AX-11 item 10b: a high-contrast switch, off by default: a plain light edge (7 to 1 against what is behind; a dark rim where the background is light) round every person Frank can see and every usable thing 6.1.1 covers within 15 m, by a mask render and an edge in the final pass; the prompt's contrast raised. Use the game's own sight test (G12), never edge what Frank cannot see.",
-   "5.12.5's contact shadow: half-resolution SSAO from depth, 12 taps in a three-turn spiral, radius 0.9 m growing 0.6 + 0.4 x clamp(z/12), bias 0.015 + 0.004 z, faded 70 to 140 m, 7-tap depth-aware blur, ambient only by smoothstep(0.16, 0.85, luma x exposure), strength 0.95 x (1 - 0.8 x lit), tint (0, 0.03, 0.07); off on low.",
-   "5.12.2's switches: motion blur off by default (camera-only reprojection, 9 taps, at most 0.018 of the screen, sky skipped, shutter min(0.5, (1/190)/frame time)) and depth of field off in the browser, each its own switch.",
-   "5.12.5's paint layer on shopfronts, doors, railings (chips, scratches, oxide halo, rust runs stepping 0.034, chalk and dirt), the 0.02 m bevel (check the frame budget first), labels' flecks, scratches, specks and blots (numbers into data/look.json).",
-   "When the font files arrive in art/fonts, rebuild and run O5."
+   "5.12.5's 0.02 m bevel on boxes (measure the frame cost first) and the baker's new recipes (paving flags, granite kerbs, pebbledash, slate roofs, painted timber shopfronts), reflectances checked against 5.3.2 (wet asphalt 0.07 to 0.08, wet flags 0.13 to 0.22).",
+   "AX-11 10b: list things he can pick up and stairs for the high-contrast mask (6.1.1) and edge usable things indoors (contrast.js picked()).",
+   "5.12.5's labels into one atlas (signs, plates, notices, fly-posters), or a decision line on why not.",
+   "Tune the paint layer and label distress against the dated photographs when they come (owed); the note's roughness rule on the cab's painted metal.",
+   "When the font files arrive in art/fonts, rebuild and run O5.",
+   "Rerun A1-O2 alone on a quiet machine: the logic step's 99.9th reads 3.6 to 4.6 ms here with other runs alongside, as the start build did (4.3 ms); the look adds nothing to the timed step."
   ],
   "files": [
-   "src/render/bloom.js: the note's bloom pass (down, up, energy-conserving mix, halation)",
-   "src/render/look.js: the look's state, sun, grade, adaptation and meter, the look pass, last-pass and final-pass uniforms, bloomOf, the colour-blind filters",
-   "src/render/effects.js: the post chain order (render, bloom, look, OutputPass, last pass, final pass) and setLights shared with the meter",
-   "src/render/sync.js: placePerson, placeTom, placeForMeter (render-only placement shared by the drawn frame and the meter)",
-   "src/render/maptown.js: put and grimeFor, grimed (the grime shader patch on cloned materials)",
-   "src/main.js: lookStep in fixedStep with the meter's placement hook",
-   "data/look.json: every look and grime number (moved from tune.json, B-115)",
-   "data/light-weather.json colour_grade and elevation_keys (browser_exposure_unit, B-111)",
-   "data/letters-and-print.json world_faces; build.mjs copies art/fonts",
-   "test/builder/C5/: look-maths.mjs, means.mjs, indoor-probe.mjs, grime-list.mjs"
+   "src/render/look.js: the look's state, sun, grade, adaptation (lookStep maths, lookMeter the read), last and final pass uniforms (the high-contrast edge), colour-blind filters",
+   "src/main.js: fixedStep calls lookStep; present() calls meterAfterSteps (the meter, B-120)",
+   "src/render/effects.js: the post chain (scene, contact shadow, motion blur, bloom, look, OutputPass, last, final) and the high-contrast mask call",
+   "src/render/ssao.js: 5.12.5's contact shadow pass",
+   "src/render/motionblur.js: 5.12.2's camera-only motion blur pass",
+   "src/render/contrast.js: AX-11 10b's mask (picked: who and what is edged)",
+   "src/render/maptown.js: grimed (grime and the paint layer, PT, PAINT_GLSL), paint(), the door material",
+   "src/render/core.js: signTex and distress (label marks)",
+   "data/look.json: every look, grime, ao, motion blur, high-contrast, label and paint number",
+   "test/builder/C5/: look-maths, means, indoor-probe, grime-list, meter-cost, switches (motion blur), contrast (high contrast)"
   ],
   "tests_ran": [
    {
-    "test": "C5-O1 (both seeds, final head)",
-    "result": "pass: worst lift 0.00125, 0.00043 against 0.008; adaptation 1.0 at every stand and walk read"
+    "test": "build ids",
+    "result": "every line below ran on the head build 6e9a72e27f9e (commit 4e0f1009) unless it says otherwise; the hand-off commit after it changes only build/"
    },
    {
-    "test": "C5-O2 (both seeds, final head)",
+    "test": "C5-O1 (both seeds, head)",
+    "result": "pass: worst lift 0.00112 and 0.00121 against 0.008; adaptation 0.98 to 1.0 at every stand and walk read"
+   },
+   {
+    "test": "C5-O2 (both seeds, head)",
     "result": "pass: pin 4.0 at 18.2 and 17.2 degrees, day, grade equal to colour_grade.by_state.day, AgX 0.25, renderer tone mapping none"
    },
    {
-    "test": "C5-O3 (both seeds, final head)",
-    "result": "pass: residual at 4.5 s 4.4% and 4.8% of the step (6% at most); office picture 0.38388 and 0.38036 at 4.5 s against 0.3803 and 0.37674 at 10 s; settles at 0.8798 and 0.8584"
+    "test": "C5-O3 (both seeds, head)",
+    "result": "pass: residual at 4.5 s 4.7% and 4.6% of the step (6% at most), meter every 6 steps; office picture 0.35655 and 0.3569 at 4.5 s against 0.35401 and 0.35857 at 10 s; settles at 0.882 and 0.910"
    },
    {
-    "test": "C5-O4 (both seeds, final head)",
-    "result": "pass: 153 pictures a seed, worst near-black share 0.2332 and 0.2285 against 0.9; stands 0.0324, 0.0235, 0.1772, 0.1197, 0.0281"
+    "test": "C5-O4 (both seeds, head)",
+    "result": "pass: 153 pictures a seed, worst near-black share 0.3281 and 0.2947 against 0.9 (the contact shadow darkens creases); stands 0.014, 0.032, 0.21 to 0.22, 0.13, 0.045"
    },
    {
-    "test": "C5-O5 (both seeds, final head)",
-    "result": "FAIL: rows pass with six photographs owed; page half red only because the six font files and OFL text are owed art"
+    "test": "C5-O5 (both seeds, head)",
+    "result": "FAIL: only the owed art: the six faces not loaded (no font files) and no OFL text; the faces used per sign are the rows' (Playfair Display, Oswald, Alfa Slab One, Bagel Fat One, Yesteryear, Courier Prime)"
    },
    {
-    "test": "C5-O6 (both seeds, final head, keyframes in a scratch folder)",
-    "result": "machine screens pass on 12 keyframes (near black 0.009 to 0.178, spread 32.0 to 49.6); judge owed: no verdicts record (C5_VERDICTS)"
+    "test": "C5-O6 (both seeds, head, keyframes in a scratch folder)",
+    "result": "machine screens pass on 12 keyframes (near black 0.0135 to 0.2135, spread 31.5 to 49.6); judge owed: no verdicts record (C5_VERDICTS)"
    },
    {
-    "test": "C5-O7 (final head)",
-    "result": "pass"
+    "test": "C5-O7 (head)",
+    "result": "pass: 189 files, nothing on 5.12.9's list"
    },
    {
-    "test": "C5-O8 (both seeds, final head)",
-    "result": "machine screens pass; judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
+    "test": "C5-O8 (both seeds, head)",
+    "result": "machine part passes on 40 frames with cues (prompts incl. 'Pick up a dustbin lid', 'Go into Mickey's'); judge owed: no fresh reviewer record (C5_AX11_VERDICTS)"
    },
    {
-    "test": "A1-O2 tick budget (regression), meter every 6 steps as page work after the step",
-    "result": "FAIL: seed 1990 p999 3.70 ms, under-reported True, town worst 1.1 ms; seed 20261207 p999 3.00 ms, under-reported True, town worst 1.3 ms"
+    "test": "A1-O2 tick budget (regression), head, run alone",
+    "result": "pass: seed 1990 p999 2.9 ms, seed 20261207 p999 2.3 ms, under-reported false on both, town worst 1.0 ms on both"
    },
    {
-    "test": "A1-O2 tick budget (regression), meter every 30 steps",
-    "result": "FAIL: seed 1990 p999 2.50 ms, under-reported True, town worst 4.5 ms; seed 20261207 p999 2.90 ms, under-reported True, town worst 0.8 ms"
+    "test": "A1-O2 with C5 oracles running alongside (builds 75cdf00fce40 and f7ce99b93fcd, the meter already moved)",
+    "result": "under-reported false on both seeds each time; p999 3.6 and 4.6 ms, then 4.1 and 4.2 ms, town worst up to 2.2 ms: contention on this machine, not the step"
    },
    {
-    "test": "A1-O2 tick budget (regression), meter every 180 steps (the head)",
-    "result": "FAIL: seed 1990 p999 3.00 ms, under-reported True, town worst 1.0 ms; seed 20261207 p999 4.00 ms, under-reported False, town worst 2.2 ms"
+    "test": "C5-O1 and O3 on build 75cdf00fce40 (the meter move alone, every 6 steps)",
+    "result": "pass: O1 worst lift 0.00116 and 0.00134; O3 residual 4.79% and 4.78%"
    },
    {
-    "test": "A1-O2 tick budget on the start build 57f40ab2b0b3 (baseline, this machine, run alongside C5-O1 and O3)",
-    "result": "FAIL: seed 1990 p999 4.30 ms, under-reported False, town worst 2.7 ms; seed 20261207 p999 4.30 ms, under-reported False, town worst 0.7 ms"
+    "test": "test/builder/C5/switches.mjs (seed 1990, head minus the labels and paint)",
+    "result": "pass: motion blur off by default; with it on the moving picture is softer (spread 30.42 to 29.64) and the still one alike (31.68 and 31.25); no page error, no black frame (a feedback-loop black frame found and mended)"
    },
    {
-    "test": "C5-O1 on the head build (meter every 180 steps)",
-    "result": "pass: worst lift 0.00068 and 0.00102 against 0.008; adaptation 1.0 at every stand and walk read"
+    "test": "test/builder/C5/contrast.mjs (seed 1990, after the S01 walk)",
+    "result": "pass: off by default; on, 7 things edged at Mickey's door (his door and his neighbour's drawn with the light line and the dark rim against the lit window), the prompt black and white with a 2 px border; no page error"
    },
    {
-    "test": "C5-O3 on the head build (meter every 180 steps)",
-    "result": "pass: residual at 4.5 s 4.8% and 4.8% of the step (6% at most); office picture 0.37733 and 0.37823 at 4.5 s against 0.37466 and 0.37841 at 10 s; settles at 0.8533 and 0.8743"
+    "test": "contact shadow A/B (O6 keyframes with and without the pass, scratch build)",
+    "result": "darkening at wall feet, kerbs, reveals and door frames; mean 0.24 to 0.70 of a level, at most 37 levels; no wash on lit faces"
    },
    {
-    "test": "test/builder/C5/meter-cost.mjs (seed 1990, 30-step rate)",
-    "result": "the meter's read costs about 26 ms in the software renderer: 42 reads, 1,305 ms in 1,231 steps (first read 228 ms, shader compile)"
-   },
-   {
-    "test": "build ids",
-    "result": "C5-O1 to O8 above ran on build 3891aae25912 (commit 994698b9a); the head only moves the look step after the timed logic step and slows the meter to every 180 steps (B-118, B-119); O1 and O3 on the head: see their lines if present"
-   },
-   {
-    "test": "test/builder/C5/look-maths.mjs",
-    "result": "pass: 132 hourly rows, elevation within 0.0049 degrees, pin within 0.15%"
-   },
-   {
-    "test": "test/builder/C5/grime-list.mjs (seed 1990)",
-    "result": "pass: 624 of 624 opaque map town pieces carry the grime and macro row (23 see-through left alone, 1 basic material)"
-   },
-   {
-    "test": "test/builder/C5/indoor-probe.mjs (seed 1990, B-114 build)",
-    "result": "first room read after the door log2 -3.017 against -3.079 settled (0.06 of a stop; was about half a stop); target 0.848 to 0.879"
+    "test": "test/builder/C5/grime-list.mjs (seed 1990, head)",
+    "result": "pass: 624 of 624 opaque map town pieces carry the grime and macro row (23 see-through left alone)"
    },
    {
     "test": "harness/data_validator.py --data data",
@@ -272,7 +290,7 @@
    }
   ]
  },
- "minutes": 54.0,
+ "minutes": 50.0,
  "faults": [],
- "next_action": "Make the eye-adaptation meter cheap enough for A1's budget (no GPU pixel read in the step call) and rerun A1-O2; then build AX-11's high-contrast switch (a light edge round people in Frank's sight and usable things within 15 m, off by default, the prompt's contrast raised), then 5.12.5's screen-space contact shadow, then 5.12.2's motion blur and depth-of-field switches; rerun all eight oracles on the head."
+ "next_action": "Build 5.12.5's 0.02 m bevel (after a frame-cost check) and the baker's new recipes with 5.3.2's reflectances, then list pickups and stairs for AX-11's high-contrast mask and edge usable things indoors, then the labels' atlas or a line on why not; rerun all eight oracles and A1-O2 alone on the head."
 }
