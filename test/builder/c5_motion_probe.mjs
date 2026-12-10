@@ -63,7 +63,11 @@ const turnRead = (from, to) =>
           // a frame has just been drawn: stages 0 and 1 settle on the first view, 2 reads it still, 3 is the one
           // frame drawn from the turn, 4 and 5 the turned view at rest
           last = m.drawn;
-          out.reads.push({ stage, drawn: m.drawn, shutter: m.shutter == null ? null : +m.shutter.toFixed(5), cut: m.cut == null ? null : m.cut, width: cv.width, detail: stage >= 2 ? detail() : null });
+          const read = { stage, drawn: m.drawn, shutter: m.shutter == null ? null : +m.shutter.toFixed(5), cut: m.cut == null ? null : m.cut, width: cv.width, detail: stage >= 2 ? detail() : null };
+          // a blank read of a view at rest (the canvas already handed on) waits for the next drawn frame; the one
+          // frame drawn from the turn cannot be read again, so a blank there sends the whole pass round again
+          if ((stage === 2 || stage >= 4) && read.detail === 0) return;
+          out.reads.push(read);
           if (stage === 2) window.__ledgerReads.view(b);
           if (stage === 5) return finish(out);
           stage++;
@@ -142,10 +146,12 @@ try {
   check('switched off again the pass is out of the chain', !!(off2.s1.motion && off2.s1.motion.on === false), off2.s1);
   // the stepped clock draws frames most of a second apart, so the shutter's share of a turn is small here (about
   // 0.006; at 60 frames a second it is 0.32) and the turn is wide to make up for it
-  check('with the switch off the frame drawn from a turn is as sharp as the same view at rest (edge sharpness within fifteen parts in a hundred)', off.sameSize && Math.abs(off.moving - off.after) <= 0.15 * off.after, [off.moving, off.after]);
+  // The measure wobbles from one frame to the next by itself (rain streaks, grain, walkers): with the switch off the
+  // turn's frame read 0.85 to 1.14 of the view at rest over six passes, with it on 0.67 to 0.76 over four.
+  check('with the switch off the frame drawn from a turn is as sharp as the same view at rest (edge sharpness within a fifth)', off.sameSize && Math.abs(off.moving - off.after) <= 0.2 * off.after, [off.moving, off.after]);
   check('with the switch on the frame from the turn was drawn blurred (shutter above nought, no cut)', on.turn.shutter > 0 && on.turn.cut === false, [on.turn, on.rest]);
-  check('with the switch on the frame drawn from a turn has lost edge sharpness against the same view at rest (under 0.85 of it; the grain, drawn after the blur, keeps a share of the measure)', on.sameSize && on.moving < on.after * 0.85, [on.moving, on.after]);
-  check('switched off again the frame drawn from a turn is as sharp as the view at rest', off2.sameSize && Math.abs(off2.moving - off2.after) <= 0.15 * off2.after, [off2.moving, off2.after]);
+  check('with the switch on the frame drawn from a turn has lost edge sharpness against the same view at rest (under 0.8 of it; the grain, drawn after the blur, keeps a share of the measure)', on.sameSize && on.moving < on.after * 0.8, [on.moving, on.after]);
+  check('switched off again the frame drawn from a turn is as sharp as the view at rest', off2.sameSize && Math.abs(off2.moving - off2.after) <= 0.2 * off2.after, [off2.moving, off2.after]);
   const faults = await g.page.evaluate(() => (window.LEDGER.FAULTS || []).slice(0, 5));
   check('no fault on screen', faults.length === 0, faults);
 } finally {

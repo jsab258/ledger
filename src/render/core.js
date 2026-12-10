@@ -200,7 +200,10 @@ export function noiseTex() {
   U.tNoise.value = t;
   return t;
 }
-export function brickTex(kind) {
+// courseMm (5.12.5): the height of one course with its joint. When given, the tile (2.4 m, wallBox's own) holds
+// that many courses to the nearest whole one, and the tile carries no dark runs: runs drawn into a tile come round
+// again every tile along a wall, and the wall's staining is the macro row's world-space noise (grime.js).
+export function brickTex(kind, courseMm) {
   const S = 512,
     c = canvas(S, S),
     x = c.getContext('2d');
@@ -234,7 +237,7 @@ export function brickTex(kind) {
   }
   x.fillStyle = P[0];
   x.fillRect(0, 0, S, S);
-  const rows = 32,
+  const rows = courseMm ? Math.round((WALL_TILE_M * 1000) / courseMm) : 32,
     bw = S / 10,
     bh = S / rows;
   for (let r = 0; r < rows; r++)
@@ -248,7 +251,7 @@ export function brickTex(kind) {
       }
     }
   speckle(x, S, 9000, 0.22);
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 26 && !courseMm; i++) {
     const g = x.createLinearGradient(0, 0, 0, S);
     g.addColorStop(0, 'rgba(8,7,6,0.3)');
     g.addColorStop(1, 'rgba(8,7,6,0)');
@@ -675,6 +678,7 @@ export function xform(geo, x, y, z, ry = 0, rx = 0, rz = 0, sx = 1, sy = 1, sz =
   return geo;
 }
 export const boxG = (w, h, d, x, y, z, ry = 0) => xform(new THREE.BoxGeometry(w, h, d), x, y, z, ry);
+export const WALL_TILE_M = 2.4; // a wall tile's side in metres: wallBox's uv, and the brick tile's courses
 // 5.12.5 (rounded edges): a box with its twelve edges cut back by a bevel of b metres so they catch light: six
 // faces set in by b, a strip at 45 degrees along each edge and a small triangle at each corner (44 triangles for
 // a plain box's 12). Indexed, with position, normal and uv as BoxGeometry has them, so it merges with other
@@ -760,7 +764,7 @@ export function bevelCylG(rTop, rBottom, h, seg, b) {
   return mergeGeometries([side, top, bottom], false);
 }
 // A box whose uv follows world size, so brick and stone keep their scale. bevel: 5.12.5's cut edges, in metres.
-export function wallBox(w, h, d, x, y, z, tile = 2.4, bevel = 0) {
+export function wallBox(w, h, d, x, y, z, tile = WALL_TILE_M, bevel = 0) {
   const g = bevel > 0 ? bevelBoxG(w, h, d, bevel) : new THREE.BoxGeometry(w, h, d),
     uv = g.attributes.uv,
     p = g.attributes.position,

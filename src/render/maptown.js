@@ -20,6 +20,8 @@ import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
 const K = (k) => num('kit.' + k);
+// 5.12.5 (the baker's brick): the height of a course with its joint (data/look.json)
+const COURSE_MM = lookNum('look.brick_course_mm');
 // 5.12.5 (rounded edges): the bevel, and the least size a piece must have every way to take it (data/look.json)
 const BEVEL_M = lookNum('look.bevel_m'),
   BEVEL_MIN_M = BEVEL_M * lookNum('look.bevel_min_side_bevels');
@@ -316,7 +318,7 @@ export function buildMapTown(scene, offset, renderer) {
   const texed = new Map();
   const texMat = (key, make, o = {}) => texed.get(key) || (texed.set(key, L(Object.assign({ map: make() }, o))), texed.get(key));
   const M = {
-    brick: { soot: L({ map: brickTex('soot') }), red: L({ map: brickTex('red') }), yellow: L({ map: brickTex('yellow') }) },
+    brick: { soot: L({ map: brickTex('soot', COURSE_MM) }), red: L({ map: brickTex('red', COURSE_MM) }), yellow: L({ map: brickTex('yellow', COURSE_MM) }) },
     stone: L({ map: brickTex('stone') }),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
     asphalt: ground(groundTex('asphalt').map, 'asphalt'),

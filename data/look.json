@@ -247,6 +247,12 @@
    "value": 3,
    "unit": "bevels",
    "src": "builder's first value (B-121: a box or cylinder under three bevels across any way keeps its sharp edges)"
+  },
+  {
+   "id": "look.brick_course_mm",
+   "value": 86,
+   "unit": "mm",
+   "src": "5.12.5 (course height 85 to 88 mm, 5.3.1's prior research); the wall tile of 2.4 m then holds 28 courses of 85.7 mm"
   }
  ],
  "materials": [
