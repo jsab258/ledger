@@ -59,6 +59,7 @@ const C = {
   hgD: col('#57524b'),
   hgN: col('#15110f'),
 };
+const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (motion blur)
 const tmp = new THREE.Color(),
   tmp2 = new THREE.Color();
 
@@ -339,12 +340,19 @@ export function resize(rebuild) {
     composer.addPass(new RenderPass(scene, camera));
     const held = { depth: null };
     if (blurOn) composer.addPass(new DepthNote(held));
+    // the camera the scene was truly drawn through (a test's fixed view hands the renderer its own), noted as the
+    // scene is drawn so the blur follows the picture's camera; the mirror's own drawing is not it
+    if (blurOn)
+      scene.onBeforeRender = (r, sc, cam, target) => {
+        if (cam && cam.isPerspectiveCamera && target !== reflRT) drawnCam.copy(cam, false);
+      };
+    else delete scene.onBeforeRender;
     composer.addPass(new MeasurePass());
     // after the measure: the contact shadow fades by the exposed picture, and eye adaptation must not chase it
     contact = fx.Q.contact ? new ContactShadow(camera, LOOK.contact) : null;
     if (contact) composer.addPass(contact);
     // the camera's own blur, after the measure and the contact shadow, in high range ahead of bloom (motion.js)
-    motion = blurOn ? new MotionBlur(camera, LOOK.motion, held) : null;
+    motion = blurOn ? new MotionBlur(drawnCam, LOOK.motion, held) : null;
     if (motion) composer.addPass(motion);
     // 5.12.2 step 1: bloom in high range, after the measure and before exposure (bloom.js)
     bloom = new BloomChain(LOOK.bloom);

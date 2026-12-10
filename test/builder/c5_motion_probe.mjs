@@ -23,7 +23,7 @@ const seed = Number(argOf('--seed') || 1990);
 const g = await openInPlay(dist, seed, 'c5-motion');
 const press = (k) => g.door.press({ device: 'keyboard', control: k, action: 'tap' });
 const state = () => g.page.evaluate(() => { const l = window.LEDGER.look({ motion: true }); return { set: window.LEDGER.G.settings.motionBlur, motion: l.motion, exposure: +l.exposure.toFixed(4) }; });
-// Fine detail (the mean absolute step of luma between neighbours along each row, over the street's band), read from
+// Edge sharpness (the mean squared step of luma between neighbours across, over the street's band), read from
 // the game's own canvas in the page straight after the game drew it, so each read is of one known drawn frame:
 // the still view, then the one frame drawn from the turned view, then that view at rest. No step runs meanwhile.
 const turnRead = (from, to) =>
@@ -36,29 +36,39 @@ const turnRead = (from, to) =>
           if (oc.width !== cv.width || oc.height !== cv.height) { oc.width = cv.width; oc.height = cv.height; }
           x.drawImage(cv, 0, 0);
           const W = oc.width, H = oc.height, y0 = Math.floor(0.45 * H), y1 = Math.floor(0.95 * H), d = x.getImageData(0, y0, W, y1 - y0).data;
+          // luma averaged down runs of 16 rows first, so the film grain (drawn after the blur) nearly cancels and
+          // upright edges stay; then the mean squared step between neighbours across (a blur spreads an edge's one
+          // tall step into many low ones, which the squares show and a plain sum of steps would not)
+          const R = 16, row = new Float32Array(W);
           let s = 0, n = 0;
-          for (let y = 0; y < y1 - y0; y++) for (let i = 1; i < W; i++) { const p = (y * W + i) * 4, q = p - 4; s += Math.abs(0.2126 * (d[p] - d[q]) + 0.7152 * (d[p + 1] - d[q + 1]) + 0.0722 * (d[p + 2] - d[q + 2])); n++; }
+          for (let y = 0; y + R <= y1 - y0; y += R) {
+            row.fill(0);
+            for (let j = 0; j < R; j++) for (let i = 0; i < W; i++) { const p = ((y + j) * W + i) * 4; row[i] += (0.2126 * d[p] + 0.7152 * d[p + 1] + 0.0722 * d[p + 2]) / R; }
+            for (let i = 1; i < W; i++) { s += (row[i] - row[i - 1]) * (row[i] - row[i - 1]); n++; }
+          }
           return +(s / n).toFixed(4);
         };
         const out = { reads: [] }, t0 = performance.now();
         let stage = 0, last = drawn().drawn;
         window.__ledgerReads.view(a);
-        const loop = () => {
+        // the read runs straight after each of the game's own frame calls, in the same task, so the canvas still
+        // holds the frame just drawn
+        const raf = window.requestAnimationFrame.bind(window);
+        let ended = false;
+        const finish = (v) => { ended = true; window.requestAnimationFrame = raf; done(v); };
+        const after = () => {
           const m = drawn();
-          if (performance.now() - t0 > 30000) return done({ ...out, timedOut: true });
-          if (m.drawn !== last) {
-            // a frame has just been drawn: stages 0 and 1 settle on the first view, 2 reads it still, 3 is the one
-            // frame drawn from the turn, 4 and 5 the turned view at rest
-            last = m.drawn;
-            const r = { stage, drawn: m.drawn, shutter: m.shutter == null ? null : +m.shutter.toFixed(5), cut: m.cut == null ? null : m.cut, width: cv.width, detail: stage >= 2 ? detail() : null };
-            out.reads.push(r);
-            if (stage === 2) window.__ledgerReads.view(b);
-            if (stage === 5) return done(out);
-            stage++;
-          }
-          requestAnimationFrame(loop);
+          if (performance.now() - t0 > 40000) return finish({ ...out, timedOut: true });
+          if (m.drawn === last) return;
+          // a frame has just been drawn: stages 0 and 1 settle on the first view, 2 reads it still, 3 is the one
+          // frame drawn from the turn, 4 and 5 the turned view at rest
+          last = m.drawn;
+          out.reads.push({ stage, drawn: m.drawn, shutter: m.shutter == null ? null : +m.shutter.toFixed(5), cut: m.cut == null ? null : m.cut, width: cv.width, detail: stage >= 2 ? detail() : null });
+          if (stage === 2) window.__ledgerReads.view(b);
+          if (stage === 5) return finish(out);
+          stage++;
         };
-        requestAnimationFrame(loop);
+        window.requestAnimationFrame = (cb) => raf((t) => { cb(t); if (!ended) after(); });
       }),
     [from, to],
   );
@@ -71,16 +81,22 @@ const turned = (deg) => {
 const rows = [];
 let fail = 0;
 const check = (name, ok, got) => { rows.push({ check: name, ok, got }); if (!ok) fail++; };
-const TURN_DEG = 12;
+const TURN_DEG = 60;
 const viewOf = (st) => ({ eye: st.eye, look: st.look, fovDeg: st.fovDeg || 50 });
 async function pass(label) {
-  await standAt(g, stand);
-  await g.door.tick({ steps: 30 });
-  const r = await turnRead(viewOf(stand), viewOf(turned(TURN_DEG)));
-  const by = (n) => (r.reads.find((q) => q.stage === n) || {});
-  const s1 = await state();
-  rows.push({ label, reads: r.reads, timedOut: !!r.timedOut, state_after: s1 });
-  return { still: by(2).detail, moving: by(3).detail, after: by(5).detail, turn: by(3), rest: by(5), sameSize: by(3).width === by(5).width, s1 };
+  let got = null;
+  // a pass is read again (three times at most) when a read came back blank or the picture's size changed under it
+  for (let n = 0; n < 3; n++) {
+    await standAt(g, stand);
+    await g.door.tick({ steps: 30 });
+    const r = await turnRead(viewOf(stand), viewOf(turned(TURN_DEG)));
+    const by = (k) => (r.reads.find((q) => q.stage === k) || {});
+    const s1 = await state();
+    rows.push({ label, attempt: n + 1, reads: r.reads, timedOut: !!r.timedOut, state_after: s1 });
+    got = { still: by(2).detail, moving: by(3).detail, after: by(5).detail, turn: by(3), rest: by(5), sameSize: by(3).width === by(5).width, s1 };
+    if (got.sameSize && got.moving > 0 && got.after > 0) break;
+  }
+  return got;
 }
 // the Settings page by keys alone: Escape opens the pause menu, the arrows walk to Settings and then to the row,
 // Space turns it, Escape twice goes back to play
@@ -124,10 +140,12 @@ try {
   check('the row is switched off again by keys alone', k2.reached && k2.set === false && k2.back, k2);
   const off2 = await pass('off again');
   check('switched off again the pass is out of the chain', !!(off2.s1.motion && off2.s1.motion.on === false), off2.s1);
-  check('with the switch off the frame drawn from a turn is as sharp as the same view at rest (street detail within one part in a hundred)', off.sameSize && Math.abs(off.moving - off.after) <= 0.01 * off.after, [off.moving, off.after]);
-  check('with the switch on the frame from the turn was drawn blurred (shutter above nought, no cut) and the view at rest is drawn with nothing to blur', on.turn.shutter > 0 && on.turn.cut === false, [on.turn, on.rest]);
-  check('with the switch on the frame drawn from a turn has less fine detail than the same view at rest', on.sameSize && on.moving < on.after * 0.985, [on.moving, on.after]);
-  check('switched off again the frame drawn from a turn is as sharp as the view at rest', off2.sameSize && Math.abs(off2.moving - off2.after) <= 0.01 * off2.after, [off2.moving, off2.after]);
+  // the stepped clock draws frames most of a second apart, so the shutter's share of a turn is small here (about
+  // 0.006; at 60 frames a second it is 0.32) and the turn is wide to make up for it
+  check('with the switch off the frame drawn from a turn is as sharp as the same view at rest (edge sharpness within fifteen parts in a hundred)', off.sameSize && Math.abs(off.moving - off.after) <= 0.15 * off.after, [off.moving, off.after]);
+  check('with the switch on the frame from the turn was drawn blurred (shutter above nought, no cut)', on.turn.shutter > 0 && on.turn.cut === false, [on.turn, on.rest]);
+  check('with the switch on the frame drawn from a turn has lost edge sharpness against the same view at rest (under 0.85 of it; the grain, drawn after the blur, keeps a share of the measure)', on.sameSize && on.moving < on.after * 0.85, [on.moving, on.after]);
+  check('switched off again the frame drawn from a turn is as sharp as the view at rest', off2.sameSize && Math.abs(off2.moving - off2.after) <= 0.15 * off2.after, [off2.moving, off2.after]);
   const faults = await g.page.evaluate(() => (window.LEDGER.FAULTS || []).slice(0, 5));
   check('no fault on screen', faults.length === 0, faults);
 } finally {
