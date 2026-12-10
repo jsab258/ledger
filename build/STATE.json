@@ -406,7 +406,17 @@
     "at": "2026-12-09T20:27:00+01:00",
     "check": "3 the second route (O2 under R unstable on seed 20261207) and 7 code homes (six of twelve Builds rows unhomed)"
    },
-   "green_commit": "6e15bf1bee23c7d384c33ca2244184f35b11515b"
+   "green_commit": "6e15bf1bee23c7d384c33ca2244184f35b11515b",
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 5",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The pause page carries no data-door marks. Escape at night in the office brings the page up plainly (Mickey's Cars, Paused., Resume focused, eight more items), but none of its words are marked, so the harness's screen() reads no panel while control() says paused; the menus built in src/design_notes.js and the save and load pages are unmarked the same way (only prompts, subtitles and the talk panel carry marks). A hidden twin or a gate's machine screen judging the pause, its Resume or a save page by screen() cannot see them. Rubric fail: action matching state (machine), on core-N-20261207 frame 6.",
+     "seen": "core-N-20261207 frame 6 (route N, seed 20261207); picture build/diag/review-5-pause-unread.jpg"
+    }
+   ]
   },
   {
    "id": "C5",
@@ -2348,6 +2358,23 @@
     "output": 38983
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261210-1506-review",
+   "role": "review",
+   "step": "review-5",
+   "start": "2026-12-10T15:06:45+01:00",
+   "end": "2026-12-10T15:14:00+01:00",
+   "minutes": 7.3,
+   "did": "review 5: S01's walk, first talk and core played off their own routes (S, H, N) from the ready-made start on build 24b1aa03c480, 20 keyframes judged (rubric check: 0 problems, 14 fails, all placed), five C5 code pieces read (all real); one finding against A6 (the pause page and the other menus unmarked for the harness); review 4's A5 and A4 findings seen again, still open; night owed to C7",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 113,
+    "cache_read": 6716815,
+    "cache_write": 166120,
+    "output": 27708
+   },
+   "session_ms": "not reported"
   }
  ],
  "reviews": [
@@ -2433,6 +2460,26 @@
     }
    ],
    "record": "build/REVIEWS/review-4.json"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-10T15:13:30+01:00",
+   "by": "hb-20261210-1506-review",
+   "at_builder_minutes": 1086.1,
+   "played": "S01's walk with a save and restore mid-walk (route S, seed 1990), S01's first talk an hour later (route H, seed 1990), S01's core at night (route N, seed 20261207); 20 keyframes judged",
+   "code": "src/render/grime.js, src/render/bloom.js, src/render/core.js (C5 additions), src/render/contact.js, src/render/effects.js (C5 additions): all real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A6",
+     "kind": "rubric",
+     "rows": "AX-06 6.4 4.12",
+     "what": "The pause page carries no data-door marks. Escape at night in the office brings the page up plainly (Mickey's Cars, Paused., Resume focused, eight more items), but none of its words are marked, so the harness's screen() reads no panel while control() says paused; the menus built in src/design_notes.js and the save and load pages are unmarked the same way (only prompts, subtitles and the talk panel carry marks). A hidden twin or a gate's machine screen judging the pause, its Resume or a save page by screen() cannot see them. Rubric fail: action matching state (machine), on core-N-20261207 frame 6.",
+     "review": "build/REVIEWS/review-5.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title page cut) seen again, still open",
+   "record": "build/REVIEWS/review-5.json"
   }
  ],
  "failure_events": [
@@ -2459,6 +2506,10 @@
   {
    "at": "2026-12-10T00:56:54+01:00",
    "what": "review 4: two findings, one against A5 (Sheila never on screen in the talk, 2.41 m off where 5.2.4 asks about 1.5 m; stale prompt and bark over the talk panel; the field hint cut) and one against A4 (the title page cut by the 1280 by 720 frame, its words unmarked for the machine screen)"
+  },
+  {
+   "at": "2026-12-10T15:13:30+01:00",
+   "what": "review 5: one finding, against A6 (the pause page, the menus and the save pages carry no data-door marks, so the harness's screen() reads no panel while the game is paused); review 4's findings against A5 and A4 seen again, still open"
   }
  ],
  "progress": [

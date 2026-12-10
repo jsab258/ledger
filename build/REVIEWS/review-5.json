@@ -1,0 +1,548 @@
+{
+ "n": 5,
+ "run": "hb-20261210-1506-review",
+ "by": "Claude Opus 5.5",
+ "at": "2026-12-10T15:13:30+01:00",
+ "head": "stage-1-build 12c2c10d6 (C5 green d2b95ffd3); game built from it with the ready-made start (build 24b1aa03c480, the C5 verification's build)",
+ "at_builder_minutes": 1086.1,
+ "green_so_far": [
+  "A1",
+  "A2",
+  "A3",
+  "A4a",
+  "A4",
+  "A5",
+  "A6",
+  "C5"
+ ],
+ "played_note": "No whole story is green yet (S01 whole is C4's). Three parts of S01 already green with routes were chosen by seed 20261215 (Python random.Random(seed).sample of three from A4's walk, A5's talk, A6's core and C5's look; each route and seed drawn from the routes not in the step's own list), and played one browser at a time with the frozen drivers under harness/perturb.mjs, then on by hand: A4's walk with a save and restore mid-walk (route S, not in A4's P R), A5's talk an hour later (route H, not in its P S R) and A6's core at night (route N, not in its P R). For H and N New game was pressed and control waited for first, as in review 4.",
+ "played": [
+  {
+   "set": "walk-S-1990",
+   "part": "S01's walk (A4)",
+   "seed": 1990,
+   "route": "S",
+   "how": "from the title, the frozen walk driver with the harness's save and restore at step 1936 of 8,310; then E at Mickey's door and D held 1.5 s in the office",
+   "result": "the walk ended at Mickey's door with its prompt as on its own path; E put Frank in mickeys_office within 130 steps; no fault, no page error"
+  },
+  {
+   "set": "talk-H-1990",
+   "part": "S01's first talk (A5)",
+   "seed": 1990,
+   "route": "H",
+   "how": "New game, control at minute 936, an hour waited (1,801 steps to minute 996), the frozen to-sheila driver; then E, Enter on the highlighted line, 2.5 s, Escape",
+   "result": "talk opened (picks line, paused), Hello there said and New management answered, Escape gave control back; Frank stopped 2.41 m from Sheila by the monitor channel, as in review 4; no fault, no page error"
+  },
+  {
+   "set": "core-N-20261207",
+   "part": "S01's core at night (A6)",
+   "seed": 20261207,
+   "route": "N",
+   "how": "New game, control at minute 936, waited to full lamps (6,241 steps to minute 1144), the frozen walk driver to Mickey's door; then E, Escape, Enter on Resume, ten seconds",
+   "result": "the walk reached the door at night, E took him in, Escape paused with Resume focused and one press resumed; no fault, no page error; the street at night 91 per cent near black (owed to C7)"
+  }
+ ],
+ "keyframes_dir": "build/artifacts/review-5 (outside git); two pictures kept in build/diag/: review-5-pause-unread.jpg, review-5-talk-still-no-sheila.jpg",
+ "keyframes": [
+  {
+   "set": "walk-S-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title over a dark backdrop, its words clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the title page still runs off the 1280 by 720 frame: the LEDGER plate is cut by the top edge and the paragraph under Quit by the bottom edge mid-sentence (review 4's finding 2, A4's finding 1 in STATE, still open)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title, as launched"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty, the quay wall and Quay Street's terrace in rain, grey day, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank small on the jetty's boards, feet on them"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "control on the landing at the start of the walk"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty's rail, the quay and the street beyond in rain"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank stands on the boards at the rail, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "walking off the jetty, after the save and restore at step 1936"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "Mickey's front in daylight rain, sign, window and door clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the pavement at the door, feet down"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the door prompt legible, inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk ends at Mickey's door with the prompt naming it, as on its own path"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office lit warm: counter, bench and floor clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet, seen from behind"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompt and subtitle legible, inside the frame"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt names Sheila Dunn and her bark is subtitled, but she is not in frame: the camera sits close behind Frank and the harness reads one head, his (review 4's finding 1, A5's finding 1 in STATE, still open; seen again on another seed and another route)"
+    }
+   }
+  },
+  {
+   "set": "walk-S-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office, close behind Frank as he turns"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the way-out prompt and the bark subtitle legible, inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "a step in the office: the prompt is now the way out, control his"
+    }
+   }
+  },
+  {
+   "set": "talk-H-1990",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title, clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the title page still runs off the 1280 by 720 frame: the LEDGER plate is cut by the top edge and the paragraph under Quit by the bottom edge mid-sentence (review 4's finding 2, A4's finding 1 in STATE, still open)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title, as launched"
+    }
+   }
+  },
+  {
+   "set": "talk-H-1990",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty and the terrace, grey day"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the first hint in one box, legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "control on the landing; the hour's wait follows"
+    }
+   }
+  },
+  {
+   "set": "talk-H-1990",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the quay and the street in rain an hour on"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank at the rail, feet on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the driver walking, an hour later than its own route"
+    }
+   }
+  },
+  {
+   "set": "talk-H-1990",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office lit, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet, his head bowed over the holdall set down beside him"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompt and subtitle legible"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt names Sheila Dunn and her bark is subtitled, but she is not in frame: the camera sits close behind Frank and the harness reads one head, his (review 4's finding 1, A5's finding 1 in STATE, still open; seen again on another seed and another route)"
+    }
+   }
+  },
+  {
+   "set": "talk-H-1990",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the talk panel"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank mostly behind the panel"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "while the talk is open the use prompt and her earlier bark stay drawn above the panel, and the free-text hint is cut to 'Say something in your ow' (review 4's finding 1, A5's finding 1 in STATE, still open)"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "talking to Sheila with Sheila not on screen: only an edge of her at the frame's left (review 4's finding 1, A5's finding 1 in STATE)"
+    }
+   }
+  },
+  {
+   "set": "talk-H-1990",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office behind the panel"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank behind the panel"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the stale prompt and bark above the panel and the cut free-text hint, as frame 5"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Hello there said and her reply New management shown, but Sheila not on screen (review 4's finding 1, A5's finding 1 in STATE)"
+    }
+   }
+  },
+  {
+   "set": "talk-H-1990",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office lit"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet beside the holdall"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompt and subtitle legible"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "Escape gave control back, but the prompt to talk to her stands with Sheila still out of frame (review 4's finding 1, A5's finding 1 in STATE)"
+    }
+   }
+  },
+  {
+   "set": "core-N-20261207",
+   "n": 1,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the title, clear"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one in shot"
+    },
+    "interface_legible": {
+     "pass": false,
+     "why": "the title page still runs off the 1280 by 720 frame: the LEDGER plate is cut by the top edge and the paragraph under Quit by the bottom edge mid-sentence (review 4's finding 2, A4's finding 1 in STATE, still open)"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the title, as launched"
+    }
+   }
+  },
+  {
+   "set": "core-N-20261207",
+   "n": 2,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty and the terrace, grey day"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the first hint in one box, legible"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "control on the landing; the wait to full lamps follows"
+    }
+   }
+  },
+  {
+   "set": "core-N-20261207",
+   "n": 3,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the jetty at minute 1020 while the wait runs"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank standing on the boards"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "no words on screen"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "waiting by the wait key: Frank stands, the clock runs"
+    }
+   }
+  },
+  {
+   "set": "core-N-20261207",
+   "n": 4,
+   "verdicts": {
+    "scene_readable": {
+     "pass": false,
+     "why": "machine fail stands: 90.7 per cent near black at full lamps; Mickey's sign and door barely show and the lamps light nothing round them. Night is C7's to build (its Finish: near-black share at most 0.45), so this is owed to C7, not a finding against a green step"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "one head read at the door; nothing misplaced"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the door prompt and the night hint legible, inside the frame"
+    },
+    "action_matches_state": {
+     "pass": true,
+     "why": "the walk ends at Mickey's door at night with the prompt naming it"
+    }
+   }
+  },
+  {
+   "set": "core-N-20261207",
+   "n": 5,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office lit at night, readable"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "prompt and subtitle legible"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt names Sheila Dunn and her bark is subtitled, but she is not in frame: the camera sits close behind Frank and the harness reads one head, his (review 4's finding 1, A5's finding 1 in STATE, still open; seen again on another seed and another route)"
+    }
+   }
+  },
+  {
+   "set": "core-N-20261207",
+   "n": 6,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the pause page over the dimmed office"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "no one drawn over the page"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "every item legible and inside the frame, Resume focused"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "machine fail stands: the pause page is plainly on screen with Resume focused, but none of its words carry a data-door mark, so the harness's screen reads no panel and control() alone says paused; a hidden twin or a machine screen judging by screen() cannot see the pause page or its items"
+    }
+   }
+  },
+  {
+   "set": "core-N-20261207",
+   "n": 7,
+   "verdicts": {
+    "scene_readable": {
+     "pass": true,
+     "why": "the office, ten seconds after Resume"
+    },
+    "people_grounded": {
+     "pass": true,
+     "why": "Frank on the carpet"
+    },
+    "interface_legible": {
+     "pass": true,
+     "why": "the prompt legible"
+    },
+    "action_matches_state": {
+     "pass": false,
+     "why": "the prompt names Sheila Dunn and her bark is subtitled, but she is not in frame: the camera sits close behind Frank and the harness reads one head, his (review 4's finding 1, A5's finding 1 in STATE, still open; seen again on another seed and another route)"
+    }
+   }
+  }
+ ],
+ "code_seed": "20261215 (the run's date plus the review's number), Python random.Random(seed).sample of 5 from the 9 files under src/ that C5 changed by 50 lines or more (6e15bf1be to d2b95ffd3)",
+ "code": [
+  {
+   "piece": "src/render/grime.js",
+   "built_by": "C5",
+   "rows": "5.12.5",
+   "call": "real",
+   "why": "Each piece is baked once with its foot, a tint from where it stands and whether it stands; the shader draws world-space colour and roughness variation from the material's macro row in data/look.json, a dirt film, brighter upward faces and a darker brown foot band 0.2 m high, plus the shared paint layer (clustered chips with undercoat, oxide halo, rust runs stepping down, scratches between knee and hand height, chalking, streaks) faded before a pixel outgrows its detail; surfacesWithout() is a working audit of pieces lacking the bake or the row. Every number is read from data."
+  },
+  {
+   "piece": "src/render/bloom.js",
+   "built_by": "C5",
+   "rows": "5.12.2",
+   "call": "real",
+   "why": "A six-level 13-tap downsample with the Karis average on the first level and the scene clamped before it, a 9-tap tent upsample mixing each level by the data's share, and an energy-conserving mix (never an add) with the red channel weighted by the halation share; strength and halation are set each frame by the look."
+  },
+  {
+   "piece": "src/render/core.js (the C5 additions)",
+   "built_by": "C5",
+   "rows": "5.12.5 5.12.9",
+   "call": "real",
+   "why": "Brick tiles sized to whole courses from the data's course height with a relief normal map drawn alongside, tiled dark runs and road patches removed in favour of world-space noise (with the seeded draws still taken so later textures are unchanged), bevelled boxes and cylinders built face by face with uv in metres, and the world's lettering routed to the listed period faces."
+  },
+  {
+   "piece": "src/render/contact.js",
+   "built_by": "C5",
+   "rows": "5.12.5",
+   "call": "real",
+   "why": "A half-resolution pass rebuilds each pixel's place from the depth picture through the lens the scene was truly drawn with, counts occluding geometry over a spiral of taps whose radius grows with distance, blurs by depth at full size and mixes the darkening faded on lit pixels with a cool tint; off on the low preset. Its opening says occlusion on ambient light only, which it approximates by the lit fade rather than separating ambient light: stated, not hidden."
+  },
+  {
+   "piece": "src/render/effects.js (the C5 additions)",
+   "built_by": "C5",
+   "rows": "5.12.2 5.4.1 5.4.3 5.12.9 AX-11",
+   "call": "real",
+   "why": "The renderer's tone mapping turned off and one post chain in the part's order: a 7 by 5 measure grid read back as 16-bit log values for eye adaptation, the contact shadow and optional motion blur, bloom in high range, then exposure, white balance, lift, gamma, gain, contrast, saturation, an ACES and AgX blend, the colour-blind filter, the tone curve, split tone and the corner light cue, then FXAA, the unsharp mask, grain and dither; passes disposed on rebuild; the sky an even overcast with no drawn cloud."
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "step": "A6",
+   "kind": "rubric",
+   "rows": "AX-06 6.4 4.12",
+   "what": "The pause page carries no data-door marks. Escape at night in the office brings the page up plainly (Mickey's Cars, Paused., Resume focused, eight more items), but none of its words are marked, so the harness's screen() reads no panel while control() says paused; the menus built in src/design_notes.js and the save and load pages are unmarked the same way (only prompts, subtitles and the talk panel carry marks). A hidden twin or a gate's machine screen judging the pause, its Resume or a save page by screen() cannot see them. Rubric fail: action matching state (machine), on core-N-20261207 frame 6.",
+   "seen": "core-N-20261207 frame 6 (route N, seed 20261207); picture build/diag/review-5-pause-unread.jpg",
+   "review": "build/REVIEWS/review-5.json"
+  }
+ ],
+ "carried": [
+  "review 4's finding 1, A5's finding 1 in STATE (Sheila not shown in the talk; the stale prompt and bark above the panel; the free-text hint cut) seen again on seed 1990 by route H and in the office frames of the other two sets: still open, not a new finding; picture build/diag/review-5-talk-still-no-sheila.jpg",
+  "review 4's finding 2, A4's finding 1 in STATE (the title page cut at both edges) seen again in frame 1 of all three sets: still open, not a new finding"
+ ],
+ "notes": [
+  "Night: Quay Street at full lamps reads 90.7 per cent near black, as in review 4; C7 owes it.",
+  "In talk-H-1990 frames 4 and 7 Frank stands with his head bowed hard over the holdall, which sits on the carpet beside him; it reads as setting the case down rather than a fault, and is left to C1b's bodies.",
+  "The camera at first control still sits far out over the water with Frank small mid-frame (walk-S-1990 frame 2), as review 4 noted.",
+  "Indoors the camera sits close behind Frank's shoulders, so his back fills the middle of every office frame; this is part of why Sheila is never seen (review 4's finding 1, A5's finding 1 in STATE)."
+ ],
+ "record": "build/REVIEWS/review-5.json"
+}
