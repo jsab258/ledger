@@ -419,9 +419,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 50,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 100.6,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -2202,6 +2202,36 @@
     "cache_read": 3925209,
     "cache_write": 81239,
     "output": 11688
+   }
+  },
+  {
+   "run": "c5cmp-20261210-1138-opus",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T11:38:45+01:00",
+   "end": "2026-12-10T12:32:31+01:00",
+   "minutes": 53.8,
+   "slice": 2,
+   "status": "building (paused)",
+   "did": "C5 comparison, opus arm, slice 2 (attempt 1): ready-made start matched, preflight OK, builder on Claude Opus 5.5 at maximum effort for 51 minutes, returned paused. Builder reports 5.12.2's post chain complete (bloom by state, colour fringe, night split toning, FXAA, unsharp, grain, dither), the meter seeing the office's people from the first step (B-114 closed), 5.12.5 grime on all 624 opaque pieces, AX-11's three filters on the Picture page, look rows moved to data/look.json (B-115 to B-119). O1 to O4 and O7 green on both seeds a build before the head (O1 and O3 green on the head); O5 red only for owed font files; O6 and O8 judges owed. Open: A1-O2's tick budget flags the meter as under-reported on one seed. Read-only guard and commit guard clean in the copy and over the pushed branch; hand-off valid.",
+   "model": "Claude Opus 5.5",
+   "builder": "opus",
+   "builder_model": "Claude Opus 5.5",
+   "builder_why": "fixed by the C5 comparison's arm (opus), his pick of 9 Dec: one subagent on Claude Opus 5.5 at maximum effort",
+   "checkpoint": "0f4df4d24",
+   "builder_tokens": 317009,
+   "builder_ms": 3035818,
+   "builder_tokens_split": {
+    "fresh_input": 324,
+    "cache_read": 34335740,
+    "cache_write": 315696,
+    "output": 153532
+   },
+   "session_tokens": {
+    "fresh_input": 68,
+    "cache_read": 3990453,
+    "cache_write": 76099,
+    "output": 12671
    }
   }
  ],
