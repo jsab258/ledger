@@ -1,8 +1,8 @@
 {
- "run": "advisor-c5cmp-20261210-1430",
- "role": "advisor",
+ "run": "c5cmp-20261210-1511-judging",
+ "role": "judging",
  "step": "C5",
- "claimed": "2026-12-10T13:30:08+00:00",
- "refreshed": "2026-12-10T13:30:13+00:00",
- "state": "stopped"
+ "claimed": "2026-12-10T14:11:06+00:00",
+ "refreshed": "2026-12-10T14:11:06+00:00",
+ "state": "claimed"
 }
