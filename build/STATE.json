@@ -476,13 +476,23 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "todo",
-   "attempts": 0,
+   "status": "red",
+   "attempts": 1,
    "slices": 0,
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "fable",
+   "red_commit": "dfd13ed401aa972aaf8df76e840a019e51c19882",
+   "opened": {
+    "at": "2026-12-10T15:50:00+01:00",
+    "by": "hb-20261210-1514-verify (mark and sources by hb-20261210-1449-verify)",
+    "oracles": "test/oracles/C6/ (O1 to O7), run by node test/oracles/C6/run.mjs DIST [--only O1,O3]; O6's judged half by C6_VERDICTS",
+    "mark": "first, Fable: checked, capabilities the build has not made (no wetness value, no wet rows, no puddle ladder, no dry mask, rain by preset counts and not removed under cover, no bright spell)",
+    "note": "red on build 24b1aa03c480, both seeds, each on the missing wet() read. Calibrated on scratch copies with a planted wet(): O2 and O7 pass sound and fail each planted fault; O1 passes sound but for kerbstone (no material of its own in the head); O2 reads the head's asphalt dry 0.0208 and flags 0.1025 (wet 0.015 and 0.058 against 0.07 to 0.08 and 0.13 to 0.22); O5 passes on the head and is kept as a regression guard; O4's streak half did not separate on the head (0.02 to 0.10% inside against 2.2 to 2.4% outside) and O3's and O4's views are checked at the first verification against the game's own. Mended before the opening: a fresh-frame wait, the probe through the scene's transform, O7's minutes by the game's clock. Plan's O8 dropped (check 4 runs C5's oracles)",
+    "owed": "LEDGER.wet() read and switch with views 'wetness' and 'sunlit' (README); LEDGER.scene the scene drawn",
+    "carried": "tune.json near its cap (C6's rows in data/look.json, B-112); the harbour mist and distance fog to C7 (5.12.6 never fog)"
+   }
   },
   {
    "id": "C7",
@@ -2375,6 +2385,24 @@
     "output": 27708
    },
    "session_ms": "not reported"
+  },
+  {
+   "run": "hb-20261210-1514-verify",
+   "role": "verify",
+   "step": "C6",
+   "start": "2026-12-10T15:14:03+01:00",
+   "end": "2026-12-10T15:51:00+01:00",
+   "minutes": 37,
+   "did": "C6 opened from in_hand: oracles O1 to O7 and README in test/oracles/C6/, all red on build 24b1aa03c480 on both seeds; calibrated on scratch copies with a planted wet() (O2 and O7 sound pass and planted faults fail; O1 sound but kerbstone; O5 a regression guard; O3 and O4 views to the first verification); 'C6 tests red' committed, STATE red, attempts 1, slices_left 4; audit line in build/DECISIONS.md",
+   "model": "Claude Opus 5.5",
+   "session_tokens": {
+    "fresh_input": 246,
+    "cache_read": 26088942,
+    "cache_write": 304232,
+    "output": 104890
+   },
+   "session_ms": "not reported",
+   "note": "second role of the session after hb-20261210-1506-review (step 6); token figures are the whole session's"
   }
  ],
  "reviews": [
@@ -2760,23 +2788,8 @@
   }
  ],
  "in_hand": {
-  "step": "C6",
-  "job": "open (begun: sources read and mark checked; no oracle written yet)",
-  "by": "hb-20261210-1449-verify",
-  "at": "2026-12-10T15:05:00+01:00",
-  "commits": {
-   "stage_1_build": "e8a2c746d (C5 green d2b95ffd3, build 24b1aa03c480)"
-  },
-  "done": {
-   "mark": "first, Fable, checked on build 24b1aa03c480: no wetness value from light-weather.json weather.wet_road (src/render/core.js holds a fixed uWet 0.8 and uRain 0.3), no wet row on any material (only the ground patch GROUND_APPLY darkens by 0.38 x wet and mirrors through tRefl), no puddle mask or ladder from wet_street_table (a noise puddle in the ground patch), no sheltered boxes or dry-under-awning mask, rain streaks by preset counts (effects.js 42 to 44: 1,200, 2,600, 4,200, not 9,000 x density) with no share by rain_level and no removal under cover; no bright spell in the look",
-   "sources": "parts by part.py --root production/lane/blueprint: 5.12.1 (the wet patch, rows, Standard and its S lines: material audit, 100 frames under an awning, Frank's coat 0.85 after one game minute indoors and 0 after ten), 5.12.3 (ladder, puddle cover at levels 0, 0.35 and 1.0, 50 frames with nothing at or under the ground in the reflection), 5.12.4 (streaks, no streak inside the mask, count and share logged by weather), 5.3.2 (wet asphalt albedo 0.07 to 0.08, wet flags 0.13 to 0.22), 5.3.3, 5.3.4, 4.8; BLUEPRINT-05 line 616 (5.12.2 step 2: in a bright spell the shaded street at least 0.8 of the grey day's level, chosen 7 Dec, tested not assumed); data/light-weather.json weather.wet_road (damp_floor 0.4), weather.puddles (drizzle_cap 0.35), weather.wet_street_table (at wetness 1: albedo_share_of_dry asphalt 0.72, paving and kerb 0.57; roughness 0.06, 0.10, 0.15), weather.profiles (rain_level dry 0, drizzle and rain), weather.bright_spell"
-  },
-  "plan": "oracles in test/oracles/C6/ on C5's plumbing (c5lib.mjs: openInPlay, standAt, shot, lookRead; A4a stands): a read the game owes, window.LEDGER.wet() returning weather, wetness, puddles, rainLevel, brightSpell, the materials (id, kind, outdoor, lit, wetRow of four numbers or null, dry albedo) and the sheltered boxes, and wet({weather, wetness, puddles, brightSpell, view}) as a look switch, never saved, with view 'wetness' drawing each pixel's applied wetness as grey for the awning test. O1 every lit outdoor material in the scene has a wet row (the oracle walks the drawn scene's materials itself, not only the game's list); O2 at wetness 1 the asphalt's wet albedo 0.07 to 0.08 and the flags' 0.13 to 0.22, measured from the material's own texture and colour times its wet factor, and the share of dry equal to wet_street_table's; O3 in a bright spell the shaded street's display luminance at least 0.8 of the grey day's at the same stands; O4 100 frames under an awning in full rain: no pixel more than 0.3 m inside a sheltered box's edge with wetness above 0.12 of the street's, and no streak there; O5 50 frames with a planted bright object under the road plane, none of its colour in the picture (nothing under the ground in a reflection); O6 the bright spell after rain on Quay Street, keyframes and the judge (Proves); O7 Frank's coat 0.85 one game minute after going in at 1.0 and 0 after ten (5.12.1 S line, if the read names a coat wetness; else drop and say why); O8 regression guard on C5's O1 and O4 under rain. Calibrate each on a scratch build with a planted wet() (good and faulted) on both seeds before committing 'C6 tests red'; Routes H P as C5's routedDoor",
-  "left": "write O1 to O8 and the README (what the game owes, each oracle's source line, measured values beside thresholds), run red on stage-1-build's head on both seeds, calibrate on planted scratch builds, commit 'C6 tests red', STATE red (attempts 1, slices 0, slices_left 4)",
-  "notes": [
-   "data/tune.json at 509,528 of 512,000 bytes: C6's rows belong in data/look.json (B-112)",
-   "harbour mist and distance fog pre-existing, carried from C5 to C6 against his no-fog pick of 25 Nov: check at C6's opening whether C6's Finish or a part removes them, else for the advisor"
-  ]
+  "step": null,
+  "note": "C6 opened (tests red) at 15:50 by hb-20261210-1514-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
