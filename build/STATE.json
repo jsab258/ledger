@@ -419,9 +419,9 @@
    "mark": "first, Fable",
    "status": "building",
    "attempts": 1,
-   "slices": 1,
-   "slices_left": 3,
-   "builder_minutes": 51,
+   "slices": 2,
+   "slices_left": 2,
+   "builder_minutes": 118,
    "need": 10,
    "builder": "fable",
    "red_commit": "c57cf1cd404a7baee15a9cd7b6f423f7f577bd33",
@@ -2216,6 +2216,35 @@
     "cache_write": 57803,
     "output": 4364
    }
+  },
+  {
+   "run": "hb-20261210-0818-build",
+   "role": "build",
+   "step": "C5",
+   "start": "2026-12-10T08:18:50+01:00",
+   "end": "2026-12-10T09:29:00+01:00",
+   "minutes": 71,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 59.0 + one slice 3.4 < 95; reading 59% at 2026-12-10T08:14+01:00 + 0.00 Fable builder hours x f 2.6 (measured, the newest of 4 intervals))",
+   "checkpoint": "15a95b663",
+   "slice": 2,
+   "status": "paused",
+   "builder_tokens": 367709,
+   "builder_ms": 3978976,
+   "builder_tokens_split": {
+    "fresh_input": 250,
+    "cache_read": 29964952,
+    "cache_write": 1045637,
+    "output": 181381
+   },
+   "session_tokens": {
+    "fresh_input": 85,
+    "cache_read": 3469681,
+    "cache_write": 88135,
+    "output": 12632
+   },
+   "note": "slice 2 paused (67 builder minutes): bloom chain, split tone, fringe, FXAA, sharpen, grime and contact shadow on the map town, data/look.json, world_faces under the ruled B-109; C5 O1 to O5 and O7 pass at both seeds, O6 and O8 judge owed. Read-only guard found build/DECISIONS.md not append-only from the merge base (the advisor's union merge placed B-103 to B-111 before the B-109 audit line); restored and the builder's lines appended again, fault in HANDOFF.json. Guards over the pushed branch clean."
   }
  ],
  "reviews": [
@@ -2605,7 +2634,7 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T06:14+01:00",
+   "at": "2026-12-10T08:14+01:00",
    "percent": 59
   }
  },
