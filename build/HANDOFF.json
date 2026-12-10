@@ -200,8 +200,7 @@
  "faults": [
   {
    "path": "build/DECISIONS.md",
-   "reason": "an existing line moved: the advisor's union merge (e5990f883) put B-103 to B-111 before the B-109 ruling's audit line, so the file was not append-only from the merge base",
-   "restored": "from 0b1ca2c91, with B-103 to B-119 appended again at the end, unchanged"
+   "reason": "an existing line moved: the advisor's union merge (e5990f883) put B-103 to B-111 before the B-109 ruling's audit line, so the file was not append-only from the merge base; restored from 0b1ca2c91, with B-103 to B-119 appended again at the end, unchanged"
   }
  ],
  "next_action": "The builder's next slice, on stage-1-wip/C5 at build 8bfaaa37a27b (commit: C5 slice 2 hand-off): finish 5.12.2 and 5.12.5 in the order of the working note's next list (the motion blur switch with its Settings row; bevels; the shared paint layer; the texture baker, brick first; the label atlas; grime beyond the map town), rerunning the C5 oracles after each, C5-O3 first. Every Finish oracle the builder can pass does pass on this build at both seeds: C5-O1, O2, O3, O4, O5 and O7; O6 and O8 need their judges. If the attempt's hours send the step to the verifier as it stands, the verifier should know that 5.12.2's motion blur switch and 5.12.5's bevels, paint layer, texture baker and label atlas are not built, and that A1's tick budget passes but stands nearer its limit than on slice 1's build (logic 99.9th percentile 3.1 and 2.9 ms against 4, from 2.3 and 2.1).",
