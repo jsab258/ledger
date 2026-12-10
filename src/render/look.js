@@ -321,8 +321,9 @@ function settle(gameHour, indoor) {
   L.wb = whiteBalance(L.grade.white_balance_K);
   L.indoor = !!indoor;
 }
-// One logic step (STEP_SECONDS): meter when due, then ease adaptation toward its target.
+// One logic step (STEP_SECONDS): meter when due, then ease adaptation toward its target. True when it metered.
 export function lookStep(dt, gameHour, indoor, gfx) {
+  let metered = false;
   const turned = !!indoor !== L.indoor;
   settle(gameHour, indoor);
   L.since++;
@@ -331,6 +332,7 @@ export function lookStep(dt, gameHour, indoor, gfx) {
   if (gfx && !held && (turned || !L.metered || L.since >= A.every)) {
     const lg = meter(gfx);
     if (lg !== null) {
+      metered = true;
       L.since = 0;
       L.metered = true;
       L.logAvg = lg;
@@ -345,6 +347,7 @@ export function lookStep(dt, gameHour, indoor, gfx) {
   L.target = Math.max(lo, Math.min(hi, L.target));
   L.adaptation += (L.target - L.adaptation) * (1 - Math.exp(-dt / A.tau));
   L.adaptation = Math.max(lo, Math.min(hi, L.adaptation));
+  return metered;
 }
 // 5.12.2 steps 6 and 8 for the last pass: the vignette's corner darkness by state plus the light term at Frank
 // (colour_grade.vignette; AX-11's light cue), and the grain's amplitude by state (the note's 0.02 by day, scaled by

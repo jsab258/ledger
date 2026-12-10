@@ -8,7 +8,8 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const src = readFileSync(join(REPO, 'src', 'render', 'look.js'), 'utf8');
 const LW = JSON.parse(readFileSync(join(REPO, 'data', 'light-weather.json'), 'utf8'));
 const TUNE = JSON.parse(readFileSync(join(REPO, 'data', 'tune.json'), 'utf8'));
-const num = (k) => TUNE.numbers.find((n) => n.key === k).value;
+const LOOK = JSON.parse(readFileSync(join(REPO, 'data', 'look.json'), 'utf8')); // the look's rows (B-115)
+const num = (k) => TUNE.numbers.concat(LOOK.numbers).find((n) => n.key === k).value;
 const cut = (from, to) => src.slice(src.indexOf(from), src.indexOf(to)).replace(/export function/g, 'function');
 const body = [
   cut('export function curveAt', '// The sun\'s centre elevation'),

@@ -1405,9 +1405,6 @@ function fixedStep() {
     lap(P_JOBS);
     logic(STEP_SECONDS);
     JOBS.work();
-    // C5 (5.12.2 step 2): eye adaptation moves with the logic step, its meter reading the game's camera (render only)
-    // (the meter places the actors as the next drawn frame will, render only: placeForMeter, B-114)
-    lookStep(STEP_SECONDS, hour(), fx.inside, window.LEDGER_NORENDER ? null : { ...gfx(), place: placeForMeter });
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();
     TICKLOG.note(stopwatch() - t0, town, LAPS, worldStepsRun, worstWorldMs, G.t, slowestPass());
@@ -1419,6 +1416,12 @@ function fixedStep() {
     const b0 = stopwatch(),
       bodies = makeSpareBodies(); // the next car's body, made ready outside the step (drive.js)
     if (bodies) TICKLOG.noteAfter('car bodies', stopwatch() - b0, bodies, G.t);
+    // C5 (5.12.2 step 2): eye adaptation moves once a logic step, after it, its meter a small render of the game's
+    // camera with the actors placed as the next drawn frame will place them (placeForMeter, B-114); page work, so its
+    // render and pixel read are timed apart from the logic step (A1's budget), as the sounds and car bodies are
+    const l0 = stopwatch();
+    if (lookStep(STEP_SECONDS, hour(), fx.inside, window.LEDGER_NORENDER ? null : { ...gfx(), place: placeForMeter }))
+      TICKLOG.noteAfter('look meter', stopwatch() - l0, 1, G.t);
   }
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
