@@ -23,6 +23,7 @@ const K = (k) => num('kit.' + k);
 // 5.12.5 (the baker's brick): the height of a course with its joint (data/look.json)
 const COURSE_MM = lookNum('look.brick_course_mm');
 // 5.12.5 (rounded edges): the bevel, and the least size a piece must have every way to take it (data/look.json)
+const RELIEF = lookNum('look.brick_relief');
 const BEVEL_M = lookNum('look.bevel_m'),
   BEVEL_MIN_M = BEVEL_M * lookNum('look.bevel_min_side_bevels');
 // A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
@@ -308,26 +309,39 @@ export function buildMapTown(scene, offset, renderer) {
   mapTown.root = root;
   // 5.12.5: every surface material carries its macro row and draws the grime its pieces are baked with
   const L = (o) => grimed(new THREE.MeshLambertMaterial(o));
-  const ground = (t, row) => {
-    const m = grimed(new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide }), row);
+  const ground = (t, row, normal) => {
+    const m = grimed(new THREE.MeshLambertMaterial({ map: t, normalMap: normal || null, side: THREE.DoubleSide }), row);
+    if (normal) m.normalScale.set(RELIEF[1], RELIEF[1]);
     m.userData.ground = true;
     return m;
   };
   // plain(): one plain colour. paint(): the same with the shared paint layer of its material row (5.12.5): 'paint' for
   // painted timber (shopfronts, doors, trims), 'paint_iron' for painted iron (railings, gutters, street furniture).
+  // a walling tile with its relief (5.12.5: height, then a normal map), so joints sit back from the faces
+  const relief = (t) => {
+    const m = L({ map: t, normalMap: t.userData.normal || null });
+    if (t.userData.normal) {
+      t.userData.normal.repeat.copy(t.repeat);
+      t.userData.normal.offset.copy(t.offset);
+      m.normalScale.set(RELIEF[1], RELIEF[1]);
+    }
+    return m;
+  };
   const paints = new Map();
   const coloured = (c, row) => paints.get(row + c) || (paints.set(row + c, grimed(new THREE.MeshLambertMaterial({ color: c }), row)), paints.get(row + c));
   const plain = (c) => coloured(c, 'default');
   const paint = (c, row = 'paint') => coloured(c, row);
   const texed = new Map();
   const texMat = (key, make, o = {}, row = 'default') => texed.get(key) || (texed.set(key, grimed(new THREE.MeshLambertMaterial(Object.assign({ map: make() }, o)), row)), texed.get(key));
+  // the ground tiles come with the normal maps their makers already draw (joints and aggregate), unused here until now
+  const GT = { asphalt: groundTex('asphalt'), flags: groundTex('flags'), setts: groundTex('setts') };
   const M = {
-    brick: { soot: L({ map: brickTex('soot', COURSE_MM) }), red: L({ map: brickTex('red', COURSE_MM) }), yellow: L({ map: brickTex('yellow', COURSE_MM) }) },
-    stone: L({ map: brickTex('stone', COURSE_MM) }),
+    brick: { soot: relief(brickTex('soot', COURSE_MM, RELIEF[0])), red: relief(brickTex('red', COURSE_MM, RELIEF[0])), yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0])) },
+    stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
-    asphalt: ground(groundTex('asphalt').map, 'asphalt'),
-    flags: ground(groundTex('flags').map),
-    setts: ground(groundTex('setts').map),
+    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
+    flags: ground(GT.flags.map, undefined, GT.flags.normalMap),
+    setts: ground(GT.setts.map, undefined, GT.setts.normalMap),
     planks: ground(plainTex('planks')),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),

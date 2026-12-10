@@ -337,6 +337,15 @@
    ],
    "unit": "",
    "src": "builder's first value (B-124: chalk's pull to grey and its lift, and the dirt film's darkening, each at an amount of 1)"
+  },
+  {
+   "id": "look.brick_relief",
+   "value": [
+    3,
+    0.7
+   ],
+   "unit": "",
+   "src": "builder's first value (B-126: how steep a mortar joint's shoulder reads in the walling tile's normal map, and the strength of every tile's normal map in the map town, the road's, the flags' and the setts' among them)"
   }
  ],
  "materials": [

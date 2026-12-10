@@ -203,10 +203,24 @@ export function noiseTex() {
 // courseMm (5.12.5): the height of one course with its joint. When given, the tile (2.4 m, wallBox's own) holds
 // that many courses to the nearest whole one, and the tile carries no dark runs: runs drawn into a tile come round
 // again every tile along a wall, and the wall's staining is the macro row's world-space noise (grime.js).
-export function brickTex(kind, courseMm) {
+// reliefGain (the map town, with courseMm): the tile also carries its relief as texture.userData.normal, a normal map
+// from a height picture drawn with the bricks (faces high, joints low). 5.12.5: the baker's height and normal map,
+// done on the tile's own canvas until the baker bakes it on the graphics card.
+export function brickTex(kind, courseMm, reliefGain) {
   const S = 512,
     c = canvas(S, S),
     x = c.getContext('2d');
+  const hc = courseMm && reliefGain ? canvas(S, S) : null,
+    hx = hc && hc.getContext('2d');
+  if (hx) {
+    hx.fillStyle = '#000';
+    hx.fillRect(0, 0, S, S);
+    hx.fillStyle = '#fff';
+  }
+  const done = (t) => {
+    if (hc) t.userData.normal = normalFrom(hc, reliefGain);
+    return t;
+  };
   const P =
     {
       soot: ['#3a322c', ['#5a4a40', '#4f3f33', '#463c36', '#66483c', '#57504a', '#3d3531']],
@@ -222,6 +236,7 @@ export function brickTex(kind, courseMm) {
         const w = 110 + rr() * 70;
         x.fillStyle = jit('#77705f', 0.25);
         x.fillRect(px + 2, (r * S) / 6 + 2, w - 4, S / 6 - 4);
+        if (hx) hx.fillRect(px + 2, (r * S) / 6 + 2, w - 4, S / 6 - 4);
         px += w;
       }
     }
@@ -235,7 +250,7 @@ export function brickTex(kind, courseMm) {
       x.fillStyle = g;
       x.fillRect(rr() * S, 0, 6 + rr() * 22, S * rr());
     }
-    return tex(c);
+    return done(tex(c));
   }
   x.fillStyle = P[0];
   x.fillRect(0, 0, S, S);
@@ -247,6 +262,7 @@ export function brickTex(kind, courseMm) {
       const bx = i * bw + (r % 2 ? bw / 2 : 0);
       x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.3);
       x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
+      if (hx) hx.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       if (rr() < 0.12) {
         x.fillStyle = 'rgba(0,0,0,0.3)';
         x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
@@ -260,7 +276,7 @@ export function brickTex(kind, courseMm) {
     x.fillStyle = g;
     x.fillRect(rr() * S, 0, 5 + rr() * 30, S * (0.3 + rr() * 0.7));
   }
-  return tex(c);
+  return done(tex(c));
 }
 export function slateTex() {
   const S = 256,
