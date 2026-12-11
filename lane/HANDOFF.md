@@ -2,8 +2,8 @@ status: continue
 
 Job L03, slice 1 (Flash lane). Read Saltline's own code and the two look notes, then rebuilt the fronts and street kit of
 Mickey's corner the Saltline way: every mesh and texture generated in code, from parameters and a seed, never a loaded
-file. No C5 test regressed among those run: O1, O2, O3, O4, O5 and O7 pass, and O6's machine screens pass both seeds; O8
-was still running at hand-over, as the suite is slow under the software renderer.
+file. No C5 test regressed: O1, O2, O3, O4, O5 and O7 pass; O6 and O8 pass their machine halves on both seeds and fail only
+as "judge owed" for the fresh reviewer's records, exactly as in the base J05 hand-over.
 
 What I did
 - src/render/matkit.js (new): a seeded bake at load of every surface, made the way the Saltline code note's 2.6 and 2.7
@@ -70,18 +70,18 @@ What I took from Saltline's code, and where it went
 
 Checks run and their results
 - Build: node build.mjs --out /tmp/distL03, build 90d5f5eebd8e.
-- O6 on this build, both seeds: machine screens pass on all six keyframes (worst near-black 0.0398 against 0.9; luma
+- O6 on this build, both seeds (run alone and again in the full suite): machine screens pass on all six keyframes (worst near-black 0.0398 against 0.9; luma
   spreads 29.8 to 50.2); fails only as "judge owed", as before.
-- The full C5 suite (O1 to O8) is run in the slice; its result is recorded at the bottom of this file.
+- The full C5 suite (O1 to O8) ran to the end on this build; its result is recorded at the bottom of this file.
 
-C5 suite result (in progress at hand-over)
+C5 suite result (complete, build 90d5f5eebd8e)
 - O1 PASS both seeds (worst lift 0.00018 and 0.00073 against the 0.004 tolerance).
 - O2 PASS both seeds (pin 4.0 at 18.5 degrees, day grade and tone map as light-weather.json and colour_grade).
 - O5 PASS both seeds (all five world faces used, loaded and served; five dated photographs owed as before).
 - O7 PASS (no line of src names a part on 5.12.9's list; 188 files read).
 - O3 PASS both seeds (indoor adaptation settles to 1.1997; residual share 4.78% against the 6% limit; picture means 0.2218 and 0.2228).
 - O4 PASS both seeds (no near-black frame at any stand, on the S01 walk or in the office).
-- O8 had not finished at hand-over: the suite was still running it. The base J05 hand-off had it passing on the same look
-  code, which this slice does not touch.
+- O8 PASS machine half both seeds (40 frames through three colour-blind simulations; none flat or near black); fails only as
+  "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)", as in the base hand-over.
 - The full suite command: NODE_PATH=/opt/node-tools/node_modules C5_KEYFRAMES=/tmp/kf-final node test/oracles/C5/run.mjs
   /tmp/distL03 --out /tmp/c5-final.json.
