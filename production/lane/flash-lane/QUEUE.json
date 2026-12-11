@@ -1,8 +1,8 @@
 {
  "about": "The Flash lane's jobs and limits (advisor, 11 Dec 2026; his asks of 13:41, 13:55 'all of them now' and 13:58). lane.py reads this. Order is priority: a job runs when the jobs it waits for are finished.",
- "claude_line": 90,
+ "claude_line": 92,
  "claude_line_week_from": "2026-12-07T13:00:00+01:00",
- "claude_line_why": "the advisor's recommendation of 11 Dec 13:46, which he did not change ('all of them now')",
+ "claude_line_why": "his pick A of 11 Dec 16:54 (raise it to 92% so all twelve points finish tonight); 90% before, the advisor's recommendation of 13:46",
  "next_week_line": 75,
  "next_week_why": "after Monday's reset the lane stays well under the build's 85% line until he says otherwise",
  "lane_rate": 1.0,
