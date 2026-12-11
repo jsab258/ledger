@@ -56,23 +56,31 @@ game's code was changed.
 - How bad: minor. It matters only when the window is made smaller than the game's offered sizes, but the brief
   asks for the window resized and this is what happens.
 
-## F4. WATCH, not called a fault: after Continue the first frames read paused and draw nothing but the notice
+## F4. New game and Continue leave a black screen, with only the autosave notice, until the first movement key
 
-- What I did: in play, Escape, Down eight times to SAVE AND QUIT TO THE TITLE, Enter; at the title pressed Enter
-  on CONTINUE and sampled `control`, `frank` and the picture after 10 and 30 steps. Repeated the cycle once.
-- What happened: in the first cycle `control` said paused true for the sampled 10 and 30 steps, and the picture
-  was black except the autosave notice ("The game saves itself after every deed. A deed done stays done.");
-  Frank's space read "away". In the second cycle the same steps came up playing (movesFrank true, paused false).
-- Why it is not called a fault yet: the black first frames are the known blank capture of this cloud renderer
-  (the keyframes harness retries blank shots; A4a's 2.3 s first-frame stall is in PROGRESS), and the pause flag
-  came once and not the second time. Whether a player on the PC sees a black screen or the pause menu after
-  Continue is not settled by these readings.
-- What should happen if it is real: Continue puts the player back in play at the saved moment, not in a pause
-  state, and the first drawn frame is the world (A6-O1's Continue is in hand from the menu's default focus).
-- How often: pause flag 1 of 2 cycles; black picture 2 of 2 captures, which is why the picture is not trusted.
-- Evidence: lane/notes-runG.json (G1, G2); picture lane/frames/02-g-after-continue.jpg. Next slice or the PC
-  check should run Continue five times and watch the first second.
-- How bad: unknown; watch.
+- What I did: (a) pressed Enter for New game, pressed Escape after one step to end the ferry shot (A4's own path
+  to control), ticked 60 steps, waited 5 real seconds without touching a key, and took a JPEG; then tapped W once,
+  ticked 1 step, waited 0.3 s and took another. (b) Ran the same five times through Continue: in play, Escape,
+  Down eight times to SAVE AND QUIT TO THE TITLE, Enter; then Enter on CONTINUE, read `control` at 1, 4, 10, 30
+  and 120 steps, waited 2 real seconds, and took a JPEG each cycle.
+- What happened: at control the screen is black except the autosave line "The game saves itself after every deed.
+  A deed done stays done."; after 5 real seconds of no input it is still black. One tap of W and the landing, the
+  rain, Frank and the buildings are all drawn. The same after Continue: the picture is black but for the notice in
+  5 of 5 cycles, and the scene appears once a movement key is pressed. `control` reads paused true for the first
+  30 steps after Continue and movesFrank true from 120; that half second is probably the load's cover and is not
+  the finding. The black screen is not the capture's blank frame: nothing changes between 0 and 5 seconds, and one
+  key changes everything.
+- What should happen: the first frame after control (and after Continue) shows the scene at the landing, with no
+  key needed to make it draw. Source: A4's start ("Frank starts on the map's ferry landing"), A6's Continue from
+  the menu's default focus, and the keyframe rubric's "scene readable" on a played opening's first frame.
+- How often: 3 of 3 starts photographed at control (B0, F1 at 1,200 steps, L1), and 5 of 5 Continue cycles.
+- Evidence: state: movesFrank true, faults empty, 60 steps ticked and 5 s waited. Pictures:
+  lane/frames/01-l-control-no-input-5s.jpg (black, notice), lane/frames/02-l-after-one-w.jpg (the same moment
+  after one W tap), lane/frames/01-b-street-at-control.jpg (black at control in runB),
+  lane/frames/01-k-continue-0.jpg to 05-k-continue-4.jpg (black after Continue). Notes: lane/notes-runL.json,
+  lane/notes-runK.json.
+- How bad: wrong. It blocks nothing, but every new game and every Continue begins on a black screen until the
+  player moves; a player who waits for the picture sees nothing.
 
 ## F5. PageDown in Settings scrolls the page away from the focused control, and Home and End do nothing
 

@@ -1,0 +1,318 @@
+[
+ {
+  "id": "K1",
+  "what": "five Continue cycles",
+  "result": [
+   {
+    "c": 0,
+    "samples": [
+     {
+      "at": 1,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 4,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 10,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 30,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 120,
+      "control": {
+       "movesFrank": true,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": false
+      }
+     }
+    ],
+    "after2s": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "centrePixel": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "c": 1,
+    "samples": [
+     {
+      "at": 1,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 4,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 10,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 30,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 120,
+      "control": {
+       "movesFrank": true,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": false
+      }
+     }
+    ],
+    "after2s": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "centrePixel": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "c": 2,
+    "samples": [
+     {
+      "at": 1,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 4,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 10,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 30,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 120,
+      "control": {
+       "movesFrank": true,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": false
+      }
+     }
+    ],
+    "after2s": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "centrePixel": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "c": 3,
+    "samples": [
+     {
+      "at": 1,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 4,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 10,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 30,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 120,
+      "control": {
+       "movesFrank": true,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": false
+      }
+     }
+    ],
+    "after2s": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "centrePixel": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "c": 4,
+    "samples": [
+     {
+      "at": 1,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 4,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 10,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 30,
+      "control": {
+       "movesFrank": false,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": true
+      }
+     },
+     {
+      "at": 120,
+      "control": {
+       "movesFrank": true,
+       "picksLine": false,
+       "cutScene": false,
+       "paused": false
+      }
+     }
+    ],
+    "after2s": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "centrePixel": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+]

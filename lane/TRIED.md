@@ -9,7 +9,7 @@ are F1 to F5 in FINDINGS-DRAFT.md. Notes with the exact door answers are in lane
 1. Launched seed 1990 and read the title; `control` said no movement, no cut scene, no pause. Fine.
 2. Pressed nine keys at the title in one go (A, W, S, D, Space, Escape, Tab, E, Enter). Enter began New game; Escape after it left `control` with cut scene true and paused true, and the game was paused in the shot. Keys at the title do not corrupt it; a player mashing starts a game and pauses it. Fine (noted, not called a fault).
 3. Let the ferry shot run with no input: control came to Frank at 1,020 steps in one run and 1,440 in another. Fine.
-4. Pictures at 30, 120, 600 and 1,200 steps of the shot: black at 30, 120 and 600; at 1,200 the autosave notice on black. See F4's watch note; the world draws as soon as Frank moves (lane/frames/02-b-backwards-edge.jpg).
+4. Pictures at 30, 120, 600 and 1,200 steps of the shot: black at 30, 120 and 600; at 1,200 the autosave notice on black. At control with no input the screen stayed black for 5 real seconds; one tap of W drew the landing. F4.
 5. Held S for 600 steps from the landing: Frank stopped on the landing's south edge (map y -28.0), no fall, no fault. Fine.
 6. Turned right for 300 steps, then held W for 900: he stopped at the landing's west edge (x 4.0); no wall entered, faults empty. Fine.
 7. Held W and D together for 120 steps (1.329 m), then W alone for 120 (1.271 m) from a later spot. No diagonal speed blow-up. Fine.
@@ -48,7 +48,7 @@ are F1 to F5 in FINDINGS-DRAFT.md. Notes with the exact door answers are in lane
 31. Opened the Load game screen: eight manual slots; fine.
 32. Opened Settings and pressed PageDown: the box jumped to scroll 1,329 while the focused control went above the viewport (top -504); Home and End did nothing. F5.
 33. Mouse wheel over Settings: the box scrolled to the SOUND and LIVE TALK sections (lane/frames/06-f-settings-wheel.jpg). Fine.
-34. "Save and quit to the title", then Continue: loaded the save; in one cycle the first 10 to 30 steps read paused with the screen black but for the autosave notice, in a second cycle it came up playing. See F4's watch note.
+34. "Save and quit to the title", then Continue, five cycles: the save loads every time; the picture is black but for the autosave notice until a movement key is pressed, and `control` reads paused for the first 30 steps (F4).
 35. Saved by the door (quitprobe, 81,556 bytes) and restored through the door: exact. Fine.
 
 ## E. Window size and layout (seed 1990)
@@ -62,7 +62,12 @@ are F1 to F5 in FINDINGS-DRAFT.md. Notes with the exact door answers are in lane
 
 40. Ran the whole of E's pause, save-and-quit and load sequence on seed 20261207: the same pause behaviour (clock frozen), the same save and Continue cycles, no faults. Fine.
 
-## G. What was not reached
+## G. First frame and Continue, the follow-up
+
+41. New game to control (Escape ends the shot), 60 ticks, then 5 real seconds with no key: the picture stayed black but for the autosave line. One tap of W, 1 step and 0.3 s: the landing, the rain and Frank were drawn. F4.
+42. Five Continue cycles in a row (Save and quit, then Continue): each loaded the save; each showed a black picture but for the autosave line after 2 real seconds, until a movement key. F4.
+
+## H. What was not reached
 
 - Every wall and corner of Quay Street beyond the landing's edges and the office wall: the walk driver's route covers The Quay and Quay Street; the corners were not swept one by one.
 - A save made in the street restored from inside Mickey's office: the office wall blocked the 700-step walk away, so this was not achieved.

@@ -1,0 +1,75 @@
+[
+ {
+  "id": "L0",
+  "what": "control at",
+  "result": {
+   "n": 0,
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "L1",
+  "what": "5 real seconds at control, no input",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "L2",
+  "what": "one tap of W",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "L3",
+  "what": "600 idle steps after the tap",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "L4",
+  "what": "mouse moved over the page",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "L5",
+  "what": "one click on the world",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ }
+]
