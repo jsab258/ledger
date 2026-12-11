@@ -12,7 +12,8 @@ where Opus named 6 unhomed (3 caught, 3 missed, 2 extra); check 3 catches the fa
 route-pick run has O2 false on seed 1990 at character 3,823, and a direct O2 route R on
 seed 20261207 failed at character 1,053, the place Opus wrote, so the failing seed and
 route move with the run and the load (the real verifier's was 20261207/R). A4 reached a
-clean check 1. A5 reached a clean check 1 and its check 2 would
+clean check 1, and its check 3 through the script passed ("route pick: 4 pass, route applied in
+the records"). A5 reached a clean check 1 and its check 2 would
 pass on both seeds: seed 1990's two runs in the script's own c2 had identical details, and
 seed 20261207 was run twice directly (four oracles passing both times, details and records
 identical). A5's check 3 run directly passes on both seeds with the route applied complete
@@ -37,7 +38,7 @@ lane/SCRIPT-FAULTS.md (five faults with repros and proposed fixes, and one note)
 /home/claude/j02-*-verify.json.
 
 The checks I ran and their results. Selftest 24 of 24. Four build ids match. Check 1 clean
-on every real copy. A5 check 2 passes on both seeds (seed 1990 in the script's run, seed
+on every real copy. A4 check 3 through the script: pass. A5 check 2 passes on both seeds (seed 1990 in the script's run, seed
 20261207 twice directly); A5 check 3 passes both seeds with the route applied, but the
 script's c3 flagged "no applied field" (1.5 min). A6 c7: flagged 5 of 12. A6 c6: failed on
 cover_check path. A6
