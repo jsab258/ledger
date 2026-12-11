@@ -4,7 +4,7 @@ and 20261207, through Playwright drivers I wrote in lane/drivers/ (lib.mjs, runA
 listed in lane/TRIED.md: the title and keys mashed through the ferry, landing edges and walls walked into, two
 keys at once, idle for 1,800 and 20,000 steps, pause and Escape at every screen, resize to 640 by 360, a second
 page in front, pad and keys mixed, a save inside the talk and its load, the same save twice, quick presses at
-Mickey's door, the walk to Sheila, keys mashed in the talk, Save and quit then Continue twice, the Save and Load
+Mickey's door, the walk to Sheila, keys mashed in the talk, Save and quit then Continue five times, the Save and Load
 screens, and the Settings page by keys and wheel. No game code was changed.
 Faults written up in lane/FINDINGS-DRAFT.md: F1 the title's foot blurb is cut mid-sentence at the default 1280 by
 720 (minor); F2 the talk's "Say something in your own words" button clips to "Say something in your ow" (ugly);
