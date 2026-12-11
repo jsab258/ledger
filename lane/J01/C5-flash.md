@@ -45,7 +45,8 @@ five and A4a's three passing on this build).
 - `node harness/determinism_lint.mjs --root .`: "DETERMINISM LINT: 0 in 122 simulation files".
 - `node harness/numbers.mjs --src src`: "NUMBERS LINT: 0 numbers over the record in 0 of 118 files".
 - FAULTS and page errors: 0 in every oracle run.
-- `python3 harness/door_check.py` over the O2, O3 and O5 logs: 12,454 lines (O3), 12,737 (O2), 10 (O5), all valid.
+- `python3 harness/door_check.py` over the O3 and O5 logs: 12,454 lines (O3) and 10 (O5), all valid; O4's seed
+  1990 walk log, 5,636 lines, valid too.
 
 ## The change read against the block and the binding rules
 
