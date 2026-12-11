@@ -44,7 +44,7 @@ const C = {
   horD: col('#a9aeac'),
   horK: col('#b06f52'),
   horN: col('#0d0b0a'),
-  sunD: col('#e4eaee'),
+  sunD: col('#ffd9a8'),
   sunK: col('#ffac74'),
   sunN: col('#6a80a8'),
   hsD: col('#c2ccd4'),
@@ -61,7 +61,10 @@ export function initRenderer(cv) {
   if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
   renderer.toneMapping = THREE.NoToneMapping; // 5.12.2 first line: the renderer's own tone mapping off; the grade pass maps
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = false; // no shadow maps: the overcast look is built from light and painted contact shadows
+  // one low sun and its shadow map, as Saltline's 2.2: a low warm light down the street gives every edge a lit side and
+  // lays the terrace's shadow across the wet road; the overcast look stays, the light gains a source
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
   // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
@@ -85,8 +88,15 @@ export function initRenderer(cv) {
   hemi = new THREE.HemisphereLight(0xc2ccd4, 0x57524b, 1);
   hemi.position.set(-OLD.x, 1 - OLD.y, -OLD.z); // its place in the world is its direction: straight up
   scene.add(hemi);
-  sun = new THREE.DirectionalLight(0xe4eaee, 1);
-  sun.position.set(-60, 90, 40);
+  sun = new THREE.DirectionalLight(0xffe3bd, 1);
+  sun.position.set(-60, 26, 40);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const sc = sun.shadow.camera;
+  sc.left = -70; sc.right = 70; sc.top = 70; sc.bottom = -70; sc.near = 1; sc.far = 260;
+  sc.updateProjectionMatrix();
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.03;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -110,16 +120,21 @@ export function initRenderer(cv) {
         cHor: { value: col('#a9aeac') },
         cGlow: { value: new THREE.Color(1.0, 0.42, 0.12) },
         uGlow: { value: 0 },
+        uSunAmt: { value: 0 },
         uDusk: { value: 0 },
         uTime: U.uTime,
         tNoise: U.tNoise,
       },
       vertexShader:
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uSunAmt; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
         // a flat overcast gradient, held below the white point (5.4.1); no weather drawn in the sky shader
         c *= 0.92;
+        // the cloud breaks over the water end of the street: a pale low sun, and a lighter band on the horizon
+        float az = max(dot(normalize(d.xz + 1e-4), vec2(-0.85, 0.53)), 0.0);
+        c += vec3(1.0, 0.86, 0.64) * pow(az, 9.0) * pow(1.0 - h, 4.0) * uSunAmt;
+        c += vec3(0.90, 0.92, 0.92) * pow(1.0 - h, 12.0) * 0.06;
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.6;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.6;
@@ -491,6 +506,7 @@ export function frame(dt, t, cost) {
       .lerp(C.horK, dusk * 0.7);
   top.multiplyScalar(1 - 0.25 * w.rain * (1 - n));
   sky.material.uniforms.uGlow.value = n * 0.16;
+  sky.material.uniforms.uSunAmt.value = (1 - n) * 0.20 * (1 - 0.45 * w.rain) * (1 - 0.35 * litInside);
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
   scene.fog.density = ins ? 0 : 0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015;
@@ -499,18 +515,20 @@ export function frame(dt, t, cost) {
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = litInside ? 0.1 : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
+  sun.intensity = litInside ? 0.1 : lerp(3.0, 0.25, n) * (1 - 0.18 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
+  // low over the water end all day: 13 to 23 degrees above the horizon, so every edge catches its side and the
+  // terrace lays a long soft shadow across the road (Saltline's 2.1 sun, its 2.2 shadow map)
   sun.position.set(
-    camera.position.x - Math.cos(sa) * 80,
-    40 + Math.max(0, Math.sin(sa)) * 70,
-    camera.position.z + 50,
+    camera.position.x - Math.cos(sa) * 70,
+    18 + Math.max(0, Math.sin(sa)) * 16,
+    camera.position.z + 45,
   );
   sun.target.position.copy(camera.position);
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = litInside ? 0.38 : lerp(3.1, 0.62, n);
+  hemi.intensity = litInside ? 0.32 : lerp(2.5, 0.55, n);
   if (litInside) {
     hemi.color.set(0xcfc2a8);
     hemi.groundColor.set(0x3a3028);

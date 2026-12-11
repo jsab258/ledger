@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, U, lit, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, font, wallBox, xform, mergeGeometries } from './core.js';
+import { THREE, U, lit, brickTex, slateTex, groundTex, plainTex, signTex, textTex, glowTex, canvas, tex, font, wallBox, xform, mergeGeometries } from './core.js';
 import { bakeSet, facade } from './matkit.js';
 import { frontParts, wallPieces, lampPost, phoneBox, pillarBox, streetBin, drain, kerbRun, FRONT_T } from './frontkit.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
@@ -87,6 +87,9 @@ function put(parent, geos, material, name) {
   const g = list.length === 1 ? list[0] : mergeGeometries(list, false);
   const m = new THREE.Mesh(g, material);
   m.name = name || '';
+  // the low sun's shadow map: walls and street furniture cast, every lit face receives; glass casts nothing
+  m.castShadow = !(material.transparent || material.depthWrite === false);
+  m.receiveShadow = true;
   parent.add(m);
   return m;
 }
@@ -366,12 +369,12 @@ export function buildMapTown(scene, offset, renderer) {
     render: bakeMat(B.render),
     stone: bakeMat(B.stone),
     slate: bakeMat(B.slate, { side: THREE.DoubleSide }),
-    asphalt: ground(B.asphalt, 1.0, 0.8),
-    flags: ground(B.flags, 0.5, 0.9),
-    setts: ground(B.setts, 0.75, 0.8),
+    asphalt: ground(B.asphalt, 1.0, 0.55),
+    flags: ground(B.flags, 0.5, 0.62),
+    setts: ground(B.setts, 0.75, 0.52),
     kerb: bakeMat(B.stone, { side: THREE.DoubleSide }),
-    planks: ground({ map: plainTex('planks') }, 0.7, 0.78),
-    deck: ground({ map: plainTex('planks') }, 0.8, 0.7),
+    planks: ground({ map: plainTex('planks') }, 0.7, 0.55),
+    deck: ground({ map: plainTex('planks') }, 0.8, 0.48),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),
@@ -395,6 +398,11 @@ export function buildMapTown(scene, offset, renderer) {
     metal: bakeMat(B.paint, { color: '#24262a', roughness: 0.55, metalness: 0.35 }),
     terracotta: bakeMat(B.paint, { color: '#7a4a34', roughness: 0.9, metalness: 0 }),
     lampPaint: bakeMat(B.paint, { color: '#28312c', roughness: 0.55, metalness: 0.2 }),
+    cabPaint: bakeMat(B.paint, { color: '#1f3328', roughness: 0.48, metalness: 0.18 }),
+    // warm light on a wet pavement: a pool under a lamp and the spill from a lit shop window, drawn as additive
+    // glows in code (Saltline 2.1's local lights, faked the flat way: no extra point lights in the town)
+    spill: new THREE.MeshBasicMaterial({ map: glowTex(), color: '#ffd2a0', transparent: true, opacity: 0.30, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
+    haze: new THREE.MeshBasicMaterial({ color: '#ffcf9a', transparent: true, opacity: 0.045, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
     lampGlass: (() => {
       const m = new THREE.MeshStandardMaterial({ color: '#d8d2c0', roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.65, emissive: new THREE.Color(0.55, 0.4, 0.2) });
       m.onBeforeCompile = (sh) => {
@@ -806,6 +814,10 @@ function ghostTex(main, sub) {
       const sub = p.use === 'empty_shop' ? '' : p.use.replace(/_/g, ' ').toUpperCase();
       const bare = (t) => t.replace(/[^A-Z]/g, '');
       put(g, [fq(w - 0.14, 0.56, 0, head + 0.35, 0.15)], L({ map: signTex(name, bare(name).includes(bare(sub)) ? '' : sub, fb, ff, pickBy(FONTS, p.id, 'font'), 1024, 128) }), 'fascia');
+      // the window's warm light reaching the slabs and the taxi bay, soft and low
+      const spill = new THREE.CircleGeometry(3.1, 24).rotateX(-Math.PI / 2).scale(1, 1, 1.4).translate(0, 0.018, 1.5);
+      local(spill);
+      put(g, [spill], M.spill, 'shop light spill');
     }
     if (p.use === 'boarding_house') put(g, [fq(Math.min(w - 1, 4), 0.5, 0, uh + 0.3, 0.16)], L({ map: signTex(p.name.toUpperCase(), '', '#e8e2d0', '#2a2a28', 'serif', 512, 64) }), 'board');
     // the back: a window a floor, clear of the back door (a plain sash on the back wall)
@@ -859,10 +871,10 @@ function ghostTex(main, sub) {
       }
       if (o.kind === 'bay') {
         // a painted bay line, worn and broken: three strokes a side, one or two rubbed away by the seed
-        const paint = '#6d685b', seg = (x, y, w, h) => col(paint).push(box(w, h, 0.01, x, y, Lv));
+        const paint = '#575346', seg = (x, y, w, h) => col(paint).push(box(w, h, 0.01, x, y, Lv));
         const side = (x0, y0, x1, y1) => {
           for (let k = 0; k < 3; k++) {
-            if (hash(o.id + o.kind, 'bay' + x0 + y0 + k) < 0.34) continue;
+            if (hash(o.id + o.kind, 'bay' + x0 + y0 + k) < 0.44) continue;
             const a = (k + 0.12) / 3, b2 = (k + 0.88) / 3;
             seg(x0 + (x1 - x0) * (a + b2) / 2, y0 + (y1 - y0) * (a + b2) / 2, Math.max(0.05, Math.abs(x1 - x0) * (b2 - a) + 0.06), Math.max(0.05, Math.abs(y1 - y0) * (b2 - a) + 0.06));
           }
@@ -1151,12 +1163,41 @@ function ghostTex(main, sub) {
       const dg = drain(dx, gy + inY * 1.1, Lv + 0.004);
       put(g, dg.grate, M.drain, 'yard drain');
       put(g, dg.frame, M.metal, 'yard drain frame');
-      const bn = streetBin(b.x1 - 0.9, b.y0 + 0.9, Lv);
+      // the bin and the crates stand in the open yard, clear of the outhouse walls (the last round hid them behind it)
+      const bn = streetBin(b.x0 + 1.7, b.y0 + 2.6, Lv);
       put(g, bn.paint, M.binPaint, 'yard bin');
       put(g, bn.metal, M.metal, 'yard bin bands');
       const crates = [];
-      for (let i = 0; i < 3; i++) crates.push(tbox(0.62, 0.5, 0.42 + (i === 2 ? 0.4 : 0), b.x0 + 1.1, b.y1 - 1.0 - i * 0.58, Lv, 0.7));
+      for (let i = 0; i < 3; i++) crates.push(tbox(0.62, 0.5, 0.42, b.x0 + 2.6, b.y0 + 3.1 + i * 0.56, Lv + (i === 2 ? 0.42 : 0), 0.7));
       put(g, crates, M.planks, 'yard crates');
+      // the cab bonnet the yard has been owed since J05: a stripped front end, dark cab green and chrome
+      const cab = [], cabDark = [], chrome = [];
+      const cxp = b.x0 + 8.4, cyp = b.y0 + 3.6, ry = (hash(p.id, 'cab') - 0.5) * 0.5;
+      const cb = (w, h, d, u, z, v = 0) => {
+        const gg = new THREE.BoxGeometry(w, h, d);
+        gg.translate(u, h / 2, v);
+        gg.rotateY(-ry);
+        gg.translate(cxp, Lv + z, -cyp);
+        return gg;
+      };
+      cab.push(cb(1.86, 0.52, 0.9, 0, 0.12, 0));                    // bonnet
+      cab.push(cb(1.92, 0.16, 1.7, 0, 0.0, 0.3));                   // lower body
+      cab.push(cb(1.7, 0.5, 0.16, 0, 0.0, -0.44));                  // front panel
+      cabDark.push(cb(1.42, 0.3, 0.06, 0, 0.22, -0.5));             // grille
+      chrome.push(cb(1.95, 0.09, 0.1, 0, 0.04, -0.56));             // bumper
+      for (const sx of [-0.8, 0.8]) {
+        const hl = new THREE.CylinderGeometry(0.15, 0.15, 0.08, 14).rotateX(Math.PI / 2);
+        hl.translate(sx, 0.58, -0.52);
+        hl.rotateY(-ry);
+        hl.translate(cxp, Lv, -cyp);
+        cabDark.push(hl);
+        cab.push(cb(0.36, 0.48, 0.74, sx, 0.06, -0.28));            // wings
+      }
+      // the cab's cut screen pillars, snapped off above the scuttle
+      for (const sx of [-0.72, 0.72]) cab.push(cb(0.07, 0.34, 0.07, sx, 0.66, 0.62));
+      put(g, cab, M.cabPaint, 'cab bonnet');
+      put(g, cabDark, paint('#1c1e1f'), 'cab grille and lamps');
+      put(g, chrome, M.metal, 'cab bumper');
       const puddles = [];
       for (const [px, py, pr] of [[b.x0 + 2.1, b.y0 + 1.6, 1.15], [b.x1 - 2.8, b.y1 - 1.7, 0.8], [gx - 0.8, gy + inY * 2.4, 0.65]]) {
         puddles.push(new THREE.CircleGeometry(pr, 14).rotateX(-Math.PI / 2).scale(1.4, 1, 0.75).translate(px, Lv + 0.01, -py));
@@ -1370,6 +1411,10 @@ function ghostTex(main, sub) {
     put(root, lp.paint, M.lampPaint, 'lamp column ' + c.id);
     put(root, lp.metal, M.metal, 'lamp metal ' + c.id);
     put(root, lp.glass, M.lampGlass, 'lamp lantern ' + c.id);
+    // a sodium pool on the wet pavement and a faint cone of haze under the lantern, so each lamp reads as a light
+    // with a place, not a red bulb: the critique's first fault, "give the scene a hierarchy of light"
+    const pool = new THREE.CircleGeometry(3.3, 24).rotateX(-Math.PI / 2).scale(1, 1, 1.35).translate(c.x, z + 0.02, -c.y);
+    put(root, [pool], M.spill, 'lamp pool ' + c.id);
   }
   for (const q of MAP.bollards) {
     if (!inZone(q.x, q.y)) continue;

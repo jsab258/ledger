@@ -48,10 +48,10 @@ const GROUND_PARS = `
 uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
-  float puddle = smoothstep(0.60 - uWet * 0.16, 0.69 - uWet * 0.14, pn) * (1.0 - uInside) * PUDDLE;
-  float wet = clamp(uWet * 0.5 + puddle, 0.0, 1.0) * (1.0 - uInside);
+  float puddle = smoothstep(0.58 - uWet * 0.18, 0.70 - uWet * 0.16, pn) * (1.0 - uInside) * PUDDLE;
+  float wet = clamp(uWet * 0.6 + puddle, 0.0, 1.0) * (1.0 - uInside);
   vec3 V = normalize(cameraPosition - vWp);
-  float fres = 0.05 + 0.95 * pow(1.0 - max(V.y, 0.0), 4.0);
+  float fres = 0.10 + 0.90 * pow(1.0 - max(V.y, 0.0), 4.0);
   vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.045;
   vec2 rip = (texture2D(tNoise, vWp.xz * 1.3 + vec2(uTime * 0.9, uTime * 0.6)).ba - 0.5) * uRain * puddle * 0.03;
   vec4 rc = uReflMat * vec4(vWp.x, 0.0, vWp.z, 1.0);
@@ -60,9 +60,11 @@ const GROUND_APPLY = `
   vec3 rf = vec3(0.0);
   for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
   rf *= 0.1667 * uReflOn;
-  outgoingLight *= 1.0 - 0.38 * wet;
-  outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
-  outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
+  outgoingLight *= 1.0 - 0.46 * wet;
+  outgoingLight += rf * fres * mix(0.95, 1.7, puddle) * wet;
+  // a low sky sheen on every wet surface, so the road carries light even where the planar reflection is weak
+  outgoingLight += vec3(0.30, 0.33, 0.35) * pow(1.0 - max(V.y, 0.0), 3.0) * wet * 0.5;
+  outgoingLight += lampLight(vWp) * wet * (0.06 + 0.2 * puddle) * (0.6 + 0.4 * fres);
 }`;
 // Give a standard material the town's lamp light (and, for ground, the wet reflections).
 export function lit(mat, opts = {}) {
@@ -661,6 +663,8 @@ export class Batch {
       if (!g) continue;
       const mesh = new THREE.Mesh(g, mat);
       mesh.matrixAutoUpdate = false;
+      mesh.castShadow = !(mat.transparent || mat.depthWrite === false);
+      mesh.receiveShadow = true;
       if (o.layer !== undefined) mesh.layers.set(o.layer);
       mesh.frustumCulled = o.cull !== false;
       parent.add(mesh);
