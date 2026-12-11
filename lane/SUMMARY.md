@@ -28,6 +28,8 @@ The old verdict column in OLD-COMBAT-QUESTIONS.csv (WEAK, WELL, UNANSWERED) is f
 
 The combat set is almost entirely general: 124 of its 126 rows are answered by a law or a general rule. One row is partly answered (Q014) and one is out of scope (Q199).
 
+The seven old UNANSWERED markers in the combat file now have answers except Q199: Q018 (G14 rule 6, G17), Q022 (LH-11), Q040 (1.6.13, 2.5.2), Q107 (WI-P07), Q146 (G18) and Q190 (2.18, WI-P11); Q199 is out of scope.
+
 ## Missing general mechanisms, largest first
 
 1. **The court beyond committal: trial, jury, a record of past cautions and fines, and what a conviction takes** answers 3 questions: GS180, GS188, GS248. No rule stages a Crown Court trial, turns an earlier caution or fine into a record, or says what a conviction confiscates.
