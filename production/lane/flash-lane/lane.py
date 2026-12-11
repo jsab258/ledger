@@ -648,45 +648,60 @@ def end(a):
     rows = []
     for w in run["workers"]:
         jid, d = w["id"], w["dir"]
-        job = jobs[jid]
-        st = job_state(repo, job)
-        x = os.path.join(HOME, "exit-%s" % jid)
-        code = open(x).read().strip() if os.path.exists(x) else "still running at the end"
-        if not os.path.exists(x):
-            subprocess.run(["pkill", "-f", "slice-%s.md" % jid], capture_output=True)
-        s0 = open(os.path.join(HOME, "start-%s" % jid)).read().strip() if os.path.exists(os.path.join(HOME, "start-%s" % jid)) else run["claimed"]
-        dollars, tokens, window = price(os.path.join(HOME, "out-%s.json" % jid), s0,
-                                        iso(dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH)) if os.path.exists(x) else iso(t))
-        t_end = dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH) if os.path.exists(x) else t
-        minutes = round((t_end - ts(s0)).total_seconds() / 60, 1)
-        status, note = handoff_status(d)
-        frames_changed = bool(git(d, "status", "--porcelain", "--", "lane/frames", check=False).stdout.strip()) or \
-            bool(git(d, "diff", "--name-only", w["head"], "HEAD", "--", "lane/frames", check=False).stdout.strip())
-        crit = next((c for c in run["critiques"] if c["id"] == jid), None)
-        st["slices"] += 1
-        if crit and os.path.exists(os.path.join(d, "lane", "CRITIQUE.md")):
-            st["critique_at"] = st.get("frames_at")
-        if frames_changed:
-            st["frames_at"] = run["run"]
-        if status == "continue" and st["slices"] >= int(job.get("max_slices", 3)):
-            status, note = "set aside", (note + "; " if note else "") + "out of slices (%s)" % job.get("max_slices", 3)
-        st["status"] = status
-        st["minutes"] = round(float(st.get("minutes", 0)) + minutes, 1)
-        st["dollars"] = round(float(st.get("dollars", 0)) + dollars, 4)
-        entry = {"run": run["run"], "slice": st["slices"], "exit": code, "minutes": minutes, "dollars": round(dollars, 4),
-                 "tokens": tokens, "window": window, "status": status, "note": note}
-        write_state(d, st)
-        ok, dropped = guard_and_commit(d, "Flash lane %s: %s slice %d (%s)" % (run["run"], jid, st["slices"], status))
-        if dropped:
-            entry["dropped"] = dropped
-        st["runs"].append(entry)
-        write_state(d, st)
-        guard_and_commit(d, "Flash lane %s: %s state" % (run["run"], jid))
-        pushed, err = push_job(d, jid)
-        entry["pushed"] = pushed if pushed else "no: " + err
-        firing["jobs"].append({"id": jid, "dollars": round(dollars, 4), "minutes": minutes, "status": status})
-        rows.append("%s slice %d %s (%.0f min, US$%.2f%s)" % (jid, st["slices"], status, minutes, dollars,
-                                                               "" if pushed else ", push failed"))
+        if jid in run.get("ended", []):  # end ran before for this job (a retried end): never twice
+            continue
+        try:
+            job = jobs[jid]
+            st = job_state(repo, job)
+            x = os.path.join(HOME, "exit-%s" % jid)
+            code = open(x).read().strip() if os.path.exists(x) else "still running at the end"
+            if not os.path.exists(x):
+                subprocess.run(["pkill", "-f", "slice-%s.md" % jid], capture_output=True)
+                import time
+                time.sleep(3)
+                gd = git(d, "rev-parse", "--git-dir", check=False).stdout.strip()
+                lk = os.path.join(d, gd, "index.lock") if gd and not os.path.isabs(gd) else os.path.join(gd or "", "index.lock")
+                if os.path.exists(lk):
+                    os.remove(lk)  # the stopped worker's own lock, left mid-command
+            s0 = open(os.path.join(HOME, "start-%s" % jid)).read().strip() if os.path.exists(os.path.join(HOME, "start-%s" % jid)) else run["claimed"]
+            dollars, tokens, window = price(os.path.join(HOME, "out-%s.json" % jid), s0,
+                                            iso(dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH)) if os.path.exists(x) else iso(t))
+            t_end = dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH) if os.path.exists(x) else t
+            minutes = round((t_end - ts(s0)).total_seconds() / 60, 1)
+            status, note = handoff_status(d)
+            frames_changed = bool(git(d, "status", "--porcelain", "--", "lane/frames", check=False).stdout.strip()) or \
+                bool(git(d, "diff", "--name-only", w["head"], "HEAD", "--", "lane/frames", check=False).stdout.strip())
+            crit = next((c for c in run["critiques"] if c["id"] == jid), None)
+            st["slices"] += 1
+            if crit and os.path.exists(os.path.join(d, "lane", "CRITIQUE.md")):
+                st["critique_at"] = st.get("frames_at")
+            if frames_changed:
+                st["frames_at"] = run["run"]
+            if status == "continue" and st["slices"] >= int(job.get("max_slices", 3)):
+                status, note = "set aside", (note + "; " if note else "") + "out of slices (%s)" % job.get("max_slices", 3)
+            st["status"] = status
+            st["minutes"] = round(float(st.get("minutes", 0)) + minutes, 1)
+            st["dollars"] = round(float(st.get("dollars", 0)) + dollars, 4)
+            entry = {"run": run["run"], "slice": st["slices"], "exit": code, "minutes": minutes, "dollars": round(dollars, 4),
+                     "tokens": tokens, "window": window, "status": status, "note": note}
+            write_state(d, st)
+            ok, dropped = guard_and_commit(d, "Flash lane %s: %s slice %d (%s)" % (run["run"], jid, st["slices"], status))
+            if dropped:
+                entry["dropped"] = dropped
+            st["runs"].append(entry)
+            write_state(d, st)
+            guard_and_commit(d, "Flash lane %s: %s state" % (run["run"], jid))
+            pushed, err = push_job(d, jid)
+            entry["pushed"] = pushed if pushed else "no: " + err
+            firing["jobs"].append({"id": jid, "dollars": round(dollars, 4), "minutes": minutes, "status": status})
+            rows.append("%s slice %d %s (%.0f min, US$%.2f%s)" % (jid, st["slices"], status, minutes, dollars,
+                                                                   "" if pushed else ", push failed"))
+            run.setdefault("ended", []).append(jid)
+            json.dump(run, open(RUNFILE, "w"), indent=1)
+        except Exception as e:  # one job's fault never keeps the lock or the other jobs' work
+            rows.append("%s: end failed (%s)" % (jid, str(e)[:160]))
+            firing["jobs"].append({"id": jid, "dollars": 0, "minutes": 0, "status": "end failed", "error": str(e)[:300]})
+
     for jg in run["judges"]:
         jid, d = jg["id"], jg["dir"]
         job = jobs[jid]
@@ -747,13 +762,17 @@ def end(a):
         except (ValueError, IndexError):
             firing["session_tokens"] = "not reported"
     # release: on top of the lock's head (ours, or a later one if ours went stale), SPEND appended
-    for _ in range(3):
+    for _ in range(0 if run.get("released") else 3):
         sha, lock, spend = lock_read(repo)
         spend["firings"].append(firing)
         mine = lock.get("run") == run["run"]
         newlock = {"run": run["run"], "claimed": run["claimed"], "state": "stopped", "stopped": iso(t)} if mine else lock
         if lock_write(repo, sha, newlock, spend, "Flash lane: %s ends" % run["run"]):
+            run["released"] = True
+            json.dump(run, open(RUNFILE, "w"), indent=1)
             break
+    if run.get("released") and "spend" not in dir():
+        sha, lock, spend = lock_read(repo)
     total = sum(j["dollars"] for j in firing["jobs"])
     bd = build_dollars_since(repo, ts(q["deepseek"]["credit_at"]))
     left, lane_d = deepseek(q, spend, bd)
@@ -860,6 +879,12 @@ def selftest():
     check("wait sees both workers done", "all done" in out, out)
     out = lane("end")
     check("end writes the row with the dollars", "row:" in out and "US$0.60" in out and "W1 slice 1 done" in out, out)
+    lane("end")
+    fetch(repo, PREFIX + "W2")
+    st2 = json.loads(show(repo, "refs/remotes/origin/" + PREFIX + "W2", "lane/STATE.json"))
+    _, _, sp_ = lock_read(repo)
+    check("a retried end counts no slice twice and books the firing once", st2["slices"] == 1 and len(sp_["firings"]) == 1,
+          "slices %s firings %d" % (st2["slices"], len(sp_["firings"])))
     fetch(repo, PREFIX + "W1")
     st1 = json.loads(show(repo, "refs/remotes/origin/" + PREFIX + "W1", "lane/STATE.json"))
     check("W1 pushed done, its frame kept, the 1.5 MB file and the key-shaped file dropped",
