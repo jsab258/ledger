@@ -134,26 +134,26 @@ function normalFromCanvas(hc, strength) {
 // `kind` picks the clay: red (Rubery), soot (a smoke-blackened common), yellow (a buff Gault brick).
 const BRICK = {
   red: {
-    mortar: [0.42, 0.39, 0.34],
+    mortar: [0.54, 0.49, 0.41],
     tones: [
-      [0.4, 0.22, 0.17],
+      [0.46, 0.25, 0.19],
+      [0.41, 0.23, 0.18],
+      [0.5, 0.28, 0.2],
       [0.36, 0.2, 0.16],
-      [0.44, 0.25, 0.18],
-      [0.31, 0.18, 0.15],
-      [0.37, 0.2, 0.15],
-      [0.35, 0.22, 0.19],
+      [0.43, 0.23, 0.17],
+      [0.4, 0.25, 0.21],
     ],
     rough: 0.82,
   },
   soot: {
-    mortar: [0.3, 0.29, 0.26],
+    mortar: [0.4, 0.37, 0.32],
     tones: [
-      [0.24, 0.18, 0.16],
-      [0.2, 0.16, 0.15],
-      [0.27, 0.2, 0.17],
-      [0.17, 0.145, 0.14],
-      [0.23, 0.18, 0.15],
-      [0.21, 0.17, 0.16],
+      [0.31, 0.23, 0.2],
+      [0.26, 0.21, 0.19],
+      [0.34, 0.26, 0.21],
+      [0.22, 0.18, 0.17],
+      [0.29, 0.23, 0.19],
+      [0.27, 0.22, 0.2],
     ],
     rough: 0.86,
   },
@@ -206,7 +206,7 @@ export function brickBake(kind = 'red', seed = 1) {
       const r = (inBrick ? P.rough : 0.95) + (face - 0.5) * 0.1 + pit * 0.12;
       return { col: clampc(col), h, r };
     },
-    5,
+    7,
   );
 }
 
@@ -514,11 +514,12 @@ const FACADE_APPLY = `
   float fVert = 1.0 - fUp;
   float fStreak = fn3(vec3((vWp.x + vWp.z) * 6.0, vWp.y * 0.45, 2.0)) * fn3(vec3((vWp.x + vWp.z) * 19.0, vWp.y * 1.3, 5.0));
   fStreak = smoothstep(0.1, 0.4, fStreak) * fVert;
-  diffuseColor.rgb *= 1.0 - fStreak * 0.13;
-  float fFoot = smoothstep(1.7, 0.0, vWp.y) * fVert;
-  diffuseColor.rgb *= 1.0 - fFoot * (0.22 + 0.16 * fMac);
-  float fLow = smoothstep(0.55, 0.0, vWp.y) * fVert;
-  diffuseColor.rgb *= 1.0 - fLow * 0.12;
+  diffuseColor.rgb *= 1.0 - fStreak * 0.2;
+  // damp and soot rising from the pavement: a wall is darkest where its foot meets the wet ground
+  float fFoot = smoothstep(2.1, 0.0, vWp.y) * fVert;
+  diffuseColor.rgb *= 1.0 - fFoot * (0.3 + 0.2 * fMac);
+  float fLow = smoothstep(0.7, 0.0, vWp.y) * fVert;
+  diffuseColor.rgb *= 1.0 - fLow * 0.16;
   diffuseColor.rgb *= 1.0 - uWet * fVert * 0.08;
 }
 `;

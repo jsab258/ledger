@@ -91,12 +91,13 @@ export function initRenderer(cv) {
   sun = new THREE.DirectionalLight(0xffe3bd, 1);
   sun.position.set(-60, 26, 40);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(4096, 4096);
   const sc = sun.shadow.camera;
-  sc.left = -70; sc.right = 70; sc.top = 70; sc.bottom = -70; sc.near = 1; sc.far = 260;
+  // a tight box round the camera, so a 4096 map spends its texels on the street in front of the eye
+  sc.left = -48; sc.right = 48; sc.top = 48; sc.bottom = -48; sc.near = 1; sc.far = 260;
   sc.updateProjectionMatrix();
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.03;
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.04;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -506,16 +507,17 @@ export function frame(dt, t, cost) {
       .lerp(C.horK, dusk * 0.7);
   top.multiplyScalar(1 - 0.25 * w.rain * (1 - n));
   sky.material.uniforms.uGlow.value = n * 0.16;
-  sky.material.uniforms.uSunAmt.value = (1 - n) * 0.20 * (1 - 0.45 * w.rain) * (1 - 0.35 * litInside);
+  sky.material.uniforms.uSunAmt.value = (1 - n) * 0.30 * (1 - 0.4 * w.rain) * (1 - 0.35 * litInside);
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
-  scene.fog.density = ins ? 0 : 0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015;
+  scene.fog.density = ins ? 0 : 0.0031 + w.mist * 0.0085 + w.rain * 0.0028 + n * 0.0015;
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
   sun.color
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = litInside ? 0.1 : lerp(3.0, 0.25, n) * (1 - 0.18 * w.rain);
+  // the sun carries the street's light, the hemisphere only fills: a lit face and its shadow read as two values
+  sun.intensity = litInside ? 0.1 : lerp(4.6, 0.25, n) * (1 - 0.16 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
   // low over the water end all day: 13 to 23 degrees above the horizon, so every edge catches its side and the
   // terrace lays a long soft shadow across the road (Saltline's 2.1 sun, its 2.2 shadow map)
@@ -528,7 +530,7 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = litInside ? 0.32 : lerp(2.5, 0.55, n);
+  hemi.intensity = litInside ? 0.32 : lerp(1.45, 0.4, n);
   if (litInside) {
     hemi.color.set(0xcfc2a8);
     hemi.groundColor.set(0x3a3028);
