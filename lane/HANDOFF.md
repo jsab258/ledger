@@ -8,7 +8,8 @@ What I did, by critique point
 - Fault 5, windows: one sash in six is lit warm behind the glass and one in four is curtained, chosen by place rather than seed, so a terrace is no longer a row of identical blue panes.
 - Faults 3 and 10, lamp posts: the columns are now dark cast iron on flared plinths, with collars and a base, so the pale pole through the office window reads as a street lamp and not a stray cylinder.
 - Fault 6, cars: wing mirrors on stalks, chrome door pulls and black rubbing strips along the sills.
-- Still standing: road and pavement surfaces (fault 4), the player figure (fault 2), wall grime and moss (fault 5), yard clutter (fault 9), shopfront stallriser and hanging signs (fault 10), and the cold cast of the grade (fault 5).
+- Fault 4, road: a worn double yellow line inside each kerb, cut at the crossings and broken by the ground's world-space macro, so the carriageway reads as a 1990 street and not an empty grey plane.
+- Still standing: the rest of the road and pavement surfaces (fault 4), the player figure (fault 2), wall grime and moss (fault 5), yard clutter (fault 9), shopfront stallriser and hanging signs (fault 10), and the cold cast of the grade (fault 5).
 
 What is next
 - Fault 4 next: worn markings, tyre tracks, kerb lips, drain covers and puddle shapes on the road and pavement; then fault 2, the figure's coat and rim light; then fault 5's grime and moss, fault 9's yard clutter, and fault 10's shopfront depth.
@@ -16,11 +17,11 @@ What is next
 Files that matter
 - src/render/maptown.js: roof and stack heights; bench, counter, cabinet and radio dressing; dressOffice rails, cornice and pendant; sashTex variants and their place-based choice; lamp columns.
 - src/render/cars.js: wing mirrors, door pulls and rubbing strips.
-- lane/frames/: the six fresh frames, 1600 px wide, 130 to 196 KB.
+- lane/frames/: the six fresh frames, 1600 px wide, 130 to 202 KB.
 
 Checks run and their results
-- Build: node build.mjs, build d7313c2cc65d.
-- O6 on both seeds: machine screens PASS; worst near-black 0.0306 against 0.9; luma spread 22.61 to 49.32; fails only as "judge owed".
+- Build: node build.mjs, build f2becf47c2f4.
+- O6 on both seeds: machine screens PASS; worst near-black 0.0306 against 0.9; luma spread 22.61 to 49.29; fails only as "judge owed".
 - O8: 40 frames, 20 a seed, with cues; machine screens pass; fails only as "judge owed".
 - Frames: all six under 500 KB.
 - Note for the next slice: this sparse copy has no production/fonts, so the build warns and the oracle server crashes on the first 404. The five faces were extracted from origin/flash-lane/J05 into the built dist's fonts/ folder before the runs; run.mjs itself is unchanged.

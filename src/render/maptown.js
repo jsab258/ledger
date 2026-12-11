@@ -482,6 +482,7 @@ export function buildMapTown(scene, offset, renderer) {
     iron: paint('#1b1d1e'),
     trim: lit(new THREE.MeshLambertMaterial({ color: '#b7ae9a', vertexColors: true }), { macro: 0.2 }),
     wood: paint('#5a4630'),
+    line: lit(new THREE.MeshLambertMaterial({ color: '#a8923f' }), { macro: 0.35 }),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
 
@@ -593,7 +594,7 @@ export function buildMapTown(scene, offset, renderer) {
   const G = new THREE.Group();
   G.name = 'ground';
   root.add(G);
-  const lay = { asphalt: [], flags: [], setts: [], kerb: [], grime: [] };
+  const lay = { asphalt: [], flags: [], setts: [], kerb: [], grime: [], line: [] };
   MAP.roads.forEach((r, order) => {
     const sts = stations(r);
     if (!sts.length) return;
@@ -615,6 +616,9 @@ export function buildMapTown(scene, offset, renderer) {
         lay.kerb.push(curtain(sts, sgn * half, up, kerb + up, cut));
         // the gutter line: a band of trodden dirt and moss-wet grime along the kerb, darker than the asphalt
         lay.grime.push(...strip(sts, sgn > 0 ? half - 0.22 : -half, sgn > 0 ? half : -half + 0.22, up + 0.008, 2, cut));
+        // a worn double yellow line inside the kerb, the period's parking rule, broken by the crossing cuts
+        lay.line.push(...strip(sts, sgn > 0 ? half - 0.56 : -half + 0.46, sgn > 0 ? half - 0.46 : -half + 0.56, up + 0.004, 2, cut));
+        lay.line.push(...strip(sts, sgn > 0 ? half - 0.82 : -half + 0.72, sgn > 0 ? half - 0.72 : -half + 0.82, up + 0.004, 2, cut));
       }
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }
