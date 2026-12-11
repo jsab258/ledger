@@ -506,6 +506,14 @@ def begin(a):
         for f in job.get("fetch", []):
             fetch(repo, f)
         d = worktree(repo, job, base_for(repo, job, st))
+        if not rev(repo, "refs/remotes/origin/" + PREFIX + job["id"]):  # a first slice built on another lane job
+            for n in ("HANDOFF.md", "STATE.json", "KEY.json"):
+                f = os.path.join(d, "lane", n)
+                if os.path.exists(f):
+                    if n == "HANDOFF.md":
+                        os.replace(f, os.path.join(d, "lane", "BASE-HANDOFF.md"))
+                    else:
+                        os.remove(f)
         head = git(d, "rev-parse", "HEAD")
         open(os.path.join(HOME, "slice-%s.md" % job["id"]), "w", encoding="utf-8").write(slice_brief(q, job, st, t, d))
         for n in ("out-%s.json", "err-%s.txt", "exit-%s", "start-%s"):
