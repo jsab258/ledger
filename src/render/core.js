@@ -247,13 +247,6 @@ export function brickTex(kind) {
       }
     }
   speckle(x, S, 9000, 0.22);
-  for (let i = 0; i < 26; i++) {
-    const g = x.createLinearGradient(0, 0, 0, S);
-    g.addColorStop(0, 'rgba(8,7,6,0.3)');
-    g.addColorStop(1, 'rgba(8,7,6,0)');
-    x.fillStyle = g;
-    x.fillRect(rr() * S, 0, 5 + rr() * 30, S * (0.3 + rr() * 0.7));
-  }
   return tex(c);
 }
 export function slateTex() {
@@ -284,12 +277,6 @@ export function groundTex(kind) {
     x.fillRect(0, 0, S, S);
     speckle(x, S, 26000, 0.35, '90,90,95');
     speckle(x, S, 16000, 0.4);
-    for (let i = 0; i < 9; i++) {
-      x.fillStyle = `rgba(${rr() < 0.5 ? '10,10,12' : '60,60,64'},${0.12 + rr() * 0.14})`;
-      x.beginPath();
-      x.ellipse(rr() * S, rr() * S, 30 + rr() * 90, 20 + rr() * 50, rr() * 3, 0, 7);
-      x.fill();
-    }
     for (let i = 0; i < 9000; i++) {
       const v = 100 + rr() * 60;
       hx.fillStyle = `rgb(${v},${v},${v})`;
