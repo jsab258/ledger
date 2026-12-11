@@ -18,7 +18,7 @@ No per-pass GPU timing was taken. On this machine's software renderer the O6 cap
 ## Which C5 tests still pass
 
 - **O6** machine screens pass on both seeds (near black 0.022 to 0.162 against 0.9; luma spread 32 to 70 against 0.5). O6 still reports fail only because the judge's record is owed, as on the base build.
-- **O8** machine screens: see the run noted at the end.
+- **O8** captured all 40 frames with cues (20 a seed) and every simulated picture passes the machine screens (none flat or near black); it fails only for the fresh reviewer's record, as on the base build.
 - **O1, O2, O3, O4, O5** were not re-run in this slice for time. The look read, pin, grade data, adaptation clamp and lettering code are untouched in behaviour, so they are expected to pass.
 - **O7 will fail by design.** The sky's cloud deck, the lens dirt, the anamorphic streak and the flare are all on 5.12.9's list. This exploration puts them back on purpose, as the Saltline notes' full method asks.
 
