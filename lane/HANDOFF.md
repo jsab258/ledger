@@ -26,13 +26,13 @@ A4 and C5 full runs, and A6's c2, c4 and c5, did not finish.
 
 What is next. On a quiet machine run the four commands in lane/REPORT.md to the end; the
 A6 check 3 question is answered, so the full A6 run matters for its exact status after the
-re-run and for checks 2, 4 and 5. Copy the verdict files into lane/evidence/. Then decide
+re-run and for checks 2, 4 and 5. Copy any new verdict files into lane/evidence/. Then decide
 over the faults: 2 (judge-owed oracles fail), 3 (check 3 n/a where the route is inside the
 oracle), 4 (check 3 blind to the route in the records) and 5 (cover check looks for
 production/ in the trusted folder) block a Monday landing as it stands.
 
 The files that matter. lane/REPORT.md (set-up table, commands, results so far, five lines);
-lane/SCRIPT-FAULTS.md (four faults with repros and proposed fixes); the copies at
+lane/SCRIPT-FAULTS.md (five faults with repros and proposed fixes, and one note); the copies at
 /home/claude/j02-A4, j02-A5, j02-A6, j02-C5; logs /home/claude/j02-*-run.log; verdict files
 /home/claude/j02-*-verify.json.
 
