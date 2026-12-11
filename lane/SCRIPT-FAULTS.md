@@ -44,7 +44,7 @@ record, O6 wrote:
      "detail":{"misses":["judge owed: no verdicts record (C5_VERDICTS)"], ...}}
 
 (about 1 min 50 s, exit 1). Run as check 2 does it, O6's red is read as red twice, so
-check 2 fails. The real verifier judged both halves herself: "O6 and O8 judged: 12
+check 2 fails. The real verifier judged both halves: "O6 and O8 judged: 12
 keyframes and 120 colour-blind pictures pass", and C5 went green.
 
 Why it matters. verify.md and the note both say a judged half of an oracle stays with the

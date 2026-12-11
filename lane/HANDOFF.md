@@ -8,18 +8,21 @@ built the same build ids the real sessions recorded (A4 61725b1385a0, A5 68db394
 is the heartbeat's state-only line, not the copy the verifier checked (c63ef37e6); the
 literal reading is recorded in the report but is not the A6 replay. A6's check 1 is clean
 on the real copy; check 6 fails on the script's own cover-check path; check 7 flags 5 rows
-where Opus named 6 unhomed (3 caught, 3 missed, 2 extra). A4 and A5 reached a clean check 1
-and A5's c2 seed 1990 passed all four oracles before the machine's load (10 to 18 on four
-cores, other lanes running the same oracles) forced a stop. C5's check 1 is clean; C5-O6
-run directly returns "judge owed", so check 2 would fail a step the verifier passed. A6's
-check 3, the real failure, was still running when this slice ended; a direct O2 route R
-seed 20261207 run was started.
+where Opus named 6 unhomed (3 caught, 3 missed, 2 extra); check 3's real case was run
+directly: O2 under route R on seed 20261207 fails at character 1,053, the place Opus wrote,
+so the script's check 3 does catch the failure (its one re-run could still turn it into a
+"flagged"). A4 and A5 reached a clean check 1 and A5's c2 seed 1990 passed all four oracles
+before the machine's load (10 to 18 on four cores, other lanes running the same oracles)
+forced a stop. C5's check 1 is clean; C5-O6 run directly returns "judge owed", so check 2
+would fail a step the verifier passed. The full A6 check 3 run and the A4, A5 and C5 runs
+did not finish.
 
-What is next. On a quiet machine run the four commands in lane/REPORT.md to the end, read
-A6's check 3 (script and the direct O2 run if it has finished), copy the verdict files into
-lane/, and fill the report's rows. Then decide on the faults: 2 (judge-owed oracles fail),
-3 (check 3 n/a where the route is inside the oracle) and 4 (cover check looks for
-production/ in the trusted folder) block a Monday landing as it stands.
+What is next. On a quiet machine run the four commands in lane/REPORT.md to the end and
+fill the report's rows; the A6 check 3 question is already answered by the direct run, so
+the full A6 run matters only for its exact status (fail or flagged after the re-run). Copy
+the verdict files into lane/. Then decide on the faults: 2 (judge-owed oracles fail), 3
+(check 3 n/a where the route is inside the oracle) and 4 (cover check looks for production/
+in the trusted folder) block a Monday landing as it stands.
 
 The files that matter. lane/REPORT.md (set-up table, commands, results so far, five lines);
 lane/SCRIPT-FAULTS.md (four faults with repros and proposed fixes); the copies at
