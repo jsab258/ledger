@@ -1,0 +1,28 @@
+{
+ "id": "J06P",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261211-2045",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "rankings": [
+   "B > C > A"
+  ],
+  "mean_place": {
+   "J06d": 3.0,
+   "J06b": 1.0,
+   "J06c": 2.0
+  },
+  "order": [
+   "J06b",
+   "J06c",
+   "J06d"
+  ]
+ },
+ "winner": "job:J06b"
+}

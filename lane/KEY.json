@@ -1,0 +1,17 @@
+{
+ "A": {
+  "name": "J06d",
+  "frames": "job:J06d",
+  "count": 16
+ },
+ "B": {
+  "name": "J06b",
+  "frames": "job:J06b",
+  "count": 16
+ },
+ "C": {
+  "name": "J06c",
+  "frames": "job:J06c",
+  "count": 16
+ }
+}
