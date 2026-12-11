@@ -1,4 +1,50 @@
 {
- "firings": [],
+ "firings": [
+  {
+   "run": "lane-20261211-1418",
+   "start": "2026-12-11T14:19:02+01:00",
+   "end": "2026-12-11T14:50:16+01:00",
+   "jobs": [
+    {
+     "id": "J01",
+     "dollars": 0.2652,
+     "minutes": 30.6,
+     "status": "continue"
+    },
+    {
+     "id": "J04",
+     "dollars": 0.1672,
+     "minutes": 30.6,
+     "status": "done"
+    },
+    {
+     "id": "J08a",
+     "dollars": 0.1048,
+     "minutes": 30.6,
+     "status": "done"
+    },
+    {
+     "id": "J02",
+     "dollars": 0.2899,
+     "minutes": 30.6,
+     "status": "continue"
+    }
+   ],
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 26,
+     "cache_read": 733842,
+     "cache_write": 37554,
+     "output": 2210
+    },
+    "total": 773632,
+    "messages": 12,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/f748ed01-55e2-5d8f-ba27-7ce7cfdadfbb.jsonl"
+   }
+  }
+ ],
  "warned": []
 }
