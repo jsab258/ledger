@@ -1,7 +1,5 @@
 {
- "run": "lane-20261211-1750",
- "claimed": "2026-12-11T17:43:26+01:00",
- "state": "stopped",
- "stopped": "2026-12-11T18:42:09+01:00",
- "by": "advisor, 11 Dec 18:45: the round's end step failed at 17:58 (J05 booked twice, the lock never released); released by hand so the next start need not wait for it to go stale"
+ "run": "lane-20261211-1845",
+ "claimed": "2026-12-11T18:43:32+01:00",
+ "state": "running"
 }
