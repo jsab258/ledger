@@ -1,41 +1,28 @@
 status: continue
 
-Job J05, slice 1 (Flash lane). Built C5's look: the pinned exposure and the eye's adaptation, one colour grade and tone map, period lettering faces from the game's own folder, and the procedural cloud deck removed.
-
-What I did
-- Added src/render/look.js: LEDGER.look() (state, indoor, adaptation, pin, sunElevationDeg, grade, toneMap.agx 0.25, rendererToneMapping "none"), the pin interpolated from data/light-weather.json elevation_keys in log space, sun elevation from the game clock (NOAA equations, Hull), the state by elevation (day/dusk/night), and the eye eased on the step clock (1.5 s tau, outdoors 0.6 to 1.0, indoors 0.6 to 2.0).
-- src/render/effects.js: renderer tone mapping off; the composer now runs RenderPass, bloom, then one grade pass that applies white balance, pin x eye x scene gain, a 0.75 ACES / 0.25 AgX tone map, sRGB encode, lift/gamma/gain, the data tone curve, contrast, saturation, vignette and grain. Sky shader reduced to a flat overcast gradient (no cloud deck). The shop's room lamp share is 0.30 and the indoor fill 0.9, with the indoor eye target 1.2 doing the lift, so Mickey's office no longer starts brighter than the street (the J04 recipe's third mistake).
-- src/render/faces.js + data/letters-and-print.json world_faces + build.mjs: five OFL period faces (Oswald, Alfa Slab One, Marcellus SC, Fraunces, Courier Prime) loaded as FontFace from fonts/ in the game folder, with their OFL texts copied beside them; every Georgia/Fredoka/Yellowtail/Playfair fallback on a texture canvas replaced by a listed face.
-- src/render/core.js: the nine ellipses drawn into every asphalt tile and the twenty-six dark runs drawn into every brick tile are gone (they repeat as footprints and stripes every few metres, 5.12.5's tiled-patch fault in the J04 recipe).
-- data/light-weather.json: a "look" block (builder's first values) holding scene gain, adaptation numbers, AgX share, room light share, grain.
-- src/main.js: lookStep on the fixed logic step; boot loads the world faces.
-
-Checks run
-On the final build (861f206651b3, node build.mjs --out /tmp/dist1), both seeds:
-- O1 adaptation never brightens the day street: PASS (adaptation 1.0, indoor false, worst lift well under the 0.008 tolerance).
-- O2 pin and grade from data: PASS (state day, pin 4.0 at both reads, six grade fields exact, AgX 0.25, renderer tone mapping none).
-- O3 street to shop settles: PASS (flip at once, residual 4.78% of the step at 4.5 s, office picture means at 4.5 and 10 s differ by 0.0004; indoor mean 0.353).
-- O4 no black frame: PASS (153 pictures a seed; worst near-black 0.105 and 0.087 against 0.9).
-- O5 period lettering: PASS (five faces used, all loaded, five font files from the game folder; five photographs owed).
-- O6: the twelve machine screens PASS (near-black 0 to 0.031 against 0.9, luma spread 34 to 52); the oracle's only miss is "judge owed", the verifier's record.
-- O7 nothing unruled: PASS (186 files, no cloud deck or other named part).
-- O8: the machine half PASSES (40 frames with cues, every simulation neither flat nor near black, 20 a seed); the judged half is owed to the verifier.
-The judged halves of O6 and O8 fail as "judge owed" by design until the verifier writes the records.
+Job J05, slice 2 (Flash lane). Fixed the Claude reviewer's first fault: street-to-shop-20261207-03 showed the street outside with the "Leave Mickey's office" prompt over the taxi bay, while the 1990 seed showed the office. The transition had fired (the prompt was the office's), but the canvas still held the last frame drawn before the camera moved, and the frame was taken before the next resting draw. So the two seeds were out of step in the picture, not in the door. On the stepped clock the door now draws the picture itself when the steps change Frank's space, so a read or a screenshot straight after the tick is that step's picture (src/main.js, present()). No oracle changed.
 
 What is next
-- Read lane/CRITIQUE.md when it comes and fix what it names, worst first, without breaking O1 to O5, O7 and O8's machine half.
-- The frames now read: street cool blue-grey (mean about 0.31 to 0.39), Mickey's front dark (about 0.30), the office warm and about level with the street (0.35), the yard dim. If the critique finds the grey day too flat or too dark, the levers are scene_gain_day and the tone curve in data/light-weather.json, not code.
-- Grime and the material macro rows (5.12.5) are still not built: that is the largest remaining picture gap from the J04 recipe and the likely first critique point.
-- The five world faces still owe their dated photographs (listed as owed art): a named photograph per row can replace photo_owed when one is found in the library.
+- The critique in lane/CRITIQUE.md is truncated after the heading of fault 2, so only fault 1 could be acted on. Read the next critique on these frames when it comes.
+- Grime and the material macro rows (5.12.5) are still not built: the largest remaining picture gap from the J04 recipe (its rank 3). The office's bright, flat read (the J04 study's 2.2) is the next.
+- The five world faces still owe their dated photographs (owed art, listed by O5).
 
 Files that matter
-- src/render/look.js (new): the look's whole state and numbers.
-- src/render/effects.js: the grade pass and the sky.
-- src/render/faces.js, data/letters-and-print.json, build.mjs: the face list and its shipping.
-- data/light-weather.json "look": every new number, marked builder's first value.
-- lane/frames/: the sixteen frames (o6-1990-01..06, o6-20261207-01..06, street-to-shop-1990-02/03, street-to-shop-20261207-02/03), JPEG about 1600 px.
+- src/main.js: present() draws the stepped picture once when the steps change Frank's space, so the canvas and the words cannot disagree; the frame loop still draws real play.
+- lane/frames/: the sixteen frames, converted again from the final artifacts, 1600 by 900, 146 to 217 KB each.
+- build/PROGRESS.md: the slice's line.
+- Build note: this worktree's sparse set did not include production/fonts, so the build warned "face file missing" and O5 would fail. Run `git sparse-checkout add production/fonts` once before building.
 
-Checks and their results
-- Each oracle above was run on its own with node test/oracles/C5/<oracle>.mjs /tmp/dist1 (O6 and O8 in the same run; their judged halves owed).
-- Build: node build.mjs --out /tmp/dist1, build 861f206651b3.
-- The sixteen lane frames are convertible again from build/artifacts/keyframes/C5/C5-<seed>/ (O6) and build/artifacts/ax11/C5/<seed>-02-normal.png, <seed>-03-normal.png (O8) with Pillow, about 1600 px wide, under 500 KB.
+Checks run and their results
+- Build: node build.mjs --out /tmp/dist4, build 94f9cdcbcde8.
+- Full suite on /tmp/dist4, both seeds (node test/oracles/C5/run.mjs):
+  - O1 adaptation never brightens the day street: PASS both seeds (19 pairs each; worst lift -0.00001 and 0.00017 against the 0.008 tolerance).
+  - O2 pin and grade from data: PASS both seeds (pin 4.0 at both reads each; the six grade fields exact; AgX 0.25; renderer tone mapping none).
+  - O3 street to shop settles: PASS both seeds (flip at once; residual 4.78% of the step at 4.5 s against 6%; office picture means 0.35171 and 0.35365 at 1990, 0.35358 and 0.35319 at 20261207, differences 0.00194 and 0.00039 against 0.01).
+  - O4 no black frame: PASS both seeds (153 pictures each; worst near-black 0.1072 and 0.1063 against 0.9).
+  - O5 period lettering: PASS both seeds (five faces used, all loaded, five font files from the game's folder; five photographs owed as owed art).
+  - O6 grey-day rubric: the machine screens pass both seeds (near-black 0 to 0.0315, luma spread 34.14 to 51.54); the judged half is owed to the verifier (C5_VERDICTS).
+  - O7 nothing unruled: PASS (186 files).
+  - O8 cues colour-blind: the machine half passes (40 frames, 20 a seed, with cues; every simulated picture neither flat nor near black); the judged half is owed to the verifier (C5_AX11_VERDICTS).
+- Standalone O8 on the same build before the suite: same result, and 20261207-03 was the office in both runs.
+- The sixteen lane frames are convertible again from build/artifacts/keyframes/C5/C5-<seed>/01-start.png to 06-end.png (O6) and build/artifacts/ax11/C5/<seed>-02-normal.png and <seed>-03-normal.png (O8) with Pillow, at 1600 px wide.
