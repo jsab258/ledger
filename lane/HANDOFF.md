@@ -1,0 +1,9 @@
+status: done
+
+What I did: read the brief and slice rules, then checked all twelve steps C13 to C24 against their blocks in production/lane/build-plan/STAGE-1-PROMPT.md, their rows in COVERAGE-1.csv, the blueprint parts they name, the data files they read, build/CODEBASE-MAP.md and src/, the earlier steps' blocks, the story definitions (ONE-SHOT-PROMPT.md, NEW-STORIES.md), the story lane's spine cards, the experience bot file and FINISH-1.md. Wrote lane/PRECHECK.csv with 46 rows, one problem each, and lane/PRECHECK.md with the ten most costly problems, the next five and a per-step readiness line. No plan or data file was changed.
+
+What is next: the advisor reads lane/PRECHECK.md first, then lane/PRECHECK.csv. The decisions the rows name as needing a decision are the wash figures, the cut versus Act I's unpaid runs, the first count's dirty money, G05 and R04's stage, the first-hour landing timing, and the experience bots' ownership. The other rows are order fixes, missing data homes and finish lines to reword before the affected step opens.
+
+Files that matter: lane/PRECHECK.csv (the full list), lane/PRECHECK.md (the top ten and per-step lines). Evidence files are named in every row; the main ones are STAGE-1-PROMPT.md, COVERAGE-1.csv, BLUEPRINT-01/02/03/04/06/07/12, RULES-R01-R23.md, FINISH-1.md, NEW-STORIES.md, ONE-SHOT-PROMPT.md, data/tune.json and data/schemas.json.
+
+Checks I ran: the CSV parses as seven columns on every row, 46 data rows, no malformed rows; the MD has no em dashes; no file is over 1 MB; no images. I did not run the game or any oracle (the brief is a paper check), did not fetch the web, did not call a model API, did not start a sub-agent and did not push. The worktree's tools directory is not present, so part.py was not available and the blueprint was read directly.
