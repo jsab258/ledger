@@ -10,7 +10,8 @@ import { ContactShadow } from './contact.js';
 import { MotionBlur, DepthNote } from './motion.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
-import { LOOK, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter } from './look.js';
+import { LOOK, SALT, SPLIT_HI, lookNow, lookInside, lookWantsMeasure, lookMeasured, whiteBalance, colourFilter } from './look.js';
+import { AirPass } from './air.js';
 import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
@@ -33,22 +34,27 @@ let renderer,
   sun,
   hemi,
   fill,
+  air,
+  glow,
   rain,
   water,
   gulls = [],
   blobs,
   roomLight;
+// J07a: the sun's direction, low and toward +x (the way the Quay Street stands look), from the Saltline look rows.
+const SUN_EL = (SALT.sunElevationDeg * Math.PI) / 180,
+  sunDir = new THREE.Vector3(Math.cos(SUN_EL) * 0.84, Math.sin(SUN_EL), -Math.cos(SUN_EL) * 0.54).normalize();
 const QUAL = {
   low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0, contact: false },
   medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0, contact: true },
-  high: { refl: 0.5, bloom: true, rain: 4200, cap: 1.5, msaa: 4, contact: true },
+  high: { refl: 0.6, bloom: true, rain: 5200, cap: 1.5, msaa: 4, contact: true },
 };
 const col = (h) => new THREE.Color(h);
 const C = {
-  topD: col('#77828c'),
+  topD: col('#39434f'),
   topK: col('#3a3350'),
   topN: col('#04060a'),
-  horD: col('#a9aeac'),
+  horD: col('#d2cbb8'),
   horK: col('#b06f52'),
   horN: col('#0d0b0a'),
   sunD: col('#e4eaee'),
@@ -103,6 +109,10 @@ export function initRenderer(cv) {
   roomLight = new THREE.PointLight(0xffd9a0, 0, 30, 1.0);
   scene.add(roomLight);
   // sky
+  // J07a: the Saltline sky (SALTLINE-CODE-NOTE 2.1, 2.9): slate above, a pale warm horizon where the sun is, a
+  // broken cloud deck with a lit underside and a burning rim toward the sun, an aureole and a visible sun disc.
+  // The same shader is captured once as the environment light. No drawn cloud by day was 5.12.9's rule; this
+  // exploration puts the deck back on purpose and NOTES.md says so.
   sky = new THREE.Mesh(
     new THREE.SphereGeometry(560, 24, 14),
     new THREE.ShaderMaterial({
@@ -110,27 +120,72 @@ export function initRenderer(cv) {
       depthWrite: false,
       fog: false,
       uniforms: {
-        cTop: { value: col('#77828c') },
-        cHor: { value: col('#a9aeac') },
-        cGlow: { value: new THREE.Color(1.0, 0.42, 0.12) },
+        cTop: { value: col('#39434f') },
+        cHor: { value: col('#d2cbb8') },
+        cAway: { value: col('#8c98a4') },
+        cSun: { value: new THREE.Color(...SALT.sunRGB) },
         uGlow: { value: 0 },
         uDusk: { value: 0 },
+        uSunDir: { value: sunDir.clone() },
+        uSunVis: { value: 1 },
+        uCloud: { value: SALT.cloudCover },
+        uTime: { value: 0 },
+        uWind: { value: new THREE.Vector2(SALT.wind[0], SALT.wind[1]) },
       },
       vertexShader:
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
-      // 5.12.9 item 3: no drawn cloud of its own. An even overcast from the horizon's grey to the top's, at the level
-      // the old sky averaged (the sky photograph of 15 Sep is owed art); the dusk's glow and the town's at night stay.
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; varying vec3 vD;
-      void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
-        float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cAway; uniform vec3 cSun; uniform float uGlow; uniform float uDusk; uniform vec3 uSunDir; uniform float uSunVis; uniform float uCloud; uniform float uTime; uniform vec2 uWind; varying vec3 vD;
+      float sh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(sh(i), sh(i + vec2(1.0, 0.0)), f.x), mix(sh(i + vec2(0.0, 1.0)), sh(i + vec2(1.0, 1.0)), f.x), f.y); }
+      float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * vn(p); p = p * 2.03 + vec2(17.3, 9.1); a *= 0.5; } return s; }
+      void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); float mu = dot(d, uSunDir), s = max(mu, 0.0);
+        vec3 c = mix(cHor, cTop, pow(h, 0.55) * 0.92);
+        float az = dot(normalize(d.xz + 1e-4), normalize(uSunDir.xz + 1e-4)) * 0.5 + 0.5;
+        c = mix(cAway * 0.9, c, smoothstep(0.05, 0.95, az));
+        // the sun's aureole: four powers, the Saltline sky's own
+        float glow = pow(s, 8.0) * 0.14 + pow(s, 64.0) * 0.55 + pow(s, 600.0) * 2.2 + pow(s, 6000.0) * 14.0;
+        c += cSun * glow * uSunVis;
+        c += cSun * 40.0 * smoothstep(0.99935, 0.99975, mu) * uSunVis;
+        // a broken cloud deck, domain-warped, drifting; denser toward the top; a warm lit underside near the sun
+        vec2 cuv = d.xz / max(d.y + 0.18, 0.07) * 0.34 + uWind * uTime;
+        float warp = fbm(cuv * 2.4 + uTime * 0.01);
+        float body = fbm(cuv * 1.35 + warp * 0.85);
+        float body2 = fbm((cuv + uSunDir.xz * 0.55) * 2.1 + 4.0);
+        float cover = smoothstep(0.50 - uCloud * 0.20, 0.74 - uCloud * 0.14, body + (body2 - 0.5) * 0.22) * smoothstep(0.0, 0.08, h);
+        cover *= 1.0 - 0.92 * smoothstep(0.50, 0.96, s);                          // a gap in the deck toward the sun
+        float thick = smoothstep(0.50, 0.80, body);
+        vec3 cl = mix(vec3(0.30, 0.29, 0.28), vec3(0.045, 0.052, 0.064), thick);  // dark underside, pale thin edge
+        cl += cSun * pow(s, 18.0) * 0.85 * (0.35 + 0.65 * thick);                 // the lit underside near the sun
+        float rim = smoothstep(0.48, 0.52, body) * (1.0 - smoothstep(0.52, 0.64, body));
+        c = mix(c, cl, cover);
+        c += cSun * rim * uCloud * pow(s, 5.0) * 2.2;                             // the burning edge
+        float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.8;
-        c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.85;
+        c += cSun * uGlow * pow(1.0 - h, 7.0) * 0.85;
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
   sky.renderOrder = -10;
   sky.frustumCulled = false;
   scene.add(sky);
+  // SALTLINE-CODE-NOTE 2.1: the same sky captured once into a prefiltered environment map, so every material's
+  // ambient and reflections come from the sky you see. Kept to x1.15, the note's 2 being on its own scale.
+  try {
+    const pm = new THREE.PMREMGenerator(renderer);
+    pm.compileCubemapShader();
+    const envScene = new THREE.Scene();
+    const envSky = new THREE.Mesh(sky.geometry, sky.material);
+    envSky.frustumCulled = false;
+    envScene.add(envSky);
+    const wasSun = sky.material.uniforms.uSunVis.value;
+    sky.material.uniforms.uSunVis.value = 0.35; // the disc out of the blurred map, as the note has it
+    const envRT = pm.fromScene(envScene, 0.04, 1, 1200);
+    sky.material.uniforms.uSunVis.value = wasSun;
+    scene.environment = envRT.texture;
+    scene.environmentIntensity = 1.15;
+    pm.dispose();
+  } catch (e) { /* no environment light; the hemisphere carries the fill */ }
   // the river and the cut
   const wm = new THREE.ShaderMaterial({
     fog: true,
@@ -250,13 +305,15 @@ function mkRain(n) {
       uLampOn: U.uLampOn,
       uSodium: U.uSodium,
       uDay: { value: 1 },
+      uSunDir: { value: sunDir },
+      uSunVis: { value: 1 },
     },
-    vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
+    vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL; varying vec3 vDir;
       void main(){ vec3 p = position; float sp = 17.0 + fract(p.x * 7.13) * 7.0; p.y = mod(p.y - uTime * sp, 20.0); p.xz = mod(p.xz - uCam.xz + 22.0, 44.0) - 22.0 + uCam.xz; p.y += uCam.y - 7.0;
-        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.35 + 0.5 * uAmt); vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
+        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.35 + 0.5 * uAmt); vDir = p + uOld - cameraPosition; vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
         vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
     fragmentShader:
-      'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.05 + 0.2 * uDay) + uSodium * vL * 0.9; gl_FragColor = vec4(c * vA, 1.0); }',
+      'uniform vec3 uSodium; uniform vec3 uSunDir; uniform float uDay; uniform float uSunVis; varying float vA; varying float vL; varying vec3 vDir; void main(){ float back = pow(max(dot(normalize(vDir), uSunDir), 0.0), 4.0); vec3 c = vec3(0.55, 0.6, 0.66) * (0.10 + 0.26 * uDay + 1.25 * back * uSunVis) + uSodium * vL * 0.9; gl_FragColor = vec4(c * vA, 1.0); }',
   });
   rain = new THREE.LineSegments(g, m);
   rain.frustumCulled = false;
@@ -334,8 +391,8 @@ export function resize(rebuild) {
     const blurOn = !!G.settings.motionBlur;
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     // 5.12.5: the contact shadow reads the scene's depth, so the picture's target carries a depth picture; so
-    // does motion blur's reprojection
-    if (fx.Q.contact || blurOn) rt.depthTexture = new THREE.DepthTexture(pw, ph);
+    // does motion blur's reprojection, and J07a's air pass
+    rt.depthTexture = new THREE.DepthTexture(pw, ph);
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
     const held = { depth: null };
@@ -344,12 +401,21 @@ export function resize(rebuild) {
     // the scene is drawn, so the contact shadow rebuilds places with the picture's own lens and the blur follows
     // the picture's own turn; the mirror's drawing is not it
     scene.onBeforeRender = (r, sc, cam, target) => {
-      if (cam && cam.isPerspectiveCamera && target !== reflRT) drawnCam.copy(cam, false);
+      if (cam && cam.isPerspectiveCamera && target !== reflRT) {
+        drawnCam.copy(cam, false);
+        // J07a: the sky dome follows the camera the scene is truly drawn through, not the game's own (a fixed
+        // harness view is 3 km from the offset town, and a sky round the game camera misses it)
+        if (sky) sky.position.copy(cam.position).sub(scene.position); // world camera into the scene's own frame
+      }
     };
     composer.addPass(new MeasurePass());
     // after the measure: the contact shadow fades by the exposed picture, and eye adaptation must not chase it
     contact = fx.Q.contact ? new ContactShadow(drawnCam, LOOK.contact) : null;
     if (contact) composer.addPass(contact);
+    // J07a: air with depth (SALTLINE-CODE-NOTE 2.4), after the contact shadow and before bloom
+    air = new AirPass(SALT.air);
+    air.setDepth(rt.depthTexture);
+    composer.addPass(air);
     // the camera's own blur, after the measure and the contact shadow, in high range ahead of bloom (motion.js)
     motion = blurOn ? new MotionBlur(drawnCam, LOOK.motion, held) : null;
     if (motion) composer.addPass(motion);
@@ -357,6 +423,32 @@ export function resize(rebuild) {
     bloom = new BloomChain(LOOK.bloom);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
+    // J07a: the lens finish (SALTLINE-CODE-NOTE 2.3, 2.10): an anamorphic streak off the bright spots, and the
+    // sun's flare (glare, ghosts along the sun's axis). In high range, before the grade.
+    glow = new ShaderPass({
+      uniforms: {
+        tDiffuse: { value: null },
+        uRes: { value: new THREE.Vector2(pw, ph) },
+        uSun: { value: new THREE.Vector2(0.5, 0.5) },
+        uSunVis: { value: 0 },
+        uStreak: { value: SALT.streak },
+        uThreshold: { value: SALT.streakThreshold },
+        uFlare: { value: SALT.flare },
+      },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uRes; uniform vec2 uSun; uniform float uSunVis; uniform float uStreak; uniform float uThreshold; uniform float uFlare; varying vec2 vUv;
+        void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+          vec3 st = vec3(0.0); float w = 0.0;
+          for (int i = -8; i <= 8; i++) { float k = exp(-abs(float(i)) * 0.26); st += max(texture2D(tDiffuse, vUv + vec2(float(i) * 2.4 / uRes.x, 0.0)).rgb - uThreshold, 0.0) * k; w += k; }
+          c += vec3(0.45, 0.62, 1.0) * (st / max(w, 1e-3)) * uStreak * 2.2;
+          vec2 d = vUv - uSun; float md = length(d * vec2(uRes.x / uRes.y, 1.0));
+          float glare = exp(-md * 7.0) * 0.55 + exp(-md * 24.0) * 0.9;
+          vec3 warm = vec3(1.0, 0.82, 0.6);
+          c += warm * glare * uFlare * uSunVis;
+          for (int i = 1; i <= 4; i++) { vec2 g = uSun + (vec2(0.5) - uSun) * (float(i) * 0.62 + 0.42); c += texture2D(tDiffuse, g).rgb * warm * uFlare * uSunVis * 0.035; }
+          gl_FragColor = vec4(c, 1.0); }`,
+    });
+    composer.addPass(glow);
     // 5.12.2: one chain on the high-range picture, in the part's order (the exposure pin times eye adaptation;
     // white balance, lift, gamma and gain, contrast and saturation from colour_grade; the tone map, ACES by the
     // Hill fit blended with AgX; then, for the display, the grade's tone curve, the split tone, the corners' light
@@ -383,13 +475,15 @@ export function resize(rebuild) {
         uFilter: { value: new THREE.Matrix3() },
         uFringe: { value: LOOK.fringe },
         uSplit: { value: new THREE.Vector3(1, 1, 1) },
+        uSplitHi: { value: new THREE.Vector3(...SPLIT_HI) },
+        uSplitHiK: { value: 0 },
         uSplitEdges: { value: new THREE.Vector2(LOOK.splitEdges[0], LOOK.splitEdges[1]) },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `#include <tonemapping_pars_fragment>
         uniform sampler2D tDiffuse; uniform float uExposure; uniform vec3 uWB; uniform vec3 uLift; uniform vec3 uInvGamma; uniform vec3 uGain; uniform float uContrast; uniform float uSat; uniform float uAgx; uniform float uAcesIn;
-        uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform mat3 uFilter; uniform float uFringe; uniform vec3 uSplit; uniform vec2 uSplitEdges; varying vec2 vUv;
+        uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform mat3 uFilter; uniform float uFringe; uniform vec3 uSplit; uniform vec3 uSplitHi; uniform float uSplitHiK; uniform vec2 uSplitEdges; varying vec2 vUv;
         const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
         float curve(float x){ float y = uCurveOut[4]; for (int i = 3; i >= 0; i--) { if (x <= uCurveIn[i + 1]) y = mix(uCurveOut[i], uCurveOut[i + 1], clamp((x - uCurveIn[i]) / (uCurveIn[i + 1] - uCurveIn[i]), 0.0, 1.0)); } return y; }
         vec3 enc(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0031308), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
@@ -403,6 +497,7 @@ export function resize(rebuild) {
           c = clamp(uFilter * c, 0.0, 1.0);                                                // AX-11: the colour-blind filter, when asked for
           c = enc(c); c = vec3(curve(c.r), curve(c.g), curve(c.b));                        // to the display; the tone curve
           c *= mix(uSplit, vec3(1.0), smoothstep(uSplitEdges.x, uSplitEdges.y, dot(c, LUMA)));    // the split tone: cool shadows by night
+          c *= mix(vec3(1.0), uSplitHi, smoothstep(uSplitEdges.x, 1.0, dot(c, LUMA)) * uSplitHiK);  // J07a: and warm highlights by day
           float vd = length(q * vec2(1.0, 1.12));
           c *= 1.0 - uCorner * smoothstep(mix(0.13, 0.34, uLight), mix(0.70, 1.04, uLight), vd);   // the light cue: dark corners
           gl_FragColor = vec4(c, 1.0); }`,
@@ -486,6 +581,7 @@ export function resize(rebuild) {
   composer.setPixelRatio(1);
   composer.setSize(pw, ph);
   finish.uniforms.uRes.value.set(pw, ph);
+  if (air) air.setSize(pw, ph);
   if (reflRT)
     reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
 }
@@ -512,15 +608,20 @@ function renderReflection() {
     return;
   }
   U.uReflOn.value = 1;
-  camera.getWorldDirection(v3);
-  reflCam.position.set(camera.position.x, -camera.position.y, camera.position.z);
+  // J07a: mirror the camera the scene is truly drawn through, so a fixed harness view still gets its own
+  // reflection (in normal play drawnCam is the game's camera). The game's camera lives in the scene's frame; a
+  // harness camera lives in the world's, one OLD away, so its place is worked in that frame first.
+  const use = drawnCam.position.lengthSq() > 0 ? drawnCam : camera;
+  const world = use === drawnCam ? { x: drawnCam.position.x, y: drawnCam.position.y, z: drawnCam.position.z } : { x: camera.position.x + scene.position.x, y: camera.position.y + scene.position.y, z: camera.position.z + scene.position.z };
+  use.getWorldDirection(v3);
+  reflCam.position.set(world.x - scene.position.x, -world.y - scene.position.y, world.z - scene.position.z);
   reflCam.up.set(0, -1, 0);
   reflCam.lookAt(
-    camera.position.x + v3.x * 10,
-    -(camera.position.y + v3.y * 10),
-    camera.position.z + v3.z * 10,
+    world.x + v3.x * 10 - scene.position.x,
+    -(world.y + v3.y * 10) - scene.position.y,
+    world.z + v3.z * 10 - scene.position.z,
   );
-  reflCam.fov = camera.fov;
+  reflCam.fov = use.fov;
   reflCam.updateProjectionMatrix();
   reflCam.updateMatrixWorld();
   U.uReflMat.value
@@ -596,25 +697,23 @@ export function frame(dt, t, cost) {
   top.multiplyScalar(1 - 0.25 * w.rain * (1 - n));
   sky.material.uniforms.uGlow.value = n * 0.16;
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
+  sky.material.uniforms.uTime.value = t;
+  sky.material.uniforms.uSunDir.value.copy(sunDir);
+  // J07a: the sun is hazed by the day's cloud and rain, and is not drawn indoors
+  const sunVis = ins ? 0 : clamp((1 - 0.45 * w.rain) * (1 - 0.55 * w.mist), 0, 1);
+  sky.material.uniforms.uSunVis.value = sunVis;
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
-  scene.fog.density = ins ? 0 : 0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015;
+  scene.fog.density = ins ? 0 : 0.0022 + w.mist * 0.004 + w.rain * 0.0016 + n * 0.0015;
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
-  sun.color
-    .copy(C.sunD)
-    .lerp(C.sunN, n)
-    .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
-  const sa = ((h - 6) / 12) * Math.PI;
-  sun.position.set(
-    camera.position.x - Math.cos(sa) * 80,
-    40 + Math.max(0, Math.sin(sa)) * 70,
-    camera.position.z + 50,
-  );
+  // J07a: one low sun, warm, fixed in the world (SALTLINE-CODE-NOTE 2.1); it follows the camera as a direction only
+  sun.color.copy(new THREE.Color(SALT.sunRGB[0], SALT.sunRGB[1], SALT.sunRGB[2])).lerp(C.sunN, n).lerp(C.sunK, dusk * 0.5);
+  sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(SALT.sunIntensity, 0.22, n) * (1 - 0.25 * w.rain);
+  sun.position.copy(camera.position).addScaledVector(sunDir, 200);
   sun.target.position.copy(camera.position);
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n);
+  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(2.4, 0.62, n);
   if (ins) {
     hemi.color.set(0xd8cdb8);
     hemi.groundColor.set(0x4a4038);
@@ -628,9 +727,10 @@ export function frame(dt, t, cost) {
   water.visible = !ins;
   // rain
   rain.visible = !ins && w.rain > 0.03;
-  rain.material.uniforms.uCam.value.copy(camera.position);
+  rain.material.uniforms.uCam.value.copy(drawnCam.position.lengthSq() > 0 ? drawnCam.position : camera.position);
   rain.material.uniforms.uAmt.value = w.rain;
   rain.material.uniforms.uDay.value = 1 - n * 0.85;
+  rain.material.uniforms.uSunVis.value = sunVis;
   // lamps strike pink, then burn orange
   for (const hh of town.halos) {
     let on = s.on * (hh.l.ferry && !s.ferry ? 0 : 1);
@@ -708,8 +808,29 @@ export function frame(dt, t, cost) {
   if (bloom) {
     bloom.strength = L.bloomMix;
     bloom.halation = LOOK.halation;
+    bloom.dirt = SALT.lensDirt;
   }
   gu.uSplit.value.set(lerp(1, sp[0], L.splitShadow), lerp(1, sp[1], L.splitShadow), lerp(1, sp[2], L.splitShadow));
+  gu.uSplitHiK.value = L.splitHi;
+  // J07a: the air's own uniforms, read from the camera the scene was drawn through
+  if (air) {
+    const au = air.qMarch.material.uniforms;
+    drawnCam.updateMatrixWorld();
+    au.uProjInv.value.copy(drawnCam.projectionMatrixInverse);
+    au.uCamWorld.value.copy(drawnCam.matrixWorld);
+    au.uCamPos.value.setFromMatrixPosition(drawnCam.matrixWorld);
+    au.uSunDir.value.copy(sunDir);
+    au.uSunCol.value.set(SALT.sunRGB[0], SALT.sunRGB[1], SALT.sunRGB[2]);
+    au.uAmbCol.value.copy(hor).multiplyScalar(0.2);
+    au.uDensity.value = ins ? 0 : SALT.air.density * (1 + w.mist * 2.2 + w.rain * 0.8);
+    au.uSunVis.value = sunVis;
+  }
+  if (glow) {
+    v3.copy(sunDir).multiplyScalar(500).add(drawnCam.position);
+    v3.project(drawnCam);
+    glow.uniforms.uSun.value.set(v3.x * 0.5 + 0.5, v3.y * 0.5 + 0.5);
+    glow.uniforms.uSunVis.value = sunVis * (v3.z < 1 ? 1 : 0);
+  }
   const g = L.grade,
     wb = whiteBalance(g.white_balance_K);
   gu.uExposure.value = L.exposure;

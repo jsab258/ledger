@@ -7587,13 +7587,13 @@
   "shared_between": "browser prototype and Unreal (5.4.3): same numbers; operations in the order above",
   "by_state": {
    "day": {
-    "white_balance_K": 7000,
-    "contrast": 1.06,
-    "saturation": 0.8,
+    "white_balance_K": 6800,
+    "contrast": 1.14,
+    "saturation": 0.72,
     "lift_rgb": [
-     -0.004,
-     0.0,
-     0.008
+     0.002,
+     0.006,
+     0.012
     ],
     "gamma_rgb": [
      1.0,
@@ -7601,13 +7601,13 @@
      1.02
     ],
     "gain_rgb": [
-     0.99,
+     1.0,
      1.0,
      1.01
     ],
-    "grain": 0.18,
-    "vignette": 0.3,
-    "bloom": 0.25,
+    "grain": 0.2,
+    "vignette": 0.32,
+    "bloom": 0.3,
     "chosen": true
    },
    "dusk": {

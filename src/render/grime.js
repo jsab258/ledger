@@ -11,7 +11,7 @@
 // roughness = base + chalk x 0.26 + dirt x 0.3. All of it is drawn in world space and fades before a pixel is wider
 // than its detail, so it cannot shimmer far off.
 // Presentation only. surfacesWithout() is the part's S line: the pieces with no bake or no macro row.
-import { THREE } from './core.js';
+import { THREE, U, WET_F, GROUND_PARS, GROUND_APPLY } from './core.js';
 import { lookNum, lookMacro, lookPaint } from './look.js';
 
 const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
@@ -56,7 +56,7 @@ const MAIN_V = `{ vec4 gp_ = vec4(transformed, 1.0);
 #endif
   vGp = (modelMatrix * gp_).xyz;
   vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, normalize(mat3(modelMatrix) * normal).y); }`;
-const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; varying vec3 vGp; varying vec4 vGr;
+const PARS_F = `uniform sampler2D tNoise; uniform float uWet; uniform float uInside; uniform vec3 uOld; uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; varying vec3 vGp; varying vec4 vGr;
 float gHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float gNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(gHash(i), gHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 0.0)), gHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
@@ -106,7 +106,9 @@ export function grimed(mat, name = 'default') {
     pr = lookPaint(name);
   mat.userData.macro = row;
   if (pr) mat.userData.paint = pr;
+  const ground = !!mat.userData.ground;
   mat.onBeforeCompile = (sh) => {
+    if (ground) for (const k in U) sh.uniforms[k] = U[k]; // J07a: the wet-ground reflection's own uniforms
     sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
     sh.uniforms.uFoot = { value: new THREE.Vector3(...FOOT_RGB.map((v) => (1 - v) / DEFAULT_GRIME)) };
     sh.uniforms.uGrimeK = { value: new THREE.Vector4(FOOT_M, UP_GAIN, PIECE_TINT, FILM) };
@@ -122,11 +124,18 @@ export function grimed(mat, name = 'default') {
     }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>\n' + MAIN_V);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + PARS_F + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : ''))
+      .replace('#include <common>', '#include <common>\n' + PARS_F + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : '') + (ground ? '\n' + GROUND_PARS.replaceAll('vWp', 'vGp') : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + MAIN_F + (pr ? '\n' + PAINT_F : '') + '\n' + FOOT_F)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ROUGH_F + (pr ? '\n' + PAINT_ROUGH_F : ''));
+    // J07a: the map town's ground takes the Saltline wet patch and the planar mirror, as the prototype's ground does
+    if (ground) {
+      const reflect = GROUND_APPLY.replaceAll('vWp', 'vGp').replace('PUDDLE', '1.0').replace(/outgoingLight \+= lampLight\([^;]+\)[^;]*;/, '');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + WET_F(false).replaceAll('vWp', 'vGp'))
+        .replace('#include <opaque_fragment>', reflect + '\n#include <opaque_fragment>');
+    }
   };
-  mat.customProgramCacheKey = () => 'grime' + row.join(',') + (pr ? 'paint' + pr.join(',') : '');
+  mat.customProgramCacheKey = () => 'grime' + row.join(',') + (pr ? 'paint' + pr.join(',') : '') + (ground ? 'G' : '');
   return mat;
 }
 // 5.12.5's S line: every building piece or prop under a root that has no vertex grime or whose material has no macro

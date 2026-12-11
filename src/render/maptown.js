@@ -310,9 +310,10 @@ export function buildMapTown(scene, offset, renderer) {
   // 5.12.5: every surface material carries its macro row and draws the grime its pieces are baked with
   const L = (o) => grimed(new THREE.MeshLambertMaterial(o));
   const ground = (t, row, normal) => {
-    const m = grimed(new THREE.MeshLambertMaterial({ map: t, normalMap: normal || null, side: THREE.DoubleSide }), row);
+    const raw = new THREE.MeshLambertMaterial({ map: t, normalMap: normal || null, side: THREE.DoubleSide });
+    raw.userData.ground = true; // J07a: known to grimed before it patches, so the ground gets the wet mirror
+    const m = grimed(raw, row);
     if (normal) m.normalScale.set(RELIEF[1], RELIEF[1]);
-    m.userData.ground = true;
     return m;
   };
   // plain(): one plain colour. paint(): the same with the shared paint layer of its material row (5.12.5): 'paint' for

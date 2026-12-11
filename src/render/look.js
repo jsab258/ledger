@@ -90,6 +90,35 @@ export const LOOK = {
   },
   rendererToneMapping: null, // the renderer's own word on its tone mapping, set by effects.js when it is made
 };
+// J07a: the Saltline look's own numbers (data/look.json, the rows named look.salt_*). One sun low and in frame,
+// air that scatters it, a wet patch on every material, and the lens finish (dirt, anamorphic streak, flare).
+export const SALT = {
+  sunElevationDeg: lookNum('look.salt_sun_elevation_deg'),
+  sunRGB: lookNum('look.salt_sun_rgb'),
+  sunIntensity: lookNum('look.salt_sun_intensity'),
+  air: {
+    steps: Math.round(lookNum('look.salt_air_steps')),
+    density: lookNum('look.salt_air_density'),
+    farM: lookNum('look.salt_air_far_m'),
+    farHaze: lookNum('look.salt_far_haze'),
+  },
+  wet: {
+    darken: lookNum('look.salt_wet_darken'),
+    rough: lookNum('look.salt_wet_rough'),
+    wall: lookNum('look.salt_wet_wall'),
+    sat: lookNum('look.salt_wet_sat'),
+    splash: lookNum('look.salt_wet_splash'),
+  },
+  lensDirt: lookNum('look.salt_lens_dirt'),
+  streak: lookNum('look.salt_streak'),
+  streakThreshold: lookNum('look.salt_streak_threshold'),
+  flare: lookNum('look.salt_flare'),
+  splitDay: lookNum('look.salt_split_day'),
+  cloudCover: lookNum('look.salt_cloud_cover'),
+  wind: [lookNum('look.salt_sky_wind_x'), lookNum('look.salt_sky_wind_z')],
+};
+// The split tone's highlight side (the note's warm highlights); its shadow side is look.split_shadow_rgb.
+export const SPLIT_HI = [1.07, 1.0, 0.9];
 
 // A curve of light-weather.json elevation_keys at the sun's elevation: between keys in log space where the curve
 // says so, held at its end keys (its how_to_use).
@@ -205,8 +234,10 @@ export function lookNow() {
     grainAmount: (LOOK.grainDay * grade.grain) / GRADE.by_state.day.grain,
     // step 1: the day's mix is the note's; dusk and night keep the data's ratios to the day
     bloomMix: (LOOK.bloomDayMix * grade.bloom) / GRADE.by_state.day.bloom,
-    // step 5: the split tone's cool shadow side, off by day and at dusk, at its night share by night
-    splitShadow: LOOK.splitNight * grade.nightShare,
+    // step 5: the split tone's cool shadow side, off by day and at dusk, at its night share by night; J07a adds a
+    // day share, so the grey day carries two temperatures (cool shadows, warm highlights) as the Saltline note's 4
+    splitShadow: Math.max(grade.nightShare ? LOOK.splitNight * grade.nightShare : 0, state === 'day' ? SALT.splitDay : 0),
+    splitHi: state === 'day' ? SALT.splitDay : 0,
     grainFrame: Math.floor(A.steps * STEP_S * LOOK.grainFps),
     weather: { id: wk, saturation_mult: w.saturation_mult, contrast_mult: w.contrast_mult, lift_blue_add: w.lift_blue_add },
     toneMap: { agx: LOOK.agx, acesInputGain: LOOK.acesIn },

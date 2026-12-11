@@ -28,9 +28,10 @@ const TENT = `vec3 tent(sampler2D t, vec2 uv, vec2 p){
 const UP = `uniform sampler2D tLow; uniform sampler2D tHigh; uniform vec2 uTexel; uniform float uBlend; varying vec2 vUv;
   ${TENT}
   void main(){ gl_FragColor = vec4(mix(texture2D(tHigh, vUv).rgb, tent(tLow, vUv, uTexel), uBlend), 1.0); }`;
-const MIX = `uniform sampler2D tDiffuse; uniform sampler2D tLow; uniform vec2 uTexel; uniform vec3 uMix; varying vec2 vUv;
+const MIX = `uniform sampler2D tDiffuse; uniform sampler2D tLow; uniform vec2 uTexel; uniform vec3 uMix; uniform float uDirt; varying vec2 vUv;
   ${TENT}
-  void main(){ vec3 s = texture2D(tDiffuse, vUv).rgb; gl_FragColor = vec4(mix(s, tent(tLow, vUv, uTexel), uMix), 1.0); }`;
+  float dirt(vec2 uv){ vec2 p = uv * vec2(9.0, 5.0); float a = pow(max(0.0, sin(p.x * 2.1 + sin(p.y * 1.7))), 10.0); a += pow(max(0.0, sin(p.y * 3.3 + sin(p.x * 2.7))), 14.0); return clamp(a, 0.0, 1.0); }
+  void main(){ vec3 s = texture2D(tDiffuse, vUv).rgb; vec3 b = tent(tLow, vUv, uTexel); b *= 1.0 + uDirt * (dirt(vUv) * 2.2 - 0.6); gl_FragColor = vec4(mix(s, b, uMix), 1.0); }`;
 const quad = (frag, uniforms) => new FullScreenQuad(new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms, vertexShader: VERT, fragmentShader: frag }));
 
 // o: { levels, blend, clamp } from data/look.json; strength and halation are set every frame by the look.
@@ -40,6 +41,7 @@ export class BloomChain extends Pass {
     this.levels = o.levels;
     this.strength = 0;
     this.halation = 0;
+    this.dirt = 0;
     this.down = [];
     this.up = [];
     for (let i = 0; i < this.levels; i++) {
@@ -49,7 +51,7 @@ export class BloomChain extends Pass {
     }
     this.qDown = quad(DOWN, { tDiffuse: { value: null }, uTexel: { value: new THREE.Vector2() }, uClamp: { value: o.clamp }, uKaris: { value: 0 } });
     this.qUp = quad(UP, { tLow: { value: null }, tHigh: { value: null }, uTexel: { value: new THREE.Vector2() }, uBlend: { value: o.blend } });
-    this.qMix = quad(MIX, { tDiffuse: { value: null }, tLow: { value: null }, uTexel: { value: new THREE.Vector2() }, uMix: { value: new THREE.Vector3() } });
+    this.qMix = quad(MIX, { tDiffuse: { value: null }, tLow: { value: null }, uTexel: { value: new THREE.Vector2() }, uMix: { value: new THREE.Vector3() }, uDirt: { value: 0 } });
   }
   setSize(w, h) {
     this.w = w;
@@ -88,6 +90,7 @@ export class BloomChain extends Pass {
     m.tLow.value = low.texture;
     m.uTexel.value.set(1 / low.width, 1 / low.height);
     m.uMix.value.set(Math.min(1, this.strength * (1 + this.halation)), this.strength, this.strength);
+    m.uDirt.value = this.dirt;
     renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
     this.qMix.render(renderer);
     renderer.setRenderTarget(old);

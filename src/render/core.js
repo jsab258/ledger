@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { BOUNDS } from '../map.js';
 import { field, GW, GH, FERRY, bake } from '../light.js';
 import { num } from '../game/data.js';
+import { lookNum } from './look.js';
 
 export { THREE };
 // A4a (4.2.1, D19): the prototype's town is kept this far from the map's, which stands in map.json's own frame, until
@@ -33,7 +34,7 @@ export const U = {
   uNight: { value: 0 },
 };
 const LAMP_PARS = `
-uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
+uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld; uniform sampler2D tNoise; uniform float uWet;
 varying vec3 vWp;
 vec3 lampLight(vec3 wp){
   wp -= uOld;
@@ -45,9 +46,9 @@ vec3 lampLight(vec3 wp){
   float hf = 1.0 - smoothstep(4.0, 15.0, wp.y);
   return (uSodium * sod * 1.75 + uWhite * wh * 1.25) * hf * (1.0 - uInside);
 }`;
-const GROUND_PARS = `
-uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
-const GROUND_APPLY = `
+export const GROUND_PARS = `
+uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uRain; uniform float uTime; uniform float uReflOn;`;
+export const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
   float puddle = smoothstep(0.60 - uWet * 0.16, 0.69 - uWet * 0.14, pn) * (1.0 - uInside) * PUDDLE;
   float wet = clamp(uWet * 0.5 + puddle, 0.0, 1.0) * (1.0 - uInside);
@@ -61,12 +62,31 @@ const GROUND_APPLY = `
   vec3 rf = vec3(0.0);
   for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
   rf *= 0.1667 * uReflOn;
-  outgoingLight *= 1.0 - 0.38 * wet;
-  outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
+  outgoingLight *= 1.0 - 0.46 * wet;
+  outgoingLight += min(rf, vec3(48.0)) * fres * mix(0.32, 1.0, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
 }`;
 // Give a standard material the town's lamp light (and, for ground, the wet reflections).
+// J07a: and the Saltline wet patch (SALTLINE-CODE-NOTE 2.6): up-facing surfaces wet fully, vertical faces with
+// rain streaks, a splash band at the foot, albedo darker and more saturated, roughness down. One patch on every
+// lit material, driven by the weather's own wetness (U.uWet), so brick, paint, metal and cloth all read rained on.
+const SALT_WET = lookNum('look.salt_wet_darken'),
+  SALT_ROUGH = lookNum('look.salt_wet_rough'),
+  SALT_WALL = lookNum('look.salt_wet_wall'),
+  SALT_SAT = lookNum('look.salt_wet_sat'),
+  SALT_SPLASH = lookNum('look.salt_wet_splash');
+export const WET_F = (standard) => `{ float slUp = smoothstep(0.15, 0.85, normal.y);
+  float lowY = vWp.y - uOld.y;
+  float streakN = texture2D(tNoise, vec2((vWp.x + vWp.z) * 0.35, lowY * 0.11)).g;
+  float wetA = clamp(uWet, 0.0, 1.0) * (1.0 - uInside);
+  float slWetK = wetA * mix(${SALT_WALL.toFixed(3)} * (0.55 + 0.9 * streakN), 0.75 + 0.5 * streakN, slUp);
+  float slLow = smoothstep(0.5, 0.0, lowY) * (1.0 - slUp);
+  float slLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(vec3(slLum), diffuseColor.rgb, ${SALT_SAT.toFixed(3)}) * (1.0 - ${SALT_WET.toFixed(3)} * slWetK);
+  diffuseColor.rgb *= 1.0 - ${SALT_SPLASH.toFixed(3)} * slLow * wetA;
+  ${standard ? `roughnessFactor *= mix(1.0, ${SALT_ROUGH.toFixed(3)}, slWetK);` : ''} }`;
 export function lit(mat, opts = {}) {
+  const standard = !!(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial);
   mat.onBeforeCompile = (sh) => {
     for (const k in U) sh.uniforms[k] = U[k];
     sh.vertexShader = sh.vertexShader
@@ -77,6 +97,7 @@ export function lit(mat, opts = {}) {
       );
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : ''))
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + WET_F(standard))
       .replace(
         '#include <opaque_fragment>',
         'outgoingLight += diffuseColor.rgb * lampLight(vWp) * ' +
@@ -86,7 +107,7 @@ export function lit(mat, opts = {}) {
           '\n#include <opaque_fragment>',
       );
   };
-  mat.customProgramCacheKey = () => 'lit' + (opts.ground ? 'G' + (opts.puddle ?? 1) : '') + (opts.gain || 1);
+  mat.customProgramCacheKey = () => 'lit' + (opts.ground ? 'G' + (opts.puddle ?? 1) : '') + (opts.gain || 1) + (standard ? 'S' : 'L');
   return mat;
 }
 export function lampMapTexture() {

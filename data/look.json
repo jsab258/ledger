@@ -32,6 +32,130 @@
    "src": "5.12.2 step 1 (note value: the day's energy-conserving mix; dusk and night keep the ratios of light-weather.json colour_grade.bloom_halation.bloom_by_state, 0.091 and 0.117)"
   },
   {
+   "id": "look.salt_sun_elevation_deg",
+   "value": 11,
+   "unit": "deg",
+   "src": "J07a exploration: SALTLINE-CODE-NOTE 2.1 (a sun about 13 degrees above the horizon), retuned for a grey October afternoon; the game's own sun direction, not its NOAA elevation"
+  },
+  {
+   "id": "look.salt_sun_rgb",
+   "value": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.1 (the sun's colour (1, .72, .42)); weakened by a grey day's cloud in effects.js"
+  },
+  {
+   "id": "look.salt_sun_intensity",
+   "value": 4.0,
+   "unit": "",
+   "src": "J07a exploration: SALTLINE-CODE-NOTE 2.1 (intensity 9 on its own HDR scale with the exposure key .12); 4 here after the first frames, so the grey day's pin (4.0) stays where his ruling put it and the sunlit faces do not clip"
+  },
+  {
+   "id": "look.salt_air_steps",
+   "value": 12,
+   "unit": "steps",
+   "src": "SALTLINE-CODE-NOTE 2.4 (a raymarched volumetric fog, 10 to 40 steps by preset); 12 at half size for the day"
+  },
+  {
+   "id": "look.salt_air_density",
+   "value": 0.012,
+   "unit": "1/m",
+   "src": "J07a exploration: SALTLINE-CODE-NOTE 2.4 (extinction .0034 a metre in its dawn haze); doubled for the drizzle of the grey day, on top of the weather's own mist"
+  },
+  {
+   "id": "look.salt_air_far_m",
+   "value": 170,
+   "unit": "m",
+   "src": "SALTLINE-CODE-NOTE 2.4 (raymarch to 170 m, an analytic far haze beyond)"
+  },
+  {
+   "id": "look.salt_far_haze",
+   "value": 0.42,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.4 (analytic far haze strength .42)"
+  },
+  {
+   "id": "look.salt_wet_darken",
+   "value": 0.42,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.6 (the wet patch's darkening .42; the paint row .05)"
+  },
+  {
+   "id": "look.salt_wet_rough",
+   "value": 0.38,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.6 (wet roughness multiplier .38)"
+  },
+  {
+   "id": "look.salt_wet_wall",
+   "value": 0.5,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.6 (wetness on vertical faces .5, with streaks)"
+  },
+  {
+   "id": "look.salt_wet_sat",
+   "value": 1.25,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.6 (wet albedo's saturation up by 1 + .25 x wet x darkening x 2)"
+  },
+  {
+   "id": "look.salt_wet_splash",
+   "value": 0.3,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.6 (a splash band in the bottom half metre of walls)"
+  },
+  {
+   "id": "look.salt_lens_dirt",
+   "value": 0.1,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.3 (lens dirt .1, 70 soft discs and smudges)"
+  },
+  {
+   "id": "look.salt_streak",
+   "value": 0.03,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.3 and 2.10 (an anamorphic streak .03, tinted (.45, .62, 1))"
+  },
+  {
+   "id": "look.salt_streak_threshold",
+   "value": 2.2,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.3 (streak threshold 2.2 / exposure)"
+  },
+  {
+   "id": "look.salt_flare",
+   "value": 0.16,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.3 and 2.10 (sun flare .16, scaled by the sun's visibility)"
+  },
+  {
+   "id": "look.salt_split_day",
+   "value": 0.35,
+   "unit": "",
+   "src": "J07a exploration: SALTLINE-LOOK-NOTE 4 (two temperatures); a share of the split tone by day, cool in the shadows and warm in the highlights, where the data's own split tone is the night's alone"
+  },
+  {
+   "id": "look.salt_cloud_cover",
+   "value": 0.55,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.9 (a broken cloud deck, coverage smoothstep(.31,.50,body)); held heavier for a grey day"
+  },
+  {
+   "id": "look.salt_sky_wind_x",
+   "value": -0.012,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.9 (cloud drift (-.012, .004) a second)"
+  },
+  {
+   "id": "look.salt_sky_wind_z",
+   "value": 0.004,
+   "unit": "",
+   "src": "SALTLINE-CODE-NOTE 2.9 (cloud drift (-.012, .004) a second)"
+  },
+  {
    "id": "look.split_shadow_rgb",
    "value": [
     0.8,
