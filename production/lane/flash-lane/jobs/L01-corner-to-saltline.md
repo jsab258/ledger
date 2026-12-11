@@ -14,3 +14,5 @@ Work worst first, in this order of payoff, a little of each every round rather t
 Each round, end with frames: build DIST, run node test/oracles/C5/run.mjs DIST --only O6,O8 and save as JPEG, about 1600 px wide, under 500 KB, into lane/frames/ (replacing the last set): o6-1990-01.jpg to o6-1990-05.jpg and street-to-shop-1990-03.jpg (Pillow converts them). In your hand-off, list what you changed for which critique point, and C5's test results.
 
 Done: after your eighth round, or earlier if the latest critique says the frames stand comfortably beside Saltline.
+
+Saltline's own source is at /home/claude/saltline/saltline.html if the session has saved it (about 6,200 lines; read the game's modules, not the bundled three.js): study how it builds its detail, materials, light and wet ground, and write LEDGER's own code from what you learn. Never paste Saltline's code into the game.

@@ -51,11 +51,12 @@
     "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
-   "max_slices": 8
+   "max_slices": 8,
+   "saltline_source": true
   },
   {
    "id": "L03",
-   "title": "A terrace kit made in Blender for Mickey's corner",
+   "title": "Mickey's corner built the Saltline way, detail made in code",
    "brief": "jobs/L03-blender-terrace-kit.md",
    "base": "origin/flash-lane/J05",
    "fetch": [
@@ -81,9 +82,7 @@
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
    "max_slices": 6,
-   "installs": [
-    "Blender's Python module (pip install --user bpy) or a Blender release from the Python package index"
-   ]
+   "saltline_source": true
   },
   {
    "id": "L02",
@@ -114,7 +113,8 @@
     "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
-   "max_slices": 8
+   "max_slices": 8,
+   "saltline_source": true
   },
   {
    "id": "J01",
