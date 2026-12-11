@@ -55,7 +55,11 @@ On 75b7450aa: my seed 1990 run above passes O1, O3, O4 and O5; O2's route run be
 ## Check 3, a second route
 
 On 75b7450aa: `node test/oracles/A6/run.mjs DIST --only O2 --seed 20261207 --route R`, the case the
-verifier's line says failed there: O2-ROUTE-PENDING.
+verifier's line says failed there: **my one run passes** (60 readings on each side, the same world record,
+Continue at step 44; the route R applied with mark 1499 and the replay complete). The verifier's line
+records the same case failing in three of three oracle-runner runs and one of eight other runs, so this is
+an intermittent divergence that one run can miss; I do not overturn its repeated failures, and I record my
+run as not reproducing them.
 
 ## Check 4, the targeted regression
 
@@ -69,7 +73,9 @@ Lints 0 on both heads (above). FAULTS 0 and page errors 0 in the seed 1990 run.
 
 1. On c1005b860: the step's capabilities are absent (the first-save notice, the Resume focus and one-press
    resume, the save's content, districts and seed fields), because the A6 slice is not in that tree.
-2. On 75b7450aa: the route check 3 result is in the check above; the seed 1990 oracles all pass.
+2. On 75b7450aa: nothing in my own runs fails (seed 1990 oracles pass, the O2 route R run passes), but
+the verifier's repeated O2 route failures and its check 7 finding stand; my verdict rests on its record and
+on the step's own statement that the slice does not finish it, not on a red of my own.
 
 ## Minutes
 
