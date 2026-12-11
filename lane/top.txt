@@ -1,0 +1,28 @@
+CATALOGUE.md
+CHARTER.md
+CLAUDE.md
+CLOTHES.md
+DECISIONS.md
+FINDINGS.md
+FOR-JAFAR.md
+NOTEBOOK.md
+NOW.md
+PLAN.md
+RECIPE.md
+REUSE.md
+RULINGS-ENFORCED.md
+RULINGS.md
+RUN THE STRANGER TEST.bat
+THIRD-PARTY.md
+TOWN.md
+UPDATE FROM CLAUDE.bat
+build
+build.mjs
+canon.md
+data
+lane
+package-lock.json
+package.json
+production
+src
+test
