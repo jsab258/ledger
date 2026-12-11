@@ -1,13 +1,14 @@
 # Faults in tools/lane/build/verify_mech.py, from the J02 replay
 
-Replay on 11 December 2026. The script was not changed. Each fault below was seen in a
-run on a finished step, with the command that shows it.
+Replay on 11 December 2026, slices 1 and 2. The script was not changed. Each fault below was
+seen in a run on a finished step, with the command that shows it. The script under test is
+commit afc82cab3.
 
 ## 1. Check 1 treats the heartbeat's own state commit as a builder breach
 
-What happened. On A6 attempt 1 the copy was taken at the step branch's head as the brief
-gives it, c1005b86, with the stage-1-build head at that moment as base, 161c7569. Check 1
-failed at once:
+What happened. On A6 attempt 1 the copy was taken at the step branch's head as the brief gives
+it, c1005b86, with the stage-1-build head at that moment as base, 161c7569. Check 1 failed at
+once (repeated in slice 2, verbatim):
 
     GUARDED build/STATE.json: outside the builder's own paths
     GUARDED build/flash/hb-20261209-1842-build.json: outside the builder's own paths
@@ -56,7 +57,9 @@ Proposed fix. Read the detail text for the known judge-owed phrasings ("judge ow
 verdicts record", "no record at") and report that oracle as `flagged` with its detail,
 never as `fail`, listing it separately in check 2's line ("judged: O6, O8"). Better still,
 accept `--judged C5:O6,O8` from the verifier, with the record's path, and keep the check
-half a pass and half the verifier's. Selftest case: a runner that reports
+half a pass and half the verifier's. The script inherits the shell's environment, so
+exporting C5_VERDICTS and C5_AX11_VERDICTS before the run also lets the oracles judge
+themselves; the note should say so either way. Selftest case: a runner that reports
 "judge owed" is flagged, not failed; the same runner with a pass record is a pass.
 
 ## 3. Check 3 is `n/a` where an oracle applies the route itself
@@ -64,7 +67,8 @@ half a pass and half the verifier's. Selftest case: a runner that reports
 What happened. C5's run.mjs takes no `--route` (its header names only `--only`), so the
 script marked check 3 `n/a`. The route is still real: C5-O3 and C5-O4 call `routedDoor`
 and harness/perturb.mjs themselves (the amendment 874a69e31), and the real verifier counted
-"check 3 pass". The script did not see it.
+"check 3 pass" (route H refused by the harness before New game, route P passing O3 and O4
+on both seeds). The script did not see it.
 
 Proposed fix. Let a step declare the hook without changing its runner: read a marker line
 in the oracle folder's README or runner header (for example "route: internal") and, when
@@ -95,7 +99,7 @@ passes but writes applied routes in `records` is a pass.
 
 ## 5. Check 6's cover check looks for production/ inside the trusted tools folder
 
-What happened. On the A6 replay, check 6 failed:
+What happened. On the A6 replay, check 6 failed (repeated in slice 2 on the literal commit):
 
     cover check: FileNotFoundError: [Errno 2] No such file or directory:
     '/home/claude/trusted/production/lane/build-plan/STAGE-1-PROMPT.md'
@@ -105,19 +109,69 @@ the script runs the copy at /home/claude/trusted/tools/lane/build/cover_check.py
 folder has harness/ and tools/ but no production/. The selftest stubs cover_check.py, so
 the real path was never exercised (the note's shortfall 1 says as much). If the build
 machine's trusted copy is the whole repository this passes; if it is the tools and harness
-only, as here, every run fails check 6.
+only, as here, every run fails check 6. The real verifier's cover check passed with 0
+failures on all four steps, so this red is the script's own path, never the step's.
 
 Proposed fix. Give cover_check.py a `--repo` (or `--build-plan`) argument and pass the
 copy's production/lane/build-plan to it, as the script already passes the copy's
 COVERAGE-1.csv; the prompt and blueprint are read-only data, not code. Add a selftest case
 that runs the real cover_check.py, not a stub.
 
-## 6. A note, not a fault: which "branch head" the guard wants
+## 6. Check 7's "no touched file naming them" filter is not a code-home test
 
-The brief gave the step branch's head "when the Opus verifier started" as c1005b86. That
-commit is the *state-only* line the verifier merged; the copy it checked was c63ef37e6,
-the merge of the builder's line with it. Run at c1005b86 with base 161c7569, the guard
-range includes the heartbeat commit (fault 1). Run at the copy the verifier actually
-checked, c63ef37e6 with base c1005b86, the range is the builder's own work and check 1 is
-clean. The script's help could say plainly that COPY must be the verifier's own worktree
-after the up-to-date merge, and that BASE is the stage-1-build head that merge brought in.
+What happened. On A6 attempt 1, check 7 flagged 5 of the step's 12 rows (7.8, AX-09, D35,
+TP-04, TP-06.5). The real verifier's check 7 failed on six: AX-07, AX-09, AX-04, D35, 6.4
+and 7.8. The script misses AX-07, AX-04 and 6.4 because each id appears somewhere in a
+changed file (all three in data/tune.json, 6.4 also in a src/main.js line), and raises
+TP-04 and TP-06.5 because their ids appear nowhere although the verifier homed both by
+reading. The filter is `not code_home and not any(touched file naming the id)`. At
+verification time every row of the step has an empty `code_home` (the column is filled
+when the step goes green), so the name test is the only reducer, and incidental mentions
+count as homes.
+
+Proposed fix. Either flag every row whose `code_home` is empty (12 on A6, 7 on C5) for
+reading, which is the honest reading of check 7's bullet ("the step's rows with no code
+home"), or make the builder fill `code_home` for the rows it built and fail the empty ones.
+Do not treat a name mentioned anywhere in a changed file as a home; at most, use it to
+separate "named but unread" from "not named", and still list both. Selftest case: a row
+whose id appears in a data file but whose code_home is empty is flagged.
+
+## 7. Check 3 runs the second route once, so a flaky route fault can pass
+
+What happened. A6's real check 3 failure is flaky by nature: O2 under route R on seed
+20261207 differed after Continue in three of three oracle-runner runs, then passed in the
+fourth and in eight single-seed or copied runs. Slice 1's replay of check 3 caught an O2
+failure, but on seed 1990 under route P, not the real seed and route; a direct
+`--route R --seed 20261207 --only O2` run failed at character 1,053. Check 3 as written
+runs the whole runner once with `--route pick`; when every oracle passes it returns pass
+or flagged on the record, never "run it again". A single green route run is therefore not
+evidence the route is sound, and on a different run it can miss exactly the fault Opus
+failed the step for.
+
+Proposed fix. Run the route twice, as check 2 runs the oracles twice, and compare the
+verdicts; if any oracle fails in either run, re-run that oracle alone with `--only` and
+`--seed` (where the runner takes them) `--reruns` times and report "k of n", as check 2
+does. Never read a single green route run as a pass when the same runner's earlier runs
+have failed; flag "one route run only, no repeat" at minimum. Selftest case: a runner
+whose O2 fails one run in three under the route ends flagged "failed 1 of 3", never pass.
+
+## 8. A note, not a safety fault: check 2 flags readings no verdict reads
+
+A4's check 2 flagged O4's "solids count" and O2's end distance between runs, and A5's
+flagged the ambient sound count; the real verifiers saw the same differences and judged
+them readings of the driver's polls, not of the verdicts. This is the note's shortfall 5
+and the script is right to flag, but it means every green step comes out at best
+"flagged", so the verifier still reads each one. For Monday's saving, consider letting a
+runner mark reading-only detail (a `reading: true` key, or a per-step `--reads` pattern
+list) and leaving those out of the difference test while still comparing pass values.
+
+## 9. A note, not a fault of the logic: whether run_base.mjs speaks to the stage 1 build
+
+harness/monitors/run_base.mjs was written for the base build (it waits for the story phase
+to read "play", steps 0.05 s a tick where stage 1 steps 1/60 s, and loads Playwright
+relative to the harness folder). On this box Playwright resolves through the container's
+NODE_PATH, so loading is not the problem; whether the monitor speaks to stage 1 is the
+note's shortfall 2, and the four replays' check 5 lines are the measurement. If it does not
+run, the script flags "monitors on the branch did not run" on every step, while the real
+verifiers ran the monitors from the step's own driver and passed. That flag is a cost, not
+a wrong verdict; fix or drop it before the saving can be counted.

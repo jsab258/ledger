@@ -1,6 +1,6 @@
 {
  "id": "J02",
- "slices": 1,
+ "slices": 2,
  "status": "continue",
  "runs": [
   {
@@ -20,6 +20,6 @@
    "note": ""
   }
  ],
- "minutes": 30.6,
- "dollars": 0.2899
+ "minutes": 77.4,
+ "dollars": 0.3857
 }
