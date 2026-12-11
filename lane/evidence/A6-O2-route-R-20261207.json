@@ -1,0 +1,120 @@
+{
+ "verdicts": [
+  {
+   "oracle": "A6-O2",
+   "pass": false,
+   "source": "A6 Finish \"S01's core saved mid-way, quit and Continued gives the same next ten minutes as an unbroken run\"; 8.11.3 (\"the same next 10 minutes\"); R18; AX-07 (quitting saves)",
+   "detail": [
+    {
+     "seed": 20261207,
+     "pass": false
+    }
+   ]
+  }
+ ],
+ "records": [
+  {
+   "seed": 20261207,
+   "unbroken": {
+    "seed": 20261207,
+    "broken": false,
+    "launched": true,
+    "route": "R",
+    "applied": {
+     "route": "R",
+     "mark": 1499,
+     "replay": 600,
+     "ticked": 8960,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "R",
+       "at": 1499,
+       "did": "save",
+       "name": "perturb-R"
+      },
+      {
+       "route": "R",
+       "at": 2099,
+       "did": "restore",
+       "name": "perturb-R",
+       "back_to": 1499
+      }
+     ]
+    },
+    "walked": true,
+    "record": 245783,
+    "readings": 60,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "continued": {
+    "seed": 20261207,
+    "broken": true,
+    "launched": true,
+    "route": "R",
+    "applied": {
+     "route": "R",
+     "mark": 1499,
+     "replay": 600,
+     "ticked": 8950,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "R",
+       "at": 1499,
+       "did": "save",
+       "name": "perturb-R"
+      },
+      {
+       "route": "R",
+       "at": 2099,
+       "did": "restore",
+       "name": "perturb-R",
+       "back_to": 1499
+      }
+     ]
+    },
+    "walked": true,
+    "quit": {
+     "ok": true,
+     "seen": [
+      "RESUME",
+      "THE LEDGER [L]",
+      "SAVE",
+      "SETTINGS",
+      "HOW THE TOWN WATCHES, AND THE KEYS",
+      "REPORT THE LAST LINE HEARD",
+      "CREDITS",
+      "SAVE AND QUIT TO THE TITLE"
+     ]
+    },
+    "title": true,
+    "kept": [
+     "ledger.save.v5"
+    ],
+    "pageErrorsFirstPage": 0,
+    "reopened": true,
+    "cont": {
+     "ok": true,
+     "seen": [
+      "",
+      "CONTINUE: MONDAY"
+     ]
+    },
+    "toControl": 44,
+    "record": 245788,
+    "readings": 60,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null,
+    "firstDifferenceAt": 1053
+   }
+  }
+ ]
+}

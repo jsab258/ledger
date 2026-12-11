@@ -1,0 +1,52 @@
+{
+ "step": "A6",
+ "copy_head": "c63ef37e6d8f21db3e94bf1e3298ca0785d29782",
+ "base": "c1005b860b5444e8f32caabf15477ae5bfeea32e",
+ "branch": "c63ef37e6d8f21db3e94bf1e3298ca0785d29782",
+ "tree": "0e597c7e589d297c61c4b210d70084180df8739c",
+ "checks": {
+  "start": {
+   "status": "pass",
+   "detail": "the ready-made start matches; the copy is j02-case-branch/A6 merged with c1005b86, clean"
+  },
+  "build": {
+   "status": "pass",
+   "detail": "built from the copy: build 308ba44864b4",
+   "build": "308ba44864b4"
+  },
+  "c1": {
+   "status": "pass",
+   "detail": "read-only guard clean (c1005b86..j02-case-branch/A6); commit guard clean; hand-off faults empty; history kept (red commit and last checkpoint in j02-case-branch/A6)",
+   "merge_base": "c1005b860b5444e8f32caabf15477ae5bfeea32e"
+  },
+  "c2": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c3": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c4": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c5": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c6": {
+   "status": "fail",
+   "detail": "cover check: FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/trusted/production/lane/build-plan/STAGE-1-PROMPT.md'; 2 new decision lines to accept or overturn (B-088, B-089); data: 9 added lines, none naming triggers, overrides, goals, holders, deeds, doors or spawns"
+  },
+  "c7": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  }
+ },
+ "builds": {
+  "branch": "308ba44864b4"
+ },
+ "verdict": "fail",
+ "minutes": 0.0
+}

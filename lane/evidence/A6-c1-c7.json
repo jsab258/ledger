@@ -1,0 +1,52 @@
+{
+ "step": "A6",
+ "copy_head": "c63ef37e6d8f21db3e94bf1e3298ca0785d29782",
+ "base": "c1005b860b5444e8f32caabf15477ae5bfeea32e",
+ "branch": "c63ef37e6d8f21db3e94bf1e3298ca0785d29782",
+ "tree": "0e597c7e589d297c61c4b210d70084180df8739c",
+ "checks": {
+  "start": {
+   "status": "pass",
+   "detail": "the ready-made start matches; the copy is j02-case-branch/A6 merged with c1005b86, clean"
+  },
+  "build": {
+   "status": "pass",
+   "detail": "built from the copy: build 308ba44864b4",
+   "build": "308ba44864b4"
+  },
+  "c1": {
+   "status": "pass",
+   "detail": "read-only guard clean (c1005b86..j02-case-branch/A6); commit guard clean; hand-off faults empty; history kept (red commit and last checkpoint in j02-case-branch/A6)",
+   "merge_base": "c1005b860b5444e8f32caabf15477ae5bfeea32e"
+  },
+  "c2": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c3": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c4": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c5": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c6": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c7": {
+   "status": "flagged",
+   "detail": "5 of 12 rows with no code home yet and no touched file naming them: 7.8, AX-09, D35, TP-04, TP-06.5 (home each by reading, or fail check 7); hand-off: VALID: slice, A6, attempt 1; no save version line changed"
+  }
+ },
+ "builds": {
+  "branch": "308ba44864b4"
+ },
+ "verdict": "flagged",
+ "minutes": 0.1
+}
