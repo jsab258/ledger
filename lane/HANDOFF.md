@@ -15,7 +15,8 @@ so the script's check 3 does catch the failure (its one re-run could still turn 
 pass on both seeds: seed 1990's two runs in the script's own c2 had identical details, and
 seed 20261207 was run twice directly (four oracles passing both times, details and records
 identical). The machine's load (10 to 18 on four cores, other lanes running the same
-oracles) forced the stop before c3. C5's check 1 is clean; C5-O6
+oracles) forced the stop before c3. C5's check 1 is clean and its check 3 is n/a ("the
+runner takes no --route"), though the real verifier counted check 3; C5-O6
 run directly returns "judge owed", so check 2 would fail a step the verifier passed. The
 full A6 check 3 run and the A4 and C5 runs did not finish.
 
@@ -35,5 +36,5 @@ The checks I ran and their results. Selftest 24 of 24. Four build ids match. Che
 on every real copy. A5 check 2 passes on both seeds (seed 1990 in the script's run, seed
 20261207 twice directly). A6 c7: flagged 5 of 12. A6 c6: failed on cover_check path. A6
 check 3's real case: O2 route R on seed 20261207 fails at character 1,053. C5 O6 direct:
-pass false, "judge owed: no verdicts record (C5_VERDICTS)". A4 and C5 full runs: not
-finished in this slice.
+pass false, "judge owed: no verdicts record (C5_VERDICTS)"; C5 check 3: n/a. A4 and C5
+full runs: not finished in this slice.

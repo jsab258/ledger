@@ -12,6 +12,7 @@ All are verify_mech.py verdict files, copied from /home/claude/j02-*.json on 11 
 | A6-c1-c7.json | The same copy, checks 1 and 7: c1 pass, c7 flagged 5 of 12 rows |
 | A6-O2-route-R-20261207.json | A6-O2 run alone under route R on seed 20261207: pass false, first difference at character 1,053 |
 | C5-verify.json | C5 replay stopped after check 1 (start, build 24b1aa03c480, c1 pass) |
+| C5-c1-c3.json | C5 on the real copy, checks 1 and 3: c1 pass, c3 n/a ("the runner takes no --route") |
 
 The C5-O6 direct result is quoted in lane/SCRIPT-FAULTS.md; its log is
 /home/claude/j02-C5-o6-direct.log outside the copy.

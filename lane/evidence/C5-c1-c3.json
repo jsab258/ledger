@@ -1,0 +1,52 @@
+{
+ "step": "C5",
+ "copy_head": "ab196f267955353b6b188f38465a906317e098f8",
+ "base": "70f936da0f715c1e18ebbfe5cf1fc28d89158435",
+ "branch": "5f501347bb25c976dc8879f40777701f8d4be4f0",
+ "tree": "de6df039f97fd06058ea448ccdbf9c93f83683ee",
+ "checks": {
+  "start": {
+   "status": "pass",
+   "detail": "the ready-made start matches; the copy is origin/stage-1-wip/C5 merged with 70f936da0, clean"
+  },
+  "build": {
+   "status": "pass",
+   "detail": "built from the copy: build 24b1aa03c480",
+   "build": "24b1aa03c480"
+  },
+  "c1": {
+   "status": "pass",
+   "detail": "read-only guard clean (0b1ca2c9..origin/stage-1-wip/C5); commit guard clean; hand-off faults empty; history kept (red commit and last checkpoint in origin/stage-1-wip/C5)",
+   "merge_base": "0b1ca2c9107d76aa78adc7ad7529717d00aba047"
+  },
+  "c2": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c3": {
+   "status": "n/a",
+   "detail": "the runner takes no --route: no second route (4.5: such steps run two seeds instead, c2)"
+  },
+  "c4": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c5": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c6": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c7": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  }
+ },
+ "builds": {
+  "branch": "24b1aa03c480"
+ },
+ "verdict": "flagged",
+ "minutes": 0.0
+}
