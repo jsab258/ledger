@@ -6,7 +6,7 @@ Where a row says "built at", it is COVERAGE-1.csv's built_in_step, which the pro
 
 ## The ten most likely to cost a session
 
-1. **C20, the wash figures.** S06 says "£10 plus 80% of the fares really driven"; 2.7.3's newer economy pass says 10% of the drivers' fares and 25% of Frank's own, and CONTRADICTIONS X-2 says 40% and 80% of Frank's own. Three figures, one story. Fix S06 before C20.
+1. **C20, the wash figures.** S06 says "£10 plus 80% of the fares really driven"; 2.7.3's newer economy pass says 10% of the drivers' fares and 25% of Frank's own, and CONTRADICTIONS X-2 says 40% of drivers' fares and 80% of Frank's own. Three figures, one story. Fix S06 before C20.
 2. **C16 and C20, the cut in the tin.** 3.5.1 and ONE-SHOT S05 still say "the cut comes back and goes in the tin"; 2.9.1's 4b strikes that line ("Act I's runs pay Frank nothing"), and the lane card S03 ends with "an empty envelope returned". S05's oracle will look for money the economy forbids, and N01's first count is built on the same money. This is a story and economy decision.
 3. **C22, every core verb by pad.** The Finish asks for all core verbs, but ring is built at C23, break, throw and helpup at C25, search at C27, and lock and force at C33. C22 cannot pass its own finish.
 4. **C24, hooks and source-guessing.** G05 says "Stage 2 (townspeople)" and R04 says "Changes stage(s): 2, 3", yet C24 builds both at stage 1 for N03's cunning route. Either the rules or the route must move.
