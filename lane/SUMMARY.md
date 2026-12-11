@@ -6,21 +6,21 @@ Questions: QUESTIONS-WHOLEGAME.csv rows 1 to 350 and NEW-KINDS-QUESTIONS.csv row
 
 | Verdict | Questions |
 |---|---|
-| general | 414 |
-| partly | 6 |
+| general | 413 |
+| partly | 7 |
 | out of scope | 8 |
 | special | 0 |
 | none | 0 |
 | unclear | 0 |
 | **all** | **428** |
 
-By file: the whole-game set is 346 general and 4 partly; the new-kinds set is 68 general, 8 out of scope and 2 partly.
+By file: the whole-game set is 345 general and 5 partly; the new-kinds set is 68 general, 8 out of scope and 2 partly.
 
-Almost every question now falls under a law or one of the thirty-two general rules, with their 1 December follow-ups. The whole-game pass wrote its 234 shortfalls under these rules as content to design; that design has since landed, and the old partly and missing verdicts are mostly answered by it now. What remains is six questions whose missing piece is a general mechanism, not a prop or a line.
+Almost every question now falls under a law or one of the thirty-two general rules, with their 1 December follow-ups. The whole-game pass wrote its 234 shortfalls under these rules as content to design; that design has since landed, and the old partly and missing verdicts are mostly answered by it now. What remains is seven questions whose missing piece is a general mechanism, not a prop or a line.
 
 ## Missing general mechanisms, grouped
 
-Six questions, six mechanisms, so the largest group is two. Largest first by how central the gap is to the rules it touches.
+Seven questions, seven mechanisms, so the largest group is two. Largest first by how central the gap is to the rules it touches.
 
 1. **People's own agency beyond Frank (2).** (a) No rule lets a crewman restrain or talk down a head who is mid-violence; a man can refuse an order, leave the rank or hold a cause, but not step between Frank and the man he is beating (WG-BR23). (b) No rule lets a person's own temper, nerve or manner change with what he has done; tempers are canon-fixed and only Frank is read and changed by his record (WG-LT12).
 
@@ -28,7 +28,9 @@ Six questions, six mechanisms, so the largest group is two. Largest first by how
 
 3. **Bodies and states the town does not model (2).** (a) The union has no body of named people, procedure and clock; only its members' own answers by G27 are written (K2-08). (b) A tide or flood has no town-wide state with stated effects, so its clash with a due has no written order (K3-02).
 
-Each mechanism would answer one question in this share. With a single example each, three example ids per group cannot be given; both ids of each group are named above.
+4. **Content density against the spine (1).** No rule sets how thick optional content should be against the heavy beats in each week; G28 paces the beats and the styles, and gives errands a share of Act II, but not side content's density (WG-PC18).
+
+Each mechanism would answer one question in this share. With a single example each, three example ids per group cannot be given; both ids of each two-question group are named above, and WG-PC18 stands alone.
 
 ## Out of scope, by the line that excludes it
 
