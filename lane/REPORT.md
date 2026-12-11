@@ -26,7 +26,7 @@ verifier's session line names.
 3. On A6 it would have missed Opus's check 3 finding: its one run of O2 under route R on seed 20261207 passed,
    while Opus saw the same case fail in three of three runs. A single Flash run cannot settle an intermittent
    failure.
-4. Its session time is far lower, about 9 to 17 minutes a case against Opus's 43 to 71, because of those gaps
+4. Its session time is far lower, about 9 to 17 minutes a case against Opus's 49 to 71, because of those gaps
    rather than faster work; and its browser reads went flaky on a loaded machine (A4-O4's unread samples,
    never finding the camera inside anything).
 5. So Flash can take the checking role where a step's verdict is decided by machine oracles, guards and
