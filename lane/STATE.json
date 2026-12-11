@@ -1,6 +1,6 @@
 {
  "id": "J09d",
- "slices": 1,
+ "slices": 2,
  "status": "continue",
  "runs": [
   {
@@ -20,6 +20,6 @@
    "note": ""
   }
  ],
- "minutes": 5.8,
- "dollars": 0.1025
+ "minutes": 8.8,
+ "dollars": 0.1683
 }
