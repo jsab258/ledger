@@ -71,9 +71,10 @@ are F1 to F5 in FINDINGS-DRAFT.md. Notes with the exact door answers are in lane
 
 43. Walked to Mickey's door, saved (`outside`), entered, walked to Sheila, opened the talk and shrank the window to 640 by 360: the panel's top (SHEILA DUNN and the first two lines) is above the window with no scroll. F3's second symptom, at a size below the game's offered ones.
 44. Restored the `outside` save from inside the talk: Frank was back on the street at Mickey's door (x 123.04, y 9.47), the talk gone, control normal; the street and the "Go into Mickey's" prompt were drawn. Fine.
+45. Pushed Frank into the walls around Mickey's door from four standing places in eight directions each (32 pushes of 250 steps), testing his place against every building plot in data/map.json at a 0.2 m inset: no push put him inside a building, and the mon said street each time. Fine.
 
 ## I. What was not reached
 
-- Every wall and corner of Quay Street beyond the landing's edges and the office wall: the walk driver's route covers The Quay and Quay Street; the corners were not swept one by one.
+- Every wall and corner of Quay Street beyond the landing's edges, the office wall and the 32 pushes around Mickey's door: the corners of the rest of the street and the yard were not swept one by one.
 - A save made in the street restored from inside Mickey's office: the office wall blocked the 700-step walk away, so this was not achieved.
 - The other written first-hour scenes (Kevin's, the walk-round): not staged on the map yet (PROGRESS).

@@ -1,6 +1,6 @@
 status: done
 What I did: played the built opening (build 24b1aa03c480) off-script on the stepped clock with two seeds, 1990
-and 20261207, through Playwright drivers I wrote in lane/drivers/ (lib.mjs, runA to runN). 44 things tried and
+and 20261207, through Playwright drivers I wrote in lane/drivers/ (lib.mjs, runA to runO). 45 things tried and
 listed in lane/TRIED.md: the title and keys mashed through the ferry, landing edges and walls walked into, two
 keys at once, idle for 1,800 and 20,000 steps, pause and Escape at every screen, resize to 640 by 360, a second
 page in front, pad and keys mixed, a save inside the talk and its load, the same save twice, quick presses at
@@ -18,11 +18,11 @@ inside Mickey's office put Frank back at the door; the office and landing walls 
 game's monitors or the door in any run.
 What is next: F2 is the clearest fix (the own-words label should fit or wrap); F1 is a layout fix to the title's
 foot; F3 would be a minimum window size or a narrower title and talk layout; F5 is a focus-and-scroll fix. If the
-job goes on, sweep Quay Street's corners one by one, which this slice did not, and check the first draw on the PC,
+job goes on, sweep the rest of Quay Street's corners one by one, which this slice did not, and check the first draw on the PC,
 where the renderer is fast.
-Files that matter: lane/TRIED.md (44 tries with results); lane/FINDINGS-DRAFT.md (F1 to F5, with F4 measured and
-set aside); lane/drivers/lib.mjs and runA to runN.mjs (the play and the exact door calls); lane/notes-runA to
-runN.json (the recorded answers); lane/frames/*.jpg (the pictures cited).
+Files that matter: lane/TRIED.md (45 tries with results); lane/FINDINGS-DRAFT.md (F1 to F5, with F4 measured and
+set aside); lane/drivers/lib.mjs and runA to runO.mjs (the play and the exact door calls); lane/notes-runA to
+runO.json (the recorded answers); lane/frames/*.jpg (the pictures cited).
 Checks I ran and their results: `node build.mjs --out dist` built build 24b1aa03c480 from the ready-made start
 (exit 0). Every run launched through harness/door-record.mjs with the harness reads and monitor collector; every
 run's `LEDGER.game.faults` was empty and no page error appeared, only the renderer's GL warning about ReadPixels

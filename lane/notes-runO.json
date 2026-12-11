@@ -1,0 +1,309 @@
+[
+ {
+  "id": "O1",
+  "what": "four standing places, eight pushes each",
+  "result": {
+   "places": [
+    {
+     "p": 0,
+     "start": {
+      "x": 122.97468731877561,
+      "y": 9.453526569622088,
+      "space": "street",
+      "dead": false,
+      "holds": []
+     }
+    },
+    {
+     "p": 1,
+     "start": {
+      "x": 114.44152268119414,
+      "y": 6.862797236702493,
+      "space": "street",
+      "dead": false,
+      "holds": []
+     }
+    },
+    {
+     "p": 2,
+     "start": {
+      "x": 110.93978348659542,
+      "y": -0.22568459379907765,
+      "space": "street",
+      "dead": false,
+      "holds": []
+     }
+    },
+    {
+     "p": 3,
+     "start": {
+      "x": 115.33642098653218,
+      "y": -1.5110036573426815,
+      "space": "street",
+      "dead": false,
+      "holds": []
+     }
+    }
+   ],
+   "rows": [
+    {
+     "p": 0,
+     "dir": "W",
+     "x": 124.8,
+     "y": 11.27,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 0,
+     "dir": "S",
+     "x": 118.82,
+     "y": 8.73,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 0,
+     "dir": "A",
+     "x": 115.21,
+     "y": 7.64,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 0,
+     "dir": "D",
+     "x": 119.46,
+     "y": 9.32,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 0,
+     "dir": "W+A",
+     "x": 115.59,
+     "y": 11.72,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 0,
+     "dir": "W+D",
+     "x": 118.27,
+     "y": 15.78,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 0,
+     "dir": "S+A",
+     "x": 116.16,
+     "y": 11.79,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 0,
+     "dir": "S+D",
+     "x": 120.34,
+     "y": 9.98,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "W",
+     "x": 119.68,
+     "y": 10.65,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "S",
+     "x": 114.99,
+     "y": 6.16,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "A",
+     "x": 111.25,
+     "y": 3.59,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "D",
+     "x": 114.59,
+     "y": 6.64,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "W+A",
+     "x": 110.12,
+     "y": 5.61,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "W+D",
+     "x": 110.6,
+     "y": 7.18,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "S+A",
+     "x": 110.04,
+     "y": 2.7,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 1,
+     "dir": "S+D",
+     "x": 114.59,
+     "y": 2.48,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "W",
+     "x": 105.48,
+     "y": -4.04,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "S",
+     "x": 111.23,
+     "y": -1.01,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "A",
+     "x": 115.54,
+     "y": 0.42,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "D",
+     "x": 111.48,
+     "y": -1.58,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "W+A",
+     "x": 115.52,
+     "y": -3.67,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "W+D",
+     "x": 113.8,
+     "y": -7.54,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "S+A",
+     "x": 115.59,
+     "y": -3.39,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 2,
+     "dir": "S+D",
+     "x": 111.28,
+     "y": -1.91,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "W",
+     "x": 121.28,
+     "y": -4.52,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "S",
+     "x": 115.16,
+     "y": -2.33,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "A",
+     "x": 111.19,
+     "y": -0.13,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "D",
+     "x": 115.41,
+     "y": -1.75,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "W+A",
+     "x": 114.21,
+     "y": 2.63,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "W+D",
+     "x": 118.47,
+     "y": 4.23,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "S+A",
+     "x": 114.2,
+     "y": 2.73,
+     "space": "street",
+     "inside": null
+    },
+    {
+     "p": 3,
+     "dir": "S+D",
+     "x": 116.04,
+     "y": -1.44,
+     "space": "street",
+     "inside": null
+    }
+   ],
+   "breaches": []
+  }
+ }
+]
