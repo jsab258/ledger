@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T19:59+01:00",
+ "updated": "2026-12-11T07:34+01:00",
  "stage": "Stage 1",
- "status": "Stage 1 build running. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
+ "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
  "parts": [
   {
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "C6, Wet streets and rain: a test is being ruled on (try 1 on Fable, 2 building sessions so far).",
+ "now": "C6, Wet streets and rain: paused (try 1 on Fable, 2 building sessions so far), held at the week's 85% allowance line, until Monday 13:00 or a raised line.",
  "next": "Then C7 Night and air, B1 The Labs menu and the walking lab, B2 The cab. Your first test: the labs page after B9.",
  "gates": [
   {
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 82% at 18:14 (your PC's reading), Fable 72%. The build holds back at the 85% line; whether to raise it this week to finish C6 is your call tonight. DeepSeek this week: about US$1.92 of your US$15 cap.",
+ "allowance": "This week: 85% at 20:14 on Thu (your PC's reading), Fable 76%. The build holds at the 85% line until Monday 13:00. The build's DeepSeek spend this week: about US$1.50 (cap US$15).",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -161,7 +161,11 @@
    "items": [
     [
      "cloud",
-     "C6 wet streets, if the week's allowance allows; else Monday"
+     "Held at the week's 85% line all night; C6 halfway (2 of 4 sessions)"
+    ],
+    [
+     "me",
+     "Done: no newer Claude model; the page now shows when the build is held"
     ]
    ]
   },
@@ -170,7 +174,7 @@
    "items": [
     [
      "cloud",
-     "Building until the week's 85% line (around Saturday at this pace), then waiting for Monday 13:00"
+     "Held at the 85% line"
     ]
    ]
   },
@@ -178,8 +182,21 @@
    "day": "2026-12-13",
    "items": [
     [
+     "you",
+     "Sunday evening or Monday morning: use the week's leftover on C6 and the look research, or not"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-14",
+   "items": [
+    [
      "cloud",
-     "Building or waiting, by the allowance"
+     "13:00: the new week starts; C6 goes on"
+    ],
+    [
+     "me",
+     "The look recipe and research, from the leftover or after the reset"
     ]
    ]
   }
@@ -725,8 +742,8 @@
   }
  ],
  "eta": {
-  "text": "Around 4 Jan (range 4 Jan to 9 Jan).",
-  "basis": "From the last 48 hours: 9.4 shares green (0.20 an hour while running), about 3.0 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 12.3 of 100 done, 87.7 to go. The range is that speed 30% faster or slower. Rough: 8 green steps so far.",
-  "at": "2026-12-10T19:59+01:00"
+  "text": "Around 10 Jan (range 9 Jan to 22 Jan).",
+  "basis": "From the last 48 hours: 6.4 shares green (0.13 an hour while running), about 3.8 points of the weekly allowance a share (all use of the account, mine included); the build waits at the week's 85% line until Monday 13:00, counted. 12.3 of 100 done, 87.7 to go. The range is that speed 30% faster or slower. Rough: 8 green steps so far.",
+  "at": "2026-12-11T07:34+01:00"
  }
 }

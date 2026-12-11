@@ -141,7 +141,61 @@ WORDS = {"red": "tests written, building next", "building": "being built", "read
          "escalated": "on its last try"}
 
 
-def auto_text(st, tr):
+def held(rows_dir, now, fresh_min=90):
+    """The newest row if it is a "waited-" row under fresh_min minutes old: (its time, its text), else None."""
+    rows = []
+    for f in glob.glob(os.path.join(rows_dir or "", "*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+            rows.append((_ts(d["at"]), os.path.basename(f), d.get("text", "")))
+        except (ValueError, KeyError, TypeError):
+            continue
+    if not rows:
+        return None
+    at, name, text = max(rows)
+    if name.startswith("waited-") and (now - at).total_seconds() <= fresh_min * 60:
+        return at, text
+    return None
+
+
+def last_reset(now):
+    """Monday 13:00 Zurich (CET/CEST by the date; the tracker's times are written at +01:00)."""
+    z = now.astimezone(datetime.timezone(datetime.timedelta(hours=1)))
+    monday = (z - datetime.timedelta(days=z.weekday())).replace(hour=13, minute=0, second=0, microsecond=0)
+    return monday if monday <= z else monday - datetime.timedelta(days=7)
+
+
+def allowance_text(st, rows_dir, now, waiting):
+    """The allowance line from the newest PC reading and the flash block's dollars since the reset."""
+    rd = readings_from(rows_dir) if rows_dir else []
+    fable = []
+    for f in glob.glob(os.path.join(rows_dir or "", "*reading*.json")):
+        d = json.load(open(f, encoding="utf-8"))
+        m = re.search(r"Fable: (\d+)%", d.get("text", ""))
+        if m and d.get("at"):
+            fable.append((_ts(d["at"]), int(m.group(1))))
+    fable.sort()
+    reset = last_reset(now)
+    parts = []
+    if rd and rd[-1][0] >= reset:
+        t, pc = rd[-1]
+        tz = datetime.timezone(datetime.timedelta(hours=1))
+        day = "" if t.astimezone(tz).date() == now.astimezone(tz).date() else t.astimezone(tz).strftime(" on %a")
+        parts.append("This week: %d%% at %s%s (your PC's reading)" % (pc, t.astimezone(tz).strftime("%H:%M"), day)
+                     + (", Fable %d%%" % fable[-1][1] if fable and fable[-1][0] >= reset else "") + ".")
+    else:
+        parts.append("No reading from your PC since Monday's reset yet.")
+    parts.append("The build holds at the 85% line until Monday 13:00." if waiting and "allowance" in waiting[1] else
+                 "The build holds back at the week's 85% line.")
+    fb = st.get("flash") or {}
+    if fb:
+        spent = sum(float(x.get("dollars") or 0) for x in fb.get("slices", []) if x.get("at") and _ts(x["at"]) >= reset)
+        cap = fb.get("cap_dollars")
+        parts.append("The build's DeepSeek spend this week: about US$%.2f%s." % (spent, " (cap US$%g)" % cap if cap else ""))
+    return " ".join(parts)
+
+
+def auto_text(st, tr, rows_dir=None):
     """status, now and next written from STATE.json alone, so a session can refresh the page with no advisor."""
     steps = st.get("steps", [])
     green = [x for x in steps if x.get("status") == "green"]
@@ -160,7 +214,15 @@ def auto_text(st, tr):
     after = [x for x in steps if x.get("status") not in ("green",) and x is not cur][:3]
     if after:
         tr["next"] = "Then " + ", ".join("%s %s" % (x["id"], x.get("title", "")) for x in after) + ". Your first test: the labs page after B9."
-    tr["updated"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).isoformat(timespec="minutes")
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
+    w = held(rows_dir, now) if rows_dir else None
+    if w:  # the build is waiting (advisor, 11 Dec: the page said "running" all night while the build was held)
+        tr["status"] = tr["status"].replace("Stage 1 build running.", "Stage 1 build waiting.")
+        why = "at the week's 85% allowance line, until Monday 13:00 or a raised line" if "allowance" in w[1] else "for its next start (see the build rows)"
+        tr["now"] = tr.get("now", "").replace(": being built (", ": paused (").rstrip(".") + ", held " + why + "."
+    if rows_dir:
+        tr["allowance"] = allowance_text(st, rows_dir, now, w)
+    tr["updated"] = now.isoformat(timespec="minutes")
 
 
 def main(state_path, tracker_path):
@@ -193,7 +255,7 @@ def main(state_path, tracker_path):
         tr["eta"] = eta(st, sys.argv[4], now)
     tr["done"] = round(sum(float(e.get("share") or 0) for e in st.get("progress", [])), 1)
     if "--auto" in sys.argv:  # the build itself updates the page at each green (advisor, 10 Dec: he kept having to ask)
-        auto_text(st, tr)
+        auto_text(st, tr, sys.argv[4] if len(sys.argv) > 4 else None)
     json.dump(tr, open(tracker_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("%d steps, %d done" % (len(out), sum(1 for x in out if x["state"] == "done")))
 
