@@ -240,6 +240,52 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/2f566d82-1256-5dde-bfcc-b50670587ce3.jsonl"
    }
+  },
+  {
+   "run": "lane-20261211-1919",
+   "start": "2026-12-11T19:17:52+01:00",
+   "end": "2026-12-11T19:48:59+01:00",
+   "jobs": [
+    {
+     "id": "J06d",
+     "dollars": 0.0655,
+     "minutes": 16.3,
+     "status": "done"
+    },
+    {
+     "id": "J06c",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "end failed",
+     "error": "git add -A: ist/tx_stone_d.jpg\ndist/tx_stone_n.jpg\ndist/tx_wood_d.jpg\ndist/tx_wood_n.jpg\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config advice.updateSpars"
+    },
+    {
+     "id": "J09d",
+     "dollars": 0.0658,
+     "minutes": 3.0,
+     "status": "continue"
+    },
+    {
+     "id": "J09e",
+     "dollars": 0.127,
+     "minutes": 6.4,
+     "status": "continue"
+    }
+   ],
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 48,
+     "cache_read": 1505179,
+     "cache_write": 43590,
+     "output": 4101
+    },
+    "total": 1552918,
+    "messages": 23,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/2f566d82-1256-5dde-bfcc-b50670587ce3.jsonl"
+   }
   }
  ],
  "warned": []
