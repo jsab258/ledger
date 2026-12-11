@@ -1409,13 +1409,26 @@ function fixedStep() {
 // What the page shows after the steps: the words, and FAULTS when there are any.
 const BUILD_ID = typeof __LEDGER_BUILD__ === 'string' ? __LEDGER_BUILD__ : '0000000';
 let faultList = null;
+let lastPresentedSpace = null; // the space of the last picture the stepped clock drew for the door (see present)
 function present() {
   if (!faultList) faultList = gameHook().faults;
   showFaults(faultList);
+  if (G.story.phase === 'title') lastPresentedSpace = null; // a game begun after the title draws its first picture
   // On the stepped clock the frame loop no longer runs the words every frame: after the door's steps the
   // words on the page (prompts, bubbles, the clock, subtitles' ends) are brought up to date here, so a read
   // of the screen straight after a tick sees this tick's words.
   if (stepped && G.story.phase !== 'title') hud(0);
+  // The picture too is this step's, not the last frame the browser drew before the camera moved: a screenshot
+  // straight after a tick (how every oracle looks) is taken with no resting frame in between, and a door that
+  // put Frank in another space in a step (Mickey's front door) left the old view on the canvas beside the new
+  // prompt. So when the steps changed his space, the frame is drawn now. Only on the stepped clock, and not
+  // every tick: a draw a resting frame would have outrun, not a draw each step (the frame loop still draws play).
+  if (stepped && G.story.phase === 'play' && !window.LEDGER_NORENDER && G.tom.space !== lastPresentedSpace) {
+    lastPresentedSpace = G.tom.space;
+    syncActors(0, camera);
+    frame(0, time, drawCostS > 0 ? drawCostS : undefined);
+    stepsSinceDraw = 0;
+  }
 }
 // The launch's width and height: the window is asked to take that size (a desktop window does; a tab keeps
 // its own) and the picture is fitted to whatever window there is.
