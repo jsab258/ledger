@@ -17,8 +17,8 @@ Flash's verdict: **green**, on the same build and the same case commit (20686c8)
 What each covered:
 - Oracles: Opus ran O1 to O4 twice on both seeds; Flash ran them once per seed (O1, O2, O3 pass; O4 passed in
   substance with unread samples on some runs).
-- Second route: Opus picked P on 1990 and R on 20261207; Flash started the same pick (result pending at the
-  time of this note).
+- Second route: Opus picked P on 1990 and R on 20261207; Flash's route run did the same and passed (8,410 and
+  8,950 steps, 2.04 m and 2.00 m from the door, no wall, FAULTS 0).
 - Regression: Opus ran A1 to A4a as well; Flash did not re-run them (its checks 1 to 5 scope, and the time).
 - Monitors: Opus ran them as on the head; Flash read FAULTS and page errors from the oracles.
 - Guards and lints: both clean (commit guard clean; dead rules 0, determinism 0, numbers 0; 20,915 door lines
