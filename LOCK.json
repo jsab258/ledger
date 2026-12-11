@@ -1,5 +1,6 @@
 {
  "run": "lane-drytest-1",
  "claimed": "2026-12-11T14:13:33+01:00",
- "state": "running"
+ "state": "stopped",
+ "stopped": "2026-12-11T14:14:16+01:00"
 }
