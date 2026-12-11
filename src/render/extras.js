@@ -1,5 +1,6 @@
 // The art pass that is not people or cars: Poly Haven surfaces (CC0), the quay edge and what the street looks onto,
 // the far bank and the rooflines beyond the map, mist on the water, light spilled at night, litter, perched gulls, steam.
+import { worldFont } from './faces.js';
 import { THREE, lit, U, mat, canvas, tex, glowTex, boxG, xform, wallBox, Batch } from './core.js';
 import { BLD } from '../map.js';
 
@@ -120,7 +121,7 @@ export function extraMaterials(M) {
     x.fillStyle = '#16140f';
     x.fillRect(0, 0, 512, 256);
     x.fillStyle = '#d8cf9a';
-    x.font = 'bold 44px Georgia, serif';
+    x.font = worldFont('serif', 44);
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     for (let n = 0; n < 32; n++) x.fillText(String(n + 1), (n % 8) * 64 + 32, Math.floor(n / 8) * 64 + 34);
@@ -135,10 +136,10 @@ export function extraMaterials(M) {
       x.fillStyle = bg;
       x.fillRect(ox + 4, 260, 120, 248);
       x.fillStyle = fg;
-      x.font = 'bold 30px Georgia, serif';
+      x.font = worldFont('serif', 30);
       x.fillText(a, ox + 64, 320);
       x.fillText(b2, ox + 64, 362);
-      x.font = '13px Georgia, serif';
+      x.font = worldFont('serif', 13);
       x.fillText(s, ox + 64, 420);
       for (let k = 0; k < 60; k++) {
         x.fillStyle = `rgba(40,30,20,${hash(i, k) * 0.2})`;

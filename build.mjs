@@ -8,6 +8,7 @@
 // never pass as the game.
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
@@ -66,5 +67,29 @@ const ART = /^(people(_lo)?\.jpg|people\.txt|tx_(road|plaza|wood|plaster|stone)_
 if (fs.existsSync(art)) {
   for (const f of fs.readdirSync(art)) if (ART.test(f)) fs.copyFileSync(path.join(art, f), path.join(out, f));
 } else owed.push('the art (13 picture and rig files) is not in this build: owed, never fetched');
+// 5.12.9 item 12 (C5-O5): the world's lettering faces (data/letters-and-print.json world_faces), each with its OFL
+// text, into DIST/fonts from the repository's own production/fonts: the working tree where that folder is checked
+// out, else the repository's objects already on this machine. Never the network (git is told not to fetch a
+// missing object), so a face this copy does not hold is named as owed here and is a fault on the page (faces.js).
+const faces = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'letters-and-print.json'), 'utf8')).world_faces || [];
+const tracked = (rel) => {
+  const p = path.join(HERE, rel);
+  if (fs.existsSync(p)) return fs.readFileSync(p);
+  try {
+    return execFileSync('git', ['cat-file', 'blob', 'HEAD:' + rel], { cwd: HERE, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' }, maxBuffer: 16 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return null;
+  }
+};
+for (const f of faces)
+  for (const [from, to] of [[f.file, f.served], [f.licence_text, f.licence_served]]) {
+    const bytes = from && to ? tracked(from) : null;
+    if (!bytes) {
+      owed.push(`the lettering face file ${from} is not in this copy: not shipped`);
+      continue;
+    }
+    fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true });
+    fs.writeFileSync(path.join(out, to), bytes);
+  }
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
 console.log(`built ${outfile} ${kb(outfile)} build ${id}${haveTown ? '' : ' | NO REAL TOWN (scratch)'}${owed.length ? ' | ' + owed.join('; ') : ''}`);

@@ -20,8 +20,11 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
+import { lookStep, lookSwitch } from './render/look.js';
+import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
-import { buildMapTown } from './render/maptown.js';
+import { buildMapTown, mapTown } from './render/maptown.js';
+import { surfacesWithout } from './render/grime.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
@@ -137,25 +140,18 @@ let scene,
   prevPanel = null;
 const cv = document.getElementById('c');
 
+const FACES_WAIT_MS = 2800; // how long the start waits for the lettering faces, as it always has
 async function boot() {
   loadMsg('lettering the fascias');
+  // C5 (5.12.9 item 12; 5.12.5 Labels): the world's lettering faces come from the game's own folder and are ready
+  // before any sign is drawn; one that will not load is a fault on the page, never a silent fallback. The hand of
+  // the letters is the interface's own and is asked for as before.
+  let lostFaces = [];
   try {
-    await Promise.race([
-      Promise.all(
-        [
-          '700 20px Oswald',
-          '400 20px "Alfa Slab One"',
-          '900 20px "Playfair Display"',
-          '600 20px Fredoka',
-          '400 20px Yellowtail',
-          '700 20px "Courier Prime"',
-          '400 16px "Patrick Hand"',
-        ].map((f) => document.fonts.load(f)),
-      ),
-      new Promise((r) => setTimeout(r, 2800)),
-    ]);
+    lostFaces = await Promise.race([loadWorldFaces(), new Promise((r) => setTimeout(() => r(['the lettering faces (not loaded in time)']), FACES_WAIT_MS))]);
+    await Promise.race([document.fonts.load('400 16px "Patrick Hand"'), new Promise((r) => setTimeout(r, FACES_WAIT_MS))]);
   } catch (e) {
-    /* fall back to system faces */
+    lostFaces = ['the lettering faces'];
   }
   installClock(playersSeed()); // a player's own launch; the door's launch installs its seed instead
   R.f = () => chance('world').next(); // every draw of the game's chance comes from the run's seed
@@ -468,6 +464,7 @@ async function boot() {
   // The stage 1 door (9.13.3). LEDGER.step is one fixed logic step; the door's tick and the frame loop both go through it.
   // a data file off the game hour or a person with no src is a fault at start (A3, the data spine)
   for (const f of spineFaults()) gameHook().faults.push(f);
+  for (const f of lostFaces) gameHook().faults.push('lettering: ' + f + ' did not load from the game\'s folder, so signs are drawn in a fallback face');
   // a page built without the compiled town (build.mjs --scratch-no-town) says so, so it can never pass as the game
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
   hook.stepBy = hook.step;
@@ -475,6 +472,14 @@ async function boot() {
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
   // and the trace of spikes (TP-01): timings only, for the gate and the builder's probes. Nothing of the world.
   hook.budgets = () => budgetRows(TICKLOG.read(), FRAMELOG.read());
+  // C5 (5.12.2): the look's read and its one switch (eye adaptation on, or the pin alone). Never game state, never saved.
+  // look({ surfaces: true }) adds 5.12.5's list: the map town's pieces with no vertex grime or no macro row
+  // look({ motion: true }) adds the motion blur switch's state (5.12.2 Switches): in the chain or not, the count of
+  // frames drawn, and what the last drawn frame did (its shutter share, or a cut)
+  hook.look = (o) => {
+    const r = o && o.surfaces ? { ...lookSwitch(o), surfaces: surfacesWithout(mapTown.root, gfx().scene) } : lookSwitch(o);
+    return o && o.motion ? { ...r, motion: fx.motion ? { on: true, drawn: fx.drawn, ...fx.motion } : { on: false, drawn: fx.drawn } } : r;
+  };
   hook.spikes = () => ({ atMs: TICKLOG.slow.atMs, ticks: TICKLOG.ticks, slowSteps: TICKLOG.slow.steps, heaviest: { ...TICKLOG.slow.heaviest }, latest: TICKLOG.spikes.map((q) => ({ ...q, parts: { ...q.parts } })), slowest: TICKLOG.slowest.map((q) => ({ ...q, parts: { ...q.parts } })), afterStep: Object.fromEntries(Object.entries(TICKLOG.after).map(([k, v]) => [k, { ...v }])) });
   // a probe's switch (TP-01; B-035): the systems' every-step pass timed one system at a time as well, for the
   // trace alone. Off unless asked; timings only, nothing of the world.
@@ -1412,6 +1417,15 @@ function fixedStep() {
     const b0 = stopwatch(),
       bodies = makeSpareBodies(); // the next car's body, made ready outside the step (drive.js)
     if (bodies) TICKLOG.noteAfter('car bodies', stopwatch() - b0, bodies, G.t);
+    // C5 (5.12.2): eye adaptation moves with the step clock. When the camera's space has just changed, its measure
+    // is of the place left; on the stepped clock, where frames rest, the picture is drawn now so the new place is
+    // measured at once (on the real clock the frame after this step does it).
+    const k0 = stopwatch();
+    if (lookStep() && stepped && !window.LEDGER_NORENDER && G.story.phase === 'play') {
+      syncActors(0, camera);
+      frame(0, time, drawCostS > 0 ? drawCostS : undefined);
+      TICKLOG.noteAfter('look', stopwatch() - k0, 1, G.t);
+    }
   }
 }
 // What the page shows after the steps: the words, and FAULTS when there are any.
