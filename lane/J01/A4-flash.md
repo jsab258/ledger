@@ -39,8 +39,10 @@ The suite was run once per seed, not twice: time did not allow a second full pas
 
 ## Check 3, a second route
 
-Route pick, `node test/oracles/A4/run.mjs DIST --only O2 --route pick`: ROUTE-RESULTS-PENDING. The builder's
-PROGRESS records P on 1990 and R on 20261207 passing on this build.
+Route pick, `node test/oracles/A4/run.mjs DIST --only O2 --route pick`: **pass**. Seed 1990 ran P (pad for
+keys): 8,410 steps, 2.04 m from the door, no wall, FAULTS 0; seed 20261207 ran R (save at a mark, replay,
+restore): 8,950 steps, 2.00 m, no wall, FAULTS 0. Both routes record `routeApplied: true`, and the prompt
+"Go into Mickey's" is drawn in each, its control key E or A depending on the device as it should be.
 
 ## Check 4, the targeted regression
 
