@@ -56,7 +56,7 @@ shared with A5's talk and A4a's drawing; those were not run either.
 - `node harness/determinism_lint.mjs --root .`: "DETERMINISM LINT: 0 in 121 simulation files".
 - `node harness/numbers.mjs --src src`: "NUMBERS LINT: 0 numbers over the record in 0 of 117 files".
 - `python3 harness/door_check.py` over the O1 and O2 door logs of both seeds: "door outputs pass the
-  contract: 20915 lines".
+  contract: 20915 lines"; over the two route runs, 11,833 more.
 - FAULTS empty and page errors 0 in every oracle run.
 
 ## The change read against the block and the binding rules
