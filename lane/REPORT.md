@@ -1,0 +1,65 @@
+# J02: Monday's mechanical checks script, replayed on finished steps
+
+Job J02, slice 1, 11 December 2026. The script under test is tools/lane/build/verify_mech.py
+in this copy (commit afc82cab3, the version after the fresh review's twelve mends). It was
+not changed. The note read first: build/notes/VERIFY-MECH-NOTE.md. Its selftest passed:
+24 of 24 cases, about 10 s on this machine.
+
+## How each case was set up
+
+Each case needs the copy the real verifier checked: the step branch brought up to date with
+stage-1-build, and the stage-1-build head that merge brought in as base. The commit the
+brief names is the branch's tip before that merge in some cases, so the merge commit on
+stage-1-build's history was used where it exists (its two parents are the builder's line
+and the build head). Worktrees were made outside the job copy, under /home/claude/j02-*.
+All four copies built the same build ids the real verifiers recorded, which is the check
+that the setup is right:
+
+| Case | Copy (the verifier's worktree) | Base | Built | The real session's build |
+|---|---|---|---|---|
+| A4 | 827b356ea (merge of stage-1-wip/A4 and b7028c21e) | b7028c21e | 61725b1385a0 | 61725b1385a0 |
+| A5 | 6e8783f66 (merge of stage-1-wip/A5 and 88cb35548) | 88cb35548 | 68db394671b9 | 68db394671b9 |
+| A6 attempt 1 | c63ef37e6 (merge of 75b7450aa and c1005b86) | c1005b86 | 308ba44864b4 | 308ba44864b4 |
+| C5 | ab196f267 (merge of v-C5 and 70f936da0) | 70f936da0 | 24b1aa03c480 | 24b1aa03c480 |
+
+The first A6 attempt used the commit the brief names, c1005b86, as the copy head with base
+161c7569. That commit is the heartbeat's state-only line, not the builder's work: its tree
+has no A6 code and it built 68db394671b9, A5's build. Its result is kept below because it
+shows what the brief's literal reading does, but it is not the A6 replay.
+
+The machine was heavily loaded (load average 10 to 18 on four cores; other Flash lanes ran
+the same oracles at the same time), so the run times below are not the script's times on a
+quiet box, and some checks did not finish inside this slice.
+
+### The commands, for the next slice
+
+Run each from its copy with the copy's own build/STATE.json:
+
+    python3 tools/lane/build/verify_mech.py A4 --copy /home/claude/j02-A4 --base b7028c21e --branch origin/stage-1-wip/A4 --state build/STATE.json --out /home/claude/j02-A4-verify.json --scratch /home/claude/j02-A4-scratch
+    python3 tools/lane/build/verify_mech.py A5 --copy /home/claude/j02-A5 --base 88cb35548 --branch origin/stage-1-wip/A5 --state build/STATE.json --out /home/claude/j02-A5-verify.json --scratch /home/claude/j02-A5-scratch
+    python3 tools/lane/build/verify_mech.py A6 --copy /home/claude/j02-A6 --base c1005b86 --branch j02-case-branch/A6 --state build/STATE.json --out /home/claude/j02-A6-verify.json --scratch /home/claude/j02-A6-scratch2
+    python3 tools/lane/build/verify_mech.py C5 --copy /home/claude/j02-C5 --base 70f936da0 --branch origin/stage-1-wip/C5 --state build/STATE.json --out /home/claude/j02-C5-verify.json --scratch /home/claude/j02-C5-scratch
+
+The worktrees are at /home/claude/j02-A4 (827b356ea), /home/claude/j02-A5 (6e8783f66),
+/home/claude/j02-A6 (c63ef37e6), /home/claude/j02-C5 (ab196f267). Logs and partial verdict
+files are /home/claude/j02-<case>-*.json and -run.log. The copies and logs are outside the
+job copy and will not survive the container; the verdict files that matter should be
+copied into lane/ next slice.
+
+## Results
+
+| Case | Opus's verdict | Script exit | Checks (status) | Matches | Misses | Extra flags | Minutes |
+|---|---|---|---|---|---|---|---|
+| A4 | green: all seven checks pass; A1-O2's noise on the head flagged; B-079 to B-081 accepted | none; stopped at the clock | start pass; build pass 61725b1385a0; c1 pass; c2 to c7 not finished | build id; c1 clean; start | c2 to c7 not run in this slice | none seen | 4 wall, 0.0 script |
+| A5 | green: all seven checks pass; monitors as on the head; B-082 to B-087 accepted | none; stopped at the clock | start pass; build pass 68db394671b9; c1 pass; c2 seed 1990 pass (four oracles twice); c2 seed 20261207 not finished | build id; c1 clean; start; seed 1990 all pass | c2's second seed; c3 to c7 not run | none seen | 5 wall, 0.0 script |
+| A6 attempt 1 (real copy) | fail: check 3 (O2 under route R, seed 20261207, after Continue) and check 7 (six rows unhomed: AX-07, AX-09, AX-04, D35, 6.4, 7.8); checks 4 and 5 not run | c1 and c7 alone: 2; c1 and c6 alone: 1; full run not finished | start pass; build pass 308ba44864b4; c1 pass; c6 fail (cover check's missing production/; 2 decision lines flagged); c7 flagged (5 of 12: 7.8, AX-09, D35, TP-04, TP-06.5); c2 and c3 still running; c3 direct run below | build id; c1 clean; c6's decision flag; c7 catches 3 of the 6 real rows | c7 misses AX-07, AX-04, 6.4; c7 adds TP-04, TP-06.5; c2/c3 not read; c6's fail is the script's own path fault, not the step's | TP-04, TP-06.5 | c1+c7 0.1; c1+c6 0.1; full run still going |
+| A6 at the brief's literal commit c1005b86 | (same verdict: fail) | 1 | start pass; build pass 68db394671b9 (no A6 code); c1 fail (heartbeat's build/STATE.json and build/flash commit); c2 to c5 not run; c6 fail (cover check); c7 fail (12 of 12) | the failure (exit 1) | none of the real faults: c2 and c3 never ran | the 12-row c7 list; the c1 breach | 0.0 |
+| C5 | green: checks 1, 2, 3 and 7 pass with O6 and O8 judged; check 4 all but A2 O2, then passes; check 5's monitors eight kinds, all on the head; B-103 to B-126 accepted | none; stopped at the clock | start pass; build pass 24b1aa03c480; c1 pass; c2 in progress; O6 run directly (pass: false, "judge owed: no verdicts record"), so c2 would fail | build id; c1 clean; start | c2 to c7 not finished; c3 would be n/a (see faults); c2 would fail O6 and O8 that Opus passed | O6 and O8 as red | 4 wall, 0.1 script |
+
+## Five lines on landing on Monday
+
+1. Not yet. The selftest and the copied-step set-up are sound (24 of 24; four build ids match the real sessions exactly; check 1 clean on every real copy), but the replay did not finish on this box, so no case has more than its first checks.
+2. Check 2 will fail C5 on O6 and O8 as "judge owed"; the real verifier judged those halves and passed them. The note says the judged half stays with the verifier, but the script has no way to say so. Fix before landing (SCRIPT-FAULTS 2).
+3. Check 3 is n/a on C5 because its route hook lives inside the oracle, not in run.mjs's arguments; the real verifier counted check 3. Fix or state the limit (SCRIPT-FAULTS 3).
+4. Check 7 gives a usable but imprecise list on A6: it caught 3 of Opus's 6 unhomed rows and added 2 that Opus passed. It flags, never fails, so the verifier can rule, but the list is not yet the one Opus wrote.
+5. Landing it would save the mechanical walking, not the judgement; on these cases the judgement (judged oracles, row homes, the flaky route) is exactly where the script is thin. Mend faults 2, 3 and 4, add their selftest cases, and finish all four cases on a quiet machine before it is the week's one change.

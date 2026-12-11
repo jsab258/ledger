@@ -1,0 +1,32 @@
+status: continue
+
+What I did. Read VERIFY-MECH-NOTE.md and verify_mech.py's help, then ran its selftest:
+24 of 24 hold, about 10 s. Made the four copies the real verifiers checked, outside the job
+copy: the bring-up merge commit with the stage-1-build head it merged as base. All four
+built the same build ids the real sessions recorded (A4 61725b1385a0, A5 68db394671b9, A6
+308ba44864b4, C5 24b1aa03c480), so the set-up is right. The brief's A6 commit, c1005b86,
+is the heartbeat's state-only line, not the copy the verifier checked (c63ef37e6); the
+literal reading is recorded in the report but is not the A6 replay. A6's check 1 is clean
+on the real copy; check 6 fails on the script's own cover-check path; check 7 flags 5 rows
+where Opus named 6 unhomed (3 caught, 3 missed, 2 extra). A4 and A5 reached a clean check 1
+and A5's c2 seed 1990 passed all four oracles before the machine's load (10 to 18 on four
+cores, other lanes running the same oracles) forced a stop. C5's check 1 is clean; C5-O6
+run directly returns "judge owed", so check 2 would fail a step the verifier passed. A6's
+check 3, the real failure, was still running when this slice ended; a direct O2 route R
+seed 20261207 run was started.
+
+What is next. On a quiet machine run the four commands in lane/REPORT.md to the end, read
+A6's check 3 (script and the direct O2 run if it has finished), copy the verdict files into
+lane/, and fill the report's rows. Then decide on the faults: 2 (judge-owed oracles fail),
+3 (check 3 n/a where the route is inside the oracle) and 4 (cover check looks for
+production/ in the trusted folder) block a Monday landing as it stands.
+
+The files that matter. lane/REPORT.md (set-up table, commands, results so far, five lines);
+lane/SCRIPT-FAULTS.md (four faults with repros and proposed fixes); the copies at
+/home/claude/j02-A4, j02-A5, j02-A6, j02-C5; logs /home/claude/j02-*-run.log; verdict files
+/home/claude/j02-*-verify.json.
+
+The checks I ran and their results. Selftest 24 of 24. Four build ids match. Check 1 clean
+on every real copy. A6 c7: flagged 5 of 12. A6 c6: failed on cover_check path. C5 O6
+direct: pass false, "judge owed: no verdicts record (C5_VERDICTS)". A4, A5 and C5 full
+runs: not finished in this slice.
