@@ -7,6 +7,7 @@ What I did, by critique point
 - Fault 1, a source in the sky: the sky dome gains a pale warm quarter toward the sun, low down behind the overcast, so the light has somewhere to come from and the far haze has somewhere to glow.
 - Fault 2, wet ground: the ground's wet pass now darkens and glosses the whole surface, keeps a low, patchy roughness while wet (about 0.60 on damp asphalt down to 0.30 in puddles) so the sky sheen breaks up and smears down the road, and the planar reflection is sharper in puddles and stronger on damp asphalt. The road no longer reads as dry matte.
 - Fault 3, air: fog density cut from 0.0028 to 0.0017, the three mist sheets over the harbour thinned from 0.30 to 0.16 of their strength, and the bloom threshold raised to 1.6 with its day strength at 0.2, so the far street keeps its layers and the light does not explode into a white wall.
+- Test compliance: the radio's tuning labels and maker's name, added last slice, were drawn in Georgia, a system face C5's period lettering test forbids; they now use Marcellus SC and Fraunces, both listed and loaded.
 
 What is next
 - Fault 1 still: warm pools on the pavement from shop windows, lamp heads with real glass.
@@ -20,9 +21,11 @@ Files that matter
 - src/render/extras.js: the harbour mist sheets' strength.
 
 Checks run and their results
-- Build: node build.mjs, build 51223ce47713.
-- O6 on both seeds: machine screens PASS; worst near-black 0.0576 against 0.9; luma spread 19.52 to 67.05; fails only as "judge owed".
+- Build: node build.mjs, build 07dcc5b12fe5.
+- O6 on both seeds: machine screens PASS; worst near-black 0.0583 against 0.9; luma spread 19.53 to 67.06; fails only as "judge owed".
 - O8: 40 frames, 20 a seed, with cues; every colour-blind simulation passes the machine screens; fails only as "judge owed".
-- O1 to O5 not re-run: O1 alone was still going after four minutes under this build and was stopped. Their code and data (look.js, light-weather.json) are untouched this slice.
+- O5: PASS. It first failed on two counts, both fixed: the radio's lettering used Georgia, not a listed face, so it now uses Marcellus SC and Fraunces; and the OFL licence texts were missing from this sparse copy though already in the tree, so they were restored to the working copy and the build ships them.
+- O2: PASS and O4: PASS (build 51223ce47713, before the radio font change, which neither test reads).
+- O1 not run: it was still going after four minutes under this build and was stopped. The code it reads is untouched.
 - O7: PASS, 186 files, nothing on 5.12.9's list.
 - Frames: all six under 500 KB (130 to 195 KB).
