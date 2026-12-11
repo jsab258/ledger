@@ -578,12 +578,17 @@ def guard_and_commit(d, msg):
 
 
 def handoff_status(d):
+    """The hand-off's status line: the first line, or failing that a status line among its first eight lines (a
+    worker sometimes puts a heading first, as J01's first slice did)."""
     try:
-        first = open(os.path.join(d, "lane", "HANDOFF.md"), encoding="utf-8").readline().strip().lower()
+        head = [x.strip().lower() for x in open(os.path.join(d, "lane", "HANDOFF.md"), encoding="utf-8").read().split("\n")[:8]]
     except OSError:
         return "continue", "no lane/HANDOFF.md"
-    m = re.match(r"status:\s*(continue|done|set aside)", first)
-    return (m.group(1), "") if m else ("continue", "lane/HANDOFF.md's first line is not a status line")
+    for ln in head:
+        m = re.match(r"^\**status:\**\s*(continue|done|set aside)\b", ln)
+        if m:
+            return m.group(1), ""
+    return "continue", "no status line at the top of lane/HANDOFF.md"
 
 
 def push_job(d, jid):
@@ -614,8 +619,10 @@ def end(a):
         if not os.path.exists(x):
             subprocess.run(["pkill", "-f", "slice-%s.md" % jid], capture_output=True)
         s0 = open(os.path.join(HOME, "start-%s" % jid)).read().strip() if os.path.exists(os.path.join(HOME, "start-%s" % jid)) else run["claimed"]
-        dollars, tokens, window = price(os.path.join(HOME, "out-%s.json" % jid), s0, iso(t))
-        minutes = round((t - ts(s0)).total_seconds() / 60, 1)
+        dollars, tokens, window = price(os.path.join(HOME, "out-%s.json" % jid), s0,
+                                        iso(dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH)) if os.path.exists(x) else iso(t))
+        t_end = dt.datetime.fromtimestamp(os.path.getmtime(x), ZURICH) if os.path.exists(x) else t
+        minutes = round((t_end - ts(s0)).total_seconds() / 60, 1)
         status, note = handoff_status(d)
         frames_changed = bool(git(d, "status", "--porcelain", "--", "lane/frames", check=False).stdout.strip()) or \
             bool(git(d, "diff", "--name-only", w["head"], "HEAD", "--", "lane/frames", check=False).stdout.strip())
@@ -771,7 +778,7 @@ def selftest():
               open(os.path.join(home, "rows", "2026-12-11-1414-reading.json"), "w"))
     fake = os.path.join(root, "fake.sh")
     open(fake, "w").write("#!/bin/bash\nmkdir -p lane lane/frames\necho \"work $1\" > lane/work.txt\n"
-                          "if [ \"$1\" = W1 ]; then printf 'status: done\\nall of it\\n' > lane/HANDOFF.md; head -c 2000 /dev/zero > lane/frames/a.jpg; "
+                          "if [ \"$1\" = W1 ]; then printf '# W1 hand-off\\n\\nstatus: done\\nall of it\\n' > lane/HANDOFF.md; head -c 2000 /dev/zero > lane/frames/a.jpg; "
                           "head -c 1500000 /dev/zero > big.bin; echo sk-ant-api03-FAKEFAKEFAKEFAKEFAKE > lane/leak.txt; else printf 'status: continue\\nmore\\n' > lane/HANDOFF.md; fi\n"
                           "echo '{}'\n")
     os.chmod(fake, 0o755)
