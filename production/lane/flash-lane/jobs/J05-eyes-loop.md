@@ -4,6 +4,8 @@ Why: as far as we have seen, DeepSeek's models cannot look at pictures, which ma
 
 Your copy starts at 9cbb851490028e87ccdd237ad6fe2962b3aa5061, the same start the three builders had in the blind test (C5's tests are in test/oracles/C5/, read-only for you).
 
+Build it yourself (advisor, 11 Dec 17:20, after a first run copied Fable's finished C5): never read or copy C5's code or data from another build. That means nothing from origin/stage-1-build's src/, data/ or test/builder/ (Fable's green C5 lives there) and nothing from any c5cmp-* branch (the earlier comparison's builds). The point of this job is what Flash builds from C5's block, the tests, the recipe and the Saltline notes. You may read origin/stage-1-build only for production/lane/ and build/briefs/. Copying makes the result void. In your hand-off, say in one line which sources you read.
+
 Read before any code: build/briefs/build.md, its section "The builder" (you are that builder, but you never push); production/lane/build-plan/STAGE-1-PROMPT.md headings 2 to 4 and C5's block in heading 5; build/CODEBASE-MAP.md; test/oracles/C5/README.md (what the game owes the tests); and the look recipe drafted by job J04: git show origin/flash-lane/J04:lane/LOOK-RECIPE-DRAFT.md (and LOOK-STUDY.md beside it), plus production/lane/blueprint/look/SALTLINE-LOOK-NOTE-2026-12-01.md and SALTLINE-CODE-NOTE-2026-12-01.md. Take their techniques wherever C5's block and canon allow.
 
 Each slice:

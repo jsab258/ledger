@@ -142,9 +142,7 @@
     "J04"
    ],
    "fetch": [
-    "flash-lane/J04",
-    "stage-1-build",
-    "c5cmp-flash-build"
+    "flash-lane/J04"
    ],
    "paths": [
     "src",
@@ -166,16 +164,15 @@
    "max_slices": 4
   },
   {
-   "id": "J06a",
-   "title": "Best of three, run 1: Flash builds C5 with the recipe",
+   "id": "J06d",
+   "title": "Best of three, run 1 (again): Flash builds C5 with the recipe",
    "brief": "jobs/J06-best-of-three.md",
    "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061",
    "after": [
     "J04"
    ],
    "fetch": [
-    "flash-lane/J04",
-    "stage-1-build"
+    "flash-lane/J04"
    ],
    "paths": [
     "src",
@@ -199,8 +196,7 @@
     "J04"
    ],
    "fetch": [
-    "flash-lane/J04",
-    "stage-1-build"
+    "flash-lane/J04"
    ],
    "paths": [
     "src",
@@ -224,8 +220,7 @@
     "J04"
    ],
    "fetch": [
-    "flash-lane/J04",
-    "stage-1-build"
+    "flash-lane/J04"
    ],
    "paths": [
     "src",
@@ -445,7 +440,7 @@
    "kind": "judge",
    "brief": "jobs/JUDGE-BRIEF.md",
    "after": [
-    "J06a",
+    "J06d",
     "J06b",
     "J06c"
    ],
@@ -456,8 +451,8 @@
    ],
    "candidates": [
     {
-     "name": "J06a",
-     "frames": "job:J06a"
+     "name": "J06d",
+     "frames": "job:J06d"
     },
     {
      "name": "J06b",
