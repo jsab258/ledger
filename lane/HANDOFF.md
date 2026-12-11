@@ -1,11 +1,11 @@
-status: continue
+status: done
 
-What I did: judged QUESTIONS.csv rows 501 to 660 (160 rows) against the design as it is today, using BLUEPRINT.md, BLUEPRINT-12 (G01 to G32 and their follow-ups), BLUEPRINT-04's place list and data/places.json for what is on the map, and the old row's parts and proposals as pointers only. Every row is in lane/ANSWERS.csv with verdict, rule, answer and gap.
+What I did: judged every question in this job's share, QUESTIONS.csv rows 501 to 996 (496 rows), against the design as it is today. Each row in lane/ANSWERS.csv has file, row, id, the question as written, verdict, rule, a one or two sentence answer and, for partly and none, the missing general mechanism. The rules used are the laws, BLUEPRINT-12's G01 to G32 with their follow-ups, and the parts those rules cite; the place list and data/places.json settled what is on the map.
 
-What is next: row 661 of QUESTIONS.csv, through row 996, then lane/SUMMARY.md completed for the whole share. No slice 2 hand-off exists in lane/, so the next worker starts at 661.
+Result: general 464, partly 10, out of scope 22, special 0, none 0, unclear 0. The ten missing mechanisms are grouped in lane/SUMMARY.md, each with its row and example id; the twenty-two out-of-scope rows are grouped there by the line that excludes them.
 
-Files that matter: lane/ANSWERS.csv (the rows done, 160 plus header); lane/SUMMARY.md (slice 1 counts and the eight missing mechanisms, with the standard used); production/lane/blueprint/questions/QUESTIONS.csv (the questions); production/lane/blueprint/BLUEPRINT-12-general-rules.md (the general rules and their follow-ups); production/lane/blueprint/data/places.json (the 77 places, which decides what is on the map).
+What is next: nothing for this job. A fresh reviewer can check the rows against lane/SUMMARY.md's standard, and the ten gaps are candidates for the next order's waiting list. Last row done: 996 (S-39). No row of the share is missing.
 
-Checks run: the row ids in ANSWERS.csv were asserted against QUESTIONS.csv as each chunk was written (no mismatches); rows run 501 to 660 with no gaps or duplicates; verdict counts from the file: general 140, partly 8, out of scope 12, special 0, none 0, unclear 0; no em dashes in the lane files.
+Files that matter: lane/ANSWERS.csv (the 496 rows); lane/SUMMARY.md (counts, the ten gaps and the scope lines); production/lane/blueprint/questions/QUESTIONS.csv (the questions); production/lane/blueprint/BLUEPRINT-12-general-rules.md (the general rules); production/lane/blueprint/data/places.json (the 77 places).
 
-State: 160 of 496 rows done. Last row done: 660 (N-ACC39). Next row: 661 (N-ACC40).
+Checks run: every id in ANSWERS.csv asserted against QUESTIONS.csv as each chunk was written; rows run 501 to 996 with no gaps and no duplicates (496 unique); every row has a rule and an answer; no em dashes in the lane files; verdict counts recomputed from the file.
