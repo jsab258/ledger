@@ -196,3 +196,8 @@ checks plus whatever has run so far. Equivalently, do not clear `prior["checks"]
 `res["checks"]` from the kept entries. Selftest case: resume with a prior file holding one
 finished check, run a check that is then interrupted (or a stand-in that raises), and the
 file still holds the kept check.
+
+Measured in slice 3: on C5's copy the monitor half did run on this box. Check 5 read door
+outputs (622 lines valid), the four lints (all clean) and the monitors over 6,000 ticks
+twice, 11 breach kinds, all shown on the head, in 13.4 minutes, and passed. So run_base.mjs
+does speak to the stage 1 build here; shortfall 2's worry is not a blocker on this machine.

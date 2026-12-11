@@ -1,0 +1,52 @@
+{
+ "step": "A4",
+ "copy_head": "827b356eace5b05b5e0952a0ea518797d0c77390",
+ "base": "b7028c21eff6442434173fb4acf49c2e68e778aa",
+ "branch": "20686c800780b783ae55180b4a64fab06dacd515",
+ "tree": "a1859ca8e843ba64c8ec78f186804468c367c0e4",
+ "checks": {
+  "start": {
+   "status": "pass",
+   "detail": "the ready-made start matches; the copy is origin/stage-1-wip/A4 merged with b7028c21e, clean"
+  },
+  "build": {
+   "status": "pass",
+   "detail": "built from the copy: build 61725b1385a0",
+   "build": "61725b1385a0"
+  },
+  "c1": {
+   "status": "pass",
+   "detail": "read-only guard clean (61296421..origin/stage-1-wip/A4); commit guard clean; hand-off faults empty; history kept (red commit and last checkpoint in origin/stage-1-wip/A4)",
+   "merge_base": "6129642114254ee2c59940dfbf68da9320900a7f"
+  },
+  "c2": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c3": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c4": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c5": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c6": {
+   "status": "fail",
+   "detail": "cover check: FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/trusted/production/lane/build-plan/STAGE-1-PROMPT.md'; 3 new decision lines to accept or overturn (B-069, B-079, B-080, B-081); data lines to read for staging, money and doors: data/tune.json (door)"
+  },
+  "c7": {
+   "status": "flagged",
+   "detail": "8 of 21 rows with no code home yet and no touched file naming them: 5.2.1, 5.2.3, 5.2.7, 6.1.1, 6.6, AX-10, TP-06.4, verb:thingact (home each by reading, or fail check 7); hand-off: VALID: slice, A4, attempt 1; no save version line changed"
+  }
+ },
+ "builds": {
+  "branch": "61725b1385a0"
+ },
+ "verdict": "fail",
+ "minutes": 0.1
+}

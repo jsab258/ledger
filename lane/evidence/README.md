@@ -20,3 +20,14 @@ All are verify_mech.py verdict files, copied from /home/claude/j02-*.json on 11 
 
 The C5-O6 direct result is quoted in lane/SCRIPT-FAULTS.md; its log is
 /home/claude/j02-C5-o6-direct.log outside the copy.
+
+Slice 3 additions (15:22, the side invocations described in REPORT.md):
+
+| File | What it is |
+|---|---|
+| A4-side-c1-c6-c7.json | A4 c1, c6, c7 alone: c1 pass, c6 fail on the cover path (fault 5, with B-069/B-079 to B-081 and a door data line), c7 flagged 8 of 21 rows |
+| A5-side-c1-c6-c7.json | A5 c1, c6, c7 alone: c1 pass, c6 fail on the cover path (B-069/B-082 to B-087), c7 flagged 8 of 15 rows |
+| A6-side-c1-c6-c7.json | A6 (real copy c63ef37e6) c1, c6, c7 alone: c1 pass, c6 fail on the cover path (B-088/B-089), c7 flagged 5 of 12 (7.8, AX-09, D35, TP-04, TP-06.5) |
+| C5-side-c1-c5-c6-c7.json | C5 c1, c5 and the start of c6: c1 pass, c5 pass (door contract, four lints, monitors 11 kinds all on the head), c6 and c7 not run (budget) |
+| C5-main-c1-c6-c7.json | C5 c1, c6, c7 alone: c1 pass, c6 fail on the cover path (B-103 to B-126), c7 pass (7 rows homed) |
+| C5-verify-flagged.json | C5's main run to its clock: c2 flagged "crash: did not finish within 12 minutes", c3 to c7 budget, verdict flagged |
