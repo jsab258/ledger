@@ -89,6 +89,24 @@ export const LOOK = {
     cutMS: lookNum('look.motion_blur_cut_m_s'),
   },
   rendererToneMapping: null, // the renderer's own word on its tone mapping, set by effects.js when it is made
+  // Flash lane J07b, painted textures: the brush stroke on every lit surface (strength, frequency a metre across
+  // it, stretch along it), the slate cast a broad wash pulls toward, the wash's share, the tile copy's blur and
+  // its broad washes, and the final pass's edge softening
+  paint: {
+    brush: lookNum('look.paint_brush'),
+    cast: lookNum('look.paint_brush_rgb'),
+    wash: lookNum('look.paint_wash'),
+    soften: lookNum('look.paint_soften'),
+    edge: lookNum('look.paint_edge_soft'),
+  },
+  // Flash lane J07b, held-back palette: how far colour is pulled to the slate ramp, the share kept of a colour
+  // that is not warm and lit, the share kept of one that is, and the ramp's cast
+  palette: {
+    hold: lookNum('look.palette_hold'),
+    sat: lookNum('look.palette_sat'),
+    warmSat: lookNum('look.palette_warm_sat'),
+    slate: lookNum('look.palette_slate_rgb'),
+  },
 };
 
 // A curve of light-weather.json elevation_keys at the sun's elevation: between keys in log space where the curve

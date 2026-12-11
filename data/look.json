@@ -346,6 +346,75 @@
    ],
    "unit": "",
    "src": "builder's first value (B-126: how steep a mortar joint's shoulder reads in the walling tile's normal map, and the strength of every tile's normal map in the map town, the road's, the flags' and the setts' among them)"
+  },
+  {
+   "id": "look.paint_brush",
+   "value": [
+    0.12,
+    2.4,
+    0.22
+   ],
+   "unit": "",
+   "src": "Flash lane J07b, painted textures: the brush stroke's strength on every surface, its frequency a metre across the stroke, and the stretch along it (a low value on the vertical axis makes the stroke run up and down a wall and along a road)"
+  },
+  {
+   "id": "look.paint_brush_rgb",
+   "value": [
+    0.93,
+    0.97,
+    1.05
+   ],
+   "unit": "",
+   "src": "Flash lane J07b: the slate cast a broad wash of the brush layer may pull a surface toward, as a multiplier (a cool tint, strongest in the dark)"
+  },
+  {
+   "id": "look.paint_wash",
+   "value": 0.16,
+   "unit": "",
+   "src": "Flash lane J07b: how far a broad world-space wash pulls a surface toward the brush cast at the stroke layer's full strength"
+  },
+  {
+   "id": "look.paint_soften",
+   "value": [
+    0.6,
+    0.55
+   ],
+   "unit": "",
+   "src": "Flash lane J07b, painted textures: the share of a copied tile that is blurred before it is drawn (softer edges, a painted stroke rather than a photographic one), and the number of broad washes laid over it"
+  },
+  {
+   "id": "look.paint_edge_soft",
+   "value": 0.22,
+   "unit": "",
+   "src": "Flash lane J07b: how far the final pass mixes the picture with its four nearest neighbours, softening edges across the whole frame (painted look; 0 is C5's sharp picture)"
+  },
+  {
+   "id": "look.palette_hold",
+   "value": 0.55,
+   "unit": "",
+   "src": "Flash lane J07b, held-back palette: how far the picture is pulled from its own colour toward the slate ramp (0 is C5's grade, 1 is slate alone)"
+  },
+  {
+   "id": "look.palette_sat",
+   "value": 0.55,
+   "unit": "",
+   "src": "Flash lane J07b: the share of a colour kept after the palette hold, for everything not warm and lit (C5's grade keeps 0.8)"
+  },
+  {
+   "id": "look.palette_warm_sat",
+   "value": 0.94,
+   "unit": "",
+   "src": "Flash lane J07b: the share of a colour kept for a warm and lit surface (a lit window, a sodium lamp); warmth is red over blue, light is display luma"
+  },
+  {
+   "id": "look.palette_slate_rgb",
+   "value": [
+    0.9,
+    0.97,
+    1.08
+   ],
+   "unit": "",
+   "src": "Flash lane J07b: the slate ramp's cast (multiplied by display luma): a wet black, slate grey and cool highlight all at once"
   }
  ],
  "materials": [

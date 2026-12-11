@@ -73,6 +73,9 @@ export function initRenderer(cv) {
   renderer.toneMappingExposure = 1;
   LOOK.rendererToneMapping = () => (renderer.toneMapping === THREE.NoToneMapping ? 'none' : 'on');
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // Flash lane J07b: the painted surfaces' brush stroke and broad wash, from data/look.json's look rows
+  U.uPaintA.value.set(LOOK.paint.brush[0], LOOK.paint.brush[1], LOOK.paint.brush[2]);
+  U.uPaintW.value.set(LOOK.paint.wash, LOOK.paint.cast[0], LOOK.paint.cast[1], LOOK.paint.cast[2]);
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
   // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
@@ -384,12 +387,17 @@ export function resize(rebuild) {
         uFringe: { value: LOOK.fringe },
         uSplit: { value: new THREE.Vector3(1, 1, 1) },
         uSplitEdges: { value: new THREE.Vector2(LOOK.splitEdges[0], LOOK.splitEdges[1]) },
+        uPalHold: { value: LOOK.palette.hold },
+        uPalSat: { value: LOOK.palette.sat },
+        uPalWarm: { value: LOOK.palette.warmSat },
+        uPalSlate: { value: new THREE.Vector3(...LOOK.palette.slate) },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `#include <tonemapping_pars_fragment>
         uniform sampler2D tDiffuse; uniform float uExposure; uniform vec3 uWB; uniform vec3 uLift; uniform vec3 uInvGamma; uniform vec3 uGain; uniform float uContrast; uniform float uSat; uniform float uAgx; uniform float uAcesIn;
         uniform float uCurveIn[5]; uniform float uCurveOut[5]; uniform float uCorner; uniform float uLight; uniform mat3 uFilter; uniform float uFringe; uniform vec3 uSplit; uniform vec2 uSplitEdges; varying vec2 vUv;
+        uniform float uPalHold; uniform float uPalSat; uniform float uPalWarm; uniform vec3 uPalSlate;
         const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
         float curve(float x){ float y = uCurveOut[4]; for (int i = 3; i >= 0; i--) { if (x <= uCurveIn[i + 1]) y = mix(uCurveOut[i], uCurveOut[i + 1], clamp((x - uCurveIn[i]) / (uCurveIn[i + 1] - uCurveIn[i]), 0.0, 1.0)); } return y; }
         vec3 enc(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0031308), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
@@ -402,6 +410,12 @@ export function resize(rebuild) {
           c = mix(ACESFilmicToneMapping(c * uAcesIn), AgXToneMapping(c), uAgx);            // the tone map
           c = clamp(uFilter * c, 0.0, 1.0);                                                // AX-11: the colour-blind filter, when asked for
           c = enc(c); c = vec3(curve(c.r), curve(c.g), curve(c.b));                        // to the display; the tone curve
+          float pl = dot(c, LUMA);                                                        // J07b: the held-back palette
+          float pmx = max(c.r, max(c.g, c.b)), pmn = min(c.r, min(c.g, c.b));
+          float pwarm = pmx > 0.001 ? clamp((c.r - c.b) / pmx, 0.0, 1.0) : 0.0;
+          float pkeep = smoothstep(0.06, 0.35, pwarm) * smoothstep(0.18, 0.45, pl);     // warmth that is also lit: windows, sodium, brick
+          c = mix(vec3(pl) * uPalSlate, c, 1.0 - uPalHold * (1.0 - pkeep));
+          c = mix(vec3(dot(c, LUMA)), c, mix(uPalSat, uPalWarm, pkeep));                 // everything else pulled toward slate
           c *= mix(uSplit, vec3(1.0), smoothstep(uSplitEdges.x, uSplitEdges.y, dot(c, LUMA)));    // the split tone: cool shadows by night
           float vd = length(q * vec2(1.0, 1.12));
           c *= 1.0 - uCorner * smoothstep(mix(0.13, 0.34, uLight), mix(0.70, 1.04, uLight), vd);   // the light cue: dark corners
@@ -423,10 +437,11 @@ export function resize(rebuild) {
         uGrain: { value: 0 },
         uSeed: { value: 0 },
         uFade: { value: 1 },
+        uSoft: { value: LOOK.paint.edge },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uRes; uniform vec3 uEdge; uniform float uSharp; uniform vec2 uEase; uniform float uGrain; uniform float uSeed; uniform float uFade; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uRes; uniform vec3 uEdge; uniform float uSharp; uniform vec2 uEase; uniform float uGrain; uniform float uSeed; uniform float uFade; uniform float uSoft; varying vec2 vUv;
         const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
         // grain and dither want noise with no pattern in it: a sine hash wove a visible hatch across the sky
         float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -467,6 +482,7 @@ export function resize(rebuild) {
           }
           c += (m - (d + u + l + r) * 0.25) * uSharp * (1.0 - smoothstep(uEase.x, uEase.y, range));   // the unsharp mask
           c = clamp(c, 0.0, 1.0);
+          c = mix(c, (m * 2.0 + d + u + l + r) / 6.0, uSoft);   // J07b: softened edges, a painted picture
           float lc = dot(c, LUMA);
           c += (hash(floor(vUv * uRes) + uSeed * 61.0) - 0.5) * 2.0 * uGrain * smoothstep(0.0, 0.12, lc) * (1.0 - 0.6 * smoothstep(0.6, 1.0, lc));
           c += (hash(floor(vUv * uRes) + 17.0) - 0.5) * (2.0 / 255.0);

@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { BOUNDS } from '../map.js';
 import { field, GW, GH, FERRY, bake } from '../light.js';
 import { num } from '../game/data.js';
+import { lookNum } from './look.js';
 
 export { THREE };
 // A4a (4.2.1, D19): the prototype's town is kept this far from the map's, which stands in map.json's own frame, until
@@ -31,7 +32,24 @@ export const U = {
   uWinLevel: { value: 0 },
   uShopLit: { value: new THREE.Vector3(0, 0, 0) },
   uNight: { value: 0 },
+  // Flash lane J07b, painted textures: the brush stroke (strength, frequency a metre across it, stretch along it)
+  // and the broad wash (its share, then the slate cast it pulls toward). Set by effects.js from data/look.json.
+  uPaintA: { value: new THREE.Vector3(0, 0, 0) },
+  uPaintW: { value: new THREE.Vector4(0, 0, 0, 0) },
 };
+const PAINT_PARS = `
+uniform vec3 uPaintA; uniform vec4 uPaintW;
+float pnHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float pnNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(pnHash(i), pnHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(pnHash(i + vec3(0.0, 1.0, 0.0)), pnHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+             mix(mix(pnHash(i + vec3(0.0, 0.0, 1.0)), pnHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(pnHash(i + vec3(0.0, 1.0, 1.0)), pnHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }`;
+// A stretched noise is a brush stroke: fast across, slow along, so a wall's strokes run up and down and a road's
+// along its length; the broad wash lays a cool cast in patches, never a flat tint.
+const PAINT_APPLY = `
+{ float pnB = pnNoise(vec3(vWp.x * uPaintA.y, vWp.y * uPaintA.y * uPaintA.z, vWp.z * uPaintA.y));
+  float pnW = pnNoise(vWp * 0.37 + 11.0);
+  diffuseColor.rgb *= 1.0 + uPaintA.x * ((pnB * 0.65 + pnW * 0.35) * 2.0 - 1.0);
+  diffuseColor.rgb *= mix(vec3(1.0), uPaintW.yzw, uPaintW.x * (0.4 + 0.6 * pnW)); }`;
 const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
 varying vec3 vWp;
@@ -76,7 +94,8 @@ export function lit(mat, opts = {}) {
         '#include <project_vertex>\n{ vec4 wp_ = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwp_ = instanceMatrix * wp_;\n#endif\nvWp = (modelMatrix * wp_).xyz; }',
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : ''))
+      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + PAINT_PARS + (opts.ground ? GROUND_PARS : ''))
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + PAINT_APPLY)
       .replace(
         '#include <opaque_fragment>',
         'outgoingLight += diffuseColor.rgb * lampLight(vWp) * ' +
@@ -116,7 +135,39 @@ export function tex(c, rep = true, srgb = true) {
   t.needsUpdate = true;
   return t;
 }
-let seed = 7;
+// Flash lane J07b, painted textures: a surface tile softened into a painted one. A blurred copy of the tile is laid
+// over it at look.paint_soften's share, so brick, flags and boards lose the photographic crispness of their edges,
+// then broad soft washes of slate and of brick are floated over the drying surface. Its own generator keeps the
+// shared seed untouched, so every tile after a painted one is drawn as it was.
+const PAINT_SOFTEN = lookNum('look.paint_soften');
+function paintCanvas(c) {
+  const w = c.width,
+    h = c.height,
+    o = canvas(w, h),
+    x = o.getContext('2d');
+  let ps = ((w * 7919 + h * 104729) % 2147483646) + 1;
+  const pr = () => ((ps = (ps * 16807) % 2147483647), ps / 2147483647);
+  x.drawImage(c, 0, 0);
+  x.save();
+  x.globalAlpha = PAINT_SOFTEN[0];
+  x.filter = 'blur(1.6px)';
+  x.drawImage(c, 0, 0);
+  x.restore();
+  const tints = ['150,160,172', '120,88,70', '98,108,116', '146,126,100', '84,90,98'];
+  const n = Math.round(PAINT_SOFTEN[1] * 40);
+  for (let i = 0; i < n; i++) {
+    const cx = pr() * w,
+      cy = pr() * h,
+      r = Math.min(w, h) * (0.16 + pr() * 0.45),
+      t = tints[Math.floor(pr() * tints.length)],
+      g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, `rgba(${t},${0.035 + pr() * 0.05})`);
+    g.addColorStop(1, `rgba(${t},0)`);
+    x.fillStyle = g;
+    x.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  return o;
+}
 const rr = () => {
   seed = (seed * 16807) % 2147483647;
   return seed / 2147483647;
@@ -250,7 +301,7 @@ export function brickTex(kind, courseMm, reliefGain) {
       x.fillStyle = g;
       x.fillRect(rr() * S, 0, 6 + rr() * 22, S * rr());
     }
-    return done(tex(c));
+    return done(tex(paintCanvas(c)));
   }
   x.fillStyle = P[0];
   x.fillRect(0, 0, S, S);
@@ -276,7 +327,7 @@ export function brickTex(kind, courseMm, reliefGain) {
     x.fillStyle = g;
     x.fillRect(rr() * S, 0, 5 + rr() * 30, S * (0.3 + rr() * 0.7));
   }
-  return done(tex(c));
+  return done(tex(paintCanvas(c)));
 }
 export function slateTex() {
   const S = 256,
@@ -291,7 +342,7 @@ export function slateTex() {
     }
   speckle(x, S, 2500, 0.2);
   speckle(x, S, 300, 0.25, '120,140,90');
-  return tex(c);
+  return tex(paintCanvas(c));
 }
 export function groundTex(kind) {
   const S = 512,
@@ -315,7 +366,7 @@ export function groundTex(kind) {
       hx.fillStyle = `rgb(${v},${v},${v})`;
       hx.fillRect(rr() * S, rr() * S, 2, 2);
     }
-    return { map: tex(c), normalMap: normalFrom(h, 1.2) };
+    return { map: tex(paintCanvas(c)), normalMap: normalFrom(h, 1.2) };
   }
   if (kind === 'flags') {
     x.fillStyle = '#34322e';
@@ -345,7 +396,7 @@ export function groundTex(kind) {
       x.arc(rr() * S, rr() * S, 1.5 + rr() * 2, 0, 7);
       x.fill();
     }
-    return { map: tex(c), normalMap: normalFrom(h, 1.5) };
+    return { map: tex(paintCanvas(c)), normalMap: normalFrom(h, 1.5) };
   }
   // setts
   x.fillStyle = '#1b1b1c';
@@ -370,7 +421,7 @@ export function groundTex(kind) {
       hx.fill();
     }
   speckle(x, S, 9000, 0.25);
-  return { map: tex(c), normalMap: normalFrom(h, 2.4) };
+  return { map: tex(paintCanvas(c)), normalMap: normalFrom(h, 2.4) };
 }
 export function plainTex(kind) {
   const S = 256,
@@ -449,7 +500,7 @@ export function plainTex(kind) {
     x.fillRect(0, 0, S, S);
     speckle(x, S, 5000, 0.08);
   }
-  return tex(c);
+  return tex(paintCanvas(c));
 }
 // windows: column 0 dark, 1 warm lit, 2 net curtain lit, 3 the blue of a television
 export function windowTex() {

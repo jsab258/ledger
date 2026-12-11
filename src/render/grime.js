@@ -56,14 +56,18 @@ const MAIN_V = `{ vec4 gp_ = vec4(transformed, 1.0);
 #endif
   vGp = (modelMatrix * gp_).xyz;
   vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, normalize(mat3(modelMatrix) * normal).y); }`;
-const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; varying vec3 vGp; varying vec4 vGr;
+const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; uniform vec4 uBrush; uniform vec3 uBrushCast; varying vec3 vGp; varying vec4 vGr;
 float gHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float gNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(gHash(i), gHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 0.0)), gHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
              mix(mix(gHash(i + vec3(0.0, 0.0, 1.0)), gHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 1.0)), gHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }`;
 // uGrimeK: the foot band's height, the upward gain, the piece tint's share, the film's share
 const MAIN_F = `float gFine = gNoise(vGp * uMacro.z), gWide = gNoise(vGp * uMacro.z * 0.23 + 17.0);
-  diffuseColor.rgb *= 1.0 + uMacro.x * ((gFine * 0.5 + gWide * 0.5) * 2.0 - 1.0) + uGrimeK.z * vGr.y;`;
+  diffuseColor.rgb *= 1.0 + uMacro.x * ((gFine * 0.5 + gWide * 0.5) * 2.0 - 1.0) + uGrimeK.z * vGr.y;
+  // J07b: a stretched noise paints a brush stroke (fast across, slow along), then a broad wash lays a cool cast
+  float gBrush = gNoise(vec3(vGp.x * uBrush.y, vGp.y * uBrush.y * uBrush.z, vGp.z * uBrush.y));
+  diffuseColor.rgb *= 1.0 + uBrush.x * ((gBrush * 0.65 + gWide * 0.35) * 2.0 - 1.0);
+  diffuseColor.rgb *= mix(vec3(1.0), uBrushCast, uBrush.w * (0.4 + 0.6 * gWide));`;
 const FOOT_F = `diffuseColor.rgb *= 1.0 - uMacro.w * uGrimeK.w * gWide;
   diffuseColor.rgb *= 1.0 + uGrimeK.y * max(vGr.w, 0.0) * vGr.z;
   diffuseColor.rgb *= 1.0 - uFoot * uMacro.w * vGr.z * (1.0 - smoothstep(0.0, uGrimeK.x, vGr.x)) * (0.75 + 0.5 * gFine);`;
@@ -110,6 +114,8 @@ export function grimed(mat, name = 'default') {
     sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
     sh.uniforms.uFoot = { value: new THREE.Vector3(...FOOT_RGB.map((v) => (1 - v) / DEFAULT_GRIME)) };
     sh.uniforms.uGrimeK = { value: new THREE.Vector4(FOOT_M, UP_GAIN, PIECE_TINT, FILM) };
+    sh.uniforms.uBrush = { value: new THREE.Vector4(P_BRUSH[0], P_BRUSH[1], P_BRUSH[2], P_BRUSH_WASH) };
+    sh.uniforms.uBrushCast = { value: new THREE.Vector3(...P_BRUSH_CAST) };
     if (pr) {
       sh.uniforms.uPaint = { value: new THREE.Vector4(pr[0], pr[1], pr[2], pr[3]) };
       sh.uniforms.uChip = { value: new THREE.Vector4(P_CHIP[0], P_CHIP[1], P_CHIP[2], P_CHIP[3]) };
