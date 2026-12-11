@@ -14,7 +14,7 @@ Judged against the design as it stands: BLUEPRINT-12's general rules G01 to G32,
 | unclear | 0 |
 | **all** | **500** |
 
-Most of the first 500 now fall under a general rule. The 12 special ones rest on a rule written for that very case: the car-theft part, the chase parts, fence pricing, hygiene, wet-road driving, the panda car, the funeral wardrobe, the quay edge, the clown costume, the bank door, the bent detective's tip-off and the car-under-the-quay stop.
+Most of the first 500 now fall under a general rule. The 12 special ones rest on a rule written for that very case: the car-theft part, the police chase parts, the ram and the quay edge, fence pricing, hygiene, no hunger, wet-road driving, blood at the launderette, the bent detective's tip-off, the funeral wardrobe, the quay crash and the woman's dress.
 
 ## Missing general mechanisms, largest first
 
