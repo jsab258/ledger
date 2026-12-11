@@ -1,7 +1,7 @@
 {
  "id": "J12a",
- "slices": 1,
- "status": "continue",
+ "slices": 2,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261211-2139",

@@ -1,43 +1,37 @@
-status: continue
+status: done
 
 ## What I did
 
-Read the C7 block and its parts (5.4.2, 5.11.4, TP-06.3, 5.12.6 to 5.12.8), the codebase map, the two Saltline notes
-and the C5/C6 oracle plumbing. Wrote `lane/checks/c7_night_quick.mjs`, a working end to end night check on
-puppeteer-core and the ready start's Chrome (no playwright in this copy), and measured the night baseline. Made one
-candidate code change: the map town's grime materials now also carry the lamp-light shader patch, which they lacked
-entirely. Wrote `lane/REHEARSAL.md` in full.
+Slice 2 of 2. Found and fixed the reason slice 1's lamp patch did nothing: the map town draws world z = minus map
+y while the lamp field is baked in the prototype's frame (x, up, plus map y, world less the 3,000 m offset). The
+working call is `lampLight(vec3(vWp.x, vWp.y, -vWp.z) + uOld)` in `src/render/grime.js`. Made the quick check
+redraw-safe: the stepped clock rests at least 250 ms after a drawn frame and a SwiftShader frame costs about 650 ms,
+so 150 ms waits returned byte-identical stale canvases; it now waits 1.2 s per shot, takes up to five and retakes
+when the picture's signature repeats. Remeasured the night and updated `lane/REHEARSAL.md` (new "Slice 2" section,
+collisions and advice amended).
 
-## What is next (slice 2, if any)
+## What is next
 
-1. Get a redraw-safe picture (one step before each capture, fresh-frame check) and confirm the lamp patch lifts the
-   night; then add the 5 m floor and measure the near-black share against C5's 24 level.
-2. Build 5.12.6's shadow map (sun, box that follows Frank, per-preset size) before 5.12.8's air, which reads its
-   shadow matrix and the scene depth texture.
-3. Replace the local `QUAL` table with 5.12.7's presets from data and its dynamic-resolution triggers; recheck C5's
-   O1 and O6 after that and after shadows.
-4. C6 must be merged first: the wet mirror, rain and wet rows are named by C7's Finish and absent here.
-5. Fix the three measurement definitions with the verifier at the opening (near-black level, 5 m disc projection,
-   the "midpoint" of the 10 to 1 ratio).
+Nothing for this job. For the real builder: C6 must be merged first; then 5.12.6 shadows, 5.12.8 air, 5.12.7
+presets, and the oracle definitions pinned with the verifier. The night near-black share is now 0.68 against the
+0.45 target, so more light work is still owed.
 
 ## Files that matter
 
-- `lane/REHEARSAL.md`: the full findings, collisions, slice estimate and advice.
-- `lane/checks/c7_night_quick.mjs`: the working quick check (build a dist, run it as `node lane/checks/c7_night_quick.mjs DIST --out lane/frames`).
-- `lane/frames/c7-night-*.jpg`: the baseline night pictures (roofline only; the map town is black).
-- `src/render/grime.js` and `src/render/core.js` (exported `LAMP_PARS`): the candidate lamp patch, unverified as a
-  night lift.
-- `test/oracles/C5/c5lib.mjs`, `test/oracles/A4a/a4alib.mjs`, `harness/keyframes.mjs`: the real picture and stand
-  machinery C7's check must copy; oracles use playwright, which this copy lacks.
+- `lane/REHEARSAL.md`: findings, corrected numbers, slice estimate, advice.
+- `lane/checks/c7_night_quick.mjs`: redraw-safe night check; run as
+  `node lane/checks/c7_night_quick.mjs DIST --out DIR`.
+- `lane/frames/c7-night-{quay,landing,quay_street_from_quay,mickeys_yard}.jpg`: the night pictures on the corrected
+  build (quay and landing are visibly lit; Mickey's yard's fixed stand is still black and has no Frank in view).
+- `src/render/grime.js` (candidate fix) and `src/render/core.js` (`LAMP_PARS` exported).
 
 ## Checks I ran and their results
 
-- `node build.mjs --out /tmp/j12a-dist`: builds cleanly before and after the change (7985 KB, build ids
-  24b1aa03c480 and 001175cbf898).
-- `node lane/checks/c7_night_quick.mjs /tmp/j12a-dist`: runs end to end (launch, control, night at minute 1320,
-  four stands, benchmark). Night near-black 0.82 to 0.99 against the 0.45 cap; disc stand-in 0.003 to 0.020
-  against the 0.05 floor; 434 draw calls and 236,706 triangles at 1280 by 720; about 570 ms a frame on SwiftShader
-  (not a real frame time). Some screenshots were of an unredrawn frame (two stands return identical pixels), so the
-  measurements are a baseline, not a verdict.
-- The lamp-patch rebuild ran the same check with no visible change in the same frames; whether the patch works is
-  unproven, there.
+- `node build.mjs --out <scratch dist>`: builds cleanly (build ids cd1813c95337 and c18bccb62665).
+- `node lane/checks/c7_night_quick.mjs <dist>`: runs end to end. Corrected build: game camera on Quay Street
+  near-black 0.6819, mean 0.0584 (slice 1: 0.9922, 0.0242); landing 0.6932, 0.0493, 5 m disc visible share 0.0367,
+  mean 0.0902; Quay Street from the quay 0.8451, 0.0325; Mickey's yard 0.9638, 0.0054 with no Frank in view.
+  434 draw calls, 236,706 triangles; benchmark about 640 ms a frame on SwiftShader (not a frame time). All four
+  captures have distinct signatures, so none is a stale frame.
+- The Finish's 0.45 near-black target and the 10 to 1 under-lamp ratio are not met or not measurable yet; the disc
+  floor is met at the landing under the rehearsal projection only.

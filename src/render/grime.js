@@ -126,7 +126,9 @@ export function grimed(mat, name = 'default') {
       .replace('#include <common>', '#include <common>\n' + PARS_F + LAMP_PARS + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + MAIN_F + (pr ? '\n' + PAINT_F : '') + '\n' + FOOT_F)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ROUGH_F + (pr ? '\n' + PAINT_ROUGH_F : ''))
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * lampLight(vWp);\n#include <opaque_fragment>');
+      // 5.4.2: the map town stands in map.json's frame (world z = minus map y), the lamp field is baked in the
+      // prototype's frame (x, up, plus map y, world less OLD): mirror z, then let lampLight's own uOld shift undo.
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * lampLight(vec3(vWp.x, vWp.y, -vWp.z) + uOld);\n#include <opaque_fragment>');
   };
   mat.customProgramCacheKey = () => 'grime' + row.join(',') + (pr ? 'paint' + pr.join(',') : '');
   return mat;
