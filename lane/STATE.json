@@ -2,7 +2,24 @@
  "id": "L03",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261211-2327",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 38.0,
+   "dollars": 0.3839,
+   "tokens": {
+    "fresh_input": 260945,
+    "cache_read": 81094272,
+    "cache_write": 0,
+    "output": 169048
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": ""
+  }
+ ],
  "frames_at": "lane-20261211-2327",
  "minutes": 38.0,
  "dollars": 0.3839
