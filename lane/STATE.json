@@ -2,7 +2,24 @@
  "id": "J05",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261211-1458",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 24.4,
+   "dollars": 0.1511,
+   "tokens": {
+    "fresh_input": 167998,
+    "cache_read": 28529024,
+    "cache_write": 0,
+    "output": 67194
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": ""
+  }
+ ],
  "frames_at": "lane-20261211-1458",
  "minutes": 24.4,
  "dollars": 0.1511
