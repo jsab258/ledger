@@ -1,0 +1,27 @@
+{
+ "id": "TJ",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-drytest-1",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "rankings": [
+   "B > A",
+   "A > B"
+  ],
+  "mean_place": {
+   "Fable": 1.5,
+   "Flash": 1.5
+  },
+  "order": [
+   "Fable",
+   "Flash"
+  ]
+ },
+ "winner": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/fable"
+}

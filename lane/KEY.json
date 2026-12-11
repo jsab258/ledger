@@ -1,0 +1,12 @@
+{
+ "A": {
+  "name": "Fable",
+  "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/fable",
+  "count": 16
+ },
+ "B": {
+  "name": "Flash",
+  "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/flash",
+  "count": 16
+ }
+}
