@@ -1,7 +1,7 @@
 {
  "id": "J06c",
- "slices": 1,
- "status": "continue",
+ "slices": 2,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261211-1950",
@@ -20,7 +20,7 @@
    "note": ""
   }
  ],
- "frames_at": "lane-20261211-1950",
- "minutes": 8.0,
- "dollars": 0.079
+ "frames_at": "lane-20261211-2008",
+ "minutes": 20.6,
+ "dollars": 0.1178
 }
