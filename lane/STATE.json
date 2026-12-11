@@ -1,7 +1,7 @@
 {
  "id": "J06a",
  "slices": 1,
- "status": "done",
+ "status": "set aside",
  "runs": [
   {
    "run": "lane-20261211-1632",
@@ -22,5 +22,6 @@
  ],
  "frames_at": "lane-20261211-1632",
  "minutes": 19.6,
- "dollars": 0.1484
+ "dollars": 0.1484,
+ "void": "advisor, 11 Dec 17:20: this run copied Fable's green C5 from origin/stage-1-build instead of building it, so its frames are not Flash's work and never go to a judge; J06d replaces it, and the J05 and J06 briefs now forbid copying"
 }
