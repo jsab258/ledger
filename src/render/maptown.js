@@ -324,11 +324,13 @@ export function buildMapTown(scene, offset, renderer) {
   if (offset) root.position.set(-offset.x, 0, -offset.z);
   scene.add(root);
   mapTown.root = root;
-  const L = (o) => new THREE.MeshLambertMaterial(o);
+  // every map-town surface takes the town's lamp light, sampled in the field's own frame; the ground also takes
+  // core.js's reflection and puddle pass
+  const L = (o) => lit(new THREE.MeshLambertMaterial(o), { mapFrame: true });
   // wet ground: a standard material carrying the texture's normal map, given core.js's reflection and puddle pass
   const ground = (t, puddle = 0.6, rough = 0.84) => {
     const o = typeof t === 'string' || t.isTexture ? { map: t } : { map: t.map, normalMap: t.normalMap || null };
-    return lit(new THREE.MeshStandardMaterial(Object.assign({ side: THREE.DoubleSide, roughness: rough, metalness: 0.03 }, o)), { ground: true, puddle });
+    return lit(new THREE.MeshStandardMaterial(Object.assign({ side: THREE.DoubleSide, roughness: rough, metalness: 0.03 }, o)), { ground: true, puddle, mapFrame: true });
   };
   const paints = new Map();
   const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));

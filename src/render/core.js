@@ -64,8 +64,11 @@ const GROUND_APPLY = `
   outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
 }`;
-// Give a standard material the town's lamp light (and, for ground, the wet reflections).
+// Give a standard material the town's lamp light (and, for ground, the wet reflections). `mapFrame` is for the
+// map town: its world z runs as minus map y with the 3,000 m offset, so the lamp field's own frame is z negated
+// (light.js bakes the field in map coordinates).
 export function lit(mat, opts = {}) {
+  const lampAt = opts.mapFrame ? 'lampLight(vec3(vWp.x, vWp.y, -vWp.z))' : 'lampLight(vec3(vWp.x, vWp.y, -vWp.z) + uOld)';
   mat.onBeforeCompile = (sh) => {
     for (const k in U) sh.uniforms[k] = U[k];
     sh.vertexShader = sh.vertexShader
@@ -78,14 +81,14 @@ export function lit(mat, opts = {}) {
       .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : ''))
       .replace(
         '#include <opaque_fragment>',
-        'outgoingLight += diffuseColor.rgb * lampLight(vWp) * ' +
+        'outgoingLight += diffuseColor.rgb * ' + lampAt + ' * ' +
           (opts.gain || 1).toFixed(2) +
           ';\n' +
           (opts.ground ? GROUND_APPLY.replace('PUDDLE', (opts.puddle ?? 1).toFixed(2)) : '') +
           '\n#include <opaque_fragment>',
       );
   };
-  mat.customProgramCacheKey = () => 'lit' + (opts.ground ? 'G' + (opts.puddle ?? 1) : '') + (opts.gain || 1);
+  mat.customProgramCacheKey = () => 'lit' + (opts.mapFrame ? 'M' : '') + (opts.ground ? 'G' + (opts.puddle ?? 1) : '') + (opts.gain || 1);
   return mat;
 }
 export function lampMapTexture() {

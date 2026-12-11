@@ -8,7 +8,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
-import { LOOK, lookNow, gradeUniforms, exposureNow, setIndoor } from './look.js';
+import { LOOK, lookNow, gradeUniforms, exposureNow, setIndoor, sunElevationDeg } from './look.js';
 import { town } from './town.js';
 import { WATER } from '../map.js';
 
@@ -464,7 +464,9 @@ export function frame(dt, t, cost) {
     ins = fx.inside,
     camRoom = roomAtCamera(camera.position),
     litInside = ins || !!camRoom;
-  const dusk = Math.exp(-Math.pow((h - 18.0) / 0.85, 2)) + Math.exp(-Math.pow((h - 7.0) / 0.8, 2)) * 0.8;
+  const dusk = Math.exp(-Math.pow((sunElevationDeg() + 1.2) / 4.0, 2)); // the west's glow about the sun's setting
+  const sunUp = Math.max(0.08, clamp((sunElevationDeg() + 5) / 6.5, 0, 1)); // no direct sun once it is below the horizon
+  const wl = Math.max(n, s.on * 0.55); // windows and the town's glow come on with the lamps, not only at full night
   U.uTime.value = t;
   U.uWet.value = w.wet;
   U.uRain.value = w.rain;
@@ -473,11 +475,11 @@ export function frame(dt, t, cost) {
   U.uFerry.value.w = s.ferry ? 0 : 1;
   const gloom = clamp(w.rain * 0.5 + w.mist * 0.3, 0, 0.5);
   U.uWinLevel.value =
-    n * (h >= 16.5 && h < 22.5 ? 0.62 : h >= 22.5 || h < 0.5 ? 0.3 : h < 5.5 ? 0.05 : 0.42) +
-    (1 - n) * 0.1 * gloom;
+    wl * (h >= 16.5 && h < 22.5 ? 0.62 : h >= 22.5 || h < 0.5 ? 0.3 : h < 5.5 ? 0.05 : 0.42) +
+    (1 - wl) * 0.1 * gloom;
   U.uShopLit.value.set(
     h >= 8 && h < 17.6 ? 0.07 + 0.93 * Math.max(n, gloom * 0.25) : 0,
-    h >= 16.5 && h < 23.6 ? 0.2 + 0.8 * n : 0,
+    h >= 16.5 && h < 23.6 ? 0.2 + 0.8 * wl : 0,
     h >= 8.5 || h < 0.6 ? 0.14 + 0.86 * n : 0,
   );
   // sky, fog, sun
@@ -490,7 +492,7 @@ export function frame(dt, t, cost) {
       .lerp(C.horN, n)
       .lerp(C.horK, dusk * 0.7);
   top.multiplyScalar(1 - 0.25 * w.rain * (1 - n));
-  sky.material.uniforms.uGlow.value = n * 0.16;
+  sky.material.uniforms.uGlow.value = wl * 0.16;
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
   scene.fog.density = ins ? 0 : 0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015;
@@ -499,7 +501,7 @@ export function frame(dt, t, cost) {
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = litInside ? 0.1 : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
+  sun.intensity = litInside ? 0.1 : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain) * sunUp;
   const sa = ((h - 6) / 12) * Math.PI;
   sun.position.set(
     camera.position.x - Math.cos(sa) * 80,

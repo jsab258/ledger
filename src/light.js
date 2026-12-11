@@ -1,11 +1,14 @@
 // One light field for both the picture and the rules. The same numbers draw the lamp pools on the ground
 // and decide how far away Tom can be seen. Pure maths, baked once into a grid.
-import { clamp, hyp, inRect } from './util.js';
+import { clamp, hyp, inRect, smooth } from './util.js';
 import { BOUNDS, LAMPS, GLOWS, SHADE, los } from './map.js';
-import { hour } from './state.js';
-import { nightF } from './seeing.js';
+import { G, hour } from './state.js';
 import { RULES } from './rules.js';
+import LW from '../data/light-weather.json' with { type: 'json' };
+import { sunElevationDeg } from './render/look.js';
 const LIGHTS = RULES.light;
+const LUX = LW.elevation_keys.curves.clear_sky_lux;
+const LAMP_RULE = LW.lamp_rule;
 
 const LIGHT = RULES.light;
 export const CELL = LIGHT.gridCellMetres;
@@ -59,11 +62,29 @@ function sample(c, x, z) {
     k = j * GW + i;
   return (f[k] * (1 - u) + f[k + 1] * u) * (1 - v) + (f[k + GW] * (1 - u) + f[k + GW + 1] * u) * v;
 }
-// What is switched on at this hour. The same values go to the shaders as uniforms.
+// The clear-sky illuminance at a sun elevation, log interpolation between light-weather.json's keys (the same
+// curve the lamp rule's strike times were computed from).
+function clearSkyLux(elev) {
+  const k = LUX.keys.slice().sort((a, b) => a[0] - b[0]);
+  if (elev <= k[0][0]) return k[0][1];
+  if (elev >= k[k.length - 1][0]) return k[k.length - 1][1];
+  for (let i = 0; i < k.length - 1; i++) {
+    const [e0, v0] = k[i], [e1, v1] = k[i + 1];
+    if (elev >= e0 && elev <= e1) {
+      const f = (elev - e0) / (e1 - e0);
+      return LUX.log ? Math.exp(Math.log(v0) + f * (Math.log(v1) - Math.log(v0))) : v0 + f * (v1 - v0);
+    }
+  }
+  return k[k.length - 1][1];
+}
+// What is switched on at this hour. The same values go to the shaders as uniforms. The night factor and the lamps
+// follow the sun, not a fixed October hour (light-weather.json state_for_elevation and lamp_rule): at 16:50 on
+// 30 October the sun is already below the horizon and the lamps have struck, which a fixed 18.25 hour missed.
 export function lightState(h = hour()) {
-  const n = nightF(h);
-  const span = LIGHT.lampsFullWhenNightAbove - LIGHT.lampsStrikeWhenNightAbove;
-  const on = clamp((n - LIGHT.lampsStrikeWhenNightAbove) / span, 0, 1); // lamps strike as dusk comes down
+  const elev = sunElevationDeg();
+  const n = 1 - smooth(-12, -0.833, elev); // 0 by day, 1 at nautical dusk
+  const wf = LAMP_RULE.overcast_lux_factor[G.weather.kind] ?? LAMP_RULE.overcast_lux_factor.dry_overcast;
+  const on = clamp(1 - (clearSkyLux(elev) * wf) / LAMP_RULE.switch_on_lux, 0, 1); // the photocell; the ramp is the warm-up
   const lateEvening = h >= LIGHT.lateWindowsFromHour && h < LIGHT.lateWindowsUntilHour;
   const late = lateEvening || h < LIGHT.lateWindowsAgainAfterMidnightUntilHour ? 1 : 0;
   const early = h >= LIGHT.earlyWindowsFromHour && h < LIGHT.earlyWindowsUntilHour ? 1 : 0;
