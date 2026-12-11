@@ -9,7 +9,7 @@ It is written from the three C5 builds, the Saltline code and look notes, bluepr
 1. Read the step block first. It names the Builds, the Reads, the Proves and the Finish. Every Builds row must have a home in the code. A look step that builds only the grade is not the step.
 2. Read every part with `part.py`. The parts under 5.12 are the method; the parts they supersede (5.4.1, 5.4.3, 5.10) are the standards.
 3. Read `FINISH-1.md`, the step's oracles and `harness/keyframe-rubric.json`. The oracles are screens. The judge's eye, the three finish pictures and the blind comparison are the gate.
-4. Every number goes in a data file with a `src`. A number missing at start is a fault, never a default written in code. A departure from the blueprint is a DECISIONS line with the two pictures.
+4. Every number goes in a data file with a `src`. A number missing at start is a fault, never a default written in code. Register a new data file in `src/game/spine_files.js` and `data/schemas.json` so it reaches the page and is validated. A departure from the blueprint is a DECISIONS line with the two pictures.
 5. The finish pictures are one grey day, one bright spell after rain and one night, on Quay Street, beside the Hook sheet, KCD2 frames and the dated photographs. The grey day comes first; the other two prove the same grade and light carry.
 6. Keep the cost ledger. Use the bench (`perf()`) and label every cost as a note estimate until it is measured on his PC.
 
@@ -202,7 +202,7 @@ Where it shows: C5 O7 (no cloud deck in the look code); the sky in every street 
 
 What it is: the frame's corners darken with the same light value the watchers use, so the picture carries the stealth cue; and three colour-blind filters move the colour a viewer cannot tell apart into channels they can. Neither cue may rely on colour alone.
 
-How here: the light cue is in the grade pass: `corner = clamp(base + 0.25 * (1 - lightAtFrank), 0, 0.7)`, multiplied by a radial `smoothstep` with the inner and outer radii moved by `light`. The filters: `src/render/look.js` `colourFilter()` with the three Machado 2009 matrices at severity 1 in linear RGB, shifting the lost colour across by `look.colour_filter_shift` 0.7; set the 3 by 3 uniform in the grade. The high-contrast edge is optional (AX-11 item 10b, off by default). Test the cues through the three simulations, not only on the normal picture.
+How here: the light cue is in the grade pass: `corner = clamp(base + 0.25 * (1 - lightAtFrank), 0, 0.7)`, multiplied by a radial `smoothstep` with the inner and outer radii moved by `light`. The filters: `src/render/look.js` `colourFilter()` with the three Machado 2009 matrices at severity 1 in linear RGB, shifting the lost colour across by `look.colour_filter_shift` 0.7; set the 3 by 3 uniform in the grade. The setting is a row in `src/ax_options.js` (`COLOUR_FILTER`) with its words in `data/ui-text.json`; the motion-blur switch is the same pattern. The high-contrast edge is optional (AX-11 item 10b, off by default). Test the cues through the three simulations, not only on the normal picture.
 
 Source: blueprint AX-11; Fable `colourFilter` and the grade shader; C5 O8 and B6.
 
