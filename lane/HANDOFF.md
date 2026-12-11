@@ -23,5 +23,6 @@ Checks run and their results
 - Build: node build.mjs, build 51223ce47713.
 - O6 on both seeds: machine screens PASS; worst near-black 0.0576 against 0.9; luma spread 19.52 to 67.05; fails only as "judge owed".
 - O8: 40 frames, 20 a seed, with cues; every colour-blind simulation passes the machine screens; fails only as "judge owed".
+- O1 to O5 not re-run: O1 alone was still going after four minutes under this build and was stopped. Their code and data (look.js, light-weather.json) are untouched this slice.
 - O7: PASS, 186 files, nothing on 5.12.9's list.
 - Frames: all six under 500 KB (130 to 195 KB).
