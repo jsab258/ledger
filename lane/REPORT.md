@@ -58,7 +58,7 @@ copied into lane/ next slice.
 
 ## Five lines on landing on Monday
 
-1. Not yet. The selftest and the set-up are sound (24 of 24; four build ids match the real sessions; check 1 clean on every real copy), but three faults make green steps fail or drop a check, and the full replay did not finish on this box.
+1. Not yet. The selftest and the set-up are sound (24 of 24; four build ids match the real sessions; check 1 clean on every real copy), but four faults make green steps fail or drop a check (SCRIPT-FAULTS 2 to 5), and the full replay did not finish on this box.
 2. A6's real failure is caught in part: check 3's O2 fails under route pick (this run on seed 1990 at character 3,823, and a direct route R on seed 20261207 at character 1,053, the place Opus wrote), so the fault is seen even though its seed and route move with the run and the load. Check 7 names 7.8, AX-09 and D35 of the six (it misses AX-07, AX-04 and 6.4, and adds TP-04 and TP-06.5). Check 6 fails on the script's own path, so a full run would also fail for a wrong reason.
 3. Check 2 fails C5 on O6 and O8 as "judge owed"; the real verifier judged those halves and passed them. Check 3 is n/a on C5 (its hook is inside the oracle) and blind to A5's applied route, which the runner keeps in its records, not in the oracle detail. Mend all three (SCRIPT-FAULTS 2, 3 and 4).
 4. Check 6's cover check looks for production/ inside the trusted folder and fails here (SCRIPT-FAULTS 5). Confirm the build machine's trusted layout or give cover_check.py a --repo, and make check 1 say "the base predates the heartbeat commit" instead of a breach when a base is picked too early (SCRIPT-FAULTS 1).
