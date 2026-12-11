@@ -26,6 +26,6 @@ Checks run and their results
 - O8: 40 frames, 20 a seed, with cues; every colour-blind simulation passes the machine screens; fails only as "judge owed".
 - O5: PASS. It first failed on two counts, both fixed: the radio's lettering used Georgia, not a listed face, so it now uses Marcellus SC and Fraunces; and the OFL licence texts were missing from this sparse copy though already in the tree, so they were restored to the working copy and the build ships them.
 - O2: PASS and O4: PASS (build 51223ce47713, before the radio font change, which neither test reads).
-- O1 not run: it was still going after four minutes under this build and was stopped. The code it reads is untouched.
+- O1 not run: it was still going after four minutes under the earlier build and was stopped. The code it reads is untouched.
 - O7: PASS, 186 files, nothing on 5.12.9's list.
 - Frames: all six under 500 KB (130 to 195 KB).
