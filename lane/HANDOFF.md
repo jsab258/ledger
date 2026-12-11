@@ -1,13 +1,11 @@
-status: continue
+status: done
 
-# Hand-off, J09d slice 2
+# Hand-off, J09d slice 3
 
-What I did: judged rows 91 to 180 of the 350 HUNT questions (the nine angles from Out-of-world knowledge to Two things at once) against the design as it now stands, and added one row each to lane/ANSWERS.csv with the eight columns the brief names. Rewrote lane/SUMMARY.md for rows 1 to 180. Last row done: 180, id B3-C-10. Committed in one commit for this slice.
+What I did: judged rows 181 to 350 of the 350 HUNT questions (the angles from Chance to the end of the file) against the design as it now stands, and added one row each to lane/ANSWERS.csv with the eight columns the brief names. Rewrote lane/SUMMARY.md for all 350 rows. Last row done: 350, id B5-A6-10. All 350 rows are now judged.
 
-What is next: rows 181 to 350 (the angles Chance through the rest of the file). Slice 3 starts at row 181. The method is the same: read id and question from the source by row number, give a verdict from the brief's six, name the part numbers or rule ids, one or two sentences of the game's answer, and a gap only for partly and none.
+What is next: nothing in this file. A later slice would be a check, not new judging. The five missing general mechanisms in SUMMARY.md all come from rows 1 to 180; this slice added none.
 
-Files that matter: lane/ANSWERS.csv (180 data rows plus header), lane/SUMMARY.md (counts and the five missing mechanisms), production/lane/blueprint/questions/angles/HUNT-QUESTIONS.csv (source). Design read this slice: canon.md (era, content rule, brands); BLUEPRINT-02 2.3.1, 2.3.2, 2.4.1 to 2.4.5, 2.6.1 to 2.6.11, 2.7.11 to 2.7.13, 2.8.2, 2.14, 2.14.2, 2.15.1, 2.16, 2.17; BLUEPRINT-03 3.6.1 to 3.6.4; BLUEPRINT-07 7.8; BLUEPRINT-08 AX-07, AX-10, 8.8, RT-15, 8.11.3; FOUNDATION A.1 and A.3; RULES.md, RULES-WHOLEGAME.md and RULES-R01-R23.md.
+Files that matter: lane/ANSWERS.csv (350 data rows plus header), lane/SUMMARY.md (counts, five missing mechanisms, 22 scope rulings), production/lane/blueprint/questions/angles/HUNT-QUESTIONS.csv (source). Design read this slice: canon.md; RULES.md, RULES-WHOLEGAME.md and angles/RULES-R01-R23.md; BLUEPRINT-12's headings; and the parts named in the source rows.
 
-Checks I ran and their results: ANSWERS.csv has 180 data rows after its header, one per source row 1 to 180 in order, ids unique, and every question read from the source by row number, never typed. Every row's verdict is one of the brief's six; gap text appears only on the five partly rows; no em or en dashes and no non-ASCII in the new text. Counts so far: general 167, partly 5, out of scope 8.
-
-Judgements to carry on: my three new partly rows are B2-C-10 (no table says which deeds get a caution and which a charge), B2-A5-01 (written street lines are not tied to a fact the speaker holds) and B3-A3-08 (no general rule for an official body's enquiry beyond the police and Customs). Seven of my rows are out of scope on canon: four on drink or gambling (line 132), one on a real brand (line 216), one on a christening (lines 149 and 153), one on a real public figure in live talk (line 216). Rows 114 and 117, partly under the old design, are general now because 7.8's 1 December follow-up saves a talk at its last completed exchange. Rows 161, 162 and 169 are general now because 2.8.2's county court and bailiff line exists.
+Checks I ran and their results: ANSWERS.csv has 350 data rows after its header, one per source row 1 to 350 in order, ids unique, and every question and id read from the source by row number, never typed. Every verdict is one of the brief's six. Counts: general 323, partly 5, out of scope 22, special 0, none 0, unclear 0. The 170 new rows are all ASCII with no em or en dashes; gaps appear only on the five older partly rows. The 14 new scope rows are 1 canon ruling on Mickey's death, 1 on listening devices, 10 on no mods at release, 1 on no stats, and 1 on gossip never growing above what was seen.
