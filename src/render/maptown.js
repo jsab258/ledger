@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries } from './core.js';
+import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, xform, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -338,17 +338,18 @@ export function buildMapTown(scene, offset, renderer) {
     flags: ground(groundTex('flags').map),
     setts: ground(groundTex('setts').map),
     planks: ground(plainTex('planks')),
+    deck: L({ map: plainTex('planks'), color: '#b3aea2' }),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),
     plaster: L({ color: '#cbbf9f', side: THREE.DoubleSide }),
-    plasterDim: L({ color: '#9c9076', side: THREE.DoubleSide }),
-    linoDim: L({ map: plainTex('lino'), side: THREE.DoubleSide, color: '#8f8977' }),
+    plasterDim: L({ color: '#6b6250', side: THREE.DoubleSide }),
+    linoDim: L({ map: plainTex('lino'), side: THREE.DoubleSide, color: '#5b5749' }),
     sash: L({ map: sashTex() }),
     glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
     // plate glass seen from the street: a faint tint over the room behind it, so the shop reads warm and dim, not a pale box
     streetGlass: new THREE.MeshLambertMaterial({ color: '#9a917e', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }),
-    glassInner: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.BackSide }),
+    glassInner: new THREE.MeshLambertMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.1, depthWrite: false, side: THREE.BackSide }),
     // the soft dark under a piece of furniture
     contact: new THREE.MeshBasicMaterial({ map: contactTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
@@ -926,8 +927,8 @@ export function buildMapTown(scene, offset, renderer) {
     if (dressed) {
       dressOffice(inn, dressed, Lv, t);
       // the office's own tubes and lamp, on: a warm ceiling light so the room reads lit from the street and from inside
-      const lamp = new THREE.PointLight(0xffd9a6, 4.2, 10, 1.35);
-      lamp.position.set(127.675, Lv + 2.52, -11.3);
+      const lamp = new THREE.PointLight(0xffd9a6, 2.2, 10, 1.35);
+      lamp.position.set(127.7, Lv + 2.55, -10.4);
       g.add(lamp);
     }
     // the tubes over the room (rooms.json light: fluorescent tubes)
@@ -1034,7 +1035,7 @@ export function buildMapTown(scene, offset, renderer) {
     root.add(g);
     mapTown.places.set(p.id, g);
     const b = p.bb, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
-    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, 0.3, cx, cy, -0.3, 2)], M.planks, 'landing deck');
+    put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, 0.3, cx, cy, -0.3, 2)], M.deck, 'landing deck');
     const iron = [], piles = [];
     for (let x = b.x0 + 1; x <= b.x1 - 1 + 0.01; x += 4) for (let y = b.y0 + 1; y <= b.y1 - 1 + 0.01; y += 4.5) piles.push(cyl(0.22, 0.26, drop + 2, x, y, -drop - 2.3, 8));
     put(g, piles, M.wood, 'piles');
@@ -1064,6 +1065,17 @@ export function buildMapTown(scene, offset, renderer) {
     for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) fish.push(box(0.44, 0.32, 0.2, b.x0 + 2.4 + i * 0.46, b.y0 + 0.95 + j * 0.34, 0.2 * (i + j)));
     put(g, fish, paint('#a8b0ac'), 'fish boxes');
     put(g, [cyl(0.2, 0.18, 0.5, b.x0 + 1.2, b.y0 + 0.6, 0, 10)], paint('#4a554c'), 'bin');
+    // wet patches and the shadows under the landing's clutter
+    const wet = [];
+    for (const [wx, wy, wr] of [[b.x0 + 4.6, b.y0 + 3.4, 1.5], [cx + 1.2, cy - 0.5, 2.1], [b.x1 - 4.0, b.y0 + 6.6, 1.2], [b.x0 + 3.0, b.y1 - 4.2, 1.7], [cx - 2.4, b.y1 - 7.0, 1.1]]) {
+      wet.push(new THREE.CircleGeometry(wr, 14).rotateX(-Math.PI / 2).scale(1.35, 1, 0.8).translate(wx, 0.012, -wy));
+    }
+    put(g, wet, new THREE.MeshBasicMaterial({ color: '#0a0d0e', transparent: true, opacity: 0.18, depthWrite: false }), 'wet patches');
+    const under = [];
+    for (const [ux, uy, uw, ud] of [[b.x0 + 2.4 + 0.9, b.y0 + 1.0, 2.2, 0.9], [b.x1 - 2.6, b.y0 + 4.5, 1.0, 1.6], [b.x0 + 1.2, b.y0 + 0.6, 0.6, 0.6]]) {
+      under.push(new THREE.PlaneGeometry(uw, ud).rotateX(-Math.PI / 2).translate(ux, 0.016, -uy));
+    }
+    put(g, under, M.contact, 'contact shadows');
     // the gangway down to the boat's berth at the seaward end
     put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway');
     for (const q of doorsOf.get(p.id) || []) {

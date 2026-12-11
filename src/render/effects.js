@@ -61,8 +61,7 @@ export function initRenderer(cv) {
   if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
   renderer.toneMapping = THREE.NoToneMapping; // 5.12.2 first line: the renderer's own tone mapping off; the grade pass maps
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = false; // no shadow maps: the overcast look is built from light and painted contact shadows
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
   // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
@@ -88,17 +87,6 @@ export function initRenderer(cv) {
   scene.add(hemi);
   sun = new THREE.DirectionalLight(0xe4eaee, 1);
   sun.position.set(-60, 90, 40);
-  // the overcast sun still lays a soft shadow over the town: roofs shade the rooms, walls shade the street
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(4096, 4096);
-  sun.shadow.camera.left = -150;
-  sun.shadow.camera.right = 150;
-  sun.shadow.camera.top = 150;
-  sun.shadow.camera.bottom = -150;
-  sun.shadow.camera.near = 1;
-  sun.shadow.camera.far = 500;
-  sun.shadow.bias = -0.0008;
-  sun.shadow.normalBias = 0.06;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -107,12 +95,6 @@ export function initRenderer(cv) {
   scene.add(roomLight);
   // a warm pool from the ceiling of a room, casting the contact shadows the flat fill never gave
   roomSpot = new THREE.SpotLight(0xffd39a, 0, 13, 1.06, 0.9, 1.1);
-  roomSpot.castShadow = true;
-  roomSpot.shadow.mapSize.set(1024, 1024);
-  roomSpot.shadow.bias = -0.0006;
-  roomSpot.shadow.normalBias = 0.02;
-  roomSpot.shadow.camera.near = 0.2;
-  roomSpot.shadow.camera.far = 14;
   roomSpot.visible = false;
   scene.add(roomSpot);
   scene.add(roomSpot.target);
@@ -302,7 +284,7 @@ export function resize(rebuild) {
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 0.92);
+    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 1.15);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
     // 5.12.2 steps 2 to 8: the pin and the eye, the tone map (a fixed blend of ACES and AgX), the one colour grade
