@@ -11,7 +11,7 @@
 // roughness = base + chalk x 0.26 + dirt x 0.3. All of it is drawn in world space and fades before a pixel is wider
 // than its detail, so it cannot shimmer far off.
 // Presentation only. surfacesWithout() is the part's S line: the pieces with no bake or no macro row.
-import { THREE } from './core.js';
+import { THREE, U, LAMP_PARS } from './core.js';
 import { lookNum, lookMacro, lookPaint } from './look.js';
 
 const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
@@ -49,13 +49,13 @@ export function grimeBake(geo, standing = true) {
   geo.setAttribute('aGrime', new THREE.BufferAttribute(a, 3));
   return geo;
 }
-const PARS_V = 'attribute vec3 aGrime;\nvarying vec3 vGp;\nvarying vec4 vGr;';
+const PARS_V = 'attribute vec3 aGrime;\nvarying vec3 vGp;\nvarying vec4 vGr;\nvarying vec3 vWp;';
 const MAIN_V = `{ vec4 gp_ = vec4(transformed, 1.0);
 #ifdef USE_INSTANCING
   gp_ = instanceMatrix * gp_;
 #endif
   vGp = (modelMatrix * gp_).xyz;
-  vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, normalize(mat3(modelMatrix) * normal).y); }`;
+  vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, normalize(mat3(modelMatrix) * normal).y); vWp = vGp; }`;
 const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; varying vec3 vGp; varying vec4 vGr;
 float gHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float gNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
@@ -107,6 +107,7 @@ export function grimed(mat, name = 'default') {
   mat.userData.macro = row;
   if (pr) mat.userData.paint = pr;
   mat.onBeforeCompile = (sh) => {
+    for (const k in U) sh.uniforms[k] = U[k]; // 5.4.2: the map town reads the same lamp field as the rules
     sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
     sh.uniforms.uFoot = { value: new THREE.Vector3(...FOOT_RGB.map((v) => (1 - v) / DEFAULT_GRIME)) };
     sh.uniforms.uGrimeK = { value: new THREE.Vector4(FOOT_M, UP_GAIN, PIECE_TINT, FILM) };
@@ -122,9 +123,10 @@ export function grimed(mat, name = 'default') {
     }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + PARS_V).replace('#include <project_vertex>', '#include <project_vertex>\n' + MAIN_V);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + PARS_F + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : ''))
+      .replace('#include <common>', '#include <common>\n' + PARS_F + LAMP_PARS + (pr ? '\n#define P_RUNS ' + P_RUNS + '\n' + PAINT_PARS_F + ' uniform vec2 uRough;' : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + MAIN_F + (pr ? '\n' + PAINT_F : '') + '\n' + FOOT_F)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ROUGH_F + (pr ? '\n' + PAINT_ROUGH_F : ''));
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + ROUGH_F + (pr ? '\n' + PAINT_ROUGH_F : ''))
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * lampLight(vWp);\n#include <opaque_fragment>');
   };
   mat.customProgramCacheKey = () => 'grime' + row.join(',') + (pr ? 'paint' + pr.join(',') : '');
   return mat;

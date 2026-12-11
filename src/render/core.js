@@ -32,7 +32,7 @@ export const U = {
   uShopLit: { value: new THREE.Vector3(0, 0, 0) },
   uNight: { value: 0 },
 };
-const LAMP_PARS = `
+export const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
 varying vec3 vWp;
 vec3 lampLight(vec3 wp){
