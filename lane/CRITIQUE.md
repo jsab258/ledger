@@ -1,65 +1,36 @@
 **1. The ten things that most keep these frames from Saltline's standard, worst first**
 
-1. **Interior furniture (o6-1990-05, street-to-shop-1990-03).**
-   - The red bench is one red cube. The counter is a slab on a brown box, and the black "dice" boxes and the grey wardrobe block are plain cuboids.
-   - Saltline's props have bevels, wear and many small parts. The bench needs a seat cushion, a separate backrest, piped seams, a chrome rail and a worn vinyl sheen. The counter needs a moulded lip, panelled doors, a kickboard, and a till, telephone, ashtray and paper stacks on top.
-   - The walls are flat brown-grey planes with no skirting, dado, picture rail or ceiling cornice. They also lack a nicotine-stained ceiling, a strip light or a hanging shade, and a scuffed lino or carpet edge.
-   - The pole through the window in 05 reads as a stray cylinder. Make it a visible post or remove it.
+1. **No light source and no cast shadows (o6-1990-02, 03, 04, 01).** Every exterior is lit by flat, even overcast. The gable in 02, the Mickey's corner in 03, the yard walls in 04 and the quay railings in 01 throw no shadow on the ground or on each other. Lamp posts, the taxi and the man on the quay have no contact shadow either, so they look pasted on. Saltline has a low, hard light behind a dark mass, rim light on edges, and deep shade inside the stacks. Give the street one low directional light, with long soft shadows across the road from the terrace, and darker ambient light. Add shadow under the eaves, the sills, the shop fascia and the car. Lit windows and lamp heads should add warm pools against the cold grey.
 
-2. **The player figure (street-to-shop-1990-03).**
-   - The body is a smooth dark lump with a block collar and a bun on a featureless head. It has no jacket seams, pocket flaps, cuffs, hands or creases at the elbow.
-   - It needs a proper coat with folds, a visible hem and trouser break, and a rim light from the counter lamp. The shoulders should pick up the warm glow, as Saltline's weapon and gloves pick up the sky.
-   - The prompt box sits across the torso and hides the one detailed thing in the frame.
+2. **The ground is dry and matte where it should be wet (02, 03, 04, 01).** The tarmac and flagstones have only soft dark blotches painted on them. There is no specular sheen, no reflection of sky or lit windows, no standing water and no gutter. The reference sheet's road shines and mirrors the shopfronts. Make the road and pavement glossy when wet. Reflect the sky band and the lit shop window in the carriageway. Put real puddles in the dips beside the kerb, with a drain grating, a gutter line, tar patches and darker wet flags. The yellow lines should be broken, worn and glinting, not clean flat bands.
 
-3. **Light and shadow outdoors (all exterior frames).**
-   - Everything is lit evenly from nowhere. There are no cast shadows from houses, lamps or railings, and no darkening at wall bases, under the car or in the eaves.
-   - The street lamps are on poles but do nothing. There are no glowing heads, no light pools on the wet road, and no warm lit windows.
-   - Saltline has one strong low light source with glow, dark silhouettes and lit rain. Give these frames a sodium lamp glow with halos, warm interiors behind some windows, and a darker, damper tone on the ground near walls.
+3. **The air is a flat milky wall (02 above all, also 03).** In 02 the fog is one uniform blue-grey fade, so the far end of the street just vanishes. There is no layering, no glow and no rain. Rain appears only in 01, as sparse white ticks. Saltline's haze has depth and a bright source in it, and its rain streaks are lit against dark masses. Grade the haze by distance, with a pale warm glow near the lamps and the horizon. Add fine slanting drizzle that shows against dark brick and is lit near lamps. Add mist halos round lamp heads and spotting on the lens. Keep one or two far silhouettes (a crane, a church tower, the next terrace) so depth reads.
 
-4. **Road, pavement and deck surfaces (01, 02, 03, 04).**
-   - The roads are smooth grey with soft dark blotches. They look like a stain texture, not a wet surface.
-   - In 01 the deck is a huge empty grey plane with dark ellipses for puddles. The setts in the foreground are one repeating tile.
-   - They need real puddles that mirror lamps and sky, and a wet sheen that changes with the viewing angle. They also need tarmac patches, a gutter line, drain grates, a manhole cover, cracked slabs, kerbs with a visible lip, fallen leaves, worn road paint and tyre tracks.
-   - The deck in 01 needs plank or slab seams, rust streaks, oil stains, mooring rings and drainage scuppers.
+4. **The brick is a repeating texture with no surface (02 gable, 03 front wall, 04 yard walls).** The same brick tile has no mortar depth and no stains. There is no damp at the base, no soot under the sills and copings, and no efflorescence. The 03 wall and the gable end are huge unbroken planes. Add normal-mapped brick with recessed pointing and colour variation per brick. Add dark streaks under every sill and coping, rising damp at the plinth, and cast-iron downpipes with hopper heads and bracket shadows. Add a stone or painted plinth course, a few patched or painted-over bricks, and a faded ghost sign on the gable.
 
-5. **Brick and wall detail (02, 03, 04).**
-   - The brick reads as an even pattern repeated across whole faces. There is no mortar relief, no colour change between courses, and no soot, damp or efflorescence.
-   - The gable in 02 is the best of it, but it still has no downpipes, hopper heads, air bricks or pointing repairs.
-   - The sash windows have flat white frames and identical blue-grey panes. They need deep reveals, stone cills and lintels, and curtains or blinds. Each pane should show a different reflection or interior, and the glazing bars should be thin and catch light.
-   - The side wall in 04 and the yard walls are plain slabs with flat coping. They need capping stones, damp stains, moss at the base and some graffiti.
+5. **The roofs and chimneys are plain solids (02, 03).** The roofs are flat blue-grey slabs with no slate courses, ridge tiles, verge overhang, gutter or fascia. The chimney stacks are plain boxes with identical pots. Add individual slate courses with tonal variation and a few slipped slates. Add ridge tiles, lead flashing at the stack, a half-round gutter on brackets, and a stepped cornice with flaunching on each stack. Vary the pot heights and add a few TV aerials, as 1990 requires.
 
-6. **Cars (03, glimpsed in 02 and 05).**
-   - The blue taxi is a faceted wedge with flat paint and plate-like wheels. It has no wing mirrors, door handles, bumper rubbers, wipers or tyre sidewalls.
-   - It needs a recognisable 1990 saloon shape (Cavalier or Sierra) with curved panels and a wet gloss with sky reflections. Add a dark shadow underneath, a roof sign with a lit face, and some road spray on the sills.
-   - The bay lines in 03 should be worn and slightly broken, not clean decals.
+6. **The windows and shopfronts are thin and flat (03 especially, also 02 and 05).** The sashes are white rectangles sitting on the wall, with no reveal depth, no proud stone sill, no lintel and no curtains or nets. Mickey's fascia is a dark box with lettering. Laverack's is a blank panel with a grid of tiles. The reference sheet's shop has a maroon timber front with gold hand-lettering, a stallriser, pilasters, a cornice, a hanging lantern and posters. Recess the glass and give it glazing bars and a faint reflection. Add nets and lit rooms behind. On the shopfronts add a cornice, pilasters, a stallriser, a shutter box, door furniture, a letterbox, a worn step, taped notices and an OPEN sign.
 
-7. **Roofline and skyline (02, 03).**
-   - In 02 dark flat discs float in the sky at left above the chimneys. They look like detached chimney caps or plates and must be fixed to the stacks.
-   - The roofs are single smooth slate planes. They need slate courses, ridge tiles, lead flashing, gutters on brackets, TV aerials, satellite dishes and uneven chimney pots with staining.
-   - The terrace repeats the same house with no variation in height, colour or paint.
+7. **The taxi is a faceted toy (03 clearly, also 02 and the view in 05).** It is a blue wedge with pale flat glass, wheels sunk into the tarmac, a plain yellow slab for a roof sign and a blank plate. It floats across the bay markings with no shadow or reflection under it. It needs a rounded body with wet-paint highlights and black trim. It needs chrome or grey bumpers, headlamps with lenses, mirrors, wipers, door shut-lines and dark wheel arches with real tyre sidewalls. The windows should reflect the sky and show an interior. Add an ambient-occlusion patch under it and a reflection in the wet road.
 
-8. **Sky, fog and sea (01, 02).**
-   - The fog is one smooth grey-white gradient. The sky has no cloud structure, and the sea is a flat blue-grey band with no swell, foam line or horizon.
-   - Saltline layers its air: dark cloud, a glow low on the horizon, and rain streaks lit by the light source. Here the rain in 01 is thin identical streaks, and it is absent in 02 and 03.
-   - Add cloud banks, a brighter patch where the light is, and layered haze in two or three depth bands. Put wave texture on the sea, and add gulls, a moored boat or a crane silhouette in the murk.
+8. **There is almost no street furniture, wear or clutter (02, 03).** The lamp posts are bare tapered poles with a slab head and no glow. There is no litter, no dustbin, no post box, no signage, no bollard, no overhead wire and no chewing-gum-dotted flags. The pavement is a uniform paving grid with no cracks, no manhole or coal-hole covers, and no kerb chips. Add all of these. Give the lamp heads real glass and a warm sodium glow with a light pool on the wet ground. Put a pillar box or bin at the corner, a no-parking sign, kerb damage, cracked flags with weeds in the joints, and wet leaves in the gutter, since it is October.
 
-9. **Back yard (04).**
-   - It is an empty box. The parking lines look pasted over the setts, and the shed is a cuboid with a flat lid.
-   - The gate is a black slab with vertical bars and no hinges, latch or chain. The walls are uniform thickness with no breaks.
-   - It needs wheelie bins, a drain, puddles, weeds in the joints, a pipe run on the house wall, a padlock, a broken fence panel, crates and a tarp. The shed needs plank lines, a felt roof and a door hasp.
+9. **The interiors are primitive blocks with no light logic (o6-1990-05, street-to-shop-1990-03).**
+   - **Room (05):** The walls are plain beige slabs with no skirting, dado or wallpaper. The counter is flat planks with brown cross-battens. The sofa is two red cubes. A black box clips into the foreground, and a pole splits the window. The outside view is bright and clean while the inside is dim, with no exposure or window light spilling in.
+   - **Room (street-to-shop):** The one pool of light on the desk works, but the sofa has black seam lines like broken geometry, the filing cabinet is a plain green box, and the floor is a flat dark colour.
+   - **Fix for the rooms:** Add clutter (a phone, an ashtray, a kettle, a calendar, cables, a ledger, a mug), a textured carpet or lino, a window with daylight falling across the floor, and a radiator.
+   - **Character:** The player figure is a smooth lump. The hair is a single block, the jacket has no folds, seams or pockets, and the ear and neck are crude. Add cloth folds, stitched collar detail, a proper hairline and a rim of light from the desk lamp.
 
-10. **Shopfronts, signs and street furniture (02, 03, 01).**
-    - Mickey's fascia is a flat black strip with small white lettering. Laverack's is a teal box with a plain pane.
-    - The target sheet has gilt lettering, a wall lantern, stallriser panels, a hanging sign and painted timber mouldings. Here there is no stallriser, shutter box, awning, window stickers, lit sign or reflected street.
-    - The lamp posts are thin poles with a box head and no base plate or bracket. The phone box is pale blocks. The bollards, railings and ladder in 01 are bare silhouettes.
-    - The gate posts in 01 are floating black panels. Give the street furniture bolts, chains, rust, paint wear, hinges and stickers.
+10. **The quay and the yard are empty, schematic spaces (01, 04, and the sea in 02).**
+    - **Quay (01):** It is a vast flat grey slab with oval puddle decals and a tiny man. The railings are thin black lines with no weight. The two black gate posts are flat slabs. The sea is a flat grey plane with no swell, foam or lapping at the quay wall. Add rusted bollards and mooring rings, chain and rope coils, fender tyres, oil stains, painted edge lines, rust bleeding down the railings, a weathered wooden or steel gate, and a quay wall with weed and tide marks. Animate the sea with swell, white caps and a wet lip.
+    - **Yard (04):** It reads as a top-down plan. The dashed white lines look like road markings on identical setts. The shed is a bare box and the wall copings are flat. Add moss, weeds in the joints, oil patches, bins, a drain, a rusted gate, a bike or crates, a numbered bay sign and a wet sheen on the setts.
 
-**2. What has improved or works and must be kept**
-- The red brick gable and the dark brick terrace in 02 and 03 have real colour variation and good proportions, with white sash surrounds and chimney stacks. The fascia lettering on Mickey's and the corner-shop plan also read as a British terrace.
-- The fog falloff down the street in 02, the rain streaks and the quay edge with bollards and a ladder give a believable damp harbour mood.
-- The warm lamp pool on the counter paper in street-to-shop-1990-03 is the one place the light behaves like Saltline's. Extend that treatment everywhere.
+**2. What has improved or already works and must be kept**
+- The layout and silhouettes read as a British terraced port street. It has a red-brick gable with chimney stacks, sash windows, double yellow lines, a kerb, a quayside with bollards and a ladder, and the hand-lettered Mickey's and Laverack's names.
+- The cold blue-grey October palette with warm red brick as the accent is the right mood and close to the target sheet. Keep the gable's brick colour.
+- The single warm pool of light on the blotter in street-to-shop-1990-03, with the radios and dark room around it, is the one place that gets near Saltline's light logic. Spread that approach outdoors.
 
-**3. Distance from Saltline's standard**
-3 out of 10. The mood and layout are right, but every surface is flat and evenly lit and the props are plain boxes. The frames lack the lighting, the layered air and the wear that make Saltline look like a real place.
+**3. Distance from Saltline's standard: 3 out of 10.** The scene is laid out correctly, but it is lit flat, dry, clean and bare. Saltline's wet sheen, grime, depth, haze and hard shadow are all missing. The shapes are simple boxes without the trim, wear and clutter that make materials read.
 
 (Critique by claude-sonnet-5-5 through the Claude API.)
