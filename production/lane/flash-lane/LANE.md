@@ -27,6 +27,7 @@ For the session his scheduled task "LEDGER Flash lane" starts every hour in his 
    - "start: ..." : run `bash /home/claude/lane-start.sh` with your shell's background option and its longest timeout. Then each "judge: ..." line not done by the API: one fresh subagent on Claude Sonnet 5.5 per line, given only that line's brief, frames folder, the order to view the sets and the file to write; they may run while the workers do. Then `python3 /home/claude/lanetools/flash-lane/lane.py wait` in the foreground, again and again, until it prints "all done" (each call returns within ten minutes).
    - With no "start:" line (judges only), do the judges, then go on.
 6. `python3 /home/claude/lanetools/flash-lane/lane.py end`. For each "row: DOCID TEXT" line: ArtifactData set on https://claude.ai/artifact/1VZHkCBAHdw8HBdNHrByL8, collection "reports", doc_id DOCID, data {"at": "<Swiss time ISO>", "text": "TEXT API check: <the check's one-line answer>."}.
-7. End with one line saying what ran.
+7. Go on (advisor, 11 Dec, his question "why are we waiting 45 min for the next run now?"): workers often finish well before the hour, so do not wait for the next start. After step 6, if this session has done fewer than three rounds and began less than 100 minutes ago, run steps 4 to 6 again as a new round: fresh readings, a new RUN from the current time, begin again. A "stop:" line from begin ends the session as usual. The hourly start that finds this session's lock held simply ends.
+8. End with one line saying what ran, every round.
 
-The session ends within about 55 minutes of the claim, before the next hourly start. If anything above fails, run step 6 anyway if begin printed "go", so the lock is released and the work is kept.
+If anything above fails, run step 6 anyway if begin printed "go", so the lock is released and the work is kept.
