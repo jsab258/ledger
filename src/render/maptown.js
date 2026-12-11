@@ -175,7 +175,7 @@ function shopWinTex(use, id) {
     x.fillStyle = '#e9e4d2';
     x.fillRect(104, 62, 40, 26);
     x.fillStyle = '#222';
-    x.font = '700 13px Georgia, serif';
+    x.font = '700 13px Oswald, sans-serif';
     x.fillText('TO LET', 108, 80);
   } else {
     g.addColorStop(0, '#4a4a40');

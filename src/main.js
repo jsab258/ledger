@@ -20,6 +20,8 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
+import { lookStep } from './render/look.js';
+import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
@@ -140,20 +142,9 @@ const cv = document.getElementById('c');
 async function boot() {
   loadMsg('lettering the fascias');
   try {
-    await Promise.race([
-      Promise.all(
-        [
-          '700 20px Oswald',
-          '400 20px "Alfa Slab One"',
-          '900 20px "Playfair Display"',
-          '600 20px Fredoka',
-          '400 20px Yellowtail',
-          '700 20px "Courier Prime"',
-          '400 16px "Patrick Hand"',
-        ].map((f) => document.fonts.load(f)),
-      ),
-      new Promise((r) => setTimeout(r, 2800)),
-    ]);
+    // 5.12.9 item 12: every face the world's lettering uses is loaded from the game's own folder, from the one list
+    // (data/letters-and-print.json world_faces); a face that will not load leaves a fault, never a silent fallback.
+    await Promise.race([loadWorldFaces(), new Promise((r) => setTimeout(r, 2800))]);
   } catch (e) {
     /* fall back to system faces */
   }
@@ -1400,6 +1391,7 @@ function fixedStep() {
     JOBS.due(clock().tick);
     lap(P_JOBS);
     logic(STEP_SECONDS);
+    lookStep(STEP_SECONDS); // the eye advances on the game's step clock, never the browser's (5.12.2 step 2)
     JOBS.work();
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();

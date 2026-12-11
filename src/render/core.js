@@ -521,11 +521,11 @@ export function shopInsideTex() {
   return tex(c, true);
 }
 const FONTS = {
-  cab: '700 %px Oswald, Impact, sans-serif',
+  cab: '700 %px Oswald, sans-serif',
   slab: '400 %px "Alfa Slab One", Georgia, serif',
-  serif: '900 %px "Playfair Display", Georgia, serif',
-  round: '600 %px Fredoka, "Arial Rounded MT Bold", sans-serif',
-  script: '400 %px Yellowtail, "Brush Script MT", cursive',
+  serif: '400 %px "Marcellus SC", Georgia, serif',
+  round: '600 %px Fraunces, Georgia, serif',
+  script: '400 %px Fraunces, Georgia, serif',
   type: '700 %px "Courier Prime", monospace',
   plain: '700 %px Oswald, sans-serif',
 };

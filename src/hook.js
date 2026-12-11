@@ -42,6 +42,7 @@ import { serialize } from './saving.js';
 import { soundDesk } from './audio.js';
 import { SPOKEN } from './narrate.js';
 import { makeChecks } from './checks.js';
+import { lookState } from './render/look.js';
 import { frontUp as fightFrontUp, setOn as fightSetOn, input as fightInput, block as fightBlock, climb as fightClimb, end as fightEnd, grab as fightGrab, faceOf as fightFaceOf, handProps as fightHandProps, carried as fightCarried } from './fight.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -683,6 +684,9 @@ export function installHook(x) {
     // AX-09: the speech events asked for, oldest first (the menu walk's log)
     spoken: () => SPOKEN.map((s) => Object.assign({}, s)),
   };
+  // C5: the look's state as plain data; look({ adaptation: false | true }) switches the eye off (the pin alone) or
+  // back, with no step and no other change; a look switch, never saved.
+  hook.look = (o) => lookState(o);
   hook.check = makeChecks(hook, x);
   window.LEDGER = hook;
   return hook;

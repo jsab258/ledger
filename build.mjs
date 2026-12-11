@@ -61,6 +61,17 @@ const text = fs.readFileSync(outfile, 'utf8');
 const id = createHash('sha256').update(text).digest('hex').slice(0, 12);
 fs.writeFileSync(outfile, text.split(TOKEN).join(id));
 fs.copyFileSync(path.join(HERE, 'src', 'index.html'), path.join(out, 'index.html'));
+// 5.12.9 item 12: the world's lettering faces and their licence texts travel with the page, from the one list.
+const LP = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'letters-and-print.json'), 'utf8'));
+for (const f of LP.world_faces || []) {
+  for (const [from, to] of [[f.file, f.served], [f.licence_text, f.licence_served]]) {
+    if (!from || !to) continue;
+    const src = path.join(HERE, from);
+    if (!fs.existsSync(src)) { console.log(`face file missing: ${from}`); continue; }
+    fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true });
+    fs.copyFileSync(src, path.join(out, to));
+  }
+}
 const owed = [];
 const ART = /^(people(_lo)?\.jpg|people\.txt|tx_(road|plaza|wood|plaster|stone)_[dn]\.jpg)$/;
 if (fs.existsSync(art)) {

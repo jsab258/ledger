@@ -7774,5 +7774,22 @@
   "src": "decision 24 Nov; brief",
   "chosen": true,
   "rule": "the game shows local civil time. At 02:00 BST on Sunday 28 Oct 1990 the clock reads 01:00 GMT again and that hour (01:00 to 02:00) is played twice. Routines keyed to clock time simply hold, so night people stay put. Sun times before 28 Oct are BST, after are GMT (the days table already is)."
+ },
+ "look": {
+  "id": "look",
+  "src": "builder's first value; 5.12.2 steps 2 to 4; the pinned day exposure of RULINGS 29 Oct",
+  "scene_gain_day": 0.23,
+  "adapt_key": 0.12,
+  "adapt_power": 0.85,
+  "adapt_tau_s": 1.5,
+  "adapt_out_min": 0.6,
+  "adapt_out_max": 1.0,
+  "adapt_in_min": 0.6,
+  "adapt_in_max": 2.0,
+  "indoor_target": 1.2,
+  "agx_share": 0.25,
+  "room_light_times": 0.55,
+  "grain_display": 0.03,
+  "note": "the day exposure is the old renderer's 0.92 at the pin 4.0: scene_gain_day = 0.92 / 4.0; tau 1.5 s of step time (5.12.2 step 2); indoor 0.6 to 2.0"
  }
 }

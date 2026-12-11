@@ -4678,5 +4678,77 @@
    "{called}": "Frankie"
   },
   "note": "Defaults set to canon of 24 Nov (the lead is Frank Nowak; the ladder: the new owner, Nowak, Frank, Frankie). formal_first is Frank until canon gives a longer form (open point)."
- }
+ },
+ "world_faces": [
+  {
+   "id": "wf_oswald",
+   "family": "Oswald",
+   "weight": "700",
+   "file": "production/fonts/oswald/Oswald[wght].ttf",
+   "served": "fonts/Oswald.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/oswald/OFL.txt",
+   "licence_served": "fonts/OFL-Oswald.txt",
+   "stands_in_for": "condensed gothic capitals (news bills, gig bills)",
+   "use": "shop fascias, cab and van lettering, street notices",
+   "photo_owed": "a dated photograph of a painted or Perspex shop fascia in condensed gothic capitals, 1986 to 1992, not yet found in the library",
+   "src": "5.12.9 item 12; 5.12.5 Labels; production/research/asset-plan/4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf_alfaslab",
+   "family": "Alfa Slab One",
+   "weight": "400",
+   "file": "production/fonts/alfa-slab-one/AlfaSlabOne-Regular.ttf",
+   "served": "fonts/AlfaSlabOne-Regular.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/alfa-slab-one/OFL.txt",
+   "licence_served": "fonts/OFL-AlfaSlabOne.txt",
+   "stands_in_for": "Egyptian and slab (signwriters' block letters)",
+   "use": "pub and shop fascias, warehouse boards",
+   "photo_owed": "a dated photograph of a slab-lettered fascia, 1986 to 1992, not yet found in the library",
+   "src": "5.12.9 item 12; 5.12.5 Labels; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf_marcellus",
+   "family": "Marcellus SC",
+   "weight": "400",
+   "file": "production/fonts/marcellus-sc/MarcellusSC-Regular.ttf",
+   "served": "fonts/MarcellusSC-Regular.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/marcellus-sc/OFL.txt",
+   "licence_served": "fonts/OFL-MarcellusSC.txt",
+   "stands_in_for": "classical roman, gilt or signwritten",
+   "use": "banks, offices, plate and brass lettering",
+   "photo_owed": "a dated photograph of signwritten classical roman lettering, 1986 to 1992, not yet found in the library",
+   "src": "5.12.9 item 12; 5.12.5 Labels; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf_fraunces",
+   "family": "Fraunces",
+   "weight": "600",
+   "file": "production/fonts/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+   "served": "fonts/Fraunces.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/fraunces/OFL.txt",
+   "licence_served": "fonts/OFL-Fraunces.txt",
+   "stands_in_for": "Cooper Black, Souvenir, Windsor (1970s and 80s refits)",
+   "use": "1980s shop refits and painted window words",
+   "photo_owed": "a dated photograph of a 1970s or 80s refit fascia in a Cooper Black-like face, 1986 to 1992, not yet found in the library",
+   "src": "5.12.9 item 12; 5.12.5 Labels; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf_courier",
+   "family": "Courier Prime",
+   "weight": "700",
+   "file": "production/fonts/courier-prime/CourierPrime-Bold.ttf",
+   "served": "fonts/CourierPrime-Bold.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "production/fonts/courier-prime/OFL.txt",
+   "licence_served": "fonts/OFL-CourierPrime.txt",
+   "stands_in_for": "typewriter",
+   "use": "typed notices, tickets and office plates",
+   "photo_owed": "a dated photograph of a typed 1990 notice or ticket, 1986 to 1992, not yet found in the library",
+   "src": "5.12.9 item 12; 5.12.5 Labels; 4-SIGNAGE-AND-WEAR.md A2"
+  }
+ ]
 }
