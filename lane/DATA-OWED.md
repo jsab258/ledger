@@ -53,7 +53,19 @@ places.json, police_station row (D02 "Data", rules 1, 3, 10):
 ```
 src: D02 "Data" and rules 1, 3, 10. The kind "edge_set" is new; no research on the 1990 interior exists (shortfall 1; production/research/british-policing-1988-1992/SUMMARY.md line 121).
 
-rooms.json: a plotless local frame rule, then seven rows in it (steps, front office, charge area, cell, passage, interview room, back step), with containers: the locked cabinet (owner the police, key the station officer on duty) and the property cupboard; the cell lock; the hatch as a door part with open and shut states. Approximate box sizes from D02 rule 2 (6x4 m front office, 4x4 charge area, 2.4x3 cell, 1.2x8 passage, 3x3 interview room) are first values and unconfirmed; the only source on a small 1990 station interior was not found (D02 shortfall 1). src: D02 rule 2.
+rooms.json: a plotless local frame rule, then seven rows in it:
+```json
+[
+  { "id": "station_steps", "kind": "outside", "lit": "blue lamp all night" },
+  { "id": "front_office", "size_m": [6, 4], "parts": ["counter with lifting flap", "bench for four", "wall clock", "notice board"] },
+  { "id": "charge_area", "size_m": [4, 4], "parts": ["custody desk", "locked cabinet", "locked property cupboard"] },
+  { "id": "cell", "size_m": [2, 3], "parts": ["fixed bench", "blanket", "steel door with hatch"] },
+  { "id": "passage", "size_m": [1.2, 8], "parts": ["shut CID door", "back door"] },
+  { "id": "interview_room", "size_m": [3, 3], "parts": ["table", "three chairs", "no tape machine"] },
+  { "id": "back_step", "kind": "outside", "parts": ["yard wall"] }
+]
+```
+with containers: the locked cabinet (owner the police, key the station officer on duty) and the property cupboard; the cell lock; the hatch as a door part with open and shut states. Approximate box sizes from D02 rule 2 (6x4 m front office, 4x4 charge area, 2.4x3 cell, 1.2x8 passage, 3x3 interview room) are first values and unconfirmed; the only source on a small 1990 station interior was not found (D02 shortfall 1). src: D02 rule 2.
 
 sounds.json: a tiled cell room kind; the hatch's open and shut attenuation; the loud clock. src: D02 rules 2, 4; first values for the builder to tune (D02 rule 4).
 
@@ -303,7 +315,7 @@ tune.json:
 },
 "hospital": { "cap_days": 14, "two_hurts_extra_days": 2, "discharge_hour": "10:00" }
 ```
-src: D11 rule 1. The three existing prototype rows are bruise 0, broken_leg 14, badly 30 (data/tune.json); the 30 goes as outside 1.3.11's band. Every day count is judgement: ARM-LEG answer 5 (line 35) says time out of use is "not given", and no medical source for days in hospital by kind of injury was read (D11 shortfall 2). The knife wound's 5 is BLUEPRINT-11 line 590's, kept.
+src: D11 rule 1. The three existing prototype rows are bruise 0, broken_leg 14, badly 30 (data/tune.json); the 30 goes as outside 1.3.11's band. The `hurt_blunt` row's one home day is pending story choice 2, a change to a decided part. Every day count is judgement: ARM-LEG answer 5 (line 35) says time out of use is "not given", and no medical source for days in hospital by kind of injury was read (D11 shortfall 2). The knife wound's 5 is BLUEPRINT-11 line 590's, kept.
 
 people records: the condition field of 2.14.2 (state, since, until, where, by whom, cause), with custody's where (station or remand prison) and next hearing. src: D11 rule 2; owed by stage 1 (shortfall 4); schemas.json has no condition field today.
 
@@ -328,7 +340,23 @@ data/bodies.json, one row per body (D12 rule 1 and "Data"):
   "capacity": 1, "channels": ["visit", "charge", "talk", "paper"], "stage": 2,
   "src": "D12 rule 1 and the table; police.json shift_roster; STORY-FRAME-2026-11-26.md lines 88 to 91" }
 ```
-That row is drafted in full shape; the other stage 2 rows follow it (Infirmary and ambulance, insurer, fire brigade, the paper, magistrates' court letter only, Customs). The Customs row's src is BLUEPRINT-04 line 120, which already designs it (Fenwick never reports; a duty officer comes out at night; it fears nothing). Wants and fears for the Infirmary, insurer, brigade and court are story calls (D12 story choice 9) and stay empty rather than invented.
+That row is drafted in full shape; the other stage 2 rows follow it:
+```json
+[
+  { "id": "infirmary", "place": "infirmary", "hours": "always", "visiting": "14:00 to 16:00 and 19:00 to 20:00",
+    "posts": ["ward_sister (name owed)", "casualty_doctor (name owed)", "sandra_newbould (night nurse)"], "capacity": "exempt", "stage": 2 },
+  { "id": "insurer", "place": "off the map", "hours": "Monday to Friday 09:00 to 17:00 (first value)",
+    "posts": ["loss_adjuster (name owed)", "claim_clerk (role)"], "stage": 2 },
+  { "id": "fire_brigade", "place": "fire station off the map by the north edge", "hours": "always",
+    "posts": ["officer_in_charge (name owed)", "crews (level 2, unnamed)"], "stage": 2 },
+  { "id": "the_paper", "place": "the paper", "hours": "issues Tuesday and Friday, on sale 06:30",
+    "posts": ["alison_sedman (reporter)", "editor (name owed)"], "stage": 2 },
+  { "id": "magistrates_court", "place": "letter only", "hours": "sits Monday to Friday (first value)", "posts": [], "stage": 2 },
+  { "id": "customs", "place": "customs", "hours": "Fenwick weekdays 08:30 to 16:30; counter hours chosen; a duty officer at night",
+    "posts": ["douglas_fenwick", "rummage_pair (one proposed, one owed)", "kieran_rourke", "duty_officer"], "want": "books that match", "fear": "nothing", "stage": 2 }
+]
+```
+src: D12's table and rule 8; BLUEPRINT-04 line 120 for Customs; STORY-FRAME-2026-11-26.md lines 88 to 91 for the wants and fears it holds. Wants and fears for the Infirmary, insurer, brigade and court are story calls (D12 story choice 9) and stay empty rather than invented. The Customs row's src is BLUEPRINT-04 line 120, which already designs it (Fenwick never reports; a duty officer comes out at night; it fears nothing).
 
 letters-and-print.json: `paper.copy_deadline` 18:00 the day before issue. src: D12 rule 8 and the table; a new first value (2.4.5 says only "press day"). Insurer office hours (Monday to Friday 09:00 to 17:00) and court sitting hours are first values (shortfall 6).
 
