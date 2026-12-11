@@ -119,7 +119,7 @@ def lane_line(q, t):
     wf = q.get("claude_line_week_from")
     if wf and ts(wf) == last_reset(t):
         return float(q["claude_line"])
-    return float(q.get("next_week_line", 75))
+    return float(q.get("next_week_line", 85))  # the build's line (his A, 11 Dec 17:04)
 
 
 def lane_hours(spend, since, t):
