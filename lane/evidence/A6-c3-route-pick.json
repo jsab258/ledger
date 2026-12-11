@@ -1,0 +1,1009 @@
+{
+ "verdicts": [
+  {
+   "oracle": "A6-O1",
+   "pass": true,
+   "source": "A6 Finish \"a version 4 save converts\"; Records \"converter from 4\"; 8.11.3 (a converter; older refused); R23",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "oracle": "A6-O2",
+   "pass": false,
+   "source": "A6 Finish \"S01's core saved mid-way, quit and Continued gives the same next ten minutes as an unbroken run\"; 8.11.3 (\"the same next 10 minutes\"); R18; AX-07 (quitting saves)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": false
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "oracle": "A6-O3",
+   "pass": true,
+   "source": "A6 Finish \"the first save says once that the game saves itself\"; data/ui-text.json permanence.autosave (AX-07, 7.8); 8.11.3 (autosave every 75 s)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "oracle": "A6-O4",
+   "pass": true,
+   "source": "A6 Finish \"Esc pauses, Resume is one press\"; data/ui-text.json menu.pause.resume (default focus); AX-06; 1.1.1 ER-INPUT-01 (6 steps)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "oracle": "A6-O5",
+   "pass": true,
+   "source": "A6 Records \"the save at version 5 (content versions, district keys, the seed)\"; 8.11.3 depth audit (each data file's version, the districts present), standard (under 200,000 characters); R18 (the run's one seed held in the save)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  }
+ ],
+ "records": [
+  {
+   "seed": 1990,
+   "v4": {
+    "seed": 1990,
+    "v": 4,
+    "launched": true,
+    "titleOffersContinue": true,
+    "chose": {
+     "ok": true,
+     "seen": [
+      "",
+      "CONTINUE: MONDAY"
+     ]
+    },
+    "toControl": 44,
+    "frank": {
+     "x": 15,
+     "y": -18
+    },
+    "savedTom": {
+     "x": 15,
+     "z": -18
+    },
+    "atSave": 0,
+    "after": {
+     "v": 5,
+     "t": 973.5083333333333,
+     "fixtureT": 936
+    },
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "v3": {
+    "seed": 1990,
+    "v": 3,
+    "launched": true,
+    "titleOffersContinue": false,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "first": {
+    "seed": 1990,
+    "launched": true,
+    "toControl": 0,
+    "saveSeconds": [
+     0,
+     75,
+     150
+    ],
+    "noticeSeconds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "noticeRuns": 1,
+    "save": {
+     "chars": 76395,
+     "v": 5,
+     "content": 289,
+     "contentBad": [],
+     "districts": 7,
+     "seed": 1990
+    },
+    "pausedAt": 1,
+    "pauseFocus": "RESUME",
+    "resumedAt": 1,
+    "walkAfter": 0.078,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "unbroken": {
+    "seed": 1990,
+    "broken": false,
+    "launched": true,
+    "route": "P",
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      }
+     ]
+    },
+    "walked": true,
+    "record": 245725,
+    "readings": 60,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "continued": {
+    "seed": 1990,
+    "broken": true,
+    "launched": true,
+    "route": "P",
+    "applied": {
+     "route": "P",
+     "complete": true,
+     "events": [
+      {
+       "route": "P",
+       "key": "Enter",
+       "action": "tap",
+       "pad": "PadA"
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": -0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyA",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "down",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0.7071,
+        "y": 0.7071
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyD",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 1
+       }
+      },
+      {
+       "route": "P",
+       "key": "KeyW",
+       "action": "up",
+       "pad": "PadStickL",
+       "stick": {
+        "x": 0,
+        "y": 0
+       }
+      }
+     ]
+    },
+    "walked": true,
+    "quit": {
+     "ok": true,
+     "seen": [
+      "RESUME",
+      "THE LEDGER [L]",
+      "SAVE",
+      "SETTINGS",
+      "HOW THE TOWN WATCHES, AND THE KEYS",
+      "REPORT THE LAST LINE HEARD",
+      "CREDITS",
+      "SAVE AND QUIT TO THE TITLE"
+     ]
+    },
+    "title": true,
+    "kept": [
+     "ledger.save.v5"
+    ],
+    "pageErrorsFirstPage": 0,
+    "reopened": true,
+    "cont": {
+     "ok": true,
+     "seen": [
+      "",
+      "CONTINUE: MONDAY"
+     ]
+    },
+    "toControl": 44,
+    "record": 245721,
+    "readings": 60,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null,
+    "firstDifferenceAt": 3823
+   }
+  },
+  {
+   "seed": 20261207,
+   "v4": {
+    "seed": 20261207,
+    "v": 4,
+    "launched": true,
+    "titleOffersContinue": true,
+    "chose": {
+     "ok": true,
+     "seen": [
+      "",
+      "CONTINUE: MONDAY"
+     ]
+    },
+    "toControl": 44,
+    "frank": {
+     "x": 15,
+     "y": -18
+    },
+    "savedTom": {
+     "x": 15,
+     "z": -18
+    },
+    "atSave": 0,
+    "after": {
+     "v": 5,
+     "t": 973.5083333333333,
+     "fixtureT": 936
+    },
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "v3": {
+    "seed": 20261207,
+    "v": 3,
+    "launched": true,
+    "titleOffersContinue": false,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "first": {
+    "seed": 20261207,
+    "launched": true,
+    "toControl": 0,
+    "saveSeconds": [
+     0,
+     75,
+     150
+    ],
+    "noticeSeconds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "noticeRuns": 1,
+    "save": {
+     "chars": 75385,
+     "v": 5,
+     "content": 289,
+     "contentBad": [],
+     "districts": 7,
+     "seed": 20261207
+    },
+    "pausedAt": 1,
+    "pauseFocus": "RESUME",
+    "resumedAt": 1,
+    "walkAfter": 0.078,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "unbroken": {
+    "seed": 20261207,
+    "broken": false,
+    "launched": true,
+    "route": "R",
+    "applied": {
+     "route": "R",
+     "mark": 1499,
+     "replay": 600,
+     "ticked": 8950,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "R",
+       "at": 1499,
+       "did": "save",
+       "name": "perturb-R"
+      },
+      {
+       "route": "R",
+       "at": 2099,
+       "did": "restore",
+       "name": "perturb-R",
+       "back_to": 1499
+      }
+     ]
+    },
+    "walked": true,
+    "record": 245788,
+    "readings": 60,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null
+   },
+   "continued": {
+    "seed": 20261207,
+    "broken": true,
+    "launched": true,
+    "route": "R",
+    "applied": {
+     "route": "R",
+     "mark": 1499,
+     "replay": 600,
+     "ticked": 8950,
+     "saved": true,
+     "restored": true,
+     "complete": true,
+     "events": [
+      {
+       "route": "R",
+       "at": 1499,
+       "did": "save",
+       "name": "perturb-R"
+      },
+      {
+       "route": "R",
+       "at": 2099,
+       "did": "restore",
+       "name": "perturb-R",
+       "back_to": 1499
+      }
+     ]
+    },
+    "walked": true,
+    "quit": {
+     "ok": true,
+     "seen": [
+      "RESUME",
+      "THE LEDGER [L]",
+      "SAVE",
+      "SETTINGS",
+      "HOW THE TOWN WATCHES, AND THE KEYS",
+      "REPORT THE LAST LINE HEARD",
+      "CREDITS",
+      "SAVE AND QUIT TO THE TITLE"
+     ]
+    },
+    "title": true,
+    "kept": [
+     "ledger.save.v5"
+    ],
+    "pageErrorsFirstPage": 0,
+    "reopened": true,
+    "cont": {
+     "ok": true,
+     "seen": [
+      "",
+      "CONTINUE: MONDAY"
+     ]
+    },
+    "toControl": 44,
+    "record": 245788,
+    "readings": 60,
+    "faults": 0,
+    "pageErrors": 0,
+    "pageErrorFirst": null,
+    "firstDifferenceAt": null
+   }
+  }
+ ]
+}

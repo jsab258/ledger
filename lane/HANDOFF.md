@@ -8,10 +8,11 @@ built the same build ids the real sessions recorded (A4 61725b1385a0, A5 68db394
 is the heartbeat's state-only line, not the copy the verifier checked (c63ef37e6); the
 literal reading is recorded in the report but is not the A6 replay. A6's check 1 is clean
 on the real copy; check 6 fails on the script's own cover-check path; check 7 flags 5 rows
-where Opus named 6 unhomed (3 caught, 3 missed, 2 extra); check 3's real case was run
-directly: O2 under route R on seed 20261207 fails at character 1,053, the place Opus wrote,
-so the script's check 3 does catch the failure (its one re-run could still turn it into a
-"flagged"). A4 reached a clean check 1. A5 reached a clean check 1 and its check 2 would
+where Opus named 6 unhomed (3 caught, 3 missed, 2 extra); check 3 catches the failure: the
+route-pick run has O2 false on seed 1990 at character 3,823, and a direct O2 route R on
+seed 20261207 failed at character 1,053, the place Opus wrote, so the failing seed and
+route move with the run and the load (the real verifier's was 20261207/R). A4 reached a
+clean check 1. A5 reached a clean check 1 and its check 2 would
 pass on both seeds: seed 1990's two runs in the script's own c2 had identical details, and
 seed 20261207 was run twice directly (four oracles passing both times, details and records
 identical). The machine's load (10 to 18 on four cores, other lanes running the same
@@ -35,6 +36,7 @@ lane/SCRIPT-FAULTS.md (four faults with repros and proposed fixes); the copies a
 The checks I ran and their results. Selftest 24 of 24. Four build ids match. Check 1 clean
 on every real copy. A5 check 2 passes on both seeds (seed 1990 in the script's run, seed
 20261207 twice directly). A6 c7: flagged 5 of 12. A6 c6: failed on cover_check path. A6
-check 3's real case: O2 route R on seed 20261207 fails at character 1,053. C5 O6 direct:
+check 3: the route-pick run fails O2 on seed 1990 at 3,823; a direct route R on seed
+20261207 fails at 1,053. C5 O6 direct:
 pass false, "judge owed: no verdicts record (C5_VERDICTS)"; C5 check 3: n/a. A4 and C5
 full runs: not finished in this slice.
