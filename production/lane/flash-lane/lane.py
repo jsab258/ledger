@@ -275,6 +275,16 @@ def worktree(repo, job, base_ref):
     git(d, "sparse-checkout", "set", *sorted(set((job.get("paths") or []) + ["lane"])))
     git(d, "checkout", "-q", "lane-" + job["id"])
     os.makedirs(os.path.join(d, "lane"), exist_ok=True)
+    # what the game's build and its tools make never goes in (a build's dist/ outside the sparse set made git add
+    # fail and lost J10's and J06c's slices, 11 Dec 19:48 to 20:29)
+    gd = git(d, "rev-parse", "--git-common-dir")
+    gd = gd if os.path.isabs(gd) else os.path.join(d, gd)
+    os.makedirs(os.path.join(gd, "info"), exist_ok=True)
+    ex = os.path.join(gd, "info", "exclude")
+    have = open(ex).read() if os.path.exists(ex) else ""
+    add = [x for x in ("dist/", "node_modules/", "build/artifacts/", "*.log") if x not in have.split("\n")]
+    if add:
+        open(ex, "a").write("\n" + "\n".join(add) + "\n")
     return d
 
 
@@ -583,7 +593,10 @@ KEY_SHAPES = re.compile(rb"sk-ant-[A-Za-z0-9_\-]{16,}|sk-[A-Za-z0-9]{32,}")  # a
 def guard_and_commit(d, msg):
     """Stage everything in the copy, drop what breaks the size rules or holds a key-shaped string (named in the
     result), commit if anything. The repository is public: a key in a file never leaves the machine."""
-    git(d, "add", "-A")
+    r = git(d, "add", "-A", check=False)
+    if r.returncode != 0:  # paths outside the sparse set: add only inside it
+        cone = [x for x in git(d, "sparse-checkout", "list", check=False).stdout.split() if x and os.path.exists(os.path.join(d, x))]
+        git(d, "add", "-A", "--", *(cone or ["lane"]))
     staged = [x for x in git(d, "diff", "--cached", "--name-only", "-z").split("\0") if x]
     dropped, total = [], 0
     for p in staged:
