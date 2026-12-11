@@ -451,6 +451,8 @@ def begin(a):
     if not new:
         say("stop: another session claimed the lane first")
         return 0
+    if os.path.exists(os.path.join(HOME, "api-usage.jsonl")):
+        os.remove(os.path.join(HOME, "api-usage.jsonl"))
     rng = random.Random(a.seed if a.seed is not None else None)
     run = {"run": a.run, "claimed": iso(t), "repo": repo, "lock": new, "workers": [], "judges": [], "critiques": []}
     say("go", why, "DeepSeek: about US$%.2f left of US$%g (lane US$%.2f, build US$%.2f since %s)" % (
@@ -673,6 +675,11 @@ def end(a):
         guard_and_commit(d, "Flash lane %s: %s judging (%s)" % (run["run"], jid, st["status"]))
         pushed, err = push_job(d, jid)
         firing["jobs"].append({"id": jid, "dollars": 0, "minutes": 0, "status": st["status"], "judge": True})
+    api = os.path.join(HOME, "api-usage.jsonl")  # claude_api.py's calls this firing, on his plan's API credit
+    if os.path.exists(api):
+        calls = [json.loads(x) for x in open(api) if x.strip()]
+        firing["api"] = {"calls": len(calls), "dollars": round(sum(c.get("dollars", 0) for c in calls), 4)}
+        rows.append("%d Claude API call%s (US$%.2f of his plan's API credit)" % (len(calls), "" if len(calls) == 1 else "s", firing["api"]["dollars"]))
     tok = os.path.join(TRUSTED, "tools", "lane", "build", "token_split.py")
     if os.path.exists(tok) and not os.environ.get("LANE_FAKE"):
         r = subprocess.run([sys.executable, tok, "--self"], capture_output=True, text=True)
