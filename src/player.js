@@ -246,7 +246,7 @@ export function initPlayer(cv, cameraObj) {
     for (const k in keys) keys[k] = false;
   });
   cv.addEventListener('mousedown', (e) => {
-    if (ui.modal || G.story.phase !== 'play') return;
+    if (ui.modal || (G.story.phase !== 'play' && G.story.phase !== 'lab')) return;
     mdown = worldClock().tick; // L5: how long the button is held is counted in the game's own steps
     mbtn = e.button;
     if (F.on && F.rung >= LAD.strikeRung) {
@@ -268,7 +268,7 @@ export function initPlayer(cv, cameraObj) {
     mbtn = -1;
   });
   addEventListener('mousemove', (e) => {
-    if (ui.modal || G.story.phase !== 'play') return;
+    if (ui.modal || (G.story.phase !== 'play' && G.story.phase !== 'lab')) return;
     if (locked || mbtn >= 0) {
       cam.yaw += e.movementX * N_MOVEMENT_X * G.settings.sens; // A4: map frame, yaw grows to the right
       cam.pitch = clamp(
@@ -297,6 +297,7 @@ export const unlock = () => {
 };
 // One key, as the keyboard sends it. The test hook comes through here too, so it takes the same path.
 export function onKey(code) {
+  if (G.hooks.labKey && G.hooks.labKey(code)) return; // a lab drill's own keys first (B1, labs.js)
   if (G.story.phase !== 'play' || ui.shot) return; // nothing is his to do while the ferry comes in (Escape there ends the shot: main.js)
   if (uiKey(code)) return;
   if (code === 'Escape' || code === 'KeyP') {

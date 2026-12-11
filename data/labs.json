@@ -1,0 +1,229 @@
+{
+  "file": "labs.json",
+  "version": "1",
+  "clock": {
+    "realSecondsPerGameHour": 120
+  },
+  "sources": [
+    "STAGE-1-PROMPT.md B1 (5.5.1 5.5.2 6.11.1 6.11.2 LAB-WALK-PACE LAB-WALK-TURNS LAB-WALK-ROOMS)",
+    "BLUEPRINT-06 6.11.1 and 6.11.2",
+    "BLUEPRINT-05 5.5.1 and 5.5.2",
+    "data/map.json (places, roads and quay edges)",
+    "data/rooms.json (the tight room)",
+    "data/tune.json (the camera rows and the walking paces)",
+    "his ruling of 1 Dec 2026 14:02 (Labs on the title screen, drills, Reset, notes)"
+  ],
+  "open_points": [
+    "B1 builds the walking lab only: the other four labs are listed and marked not built yet, as 6.11.1 lists five.",
+    "Doors and prompts and Camera re-centre are drills of 6.11.2 that B1's Builds line does not name; they are owed here.",
+    "Every start below is a builder's first value: the blueprint gives the drills in words, not their places or seeds.",
+    "The wet face's wetness is 1.0 (after rain); the dry face is 0.0. The blueprint says 'dry and wet flags and cobbles', not the wetness values.",
+    "The labs' build flag (his builds and the labs page only, hidden from the friends' build and the release) is not read yet; the rehearsal shows the menu on every build.",
+    "The account database beside browser storage (6.11.1, 8.11.3) is not reached by this build: notes are kept in browser storage alone."
+  ],
+  "build_flag": "shown in his builds and on the labs page; hidden from the friends' build and the release (6.11.1)",
+  "labs": [
+    {
+      "id": "walk",
+      "name": "Walking and camera",
+      "drills": [
+        "pace",
+        "turns",
+        "rooms"
+      ],
+      "built": "B1",
+      "src": "6.11.2; B1"
+    },
+    {
+      "id": "drive",
+      "name": "The Driving yard",
+      "drills": [],
+      "built": "B3 (B2 builds the cab)",
+      "src": "6.11.3; B3"
+    },
+    {
+      "id": "fight",
+      "name": "The Fight ring",
+      "drills": [],
+      "built": "B5",
+      "src": "6.11.4; B5"
+    },
+    {
+      "id": "stealth",
+      "name": "The Stealth yard",
+      "drills": [],
+      "built": "B7",
+      "src": "6.11.5; B7"
+    },
+    {
+      "id": "gun",
+      "name": "The Gun range",
+      "drills": [],
+      "built": "B8",
+      "src": "6.11.6; B8"
+    }
+  ],
+  "drills": [
+    {
+      "id": "pace",
+      "row": "LAB-WALK-PACE",
+      "name": "Pace",
+      "what": "Walk slowly, walk and run, on dry and wet flags and cobbles.",
+      "lab": "walk",
+      "hour": 10,
+      "start": {
+        "x": 48,
+        "y": 5.2,
+        "ang": 1.5708
+      },
+      "faces": [
+        {
+          "id": "dry_flag",
+          "name": "dry flags",
+          "x": 48,
+          "y": 5.2,
+          "wet": 0.4,
+          "rain": 0,
+          "surface": "flagstone"
+        },
+        {
+          "id": "wet_flag",
+          "name": "wet flags",
+          "x": 48,
+          "y": 5.2,
+          "wet": 1.0,
+          "rain": 0.2,
+          "surface": "flagstone"
+        },
+        {
+          "id": "dry_setts",
+          "name": "dry setts",
+          "x": 48,
+          "y": -6.0,
+          "wet": 0.4,
+          "rain": 0,
+          "surface": "setts"
+        },
+        {
+          "id": "wet_setts",
+          "name": "wet setts",
+          "x": 48,
+          "y": -6.0,
+          "wet": 1.0,
+          "rain": 0.2,
+          "surface": "setts"
+        }
+      ],
+      "face": "dry_flag",
+      "keys": "W walk, Shift run, Z walk slowly, T the next face, R reset, N notes, Esc leave",
+      "src": "6.11.2; LAB-WALK-PACE; builder's first values for the places"
+    },
+    {
+      "id": "turns",
+      "row": "LAB-WALK-TURNS",
+      "name": "Turns",
+      "what": "Turn by stick and by mouse, and re-centre the camera by its key.",
+      "lab": "walk",
+      "hour": 10,
+      "start": {
+        "x": 48,
+        "y": 5.2,
+        "ang": 1.5708
+      },
+      "faces": [
+        {
+          "id": "open_quay",
+          "name": "the open quay",
+          "x": 48,
+          "y": 5.2,
+          "wet": 0.4,
+          "rain": 0,
+          "surface": "flagstone"
+        }
+      ],
+      "face": "open_quay",
+      "keys": "Mouse or right stick looks, W A S D walk, R reset, N notes, Esc leave",
+      "src": "6.11.2; LAB-WALK-TURNS; builder's first value for the place"
+    },
+    {
+      "id": "rooms",
+      "row": "LAB-WALK-ROOMS",
+      "name": "Tight rooms",
+      "what": "The room camera row, never inside a wall. Press E at the door to go in and out.",
+      "lab": "walk",
+      "hour": 10,
+      "room": "mickeys_office",
+      "start": {
+        "x": 126.6,
+        "y": 10.5,
+        "ang": -1.5708
+      },
+      "faces": [
+        {
+          "id": "office",
+          "name": "Mickey's office",
+          "x": 126.6,
+          "y": 10.5,
+          "wet": 0.4,
+          "rain": 0,
+          "surface": "lino"
+        }
+      ],
+      "face": "office",
+      "keys": "W A S D walk, mouse or right stick looks, E the door, R reset, N notes, Esc leave",
+      "src": "6.11.2; LAB-WALK-ROOMS; data/rooms.json mickeys_office; builder's first value for the start"
+    }
+  ],
+  "notes_key": "ledger.lab.notes.v1",
+  "feel_rows": [
+    {
+      "id": "cam.street.lens_deg",
+      "label": "Camera lens",
+      "value": "86 degrees",
+      "source": "design value",
+      "src": "5.8.1; data/tune.json cam.street.lens_deg"
+    },
+    {
+      "id": "cam.street.back_m",
+      "label": "Camera distance",
+      "value": "3.1 m back",
+      "source": "design value",
+      "src": "5.8.1; data/tune.json cam.street.back_m"
+    },
+    {
+      "id": "feel.walk_mps",
+      "label": "Walk",
+      "value": "1.6 m/s",
+      "source": "design value",
+      "src": "CS-12; 6.11.2; data/tune.json feel.walk_mps"
+    },
+    {
+      "id": "feel.slow_walk_mps",
+      "label": "Walk slowly",
+      "value": "0.9 m/s (the verb book slow walk; CS-12 crouched 1.2 is a different pace, built at B7)",
+      "source": "design value",
+      "src": "6.11.2; data/tune.json feel.slow_walk_mps; CS-12"
+    },
+    {
+      "id": "feel.run_mps",
+      "label": "Run",
+      "value": "from data/tune.json",
+      "source": "design value",
+      "src": "6.11.2; data/tune.json feel.run_mps"
+    },
+    {
+      "id": "feel.answer_ms",
+      "label": "Answer",
+      "value": "within 100 ms",
+      "source": "design value",
+      "src": "6.6; 6.11.2"
+    },
+    {
+      "id": "foot.steps_per_minute",
+      "label": "Footsteps",
+      "value": "94 a minute at a walk",
+      "source": "simulator first value",
+      "src": "5.5.1; prior research, Freesound 273077"
+    }
+  ]
+}

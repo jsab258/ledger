@@ -77,6 +77,24 @@ export function groundAt(x, y) {
   return side == null ? 0 : side;
 }
 
+// Which made surface a point stands on (B1, 5.5.1): the carriageway, a pavement, a quay's setts, or the made
+// ground off every way. Rooms are their own surface, read by their kind.
+export function surfaceKindAt(x, y) {
+  for (const r of MAP.roads) {
+    const at = nearOn(r, x, y), d = at.d, half = r.carriageway_m / 2;
+    if (d <= half) return 'asphalt';
+    const [ax, ay] = r.pts[at.seg], [bx, by] = r.pts[at.seg + 1] || r.pts[at.seg];
+    const sideName = (bx - ax) * (y - ay) - (by - ay) * (x - ax) >= 0 ? 'left' : 'right';
+    const side = r[sideName];
+    if (side && d <= half + (side.width_m || 0)) {
+      if (side.kind === 'pavement') return 'flagstone';
+      if (side.kind === 'quay') return 'setts';
+      return 'setts';
+    }
+  }
+  return 'setts';
+}
+
 // ---------- plots, rooms and their walls ----------
 const inPoly = (x, y, poly) => {
   let c = false;

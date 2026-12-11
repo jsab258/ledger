@@ -4,6 +4,7 @@
 // Also holds, for 8.11.1 and TP-06.2 (TP-05): a sound asked for inside a logic step is made when the step has ended (holdSounds, makeHeldSounds).
 import { G } from './state.js';
 import { num } from './game/data.js';
+import { surfaceKindAt, roomExists } from './game/mapwalk.js';
 import { VOLUMES, volumeShare } from './ax_options.js';
 import { clamp, showRnd as rnd, showPick as pick } from './util.js'; // sound draws its own chance, never the world's
 import { nightF, hourNoise } from './seeing.js';
@@ -39,7 +40,8 @@ let master,
   nextNote = 3,
   nextPad = 1,
   stepT = 0,
-  radioT = 6;
+  radioT = 6,
+  soundName = 'unnamed'; // B1: the name the harness's mix() reads from each source (door.creak, step.setts.walk)
 export function initAudio() {
   if (A.ctx) {
     if (A.ctx.state === 'suspended') A.ctx.resume();
@@ -266,7 +268,17 @@ let softK = 1;
 const softenFor = (name) => (G.settings.loudSoftening && LOUD[name] > LOUD.door ? LOUD.door / LOUD[name] : 1);
 function tone(type, f0, f1, dur, vol, o = {}) {
   const v = vol * softK;
-  if (held) return void held.push(() => makeTone(type, f0, f1, dur, v, o));
+  if (held) {
+    const n = soundName;
+    return void held.push(() => {
+      soundName = n;
+      try {
+        makeTone(type, f0, f1, dur, v, o);
+      } finally {
+        soundName = 'unnamed';
+      }
+    });
+  }
   makeTone(type, f0, f1, dur, v, o);
 }
 function makeTone(type, f0, f1, dur, vol, o) {
@@ -275,6 +287,7 @@ function makeTone(type, f0, f1, dur, vol, o) {
     os = c.createOscillator(),
     g = c.createGain();
   os.type = type;
+  os.ledgerSound = soundName; // the harness's mix() names each source by this (B1, 5.5.1 and 5.5.2)
   os.frequency.setValueAtTime(f0, t);
   if (f1) os.frequency.exponentialRampToValueAtTime(f1, t + dur);
   env(g, t, o.a || 0.01, vol, dur);
@@ -293,7 +306,17 @@ function makeTone(type, f0, f1, dur, vol, o) {
 }
 function burst(freq, q, dur, vol, o = {}) {
   const v = vol * softK;
-  if (held) return void held.push(() => makeBurst(freq, q, dur, v, o));
+  if (held) {
+    const n = soundName;
+    return void held.push(() => {
+      soundName = n;
+      try {
+        makeBurst(freq, q, dur, v, o);
+      } finally {
+        soundName = 'unnamed';
+      }
+    });
+  }
   makeBurst(freq, q, dur, v, o);
 }
 function makeBurst(freq, q, dur, vol, o) {
@@ -304,6 +327,7 @@ function makeBurst(freq, q, dur, vol, o) {
     g = c.createGain();
   s.buffer = noiseBuf;
   s.loopStart = Math.random() * 2;
+  s.ledgerSound = soundName; // the harness's mix() names each source by this (B1, 5.5.1 and 5.5.2)
   f.type = o.type || 'bandpass';
   f.frequency.value = freq;
   f.Q.value = q;
@@ -336,19 +360,23 @@ export function voice(who, text, loud = 0.6) {
 }
 const LOUD = { tick: 0.03, paper: 0.07, stamp: 0.5, coin: 0.08, door: 0.35, cardoor: 0.5, shout: 0.6, thud: 0.5, hit: 0.6, block: 0.3, crash: 0.7, face: 0.07, radio: 0.14, step: 0.05, stair: 0.2 };
 export function sfx(name, loud) {
-  if (name !== 'tick') heard(name, loud == null ? LOUD[name] || 0.2 : loud);
+  const shown = name === 'door' ? 'door.creak' : name; // 5.5.2: a door creaks and latches; the mix names it so
+  if (shown !== 'tick') heard(shown, loud == null ? LOUD[name] || LOUD.step || 0.2 : loud);
   if (!A.ctx) return;
-  if (name.startsWith('bell:')) {
-    for (let i = 0; i < +name.slice(5); i++) tone('sine', 523, 0, 1.4, 0.12 * (loud || 0.5) * 2, { at: i * 1.1, bus: world, wet: 0.7 });
+  if (shown.startsWith('bell:')) {
+    for (let i = 0; i < +shown.slice(5); i++) tone('sine', 523, 0, 1.4, 0.12 * (loud || 0.5) * 2, { at: i * 1.1, bus: world, wet: 0.7 });
     return;
   }
   softK = softenFor(name);
+  soundName = shown;
   try {
     sfxParts(name, loud);
   } finally {
     softK = 1;
+    soundName = 'unnamed';
   }
 }
+const SURF_FREQ = { setts: 1500, flagstone: 1100, asphalt: 850, floorboard: 650 };
 function sfxParts(name, loud) {
   switch (name) {
     case 'tick':
@@ -413,6 +441,16 @@ function sfxParts(name, loud) {
     case 'step':
       burst(G.weather.wet > 0.6 ? 1500 : 900, 1.1, 0.05, Math.max(0.01, (loud == null ? 0.5 : loud) * 0.12), { bus: world, type: 'bandpass' });
       break;
+    default:
+      // B1 (5.5.1): step.<surface>.<gait>; the surface sets the note and the gait its weight (the sound files are
+      // owed, so the synthesis stands in until they come)
+      if (name.startsWith('step.')) {
+        const [, surf, gait] = name.split('.');
+        const f = (SURF_FREQ[surf] || 900) * (G.weather.wet > 0.6 ? 1.6 : 1);
+        const heavy = gait === 'run' ? 1.5 : gait === 'slow' ? 0.7 : 1;
+        burst(f, 1.1, 0.05, Math.max(0.01, (loud == null ? 0.5 : loud) * 0.12 * heavy), { bus: world, type: 'bandpass' });
+      }
+      break;
   }
 }
 function radio() {
@@ -424,14 +462,20 @@ function radio() {
 }
 const SCALE = [146.83, 174.61, 196, 220, 261.63, 293.66, 349.23, 392, 440]; // D minor, mostly
 // Footsteps: his own are as loud as their reach (listen at three in the morning and you will hear the rule). Stepped
-// with the game, not with the picture, so the mix is the same with the screen off.
+// with the game, not with the picture, so the mix is the same with the screen off. B1 (5.5.1): the sound names its
+// surface and gait, and the harness's mix() reads it by name; the sound files are owed (cloud-week), so the page's
+// own synthesis stands in at present.
 export function footsteps(dt) {
   const t = G.tom;
-  if (t.inCar || !(t.v > 0.4) || G.story.phase !== 'play' || t.space === 'away') return;
+  if (t.inCar || !(t.v > 0.4) || (G.story.phase !== 'play' && G.story.phase !== 'lab') || t.space === 'away') return;
   stepT -= dt * (t.run ? 3.4 : t.slow ? 1.3 : 2.0);
   if (stepT <= 0) {
     stepT = 1;
-    sfx('step', Math.min(1, (t.noiseR || 0) / 10)); // loudness is the reach in metres over ten
+    const surf = t.space !== 'street' && roomExists(t.space) ? 'floorboard' : surfaceKindAt(t.x, t.z);
+    const gait = t.run ? 'run' : t.slow ? 'slow' : 'walk';
+    // loudness is the reach in metres over ten; in a lab the noise system is out of play, so a floor keeps his own
+    // steps audible at noon (B1 finding: with none, every lab step was asked for at nought and the mix heard none)
+    sfx('step.' + surf + '.' + gait, Math.min(1, Math.max(0.3, (t.noiseR || 0) / 10)));
   }
 }
 export function audioStep(dt) {

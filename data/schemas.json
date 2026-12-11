@@ -20371,6 +20371,270 @@
      }
     }
    }
+  },
+  "labs.json": {
+   "x-made": "by the J12b rehearsal builder 2026-12-11: the labs' own home (6.11.1, 6.11.2, 5.5.1 and 5.5.2 name no other), made before B1; the real builder may keep or move it",
+   "type": "object",
+   "required": [
+    "file",
+    "version",
+    "clock",
+    "sources",
+    "open_points",
+    "build_flag",
+    "labs",
+    "drills",
+    "notes_key",
+    "feel_rows"
+   ],
+   "properties": {
+    "file": {
+     "type": "string",
+     "enum": [
+      "labs.json"
+     ]
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "clock": {
+     "type": "object",
+     "required": [
+      "realSecondsPerGameHour"
+     ],
+     "properties": {
+      "realSecondsPerGameHour": {
+       "type": "integer",
+       "minimum": 120,
+       "maximum": 120
+      }
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "open_points": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "build_flag": {
+     "type": "string",
+     "minLength": 1
+    },
+    "labs": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "drills",
+       "built",
+       "src"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "drills": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "built": {
+        "type": "string",
+        "minLength": 1
+       },
+       "src": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    "drills": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "row",
+       "name",
+       "what",
+       "lab",
+       "hour",
+       "start",
+       "faces",
+       "face",
+       "keys",
+       "src"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "row": {
+        "type": "string",
+        "pattern": "^LAB-"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "what": {
+        "type": "string",
+        "minLength": 1
+       },
+       "lab": {
+        "type": "string",
+        "minLength": 1
+       },
+       "hour": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 23
+       },
+       "room": {
+        "type": "string"
+       },
+       "start": {
+        "type": "object",
+        "required": [
+         "x",
+         "y",
+         "ang"
+        ],
+        "properties": {
+         "x": {
+          "type": "number"
+         },
+         "y": {
+          "type": "number"
+         },
+         "ang": {
+          "type": "number"
+         }
+        }
+       },
+       "faces": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "name",
+          "x",
+          "y",
+          "wet",
+          "rain",
+          "surface"
+         ],
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "x": {
+           "type": "number"
+          },
+          "y": {
+           "type": "number"
+          },
+          "wet": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "rain": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "surface": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       },
+       "face": {
+        "type": "string",
+        "minLength": 1
+       },
+       "keys": {
+        "type": "string",
+        "minLength": 1
+       },
+       "src": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
+    "notes_key": {
+     "type": "string",
+     "minLength": 1
+    },
+    "feel_rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "value",
+       "source",
+       "src"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1
+       },
+       "value": {
+        "type": "string",
+        "minLength": 1
+       },
+       "source": {
+        "type": "string",
+        "enum": [
+         "simulator first value",
+         "design value",
+         "measured"
+        ]
+       },
+       "src": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   }
   }
  },
  "files_to_come": {

@@ -109,6 +109,7 @@ import {
 import { step as fightStep, F, block as fightBlock } from './fight.js';
 import { RULES } from './rules.js';
 import { initStory, newWeek, storyStep, endWeek, storyTimers, restoreStoryTimers } from './scenes.js';
+import { initLabs, openLabs, startDrill, saveNote, closeNotes, labsVisible, labNow } from './labs.js';
 import { passTime } from './work.js';
 import { initTalk, checkTalk, talkLines, talkState, startTalk, talkSay, dropTalk } from './talk.js';
 import { initAudio, audioStep, sfx, voice, MIX, footsteps, heard, holdSounds, makeHeldSounds, applySoundOptions } from './audio.js';
@@ -196,6 +197,7 @@ async function boot() {
   G.hooks.timersState = () => ({ story: storyTimers(), slow: slowT, auto: autoT, deed: deedDue, unheld: unheldPause, sceneEnded: Number.isFinite(ui.sceneEndedAt) ? ui.sceneEndedAt : null, words: wordsState() });
   initUI(camera);
   initPlayer(cv, camera);
+  initLabs({ returnToTitle: toTitle, buildId: BUILD_ID });
   initStory();
   const bm = new THREE.MeshBasicMaterial({
     color: '#3a0606',
@@ -358,6 +360,16 @@ async function boot() {
     titlehow: () => {
       panel(howHTML(), 'how');
     },
+    // B1 (6.11.1): the Labs menu and its drills, his builds only (labsVisible)
+    labs: () => openLabs(),
+    labdrill: (id) => startDrill(id),
+    labnotesave: () => {
+      const ok = saveNote();
+      const el = document.getElementById('labnote');
+      if (el) el.placeholder = ok ? 'Note saved.' : 'Write a note first.';
+      if (ok) closeNotes();
+    },
+    labnoteclose: () => closeNotes(),
     titlenotes: () => panel(notesHTML(), 'notes'),
     titlecredits: () => panel(creditsHTML(), 'credits'),
     titlesettings: () => {
@@ -508,7 +520,7 @@ async function boot() {
     placesCue,
     control: () => ({
       // the ferry shot is the one watched thing: while it runs nothing is his to do, and the door says so
-      movesFrank: G.story.phase === 'play' && !G.paused && !ui.modal && !ui.inScene && !ui.shot,
+      movesFrank: (G.story.phase === 'play' || G.story.phase === 'lab') && !G.paused && !ui.modal && !ui.inScene && !ui.shot,
       // a line is picked in a talk box, or in a written line's box while its choices are up (the choices of
       // an answered line stay in the page after their box is put away, so the box itself is asked)
       picksLine: ui.modal === 'talk' || (ui.modal === 'dialog' && !!document.querySelector('#dopts .opt')),
@@ -661,6 +673,9 @@ function showAsk() {
 //   Menu pauses and carries on; B closes any other box
 const padWas = { block: false, wait: false };
 const PAD_FOOT = { 0: 'KeyE', 2: 'KeyT', 3: 'KeyF', 1: 'KeyC', 4: 'KeyQ', 5: 'KeyG', 12: 'KeyY' },
+  // B1: a lab drill's buttons: A uses the door, Y resets, B opens the notes (a builder's first value; the verb book
+  // names no lab bindings)
+  PAD_LAB = { 0: 'KeyE', 3: 'KeyR', 1: 'KeyN' },
   PAD_CAB = { 3: 'KeyF', 12: 'KeyY' },
   PAD_FIGHT = { 2: 'KeyJ', 3: 'KeyU', 0: 'Space', 5: 'KeyG', 4: 'KeyR', 13: 'KeyX', 11: 'KeyV' },
   PAD_FRONT = { 4: 'KeyR', 13: 'KeyX', 1: 'KeyX' },
@@ -720,7 +735,7 @@ function padStep() {
     }
     const press = {};
     for (let i = 0; i < 16; i++) press[i] = hit(i);
-    if (G.story.phase !== 'play') {
+    if (G.story.phase !== 'play' && G.story.phase !== 'lab') {
       // Before play the pad works the title and its boxes as the keys do (heading 2: every menu and box by
       // keys alone, and the pad for keys): the D-pad moves along the menu, A takes it, B or Start shuts a box.
       const code = press[12] ? 'ArrowUp' : press[13] ? 'ArrowDown' : press[0] ? 'Enter' : press[1] || press[9] ? 'Escape' : null;
@@ -769,13 +784,16 @@ function padStep() {
       onKey('Escape');
       continue;
     }
-    const map = G.tom.inCar
-      ? PAD_CAB
-      : F.on
-        ? F.rung >= RULES.ladder.strikeRung
-          ? PAD_FIGHT
-          : PAD_FRONT
-        : PAD_FOOT;
+    const map =
+      G.story.phase === 'lab'
+        ? PAD_LAB
+        : G.tom.inCar
+          ? PAD_CAB
+          : F.on
+            ? F.rung >= RULES.ladder.strikeRung
+              ? PAD_FIGHT
+              : PAD_FRONT
+            : PAD_FOOT;
     for (const i in map) if (press[i]) onKey(map[i]);
   }
   if (!seen && (pad.x || pad.y || pad.cx || pad.cy || pad.gas || pad.brake || pad.hb)) {
@@ -935,6 +953,7 @@ function showTitle() {
     { t: 'New game', act: 'new', alt: !!saveInfo },
     ...(saveInfo ? [{ t: LOAD_GAME, act: 'saves', arg: 'load', alt: 1 }] : []),
     { t: 'How the town watches', act: 'titlehow', alt: 1 },
+    ...(labsVisible() ? [{ t: 'Labs', act: 'labs', alt: 1 }] : []),
     { t: 'Subtitles', act: 'titlesettings', alt: 1 },
     { t: 'Settings', act: 'titlesettings', alt: 1 },
     { t: 'Design notes', act: 'titlenotes', alt: 1 },
@@ -1539,6 +1558,19 @@ function logic(dt) {
     lap(P_PEOPLE);
     stepTraffic(dt);
     lap(P_TRAFFIC);
+    return;
+  }
+  // B1: a lab drill runs the game's own walking, camera and sound; the story, its systems, the deeds and the
+  // week's autosave stay out of it (6.11.1: a lab is outside the story).
+  if (ph === 'lab') {
+    if (!G.paused && !ui.modal) {
+      G.played += dt;
+      stepPlayer(dt);
+      footsteps(dt);
+      lap(P_FRANK);
+    }
+    if (!held) stepCamera(dt);
+    lap(P_CAMERA);
     return;
   }
   dialogTick(dt);
