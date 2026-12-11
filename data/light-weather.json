@@ -7788,7 +7788,7 @@
   "adapt_in_max": 2.0,
   "indoor_target": 1.2,
   "agx_share": 0.25,
-  "room_light_times": 0.55,
+  "room_light_times": 0.3,
   "grain_display": 0.03,
   "note": "the day exposure is the old renderer's 0.92 at the pin 4.0: scene_gain_day = 0.92 / 4.0; tau 1.5 s of step time (5.12.2 step 2); indoor 0.6 to 2.0"
  }

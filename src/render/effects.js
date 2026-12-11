@@ -466,7 +466,7 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 1.4 : lerp(3.1, 0.62, n);
+  hemi.intensity = ins ? 0.9 : lerp(3.1, 0.62, n);
   if (ins) {
     hemi.color.set(0xd8cdb8);
     hemi.groundColor.set(0x4a4038);
