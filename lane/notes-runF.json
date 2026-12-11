@@ -1,0 +1,195 @@
+[
+ {
+  "id": "F1",
+  "what": "ferry shot watched to 1200 steps; paused flag and picture each",
+  "result": [
+   {
+    "at": 30,
+    "control": {
+     "movesFrank": false,
+     "picksLine": false,
+     "cutScene": true,
+     "paused": true
+    },
+    "clock": {
+     "tick": 14040,
+     "gm": 1053
+    }
+   },
+   {
+    "at": null,
+    "control": {
+     "movesFrank": false,
+     "picksLine": false,
+     "cutScene": true,
+     "paused": true
+    },
+    "clock": {
+     "tick": 14040,
+     "gm": 1053
+    }
+   },
+   {
+    "at": null,
+    "control": {
+     "movesFrank": false,
+     "picksLine": false,
+     "cutScene": true,
+     "paused": false
+    },
+    "clock": {
+     "tick": 420,
+     "gm": 939.5
+    }
+   },
+   {
+    "at": null,
+    "control": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "clock": {
+     "tick": 1020,
+     "gm": 944.5
+    }
+   }
+  ]
+ },
+ {
+  "id": "F2",
+  "what": "Settings geometry and 40 Down",
+  "result": {
+   "geom": {
+    "win": [
+     1280,
+     720
+    ],
+    "doc": [
+     720,
+     720
+    ],
+    "form": null,
+    "boxes": [
+     {
+      "sh": 2102,
+      "ch": 692,
+      "st": 0,
+      "ov": "auto"
+     }
+    ]
+   },
+   "first": [
+    {
+     "tag": "SELECT",
+     "txt": "Small\nStandard\nLarge",
+     "top": 145,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "No box\nHalf box\nFull box",
+     "top": 187,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "on\noff",
+     "top": 229,
+     "st": 0
+    },
+    {
+     "tag": "INPUT",
+     "txt": "on",
+     "top": 280,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "1280 x 720\n1600 x 900\n1920 x 1",
+     "top": 375,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "low\nmedium\nhigh",
+     "top": 417,
+     "st": 0
+    }
+   ],
+   "last": [
+    {
+     "tag": "INPUT",
+     "txt": "on",
+     "top": 556,
+     "st": 0
+    },
+    {
+     "tag": "INPUT",
+     "txt": "on",
+     "top": 599,
+     "st": 0
+    },
+    {
+     "tag": "BUTTON",
+     "txt": "BACK",
+     "top": 639,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "Small\nStandard\nLarge",
+     "top": 145,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "No box\nHalf box\nFull box",
+     "top": 187,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "on\noff",
+     "top": 229,
+     "st": 0
+    },
+    {
+     "tag": "INPUT",
+     "txt": "on",
+     "top": 280,
+     "st": 0
+    },
+    {
+     "tag": "SELECT",
+     "txt": "1280 x 720\n1600 x 900\n1920 x 1",
+     "top": 375,
+     "st": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "F3",
+  "what": "wheel down over Settings",
+  "result": {
+   "st": 0,
+   "active": "SELECT"
+  }
+ },
+ {
+  "id": "F4",
+  "what": "pause -> Save game screen",
+  "result": {
+   "html": "The game saves itself after every deed. A deed done stays done."
+  }
+ },
+ {
+  "id": "F5",
+  "what": "pause -> Load game screen",
+  "result": {
+   "html": "SAVE GAME\nSLOT 1\nEMPTY\nSLOT 2\nEMPTY\nSLOT 3\nEMPTY\nSLOT 4\nEMPTY\nSLOT 5\nEMPTY\nSLOT 6\nEMPTY\nSLOT 7\nEMPTY\nSLOT 8\nEMPTY\n\nBACK\nThe game saves itself after every deed. A deed done stays done."
+  }
+ }
+]

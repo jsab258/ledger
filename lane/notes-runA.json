@@ -1,0 +1,204 @@
+[
+ {
+  "id": "A1",
+  "what": "launch seed 1990",
+  "result": {
+   "ok": true,
+   "seed": 1990,
+   "build": "24b1aa03c480"
+  }
+ },
+ {
+  "id": "A2",
+  "what": "control at title",
+  "result": {
+   "movesFrank": false,
+   "picksLine": false,
+   "cutScene": false,
+   "paused": false
+  }
+ },
+ {
+  "id": "A3",
+  "what": "nine keys mashed at the title, then 30 steps: control/words",
+  "result": {
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": true,
+    "paused": true
+   },
+   "screen": {
+    "words": [],
+    "prompts": []
+   }
+  }
+ },
+ {
+  "id": "A3b",
+  "what": "errors so far",
+  "result": [
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ]
+ },
+ {
+  "id": "A4",
+  "what": "first 720 steps of New game with keys mashed at step 180",
+  "result": [
+   {
+    "step": 60,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 120,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 180,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 240,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 300,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 360,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 420,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 480,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 540,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 600,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 660,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   },
+   {
+    "step": 720,
+    "moves": true,
+    "cut": false,
+    "paused": false
+   }
+  ]
+ },
+ {
+  "id": "A4b",
+  "what": "screen after 720 steps",
+  "result": {
+   "words": [],
+   "prompts": []
+  }
+ },
+ {
+  "id": "A4c",
+  "what": "errors",
+  "result": [
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0xa5c0039f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ]
+ },
+ {
+  "id": "A5",
+  "what": "control arrives by ferry shot alone",
+  "result": {
+   "at": 730,
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "A6",
+  "what": "Escape in play",
+  "result": {
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "screen": {
+    "words": [],
+    "prompts": []
+   }
+  }
+ },
+ {
+  "id": "A7",
+  "what": "second Escape",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "screen": {
+    "words": [],
+    "prompts": []
+   }
+  }
+ },
+ {
+  "id": "A8",
+  "what": "third Escape",
+  "result": {
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "screen": {
+    "words": [],
+    "prompts": []
+   }
+  }
+ }
+]

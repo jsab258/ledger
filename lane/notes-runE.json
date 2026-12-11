@@ -1,0 +1,380 @@
+[
+ {
+  "id": "E0",
+  "what": "to control",
+  "result": {
+   "steps": 0,
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "clock": {
+    "tick": 14040,
+    "gm": 1053
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "E1",
+  "what": "paused, 600 steps",
+  "result": {
+   "paused": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "clockBefore": {
+    "tick": 14040,
+    "gm": 1053
+   },
+   "clockAfter": {
+    "tick": 14040,
+    "gm": 1053
+   },
+   "frankBefore": {
+    "x": 15,
+    "y": -18,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "frankAfter": {
+    "x": 15,
+    "y": -18,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   }
+  }
+ },
+ {
+  "id": "E2",
+  "what": "W held 300 steps while paused",
+  "result": {
+   "clock": {
+    "tick": 14040,
+    "gm": 1053
+   },
+   "frank": {
+    "x": 15,
+    "y": -18,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   }
+  }
+ },
+ {
+  "id": "E3",
+  "what": "resumed 300 steps",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "clockBefore": {
+    "tick": 2,
+    "gm": 936.017
+   },
+   "clockAfter": {
+    "tick": 302,
+    "gm": 938.517
+   }
+  }
+ },
+ {
+  "id": "E4",
+  "what": "Save and quit, clock sampled each 30 steps",
+  "result": {
+   "q0": {
+    "tick": 302,
+    "gm": 938.517
+   },
+   "jumps": [
+    {
+     "i": 0,
+     "clock": {
+      "tick": 14070,
+      "gm": 1053.25
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 1,
+     "clock": {
+      "tick": 14100,
+      "gm": 1053.5
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 2,
+     "clock": {
+      "tick": 14130,
+      "gm": 1053.75
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 3,
+     "clock": {
+      "tick": 14160,
+      "gm": 1054
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 4,
+     "clock": {
+      "tick": 14190,
+      "gm": 1054.25
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 5,
+     "clock": {
+      "tick": 14220,
+      "gm": 1054.5
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 6,
+     "clock": {
+      "tick": 14250,
+      "gm": 1054.75
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 7,
+     "clock": {
+      "tick": 14280,
+      "gm": 1055
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 8,
+     "clock": {
+      "tick": 14310,
+      "gm": 1055.25
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    },
+    {
+     "i": 9,
+     "clock": {
+      "tick": 14340,
+      "gm": 1055.5
+     },
+     "control": {
+      "movesFrank": false,
+      "picksLine": false,
+      "cutScene": false,
+      "paused": false
+     }
+    }
+   ],
+   "faults": []
+  }
+ },
+ {
+  "id": "E5",
+  "what": "Continue from the title",
+  "result": {
+   "clock": {
+    "tick": 14370,
+    "gm": 1055.75
+   },
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "E6",
+  "what": "Settings page: size, 30 Tab presses",
+  "result": {
+   "page0": {
+    "sh": 720,
+    "ch": 720,
+    "bodySh": 720,
+    "active": "BODY"
+   },
+   "seen": [
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    },
+    {
+     "tag": "BODY",
+     "text": "W A S D to walk. The mouse looks about. ",
+     "top": 0,
+     "bottom": 720,
+     "scrollTop": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "E7",
+  "what": "another page in front 600 steps",
+  "result": {
+   "hid0": {
+    "tick": 304,
+    "gm": 938.533
+   },
+   "hid1": {
+    "tick": 904,
+    "gm": 943.533
+   },
+   "after": {
+    "tick": 964,
+    "gm": 944.033
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "faults": []
+  }
+ }
+]

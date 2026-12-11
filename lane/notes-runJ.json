@@ -1,0 +1,784 @@
+[
+ {
+  "id": "J1",
+  "what": "title at 640x360",
+  "result": {
+   "win": [
+    640,
+    360
+   ],
+   "els": [
+    {
+     "t": "Say",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Leave",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Report a line",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Use",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Do",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Cab",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Front",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Up",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Off",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Hit",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Block",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Coat",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Fare",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Ledger",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Run",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Wait",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Take",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Menu",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "NEW GAME",
+     "top": -44,
+     "bottom": 7,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "HOW THE TOWN WATCHES",
+     "top": 15,
+     "bottom": 66,
+     "left": 164,
+     "right": 476,
+     "shown": true
+    },
+    {
+     "t": "SUBTITLES",
+     "top": 74,
+     "bottom": 125,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "SETTINGS",
+     "top": 133,
+     "bottom": 184,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "DESIGN NOTES",
+     "top": 192,
+     "bottom": 244,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "SOURCE AND FILES",
+     "top": 252,
+     "bottom": 303,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "CREDITS",
+     "top": 311,
+     "bottom": 362,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "QUIT",
+     "top": 370,
+     "bottom": 421,
+     "left": 195,
+     "right": 445,
+     "shown": false
+    },
+    {
+     "t": "READ THE MENUS ALOUD?",
+     "top": 429,
+     "bottom": 480,
+     "left": 163,
+     "right": 477,
+     "shown": false
+    }
+   ],
+   "scrolls": []
+  }
+ },
+ {
+  "id": "J2",
+  "what": "mouse click New Game at 640x360",
+  "result": {
+   "box": {
+    "x": 320,
+    "y": -18.734375
+   },
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "J3",
+  "what": "pause menu at 640x360",
+  "result": {
+   "win": [
+    640,
+    360
+   ],
+   "els": [
+    {
+     "t": "Say",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Leave",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Report a line",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Use",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Do",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Cab",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Front",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Up",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Off",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Hit",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Block",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Coat",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Fare",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Ledger",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Run",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Wait",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Take",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "Menu",
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "shown": false
+    },
+    {
+     "t": "NEW GAME",
+     "top": -44,
+     "bottom": 7,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "HOW THE TOWN WATCHES",
+     "top": 15,
+     "bottom": 66,
+     "left": 164,
+     "right": 476,
+     "shown": true
+    },
+    {
+     "t": "SUBTITLES",
+     "top": 74,
+     "bottom": 125,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "SETTINGS",
+     "top": 133,
+     "bottom": 184,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "DESIGN NOTES",
+     "top": 192,
+     "bottom": 244,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "SOURCE AND FILES",
+     "top": 252,
+     "bottom": 303,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "CREDITS",
+     "top": 311,
+     "bottom": 362,
+     "left": 195,
+     "right": 445,
+     "shown": true
+    },
+    {
+     "t": "QUIT",
+     "top": 370,
+     "bottom": 421,
+     "left": 195,
+     "right": 445,
+     "shown": false
+    },
+    {
+     "t": "READ THE MENUS ALOUD?",
+     "top": 429,
+     "bottom": 480,
+     "left": 163,
+     "right": 477,
+     "shown": false
+    }
+   ],
+   "scrolls": []
+  }
+ },
+ {
+  "id": "J4",
+  "what": "nine Down on the pause menu at 640x360",
+  "result": [
+   {
+    "t": "NEW GAME",
+    "top": -44,
+    "bottom": 7,
+    "win": 360
+   },
+   {
+    "t": "HOW THE TOWN WATCHES",
+    "top": 15,
+    "bottom": 66,
+    "win": 360
+   },
+   {
+    "t": "SUBTITLES",
+    "top": 74,
+    "bottom": 125,
+    "win": 360
+   },
+   {
+    "t": "SETTINGS",
+    "top": 133,
+    "bottom": 184,
+    "win": 360
+   },
+   {
+    "t": "DESIGN NOTES",
+    "top": 192,
+    "bottom": 244,
+    "win": 360
+   },
+   {
+    "t": "SOURCE AND FILES",
+    "top": 252,
+    "bottom": 303,
+    "win": 360
+   },
+   {
+    "t": "CREDITS",
+    "top": 311,
+    "bottom": 362,
+    "win": 360
+   },
+   {
+    "t": "QUIT",
+    "top": 370,
+    "bottom": 421,
+    "win": 360
+   },
+   {
+    "t": "READ THE MENUS ALOUD?",
+    "top": 429,
+    "bottom": 480,
+    "win": 360
+   }
+  ]
+ },
+ {
+  "id": "J5",
+  "what": "Save game at 640x360",
+  "result": {
+   "saveText": "READ MENUS ALOUD | Read the menus aloud? | NO | YES",
+   "layout": {
+    "win": [
+     640,
+     360
+    ],
+    "els": [
+     {
+      "t": "Say",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Leave",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Report a line",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "NO",
+      "top": 218,
+      "bottom": 265,
+      "left": 40,
+      "right": 100,
+      "shown": true
+     },
+     {
+      "t": "YES",
+      "top": 218,
+      "bottom": 265,
+      "left": 108,
+      "right": 178,
+      "shown": true
+     },
+     {
+      "t": "Use",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Do",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Cab",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Front",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Up",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Off",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Hit",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Block",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Coat",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Fare",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Ledger",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Run",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Wait",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Take",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Menu",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "New game",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "How the town watches",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Subtitles",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Settings",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Design notes",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Source and files",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Credits",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Quit",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     },
+     {
+      "t": "Read the menus aloud?",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "shown": false
+     }
+    ],
+    "scrolls": []
+   }
+  }
+ }
+]

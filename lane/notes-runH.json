@@ -1,0 +1,207 @@
+[
+ {
+  "id": "H1",
+  "what": "Escape twice at the title",
+  "result": {
+   "after1": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "screen": {
+    "prompts": [],
+    "panels": [],
+    "subtitles": []
+   },
+   "after2": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "errors": []
+  }
+ },
+ {
+  "id": "H2",
+  "what": "walk to Mickey's door",
+  "result": {
+   "derr": null,
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "screen": {
+    "prompts": [
+     "Go into Mickey's"
+    ],
+    "panels": [],
+    "subtitles": []
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "H3",
+  "what": "six quick E at Mickey's door",
+  "result": [
+   {
+    "i": 0,
+    "space": "mickeys_office",
+    "control": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    },
+    "screen": {
+     "prompts": [
+      "Talk to Sheila Dunn (a word)"
+     ],
+     "panels": [],
+     "subtitles": []
+    }
+   },
+   {
+    "i": 1,
+    "space": "mickeys_office",
+    "control": {
+     "movesFrank": false,
+     "picksLine": true,
+     "cutScene": false,
+     "paused": true
+    },
+    "screen": {
+     "prompts": [
+      "Talk to Sheila Dunn (a word)"
+     ],
+     "panels": [
+      "SHEILA DUNN"
+     ],
+     "subtitles": []
+    }
+   },
+   {
+    "i": 2,
+    "space": "mickeys_office",
+    "control": {
+     "movesFrank": false,
+     "picksLine": true,
+     "cutScene": false,
+     "paused": true
+    },
+    "screen": {
+     "prompts": [
+      "Talk to Sheila Dunn (a word)"
+     ],
+     "panels": [
+      "SHEILA DUNN"
+     ],
+     "subtitles": []
+    }
+   },
+   {
+    "i": 3,
+    "space": "mickeys_office",
+    "control": {
+     "movesFrank": false,
+     "picksLine": true,
+     "cutScene": false,
+     "paused": true
+    },
+    "screen": {
+     "prompts": [
+      "Talk to Sheila Dunn (a word)"
+     ],
+     "panels": [
+      "SHEILA DUNN"
+     ],
+     "subtitles": []
+    }
+   },
+   {
+    "i": 4,
+    "space": "mickeys_office",
+    "control": {
+     "movesFrank": false,
+     "picksLine": true,
+     "cutScene": false,
+     "paused": true
+    },
+    "screen": {
+     "prompts": [
+      "Talk to Sheila Dunn (a word)"
+     ],
+     "panels": [
+      "SHEILA DUNN"
+     ],
+     "subtitles": []
+    }
+   },
+   {
+    "i": 5,
+    "space": "mickeys_office",
+    "control": {
+     "movesFrank": false,
+     "picksLine": true,
+     "cutScene": false,
+     "paused": true
+    },
+    "screen": {
+     "prompts": [
+      "Talk to Sheila Dunn (a word)"
+     ],
+     "panels": [
+      "SHEILA DUNN"
+     ],
+     "subtitles": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "H4",
+  "what": "idle 20,000 steps",
+  "result": {
+   "from": {
+    "x": 126.08914724349299,
+    "y": 9.168154217049945,
+    "space": "mickeys_office",
+    "dead": false,
+    "holds": []
+   },
+   "to": {
+    "x": 126.08914724349299,
+    "y": 9.168154217049945,
+    "space": "mickeys_office",
+    "dead": false,
+    "holds": []
+   },
+   "perf": {
+    "ticks": 6000,
+    "logic": {
+     "medianMs": 0,
+     "p99Ms": 0.09999999997671694,
+     "p999Ms": 0.10000000009313226,
+     "worstMs": 0.40000000002328306
+    },
+    "frame": {
+     "medianMs": 16.69999999999709,
+     "p99Ms": 666.6000000000022,
+     "p999Ms": 4749.9,
+     "worstMs": 4749.9
+    }
+   },
+   "faults": [],
+   "control": {
+    "movesFrank": false,
+    "picksLine": true,
+    "cutScene": false,
+    "paused": true
+   }
+  }
+ }
+]

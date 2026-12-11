@@ -1,0 +1,388 @@
+[
+ {
+  "id": "C0",
+  "what": "frozen to-sheila driver",
+  "result": {
+   "drvErr": null,
+   "secs": 48,
+   "at": {
+    "frank": {
+     "x": 126.0634883460958,
+     "y": 9.453627715515896,
+     "space": "mickeys_office",
+     "dead": false,
+     "holds": []
+    },
+    "sheila": {
+     "x": 126.52499999999999,
+     "y": 11.819999999999999,
+     "space": "mickeys_office",
+     "moving": false,
+     "dead": false,
+     "named": true,
+     "holds": []
+    }
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "faults": [],
+   "errors": []
+  }
+ },
+ {
+  "id": "C0b",
+  "what": "screen at Sheila",
+  "result": {
+   "prompts": [
+    "Talk to Sheila Dunn"
+   ],
+   "panels": [],
+   "subtitles": [],
+   "words": 0
+  }
+ },
+ {
+  "id": "C1",
+  "what": "E at Sheila",
+  "result": {
+   "at": [
+    {
+     "n": 1,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     }
+    },
+    {
+     "n": 2,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     }
+    },
+    {
+     "n": 6,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     }
+    },
+    {
+     "n": 30,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     }
+    }
+   ],
+   "screen": {
+    "prompts": [
+     "Talk to Sheila Dunn"
+    ],
+    "panels": [
+     {
+      "t": "SHEILA DUNN",
+      "x": "A note, once: when you talk freely, the town answers in words written by an AI. What people know, and what your words do, is decided by the game. Hello there. What do you make of the street these days? I'll leave you to it. FROM THE LEDGER · F2 UNFOLDS SAY LEAVE REPORT A LINE Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger Live voices unavailable here: written lines only."
+     }
+    ],
+    "subtitles": [],
+    "words": 0
+   },
+   "clock": {
+    "tick": 8144,
+    "gm": 1003.867
+   }
+  }
+ },
+ {
+  "id": "C2",
+  "what": "eight keys mashed in the talk, 90 steps",
+  "result": {
+   "movedM": 0,
+   "control": {
+    "movesFrank": false,
+    "picksLine": true,
+    "cutScene": false,
+    "paused": true
+   },
+   "screen": {
+    "prompts": [
+     "Talk to Sheila Dunn"
+    ],
+    "panels": [
+     {
+      "t": "SHEILA DUNN",
+      "x": "A note, once: when you talk freely, the town answers in words written by an AI. What people know, and what your words do, is decided by the game. FROM THE LEDGER · F2 UNFOLDS SAY LEAVE REPORT A LINE Tab: suggested lines Live voices unavailable here: written lines only."
+     }
+    ],
+    "subtitles": [],
+    "words": 0
+   }
+  }
+ },
+ {
+  "id": "C3a",
+  "what": "save inside the talk",
+  "result": {
+   "ok": true,
+   "name": "talkmid",
+   "bytes": 81731
+  }
+ },
+ {
+  "id": "C3b",
+  "what": "Escape after the save: out of talk?",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "screen": {
+    "prompts": [
+     "Talk to Sheila Dunn"
+    ],
+    "panels": [],
+    "subtitles": [],
+    "words": 0
+   }
+  }
+ },
+ {
+  "id": "C3c",
+  "what": "restore the mid-talk save",
+  "result": {
+   "rs": {
+    "ok": true,
+    "name": "talkmid"
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "at": {
+    "frank": {
+     "x": 126.0634883460958,
+     "y": 9.480294382182564,
+     "space": "mickeys_office",
+     "dead": false,
+     "holds": []
+    },
+    "sheila": {
+     "x": 126.52499999999999,
+     "y": 11.819999999999999,
+     "space": "mickeys_office",
+     "moving": false,
+     "dead": false,
+     "named": true,
+     "holds": []
+    }
+   },
+   "screen": {
+    "prompts": [
+     "Talk to Sheila Dunn"
+    ],
+    "panels": [],
+    "subtitles": [],
+    "words": 0
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "C3d",
+  "what": "Enter after restoring the mid-talk save",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "screen": {
+    "prompts": [
+     "Talk to Sheila Dunn"
+    ],
+    "panels": [],
+    "subtitles": [],
+    "words": 0
+   }
+  }
+ },
+ {
+  "id": "C4",
+  "what": "save at Sheila, walk 700 steps away, restore",
+  "result": {
+   "sv2": {
+    "ok": true,
+    "name": "atsheila",
+    "bytes": 81678
+   },
+   "away": {
+    "x": 126.05386333006237,
+    "y": 9.480294382182564,
+    "space": "mickeys_office",
+    "dead": false,
+    "holds": []
+   },
+   "rs2": {
+    "ok": true,
+    "name": "atsheila"
+   },
+   "back": {
+    "x": 126.0634883460958,
+    "y": 9.480294382182564,
+    "space": "mickeys_office",
+    "dead": false,
+    "holds": []
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "C5",
+  "what": "the same save restored twice",
+  "result": {
+   "r1": {
+    "ok": true,
+    "name": "atsheila"
+   },
+   "r2": {
+    "ok": true,
+    "name": "atsheila"
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "at": {
+    "frank": {
+     "x": 126.0634883460958,
+     "y": 9.480294382182564,
+     "space": "mickeys_office",
+     "dead": false,
+     "holds": []
+    },
+    "sheila": {
+     "x": 126.52499999999999,
+     "y": 11.819999999999999,
+     "space": "mickeys_office",
+     "moving": false,
+     "dead": false,
+     "named": true,
+     "holds": []
+    }
+   }
+  }
+ },
+ {
+  "id": "C6",
+  "what": "five quick E at the office door",
+  "result": {
+   "doorSays": [
+    {
+     "i": 0,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     },
+     "screen": [
+      "Talk to Sheila Dunn"
+     ]
+    },
+    {
+     "i": 1,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     },
+     "screen": [
+      "Talk to Sheila Dunn"
+     ]
+    },
+    {
+     "i": 2,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     },
+     "screen": [
+      "Talk to Sheila Dunn"
+     ]
+    },
+    {
+     "i": 3,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     },
+     "screen": [
+      "Talk to Sheila Dunn"
+     ]
+    },
+    {
+     "i": 4,
+     "control": {
+      "movesFrank": false,
+      "picksLine": true,
+      "cutScene": false,
+      "paused": true
+     },
+     "screen": [
+      "Talk to Sheila Dunn"
+     ]
+    }
+   ],
+   "at": {
+    "frank": {
+     "x": 126.0634883460958,
+     "y": 9.480294382182564,
+     "space": "mickeys_office",
+     "dead": false,
+     "holds": []
+    },
+    "sheila": {
+     "x": 126.52499999999999,
+     "y": 11.819999999999999,
+     "space": "mickeys_office",
+     "moving": false,
+     "dead": false,
+     "named": true,
+     "holds": []
+    }
+   },
+   "faults": []
+  }
+ }
+]

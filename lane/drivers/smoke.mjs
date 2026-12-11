@@ -1,0 +1,15 @@
+import { open, shot, state } from './lib.mjs';
+const dist = process.argv[2] || 'dist';
+const g = await open(dist, { seed: 1990, label: 'smoke' });
+console.log('launched', JSON.stringify(g.launched));
+const s = await state(g.page);
+console.log('faults', JSON.stringify(s.faults));
+console.log('keys', JSON.stringify(s.keys));
+console.log('G keys', s.G && typeof s.G === 'object' ? Object.keys(s.G).slice(0, 40) : s.G);
+console.log('mon', JSON.stringify(s.mon).slice(0, 500));
+console.log(await shot(g.page, 'title'));
+await g.door.press({ device: 'keyboard', control: 'Enter', action: 'tap' });
+await g.door.tick({ steps: 1 });
+console.log(await shot(g.page, 'ferry'));
+console.log('errs', JSON.stringify(g.errors));
+await g.close();

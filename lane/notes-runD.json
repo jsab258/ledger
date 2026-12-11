@@ -1,0 +1,184 @@
+[
+ {
+  "id": "D1",
+  "what": "nine Down on the title, words each",
+  "result": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "id": "D2a",
+  "what": "title -> Settings",
+  "result": {
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "screen": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   }
+  }
+ },
+ {
+  "id": "D2b",
+  "what": "Escape out of Settings",
+  "result": {
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "screen": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   }
+  }
+ },
+ {
+  "id": "D3",
+  "what": "title -> Subtitles -> Escape",
+  "result": {
+   "screen": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   },
+   "after": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   }
+  }
+ },
+ {
+  "id": "D4",
+  "what": "pad Down Down A B at the title",
+  "result": {
+   "padFocused": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   },
+   "padChosen": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   },
+   "after": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   }
+  }
+ },
+ {
+  "id": "D5",
+  "what": "keys and pad Down held together 10 steps",
+  "result": {
+   "screen": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "D6",
+  "what": "save, pause, Quit by keys",
+  "result": {
+   "sv": {
+    "ok": true,
+    "name": "quitprobe",
+    "bytes": 81556
+   },
+   "c0": {
+    "tick": 48,
+    "gm": 936.4
+   },
+   "pauseScreen": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   },
+   "afterQuit": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   },
+   "c1": {
+    "tick": 14070,
+    "gm": 1053.25
+   },
+   "control": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "D7",
+  "what": "Enter on whatever followed Quit",
+  "result": {
+   "screen": {
+    "prompts": [],
+    "panels": [],
+    "words": []
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "clock": {
+    "tick": 48,
+    "gm": 936.4
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "D8",
+  "what": "idle 1,200 steps where we are",
+  "result": {
+   "ct0": {
+    "tick": 48,
+    "gm": 936.4
+   },
+   "ct1": {
+    "tick": 1248,
+    "gm": 946.4
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "faults": []
+  }
+ }
+]

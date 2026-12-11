@@ -1,0 +1,193 @@
+[
+ {
+  "id": "I1",
+  "what": "opened Settings from the title",
+  "result": {
+   "tag": "BUTTON",
+   "text": "Subtitles",
+   "top": 0,
+   "bottom": 0,
+   "scroll": {
+    "tag": "DIV",
+    "cls": "book slip",
+    "st": 0,
+    "sh": 2102,
+    "ch": 692
+   }
+  }
+ },
+ {
+  "id": "I2",
+  "what": "12 Downs in Settings",
+  "result": [
+   {
+    "i": 0,
+    "text": "Small Standard Large",
+    "top": 145,
+    "st": 0
+   },
+   {
+    "i": 1,
+    "text": "No box Half box Full box",
+    "top": 187,
+    "st": 0
+   },
+   {
+    "i": 2,
+    "text": "on off",
+    "top": 229,
+    "st": 0
+   },
+   {
+    "i": 3,
+    "text": "on",
+    "top": 280,
+    "st": 0
+   },
+   {
+    "i": 4,
+    "text": "1280 x 720 1600 x 900 1920 x 1080 1000 x",
+    "top": 375,
+    "st": 0
+   },
+   {
+    "i": 5,
+    "text": "low medium high",
+    "top": 417,
+    "st": 0
+   },
+   {
+    "i": 6,
+    "text": "1",
+    "top": 467,
+    "st": 0
+   },
+   {
+    "i": 7,
+    "text": "on",
+    "top": 510,
+    "st": 0
+   },
+   {
+    "i": 8,
+    "text": "on",
+    "top": 553,
+    "st": 0
+   },
+   {
+    "i": 9,
+    "text": "on",
+    "top": 595,
+    "st": 0
+   },
+   {
+    "i": 10,
+    "text": "off red-green (red weak) red-green (gree",
+    "top": 628,
+    "st": 0
+   },
+   {
+    "i": 11,
+    "text": "on",
+    "top": 679,
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "I3",
+  "what": "wheel 900 then Down twice",
+  "result": {
+   "afterWheel": {
+    "tag": "INPUT",
+    "text": "on",
+    "top": 679,
+    "bottom": 692,
+    "scroll": {
+     "tag": "DIV",
+     "cls": "book slip",
+     "st": 0,
+     "sh": 2102,
+     "ch": 692
+    }
+   },
+   "down1": {
+    "tag": "INPUT",
+    "text": "1",
+    "top": 352,
+    "bottom": 368,
+    "scroll": {
+     "tag": "DIV",
+     "cls": "book slip",
+     "st": 429,
+     "sh": 2102,
+     "ch": 692
+    }
+   },
+   "down2": {
+    "tag": "INPUT",
+    "text": "on",
+    "top": 396,
+    "bottom": 409,
+    "scroll": {
+     "tag": "DIV",
+     "cls": "book slip",
+     "st": 429,
+     "sh": 2102,
+     "ch": 692
+    }
+   }
+  }
+ },
+ {
+  "id": "I4",
+  "what": "key PageDown",
+  "result": {
+   "tag": "INPUT",
+   "text": "on",
+   "top": -504,
+   "bottom": -491,
+   "scroll": {
+    "tag": "DIV",
+    "cls": "book slip",
+    "st": 1329,
+    "sh": 2102,
+    "ch": 692
+   }
+  }
+ },
+ {
+  "id": "I4",
+  "what": "key End",
+  "result": {
+   "tag": "INPUT",
+   "text": "on",
+   "top": -504,
+   "bottom": -491,
+   "scroll": {
+    "tag": "DIV",
+    "cls": "book slip",
+    "st": 1329,
+    "sh": 2102,
+    "ch": 692
+   }
+  }
+ },
+ {
+  "id": "I4",
+  "what": "key Home",
+  "result": {
+   "tag": "INPUT",
+   "text": "on",
+   "top": -504,
+   "bottom": -491,
+   "scroll": {
+    "tag": "DIV",
+    "cls": "book slip",
+    "st": 1329,
+    "sh": 2102,
+    "ch": 692
+   }
+  }
+ }
+]

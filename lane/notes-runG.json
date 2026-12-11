@@ -1,0 +1,66 @@
+[
+ {
+  "id": "G1",
+  "what": "Save and quit, then Continue",
+  "result": {
+   "atTitle": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "afterCont": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "frank": {
+    "x": 15,
+    "y": -18,
+    "space": "away",
+    "dead": false,
+    "holds": []
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "G2",
+  "what": "the same again",
+  "result": {
+   "playingBefore": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "afterContinue": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "frank": {
+    "x": 15,
+    "y": -18,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "faults": []
+  }
+ },
+ {
+  "id": "G3",
+  "what": "walk driver not run (the game was already under way)",
+  "result": {
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ }
+]

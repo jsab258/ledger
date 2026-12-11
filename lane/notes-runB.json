@@ -1,0 +1,249 @@
+[
+ {
+  "id": "B0",
+  "what": "clean New game: ferry shot alone, control at",
+  "result": {
+   "controlAt": null,
+   "samples": [
+    {
+     "step": 60,
+     "moves": false,
+     "cut": true,
+     "paused": true
+    },
+    {
+     "step": 120,
+     "moves": false,
+     "cut": true,
+     "paused": true
+    },
+    {
+     "step": 180,
+     "moves": false,
+     "cut": true,
+     "paused": true
+    },
+    {
+     "step": 240,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 300,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 360,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 420,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 480,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 540,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 600,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 660,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 720,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 780,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    },
+    {
+     "step": 840,
+     "moves": false,
+     "cut": true,
+     "paused": false
+    }
+   ],
+   "faults": {
+    "faults": []
+   }
+  }
+ },
+ {
+  "id": "B1",
+  "what": "hold S 600 steps from the landing: moved, final",
+  "result": {
+   "from": {
+    "x": 15,
+    "y": -18,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "to": {
+    "x": 12.988718310411535,
+    "y": -27.999269042860487,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "d": 10.19954094194351,
+   "faults": {
+    "faults": []
+   }
+  }
+ },
+ {
+  "id": "B2",
+  "what": "turn right 300 steps then W 900: walked into/along",
+  "result": {
+   "from": {
+    "x": 11.845209349618202,
+    "y": -27.787846788641733,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "to": {
+    "x": 4.007452886169011,
+    "y": -27.993150673944864,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "d": 7.840444889523817,
+   "faults": {
+    "faults": []
+   }
+  }
+ },
+ {
+  "id": "B3",
+  "what": "W+D together 120 steps vs W alone 120 steps: distances (m)",
+  "result": {
+   "diag": 1.329,
+   "straight": 1.271
+  }
+ },
+ {
+  "id": "B4",
+  "what": "idle 1,800 steps",
+  "result": {
+   "before": {
+    "faults": []
+   },
+   "after": {
+    "faults": []
+   },
+   "perf": {
+    "ticks": 5280,
+    "logic": {
+     "medianMs": 0.1000000000349246,
+     "p99Ms": 0.5999999999767169,
+     "p999Ms": 2.3999999999650754,
+     "worstMs": 8.599999999976717
+    },
+    "frame": {
+     "medianMs": 16.700000000000728,
+     "p99Ms": 4483.2,
+     "p999Ms": 4483.2,
+     "worstMs": 4483.2
+    }
+   },
+   "moved": {
+    "x": 4.003375515037769,
+    "y": -25.367161834526637,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   }
+  }
+ },
+ {
+  "id": "B5",
+  "what": "pause 300 steps then resume",
+  "result": {
+   "pausedAt": {
+    "movesFrank": false,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": true
+   },
+   "afterResume": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "B6",
+  "what": "resize to 640x360 and back",
+  "result": {
+   "small": {
+    "w": 640,
+    "h": 360,
+    "canvas": [
+     [
+      409,
+      230
+     ]
+    ]
+   },
+   "errors": [
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+   ]
+  }
+ },
+ {
+  "id": "B7",
+  "what": "tab hidden 600 steps then shown",
+  "result": {
+   "shown": {
+    "faults": []
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "errors": [
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x194c003b9e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+   ]
+  }
+ }
+]
