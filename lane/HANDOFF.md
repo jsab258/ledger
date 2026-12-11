@@ -5,14 +5,14 @@ Job L01, slice 3 of at most 8: Mickey's corner and the terrace toward Saltline's
 What I did, by critique point
 - Fault 1, light and shadow: one low directional sun (15 to 24 degrees above the horizon, from the harbour side at +x), up from 3.4 to 3.9 and warmed from blue-white to pale bone; the hemisphere ambient cut from 2.65 to 1.48 so shade reads as shade; the sun's shadow map doubled to 4096 over a 72 m box that follows the camera, so eaves, sills, posts, the taxi and people throw contact shadows; the blob shadows under props and people are darker at the core. The terrace now throws a long shade across the pavement and road instead of lighting flat from overhead.
 - Fault 1, a source in the sky: the sky dome gains a pale warm quarter toward the sun, low down behind the overcast, so the light has somewhere to come from and the far haze has somewhere to glow.
-- Fault 2, wet ground: the ground's wet pass now darkens and glosses the whole surface, keeps a low roughness while wet (0.56 asphalt down to 0.44 in puddles) so the sky sheen smears down the road, and the planar reflection is sharper in puddles and stronger on damp asphalt. The road no longer reads as dry matte.
+- Fault 2, wet ground: the ground's wet pass now darkens and glosses the whole surface, keeps a low, patchy roughness while wet (about 0.60 on damp asphalt down to 0.30 in puddles) so the sky sheen breaks up and smears down the road, and the planar reflection is sharper in puddles and stronger on damp asphalt. The road no longer reads as dry matte.
 - Fault 3, air: fog density cut from 0.0028 to 0.0017, the three mist sheets over the harbour thinned from 0.30 to 0.16 of their strength, and the bloom threshold raised to 1.6 with its day strength at 0.2, so the far street keeps its layers and the light does not explode into a white wall.
 
 What is next
 - Fault 1 still: warm pools on the pavement from shop windows, lamp heads with real glass.
 - Fault 2 still: standing water in the gutter beside the kerb, drain covers, tar patches, kerb chips.
 - Then fault 4 (rising damp and streaks under sills, downpipes, ghost sign), fault 8 (street furniture and litter), fault 7 (the taxi), fault 9 (interior light logic) and fault 10 (quay and yard clutter).
-- Known: the bright glare over the harbour in o6-1990-02 is the low sun reflected in wet ground and haze; it is softer than before but still large. It needs a narrower glow and a little form in the sea.
+- Known: the broad bright area over the harbour in o6-1990-02 is the low sun caught in the wet apron and the pale haze; it is softer and smaller than before but still wide. The next round should narrow the sky glow, warm its edge and give the sea some form (swell, a far silhouette) so the glare reads as light and not a white wall.
 
 Files that matter
 - src/render/effects.js: the sun's position, colour and intensity, the hemisphere cut, the 4096 shadow box, the sky's sun quarter (uSun), the fog density and the bloom threshold.
@@ -20,8 +20,8 @@ Files that matter
 - src/render/extras.js: the harbour mist sheets' strength.
 
 Checks run and their results
-- Build: node build.mjs, build 1405b81689e2.
-- O6: (to fill)
+- Build: node build.mjs, build 51223ce47713.
+- O6 on both seeds: machine screens PASS; worst near-black 0.0576 against 0.9; luma spread 19.52 to 67.05; fails only as "judge owed".
 - O8: (to fill)
 - O7: PASS, 186 files, nothing on 5.12.9's list.
-- Frames: all six under 500 KB.
+- Frames: all six under 500 KB (130 to 195 KB).
