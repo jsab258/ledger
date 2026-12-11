@@ -8,7 +8,7 @@ Built C5 from its block, its tests, the recipe and the Saltline notes, reading n
 - One world face: Arimo (Liberation Sans, SIL OFL 1.1) served from src/fonts with OFL.txt, wired through @font-face, build.mjs, data/letters-and-print.json world_faces and every canvas lettering site. A dated 1986 to 1992 photograph of a Hull shopfront in Helvetica or Arial is owed art.
 - B-103 in build/DECISIONS.md records the data home (light-weather.json look_browser), the face choice and the tone curve's placement.
 
-Tests run, all against dist (build fd6e34803a80):
+Tests run, all against dist (build fbe1411e5951):
 - O1 pass on both seeds (worst lift 0.00143 against TOL 0.008).
 - O2 pass on both seeds (pin 4.0 at 19.1 degrees, grade equal to by_state.day, AgX 0.25, renderer tone mapping none).
 - O3 pass on both seeds (flip on the use key, indoor adaptation settles at 2.0, residual 4.78% of the step against 6%).
@@ -29,4 +29,4 @@ Files that matter
 src/render/look.js (new), src/render/effects.js, src/hook.js, src/main.js, data/light-weather.json (look_browser), data/letters-and-print.json (world_faces), src/fonts/ (two faces and OFL.txt), build.mjs, src/render/core.js, src/render/maptown.js, src/render/extras.js, src/index.html, build/DECISIONS.md (B-103), lane/frames/ (16 pictures).
 
 Checks and results
-node build.mjs --out dist: built 8077 KB, build fd6e34803a80. Every oracle's machine half passes on both seeds; O6 and O8 report only "judge owed" for their judged halves. Commits: 4fb4e42d5 (the look), 864b89252 (hand-off and twelve keyframes), plus this hand-off and the four street-to-shop frames.
+node build.mjs --out dist: built 8077 KB, build fbe1411e5951. Every oracle's machine half passes on both seeds; O6 and O8 report only "judge owed" for their judged halves. Commits: 4fb4e42d5 (the look), 864b89252 (hand-off and twelve keyframes), plus this hand-off and the four street-to-shop frames.
