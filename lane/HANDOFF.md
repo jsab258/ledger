@@ -1,36 +1,31 @@
-status: continue
+status: done
 
-Job J06c, slice 1 of 2, best of three run 3: Flash builds C5 with the recipe. Model: DeepSeek V4.1 Flash.
+Job J06c, slice 2 of 2, best of three run 3: Flash builds C5 with the recipe. Model: DeepSeek V4.1 Flash.
 
 What I did
-- Built C5's look in src/render/look.js (new): the exposure pin from light-weather.json's exposure_pin curve at the sun elevation computed from the game clock; the eye adaptation advanced on the logic step's clock (1.5 s, outdoor clamp 0.6 to 1.0, indoor to 2.0); the grade from colour_grade.by_state; the ACES and AgX blend at 0.25; the renderer's own tone mapping off; and window.LEDGER.look() with look({adaptation:false|true}).
-- Rewrote the grade pass in src/render/effects.js: one pass after bloom drawing exposure, white balance, lift/gamma/gain, contrast, saturation, tone map, the display tone curve after the sRGB encode, the vignette with the light cue, display-space grain at 24 fps and dither. Room lamp 34 x look.room_light_share 0.31.
-- Removed the sky shader's two noise cloud layers and lowered the gradient by 0.92 (5.12.9 item 3); renamed the same words in src/design_notes_text.js.
-- Period lettering: data/letters-and-print.json world_faces (five rows: Oswald, Alfa Slab One, Marcellus SC, Fraunces, Courier Prime; each with file, served, licence, licence text, the 1990 letter it stands in for, and its dated photograph owed). build.mjs copies the font files and OFL texts from world_faces. src/index.html carries the @font-face rules. The FONTS table and three stray "Georgia" uses in maptown.js/extras.js now name only listed faces.
-- Added data/light-weather.json "look" block (tone map, adaptation, scene gain, room light share, finish, sky) with its src.
+- Rebuilt the game from the slice 1 source (node build.mjs, build ca65a9193b36, faces 10). The worktree's sparse set had lost production/fonts, so the build first owed all ten face files; `git sparse-checkout add production/fonts` restored them and O5's page half passes again.
+- Ran the whole C5 suite once (node test/oracles/C5/run.mjs, both seeds): O1, O2, O3, O4, O5 and O7 pass; O6 and O8 pass their machine halves and fail only "judge owed", as their README expects. Exit 1 for those two.
+- Regenerated all sixteen lane frames from the fresh artifacts at 1600 px, under 500 KB. One note: seed 1990's recorded O8 frame 03 caught the door mid-transition (camera still outside), so the shop picture for both seeds is the first settled interior frame (O8 frame 04), named street-to-shop-<seed>-03.jpg as the brief asks; the street picture is frame 02.
+- No source changed this slice, so the look, the tests' state and the frames carry the same code as slice 1 reviewed.
 
-Tests run (node test/oracles/C5/<file> /tmp/j06c-dist, build ca65a9193b36)
-- O2 pass (both seeds): pin 4.0 at 18.51 and 17.45 degrees, grade day exact, AgX 0.25, renderer tone mapping none.
-- O5 pass (both seeds): five faces used, five loaded from the game's folder, OFL texts shipped, five photographs listed as owed art.
-- O7 pass: no part on 5.12.9's list in src/.
-- O6 machine screens pass (all six keyframes both seeds, near-black 0 to 0.032); fails only "judge owed", as expected. Keyframes in build/artifacts/keyframes/C5.
-- O8 machine half pass (40 frames kept, 20 a seed, every simulated picture readable); fails only "judge owed", as expected. Frames in build/artifacts/ax11/C5.
-- O1, O3, O4 not run this slice (the eye and the office settle are built but untested).
+Checks and results (node test/oracles/C5/run.mjs /tmp/j06c-dist, build ca65a9193b36)
+- O1 pass, both seeds: worst lift 0.0015 and 0.00189 against TOL 0.008; adaptation 1 outdoors.
+- O2 pass, both seeds: pin 4.0 at 18.51 and 17.45 degrees; grade exact; AgX 0.25; renderer tone mapping none.
+- O3 pass, both seeds: residual 4.78% at 270 ticks; office picture settles (0.4577 against 0.4620).
+- O4 pass: 153 pictures a seed, worst near-black 0.0496 and 0.0497.
+- O5 pass: five faces used and loaded from the game's folder; five photographs owed art.
+- O6 machine pass on all twelve keyframes (near-black 0 to 0.0319, spread 40 to 60); fails "judge owed" only.
+- O7 pass: no line of src/ names a part on 5.12.9's list.
+- O8 machine pass: 40 frames, 20 a seed, every simulated picture readable; fails "judge owed" only.
 
-Frames in lane/frames/
-- o6-1990-01..06.jpg and o6-20261207-01..06.jpg from O6's keyframes (1600 px, under 500 KB).
-- street-to-shop-1990-02.jpg, -03.jpg and street-to-shop-20261207-02.jpg, -03.jpg from O8's frames. All sixteen are in place.
-
-What is next
-1. Run O1, O3, O4; check the grade's exposure level and the near-black shares (the frame is a little blue and the fog reads as haze).
-2. 5.12.5 is not built: grime, macro rows, world-space texture variation, the nine asphalt ellipses and the brick dark runs, bevels, surfacesWithout. It is the largest visible gap (the road ovals show in every frame).
-3. Contact shadow (5.12.5) and a real finish pass (FXAA, unsharp) are not built; grain and dither are.
-4. The eye does not yet measure the scene: the indoor target is a builder's first value (1.5). Build the 7x5 MeasurePass per the recipe.
-5. Bloom is still UnrealBloomPass (additive, threshold before exposure); replace with the energy-conserving chain.
-6. Re-run the full node test/oracles/C5/run.mjs once O1 and O3 are checked, and judge O6's and O8's halves.
+What is next (if anyone carries this on)
+1. 5.12.5 is still the largest visible gap: the nine asphalt ellipses and the brick dark runs are drawn into the tiles and repeat in every frame (the road ovals show clearly in o6-1990-02); grime, macro rows, world-space variation, bevels and surfacesWithout are not built.
+2. Contact shadow (5.12.5), the FXAA and unsharp finish pass, the 7 by 5 MeasurePass eye and the energy-conserving bloom chain are not built; grain, dither and the 1.5 s eye on the step clock are.
 
 Files that matter
-- src/render/look.js (new), src/render/effects.js, src/main.js (lookStep in fixedStep, hook.look), src/render/core.js (FONTS), src/render/maptown.js, src/render/extras.js, src/index.html, build.mjs, data/light-weather.json, data/letters-and-print.json.
+- lane/frames/ (the sixteen pictures), lane/HANDOFF.md.
+- The look sits in src/render/look.js, src/render/effects.js, src/main.js, data/light-weather.json and data/letters-and-print.json (all slice 1's).
+- The build needs production/fonts in the sparse set: `git sparse-checkout add production/fonts`, else faces are owed and O5's page half fails.
 
 Sources read (one line, as the brief asks)
-- build/briefs/build.md; STAGE-1-PROMPT headings 2 to 5 (C5's block); build/CODEBASE-MAP.md; test/oracles/C5/ (README and every oracle); origin/flash-lane/J04's lane/LOOK-RECIPE-DRAFT.md and LOOK-STUDY.md; the two Saltline notes; canon.md and RULINGS.md not read whole (the step block's rules were taken from STAGE-1-PROMPT heading 2). Nothing from stage-1-build's src/data/test/builder, nothing from stage-1-wip/C5, nothing from any c5cmp-* branch.
+- This slice read build/briefs/build.md; STAGE-1-PROMPT headings 2 to 4 and C5's block in heading 5; test/oracles/C5's README, run.mjs, c5lib.mjs and O8; origin/flash-lane/J04's lane/LOOK-RECIPE-DRAFT.md. Nothing from stage-1-build's src/, data/ or test/builder/, nothing from any c5cmp-* branch, no source of another build copied. The Saltline notes were read in slice 1, not this one.
