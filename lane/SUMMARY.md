@@ -1,28 +1,35 @@
 # HUNT questions judged against today's design, summary so far
 
-Slice 1 of at most 4: rows 1 to 90 of 350 in production/lane/blueprint/questions/angles/HUNT-QUESTIONS.csv (the nine angles from Unprompted confabulation to Degraded talk).
+Slices 1 and 2: rows 1 to 180 of 350 in production/lane/blueprint/questions/angles/HUNT-QUESTIONS.csv (the eighteen angles from Unprompted confabulation to Two things at once).
 
 ## Counts by verdict
 
 | Verdict | Rows |
 |---|---|
-| general | 87 |
+| general | 167 |
 | special | 0 |
-| partly | 2 |
+| partly | 5 |
 | none | 0 |
-| out of scope | 1 |
+| out of scope | 8 |
 | unclear | 0 |
-| total | 90 |
+| total | 180 |
 
-The design now answers almost all of these with general rules, chiefly law 1 (knowing) with R01's reply check and fallback, G01, G03, G04, G08, G09, G12, G15, G21, G23, G26, R02, R05, R12, R14, R17 and R18, plus the parts' follow-ups of 1 December (2.4.1 held facts and cooling, B.6's crowd at an unseen deed, 2.5.1's errands, 2.6.2's beat doors, B.8's obligation follow-ups, 3.6.6's written floor).
+The design now answers almost all of these with general rules. The chief answerers are the eight laws (knowing and time above all), G01 to G32, R01 to R23 and the parts' follow-ups of 1 December: 7.8's save inside a talk, R22's record and replay, R12's one condition per person with its stand-ins, heirs, dues and moves, 2.8.2's county court and bailiff line, 2.7.11's bank ladder, 2.7.12's every holding bringing trouble, R16's town-wide states, R03's independent seers, R21's content held by meaning, and 2.6.3's statement taken at the bed.
 
 ## Missing general mechanisms
 
-Largest first; each group names the mechanism, the number of questions it would answer in this slice, and three example ids (fewer where the slice has fewer).
+Largest first; each group names the mechanism, the number of questions it would answer in these slices, and its example ids (fewer where the slice has fewer).
 
-1. **The price and taker of any good.** Every good should carry a retail value and fall under some buyer's written list, or a rule should say plainly that no buyer takes it. One question (B1-A1-04): copper scrap has neither a value nor a buyer's list, so the fence's price for a van's worth of it cannot be said.
+1. **A price and a taker for every good.** Every good should carry a retail value and fall under some buyer's written list, or a rule should say plainly that no buyer takes it. One question (B1-A1-04): copper scrap has neither a value nor a buyer's list, so the fence's price for a van's worth of it cannot be said.
 2. **A role's access as a held thing.** The office telephone and the yard keys should sit on a named holder with a stated stand-in and place, and custody should say where Frank's own keys go. One question (B1-A6-03): the firm runs on its floor while Frank is held, but who answers at night and who keeps the keys is unstated.
+3. **A single caution-or-charge table.** One table joining each deed's seriousness to a caution or a charge should replace the named cases (a window owned up to, a first refused stop). One question (B2-C-10): what decides caution or charge for deeds other than those named is not set.
+4. **Written street lines tied to the speaker's facts.** The claim check ties live replies to what a speaker holds, but the unprompted street lines are written ahead with no fact behind them, so they cannot be checked against a memory store. One question (B2-A5-01): a shopkeeper's written line may mention a burglary nobody holds.
+5. **A general official-body enquiry rule.** Beside the police's and Customs' stated scenes, no rule says which official bodies may compel a townsperson to answer and which only ask. One question (B3-A3-08): the tax office writes about cash in hand, and whether anyone must speak to it is unstated.
 
 ## Out of scope
 
-One question (B1-A2-08): a chapel sanctuary for a man on the run is ruled out by canon.md line 153, religion is present as part of life and never a mechanic, beside G17's police never giving way to a man holding another.
+Eight questions, each ruled out by canon: B1-A2-08 (a chapel sanctuary, canon line 153, religion is present as part of life and never a mechanic); B2-A6-03, B2-A6-04, B2-A6-07, B2-A6-10 (gambling or drink, canon line 132); B2-A6-05 (a real brand, canon line 216); B2-A6-08 (a christening, canon lines 149 and 153, no children and religion never a mechanic); B2-A6-09 (a real public figure in live talk, canon line 216, real people may be named only in radio bulletins and paper headlines).
+
+## What is still to judge
+
+Rows 181 to 350, the angles from Chance to the end of the file. Slice 3 reads this summary and the hand-off, then carries on at row 181.
