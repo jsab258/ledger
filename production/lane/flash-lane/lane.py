@@ -596,7 +596,8 @@ def guard_and_commit(d, msg):
     r = git(d, "add", "-A", check=False)
     if r.returncode != 0:  # paths outside the sparse set: add only inside it
         cone = [x for x in git(d, "sparse-checkout", "list", check=False).stdout.split() if x and os.path.exists(os.path.join(d, x))]
-        git(d, "add", "-A", "--", *(cone or ["lane"]))
+        if git(d, "add", "-A", "--ignore-errors", "--", *(cone or ["lane"]), check=False).returncode != 0:
+            git(d, "add", "-A", "--ignore-errors", "--", "lane", check=False)  # at the least the job's own folder
     staged = [x for x in git(d, "diff", "--cached", "--name-only", "-z").split("\0") if x]
     dropped, total = [], 0
     for p in staged:
