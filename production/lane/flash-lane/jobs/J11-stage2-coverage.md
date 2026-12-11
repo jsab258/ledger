@@ -9,4 +9,6 @@ Write:
 2. lane/DATA-OWED.md: for each design, every data row it says is owed: drafted as the data file's own form (data/schemas.json in your copy says the forms) with its src (the research file and line); where the numbers need research not yet done, say so instead of inventing them.
 3. lane/OPEN-FOR-HIM.md: every story choice and every item marked for Jafar ("For him") that the designs leave open, quoted with its design and section. Do not decide any of them.
 
+Also, in COVERAGE-2-DRAFT.csv, one row marked "design owed" for a rule no design has yet (Jafar's OK of 11 Dec): police attention by place, where a deed was reported more police walk that beat for some days and people there are warier, fading over time, the same for every deed and place; name the designs it touches (D01 arrest, D02 the station, and any other).
+
 Done: all fourteen designs covered in the three files.
