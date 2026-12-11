@@ -175,3 +175,24 @@ note's shortfall 2, and the four replays' check 5 lines are the measurement. If 
 run, the script flags "monitors on the branch did not run" on every step, while the real
 verifiers ran the monitors from the step's own driver and passed. That flag is a cost, not
 a wrong verdict; fix or drop it before the saving can be counted.
+
+## 10. `--resume` can erase the checks it was asked to keep
+
+What happened. A resumed run loaded a verdict file holding c1, c2 and c3 (kept), re-ran the
+start and the build, and wrote its first partial file after the build. The kept checks are
+copied into memory and `continue` past `save()`, so the partial file on disk then held only
+start and build. The run was stopped before its next check finished (the harness's
+background limit), and the earlier c1 to c3 existed nowhere but in the overwritten file.
+Two more runs had to re-do checks 2 and 3 that `--resume` was meant to keep; the third
+restart used the removed checks restored from this session's own printed output.
+
+Why it matters. `--resume` exists for a run cut off at the lease's limit. If the file is
+overwritten before the kept checks are written back, the very interruption the flag is for
+destroys the evidence, and the next resume has nothing to keep. With `--out` the only
+record, this is a data-loss path, not a convenience.
+
+Proposed fix. In `verify()`, before the first `save()`, write the merged result: the kept
+checks plus whatever has run so far. Equivalently, do not clear `prior["checks"]`; start
+`res["checks"]` from the kept entries. Selftest case: resume with a prior file holding one
+finished check, run a check that is then interrupted (or a stand-in that raises), and the
+file still holds the kept check.
