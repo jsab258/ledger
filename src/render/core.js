@@ -168,6 +168,7 @@ function paintCanvas(c) {
   }
   return o;
 }
+let seed = 7;
 const rr = () => {
   seed = (seed * 16807) % 2147483647;
   return seed / 2147483647;

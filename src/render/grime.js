@@ -30,6 +30,11 @@ const MIN_PIECE_M = lookNum('look.grime_min_piece_m'),
   P_RUN_M = lookNum('look.paint_run_step_m'),
   P_RUNS = Math.round(lookNum('look.paint_run_steps')),
   P_ROUGH = [lookNum('look.paint_rough_chalk'), lookNum('look.paint_rough_dirt')];
+// Flash lane J07b, painted textures: the brush stroke on every surface of the map town (strength, frequency a
+// metre across it, stretch along it), the wash's share and the slate cast it pulls toward
+const P_BRUSH = lookNum('look.paint_brush'),
+  P_BRUSH_CAST = lookNum('look.paint_brush_rgb'),
+  P_BRUSH_WASH = lookNum('look.paint_wash');
 const frac = (v) => v - Math.floor(v);
 // One piece, before it is merged with others: its foot, its own tint (from where it stands, so the same every
 // load) and whether it stands (ground surfaces and pieces lower than the row's height take no foot band).
