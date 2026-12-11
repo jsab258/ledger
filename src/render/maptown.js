@@ -394,7 +394,7 @@ function faceTex(kind) {
     x.fillStyle = '#8a1a12';
     x.fillRect(184, 21, 2.5, 28);
     x.fillStyle = '#c9c4ac';
-    x.font = '9px Georgia, serif';
+    x.font = '9px "Marcellus SC", serif';
     x.fillText('LIGHT', 140, 46);
     x.fillText('HOME', 204, 46);
     // two knobs and a switch
@@ -414,7 +414,7 @@ function faceTex(kind) {
     x.fillRect(224, 56, 12, 6);
     x.fillRect(224, 82, 12, 6);
     x.fillStyle = '#d9d0b4';
-    x.font = 'italic 12px Georgia, serif';
+    x.font = '600 12px Fraunces, serif';
     x.fillText('Regent', 142, 110);
   } else {
     x.fillStyle = '#d6d0bc';
