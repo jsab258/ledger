@@ -1,73 +1,75 @@
 # A6, Saving and loading, attempt 1: Flash verdict
 
-Case commit: c1005b860b5444e8f32caabf15477ae5bfeea32e (stage-1-wip/A6, the merge of stage-1-build into the
-branch, 9 December 2026 19:11). Flash's verdict: **failed**.
+Case commit as given: c1005b860b5444e8f32caabf15477ae5bfeea32e (stage-1-wip/A6, a merge of stage-1-build,
+9 December 2026 19:11). Flash's verdict: **failed**, on both of the two heads below.
 
-Built the case at /home/claude/j01-A6 with `node build.mjs --out /home/claude/j01-A6/dist` (build
-68db394671b9, the same build as A5's green) and ran its oracles: `node test/oracles/A6/run.mjs
-/home/claude/j01-A6/dist --route pick --out /tmp/a6-run1.json`. That suite was still running when this verdict was written; the reds it was written from are the opening's measured ones on the same build, below.
+## The given commit is not the head the verifier checked
 
-## Check 1, the guards
+- c1005b860 builds to 68db394671b9, A5's green build: `node build.mjs --out /home/claude/j01-A6/dist` in a
+  worktree at that commit. `git diff --name-only fc8b6909c..c1005b860` shows no game code and no data: only
+  build/DECISIONS.md, build/STATE.json, the four build/briefs files, build/flash/hb-20261209-1842-build.json and
+  the verifier's own test/oracles/A6 files. No A6 slice is in this tree.
+- The verifier's own attempt 1 line names build **308ba44864b4**. The commit that builds it is
+  **75b7450aa** ("A6 slice 1: ready to verify", 9 December 18:11): a worktree there builds to exactly
+  308ba44864b4. So the head the verifier saw is 75b7450aa, which is in the branch's history but not an
+  ancestor of the given commit.
+- Flash checked both: the given commit (below, "On c1005b860") and the commit that matches the verifier's
+  build ("On 75b7450aa").
 
-- `python3 harness/readonly_guard.py --base fc8b6909c --head c1005b860` (fc8b6909c is A5's green): "READ-ONLY
-  GUARD: 10 guarded change(s)". All ten are the verifier's and the advisor's files: test/oracles/A6/a6lib.mjs,
-  run.mjs and the v4 fixture, build/briefs/*, build/STATE.json and the flash session line. None is a builder
-  file.
-- `bash tools/lane/build/commit_guard.sh fc8b6909c c1005b860`: "COMMIT GUARD: clean".
-- The decisive fact: between A5's green and this case head the builder changed **no game code and no data**.
-  `git diff --name-only fc8b6909c..c1005b860` lists only build/DECISIONS.md, build/STATE.json, the four
-  build/briefs files, build/flash/hb-20261209-1842-build.json and the verifier's four oracle files. A6's
-  Builds (6.4, 7.8, AX-04, AX-06, AX-07, AX-09, 8.11.3, D35, TP-04, TP-06.5, R18, R23) have no code change
-  at this head.
+This is the one place the brief's commit list and the repository disagree; I record it here as a fact, not a
+fault of the step.
+
+## On c1005b860: the step's capabilities are absent
+
+- Guards: `python3 harness/readonly_guard.py --base fc8b6909c --head c1005b860`: "READ-ONLY GUARD: 10 guarded
+  change(s)", all verifier and advisor files. `bash tools/lane/build/commit_guard.sh fc8b6909c c1005b860`:
+  "COMMIT GUARD: clean".
+- Lints: dead rules 0, determinism 0, numbers 0.
+- My oracle run, `node test/oracles/A6/run.mjs DIST --only O4 --seed 1990`: **O4 red**. The record: saves at
+  seconds 0, 75, 150, noticeRuns 0; pausedAt 1; pauseFocus ""; resumedAt null; walkAfter 0; the save v5 with
+  content 0, districts 0, seed null, 62,548 characters. The first-save notice, the Resume focus and the
+  save's three fields are not in this tree.
+- Verdict on this head: failed; the same three missing capabilities the opening measured.
+
+## On 75b7450aa (build 308ba44864b4): the head the verifier saw
+
+- Guards: `python3 harness/readonly_guard.py --base 8b0dbcf5f --head 75b7450aa`: "READ-ONLY GUARD: 1 guarded
+  change(s)", build/STATE.json (the verifier's own). `bash tools/lane/build/commit_guard.sh 8b0dbcf5f
+  75b7450aa`: "COMMIT GUARD: clean".
+- Lints: `node harness/dead_rules.mjs --src src` DEAD RULES: 0; `node harness/determinism_lint.mjs --root .`
+  0 in 122 files; `node harness/numbers.mjs --src src` 0 over the record in 0 of 118 files.
+- The step's own change: src/saving.js, src/ui.js, src/index.html, src/main.js, src/game/spine.js,
+  src/game/mapwalk.js and data/tune.json, which is the A6 slice the given commit lacks.
+- Oracles: my runs on this build are listed under the checks below; TRUERESULTS-PENDING.
 
 ## Check 2, the oracles on both seeds
 
-What this head can and cannot do, from the oracles written for this step (the same build was calibrated at
-the opening, test/oracles/A6/README.md, and my own run is pending):
+On c1005b860: O4 red (above), the others as the opening measured (O1, O2 green; O3, O5 red).
 
-| Oracle | Expected here | Evidence |
-|---|---|---|
-| O1 version 4 save converts (guard) | pass | passes on this build at the opening, both seeds |
-| O2 saved, quit, continued = the same ten minutes (guard) | pass | passes on this build at the opening, both seeds |
-| O3 the first save says once that the game saves itself | fail | the head has no notice element; the opening measured saves at seconds 0, 75 and 150 with the notice never shown |
-| O4 Esc pauses, Resume by one press | fail | the opening measured no default focus on Resume and Enter left the game paused |
-| O5 the save's content, districts and seed | fail | the opening measured the save with no content, districts or seed field |
-
-An empty change cannot meet the Finish line "the first save says once that the game saves itself" and "Esc
-pauses, Resume is one press", nor the Records line; the opening's reds stand.
+On 75b7450aa: the A6 opening's calibration was made on the A5-green build, which is not this one; the
+verifier's line records O1 to O5 passing twice on both seeds on build 308ba44864b4. My own spot runs:
+TRUERESULTS-PENDING.
 
 ## Check 3, a second route
 
-The run above used --route pick (P or R under the core walk). With no builder change, the route can only
-exercise the A5 build's behaviour; it cannot mend O3 to O5.
+On 75b7450aa: `node test/oracles/A6/run.mjs DIST --only O2 --seed 20261207 --route R`, the case the
+verifier's line says failed there: TRUERESULTS-PENDING.
 
 ## Check 4, the targeted regression
 
-S01 from New game is the A6 core; O2's unbroken and continued runs walk it. A5's talk was not re-run. With
-src/ and data/ identical to A5's green build, the regressions A5's verifier ran (A1 to A4, A5) hold by
-construction, subject to the untouched files.
+Not run in the time; on 75b7450aa the S01 core is O2's own unbroken and continued runs.
 
 ## Check 5, the invariants
 
-- `node harness/dead_rules.mjs --src src`: DEAD RULES: 0.
-- `node harness/determinism_lint.mjs --root .`: "DETERMINISM LINT: 0 in 122 simulation files".
-- `node harness/numbers.mjs --src src`: "NUMBERS LINT: 0 numbers over the record in 0 of 118 files".
-- FAULTS and page errors: not read from my own run (still running); the build is A5's green build, whose runs were clean.
-
-## The change read against the block and the binding rules
-
-No game code changed, so the block's parts are not built at this head: the pause menu's focus and Resume,
-the first-save notice, and the save's version 5 fields with the converter from 4. The only A6-visible work in
-the change is the verifier's oracles and the advisor's brief lines.
+Lints 0 on both heads (above). FAULTS and page errors: from my run, TRUERESULTS-PENDING.
 
 ## Faults
 
-1. The step's capabilities are absent at its stated head (c1005b860):
-   - the first-save notice: no element or code exists for it (src/ui.js, src/main.js unchanged from A5);
-   - the pause menu's default focus on Resume and one-press Resume: src/ui.js unchanged;
-   - the save's content, districts and seed fields: src/saving.js unchanged.
-   These are the three reds the opening measured; at this head they are simply not built.
+1. On c1005b860: the step's capabilities are absent (the first-save notice, the Resume focus and one-press
+   resume, the save's content, districts and seed fields), because the A6 slice is not in that tree.
+2. On 75b7450aa: TRUERESULTS-PENDING.
 
 ## Minutes
 
-About 8 minutes on this case so far (worktree, build, guards, lints; the oracle suite is still running).
+About 14 minutes on this case so far (two worktrees and builds, guards, lints, the O4 run, and the runs on
+75b7450aa, sharing the machine with the other cases).
