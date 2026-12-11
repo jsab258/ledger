@@ -64,6 +64,14 @@ const GROUND_APPLY = `
   outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
 }`;
+// 5.12.5: world-space macro variation for the lamp-lit town (town.js): two noise octaves about
+// 1.25 m and 3.5 m across, so no material reads flat and clean. The map town carries its own
+// richer version in grime.js. Two texture reads, no pass.
+const MACRO_APPLY = `
+{ float ma = texture2D(tNoise, vWp.xz * 0.8).g;
+  float mb = texture2D(tNoise, vWp.xz * 0.288 + vec2(0.37, 0.61)).r;
+  outgoingLight *= mix(0.86, 1.14, ma * 0.55 + mb * 0.45);
+  outgoingLight = mix(outgoingLight, outgoingLight * vec3(1.045, 0.995, 0.93), 0.06); }`;
 // Give a standard material the town's lamp light (and, for ground, the wet reflections).
 export function lit(mat, opts = {}) {
   mat.onBeforeCompile = (sh) => {
@@ -75,13 +83,14 @@ export function lit(mat, opts = {}) {
         '#include <project_vertex>\n{ vec4 wp_ = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwp_ = instanceMatrix * wp_;\n#endif\nvWp = (modelMatrix * wp_).xyz; }',
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : ''))
+      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : 'uniform sampler2D tNoise;'))
       .replace(
         '#include <opaque_fragment>',
         'outgoingLight += diffuseColor.rgb * lampLight(vWp) * ' +
           (opts.gain || 1).toFixed(2) +
           ';\n' +
           (opts.ground ? GROUND_APPLY.replace('PUDDLE', (opts.puddle ?? 1).toFixed(2)) : '') +
+          MACRO_APPLY +
           '\n#include <opaque_fragment>',
       );
   };

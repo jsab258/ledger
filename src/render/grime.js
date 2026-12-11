@@ -21,8 +21,10 @@ export function macroFor(name) {
 export function grimed(mat, row = DEFAULT_MACRO) {
   const [colour, rough, freq, dirt] = row;
   mat.userData.macro = row;
-  const s1 = (freq * 0.02).toFixed(5);
-  const s2 = (freq * 0.0072).toFixed(5);
+  // freq is noise cells a metre: 0.8 gives features about 1.25 m across; the second octave is
+  // about 3.5 times coarser, so a wall reads as weathered rather than uniformly speckled.
+  const s1 = freq.toFixed(5);
+  const s2 = (freq * 0.36).toFixed(5);
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.tNoise = { value: U.tNoise.value || FALLBACK };
     sh.vertexShader = sh.vertexShader
