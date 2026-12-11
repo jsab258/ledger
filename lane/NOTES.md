@@ -51,16 +51,20 @@ the raw folders are not committed.
   picture neither flat nor near-black.** The only miss is the known one: "judge owed" without a fresh reviewer's
   record.
 - **O7 (nothing on 5.12.9's list in the look code): passes.** 190 source files scanned, no named part found.
-- The other four oracles (O1 to O5 excluding O7) were not run to completion in this slice. The change is post-grade
-  only, so the data and source screens (O2, O5) cannot move; O1 and O4 could in principle move through the
-  picture's luminance and near-black share, and O3 through the settle picture, so they are the ones to run before
-  any adoption. O1 compares adaptation on with adaptation off on the same frame, so the ink, dither and stretch
-  apply equally to both; O4's limit is 0.9 and the worst frame here is 0.196.
+- **O1 (adaptation never brightens the day street): passes on both seeds.** 19 pairs, worst lift 0.00143 against
+  the 0.008 tolerance.
+- **O2 (pin and grade from light-weather.json): passes on both seeds**, all four reads; the renderer's tone
+  mapping still reads off and the grade is the data's.
+- **O3 (street to shop settles within 4.5 s): passes on both seeds**; the office picture at 270 ticks stays within
+  the 0.01 tolerance of its value at 600.
+- **O4 (no black frame in any S01 place): passes on both seeds.** 153 pictures a seed, worst near-black share
+  0.320 against the 0.9 limit; the five stands read 0.018, 0.022, 0.196, 0.133 and 0.062.
+- **O5 (period lettering) was not run.** It reads the data's face rows and the page's loaded fonts, not the
+  picture, so this post-grade change cannot move it, but it is still owed before adoption.
 
-The 0.75 grey-day frame is a little darker than before (near-black at keyframe 3 rose from 0.154 to 0.196), as
-the four-bit floor rounds the darkest values down. That is within the ruling's "one stop darker, never
-brightened", and the machine screens accept it, but a night scene's near-black share (0.45 limit, C7) has not
-been checked.
+The grey-day frames are a little darker than before (near-black at keyframe 3 rose from 0.154 to 0.196), as the
+four-bit floor rounds the darkest values down. That is within the ruling's "one stop darker, never brightened",
+and the machine screens accept it, but a night scene's near-black share (0.45 limit, C7) has not been checked.
 
 ## Cost in frame time
 
@@ -85,8 +89,9 @@ to say. Nothing here was measured on his hardware.
 2. Decide whether it is the game's fixed look or a quality/artist switch. If it is a switch, the settings menu
    needs a row and the quality presets need a rule; if fixed, the low line should probably scale with the screen
    rather than stay at 540 on a 4K display.
-3. Run the other C5 oracles: O1, O3 and O4 in particular, then O2, O5, O7 as regression screens; the judged halves
-   of O6 and O8 need a fresh reviewer's records (C5_VERDICTS, C5_AX11_VERDICTS).
+3. Run the one oracle this slice did not: O5 (period lettering). Rerun O1 to O4 on the final values, since these
+   ran on the same build as the frames and should be repeated after any tuning; the judged halves of O6 and O8
+   need a fresh reviewer's records (C5_VERDICTS, C5_AX11_VERDICTS).
 4. Check the night (C7): the four-bit floor and the ink could push the near-black share past 0.45 and could
    swallow the dark gaps between lamp pools. Check rain: at 540 lines the streaks read as short hooked dashes in
    these frames, which 5.12.4's "rain reads as rain, never as screen static" may not allow. A real step could draw
