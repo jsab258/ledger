@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, xform, mergeGeometries } from './core.js';
+import { THREE, U, lit, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, xform, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -325,7 +325,11 @@ export function buildMapTown(scene, offset, renderer) {
   scene.add(root);
   mapTown.root = root;
   const L = (o) => new THREE.MeshLambertMaterial(o);
-  const ground = (t) => L({ map: t, side: THREE.DoubleSide });
+  // wet ground: a standard material carrying the texture's normal map, given core.js's reflection and puddle pass
+  const ground = (t, puddle = 0.6, rough = 0.84) => {
+    const o = typeof t === 'string' || t.isTexture ? { map: t } : { map: t.map, normalMap: t.normalMap || null };
+    return lit(new THREE.MeshStandardMaterial(Object.assign({ side: THREE.DoubleSide, roughness: rough, metalness: 0.03 }, o)), { ground: true, puddle });
+  };
   const paints = new Map();
   const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));
   const texed = new Map();
@@ -334,11 +338,11 @@ export function buildMapTown(scene, offset, renderer) {
     brick: { soot: L({ map: brickTex('soot') }), red: L({ map: brickTex('red') }), yellow: L({ map: brickTex('yellow') }) },
     stone: L({ map: brickTex('stone') }),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
-    asphalt: ground(groundTex('asphalt').map),
-    flags: ground(groundTex('flags').map),
-    setts: ground(groundTex('setts').map),
-    planks: ground(plainTex('planks')),
-    deck: L({ map: plainTex('planks'), color: '#b3aea2' }),
+    asphalt: ground(groundTex('asphalt'), 1.0, 0.8),
+    flags: ground(groundTex('flags'), 0.5, 0.9),
+    setts: ground(groundTex('setts'), 0.75, 0.8),
+    planks: ground({ map: plainTex('planks') }, 0.7, 0.78),
+    deck: ground({ map: plainTex('planks') }, 0.8, 0.7),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),

@@ -41,10 +41,17 @@ export function buildChar(look, o = {}) {
     const ca = new Float32Array(n * 3),
       si = new Uint16Array(n * 4),
       sw = new Float32Array(n * 4);
+    // cloth reads a touch duller than its dyed colour, and dustier towards the hem, so a figure sits in the wet street
+    const lum = 0.2126 * _c.r + 0.7152 * _c.g + 0.0722 * _c.b,
+      dr = _c.r + (lum - _c.r) * 0.10,
+      dg = _c.g + (lum - _c.g) * 0.10,
+      db = _c.b + (lum - _c.b) * 0.10;
+    const pos = g.attributes.position;
     for (let i = 0; i < n; i++) {
-      ca[i * 3] = _c.r;
-      ca[i * 3 + 1] = _c.g;
-      ca[i * 3 + 2] = _c.b;
+      const k = 0.70 + 0.30 * Math.min(1, Math.max(0, pos.getY(i) / (1.75 * s)));
+      ca[i * 3] = dr * k;
+      ca[i * 3 + 1] = dg * k;
+      ca[i * 3 + 2] = db * k;
       si[i * 4] = bone;
       sw[i * 4] = 1;
     }

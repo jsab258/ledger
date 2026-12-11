@@ -251,8 +251,10 @@ function mkRain(n) {
     },
     vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
       void main(){ vec3 p = position; float sp = 17.0 + fract(p.x * 7.13) * 7.0; p.y = mod(p.y - uTime * sp, 20.0); p.xz = mod(p.xz - uCam.xz + 22.0, 44.0) - 22.0 + uCam.xz; p.y += uCam.y - 7.0;
-        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.2 + 0.36 * uAmt); vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
-        vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
+        float ln = 0.10 + 0.30 * fract(p.z * 5.3) + 0.05 * fract(p.x * 3.1) + 0.28 * uAmt; // varied drop lengths
+        p += vec3(0.05, 1.0, 0.02) * aEnd * ln; vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
+        float keep = step(fract(position.z * 3.7), uAmt * 1.55);
+        vA = (1.0 - aEnd * 0.6) * keep * (0.45 + 0.55 * fract(position.x * 9.7)); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
     fragmentShader:
       'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.52,0.57,0.63) * (0.04 + 0.12 * uDay) + uSodium * vL * 0.8; gl_FragColor = vec4(c * vA, 1.0); }',
   });
@@ -358,13 +360,13 @@ export function setInside(room) {
   if (room) {
     const warm = room.k === 'chapel' ? '#ffe2b0' : room.k === 'fish' || room.k === 'laund' ? '#e8f0ff' : '#ffd9a0';
     roomLight.position.set(room.ox, 2.3, room.oz + 0.5);
-    roomLight.intensity = 7 * LOOK.room_light_times;
+    roomLight.intensity = 10 * LOOK.room_light_times;
     roomLight.color.set(warm);
     roomSpot.position.set(room.ox, 2.82, room.oz);
     roomSpot.target.position.set(room.ox, 0.35, room.oz + 0.6);
     roomSpot.target.updateMatrixWorld();
     roomSpot.color.set(warm);
-    roomSpot.intensity = 26;
+    roomSpot.intensity = 9;
     roomSpot.visible = true;
   } else {
     roomLight.intensity = 0;
