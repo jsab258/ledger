@@ -1,0 +1,22 @@
+{
+ "A": {
+  "name": "Fable (the build's C5)",
+  "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/fable",
+  "count": 16
+ },
+ "B": {
+  "name": "Flash, best of three (J06)",
+  "frames": "winner:J06P",
+  "count": 16
+ },
+ "C": {
+  "name": "Flash, first try (the 10 Dec comparison)",
+  "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/flash",
+  "count": 16
+ },
+ "D": {
+  "name": "Flash with Claude's eyes (J05)",
+  "frames": "job:J05",
+  "count": 16
+ }
+}

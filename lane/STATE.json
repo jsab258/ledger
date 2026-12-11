@@ -1,0 +1,31 @@
+{
+ "id": "J56",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261211-2115",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "rankings": [
+   "D > B > A > C",
+   "A > D > B > C"
+  ],
+  "mean_place": {
+   "Fable (the build's C5)": 2.0,
+   "Flash, best of three (J06)": 2.5,
+   "Flash, first try (the 10 Dec comparison)": 4.0,
+   "Flash with Claude's eyes (J05)": 1.5
+  },
+  "order": [
+   "Flash with Claude's eyes (J05)",
+   "Fable (the build's C5)",
+   "Flash, best of three (J06)",
+   "Flash, first try (the 10 Dec comparison)"
+  ]
+ },
+ "winner": "job:J05"
+}
