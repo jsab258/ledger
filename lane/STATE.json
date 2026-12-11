@@ -1,7 +1,7 @@
 {
  "id": "J05",
- "slices": 3,
- "status": "continue",
+ "slices": 4,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261211-1458",
@@ -52,8 +52,8 @@
    "note": ""
   }
  ],
- "frames_at": "lane-20261211-1632",
- "minutes": 110.7,
- "dollars": 0.5925,
- "critique_at": "lane-20261211-1546"
+ "frames_at": "lane-20261211-1750",
+ "minutes": 123.5,
+ "dollars": 0.6364,
+ "critique_at": "lane-20261211-1632"
 }
