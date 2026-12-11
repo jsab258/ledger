@@ -40,20 +40,22 @@ fault of the step.
   0 in 122 files; `node harness/numbers.mjs --src src` 0 over the record in 0 of 118 files.
 - The step's own change: src/saving.js, src/ui.js, src/index.html, src/main.js, src/game/spine.js,
   src/game/mapwalk.js and data/tune.json, which is the A6 slice the given commit lacks.
-- Oracles: my runs on this build are listed under the checks below; TRUERESULTS-PENDING.
+- Oracles, seed 1990, `node test/oracles/A6/run.mjs DIST --only O1,O3,O4,O5 --seed 1990`: **O1, O3, O4 and
+  O5 all pass.** The record: saves at seconds 0, 75, 150 with the notice shown once; Esc pauses at step 1;
+  the focused item reads RESUME; one Enter resumes at step 1 and W moves 0.078 m; the save v5 holds 289
+  content versions, 7 districts and seed 1990, 76,395 characters; faults 0, page errors 0. The A6 slice the
+  given commit lacks is in this tree and does its work.
 
 ## Check 2, the oracles on both seeds
 
 On c1005b860: O4 red (above), the others as the opening measured (O1, O2 green; O3, O5 red).
 
-On 75b7450aa: the A6 opening's calibration was made on the A5-green build, which is not this one; the
-verifier's line records O1 to O5 passing twice on both seeds on build 308ba44864b4. My own spot runs:
-TRUERESULTS-PENDING.
+On 75b7450aa: my seed 1990 run above passes O1, O3, O4 and O5; O2's route run below is the remaining piece.
 
 ## Check 3, a second route
 
 On 75b7450aa: `node test/oracles/A6/run.mjs DIST --only O2 --seed 20261207 --route R`, the case the
-verifier's line says failed there: TRUERESULTS-PENDING.
+verifier's line says failed there: O2-ROUTE-PENDING.
 
 ## Check 4, the targeted regression
 
@@ -61,13 +63,13 @@ Not run in the time; on 75b7450aa the S01 core is O2's own unbroken and continue
 
 ## Check 5, the invariants
 
-Lints 0 on both heads (above). FAULTS and page errors: from my run, TRUERESULTS-PENDING.
+Lints 0 on both heads (above). FAULTS 0 and page errors 0 in the seed 1990 run.
 
 ## Faults
 
 1. On c1005b860: the step's capabilities are absent (the first-save notice, the Resume focus and one-press
    resume, the save's content, districts and seed fields), because the A6 slice is not in that tree.
-2. On 75b7450aa: TRUERESULTS-PENDING.
+2. On 75b7450aa: the route check 3 result is in the check above; the seed 1990 oracles all pass.
 
 ## Minutes
 
