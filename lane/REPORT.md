@@ -48,6 +48,13 @@ other checks came from the side runs.
 "Exit" is the exit the script returned for the invocation named in the row; where a case
 was completed from several invocations, the verdict is the union and the row says so.
 
+Opus's verdict is the verify session line in origin/stage-1-build's build/STATE.json:
+hb-20261209-1148-verify (A4, green), hb-20261209-1743-verify (A5, green),
+hb-20261209-1946-verify (A6 attempt 1, failed on checks 3 and 7) and hb-20261210-1350-verify
+with hb-20261210-1449-verify (C5, green over two sessions). build/PROGRESS.md carries the
+builders' ready-to-verify lines and the A6 failure note's push, not a separate verifier
+verdict; its step details agree with those session lines.
+
 | Case | Opus's verdict | Script exit | Flags | Matches | Misses | Extra flags | Minutes |
 |---|---|---|---|---|---|---|---|
 | A4 | green: all seven checks pass (52 min); build 61725b1385a0; A1-O2's town-step noise seen on the head too; B-079 to B-081 accepted | main replay cut in c4 (no exit); side runs c6+c7 = 1, c5 unfinished | c2 flagged: A4-O4 "camera never inside" passed 3 of 4 (flaky); c6 fail: cover check's missing production/ (fault 5), 3 new decision lines (B-069, B-079 to B-081), a data line naming a door; c7 flagged: 8 of 21 rows with no code home and no touched file naming them | build id; start; c1 clean; c3 pass ("route pick: 4 pass, route applied in the records"); c6's decision lines and data line are the ones Opus read; c7's hand-off valid | c4 (A1 to A4a regression) and c5 not finished; c6 cannot pass on this box | c2's O4 flake on a green step; c6's red is the script's own path, not the step's | script 29.5 for c1-c3 (earlier slice), 0.1 for c6+c7; wall 18+ in c4, unfinished |
