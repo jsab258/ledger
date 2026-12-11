@@ -1,29 +1,28 @@
-status: done
+status: continue
 
-Job J05, slice 4 (Flash lane, final slice). Worked the Claude reviewer's critique in its order, worst first, without breaking any C5 test.
+Job L01, slice 1 of at most 8: Mickey's corner and the terrace towards Saltline's standard, by day. Worked worst first, a little of each: shape detail, then materials, then light and shadow. No C5 test regressed.
 
-What I did
-- Fault 1, wetness: the street's ground now carries core.js's reflection and puddle pass. Asphalt, pavement flags, setts, the yard ground and the ferry deck are standard materials with their normal maps, lit with per-surface puddle amounts, so they darken, gloss and mirror the sky, lamp light and the skyline; the road shows patches of standing water. Rain drops now vary in length and strength per drop and fall denser.
-- Fault 4, the office after entering: the room camera is higher and steeper again (pitch 0.57), so Tom no longer fills the lower half; the room's fill light is raised (10) and the spot cut (9), so the desk lamp and blotter no longer blow out and the counter front reads in shadow.
-- Fault 10, the figure: every character's cloth is dulled 10 per cent towards its own luminance and darkened towards the hem, so the player's coat and trousers sit in the street instead of glowing.
-- Faults 2, 3, 5 to 9: unchanged from slice 3 where the slice-3 handoff says they were fixed or partly fixed; the rest still stand in part (see next).
+What I did, by critique point
+- Fault 2, brick and stone: the wall brick is rebuilt in 86 mm courses with recessed mortar, per-brick tone and a height-derived normal map; the 26 dark runs and the coarse block tile are gone. A world-space macro tone in lit() breaks the tile across a wall, and building vertices carry a foot band darker for the first 0.9 m, so walls meet the pavement in shadow. Stone, kerb and trim share a dull stone family with the same macro. Render and pebbledash are still plain.
+- Fault 6, light and shadow: one soft directional shadow map (PCFSoft, 2048, fitted to the view) now casts from the sun; the sun is a little stronger and the hemisphere fill weaker, so eaves, reveals and posts have form. Foot shading is baked into the building meshes. Shop-window light onto the pavement is not built yet.
+- Fault 9, lettering, shopfront and street furniture: every sash is in a projecting stone surround with jambs, head, keystone and projecting sill; sashes have six-pane glazing bars and a sky reflection. House doors have stone cases and two worn steps. Shopfronts have a boarded fascia standing proud, a moulded cornice with dentils, pilasters with bases and caps, a panelled stall riser, a door frame and a step. Roofs have ridge tiles, painted eaves fascias and soffits, stacks with caps and terracotta pots; gutters have brackets, hopper heads, clipped downpipes and shoes. Kerbs are granite strips with a face and a dirty gutter band; cast-iron gully gratings sit in the gutters. One Mickey's cab waits at the rank (it also shows through the office window) and a hatchback sits up the street, each with a soft contact shadow. The road's TAXI marking is now worn buff paint, not a modern yellow bay box. Posters, cables, bins, a post box and pedestrians are still to come.
+- Fault 8, the yard: wall copings are dull stone and the two bay outlines are now broken, dashed and partly missing rather than crisp white rectangles. Bins, crates, a drain and clutter are still missing.
+- Fault 5, colour and air: day fog density is down from 0.0042 to 0.0028 so the street fades instead of walling off; the sky keeps its flat overcast but gains broad, slow tonal variation, no drawn deck. The cold blue-violet grade itself is untouched this slice.
+- Faults 1, 3, 4, 7 and 10 (wet look, office, street-to-shop step, landing, figure) are unchanged and still the worst standing.
 
 What is next
-- Still standing, worst first: the brick tile's coarse repeat and missing mortar at distance (fault 2); the office's blocky furniture and flat wall dressing (fault 3); the cold blue-violet cast and fog wall (fault 5); sparse cast shadows under lamp posts (fault 6); the landing's bare stage, the yard's clean bay lines, the modern yellow rank marking and the empty street (faults 7 to 9); the caption box over rooflines (fault 10). Grime and the material macro rows (5.12.5) are still not built.
-- The two judged halves (O6's verdicts, O8's cue verdicts) are owed to the verifier as in every slice.
+- Work the office and the street-to-shop step next (faults 3 and 4), then the figure (10), the landing (7) and the remaining street detail (posters, cables, bins, phone-box glass, pedestrians), then wet wall streaks and splash detail on the improved brick.
 
 Files that matter
-- src/render/maptown.js: the new ground() (lit standard material with normal map, puddle amount per surface) and its use for asphalt, flags, setts, planks, deck.
-- src/render/effects.js: rain drop length and density; room fill 10 and spot 9.
-- src/render/figures.js: cloth dulling and hem darkening in buildChar's add().
-- data/tune.json: code.top.player.pitch_0p62 is 0.57 (the room camera).
-- lane/frames/: the sixteen frames from this build's artifacts.
-- Sources read this slice: build/briefs/build.md (the builder section), STAGE-1-PROMPT headings 2 to 4 and C5's block, build/CODEBASE-MAP.md, test/oracles/C5/README.md, and the look recipe and study from origin/flash-lane/J04. No C5 code, data or tests were read from any other build.
+- src/render/core.js: brickTex (86 mm courses, mortar relief normal map), lit() (world-space macro; the extra tNoise declaration non-ground materials need).
+- src/render/maptown.js: stone window surrounds, door cases, shopfront depth, ridge and eaves, gutters and pots, granite kerbs and gutter grime, drains, the rank cab and hatchback, footShade/put, worn bay marks, sash texture, worn TAXI marking.
+- src/render/effects.js: the shadow map, sun and hemisphere balance, fog density, sky tonal variation.
+- src/main.js: shadowScene() after the town is built.
+- lane/frames/: o6-1990-01.jpg to o6-1990-05.jpg and street-to-shop-1990-03.jpg, 1600 px wide, 126 to 199 KB, converted by lane/convert.py.
 
 Checks run and their results
-- Build: node build.mjs --out /tmp/dist4, build 4b9f60dd7565.
-- Full C5 suite on that build, both seeds (node test/oracles/C5/run.mjs):
-  - O1 PASS both seeds; O2 PASS both seeds; O3 PASS both seeds; O4 PASS both seeds; O5 PASS both seeds; O7 PASS.
-  - O6 machine screens PASS both seeds (six keyframes a seed; worst near-black 0.0322 against 0.9; luma spread 33.57 to 48.62); fails only as "judge owed".
-  - O8 machine half PASS (40 frames, 20 a seed, with cues); fails only as "judge owed".
-- The sixteen frames in lane/frames/ are converted from this build's build/artifacts/keyframes/C5/C5-<seed>/NN-kind.png and build/artifacts/ax11/C5/<seed>-02-normal.png and <seed>-03-normal.png with Pillow, 1600 wide, 126 to 181 KB each.
+- Build: node build.mjs --out /tmp/dist-l01, build 90cefdab215d (the full suite build); the frames are from build 390b7d13a279, the final build after the last geometry-only tidy.
+- Full C5 suite on 90cefdab215d, both seeds: O1 PASS, O2 PASS, O3 PASS, O4 PASS, O5 PASS, O7 PASS. O6 machine screens PASS both seeds (worst near-black 0.0325 against 0.9; luma spread 23.47 to 48.86) and O8 captured 40 frames, 20 a seed, with cues; both fail only as "judge owed".
+- Final O6,O8 on 390b7d13a279: O6 near-black worst 0.0317, luma spread 22.73 to 48.84, judge owed only; O8 40 frames with cues, judge owed only.
+- Frames: all six under 500 KB.
+- Read first: lane/BASE-HANDOFF.md, lane/CRITIQUE.md, SALTLINE-LOOK-NOTE and SALTLINE-CODE-NOTE, the J04 look recipe and study, and J07a's notes.

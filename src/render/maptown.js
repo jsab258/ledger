@@ -892,7 +892,17 @@ export function buildMapTown(scene, offset, renderer) {
         continue;
       }
       if (o.kind === 'bay') {
-        col('#c9c6b4').push(box(sx, 0.08, 0.012, o.x, o.y - sy / 2, Lv), box(sx, 0.08, 0.012, o.x, o.y + sy / 2, Lv), box(0.08, sy, 0.012, o.x - sx / 2, o.y, Lv), box(0.08, sy, 0.012, o.x + sx / 2, o.y, Lv));
+        // a painted bay outline, worn: dull off-white, drawn in short strokes with gaps and a few missing,
+        // so it is a working yard's marking and not a retail car park's crisp rectangle
+        const dull = '#918c7d', line = [];
+        const alongX = sx >= sy, len = alongX ? sx : sy, n = Math.max(3, Math.round(len / 0.95)), seg = (len / n) * 0.8;
+        for (let i = 0; i < n; i++) {
+          if (hash('bay', '' + o.x + ',' + o.y + ',' + i) < 0.14) continue;
+          const t = -len / 2 + (i + 0.5) * (len / n);
+          if (alongX) line.push(box(seg, 0.08, 0.012, o.x + t, o.y - sy / 2, Lv), box(seg, 0.08, 0.012, o.x + t, o.y + sy / 2, Lv));
+          else line.push(box(0.08, seg, 0.012, o.x - sx / 2, o.y + t, Lv), box(0.08, seg, 0.012, o.x + sx / 2, o.y + t, Lv));
+        }
+        col(dull).push(...line);
         continue;
       }
       if (o.kind === 'shed') {
@@ -1348,18 +1358,20 @@ export function buildMapTown(scene, offset, renderer) {
     const m = put(root, [shape(pos, uv, idx)], L({ map: rankTex('TAXIS', Math.min(0.7, raised / (nv + 1))), transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), rk.id);
     m.userData.ledgerPlace = rk.id;
     mapTown.places.set(rk.id, m);
-    // two 1990 cars wait on the rank, and one sits further up the street: shapes in silhouette so the road is lived in
-    const ranked = rk.cars || 1;
-    for (let i = 0; i < Math.min(2, ranked); i++) {
-      const t = 0.28 + i * 0.44, x = ax + dx * len * t, y = ay + dy * len * t;
-      const cab = buildCar('saloon', i ? '#5b1d22' : '#1d2a5c', { cab: true });
-      cab.g.position.set(x, surface(x, y) + 0.015, -y);
-      cab.g.rotation.y = Math.atan2(-dx, dy); // cabs on the east side face down the street, towards the ferry
-      const soft = new THREE.Mesh(new THREE.PlaneGeometry(4.9, 2.3).rotateX(-Math.PI / 2), M.contact);
-      soft.position.y = 0.022;
-      cab.g.add(soft);
-      root.add(cab.g);
-      mapTown.places.set(rk.id + '_cab' + i, cab.g);
+    // two 1990 cabs wait at Mickey's rank: shapes in silhouette that also show through the office window
+    if (rk.id === 'rank_mickeys') {
+      const ranked = rk.cars || 1;
+      for (let i = 0; i < Math.min(1, ranked); i++) {
+        const t = 0.5, x = ax + dx * len * t, y = ay + dy * len * t;
+        const cab = buildCar('saloon', i ? '#5b1d22' : '#1d2a5c', { cab: true });
+        cab.g.position.set(x, surface(x, y) + 0.015, -y);
+        cab.g.rotation.y = Math.atan2(-dx, dy); // cabs on the east side face down the street, towards the ferry
+        const soft = new THREE.Mesh(new THREE.PlaneGeometry(4.9, 2.3).rotateX(-Math.PI / 2), M.contact);
+        soft.position.y = 0.022;
+        cab.g.add(soft);
+        root.add(cab.g);
+        mapTown.places.set(rk.id + '_cab' + i, cab.g);
+      }
     }
   }
   {
