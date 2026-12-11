@@ -1,0 +1,16 @@
+{
+ "id": "R09",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261211-2008",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "agree": 46,
+  "of": 60
+ }
+}
