@@ -24,6 +24,67 @@
  },
  "jobs": [
   {
+   "id": "L01",
+   "title": "Mickey's corner to Saltline's standard, by day",
+   "brief": "jobs/L01-corner-to-saltline.md",
+   "base": "origin/flash-lane/J05",
+   "fetch": [
+    "flash-lane/J05",
+    "flash-lane/J04",
+    "flash-lane/J07a",
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "eyes": true,
+   "critique_brief": "jobs/CRITIQUE-SALTLINE.md",
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 8
+  },
+  {
+   "id": "L02",
+   "title": "The same corner at dusk, wet, lamps coming on",
+   "brief": "jobs/L02-corner-at-dusk.md",
+   "base": "origin/flash-lane/J05",
+   "fetch": [
+    "flash-lane/J05",
+    "flash-lane/J04",
+    "flash-lane/J07a",
+    "flash-lane/J12a",
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "eyes": true,
+   "critique_brief": "jobs/CRITIQUE-SALTLINE.md",
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 8
+  },
+  {
    "id": "J01",
    "title": "Flash as a shadow checker on A4, A5, A6's first try and C5",
    "brief": "jobs/J01-shadow-check.md",
