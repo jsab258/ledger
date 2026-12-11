@@ -31,4 +31,8 @@ What I took from Saltline's code, and where it went
 Checks run and their results
 - Build: node build.mjs --out /tmp/distL03, build 1f1ab980ae1b.
 - O6 both seeds on this build, captured twice: machine screens pass all six keyframes (worst near-black 0.0449 against 0.9; luma spreads 23.55 to 50.05); fails only as "judge owed", as before.
-- The full C5 suite (O1 to O8) was started on this build. O1, O2, O3, O4 and O5 all PASS both seeds; O6, O7 and O8 were still running when this hand-off was written. The suite's full result is in the next slice's files if it finished after this commit.
+- The full C5 suite (O1 to O8) ran to the end on this build, in /tmp/c5run.txt and /tmp/c5-final.json:
+  - O1 PASS both seeds; O2 PASS both seeds; O3 PASS both seeds; O4 PASS both seeds; O5 PASS both seeds; O7 PASS (188 files read).
+  - O6 machine half PASS both seeds (six keyframes a seed; worst near-black 0.0449 against 0.9; luma spreads 23.55 to 50.05); fails only as "judge owed: no verdicts record (C5_VERDICTS)", as before.
+  - O8 machine half PASS both seeds (40 frames through three colour-blind simulations); fails only as "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)", as in the base hand-over.
+  - The suite command: NODE_PATH=/opt/node-tools/node_modules C5_KEYFRAMES=/tmp/kf-final node test/oracles/C5/run.mjs /tmp/distL03 --out /tmp/c5-final.json.
