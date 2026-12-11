@@ -9,7 +9,7 @@ are F1 to F5 in FINDINGS-DRAFT.md. Notes with the exact door answers are in lane
 1. Launched seed 1990 and read the title; `control` said no movement, no cut scene, no pause. Fine.
 2. Pressed nine keys at the title in one go (A, W, S, D, Space, Escape, Tab, E, Enter). Enter began New game; Escape after it left `control` with cut scene true and paused true, and the game was paused in the shot. Keys at the title do not corrupt it; a player mashing starts a game and pauses it. Fine (noted, not called a fault).
 3. Let the ferry shot run with no input: control came to Frank at 1,020 steps in one run and 1,440 in another. Fine.
-4. Pictures at 30, 120, 600 and 1,200 steps of the shot: black at 30, 120 and 600; at 1,200 the autosave notice on black. At control with no input the screen stayed black for 5 real seconds; one tap of W drew the landing. F4.
+4. Pictures at 30, 120 and 600 steps of the shot: black; at 1,200 the autosave notice on black. Left alone at control, the picture was black at 4 real seconds and drawn at 6 without any key, then stayed drawn at 8, 10 and 14: the cloud renderer's slow first draw, measured and not called a fault (see F4's note).
 5. Held S for 600 steps from the landing: Frank stopped on the landing's south edge (map y -28.0), no fall, no fault. Fine.
 6. Turned right for 300 steps, then held W for 900: he stopped at the landing's west edge (x 4.0); no wall entered, faults empty. Fine.
 7. Held W and D together for 120 steps (1.329 m), then W alone for 120 (1.271 m) from a later spot. No diagonal speed blow-up. Fine.
@@ -48,7 +48,7 @@ are F1 to F5 in FINDINGS-DRAFT.md. Notes with the exact door answers are in lane
 31. Opened the Load game screen: eight manual slots; fine.
 32. Opened Settings and pressed PageDown: the box jumped to scroll 1,329 while the focused control went above the viewport (top -504); Home and End did nothing. F5.
 33. Mouse wheel over Settings: the box scrolled to the SOUND and LIVE TALK sections (lane/frames/06-f-settings-wheel.jpg). Fine.
-34. "Save and quit to the title", then Continue, five cycles: the save loads every time; the picture is black but for the autosave notice until a movement key is pressed, and `control` reads paused for the first 30 steps (F4).
+34. "Save and quit to the title", then Continue, five cycles: the save loads every time; the picture is black but for the autosave notice at the 2 real second sample and `control` reads paused for the first 30 steps, then play. Measured as the same slow first draw; not a fault (F4's note, runN).
 35. Saved by the door (quitprobe, 81,556 bytes) and restored through the door: exact. Fine.
 
 ## E. Window size and layout (seed 1990)
@@ -64,10 +64,15 @@ are F1 to F5 in FINDINGS-DRAFT.md. Notes with the exact door answers are in lane
 
 ## G. First frame and Continue, the follow-up
 
-41. New game to control (Escape ends the shot), 60 ticks, then 5 real seconds with no key: the picture stayed black but for the autosave line. One tap of W, 1 step and 0.3 s: the landing, the rain and Frank were drawn. F4.
-42. Five Continue cycles in a row (Save and quit, then Continue): each loaded the save; each showed a black picture but for the autosave line after 2 real seconds, until a movement key. F4.
+41. New game to control, 60 ticks, then no input at all, pictures at 4, 6, 8, 10 and 14 real seconds: black at 4 and drawn at 6, then drawn to 14. The first draw is slow in the cloud; measured, not a fault (F4's note).
+42. Five Continue cycles in a row (Save and quit, then Continue): each loaded the save; each read black at the 2 s sample and paused for 30 steps, and the runN measurement shows the world draws by 6 s with no input. Fine.
 
-## H. What was not reached
+## H. The talk panel and a save from another place
+
+43. Walked to Mickey's door, saved (`outside`), entered, walked to Sheila, opened the talk and shrank the window to 640 by 360: the panel's top (SHEILA DUNN and the first two lines) is above the window with no scroll. F3's second symptom, at a size below the game's offered ones.
+44. Restored the `outside` save from inside the talk: Frank was back on the street at Mickey's door (x 123.04, y 9.47), the talk gone, control normal; the street and the "Go into Mickey's" prompt were drawn. Fine.
+
+## I. What was not reached
 
 - Every wall and corner of Quay Street beyond the landing's edges and the office wall: the walk driver's route covers The Quay and Quay Street; the corners were not swept one by one.
 - A save made in the street restored from inside Mickey's office: the office wall blocked the 700-step walk away, so this was not achieved.

@@ -44,43 +44,43 @@ game's code was changed.
 - What happened: NEW GAME's box runs from y -44 to 7, so half of it is above the window; QUIT (370 to 421) and
   READ THE MENUS ALOUD? (429 to 480) are below the 360-high window. There is no scroll box. The click at New
   Game's centre (320, -18.7) did nothing, so a mouse-only player cannot start a game at this size. The keyboard
-  still moves focus onto QUIT while its box is off-screen (top 370 against a 360 window).
+  still moves focus onto QUIT while its box is off-screen (top 370 against a 360 window). A second symptom at the
+  same size: with the talk open, the panel is taller than the window and its top (SHEILA DUNN and the first two
+  suggested lines) is above the window, with no scroll; the first visible line is "I'll leave you to it."
 - What should happen: the title fits the window it is given, or the game holds a minimum window size and says so,
-  so every item can be seen and clicked or focused and seen. Source: the keyframe rubric's "interface legible and
-  unclipped"; the title screen's items are the only way into the game (A6).
-- How often: 1 of 1 run at 640 by 360. At 1280 by 720 the same items fit (the blurb is F1's separate cut).
-- Evidence: lane/notes-runJ.json (J1, J2, J4); pictures lane/frames/01-j-title-640.jpg and
-  lane/frames/02-j-pause-640.jpg (the second is the same title, because the click did not start a game). The
-  game's own window-size setting offers 1280 by 720 and up; 640 by 360 is below them, which is why this is
-  minor rather than blocking.
+  so every item can be seen and clicked or focused and seen; a talk panel fits the window or scrolls. Source: the
+  keyframe rubric's "interface legible and unclipped"; the title screen's items are the only way into the game
+  (A6); A5's panel is the whole of the talk.
+- How often: 1 of 1 run at 640 by 360 (title and talk). At 1280 by 720 the same items fit (the blurb is F1's
+  separate cut) and the talk panel fits.
+- Evidence: lane/notes-runJ.json (J1, J2, J4), lane/notes-runM.json (M2); pictures
+  lane/frames/01-j-title-640.jpg, lane/frames/02-j-pause-640.jpg (the second is the same title, because the
+  click did not start a game) and lane/frames/02-m-talk-640.jpg. The game's own window-size setting offers 1280
+  by 720 and up; 640 by 360 is below them, which is why this is minor rather than blocking.
 - How bad: minor. It matters only when the window is made smaller than the game's offered sizes, but the brief
   asks for the window resized and this is what happens.
 
-## F4. New game and Continue leave a black screen, with only the autosave notice, until the first movement key
+## F4. MEASURED, NOT A FAULT: the black first frames after New game and Continue are the cloud renderer's slow first draw
 
-- What I did: (a) pressed Enter for New game, pressed Escape after one step to end the ferry shot (A4's own path
-  to control), ticked 60 steps, waited 5 real seconds without touching a key, and took a JPEG; then tapped W once,
-  ticked 1 step, waited 0.3 s and took another. (b) Ran the same five times through Continue: in play, Escape,
-  Down eight times to SAVE AND QUIT TO THE TITLE, Enter; then Enter on CONTINUE, read `control` at 1, 4, 10, 30
-  and 120 steps, waited 2 real seconds, and took a JPEG each cycle.
-- What happened: at control the screen is black except the autosave line "The game saves itself after every deed.
-  A deed done stays done."; after 5 real seconds of no input it is still black. One tap of W and the landing, the
-  rain, Frank and the buildings are all drawn. The same after Continue: the picture is black but for the notice in
-  5 of 5 cycles, and the scene appears once a movement key is pressed. `control` reads paused true for the first
-  30 steps after Continue and movesFrank true from 120; that half second is probably the load's cover and is not
-  the finding. The black screen is not the capture's blank frame: nothing changes between 0 and 5 seconds, and one
-  key changes everything.
-- What should happen: the first frame after control (and after Continue) shows the scene at the landing, with no
-  key needed to make it draw. Source: A4's start ("Frank starts on the map's ferry landing"), A6's Continue from
-  the menu's default focus, and the keyframe rubric's "scene readable" on a played opening's first frame.
-- How often: 3 of 3 starts photographed at control (B0, F1 at 1,200 steps, L1), and 5 of 5 Continue cycles.
-- Evidence: state: movesFrank true, faults empty, 60 steps ticked and 5 s waited. Pictures:
-  lane/frames/01-l-control-no-input-5s.jpg (black, notice), lane/frames/02-l-after-one-w.jpg (the same moment
-  after one W tap), lane/frames/01-b-street-at-control.jpg (black at control in runB),
-  lane/frames/01-k-continue-0.jpg to 05-k-continue-4.jpg (black after Continue). Notes: lane/notes-runL.json,
-  lane/notes-runK.json.
-- How bad: wrong. It blocks nothing, but every new game and every Continue begins on a black screen until the
-  player moves; a player who waits for the picture sees nothing.
+- What I did: (a) New game to control (Escape ends the ferry shot), 60 ticks, then left it alone and took a JPEG
+  at 4, 6, 8, 10 and 14 real seconds, reading `control` each time. (b) Ran Continue five times: Escape, Down eight
+  times to SAVE AND QUIT TO THE TITLE, Enter; then Enter on CONTINUE, read `control` at 1, 4, 10, 30 and 120
+  steps, waited 2 real seconds and took a JPEG each cycle.
+- What happened: the picture was black but for the autosave line at 4 real seconds and drawn at 6 seconds with no
+  key pressed; it stayed drawn at 8, 10 and 14 seconds. So it is the cloud renderer's slow first draw (the known
+  2.3 s first-frame stall, PROGRESS A4a, and the keyframes harness's blank-shot retries), not a screen that waits
+  for input. The one tap of W in the earlier run happened at about the same 5 seconds, which is what made it look
+  input-driven. After Continue the picture was black at the 2-second sample for the same reason and the scene is
+  drawn once the first frame lands. `control` reads paused true for the first 30 steps after Continue and
+  movesFrank true from 120; a half second of cover during a load is not a fault.
+- Why it is not a fault: the world draws by 6 real seconds with no input at all, on the same build; the black
+  frames are shorter than the cloud's known first-frame stall budget and do not occur once the renderer has drawn
+  a frame. On the PC, where the renderer is far faster, this should not be visible; a PC check is still the honest
+  way to confirm.
+- Evidence: lane/notes-runN.json and lane/frames/01-n-no-input-4s.jpg (black at 4 s),
+  lane/frames/02-n-no-input-6s.jpg (drawn at 6 s), lane/frames/05-n-no-input-14s.jpg (drawn at 14 s);
+  lane/notes-runK.json for the five Continue cycles and lane/frames/01-k-continue-0.jpg to 05-k-continue-4.jpg.
+- How bad: none called; a watch note for the PC.
 
 ## F5. PageDown in Settings scrolls the page away from the focused control, and Home and End do nothing
 

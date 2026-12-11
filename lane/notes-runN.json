@@ -1,0 +1,53 @@
+[
+ {
+  "id": "N1",
+  "what": "waited with no input to 14 s",
+  "result": [
+   {
+    "s": 4,
+    "control": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    }
+   },
+   {
+    "s": 6,
+    "control": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    }
+   },
+   {
+    "s": 8,
+    "control": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    }
+   },
+   {
+    "s": 10,
+    "control": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    }
+   },
+   {
+    "s": 14,
+    "control": {
+     "movesFrank": true,
+     "picksLine": false,
+     "cutScene": false,
+     "paused": false
+    }
+   }
+  ]
+ }
+]

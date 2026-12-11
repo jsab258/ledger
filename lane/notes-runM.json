@@ -1,0 +1,94 @@
+[
+ {
+  "id": "M1",
+  "what": "save at the door before entering",
+  "result": {
+   "sv": {
+    "ok": true,
+    "name": "outside",
+    "bytes": 80331
+   },
+   "at": {
+    "x": 122.97468731877561,
+    "y": 9.453526569622088,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "M2",
+  "what": "talk at 640 by 360",
+  "result": {
+   "inTalk": {
+    "movesFrank": false,
+    "picksLine": true,
+    "cutScene": false,
+    "paused": true
+   },
+   "box": {
+    "tag": "SPAN",
+    "cls": "",
+    "left": 34,
+    "top": -301,
+    "right": 190,
+    "bottom": -270,
+    "win": [
+     640,
+     360
+    ]
+   },
+   "clippedButtons": []
+  }
+ },
+ {
+  "id": "M3",
+  "what": "restore the outside save from inside",
+  "result": {
+   "rs": {
+    "ok": true,
+    "name": "outside"
+   },
+   "frank": {
+    "x": 123.03883456226859,
+    "y": 9.471680786672033,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "space": "street",
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ },
+ {
+  "id": "M4",
+  "what": "one tap of W after the restore",
+  "result": {
+   "frank": {
+    "x": 123.03883456226859,
+    "y": 9.471680786672033,
+    "space": "street",
+    "dead": false,
+    "holds": []
+   },
+   "control": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   }
+  }
+ }
+]
