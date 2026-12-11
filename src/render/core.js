@@ -48,22 +48,31 @@ const GROUND_PARS = `
 uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
-  float puddle = smoothstep(0.60 - uWet * 0.16, 0.69 - uWet * 0.14, pn) * (1.0 - uInside) * PUDDLE;
-  float wet = clamp(uWet * 0.5 + puddle, 0.0, 1.0) * (1.0 - uInside);
+  float puddle = smoothstep(0.58 - uWet * 0.17, 0.66 - uWet * 0.15, pn) * (1.0 - uInside) * PUDDLE;
+  // a wet day leaves the whole surface dark and glossy; standing water mirrors it
+  float wet = clamp(uWet * 0.60 + puddle * 0.9, 0.0, 1.0) * (1.0 - uInside);
   vec3 V = normalize(cameraPosition - vWp);
-  float fres = 0.05 + 0.95 * pow(1.0 - max(V.y, 0.0), 4.0);
-  vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.045;
+  float fres = 0.04 + 0.96 * pow(1.0 - max(V.y, 0.0), 4.0);
+  vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.03;
   vec2 rip = (texture2D(tNoise, vWp.xz * 1.3 + vec2(uTime * 0.9, uTime * 0.6)).ba - 0.5) * uRain * puddle * 0.03;
   vec4 rc = uReflMat * vec4(vWp.x, 0.0, vWp.z, 1.0);
   vec2 ruv = rc.xy / max(rc.w, 0.001) + rough + rip;
-  float blur = mix(0.045, 0.006, puddle);
+  float blur = mix(0.020, 0.0016, puddle);
   vec3 rf = vec3(0.0);
   for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
   rf *= 0.1667 * uReflOn;
-  outgoingLight *= 1.0 - 0.38 * wet;
-  outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
+  outgoingLight *= 1.0 - (0.46 - 0.12 * puddle) * wet;
+  outgoingLight += rf * fres * mix(0.80, 1.45, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
 }`;
+// the wet ground keeps a low roughness, so the sky, lit windows and lamp heads smear down its length instead
+// of sitting dead on it; dry asphalt keeps its own
+const GROUND_ROUGH = `
+{ float pn2 = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
+  float pud2 = smoothstep(0.58 - uWet * 0.17, 0.66 - uWet * 0.15, pn2) * (1.0 - uInside) * PUDDLE;
+  float w2 = clamp(uWet * 0.60 + pud2 * 0.9, 0.0, 1.0) * (1.0 - uInside);
+  float nr2 = texture2D(tNoise, vWp.xz * 1.7).a - 0.5;
+  roughnessFactor = mix(roughnessFactor, 0.60 - 0.30 * pud2 + nr2 * 0.16, w2); }`;
 // Give a standard material the town's lamp light (and, for ground, the wet reflections). `macro` adds a world-space
 // tone variation, so a tiling brick or stone never repeats a stain across a wall (the recipe's macro row).
 export function lit(mat, opts = {}) {
@@ -79,6 +88,10 @@ export function lit(mat, opts = {}) {
       );
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : '') + (macro && !opts.ground ? '\nuniform sampler2D tNoise;' : ''))
+      .replace(
+        '#include <roughnessmap_fragment>',
+        '#include <roughnessmap_fragment>\n' + (opts.ground ? GROUND_ROUGH.replace('PUDDLE', (opts.puddle ?? 1).toFixed(2)) : ''),
+      )
       .replace(
         '#include <map_fragment>',
         '#include <map_fragment>\n' +
@@ -660,8 +673,9 @@ export function glowTex() {
 export function blobTex() {
   const c = canvas(64, 64),
     x = c.getContext('2d'),
-    g = x.createRadialGradient(32, 32, 2, 32, 32, 32);
-  g.addColorStop(0, 'rgba(0,0,0,0.55)');
+    g = x.createRadialGradient(32, 32, 1, 32, 32, 32);
+  g.addColorStop(0, 'rgba(0,0,0,0.78)');
+  g.addColorStop(0.55, 'rgba(0,0,0,0.32)');
   g.addColorStop(1, 'rgba(0,0,0,0)');
   x.fillStyle = g;
   x.fillRect(0, 0, 64, 64);

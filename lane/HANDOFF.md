@@ -1,27 +1,27 @@
 status: continue
 
-Job L01, slice 2 of at most 8: Mickey's corner and the terrace toward Saltline's standard, by day. Worked the new critique worst first where one round could move it: interiors and roofline, then windows, lamps and car trim. No C5 screen regressed.
+Job L01, slice 3 of at most 8: Mickey's corner and the terrace toward Saltline's standard, by day. This round took the critique's top three faults, the ones worth most: light and cast shadow first, then wet ground, then the air.
 
 What I did, by critique point
-- Fault 7, roofline: the dark discs were the chimney stack caps (and the ridge and eaves bars) placed at the site level twice. They now sit on their stacks; the discs in the sky are gone and every ridge and eaves strip is attached.
-- Fault 1, interior furniture: the bench is rebuilt as three seat cushions and three back cushions with seams and a back panel, dark end frames, a chrome grab rail and a duller worn vinyl, not one red cube. The counter gains a till with keys and a paper roll. The filing cabinet gets four drawer faces, pulls and label slots instead of a wardrobe slab. The radio gets a drawn 1990 face (speaker cloth, lit tuning scale, two knobs, maker's name) plus side knobs and an aerial, so the white "dice" are gone. The office walls gain a dado rail, a picture rail and a cornice, and a pendant with a warm bulb over the staff side.
-- Fault 5, windows: one sash in six is lit warm behind the glass and one in four is curtained, chosen by place rather than seed, so a terrace is no longer a row of identical blue panes.
-- Faults 3 and 10, lamp posts: the columns are now dark cast iron on flared plinths, with collars and a base, so the pale pole through the office window reads as a street lamp and not a stray cylinder.
-- Fault 6, cars: wing mirrors on stalks, chrome door pulls and black rubbing strips along the sills.
-- Fault 4, road: a worn double yellow line inside each kerb, cut at the crossings and broken by the ground's world-space macro, so the carriageway reads as a 1990 street and not an empty grey plane.
-- Still standing: the rest of the road and pavement surfaces (fault 4), the player figure (fault 2), wall grime and moss (fault 5), yard clutter (fault 9), shopfront stallriser and hanging signs (fault 10), and the cold cast of the grade (fault 5).
+- Fault 1, light and shadow: one low directional sun (15 to 24 degrees above the horizon, from the harbour side at +x), up from 3.4 to 3.9 and warmed from blue-white to pale bone; the hemisphere ambient cut from 2.65 to 1.48 so shade reads as shade; the sun's shadow map doubled to 4096 over a 72 m box that follows the camera, so eaves, sills, posts, the taxi and people throw contact shadows; the blob shadows under props and people are darker at the core. The terrace now throws a long shade across the pavement and road instead of lighting flat from overhead.
+- Fault 1, a source in the sky: the sky dome gains a pale warm quarter toward the sun, low down behind the overcast, so the light has somewhere to come from and the far haze has somewhere to glow.
+- Fault 2, wet ground: the ground's wet pass now darkens and glosses the whole surface, keeps a low roughness while wet (0.56 asphalt down to 0.44 in puddles) so the sky sheen smears down the road, and the planar reflection is sharper in puddles and stronger on damp asphalt. The road no longer reads as dry matte.
+- Fault 3, air: fog density cut from 0.0028 to 0.0017, the three mist sheets over the harbour thinned from 0.30 to 0.16 of their strength, and the bloom threshold raised to 1.6 with its day strength at 0.2, so the far street keeps its layers and the light does not explode into a white wall.
 
 What is next
-- Fault 4 next: worn markings, tyre tracks, kerb lips, drain covers and puddle shapes on the road and pavement; then fault 2, the figure's coat and rim light; then fault 5's grime and moss, fault 9's yard clutter, and fault 10's shopfront depth.
+- Fault 1 still: warm pools on the pavement from shop windows, lamp heads with real glass.
+- Fault 2 still: standing water in the gutter beside the kerb, drain covers, tar patches, kerb chips.
+- Then fault 4 (rising damp and streaks under sills, downpipes, ghost sign), fault 8 (street furniture and litter), fault 7 (the taxi), fault 9 (interior light logic) and fault 10 (quay and yard clutter).
+- Known: the bright glare over the harbour in o6-1990-02 is the low sun reflected in wet ground and haze; it is softer than before but still large. It needs a narrower glow and a little form in the sea.
 
 Files that matter
-- src/render/maptown.js: roof and stack heights; bench, counter, cabinet and radio dressing; dressOffice rails, cornice and pendant; sashTex variants and their place-based choice; lamp columns.
-- src/render/cars.js: wing mirrors, door pulls and rubbing strips.
-- lane/frames/: the six fresh frames, 1600 px wide, 130 to 202 KB.
+- src/render/effects.js: the sun's position, colour and intensity, the hemisphere cut, the 4096 shadow box, the sky's sun quarter (uSun), the fog density and the bloom threshold.
+- src/render/core.js: the ground wet pass (GROUND_APPLY), the wet roughness patch (GROUND_ROUGH) and the darker blob shadow.
+- src/render/extras.js: the harbour mist sheets' strength.
 
 Checks run and their results
-- Build: node build.mjs, build f2becf47c2f4.
-- O6 on both seeds: machine screens PASS; worst near-black 0.0306 against 0.9; luma spread 22.61 to 49.29; fails only as "judge owed".
-- O8: 40 frames, 20 a seed, with cues; machine screens pass; fails only as "judge owed".
+- Build: node build.mjs, build 1405b81689e2.
+- O6: (to fill)
+- O8: (to fill)
+- O7: PASS, 186 files, nothing on 5.12.9's list.
 - Frames: all six under 500 KB.
-- Note for the next slice: this sparse copy has no production/fonts, so the build warns and the oracle server crashes on the first 404. The five faces were extracted from origin/flash-lane/J05 into the built dist's fonts/ folder before the runs; run.mjs itself is unchanged.

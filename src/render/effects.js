@@ -38,18 +38,18 @@ const QUAL = {
 };
 const col = (h) => new THREE.Color(h);
 const C = {
-  topD: col('#77828c'),
+  topD: col('#6c7884'),
   topK: col('#3a3350'),
   topN: col('#04060a'),
-  horD: col('#a9aeac'),
+  horD: col('#aaa99f'),
   horK: col('#b06f52'),
   horN: col('#0d0b0a'),
-  sunD: col('#e4eaee'),
+  sunD: col('#f5e7d0'),
   sunK: col('#ffac74'),
   sunN: col('#6a80a8'),
-  hsD: col('#c2ccd4'),
+  hsD: col('#b7c6d4'),
   hsN: col('#28324a'),
-  hgD: col('#57524b'),
+  hgD: col('#4c4a44'),
   hgN: col('#15110f'),
 };
 const tmp = new THREE.Color(),
@@ -91,17 +91,19 @@ export function initRenderer(cv) {
   sun = new THREE.DirectionalLight(0xe4eaee, 1);
   sun.position.set(-60, 90, 40);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -42;
-  sun.shadow.camera.right = 42;
-  sun.shadow.camera.top = 42;
-  sun.shadow.camera.bottom = -42;
+  // one map fitted to the street round the player: 4096 over 72 m, so eaves, sills, posts and cars keep a
+  // contact-hard shadow that softens with distance (the critique's first point: light with a source)
+  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.camera.left = -36;
+  sun.shadow.camera.right = 36;
+  sun.shadow.camera.top = 36;
+  sun.shadow.camera.bottom = -36;
   sun.shadow.camera.near = 1;
-  sun.shadow.camera.far = 280;
+  sun.shadow.camera.far = 260;
   sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.035;
-  sun.shadow.radius = 2.5;
+  sun.shadow.bias = -0.0003;
+  sun.shadow.normalBias = 0.03;
+  sun.shadow.radius = 3.2;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -123,15 +125,16 @@ export function initRenderer(cv) {
       uniforms: {
         cTop: { value: col('#77828c') },
         cHor: { value: col('#a9aeac') },
-        cGlow: { value: new THREE.Color(1.0, 0.42, 0.12) },
+        cGlow: { value: new THREE.Color(1.0, 0.78, 0.52) },
         uGlow: { value: 0 },
+        uSun: { value: 0.3 },
         uDusk: { value: 0 },
         uTime: U.uTime,
         tNoise: U.tNoise,
       },
       vertexShader:
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uSun; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
         // a flat overcast gradient, held below the white point (5.4.1); no weather drawn in the sky shader.
         // Broad, slow tone variation gives the overcast some form without a drawn deck: lighter to the west,
@@ -142,6 +145,10 @@ export function initRenderer(cv) {
         c += vec3(0.018, 0.016, 0.010) * pow(1.0 - h, 3.0) * smoothstep(0.25, 0.8, v1);
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.6;
+        // the light's own quarter of the sky: a pale warm brightening low down where the sun sits behind the
+        // overcast, so the sky has a source and the far haze has somewhere to glow from
+        float toward = max(dot(normalize(d.xz + 1e-4), vec2(0.94, 0.34)), 0.0);
+        c += cGlow * uSun * (0.055 + 0.20 * pow(toward, 2.5)) * (0.20 + 0.80 * pow(1.0 - h, 2.2));
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.6;
         gl_FragColor = vec4(c, 1.0); }`,
     }),
@@ -306,7 +313,7 @@ export function resize(rebuild) {
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 1.15);
+    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 1.6);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
     // 5.12.2 steps 2 to 8: the pin and the eye, the tone map (a fixed blend of ACES and AgX), the one colour grade
@@ -513,24 +520,29 @@ export function frame(dt, t, cost) {
   sky.material.uniforms.uGlow.value = n * 0.16;
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
-  scene.fog.density = ins ? 0 : 0.0028 + w.mist * 0.010 + w.rain * 0.003 + n * 0.0012;
+  // a thinner mist, so the street keeps its layers and the far end of Quay Street still reads; thick weather
+  // adds to it rather than whitening the whole view
+  scene.fog.density = ins ? 0 : 0.0017 + w.mist * 0.008 + w.rain * 0.0024 + n * 0.0012;
+  sky.material.uniforms.uSun.value = (1 - n) * (0.20 - 0.06 * w.rain) + dusk * 0.2;
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
   sun.color
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = litInside ? 0.1 : lerp(3.4, 0.22, n) * (1 - 0.25 * w.rain);
+  // one low light over the harbour, so the terrace throws a long shadow across the road and the sunlit
+  // faces catch the sky; the ambient drops to let shade read as shade
+  sun.intensity = litInside ? 0.1 : lerp(3.9, 0.22, n) * (1 - 0.3 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
   sun.position.set(
-    camera.position.x - Math.cos(sa) * 80,
-    40 + Math.max(0, Math.sin(sa)) * 70,
-    camera.position.z + 50,
+    camera.position.x + 76,
+    22 + Math.max(0, Math.sin(sa)) * 18,
+    camera.position.z + 24,
   );
   sun.target.position.copy(camera.position);
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = litInside ? 0.38 : lerp(2.65, 0.62, n);
+  hemi.intensity = litInside ? 0.32 : lerp(1.48, 0.55, n);
   if (litInside) {
     hemi.color.set(0xcfc2a8);
     hemi.groundColor.set(0x3a3028);
@@ -622,7 +634,7 @@ export function frame(dt, t, cost) {
   }
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
-    bloom.strength = ins ? 0.22 : 0.3 + n * 0.22 + w.mist * 0.12;
+    bloom.strength = ins ? 0.22 : 0.2 + n * 0.26 + w.mist * 0.1;
   }
   grade.uniforms.uTime.value = t;
   grade.uniforms.uHurt.value = fx.hurt;
