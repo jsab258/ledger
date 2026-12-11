@@ -19,7 +19,7 @@ import { soundShown } from './game/feel.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
-import { initRenderer, frame, resize, setQuality, setInside, setRoomBoxes, fx, benchmark, gfx } from './render/effects.js';
+import { initRenderer, frame, resize, setQuality, setInside, setRoomBoxes, fx, benchmark, gfx, shadowScene } from './render/effects.js';
 import { lookStep } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
@@ -423,7 +423,7 @@ async function boot() {
   loaded();
   // A4a: the town on map.json's plots, in the map's own frame (the prototype's town hangs under the scene, moved by
   // OLD). Built once the title is up, so the page reaches its title no later than before (8.11.1).
-  setTimeout(() => { buildMapTown(scene, OLD, gfx().renderer); setRoomBoxes(roomBoxes); }, 60);
+  setTimeout(() => { buildMapTown(scene, OLD, gfx().renderer); setRoomBoxes(roomBoxes); shadowScene(); }, 60);
   last = performance.now();
   requestAnimationFrame(loop);
   const hook = installHook({

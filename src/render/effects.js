@@ -61,7 +61,10 @@ export function initRenderer(cv) {
   if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
   renderer.toneMapping = THREE.NoToneMapping; // 5.12.2 first line: the renderer's own tone mapping off; the grade pass maps
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = false; // no shadow maps: the overcast look is built from light and painted contact shadows
+  // one soft directional shadow map, fitted to the view: a grey day still gives eaves, reveals and posts a
+  // contact-hard, distance-soft shadow, and the light has form without a sun disc
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
   // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
@@ -87,6 +90,18 @@ export function initRenderer(cv) {
   scene.add(hemi);
   sun = new THREE.DirectionalLight(0xe4eaee, 1);
   sun.position.set(-60, 90, 40);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -42;
+  sun.shadow.camera.right = 42;
+  sun.shadow.camera.top = 42;
+  sun.shadow.camera.bottom = -42;
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 280;
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.035;
+  sun.shadow.radius = 2.5;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -118,8 +133,13 @@ export function initRenderer(cv) {
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
       fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
-        // a flat overcast gradient, held below the white point (5.4.1); no weather drawn in the sky shader
-        c *= 0.92;
+        // a flat overcast gradient, held below the white point (5.4.1); no weather drawn in the sky shader.
+        // Broad, slow tone variation gives the overcast some form without a drawn deck: lighter to the west,
+        // a faint heavier band near the horizon, so the sky is not one even wash.
+        float v1 = texture2D(tNoise, vec2(d.x * 0.42 + d.z * 0.17, d.y * 1.6 + 0.13)).g;
+        float v2 = texture2D(tNoise, vec2(d.z * 0.9 - d.x * 0.11, d.y * 0.7 + 0.55)).b;
+        c *= 0.92 * (0.93 + 0.09 * v1 + 0.045 * v2);
+        c += vec3(0.018, 0.016, 0.010) * pow(1.0 - h, 3.0) * smoothstep(0.25, 0.8, v1);
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.6;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.6;
@@ -493,13 +513,13 @@ export function frame(dt, t, cost) {
   sky.material.uniforms.uGlow.value = n * 0.16;
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
-  scene.fog.density = ins ? 0 : 0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015;
+  scene.fog.density = ins ? 0 : 0.0028 + w.mist * 0.010 + w.rain * 0.003 + n * 0.0012;
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
   sun.color
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = litInside ? 0.1 : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
+  sun.intensity = litInside ? 0.1 : lerp(3.4, 0.22, n) * (1 - 0.25 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
   sun.position.set(
     camera.position.x - Math.cos(sa) * 80,
@@ -510,7 +530,7 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = litInside ? 0.38 : lerp(3.1, 0.62, n);
+  hemi.intensity = litInside ? 0.38 : lerp(2.65, 0.62, n);
   if (litInside) {
     hemi.color.set(0xcfc2a8);
     hemi.groundColor.set(0x3a3028);

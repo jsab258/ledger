@@ -64,8 +64,11 @@ const GROUND_APPLY = `
   outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
 }`;
-// Give a standard material the town's lamp light (and, for ground, the wet reflections).
+// Give a standard material the town's lamp light (and, for ground, the wet reflections). `macro` adds a world-space
+// tone variation, so a tiling brick or stone never repeats a stain across a wall (the recipe's macro row).
 export function lit(mat, opts = {}) {
+  const macro = opts.macro || 0;
+  const freq = opts.macroFreq || 0.21;
   mat.onBeforeCompile = (sh) => {
     for (const k in U) sh.uniforms[k] = U[k];
     sh.vertexShader = sh.vertexShader
@@ -75,7 +78,17 @@ export function lit(mat, opts = {}) {
         '#include <project_vertex>\n{ vec4 wp_ = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwp_ = instanceMatrix * wp_;\n#endif\nvWp = (modelMatrix * wp_).xyz; }',
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : ''))
+      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + (opts.ground ? GROUND_PARS : '') + (macro && !opts.ground ? '\nuniform sampler2D tNoise;' : ''))
+      .replace(
+        '#include <map_fragment>',
+        '#include <map_fragment>\n' +
+          (macro
+            ? `{ float mA = texture2D(tNoise, vWp.xz * ${freq.toFixed(3)}).g;
+                 float mB = texture2D(tNoise, vWp.zy * ${(freq * 2.7).toFixed(3)}).b;
+                 float mC = texture2D(tNoise, vWp.xy * ${(freq * 0.41).toFixed(3)}).r;
+                 diffuseColor.rgb *= 1.0 - ${macro.toFixed(3)} * (0.45 * mA + 0.35 * mB + 0.20 * mC); }`
+            : ''),
+      )
       .replace(
         '#include <opaque_fragment>',
         'outgoingLight += diffuseColor.rgb * lampLight(vWp) * ' +
@@ -85,7 +98,7 @@ export function lit(mat, opts = {}) {
           '\n#include <opaque_fragment>',
       );
   };
-  mat.customProgramCacheKey = () => 'lit' + (opts.ground ? 'G' + (opts.puddle ?? 1) : '') + (opts.gain || 1);
+  mat.customProgramCacheKey = () => 'lit' + (opts.ground ? 'G' + (opts.puddle ?? 1) : '') + (opts.gain || 1) + (macro ? 'M' + macro : '');
   return mat;
 }
 export function lampMapTexture() {
@@ -200,67 +213,93 @@ export function noiseTex() {
   return t;
 }
 export function brickTex(kind) {
+  // A brick wall in running bond, 86 mm courses on a 2.4 m tile (28 rows), with the mortar set back in a normal
+  // map, so joints catch the light and the courses do not magnify into blocks. Per-brick tone and a little soot;
+  // no dark runs drawn into the tile (those repeated along every wall). World-space macro in lit() breaks the tile.
   const S = 512,
     c = canvas(S, S),
-    x = c.getContext('2d');
+    x = c.getContext('2d'),
+    hgt = canvas(S, S),
+    hx = hgt.getContext('2d');
   const P =
     {
-      soot: ['#38332e', ['#564a41', '#4c4039', '#433a34', '#5c4c42', '#524741', '#3d3631']],
-      red: ['#433a34', ['#7c4b3d', '#70453a', '#835344', '#65423a', '#784c40', '#58453c']],
-      yellow: ['#49433a', ['#83714f', '#746346', '#665a42', '#584e3d']],
+      soot: ['#6d665c', ['#55483f', '#4b4038', '#443a34', '#5b4a40', '#514640', '#3d3530', '#5e4f45']],
+      red: ['#8a8072', ['#7b4a3c', '#70443a', '#82503f', '#643f36', '#764a3e', '#57423a', '#8a5746']],
+      yellow: ['#8b8371', ['#83714f', '#746346', '#665a42', '#584e3d', '#8d7a55', '#6d5c40']],
     }[kind] || null;
   if (kind === 'stone') {
-    x.fillStyle = '#4b4840';
+    x.fillStyle = '#6f6a5e';
     x.fillRect(0, 0, S, S);
+    hx.fillStyle = '#3a3a3a';
+    hx.fillRect(0, 0, S, S);
     for (let r = 0; r < 6; r++) {
       let px = r % 2 ? -60 : 0;
       while (px < S) {
-        const w = 110 + rr() * 70;
+        const w = 110 + rr() * 70, yy = (r * S) / 6;
         x.fillStyle = jit('#77705f', 0.25);
-        x.fillRect(px + 2, (r * S) / 6 + 2, w - 4, S / 6 - 4);
+        x.fillRect(px + 2, yy + 2, w - 4, S / 6 - 4);
+        hx.fillStyle = jit('#b8b8b8', 0.2);
+        hx.fillRect(px + 2, yy + 2, w - 4, S / 6 - 4);
         px += w;
       }
     }
     speckle(x, S, 5000, 0.18);
     for (let i = 0; i < 30; i++) {
       const g = x.createLinearGradient(0, 0, 0, S);
-      g.addColorStop(0, 'rgba(15,12,10,0.25)');
+      g.addColorStop(0, 'rgba(15,12,10,0.18)');
       g.addColorStop(1, 'rgba(15,12,10,0)');
       x.fillStyle = g;
       x.fillRect(rr() * S, 0, 6 + rr() * 22, S * rr());
     }
-    return tex(c);
+    const t = tex(c);
+    t.normal = normalFrom(hgt, 1.8);
+    return t;
   }
   x.fillStyle = P[0];
   x.fillRect(0, 0, S, S);
-  const rows = 32,
-    bw = S / 10,
-    bh = S / rows;
+  hx.fillStyle = '#4a4a4a';
+  hx.fillRect(0, 0, S, S);
+  const rows = 28,
+    cols = 10,
+    bw = S / cols,
+    bh = S / rows,
+    joint = 4;
   for (let r = 0; r < rows; r++)
-    for (let i = -1; i < 11; i++) {
-      const bx = i * bw + (r % 2 ? bw / 2 : 0);
-      x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.18);
-      x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
-      if (rr() < 0.06) {
-        x.fillStyle = 'rgba(0,0,0,0.16)';
-        x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
+    for (let i = -1; i < cols + 1; i++) {
+      const bx = i * bw + (r % 2 ? bw / 2 : 0), by = r * bh;
+      const col = jit(P[1][Math.floor(rr() * P[1].length)], 0.16);
+      x.fillStyle = col;
+      x.fillRect(bx + joint / 2, by + joint / 2, bw - joint, bh - joint);
+      // a lit top arris and a shadowed bottom edge, so each brick has relief even without the normal map
+      const g2 = x.createLinearGradient(0, by + joint / 2, 0, by + bh);
+      g2.addColorStop(0, 'rgba(255,250,240,0.08)');
+      g2.addColorStop(0.25, 'rgba(0,0,0,0)');
+      g2.addColorStop(1, 'rgba(0,0,0,0.14)');
+      x.fillStyle = g2;
+      x.fillRect(bx + joint / 2, by + joint / 2, bw - joint, bh - joint);
+      if (rr() < 0.07) {
+        x.fillStyle = 'rgba(20,16,12,0.14)';
+        x.fillRect(bx + joint / 2, by + joint / 2, bw - joint, bh - joint);
       }
+      const v = 168 + rr() * 34;
+      hx.fillStyle = `rgb(${v},${v},${v})`;
+      hx.fillRect(bx + joint / 2, by + joint / 2, bw - joint, bh - joint);
+      hx.strokeStyle = 'rgba(40,40,40,0.55)';
+      hx.lineWidth = 1.5;
+      hx.strokeRect(bx + joint / 2 + 0.75, by + joint / 2 + 0.75, bw - joint - 1.5, bh - joint - 1.5);
     }
-  speckle(x, S, 7000, 0.16);
-  // soot washes and damp runs down the face, so a wall is never one flat block
-  for (let i = 0; i < 16; i++) {
-    const g2 = x.createLinearGradient(0, 0, 0, S);
-    g2.addColorStop(0, `rgba(18,15,12,${0.05 + rr() * 0.12})`);
-    g2.addColorStop(1, 'rgba(18,15,12,0)');
-    x.fillStyle = g2;
-    x.fillRect(rr() * S, 0, 10 + rr() * 46, S * (0.3 + rr() * 0.7));
+  speckle(x, S, 6000, 0.14);
+  // soft soot and damp patches, kept low so the tile does not read as a repeating stain
+  for (let i = 0; i < 9; i++) {
+    const g3 = x.createLinearGradient(0, 0, 0, S);
+    g3.addColorStop(0, `rgba(18,15,12,${0.03 + rr() * 0.06})`);
+    g3.addColorStop(1, 'rgba(18,15,12,0)');
+    x.fillStyle = g3;
+    x.fillRect(rr() * S, 0, 20 + rr() * 60, S * (0.25 + rr() * 0.6));
   }
-  for (let i = 0; i < 10; i++) {
-    x.fillStyle = `rgba(30,26,20,${0.06 + rr() * 0.1})`;
-    const ww = 8 + rr() * 40, hh = 20 + rr() * 120;
-    x.fillRect(rr() * S, rr() * (S - hh), ww, hh);
-  }
-  return tex(c);
+  const t = tex(c);
+  t.normal = normalFrom(hgt, 2.1);
+  return t;
 }
 export function slateTex() {
   const S = 256,
