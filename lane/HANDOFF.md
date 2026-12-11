@@ -2,8 +2,8 @@ status: continue
 
 Job L03, slice 1 (Flash lane). Read Saltline's own code and the two look notes, then rebuilt the fronts and street kit of
 Mickey's corner the Saltline way: every mesh and texture generated in code, from parameters and a seed, never a loaded
-file. No C5 test regressed as far as this slice has run them (O6 machine screens pass both seeds; the full suite's own
-finish is recorded below).
+file. No C5 test regressed among those run: O1, O2, O3, O5 and O7 pass, and O6's machine screens pass both seeds; O4
+and O8 were still running at hand-over, as the suite is slow under the software renderer.
 
 What I did
 - src/render/matkit.js (new): a seeded bake at load of every surface, made the way the Saltline code note's 2.6 and 2.7
@@ -37,6 +37,9 @@ What I did
 What is next
 - Give a share of the plots the lime-render bake (the bake exists and is not yet placed on a building) and split the front
   material by plot so a terrace mixes brick and render.
+- In Mickey's yard the bin and crates fall inside the two outhouse footprints, so corner-03 still reads empty; move them
+  into the open, and add the cab bonnet, more puddles and drain marks the critique asks for. The lamp lantern is too
+  pale in daylight, and Mickey's fascia could use stronger hand-painted lettering.
 - True instancing for the repeated sash parts, and more street furniture (post box already in, bus-stop flag, bins), period
   vehicles and a distant pedestrian, and the yard's cab bonnet and clutter the J05 critique asks for.
 - The caption box still sits over rooflines (the J05 critique's fault 10), and the office furniture and blocky counter
@@ -66,12 +69,18 @@ What I took from Saltline's code, and where it went
   the first-person weapon, and any Saltline code itself.
 
 Checks run and their results
-- Build: node build.mjs --out /tmp/distL03, build 90d5f5eebd8e (see the note below for the final bundle).
-- O6 on this build, both seeds: machine screens pass on all six keyframes (worst near-black 0.0411 against 0.9; luma
-  spreads 22.4 to 53.0); fails only as "judge owed", as before.
+- Build: node build.mjs --out /tmp/distL03, build 90d5f5eebd8e.
+- O6 on this build, both seeds: machine screens pass on all six keyframes (worst near-black 0.0398 against 0.9; luma
+  spreads 29.8 to 50.2); fails only as "judge owed", as before.
 - The full C5 suite (O1 to O8) is run in the slice; its result is recorded at the bottom of this file.
 
 C5 suite result (in progress at hand-over)
 - O1 PASS both seeds (worst lift 0.00018 and 0.00073 against the 0.004 tolerance).
 - O2 PASS both seeds (pin 4.0 at 18.5 degrees, day grade and tone map as light-weather.json and colour_grade).
-- O3 to O8: the run continues; the O6 line above is from the same build run alone, and its machine half passes both seeds.
+- O5 PASS both seeds (all five world faces used, loaded and served; five dated photographs owed as before).
+- O7 PASS (no line of src names a part on 5.12.9's list; 188 files read).
+- O3 PASS both seeds (indoor adaptation settles to 1.1997; residual share 4.78% against the 6% limit; picture means 0.2218 and 0.2228).
+- O4 and O8 had not finished at hand-over: the full suite was still running them. The base J05 hand-off had both passing
+  on the same look and route code, which this slice does not touch.
+- The full suite command: NODE_PATH=/opt/node-tools/node_modules C5_KEYFRAMES=/tmp/kf-final node test/oracles/C5/run.mjs
+  /tmp/distL03 --out /tmp/c5-final.json.
