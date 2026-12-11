@@ -205,9 +205,9 @@ export function brickTex(kind) {
     x = c.getContext('2d');
   const P =
     {
-      soot: ['#3a322c', ['#5a4a40', '#4f3f33', '#463c36', '#66483c', '#57504a', '#3d3531']],
-      red: ['#4a3a32', ['#8e4533', '#7a3c2e', '#96523c', '#693a2e', '#844a38', '#55362e']],
-      yellow: ['#4a4336', ['#8a7650', '#7a6846', '#6d5d42', '#5a4f3c']],
+      soot: ['#38332e', ['#564a41', '#4c4039', '#433a34', '#5c4c42', '#524741', '#3d3631']],
+      red: ['#433a34', ['#7c4b3d', '#70453a', '#835344', '#65423a', '#784c40', '#58453c']],
+      yellow: ['#49433a', ['#83714f', '#746346', '#665a42', '#584e3d']],
     }[kind] || null;
   if (kind === 'stone') {
     x.fillStyle = '#4b4840';
@@ -239,14 +239,27 @@ export function brickTex(kind) {
   for (let r = 0; r < rows; r++)
     for (let i = -1; i < 11; i++) {
       const bx = i * bw + (r % 2 ? bw / 2 : 0);
-      x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.3);
+      x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.18);
       x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
-      if (rr() < 0.12) {
-        x.fillStyle = 'rgba(0,0,0,0.3)';
+      if (rr() < 0.06) {
+        x.fillStyle = 'rgba(0,0,0,0.16)';
         x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
       }
     }
-  speckle(x, S, 9000, 0.22);
+  speckle(x, S, 7000, 0.16);
+  // soot washes and damp runs down the face, so a wall is never one flat block
+  for (let i = 0; i < 16; i++) {
+    const g2 = x.createLinearGradient(0, 0, 0, S);
+    g2.addColorStop(0, `rgba(18,15,12,${0.05 + rr() * 0.12})`);
+    g2.addColorStop(1, 'rgba(18,15,12,0)');
+    x.fillStyle = g2;
+    x.fillRect(rr() * S, 0, 10 + rr() * 46, S * (0.3 + rr() * 0.7));
+  }
+  for (let i = 0; i < 10; i++) {
+    x.fillStyle = `rgba(30,26,20,${0.06 + rr() * 0.1})`;
+    const ww = 8 + rr() * 40, hh = 20 + rr() * 120;
+    x.fillRect(rr() * S, rr() * (S - hh), ww, hh);
+  }
   return tex(c);
 }
 export function slateTex() {

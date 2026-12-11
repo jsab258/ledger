@@ -15371,14 +15371,14 @@
   },
   {
    "key": "code.top.player.pitch_0p62",
-   "value": 0.62,
+   "value": 0.46,
    "unit": "",
    "group": "code.top.player",
    "src": "carried from code at A3 (hb-20261208-2044-build): src/player.js line 262; builder's first value",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "cam.pitch = 0.62;"
+   "note": "a room camera lower and less steep, so the room reads behind Tom (C5 review, slice 3)"
   },
   {
    "key": "code.top.player.dist_6p4",

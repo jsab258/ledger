@@ -152,6 +152,44 @@ function doorTex(kind, col) {
   x.strokeRect(1, 1, 94, 206);
   return tex(c, false);
 }
+// A soft dark fall-off for the floor under a piece of furniture (a contact shadow, drawn into the room).
+function contactTex() {
+  const c = canvas(64, 64), x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 3, 32, 32, 32);
+  g.addColorStop(0, 'rgba(0,0,0,0.52)');
+  g.addColorStop(0.62, 'rgba(0,0,0,0.26)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 64, 64);
+  return tex(c, false);
+}
+// A clock face, painted: for a cab office's wall.
+function clockFaceTex() {
+  const c = canvas(128, 128), x = c.getContext('2d');
+  x.fillStyle = '#e7e1cf';
+  x.beginPath();
+  x.arc(64, 64, 60, 0, 7);
+  x.fill();
+  x.strokeStyle = '#2a2622';
+  x.lineWidth = 5;
+  x.beginPath();
+  x.arc(64, 64, 58, 0, 7);
+  x.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    x.fillStyle = '#2a2622';
+    x.fillRect(64 + Math.sin(a) * 48 - 1.5, 64 - Math.cos(a) * 48 - 1.5, 3, i % 3 ? 5 : 9);
+  }
+  x.strokeStyle = '#24211e';
+  x.lineWidth = 4;
+  x.beginPath();
+  x.moveTo(64, 64);
+  x.lineTo(64 + Math.sin(2.6) * 30, 64 - Math.cos(2.6) * 30);
+  x.moveTo(64, 64);
+  x.lineTo(64 + Math.sin(-0.9) * 44, 64 - Math.cos(-0.9) * 44);
+  x.stroke();
+  return tex(c, false);
+}
 function shopWinTex(use, id) {
   const c = canvas(256, 128), x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, 128);
@@ -273,6 +311,8 @@ function faceTex(kind) {
 }
 
 export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null };
+// the ground-floor rooms' inner boxes in the scene's own frame, for the light that follows the camera into a room
+export const roomBoxes = [];
 
 // The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
 // `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
@@ -302,11 +342,15 @@ export function buildMapTown(scene, offset, renderer) {
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),
     plaster: L({ color: '#cbbf9f', side: THREE.DoubleSide }),
+    plasterDim: L({ color: '#9c9076', side: THREE.DoubleSide }),
+    linoDim: L({ map: plainTex('lino'), side: THREE.DoubleSide, color: '#8f8977' }),
     sash: L({ map: sashTex() }),
     glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
-    // plate glass seen from the street: its outer face carries the street's reflection, its inner face a plain tint
-    streetGlass: new THREE.MeshStandardMaterial({ color: '#dfe6e6', transparent: true, opacity: 0.5, roughness: 0.02, metalness: 1, envMapIntensity: 1.6, depthWrite: false }),
+    // plate glass seen from the street: a faint tint over the room behind it, so the shop reads warm and dim, not a pale box
+    streetGlass: new THREE.MeshLambertMaterial({ color: '#9a917e', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }),
     glassInner: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.BackSide }),
+    // the soft dark under a piece of furniture
+    contact: new THREE.MeshBasicMaterial({ map: contactTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
     iron: paint('#1b1d1e'),
     trim: paint('#b9b2a0'),
@@ -641,9 +685,9 @@ export function buildMapTown(scene, offset, renderer) {
       }
       const pane = put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
       if (inside) {
-        // the picture in the glass is taken by day: it fades as night comes on, so no day sky shows in it after dark
-        const full = M.streetGlass.envMapIntensity;
-        if (pane) pane.onBeforeRender = () => (M.streetGlass.envMapIntensity = full * (1 - 0.92 * U.uNight.value));
+        // the pale day veil on the glass fades as night comes on, so no day sky shows in it after dark
+        const full = M.streetGlass.opacity;
+        if (pane) pane.onBeforeRender = () => (M.streetGlass.opacity = full * (1 - 0.92 * U.uNight.value));
         put(g, panes, M.glassInner, 'shop glass, inner face');
         if (!mapTown.glassAt) mapTown.glassAt = [...at(0, hd + 0.6), Lv + 1.5]; // just outside the glass, at eye height
       }
@@ -684,6 +728,7 @@ export function buildMapTown(scene, offset, renderer) {
   const FLATS = new Set(['noticeboard', 'board', 'photograph']);
   function furnish(g, room, Lv) {
     const by = new Map();
+    const contacts = [];
     const fdoor = mapDoor.get(room.frame_door);
     const along = Math.abs(bearing(fdoor ? fdoor.facing : 0)[0]) > 0.5; // w runs along the entry wall, d inward (rooms.json frame)
     const col = (c) => by.get(c) || by.set(c, []).get(c);
@@ -707,24 +752,100 @@ export function buildMapTown(scene, offset, renderer) {
       }
       const look = LOOKS[o.kind];
       if (!look) continue;
+      if (o.kind === 'lamp') continue; // dressed by name below, on the counter
       const under = (room.objects || []).find((q) => q !== o && TOPS.has(q.kind) && LOOKS[q.kind] && Math.abs(o.x - q.x) <= rect(q)[0] / 2 + 0.01 && Math.abs(o.y - q.y) <= rect(q)[1] / 2 + 0.01 && rect(q)[0] * rect(q)[1] > sx * sy);
       const z = Lv + (o.kind === 'shelf' ? 1.3 : under ? (under.kind === 'shelf' ? 1.35 : LOOKS[under.kind][0]) : 0);
       const list = by.get(look[1]) || by.set(look[1], []).get(look[1]);
       if (o.kind === 'bin') list.push(cyl(0.26, 0.22, look[0], o.x, o.y, z, 12));
+      else if (look[1] === 'boards') list.push(tbox(sx, sy, look[0], o.x, o.y, z, 1.15));
       else list.push(box(sx, sy, look[0], o.x, o.y, z));
+      if (!under && sx * sy >= 0.12) contacts.push({ x: o.x, y: o.y, sx, sy });
       if (o.kind === 'chair' || o.kind === 'bench') list.push(box(o.kind === 'bench' && sx > sy ? sx : Math.min(sx, 0.08), o.kind === 'bench' && sx > sy ? 0.08 : sy, 0.5, o.x - (o.kind === 'bench' && sx > sy ? 0 : sx / 2 - 0.04), o.y - (o.kind === 'bench' && sx > sy ? sy / 2 - 0.04 : 0), z + look[0]));
-      if (o.kind === 'counter') (by.get('#8f8672') || by.set('#8f8672', []).get('#8f8672')).push(box(sx + 0.06, sy + 0.06, 0.04, o.x, o.y, z + look[0]));
+      if (o.kind === 'counter') {
+        // a worn counter: a pale top with a dark edge, a kick-board and panelled rails, not one smeared board
+        const top = z + look[0];
+        col('#8f8672').push(box(sx + 0.07, sy + 0.07, 0.04, o.x, o.y, top));
+        col('#4a3a2a').push(box(sx + 0.03, sy + 0.03, 0.065, o.x, o.y, top - 0.065));
+        col('#2b2118').push(box(sx + 0.02, sy + 0.02, 0.09, o.x, o.y, Lv));
+        const longY = sy >= sx;
+        const face = (sg) => {
+          const fx = o.x + sg * (sx / 2 + 0.012);
+          const fy = o.y + sg * (sy / 2 + 0.012);
+          const zRail = Lv + 0.09 + (look[0] - 0.19) * 0.55;
+          col('#3f2d1e').push(longY ? box(0.018, sy - 0.06, 0.045, fx, o.y, zRail) : box(sx - 0.06, 0.018, 0.045, o.x, fy, zRail));
+          const n = Math.max(3, Math.round((longY ? sy : sx) / 0.85));
+          for (let i = 1; i < n; i++) {
+            const u = -((longY ? sy : sx) / 2) + ((longY ? sy : sx) * i) / n;
+            col('#3f2d1e').push(longY ? box(0.018, 0.045, look[0] - 0.22, fx, o.y + u, Lv + 0.09) : box(0.045, 0.018, look[0] - 0.22, o.x + u, fy, Lv + 0.09));
+          }
+        };
+        face(1);
+        face(-1);
+      }
       if (/kettle/.test(o.id)) (by.get('#b7bcbc') || by.set('#b7bcbc', []).get('#b7bcbc')).push(cyl(0.08, 0.1, 0.2, o.x, o.y, z + 0.05, 10));
     }
     for (const [c, list] of by) put(g, list, c === 'boards' ? M.boards : c[0] === '#' ? paint(c) : texMat('face ' + c, () => faceTex(c)), 'things ' + c);
+    const under = contacts.map((q) =>
+      new THREE.PlaneGeometry(q.sx + 0.34, q.sy + 0.34)
+        .rotateX(-Math.PI / 2)
+        .translate(q.x, Lv + 0.02, -q.y),
+    );
+    if (under.length) put(g, under, M.contact, 'contact shadows');
+  }
+  // Mickey's front room dressed as a 1990 cab office: skirting, clock, calendar, notices, coats, a bin, the
+  // telephone and the dockets on the counter, and a standard lamp by the desk. Presentation only.
+  function dressOffice(g, room, Lv, t) {
+    const b = bb(room), midx = (b.x0 + b.x1) / 2, midy = (b.y0 + b.y1) / 2;
+    const back = b.x1 - 0.06, s0 = b.y0 + t + 0.02, s1 = b.y1 - t - 0.02;
+    const dark = paint('#3a2c1e');
+    put(g, [
+      box(b.x1 - b.x0 - 2 * t, 0.028, 0.12, midx, s0, Lv),
+      box(b.x1 - b.x0 - 2 * t, 0.028, 0.12, midx, s1, Lv),
+      box(0.028, b.y1 - b.y0 - 2 * t, 0.12, back, midy, Lv),
+    ], dark, 'skirting');
+    // the clock and a calendar on the back wall
+    put(g, [quad(0.42, 0.42, 128.75, s1, Lv + 2.08, 0, -1)], texMat('office clock', clockFaceTex), 'clock');
+    // the fire notice, a calendar and the no-smoking card, where the light catches them
+    put(g, [quad(0.44, 0.56, 126.0, s1, Lv + 1.7, 0, -1)], texMat('fire notice', () => textTex(['FIRE', 'PRECAUTIONS', 'Keep the stair clear'], { w: 192, h: 256, bg: '#e8e2d0', fg: '#22201c', font: 'plain' })), 'notice');
+    put(g, [quad(0.3, 0.4, 126.55, s1, Lv + 1.52, 0, -1)], paint('#e6e0ce'), 'calendar');
+    put(g, [quad(0.3, 0.09, 126.55, s1, Lv + 1.68, 0, -1)], paint('#8a1a1a'), 'calendar head');
+    put(g, [quad(0.4, 0.28, 125.75, s0, Lv + 1.28, 0, 1)], texMat('no smoking', () => textTex(['NO SMOKING', 'in the office'], { w: 192, h: 128, bg: '#e8e2d0', fg: '#8a1a1a', font: 'type' })), 'notice');
+    // coat hooks and two coats by the front door
+    const coats = [];
+    for (const hx of [125.8, 126.25, 126.7]) coats.push(box(0.05, 0.05, 0.05, hx, s0 + 0.02, Lv + 1.84));
+    put(g, coats, paint('#8a7a58'), 'coat hooks');
+    put(g, [box(0.32, 0.13, 1.04, 125.95, s0 + 0.1, Lv + 0.72)], paint('#2f3a33'), 'coat');
+    put(g, [box(0.28, 0.12, 0.9, 126.4, s0 + 0.09, Lv + 0.78)], paint('#4a3426'), 'coat');
+    // a bin by the door
+    put(g, [cyl(0.17, 0.15, 0.58, 126.05, 8.4, Lv, 12)], paint('#5a6158'), 'bin');
+    // on the counter: the handset over the telephone, cigarettes on the ashtray, papers on the spike, pages in the fare book
+    const cz = Lv + 1.17;
+    put(g, [box(0.055, 0.24, 0.045, 127.675, 12.7, cz), box(0.075, 0.07, 0.04, 127.675, 12.58, cz), box(0.075, 0.07, 0.04, 127.675, 12.82, cz)], paint('#bdb6a6'), 'telephone handset');
+    put(g, [box(0.012, 0.1, 0.012, 127.63, 11.72, Lv + 1.1), box(0.012, 0.09, 0.012, 127.71, 11.68, Lv + 1.1)], paint('#e2ddd0'), 'cigarettes');
+    const pile = [];
+    for (let i = 0; i < 3; i++) pile.push(new THREE.PlaneGeometry(0.14, 0.1).rotateX(-Math.PI / 2).rotateY(i * 0.5).translate(127.675, Lv + 1.26 + i * 0.004, -9.1));
+    put(g, pile, paint('#e9e3d2'), 'dockets');
+    put(g, [box(0.34, 0.24, 0.006, 127.675, 10.0, Lv + 1.1)], paint('#efe9da'), 'fare book pages');
+    put(g, [cyl(0.045, 0.05, 0.05, 127.18, 9.55, Lv + 1.05, 12)], paint('#a88a3a'), 'counter bell');
+    // a desk lamp at the counter's far end, its shade turned toward the dockets, with a warm bulb
+    const lx = 127.675, ly = 12.9;
+    put(g, [cyl(0.085, 0.095, 0.025, lx, ly, Lv + 1.09, 12)], paint('#3f4a44'), 'lamp base');
+    put(g, [box(0.025, 0.025, 0.26, lx, ly, Lv + 1.115)], paint('#3f4a44'), 'lamp stem');
+    put(g, [cyl(0.04, 0.125, 0.15, lx, ly - 0.09, Lv + 1.19, 12)], paint('#3f4a44'), 'lamp shade');
+    put(g, [new THREE.SphereGeometry(0.035, 8, 6).translate(lx, Lv + 1.31, -(ly - 0.09))], new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.7, 0.85) }), 'bulb');
   }
   function interior(g, p, Lv, F) {
+    const inn = new THREE.Group();
+    g.add(inn);
     const rooms = ROOMS.rooms.filter((q) => q.plot === p.id && q.floor === 0 && Array.isArray(q.outline));
     if (!rooms.length) return;
+    // Mickey's office reads dim and warm: its own joinery and walls, one stop down from the street's daylight
+    const dim = rooms.some((q) => q.id === 'mickeys_office');
+    const wallM = dim ? M.plasterDim : M.plaster, floorM = dim ? M.linoDim : M.lino;
     const { x0, x1, y0, y1 } = p.bb, t = F.wallT, along = Math.abs(F.n[0]) > 0.5;
     const ceil = Math.max(...rooms.map((q) => q.height_m || 0));
-    put(g, [flat(x0 + t, y0 + t, x1 - t, y1 - t, Lv + 0.012, 1.2)], M.lino, 'floor');
-    put(g, [flat(x0 + t, y0 + t, x1 - t, y1 - t, Lv + ceil, 2)], M.plaster, 'ceiling');
+    put(inn, [flat(x0 + t, y0 + t, x1 - t, y1 - t, Lv + 0.012, 1.2)], floorM, 'floor');
+    put(inn, [flat(x0 + t, y0 + t, x1 - t, y1 - t, Lv + ceil, 2)], wallM, 'ceiling');
     // the linings of the outer walls, the front's round its glass
     const fq = (qw, qh, u, z, v) => {
       const [x, y] = F.at(u, v);
@@ -738,7 +859,7 @@ export function buildMapTown(scene, offset, renderer) {
       const [x, y] = F.at(0, -F.hd + t + 0.005);
       return quad(2 * F.hw - 2 * t, ceil, x, y, Lv + ceil / 2, F.n[0], F.n[1]);
     })();
-    put(g, [side(1), side(-1), back, fq(F.pier - t, ceil, -F.hw + (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(F.pier - t, ceil, F.hw - (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(2 * F.hw - 2 * F.pier, ceil - F.head, 0, (ceil + F.head) / 2, F.hd - t - 0.005)], M.plaster, 'linings');
+    put(inn, [side(1), side(-1), back, fq(F.pier - t, ceil, -F.hw + (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(F.pier - t, ceil, F.hw - (F.pier + t) / 2, ceil / 2, F.hd - t - 0.005), fq(2 * F.hw - 2 * F.pier, ceil - F.head, 0, (ceil + F.head) / 2, F.hd - t - 0.005)], wallM, 'linings');
     // partitions between its rooms, a doorway at each connection; glazed above the rail toward a back room
     const solid = [], rails = [], panes = [], leaves = [];
     const conns = rooms.flatMap((q) => (q.connections || []).map((c) => Object.assign({ from: q }, c)));
@@ -792,14 +913,27 @@ export function buildMapTown(scene, offset, renderer) {
         piece(0, len, doorH, ceil, glazed ? rails : solid, 0.1);
       }
     }
-    put(g, solid, M.plaster, 'partitions');
-    put(g, rails, paint('#4d3a26'), 'screen');
-    put(g, panes, M.glass, 'screen glass');
-    put(g, leaves, paint('#4a3824'), 'inner doors');
-    for (const q of rooms) furnish(g, q, Lv);
+    for (const q of rooms) {
+      const b2 = bb(q);
+      roomBoxes.push({ id: q.id, x0: b2.x0 + root.position.x, x1: b2.x1 + root.position.x, z0: -b2.y1 + root.position.z, z1: -b2.y0 + root.position.z, y0: Lv, y1: Lv + (q.height_m || ceil) });
+    }
+    put(inn, solid, wallM, 'partitions');
+    put(inn, rails, paint('#4d3a26'), 'screen');
+    put(inn, panes, M.glass, 'screen glass');
+    put(inn, leaves, paint('#4a3824'), 'inner doors');
+    for (const q of rooms) furnish(inn, q, Lv);
+    const dressed = rooms.find((q) => q.id === 'mickeys_office');
+    if (dressed) {
+      dressOffice(inn, dressed, Lv, t);
+      // the office's own tubes and lamp, on: a warm ceiling light so the room reads lit from the street and from inside
+      const lamp = new THREE.PointLight(0xffd9a6, 4.2, 10, 1.35);
+      lamp.position.set(127.675, Lv + 2.52, -11.3);
+      g.add(lamp);
+    }
     // the tubes over the room (rooms.json light: fluorescent tubes)
     const fr = bb(front);
-    put(g, [box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.35, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08), box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.75, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08)], M.tube, 'tubes');
+    put(inn, [box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.35, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08), box(along ? 0.12 : 1.4, along ? 1.4 : 0.12, 0.05, fr.x0 + (fr.x1 - fr.x0) * 0.75, (fr.y0 + fr.y1) / 2, Lv + ceil - 0.08)], M.tube, 'tubes');
+    // interiors share the street's ambient; the office is dimmed by its own materials
   }
 
   // ---------- open plots: yards, the landing ----------
@@ -915,6 +1049,21 @@ export function buildMapTown(scene, offset, renderer) {
     rail(b.x0 + 0.1, b.y0 + 0.1, cx - gap, b.y0 + 0.1);
     rail(cx + gap, b.y0 + 0.1, b.x1 - 0.1, b.y0 + 0.1);
     put(g, iron, M.iron, 'landing rails');
+    // the landing's use: rope coiled at the bollards, fish boxes and crates waiting for the cart, a bin by the gate
+    const ropes = [];
+    for (const [rx, ry] of [[b.x0 + 3.1, b.y0 + 1.9], [b.x1 - 3.4, b.y0 + 2.6]]) {
+      ropes.push(xform(new THREE.TorusGeometry(0.34, 0.075, 6, 14), rx, 0.03, -ry, 0, Math.PI / 2));
+      ropes.push(xform(new THREE.TorusGeometry(0.26, 0.065, 6, 14), rx + 0.08, 0.1, -(ry - 0.06), 0, Math.PI / 2));
+    }
+    put(g, ropes, paint('#8a7a58'), 'rope coils');
+    const crates = [];
+    for (let i = 0; i < 3; i++) crates.push(tbox(0.72, 0.62, 0.5, b.x1 - 2.6, b.y0 + 4.2 + i * 0.66, 0, 0.6));
+    crates.push(tbox(0.62, 0.52, 0.44, b.x1 - 2.6, b.y0 + 4.5, 0.5, 0.6));
+    put(g, crates, paint('#6d5a42'), 'crates');
+    const fish = [];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) fish.push(box(0.44, 0.32, 0.2, b.x0 + 2.4 + i * 0.46, b.y0 + 0.95 + j * 0.34, 0.2 * (i + j)));
+    put(g, fish, paint('#a8b0ac'), 'fish boxes');
+    put(g, [cyl(0.2, 0.18, 0.5, b.x0 + 1.2, b.y0 + 0.6, 0, 10)], paint('#4a554c'), 'bin');
     // the gangway down to the boat's berth at the seaward end
     put(g, [shape([[cx - gap, b.y0, 0], [cx + gap, b.y0, 0], [cx + gap, b.y0 - 6, -1.2], [cx - gap, b.y0 - 6, -1.2]], [[0, 0], [1, 0], [1, 3], [0, 3]], [0, 2, 1, 0, 3, 2])], M.planks, 'gangway');
     for (const q of doorsOf.get(p.id) || []) {

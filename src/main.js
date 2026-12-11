@@ -19,11 +19,11 @@ import { soundShown } from './game/feel.js';
 import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
-import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
+import { initRenderer, frame, resize, setQuality, setInside, shadowScene, setRoomBoxes, fx, benchmark, gfx } from './render/effects.js';
 import { lookStep } from './render/look.js';
 import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
-import { buildMapTown } from './render/maptown.js';
+import { buildMapTown, roomBoxes } from './render/maptown.js';
 import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
@@ -423,7 +423,7 @@ async function boot() {
   loaded();
   // A4a: the town on map.json's plots, in the map's own frame (the prototype's town hangs under the scene, moved by
   // OLD). Built once the title is up, so the page reaches its title no later than before (8.11.1).
-  setTimeout(() => buildMapTown(scene, OLD, gfx().renderer), 60);
+  setTimeout(() => { buildMapTown(scene, OLD, gfx().renderer); setRoomBoxes(roomBoxes); shadowScene(); }, 60);
   last = performance.now();
   requestAnimationFrame(loop);
   const hook = installHook({
@@ -1292,7 +1292,7 @@ function loadWeek(json, phase, ownSeed = false) {
     setInside(r);
     ui.roomName = r.name;
     cam.yaw = Math.PI;
-    cam.pitch = 0.62;
+    cam.pitch = 0.46;
     cam.dist = 6.4;
   } else if (roomExists(t.space)) {
     // A4: a room of the map's town; its light and its name are the room's own
@@ -1300,7 +1300,7 @@ function loadWeek(json, phase, ownSeed = false) {
     setInside({ k: c ? c.k : 'office', ox: c ? c.x : t.x, oz: c ? -c.y - OLD.z : -t.z - OLD.z });
     ui.roomName = roomName(t.space);
     cam.yaw = Math.PI;
-    cam.pitch = 0.62;
+    cam.pitch = 0.46;
     cam.dist = 6.4;
   } else {
     t.space = 'street';

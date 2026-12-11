@@ -29,7 +29,8 @@ let renderer,
   water,
   gulls = [],
   blobs,
-  roomLight;
+  roomLight,
+  roomSpot;
 const QUAL = {
   low: { refl: 0, bloom: false, rain: 1200, cap: 1, msaa: 0 },
   medium: { refl: 0.4, bloom: true, rain: 2600, cap: 1.25, msaa: 0 },
@@ -60,6 +61,8 @@ export function initRenderer(cv) {
   if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
   renderer.toneMapping = THREE.NoToneMapping; // 5.12.2 first line: the renderer's own tone mapping off; the grade pass maps
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
   // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
@@ -68,7 +71,9 @@ export function initRenderer(cv) {
   scene.updateMatrixWorld(true);
   camera = new THREE.PerspectiveCamera(56, 1.6, 0.2, 620);
   camera.layers.enable(1);
+  // camera layer 2 not used
   reflCam = new THREE.PerspectiveCamera(56, 1.6, 0.2, 700);
+
   for (const c of [camera, reflCam]) {
     scene.add(c);
     const la = c.lookAt;
@@ -83,12 +88,34 @@ export function initRenderer(cv) {
   scene.add(hemi);
   sun = new THREE.DirectionalLight(0xe4eaee, 1);
   sun.position.set(-60, 90, 40);
+  // the overcast sun still lays a soft shadow over the town: roofs shade the rooms, walls shade the street
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.camera.left = -150;
+  sun.shadow.camera.right = 150;
+  sun.shadow.camera.top = 150;
+  sun.shadow.camera.bottom = -150;
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 500;
+  sun.shadow.bias = -0.0008;
+  sun.shadow.normalBias = 0.06;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
   scene.add(fill);
   roomLight = new THREE.PointLight(0xffd9a0, 0, 30, 1.0);
   scene.add(roomLight);
+  // a warm pool from the ceiling of a room, casting the contact shadows the flat fill never gave
+  roomSpot = new THREE.SpotLight(0xffd39a, 0, 13, 1.06, 0.9, 1.1);
+  roomSpot.castShadow = true;
+  roomSpot.shadow.mapSize.set(1024, 1024);
+  roomSpot.shadow.bias = -0.0006;
+  roomSpot.shadow.normalBias = 0.02;
+  roomSpot.shadow.camera.near = 0.2;
+  roomSpot.shadow.camera.far = 14;
+  roomSpot.visible = false;
+  scene.add(roomSpot);
+  scene.add(roomSpot.target);
   // sky
   sky = new THREE.Mesh(
     new THREE.SphereGeometry(560, 24, 14),
@@ -242,10 +269,10 @@ function mkRain(n) {
     },
     vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
       void main(){ vec3 p = position; float sp = 17.0 + fract(p.x * 7.13) * 7.0; p.y = mod(p.y - uTime * sp, 20.0); p.xz = mod(p.xz - uCam.xz + 22.0, 44.0) - 22.0 + uCam.xz; p.y += uCam.y - 7.0;
-        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.35 + 0.5 * uAmt); vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
+        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.2 + 0.36 * uAmt); vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
         vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
     fragmentShader:
-      'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.05 + 0.2 * uDay) + uSodium * vL * 0.9; gl_FragColor = vec4(c * vA, 1.0); }',
+      'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.52,0.57,0.63) * (0.04 + 0.12 * uDay) + uSodium * vL * 0.8; gl_FragColor = vec4(c * vA, 1.0); }',
   });
   rain = new THREE.LineSegments(g, m);
   rain.frustumCulled = false;
@@ -347,12 +374,34 @@ export function setInside(room) {
   U.uInside.value = room ? 1 : 0;
   setIndoor(!!room); // the eye turns with the space it is in (look.js; 5.12.2 step 2)
   if (room) {
-    roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
-    roomLight.intensity = 34 * LOOK.room_light_times;
-    roomLight.color.set(
-      room.k === 'chapel' ? '#ffe2b0' : room.k === 'fish' || room.k === 'laund' ? '#e8f0ff' : '#ffd9a0',
-    );
-  } else roomLight.intensity = 0;
+    const warm = room.k === 'chapel' ? '#ffe2b0' : room.k === 'fish' || room.k === 'laund' ? '#e8f0ff' : '#ffd9a0';
+    roomLight.position.set(room.ox, 2.3, room.oz + 0.5);
+    roomLight.intensity = 7 * LOOK.room_light_times;
+    roomLight.color.set(warm);
+    roomSpot.position.set(room.ox, 2.82, room.oz);
+    roomSpot.target.position.set(room.ox, 0.35, room.oz + 0.6);
+    roomSpot.target.updateMatrixWorld();
+    roomSpot.color.set(warm);
+    roomSpot.intensity = 26;
+    roomSpot.visible = true;
+  } else {
+    roomLight.intensity = 0;
+    roomSpot.intensity = 0;
+    roomSpot.visible = false;
+  }
+}
+// Cast and catch shadows for everything the renderer is handed. Called once after the towns are built.
+export function shadowScene() {
+  if (!scene) return;
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    const shader = m && (m.isShaderMaterial || m.isRawShaderMaterial);
+    o.castShadow = !shader && !(m && m.isMeshBasicMaterial && m.transparent);
+    o.receiveShadow = !shader;
+  });
+  if (blobs) blobs.castShadow = blobs.receiveShadow = false;
+  if (sky) sky.castShadow = sky.receiveShadow = false;
 }
 const mat4 = new THREE.Matrix4(),
   v3 = new THREE.Vector3(),
@@ -412,6 +461,15 @@ export function setBlobs(list) {
 let acc = 0,
   frames = 0,
   cool = 0;
+let roomBoxes = [];
+// the ground-floor rooms' boxes (scene frame), so the light knows when the camera stands inside one
+export function setRoomBoxes(list) {
+  roomBoxes = Array.isArray(list) ? list : [];
+}
+function roomAtCamera(c) {
+  for (const b of roomBoxes) if (c.x >= b.x0 && c.x <= b.x1 && c.z >= b.z0 && c.z <= b.z1 && c.y >= b.y0 && c.y <= b.y1) return b;
+  return null;
+}
 // cost: what a drawn frame truly cost in seconds, when the caller knows better than dt (the stepped clock, where
 // most frames rest and dt is only the time since the last resting frame).
 export function frame(dt, t, cost) {
@@ -419,7 +477,9 @@ export function frame(dt, t, cost) {
     h = hour(),
     n = s.n,
     w = G.weather,
-    ins = fx.inside;
+    ins = fx.inside,
+    camRoom = roomAtCamera(camera.position),
+    litInside = ins || !!camRoom;
   const dusk = Math.exp(-Math.pow((h - 18.0) / 0.85, 2)) + Math.exp(-Math.pow((h - 7.0) / 0.8, 2)) * 0.8;
   U.uTime.value = t;
   U.uWet.value = w.wet;
@@ -455,7 +515,7 @@ export function frame(dt, t, cost) {
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = ins ? 0.3 : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
+  sun.intensity = litInside ? 0.1 : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
   sun.position.set(
     camera.position.x - Math.cos(sa) * 80,
@@ -466,10 +526,10 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 0.9 : lerp(3.1, 0.62, n);
-  if (ins) {
-    hemi.color.set(0xd8cdb8);
-    hemi.groundColor.set(0x4a4038);
+  hemi.intensity = litInside ? 0.38 : lerp(3.1, 0.62, n);
+  if (litInside) {
+    hemi.color.set(0xcfc2a8);
+    hemi.groundColor.set(0x3a3028);
   }
   fill.intensity = ins ? 0 : n * 5;
   fill.position.copy(camera.position);
