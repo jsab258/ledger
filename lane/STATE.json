@@ -2,7 +2,24 @@
  "id": "J09e",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261211-1919",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 6.4,
+   "dollars": 0.127,
+   "tokens": {
+    "fresh_input": 223174,
+    "cache_read": 14623872,
+    "cache_write": 0,
+    "output": 82692
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": ""
+  }
+ ],
  "minutes": 6.4,
  "dollars": 0.127
 }
