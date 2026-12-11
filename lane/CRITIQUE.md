@@ -1,61 +1,65 @@
-**Critique of the build's frames (both seeds, 1990 and 20261207)**
+**Critique against Saltline: LEDGER street corner**
 
-The two seeds look almost identical. Only the rain streak positions differ, plus a dark block clipped into the left of street-to-shop-20261207-02. So every fault below applies to both unless I say otherwise.
+**1. Light has no source and makes no shadow (every frame, worst in o6-20261207-02, -03 and street-to-shop-20261207-02).**
+The whole scene is lit by one flat grey sky. Saltline has a low sun burning through cloud behind the stacks, with rim light on every edge and dark masses against bright haze. Here the gable ends, the pavements and the road are all about the same value, and no building throws a shadow across the street. The streetlamps have glowing heads but cast no pool on the pavement, and no light spills across the wet road. The shop windows do not glow into the fog either. Give the scene a real hierarchy of light:
+- a pale low sun, or a bright break in the cloud, over the water end of the street, giving rim light on roof edges and chimneys;
+- long soft shadows from the gable across the road;
+- sodium or warm-white pools under each lamp, with a haze cone;
+- Mickey's window spilling warm light onto the slabs and the taxi bay.
 
-**The ten most visible faults, worst first**
+**2. Wet surfaces do not look wet (road and pavement in o6-20261207-02, -03; deck in -01).**
+The tarmac is a matt blue-grey with blotchy darker patches that read as a dirty texture, not water. Saltline's ground has sheen, reflected sky and light streaks. The only wet look is on the pier deck in -06, and even there it is faint dark ovals. The road needs:
+- a glossy specular response with a bright sky reflection toward the fog end;
+- real puddles in the gutters and low spots, reflecting the lamps and shopfronts;
+- darker, shinier slabs than the dry ones;
+- ripple rings and splashes where rain hits.
 
-1. **Nothing looks wet, though it is raining.** This is in o6-02, 03, 06 and street-to-shop-02. The road, the ferry deck, the pavement slabs and the slate roofs are all matte and dry, with no sheen, puddles or reflections. The rain is a few thin, sparse, identical vertical lines that read as stickers. The reference street has glossy tarmac that mirrors the shopfronts, and Saltline has specular streaks and wet highlights. Wet surfaces should be darker and glossier, with a patchy puddle mask in the low spots and gutters. They should reflect lamps, lit windows and the pale sky, using screen-space or planar reflections or a cheap reflection probe. Rain should be denser, with varied length and depth, and should show ripples and splashes on the ground. The ferry deck (o6-01 and 06) is a near-black slab filling a third to a half of the frame, with only faint plank lines. It needs wet planking with a sheen, stains, bolt heads, rope and drain marks.
+**3. Brickwork is a pasted pattern (gable ends and terrace in o6-20261207-02, -03; yard walls in -04).**
+The bricks are a small repeating purple-grey tile. There are no recessed mortar lines catching light, no course-to-course colour variation, and no soot, damp staining, efflorescence or repointing. The big gable in -03 is a blank slab with no drainpipe, no air bricks, no ghost sign and no sagging line. The red gable in -02 is a clean orange-red with no weathering at all. The target sheet shows warm red brick with painted joinery and hanging lamps. Use a normal-mapped brick with depth in the joints, large-scale grime and damp gradients rising from the plinth, stained cills, and a few patched or replaced bricks.
 
-2. **The brick and stone read as fake.** The worst cases are the end wall in o6-03 and o6-04, the gable in o6-02 and the terraces in o6-06. The brick is a coarse, pixel-like tile with random light and dark blocks and no mortar line. It repeats visibly, and the cobbles and slabs are as uniform as a carpet. The red gables in o6-02 and 06 are the most saturated orange in the frame and look newly built. They should be a duller, sooty red-brown with soot above the windows and below the sills, damp staining at the base, and lighter or darker patches. Use a tileable brick material with a normal map, recessed mortar, and per-brick tint variation. Add a low-frequency grime layer, and desaturate everything a stop down. Pavements need cracked, patched and stained slabs, with kerb edges and chipped corners.
+**4. The shopfronts are flat planes (Mickey's and Laverack's in street-to-shop-20261207-02, o6-20261207-03).**
+The fascia is a dark rectangle with white lettering stuck on. There is no stallriser, no pilasters or console brackets, no cornice and no projecting sign. The windows have no gold-leaf lettering, no posters, no blinds, no condensation and no reflections. The glass is see-through with no surface of its own. Laverack's window is a grid of coloured squares and reads as a placeholder. The target sheet has a deep painted fascia with a cornice, a gooseneck lamp and window lettering. Build the fascia as a stepped, moulded timber frame with a cornice shadow line. Put real clutter in the windows, a reflection layer on the glass, and a lit interior behind it.
 
-3. **The office in o6-05 is blocky and brightly lit.** It looks like a primitive mock-up.
-   - The red settee is a plain slab, the shelves are tall boxes, and the black box with four white dots on the counter is unreadable.
-   - The wall is flat olive with no skirting, switches, calendar or clutter.
-   - The counter's wood grain is stretched and regular, and the counter top is a flat beige plane.
-   - The room is lit as brightly as the street outside. The window shows a pale, even view, so the "eye adjusting from street to shop" effect is lost.
-   - It should be dimmer, warm and yellowed, lit by a strip light or bulb with falloff. The window should be a brighter, cooler rectangle that overexposes a little.
-   - Add real props: telephone, radio, ashtray, cups, a wall map, a rack of keys, a clipboard, a patterned lino floor.
-   - Bevel the edges, and add ambient occlusion where furniture meets floor and wall.
+**5. The air and sky are an empty grey wall (o6-20261207-02, o6-20261207-01).**
+The fog is one even grey gradient. The street melts into nothing, the sea is a flat blue-grey plane with no horizon, and the sky is blank. Saltline has layers: cranes and stacks fading at different distances, a bright patch in the cloud, and rain visible as streaks against light. This scene needs:
+- layered fog, thicker low over the water and thinner above;
+- a visible far silhouette (a crane jib, a moored coaster, the harbour wall light, a church tower on the hill) at two or three depths;
+- cloud structure and a brighter band at the horizon;
+- gulls or a buoy on the water;
+- swell and wave texture on the sea instead of a flat plane.
 
-4. **The office after entering (street-to-shop-03) has crushed, blown lighting, and the room does not match o6-05.**
-   - The counter front and the left of the frame are almost black.
-   - The lamp and blotter are a blown white hotspot with bloom, like a spotlight rather than a bulb.
-   - The walls and carpet are flat khaki-brown with sensor-like noise.
-   - The camera sits right behind and above the character's head, so the back of his head and shoulders fill the middle and block the room.
-   - The grey-white cabinet floats as a plain box. The red settee is a slab.
-   - The counter here is dark with orange trim and a different layout from the brighter timber counter in o6-05, so it feels like a different room.
-   - Keep the room dark but readable, with a lifted fill and soft pools of warm light, so that detail shows in the shadows.
-   - Make the transition from street exposure a gradual eye-adjustment ramp, not a jump to murk.
-   - Pull the camera back or higher so the figure does not block the room.
-   - Make the counter and layout match o6-05.
+**6. The pier deck and the figure look like a prototype (o6-20261207-01, -06; same in o6-1990-01, -06).**
+In -01 the deck is a huge empty grey rectangle with a few boxes, a lone bollard and two floating black gate panels with no posts. The pier needs:
+- plank gaps, bolt heads, timber stains, rope coils, a fishing crate stack, nets, oil patches and rain-darkened seams;
+- thick bollards with rope wear, chain, a lifebuoy, and a sodium lamp on a post.
 
-5. **The colour is a uniform cold blue-violet, not a grey October day.** The sky, road, fog, cobbles and deck are all the same navy-lilac. The reference street is neutral grey with warm brick, a white-grey sky and small colour accents. Neutralise the grade towards a grey-green or grey-white, and keep some warmth in brick, sodium lamps and shop interiors. The sky is an empty gradient with no cloud structure, so give it a low overcast with soft tonal variation. In o6-02 the fog swallows the end of Quay Street and the horizon is a smooth band, so thin the haze, or add layered depth with distant cranes, a ship or rooftops, as Saltline does.
+The man in -06 has a smooth rubber coat, a flat blue patch on the hip, hands like mittens, no folds, no wet darkening, and no contact shadow under his feet. The coat should show wet shoulders, creases and a collar, with trouser breaks over the boots. The briefcase should be a modelled object. He needs a soft shadow and a reflection on the deck.
 
-6. **Light is flat: there are no cast shadows and no contact shadows.** Buildings, lamp posts, bollards and the figure show no grounding shadow. In o6-06 only a faint round dark patch sits under the figure. Lamp posts and bollards seem to hover. A grey day still has soft, directional shadows and dark corners under eaves, window reveals, door recesses and kerbs. Add ambient occlusion, soft contact shadows, and darker window reveals. Give the sky a gentle gradient light and the street lamps some warm pools.
+**7. The interior is a set of coloured boxes (o6-20261207-05, street-to-shop-20261207-03).**
+- In -05 the counter is a plank-textured block, the sofa a red cuboid, the cupboards plain slabs and the wall a flat beige. The window frame is thin white bars. There is no lamp, no clutter, no clock, no calendar, no phone and no ashtray.
+- In street-to-shop-03 the grey slab on the right is unreadable, and the dice-like boxes on the counter look like toys.
+- The warm pool on the counter paper is the right idea, but nothing else in the room is lit.
 
-7. **The ferry landing (o6-01) is an empty stage.** A large dark deck with a tiny figure sits in the middle, with thin black rails, a few cubes in the far corners, and a steep, wide-angle top-down view. The stone edge and cobbles in the foreground are blue-grey, perfectly regular and clean. The yellow dashes at the bottom are bright and clean, and brighter than anything else. Reduce the flat expanse by lowering the camera. Add a ferry ramp or gangway, chains, fenders, a ticket hut, puddles, barrels, rope, graffiti, patched tarmac, a faded yellow line, and worn kerb stones. Scale the figure up so the deck's size reads correctly.
+Model a 1990 cab office: a strip light or a desk lamp with a lit cone; a radio, a phone with a curly cord, a rack of keys, a route map pinned to the wall; a tea mug; a wall calendar; a worn lino floor with scuffs; a sofa with rounded cushions and a seam; ceiling stains; and nicotine-yellow walls.
 
-8. **The yard behind Mickey's (o6-04) looks like a diagram.** The walls are cut away like a model, with flat pale coping stones. The two white bay outlines are bright and perfectly clean, like a car park in a modern retail estate. The sheds are plain boxes with a flat roof, and the gate is a flat grid of bars. There is no clutter and no drains. Make the bay lines worn, faded and broken, or replace them with chalked or painted numbers. Add bins, crates, a cab bonnet, a drain, a puddle, moss at the wall base, a drainpipe, and wire or broken glass on the wall. Break up the coping with weathering and give the gate rust and a latch.
+**8. Street furniture is thin and generic (lamps and kerbs in o6-20261207-02, -03).**
+The lamps are pale grey poles with a flat box head, and they float with no base plate. There is no street sign, no bin, no bollard, no drain grate, no manhole cover, no double yellow line and no dropped kerb. The pavement is evenly cut grey slabs with perfect joins and no cracks, weeds, gum, tar patches or wet-darkened edges. Kerbs are a simple edge with no rounded granite lip or gutter channel. The road has no camber, no patched tarmac and no cracking. Add cast bases, fluting and a lamp arm bracket. Add granite kerbs with a rounded lip and a drain channel with a gully grate. Put in manhole covers, uneven slab levels, patched tarmac and painted double yellows.
 
-9. **Lettering, shopfront and street furniture feel modern and fake.**
-   - In o6-03 and street-to-shop-02 the fascias are small, clean, pale sans or thin serif text on flat dark panels. "CAB OFFICE" is illegible.
-   - The shopfronts are bare glass with no reflections, no blinds, no posters, no vents, no gutters and no cables. The glass shows a flat lit interior and no street reflection.
-   - The lamp posts are thin pale poles with a modern bracket head.
-   - The yellow dashed "TAXIS" rectangle on the road is a modern bay marking.
-   - Use bold hand-painted serif or signwriter lettering in cream or gold, with a drop shadow and weathering, with the shop name larger.
-   - The shop glass should carry a faint reflection of the street and sky, with paper notices, a lit sign, a 1990 cab (an Ambassador or Cavalier) at the rank, and a cab company sticker.
-   - Add pipes, gutters, cables, step edges, bin bags, a post box and a bus stop flag.
-   - The street is entirely empty. Add one or two 1990-era vehicles and pedestrians in the distance.
+**9. The back yard looks like a diagram (o6-20261207-04).**
+The white-painted bay outlines are bright and clean, like a CAD overlay. The wall copings are a glaring white strip that does not match a grimy brick wall. The shed is a plain box with a flat lid, and the gate is a block with vertical lines. The yard has:
+- no bins, no pallets, no weeds in the paving joints, no drain, no puddles and no washing line;
+- no shadow in the corners and no staining on the walls.
 
-10. **The character and foreground objects look pasted in.**
-    - In o6-06 and street-to-shop-02 the figure is smooth and plastic, with a saturated mint-green coat and bright blue trousers. Both are cleaner and brighter than anything else in the scene. His outline looks cut out against the road.
-    - He should wear a dull, darker, wet-looking coat, with some fabric texture and darker lower hems.
-    - In street-to-shop-20261207-02 a black shape is clipped into the top-left and left edge. It reads as a mesh bug or a stray object and should be removed or given a form.
-    - In every game frame the caption box sits over the top of the image and cuts across windows and rooflines, for example in o6-03 and o6-04. Check that it does not hide important detail.
+The paving is a tiny brick pattern that does not look like yard setts. Dull the painted lines and break them with wear and grit. Use stone copings with moss and rain streaks. Add a corrugated or felt shed roof with a hasp, a downpipe and a gully, plus clutter and puddles.
 
-**What already works and must be kept**
-- The overall dim, cool, never-brightened exposure with a dark, moody grey sky, no black frames, and a good sense of distance from the fog falloff on the quay road.
-- The street's composition and period architecture: terraced rows with chimney stacks and pots, slate roofs, sash windows with white surrounds, the Mickey's corner shop, the cobbled quay edge with bollards and ladder, and the warm-lit shop windows against the cool street.
-- The readable game UI (the monospaced caption and "E Go into Mickey's" prompts) and the clear shop naming.
+**10. Rain and weather are inconsistent and weak (o6-20261207-02, -03, -04 against -01, -06).**
+The pier frames show thin, sparse streaks. The street frames have almost none, except street-to-shop-02, which has a few. There are no splashes, no dripping eaves, no spray on the deck and no wind movement. The fog thickness changes from frame to frame without reason. Pick one weather state and apply it everywhere: dense rain streaks lit by the lamps, splash rings on the road, water running from gutters and downpipes, and drips from sills and shop awnings.
+
+**What has improved or works (keep it):**
+- The 20261207 builds added rain on the street-to-shop frames, a corner lamp bracket, and a glass phone kiosk and Rites sign on the terrace. These make the street feel more lived-in.
+- The cool fog palette with warm accents (taxi bay yellow, the lit office window, the desk pool) is coherent and gives depth. Keep the receding terrace with chimney pots against the haze.
+- The lit shop interior seen through the window, the pavement-level taxi bay marking and the readable shop names ground the place in 1990.
+
+**Distance from Saltline: 3 out of 10.** The composition and fog depth are sound, but every surface is flat and uniformly lit, with no light source, no reflections, no grime and no modelled detail, so it still reads as a blockout beside Saltline's low sun, wet sheen and heavy material detail.
 
 (Critique by claude-sonnet-5-5 through the Claude API.)
