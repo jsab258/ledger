@@ -62,6 +62,7 @@ const id = createHash('sha256').update(text).digest('hex').slice(0, 12);
 fs.writeFileSync(outfile, text.split(TOKEN).join(id));
 fs.copyFileSync(path.join(HERE, 'src', 'index.html'), path.join(out, 'index.html'));
 // 5.12.9 item 12: the world's faces travel in the game's own folder with their OFL texts (data/letters-and-print.json)
+const owed = [];
 try {
   const lp = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'letters-and-print.json'), 'utf8'));
   for (const f of lp.world_faces || []) {
@@ -78,7 +79,6 @@ try {
 } catch (e) {
   owed.push('the lettering faces could not be read: ' + String(e && e.message).slice(0, 120));
 }
-const owed = [];
 const ART = /^(people(_lo)?\.jpg|people\.txt|tx_(road|plaza|wood|plaster|stone)_[dn]\.jpg)$/;
 if (fs.existsSync(art)) {
   for (const f of fs.readdirSync(art)) if (ART.test(f)) fs.copyFileSync(path.join(art, f), path.join(out, f));

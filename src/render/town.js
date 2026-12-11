@@ -61,7 +61,10 @@ function materials() {
     new THREE.MeshStandardMaterial({ map: plainTex('planks'), roughness: 0.8, vertexColors: true }),
     { ground: true },
   );
-  for (const k of ['soot', 'red', 'yellow', 'stone']) M[k] = mat({ map: brickTex(k) });
+  for (const k of ['soot', 'red', 'yellow', 'stone']) {
+    const b = brickTex(k);
+    M[k] = mat({ map: b.map, normalMap: b.normalMap });
+  }
   M.slate = mat({ map: slateTex() });
   M.iron = mat({ map: plainTex('iron') });
   M.flat = mat({});

@@ -7,6 +7,7 @@
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, mergeGeometries, font } from './core.js';
+import { grimed, macroFor } from './grime.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -284,19 +285,29 @@ export function buildMapTown(scene, offset, renderer) {
   if (offset) root.position.set(-offset.x, 0, -offset.z);
   scene.add(root);
   mapTown.root = root;
-  const L = (o) => new THREE.MeshLambertMaterial(o);
-  const ground = (t) => L({ map: t, side: THREE.DoubleSide });
+  const L = (o) => grimed(new THREE.MeshLambertMaterial(o));
+  const ground = (t, name) =>
+    t && t.map
+      ? grimed(
+          new THREE.MeshLambertMaterial({ map: t.map, normalMap: t.normalMap, normalScale: new THREE.Vector2(0.75, 0.75), side: THREE.DoubleSide }),
+          macroFor(name),
+        )
+      : grimed(new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide }), macroFor(name));
+  const brickL = (kind) => {
+    const t = brickTex(kind);
+    return grimed(new THREE.MeshLambertMaterial({ map: t.map, normalMap: t.normalMap, normalScale: new THREE.Vector2(0.9, 0.9) }), macroFor('brick'));
+  };
   const paints = new Map();
   const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));
   const texed = new Map();
   const texMat = (key, make, o = {}) => texed.get(key) || (texed.set(key, L(Object.assign({ map: make() }, o))), texed.get(key));
   const M = {
-    brick: { soot: L({ map: brickTex('soot') }), red: L({ map: brickTex('red') }), yellow: L({ map: brickTex('yellow') }) },
-    stone: L({ map: brickTex('stone') }),
+    brick: { soot: brickL('soot'), red: brickL('red'), yellow: brickL('yellow') },
+    stone: brickL('stone'),
     slate: L({ map: slateTex(), side: THREE.DoubleSide }),
-    asphalt: ground(groundTex('asphalt').map),
-    flags: ground(groundTex('flags').map),
-    setts: ground(groundTex('setts').map),
+    asphalt: ground(groundTex('asphalt'), 'asphalt'),
+    flags: ground(groundTex('flags'), 'flags'),
+    setts: ground(groundTex('setts'), 'setts'),
     planks: ground(plainTex('planks')),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),

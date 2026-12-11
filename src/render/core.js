@@ -233,7 +233,13 @@ export function brickTex(kind) {
   }
   x.fillStyle = P[0];
   x.fillRect(0, 0, S, S);
-  const rows = 32,
+  // 5.12.5: the brick is laid at a real course height and carries a relief normal, so the joints
+  // sit back and the faces catch light. The wall tile covers 2.4 m, so 28 courses is 86 mm a course.
+  const h = canvas(S, S),
+    hx = h.getContext('2d');
+  hx.fillStyle = '#606060';
+  hx.fillRect(0, 0, S, S);
+  const rows = 28,
     bw = S / 10,
     bh = S / rows;
   for (let r = 0; r < rows; r++)
@@ -241,20 +247,29 @@ export function brickTex(kind) {
       const bx = i * bw + (r % 2 ? bw / 2 : 0);
       x.fillStyle = jit(P[1][Math.floor(rr() * P[1].length)], 0.3);
       x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
+      const hv = 168 + Math.floor(rr() * 34);
+      hx.fillStyle = `rgb(${hv},${hv},${hv})`;
+      hx.fillRect(bx + 1.6, r * bh + 1.6, bw - 3.2, bh - 3.2);
       if (rr() < 0.12) {
         x.fillStyle = 'rgba(0,0,0,0.3)';
         x.fillRect(bx + 1.2, r * bh + 1.2, bw - 2.4, bh - 2.4);
+        hx.fillStyle = `rgb(${hv - 26},${hv - 26},${hv - 26})`;
+        hx.fillRect(bx + 1.6, r * bh + 1.6, bw - 3.2, bh - 3.2);
       }
     }
   speckle(x, S, 9000, 0.22);
+  // 5.12.5 item 4: the 26 vertical run marks are gone; the darkening comes from the world-space
+  // grime in grime.js, which does not repeat with the tile. The draws stay seeded so later
+  // textures keep their sequence.
   for (let i = 0; i < 26; i++) {
-    const g = x.createLinearGradient(0, 0, 0, S);
-    g.addColorStop(0, 'rgba(8,7,6,0.3)');
-    g.addColorStop(1, 'rgba(8,7,6,0)');
-    x.fillStyle = g;
-    x.fillRect(rr() * S, 0, 5 + rr() * 30, S * (0.3 + rr() * 0.7));
+    const rx = rr() * S,
+      rw = 5 + rr() * 30,
+      rh = S * (0.3 + rr() * 0.7);
+    void rx;
+    void rw;
+    void rh;
   }
-  return tex(c);
+  return { map: tex(c), normalMap: normalFrom(h, 1.2) };
 }
 export function slateTex() {
   const S = 256,
@@ -284,11 +299,24 @@ export function groundTex(kind) {
     x.fillRect(0, 0, S, S);
     speckle(x, S, 26000, 0.35, '90,90,95');
     speckle(x, S, 16000, 0.4);
+    // 5.12.5 item 4: the nine ellipses are gone; a stain drawn into a repeating tile comes back
+    // every tile. The asphalt's variation is the world-space grime in grime.js instead.
+    // The draws stay seeded so later textures keep their sequence.
     for (let i = 0; i < 9; i++) {
-      x.fillStyle = `rgba(${rr() < 0.5 ? '10,10,12' : '60,60,64'},${0.12 + rr() * 0.14})`;
-      x.beginPath();
-      x.ellipse(rr() * S, rr() * S, 30 + rr() * 90, 20 + rr() * 50, rr() * 3, 0, 7);
-      x.fill();
+      const ex = rr() * S,
+        ey = rr() * S,
+        erx = 30 + rr() * 90,
+        ery = 20 + rr() * 50,
+        ero = rr() * 3,
+        eon = rr(),
+        eal = rr();
+      void ex;
+      void ey;
+      void erx;
+      void ery;
+      void ero;
+      void eon;
+      void eal;
     }
     for (let i = 0; i < 9000; i++) {
       const v = 100 + rr() * 60;
