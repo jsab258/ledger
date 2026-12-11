@@ -1,6 +1,8 @@
 # J09e summary
 
-Judged against the design of 11 December 2026: canon, the eight laws (FOUNDATION), BLUEPRINT-12 G01 to G32, and the parts and follow-up lines the rows cite. The gun rows also read 1.3.10, CS-31 to CS-46, RT-10, RT2-14 and GUN-CLOSE-1.
+Judged against the design of 11 December 2026: canon, the eight laws (FOUNDATION), BLUEPRINT-12 G01 to G32, and the parts and follow-up lines the rows cite. The gun rows also read 1.3.10, CS-31 to CS-46, RT-10, RT2-14 and GUN-CLOSE-1. The combat rows also read 1.3.1 to 1.3.12, CS-08, CS-13 to CS-30, RT-09 to RT2-14, COMBAT-SYSTEM.md and GUNFIGHT-RULES-2026-12.md.
+
+The old verdict column in OLD-COMBAT-QUESTIONS.csv (WEAK, WELL, UNANSWERED) is from an older design and was not used; every row was judged fresh against the design as it stands.
 
 ## Rows done
 
@@ -9,21 +11,22 @@ Judged against the design of 11 December 2026: canon, the eight laws (FOUNDATION
 | GAP-QUESTIONS.csv | 300 |
 | GUN-QUESTIONS-BLIND.csv | 40 |
 | GUN-QUESTIONS-BLIND-2.csv | 40 |
-| all | 380 |
+| OLD-COMBAT-QUESTIONS.csv | 126 |
+| all | 506 |
 
 ## Counts by verdict
 
 | Verdict | Rows |
 |---|---|
-| general | 320 |
+| general | 444 |
 | special | 0 |
-| partly | 45 |
+| partly | 46 |
 | none | 0 |
-| out of scope | 15 |
+| out of scope | 16 |
 | unclear | 0 |
-| all | 380 |
+| all | 506 |
 
-Not yet judged: OLD-COMBAT-QUESTIONS.csv (126 rows).
+The combat set is almost entirely general: 124 of its 126 rows are answered by a law or a general rule. One row is partly answered (Q014) and one is out of scope (Q199).
 
 ## Missing general mechanisms, largest first
 
@@ -60,6 +63,7 @@ Not yet judged: OLD-COMBAT-QUESTIONS.csv (126 rows).
 31. **A lit firework as a weapon or fire source** answers 1 question: GS260. A firework falls between the thrown-thing and ignition rules with no kind of its own.
 32. **Marking the paper map** answers 1 question: GS278. The map shows what Frank holds but cannot be annotated by the player.
 33. **Tracing or overhearing a call** answers 1 question: GS281. Phone boxes, the office phone and numbers exist, but no rule covers tracing or overhearing.
+34. **The charge for a death by a fall or a blow: manslaughter against murder** answers 1 question: Q014. CS-19 lists both charges for a death but no rule chooses between them, so an accidental-looking killing has no stated charge.
 
 ## Out of scope, and the line that rules each out
 
@@ -78,4 +82,4 @@ Not yet judged: OLD-COMBAT-QUESTIONS.csv (126 rows).
 13. G49: RULINGS 25 to 30 Nov: no town-wide events but canon's.
 14. G50: decision 56: a legal shotgun would be a third gun.
 15. G53: RT2-14 and decision 56: no replicas, starting pistols or air pistols.
-
+16. Q199: CS-28 and RULINGS-TO-REVISIT: no animal is ever harmed by any verb.
