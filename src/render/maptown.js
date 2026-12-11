@@ -110,7 +110,8 @@ function put(parent, geos, material, name, foot) {
 }
 
 // ---------- drawn textures ----------
-function sashTex() {
+function sashTex(variant) {
+  const lit = variant === 'lit', curt = variant === 'curtain';
   const c = canvas(256, 416), x = c.getContext('2d');
   x.fillStyle = '#ddd7c7'; // white frames (4.1.1, R6), with the shadow of a deep reveal inside
   x.fillRect(0, 0, 256, 416);
@@ -120,15 +121,39 @@ function sashTex() {
       for (let j = 0; j < 3; j++) {
         const px = 18 + k * 112, py = 18 + s * 196 + j * 58, pw = 100, ph = 48;
         const g = x.createLinearGradient(0, py, 0, py + ph);
-        g.addColorStop(0, '#78888f');
-        g.addColorStop(0.35, '#2a363e');
-        g.addColorStop(1, '#141b20');
+        if (lit) {
+          g.addColorStop(0, '#e8c078');
+          g.addColorStop(0.4, '#a06a2a');
+          g.addColorStop(1, '#4a2e12');
+        } else {
+          g.addColorStop(0, '#78888f');
+          g.addColorStop(0.35, '#2a363e');
+          g.addColorStop(1, '#141b20');
+        }
         x.fillStyle = g;
         x.fillRect(px, py, pw, ph);
         // a pale sky reflection across the top pane of each sash and a little grime in the corners
-        if (j === 0) {
+        if (j === 0 && !lit && !curt) {
           x.fillStyle = 'rgba(200,214,220,0.22)';
           x.fillRect(px, py, pw, ph * 0.5);
+        }
+        if (curt) {
+          // a close-drawn curtain behind the glass: pale folds, so each window differs from its neighbours
+          x.fillStyle = 'rgba(190,180,158,0.82)';
+          x.fillRect(px + 2, py + 2, pw - 4, ph - 4);
+          x.fillStyle = 'rgba(118,106,88,0.35)';
+          for (let q = 0; q < 4; q++) x.fillRect(px + 8 + q * 22, py + 2, 4, ph - 4);
+          x.fillStyle = 'rgba(28,30,28,0.3)';
+          x.fillRect(px + 2, py + ph - 5, pw - 4, 4);
+        } else if (lit) {
+          // a lampshade and the pale back of a room behind the lit glass
+          x.fillStyle = 'rgba(64,40,16,0.45)';
+          x.beginPath();
+          x.arc(px + pw / 2, py + ph * 0.55, 12, 0, 7);
+          x.fill();
+          x.fillRect(px + pw / 2 - 3, py + ph * 0.62, 6, ph * 0.32);
+          x.fillStyle = 'rgba(255,232,170,0.35)';
+          x.fillRect(px + 4, py + 2, pw - 8, 8);
         }
         x.fillStyle = 'rgba(12,14,14,0.28)';
         x.fillRect(px, py + ph - 3, pw, 3);
@@ -342,18 +367,55 @@ function faceTex(kind) {
       for (let l = 0; l < Math.floor(ph / 9) - 1; l++) x.fillRect(px + 5, py + 7 + l * 9, pw - 10 - ((l * 7) % 15), 2);
     }
   } else if (kind === 'radio') {
-    x.fillStyle = '#2b2e2c';
+    // a 1990 desk radio: dark wood case, a cloth speaker panel, a lit tuning scale and two knobs
+    x.fillStyle = '#241f1a';
     x.fillRect(0, 0, 256, 128);
-    x.fillStyle = '#15171a';
-    for (let i = 0; i < 9; i++) x.fillRect(16, 18 + i * 10, 96, 5);
+    x.fillStyle = '#3a3028';
+    x.fillRect(0, 0, 256, 10);
+    x.fillRect(0, 118, 256, 10);
+    x.fillStyle = '#4a3c2e';
+    x.fillRect(6, 14, 120, 100);
+    x.fillStyle = '#2a2119';
+    x.fillRect(10, 18, 112, 92);
+    // speaker cloth: fine woven grid behind a brass surround
+    x.fillStyle = '#5a4a36';
+    x.fillRect(14, 22, 104, 84);
+    x.fillStyle = 'rgba(28,22,16,0.55)';
+    for (let i = 0; i < 22; i++) x.fillRect(14, 24 + i * 4, 104, 1.5);
+    for (let i = 0; i < 26; i++) x.fillRect(16 + i * 4, 22, 1.5, 84);
+    x.strokeStyle = '#b8943a';
+    x.lineWidth = 2;
+    x.strokeRect(13, 21, 106, 86);
+    // tuning scale, warm lamp behind it, with a red needle and a few period marks
+    x.fillStyle = '#d9c88a';
+    x.fillRect(136, 22, 104, 26);
+    x.fillStyle = '#7a5a1a';
+    for (let i = 0; i < 11; i++) x.fillRect(140 + i * 9.2, 24, 1.5, i % 5 === 0 ? 12 : 6);
+    x.fillStyle = '#8a1a12';
+    x.fillRect(184, 21, 2.5, 28);
     x.fillStyle = '#c9c4ac';
-    for (const [dx, dy] of [[150, 40], [200, 40], [150, 92], [200, 92]]) {
+    x.font = '9px Georgia, serif';
+    x.fillText('LIGHT', 140, 46);
+    x.fillText('HOME', 204, 46);
+    // two knobs and a switch
+    for (const dx of [152, 190]) {
+      x.fillStyle = '#1a1714';
       x.beginPath();
-      x.arc(dx, dy, 15, 0, 7);
+      x.arc(dx, 74, 13, 0, 7);
       x.fill();
+      x.fillStyle = '#8a7a58';
+      x.beginPath();
+      x.arc(dx, 74, 8, 0, 7);
+      x.fill();
+      x.fillStyle = '#1a1714';
+      x.fillRect(dx - 1, 66, 2, 8);
     }
-    x.fillStyle = '#7a2a24';
-    x.fillRect(228, 14, 14, 8);
+    x.fillStyle = '#b8943a';
+    x.fillRect(224, 56, 12, 6);
+    x.fillRect(224, 82, 12, 6);
+    x.fillStyle = '#d9d0b4';
+    x.font = 'italic 12px Georgia, serif';
+    x.fillText('Regent', 142, 110);
   } else {
     x.fillStyle = '#d6d0bc';
     x.fillRect(0, 0, 256, 128);
@@ -408,6 +470,8 @@ export function buildMapTown(scene, offset, renderer) {
     plasterDim: L({ color: '#6b6250', side: THREE.DoubleSide }),
     linoDim: L({ map: plainTex('lino'), side: THREE.DoubleSide, color: '#5b5749' }),
     sash: L({ map: sashTex() }),
+    sashLit: L({ map: sashTex('lit') }),
+    sashCurtain: L({ map: sashTex('curtain') }),
     glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
     // plate glass seen from the street: a faint tint over the room behind it, so the shop reads warm and dim, not a pale box
     streetGlass: new THREE.MeshLambertMaterial({ color: '#9a917e', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }),
@@ -687,7 +751,7 @@ export function buildMapTown(scene, offset, renderer) {
     const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
     const brickGable = lit(new THREE.MeshLambertMaterial({ map: brick.map, normalMap: brick.normalMap || null, side: THREE.DoubleSide, vertexColors: true }), { macro: 0.24 });
     const inside = interiors.has(p.id);
-    const stone = [], sashes = [], trims = [], pots = [];
+    const stone = [], sashes = [], sashesLit = [], sashesCurtain = [], trims = [], pots = [];
     // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
     const shell = [];
     const pier = K('shopfront.pier_m'), riser = K('shopfront.riser_m'), head = K('shopfront.head_m'), wallT = 0.25;
@@ -711,15 +775,15 @@ export function buildMapTown(scene, offset, renderer) {
     put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [[0, 0], [1.6, 1], [3.2, 0], [0, 0], [3.2, 0], [1.6, 1]], [0, 2, 1, 3, 5, 4])], brickGable, 'gables', Lv);
     // the ridge is a run of ridge tiles, and each eaves has a painted fascia and soffit under its gutter
     put(g, [
-      bx(w + 0.1, 0.22, 0.11, 0, 0, top + rise - 0.04),
-      bx(0.3, 0.26, 0.14, -hw, 0, top + rise - 0.02),
-      bx(0.3, 0.26, 0.14, hw, 0, top + rise - 0.02),
+      bx(w + 0.1, 0.22, 0.11, 0, 0, H + rise - 0.04),
+      bx(0.3, 0.26, 0.14, -hw, 0, H + rise - 0.02),
+      bx(0.3, 0.26, 0.14, hw, 0, H + rise - 0.02),
     ], paint('#2d3035'), 'ridge', Lv);
     put(g, [
-      bx(w + 0.04, 0.12, 0.2, 0, hd + o + 0.02, top - 0.21),
-      bx(w + 0.04, 0.12, 0.2, 0, -(hd + o + 0.02), top - 0.21),
-      bx(w, 0.22, 0.045, 0, hd + o - 0.1, top - 0.24),
-      bx(w, 0.22, 0.045, 0, -(hd + o - 0.1), top - 0.24),
+      bx(w + 0.04, 0.12, 0.2, 0, hd + o + 0.02, H - 0.21),
+      bx(w + 0.04, 0.12, 0.2, 0, -(hd + o + 0.02), H - 0.21),
+      bx(w, 0.22, 0.045, 0, hd + o - 0.1, H - 0.24),
+      bx(w, 0.22, 0.045, 0, -(hd + o - 0.1), H - 0.24),
     ], M.trim, 'eaves fascia', Lv);
     if (kind !== 'plain' || st > 1) {
       const cu = hw - 0.4;
@@ -728,7 +792,7 @@ export function buildMapTown(scene, offset, renderer) {
         return tbox(along ? 0.98 : 0.58, along ? 0.58 : 0.98, 1.62, x, y, top + rise - 0.52);
       })()], brick, 'stack', top + rise);
       put(g, [
-        bx(1.0, 0.64, 0.07, cu, 0, top + rise + 1.06),
+        bx(1.0, 0.64, 0.07, cu, 0, H + rise + 1.06),
       ], paint('#4a443c'), 'stack cap', top + rise);
       for (const k of [-0.24, 0.24]) {
         const [x, y] = at(cu, k);
@@ -740,7 +804,12 @@ export function buildMapTown(scene, offset, renderer) {
     // sill, so the glass sits in a shadowed reveal instead of on a flat face.
     const win = (u, z, face) => {
       const ww = sash[0], hh = sash[1], f = face;
-      sashes.push(fq(ww, hh, u, z + hh / 2, 0.02, f));
+      // one window in six is lit and one in four curtained, chosen by place and not per seed, so a terrace is not
+      // a row of identical panes; a lit room is the one warm thing in a grey street
+      const r = hash('sash', p.id + ':' + f + ':' + u.toFixed(2));
+      if (r < 0.155) sashesLit.push(fq(ww, hh, u, z + hh / 2, 0.02, f));
+      else if (r < 0.4) sashesCurtain.push(fq(ww, hh, u, z + hh / 2, 0.02, f));
+      else sashes.push(fq(ww, hh, u, z + hh / 2, 0.02, f));
       stone.push(
         bx(0.17, 0.19, hh + 0.26, u - (ww / 2 + 0.085), f * (hd + 0.095), z - 0.03),
         bx(0.17, 0.19, hh + 0.26, u + (ww / 2 + 0.085), f * (hd + 0.095), z - 0.03),
@@ -856,6 +925,8 @@ export function buildMapTown(scene, offset, renderer) {
     }
     put(g, gut, M.iron, 'gutters and pipes', Lv);
     put(g, sashes, M.sash, 'windows');
+    put(g, sashesLit, M.sashLit, 'lit windows');
+    put(g, sashesCurtain, M.sashCurtain, 'curtained windows');
     put(g, stone, M.trim, 'sills and lintels', Lv);
     put(g, pots, paint('#8a5340'), 'chimney pots', Lv);
     put(g, trims, kind === 'shop' ? paint('#d8d2c0') : paint('#8a5a3c'), 'trim');
@@ -871,8 +942,8 @@ export function buildMapTown(scene, offset, renderer) {
 
   // ---------- a room the story goes into (4.3.1; INV-24), from data/rooms.json ----------
   const LOOKS = {
-    counter: [1.05, 'boards'], bench: [0.45, '#6a2f27'], desk: [0.75, 'boards'], table: [0.72, 'boards'], cabinet: [1.32, '#6f7673'], cupboard: [0.9, 'boards'], furniture: [0.6, '#b3ab97'], chair: [0.46, '#3a3a36'],
-    safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], radio: [0.24, 'radio'], lamp: [0.45, '#3f4a44'],
+    counter: [1.05, 'boards'], bench: [0.45, '#5c2a24'], desk: [0.75, 'boards'], table: [0.72, 'boards'], cabinet: [1.32, '#55614f'], cupboard: [0.9, 'boards'], furniture: [0.6, '#b3ab97'], chair: [0.46, '#3a3a36'],
+    safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], radio: [0.24, '#26221d'], lamp: [0.45, '#3f4a44'],
     tin: [0.12, '#4a5a48'], shed: [2.0, '#4a3b28'], bin: [0.75, '#7f8684'], stand: [1.7, '#3b2a1c'], mat: [0.02, '#5a4a36'],
   };
   const TOPS = new Set(['counter', 'desk', 'table', 'shelf', 'cabinet', 'furniture']);
@@ -917,11 +988,54 @@ export function buildMapTown(scene, offset, renderer) {
       const under = (room.objects || []).find((q) => q !== o && TOPS.has(q.kind) && LOOKS[q.kind] && Math.abs(o.x - q.x) <= rect(q)[0] / 2 + 0.01 && Math.abs(o.y - q.y) <= rect(q)[1] / 2 + 0.01 && rect(q)[0] * rect(q)[1] > sx * sy);
       const z = Lv + (o.kind === 'shelf' ? 1.3 : under ? (under.kind === 'shelf' ? 1.35 : LOOKS[under.kind][0]) : 0);
       const list = by.get(look[1]) || by.set(look[1], []).get(look[1]);
+      const radioFaces = [];
       if (o.kind === 'bin') list.push(cyl(0.26, 0.22, look[0], o.x, o.y, z, 12));
       else if (look[1] === 'boards') list.push(tbox(sx, sy, look[0], o.x, o.y, z, 1.15));
       else list.push(box(sx, sy, look[0], o.x, o.y, z));
       if (!under && sx * sy >= 0.12) contacts.push({ x: o.x, y: o.y, sx, sy });
-      if (o.kind === 'chair' || o.kind === 'bench') list.push(box(o.kind === 'bench' && sx > sy ? sx : Math.min(sx, 0.08), o.kind === 'bench' && sx > sy ? 0.08 : sy, 0.5, o.x - (o.kind === 'bench' && sx > sy ? 0 : sx / 2 - 0.04), o.y - (o.kind === 'bench' && sx > sy ? sy / 2 - 0.04 : 0), z + look[0]));
+      if (o.kind === 'chair') list.push(box(Math.min(sx, 0.08), sy, 0.5, o.x - (sx / 2 - 0.04), o.y, z + look[0]));
+      if (o.kind === 'bench') {
+        // a 1990 public vinyl bench: three seat cushions and three back cushions with seams, a chrome grab rail,
+        // dark end frames and a worn vinyl sheen, not one red cube
+        const longX = sx >= sy, lenB = longX ? sx : sy, dep = longX ? sy : sx;
+        const seat = z + look[0], back = -1;
+        const v = by.get('#5c2a24') || by.set('#5c2a24', []).get('#5c2a24');
+        const dk = by.get('#2b2119') || by.set('#2b2119', []).get('#2b2119');
+        const cn = by.get('#9aa0a0') || by.set('#9aa0a0', []).get('#9aa0a0');
+        for (let i = 0; i < 3; i++) {
+          const t = -lenB / 2 + (lenB * (i + 0.5)) / 3;
+          v.push(longX ? box(lenB / 3 - 0.014, dep - 0.08, 0.1, o.x + t, o.y, seat + 0.01) : box(dep - 0.08, lenB / 3 - 0.014, 0.1, o.x, o.y + t, seat + 0.01));
+          v.push(longX ? box(lenB / 3 - 0.014, 0.09, 0.36, o.x + t, o.y + back * (dep / 2 - 0.1), seat + 0.14) : box(0.09, lenB / 3 - 0.014, 0.36, o.x + back * (dep / 2 - 0.1), o.y + t, seat + 0.14));
+        }
+        cn.push(longX ? box(lenB - 0.08, 0.035, 0.035, o.x, o.y + back * (dep / 2 - 0.03), seat + 0.52) : box(0.035, 0.035, lenB - 0.08, o.x + back * (dep / 2 - 0.03), o.y, seat + 0.52));
+        // the back panel the cushions lean on, so they read as upholstery and not as floating blocks
+        v.push(longX ? box(lenB, 0.07, 0.62, o.x, o.y + back * (dep / 2 - 0.02), seat - 0.06) : box(0.07, lenB, 0.62, o.x + back * (dep / 2 - 0.02), o.y, seat - 0.06));
+        for (const s of [-1, 1])
+          dk.push(longX ? box(0.045, dep - 0.04, 0.42, o.x + s * (lenB / 2 - 0.03), o.y, seat - 0.34) : box(dep - 0.04, 0.045, 0.42, o.x, o.y + s * (lenB / 2 - 0.03), seat - 0.34));
+        v.push(longX ? box(lenB - 0.06, 0.02, 0.02, o.x, o.y - back * (dep / 2 - 0.05), seat + 0.11) : box(0.02, 0.02, lenB - 0.06, o.x - back * (dep / 2 - 0.05), o.y, seat + 0.11));
+      }
+      if (o.kind === 'cabinet') {
+        // a filing stack: four drawer faces with pulls and label slots on the side toward the room, not a wardrobe block
+        const fx = o.x - sx / 2 - 0.006;
+        const dv = by.get('#3a463c') || by.set('#3a463c', []).get('#3a463c');
+        const hd = by.get('#a9ada6') || by.set('#a9ada6', []).get('#a9ada6');
+        for (let i = 0; i < 4; i++) {
+          const zz = z + 0.06 + i * 0.31;
+          dv.push(box(0.012, sy - 0.08, 0.27, fx, o.y, zz));
+          hd.push(box(0.03, 0.13, 0.024, fx - 0.014, o.y, zz + 0.13));
+          hd.push(box(0.012, 0.1, 0.045, fx - 0.008, o.y + sy / 2 - 0.16, zz + 0.2));
+        }
+      }
+      if (o.kind === 'radio') {
+        // the case carries the drawn dial and speaker; a wire climbs from the back and a knob stands at each end
+        const faceW = Math.min(sx, sy), faceH = look[0] * 0.95;
+        radioFaces.push(quad(faceW, faceH, o.x - sx / 2 - 0.004, o.y, z + look[0] / 2, -1, 0));
+        radioFaces.push(quad(faceW, faceH, o.x + sx / 2 + 0.004, o.y, z + look[0] / 2, 1, 0));
+        const kn = by.get('#1a1714') || by.set('#1a1714', []).get('#1a1714');
+        kn.push(box(0.03, 0.03, 0.03, o.x + sx / 2 + 0.012, o.y - sy / 2 + 0.05, z + 0.1));
+        const ae = by.get('#8a8a80') || by.set('#8a8a80', []).get('#8a8a80');
+        ae.push(box(0.006, 0.006, 0.5, o.x - sx / 2 + 0.05, o.y + sy / 2 - 0.03, z + look[0]));
+      }
       if (o.kind === 'counter') {
         // a worn counter: a pale top with a dark edge, a kick-board and panelled rails, not one smeared board
         const top = z + look[0];
@@ -942,8 +1056,16 @@ export function buildMapTown(scene, offset, renderer) {
         };
         face(1);
         face(-1);
+        // a till at one end, its keys and a paper roll, so the counter has a working end
+        const [tx, ty] = longY ? [o.x, o.y - sy / 2 + 0.42] : [o.x - sx / 2 + 0.42, o.y];
+        col('#3a3d3a').push(box(0.3, 0.26, 0.15, tx, ty, top + 0.05));
+        col('#a9ada6').push(box(0.28, 0.24, 0.03, tx, ty, top + 0.21));
+        for (let r = 0; r < 3; r++)
+          for (let c2 = 0; c2 < 4; c2++)
+            col('#d9d4c0').push(box(0.035, 0.03, 0.012, tx - 0.09 + c2 * 0.06, ty - 0.06 + r * 0.05, top + 0.215));
       }
       if (/kettle/.test(o.id)) (by.get('#b7bcbc') || by.set('#b7bcbc', []).get('#b7bcbc')).push(cyl(0.08, 0.1, 0.2, o.x, o.y, z + 0.05, 10));
+      if (radioFaces.length) put(g, radioFaces, texMat('face radio', () => faceTex('radio')), 'radio face');
     }
     for (const [c, list] of by) put(g, list, c === 'boards' ? M.boards : c[0] === '#' ? paint(c) : texMat('face ' + c, () => faceTex(c)), 'things ' + c);
     const under = contacts.map((q) =>
@@ -964,6 +1086,27 @@ export function buildMapTown(scene, offset, renderer) {
       box(b.x1 - b.x0 - 2 * t, 0.028, 0.12, midx, s1, Lv),
       box(0.028, b.y1 - b.y0 - 2 * t, 0.12, back, midy, Lv),
     ], dark, 'skirting');
+    // a dado rail, a picture rail and a moulded cornice, so the wall reads as a room's joinery and not a flat plane
+    const ch = room.height_m || 2.9;
+    put(g, [
+      box(b.x1 - b.x0 - 2 * t, 0.03, 0.06, midx, s0, Lv + 0.98),
+      box(b.x1 - b.x0 - 2 * t, 0.03, 0.06, midx, s1, Lv + 0.98),
+      box(0.03, b.y1 - b.y0 - 2 * t, 0.06, back, midy, Lv + 0.98),
+    ], paint('#4a3b2a'), 'dado rail');
+    put(g, [
+      box(b.x1 - b.x0 - 2 * t, 0.026, 0.05, midx, s0, Lv + 2.02),
+      box(b.x1 - b.x0 - 2 * t, 0.026, 0.05, midx, s1, Lv + 2.02),
+      box(0.026, b.y1 - b.y0 - 2 * t, 0.05, back, midy, Lv + 2.02),
+    ], paint('#5a4a36'), 'picture rail');
+    put(g, [
+      box(b.x1 - b.x0 - 2 * t, 0.07, 0.09, midx, s0, Lv + ch - 0.09),
+      box(b.x1 - b.x0 - 2 * t, 0.07, 0.09, midx, s1, Lv + ch - 0.09),
+      box(0.07, b.y1 - b.y0 - 2 * t, 0.09, back, midy, Lv + ch - 0.09),
+    ], paint('#5d5342'), 'cornice');
+    // a pendant over the counter: cord, enamel shade and a warm bulb, the room's one bright thing
+    put(g, [box(0.008, 0.008, 0.6, 128.8, 12.2, Lv + ch - 0.72)], paint('#221e1a'), 'pendant cord');
+    put(g, [cyl(0.05, 0.24, 0.22, 128.8, 12.2, Lv + ch - 0.94, 14)], paint('#3f4a44'), 'pendant shade');
+    put(g, [new THREE.SphereGeometry(0.05, 10, 8).translate(128.8, Lv + ch - 0.92, -12.2)], new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.8, 0.9) }), 'pendant bulb');
     // the clock and a calendar on the back wall
     put(g, [quad(0.42, 0.42, 128.75, s1, Lv + 2.08, 0, -1)], texMat('office clock', clockFaceTex), 'clock');
     // the fire notice, a calendar and the no-smoking card, where the light catches them
@@ -1396,8 +1539,12 @@ export function buildMapTown(scene, offset, renderer) {
   for (const c of MAP.lamp_columns) {
     if (!inZone(c.x, c.y)) continue;
     const z = surface(c.x, c.y), h = c.height_m, t = toward(c.x, c.y, c.road);
-    add('#8f8d84', cyl(0.07, 0.11, h, c.x, c.y, z, 8));
-    add('#8f8d84', box(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
+    // a cast-iron column, painted dark, standing on a flared plinth with a collar at the door: read as furniture
+    add('#4a4b46', cyl(0.1, 0.16, 0.55, c.x, c.y, z, 10));
+    add('#3f403c', cyl(0.145, 0.17, 0.09, c.x, c.y, z + 0.55, 10));
+    add('#4a4b46', cyl(0.055, 0.095, h - 0.6, c.x, c.y, z + 0.6, 10));
+    add('#3f403c', cyl(0.1, 0.1, 0.1, c.x, c.y, z + h - 0.14, 10));
+    add('#4a4b46', box(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
     add('#3a3d3b', box(t[0] ? 0.62 : 0.2, t[0] ? 0.2 : 0.62, 0.16, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.12));
     add('#d9b36a', box(t[0] ? 0.5 : 0.14, t[0] ? 0.14 : 0.5, 0.05, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.17));
   }

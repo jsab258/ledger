@@ -447,7 +447,11 @@ export function buildCar(kind, color, o = {}) {
       mesh(g, boxG(0.1, 0.1, 0.05, s * (hx + 0.2), hy - 0.01, front + 0.005), amber);
       mesh(g, boxG(0.3, 0.13, 0.05, s * (hx - 0.02), hy + 0.06, rear - 0.015), tailM);
       mesh(g, boxG(0.02, 0.04, K.L * 0.5, s * (K.W / 2 + 0.008), 0.62, 0), blackM);
-      mesh(g, boxG(0.05, 0.07, 0.12, s * (C.hb + 0.07), C.belt + 0.07, C.f0 - 0.12), blackM);
+      // a wing mirror on a short stalk clear of the glass, a chrome pull on each door and a black rubbing strip
+      mesh(g, boxG(0.13, 0.028, 0.03, s * (C.hb + 0.07), C.belt + 0.1, C.f0 - 0.1), blackM);
+      mesh(g, boxG(0.05, 0.11, 0.14, s * (C.hb + 0.15), C.belt + 0.13, C.f0 - 0.1), blackM);
+      mesh(g, boxG(0.04, 0.03, 0.13, s * (C.hb + 0.012), C.belt - 0.16, (C.f0 + C.r0) / 2 - 0.16), chromeM);
+      mesh(g, boxG(0.02, 0.045, Math.max(0.3, C.f0 - C.r0 - 0.2), s * (K.W / 2 + 0.006), 0.56, (C.f0 + C.r0) / 2 - 0.1), blackM);
     }
     plate(front + 0.06, false);
     plate(rear - 0.06, true);
