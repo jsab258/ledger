@@ -2,7 +2,24 @@
  "id": "J08c",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261211-1546",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 11.4,
+   "dollars": 0.1771,
+   "tokens": {
+    "fresh_input": 233793,
+    "cache_read": 25201280,
+    "cache_write": 0,
+    "output": 110786
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 11.4,
  "dollars": 0.1771
 }
