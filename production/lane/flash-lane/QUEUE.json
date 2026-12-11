@@ -17,84 +17,550 @@
  },
  "workers": 4,
  "browser_workers": 2,
- "slice": {"wrap": 40, "handoff": 44, "worker_end": 47},
+ "slice": {
+  "wrap": 40,
+  "handoff": 44,
+  "worker_end": 47
+ },
  "jobs": [
-  {"id": "J01", "title": "Flash as a shadow checker on A4, A5, A6's first try and C5", "brief": "jobs/J01-shadow-check.md",
-   "base": "origin/stage-1-build", "fetch": ["stage-1-build", "stage-1-wip/A4", "stage-1-wip/A5", "stage-1-wip/A6", "stage-1-wip/C5"],
-   "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"], "browser": true, "max_slices": 4},
-  {"id": "J04", "title": "Flash studies the code: a first look recipe", "brief": "jobs/J04-look-study.md",
-   "base": "origin/stage-1-build", "fetch": ["c5cmp-flash-wip/C5", "c5cmp-opus-wip/C5", "c5cmp-flash-build"],
-   "paths": ["src", "data", "test/oracles", "build", "production/lane/blueprint", "production/lane/build-plan"], "max_slices": 2},
-  {"id": "J08a", "title": "Pre-check of the steps C6, C7 and B1 to B9", "brief": "jobs/J08-precheck.md",
-   "base": "origin/stage-1-build", "paths": ["production/lane", "build", "data", "src", "harness"], "max_slices": 3},
-  {"id": "J02", "title": "Monday's mechanical checks script replayed on finished steps", "brief": "jobs/J02-verify-mech.md",
-   "base": "origin/pc2/verify-mech", "fetch": ["stage-1-build", "stage-1-wip/A4", "stage-1-wip/A5", "stage-1-wip/A6", "stage-1-wip/C5"],
-   "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"], "browser": true, "max_slices": 3},
-  {"id": "J09a", "title": "Old design questions, part 1 (QUESTIONS.csv rows 1 to 500)", "brief": "jobs/J09-questions.md",
-   "base": "origin/lane-2026-11", "paths": ["production/lane/blueprint", "production/lane/advisor/returns-2026-12", "production/lane/story"], "max_slices": 4},
-  {"id": "J08b", "title": "Pre-check of the steps C1 to C12", "brief": "jobs/J08-precheck.md",
-   "base": "origin/stage-1-build", "paths": ["production/lane", "build", "data", "src", "harness"], "max_slices": 3},
-  {"id": "J05", "title": "Flash builds C5, Claude looks: a build, critique and fix loop", "brief": "jobs/J05-eyes-loop.md",
-   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061", "after": ["J04"], "fetch": ["flash-lane/J04", "stage-1-build", "c5cmp-flash-build"],
-   "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"], "browser": true, "eyes": true,
+  {
+   "id": "J01",
+   "title": "Flash as a shadow checker on A4, A5, A6's first try and C5",
+   "brief": "jobs/J01-shadow-check.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "stage-1-wip/A4",
+    "stage-1-wip/A5",
+    "stage-1-wip/A6",
+    "stage-1-wip/C5"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 4
+  },
+  {
+   "id": "J04",
+   "title": "Flash studies the code: a first look recipe",
+   "brief": "jobs/J04-look-study.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "c5cmp-flash-wip/C5",
+    "c5cmp-opus-wip/C5",
+    "c5cmp-flash-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test/oracles",
+    "build",
+    "production/lane/blueprint",
+    "production/lane/build-plan"
+   ],
+   "max_slices": 2
+  },
+  {
+   "id": "J08a",
+   "title": "Pre-check of the steps C6, C7 and B1 to B9",
+   "brief": "jobs/J08-precheck.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness"
+   ],
+   "max_slices": 3
+  },
+  {
+   "id": "J02",
+   "title": "Monday's mechanical checks script replayed on finished steps",
+   "brief": "jobs/J02-verify-mech.md",
+   "base": "origin/pc2/verify-mech",
+   "fetch": [
+    "stage-1-build",
+    "stage-1-wip/A4",
+    "stage-1-wip/A5",
+    "stage-1-wip/A6",
+    "stage-1-wip/C5"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 3
+  },
+  {
+   "id": "J09a",
+   "title": "Old design questions, part 1 (QUESTIONS.csv rows 1 to 500)",
+   "brief": "jobs/J09-questions.md",
+   "base": "origin/lane-2026-11",
+   "paths": [
+    "production/lane/blueprint",
+    "production/lane/advisor/returns-2026-12",
+    "production/lane/story"
+   ],
+   "max_slices": 4
+  },
+  {
+   "id": "J08b",
+   "title": "Pre-check of the steps C1 to C12",
+   "brief": "jobs/J08-precheck.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness"
+   ],
+   "max_slices": 3
+  },
+  {
+   "id": "J05",
+   "title": "Flash builds C5, Claude looks: a build, critique and fix loop",
+   "brief": "jobs/J05-eyes-loop.md",
+   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061",
+   "after": [
+    "J04"
+   ],
+   "fetch": [
+    "flash-lane/J04",
+    "stage-1-build",
+    "c5cmp-flash-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "eyes": true,
    "critique_brief": "jobs/CRITIQUE-BRIEF.md",
-   "critique_refs": ["refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
-                     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"],
-   "max_slices": 4},
-  {"id": "J06a", "title": "Best of three, run 1: Flash builds C5 with the recipe", "brief": "jobs/J06-best-of-three.md",
-   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061", "after": ["J04"], "fetch": ["flash-lane/J04", "stage-1-build"],
-   "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"], "browser": true, "max_slices": 2},
-  {"id": "J06b", "title": "Best of three, run 2: Flash builds C5 with the recipe", "brief": "jobs/J06-best-of-three.md",
-   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061", "after": ["J04"], "fetch": ["flash-lane/J04", "stage-1-build"],
-   "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"], "browser": true, "max_slices": 2},
-  {"id": "J06c", "title": "Best of three, run 3: Flash builds C5 with the recipe", "brief": "jobs/J06-best-of-three.md",
-   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061", "after": ["J04"], "fetch": ["flash-lane/J04", "stage-1-build"],
-   "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"], "browser": true, "max_slices": 2},
-  {"id": "J09b", "title": "Old design questions, part 2 (QUESTIONS.csv rows 501 to the end)", "brief": "jobs/J09-questions.md",
-   "base": "origin/lane-2026-11", "paths": ["production/lane/blueprint", "production/lane/advisor/returns-2026-12", "production/lane/story"], "max_slices": 4},
-  {"id": "J08c", "title": "Pre-check of the steps C13 to C24", "brief": "jobs/J08-precheck.md",
-   "base": "origin/stage-1-build", "paths": ["production/lane", "build", "data", "src", "harness"], "max_slices": 3},
-  {"id": "J10", "title": "Exploratory play-testing of the built opening", "brief": "jobs/J10-playtest.md",
-   "base": "origin/stage-1-build", "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"],
-   "browser": true, "max_slices": 3},
-  {"id": "J09c", "title": "Old design questions, part 3 (QUESTIONS-WHOLEGAME.csv and NEW-KINDS-QUESTIONS.csv)", "brief": "jobs/J09-questions.md",
-   "base": "origin/lane-2026-11", "paths": ["production/lane/blueprint", "production/lane/advisor/returns-2026-12", "production/lane/story"], "max_slices": 4},
-  {"id": "J08d", "title": "Pre-check of the steps C25 to C34 and D1 to D3", "brief": "jobs/J08-precheck.md",
-   "base": "origin/stage-1-build", "paths": ["production/lane", "build", "data", "src", "harness"], "max_slices": 3},
-  {"id": "J09d", "title": "Old design questions, part 4 (HUNT-QUESTIONS.csv)", "brief": "jobs/J09-questions.md",
-   "base": "origin/lane-2026-11", "paths": ["production/lane/blueprint", "production/lane/advisor/returns-2026-12", "production/lane/story"], "max_slices": 4},
-  {"id": "J09e", "title": "Old design questions, part 5 (GAP-QUESTIONS, the two gun sets and OLD-COMBAT-QUESTIONS)", "brief": "jobs/J09-questions.md",
-   "base": "origin/lane-2026-11", "paths": ["production/lane/blueprint", "production/lane/advisor/returns-2026-12", "production/lane/story"], "max_slices": 4},
-  {"id": "J11", "title": "Stage 2 coverage and owed data rows, drafted", "brief": "jobs/J11-stage2-coverage.md",
-   "base": "origin/pc2/stage2-design", "fetch": ["stage-1-build"], "paths": ["production/lane", "build", "data"], "max_slices": 3},
-  {"id": "J07a", "title": "Bolder look 1: Saltline's method pushed all the way", "brief": "jobs/J07-bold-looks.md",
-   "base": "origin/stage-1-build", "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"],
-   "browser": true, "max_slices": 2},
-  {"id": "J07b", "title": "Bolder look 2: painted textures and a held-back palette", "brief": "jobs/J07-bold-looks.md",
-   "base": "origin/stage-1-build", "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"],
-   "browser": true, "max_slices": 2},
-  {"id": "J07c", "title": "Bolder look 3: a lower-resolution render with ordered dither and strong shapes", "brief": "jobs/J07-bold-looks.md",
-   "base": "origin/stage-1-build", "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"],
-   "browser": true, "max_slices": 2},
-  {"id": "J12a", "title": "Rehearsal of C7, Night and air", "brief": "jobs/J12-rehearsal.md",
-   "base": "origin/stage-1-build", "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"],
-   "browser": true, "max_slices": 2},
-  {"id": "J12b", "title": "Rehearsal of B1, The Labs menu and the walking lab", "brief": "jobs/J12-rehearsal.md",
-   "base": "origin/stage-1-build", "paths": ["src", "data", "test", "harness", "build", "tools/lane", "production/lane", "content"],
-   "browser": true, "max_slices": 2},
-  {"id": "J06P", "title": "Best of three: one blind judge picks the best run", "kind": "judge", "brief": "jobs/JUDGE-BRIEF.md",
-   "after": ["J06a", "J06b", "J06c"], "judges": 1, "max_slices": 2, "fetch": ["stage-1-build"],
-   "candidates": [{"name": "J06a", "frames": "job:J06a"}, {"name": "J06b", "frames": "job:J06b"}, {"name": "J06c", "frames": "job:J06c"}],
-   "context": ["refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md",
-               "refs/remotes/origin/stage-1-build:production/lane/blueprint/BLUEPRINT-05-looks-sound.md"]},
-  {"id": "J56", "title": "C5 looks judged blind: Fable, Flash's first try, Flash with eyes, Flash's best of three", "kind": "judge",
-   "brief": "jobs/JUDGE-BRIEF.md", "after": ["J05", "J06P"], "judges": 2, "max_slices": 2, "fetch": ["stage-1-build", "c5cmp-flash-build"],
-   "candidates": [{"name": "Fable (the build's C5)", "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/fable"},
-                  {"name": "Flash, first try (the 10 Dec comparison)", "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/flash"},
-                  {"name": "Flash with Claude's eyes (J05)", "frames": "job:J05"},
-                  {"name": "Flash, best of three (J06)", "frames": "winner:J06P"}],
-   "context": ["refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md",
-               "refs/remotes/origin/stage-1-build:production/lane/blueprint/BLUEPRINT-05-looks-sound.md"]},
-  {"id": "J03", "title": "A cheaper runner: the lane's own sessions on Sonnet, measured by the advisor", "kind": "measure"}
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 4
+  },
+  {
+   "id": "J06a",
+   "title": "Best of three, run 1: Flash builds C5 with the recipe",
+   "brief": "jobs/J06-best-of-three.md",
+   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061",
+   "after": [
+    "J04"
+   ],
+   "fetch": [
+    "flash-lane/J04",
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J06b",
+   "title": "Best of three, run 2: Flash builds C5 with the recipe",
+   "brief": "jobs/J06-best-of-three.md",
+   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061",
+   "after": [
+    "J04"
+   ],
+   "fetch": [
+    "flash-lane/J04",
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J06c",
+   "title": "Best of three, run 3: Flash builds C5 with the recipe",
+   "brief": "jobs/J06-best-of-three.md",
+   "base": "9cbb851490028e87ccdd237ad6fe2962b3aa5061",
+   "after": [
+    "J04"
+   ],
+   "fetch": [
+    "flash-lane/J04",
+    "stage-1-build"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J09b",
+   "title": "Old design questions, part 2 (QUESTIONS.csv rows 501 to the end)",
+   "brief": "jobs/J09-questions.md",
+   "base": "origin/lane-2026-11",
+   "paths": [
+    "production/lane/blueprint",
+    "production/lane/advisor/returns-2026-12",
+    "production/lane/story"
+   ],
+   "max_slices": 4
+  },
+  {
+   "id": "J08c",
+   "title": "Pre-check of the steps C13 to C24",
+   "brief": "jobs/J08-precheck.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness"
+   ],
+   "max_slices": 3
+  },
+  {
+   "id": "J10",
+   "title": "Exploratory play-testing of the built opening",
+   "brief": "jobs/J10-playtest.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 3
+  },
+  {
+   "id": "J09c",
+   "title": "Old design questions, part 3 (QUESTIONS-WHOLEGAME.csv and NEW-KINDS-QUESTIONS.csv)",
+   "brief": "jobs/J09-questions.md",
+   "base": "origin/lane-2026-11",
+   "paths": [
+    "production/lane/blueprint",
+    "production/lane/advisor/returns-2026-12",
+    "production/lane/story"
+   ],
+   "max_slices": 4
+  },
+  {
+   "id": "J08d",
+   "title": "Pre-check of the steps C25 to C34 and D1 to D3",
+   "brief": "jobs/J08-precheck.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness"
+   ],
+   "max_slices": 3
+  },
+  {
+   "id": "J09d",
+   "title": "Old design questions, part 4 (HUNT-QUESTIONS.csv)",
+   "brief": "jobs/J09-questions.md",
+   "base": "origin/lane-2026-11",
+   "paths": [
+    "production/lane/blueprint",
+    "production/lane/advisor/returns-2026-12",
+    "production/lane/story"
+   ],
+   "max_slices": 4
+  },
+  {
+   "id": "J09e",
+   "title": "Old design questions, part 5 (GAP-QUESTIONS, the two gun sets and OLD-COMBAT-QUESTIONS)",
+   "brief": "jobs/J09-questions.md",
+   "base": "origin/lane-2026-11",
+   "paths": [
+    "production/lane/blueprint",
+    "production/lane/advisor/returns-2026-12",
+    "production/lane/story"
+   ],
+   "max_slices": 4
+  },
+  {
+   "id": "J11",
+   "title": "Stage 2 coverage and owed data rows, drafted",
+   "brief": "jobs/J11-stage2-coverage.md",
+   "base": "origin/pc2/stage2-design",
+   "fetch": [
+    "stage-1-build"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data"
+   ],
+   "max_slices": 3
+  },
+  {
+   "id": "J07a",
+   "title": "Bolder look 1: Saltline's method pushed all the way",
+   "brief": "jobs/J07-bold-looks.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J07b",
+   "title": "Bolder look 2: painted textures and a held-back palette",
+   "brief": "jobs/J07-bold-looks.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J07c",
+   "title": "Bolder look 3: a lower-resolution render with ordered dither and strong shapes",
+   "brief": "jobs/J07-bold-looks.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J12a",
+   "title": "Rehearsal of C7, Night and air",
+   "brief": "jobs/J12-rehearsal.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J12b",
+   "title": "Rehearsal of B1, The Labs menu and the walking lab",
+   "brief": "jobs/J12-rehearsal.md",
+   "base": "origin/stage-1-build",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "J06P",
+   "title": "Best of three: one blind judge picks the best run",
+   "kind": "judge",
+   "brief": "jobs/JUDGE-BRIEF.md",
+   "after": [
+    "J06a",
+    "J06b",
+    "J06c"
+   ],
+   "judges": 1,
+   "max_slices": 2,
+   "fetch": [
+    "stage-1-build"
+   ],
+   "candidates": [
+    {
+     "name": "J06a",
+     "frames": "job:J06a"
+    },
+    {
+     "name": "J06b",
+     "frames": "job:J06b"
+    },
+    {
+     "name": "J06c",
+     "frames": "job:J06c"
+    }
+   ],
+   "context": [
+    "refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md",
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/BLUEPRINT-05-looks-sound.md"
+   ]
+  },
+  {
+   "id": "J56",
+   "title": "C5 looks judged blind: Fable, Flash's first try, Flash with eyes, Flash's best of three",
+   "kind": "judge",
+   "brief": "jobs/JUDGE-BRIEF.md",
+   "after": [
+    "J05",
+    "J06P"
+   ],
+   "judges": 2,
+   "max_slices": 2,
+   "fetch": [
+    "stage-1-build",
+    "c5cmp-flash-build"
+   ],
+   "candidates": [
+    {
+     "name": "Fable (the build's C5)",
+     "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/fable"
+    },
+    {
+     "name": "Flash, first try (the 10 Dec comparison)",
+     "frames": "ref:refs/remotes/origin/c5cmp-flash-build:build/diag/c5cmp/flash"
+    },
+    {
+     "name": "Flash with Claude's eyes (J05)",
+     "frames": "job:J05"
+    },
+    {
+     "name": "Flash, best of three (J06)",
+     "frames": "winner:J06P"
+    }
+   ],
+   "context": [
+    "refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md",
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/BLUEPRINT-05-looks-sound.md"
+   ]
+  },
+  {
+   "id": "R09",
+   "title": "A Claude reviewer checks a sample of the old-question answers",
+   "kind": "review",
+   "brief": "jobs/REVIEW-J09.md",
+   "after": [
+    "J09a",
+    "J09b",
+    "J09c",
+    "J09d",
+    "J09e"
+   ],
+   "fetch": [
+    "lane-2026-11"
+   ],
+   "max_slices": 2,
+   "sample": {
+    "files": [
+     {
+      "job": "J09a",
+      "path": "lane/ANSWERS.csv"
+     },
+     {
+      "job": "J09b",
+      "path": "lane/ANSWERS.csv"
+     },
+     {
+      "job": "J09c",
+      "path": "lane/ANSWERS.csv"
+     },
+     {
+      "job": "J09d",
+      "path": "lane/ANSWERS.csv"
+     },
+     {
+      "job": "J09e",
+      "path": "lane/ANSWERS.csv"
+     }
+    ],
+    "per_file": 12
+   },
+   "context": [
+    "refs/remotes/origin/lane-2026-11:production/lane/blueprint/BLUEPRINT-12-general-rules.md",
+    "refs/remotes/origin/lane-2026-11:canon.md"
+   ]
+  },
+  {
+   "id": "J03",
+   "title": "A cheaper runner: the lane's own sessions on Sonnet, measured by the advisor",
+   "kind": "measure"
+  }
  ]
 }

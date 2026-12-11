@@ -133,7 +133,22 @@ def do_judge(m):
     open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Judged by %s through the Claude API, sets viewed %s.)\n" % (MODEL, ", ".join(labels)))
 
 
+def do_review(m):
+    rd, out = m.group("dir"), m.group("out")
+    parts = [open(m.group("brief"), encoding="utf-8").read()]
+    for f in sorted(glob.glob(os.path.join(rd, "*.md"))):
+        if os.path.basename(f) != "BRIEF.md":
+            parts.append("=== %s ===\n%s" % (os.path.basename(f), open(f, encoding="utf-8").read()))
+    parts.append("=== SAMPLE.csv ===\n" + open(os.path.join(rd, "SAMPLE.csv"), encoding="utf-8").read())
+    parts.append("Your reply is saved as the report as it stands, so reply with the report itself.")
+    text = call([{"type": "text", "text": "\n\n".join(parts)}], 16000)
+    if not re.search(r"AGREEMENT:\s*\d+\s+of\s+\d+", text):
+        raise RuntimeError("no AGREEMENT line in the review")
+    open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Reviewed by %s through the Claude API.)\n" % MODEL)
+
+
 CRIT = re.compile(r"^critique: (?P<id>\S+) brief (?P<brief>\S+) frames (?P<frames>\S+) refs (?P<refs>\S+) write (?P<out>\S+)\s*$")
+REVIEW = re.compile(r"^review: (?P<id>\S+) brief (?P<brief>\S+) dir (?P<dir>\S+) write (?P<out>\S+)\s*$")
 JUDGE = re.compile(r"^judge: (?P<id>\S+) judge (?P<k>\d+) brief (?P<brief>\S+) frames (?P<frames>\S+) view sets in the order (?P<order>[A-H](?:, [A-H])*) write (?P<out>\S+)\s*$")
 
 
@@ -146,7 +161,11 @@ def run(line):
     if m:
         do_judge(m)
         return "judge report written: " + m.group("out")
-    raise RuntimeError("not a critique or judge line")
+    m = REVIEW.match(line.strip())
+    if m:
+        do_review(m)
+        return "review written: " + m.group("out")
+    raise RuntimeError("not a critique, judge or review line")
 
 
 def selftest():
@@ -154,6 +173,7 @@ def selftest():
     l1 = "critique: J05 brief /x/CRITIQUE-BRIEF.md frames /home/claude/jobs/J05/lane/frames refs /home/claude/crit-J05 write /home/claude/jobs/J05/lane/CRITIQUE.md"
     l2 = "judge: J56 judge 2 brief /home/claude/judge-J56/BRIEF.md frames /home/claude/judge-J56/FRAMES view sets in the order D, C, B, A write /home/claude/jobs/J56/lane/judge-2.md"
     for name, ok in (("a critique line parses", bool(CRIT.match(l1))), ("a judge line parses, four labels", bool(JUDGE.match(l2)) and JUDGE.match(l2).group("order") == "D, C, B, A"),
+                     ("a review line parses", bool(REVIEW.match("review: R09 brief /home/claude/review-R09/BRIEF.md dir /home/claude/review-R09 write /home/claude/jobs/R09/lane/REVIEW.md"))),
                      ("a stray line does not parse", not CRIT.match("job: J01 x") and not JUDGE.match("job: J01 x"))):
         bad += not ok
         print(("ok   " if ok else "FAIL ") + name)

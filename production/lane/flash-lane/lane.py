@@ -20,7 +20,7 @@ end: prices each worker's tokens with the build's flash_cost.py, commits each jo
 flash-lane/* branches, updates each job's lane/STATE.json and the lock's SPEND.json, releases the lock and prints
 "row:" lines for his page. Nothing here pushes any other branch, ever.
 """
-import argparse, datetime as dt, glob, json, os, random, re, shutil, subprocess, sys, zoneinfo
+import argparse, datetime as dt, glob, io, json, os, random, re, shutil, subprocess, sys, zoneinfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZURICH = zoneinfo.ZoneInfo("Europe/Zurich")
@@ -249,7 +249,7 @@ def pick(q, states):
             continue
         if st["slices"] >= int(job.get("max_slices", 3)):
             continue
-        if kind == "judge":
+        if kind in ("judge", "review"):
             if not judges:
                 judges.append(job)
             continue
@@ -399,6 +399,37 @@ def prepare_judge(repo, q, job, states, d, rng):
     return jd, labels
 
 
+def prepare_review(repo, job, states, d, rng):
+    """A Claude reviewer's folder HOME/review-ID: BRIEF.md, the context files, and SAMPLE.csv: a random sample of
+    rows from the jobs' output files (per_file rows from each), each row tagged with its job."""
+    import csv
+    rd = os.path.join(HOME, "review-" + job["id"])
+    shutil.rmtree(rd, ignore_errors=True)
+    os.makedirs(rd)
+    smp = job["sample"]
+    out_rows, header = [], None
+    for f in smp["files"]:
+        raw = show(repo, "refs/remotes/origin/" + PREFIX + f["job"], f["path"]) or ""
+        rows = list(csv.reader(io.StringIO(raw)))
+        if not rows:
+            continue
+        h, body = rows[0], [r for r in rows[1:] if any(c.strip() for c in r)]
+        header = header or h
+        for r in rng.sample(body, min(int(smp.get("per_file", 10)), len(body))):
+            out_rows.append([f["job"]] + r)
+    with open(os.path.join(rd, "SAMPLE.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["job"] + (header or []))
+        w.writerows(out_rows)
+    for ctx in job.get("context", []):
+        ref, path = ctx.split(":", 1)
+        body = show(repo, ref, path)
+        if body:
+            open(os.path.join(rd, os.path.basename(path)), "w", encoding="utf-8").write(body)
+    shutil.copy(os.path.join(HERE, job["brief"]), os.path.join(rd, "BRIEF.md"))
+    return rd, len(out_rows)
+
+
 def prepare_critique(repo, job, d):
     cd = os.path.join(HOME, "crit-" + job["id"])
     shutil.rmtree(cd, ignore_errors=True)
@@ -484,6 +515,11 @@ def begin(a):
         for f in job.get("fetch", []):
             fetch(repo, f)
         d = worktree(repo, job, base_for(repo, job, st))
+        if job.get("kind") == "review":
+            rd, n = prepare_review(repo, job, states, d, rng)
+            run["judges"].append({"id": job["id"], "dir": d, "kind": "review"})
+            say("review: %s brief %s/BRIEF.md dir %s write %s/lane/REVIEW.md" % (job["id"], rd, rd, d))
+            continue
         jd, labels = prepare_judge(repo, q, job, states, d, rng)
         run["judges"].append({"id": job["id"], "dir": d, "head": git(d, "rev-parse", "HEAD"), "labels": labels,
                               "judges": int(job.get("judges", 2))})
@@ -656,6 +692,22 @@ def end(a):
         job = jobs[jid]
         st = job_state(repo, job)
         st["slices"] += 1
+        if jg.get("kind") == "review":
+            p = os.path.join(d, "lane", "REVIEW.md")
+            m = re.search(r"AGREEMENT:\s*(\d+)\s+of\s+(\d+)", open(p, encoding="utf-8").read()) if os.path.exists(p) else None
+            if m:
+                st["result"] = {"agree": int(m.group(1)), "of": int(m.group(2))}
+                st["status"] = "done"
+                rows.append("%s reviewed: the reviewer agreed with %s of %s sampled answers" % (jid, m.group(1), m.group(2)))
+            else:
+                st["status"] = "continue" if st["slices"] < int(job.get("max_slices", 2)) else "set aside"
+                rows.append("%s: no review with an AGREEMENT line" % jid)
+            st["runs"].append({"run": run["run"], "slice": st["slices"], "status": st["status"]})
+            write_state(d, st)
+            guard_and_commit(d, "Flash lane %s: %s review (%s)" % (run["run"], jid, st["status"]))
+            push_job(d, jid)
+            firing["jobs"].append({"id": jid, "dollars": 0, "minutes": 0, "status": st["status"], "review": True})
+            continue
         key = json.load(open(os.path.join(d, "lane", "KEY.json")))
         ranks, files = [], []
         for k in range(jg["judges"]):
