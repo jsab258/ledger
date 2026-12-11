@@ -20,6 +20,7 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
+import { lookStep, lookPublic, lookSwitch, colourFilter } from './render/look.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
@@ -143,13 +144,8 @@ async function boot() {
     await Promise.race([
       Promise.all(
         [
-          '700 20px Oswald',
-          '400 20px "Alfa Slab One"',
-          '900 20px "Playfair Display"',
-          '600 20px Fredoka',
-          '400 20px Yellowtail',
-          '700 20px "Courier Prime"',
-          '400 16px "Patrick Hand"',
+          '400 20px Arimo',
+          '700 20px Arimo',
         ].map((f) => document.fonts.load(f)),
       ),
       new Promise((r) => setTimeout(r, 2800)),
@@ -1400,6 +1396,7 @@ function fixedStep() {
     JOBS.due(clock().tick);
     lap(P_JOBS);
     logic(STEP_SECONDS);
+    lookStep(STEP_SECONDS); // the eye eases on the step clock, never the frame clock (5.12.2)
     JOBS.work();
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();

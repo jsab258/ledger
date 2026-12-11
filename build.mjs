@@ -61,6 +61,12 @@ const text = fs.readFileSync(outfile, 'utf8');
 const id = createHash('sha256').update(text).digest('hex').slice(0, 12);
 fs.writeFileSync(outfile, text.split(TOKEN).join(id));
 fs.copyFileSync(path.join(HERE, 'src', 'index.html'), path.join(out, 'index.html'));
+// the world's lettering faces and their licence travel beside the page (5.12.5 Labels; O5)
+const fontDir = path.join(HERE, 'src', 'fonts');
+if (fs.existsSync(fontDir)) {
+  fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
+  for (const f of fs.readdirSync(fontDir)) fs.copyFileSync(path.join(fontDir, f), path.join(out, 'fonts', f));
+}
 const owed = [];
 const ART = /^(people(_lo)?\.jpg|people\.txt|tx_(road|plaza|wood|plaster|stone)_[dn]\.jpg)$/;
 if (fs.existsSync(art)) {

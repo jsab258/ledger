@@ -42,6 +42,7 @@ import { serialize } from './saving.js';
 import { soundDesk } from './audio.js';
 import { SPOKEN } from './narrate.js';
 import { makeChecks } from './checks.js';
+import { lookPublic, lookSwitch } from './render/look.js';
 import { frontUp as fightFrontUp, setOn as fightSetOn, input as fightInput, block as fightBlock, climb as fightClimb, end as fightEnd, grab as fightGrab, faceOf as fightFaceOf, handProps as fightHandProps, carried as fightCarried } from './fight.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -680,6 +681,8 @@ export function installHook(x) {
     wait,
     // AX-04: the level meters on each bus, the gains as set, and the ways in (for the check at 0 and 100)
     sound: soundDesk,
+    // C5 (5.12.2): the look's state, and the eye's switch (a look switch, never saved)
+    look: (o) => (o && typeof o === 'object' && 'adaptation' in o ? lookSwitch(!!o.adaptation) : lookPublic()),
     // AX-09: the speech events asked for, oldest first (the menu walk's log)
     spoken: () => SPOKEN.map((s) => Object.assign({}, s)),
   };

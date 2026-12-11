@@ -233,7 +233,7 @@ export function brickTex(kind) {
   }
   x.fillStyle = P[0];
   x.fillRect(0, 0, S, S);
-  const rows = 32,
+  const rows = 28, // 2.4 m tile / 28 = 85.7 mm courses (5.3.1's 85 to 88 mm research)
     bw = S / 10,
     bh = S / rows;
   for (let r = 0; r < rows; r++)
@@ -247,12 +247,12 @@ export function brickTex(kind) {
       }
     }
   speckle(x, S, 9000, 0.22);
+  // 5.12.5: no vertical run marks drawn into the tile (they repeat down every wall). The same seeded draws are still
+  // taken, so every later texture keeps its sequence.
   for (let i = 0; i < 26; i++) {
-    const g = x.createLinearGradient(0, 0, 0, S);
-    g.addColorStop(0, 'rgba(8,7,6,0.3)');
-    g.addColorStop(1, 'rgba(8,7,6,0)');
-    x.fillStyle = g;
-    x.fillRect(rr() * S, 0, 5 + rr() * 30, S * (0.3 + rr() * 0.7));
+    rr();
+    rr();
+    rr();
   }
   return tex(c);
 }
@@ -284,11 +284,16 @@ export function groundTex(kind) {
     x.fillRect(0, 0, S, S);
     speckle(x, S, 26000, 0.35, '90,90,95');
     speckle(x, S, 16000, 0.4);
+    // 5.12.5: no stains drawn into the repeating tile (nine ovals every 2 m read as footprints); the same seeded
+    // draws are taken so every later texture keeps its sequence.
     for (let i = 0; i < 9; i++) {
-      x.fillStyle = `rgba(${rr() < 0.5 ? '10,10,12' : '60,60,64'},${0.12 + rr() * 0.14})`;
-      x.beginPath();
-      x.ellipse(rr() * S, rr() * S, 30 + rr() * 90, 20 + rr() * 50, rr() * 3, 0, 7);
-      x.fill();
+      rr();
+      rr();
+      rr();
+      rr();
+      rr();
+      rr();
+      rr();
     }
     for (let i = 0; i < 9000; i++) {
       const v = 100 + rr() * 60;
@@ -520,14 +525,16 @@ export function shopInsideTex() {
   }
   return tex(c, true);
 }
+// Every face the world's lettering asks for comes from the one list (5.12.5 Labels, 5.12.9 item 12): Arimo, served
+// from the game's own folder, which draws the Helvetica and Arial lettering of 1990 Perspex box signs and vinyl.
 const FONTS = {
-  cab: '700 %px Oswald, Impact, sans-serif',
-  slab: '400 %px "Alfa Slab One", Georgia, serif',
-  serif: '900 %px "Playfair Display", Georgia, serif',
-  round: '600 %px Fredoka, "Arial Rounded MT Bold", sans-serif',
-  script: '400 %px Yellowtail, "Brush Script MT", cursive',
-  type: '700 %px "Courier Prime", monospace',
-  plain: '700 %px Oswald, sans-serif',
+  cab: '700 %px Arimo, sans-serif',
+  slab: '700 %px Arimo, sans-serif',
+  serif: '700 %px Arimo, sans-serif',
+  round: '400 %px Arimo, sans-serif',
+  script: '400 %px Arimo, sans-serif',
+  type: '400 %px Arimo, sans-serif',
+  plain: '700 %px Arimo, sans-serif',
 };
 export const font = (k, px) => (FONTS[k] || FONTS.serif).replace('%', px);
 // A painted fascia, hand lettered, weathered.

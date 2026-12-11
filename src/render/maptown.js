@@ -175,7 +175,7 @@ function shopWinTex(use, id) {
     x.fillStyle = '#e9e4d2';
     x.fillRect(104, 62, 40, 26);
     x.fillStyle = '#222';
-    x.font = '700 13px Georgia, serif';
+    x.font = '700 13px Arimo, sans-serif';
     x.fillText('TO LET', 108, 80);
   } else {
     g.addColorStop(0, '#4a4a40');
@@ -220,7 +220,7 @@ function rankTex(word, from) {
   x.strokeRect(6, y0, 500, h);
   x.setLineDash([]);
   x.fillStyle = 'rgba(214,190,70,0.8)';
-  x.font = `700 ${Math.round(h * 0.62)}px Oswald, Impact, sans-serif`;
+  x.font = `700 ${Math.round(h * 0.62)}px Arimo, sans-serif`;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.fillText(word, 256, y0 + h / 2 + 2);

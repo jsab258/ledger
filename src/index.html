@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <title>LEDGER Browser Prototype</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<!-- The page asks the web for nothing (build/DECISIONS.md B-002): the lettering faces are owed as local files; until they come the system faces stand in. -->
+<!-- The page asks the web for nothing (build/DECISIONS.md B-002): every world face is served from the game's own folder, listed in data/letters-and-print.json world_faces with the OFL text beside it. -->
 <style>
+@font-face{font-family:'Arimo';font-weight:400;font-style:normal;src:url('fonts/LiberationSans-Regular.ttf') format('truetype');font-display:block}
+@font-face{font-family:'Arimo';font-weight:700;font-style:normal;src:url('fonts/LiberationSans-Bold.ttf') format('truetype');font-display:block}
 :root{--paper:#e9e2cf;--paper2:#ddd4bb;--carbon:#28357a;--pink:#f0cdd2;--yellow:#efe2a0;--ink:#1b1b1f;--red:#9a1c1c;--sign:#f3efe2}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#050505;overflow:hidden;color:var(--ink);font-family:'Courier Prime','Courier New',monospace;-webkit-user-select:none;user-select:none;touch-action:none}
