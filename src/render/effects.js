@@ -27,6 +27,7 @@ let renderer,
   bloom,
   grade,
   finish,
+  upscale,
   contact,
   motion,
   sky,
@@ -324,6 +325,10 @@ export function resize(rebuild) {
   camera.updateProjectionMatrix();
   const pw = Math.max(2, Math.floor(w * fx.scale)),
     ph = Math.max(2, Math.floor(h * fx.scale));
+  // J07 bold look: the scene and its whole post chain are drawn at about 540 lines and stretched to the screen
+  // by one sharp upscale at the end (the pixel look: chunky ordered dither, single-pixel ink on silhouettes).
+  const lh = Math.max(2, Math.min(ph, 540)),
+    lw = Math.max(2, Math.round((pw * lh) / ph));
   if (rebuild || !composer) {
     if (composer) {
       // the passes hold pictures of their own, which the composer's dispose() does not reach
@@ -332,10 +337,10 @@ export function resize(rebuild) {
     }
     // 5.12.2 Switches (AX-03): motion blur is in the chain only while its switch is on (off by default)
     const blurOn = !!G.settings.motionBlur;
-    const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
+    const rt = new THREE.WebGLRenderTarget(lw, lh, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     // 5.12.5: the contact shadow reads the scene's depth, so the picture's target carries a depth picture; so
     // does motion blur's reprojection
-    if (fx.Q.contact || blurOn) rt.depthTexture = new THREE.DepthTexture(pw, ph);
+    if (fx.Q.contact || blurOn) rt.depthTexture = new THREE.DepthTexture(lw, lh);
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
     const held = { depth: null };
@@ -416,7 +421,7 @@ export function resize(rebuild) {
     finish = new ShaderPass({
       uniforms: {
         tDiffuse: { value: null },
-        uRes: { value: new THREE.Vector2(pw, ph) },
+        uRes: { value: new THREE.Vector2(lw, lh) },
         uEdge: { value: new THREE.Vector3(LOOK.fxaa[0], LOOK.fxaa[1], LOOK.fxaa[2]) },
         uSharp: { value: LOOK.sharpen },
         uEase: { value: new THREE.Vector2(LOOK.sharpenEase[0], LOOK.sharpenEase[1]) },
@@ -430,6 +435,10 @@ export function resize(rebuild) {
         const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
         // grain and dither want noise with no pattern in it: a sine hash wove a visible hatch across the sky
         float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+        // J07: the ordered (Bayer) dither of the bold look, an 8 by 8 pattern on two-pixel cells, in the grade
+        float bayer2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
+        float bayer4(vec2 a){ return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+        float bayer8(vec2 a){ return bayer4(0.5 * a) * 0.25 + bayer2(a); }
         vec3 at(float x, float y){ return texture2D(tDiffuse, vUv + vec2(x, y) / uRes).rgb; }
         float lum(vec2 uv){ return dot(texture2D(tDiffuse, uv).rgb, LUMA); }
         void main(){ vec2 px = 1.0 / uRes;
@@ -466,28 +475,64 @@ export function resize(rebuild) {
             c = texture2D(tDiffuse, fuv).rgb;
           }
           c += (m - (d + u + l + r) * 0.25) * uSharp * (1.0 - smoothstep(uEase.x, uEase.y, range));   // the unsharp mask
+          // J07: the ink on strong edges (a one-pixel darkening where the picture's luma turns), so silhouettes
+          // read as shapes at the low resolution
+          float lx = dot(at(-1.0, 0.0), LUMA), rx = dot(at(1.0, 0.0), LUMA);
+          float uy = dot(at(0.0, 1.0), LUMA), dy = dot(at(0.0, -1.0), LUMA);
+          c *= 1.0 - 0.55 * smoothstep(0.03, 0.22, abs(lx - rx) + abs(uy - dy));
           c = clamp(c, 0.0, 1.0);
           float lc = dot(c, LUMA);
           c += (hash(floor(vUv * uRes) + uSeed * 61.0) - 0.5) * 2.0 * uGrain * smoothstep(0.0, 0.12, lc) * (1.0 - 0.6 * smoothstep(0.6, 1.0, lc));
-          c += (hash(floor(vUv * uRes) + 17.0) - 0.5) * (2.0 / 255.0);
+          // J07: four bits a channel, the ordered (Bayer) dither of the bold look carrying the steps: 8 by 8 at
+          // two low pixels a cell, so the pattern is drawn at the resolution of the picture, not the screen
+          c = floor(clamp(c, 0.0, 1.0) * 15.0 + bayer8(floor(vUv * uRes) * 0.5)) / 15.0;
           gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
     composer.addPass(finish);
+    // J07: the last pass, the pixel look's sharp stretch: a sharpened bilinear upscale of the low picture to the
+    // screen, with a small unsharp mask on the low picture's own texels so edges stay crisp after the stretch.
+    upscale = new ShaderPass({
+      uniforms: {
+        tDiffuse: { value: null },
+        uLow: { value: new THREE.Vector2(lw, lh) },
+        uScreen: { value: new THREE.Vector2(renderer.domElement.width, renderer.domElement.height) },
+      },
+      vertexShader:
+        'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uLow; uniform vec2 uScreen; varying vec2 vUv;
+        vec3 tap(vec2 uv){ return texture2D(tDiffuse, uv).rgb; }
+        void main(){
+          vec2 t = vUv * uLow - 0.5, i = floor(t), f = fract(t), u = (i + 0.5) / uLow, v = 1.0 / uLow;
+          vec3 a = tap(u), b = tap(u + vec2(v.x, 0.0)), c = tap(u + vec2(0.0, v.y)), d = tap(u + v);
+          // sharpened bilinear: the four low texels weighed by how near the sample sits to their shared corner
+          vec2 w = max(vec2(1.0) - abs(f - 0.5) * 2.0, vec2(0.0));
+          w = w * w * w;
+          w = (w.x + w.y > 1e-4) ? w / (w.x + w.y) : vec2(0.5);
+          vec3 col = mix(mix(a, b, w.x), mix(c, d, w.x), w.y);
+          vec3 blur = (tap(u - vec2(v.x, 0.0)) + tap(u + vec2(v.x, 0.0)) + tap(u - vec2(0.0, v.y)) + tap(u + vec2(0.0, v.y))) * 0.25;
+          col = clamp(col + (col - blur) * 0.35, 0.0, 1.0);
+          gl_FragColor = vec4(col, 1.0); }`,
+    });
+    composer.addPass(upscale);
     if (reflRT) reflRT.dispose();
     reflRT = fx.Q.refl
       ? new THREE.WebGLRenderTarget(
-          Math.max(2, Math.floor(pw * fx.Q.refl)),
-          Math.max(2, Math.floor(ph * fx.Q.refl)),
+          Math.max(2, Math.floor(lw * fx.Q.refl)),
+          Math.max(2, Math.floor(lh * fx.Q.refl)),
           { type: THREE.HalfFloatType },
         )
       : null;
     U.tRefl.value = reflRT ? reflRT.texture : null;
   }
   composer.setPixelRatio(1);
-  composer.setSize(pw, ph);
-  finish.uniforms.uRes.value.set(pw, ph);
+  composer.setSize(lw, lh);
+  finish.uniforms.uRes.value.set(lw, lh);
+  if (upscale) {
+    upscale.uniforms.uLow.value.set(lw, lh);
+    upscale.uniforms.uScreen.value.set(renderer.domElement.width, renderer.domElement.height);
+  }
   if (reflRT)
-    reflRT.setSize(Math.max(2, Math.floor(pw * fx.Q.refl)), Math.max(2, Math.floor(ph * fx.Q.refl)));
+    reflRT.setSize(Math.max(2, Math.floor(lw * fx.Q.refl)), Math.max(2, Math.floor(lh * fx.Q.refl)));
 }
 export function setInside(room) {
   fx.inside = !!room;
