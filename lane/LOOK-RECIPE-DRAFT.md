@@ -94,6 +94,8 @@ How here: a separate `ShaderPass` after the grade in `src/render/effects.js`. FX
 
 Source: code note 2.3 row 13; blueprint 5.12.2 step 8; Fable's `finish` pass in `effects.js`; Opus's `makeFinalPass`.
 
+Motion blur is a switch, off by default; when on, it is the camera-only reprojection: 9 taps, at most 0.018 of the screen, shutter `min(0.5, (1/190) / frame time)`, and a cut when the camera moved more than 60 m/s between frames. It does not blur moving cars or people, so do not use it to sell motion in the street.
+
 Where it shows: C5 O6; the judges' "fine grain, film-like" for Fable against "no grain, clean and digital" for Flash. Cost, note estimate: 0.3 to 0.6 ms at output size.
 
 ### 2.6 Bloom, energy-conserving, with halation
@@ -110,7 +112,7 @@ Where it shows: C5 O6; C7's night lamps and lit windows. Cost, note estimate: 0.
 
 What it is: a screen-space occlusion that darkens where things meet the ground and each other, applied to ambient light only, so it grounds a prop without putting a grey wash on lit walls.
 
-How here: `src/render/contact.js` `ContactShadow` at half resolution, reading the depth texture of the scene target. 12 taps in a three-turn spiral; radius 0.9 m growing as `0.6 + 0.4 * clamp(z / 12)`; bias `0.015 + 0.004 * z`; fade from 70 to 140 m; a 7-tap depth-aware blur; a full-size mix with strength `0.95 * (1 - 0.8 * lit)` and a fade on lit pixels by `smoothstep(0.16, 0.85, luma * exposure)`; a faint cool tint (0, 0.03, 0.07). All numbers in `data/look.json` under `look.contact_*`; the exposure comes from the look each frame. Off on the low preset.
+How here: `src/render/contact.js` `ContactShadow` at half resolution, reading the depth texture of the scene target. 12 taps in a three-turn spiral; radius 0.9 m growing as `0.6 + 0.4 * clamp(z / 12)`; bias `0.015 + 0.004 * z`; fade from 70 to 140 m; a 7-tap depth-aware blur; a full-size mix with strength `0.95 * (1 - 0.8 * lit)` and a fade on lit pixels by `smoothstep(0.16, 0.85, luma * exposure)`; a faint cool tint (0, 0.03, 0.07); and a sum scale of 1.4. All numbers in `data/look.json` under `look.contact_*`; the exposure comes from the look each frame. Off on the low preset.
 
 Source: code note 2.3 passes 1 to 3 and 6; blueprint 5.12.5; Fable `contact.js`; Opus `ssao.js`.
 
