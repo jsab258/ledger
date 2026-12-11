@@ -1,0 +1,52 @@
+{
+ "step": "A5",
+ "copy_head": "6e8783f661aeb857abeb8a09fe63ddcbe33e9fd2",
+ "base": "88cb35548c27afaca1f6799b0b0997fc70c96c99",
+ "branch": "aa71c85d740704890e921642f70d81e716350a9d",
+ "tree": "2bb2c91257ab7cc77a02a00fe55756fac38016b4",
+ "checks": {
+  "start": {
+   "status": "pass",
+   "detail": "the ready-made start matches; the copy is origin/stage-1-wip/A5 merged with 88cb35548, clean"
+  },
+  "build": {
+   "status": "pass",
+   "detail": "built from the copy: build 68db394671b9",
+   "build": "68db394671b9"
+  },
+  "c1": {
+   "status": "pass",
+   "detail": "read-only guard clean (cf397bc3..origin/stage-1-wip/A5); commit guard clean; hand-off faults empty; history kept (red commit and last checkpoint in origin/stage-1-wip/A5)",
+   "merge_base": "cf397bc358d9551726281e1051edf50fb9402f24"
+  },
+  "c2": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c3": {
+   "status": "flagged",
+   "detail": "route pick: 4 pass, but the records do not show the route applied (no applied field): read them"
+  },
+  "c4": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c5": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c6": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  },
+  "c7": {
+   "status": "not run",
+   "detail": "not asked (--only)"
+  }
+ },
+ "builds": {
+  "branch": "68db394671b9"
+ },
+ "verdict": "flagged",
+ "minutes": 1.5
+}

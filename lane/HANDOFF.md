@@ -16,10 +16,10 @@ clean check 1. A5 reached a clean check 1 and its check 2 would
 pass on both seeds: seed 1990's two runs in the script's own c2 had identical details, and
 seed 20261207 was run twice directly (four oracles passing both times, details and records
 identical). A5's check 3 run directly passes on both seeds with the route applied complete
-in the records, but the script's applied test reads only the oracle detail and would flag
-it "no applied field" (fault 4). The machine's load (10 to 18 on four cores, other lanes
+in the records, but the script's own c3 run flagged it "no applied field" (1.5 min; fault
+4). The machine's load (10 to 18 on four cores, other lanes
 running the same
-oracles) forced the stop before c3. C5's check 1 is clean and its check 3 is n/a ("the
+oracles) forced the stop before c4. C5's check 1 is clean and its check 3 is n/a ("the
 runner takes no --route"), though the real verifier counted check 3; C5-O6
 run directly returns "judge owed", so check 2 would fail a step the verifier passed. The
 A4 and C5 full runs, and A6's c2, c4 and c5, did not finish.
@@ -39,7 +39,7 @@ lane/SCRIPT-FAULTS.md (four faults with repros and proposed fixes); the copies a
 The checks I ran and their results. Selftest 24 of 24. Four build ids match. Check 1 clean
 on every real copy. A5 check 2 passes on both seeds (seed 1990 in the script's run, seed
 20261207 twice directly); A5 check 3 passes both seeds with the route applied, but the
-script would flag "no applied field". A6 c7: flagged 5 of 12. A6 c6: failed on
+script's c3 flagged "no applied field" (1.5 min). A6 c7: flagged 5 of 12. A6 c6: failed on
 cover_check path. A6
 check 3: the route-pick run fails O2 on seed 1990 at 3,823; a direct route R on seed
 20261207 fails at 1,053. C5 O6 direct:

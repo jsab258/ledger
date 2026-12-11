@@ -13,6 +13,7 @@ All are verify_mech.py verdict files, copied from /home/claude/j02-*.json on 11 
 | A6-O2-route-R-20261207.json | A6-O2 run alone under route R on seed 20261207: pass false, first difference at character 1,053 |
 | A6-c3-route-pick.json | The whole A6 runner with --route pick (check 3's command): O2 false on seed 1990 (first difference 3,823), pass on 20261207 |
 | A5-c3-route-pick.json | A5's whole runner with --route pick: four oracles pass on both seeds, route R on 1990 and P on 20261207 applied complete in `records` |
+| A5-c1-c3.json | The script's own A5 run with --only c1,c3: c1 pass, c3 flagged "no applied field" although the routes are applied |
 | C5-verify.json | C5 replay stopped after check 1 (start, build 24b1aa03c480, c1 pass) |
 | C5-c1-c3.json | C5 on the real copy, checks 1 and 3: c1 pass, c3 n/a ("the runner takes no --route") |
 

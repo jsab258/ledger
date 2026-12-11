@@ -80,8 +80,10 @@ same file to the script's own `read_results` and the check 3 test gives:
 
     fails: []   shown: False   unshown: False
 
-so check 3 would report "route pick: 4 pass, but the records do not show the route applied
-(no applied field): read them" and flag it. The real A5 verifier passed check 3. The cause:
+so check 3 reports "route pick: 4 pass, but the records do not show the route applied
+(no applied field): read them" and flags it. The script itself, run with `--only c1,c3`,
+printed exactly that (exit 2, 1.5 min) while the four oracles passed. The real A5 verifier
+passed check 3. The cause:
 `read_results` reads each oracle's `detail` field only, and A5's and A6's details are just
 `[{seed, pass}]`; the route lives in the separate top-level `records` key. A4 escapes it
 because its O2 detail carries `routeApplied`.
