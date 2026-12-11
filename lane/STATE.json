@@ -2,7 +2,24 @@
  "id": "L02",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261211-2243",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 12.7,
+   "dollars": 0.1005,
+   "tokens": {
+    "fresh_input": 149563,
+    "cache_read": 14915584,
+    "cache_write": 0,
+    "output": 55575
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": ""
+  }
+ ],
  "frames_at": "lane-20261211-2243",
  "minutes": 12.7,
  "dollars": 0.1005
