@@ -12,22 +12,22 @@ The list for the advisor. Nothing here changes a plan, a part or data. Each row'
 6. **The three shot bands are owed data with no home (sure).** sounds.json has only the old sound.reach.shot alias, not the near, middle and far keys.
 7. **No harness control for 30, 60 and 144 frames a second (sure).** The door has launch, press and tick, but no frame pacing, so B2's and B3's replays cannot be run at three rates.
 8. **C6 cannot open its own proof (likely).** The bright spell's look is 4.8 at C6, but its opening and length are 2.1.4 at C28, and the door has no weather or time start.
-9. **B1's footstep test has no named sound (likely).** The step files exist, but sounds.json has no footstep row or reach key for mix() to tag.
+9. **C7's yard and dock readability has no measure (likely).** 5.4.2's floor covers only the 5 m disc round Frank.
 10. **B8b asks for ten times the shots its own part tests (sure).** B8b says 2,000 car-door shots; CS-37's test says 200 a class.
 
 ## Per step
 
-**C6 Wet streets and rain: small fixes.** The wet rows, the rain and the lamp numbers are well sourced. Two inputs are missing: a list of which materials count as lit outdoor for the audit, and the dry albedos that turn "0.07 to 0.08" into a checkable figure. The step's proof also needs a bright spell whose draw is written in 2.1.4 (C28), and the door has no weather start to open one at C6.
+**C6 Wet streets and rain: small fixes.** The wet rows, the rain and the lamp numbers are well sourced. Two inputs are thin: the audit's membership test for "lit outdoor" materials, and the dry albedos that turn "0.07 to 0.08" into a checkable figure. The step's proof also needs a bright spell whose draw is written in 2.1.4 (C28), and the door has no weather start to open one at C6.
 
 **C7 Night and air: small fixes.** The lamp data gives 10.3 to 1 and tune holds the 0.05 floor, so the numbers exist. The gap is "readable" for the yard and dock, which has no measure, and the TP-06.3 note asks for the crowd at a step that runs before the crowd is built. The near-black share and 10 to 1 may also need a picture read the harness does not yet provide.
 
 **B1 The Labs menu and the walking lab: small fixes.** 6.11.1 and 6.11.2 are full and the pad path exists. The footstep data rows are missing, the note test has no record shape or route, and the labs page is claimed by both B1 and B9.
 
-**B2 The cab: small fixes.** 1.2.1 and 1.2.2 carry clear bands, and the driving study's car exists in src/qr. The frame-rate replay has no harness control. The cab also has no browser method or data row, because 4.6.1 is outside and Unreal-only.
+**B2 The cab: small fixes.** 1.2.1 and 1.2.2 carry clear bands, and the driving study's car exists in src/qr, so the cab itself is in hand. The one fix is the frame-rate replay: the door has no control for 30, 60 and 144 frames a second.
 
-**B3 The driving yard: small fixes.** The grip rule matches light-weather and the drills are named. The same frame-rate gap applies, and one car_gear_dip sound cannot show four or five separate gear changes to mix().
+**B3 The driving yard: small fixes.** The grip rule matches light-weather and the six drills are named. The same frame-rate gap applies to B3's replay, and its fix serves both steps.
 
-**B4 The fight core: small fixes.** The timings and the chance rule are written, and the fight sounds exist. The takedown clause has no runnable test until B5's drill, and a block or a slip has no named sound in 5.5.6 or sounds.json.
+**B4 The fight core: small fixes.** The timings, the chance rule and the fight sounds are written. The only gap is the takedown clause: its drill and CS-13 scene are B5's, so B4 must either test it with its own driver or leave the clause to B5.
 
 **B5 The fight ring: needs a design decision.** results.json is present and complete, but the blueprint's own standard (one in four) and B5's finish (about 40% won) use different bases and differ by 11 to 15 points. The six-drill list also disagrees with 6.11.4: the fists, guard, slip and counter drill has no build id, and TEMPERS is a style, not a drill. The advisor should pick the basis and the roster before B5's oracle is written.
 
@@ -37,7 +37,7 @@ The list for the advisor. Nothing here changes a plan, a part or data. Each row'
 
 **B8 The player's gun: small fixes.** The gun table, the reload time and the band distances exist in tune.json. Four fixes are needed: the reload verb's stage, the missing sound band keys, the false "no 15 m row" line, and a single stated case list (3 cases versus 24).
 
-**B8b Armed men and cover: small fixes.** The eleven classes and the car zones are in cover.json and the gunfight rules are complete. Two fixes: the 2,000-shot car-door count against CS-37's 200, and the prop list that "every listed prop" points at with its cover class field.
+**B8b Armed men and cover: small fixes.** The eleven classes, the car zones and the prop placements are in cover.json and map.json, and the gunfight rules are complete. One fix: the 2,000-shot car-door count against CS-37's 200.
 
 **B8c Crews, flanks and the hunt: ready.** The three drills, CS-38 to CS-41, cover.json and the six-round revolver row are all in place. No problem found beyond those already listed for B8, which this step reads.
 
