@@ -44,6 +44,8 @@ def call(content, max_tokens=4000, system=None):
         raise RuntimeError("HTTP %s: %s" % (e.code, detail.replace(k, "[key]")))
     except urllib.error.URLError as e:
         raise RuntimeError("no connection: %s" % e.reason)
+    if out.get("stop_reason") == "max_tokens":
+        raise RuntimeError("the reply was cut off at %d tokens" % max_tokens)
     u = out.get("usage", {})
     pin, pout = PRICES.get(MODEL, (4.0, 20.0))
     dollars = (u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0)) / 1e6 * pin + u.get("output_tokens", 0) / 1e6 * pout
@@ -97,7 +99,7 @@ def judge_context(jd):
 
 def do_critique(m):
     brief, frames, refs, out = m.group("brief"), m.group("frames"), m.group("refs"), m.group("out")
-    content = [{"type": "text", "text": open(brief, encoding="utf-8").read() + "\n\nThe reference pictures come first, then the frames, each named before it."}]
+    content = [{"type": "text", "text": open(brief, encoding="utf-8").read() + "\n\nYour reply is saved as that file as it stands, so reply with the critique itself and nothing else. The reference pictures come first, then the frames, each named before it."}]
     for p in sorted(glob.glob(os.path.join(refs, "*.jpg"))):
         content += [{"type": "text", "text": "Reference: " + os.path.basename(p)}, image_block(p)]
     fr = sorted(glob.glob(os.path.join(frames, "*.jpg")))
@@ -105,9 +107,9 @@ def do_critique(m):
         raise RuntimeError("no frames in " + frames)
     for p in fr:
         content += [{"type": "text", "text": "Frame: " + os.path.basename(p)}, image_block(p)]
-    text = call(content, 3000)
-    if len(text) < 200:
-        raise RuntimeError("the critique came back too short")
+    text = call(content, 12000)
+    if len(text) < 800 or not re.search(r"(?m)^\W*10[.)]", text):
+        raise RuntimeError("the critique came back short (fewer than ten faults)")
     open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Critique by %s through the Claude API.)\n" % MODEL)
 
 
@@ -117,7 +119,7 @@ def do_judge(m):
     jd = os.path.dirname(brief)
     ctx = judge_context(jd)
     content = [{"type": "text", "text": open(brief, encoding="utf-8").read() + "\n\nThe two files the brief names, in the parts it names:\n\n" + ctx +
-                "\n\nThe sets follow in the order " + ", ".join(labels) + ", each frame named before it."}]
+                "\n\nYour reply is saved as that report as it stands, so reply with the report itself. The sets follow in the order " + ", ".join(labels) + ", each frame named before it."}]
     n = 0
     for lab in labels:
         for p in sorted(glob.glob(os.path.join(frames, lab, "*.jpg"))):
@@ -125,7 +127,7 @@ def do_judge(m):
             content += [{"type": "text", "text": "Set %s, frame %s" % (lab, os.path.basename(p))}, image_block(p)]
     if n == 0 or n > MAX_IMAGES:
         raise RuntimeError("%d frames (between 1 and %d needed)" % (n, MAX_IMAGES))
-    text = call(content, 6000)
+    text = call(content, 16000)
     if not re.search(r"RANKING:\s*[A-H](\s*>\s*[A-H])+", text):
         raise RuntimeError("no RANKING line in the judge's report")
     open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Judged by %s through the Claude API, sets viewed %s.)\n" % (MODEL, ", ".join(labels)))
