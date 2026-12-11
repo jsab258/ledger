@@ -2,8 +2,8 @@ status: continue
 
 Job L03, slice 1 (Flash lane). Read Saltline's own code and the two look notes, then rebuilt the fronts and street kit of
 Mickey's corner the Saltline way: every mesh and texture generated in code, from parameters and a seed, never a loaded
-file. No C5 test regressed among those run: O1, O2, O3, O5 and O7 pass, and O6's machine screens pass both seeds; O4
-and O8 were still running at hand-over, as the suite is slow under the software renderer.
+file. No C5 test regressed among those run: O1, O2, O3, O4, O5 and O7 pass, and O6's machine screens pass both seeds; O8
+was still running at hand-over, as the suite is slow under the software renderer.
 
 What I did
 - src/render/matkit.js (new): a seeded bake at load of every surface, made the way the Saltline code note's 2.6 and 2.7
@@ -80,7 +80,8 @@ C5 suite result (in progress at hand-over)
 - O5 PASS both seeds (all five world faces used, loaded and served; five dated photographs owed as before).
 - O7 PASS (no line of src names a part on 5.12.9's list; 188 files read).
 - O3 PASS both seeds (indoor adaptation settles to 1.1997; residual share 4.78% against the 6% limit; picture means 0.2218 and 0.2228).
-- O4 and O8 had not finished at hand-over: the full suite was still running them. The base J05 hand-off had both passing
-  on the same look and route code, which this slice does not touch.
+- O4 PASS both seeds (no near-black frame at any stand, on the S01 walk or in the office).
+- O8 had not finished at hand-over: the suite was still running it. The base J05 hand-off had it passing on the same look
+  code, which this slice does not touch.
 - The full suite command: NODE_PATH=/opt/node-tools/node_modules C5_KEYFRAMES=/tmp/kf-final node test/oracles/C5/run.mjs
   /tmp/distL03 --out /tmp/c5-final.json.
