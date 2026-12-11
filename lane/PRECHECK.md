@@ -30,7 +30,7 @@ Small fixes before opening. The line data is the main block: FIT-L01's own-line 
 Needs a design decision. Every part it builds is outside and judged in Unreal (MetaHuman faces, Kiln garments, hair strands, the 5.11.4 asset budgets); the build rule says art the start lacks is owed in HANDOFF.json and never fetched, while the Finish demands keyframes at talk distance pass the rubric. The block needs to say what the browser light form is (proportions, palette, simple garments, adults only, no identical pair) and move the 2026 art bar to the Unreal step or to his PC art. Otherwise the step spends its slices chasing art it cannot make.
 
 ### C2 Sheila's walk-round
-Small fixes. The six approved lines live only in the story bible and scene 01; data/lines/story.json's Sheila rows are marked not final script. Have the story lane put the six lines in the data before C2, or the builder cannot meet the Finish without writing story prose. The verbs sit, smoke and read and 4.3.2's flat are otherwise ready.
+Small fixes. The six approved lines live only in the story bible and scene 01; the Sheila rows in data/lines/story.json that carry the walk-round material are marked not final script. Have the story lane put the six lines in the data before C2, or the builder cannot meet the Finish without writing story prose. The verbs sit, smoke and read and 4.3.2's flat are otherwise ready.
 
 ### C2b The Hook's sound
 Small fix. C2b reads and tests "the played key scenes", but S01 is first proved whole at C4. Either read the written scene scripts or the cue list, or move the key-scene cue pass to C4. The sounds data is otherwise rich enough to be heard.
@@ -42,13 +42,13 @@ Needs a design decision. It builds 2.4.5 whose standard is the paper's truth to 
 Ready, but too big for its share. Twenty-four rows in 1.2 to 1.8 hours: ten talk acts, the 300-line typed set, the AI notice, the runtime content guard, the privacy page, the act menu, the brain switch and S01's whole talk. It will likely overrun or split late. Split the act menu and typed reader from the notice, content guard and privacy, or raise the share. No plan contradiction found in the parts.
 
 ### C4 The Ledger
-Small fixes. S01 still says four layout sizes; C-172 and AX-01 settle three resolutions at three scales. 7.1's and 2.9.1's data lines need the scenes file, which no step builds. The Ledger's pages, the line trace and the Money page in shape only are otherwise coherent.
+Small fixes. S01 still says four layout sizes; C-172 and AX-01 settle three resolutions at three scales. 7.1's data line needs the scenes file, which no step builds. The Ledger's pages, the line trace and the Money page in shape only are otherwise coherent.
 
 ### C7b The rest of the Hook and its traffic
 Small fixes. 4.1.2 leaves open which figures win where map.json's drawn lengths differ from G1, and GD-01's 548 m and 475 m are not recomputed from the drawn graph, yet C7b's Finish is the crossing time as GD-01 sets it. The proof line "S02's way to the chapel" also assumes the priest's-house fare that decision 11 replaced. Rule the map the home of lengths and reconcile the first fare.
 
 ### C8 Fares by landmark
-Small fixes, one later trap. 6.3 (the paper map's opening) is a C8 coverage row but not in the block's Builds or Finish; add it. The step builds four verbs (horn, take, give, buy) that S02 never uses and whose sources are later steps, so they would green unproven. FIT-G7's fare count is an explicit gap. The fare itself, the Money page in words and the flows ledger are ready.
+Small fixes, one later trap. 6.3 (the paper map's opening) is a C8 coverage row but not in the block's Builds or Finish; add it. The step builds four verbs (horn, take, give, buy) that S02 never uses and whose sources are elsewhere (C3, C11, C17, C23, C27), so they would green unproven. FIT-G7's 80 rides have only 31 with words in data/fares.json. The fare itself, the Money page in words and the flows ledger are ready.
 
 ### C8b The radio set and the telephone
 Ready. The sets, the hiss, the band-limited voice and the telephone are data and sound rows that exist. Its "S02's radio calls" prove line leans on S02's text, so it inherits the C9 rows on the way and the fare.
@@ -63,7 +63,7 @@ Small fixes. The envelope job's pay and two TO WRITE steps contradict 2.9.1 and 
 Needs a decision and fixes. S04's start save is the blocker (S03, built at C18, or S02 per FINISH-1). The things data is missing, so the coat, crowbar, envelope and drawer cannot be tested, and the job's cut branch is unwritten. The share also looks small for S04 whole plus CS-16, G13 and G11. Settle the start, add data/things.json, and trim the reads.
 
 ### C12 One owner per fact
-Small fix. The work is code and goldens, not story. 9.3's own text says "Coverage row: none", while COVERAGE-1.csv homes it at C12; make the two agree so the verifier does not leave it todo or orphaned. The double police owner (src/police.js beside src/game/law.js) is the named target and the step is otherwise ready.
+Small fix. The work is code and goldens, not story. 9.3's own text says "Coverage row: none", while COVERAGE-1.csv homes it at C12; make the two agree so the verifier does not leave it todo or orphaned. The block's double police owner (the code map shows src/police.js and src/game/law.js as the likely pair) is the named target and the step is otherwise ready.
 
 ## C5, C6 and C7 (outside this block)
 
