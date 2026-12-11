@@ -15,18 +15,21 @@ route move with the run and the load (the real verifier's was 20261207/R). A4 re
 clean check 1. A5 reached a clean check 1 and its check 2 would
 pass on both seeds: seed 1990's two runs in the script's own c2 had identical details, and
 seed 20261207 was run twice directly (four oracles passing both times, details and records
-identical). The machine's load (10 to 18 on four cores, other lanes running the same
+identical). A5's check 3 run directly passes on both seeds with the route applied complete
+in the records, but the script's applied test reads only the oracle detail and would flag
+it "no applied field" (fault 4). The machine's load (10 to 18 on four cores, other lanes
+running the same
 oracles) forced the stop before c3. C5's check 1 is clean and its check 3 is n/a ("the
 runner takes no --route"), though the real verifier counted check 3; C5-O6
 run directly returns "judge owed", so check 2 would fail a step the verifier passed. The
-full A6 check 3 run and the A4 and C5 runs did not finish.
+A4 and C5 full runs, and A6's c2, c4 and c5, did not finish.
 
-What is next. On a quiet machine run the four commands in lane/REPORT.md to the end and
-fill the report's rows; the A6 check 3 question is already answered by the direct run, so
-the full A6 run matters only for its exact status (fail or flagged after the re-run). Copy
-the verdict files into lane/. Then decide on the faults: 2 (judge-owed oracles fail), 3
-(check 3 n/a where the route is inside the oracle) and 4 (cover check looks for production/
-in the trusted folder) block a Monday landing as it stands.
+What is next. On a quiet machine run the four commands in lane/REPORT.md to the end; the
+A6 check 3 question is answered, so the full A6 run matters for its exact status after the
+re-run and for checks 2, 4 and 5. Copy the verdict files into lane/evidence/. Then decide
+over the faults: 2 (judge-owed oracles fail), 3 (check 3 n/a where the route is inside the
+oracle), 4 (check 3 blind to the route in the records) and 5 (cover check looks for
+production/ in the trusted folder) block a Monday landing as it stands.
 
 The files that matter. lane/REPORT.md (set-up table, commands, results so far, five lines);
 lane/SCRIPT-FAULTS.md (four faults with repros and proposed fixes); the copies at
@@ -35,8 +38,10 @@ lane/SCRIPT-FAULTS.md (four faults with repros and proposed fixes); the copies a
 
 The checks I ran and their results. Selftest 24 of 24. Four build ids match. Check 1 clean
 on every real copy. A5 check 2 passes on both seeds (seed 1990 in the script's run, seed
-20261207 twice directly). A6 c7: flagged 5 of 12. A6 c6: failed on cover_check path. A6
+20261207 twice directly); A5 check 3 passes both seeds with the route applied, but the
+script would flag "no applied field". A6 c7: flagged 5 of 12. A6 c6: failed on
+cover_check path. A6
 check 3: the route-pick run fails O2 on seed 1990 at 3,823; a direct route R on seed
 20261207 fails at 1,053. C5 O6 direct:
 pass false, "judge owed: no verdicts record (C5_VERDICTS)"; C5 check 3: n/a. A4 and C5
-full runs: not finished in this slice.
+full runs, and A6 checks 2, 4 and 5: not finished in this slice.

@@ -1,0 +1,594 @@
+{
+ "verdicts": [
+  {
+   "oracle": "A5-O1",
+   "pass": true,
+   "source": "A5 Finish \"the use key at Sheila opens talk\"; 1.6.8; S01 Must happen (every person he walks up to has a prompt); 5.2.4 (about 1.5 m); 1.1.1 ER-INPUT-01, 8.11.2 (6 steps)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "oracle": "A5-O2",
+   "pass": true,
+   "source": "A5 Finish \"suggested lines carry S01's opening acts\"; 6.7 (suggested lines, Leave always there); data/lines/frank.json suggest.greet; S01 Does 4, Must happen (Leave always offered, typing never moves Tom)",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "oracle": "A5-O3",
+   "pass": true,
+   "source": "A5 Finish \"Escape leaves; no key swallowed afterwards\"; BUILD-METHOD 5 table A5 \"no key swallowed after it\"; 1.1.1 ER-INPUT-01; VERB-BOOK \"Esc pauses\"",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "oracle": "A5-O4",
+   "pass": true,
+   "source": "A5 Finish \"each line shows its subtitle, and is heard once its file has come\"; 6.1.2 and AX-01 (24 units, speaker's name on); AX-02; 3.6.1, 5.6.3, 8.6.1 (2 s or the written line); BUILD-METHOD 4.13",
+   "detail": [
+    {
+     "seed": 1990,
+     "pass": true
+    },
+    {
+     "seed": 20261207,
+     "pass": true
+    }
+   ]
+  }
+ ],
+ "records": [
+  {
+   "seed": 1990,
+   "route": "R",
+   "applied": {
+    "route": "R",
+    "mark": 1936,
+    "replay": 600,
+    "ticked": 8974,
+    "saved": true,
+    "restored": true,
+    "complete": true,
+    "events": [
+     {
+      "route": "R",
+      "at": 1936,
+      "did": "save",
+      "name": "perturb-R"
+     },
+     {
+      "route": "R",
+      "at": 2536,
+      "did": "restore",
+      "name": "perturb-R",
+      "back_to": 1936
+     }
+    ]
+   },
+   "driver": true,
+   "launched": true,
+   "driverSteps": 8974,
+   "atSheila": {
+    "frank": {
+     "x": 126.06,
+     "y": 9.46,
+     "space": "mickeys_office"
+    },
+    "sheila": {
+     "x": 126.52,
+     "y": 11.82,
+     "space": "mickeys_office"
+    },
+    "near": true
+   },
+   "promptNamesSheila": true,
+   "controlBefore": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "talkAt": 1,
+   "talkPanel": {
+    "title": "SHEILA DUNN",
+    "text": "A note, once: when you talk freely, the town answers in words written by an AI. What people know, and what your words do, is decided by the game. Hello there. What do you make of the street these days? I'll leave you to it. FROM THE LEDGER · F2 UNFOLDS SAY LEAVE REPORT A LINE Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger Live voices unavailable here: written lines only."
+   },
+   "panels": [
+    "SHEILA DUNN"
+   ],
+   "controlInTalk": {
+    "movesFrank": false,
+    "picksLine": true,
+    "cutScene": false,
+    "paused": true
+   },
+   "greetShown": [
+    "Hello there."
+   ],
+   "leaveShown": true,
+   "movedInTalk": 0,
+   "subtitles": [
+    {
+     "at": 1,
+     "speaker": "FRANK",
+     "text": "Hello there."
+    },
+    {
+     "at": 1,
+     "speaker": "SHEILA DUNN",
+     "text": "New management."
+    }
+   ],
+   "frankSubtitleAt": 1,
+   "sheilaSubtitleAt": 1,
+   "minSubtitlePx": 26,
+   "voicesArrived": 0,
+   "soundsHeard": 3,
+   "unnamed": 0,
+   "controlAfterSay": {
+    "movesFrank": false,
+    "picksLine": true,
+    "cutScene": false,
+    "paused": true
+   },
+   "leftAt": 1,
+   "panelAfterLeave": false,
+   "controlAfterLeave": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "walkAt": 2,
+   "pauseAt": 1,
+   "faults": 0,
+   "pageErrors": 0,
+   "pageErrorFirst": null
+  },
+  {
+   "seed": 20261207,
+   "route": "P",
+   "applied": {
+    "route": "P",
+    "complete": true,
+    "events": [
+     {
+      "route": "P",
+      "key": "Enter",
+      "action": "tap",
+      "pad": "PadA"
+     },
+     {
+      "route": "P",
+      "key": "KeyW",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0.7071,
+       "y": 0.7071
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyD",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 1
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyW",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 0
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyE",
+      "action": "tap",
+      "pad": "PadA"
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "down",
+      "pad": "PadStickL",
+      "stick": {
+       "x": -1,
+       "y": 0
+      }
+     },
+     {
+      "route": "P",
+      "key": "KeyA",
+      "action": "up",
+      "pad": "PadStickL",
+      "stick": {
+       "x": 0,
+       "y": 0
+      }
+     }
+    ]
+   },
+   "driver": true,
+   "launched": true,
+   "driverSteps": 8424,
+   "atSheila": {
+    "frank": {
+     "x": 126.06,
+     "y": 9.45,
+     "space": "mickeys_office"
+    },
+    "sheila": {
+     "x": 126.52,
+     "y": 11.82,
+     "space": "mickeys_office"
+    },
+    "near": true
+   },
+   "promptNamesSheila": true,
+   "controlBefore": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "talkAt": 1,
+   "talkPanel": {
+    "title": "SHEILA DUNN",
+    "text": "A note, once: when you talk freely, the town answers in words written by an AI. What people know, and what your words do, is decided by the game. Hello there. What do you make of the street these days? I'll leave you to it. FROM THE LEDGER · F2 UNFOLDS SAY LEAVE REPORT A LINE Up, Down: choose. Enter: say it. Tab: your own words. L: the Ledger Live voices unavailable here: written lines only."
+   },
+   "panels": [
+    "SHEILA DUNN"
+   ],
+   "controlInTalk": {
+    "movesFrank": false,
+    "picksLine": true,
+    "cutScene": false,
+    "paused": true
+   },
+   "greetShown": [
+    "Hello there."
+   ],
+   "leaveShown": true,
+   "movedInTalk": 0,
+   "subtitles": [
+    {
+     "at": 1,
+     "speaker": "FRANK",
+     "text": "Hello there."
+    },
+    {
+     "at": 1,
+     "speaker": "SHEILA DUNN",
+     "text": "Yes?"
+    }
+   ],
+   "frankSubtitleAt": 1,
+   "sheilaSubtitleAt": 1,
+   "minSubtitlePx": 26,
+   "voicesArrived": 0,
+   "soundsHeard": 6,
+   "unnamed": 0,
+   "controlAfterSay": {
+    "movesFrank": false,
+    "picksLine": true,
+    "cutScene": false,
+    "paused": true
+   },
+   "leftAt": 1,
+   "panelAfterLeave": false,
+   "controlAfterLeave": {
+    "movesFrank": true,
+    "picksLine": false,
+    "cutScene": false,
+    "paused": false
+   },
+   "walkAt": 2,
+   "pauseAt": 1,
+   "faults": 0,
+   "pageErrors": 0,
+   "pageErrorFirst": null
+  }
+ ]
+}

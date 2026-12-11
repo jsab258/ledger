@@ -71,7 +71,27 @@ in the oracle folder's README or runner header (for example "route: internal") a
 present, run the runner once with LEDGER_ROUTE=pick in the environment and require the
 records to show the route applied, as check 3 already does for the other steps.
 
-## 4. Check 6's cover check looks for production/ inside the trusted tools folder
+## 4. Check 3 cannot see the route applied in the runners' records
+
+What happened. Run directly with `--route pick`, A5's four oracles pass on both seeds, and
+the result file's top-level `records` show the route applied complete (seed 1990 route R,
+mark 1936, replay 600, saved and restored; seed 20261207 route P, complete). Feeding that
+same file to the script's own `read_results` and the check 3 test gives:
+
+    fails: []   shown: False   unshown: False
+
+so check 3 would report "route pick: 4 pass, but the records do not show the route applied
+(no applied field): read them" and flag it. The real A5 verifier passed check 3. The cause:
+`read_results` reads each oracle's `detail` field only, and A5's and A6's details are just
+`[{seed, pass}]`; the route lives in the separate top-level `records` key. A4 escapes it
+because its O2 detail carries `routeApplied`.
+
+Proposed fix. When the runner's file has a top-level `records` array (A4, A5 and A6 all
+write one), search it too for `"complete": true` and the route's own event list, and use
+the oracle's detail as the first source. Selftest case: a runner that reports only per-seed
+passes but writes applied routes in `records` is a pass.
+
+## 5. Check 6's cover check looks for production/ inside the trusted tools folder
 
 What happened. On the A6 replay, check 6 failed:
 
@@ -90,7 +110,7 @@ copy's production/lane/build-plan to it, as the script already passes the copy's
 COVERAGE-1.csv; the prompt and blueprint are read-only data, not code. Add a selftest case
 that runs the real cover_check.py, not a stub.
 
-## 5. A note, not a fault: which "branch head" the guard wants
+## 6. A note, not a fault: which "branch head" the guard wants
 
 The brief gave the step branch's head "when the Opus verifier started" as c1005b86. That
 commit is the *state-only* line the verifier merged; the copy it checked was c63ef37e6,
