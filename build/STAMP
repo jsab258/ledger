@@ -1,8 +1,8 @@
 {
- "run": "hb-20261210-1951-verify",
- "role": "verify",
- "step": "C6",
- "claimed": "2026-12-10T18:51:13+00:00",
- "refreshed": "2026-12-10T19:24:04+00:00",
- "state": "stopped"
+ "run": "advisor-20261211-keyguard",
+ "role": "advisor",
+ "step": "keyguard",
+ "claimed": "2026-12-11T13:36:22+00:00",
+ "refreshed": "2026-12-11T13:36:22+00:00",
+ "state": "claimed"
 }
