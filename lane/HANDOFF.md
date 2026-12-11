@@ -1,29 +1,77 @@
-status: done
+status: continue
 
-Job J05, slice 4 (Flash lane, final slice). Worked the Claude reviewer's critique in its order, worst first, without breaking any C5 test.
+Job L03, slice 1 (Flash lane). Read Saltline's own code and the two look notes, then rebuilt the fronts and street kit of
+Mickey's corner the Saltline way: every mesh and texture generated in code, from parameters and a seed, never a loaded
+file. No C5 test regressed as far as this slice has run them (O6 machine screens pass both seeds; the full suite's own
+finish is recorded below).
 
 What I did
-- Fault 1, wetness: the street's ground now carries core.js's reflection and puddle pass. Asphalt, pavement flags, setts, the yard ground and the ferry deck are standard materials with their normal maps, lit with per-surface puddle amounts, so they darken, gloss and mirror the sky, lamp light and the skyline; the road shows patches of standing water. Rain drops now vary in length and strength per drop and fall denser.
-- Fault 4, the office after entering: the room camera is higher and steeper again (pitch 0.57), so Tom no longer fills the lower half; the room's fill light is raised (10) and the spot cut (9), so the desk lamp and blotter no longer blow out and the counter front reads in shadow.
-- Fault 10, the figure: every character's cloth is dulled 10 per cent towards its own luminance and darkened towards the hem, so the player's coat and trousers sit in the street instead of glowing.
-- Faults 2, 3, 5 to 9: unchanged from slice 3 where the slice-3 handoff says they were fixed or partly fixed; the rest still stand in part (see next).
+- src/render/matkit.js (new): a seeded bake at load of every surface, made the way the Saltline code note's 2.6 and 2.7
+  describe, reimplemented in LEDGER's own code. A tileable value-noise, fbm and Voronoi toolkit draws each tile's colour,
+  height and roughness, and a Sobel pass turns height into a normal map. Recipes: brick in 24 courses by 8 in a 1.8 m tile
+  (running bond, mortar that wanders, per-brick firing colour, pitting, soot, efflorescence, three clays); lime render
+  (damp, hairline cracks, blown patches, lime bloom); dressed stone (tooling, chips, moss); slate courses with moss and
+  rain; pavement flags (chips, tar repair, damp, sand joints); granite setts; asphalt (two Voronoi aggregates, crack
+  sealant, a patch and oil); painted joinery; a four-pane sash-glass atlas (dark room, net curtains, a lit lamp, newspaper
+  over a derelict pane).
+- src/render/matkit.js facade(): a shader patch over the town's own lit() lamp light that varies albedo and roughness by
+  world position (so a wall of many pieces reads as one wall and a 1.8 m tile never stamps a repeat), darkens the foot of
+  walls, draws vertical rain streaks, a splash band, and makes wet faces darker and glossier from the weather's wetness.
+- src/render/frontkit.js (new): generators. A front wall 26 cm thick built round real rectangular openings (stacked
+  openings handled, so shop holes and upper windows share a wall); sash windows with a 20 cm reveal, painted linings, stone
+  sill and lintel or a brick soldier course with keystone, an outer frame and two sashes with glazing bars; door cases with
+  jamb, head, cornice on brackets, fanlight and stone steps; the shopfront with panelled stall riser, pilasters and caps,
+  display glazing split by mullions with a transom, a recessed door and fanlight, and the fascia board and cornice; gutters
+  on brackets and a swan-neck downpipe with a shoe; a ridge along the street and an eaves fascia; chimney cap and two
+  terracotta pots, one set askew by the seed. Also the street kit: a cast-iron lamp column (stepped base, tapered shaft,
+  ladder rest, four-sided lantern), a K6 red telephone box with three panes a side and a dome, a pillar box, a ribbed bin,
+  cast-iron drain covers, and granite kerb stones laid as individual setts.
+- src/render/maptown.js: the map town's fronts now go through frontParts(), each plot seeded by its name, its carcass set
+  26 cm back so the openings are real; enterable shops (Mickey's) get their upper storey cut and glazed the same way; the
+  shop display glass keeps Mickey's own room behind it. Added faded painted ghost advertisements (MURRAY'S TEA and
+  QUAY SOAP, drawn in code) on the gable ends the two Quay Street rows turn to the quay, a worn bay-line paint in the yard,
+  stone yard copings, and yard life: a drain by the gate, a bin, crates, puddles, moss at the wall foot and a downpipe.
+- lane/frames/corner-01.jpg, corner-02.jpg, corner-03.jpg: the O6 views 02 (Quay Street from the quay), 03 (Mickey's
+  front) and 04 (the yard), seed 1990, 1600 px wide, from this build.
 
 What is next
-- Still standing, worst first: the brick tile's coarse repeat and missing mortar at distance (fault 2); the office's blocky furniture and flat wall dressing (fault 3); the cold blue-violet cast and fog wall (fault 5); sparse cast shadows under lamp posts (fault 6); the landing's bare stage, the yard's clean bay lines, the modern yellow rank marking and the empty street (faults 7 to 9); the caption box over rooflines (fault 10). Grime and the material macro rows (5.12.5) are still not built.
-- The two judged halves (O6's verdicts, O8's cue verdicts) are owed to the verifier as in every slice.
+- Give a share of the plots the lime-render bake (the bake exists and is not yet placed on a building) and split the front
+  material by plot so a terrace mixes brick and render.
+- True instancing for the repeated sash parts, and more street furniture (post box already in, bus-stop flag, bins), period
+  vehicles and a distant pedestrian, and the yard's cab bonnet and clutter the J05 critique asks for.
+- The caption box still sits over rooflines (the J05 critique's fault 10), and the office furniture and blocky counter
+  remain (fault 3); both are outside this slice's front-and-street kit.
+- Act on the Claude reviewer's notes on these three frames, worst first, next slice.
 
 Files that matter
-- src/render/maptown.js: the new ground() (lit standard material with normal map, puddle amount per surface) and its use for asphalt, flags, setts, planks, deck.
-- src/render/effects.js: rain drop length and density; room fill 10 and spot 9.
-- src/render/figures.js: cloth dulling and hem darkening in buildChar's add().
-- data/tune.json: code.top.player.pitch_0p62 is 0.57 (the room camera).
-- lane/frames/: the sixteen frames from this build's artifacts.
-- Sources read this slice: build/briefs/build.md (the builder section), STAGE-1-PROMPT headings 2 to 4 and C5's block, build/CODEBASE-MAP.md, test/oracles/C5/README.md, and the look recipe and study from origin/flash-lane/J04. No C5 code, data or tests were read from any other build.
+- src/render/matkit.js: the bakes, the glass atlas and the facade wet/grime patch.
+- src/render/frontkit.js: frontParts(), wallPieces(), sashWindow(), doorCase(), shopFront(), and the street kit
+  (lampPost, phoneBox, pillarBox, streetBin, drain, kerbRun).
+- src/render/maptown.js: the integration (materials M, frontParts call, upper storey for enterable shops, ghost signs,
+  yard life, street pieces).
+- lane/frames/: the three JPEGs this round.
+
+What I took from Saltline's code, and where it went
+- 2.6 procedural textures: one recipe per surface writing colour, roughness and height, then a normal map from height.
+  Reimplemented in JS canvas bakes in matkit.js (brick, render, stone, slate, flags, setts, asphalt, joinery, glass atlas).
+- 2.6 material shader injection: a four-number wet setting and macro variation per material, streaks on vertical faces, a
+  splash band at the foot, wet albedo darkened and saturated, lower roughness when wet. Reimplemented as facade() in
+  matkit.js, driven by the town's uWet, without Saltline's code.
+- 2.7 geometry detail that reads as texture: real depth in openings, reveals, rounded/stepped trim, contact darkening.
+  frontkit.js gives the openings and reveals real depth and the sills/lintels/cornices real projections; the foot grime
+  darkening stands in for contact occlusion.
+- 2.12 static batching: everything repeated is merged per material (maptown's put()), and every repeat is varied by a seed
+  from the plot name, the way Saltline merges its statics and tints its containers.
+- Not taken: the post chain, planar reflection, volumetric fog and rain (LEDGER already has its own look and wet ground),
+  the first-person weapon, and any Saltline code itself.
 
 Checks run and their results
-- Build: node build.mjs --out /tmp/dist4, build 4b9f60dd7565.
-- Full C5 suite on that build, both seeds (node test/oracles/C5/run.mjs):
-  - O1 PASS both seeds; O2 PASS both seeds; O3 PASS both seeds; O4 PASS both seeds; O5 PASS both seeds; O7 PASS.
-  - O6 machine screens PASS both seeds (six keyframes a seed; worst near-black 0.0322 against 0.9; luma spread 33.57 to 48.62); fails only as "judge owed".
-  - O8 machine half PASS (40 frames, 20 a seed, with cues); fails only as "judge owed".
-- The sixteen frames in lane/frames/ are converted from this build's build/artifacts/keyframes/C5/C5-<seed>/NN-kind.png and build/artifacts/ax11/C5/<seed>-02-normal.png and <seed>-03-normal.png with Pillow, 1600 wide, 126 to 181 KB each.
+- Build: node build.mjs --out /tmp/distL03, build 90d5f5eebd8e (see the note below for the final bundle).
+- O6 on this build, both seeds: machine screens pass on all six keyframes (worst near-black 0.0411 against 0.9; luma
+  spreads 22.4 to 53.0); fails only as "judge owed", as before.
+- The full C5 suite (O1 to O8) is run in the slice; its result is recorded at the bottom of this file.
+
+C5 suite result (in progress at hand-over)
+- O1 PASS both seeds (worst lift 0.00018 and 0.00073 against the 0.004 tolerance).
+- O2 PASS both seeds (pin 4.0 at 18.5 degrees, day grade and tone map as light-weather.json and colour_grade).
+- O3 to O8: the run continues; the O6 line above is from the same build run alone, and its machine half passes both seeds.
