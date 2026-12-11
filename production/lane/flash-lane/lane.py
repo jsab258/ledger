@@ -338,7 +338,7 @@ def start_script(q, workers, claim):
         if os.environ.get("LANE_FAKE"):
             cmd = "%s %s" % (os.environ["LANE_FAKE"], i)
         else:
-            cmd = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN %s timeout --kill-after=60 %d claude -p "
+            cmd = ("env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_OAUTH_TOKEN -u LEDGER_CLAUDE_KEY %s timeout --kill-after=60 %d claude -p "
                    "\"Read %s and do what it says.\" --output-format json --max-turns 400 "
                    "--allowedTools \"Bash,Read,Write,Edit,Glob,Grep\" --permission-mode acceptEdits") % (
                        FLASH_VARS, secs, os.path.join(HOME, "slice-%s.md" % i))
@@ -539,8 +539,12 @@ def price(out_path, start, end):
     return NO_TOKENS_DOLLARS, "not reported", None
 
 
+KEY_SHAPES = re.compile(rb"sk-ant-[A-Za-z0-9_\-]{16,}|sk-[A-Za-z0-9]{32,}")  # an Anthropic or DeepSeek key's shape
+
+
 def guard_and_commit(d, msg):
-    """Stage everything in the copy, drop what breaks the size rules (named in the result), commit if anything."""
+    """Stage everything in the copy, drop what breaks the size rules or holds a key-shaped string (named in the
+    result), commit if anything. The repository is public: a key in a file never leaves the machine."""
     git(d, "add", "-A")
     staged = [x for x in git(d, "diff", "--cached", "--name-only", "-z").split("\0") if x]
     dropped, total = [], 0
@@ -549,6 +553,14 @@ def guard_and_commit(d, msg):
         if not os.path.isfile(f):
             continue
         n = os.path.getsize(f)
+        try:
+            if KEY_SHAPES.search(open(f, "rb").read()):
+                dropped.append("%s (holds a key-shaped string; not committed)" % p)
+                git(d, "rm", "-q", "--cached", "--", p, check=False)
+                os.remove(f)
+                continue
+        except OSError:
+            pass
         frame = p.startswith("lane/frames/") and p.lower().endswith((".jpg", ".jpeg"))
         if n > (MAX_FRAME if frame else MAX_FILE) or (p.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".zip", ".wasm", ".glb")) and not frame):
             dropped.append("%s (%d bytes)" % (p, n))
@@ -753,7 +765,7 @@ def selftest():
     fake = os.path.join(root, "fake.sh")
     open(fake, "w").write("#!/bin/bash\nmkdir -p lane lane/frames\necho \"work $1\" > lane/work.txt\n"
                           "if [ \"$1\" = W1 ]; then printf 'status: done\\nall of it\\n' > lane/HANDOFF.md; head -c 2000 /dev/zero > lane/frames/a.jpg; "
-                          "head -c 1500000 /dev/zero > big.bin; else printf 'status: continue\\nmore\\n' > lane/HANDOFF.md; fi\n"
+                          "head -c 1500000 /dev/zero > big.bin; echo sk-ant-api03-FAKEFAKEFAKEFAKEFAKE > lane/leak.txt; else printf 'status: continue\\nmore\\n' > lane/HANDOFF.md; fi\n"
                           "echo '{}'\n")
     os.chmod(fake, 0o755)
     qf = os.path.join(root, "QUEUE.json")
@@ -784,9 +796,10 @@ def selftest():
     check("end writes the row with the dollars", "row:" in out and "US$0.60" in out and "W1 slice 1 done" in out, out)
     fetch(repo, PREFIX + "W1")
     st1 = json.loads(show(repo, "refs/remotes/origin/" + PREFIX + "W1", "lane/STATE.json"))
-    check("W1 pushed done, its frame kept, the 1.5 MB file dropped",
+    check("W1 pushed done, its frame kept, the 1.5 MB file and the key-shaped file dropped",
           st1["status"] == "done" and show(repo, "refs/remotes/origin/" + PREFIX + "W1", "lane/frames/a.jpg") is not None
           and show(repo, "refs/remotes/origin/" + PREFIX + "W1", "big.bin") is None and st1.get("frames_at") == "lane-test-1"
+          and show(repo, "refs/remotes/origin/" + PREFIX + "W1", "lane/leak.txt") is None
           and st1["runs"][-1].get("dropped"), json.dumps(st1)[:400])
     sha, lock, spend = lock_read(repo)
     check("the lock released with the firing in SPEND", lock.get("state") == "stopped" and len(spend["firings"]) == 1
