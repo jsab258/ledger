@@ -1,7 +1,7 @@
 {
  "id": "J01",
  "slices": 1,
- "status": "continue",
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261211-1418",
@@ -16,8 +16,8 @@
     "output": 108237
    },
    "window": "off-peak",
-   "status": "continue",
-   "note": "lane/HANDOFF.md's first line is not a status line"
+   "status": "done",
+   "note": "advisor, 11 Dec 15:05: the hand-off's status line (done) sat under a heading, which lane.py then read as continue; lane.py now reads it there"
   }
  ],
  "minutes": 30.6,
