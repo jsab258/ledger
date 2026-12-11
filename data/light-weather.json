@@ -7774,5 +7774,46 @@
   "src": "decision 24 Nov; brief",
   "chosen": true,
   "rule": "the game shows local civil time. At 02:00 BST on Sunday 28 Oct 1990 the clock reads 01:00 GMT again and that hour (01:00 to 02:00) is played twice. Routines keyed to clock time simply hold, so night people stay put. Sun times before 28 Oct are BST, after are GMT (the days table already is)."
+ },
+ "look": {
+  "id": "look",
+  "src": "5.12.2; 5.4.3; builder's first values marked",
+  "tone_map": {
+   "agx_share": 0.25,
+   "aces_input_gain": 1.3,
+   "src": "5.12.2 step 4 (a fixed blend of ACES and AgX at 0.25 AgX)"
+  },
+  "adaptation": {
+   "key": 0.12,
+   "power": 0.85,
+   "tau_s": 1.5,
+   "outdoor_min": 0.6,
+   "outdoor_max": 1.0,
+   "indoor_min": 0.6,
+   "indoor_max": 2.0,
+   "indoor_first_value": 1.5,
+   "src": "5.12.2 step 2; indoor_first_value builder's first value (a dim shop), to be measured in the next slice"
+  },
+  "scene_gain": {
+   "day": 0.295,
+   "night_lift": 1.49,
+   "pin_top": 4.0,
+   "src": "builder's first value checked against the approved day pin (RULINGS 29 Oct), 5.12.2 step 2"
+  },
+  "room_light_share": {
+   "value": 0.31,
+   "src": "builder's first value: a shop lamp the day pin can hold (LOOK-STUDY 2.2)"
+  },
+  "finish": {
+   "grain": 0.02,
+   "grain_fps": 24,
+   "dither": 0.00392,
+   "src": "5.12.2 step 8; grain 0.02 at 24 fps in display space, dither plus or minus 1/255"
+  },
+  "sky": {
+   "lower": 0.92,
+   "src": "LOOK-STUDY 2.8: the overcast gradient lowered so the grey day sits below the white point"
+  },
+  "chosen": true
  }
 }

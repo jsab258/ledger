@@ -520,12 +520,14 @@ export function shopInsideTex() {
   }
   return tex(c, true);
 }
+// C5 (5.12.9 item 12): every face the world draws is a face the page loads from the game's own folder and lists in
+// data/letters-and-print.json world_faces (src/render/faces.js). No modern display face, no unlisted fallback.
 const FONTS = {
-  cab: '700 %px Oswald, Impact, sans-serif',
-  slab: '400 %px "Alfa Slab One", Georgia, serif',
-  serif: '900 %px "Playfair Display", Georgia, serif',
-  round: '600 %px Fredoka, "Arial Rounded MT Bold", sans-serif',
-  script: '400 %px Yellowtail, "Brush Script MT", cursive',
+  cab: '700 %px Oswald, sans-serif',
+  slab: '400 %px "Alfa Slab One", serif',
+  serif: '900 %px "Marcellus SC", serif',
+  round: '600 %px Fraunces, serif',
+  script: '400 %px Fraunces, serif',
   type: '700 %px "Courier Prime", monospace',
   plain: '700 %px Oswald, sans-serif',
 };

@@ -66,5 +66,18 @@ const ART = /^(people(_lo)?\.jpg|people\.txt|tx_(road|plaza|wood|plaster|stone)_
 if (fs.existsSync(art)) {
   for (const f of fs.readdirSync(art)) if (ART.test(f)) fs.copyFileSync(path.join(art, f), path.join(out, f));
 } else owed.push('the art (13 picture and rig files) is not in this build: owed, never fetched');
+// C5 (5.12.9 item 12): the world's face files and their licence texts, copied as data/letters-and-print.json
+// world_faces names them, served from the game's own folder.
+const letters = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'letters-and-print.json'), 'utf8'));
+fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
+let faces = 0;
+for (const f of letters.world_faces || []) {
+  for (const [src, dest] of [[f.file, f.served], [f.licence_text, f.licence_served]]) {
+    if (!src || !dest) continue;
+    const sp = path.join(HERE, src);
+    if (fs.existsSync(sp)) { fs.copyFileSync(sp, path.join(out, dest)); faces++; }
+    else owed.push(`${src} (a world face's file) is not in the build: owed, never fetched`);
+  }
+}
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
-console.log(`built ${outfile} ${kb(outfile)} build ${id}${haveTown ? '' : ' | NO REAL TOWN (scratch)'}${owed.length ? ' | ' + owed.join('; ') : ''}`);
+console.log(`built ${outfile} ${kb(outfile)} build ${id} | faces ${faces}${haveTown ? '' : ' | NO REAL TOWN (scratch)'}${owed.length ? ' | ' + owed.join('; ') : ''}`);

@@ -26,6 +26,7 @@ import { OLD } from './render/core.js';
 import { buildRooms, rooms } from './render/rooms.js';
 import { G, resetState, day, hour, setPaused, PAUSE, pausedWhile } from './state.js';
 import { initEnv, simStep, neverLeftAway, simStopwatch } from './clock.js';
+import { lookStep, lookRead } from './render/look.js';
 import { initPeople, placeAll } from './routines.js';
 import { townLevel } from './gossip.js';
 import { ROOMS } from './map.js';
@@ -470,6 +471,7 @@ async function boot() {
   for (const f of spineFaults()) gameHook().faults.push(f);
   // a page built without the compiled town (build.mjs --scratch-no-town) says so, so it can never pass as the game
   if (typeof __LEDGER_NO_TOWN__ !== 'undefined' && __LEDGER_NO_TOWN__) gameHook().faults.push('town: this page was built without the real town (a scratch build for plumbing checks); it is not the game');
+  hook.look = lookRead; // C5: the look's state, and the eye's switch
   hook.stepBy = hook.step;
   hook.step = fixedStep;
   // The budget rows as this page reads them (8.11.1; TP-06.1 the frame's, TP-06.2 the logic step's, the town step's)
@@ -1400,6 +1402,7 @@ function fixedStep() {
     JOBS.due(clock().tick);
     lap(P_JOBS);
     logic(STEP_SECONDS);
+    lookStep(STEP_SECONDS); // C5: the eye advances on the logic step's clock, never the frame's
     JOBS.work();
     lap(P_JOBS);
     const town = JOBS.close() + townSpentMs();
