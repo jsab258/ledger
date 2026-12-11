@@ -1,0 +1,9 @@
+status: done
+
+What I did. Read the brief, then the C1 to C12 block of STAGE-1-PROMPT.md heading 5 (14 steps: C1, C1b, C2, C2b, C2c, C3, C4, C7b, C8, C8b, C9, C10, C11, C12), each step's COVERAGE-1.csv rows, the blueprint parts it names, the data files it reads, build/CODEBASE-MAP.md, src/ and the harness. Wrote lane/PRECHECK.csv (29 problems, each with the quote, its file, the cost and a one-sentence fix) and lane/PRECHECK.md (the ten most likely to cost a session, then each step's readiness). Committed as 46fb22a9e. No plan, data or code file was changed.
+
+What is next. Nothing in this job. The advisor should take the top three first: S04 starts from a save that does not exist (S03 is built at C18; S04 starts from S02 in FINISH-1); S02's story text is stale on the first fare's destination, price and way; data/things.json is missing. If the title's C1 to C12 is meant to include the look steps C5, C6 and C7, they were not pre-checked: C5 is green, C6 is building (a pre-check is too late) and C7 was only looked at, with no new fault found. A second slice could take C7 and re-check the C1 to C12 rows once the data is fixed.
+
+Files that matter. lane/PRECHECK.csv and lane/PRECHECK.md. The sources behind the top rows: ONE-SHOT-PROMPT.md S01, S02, S04; FINISH-1.md item 1; STAGE-1-PROMPT.md C1 to C12; COVERAGE-1.csv rows 6.3, CS-16, CS-32, INV-01 to INV-29; data/things.json (absent), data/scenes (absent), data/jobs/envelope_landing.json, data/lines/own-*.json, data/lines/story.json, data/sounds.json, data/verbs.json.
+
+Checks. The CSV parses as 29 rows with the seven columns and 14 steps represented. Both files are committed. The copy has no tools/, so part.py and the ready-start check were not run; no build/pc/MEDIA.json and no C# Core files are in the checkout; the game was not run. Every finding is from the written plans, coverage and data against the code map, not from play.
