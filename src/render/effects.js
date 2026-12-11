@@ -5,12 +5,18 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+
 import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
 import { WATER } from '../map.js';
+import { MeasurePass, measureDue, lookMeasured, lookNow } from './look.js';
+import LW from '../../data/light-weather.json' with { type: 'json' };
+const LOOK_EYE = LW.look.eye;
+const LOOK_SPLIT = LW.look.split_tone;
+const LOOK_CURVE = LW.colour_grade.tone_curve;
+
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
 let renderer,
@@ -21,6 +27,7 @@ let renderer,
   composer,
   bloom,
   grade,
+  measure,
   sky,
   sun,
   hemi,
@@ -58,7 +65,8 @@ export function initRenderer(cv) {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
   // the harness reads what is drawn through this renderer (harness/reads: attach, view, drawn, doors)
   if (window.__ledgerReads && window.__ledgerReads.attach) window.__ledgerReads.attach(renderer);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  // 5.12.2's first line: the renderer's own tone mapping is off; the grade maps and encodes the picture
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
@@ -109,14 +117,10 @@ export function initRenderer(cv) {
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
       fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uTime; uniform sampler2D tNoise; varying vec3 vD;
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
-        vec2 p = d.xz / (h + 0.18), u1 = p * 0.07 + vec2(uTime * 0.0016, uTime * 0.0006), u2 = p * 0.19 + vec2(uTime * 0.0042, -uTime * 0.0011);
-        float lo = texture2D(tNoise, u1).r * 0.55 + texture2D(tNoise, u1 * 2.3 + 0.37).g * 0.3 + texture2D(tNoise, u1 * 5.1).b * 0.15;      // the high deck, slow
-        float hi = texture2D(tNoise, u2).g * 0.6 + texture2D(tNoise, u2 * 2.9 + 0.11).r * 0.4;                                             // low scud, quicker
-        float cl = smoothstep(0.3, 0.75, lo), sc = smoothstep(0.5, 0.8, hi) * 0.55;
-        c *= 0.66 + 0.52 * lo; c = mix(c, c * 0.6, sc); c += (cHor - c) * 0.25 * cl * (1.0 - h);
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
-        c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * (0.35 + 0.9 * lo); c += uDusk * vec3(0.5, 0.2, 0.25) * sc * 0.25 * west;
-        c += cGlow * uGlow * pow(1.0 - h, 7.0) * (0.5 + 0.7 * lo);
+        c *= 0.92;
+        c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.35;
+        c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.5;
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
@@ -278,10 +282,12 @@ export function resize(rebuild) {
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 0.92);
+    // the eye's measure of the raw scene, before bloom and before exposure (5.12.2 step 2; look.js)
+    measure = new MeasurePass();
+    composer.addPass(measure);
+    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.4, 0.6, 0.9);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
-    composer.addPass(new OutputPass());
     grade = new ShaderPass({
       uniforms: {
         tDiffuse: { value: null },
@@ -290,15 +296,66 @@ export function resize(rebuild) {
         uFade: { value: 1 },
         uNight: { value: 0 },
         uLight: { value: 1 },
+        uExposure: { value: 4 },
+        uWB: { value: new THREE.Vector3(1, 1, 1) },
+        uLift: { value: new THREE.Vector3() },
+        uGamma: { value: new THREE.Vector3(1, 1, 1) },
+        uGain: { value: new THREE.Vector3(1, 1, 1) },
+        uContrast: { value: 1.06 },
+        uSat: { value: 0.8 },
+        uAgx: { value: 0.25 },
+        uVignette: { value: 0.3 },
+        uGrain: { value: 0.18 },
+        uShadow: { value: new THREE.Vector3(1, 1, 1) },
+        uHigh: { value: new THREE.Vector3(1, 1, 1) },
+        uSplit: { value: 0 },
+        uAberr: { value: 0.0013 },
       },
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uHurt; uniform float uFade; uniform float uNight; uniform float uLight; varying vec2 vUv;
-        void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; float l = dot(c, vec3(0.299, 0.587, 0.114));
-          c = mix(vec3(l), c, 0.88); c *= mix(vec3(0.965, 1.0, 1.05), vec3(1.07, 0.99, 0.88), uNight); c += vec3(-0.010, 0.004, 0.016) * (1.0 - l); c += vec3(0.028, 0.010, -0.02) * smoothstep(0.45, 1.0, l);
-          vec2 q = vUv - 0.5; float vd = length(q * vec2(1.0, 1.12)); float vig = smoothstep(mix(0.70, 1.04, uLight), mix(0.13, 0.34, uLight), vd); c *= mix(mix(0.20, 0.74, uLight) - 0.07 * uNight, 1.0, vig);
-          float g = fract(sin(dot(vUv * vec2(1920.0, 1080.0) + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453); c += (g - 0.5) * 0.04;
-          c = mix(c, vec3(0.22, 0.0, 0.0), uHurt * (1.0 - vig) * 0.85); gl_FragColor = vec4(c * uFade, 1.0); }`,
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uHurt, uFade, uNight, uLight, uExposure, uContrast, uSat, uAgx, uVignette, uGrain, uSplit, uAberr;
+        uniform vec3 uWB, uLift, uGamma, uGain, uShadow, uHigh;
+        varying vec2 vUv;
+        vec3 RRT(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.432951) + 0.238081; return a / b; }
+        vec3 aces(vec3 c){ const mat3 IN = mat3(0.59719,0.07600,0.02840, 0.35458,0.90834,0.13383, 0.04823,0.01566,0.83777);
+          const mat3 OUT = mat3(1.60475,-0.10208,-0.00327, -0.53108,1.10813,-0.07276, -0.07367,-0.00605,1.07602);
+          c = c / 0.6; c = IN * c; c = RRT(c); c = OUT * c; return clamp(c, 0.0, 1.0); }
+        vec3 agx(vec3 c){ const mat3 IN = mat3(0.856627153315983,0.137318972929847,0.11189821299995, 0.0951212405381588,0.761241990602591,0.0767994186031903, 0.0482516061458583,0.101439036467562,0.811302368396859);
+          const mat3 OUT = mat3(1.1271005818144368,-0.1413297634984383,-0.14132976349843826, -0.11060664309660323,1.157823702216272,-0.11060664309660294, -0.016493938717834573,-0.016493938717834257,1.2519364065950405);
+          const mat3 TO = mat3(1.6605,-0.1246,-0.0182, -0.5876,1.1329,-0.1006, -0.0728,-0.0083,1.1187);
+          const mat3 FROM = mat3(0.6274,0.0691,0.0164, 0.3293,0.9195,0.0880, 0.0433,0.0113,0.8956);
+          c = FROM * c; c = IN * c; c = max(c, vec3(1e-10)); c = log2(c);
+          c = clamp((c + 12.47393) / 16.5, 0.0, 1.0);
+          vec3 x2 = c * c, x4 = x2 * x2;
+          c = 15.5 * x4 * x2 - 40.14 * x4 * c + 31.96 * x4 - 6.868 * x2 * c + 0.4298 * x2 + 0.1191 * c - 0.00232;
+          c = OUT * c; c = pow(max(c, vec3(0.0)), vec3(2.2)); c = TO * c; return clamp(c, 0.0, 1.0); }
+        vec3 enc(vec3 c){ c = clamp(c, 0.0, 1.0); return mix(12.92 * c, 1.055 * pow(c, vec3(0.4166667)) - 0.055, step(vec3(0.0031308), c)); }
+        vec3 tcurve(vec3 c){ vec3 y = c * 0.833333;
+          y = mix(y, 0.15 + (c - 0.18) * 1.03125, step(0.18, c));
+          y = mix(y, 0.48 + (c - 0.5) * 1.0, step(0.5, c));
+          y = mix(y, 0.8 + (c - 0.82) * 0.944444, step(0.82, c)); return y; }
+        void main(){
+          vec2 q = vUv - 0.5; float r2 = dot(q, q);
+          vec3 c;
+          c.r = texture2D(tDiffuse, vUv - q * r2 * uAberr).r;
+          c.g = texture2D(tDiffuse, vUv).g;
+          c.b = texture2D(tDiffuse, vUv + q * r2 * uAberr).b;
+          c *= uExposure * uWB;
+          c = pow(max(c * uGain + uLift, vec3(0.0)), vec3(1.0) / uGamma);
+          c = mix(aces(c), agx(c), uAgx);
+          c = tcurve(enc(c));
+          c = (c - 0.5) * uContrast + 0.5;
+          float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          c = mix(vec3(l), c, uSat);
+          c *= mix(vec3(1.0), uShadow, (1.0 - smoothstep(0.03, 0.55, l)) * uSplit);
+          c *= mix(vec3(1.0), uHigh, smoothstep(0.03, 0.55, l) * uSplit);
+          float vd = length(q * vec2(1.0, 1.12));
+          float vig = smoothstep(mix(0.70, 1.04, uLight), mix(0.13, 0.34, uLight), vd);
+          c *= mix(1.0 - uVignette * 0.5, 1.0, vig);
+          float g = fract(sin(dot(vUv * vec2(1920.0, 1080.0) + uTime * 61.0, vec2(12.9898, 78.233))) * 43758.5453);
+          c += (g - 0.5) * (0.02 * uGrain * 5.0 + 0.0077);
+          c = mix(c, vec3(0.22, 0.0, 0.0), uHurt * (1.0 - vig) * 0.85);
+          gl_FragColor = vec4(c * uFade, 1.0); }`,
     });
     composer.addPass(grade);
     if (reflRT) reflRT.dispose();
@@ -321,7 +378,7 @@ export function setInside(room) {
   U.uInside.value = room ? 1 : 0;
   if (room) {
     roomLight.position.set(room.ox, 2.9, room.oz + 0.6);
-    roomLight.intensity = 34;
+    roomLight.intensity = 34 * ((LOOK_EYE && LOOK_EYE.room_light_share) || 0.2);
     roomLight.color.set(
       room.k === 'chapel' ? '#ffe2b0' : room.k === 'fish' || room.k === 'laund' ? '#e8f0ff' : '#ffd9a0',
     );
@@ -382,6 +439,18 @@ export function setBlobs(list) {
   blobs.instanceMatrix.needsUpdate = true;
 }
 
+// White balance as channel gains from the state's temperature (7000 K day is near neutral; warmer states lift red).
+const wbTmp = new THREE.Vector3();
+function whiteBalance(K) {
+  const t = Math.max(1, K) / 100;
+  const r = t <= 66 ? 255 : 329.698727446 * Math.pow(t - 60, -0.1332047592);
+  const g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+  const b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  // relative to the day's 7000 K, so a grey day stays neutral and a warm night reads warm
+  return wbTmp.set(r / 255, g / 255, b / 255);
+}
+let lastWBK = 0;
+
 let acc = 0,
   frames = 0,
   cool = 0;
@@ -439,7 +508,7 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 : lerp(3.1, 0.62, n);
+  hemi.intensity = ins ? 1.4 : lerp(3.1, 0.62, n);
   if (ins) {
     hemi.color.set(0xd8cdb8);
     hemi.groundColor.set(0x4a4038);
@@ -522,13 +591,31 @@ export function frame(dt, t, cost) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     bloom.strength = ins ? 0.22 : 0.3 + n * 0.22 + w.mist * 0.12;
   }
+  const lk = lookNow();
+  const gr = lk.grade;
   grade.uniforms.uTime.value = t;
   grade.uniforms.uHurt.value = fx.hurt;
   grade.uniforms.uFade.value = fx.fade;
   grade.uniforms.uNight.value = n;
   grade.uniforms.uLight.value = fx.light;
+  grade.uniforms.uExposure.value = lk.pin * (lk.adaptationOn ? lk.adaptation : 1);
+  grade.uniforms.uWB.value.copy(whiteBalance(gr.white_balance_K));
+  grade.uniforms.uLift.value.fromArray(gr.lift_rgb);
+  grade.uniforms.uGamma.value.fromArray(gr.gamma_rgb);
+  grade.uniforms.uGain.value.fromArray(gr.gain_rgb);
+  grade.uniforms.uContrast.value = gr.contrast;
+  grade.uniforms.uSat.value = gr.saturation;
+  grade.uniforms.uAgx.value = lk.toneMap.agx;
+  grade.uniforms.uVignette.value = gr.vignette;
+  grade.uniforms.uGrain.value = gr.grain;
+  const split = n >= 0.98 ? LOOK_SPLIT.night_share : LOOK_SPLIT.day_share;
+  grade.uniforms.uSplit.value = split;
+  grade.uniforms.uShadow.value.fromArray(LOOK_SPLIT.shadow_rgb);
+  grade.uniforms.uHigh.value.fromArray(LOOK_SPLIT.highlight_rgb);
   renderReflection();
   composer.render(dt);
+  // the eye's measure of the raw scene, at most ten times a second of step time (look.js)
+  if (measure && measureDue()) lookMeasured(measure.read(renderer));
   // hold the frame rate by trading resolution
   const spent = cost === undefined ? dt : cost;
   acc += spent;

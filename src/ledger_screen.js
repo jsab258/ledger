@@ -492,7 +492,7 @@ export function drawMap(cv) {
     MW = (z1 - z0) * s;
   // drawn on its side: north to the left, so the long street fits the page. The crowded street is numbered, with the key beside it.
   const px = (wx, wz) => [(wz - z0) * s, (x1 - wx) * s],
-    HAND = '"Patrick Hand", "Comic Sans MS", cursive';
+    HAND = '"Old Standard TT", serif';
   x.fillStyle = '#e4dcc4';
   x.fillRect(0, 0, W, H);
   x.save();

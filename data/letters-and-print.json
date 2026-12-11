@@ -4678,5 +4678,92 @@
    "{called}": "Frankie"
   },
   "note": "Defaults set to canon of 24 Nov (the lead is Frank Nowak; the ladder: the new owner, Nowak, Frank, Frankie). formal_first is Frank until canon gives a longer form (open point)."
- }
+ },
+ "world_faces": [
+  {
+   "id": "wf-oswald",
+   "family": "Oswald",
+   "weight": "400",
+   "file": "fonts/oswald/Oswald[wght].ttf",
+   "served": "fonts/Oswald.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "fonts/oswald/OFL.txt",
+   "licence_served": "fonts/OFL-Oswald.txt",
+   "stands_in_for": "condensed gothic capitals (news bills, gig bills)",
+   "use": "fascias, plates, notices and the plain sign voice",
+   "photo_owed": "a dated 1990 Meridian news bill photograph",
+   "src": "5.12.9 item 12; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf-alfa-slab-one",
+   "family": "Alfa Slab One",
+   "weight": "400",
+   "file": "fonts/alfa-slab-one/AlfaSlabOne-Regular.ttf",
+   "served": "fonts/AlfaSlabOne-Regular.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "fonts/alfa-slab-one/OFL.txt",
+   "licence_served": "fonts/OFL-AlfaSlabOne.txt",
+   "stands_in_for": "Egyptian and slab (signwriters' block letters)",
+   "use": "brewery, chapel and shed fascias",
+   "photo_owed": "a dated 1990 Quay Street brewery fascia photograph",
+   "src": "5.12.9 item 12; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf-marcellus-sc",
+   "family": "Marcellus SC",
+   "weight": "400",
+   "file": "fonts/marcellus-sc/MarcellusSC-Regular.ttf",
+   "served": "fonts/MarcellusSC-Regular.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "fonts/marcellus-sc/OFL.txt",
+   "licence_served": "fonts/OFL-MarcellusSC.txt",
+   "stands_in_for": "classical roman, gilt or signwritten",
+   "use": "shop fascias, brass plates and house notices",
+   "photo_owed": "a dated 1990 Hook Street shopfront photograph",
+   "src": "5.12.9 item 12; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf-fraunces",
+   "family": "Fraunces",
+   "weight": "600",
+   "file": "fonts/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+   "served": "fonts/Fraunces.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "fonts/fraunces/OFL.txt",
+   "licence_served": "fonts/OFL-Fraunces.txt",
+   "stands_in_for": "Cooper Black, Souvenir, Windsor (1970s and 80s refits)",
+   "use": "launderette, cafe and 1970s refit fascias",
+   "photo_owed": "a dated 1990 launderette fascia photograph",
+   "src": "5.12.9 item 12; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf-courier-prime",
+   "family": "Courier Prime",
+   "weight": "700",
+   "file": "fonts/courier-prime/CourierPrime-Bold.ttf",
+   "served": "fonts/CourierPrime-Bold.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "fonts/courier-prime/OFL.txt",
+   "licence_served": "fonts/OFL-CourierPrime.txt",
+   "stands_in_for": "typewriter",
+   "use": "menu boards, notices to mariners and typed bills",
+   "photo_owed": "a dated 1990 typed notice photograph",
+   "src": "5.12.9 item 12; 4-SIGNAGE-AND-WEAR.md A2"
+  },
+  {
+   "id": "wf-old-standard-tt",
+   "family": "Old Standard TT",
+   "weight": "400",
+   "style": "italic",
+   "file": "fonts/evening-paper/OldStandard-Italic.ttf",
+   "served": "fonts/OldStandard-Italic.ttf",
+   "licence": "OFL 1.1",
+   "licence_text": "fonts/evening-paper/OFL-OldStandard.txt",
+   "licence_served": "fonts/OFL-OldStandard.txt",
+   "stands_in_for": "classical roman, gilt or signwritten",
+   "use": "shop and cafe script lettering",
+   "photo_owed": "a dated 1990 cafe window lettering photograph",
+   "src": "5.12.9 item 12; 4-SIGNAGE-AND-WEAR.md A2"
+  }
+ ]
 }

@@ -20,6 +20,8 @@ import { syncOpen } from './ledger.js';
 import { visitStart, visitEnd, notedShown, activeAsk, askTick, measures } from './measures.js';
 import { THREE } from './render/core.js';
 import { initRenderer, frame, resize, setQuality, setInside, fx, benchmark, gfx } from './render/effects.js';
+import { look, lookStep } from './render/look.js';
+import { loadWorldFaces } from './render/faces.js';
 import { buildTown } from './render/town.js';
 import { buildMapTown } from './render/maptown.js';
 import { OLD } from './render/core.js';
@@ -139,24 +141,10 @@ const cv = document.getElementById('c');
 
 async function boot() {
   loadMsg('lettering the fascias');
-  try {
-    await Promise.race([
-      Promise.all(
-        [
-          '700 20px Oswald',
-          '400 20px "Alfa Slab One"',
-          '900 20px "Playfair Display"',
-          '600 20px Fredoka',
-          '400 20px Yellowtail',
-          '700 20px "Courier Prime"',
-          '400 16px "Patrick Hand"',
-        ].map((f) => document.fonts.load(f)),
-      ),
-      new Promise((r) => setTimeout(r, 2800)),
-    ]);
-  } catch (e) {
-    /* fall back to system faces */
-  }
+  // 5.12.9 item 12: every face that draws the world's lettering is a period face from the game's own folder,
+  // listed in data/letters-and-print.json; a face that will not load is a fault, never a silent fallback.
+  const faceFails = await loadWorldFaces();
+  if (faceFails.length) gameHook().faults.push('lettering: no face loaded for ' + faceFails.join(', ') + ' from the game folder');
   installClock(playersSeed()); // a player's own launch; the door's launch installs its seed instead
   R.f = () => chance('world').next(); // every draw of the game's chance comes from the run's seed
   ({ scene, camera } = initRenderer(cv));
@@ -465,6 +453,8 @@ async function boot() {
     streetThings,
     game: gameHook(),
   });
+  // C5: window.LEDGER.look(), the look's state as plain data and the eye's switch (README).
+  hook.look = look;
   // The stage 1 door (9.13.3). LEDGER.step is one fixed logic step; the door's tick and the frame loop both go through it.
   // a data file off the game hour or a person with no src is a fault at start (A3, the data spine)
   for (const f of spineFaults()) gameHook().faults.push(f);
@@ -1513,6 +1503,7 @@ const UNHELD_PAUSE_FAULT_S = num('tech.unheld_pause_fault_real_s');
 const NOT_PAPER = new Set(['dialog', 'talk', 'ledger']);
 const heldUnderPaper = () => G.story.phase === 'play' && G.paused && !!ui.modal && !NOT_PAPER.has(ui.modal) && !ui.inScene;
 function logic(dt) {
+  lookStep(dt, fx.inside); // the eye eased on the game's step clock (5.12.2 step 2), never the frame's
   const ph = G.story.phase;
   const held = heldUnderPaper();
   ferryShotStep(dt);

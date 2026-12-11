@@ -520,12 +520,14 @@ export function shopInsideTex() {
   }
   return tex(c, true);
 }
+// 5.12.9 item 12: every kind of world lettering asks for a face of data/letters-and-print.json world_faces, loaded
+// from the game's own folder by src/render/faces.js; no unlisted face and no system fallback draws a sign.
 const FONTS = {
-  cab: '700 %px Oswald, Impact, sans-serif',
-  slab: '400 %px "Alfa Slab One", Georgia, serif',
-  serif: '900 %px "Playfair Display", Georgia, serif',
-  round: '600 %px Fredoka, "Arial Rounded MT Bold", sans-serif',
-  script: '400 %px Yellowtail, "Brush Script MT", cursive',
+  cab: '700 %px Oswald, sans-serif',
+  slab: '400 %px "Alfa Slab One", serif',
+  serif: '400 %px "Marcellus SC", serif',
+  round: '600 %px Fraunces, serif',
+  script: 'italic 400 %px "Old Standard TT", serif',
   type: '700 %px "Courier Prime", monospace',
   plain: '700 %px Oswald, sans-serif',
 };
