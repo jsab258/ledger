@@ -1,31 +1,32 @@
 status: continue
 
-Job L03, slice 3 (Flash lane). Worked the new Claude critique worst first: fault 1, brick and every wall surface, then fault 2, flat light. Build 0018658987be. O6's machine half passes; no other suite ran this slice (the machine was shared with another lane, see below).
+Job L03, slice 5 (Flash lane). Worked the Claude critique's worst fault, light and cast shadow, first. The sunlight and shadow map were right, but two builders never gave their meshes cast and receive flags: map town sets its own as it builds, yet the prototype town, the rooms and the pieces outside map town kept three.js's defaults of false. src/main.js now calls effects.js's shadowScene() once after buildMapTown, so those parts cast and catch the sun's shadow. The map town's own leaves on buildings were already set.
+
+The ready-made start is missing on this machine (/home/claude/ready-start has no wasm or art), so the game cannot be built as the real thing. A build was made with --scratch-no-town for a look only; it says FAULTS town on every frame and is not the game. The C5 oracle's page server also dies on any 404 (it writes 200 before reading the file, then writes 404 after the headers are gone), so the missing art had to be stood in for by tiny placeholders inside /tmp/distL03, never in the repository. No frame from this slice is fit to judge.
 
 What I did
-- Brick, fault 1 (src/render/matkit.js): the red and soot clay palettes lifted (red about 15 per cent, soot about 30 per cent, the frames had read almost black), mortar paler so the joints catch light, and the brick normal map raised from strength 5 to 7 so pointing carries real relief. The facade's world-space grime strengthened: a taller damp foot rising from the pavement (0.22 to 0.34), heavier drip streaks (0.13 to 0.20) and a darker band at the very bottom.
-- Light, fault 2 (src/render/effects.js): the sun is now the key and the hemisphere only fills, sun 3.0 to 4.6 and fill 2.5 to 1.45, so a lit face and its shadow read as two values. The shadow map is 4096 over a 96 m box (was 2048 over 140 m), normal bias 0.04, and the sky's pale sun break raised from 0.20 to 0.30.
-- Depth, fault 3, first step: fog thinned (0.0042 to 0.0031, mist 0.011 to 0.0085) so the far terrace keeps its silhouette instead of washing into one grey.
-- lane/frames/corner-01.jpg, corner-02.jpg, corner-03.jpg: O6 views 02, 03 and 04, seed 1990, 1600 px, from build 0018658987be.
+- src/main.js: import shadowScene and call it after buildMapTown. This is the one code change; effects.js is back exactly as slice 3 left it.
+- Diagnosed the missing shadow: a probe page proved headless swiftshader draws a directional shadow map at 2048; the live scene had every standard mesh marked castShadow true and the sun map present at 4096, but the prototype town and rooms had no flags until shadowScene ran. With the call, the title view shows a cast roofline shadow on a brick wall.
+- One sun retune was tried (swung across the quay, lower) and reverted: it raised the elevation to about 37 degrees and dropped the O6 luma spread from 52.6 to 49.9, against the low 13 to 23 degree sun the code promises. Not kept.
 
 What is next
-- The sun still casts no visible shadow in the three frames. A probe build with the sun overhead and the fill near zero could not be captured: another lane's browser was on the machine and the oracle's page server died each run (ERR_HTTP_HEADERS_SENT), so the diagnosis is undone, not settled. Next slice on a clear machine: check whether the harness's WebGL carries a depth-texture shadow map at all; if it does not, fake the sun's shadow on the ground and facade shaders from the sun direction and keep the real map for the packaged build.
-- Still standing, worst first: brick repeats at distance with one clay per front and no patched bricks or repointing (fault 1, only partly); sun and cast shadows (fault 2); fog depth and a quay silhouette (fault 3, partly); road and pavement furniture (fault 4); flat shopfronts (fault 5); the figure (6); the office interior (7); the yard's pale coping (8); the pier (9); roofs, gutters and aerials (10).
-- The two judged halves (O6 verdicts, O8 cue verdicts) are owed as in every slice.
+- Re-take the three corner frames on a machine with the ready-made start. The frames in lane/frames/ are still slice 3's build 0018658987be and do not show the new flags.
+- Then the standing list, worst first: the sun still needs long soft shadows across the pavement (the azimuth is close to the street axis, so shadows fall along it); brick repeat and no patched bricks; fog depth and quay silhouette; road and pavement furniture; flat shopfronts; the figure; the office; the yard coping; the pier; roofs, gutters and aerials.
 
 Files that matter
-- src/render/matkit.js: BRICK palettes, brickBake normal strength, FACADE_APPLY grime.
-- src/render/effects.js: shadow map size and box, sun and hemisphere levels, sky sun amount, fog density.
-- lane/CRITIQUE.md: the reviewer's notes this slice answered.
-- lane/frames/: the three JPEGs from this build.
+- src/main.js: the shadowScene import and call (line about 431).
+- src/render/effects.js: shadowScene() at line 394, unchanged; sun and hemisphere levels unchanged from slice 3.
 
 What I took from Saltline's code, and where it went
-- 2.6 baked materials: three pictures per material, colour, a height field turned into a normal map, and roughness, with per-unit colour variation. Strengthened in matkit.js's brick bake and normal strength; no Saltline shader text used.
-- 2.3 surface grime: drip streaks and a damp, sooty foot where a wall meets wet ground. Strengthened in matkit.js's facade patch.
-- 2.1 and 2.2 light: a directional key against a cool fill, and one shadow map redrawn each frame. Ratio sharpened and map enlarged in effects.js.
-- Not taken: the post chain, the planar sea, volumetric fog, the weapon or any Saltline code.
+- 2.2 one directional shadow map, cast and catch on every static piece: this is the call added in main.js. No Saltline code copied.
+- 2.1 key light against a cool fill: slice 3's sun 4.6 and fill 1.45 stand; this slice only made the map receive them.
+- 2.7 contact darkening and per-vertex grime: already in matkit's facade patch from earlier slices; unchanged.
+- Not taken: PCSS, the post chain, the planar sea, volumetrics.
 
 Checks run and their results
-- Build: node build.mjs --out /tmp/distL03, build 0018658987be.
-- O6 both seeds on this build: machine screens PASS (six keyframes a seed; worst near-black 0.0777 against 0.9; luma spreads 22.44 to 50.55); fails only as "judge owed: no verdicts record (C5_VERDICTS)".
-- The rest of the C5 suite was not rerun this slice: the machine was shared with another lane and the oracle server failed each attempt. Only materials and light numbers changed, but the pass of O1 to O5, O7 and O8 on this build is unverified.
+- Build: node build.mjs --out /tmp/distL03 --scratch-no-town, build de2aa87941dd, then one experimental build 895f3d53b261 (sun retune, reverted).
+- O6 on both builds: machine half fails on the scratch page because three to five of six keyframes are the black title screen (near black 94.5 per cent); the corner keyframe measures near black 0.015 and luma spread 52.6 on build de2aa87941dd, inside the rubric. "judge owed" as always.
+- O1 to O5, O7 and O8 were not run: only one line changed and the build is not the real game without the ready-made start.
+- No commit contains a frame or placeholder art.
+
+A note for the lane: the 404 crash in test/oracles/A1/lib.mjs (writeHead 200 before readFileSync) will kill any oracle run whenever one requested file is missing; it is worth a verifier's one-line fix, read the file before writing the head.
