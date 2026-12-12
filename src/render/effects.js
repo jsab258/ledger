@@ -122,11 +122,13 @@ export function initRenderer(cv) {
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.near = 1;
-  sun.shadow.camera.far = 260;
-  sun.shadow.camera.left = -62;
-  sun.shadow.camera.right = 62;
-  sun.shadow.camera.top = 62;
-  sun.shadow.camera.bottom = -62;
+  sun.shadow.camera.far = 320;
+  // L04n, fault 2: the box covers the quay deck and the landing from the quay-road stands, so the bright spell's
+  // key no longer stops at a straight line across the boards (the hard-edged light patch of bright-01)
+  sun.shadow.camera.left = -90;
+  sun.shadow.camera.right = 90;
+  sun.shadow.camera.top = 90;
+  sun.shadow.camera.bottom = -90;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.035;
   sun.shadow.radius = 3;
@@ -164,9 +166,9 @@ export function initRenderer(cv) {
         // above: dark bellies, pale seams. On a grey day it is heavy and even; in a bright spell it tears open.
         vec2 cuv = d.xz / (h + 0.22) * 0.16;
         float n = texture2D(tNoise, cuv).r * 0.55 + texture2D(tNoise, cuv * 2.7 + 0.13).g * 0.28 + texture2D(tNoise, cuv * 6.1 + 0.41).b * 0.17;
-        float cov = smoothstep(0.40, 0.64, n) * smoothstep(0.0, 0.10, h);
-        vec3 cloud = c * mix(0.52, 1.14, smoothstep(0.30, 0.75, n));
-        c = mix(c, cloud, cov * (0.55 + 0.30 * uBright));
+        float cov = smoothstep(0.35, 0.62, n) * smoothstep(0.0, 0.10, h);
+        vec3 cloud = c * mix(0.42, 1.16, smoothstep(0.28, 0.78, n));
+        c = mix(c, cloud, cov * (0.72 + 0.22 * uBright));
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.8;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.85;
@@ -174,6 +176,9 @@ export function initRenderer(cv) {
         c += vec3(1.0, 0.90, 0.74) * uBright * pow(1.0 - h, 3.0) * (0.34 * (0.4 + 0.6 * (1.0 - cov)));
         float sd = max(dot(d, normalize(uSunDir)), 0.0);
         c += vec3(1.0, 0.83, 0.58) * uBright * (pow(sd, 16.0) * 0.50 + pow(sd, 300.0) * 1.55) * (1.0 - cov * 0.55);
+        // L04n, fault 3: on the grey day a paler patch still marks where the sun sits behind the deck, so the sky
+        // has a light side and a dark side rather than one even wash
+        c += vec3(0.55, 0.56, 0.55) * (1.0 - uBright) * (pow(sd, 6.0) * 0.10 + pow(sd, 40.0) * 0.08) * (1.0 - 0.55 * cov);
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
@@ -679,6 +684,8 @@ export function frame(dt, t, cost) {
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
   scene.fog.density = ins ? 0 : (0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015) * (w.bright ? 0.62 : 1);
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.95);
+  // L04n: the harbour's water takes the same horizon its sky and fog do (maptown.js's harbourMat)
+  if (mapTown.harbour) mapTown.harbour.uniforms.cSky.value.copy(hor);
   // L04m: the bright spell. The data's key light is three times the overcast's, warm and low, held fixed while the
   // spell runs (light-weather.json bright_spell: key_light_mult_over_overcast 3.0, shadow_softness 0.35).
   const bright = !ins && w.bright && n < 0.6 ? clamp(1 - w.rain * 1.6, 0, 1) : 0;

@@ -424,6 +424,73 @@ export function buildMapTown(scene, offset, renderer) {
     rep(b, 2, 1);
     return baked(b);
   })();
+  // L04n, fault 2: the harbour's own water. Saltline's method (code note 2.5): a graded mesh dense at the quay,
+  // four small swell waves displacing it, scrolling detail normals and a fresnel mix of the sky it sees, so it is
+  // grey silver toward the horizon, dark green-black under the wall, with the sun's glitter, a foam line and the
+  // town's lamps on it. Its colour is the same horizon the sky and fog take (effects.js sets cSky each frame).
+  const harbourMat = (() => {
+    const uniforms = Object.assign(THREE.UniformsUtils.clone(THREE.UniformsLib.fog), {
+      cSky: { value: new THREE.Color('#8a9096') },
+      uTime: U.uTime,
+      tNoise: U.tNoise,
+      uSunDir: U.uSunDir,
+      uSunGlare: U.uSunGlare,
+      uNight: U.uNight,
+    });
+    return new THREE.ShaderMaterial({
+      // L04n: no scene fog on the water. The grey day's fog is thick enough to erase it by 200 m (91 per cent at
+      // 200 m), which is what turned the sea into a grey void; the shader hazes it toward the sky by distance instead,
+      // so the swell and the far bank stay readable while still fading into the weather.
+      fog: false,
+      uniforms,
+      vertexShader: `#include <fog_pars_vertex>
+        uniform float uTime; varying vec3 vWp; varying vec3 vN; varying float vZ;
+        void main(){ vec3 p = position; float t = uTime;
+          float w1 = sin(p.x * 0.62 + t * 0.80) * cos(p.z * 0.41 - t * 0.55);
+          float w2 = sin(p.x * 0.21 - p.z * 0.33 + t * 0.45);
+          float w3 = sin(p.z * 1.35 + t * 1.10);
+          p.y += 0.045 * w1 + 0.055 * w2 + 0.018 * w3;
+          float dx = 0.0279 * cos(p.x * 0.62 + t * 0.80) * cos(p.z * 0.41 - t * 0.55) + 0.0116 * cos(p.x * 0.21 - p.z * 0.33 + t * 0.45);
+          float dz = -0.0185 * sin(p.x * 0.62 + t * 0.80) * sin(p.z * 0.41 - t * 0.55) - 0.0182 * cos(p.x * 0.21 - p.z * 0.33 + t * 0.45) + 0.0243 * cos(p.z * 1.35 + t * 1.10);
+          vec4 wp = modelMatrix * vec4(p, 1.0);
+          vWp = wp.xyz; vN = normalize(mat3(modelMatrix) * vec3(-dx, 1.0, -dz)); vZ = p.z;
+          vec4 mvPosition = viewMatrix * wp;
+          gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `#include <fog_pars_fragment>
+        uniform vec3 cSky; uniform float uTime; uniform sampler2D tNoise; uniform vec3 uSunDir; uniform float uSunGlare; uniform float uNight;
+        varying vec3 vWp; varying vec3 vN; varying float vZ;
+        void main(){
+          vec2 n0 = texture2D(tNoise, vWp.xz * 0.011 + vec2(uTime * 0.004, uTime * 0.006)).rg - 0.5;
+          vec2 n1 = texture2D(tNoise, vWp.xz * 0.055 + vec2(uTime * 0.010, uTime * 0.014)).rg - 0.5;
+          vec2 n2 = texture2D(tNoise, vWp.xz * 0.19 - vec2(uTime * 0.026, uTime * 0.017)).ba - 0.5;
+          vec3 N = normalize(vN + vec3(n0.x * 0.9 + n1.x * 0.8 + n2.x * 0.55, 0.0, n0.y * 0.9 + n1.y * 0.8 + n2.y * 0.55) * 0.75);
+          vec3 V = normalize(cameraPosition - vWp);
+          float fres = 0.025 + 0.975 * pow(1.0 - max(dot(N, V), 0.0), 4.0);
+          vec3 deep = vec3(0.007, 0.016, 0.020);
+          vec3 c = mix(deep, cSky * 0.92, clamp(fres * 0.95, 0.0, 0.80));
+          // wind patches (Saltline's cat's-paws): broad darker and paler areas, so the sea has bands, not one wash
+          float paw = texture2D(tNoise, vWp.xz * 0.0055 - vec2(uTime * 0.004, uTime * 0.0025)).g;
+          c *= 0.88 + 0.24 * smoothstep(0.2, 0.8, paw);
+          // the water deepens away from the wall
+          c *= mix(0.78, 1.0, smoothstep(12.0, 260.0, vZ));
+          vec3 R = reflect(-V, N);
+          float sun = pow(max(dot(R, normalize(uSunDir)), 0.0), 70.0);
+          c += vec3(1.0, 0.87, 0.66) * sun * (0.25 + 1.6 * uSunGlare);
+          // the wall's own water: a weed and foam line where the swell slaps the quay
+          float nearQ = smoothstep(120.0, 9.0, vZ);
+          float foam = smoothstep(0.52, 0.86, texture2D(tNoise, vec2(vWp.x * 0.18, vZ * 0.5 - uTime * 0.25)).g) * nearQ * smoothstep(11.5, 8.2, vZ);
+          c += vec3(0.28, 0.30, 0.27) * foam;
+          // the town's sodium lamps and shop light drawn out across the black water near the wall
+          float lamp = texture2D(tNoise, vec2(vWp.x * 0.05, vZ * 0.03 - uTime * 0.01)).r;
+          c += vec3(1.0, 0.52, 0.16) * nearQ * (0.10 + uNight) * pow(max(lamp - 0.42, 0.0), 2.0) * 2.4;
+          float hz = smoothstep(140.0, 1000.0, length(cameraPosition - vWp));
+          c = mix(c, cSky, hz * 0.62);
+          gl_FragColor = vec4(c, 1.0);
+        }`,
+    });
+  })();
   const M = {
     brick: { soot: brickMat('soot'), red: brickMat('red'), yellow: brickMat('yellow') },
     stone: stoneBaked || relief(brickTex('stone', COURSE_MM, RELIEF[0])),
@@ -442,7 +509,7 @@ export function buildMapTown(scene, offset, renderer) {
     // plate glass seen from the street: its outer face carries the street's reflection, its inner face a plain tint
     streetGlass: new THREE.MeshStandardMaterial({ color: '#dfe6e6', transparent: true, opacity: 0.5, roughness: 0.02, metalness: 1, envMapIntensity: 1.6, depthWrite: false }),
     glassInner: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.BackSide }),
-    water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
+    water: harbourMat,
     iron: paint('#1b1d1e', 'paint_iron'),
     trim: plain('#b9b2a0'),
     wood: plain('#5a4630'),
@@ -609,7 +676,94 @@ export function buildMapTown(scene, offset, renderer) {
     put(G, [tbox(x1 - x0, 0.5, e.drop_to_water_m + 2, (x0 + x1) / 2, ay + 0.25, -e.drop_to_water_m - 2 - 0.25)], M.stone, 'quay wall ' + e.id);
   }
   const drop = MAP.quay_edges[0].drop_to_water_m;
-  put(G, [flat(ZONE.x0 - 600, -1600, ZONE.x1 + 900, -7.3, -drop, 6)], M.water, 'the harbour');
+  // the water's mesh, graded as Saltline's is (code note 2.5): short steps at the wall and every row longer than the
+  // one before, so the swell has vertices under the camera and the far water costs almost nothing
+  {
+    const zA = 7.3, zB = 1500, xA = -420, xB = 920, pos = [], uv = [], idx = [];
+    const zs = [zA];
+    for (let z = zA, dz = 0.9; z < zB; ) {
+      z = Math.min(zB, z + dz);
+      zs.push(z);
+      dz *= 1.09;
+    }
+    const xs = [];
+    for (let x = xA; x <= xB; x += 3.5) xs.push(x);
+    // shape() takes (map x, map y, height): the harbour runs south of the quay, so its map y is minus the world z
+    for (const z of zs) for (const x of xs) { pos.push([x, -z, -drop]); uv.push([x / 6, z / 6]); }
+    for (let i = 0; i < zs.length - 1; i++)
+      for (let j = 0; j < xs.length - 1; j++) {
+        const a = i * xs.length + j, c = a + xs.length;
+        idx.push(a, a + 1, c, a + 1, c + 1, c);
+      }
+    put(G, [shape(pos, uv, idx)], M.water, 'the harbour');
+    mapTown.harbour = M.water;
+  }
+  // L04n, faults 2 and 3: the far shore. Saltline's distance method (scene note 4): flat shapes with only the faces
+  // that show, their colour already faded a step for each distance band, no fog, so a gantry crane, a ship, a church
+  // tower and a hillside of roofs stand across the water and at the street's own end instead of a grey void.
+  {
+    const group = new THREE.Group();
+    group.name = 'the skyline';
+    root.add(group);
+    const bar = (x, z, w, d, y0, h) => new THREE.BoxGeometry(w, h, d).translate(x, y0 + h / 2, z);
+    const bands = [
+      { z: 380, tint: '#5f6970' },
+      { z: 520, tint: '#717b81' },
+      { z: 700, tint: '#828a8f' },
+    ];
+    for (const [i, band] of bands.entries()) {
+      const g = [], z = band.z, k = i === 0 ? 1 : i === 1 ? 0.72 : 0.52;
+      // the shore itself: overlapping strips of different depth and height, so the waterline steps instead of ruling
+      for (let s = 0; s < 7; s++)
+        g.push(bar(-360 + s * 210 + (i * 31), z + ((s * 13 + i * 7) % 40) - 20, 260, 30, -drop - 1, 2.4 + ((s * 5 + i * 3) % 4) * 0.5));
+      if (i === 0) {
+        // a gantry crane: two leg pairs, a top girder and a raking boom, the strongest shape on the far bank
+        const cx = 40;
+        for (const lx of [cx - 9, cx + 9]) g.push(bar(lx, z, 1.4, 1.4, 1, 26), bar(lx, z + 7, 1.4, 1.4, 1, 26));
+        g.push(bar(cx, z + 3.5, 22, 1.6, 24, 2.2));
+        const boom = new THREE.BoxGeometry(30, 1.2, 1.2).rotateZ(0.5).translate(cx - 12, 27, z + 3.5);
+        g.push(boom);
+        // a ship's superstructure and funnel alongside
+        const sx = -70;
+        g.push(bar(sx, z - 14, 96, 8, -drop + 1, 7.5), bar(sx + 6, z - 13, 24, 7, -drop + 8, 11), bar(sx + 26, z - 13, 6, 5, -drop + 19, 3), bar(sx + 6, z - 13, 0.8, 0.8, -drop + 19, 8));
+        // a church tower and its spire behind the roofs
+        g.push(bar(150, z, 6, 6, 0, 15));
+        g.push(new THREE.ConeGeometry(3.2, 11, 4).rotateY(Math.PI / 4).translate(150, 15 + 5.5, z));
+      }
+      if (i === 1) {
+        // the hillside: a run of roofs at different heights, a taller mill and two chimneys
+        let x = -140;
+        for (let n = 0; n < 12; n++) {
+          const w = 12 + ((n * 7) % 11), h = 6 + ((n * 5) % 9);
+          g.push(bar(x + w / 2, z, w, 9, 0, h));
+          x += w + 2;
+        }
+        g.push(bar(120, z, 14, 10, 0, 19), bar(168, z, 2.4, 2.4, 0, 30), bar(196, z, 2.2, 2.2, 0, 24));
+      }
+      if (i === 2) {
+        // the last band: two chimneys and a low works, barely there
+        g.push(bar(210, z, 2.6, 2.6, 0, 34), bar(-120, z, 2.6, 2.6, 0, 30), bar(20, z, 90, 16, 0, 8));
+      }
+      const mesh = new THREE.Mesh(mergeGeometries(g, false), new THREE.MeshBasicMaterial({ color: band.tint, fog: false }));
+      mesh.name = 'skyline ' + band.z;
+      group.add(mesh);
+    }
+    // the street's own end, up the hill: a ridge of roofs and a spire rising through the murk (no fog, so they
+    // read as the pale last step, not as nothing)
+    const end = [], zEnd = -360;
+    let x = 40;
+    for (let n = 0; n < 10; n++) {
+      const w = 14 + ((n * 9) % 12), h = 7 + ((n * 4) % 10);
+      end.push(bar(x + w / 2, zEnd, w, 12, 0, h));
+      x += w + 3;
+    }
+    end.push(bar(250, zEnd - 6, 7, 7, 0, 18), new THREE.ConeGeometry(3.6, 13, 4).rotateY(Math.PI / 4).translate(250, 18 + 6.5, zEnd - 6));
+    end.push(bar(330, zEnd - 2, 2.6, 2.6, 0, 32));
+    const endMesh = new THREE.Mesh(mergeGeometries(end, false), new THREE.MeshBasicMaterial({ color: '#7c858a', fog: false }));
+    endMesh.name = 'skyline street end';
+    group.add(endMesh);
+    mapTown.skyline = group;
+  }
 
   // ---------- doors: only the whitelist's, each once ----------
   const mapDoor = new Map(MAP.doors.map((d) => [d.id, d]));

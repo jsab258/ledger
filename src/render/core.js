@@ -488,13 +488,56 @@ export function plainTex(kind) {
     speckle(x, S, 12000, 0.22);
     speckle(x, S, 5000, 0.15, '120,120,110');
   } else if (kind === 'planks') {
-    x.fillStyle = '#2f2a24';
+    // L04n: a deck a working quay leaves: each board its own tone and grain, a dark seam and a shadowed arris on
+    // every joint, staggered end joints, and a row of nail heads down each joist line (scene note 7.5)
+    x.fillStyle = '#1c1915';
     x.fillRect(0, 0, S, S);
     for (let i = 0; i < 8; i++) {
-      x.fillStyle = jit('#4a4238', 0.3);
-      x.fillRect(0, i * 32 + 1, S, 30);
+      const y0 = i * 32;
+      x.fillStyle = jit('#4a4238', 0.34);
+      x.fillRect(0, y0 + 2, S, 28);
+      // grain: fine long strokes along the board, not across it
+      for (let g = 0; g < 26; g++) {
+        x.fillStyle = `rgba(18,12,7,${0.06 + rr() * 0.12})`;
+        x.fillRect(rr() * S, y0 + 3 + rr() * 24, 20 + rr() * 90, 1);
+      }
+      // a knot or a split board every few planks, so the deck is not one repeated board
+      if (i % 3 === 0) {
+        const kx = 40 + rr() * 160;
+        x.fillStyle = 'rgba(14,9,5,0.5)';
+        x.beginPath();
+        x.ellipse(kx, y0 + 16, 4 + rr() * 3, 2 + rr() * 2, 0, 0, 7);
+        x.fill();
+      }
+      // the seam: a dark gap, then a lit arris on the far side where the next board's edge catches light
+      x.fillStyle = 'rgba(6,4,3,0.75)';
+      x.fillRect(0, y0, S, 2);
+      x.fillStyle = 'rgba(150,135,110,0.16)';
+      x.fillRect(0, y0 + 30, S, 2);
+      // staggered butt joints, one per board, so no two ends line up
+      const bx = (i * 47 + 19) % 224;
+      x.fillStyle = 'rgba(6,4,3,0.7)';
+      x.fillRect(bx, y0 + 2, 2, 28);
+      x.fillStyle = 'rgba(120,105,80,0.12)';
+      x.fillRect(bx + 2, y0 + 2, 1, 28);
+      // nail heads down the joist lines, one pair every 64 px (about 0.6 m at a 2.4 m repeat)
+      for (let nx = 8; nx < S; nx += 64) {
+        for (const [ax, ay] of [[nx, y0 + 5], [nx, y0 + 27]]) {
+          x.fillStyle = 'rgba(8,6,4,0.8)';
+          x.fillRect(ax, ay, 2, 2);
+          x.fillStyle = 'rgba(170,150,120,0.25)';
+          x.fillRect(ax + 2, ay + 2, 1, 1);
+        }
+      }
+      // damp and wear: the board's middle walked pale, its edges darker
+      const gr = x.createLinearGradient(0, y0 + 2, 0, y0 + 30);
+      gr.addColorStop(0, 'rgba(0,0,0,0.22)');
+      gr.addColorStop(0.5, 'rgba(255,246,226,0.06)');
+      gr.addColorStop(1, 'rgba(0,0,0,0.28)');
+      x.fillStyle = gr;
+      x.fillRect(0, y0 + 2, S, 28);
     }
-    speckle(x, S, 4000, 0.25);
+    speckle(x, S, 5000, 0.22);
   } else {
     x.fillStyle = '#b9b294';
     x.fillRect(0, 0, S, S);
