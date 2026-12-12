@@ -71,10 +71,10 @@ window named. The tests are test/oracles/J14/o1, o2, o3 and o5, run as `node tes
 
 - J14 suite on the mended build: `node test/oracles/J14/run.mjs SCRATCH/dist` PASS O1, O2, O3, O5.
 - The same four on the build before the mends (24b1aa03c480): FAIL each, with the numbers above.
-- A1: O1, O4, O6, O7, O8 and O2 pass on the mended build. O5 (determinism lint) failed only because the
-  run had no acorn on the path it searches; with `LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules`
-  it exits 0 ("0 in 122 simulation files"). O3 (the game week), O9, O10 and O11 were still running at the
-  slice's wrap-up and are the first thing slice 2 finishes.
+- A1: the full run on the mended build passes O1, O2, O3, O4, O6, O7, O8, O9, O10 and O11. O5 (determinism
+  lint) failed only because the run had no acorn on the path it searches; with
+  `LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules` it exits 0 ("0 in 122 simulation files"), and
+  the suite should be re-run with that set for the clean record.
 - C5 not run yet; it is slice 2's next check.
 - Frame times: no step, render or draw code was touched; all four mends are stylesheet rules and key
   handling. A1-O2's tick budget passed on the mended build. A like-for-like before-and-after frame time
