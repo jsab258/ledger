@@ -186,6 +186,44 @@
    ]
   },
   {
+   "id": "J16",
+   "title": "The PageDown fix made safe for text boxes and sliders",
+   "brief": "jobs/J16-page-keys-guard.md",
+   "base": "origin/flash-lane/J14",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/R14",
+    "flash-lane/J14"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "R15",
+   "title": "A Claude check of the PageDown guard (API credit)",
+   "kind": "review",
+   "brief": "jobs/REVIEW-J16.md",
+   "after": [
+    "J16"
+   ],
+   "max_slices": 2,
+   "context": [
+    "origin/flash-lane/R14:lane/REVIEW.md",
+    "origin/flash-lane/J16:lane/REPORT.md",
+    "diff:origin/flash-lane/J14..origin/flash-lane/J16:src,test"
+   ]
+  },
+  {
    "id": "L04a",
    "title": "The street dressed the Saltline way, part 1: materials made in code",
    "brief": "jobs/L04a-materials.md",

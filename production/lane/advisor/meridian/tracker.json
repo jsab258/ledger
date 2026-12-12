@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:08+01:00",
+ "updated": "2026-12-12T20:11+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -223,6 +223,10 @@
     [
      "cloud",
      "Second Claude check of the checking tool: its three blocking faults fixed with real tests; one gap left (it tells the heartbeat's own commits from the builder's by name, and most carry the same generic name), mended in the build's tools before Monday's use. The approved plan repairs are written into a copy of the plan; a last Claude check of it and of the screen-fault fixes comes next"
+    ],
+    [
+     "cloud",
+     "Last Claude checks: the plan repairs were written as decided, but Flash also added untested test code nobody asked for and copied a step-count contradiction; the screen fixes pass for three of four, the fourth (PageDown) took keys from text boxes and is being guarded. Flash's pattern confirmed: cheap and fast, every piece needs a Claude check"
     ]
    ]
   },
