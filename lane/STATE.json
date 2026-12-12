@@ -1,6 +1,6 @@
 {
  "id": "L02",
- "slices": 3,
+ "slices": 4,
  "status": "continue",
  "runs": [
   {
@@ -47,8 +47,8 @@
    "note": ""
   }
  ],
- "frames_at": "lane-20261212-0338",
- "minutes": 31.0,
- "dollars": 1.2128,
+ "frames_at": "lane-20261212-0730",
+ "minutes": 35.2,
+ "dollars": 1.2594,
  "critique_at": "lane-20261212-0338"
 }
