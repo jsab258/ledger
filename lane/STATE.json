@@ -2,7 +2,24 @@
  "id": "J15",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261212-2002",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 5.2,
+   "dollars": 0.0951,
+   "tokens": {
+    "fresh_input": 139920,
+    "cache_read": 13871232,
+    "cache_write": 0,
+    "output": 54101
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 5.2,
  "dollars": 0.0951
 }
