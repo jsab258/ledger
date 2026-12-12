@@ -41,9 +41,10 @@ Files that matter
 Checks run and results
 - Build: clean, 8,133 KB, build 053fca8bed56, no page error in the capture.
 - Eight frames taken, no page errors.
-- C5 O1, O2 and O3 were started on this build (see the result lines below). O6, O4, O5, O7, O8 and the A1 set were not
-  re-run this slice (the clock was spent on the light); slice 1's results stand. A1 O5's determinism lint could not run
-  in this sparse copy: its prototype node_modules path is absent, an environment fault, not a code one.
+- C5 on this build: O1 adaptation never brightens the day street PASS; O2 pin and grade from light-weather.json PASS;
+  O3 street to shop settles within 4.5 s PASS. O6, O4, O5, O7, O8 and the A1 set were not re-run this slice (the clock
+  was spent on the light); slice 1's results stand. A1 O5's determinism lint could not run in this sparse copy: its
+  prototype node_modules path is absent, an environment fault, not a code one.
 
 Saltline, by module and function
 - Nothing copied. The method is the scene note's section 4 and 5 (distance dimming, per-vertex grime, one strong key
