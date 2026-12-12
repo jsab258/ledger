@@ -11,4 +11,4 @@ Your part: what stands on Quay Street and the quay, with Saltline's density of p
 
 Files you own: src/render/street.js (new), its data rows, and the call from the map town's build (src/render/maptown.js, that call only). If src/render/cars.js already draws cars, reuse it for parked ones. Leave surface textures and building fronts to the other two parts.
 
-Done: when the latest critique says the street and quay in o6-1990-01 and o6-1990-02 are as full of believable things as Saltline's frame, or after your third slice.
+Done: when the latest critique says the street and quay in o6-1990-01 and o6-1990-02 are as full of believable things as Saltline's frame, or after your second slice.

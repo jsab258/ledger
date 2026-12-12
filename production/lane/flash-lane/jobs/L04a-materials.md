@@ -13,4 +13,4 @@ Your part: the texture baker C5 left out (5.12.5), the way Saltline makes every 
 
 Files you own: src/render/baker.js (new) and its recipes; the material table where the map town makes its surface materials (src/render/maptown.js, the materials part only); data rows for the recipes' numbers. Leave building shapes and street furniture to the other two parts.
 
-Done: when the latest critique says the surfaces in o6-1990-02 and o6-1990-03 no longer read as flat or tiled and stand beside Saltline's surfaces for craft, or after your third slice.
+Done: when the latest critique says the surfaces in o6-1990-02 and o6-1990-03 no longer read as flat or tiled and stand beside Saltline's surfaces for craft, or after your second slice.

@@ -8,4 +8,4 @@ Every slice after: act on the latest critique, worst point first. The whole fram
 
 In your hand-off, also say in plain words what is still missing against Saltline and what you would do next.
 
-Done: when the latest critique scores the frames 7 or more on its scale of 1 (far from Saltline) to 10 (stands beside it), or after your fifth slice.
+Done: when the latest critique scores the frames 7 or more on its scale of 1 (far from Saltline) to 10 (stands beside it), or after your third slice.

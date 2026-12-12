@@ -11,4 +11,4 @@ Your part: the fronts of Quay Street's buildings with the density of detail Salt
 
 Files you own: src/render/fronts.js (new), src/render/labels.js (new), their data rows, and the call from the map town's building pass (src/render/maptown.js, that call only). Leave surface textures and street furniture to the other two parts.
 
-Done: when the latest critique says Quay Street's fronts in o6-1990-02 and o6-1990-03 stand beside Saltline's containers and cranes for density of detail, or after your third slice.
+Done: when the latest critique says Quay Street's fronts in o6-1990-02 and o6-1990-03 stand beside Saltline's containers and cranes for density of detail, or after your second slice.

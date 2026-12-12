@@ -45,7 +45,7 @@
     "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
-   "max_slices": 3,
+   "max_slices": 2,
    "saltline_source": true
   },
   {
@@ -70,7 +70,7 @@
     "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
-   "max_slices": 3,
+   "max_slices": 2,
    "saltline_source": true
   },
   {
@@ -95,7 +95,7 @@
     "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
-   "max_slices": 3,
+   "max_slices": 2,
    "saltline_source": true
   },
   {
@@ -120,7 +120,7 @@
     "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
-   "max_slices": 5,
+   "max_slices": 3,
    "saltline_source": true,
    "after": [
     "L04a",
