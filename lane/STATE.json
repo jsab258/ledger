@@ -1,0 +1,16 @@
+{
+ "id": "R12",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261212-2002",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": "— all three of R10's blocking findings are fixed with real selftests, but the new hard-coded heartbeat identity list was never checked against real history, and the C5 route-P path has not been run un"
+ }
+}
