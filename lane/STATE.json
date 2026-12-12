@@ -1,0 +1,16 @@
+{
+ "id": "R14",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261212-2010",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": "— F1, F2 and F3 can go in (after checking the button hit-target size), but the build should not take the branch as it stands because the F5 mend steals Home, End, PageUp and PageDown from text boxes a"
+ }
+}
