@@ -1,19 +1,22 @@
 // Builds: 5.3.1 (the terrace and shopfront kits) 5.12.5 (labels, grime and the period faces) 4.1.1 4.3.1
 // (L04b, the fronts of Quay Street's buildings dressed the Saltline way, part 2 of 3). One call from the map town's
 // building pass adds the density a Saltline prop carries: window cases standing proud so every sash sits in a real
-// reveal of about 0.1 m (front_casing_proud_m), glazing bars as geometry over the sash, net curtains, roller blinds,
-// a few boarded or whitewashed panes; door cases with stone steps, fanlight bars, letter plates, knobs and enamel
-// numbers; gutters with brackets and shoes, bracketed downpipes, a soil pipe at the back, chimney stacks with pots,
-// ridge tiles and a few aerials; and shopfronts with a cornice, dentils, pilaster capitals, a stall riser with
-// panels, a roller shutter box or a sun blind, lettering on the glass and a projecting sign (Mickey's first).
-// Every label is drawn once into labels.js's one atlas, so all the street's lettering shares one material.
+// reveal of about 0.1 m (front_casing_proud_m), their inner cheeks and sills shadowed, glazing bars as geometry over
+// the sash, net curtains, roller blinds, a few boarded or whitewashed panes; door cases with stone steps, fanlight
+// bars, letter plates, knobs and enamel numbers; gutters on a dark timber eaves board with brackets, stop ends and
+// outlets, bracketed downpipes with collars and shoes, a soil pipe at the back, chimney stacks with pots of varied
+// height and lean, ridge tiles, aerials and a few dishes; air bricks, tie plates and stamps; and shopfronts whose
+// fascia is a board standing 0.15 m off the wall, lettered from labels.js's atlas at the board's own shape, with
+// beads and corbels, raised pilaster panels, a cill and plinth on the stall riser, an architrave that recesses the
+// door, door hardware, lettering on the glass, window cards, mats on the steps, a roller shutter box or a sun blind
+// on some, and a projecting sign (Mickey's first). A fly-poster goes on a front and on an exposed end wall.
 //
 // The method, from SALTLINE-SCENE-NOTE 2 and 7: one generator per kind, called once a building with its own seed
 // (the plot's id), its pieces gathered per material and merged, never a one-off mesh. Saltline's builder and its
 // per-material buckets are note 2.1; its bevel rule (12 mm, note 2.1) is the town's own bevel of look.bevel_m. Its
 // label method is note 3 (text on a canvas, distress on the alpha, 3 mm proud, one atlas): the atlas lives in
-// labels.js. Its gutter and downpipe recipe is note 7.2, its shopfront fascia and roller shutter are note 7.3, and
-// its per-vertex grime (note 5) arrives through grimeBake in put() as every other town piece's does.
+// labels.js. Its gutter and downpipe recipe is note 7.2, its shopfront fascia, shutter and hardware are note 7.3,
+// and its per-vertex grime (note 5) arrives through grimeBake in put() as every other town piece's does.
 import { THREE, canvas, tex } from './core.js';
 import { lookNum } from './look.js';
 import {
@@ -52,6 +55,14 @@ const AERIAL_H = N('aerial_h_m');
 const SHUTTER_DROP = N('shutter_drop_m');
 const AWNING_OUT = N('awning_out_m');
 const AWNING_DROP = N('awning_drop_m');
+const FASCIA_P = N('fascia_proud_m');
+const FASCIA_H = N('fascia_h_m');
+const EAVE_H = N('eaves_fascia_h_m');
+const SILL_SH = N('sill_shadow_h_m');
+const STEP_NOSE = N('step_nosing_m');
+const DISH_SHARE = N('dish_share');
+const AIR_SHARE = N('airbrick_share');
+const POT_LEAN = N('pot_lean_max');
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const hash = (s, salt = '') => {
@@ -135,6 +146,28 @@ function blindTex() {
   x.fillRect(0, 0, 128, 14);
   return tex(c, false);
 }
+// whitewash brushed over a pane: off-white with brush streaks, thin at the top, dirt gathering at the sill
+function limeTex() {
+  const c = canvas(64, 96), x = c.getContext('2d');
+  x.fillStyle = '#cfc9b4';
+  x.fillRect(0, 0, 64, 96);
+  for (let i = 0; i < 26; i++) {
+    x.strokeStyle = 'rgba(240,236,220,' + (0.1 + (i % 5) * 0.05) + ')';
+    x.lineWidth = 1 + (i % 3);
+    x.beginPath();
+    x.moveTo((i * 11) % 64, 0);
+    x.lineTo((i * 11 + 3) % 64, 96);
+    x.stroke();
+  }
+  const g = x.createLinearGradient(0, 40, 0, 96);
+  g.addColorStop(0, 'rgba(40,38,30,0)');
+  g.addColorStop(1, 'rgba(40,38,30,0.35)');
+  x.fillStyle = g;
+  x.fillRect(0, 40, 64, 56);
+  x.fillStyle = 'rgba(70,66,54,0.25)';
+  for (let i = 0; i < 9; i++) x.fillRect((i * 13) % 58, 78 + ((i * 7) % 14), 9, 3);
+  return tex(c, false);
+}
 function awningTex() {
   const c = canvas(256, 128), x = c.getContext('2d');
   x.fillStyle = '#e3d8b6';
@@ -180,13 +213,14 @@ export function dressFront(g, c) {
 
   // materials the fronts share with the town
   const white = paint('#e7e3d4'), stone = M.trim, iron = M.iron, terra = plain('#8e4c36'), brass = plain('#b9a66a'),
-    dark = paint('#2f3230'), lime = plain('#d9d4c4');
+    dark = paint('#2f3230'), stepStone = plain('#5f5b51'), shadow = plain('#282620'), matM = plain('#463726');
   const netM = texMat('front-net', () => netTex(), { transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, depthWrite: false });
   const blindM = texMat('front-blind', () => blindTex());
+  const limeM = texMat('front-lime', () => limeTex());
   const awnM = texMat('front-awning', () => awningTex(), { transparent: true, alphaTest: 0.45, side: THREE.DoubleSide });
 
   const shopPaint = p.use === 'empty_shop' ? paint('#6f6a5e') : paint(pickBy(FASCIAS, p.id, 'fascia')[0]);
-  const G = { white: [], stone: [], iron: [], terra: [], brass: [], dark: [], shop: [], board: [], lime: [], net: [], blind: [], awn: [], label: [], brick: [] };
+  const G = { white: [], stone: [], iron: [], terra: [], brass: [], dark: [], shop: [], board: [], lime: [], net: [], blind: [], awn: [], label: [], brick: [], step: [], shadow: [], mat: [] };
 
   const yaw = (face) => Math.atan2(n[0] * face, -n[1] * face);
   // a plate quad standing `proud` off the wall of `face`, rolled in its own plane by `roll`
@@ -253,6 +287,12 @@ export function dressFront(g, c) {
     const caseG = stoneCase ? G.stone : G.white;
     // the case: two cheek jambs standing a hair proud of the sash, so the sash sits 0.1 m back in a reveal
     for (const s of [-1, 1]) caseG.push(bx(CASING_W, 0.1, sh + 0.1, u + s * (sw / 2 + CASING_W / 2), face * (hd + CASING_P), z - 0.05));
+    // the reveal's inner cheeks, dark, so the painted casing reads as joinery round an opening, not a floating frame
+    for (const s of [-1, 1]) G.shadow.push(bx(0.006, 0.1, sh + 0.08, u + s * (sw / 2 + 0.004), face * (hd + CASING_P), z - 0.04));
+    G.shadow.push(bx(sw + 0.016, 0.1, 0.008, u, face * (hd + CASING_P), z + sh + 0.03));
+    // the sill's and the lintel's contact shadow: a narrow dark strip in the reveal, the darkest line on a wet front
+    G.shadow.push(bx(sw + 0.26, 0.03, SILL_SH, u, face * (hd + 0.03), z - 0.16 - SILL_SH));
+    G.shadow.push(bx(sw + 0.24, 0.035, 0.022, u, face * (hd + 0.04), z + sh - 0.022));
     const rr1 = hash(seed + i, 'wear1'), rr2 = hash(seed + i, 'wear2');
     if (rr1 < SHARE.boarded) {
       // four boards over the opening, each laid a little off square
@@ -285,12 +325,16 @@ export function dressFront(g, c) {
     const u = clamp(uOf(q), -hw + dw / 2 + 0.12, hw - dw / 2 - 0.12);
     const dLvl = (q.lvl == null ? levelOf(p, q.y, q.x) : q.lvl) + (q.kind === 'front' ? kerbOf(p.street) : 0);
     const dz = dLvl - Lv + 0.02;
-    // jambs and architrave
-    for (const s of [-1, 1]) G.white.push(bx(0.07, 0.09, caseTop + 0.1, u + s * (dw / 2 + 0.035), face * (hd + 0.045), dz - 0.02));
-    G.white.push(bx(dw + 0.14, 0.09, 0.06, u, face * (hd + 0.045), dz + caseTop + 0.02));
+    // jambs and architrave, slimmer than a mullion and with their inner cheek darkened
+    for (const s of [-1, 1]) {
+      G.white.push(bx(0.06, 0.08, caseTop + 0.1, u + s * (dw / 2 + 0.03), face * (hd + 0.045), dz - 0.02));
+      G.shadow.push(bx(0.006, 0.08, caseTop + 0.06, u + s * (dw / 2 + 0.004), face * (hd + 0.045), dz - 0.03));
+    }
+    G.white.push(bx(dw + 0.12, 0.08, 0.055, u, face * (hd + 0.045), dz + caseTop + 0.02));
     if (!big && !frontShop) {
-      // a stone doorstep and a brass plate and knob, as the scene note 7.2 gives
-      G.stone.push(bbox(along ? STEP_DEEP : dw + 0.3, along ? dw + 0.3 : STEP_DEEP, STEP_RISE, ...at(u, face * (hd + STEP_DEEP / 2)), Lv + dz - STEP_RISE));
+      // a stone doorstep (its front edge worn dark) and a brass plate and knob, as the scene note 7.2 gives
+      G.step.push(bbox(along ? STEP_DEEP : dw + 0.3, along ? dw + 0.3 : STEP_DEEP, STEP_RISE, ...at(u, face * (hd + STEP_DEEP / 2)), Lv + dz - STEP_RISE));
+      G.shadow.push(bx(dw + 0.3, 0.06, STEP_NOSE, u, face * (hd + STEP_DEEP - 0.03), dz - STEP_NOSE));
       G.brass.push(bx(0.3, 0.016, 0.055, u, face * (hd + 0.068), dz + LETTER_Z));
       G.brass.push(disc(0.05, 0.012, u + dw * 0.34, dz + HANDLE_Z, 0.073, face));
       const knob = new THREE.SphereGeometry(0.032, 10, 8);
@@ -299,8 +343,22 @@ export function dressFront(g, c) {
       G.brass.push(knob);
     }
     if (!big && frontShop) {
-      G.stone.push(bbox(along ? STEP_DEEP : dw + 0.34, along ? dw + 0.34 : STEP_DEEP, STEP_RISE, ...at(u, face * (hd + STEP_DEEP / 2)), Lv + dz - STEP_RISE));
+      G.step.push(bbox(along ? STEP_DEEP : dw + 0.34, along ? dw + 0.34 : STEP_DEEP, STEP_RISE, ...at(u, face * (hd + STEP_DEEP / 2)), Lv + dz - STEP_RISE));
+      G.shadow.push(bx(dw + 0.34, 0.06, STEP_NOSE, u, face * (hd + STEP_DEEP - 0.03), dz - STEP_NOSE));
+      // a coir mat at the door, so the step reads as a place to come in, not a floating pale tile
+      if (p.use !== 'empty_shop' && (p.id === 'qs_mickeys' || hash(seed, 'mat') < 0.6)) {
+        G.mat.push(bx(0.78, 0.34, 0.014, u, face * (hd + 0.25), dz + 0.004));
+        G.brass.push(bx(0.78, 0.02, 0.014, u, face * (hd + 0.06), dz + 0.004));
+      }
+      // the architrave stands 0.12 m proud, so the door leaf sits back in a real reveal
+      for (const s of [-1, 1]) G.shop.push(bx(0.08, 0.12, doorH + 0.1, u + s * (dw / 2 + 0.04), face * (hd + 0.06), dz - 0.02));
+      G.shop.push(bx(dw + 0.16, 0.12, 0.08, u, face * (hd + 0.06), dz + doorH + 0.02));
+      // the door's hardware: push plate, letter plate, kick plate, closer and hinges
       G.brass.push(bx(0.10, 0.014, 0.28, u - dw * 0.32, face * (hd + 0.068), dz + 1.15));
+      G.brass.push(bx(0.3, 0.016, 0.055, u + dw * 0.12, face * (hd + 0.068), dz + 1.02));
+      G.iron.push(bx(dw * 0.74, 0.014, 0.24, u + dw * 0.05, face * (hd + 0.062), dz + 0.07));
+      G.iron.push(bx(0.22, 0.05, 0.06, u - dw * 0.26, face * (hd + 0.075), dz + doorH - 0.14));
+      for (const hz of [0.42, 1.02, doorH - 0.42]) G.brass.push(bx(0.022, 0.012, 0.12, u - dw / 2 + 0.035, face * (hd + 0.062), dz + hz));
       if (!inside && shopHead > doorH) {
         for (const s of [-1, 0, 1]) G.white.push(bx(0.02, 0.012, shopHead - doorH, u + s * dw * 0.22, face * (hd + 0.045), dz + doorH));
       }
@@ -324,15 +382,24 @@ export function dressFront(g, c) {
   // ---------- the eaves, the rainwater goods and the back ----------
   const gut = (face) => {
     const z0 = H - 0.09;
-    for (let u = -hw + 0.35; u <= hw - 0.35; u += GUTTER_M) G.iron.push(bx(0.045, 0.3, 0.025, u, face * (hd + 0.15), z0));
+    // a dark timber fascia board under the gutter: the strong shadow line along the eaves the frames lacked
+    G.dark.push(bx(w, 0.035, EAVE_H, 0, face * (hd + 0.272), z0 - EAVE_H));
+    for (let u = -hw + 0.35; u <= hw - 0.35; u += GUTTER_M) {
+      G.iron.push(bx(0.045, 0.3, 0.025, u, face * (hd + 0.15), z0));
+      G.iron.push(bx(0.04, 0.022, EAVE_H - 0.02, u, face * (hd + 0.3), z0 - EAVE_H + 0.01));
+    }
     for (const u of [-hw / 3, 0, hw / 3]) G.iron.push(bx(0.12, 0.14, 0.12, u, face * (hd + 0.3), H - 0.12));
+    for (const s of [-1, 1]) G.iron.push(bx(0.06, 0.11, 0.1, s * (hw - 0.03), face * (hd + 0.3), z0));
   };
   gut(1);
   gut(-1);
-  // downpipe brackets and the shoe at the foot, at the two front corners
+  // downpipe brackets, collars and the shoe at the foot, at the two front corners
   for (const s of [-1, 1]) {
-    for (let z = 1.5; z < H - 0.4; z += PIPE_M) G.iron.push(bx(0.11, 0.07, 0.05, s * (hw - 0.16), hd + 0.035, z));
-    G.iron.push(bx(0.1, 0.2, 0.1, s * (hw - 0.16), hd + 0.14, 0.16));
+    for (let z = 1.4; z < H - 0.4; z += PIPE_M) {
+      G.iron.push(bx(0.14, 0.05, 0.045, s * (hw - 0.16), hd + 0.045, z));
+      G.iron.push(bx(0.11, 0.11, 0.04, s * (hw - 0.16), hd + 0.07, z - 0.02));
+    }
+    G.iron.push(bx(0.1, 0.2, 0.12, s * (hw - 0.16), hd + 0.14, 0.02));
   }
   // the soil pipe at the back, clear of the back door
   {
@@ -358,8 +425,17 @@ export function dressFront(g, c) {
     for (let i = 0; i < pots; i++) {
       const v = -0.28 + (0.56 * i) / Math.max(1, pots - 1);
       const [px, py] = at(-hw + 0.4, v);
-      G.terra.push(cyl(POT_R, POT_R + 0.012, POT_H, px, py, top + rise + 1.14, 8));
-      G.terra.push(cyl(POT_R + 0.02, POT_R + 0.02, 0.05, px, py, top + rise + 1.4, 8));
+      // pots of different heights, some a little off plumb, as the critique asked
+      const hh = POT_H * (0.78 + hash(seed, 'poth' + i) * 0.55);
+      const lean = (hash(seed, 'potl' + i) - 0.5) * 2 * POT_LEAN;
+      const pot = new THREE.CylinderGeometry(POT_R, POT_R + 0.012, hh, 8);
+      pot.rotateZ(lean);
+      pot.translate(px, top + rise + 1.14 + hh / 2, -py);
+      G.terra.push(pot);
+      const rim = new THREE.CylinderGeometry(POT_R + 0.02, POT_R + 0.02, 0.05, 8);
+      rim.rotateZ(lean);
+      rim.translate(px, top + rise + 1.14 + hh + 0.02, -py);
+      G.terra.push(rim);
     }
   }
   // the existing party-wall stack gets a stone cap, so its pot bases read as pots in a stack, not pasted on
@@ -376,6 +452,19 @@ export function dressFront(g, c) {
     G.iron.push(cyl(0.012, 0.012, AERIAL_H, ax, ay, top + rise + 1.1, 6));
     for (let i = 0; i < 4; i++) G.iron.push(bx(0.5, 0.016, 0.016, hw - 0.4, 0.12 + 0.14 + i * 0.16, H + rise + 1.1 + AERIAL_H - 0.5 + i * 0.09));
   }
+  // a satellite dish on a few fronts, its bracket on the wall under the eaves
+  if (hash(seed, 'dish') < DISH_SHARE) {
+    const du = clamp((hash(seed, 'dishside') < 0.5 ? -1 : 1) * (hw - 1.3), -hw + 0.5, hw - 0.5);
+    const dz = H - 0.55;
+    G.iron.push(bx(0.05, 0.3, 0.06, du, hd + 0.15, dz - 0.03));
+    const dish = new THREE.CylinderGeometry(0.26, 0.24, 0.025, 14);
+    dish.rotateX(Math.PI / 2);
+    dish.rotateY(yaw(1));
+    const [ddx, ddy] = at(du, hd + 0.32);
+    dish.translate(ddx, Lv + dz, -ddy);
+    G.white.push(dish);
+    G.iron.push(bx(0.02, 0.04, 0.3, du, hd + 0.42, dz - 0.1));
+  }
 
   // ---------- the brick fronts' small things: string course, quoins, tie plates, a meter box ----------
   if (kind === 'shop') G.stone.push(block(w - 0.12, 0.12, 0, gh - 0.12, 0.065, 1));
@@ -387,7 +476,8 @@ export function dressFront(g, c) {
   const endExposed = (uEnd) => {
     if (!axisAligned) return false;
     const [ex, ey] = at(uEnd, hd);
-    return !MAP.plots.some((q) => q !== p && q.building && q.outline.some(([x, y]) => Math.hypot(x - ex, y - ey) < 0.7));
+    // the plot's own outline comes back from MAP.plots as an equal copy, so exclude by id, not by identity
+    return !MAP.plots.some((q) => q.id !== p.id && q.building && q.outline.some(([x, y]) => Math.hypot(x - ex, y - ey) < 0.7));
   };
   if (hash(seed, 'quoins') < SHARE.quoins) {
     for (const s of [-1, 1]) {
@@ -409,26 +499,65 @@ export function dressFront(g, c) {
       G.iron.push(disc(0.085, 0.02, u, zc, 0.02, 1));
     }
   }
+  // tie plates on an exposed end wall, so the big gable is not bare brick
+  if (kind !== 'plain' && hash(seed, 'sidetie') < 0.7) {
+    for (const s of [-1, 1]) {
+      if (!endExposed(s * hw)) continue;
+      for (let i = 0; i < 2; i++) {
+        const v = -hd + 1.1 + hash(seed, 'sidetiev' + i) * (2 * hd - 2.2);
+        const [x, y] = at(s * (hw + 0.008), v);
+        const plate2 = new THREE.BoxGeometry(0.09, 0.09, 0.016);
+        plate2.translate(x, Lv + 2.5 + i * 0.9, -y);
+        G.iron.push(plate2);
+      }
+      break;
+    }
+  }
   if (!frontShop && hash(seed, 'meter') < 0.5) {
     const u = clamp(-hw + 0.55, -hw + 0.2, hw - 0.2);
     G.dark.push(bx(0.28, 0.14, 0.44, u, hd + 0.07, 1.05));
     G.iron.push(cyl(0.022, 0.022, 1.0, ...at(u, hd + 0.05), Lv + 0.06, 6));
   }
+  // air bricks in the brickwork, clear of the door and the ground-floor windows
+  if (!frontShop && hash(seed, 'air') < AIR_SHARE) {
+    for (const s of [-1, 1]) {
+      const u = s * (hw - 0.75);
+      if (fu != null && Math.abs(u - fu) < doorW / 2 + 0.65) continue;
+      if (wins.some((q) => q.face === 1 && Math.abs(q.u - u) < sw / 2 + 0.3)) continue;
+      G.dark.push(bx(0.28, 0.02, 0.14, u, hd + 0.012, 0.34));
+      for (let k = 0; k < 3; k++) G.stone.push(bx(0.24, 0.014, 0.018, u, hd + 0.022, 0.365 + k * 0.04));
+    }
+  }
 
   // ---------- the shopfront: cornice, capitals, riser, shutter or blind, glass lettering, sign ----------
   if (frontShop) {
     const pier = K('shopfront.pier_m'), riser = K('shopfront.riser_m'), head = K('shopfront.head_m');
-    // the fascia's cornice and its dentils, in painted timber
-    G.shop.push(block(w - 0.14, 0.1, 0, head + 0.72, 0.13, 1));
-    for (let u = -hw + 0.35; u <= hw - 0.35; u += 0.42) G.shop.push(bx(0.045, 0.1, 0.05, u, hd + 0.1, head + 0.63));
-    // pilaster capitals and plinths
+    // the fascia board itself, standing 0.15 m off the wall (in front of the flat sign face maptown draws at
+    // 0.09): a thin painted board, its lettering from the atlas, a bead above and below, and corbels under it
+    const [fbg, ffg] = p.use === 'empty_shop' ? ['#6f6a5e', '#ded8c2'] : pickBy(FASCIAS, p.id, 'fascia');
+    const shopName = p.use === 'empty_shop' ? 'TO LET' : (p.name || '').replace(/^the /, '').toUpperCase();
+    const shopSub = p.use === 'empty_shop' ? 'APPLY WITHIN' : (p.use || '').replace(/_/g, ' ').toUpperCase();
+    const bare = (t) => t.replace(/[^A-Z]/g, '');
+    const subShown = !shopSub || bare(shopName).includes(bare(shopSub)) ? (p.use === 'empty_shop' ? shopSub : '') : shopSub;
+    const bw = w - 0.08, bh = FASCIA_H, bz = head + 0.36;
+    G.shop.push(bx(bw, 0.04, bh, 0, hd + 0.13, bz - bh / 2));
+    const rect = labelFascia(shopName, subShown, seed, {
+      bg: fbg, fg: ffg, wm: bw, hm: bh, kind: pickBy(['cab', 'slab', 'serif', 'round'], seed, 'ffont'),
+    });
+    G.label.push(labelQuad(rect, bw - 0.05, bh - 0.035, 0, bz, 0.152, 1));
+    G.shop.push(bx(bw + 0.06, 0.07, 0.08, 0, hd + 0.155, bz + bh / 2 - 0.02));
+    G.shop.push(bx(bw + 0.02, 0.06, 0.04, 0, hd + 0.145, bz - bh / 2 - 0.02));
+    for (let u = -bw / 2 + 0.22; u <= bw / 2 - 0.2; u += 0.46) G.shop.push(bx(0.05, 0.09, 0.06, u, hd + 0.13, bz - bh / 2 - 0.07));
+    // the pilasters' raised panels, capitals and plinths, so the shopfront has framed depth
     for (const s of [-1, 1]) {
-      G.shop.push(block(pier + 0.14, 0.1, s * (hw - pier / 2), head + 0.63, 0.1, 1));
-      G.shop.push(block(pier + 0.1, 0.08, s * (hw - pier / 2), 0.04, 0.09, 1));
+      const pu = s * (hw - pier / 2);
+      G.shop.push(bx(0.22, 0.035, head - 0.3, pu, hd + 0.125, 0.28));
+      G.shop.push(bx(0.32, 0.06, 0.1, pu, hd + 0.13, head - 0.04));
+      G.shop.push(bx(0.3, 0.055, 0.22, pu, hd + 0.125, 0.03));
     }
-    // the stall riser's battens and capping
-    G.shop.push(bx(w - 2 * pier - 0.1, 0.02, 0.06, 0, hd + 0.065, riser - 0.08));
-    for (let u = -hw + pier + 0.35; u < hw - pier - 0.3; u += 0.62) G.shop.push(bx(0.05, 0.03, riser - 0.18, u, hd + 0.06, 0.06));
+    // the stall riser: a cill at the top and a plinth at the foot, no seam-like battens
+    G.shop.push(bx(w - 2 * pier - 0.04, 0.08, 0.05, 0, hd + 0.105, riser - 0.05));
+    G.shop.push(bx(w - 2 * pier - 0.04, 0.03, 0.1, 0, hd + 0.11, 0.01));
     // the two glass spans either side of the door (the same split maptown draws)
     const a0 = -hw + pier, a1 = hw - pier, dl = fu == null ? null : fu - doorW / 2 - 0.08, dr = fu == null ? null : fu + doorW / 2 + 0.08;
     const spans = [];
@@ -458,17 +587,21 @@ export function dressFront(g, c) {
       G.awn.push(cornerQuad([[mid0, hd + 0.06, zTop], [mid1, hd + 0.06, zTop], [mid1, hd + out, zFar], [mid0, hd + out, zFar]], [[0, 1], [1, 1], [1, 0.27], [0, 0.27]]));
       G.awn.push(cornerQuad([[mid0, hd + out, zFar], [mid1, hd + out, zFar], [mid1, hd + out, zFar - 0.18], [mid0, hd + out, zFar - 0.18]], [[0, 0.27], [1, 0.27], [1, 0], [0, 0]]));
     }
-    // the shop's name and trade on the glass, in the atlas's lettering
+    // the shop's name and trade on the glass, in the atlas's lettering, large enough to read from the pavement
     const word = TRADE[p.use] || '';
     const glassP = inside ? -wallT / 2 + 0.008 : 0.045;
     if (word && widest) {
       const [g0, g1] = widest;
-      const gw = Math.min(1.1, g1 - g0 - 0.16), gh2 = 0.21;
-      const rect = labelGlass(p.id === 'qs_mickeys' ? 'CABS' : word, seed);
-      G.label.push(labelQuad(rect, gw, gh2, (g0 + g1) / 2, riser + 0.5, glassP, 1));
+      const gw = Math.min(1.7, g1 - g0 - 0.2), gh2 = 0.32;
+      const rect = labelGlass(p.id === 'qs_mickeys' ? 'CABS' : word, seed, '#fbf6e6');
+      G.label.push(labelQuad(rect, gw, gh2, (g0 + g1) / 2, riser + 0.56, glassP, 1));
       if (p.id === 'qs_mickeys') {
         const r2 = labelGlass('RADIO', seed + 'r', '#d8c98a');
-        G.label.push(labelQuad(r2, 0.5, 0.11, (g0 + g1) / 2, riser + 0.29, glassP, 1));
+        G.label.push(labelQuad(r2, 0.72, 0.145, (g0 + g1) / 2, riser + 0.3, glassP, 1));
+      } else if (hash(seed, 'wincard') < 0.55) {
+        // a printed card taped inside the window, the sort every counter kept: one more small label in the frame
+        const card = labelNotice(['OPENING', 'HOURS'], 'open', seed);
+        G.label.push(labelQuad(card, 0.24, 0.15, g0 + 0.3, riser + 1.08, glassP, 1));
       }
     }
     // the project sign, on a bracket: Mickey's first, and the rest by seed
@@ -477,7 +610,7 @@ export function dressFront(g, c) {
       const sub = (p.use || '').replace(/_/g, ' ').toUpperCase();
       const rect = labelHanging(p.id === 'qs_mickeys' ? 'CABS' : name, p.id === 'qs_mickeys' ? 'CAB OFFICE' : sub, seed);
       const bu = clamp((fu == null ? 0 : fu) + doorW / 2 + 0.55, -hw + 0.5, hw - 0.5);
-      const zB = 3.0, vB = hd + 0.82;
+      const zB = 2.95, vB = hd + 0.82;
       const arm = new THREE.BoxGeometry(0.034, 0.034, 1.0);
       arm.rotateY(Math.atan2(n[0], -n[1]));
       const [bxA, byA] = at(bu, hd + 0.5);
@@ -485,17 +618,12 @@ export function dressFront(g, c) {
       G.iron.push(arm);
       G.iron.push(bx(0.06, 0.08, 0.06, bu, hd + 0.04, zB + 0.06));
       for (const s of [-1, 1]) {
-        const qd = sideQuad(rect, 0.62, 0.42, bu + s * 0.007, vB, zB - 0.08, s);
+        const qd = sideQuad(rect, 0.72, 0.5, bu + s * 0.007, vB, zB - 0.1, s);
         if (qd) G.label.push(qd);
-        G.iron.push(bx(0.018, 0.018, 0.05, bu, vB - s * 0.001, zB + 0.1));
+        G.iron.push(bx(0.018, 0.018, 0.05, bu, vB - s * 0.001, zB + 0.14));
       }
-      G.iron.push(bx(0.022, 0.022, 0.09, bu, vB - 0.25, zB + 0.12));
-      G.iron.push(bx(0.022, 0.022, 0.09, bu, vB + 0.25, zB + 0.12));
-    }
-    // the empty unit's board over the blank fascia, so the atlas's fascia rows also stand on the street
-    if (p.use === 'empty_shop') {
-      const rect = labelFascia('TO LET', 'APPLY WITHIN', seed);
-      G.label.push(labelQuad(rect, 2.2, 0.34, 0, head + 0.36, 0.15, 1));
+      G.iron.push(bx(0.022, 0.022, 0.09, bu, vB - 0.3, zB + 0.15));
+      G.iron.push(bx(0.022, 0.022, 0.09, bu, vB + 0.3, zB + 0.15));
     }
   }
 
@@ -517,6 +645,18 @@ export function dressFront(g, c) {
     G.label.push(labelQuad(rect, 0.42, 0.56, chosen, zc, 0.012, 1));
   }
 
+  // ---------- a fly-poster on an exposed end wall, where the street turns the corner ----------
+  if (kind !== 'plain' && (p.id === 'qs_mickeys' || hash(seed, 'sideposter') < 0.55)) {
+    for (const s of [-1, 1]) {
+      if (!endExposed(s * hw)) continue;
+      const rect = labelPoster(pickBy(POSTERS, seed, 'sideposter'), seed + 's');
+      const v = clamp(hd - 1.5, -hd + 0.5, hd - 0.5);
+      const qd = sideQuad(rect, 0.48, 0.64, s * (hw + 0.012), v, 1.9, s);
+      if (qd) G.label.push(qd);
+      break;
+    }
+  }
+
   // ---------- merge, one mesh per material, ending the front's dressing ----------
   put(g, G.brick, brick, 'front second stack');
   put(g, G.white, white, 'front cases and trim');
@@ -527,10 +667,13 @@ export function dressFront(g, c) {
   put(g, G.dark, dark, 'front painted dark');
   put(g, G.shop, shopPaint, 'front shop joinery');
   put(g, G.board, M.planks, 'front boards');
-  put(g, G.lime, lime, 'front whitewash');
+  put(g, G.lime, limeM, 'front whitewash');
   put(g, G.net, netM, 'front nets');
   put(g, G.blind, blindM, 'front blinds');
   put(g, G.awn, awnM, 'front awnings');
   put(g, G.label, labelM, 'front labels');
+  put(g, G.step, stepStone, 'front steps');
+  put(g, G.shadow, shadow, 'front shadows');
+  put(g, G.mat, matM, 'front mats');
   return g;
 }

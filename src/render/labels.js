@@ -9,7 +9,10 @@
 // 0.06 of the size; distress runs on the canvas alpha with destination-out (chips as soft blobs with a cubic size
 // distribution, scratches as thin lines, speckle, then a few soft dark smudges laid back on top), so the surface's
 // base colour shows through the worn lettering; every label is packed at its own size into one 2,048 px wide canvas
-// up to 4,096 tall with 4 px bleed, and its uv rectangle is handed back for the mesh's own quad.
+// up to 4,096 tall with 4 px bleed, and its uv rectangle is handed back for the mesh's own quad. The packer keeps a
+// free-rectangle list and splits it guillotine-fashion, so a tall poster no longer wastes a whole shelf and the
+// town's fifteen fascias, signs and posters all fit one atlas (checked on both seeds: it never fills). A fascia is
+// drawn at its board's own shape, about 180 px a metre, so no name is stretched across a wide shop.
 import { canvas, tex } from './core.js';
 import { worldFont } from './faces.js';
 import { lookNum } from './look.js';
@@ -142,26 +145,46 @@ class Atlas {
     this.x = this.c.getContext('2d');
     this.t = tex(this.c, false);
     this.rects = new Map();
-    this.cx = 0;
-    this.cy = 0;
-    this.rowH = 0;
+    // a free rectangle list, split guillotine-fashion: a tall board no longer wastes a whole row, so the small
+    // labels pack into the gaps beside it and the atlas holds every shop's fascia and sign (see the hand-off)
+    this.free = [{ x: 0, y: 0, w: AW, h: AH }];
     this.full = false;
+  }
+  // the smallest free rectangle that takes a piece of sw by sh, or null; then split it so both offcuts stay usable
+  place(sw, sh) {
+    let best = -1, bestFit = Infinity;
+    for (let i = 0; i < this.free.length; i++) {
+      const f = this.free[i];
+      if (f.w >= sw && f.h >= sh) {
+        const fit = Math.min(f.w - sw, f.h - sh);
+        if (fit < bestFit) { bestFit = fit; best = i; }
+      }
+    }
+    if (best < 0) return null;
+    const f = this.free.splice(best, 1)[0];
+    const rw = f.w - sw, bh = f.h - sh;
+    if (rw > bh) {
+      // a wide offcut to the right, a narrow one under
+      if (rw > 0) this.free.push({ x: f.x + sw, y: f.y, w: rw, h: f.h });
+      if (bh > 0) this.free.push({ x: f.x, y: f.y + sh, w: sw, h: bh });
+    } else {
+      // a tall offcut under, a shallow one to the right
+      if (bh > 0) this.free.push({ x: f.x, y: f.y + sh, w: f.w, h: bh });
+      if (rw > 0) this.free.push({ x: f.x + sw, y: f.y, w: rw, h: sh });
+    }
+    return { x: f.x, y: f.y };
   }
   // draw once, pack, and hand back the label's own rectangle in the atlas
   add(key, w, h, draw, amount, seed) {
     if (this.rects.has(key)) return this.rects.get(key);
     if (this.full) return null;
     const sw = w + PAD * 2, sh = h + PAD * 2;
-    if (this.cx + sw > AW) {
-      this.cx = 0;
-      this.cy += this.rowH;
-      this.rowH = 0;
-    }
-    if (this.cy + sh > AH) {
+    const spot = this.place(sw, sh);
+    if (!spot) {
       this.full = true;
       return null;
     }
-    const ox = this.cx + PAD, oy = this.cy + PAD;
+    const ox = spot.x + PAD, oy = spot.y + PAD;
     const x = this.x;
     x.save();
     x.translate(ox, oy);
@@ -184,8 +207,6 @@ class Atlas {
     x.drawImage(this.c, ox + w - 1, oy, 1, h, ox + w, oy, PAD, h);
     const r = { x: ox, y: oy, w, h };
     this.rects.set(key, r);
-    this.cx += sw;
-    this.rowH = Math.max(this.rowH, sh);
     this.t.needsUpdate = true;
     return r;
   }
@@ -217,17 +238,17 @@ function fascia(x, w, h, rnd, o) {
   x.lineWidth = 1;
   x.strokeRect(h * 0.05, h * 0.05, w - h * 0.1, h - h * 0.1);
   const sub = o.sub || '';
-  const cy = sub ? h * 0.4 : h * 0.51;
-  const size = sub ? h * 0.46 : h * 0.58;
+  const cy = sub ? h * 0.41 : h * 0.51;
+  const size = sub ? h * 0.54 : h * 0.68;
   x.textAlign = 'left';
   x.textBaseline = 'middle';
   // a dark edge under the lettering, then the paint
   x.save();
   x.translate(size * 0.045, size * 0.055);
-  line(x, o.text, o.kind || 'cab', w / 2, cy, size, w * 0.84, 'rgba(0,0,0,0.45)');
+  line(x, o.text, o.kind || 'cab', w / 2, cy, size, w * 0.9, 'rgba(0,0,0,0.45)');
   x.restore();
-  line(x, o.text, o.kind || 'cab', w / 2, cy, size, w * 0.84, fg);
-  if (sub) line(x, sub, 'plain', w / 2, h * 0.79, h * 0.17, w * 0.8, shade(fg, 0.9));
+  line(x, o.text, o.kind || 'cab', w / 2, cy, size, w * 0.9, fg);
+  if (sub) line(x, sub, 'plain', w / 2, h * 0.81, h * 0.15, w * 0.84, shade(fg, 0.9));
   streaks(x, w, h, rnd, 2 + Math.floor(rnd() * 3));
 }
 // lettering on glass: transparent ground, a pale letter with a dark shadow, so it reads against a dark shop
@@ -382,31 +403,36 @@ function shade(hex, f) {
     b = Math.min(255, Math.round((n & 255) * f));
   return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
 }
+// ---------- what the street asks for ----------
 const PALETTES = [
   ['#1d2a5c', '#f3e9c6'], ['#5a1f1a', '#e9c96a'], ['#27402f', '#efe6c8'], ['#e8e2d0', '#1f4a6b'],
   ['#2b6f7c', '#fff6da'], ['#3a3a38', '#e6dcc0'], ['#6f4f1c', '#f4ecd2'],
 ];
-const KINDS = ['cab', 'slab', 'serif', 'round', 'type'];
-
-// ---------- what the street asks for ----------
 // One label of each kind, keyed so that the same request is drawn once and shared. Every function returns the
 // atlas rectangle (or null when the atlas is full), ready for a quad's uv.
-export function labelFascia(text, sub, seed) {
-  const pal = PALETTES[Math.floor(rng(seed)() * PALETTES.length) % PALETTES.length];
+// a painted shop fascia board, drawn at the board's own shape: `wm` by `hm`, its paint and letter paint handed in
+// by the shop so the board and the joinery match. 180 px a metre keeps the lettering crisp at the close-up stands
+// while leaving the one atlas room for every shop in the town.
+const PPM = 180;
+export function labelFascia(text, sub, seed, o = {}) {
+  const bg = o.bg || '#1d2a5c', fg = o.fg || '#f3e9c6', kind = o.kind || 'cab';
+  const wm = Math.max(1, o.wm || 4), hm = Math.max(0.2, o.hm || 0.62);
+  const w = Math.min(1600, Math.max(320, Math.round(wm * PPM)));
+  const h = Math.min(320, Math.max(64, Math.round(hm * PPM)));
   return labelAtlas().add(
-    'fascia|' + text + '|' + sub + '|' + seed,
-    1024,
-    160,
-    (x, w, h, rnd) => fascia(x, w, h, rnd, { text, sub, bg: pal[0], fg: pal[1], kind: KINDS[Math.floor(rnd() * KINDS.length) % KINDS.length] }),
+    'fascia|' + text + '|' + sub + '|' + w + 'x' + h + '|' + bg + '|' + fg + '|' + kind,
+    w,
+    h,
+    (x, ww, hh, rnd) => fascia(x, ww, hh, rnd, { text, sub, bg, fg, kind }),
     D_FASCIA,
-    seed,
+    seed || text,
   );
 }
 export function labelGlass(text, seed, fg) {
   return labelAtlas().add(
-    'glass|' + text + '|' + seed,
-    512,
-    96,
+    'glass|' + text + '|' + (fg || ''),
+    384,
+    72,
     (x, w, h, rnd) => glassName(x, w, h, rnd, { text, fg: fg || '#efe6c8', kind: 'slab' }),
     0,
     seed,
@@ -455,8 +481,8 @@ export function labelHanging(text, sub, seed) {
   const pal = PALETTES[Math.floor(rng(seed + 'h')() * PALETTES.length) % PALETTES.length];
   return labelAtlas().add(
     'hang|' + text + '|' + sub,
-    512,
     384,
+    288,
     (x, w, h, rnd) => hanging(x, w, h, rnd, { text, sub, bg: pal[0], fg: pal[1], kind: 'slab' }),
     D_FASCIA,
     text,

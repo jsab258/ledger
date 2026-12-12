@@ -361,9 +361,9 @@
   },
   {
    "id": "look.front_casing_proud_m",
-   "value": 0.055,
+   "value": 0.07,
    "unit": "m",
-   "src": "L04b builder's first value (how far the surround stands off the wall, a hair under the reveal, so the reveal's cheek shows)"
+   "src": "L04b builder's first value (how far the surround stands off the wall, a hair under the reveal, so the reveal's cheek shows); slice 2 deepened it from 0.055 to 0.07, so the sash sits about 0.09 m back in its reveal as the brief asks"
   },
   {
    "id": "look.front_bar_w_m",
@@ -463,15 +463,69 @@
   },
   {
    "id": "look.front_aerial_share",
-   "value": 0.22,
+   "value": 0.38,
    "unit": "",
-   "src": "L04b builder's first value (the share of roofs with a television aerial, the brief's 'a few aerials')"
+   "src": "L04b builder's first value (the share of roofs with a television aerial, the brief's 'a few aerials'); slice 2 raised it from 0.22 for the critique's fuller skyline"
   },
   {
    "id": "look.front_aerial_h_m",
    "value": 2.2,
    "unit": "m",
    "src": "L04b builder's first value (the aerial's mast height above the stack)"
+  },
+  {
+   "id": "look.front_fascia_proud_m",
+   "value": 0.11,
+   "unit": "m",
+   "src": "L04b slice 2 builder's first value (how far the shop's fascia board and its lettering stand off the wall, in front of the older flat sign face at 0.09)"
+  },
+  {
+   "id": "look.front_fascia_h_m",
+   "value": 0.64,
+   "unit": "m",
+   "src": "L04b slice 2 builder's first value (the fascia board's height, a moulded bead above and below the 0.62 sign face)"
+  },
+  {
+   "id": "look.front_eaves_fascia_h_m",
+   "value": 0.22,
+   "unit": "m",
+   "src": "L04b slice 2 builder's first value (the dark timber board under the gutter, the eaves shadow line the critique asked for)"
+  },
+  {
+   "id": "look.front_sill_shadow_h_m",
+   "value": 0.02,
+   "unit": "m",
+   "src": "L04b slice 2 builder's first value (the dark strip under each sill and lintel, the reveal's contact shadow in geometry)"
+  },
+  {
+   "id": "look.front_step_nosing_m",
+   "value": 0.02,
+   "unit": "m",
+   "src": "L04b slice 2 builder's first value (the darker nosing course on a step's front top edge)"
+  },
+  {
+   "id": "look.front_dish_share",
+   "value": 0.2,
+   "unit": "",
+   "src": "L04b slice 2 builder's first value (the share of roofs with a satellite dish, October 1990)"
+  },
+  {
+   "id": "look.front_airbrick_share",
+   "value": 0.45,
+   "unit": "",
+   "src": "L04b slice 2 builder's first value (the share of brick fronts with air bricks)"
+  },
+  {
+   "id": "look.front_pot_lean_max",
+   "value": 0.07,
+   "unit": "rad",
+   "src": "L04b slice 2 builder's first value (the most a chimney pot leans off plumb)"
+  },
+  {
+   "id": "look.label_fascia_ppm",
+   "value": 220,
+   "unit": "px a metre",
+   "src": "L04b slice 2 builder's first value (the atlas lettering's density on a fascia, about 220 px a metre)"
   },
   {
    "id": "look.front_shutter_share",

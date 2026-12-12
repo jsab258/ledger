@@ -1,27 +1,34 @@
-status: continue
+status: done
 
-# L04b slice 1: building fronts and lettering
+# L04b slice 2: building fronts and lettering
 
-What I did
-- Added src/render/fronts.js, one generator per building called once from maptown.js's building pass (one import and one call there, nothing else changed in that file). It adds: window cases whose jambs stand 0.1 m proud so each sash sits in a real reveal, glazing bars in geometry, net curtains, roller blinds, boarded and whitewashed panes; door cases with stone steps, fanlight bars, brass letter plates and knobs, and the map's own house numbers; gutter brackets and joints, bracketed downpipes and shoes, a soil pipe and hopper at the back, a second brick chimney stack with stone cap and pots on wide fronts, stone caps on the existing stacks, ridge tiles and a few aerials; shopfront cornices, dentils, pilaster capitals and plinths, stall-riser battens, a roller shutter box with a part-lowered shutter on some, a striped sun blind on one, lettering on the shop glass, a projecting sign (Mickey's first: CABS), a TO LET board on the empty unit, fly-posters, door cards and small tradesman plates; quoins only at an exposed front corner; tie plates and meter boxes by seed.
-- Added src/render/labels.js: the label atlas C5 left out. One 2,048 by 4,096 canvas with 4 px bleed, drawn on its own for shop fascias, hanging signs, glass lettering, door numbers 1 to 14 as data/map.json numbers the street, street name plates (drawn and held for the merge; their posts are still maptown's), fly-posters (Harbour Market, Pier Head Ferry, Town Silver Band), notices (Closed, Cabs, Deliveries), all in the five period faces of faces.js, distressed Saltline's way on the alpha (chips, scratches, speckle, smudges, grime streaks). Every labelled mesh shares one material.
-- Added data/look.json rows look.front_* and look.label_* (38 rows) for the measures, shares and distress amounts.
+What I did (slice 2, acting on lane/CRITIQUE.md's front-specific points)
+- Shopfronts: the flat sign face is now covered by a real fascia board standing 0.15 m off the wall, lettered from the atlas at the board's own shape, with a bead above and below and a row of corbels under it; raised pilaster panels, capitals and plinths; the stall riser gets a cill and a plinth and loses the seam-like battens; the shop door has an architrave standing 0.12 m proud, a kick plate, a letter plate, a knob, a closer and three hinges; the glass lettering (CABS, RADIO) is larger and white; some windows carry a printed card; every shop step now carries a dark coir mat on a darker stone; the empty unit's TO LET is drawn on its own fascia.
+- Windows and doors: the reveal is 0.07 m proud (about 0.09 m to the sash), with a dark inner cheek and a head shadow, a contact shadow under each sill and lintel, a textured dirty limewash, and door jambs slimmed to 0.06 m with shadowed cheeks.
+- Eaves and rainwater: a dark timber fascia board under both gutters (the strong eaves shadow line), bracket plates, stop ends, and bigger downpipe brackets, collars and shoes.
+- Roof: chimney pots of varied height and a little lean with rims; a wall-mounted dish on some fronts; aerials raised from 0.22 to 0.38 of roofs.
+- Brick fronts: air bricks; tie plates on exposed end walls; a fly-poster on exposed end walls (Mickey's always, the rest by seed).
+- Bug fixed: endExposed compared the plot with `q !== p`, but the building pass holds a copy, so every end wall read as enclosed; quoins and end-wall checks were silently off since slice 1. It now compares ids.
+- labels.js: the shelf packer is replaced by a free-rectangle guillotine packer, fascia canvases are drawn at the board's own width and height at about 180 px a metre, and the glass/hanging canvases are trimmed; the town's fifteen fascias and all signs now fit one 2048 by 4096 atlas with room to spare (checked on both seeds, the full warning never fires).
+- data/look.json: ten new rows (fascia proud, fascia height, eaves board, sill shadow, step nosing, dish share, air-brick share, pot lean, fascia ppm); casing proud 0.055 to 0.07; aerial share to 0.38.
 
 What is next
-- A Claude reviewer sets lane/frames beside Saltline; act on that critique in slice 2.
-- Part 3 (L04c) owns kerbs, ground and street furniture; part m (L04m) will merge the three. No other part's files were touched.
+- A Claude reviewer sets lane/frames beside Saltline and names what is still wrong; this was slice 2 of at most 2, so the job is at its done line either way.
+- Not this part, still open from the critique: the key light, cast shadows and ambient-occlusion pass; ground, kerbs, puddles, fog and street furniture; the brick surface texture; shop-glass reflections and the room's own furnishing (the bare white interior seen through Mickey's glass is the interior kit's, not the front's).
 
 Files that matter
-- src/render/fronts.js, src/render/labels.js (new); src/render/maptown.js (one import line and one dressFront call in building()); data/look.json (rows appended); lane/frames/o6-1990-01.jpg, o6-1990-02.jpg, o6-1990-03.jpg and lane/frames/street-to-shop-1990-03.jpg (the O6 stands and Mickey's door at 1600 px JPEG).
+- src/render/fronts.js, src/render/labels.js; src/render/maptown.js (the one dressFront call, unchanged in slice 2); data/look.json.
+- lane/frames/o6-1990-01.jpg, o6-1990-02.jpg, o6-1990-03.jpg (the O6 stands, 1600 px) and lane/frames/street-to-shop-1990-03.jpg (a fresh close view of Mickey's from the pavement, seed 1990).
 
 Checks run
-- node build.mjs --out ... --ready-start /home/claude/ready-start: builds, 8,015 KB bundle, no page error in the built page (checked with a Playwright load and by O6).
-- node test/oracles/C5/run.mjs DIST --only O6: machine screens pass on both seeds; the oracle reports pass false with the one miss "judge owed: no verdicts record", as the build before this slice did; frames written to build/artifacts/keyframes/C5 and copied to lane/frames.
-- C5 O5 (period lettering) passes on both seeds, its only notes being photographs owed for two faces as before; C5 O7 (nothing on 5.12.9's list in the look code) passes, 192 files read.
-- Visual check by eye on the O6 frames and close views: casings, blinds, numbers, hanging signs, glass lettering, TO LET, shutter box, chimney pots, ridge, aerial all read; an early build had one page error (a texture maker returned a canvas where a texture was needed, which broke the shader and froze frames) and was fixed before the frames.
-- C5 O1 to O4 and O8 were started after the above and did not finish before the slice ended; no result, so they are owed on the next slice.
-- A1 frame budget was NOT run in this slice; the fronts add about 10 to 12 merged meshes and one material per building, roughly 1,500 to 2,000 vertices a front.
+- node build.mjs --out ... --ready-start /home/claude/ready-start: builds, 8,021 KB, no page error in the built page (checked by the frame captures and O6).
+- C5 O5 period lettering: passes on both seeds; the only notes are the dated photographs owed for all five faces, as before.
+- C5 O6: machine screens pass on both seeds; the oracle still reports pass false only for "judge owed: no verdicts record", as before this slice. New frames written and copied.
+- C5 O7 nothing unruled: passes, 192 files read.
+- A1: O1, O2 (tick budget), O3, O4, O6, O7, O8, O9, O10, O11 pass. O5 (determinism lint) passes once LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules is set; without it the lint cannot find acorn and exits 1, which is the lane environment, not the code.
+- Atlas: checked on both seeds with a temporary full-atlas warning; it never fired, and the warning was removed before the final build.
+- Frames looked at by eye for faults: fascia lettering reads at distance, CABS and RADIO read on the glass, the poster on Mickey's end wall reads, the step mats read, the eaves shadow line reads; no stray geometry or page error seen.
 
 Saltline, by module and function
-- /home/claude/saltline/saltline.html was not present in this environment, so the scene note served as Saltline, read whole.
-- Took: the builder with per-material buckets and one merge per material (note 2.1) into dressFront's G buckets and put(); the 12 mm bevel rule (2.1) is left to maptown's own bevel; the label method of note 3 (quads 3 mm proud, distress on the canvas alpha with chips, scratches, speckle and smudges, one 2,048 px atlas with 4 px bleed) into labels.js's Atlas, distress() and streaks(); the terrace relief and rainwater recipe of note 7.2 (reveals, sills, downpipe brackets every 1.2 m, stack and pots, ground splash) into the window, door and rainwater sections; the shopfront fascia, roller shutter and sun blind of note 7.3 into the shopfront section. Its picture, palette and hour are not taken.
+- /home/claude/saltline/saltline.html was not present in this environment; SALTLINE-SCENE-NOTE-2026-12-12.md served as Saltline, read whole (its sections 2, 3 and 7).
+- Slice 2 took, from the note: its label method (note 3) applied to fascia boards drawn at the board's own shape, including the distress on the alpha and the 4 px bleed; the moulded fascia bead and corbels, the shop architrave and recessed door, and the door hardware from note 7.3; the eaves fascia line, bracket plates and varied chimney pots from note 7.2; the side-wall fly-poster as a label quad from note 7.3's wall labels. The note's picture, palette and hour are still not taken.
