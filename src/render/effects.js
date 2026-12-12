@@ -555,7 +555,7 @@ export function setInside(room) {
 const mat4 = new THREE.Matrix4(),
   v3 = new THREE.Vector3(),
   bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
-let blankTex = null;
+let blankTex = null, reflHideReady = false, reflHide = [];
 function renderReflection() {
   if (!reflRT || fx.inside) {
     U.uReflOn.value = 0;
@@ -586,7 +586,27 @@ function renderReflection() {
   const old = renderer.getRenderTarget();
   renderer.setRenderTarget(reflRT);
   renderer.clear();
+  // L04n: the mirrors must not see the ground they are drawn on. The apron, the quay paving, the sea and the rain
+  // are hidden for this pass (Saltline hides the same four), so the road reflects the fronts, the quay walls and the
+  // sky and not the underside of its own asphalt.
+  const hidden = [];
+  if (!reflHide.length) {
+    const add = (o) => { if (o && o.visible) { hidden.push(o); o.visible = false; } };
+    scene.traverseVisible((o) => {
+      if (o.isMesh && o.material && o.material.userData && o.material.userData.ground) add(o);
+    });
+    reflHide.push(...hidden);
+    reflHideReady = true;
+  } else if (reflHideReady) {
+    for (const o of reflHide) if (o.visible) { hidden.push(o); o.visible = false; }
+  }
+  const wKeep = water.visible, rKeep = rain.visible;
+  water.visible = false;
+  rain.visible = false;
   renderer.render(scene, reflCam);
+  for (const o of hidden) o.visible = true;
+  water.visible = wKeep;
+  rain.visible = rKeep;
   renderer.setRenderTarget(old);
   U.tRefl.value = keep;
   U.uReflOn.value = 1;

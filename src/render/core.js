@@ -53,10 +53,11 @@ uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform floa
 uniform vec3 uSunDir; uniform float uSunGlare;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
-  float puddle = smoothstep(0.52 - uWet * 0.18, 0.63 - uWet * 0.15, pn) * (1.0 - uInside) * PUDDLE;
-  float wet = clamp(uWet * 0.5 + puddle, 0.0, 1.0) * (1.0 - uInside);
+  // L04n: puddles are fewer and stand apart, with a defined edge, instead of half the road mottling like a map
+  float puddle = smoothstep(0.6 - uWet * 0.12, 0.68 - uWet * 0.03, pn) * (1.0 - uInside) * PUDDLE;
+  float wet = clamp(uWet * 0.52 + puddle, 0.0, 1.0) * (1.0 - uInside);
   vec3 V = normalize(cameraPosition - vWp);
-  float fres = 0.05 + 0.95 * pow(1.0 - max(V.y, 0.0), 4.0);
+  float fres = 0.04 + 0.62 * pow(1.0 - max(V.y, 0.0), 5.0);
   vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.045;
   vec2 rip = (texture2D(tNoise, vWp.xz * 1.3 + vec2(uTime * 0.9, uTime * 0.6)).ba - 0.5) * uRain * puddle * 0.03;
   vec4 rc = uReflMat * vec4(vWp.x, 0.0, vWp.z, 1.0);
@@ -65,8 +66,15 @@ const GROUND_APPLY = `
   vec3 rf = vec3(0.0);
   for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
   rf *= 0.1667 * uReflOn;
+  // L04n: a wet road is a blurred mirror, not a second copy of the brick. The film keeps only the grey of the
+  // reflection (a warm grey sheen); the puddles keep more of the image, so the fronts and the sky show in them
+  // without the whole carriageway turning red.
+  float rl = dot(rf, vec3(0.2126, 0.7152, 0.0722));
+  rf = mix(vec3(rl), rf, mix(0.32, 0.8, puddle));
+  // the film cools toward the sky it is mirroring, so the brick's warmth reads as grey sheen, never a red wash
+  rf = mix(rf * vec3(0.78, 0.86, 0.96), rf, mix(0.3, 0.9, puddle));
   outgoingLight *= 1.0 - 0.38 * wet;
-  outgoingLight += rf * fres * mix(0.75, 1.75, puddle) * wet;
+  outgoingLight += rf * fres * mix(0.6, 1.05, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
   // L04m: a low sun's glare down the wet road, strongest where the ground is most mirror-like (puddles and the camber)
   vec3 Hh = normalize(uSunDir + V);

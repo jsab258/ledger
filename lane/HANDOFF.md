@@ -1,51 +1,37 @@
-status: done
+status: continue
 
-# L04m slice 3: the whole frame, light and wet, judged against the latest critique
+# L04n slice 1: the bright spell's red road (fault 1)
 
-What I did (worst point first)
-- Light and wet surfaces (critique 1 and 2). The map town's streets were Lambert materials under the grime layer
-  with no wet response at all, so the road could never shine. core.js now has wetSurface(): the same reflection of
-  the front, sky and lamps, the sun's glare and the lamps' pools that lit() gives the prototype's streets, wrapped
-  round the map town's asphalt, flags, setts, concrete and planks (maptown.js). Puddle coverage and the reflection
-  gain are up, the reflection is sharper.
-- One clear key. The grey day's sun is raised to 3.6 against a hemisphere dropped to 2.35, and its angle is lower
-  (about 33 degrees at noon, from the sea end), so fronts, kerbs and posts throw longer, readier shadows. The bright
-  spell's key is 2.6 times that again with the sun at about 14 degrees, and the shadows run the frame.
-- Lit shops and lamps. The map town's shop windows now carry their painted inside as an emission (warm, dulled in
-  sun, full at night), so Mickey's and Laverack's read as rooms behind glass and the wet road takes the colour. In
-  the grey drizzle the sodium lamps burn low through a day glow floor and their pools show on the wet ground. The
-  bright spell puts them out. Presentation only: lightState still rules sight.
-- Sky and water. Cloud contrast is up, the sun disc is toned down so bright-01's right edge no longer blows out, and
-  the sea reflects more of the sky (brighter fresnel base and sky colour).
-- Finish: grain cut to 55 per cent and the unsharp mask raised a third (critique 10).
-- Eight frames retaken at the same stands and seed 1990, both weathers.
+What I did
+- Fault 1, the cause found and fixed in both weathers. The bright spell's road was not tinted by the grade: the
+  planar reflection was. The mirror pass rendered the ground itself (asphalt and flags are double-sided), so the
+  road sampled the underside of its own surface and, at grazing angles, a saturated red brick image over the whole
+  carriageway. In effects.js the reflection pass now hides every ground material and the sea and rain (as Saltline
+  hides its apron, sea and rain), so the mirrors show the fronts, the quay walls and the sky.
+- The wet response in core.js is now a blurred mirror, not a second copy of the brick: the film keeps only the
+  reflection's grey, cooled toward the sky, at a lower fresnel and gain; the puddles keep more of the image (the
+  fronts and the sky) and are fewer, stand apart, and have a defined edge instead of mottling half the road.
+- All eight frames retaken at the same stands, seed 1990, hint layer hidden.
 
-What is still missing against Saltline, and what I would do next
-- The sky has no city of silhouettes: no gantry crane, ship superstructure, church or hillside through the haze, so
-  the street still ends in a flat fog (critique 3). Next: a few flat, dark silhouette cards at the far bank and the
-  quay end, faded in steps, and a crane lattice in real geometry.
-- The wet road reads better but has no standing puddles with their own edge, no drain grates and no gutter runs at
-  these stands; rain is still one even field of dashes with no near/far depth or ground spray (critique 2).
-- The pier deck is still an empty plank plane: no nails, tar seams, rope, scales or foam (critique 4).
-- Brick, slate and window reveals are still tile-readable at close range, and the clutter palette is still too pale
-  (critique 6 to 8). Next: the L04a baker's brick sets with damp and soot at the base, individual slates, and a
-  period clutter pass.
-- The image is crisper but still soft at 1280 px; the stands should be captured at a fixed higher resolution.
+What is next
+- Fault 2, the quay: wet planks with seams and nail rows, mooring gear at the bollards, contact shadows under the
+  props, and a sea with small waves, a far shore and the town's light on it. A first look: bright-01's sea is still
+  a dark slab with a hard horizon and the deck is still an empty plane.
+- Fault 3, the sky and skyline.
+- The puddles still want a sharper edge and a drain grate or two at the kerb; the road reads dark grey now but has
+  no tyre tracks or kerb grime.
 
 Files that matter
-- src/render/core.js (wetSurface, wet ground constants), src/render/maptown.js (wet streets, glowing shop glass),
-  src/render/effects.js (key light, day lamp and shop glow, sky, sea, grain and sharpen), lane/checks/frames.mjs,
-  lane/frames/ (eight pictures).
+- src/render/core.js (GROUND_APPLY: puddle mask, reflection mix), src/render/effects.js (renderReflection: the
+  ground, sea and rain hidden for the mirror pass), lane/frames/ (eight pictures).
 
 Checks run and results
-- Build: clean, 8,135 KB, build bca8b535368b, no page error in the capture.
-- Eight frames taken, no page errors.
-- C5 O6 and the A1 budget were not rerun this slice: the clock ran out after the render. Slice 2's O1, O2 and O3
-  passes stand on the code they tested; the light values changed since, so they should be rerun before this is
-  merged. A1 O5's determinism lint still cannot run in this sparse copy (prototype node_modules absent).
-- The review score for these frames is not in yet; the reviewer sets it beside Saltline.
+- Build clean, 8,135 KB, build bca8b535368b, no page errors in the capture.
+- C5 O6 ran: its measured luma values pass; the oracle fails only on "judge owed: no verdicts record
+  (C5_VERDICTS)", which is the missing judge record, not the frames.
+- A1's budget run was started and stopped after 240 s without a result (the copy is sparse); not run this slice.
 
 Saltline, by module and function
-- Nothing copied. The method remains section 4 and 5 of the scene note: one strong low key with the fill dropped,
-  distance dimming, and a wet ground that mirrors the lit fronts. Written as LEDGER's own code in core.js,
-  maptown.js and effects.js.
+- Nothing copied. The method is the scene note and code note 2.5: hide the apron, sea and rain while the planar
+  reflection is drawn, and blur the reflection by roughness so wet asphalt is a sheen and only puddles mirror.
+  Written as LEDGER's own code in core.js and effects.js.
