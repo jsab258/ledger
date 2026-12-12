@@ -1,76 +1,66 @@
 **1. The ten things that most keep these frames from Saltline's standard, worst first**
 
-1. **Light does no work (every frame, worst in dusk-02, dusk-03, o6-20261207-03, street-to-shop-20261207-02).**
-   - The light is an even grey wash from everywhere. Nothing casts a shadow: no eaves shadow on the brick, no dark line where wall meets pavement, no shadow under the Mickey's fascia.
-   - The streetlamps are dead sticks. In dusk-03 and o6-20261207-03 the lamp heads give out no glow, halo or pool on the pavement.
-   - Mickey's window is lit inside but throws nothing onto the slabs or the wet road. Saltline has one strong low light, a rim on every edge, and hard dark masses against it.
-   - Give the town one real source. At dusk that is a sodium lamp with a warm pool and a falling edge. In the grey day frames it is a lit shop window spilling a yellow oblong across the wet pavement.
-   - Add contact shadow and ambient occlusion at every wall foot, under every sill and on both sides of the kerb.
+1. **Daylight frames (all o6-1990 and o6-20261207, worst in -02, -03 and -06): no light direction, no shadow.** Everything sits in one even blue-grey wash. Gables, chimneys, lamp posts and the figure cast no shadow and take no rim light. Saltline has a low sun breaking through cloud, a bright edge on every container, and deep shade on the other side. Choose a sun or sky-glow direction. Give brick faces a lit side and a dark side. Put a soft, offset contact shadow under the figure, bins, lamp bases and bollards. Put a darker underside under the eaves, sills and copings. Add one bright, cold break in the cloud so surfaces read as lit rather than tinted.
 
-2. **Wet ground is a flat painted plane (road in o6-20261207-02, -03 and street-to-shop-20261207-02; quay deck in o6-20261207-01 and -06).**
-   - The tarmac is one blue-grey with ragged darker blotches. It reflects nothing: no sky, no lamps, no shop window, no yellow TAXIS paint.
-   - The quay deck has big soft dark circles as "puddles", with no edge, no sheen and no reflection of the houses.
-   - It should be glossy asphalt with a sky-coloured sheen that grows toward the distance. Needed: puddles in the camber and at the kerb with the terrace mirrored upside down, running water in the gutter, drain grates, and tar patches and white lines scuffed by tyres.
-   - The rain is thin white dashes with no splash rings on the ground, no ripples in the puddles and no drips off the roofs. Add all three.
+2. **Dusk frames (dusk-02, -03, -06): lamps glow but light nothing.** The lamp heads are bright bars, but the pavement, wall and road beneath them stay the same dim brown. Saltline's light lands on surfaces: a lit pool, a warm streak on wet ground, a bloom halo, a visible beam in the rain. Each lamp needs a cone of warm light on the pavement, a bright spot on the brick behind it, and a halo with rain streaks crossing it. Lit windows should throw warm squares onto the pavement. The upper windows in dusk-03 are plain dark panes and should not be.
 
-3. **Brick and masonry are one repeated mottled tile (gable in o6-20261207-02, Mickey's flank in o6-20261207-03, yard walls in o6-20261207-04).**
-   - It reads as a printed pattern at one scale. There is no recessed mortar relief and no header or stretcher bond. There are no darker burnt bricks, no soot, no damp rising from the footings and no streaks under sills and copings.
-   - The sill and lintel stones are flat white bars stuck on. They need projection, a drip edge and a shadow line, with a stained underside.
-   - Compare the target sheet's pub front: pointed red brick, painted stone, real depth around every window.
-   - The brick should change by height and by wall: wet and darker low down, with colour variation brick by brick.
+3. **Wet ground, every street and pier frame: blotches instead of wet.**
+   - In dusk-02, dusk-03 and dusk-06 the road and deck are covered in orange-brown mottling that looks like rust or burnt carpet.
+   - In the daylight frames the wet is dark flat ellipses on the deck (o6-06) and faint smudges on the road (o6-02).
+   - Neither has reflection. Saltline's ground has glossy puddles that mirror the sky and lights, with matt dry patches between.
+   - Make the road and deck glossy where wet, with stretched reflections of the lamps, lit windows and pale sky. Add ripples, splashes on impact and puddles gathering in dips along the kerb and at drains. Remove the orange decal.
 
-4. **Shopfronts are flat coloured boxes (Mickey's and Laverack's in o6-20261207-03 and street-to-shop-20261207-02).**
-   - The fascia is a flat dark slab with small white lettering. Laverack's is a flat teal slab with the same treatment.
-   - There is no stall riser, no pilasters, no cornice, no hanging sign or bracket lamp, no gilt or cream signwriting with shadow, no roller shutter box, no door furniture, and no window stickers or cards.
-   - The glass is clear with no reflection, no condensation and no rain on it.
-   - The target sheet's Harbour Fish front has deep maroon paint, cream lettering, glazing bars, a lantern and a bracketed lamp. Aim for that level of added parts.
+4. **Brick and roofs (o6-02, o6-03, dusk-03, dusk-04): one repeated noise texture on flat boxes.**
+   - The brick is a uniform dark-brown tile with no raised courses or recessed mortar, no staining, no soot above the windows, and no damp below the copings.
+   - The roofs are flat slate-coloured slabs with no tile courses, ridge tiles, overhanging eaves, fascia, gutter or downpipe.
+   - Terrace chimneys are identical stubs at even spacing, with no pots, flaunching or lead flashing.
+   - Add visible mortar relief, per-course colour variation, and darker, greener streaks under sills and gutters. Give the roofs slate courses, ridge caps, gutters and downpipes, with chimney stacks of different heights and a few pots.
 
-5. **Air and distance are an empty grey gradient (o6-20261207-01, -02, -06).**
-   - The sky is a smooth fog colour with no cloud structure. The sea is an unbroken slate plane with no swell, no wake and no whitecaps.
-   - The far end of the street fades to a uniform wall of grey. There is no layering of near, mid and far.
-   - A port town should show masts, a crane jib, a moored coaster, a gull or two, and chimney smoke leaning in the wind, each dimmer than the last.
-   - Saltline's air has a glowing horizon, tinted haze and silhouettes in depth. Make the fog warmer and brighter near the horizon and darker toward the camera.
+5. **Fog and distance (o6-02, o6-20261207-02, dusk-02): the depth is flat.** The street runs into a uniform pale wall and the far terrace becomes a pale cut-out. Saltline's haze is layered: darker silhouettes (the gantry, stacks of containers) recede in steps, with light scattering around the low sun. Give the far terrace, lamp posts and quay bollards graded haze so you can read three or four distinct planes. Add a visible glow where the sun or lamps sit in the mist. The street end should hold a recognisable landmark, such as a church tower, crane or ship's funnel, rather than vanish.
 
-6. **Roofs and skyline are cut-out shapes (dusk-02, o6-20261207-02, o6-20261207-03, o6-20261207-06).**
-   - The slate roofs are single flat navy planes with no slate courses, no ridge tiles, no overhang, no eaves boards and no gutters.
-   - The chimneys are small plain boxes with a few white dots. They need pots, flaunching, stack corbelling and soot.
-   - The windows are uniform white-framed rectangles with no reveal depth, no curtains, no lit rooms and no rain on the glass. In dusk-06 the long front is a row of identical dark windows.
-   - Add downpipes, hopper heads, TV aerials, a satellite-free 1990 clutter of wires and meters, and mismatched window blinds. Vary the heights and the ridge lines so the terrace is not a copied block.
+6. **Pier deck and sea (all -01 frames, o6-06): empty and flat.**
+   - The deck is a grey plane with a few dark ellipses, and the planks show only in o6-06 as thin lines.
+   - The sea is a smooth gradient with no swell, foam, or movement against the quay wall.
+   - The railings are thin black sticks, and the crates, rope coil, ladder and bollard are tiny and sparse.
+   - Give the deck individual boards with gaps, bolt heads, worn edges, standing water in the dips, rope, nets, chain, fish boxes and oil stains. Give the sea moving, dark, specular wave patterns lapping the piles. Add rust streaks, chipped paint and rounded tops to the bollards and rails.
 
-7. **The interior is primitive boxes (o6-20261207-05, street-to-shop-20261207-03).**
-   - The counter is a slab with a flat wood decal and two crude cross battens. The red bench is an unfinished block. The wall is plain beige with no skirting, picture rail, wallpaper or cornice.
-   - The black cube with four white ovals in the foreground has no readable purpose.
-   - In street-to-shop-20261207-03 one hot spot on the paper pad is the only light, and everything else is murky brown with no shadows from it.
-   - It needs a desk lamp or fluorescent tube with a real shadow cast, a telephone and radio set, a wall map, a calendar, an ashtray, mugs, a worn lino or carpet floor, and scuffs on the counter front.
-   - The window onto the terrace is the best part of the interior, but the glass is perfectly clean. Add rain runs and reflection.
+7. **Interior (dusk-05, o6-05, street-to-shop-03): a set of coloured blocks.**
+   - The red sofa is a plain box.
+   - The counter is a timber-panelled box with a crude cross batten.
+   - The black cube with white dots in the foreground is unreadable.
+   - A pillar cuts through the window glass in o6-05.
+   - The wall is empty and there is no ceiling light, clutter or dirt.
+   - Saltline's interiors are made of worn, detailed props. Mickey's front room needs a strip light or bare bulb with a visible fall-off, a telephone with a curly cord, a radio and a job board with cards pinned to it. It also needs ashtrays and cups, a wall calendar, lino or carpet wear, a worn sofa with seams and cushions, and a radiator. The desk glow in dusk-05 is a bright flat patch and should be a lamp pool that fades across the wood.
 
-8. **The character is smooth plastic and not grounded (o6-20261207-06, street-to-shop-20261207-02 and -03).**
-   - The coat is one green blob with a single blue patch. It has no folds, no wet sheen, no darker shoulders and no hem drag.
-   - The trousers are flat blue. The hands are mitts. The hair is a dark lump, and in the close shot the collar is a crude ruff.
-   - There is only a faint blurry smudge under him, and nothing about him says he is standing in rain.
-   - He needs a crisp contact shadow, rain beading on the shoulders, darker wet cloth at the hem, shoe highlights on the wet ground, and a case with a handle and stitching.
-   - On the quay in o6-20261207-01 he is a tiny figure in a huge empty plate, which gives no sense of scale.
+8. **Shopfronts and street furniture (dusk-03, o6-03, street-to-shop frames): clean cut-outs.**
+   - Laverack's window is a grid of coloured rectangles that reads as pigeonholes.
+   - The Mickey's glazing is a clear, flat pane.
+   - Neither has stall risers, roller-shutter boxes, hanging signs, window stickers, reflections in the glass, peeling paint or door furniture.
+   - The sheet's maroon and gold shopfront is far richer.
+   - Give the glass reflections of the street and a faint grime film, and add a security grille, a letterbox, a brass handle and gilt lettering with a shadow.
+   - The lamp poles are bare cylinders. They need a base plate, a door panel, a bracket arm and a tapered or sectioned post.
 
-9. **The back yard is bare and over-bright (o6-20261207-04).**
-   - The wall copings and parking-bay lines are the brightest things in the frame. They read as white paper strips, and the copings have no weathering, no drip, no moss and no overhang shadow.
-   - The cobbles are a uniform grid, and the pavement slabs have no joint depth, no cracks and no tilt.
-   - The shed is a box with a hatch, and the gate is a flat grille. The yard holds nothing: no bins, no weeds in the joints, no puddles, no bike, no coal bunker, no washing line.
-   - Tone the whites down to stained cream and add all of the missing clutter. The wall's foot needs dirt and splash marks.
+9. **Kerbs, pavements, drains (o6-03, o6-04, street-to-shop-02):**
+   - The slabs are flat grey squares with no chips, joint dirt or tilt.
+   - The kerb is a thin line with no height.
+   - The road has no camber, and no gullies, manhole covers, patched tarmac or cracks.
+   - The taxi box is a clean yellow painted overlay that does not sit in the surface.
+   - The yard in dusk-04 has an empty floor, white bay outlines that look like neon, a plain box shed and hollow thin walls.
+   - Give the kerbs a real stone face and step. Add gullies with leaves and litter, manholes, patched asphalt with tar edges, oil stains, and faded double yellows and road markings that are worn and wet. Fill the yard with bins, crates, a bike, weeds in the joints, and an actual vehicle in a bay.
 
-10. **The quay has no working detail (o6-20261207-01 and -06).**
-    - The rails, bollard, ladder and gate posts are thin black silhouettes. The two black slabs at the front edge read as nothing.
-    - The planks are faint horizontal lines. There are no gaps, no nail heads, no worn or rotted boards, no oil, no rust, no weed on the edge stones and no fenders.
-    - Add coiled rope, chain, fish boxes, nets, lashings on the bollard, a shine on the wet iron, and puddles in the low boards.
-    - The yellow dashed edge strip at the foot of the frame looks like a UI bar. Break it up with wear and dirt.
-    - The dusk set has the same shapes crushed to near black, so the extra detail is lost there.
-    - The "1990" and "20261207" frames look almost identical, so changes between builds are invisible. Push the changes into texture and lighting.
+10. **Figure and life (o6-06, dusk-06, street-to-shop-03):**
+    - The figure is smooth and low-polygon, with a blue patch pasted on the coat, a blank face in dusk-06, a hair blob in street-to-shop-03, no cloth folds and no wet sheen.
+    - The coat does not catch the lamp light or rim light.
+    - The street has no parked cars, no people, no bins out, no litter and no steam, so it feels abandoned.
+    - Add folds, a collar, a shirt edge, wet darkening on the shoulders, and rim light from the lamp.
+    - Add a parked Cortina or Escort with wet reflections on its roof and glass, a figure under an umbrella, a cat, bin bags, a newspaper board, and a light in an upper window.
 
-**2. What has improved or already works, and must be kept**
-- The composition and massing are right. The terrace with the corner shop, the quay edge and the long street fading in fog all read as a British port town, and the proportions of doors, windows and chimneys are believable.
-- The grey-blue wet-day colour, the fog thickening into the distance, the sodium-pink dusk sky band in dusk-02, and the red brick against the navy slate all give the right mood.
-- The TAXIS box paint, the lit interior seen through Mickey's window, the view out through the cab office window in -05, and the layered rain falling across the frames are good details and worth keeping.
+**2. Keep**
+- The dusk palette: warm window and lamp amber against a plum-grey sky gives the right mood, and the daylight blue-grey is right for rain and sea air.
+- Legible fascia names (Mickey's, Laverack's, Rita's), the taxi box, the glass phone box and the lit counter seen through the window give the corner a real place feel. The wide-street composition is also right.
+- Rain streaks, the lamp posts down the street, the quay with bollards and ladder, and the better figure model in o6-06 are all steps toward the target.
 
-**3. Distance from Saltline's standard**
-3 out of 10. The layout and mood are sound, but every surface is a flat, evenly lit colour with no light sources, no reflections, no shadows and no clutter. Saltline's weight comes from precisely those things.
+**3. Score**
+3 of 10. The layout and signage are in place, but the light is flat, the ground is not wet, the surfaces are plain and the street is empty, so it is nowhere near Saltline's depth, shadow and material richness.
 
 (Critique by claude-sonnet-5-5 through the Claude API.)
