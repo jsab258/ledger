@@ -26,6 +26,7 @@ export function installClock(seed) {
 // x: what only the main file has (the fixed step, the world's start, the save text and its loading, the logs).
 export function makeDoor(x) {
   const saves = new Map(); // saves as hand-overs, by name, for this page's life
+  let stepsRun = 0; // the step counter since launch: every step runs through LEDGER.step, the game's own fixed step
   const failed = (error) => ({ ok: false, error: String(error).slice(0, 2000) });
   const frameNow = () => (window.__ledgerReads ? window.__ledgerReads.screen().frame : x.frames());
   const door = {
@@ -35,6 +36,8 @@ export function makeDoor(x) {
       x.setStepped(a.clock === 'stepped');
       if (Number.isInteger(a.width) && Number.isInteger(a.height) && a.width > 0 && a.height > 0) x.sizeTo(a.width, a.height);
       x.freshTitle(); // the world as the page first shows it, made again from this seed
+      stepsRun = 0;
+      if (x.bankReset) x.bankReset(); // the game's own accumulator starts a launch empty
       clock().set(tickOfMinute(x.G.t));
       // the logs start afresh with the launch: what the page stepped and drew before it, on the machine's
       // clock, is no part of this launch's record (B-038)
@@ -50,9 +53,32 @@ export function makeDoor(x) {
       return { ok: true, seed: a.seed >>> 0, build: x.build };
     },
     // Runs whole logic steps, each through LEDGER.step, then shows the result once.
+    // frames: presents once a frame, banking dt = 1/fps in the game's own accumulator (8.11.2) and running
+    // the whole steps it owes; untilSteps stops once the step counter since launch reaches that many steps.
     async tick(a = {}) {
+      if (Number.isInteger(a.frames) && a.frames >= 1) {
+        const fps = a.fps || 60;
+        const until = Number.isInteger(a.untilSteps) ? a.untilSteps : Infinity;
+        if (!x.bank) return failed('a frames call needs the game\'s own frame bank');
+        let ran = 0;
+        for (let i = 0; i < a.frames; i++) {
+          if (stepsRun >= until) break;
+          let n = x.bank(1 / fps); // the game's own bank, never a copy of it
+          if (stepsRun + n > until) n = until - stepsRun; // the last frame stops exactly on the step counter
+          for (let j = 0; j < n; j++) {
+            window.LEDGER.step();
+            stepsRun++;
+          }
+          x.present();
+          ran++;
+        }
+        return { ok: true, frames: ran };
+      }
       if (!Number.isInteger(a.steps) || a.steps < 1) return failed('tick needs a whole number of steps');
-      for (let i = 0; i < a.steps; i++) window.LEDGER.step();
+      for (let i = 0; i < a.steps; i++) {
+        window.LEDGER.step();
+        stepsRun++;
+      }
       x.present();
       return { ok: true, steps: a.steps };
     },

@@ -57,12 +57,30 @@
    }
   },
   "tickArgs": {
-   "type": "object", "additionalProperties": false, "required": ["steps"],
-   "properties": {"steps": {"type": "integer", "minimum": 1, "maximum": 1000000}}
+   "type": "object", "additionalProperties": false,
+   "properties": {
+    "steps": {"type": "integer", "minimum": 1, "maximum": 1000000},
+    "frames": {"type": "integer", "minimum": 1, "maximum": 1000000},
+    "fps": {"enum": [30, 60, 144]},
+    "untilSteps": {"type": "integer", "minimum": 1, "maximum": 1000000, "description": "for a frames call: stop once the step counter, counted from launch, reaches this many logic steps"}
+   },
+   "oneOf": [
+    {"required": ["steps"]},
+    {"required": ["frames"]}
+   ]
   },
   "tickAnswer": {
-   "type": "object", "additionalProperties": false, "required": ["ok", "steps"],
-   "properties": {"ok": {"const": true}, "steps": {"type": "integer", "minimum": 1}}
+   "type": "object", "additionalProperties": false,
+   "properties": {
+    "ok": {"const": true},
+    "steps": {"type": "integer", "minimum": 1},
+    "frames": {"type": "integer", "minimum": 1}
+   },
+   "required": ["ok"],
+   "oneOf": [
+    {"required": ["steps"]},
+    {"required": ["frames"]}
+   ]
   },
   "saveArgs": {
    "type": "object", "additionalProperties": false, "required": ["name"],

@@ -221,6 +221,8 @@ Routes: H P.
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 4.8 5.3.2 5.3.3 5.3.4 5.12.1 5.12.3 5.12.4.
 Reads: 5.12.2 5.12.5; data/light-weather.json.
+5.3.2's browser form (grime, contact darkening, baker) is 5.12.5, built at C5; C6 builds no grime. C6 adds 5.12.1's wet rows and brings 5.3.2's asphalt and paving albedos to the wet reflectances C6-O2 reads.
+Of 5.3.4, C6 builds only the glass wet row (0, 1, 0, 0) that 5.12.1 gives; its frames, glass and watcher rules are Unreal work.
 Proves: the bright spell after rain on Quay Street.
 Finish: every lit outdoor material has a wet row; at wetness 1 wet asphalt reads 0.07 to 0.08 and wet flags 0.13 to 0.22; the shaded street keeps 0.8 of the grey day's luminance; nothing wet over 0.3 m under an awning; nothing under the ground in a reflection. Run before B1 (LOOK-FIRST-1): the wet rows of every lab's materials and props at B9; the wet rows of what the cab, C1 and C1b add, and the bright spell with the crowd, at C1b.
 Routes: H P.
@@ -230,7 +232,7 @@ Routes: H P.
 Builds: 5.4.2 5.11.4 TP-06.3 5.12.6 5.12.7 5.12.8.
 Reads: 5.12.2 8.11.1; data/tune.json.
 Proves: the night view on Quay Street.
-Finish: near-black share at most 0.45; the 5 m disc round Frank above 0.05; under-lamp to midpoint at least 10 to 1; the yard and dock readable at night, as Mickey's yard and the quay at the ferry landing (both built at A4a); perf() over 600 ticks with the wet mirror on logs the frame rows on High. Run before B1 (LOOK-FIRST-1): the night view with the crowd, 5.11.4's standards for what the cab, C1 and C1b add, and the frame rows with the crowd (TP-06.3) at C1b; S05's night way behind the warehouses at C16.
+Finish: near-black share at most 0.45 from screen().nearBlackShare at black_level 24; the 5 m disc round Frank above 0.05, and under-lamp to midpoint at least 10 to 1, both read from the keyframe screenshot at 320 by 180 decoded to linear luminance at the quay_street_from_quay stand at 22:00 on both seeds with Frank in the frame (the disc from the fixed stand's projection of 5 m round Frank; the ratio between a 9 by 9 patch at a lamp's foot and one at the midpoint between two lamps on the same road); the yard and dock readable at night, as Mickey's yard and the quay at the ferry landing (both built at A4a), each from A4a's own stand at 22:00 on a seeded night and named readable by a fresh reviewer beside the night photograph; perf() over 600 ticks with the wet mirror on logs the frame rows on High; LEDGER.benchmark at the night view's stand with the wet mirror on logs draw calls at most 1,000 and triangles at most 1.5 million (8.11.1's caps; the crowd version is C1b's); the dynamic resolution log (the game's own log) shows no preset step-down and the time below scale 1.0; the two shadow tests read the keyframe screenshots, Frank's shadow staying within a texel of his feet over 300 frames of walking and turning, and a still camera while the box steps showing no shimmer. Run before B1 (LOOK-FIRST-1): the night view with the crowd, 5.11.4's standards for what the cab, C1 and C1b add, and the frame rows with the crowd (TP-06.3) at C1b; S05's night way behind the warehouses at C16.
 Routes: N P.
 
 ### B1 The Labs menu and the walking lab
@@ -238,7 +240,8 @@ Routes: N P.
 Builds: 5.5.1 5.5.2 6.11.1 6.11.2 LAB-WALK-PACE LAB-WALK-TURNS LAB-WALK-ROOMS.
 Reads: 1.1.1 1.1.2 5.8.1 6.6; data/sounds.json.
 Proves: lab-walking.
-Finish: Labs on the title screen; each drill whole by keys and by stubbed pad; Reset gives the same start; one seed and input give the same first 10 s twice; a note survives a reload; footsteps and doors heard by mix().
+Finish: Labs on the title screen; each drill whole by keys and by stubbed pad; Reset gives the same start; one seed and input give the same first 10 s twice; a note survives a reload; footsteps named step.<surface id>.<gait id> and doors heard by mix(), each from its data/sounds.json row.
+The menu, the notes box and the labs page are 6.11.1's part, built here.
 Routes: P R.
 
 ### B2 The cab
@@ -246,7 +249,7 @@ Routes: P R.
 Builds: 1.2.1 1.2.2 FIT-G2 4.6.1 INV-26 verb:drive.
 Reads: 8.11.2; data/vehicles.json, tune.json.
 Proves: lab-driving.
-Finish: the driving study's car is the cab, at 120 steps a second; one seed and one recorded input end in the same state at 30, 60 and 144 frames a second. From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
+Finish: the driving study's car is the cab, at 120 steps a second; one seed and one recorded input, applied at the same logic step, end in the same saved state (the game's save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door's frames call, feeding the game's own accumulator and stopping at 600 steps). From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
 Routes: P R.
 
 ### B3 The driving yard
@@ -254,7 +257,7 @@ Routes: P R.
 Builds: 1.2.3 1.2.10 GV-01 5.5.5 6.11.3 LAB-DRIVE-CORNERS LAB-DRIVE-HANDBRAKE LAB-DRIVE-WETDRY LAB-DRIVE-CHASE LAB-DRIVE-FARESTOP LAB-DRIVE-QUAYEDGE SND-GEARS verb:getin.
 Reads: 1.2.1 1.2.2 5.3.2; data/light-weather.json, sounds.json.
 Proves: lab-driving.
-Finish: the six drills whole by pad; logged grip within 0.01 of 1 minus 0.31 times wetness, at 0.4 and 1.0; each gear change heard by mix(); gears included, the same end at 30, 60 and 144 frames a second.
+Finish: the six drills whole by pad; logged grip within 0.01 of 1 minus 0.31 times wetness, at 0.4 and 1.0; each gear change heard by mix(); the same recorded input, its gears included, ends in the same saved state when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (B2's door frames call, feeding the game's own accumulator and stopping at 600 steps).
 Routes: P R.
 
 ### B4 The fight core
