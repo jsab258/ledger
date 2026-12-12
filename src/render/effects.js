@@ -62,7 +62,8 @@ const C = {
 const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (contact shadow, motion blur)
 const tmp = new THREE.Color(),
   tmp2 = new THREE.Color(),
-  tmp3 = new THREE.Vector3();
+  tmp3 = new THREE.Vector3(),
+  tmp4 = new THREE.Vector3();
 let shadowsArmed = -1;
 // L04m: every solid mesh casts and every surface takes the key light's shadow. The ground is the receiver only.
 // Props and figures cast too, so bins, tubs and lamp posts sit in the street at last. The map's town is built a
@@ -128,6 +129,7 @@ export function initRenderer(cv) {
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.035;
   sun.shadow.radius = 3;
+  sun.shadow.camera.updateProjectionMatrix(); // the bounds above are only real once the projection is rebuilt
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -663,8 +665,13 @@ export function frame(dt, t, cost) {
   ).normalize();
   const reach = 150;
   // The key light's anchor is the camera the last frame was actually drawn through (the harness's fixed stand
-  // camera included), never only the game's own camera, so the shadow map covers what is in the picture.
-  const anchor = drawnCam.position.lengthSq() > 0.01 ? drawnCam.position : camera.position;
+  // camera included), never only the game's own camera, so the shadow map covers what is in the picture. Its
+  // position is a world point, and the light and its target live under the scene, which is held 3,000 m away from
+  // the map's town (core.js OLD), so the anchor is brought into the scene's own frame first.
+  const anchor = tmp4;
+  if (drawnCam.position.lengthSq() > 0.01) anchor.copy(drawnCam.position);
+  else camera.getWorldPosition(anchor);
+  anchor.sub(scene.position);
   sun.position.set(
     anchor.x + sunDir.x * reach,
     anchor.y + sunDir.y * reach,

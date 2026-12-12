@@ -28,7 +28,7 @@
    "tokens": {},
    "window": "off-peak",
    "status": "continue",
-   "note": "light pass: shadows and bright spell added; direct light not visibly reaching surfaces, recorded in the hand-off"
+   "note": "light pass: shadow-mapped key with its frame anchored correctly, bright spell, cloud sky, wet-ground glare; eight frames taken; C5 O1-O3 run"
   }
  ],
  "frames_at": "lane-20261212-1055",
