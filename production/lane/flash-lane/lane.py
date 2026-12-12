@@ -243,7 +243,7 @@ def pick(q, states):
     for job in q["jobs"]:
         st = states[job["id"]]
         kind = job.get("kind", "worker")
-        if kind == "measure" or finished(st):
+        if kind == "measure" or finished(st) or job.get("hold"):
             continue
         if any(not finished(states.get(a, {})) for a in job.get("after", [])):
             continue
@@ -801,6 +801,9 @@ def end(a):
     bd = build_dollars_since(repo, ts(q["deepseek"]["credit_at"]))
     left, lane_d = deepseek(q, spend, bd)
     stamp = t.strftime("%Y-%m-%d-%H%M")
+    have = lambda p: "yes" if os.path.exists(p) else "NO"
+    rows.append("ready-made start %s, Saltline's source %s" % (have(os.path.join(HOME, "ready-start", "art", "people.jpg")),
+                                                              have(os.path.join(HOME, "saltline", "saltline.html"))))
     say("row: %s-lane Lane row. Flash lane %s: %s. DeepSeek this firing US$%.2f; about US$%.2f of his credit left. "
         "Models: DeepSeek V4.1 Flash (workers), the session's own Claude model (runner, critiques, judges)." % (
             stamp, run["run"], "; ".join(rows) or "nothing ran", total, left))

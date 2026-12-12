@@ -114,7 +114,8 @@
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
    "max_slices": 8,
-   "saltline_source": true
+   "saltline_source": true,
+   "hold": "advisor, 12 Dec 07:40: the whole sprint ran without the ready-made start (grey placeholder art); held until the lane's runner can make it"
   },
   {
    "id": "J01",
