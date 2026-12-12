@@ -2,7 +2,24 @@
  "id": "V02",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261212-1941",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 19.9,
+   "dollars": 0.1546,
+   "tokens": {
+    "fresh_input": 153346,
+    "cache_read": 25380608,
+    "cache_write": 0,
+    "output": 92360
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 19.9,
  "dollars": 0.1546
 }
