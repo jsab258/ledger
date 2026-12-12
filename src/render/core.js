@@ -48,31 +48,32 @@ const GROUND_PARS = `
 uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
-  float puddle = smoothstep(0.58 - uWet * 0.17, 0.66 - uWet * 0.15, pn) * (1.0 - uInside) * PUDDLE;
-  // a wet day leaves the whole surface dark and glossy; standing water mirrors it
-  float wet = clamp(uWet * 0.60 + puddle * 0.9, 0.0, 1.0) * (1.0 - uInside);
+  // standing water is sparse and edged, in the dips; the rest of the road keeps a wet film, not camouflage
+  float puddle = smoothstep(0.64 - uWet * 0.09, 0.70 - uWet * 0.07, pn) * (1.0 - uInside) * PUDDLE;
+  float wet = clamp(uWet * 0.78 + puddle * 0.9, 0.0, 1.0) * (1.0 - uInside);
   vec3 V = normalize(cameraPosition - vWp);
-  float fres = 0.04 + 0.96 * pow(1.0 - max(V.y, 0.0), 4.0);
-  vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.03;
+  float fres = 0.04 + 0.96 * pow(1.0 - max(V.y, 0.0), 5.0);
+  vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.022;
   vec2 rip = (texture2D(tNoise, vWp.xz * 1.3 + vec2(uTime * 0.9, uTime * 0.6)).ba - 0.5) * uRain * puddle * 0.03;
   vec4 rc = uReflMat * vec4(vWp.x, 0.0, vWp.z, 1.0);
   vec2 ruv = rc.xy / max(rc.w, 0.001) + rough + rip;
-  float blur = mix(0.020, 0.0016, puddle);
+  // a low sun and lit windows smear down the wet road: a long vertical blur, short in standing water
+  float blur = mix(0.045, 0.0025, puddle);
   vec3 rf = vec3(0.0);
   for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
-  rf *= 0.1667 * uReflOn;
-  outgoingLight *= 1.0 - (0.46 - 0.12 * puddle) * wet;
-  outgoingLight += rf * fres * mix(0.80, 1.45, puddle) * wet;
+  rf = min(rf * 0.1667 * vec3(0.92, 0.97, 1.05), vec3(0.55)) * 0.62 * uReflOn; // the sky in the water, held below white
+  outgoingLight *= 1.0 - (0.52 - 0.10 * puddle) * wet;
+  outgoingLight += rf * fres * mix(0.72, 1.35, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
 }`;
 // the wet ground keeps a low roughness, so the sky, lit windows and lamp heads smear down its length instead
 // of sitting dead on it; dry asphalt keeps its own
 const GROUND_ROUGH = `
 { float pn2 = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
-  float pud2 = smoothstep(0.58 - uWet * 0.17, 0.66 - uWet * 0.15, pn2) * (1.0 - uInside) * PUDDLE;
-  float w2 = clamp(uWet * 0.60 + pud2 * 0.9, 0.0, 1.0) * (1.0 - uInside);
+  float pud2 = smoothstep(0.64 - uWet * 0.09, 0.70 - uWet * 0.07, pn2) * (1.0 - uInside) * PUDDLE;
+  float w2 = clamp(uWet * 0.78 + pud2 * 0.9, 0.0, 1.0) * (1.0 - uInside);
   float nr2 = texture2D(tNoise, vWp.xz * 1.7).a - 0.5;
-  roughnessFactor = mix(roughnessFactor, 0.60 - 0.30 * pud2 + nr2 * 0.16, w2); }`;
+  roughnessFactor = mix(roughnessFactor, 0.54 - 0.34 * pud2 + nr2 * 0.13, w2); }`;
 // Give a standard material the town's lamp light (and, for ground, the wet reflections). `macro` adds a world-space
 // tone variation, so a tiling brick or stone never repeats a stain across a wall (the recipe's macro row).
 export function lit(mat, opts = {}) {
@@ -371,6 +372,18 @@ export function groundTex(kind) {
     }
     speckle(x, S, 12000, 0.2);
     speckle(x, S, 60, 0.5, '20,20,20');
+    // a few cracked flags and a tar-patched one, so the pavement is not a clean grid
+    x.strokeStyle = 'rgba(24,24,22,0.55)';
+    x.lineWidth = 1.6;
+    for (let i = 0; i < 7; i++) {
+      const sx = rr() * S, sy = rr() * S, n = 3 + Math.floor(rr() * 4);
+      x.beginPath();
+      x.moveTo(sx, sy);
+      for (let k = 0; k < n; k++) x.lineTo(sx + (rr() - 0.5) * 90, sy + (rr() - 0.5) * 90);
+      x.stroke();
+    }
+    x.fillStyle = 'rgba(20,20,21,0.55)';
+    for (let i = 0; i < 4; i++) x.fillRect(rr() * S, rr() * S, 30 + rr() * 60, 18 + rr() * 40);
     for (let i = 0; i < 40; i++) {
       x.fillStyle = 'rgba(200,200,190,0.25)';
       x.beginPath();
@@ -469,11 +482,16 @@ export function plainTex(kind) {
     speckle(x, S, 12000, 0.22);
     speckle(x, S, 5000, 0.15, '120,120,110');
   } else if (kind === 'planks') {
-    x.fillStyle = '#2f2a24';
+    x.fillStyle = '#25211c';
     x.fillRect(0, 0, S, S);
     for (let i = 0; i < 8; i++) {
-      x.fillStyle = jit('#4a4238', 0.3);
-      x.fillRect(0, i * 32 + 1, S, 30);
+      x.fillStyle = jit('#574d3f', 0.3);
+      x.fillRect(0, i * 32 + 1.5, S, 29);
+      // grain and the dark joint that makes the deck read as boards, not a slab
+      for (let j = 0; j < 40; j++) {
+        x.fillStyle = `rgba(30,24,16,${rr() * 0.22})`;
+        x.fillRect(rr() * S, i * 32 + 2 + rr() * 26, 8 + rr() * 40, 1);
+      }
     }
     speckle(x, S, 4000, 0.25);
   } else {

@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, U, lit, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, xform, mergeGeometries } from './core.js';
+import { THREE, U, lit, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, xform, mergeGeometries, glowTex } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -91,10 +91,13 @@ const shape = (pts, uvs, idx) => {
 function footShade(g, y0) {
   const p = g.attributes.position, n = p.count, col = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
-    const f = y0 == null ? 1 : 0.52 + 0.48 * clamp((p.getY(i) - y0) / 0.9, 0, 1);
-    col[i * 3] = f;
-    col[i * 3 + 1] = f * 0.965;
-    col[i * 3 + 2] = f * 0.915;
+    const h = y0 == null ? 9 : p.getY(i) - y0;
+    const f = 0.52 + 0.48 * clamp(h / 0.9, 0, 1);
+    // rising damp: the lowest quarter metre is cooler and greener, where the brick or stone stays wet
+    const damp = y0 == null ? 0 : 1 - clamp(h / 0.4, 0, 1);
+    col[i * 3] = f * (1 - 0.10 * damp);
+    col[i * 3 + 1] = f * (0.965 - 0.02 * damp);
+    col[i * 3 + 2] = f * (0.915 + 0.03 * damp);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   return g;
@@ -341,6 +344,49 @@ function rankTex(word, from) {
   return tex(c, false);
 }
 
+function ghostTex(text, sub) {
+  // a painted wall advertisement, faded by decades of weather: cream paint on nothing, so the brick shows through
+  const w = 512, h = 192, c = canvas(w, h), x = c.getContext('2d');
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillStyle = 'rgba(226,216,190,0.50)';
+  x.font = '700 54px "Alfa Slab One", Georgia, serif';
+  x.fillText(text, w / 2, 76);
+  x.font = '600 30px Oswald, sans-serif';
+  x.fillStyle = 'rgba(226,216,190,0.40)';
+  x.fillText(sub, w / 2, 132);
+  // paint loss: chips and long weather streaks, so it reads as part of the wall
+  x.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 700; i++) {
+    x.fillStyle = `rgba(0,0,0,${0.15 + hash('gh', '' + i) * 0.75})`;
+    x.fillRect(hash('gx', '' + i) * w, hash('gy', '' + i) * h, 1 + hash('gw', '' + i) * 10, 1 + hash('ghh', '' + i) * 5);
+  }
+  for (let i = 0; i < 16; i++) {
+    x.fillStyle = 'rgba(0,0,0,0.45)';
+    x.fillRect(hash('gv', '' + i) * w, 0, 3 + hash('gvw', '' + i) * 12, h);
+  }
+  x.globalCompositeOperation = 'source-over';
+  return tex(c, false);
+}
+
+function lineTex() {
+  // the double yellows after years of tyres: buff paint, grit in it and bare tarmac where it has worn through
+  const S = 128, c = canvas(S, S), x = c.getContext('2d');
+  x.fillStyle = '#b3973f';
+  x.fillRect(0, 0, S, S);
+  for (let i = 0; i < 900; i++) {
+    x.fillStyle = `rgba(40,36,28,${0.05 + hash('ln', '' + i) * 0.3})`;
+    x.fillRect(hash('lx', '' + i) * S, hash('ly', '' + i) * S, 1 + hash('lw', '' + i) * 3, 1 + hash('lh', '' + i) * 2);
+  }
+  x.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 260; i++) {
+    x.fillStyle = `rgba(0,0,0,${0.4 + hash('lo', '' + i) * 0.6})`;
+    x.fillRect(hash('lax', '' + i) * S, hash('lay', '' + i) * S, 1 + hash('law', '' + i) * 7, 1 + hash('lah', '' + i) * 4);
+  }
+  x.globalCompositeOperation = 'source-over';
+  return tex(c);
+}
+
 function faceTex(kind) {
   const c = canvas(256, 128), x = c.getContext('2d');
   if (kind === 'board') {
@@ -439,9 +485,11 @@ export function buildMapTown(scene, offset, renderer) {
   mapTown.root = root;
   const L = (o) => new THREE.MeshLambertMaterial(o);
   // wet ground: a standard material carrying the texture's normal map, given core.js's reflection and puddle pass
-  const ground = (t, puddle = 0.6, rough = 0.84) => {
+  const ground = (t, puddle = 0.6) => {
+    // a lambert ground: the wet sheen comes from the scene's own planar reflection pass, not from a sun glint,
+    // so the low sun cannot burn a white hole in the far road
     const o = typeof t === 'string' || t.isTexture ? { map: t } : { map: t.map, normalMap: t.normalMap || null };
-    return lit(new THREE.MeshStandardMaterial(Object.assign({ side: THREE.DoubleSide, roughness: rough, metalness: 0.03 }, o)), { ground: true, puddle, macro: 0.14 });
+    return lit(new THREE.MeshLambertMaterial(Object.assign({ side: THREE.DoubleSide }, o)), { ground: true, puddle, macro: 0.14 });
   };
   const paints = new Map();
   const paint = (c) => paints.get(c) || (paints.set(c, L({ color: c })), paints.get(c));
@@ -462,7 +510,7 @@ export function buildMapTown(scene, offset, renderer) {
     flags: ground(groundTex('flags'), 0.5, 0.9),
     setts: ground(groundTex('setts'), 0.75, 0.8),
     planks: ground({ map: plainTex('planks') }, 0.7, 0.78),
-    deck: ground({ map: plainTex('planks') }, 0.8, 0.7),
+    deck: ground({ map: plainTex('planks') }, 0.7),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),
@@ -478,11 +526,13 @@ export function buildMapTown(scene, offset, renderer) {
     glassInner: new THREE.MeshLambertMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.1, depthWrite: false, side: THREE.BackSide }),
     // the soft dark under a piece of furniture
     contact: new THREE.MeshBasicMaterial({ map: contactTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+    // the warm pool a lit shop throws across the wet pavement, low enough not to read as a light box of its own
+    spill: new THREE.MeshBasicMaterial({ map: glowTex(), color: new THREE.Color(0.82, 0.48, 0.19), transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }),
     water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
     iron: paint('#1b1d1e'),
     trim: lit(new THREE.MeshLambertMaterial({ color: '#b7ae9a', vertexColors: true }), { macro: 0.2 }),
     wood: paint('#5a4630'),
-    line: lit(new THREE.MeshLambertMaterial({ color: '#a8923f' }), { macro: 0.35 }),
+    line: lit(new THREE.MeshLambertMaterial({ map: lineTex(), transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), { macro: 0.35 }),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
 
@@ -755,7 +805,7 @@ export function buildMapTown(scene, offset, renderer) {
     const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
     const brickGable = lit(new THREE.MeshLambertMaterial({ map: brick.map, normalMap: brick.normalMap || null, side: THREE.DoubleSide, vertexColors: true }), { macro: 0.24 });
     const inside = interiors.has(p.id);
-    const stone = [], sashes = [], sashesLit = [], sashesCurtain = [], trims = [], pots = [];
+    const stone = [], sashes = [], sashesLit = [], sashesCurtain = [], trims = [], pots = [], recess = [];
     // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
     const shell = [];
     const pier = K('shopfront.pier_m'), riser = K('shopfront.riser_m'), head = K('shopfront.head_m'), wallT = 0.25;
@@ -800,7 +850,14 @@ export function buildMapTown(scene, offset, renderer) {
       ], paint('#4a443c'), 'stack cap', top + rise);
       for (const k of [-0.24, 0.24]) {
         const [x, y] = at(cu, k);
-        pots.push(cyl(0.09, 0.115, 0.4, x, y, top + rise + 1.13, 10));
+        const ph = 0.34 + hash(p.id, 'pot' + k) * 0.24, pr = 0.085 + hash(p.id, 'potr' + k) * 0.03;
+        pots.push(cyl(pr, pr * 1.22, ph, x, y, top + rise + 1.13, 10));
+      }
+      if (hash(p.id, 'aerial') < 0.4) {
+        const [x, y] = at(cu, 0.15), a = [];
+        a.push(box(0.026, 0.026, 2.7, x, y, top + rise + 1.2));
+        for (let i = 0; i < 3; i++) a.push(box(0.72, 0.02, 0.02, x, y, top + rise + 2.1 + i * 0.22));
+        put(g, a, M.iron, 'aerial', Lv);
       }
     }
     // the front (5.3.1: shopfront kit, sash window; 4.1.1)
@@ -808,6 +865,8 @@ export function buildMapTown(scene, offset, renderer) {
     // sill, so the glass sits in a shadowed reveal instead of on a flat face.
     const win = (u, z, face) => {
       const ww = sash[0], hh = sash[1], f = face;
+      // a dark reveal behind the sash, so the frame sits in a shadowed opening and not on the wall's face
+      recess.push(bx(ww + 0.2, 0.02, hh + 0.2, u, f * (hd + 0.005), z - 0.04));
       // one window in six is lit and one in four curtained, chosen by place and not per seed, so a terrace is not
       // a row of identical panes; a lit room is the one warm thing in a grey street
       const r = hash('sash', p.id + ':' + f + ':' + u.toFixed(2));
@@ -881,13 +940,21 @@ export function buildMapTown(scene, offset, renderer) {
         panes.push(q);
         trims.push(bx(0.07, 0.1, head - riser, a, hd + 0.02, riser), bx(0.07, 0.1, head - riser, b, hd + 0.02, riser));
       }
-      const pane = put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
+      const winTex = shopWinTex(p.use, p.id);
+      const pane = put(g, panes, inside ? M.streetGlass : L({ map: winTex, emissive: new THREE.Color('#53390f'), emissiveMap: winTex }), inside ? 'shop glass' : 'shop window');
       if (inside) {
         // the pale day veil on the glass fades as night comes on, so no day sky shows in it after dark
         const full = M.streetGlass.opacity;
         if (pane) pane.onBeforeRender = () => (M.streetGlass.opacity = full * (1 - 0.92 * U.uNight.value));
         put(g, panes, M.glassInner, 'shop glass, inner face');
         if (!mapTown.glassAt) mapTown.glassAt = [...at(0, hd + 0.6), Lv + 1.5]; // just outside the glass, at eye height
+      }
+      if (!inside && p.use !== 'empty_shop') {
+        // the shop's own warm light reaching the wet flags in front of it, as a soft ellipse on the ground
+        const pool = new THREE.PlaneGeometry(Math.min(w - 1.2, 5.0), 2.8).rotateX(-Math.PI / 2);
+        const [px, py] = at(0, hd + 1.25);
+        pool.translate(px, Lv + 0.03, -py);
+        put(g, [pool], M.spill, 'shop light on the pavement');
       }
       put(g, [fq(doorW + 0.16, head - doorH, fu, (head + doorH) / 2, inside ? -wallT / 2 : 0.04)], inside ? M.glass : paint('#20262a'), 'fanlight');
       if (inside) trims.push(bx(doorW + 0.16, wallT, 0.06, fu, hd - wallT / 2, doorH));
@@ -928,6 +995,23 @@ export function buildMapTown(scene, offset, renderer) {
       }
     }
     put(g, gut, M.iron, 'gutters and pipes', Lv);
+    // the flank the street sees at a corner: its own rainwater pipe, wall ties, an air brick and a faded painted sign
+    {
+      const s = r[1] < 0 ? 1 : -1, side = s * hw, flank = [];
+      flank.push(bx(0.1, 0.1, H - 0.3, side + s * 0.05, hd - 0.32, 0));
+      flank.push(bx(0.24, 0.24, 0.36, side + s * 0.09, hd - 0.34, H - 0.56));
+      for (let z = 1.1; z < H - 0.7; z += 1.9) flank.push(bx(0.14, 0.14, 0.055, side + s * 0.06, hd - 0.32, z));
+      flank.push(bx(0.06, 0.34, 0.2, side + s * 0.03, -hd + 0.9, 2.3));
+      for (const [v, z] of [[-1.7, 4.7], [-1.7, 6.1], [-1.0, 5.4], [0.7, 5.0]]) flank.push(bx(0.05, 0.19, 0.19, side + s * 0.025, v, z));
+      put(g, flank, M.iron, 'flank rainwater and iron', Lv);
+      if ((kind === 'shop' || st > 1) && hash(p.id, 'ghost') < 0.45) {
+        const [gx, gy] = at(side + s * 0.03, -0.2);
+        const gw = Math.min(d * 0.55, 4.0), gh = gw * 0.375;
+        const sign = kind === 'shop' ? ['SHIP STORES', 'CHANDLERS AND OUTFITTERS'] : ['W. HODGSON', 'HOUSE FURNISHER'];
+        put(g, [quad(gw, gh, gx, gy, Lv + Math.min(H - gh - 0.4, 4.4), s * r[0], s * r[1])], L({ map: ghostTex(sign[0], sign[1]), transparent: true, opacity: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 'ghost sign');
+      }
+    }
+    put(g, recess, paint('#191c1f'), 'window reveals', Lv);
     put(g, sashes, M.sash, 'windows');
     put(g, sashesLit, M.sashLit, 'lit windows');
     put(g, sashesCurtain, M.sashCurtain, 'curtained windows');
@@ -1247,6 +1331,29 @@ export function buildMapTown(scene, offset, renderer) {
   // ---------- open plots: yards, the landing ----------
   const built = plots.filter((p) => p.building);
   const wallsDone = new Set();
+  // what a used back yard holds: a bin and a pallet against a wall, weeds at the foot, and one security lamp
+  function dressYard(g, p, b, Lv) {
+    const w = Math.max(0.2, b.x1 - b.x0), d = Math.max(0.2, b.y1 - b.y0), ok = (t) => hash(p.id, t);
+    const px = b.x0 + 0.55 + ok('bx') * Math.max(0.05, w - 1.1), py = b.y0 + 0.45;
+    const props = [box(0.55, 0.5, 0.92, px, py, Lv), box(0.6, 0.55, 0.055, px, py, Lv + 0.92), box(0.5, 0.04, 0.1, px, py - 0.26, Lv + 0.88)];
+    const qx = b.x0 + 0.6 + ok('px') * Math.max(0.05, w - 1.7), qy = b.y1 - 0.5;
+    for (let i = 0; i < 4; i++) props.push(box(1.02, 0.09, 0.04, qx, qy - 0.36 + i * 0.21, Lv + 0.09));
+    for (const s of [-0.42, 0.42]) props.push(box(0.08, 0.9, 0.06, qx + s, qy, Lv));
+    put(g, props, paint('#45504a'), 'yard bin and pallet', Lv);
+    const weeds = [];
+    for (let i = 0; i < 9; i++) {
+      const ex = i % 2 ? b.x0 + 0.28 : b.x1 - 0.28, ey = b.y0 + 0.5 + ok('wy' + i) * Math.max(0.1, d - 1);
+      const e = i % 2 ? [ex, b.y0 + 0.35 + ok('wy' + i) * Math.max(0.1, d - 0.7)] : [b.x0 + 0.3 + ok('wx' + i) * Math.max(0.1, w - 0.6), ey];
+      weeds.push(cyl(0.015, 0.075 + ok('wr' + i) * 0.05, 0.16 + ok('wh' + i) * 0.22, e[0], e[1], Lv, 5));
+    }
+    put(g, weeds, paint('#3b4726'), 'weeds', Lv);
+    // a bulkhead lamp over the gate, its warm pool on the wet setts
+    const lx = (b.x0 + b.x1) / 2, ly = b.y0 + 0.14;
+    put(g, [box(0.28, 0.16, 0.2, lx, ly, Lv + 2.55)], paint('#2c302c'), 'security lamp');
+    put(g, [box(0.2, 0.04, 0.12, lx, ly + 0.01, Lv + 2.5)], new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.15, 0.6) }), 'security lamp lens');
+    const pool = new THREE.PlaneGeometry(3.4, 3.4).rotateX(-Math.PI / 2).translate(lx, Lv + 0.025, -(ly + 0.8));
+    put(g, [pool], M.spill, 'security lamp pool');
+  }
   function yard(p) {
     const g = new THREE.Group();
     g.name = p.id;
@@ -1296,6 +1403,7 @@ export function buildMapTown(scene, offset, renderer) {
       put(g, walls, M.brick.soot, 'yard walls');
       put(g, tops, M.kerb, 'yard copings');
       for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, wallH - 0.1);
+      dressYard(g, p, b, Lv);
       return;
     }
     put(g, [tbox(b.x1 - b.x0, b.y1 - b.y0, Lv + 0.1, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, -0.1, 2)], M.setts, 'yard ground');
@@ -1334,6 +1442,7 @@ export function buildMapTown(scene, offset, renderer) {
         }
       } else furnish(g, room, Lv);
     }
+    dressYard(g, p, b, Lv);
   }
   function landing(p) {
     const g = new THREE.Group();
@@ -1566,10 +1675,12 @@ export function buildMapTown(scene, offset, renderer) {
   for (const q of MAP.phone_boxes) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
-    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('#8d9391', box(0.07, 0.07, 2.1, q.x + sx * 0.42, q.y + sy * 0.42, z));
-    add('#2a2d2c', box(0.98, 0.98, 0.16, q.x, q.y, z + 2.1));
-    add('#8d9391', box(0.9, 0.9, 0.08, q.x, q.y, z));
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('#8f1d18', box(0.07, 0.07, 2.1, q.x + sx * 0.42, q.y + sy * 0.42, z));
+    add('#7e1a16', box(0.98, 0.98, 0.16, q.x, q.y, z + 2.1));
+    add('#6f1713', box(0.9, 0.9, 0.08, q.x, q.y, z));
     add('#33383a', box(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
+    // the box is lit inside: a small warm panel under the roof, so it reads at dusk as a red frame with a glow
+    put(root, [box(0.34, 0.06, 0.16, q.x, q.y, z + 1.86)], new THREE.MeshBasicMaterial({ color: new THREE.Color(1.35, 1.05, 0.62) }), 'kiosk lamp ' + q.id);
     put(root, [box(0.84, 0.84, 1.95, q.x, q.y, z + 0.1)], M.glass, 'kiosk glass ' + q.id);
   }
   for (const q of MAP.street_furniture) {

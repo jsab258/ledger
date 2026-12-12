@@ -38,13 +38,13 @@ const QUAL = {
 };
 const col = (h) => new THREE.Color(h);
 const C = {
-  topD: col('#6c7884'),
+  topD: col('#5f6b77'),
   topK: col('#3a3350'),
   topN: col('#04060a'),
-  horD: col('#aaa99f'),
+  horD: col('#8b9290'),
   horK: col('#b06f52'),
   horN: col('#0d0b0a'),
-  sunD: col('#f5e7d0'),
+  sunD: col('#ffe8c0'),
   sunK: col('#ffac74'),
   sunN: col('#6a80a8'),
   hsD: col('#b7c6d4'),
@@ -113,6 +113,14 @@ export function initRenderer(cv) {
   // a warm pool from the ceiling of a room, casting the contact shadows the flat fill never gave
   roomSpot = new THREE.SpotLight(0xffd39a, 0, 13, 1.06, 0.9, 1.1);
   roomSpot.visible = false;
+  // the room's one hard source: shadows under the counter lip, the table legs and the sitter, so the room is lit
+  // from somewhere rather than evenly filled
+  roomSpot.castShadow = true;
+  roomSpot.shadow.mapSize.set(1024, 1024);
+  roomSpot.shadow.bias = -0.0006;
+  roomSpot.shadow.normalBias = 0.02;
+  roomSpot.shadow.camera.near = 0.2;
+  roomSpot.shadow.camera.far = 12;
   scene.add(roomSpot);
   scene.add(roomSpot.target);
   // sky
@@ -145,10 +153,10 @@ export function initRenderer(cv) {
         c += vec3(0.018, 0.016, 0.010) * pow(1.0 - h, 3.0) * smoothstep(0.25, 0.8, v1);
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.6;
-        // the light's own quarter of the sky: a pale warm brightening low down where the sun sits behind the
-        // overcast, so the sky has a source and the far haze has somewhere to glow from
+        // the light's own quarter of the sky: a tight pale warm break low down where the sun sits behind the
+        // overcast, so the sky has one source and the far haze has somewhere to glow from without a white wall
         float toward = max(dot(normalize(d.xz + 1e-4), vec2(0.94, 0.34)), 0.0);
-        c += cGlow * uSun * (0.055 + 0.20 * pow(toward, 2.5)) * (0.20 + 0.80 * pow(1.0 - h, 2.2));
+        c += cGlow * uSun * (0.02 + 0.15 * pow(toward, 7.0)) * (0.20 + 0.80 * pow(1.0 - h, 2.2));
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.6;
         gl_FragColor = vec4(c, 1.0); }`,
     }),
@@ -166,11 +174,14 @@ export function initRenderer(cv) {
       uniform vec3 uOld; uniform vec3 cSky; uniform float uTime; uniform sampler2D tNoise; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uSodium; varying vec3 vWp;
       void main(){ vec2 n = (texture2D(tNoise, vWp.xz * 0.045 + vec2(uTime * 0.011, uTime * 0.017)).rg - 0.5) + (texture2D(tNoise, vWp.xz * 0.16 - vec2(uTime * 0.021, uTime * 0.013)).ba - 0.5) * 0.6;
         vec3 V = normalize(cameraPosition - uOld - vWp); float fres = 0.03 + 0.97 * pow(1.0 - max(V.y, 0.0), 4.0);
-        vec3 c = mix(vec3(0.010, 0.017, 0.018), cSky, clamp(fres * 0.8 + n.x * 0.25, 0.0, 1.0));
+        vec3 c = mix(vec3(0.010, 0.017, 0.018), cSky, clamp(fres * 0.6 + n.x * 0.25, 0.0, 1.0));
         float dq = max(vWp.z - 62.0, 0.0);
         float lamp = texture2D(uLampMap, (vec2(vWp.x + n.x * (5.0 + dq * 0.35), 49.0 + n.y * 3.0) - uLampOrg) * uLampInv).r * uLampOn.x;
         c += uSodium * lamp * exp(-dq * 0.03) * (0.5 + 1.6 * max(n.y + 0.2, 0.0)) * step(0.0, vWp.z) * 1.5;
         float sw = texture2D(tNoise, vWp.xz * 0.42 + vec2(uTime * 0.05, -uTime * 0.035)).r; c += cSky * pow(sw, 6.0) * 0.5 * fres;      // glints on the chop
+        // long swell rolling in from the river mouth: broad bands of tone, so the sea has form and not one flat sheet
+        float swell = texture2D(tNoise, vWp.xz * vec2(0.012, 0.05) + vec2(0.0, uTime * 0.015)).g;
+        c *= 0.86 + 0.26 * swell;
         float far = smoothstep(120.0, 300.0, vWp.z); c += uSodium * uLampOn.x * far * smoothstep(0.55, 0.85, texture2D(tNoise, vec2(vWp.x * 0.0035, 0.21)).g) * (0.3 + 0.7 * texture2D(tNoise, vWp.xz * vec2(0.02, 0.004) + uTime * 0.01).b) * 0.9;      // the far bank's lamps, drawn out across the river
         gl_FragColor = vec4(c, 1.0);
         #include <fog_fragment>
@@ -279,9 +290,9 @@ function mkRain(n) {
     vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
       void main(){ vec3 p = position; float sp = 17.0 + fract(p.x * 7.13) * 7.0; p.y = mod(p.y - uTime * sp, 20.0); p.xz = mod(p.xz - uCam.xz + 22.0, 44.0) - 22.0 + uCam.xz; p.y += uCam.y - 7.0;
         float ln = 0.10 + 0.30 * fract(p.z * 5.3) + 0.05 * fract(p.x * 3.1) + 0.28 * uAmt; // varied drop lengths
-        p += vec3(0.05, 1.0, 0.02) * aEnd * ln; vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
+        p += vec3(0.22, 1.0, 0.05) * aEnd * ln; vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
         float keep = step(fract(position.z * 3.7), uAmt * 1.55);
-        vA = (1.0 - aEnd * 0.6) * keep * (0.45 + 0.55 * fract(position.x * 9.7)); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
+        vA = (1.0 - aEnd * 0.6) * keep * (0.35 + 0.65 * fract(position.x * 9.7)); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
     fragmentShader:
       'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.52,0.57,0.63) * (0.04 + 0.12 * uDay) + uSodium * vL * 0.8; gl_FragColor = vec4(c * vA, 1.0); }',
   });
@@ -313,7 +324,7 @@ export function resize(rebuild) {
     const rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, samples: fx.Q.msaa });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.55, 1.6);
+    bloom = new UnrealBloomPass(new THREE.Vector2(pw, ph), 0.5, 0.4, 2.2);
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
     composer.addPass(bloom);
     // 5.12.2 steps 2 to 8: the pin and the eye, the tone map (a fixed blend of ACES and AgX), the one colour grade
@@ -387,13 +398,13 @@ export function setInside(room) {
   if (room) {
     const warm = room.k === 'chapel' ? '#ffe2b0' : room.k === 'fish' || room.k === 'laund' ? '#e8f0ff' : '#ffd9a0';
     roomLight.position.set(room.ox, 2.3, room.oz + 0.5);
-    roomLight.intensity = 10 * LOOK.room_light_times;
+    roomLight.intensity = 5.0 * LOOK.room_light_times;
     roomLight.color.set(warm);
     roomSpot.position.set(room.ox, 2.82, room.oz);
     roomSpot.target.position.set(room.ox, 0.35, room.oz + 0.6);
     roomSpot.target.updateMatrixWorld();
     roomSpot.color.set(warm);
-    roomSpot.intensity = 9;
+    roomSpot.intensity = 14;
     roomSpot.visible = true;
   } else {
     roomLight.intensity = 0;
@@ -519,19 +530,19 @@ export function frame(dt, t, cost) {
   top.multiplyScalar(1 - 0.25 * w.rain * (1 - n));
   sky.material.uniforms.uGlow.value = n * 0.16;
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
-  scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
+  scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5).multiplyScalar(0.86);
   // a thinner mist, so the street keeps its layers and the far end of Quay Street still reads; thick weather
   // adds to it rather than whitening the whole view
-  scene.fog.density = ins ? 0 : 0.0017 + w.mist * 0.008 + w.rain * 0.0024 + n * 0.0012;
-  sky.material.uniforms.uSun.value = (1 - n) * (0.20 - 0.06 * w.rain) + dusk * 0.2;
-  fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
+  scene.fog.density = ins ? 0 : 0.0015 + w.mist * 0.007 + w.rain * 0.0022 + n * 0.0012;
+  sky.material.uniforms.uSun.value = (1 - n) * (0.14 - 0.05 * w.rain) + dusk * 0.2;
+  fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.62);
   sun.color
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
   // one low light over the harbour, so the terrace throws a long shadow across the road and the sunlit
   // faces catch the sky; the ambient drops to let shade read as shade
-  sun.intensity = litInside ? 0.1 : lerp(3.9, 0.22, n) * (1 - 0.3 * w.rain);
+  sun.intensity = litInside ? 0.1 : lerp(3.15, 0.22, n) * (1 - 0.3 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
   sun.position.set(
     camera.position.x + 76,
@@ -542,7 +553,7 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = litInside ? 0.32 : lerp(1.48, 0.55, n);
+  hemi.intensity = litInside ? 0.32 : lerp(1.12, 0.55, n);
   if (litInside) {
     hemi.color.set(0xcfc2a8);
     hemi.groundColor.set(0x3a3028);
@@ -634,7 +645,7 @@ export function frame(dt, t, cost) {
   }
   if (bloom) {
     bloom.enabled = fx.Q.bloom && G.settings.bloom;
-    bloom.strength = ins ? 0.22 : 0.2 + n * 0.26 + w.mist * 0.1;
+    bloom.strength = ins ? 0.16 : 0.0 + n * 0.26 + w.mist * 0.04;
   }
   grade.uniforms.uTime.value = t;
   grade.uniforms.uHurt.value = fx.hurt;
