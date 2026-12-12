@@ -2,7 +2,19 @@
  "id": "L04c",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261212-0920",
+   "slice": 1,
+   "exit": "124",
+   "minutes": 46.7,
+   "dollars": 1.0,
+   "tokens": "not reported",
+   "window": null,
+   "status": "continue",
+   "note": ""
+  }
+ ],
  "frames_at": "lane-20261212-0920",
  "minutes": 46.7,
  "dollars": 1.0
