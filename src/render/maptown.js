@@ -501,6 +501,51 @@ export function buildMapTown(scene, offset, renderer) {
     return lit(new THREE.MeshLambertMaterial({ map: t, normalMap: t.normal || null, vertexColors: true }), { macro: 0.24 });
   };
   const stoneT = brickTex('stone');
+  // the harbour's own surface: dark grey-green water with wind chop, a restrained sky sheen and sparse
+  // whitecaps, so the low sun along the street cannot flatten the sea into one pale sheet. Fog is the
+  // scene's own, so the water fades into the same air as everything else.
+  const waterMat = new THREE.ShaderMaterial({
+    fog: true,
+    uniforms: THREE.UniformsUtils.merge([
+      THREE.UniformsLib.fog,
+      { uTime: { value: 0 }, tNoise: { value: null }, cSky: { value: new THREE.Color('#8b9294') }, uRain: { value: 0.3 } },
+    ]),
+    vertexShader:
+      '#include <fog_pars_vertex>\nuniform vec3 uOld; varying vec3 vWp; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWp = wp.xyz - uOld; vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
+    fragmentShader: `#include <fog_pars_fragment>
+      uniform sampler2D tNoise; uniform vec3 cSky; uniform float uRain; uniform float uTime; uniform vec3 uOld;
+      varying vec3 vWp;
+      void main(){
+        vec2 p = vWp.xz;
+        float n1 = texture2D(tNoise, p * 0.016 + vec2(uTime * 0.004, uTime * 0.002)).r;
+        float n2 = texture2D(tNoise, p * 0.061 - vec2(uTime * 0.007, uTime * 0.004)).g;
+        float n3 = texture2D(tNoise, p * 0.22 + vec2(uTime * 0.011, -uTime * 0.006)).b;
+        float chop = (n2 - 0.5) * 0.55 + (n3 - 0.5) * 0.25;
+        vec3 V = normalize(cameraPosition - uOld - vWp);
+        float fres = pow(1.0 - max(V.y, 0.0), 3.0);
+        // a dark body; only the horizon catches the sky, and the chop breaks that reflection apart
+        vec3 c = vec3(0.014, 0.024, 0.026);
+        vec3 sky = cSky * (0.24 + 0.30 * chop);
+        c = mix(c, sky, clamp(fres * 0.40 + chop * 0.08, 0.0, 0.36));
+        c *= 0.90 + 0.20 * n1;
+        // sparse whitecaps on the crests, stretched along the wind, never a broad glitter path
+        float capN = texture2D(tNoise, p * vec2(0.013, 0.055) + vec2(uTime * 0.001, 0.0)).g * 0.7
+                   + texture2D(tNoise, p * vec2(0.031, 0.105)).r * 0.3;
+        float cap = smoothstep(0.74, 0.87, capN + chop * 0.15);
+        c += vec3(0.10, 0.115, 0.115) * cap * (0.25 + 0.75 * fres) * (0.40 + 0.60 * uRain);
+        // distance: the far water softens into the same air as the sky, so the horizon reads as a line
+        float d = length(vWp - cameraPosition + uOld);
+        c = mix(c, fogColor * 0.92, smoothstep(90.0, 900.0, d) * 0.55);
+        c = min(c, vec3(0.55));
+        gl_FragColor = vec4(c, 1.0);
+        #include <fog_fragment>
+      }`,
+  });
+  waterMat.uniforms.uTime = U.uTime;
+  waterMat.uniforms.tNoise = U.tNoise;
+  waterMat.uniforms.cSky = U.uHarbour;
+  waterMat.uniforms.uRain = U.uRain;
+  waterMat.uniforms.uOld = U.uOld;
   const M = {
     brick: { soot: brickMat('soot'), red: brickMat('red'), yellow: brickMat('yellow') },
     stone: lit(new THREE.MeshLambertMaterial({ map: stoneT, normalMap: stoneT.normal || null, vertexColors: true }), { macro: 0.18 }),
@@ -529,9 +574,8 @@ export function buildMapTown(scene, offset, renderer) {
     contact: new THREE.MeshBasicMaterial({ map: contactTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     // the warm pool a lit shop throws across the wet pavement, low enough not to read as a light box of its own
     spill: new THREE.MeshBasicMaterial({ map: glowTex(), color: new THREE.Color(0.82, 0.48, 0.19), transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }),
-    // the harbour floor under the shader water: dark, matt and non-metal, so the low sun does not strike one
-    // broad specular sheet off a flat plane and blow the whole estuary white
-    water: new THREE.MeshStandardMaterial({ color: '#1d2a2c', roughness: 0.74, metalness: 0.0 }),
+    // the harbour's surface (see waterMat above)
+    water: waterMat,
     iron: paint('#1b1d1e'),
     trim: lit(new THREE.MeshLambertMaterial({ color: '#b7ae9a', vertexColors: true }), { macro: 0.2 }),
     wood: paint('#5a4630'),
@@ -694,6 +738,17 @@ export function buildMapTown(scene, offset, renderer) {
   }
   const drop = MAP.quay_edges[0].drop_to_water_m;
   put(G, [flat(ZONE.x0 - 600, -1600, ZONE.x1 + 900, -7.3, -drop, 6)], M.water, 'the harbour');
+  // what the eye finds out on the water: a moored trawler, the breakwater and a far crane, each smaller and
+  // paler than the last through the scene's own fog, so the sea has depth and a scale to read
+  const silh = (hex) => new THREE.MeshBasicMaterial({ color: hex, fog: true });
+  const silNear = silh('#1f2c32'), silMid = silh('#28363c'), silFar = silh('#36464b');
+  put(G, [box(19, 5.2, 2.6, 260, -46, -drop)], silNear, 'trawler hull');
+  put(G, [box(5.8, 3.8, 3.0, 265, -46, -drop + 2.6)], silNear, 'trawler wheelhouse');
+  put(G, [cyl(0.15, 0.15, 10, 253, -46, -drop + 2.6, 6)], silNear, 'trawler mast');
+  put(G, [box(700, 9, 3.0, 560, -92, -drop - 0.4)], silMid, 'breakwater');
+  put(G, [box(11, 11, 4.6, 900, -92, -drop - 0.4)], silMid, 'breakwater head');
+  put(G, [box(2.8, 2.8, 32, 470, -140, -drop)], silFar, 'far crane tower');
+  put(G, [box(34, 1.8, 1.8, 485, -140, -drop + 30)], silFar, 'far crane jib');
   // the wall's own shadow and the wet dark at its foot, lying on the water: without it the harbour starts at a
   // bright hard seam where the reflection changes from stone to sky
   for (const e of MAP.quay_edges) {

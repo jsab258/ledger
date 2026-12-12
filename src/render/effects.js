@@ -91,19 +91,19 @@ export function initRenderer(cv) {
   sun = new THREE.DirectionalLight(0xe4eaee, 1);
   sun.position.set(-60, 90, 40);
   sun.castShadow = true;
-  // one map fitted to the street round the player: 4096 over 72 m, so eaves, sills, posts and cars keep a
-  // contact-hard shadow that softens with distance (the critique's first point: light with a source)
+  // one map fitted to the street round the player: 4096 over a wide box, so eaves, sills, posts and cars keep a
+  // contact-hard shadow at every stand the harness draws (the critique's first point: light with a source)
   sun.shadow.mapSize.set(4096, 4096);
-  sun.shadow.camera.left = -36;
-  sun.shadow.camera.right = 36;
-  sun.shadow.camera.top = 36;
-  sun.shadow.camera.bottom = -36;
+  sun.shadow.camera.left = -110;
+  sun.shadow.camera.right = 110;
+  sun.shadow.camera.top = 110;
+  sun.shadow.camera.bottom = -110;
   sun.shadow.camera.near = 1;
-  sun.shadow.camera.far = 260;
+  sun.shadow.camera.far = 420;
   sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.bias = -0.0003;
-  sun.shadow.normalBias = 0.03;
-  sun.shadow.radius = 3.2;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.04;
+  sun.shadow.radius = 1.9;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -566,24 +566,26 @@ export function frame(dt, t, cost) {
   scene.fog.density = ins ? 0 : 0.0015 + w.mist * 0.007 + w.rain * 0.0022 + n * 0.0012;
   sky.material.uniforms.uSun.value = (1 - n) * (0.14 - 0.05 * w.rain) + dusk * 0.2;
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.62);
+  // the harbour's own surface catches the same horizon colour, a little stronger so the sea reads as water
+  U.uHarbour.value.copy(hor).multiplyScalar(0.92);
   sun.color
     .copy(C.sunD)
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7);
   // one low light over the harbour, so the terrace throws a long shadow across the road and the sunlit
   // faces catch the sky; the ambient drops to let shade read as shade
-  sun.intensity = litInside ? 0.1 : lerp(3.15, 0.22, n) * (1 - 0.3 * w.rain);
+  sun.intensity = litInside ? 0.1 : lerp(4.3, 0.22, n) * (1 - 0.3 * w.rain);
   const sa = ((h - 6) / 12) * Math.PI;
   sun.position.set(
     camera.position.x + 76,
-    22 + Math.max(0, Math.sin(sa)) * 18,
+    18 + Math.max(0, Math.sin(sa)) * 12,
     camera.position.z + 24,
   );
   sun.target.position.copy(camera.position);
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = litInside ? 0.32 : lerp(1.12, 0.55, n);
+  hemi.intensity = litInside ? 0.32 : lerp(0.86, 0.5, n);
   if (litInside) {
     hemi.color.set(0xcfc2a8);
     hemi.groundColor.set(0x3a3028);

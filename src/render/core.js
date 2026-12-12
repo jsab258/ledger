@@ -23,6 +23,7 @@ export const U = {
   uTime: { value: 0 },
   uWet: { value: 0.8 },
   uRain: { value: 0.3 },
+  uHarbour: { value: new THREE.Color('#8b9294') },
   tRefl: { value: null },
   uReflMat: { value: new THREE.Matrix4() },
   uReflOn: { value: 1 },
