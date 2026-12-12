@@ -251,10 +251,10 @@ function fenders(S, ctx, x0, x1, y) {
   for (let x = Math.ceil(x0 / FENDER_EVERY) * FENDER_EVERY; x <= x1; x += FENDER_EVERY) {
     if (!ctx.inZone(x, y)) continue;
     const r = hash('fender' + x, 'r');
-    S.torus(rubber, 0.3, 0.075, x, y - 1.35, -0.75 - r * 0.2, 0, Math.PI / 2, 0);
-    S.rod(iron, [x - 0.14, y - 1.37, -0.05], [x - 0.14, y - 1.37, -1.15], 0.02, 5);
-    S.rod(iron, [x + 0.14, y - 1.37, -0.05], [x + 0.14, y - 1.37, -1.15], 0.02, 5);
-    S.box(iron, 0.12, 0.05, 0.12, x, y - 1.37, -0.03);
+    S.torus(rubber, 0.3, 0.075, x, y - 0.14, -0.75 - r * 0.2, 0, 0, 0);
+    S.rod(iron, [x - 0.14, y - 0.14, -0.05], [x - 0.14, y - 0.14, -1.15], 0.02, 5);
+    S.rod(iron, [x + 0.14, y - 0.14, -0.05], [x + 0.14, y - 0.14, -1.15], 0.02, 5);
+    S.box(iron, 0.12, 0.05, 0.12, x, y - 0.06, -0.03);
   }
 }
 
