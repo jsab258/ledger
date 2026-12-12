@@ -2,7 +2,24 @@
  "id": "L04m",
  "slices": 1,
  "status": "continue",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261212-1055",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 45.8,
+   "dollars": 0.1277,
+   "tokens": {
+    "fresh_input": 144306,
+    "cache_read": 23261952,
+    "cache_write": 0,
+    "output": 60477
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": ""
+  }
+ ],
  "frames_at": "lane-20261212-1055",
  "minutes": 45.8,
  "dollars": 0.1277
