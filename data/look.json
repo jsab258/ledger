@@ -634,6 +634,285 @@
    "value": 0.3,
    "unit": "",
    "src": "L04b builder's first value (a street name plate)"
+  },
+  {
+   "id": "look.bake_size_low",
+   "value": 512,
+   "unit": "px",
+   "src": "5.12.7 (the preset's texture size on low: 512)"
+  },
+  {
+   "id": "look.bake_size_medium",
+   "value": 1024,
+   "unit": "px",
+   "src": "5.12.7 (the preset's texture size on medium: 1,024)"
+  },
+  {
+   "id": "look.bake_size_high",
+   "value": 1024,
+   "unit": "px",
+   "src": "5.12.7 (the preset's texture size on high: 1,024; the hero asphalt goes to 2,048 only on ultra, which this build does not offer)"
+  },
+  {
+   "id": "look.bake_brick_courses",
+   "value": 28,
+   "unit": "count",
+   "src": "derived: 2.408 m of tile at 5.3.1's 86 mm course, so the tile closes on a whole course"
+  },
+  {
+   "id": "look.bake_brick_pitch_mm",
+   "value": 225,
+   "unit": "mm",
+   "src": "builder's first value (a 215 mm brick with its 10 mm joint, the common late-Victorian stock; the dated photographs of 5.3.1 win on shape)"
+  },
+  {
+   "id": "look.bake_brick_joint_mm",
+   "value": 10,
+   "unit": "mm",
+   "src": "builder's first value (the mortar joint, with the 225 mm pitch; ten bricks to the tile)"
+  },
+  {
+   "id": "look.bake_brick_face_variation",
+   "value": 0.22,
+   "unit": "share",
+   "src": "L04a slice 2 (the critique: brick read as a tile, not masonry; one brick now runs 22 per cent from its neighbour)"
+  },
+  {
+   "id": "look.bake_brick_soot",
+   "value": 0.4,
+   "unit": "share",
+   "src": "builder's first value (the soot streak's strength on the brick recipe; the brick recipe's soot and wash are 5.12.5's soot and wash streaks)"
+  },
+  {
+   "id": "look.bake_brick_wash",
+   "value": 0.3,
+   "unit": "share",
+   "src": "builder's first value (the rain-washed lighter streak's strength on the brick recipe)"
+  },
+  {
+   "id": "look.bake_normal_brick",
+   "value": 2.2,
+   "unit": "",
+   "src": "L04a slice 2 (raised from 1.8 so the mortar relief reads under the flat light)"
+  },
+  {
+   "id": "look.bake_flag_short_mm",
+   "value": 600,
+   "unit": "mm",
+   "src": "the brief's own size (paving flags 600 by 600 mm)"
+  },
+  {
+   "id": "look.bake_flag_long_mm",
+   "value": 900,
+   "unit": "mm",
+   "src": "the brief's own size (paving flags 600 by 900 mm)"
+  },
+  {
+   "id": "look.bake_flag_joint_mm",
+   "value": 10,
+   "unit": "mm",
+   "src": "builder's first value (the joint between flags, dirt in it)"
+  },
+  {
+   "id": "look.bake_flag_rows",
+   "value": 6,
+   "unit": "count",
+   "src": "derived: six 600 mm courses to the tile, so the tile closes on a whole course"
+  },
+  {
+   "id": "look.bake_flag_cracked",
+   "value": 0.12,
+   "unit": "share",
+   "src": "builder's first value (the share of flags that carry a crack)"
+  },
+  {
+   "id": "look.bake_flag_patched",
+   "value": 0.1,
+   "unit": "share",
+   "src": "builder's first value (the share of flags that are a replacement, a shade off)"
+  },
+  {
+   "id": "look.bake_normal_flags",
+   "value": 2.2,
+   "unit": "",
+   "src": "L04a slice 2 (raised from 1.8 so the joints and worn edges read)"
+  },
+  {
+   "id": "look.bake_granite_tile_m",
+   "value": 2.4,
+   "unit": "m",
+   "src": "builder's first value (the granite tile's side, four 600 mm courses)"
+  },
+  {
+   "id": "look.bake_granite_course_mm",
+   "value": 600,
+   "unit": "mm",
+   "src": "builder's first value (a granite course on the quay's cope and wall, from the note's quay coping)"
+  },
+  {
+   "id": "look.bake_granite_block_mm",
+   "value": 1200,
+   "unit": "mm",
+   "src": "builder's first value (a granite block's length, two to the tile)"
+  },
+  {
+   "id": "look.bake_granite_joint_mm",
+   "value": 6,
+   "unit": "mm",
+   "src": "builder's first value (the joint between granite blocks)"
+  },
+  {
+   "id": "look.bake_normal_granite",
+   "value": 1.1,
+   "unit": "",
+   "src": "builder's first value (the Sobel pass's strength for granite)"
+  },
+  {
+   "id": "look.bake_setts_tile_m",
+   "value": 1.6,
+   "unit": "m",
+   "src": "builder's first value (the setts' tile, sixteen setts across)"
+  },
+  {
+   "id": "look.bake_sett_mm",
+   "value": 100,
+   "unit": "mm",
+   "src": "builder's first value (a granite sett's face in the gutter)"
+  },
+  {
+   "id": "look.bake_sett_joint_mm",
+   "value": 12,
+   "unit": "mm",
+   "src": "builder's first value (the joint between setts, dirt in it)"
+  },
+  {
+   "id": "look.bake_normal_setts",
+   "value": 1.4,
+   "unit": "",
+   "src": "builder's first value (the Sobel pass's strength for setts; their domed tops need the strongest slope)"
+  },
+  {
+   "id": "look.bake_asphalt_tile_m",
+   "value": 2,
+   "unit": "m",
+   "src": "the code note 2.6 (Saltline's asphalt tile of 2 m, kept so the aggregate stays crisp)"
+  },
+  {
+   "id": "look.bake_asphalt_cells",
+   "value": [
+    110,
+    230
+   ],
+   "unit": "count",
+   "src": "the code note 2.6 (Saltline's two Voronoi aggregate layers, 110 and 230 cells to the tile)"
+  },
+  {
+   "id": "look.bake_asphalt_roughness",
+   "value": 0.93,
+   "unit": "",
+   "src": "builder's first value (dry tarmac's roughness; 5.12.1's wet ladder takes it down)"
+  },
+  {
+   "id": "look.bake_asphalt_paint",
+   "value": 0.15,
+   "unit": "share",
+   "src": "builder's first value (the palest ghost of worn white paint in the tarmac tile; the street part lays the road's actual markings)"
+  },
+  {
+   "id": "look.bake_normal_asphalt",
+   "value": 1.6,
+   "unit": "",
+   "src": "the code note 2.6 (Saltline's asphalt normal strength 1.6)"
+  },
+  {
+   "id": "look.bake_slate_tile_m",
+   "value": 2.4,
+   "unit": "m",
+   "src": "builder's first value (the slate tile, twelve courses of 200 mm and eight slates of 300 mm across)"
+  },
+  {
+   "id": "look.bake_slate_course_mm",
+   "value": 200,
+   "unit": "mm",
+   "src": "builder's first value (a course of Welsh slate, within the note's 0.18 to 0.2 m roof pitch)"
+  },
+  {
+   "id": "look.bake_slate_width_mm",
+   "value": 300,
+   "unit": "mm",
+   "src": "builder's first value (a slate's width, eight to the tile)"
+  },
+  {
+   "id": "look.bake_normal_slate",
+   "value": 2.0,
+   "unit": "",
+   "src": "L04a slice 2 (raised from 1.8 so the laps shadow)"
+  },
+  {
+   "id": "look.bake_render_tile_m",
+   "value": 2.4,
+   "unit": "m",
+   "src": "builder's first value (the lime render tile's side)"
+  },
+  {
+   "id": "look.bake_render_stain",
+   "value": 0.5,
+   "unit": "share",
+   "src": "builder's first value (the strength of the rain staining in the render and pebbledash recipes)"
+  },
+  {
+   "id": "look.bake_normal_render",
+   "value": 0.9,
+   "unit": "",
+   "src": "builder's first value (the Sobel pass's strength for lime render, which is nearly flat)"
+  },
+  {
+   "id": "look.bake_pebbledash_tile_m",
+   "value": 1.2,
+   "unit": "m",
+   "src": "builder's first value (the pebbledash tile's side, 200 stones across)"
+  },
+  {
+   "id": "look.bake_pebbledash_cells",
+   "value": 200,
+   "unit": "count",
+   "src": "builder's first value (the stones in a pebbledash tile, 200 across)"
+  },
+  {
+   "id": "look.bake_normal_pebbledash",
+   "value": 2.2,
+   "unit": "",
+   "src": "builder's first value (the Sobel pass's strength for pebbledash, whose stones stand proud)"
+  },
+  {
+   "id": "look.bake_ao_share",
+   "value": 0.85,
+   "unit": "share",
+   "src": "L04a slice 2 (the critique: joints showed no depth; nine tenths of the baked occlusion now folds into the albedo)"
+  },
+  {
+   "id": "look.bake_kerb_stone_mm",
+   "value": 900,
+   "unit": "mm",
+   "src": "builder's first value (a granite kerb stone's face, two to the tile)"
+  },
+  {
+   "id": "look.bake_kerb_height_mm",
+   "value": 300,
+   "unit": "mm",
+   "src": "builder's first value (a kerb stone's depth, the face above the road about 150 mm)"
+  },
+  {
+   "id": "look.bake_kerb_joint_mm",
+   "value": 8,
+   "unit": "mm",
+   "src": "builder's first value (the joint between kerb stones)"
+  },
+  {
+   "id": "look.bake_normal_kerb",
+   "value": 1.4,
+   "unit": "",
+   "src": "builder's first value (the Sobel pass's strength for a kerb stone)"
   }
  ],
  "materials": [
