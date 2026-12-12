@@ -427,28 +427,29 @@
       "2026-12-08",
       "2026-12-09",
       "2026-12-10",
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-12"
     ],
     "gap_note": "No pictures from 9 to 20 October: the PC was off.",
     "morning": {
-      "date": "2026-12-11",
-      "line": "Morning, Friday 11 December. No phase open. On: n07-3 gun and fist feel from footage; fists by Thu 10 Dec, guns by Fri 11 Dec (production/research/feel-footage-2026-12/READINGS-GUNS.md, READINGS-FISTS.md). Next: n07-5 stage 1's PC side: route passed 8 Dec (tools/pc_media.py); Sheila 48 of 56 pushed; Ron, Darren held (acted reference); readings done; music waits for his sign-ups.",
+      "date": "2026-12-12",
+      "line": "Morning, Saturday 12 December. No phase open. On: n07-3 gun and fist feel from footage; fists by Thu 10 Dec, guns by Fri 11 Dec (production/research/feel-footage-2026-12/READINGS-GUNS.md, READINGS-FISTS.md). Next: n07-5 stage 1's PC side: route passed 8 Dec (tools/pc_media.py); Sheila 48 of 56 pushed; Ron, Darren held (acted reference); readings done; music waits for his sign-ups.",
       "failure": "",
       "views": [
         {
           "label": "The hook camera by day",
-          "today": "production/previews/morning-hook-day-2026-12-11.jpg",
-          "yesterday": "production/previews/morning-hook-day-2026-12-10.jpg"
+          "today": "production/previews/morning-hook-day-2026-12-12.jpg",
+          "yesterday": "production/previews/morning-hook-day-2026-12-11.jpg"
         },
         {
           "label": "The reverse view",
-          "today": "production/previews/morning-reverse-day-2026-12-11.jpg",
-          "yesterday": "production/previews/morning-reverse-day-2026-12-10.jpg"
+          "today": "production/previews/morning-reverse-day-2026-12-12.jpg",
+          "yesterday": "production/previews/morning-reverse-day-2026-12-11.jpg"
         },
         {
           "label": "The street at night",
-          "today": "production/previews/morning-night-2026-12-11.jpg",
-          "yesterday": "production/previews/morning-night-2026-12-10.jpg"
+          "today": "production/previews/morning-night-2026-12-12.jpg",
+          "yesterday": "production/previews/morning-night-2026-12-11.jpg"
         }
       ],
       "hook_sheet": "production/previews/hook-sheet-2026-10-05.jpg",
