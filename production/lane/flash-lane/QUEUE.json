@@ -137,6 +137,55 @@
    ]
   },
   {
+   "id": "J15",
+   "title": "The checked plan mends written into a copy of the plan (C6 to B4)",
+   "brief": "jobs/J15-plans-apply.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J13",
+    "flash-lane/R11"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test"
+   ],
+   "max_slices": 2
+  },
+  {
+   "id": "R13",
+   "title": "A Claude check that the plan mends were written as decided (API credit)",
+   "kind": "review",
+   "brief": "jobs/REVIEW-J15.md",
+   "after": [
+    "J15"
+   ],
+   "max_slices": 2,
+   "context": [
+    "origin/flash-lane/R11:lane/REVIEW.md",
+    "origin/flash-lane/J15:lane/REPORT.md",
+    "diff:origin/stage-1-build..origin/flash-lane/J15:production/lane/build-plan,test,data,src,harness"
+   ]
+  },
+  {
+   "id": "R14",
+   "title": "A Claude check of the four screen-fault mends (API credit)",
+   "kind": "review",
+   "brief": "jobs/REVIEW-J14.md",
+   "after": [
+    "J14"
+   ],
+   "max_slices": 2,
+   "context": [
+    "origin/flash-lane/J14:lane/REPORT.md",
+    "diff:origin/stage-1-build..origin/flash-lane/J14:src,test,data"
+   ]
+  },
+  {
    "id": "L04a",
    "title": "The street dressed the Saltline way, part 1: materials made in code",
    "brief": "jobs/L04a-materials.md",

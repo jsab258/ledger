@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:08+01:00",
+ "updated": "2026-12-12T19:41+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -215,6 +215,10 @@
     [
      "cloud",
      "Claude's check of Flash's mends to the checking tool: partly; four of the six hold, but one mend loosened a rule (a route counted as applied on weak evidence). Flash corrects it now, then a second Claude check. Flash proposed 15 mends to the plans of C6 to B4; Claude checks them next"
+    ],
+    [
+     "cloud",
+     "Claude's check of the 15 plan mends: keep 3, change 7, drop 5; Flash now writes the kept and changed ones into a copy of the plan for a last check. The four screen faults are mended with a test each; a Claude check follows"
     ]
    ]
   },
@@ -234,6 +238,10 @@
   {
    "day": "2026-12-14",
    "items": [
+    [
+     "me",
+     "Before 13:00: the checked plan mends and the screen-fault mends taken into the build, if their Claude checks pass"
+    ],
     [
      "cloud",
      "13:00: the new week starts. First the Fable look test, one standalone page of Quay Street, scored blind beside Saltline, Flash's street and C5"
