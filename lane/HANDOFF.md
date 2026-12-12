@@ -12,11 +12,11 @@ What is next
 - Part 3 (L04c) owns kerbs, ground and street furniture; part m (L04m) will merge the three. No other part's files were touched.
 
 Files that matter
-- src/render/fronts.js, src/render/labels.js (new); src/render/maptown.js (one import line and one dressFront call in building()); data/look.json (rows appended).
+- src/render/fronts.js, src/render/labels.js (new); src/render/maptown.js (one import line and one dressFront call in building()); data/look.json (rows appended); lane/frames/o6-1990-01.jpg, o6-1990-02.jpg, o6-1990-03.jpg and lane/frames/street-to-shop-1990-03.jpg (the O6 stands and Mickey's door at 1600 px JPEG).
 
 Checks run
 - node build.mjs --out ... --ready-start /home/claude/ready-start: builds, 8,015 KB bundle, no page error in the built page (checked with a Playwright load and by O6).
-- node test/oracles/C5/run.mjs DIST --only O6: machine screens pass on both seeds; the oracle reports pass false with the one miss "judge owed: no verdicts record", as the build before this slice did; frames written to build/artifacts/keyframes/C5.
+- node test/oracles/C5/run.mjs DIST --only O6: machine screens pass on both seeds; the oracle reports pass false with the one miss "judge owed: no verdicts record", as the build before this slice did; frames written to build/artifacts/keyframes/C5 and copied to lane/frames.
 - Visual check by eye on the O6 frames and close views: casings, blinds, numbers, hanging signs, glass lettering, TO LET, shutter box, chimney pots, ridge, aerial all read; an early build had one page error (a texture maker returned a canvas where a texture was needed, which broke the shader and froze frames) and was fixed before the frames.
 - A1 frame budget was NOT run in this slice; the fronts add about 10 to 12 merged meshes and one material per building, roughly 1,500 to 2,000 vertices a front.
 
