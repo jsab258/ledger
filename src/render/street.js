@@ -160,9 +160,9 @@ function yellowTex() {
 function netTex() {
   const c = canvas(64, 64), x = c.getContext('2d');
   x.clearRect(0, 0, 64, 64);
-  x.strokeStyle = 'rgba(52,54,44,0.95)';
-  x.lineWidth = 1.2;
-  for (let i = -64; i <= 128; i += 10) {
+  x.strokeStyle = 'rgba(44,46,40,0.9)';
+  x.lineWidth = 1.45;
+  for (let i = -64; i <= 128; i += 12) {
     x.beginPath();
     x.moveTo(i, 0);
     x.lineTo(i + 64, 64);
@@ -183,6 +183,20 @@ function paperTex() {
   for (let i = 0; i < 24; i++) x.fillRect(6, 8 + i * 3.4, 52 - ((i * 13) % 26), 1.2);
   x.fillStyle = 'rgba(80,74,64,0.5)';
   x.fillRect(0, 0, 64, 4);
+  return tex(c, false);
+}
+
+// a damp patch of road round a gully or a cover: a broken ring of dark, with a wet crown (the critique, point 1)
+function stainTex() {
+  const c = canvas(64, 64), x = c.getContext('2d');
+  x.clearRect(0, 0, 64, 64);
+  for (let i = 0; i < 22; i++) {
+    const a = (i / 22) * Math.PI * 2, r = 12 + 16 * hash('stain' + i, 'r');
+    x.fillStyle = 'rgba(14,16,17,' + (0.12 + 0.2 * hash('stain' + i, 'a')).toFixed(3) + ')';
+    x.beginPath();
+    x.ellipse(32 + Math.cos(a) * r * 0.55, 32 + Math.sin(a) * r * 0.4, 5 + (i % 4) * 3, 3 + (i % 3) * 2, a, 0, 7);
+    x.fill();
+  }
   return tex(c, false);
 }
 
@@ -247,26 +261,40 @@ function quayLadder(S, ctx, q) {
 }
 
 function fenders(S, ctx, x0, x1, y) {
-  const iron = S.mat('paint_iron', '#3a3d3b'), rubber = S.mat('default', '#1a1b1c');
+  const iron = S.mat('paint_iron', '#3a3d3b'), rubber = S.mat('default', '#1a1b1c'), timber = S.mat('street_timber', '#4a3c2a');
   for (let x = Math.ceil(x0 / FENDER_EVERY) * FENDER_EVERY; x <= x1; x += FENDER_EVERY) {
     if (!ctx.inZone(x, y)) continue;
     const r = hash('fender' + x, 'r');
+    // a tyre fender and, beside it, a timber fender post strapped to the wall (Saltline 1.5)
     S.torus(rubber, 0.3, 0.075, x, y - 0.14, -0.75 - r * 0.2, 0, 0, 0);
     S.rod(iron, [x - 0.14, y - 0.14, -0.05], [x - 0.14, y - 0.14, -1.15], 0.02, 5);
     S.rod(iron, [x + 0.14, y - 0.14, -0.05], [x + 0.14, y - 0.14, -1.15], 0.02, 5);
     S.box(iron, 0.12, 0.05, 0.12, x, y - 0.06, -0.03);
+    S.boxOn(timber, 0.16, 1.3, 0.16, x - 0.42, y - 0.1, -1.3);
+    for (const h of [-0.3, -0.95]) S.box(iron, 0.19, 0.045, 0.19, x - 0.42, y - 0.1, h, 0, false);
+    // a cast-iron mooring ring set into the coping face, every other fender (the critique, point 8)
+    if (Math.round(x / FENDER_EVERY) % 2 === 0) {
+      S.torus(iron, 0.13, 0.022, x + 0.55, y - 0.06, -0.16, 0, 0, 0);
+      S.box(iron, 0.1, 0.1, 0.03, x + 0.55, y - 0.04, -0.05, 0, false);
+    }
   }
 }
 
+// a cast-iron railing on a stone footing: square posts with ball finials, three rails and a bar every 14 cm, so it
+// reads as ironwork at a distance instead of a hairline (the critique of slice 1, point 8)
 function guardRail(S, ctx, x0, x1, y) {
-  const z = ctx.surface((x0 + x1) / 2, y), iron = S.mat('paint_iron', '#2f3a33');
+  const z = ctx.surface((x0 + x1) / 2, y), iron = S.mat('paint_iron', '#2f3a33'), stone = S.mat('street_stone', '#8f8c82');
   const n = Math.max(1, Math.round((x1 - x0) / 1.8));
   for (let i = 0; i <= n; i++) {
     const x = x0 + ((x1 - x0) * i) / n;
-    S.boxOn(iron, 0.09, 0.09, RAIL_H, x, y, z);
-    S.box(iron, 0.12, 0.03, 0.12, x, y, z + RAIL_H + 0.02);
+    S.boxOn(stone, 0.24, 0.1, 0.24, x, y, z);
+    S.boxOn(iron, 0.085, RAIL_H + 0.16, 0.085, x, y, z + 0.1);
+    S.lathe(iron, [[0, 0], [0.05, 0], [0.055, 0.035], [0.04, 0.08], [0, 0.09]], 8, x, y, z + RAIL_H + 0.26);
   }
-  for (const h of [0.55, RAIL_H]) S.box(iron, x1 - x0 + 0.08, 0.05, 0.06, (x0 + x1) / 2, y, z + h);
+  const len = x1 - x0;
+  for (const h of [0.16, 0.52, RAIL_H]) S.box(iron, len + 0.06, 0.05, 0.045, (x0 + x1) / 2, y, z + h);
+  const bars = Math.max(2, Math.round(len / 0.14));
+  for (let i = 1; i < bars; i++) S.box(iron, 0.018, RAIL_H - 0.3, 0.018, x0 + (len * i) / bars, y, z + 0.16 + (RAIL_H - 0.3) / 2, 0, false);
 }
 
 function phoneBox(S, ctx, q) {
@@ -333,10 +361,22 @@ function busStop(S, ctx, q) {
 }
 
 function dustbin(S, ctx, q) {
-  const z = ctx.surface(q.x, q.y), h = hash(q.id || q.x + ':' + q.y, 'b'), iron = S.mat('street_plastic', pick(['#6f7674', '#7f8684', '#5d6462'], q.id, 'd'));
+  const z = ctx.surface(q.x, q.y), h = hash(q.id || q.x + ':' + q.y, 'b'), iron = S.mat('street_plastic', pick(['#5f6a68', '#6f7674', '#4d5452'], q.id, 'd'));
+  const lidMat = S.mat('paint_iron', '#2a2c2b');
   S.lathe(iron, [[0, 0], [0.24, 0], [0.25, 0.04], [0.25, 0.16], [0.255, 0.18], [0.25, 0.2], [0.25, 0.62], [0.27, 0.64], [0.27, 0.7], [0.2, 0.74], [0.16, 0.8], [0.16, 0.82], [0.08, 0.84], [0, 0.84]], 14, q.x, q.y, z);
-  S.box(S.mat('paint_iron', '#2a2c2b'), 0.34, 0.04, 0.05, q.x, q.y, z + 0.86, h * 6);
   S.cyl(S.mat('paint_iron', '#44423c'), 0.03, 0.03, 0.11, q.x, q.y, z + 0.84, 6);
+  if (hash(q.id || q.x + ':' + q.y, 'lid') > 0.45) {
+    // a lid set down askew, leaning on the rim and the ground (the critique, point 7)
+    const g = new THREE.CylinderGeometry(0.24, 0.26, 0.045, 14);
+    g.rotateX(1.18);
+    g.rotateY(h * 6);
+    g.translate(q.x + 0.33, z + 0.24, -q.y - 0.05);
+    S.add(lidMat, g);
+    S.box(lidMat, 0.06, 0.035, 0.06, q.x + 0.33, z + 0.48, -q.y - 0.05, 0, false);
+  } else {
+    S.lathe(lidMat, [[0, 0], [0.2, 0], [0.26, 0.02], [0.27, 0.06], [0.24, 0.08], [0, 0.08]], 14, q.x, q.y, z + 0.83);
+    S.box(S.mat('paint_iron', '#2a2c2b'), 0.34, 0.04, 0.05, q.x, q.y, z + 0.86, h * 6);
+  }
 }
 
 function gritBin(S, ctx, q) {
@@ -390,25 +430,38 @@ function timberCrate(S, x, y, z, id, yaw) {
 }
 
 function milkCrate(S, x, y, z, id, yaw) {
-  const c = S.mat('street_plastic', pick(['#5f7a86', '#8a3a32', '#c8c4b4', '#4a5a48'], id, 'm'));
+  const c = S.mat('street_plastic', pick(['#4d6a74', '#7a3a34', '#a8a696', '#40544a', '#8a7a3a'], id, 'm'));
+  const dark = S.mat('street_plastic', '#232a28');
   const w = 0.4, d = 0.3, h = 0.28;
+  const ch = Math.cos(yaw), sh = Math.sin(yaw);
   S.boxOn(c, w, 0.03, d, x, y, z, yaw, false);
   for (const zz of [0.06, 0.14, 0.22]) {
     S.box(c, w, 0.045, 0.02, x + Math.cos(yaw + Math.PI / 2) * (d / 2), y + Math.sin(yaw + Math.PI / 2) * (d / 2), z + zz, yaw, false);
     S.box(c, w, 0.045, 0.02, x - Math.cos(yaw + Math.PI / 2) * (d / 2), y - Math.sin(yaw + Math.PI / 2) * (d / 2), z + zz, yaw, false);
-    S.box(c, 0.02, 0.045, d, x + Math.cos(yaw) * (w / 2), y + Math.sin(yaw) * (w / 2), z + zz, yaw, false);
-    S.box(c, 0.02, 0.045, d, x - Math.cos(yaw) * (w / 2), y - Math.sin(yaw) * (w / 2), z + zz, yaw, false);
+    S.box(c, 0.02, 0.045, d, x + ch * (w / 2), y + sh * (w / 2), z + zz, yaw, false);
+    S.box(c, 0.02, 0.045, d, x - ch * (w / 2), y - sh * (w / 2), z + zz, yaw, false);
   }
+  // hand holes cut through the two ends, and a rim round the top
+  for (const s of [-1, 1]) S.box(dark, 0.012, 0.05, 0.16, x + ch * s * (w / 2), y + sh * s * (w / 2), z + 0.17, yaw, false);
   S.box(c, w, 0.03, 0.03, x + Math.cos(yaw + Math.PI / 2) * (d / 2 - 0.02), y + Math.sin(yaw + Math.PI / 2) * (d / 2 - 0.02), z + h - 0.015, yaw, false);
   S.box(c, w, 0.03, 0.03, x - Math.cos(yaw + Math.PI / 2) * (d / 2 - 0.02), y - Math.sin(yaw + Math.PI / 2) * (d / 2 - 0.02), z + h - 0.015, yaw, false);
+  for (const s of [-1, 1]) S.box(c, 0.03, 0.03, d - 0.02, x + ch * s * (w / 2 - 0.015), y + sh * s * (w / 2 - 0.015), z + h - 0.015, yaw, false);
 }
 
 function fishBox(S, x, y, z, id, yaw) {
-  const pale = S.mat('street_plastic', pick(['#83948e', '#929b92', '#74878a', '#a0a496'], id, 'f'));
+  const pale = S.mat('street_plastic', pick(['#6f807c', '#7d867d', '#5f7276', '#8a8f82'], id, 'f'));
   const w = 0.62, d = 0.42, h = 0.24;
   S.boxOn(pale, w, h, d, x, y, z, yaw);
-  S.box(S.mat('street_plastic', pick(['#74857f', '#8a938a'], id, 'l')), w + 0.03, 0.035, d + 0.03, x, y, z + h + 0.01, yaw);
-  for (const s of [-0.18, 0.18]) S.box(S.mat('street_plastic', '#6f7f7c'), 0.06, 0.03, 0.012, x + Math.cos(yaw) * s, y + Math.sin(yaw) * s, z + h - 0.04, yaw, false);
+  S.box(S.mat('street_plastic', pick(['#63736f', '#747c74'], id, 'l')), w + 0.03, 0.035, d + 0.03, x, y, z + h + 0.01, yaw);
+  // the moulded rim, two hand recesses and the lid's raised centre, so the box is not a plain block
+  S.box(pale, w + 0.02, 0.03, d + 0.02, x, y, z + h - 0.02, yaw, false);
+  for (const s of [-0.18, 0.18]) S.box(S.mat('street_plastic', '#4f5f5c'), 0.06, 0.032, 0.014, x + Math.cos(yaw) * s, y + Math.sin(yaw) * s, z + h - 0.05, yaw, false);
+  S.box(pale, w - 0.16, 0.022, d - 0.12, x, y, z + h + 0.035, yaw, false);
+  // a stencilled berth mark on the long side of some boxes, worn (Saltline 3: labels at distress 0.5 on crates)
+  if (hash(id, 'st') > 0.38) {
+    const mark = S.texMat('fishmark', () => textTex(['QL 7'], { w: 128, h: 64, fg: '#23282a', font: 'type' }), { transparent: true, alphaTest: 0.18, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }, 'paint_iron');
+    S.face(mark, 0.22, 0.1, x + Math.cos(yaw + Math.PI / 2) * (d / 2 + 0.004), y + Math.sin(yaw + Math.PI / 2) * (d / 2 + 0.004), z + 0.14, yaw + Math.PI / 2);
+  }
 }
 
 function tub(S, x, y, z, id) {
@@ -469,7 +522,7 @@ function signAt(S, ctx, q) {
 
 function bicycleAt(S, ctx, q, zAt) {
   const z = zAt == null ? ctx.surface(q.x, q.y) : zAt, yaw = q.yaw == null ? hash(q.id, 'yaw') * Math.PI * 2 : q.yaw;
-  const iron = S.mat('paint_iron', pick(['#2a2c2b', '#3f4a44', '#5a3a2a'], q.id, 'c')), tyre = S.mat('default', '#171818'), chrome = S.mat('paint_iron', '#8a8f90');
+  const iron = S.mat('paint_iron', pick(['#2a2c2b', '#3f4a44', '#5a3a2a'], q.id, 'c')), tyre = S.mat('default', '#171818'), chrome = S.mat('paint_iron', '#8a8f90'), guard = S.mat('paint_iron', '#2f3a33');
   const c = Math.cos(yaw), s = Math.sin(yaw);
   const L = (u, v) => [q.x + u * c - v * s, q.y + u * s + v * c];
   const at = (u, v, w) => {
@@ -477,20 +530,34 @@ function bicycleAt(S, ctx, q, zAt) {
     return [p[0], p[1], z + w];
   };
   const wheel = (u) => {
-    S.torus(tyre, 0.34, 0.018, q.x + u * c, q.y + u * s, z + 0.34, 0, yaw + Math.PI, 0);
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      S.rod(chrome, [q.x + u * c, q.y + u * s, z + 0.34], [q.x + u * c + Math.cos(a) * 0.32 * c, q.y + u * s + Math.cos(a) * 0.32 * s, z + 0.34 + Math.sin(a) * 0.32], 0.005, 4);
+    S.torus(tyre, 0.335, 0.028, q.x + u * c, q.y + u * s, z + 0.36, 0, yaw + Math.PI, 0);
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      S.rod(chrome, [q.x + u * c, q.y + u * s, z + 0.36], [q.x + u * c + Math.cos(a) * 0.31 * c, q.y + u * s + Math.cos(a) * 0.31 * s, z + 0.36 + Math.sin(a) * 0.31], 0.007, 4);
     }
+    // a mudguard over the wheel, the way a 1990 upright bicycle has one on each
+    S.torus(guard, 0.365, 0.018, q.x + u * c, q.y + u * s, z + 0.36, 0, yaw + Math.PI, Math.PI * 0.1, Math.PI * 0.8);
   };
   wheel(-0.55);
   wheel(0.55);
-  const rear = at(-0.55, 0, 0.34), crank = at(0, 0, 0.32), seat = at(-0.13, 0, 0.86), head = at(0.42, 0, 0.86), front = at(0.55, 0, 0.34), bar = at(0.45, 0, 0.98);
+  const rear = at(-0.55, 0, 0.36), crank = at(0, 0, 0.32), seat = at(-0.13, 0, 0.88), head = at(0.42, 0, 0.88), front = at(0.55, 0, 0.36), bar = at(0.45, 0, 1.0);
   for (const [a, b] of [[rear, crank], [crank, seat], [seat, head], [head, front], [rear, seat], [head, crank]]) S.rod(iron, a, b, 0.018, 6);
   S.rod(chrome, bar, head, 0.014, 6);
-  S.box(iron, 0.22, 0.04, 0.1, ...(L(-0.13, 0).concat([z + 0.9])), yaw, false);
-  S.rod(chrome, at(0.45, -0.17, 0.98), at(0.45, 0.17, 0.98), 0.014, 6);
+  S.box(iron, 0.22, 0.055, 0.11, ...(L(-0.13, 0).concat([z + 0.92])), yaw, false);
+  S.rod(chrome, at(0.45, -0.17, 1.0), at(0.45, 0.17, 1.0), 0.014, 6);
   S.cyl(chrome, 0.09, 0.09, 0.02, ...(L(0, 0).concat([z + 0.32])), 12);
+  // a chain guard along the bottom frame and a prop stand down to the ground, so the bicycle stands on something
+  S.box(guard, 0.36, 0.06, 0.02, ...(L(-0.3, 0.05).concat([z + 0.47])), yaw, false);
+  S.rod(chrome, at(-0.42, 0.08, 0.36), at(-0.5, 0.22, 0.0), 0.012, 5);
+}
+
+function barrelAt(S, x, y, z, id) {
+  const steel = S.mat('paint_iron', pick(['#3f5a6a', '#4a5a48', '#5a4a3a'], id, 'b')), hoop = S.mat('paint_iron', '#2a2c2b');
+  const h = 0.88, r = 0.29;
+  S.lathe(steel, [[0, 0], [r * 0.88, 0], [r * 0.95, 0.06], [r, 0.16], [r, 0.3], [r * 0.97, 0.42], [r, 0.55], [r, 0.0 + h - 0.14], [r * 0.94, h - 0.05], [r * 0.9, h], [0, h]], 20, x, y, z);
+  for (const hh of [0.16, 0.44, 0.72]) S.cyl(hoop, r + 0.008, r + 0.008, 0.028, x, y, z + hh, 20);
+  S.cyl(hoop, 0.045, 0.045, 0.025, x + 0.12, y, z + h - 0.02, 8);
+  S.cyl(hoop, 0.03, 0.03, 0.02, x - 0.14, y, z + h - 0.02, 8);
 }
 
 function skipAt(S, ctx, x, y, yaw) {
@@ -579,19 +646,26 @@ function ropeCoil(S, x, y, z, id) {
 }
 
 function netMound(S, x, y, z, id, yaw) {
-  const net = S.texMat('netting', netTex, { transparent: true, alphaTest: 0.35, side: THREE.DoubleSide }, 'street_net');
-  const g = new THREE.PlaneGeometry(2.8, 1.9, 12, 8).rotateX(-Math.PI / 2);
+  const net = S.texMat('netting', netTex, { transparent: true, alphaTest: 0.3, side: THREE.DoubleSide }, 'street_net');
+  const W = 3.2, D = 2.3;
+  const g = new THREE.PlaneGeometry(W, D, 14, 10).rotateX(-Math.PI / 2);
   const p = g.attributes.position;
+  // the net is draped over a catch, so its crown is high and its hem drops to the deck all round
   for (let i = 0; i < p.count; i++) {
-    const u = p.getX(i), v = p.getZ(i);
-    p.setY(i, 0.12 + 0.22 * Math.max(0, 1 - Math.abs(u) / 1.4) * Math.max(0, 1 - Math.abs(v) / 0.95) + 0.03 * Math.sin(u * 5 + hash(id, 's') * 6) * Math.cos(v * 4));
+    const u = p.getX(i) / (W / 2), v = p.getZ(i) / (D / 2), edge = Math.max(Math.abs(u), Math.abs(v));
+    const crown = Math.max(0, 1 - edge * edge);
+    p.setY(i, 0.045 + 0.34 * crown + 0.035 * Math.sin(u * 6 + hash(id, 's') * 6) * Math.cos(v * 5) + 0.02 * hash(id, 'n' + i));
   }
   g.computeVertexNormals();
   g.rotateY(yaw);
   g.translate(x, z, -y);
   S.add(net, g, false);
+  // the rope hem and the floats that hold the net up
+  const rope = S.mat('street_net', '#7a6a4c'), c = Math.cos(yaw), s = Math.sin(yaw);
+  const H = (u, v, w) => [x + u * c - v * s, y + u * s + v * c, z + w];
+  for (const [a, b] of [[H(-W / 2, -D / 2, 0.05), H(W / 2, -D / 2, 0.05)], [H(W / 2, -D / 2, 0.05), H(W / 2, D / 2, 0.05)], [H(W / 2, D / 2, 0.05), H(-W / 2, D / 2, 0.05)], [H(-W / 2, D / 2, 0.05), H(-W / 2, -D / 2, 0.05)]]) S.rod(rope, a, b, 0.016, 5);
   const float = S.mat('street_plastic', '#b4883a');
-  for (let i = 0; i < 5; i++) S.lathe(float, [[0, 0], [0.05, 0], [0.065, 0.04], [0.05, 0.09], [0, 0.1]], 8, x + jitter(id, 'x' + i, 1.2), y + jitter(id, 'y' + i, 0.8), z + 0.02, 0);
+  for (let i = 0; i < 5; i++) S.lathe(float, [[0, 0], [0.055, 0], [0.075, 0.045], [0.055, 0.1], [0, 0.11]], 8, x + jitter(id, 'x' + i, 1.3), y + jitter(id, 'y' + i, 0.9), z + 0.02, 0);
 }
 
 // ---------- the main build ----------
@@ -604,6 +678,21 @@ export function buildStreet(root, ctx) {
   group.name = 'street furniture';
   root.add(group);
   const drop = MAP.quay_edges[0].drop_to_water_m;
+  // the carriageway is kept clear: a prop that a person would not leave in the road is not put there (the
+  // critique, point 7). Distance from a map point to each driven road's centre line, its own width.
+  const segDist = (px, py, ax, ay, bx, by) => {
+    const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    const t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+    return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
+  };
+  const onRoad = (x, y, m = 0) => {
+    for (const r of MAP.roads) {
+      if (r.id !== 'quay_street' && r.id !== 'quay_road') continue;
+      const half = ((r.built && r.built.carriageway_m) || r.width || 6) / 2;
+      for (let i = 0; i < r.pts.length - 1; i++) if (segDist(x, y, r.pts[i][0], r.pts[i][1], r.pts[i + 1][0], r.pts[i + 1][1]) < half + m) return true;
+    }
+    return false;
+  };
 
   // 1. lamps: the map's own places and heights; lanterns, plinths and arms in real geometry
   for (const c of MAP.lamp_columns) if (inZone(c.x, c.y)) lampColumn(S, ctx, c);
@@ -649,6 +738,7 @@ export function buildStreet(root, ctx) {
   // 4. the map's own loose props along Quay Street and the quay: every kind one generator, each at its written place
   for (const q of MAP.props.items) {
     if (!inZone(q.x, q.y) || !(q.road === 'quay_street' || q.road === 'quay_road')) continue;
+    if (onRoad(q.x, q.y, -0.25)) continue; // a place written inside the carriageway is not dressed
     const z = surface(q.x, q.y), yaw = jitter(q.id, 'yaw', 0.5), kind = q.kind;
     if (kind === 'dustbin') dustbin(S, ctx, q);
     else if (kind === 'grit_bin') gritBin(S, ctx, q);
@@ -667,14 +757,16 @@ export function buildStreet(root, ctx) {
       for (let i = 0; i < n; i++) fishBox(S, q.x + jitter(q.id, 'x' + i, 0.04), q.y + jitter(q.id, 'z' + i, 0.04), z + i * 0.25, q.id + i, yaw + jitter(q.id, 'r' + i, 0.08));
     } else if (kind === 'tub') tub(S, q.x, q.y, z, q.id);
     // Saltline's cluster rule, one cluster of 2 to 5 small things every 8 to 12 m: a written place often brings a
-    // companion or two beside it, seeded, and always along the same pavement or strip
+    // companion or two beside it, seeded, set back toward the wall or the rail from the kerb, never into the road
     if (hash(q.id, 'cl') > 0.4 && kind !== 'litter' && kind !== 'bicycle') {
       const n = 1 + (hash(q.id, 'cn') > 0.55 ? 1 : 0);
+      const t = toward(q.x, q.y, q.road);
       for (let i = 0; i < n; i++) {
-        const off = (0.55 + hash(q.id, 'co' + i) * 0.3) * (hash(q.id, 'cs' + i) > 0.5 ? 1 : -1);
-        const x = q.road === 'quay_road' ? q.x + off : q.x + jitter(q.id, 'cx' + i, 0.15);
-        const y = q.road === 'quay_road' ? q.y + jitter(q.id, 'cy' + i, 0.15) : q.y + off;
-        if (!inZone(x, y)) continue;
+        const away = 0.28 + hash(q.id, 'co' + i) * 0.52;
+        const along = jitter(q.id, 'ca' + i, 0.4);
+        const x = q.x - t[0] * away + t[1] * along;
+        const y = q.y - t[1] * away - t[0] * along;
+        if (!inZone(x, y) || onRoad(x, y)) continue;
         const cz = surface(x, y), ck = hash(q.id, 'ck' + i), cid = q.id + 'c' + i;
         if (ck < 0.25) tub(S, x, y, cz, cid);
         else if (ck < 0.45) fishBox(S, x, y, cz, cid, hash(cid, 'r') * 0.4);
@@ -688,44 +780,67 @@ export function buildStreet(root, ctx) {
     }
   }
 
-  // 5. the quay landing's deck: the ferry's own working clutter, all at the deck's top (0 m)
+  // 5. the quay landing's deck: the ferry's working clutter in four tight clusters at the edges, the middle
+  //    left clear to walk and load (the critique, point 7: things grouped where they are used, no scatter)
   landingClutter(S, ctx, [
-    { kind: 'fish_boxes', x: 5.2, y: -9.5, yaw: 0.15 },
-    { kind: 'fish_boxes', x: 8.0, y: -10.2, yaw: -0.1 },
-    { kind: 'fish_boxes', x: 6.2, y: -18.5, yaw: 0.3 },
-    { kind: 'pots', x: 4.4, y: -12.0, yaw: 0.3 },
-    { kind: 'pots', x: 8.2, y: -14.8, yaw: 1.1 },
-    { kind: 'pots', x: 11.8, y: -19.5, yaw: 2.2 },
-    { kind: 'ropes', x: 5.8, y: -15.6 },
-    { kind: 'ropes', x: 10.5, y: -22.5 },
-    { kind: 'net', x: 7.6, y: -21.0, yaw: 0.2 },
-    { kind: 'pallets', x: 4.5, y: -24.0, yaw: 0.1 },
-    { kind: 'crates', x: 3.4, y: -17.0, yaw: -0.2 },
-    { kind: 'tubs', x: 9.4, y: -24.4 },
-    { kind: 'tyres', x: 11.0, y: -16.8 },
-    { kind: 'boxes', x: 4.2, y: -20.4, yaw: 0.4 },
-    { kind: 'fish_boxes', x: 18.2, y: -9.4, yaw: 0.05 },
-    { kind: 'fish_boxes', x: 20.4, y: -16.5, yaw: -0.2 },
-    { kind: 'pots', x: 21.0, y: -11.6, yaw: 0.8 },
-    { kind: 'pots', x: 19.2, y: -19.6, yaw: 1.7 },
-    { kind: 'ropes', x: 17.8, y: -22.8 },
-    { kind: 'net', x: 21.4, y: -23.2, yaw: -0.3 },
-    { kind: 'pallets', x: 23.0, y: -13.2, yaw: 0.15 },
-    { kind: 'crates', x: 22.0, y: -17.8, yaw: 0.2 },
-    { kind: 'tubs', x: 22.6, y: -20.8 },
-    { kind: 'tyres', x: 18.6, y: -25.2 },
-    { kind: 'bicycle', x: 23.6, y: -9.2, yaw: Math.PI / 2 },
-    { kind: 'boxes', x: 20.0, y: -25.4, yaw: -0.4 },
-    { kind: 'fish_boxes', x: 13.0, y: -26.2, yaw: 0.2 },
+    // north rail, by the gangway: fish landed and stacked, a pot mending and a coil
+    { kind: 'fish_boxes', x: 5.7, y: -9.1, yaw: 0.05 },
+    { kind: 'fish_boxes', x: 8.9, y: -8.9, yaw: -0.04 },
+    { kind: 'pots', x: 6.9, y: -10.3, yaw: 0.4 },
+    { kind: 'ropes', x: 11.2, y: -9.3 },
+    { kind: 'bicycle', x: 24.4, y: -9.3, yaw: Math.PI / 2 },
+    // west rail: a net drying over pallets, tubs and a coil beneath it
+    { kind: 'pallets', x: 5.6, y: -13.4, yaw: 0.08 },
+    { kind: 'net', x: 5.9, y: -15.0, yaw: 0.12 },
+    { kind: 'tubs', x: 5.3, y: -17.4 },
+    { kind: 'ropes', x: 8.6, y: -17.7 },
+    { kind: 'pots', x: 5.4, y: -19.2, yaw: 1.2 },
+    // east rail: boxes and crates stacked out of the way, tyres and a net beside them
+    { kind: 'fish_boxes', x: 24.8, y: -12.2, yaw: -0.06 },
+    { kind: 'fish_boxes', x: 24.7, y: -16.3, yaw: 0.1 },
+    { kind: 'crates', x: 23.7, y: -14.2, yaw: 0.2 },
+    { kind: 'tyres', x: 24.8, y: -18.6 },
+    { kind: 'net', x: 24.0, y: -20.9, yaw: -0.2 },
+    // the south end, against the yard side: pallets, tubs, boxes, tyres and the last of the fish
+    { kind: 'pallets', x: 7.0, y: -26.9, yaw: 0.05 },
+    { kind: 'pallets', x: 10.3, y: -27.0, yaw: 0.5 },
+    { kind: 'tubs', x: 13.4, y: -27.1 },
+    { kind: 'boxes', x: 15.7, y: -27.0, yaw: -0.3 },
+    { kind: 'tyres', x: 18.2, y: -27.1 },
+    { kind: 'fish_boxes', x: 21.2, y: -27.0, yaw: 0.1 },
+    { kind: 'crates', x: 23.7, y: -26.8, yaw: -0.1 },
+    // mid-deck, one working spot where a net is mended beside a pot, and room round it to pass
+    { kind: 'net', x: 13.8, y: -22.8, yaw: 0.6 },
+    { kind: 'pots', x: 15.6, y: -23.7, yaw: 2.0 },
+    { kind: 'ropes', x: 12.3, y: -24.3 },
   ]);
 
   // 6. works: a builder's skip on the east pavement by the builder's store, cones round it, pallets beside
   skipAt(S, ctx, 123.0, 46.4, 0.06);
   palletStack(S, 124.35, 44.6, surface(124.35, 44.6), 'works pallets', 0.2, 3);
   for (let i = 0; i < 3; i++) cone(S, 123.6 + i * 0.45, 48.2 - i * 0.3, surface(123.6 + i * 0.45, 48.2 - i * 0.3), 'works cone ' + i);
+  barrelAt(S, 124.55, 47.5, surface(124.55, 47.5), 'works drum'); // a drum of water for the mixer, lid firm
+  cardboardBox(S, 122.2, 45.2, surface(122.2, 45.2), 'works box', 0.3);
+
+  // the quay apron's working clusters, set against the coping by the mooring bollards where a boat ties up
+  const apron = (qx, qy) => {
+    const qz = surface(qx, qy);
+    for (let i = 0; i < 4; i++) fishBox(S, qx, qy + 0.01 * i, qz + i * 0.25, 'apron fish ' + qx + ':' + i, 0.03 * i);
+    ropeCoil(S, qx + 0.85, qy + 0.2, qz, 'apron rope ' + qx);
+    if (hash('apron' + qx, 'p') > 0.5) lobsterPot(S, qx + 1.35, qy + 0.3, qz, 'apron pot ' + qx, 0.6);
+  };
+  apron(91.9, -6.45);
+  apron(108.1, -6.4);
+  apron(136.9, -6.45);
+  netMound(S, 100.6, -6.35, surface(100.6, -6.35), 'apron net west', 0.05);
+  netMound(S, 145.4, -6.35, surface(145.4, -6.35), 'apron net east', -0.04);
+  tub(S, 111.5, -6.5, surface(111.5, -6.5), 'apron tub');
+  palletStack(S, 153.1, -6.35, surface(153.1, -6.35), 'apron pallets', 0.15, 2);
 
   // 7. the small dressing that makes a frame lived in, at written shop doors
-  for (let i = 0; i < 3; i++) milkCrate(S, 124.62 + i * 0.03, 43.35 + i * 0.02, surface(124.62, 43.35) + i * 0.29, 'grocer milk ' + i, 0.1 + i * 0.4);
+  // milk crates stacked against the grocer's stallriser, not set out in a row
+  for (let i = 0; i < 3; i++) milkCrate(S, 124.66 - i * 0.02, 43.38 + i * 0.015, surface(124.66, 43.38) + i * 0.29, 'grocer milk ' + i, 0.18 + i * 0.12);
+  for (let i = 0; i < 2; i++) milkCrate(S, 124.28, 43.72 + i * 0.02, surface(124.28, 43.72) + i * 0.29, 'grocer milk b' + i, 0.5 + i * 0.1);
   const boardTex = S.texMat('teas', () => signTex('TEAS', 'HOME MADE', '#24312b', '#e8e4d4', 'round', 256, 256), { side: THREE.DoubleSide }, 'paint');
   const fishTex = S.texMat('fishboard', () => signTex('FISH', 'FRESH TODAY', '#1d2a5c', '#e8e4d4', 'slab', 256, 256), { side: THREE.DoubleSide }, 'paint');
   const aBoard = (tex, bx, by, ba) => {
@@ -767,11 +882,14 @@ export function buildStreet(root, ctx) {
   }
 
   // 8. drains, manholes and the worn double yellow: the road's own furniture
+  const stain = S.texMat('stain', stainTex, { transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }, 'default');
   const drainAt = (x, y) => {
     if (!inZone(x, y)) return;
     const z = surface(x, y), iron = S.mat('paint_iron', '#2a2c2b');
     S.boxOn(iron, 0.46, 0.02, 0.26, x, y, z - 0.005, 0, false);
     for (let i = -3; i <= 3; i++) S.box(S.mat('default', '#0e0f0e'), 0.035, 0.01, 0.2, x + i * 0.055, y, z + 0.006, 0, false);
+    // the damp patch that gathers at the gully mouth and spreads into the crown of the camber
+    S.flat(stain, 1.1 + hash('ds' + x, 'w') * 0.5, 0.7, x, y - Math.sign(y) * 0.5, z, hash('ds' + x, 'r') * 3, 0.005);
   };
   for (let x = 88; x <= 158; x += DRAIN_EVERY) for (const y of [-4.32, 4.32]) drainAt(x, y);
   for (let y = 6; y <= 50; y += DRAIN_EVERY) for (const x of [116.95, 123.05]) drainAt(x, y);
@@ -780,6 +898,11 @@ export function buildStreet(root, ctx) {
     S.cyl(iron, 0.31, 0.31, 0.015, x, y, z - 0.002, 20);
     S.torus(iron, 0.22, 0.012, x, y, z + 0.006, Math.PI / 2, 0, 0);
     S.torus(iron, 0.12, 0.01, x, y, z + 0.006, Math.PI / 2, 0, 0);
+    S.flat(stain, 1.6, 1.2, x, y, z, hash('mh' + x, 'r') * 3, 0.004);
+  }
+  // oil and rain stains where a vehicle stands: under the works skip and the parked cars' line
+  for (const [sx, sy, sw, sd] of [[123.0, 46.4, 2.6, 1.4], [123.7, 48.6, 1.2, 0.8], [121.6, 30.1, 1.4, 0.9], [118.3, 12.6, 1.3, 0.9], [121.9, 44.2, 1.1, 0.8]]) {
+    if (inZone(sx, sy)) S.flat(stain, sw, sd, sx, sy, surface(sx, sy), hash('oil' + sx, 'r') * 3, 0.004);
   }
   const yel = S.texMat('yellow', yellowTex, { transparent: true, alphaTest: 0.3, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }, 'default');
   const yellowRun = (verts, a, b) => {
