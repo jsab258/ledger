@@ -386,10 +386,12 @@ export function buildMapTown(scene, offset, renderer) {
   };
   // a baked walling material (brick, granite at the quay): uv 2.4 m to a repeat
   // brick kinds: one bake each, their own palette (a late-Victorian stock, sooty London stock and Suffolk yellow)
+  // every set gets pale lime pointing, lighter than its bricks, so the joints read at twenty metres (the critique
+  // of o6-1990-02 and 03: the brick was a tile; the pointing is what says masonry first)
   const BRICKS = {
-    soot: { palette: ['#5e544c', '#6a5f55', '#4f463f', '#75685c'], mortar: '#3e3934', seed: 2 },
-    red: { palette: ['#7c4030', '#8a4d3a', '#6b382c', '#94573f'], mortar: '#4f4840', seed: 5 },
-    yellow: { palette: ['#8a7650', '#7a6846', '#6d5d42', '#93805a'], mortar: '#57503f', seed: 9 },
+    soot: { palette: ['#655a50', '#74685b', '#544a42', '#82756a'], mortar: '#8f8678', seed: 2 },
+    red: { palette: ['#7c4030', '#93513c', '#66342a', '#a35f46'], mortar: '#938878', seed: 5 },
+    yellow: { palette: ['#8f7a52', '#7e6b47', '#6c5c41', '#9d895f'], mortar: '#998f7d', seed: 9 },
   };
   const brickMat = (kind) => {
     const b = bake('brick', BRICKS[kind]);

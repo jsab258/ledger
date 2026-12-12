@@ -1,3 +1,25 @@
+# L04a, slice 2: the critique acted on
+
+The critique of the first slice's frames named five surface faults inside this part, so slice 2 answered the
+material ones and left the lighting ones (no key light, no shadow, wet sheen) to the parts that own them.
+
+- Brick (critique 4, worst surface fault): every set now has pale lime pointing, lighter than its bricks, where the
+  mortar used to be as dark as the brick. The face variation row rose from 0.12 to 0.22, so one brick runs more
+  from its neighbour; the red and yellow palettes were spread wider. The soot and wash noise was broadened from
+  fine streaks (repeating 9 and 17 times a tile) to masses of 3 and 5 a tile, so a gable seen at a grazing angle
+  no longer shows what read as stretched diagonal streaks.
+- Flags: one flag to the next now varies in its own tone from its own hash, the arris is worn pale where boots
+  cross the joint (a mix toward 1.42 times the face colour, not a flat lift), the palette is a shade darker and
+  wider, and the joint a shade darker still.
+- Slate: each slate varies a little more, and the lap line at the top of every course is darkened, so the rows
+  separate on a roof seen from the street.
+- Asphalt: a darker matrix, lighter aggregate at a stronger mix and deeper staining, so the road reads as stone
+  in bitumen rather than one grey plane.
+- The occlusion folded into the albedo went from 0.7 to 0.85, so joints and recesses darken; the brick, flag and
+  slate Sobel strengths went up a little (2.2, 2.2, 2.0).
+- data/look.json rows updated in place with their source lines; the numbers set: face variation, AO share, three
+  normal strengths. Build clean and four frames retaken at C5's stands this slice.
+
 # L04a, slice 1: materials made in code
 
 ## What was made

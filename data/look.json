@@ -385,9 +385,9 @@
   },
   {
    "id": "look.bake_brick_face_variation",
-   "value": 0.12,
+   "value": 0.22,
    "unit": "share",
-   "src": "builder's first value (how far one brick's colour runs from its neighbour, as a share; kept low so no wall reads as camouflage)"
+   "src": "L04a slice 2 (the critique: brick read as a tile, not masonry; one brick now runs 22 per cent from its neighbour)"
   },
   {
    "id": "look.bake_brick_soot",
@@ -403,9 +403,9 @@
   },
   {
    "id": "look.bake_normal_brick",
-   "value": 1.8,
+   "value": 2.2,
    "unit": "",
-   "src": "builder's first value (the Sobel pass's strength for the brick, giving a mortar joint about 4 mm deep)"
+   "src": "L04a slice 2 (raised from 1.8 so the mortar relief reads under the flat light)"
   },
   {
    "id": "look.bake_flag_short_mm",
@@ -445,9 +445,9 @@
   },
   {
    "id": "look.bake_normal_flags",
-   "value": 1.8,
+   "value": 2.2,
    "unit": "",
-   "src": "builder's first value (the Sobel pass's strength for the paving flags)"
+   "src": "L04a slice 2 (raised from 1.8 so the joints and worn edges read)"
   },
   {
    "id": "look.bake_granite_tile_m",
@@ -556,9 +556,9 @@
   },
   {
    "id": "look.bake_normal_slate",
-   "value": 1.8,
+   "value": 2.0,
    "unit": "",
-   "src": "builder's first value (the Sobel pass's strength for slate, so each course's lap catches the light)"
+   "src": "L04a slice 2 (raised from 1.8 so the laps shadow)"
   },
   {
    "id": "look.bake_render_tile_m",
@@ -598,9 +598,9 @@
   },
   {
    "id": "look.bake_ao_share",
-   "value": 0.7,
+   "value": 0.85,
    "unit": "share",
-   "src": "builder's first value (how much of the baked occlusion is folded into the albedo, since the map town's materials are Lambert and take no AO map; the occlusion picture itself is also kept)"
+   "src": "L04a slice 2 (the critique: joints showed no depth; nine tenths of the baked occlusion now folds into the albedo)"
   },
   {
    "id": "look.bake_kerb_stone_mm",

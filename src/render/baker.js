@@ -128,8 +128,10 @@ Surf surfBrick(vec2 uv) {
   bc *= 1.0 + (id2 - 0.5) * uP.w;
   float mn = fbm(uv, vec2(90.0), 3, uSeed + 9.0);
   vec3 mc = uMortar * (0.8 + 0.4 * mn);
-  float soot = smoothstep(0.5, 0.8, fbm(vec2(uv.x * 9.0, uv.y * 1.1), vec2(9.0, 1.0), 4, uSeed + 21.0)) * uQ.x;
-  float wash = smoothstep(0.58, 0.86, fbm(vec2(uv.x * 17.0, uv.y * 1.5), vec2(17.0, 2.0), 3, uSeed + 33.0)) * uQ.y;
+  // soot and weather settle in broad masses across several bricks, never in fine streaks that read as a stretched
+  // picture on a gable seen at a grazing angle (the critique of o6-1990-02)
+  float soot = smoothstep(0.42, 0.72, fbm(vec2(uv.x * 3.0, uv.y * 1.4), vec2(3.0, 2.0), 4, uSeed + 21.0)) * uQ.x;
+  float wash = smoothstep(0.5, 0.8, fbm(vec2(uv.x * 5.0, uv.y * 1.8), vec2(5.0, 2.0), 3, uSeed + 33.0)) * uQ.y;
   float chip = step(0.88, id2) * invSS(0.004, 0.02, e) * face;
   s.alb = mix(mc, bc, face);
   s.alb = mix(s.alb, bc * 1.25, chip * 0.7);
@@ -167,6 +169,8 @@ Surf surfFlags(vec2 uv) {
   float id = h21(vec2(wc, wr) + 3.0, uSeed + 2.0);
   float id2 = h21(vec2(wc, wr) + 9.0, uSeed + 8.0);
   vec3 fc = id < 0.4 ? uPal0 : (id < 0.7 ? uPal1 : (id < 0.9 ? uPal2 : uPal3));
+  // one flag to the next varies in its own tone, so the pavement never resolves to one even grid
+  fc *= 0.9 + 0.2 * id2;
   fc *= 0.86 + 0.28 * fbm(uv, vec2(40.0), 4, uSeed + 13.0);
   // a damp patch spans several flags, so the pavement's grid is broken up by the weather, not only by the stones
   float damp = smoothstep(0.6, 0.84, fbm(uv, vec2(4.0), 3, uSeed + 41.0));
@@ -181,7 +185,8 @@ Surf surfFlags(vec2 uv) {
   s.alb = mix(jc, fc, face);
   s.alb *= 1.0 - 0.22 * invSS(0.0, 0.015, e) * face;
   s.alb *= 1.0 - crack * 0.45;
-  s.alb *= 1.0 + invSS(0.0, 0.025, e) * 0.1 * face;
+  // years of boots wear the arris pale and bright, which is the line that reads at distance
+  s.alb = mix(s.alb, s.alb * 1.42 + 0.035, face * invSS(0.0, 0.03, e) * 0.7);
   float crown = 1.0 - pow(2.0 * max(abs(fx - 0.5), abs(fy - 0.5)), 1.5);
   s.h = mix(0.2 + 0.1 * dn, 0.78 + 0.14 * crown + 0.1 * fbm(uv, vec2(70.0), 3, uSeed + 3.0), face);
   s.h -= crack * 0.16;
@@ -311,9 +316,9 @@ Surf surfAsphalt(vec2 uv) {
   float broad = fbm(uv, vec2(3.0), 3, uSeed + 7.0);
   vec3 base = uPal0 * (0.78 + 0.44 * mid) * (0.9 + 0.2 * broad);
   vec3 stone = mix(uPal1, uPal2, v1.z) * (0.9 + 0.2 * v2.z);
-  vec3 col = mix(base, stone, stones * 0.35 + fines * 0.15);
-  float stain = smoothstep(0.6, 0.86, fbm(uv, vec2(5.0), 4, uSeed + 11.0));
-  col *= 1.0 - stain * 0.16;
+  vec3 col = mix(base, stone, stones * 0.45 + fines * 0.15);
+  float stain = smoothstep(0.55, 0.84, fbm(uv, vec2(5.0), 4, uSeed + 11.0));
+  col *= 1.0 - stain * 0.25;
   float seamY = 0.36 + 0.06 * fbm(vec2(uv.x * 4.0, 1.0), vec2(4.0, 1.0), 2, uSeed + 2.0);
   float seam = invSS(0.006, 0.02, abs(uv.y - seamY));
   col *= 1.0 + seam * 0.05;
@@ -351,6 +356,8 @@ Surf surfSlate(vec2 uv) {
   vec3 sc = mix(uPal0, uPal1, id);
   sc = mix(sc, uPal2, step(0.9, id2) * 0.7);
   sc *= 0.9 + 0.2 * fbm(uv, vec2(90.0), 3, uSeed + 12.0);
+  // the course above laps over the top of this one: a dark line there separates the rows
+  sc *= 1.0 - 0.22 * smoothstep(0.86, 1.0, fy);
   float moss = smoothstep(0.62, 0.86, fbm(uv, vec2(26.0), 4, uSeed + 15.0)) * invSS(0.0, 0.35, fy);
   sc = mix(sc, uPal3, moss * 0.45);
   vec3 jc = uMortar * (0.5 + 0.3 * fbm(uv, vec2(80.0), 2, uSeed + 21.0));
@@ -500,8 +507,8 @@ const RECIPES = {
     p: () => new THREE.Vector4(N('look.bake_flag_short_mm') / 1000, N('look.bake_flag_long_mm') / 1000, N('look.bake_flag_joint_mm') / 1000, N('look.bake_flag_rows')),
     q: () => new THREE.Vector4(N('look.bake_flag_cracked'), N('look.bake_flag_patched'), 0, 0),
     strength: () => N('look.bake_normal_flags'),
-    mortar: '#4d4b45',
-    palette: ['#615f59', '#595853', '#6a6962', '#51504b'],
+    mortar: '#413f3a',
+    palette: ['#5c5a54', '#6d6b65', '#4e4d48', '#77756e'],
   },
   granite: {
     id: 2,
@@ -537,7 +544,7 @@ const RECIPES = {
     q: () => new THREE.Vector4(N('look.bake_asphalt_paint'), 0, 0, 0),
     strength: () => N('look.bake_normal_asphalt'),
     mortar: '#000000',
-    palette: ['#45474a', '#5d6062', '#393b3e', '#6c6e6d'],
+    palette: ['#353739', '#6b6d6e', '#2c2e31', '#7b7c79'],
   },
   slate: {
     id: 5,
@@ -546,7 +553,7 @@ const RECIPES = {
     q: () => new THREE.Vector4(0, 0, 0, 0),
     strength: () => N('look.bake_normal_slate'),
     mortar: '#1c1e21',
-    palette: ['#343841', '#2c3038', '#414650', '#4d5a46'],
+    palette: ['#3a3f49', '#2b3039', '#474d58', '#525d49'],
   },
   render: {
     id: 6,
