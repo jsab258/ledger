@@ -556,7 +556,8 @@ def begin(a):
         for k in range(int(job.get("judges", 2))):
             say("judge: %s judge %d brief %s/BRIEF.md frames %s/FRAMES view sets in the order %s write %s/lane/judge-%d.md" % (
                 job["id"], k + 1, jd, jd, ", ".join(order[k % 2]), d, k + 1))
-    if any(j.get("saltline_source") or j.get("saltline_wanted") for j in workers) and not os.path.exists(os.path.join(HOME, "saltline", "saltline.html")):
+    slp = os.path.join(HOME, "saltline", "saltline.html")
+    if any(j.get("saltline_source") or j.get("saltline_wanted") for j in workers) and not (os.path.exists(slp) and os.path.getsize(slp) > 500000):
         say("saltline: needed")
     if browser and not os.path.isdir(os.path.join(HOME, "ready-start")):
         say("ready-start: needed")
@@ -820,8 +821,10 @@ def end(a):
     left, lane_d = deepseek(q, spend, bd)
     stamp = t.strftime("%Y-%m-%d-%H%M")
     have = lambda p: "yes" if os.path.exists(p) else "NO"
+    sl = os.path.join(HOME, "saltline", "saltline.html")
+    sl_ok = os.path.exists(sl) and os.path.getsize(sl) > 500000  # the real page is about 1.4 MB; a summary is a few KB
     rows.append("ready-made start %s, Saltline's source %s" % (have(os.path.join(HOME, "ready-start", "art", "people.jpg")),
-                                                              have(os.path.join(HOME, "saltline", "saltline.html"))))
+                                                              ("yes (%d KB)" % (os.path.getsize(sl) // 1024)) if sl_ok else "NO"))
     say("row: %s-lane Lane row. Flash lane %s: %s. DeepSeek this firing US$%.2f; about US$%.2f of his credit left. "
         "Models: DeepSeek V4.1 Flash (workers), the session's own Claude model (runner, critiques, judges)." % (
             stamp, run["run"], "; ".join(rows) or "nothing ran", total, left))
