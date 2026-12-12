@@ -28,7 +28,7 @@ Files that matter
 
 Checks run and results
 - Build: clean, 8,130 KB, build b208b0a5a94d, no page error.
-- C5 O1, O2, O3, O5, O6 and O7 pass. O6's only miss is "judge owed: no verdicts record"; O5's only notes are the five dated photographs owed. O4 (no black frame) was still running at the hand-off; O8 (colour-blind cues) was not run this slice for the clock.
+- C5 O1, O2, O3, O5, O6 and O7 pass. O6's only miss is "judge owed: no verdicts record"; O5's only notes are the five dated photographs owed. O4 (no black frame) was still running when the runner's ten minute background limit stopped it, so it has no result this slice; O8 (colour-blind cues) was not run this slice for the clock.
 - A1: O1, O2 (tick budget), O4, O5, O6, O7, O8, O9, O10 and O11 pass. O3 (two whole game weeks, twice a seed) was still running when the runner's ten minute background limit stopped it, so it has no result on this merge; the merge adds no simulation code, and O3 passed on L04b's branch.
 
 Saltline, by module and function
