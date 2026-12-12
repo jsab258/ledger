@@ -346,6 +346,240 @@
    ],
    "unit": "",
    "src": "builder's first value (B-126: how steep a mortar joint's shoulder reads in the walling tile's normal map, and the strength of every tile's normal map in the map town, the road's, the flags' and the setts' among them)"
+  },
+  {
+   "id": "look.front_reveal_m",
+   "value": 0.1,
+   "unit": "m",
+   "src": "L04b builder's first value (SALTLINE-SCENE-NOTE 7.2: window reveals of about 0.1 m; the casing stands that far proud so the sash sits in a real reveal)"
+  },
+  {
+   "id": "look.front_casing_w_m",
+   "value": 0.075,
+   "unit": "m",
+   "src": "L04b builder's first value (the painted surround's face width round a window)"
+  },
+  {
+   "id": "look.front_casing_proud_m",
+   "value": 0.055,
+   "unit": "m",
+   "src": "L04b builder's first value (how far the surround stands off the wall, a hair under the reveal, so the reveal's cheek shows)"
+  },
+  {
+   "id": "look.front_bar_w_m",
+   "value": 0.024,
+   "unit": "m",
+   "src": "L04b builder's first value (the glazing bar's face, real geometry over the sash texture)"
+  },
+  {
+   "id": "look.front_bar_proud_m",
+   "value": 0.045,
+   "unit": "m",
+   "src": "L04b builder's first value (how far the glazing bars stand in front of the sash)"
+  },
+  {
+   "id": "look.front_boarded_share",
+   "value": 0.08,
+   "unit": "",
+   "src": "L04b builder's first value (the share of windows boarded, seed-picked; the brief's 'a few boarded')"
+  },
+  {
+   "id": "look.front_whitewash_share",
+   "value": 0.05,
+   "unit": "",
+   "src": "L04b builder's first value (the share of windows whitewashed, seed-picked; the brief's 'a few whitewashed')"
+  },
+  {
+   "id": "look.front_net_share",
+   "value": 0.35,
+   "unit": "",
+   "src": "L04b builder's first value (the share of windows with a net curtain behind the glass)"
+  },
+  {
+   "id": "look.front_blind_share",
+   "value": 0.3,
+   "unit": "",
+   "src": "L04b builder's first value (the share of windows with a roller blind part down)"
+  },
+  {
+   "id": "look.front_step_rise_m",
+   "value": 0.09,
+   "unit": "m",
+   "src": "L04b builder's first value (the doorstep's height above the pavement, a stone slab rather than a stair)"
+  },
+  {
+   "id": "look.front_step_deep_m",
+   "value": 0.42,
+   "unit": "m",
+   "src": "L04b builder's first value (the doorstep's projection)"
+  },
+  {
+   "id": "look.front_letterplate_z_m",
+   "value": 1.15,
+   "unit": "m",
+   "src": "L04b builder's first value (the letter plate's height above the threshold)"
+  },
+  {
+   "id": "look.front_handle_z_m",
+   "value": 1.02,
+   "unit": "m",
+   "src": "L04b builder's first value (the knob's height above the threshold)"
+  },
+  {
+   "id": "look.front_gutter_bracket_m",
+   "value": 0.75,
+   "unit": "m",
+   "src": "L04b builder's first value (gutter bracket spacing along the eaves)"
+  },
+  {
+   "id": "look.front_pipe_bracket_m",
+   "value": 1.2,
+   "unit": "m",
+   "src": "L04b builder's first value (downpipe bracket spacing, as the scene note 7.2 gives)"
+  },
+  {
+   "id": "look.front_soil_r_m",
+   "value": 0.055,
+   "unit": "m",
+   "src": "L04b builder's first value (the soil pipe's radius at the back)"
+  },
+  {
+   "id": "look.front_pot_r_m",
+   "value": 0.1,
+   "unit": "m",
+   "src": "L04b builder's first value (a chimney pot's radius)"
+  },
+  {
+   "id": "look.front_pot_h_m",
+   "value": 0.48,
+   "unit": "m",
+   "src": "L04b builder's first value (a chimney pot's height)"
+  },
+  {
+   "id": "look.front_ridge_pitch_m",
+   "value": 0.37,
+   "unit": "m",
+   "src": "L04b builder's first value (the pitch of a ridge tile along the ridge)"
+  },
+  {
+   "id": "look.front_aerial_share",
+   "value": 0.22,
+   "unit": "",
+   "src": "L04b builder's first value (the share of roofs with a television aerial, the brief's 'a few aerials')"
+  },
+  {
+   "id": "look.front_aerial_h_m",
+   "value": 2.2,
+   "unit": "m",
+   "src": "L04b builder's first value (the aerial's mast height above the stack)"
+  },
+  {
+   "id": "look.front_shutter_share",
+   "value": 0.35,
+   "unit": "",
+   "src": "L04b builder's first value (the share of shops with a roller shutter box over the glass)"
+  },
+  {
+   "id": "look.front_shutter_drop_m",
+   "value": 0.85,
+   "unit": "m",
+   "src": "L04b builder's first value (how far a part-lowered shutter hangs, the empty shop's)"
+  },
+  {
+   "id": "look.front_awning_share",
+   "value": 0.3,
+   "unit": "",
+   "src": "L04b builder's first value (the share of shops with a sun blind over the glass)"
+  },
+  {
+   "id": "look.front_awning_out_m",
+   "value": 0.95,
+   "unit": "m",
+   "src": "L04b builder's first value (how far a sun blind stands out from the wall)"
+  },
+  {
+   "id": "look.front_awning_drop_m",
+   "value": 0.5,
+   "unit": "m",
+   "src": "L04b builder's first value (how far a sun blind's outer edge falls)"
+  },
+  {
+   "id": "look.front_quoins_share",
+   "value": 0.45,
+   "unit": "",
+   "src": "L04b builder's first value (the share of fronts with stone quoins at their corners)"
+  },
+  {
+   "id": "look.front_tie_share",
+   "value": 0.5,
+   "unit": "",
+   "src": "L04b builder's first value (the share of fronts showing iron tie plates in the brick)"
+  },
+  {
+   "id": "look.front_poster_share",
+   "value": 0.6,
+   "unit": "",
+   "src": "L04b builder's first value (the share of fronts with a fly-poster beside the door)"
+  },
+  {
+   "id": "look.front_hanging_share",
+   "value": 0.55,
+   "unit": "",
+   "src": "L04b builder's first value (the share of shops with a hanging sign on a bracket)"
+  },
+  {
+   "id": "look.label_atlas_w_px",
+   "value": 2048,
+   "unit": "px",
+   "src": "L04b builder's first value (the label atlas's width, as SALTLINE-SCENE-NOTE 6 gives: 2,048 px wide)"
+  },
+  {
+   "id": "look.label_atlas_h_px",
+   "value": 4096,
+   "unit": "px",
+   "src": "L04b builder's first value (the label atlas's height, the note's up to 4,096 tall)"
+  },
+  {
+   "id": "look.label_bleed_px",
+   "value": 4,
+   "unit": "px",
+   "src": "L04b builder's first value (the atlas's bleed, as the note's 4 px)"
+  },
+  {
+   "id": "look.label_track",
+   "value": 0.06,
+   "unit": "",
+   "src": "L04b builder's first value (letter spacing as a share of the letter size, the note's 0.06)"
+  },
+  {
+   "id": "look.label_distress_fascia",
+   "value": 0.32,
+   "unit": "",
+   "src": "L04b builder's first value (the note's shop fascia distress 0.2 to 0.4, taken mid)"
+  },
+  {
+   "id": "look.label_distress_poster",
+   "value": 0.45,
+   "unit": "",
+   "src": "L04b builder's first value (the note's 0.35 to 0.45 for yard signs, at the top for paper on a wet wall)"
+  },
+  {
+   "id": "look.label_distress_notice",
+   "value": 0.28,
+   "unit": "",
+   "src": "L04b builder's first value (a card in a shop door, between the note's sign text 0.15 and yard sign 0.35)"
+  },
+  {
+   "id": "look.label_distress_number",
+   "value": 0.2,
+   "unit": "",
+   "src": "L04b builder's first value (an enamel door number, cleaned more often than a sign)"
+  },
+  {
+   "id": "look.label_distress_plate",
+   "value": 0.3,
+   "unit": "",
+   "src": "L04b builder's first value (a street name plate)"
   }
  ],
  "materials": [

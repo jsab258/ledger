@@ -7,6 +7,7 @@
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
+import { dressFront } from './fronts.js';
 import { grimeBake, grimed } from './grime.js';
 import { lookNum } from './look.js';
 import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
@@ -728,6 +729,8 @@ export function buildMapTown(scene, offset, renderer) {
       doorLeaf(g, q, (q.lvl == null ? levelOf(p, q.y, q.x) : q.lvl) + (q.kind === 'front' ? kerbOf(p.street) : 0) + 0.02, look, big ? 2.4 : doorW, big ? 2.4 : doorH);
     }
     if (inside) interior(g, p, Lv, { n, r, at, hw, hd, gh, wallT, pier, riser, head });
+    // L04b: the fronts' dressing, one call for the whole of it (src/render/fronts.js)
+    dressFront(g, { put, at, bx, bbox, block, fq, cyl, along, n, r, hw, hd, Lv, H, gh, uh, kind, st, p, ds, fu, w, wallT, sash, slots, perFloor, M, L, paint, plain, texMat, inside, uOf, back, levelOf, kerbOf, doorW, doorH, K, MAP, WL, brick, rise });
     return g;
   }
 
