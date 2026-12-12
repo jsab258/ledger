@@ -916,6 +916,49 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/e04c147b-d3e7-5139-90cb-e5d161859b13.jsonl"
    }
+  },
+  {
+   "run": "lane-20261212-0845",
+   "start": "2026-12-12T08:42:58+01:00",
+   "end": "2026-12-12T08:49:55+01:00",
+   "jobs": [
+    {
+     "id": "L04a",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "not run: no Saltline source"
+    },
+    {
+     "id": "L04b",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "not run: no Saltline source"
+    },
+    {
+     "id": "L04c",
+     "dollars": 0,
+     "minutes": 0,
+     "status": "not run: no Saltline source"
+    }
+   ],
+   "api": {
+    "calls": 1,
+    "dollars": 0.0001
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 24,
+     "cache_read": 672755,
+     "cache_write": 40391,
+     "output": 2751
+    },
+    "total": 715921,
+    "messages": 11,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/915766b4-ccca-58dd-95a3-6e2af1db0ca5.jsonl"
+   }
   }
  ],
  "warned": []
