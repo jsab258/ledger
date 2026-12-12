@@ -21,9 +21,10 @@ order, every check a verifier has run by hand since A1, and writes one verdict f
          "no verdicts record") is flagged and listed as judged, never failed;
   c3     the second route: the runner twice on each seed with --route pick, where it takes --route; where it takes
          none but its oracles apply the route themselves from LEDGER_ROUTE (C5's routedDoor; the folder's README
-         or runner header names it), the env form is used; a red is re-run alone with --only and --seed where the
-         runner takes them and reported "failed k of n"; the records must show the route applied; else n/a (steps
-         that prove no story or lab run two seeds instead, 4.5);
+         or runner header names it), the env form is used (LEDGER_ROUTE=pick, or the shell's own route name); a red
+         is re-run alone with --only and --seed where the runner takes them and reported "failed k of n"; a route
+         the harness refuses for the run is flagged, never failed; the records must show the route applied; else n/a
+         (steps that prove no story or lab run two seeds instead, 4.5);
   c4     the targeted regression: every green step before STEP (or --regress), its oracles once; a failure re-run once,
          then, if it still fails, run on stage-1-build's head built the same way: failing there too is flagged (a
          finding or the box's noise, the verifier's ruling, 4.5 "Findings"), passing there is this step's failure;
@@ -479,7 +480,7 @@ def c3(c):
     internal = internal_route(c.copy, c.step) and not takes_route
     if not takes_route and not internal:
         return check("n/a", "the runner takes no --route and its oracles apply none: no second route (4.5: such steps run two seeds instead, c2)")
-    extra = {"LEDGER_ROUTE": "pick"} if internal else None
+    extra = {"LEDGER_ROUTE": os.environ.get("LEDGER_ROUTE") or "pick"} if internal else None
     seeds = seeds_of(c.copy) if runner_takes(c.copy, c.step, "--seed") else [None]
     units, judged, invalid, shown, unshown = {}, [], [], False, False
     passing = 0

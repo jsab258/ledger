@@ -94,7 +94,7 @@ Not mended: the script does not compare its build id with the one the builder re
 
 J02 replayed the command on A4, A5, A6 attempt 1 and C5 (11 Dec 2026) and listed ten faults in
 lane/SCRIPT-FAULTS.md. Six blocked a Monday landing: 2, 3, 4, 5, 7 and 10. All six are mended, and 1
-and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 34 of 34 (about 13 s).
+and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 35 of 35 (about 13 s).
 
 - 2, a judge-owed oracle read as fail. `twice` reads the detail's misses: when every miss is a judge-owed
   phrasing ("judge owed", "no verdicts record", "no record at") the oracle is `flagged` and listed as
@@ -104,8 +104,10 @@ and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 34 o
   flagged, the same runner with a pass record is a pass.
 - 3, check 3 n/a where the oracle applies the route itself. A runner with no `--route` whose oracle folder
   names LEDGER_ROUTE or a "route: internal" line (C5's c5lib.mjs and README do) is run with LEDGER_ROUTE=pick
-  in the environment, and the route must show applied as for the other steps. Selftest: the route-folder
-  case is the C5 shape; a runner whose oracles apply it is no longer n/a.
+  in the environment, and the route must show applied as for the other steps. A route the harness refuses for one
+  run (C5's H, at the title's clock) is flagged "not valid for this run", never failed, as the amendment says.
+  Selftest: the route-folder case is the C5 shape; a runner whose oracles apply it is no longer n/a, and a
+  refused route is flagged, not failed.
 - 4, the route applied only in the top-level records. `route_evidence` reads each oracle's detail first,
   then a top-level `records` array (A4, A5 and A6 write one), never a name mentioned elsewhere. Selftest: a
   runner with bare per-seed passes but applied routes in `records` passes check 3.
