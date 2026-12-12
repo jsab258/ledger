@@ -43,8 +43,9 @@ try {
     await g.page.waitForTimeout(300);
     await shotAt('o6-1990-0' + (i + 1));
   }
-  // the close view of Mickey's front from the pavement, looking at the shop door and glass
-  const v = await g.page.evaluate(() => window.__ledgerReads.view({ eye: [126.4, 6.2, 1.7], look: [128.8, 10.5, 2.5], fovDeg: 50 }));
+  // Quay Street runs north to south here and Mickey's front faces west, so the close view stands in the road
+  // west of the front, looking east at the glass and the door
+  const v = await g.page.evaluate(() => window.__ledgerReads.view({ eye: [118.0, 7.8, 1.65], look: [125.15, 11.4, 2.35], fovDeg: 45 }));
   if (!v || v.ok !== true) throw new Error('close view refused: ' + JSON.stringify(v));
   await g.door.tick({ steps: 3 });
   await g.page.waitForTimeout(300);
