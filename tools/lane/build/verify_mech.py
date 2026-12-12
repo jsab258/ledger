@@ -245,7 +245,8 @@ def route_evidence(raw, got):
         if isinstance(obj, str):
             low = obj.lower()
             unshown = unshown or any(x in low for x in ('"routeapplied": false', '"applied": null', '"complete": false'))
-            shown = shown or any(x in low for x in ('"routeapplied": true', '"complete": true'))
+            # a bare complete in text does not say what it describes; only routeApplied true is shown here
+            shown = shown or '"routeapplied": true' in low
             continue
         s, u = _route_flags(obj)
         shown, unshown = shown or s, unshown or u

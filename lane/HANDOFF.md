@@ -1,27 +1,25 @@
 status: done
 
-V01 slice 1, 12 December 2026. The six blocking faults J02 found (2, 3, 4, 5, 7, 10) are mended in
-tools/lane/build/verify_mech.py, each with a selftest; faults 1 and 6 too; 8 and 9 stay as notes. The
-selftest passes whole: 35 of 35 (about 13 s). cover_check.py gained --repo (its selftest 11 of 11 still
-holds). The note (build/notes/VERIFY-MECH-NOTE.md) says what changed and why.
+V02 slice 1, 12 December 2026. R10's findings 1 to 4 and the three selftests it named are mended in
+tools/lane/build/verify_mech.py; 41 of 41 selftests hold (V01: 35). Check 3's route evidence now reads
+every oracle's detail and the top-level records, any explicit not-applied decides, complete true counts
+only where it describes the route, and every run on every seed must show it. The --only rerun id is the
+O-number. Every failing run's detail is read, so a machine miss beside a judged one fails. Check 1 matches
+the heartbeat's whole identities, names its commits by hash and file list, fails a builder's edit to
+STATE.json before a later heartbeat, and reports a heartbeat commit touching another path without a
+breach. The shell's LEDGER_ROUTE is kept out of check 2's plain runs.
 
-Replay, with copies under /home/claude/v01-* at the verifier's merge commit and the same build ids the
-real sessions recorded (A6 308ba44864b4, C5 24b1aa03c480, A4 61725b1385a0, A5 68db394671b9):
-- A6: c1 pass; c2 pass on both seeds; c3 pass (10 pass twice, route applied); c6 flagged on B-088 and
-  B-089 with the cover check reading the copy's plan (641 lines, 0 failures); c7 flagged, all 12 rows with
-  empty code homes, AX-07, AX-04 and 6.4 among them. 15.4 min for c1 to c3.
-- C5: c1 pass; c2 flagged "judged: C5-O6, C5-O8", never failed (18.9 min); c3 flagged, not n/a, with
-  LEDGER_ROUTE=P: 6 pass, route applied in the records, O3 and O4 pass on both seeds, O6 and O8 judged
-  (16.4 min).
-- A4 and A5: c1 pass, same builds as the real sessions.
+Runs: C5 check 3 with the default pick (copy ab196f267, base 70f936da0, build 24b1aa03c480) was flagged,
+not failed, in 11.5 min. Pick chose H for seed 1990, the harness refused it at minute 1053 because an hour
+would pass the 1085 window, so O3 and O4 were "not valid for this run"; O6 and O8 were judged. A5 check 3
+(copy 6e8783f66, base 88cb35548, build 68db394671b9) passed in 2.4 min: pick chose R and P, the route was
+applied on both seeds and both runs, all four oracles passed twice. For C5 the verifier should name route
+P, as V01 did.
 
-Next: nothing for this job. The six are mended and the replay agrees with the verifier where J02 found
-the script disagreed. Not replayed in this slice: A5's c2 and c3, and C5's c4 to c7; A5's c3 shape (route
-in top-level records) is covered by the selftest and by A6's c3, which writes records the same way.
+Next: nothing for this job. R12 may check the diff. R10's conditions are met; the C5 default pick is not a
+valid route for its S01 clock, which the script correctly flags rather than fails.
 
-Files that matter: tools/lane/build/verify_mech.py, tools/lane/build/cover_check.py,
-build/notes/VERIFY-MECH-NOTE.md, lane/REPORT.md. Commits on lane-V01: the mends, the route-invalid
-refinement, the shell LEDGER_ROUTE line, the replay report and this hand-off.
+Files that matter: tools/lane/build/verify_mech.py, build/notes/VERIFY-MECH-NOTE.md, lane/REPORT.md.
 
-Checks run: verify_mech.py --selftest 35 of 35; cover_check.py --selftest 11 of 11; commit_guard.sh
---selftest 8 of 8; the replay table in lane/REPORT.md.
+Checks run: verify_mech.py --selftest 41 of 41 (about 21 s); cover_check.py --selftest 11 of 11;
+commit_guard.sh --selftest 8 of 8; the two runs above, both building the real sessions' build ids.
