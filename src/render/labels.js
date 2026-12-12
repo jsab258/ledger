@@ -424,9 +424,9 @@ const PALETTES = [
 // One label of each kind, keyed so that the same request is drawn once and shared. Every function returns the
 // atlas rectangle (or null when the atlas is full), ready for a quad's uv.
 // a painted shop fascia board, drawn at the board's own shape: `wm` by `hm`, its paint and letter paint handed in
-// by the shop so the board and the joinery match. 180 px a metre keeps the lettering crisp at the close-up stands
-// while leaving the one atlas room for every shop in the town.
-const PPM = 180;
+// by the shop so the board and the joinery match. The atlas density is data's (look.label_fascia_ppm, 180 a metre
+// by the builder's first value), crisp at the close-up stands while leaving the one atlas room for every shop.
+const PPM = lookNum('look.label_fascia_ppm');
 export function labelFascia(text, sub, seed, o = {}) {
   const bg = o.bg || '#1d2a5c', fg = o.fg || '#f3e9c6', kind = o.kind || 'cab';
   const wm = Math.max(1, o.wm || 4), hm = Math.max(0.2, o.hm || 0.62);
