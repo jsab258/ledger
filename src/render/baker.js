@@ -124,7 +124,7 @@ Surf surfBrick(vec2 uv) {
   vec3 bc = id < 0.45 ? uPal0 : (id < 0.8 ? uPal1 : uPal2);
   bc = mix(bc, uPal3, step(0.94, id2) * 0.6);
   float grain = fbm(uv, vec2(64.0), 4, uSeed + 5.0);
-  bc *= 0.9 + 0.2 * grain;
+  bc *= 0.93 + 0.14 * grain;
   bc *= 1.0 + (id2 - 0.5) * uP.w;
   float mn = fbm(uv, vec2(90.0), 3, uSeed + 9.0);
   vec3 mc = uMortar * (0.8 + 0.4 * mn);

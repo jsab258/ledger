@@ -391,9 +391,9 @@ export function buildMapTown(scene, offset, renderer) {
   // every set gets pale lime pointing, lighter than its bricks, so the joints read at twenty metres (the critique
   // of o6-1990-02 and 03: the brick was a tile; the pointing is what says masonry first)
   const BRICKS = {
-    soot: { palette: ['#655a50', '#74685b', '#544a42', '#82756a'], mortar: '#8f8678', seed: 2 },
-    red: { palette: ['#7c4030', '#93513c', '#66342a', '#a35f46'], mortar: '#938878', seed: 5 },
-    yellow: { palette: ['#8f7a52', '#7e6b47', '#6c5c41', '#9d895f'], mortar: '#998f7d', seed: 9 },
+    soot: { palette: ['#655a50', '#74685b', '#544a42', '#82756a'], mortar: '#9c9384', seed: 2 },
+    red: { palette: ['#7c4030', '#93513c', '#66342a', '#a35f46'], mortar: '#a49a88', seed: 5 },
+    yellow: { palette: ['#8f7a52', '#7e6b47', '#6c5c41', '#9d895f'], mortar: '#a49b88', seed: 9 },
   };
   const brickMat = (kind) => {
     const b = bake('brick', BRICKS[kind]);
@@ -401,6 +401,17 @@ export function buildMapTown(scene, offset, renderer) {
     rep(b, 2.4, 2.4);
     const m = baked(b);
     // a gable or a ruin's carcass shows the wall's back as well, from one square-root decoded material
+    m.userData.gable = baked(b, 'default', { side: THREE.DoubleSide });
+    return m;
+  };
+  // L04n, fault 4: L04a's lime render and pebbledash bakes, until now called by no front, give part of the terrace
+  // a trowelled or dashed wall (the mix of brick and render a 1990 British street has anyway). A repeat is a wall's
+  // own 2.4 m, and the gable takes the same back-side material as the brick's.
+  const wallBaked = (name, seed) => {
+    const b = bake(name, { seed });
+    if (!b) return null;
+    rep(b, 2.4, 2.4);
+    const m = baked(b);
     m.userData.gable = baked(b, 'default', { side: THREE.DoubleSide });
     return m;
   };
@@ -493,6 +504,8 @@ export function buildMapTown(scene, offset, renderer) {
   })();
   const M = {
     brick: { soot: brickMat('soot'), red: brickMat('red'), yellow: brickMat('yellow') },
+    render: wallBaked('render', 13),
+    pebbledash: wallBaked('pebbledash', 14),
     stone: stoneBaked || relief(brickTex('stone', COURSE_MM, RELIEF[0])),
     slate: slateBaked || L({ map: slateTex(), side: THREE.DoubleSide }),
     asphalt: bakedGround('asphalt', 'asphalt', { seed: 6 }) || ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
@@ -882,6 +895,10 @@ export function buildMapTown(scene, offset, renderer) {
       return bbox(along ? dep : qw, along ? qw : dep, qh, x, y, Lv + z - qh / 2);
     };
     const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
+    // L04n, fault 4: some of the terrace took a later coat of render, as whole streets did by 1990: a deterministic
+    // pick from the building's own name, never a random scatter, and the brick still carries the stacks
+    const wallRoll = pickBy(['brick', 'brick', 'brick', 'brick', 'render', 'pebbledash'], (p.street || '') + p.id, 'wall');
+    const wall = wallRoll === 'render' && M.render ? M.render : wallRoll === 'pebbledash' && M.pebbledash ? M.pebbledash : brick;
     const inside = interiors.has(p.id);
     const stone = [], sashes = [], trims = [];
     // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
@@ -897,7 +914,7 @@ export function buildMapTown(scene, offset, renderer) {
       shell.push(wallPiece(w, wallT, gh, 0, -hd + wallT / 2, 0), wallPiece(wallT, d, gh, -hw + wallT / 2, 0, 0), wallPiece(wallT, d, gh, hw - wallT / 2, 0, 0));
       shell.push(wallPiece(pier, wallT, gh, -hw + pier / 2, hd - wallT / 2, 0), wallPiece(pier, wallT, gh, hw - pier / 2, hd - wallT / 2, 0), wallPiece(w, wallT, gh - head, 0, hd - wallT / 2, head));
     }
-    put(g, shell, brick, 'carcass');
+    put(g, shell, wall, 'carcass');
     // the roof: slate, ridge along the street, a stack on the party wall
     const rise = hd * Math.tan((K('roof.pitch_deg') * Math.PI) / 180), o = 0.25, top = Lv + H;
     const P3 = (u, v, z) => [...at(u, v), z];
@@ -907,7 +924,7 @@ export function buildMapTown(scene, offset, renderer) {
     // the gable's uv in world metres, as a wall's: courses level and bricks at the wall's own size (L04a: the baked
     // brick shows any other mapping at once; the old stand-in picture hid it)
     const gv = (p3) => [p3[1] / WALL_TILE_M, p3[2] / WALL_TILE_M];
-    put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [gv(rp[0]), gv(rp[3]), gv(rp[4]), gv(rp[1]), gv(rp[5]), gv(rp[2])], [0, 2, 1, 3, 5, 4])], brick.userData.gable || L({ map: brick.map, side: THREE.DoubleSide }), 'gables');
+    put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [gv(rp[0]), gv(rp[3]), gv(rp[4]), gv(rp[1]), gv(rp[5]), gv(rp[2])], [0, 2, 1, 3, 5, 4])], wall.userData.gable || L({ map: wall.map, side: THREE.DoubleSide }), 'gables');
     if (kind !== 'plain' || st > 1) {
       put(g, [(() => {
         const [x, y] = at(hw - 0.4, 0);

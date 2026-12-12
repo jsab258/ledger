@@ -164,11 +164,18 @@ export function initRenderer(cv) {
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
         // L04m: broken layered cloud, not a blank gradient. Three stretched octaves of the shared noise, lit from
         // above: dark bellies, pale seams. On a grey day it is heavy and even; in a bright spell it tears open.
-        vec2 cuv = d.xz / (h + 0.22) * 0.16;
-        float n = texture2D(tNoise, cuv).r * 0.55 + texture2D(tNoise, cuv * 2.7 + 0.13).g * 0.28 + texture2D(tNoise, cuv * 6.1 + 0.41).b * 0.17;
-        float cov = smoothstep(0.35, 0.62, n) * smoothstep(0.0, 0.10, h);
-        vec3 cloud = c * mix(0.42, 1.16, smoothstep(0.28, 0.78, n));
-        c = mix(c, cloud, cov * (0.72 + 0.22 * uBright));
+        // L04n, fault 3: bigger, slower cloud masses with darker bellies and pale torn seams, so the grey day reads
+        // as layered stratus rather than one even gradient (the critique of every grey frame)
+        vec2 cuv = d.xz / (h + 0.22) * 0.085;
+        float n = texture2D(tNoise, cuv).r * 0.50 + texture2D(tNoise, cuv * 2.3 + 0.13).g * 0.31 + texture2D(tNoise, cuv * 5.3 + 0.41).b * 0.19;
+        float cov = smoothstep(0.34, 0.60, n) * smoothstep(0.0, 0.09, h);
+        vec3 cloud = c * mix(0.26, 1.24, smoothstep(0.24, 0.82, n));
+        // the cloud's own underside: a second, finer octave darkens the bellies and leaves the tops paler
+        float belly = texture2D(tNoise, cuv * 4.1 + 0.71).b - 0.5;
+        cloud *= 1.0 + belly * 0.22 * cov;
+        c = mix(c, cloud, cov * (0.84 + 0.12 * uBright));
+        // a band of thicker haze low over the water, paler than the cloud, so the horizon steps back in layers
+        c = mix(c, mix(cHor, vec3(0.72, 0.73, 0.71), 0.35), smoothstep(0.16, 0.0, h) * (0.35 + 0.25 * uBright));
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.8;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.85;
@@ -176,9 +183,9 @@ export function initRenderer(cv) {
         c += vec3(1.0, 0.90, 0.74) * uBright * pow(1.0 - h, 3.0) * (0.34 * (0.4 + 0.6 * (1.0 - cov)));
         float sd = max(dot(d, normalize(uSunDir)), 0.0);
         c += vec3(1.0, 0.83, 0.58) * uBright * (pow(sd, 16.0) * 0.50 + pow(sd, 300.0) * 1.55) * (1.0 - cov * 0.55);
-        // L04n, fault 3: on the grey day a paler patch still marks where the sun sits behind the deck, so the sky
-        // has a light side and a dark side rather than one even wash
-        c += vec3(0.55, 0.56, 0.55) * (1.0 - uBright) * (pow(sd, 6.0) * 0.10 + pow(sd, 40.0) * 0.08) * (1.0 - 0.55 * cov);
+        // L04n, fault 3: a paler patch still marks where the sun sits behind the deck on the grey day, now wider
+        // and stronger, so the sky has a light side and a dark side rather than one even wash
+        c += vec3(0.55, 0.56, 0.55) * (1.0 - uBright) * (pow(sd, 4.0) * 0.16 + pow(sd, 26.0) * 0.13) * (1.0 - 0.45 * cov);
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
@@ -308,8 +315,13 @@ function mkRain(n) {
     },
     vertexShader: `attribute float aEnd; uniform vec3 uOld; uniform vec3 uCam; uniform float uTime; uniform float uAmt; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; varying float vA; varying float vL;
       void main(){ vec3 p = position; float sp = 17.0 + fract(p.x * 7.13) * 7.0; p.y = mod(p.y - uTime * sp, 20.0); p.xz = mod(p.xz - uCam.xz + 22.0, 44.0) - 22.0 + uCam.xz; p.y += uCam.y - 7.0;
-        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.35 + 0.5 * uAmt); vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
-        vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
+        // L04n, fault 3: near drops long and bright, far ones short and faint, each streak its own length, so the
+        // rain has depth instead of one even field of dashes
+        float own = 0.55 + fract(p.x * 13.1 + p.z * 7.7) * 0.9;
+        p += vec3(0.05, 1.0, 0.02) * aEnd * (0.35 + 0.5 * uAmt) * own;
+        float depth = length(p - uCam);
+        vL = texture2D(uLampMap, (p.xz - uLampOrg) * uLampInv).r * uLampOn.x * (1.0 - smoothstep(3.0, 9.0, p.y));
+        vA = (1.0 - aEnd * 0.6) * step(fract(position.z * 3.7), uAmt * 1.05) * mix(1.25, 0.30, smoothstep(4.0, 38.0, depth)); gl_Position = projectionMatrix * viewMatrix * vec4(p + uOld, 1.0); }`,
     fragmentShader:
       'uniform vec3 uSodium; uniform float uDay; varying float vA; varying float vL; void main(){ vec3 c = vec3(0.55,0.6,0.66) * (0.05 + 0.2 * uDay) + uSodium * vL * 0.9; gl_FragColor = vec4(c * vA, 1.0); }',
   });
