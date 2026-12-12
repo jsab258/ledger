@@ -396,6 +396,19 @@ function hanging(x, w, h, rnd, o) {
   if (o.sub) line(x, o.sub, 'plain', w / 2, h * 0.74, h * 0.1, w * 0.78, shade(o.fg, 0.9));
   streaks(x, w, h, rnd, 2);
 }
+// a painted wall advert, the ghost sign of a business long gone: bare lettering on the brick, no ground, so the
+// distress eats it back to the wall texture
+function ghost(x, w, h, rnd, o) {
+  x.clearRect(0, 0, w, h);
+  x.textAlign = 'left';
+  x.textBaseline = 'middle';
+  const size = h * 0.3;
+  let y = h * (o.lines.length > 1 ? 0.3 : 0.52);
+  for (const ln of o.lines) {
+    line(x, ln, 'serif', w / 2, y, size, w * 0.92, o.fg || 'rgba(232,224,200,0.88)');
+    y += h * 0.36;
+  }
+}
 function shade(hex, f) {
   const n = parseInt(hex.slice(1), 16);
   const r = Math.min(255, Math.round(((n >> 16) & 255) * f)),
@@ -455,6 +468,17 @@ export function labelPoster(kind, seed) {
     (x, w, h, rnd) => poster(x, w, h, rnd, d),
     D_POSTER,
     kind,
+  );
+}
+// a faded painted wall advert for an invented haulier, drawn bare so the wall shows through the wear
+export function labelGhost(lines, seed) {
+  return labelAtlas().add(
+    'ghost|' + lines.join('|'),
+    896,
+    256,
+    (x, w, h, rnd) => ghost(x, w, h, rnd, { lines }),
+    0.5,
+    seed,
   );
 }
 export function labelNotice(lines, style, seed) {

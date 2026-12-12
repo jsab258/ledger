@@ -20,7 +20,7 @@
 import { THREE, canvas, tex } from './core.js';
 import { lookNum } from './look.js';
 import {
-  labelAtlas, labelFascia, labelGlass, labelNumber, labelPoster, labelNotice, labelHanging, preparePlateLabels,
+  labelAtlas, labelFascia, labelGlass, labelNumber, labelPoster, labelNotice, labelHanging, labelGhost, preparePlateLabels,
 } from './labels.js';
 
 const N = (k) => lookNum('look.front_' + k);
@@ -645,13 +645,22 @@ export function dressFront(g, c) {
     G.label.push(labelQuad(rect, 0.42, 0.56, chosen, zc, 0.012, 1));
   }
 
-  // ---------- a fly-poster on an exposed end wall, where the street turns the corner ----------
+  // ---------- a fly-poster on an exposed end wall, and the ghost sign of a business long gone above it ----------
   if (kind !== 'plain' && (p.id === 'qs_mickeys' || hash(seed, 'sideposter') < 0.55)) {
     for (const s of [-1, 1]) {
       if (!endExposed(s * hw)) continue;
       const rect = labelPoster(pickBy(POSTERS, seed, 'sideposter'), seed + 's');
       const v = clamp(hd - 1.5, -hd + 0.5, hd - 0.5);
       const qd = sideQuad(rect, 0.48, 0.64, s * (hw + 0.012), v, 1.9, s);
+      if (qd) G.label.push(qd);
+      break;
+    }
+  }
+  if (kind !== 'plain' && H > 4.2 && (p.id === 'qs_mickeys' || hash(seed, 'ghost') < 0.35)) {
+    for (const s of [-1, 1]) {
+      if (!endExposed(s * hw)) continue;
+      const rect = labelGhost(['MERIDIAN', 'COACHES'], seed + 'g');
+      const qd = sideQuad(rect, 4.2, 1.15, s * (hw + 0.012), 0.4, Math.min(H - 1.3, 3.5), s);
       if (qd) G.label.push(qd);
       break;
     }
