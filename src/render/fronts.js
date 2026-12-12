@@ -359,8 +359,10 @@ export function dressFront(g, c) {
       G.iron.push(bx(dw * 0.74, 0.014, 0.24, u + dw * 0.05, face * (hd + 0.062), dz + 0.07));
       G.iron.push(bx(0.22, 0.05, 0.06, u - dw * 0.26, face * (hd + 0.075), dz + doorH - 0.14));
       for (const hz of [0.42, 1.02, doorH - 0.42]) G.brass.push(bx(0.022, 0.012, 0.12, u - dw / 2 + 0.035, face * (hd + 0.062), dz + hz));
-      if (!inside && shopHead > doorH) {
-        for (const s of [-1, 0, 1]) G.white.push(bx(0.02, 0.012, shopHead - doorH, u + s * dw * 0.22, face * (hd + 0.045), dz + doorH));
+      if (shopHead > doorH) {
+        // the fanlight's bars stand in the fanlight's own plane (inside, the glass is at the inner face of the wall)
+        const fp = inside ? -wallT / 2 + 0.02 : 0.045;
+        for (const s of [-1, 0, 1]) G.white.push(bx(0.02, 0.012, shopHead - doorH, u + s * dw * 0.22, face * (hd + fp), dz + doorH));
       }
       const card = q.kind === 'front' ? (p.id === 'qs_mickeys' ? labelNotice(['CABS', 'WAITING ROOM'], 'cabs', seed) : labelNotice(['CLOSED', 'BACK AT TWO'], 'closed', seed)) : null;
       if (card) G.label.push(labelQuad(card, 0.26, 0.13, u, dz + 1.58, 0.058, face));
