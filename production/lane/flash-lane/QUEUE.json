@@ -24,6 +24,76 @@
  },
  "jobs": [
   {
+   "id": "R10",
+   "title": "A Claude check of Flash's mends to the checking tool (API credit)",
+   "kind": "review",
+   "brief": "jobs/REVIEW-V01.md",
+   "after": [
+    "V01"
+   ],
+   "max_slices": 2,
+   "context": [
+    "origin/flash-lane/V01:lane/REPORT.md",
+    "origin/flash-lane/J02:lane/SCRIPT-FAULTS.md",
+    "diff:origin/pc2/verify-mech..origin/flash-lane/V01:tools/lane/build/verify_mech.py,tools/lane/build/cover_check.py,build/notes/VERIFY-MECH-NOTE.md"
+   ]
+  },
+  {
+   "id": "J13",
+   "title": "The next six steps' plans mended before they are built (C6 to B4)",
+   "brief": "jobs/J13-plans-mend.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J08a"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test"
+   ],
+   "max_slices": 2
+  },
+  {
+   "id": "R11",
+   "title": "A Claude check of the proposed plan mends (API credit)",
+   "kind": "review",
+   "brief": "jobs/REVIEW-J13.md",
+   "after": [
+    "J13"
+   ],
+   "max_slices": 2,
+   "context": [
+    "origin/flash-lane/J13:lane/FIXES.md",
+    "origin/flash-lane/J08a:lane/PRECHECK.md"
+   ]
+  },
+  {
+   "id": "J14",
+   "title": "The four small screen faults mended with a test each",
+   "brief": "jobs/J14-screen-faults.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J10"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
    "id": "L04a",
    "title": "The street dressed the Saltline way, part 1: materials made in code",
    "brief": "jobs/L04a-materials.md",

@@ -429,7 +429,7 @@ def prepare_review(repo, job, states, d, rng):
     rd = os.path.join(HOME, "review-" + job["id"])
     shutil.rmtree(rd, ignore_errors=True)
     os.makedirs(rd)
-    smp = job["sample"]
+    smp = job.get("sample") or {"files": []}  # a check of one job's work needs no sample (12 Dec: R10, R11)
     out_rows, header = [], None
     for f in smp["files"]:
         raw = show(repo, "refs/remotes/origin/" + PREFIX + f["job"], f["path"]) or ""
@@ -440,15 +440,31 @@ def prepare_review(repo, job, states, d, rng):
         header = header or h
         for r in rng.sample(body, min(int(smp.get("per_file", 10)), len(body))):
             out_rows.append([f["job"]] + r)
-    with open(os.path.join(rd, "SAMPLE.csv"), "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["job"] + (header or []))
-        w.writerows(out_rows)
+    if smp["files"]:
+        with open(os.path.join(rd, "SAMPLE.csv"), "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["job"] + (header or []))
+            w.writerows(out_rows)
     for ctx in job.get("context", []):
+        if ctx.startswith("diff:"):  # diff:<from ref>..<to ref>:<path>[,<path>...] -> DIFF-<n>.md
+            rng_, paths = ctx[5:].rsplit(":", 1)
+            a, b = rng_.split("..")
+            for r in (a, b):
+                if r.startswith("origin/"):
+                    fetch(repo, r[len("origin/"):])
+            body = subprocess.run(["git", "diff", "refs/remotes/" + a + "..refs/remotes/" + b, "--"] + paths.split(","),
+                                  cwd=repo, capture_output=True, text=True).stdout
+            n = len(glob.glob(os.path.join(rd, "DIFF-*.md"))) + 1
+            open(os.path.join(rd, "DIFF-%d.md" % n), "w", encoding="utf-8").write(
+                "The changes from %s to %s in %s:\n\n```diff\n%s```\n" % (a, b, paths, body))
+            continue
         ref, path = ctx.split(":", 1)
         body = show(repo, ref, path)
         if body:
-            open(os.path.join(rd, os.path.basename(path)), "w", encoding="utf-8").write(body)
+            name = os.path.basename(path)
+            if os.path.exists(os.path.join(rd, name)):
+                name = ref.replace("/", "-") + "-" + name
+            open(os.path.join(rd, name if name.endswith(".md") else name + ".md"), "w", encoding="utf-8").write(body)
     shutil.copy(os.path.join(HERE, job["brief"]), os.path.join(rd, "BRIEF.md"))
     return rd, len(out_rows)
 
@@ -766,14 +782,20 @@ def end(a):
         st["slices"] += 1
         if jg.get("kind") == "review":
             p = os.path.join(d, "lane", "REVIEW.md")
-            m = re.search(r"AGREEMENT:\s*(\d+)\s+of\s+(\d+)", open(p, encoding="utf-8").read()) if os.path.exists(p) else None
+            txt = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+            m = re.search(r"AGREEMENT:\s*(\d+)\s+of\s+(\d+)", txt)
+            v = re.search(r"VERDICT:\s*(PASS|PARTLY|FAIL)\b(.*)", txt)
             if m:
                 st["result"] = {"agree": int(m.group(1)), "of": int(m.group(2))}
                 st["status"] = "done"
                 rows.append("%s reviewed: the reviewer agreed with %s of %s sampled answers" % (jid, m.group(1), m.group(2)))
+            elif v:
+                st["result"] = {"verdict": v.group(1), "line": v.group(2).strip()[:200]}
+                st["status"] = "done"
+                rows.append("%s checked by Claude: %s %s" % (jid, v.group(1), v.group(2).strip()[:160]))
             else:
                 st["status"] = "continue" if st["slices"] < int(job.get("max_slices", 2)) else "set aside"
-                rows.append("%s: no review with an AGREEMENT line" % jid)
+                rows.append("%s: no review with an AGREEMENT or VERDICT line" % jid)
             st["runs"].append({"run": run["run"], "slice": st["slices"], "status": st["status"]})
             write_state(d, st)
             guard_and_commit(d, "Flash lane %s: %s review (%s)" % (run["run"], jid, st["status"]))

@@ -139,11 +139,12 @@ def do_review(m):
     for f in sorted(glob.glob(os.path.join(rd, "*.md"))):
         if os.path.basename(f) != "BRIEF.md":
             parts.append("=== %s ===\n%s" % (os.path.basename(f), open(f, encoding="utf-8").read()))
-    parts.append("=== SAMPLE.csv ===\n" + open(os.path.join(rd, "SAMPLE.csv"), encoding="utf-8").read())
+    if os.path.exists(os.path.join(rd, "SAMPLE.csv")):
+        parts.append("=== SAMPLE.csv ===\n" + open(os.path.join(rd, "SAMPLE.csv"), encoding="utf-8").read())
     parts.append("Your reply is saved as the report as it stands, so reply with the report itself.")
     text = call([{"type": "text", "text": "\n\n".join(parts)}], 16000)
-    if not re.search(r"AGREEMENT:\s*\d+\s+of\s+\d+", text):
-        raise RuntimeError("no AGREEMENT line in the review")
+    if not re.search(r"AGREEMENT:\s*\d+\s+of\s+\d+|VERDICT:\s*(PASS|PARTLY|FAIL)\b", text):
+        raise RuntimeError("no AGREEMENT or VERDICT line in the review")
     open(out, "w", encoding="utf-8").write(text.strip() + "\n\n(Reviewed by %s through the Claude API.)\n" % MODEL)
 
 

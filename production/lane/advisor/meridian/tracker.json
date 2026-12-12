@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:13+01:00",
+ "updated": "2026-12-12T18:25+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -207,6 +207,10 @@
     [
      "me",
      "Review of the two Flash days and the plan: Flash on work a test can judge; Monday's Fable look test"
+    ],
+    [
+     "you",
+     "Weekend work on DeepSeek and the API credit only, under the 92% line: a Claude check of the checking tool's mends, the next six steps' plans mended (C6 to B4) and checked, the four small screen faults mended"
     ]
    ]
   },
@@ -216,6 +220,10 @@
     [
      "me",
      "By Sunday evening: the Fable look test brief, Monday's lane plan, and the new street step written for either winner"
+    ],
+    [
+     "me",
+     "Sunday evening: a safe way to pay whole Claude work sessions from the API credit (US$200 a month) instead of your week"
     ]
    ]
   },
