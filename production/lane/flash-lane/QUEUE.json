@@ -46,7 +46,7 @@
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
    "max_slices": 2,
-   "saltline_source": true
+   "saltline_source": false
   },
   {
    "id": "L04b",
@@ -71,7 +71,7 @@
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
    "max_slices": 2,
-   "saltline_source": true
+   "saltline_source": false
   },
   {
    "id": "L04c",
@@ -96,7 +96,7 @@
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
    "max_slices": 2,
-   "saltline_source": true
+   "saltline_source": false
   },
   {
    "id": "L04m",
@@ -121,7 +121,7 @@
     "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
    ],
    "max_slices": 3,
-   "saltline_source": true,
+   "saltline_source": false,
    "after": [
     "L04a",
     "L04b",
