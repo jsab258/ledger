@@ -119,7 +119,7 @@ for about ten minutes, which may lengthen the minutes but does not change what e
 | A4 | c1 | 2 (flagged) | start and build pass (build 61725b1385a0); c1 pass | 0.0 / under 1 |
 | A5 | c1 | 2 (flagged) | start and build pass (build 68db394671b9); c1 pass | 0.0 / under 1 |
 | C5 | c1, c2 | 2 (flagged) | c1 pass; c2 flagged, never failed: "judged: C5-O6 the grey-day view passes the rubric, C5-O8 cues under three colour-blind simulations (the record says a person's verdict is owed, not the game's fail)". The first run's own file shows O1 to O5 and O7 pass, O6 and O8 `pass: false` with "judge owed"; the real failure J02 found is now the verifier's red, not the step's | 18.9 / 18.9 |
-| C5 | c1, c3 (LEDGER_ROUTE=P) | PENDING | PENDING | PENDING |
+| C5 | c1, c3 (LEDGER_ROUTE=P) | 2 (flagged) | c1 pass; c3 flagged, never n/a: "route pick: 6 pass, route applied in the records; judged: C5-O6, C5-O8". O3 and O4 pass on both seeds under route P and the record shows it applied complete (the first replay of the internal hook; the verifier exported LEDGER_ROUTE=P, which the script passes through). O1, O2, O5 and O7 also pass; O6 and O8 are the judged halves, listed, never failed | 16.4 / 16.4 |
 
 ### Beside J02's table
 
@@ -132,4 +132,18 @@ for about ten minutes, which may lengthen the minutes but does not change what e
 
 ## Five lines on landing on Monday
 
-1. PENDING
+1. Yes. The six blocking faults are mended, each with a selftest, and the replay no longer shows the script
+   failing a green step for its own reasons: A6's cover check reads the copy's plan (641 lines, 0
+   failures) and its check 7 names all 12 rows with empty code homes; C5's O6 and O8 are flagged as
+   judged, never failed, and C5's internal route is no longer n/a (route P applied, O3 and O4 pass).
+2. A6's checks 1 to 3 pass on both seeds and the route passes twice per seed; the real flaky route
+   failure did not reproduce in this replay (nor in J02's), but the route now runs twice per seed and a red
+   is re-run alone as "failed k of n", planted one-in-three in the selftest.
+3. The cost is C5: check 2 took 18.9 minutes and check 3 16.4 on this shared box, inside the 30-minute
+   per-runner timeout but long; a real check wants a quiet machine or a longer --minutes, as J02 said.
+4. The known shortfalls stay and are not blocking: reading-only details still flag (fault 8), and the
+   monitor half can still cost a flag where run_base.mjs cannot speak to the build (fault 9); neither turns
+   a pass into a fail.
+5. Land it Monday as the week's only change, tag the session lines "verify_mech", and count the saving on
+   the next two step checks against the baseline in the note; fix 8 only if the trial shows the flags
+   outweigh the time saved.
