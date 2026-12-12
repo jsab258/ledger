@@ -27,7 +27,7 @@ Written 9 December 2026 by the second account (ACCT2-WEEK-1, job S1), on branch 
 | build | node build.mjs --out SCRATCH/dist from the copy, the build id kept (steps whose runner takes DIST) | fail stops the checks that run code |
 | 1 guards | readonly_guard.py from the trusted copy over merge-base..branch (finding 4); commit_guard.sh over the same range; HANDOFF.json faults; the red commit and last checkpoint still ancestors of the branch (no force-push) | a breach fails and stops every check that runs the copy's code |
 | 2 oracles twice | each seed twice with --seed where the runner takes it, else the whole runner twice; pass lists and details compared; a verdict that differs is run --reruns more times and reported "k of n" | red twice fails; a flip, a crash or a differing detail is flagged |
-| 3 second route | the runner once with --route pick (harness/perturb.mjs picks by seed); a failure is run once more | n/a for runners with no --route |
+| 3 second route | the runner twice on each seed with --route pick where it takes --route (or with LEDGER_ROUTE=pick where its oracles apply the route themselves); a red re-run alone, "failed k of n"; the records must show it applied | n/a for runners with no route hook |
 | 4 regression | every earlier green step's runner, once; a failure run again; still failing, run on stage-1-build's head built the same way | fails here and passes on the head: fail; fails on the head too: flagged (a finding or the box's noise); passes on the re-run: flagged |
 | 5 invariants, scripted half | door_check.py over the door logs the runs wrote; determinism lint; numbers lint and data validator (from A3); dead rules --max 0 (from A2); run_base.mjs twice on the branch's build and the head's | a breach kind the head does not show is flagged |
 | 6 audits, inputs | new build/DECISIONS.md lines with their ids; cover_check.py; added data lines naming triggers, overrides, goals, holders, deeds, doors or spawns | new decision lines are always flagged |
@@ -89,6 +89,45 @@ A fresh helper reviewed the first version against BUILD-METHOD 4.5, the old bull
 11. A failed build stopped check 1. Now check 1 always runs.
 12. A malformed HANDOFF.json read as "faults empty". Now it fails check 1.
 Not mended: the script does not compare its build id with the one the builder recorded (not a 4.5 check; the A4 verifier did).
+
+## J02's replay and what changed after it
+
+J02 replayed the command on A4, A5, A6 attempt 1 and C5 (11 Dec 2026) and listed ten faults in
+lane/SCRIPT-FAULTS.md. Six blocked a Monday landing: 2, 3, 4, 5, 7 and 10. All six are mended, and 1
+and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 34 of 34 (about 13 s).
+
+- 2, a judge-owed oracle read as fail. `twice` reads the detail's misses: when every miss is a judge-owed
+  phrasing ("judge owed", "no verdicts record", "no record at") the oracle is `flagged` and listed as
+  "judged: O6, O8" in check 2's line, never failed; a machine miss beside it still fails. Check 3 uses the
+  same test. The oracles still judge themselves when C5_VERDICTS or C5_AX11_VERDICTS is exported before the
+  run: the script passes the shell's environment through. Selftest: a runner reporting "judge owed" is
+  flagged, the same runner with a pass record is a pass.
+- 3, check 3 n/a where the oracle applies the route itself. A runner with no `--route` whose oracle folder
+  names LEDGER_ROUTE or a "route: internal" line (C5's c5lib.mjs and README do) is run with LEDGER_ROUTE=pick
+  in the environment, and the route must show applied as for the other steps. Selftest: the route-folder
+  case is the C5 shape; a runner whose oracles apply it is no longer n/a.
+- 4, the route applied only in the top-level records. `route_evidence` reads each oracle's detail first,
+  then a top-level `records` array (A4, A5 and A6 write one), never a name mentioned elsewhere. Selftest: a
+  runner with bare per-seed passes but applied routes in `records` passes check 3.
+- 5, the cover check looked for production/ in the trusted tools folder. cover_check.py takes `--repo` and
+  reads that copy's plan, prompt, blueprint data, whitelist and base list; verify_mech passes the verifier's
+  copy. Selftest: the real cover_check.py (not a stub) reads the scratch copy's plan through `--repo`.
+- 7, one green route run read as a pass. Check 3 now runs the route twice on each seed, as check 2 runs the
+  oracles; a red is re-run alone with `--only` and `--seed` where the runner takes them, `--reruns` times,
+  and reported "failed k of n"; only all-red fails. Selftest: a route whose O2 fails one run of three is
+  flagged "failed 1 of 4", never a pass.
+- 10, `--resume` erased the checks it was resuming from. The kept checks are written into the result before
+  the first partial file, and are kept ahead of `--only`, so a run cut off at the start, build or any later
+  check leaves them in `--out`. Selftest: a resumed run cut off at check 2 still holds check 1 in its file.
+- 1, the heartbeat's state commit read as a builder breach. A heartbeat-authored commit in the guard range is
+  named, not a breach, when it changed only build/STATE.json and build/flash/*; one that changed anything
+  else (src/, harness/) still fails. Selftest: both halves.
+- 6, check 7's "no touched file naming it" filter. Every row whose `code_home` is empty is now flagged for
+  reading, and the line separates "named in a touched file and still not homed" from the rest; an incidental
+  name is never a home. Selftest: a row named in a data file with an empty code_home is still flagged.
+- 8 and 9 are not mended: a reading-only detail is still compared (the note's shortfall 5), and the monitor
+  half still runs run_base.mjs with its cost when it cannot speak to the build. Neither changes a verdict
+  from pass to fail.
 
 ## How to measure the saving on two steps (his one-change rule)
 

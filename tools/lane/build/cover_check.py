@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The coverage check (BUILD-METHOD 4.3, 4.5) over production/lane/build-plan/COVERAGE-1.csv.
 
-  python tools/lane/build/cover_check.py [--coverage CSV] [--prompt MD] [--data DIR] [--audit JSON] [--json]
+  python tools/lane/build/cover_check.py [--coverage CSV] [--prompt MD] [--data DIR] [--audit JSON] [--repo DIR] [--json]
   python tools/lane/build/cover_check.py --selftest
 It fails when: a line lacks a built-in step (one of the prompt's steps, or P0) or a proof (P0 lines excepted:
 their proof is a planted fault or a method rule); a proof names a story or lab outside the stage (the prompt's
@@ -9,7 +9,9 @@ their proof is a planted fault or a method rule); a proof names a story or lab o
 chapters place in stage 1 ("Stage 1" in its entry), or a core verb of data/verbs.json, is in no line; a door in
 the data is not on harness/whitelist.json and has no verifier's audit line accepting it (build/whitelist-audit.json:
 [{"id", "accepted": true, "why"}]); a kind on harness/base-list.json is left to no step.
-Exit 0 clean; 1 a failure (each printed); 3 nothing read.
+Exit 0 clean; 1 a failure (each printed); 3 nothing read. --repo replaces the folder this file sits in as the
+repository root, so the trusted copy of this tool can check the copy the verifier holds; every other path argument
+still overrides its default.
 """
 import csv, glob, json, os, re, shutil, sys, tempfile
 
@@ -204,7 +206,17 @@ def main():
     if "--selftest" in a:
         return selftest()
     arg = lambda n, d: a[a.index(n) + 1] if n in a else d
-    r = check(arg("--coverage", COVERAGE), arg("--prompt", PROMPT), arg("--data", DATA), arg("--audit", None))
+    # --repo: the repository root to read (the verifier's copy), instead of this file's own three levels up. The
+    # trusted tools folder has no production/, so without it the cover check could never read a step's plan.
+    repo = arg("--repo", REPO)
+    bp = os.path.join(repo, "production", "lane", "build-plan")
+    r = check(arg("--coverage", os.path.join(bp, "COVERAGE-1.csv")),
+              arg("--prompt", os.path.join(bp, "STAGE-1-PROMPT.md")),
+              arg("--data", os.path.join(repo, "production", "lane", "blueprint", "data")),
+              arg("--audit", None),
+              chapters=os.path.join(repo, "production", "lane", "blueprint"),
+              whitelist=os.path.join(repo, "harness", "whitelist.json"),
+              base_list=os.path.join(repo, "harness", "base-list.json"))
     if r is None:
         print("COVER CHECK: nothing read")
         return 3
