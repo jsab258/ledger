@@ -1,0 +1,16 @@
+{
+ "id": "R11",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261212-1910",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": "— keep 3, change 7, drop 5"
+ }
+}
