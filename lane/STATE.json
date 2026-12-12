@@ -34,6 +34,17 @@
    "window": "off-peak",
    "status": "continue",
    "note": ""
+  },
+  {
+   "run": "lane-20261212-0442",
+   "slice": 3,
+   "exit": "still running at the end",
+   "minutes": 0.1,
+   "dollars": 1.0,
+   "tokens": "not reported",
+   "window": null,
+   "status": "continue",
+   "note": ""
   }
  ],
  "frames_at": "lane-20261212-0338",
