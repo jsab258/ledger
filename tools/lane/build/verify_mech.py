@@ -132,6 +132,13 @@ def read_results(out):
 # pass false with one of these phrasings. It is the verifier's red, not the game's; a machine miss beside it still
 # stands (C5's README: "a machine fail stands; a judge may only add fails").
 JUDGE_OWED = ("judge owed", "no verdicts record", "no record at")
+# A route the harness refuses for a particular run (C5's H starts at the title, where the clock is outside S01's
+# window): the amendment's own rule is "not valid for that run, picked again, never against the game".
+ROUTE_INVALID = re.compile(r"error:\s*(route [A-Z]:|[A-Z] cannot carry|no such route|route [A-Z] is not built)", re.I)
+
+
+def route_not_valid(detail_text):
+    return bool(ROUTE_INVALID.search((detail_text or "").replace("\\n", " ")))
 
 
 def judge_owed(detail_text):
@@ -474,7 +481,7 @@ def c3(c):
         return check("n/a", "the runner takes no --route and its oracles apply none: no second route (4.5: such steps run two seeds instead, c2)")
     extra = {"LEDGER_ROUTE": "pick"} if internal else None
     seeds = seeds_of(c.copy) if runner_takes(c.copy, c.step, "--seed") else [None]
-    units, judged, shown, unshown = {}, [], False, False
+    units, judged, invalid, shown, unshown = {}, [], [], False, False
     passing = 0
     for s in seeds:
         runs = []
@@ -497,6 +504,10 @@ def c3(c):
                 if o not in judged:
                     judged.append(o)
                 continue
+            if route_not_valid(det):
+                if o not in invalid:
+                    invalid.append(o)
+                continue
             units.setdefault(o, []).append((s, [not x for x in st]))
     for o, per_seed in units.items():
         for s, tally in per_seed:
@@ -514,6 +525,9 @@ def c3(c):
         return check("flagged", "route pick: %s under the route: a flaky route run is not evidence the route is sound%s" % (
             "; ".join("%s failed %d of %d" % (o, counts[o][0], counts[o][1]) for o in sorted(flaky)),
             ("; judged: " + ", ".join(sorted(judged))) if judged else ""))
+    if invalid:
+        return check("flagged", "route pick: %s reported the route not valid for this run (the harness refused it, not the game)%s" % (
+            ", ".join(sorted(invalid)), ("; judged: " + ", ".join(sorted(judged))) if judged else ""))
     if not shown:
         return check("flagged", "route pick: %d pass, but the records do not show the route applied (%s): read them" % (
             passing, "a record says not applied" if unshown else "no applied field"))
@@ -865,11 +879,13 @@ def selftest():
         "if mode=='crash' and step=='A9':\n    sys.exit(7)\n"
         "o2=True\nif step=='A9' and mode=='red': o2=False\nif step=='A9' and mode=='flaky': o2=(n%%2==0)\n"
         "if step=='A9' and mode=='route1' and routed and rn==0: o2=False\n"
+        "if step=='A9' and mode=='routeinvalid' and routed: o2=False\n"
         "if step=='A8' and (mode=='regress' or os.path.exists(os.path.join(os.environ.get('VM_SELFTEST_DIR','/nonexistent'),'EVERYWHERE'))): o2=False\n"
         "judged=step=='A9' and mode in ('judge','judgepass')\n"
         "if judged: o2 = mode=='judgepass'\n"
         "if judged: d2={'misses':['judge owed: no verdicts record (C5_VERDICTS)']} if not o2 else {'record':'pass'}\n"
         "elif step=='A9' and mode=='recordsonly': d2={'seed':1990}\n"
+        "elif step=='A9' and mode=='routeinvalid' and routed: d2='error: route H: an hour from minute 1053 ends past the window 1085'\n"
         "else: d2={'routeApplied': mode!='noroute'} if routed else ('d' if o2 else 'door unreached')\n"
         "data=[{'oracle':step+'-O1','pass':True,'detail':'ok'},{'oracle':step+'-O2','pass':o2,'detail':d2}]\n"
         "if step=='A9' and mode=='recordsonly': json.dump({'verdicts':data,'records':[{'seed':1990,'applied':{'route':'P','complete':True}}]},open(out,'w'))\n"
@@ -966,6 +982,14 @@ def selftest():
     r = verify(ctx())
     chk("fault 4: a runner whose per-seed detail carries no applied field but whose records show it passes c3",
         r["checks"]["c3"]["status"] == "pass" and "route applied in the records" in r["checks"]["c3"]["detail"], r["checks"]["c3"]["detail"])
+    mode(None)
+
+    # fault 3: a route the harness refuses for a run is "not valid for that run", never the game's failure
+    mode("routeinvalid")
+    r = verify(ctx())
+    chk("fault 3: a route refused for the run is flagged as not valid, never failed",
+        r["checks"]["c3"]["status"] == "flagged" and "not valid for this run" in r["checks"]["c3"]["detail"]
+        and r["verdict"] != "fail", r["checks"]["c3"]["detail"])
     mode(None)
 
     # fault 7: the route is run twice, and an oracle failing one run in three is never a pass
