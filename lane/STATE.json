@@ -1,0 +1,16 @@
+{
+ "id": "R10",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261212-1830",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": "— most mends hold, but check 3 now accepts a route as applied when one seed shows it and another does not, and its `--only` rerun id is wrong for real oracle names."
+ }
+}
