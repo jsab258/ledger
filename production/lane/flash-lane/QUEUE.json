@@ -16,13 +16,123 @@
   "source": "his words, 11 Dec 13:58: 'I have $21 credit remaining. let me know if we get close and I need to top up'"
  },
  "workers": 4,
- "browser_workers": 2,
+ "browser_workers": 3,
  "slice": {
   "wrap": 40,
   "handoff": 44,
   "worker_end": 47
  },
  "jobs": [
+  {
+   "id": "L04a",
+   "title": "The street dressed the Saltline way, part 1: materials made in code",
+   "brief": "jobs/L04a-materials.md",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "base": "0c2bce9af0f93b6e2db85adb893a7e598913fd87",
+   "browser": true,
+   "eyes": true,
+   "critique_brief": "jobs/CRITIQUE-SALTLINE.md",
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 3,
+   "saltline_source": true
+  },
+  {
+   "id": "L04b",
+   "title": "The street dressed the Saltline way, part 2: building fronts and lettering",
+   "brief": "jobs/L04b-fronts.md",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "base": "0c2bce9af0f93b6e2db85adb893a7e598913fd87",
+   "browser": true,
+   "eyes": true,
+   "critique_brief": "jobs/CRITIQUE-SALTLINE.md",
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 3,
+   "saltline_source": true
+  },
+  {
+   "id": "L04c",
+   "title": "The street dressed the Saltline way, part 3: the street's furniture and clutter",
+   "brief": "jobs/L04c-street.md",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "base": "0c2bce9af0f93b6e2db85adb893a7e598913fd87",
+   "browser": true,
+   "eyes": true,
+   "critique_brief": "jobs/CRITIQUE-SALTLINE.md",
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 3,
+   "saltline_source": true
+  },
+  {
+   "id": "L04m",
+   "title": "The street dressed the Saltline way: the parts together, judged and improved",
+   "brief": "jobs/L04m-together.md",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "base": "origin/flash-lane/L04b",
+   "browser": true,
+   "eyes": true,
+   "critique_brief": "jobs/CRITIQUE-SALTLINE.md",
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 5,
+   "saltline_source": true,
+   "after": [
+    "L04a",
+    "L04b",
+    "L04c"
+   ],
+   "fetch": [
+    "flash-lane/L04a",
+    "flash-lane/L04b",
+    "flash-lane/L04c"
+   ]
+  },
   {
    "id": "L01",
    "title": "Mickey's corner to Saltline's standard, by day",

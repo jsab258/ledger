@@ -352,9 +352,15 @@ def start_script(q, workers, claim):
                    "\"Read %s and do what it says.\" --output-format json --max-turns 400 "
                    "--allowedTools \"Bash,Read,Write,Edit,Glob,Grep\" --permission-mode acceptEdits") % (
                        FLASH_VARS, secs, os.path.join(HOME, "slice-%s.md" % i))
-        if job.get("browser"):  # never build the game on stand-in art (the 11 to 12 Dec sprint did, all night)
-            ready = os.path.join(HOME, "ready-start", "art", "people.jpg")
-            out.append("if [ ! -f %s ]; then date -Iseconds > %s; echo noready > %s; else" % (ready, s, x))
+        # never build the game on stand-in art, nor study Saltline without its source (the 11 to 12 Dec sprint did both, all night)
+        need = []
+        if job.get("browser"):
+            need.append((os.path.join(HOME, "ready-start", "art", "people.jpg"), "noready"))
+        if job.get("saltline_source"):
+            need.append((os.path.join(HOME, "saltline", "saltline.html"), "nosaltline"))
+        if need:
+            test = " elif ".join("[ ! -f %s ]; then date -Iseconds > %s; echo %s > %s;" % (f, s, why, x) for f, why in need)
+            out.append("if %s else" % test)
             out.append("( cd %s && date -Iseconds > %s && %s > %s 2> %s; echo $? > %s ) & fi" % (d, s, cmd, o, e, x))
             continue
         out.append("( cd %s && date -Iseconds > %s && %s > %s 2> %s; echo $? > %s ) &" % (d, s, cmd, o, e, x))
@@ -684,9 +690,10 @@ def end(a):
             st = job_state(repo, job)
             x = os.path.join(HOME, "exit-%s" % jid)
             code = open(x).read().strip() if os.path.exists(x) else "still running at the end"
-            if code == "noready":  # not run: no slice counted, nothing booked
-                rows.append("%s not run (no ready-made start)" % jid)
-                firing["jobs"].append({"id": jid, "dollars": 0, "minutes": 0, "status": "not run: no ready-made start"})
+            if code in ("noready", "nosaltline"):  # not run: no slice counted, nothing booked
+                why = "no ready-made start" if code == "noready" else "no Saltline source"
+                rows.append("%s not run (%s)" % (jid, why))
+                firing["jobs"].append({"id": jid, "dollars": 0, "minutes": 0, "status": "not run: " + why})
                 run.setdefault("ended", []).append(jid)
                 json.dump(run, open(RUNFILE, "w"), indent=1)
                 continue
