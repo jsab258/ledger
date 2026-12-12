@@ -871,10 +871,10 @@ function ghostTex(main, sub) {
       }
       if (o.kind === 'bay') {
         // a painted bay line, worn and broken: three strokes a side, one or two rubbed away by the seed
-        const paint = '#575346', seg = (x, y, w, h) => col(paint).push(box(w, h, 0.01, x, y, Lv));
+        const paint = '#3b3931', seg = (x, y, w, h) => col(paint).push(box(w, h, 0.01, x, y, Lv));
         const side = (x0, y0, x1, y1) => {
           for (let k = 0; k < 3; k++) {
-            if (hash(o.id + o.kind, 'bay' + x0 + y0 + k) < 0.44) continue;
+            if (hash(o.id + o.kind, 'bay' + x0 + y0 + k) < 0.62) continue;
             const a = (k + 0.12) / 3, b2 = (k + 0.88) / 3;
             seg(x0 + (x1 - x0) * (a + b2) / 2, y0 + (y1 - y0) * (a + b2) / 2, Math.max(0.05, Math.abs(x1 - x0) * (b2 - a) + 0.06), Math.max(0.05, Math.abs(y1 - y0) * (b2 - a) + 0.06));
           }
@@ -1127,7 +1127,7 @@ function ghostTex(main, sub) {
         }
       });
       put(g, walls, M.brick.soot, 'yard walls');
-      put(g, tops, M.stone, 'yard copings');
+      put(g, tops, M.brick.soot, 'yard copings');
       for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, wallH - 0.1);
       return;
     }
@@ -1152,7 +1152,7 @@ function ghostTex(main, sub) {
       }
     }
     put(g, bricks, M.brick.soot, 'yard walls');
-    put(g, copes, M.stone, 'yard copings');
+    put(g, copes, M.brick.soot, 'yard copings');
     put(g, fences, M.planks, 'yard fence');
     for (const q of ds) doorLeaf(g, q, Lv, { kind: 'planks', col: '#3b3327' }, gateW, K('yard.wall_m') - 0.1);
     // the yard's own life: a drain and a puddle by the gate, a bin, crates, moss at the wall foot and a downpipe
