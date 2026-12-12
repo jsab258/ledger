@@ -7,15 +7,17 @@
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
+import { bakeSize, bakeSurface } from './baker.js';
 import { grimeBake, grimed } from './grime.js';
 import { lookNum } from './look.js';
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
+import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, WALL_TILE_M, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
 import MAP_TEXT from '../../data/map.json' with { type: 'text' };
 import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import { num } from '../game/data.js';
+import { G as GAME } from '../state.js';
 import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
 
@@ -316,8 +318,9 @@ export function buildMapTown(scene, offset, renderer) {
     return m;
   };
   // plain(): one plain colour. paint(): the same with the shared paint layer of its material row (5.12.5): 'paint' for
-  // painted timber (shopfronts, doors, trims), 'paint_iron' for painted iron (railings, gutters, street furniture).
-  // a walling tile with its relief (5.12.5: height, then a normal map), so joints sit back from the faces
+  // painted timber (shopfronts, doors, window frames, trims), 'paint_iron' for painted iron (railings, gutters,
+  // street furniture). The shared paint layer is the painted timber's recipe (L04a, item 7): chips, oxide haloes,
+  // scratches, chalking, the dirt film and the wash streaks, all in world space, so no painted piece repeats.
   const relief = (t) => {
     const m = L({ map: t, normalMap: t.userData.normal || null });
     if (t.userData.normal) {
@@ -327,27 +330,110 @@ export function buildMapTown(scene, offset, renderer) {
     }
     return m;
   };
+  // 5.12.5 (L04a): the texture baker. The map town's flat stand-in pictures are replaced where a baked recipe reads
+  // better: brick, paving flags, granite, setts, asphalt and slate. The albedo is square-root encoded (Saltline's
+  // storage, so 8 bits keep the darks), so the fragment shader squares it back after the map sample. A repeat is set
+  // from the surface's uv scale: the walls and the quay take 2.4 m to a uv, the roads and pavements 2 m.
+  const bakeQ = (GAME.settings && GAME.settings.quality) || 'high';
+  const bake = (name, opts = {}) => {
+    if (!renderer) return null;
+    try {
+      return bakeSurface(renderer, name, Object.assign({ size: bakeSize(bakeQ) }, opts));
+    } catch (e) {
+      // a bake that cannot run leaves the stand-in picture, and says so in the console rather than drawing nothing
+      console.warn('the baker: ' + name + ' failed, the stand-in picture stays: ' + (e && e.message));
+      return null;
+    }
+  };
+  const sqDecode = (m) => {
+    const base = m.onBeforeCompile,
+      key = m.customProgramCacheKey;
+    m.onBeforeCompile = (sh, r) => {
+      base(sh, r);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= diffuseColor.rgb;');
+    };
+    m.customProgramCacheKey = () => key() + '|bake';
+    return m;
+  };
+  // a baked material: its albedo and normal map, its grime row, and the square-root decode
+  const baked = (b, row = 'default', o = {}) => {
+    const m = grimed(new THREE.MeshLambertMaterial(Object.assign({ map: b.map, normalMap: b.normalMap }, o)), row);
+    m.userData.bake = b;
+    return sqDecode(m);
+  };
+  // the repeat that makes the tile so many metres at the surface's uv scale (metres to a uv, each way)
+  const rep = (b, mU, mV) => {
+    b.map.repeat.set(mU / b.tile[0], mV / b.tile[1]);
+    b.normalMap.repeat.copy(b.map.repeat);
+  };
   const paints = new Map();
   const coloured = (c, row) => paints.get(row + c) || (paints.set(row + c, grimed(new THREE.MeshLambertMaterial({ color: c }), row)), paints.get(row + c));
   const plain = (c) => coloured(c, 'default');
   const paint = (c, row = 'paint') => coloured(c, row);
   const texed = new Map();
   const texMat = (key, make, o = {}, row = 'default') => texed.get(key) || (texed.set(key, grimed(new THREE.MeshLambertMaterial(Object.assign({ map: make() }, o)), row)), texed.get(key));
-  // the ground tiles come with the normal maps their makers already draw (joints and aggregate), unused here until now
+  // the ground tiles come with the normal maps their makers already draw (joints and aggregate): the stand-in
+  // that stays wherever a bake cannot run
   const GT = { asphalt: groundTex('asphalt'), flags: groundTex('flags'), setts: groundTex('setts') };
+  // a baked ground material (the road, the pavement, the setts): uv 2 m to a repeat
+  const bakedGround = (name, row, opts) => {
+    const b = bake(name, opts);
+    if (!b) return null;
+    rep(b, 2, 2);
+    const m = baked(b, row, { side: THREE.DoubleSide });
+    m.userData.ground = true;
+    return m;
+  };
+  // a baked walling material (brick, granite at the quay): uv 2.4 m to a repeat
+  // brick kinds: one bake each, their own palette (a late-Victorian stock, sooty London stock and Suffolk yellow)
+  const BRICKS = {
+    soot: { palette: ['#5e544c', '#6a5f55', '#4f463f', '#75685c'], mortar: '#3e3934', seed: 2 },
+    red: { palette: ['#7c4030', '#8a4d3a', '#6b382c', '#94573f'], mortar: '#4f4840', seed: 5 },
+    yellow: { palette: ['#8a7650', '#7a6846', '#6d5d42', '#93805a'], mortar: '#57503f', seed: 9 },
+  };
+  const brickMat = (kind) => {
+    const b = bake('brick', BRICKS[kind]);
+    if (!b) return relief(brickTex(kind, COURSE_MM, RELIEF[0]));
+    rep(b, 2.4, 2.4);
+    const m = baked(b);
+    // a gable or a ruin's carcass shows the wall's back as well, from one square-root decoded material
+    m.userData.gable = baked(b, 'default', { side: THREE.DoubleSide });
+    return m;
+  };
+  const slateBaked = (() => {
+    const b = bake('slate', { seed: 3 });
+    if (!b) return null;
+    rep(b, 2, 2); // the roof's own uv is world metres over 2
+    return baked(b, 'default', { side: THREE.DoubleSide });
+  })();
+  const stoneBaked = (() => {
+    const b = bake('granite', { seed: 4 });
+    if (!b) return null;
+    rep(b, 2.4, 2.4);
+    return baked(b);
+  })();
+  // 5.12.5 (L04a, item 3): the kerb's upright face takes its own granite bake: the curtain's uv is metres along
+  // over 2 and metres up, so its repeat is 2 m across and 1 m up
+  const kerbBaked = (() => {
+    const b = bake('kerb', { seed: 11 });
+    if (!b) return null;
+    rep(b, 2, 1);
+    return baked(b);
+  })();
   const M = {
-    brick: { soot: relief(brickTex('soot', COURSE_MM, RELIEF[0])), red: relief(brickTex('red', COURSE_MM, RELIEF[0])), yellow: relief(brickTex('yellow', COURSE_MM, RELIEF[0])) },
-    stone: relief(brickTex('stone', COURSE_MM, RELIEF[0])),
-    slate: L({ map: slateTex(), side: THREE.DoubleSide }),
-    asphalt: ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
-    flags: ground(GT.flags.map, undefined, GT.flags.normalMap),
-    setts: ground(GT.setts.map, undefined, GT.setts.normalMap),
+    brick: { soot: brickMat('soot'), red: brickMat('red'), yellow: brickMat('yellow') },
+    stone: stoneBaked || relief(brickTex('stone', COURSE_MM, RELIEF[0])),
+    slate: slateBaked || L({ map: slateTex(), side: THREE.DoubleSide }),
+    asphalt: bakedGround('asphalt', 'asphalt', { seed: 6 }) || ground(GT.asphalt.map, 'asphalt', GT.asphalt.normalMap),
+    flags: bakedGround('flags', undefined, { seed: 7 }) || ground(GT.flags.map, undefined, GT.flags.normalMap),
+    setts: bakedGround('setts', undefined, { seed: 8 }) || ground(GT.setts.map, undefined, GT.setts.normalMap),
+    kerb: kerbBaked,
     planks: ground(plainTex('planks')),
     boards: L({ map: plainTex('boards') }),
     lino: ground(plainTex('lino')),
     concrete: ground(plainTex('concrete')),
     plaster: L({ color: '#cbbf9f', side: THREE.DoubleSide }),
-    sash: L({ map: sashTex() }),
+    sash: grimed(new THREE.MeshLambertMaterial({ map: sashTex() }), 'paint'),
     glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
     // plate glass seen from the street: its outer face carries the street's reflection, its inner face a plain tint
     streetGlass: new THREE.MeshStandardMaterial({ color: '#dfe6e6', transparent: true, opacity: 0.5, roughness: 0.02, metalness: 1, envMapIntensity: 1.6, depthWrite: false }),
@@ -358,6 +444,7 @@ export function buildMapTown(scene, offset, renderer) {
     wood: plain('#5a4630'),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
+  if (!M.kerb) M.kerb = M.flags; // a bake that cannot run leaves the kerb's face on the flags, as it was
 
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
   const road = (id) => MAP.roads.find((r) => r.id === id);
@@ -472,7 +559,7 @@ export function buildMapTown(scene, offset, renderer) {
   const G = new THREE.Group();
   G.name = 'ground';
   root.add(G);
-  const lay = { asphalt: [], flags: [], setts: [] };
+  const lay = { asphalt: [], flags: [], setts: [], kerb: [] };
   MAP.roads.forEach((r, order) => {
     const sts = stations(r);
     if (!sts.length) return;
@@ -488,7 +575,7 @@ export function buildMapTown(scene, offset, renderer) {
       const kb = beveled(kerb) ? BEVEL_M : 0; // the kerb's top edge is cut back, and the pavement starts that much in
       const a = sgn > 0 ? half + kb : -half - sideOf.width_m, b = sgn > 0 ? half + sideOf.width_m : -half - kb;
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(...strip(sts, a, b, kerb + up, 2, cut));
-      if (kerb) lay.flags.push(curtain(sts, sgn * half, up, kerb + up, cut, kb, sgn));
+      if (kerb) lay.kerb.push(curtain(sts, sgn * half, up, kerb + up, cut, kb, sgn));
       lay[sideOf.kind === 'pavement' ? 'flags' : 'setts'].push(curtain(sts, sgn * (half + sideOf.width_m), up - SKIRT, kerb + up, cut)); // the side's outer edge down to the land
     }
     // the turn of a way at each inner point of its line
@@ -650,7 +737,10 @@ export function buildMapTown(scene, offset, renderer) {
     const rp = [P3(-hw, hd + o, top), P3(hw, hd + o, top), P3(hw, 0, top + rise), P3(-hw, 0, top + rise), P3(-hw, -hd - o, top), P3(hw, -hd - o, top)];
     const sl = Math.hypot(hd + o, rise) / 2;
     put(g, [shape(rp, [[0, 0], [w / 2, 0], [w / 2, sl], [0, sl], [0, 0], [w / 2, 0]], [0, 2, 1, 0, 3, 2, 4, 2, 3, 4, 5, 2])], M.slate, 'roof');
-    put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [[0, 0], [1.6, 1], [3.2, 0], [0, 0], [3.2, 0], [1.6, 1]], [0, 2, 1, 3, 5, 4])], L({ map: brick.map, side: THREE.DoubleSide }), 'gables');
+    // the gable's uv in world metres, as a wall's: courses level and bricks at the wall's own size (L04a: the baked
+    // brick shows any other mapping at once; the old stand-in picture hid it)
+    const gv = (p3) => [p3[1] / WALL_TILE_M, p3[2] / WALL_TILE_M];
+    put(g, [shape([rp[0], rp[3], rp[4], rp[1], rp[5], rp[2]], [gv(rp[0]), gv(rp[3]), gv(rp[4]), gv(rp[1]), gv(rp[5]), gv(rp[2])], [0, 2, 1, 3, 5, 4])], brick.userData.gable || L({ map: brick.map, side: THREE.DoubleSide }), 'gables');
     if (kind !== 'plain' || st > 1) {
       put(g, [(() => {
         const [x, y] = at(hw - 0.4, 0);
@@ -1023,7 +1113,7 @@ export function buildMapTown(scene, offset, renderer) {
       const s = new THREE.Shape(p.outline.map((q) => new THREE.Vector2(q[0], q[1])));
       const first = (doorsOf.get(p.id) || [])[0], lv = levelOf(p, first ? first.y : (p.bb.y0 + p.bb.y1) / 2, first ? first.x : undefined);
       const h = lv + K('terrace.storey_m') * (p.storeys || 1) + 0.1;
-      put(g, [new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.1, 0)], L({ map: M.brick.soot.map, side: THREE.DoubleSide }), 'carcass');
+      put(g, [new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.1, 0)], M.brick.soot.userData.gable || L({ map: M.brick.soot.map, side: THREE.DoubleSide }), 'carcass');
       for (const q of doorsOf.get(p.id) || []) doorLeaf(g, q, levelOf(p, q.y, q.x) + 0.02, { kind: 'panel', col: pickBy(DOORS, q.id, 'd') }, doorW, doorH);
     } else if (p.use === 'landing') landing(p);
     else yard(p);
