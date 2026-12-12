@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:41+01:00",
+ "updated": "2026-12-12T20:08+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -219,6 +219,10 @@
     [
      "cloud",
      "Claude's check of the 15 plan mends: keep 3, change 7, drop 5; Flash now writes the kept and changed ones into a copy of the plan for a last check. The four screen faults are mended with a test each; a Claude check follows"
+    ],
+    [
+     "cloud",
+     "Second Claude check of the checking tool: its three blocking faults fixed with real tests; one gap left (it tells the heartbeat's own commits from the builder's by name, and most carry the same generic name), mended in the build's tools before Monday's use. The approved plan repairs are written into a copy of the plan; a last Claude check of it and of the screen-fault fixes comes next"
     ]
    ]
   },
@@ -240,7 +244,7 @@
    "items": [
     [
      "me",
-     "Before 13:00: the checked plan mends and the screen-fault mends taken into the build, if their Claude checks pass"
+     "Before 13:00: the checking tool, the checked plan repairs and the screen-fault fixes taken into the build, each only if its Claude check passes; the heartbeat's commits given their own name so the tool can tell them apart"
     ],
     [
      "cloud",
