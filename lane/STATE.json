@@ -1,7 +1,7 @@
 {
  "id": "L04a",
- "slices": 1,
- "status": "continue",
+ "slices": 2,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261212-0920",
@@ -20,7 +20,8 @@
    "note": ""
   }
  ],
- "frames_at": "lane-20261212-0920",
- "minutes": 24.2,
- "dollars": 0.2752
+ "frames_at": "lane-20261212-1005",
+ "minutes": 28.4,
+ "dollars": 0.3133,
+ "critique_at": "lane-20261212-0920"
 }
