@@ -93,6 +93,22 @@
    "window": "off-peak",
    "status": "continue",
    "note": ""
+  },
+  {
+   "run": "lane-20261212-0314",
+   "slice": 7,
+   "exit": "0",
+   "minutes": 22.9,
+   "dollars": 0.1093,
+   "tokens": {
+    "fresh_input": 130218,
+    "cache_read": 17314944,
+    "cache_write": 0,
+    "output": 62998
+   },
+   "window": "off-peak",
+   "status": "continue",
+   "note": ""
   }
  ],
  "frames_at": "lane-20261212-0314",
