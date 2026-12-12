@@ -47,22 +47,32 @@ vec3 lampLight(vec3 wp){
 const GROUND_PARS = `
 uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
 const GROUND_APPLY = `
-{ float pn = texture2D(tNoise, vWp.xz * 0.11).r * 0.6 + texture2D(tNoise, vWp.xz * 0.43).g * 0.4;
-  float puddle = smoothstep(0.58 - uWet * 0.08, 0.68 - uWet * 0.06, pn) * (1.0 - uInside) * PUDDLE;
-  float wet = clamp(uWet * 0.5 + puddle, 0.0, 1.0) * (1.0 - uInside);
+{ // wet ground: a thin film over all of it, and standing water in the dips. Puddles are sparse and crisp-edged,
+  // never broad blots, so the eye reads a mirror lying in low places rather than a stain on the road.
+  float pn = texture2D(tNoise, vWp.xz * 0.42).r * 0.55 + texture2D(tNoise, vWp.xz * 1.7).g * 0.45;
+  float puddle = smoothstep(0.63 - uWet * 0.035, 0.69 - uWet * 0.025, pn) * (1.0 - uInside) * PUDDLE;
+  float wet = clamp(uWet * 0.58 + puddle * 0.42, 0.0, 1.0) * (1.0 - uInside);
   vec3 V = normalize(cameraPosition - vWp);
-  float fres = 0.05 + 0.95 * pow(1.0 - max(V.y, 0.0), 4.0);
-  vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.02;
-  vec2 rip = (texture2D(tNoise, vWp.xz * 1.3 + vec2(uTime * 0.9, uTime * 0.6)).ba - 0.5) * uRain * puddle * 0.02;
+  float graz = pow(1.0 - max(V.y, 0.0), 3.0);
+  float fres = 0.05 + 0.95 * graz;
+  vec2 rough = (texture2D(tNoise, vWp.xz * 2.3).rg - 0.5) * (1.0 - puddle) * 0.010;
+  vec2 rip = (texture2D(tNoise, vWp.xz * 3.1 + vec2(uTime * 1.1, uTime * 0.7)).ba - 0.5) * uRain * puddle * 0.005;
   vec4 rc = uReflMat * vec4(vWp.x, 0.0, vWp.z, 1.0);
   vec2 ruv = rc.xy / max(rc.w, 0.001) + rough + rip;
-  float blur = mix(0.014, 0.003, puddle);
+  float blur = mix(0.007, 0.0018, puddle);
   vec3 rf = vec3(0.0);
-  for (int i = 0; i < 5; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.0) * blur)).rgb; }
-  rf *= 0.2 * uReflOn;
-  outgoingLight *= 1.0 - 0.42 * wet;
-  outgoingLight += rf * fres * mix(0.55, 1.45, puddle) * wet;
-  outgoingLight += lampLight(vWp) * wet * (0.06 + 0.16 * puddle) * (0.6 + 0.4 * fres);
+  for (int i = 0; i < 7; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.6 - 2.4) * blur)).rgb; }
+  rf *= 0.142857 * uReflOn;
+  // a wet surface shows the sky before it shows the wall: cool the mirror and lift its blue, so brick reflected
+  // in the road reads as a dark shape under a pale sky, not as rust-coloured patches
+  rf = mix(rf, vec3(0.085, 0.105, 0.145), 0.42) * vec3(0.84, 0.91, 1.03);
+  float refl = wet * fres * mix(0.28, 1.0, puddle);
+  outgoingLight *= 1.0 - 0.48 * wet;
+  outgoingLight += rf * refl * 0.85;
+  // the lamps' warm light laid along the wet, strongest at grazing angles
+  outgoingLight += lampLight(vWp) * wet * (0.05 + 0.18 * puddle) * (0.5 + 0.5 * fres);
+  // a cool sheen off the film where the eye looks along the road into the distance
+  outgoingLight += vec3(0.15, 0.18, 0.24) * graz * wet * 0.12;
 }`;
 // Give a standard material the town's lamp light (and, for ground, the wet reflections). `mapFrame` is for the
 // map town: its world z is already minus map y (the scene's 3,000 m offset and the town's own cancel), so the
@@ -422,13 +432,24 @@ export function plainTex(kind) {
     speckle(x, S, 12000, 0.22);
     speckle(x, S, 5000, 0.15, '120,120,110');
   } else if (kind === 'planks') {
-    x.fillStyle = '#2f2a24';
+    // wet, weathered boards: grey-brown, gaps between them, and darker water lying along the joints
+    x.fillStyle = '#232220';
     x.fillRect(0, 0, S, S);
     for (let i = 0; i < 8; i++) {
-      x.fillStyle = jit('#4a4238', 0.3);
-      x.fillRect(0, i * 32 + 1, S, 30);
+      x.fillStyle = jit(['#3b3934', '#454138', '#35332f', '#403d36'][i % 4], 0.18);
+      x.fillRect(0, i * 32 + 2, S, 28);
+      x.fillStyle = 'rgba(10,9,8,0.75)';
+      x.fillRect(0, i * 32, S, 2);
     }
-    speckle(x, S, 4000, 0.25);
+    for (let i = 0; i < 300; i++) {
+      x.fillStyle = `rgba(18,16,14,${rr() * 0.22})`;
+      x.fillRect(rr() * S, rr() * S, 1 + rr() * 40, 1);
+    }
+    for (let i = 0; i < 24; i++) {
+      x.fillStyle = `rgba(8,12,14,${0.18 + rr() * 0.2})`;
+      x.fillRect(rr() * S, rr() * S, 20 + rr() * 90, 6 + rr() * 26);
+    }
+    speckle(x, S, 2000, 0.18);
   } else {
     x.fillStyle = '#b9b294';
     x.fillRect(0, 0, S, S);

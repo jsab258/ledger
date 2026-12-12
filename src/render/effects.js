@@ -121,6 +121,13 @@ export function initRenderer(cv) {
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5));
         // a flat overcast gradient, held below the white point (5.4.1); no weather drawn in the sky shader
         c *= 0.92;
+        // low cloud: two soft noise layers give the sky bands and a tear, so silhouettes are read against it
+        float cl = texture2D(tNoise, vec2(d.x * 1.7 + d.z * 0.9, h * 3.1 + 0.2)).r;
+        float cl2 = texture2D(tNoise, vec2(d.x * 3.6 - d.z * 2.1, h * 7.4)).g;
+        float cloud = smoothstep(0.36, 0.72, cl * 0.7 + cl2 * 0.3) * (1.0 - smoothstep(0.45, 1.0, h));
+        c = mix(c, c * vec3(0.67, 0.65, 0.71), cloud * 0.55);
+        float brk = smoothstep(0.58, 0.84, cl2) * (1.0 - smoothstep(0.10, 0.62, h));
+        c += vec3(0.30, 0.27, 0.23) * brk * (0.28 + 0.24 * uDusk);
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.6;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.6;
@@ -570,6 +577,11 @@ export function frame(dt, t, cost) {
       hh.s.material.opacity = on * 0.5;
       hh.s.scale.setScalar(hh.base * (1 + w.mist * 1.5 + w.rain * 0.4));
     }
+    if (mapTown.poolMat) mapTown.poolMat.opacity = on * 0.5;
+    // shop windows throw their light across the pavement while they are open
+    if (mapTown.spillMat) mapTown.spillMat.opacity = 0.32 * clamp(U.uShopLit.value.y, 0, 1);
+    // a lit room behind a sash: dark cool glass by day, warm panes at dusk
+    if (mapTown.sashLit) mapTown.sashLit.color.setRGB(0.20 + 1.0 * wl, 0.18 + 0.76 * wl, 0.16 + 0.44 * wl);
   }
   for (const b of town.blinkers)
     b.material.color.setRGB(...(Math.sin(t * 4.2) > 0 ? [3.2, 1.6, 0.2] : [0.5, 0.25, 0.05]));

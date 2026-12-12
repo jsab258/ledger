@@ -114,6 +114,38 @@ function sashTex() {
   x.strokeRect(1, 1, 126, 206);
   return tex(c, false);
 }
+// a room behind the glass at dusk: warm panes, a net curtain's shadow, and the dark of a lampshade or a person
+function litSashTex() {
+  const c = canvas(128, 208), x = c.getContext('2d');
+  x.fillStyle = '#e9e5d8';
+  x.fillRect(0, 0, 128, 208);
+  for (let s = 0; s < 2; s++)
+    for (let k = 0; k < 2; k++) {
+      const px = 9 + k * 57, py = 9 + s * 98, pw = 53, ph = 92;
+      const g = x.createLinearGradient(0, py, 0, py + ph);
+      g.addColorStop(0, '#ffe0a0');
+      g.addColorStop(0.55, '#e9a24c');
+      g.addColorStop(1, '#a05a24');
+      x.fillStyle = g;
+      x.fillRect(px, py, pw, ph);
+      if ((s + k) % 2 === 0) {
+        x.fillStyle = 'rgba(30,20,12,0.45)';
+        x.fillRect(px + 6, py + 40, pw - 12, 30);
+        x.fillStyle = 'rgba(60,40,20,0.35)';
+        x.fillRect(px, py, 10, ph);
+      }
+      x.fillStyle = 'rgba(255,246,214,0.35)';
+      x.fillRect(px, py, pw, 14);
+      for (let i = 0; i < 10; i++) {
+        x.fillStyle = 'rgba(60,40,20,0.12)';
+        x.fillRect(px + i * 6, py, 2, ph);
+      }
+    }
+  x.strokeStyle = 'rgba(40,36,30,0.6)';
+  x.lineWidth = 2;
+  x.strokeRect(1, 1, 126, 206);
+  return tex(c, false);
+}
 function doorTex(kind, col) {
   const c = canvas(96, 208), x = c.getContext('2d');
   x.fillStyle = col;
@@ -250,6 +282,23 @@ function shopWinTex(use, id) {
   x.fill();
   return tex(c, false);
 }
+// A lit shop window's light lying on the pavement: soft at the edges, brightest against the glass.
+function spillTex() {
+  const c = canvas(256, 128), x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 26, 4, 128, 26, 150);
+  g.addColorStop(0, 'rgba(255,214,150,0.95)');
+  g.addColorStop(0.35, 'rgba(255,182,106,0.55)');
+  g.addColorStop(1, 'rgba(255,150,70,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 256, 128);
+  const g2 = x.createLinearGradient(0, 0, 0, 128);
+  g2.addColorStop(0, 'rgba(0,0,0,0)');
+  g2.addColorStop(0.55, 'rgba(0,0,0,0.25)');
+  g2.addColorStop(1, 'rgba(0,0,0,0.85)');
+  x.fillStyle = g2;
+  x.fillRect(0, 0, 256, 128);
+  return tex(c, false);
+}
 function rankTex(word, from) {
   // `from`: the share of the strip's width, from its kerb side, that lies on a pavement and takes no paint
   const H = 128, c = canvas(512, H), x = c.getContext('2d'), y0 = Math.round(from * H) + 6, h = H - 6 - y0;
@@ -353,6 +402,7 @@ export function buildMapTown(scene, offset, renderer) {
     plasterDim: L({ color: '#6b6250', side: THREE.DoubleSide }),
     linoDim: L({ map: plainTex('lino'), side: THREE.DoubleSide, color: '#5b5749' }),
     sash: L({ map: sashTex() }),
+    sashLit: new THREE.MeshBasicMaterial({ map: litSashTex(), fog: true }),
     glass: new THREE.MeshStandardMaterial({ color: '#a9bcc0', transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.6, depthWrite: false, side: THREE.DoubleSide }),
     // plate glass seen from the street: a faint tint over the room behind it, so the shop reads warm and dim, not a pale box
     streetGlass: new THREE.MeshLambertMaterial({ color: '#9a917e', transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }),
@@ -363,8 +413,11 @@ export function buildMapTown(scene, offset, renderer) {
     iron: paint('#1b1d1e'),
     trim: paint('#b9b2a0'),
     wood: paint('#5a4630'),
+    spill: new THREE.MeshBasicMaterial({ map: spillTex(), color: new THREE.Color(1.0, 0.66, 0.32), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
+  mapTown.sashLit = M.sashLit;
+  mapTown.spillMat = M.spill;
 
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
   const road = (id) => MAP.roads.find((r) => r.id === id);
@@ -624,7 +677,7 @@ export function buildMapTown(scene, offset, renderer) {
     };
     const brick = M.brick[/grey brick/.test(p.note || '') ? 'soot' : pickBy(['red', 'soot', 'yellow', 'red'], (p.street || '') + n.join(), 'brick')];
     const inside = interiors.has(p.id);
-    const stone = [], sashes = [], trims = [];
+    const stone = [], sashes = [], sashesLit = [], trims = [];
     // the carcass (5.3.1 terrace carcass kit): solid, or walls round a room where the story goes in
     const shell = [];
     const pier = K('shopfront.pier_m'), riser = K('shopfront.riser_m'), head = K('shopfront.head_m'), wallT = 0.25;
@@ -655,7 +708,9 @@ export function buildMapTown(scene, offset, renderer) {
     }
     // the front (5.3.1: shopfront kit, sash window; 4.1.1)
     const win = (u, z, face) => {
-      sashes.push(fq(sash[0], sash[1], u, z + sash[1] / 2, 0.03, face));
+      // some rooms are lit at dusk: a warm pane rather than a dark one, chosen once so it never flickers
+      const lit = face > 0 && hash(p.id, 'lit' + u.toFixed(2) + '_' + z.toFixed(2)) > 0.66;
+      (lit ? sashesLit : sashes).push(fq(sash[0], sash[1], u, z + sash[1] / 2, 0.03, face));
       stone.push(fq(sash[0] + 0.3, 0.16, u, z - 0.08, 0.045, face), fq(sash[0] + 0.3, 0.2, u, z + sash[1] + 0.1, 0.045, face));
     };
     const fu = fd ? clamp(uOf(fd), -hw + doorW / 2 + 0.1, hw - doorW / 2 - 0.1) : null;
@@ -692,6 +747,14 @@ export function buildMapTown(scene, offset, renderer) {
         trims.push(bx(0.07, 0.1, head - riser, a, hd + 0.02, riser), bx(0.07, 0.1, head - riser, b, hd + 0.02, riser));
       }
       const pane = put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
+      if (p.use !== 'empty_shop') {
+        // the window's warm light on the pavement in front of it (opacity from the shop-window hours each frame)
+        const [sx, sy] = at(0, hd + 1.7);
+        const sg = new THREE.PlaneGeometry(w - 1.8, 3.4);
+        sg.rotateX(-Math.PI / 2);
+        sg.translate(sx, Lv + 0.028, -sy);
+        put(g, [sg], M.spill, 'window spill');
+      }
       if (inside) {
         // the pale day veil on the glass fades as night comes on, so no day sky shows in it after dark
         const full = M.streetGlass.opacity;
@@ -714,6 +777,7 @@ export function buildMapTown(scene, offset, renderer) {
     // cast-iron rainwater goods: a gutter along each eaves and a pipe down by the party wall
     put(g, [bx(w, 0.11, 0.1, 0, hd + 0.3, H - 0.06), bx(w, 0.11, 0.1, 0, -hd - 0.3, H - 0.06), bx(0.08, 0.08, H - 0.1, -hw + 0.16, hd + 0.07, 0), bx(0.08, 0.3, 0.08, -hw + 0.16, hd + 0.18, H - 0.12), bx(0.08, 0.08, H - 0.1, hw - 0.16, -hd - 0.07, 0), bx(0.08, 0.3, 0.08, hw - 0.16, -hd - 0.18, H - 0.12)], M.iron, 'gutters and pipes');
     put(g, sashes, M.sash, 'windows');
+    put(g, sashesLit, M.sashLit, 'lit windows');
     put(g, stone, M.trim, 'sills and lintels');
     put(g, trims, kind === 'shop' ? paint('#d8d2c0') : paint('#8a5a3c'), 'trim');
     // its doors, each at its whitelist place
@@ -1219,6 +1283,20 @@ export function buildMapTown(scene, offset, renderer) {
   // the lamp heads' own light: a lens that burns with the lamp state and a soft halo round it, as the prototype
   // town's lamps do (effects.js sets their colour, size and opacity each frame from lightState). Presentation only.
   mapTown.lampLens = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.2, 0.15) });
+  // a lamp's warm pool on the pavement below it: a soft additive ellipse that follows the lamp state each frame
+  mapTown.poolMat = new THREE.MeshBasicMaterial({
+    map: glowTex(),
+    color: new THREE.Color(1.0, 0.5, 0.16),
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    depthWrite: false,
+    fog: false,
+    opacity: 0,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+  const poolGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   for (const c of MAP.lamp_columns) {
     if (!inZone(c.x, c.y)) continue;
     // the drawn post also lights the ground, in the map's own frame (light.js addLamp)
@@ -1234,6 +1312,11 @@ export function buildMapTown(scene, offset, renderer) {
     sp.visible = false;
     root.add(sp);
     mapTown.halos.push({ s: sp, base: 4.2 });
+    const pl = new THREE.Mesh(poolGeo, mapTown.poolMat);
+    pl.position.set(hx, surface(hx, hy) + 0.03, -hy);
+    pl.scale.set(15, 1, 10);
+    pl.frustumCulled = false;
+    root.add(pl);
     add('#8f8d84', cyl(0.07, 0.11, h, c.x, c.y, z, 8));
     add('#8f8d84', box(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
     add('#3a3d3b', box(t[0] ? 0.62 : 0.2, t[0] ? 0.2 : 0.62, 0.16, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.12));
