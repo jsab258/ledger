@@ -324,13 +324,22 @@ export function slateTex() {
     x = c.getContext('2d');
   x.fillStyle = '#17181b';
   x.fillRect(0, 0, S, S);
-  for (let r = 0; r < 12; r++)
+  // courses of overlapping slates: each course a slightly different tone, each slate its own, with the shadow
+  // line under every course and a mossy damp at the lower edge of the tile
+  for (let r = 0; r < 16; r++)
     for (let i = -1; i < 9; i++) {
-      x.fillStyle = jit('#2b2e35', 0.35);
-      x.fillRect(i * 32 + (r % 2 ? 16 : 0) + 1, (r * S) / 12 + 1, 30, S / 12 - 1.5);
+      x.fillStyle = jit('#2b2e35', 0.45);
+      x.fillRect(i * 32 + (r % 2 ? 16 : 0) + 1, (r * S) / 16 + 1, 30, S / 16 - 2);
+      x.fillStyle = 'rgba(6,8,10,0.55)';
+      x.fillRect(i * 32 + (r % 2 ? 16 : 0) + 1, (r * S) / 16 + S / 16 - 3, 30, 2);
     }
-  speckle(x, S, 2500, 0.2);
-  speckle(x, S, 300, 0.25, '120,140,90');
+  speckle(x, S, 3200, 0.24);
+  speckle(x, S, 520, 0.3, '112,132,84');
+  // wet slate keeps a low sheen along the courses: a few pale streaks, held faint so the roof stays dark
+  for (let i = 0; i < 40; i++) {
+    x.fillStyle = `rgba(150,164,176,${0.03 + (i % 5) * 0.01})`;
+    x.fillRect(rr() * S, rr() * S, 2, 8 + rr() * 18);
+  }
   return tex(c);
 }
 export function groundTex(kind) {

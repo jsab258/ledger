@@ -155,8 +155,14 @@ export function initRenderer(cv) {
         float cl = texture2D(tNoise, cp * 0.16 + vec2(0.03, 0.61)).g * 0.60
                  + texture2D(tNoise, cp * 0.41 + vec2(0.37, 0.12)).b * 0.28
                  + texture2D(tNoise, cp * 0.93 + vec2(0.71, 0.44)).r * 0.12;
-        float deck = smoothstep(0.30, 0.80, cl);
-        c *= 0.92 * (0.93 + 0.09 * v1 + 0.045 * v2) * (1.0 - 0.15 * deck * (1.0 - 0.55 * pow(1.0 - h, 2.0)));
+        // a second, finer octave tears the cloud edges, so the deck has ragged edges instead of smooth blobs
+        float ce = texture2D(tNoise, cp * 1.7 + vec2(0.53, 0.9)).r - 0.5;
+        float deck = smoothstep(0.28 - ce * 0.12, 0.78 - ce * 0.12, cl);
+        // heavy bases overhead, pale breaks between them; the deck darkens the sky by a third at its thickest,
+        // so the overcast has form without the sky going to a white or a black wall
+        c *= 0.93 * (0.93 + 0.09 * v1 + 0.045 * v2) * (1.0 - 0.34 * deck * (0.7 + 0.3 * pow(1.0 - h, 1.5)));
+        // the thinnest part of the deck catches the pale sky above it, a soft silver edge on each break
+        c += (cHor * 0.16) * smoothstep(0.10, 0.0, abs(cl - 0.5)) * (1.0 - deck) * pow(1.0 - h, 0.8);
         c += vec3(0.018, 0.016, 0.010) * pow(1.0 - h, 3.0) * smoothstep(0.25, 0.8, v1);
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.6;
@@ -184,17 +190,31 @@ export function initRenderer(cv) {
       uniform vec3 uOld; uniform vec3 cSky; uniform float uTime; uniform sampler2D tNoise; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uSodium; varying vec3 vWp;
       void main(){ vec2 n = (texture2D(tNoise, vWp.xz * 0.045 + vec2(uTime * 0.011, uTime * 0.017)).rg - 0.5) + (texture2D(tNoise, vWp.xz * 0.16 - vec2(uTime * 0.021, uTime * 0.013)).ba - 0.5) * 0.6;
         vec3 V = normalize(cameraPosition - uOld - vWp); float fres = 0.03 + 0.97 * pow(1.0 - max(V.y, 0.0), 4.0);
-        vec3 c = mix(vec3(0.010, 0.017, 0.018), cSky, clamp(fres * 0.6 + n.x * 0.25, 0.0, 1.0));
+        // the water is dark; only the part of the sky near the horizon sits in it, and the chop breaks that
+        // reflection up, so the grazing view does not turn the harbour into one pale sheet
+        float chop = smoothstep(0.30, 0.72, texture2D(tNoise, vWp.xz * 0.55 + vec2(uTime * 0.03, -uTime * 0.02)).g + n.y * 0.25);
+        vec3 c = mix(vec3(0.010, 0.017, 0.018), cSky * 0.78, clamp(fres * 0.40 * (0.55 + 0.45 * chop) + n.x * 0.12, 0.0, 1.0));
         float dq = max(vWp.z - 62.0, 0.0);
         float lamp = texture2D(uLampMap, (vec2(vWp.x + n.x * (5.0 + dq * 0.35), 49.0 + n.y * 3.0) - uLampOrg) * uLampInv).r * uLampOn.x;
         c += uSodium * lamp * exp(-dq * 0.03) * (0.5 + 1.6 * max(n.y + 0.2, 0.0)) * step(0.0, vWp.z) * 1.5;
-        float sw = texture2D(tNoise, vWp.xz * 0.42 + vec2(uTime * 0.05, -uTime * 0.035)).r; c += cSky * pow(sw, 6.0) * 0.5 * fres;      // glints on the chop
+        // the low light breaks on the crests as sparse glints, brightest where the chop faces the light,
+        // rather than a broad wash of sky over the whole surface
+        float sw = texture2D(tNoise, vWp.xz * 0.42 + vec2(uTime * 0.05, -uTime * 0.035)).r;
+        float along = max(dot(normalize(vWp.xz - cameraPosition.xz + 1e-3), vec2(0.94, 0.34)), 0.0);
+        c += cSky * pow(sw, 14.0) * fres * (0.18 + 0.55 * chop) * (0.25 + 0.75 * pow(along, 2.0)) * 0.9;
         // long swell rolling in from the river mouth: broad bands of tone, so the sea has form and not one flat sheet
         float swell = texture2D(tNoise, vWp.xz * vec2(0.012, 0.05) + vec2(0.0, uTime * 0.015)).g;
-        c *= 0.86 + 0.26 * swell;
+        c *= (0.80 + 0.30 * swell) * (0.92 + 0.08 * chop);
+        // held below the white point: the harbour never blows out, however low the eye looks along it
+        c = min(c, vec3(0.44, 0.455, 0.46));
         float far = smoothstep(120.0, 300.0, vWp.z); c += uSodium * uLampOn.x * far * smoothstep(0.55, 0.85, texture2D(tNoise, vec2(vWp.x * 0.0035, 0.21)).g) * (0.3 + 0.7 * texture2D(tNoise, vWp.xz * vec2(0.02, 0.004) + uTime * 0.01).b) * 0.9;      // the far bank's lamps, drawn out across the river
         gl_FragColor = vec4(c, 1.0);
-        #include <fog_fragment>
+        // the harbour keeps its own thinner haze: at the eye's grazing look the global fog saturates to a pale
+        // wall, so the water fades on a longer curve and toward a darker air, and the far bank goes soft instead
+        // of blowing white
+        float fd = vFogDepth * fogDensity * 0.55;
+        float ff = 1.0 - exp(-fd * fd);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor * 0.80, ff);
       }`,
   });
   for (const k of ['uTime', 'tNoise', 'uLampMap', 'uLampOrg', 'uLampInv', 'uLampOn', 'uSodium', 'uOld'])

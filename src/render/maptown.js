@@ -355,15 +355,16 @@ function ghostTex(text, sub) {
   x.font = '600 30px Oswald, sans-serif';
   x.fillStyle = 'rgba(226,216,190,0.40)';
   x.fillText(sub, w / 2, 132);
-  // paint loss: chips and long weather streaks, so it reads as part of the wall
+  // paint loss: chips and long weather streaks, so it reads as part of the wall; kept light enough that the
+  // words still read as words, faded rather than dissolved
   x.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 700; i++) {
-    x.fillStyle = `rgba(0,0,0,${0.15 + hash('gh', '' + i) * 0.75})`;
-    x.fillRect(hash('gx', '' + i) * w, hash('gy', '' + i) * h, 1 + hash('gw', '' + i) * 10, 1 + hash('ghh', '' + i) * 5);
+  for (let i = 0; i < 260; i++) {
+    x.fillStyle = `rgba(0,0,0,${0.08 + hash('gh', '' + i) * 0.34})`;
+    x.fillRect(hash('gx', '' + i) * w, hash('gy', '' + i) * h, 1 + hash('gw', '' + i) * 7, 1 + hash('ghh', '' + i) * 3);
   }
-  for (let i = 0; i < 16; i++) {
-    x.fillStyle = 'rgba(0,0,0,0.45)';
-    x.fillRect(hash('gv', '' + i) * w, 0, 3 + hash('gvw', '' + i) * 12, h);
+  for (let i = 0; i < 8; i++) {
+    x.fillStyle = 'rgba(0,0,0,0.24)';
+    x.fillRect(hash('gv', '' + i) * w, 0, 2 + hash('gvw', '' + i) * 8, h);
   }
   x.globalCompositeOperation = 'source-over';
   return tex(c, false);
@@ -528,7 +529,9 @@ export function buildMapTown(scene, offset, renderer) {
     contact: new THREE.MeshBasicMaterial({ map: contactTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     // the warm pool a lit shop throws across the wet pavement, low enough not to read as a light box of its own
     spill: new THREE.MeshBasicMaterial({ map: glowTex(), color: new THREE.Color(0.82, 0.48, 0.19), transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }),
-    water: new THREE.MeshStandardMaterial({ color: '#2b3a3b', roughness: 0.28, metalness: 0.3 }),
+    // the harbour floor under the shader water: dark, matt and non-metal, so the low sun does not strike one
+    // broad specular sheet off a flat plane and blow the whole estuary white
+    water: new THREE.MeshStandardMaterial({ color: '#1d2a2c', roughness: 0.74, metalness: 0.0 }),
     iron: paint('#1b1d1e'),
     trim: lit(new THREE.MeshLambertMaterial({ color: '#b7ae9a', vertexColors: true }), { macro: 0.2 }),
     wood: paint('#5a4630'),
@@ -691,6 +694,14 @@ export function buildMapTown(scene, offset, renderer) {
   }
   const drop = MAP.quay_edges[0].drop_to_water_m;
   put(G, [flat(ZONE.x0 - 600, -1600, ZONE.x1 + 900, -7.3, -drop, 6)], M.water, 'the harbour');
+  // the wall's own shadow and the wet dark at its foot, lying on the water: without it the harbour starts at a
+  // bright hard seam where the reflection changes from stone to sky
+  for (const e of MAP.quay_edges) {
+    const [[ax, ay], [bx, by]] = e.pts;
+    if (ay !== by || Math.max(ax, bx) < ZONE.x0 || Math.min(ax, bx) > ZONE.x1 + 120) continue;
+    const x0 = Math.max(Math.min(ax, bx), ZONE.x0 - 600), x1 = Math.min(Math.max(ax, bx), ZONE.x1 + 900);
+    put(G, [flat(x0, ay - 3.1, x1, ay, -1.53, 4)], new THREE.MeshBasicMaterial({ color: '#0c1113', transparent: true, opacity: 0.42, depthWrite: false }), 'water at the wall');
+  }
 
   // ---------- doors: only the whitelist's, each once ----------
   const mapDoor = new Map(MAP.doors.map((d) => [d.id, d]));
@@ -845,13 +856,21 @@ export function buildMapTown(scene, offset, renderer) {
         const [x, y] = at(cu, 0);
         return tbox(along ? 0.98 : 0.58, along ? 0.58 : 0.98, 1.62, x, y, top + rise - 0.52);
       })()], brick, 'stack', top + rise);
+      // a corbelled course at the foot of the stack and a cement flaunching under the pots, so the stack
+      // grows out of the roof and the pots sit in mortar instead of on a bare box
+      {
+        const [x, y] = at(cu, 0);
+        put(g, [tbox(along ? 1.1 : 0.7, along ? 0.7 : 1.1, 0.1, x, y, top + rise - 0.58)], brick, 'stack corbel', top + rise);
+        put(g, [tbox(along ? 1.04 : 0.66, along ? 0.66 : 1.04, 0.07, x, y, top + rise - 0.46)], paint('#3a332c'), 'stack corbel shadow');
+      }
       put(g, [
         bx(1.0, 0.64, 0.07, cu, 0, H + rise + 1.06),
       ], paint('#4a443c'), 'stack cap', top + rise);
-      for (const k of [-0.24, 0.24]) {
+      pots.push(cyl(0.3, 0.24, 0.11, at(cu, 0)[0], at(cu, 0)[1], top + rise + 1.12, 10));
+      for (const k of [-0.27, 0.27, 0]) {
         const [x, y] = at(cu, k);
         const ph = 0.34 + hash(p.id, 'pot' + k) * 0.24, pr = 0.085 + hash(p.id, 'potr' + k) * 0.03;
-        pots.push(cyl(pr, pr * 1.22, ph, x, y, top + rise + 1.13, 10));
+        pots.push(cyl(pr, pr * 1.22, ph, x, y, top + rise + 1.23, 10));
       }
       if (hash(p.id, 'aerial') < 0.4) {
         const [x, y] = at(cu, 0.15), a = [];
@@ -941,6 +960,19 @@ export function buildMapTown(scene, offset, renderer) {
         trims.push(bx(0.07, 0.1, head - riser, a, hd + 0.02, riser), bx(0.07, 0.1, head - riser, b, hd + 0.02, riser));
       }
       const winTex = shopWinTex(p.use, p.id);
+      // glazing bars divide the big window into lights, with a transom above the display, so the shop glass is
+      // not one flat sheet; painted the same cream as the rest of the joinery
+      const bars = [];
+      for (const [a, b] of spans) {
+        for (let u = a + 0.86; u < b - 0.25; u += 0.86) bars.push(bx(0.06, 0.05, head - riser, u, hd + 0.045, riser));
+        bars.push(bx(0.06, b - a, 0.05, (a + b) / 2, hd + 0.045, riser + (head - riser) * 0.66));
+        bars.push(bx(0.06, b - a, 0.04, (a + b) / 2, hd + 0.045, riser + 0.05));
+      }
+      put(g, bars, paint(fb), 'shop glazing bars', Lv);
+      const fittings = [];
+      for (const [z0, bw, bh] of [[1.12, 0.34, 0.09], [0.9, 0.28, 0.045]])
+        fittings.push(bx(0.035, bw, bh, fu, hd + 0.075, z0));
+      put(g, fittings, paint('#9a7c3c'), 'door push plate and letterbox', Lv);
       const pane = put(g, panes, inside ? M.streetGlass : L({ map: winTex, emissive: new THREE.Color('#53390f'), emissiveMap: winTex }), inside ? 'shop glass' : 'shop window');
       if (inside) {
         // the pale day veil on the glass fades as night comes on, so no day sky shows in it after dark
@@ -1004,6 +1036,28 @@ export function buildMapTown(scene, offset, renderer) {
       flank.push(bx(0.06, 0.34, 0.2, side + s * 0.03, -hd + 0.9, 2.3));
       for (const [v, z] of [[-1.7, 4.7], [-1.7, 6.1], [-1.0, 5.4], [0.7, 5.0]]) flank.push(bx(0.05, 0.19, 0.19, side + s * 0.025, v, z));
       put(g, flank, M.iron, 'flank rainwater and iron', Lv);
+      // a gable end this size never stays plain: a bricked-up window, its stone lintel and sill still in place;
+      // iron tie plates on the upper courses; a flue scar and a weather stain under the coping
+      {
+        const wv = -hd * 0.15, ww2 = 1.15, wh2 = 1.5;
+        if (hash(p.id, 'brickup') < 0.7) {
+          const fill = L({ map: brick.map, color: new THREE.Color(0.80, 0.75, 0.70), side: THREE.DoubleSide });
+          put(g, [bx(0.03, ww2, wh2, side + s * 0.035, wv, 2.15)], fill, 'bricked-up opening');
+          put(g, [bx(0.1, ww2 + 0.24, 0.14, side + s * 0.06, wv, 2.15 + wh2)], M.stone, 'bricked-up lintel', Lv);
+          put(g, [bx(0.12, ww2 + 0.2, 0.09, side + s * 0.07, wv, 2.12)], M.stone, 'bricked-up sill', Lv);
+        }
+        const ties = [];
+        for (const [v, z] of [[-hd * 0.55, 4.3], [hd * 0.45, 4.1], [-hd * 0.2, 5.9]]) {
+          ties.push(bx(0.035, 0.26, 0.07, side + s * 0.03, v, z));
+          ties.push(bx(0.035, 0.07, 0.26, side + s * 0.03, v, z));
+        }
+        put(g, ties, M.iron, 'gable tie plates', Lv);
+        // a flue scar: the ghost of a chimney breast, a soot-dark band down the wall
+        put(g, [bx(0.02, 0.5, Math.min(H - 1.4, 3.0), side + s * 0.028, hd * 0.62, 1.5)], paint('#3a3330'), 'flue scar', Lv);
+        // the weather stain under the coping: three translucent smears of decreasing strength, wider at the top
+        for (const [wv2, z0, hh, op] of [[0.9, H - 0.15, 1.9, 0.16], [0.55, H - 0.15, 3.2, 0.10], [0.3, H - 0.15, 4.6, 0.06]])
+          put(g, [bx(0.015, wv2, hh, side + s * 0.02, -hd * 0.15, z0 - hh / 2)], new THREE.MeshBasicMaterial({ color: '#20241f', transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 'coping stain');
+      }
       if ((kind === 'shop' || st > 1) && hash(p.id, 'ghost') < 0.45) {
         const [gx, gy] = at(side + s * 0.03, -0.2);
         const gw = Math.min(d * 0.55, 4.0), gh = gw * 0.375;

@@ -663,8 +663,8 @@ export function stepExtras(dt, t, n, w, hour, hor, fog, cam, inside) {
     m.material.color.copy(hor).lerp(_d.set(n > 0.5 ? 0x030304 : 0x1a1d20), k * (1 - n * 0.35) + n * 0.5);
   }
   X.far.material.opacity = n * 0.95 * (1 - 0.6 * w.mist);
-  X.mistM.uniforms.cFog.value.copy(fog).lerp(_d.set(0xffffff), 0.12 * (1 - n));
-  X.mistM.uniforms.uAmt.value = 0.16 + w.mist * 0.40 + n * 0.10 + (hour < 9 ? 0.12 : 0);
+  X.mistM.uniforms.cFog.value.copy(fog).multiplyScalar(0.88);
+  X.mistM.uniforms.uAmt.value = 0.10 + w.mist * 0.26 + n * 0.08 + (hour < 9 ? 0.05 : 0);
   const open = hour >= 6 && hour < 23.6 ? 1 : 0.15;
   X.halo.opacity = n;
   for (const m of X.lit) m.opacity = n;
