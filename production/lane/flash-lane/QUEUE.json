@@ -5,8 +5,8 @@
  "claude_line_why": "his pick A of 11 Dec 16:54 (raise it to 92% so all twelve points finish tonight); 90% before, the advisor's recommendation of 13:46",
  "next_week_line": 85,
  "next_week_why": "his pick A of 11 Dec 17:04: from Monday's reset the lane stops at the same 85% line as the build (75% was the advisor's own figure, never his)",
- "lane_rate": 1.0,
- "lane_rate_why": "Claude points per lane session hour assumed until measured (safe side); readings correct it every two hours",
+ "lane_rate": 0.3,
+ "lane_rate_why": "measured 12 Dec 11:55: readings 87% at 16:14 and 90% at 08:13 (11 Dec to 12 Dec) against about 12 lane session hours, advisor included: about 0.25 a lane hour; 0.3 kept as the margin. The guessed 1.0 stopped the lane at 11:40 with the week at 90%.",
  "reading_max_hours": 30,
  "deepseek": {
   "credit": 21.0,
