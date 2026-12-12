@@ -94,6 +94,49 @@
    "max_slices": 2
   },
   {
+   "id": "V02",
+   "title": "The checking tool's mends corrected after Claude's check",
+   "brief": "jobs/V02-verify-mech-second.md",
+   "base": "origin/flash-lane/V01",
+   "fetch": [
+    "stage-1-build",
+    "stage-1-wip/A4",
+    "stage-1-wip/A5",
+    "stage-1-wip/A6",
+    "stage-1-wip/C5",
+    "flash-lane/J02",
+    "flash-lane/R10",
+    "flash-lane/V01"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 2
+  },
+  {
+   "id": "R12",
+   "title": "A second Claude check of the checking tool (API credit)",
+   "kind": "review",
+   "brief": "jobs/REVIEW-V02.md",
+   "after": [
+    "V02"
+   ],
+   "max_slices": 2,
+   "context": [
+    "origin/flash-lane/R10:lane/REVIEW.md",
+    "origin/flash-lane/V02:lane/REPORT.md",
+    "diff:origin/flash-lane/V01..origin/flash-lane/V02:tools/lane/build/verify_mech.py,tools/lane/build/cover_check.py,build/notes/VERIFY-MECH-NOTE.md"
+   ]
+  },
+  {
    "id": "L04a",
    "title": "The street dressed the Saltline way, part 1: materials made in code",
    "brief": "jobs/L04a-materials.md",
