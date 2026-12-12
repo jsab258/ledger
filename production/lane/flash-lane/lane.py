@@ -558,7 +558,19 @@ def begin(a):
                 job["id"], k + 1, jd, jd, ", ".join(order[k % 2]), d, k + 1))
     slp = os.path.join(HOME, "saltline", "saltline.html")
     if any(j.get("saltline_source") or j.get("saltline_wanted") for j in workers) and not (os.path.exists(slp) and os.path.getsize(slp) > 500000):
-        say("saltline: needed")
+        # the Artifact tool saves Saltline's raw page under the session's tool results even when its summary says
+        # "no code" (12 Dec 09:15: the runner trusted the summary); take the saved page if this session read it already
+        import glob
+        saved = [f for pat in ("/root/.claude/projects/*/tool-results/artifact-0bf14e33-*.html",
+                               os.path.expanduser("~/.claude/projects/*/tool-results/artifact-0bf14e33-*.html"))
+                 for f in glob.glob(pat) if os.path.getsize(f) > 500000]
+        if saved:
+            os.makedirs(os.path.dirname(slp), exist_ok=True)
+            shutil.copy(max(saved, key=os.path.getsize), slp)
+            say("saltline: saved page found and copied (%d KB)" % (os.path.getsize(slp) // 1024))
+        else:
+            say("saltline: needed (do the Artifact read; its header line says 'raw HTML saved to PATH': copy that file to %s. "
+                "The summary under the header says no code is included; that is wrong, the code is in the saved file)" % slp)
     if browser and not os.path.isdir(os.path.join(HOME, "ready-start")):
         say("ready-start: needed")
     if workers:
