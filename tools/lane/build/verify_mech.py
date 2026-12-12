@@ -1005,6 +1005,18 @@ def selftest():
         "json.dump(data,open(out,'w'))\nsys.exit(0)\n")
     open(os.path.join(repo, "test", "oracles", "A10", "README.md"), "w").write(
         "# A10's oracles\n\nThe second route is applied inside the oracles, route: internal, from LEDGER_ROUTE.\n")
+    # finding 2: an oracle name with a hyphen after its id; the rerun's --only id must isolate it
+    os.makedirs(os.path.join(repo, "test", "oracles", "A11"))
+    open(os.path.join(repo, "test", "oracles", "A11", "run.mjs"), "w").write(
+        "# node test/oracles/A11/run.mjs [--out RESULT.json] [--route P|R|pick] [--only O1,O2]\n"
+        "import sys,os,json\na=sys.argv\nout=a[a.index('--out')+1]\n"
+        "only=a[a.index('--only')+1] if '--only' in a else None\n"
+        "cnt=os.path.join(os.path.dirname(out),'count-A11')\nn=int(open(cnt).read()) if os.path.exists(cnt) else 0\n"
+        "open(cnt,'w').write(str(n+1))\n"
+        "o2=(n!=0) if only is None else (only=='O2')\n"
+        "data=[{'oracle':'A11-O1','pass':True,'detail':'ok'},"
+        "{'oracle':'A11-O2 the grey-day route oracle','pass':o2,'detail':{'routeApplied':True}}]\n"
+        "json.dump(data,open(out,'w'))\nsys.exit(0 if o2 else 1)\n")
     open(os.path.join(repo, "build", "DECISIONS.md"), "w").write("# Decisions\n")
     open(os.path.join(repo, "build", "HANDOFF.json"), "w").write(json.dumps({"kind": "slice", "step": "A9"}))
     g("add", "-A")
@@ -1135,6 +1147,9 @@ def selftest():
     # finding 2: the --only id is the O-number, never the text after the last hyphen
     chk("finding 2: the --only id is the O-number (C5-O6 from 'C5-O6 the grey-day view ...')",
         only_id("C5-O6 the grey-day view passes the rubric") == "O6" and only_id("A9-O2") == "O2")
+    r = c3(ctx("A11"))
+    chk("finding 2: the route rerun isolates the O-number, so the passing rerun is counted ('failed 1 of 4')",
+        r["status"] == "flagged" and "failed 1 of 4" in r["detail"], r["detail"])
 
     # fault 2: an oracle reporting a judge is owed is the verifier's red, not the step's fail
     mode("judge")

@@ -94,7 +94,7 @@ Not mended: the script does not compare its build id with the one the builder re
 
 J02 replayed the command on A4, A5, A6 attempt 1 and C5 (11 Dec 2026) and listed ten faults in
 lane/SCRIPT-FAULTS.md. Six blocked a Monday landing: 2, 3, 4, 5, 7 and 10. All six are mended, and 1
-and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 40 of 40 (about 19 s).
+and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 41 of 41 (about 21 s).
 
 - 2, a judge-owed oracle read as fail. `twice` reads the detail's misses: when every miss is a judge-owed
   phrasing ("judge owed", "no verdicts record", "no record at") the oracle is `flagged` and listed as
