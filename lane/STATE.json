@@ -1,0 +1,16 @@
+{
+ "id": "R13",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261212-2008",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": "— the plan text for every visible mend is as decided, but the advisor should not take the diff as it stands: the 600-steps-versus-10-seconds mismatch must be fixed, the unrun C7 oracle must be treated"
+ }
+}
