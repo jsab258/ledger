@@ -94,7 +94,7 @@ Not mended: the script does not compare its build id with the one the builder re
 
 J02 replayed the command on A4, A5, A6 attempt 1 and C5 (11 Dec 2026) and listed ten faults in
 lane/SCRIPT-FAULTS.md. Six blocked a Monday landing: 2, 3, 4, 5, 7 and 10. All six are mended, and 1
-and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 35 of 35 (about 13 s).
+and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 40 of 40 (about 19 s).
 
 - 2, a judge-owed oracle read as fail. `twice` reads the detail's misses: when every miss is a judge-owed
   phrasing ("judge owed", "no verdicts record", "no record at") the oracle is `flagged` and listed as
@@ -130,6 +130,36 @@ and 6 as well; 8 and 9 are notes and stay as they were. The selftest is now 35 o
 - 8 and 9 are not mended: a reading-only detail is still compared (the note's shortfall 5), and the monitor
   half still runs run_base.mjs with its cost when it cannot speak to the build. Neither changes a verdict
   from pass to fail.
+
+## R10's review and what changed after it
+
+R10 (a fresh Claude check, 12 December 2026) found the V01 mends sound for faults 2, 5, 6 and 10, and
+acceptable for the heartbeat, but fault 1's loosening of check 3's evidence rule had to be fixed first.
+The mends in this second pass, each with a selftest:
+
+- 1, check 3 accepted a route as applied when one seed showed it and another did not. `route_evidence`
+  now reads every oracle's detail and the top-level records; any explicit not-applied (`routeApplied`
+  false or null, `applied` null or false, `complete` false) is "unshown" and decides, and `complete`
+  true counts only inside an applied object or beside the route's name. Check 3 requires every run on
+  every seed to show it; one seed shown and one not is flagged. Selftest: "a route shown on one seed
+  and explicitly not applied on the other is flagged, never a pass".
+- 2, the `--only` rerun id was the text after the last hyphen. `only_id` takes the O-number ("C5-O6
+  the grey-day view ..." gives O6). Selftest: the id extraction case, and the route reruns now isolate
+  the oracle they mean.
+- 3, check 3's judged and not-valid labels read one run's detail. Every failing run's detail is read
+  now; a machine miss in any run goes to the "failed k of n" tally and fails. Selftest: "a machine miss
+  in one run beside a judged miss in the other fails c3, never hides as judged".
+- 4, check 1 matched "heartbeat" in the author name and looked only at the last commit on a state
+  path. It now matches the heartbeat's whole commit identities and names each heartbeat commit by hash
+  and file list; every commit that changed build/STATE.json or build/flash/* must be the heartbeat's
+  own, so a builder's edit before a later heartbeat commit still fails; a heartbeat commit touching
+  another path is reported, not a breach, when the guard is otherwise clean. Selftests: all three
+  cases.
+- 5, the review's missing selftest: a runner with no `--route` whose folder names LEDGER_ROUTE (C5's
+  shape) is run with the route and passes, never n/a.
+
+A small extra: the shell's exported LEDGER_ROUTE is removed from the base environment, so check 2's
+plain runs are never coloured by a route meant for check 3; check 3 passes the route explicitly.
 
 ## How to measure the saving on two steps (his one-change rule)
 

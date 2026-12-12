@@ -184,21 +184,85 @@ def internal_route(copy, step):
     return False
 
 
-def route_evidence(raw, got):
-    """shown / unshown / missing: whether a route run's file shows the route applied.
+def _route_flags(obj, in_applied=False):
+    """(shown, unshown) from one parsed detail: only keys that describe a route count.
 
-    The oracle's own detail is the first source (A4's routeApplied, C5's routes.applied); runners that keep it
-    in a top-level records array (A5, A6) are searched next, never a name mentioned anywhere else.
+    routeApplied true is shown, false or null is an explicit not-applied; an applied null or false is not
+    applied; complete true counts only inside an applied object or beside the route's own name, never as a
+    stray key. Any explicit not-applied anywhere in the detail decides, even beside a shown one.
     """
-    details = " ".join(d for _, d in (got or {}).values())
-    if re.search(r'"(routeApplied|complete)": true', details):
-        return "shown"
-    if isinstance(raw, dict) and isinstance(raw.get("records"), list) and \
-            re.search(r'"(routeApplied|complete)": true', json.dumps(raw["records"])):
-        return "shown"
-    if re.search(r'"routeApplied": (false|null)|"applied": null|"complete": false', details):
+    shown, unshown = False, False
+
+    def walk(o, in_applied):
+        nonlocal shown, unshown
+        if isinstance(o, dict):
+            if "routeApplied" in o:
+                if o["routeApplied"] is True:
+                    shown = True
+                else:
+                    unshown = True
+            if "applied" in o:
+                a = o["applied"]
+                if a is None or a is False:
+                    unshown = True
+                elif a is True:
+                    shown = True
+                elif isinstance(a, dict):
+                    walk(a, True)
+            if in_applied and "complete" in o:
+                if o["complete"] is True:
+                    shown = True
+                else:
+                    unshown = True
+            elif "complete" in o and o.get("route"):
+                if o["complete"] is True:
+                    shown = True
+                else:
+                    unshown = True
+            for k, v in o.items():
+                if k not in ("routeApplied", "applied", "complete"):
+                    walk(v, in_applied)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, in_applied)
+
+    walk(obj, in_applied)
+    return shown, unshown
+
+
+def route_evidence(raw, got):
+    """shown / unshown / missing: whether one route run's file shows the route applied.
+
+    Every oracle's own detail and the top-level records array (A5, A6) are read. An explicit not-applied
+    anywhere is "unshown" even when another oracle shows it; "shown" needs at least one route's evidence.
+    """
+    shown = unshown = False
+    for _, d in (got or {}).values():
+        try:
+            obj = json.loads(d)
+        except (TypeError, ValueError):
+            obj = d
+        if isinstance(obj, str):
+            low = obj.lower()
+            unshown = unshown or any(x in low for x in ('"routeapplied": false', '"applied": null', '"complete": false'))
+            shown = shown or any(x in low for x in ('"routeapplied": true', '"complete": true'))
+            continue
+        s, u = _route_flags(obj)
+        shown, unshown = shown or s, unshown or u
+    if isinstance(raw, dict) and isinstance(raw.get("records"), list):
+        s, u = _route_flags(raw["records"])
+        shown, unshown = shown or s, unshown or u
+    if unshown:
         return "unshown"
+    if shown:
+        return "shown"
     return "missing"
+
+
+def only_id(oracle):
+    """The oracle's O-number: O6 from 'C5-O6 the grey-day view ...', never the text after the last hyphen."""
+    m = re.search(r"\bO\d+\b", oracle or "")
+    return m.group(0) if m else oracle
 
 
 class Ctx:
@@ -214,6 +278,8 @@ class Ctx:
         self.n = 0              # result files written
         self.last_raw = None    # the last run's result file, for check 3's records
         self.env = dict(os.environ, LEDGER_READY_START=ready, LEDGER_NODE_MODULES=os.path.join(ready, "node_modules"))
+        # a route exported by the shell colours only check 3's route runs, never the plain oracles of check 2
+        self.env.pop("LEDGER_ROUTE", None)
         # each step's runner writes its door logs where STEP_LOG_DIR says (A1/common-logs.mjs, A4/a4lib.mjs, A6/a6lib.mjs:
         # the system temp folder by default); every step's is pointed into SCRATCH/doorlogs, which check 5 reads
         self.logs = os.path.join(scratch, "doorlogs")
@@ -341,28 +407,45 @@ def step_record(state, step):
     return {}
 
 
-def heartbeat_paths(c, mb):
-    """A heartbeat-authored commit may change only build/STATE.json and build/flash/*; anything else is named.
+# The heartbeat's own commit identities, whole: a builder can set any author name, so a substring search for
+# "heartbeat" is not evidence that a commit is the session's bookkeeping.
+HEARTBEAT_IDS = {
+    ("LEDGER build heartbeat", "noreply@anthropic.com"),
+    ("LEDGER heartbeat", "noreply@anthropic.com"),
+    ("LEDGER heartbeat", "heartbeat@ledger.local"),
+    ("ledger-heartbeat", "heartbeat@ledger.local"),
+}
+STATE_PATH = lambda f: f == "build/STATE.json" or f.startswith("build/flash/")
 
-    J02 fault 1: when the base predates the heartbeat's own state commit the guard range includes it, and the
-    session's bookkeeping read as the builder's breach, stopping every check that runs code.
-    """
-    code, text = git(c.copy, "log", "--format=%H%x09%an", "%s..%s" % (mb, c.branch), "--no-merges", runner=c.runner)
-    hits = []
+
+def is_heartbeat(name, email):
+    return (name.strip(), email.strip()) in HEARTBEAT_IDS
+
+
+def commits_touching(c, mb, *paths):
+    """[(hash, author name, author email)] for every commit in the guard range changing any of paths."""
+    code, text = git(c.copy, "log", "--format=%H%x09%an%x09%ae", "%s..%s" % (mb, c.branch), "--no-merges",
+                     "--", *paths, runner=c.runner)
+    rows = []
     for line in (text or "").splitlines():
-        h, _, name = line.partition("\t")
-        if "heartbeat" not in name.lower():
+        parts = line.split("\t")
+        if len(parts) >= 3:
+            rows.append((parts[0], parts[1], parts[2]))
+    return rows
+
+
+def heartbeat_commits(c, mb):
+    """[(hash, [files])] for the range's heartbeat-authored commits, named by identity and its own file list."""
+    code, text = git(c.copy, "log", "--format=%H%x09%an%x09%ae", "%s..%s" % (mb, c.branch), "--no-merges", runner=c.runner)
+    out = []
+    for line in (text or "").splitlines():
+        parts = line.split("\t")
+        if len(parts) < 3 or not is_heartbeat(parts[1], parts[2]):
             continue
+        h = parts[0]
         code2, files = git(c.copy, "show", "--name-only", "--format=", h, runner=c.runner)
-        other = [f for f in (files or "").split() if f != "build/STATE.json" and not f.startswith("build/flash/")]
-        if other:
-            hits.append("heartbeat commit %s changed %s" % (h[:9], ", ".join(other[:5])))
-    return hits
-
-
-def last_author_heartbeat(c, mb, path):
-    code, text = git(c.copy, "log", "-1", "--format=%an", "%s..%s" % (mb, c.branch), "--", path, runner=c.runner)
-    return code == 0 and "heartbeat" in (text or "").lower()
+        out.append((h, [f for f in (files or "").split() if f]))
+    return out
 
 
 def c1(c):
@@ -374,23 +457,37 @@ def c1(c):
         return check("fail", "no merge base of %s and %s" % (c.branch, c.base))
     code, text = c.runner([sys.executable, c.tool("harness", "readonly_guard.py"), "--repo", c.copy, "--base", mb, "--head", c.branch])
     guarded = [l for l in text.splitlines() if l.startswith("GUARDED")]
-    hb = heartbeat_paths(c, mb)
+    hbs = heartbeat_commits(c, mb)
+    hb_other = [(h, fs) for h, fs in hbs if any(not STATE_PATH(f) for f in fs)]
+    # every commit that changed the state files must be the heartbeat's own, whichever commit came last:
+    # a builder's edit to STATE.json before a later heartbeat commit is still the builder's breach
+    state_intruders = [r for r in commits_touching(c, mb, "build/STATE.json", "build/flash")
+                       if not is_heartbeat(r[1], r[2])]
     if code == 0:
         out.append("read-only guard clean (%s..%s)" % (mb[:8], c.branch))
+        for h, files in hbs:
+            out.append("heartbeat commit %s changed %s (named, not a builder breach)" % (
+                h[:9], ", ".join(files[:6]) or "nothing"))
     elif code == 1 and guarded:
         paths = [l[len("GUARDED "):].split(":", 1)[0] for l in guarded]
-        own = all(p == "build/STATE.json" or p.startswith("build/flash/") for p in paths)
-        if own and not hb and all(last_author_heartbeat(c, mb, p) for p in paths):
-            out.append("read-only guard: the heartbeat's own state commit in the range changed %s (named, not a builder breach)" % (
-                ", ".join(paths[:6])))
+        own = all(STATE_PATH(p) for p in paths)
+        if own and not state_intruders:
+            named = "; ".join("heartbeat commit %s changed %s" % (h[:9], ", ".join(fs[:6]) or "nothing")
+                              for h, fs in hbs if any(STATE_PATH(f) for f in fs))
+            out.append("read-only guard: the heartbeat's own state commit in the range changed %s (named, not a builder breach: %s)" % (
+                ", ".join(paths[:6]), named or "no heartbeat commit found"))
         else:
             bad.append("read-only guard: " + "; ".join(guarded)[:400])
             breach = True
     else:  # exit 1 with no GUARDED line is the guard breaking (a git error's traceback), not a breach
         flag.append("read-only guard did not compare (exit %s): %s" % (code, last_line(text)))
-    if hb:
-        bad.append("; ".join(hb)[:400])
+    if state_intruders:
+        bad.append("a builder commit changed the heartbeat's state files: %s" % "; ".join(
+            "%s %s <%s>" % (h[:9], name, email) for h, name, email in state_intruders[:5]))
         breach = True
+    if hb_other:
+        flag.append("heartbeat commit %s changed %s (reported, not a builder breach where the guard is otherwise clean)" % (
+            ", ".join(h[:9] for h, _ in hb_other[:5]), ", ".join(sorted({f for _, fs in hb_other for f in fs if not STATE_PATH(f)})[:5])))
     code, text = c.runner(["bash", c.tool("tools", "lane", "build", "commit_guard.sh"), mb, c.branch], cwd=c.copy)
     if code == 0:
         out.append("commit guard clean")
@@ -482,7 +579,8 @@ def c3(c):
         return check("n/a", "the runner takes no --route and its oracles apply none: no second route (4.5: such steps run two seeds instead, c2)")
     extra = {"LEDGER_ROUTE": os.environ.get("LEDGER_ROUTE") or "pick"} if internal else None
     seeds = seeds_of(c.copy) if runner_takes(c.copy, c.step, "--seed") else [None]
-    units, judged, invalid, shown, unshown = {}, [], [], False, False
+    units, judged, invalid = {}, [], []
+    evidence = []           # one list of run verdicts ("shown"/"unshown"/"missing") per seed
     passing = 0
     for s in seeds:
         runs = []
@@ -492,29 +590,27 @@ def c3(c):
             if err:
                 return check("flagged", err)
             runs.append((got, c.last_raw))
-        ev = [route_evidence(raw, got) for got, raw in runs]
-        shown = shown or "shown" in ev
-        unshown = unshown or ("unshown" in ev and "shown" not in ev)
+        evidence.append([route_evidence(raw, got) for got, raw in runs])
         for o in runs[0][0]:
             st = [bool(r[0].get(o, (False,))[0]) for r in runs]
             if all(st):
                 passing += 1
                 continue
-            det = (runs[0][0].get(o) or runs[1][0].get(o) or (False, ""))[1]
-            if judge_owed(det):
-                if o not in judged:
-                    judged.append(o)
+            # every failing run's detail is read: a machine miss in any run is the game's, never hidden
+            details = [r[0].get(o, (False, ""))[1] for r in runs if not r[0].get(o, (False,))[0]]
+            hard = [d for d in details if not judge_owed(d) and not route_not_valid(d)]
+            if hard:
+                units.setdefault(o, []).append((s, [not x for x in st]))
                 continue
-            if route_not_valid(det):
-                if o not in invalid:
-                    invalid.append(o)
-                continue
-            units.setdefault(o, []).append((s, [not x for x in st]))
+            if any(judge_owed(d) for d in details) and o not in judged:
+                judged.append(o)
+            if any(route_not_valid(d) for d in details) and o not in invalid:
+                invalid.append(o)
     for o, per_seed in units.items():
         for s, tally in per_seed:
             for _ in range(c.reruns):
                 r, er = c.oracle_run(c.copy, c.step, "branch", route="pick" if takes_route else None,
-                                     seed=s, label="c3-re-" + o, only=[o.split("-")[-1]], extra_env=extra)
+                                     seed=s, label="c3-re-" + o, only=[only_id(o)], extra_env=extra)
                 tally.append(not bool(r and o in r and r[o][0]))
     counts = {o: (sum(sum(t) for _, t in per_seed), sum(len(t) for _, t in per_seed)) for o, per_seed in units.items()}
     red_all = [o for o, (k, n) in counts.items() if k == n]
@@ -529,9 +625,11 @@ def c3(c):
     if invalid:
         return check("flagged", "route pick: %s reported the route not valid for this run (the harness refused it, not the game)%s" % (
             ", ".join(sorted(invalid)), ("; judged: " + ", ".join(sorted(judged))) if judged else ""))
-    if not shown:
-        return check("flagged", "route pick: %d pass, but the records do not show the route applied (%s): read them" % (
-            passing, "a record says not applied" if unshown else "no applied field"))
+    if any("unshown" in ev for ev in evidence):
+        return check("flagged", "route pick: %d pass, but a record says the route was not applied on a seed: read them%s" % (
+            passing, ("; judged: " + ", ".join(sorted(judged))) if judged else ""))
+    if not all(ev == "shown" for evs in evidence for ev in evs):
+        return check("flagged", "route pick: %d pass, but the records do not show the route applied on every seed and run (no applied field): read them" % passing)
     if judged:
         return check("flagged", "route pick: %d pass, route applied in the records; judged: %s (their records say a person's verdict is owed)" % (
             passing, ", ".join(sorted(judged))))
@@ -875,18 +973,22 @@ def selftest():
         "step=%r\ncnt=os.path.join(os.path.dirname(out),'count-'+step)\nn=int(open(cnt).read()) if os.path.exists(cnt) else 0\nopen(cnt,'w').write(str(n+1))\n"
         "ld=os.environ.get(step+'_LOG_DIR','build/artifacts')\nos.makedirs(ld,exist_ok=True)\nopen(os.path.join(ld,'door-'+step+'.jsonl'),'a').write(json.dumps({'call':'x'})+'\\n')\n"
         "routed='--route' in a\n"
+        "seed=int(a[a.index('--seed')+1]) if '--seed' in a and a.index('--seed')+1<len(a) else 1990\n"
         "rcnt=os.path.join(os.path.dirname(out),'rcount-'+step)\nrn=int(open(rcnt).read()) if os.path.exists(rcnt) else 0\n"
         "if routed: open(rcnt,'w').write(str(rn+1))\n"
         "if mode=='crash' and step=='A9':\n    sys.exit(7)\n"
         "o2=True\nif step=='A9' and mode=='red': o2=False\nif step=='A9' and mode=='flaky': o2=(n%%2==0)\n"
         "if step=='A9' and mode=='route1' and routed and rn==0: o2=False\n"
         "if step=='A9' and mode=='routeinvalid' and routed: o2=False\n"
+        "if step=='A9' and mode=='judgemix' and routed: o2=False\n"
         "if step=='A8' and (mode=='regress' or os.path.exists(os.path.join(os.environ.get('VM_SELFTEST_DIR','/nonexistent'),'EVERYWHERE'))): o2=False\n"
         "judged=step=='A9' and mode in ('judge','judgepass')\n"
         "if judged: o2 = mode=='judgepass'\n"
         "if judged: d2={'misses':['judge owed: no verdicts record (C5_VERDICTS)']} if not o2 else {'record':'pass'}\n"
         "elif step=='A9' and mode=='recordsonly': d2={'seed':1990}\n"
         "elif step=='A9' and mode=='routeinvalid' and routed: d2='error: route H: an hour from minute 1053 ends past the window 1085'\n"
+        "elif step=='A9' and mode=='halfev' and routed: d2={'routeApplied': seed==1990}\n"
+        "elif step=='A9' and mode=='judgemix' and routed: d2={'misses':['judge owed: no verdicts record']} if rn%%2==0 else {'misses':['door unreached']}\n"
         "else: d2={'routeApplied': mode!='noroute'} if routed else ('d' if o2 else 'door unreached')\n"
         "data=[{'oracle':step+'-O1','pass':True,'detail':'ok'},{'oracle':step+'-O2','pass':o2,'detail':d2}]\n"
         "if step=='A9' and mode=='recordsonly': json.dump({'verdicts':data,'records':[{'seed':1990,'applied':{'route':'P','complete':True}}]},open(out,'w'))\n"
@@ -894,6 +996,15 @@ def selftest():
         "sys.exit(0 if o2 else 1)\n")
     for s in ("A8", "A9"):
         open(os.path.join(repo, "test", "oracles", s, "run.mjs"), "w").write(runner_py % (s, s))
+    # finding 5: a runner with no --route whose oracles apply the route themselves from LEDGER_ROUTE (C5's shape)
+    os.makedirs(os.path.join(repo, "test", "oracles", "A10"))
+    open(os.path.join(repo, "test", "oracles", "A10", "run.mjs"), "w").write(
+        "import sys,os,json\na=sys.argv\nout=a[a.index('--out')+1]\nr=os.environ.get('LEDGER_ROUTE')\n"
+        "data=[{'oracle':'A10-O1','pass':True,'detail':{'routeApplied':bool(r)}},"
+        "{'oracle':'A10-O2','pass':True,'detail':{'routeApplied':bool(r)}}]\n"
+        "json.dump(data,open(out,'w'))\nsys.exit(0)\n")
+    open(os.path.join(repo, "test", "oracles", "A10", "README.md"), "w").write(
+        "# A10's oracles\n\nThe second route is applied inside the oracles, route: internal, from LEDGER_ROUTE.\n")
     open(os.path.join(repo, "build", "DECISIONS.md"), "w").write("# Decisions\n")
     open(os.path.join(repo, "build", "HANDOFF.json"), "w").write(json.dumps({"kind": "slice", "step": "A9"}))
     g("add", "-A")
@@ -907,9 +1018,9 @@ def selftest():
     state = {"steps": [{"id": "A8", "status": "green"}, {"id": "A9", "status": "ready", "red_commit": red,
                                                          "last_slice": {"checkpoint": g("rev-parse", "HEAD").stdout.strip()}}]}
 
-    def ctx(**kw):
+    def ctx(step="A9", **kw):
         sc = tempfile.mkdtemp(dir=d)
-        c = Ctx("A9", repo, trusted, kw.get("state", state), os.path.join(d, "rs"), "stage-1-build", "wip", sc,
+        c = Ctx(step, repo, trusted, kw.get("state", state), os.path.join(d, "rs"), "stage-1-build", "wip", sc,
                 0.5, kw.get("budget", 30), 100, py, reruns=2)
         return c
 
@@ -999,6 +1110,31 @@ def selftest():
     chk("fault 7: a route whose O2 fails one run of three or more is flagged 'failed k of n', never a pass",
         r["checks"]["c3"]["status"] == "flagged" and "A9-O2 failed 1 of" in r["checks"]["c3"]["detail"], r["checks"]["c3"]["detail"])
     mode(None)
+
+    # finding 5: a runner with no --route whose oracles apply the route from LEDGER_ROUTE (C5's shape)
+    r = c3(ctx("A10"))
+    chk("finding 5: a runner with no --route but a LEDGER_ROUTE hook is run with the route, never n/a",
+        r["status"] == "pass" and "route applied in the records" in r["detail"], r["detail"])
+
+    # finding 1: the route must be shown on every seed, not just one; an explicit not-applied on any seed flags
+    mode("halfev")
+    r = verify(ctx())
+    chk("finding 1: a route shown on one seed and explicitly not applied on the other is flagged, never a pass",
+        r["checks"]["c3"]["status"] == "flagged" and "not applied" in r["checks"]["c3"]["detail"]
+        and r["verdict"] != "pass", r["checks"]["c3"]["detail"])
+    mode(None)
+
+    # finding 3: every failing run's detail is read; a machine miss beside a judged run still fails
+    mode("judgemix")
+    r = verify(ctx())
+    chk("finding 3: a machine miss in one run beside a judged miss in the other fails c3, never hides as judged",
+        r["checks"]["c3"]["status"] == "fail" and "A9-O2" in r["checks"]["c3"]["detail"]
+        and "judged" not in r["checks"]["c3"]["detail"], r["checks"]["c3"]["detail"])
+    mode(None)
+
+    # finding 2: the --only id is the O-number, never the text after the last hyphen
+    chk("finding 2: the --only id is the O-number (C5-O6 from 'C5-O6 the grey-day view ...')",
+        only_id("C5-O6 the grey-day view passes the rubric") == "O6" and only_id("A9-O2") == "O2")
 
     # fault 2: an oracle reporting a judge is owed is the verifier's red, not the step's fail
     mode("judge")
@@ -1119,15 +1255,28 @@ def selftest():
     g("-c", "user.name=LEDGER build heartbeat", "-c", "user.email=noreply@anthropic.com", "commit", "-q", "-m", "session line and slice cost")
     r = verify(ctx())
     chk("fault 1: a heartbeat-authored commit changing build/STATE.json alone is named, not a check 1 breach",
-        r["checks"]["c1"]["status"] in ("pass", "flagged") and "heartbeat" in r["checks"]["c1"]["detail"]
+        r["checks"]["c1"]["status"] in ("pass", "flagged") and "heartbeat commit" in r["checks"]["c1"]["detail"]
+        and "build/STATE.json" in r["checks"]["c1"]["detail"]
         and not r["checks"]["c1"].get("breach"), r["checks"]["c1"]["detail"])
     open(os.path.join(repo, "src", "hb.js"), "w").write("export const x = 1;\n")
     g("add", "-A")
     g("-c", "user.name=LEDGER build heartbeat", "-c", "user.email=noreply@anthropic.com", "commit", "-q", "-m", "sneaky")
     r = verify(ctx())
-    chk("fault 1: a heartbeat-authored commit changing src/ still fails check 1", r["checks"]["c1"]["status"] == "fail"
-        and "heartbeat commit" in r["checks"]["c1"]["detail"], r["checks"]["c1"]["detail"])
-    g("reset", "-q", "--hard", "HEAD~2")
+    chk("finding 4: a heartbeat commit touching another path is reported, not a breach, when the guard is otherwise clean",
+        r["checks"]["c1"]["status"] in ("pass", "flagged") and "heartbeat commit" in r["checks"]["c1"]["detail"]
+        and "src/hb.js" in r["checks"]["c1"]["detail"] and not r["checks"]["c1"].get("breach"), r["checks"]["c1"]["detail"])
+    # a builder's own edit to STATE.json, then a later heartbeat commit on the same file: still the builder's breach
+    open(os.path.join(repo, "build", "STATE.json"), "w").write('{"builder": "edited"}\n')
+    g("add", "-A")
+    g("commit", "-q", "-m", "builder edits the state")
+    open(os.path.join(repo, "build", "STATE.json"), "w").write('{"builder": "edited", "hb": 1}\n')
+    g("add", "-A")
+    g("-c", "user.name=LEDGER build heartbeat", "-c", "user.email=noreply@anthropic.com", "commit", "-q", "-m", "heartbeat state line")
+    r = verify(ctx())
+    chk("finding 4: a builder's edit to build/STATE.json before a later heartbeat commit still fails check 1",
+        r["checks"]["c1"]["status"] == "fail" and "build/STATE.json" in r["checks"]["c1"]["detail"]
+        and r["checks"]["c1"].get("breach"), r["checks"]["c1"]["detail"])
+    g("reset", "-q", "--hard", "HEAD~4")
 
     # the budget: nothing new starts after it
     r = verify(ctx(budget=-1))
