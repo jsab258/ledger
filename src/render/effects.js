@@ -15,6 +15,7 @@ import { clamp, lerp } from '../util.js';
 import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { town } from './town.js';
+import { mapTown } from './maptown.js';
 import { WATER } from '../map.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
@@ -164,7 +165,7 @@ export function initRenderer(cv) {
         vec2 cuv = d.xz / (h + 0.22) * 0.16;
         float n = texture2D(tNoise, cuv).r * 0.55 + texture2D(tNoise, cuv * 2.7 + 0.13).g * 0.28 + texture2D(tNoise, cuv * 6.1 + 0.41).b * 0.17;
         float cov = smoothstep(0.40, 0.64, n) * smoothstep(0.0, 0.10, h);
-        vec3 cloud = c * mix(0.66, 1.10, smoothstep(0.30, 0.75, n));
+        vec3 cloud = c * mix(0.52, 1.14, smoothstep(0.30, 0.75, n));
         c = mix(c, cloud, cov * (0.55 + 0.30 * uBright));
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.8;
@@ -172,7 +173,7 @@ export function initRenderer(cv) {
         // a pale seam at the horizon, and in a bright spell the low sun itself burning through the cloud gaps
         c += vec3(1.0, 0.90, 0.74) * uBright * pow(1.0 - h, 3.0) * (0.34 * (0.4 + 0.6 * (1.0 - cov)));
         float sd = max(dot(d, normalize(uSunDir)), 0.0);
-        c += vec3(1.0, 0.83, 0.58) * uBright * (pow(sd, 16.0) * 0.50 + pow(sd, 300.0) * 2.2) * (1.0 - cov * 0.55);
+        c += vec3(1.0, 0.83, 0.58) * uBright * (pow(sd, 16.0) * 0.50 + pow(sd, 300.0) * 1.55) * (1.0 - cov * 0.55);
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
@@ -189,7 +190,7 @@ export function initRenderer(cv) {
     fragmentShader: `#include <fog_pars_fragment>
       uniform vec3 uOld; uniform vec3 cSky; uniform float uTime; uniform sampler2D tNoise; uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec3 uSodium; varying vec3 vWp;
       void main(){ vec2 n = (texture2D(tNoise, vWp.xz * 0.045 + vec2(uTime * 0.011, uTime * 0.017)).rg - 0.5) + (texture2D(tNoise, vWp.xz * 0.16 - vec2(uTime * 0.021, uTime * 0.013)).ba - 0.5) * 0.6;
-        vec3 V = normalize(cameraPosition - uOld - vWp); float fres = 0.03 + 0.97 * pow(1.0 - max(V.y, 0.0), 4.0);
+        vec3 V = normalize(cameraPosition - uOld - vWp); float fres = 0.10 + 0.90 * pow(1.0 - max(V.y, 0.0), 4.0);
         vec3 c = mix(vec3(0.010, 0.017, 0.018), cSky, clamp(fres * 0.8 + n.x * 0.25, 0.0, 1.0));
         float dq = max(vWp.z - 62.0, 0.0);
         float lamp = texture2D(uLampMap, (vec2(vWp.x + n.x * (5.0 + dq * 0.35), 49.0 + n.y * 3.0) - uLampOrg) * uLampInv).r * uLampOn.x;
@@ -467,7 +468,7 @@ export function resize(rebuild) {
         tDiffuse: { value: null },
         uRes: { value: new THREE.Vector2(pw, ph) },
         uEdge: { value: new THREE.Vector3(LOOK.fxaa[0], LOOK.fxaa[1], LOOK.fxaa[2]) },
-        uSharp: { value: LOOK.sharpen },
+        uSharp: { value: LOOK.sharpen * 1.35 },
         uEase: { value: new THREE.Vector2(LOOK.sharpenEase[0], LOOK.sharpenEase[1]) },
         uGrain: { value: 0 },
         uSeed: { value: 0 },
@@ -622,17 +623,27 @@ export function frame(dt, t, cost) {
   U.uWet.value = w.wet;
   U.uRain.value = w.rain;
   U.uNight.value = n;
-  U.uLampOn.value.set(s.on, s.on, s.late, s.early);
-  U.uFerry.value.w = s.ferry ? 0 : 1;
+  // L04m slice 3: a grey October day still lights its shops, and in the worst of the weather its lamps. These are
+  // presentation values only: lightState still rules what the game's sight and rules see. The day's gloom drives
+  // both, so a bright spell puts the lamps out and dims the windows.
   const gloom = clamp(w.rain * 0.5 + w.mist * 0.3, 0, 0.5);
+  const dayGlow = clamp(w.rain * 0.8 + w.mist * 0.4, 0, 1) * (1 - n) * (ins ? 0 : 1);
+  const dayLamp = clamp(w.rain * 0.7 + w.mist * 0.35 - 0.18, 0, 0.4) * (1 - n);
+  const lampOn = Math.max(s.on, dayLamp);
+  U.uLampOn.value.set(lampOn, lampOn, s.late, s.early);
+  U.uFerry.value.w = s.ferry ? 0 : 1;
   U.uWinLevel.value =
     n * (h >= 16.5 && h < 22.5 ? 0.62 : h >= 22.5 || h < 0.5 ? 0.3 : h < 5.5 ? 0.05 : 0.42) +
     (1 - n) * 0.1 * gloom;
+  const dayShop = Math.min(0.85, 0.22 + 0.85 * dayGlow);
   U.uShopLit.value.set(
-    h >= 8 && h < 17.6 ? 0.07 + 0.93 * Math.max(n, gloom * 0.25) : 0,
-    h >= 16.5 && h < 23.6 ? 0.2 + 0.8 * n : 0,
-    h >= 8.5 || h < 0.6 ? 0.14 + 0.86 * n : 0,
+    h >= 8 && h < 17.6 ? Math.max(0.07 + 0.93 * n, dayShop) : 0,
+    h >= 16.5 && h < 23.6 ? Math.max(0.2 + 0.8 * n, dayShop * 0.5) : 0,
+    h >= 8.5 || h < 0.6 ? Math.max(0.14 + 0.86 * n, dayShop * 0.7) : 0,
   );
+  // the map town's shop glass glows with its own painted room (maptown.js made the material); the wet road takes it
+  const shopEm = Math.min(1.1, 0.16 + 0.9 * (n * 0.95 + dayGlow * 0.6));
+  for (const m of mapTown.shopGlow) m.emissiveIntensity = shopEm;
   // sky, fog, sun
   const top = sky.material.uniforms.cTop.value
       .copy(C.topD)
@@ -647,7 +658,7 @@ export function frame(dt, t, cost) {
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
   scene.fog.density = ins ? 0 : (0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015) * (w.bright ? 0.62 : 1);
-  fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
+  fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.95);
   // L04m: the bright spell. The data's key light is three times the overcast's, warm and low, held fixed while the
   // spell runs (light-weather.json bright_spell: key_light_mult_over_overcast 3.0, shadow_softness 0.35).
   const bright = !ins && w.bright && n < 0.6 ? clamp(1 - w.rain * 1.6, 0, 1) : 0;
@@ -656,12 +667,15 @@ export function frame(dt, t, cost) {
     .lerp(C.sunN, n)
     .lerp(C.sunK, dusk * 0.7)
     .lerp(tmp.set(0xffe1b4), bright * 0.72);
-  sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain) * (1 + bright * 2.2);
+  sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(3.6, 0.22, n) * (1 - 0.12 * w.rain) * (1 + bright * 2.6);
   const sa = ((h - 6) / 12) * Math.PI;
+  // L04m slice 3: a lower, raking key from the sea end. On the grey day it comes under the cloud at about 33
+  // degrees at noon, so the fronts, kerbs and lamp posts throw long soft shadows down the street; in the bright
+  // spell it drops to about 14 degrees and the shadows run the frame.
   const sunDir = tmp3.set(
-    bright ? -0.70 : -Math.cos(sa) * 0.82,
-    bright ? 0.30 : (40 + Math.max(0, Math.sin(sa)) * 70) / 150,
-    bright ? 0.64 : 0.5,
+    bright ? -0.76 : -Math.cos(sa) * 0.82,
+    bright ? 0.24 : (30 + Math.max(0, Math.sin(sa)) * 52) / 150,
+    bright ? 0.60 : 0.5,
   ).normalize();
   const reach = 150;
   // The key light's anchor is the camera the last frame was actually drawn through (the harness's fixed stand
@@ -685,7 +699,7 @@ export function frame(dt, t, cost) {
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n) * (1 - bright * 0.42);
+  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(2.15, 0.62, n) * (1 - bright * 0.5);
   if (ins) {
     hemi.color.set(0xd8cdb8);
     hemi.groundColor.set(0x4a4038);
@@ -704,7 +718,7 @@ export function frame(dt, t, cost) {
   rain.material.uniforms.uDay.value = 1 - n * 0.85;
   // lamps strike pink, then burn orange
   for (const hh of town.halos) {
-    let on = s.on * (hh.l.ferry && !s.ferry ? 0 : 1);
+    let on = lampOn * (hh.l.ferry && !s.ferry ? 0 : 1);
     if (hh.l.dim) on *= Math.sin(t * 9 + hh.ph) > -0.86 ? 1 : 0.15;
     hh.s.visible = on > 0.02 && !ins;
     hh.s.material.opacity = on * 0.5;
@@ -793,7 +807,7 @@ export function frame(dt, t, cost) {
   // AX-11's light cue: corner darkness = the state's base + the light term x (1 - the light at Frank), clamped
   gu.uCorner.value = clamp(L.vignette + LOOK.vignetteLight * (1 - fx.light), 0, LOOK.vignetteClamp);
   gu.uLight.value = fx.light;
-  fu.uGrain.value = L.grainAmount;
+  fu.uGrain.value = L.grainAmount * 0.55;
   fu.uSeed.value = L.grainFrame;
   fu.uFade.value = fx.fade;
   gu.uFilter.value.set(...colourFilter());

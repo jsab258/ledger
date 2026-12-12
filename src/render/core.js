@@ -53,7 +53,7 @@ uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform floa
 uniform vec3 uSunDir; uniform float uSunGlare;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
-  float puddle = smoothstep(0.60 - uWet * 0.16, 0.69 - uWet * 0.14, pn) * (1.0 - uInside) * PUDDLE;
+  float puddle = smoothstep(0.52 - uWet * 0.18, 0.63 - uWet * 0.15, pn) * (1.0 - uInside) * PUDDLE;
   float wet = clamp(uWet * 0.5 + puddle, 0.0, 1.0) * (1.0 - uInside);
   vec3 V = normalize(cameraPosition - vWp);
   float fres = 0.05 + 0.95 * pow(1.0 - max(V.y, 0.0), 4.0);
@@ -61,12 +61,12 @@ const GROUND_APPLY = `
   vec2 rip = (texture2D(tNoise, vWp.xz * 1.3 + vec2(uTime * 0.9, uTime * 0.6)).ba - 0.5) * uRain * puddle * 0.03;
   vec4 rc = uReflMat * vec4(vWp.x, 0.0, vWp.z, 1.0);
   vec2 ruv = rc.xy / max(rc.w, 0.001) + rough + rip;
-  float blur = mix(0.045, 0.006, puddle);
+  float blur = mix(0.035, 0.004, puddle);
   vec3 rf = vec3(0.0);
   for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
   rf *= 0.1667 * uReflOn;
   outgoingLight *= 1.0 - 0.38 * wet;
-  outgoingLight += rf * fres * mix(0.55, 1.4, puddle) * wet;
+  outgoingLight += rf * fres * mix(0.75, 1.75, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
   // L04m: a low sun's glare down the wet road, strongest where the ground is most mirror-like (puddles and the camber)
   vec3 Hh = normalize(uSunDir + V);
@@ -97,6 +97,39 @@ export function lit(mat, opts = {}) {
       );
   };
   mat.customProgramCacheKey = () => 'lit' + (opts.ground ? 'G' + (opts.puddle ?? 1) : '') + (opts.gain || 1);
+  return mat;
+}
+// L04m slice 3: give any built material (the map town's Lambert grounds included) the wet street: the sky's and the
+// fronts' reflection in the film and the puddles, the sun's glare down the camber, and the lamps' warm pools. The
+// map town's ground is drawn in Lambert under its grime layer, so it has no specular of its own; this adds the wet
+// response in the same place lit() adds it for the prototype's own streets.
+export function wetSurface(mat, puddle = 1) {
+  const base = mat.onBeforeCompile,
+    baseKey = mat.customProgramCacheKey;
+  mat.onBeforeCompile = (sh, r) => {
+    if (base) base(sh, r);
+    for (const k in U) sh.uniforms[k] = U[k];
+    const hasGp = sh.fragmentShader.includes('varying vec3 vGp;');
+    const pos = hasGp ? 'vGp' : 'vWp';
+    if (!hasGp) {
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWp;')
+        .replace(
+          '#include <project_vertex>',
+          '#include <project_vertex>\n{ vec4 wp_ = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwp_ = instanceMatrix * wp_;\n#endif\nvWp = (modelMatrix * wp_).xyz; }',
+        );
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;');
+    }
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\n' + LAMP_PARS + GROUND_PARS)
+      .replace(
+        '#include <opaque_fragment>',
+        'outgoingLight += diffuseColor.rgb * lampLight(' + pos + ');\n' +
+          GROUND_APPLY.split('vWp').join(pos).replace('PUDDLE', puddle.toFixed(2)) +
+          '\n#include <opaque_fragment>',
+      );
+  };
+  mat.customProgramCacheKey = () => (baseKey ? baseKey() : '') + '|wet' + puddle;
   return mat;
 }
 export function lampMapTexture() {

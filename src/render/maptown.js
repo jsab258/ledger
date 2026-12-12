@@ -12,7 +12,7 @@ import { buildStreet } from './street.js';
 import { dressFront } from './fronts.js';
 import { grimeBake, grimed } from './grime.js';
 import { lookNum } from './look.js';
-import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, WALL_TILE_M, bevelBoxG, bevelCylG, mergeGeometries } from './core.js';
+import { THREE, U, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, WALL_TILE_M, bevelBoxG, bevelCylG, mergeGeometries, wetSurface } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -299,7 +299,7 @@ function faceTex(kind) {
   return tex(c, false);
 }
 
-export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null };
+export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null, shopGlow: [] };
 
 // The town on its plots. `offset` is where the caller keeps this group so that it stands in the map's frame;
 // `renderer`, when given, takes the one picture of the street that the office's plate glass reflects (4.3.1).
@@ -449,6 +449,15 @@ export function buildMapTown(scene, offset, renderer) {
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
   };
   if (!M.kerb) M.kerb = M.flags; // a bake that cannot run leaves the kerb's face on the flags, as it was
+  // L04m slice 3: the map town's streets take the wet response too (the lit fronts' and the sky's reflection in the
+  // film and the puddles, the low sun's glare down the camber, the lamps' warm pools). The ground here is drawn in
+  // Lambert under its grime layer, so it had no wet light at all; wetSurface gives it the same response lit() gives
+  // the prototype's own streets.
+  if (M.asphalt) wetSurface(M.asphalt, 1.0);
+  if (M.flags) wetSurface(M.flags, 0.45);
+  if (M.setts) wetSurface(M.setts, 0.75);
+  if (M.concrete) wetSurface(M.concrete, 0.25);
+  if (M.planks) wetSurface(M.planks, 0.5);
 
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
   const road = (id) => MAP.roads.find((r) => r.id === id);
@@ -790,7 +799,17 @@ export function buildMapTown(scene, offset, renderer) {
         panes.push(q);
         trims.push(bx(0.07, 0.1, head - riser, a, hd + 0.02, riser), bx(0.07, 0.1, head - riser, b, hd + 0.02, riser));
       }
-      const pane = put(g, panes, inside ? M.streetGlass : L({ map: shopWinTex(p.use, p.id) }), inside ? 'shop glass' : 'shop window');
+      let shopMat = null;
+      if (!inside) {
+        shopMat = L({ map: shopWinTex(p.use, p.id) });
+        // L04m slice 3: by day a shop is a lit room behind the glass, not a pale panel. The inside picture glows in
+        // its own colour, and the wet pavement and the road take that glow in the reflection.
+        shopMat.emissive = new THREE.Color('#ffbe78');
+        shopMat.emissiveMap = shopMat.map;
+        shopMat.emissiveIntensity = 0.3;
+        mapTown.shopGlow.push(shopMat);
+      }
+      const pane = put(g, panes, inside ? M.streetGlass : shopMat, inside ? 'shop glass' : 'shop window');
       if (inside) {
         // the picture in the glass is taken by day: it fades as night comes on, so no day sky shows in it after dark
         const full = M.streetGlass.envMapIntensity;
