@@ -266,8 +266,25 @@ footer{border-top:1px solid var(--rule);padding-top:12px}
     const wt = $("waits"); wt.replaceChildren(); for (const [w, u] of d.waiting || []){ const li = el("li"); li.append(el("span", null, w), el("span", "u", "Waits until " + u)); wt.append(li); }
     if (d.updated){ const t = new Date(d.updated); $("updated").textContent = "Updated " + t.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"}) + ", " + pad(t.getHours()) + ":" + pad(t.getMinutes()) + ". Numbers are verified build progress, never estimates."; }
   }
-  fetch("tracker.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render)
-    .catch(() => { $("status").replaceChildren(el("span", "err", "The tracker did not load. Reload the page to try again.")); });
+  // The tracker's data: the page's own database (doc tracker/current), kept current by Claude without a new
+  // version of the page each time (his rule, 12 Dec: one approval, then updates without asking him). The
+  // published tracker.json is the fallback when the database is not reachable or still empty.
+  let shownAt = "";
+  const fail = () => { if (!shownAt) $("status").replaceChildren(el("span", "err", "The tracker did not load. Reload the page to try again.")); };
+  const show = d => { if (!d || typeof d !== "object") return; const u = String(d.updated || ""); if (shownAt && u && u < shownAt) return; shownAt = u || shownAt || "x"; render(d); };
+  fetch("tracker.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show).catch(() => {});
+  (async () => {
+    let db = null;
+    try { db = await claude.use("db"); } catch (e) { db = null; }
+    const timer = setTimeout(fail, 10000);
+    if (!db) { setTimeout(() => { clearTimeout(timer); fail(); }, 3000); return; }
+    db.doc("tracker/current").onSnapshot(snap => {
+      clearTimeout(timer);
+      if (!snap.exists) { fail(); return; }
+      const d = snap.data() || {};
+      try { show(typeof d.json === "string" ? JSON.parse(d.json) : d); } catch (e) { fail(); }
+    }, () => { clearTimeout(timer); fail(); });
+  })();
 
   // Running now: his scheduled cloud tasks named LEDGER, live from Claude Code Remote (list_triggers).
   const SERVER = "Claude Code Remote", TOOL = "list_triggers";
