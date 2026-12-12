@@ -18,20 +18,10 @@
    "window": "off-peak",
    "status": "continue",
    "note": ""
-  },
-  {
-   "run": "lane-20261212-1106",
-   "slice": 2,
-   "exit": "0",
-   "minutes": null,
-   "dollars": null,
-   "tokens": {},
-   "window": "off-peak",
-   "status": "continue",
-   "note": "light pass: shadow-mapped key with its frame anchored correctly, bright spell, cloud sky, wet-ground glare; eight frames taken; C5 O1-O3 run"
   }
  ],
- "frames_at": "lane-20261212-1055",
- "minutes": 45.8,
- "dollars": 0.1277
+ "frames_at": "lane-20261212-1157",
+ "minutes": 63.0,
+ "dollars": 0.2876,
+ "critique_at": "lane-20261212-1055"
 }
