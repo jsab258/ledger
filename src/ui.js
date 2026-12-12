@@ -715,6 +715,21 @@ export function key(code) {
         items[(at - 1 + items.length) % items.length].focus();
         return true;
       }
+      // J14 F5: PageDown, PageUp, Home and End work the panel too. The browser scrolled the box on its own and
+      // left the focus where it was, so the control in hand went off the page; here the focus and the view move
+      // together, the item in hand always scrolled into sight.
+      if (code === 'PageDown' || code === 'PageUp' || code === 'Home' || code === 'End') {
+        const box = book.getBoundingClientRect();
+        let n = -1;
+        if (code === 'PageDown') n = items.findIndex((el) => el.getBoundingClientRect().bottom > box.bottom + 1);
+        else if (code === 'PageUp') {
+          for (let i = items.length - 1; i >= 0; i--) if (items[i].getBoundingClientRect().top < box.top - 1) { n = i; break; }
+        } else n = code === 'Home' ? 0 : items.length - 1;
+        if (n < 0) n = code === 'PageUp' ? 0 : items.length - 1;
+        items[n].focus();
+        if (items[n].scrollIntoView) items[n].scrollIntoView({ block: 'nearest' });
+        return true;
+      }
       if ((code === 'Enter' || ((code === 'Space' || code === 'KeyE') && !typing)) && at >= 0) {
         items[at].click();
         return true;

@@ -1,0 +1,17 @@
+import { open } from './lib.mjs';
+const g = await open(process.argv[2] || 'dist', { seed: 1990, launch: false, label: 'settings3' });
+const page = g.page;
+const read = () => page.evaluate(() => { const a=document.activeElement,b=a&&a.getBoundingClientRect(),bk=document.getElementById('book'); return {active:a&&(a.dataset&&a.dataset.set||a.textContent||a.tagName).slice(0,25),tag:a&&a.tagName,top:b&&+b.top.toFixed(1),bookScroll:bk&&+bk.scrollTop.toFixed(1),docScroll:document.scrollingElement.scrollTop,panelScroll:document.getElementById('panel').scrollTop}; });
+const btns = await page.$$eval('#tmenu button', (bs)=>bs.map(b=>b.textContent));
+await page.click(`#tmenu button:nth-child(${btns.indexOf('Settings')+1})`);
+await page.waitForTimeout(200);
+console.log('open', JSON.stringify(await read()));
+await page.keyboard.press('PageDown'); await page.waitForTimeout(200);
+console.log('PageDown body', JSON.stringify(await read()));
+await page.keyboard.press('PageDown'); await page.waitForTimeout(200);
+console.log('PageDown body 2', JSON.stringify(await read()));
+await page.keyboard.press('End'); await page.waitForTimeout(200);
+console.log('End body', JSON.stringify(await read()));
+await page.keyboard.press('Home'); await page.waitForTimeout(200);
+console.log('Home body', JSON.stringify(await read()));
+await g.close();

@@ -394,9 +394,10 @@ async function boot() {
       // A box behind the title is worked by keys as a box in play is: the arrows move between its buttons,
       // Enter presses the one in hand, Escape shuts it. (The game's own key handler does nothing before play,
       // so before this a title box ignored Escape: one of 20 November's faults.) Typing in a box is left alone.
-      if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(e.code)) return;
+      if (!['ArrowUp', 'ArrowDown', 'Enter', 'Escape', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.code)) return;
       const inInput = e.target && e.target.tagName === 'INPUT';
-      if (e.code === 'Enter' || e.code === 'Escape' || inInput) e.preventDefault(); // one press is one choice
+      const pageKey = ['PageDown', 'PageUp', 'Home', 'End'].includes(e.code);
+      if (e.code === 'Enter' || e.code === 'Escape' || pageKey || inInput) e.preventDefault(); // one press is one choice
       uiKey(e.code);
       return;
     }

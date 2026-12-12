@@ -215,12 +215,13 @@ export function initPlayer(cv, cameraObj) {
       e.target &&
       e.target.tagName === 'INPUT' &&
       ui.modal &&
-      !['Enter', 'Escape', 'Tab', 'ArrowUp', 'ArrowDown', 'F2'].includes(e.code)
+      !['Enter', 'Escape', 'Tab', 'ArrowUp', 'ArrowDown', 'PageDown', 'PageUp', 'Home', 'End', 'F2'].includes(e.code)
     )
       return;
     if (
       e.code === 'Tab' ||
       e.code === 'F2' ||
+      (ui.modal && ['PageDown', 'PageUp', 'Home', 'End'].includes(e.code)) ||
       (e.target && e.target.tagName === 'INPUT' && e.code.startsWith('Arrow'))
     )
       e.preventDefault();
