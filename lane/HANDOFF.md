@@ -19,7 +19,7 @@ Checks run
 - node test/oracles/C5/run.mjs DIST --only O6: machine screens pass on both seeds; the oracle reports pass false with the one miss "judge owed: no verdicts record", as the build before this slice did; frames written to build/artifacts/keyframes/C5 and copied to lane/frames.
 - C5 O5 (period lettering) passes on both seeds, its only notes being photographs owed for two faces as before; C5 O7 (nothing on 5.12.9's list in the look code) passes, 192 files read.
 - Visual check by eye on the O6 frames and close views: casings, blinds, numbers, hanging signs, glass lettering, TO LET, shutter box, chimney pots, ridge, aerial all read; an early build had one page error (a texture maker returned a canvas where a texture was needed, which broke the shader and froze frames) and was fixed before the frames.
-- C5 O1 to O4 and O8 were started after the above and their result is in the session log; not waited for before this hand-off.
+- C5 O1 to O4 and O8 were started after the above and did not finish before the slice ended; no result, so they are owed on the next slice.
 - A1 frame budget was NOT run in this slice; the fronts add about 10 to 12 merged meshes and one material per building, roughly 1,500 to 2,000 vertices a front.
 
 Saltline, by module and function
