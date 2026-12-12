@@ -80,8 +80,9 @@ window named. The tests are test/oracles/J14/o1, o2, o3 and o5, run as `node tes
   three colour-blind simulations) FAIL only on "judge owed": each wants a person's verdicts record, named by
   C5_VERDICTS and C5_AX11_VERDICTS, and neither record exists in this container. Their own numbers are all
   gathered (O6: six keyframes a seed, near-black 0.0074 to 0.1544; O8: 40 frames, every cue listed), and
-  nothing in them depends on J14's stylesheet or key changes. The same two misses stand on any build without
-  those records, so this is not a fault the mends brought.
+  nothing in them depends on J14's stylesheet or key changes. Run on the build before the mends with
+  `--only O6,O8`, the same two answer FAIL for the same missing records, so this is not a fault the mends
+  brought.
 - Frame times, like for like: a sample of real requestAnimationFrame intervals on seed 1990, 6 s at the title
   and 6 s in play, the same script on both builds, each build run alone:
   - before (24b1aa03c480): title median 16.7 ms, p95 16.8 ms, 244 frames; play median 16.7 ms, p95 16.8 ms,
