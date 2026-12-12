@@ -8,6 +8,7 @@
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
 import { worldFont } from './faces.js';
 import { bakeSize, bakeSurface } from './baker.js';
+import { buildStreet } from './street.js';
 import { dressFront } from './fronts.js';
 import { grimeBake, grimed } from './grime.js';
 import { lookNum } from './look.js';
@@ -1191,63 +1192,14 @@ export function buildMapTown(scene, offset, renderer) {
     mapTown.places.set(rk.id, m);
   }
 
-  // ---------- the street's things, each where the map puts it ----------
-  const things = new Map();
-  const add = (col, geo) => (things.get(col) || things.set(col, []).get(col)).push(geo);
+  // ---------- the street's things, each where the map puts it (L04c: src/render/street.js) ----------
   const toward = (x, y, id) => {
     const r = road(id);
     if (!r) return [0, -1];
     const d0 = distTo(r, x, y), ex = distTo(r, x + 0.5, y) - d0, ey = distTo(r, x, y + 0.5) - d0;
     return Math.abs(ex) > Math.abs(ey) ? [-Math.sign(ex), 0] : [0, -Math.sign(ey)];
   };
-  for (const c of MAP.lamp_columns) {
-    if (!inZone(c.x, c.y)) continue;
-    const z = surface(c.x, c.y), h = c.height_m, t = toward(c.x, c.y, c.road);
-    add('#8f8d84', cyl(0.07, 0.11, h, c.x, c.y, z, 8));
-    add('#8f8d84', bbox(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
-    add('#3a3d3b', bbox(t[0] ? 0.62 : 0.2, t[0] ? 0.2 : 0.62, 0.16, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.12));
-    add('#d9b36a', box(t[0] ? 0.5 : 0.14, t[0] ? 0.14 : 0.5, 0.05, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.17));
-  }
-  for (const q of MAP.bollards) {
-    if (!inZone(q.x, q.y)) continue;
-    const z = surface(q.x, q.y);
-    add('#1b1d1e', cyl(0.15, 0.2, 0.5, q.x, q.y, z + 0.05, 10));
-    add('#1b1d1e', cyl(0.24, 0.15, 0.14, q.x, q.y, z + 0.55, 10));
-  }
-  for (const q of MAP.quay_ladders) {
-    if (!inZone(q.x, q.y)) continue;
-    for (const s of [-0.22, 0.22]) add('#1b1d1e', box(0.05, 0.05, drop + 1.1, q.x + s, q.y - 0.08, -drop));
-    for (let z = -drop + 0.3; z < 0.9; z += 0.3) add('#1b1d1e', box(0.44, 0.04, 0.04, q.x, q.y - 0.08, z));
-  }
-  for (const q of MAP.phone_boxes) {
-    if (!inZone(q.x, q.y)) continue;
-    const z = surface(q.x, q.y);
-    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('#8d9391', bbox(0.07, 0.07, 2.1, q.x + sx * 0.42, q.y + sy * 0.42, z));
-    add('#2a2d2c', bbox(0.98, 0.98, 0.16, q.x, q.y, z + 2.1));
-    add('#8d9391', bbox(0.9, 0.9, 0.08, q.x, q.y, z));
-    add('#33383a', bbox(0.3, 0.14, 0.5, q.x, q.y + 0.3, z + 1.0));
-    put(root, [box(0.84, 0.84, 1.95, q.x, q.y, z + 0.1)], M.glass, 'kiosk glass ' + q.id);
-  }
-  for (const q of MAP.street_furniture) {
-    if (!inZone(q.x, q.y)) continue;
-    const z = surface(q.x, q.y);
-    if (q.kind === 'pillar_box') {
-      add('#8f1d18', cyl(0.24, 0.24, 1.35, q.x, q.y, z + 0.12, 14));
-      add('#17191a', cyl(0.27, 0.27, 0.12, q.x, q.y, z, 14));
-      add('#8f1d18', cyl(0.12, 0.28, 0.14, q.x, q.y, z + 1.47, 14));
-    } else if (q.kind === 'dustbin') {
-      add('#7f8684', cyl(0.24, 0.2, 0.7, q.x, q.y, z, 12));
-      add('#6f7674', cyl(0.26, 0.26, 0.05, q.x, q.y, z + 0.7, 12));
-    } else if (q.kind === 'bus_stop') {
-      add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
-      add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
-    } else if (q.kind === 'bench') {
-      add('#3f3526', bbox(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
-      add('#3f3526', bbox(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));
-      for (const s of [-0.7, 0.7]) add('#1b1d1e', bbox(0.06, 0.4, 0.42, q.x + s, q.y, z));
-    }
-  }
-  for (const [col, list] of things) put(root, list, paint(col, 'paint_iron'), 'street things ' + col);
+  buildStreet(root, { MAP, surface, inZone, toward });
   for (const q of MAP.name_plates) {
     if (!inZone(q.x, q.y)) continue;
     const t = toward(q.x, q.y, q.road);

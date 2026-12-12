@@ -913,6 +913,69 @@
    "value": 1.4,
    "unit": "",
    "src": "builder's first value (the Sobel pass's strength for a kerb stone)"
+  },
+  {
+   "id": "look.street_seed",
+   "value": 19900214,
+   "unit": "",
+   "src": "builder's first value (L04c: the seed that varies the street's furniture, never its places; the map's own props seed)"
+  },
+  {
+   "id": "look.street_rail_m",
+   "value": 1.05,
+   "unit": "m",
+   "src": "5.12.5 / SALTLINE scene note 7.4 (a quay guard rail's height above the strip, rail top)"
+  },
+  {
+   "id": "look.street_bollard_m",
+   "value": 1.0,
+   "unit": "m",
+   "src": "SALTLINE scene note 7.4 (a 1990 street bollard, 0.15 to 0.17 m by 0.9 to 1 m high)"
+  },
+  {
+   "id": "look.street_litter_pieces",
+   "value": [
+    3,
+    6
+   ],
+   "unit": "pieces",
+   "src": "builder's first value (L04c: how many bits of litter go at one written place on the street)"
+  },
+  {
+   "id": "look.street_fender_every_m",
+   "value": 5,
+   "unit": "m",
+   "src": "SALTLINE scene note 1.5 (tyre fenders every 5 m on a quay face)"
+  },
+  {
+   "id": "look.street_drain_every_m",
+   "value": 22,
+   "unit": "m",
+   "src": "builder's first value (L04c: a gully grate's spacing along a kerb)"
+  },
+  {
+   "id": "look.street_double_yellow_m",
+   "value": 0.1,
+   "unit": "m",
+   "src": "builder's first value (L04c: one line of the double yellow's width)"
+  },
+  {
+   "id": "look.street_yellow_worn",
+   "value": 0.42,
+   "unit": "",
+   "src": "builder's first value (L04c: the share of the double yellow's paint the worn texture keeps)"
+  },
+  {
+   "id": "look.street_rope_sag_m",
+   "value": 0.3,
+   "unit": "m",
+   "src": "builder's first value (L04c: how far a mooring rope dips between two bollards)"
+  },
+  {
+   "id": "look.street_car_kerb_gap_m",
+   "value": 0.3,
+   "unit": "m",
+   "src": "SALTLINE scene note 7.6 (a parked car stands 0.25 to 0.35 m off the kerb)"
   }
  ],
  "materials": [
@@ -967,6 +1030,46 @@
     0.5
    ],
    "src": "5.12.5 (the shared paint layer on railings, gutters and street furniture; macro: the default row's note values); paint amounts (chips, scratches, chalk, dirt): builder's first values (B-124: iron chips and runs more and chalks less than a shopfront)"
+  },
+  {
+   "id": "street_timber",
+   "macro": [
+    0.24,
+    0.14,
+    1.1,
+    0.4
+   ],
+   "src": "builder's first value (L04c: bare weathered timber on the street, pallets, crates, fish boxes, benches; more colour spread and a higher noise frequency than the default row, and a heavier dirt film, no paint layer)"
+  },
+  {
+   "id": "street_plastic",
+   "macro": [
+    0.1,
+    0.08,
+    0.9,
+    0.3
+   ],
+   "src": "builder's first value (L04c: moulded plastic on the street, crates, tubs, grit bins, cones; little colour spread and low roughness variation, no paint layer)"
+  },
+  {
+   "id": "street_stone",
+   "macro": [
+    0.18,
+    0.12,
+    0.55,
+    0.32
+   ],
+   "src": "builder's first value (L04c: concrete and cast stone on the street, lamp plinths, footings, coping repairs; wider and lower-frequency variation than the default row, no paint layer)"
+  },
+  {
+   "id": "street_net",
+   "macro": [
+    0.2,
+    0.14,
+    1.5,
+    0.55
+   ],
+   "src": "builder's first value (L04c: netting, tarpaulin and rope on the quay; a high noise frequency and a heavy dirt film, no paint layer)"
   }
  ]
 }
