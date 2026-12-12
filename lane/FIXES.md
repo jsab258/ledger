@@ -8,8 +8,7 @@ test change, with the file and the step.
 The two sources are job J08a's pre-check (origin/flash-lane/J08a, lane/PRECHECK.csv and lane/PRECHECK.md, 11
 December) and my own read of the six blocks in production/lane/build-plan/STAGE-1-PROMPT.md, their parts, their
 data and the frozen harness. For each J08a row I checked whether it still stands on this tree. The C6 oracles,
-written on 10 December, mend three of J08a's four C6 rows before any builder starts; that is why three C6 rows
-read "no".
+written at C6's opening on 10 December, mend three of J08a's four C6 rows; that is why three C6 rows read "no".
 
 ## Counts
 
@@ -41,7 +40,7 @@ Finish the five lines and the LOOK-FIRST-1 sentence). The oracles: test/oracles/
 **Still stands: no.**
 
 The oracle O1, written on 10 December, is the audit and fixes the membership test. Quoted from
-test/oracles/C6/o1-every-material-wet-row.mjs, lines 4 to 8:
+test/oracles/C6/o1-every-material-wet-row.mjs, lines 7 to 12:
 
 > the oracle walks the drawn scene itself (window.LEDGER.scene, every shown mesh; first shown to be the scene
 > drawn by a magenta probe the oracle lays on the road at the landing stand, seen in at least 0.5% of the
@@ -51,8 +50,8 @@ test/oracles/C6/o1-every-material-wet-row.mjs, lines 4 to 8:
 > the map).
 
 The same file then requires every drawn lit material to be listed in `LEDGER.wet().materials` by uuid, with
-`outdoor` agreeing with the oracle's, and every outdoor one to carry a wet row of four finite numbers (lines 20
-to 30). The calibration on the same page records that the walk finds 247 lit materials drawn, 145 outdoor. The
+`outdoor` agreeing with the oracle's, and every outdoor one to carry a wet row of four finite numbers (lines 12
+to 15). The calibration on the same page records that the walk finds 247 lit materials drawn, 145 outdoor. The
 audit and the verifier now count the same materials because they are the same walk.
 
 There is no registry to name instead: data/look.json's `materials` list holds only the four 5.12.5 macro rows
@@ -67,9 +66,10 @@ the one home. In production/lane/blueprint/BLUEPRINT-05-looks-sound.md, 5.12.1 S
 
 with:
 
-> every lit outdoor material carries a wet row, lit and outdoor read as C6-O1 reads them: every lit standard,
-> physical, Lambert or Phong material a shown mesh carries in the scene drawn at A4a's four outdoor stands and
-> the game's camera, outdoor when the mesh's centre lies inside data/map.json's footprint grown by 20 m.
+> every lit outdoor material carries a wet row, lit and outdoor read as C6-O1 reads them: every lit three.js
+> standard, physical, Lambert or Phong material a shown mesh carries in the scene drawn at A4a's four outdoor
+> stands and the game's camera, outdoor when the mesh's centre lies inside data/map.json's footprint grown by
+> 20 m.
 
 **Why:** one definition for the audit, the oracle and every later step that re-checks the rows; the drawn scene
 is the only place the materials exist, since data/look.json has no wet rows.
@@ -86,7 +86,7 @@ from test/oracles/C6/README.md, "What the game owes these oracles":
 > light-weather.json bright_spell draws one, by day)
 
 O6 uses it directly: `wet({weather: 'dry_overcast', wetness: 1, puddles: 1, brightSpell: true})`, 270 steps, then
-keyframes at A4a's five stands (test/oracles/C6/o6-bright-spell-rubric.mjs, lines 9 to 14). So C6 can open the
+keyframes at A4a's five stands (test/oracles/C6/o6-bright-spell-rubric.mjs, lines 8 to 10). So C6 can open the
 spell it proves. The seeded weather draw and the spell's chance and length remain 2.1.4's, built at C28, as
 5.4.1 and data/light-weather.json's `bright_spell` say.
 
@@ -106,7 +106,7 @@ it reads 2.1.4 and does not build it.
 
 **Still stands: no.**
 
-O2 computes the dry albedo itself. Quoted from test/oracles/C6/o2-wet-albedo.mjs, lines 6 to 9:
+O2 computes the dry albedo itself. Quoted from test/oracles/C6/o2-wet-albedo.mjs, lines 9 to 14:
 
 > the oracle measures its dry albedo itself from the material's own colour (linear) times the mean of its colour
 > map (each texel decoded from sRGB to linear, Rec. 709 luminance, read at 64 by 64), and takes its wet factor as
@@ -213,7 +213,7 @@ schedule.
 
 The near-black share can be read: the harness's `screen()` answer carries `nearBlackShare`, the share of pixels
 whose brightest channel is at or under 24 in a 64 by 36 read-back of the drawn canvas
-(harness/reads/reads.js, lines 6 to 8 and 33). But the 64 by 36 read gives no patch means and no spatial mask,
+(harness/reads/reads.js, line 6 and line 33). But the 64 by 36 read gives no patch means and no spatial mask,
 so the under-lamp to midpoint ratio and the 5 m disc cannot be read from it. `screen()` has no other picture
 field (harness/door-contract.schema.json, `$defs.screen`: frame, subtitles, prompts, panels, ledgerOpen, people,
 nearBlackShare).
