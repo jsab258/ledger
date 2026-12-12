@@ -4,7 +4,7 @@ status: done
 
 What I did (slice 2, acting on lane/CRITIQUE.md's front-specific points)
 - Shopfronts: the flat sign face is now covered by a real fascia board standing 0.15 m off the wall, lettered from the atlas at the board's own shape, with a bead above and below and a row of corbels under it; raised pilaster panels, capitals and plinths; the stall riser gets a cill and a plinth and loses the seam-like battens; the shop door has an architrave standing 0.12 m proud, a kick plate, a letter plate, a knob, a closer and three hinges; the glass lettering (CABS, RADIO) is larger and white; some windows carry a printed card; every shop step now carries a dark coir mat on a darker stone; the empty unit's TO LET is drawn on its own fascia.
-- Windows and doors: the reveal is 0.07 m proud (about 0.09 m to the sash), with a dark inner cheek and a head shadow, a contact shadow under each sill and lintel, a textured dirty limewash, and door jambs slimmed to 0.06 m with shadowed cheeks.
+- Windows and doors: the reveal is 0.07 m proud (about 0.09 m to the sash), with a dark inner cheek and a head shadow, a contact shadow under each sill and lintel, a textured dirty limewash, and door jambs slimmed to 0.06 m with shadowed cheeks; the shop door's fanlight keeps its three bars, now set in the fanlight's own plane (inside the cut opening at Mickey's too).
 - Eaves and rainwater: a dark timber fascia board under both gutters (the strong eaves shadow line), bracket plates, stop ends, and bigger downpipe brackets, collars and shoes.
 - Roof: chimney pots of varied height and a little lean with rims; a wall-mounted dish on some fronts; aerials raised from 0.22 to 0.38 of roofs.
 - Brick fronts: air bricks; tie plates on exposed end walls; a fly-poster on exposed end walls (Mickey's always, the rest by seed), with a faded painted wall advert, MERIDIAN COACHES, above it on taller end walls: bare lettering in the atlas, distressed back to the brick.
@@ -14,7 +14,7 @@ What I did (slice 2, acting on lane/CRITIQUE.md's front-specific points)
 
 What is next
 - A Claude reviewer sets lane/frames beside Saltline and names what is still wrong; this was slice 2 of at most 2, so the job is at its done line either way.
-- Not this part, still open from the critique: the key light, cast shadows and ambient-occlusion pass; ground, kerbs, puddles, fog and street furniture; the brick surface texture; shop-glass reflections and the room's own furnishing (the bare white interior seen through Mickey's glass is the interior kit's, not the front's).
+- Not this part, still open from the critique: the key light, cast shadows and ambient-occlusion pass; ground, kerbs, puddles, fog and street furniture; the brick surface texture; shop-glass reflections and the room's own furnishing (the bare white interior seen through Mickey's glass is the interior kit's, not the front's). House doors carry no fanlight: their wall is solid in the town kit, and cutting the opening is outside this part's files; the brief's fanlights stand on the shop doors, which are cut.
 
 Files that matter
 - src/render/fronts.js, src/render/labels.js; src/render/maptown.js (the one dressFront call, unchanged in slice 2); data/look.json.
