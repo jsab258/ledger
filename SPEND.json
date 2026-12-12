@@ -716,6 +716,43 @@
     ],
     "source": "/root/.claude/projects/-home-claude-jobs-L03/e84388b4-887a-467a-a7e0-39861d4c35e5.jsonl"
    }
+  },
+  {
+   "run": "lane-20261212-0305",
+   "start": "2026-12-12T03:03:38+01:00",
+   "end": "2026-12-12T03:12:22+01:00",
+   "jobs": [
+    {
+     "id": "L01",
+     "dollars": 0.0373,
+     "minutes": 2.6,
+     "status": "continue"
+    },
+    {
+     "id": "L03",
+     "dollars": 0.0504,
+     "minutes": 8.3,
+     "status": "continue"
+    }
+   ],
+   "api": {
+    "calls": 1,
+    "dollars": 0.0001
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 35,
+     "cache_read": 1070469,
+     "cache_write": 79145,
+     "output": 4129
+    },
+    "total": 1153778,
+    "messages": 17,
+    "models": [
+     "claude-sonnet-5-5"
+    ],
+    "source": "/root/.claude/projects/-home-user-ledger/5772964a-67a7-5e87-9edc-9c753e19ff2d.jsonl"
+   }
   }
  ],
  "warned": []
