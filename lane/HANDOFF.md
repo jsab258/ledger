@@ -1,6 +1,6 @@
 status: continue
 
-Job L03, slice 6 (the last allowed). The ready-made start is still missing on this machine, so the page is the scratch build and every frame carries its red FAULTS banner. No frame is the real game; none is fit to pass, only to judge the look.
+Job L03, slice 6 (the last allowed). The done line is not met: the corner does not yet stand beside Saltline, so this is a continue at the slice cap, for the lane to decide. The ready-made start is still missing on this machine, so the page is the scratch build and every frame carries its red FAULTS banner. No frame is the real game; none is fit to pass, only to judge the look.
 
 What I did
 - Ran C5's O6 on the current code. Its machine screens pass except keyframes 1 and 3, which catch the black title screen (nearBlack 0.945, the same frame both seeds); 2, 4, 5, 6 draw.
