@@ -38,8 +38,9 @@ Files that matter
 Checks run and results
 - Build clean, 8,144 KB, build a0f43d2bc524, no page errors in the capture.
 - Eight frames taken, no page errors.
-- C5 O6 and A1 were not rerun this slice (the clock); the changes are shader constants, palette rows and two extra
-  bakes at load, so no new pattern of load or chance. The C5 oracles should be run before this is merged.
+- C5 O6 was started but did not finish inside 150 s (stopped, no verdict) and A1 was not run: the clock. The changes
+  are shader constants, palette rows and two extra bakes at load, so no new pattern of load or chance. Both oracles
+  should be run before this is merged.
 
 Saltline, by module and function
 - Nothing copied. Methods from the scene note (section 4) and the code note's sky and weather: layered cloud with
