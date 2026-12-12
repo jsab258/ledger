@@ -69,16 +69,28 @@ window named. The tests are test/oracles/J14/o1, o2, o3 and o5, run as `node tes
 
 ## Checks
 
-- J14 suite on the mended build: `node test/oracles/J14/run.mjs SCRATCH/dist` PASS O1, O2, O3, O5.
-- The same four on the build before the mends (24b1aa03c480): FAIL each, with the numbers above.
-- A1: the full run on the mended build passes O1, O2, O3, O4, O6, O7, O8, O9, O10 and O11. O5 (determinism
-  lint) failed only because the run had no acorn on the path it searches; with
-  `LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules` it exits 0 ("0 in 122 simulation files"), and
-  the suite should be re-run with that set for the clean record.
-- C5 not run yet; it is slice 2's next check.
-- Frame times: no step, render or draw code was touched; all four mends are stylesheet rules and key
-  handling. A1-O2's tick budget passed on the mended build. A like-for-like before-and-after frame time
-  was not measured before wrap-up; it is owed with C5 in slice 2.
+- J14 suite on the mended build (8a52457a764c, rebuilt from lane-J14 in slice 2): `node
+  test/oracles/J14/run.mjs SCRATCH/dist` PASS O1, O2, O3, O5, no page error.
+- The same four on the build before the mends (24b1aa03c480, rebuilt from origin/stage-1-build): FAIL each,
+  with the numbers above.
+- A1, the full run on the mended build with `LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules`:
+  11 of 11 PASS (O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O11). O5 (determinism lint) reads "0 in 122
+  simulation files"; without the variable it cannot find acorn and fails on that alone, as in slice 1.
+- C5 on the mended build: 6 of 8 PASS (O1, O2, O3, O4, O5, O7). O6 (the grey-day rubric) and O8 (cues under
+  three colour-blind simulations) FAIL only on "judge owed": each wants a person's verdicts record, named by
+  C5_VERDICTS and C5_AX11_VERDICTS, and neither record exists in this container. Their own numbers are all
+  gathered (O6: six keyframes a seed, near-black 0.0074 to 0.1544; O8: 40 frames, every cue listed), and
+  nothing in them depends on J14's stylesheet or key changes. The same two misses stand on any build without
+  those records, so this is not a fault the mends brought.
+- Frame times, like for like: a sample of real requestAnimationFrame intervals on seed 1990, 6 s at the title
+  and 6 s in play, the same script on both builds, each build run alone:
+  - before (24b1aa03c480): title median 16.7 ms, p95 16.8 ms, 244 frames; play median 16.7 ms, p95 16.8 ms,
+    118 frames.
+  - after (8a52457a764c): title median 16.7 ms, p95 16.8 ms, 246 frames; play median 16.7 ms, p95 16.8 ms,
+    113 frames.
+  The medians and 95th percentiles are the same to the tenth of a millisecond; the means differ only with the
+  few long frames SwiftShader throws (24.6 against 25.8 at the title, 50.9 against 53.2 in play). No frame
+  time changed that the numbers can see.
 
 ## Files changed
 
