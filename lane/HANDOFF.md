@@ -18,8 +18,8 @@ Still standing, worst first
 Checks run and their results
 - Build: node build.mjs, build a18266b34fca.
 - O6: machine screens PASS on both seeds; worst near-black 0.1856 against the 0.9 limit; luma spread 18.34 to 61.86; fails only as "judge owed: no verdicts record".
-- O8: still running when this handoff was written; its result is in the next slice's first line if it passes or not.
-- Frames: six rewritten from this build, 153 to 185 KB each.
+- O8: 40 frames, 20 a seed, with cues; every colour-blind simulation passes the machine screens; fails only as "judge owed: no fresh reviewer record (C5_AX11_VERDICTS)".
+- Frames: six rewritten from this build, 131 to 185 KB each.
 
 Files that matter
 - src/render/core.js: GROUND_APPLY (reflection cap, puddle mask, smear), GROUND_ROUGH, planks, cracked flags.
