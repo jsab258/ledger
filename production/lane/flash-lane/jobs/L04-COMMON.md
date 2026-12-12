@@ -19,3 +19,5 @@ How to work:
 - Build with the ready-made start: node build.mjs --out SCRATCH/dist --ready-start /home/claude/ready-start. It must be there; if it is not, stop and say so in the hand-off (your session should never have started without it).
 - Your part owns certain files (your brief names them). Outside them, change only the one line that calls your code, so the three parts can be put together cleanly afterwards.
 - Hand-off: also list what you took from Saltline's code, by its module and function name, and where it went in LEDGER.
+- In lane frames, hide the game's hint and subtitle layer (the black caption "The game saves itself after every deed" covered every frame of 12 Dec's first round): do it in your capture script, never in the game's code.
+- Nothing stands in the carriageway but parked cars at the kerb and the road's own fittings (drain grates, manhole covers, markings): bins, boxes, bicycles and litter belong on pavements, the quay and doorways.
