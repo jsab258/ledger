@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T20:11+01:00",
+ "updated": "2026-12-12T21:39+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 85% at 20:14 on Thu (your PC's reading), Fable 76%. The build holds at the 85% line until Monday 13:00. The build's DeepSeek spend this week: about US$1.50 (cap US$15).",
+ "allowance": "This week: 93% at 21:39 on Sat (your reading), Fable 79%. The build holds at its 85% line and the lane at 92% until Monday 13:00.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -227,6 +227,10 @@
     [
      "cloud",
      "Last Claude checks: the plan repairs were written as decided, but Flash also added untested test code nobody asked for and copied a step-count contradiction; the screen fixes pass for three of four, the fourth (PageDown) took keys from text boxes and is being guarded. Flash's pattern confirmed: cheap and fast, every piece needs a Claude check"
+    ],
+    [
+     "you",
+     "Week at 93% (Fable 79%) at 21:39: the lane stopped at its 92% line; the PageDown guard and its check wait for Monday 13:00"
     ]
    ]
   },
@@ -234,18 +238,18 @@
    "day": "2026-12-13",
    "items": [
     [
-     "me",
-     "By Sunday evening: the Fable look test brief, Monday's lane plan, and the new street step written for either winner"
-    ],
-    [
-     "me",
-     "Sunday evening: a safe way to pay whole Claude work sessions from the API credit (US$200 a month) instead of your week"
+     "cloud",
+     "Quiet: the week is at its lines; the build and the lane wait for Monday 13:00"
     ]
    ]
   },
   {
    "day": "2026-12-14",
    "items": [
+    [
+     "me",
+     "Monday morning, from what is left of the week: Monday's preparation (the Fable look test brief, the lane plan, the street step for either winner, the API-credit design, the build's tool fixes)"
+    ],
     [
      "me",
      "Before 13:00: the checking tool, the checked plan repairs and the screen-fault fixes taken into the build, each only if its Claude check passes; the heartbeat's commits given their own name so the tool can tell them apart"
