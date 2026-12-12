@@ -10,6 +10,13 @@ import { lightAt, bake } from './light.js';
 import { RULES } from './rules.js';
 import { clock, tickOfMinute, STEP_SECONDS } from './game/time.js';
 import { num } from './game/data.js';
+import LW_TEXT from '../data/light-weather.json' with { type: 'text' };
+const LW = JSON.parse(LW_TEXT);
+const BRIGHT = LW.weather.bright_spell;
+// L04m: by day, between sunrise and sunset (light-weather.json bright_spell opens_only_when). The week is late
+// October in BST, so eight to five is inside the daylight on every day of it; the spell never runs past sunset.
+const DAY_FROM_HOUR = 8,
+  DAY_TO_HOUR = 17;
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_ABS = num('code.top.clock.abs');
 const N_FLOOR_ARG_0 = num('code.top.clock.floor_arg_0');
@@ -27,8 +34,24 @@ export function initEnv(camYaw) {
   if (camYaw) G.env.camYaw = camYaw;
 }
 export function setWeather(kind) {
+  const prev = G.weather.kind;
   G.weather.kind = kind;
   G.weather.next = G.t + rnd(WX.changesAfterGameMinutesAtLeast, WX.changesAfterGameMinutesAtMost);
+  // L04m: a wet spell giving way to dry by day opens a bright spell, one draw in two (light-weather.json
+  // bright_spell). It holds its low sun for 60 to 180 game minutes and then closes. A change back to wet closes it.
+  const w = G.weather,
+    h = hour();
+  if (
+    kind === 'dry' &&
+    prev !== 'dry' &&
+    h >= DAY_FROM_HOUR &&
+    h < DAY_TO_HOUR &&
+    w.rain > WX.rainingAboveRain &&
+    rnd(0, 1) < BRIGHT.chance_per_rain_to_dry_change
+  ) {
+    w.bright = true;
+    w.brightUntil = G.t + rnd(BRIGHT.length_game_minutes[0], BRIGHT.length_game_minutes[1]);
+  } else if (kind !== 'dry') w.bright = false;
 }
 function weatherStep(dm) {
   const w = G.weather;
@@ -40,6 +63,7 @@ function weatherStep(dm) {
           : ['drizzle', 'drizzle', 'rain', 'dry', 'dry', 'heavy', 'rain'];
     setWeather(pick(opts.filter((k) => k !== w.kind)));
   }
+  if (w.bright && (G.t >= w.brightUntil || hour() >= DAY_TO_HOUR)) w.bright = false; // no spell past sunset
   const aim = WX[w.kind] || WX.drizzle,
     k = clamp(dm / WX.settlesOverGameMinutes, 0, 1);
   w.rain = lerp(w.rain, aim.rain, k);

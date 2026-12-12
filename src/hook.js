@@ -42,6 +42,7 @@ import { serialize } from './saving.js';
 import { soundDesk } from './audio.js';
 import { SPOKEN } from './narrate.js';
 import { makeChecks } from './checks.js';
+import { setWeather } from './clock.js';
 import { frontUp as fightFrontUp, setOn as fightSetOn, input as fightInput, block as fightBlock, climb as fightClimb, end as fightEnd, grab as fightGrab, faceOf as fightFaceOf, handProps as fightHandProps, carried as fightCarried } from './fight.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -678,6 +679,15 @@ export function installHook(x) {
     pauseFaults: () => PAUSE.faults,
     saveText: serialize,
     wait,
+    // L04m: a test-only way to put the weather in a named state, so the same stand can be photographed grey and in a
+    // bright spell. It takes the same fields the weather holds; anything outside them is refused.
+    setWeather(o = {}) {
+      const ok = ['kind', 'rain', 'mist', 'wet', 'bright', 'brightUntil'];
+      for (const k of Object.keys(o)) if (!ok.includes(k)) throw new Error('setWeather: unknown field ' + k);
+      if (o.kind !== undefined) setWeather(o.kind);
+      for (const k of ['rain', 'mist', 'wet', 'bright', 'brightUntil']) if (o[k] !== undefined) G.weather[k] = o[k];
+      return Object.assign({}, G.weather);
+    },
     // AX-04: the level meters on each bus, the gains as set, and the ways in (for the check at 0 and 100)
     sound: soundDesk,
     // AX-09: the speech events asked for, oldest first (the menu walk's log)

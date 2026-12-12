@@ -1,6 +1,6 @@
 {
  "id": "L04m",
- "slices": 1,
+ "slices": 2,
  "status": "continue",
  "runs": [
   {
@@ -18,6 +18,17 @@
    "window": "off-peak",
    "status": "continue",
    "note": ""
+  },
+  {
+   "run": "lane-20261212-1106",
+   "slice": 2,
+   "exit": "0",
+   "minutes": null,
+   "dollars": null,
+   "tokens": {},
+   "window": "off-peak",
+   "status": "continue",
+   "note": "light pass: shadows and bright spell added; direct light not visibly reaching surfaces, recorded in the hand-off"
   }
  ],
  "frames_at": "lane-20261212-1055",

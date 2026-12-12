@@ -31,6 +31,9 @@ export const U = {
   uWinLevel: { value: 0 },
   uShopLit: { value: new THREE.Vector3(0, 0, 0) },
   uNight: { value: 0 },
+  // L04m: the sun's direction (from the ground toward the sun) and the glare it makes on wet ground in a bright spell
+  uSunDir: { value: new THREE.Vector3(-0.62, 0.32, 0.5).normalize() },
+  uSunGlare: { value: 0 },
 };
 const LAMP_PARS = `
 uniform sampler2D uLampMap; uniform vec2 uLampOrg; uniform vec2 uLampInv; uniform vec4 uLampOn; uniform vec4 uFerry; uniform vec3 uSodium; uniform vec3 uWhite; uniform float uInside; uniform vec3 uOld;
@@ -46,7 +49,8 @@ vec3 lampLight(vec3 wp){
   return (uSodium * sod * 1.75 + uWhite * wh * 1.25) * hf * (1.0 - uInside);
 }`;
 const GROUND_PARS = `
-uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;`;
+uniform sampler2D tRefl; uniform mat4 uReflMat; uniform float uWet; uniform float uRain; uniform float uTime; uniform sampler2D tNoise; uniform float uReflOn;
+uniform vec3 uSunDir; uniform float uSunGlare;`;
 const GROUND_APPLY = `
 { float pn = texture2D(tNoise, vWp.xz * 0.037).r * 0.62 + texture2D(tNoise, vWp.xz * 0.151).g * 0.38;
   float puddle = smoothstep(0.60 - uWet * 0.16, 0.69 - uWet * 0.14, pn) * (1.0 - uInside) * PUDDLE;
@@ -62,8 +66,14 @@ const GROUND_APPLY = `
   for (int i = 0; i < 6; i++) { rf += texture2D(tRefl, ruv + vec2(0.0, (float(i) * 1.5 - 1.2) * blur)).rgb; }
   rf *= 0.1667 * uReflOn;
   outgoingLight *= 1.0 - 0.38 * wet;
-  outgoingLight += rf * fres * mix(0.55, 1.25, puddle) * wet;
+  outgoingLight += rf * fres * mix(0.55, 1.4, puddle) * wet;
   outgoingLight += lampLight(vWp) * wet * (0.05 + 0.16 * puddle) * (0.6 + 0.4 * fres);
+  // L04m: a low sun's glare down the wet road, strongest where the ground is most mirror-like (puddles and the camber)
+  vec3 Hh = normalize(uSunDir + V);
+  float gloss = smoothstep(0.55, 0.98, Hh.y) * wet * uSunGlare;
+  float band = 0.55 + 0.45 * smoothstep(0.4, 0.95, puddle);
+  outgoingLight += vec3(1.0, 0.84, 0.62) * pow(Hh.y, 120.0) * gloss * band * 6.0;
+  outgoingLight += vec3(1.0, 0.88, 0.72) * pow(Hh.y, 14.0) * gloss * band * 0.35;
 }`;
 // Give a standard material the town's lamp light (and, for ground, the wet reflections).
 export function lit(mat, opts = {}) {

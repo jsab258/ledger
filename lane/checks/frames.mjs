@@ -50,6 +50,27 @@ try {
   await g.door.tick({ steps: 3 });
   await g.page.waitForTimeout(300);
   await shotAt('street-to-shop-1990-03');
+
+  // L04m brief: the same four views a second time in stage 1's bright spell after rain. The wet road stays wet;
+  // the dry spell holds one low warm sun for the pictures (light-weather.json bright_spell, key light three times
+  // the overcast's). Forced through the game's own test hook, never its code.
+  const w = await g.page.evaluate(() =>
+    window.LEDGER.setWeather({
+      kind: 'dry', rain: 0, mist: 0.03, wet: 0.93, bright: true, brightUntil: window.LEDGER.G.t + 120,
+    }),
+  );
+  console.log('bright spell:', JSON.stringify(w));
+  for (let i = 0; i < 3; i++) {
+    await standAt(g, PLACES.stands[i]);
+    await g.door.tick({ steps: 3 });
+    await g.page.waitForTimeout(300);
+    await shotAt('o6-bright-0' + (i + 1));
+  }
+  const vb = await g.page.evaluate(() => window.__ledgerReads.view({ eye: [118.0, 7.8, 1.65], look: [125.15, 11.4, 2.35], fovDeg: 45 }));
+  if (!vb || vb.ok !== true) throw new Error('close view refused: ' + JSON.stringify(vb));
+  await g.door.tick({ steps: 3 });
+  await g.page.waitForTimeout(300);
+  await shotAt('street-to-shop-bright-03');
   console.log('errors:', g.errors.slice(0, 8));
 } finally {
   await g.close();

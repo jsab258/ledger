@@ -61,7 +61,24 @@ const C = {
 };
 const drawnCam = new THREE.PerspectiveCamera(); // a copy of the camera the scene was last drawn through (contact shadow, motion blur)
 const tmp = new THREE.Color(),
-  tmp2 = new THREE.Color();
+  tmp2 = new THREE.Color(),
+  tmp3 = new THREE.Vector3();
+let shadowsArmed = -1;
+// L04m: every solid mesh casts and every surface takes the key light's shadow. The ground is the receiver only.
+// Props and figures cast too, so bins, tubs and lamp posts sit in the street at last. The map's town is built a
+// moment after the loop starts (main.js, a 60 ms timeout), so the scene is walked again whenever a top-level
+// group is added, never once before the street exists.
+function armShadows() {
+  if (scene.children.length === shadowsArmed) return;
+  shadowsArmed = scene.children.length;
+  scene.traverse((o) => {
+    if (!o.isMesh || o === sky || o.parent === water) return;
+    const m = o.material;
+    if (!m || (!m.isMeshLambertMaterial && !m.isMeshStandardMaterial)) return;
+    o.receiveShadow = true;
+    if (!(m.userData && m.userData.ground)) o.castShadow = true;
+  });
+}
 
 export function initRenderer(cv) {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
@@ -73,6 +90,10 @@ export function initRenderer(cv) {
   renderer.toneMappingExposure = 1;
   LOOK.rendererToneMapping = () => (renderer.toneMapping === THREE.NoToneMapping ? 'none' : 'on');
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // L04m: the street's one key light now casts. Saltline's mass comes from a low sun and long shadows; a grey day
+  // keeps only the softest of them, a bright spell gets the hard ones. One 2k map over the street around the camera.
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x8a8f90, 0.006);
   // A4a: everything the prototype draws hangs under the scene, moved bodily out of sight of the map's town (core.js
@@ -96,6 +117,17 @@ export function initRenderer(cv) {
   scene.add(hemi);
   sun = new THREE.DirectionalLight(0xe4eaee, 1);
   sun.position.set(-60, 90, 40);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 260;
+  sun.shadow.camera.left = -62;
+  sun.shadow.camera.right = 62;
+  sun.shadow.camera.top = 62;
+  sun.shadow.camera.bottom = -62;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.035;
+  sun.shadow.radius = 3;
   scene.add(sun);
   scene.add(sun.target);
   fill = new THREE.PointLight(0x7088b0, 0, 16, 1.6);
@@ -115,20 +147,35 @@ export function initRenderer(cv) {
         cGlow: { value: new THREE.Color(1.0, 0.42, 0.12) },
         uGlow: { value: 0 },
         uDusk: { value: 0 },
+        uBright: { value: 0 },
+        uSunDir: { value: new THREE.Vector3(-0.62, 0.32, 0.5).normalize() },
+        tNoise: { value: null },
       },
       vertexShader:
         'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }',
       // 5.12.9 item 3: no drawn cloud of its own. An even overcast from the horizon's grey to the top's, at the level
       // the old sky averaged (the sky photograph of 15 Sep is owed art); the dusk's glow and the town's at night stay.
-      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; varying vec3 vD;
+      fragmentShader: `uniform vec3 cTop; uniform vec3 cHor; uniform vec3 cGlow; uniform float uGlow; uniform float uDusk; uniform float uBright; uniform vec3 uSunDir; uniform sampler2D tNoise; varying vec3 vD;
       void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.0); vec3 c = mix(cHor, cTop, pow(h, 0.5)) * 0.92;
+        // L04m: broken layered cloud, not a blank gradient. Three stretched octaves of the shared noise, lit from
+        // above: dark bellies, pale seams. On a grey day it is heavy and even; in a bright spell it tears open.
+        vec2 cuv = d.xz / (h + 0.22) * 0.16;
+        float n = texture2D(tNoise, cuv).r * 0.55 + texture2D(tNoise, cuv * 2.7 + 0.13).g * 0.28 + texture2D(tNoise, cuv * 6.1 + 0.41).b * 0.17;
+        float cov = smoothstep(0.40, 0.64, n) * smoothstep(0.0, 0.10, h);
+        vec3 cloud = c * mix(0.66, 1.10, smoothstep(0.30, 0.75, n));
+        c = mix(c, cloud, cov * (0.55 + 0.30 * uBright));
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.8;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.85;
+        // a pale seam at the horizon, and in a bright spell the low sun itself burning through the cloud gaps
+        c += vec3(1.0, 0.90, 0.74) * uBright * pow(1.0 - h, 3.0) * (0.34 * (0.4 + 0.6 * (1.0 - cov)));
+        float sd = max(dot(d, normalize(uSunDir)), 0.0);
+        c += vec3(1.0, 0.83, 0.58) * uBright * (pow(sd, 16.0) * 0.50 + pow(sd, 300.0) * 2.2) * (1.0 - cov * 0.55);
         gl_FragColor = vec4(c, 1.0); }`,
     }),
   );
   sky.renderOrder = -10;
+  sky.material.uniforms.tNoise.value = U.tNoise.value;
   sky.frustumCulled = false;
   scene.add(sky);
   // the river and the cut
@@ -597,24 +644,41 @@ export function frame(dt, t, cost) {
   sky.material.uniforms.uGlow.value = n * 0.16;
   sky.material.uniforms.uDusk.value = dusk * (1 - 0.5 * w.rain);
   scene.fog.color.copy(hor).lerp(tmp.set(0x1c1510), n * 0.5);
-  scene.fog.density = ins ? 0 : 0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015;
+  scene.fog.density = ins ? 0 : (0.0042 + w.mist * 0.011 + w.rain * 0.0035 + n * 0.0015) * (w.bright ? 0.62 : 1);
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
+  // L04m: the bright spell. The data's key light is three times the overcast's, warm and low, held fixed while the
+  // spell runs (light-weather.json bright_spell: key_light_mult_over_overcast 3.0, shadow_softness 0.35).
+  const bright = !ins && w.bright && n < 0.6 ? clamp(1 - w.rain * 1.6, 0, 1) : 0;
   sun.color
     .copy(C.sunD)
     .lerp(C.sunN, n)
-    .lerp(C.sunK, dusk * 0.7);
-  sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain);
+    .lerp(C.sunK, dusk * 0.7)
+    .lerp(tmp.set(0xffe1b4), bright * 0.72);
+  sun.intensity = ins ? 0.3 * LOOK.roomLight : lerp(2.9, 0.22, n) * (1 - 0.25 * w.rain) * (1 + bright * 2.2);
   const sa = ((h - 6) / 12) * Math.PI;
+  const sunDir = tmp3.set(
+    bright ? -0.70 : -Math.cos(sa) * 0.82,
+    bright ? 0.30 : (40 + Math.max(0, Math.sin(sa)) * 70) / 150,
+    bright ? 0.64 : 0.5,
+  ).normalize();
+  const reach = 150;
+  // The key light's anchor is the camera the last frame was actually drawn through (the harness's fixed stand
+  // camera included), never only the game's own camera, so the shadow map covers what is in the picture.
+  const anchor = drawnCam.position.lengthSq() > 0.01 ? drawnCam.position : camera.position;
   sun.position.set(
-    camera.position.x - Math.cos(sa) * 80,
-    40 + Math.max(0, Math.sin(sa)) * 70,
-    camera.position.z + 50,
+    anchor.x + sunDir.x * reach,
+    anchor.y + sunDir.y * reach,
+    anchor.z + sunDir.z * reach,
   );
-  sun.target.position.copy(camera.position);
+  U.uSunDir.value.copy(sunDir);
+  U.uSunGlare.value = bright * 1.25 + (1 - bright) * (1 - n) * 0.18; // a grey day still leaves a faint sheen on the wet
+  sky.material.uniforms.uBright.value = bright;
+  sky.material.uniforms.uSunDir.value.copy(sunDir);
+  sun.target.position.copy(anchor);
   sun.target.updateMatrixWorld();
   hemi.color.copy(C.hsD).lerp(C.hsN, n);
   hemi.groundColor.copy(C.hgD).lerp(C.hgN, n);
-  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n);
+  hemi.intensity = ins ? 2.3 * LOOK.roomLight : lerp(3.1, 0.62, n) * (1 - bright * 0.42);
   if (ins) {
     hemi.color.set(0xd8cdb8);
     hemi.groundColor.set(0x4a4038);
@@ -726,6 +790,7 @@ export function frame(dt, t, cost) {
   fu.uSeed.value = L.grainFrame;
   fu.uFade.value = fx.fade;
   gu.uFilter.value.set(...colourFilter());
+  armShadows();
   renderReflection();
   composer.render(dt);
   // hold the frame rate by trading resolution

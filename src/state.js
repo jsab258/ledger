@@ -19,6 +19,10 @@ export function freshState() {
       mist: WEATHER.startsMist,
       wet: WEATHER.startsWet,
       next: START_T + WEATHER.firstChangeAfterGameMinutes,
+      // L04m: a bright spell after rain by day (light-weather.json bright_spell). The sky tears open, one warm low
+      // sun casts long shadows and the wet road glares. Held fixed for the spell (no moving sun), then it closes.
+      bright: false,
+      brightUntil: 0,
     },
     tom: {
       x: -5.4,
