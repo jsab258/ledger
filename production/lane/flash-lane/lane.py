@@ -556,7 +556,7 @@ def begin(a):
         for k in range(int(job.get("judges", 2))):
             say("judge: %s judge %d brief %s/BRIEF.md frames %s/FRAMES view sets in the order %s write %s/lane/judge-%d.md" % (
                 job["id"], k + 1, jd, jd, ", ".join(order[k % 2]), d, k + 1))
-    if any(j.get("saltline_source") for j in workers) and not os.path.exists(os.path.join(HOME, "saltline", "saltline.html")):
+    if any(j.get("saltline_source") or j.get("saltline_wanted") for j in workers) and not os.path.exists(os.path.join(HOME, "saltline", "saltline.html")):
         say("saltline: needed")
     if browser and not os.path.isdir(os.path.join(HOME, "ready-start")):
         say("ready-start: needed")
