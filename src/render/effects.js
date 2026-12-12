@@ -149,7 +149,14 @@ export function initRenderer(cv) {
         // a faint heavier band near the horizon, so the sky is not one even wash.
         float v1 = texture2D(tNoise, vec2(d.x * 0.42 + d.z * 0.17, d.y * 1.6 + 0.13)).g;
         float v2 = texture2D(tNoise, vec2(d.z * 0.9 - d.x * 0.11, d.y * 0.7 + 0.55)).b;
-        c *= 0.92 * (0.93 + 0.09 * v1 + 0.045 * v2);
+        // a broken overcast deck: the noise is projected flat and packed toward the horizon, so the cloud has
+        // perspective and its bases sit darker overhead while the breaks stay paler
+        vec2 cp = d.xz / (max(d.y, 0.03) * 1.6 + 0.22);
+        float cl = texture2D(tNoise, cp * 0.16 + vec2(0.03, 0.61)).g * 0.60
+                 + texture2D(tNoise, cp * 0.41 + vec2(0.37, 0.12)).b * 0.28
+                 + texture2D(tNoise, cp * 0.93 + vec2(0.71, 0.44)).r * 0.12;
+        float deck = smoothstep(0.30, 0.80, cl);
+        c *= 0.92 * (0.93 + 0.09 * v1 + 0.045 * v2) * (1.0 - 0.15 * deck * (1.0 - 0.55 * pow(1.0 - h, 2.0)));
         c += vec3(0.018, 0.016, 0.010) * pow(1.0 - h, 3.0) * smoothstep(0.25, 0.8, v1);
         float west = max(dot(normalize(d.xz + 1e-4), vec2(-0.86, 0.5)), 0.0);      // the sun goes down over the land, up-river
         c += uDusk * vec3(1.0, 0.45, 0.2) * pow(1.0 - h, 5.0) * pow(west, 3.0) * 0.6;
@@ -157,6 +164,9 @@ export function initRenderer(cv) {
         // overcast, so the sky has one source and the far haze has somewhere to glow from without a white wall
         float toward = max(dot(normalize(d.xz + 1e-4), vec2(0.94, 0.34)), 0.0);
         c += cGlow * uSun * (0.02 + 0.15 * pow(toward, 7.0)) * (0.20 + 0.80 * pow(1.0 - h, 2.2));
+        // the cloud's breaks catch a pale warm seam low toward the sun, the one place the overcast thins
+        float seam = smoothstep(0.52, 0.92, cl) * pow(toward, 3.0) * (0.25 + 0.75 * pow(1.0 - h, 1.5));
+        c += cGlow * uSun * seam * 0.55;
         c += cGlow * uGlow * pow(1.0 - h, 7.0) * 0.6;
         gl_FragColor = vec4(c, 1.0); }`,
     }),

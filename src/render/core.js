@@ -52,7 +52,10 @@ const GROUND_APPLY = `
   float puddle = smoothstep(0.64 - uWet * 0.09, 0.70 - uWet * 0.07, pn) * (1.0 - uInside) * PUDDLE;
   float wet = clamp(uWet * 0.78 + puddle * 0.9, 0.0, 1.0) * (1.0 - uInside);
   vec3 V = normalize(cameraPosition - vWp);
-  float fres = 0.04 + 0.96 * pow(1.0 - max(V.y, 0.0), 5.0);
+  // a wet surface keeps a broad sheen well above the grazing angle, and standing water mirrors outright: at the
+  // third-person camera's downward look a plain Schlick term leaves the road matt, which is the fault this fixes
+  float fres = 0.04 + 0.96 * pow(1.0 - max(V.y, 0.0), 3.4);
+  fres = mix(fres, 0.62, puddle * 0.35);
   vec2 rough = (texture2D(tNoise, vWp.xz * 0.7).rg - 0.5) * (1.0 - puddle) * 0.022;
   vec2 rip = (texture2D(tNoise, vWp.xz * 1.3 + vec2(uTime * 0.9, uTime * 0.6)).ba - 0.5) * uRain * puddle * 0.03;
   vec4 rc = uReflMat * vec4(vWp.x, 0.0, vWp.z, 1.0);

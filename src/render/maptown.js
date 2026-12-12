@@ -1643,6 +1643,11 @@ export function buildMapTown(scene, offset, renderer) {
   // ---------- the street's things, each where the map puts it ----------
   const things = new Map();
   const add = (col, geo) => (things.get(col) || things.set(col, []).get(col)).push(geo);
+  // every post, box, bin and bench gets a soft dark foot where it meets the pavement, so nothing floats on the
+  // slabs; the same contact fall-off the rooms use under their furniture
+  const contacts = [];
+  const foot = (x, y, sx, sy, z) =>
+    contacts.push(new THREE.PlaneGeometry(sx, sy).rotateX(-Math.PI / 2).translate(x, z + 0.014, -y));
   const toward = (x, y, id) => {
     const r = road(id);
     if (!r) return [0, -1];
@@ -1652,6 +1657,7 @@ export function buildMapTown(scene, offset, renderer) {
   for (const c of MAP.lamp_columns) {
     if (!inZone(c.x, c.y)) continue;
     const z = surface(c.x, c.y), h = c.height_m, t = toward(c.x, c.y, c.road);
+    foot(c.x, c.y, 0.9, 0.9, z);
     // a cast-iron column, painted dark, standing on a flared plinth with a collar at the door: read as furniture
     add('#4a4b46', cyl(0.1, 0.16, 0.55, c.x, c.y, z, 10));
     add('#3f403c', cyl(0.145, 0.17, 0.09, c.x, c.y, z + 0.55, 10));
@@ -1664,6 +1670,7 @@ export function buildMapTown(scene, offset, renderer) {
   for (const q of MAP.bollards) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
+    foot(q.x, q.y, 0.62, 0.62, z);
     add('#1b1d1e', cyl(0.15, 0.2, 0.5, q.x, q.y, z + 0.05, 10));
     add('#1b1d1e', cyl(0.24, 0.15, 0.14, q.x, q.y, z + 0.55, 10));
   }
@@ -1675,6 +1682,7 @@ export function buildMapTown(scene, offset, renderer) {
   for (const q of MAP.phone_boxes) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
+    foot(q.x, q.y, 1.7, 1.7, z);
     for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('#8f1d18', box(0.07, 0.07, 2.1, q.x + sx * 0.42, q.y + sy * 0.42, z));
     add('#7e1a16', box(0.98, 0.98, 0.16, q.x, q.y, z + 2.1));
     add('#6f1713', box(0.9, 0.9, 0.08, q.x, q.y, z));
@@ -1687,16 +1695,19 @@ export function buildMapTown(scene, offset, renderer) {
     if (!inZone(q.x, q.y)) continue;
     const z = surface(q.x, q.y);
     if (q.kind === 'pillar_box') {
+      foot(q.x, q.y, 0.85, 0.85, z);
       add('#8f1d18', cyl(0.24, 0.24, 1.35, q.x, q.y, z + 0.12, 14));
       add('#17191a', cyl(0.27, 0.27, 0.12, q.x, q.y, z, 14));
       add('#8f1d18', cyl(0.12, 0.28, 0.14, q.x, q.y, z + 1.47, 14));
     } else if (q.kind === 'dustbin') {
+      foot(q.x, q.y, 0.75, 0.75, z);
       add('#7f8684', cyl(0.24, 0.2, 0.7, q.x, q.y, z, 12));
       add('#6f7674', cyl(0.26, 0.26, 0.05, q.x, q.y, z + 0.7, 12));
     } else if (q.kind === 'bus_stop') {
       add('#8f8d84', cyl(0.04, 0.04, 2.6, q.x, q.y, z, 8));
       add('#d9d2b8', box(0.04, 0.4, 0.4, q.x, q.y, z + 2.2));
     } else if (q.kind === 'bench') {
+      foot(q.x, q.y, 2.1, 1.0, z);
       add('#3f3526', box(1.6, 0.4, 0.06, q.x, q.y, z + 0.42));
       add('#3f3526', box(1.6, 0.06, 0.4, q.x, q.y + 0.2, z + 0.5));
       for (const s of [-0.7, 0.7]) add('#1b1d1e', box(0.06, 0.4, 0.42, q.x + s, q.y, z));
@@ -1709,6 +1720,7 @@ export function buildMapTown(scene, offset, renderer) {
     for (let i = 0; i < 5; i++) add('#2a2c2b', box(0.4, 0.055, 0.012, gx, gy - 0.32 + i * 0.16, gz + 0.018));
   }
   for (const [col, list] of things) put(root, list, paint(col), 'street things ' + col);
+  if (contacts.length) put(root, contacts, M.contact, 'street contact shadows');
   for (const q of MAP.name_plates) {
     if (!inZone(q.x, q.y)) continue;
     const t = toward(q.x, q.y, q.road);
