@@ -679,6 +679,43 @@
     ],
     "source": "/root/.claude/projects/-home-user-ledger/d8f458c6-3754-5cf9-9bd3-3b963e9bd13e.jsonl"
    }
+  },
+  {
+   "run": "lane-20261212-0145",
+   "start": "2026-12-12T01:43:53+01:00",
+   "end": "2026-12-12T03:03:01+01:00",
+   "jobs": [
+    {
+     "id": "L01",
+     "dollars": 1.0,
+     "minutes": 0.1,
+     "status": "continue"
+    },
+    {
+     "id": "L03",
+     "dollars": 1.0,
+     "minutes": 0.3,
+     "status": "continue"
+    }
+   ],
+   "api": {
+    "calls": 3,
+    "dollars": 0.1436
+   },
+   "session_tokens": {
+    "builder_tokens": {
+     "fresh_input": 35914,
+     "cache_read": 132224,
+     "cache_write": 0,
+     "output": 317
+    },
+    "total": 168455,
+    "messages": 5,
+    "models": [
+     "deepseek-flash"
+    ],
+    "source": "/root/.claude/projects/-home-claude-jobs-L03/e84388b4-887a-467a-a7e0-39861d4c35e5.jsonl"
+   }
   }
  ],
  "warned": []
