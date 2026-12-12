@@ -6,7 +6,7 @@
 // (each drawn once, marked userData.ledgerDoor with its whitelist id); rooms and their furniture from data/rooms.json;
 // the kit's measures from data/tune.json (group kit, each row with its src). Colours and small trims are looks and
 // stay here (presentation). Nothing here is simulation: it reads no clock and no chance.
-import { THREE, U, lit, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, xform, mergeGeometries } from './core.js';
+import { THREE, U, lit, brickTex, slateTex, groundTex, plainTex, signTex, textTex, canvas, tex, wallBox, xform, mergeGeometries, glowTex } from './core.js';
 // The plan and the rooms come as their texts and are read here, on the drawing's own side (the data spine offers
 // presentation nothing of its own): the same two texts the spine bundles, so the page carries each once, and each
 // is parsed when the town is built.
@@ -15,6 +15,7 @@ import ROOMS_TEXT from '../../data/rooms.json' with { type: 'text' };
 import { num } from '../game/data.js';
 import TUNE from '../../data/tune.json' with { type: 'json' };
 import WL from '../../harness/whitelist.json' with { type: 'json' };
+import { addLamp, addGlow } from '../light.js';
 
 const K = (k) => num('kit.' + k);
 // A text row of the kit (which streets are built, which rooms have an inside), read here on the drawing's own side
@@ -310,7 +311,7 @@ function faceTex(kind) {
   return tex(c, false);
 }
 
-export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null };
+export const mapTown = { root: null, doors: new Map(), places: new Map(), glassAt: null, halos: [], lampLens: null };
 // the ground-floor rooms' inner boxes in the scene's own frame, for the light that follows the camera into a room
 export const roomBoxes = [];
 
@@ -1215,13 +1216,34 @@ export function buildMapTown(scene, offset, renderer) {
     const d0 = distTo(r, x, y), ex = distTo(r, x + 0.5, y) - d0, ey = distTo(r, x, y + 0.5) - d0;
     return Math.abs(ex) > Math.abs(ey) ? [-Math.sign(ex), 0] : [0, -Math.sign(ey)];
   };
+  // the lamp heads' own light: a lens that burns with the lamp state and a soft halo round it, as the prototype
+  // town's lamps do (effects.js sets their colour, size and opacity each frame from lightState). Presentation only.
+  mapTown.lampLens = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.2, 0.15) });
   for (const c of MAP.lamp_columns) {
     if (!inZone(c.x, c.y)) continue;
+    // the drawn post also lights the ground, in the map's own frame (light.js addLamp)
+    addLamp(c.x, c.y, 13);
     const z = surface(c.x, c.y), h = c.height_m, t = toward(c.x, c.y, c.road);
+    const hx = c.x + t[0] * 0.95, hy = c.y + t[1] * 0.95;
+    put(root, [box(t[0] ? 0.5 : 0.14, t[0] ? 0.14 : 0.5, 0.05, hx, hy, z + h - 0.22)], mapTown.lampLens, 'lamp lens');
+    const sp = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: glowTex(), color: new THREE.Color(1.0, 0.5, 0.14), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false, opacity: 0 }),
+    );
+    sp.position.set(hx, z + h - 0.1, -hy);
+    sp.scale.setScalar(4.2);
+    sp.visible = false;
+    root.add(sp);
+    mapTown.halos.push({ s: sp, base: 4.2 });
     add('#8f8d84', cyl(0.07, 0.11, h, c.x, c.y, z, 8));
     add('#8f8d84', box(t[0] ? 1.0 : 0.07, t[0] ? 0.07 : 1.0, 0.07, c.x + t[0] * 0.5, c.y + t[1] * 0.5, z + h));
     add('#3a3d3b', box(t[0] ? 0.62 : 0.2, t[0] ? 0.2 : 0.62, 0.16, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.12));
     add('#d9b36a', box(t[0] ? 0.5 : 0.14, t[0] ? 0.14 : 0.5, 0.05, c.x + t[0] * 0.95, c.y + t[1] * 0.95, z + h - 0.17));
+  }
+  // Mickey's window stays lit till 23:00 (data/places.json), so its light lies on the pavement in front of the
+  // office; the field carries it in the late-window channel, the same one the prototype town's evening windows use.
+  {
+    const d = MAP.doors.find((q) => q.id === 'd_qs_1');
+    if (d) addGlow(d.x - 2.2, d.y + 1.5, 5.5, 23);
   }
   for (const q of MAP.bollards) {
     if (!inZone(q.x, q.y)) continue;

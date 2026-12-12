@@ -5,7 +5,7 @@
 // C5 O6's five stands plus the game's own camera. Frames land in lane/frames/dusk-01..06.jpg.
 //   node lane/checks/dusk_capture.mjs DIST [--out DIR]
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import http from 'node:http';
 import { dirname, join, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,10 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(here, '..', '..');
 const require = createRequire(join(REPO, 'package.json'));
-const puppeteer = require(join('/home/claude/ready-start/node_modules', 'puppeteer-core'));
+const READY = process.env.LEDGER_READY_START || '/home/claude/ready-start';
+const puppeteer = require(existsSync(join(READY, 'node_modules', 'puppeteer-core', 'package.json'))
+  ? join(READY, 'node_modules', 'puppeteer-core')
+  : join(REPO, 'node_modules', 'puppeteer-core'));
 
 const BLACK_LEVEL = 24; // C5's rubric level
 const SHOTS = 5, GAP_MS = 1200; // the stepped clock draws at most every 250 ms and a SwiftShader frame takes about 650 ms

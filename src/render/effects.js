@@ -10,6 +10,7 @@ import { G, hour } from '../state.js';
 import { lightState } from '../light.js';
 import { LOOK, lookNow, gradeUniforms, exposureNow, setIndoor, sunElevationDeg } from './look.js';
 import { town } from './town.js';
+import { mapTown } from './maptown.js';
 import { WATER } from '../map.js';
 
 export const fx = { scale: 1, maxScale: 1.5, fade: 1, hurt: 0, light: 1, inside: false, fps: 60 };
@@ -555,6 +556,20 @@ export function frame(dt, t, cost) {
       0.2 + 2.0 * on * clamp(s.on * 1.6 - 0.3, 0.3, 1),
       0.15 + 0.4 * on,
     );
+  }
+  // the map town's lamp heads, on the same rule and the same warm-up
+  if (mapTown.lampLens) {
+    const on = s.on;
+    mapTown.lampLens.color.setRGB(
+      0.25 + 4.8 * on,
+      0.2 + 2.0 * on * clamp(s.on * 1.6 - 0.3, 0.3, 1),
+      0.15 + 0.4 * on,
+    );
+    for (const hh of mapTown.halos) {
+      hh.s.visible = on > 0.02 && !ins;
+      hh.s.material.opacity = on * 0.5;
+      hh.s.scale.setScalar(hh.base * (1 + w.mist * 1.5 + w.rain * 0.4));
+    }
   }
   for (const b of town.blinkers)
     b.material.color.setRGB(...(Math.sin(t * 4.2) > 0 ? [3.2, 1.6, 0.2] : [0.5, 0.25, 0.05]));

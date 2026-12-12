@@ -20,36 +20,73 @@ export const FERRY = LAMPS.find((l) => l.ferry);
 const chan = (g) =>
   g.until >= LIGHTS.allNightChannelFromUntilHour ? 1 : g.until > LIGHTS.lateChannelAboveUntilHour ? 2 : 3;
 let baked = false;
+let lampTex = null;
 
-export function bake() {
-  if (baked) return;
-  baked = true;
-  const srcs = LAMPS.map((l) => ({ x: l.x, z: l.z, r: l.r, c: 0, k: l.dim ? LIGHT.dimLampTimes : 1 })).concat(
-    GLOWS.map((g) => ({ x: g.x, z: g.z, r: g.r, c: chan(g), k: LIGHT.shopGlowTimes })),
-  );
-  for (const s of srcs) {
-    const x0 = Math.max(0, Math.floor((s.x - s.r - BOUNDS.x0) / CELL)),
-      x1 = Math.min(GW - 1, Math.ceil((s.x + s.r - BOUNDS.x0) / CELL));
-    const z0 = Math.max(0, Math.floor((s.z - s.r - BOUNDS.z0) / CELL)),
-      z1 = Math.min(GH - 1, Math.ceil((s.z + s.r - BOUNDS.z0) / CELL));
-    const f = field[s.c];
-    for (let j = z0; j <= z1; j++)
-      for (let i = x0; i <= x1; i++) {
-        const wx = BOUNDS.x0 + (i + 0.5) * CELL,
-          wz = BOUNDS.z0 + (j + 0.5) * CELL,
-          d = hyp(wx, wz, s.x, s.z);
-        if (d >= s.r) continue;
-        let v = s.k * Math.pow(1 - d / s.r, LIGHT.falloffPower) * LIGHT.lampFullStrength;
+// Paint one source into its channel. The prototype town's sources take its walls (los) and covered places (SHADE);
+// a source added for the map town's own lamp posts leaves both out: those walls are not this town's.
+function paintSource(s, shadows = true) {
+  const x0 = Math.max(0, Math.floor((s.x - s.r - BOUNDS.x0) / CELL)),
+    x1 = Math.min(GW - 1, Math.ceil((s.x + s.r - BOUNDS.x0) / CELL));
+  const z0 = Math.max(0, Math.floor((s.z - s.r - BOUNDS.z0) / CELL)),
+    z1 = Math.min(GH - 1, Math.ceil((s.z + s.r - BOUNDS.z0) / CELL));
+  const f = field[s.c];
+  for (let j = z0; j <= z1; j++)
+    for (let i = x0; i <= x1; i++) {
+      const wx = BOUNDS.x0 + (i + 0.5) * CELL,
+        wz = BOUNDS.z0 + (j + 0.5) * CELL,
+        d = hyp(wx, wz, s.x, s.z);
+      if (d >= s.r) continue;
+      let v = s.k * Math.pow(1 - d / s.r, LIGHT.falloffPower) * LIGHT.lampFullStrength;
+      if (shadows) {
         if (d > LIGHT.wallShadowBeyondMetres && !los(s.x, s.z, wx, wz)) v *= LIGHT.behindAWallTimes;
         for (const sh of SHADE)
           if (inRect(wx, wz, sh)) {
             v *= LIGHT.underCoverTimes;
             break;
           }
-        const idx = j * GW + i;
-        f[idx] = Math.min(1, f[idx] + v);
       }
-  }
+      const idx = j * GW + i;
+      f[idx] = Math.min(1, f[idx] + v);
+    }
+}
+
+// A lamp that is drawn in the map town's own plan (data/map.json lamp_columns) also lights the ground there. The
+// map town stands in map coordinates (world x = map x, z = minus map y), the same frame the field is baked in, so
+// its posts belong in the field beside the prototype's. Added after the field is baked and the texture made, the
+// texture is rewritten in place; at startup maptown adds its posts once, a moment before the first frame.
+export function addLamp(x, z, r = 13) {
+  paintSource({ x, z, r, c: 0, k: 1 }, false);
+  if (lampTex) writeLampTexture();
+}
+// A lit shop window in the map town spills onto its pavement. `until` is the hour it goes dark, as in GLOWS, and
+// puts it in the same channel as the prototype town's windows (light.js chan); the level is the shop-glow times.
+export function addGlow(x, z, r, until = 30) {
+  paintSource({ x, z, r, c: chan({ until }), k: LIGHT.shopGlowTimes }, false);
+  if (lampTex) writeLampTexture();
+}
+
+function fieldData() {
+  const data = new Uint8Array(GW * GH * 4);
+  for (let i = 0; i < GW * GH; i++)
+    for (let c = 0; c < 4; c++) data[i * 4 + c] = Math.min(255, Math.round(field[c][i] * 255));
+  return data;
+}
+// The picture's lamp texture is made here and kept here, so a source added after it can rewrite its pixels.
+export function bindLampTexture(t) {
+  lampTex = t;
+}
+export { fieldData };
+function writeLampTexture() {
+  lampTex.image.data.set(fieldData());
+  lampTex.needsUpdate = true;
+}
+export function bake() {
+  if (baked) return;
+  baked = true;
+  const srcs = LAMPS.map((l) => ({ x: l.x, z: l.z, r: l.r, c: 0, k: l.dim ? LIGHT.dimLampTimes : 1 })).concat(
+    GLOWS.map((g) => ({ x: g.x, z: g.z, r: g.r, c: chan(g), k: LIGHT.shopGlowTimes })),
+  );
+  for (const s of srcs) paintSource(s, true);
 }
 function sample(c, x, z) {
   const fx = (x - BOUNDS.x0) / CELL - 0.5,
