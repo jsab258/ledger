@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:34+01:00",
+ "updated": "2026-12-12T18:13+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,8 +33,8 @@
    "done": 0
   }
  ],
- "now": "C6, Wet streets and rain: paused (try 1 on Fable, 2 building sessions so far), held at the week's 85% allowance line, until Monday 13:00 or a raised line.",
- "next": "Then C7 Night and air, B1 The Labs menu and the walking lab, B2 The cab. Your first test: the labs page after B9.",
+ "now": "C6, Wet streets and rain: paused (try 1 on Fable, 2 building sessions so far), held at the week's 85% allowance line until Monday 13:00; after the reset it waits a few hours more for your look verdict.",
+ "next": "Then the new step, the street dressed the Saltline way (its start set by Monday's look test), then C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
    "name": "Gate 1",
@@ -190,7 +190,23 @@
     ],
     [
      "cloud",
-     "Look sprint overnight: 14 rounds, Claude's critique 3 of 10 against Saltline; it ran without the game's real art (grey stand-ins), so it is paused until fixed"
+     "Look sprint overnight: Claude's critique 3 of 10 against Saltline; it ran without the game's real art, so it was stopped"
+    ],
+    [
+     "you",
+     "The look belongs to C5 to C7; a new step before C6, the street dressed the Saltline way (your A)"
+    ],
+    [
+     "cloud",
+     "Flash tried that street today with Saltline's own code: six combined rounds, a fresh reviewer's best 4 of 10 against Saltline; clearly better than C5, but it stalls on light and feel. About US$3 of DeepSeek"
+    ],
+    [
+     "cloud",
+     "Flash mended the new checking tool's six blocking faults (its own claim, 35 of 35 tests); a Claude check comes before it is used"
+    ],
+    [
+     "me",
+     "Review of the two Flash days and the plan: Flash on work a test can judge; Monday's Fable look test"
     ]
    ]
   },
@@ -198,8 +214,8 @@
    "day": "2026-12-13",
    "items": [
     [
-     "you",
-     "Sunday evening or Monday morning: use the week's leftover on C6 and the look research, or not"
+     "me",
+     "By Sunday evening: the Fable look test brief, Monday's lane plan, and the new street step written for either winner"
     ]
    ]
   },
@@ -208,11 +224,24 @@
    "items": [
     [
      "cloud",
-     "13:00: the new week starts; C6 goes on"
+     "13:00: the new week starts. First the Fable look test, one standalone page of Quay Street, scored blind beside Saltline, Flash's street and C5"
     ],
     [
-     "me",
-     "The look recipe and research, from the leftover or after the reset"
+     "you",
+     "Your verdict on the look decides the new street step's start; then the build goes on in order (the street step, C6, C7, the labs)"
+    ],
+    [
+     "cloud",
+     "Meanwhile Flash reads the next steps' plans for problems, and a Claude check of the checking tool's mends"
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-16",
+   "items": [
+    [
+     "you",
+     "The Flash week verdict: whether \"Flash twice, then Opus or Fable\" stays for the build's steps"
     ]
    ]
   }
