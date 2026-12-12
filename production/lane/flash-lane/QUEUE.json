@@ -138,6 +138,65 @@
    "saltline_wanted": true
   },
   {
+   "id": "L04n",
+   "title": "The street dressed the Saltline way: rounds 4 to 6 on the reviewer's five worst faults",
+   "brief": "jobs/L04n-improve.md",
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "base": "origin/flash-lane/L04m",
+   "browser": true,
+   "eyes": true,
+   "critique_brief": "jobs/CRITIQUE-SALTLINE.md",
+   "critique_refs": [
+    "refs/remotes/origin/stage-1-build:production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg",
+    "refs/remotes/origin/stage-1-build:game-design/sim-shots/hook_sheet_vs_street_2026-09-17.jpg"
+   ],
+   "max_slices": 3,
+   "saltline_source": true,
+   "after": [
+    "L04m"
+   ],
+   "fetch": [
+    "flash-lane/L04a",
+    "flash-lane/L04m"
+   ],
+   "saltline_wanted": true
+  },
+  {
+   "id": "V01",
+   "title": "Monday's mechanical checks script mended (J02's six blocking faults)",
+   "brief": "jobs/V01-verify-mech-mend.md",
+   "base": "origin/pc2/verify-mech",
+   "fetch": [
+    "stage-1-build",
+    "stage-1-wip/A4",
+    "stage-1-wip/A5",
+    "stage-1-wip/A6",
+    "stage-1-wip/C5",
+    "flash-lane/J02"
+   ],
+   "paths": [
+    "src",
+    "data",
+    "test",
+    "harness",
+    "build",
+    "tools/lane",
+    "production/lane",
+    "content"
+   ],
+   "browser": true,
+   "max_slices": 3
+  },
+  {
    "id": "L01",
    "title": "Mickey's corner to Saltline's standard, by day",
    "brief": "jobs/L01-corner-to-saltline.md",

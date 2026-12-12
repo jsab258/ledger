@@ -359,7 +359,9 @@ def start_script(q, workers, claim):
         if job.get("saltline_source"):
             need.append((os.path.join(HOME, "saltline", "saltline.html"), "nosaltline"))
         if need:
-            test = " elif ".join("[ ! -f %s ]; then date -Iseconds > %s; echo %s > %s;" % (f, s, why, x) for f, why in need)
+            # the source must be the real page (about 1.4 MB), never a few KB of summary written in its place
+            test = " elif ".join(('[ -z "$(find %s -size +500k 2>/dev/null)" ]' % f if why == "nosaltline" else "[ ! -f %s ]" % f)
+                                 + "; then date -Iseconds > %s; echo %s > %s;" % (s, why, x) for f, why in need)
             out.append("if %s else" % test)
             out.append("( cd %s && date -Iseconds > %s && %s > %s 2> %s; echo $? > %s ) & fi" % (d, s, cmd, o, e, x))
             continue
