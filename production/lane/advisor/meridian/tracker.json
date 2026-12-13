@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:37+01:00",
+ "updated": "2026-12-13T16:41+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -248,19 +248,11 @@
    "items": [
     [
      "you",
-     "08:00 to 13:00: the week's last 6% spent (your ask), nothing new above 99%"
+     "Your go starts the use of the week's last 6% before the 13:00 reset (proposed: the Fable look test, the build fixes, the lane's PageDown check); nothing starts without it"
     ],
     [
      "cloud",
-     "The Fable look test on the week's leftover: one standalone page of Quay Street made the way Saltline was made; frames and a blind score beside Saltline, Flash's street and C5 by about 12:00"
-    ],
-    [
-     "me",
-     "Alongside: the checked plan repairs and three screen fixes into the build, the build's own commit names, Monday's lane plan, the API-credit design; the lane runs the PageDown fix and its check"
-    ],
-    [
-     "you",
-     "Your verdict on the look decides the new street step's start; then the build goes on in order from the 13:00 reset (the street step, C6, C7, the labs)"
+     "13:00: the new week starts; the build and the lane resume after 12:40"
     ]
    ]
   },
