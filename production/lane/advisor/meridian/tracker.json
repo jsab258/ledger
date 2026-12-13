@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:39+01:00",
+ "updated": "2026-12-13T07:39+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 93% at 21:39 on Sat (your reading), Fable 79%. The build holds at its 85% line and the lane at 92% until Monday 13:00.",
+ "allowance": "This week: 94% at 06:13 on Sun (your reading), Fable 79%. The build and the lane are paused until Monday 12:40; the week resets at 13:00.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
@@ -239,7 +239,7 @@
    "items": [
     [
      "cloud",
-     "Quiet: the week is at its lines; the build and the lane wait for Monday 13:00"
+     "Quiet: the build and the lane paused until Monday 12:40 to spare your buffer; no newer Claude model found"
     ]
    ]
   },
