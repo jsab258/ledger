@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:24+01:00",
+ "updated": "2026-12-13T16:27+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -348,7 +348,11 @@
    "the Unreal stage"
   ],
   [
-   "MotionBricks (NVIDIA, Oct 2026): generated movement between poses for walking, fights, cover and crowds, tried on Frank's rig with retargeting",
+   "Kimodo (NVIDIA): animation clips made from a text description, mapped onto our characters; a small trial on your PC's graphics card",
+   "the walking and fight labs, if their movement falls short"
+  ],
+  [
+   "MotionBricks (NVIDIA): live movement between poses for walking, fights, cover and crowds, working with Kimodo's clips on the same skeleton",
    "the Unreal stage"
   ]
  ],
