@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:41+01:00",
+ "updated": "2026-12-13T20:29+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -62,7 +62,7 @@
    "state": "ahead"
   }
  ],
- "allowance": "This week: 94% at 06:13 on Sun (your reading), Fable 79%. The build and the lane are paused until Monday 12:40; the week resets at 13:00.",
+ "allowance": "This week: 95% at 20:14 on Sun (your reading), Fable 79%. The build and the lane are paused until Monday 12:40; the week resets at 13:00.",
  "picture": null,
  "picture_note": "The first picture comes when walking off the ferry works (step A4); your first hands-on test is the labs page (B9).",
  "labs_url": null,
