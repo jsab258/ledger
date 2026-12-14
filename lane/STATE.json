@@ -1,6 +1,6 @@
 {
  "id": "J16b",
- "slices": 2,
+ "slices": 3,
  "status": "continue",
  "runs": [
   {
@@ -36,7 +36,7 @@
    "note": ""
   }
  ],
- "minutes": 41.0,
- "dollars": 0.1444,
+ "minutes": 41.5,
+ "dollars": 0.156,
  "fix_rounds": 2
 }
