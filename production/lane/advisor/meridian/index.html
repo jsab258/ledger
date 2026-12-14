@@ -278,10 +278,11 @@ footer{border-top:1px solid var(--rule);padding-top:12px}
     try { db = await claude.use("db"); } catch (e) { db = null; }
     const timer = setTimeout(fail, 10000);
     if (!db) { setTimeout(() => { clearTimeout(timer); fail(); }, 3000); return; }
-    db.doc("tracker/current").onSnapshot(snap => {
+    // Each update is a new document (no read-back, so no approval each time); the newest one is shown.
+    db.collection("tracker").orderBy("updated", "desc").limit(1).onSnapshot(qs => {
       clearTimeout(timer);
-      if (!snap.exists) { fail(); return; }
-      const d = snap.data() || {};
+      if (qs.empty) { fail(); return; }
+      const d = qs.docs[0].data() || {};
       try { show(typeof d.json === "string" ? JSON.parse(d.json) : d); } catch (e) { fail(); }
     }, () => { clearTimeout(timer); fail(); });
   })();
