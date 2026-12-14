@@ -1,8 +1,8 @@
 # J27: the plans of C15 to C24, pre-read and mends proposed
 
-Written 14 December 2026 by the Flash lane (job J27, slice 1; fix round 1 in slice 2, addressing Claude's check), from stage-1-build at commit 98cc6d32b. Nothing here changes a plan, a part, data or a test. Every mend is a proposal, quoted against the words it replaces or naming the exact test or data change, with its file and line. Every question is for the advisor; where a mend needs a design decision it is written as a question with a recommendation marked.
+Written 14 December 2026 by the Flash lane (job J27, slice 1; fix round 1 in slice 2, then fix round 2 in slice 3, addressing Claude's checks of the hand-offs), from stage-1-build at commit 98cc6d32b. Nothing here changes a plan, a part, data or a test. Every mend is a proposal, quoted against the words it replaces or naming the exact test or data change, with its file and line. Every question is for the advisor; where a mend needs a design decision it is written as a question with a recommendation marked.
 
-Sources read: the ten blocks C15 to C24 in production/lane/build-plan/STAGE-1-PROMPT.md lines 466 to 545; COVERAGE-1.csv rows for those steps; the blueprint parts named by the blocks through tools/lane/build/part.py and the chapter sources; BLUEPRINT-07 shape parts 7.9, 7.10, 7.17, 7.18 and its fail-forward rules, read at source because part.py returns only the summary heading for those duplicate ids; BLUEPRINT-02 2.6.2, 2.7.3, 2.8.1, 2.8.2, 2.9.1, 2.11.4, 2.5.3, 2.4.1, 2.4.3, 2.4.4, WI-P03, WI-P09; BLUEPRINT-01 1.1.8, 1.2.7, 1.2.11, 1.4.7, 1.5.2, 1.6.4, 1.6.7, 1.6.9, RT2-19; BLUEPRINT-03 3.4.1, 3.4.2, 3.5.1, 3.5.2, 3.5.6, 3.5.7, 3.5.8, 3.6.6, 3.6.8, FIT-F20; BLUEPRINT-04 4.3.4, 4.3.5; BLUEPRINT-06 6.2.4, 6.2.7, 6.1.3, 6.2.1, RT-14; BLUEPRINT-05 5.2.6; BLUEPRINT-12 G01, G02, G04, G05, G07, G08, G12, G14, G25, G26; FOUNDATION B.2, B.3, B.5, B.8; economy/ECONOMY-PASS-2026-12.md, economy/PRICES-WAGES-1990.md and foundation/RANKING.md, foundation/REVIEW.md; questions/angles/RULES-R01-R23.md R02, R04, R06, R08, R09, R10, R14, R19, R20; build-plan/NEW-STORIES.md N01, N02, N03, N05; ONE-SHOT-PROMPT.md S05, S06, S07, S09; BUILD-METHOD.md rows C15 to C24; FINISH-1.md items 3 and 4; data/jobs/envelope_landing.json, debt_lee.json, debt_darren.json, debt_julie.json, data/obligations.json, data/ties.json, data/fares.json, data/places.json, data/verbs.json, data/lines/frank.json, data/lines/story.json, data/ledger-texts.json, data/people/lee_drewery.json, data/map.json; LOOK-FIRST-1.md; J08a's PRECHECK.md, J18's FIXES.md and checks, and R11's review of J13 for the method.
+Sources read: the ten blocks C15 to C24 in production/lane/build-plan/STAGE-1-PROMPT.md lines 466 to 545; COVERAGE-1.csv rows for those steps; the blueprint parts named by the blocks through tools/lane/build/part.py and the chapter sources; BLUEPRINT-07 shape parts 7.9, 7.10, 7.17, 7.18 and its fail-forward rules, read at source because part.py returns only the summary heading for those duplicate ids; BLUEPRINT-02 2.6.2, 2.7.3, 2.8.1, 2.8.2, 2.9.1, 2.11.4, 2.5.3, 2.4.1, 2.4.3, 2.4.4, WI-P03, WI-P09; BLUEPRINT-01 1.1.8, 1.2.7, 1.2.11, 1.4.7, 1.5.2, 1.6.4, 1.6.7, 1.6.9, RT2-19; BLUEPRINT-03 3.4.1, 3.4.2, 3.5.1, 3.5.2, 3.5.6, 3.5.7, 3.5.8, 3.6.6, 3.6.8, FIT-F20; BLUEPRINT-04 4.3.4, 4.3.5; BLUEPRINT-06 6.2.4, 6.2.7, 6.1.3, 6.2.1, RT-14; BLUEPRINT-05 5.2.6; BLUEPRINT-12 G01, G02, G04, G05, G07, G08, G12, G14, G25, G26; FOUNDATION B.2, B.3, B.5, B.8; economy/ECONOMY-PASS-2026-12.md, economy/PRICES-WAGES-1990.md and foundation/RANKING.md, foundation/REVIEW.md; questions/angles/RULES-R01-R23.md R02, R04, R06, R08, R09, R10, R14, R19, R20; build-plan/NEW-STORIES.md N01, N02, N03, N05; ONE-SHOT-PROMPT.md S05, S06, S07, S09; BUILD-METHOD.md rows C15 to C24; FINISH-1.md items 3 and 4; data/jobs/envelope_landing.json, debt_lee.json, debt_darren.json, debt_julie.json, data/obligations.json, data/ties.json, data/fares.json, data/places.json, data/verbs.json, data/lines/frank.json, data/lines/story.json, data/ledger-texts.json, data/people/lee_drewery.json, data/map.json; system-passes/chaos-rerun/M5-talk-regard.md M5-15; LOOK-FIRST-1.md; J08a's PRECHECK.md, J18's FIXES.md and checks, and R11's review of J13 for the method.
 
 There are no test/oracles/C15 to C24 folders on this tree (test/oracles holds A1 to A6, C5, C5b, C6, J14 and J16), so every finding below is against the plan, the parts and the data.
 
@@ -17,12 +17,12 @@ There are no test/oracles/C15 to C24 folders on this tree (test/oracles holds A1
 | C19 It comes back | 0 | 0 | 0 | 0 |
 | C20 The count and the wash | 3 | 2 | 2 | 1 |
 | C21 Every act on suggested lines | 1 | 0 | 0 | 1 |
-| C22 Every act by pad and typed | 2 | 1 | 2 | 1 |
+| C22 Every act by pad and typed | 3 | 1 | 2 | 2 |
 | C23 The day shift | 2 | 1 | 1 | 1 |
 | C24 Lee's £15 three ways | 2 | 1 | 1 | 1 |
-| All ten | 15 | 9 | 12 | 6 |
+| All ten | 16 | 9 | 12 | 7 |
 
-One rule: each numbered problem is counted once, as answered by a mend when its answer is exact replacement text or a named test or data change, and as a question when it needs the advisor's decision. In every row the mends answered plus questions equal problems (15 = 9 + 6). The counts are by problem, not by edit: C16's one problem carries four separate edits in four files, C17's two problems share one replacement Finish, C20's two Finish mends replace two separate clauses in one line, and C22's one problem carries a Finish edit and a coverage-notes edit. The distinct mend edits are counted in their own column; text proposed inside a question is not counted as a mend. C19 has no problem and is kept in the table to show all ten steps were read. C24's aside on R04's stage line is not counted, because it has no effect on any check.
+One rule: each numbered problem is counted once, as answered by a mend when its answer is exact replacement text or a named test or data change, and as a question when it needs the advisor's decision. In every row the mends answered plus questions equal problems (16 = 9 + 7). The counts are by problem, not by edit: C16's one problem carries four separate edits in four files, C17's two problems share one replacement Finish, C20's two Finish mends replace two separate clauses in one line, and C22's one mended problem carries a Finish edit and a coverage-notes edit; C22's other two problems are questions (where the full verb sweep is proved, and the parcel's step). The distinct mend edits are counted in their own column; text proposed inside a question is not counted as a mend. C19 has no problem and is kept in the table to show all ten steps were read. C24's aside on R04's stage line is not counted, because it has no effect on any check.
 
 ---
 
@@ -69,6 +69,8 @@ The block: STAGE-1-PROMPT lines 474 to 480, Builds S05 and parts; Reads data/job
 - data/schemas.json lines 21077 to 21084: `pay` is required in `jobs/<id>.json`; lines 21195 to 21212: `pay` requires only `to`, and `pence` is an integer with `"minimum": 0`.
 
 **Mend 1, in data/jobs/envelope_landing.json.** The pay block stays because the schema requires it (data/schemas.json lines 21077 to 21084); its `pence` is an integer with minimum 0 (lines 21209 to 21212), so zero is allowed.
+
+**Reference search for step id `cut`.** A search of the tree for the step id `cut` found it only in the job file and its source copy and generator: data/jobs/envelope_landing.json line 66, production/lane/blueprint/data/jobs/envelope_landing.json line 66 and production/lane/blueprint/data/tools/wave2/jobs_src.py line 17 (`S("cut", ...)`). No state, lead, line, oracle or test refers to the id.
 
 Replace `"id": "cut",` with `"id": "back",`
 Replace `"verb": "take the cut back for the tin",` with `"verb": "hand it over; the empty envelope comes back",`
@@ -164,9 +166,9 @@ The block: STAGE-1-PROMPT lines 490 to 496, Builds S03, 1.4.7, 1.6.4, 2.5.3, G08
 
 **Mend, in STAGE-1-PROMPT.md line 495:** replace the Finish with:
 
-> Finish: S03 whole on its three branches twice; the tie rows carry kinds, strength and compat (G08's build shape), including the debtors' ties S03 reads (G08 line 98: stage 1 (S03 debtors' ties)); after the shove near people look and one gathers and drifts back (S03; 2.5.3); only the step-in and pull-apart proof moves to C25, where S08's fight first plays (G08 follow-up line 97: stage 1 (S08)).
+> Finish: S03 whole on its three branches twice; the tie rows carry kinds, strength and compat (G08's build shape), including the debtors' ties S03 reads (G08 line 98: stage 1 (S03 debtors' ties)); S03 reads the five debtors' rows in data/ties.json (Darren Milner, Wayne Harrison, Lee Drewery, Julie Kettlewell, Dennis Iveson) only as fixed rows by kind, not formed in play, each carrying kind, sub, strength and compat (G08 build shape line 98; M5-15 line 287: rows by kind and by hiring, not forming); after the shove near people look and one gathers and drifts back (S03; 2.5.3); only the step-in and pull-apart proof moves to C25, where S08's fight first plays (G08 follow-up line 97: stage 1 (S08)).
 
-**Why.** S03 has a shove and onlookers only, and its gathering is stated in S03 and 2.5.3 with no tie row rule; G08 line 98 keeps S03's debtors' ties in stage 1 at C18 and puts only step-in and pull-apart with S08's fight at C25.
+**Why.** S03 has a shove and onlookers only, and its gathering is stated in S03 and 2.5.3 with no tie row rule; G08 line 98 keeps S03's debtors' ties in stage 1 at C18 and puts only step-in and pull-apart with S08's fight at C25; M5-15 line 287 fixes the debtors' ties at S03 as rows by kind and by hiring, not forming, and data/ties.json holds rows for all five debtors.
 
 ---
 
@@ -254,26 +256,40 @@ The block: STAGE-1-PROMPT lines 514 to 520, Builds none; Reads RT-14 3.6.6 and d
 
 The block: STAGE-1-PROMPT lines 522 to 528, Builds N02 L8; Reads R20 3.6.8 and data/verbs.json; Proves N02 whole.
 
-### 1. "Every core verb once by pad alone" cannot be met at C22 and N02 does not test it
+### 1. C22's Finish asks for every core verb once by pad alone, which C22 cannot meet and N02 does not test
 
-**Problem.** C22's Finish says "every core verb once by pad alone, sums and third persons included". data/verbs.json holds 50 core stage 1 verbs, and seven of them are built after C22: ring at C23, break, throw and helpup at C25, search at C27, lock and force at C33 (COVERAGE-1.csv lines 587, 591 to 593, 602, 604, 611). N02, the story proved here, scripts only seven talk acts in six steps: offer with a sum, rumour with a third person, promise, claim, lie, and threat then bluff, by pad and then by keyboard (NEW-STORIES lines 54 to 61). It never uses the other 37 core verbs: vault, drop, give-thing, boot, knock, sit, smoke, hide, follow, flee, chase, manners, horn, ring, order, use, lock, force, search, take, put, carry, give, buy, read, coat, break, thingact, throw, strike, guard, grab, yield, helpup, drive, getin or enter. Seven of those 37 are built later (ring at C23; break, throw and helpup at C25; search at C27; lock and force at C33). COVERAGE's notes on each core verb also repeat that "N02 proves every core verb once by pad at C22", which the story does not do.
+**Problem.** C22's Finish says "every core verb once by pad alone, sums and third persons included". C22 builds only N02 and L8 and no verb; data/verbs.json holds 50 core stage 1 verbs, and seven of them are built after C22: ring at C23, break, throw and helpup at C25, search at C27, lock and force at C33 (COVERAGE-1.csv lines 587, 591 to 593, 602, 604, 611). N02, the story proved here, scripts only seven talk acts in six steps: offer with a sum, rumour with a third person, promise, claim, lie, and threat then bluff, by pad and then by keyboard (NEW-STORIES lines 54 to 61). It never uses any of the other core verbs, among them vault, drop, give-thing, boot, knock, sit, smoke, hide, follow, flee, chase, manners, horn, ring, order, use, lock, force, search, take, put, carry, give, buy, read, coat, break, thingact, throw, strike, guard, grab, yield, helpup, drive, getin and enter; seven of those are built later (ring at C23; break, throw and helpup at C25; search at C27; lock and force at C33). COVERAGE's notes on each core verb also repeat that "N02 proves every core verb once by pad at C22", which the story does not do.
 
 **Evidence.**
 - STAGE-1-PROMPT.md line 527: "Finish: every core verb once by pad alone, sums and third persons included; the typed path reads every act as at most one act."
 - NEW-STORIES.md lines 54 to 61 (N02 Does): six steps of talk acts only, then "From the same save, does steps 1 to 6 again by keyboard".
+- STAGE-1-PROMPT.md lines 524 to 525: "Builds: N02 L8. Reads: R20 3.6.8; data/verbs.json."
 - data/verbs.json: 50 rows with core true and stage 1.
 - COVERAGE-1.csv line 587 (verb:ring, built C23), 591 to 592 (lock, force, C33), 593 (search, C27), 602, 604, 611 (break, throw, helpup, C25), each with notes "N02 proves every core verb once by pad at C22".
 - COVERAGE-1.csv line 17: N02 built at C22, proved_by N02.
 
 **Mend, in STAGE-1-PROMPT.md line 527 (C22 Finish):** replace the Finish with:
 
-> Finish: N02 whole: its six steps and seven acts once by pad alone (offer with a sum, rumour with a third person, promise, claim, lie, threat and bluff), then the same by keyboard, with sums and third persons included; the typed path reads every act as at most one act (R20); every core verb built at this step is reachable by pad alone, and the seven built later (ring at C23; break, throw and helpup at C25; search at C27; lock and force at C33) are checked with their own steps, with the full "every core verb once by pad" sweep run at C34 or D3 once all exist.
+> Finish: N02 whole: its six steps and seven acts once by pad alone (offer with a sum, rumour with a third person, promise, claim, lie, threat and bluff), then the same by keyboard, with sums and third persons included; the typed path reads every act as at most one act (R20).
 
-Also amend the coverage notes on those core verb rows from "N02 proves every core verb once by pad at C22" to "checked at its own step; the full core-verb pad sweep at C34 or D3".
+**Mend, coverage notes.** On each core verb row, replace `(N02 proves every core verb once by pad at C22)` with `(the full core-verb pad sweep's step is a question for the advisor; N02 at C22 proves only its seven talk acts by pad)`. C22 item 2 carries that question.
 
-**Why.** Seven of the 50 core verbs do not exist until after C22, and N02 exercises only talk acts; the finish line as written cannot be measured at C22.
+**Why.** Seven of the 50 core verbs do not exist until after C22, and N02 exercises only seven talk acts; the Finish must measure what N02 itself plays, and the sweep's placement needs the advisor's decision rather than a mend choosing a step.
 
-### 2. N02 step 5 needs the parcel wrinkle, built at C23
+### 2. Where the full "every core verb once by pad" sweep is proved is a step choice with no source
+
+**Problem.** Once the Finish stops asking for all core verbs at C22, the full sweep ("every core verb once by pad alone") has no step in the plan: STAGE-1-PROMPT lines 623 (C34 Finish) and 647 (D3 Finish) do not carry it, and all 50 core stage 1 verbs are built only when lock and force arrive at C33 (COVERAGE-1.csv lines 591 and 592). Choosing the step is a decision for the advisor.
+
+**Evidence.**
+- STAGE-1-PROMPT.md line 527 (C22 Finish, the only place naming the full sweep): "every core verb once by pad alone".
+- data/verbs.json: 50 rows with core true and stage 1; COVERAGE-1.csv lines 587, 591 to 593, 602, 604 and 611 place ring at C23, lock and force at C33, search at C27, and break, throw and helpup at C25.
+- STAGE-1-PROMPT.md line 623 (C34 Finish): "N06 whole by pad on three seeds; SM-01 played, never set, on at least 9 of 10 seeds; N05 re-run whole." Line 647 (D3 Finish): "the chain replay of all 15 stories passes twice; the three finish pictures in build/FINISH/; the reverse trace; the report; the page published."
+
+**Question for the advisor (recommended: C34, the last stage 1 build step after C33 builds the last core verbs).** Where should the full "every core verb once by pad alone, sums and third persons included" sweep be proved? Recommended replacement for STAGE-1-PROMPT.md line 623 (C34 Finish), adding it to C34 after lock and force are built at C33: append to the Finish `; every core verb once by pad alone, sums and third persons included (the full sweep, R20's typed path alongside).` If the advisor prefers another step, the sweep moves there instead.
+
+**Why.** The sweep cannot be proved before all 50 core verbs exist (the last two, lock and force, are built at C33), and no step currently carries it; the advisor chooses the step.
+
+### 3. N02 step 5 needs the parcel wrinkle, built at C23
 
 **Problem.** N02 step 5 makes Frank carry "the parcel from a day fare under the coat" on Tuesday night and lie to the beat constable about it. The parcel is one of 3.4.2's fare wrinkles; 3.4.2 and FIT-F20 are built at C23 (COVERAGE-1.csv lines 151 and 8), and data/fares.json gives the parcel wrinkle to nine rides. S07 at C23 is the story that first offers fares with wrinkles. C22 is before C23 and does not Build 3.4.2 or read data/fares.json, so N02 cannot be played whole at C22.
 
@@ -296,7 +312,7 @@ The block: STAGE-1-PROMPT lines 530 to 536, Builds S07, 1.2.11, RT2-19, 3.4.2, F
 
 ### 1. S07's old "about half the fares" contradicts FIT-F20's "every fare after the first" and the fares data
 
-**Problem.** C23 builds both S07 (old one-shot story) and FIT-F20. S07's must happen says "About half the fares carry one wrinkle", while FIT-F20 is titled "Which fares carry a wrinkle (every one after the first)" and says "'about half' is replaced by 'every'"; data/fares.json's rules say every fare after the first teaching fare carries one of seven wrinkles (counts: none 1, six wrinkle kinds for the other 79 rides). An oracle writer following S07 would write a half-share check and pass a build that leaves half the fares plain.
+**Problem.** C23 builds both S07 (old one-shot story) and FIT-F20. S07's must happen says "About half the fares carry one wrinkle", while FIT-F20 is titled "Which fares carry a wrinkle (every one after the first)" and says "'about half' is replaced by 'every'"; data/fares.json's rules say every fare after the first teaching fare carries one of seven wrinkles (counts: none 1, seven wrinkle kinds for the other 79 rides). An oracle writer following S07 would write a half-share check and pass a build that leaves half the fares plain.
 
 **Evidence.**
 - ONE-SHOT-PROMPT.md line 175 (S07): "About half the fares carry one wrinkle and no wrinkle comes twice running; no two fares in the day are the same person or the same trip."
@@ -310,7 +326,7 @@ The block: STAGE-1-PROMPT lines 530 to 536, Builds S07, 1.2.11, RT2-19, 3.4.2, F
 
 ### 2. "Ringing the office" names no phone, number, answer or standard
 
-**Problem.** C23's Finish adds "ringing the office" to S07's proof, and C23 builds RT2-19, INV-25 and verb:ring, but S07's story has no phone call (ONE-SHOT lines 166 to 180: fares, runner, wait, hurry, horn). RT2-19's blueprint text says the box and the answering machine are stage 2 ("Stage 2 with RT2-19 for the box and the machine; the numbers as data and lines are used from stage 1 wherever a line or card names one"), while COVERAGE-1.csv line 107 marks the stage 1 light form "ringing a number from a telephone, answered by whoever is there by schedule". As written the Finish does not say who rings, from what phone, what number, at what hour, who answers, or what must happen, so an oracle cannot measure it. data/places.json has the office number 960 418 (line 3300), the three phone boxes (lines 2050, 2076 and 2102), and the answering machine greeting, but the check is not stated.
+**Problem.** C23's Finish adds "ringing the office" to S07's proof, and C23 builds RT2-19, INV-25 and verb:ring, but S07's story has no phone call (ONE-SHOT lines 166 to 180: fares, runner, wait, hurry, horn). RT2-19's blueprint text says the box and the answering machine are stage 2 ("Stage 2 with RT2-19 for the box and the machine; the numbers as data and lines are used from stage 1 wherever a line or card names one"), while COVERAGE-1.csv line 107 marks the stage 1 light form "ringing a number from a telephone, answered by whoever is there by schedule". As written the Finish does not say who rings, from what phone, what number, at what hour, who answers, or what must happen, so an oracle cannot measure it. data/places.json has the office number 960 418 (line 3300), the three phone boxes (phone_landing lines 2049 to 2072, phone_parade line 2075, phone_dock_gate line 2101), and the answering machine greeting, but the check is not stated; no separate phone is recorded at the office.
 
 **Evidence.**
 - STAGE-1-PROMPT.md line 535: "Finish: S07 whole twice: fares with something going on, the runner, the horn, ringing the office."
@@ -318,13 +334,13 @@ The block: STAGE-1-PROMPT lines 530 to 536, Builds S07, 1.2.11, RT2-19, 3.4.2, F
 - BLUEPRINT-01-hands.md line 1105 (RT2-19): "Stage 2 with RT2-19 for the box and the machine; the numbers as data and lines are used from stage 1 wherever a line or card names one."
 - COVERAGE-1.csv line 107: "Light in stage 1 (owner 3 Dec), full in stage 2: ringing a number from a telephone, answered by whoever is there by schedule. Built here for verb:ring (C23)."
 - COVERAGE-1.csv line 373 (INV-25): "Phone boxes: the verb book's first ring is S07 (ringing the office)."
-- data/places.json lines 2050, 2076 and 2102 (three phone boxes), line 3300 (office number 960 418).
+- data/places.json lines 2049 to 2072 (phone_landing: name "the phone box by the landing" line 2050, label "the Quay, by the landing" line 2062, landmark "the red box by the landing shelter" line 2063), lines 2075 and 2101 (phone_parade and phone_dock_gate), lines 3298 to 3302 (office number 960 418 at mickeys), line 3350 (the desk phone is the office's own line, in the answering machine rule); no separate phone at the office.
 
 **Question for the advisor (recommended: state the call as a concrete check).** Confirm the light stage 1 form of RT2-19: whether a phone box is usable at C23 (the blueprint text says box and machine stage 2, the coverage note says ringing from a telephone is light stage 1), and whether the call stops the clock as talk does; the recommended Finish below leaves that clock behaviour out until the advisor rules. Recommended replacement for STAGE-1-PROMPT.md line 535:
 
-> Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 (data/places.json line 3300) from a telephone (the office phone or, if the advisor confirms the box is in the light form, the phone box by the landing; data/places.json lines 2050, 2076 and 2102), and whoever is there by schedule answers in a line (COVERAGE-1.csv lines 107 and 373; RT2-19 light form, stage 1).
+> Finish: S07 whole twice: fares with something going on (every fare after the first carries one wrinkle: FIT-F20 and data/fares.json; S07's old "about half" is replaced), the runner, the horn; ringing the office: Frank rings 960 418 (data/places.json line 3300) from the phone box phone_landing (data/places.json lines 2049 to 2072: name "the phone box by the landing" line 2050, label "the Quay, by the landing" line 2062, landmark "the red box by the landing shelter" line 2063; the other two boxes are phone_parade line 2075 and phone_dock_gate line 2101), if the advisor confirms the box is in the light form, and whoever is there by schedule answers in a line (COVERAGE-1.csv lines 107 and 373; RT2-19 light form, stage 1).
 
-**Why.** RT2-19 gives the rule and data/places.json gives the number and the boxes; without a named caller, phone, number and answer the clause is a phrase, not a check, and the clock behaviour stays in the question.
+**Why.** RT2-19 gives the rule and data/places.json gives the number, phone_landing with its location lines, and the other boxes; no separate phone is recorded at the office; without a named caller, phone, number and answer the clause is a phrase, not a check, and the clock behaviour stays in the question.
 
 ---
 
