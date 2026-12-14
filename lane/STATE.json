@@ -1,0 +1,16 @@
+{
+ "id": "J28-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1857",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". FIXES.md covers all 13 steps and its counts add up, but a fix round must strip the out-of-scope and unsourced additions in C28 and C27 and resolve the D2 mend that decides an open question; it can t"
+ }
+}
