@@ -1052,6 +1052,32 @@ def end(a):
 
 # ---------------------------------------------------------------- selftest
 
+def idle(a):
+    """After "stop: no job ready": wait up to nine minutes for the advisor to queue a job, reading the queue from
+    origin/lane-2026-11 each minute (14 Dec: the lane sat idle from 19:32 to the next hourly start while new jobs were
+    queued minutes after it ended). Prints "ready: ID ..." or "still none"."""
+    import time
+    t0 = time.time()
+    while True:
+        fetch(a.repo, "lane-2026-11")
+        raw = show(a.repo, "refs/remotes/origin/lane-2026-11", "production/lane/flash-lane/QUEUE.json")
+        if raw:
+            q = json.loads(raw)
+            states = {j["id"]: job_state(a.repo, j) for j in q["jobs"]}
+            synth = checks_for(q, states)
+            for c in synth:
+                states[c["id"]] = job_state(a.repo, c)
+            q["jobs"] = q["jobs"] + synth
+            w, jg = pick(q, states)
+            if w or jg:
+                say("ready: " + " ".join(j["id"] for j in w + jg))
+                return 0
+        if time.time() - t0 > float(os.environ.get("LANE_IDLE_S", 540)):
+            say("still none")
+            return 0
+        time.sleep(float(os.environ.get("LANE_POLL_S", 60)))
+
+
 def selftest():
     import tempfile
     bad = 0
@@ -1251,7 +1277,7 @@ def selftest():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("cmd", choices=["begin", "wait", "end", "selftest"])
+    p.add_argument("cmd", choices=["begin", "wait", "end", "idle", "selftest"])
     p.add_argument("--repo")
     p.add_argument("--rows")
     p.add_argument("--run")
@@ -1260,7 +1286,7 @@ def main():
     a = p.parse_args()
     if a.cmd == "selftest":
         return selftest()
-    return {"begin": begin, "wait": wait, "end": end}[a.cmd](a)
+    return {"begin": begin, "wait": wait, "end": end, "idle": idle}[a.cmd](a)
 
 
 if __name__ == "__main__":
