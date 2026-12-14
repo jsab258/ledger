@@ -98,3 +98,4 @@ One line per request: a step's evidence (the builder's commit carries [package])
 - 2026-11-22 nightly: wip at b13f7c5c, the played copy at f8c9f4f
 - 2026-11-23 nightly: wip at 4b4a42a9, the played copy at 309d2a1
 - 2026-12-07 nightly: wip at 78e6fb22, the played copy at c374892
+- 2026-12-14 nightly: wip at c848d498, the played copy at 039f16b
