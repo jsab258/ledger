@@ -65,8 +65,8 @@
     "untilSteps": {"type": "integer", "minimum": 1, "maximum": 1000000, "description": "for a frames call: stop once the step counter, counted from launch, reaches this many logic steps"}
    },
    "oneOf": [
-    {"required": ["steps"]},
-    {"required": ["frames", "fps"]}
+    {"required": ["steps"], "not": {"anyOf": [{"required": ["frames"]}, {"required": ["fps"]}, {"required": ["untilSteps"]}]}},
+    {"required": ["frames", "fps"], "not": {"required": ["steps"]}}
    ]
   },
   "tickAnswer": {

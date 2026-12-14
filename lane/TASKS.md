@@ -1,8 +1,11 @@
-# J17 tasks (slice 1)
+# J17 tasks (slice 2, fix round 1)
 
-1. [done] Deleted `test/oracles/C7/c7lib.mjs` and `o2-night-picture.mjs`; search found no plan or test-list line naming them; C7 plan text stays. Commit d538fcb40.
-2. [done] Step rate 60 (`tech.fixed_step_hz`, data/tune.json, read by src/game/time.js). Kept 10 real seconds and 600 steps; changed B2's "120 steps a second" to 60 in STAGE-1-PROMPT.md and BUILD-METHOD.md. Commit ebbd2d218.
-3. [done] fps required for a frames call (missing fps is an error), bankReset on launch kept, untilSteps stop kept, frames answer returns frames run and steps reached; schema updated; `BANK.spend` exists in src/game/step.js and returns the whole steps owed. Checks passed. Commit 1631d5ab7.
-4. [done] BLUEPRINT-05 and BLUEPRINT-06 edits are R11's C7-1 and B1-2, kept; dropped J15's undecided "notes collection" phrase; DECISIONS audit line is R11's B2-1, kept. Commit 10ed69327.
-5. [done] npm test unavailable in the sparse worktree (tools/ and top-level tests absent); door_check selftest, door recorder test, clean log check and a stub-page door test all pass.
-6. [done] `lane/REPORT.md` written, hand-off written, committed.
+1. [done] Deleted `lane/BASE-HANDOFF.md`; a search finds it named only in this list (as removed).
+2. [done] BLUEPRINT-06 Notes bullet: the extra account-database clause is gone; the line is R11's record, key, mark and original "as saves are" sentence. The BLUEPRINT-05 check was a diff of J15's branch against stage-1-build: exactly one hunk (5.4.2), R11's C7-1.
+3. [done] `stepsRun` in `src/door.js` is declared at line 29 as the launch counter, set to 0 on launch (39), raised by every step (72, 82), and compared with `untilSteps` (67, 69); the frames answer gives it, not a per-call count. No code change needed.
+4. [done] Schema `tickArgs` oneOf: the steps branch rejects `frames`, `fps` and `untilSteps`; the frames branch rejects `steps`. Selftest plants a steps call carrying `untilSteps`.
+5. [done] New `harness/tests/door_tick_test.mjs`: a frames call with no fps is refused (this fails if the default of 60 returns), plus the launch counter, the stop and the launch reset. `door_check.py --selftest` gained a planted frames call with no fps.
+6. [done] `build/DECISIONS.md`: the verifier's J15 line is restored byte for byte (diff against J15 shows one added line only), and a new audit line hb-20261214-1140-verify records the fps and answer change.
+7. [done] B2 Finish and the BUILD-METHOD B2 row now say the game's 60 logic steps a second with the cab's own 120 substeps a second inside it. The advisor is asked in the report.
+8. [done] Checks: `door_tick_test.mjs` 11 of 11; `door_check.py --selftest` clean passes and 10 planted faults caught; recorder test and its clean log (6 lines) pass; `node --check` clean.
+9. [ ] `lane/REPORT.md` and `lane/HANDOFF.md` written.

@@ -249,7 +249,7 @@ Routes: P R.
 Builds: 1.2.1 1.2.2 FIT-G2 4.6.1 INV-26 verb:drive.
 Reads: 8.11.2; data/vehicles.json, tune.json.
 Proves: lab-driving.
-Finish: the driving study's car is the cab, at 60 steps a second; one seed and one recorded input, applied at the same logic step, end in the same saved state (the game's save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door's frames call, feeding the game's own accumulator and stopping at 600 steps). From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
+Finish: the driving study's car is the cab, at the game's 60 logic steps a second (the cab's own physics at 120 substeps a second inside it); one seed and one recorded input, applied at the same logic step, end in the same saved state (the game's save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door's frames call, feeding the game's own accumulator and stopping at 600 steps). From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
 Routes: P R.
 
 ### B3 The driving yard

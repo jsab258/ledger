@@ -91,6 +91,8 @@ def selftest(v):
     plant("a call outside the contract", lambda L: L.append({"call": "person", "args": {"id": "walsh"}, "answer": {}, "ms": 1}))
     plant("a silent sound with no heard time", lambda L: find(L, "mix")["answer"]["sounds"][0].pop("heardMs"))
     plant("the screen log skipping a second", lambda L: [x.update(realMs=x["realMs"] + 1000) for x in first_log(L)[1:]])
+    plant("a frames call with no fps", lambda L: L.append({"call": "tick", "args": {"frames": 60}, "answer": {"ok": True, "frames": 60, "steps": 60}, "ms": 12}))
+    plant("a steps call carrying untilSteps", lambda L: L.append({"call": "tick", "args": {"steps": 60, "untilSteps": 60}, "answer": {"ok": True, "steps": 60}, "ms": 12}))
     for name, ok, detail in results:
         print("%-48s %s %s" % (name, "caught/ok" if ok else "MISSED", ("| " + detail[0]) if detail and name != "clean log passes" else ""))
     return 0 if all(ok for _, ok, _ in results) else 1
