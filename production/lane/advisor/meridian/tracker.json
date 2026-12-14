@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:55+01:00",
+ "updated": "2026-12-14T20:33+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -33,7 +33,7 @@
    "done": 0
   }
  ],
- "now": "The street the Saltline way (C5b): attempt 1's four Fable slices done (189 builder minutes); the check with the blind judge since 19:44; a second attempt, if needed, stays on Fable",
+ "now": "The street the Saltline way (C5b): attempt 1 failed its check on one machine test (the far street's detail on the grey day, before any judge looked); attempt 2 on Fable since 20:20, its first slice until about 21:38",
  "next": "Then C6, Wet streets and rain (half built), C7 Night and air, B1 The Labs menu and the walking lab. Your first test: the labs page after B9.",
  "gates": [
   {
@@ -264,7 +264,7 @@
     ],
     [
      "cloud",
-     "Running: C5b's check since 19:44; the lane writes the plan mends for C25 to D3 in tonight"
+     "Running: C5b's attempt 2 on Fable since 20:20; the lane writes the plan mends for C15 to D3 in"
     ]
    ]
   },
