@@ -468,6 +468,23 @@
    "green_commit": "d2b95ffd3316e8a3edff3e45c286463a6f3fd39f"
   },
   {
+   "id": "C5b",
+   "title": "The street the Saltline way",
+   "share": 1.7,
+   "planned_hours": [
+    0.9,
+    1.4
+   ],
+   "mark": "first, Fable",
+   "status": "todo",
+   "attempts": 0,
+   "slices": 0,
+   "slices_left": 4,
+   "builder_minutes": 0,
+   "need": 10,
+   "builder": "fable"
+  },
+  {
    "id": "C6",
    "title": "Wet streets and rain",
    "share": 1.7,
@@ -567,7 +584,7 @@
   {
    "id": "B3",
    "title": "The driving yard",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -584,7 +601,7 @@
   {
    "id": "B4",
    "title": "The fight core",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -652,7 +669,7 @@
   {
    "id": "B8",
    "title": "The player's gun",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -669,7 +686,7 @@
   {
    "id": "B8b",
    "title": "Armed men and cover",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -686,7 +703,7 @@
   {
    "id": "B8c",
    "title": "Crews, flanks and the hunt",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -805,7 +822,7 @@
   {
    "id": "C3",
    "title": "The act menu",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -822,7 +839,7 @@
   {
    "id": "C4",
    "title": "The Ledger",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -856,7 +873,7 @@
   {
    "id": "C8",
    "title": "Fares by landmark",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -958,7 +975,7 @@
   {
    "id": "C13",
    "title": "The constable",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -1026,7 +1043,7 @@
   {
    "id": "C17",
    "title": "The debt book",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -1196,7 +1213,7 @@
   {
    "id": "C27",
    "title": "Searching a downed man",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1213,7 +1230,7 @@
   {
    "id": "C28",
    "title": "The town by hour and weather",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1230,7 +1247,7 @@
   {
    "id": "C29",
    "title": "Happenings",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1298,7 +1315,7 @@
   {
    "id": "C33",
    "title": "The quiet routes",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1315,7 +1332,7 @@
   {
    "id": "C34",
    "title": "The counter lift and the coat slot",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1332,7 +1349,7 @@
   {
    "id": "D1",
    "title": "The guards over every story",
-   "share": 1.7,
+   "share": 1.6,
    "planned_hours": [
     0.9,
     1.4
@@ -1366,7 +1383,7 @@
   {
    "id": "D3",
    "title": "Replay and hand-off",
-   "share": 2.1,
+   "share": 2.0,
    "planned_hours": [
     1.2,
     1.8
@@ -2896,6 +2913,12 @@
    "by": "hb-20261210-0644-verify",
    "what": "test/oracles/C5/o5-period-lettering.mjs and o5-faces-rule.mjs: world_faces rows judged on the research's dated letter row; the per-face photograph named (1986 to 1992) or owed as owed art",
    "why": "the builder's flag B-109: no record holds a dated photograph per face and no builder may fetch one; 5.12.9 item 12 asks for period faces from dated sources"
+  },
+  {
+   "at": "2026-12-14T14:23:00+01:00",
+   "by": "advisor",
+   "what": "C5b The street the Saltline way added after C5 and before C6 (todo, share 1.7, Fable, need 10): its block in STAGE-1-PROMPT.md, its row in BUILD-METHOD.md's table, seven COVERAGE-1.csv rows (LOOK-F01-GEN to LOOK-F01-CARS) and its oracles O1 to O7 in test/oracles/C5b/ for the verifier opening it; every share scaled by 100/101.7 and rounded to one decimal by largest remainder (the eleven 2.1 steps and C27, C28, C29, C33, C34 and D1 lost 0.1 each; rounding each share alone would have left C5b 0.0); shares_sum 100.0",
+   "why": "his pick of 14 Dec 13:39 (A): Fable's one-shot Quay Street (F01, scored 7 and 8 against Saltline's 10 by two blind judges, where the build's C5 scored 2 to 3) becomes the look's target and source; a new street step before C6 puts the page's methods into the game, matched against its frames at the game's own stands, and fixes the five faults both judges named; C6 and C7 then follow in order"
   }
  ],
  "in_hand": {

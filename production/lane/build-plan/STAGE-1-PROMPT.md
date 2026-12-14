@@ -151,7 +151,7 @@ Routes: H another hour in the story's window; N night; P pad for keys; S Save an
 
 ## 5. The steps
 
-60 steps, in this order. C5 to C7, the look, keep their ids and run after A6 and before B1 (his pick of 7 Dec, applied by the job LOOK-FIRST-1; a Finish line marked "From C5", "From C6" or "From C7" is a check of theirs placed at the step that builds what it needs). Shares sum to 100.0 (A 15.7: A1 to A6 with A4a 10.6, then the look 5.1; B 19.5; C 59.8; D 5.0).
+61 steps, in this order. C5 to C7, the look, keep their ids and run after A6 and before B1 (his pick of 7 Dec, applied by the job LOOK-FIRST-1; a Finish line marked "From C5", "From C6" or "From C7" is a check of theirs placed at the step that builds what it needs). C5b runs after C5 and before C6 (his pick of 14 Dec 13:39). Shares sum to 100.0 (A 17.4: A1 to A6 with A4a 10.6, then the look 6.8; B 19.0; C 58.8; D 4.8).
 
 ### A1 The start and the fixed step
 1.7; 0.9 to 1.4 h; first, Fable.
@@ -217,6 +217,17 @@ Proves: the grey-day view on Quay Street.
 Finish: by day the street's mean luminance with adaptation on is never above the same frame at the pin alone; street to shop (Mickey's front office) settles within 4.5 s; no black frame in any S01 place; period lettering; the rubric. Run after A6 and before B1 (his pick of 7 Dec; LOOK-FIRST-1), on Quay Street as A4a built it: AX-11's pass covers the cues built by now, its light cue is judged at B6, the cab at B2 and the cues C1 to C4 add at C4; the grey-day view with the crowd, and grime and lettering on what the cab, C1 and C1b add, at C1b; grime and no black frame over the labs at B9; shop interiors C1 to C4 add at C4.
 Routes: H P.
 
+### C5b The street the Saltline way
+1.7; 0.9 to 1.4 h; first, Fable.
+Builds: LOOK-F01-GEN LOOK-F01-TEX LOOK-F01-MAT LOOK-F01-GROUND LOOK-F01-SUN LOOK-F01-POST LOOK-F01-CARS.
+Reads: production/lane/blueprint/look/F01-fable-quay-street/ (HANDOFF.md, JUDGING.md, quay-street.html, src/), production/previews/look-F01/, the Saltline frame in production/lane/blueprint/look/; 4.6.1, 5.3.1, 5.12.1 to 5.12.9 for their standards; N09-13-CAR-COSTS-2026-11-08.md; data/map.json, look.json, light-weather.json, vehicles.json; test/oracles/C5b/README.md (what the game owes the oracles).
+Fable's page F01 is the look's target and source (his pick of 14 Dec 13:39). Its methods go into the game by kind: the builder's generators with seeds from an authored list in data; baked textures and one worn label sheet; the material patch with each material's wet and macro rows; the ground's wet ladder, ripples and mirrors; the sun's soft shadows fitted to the view; the post chain, sky, sea, backdrop and rain. Every number a designer tunes lives in data with its src. Saltline's code is never copied.
+Owners: C6 still proves the wet rows, the puddle ground, its mirror, rain and the bright spell after rain (C6-O1 to O6); C7 proves soft shadows, presets, the air, the night and 8.11.1's caps. C5b may build these methods early; their oracles still decide them, unchanged. The cab (4.6.1) is B2's and falls under C5b's car rule once on the street. C6, building, waits for C5b's green.
+The cars are made in code: period photographs of ordinary British cars of 1985 to 1990, class averages of small hatch, family saloon, estate and van, right-hand drive, invented period plates, no badges; each its own marked object, listed by the game. No cars is better than box cars (his ruling of 2 Oct): a car that fails its own check comes off the street and the step goes on without it.
+Proves: the look of Quay Street.
+Finish: keyframes at the three stands (landing, quay_street_from_quay, mickeys_front, as test/oracles/A4a/s01-places.json gives them) in the grey day (S01's afternoon) and the bright spell (LEDGER.setWeather: dry, rain 0, mist 0.03, wet 0.93, bright for 120 game minutes), each 270 steps after the camera or weather moves, pass the rubric's machine screens, the spell changing each picture by at least 0.02 mean luma; a fresh blind judge, shown Saltline's frame as 10 and F01's six frames beside the game's, scores the grey day at least 7 and the bright spell at least 7 (F01's scores less at most one point) and names each of the five faults passed (cars, colour, far haze, deck planks, sun glare); every car on a carriageway marked, listed, one of the four classes, right-hand drive, no badges, a 1984 to 1990 prefix plate, at least 5,000 triangles and its own pass record, or absent; in the grey day brick and flags inside the Hook sheet's colour (brick hue 37 to 57 degrees, chroma 8 to 21, pink share at most 0.15; flags chroma at most 11) from tones in data/look.json; at Quay Street from the quay the far band's spread and structure at least 1.25 times F01's in each weather, set off from the sky by 0.08; in the bright spell at most 0.1% of the picture below the horizon blown white (every channel 235 or over), no blown patch over 0.05% of the frame; every piece with grime and a macro row, and no placeholder; C5's oracles and A1's frame budget (A1-O2, O10) still passing.
+Routes: none.
+
 ### C6 Wet streets and rain
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 4.8 5.3.2 5.3.3 5.3.4 5.12.1 5.12.3 5.12.4.
@@ -253,7 +264,7 @@ Finish: the driving study's car is the cab, at the game's 60 logic steps a secon
 Routes: P R.
 
 ### B3 The driving yard
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.2.3 1.2.10 GV-01 5.5.5 6.11.3 LAB-DRIVE-CORNERS LAB-DRIVE-HANDBRAKE LAB-DRIVE-WETDRY LAB-DRIVE-CHASE LAB-DRIVE-FARESTOP LAB-DRIVE-QUAYEDGE SND-GEARS verb:getin.
 Reads: 1.2.1 1.2.2 5.3.2; data/light-weather.json, sounds.json.
 Proves: lab-driving.
@@ -261,7 +272,7 @@ Finish: the six drills whole by pad; logged grip within 0.01 of 1 minus 0.31 tim
 Routes: P R.
 
 ### B4 The fight core
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.3.1 1.3.2 1.3.3 1.3.4 CS-08 CS-13 1.3.7 CS-26 CS-31 CS-35 RT2-11 5.2.2 5.2.8 5.5.6 CS-00 CS-01 CS-02 CS-03 CS-05 combat/COMBAT-SYSTEM.md verb:strike verb:guard verb:grab.
 Reads: blueprint/combat/SIM; data/tune.json, sounds.json.
 Proves: lab-fight.
@@ -293,7 +304,7 @@ Finish: both drills whole by pad; in 100 foot-tail runs the target looks back at
 Routes: P R.
 
 ### B8 The player's gun
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 6.11.6 LAB-RANGE-TARGETS LAB-RANGE-MOVING LAB-RANGE-REVOLVER-SAWNOFF LAB-RANGE-HEARD-AFAR CS-23 RT-10 CS-46 CS-45 GF-RELOAD GF-SHOT-BANDS 1.3.10.
 Reads: CS-31 AX-05; blueprint/combat/GUNFIGHT-RULES-2026-12.md; data/verbs.json, sounds.json, tune.json.
 Proves: lab-range.
@@ -301,7 +312,7 @@ Finish: the four drills whole; 2,000 aimed shots a case within 5 points of the s
 Routes: P R.
 
 ### B8b Armed men and cover
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: LAB-RANGE-COVER-HARDSOFT LAB-RANGE-ARMED-MEN LAB-RANGE-HOLDUP CS-36 CS-37 CS-39 CS-42.
 Reads: CS-23 CS-46 CS-10; data/cover.json.
 Proves: lab-range.
@@ -309,7 +320,7 @@ Finish: the lab tests of CS-36, CS-37, CS-39 and CS-42 pass, CS-37's car-door sh
 Routes: P R.
 
 ### B8c Crews, flanks and the hunt
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: LAB-RANGE-PINNED-FLANKER LAB-RANGE-COUNTING-SHOTS LAB-RANGE-HUNTED-MAN CS-38 CS-40 CS-41.
 Reads: CS-36 CS-37 CS-39; data/cover.json.
 Proves: lab-range.
@@ -365,7 +376,7 @@ Finish: the station heard by mix() on the caff's and the office's sets; the weat
 Routes: H P S.
 
 ### C3 The act menu
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: L1 RT2-03 2.14.1 3.2.6 3.6.6 3.6.7 3.6.8 RT-14 8.8 10.11 R01 R20 R21 R22 ai-brain/BRAIN-SWITCH.md verb:talk-ask verb:talk-agree verb:talk-refuse verb:talk-offer verb:talk-threaten verb:talk-promise verb:talk-claim verb:talk-smalltalk verb:talk-leave.
 Reads: 6.7 3.6.1; FOUNDATION B.5; data/line-situations.json, lines/frank.json.
 Proves: S01's talk lines.
@@ -373,7 +384,7 @@ Finish: S01's talk by keys, by pad and typed; all ten talk acts on the menu with
 Routes: P S R. Records: the deed record's first fields; save bump.
 
 ### C4 The Ledger
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: S01 6.2.1 6.2.2 6.2.3 7.1 INV-19 TP-03.6 R08.
 Reads: 6.1.1 6.1.2 R22; data/ledger-texts.json.
 Proves: S01 whole.
@@ -389,7 +400,7 @@ Finish: the way from the office to the chapel driven among traffic; the travel t
 Routes: H P S.
 
 ### C8 Fares by landmark
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.2.7 GV-03 CS-32 1.6.3 2.7.1 2.7.2 2.7.7 FIT-G8 3.2.2 3.4.1 FIT-G7 5.8.3 6.2.4 6.9 RT2-20 D26 INV-02 INV-06 INV-12 G20 R10 data/paper-map.svg verb:horn verb:take verb:give verb:buy DRV-REP.
 Reads: 1.2.1 3.4.3 6.2.1; data/fares.json, places.json.
 Proves: S02's fare.
@@ -437,7 +448,7 @@ Finish: the bridge names the one owner of each fact; the double police owner gon
 Routes: none.
 
 ### C13 The constable
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 2.6.1 2.6.2 FIT-G5 INV-04 G03 G15 G16 R13 verb:manners.
 Reads: G12 2.2.3 R01; data/police.json.
 Proves: N05 branch 1.
@@ -469,7 +480,7 @@ Finish: S05 whole by each way twice; SM-08 on at least 9 of 10 seeds. From C7 (L
 Routes: all.
 
 ### C17 The debt book
-2.1; 1.2 to 1.8 h; first, Fable.
+2.0; 1.2 to 1.8 h; first, Fable.
 Builds: L4 WI-P09 2.8.1 2.8.2 RT-07 3.5.2 4.3.5 INV-18 G04 R14 economy/ECONOMY-DESIGN-2026-11-26.md economy/PRICES-WAGES-1990.md verb:knock.
 Reads: FOUNDATION B.8; R10; data/jobs/, ledger-texts.json, obligations.json.
 Proves: S03's debt lines.
@@ -549,7 +560,7 @@ Finish: S08 whole twice, one branch leaving a named witness; recognition by rela
 Routes: all.
 
 ### C27 Searching a downed man
-1.7; 0.9 to 1.4 h; first, Fable.
+1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N04 CS-33 1.6.2 WI-P05 R05 R11 verb:search.
 Reads: G13 R10 CS-17; data/tools/.
 Proves: N04.
@@ -557,7 +568,7 @@ Finish: a downed man is searched within the search's scope; held facts are found
 Routes: all.
 
 ### C28 The town by hour and weather
-1.7; 0.9 to 1.4 h; volume, Fable or Opus.
+1.6; 0.9 to 1.4 h; volume, Fable or Opus.
 Builds: 2.1.2 2.1.3 2.1.4 3.2.3 3.6.4 GD-02 CLK-05 D11 INV-03 INV-10 INV-11.
 Reads: 2.1.1 2.1.5 FIT-G9; data/routines.json, crowd.json.
 Proves: S09's evening lines.
@@ -565,7 +576,7 @@ Finish: people counted on the street every game hour, in rain and dry, inside FI
 Routes: all.
 
 ### C29 Happenings
-1.7; 0.9 to 1.4 h; first, Fable.
+1.6; 0.9 to 1.4 h; first, Fable.
 Builds: 3.7 FIT-G6 7.6 7.12 FIT-F32 D17 D18 INV-16 SND-BANGERS.
 Reads: 2.1.2 7.2; data/happenings.json, sounds.json.
 Proves: S09's happening lines.
@@ -597,7 +608,7 @@ Finish: S09 whole three ways (keys, pad alone, sleeping through the day) twice; 
 Routes: all.
 
 ### C33 The quiet routes
-1.7; 0.9 to 1.4 h; volume, Fable or Opus.
+1.6; 0.9 to 1.4 h; volume, Fable or Opus.
 Builds: 1.6.1 G27 G29 verb:lock verb:force 3.5.8.
 Reads: G25 G26 7.17 1.4.1; data/jobs/.
 Proves: N06's routes.
@@ -605,7 +616,7 @@ Finish: every step of the span has a quiet route the ghost finds by pad: no blow
 Routes: H N S R.
 
 ### C34 The counter lift and the coat slot
-1.7; 0.9 to 1.4 h; first, Fable.
+1.6; 0.9 to 1.4 h; first, Fable.
 Builds: N05 N06 1.6.13 GV-02 G28 SM-01.
 Reads: 1.6.9 G13; data/tools/.
 Proves: N06, SM-01; N05 branch 5, then N05 whole.
@@ -613,7 +624,7 @@ Finish: N06 whole by pad on three seeds; SM-01 played, never set, on at least 9 
 Routes: H N S R.
 
 ### D1 The guards over every story
-1.7; 0.9 to 1.4 h; volume, Fable or Opus.
+1.6; 0.9 to 1.4 h; volume, Fable or Opus.
 Builds: S37 S38 S39 S40 S41 OUT-01 OUT-02 OUT-03 OUT-04 OUT-05 OUT-06 OUT-07 OUT-08 OUT-09 OUT-10 OUT-11 OUT-12 OUT-13 CS-OUT.
 Reads: 7.9 6.1.1 7.12; data/content-words.json.
 Proves: S37 to S41.
@@ -629,7 +640,7 @@ Finish: a first-hour run on the stepped clock, each fixed step counted as 1/60 r
 Routes: none.
 
 ### D3 Replay and hand-off
-2.1; 1.2 to 1.8 h; volume, Fable or Opus.
+2.0; 1.2 to 1.8 h; volume, Fable or Opus.
 Builds: 9.7.2 9.12.
 Reads: FINISH-1.md; COVERAGE-1.csv.
 Proves: the hand-off.

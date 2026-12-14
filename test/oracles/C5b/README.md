@@ -1,0 +1,132 @@
+# C5b oracles: The street the Saltline way
+
+Written by the advisor on 14 December 2026, with the step's plan text, from STAGE-1-PROMPT heading 5 C5b (Builds
+LOOK-F01-GEN, -TEX, -MAT, -GROUND, -SUN, -POST, -CARS; Reads; Owners; the cars; Proves the look of Quay Street; Finish;
+Routes none), his pick of 14 Dec 13:39 (production/lane/blueprint/look/F01-fable-quay-street/, HANDOFF.md and
+JUDGING.md), his ruling of 2 Oct (no cars is better than box cars), BLUEPRINT-05 5.10 and 5.12, BLUEPRINT-04 4.6.1 and
+harness/keyframe-rubric.json. The verifier who opens C5b checks them against those sources, sees them red, may amend
+them with an audit line, and commits "C5b tests red"; from then they are read-only to the builder (BUILD-METHOD 4.4).
+
+Mark: first, Fable. Checked on stage-1-build at 6b4496e03 (build d3d20b083fe5, C5 green): the game has no
+LEDGER.setWeather (src/clock.js keeps a module setWeather(kind) taking a kind alone, and G.weather has no bright spell),
+no kinds view, no car list, no colour rows in data/look.json; the far end of Quay Street from the quay is a fog wall; no
+car stands in the map town's roads.
+
+Run: `node test/oracles/C5b/run.mjs DIST [--out RESULT.json] [--only O1,O3]`. Two seeds, 1990 and 20261207, on the
+stepped clock. Every oracle reaches play as A4a does (New game by Enter, the ferry shot ended by Escape, control) and
+places the harness's fixed camera (harness/reads/reads.js view) at A4a's stands. O1 runs before O2 (O2 judges O1's
+sets). Routes: none (the step plays no story; fixed stands, the weather set), so two seeds. Environment: C5B_KEYFRAMES
+(default build/artifacts/keyframes/C5b), C5B_VERDICTS (the judges' record, below); O7 passes C5_VERDICTS,
+C5_AX11_VERDICTS and the rest of C5's and A1's variables through to their runners.
+
+The grey day is the weather S01's afternoon has when play is reached (drizzle on the head), read and never set. The
+bright spell is set as the step names it: `window.LEDGER.setWeather({kind: 'dry', rain: 0, mist: 0.03, wet: 0.93,
+bright: true, brightUntil: window.LEDGER.G.t + 120})`. Every picture is taken 270 steps after the camera or the weather
+moves (C5-O3's 4.5 s of adaptation), at 1280 by 720.
+
+## What the game owes these oracles
+
+- `window.LEDGER.setWeather({kind, rain, mist, wet, bright, brightUntil})` sets the weather the simulation holds
+  (LEDGER.G.weather) to those values from the next step, with no blend, and with bright true lights a bright spell
+  until the game minute brightUntil, as light-weather.json bright_spell draws one (low sun at its real elevation for
+  the hour, held; glare on the wet; drying). LEDGER.G.weather then reads kind, rain, mist, wet, bright and brightUntil.
+  A switch for the oracles, like C6's wet(): no driver may call it (the door lint). It and C6's
+  `wet({brightSpell: true})` light the same spell, held in the one weather record.
+- `window.LEDGER.look({ view: 'kinds' })` draws, from the next frame, every pixel flat in its surface's key colour with
+  the post chain bypassed, no light, fog, grain or blending, and look() reports `view: 'kinds'`; `look({ view: null })`
+  gives the picture back. Keys (sRGB bytes; within 10 a channel counts): brick 255,0,0; render 255,128,0; paving (flags)
+  0,255,0; setts 0,128,0; asphalt 0,0,255; deck 255,255,0; water 0,255,255; car 255,0,255; sky 40,40,40; anything else
+  128,128,128. A presentation switch, never saved.
+- `window.LEDGER.look({ cars: true })` returns the look's state with `cars`: every car the game made for the town,
+  `{ id, kind, model, plate, rhd, badges, drawn, withdrawn }`: kind small_hatch, family_saloon, estate or van; model a
+  hash of the car's built geometry and materials (it changes whenever the car does); plate its invented registration as
+  drawn; rhd true for right-hand drive; badges the count of maker's marks drawn (0); drawn whether it stands in the town
+  now; withdrawn null, or the reason it came off the street. Each drawn car is its own object tree in LEDGER.scene (its
+  meshes merged within the car, never with the town's), its root marked `userData.ledgerCar = id`.
+- data/look.json number rows `look.colour.brick_*` and `look.colour.paving_*`: the tones the street's brick and flags are
+  made from, each value an sRGB triple 0 to 1, its src naming the Hook sheet (measured, as O4's head gives).
+- `window.LEDGER.look({ surfaces: true }).surfaces` as C5 built it (5.12.5's script): without_grime and
+  without_macro_row empty.
+
+## The verdicts record (C5B_VERDICTS)
+
+One JSON file, written at verification by the verifier from fresh judges' reports (never the builder):
+
+```json
+{
+  "build": "the build id C5b-O1 captured (c5b-capture.json)",
+  "keyframes": [{"set": "C5b-1990", "n": 1, "verdicts": {"scene_readable": {"pass": true, "why": "..."}, "people_grounded": {"pass": true, "why": "..."}, "interface_legible": {"pass": true, "why": "..."}, "action_matches_state": {"pass": true, "why": "..."}}}],
+  "judges": [{
+    "id": "J1", "model": "Claude Opus 5.5", "fresh": true, "blind": true, "order": "the order the sets were shown",
+    "shown": ["production/lane/blueprint/look/saltline-berth4-2026-12-01.jpg", "production/previews/look-F01/ (six frames)", "C5b-1990 and C5b-20261207 (labels only)"],
+    "scores": {"grey": 7, "bright": 7},
+    "faults": {"cars": {"pass": true, "why": "..."}, "colour": {"pass": true, "why": "..."}, "far_haze": {"pass": true, "why": "..."}, "deck_planks": {"pass": true, "why": "..."}, "sun_glare": {"pass": true, "why": "..."}},
+    "placeholder": {"pass": true, "why": "..."}
+  }],
+  "cars": [{"id": "the game's car id", "model": "the model hash", "pass": true, "why": "...", "judged_by": "..."}]
+}
+```
+
+keyframes is harness/keyframe_rubric.py's shape over every frame of every set O1 left. Judges as JUDGING.md did it: a
+fresh session each, the sets under labels in different orders, Saltline's frame as the bar (10), the key kept apart;
+scores 1 to 10 for each weather; each of the five faults named with pass and a reason; the placeholder line (no grey
+box, untextured shape or stand-in where finished art belongs). cars: one entry a car the game draws, its own check
+(beside period photographs of ordinary British cars of 1985 to 1990 and the class average for its kind: right-hand
+drive, no badges, looking like no real make, an invented 1984 to 1990 plate; 4.6.1's look-alike check), at the model
+hash the game reports; a car with no passing entry comes off the street. With no car drawn, cars may be empty.
+
+## The oracles
+
+| Id | Checks | Source line |
+|---|---|---|
+| O1 | each seed, one keyframe set: the landing, Quay Street from the quay and Mickey's front in the grey day, then in the bright spell (set and read back), then the game's camera: 7 keyframes, the count kept, every machine screen passed; the spell changes each stand's picture by at least 0.02 mean luma; look().state day; no piece without grime or a macro row. Logs the landing deck's regularity, stripes and gloss spread | Finish (the three stands in both weathers as keyframes; no placeholder); Proves; keyframe rubric; 5.12.5 |
+| O2 | C5B_VERDICTS over O1's sets: for O1's build; accepted by keyframe_rubric.py; every judge fresh and blind, shown Saltline and F01; grey at least 7 and bright at least 7 from every judge; the five faults each named passed; no placeholder. No record: "judge owed" | Finish (a blind judge's score of each weather; the five faults; no placeholder); JUDGING.md |
+| O3 | the game's car list; no unmarked car-sized object (3.0 to 5.6 by 1.3 to 2.3 by 1.0 to 2.7 m) in a carriageway of map.json; every marked car listed as drawn and every drawn one marked; each drawn car of the four classes, right-hand drive, no badges, a prefix plate B to H, at least 5,000 triangles (4.6.1's background cars, 5,000 to 25,000), with a passing record at its model hash; at the three stands the kinds view's car pixels inside drawn cars' bounds (at most 0.001 of the frame outside) | Builds (the cars as a gated part); Finish (the cars fault); his ruling of 2 Oct; N09-13-CAR-COSTS; 4.6.1 |
+| O4 | grey day, at Mickey's front and Quay Street from the quay, by the kinds view: brick at least 0.03 of the frame, median hue 37 to 57, mean chroma 8 to 21, pink share at most 0.15; paving at least 0.03, chroma at most 11, pink share at most 0.25; data/look.json carries brick and paving tones with the Hook sheet as src (brick tone hue 30 to 65, paving tone chroma at most 16) | Finish (brick and paving too warm and saturated for the grey base; the Hook sheet and look.json decide colour); 5.10 |
+| O5 | Quay Street from the quay, both weathers: the far band's spread and structure at least 1.25 times F01's in the same weather; the band set off from the sky by at least 0.08 | Finish (far street and quay fade into flat haze with a thin middle distance); decision 46 |
+| O6 | the three stands in the bright spell: under the horizon at most 0.1% of pixels blown (every channel 235 or over), no blown patch over 0.05% of the frame | Finish (the bright spell's sun glare blown out); bright_spell exposure_note |
+| O7 | C5's run.mjs exits 0 and A1's run.mjs --only O2,O10 exits 0 on the same build | Finish (C5's oracles and A1's frame budget still passing); A1 Finish; 8.11.2 |
+
+Each fault has a judged half in O2 and, where a machine can measure it, a machine half: cars O3, colour O4, far haze O5,
+sun glare O6. The deck planks are judged only: the machine measure did not separate (below), so O1 logs it for the
+judge and the audit. A machine fail stands; a judge may only add fails.
+
+Not checked here, and why: whether every tuned number lives in data, and the seeds' authored list, are read at the
+audit (the numbers lint covers simulation code only); the wet rows, the puddle ground, its mirror, rain and the bright
+spell after rain are C6's (C6-O1 to O6), soft shadows, presets, the air, the night and 8.11.1's caps C7's; C5b's lines
+judge the look at its three stands.
+
+## Calibration (14 Dec 2026, the advisor)
+
+Thresholds from measurement, each in its oracle's text with its source:
+- The Hook sheet (production/reference/hook-sheet.png), CIE 1976 Lab from its sRGB values: near brick walls hue 44.3 to
+  49.7 (median of pixels with chroma over 3), chroma 12.0 to 26.3, pink share 0.05 to 0.11; flags chroma 5.3 (dry) and
+  13.7 (wet), pink share up to 0.24. F01's grey-day brick: hue 27.1 to 27.9, pink share 0.55 to 0.80 (a crimson the sheet
+  lacks), chroma 8.1 to 10.7; its bright-spell brick hue 48.8 to 51.1. The ceilings are the sheet's values times the
+  day grade's saturation 0.8 (light-weather.json colour_grade, as read).
+- F01's frames at 1280 by 720, the far band at Quay Street from the quay: grey spread 0.1414, structure 0.0925, haze
+  0.1665; bright 0.1730, 0.1017, 0.2199. The bar asks 1.25 times F01's (a visible gain on the faulted frame); 1.25 is
+  the advisor's first value, unmeasured against a good frame (none exists yet at this stand).
+- F01's frames, blown pixels at 235 under the horizon: the landing in the bright spell 1,742 (share 0.0022, largest
+  patch 0.0002 of the frame), the glare both judges named; every other F01 frame at most 24 pixels.
+- The deck at the landing (the plot's outline less 1.5 m inside and 4 m at the far end, projected through the stand's
+  camera): F01 grey regularity 0.249, stripes 0.138, gloss spread 0.273; bright 0.338, 0.230, 0.367; the head's plain
+  deck 0.105, 0.078, 0.107. A bland deck reads "better" than F01's on every one, so no machine line was set: the planks
+  are the judge's.
+- Car size and triangles: the head's map town holds three car-sized things (the landing's gangway door, the landing
+  shelter's posts and glass), none on a carriageway; 4.6.1's prior research gives background cars 5,000 to 25,000
+  triangles.
+
+Red on the head, run on 14 Dec on build d3d20b083fe5 (stage-1-build 6b4496e03, the ready-made start matched), both
+seeds: O1 no setWeather (the set then holds 4 keyframes, under 5); the three grey stands pass the machine screens and
+5.12.5's script lists no piece without grime or a macro row (623 pieces). O2 judge owed. O3 no car list and no kinds
+view (no car-sized thing in a road). O4 no colour rows in data/look.json and no kinds view. O5 grey day spread 0.117,
+structure 0.027, 0.046 from the sky (a fog wall), and no setWeather for the bright spell. O6 no setWeather. O7: C5-O1
+to O5 and O7 pass, C5-O6 and O8 "judge owed" (no C5_VERDICTS or C5_AX11_VERDICTS given), A1-O10 passes; A1-O2 failed
+once inside that run (its detail was not kept) and passed when run alone straight after (logic 99.9th percentile 2.5
+and 2.3 ms, town worst 1.2 and 1.3 ms): a timing to watch, so O7 now keeps A1's detailed record and runs with no other
+browser on the machine. A planted F01 colour on a planted kinds view failed O4 as it should (brick hue 27.1, pink share
+0.77; flags passed); the stray-car measure read 0.033 with no car bounds and 0 with them.
+
+Not done here, owed to the verifier at the opening: a planted-good run of O1, O3 to O6 on a scratch build with a
+planted setWeather, kinds view and car list, to show each can pass and fails its planted fault on the game itself.
