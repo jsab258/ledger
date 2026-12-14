@@ -7,7 +7,8 @@
 // look/F01-fable-quay-street/src/60d-things.js, 60a-ground.js, 60z-street.js), set on the game's own map and
 // levels; where each thing stands, its seed, its size and its tones are rows of data/street-dress.json or of
 // data/map.json. Every piece goes into the town through maptown.js put(), so the game's grime, air and shadows apply.
-// Not drawn yet: the map's 'sign' props (A boards want the label sheet, LOOK-F01-TEX), gulls, smoke, parked cars
+// A 'sign' prop of the map by a shop's front door is that shop's A board, its words the plot's own name and trade;
+// chimney stacks carry television aerials. Not drawn yet: the other sign props, gulls, smoke, parked cars
 // (towncars.js). Presentation only: no clock, no chance but the seeds in data, nothing a person can be stopped by.
 import { THREE, textTex } from './core.js';
 import { Dresser, rng, strSeed, hex, mulc, mixc, clamp, lerp, sstep, TAU, vnoise2, vnoise3, fbm2 } from './dressbuilder.js';
@@ -355,8 +356,57 @@ function boat(B, x, y, z, yaw, o) {
 // c: what maptown.js hands over: MAP, the town's root, put(), quad(), tbox(), the plain Lambert maker L(), the
 // vertex-coloured material maker mat(row, more), the materials M, surface(x, y), onCarriageway(x, y), toward(x, y,
 // road), levelOn(road, x, y), the zone, the water's drop, the plots already built, the kit's reader K().
+// an A board (F01's aBoard): two painted boards hinged at the top on battens; its faces look along local plus and
+// minus y. The lettered faces are the caller's (boardFaces).
+const BOARD = { w: 0.6, foot: 0.22, top: 0.025, h: 0.92 };
+function aBoard(B, x, y, z, yaw, col) {
+  const batten = hex('#3f3327');
+  B.piece(() =>
+    B.at(x, y, z, yaw, () => {
+      for (const s of [-1, 1]) {
+        B.quad('paint', [-s * BOARD.w / 2, s * BOARD.foot, 0.05], [s * BOARD.w / 2, s * BOARD.foot, 0.05], [s * BOARD.w / 2, s * BOARD.top, BOARD.h], [-s * BOARD.w / 2, s * BOARD.top, BOARD.h], col);
+        for (const u of [-1, 1]) B.bar('wood', [u * (BOARD.w / 2 - 0.02), s * (BOARD.foot + 0.012), 0], [u * (BOARD.w / 2 - 0.02), s * (BOARD.top + 0.012), BOARD.h + 0.02], 0.04, 0.025, batten);
+      }
+      B.box('iron', -BOARD.w / 2, -0.035, BOARD.h - 0.01, BOARD.w / 2, 0.035, BOARD.h + 0.025, IRON);
+    }),
+  );
+}
+// the two lettered faces of an A board at (x, y, z), each lying just proud of its leaning board
+function boardFaces(x, y, z, yaw) {
+  const c = Math.cos(yaw), sn = Math.sin(yaw), m = 0.045, out = 0.012, tilt = Math.atan2(BOARD.foot - BOARD.top, BOARD.h - 0.05);
+  const pos = [], uv = [], idx = [];
+  for (const s of [-1, 1]) {
+    const hw = BOARD.w / 2 - m, f = (t) => BOARD.foot + (BOARD.top - BOARD.foot) * t + out * Math.cos(tilt), zz = (t) => 0.05 + (BOARD.h - 0.05) * t + out * Math.sin(tilt);
+    const at = (lx, t) => { const ly = s * f(t); return [x + lx * c - ly * sn, z + zz(t), -(y + lx * sn + ly * c)]; };
+    const b = pos.length / 3;
+    pos.push(...at(s * hw, 0.07), ...at(-s * hw, 0.07), ...at(-s * hw, 0.95), ...at(s * hw, 0.95));
+    uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+    idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+// a television aerial on its pole, strapped to a chimney stack (F01's, 60b-buildings.js): the boom points along yaw
+function aerial(B, x, y, z, yaw, h) {
+  const al = hex('#8a8c8c');
+  B.piece(() => {
+    B.tube('iron', [[x, y, z - 0.6], [x, y, z + h]], 0.016, 6, al);
+    B.at(x, y, z + h - 0.12, yaw, () => {
+      B.tube('iron', [[-0.25, 0, 0], [1.0, 0, 0]], 0.011, 5, al);
+      for (let i = 0; i < 9; i++) {
+        const px = -0.18 + i * 0.14, l = 0.26 - i * 0.012;
+        B.tube('iron', [[px, -l, 0], [px, l, 0]], 0.006, 4, mulc(al, 1.1));
+      }
+    });
+  });
+}
+
 export function dressStreet(c) {
-  const { MAP, root, put, quad, tbox, L, mat, M, surface, onCarriageway, toward, levelOn, ZONE, drop, built, K } = c;
+  const { MAP, root, put, quad, tbox, L, mat, M, surface, onCarriageway, toward, levelOn, ZONE, drop, built, K, SHOPS, stacks } = c;
   const B = new Dresser();
   const inZone = (x, y) => x >= ZONE.x0 && x <= ZONE.x1 && y >= ZONE.y0 && y <= ZONE.y1;
   const sea = -drop - 0.05;
@@ -364,10 +414,27 @@ export function dressStreet(c) {
 
   // ---- the map's props, each grown into a small cluster; any the scatter left on a carriageway is dropped ----
   const edge = rule('prop_edge_clear_m'), CR = rule('crate_stack'), FS = rule('fish_stack'), LP = rule('litter_pieces');
+  // beyond the zone the quay road's pavements are drawn (below), and the map's props on them out to a reach
+  const QRD = MAP.roads.find((r) => r.id === 'quay_road'), qFoot = MAP.roads.find((r) => r.id === 'quay_street').pts[0], farReach = rule('far_prop_reach_m');
+  const onFarPavement = (p) => p.road === 'quay_road' && p.x > ZONE.x1 + edge && p.x < QRD.pts[QRD.pts.length - 1][0] - edge && Math.abs(p.y) > QRD.carriageway_m / 2 + 0.3 && Math.abs(p.y) < QRD.carriageway_m / 2 + QRD.left.width_m - 0.3 && Math.hypot(p.x - qFoot[0], p.y - qFoot[1]) <= farReach;
+  // a shop's A board: for each built shop's front door, the nearest 'sign' prop within reach
+  const plotOf = new Map(MAP.plots.map((p) => [p.id, p])), boardOf = new Map(), reach = rule('board_reach_m');
+  for (const d of MAP.doors) {
+    const sp = plotOf.get(d.plot);
+    if (d.kind !== 'front' || !sp || !built.has(sp.id) || !SHOPS.has(sp.use) || sp.use === 'empty_shop' || !sp.name) continue;
+    let best = null, bd = reach;
+    for (const p of MAP.props.items) {
+      if (p.kind !== 'sign' || boardOf.has(p.id) || !inZone(p.x, p.y) || p.x < ZONE.x0 + edge || p.x > ZONE.x1 - edge || onCarriageway(p.x, p.y)) continue;
+      const dd = Math.hypot(d.x - p.x, d.y - p.y);
+      if (dd < bd) { bd = dd; best = p; }
+    }
+    if (best) boardOf.set(best.id, sp);
+  }
   for (const p of MAP.props.items) {
-    const { x, y } = p;
-    if (!inZone(x, y) || x < ZONE.x0 + edge || x > ZONE.x1 - edge || onCarriageway(x, y)) continue;
-    const seed = (MAP.props.seed + strSeed(p.id)) >>> 0, q = rng(seed), z = surface(x, y), t = toward(x, y, p.road);
+    const { x, y } = p, far = onFarPavement(p);
+    if (!far && (!inZone(x, y) || x < ZONE.x0 + edge || x > ZONE.x1 - edge || onCarriageway(x, y))) continue;
+    const ground = far ? () => QRD.kerb_upstand_m : surface;
+    const seed = (MAP.props.seed + strSeed(p.id)) >>> 0, q = rng(seed), z = ground(x, y), t = toward(x, y, p.road);
     const face = Math.atan2(t[0], -t[1]), along = Math.atan2(t[1], t[0]) + Math.PI / 2, ax = Math.cos(along), ay = Math.sin(along), onQuay = p.road === 'quay_road' && y < 0;
     if (p.kind === 'bench') bench(B, x, y, z, onQuay ? 0 : face);
     else if (p.kind === 'bicycle') bicycle(B, x, y, z, along, 0.17, seed);
@@ -379,17 +446,30 @@ export function dressStreet(c) {
       }
     } else if (p.kind === 'dustbin') {
       dustbin(B, x, y, z, seed, q() < rule('rubber_bin_share'));
-      if (q() < rule('second_bin_share')) dustbin(B, x + 0.56 * ax, y + 0.56 * ay, surface(x + 0.56 * ax, y + 0.56 * ay), seed + 1, false);
-      if (q() < rule('bin_litter_share')) litter(B, x, y, seed + 2, { n: 4, spread: 0.6 }, surface, onCarriageway);
+      if (q() < rule('second_bin_share')) dustbin(B, x + 0.56 * ax, y + 0.56 * ay, ground(x + 0.56 * ax, y + 0.56 * ay), seed + 1, false);
+      if (q() < rule('bin_litter_share')) litter(B, x, y, seed + 2, { n: 4, spread: 0.6 }, ground, onCarriageway);
     } else if (p.kind === 'fish_boxes') {
       fishBoxes(B, x, y, z, along + q() * 0.4, seed, FS[0] + Math.floor(q() * (FS[1] - FS[0] + 1)));
       fishBoxes(B, x + 0.9 * ax, y + 0.9 * ay, z, along + q() * 0.4, seed + 3, 1 + Math.floor(q() * 3));
       if (q() < rule('tub_by_fish_share')) tub(B, x - 0.8 * ax, y - 0.8 * ay, z, seed + 4, false);
     } else if (p.kind === 'grit_bin') gritBin(B, x, y, z, onQuay ? Math.PI : face);
     else if (p.kind === 'litter') {
-      litter(B, x, y, seed, { n: LP[0], spread: 0.7 }, surface, onCarriageway);
-      litter(B, x, y, seed + 9, { n: LP[1], spread: 0.9, leaves: true }, surface, onCarriageway);
+      litter(B, x, y, seed, { n: LP[0], spread: 0.7 }, ground, onCarriageway);
+      litter(B, x, y, seed + 9, { n: LP[1], spread: 0.9, leaves: true }, ground, onCarriageway);
     } else if (p.kind === 'tub') tub(B, x, y, z, seed, p.road !== 'quay_road');
+    else if (p.kind === 'sign' && boardOf.has(p.id)) {
+      const sp = boardOf.get(p.id), yaw = along - Math.PI / 2 + (q() - 0.5) * 0.3;
+      const name = sp.name.replace(/^the /, '').toUpperCase(), sub = sp.use.replace(/_/g, ' ').toUpperCase();
+      const bare = (v) => v.replace(/[^A-Z]/g, '');
+      aBoard(B, x, y, z, yaw, hex('#d9d4c2'));
+      lettering.push([boardFaces(x, y, z, yaw), textTex(bare(name).includes(bare(sub)) ? [name] : [name, sub], { bg: '#e4dfcd', fg: '#1f2326', w: 256, h: 384, font: 'serif' }), 'A board ' + sp.id, { side: THREE.DoubleSide }]);
+    }
+  }
+  // television aerials on the built houses' stacks: a share of them, all turned to the one transmitter
+  const AE = rule('aerial');
+  for (const st of stacks || []) {
+    const q = rng(strSeed('aerial ' + st.id));
+    if (q() < AE[0]) aerial(B, st.x, st.y, st.z, ((AE[1] + (q() - 0.5) * AE[2]) * Math.PI) / 180, AE[3] * (0.85 + 0.3 * q()));
   }
   // leaves and grit in the channels by the kerbs of the drivable ways
   const GL = rule('gutter_leaves_m');
@@ -530,6 +610,15 @@ export function dressStreet(c) {
       if (Math.round((x - span.from_x) / 20) % 2 === 0) B.box('far', x + 8, -half - 1.6, -drop - 1, x + 10.4, half + 1.6, -0.9, hex('#57554f'));
     } else B.box('far', x, qEdge, -drop - 1, x1, -half - 2, 0.3, hex('#5f5c55'), { skip: 'Y' });
   }
+  // the quay road's own lamp columns beyond the zone (the map's rows), as far pieces on the far pavement
+  for (const lc of MAP.lamp_columns) {
+    if (lc.road !== 'quay_road' || lc.x <= ZONE.x1 || lc.x > qEnd) continue;
+    B.far = farAt(lc.x, lc.y);
+    const z0 = QR.kerb_upstand_m, h = lc.height_m, sd = lc.y > 0 ? -1 : 1, steel = hex('#8f8d84');
+    B.cyl('far', lc.x, lc.y, z0, z0 + h, 0.11, 0.07, 6, steel);
+    B.box('far', lc.x - 0.035, Math.min(lc.y, lc.y + sd), z0 + h - 0.035, lc.x + 0.035, Math.max(lc.y, lc.y + sd), z0 + h + 0.035, steel);
+    B.box('far', lc.x - 0.1, lc.y + sd * 0.95 - 0.31, z0 + h - 0.2, lc.x + 0.1, lc.y + sd * 0.95 + 0.31, z0 + h - 0.04, hex('#3a3d3b'));
+  }
   // ---- the map's plots beyond the zone, as plain blocks under pitched roofs (what the built street is seen against) ----
   const TALL = new Set(['warehouse', 'cold_store', 'bonded_store', 'net_store', 'shed', 'garage', 'workshop', 'ruin']);
   const WALLS = ['#6a4436', '#7a4a3a', '#5f4a40', '#6f6a5e', '#7f5240', '#5a4a40'], ROOFS = ['#3a3f46', '#33373d', '#42403c'];
@@ -641,7 +730,7 @@ export function dressStreet(c) {
     }
     if (name === 'far') mesh.castShadow = mesh.receiveShadow = false;
   }
-  for (const [geo, map, name] of lettering) put(group, [geo], L({ map }), name);
+  for (const [geo, map, name, o] of lettering) put(group, [geo], L(Object.assign({ map }, o || {})), name);
   return B.count();
 }
 // a far piece sinks into the horizon's own tone by its share (aFar), over whatever the air has already done to it

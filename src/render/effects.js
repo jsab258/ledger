@@ -69,6 +69,9 @@ const SPELL_SUN = lookNum('look.spell_sun_rgb'),
   SPELL_SKY_GAIN = lookNum('look.spell_sky_gain'),
   SPELL_CLOUD = lookNum('look.spell_cloud'),
   SPELL_BANK = lookNum('look.spell_bank'),
+  // the share of the horizon's tone the water and the wet ground mirror outside a spell: the sky's own share (its
+  // shader draws the horizon at 0.92 of that tone), so the far sea meets the sky
+  MIRROR_HOR = lookNum('look.mirror_horizon_share'),
   CLOUD_SHADE = lookNum('look.spell_cloud_shade'),
   SHADOW_PX = lookNum('look.shadow_map_px'),
   SHADOW_REACH = lookNum('look.shadow_reach_m'),
@@ -694,7 +697,7 @@ export function frame(dt, t, cost) {
   su.uBright.value = spell ? 1 : 0;
   fx.waterMat.uniforms.cSky.value.copy(hor).multiplyScalar(0.8);
   // C5b: what the map town's harbour mirrors (maptown.js): the horizon's own grey, or the spell's two sides of the sky
-  U.uWaterSky.value.set(hor.r, hor.g, hor.b).multiplyScalar(0.8);
+  U.uWaterSky.value.set(hor.r, hor.g, hor.b).multiplyScalar(MIRROR_HOR);
   U.uWaterSun.value.copy(U.uWaterSky.value);
   U.uGlareCap.value = GLARE_CAP;
   U.uWaterShare.value = WATER_SHARE;

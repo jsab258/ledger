@@ -783,6 +783,12 @@
    ],
    "unit": "",
    "src": "C5b, LOOK-F01-SUN (build/DECISIONS.md B-142): broken cloud between a bright spell's sun and the street lays soft patches of shade on it. In order: the pattern's grain a metre (F01's 0.011, patches about 90 m across; production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js, look bright, cloud); the share of the sun's light a patch takes (builder's first value; F01's 0.92); the two edges of a patch in the pattern's own value, more shade as both rise (builder's first values); how far the pattern drifts away from the sun in a game minute, in metres (builder's first value: 2 m a real second at 120 real seconds a game hour); and where the pattern lies at minute 0, metres east and north (builder's first values). 0 in the second place lifts the shade"
+  },
+  {
+   "id": "look.mirror_horizon_share",
+   "value": 0.92,
+   "unit": "",
+   "src": "builder's first value (C5b, LOOK-F01-GROUND): the share of the horizon's tone that the water and the wet ground mirror outside a spell. 0.92 is the sky shader's own horizon (it draws the horizon at 0.92 of that tone), so at a grazing angle the sea and the far wet road take the tone of the sky they meet; the code held 0.8, which drew a dark line where the sea met the sky on the grey day"
   }
  ],
  "materials": [

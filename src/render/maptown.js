@@ -405,6 +405,7 @@ export function buildMapTown(scene, offset, renderer) {
   // C5b (B-128): the zone's east limit grows by a row of data/look.json, so the far end of the quay road is built
   const ZONE = { x0: K('zone.x0_m'), x1: K('zone.x1_m') + lookNum('look.zone_east_more_m'), y0: K('zone.y0_m'), y1: K('zone.y1_m') };
   const inZone = (x, y) => x >= ZONE.x0 && x <= ZONE.x1 && y >= ZONE.y0 && y <= ZONE.y1;
+  const stacks = []; // where each built stack tops out, for the dressing's aerials (dress.js)
   function roadLevel(r, x, y, t) {
     if (r.id === QS.id) return hill(y);
     if (Array.isArray(r.z)) {
@@ -694,6 +695,10 @@ export function buildMapTown(scene, offset, renderer) {
         return tbox(along ? 0.9 : 0.55, along ? 0.55 : 0.9, 1.5, x, y, top + rise - 0.4);
       })()], brick, 'stack');
       for (const k of [-0.2, 0.2]) trims.push(cyl(0.1, 0.13, 0.4, ...at(hw - 0.4, k), top + rise + 1.1));
+      {
+        const [sx, sy] = at(hw - 0.4 - 0.31, 0);
+        stacks.push({ id: p.id, x: sx, y: sy, z: top + rise + 1.1 });
+      }
     }
     // the front (5.3.1: shopfront kit, sash window; 4.1.1)
     const win = (u, z, face) => {
@@ -1230,7 +1235,7 @@ export function buildMapTown(scene, offset, renderer) {
   // C5b (LOOK-F01-GEN): the street's dressing (dress.js): the map's props grown into clusters, the working quay, the
   // landing's clutter and fittings with the ferry, boats, the paint on the roads, and what lies beyond the zone
   dressStreet({
-    MAP, root, put, quad, tbox, L, M, surface, onCarriageway, toward, ZONE, drop, K,
+    MAP, root, put, quad, tbox, L, M, surface, onCarriageway, toward, ZONE, drop, K, SHOPS, stacks,
     mat: (row, o) => grimed(new THREE.MeshLambertMaterial(Object.assign({ vertexColors: true, side: THREE.DoubleSide }, o)), row),
     levelOn: (id, x, y) => {
       const r = road(id);

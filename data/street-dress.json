@@ -110,6 +110,26 @@
     0.25
    ],
    "src": "the Traffic Signs Regulations and General Directions 1981, diagram 1018 (two continuous yellow lines 75 mm wide, 100 mm apart, here 250 mm from the kerb face); builder's first value for the stand-off"
+  },
+  {
+   "id": "board_reach_m",
+   "value": 6,
+   "src": "builder's first value (C5b): a 'sign' prop of the map within this distance of a built shop's front door is drawn as that shop's A board (the nearest one a shop), its words the plot's own name and use from data/map.json, as the fascia's are; F01 (60z-street.js) drew every sign prop as a board with lines of its own, which the game may not write"
+  },
+  {
+   "id": "far_prop_reach_m",
+   "value": 300,
+   "src": "builder's first value (C5b): the map's props on the quay road's pavements beyond the drawn zone are drawn out to this distance from the foot of Quay Street, so the far road and the basin bridge carry what the map puts on them"
+  },
+  {
+   "id": "aerial",
+   "value": [
+    0.8,
+    205,
+    16,
+    1.9
+   ],
+   "src": "builder's first values (C5b): the share of built chimney stacks carrying a television aerial, the bearing every aerial points on (degrees from the map's x axis: one transmitter for the town) and its spread, the pole's height above the stack in metres; the aerial's shape is F01's (60b-buildings.js)"
   }
  ],
  "lists": [
