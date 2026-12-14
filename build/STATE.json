@@ -3399,5 +3399,12 @@
    },
    "note": "A4 was built by DeepSeek V4.1 Flash, not Claude Fable 5.2 (his pick A, 8 Dec), so the Fable side holds A1 alone; beside it, A4a on Fable 141 minutes for 1.7 shares (82.9 a share), green at the second verification, and A4 on Flash 37 minutes for 1.7 (21.8 a share), green at the first. The gap is over a third either way."
   }
- }
+ },
+ "breaker_cleared": [
+  {
+   "at": "2026-12-14T20:17:38+01:00",
+   "by": "advisor",
+   "why": "Reviews 5, 6 and 7 found faults in green steps A2 to A6 while C5b, a new look step, was being built; no step went green since C5 on 10 Dec because C5b was added and the look waited for his verdict, not because mending kept turning up faults. Review 6's three faults are mended (Flash J24 to J26, Claude-checked) and go in at the next gap; review 7's finding (A2) and reviews 4 and 5's open ones go on the side list. C5b's attempt 2 goes on."
+  }
+ ]
 }
