@@ -1,0 +1,599 @@
+{
+ "swept": {
+  "C9": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C10": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C11": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C12": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C13": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C14": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C15": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C16": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C17": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C18": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C19": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md",
+  "C20": "2026-12-14 production/lane/build-plan/reuse-sweeps/J32-sweep.md"
+ },
+ "entries": [
+  {
+   "id": "J32-STORY-DRIVERS",
+   "what": "The one-shot play-story drivers S02 to S06 and their shared player, which play each story by keys and check what a player sees, hears and meets.",
+   "where": [
+    "tools/lane/prototype/project/test/stories/S02.mjs",
+    "tools/lane/prototype/project/test/stories/S03.mjs",
+    "tools/lane/prototype/project/test/stories/S04.mjs",
+    "tools/lane/prototype/project/test/stories/S05.mjs",
+    "tools/lane/prototype/project/test/stories/S06.mjs",
+    "tools/lane/prototype/project/test/stories/play.mjs"
+   ],
+   "serves": [
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-ONESHOT-STORIES",
+   "what": "The one-shot play stories S02 to S06: each story's start, steps and must-happen lines.",
+   "where": [
+    "production/lane/ONE-SHOT-PROMPT.md"
+   ],
+   "serves": [
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-NEW-STORIES",
+   "what": "The new stories N01 (the wash at Sheila's count) and N05 (every failure opens something), branches, must-happen lines and design gaps.",
+   "where": [
+    "production/lane/build-plan/NEW-STORIES.md"
+   ],
+   "serves": [
+    "C13",
+    "C14",
+    "C15",
+    "C20",
+    "C18"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-SIGNATURE-MOMENTS",
+   "what": "Acceptance tests SM-04 (it comes back to his face) and SM-08 (the beat, learned), with what a viewer must see.",
+   "where": [
+    "production/lane/blueprint/hype/SIGNATURE-MOMENTS.md"
+   ],
+   "serves": [
+    "C13",
+    "C16",
+    "C19",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-LIGHT-WEATHER",
+   "what": "Per-hour light, sun, dusk, lamp rule, night rows and colour grade for 1990: the data hour dusk falls at.",
+   "where": [
+    "data/light-weather.json",
+    "src/render/look.js"
+   ],
+   "serves": [
+    "C9"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-WATCH-TIME",
+   "what": "Working watch and bell code: N raises the watch for two seconds, the chapel bell strikes the hours, the time rule piece, and the line reader that puts morning, afternoon or evening greetings right by the hour.",
+   "where": [
+    "src/game/ledgerx.js",
+    "src/game/pieces/life.js",
+    "src/talk_lines.js"
+   ],
+   "serves": [
+    "C9"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-TIMED-LINES",
+   "what": "Street greeting lines already conditioned on time of day: morning, afternoon, evening and night.",
+   "where": [
+    "data/lines/shared-street.json",
+    "data/lines/shared-street-2.json"
+   ],
+   "serves": [
+    "C9"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-SOUNDS-BELL",
+   "what": "Sound records already in data for the chapel bell, the office wall clock and the office and flat clock tones.",
+   "where": [
+    "data/sounds.json"
+   ],
+   "serves": [
+    "C9"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-WAIT-ENGINE",
+   "what": "C# Core Waiting and its C++ port with golden rows: a wait stops early for Ron, the landing, Ada's tea, the constable, DS Ellis, Sheila and release.",
+   "where": [
+    "ledger/Assets/Scripts/Core/Waiting.cs",
+    "ue-probe/Source/LedgerProbe/Public/Waiting.h",
+    "ue-probe/perception-golden/"
+   ],
+   "serves": [
+    "C10",
+    "C13",
+    "C16"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-ASK-ENGINE",
+   "what": "C# Core Arrangement and TheLanding with the C++ port, bridge calls and golden rows: the nights of asks, patience, landing hours and the man's lines.",
+   "where": [
+    "ledger/Assets/Scripts/Core/Arrangement.cs",
+    "ledger/Assets/Scripts/Core/TheLanding.cs",
+    "ue-probe/Source/LedgerProbe/Public/Arrangement.h",
+    "tools/lane/one-sim/wasm/one_sim.cpp",
+    "tools/lane/one-sim/BRIDGE.md",
+    "ue-probe/perception-golden/"
+   ],
+   "serves": [
+    "C10",
+    "C16"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-ASK-GETREADY",
+   "what": "Live game system outfit: Ron's first ask in person, yes, no asked twice, staying away, the dark coat off its hook, the envelope under it and the Open rows.",
+   "where": [
+    "src/game/outfit.js"
+   ],
+   "serves": [
+    "C10",
+    "C11",
+    "C16",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-CREW",
+   "what": "Live game crew system and its pure piece: orders in two inputs, a man at his side, the eight sent verbs, loyalty, nerve and the cut.",
+   "where": [
+    "src/game/crew.js",
+    "src/game/pieces/crew.js"
+   ],
+   "serves": [
+    "C10",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-TALK-DECISION",
+   "what": "Prototype talk decisions: yes, no and keep lines, only a plain yes taken, a second ask before an undoable answer, Leave offered.",
+   "where": [
+    "src/talk.js"
+   ],
+   "serves": [
+    "C10"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-JOBS",
+   "what": "Pure job rule piece and live job system: four job states, five step states, validation laws, windows and directions.",
+   "where": [
+    "src/game/pieces/jobs.js",
+    "src/game/jobsx.js"
+   ],
+   "serves": [
+    "C10",
+    "C16",
+    "C17"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-DRAWER",
+   "what": "Live crime and outfit systems: two things under the coat, the locked office drawer, pockets, carried words and what a constable's search finds.",
+   "where": [
+    "src/game/crime.js",
+    "src/game/outfit.js",
+    "src/game/ledgerx.js"
+   ],
+   "serves": [
+    "C11",
+    "C13",
+    "C16"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-CORE-COAT",
+   "what": "C# Core Coat: what is carried against what stays at home, concealment as the limit, Store, Carry, Drop and the decision at the door.",
+   "where": [
+    "ledger/Assets/Scripts/Core/Coat.cs"
+   ],
+   "serves": [
+    "C11"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-ONESIM-BRIDGE",
+   "what": "The one-simulation bridge and its documents, checks and measurements: what the real town owns and what stays the prototype's, the refusals, the breaker, and the measured prototype-versus-real tables.",
+   "where": [
+    "production/lane/ONE-SHOT-SIM-DIFFERENCES.md",
+    "tools/lane/one-sim/BRIDGE.md",
+    "tools/lane/one-sim/DIFFERENCES.md",
+    "tools/lane/one-sim/wasm/one-sim-bridge.mjs",
+    "tools/lane/one-sim/wasm/checks.mjs",
+    "tools/lane/one-sim/wasm/breaker.mjs",
+    "tools/lane/one-sim/wasm/test_one_sim.mjs",
+    "tools/lane/one-sim/wasm/selftest.mjs",
+    "tools/lane/one-sim/wasm/breaks.py",
+    "tools/lane/one-sim/differences/measure.mjs"
+   ],
+   "serves": [
+    "C12",
+    "C13",
+    "C14",
+    "C19",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-SIMWASM",
+   "what": "Exporter and browser harness that print the town's golden rows and run them in the browser.",
+   "where": [
+    "tools/lane/simwasm/export_golden.py",
+    "tools/lane/simwasm/harness.mjs",
+    "tools/lane/simwasm/README.md",
+    "tools/lane/one-sim/reference/compare_sources.py"
+   ],
+   "serves": [
+    "C12"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-FOUNDATION-OWNER",
+   "what": "FOUNDATION B.0 and B.7: one writer per field, one coordinate frame, data checks that catch a field written twice, and determinism.",
+   "where": [
+    "production/lane/blueprint/foundation/FOUNDATION.md"
+   ],
+   "serves": [
+    "C12"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-LAW",
+   "what": "Live game law system, law piece and foot system: constable beat and challenge, search, custody, DS Ellis stages, chase, vault step, and the M street manners menu.",
+   "where": [
+    "src/game/law.js",
+    "src/game/pieces/law.js",
+    "src/game/foot.js",
+    "src/police.js"
+   ],
+   "serves": [
+    "C13",
+    "C14",
+    "C16",
+    "C18"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-POLICE-CORE",
+   "what": "The real town's police and sight rules in C# Core and the C++ port with golden rows: PoliceFile, Custody, Perception and Sighting.",
+   "where": [
+    "ledger/Assets/Scripts/Core/PoliceFile.cs",
+    "ledger/Assets/Scripts/Core/Custody.cs",
+    "ue-probe/Source/LedgerProbe/Public/PoliceFile.h",
+    "ledger/Assets/Scripts/Core/Perception.cs",
+    "ledger/Assets/Scripts/Core/Sighting.cs",
+    "ue-probe/perception-golden/"
+   ],
+   "serves": [
+    "C13",
+    "C14"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-WATCH2-TEST",
+   "what": "Prototype browser test of the constable's beat on the carry: calls out, searches at close range, gives chase and gives up out of sight, and the drop still works.",
+   "where": [
+    "tools/lane/prototype/project/test/watch2.mjs"
+   ],
+   "serves": [
+    "C13",
+    "C14",
+    "C16"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-MAP-ROUTES",
+   "what": "Map rows already written for feet and roofs: six vault places, three roof ways, five climb places, with roof and climb rules and the build_map warning.",
+   "where": [
+    "data/map.json"
+   ],
+   "serves": [
+    "C14",
+    "C16"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-POLICE-DATA",
+   "what": "Police data already carrying the beat constable's speeds, doors tried after dark and by day, route checks, chase rules, search rules and custody rows.",
+   "where": [
+    "data/police.json"
+   ],
+   "serves": [
+    "C13",
+    "C14",
+    "C16"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-FAIL-FORWARD-AUDIT",
+   "what": "The never-stuck audit for fail forward: findings B-01 onward and proposed rules call, come, lapse, signs before costs, and every failure opening something within a game day.",
+   "where": [
+    "production/lane/helper/experience/FAIL-FORWARD-AUDIT-2026-11-29.md",
+    "production/lane/helper/check-3/CHECK3-EXPERIENCE-2026-11-29.md"
+   ],
+   "serves": [
+    "C15"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-ASSISTS",
+   "what": "Live game feel system with the assist switches (eyes outline, slower fights, driving help, longer walks, hints again, sound shown), each changing only its own thing.",
+   "where": [
+    "src/game/feel.js"
+   ],
+   "serves": [
+    "C15"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-OPEN-LEDGER",
+   "what": "Prototype Ledger pages: Open rows with giver, landmark and day, strike-through and close, and the Money page rows in words.",
+   "where": [
+    "src/ledger.js",
+    "src/ledger_screen.js",
+    "src/game/ledgerx.js"
+   ],
+   "serves": [
+    "C15",
+    "C17",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-CARRY",
+   "what": "Live game carry system: the envelope to the landing, three ways, the man's Mickey's? line, hand-over, lost to search or late landing, and the bed; still adds the old cut to the tin, which economy pass 4b reverses.",
+   "where": [
+    "src/game/carry.js"
+   ],
+   "serves": [
+    "C16",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-BOOK",
+   "what": "Live game debt book system: Sheila's walk-round, five names and 156 pounds, Open debts with landmarks, fronting up with hard look and shove paying from the purse, struck-through sums, and people near a deed looking with one gathering and drifting back.",
+   "where": [
+    "src/game/book.js"
+   ],
+   "serves": [
+    "C17",
+    "C18"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-CORE-DEBTS",
+   "what": "C# Core Debts: Mickey's book of uncollectable debts, collecting by loyalty and purse, once a day, pressing costs, and forgiven lines.",
+   "where": [
+    "ledger/Assets/Scripts/Core/Debts.cs"
+   ],
+   "serves": [
+    "C17",
+    "C18"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-ECONOMY-PASS",
+   "what": "Economy pass 4b document, model and figures: the lowered wash limit (10 pounds a day, 10 per cent of drivers' fares, 25 per cent of Frank's own), the debt book 156 pounds with 126 in money, fronts' wash columns and the over-limit record.",
+   "where": [
+    "production/lane/blueprint/economy/ECONOMY-PASS-2026-12.md",
+    "production/lane/blueprint/economy/pass-2026-12/economy_pass.py",
+    "production/lane/blueprint/economy/pass-2026-12/money-figures.json",
+    "production/lane/blueprint/economy/pass-2026-12/figures-table.md"
+   ],
+   "serves": [
+    "C17",
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-CORE-REACTION",
+   "what": "C# Core Reaction: how a person answers what he saw or heard (ignore, notice, investigate, alarm, flee, deliver, fetch the law, intervene) by severity, nerve and duty.",
+   "where": [
+    "ledger/Assets/Scripts/Core/Reaction.cs"
+   ],
+   "serves": [
+    "C18"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-GOSSIP",
+   "what": "Prototype gossip, seeing, memory and Ledger code: tellings by affinity and chance, fading, comeback, per-person reading and naming, witness rungs; the weaker prototype rule set.",
+   "where": [
+    "src/gossip.js",
+    "src/seeing.js",
+    "src/ledger.js",
+    "src/events.js"
+   ],
+   "serves": [
+    "C19"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-CORE-GOSSIP",
+   "what": "The real town's gossip and memory rules in C# Core and C++ port with golden rows: Gossip, DeedTalk, Suspecting, TownRounds six-minute rounds, MemoryStore and MemoryRetrieval.",
+   "where": [
+    "ledger/Assets/Scripts/Core/Gossip.cs",
+    "ledger/Assets/Scripts/Core/DeedTalk.cs",
+    "ledger/Assets/Scripts/Core/Suspecting.cs",
+    "ledger/Assets/Scripts/Core/MemoryStore.cs",
+    "ledger/Assets/Scripts/Core/MemoryRetrieval.cs",
+    "ledger/Assets/Scripts/Core/TownRounds.cs",
+    "ue-probe/Source/LedgerProbe/Public/Gossip.h",
+    "ue-probe/Source/LedgerProbe/Public/GossipFuzz.h",
+    "ue-probe/Source/LedgerProbe/Public/Suspecting.h",
+    "ue-probe/Source/LedgerProbe/Public/MemoryStore.h",
+    "ue-probe/Source/LedgerProbe/Public/Telling.h",
+    "ue-probe/Source/LedgerProbe/Public/TownRounds.h",
+    "ue-probe/perception-golden/"
+   ],
+   "serves": [
+    "C19"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-PROTO-RESULTS",
+   "what": "Measured prototype results before and after the real town swap: gossip reach per day, arrivals and nights.",
+   "where": [
+    "tools/lane/prototype/published/results/gossip_before.json",
+    "tools/lane/prototype/published/results/gossip_after.json",
+    "tools/lane/prototype/published/results/arrivals.json",
+    "tools/lane/prototype/published/results/nights.json"
+   ],
+   "serves": [
+    "C19"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-RUMOUR-RESEARCH",
+   "what": "Research on how rumours actually spread against our code, and the rumour reach studies for thirty minutes of play.",
+   "where": [
+    "production/research/rumour-propagation/SUMMARY.md",
+    "production/research/rumour-propagation/DELIVERY.md",
+    "game-design/rumour-reach-2026-09-23.md",
+    "game-design/rumour-reach-quay-2026-09-23.md"
+   ],
+   "serves": [
+    "C19"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-BUILD-TIES",
+   "what": "Generator that computes who meets whom from routines and builds the ties rows, with the 30-minute meeting rule and never-meet lists.",
+   "where": [
+    "production/lane/blueprint/data/tools/wave2/build_ties.py"
+   ],
+   "serves": [
+    "C19"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-COUNT",
+   "what": "Live game count and money systems: Sheila's count scene (limit, warning, flows, once a day), washCap and money words in the money piece, the prototype wash, and the flow-balancing econ system.",
+   "where": [
+    "src/game/count.js",
+    "src/game/pieces/money.js",
+    "src/money.js",
+    "src/game/econ.js"
+   ],
+   "serves": [
+    "C20"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-LOOK-FIRST-1",
+   "what": "The look-first brief: where night-readability checks sit, including the S05 yard, lane and landing dark-way check at C16 and the 5 m disc round Frank above 0.05.",
+   "where": [
+    "production/lane/build-plan/LOOK-FIRST-1.md"
+   ],
+   "serves": [
+    "C16"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-OBLIGATIONS-DATA",
+   "what": "The obligations record format and its first row, with the owed-row note that Mickey's five debts (156 pounds) and the rent lease still need moving here from jobs, rooms and timetables.",
+   "where": [
+    "data/obligations.json",
+    "production/lane/blueprint/data/obligations.json"
+   ],
+   "serves": [
+    "C17"
+   ],
+   "floor": []
+  },
+  {
+   "id": "J32-GAME-ENTER",
+   "what": "Prototype door and room entry code: enterMapRoom, leaveMapRoom, enterRoom and leaveRoom in the live player.",
+   "where": [
+    "src/player.js"
+   ],
+   "serves": [
+    "C20"
+   ],
+   "floor": []
+  }
+ ]
+}
