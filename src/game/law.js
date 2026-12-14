@@ -42,14 +42,14 @@ const N_BEAT_STEPS_VOLUME_FLOOR = num('code.law.beat_steps_volume_floor');
 const N_BEAT_STEPS_VOLUME_MAX = num('code.law.beat_steps_volume_max');
 const N_CAR_CHASE_OUT_OF_SIGHT_METRES = num('code.law.car_chase_out_of_sight_metres');
 const N_CHASE_OUT_OF_SIGHT_METRES = num('code.law.chase_out_of_sight_metres');
-const N_ELLIS_SIGN_TALK_MIN_REGARD = num('code.law.ellis_sign_talk_min_regard');
+const N_ELLIS_SIGN_TALK_HOSTILE_REGARD_LIMIT = num('code.law.ellis_sign_talk_hostile_regard_limit');
 const N_CHALLENGE_SHOUT_VOLUME = num('code.law.challenge_shout_volume');
 const N_CAR_CHASE_TRAIL_DROP_POINTS = num('code.law.car_chase_trail_drop_points');
 const N_BEAT_STEP_INTERVAL_REAL_SECONDS = num('code.law.beat_step_interval_real_seconds');
 const N_STOPPED_NEVER_AGO_GAME_MINUTES = num('code.law.stopped_never_ago_game_minutes');
 const N_CHALLENGE_SHOUT_SUBTITLE_SECONDS = num('code.law.challenge_shout_subtitle_seconds');
 const N_CHASE_LOST_SPOT_ARRIVE_GAME_MINUTES = num('code.law.chase_lost_spot_arrive_game_minutes');
-const N_SPOT_NOTICE_TELL_SECONDS = num('code.law.spot_notice_tell_seconds');
+const N_SCENE_TELL_SECONDS = num('code.law.scene_tell_seconds');
 const N_CHASE_UNSEEN_PAUSE_AFTER_REAL_SECONDS = num('code.law.chase_unseen_pause_after_real_seconds');
 
 // DS Ellis's stages and owed steps are identifiers, not tunables (J25): 0 nothing, 1 asking round,
@@ -102,7 +102,7 @@ function ellisSigns() {
   let shown = null;
   if (f.stage === ELLIS_STAGE_ASKING_ROUND) {
     // her name in the street's talk: somebody near him says it
-    const P = G.named.find((Q) => here(Q, T.signHeardWithinMetres) && !Q.def.police && Q.mind.regard > -N_ELLIS_SIGN_TALK_MIN_REGARD);
+    const P = G.named.find((Q) => here(Q, T.signHeardWithinMetres) && !Q.def.police && Q.mind.regard > -N_ELLIS_SIGN_TALK_HOSTILE_REGARD_LIMIT);
     if (P) {
       tell('"That detective has been asking about you. Ellis, her name is."', P.def.name);
       shown = 'DS Ellis has been asking the street about him. ' + P.def.name + ' said so.';
@@ -335,7 +335,7 @@ function spotStep() {
   if (!sp.seen && sp.st !== 'sent' && (tomNotices(P) || inView(P, N_SPOT_NOTICE_VIEW_METRES)) && hyp(P.x, P.z, t.x, t.z) < T.beatHeardWithinMetres * N_BEAT_HEARD_RANGE_FACTOR) {
     sp.seen = true;
     const where = sp.st === 'there' ? 'standing where it happened' : 'walking down to where it happened';
-    tell(night() && sp.torch ? `A torch, going slowly over the ground. The constable is ${where}.` : `The constable is ${where}, his notebook out.`, '', N_SPOT_NOTICE_TELL_SECONDS);
+    tell(night() && sp.torch ? `A torch, going slowly over the ground. The constable is ${where}.` : `The constable is ${where}, his notebook out.`, '', N_SCENE_TELL_SECONDS);
     write(`A constable at the spot (${x.watched.find((w) => w.e === sp.e)?.why.toLowerCase() || 'what was done'}). Somebody rang them. That ground is watched until morning.`, { key: 'spot' + sp.e, how: 'Saw it himself', ev: sp.e });
   }
 }
@@ -349,7 +349,7 @@ function watchedStep() {
   if (!w) return;
   if (w.tape && !w.tapeSeen && G.env.los(tx, tz, w.x, w.z)) {
     w.tapeSeen = true;
-    tell('Blue and white tape across the way, tied off on a drainpipe. Nobody is getting through there today.', '', N_SPOT_NOTICE_TELL_SECONDS);
+    tell('Blue and white tape across the way, tied off on a drainpipe. Nobody is getting through there today.', '', N_SCENE_TELL_SECONDS);
     write('Police tape where it happened. A detective comes for that, in the morning.', { key: 'tape' + w.e, how: 'Saw it himself', ev: w.e });
   }
   const P = P_('pc');

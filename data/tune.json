@@ -10893,125 +10893,125 @@
    "note": "A1: the trace's own length. Never saved."
   },
   {
-   "key": "code.law.ellis_sign_talk_min_regard",
+   "key": "code.law.ellis_sign_talk_hostile_regard_limit",
    "value": 0.5,
-   "unit": "",
+   "unit": "number",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:105",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "const P = G.named.find((Q) => here(Q, T.signHeardWithinMetres) && !Q.def.police && Q.mind.regard > -0.5);"
+   "note": "A speaker near Tom tells him DS Ellis has been asking when their regard is above minus this value; at or below minus it (hostile) they do not."
   },
   {
    "key": "code.law.beat_heard_range_factor",
    "value": 1.5,
-   "unit": "",
+   "unit": "ratio",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:182,335",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (d > T.beatHeardWithinMetres * 1.5) S.beat.warned = false;"
+   "note": "The constable's hearing range is multiplied by this for the distance at which he forgets he warned Tom."
   },
   {
    "key": "code.law.beat_step_interval_real_seconds",
    "value": 0.55,
-   "unit": "",
+   "unit": "s",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:186",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "S.stepT = 0.55;"
+   "note": "Real seconds between each bootstep sound from the constable on his beat."
   },
   {
    "key": "code.law.beat_steps_volume_floor",
    "value": 0.05,
-   "unit": "",
+   "unit": "ratio",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:187",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (G.hooks.heard) G.hooks.heard('steps', Math.max(0.05, 0.6 * (1 - d / T.beatHeardWithinMetres)), 'the constable');"
+   "note": "Quietest volume of the constable's bootsteps, heard near the edge of his range."
   },
   {
    "key": "code.law.beat_steps_volume_max",
    "value": 0.6,
-   "unit": "",
+   "unit": "ratio",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:187",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (G.hooks.heard) G.hooks.heard('steps', Math.max(0.05, 0.6 * (1 - d / T.beatHeardWithinMetres)), 'the constable');"
+   "note": "Loudest volume of the constable's bootsteps, heard close to him."
   },
   {
    "key": "code.law.challenge_bloodied_hurt_above",
    "value": 0.5,
-   "unit": "",
+   "unit": "number",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:193",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "const cause = { carryingAtNight: !!t.carry || items.some((i) => i.unlawful) || items.length >= 2, running: t.run, bloodied: !!(G.x.crime && "
+   "note": "Tom counts as bloodied for a challenge when his hurt is above this value."
   },
   {
    "key": "code.law.challenge_shout_subtitle_seconds",
    "value": 3,
-   "unit": "",
+   "unit": "s",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:206",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "sub(cause.backAtTheSpot ? '\"You. Stop there.\"' : '\"You, there. Hold on a minute.\"', 'The constable', 'face', 3);"
+   "note": "Seconds the constable's challenge subtitle stays on screen."
   },
   {
    "key": "code.law.challenge_shout_volume",
    "value": 0.6,
-   "unit": "",
+   "unit": "ratio",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:207",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (G.hooks.sfx) G.hooks.sfx('shout', 0.6);"
+   "note": "Volume of the constable's shout when he challenges Tom."
   },
   {
    "key": "code.law.chase_unseen_pause_after_real_seconds",
    "value": 0.6,
-   "unit": "",
+   "unit": "s",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:247",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (los && c.unseen > 0.6) c.pause = T.constableLooksAboutRealSeconds;"
+   "note": "Real seconds out of sight after which the chasing constable pauses to look about."
   },
   {
    "key": "code.law.chase_out_of_sight_metres",
    "value": 99,
-   "unit": "",
+   "unit": "m",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:258",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "const r = EYES.fns.chase({ metres: seeable ? d : 99, unseenSeconds: c.unseen, seconds: c.seconds });"
+   "note": "Distance passed to the chase rule when Tom is out of sight of the constable on foot."
   },
   {
    "key": "code.law.chase_lost_spot_arrive_game_minutes",
    "value": 30,
-   "unit": "",
+   "unit": "game_min",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:271",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (!x.spot) x.spot = { x: Math.round(c.lx), z: Math.round(c.lz), e: null, st: 'going', arriveByT: G.t + 30, staysUntilT: null, tape: false,"
+   "note": "Game minutes the constable takes to reach the last place he saw Tom when he has lost him."
   },
   {
    "key": "clock.game_minutes_per_day",
@@ -11038,178 +11038,178 @@
   {
    "key": "code.law.spot_far_from_tom_metres",
    "value": 60,
-   "unit": "",
+   "unit": "m",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:298",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "tomFar = t.space !== 'street' || hyp(P.x, P.z, t.x, t.z) > 60;"
+   "note": "Distance from Tom beyond which the officer sent to a spot is far enough to take his place unseen."
   },
   {
    "key": "code.law.spot_officer_speed_margin_factor",
    "value": 1.25,
-   "unit": "",
+   "unit": "ratio",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:304",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "sp.speed = Math.min(T.constableRunsMetresPerSecond, Math.max(T.officerToTheSpotMetresPerSecond, (d * 1.25) / Math.max(1, (sp.arriveByT - G.t"
+   "note": "Factor on the distance to the spot when working out the officer's walking speed to arrive in time."
   },
   {
    "key": "code.law.spot_officer_arrive_within_metres",
    "value": 3,
-   "unit": "",
+   "unit": "m",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:311,312,314",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (!P.route && d > 3) goToPoint(P, sp.x, sp.z, sp.speed || T.officerToTheSpotMetresPerSecond);"
+   "note": "Distance within which the officer sent to a spot counts as arrived."
   },
   {
    "key": "code.law.spot_look_about_view_metres",
    "value": 9,
-   "unit": "",
+   "unit": "m",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:325",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "P.ang = inView(P, 9) ? Math.atan2(t.x - P.x, t.z - P.z) : P.ang + 0.02;"
+   "note": "Distance within which the officer standing at the spot turns to face Tom."
   },
   {
    "key": "code.law.spot_look_about_turn_radians",
    "value": 0.02,
-   "unit": "",
+   "unit": "rad",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:325",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "P.ang = inView(P, 9) ? Math.atan2(t.x - P.x, t.z - P.z) : P.ang + 0.02;"
+   "note": "Radians the officer at the spot turns each step while looking about."
   },
   {
    "key": "code.law.spot_notice_view_metres",
    "value": 30,
-   "unit": "",
+   "unit": "m",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:335",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (!sp.seen && sp.st !== 'sent' && (tomNotices(P) || inView(P, 30)) && hyp(P.x, P.z, t.x, t.z) < T.beatHeardWithinMetres * 1.5) {"
+   "note": "Distance within which Tom sees the officer at the spot if he is in view."
   },
   {
-   "key": "code.law.spot_notice_tell_seconds",
+   "key": "code.law.scene_tell_seconds",
    "value": 7,
-   "unit": "",
+   "unit": "s",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:338,352",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "tell(night() && sp.torch ? `A torch, going slowly over the ground. The constable is ${where}.` : `The constable is ${where}, his notebook ou"
+   "note": "Seconds the tell line stays up for seeing the constable at the spot or police tape at watched ground."
   },
   {
    "key": "code.law.traffic_stop_cooldown_game_minutes",
    "value": 30,
-   "unit": "",
+   "unit": "game_min",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:381",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (S.carChase || G.t - x.stoppedT < 30) return;"
+   "note": "Game minutes after a traffic stop before the constable stops a car again."
   },
   {
    "key": "code.law.car_chase_trail_max_points",
    "value": 4000,
-   "unit": "",
+   "unit": "count",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:410",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (c.trail.length > 4000) c.trail.splice(0, 2000);"
+   "note": "Most points kept in the car chase trail before the oldest are dropped."
   },
   {
    "key": "code.law.car_chase_trail_drop_points",
    "value": 2000,
-   "unit": "",
+   "unit": "count",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:410",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (c.trail.length > 4000) c.trail.splice(0, 2000);"
+   "note": "Oldest trail points dropped when the car chase trail passes its maximum."
   },
   {
    "key": "code.law.car_chase_out_of_sight_metres",
    "value": 40,
-   "unit": "",
+   "unit": "m",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:414",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "let st = EYES.fns.chase({ metres: los ? T.carChaseFollowsMetresBehind : 40, unseenSeconds: c.unseen, seconds: c.seconds, fromBehind: false }"
+   "note": "Distance passed to the chase rule when the car chase is out of sight."
   },
   {
    "key": "code.law.office_search_from_hour",
    "value": 9,
-   "unit": "",
+   "unit": "hour",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:443",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (!r.may || hourNow() < 9 || hourNow() > 17) return;"
+   "note": "Earliest hour of the day DS Ellis may search the office."
   },
   {
    "key": "code.law.office_search_until_hour",
    "value": 17,
-   "unit": "",
+   "unit": "hour",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:443",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (!r.may || hourNow() < 9 || hourNow() > 17) return;"
+   "note": "Latest hour of the day DS Ellis may search the office."
   },
   {
    "key": "code.law.challenged_never_ago_game_minutes",
    "value": 1000000000,
-   "unit": "",
+   "unit": "game_min",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:461",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spo"
+   "note": "Starting value for when the constable last challenged Tom, so he has never done so."
   },
   {
    "key": "code.law.stopped_never_ago_game_minutes",
    "value": 1000000000,
-   "unit": "",
+   "unit": "game_min",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:461",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "fresh: () => ({ ellis: { stage: 0, signShown: true, signShownT: null, owed: null }, charges: [], cautions: 0, takenFor: {}, watched: [], spo"
+   "note": "Starting value for when the constable last stopped a car, so he never has."
   },
   {
    "key": "code.law.deeds_kept_max",
    "value": 60,
-   "unit": "",
+   "unit": "count",
    "group": "code.law",
    "src": "named at J25 from its use; carried from code at A3 (hb-20261208-2044-build): src/game/law.js:516",
    "basis": "code",
    "chosen": false,
    "status": "working",
-   "note": "if (X('law').deeds.length > 60) X('law').deeds.shift();"
+   "note": "Most deeds kept in the law record before the oldest is dropped."
   },
   {
    "key": "code.acts.length",

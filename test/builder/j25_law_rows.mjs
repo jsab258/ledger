@@ -13,7 +13,7 @@ const rootArg = args.includes('--root') ? args[args.indexOf('--root') + 1] : nul
 const REPO = rootArg ? path.resolve(rootArg) : path.resolve(HERE, '..', '..');
 
 const EXPECTED = {
-  ellis_sign_talk_min_regard: 0.5,
+  ellis_sign_talk_hostile_regard_limit: 0.5,
   beat_heard_range_factor: 1.5,
   beat_step_interval_real_seconds: 0.55,
   beat_steps_volume_floor: 0.05,
@@ -30,7 +30,7 @@ const EXPECTED = {
   spot_look_about_view_metres: 9,
   spot_look_about_turn_radians: 0.02,
   spot_notice_view_metres: 30,
-  spot_notice_tell_seconds: 7,
+  scene_tell_seconds: 7,
   traffic_stop_cooldown_game_minutes: 30,
   car_chase_trail_max_points: 4000,
   car_chase_trail_drop_points: 2000,
@@ -78,6 +78,7 @@ for (const r of lawRows) {
   seenSuffix.add(suffix);
   if (!namesWhatItTunes(suffix)) fails.push(`row name does not say what it tunes: ${r.key}`);
   if (!constOfKey.has(suffix)) fails.push(`row is not read from src/game/law.js: ${r.key}`);
+  if (!r.unit) fails.push(`${r.key} has no unit`);
   if (!(suffix in EXPECTED)) fails.push(`unexpected code.law row: ${r.key}`);
   else if (r.value !== EXPECTED[suffix]) fails.push(`${r.key} value changed: ${r.value}, expected ${EXPECTED[suffix]}`);
   // src names current line(s) of law.js that use the row's constant
@@ -107,15 +108,30 @@ for (const m of lawSrc.matchAll(/const\s+(ELLIS_(?:STAGE|OWED)_[A-Z0-9_]+)\s*=\s
   }
   if (val !== null) consts.set(m[1], val);
 }
-const hasVal = (prefix, v) => [...consts].some(([n, x]) => n.startsWith(prefix) && x === v);
-if (!hasVal('ELLIS_STAGE_', 3)) fails.push('no named constant in law.js for DS Ellis stage 3 (the police car)');
-if (!hasVal('ELLIS_OWED_', 3)) fails.push('no named constant in law.js for owed step 3 (witnessed killing)');
+const IDENTIFIERS = {
+  ELLIS_STAGE_ASKING_ROUND: { value: 1, field: 'stage' },
+  ELLIS_STAGE_INVESTIGATING: { value: 2, field: 'stage' },
+  ELLIS_STAGE_MANHUNT: { value: 3, field: 'stage' },
+  ELLIS_OWED_BODY: { value: 2, field: 'owed' },
+  ELLIS_OWED_WITNESSED_KILLING: { value: 3, field: 'owed' },
+};
+for (const [name, want] of Object.entries(IDENTIFIERS)) {
+  if (!consts.has(name)) fails.push(`named constant missing from law.js: ${name}`);
+  else if (consts.get(name) !== want.value) fails.push(`${name} is ${consts.get(name)}, expected ${want.value}`);
+  const re = new RegExp('f\\.' + want.field + '\\s*===\\s*' + name + '\\b');
+  if (!re.test(lawSrc)) fails.push(`law.js does not compare f.${want.field} to ${name}`);
+}
+// no stage constant compared to owed, or owed constant to stage
+for (const m of lawSrc.matchAll(/f\.(stage|owed)\s*===?\s*(ELLIS_(?:STAGE|OWED)_[A-Z0-9_]+)/g)) {
+  const want = IDENTIFIERS[m[2]];
+  if (want && want.field !== m[1]) fails.push(`law.js compares f.${m[1]} to ${m[2]} (a ${want.field} constant)`);
+}
 for (const m of lawSrc.matchAll(/f\.(stage|owed)\s*===?\s*(\d+)/g)) fails.push(`law.js compares f.${m[1]} to bare number ${m[2]}`);
 if (/\bN_STAGE\b|\bN_OWED\b/.test(lawSrc)) fails.push('law.js still holds N_STAGE or N_OWED');
 
 if (fails.length) {
   console.error('FAIL j25_law_rows (' + fails.length + '):');
-  for (const f of fails.slice(0, 30)) console.error('  - ' + f);
+  for (const f of fails.slice(0, 40)) console.error('  - ' + f);
   process.exit(1);
 }
 console.log(`PASS j25_law_rows: ${lawRows.length} law tuning rows named, sourced and unchanged; stage and owed identifiers named in code`);
