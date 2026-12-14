@@ -1,0 +1,16 @@
+{
+ "id": "J24-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1703",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the fix, the test and the oracle results meet the done line, but the untested old-save fallback and its `src/routines.js` export must come out before the build takes the work in."
+ }
+}
