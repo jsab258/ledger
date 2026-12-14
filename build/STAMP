@@ -1,8 +1,8 @@
 {
- "run": "hb-20261214-1605-build",
- "role": "build",
- "step": "C5b",
- "claimed": "2026-12-14T15:05:06+00:00",
- "refreshed": "2026-12-14T15:54:37+00:00",
- "state": "stopped"
+ "run": "advisor-20261214-plans",
+ "role": "advisor",
+ "step": "plans-intake",
+ "claimed": "2026-12-14T15:55:29+00:00",
+ "refreshed": "2026-12-14T15:55:29+00:00",
+ "state": "claimed"
 }
