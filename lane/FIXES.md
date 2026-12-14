@@ -1,6 +1,7 @@
 # J21: the plans of C7b to C14, pre-read and mends proposed
 
-Written 14 December 2026 by the Flash lane (job J21, slice 1), from a read of stage-1-build at commit 1d5e825b4
+Written 14 December 2026 by the Flash lane (job J21, slice 1; mended in slice 2 after Claude's check 1), from a
+read of stage-1-build at commit 1d5e825b4
 (the working copy starts from stage-1-build's head). Nothing in this file changes a plan, a part, data or a test.
 Every mend is a proposal quoted against the words it replaces, with the file and the step. Every question is for
 the advisor, with a recommendation marked. Only real problems are kept: no new features, no design decisions.
@@ -9,12 +10,13 @@ Sources read: the nine blocks C7b, C8, C8b, C9, C10, C11, C12, C13 and C14 in
 production/lane/build-plan/STAGE-1-PROMPT.md (lines 394 to 465) and the route and step rules of headings 2 to 4;
 COVERAGE-1.csv rows for those steps; the blueprint sections each block names (BLUEPRINT-01, 02, 03, 04, 05, 06,
 07, 09, 12, foundation/FOUNDATION.md, questions/angles/RULES-R01-R23.md, TECH-PLAN.md); the story cards
-production/lane/story/paper/SPINE-CARDS.md (S02, S04, F1) and scene 02
+production/lane/story/paper/SPINE-CARDS.md (S02, S03, S04, F1) and scene 02
 production/lane/story/paper/scenes/02-the-ask-on-the-rank.md; data/verbs.json, data/police.json, data/tune.json,
 data/fares.json, data/sounds.json, data/line-situations.json, data/light-weather.json, data/map.json,
 data/vehicles.json, data/jobs/envelope_landing.json; test/oracles/A2/o3-town-goldens.mjs; src/game/law.js and
 src/game/sim/; J08a's pre-check (origin/flash-lane/J08a lane/PRECHECK.md); J18's FIXES.md and R11's review for
-the method. There are no test/oracles/<step> folders for C7b to C14 on this tree (test/oracles holds A1 to A6,
+the method. Slice 2 re-read BLUEPRINT-12 G18, BLUEPRINT-01 1.6.10, 1.6.6, 1.6.9 and FOUNDATION B.1's tool rows
+in full for C11's Reads question. There are no test/oracles/<step> folders for C7b to C14 on this tree (test/oracles holds A1 to A6,
 C5, C5b, C6, J14 and J16), so the pre-read is against the blocks, parts and data, as J18's was for B5 to B9.
 
 ## Counts
@@ -24,17 +26,19 @@ C5, C5b, C6, J14 and J16), so the pre-read is against the blocks, parts and data
 | C7b The rest of the Hook and its traffic | 3 | 1 | 2 | 0 |
 | C8 Fares by landmark | 2 | 0 | 2 | 0 |
 | C8b The radio set and the telephone | 2 | 0 | 2 | 0 |
-| C9 The watch, the clocks and dusk | 2 | 2 | 0 | 0 |
-| C10 Ron's ask | 2 | 1 | 1 | 0 |
-| C11 The coat and the drawer | 2 | 1 | 1 | 0 |
+| C9 The watch, the clocks and dusk | 2 | 1 | 1 | 0 |
+| C10 Ron's ask | 2 | 0 | 2 | 0 |
+| C11 The coat and the drawer | 1 | 0 | 1 | 0 |
 | C12 One owner per fact | 2 | 1 | 1 | 0 |
-| C13 The constable | 2 | 1 | 1 | 0 |
-| C14 Chase and search | 2 | 2 | 0 | 0 |
-| All nine | 19 | 9 | 10 | 0 |
+| C13 The constable | 1 | 0 | 1 | 0 |
+| C14 Chase and search | 2 | 1 | 1 | 0 |
+| All nine | 17 | 4 | 13 | 0 |
 
 One rule: each numbered problem is counted once, as a mend when its answer is exact replacement text or a named
 test or data change, and as a question when it needs the advisor's decision. In every row mends plus questions
-equal problems. J08a's pre-check covered C6, C7 and B1 to B9 only, so no item here comes from it.
+equal problems. Two notes from slice 1 (C11's Routes "all" and C13's FIT-G5 "either clock") were dropped after
+check 1 and are not counted; the C11 note is gone and the C13 note is kept as a NOTE. J08a's pre-check covered
+C6, C7 and B1 to B9 only, so no item here comes from it.
 
 ---
 
@@ -66,11 +70,11 @@ foot, "the G1 figures, not yet recomputed from the drawn graph".
 with:
 
 > the crossings timed against GD-01's provisional bands (ferry landing to the north road: 60 to 100 s by car, 3 to
-> 5 real minutes on foot, BLUEPRINT-04 GD-01), the distances read from data/map.json's roads;
+> 5 real minutes on foot, BLUEPRINT-04 GD-01);
 
 **Why.** The number floors in heading 3 bind a step to the part's standard; GD-01's status is pending and its
-standard is provisional, so the oracle must name the provisional bands and say the part stays pending on its dated
-study, not treat GD-01 as settled.
+standard calls its bands provisional until measured, so the oracle must name the provisional bands it reads and
+treat them as provisional, not as settled.
 
 ### 2. The drawn map lengths disagree with G1's figures and the blueprint leaves the winner unwritten (question for the advisor)
 
@@ -145,24 +149,26 @@ lines_src). map.json's road crossing is 548 m (GD-01): 0.34 mile at 80p is 27p, 
 after the quarter). S02's and S04's scene money (£2.80 in S04: "A fare (£2.80 from his own pocket)") sits in the
 £2.50 to £3.50 band, not the tariff.
 
-**Question for the advisor (recommended option first).** Which is the one owner of a fare's price?
-- Recommended: the tariff in fares.json is the one home (numbers only in data files); a fare's price is computed
-  from the ride's route length and the time of day, and the band £2.50 to £3.50 is replaced by the band the
-  tariff gives on the Hook's routes, recorded in fares.json. In BLUEPRINT-03 3.4.1 Standard, replace "1 to 2 real
-  minutes; 2.50 to 3.50 pounds a fare (R11, his ruling of 24 Nov) at about 60p plus 80p a mile (advisor 372);
-  drawn from routines (DESIGN §5)" with "1 to 2 real minutes; the price by the board's tariff from the ride's
-  road distance (data/fares.json rules.pay: 60p flag fall plus 80p a mile, a quarter more after 22:00 and on
-  Sunday); drawn from routines (DESIGN §5)". In BLUEPRINT-02 2.7.1, replace "Fares are few, £2.50 to £3.50 each,
-  at least 7 in week one" with "Fares are few, priced by the board's tariff in fares.json, at least 7 in week one".
-  S04's story card's £2.80 would then be redrafted by the story lane or read as the fare in the scene's own words.
-- Alternative: his ruling R11 (24 Nov) of £2.50 to £3.50 binds and the tariff line in fares.json becomes a
-  historical note; his yes is needed because the band was his pick.
+**Question for the advisor (recommended option first).** The prompt's order of authority (STAGE-1-PROMPT heading 3,
+"Order of authority") puts his rulings in RULINGS.md above the blueprint chapters and data files, and RULINGS.md's
+line of 24 Nov carries both "few fares (£2.50-3.50, ≥7 in week one" and "372: the late-1991 tariff outside London,
+about 60p plus 80p a mile"). So the band £2.50 to £3.50 binds. The question is how data/fares.json carries it,
+since its rules.pay as written yields 87p on the 548 m Hook crossing.
+- Recommended: the band £2.50 to £3.50 binds, as his ruling of 24 Nov says; BLUEPRINT-03 3.4.1's Standard and
+  BLUEPRINT-02 2.7.1 keep it as written, and data/fares.json's rules.pay is changed to carry the band so every
+  ride prices inside it (the advisor names the exact pay rule for fares.json; the tariff line 60p plus 80p a mile
+  is kept only if the advisor's rule keeps the prices inside the band).
+- Alternative (needs his yes): the tariff line in data/fares.json binds and the band £2.50 to £3.50 is replaced by
+  the band the tariff gives on the Hook's routes, recorded in fares.json; his yes is needed because the band was
+  his pick in his ruling of 24 Nov.
 
-### 2. C8 proves "S02's fare", but S02 has no fare; the fare belongs to F1 (question for the advisor)
+### 2. C8 proves "S02's fare", but S02 has no fare; no stage-1 step names a fare story (question for the advisor)
 
 **Problem.** The block's Proves line names S02's fare, but the story card S02 is the ask on the rank, a talk scene
-with no fare driven or taken; a fare is driven in F1 (Real ones), where the card still quotes the old 80p price
-that 3.4.1 and R11 replaced.
+with no fare driven or taken. The stage's 15 stories are S01 to S09 and N01 to N06 (STAGE-1-PROMPT heading 1;
+BLUEPRINT-03 3.1.7's span), and the deed card F1 (Real ones) shows a fare, but F1 appears in no step's Builds or
+Proves in the prompt (grep over STAGE-1-PROMPT's step blocks finds no F1 in any Builds or Proves line), so F1's
+place in the build is unverified.
 
 **Evidence.** SPINE-CARDS.md S02 "The ask and the want": "Shape card: opening an ask; turn a want said aloud;
 ending a choice; action talk; place the rank in the rain; company Ron, Darren" and "The aim it sets or serves:
@@ -172,16 +178,17 @@ road, twenty-one forty. Two minutes. Real ones." (driven by Terry, not Frank), a
 (SPINE-CARDS.md lines 47 to 59): "He takes car two off Ron, reaches Julie's step in under two minutes on an open
 channel ... The first line in the day book is a fare he drove: 9.16, the rows to the landing, 80p." The 80p
 contradicts 3.4.1 ("pays 2.50 to 3.50 pounds (his ruling of 24 Nov, R11, replacing the old 80p plus distance)").
-COVERAGE-1.csv row S02: proved_by S02, oracle folder test/oracles/C9/.
+SPINE-CARDS.md line 15 says F1 plays inside S01 ("Four play inside another card (F1 in S01 ...)"), and
+COVERAGE-1.csv row S02 has proved_by S02, oracle folder test/oracles/C9/.
 
-**Question for the advisor (recommended option first).** Which story proves C8's fare, and what happens to the
-80p in F1?
-- Recommended: F1's fare is the proof for C8's Finish ("the fare taken by landmark, driven, paid and booked"),
-  and C9 keeps S02 whole. In STAGE-1-PROMPT C8, replace "Proves: S02's fare." with "Proves: F1's fare."; the
-  story lane updates F1's card "80p" to the tariff price before C8's oracle is written, and S02's "carbon of the
-  night's fares" is checked only as an item in the envelope (C11's coat and drawer).
-- Alternative: S08 (Alison's fare to the warehouse row) is the landmark fare if the advisor wants a later card,
-  which ties C8's proof to S08's step instead of stage 1's opening.
+**Question for the advisor (recommended option first).** Which of the stage-1 stories (S01 to S09, N01 to N06)
+proves C8's fare, and what happens to the 80p line in the fare card? F1 (Real ones) is flagged unverified: it is
+the only stage-1 card that shows a fare taken, but no step's Builds or Proves names F1, so the lane makes no
+claim that F1 is built at C8 or that C8's Proves line should name it.
+- Recommended: the advisor names the stage-1 story that drives, pays and books the fare, and STAGE-1-PROMPT C8's
+  "Proves: S02's fare." is replaced by that story's fare; the lane proposes no story name until he picks one.
+- Alternative: C8's Proves line drops the story and C8 proves only the fare mechanics (by landmark, driven, paid
+  and booked) until the story lane and the advisor tie a stage-1 story to it.
 
 ---
 
@@ -250,11 +257,12 @@ volume, Fable or Opus. Builds S02 4.7 6.1.5 INV-29. Reads 7.13 CLK-06 5.4.1. Pro
 twice; the watch and every clock agree with the game clock; dusk falls at its data hour; no greeting names the
 wrong time of day." Routes H P S R. All Builds ids resolve at C9.
 
-### 1. C9 proves S02 whole before the parts S02 needs are built at C10 and C11
+### 1. C9 proves S02 whole before the parts S02 needs are built at C10 and C11 (question for the advisor)
 
 **Problem.** S02 whole cannot pass at C9: the ask's three answers are coat/carry (C11's parts and verbs) and the
 envelope and its carbon (C11's things with owners, L2/G13, and C10's L7 story law), and 2.9.1's ask schedule is
-built at C10.
+built at C10. Moving the proof of a story is a plan decision, so this is a question for the advisor; the lane
+proposes no replacement Finish text for STAGE-1-PROMPT.
 
 **Evidence.** SPINE-CARDS.md S02: "Carry it (in the coat or the suit), tell Ron no and end the arrangement (he
 asks if that is what Frank wants, and only a plain yes ends it), or open it: a carbon of the night's fares."
@@ -263,22 +271,11 @@ C10; 2.9.1 C10; S02 built_in_step C9. The block C10 Finish already carries the a
 each leave a state the world keeps; a decision is asked twice") and C11 Finish "S04 whole on each answer twice;
 the coat, the drawer and the two things each in one place with an owner, moved only by a seen act".
 
-**Mend, in STAGE-1-PROMPT C9 Proves and Finish,** replace:
-
-> Proves: S02 whole.
-> Finish: S02 whole twice; the watch and every clock agree with the game clock; dusk falls at its data hour; no
-> greeting names the wrong time of day.
-
-with:
-
-> Proves: S02's time and light (the ask at twenty to ten in the dark on day one).
-> Finish: the watch and every clock agree with the game clock; dusk falls at its data hour; S02 opens at its
-> night hour in the dark and plays as far as the ask (the coat, the carry and the answer are C10's and C11's);
-> no greeting names the wrong time of day.
-
-**Why.** Heading 4's targeted regression runs the story or lab just before and every story sharing an edited part
-id; S02's whole needs its coat and carry parts, which are built two steps later, so the whole check belongs at
-C11's Finish ("S04 whole ..."), not at C9.
+**Question for the advisor (recommended option first).** Where is S02 whole proved?
+- Recommended: S02 whole moves to C11 by name, alongside S04 whole in C11's Proves and Finish; C9's Proves and
+  Finish name only the watch, the clocks, dusk and the greeting lines, with no whole-story claim.
+- Alternative: C9 keeps S02 whole and the coat and carry parts (C10's L7 and 2.9.1, C11's G13, verb:coat and
+  verb:carry) move earlier, before C9.
 
 ### 2. Blueprint 4.7 says the dark part is about 28 minutes of the 48-minute day; the data row says 29.3
 
@@ -313,32 +310,34 @@ data/jobs/envelope_landing.json. Proves S04's ask. Finish: "Ron's ask reaches Fr
 and away each leave a state the world keeps; a decision is asked twice; the wait key passes time and stops at
 any card's window." Routes all. All Builds ids resolve at C10; data/jobs/envelope_landing.json exists.
 
-### 1. 2.9.1 says its data is still to be made, but the ask data is already in envelope_landing.json
+### 1. 2.9.1 says its data is still to be made, but the ask data is already in envelope_landing.json (question for the advisor)
 
 **Problem.** C10 builds 2.9.1, whose Data line says the data sweep needs a scenes file "still to be made from the
 story on paper; exact values pending it"; no data/scenes folder exists on this tree, while the ask's schedule
 and window are already rows in data/jobs/envelope_landing.json. A builder reading 2.9.1 has no home named for the
-nights-one-three-five-seven schedule an oracle must read.
+nights-one-three-five-seven schedule an oracle must read. Whether the scenes file (data file 18) is still owed
+or may be dropped is a design decision for the advisor.
 
 **Evidence.** BLUEPRINT-02-town.md 2.9.1: "Data (run 5): the data sweep (class B) needs the scenes file (data
 file 18), still to be made from the story on paper; exact values pending it." data/ (and
 production/lane/blueprint/data/) has no scenes folder (jobs/, lines/, people/, side-stories/ only);
 data/jobs/envelope_landing.json has "when": "night one after 22:00, Ron at the office door; then nights 1, 3, 5
-and 7 of Act I", "window": ["22:00", "01:00"] and the step "searched" with "the ask goes on as a state".
+and 7 of Act I", "window": ["22:00", "01:00"] and the step "searched" with "the ask goes on as a state". S02
+"the ask and the want" holds Ron's ask on the rank in its aim: "Carry it (in the coat or the suit), tell Ron no
+and end the arrangement ..., or open it: a carbon of the night's fares." S03 is the envelope at the landing, a
+different card.
 
-**Mend, in BLUEPRINT-02-town.md 2.9.1 Data line,** replace:
-
-> Data (run 5): the data sweep (class B) needs the scenes file (data file 18), still to be made from the story on
-> paper; exact values pending it.
-
-with:
-
-> Data: the ask row is data/jobs/envelope_landing.json (when: "night one after 22:00 ... then nights 1, 3, 5 and
-> 7 of Act I"; window 22:00 to 01:00; the searched step keeps the ask as a state); the scene wording is the story
-> cards on paper (S02, S03), read in production/lane/story/paper/.
-
-**Why.** Heading 2's rule is one home per fact and data by its records; the schedule already has its home in
-envelope_landing.json, so the oracle must read it there instead of waiting for a file no step makes.
+**Question for the advisor (recommended option first).** Is the scenes file (data file 18) still owed, or does
+the ask read from the data job and S02's card on paper?
+- Recommended: the ask schedule's home is data/jobs/envelope_landing.json, and its scene wording is S02's card
+  on paper (production/lane/story/paper/SPINE-CARDS.md, "The ask and the want"); the scenes file (data file 18)
+  is not needed for 2.9.1. If approved, in BLUEPRINT-02-town.md 2.9.1 Data line replace "Data (run 5): the data
+  sweep (class B) needs the scenes file (data file 18), still to be made from the story on paper; exact values
+  pending it." with "Data: the ask row is data/jobs/envelope_landing.json (when: \"night one after 22:00 ... then
+  nights 1, 3, 5 and 7 of Act I\"; window 22:00 to 01:00; the searched step keeps the ask as a state); the scene
+  wording is S02's card on paper (production/lane/story/paper/SPINE-CARDS.md)."
+- Alternative: the scenes file (data file 18) stays owed, and the story lane makes it from the story on paper
+  before C10's oracle is written.
 
 ### 2. C10 builds all of 3.1.7, whose standard is the whole card-pool lint, while the pool's cards are still owed (question for the advisor)
 
@@ -357,11 +356,11 @@ states, the twice-asked decision and the wait key.
 
 **Question for the advisor (recommended option first).** What does C10's 3.1.7 check at stage 1?
 - Recommended: the stage-1 slice of 3.1.7 only: the card format, the director's order and rules 3 to 5 and 14,
-  checked over the stage-1 cards (S01 to S04 and F1) and the envelope job; the whole-pool Routes/Second fallback
+  checked over the cards built so far in the stage and the envelope job; the whole-pool Routes/Second fallback
   lint waits for the story lane's fields, as 3.1.7's own follow-up says. Add to the C10 block after "3.1.7":
-  "(stage 1 rules 3 to 5 and 14 over the stage-1 cards only; the whole card-pool lint waits on the story lane's
-  Routes and Second fallback fields)". In BLUEPRINT-03 3.1.7's Standard, after "every card names Routes and a
-  Second fallback", add "for the cards built so far in the stage (stage 1: S01 to S04 and F1)".
+  "(stage 1 rules 3 to 5 and 14 over the cards built so far in the stage only; the whole card-pool lint waits on
+  the story lane's Routes and Second fallback fields)". In BLUEPRINT-03 3.1.7's Standard, after "every card names
+  Routes and a Second fallback", add "for the cards built so far in the stage".
 - Alternative: C10 drops 3.1.7 from Builds and the card pool is first checked at D1 (the guards over every story).
 
 ---
@@ -375,48 +374,27 @@ the drawer and the two things each in one place with an owner, moved only by a s
 things with owners (G13); save bump. All Builds ids resolve at C11; FOUNDATION B.1 "Objects with owners and facts
 (G13)" exists; 2.9.1 is built at C10 and read here.
 
-### 1. C11's Routes "all" includes N (night), which S04's story window cannot hold
-
-**Problem.** C11 proves S04 whole and lists Routes "all", which includes N (night); S04's card places it on
-Tuesday morning at a quarter past eight, with its fallback at noon and by five, so the harness cannot pick N
-without stepping outside the story's window.
-
-**Evidence.** STAGE-1-PROMPT heading 4: "Routes: H another hour in the story's window; N night; P pad for keys; S
-Save and Continue mid-way; R a reload before the consequence; all means every one of them; none means two seeds.
-The harness picks one, never outside the window." SPINE-CARDS.md S04: "Act and week: Act I; game week 1, Tuesday,
-a quarter past eight (scene 04)." and "Fallback: she asks from the stairs at noon; by five she finishes the line
-herself (the blank kind)." C11's Finish: "S04 whole on each answer twice".
-
-**Mend, in STAGE-1-PROMPT C11 Routes,** replace:
-
-> Routes: all.
-
-with:
-
-> Routes: H P S R.
-
-**Why.** The night route cannot be applied inside S04's Tuesday-morning window; the other four routes (another
-hour, pad, Save and Continue, reload before the consequence) all sit inside it and carry S04's answers and the
-save bump.
-
-### 2. C11 Reads "data/tools/", which is the data build scripts, not a data record home (question for the advisor)
+### 1. C11 Reads "data/tools/", which is the data build scripts, not a data record home (question for the advisor)
 
 **Problem.** C11's Reads names "data/tools/", but on this tree data/tools/ holds the Python data-building scripts
 (build_map.py, check_map.py, make_schemas.py, render_map.py, render_paper_map.py, validate_data.py) and no game
 data record; a builder reading it finds no tools-as-things data, and the blueprint's own data folder
-production/lane/blueprint/data/tools/ is the same set of scripts.
+production/lane/blueprint/data/tools/ is the same set of scripts. COVERAGE-1.csv row data/tools/ also calls it a
+data file built at A3: "the generators and checkers: check_map 187 checks, validate_data 338 checks; Complete".
 
 **Evidence.** ls data/tools: build_map.py, check_map.py, make_schemas.py, render_map.py, render_paper_map.py,
-validate_data.py (and production/lane/blueprint/data/tools/ the same). The C11 parts that need things (coat,
-envelope, drawer, tin) name FOUNDATION B.1's owner records and data/tune.json FIT-G8 prices (BLUEPRINT-02 FIT-G8:
-"a crowbar £6; a torch £4; ... a second-hand coat £15"), which are data rows, not scripts.
+validate_data.py (and production/lane/blueprint/data/tools/ the same). C11's G18 and 1.6.10 were read in full
+for this check (BLUEPRINT-12 G18 "Fire as one spreading, witnessed, investigated deed"; BLUEPRINT-01 1.6.10
+"Frank's wardrobe"): neither names data/tools/. G18 names data/tune.json (fire.ignition) and map.json fields, and
+1.6.10's Data line sends its figures to the economy job (ECONOMY-DESIGN-2026-11-26.md); the tool kinds C11's
+parts touch (crowbar, torch) are rows in FOUNDATION B.1's kinds table with prices cited to PRICES-WAGES and
+FIT-G8 ("a crowbar £6; a torch £4; ... a second-hand coat £15"), not scripts.
 
 **Question for the advisor (recommended option first).** What did "data/tools/" in C11's Reads mean?
-- Recommended: drop it; if tools as purchasable things are meant (FIT-G8's crowbar, torch), their records live in
-  data/tune.json or data/places.json (shop stock) and C11 Reads already reaches FIT-G8 through the places and
-  tune data; add "data/lines/ (FOUNDATION B.1 owner rows)" only if the drawer and coat records need the lines
-  home. In STAGE-1-PROMPT C11 Reads, replace "FOUNDATION B.1; 2.9.1 3.5.7; data/tools/." with "FOUNDATION B.1;
-  2.9.1 3.5.7; data/tune.json, data/places.json."
+- Recommended: drop it; the tool kinds are FOUNDATION B.1 rows and FIT-G8 prices in data/tune.json, and G18 reads
+  data/tune.json and data/map.json fields; C11 Reads already reaches FIT-G8 through the places and tune data. In
+  STAGE-1-PROMPT C11 Reads, replace "FOUNDATION B.1; 2.9.1 3.5.7; data/tools/." with "FOUNDATION B.1; 2.9.1
+  3.5.7; data/tune.json, data/places.json, data/map.json."
 - Alternative: the advisor names the missing tools data file to be made (a tools row in FOUNDATION B.1), and C11
   or the data sweep builds it before C11's oracle.
 
@@ -485,7 +463,7 @@ STAGE-1-PROMPT heading 5 C12 Proves: "no story".
   in the tree (routines against job windows); the card-pool checks come with the cards' data home". In R15's
   text, after "a data check catches every beat and routine clash before a week is built", add "over the rows in
   data/ (routines, jobs and their windows); cards are checked when they are rows".
-- Alternative: the story lane exports the stage-1 cards (S01 to S04, F1) to a data file before C12, and C12's
+- Alternative: the story lane exports the cards built so far in the stage to a data file before C12, and C12's
   check reads it; that adds a data export to C12's Reads and the advisor names its shape.
 
 ---
@@ -518,28 +496,11 @@ walks half a cycle behind and the gaps become 2 and 4."
 - Alternative: keep 6 m and accept Mickey's door's gap at 122 s (the beat line becomes "at least every 125 s"
   for that door), which changes FIT-G5's wording and is the advisor's call.
 
-### 2. FIT-G5 still says the beat holds "under either clock"
-
-**Problem.** FIT-G5's How it works says the cycle is about 7 real minutes "under either clock"; his ruling of 24
-November fixed the clock at 120 real seconds a game hour, and the tuning table marks 60 and 45 as old; "either
-clock" lets an oracle read a stale clock.
-
-**Evidence.** BLUEPRINT-02-town.md FIT-G5: "the whole cycle about 7 real minutes under either clock." RULINGS 24
-Nov (STAGE-1-PROMPT heading 2): "The clock (24 Nov): 120 real seconds a game hour; a figure of 60 or 45 seconds a
-game hour is stale." data/tune.json clock.real_seconds_per_game_hour: 120 with old values 45 and note "blueprint
-text said 60. 120 binds." data/police.json beat_constable notes G4 (1.1 walk, 5.2 run) is newer than the
-prototype and is PENDING on footage.
-
-**Mend, in BLUEPRINT-02-town.md FIT-G5 How it works,** replace:
-
-> the whole cycle about 7 real minutes under either clock
-
-with:
-
-> the whole cycle about 7 real minutes under the 120 s hour (data/tune.json clock.real_seconds_per_game_hour)
-
-**Why.** Heading 2's known stale lines read 60 or 45 seconds a game hour as 120; the part should name the ruled
-clock so the check and the data row agree.
+NOTE (not a problem; dropped after check 1): FIT-G5 says the beat cycle is "about 7 real minutes under either
+clock". STAGE-1-PROMPT heading 3 says a stale clock figure of 60 or 45 seconds a game hour reads 120 with no
+decision line, so "either clock" does not block the oracle; the 7-minute cycle is consistent with the 120 s hour
+in data (a night of 960 real seconds is "about 2.3 beat cycles of 7 real minutes", data/police.json open_points).
+No problem kept.
 
 ---
 
@@ -551,13 +512,14 @@ Builds 1.5.1 1.5.2 1.5.4 RT2-22 FIT-F03 DP5-C01 DP5-C02 DP5-C03 D22 verb:flee ve
 the street graph at his own pace and searches where he last saw Frank; control back within 2 real minutes."
 Routes: all. All Builds ids resolve at C14; data/police.json holds chase and search_rules.
 
-### 1. "Control back within 2 real minutes" is not a measure any part or data row holds
+### 1. "Control back within 2 real minutes" names no part; the only under-2-minute row is custody
 
-**Problem.** C14's Finish asks for "control back within 2 real minutes", but no part says control is taken away
-in a chase or search (there is no cutscene or timer; chase and search run live) and the two numbers it could rest
-on are different: no chase may pass 4 real minutes (DP5-C01, 240 s), and the search after a lost chase lasts 30
-to 120 real s, after which the constable waits on that road for the night. An oracle written as written cannot
-measure "control back".
+**Problem.** C14's Finish asks for "control back within 2 real minutes" after "Frank runs and is caught", but no
+part says control is taken away in a chase or search (1.5.1, 1.5.4 and DP5-C01: there is no timer; the chase and
+search run live). The only data row with an under-2-real-minute figure is custody: data/police.json custody says
+the hours pass as skipped time, "under 2 real minutes of play", with play_real_s_at_most 120. The search after a
+lost chase is a different measure, 30 to 120 real s (search_rules.after_a_lost_chase, DP5-C03), and RT2-22 says a
+caught man with nothing found is not arrested, so "control back" cannot be read as the search ending.
 
 **Evidence.** BLUEPRINT-01-hands.md 1.5.1: "There is no timer. It is lost once the constable has not seen Frank
 for 7 s, or the gap is over 70 m while he is out of sight ... After losing him the constable searches the
@@ -565,8 +527,10 @@ last-seen streets for 30 to 120 real s; seen inside it, the same chase resumes."
 caught, lost, wrecked or at the edge, and none passes 4 real minutes. No bot's chase may pass 240 s." data/
 police.json search_rules.after_a_lost_chase: duration_real_s {"min": 30, "max": 120, "draw": "one seeded draw per
 lost chase", "chosen_draw": true}, search_radius_m 80, then "waits on that road for the rest of the night (night:
-until 06:00; by day: 120 real s, then back on the route)". data/police.json custody: "the hours pass as skipped
-time, under 2 real minutes of play".
+until 06:00; by day: 120 real s, then back on the route)". data/police.json custody: unit "game hours in custody;
+the hours pass as skipped time, under 2 real minutes of play, so the 120 s hour is not played out",
+play_real_s_at_most 120. BLUEPRINT-01 RT2-22: "Found nothing and no cause beyond running: Frank's name is taken
+... and a word, no arrest."
 
 **Mend, in STAGE-1-PROMPT C14 Finish,** replace:
 
@@ -574,17 +538,21 @@ time, under 2 real minutes of play".
 
 with:
 
-> no chase passes 4 real minutes (DP5-C01) and the search after a lost chase lasts 30 to 120 real seconds
-> (data/police.json search_rules); a searched man with nothing found has control back in the same step.
+> time in custody passes as skipped time, under 2 real minutes of play (data/police.json custody;
+> play_real_s_at_most 120).
 
-**Why.** A check must name its part and its data row; the 2-minute figure only matches the search's 120 s upper
-bound and contradicts the 4-minute chase bound, so the Finish should quote the two rules that exist.
+**Why.** The only under-2-real-minute figure in the parts or data is custody's own row (data/police.json custody:
+"the hours pass as skipped time, under 2 real minutes of play"); the Finish should quote that row and not an
+unmeasured phrase. The search after a lost chase keeps its own 30 to 120 real s band (data/police.json
+search_rules, DP5-C03) and the 4-minute chase ceiling stays DP5-C01's check.
 
-### 2. 1.5.2's Standard says "none yet", while its own How it works and Test give the catch-up speeds and the band
+### 2. 1.5.2's Standard says "none yet", while its own How it works and Test give speeds, rules and the band (question for the advisor)
 
 **Problem.** C14 builds 1.5.2, whose Standard reads "none yet: catch-up speeds and give-up rules to be measured",
-yet its How it works states the speeds, closing time and give-up rule, and its Test names the DP5-C02 band
-(median 30 to 90 s); an oracle cannot tell whether the speeds and band are a bar or still to be measured.
+yet its How it works states the speeds (5.2 against 5.5 m/s), the hand-on-the-collar catch and the give-up rule
+(7 s or 70 m), and its Test names the DP5-C02 band (median 30 to 90 s); Status is pending and data/police.json's
+open_points says G4's constable run speed 5.2 m/s is PENDING on footage (prototype 4.2). An oracle cannot tell
+whether these figures are the bar now or are still to be measured.
 
 **Evidence.** BLUEPRINT-01-hands.md 1.5.2: "He runs at Frank's run speed less about 5% (5.2 against 5.5 m/s) by
 the routes of his own routine. From 10 m behind a runner on a straight Frank closes in about 33 s; a gap over
@@ -592,24 +560,28 @@ about 25 m is closed only by a better line. A hand on the collar from within 1 m
 lower rungs; breaking sight for 7 s or 70 m loses him and he goes home or to a friend. As with every chase there
 is no timer; a foot chase is a median of 30 to 90 s." Its Standard: "none yet: catch-up speeds and give-up rules
 to be measured Test: S: a runner can be caught by a direct line and lost by a slow one; no timer, foot chase
-median 30 to 90 s (DP5-C02); addendum rules ER-PURSUE-01 to 02". Status: pending.
+median 30 to 90 s (DP5-C02); addendum rules ER-PURSUE-01 to 02". Status: pending. data/police.json open_points:
+"G4's constable run speed 5.2 m/s is PENDING on footage (prototype 4.2)." DP5-C02's band is median 30 to 90 s
+for a foot chase and its Status is pending; DP5-C03's 30 to 120 s is the search after a lost chase.
 
-**Mend, in BLUEPRINT-01-hands.md 1.5.2 Standard,** replace:
-
-> none yet: catch-up speeds and give-up rules to be measured
-
-with:
-
-> A runner runs at 5.2 m/s against Frank's 5.5; a hand on the collar from within 1 m behind catches; sight broken
-> for 7 s or a gap over 70 m loses him (DP5-C02)
-
-**Why.** The numbers are already written in the part and match 1.5.1 and FIT-F03 (DP5-C02's band is the Test's
-check); a Standard of "none yet" would let a test pass with the fault still there.
+**Question for the advisor (recommended option first).** Are the 5.2 against 5.5 m/s speeds and the 7 s and 70 m
+rules the bar for C14's oracle now, or still to be measured?
+- Recommended: the written figures are provisional first values the C14 oracle checks now, beside DP5-C02's
+  median 30 to 90 s band; if approved, in BLUEPRINT-01-hands.md 1.5.2 Standard replace "none yet: catch-up speeds
+  and give-up rules to be measured" with "Provisional first values pending measurement: a runner at 5.2 m/s
+  against Frank's 5.5 m/s; caught by a hand on the collar from within 1 m behind; lost by 7 s unseen or a gap over
+  70 m; no timer; foot chase median 30 to 90 s (DP5-C02); addendum rules ER-PURSUE-01 to 02", keeping Status
+  pending.
+- Alternative: the speeds and give-up rules stay to be measured; the oracle checks only the Test's direct-line
+  catch and slow-line loss and DP5-C02's 30 to 90 s median, and 1.5.2's Standard stands as written with Status
+  pending.
 
 ---
 
-## What slice 2 should take first
+## What slice 2 took first
 
-The nine steps are covered as the brief's done line asks. If a second slice runs, the highest-value follow-up is
-to re-read the two parts not yet read in full (C10's L7 law text in FOUNDATION, C11's G18 and 1.6.10 tool rows)
-and the story data for S04's £2.80 under the C8 fare question.
+Claude's check 1 of the slice 1 hand-off was acted on: the stranded S02 whole proof and the unverified fare story
+became advisor questions, the authority order of the 24 Nov fare ruling was put right, the C11 Routes item was
+dropped, C10's Data line cites only S02's card with the scenes-file question left open, C11's data/tools/ item was
+checked by reading G18 and 1.6.10 in full, C14's "control back" was tied to custody's row and 1.5.2 became a
+question with the DP5-C02 band, and the counts were recounted.
