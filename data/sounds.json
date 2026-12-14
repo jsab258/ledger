@@ -10380,6 +10380,7 @@
    },
    "target_lufs_m_step": -27,
    "stop_rule": "steps stop when Tom stops (checklist A29.17)",
+   "mix_id_pattern": "step.{surface}.{gait}",
    "one_event_one_sound": true,
    "tests": "SND-05, SND-06 (A and E)"
   }

@@ -498,6 +498,8 @@ async function boot() {
     },
     saveText: hook.saveText,
     loadWeek,
+    bank: (seconds) => BANK.spend(seconds), // the game's own accumulator, for the door's frames call (8.11.2)
+    bankReset: () => BANK.reset(),
     tickLog: TICKLOG,
     frameLog: FRAMELOG,
     frames: () => frames,

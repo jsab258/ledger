@@ -189,7 +189,7 @@ Light and grade.
 
 ### 5.4.2 Night lighting
 
-- How it works: Night is pools of lamp light with darkness between, lit windows, never one orange wash. The pool under a lamp is about ten times the night fill (the real range is 10 to 25); real side streets of the period were lit to class 3/3 or 3/2 of BS 5489-3:1989, 3.5 to 6.0 lux average with the dimmest point 1.0 to 2.5 lux (the brighter class 3/1 is 10.0 and 5.0). Frank and the ground 5 m round him must always be visible above a brightness floor kept in the one tuning table.
+- How it works: Night is pools of lamp light with darkness between, lit windows, never one orange wash. The pool under a lamp is about ten times the night fill (the real range is 10 to 25); real side streets of the period were lit to class 3/3 or 3/2 of BS 5489-3:1989, 3.5 to 6.0 lux average with the dimmest point 1.0 to 2.5 lux (the brighter class 3/1 is 10.0 and 5.0). Frank and the ground 5 m round him must always be visible above a brightness floor kept in the one tuning table. At the yard and the ferry landing, readable also means a fresh reviewer's yes on each picture beside the night photograph.
 - Standard: Ruling 1 Oct; ER-NIGHT-01 brightness floor Test: H: darkest-spot screenshots; the gate at night
 - Source: RULINGS 1 Oct; DESIGN §6 (his ruling or canon). Designed in: RULINGS 1 Oct, 7 Oct; DESIGN §6 ER-NIGHT-01; LIGHT-WEATHER-VALUES-2026-11-17; PARTS-TREE 5.4.2 Reality check (RESEARCH L2): the lux figures are the period's own BS 5489-3:1989 classes (kept in the 1992 reprint), Fotios and Robbins 2020 Table 1, table layout flattened, values aligned by order; the S1 class (15 and 5) is the 2003 code, not 1989. Lamp spacing is separate (4.1.1).
 - Status: ruled (his ruling or canon). Coverage row: 5.4.2.
