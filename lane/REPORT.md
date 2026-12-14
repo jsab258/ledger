@@ -40,9 +40,10 @@ Also: `python3 harness/data_validator.py --data data`: 0 failures in 290 files (
 ## git diff --stat origin/stage-1-build...HEAD
 ```
  data/tune.json                | 130 ++++++++++++++++++------------------------
- lane/REPORT.md                |  48 ++++++++++++++++
+ lane/HANDOFF.md               |  19 ++++++
+ lane/REPORT.md                |  49 +++++++++++++++++
  lane/TASKS.md                 |   9 +++
  src/game/law.js               | 124 +++++++++++++++++++++-------------------
  test/builder/j25_law_rows.mjs | 121 +++++++++++++++++++++++++++++++++++++++
- 5 files changed, 297 insertions(+), 135 deletions(-)
+ 6 files changed, 317 insertions(+), 135 deletions(-)
 ```
