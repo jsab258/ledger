@@ -275,19 +275,6 @@ function faceTex(kind) {
       x.fillStyle = 'rgba(40,40,40,0.5)';
       for (let l = 0; l < Math.floor(ph / 9) - 1; l++) x.fillRect(px + 5, py + 7 + l * 9, pw - 10 - ((l * 7) % 15), 2);
     }
-  } else if (kind === 'radio') {
-    x.fillStyle = '#2b2e2c';
-    x.fillRect(0, 0, 256, 128);
-    x.fillStyle = '#15171a';
-    for (let i = 0; i < 9; i++) x.fillRect(16, 18 + i * 10, 96, 5);
-    x.fillStyle = '#c9c4ac';
-    for (const [dx, dy] of [[150, 40], [200, 40], [150, 92], [200, 92]]) {
-      x.beginPath();
-      x.arc(dx, dy, 15, 0, 7);
-      x.fill();
-    }
-    x.fillStyle = '#7a2a24';
-    x.fillRect(228, 14, 14, 8);
   } else {
     x.fillStyle = '#d6d0bc';
     x.fillRect(0, 0, 256, 128);
@@ -357,6 +344,10 @@ export function buildMapTown(scene, offset, renderer) {
     trim: plain('#b9b2a0'),
     wood: plain('#5a4630'),
     tube: new THREE.MeshBasicMaterial({ color: '#f1f0dc' }),
+    // J26: the radio sets' small lit faces (unlit materials: a backlit meter scale and pilot lamps)
+    radioMeter: new THREE.MeshBasicMaterial({ color: '#cdb476' }),
+    radioLampRed: new THREE.MeshBasicMaterial({ color: '#a8322a' }),
+    radioLampWarm: new THREE.MeshBasicMaterial({ color: '#c99a44' }),
   };
 
   // ---------- the lie of the land (INV-23: the road plan and its levels) ----------
@@ -734,11 +725,160 @@ export function buildMapTown(scene, offset, renderer) {
   // ---------- a room the story goes into (4.3.1; INV-24), from data/rooms.json ----------
   const LOOKS = {
     counter: [1.05, 'boards'], bench: [0.45, '#6a2f27'], desk: [0.75, 'boards'], table: [0.72, 'boards'], cabinet: [1.32, '#6f7673'], cupboard: [0.9, 'boards'], furniture: [0.6, '#b3ab97'], chair: [0.46, '#3a3a36'],
-    safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], radio: [0.24, 'radio'], lamp: [0.45, '#3f4a44'],
+    safe: [0.6, '#2b2f2e'], bed: [0.4, '#6f6a55'], shelf: [0.05, '#5a4630'], book: [0.05, '#7a2a24'], telephone: [0.12, '#d6d0bc'], ashtray: [0.04, '#9aa3a6'], spike: [0.2, '#b9b2a0'], lamp: [0.45, '#3f4a44'],
     tin: [0.12, '#4a5a48'], shed: [2.0, '#4a3b28'], bin: [0.75, '#7f8684'], stand: [1.7, '#3b2a1c'], mat: [0.02, '#5a4a36'],
   };
   const TOPS = new Set(['counter', 'desk', 'table', 'shelf', 'cabinet', 'furniture']);
   const FLATS = new Set(['noticeboard', 'board', 'photograph']);
+  // J26: radio sets are models, never a single near-cube with a face texture on every side. Parts are built in a local
+  // frame (x right as seen from the front, y up from its surface, z out of the front panel) and turned to face the
+  // room's front. The office's is a 1990 taxi firm's base station: a wide grey metal cabinet on a low riser, black
+  // front with a slatted speaker grille, channel dial, three knobs, two toggle switches, a backlit meter and pilot
+  // lamps, and a desk microphone on a short coiled lead. radio_off is the same set's switch box; the other radio
+  // objects are domestic wireless sets with a cloth grille, lit tuning scale and two knobs.
+  function radioSet(g, o, room, n, Lv, rect) {
+    const under = (room.objects || []).find((q) => q !== o && TOPS.has(q.kind) && LOOKS[q.kind] && Math.abs(o.x - q.x) <= rect(q)[0] / 2 + 0.01 && Math.abs(o.y - q.y) <= rect(q)[1] / 2 + 0.01 && rect(q)[0] * rect(q)[1] > rect(o)[0] * rect(o)[1]);
+    const z0 = Lv + (under ? (under.kind === 'shelf' ? 1.35 : LOOKS[under.kind][0]) : 0);
+    const yaw = Math.atan2(n[0], -n[1]);
+    const emit = (list, material, name) => {
+      const geos = list.filter(Boolean);
+      if (!geos.length) return null;
+      for (const geo of geos) geo.rotateY(yaw).translate(o.x, z0, -o.y);
+      return put(g, geos, material, name);
+    };
+    const bx = (w, h, d, x, y, z, bev = 0) => {
+      const geo = bev && beveled(w, h, d) ? bevelBoxG(w, h, d, BEVEL_M) : new THREE.BoxGeometry(w, h, d);
+      return geo.translate(x, y, z);
+    };
+    const upCyl = (r0, r1, h, x, y, z, seg = 12) => new THREE.CylinderGeometry(r0, r1, h, seg).translate(x, y, z);
+    const frontCyl = (r, d, x, y, z, seg = 16) => new THREE.CylinderGeometry(r, r, d, seg).rotateX(Math.PI / 2).translate(x, y, z);
+    const metal = paint('#69706e', 'paint_iron');
+    const charcoal = plain('#1b1f21');
+    const black = plain('#15181a');
+    const steel = plain('#8f948f');
+    const knobDark = plain('#25292b');
+    const OFF = /^radio_off$|switch/i.test(o.id + ' ' + (o.note || ''));
+    if (OFF) {
+      // the same set's switch box: matching grey metal case, black panel, a bat-handle toggle, red pilot lamp, two buttons
+      emit([bx(0.19, 0.014, 0.16, 0, 0.007, 0)], plain('#1a1c1e'), 'radio switch plinth');
+      emit([bx(0.17, 0.07, 0.14, 0, 0.049, 0, BEVEL_M)], metal, 'radio switch cabinet');
+      emit([bx(0.15, 0.052, 0.01, 0, 0.050, 0.072)], charcoal, 'radio switch panel');
+      emit([bx(0.154, 0.004, 0.004, 0, 0.078, 0.078), bx(0.154, 0.004, 0.004, 0, 0.022, 0.078), bx(0.004, 0.06, 0.004, -0.077, 0.050, 0.078), bx(0.004, 0.06, 0.004, 0.077, 0.050, 0.078)], steel, 'radio switch trim');
+      emit([frontCyl(0.019, 0.008, -0.038, 0.052, 0.078, 18), frontCyl(0.011, 0.012, -0.038, 0.052, 0.082, 16)], knobDark, 'radio switch toggle plate');
+      const lever = new THREE.CylinderGeometry(0.004, 0.0055, 0.038, 10).translate(0, 0.017, 0).rotateX(0.95).translate(-0.038, 0.050, 0.082);
+      const tip = new THREE.BoxGeometry(0.013, 0.013, 0.013).translate(-0.038, 0.064, 0.115);
+      emit([lever, tip], plain('#b2b6b0'), 'radio switch lever');
+      emit([frontCyl(0.0085, 0.005, 0.045, 0.060, 0.078, 14)], M.radioLampRed, 'radio switch lamp');
+      emit([bx(0.018, 0.012, 0.008, 0.012, 0.036, 0.078), bx(0.018, 0.012, 0.008, 0.040, 0.036, 0.078), bx(0.038, 0.012, 0.005, 0.032, 0.064, 0.077)], knobDark, 'radio switch buttons');
+      return;
+    }
+    if (/radio set/i.test(o.note || '') || (room.id === 'mickeys_office' && o.id === 'radio')) {
+      // 1990 taxi base station, 0.40 m wide, 0.18 m tall, 0.26 m deep, on a low dark riser
+      emit([bx(0.43, 0.018, 0.30, 0, 0.009, 0.0)], plain('#1a1c1e'), 'radio base riser');
+      emit([bx(0.40, 0.178, 0.26, 0, 0.107, 0.0, BEVEL_M)], metal, 'radio base cabinet');
+      emit([bx(0.374, 0.14, 0.012, 0, 0.108, 0.132)], charcoal, 'radio base panel');
+      emit([bx(0.38, 0.004, 0.004, 0, 0.178, 0.139), bx(0.38, 0.004, 0.004, 0, 0.038, 0.139), bx(0.004, 0.144, 0.004, -0.188, 0.108, 0.139), bx(0.004, 0.144, 0.004, 0.188, 0.108, 0.139)], steel, 'radio base trim');
+      // speaker grille: dark recess, six horizontal slats, a frame
+      const gx = -0.102, gy = 0.108, gw = 0.155, gh = 0.11;
+      emit([bx(gw, gh, 0.004, gx, gy, 0.139)], plain('#101214'), 'radio base grille cloth');
+      const slats = [];
+      for (let i = 0; i < 6; i++) slats.push(bx(gw - 0.014, 0.0055, 0.007, gx, gy - gh / 2 + 0.012 + i * ((gh - 0.024) / 5), 0.143));
+      slats.push(bx(gw, 0.006, 0.008, gx, gy + gh / 2 - 0.003, 0.143), bx(gw, 0.006, 0.008, gx, gy - gh / 2 + 0.003, 0.143), bx(0.006, gh, 0.008, gx - gw / 2 + 0.003, gy, 0.143), bx(0.006, gh, 0.008, gx + gw / 2 - 0.003, gy, 0.143));
+      emit(slats, steel, 'radio base speaker grille');
+      // backlit signal meter (lit strip) with its dark scale ticks and needle
+      const mx = 0.064, my = 0.148, mw = 0.084, mh = 0.030;
+      emit([bx(mw + 0.012, mh + 0.012, 0.006, mx, my, 0.140)], plain('#33383a'), 'radio base meter frame');
+      emit([bx(mw, mh, 0.003, mx, my, 0.1435)], M.radioMeter, 'radio base meter');
+      const ticks = [];
+      for (let i = 0; i <= 6; i++) ticks.push(bx(0.0018, i % 3 === 0 ? 0.008 : 0.005, 0.002, mx - mw / 2 + 0.008 + i * ((mw - 0.016) / 6), my + mh / 2 - 0.007, 0.1455));
+      ticks.push(bx(0.0022, mh - 0.009, 0.002, 0, 0, 0).rotateZ(-0.45).translate(mx + 0.004, my, 0.1465));
+      emit(ticks, plain('#1b1d1e'), 'radio base meter scale');
+      // channel dial with a scale arc and a pointer line
+      const dx = 0.145, dy = 0.118;
+      emit([frontCyl(0.030, 0.010, dx, dy, 0.141, 20)], plain('#2c3032'), 'radio base dial ring');
+      emit([frontCyl(0.021, 0.018, dx, dy, 0.146, 18)], black, 'radio base dial knob');
+      const dialMarks = [];
+      for (let i = 0; i < 7; i++) dialMarks.push(bx(0.0025, 0.006, 0.003, 0, 0.036, 0).rotateZ(-1.05 + i * 0.35).translate(dx, dy, 0.1395));
+      emit(dialMarks, steel, 'radio base dial scale');
+      emit([bx(0.004, 0.019, 0.004, 0, 0.008, 0).rotateZ(0.55).translate(dx, dy, 0.156)], plain('#d0d2c8'), 'radio base dial pointer');
+      // three knobs and two toggle switches below
+      const knobBodies = [], knobMarks = [];
+      const kAngles = [-0.5, 0.25, 1.05];
+      [0.032, 0.064, 0.096].forEach((kx, i) => {
+        knobBodies.push(frontCyl(0.0115, 0.018, kx, 0.098, 0.147, 16));
+        knobMarks.push(bx(0.0025, 0.012, 0.003, 0, 0.005, 0).rotateZ(kAngles[i]).translate(kx, 0.098, 0.157));
+      });
+      emit(knobBodies, knobDark, 'radio base knobs');
+      emit(knobMarks, plain('#a9ada6'), 'radio base knob marks');
+      const sw = [];
+      for (const sx of [0.034, 0.060]) {
+        sw.push(frontCyl(0.010, 0.006, sx, 0.060, 0.141, 12));
+        sw.push(bx(0.007, 0.016, 0.012, 0, 0.004, 0).rotateX(0.5).translate(sx, 0.060, 0.147));
+      }
+      emit(sw, knobDark, 'radio base switches');
+      // small badge and two pilot lamps
+      emit([bx(0.048, 0.012, 0.004, 0.102, 0.060, 0.140)], plain('#9a9e99'), 'radio base badge');
+      emit([frontCyl(0.0055, 0.004, 0.144, 0.060, 0.1395, 10)], M.radioLampRed, 'radio base lamp red');
+      emit([frontCyl(0.0055, 0.004, 0.162, 0.060, 0.1395, 10)], M.radioLampWarm, 'radio base lamp amber');
+      // side vents on the north side of the cabinet
+      const vents = [];
+      for (let i = 0; i < 4; i++) vents.push(bx(0.003, 0.005, 0.07, -0.201, 0.150 - i * 0.011, 0.01));
+      emit(vents, plain('#2a2d2f'), 'radio base vents');
+      // desk microphone beside the set's right front corner: low base with a red press button, metal stem, capsule
+      // head with its slatted grille face
+      const micX = 0.232, micZ = 0.192;
+      emit([bx(0.082, 0.022, 0.064, micX, 0.011, micZ)], plain('#1d2022'), 'radio base microphone base');
+      emit([bx(0.058, 0.003, 0.042, micX, 0.0235, micZ)], plain('#3a3f41'), 'radio base microphone plate');
+      emit([bx(0.014, 0.006, 0.011, micX - 0.022, 0.025, micZ + 0.014)], M.radioLampRed, 'radio base microphone button');
+      emit([upCyl(0.0065, 0.0075, 0.064, micX, 0.055, micZ - 0.010, 12)], plain('#7c8282'), 'radio base microphone stem');
+      emit([upCyl(0.011, 0.011, 0.007, micX, 0.080, micZ - 0.010, 14)], plain('#b8bcb6'), 'radio base microphone collar');
+      emit([bevelBoxG(0.060, 0.070, 0.034, 0.007).translate(micX, 0.115, micZ - 0.010)], plain('#262a2c'), 'radio base microphone head');
+      emit([bx(0.046, 0.050, 0.004, micX, 0.116, micZ + 0.009)], plain('#4a5052'), 'radio base microphone grille face');
+      const mg = [];
+      for (let i = 0; i < 5; i++) mg.push(bx(0.042, 0.0035, 0.003, micX, 0.098 + i * 0.0095, micZ + 0.0115));
+      emit(mg, steel, 'radio base microphone grille bars');
+      // short coiled lead from a plug on the panel's lower left, looping across the desk to the microphone base
+      emit([bx(0.016, 0.018, 0.014, -0.155, 0.030, 0.136)], black, 'radio base plug');
+      const pts = [new THREE.Vector3(-0.155, 0.033, 0.133), new THREE.Vector3(-0.153, 0.022, 0.141)];
+      const ax = -0.145, az = 0.172, bx0 = 0.188, bz0 = 0.187, turns = 11, N = 176;
+      const pdx = bx0 - ax, pdz = bz0 - az, plen = Math.hypot(pdx, pdz);
+      for (let i = 0; i <= N; i++) {
+        const t = i / N, ph = t * turns * Math.PI * 2;
+        const px = ax + pdx * t, pz = az + pdz * t + 0.012 * Math.sin(Math.PI * t);
+        const side = 0.009 * Math.sin(ph);
+        pts.push(new THREE.Vector3(px + (-pdz / plen) * side, 0.014 + 0.0115 * Math.cos(ph), pz + (pdx / plen) * side));
+      }
+      pts.push(new THREE.Vector3(0.194, 0.020, 0.191), new THREE.Vector3(0.200, 0.014, 0.192));
+      const lead = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5), 220, 0.0026, 5, false);
+      emit([lead], plain('#131517'), 'radio base coiled lead');
+      return;
+    }
+    // domestic wireless set: wooden cabinet, slatted cloth speaker grille, lit tuning scale, two knobs
+    const W = Math.max(rect(o)[0], rect(o)[1]) || 0.5, D = Math.min(rect(o)[0], rect(o)[1]) || 0.25;
+    const cw = W * 0.94, cd = Math.min(D * 0.88, 0.22), ch = 0.20, fz = cd / 2;
+    emit([bx(cw * 0.82, 0.012, cd * 0.86, 0, 0.006, 0)], plain('#1a1c1e'), 'radio wireless feet');
+    emit([bx(cw, ch, cd, 0, 0.012 + ch / 2, 0, BEVEL_M)], paint('#4d3726', 'paint'), 'radio wireless cabinet');
+    const grx = -cw * 0.16, grw = cw * 0.56, gry = 0.115, grh = 0.13;
+    emit([bx(grw, grh, 0.004, grx, gry, fz + 0.001)], plain('#6d583d'), 'radio wireless grille cloth');
+    const ws = [];
+    for (let i = 0; i < 5; i++) ws.push(bx(grw - 0.012, 0.005, 0.006, grx, gry - grh / 2 + 0.016 + i * ((grh - 0.032) / 4), fz + 0.004));
+    ws.push(bx(grw, 0.005, 0.007, grx, gry + grh / 2 - 0.0025, fz + 0.004), bx(grw, 0.005, 0.007, grx, gry - grh / 2 + 0.0025, fz + 0.004), bx(0.005, grh, 0.007, grx - grw / 2 + 0.0025, gry, fz + 0.004), bx(0.005, grh, 0.007, grx + grw / 2 - 0.0025, gry, fz + 0.004));
+    emit(ws, plain('#2b2218'), 'radio wireless speaker grille');
+    const tx = cw * 0.26, ty = 0.150, tw = cw * 0.30, th = 0.048;
+    emit([bx(tw + 0.012, th + 0.012, 0.006, tx, ty, fz + 0.002)], plain('#2b2218'), 'radio wireless dial frame');
+    emit([bx(tw, th, 0.003, tx, ty, fz + 0.005)], M.radioMeter, 'radio wireless tuning scale');
+    const wt = [];
+    for (let i = 0; i <= 8; i++) wt.push(bx(0.0018, i % 4 === 0 ? 0.014 : 0.008, 0.002, tx - tw / 2 + 0.008 + i * ((tw - 0.016) / 8), ty + 0.014, fz + 0.007));
+    wt.push(bx(0.003, th - 0.012, 0.002, tx + tw * 0.08, ty, fz + 0.008));
+    emit(wt, plain('#2b2218'), 'radio wireless dial marks');
+    const wkn = [], wkm = [];
+    [tx - 0.045, tx + 0.045].forEach((kx, i) => {
+      wkn.push(frontCyl(0.017, 0.02, kx, 0.075, fz + 0.008, 16));
+      wkm.push(bx(0.003, 0.016, 0.003, 0, 0.007, 0).rotateZ(i ? 0.6 : -0.4).translate(kx, 0.075, fz + 0.019));
+    });
+    emit(wkn, knobDark, 'radio wireless knobs');
+    emit(wkm, plain('#b8b4a0'), 'radio wireless knob marks');
+  }
   function furnish(g, room, Lv) {
     const by = new Map();
     const fdoor = mapDoor.get(room.frame_door);
@@ -760,6 +900,10 @@ export function buildMapTown(scene, offset, renderer) {
         put(g, [tbox(sx, sy, 1.9, o.x, o.y, Lv, 1.2, true)], M.planks, 'shed');
         col('#2a2c2b').push(bbox(sx + 0.24, sy + 0.24, 0.07, o.x, o.y, Lv + 1.9));
         col('#3b3327').push(box(Math.min(0.8, sx - 0.3), 0.03, 1.7, o.x, o.y - sy / 2 - 0.01, Lv));
+        continue;
+      }
+      if (o.kind === 'radio') {
+        radioSet(g, o, room, bearing(fdoor ? fdoor.facing : 0), Lv, rect);
         continue;
       }
       const look = LOOKS[o.kind];
