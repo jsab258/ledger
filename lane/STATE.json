@@ -1,0 +1,17 @@
+{
+ "id": "J30-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-2030",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". One CSV row needs a one-line fix (finding 2); after that the build can take the work in, with the advisor adding the C34 sweep sentence and syncing the root data files.",
+  "escalated": true
+ }
+}
