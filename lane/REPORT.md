@@ -68,19 +68,19 @@ The figure black_level 24 is kept in B9's Finish.
 ## git diff --stat origin/stage-1-build...HEAD
 
 ```
- data/schemas.json                                  |  4 ++
- data/verbs.json                                    |  8 ++-
- lane/CRITIQUE.md                                   | 22 +++++++
+ data/schemas.json                                  |  4 +
+ data/verbs.json                                    |  8 +-
+ lane/CRITIQUE.md                                   | 22 ++++++
  lane/HANDOFF.md                                    |  6 ++
- lane/REPORT.md                                     | 72 ++++++++++++++++++++++
- lane/STATE.json                                    | 26 ++++++++
- lane/TASKS.md                                      |  7 +++
- production/lane/blueprint/BLUEPRINT-01-hands.md    | 16 ++---
- .../lane/blueprint/BLUEPRINT-06-interface.md       | 23 +++----
+ lane/REPORT.md                                     | 86 ++++++++++++++++++++++
+ lane/STATE.json                                    | 26 +++++++
+ lane/TASKS.md                                      |  7 ++
+ production/lane/blueprint/BLUEPRINT-01-hands.md    | 16 ++--
+ .../lane/blueprint/BLUEPRINT-06-interface.md       | 23 +++---
  production/lane/blueprint/combat/COMBAT-SYSTEM.md  | 10 +--
  .../blueprint/combat/COVER-PENETRATION-2026-12.md  |  2 +-
  production/lane/build-plan/BUILD-METHOD.md         |  4 +-
- production/lane/build-plan/COVERAGE-1.csv          | 16 ++---
- production/lane/build-plan/STAGE-1-PROMPT.md       | 40 ++++++------
- 14 files changed, 198 insertions(+), 58 deletions(-)
+ production/lane/build-plan/COVERAGE-1.csv          | 16 ++--
+ production/lane/build-plan/STAGE-1-PROMPT.md       | 40 +++++-----
+ 14 files changed, 212 insertions(+), 58 deletions(-)
 ```
