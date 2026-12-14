@@ -5,7 +5,7 @@
  "slice": 2,
  "run": "hb-20261214-2127-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-14T22:33+01:00",
+ "written": "2026-12-14T22:35+01:00",
  "status": "oracle flagged",
  "what_changed": [
   "The far end of the quay road is now a road on a bridge with water beside it. Before, ground paving lay over the Old Basin's mouth and over the bridge, and showed as one pale slab.",
@@ -18,6 +18,7 @@
   "The far band's other grey line, structure, moved from 0.105 to 0.112 and 0.113 of 0.1156. It is still 0.003 short.",
   "The runs the last slice owed were made on its build: C5's oracles and A1's frame test pass there. A1's tick budget failed once with the builder's own probe running beside it, and passes alone on the new build.",
   "A new builder's probe names what a pixel of a stand really is. It found the paving over the bridge.",
+  "On the new build C5's six machine oracles pass at both seeds, and A1's tick budget and frame test pass alone.",
   "Three decision lines, B-156 to B-158."
  ],
  "files_touched": [
@@ -223,9 +224,9 @@
   "B-157",
   "B-158"
  ],
- "minutes": 66.0,
+ "minutes": 68.0,
  "faults": [],
- "next_action": "Attempt 2, slice 3 of 4, resumes on stage-1-wip/C5b at this slice's last commit. First read the verifier's ruling on B-158 if there is one: C5b-O5's grey spread line (0.1664 and 0.1660 of 0.1767) is flagged, since its bar comes from a frame one stop brighter than the data's pin. Not flagged and still red: the grey structure line (0.1124 and 0.1130 of 0.1156), 0.003 short; earn it in the picture (the Old Basin's quay walls and a boat in the basin, the bridge's lamp columns and parapet piers, a ground floor window or door on a gable end, chimney smoke). Then run C5b O1 to O6, C5's O1 to O5 and O7 and A1 O2, O10 on the last build, A1 alone. Then the cars for their judge, lettering, render and the brick tile.",
+ "next_action": "Attempt 2, slice 3 of 4, resumes on stage-1-wip/C5b at this slice's last commit. First read the verifier's ruling on B-158 if there is one: C5b-O5's grey spread line (0.1664 and 0.1660 of 0.1767) is flagged, since its bar comes from a frame one stop brighter than the data's pin. Not flagged and still red: the grey structure line (0.1124 and 0.1130 of 0.1156), 0.003 short; earn it in the picture (the Old Basin's quay walls and a boat in the basin, the bridge's lamp columns and parapet piers, a ground floor window or door on a gable end, chimney smoke). On build d3d696cca307 C5's O1 to O5 and O7 and A1 O2, O10 pass. After any change run C5b O1 to O6, C5's O1 to O5 and O7 and A1 O2, O10 on the last build, A1 alone. Then the cars for their judge, lettering, render and the brick tile.",
  "working_note": {
   "built": [
    "Attempt 2 slice 2. Oracle runs were on build d3d696cca307 (commit c6c26dd98); the wrap-up commit changes two src texts in data only (build faf10e3b6e16, not rerun). Build: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node build.mjs --out DIST. Times alone: stands tool 1 min (grey only 30 s), C5b's set 6, A1 O2, O10 7, C5's O1 to O5 and O7 16 to 22.",
@@ -242,7 +243,7 @@
    "Data habits: data/tune.json is guarded, never stage it. look.json and street-dress.json are json.dumps(indent=1, ensure_ascii=False) plus a newline. A street-dress item allows only kind, x, y, z, turn, n, seed, size, tones, text, far. A committed DECISIONS line cannot be changed. A data src string is in the bundle: changing one changes the build id."
   ],
   "next": [
-   "First: a verifier's ruling on B-158 (build/HANDOFF.json, or the head of test/oracles/C5b/o5-far-street-not-haze.mjs). Then read B-156 and B-157.",
+   "First: a verifier's ruling on B-158 (build/HANDOFF.json, or the head of test/oracles/C5b/o5-far-street-not-haze.mjs). Then read B-156 and B-157. On build d3d696cca307 C5's O1 to O5 and O7, A1 O2 and O10 and C5b O1, O4, O6 all pass; nothing is owed on it but the judges' halves.",
    "C5b-O5 grey structure wants 0.003 more; aim 0.002 past the bar (the rain's place rides the machine's clock). Honest places in the band: the Old Basin's quay walls and a boat lying in the basin beyond the bridge; the bridge's lamp columns and parapet piers; a ground floor window or a side door and a downpipe on a gable end; chimney smoke (F01 has it).",
    "If the verifier keeps the grey spread line as written: the band needs about a tenth more deep shade than the map's street holds. The builder found no honest way (B-158). Say so again, never re-tone (B-137).",
    "The basin's loose ends (B-156): quay walls on the Old Basin's three land sides (maptown.js walls only level quay edges), so the land does not end in a bare edge; the span's first 5 m is still land (the cell 245 to 255 m).",
@@ -297,7 +298,7 @@
    },
    {
     "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3,O4,O5,O7 on build d3d696cca307, both seeds, alone",
-    "result": "placeholder"
+    "result": "all six pass at both seeds, exit 0 at 22:34, in 21 minutes (O1's worst lift 0.0008; O3's residual 4.49% and 4.96% of 6%). O4, O5 and O7 finished after the hand-off's first writing; this entry was corrected then."
    },
    {
     "test": "node test/builder/c5b_stands.mjs DIST OUT 1990 grey 270 on scratch builds, one change at a time",
