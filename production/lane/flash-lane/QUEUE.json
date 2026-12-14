@@ -11,9 +11,10 @@
  "deepseek": {
   "credit": 21.0,
   "credit_at": "2026-12-11T13:58:00+01:00",
-  "warn_left": 6.0,
-  "stop_left": 3.0,
-  "source": "his words, 11 Dec 13:58: 'I have $21 credit remaining. let me know if we get close and I need to top up'"
+  "warn_left": 3,
+  "stop_left": 1,
+  "source": "his words, 11 Dec 13:58: 'I have $21 credit remaining. let me know if we get close and I need to top up'",
+  "why": "his answer 14 Dec 08:13: warn at US$3 left; the lane stops at US$1 so no round dies mid-slice when the credit runs out"
  },
  "workers": 4,
  "browser_workers": 3,
