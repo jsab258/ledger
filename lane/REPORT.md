@@ -48,11 +48,11 @@ Driver steps 8324 each seed, Sheila at the counter in mickeys_office, Frank with
 
 ```
  lane/CRITIQUE.md               |  16 ++++
- lane/HANDOFF.md                |  22 +++++
- lane/REPORT.md                 |  58 +++++++++++
+ lane/HANDOFF.md                |  20 +++++
+ lane/REPORT.md                 |  58 +++++++++++++
  lane/STATE.json                |  26 ++++++
  lane/TASKS.md                  |  10 +++
- src/game/mapstand.js           |  13 ++--
+ src/game/mapstand.js           |  11 +--
  test/builder/j24_save_room.mjs | 181 +++++++++++++++++++++++++++++++++++++
- 7 files changed, 320 insertions(+), 6 deletions(-)
+ 7 files changed, 317 insertions(+), 5 deletions(-)
 ```
