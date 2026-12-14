@@ -499,11 +499,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 4,
+   "slices_left": 0,
+   "builder_minutes": 189,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -582,7 +582,12 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 7,
-   "builder": "fable"
+   "builder": "fable",
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "fable",
+    "why": "his pick A of 14 Dec 17:23: C7 straight to Fable, as C5b, so the look is done by the morning (the Flash test is measured on B1 to B4)"
+   }
   },
   {
    "id": "B1",
@@ -672,10 +677,10 @@
   {
    "id": "B6",
    "title": "Sight and sound",
-   "share": 1.7,
+   "share": 2.1,
    "planned_hours": [
-    0.9,
-    1.4
+    1.2,
+    1.8
    ],
    "mark": "first, Fable",
    "status": "todo",
@@ -689,10 +694,10 @@
   {
    "id": "B7",
    "title": "The stealth yard",
-   "share": 1.3,
+   "share": 0.9,
    "planned_hours": [
-    0.7,
-    1.1
+    0.5,
+    0.8
    ],
    "mark": "first, Fable",
    "status": "todo",
@@ -2601,6 +2606,140 @@
    },
    "session_ms": "not reported",
    "note": "C5b opened: the advisor's O1 to O7 checked against the block; O1 to O6 red on build 8830b4f22def (stage-1-build 684823cd8), both seeds, each on the missing capability; O1's least spell change amended 0.02 to 0.09 on a planted record-only setWeather (audit line in build/DECISIONS.md, values in test/oracles/C5b/README.md); a planted-good O3 and O4 owed to the first verification. Status red, attempt 1 on Fable as planned. Same session as hb-20261214-1442-review (its second role); session_tokens are the whole session's."
+  },
+  {
+   "run": "hb-20261214-1518-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T15:18:00+01:00",
+   "end": "2026-12-14T16:06:00+01:00",
+   "minutes": 48,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 3.0 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (6.9), the higher of it and 7.0))",
+   "checkpoint": "1d48b4832",
+   "slice": 1,
+   "status": "paused",
+   "builder_tokens": 465133,
+   "builder_ms": 2634237,
+   "builder_tokens_split": {
+    "fresh_input": 253,
+    "cache_read": 39897773,
+    "cache_write": 463102,
+    "output": 193215
+   },
+   "session_tokens": {
+    "fresh_input": 55,
+    "cache_read": 2023160,
+    "cache_write": 64475,
+    "output": 10810
+   },
+   "note": "slice 1 paused (44 builder minutes, returned 16:04): LEDGER.setWeather with a bright spell held in the weather record and saved; the spell drawn with the real sun, view-fitted shadows and F01's bright sky (B-127, noise cloud, for the verifier); air from data in place of the fog wall; look kinds view and an empty car list, no car made; brick and flags from look.colour rows (B-128 zone row in look.json, tune.json guarded); a first wet ground; save fields with no version bump (B-129, for the verifier). Builder's own runs: C5b-O1, O3, O6 pass; O4 fails on paving share 0.0273 under 0.03 at the quay stand (hint box covers the pavement); O5 fails on structure and, in the spell, spread and haze; O2 judge owed; O7 not run whole (A1 O2 and O10 pass). Next: F01's generators to fill the far band. Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1605-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T16:05:00+01:00",
+   "end": "2026-12-14T16:57:00+01:00",
+   "minutes": 52,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 8.5 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.78 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "8e8b36344",
+   "slice": 2,
+   "status": "paused",
+   "builder_tokens": 482191,
+   "builder_ms": 2921698,
+   "builder_tokens_split": {
+    "fresh_input": 168,
+    "cache_read": 24285339,
+    "cache_write": 907571,
+    "output": 213934
+   },
+   "session_tokens": {
+    "fresh_input": 82,
+    "cache_read": 3320726,
+    "cache_write": 77911,
+    "output": 16306
+   },
+   "note": "second role of the session that ran hb-20261214-1518-build (step 6); session_tokens cover both roles. Slice 2 paused (49 builder minutes, returned 16:54): F01's builder and generators in the game (src/render/dressbuilder.js, dress.js) with data/street-dress.json and its schema; props in clusters, the landing's boards, clutter and ferry, boats, road markings, the quay road past the zone, a dock end and far bank (B-137, invented unnamed geography, for the advisor); camera far plane 2,000 m; the spell's rain bank and exposure row; wet road and water mirrors; B-136 to B-141. Builder's own runs on build 835a985487bb: C5b-O1, O3, O6 pass; O4 fails on paving 0.0285 under 0.03 (hint box over the pavement, B-140, for the verifier); O5 fails three of six lines (grey spread 0.166 of 0.1767, grey structure 0.105 of 0.1156, bright spread 0.162 of 0.2162; B-141); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass; A4, A4a, A5, A6 not rerun with the dressing (A4-O4 and A4a-O1 first). Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1700-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T17:00:00+01:00",
+   "end": "2026-12-14T17:48:00+01:00",
+   "minutes": 48,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 13.1 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 0.73 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "9717709e6",
+   "slice": 3,
+   "status": "oracle flagged",
+   "builder_tokens": 379382,
+   "builder_ms": 2741113,
+   "builder_tokens_split": {
+    "fresh_input": 159,
+    "cache_read": 19585846,
+    "cache_write": 377258,
+    "output": 151056
+   },
+   "session_tokens": {
+    "fresh_input": 59,
+    "cache_read": 2465779,
+    "cache_write": 74601,
+    "output": 10625
+   },
+   "note": "Slice 3 oracle flagged (46 builder minutes, returned 17:47). Built: cloud shade in a bright spell (look.spell_cloud_shade, B-142), rain on upright faces and wet slate (look.wet_upright, B-143), the far road's ripple fading with distance, figures casting and taking the sun's shadow in a spell (B-144). Flagged: C5b-O5 bright spread 0.149 of 0.2162 on both seeds, cloud shade tried and not enough, the data's afternoon sun (B-145); C5b-O4 paving 0.0285 of 0.03 under the hint box (B-146, as B-140). Builder's own runs on build f26a44c32211, both seeds: C5b O1, O3, O6 pass; O4 fails the paving line only; O5 fails three of six (grey spread 0.168 of 0.1767, grey structure 0.103 of 0.1156, bright spread); C5 O1 to O5 and O7 pass; A1 O2 and O10 pass. Not run: C5b-O2 (judge owed), C5-O6, O8. Guards clean before and after the push; hand-off valid."
+  },
+  {
+   "run": "hb-20261214-1754-verify",
+   "role": "verify",
+   "step": "C5b",
+   "start": "2026-12-14T17:54:00+01:00",
+   "end": "2026-12-14T17:57:00+01:00",
+   "minutes": 3,
+   "status": "building",
+   "session_tokens": {
+    "fresh_input": 51,
+    "cache_read": 1846092,
+    "cache_write": 82835,
+    "output": 10967
+   },
+   "session_ms": "not reported",
+   "note": "oracle flagged ruled: B-146 (C5b-O4 paving share floor 0.03 to 0.02, a sample floor with no source line, the game's hint box over the near pavement) and B-145 (C5b-O5's bright spread line dropped: it read the opening's fog-wall plant at 0.1937 above the builder's street at 0.1492, so it could not tell fault from mend; F01's figure from a morning sun the data does not give); both amended on stage-1-build with an audit line, frozen again; not rerun on a build here. Status building; slices_left 1 as it stands."
+  },
+  {
+   "run": "hb-20261214-1756-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T17:56:00+01:00",
+   "end": "2026-12-14T18:49:00+01:00",
+   "minutes": 53,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 18.7 + one slice 9.3 < 95; reading 8% at 2026-12-14T16:13+01:00 + 1.53 Fable builder hours x f 7.0 (no interval measured, the plan's estimate))",
+   "checkpoint": "84395ae55",
+   "slice": 4,
+   "status": "paused",
+   "builder_tokens": 378293,
+   "builder_ms": 2977837,
+   "builder_tokens_split": {
+    "fresh_input": 199,
+    "cache_read": 24524040,
+    "cache_write": 376304,
+    "output": 177619
+   },
+   "session_tokens": {
+    "fresh_input": 116,
+    "cache_read": 6434576,
+    "cache_write": 119430,
+    "output": 24649
+   },
+   "session_ms": "not reported",
+   "note": "second role of the session that ran hb-20261214-1754-verify (step 6); session_tokens cover both roles. Ready-made start matched; preflight OK (oracles not run there, no DIST). Slice 4, the attempt's last, paused (builder returned 18:48): A boards from the map's sign props, aerials, the quay road's lamp columns and props past the zone, look.mirror_horizon_share; B-147 to B-151. Builder's runs on build f9bd58ba5328, both seeds: C5b O1, O3, O4, O6 pass; O5 fails the grey day's two lines only (spread 0.1669 and 0.1667 of 0.1767, structure 0.1042 and 0.1047 of 0.1156); O2 judge owed; C5 O1 to O5 and O7 pass; A1 O2, O10 pass. A fault found, not mended (B-149, B-151): one build and seed can give two exposures about 1.056 apart after the harness moves its camera, so Mickey's front pink share reads about 0.148 or 0.100 of 0.15: two runs may not agree, for the verifier. One builder commit refused by the copy's hook (an edit to its own committed line B-149), restored and rewritten as B-151; nothing guarded committed. Guards clean (read-only and commit guard over merge-base to origin/stage-1-wip/C5b); hand-off valid. Slices left 0: next is the check."
   }
  ],
  "reviews": [
@@ -3029,11 +3168,17 @@
    "by": "advisor",
    "what": "C5b The street the Saltline way added after C5 and before C6 (todo, share 1.7, Fable, need 10): its block in STAGE-1-PROMPT.md, its row in BUILD-METHOD.md's table, seven COVERAGE-1.csv rows (LOOK-F01-GEN to LOOK-F01-CARS) and its oracles O1 to O7 in test/oracles/C5b/ for the verifier opening it; every share scaled by 100/101.7 and rounded to one decimal by largest remainder (the eleven 2.1 steps and C27, C28, C29, C33, C34 and D1 lost 0.1 each; rounding each share alone would have left C5b 0.0); shares_sum 100.0",
    "why": "his pick of 14 Dec 13:39 (A): Fable's one-shot Quay Street (F01, scored 7 and 8 against Saltline's 10 by two blind judges, where the build's C5 scored 2 to 3) becomes the look's target and source; a new street step before C6 puts the page's methods into the game, matched against its frames at the game's own stands, and fixes the five faults both judges named; C6 and C7 then follow in order"
+  },
+  {
+   "at": "2026-12-14T17:56:00+01:00",
+   "by": "hb-20261214-1754-verify",
+   "what": "test/oracles/C5b/o4-brick-and-paving-colour.mjs: paving's share floor 0.03 to 0.02 (brick keeps 0.03); o5-far-street-not-haze.mjs: the bright spell's spread line dropped (structure and the set-off from the sky kept in both weathers, the grey day's spread kept); README notes both",
+   "why": "the builder's flags B-146 (the game's hint box over the near pavement; the floor a sample size with no source line) and B-145 (the bright spread could not tell the fog wall, 0.1937, from the builder's street, 0.1492; F01's figure from a morning sun the data does not give)"
   }
  ],
  "in_hand": {
   "step": null,
-  "note": "C5b opened (tests red) at 15:02 by hb-20261214-1453-verify; nothing in hand"
+  "note": "C5b flags B-145 and B-146 ruled (oracles amended) at 17:56 by hb-20261214-1754-verify; nothing in hand"
  },
  "a1_carry": {
   "from": "hb-20261208-0244-verify in-hand entry",
@@ -3070,8 +3215,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T18:14+01:00",
-   "percent": 72
+   "at": "2026-12-14T16:13+01:00",
+   "percent": 8
   }
  },
  "flash": {

@@ -88,7 +88,7 @@ Answers: 8 questions. Class: build. Pass: candidate, technical.
 
 ## R15 One order when claims collide
 
-One order when claims collide: when more falls on a person or body at once than it can meet, one stated order decides (a life at risk, a fire or crime in sight, a story beat moving the person by a reason he holds, asks by what he stands to lose to each, then routine; a body by seriousness, then who asked first); what is not met waits, passes or lapses by its own clock, every party and watcher holds what went to whom, and a data check catches every beat and routine clash before a week is built. Law: 5. Changes stage(s): 1. Merged from: NR20; C05; NR30; NR28 (order).
+One order when claims collide: when more falls on a person or body at once than it can meet, one stated order decides (a life at risk, a fire or crime in sight, a story beat moving the person by a reason he holds, asks by what he stands to lose to each, then routine; a body by seriousness, then who asked first); what is not met waits, passes or lapses by its own clock, every party and watcher holds what went to whom, and a data check catches every beat and routine clash before a week is built over the rows in data/ (routines, jobs and their windows); cards are checked when they are rows. Law: 5. Changes stage(s): 1. Merged from: NR20; C05; NR30; NR28 (order).
 
 Answers: 4 questions. Class: build. Pass: candidate, technical.
 
