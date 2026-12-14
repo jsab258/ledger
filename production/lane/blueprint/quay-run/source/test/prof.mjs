@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+import { serve } from './serve.mjs';
+const { server, url } = await serve('dist');
+const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 320, height: 180 } });
+const errs = []; page.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 600))); page.on('console', (m) => { if (m.type() === 'error' && !/ERR_TUNNEL/.test(m.text())) errs.push(m.text().slice(0, 300)); });
+await page.goto(url); await page.waitForFunction(() => window.QR && window.QR.frames > 1, null, { timeout: 180000 });
+await page.evaluate(() => { document.getElementById('bench').hidden = false; document.getElementById('bn-prof').click(); });
+await page.waitForFunction(() => window.QR.profileResult, null, { timeout: 560000 });
+console.log(await page.evaluate(() => window.QR.profileResult));
+console.log('after: mode', await page.evaluate(() => [window.QR.mode, window.QR.S.wet, window.QR.S.tod, window.QR.perf.scale].join(' ')));
+console.log(errs.length ? errs.join('\n') : 'no errors');
+await browser.close(); server.close();

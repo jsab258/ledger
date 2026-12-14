@@ -9870,6 +9870,17 @@
    "status": "working"
   },
   {
+   "key": "sound.reach.banger",
+   "unit": "m",
+   "group": "sound",
+   "basis": "game",
+   "value": 180,
+   "status": "working",
+   "src": "advisor answer 14 Dec 2026 (J29): CS-45 middle-band day figure for a revolver (gun.sound.middle_day_m.revolver); banger's first value",
+   "note": "a banger carries about as far as CS-45's middle band; first value",
+   "chosen": false
+  },
+  {
    "key": "sound.reach.bin",
    "unit": "m",
    "group": "sound",

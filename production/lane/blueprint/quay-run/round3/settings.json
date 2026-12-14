@@ -1,0 +1,862 @@
+{
+ "format": "quay-run-settings-2",
+ "car": "browser-round3",
+ "name": "default",
+ "date": "2026-11-18T00:00:00.000Z",
+ "target_set": "game",
+ "gearbox": "automatic",
+ "driver_aids": "mild",
+ "note": "Settings of the browser car. They do not carry over to another physics engine: what carries over is the behaviour the scripted drives measure.",
+ "changed_from_defaults": {},
+ "values": {
+  "mass": 950,
+  "driverMass": 75,
+  "frontWeight": 62,
+  "cgHeight": 0.44,
+  "wheelbase": 2.44,
+  "trackF": 1.4,
+  "trackR": 1.38,
+  "inertiaYaw": 720,
+  "inertiaRoll": 360,
+  "inertiaPitch": 1300,
+  "cdA": 0.72,
+  "liftA": 0.12,
+  "springF": 15500,
+  "springR": 9000,
+  "arbF": 2000,
+  "arbR": 3250,
+  "bumpF": 1500,
+  "reboundF": 2900,
+  "bumpR": 1200,
+  "reboundR": 2300,
+  "bumpTravel": 0.085,
+  "droopTravel": 0.1,
+  "bumpStopRate": 120000,
+  "tyreRate": 195000,
+  "unsprungF": 34,
+  "unsprungR": 30,
+  "muLat": 0.98,
+  "muLong": 1.43,
+  "lockGrip": 1,
+  "peakSlipAngle": 8.25,
+  "peakSlipRatio": 0.11,
+  "wetGrip": 0.72,
+  "wetShapeC": 1.4,
+  "shapeC": 1.28,
+  "shapeE": -1.4,
+  "loadSens": 0.1,
+  "nominalLoad": 2600,
+  "relaxLat": 0.31,
+  "relaxLong": 0.13,
+  "rollRes": 0.013,
+  "tyreRadius": 0.283,
+  "tyreWidth": 0.165,
+  "wheelInertia": 0.95,
+  "heavyGrip": 0.56,
+  "cobbleGrip": 0.86,
+  "puddleLoss": 0.35,
+  "maxSteer": 38.5,
+  "steerSpeed": 7,
+  "steerReturn": 4.8,
+  "steerRateMax": 7,
+  "ackermann": 70,
+  "steerRatio": 19.5,
+  "engineScale": 1.37,
+  "tq1000": 69,
+  "tq1500": 78,
+  "tq2000": 84,
+  "tq2500": 89,
+  "tq3000": 91,
+  "tq3500": 92,
+  "tq4000": 91,
+  "tq4500": 87,
+  "tq5000": 82,
+  "tq5500": 77,
+  "tq6000": 70,
+  "tq6500": 59,
+  "idleRpm": 850,
+  "limiterRpm": 6500,
+  "redlineRpm": 6200,
+  "engineInertia": 0.14,
+  "engineBrake0": 9,
+  "engineBrake1": 6,
+  "throttleLag": 0.07,
+  "g1": 3.42,
+  "g2": 1.95,
+  "g3": 1.29,
+  "g4": 0.95,
+  "g5": 0.76,
+  "gR": 3.38,
+  "finalDrive": 3.94,
+  "autoShiftRpm": 6350,
+  "shiftTime": 0.26,
+  "driveEff": 0.9,
+  "clutchTorque": 260,
+  "brakeTorque": 3250,
+  "brakeBias": 78,
+  "brakeLag": 0,
+  "handbrakeGrip": 0.29,
+  "handbrakeDrag": 0.7,
+  "handbrakeLag": 0.04,
+  "handbrakeTorque": 2500,
+  "tcSlip": 1.4,
+  "tcCut": 0.62,
+  "absSlip": 0.35,
+  "absBand": 0.2,
+  "absAngle": 9,
+  "escGain": 1,
+  "escHold": 1.5,
+  "camDist": 5.8,
+  "camHeight": 1.8,
+  "camLag": 0.17,
+  "camFovRest": 62,
+  "camFovSpeed": 80.5,
+  "camFovMph": 90,
+  "camFovRate": 4,
+  "camSwing": 6.2,
+  "padDeadzone": 0.1,
+  "padCurve": 1.5,
+  "padTrigger": 0.05,
+  "keySteerIn": 6,
+  "keySteerOut": 12,
+  "keyThrottleIn": 6.5,
+  "keyThrottleOut": 11,
+  "keyBrakeIn": 5.5,
+  "keyBrakeOut": 13,
+  "keyBrakeMax": 0.84,
+  "keyThrottleEase": 0.5,
+  "steerReach": 1,
+  "steerOnset": 2.6,
+  "handLead": 6,
+  "slipWindow": 1.25,
+  "selfAlign": 0.9
+ },
+ "info": {
+  "mass": {
+   "group": "Chassis",
+   "label": "Mass (kerb)",
+   "unit": "kg",
+   "nearest_in_unreal": "UChaosWheeledVehicleMovementComponent.Mass (kg). Enter kerb mass plus driver."
+  },
+  "driverMass": {
+   "group": "Chassis",
+   "label": "Driver",
+   "unit": "kg",
+   "nearest_in_unreal": "Add to Mass."
+  },
+  "frontWeight": {
+   "group": "Chassis",
+   "label": "Centre of mass position (front weight share)",
+   "unit": "%",
+   "nearest_in_unreal": "CenterOfMassOverride.X in cm = (frontWeight/100 - 0.5) x wheelbase x 100, forward of mid-wheelbase."
+  },
+  "cgHeight": {
+   "group": "Chassis",
+   "label": "Centre of mass height",
+   "unit": "m",
+   "nearest_in_unreal": "bEnableCenterOfMassOverride = true; CenterOfMassOverride.Z in cm, measured up from the ground at ride height (subtract your mesh origin height)."
+  },
+  "wheelbase": {
+   "group": "Chassis",
+   "label": "Wheelbase",
+   "unit": "m",
+   "nearest_in_unreal": "Wheel bone positions in the skeletal mesh (cm)."
+  },
+  "trackF": {
+   "group": "Chassis",
+   "label": "Front track",
+   "unit": "m",
+   "nearest_in_unreal": "Wheel bone positions (cm)."
+  },
+  "trackR": {
+   "group": "Chassis",
+   "label": "Rear track",
+   "unit": "m",
+   "nearest_in_unreal": "Wheel bone positions (cm)."
+  },
+  "inertiaYaw": {
+   "group": "Chassis",
+   "label": "Yaw inertia",
+   "unit": "kg m2",
+   "nearest_in_unreal": "Chaos takes inertia from the physics asset. Compare, then correct with InertiaTensorScale.Z (up)."
+  },
+  "inertiaRoll": {
+   "group": "Chassis",
+   "label": "Roll inertia",
+   "unit": "kg m2",
+   "nearest_in_unreal": "InertiaTensorScale.X (forward axis)."
+  },
+  "inertiaPitch": {
+   "group": "Chassis",
+   "label": "Pitch inertia",
+   "unit": "kg m2",
+   "nearest_in_unreal": "InertiaTensorScale.Y (right axis)."
+  },
+  "cdA": {
+   "group": "Chassis",
+   "label": "Drag (drag area CdA)",
+   "unit": "m2",
+   "nearest_in_unreal": "DragCoefficient x (ChassisWidth x ChassisHeight). Example: 0.37 with 164 cm x 113 cm."
+  },
+  "liftA": {
+   "group": "Chassis",
+   "label": "Lift area ClA",
+   "unit": "m2",
+   "nearest_in_unreal": "No direct equivalent. Leave DownforceCoefficient at 0."
+  },
+  "springF": {
+   "group": "Roll and pitch",
+   "label": "Front spring (pitch and roll stiffness)",
+   "unit": "N/m",
+   "nearest_in_unreal": "UChaosVehicleWheel.SpringRate on the front wheel class. Epic documents N/m, but the stock value (250) only holds a car if read as N/cm: check static sag and ride frequency before converting."
+  },
+  "springR": {
+   "group": "Roll and pitch",
+   "label": "Rear spring (pitch and roll stiffness)",
+   "unit": "N/m",
+   "nearest_in_unreal": "SpringRate on the rear wheel class (same unit caveat)."
+  },
+  "arbF": {
+   "group": "Roll and pitch",
+   "label": "Front anti-roll bar (roll stiffness)",
+   "unit": "N/m",
+   "nearest_in_unreal": "RollbarScaling on the front wheels (0 to 1, no physical unit). Raise from 0.15 until M6 roll matches."
+  },
+  "arbR": {
+   "group": "Roll and pitch",
+   "label": "Rear anti-roll bar (roll stiffness)",
+   "unit": "N/m",
+   "nearest_in_unreal": "RollbarScaling on the rear wheels. More rear share = more lift-off rotation."
+  },
+  "bumpF": {
+   "group": "Roll and pitch",
+   "label": "Front damper, bump (damping)",
+   "unit": "N s/m",
+   "nearest_in_unreal": "Chaos has one SuspensionDampingRatio per wheel."
+  },
+  "reboundF": {
+   "group": "Roll and pitch",
+   "label": "Front damper, rebound (damping)",
+   "unit": "N s/m",
+   "nearest_in_unreal": "Folded into SuspensionDampingRatio (no separate rebound in Chaos)."
+  },
+  "bumpR": {
+   "group": "Roll and pitch",
+   "label": "Rear damper, bump (damping)",
+   "unit": "N s/m",
+   "nearest_in_unreal": "SuspensionDampingRatio, rear wheel class."
+  },
+  "reboundR": {
+   "group": "Roll and pitch",
+   "label": "Rear damper, rebound (damping)",
+   "unit": "N s/m",
+   "nearest_in_unreal": "Folded into SuspensionDampingRatio."
+  },
+  "bumpTravel": {
+   "group": "Roll and pitch",
+   "label": "Bump travel to stop",
+   "unit": "m",
+   "nearest_in_unreal": "SuspensionMaxRaise (cm)."
+  },
+  "droopTravel": {
+   "group": "Roll and pitch",
+   "label": "Droop travel",
+   "unit": "m",
+   "nearest_in_unreal": "SuspensionMaxDrop (cm)."
+  },
+  "bumpStopRate": {
+   "group": "Roll and pitch",
+   "label": "Bump stop rate",
+   "unit": "N/m",
+   "nearest_in_unreal": "No equivalent: Chaos clamps at SuspensionMaxRaise."
+  },
+  "tyreRate": {
+   "group": "Roll and pitch",
+   "label": "Tyre vertical rate",
+   "unit": "N/m",
+   "nearest_in_unreal": "No equivalent: Chaos wheels have no vertical tyre spring."
+  },
+  "unsprungF": {
+   "group": "Roll and pitch",
+   "label": "Front unsprung mass",
+   "unit": "kg",
+   "nearest_in_unreal": "UChaosVehicleWheel.WheelMass (affects wheel spin-up only in Chaos, not hop)."
+  },
+  "unsprungR": {
+   "group": "Roll and pitch",
+   "label": "Rear unsprung mass",
+   "unit": "kg",
+   "nearest_in_unreal": "WheelMass, rear."
+  },
+  "muLat": {
+   "group": "Tyres",
+   "label": "Grip (peak sideways, dry)",
+   "unit": "mu",
+   "nearest_in_unreal": "FrictionForceMultiplier together with the surface physical material friction. Tune until M8 matches."
+  },
+  "muLong": {
+   "group": "Tyres",
+   "label": "Traction limit (peak lengthways grip, dry)",
+   "unit": "mu",
+   "nearest_in_unreal": "FrictionForceMultiplier (Chaos has one multiplier for both directions). Sets wheelspin and braking."
+  },
+  "lockGrip": {
+   "group": "Tyres",
+   "label": "Locked wheel grips the same in every direction (1) or like a rolling tyre (0)",
+   "unit": "0-1",
+   "nearest_in_unreal": "No direct equivalent. A locked, sliding wheel uses the lengthways grip sideways too, so a slide with the wheels locked stops as quickly as straight-line braking. In Chaos: raise the friction of a wheel while it is locked, or accept a longer handbrake-turn stop (M9)."
+  },
+  "peakSlipAngle": {
+   "group": "Tyres",
+   "label": "Tyre stiffness (slip angle at peak grip)",
+   "unit": "deg",
+   "nearest_in_unreal": "A smaller angle is a stiffer tyre. LateralSlipGraph: put the peak at this angle; without a graph Chaos uses CorneringStiffness."
+  },
+  "peakSlipRatio": {
+   "group": "Tyres",
+   "label": "Slip ratio at peak grip",
+   "unit": "ratio",
+   "nearest_in_unreal": "SlipThreshold (longitudinal slip where the wheel counts as spinning)."
+  },
+  "wetGrip": {
+   "group": "Tyres",
+   "label": "Wet grip factor",
+   "unit": "x",
+   "nearest_in_unreal": "Friction of the wet road Physical Material relative to dry. The wet braking runs (D2) use this factor."
+  },
+  "wetShapeC": {
+   "group": "Tyres",
+   "label": "Curve shape C in the wet (grip lost once sliding)",
+   "unit": "",
+   "nearest_in_unreal": "Lower SideSlipModifier on wet materials: wet tyres lose more once sliding. Part of the wet setting."
+  },
+  "shapeC": {
+   "group": "Tyres",
+   "label": "Curve shape C (grip lost once sliding)",
+   "unit": "",
+   "nearest_in_unreal": "Shape of LateralSlipGraph after the peak; SideSlipModifier controls grip kept while skidding. Also sets how much a locked or handbraked wheel still grips."
+  },
+  "shapeE": {
+   "group": "Tyres",
+   "label": "Curve roundness E",
+   "unit": "",
+   "nearest_in_unreal": "Shape of LateralSlipGraph before the peak."
+  },
+  "loadSens": {
+   "group": "Tyres",
+   "label": "Load sensitivity",
+   "unit": "per load",
+   "nearest_in_unreal": "No direct equivalent. WheelLoadRatio (0 to 1) scales how much weight transfer changes grip."
+  },
+  "nominalLoad": {
+   "group": "Tyres",
+   "label": "Nominal tyre load",
+   "unit": "N",
+   "nearest_in_unreal": "Reference only."
+  },
+  "relaxLat": {
+   "group": "Tyres",
+   "label": "Relaxation length, sideways",
+   "unit": "m",
+   "nearest_in_unreal": "No equivalent: Chaos tyres respond instantly."
+  },
+  "relaxLong": {
+   "group": "Tyres",
+   "label": "Relaxation length, lengthways",
+   "unit": "m",
+   "nearest_in_unreal": "No equivalent."
+  },
+  "rollRes": {
+   "group": "Tyres",
+   "label": "Rolling resistance",
+   "unit": "coef",
+   "nearest_in_unreal": "No wheel property: add as a small constant drag, or raise DragCoefficient slightly."
+  },
+  "tyreRadius": {
+   "group": "Tyres",
+   "label": "Tyre radius",
+   "unit": "m",
+   "nearest_in_unreal": "UChaosVehicleWheel.WheelRadius (cm)."
+  },
+  "tyreWidth": {
+   "group": "Tyres",
+   "label": "Tyre width",
+   "unit": "m",
+   "nearest_in_unreal": "WheelWidth (cm)."
+  },
+  "wheelInertia": {
+   "group": "Tyres",
+   "label": "Wheel spin inertia",
+   "unit": "kg m2",
+   "nearest_in_unreal": "Derived in Chaos from WheelMass and WheelRadius (0.5 m r2): pick WheelMass to match."
+  },
+  "heavyGrip": {
+   "group": "Tyres",
+   "label": "Grip factor, heavy rain (town only)",
+   "unit": "x",
+   "nearest_in_unreal": "Friction of the soaked road Physical Material."
+  },
+  "cobbleGrip": {
+   "group": "Tyres",
+   "label": "Grip factor, cobbles (town only)",
+   "unit": "x",
+   "nearest_in_unreal": "Friction of the cobble Physical Material relative to tarmac."
+  },
+  "puddleLoss": {
+   "group": "Tyres",
+   "label": "Grip lost in standing water (town only)",
+   "unit": "x",
+   "nearest_in_unreal": "Puddle Physical Material: friction = wet friction x (1 - this), more at speed."
+  },
+  "maxSteer": {
+   "group": "Steering",
+   "label": "Steering lock (road-wheel angle at full lock)",
+   "unit": "deg",
+   "nearest_in_unreal": "UChaosVehicleWheel.MaxSteerAngle on the front wheels (degrees). Here it is the mean of the two front wheels; the telemetry files carry it as max_steer_deg."
+  },
+  "steerSpeed": {
+   "group": "Steering",
+   "label": "Steering speed (how fast the wheels follow the input)",
+   "unit": "1/s",
+   "nearest_in_unreal": "SteeringInputRate rise. Chaos moves the input at a fixed rate; this car follows with a first-order response, so match the measured M5 time, not this number."
+  },
+  "steerReturn": {
+   "group": "Steering",
+   "label": "Return speed (how fast they come back to centre)",
+   "unit": "1/s",
+   "nearest_in_unreal": "SteeringInputRate fall. Match the measured M5 self-centring time."
+  },
+  "steerRateMax": {
+   "group": "Steering",
+   "label": "Fastest steering movement",
+   "unit": "lock/s",
+   "nearest_in_unreal": "Upper limit on how fast the wheels can swing: share of full lock per second."
+  },
+  "ackermann": {
+   "group": "Steering",
+   "label": "Ackermann",
+   "unit": "%",
+   "nearest_in_unreal": "SteeringSetup.SteeringType = Ackermann."
+  },
+  "steerRatio": {
+   "group": "Steering",
+   "label": "Steering ratio (steering wheel in the cabin)",
+   "unit": ":1",
+   "nearest_in_unreal": "Not a Chaos property: used for the steering wheel animation only."
+  },
+  "engineScale": {
+   "group": "Engine",
+   "label": "Engine power (scale on the torque curve)",
+   "unit": "x",
+   "nearest_in_unreal": "Scale EngineSetup.MaxTorque by this."
+  },
+  "tq1000": {
+   "group": "Engine torque",
+   "label": "1000 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 1000 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq1500": {
+   "group": "Engine torque",
+   "label": "1500 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 1500 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq2000": {
+   "group": "Engine torque",
+   "label": "2000 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 2000 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq2500": {
+   "group": "Engine torque",
+   "label": "2500 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 2500 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq3000": {
+   "group": "Engine torque",
+   "label": "3000 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 3000 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq3500": {
+   "group": "Engine torque",
+   "label": "3500 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 3500 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq4000": {
+   "group": "Engine torque",
+   "label": "4000 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 4000 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq4500": {
+   "group": "Engine torque",
+   "label": "4500 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 4500 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq5000": {
+   "group": "Engine torque",
+   "label": "5000 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 5000 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq5500": {
+   "group": "Engine torque",
+   "label": "5500 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 5500 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq6000": {
+   "group": "Engine torque",
+   "label": "6000 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 6000 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "tq6500": {
+   "group": "Engine torque",
+   "label": "6500 rpm",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.TorqueCurve key at 6500 rpm, normalised: value / MaxTorque. EngineSetup.MaxTorque = the highest value in this table."
+  },
+  "idleRpm": {
+   "group": "Engine",
+   "label": "Idle speed",
+   "unit": "rpm",
+   "nearest_in_unreal": "EngineSetup.EngineIdleRPM."
+  },
+  "limiterRpm": {
+   "group": "Engine",
+   "label": "Rev limiter",
+   "unit": "rpm",
+   "nearest_in_unreal": "EngineSetup.MaxRPM."
+  },
+  "redlineRpm": {
+   "group": "Engine",
+   "label": "Red line (gauge)",
+   "unit": "rpm",
+   "nearest_in_unreal": "Gauge only."
+  },
+  "engineInertia": {
+   "group": "Engine",
+   "label": "Engine and flywheel inertia",
+   "unit": "kg m2",
+   "nearest_in_unreal": "EngineSetup.EngineRevUpMOI (how fast revs rise)."
+  },
+  "engineBrake0": {
+   "group": "Engine",
+   "label": "Engine braking at idle",
+   "unit": "Nm",
+   "nearest_in_unreal": "EngineSetup.EngineBrakeEffect (single value in Chaos; use the torque at about 3500 rpm)."
+  },
+  "engineBrake1": {
+   "group": "Engine",
+   "label": "Engine braking rise",
+   "unit": "Nm/1000rpm",
+   "nearest_in_unreal": "Folded into EngineBrakeEffect."
+  },
+  "throttleLag": {
+   "group": "Engine",
+   "label": "Throttle response lag",
+   "unit": "s",
+   "nearest_in_unreal": "ThrottleInputRate rise and fall rates on the movement component."
+  },
+  "g1": {
+   "group": "Gearbox",
+   "label": "1st",
+   "unit": ":1",
+   "nearest_in_unreal": "TransmissionSetup.ForwardGearRatios[0]."
+  },
+  "g2": {
+   "group": "Gearbox",
+   "label": "2nd",
+   "unit": ":1",
+   "nearest_in_unreal": "ForwardGearRatios[1]."
+  },
+  "g3": {
+   "group": "Gearbox",
+   "label": "3rd",
+   "unit": ":1",
+   "nearest_in_unreal": "ForwardGearRatios[2]."
+  },
+  "g4": {
+   "group": "Gearbox",
+   "label": "4th",
+   "unit": ":1",
+   "nearest_in_unreal": "ForwardGearRatios[3]."
+  },
+  "g5": {
+   "group": "Gearbox",
+   "label": "5th",
+   "unit": ":1",
+   "nearest_in_unreal": "ForwardGearRatios[4]."
+  },
+  "gR": {
+   "group": "Gearbox",
+   "label": "Reverse",
+   "unit": ":1",
+   "nearest_in_unreal": "TransmissionSetup.ReverseGearRatios[0]."
+  },
+  "finalDrive": {
+   "group": "Gearbox",
+   "label": "Final drive",
+   "unit": ":1",
+   "nearest_in_unreal": "TransmissionSetup.FinalRatio."
+  },
+  "autoShiftRpm": {
+   "group": "Gearbox",
+   "label": "Automatic: upshift at full throttle",
+   "unit": "rpm",
+   "nearest_in_unreal": "TransmissionSetup.ChangeUpRPM."
+  },
+  "shiftTime": {
+   "group": "Gearbox",
+   "label": "Shift time",
+   "unit": "s",
+   "nearest_in_unreal": "TransmissionSetup.GearChangeTime."
+  },
+  "driveEff": {
+   "group": "Gearbox",
+   "label": "Driveline efficiency",
+   "unit": "x",
+   "nearest_in_unreal": "TransmissionSetup.TransmissionEfficiency."
+  },
+  "clutchTorque": {
+   "group": "Gearbox",
+   "label": "Clutch torque capacity",
+   "unit": "Nm",
+   "nearest_in_unreal": "No equivalent: Chaos has no clutch model."
+  },
+  "brakeTorque": {
+   "group": "Brakes",
+   "label": "Brake strength (total torque, full pedal)",
+   "unit": "Nm",
+   "nearest_in_unreal": "UChaosVehicleWheel.MaxBrakeTorque per wheel: front = total x split / 2, rear = total x (1 - split) / 2. bABSEnabled = false."
+  },
+  "brakeBias": {
+   "group": "Brakes",
+   "label": "Front to rear split (share to the front)",
+   "unit": "%",
+   "nearest_in_unreal": "Split of MaxBrakeTorque between the front and rear wheel classes."
+  },
+  "brakeLag": {
+   "group": "Brakes",
+   "label": "Brake response lag",
+   "unit": "s",
+   "nearest_in_unreal": "BrakeInputRate rise and fall rates on the movement component."
+  },
+  "handbrakeGrip": {
+   "group": "Brakes",
+   "label": "Handbrake grip (sideways grip the rear tyres keep with the handbrake on)",
+   "unit": "x",
+   "nearest_in_unreal": "No direct equivalent: lower the rear wheels' SideSlipModifier or FrictionForceMultiplier while the handbrake is held. 1 is plain physics: a locked tyre grips the same in every direction."
+  },
+  "handbrakeDrag": {
+   "group": "Brakes",
+   "label": "Handbrake drag (lengthways grip the rear tyres keep with the handbrake on)",
+   "unit": "x",
+   "nearest_in_unreal": "No direct equivalent: scale the rear wheels' FrictionForceMultiplier by this while the handbrake is held (and SideSlipModifier by handbrake grip / this). 1 is plain physics. Lower, the locked rear wheels slow the car less and, because the outer wheel carries the load in a turn, hold the nose back less: the car comes round further."
+  },
+  "handbrakeLag": {
+   "group": "Brakes",
+   "label": "Handbrake response lag (lever and cable)",
+   "unit": "s",
+   "nearest_in_unreal": "HandbrakeInputRate rise and fall rates on the movement component."
+  },
+  "handbrakeTorque": {
+   "group": "Brakes",
+   "label": "Handbrake strength (torque holding the rear wheels)",
+   "unit": "Nm",
+   "nearest_in_unreal": "MaxHandBrakeTorque = this / 2 on each rear wheel, bAffectedByHandbrake = true on the rear only. Enough torque locks the rear wheels; what they still grip then is set by curve shape C."
+  },
+  "tcSlip": {
+   "group": "Driver aids",
+   "label": "Traction control starts at (multiple of the slip at peak grip)",
+   "unit": "x peak",
+   "nearest_in_unreal": "bTractionControlEnabled on the driven wheels; Chaos has no threshold to set, so match the wheelspin seen at launch (D1)."
+  },
+  "tcCut": {
+   "group": "Driver aids",
+   "label": "Traction control: most throttle it takes away",
+   "unit": "0-1",
+   "nearest_in_unreal": "No direct equivalent: the strength of the traction control."
+  },
+  "absSlip": {
+   "group": "Driver aids",
+   "label": "Anti-lock holds this slip (multiple of the slip at peak grip)",
+   "unit": "x peak",
+   "nearest_in_unreal": "bABSEnabled on all four wheels. Chaos holds the wheel near its slip threshold; match the dry braking distances (D2)."
+  },
+  "absBand": {
+   "group": "Driver aids",
+   "label": "Anti-lock: slip beyond that at which the brake is fully eased",
+   "unit": "x peak",
+   "nearest_in_unreal": "No direct equivalent: how gently the anti-lock eases the brake."
+  },
+  "absAngle": {
+   "group": "Driver aids",
+   "label": "Anti-lock stands back when the car slides wider than",
+   "unit": "deg",
+   "nearest_in_unreal": "No direct equivalent. Past this body slip angle the wheels may lock, which stops a sliding car soonest and lets a handbrake turn come round."
+  },
+  "escGain": {
+   "group": "Driver aids",
+   "label": "Stability nudge strength",
+   "unit": "x",
+   "nearest_in_unreal": "No equivalent in Chaos: build as a yaw-rate correction, or leave out and match D6 recovery by hand."
+  },
+  "escHold": {
+   "group": "Driver aids",
+   "label": "Stability nudge waits this long after the handbrake",
+   "unit": "s",
+   "nearest_in_unreal": "No equivalent: lets a handbrake turn finish before any correction."
+  },
+  "camDist": {
+   "group": "Camera",
+   "label": "Distance behind the car",
+   "unit": "m",
+   "nearest_in_unreal": "SpringArm TargetArmLength (cm), measured back from the centre of mass along the ground."
+  },
+  "camHeight": {
+   "group": "Camera",
+   "label": "Height above the road",
+   "unit": "m",
+   "nearest_in_unreal": "SpringArm origin height plus SocketOffset.Z (cm above the road)."
+  },
+  "camLag": {
+   "group": "Camera",
+   "label": "Position lag",
+   "unit": "s",
+   "nearest_in_unreal": "SpringArm bEnableCameraLag = true, CameraLagSpeed = 1 / this."
+  },
+  "camFovRest": {
+   "group": "Camera",
+   "label": "Field of view at rest (horizontal)",
+   "unit": "deg",
+   "nearest_in_unreal": "CameraComponent FieldOfView at 0 mph. Unreal counts field of view horizontally, as here."
+  },
+  "camFovSpeed": {
+   "group": "Camera",
+   "label": "Field of view at speed (horizontal)",
+   "unit": "deg",
+   "nearest_in_unreal": "FieldOfView at the speed below, rising in a straight line from rest."
+  },
+  "camFovMph": {
+   "group": "Camera",
+   "label": "Speed for the full field of view",
+   "unit": "mph",
+   "nearest_in_unreal": "The speed at which FieldOfView reaches the value above."
+  },
+  "camFovRate": {
+   "group": "Camera",
+   "label": "Field of view response",
+   "unit": "1/s",
+   "nearest_in_unreal": "Interp speed of the FieldOfView change."
+  },
+  "camSwing": {
+   "group": "Camera",
+   "label": "Swing behind the direction of travel",
+   "unit": "1/s",
+   "nearest_in_unreal": "SpringArm CameraRotationLagSpeed at speed (about half of it when crawling)."
+  },
+  "padDeadzone": {
+   "group": "Controller",
+   "label": "Stick dead zone",
+   "unit": "0-1",
+   "nearest_in_unreal": "Input dead zone on the steering axis."
+  },
+  "padCurve": {
+   "group": "Controller",
+   "label": "Steering curve (exponent)",
+   "unit": "",
+   "nearest_in_unreal": "Exponent on the stick: above 1, small stick moves steer gently."
+  },
+  "padTrigger": {
+   "group": "Controller",
+   "label": "Trigger dead zone",
+   "unit": "0-1",
+   "nearest_in_unreal": "Input dead zone on both triggers."
+  },
+  "keySteerIn": {
+   "group": "Keyboard",
+   "label": "Steering ramps in",
+   "unit": "1/s",
+   "nearest_in_unreal": "Share of full input per second while a steering key is held."
+  },
+  "keySteerOut": {
+   "group": "Keyboard",
+   "label": "Steering returns to centre",
+   "unit": "1/s",
+   "nearest_in_unreal": "Share of full input per second after the key is released."
+  },
+  "keyThrottleIn": {
+   "group": "Keyboard",
+   "label": "Throttle ramps in",
+   "unit": "1/s",
+   "nearest_in_unreal": "ThrottleInputRate rise."
+  },
+  "keyThrottleOut": {
+   "group": "Keyboard",
+   "label": "Throttle ramps out",
+   "unit": "1/s",
+   "nearest_in_unreal": "ThrottleInputRate fall."
+  },
+  "keyBrakeIn": {
+   "group": "Keyboard",
+   "label": "Brake ramps in",
+   "unit": "1/s",
+   "nearest_in_unreal": "BrakeInputRate rise."
+  },
+  "keyBrakeOut": {
+   "group": "Keyboard",
+   "label": "Brake ramps out",
+   "unit": "1/s",
+   "nearest_in_unreal": "BrakeInputRate fall."
+  },
+  "keyBrakeMax": {
+   "group": "Keyboard",
+   "label": "Brake key reaches",
+   "unit": "0-1",
+   "nearest_in_unreal": "Pedal travel a held brake key gives: 0.84 stops just short of locking the front wheels on a dry road."
+  },
+  "keyThrottleEase": {
+   "group": "Keyboard",
+   "label": "Throttle key eases while the front wheels spin",
+   "unit": "0-1",
+   "nearest_in_unreal": "Share of the throttle a held key gives up during wheelspin (no driver aids selected)."
+  },
+  "steerReach": {
+   "group": "Hand driving help",
+   "label": "Full input asks only for the lock that is useful at speed",
+   "unit": "0 or 1",
+   "nearest_in_unreal": "SteeringSetup.SteeringCurve (max steering against speed). 0 turns this off: full input is then always full lock."
+  },
+  "steerOnset": {
+   "group": "Hand driving help",
+   "label": "Hand steering rate (lateral g built per second)",
+   "unit": "g/s",
+   "nearest_in_unreal": "SteeringInputRate rise rate plus SteeringSetup.SteeringCurve: the hands turn the wheels no faster than this builds cornering force."
+  },
+  "handLead": {
+   "group": "Hand driving help",
+   "label": "Hands lead the car's steering lag",
+   "unit": "x",
+   "nearest_in_unreal": "No equivalent: the hands ask for more than they want by this many times the gap, so the wheels arrive sooner. 0 leaves the full lag."
+  },
+  "slipWindow": {
+   "group": "Hand driving help",
+   "label": "Slip-angle window",
+   "unit": "x peak",
+   "nearest_in_unreal": "No equivalent: stops the front tyres being steered far past peak slip. Approximate with SteeringCurve."
+  },
+  "selfAlign": {
+   "group": "Hand driving help",
+   "label": "Self-aligning strength",
+   "unit": "0-1",
+   "nearest_in_unreal": "No equivalent: hands-off countersteer toward the direction of travel."
+  }
+ }
+}

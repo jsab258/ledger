@@ -14,9 +14,9 @@ J("envelope_landing", "carry", "ron_kirby", 1, 1, "Mickey's arrangement: the env
   ["Aye. Well. Envelope still wants carrying."],
   [S("take", "mickeys_office", "take the envelope", ["from Ron's hand", "from the hook by the dark coat", "send it back with Ron"], None, "Ron: Mickey's arrangement, down to the ferry landing after ten."),
    S("go", "ferry_landing", "carry it to the landing, 22:00 to 01:00", ["the lit quay (quick, seen)", "the yards' lane behind the warehouses, slow in the dark (footsteps carry half as far)", "the cab (quickest; anyone who sees it names the car)"], "searched", "At the landing a man says 'Mickey's?'"),
-   S("cut", "ferry_landing", "take the cut back for the tin", ["hand it over and take the cut", "open it first (a carbon of the night's fare sheet)", "keep it and walk"], None, TW),
+   S("back", "ferry_landing", "hand it over; the empty envelope comes back", ["hand it over; the empty envelope comes back", "open it first (a carbon of the night's fare sheet)", "keep it and walk"], None, TW),
    S("searched", "ferry_landing", "stopped by the beat constable", ["stand and be searched (the constable keeps the envelope; the ask goes on as a state)", "run (a chase with no timer)", "talk (the claim check)"], None, TW)],
-  {"to": "tin", "pence": 2000, "note": "economy: Frank's cut a run, nights one, three, five and seven of Act I"},
+  {"to": "tin", "pence": 0, "note": "Act I's runs pay Frank nothing: the envelope comes back empty (2.9.1; ECONOMY-PASS-2026-12 4b)"},
   "An envelope to the landing, for Mickey's arrangement.", "BLUEPRINT-03 3.5.1; STORY-FRAME 1 and 2 (the envelope holds a carbon of the night's fare sheet, decision of 24 Nov); economy 2.9.1",
   "the line in the book next morning (Sheila); Ron's look", when="night one after 22:00; asks on nights 1, 3, 5, 7", window=["22:00", "01:00"], people=["ron_kirby", "old_firm_man", "pc_haigh"])
 DEBTS = [

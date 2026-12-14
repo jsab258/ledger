@@ -32,6 +32,18 @@ const HAZE_MIN = 0.08;
 // where the data's bright_spell takes the real sun of the hour and holds it (his rulings of 7 Oct, no moving sun, and
 // 30 Nov). The judge still names the haze fault in C5b-O2 in both weathers.
 const SPREAD_IN = { grey: true, bright: false };
+// Amended 14 Dec 2026 by hb-20261214-2242-verify on the builder's flag B-158: the grey day's spread bar is taken from F01's
+// spread brought to the data's exposure pin, not from F01's frame as drawn. Why: F01 set its exposure by eye (its
+// HANDOFF.md guess 8), one stop above the pin, which his ruling of 29 Oct keeps and forbids brightening (C5-O1 and C5-O2
+// hold it). Checked here on F01's own grey frame at Quay Street from the quay (the preview, at 1280 by 720): whole-frame
+// mean luma 0.4264, sky rows over the band 0.7559, band spread 0.1424; the builder's game at the pin 0.3206 and 0.5872.
+// Spread in display luma grows with exposure, so the old bar asked 1.25 times the spread of a brighter picture. The
+// factor is the game's own: the same street at the pin 0.1651 and one stop up 0.1814 (B-158, a scratch copy), 1.099 a
+// stop; F01 at the pin 0.1414 / 1.099 = 0.1287, bar 1.25 x 0.1287 = 0.1609. Of the readings B-158 offered this is the
+// strictest (F01's bar scaled by the frames' levels gives 0.1329; spread over sky level passes at 1.5 times); the head's
+// fog wall (0.1171) still fails it. Structure is not scaled: a stop moved it 0.1111 to 0.1141, inside the step's own
+// gain, and B-158 did not flag it. Not rerun on a build here; the next verification runs the oracle whole.
+const SPREAD_AT_PIN = { grey: 0.1287 };
 await guarded(NAME, SOURCE, async () => {
   const dist = distOf(process.argv);
   const s = STANDS.find((x) => x.id === 'quay_street_from_quay');
@@ -39,8 +51,9 @@ await guarded(NAME, SOURCE, async () => {
   const band = { kind: 'band', rows: [hq - 0.07, hq + 0.06], cols: [0.53, 0.74], sky: [hq - 0.20, hq - 0.12] };
   const misses = [], measured = {};
   const judge = (w, seed, b) => {
-    const bar = { spread: +(GAIN * F01[w].spread).toFixed(4), structure: +(GAIN * F01[w].structure).toFixed(4) };
-    for (const k of ['spread', 'structure']) if ((k !== 'spread' || SPREAD_IN[w]) && !(b[k] >= bar[k])) misses.push(`${seed} ${w}: the far band's ${k} ${b[k]}, under ${bar[k]} (${GAIN} x F01's ${F01[w][k]})`);
+    const f01 = { spread: SPREAD_AT_PIN[w] ?? F01[w].spread, structure: F01[w].structure };
+    const bar = { spread: +(GAIN * f01.spread).toFixed(4), structure: +(GAIN * f01.structure).toFixed(4) };
+    for (const k of ['spread', 'structure']) if ((k !== 'spread' || SPREAD_IN[w]) && !(b[k] >= bar[k])) misses.push(`${seed} ${w}: the far band's ${k} ${b[k]}, under ${bar[k]} (${GAIN} x F01's ${f01[k]}${k === 'spread' && SPREAD_AT_PIN[w] ? ' at the exposure pin' : ''})`);
     if (!(Math.abs(b.haze) >= HAZE_MIN)) misses.push(`${seed} ${w}: the far band within ${Math.abs(b.haze)} of the sky, under ${HAZE_MIN}: a wall of haze`);
   };
   for (const seed of SEEDS) {

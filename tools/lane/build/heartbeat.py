@@ -739,6 +739,8 @@ def decide(state, stamp, readings, now):
         word, why_s, rows = side_word(state, rows)
         return word, why_s + " (%s)" % why, rows
     progress = [t(p["at"]) for p in state.get("progress", [])]
+    # the advisor's clear of a thrashing pause (BUILD-METHOD 4.x "The advisor's writes"): events before it are spent
+    progress += [t(c["at"]) for c in state.get("breaker_cleared", [])]
     since = max(progress) if progress else None
     events = [e for e in state.get("failure_events", []) if since is None or t(e["at"]) > since]
     if len(events) >= BREAKER_EVENTS:
@@ -863,6 +865,7 @@ def selftest():
         ("fallback: newest 30 h old and P + 12 over 75", S(sessions=[{"start": "2026-12-08T05:00:00+01:00", "end": "2026-12-08T08:00:00+01:00"}]), stopped, [rd("2026-12-08T04:00:00+01:00", 30)], "wait"),
         ("fallback ends: newest 100 h old", S(), stopped, [rd("2026-12-05T06:00:00+01:00", 10)], "wait"),
         ("thrashing: three failure events since the last progress", S(failure_events=[{"at": "2026-12-09T0%d:00:00+01:00" % i, "what": "e%d" % i} for i in (1, 2, 3)]), stopped, fresh, "wait"),
+        ("thrashing cleared by the advisor after the third event: no pause", S(failure_events=[{"at": "2026-12-09T0%d:00:00+01:00" % i, "what": "e%d" % i} for i in (1, 2, 3)], breaker_cleared=[{"at": "2026-12-09T04:00:00+01:00", "by": "advisor", "why": "t"}]), stopped, fresh, "build"),
         ("two failure events do not trip the breaker", S(failure_events=[{"at": "2026-12-09T0%d:00:00+01:00" % i, "what": "e%d" % i} for i in (1, 2)]), stopped, fresh, "build"),
         ("no-build planted: two build sessions on the step that ended 'preflight failed' pause the build", S(sessions=[{"run": "hb-p%d" % i, "role": "build", "step": "A2", "start": "2026-12-09T0%d:00:00+01:00" % i, "did": "preflight failed: merge"} for i in (7, 8)]), stopped, fresh, "wait"),
         ("no-build: one such session does not", S(sessions=[{"run": "hb-p7", "role": "build", "step": "A2", "start": "2026-12-09T07:00:00+01:00", "did": "no ready-made start: x"}]), stopped, fresh, "build"),
