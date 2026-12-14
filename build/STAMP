@@ -1,8 +1,8 @@
 {
- "run": "advisor-20261211-keyguard",
+ "run": "advisor-20261214-tracker",
  "role": "advisor",
- "step": "keyguard",
- "claimed": "2026-12-11T13:36:22+00:00",
- "refreshed": "2026-12-11T13:36:27+00:00",
- "state": "stopped"
+ "step": "tracker",
+ "claimed": "2026-12-14T09:03:04+00:00",
+ "refreshed": "2026-12-14T09:03:04+00:00",
+ "state": "claimed"
 }
