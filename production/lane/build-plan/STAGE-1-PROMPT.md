@@ -220,18 +220,18 @@ Routes: H P.
 ### C5b The street the Saltline way
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: LOOK-F01-GEN LOOK-F01-TEX LOOK-F01-MAT LOOK-F01-GROUND LOOK-F01-SUN LOOK-F01-POST LOOK-F01-CARS.
-Reads: production/lane/blueprint/look/F01-fable-quay-street/ (HANDOFF.md, JUDGING.md, quay-street.html, src/), production/previews/look-F01/, the Saltline frame in production/lane/blueprint/look/; 4.6.1, 5.3.1, 5.12.1 to 5.12.9 for their standards; N09-13-CAR-COSTS-2026-11-08.md; data/map.json, look.json, light-weather.json, vehicles.json; test/oracles/C5b/README.md (what the game owes the oracles).
+Reads: production/lane/blueprint/look/F01-fable-quay-street/ (HANDOFF.md, JUDGING.md, quay-street.html, src/), production/previews/look-F01/, production/lane/blueprint/quay-run/ (CAR.md, source/src/gfx/carmodel.js) and production/previews/look-quay-run-car/, the Saltline frame in production/lane/blueprint/look/; 4.6.1, 5.3.1, 5.12.1 to 5.12.9 for their standards; N09-13-CAR-COSTS-2026-11-08.md; data/map.json, look.json, light-weather.json, vehicles.json; test/oracles/C5b/README.md (what the game owes the oracles).
 Fable's page F01 is the look's target and source (his pick of 14 Dec 13:39). Its methods go into the game by kind: the builder's generators with seeds from an authored list in data; baked textures and one worn label sheet; the material patch with each material's wet and macro rows; the ground's wet ladder, ripples and mirrors; the sun's soft shadows fitted to the view; the post chain, sky, sea, backdrop and rain. Every number a designer tunes lives in data with its src. Saltline's code is never copied.
 Owners: C6 still proves the wet rows, the puddle ground, its mirror, rain and the bright spell after rain (C6-O1 to O6); C7 proves soft shadows, presets, the air, the night and 8.11.1's caps. C5b may build these methods early; their oracles still decide them, unchanged. The cab (4.6.1) is B2's and falls under C5b's car rule once on the street. C6, building, waits for C5b's green.
-The cars are made in code: period photographs of ordinary British cars of 1985 to 1990, class averages of small hatch, family saloon, estate and van, right-hand drive, invented period plates, no badges; each its own marked object, listed by the game. No cars is better than box cars (his ruling of 2 Oct): a car that fails its own check comes off the street and the step goes on without it.
+The cars are made in code: period photographs of ordinary British cars of 1985 to 1990, class averages of small hatch, family saloon, estate and van, right-hand drive, invented period plates, no badges; each its own marked object, listed by the game. Reuse first (his words of 14 Dec 22:08 on attempt 2's cars: "they look like shit... the car in the driving study was much better"): the cars start from the driving study's car code, production/lane/blueprint/quay-run/source/src/gfx/carmodel.js, whose STYLES already loft all four classes, ported into the game's parked cars (src/render/parkedcars.js), never left as a second copy. Its own car (buildPlayerCar) is the floor for every class: glass seen through to seats and a wheel on the right, door mirrors, wipers, door lines, rubbing strips, bumpers and valance as their own pieces, wheel trims, lamp lenses, readable plates; never the study's plainer traffic bodies. Parked cars are still: no driver, wipers and doors at rest; within 8.11.1's caps. No cars is better than box cars (his ruling of 2 Oct): a car that fails its own check comes off the street and the step goes on without it.
 Proves: the look of Quay Street.
-Finish: keyframes at the three stands (landing, quay_street_from_quay, mickeys_front, as test/oracles/A4a/s01-places.json gives them) in the grey day (S01's afternoon) and the bright spell (LEDGER.setWeather: dry, rain 0, mist 0.03, wet 0.93, bright for 120 game minutes), each 270 steps after the camera or weather moves, pass the rubric's machine screens, the spell changing each picture by at least 0.02 mean luma; a fresh blind judge, shown Saltline's frame as 10 and F01's six frames beside the game's, scores the grey day at least 7 and the bright spell at least 7 (F01's scores less at most one point) and names each of the five faults passed (cars, colour, far haze, deck planks, sun glare); every car on a carriageway marked, listed, one of the four classes, right-hand drive, no badges, a 1984 to 1990 prefix plate, at least 5,000 triangles and its own pass record, or absent; in the grey day brick and flags inside the Hook sheet's colour (brick hue 37 to 57 degrees, chroma 8 to 21, pink share at most 0.15; flags chroma at most 11) from tones in data/look.json; at Quay Street from the quay the far band's spread and structure at least 1.25 times F01's in each weather, set off from the sky by 0.08; in the bright spell at most 0.1% of the picture below the horizon blown white (every channel 235 or over), no blown patch over 0.05% of the frame; every piece with grime and a macro row, and no placeholder; C5's oracles and A1's frame budget (A1-O2, O10) still passing.
+Finish: keyframes at the three stands (landing, quay_street_from_quay, mickeys_front, as test/oracles/A4a/s01-places.json gives them) in the grey day (S01's afternoon) and the bright spell (LEDGER.setWeather: dry, rain 0, mist 0.03, wet 0.93, bright for 120 game minutes), each 270 steps after the camera or weather moves, pass the rubric's machine screens, the spell changing each picture by at least 0.02 mean luma; a fresh blind judge, shown Saltline's frame as 10 and F01's six frames beside the game's, scores the grey day at least 7 and the bright spell at least 7 (F01's scores less at most one point) and names each of the five faults passed (cars, colour, far haze, deck planks, sun glare); every car on a carriageway marked, listed, one of the four classes, right-hand drive, no badges, a 1984 to 1990 prefix plate, at least 5,000 triangles and its own pass record, or absent; each class in CAR.md's close-ups (front and rear corners), in both weathers, shown to the blind judge beside the study's own car (production/previews/look-quay-run-car/quay-run-car-own-*.jpg) and judged at least as good, with no glow on the road under a car, no car floating or sunk and no hole; in the grey day brick and flags inside the Hook sheet's colour (brick hue 37 to 57 degrees, chroma 8 to 21, pink share at most 0.15; flags chroma at most 11) from tones in data/look.json; at Quay Street from the quay the far band's spread and structure at least 1.25 times F01's in each weather, set off from the sky by 0.08; in the bright spell at most 0.1% of the picture below the horizon blown white (every channel 235 or over), no blown patch over 0.05% of the frame; every piece with grime and a macro row, and no placeholder; C5's oracles and A1's frame budget (A1-O2, O10) still passing.
 Routes: none.
 
 ### C6 Wet streets and rain
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 4.8 5.3.2 5.3.3 5.3.4 5.12.1 5.12.3 5.12.4.
-Reads: 5.12.2 5.12.5; data/light-weather.json.
+Reads: 5.12.2 5.12.5; data/light-weather.json; production/lane/blueprint/look/F01-fable-quay-street/HANDOFF.md ("What I would do next": what F01 left undone is C6's own work) and production/lane/blueprint/look/F01-fable-quay-street/src/50-materials.js, 60a-ground.js, 70-render.js (what C5b brings in: extend it, never a second copy).
 5.3.2's browser form (grime, contact darkening, baker) is 5.12.5, built at C5; C6 builds no grime. C6 adds 5.12.1's wet rows and brings 5.3.2's asphalt and paving albedos to the wet reflectances C6-O2 reads.
 Of 5.3.4, C6 builds only the glass wet row (0, 1, 0, 0) that 5.12.1 gives; its frames, glass and watcher rules are Unreal work.
 Proves: the bright spell after rain on Quay Street.
@@ -241,7 +241,7 @@ Routes: H P.
 ### C7 Night and air
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.4.2 5.11.4 TP-06.3 5.12.6 5.12.7 5.12.8.
-Reads: 5.12.2 8.11.1; data/tune.json.
+Reads: 5.12.2 8.11.1; data/tune.json; data/light-weather.json (the lamp and night rows); production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js (soft shadows, air, bloom: extend what C5b brought in) and HANDOFF.md (the night look and lamp light in the air were left undone).
 Proves: the night view on Quay Street.
 Finish: near-black share at most 0.45 from screen().nearBlackShare at black_level 24; the 5 m disc round Frank above 0.05, and under-lamp to midpoint at least 10 to 1, both read from the keyframe screenshot at 320 by 180 decoded to linear luminance at the quay_street_from_quay stand at 22:00 on both seeds with Frank in the frame (the disc from the fixed stand's projection of 5 m round Frank; the ratio between a 9 by 9 patch at a lamp's foot and one at the midpoint between two lamps on the same road); the yard and dock readable at night, as Mickey's yard and the quay at the ferry landing (both built at A4a), each from A4a's own stand at 22:00 on a seeded night and named readable by a fresh reviewer beside the night photograph; perf() over 600 ticks with the wet mirror on logs the frame rows on High; LEDGER.benchmark at the night view's stand with the wet mirror on logs draw calls at most 1,000 and triangles at most 1.5 million (8.11.1's caps; the crowd version is C1b's); the dynamic resolution log (the game's own log) shows no preset step-down and the time below scale 1.0; the two shadow tests read the keyframe screenshots, Frank's shadow staying within a texel of his feet over 300 frames of walking and turning, and a still camera while the box steps showing no shimmer. Run before B1 (LOOK-FIRST-1): the night view with the crowd, 5.11.4's standards for what the cab, C1 and C1b add, and the frame rows with the crowd (TP-06.3) at C1b; S05's night way behind the warehouses at C16.
 Routes: N P.
@@ -249,7 +249,7 @@ Routes: N P.
 ### B1 The Labs menu and the walking lab
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 5.5.1 5.5.2 6.11.1 6.11.2 LAB-WALK-PACE LAB-WALK-TURNS LAB-WALK-ROOMS.
-Reads: 1.1.1 1.1.2 5.8.1 6.6; data/sounds.json.
+Reads: 1.1.1 1.1.2 5.8.1 6.6; data/sounds.json; tools/lane/gate/feel_numbers.py (how walk and camera numbers W1 to W8 are measured: port the measures to the door's screen and places); production/lane/blueprint/quay-run/source/src/walker.js (on foot, getting in and out).
 Proves: lab-walking.
 Finish: Labs on the title screen; each drill whole by keys and by stubbed pad; Reset gives the same start; one seed and input give the same first 10 s twice; a note survives a reload; footsteps named step.<surface id>.<gait id> and doors heard by mix(), each from its data/sounds.json row.
 The menu, the notes box and the labs page are 6.11.1's part, built here.
@@ -258,7 +258,7 @@ Routes: P R.
 ### B2 The cab
 1.7; 0.9 to 1.4 h; first, Fable.
 Builds: 1.2.1 1.2.2 FIT-G2 4.6.1 INV-26 verb:drive.
-Reads: 8.11.2; data/vehicles.json, tune.json.
+Reads: 8.11.2; data/vehicles.json, tune.json; production/lane/blueprint/quay-run/CAR.md (the cab's look starts from the study's own car, as its physics already did in src/qr/) and production/lane/blueprint/quay-run/README.md (which study file serves which step); src/qr/camera.js (the study's chase camera, already in the game and unused: the cab's camera is it, never a second one); tools/lane/driving-gate/README.md (the seven clumsy-player checks) and production/lane/DRIVING-ROUND4-FINDINGS.md (its nine fixes).
 Proves: lab-driving.
 Finish: the driving study's car is the cab, at the game's 60 logic steps a second (the cab's own physics at 120 substeps a second inside it); one seed and one recorded input, applied at the same logic step, end in the same saved state (the game's save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door's frames call, feeding the game's own accumulator and stopping at 600 steps). Door check: a 144 fps frames call with a true step accumulator, a frames call when untilSteps is already met, and a frames call that also carries steps. From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
 Routes: P R.
@@ -266,7 +266,7 @@ Routes: P R.
 ### B3 The driving yard
 2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.2.3 1.2.10 GV-01 5.5.5 6.11.3 LAB-DRIVE-CORNERS LAB-DRIVE-HANDBRAKE LAB-DRIVE-WETDRY LAB-DRIVE-CHASE LAB-DRIVE-FARESTOP LAB-DRIVE-QUAYEDGE SND-GEARS verb:getin.
-Reads: 1.2.1 1.2.2 5.3.2; data/light-weather.json, sounds.json.
+Reads: 1.2.1 1.2.2 5.3.2; data/light-weather.json, sounds.json; tools/lane/driving_drives.py and tools/lane/DRIVING-DRIVES-README.md (drives D1 to D8: the drills reuse their controllers, gains and end conditions, so the numbers compare); tools/lane/driving-gate/README.md (the driving gate's rules 6.11.3 names); production/lane/blueprint/quay-run/source/src/audio.js (engine, gears, tyres and impacts by sound), production/lane/blueprint/quay-run/source/src/police.js, traffic.js and signals.js (the chasing car).
 Proves: lab-driving.
 Finish: the six drills whole by pad; logged grip within 0.01 of 1 minus 0.31 times wetness, at 0.4 and 1.0; each gear change heard by mix(); the same recorded input, its gears included, ends in the same saved state when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (B2's door frames call, feeding the game's own accumulator and stopping at 600 steps).
 Routes: P R.
@@ -274,7 +274,7 @@ Routes: P R.
 ### B4 The fight core
 2.0; 1.2 to 1.8 h; first, Fable.
 Builds: 1.3.1 1.3.2 1.3.3 1.3.4 CS-08 CS-13 1.3.7 CS-26 CS-31 CS-35 RT2-11 5.2.2 5.2.8 5.5.6 CS-00 CS-01 CS-02 CS-03 CS-05 combat/COMBAT-SYSTEM.md verb:strike verb:guard verb:grab.
-Reads: blueprint/combat/SIM; data/tune.json, sounds.json.
+Reads: blueprint/combat/SIM; data/tune.json, sounds.json; tools/lane/melee_drills.py (blow timing events and their scorer: the same log scores the browser and later Unreal) and production/research/lane/FEEL-TARGETS-MELEE-2026-11-18.md.
 Proves: lab-fight.
 Finish: one on one from one seed gives the same result twice; the ladder, blocks and the takedown from behind work; every blow, block, slip and fall heard by mix(); no music.
 Routes: P R.
@@ -282,7 +282,7 @@ Routes: P R.
 ### B5 The fight ring
 1.7; 0.9 to 1.4 h; first, scout, Fable.
 Builds: 1.3.8 1.3.12 CS-29 CS-30 RT-11 FIT-P17 FIT-P18 CS-04 CS-09 CS-11 6.11.4 LAB-RING-FISTS LAB-RING-1V1 LAB-RING-2V1 LAB-RING-RON LAB-RING-KNIFE LAB-RING-TAKEDOWN CS-06 1.3.6.
-Reads: CS-03; build/notes/SCOUT-fight-ring.md; blueprint/combat/SIM.
+Reads: CS-03; build/notes/SCOUT-fight-ring.md; blueprint/combat/SIM; tools/lane/melee_drills.py; tools/lane/prototype/project/test/melee3.mjs and melee4.mjs (working drill drivers for the prototype's fights, two on one included).
 Proves: lab-fight.
 Finish: the six drills whole by pad; careful and masher bots, 2,000 runs a drill and temper; decided fights within 5 points of results.json, or within 6.11.1's stated allowance where the simulator's bot had none (careful two on one about 40% won, the masher under 10%; the careful choke about 87%); its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
@@ -290,7 +290,7 @@ Routes: P R.
 ### B6 Sight and sound
 2.1; 1.2 to 1.8 h; first, Fable.
 Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 6.11.5 CS-12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
-Reads: FOUNDATION B.4; CS-12; data/light-weather.json, map.json.
+Reads: FOUNDATION B.4; CS-12; data/light-weather.json, map.json; ue-probe/Source/LedgerProbe/Public/Perception.h, Private/Perception.cpp, Public/Sighting.h and ue-probe/perception-golden/ (the town code's own sight and hearing rules and golden rows, read with git show if outside the copy: the lab follows them, or a decision line says why not).
 Proves: lab-stealth: light and dark, noisy floors.
 Finish: both drills whole; over 2,000 runs a scene the careful bot is within 5 points of CS-12, or within 6.11.1's stated allowance where the simulator's bot had none (dark doorway 99.8%, unlit street 86.8%, under a lamp 18.7%, by day 6.4%, metal deck 25.2%). From C5 (LOOK-FIRST-1): the light cue at the frame's corners through AX-11's three colour-blind simulations, a fresh reviewer naming its meaning; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R. Records: the sight and sound map (G12); a save bump only if a field is saved.
@@ -298,7 +298,7 @@ Routes: P R. Records: the sight and sound map (G12); a save bump only if a field
 ### B7 The stealth yard
 0.9; 0.5 to 0.8 h; first, Fable.
 Builds: 1.1.5 1.1.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
-Reads: 6.11.5 CS-12 G12 1.4.2 1.4.3; data/verbs.json.
+Reads: 6.11.5 CS-12 G12 1.4.2 1.4.3; data/verbs.json; src/game/foot.js (hiding, slow walking and tails already in the game: extend it, never a second system); B6's perception sources.
 Proves: lab-stealth: the glance, the foot tail.
 Finish: both drills whole by pad; in 100 foot-tail runs the target looks back at gaps of 20 to 40 s; B6's shares still hold; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.

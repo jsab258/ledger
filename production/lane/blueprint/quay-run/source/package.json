@@ -1,0 +1,22 @@
+{
+  "name": "quayrun",
+  "version": "3.0.0",
+  "description": "Quay Run: a browser driving study for LEDGER. Round three: the game tune, camera and sound, then on foot, reacting traffic, damage stages and a police chase.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev",
+    "drives": "node test/drives.mjs",
+    "publish-run": "node test/publish.mjs",
+    "test": "node test/verify.mjs && node test/determinism.mjs && node test/cam3.mjs && node test/sound3.mjs && node test/partb.mjs quick",
+    "test:page": "node test/r3.mjs && node test/r3b.mjs && node test/ui.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
