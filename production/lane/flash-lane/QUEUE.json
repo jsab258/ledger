@@ -1191,6 +1191,70 @@
    "check_context": [
     "refs/remotes/origin/flash-lane/J16b-C2:lane/REVIEW.md"
    ]
+  },
+  {
+   "id": "J20",
+   "title": "The plans of C1 to C4 pre-read and mends proposed",
+   "brief": "jobs/J20-plans-precheck-C1-C4.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J18",
+    "flash-lane/J18-C1",
+    "flash-lane/J18-C2",
+    "flash-lane/J18-C3",
+    "flash-lane/R11",
+    "flash-lane/J08a"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test",
+    "content"
+   ],
+   "scope": [
+    "lane"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md"
+   ]
+  },
+  {
+   "id": "J21",
+   "title": "The plans of C7b to C14 pre-read and mends proposed",
+   "brief": "jobs/J21-plans-precheck-C7b-C14.md",
+   "base": "origin/stage-1-build",
+   "fetch": [
+    "stage-1-build",
+    "flash-lane/J18",
+    "flash-lane/J18-C1",
+    "flash-lane/J18-C2",
+    "flash-lane/J18-C3",
+    "flash-lane/R11",
+    "flash-lane/J08a"
+   ],
+   "paths": [
+    "production/lane",
+    "build",
+    "data",
+    "src",
+    "harness",
+    "test",
+    "content"
+   ],
+   "scope": [
+    "lane"
+   ],
+   "max_slices": 2,
+   "check": true,
+   "check_context": [
+    "refs/remotes/origin/stage-1-build:production/lane/build-plan/STAGE-1-PROMPT.md"
+   ]
   }
  ],
  "review_slots": 4,
