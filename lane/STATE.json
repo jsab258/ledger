@@ -1,0 +1,17 @@
+{
+ "id": "J18-C3",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1153",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": one unsourced number in B9's black-frame mend needs a quoted source or a cut, and then the advisor can take the file in.",
+  "escalated": true
+ }
+}
