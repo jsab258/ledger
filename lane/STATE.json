@@ -1,7 +1,7 @@
 {
  "id": "J17",
- "slices": 2,
- "status": "continue",
+ "slices": 3,
+ "status": "done",
  "runs": [
   {
    "run": "lane-20261214-1042",
@@ -36,7 +36,7 @@
    "note": ""
   }
  ],
- "minutes": 5.5,
- "dollars": 0.1667,
+ "minutes": 6.7,
+ "dollars": 0.1917,
  "fix_rounds": 2
 }
