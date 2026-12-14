@@ -51,17 +51,18 @@ Made 14 December 2026 by the Flash lane (job J17, slice 1 of at most 2), from R1
  build/DECISIONS.md                                     |  1 +
  build/briefs/verify.md                                 |  2 +-
  data/sounds.json                                       |  1 +
- harness/door-contract.schema.json                      | 32 +++++++++++--
- lane/REPORT.md                                         | 52 ++++++++++++++++++++++
- lane/TASKS.md                                          |  8 ++++
+ harness/door-contract.schema.json                      | 32 +++++++++-
+ lane/HANDOFF.md                                        |  9 +++
+ lane/REPORT.md                                         | 71 ++++++++++++++++++++++
+ lane/TASKS.md                                          |  8 +++
  production/lane/blueprint/BLUEPRINT-05-looks-sound.md  |  2 +-
  production/lane/blueprint/BLUEPRINT-06-interface.md    |  4 +-
  production/lane/build-plan/BUILD-METHOD.md             |  2 +-
  production/lane/build-plan/COVERAGE-1.csv               |  2 +-
- production/lane/build-plan/STAGE-1-PROMPT.md           | 11 +++--
- src/door.js                                            | 30 ++++++++++++-
+ production/lane/build-plan/STAGE-1-PROMPT.md           | 11 ++--
+ src/door.js                                            | 30 +++++++++-
  src/main.js                                            |  2 +
- 13 files changed, 135 insertions(+), 14 deletions(-)
+ 14 files changed, 163 insertions(+), 14 deletions(-)
 ```
 
 The J15 work below this slice accounts for `build/briefs/verify.md`, `data/sounds.json`, `COVERAGE-1.csv`,
