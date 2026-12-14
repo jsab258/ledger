@@ -496,9 +496,10 @@
     "plate_m": [
      0.48,
      0.11
-    ]
+    ],
+    "dry_patch_lift_m": 0.012
    },
-   "src": "production/lane/blueprint/quay-run/source/src/gfx/carmodel.js (the driving study's shell and wheel, unchanged: SILL, TUMBLE, the 0.085 m station step, the arch centre's height, buildWheel's radius and width), ported by C5b on his words of 14 Dec 22:08 (B-159). How every class is skinned: sill_m the sill's height; tumble_deg how far the side glass leans in; station_m the longest step between the shell's cross-sections; arch_centre_m the wheel arch centre's height; wheel_radius_m and wheel_width_m the wheel; plate_m a number plate's width and height (the study's lamp set: 0.48 by 0.11). kerb_gap_m, the gap between a parked car and its kerb, is the builder's first value (B-153), kept."
+   "src": "production/lane/blueprint/quay-run/source/src/gfx/carmodel.js (the driving study's shell and wheel, unchanged: SILL, TUMBLE, the 0.085 m station step, the arch centre's height, buildWheel's radius and width), ported by C5b on his words of 14 Dec 22:08 (B-159). How every class is skinned: sill_m the sill's height; tumble_deg how far the side glass leans in; station_m the longest step between the shell's cross-sections; arch_centre_m the wheel arch centre's height; wheel_radius_m and wheel_width_m the wheel; plate_m a number plate's width and height (the study's lamp set: 0.48 by 0.11). kerb_gap_m, the gap between a parked car and its kerb, is the builder's first value (B-153), kept. dry_patch_lift_m is the builder's first value (C5b, B-160): how far over the road the dry patch under a parked car lies."
   },
   {
    "id": "car_classes_on_street",

@@ -1304,6 +1304,7 @@ export function buildMapTown(scene, offset, renderer) {
   });
   // C5b (LOOK-F01-CARS): the parked cars of data/vehicles.json, each its own marked object (parkedcars.js)
   let carGlass = null;
+  const carPaints = [];
   {
     const CF = lookNum('look.car_finish'), std = (r, m, row) => grimed(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: m, side: THREE.DoubleSide }), row);
     parkCars({
@@ -1314,7 +1315,13 @@ export function buildMapTown(scene, offset, renderer) {
       },
       mats: {
         // the paint takes a class's livery sheet (shut lines, rubbing strips, surrounds); the car's colour is in its corners
-        paintOn: (map) => grimed(new THREE.MeshStandardMaterial({ map, vertexColors: true, roughness: CF[0], metalness: CF[1], side: THREE.DoubleSide }), 'car_paint'),
+        paintOn: (map) => {
+          // the study's paint: a clear coat over the colour, with the street's picture in it once that is taken
+          const m = grimed(new THREE.MeshPhysicalMaterial({ map, vertexColors: true, roughness: CF[0], metalness: CF[1], clearcoat: CF[8], clearcoatRoughness: CF[9], side: THREE.DoubleSide }), 'car_paint');
+          carPaints.push(m);
+          return m;
+        },
+        fadePaint: (mesh, m) => fadeGlassByNight(mesh, m),
         wheel: (map) => grimed(new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide }), 'car_trim'),
         bright: std(CF[2], CF[3], 'car_trim'),
         trim: grimed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'car_trim'),
@@ -1337,10 +1344,10 @@ export function buildMapTown(scene, offset, renderer) {
     const maker = new THREE.PMREMGenerator(renderer);
     M.streetGlass.envMap = maker.fromCubemap(target.texture).texture;
     M.streetGlass.needsUpdate = true;
-    // the cars' glass takes the same picture of the street (the study's glass had the sky in it)
-    if (carGlass) {
-      carGlass.envMap = M.streetGlass.envMap;
-      carGlass.needsUpdate = true;
+    // the cars' glass and paint take the same picture of the street (the study's glass and clear coat had the sky in them)
+    for (const m of carGlass ? [carGlass, ...carPaints] : []) {
+      m.envMap = M.streetGlass.envMap;
+      m.needsUpdate = true;
     }
     target.dispose();
   }
