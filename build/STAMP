@@ -3,6 +3,6 @@
  "role": "review",
  "step": "review-7",
  "claimed": "2026-12-14T18:56:45+00:00",
- "refreshed": "2026-12-14T19:01:50+00:00",
- "state": "alive"
+ "refreshed": "2026-12-14T19:03:13+00:00",
+ "state": "stopped"
 }
