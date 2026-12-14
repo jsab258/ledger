@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:06+01:00",
+ "updated": "2026-12-14T12:37+01:00",
  "stage": "Stage 1",
  "status": "Stage 1 build waiting. 8 of 60 steps green (12.3 of 100 shares). Latest: C5, The grade and the light, green at 15:00.",
  "done": 12.3,
@@ -256,15 +256,15 @@
     ],
     [
      "cloud",
-     "Since 10:43: six lane rounds; every first check found real faults (wrong figures, decisions written in, an untested trap); fixes running"
+     "Done: J15 and J17's plan mends for C6 to B3 passed Claude's third check and went into the build; the B5 to B9 pre-read answered and being written in (J19)"
     ],
     [
      "me",
-     "Running since 12:05 (moved up from 13:00 at your ask): the Fable look test, Quay Street in one shot the Saltline way, then judged blind beside Flash's street, C5 and Saltline"
+     "Running since 12:05 (moved up from 13:00 at your ask): the Fable look test, then judged blind beside Flash's street, C5 and Saltline"
     ],
     [
-     "cloud",
-     "13:00: the new week starts; the build resumes after 12:40"
+     "you",
+     "After the look test: your look verdict, which sets the street step before C6; the build stays paused until then"
     ]
    ]
   },
