@@ -1,15 +1,16 @@
-// J16b-O5: on the Settings panel, Home must not leave the focus on a control that keeps the next page key.
-// Source: Claude check 1 of J16b (MUST 1), J16b brief task 1 ("never into a control that then eats them");
-// J14-O5's Home and PageUp assertions; J16's ownsPageKeys guard.
-// Expected: after Home the focused item is not a control that owns the page keys (not a select, slider, text box
-// or text area), and the next PageDown leaves the subSize select's value unchanged and moves the focus to
-// another visible item. On J14's build (no guard) Home lands on the select, so the first check fails. On J16's
-// un-mended build (5ab96a0545ce) Home lands on the select and PageDown changes its value, so the value and
-// focus checks fail. Note for the verifier: J14-O5 (unchanged) requires Home to land on index 0, which is the
-// subSize select; this oracle and that assertion cannot both pass while the select keeps the page keys. See
-// lane/REPORT.md, J16b fix round 1.
+// J16b-O5: Home in Settings, then PageDown: the first item is the subSize select, an accepted known shortfall.
+// Source: R15 review point 1 ("Either panel paging should land on a non-owning item, or this should be accepted
+// and written down"); J16b brief tasks 1 and 2; Claude check 1 MUST 1 and check 2 MUST 1 option (b); AX-06 (keys
+// alone); J16's ownsPageKeys guard.
+// Expected, accepted behaviour under option (b): Home goes to the first Settings item (index 0, the subSize
+// select, visible), because restored J14-O5 requires index 0 and may not be softened. The select keeps its own
+// page keys: the following PageDown is not prevented, the focus stays on the select, and the select changes its
+// own choice (Chromium moves Standard to Large; the value is reported, not fixed by the game). The known
+// shortfall, Home landing on a control that owns the page keys, is recorded in lane/REPORT.md. On J14's branch
+// the panel prevented PageDown and moved the focus to another item, so this oracle fails there; it passes on
+// this branch. It guards the guard: after the panel's Home the owning control, not the panel, receives the key.
 import { distOf, openGame, report, guarded, installKeyProbe, lastKey } from './lib.mjs';
-const SOURCE = 'Claude check 1 of J16b MUST 1; J16b brief task 1; AX-06 keys alone';
+const SOURCE = 'R15 review point 1; J16b brief tasks 1 and 2; check 2 MUST 1 option (b); AX-06 keys alone';
 const read = (page) =>
   page.evaluate(() => {
     const book = document.getElementById('book');
@@ -39,7 +40,7 @@ const readOwns = (page) =>
     else if (a.tagName === 'INPUT') own = !['checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes((a.type || 'text').toLowerCase());
     return { owns: own, tag: a.tagName, type: a.type || null };
   });
-await guarded('J16b-O5 Home then PageDown in Settings', SOURCE, async () => {
+await guarded('J16b-O5 Home then PageDown in Settings (accepted shortfall)', SOURCE, async () => {
   const dist = distOf(process.argv);
   const g = await openGame(dist, { launch: false, width: 1280, height: 720, tag: 'j16b-o5' });
   try {
@@ -57,17 +58,20 @@ await guarded('J16b-O5 Home then PageDown in Settings', SOURCE, async () => {
     await g.page.waitForTimeout(200);
     const down = await read(g.page);
     const keyDown = await lastKey(g.page);
-    const homeSafe = home.visible && !homeOwns.owns;
-    const pageOk =
-      down.selectValue === home.selectValue &&
-      down.index >= 0 && down.index !== home.index &&
-      down.visible &&
-      keyDown && keyDown.code === 'PageDown' && keyDown.prevented;
-    report('J16b-O5 Home then PageDown in Settings', SOURCE, !!(homeSafe && pageOk), {
+    const homeOk = home.index === 0 && home.visible;
+    const controlKeepsKey =
+      down.activeTag === home.activeTag && down.activeSet === home.activeSet &&
+      keyDown && keyDown.code === 'PageDown' && !keyDown.prevented;
+    report('J16b-O5 Home then PageDown in Settings (accepted shortfall)', SOURCE, !!(homeOk && controlKeepsKey), {
       openedSettings: i >= 0,
       Home: { ...home, homeOwns, key: keyHome },
       PageDown: { ...down, key: keyDown },
-      pass: { homeSafe, pageOk },
+      knownShortfall: {
+        homeLandsOnOwningControl: homeOwns.owns,
+        tag: homeOwns.tag,
+        accepted: 'option (b): accepted and written down in lane/REPORT.md; J14-O5 requires Home at index 0',
+      },
+      pass: { homeOk, controlKeepsKey },
     });
   } finally {
     await g.close();

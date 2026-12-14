@@ -736,10 +736,11 @@ export function key(code) {
         const box = book.getBoundingClientRect();
         // J16b: PageUp and PageDown move a page of the panel, never the focus into a control that keeps the next
         // page key for itself (a slider, select, text box or text area: the review's PageDown onto the sensitivity
-        // slider then changed the setting instead of paging). Home and End still take the first and last item, as
-        // J14's O5 checks; in Settings the first item is the subSize select, which keeps the next page key, a known
-        // conflict between J14-O5's Home assertion and the page-key rule, flagged in lane/REPORT.md (J16b fix
-        // round 1) for the verifier. With no such item the whole list stands.
+        // slider then changed the setting instead of paging). With no such item the whole list stands.
+        // Home and End still take the first and last item, as J14's O5 requires. Known shortfall, accepted and
+        // written down (R15 review point 1, option (b)): in Settings the first item is the subSize select, which
+        // keeps the next page key, so Home followed by a page key works that select. Changing Home to skip owning
+        // controls would fail restored J14-O5, so it is not done; see lane/REPORT.md and test/oracles/J16/README.md.
         const targets = code === 'PageDown' || code === 'PageUp' ? items.filter((el) => !ownsPageKeys(el)) : items;
         const list = targets.length ? targets : items;
         let n = -1;
