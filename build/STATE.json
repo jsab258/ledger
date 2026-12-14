@@ -482,7 +482,12 @@
    "slices_left": 4,
    "builder_minutes": 0,
    "need": 10,
-   "builder": "fable"
+   "builder": "fable",
+   "attempt_builder": {
+    "attempt": 1,
+    "builder": "fable",
+    "why": "his pick A of 14 Dec 13:39: Fable puts its own one-shot page's methods into the game (F01), so the step is Fable's from its first slice, not Flash's"
+   }
   },
   {
    "id": "C6",
@@ -3028,6 +3033,7 @@
   "week_dollars": 1.4984,
   "look_steps": [
    "C5",
+   "C5b",
    "C6",
    "C7",
    "B1",
