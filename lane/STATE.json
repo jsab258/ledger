@@ -1,0 +1,16 @@
+{
+ "id": "J21-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1502",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ". The earlier MUST points are all mended and the counts add up (17 problems, 4 mends, 13 questions). One false hand-off claim, one mend that cannot be measured and one wrong rationale need a short fix"
+ }
+}
