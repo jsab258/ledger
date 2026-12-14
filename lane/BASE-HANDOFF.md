@@ -1,28 +1,29 @@
 status: done
 
-What I did: J16 slice 1 guarded the F5 page keys. `ownsPageKeys` in src/ui.js is true for text boxes (every type
-but checkbox, radio, button, submit, reset and image), text areas, selects and editable content; src/main.js and
-src/player.js now return before preventDefault and uiKey when the target or active element owns Home, End, PageUp
-or PageDown, and the panel block in ui.js does the same. Checkboxes, radios and buttons still work the panel. I
-added test/oracles/J16 with two oracles: the title path (Settings slider and PageUp after End) and the in-play
-modal path (the talk's own-words box and the pause menu's Settings). J14-O5 steps off an editable control with
-one ArrowDown after PageDown, because PageDown now lands on the sensitivity slider, which keeps its own End.
-The title menu hit target is measured against the house floor: 41.2 px tall at 720 and 800, 2.8 px under the
-44 px floor, and 51.2 px at 900 and 1080; width 250 px and gaps 4 px at the short windows. That is reported, not
-changed, because meeting 44 px at 720 would make the title scroll and J14-O1 requires it not to.
+What I did: slice 4 closed Claude check 2 and the job. The PageUp/PageDown skip past owning controls is
+unchanged from slice 1 (no Home filter added to src/ui.js, as check 2 directed) and J14-O5 is restored to
+origin/flash-lane/J14's exact text. With no verifier ruling on Home, the Home point is closed inside the brief
+by taking option (b) from R15 review point 1 and check 2: Home still lands on the subSize select (restored
+J14-O5 requires index 0 and may not be softened), and that select keeping the next page key is a known
+shortfall, accepted and written down in lane/REPORT.md, test/oracles/J16/README.md and the src/ui.js comment.
+J16-O5 was rewritten to guard that accepted behaviour instead of demanding a Home skip, so no deliberately red
+oracle remains and the J16 suite is green here (it fails all five on J14's build). Only a comment changed in
+src/ui.js this slice; test/oracles/J16/o5-home-pagedown.mjs and README.md were rewritten, and lane/REPORT.md
+and TASKS.md updated.
 
-What is next: nothing for J16; the brief's done line is met and the branch can go to the verifier. C5-O6 and
-C5-O8 stay red in any container without the two judge records (C5_VERDICTS and C5_AX11_VERDICTS), as J14 found;
-their machine numbers are gathered.
+What is next: nothing for J16b; the brief's done line is met and the branch can go to the verifier. The Home
+shortfall (Home then PageDown in Settings changes the subtitle size select instead of paging) is recorded for a
+later order if the verifier later rules for option (a).
 
-Files that matter: lane/REPORT.md (the change, tests, before and after, the target measurement, all checks);
-src/ui.js, src/main.js, src/player.js (the guard); test/oracles/J16/lib.mjs, run.mjs, o1-title-page-keys.mjs,
-o2-play-page-keys.mjs, measure-target.mjs, README.md (new); test/oracles/J14/o5-page-keys.mjs (the one step off
-an editable control).
+Files that matter: lane/REPORT.md (one line per task, before and after for every case, check 2 points, real
+three-dot stat); src/ui.js (panel page-key block and ownsPageKeys; comment-only edit this slice); src/main.js,
+src/player.js (guard); test/oracles/J14/o5-page-keys.mjs (restored J14 text, no diff against J14);
+test/oracles/J16/o1 to o5, lib.mjs, run.mjs, README.md.
 
-Checks I ran and their results: before build 8a52457a764c, after 5ab96a0545ce, both built with `node build.mjs
---out SCRATCH --ready-start /home/claude/ready-start`, exit 0. J16 on before FAIL O1 and O2; on after PASS O1 and
-O2 (title slider End: focus stayed on the slider, value 1.40; talk box Home: caret 13 to 0 with the text
-unchanged). J14 on after PASS O1, O2, O3, O5. A1 on after with LEDGER_NODE_MODULES=/home/claude/ready-start/
-node_modules: 11 of 11 PASS, O5 lint "0 in 122 simulation files". C5 on after: 6 of 8 PASS (O1, O2, O3, O4, O5,
-O7); O6 and O8 FAIL only on judge owed, the same two as J14.
+Checks I ran and their results: before build 8a52457a764c (origin/flash-lane/J14) and after 867723797b1a
+(this branch), both built with `node build.mjs --out SCRATCH --ready-start /home/claude/ready-start`, exit 0.
+J16 suite on before: FAIL O1 to O5 (exit 1); on after: PASS O1 to O5 (exit 0). J14 suite on after: PASS O1, O2,
+O3, O5 (exit 0). J14-O5 on before PASS, on J16 un-mended 5ab96a0545ce FAIL. A1 quick oracles on after with
+LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules: 9 of 9 PASS (O1, O2, O4, O5, O6, O8, O9, O10, O11);
+A1-O3 and A1-O7 not run (long runs outside the quick set); npm test not runnable in this sparse copy (test/*.mjs
+absent).

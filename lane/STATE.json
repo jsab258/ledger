@@ -1,74 +1,8 @@
 {
- "id": "J16b",
- "slices": 4,
+ "id": "J16c",
+ "slices": 1,
  "status": "done",
- "runs": [
-  {
-   "run": "lane-20261214-1123",
-   "slice": 1,
-   "exit": "0",
-   "minutes": 25.7,
-   "dollars": 0.0795,
-   "tokens": {
-    "fresh_input": 202130,
-    "cache_read": 8072192,
-    "cache_write": 0,
-    "output": 41682
-   },
-   "window": "off-peak",
-   "status": "done",
-   "note": ""
-  },
-  {
-   "run": "lane-20261214-1153",
-   "slice": 2,
-   "exit": "0",
-   "minutes": 15.3,
-   "dollars": 0.0649,
-   "tokens": {
-    "fresh_input": 88643,
-    "cache_read": 5765376,
-    "cache_write": 0,
-    "output": 57211
-   },
-   "window": "off-peak",
-   "status": "done",
-   "note": ""
-  },
-  {
-   "run": "lane-20261214-1251",
-   "slice": 3,
-   "exit": "0",
-   "minutes": 0.5,
-   "dollars": 0.0116,
-   "tokens": {
-    "fresh_input": 48392,
-    "cache_read": 428288,
-    "cache_write": 0,
-    "output": 5015
-   },
-   "window": "off-peak",
-   "status": "continue",
-   "note": ""
-  },
-  {
-   "run": "lane-20261214-1254",
-   "slice": 4,
-   "exit": "0",
-   "minutes": 16.7,
-   "dollars": 0.0486,
-   "tokens": {
-    "fresh_input": 90122,
-    "cache_read": 3446400,
-    "cache_write": 0,
-    "output": 41296
-   },
-   "window": "off-peak",
-   "status": "done",
-   "note": ""
-  }
- ],
- "minutes": 58.2,
- "dollars": 0.2046,
- "fix_rounds": 2
+ "runs": [],
+ "minutes": 17.0,
+ "dollars": 0.0355
 }
