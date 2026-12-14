@@ -1,0 +1,16 @@
+{
+ "id": "J18-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1123",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PARTLY",
+  "line": ": the earlier MUSTs 1 to 9 are fixed and the counts now add up, but three new MUSTs remain. A second fix round can mend them, after which the advisor can take the file in."
+ }
+}
