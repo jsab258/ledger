@@ -1,0 +1,16 @@
+{
+ "id": "J31-C2",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-2307",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": "(no MUST finding), the build can take the sweep and its entries into EARLIER-WORK.json."
+ }
+}
