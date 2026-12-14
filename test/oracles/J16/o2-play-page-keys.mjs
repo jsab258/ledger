@@ -100,8 +100,9 @@ await guarded('J16-O2 in-play page keys', SOURCE, async () => {
     const spress = async (key) => {
       await g.page.keyboard.press(key);
       await g.page.waitForTimeout(120);
-      return readSlider(g.page);
+      return { at: await readSlider(g.page), key: await lastKey(g.page) };
     };
+    const un = (r, code) => !!(r.key && r.key.code === code && !r.key.prevented);
     const end = await spress('End');
     const home = await spress('Home');
     await g.page.evaluate((s) => {
@@ -112,12 +113,13 @@ await guarded('J16-O2 in-play page keys', SOURCE, async () => {
     const mid = await readSlider(g.page);
     const pageUpS = await spress('PageUp');
     const pageDownS = await spress('PageDown');
+    // J16b fix round 1 (NOTE 7): the slider keeps the keys themselves, so the game must not prevent them
     const sliderOk =
       start.onSlider &&
-      end.onSlider && Math.abs(end.value - end.max) < 1e-6 &&
-      home.onSlider && Math.abs(home.value - home.min) < 1e-6 &&
-      pageUpS.onSlider && pageUpS.value > mid.value &&
-      pageDownS.onSlider && pageDownS.value < pageUpS.value;
+      end.at.onSlider && Math.abs(end.at.value - end.at.max) < 1e-6 && un(end, 'End') &&
+      home.at.onSlider && Math.abs(home.at.value - home.at.min) < 1e-6 && un(home, 'Home') &&
+      pageUpS.at.onSlider && pageUpS.at.value > mid.value && un(pageUpS, 'PageUp') &&
+      pageDownS.at.onSlider && pageDownS.at.value < pageUpS.at.value && un(pageDownS, 'PageDown');
     await g.page.focus('#book input[type="checkbox"][data-set="chatterSubs"]');
     await g.page.keyboard.press('End');
     await g.page.waitForTimeout(150);
@@ -136,9 +138,12 @@ await guarded('J16-O2 in-play page keys', SOURCE, async () => {
         ok: textOk,
       },
       slider: {
-        start, end, home, mid,
-        PageUp: { onSlider: pageUpS.onSlider, value: pageUpS.value },
-        PageDown: { onSlider: pageDownS.onSlider, value: pageDownS.value },
+        start,
+        end: { onSlider: end.at.onSlider, value: end.at.value, max: end.at.max, key: end.key },
+        home: { onSlider: home.at.onSlider, value: home.at.value, min: home.at.min, key: home.key },
+        mid,
+        PageUp: { onSlider: pageUpS.at.onSlider, value: pageUpS.at.value, key: pageUpS.key },
+        PageDown: { onSlider: pageDownS.at.onSlider, value: pageDownS.at.value, key: pageDownS.key },
         ok: sliderOk,
       },
       pageUpAfterEnd: { atEnd, atPageUp, ok: navOk },

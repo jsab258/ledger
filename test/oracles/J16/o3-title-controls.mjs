@@ -3,11 +3,14 @@
 // Source: R15 review of J16 ("No test for select, textarea or contenteditable", "No test for a text box on the
 // title path"); AX-06 (keys alone); J16's guard in src/main.js.
 // Expected, with each control focused: PageUp and PageDown are not prevented (the game leaves them to the
-// browser), the focus stays on the control, and its value is unchanged. A one-line text box also keeps its
-// caret (PageUp and PageDown have no vertical move there); a text area and a select may move their own caret
-// or choice, which is the point of leaving the key alone. Before J16b's guard (J14's build) the title guard
-// prevented every page key and the panel took the focus. The text box and the text area are added to the open
-// Settings panel by this oracle: the game has no title-path text box of its own, and the review asked for one.
+// browser) and the focus stays on the control. The text box and the text area keep their text; a one-line text
+// box also keeps its caret at 4 because Chromium does not move the caret on PageUp or PageDown in a single-line
+// input (this caret assertion depends on that browser behaviour). A text area moves its own caret natively,
+// and the select may change its own choice (PageDown moves Standard to Small and PageUp back), which the oracle
+// reports and does not forbid: leaving the key to the control is the point. Before J16b's guard (J14's build)
+// the title guard prevented every page key and the panel took the focus. The text box and the text area are
+// added to the open Settings panel by this oracle: the game has no title-path text box of its own, and the
+// review asked for one.
 import { distOf, openGame, report, guarded, installKeyProbe, lastKey } from './lib.mjs';
 const SOURCE = 'R15 review of J16: select, textarea and title-path text box untested; AX-06 keys alone';
 const read = (page) =>
@@ -56,6 +59,8 @@ await guarded('J16b-O3 title path controls', SOURCE, async () => {
     const textUp = await press('PageUp');
     const textDown = await press('PageDown');
     const text = { start: textStart, PageUp: textUp, PageDown: textDown };
+    // selStart === 4 after PageUp and PageDown rests on Chromium's handling of page keys in a single-line input
+    // (they do not move the caret there)
     const textOk =
       textStart.selStart === 4 && textStart.value === 'Meridian1990' &&
       textUp.at.activeId === 'j16b-text' && textUp.key && !textUp.key.prevented && textUp.at.value === 'Meridian1990' && textUp.at.selStart === 4 &&

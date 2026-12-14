@@ -4,7 +4,9 @@
 // screen's playtest boxes (src/end_screen.js).
 // Expected, with a playtest box focused: PageUp and PageDown are not prevented, the focus stays in the box and
 // its text is unchanged (the caret may move: that is the box's own key). Before J16b's guard (J14's build) the
-// in-play listener prevented both keys and the panel took the focus.
+// in-play listener prevented both keys and the panel took the focus. The text typed has no space ("Meridian1990")
+// because the in-play key listener still prevents Space in this text area: a real defect recorded in
+// lane/REPORT.md as an observation for the next order, outside this brief and left untouched.
 import { distOf, openGame, report, guarded, installKeyProbe, lastKey } from './lib.mjs';
 const SOURCE = 'R15 review of J16: textarea untested; AX-06 keys alone; end screen playtest box';
 const read = (page) =>

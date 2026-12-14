@@ -16,6 +16,7 @@ const ORACLES = [
   ['O2', 'o2-play-page-keys.mjs'],
   ['O3', 'o3-title-controls.mjs'],
   ['O4', 'o4-end-textarea.mjs'],
+  ['O5', 'o5-home-pagedown.mjs'],
 ];
 const only = argOf('--only') ? argOf('--only').split(',') : null;
 const results = [];

@@ -7,7 +7,7 @@
 // in sight and PageUp from there moves the focus to a different, visible item. Before J16: each page key on the
 // slider was prevented and sent to the panel, which moved the focus to the last or first item and left the
 // value alone.
-import { distOf, openGame, report, guarded } from './lib.mjs';
+import { distOf, openGame, report, guarded, installKeyProbe, lastKey } from './lib.mjs';
 const SOURCE = 'R14 review F5; AX-06 page keys in panels; slider native keys';
 const readSlider = (page) =>
   page.evaluate(() => {
@@ -51,12 +51,14 @@ await guarded('J16-O1 title path page keys', SOURCE, async () => {
     await g.page.waitForTimeout(300);
     const sel = '#book input[type="range"][data-set="bright"]';
     await g.page.focus(sel);
+    await installKeyProbe(g.page);
     const start = await readSlider(g.page);
     const press = async (key) => {
       await g.page.keyboard.press(key);
       await g.page.waitForTimeout(120);
-      return readSlider(g.page);
+      return { at: await readSlider(g.page), key: await lastKey(g.page) };
     };
+    const un = (r, code) => !!(r.key && r.key.code === code && !r.key.prevented);
     const end = await press('End');
     const home = await press('Home');
     // place the slider mid-way, then check PageUp raises and PageDown lowers
@@ -68,12 +70,13 @@ await guarded('J16-O1 title path page keys', SOURCE, async () => {
     const mid = await readSlider(g.page);
     const pageUp = await press('PageUp');
     const pageDown = await press('PageDown');
+    // J16b fix round 1 (NOTE 7): the slider keeps the keys themselves, so the game must not prevent them
     const sliderOk =
       start.onSlider &&
-      end.onSlider && Math.abs(end.value - end.max) < 1e-6 &&
-      home.onSlider && Math.abs(home.value - home.min) < 1e-6 &&
-      pageUp.onSlider && pageUp.value > mid.value &&
-      pageDown.onSlider && pageDown.value < pageUp.value;
+      end.at.onSlider && Math.abs(end.at.value - end.at.max) < 1e-6 && un(end, 'End') &&
+      home.at.onSlider && Math.abs(home.at.value - home.at.min) < 1e-6 && un(home, 'Home') &&
+      pageUp.at.onSlider && pageUp.at.value > mid.value && un(pageUp, 'PageUp') &&
+      pageDown.at.onSlider && pageDown.at.value < pageUp.at.value && un(pageDown, 'PageDown');
     // PageUp after End: focus a checkbox (not editable in the page-key sense), End to the last item, PageUp moves
     await g.page.focus('#book input[type="checkbox"][data-set="chatterSubs"]');
     await g.page.keyboard.press('End');
@@ -87,9 +90,12 @@ await guarded('J16-O1 title path page keys', SOURCE, async () => {
       atPageUp.index >= 0 && atPageUp.index !== atEnd.index && atPageUp.visible;
     report('J16-O1 title path page keys', SOURCE, !!(sliderOk && navOk), {
       slider: {
-        start, end, home, mid,
-        PageUp: { onSlider: pageUp.onSlider, value: pageUp.value },
-        PageDown: { onSlider: pageDown.onSlider, value: pageDown.value },
+        start,
+        end: { onSlider: end.at.onSlider, value: end.at.value, max: end.at.max, key: end.key },
+        home: { onSlider: home.at.onSlider, value: home.at.value, min: home.at.min, key: home.key },
+        mid,
+        PageUp: { onSlider: pageUp.at.onSlider, value: pageUp.at.value, key: pageUp.key },
+        PageDown: { onSlider: pageDown.at.onSlider, value: pageDown.at.value, key: pageDown.key },
         ok: sliderOk,
       },
       pageUpAfterEnd: { atEnd, atPageUp, ok: navOk },
