@@ -228,3 +228,77 @@ Checked 7 Dec from 14:15 Swiss time against lane-2026-11 and wip, every LEDGER s
 | D14 AAA dead ends unresearched | To add: research jobs on voices, motion routes on his AMD card, clothes and hair; an owner for the 1 Feb check | Cld; Adv | none | 1 Feb |
 | D15 Credit lapses | n07-3, due on the lapse day. To add: start Tue 8 Dec, expiry date checked | Bld | partial | 8 Dec |
 | D16 to D46 | As in PREMORTEM-2026-12-07.md's merged table: guard today and cheapest guard per row | as listed | as listed | 14 Dec |
+
+## Update of 14 Dec 2026 (weekly pre-mortem, PREMORTEM-2026-12-14.md)
+
+Checked 14 Dec from 14:15 Swiss time against lane-2026-11 and stage-1-build, every enabled LEDGER scheduled task's stored prompt, the newest 80 reports rows (and the week's readings) and the 40 newest advisor rows, and the advisor register to 14 Dec 14:05. A fresh Opus checker verified the states below.
+
+### Last week's ways (D1 to D15)
+
+| Way | Change since 7 Dec | State | Date |
+|---|---|---|---|
+| D1 Release forecast | His ruling 7 Dec: end 2027 stands, method first, scope last. The plan that fits it is owed (RUNWAY's 10 Dec page unsent); now W1 | partial | this week |
+| D2 Build share | Flash lane and DeepSeek builder added; the week still spent by Thursday; plan to double throughput owed; now W4 | partial | 21 Dec |
+| D3 Stale rulings | Story, look-first, canon news and release lines in; RULINGS still "rare short bright spells" and 5,245 words against 4,900; now W12 | partial | 21 Dec |
+| D4 Lenses not in the work | Lens card in STAGE-1-PROMPT and the builder's hand-off (what a player will try, each "cannot" met); not in the Flash lane or the job runner; now W44 | set (build only) | lane by 21 Dec |
+| D5 One fragile store | Register kept in the repository since 6 Dec; no commit named per line, no daily check; summaries and two reminders still bound to his desktop; now W17 | partial | 21 Dec |
+| D6 Design moved after the freeze | Story rounds 2 and 3 adopted 7 Dec and brought up into the build before C1 (STATE.json amendments) | fixed | done |
+| D7 Weak checkers | Calibration caught five planted fakes; DeepSeek still faked A1's oracles; 11 amendments (8 by verifiers), unreviewed; now W7 | partial | gate 1 |
+| D8 Fun unmeasured | No bot, no owner; PC off; now W8 | none | 21 Dec |
+| D9 His hands | Readings by a 2-hour task; top-ups, environment tasks, approvals, pastes remain; now W25 | partial | 21 Dec |
+| D10 Blind tests and account 2 | Story readers as headless sessions in an empty folder (7 Dec); gate 1's twins still owed | partial | gate 1 |
+| D11 Pushes, stops, CLAUDE.md | Order saved; HOURLY-TASK at 85%; CLAUDE.md three different texts (main, wip, lane); now W42 | partial | 21 Dec |
+| D12 No watchdog, readings by hand | Reading task every 2 hours (Haiku, from 8 Dec); no check of task runs or a stale reading; now W17, W18 | partial | 21 Dec |
+| D13 Scope unpriced | None: C5b, the police rule and Kimodo added without a size; now W31 | none | 21 Dec |
+| D14 AAA dead ends | Kimodo and MotionBricks read; voices still blocked; Unreal unsized; now W2, W24 | partial | 21 Dec |
+| D15 Credit lapse | His reading: the API credit runs to 8 Jan (not 11 Dec); about US$5 spent; now W21 | partial | 7 Jan |
+| D16 to D46 | Carried into this week's merged table where still open (W numbers); others unchanged from 7 Dec | as 7 Dec | 21 Dec |
+
+### Ways of 14 Dec (W numbers match the merged table's rows)
+
+| Way | Guard (in place, or to add) | Owner | State | Date |
+|---|---|---|---|---|
+| W1 End 2027 does not fit | To add: the owed page with the audit's range and his question 1 | Adv; His | partial | 16 Dec |
+| W2 Unreal year and release unsized | To add: a sizing job on the API credit (faces, clothes, hair, motion, voices, port, live talk cost, store and rating) | Adv | none | 21 Dec |
+| W3 Green below the bar | C5b's judge file (being written). To add: each finish names its outside bar; frames beside it; a second-family judge; frame time on his card | Adv | partial | before C6's verify |
+| W4 Week spent by Thursday | 85% line. To add: weekly split by consumer from rows and token logs; a build share | Adv | partial | 21 Dec |
+| W5 Estimators never corrected | To add: estimate against actual table in the Monday re-plan, feeding the tracker's date | Adv | none | 21 Dec |
+| W6 Made-up limits | Register rule (11 Dec). To add: a source field on every enforced number in STATE and QUEUE, a selftest failing without one | Adv | partial | 21 Dec |
+| W7 Checks bend | Claude check on lane jobs marked for it (7 so far, from 14 Dec; not the build's own Flash builder). To add: oracle amendments to a fresh reviewer; review findings into side_list, blocking | Bld; Adv | partial | before B1 |
+| W8 Fun unmeasured | To add: a cloud playtest bot (Flash with a Claude judge), piloted on S01 before B9 | Adv | none | B9 |
+| W9 Next stage unready, design on pc2 | RUNWAY row. To add: fold each pc2 branch with a reviewer; triage the 113 items | Adv | partial | 21 Dec |
+| W10 Browser look work | His question 2 | His | his | 16 Dec |
+| W11 Money calendar | Warn at US$3; 16 Dec verdict. To add: his question 3; daily credit line in the summary | His; Adv | partial | 21 Dec |
+| W12 Stale rules and prompts | To add: one RULINGS home within its cap; a grep of live prompts for retired wording at each re-plan | Adv | none | 21 Dec |
+| W13 Stand-ins, nobody watching | Lane refuses browser jobs without the real art, and L jobs without Saltline's source. To add: an input proof line in every end row; an hourly health row | Bld | partial | 21 Dec |
+| W14 Question taken as a go | Register rule 13 Dec. To add: each action quotes his go and its time | Adv | partial | in force |
+| W15 Done work forgotten; world moves | Index of 23 Nov; morning Claude-model check. To add: prior-work search in every brief; a monthly field scan of all vendors and tools | Adv; Cld | partial | 21 Dec |
+| W16 Gate 1 unreachable | To add: a dry gate from the current heartbeat task | Adv | none | before B9 |
+| W17 Desktop-bound reminders and readings | 2-hour reading task. To add: stale-reading alarm in the summary; cloud fallbacks | Adv | partial | 21 Dec |
+| W18 Heartbeat off by hand | To add: the summary's first line says whether the heartbeat is enabled and when it last ran | Adv | none | today |
+| W19 Flash verdict reminder outdated | To add: reminder and FLASH-WEEK-RULE rewritten to his 14 Dec words before 16 Dec 12:00 | Adv | none | 16 Dec |
+| W20 Monday re-plan not done | To add: the summary refuses until STATE's Fable block names the week | Adv | none | 21 Dec |
+| W21 API credit unused | To add: list of credit jobs sized to empty it by 7 Jan | Adv | none | 16 Dec |
+| W22 Lane makes paper | To add: shares or faults moved per dollar on the tracker | Adv | none | 21 Dec |
+| W23 Machinery cost | One-change rule. To add: tool-fault hours logged | Adv | partial | 21 Dec |
+| W24 Voices blocked | To add: research job on the credit; his listening page by a date | Adv | none | 21 Dec |
+| W25 His hands | To add: weekly count on the tracker, each with its removal plan | Adv | none | 21 Dec |
+| W26 Approvals still asked | New-document trick for the tracker. To add: list of approval prompts each week | Adv | partial | 21 Dec |
+| W27 1 February check | With question 1 | His | his | 16 Dec |
+| W28 Port becomes a rewrite | To add: porting note at gate 1 | Adv | none | gate 1 |
+| W29 Story too big | To add: size from stage 1's cost per story | Adv | none | C1 |
+| W30 Unmeasured quality | To add: each gate's parts measured or named on his page | Adv | none | gate 1 |
+| W31 Scope grows | To add: net added against closed on the tracker weekly | Adv | none | 21 Dec |
+| W32 Second account | To add: counted; pc2 branches merged or dropped in a week | Adv | none | 21 Dec |
+| W33 Undesigned player acts | Lens card in the hand-off. To add: exploratory play every five greens | Bld | partial | every 5 greens |
+| W34 Old tasks enabled | To add: disable finished one-offs (C5 comparison, the November studies, guards, prior research, checkers, blueprint prep, story tasks) | Adv | none | today |
+| W35 Commit identities | To add: fixed identities before verify_mech lands | Bld | none | before V01 lands |
+| W36 Release plan only in a doc | To add: markdown copy in the repository | Adv | none | 21 Dec |
+| W37 Fable meter unplanned | Reading task reads it. To add: the Monday Fable block (as W20) | Adv | partial | 21 Dec |
+| W38 Updates and tracker | Commit guard in the advisor's own copy only (not in the repository's hooks); timer rule (12 Dec); tracker date still of 11 Dec. To add: the guard in the shared hooks | Adv | partial | 21 Dec |
+| W39 Placeholder characters | Kimodo planned before B1. To add: one complete-person sample before stage 2 | Adv | partial | stage 2 |
+| W40 Tracker fields stale | To add: make_steps.py fails on stale picture, needs and date fields | Adv | none | 21 Dec |
+| W41 Too many moving parts | Summaries. To add: an hourly health row | Bld | partial | 21 Dec |
+| W42 CLAUDE.md out of date | To add: one text for the lane's real sessions | Adv | none | 21 Dec |
+| W43 Advisor bias on models | Fairness rules (8 Dec). To add: blind tables before any recommendation | Adv | partial | 16 Dec |
+| W44 Lessons not in briefs | Lens card in the build. To add: in the lane's LANE.md and the job runner | Adv | partial | 21 Dec |

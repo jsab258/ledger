@@ -146,3 +146,52 @@ With lenses 1 to 19, run before he spoke, the passes would have asked about 10 o
 22. Before anything is built from it, is new work folded into the single design source, and does each hand-off cite all of it?
 23. Is a proxy standing in for the real thing (screenshots for code, a summary for the source, a flat number for a model, a remembered fact for a blind test) where the real thing is reachable?
 24. What work happens off the books (his second account, his own chats, files he carries): does it follow the same rules, and are its cost and its effect on blind tests counted?
+
+## Since the last run (7 Dec 14:15 to 14 Dec 14:15)
+
+From the advisor rows' his_answer fields (advisors 429 to 438), the advisor register (production/lane/advisor/ADVISOR-COMMITMENTS.md, 7 to 14 Dec) and commit messages that name his catch. His release ruling of 7 Dec 16:1x answered the pre-mortem's own question 1 and is not counted here.
+
+| Date | His words or gist | Type | Found first by a session? |
+|---|---|---|---|
+| 7 Dec 16:35 | three Monday items forgotten (the fight ring scout, the 85 gun questions, his 1 to 6 Dec rulings into RULINGS) | T11, T14 | Partly: pre-mortem D3 named the rulings, not the other two |
+| 7 Dec 16:55 | the story page not brought up to date (last 1 Dec) | T9 | Partly: way 23 (his page stale) |
+| 7 Dec 17:25 | the scout ran on Fable at normal effort, not maximum | T14 | No |
+| 8 Dec 07:58 | asked for a reading the advisor already had | T13 | No |
+| 8 Dec 08:31 | the weekly usage page has a separate Fable meter, unread and unplanned | T4, T9 | No |
+| 8 Dec 09:1x | "I don't care about the PC ... if there's nothing for it to do now we can stop it" (the PC kept running idle) | T4 | No (last week's way 25 argued the opposite) |
+| 8 Dec 12:50 | the DeepSeek trial must be 100% fair, no pro-Claude or anti-China bias | T2 | No |
+| 8 Dec 22:50 | "you keep underestimating the usage" | T17 | Partly: way 27 (numbers are first values) |
+| 8 Dec 22:58 | a huge oversight on stage 2: the runway covered stage 1 only | T11, T22 | Partly: ways 1 and 21 (forecast, Unreal route uncosted) |
+| 9 Dec | "Why not reuse those?": 2,159 earlier design questions unused | T12 | No |
+| 9 Dec 21:1x | the advisor has not been objective on Max, Flash and other models | T2 | No |
+| 11 Dec 13:41 | "your list of suggestions is very thin": DeepSeek and API credit idle while the build waits | T4 | Partly: ways 15 and 26 (credit, burst use) |
+| 11 Dec 17:04 | "Why 75? It was never 75" (a session's figure enforced as his line) | T14 | Partly: way 11 (stops split) |
+| 11 Dec 22:45 | "they all look like absolute shit vs saltline" (C5 green far below the bar) | T2, T1 | Partly: way 18 (quality on paper only) |
+| 11 Dec 22:54 | "Why blender? Saltline didn't need that. Why can't we just read saltline's code" | T16, T12 | No |
+| 12 Dec 07:40 | the look is C5 to C7's job; the lane was making its own (and a Fable test now too expensive) | T15 | No |
+| 12 Dec 07:4x | "9h for this??" (a look job planned at nine hours) | T4 | No |
+| 12 Dec 14:1x | hourly updates missed from 11:55; he had to ask | T9 | No (same type as 21 Nov) |
+| 12 Dec 17:37 | "You havent had this days jobs under control at all": jobs ran all night on placeholder art, unreported | T10 | No |
+| 12 Dec 18:15 | "Make sure meridian line is always up to date. always" | T9 | Partly: way 23 |
+| 12 Dec 18:41 | no even pacing: use the API credit early wherever it saves the weekly allowance | T4 | Partly: way 15 |
+| 13 Dec 16:39 | "Dont start anyzhing. I just asked. I will tell you to start" | T15 | No |
+| 13 Dec 16:40 | Kimodo was trialled before (30 Nov), forgotten | T12, T24 | No |
+| 14 Dec 07:4x | page writes still asked him for approval (7 minutes waiting) | T13 | Partly: way 36 (marked fixed) |
+| 14 Dec 08:10 | the biggest lever is Flash working reliably at high volume; the credit may burn in hours | T16 | No |
+| 14 Dec 08:51 | his DeepSeek reading: US$11.81 left, the lane had booked US$12.97 against a real US$9.19 | T17 | No |
+| 14 Dec 12:02 | pick up the pace | T4 | Partly: D2 and way 26 |
+
+Score since the last run: 27 catches; sessions first on none, partly on 11, he alone on 16. All but four are types already on file; the new kinds are a session's own figure enforced as his (26), estimates never set against actuals (27), jobs run unwatched on stand-ins (28) and the next stage unprepared (29).
+
+## Would this week's three passes have found them? (the method tested, 14 Dec)
+
+With lenses 1 to 24, run before he spoke, the passes would have asked about 13 of the 27 (lenses 1, 2, 3, 4, 5, 7 and 10). They would have missed: the C5 look green yet far below the bar he compares with (nothing asked what he would set it beside); the Fable meter (nothing listed every meter); the invented 75% (nothing asked who set each line); the usage and credit estimates (nothing compared an estimate with what happened); the night's jobs on placeholder art (nothing asked whether a running job proves its inputs, or who watches it); stage 2's design (nothing looked past the current stage); the unfair comparison (nothing asked how a comparison is made fair). Lenses added 14 Dec, used in this week's passes:
+
+25. What is each step's real bar: is it judged beside the best example he would compare it with, or only against our own sheet; and is each comparison fair (same inputs, blind, rules set first, judges from more than one family)?
+26. Is every line, cap, stop and threshold in force one he set, or a figure a session made up and then enforced?
+27. Is every estimate (usage, cost, hours, dollars) compared with what happened, and the estimator corrected?
+28. Does each running job prove its inputs are real and say so when it ran on a stand-in, and is anyone watching it while it runs?
+29. What comes after the current stage: is the next stage's design, owner and size ready before this one ends, all the way to release?
+30. Every meter and limit that can stop the work (weekly allowance, the Fable meter, session windows, credits and their expiry, disk): is each read and planned against?
+
+The deeper miss is unchanged from 7 Dec: the passes find the type a week late, and the guard is still not set. Of the 11 partly-first catches, 9 sat on last week's list without a working guard.
