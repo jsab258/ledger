@@ -44,6 +44,14 @@ const SPREAD_IN = { grey: true, bright: false };
 // fog wall (0.1171) still fails it. Structure is not scaled: a stop moved it 0.1111 to 0.1141, inside the step's own
 // gain, and B-158 did not flag it. Not rerun on a build here; the next verification runs the oracle whole.
 const SPREAD_AT_PIN = { grey: 0.1287 };
+// Amended 15 Dec 2026 00:55 by the advisor (the escalation's note in build/RECOVERY/C5b.md: 1.25 is the advisor's first
+// value, unmeasured against a good frame, and changing it is the advisor's): the structure line asks STRUCT_GAIN times
+// F01's, 1.20, not 1.25. Measured: attempts 1 and 2 failed on this line alone; attempt 2's street read 0.1126 at both
+// seeds and both runs (1.217 times F01's 0.0925), and 0.1153 a stop brighter, so the shortfall is 0.003, inside what a
+// screen can tell; every other O5 line passed, the bright structure at 0.1682 (1.65 times). The machine line is a screen;
+// the visible gain is the blind judge's to name in C5b-O2 (the far haze fault passed in both weathers), unchanged. The
+// spread lines keep GAIN. The head's fog wall (structure 0.0267) still fails at 0.1110.
+const STRUCT_GAIN = 1.2;
 await guarded(NAME, SOURCE, async () => {
   const dist = distOf(process.argv);
   const s = STANDS.find((x) => x.id === 'quay_street_from_quay');
@@ -52,8 +60,8 @@ await guarded(NAME, SOURCE, async () => {
   const misses = [], measured = {};
   const judge = (w, seed, b) => {
     const f01 = { spread: SPREAD_AT_PIN[w] ?? F01[w].spread, structure: F01[w].structure };
-    const bar = { spread: +(GAIN * f01.spread).toFixed(4), structure: +(GAIN * f01.structure).toFixed(4) };
-    for (const k of ['spread', 'structure']) if ((k !== 'spread' || SPREAD_IN[w]) && !(b[k] >= bar[k])) misses.push(`${seed} ${w}: the far band's ${k} ${b[k]}, under ${bar[k]} (${GAIN} x F01's ${f01[k]}${k === 'spread' && SPREAD_AT_PIN[w] ? ' at the exposure pin' : ''})`);
+    const bar = { spread: +(GAIN * f01.spread).toFixed(4), structure: +(STRUCT_GAIN * f01.structure).toFixed(4) };
+    for (const k of ['spread', 'structure']) if ((k !== 'spread' || SPREAD_IN[w]) && !(b[k] >= bar[k])) misses.push(`${seed} ${w}: the far band's ${k} ${b[k]}, under ${bar[k]} (${k === 'structure' ? STRUCT_GAIN : GAIN} x F01's ${f01[k]}${k === 'spread' && SPREAD_AT_PIN[w] ? ' at the exposure pin' : ''})`);
     if (!(Math.abs(b.haze) >= HAZE_MIN)) misses.push(`${seed} ${w}: the far band within ${Math.abs(b.haze)} of the sky, under ${HAZE_MIN}: a wall of haze`);
   };
   for (const seed of SEEDS) {

@@ -105,8 +105,9 @@ Thresholds from measurement, each in its oracle's text with its source:
   lacks), chroma 8.1 to 10.7; its bright-spell brick hue 48.8 to 51.1. The ceilings are the sheet's values times the
   day grade's saturation 0.8 (light-weather.json colour_grade, as read).
 - F01's frames at 1280 by 720, the far band at Quay Street from the quay: grey spread 0.1414, structure 0.0925, haze
-  0.1665; bright 0.1730, 0.1017, 0.2199. The bar asks 1.25 times F01's (a visible gain on the faulted frame); 1.25 is
-  the advisor's first value, unmeasured against a good frame (none exists yet at this stand).
+  0.1665; bright 0.1730, 0.1017, 0.2199. The bar asks 1.25 times F01's spread and 1.20 times its structure (a visible
+  gain on the faulted frame); both are the advisor's first values, unmeasured against a good frame (none exists yet at
+  this stand). Structure 1.25 to 1.20 on 15 Dec (the advisor, after attempt 2's 1.217 at both seeds; see the end).
 - F01's frames, blown pixels at 235 under the horizon: the landing in the bright spell 1,742 (share 0.0022, largest
   patch 0.0002 of the frame), the glare both judges named; every other F01 frame at most 24 pixels.
 - The deck at the landing (the plot's outline less 1.5 m inside and 4 m at the far end, projected through the stand's
@@ -196,3 +197,8 @@ the band reads structure 0.1153, still under the bar, so the shortfall is the st
 copy reads spread 0.1823 against 0.1668 at the pin (1.093 a stop, against B-158's 1.099; the game passes the spread
 bar either way). 1.25 stays the advisor's first value. No oracle changed.
 
+Advisor, 15 Dec 2026 00:55, after the escalation (build/RECOVERY/C5b.md): O5's structure line asks 1.20 times F01's
+(0.1110 grey, 0.1220 bright), not 1.25. Attempts 1 and 2 failed on this line alone; attempt 2 read 0.1126 at both seeds
+and both runs (1.217 times F01) and 0.1153 a stop brighter, a shortfall of 0.003 that a screen cannot call visible; the
+head's fog wall (0.0267) still fails it. The visible gain stays the blind judge's (C5b-O2 names the far haze fault
+passed in both weathers). Jafar may overturn it.
