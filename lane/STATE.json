@@ -2,7 +2,24 @@
  "id": "J30",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261214-2007",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 2.9,
+   "dollars": 0.0539,
+   "tokens": {
+    "fresh_input": 117348,
+    "cache_read": 3294848,
+    "cache_write": 0,
+    "output": 44066
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 2.9,
  "dollars": 0.0539
 }
