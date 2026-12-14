@@ -556,7 +556,7 @@
   },
   {
    "id": "order",
-   "verb": "order a man at his side (with me, wait here, watch that, fetch him, take this there, drive, lean on him)",
+   "verb": "order a man at his side (with me, wait here, watch that, fetch him, take this there, drive, lean on him; with a gun, the four gun orders: cover me, go round, hold, out)",
    "group": "talk",
    "pad": "the pick (LB): D-pad up and down step to the order, A gives it to the man or place faced; driving, the right stick steps it; in a fight, call his men on the pick's ring",
    "keys": "Tab, then the order's number, given to the man or place faced",
@@ -573,8 +573,8 @@
    "stage": 1,
    "core": true,
    "status": "designed",
-   "source": "1.7.1, 1.7.4",
-   "src": "1.7.1, 1.7.4"
+   "source": "1.7.1, 1.7.4; CS-40, GUNFIGHT-RULES-2026-12.md (the four gun orders)",
+   "src": "1.7.1, 1.7.4; CS-40, GUNFIGHT-RULES-2026-12.md (the four gun orders)"
   },
   {
    "id": "send",
@@ -1341,6 +1341,7 @@
    "facts": "the gun's history",
    "seen": "anyone with sight when shown; a shot by its bands (CS-45)",
    "stage": 3,
+   "lab_stage": 1,
    "core": false,
    "status": "designed",
    "source": "1.3.10, RT-10, CS-46; GUN-CLOSE-1 (7 Dec 2026: the short press shows)",
@@ -1363,6 +1364,7 @@
    "facts": "the counts in the gun and the box (G13 rule 5)",
    "seen": "anyone with sight (a gun shown)",
    "stage": 3,
+   "lab_stage": 1,
    "core": false,
    "status": "designed",
    "source": "CS-46, G13 rule 5; TLOU2's press, R in GTA V and RDR2; the shoot row's hand-over; CONTROLS-1 (7 Dec 2026, his yes 18:03)",

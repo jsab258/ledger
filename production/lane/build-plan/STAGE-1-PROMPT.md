@@ -249,7 +249,7 @@ Routes: P R.
 Builds: 1.2.1 1.2.2 FIT-G2 4.6.1 INV-26 verb:drive.
 Reads: 8.11.2; data/vehicles.json, tune.json.
 Proves: lab-driving.
-Finish: the driving study's car is the cab, at the game's 60 logic steps a second (the cab's own physics at 120 substeps a second inside it); one seed and one recorded input, applied at the same logic step, end in the same saved state (the game's save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door's frames call, feeding the game's own accumulator and stopping at 600 steps). From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
+Finish: the driving study's car is the cab, at the game's 60 logic steps a second (the cab's own physics at 120 substeps a second inside it); one seed and one recorded input, applied at the same logic step, end in the same saved state (the game's save text) when the step counter reaches 600 logic steps played as 10 real seconds at 30, 60 and 144 frames a second (the door's frames call, feeding the game's own accumulator and stopping at 600 steps). Door check: a 144 fps frames call with a true step accumulator, a frames call when untilSteps is already met, and a frames call that also carries steps. From C5 (LOOK-FIRST-1): the cab distinct by shape and light through AX-11's three colour-blind simulations, a fresh reviewer naming it.
 Routes: P R.
 
 ### B3 The driving yard
@@ -270,26 +270,26 @@ Routes: P R.
 
 ### B5 The fight ring
 1.7; 0.9 to 1.4 h; first, scout, Fable.
-Builds: 1.3.8 1.3.12 CS-29 CS-30 RT-11 FIT-P17 FIT-P18 CS-04 CS-09 CS-11 6.11.4 LAB-RING-1V1 LAB-RING-2V1 LAB-RING-RON LAB-RING-KNIFE LAB-RING-TAKEDOWN LAB-RING-TEMPERS CS-06 1.3.6.
+Builds: 1.3.8 1.3.12 CS-29 CS-30 RT-11 FIT-P17 FIT-P18 CS-04 CS-09 CS-11 6.11.4 LAB-RING-FISTS LAB-RING-1V1 LAB-RING-2V1 LAB-RING-RON LAB-RING-KNIFE LAB-RING-TAKEDOWN CS-06 1.3.6.
 Reads: CS-03; build/notes/SCOUT-fight-ring.md; blueprint/combat/SIM.
 Proves: lab-fight.
-Finish: the six drills whole by pad; careful and masher bots, 2,000 runs a drill and temper; decided fights within 5 points of results.json (careful two on one about 40% won, the masher under 10%; the careful choke about 87%).
+Finish: the six drills whole by pad; careful and masher bots, 2,000 runs a drill and temper; decided fights within 5 points of results.json, or within 6.11.1's stated allowance where the simulator's bot had none (careful two on one about 40% won, the masher under 10%; the careful choke about 87%); its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B6 Sight and sound
-1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
+2.1; 1.2 to 1.8 h; first, Fable.
+Builds: 1.4.2 1.4.3 2.2.3 2.2.4 G12 6.11.5 CS-12 LAB-STEALTH-LIGHTDARK LAB-STEALTH-NOISYFLOOR.
 Reads: FOUNDATION B.4; CS-12; data/light-weather.json, map.json.
 Proves: lab-stealth: light and dark, noisy floors.
-Finish: both drills whole; over 2,000 runs a scene the careful bot is within 5 points of CS-12 (dark doorway 99.6%, unlit street 86%, under a lamp 19%, by day 7%, metal deck 25%). From C5 (LOOK-FIRST-1): the light cue at the frame's corners through AX-11's three colour-blind simulations, a fresh reviewer naming its meaning.
+Finish: both drills whole; over 2,000 runs a scene the careful bot is within 5 points of CS-12, or within 6.11.1's stated allowance where the simulator's bot had none (dark doorway 99.8%, unlit street 86.8%, under a lamp 18.7%, by day 6.4%, metal deck 25.2%). From C5 (LOOK-FIRST-1): the light cue at the frame's corners through AX-11's three colour-blind simulations, a fresh reviewer naming its meaning; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R. Records: the sight and sound map (G12); a save bump only if a field is saved.
 
 ### B7 The stealth yard
-1.3; 0.7 to 1.1 h; first, Fable.
-Builds: 1.1.5 1.1.6 1.2.6 CS-28 1.4.1 CS-12 1.6.11 6.11.5 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
-Reads: G12 1.4.2 1.4.3; data/verbs.json.
+0.9; 0.5 to 0.8 h; first, Fable.
+Builds: 1.1.5 1.1.6 CS-28 1.4.1 1.6.11 LAB-STEALTH-GLANCE LAB-STEALTH-FOOTTAIL verb:crouch verb:hide verb:follow.
+Reads: 6.11.5 CS-12 G12 1.4.2 1.4.3; data/verbs.json.
 Proves: lab-stealth: the glance, the foot tail.
-Finish: both drills whole by pad; in 100 foot-tail runs the target looks back at gaps of 20 to 40 s; B6's shares still hold.
+Finish: both drills whole by pad; in 100 foot-tail runs the target looks back at gaps of 20 to 40 s; B6's shares still hold; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B8 The player's gun
@@ -297,31 +297,31 @@ Routes: P R.
 Builds: 6.11.6 LAB-RANGE-TARGETS LAB-RANGE-MOVING LAB-RANGE-REVOLVER-SAWNOFF LAB-RANGE-HEARD-AFAR CS-23 RT-10 CS-46 CS-45 GF-RELOAD GF-SHOT-BANDS 1.3.10.
 Reads: CS-31 AX-05; blueprint/combat/GUNFIGHT-RULES-2026-12.md; data/verbs.json, sounds.json, tune.json.
 Proves: lab-range.
-Finish: the four drills whole; 2,000 aimed shots a case within 5 points of the simulator (revolver: arm at 3 m 63%, legs at 8 m 47%, body at 8 m 79%); six shots then the click; CS-45's golden band rows; every shot heard by mix().
+Finish: the four drills whole; 2,000 aimed shots a case within 5 points of the simulator, or within 6.11.1's stated allowance where the simulator's bot had none (revolver: arm at 3 m 64.1%, legs at 8 m 47.2%, body at 8 m 76.5%; sawn-off: body at 3 m hit 100.0%, kills 49.5%); six shots then the click heard by mix() as the empty-click row the builder adds as its first value; the range lab offers shoot and reload from stage 1, and the town keeps them at stage 3; CS-45's golden band rows; every shot heard by mix() under the name of the data/sounds.json row the builder adds as its first value; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B8b Armed men and cover
 2.1; 1.2 to 1.8 h; first, Fable.
 Builds: LAB-RANGE-COVER-HARDSOFT LAB-RANGE-ARMED-MEN LAB-RANGE-HOLDUP CS-36 CS-37 CS-39 CS-42.
-Reads: CS-23 CS-46 CS-10; data/cover.json.
+Reads: CS-23 CS-46 CS-10; blueprint/combat/COVER-PENETRATION-2026-12.md; data/cover.json.
 Proves: lab-range.
-Finish: the lab tests of CS-36, CS-37, CS-39 and CS-42 pass, CS-37's car-door share at 2,000 shots; every listed prop has a cover kind.
+Finish: the lab tests of CS-36, CS-37, CS-39 and CS-42 pass; CS-37's test passes at its Standard's counts and angles, within 5 points of data/cover.json's table; every prop in data/map.json's props list carries a class from data/cover.json (and a thickness where the class has a band), or is marked no cover; prop_kinds is in data/cover.json keyed by the nine kinds in data/map.json's props.kinds, each a class from data/cover.json's eleven rows with band_unit and thickness where the class has a band, or class none for litter, its rows the builder's first values logged in DECISIONS.md; each class's impact sound and the punch-through sound are heard by mix() under the names data/cover.json gives (cover.impact.<class>, cover.impact.tyre, cover.through), named by data/sounds.json rows the builder adds as its first values (13 rows); its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B8c Crews, flanks and the hunt
 2.1; 1.2 to 1.8 h; first, Fable.
 Builds: LAB-RANGE-PINNED-FLANKER LAB-RANGE-COUNTING-SHOTS LAB-RANGE-HUNTED-MAN CS-38 CS-40 CS-41.
-Reads: CS-36 CS-37 CS-39; data/cover.json.
+Reads: CS-36 CS-37 CS-39; data/cover.json, verbs.json.
 Proves: lab-range.
-Finish: the lab tests of CS-38, CS-40 and CS-41 pass; the three drills whole by pad twice from one seed.
+Finish: the lab tests of CS-38, CS-40 and CS-41 pass; the three drills whole by pad twice from one seed; its lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, checked over every drill start's drawn scene.
 Routes: P R.
 
 ### B9 The labs page
 0.9; 0.5 to 0.8 h; volume, Fable or Opus.
-Builds: 9.9.
-Reads: 6.11.1 to 6.11.6.
+Builds: 6.11.1's labs page (published at B9; a COVERAGE-1.csv row 'labs-page' under part 6.11.1, built_in_step B9, oracle folder test/oracles/B9/, driver test/drivers/labs-page/). 9.9 is machinery with no coverage row and is not built here.
+Reads: 6.11.1 to 6.11.6; 5.12.5 5.12.1.
 Proves: the labs page.
-Finish: the published page opens to Labs and every drill starts; the row asking for his notes is written. From C5 and C6 (LOOK-FIRST-1): every lab's materials and props carry C5's grime (5.12.5) and C6's wet rows, and no lab shows a black frame.
+Finish: the published page opens to Labs and every drill starts; the row asking for about 20 minutes on his pad and his notes is open in production/approvals/needs-you/items.json (BUILD-METHOD 4.5), its text naming the labs page link. From C5 and C6 (LOOK-FIRST-1): a read-only sweep re-runs each lab's grime and wet-row check at every lab's first drill start, with no fixes at B9, and no lab frame is black: at each lab's drill start and every 30 ticks of its first 300, a screenshot decoded at 160 by 90 has a near-black share at or under 0.9 at black_level 24 (C5-O4's bar).
 Routes: P.
 
 ### C1 The crowd
@@ -382,10 +382,10 @@ Routes: P S R.
 
 ### C7b The rest of the Hook and its traffic
 1.7; 0.9 to 1.4 h; first, Fable.
-Builds: 4.1.2 4.1.3 GD-01 FIT-G1 4.2.2 4.3.6 4.5.1 1.2.5.
+Builds: 4.1.2 4.1.3 GD-01 FIT-G1 4.2.2 4.3.6 4.5.1 1.2.5 1.2.6.
 Reads: 4.1.1 4.1.5 4.2.1; data/map.json, vehicles.json.
 Proves: S02's way to the chapel.
-Finish: the way from the office to the chapel driven among traffic; the travel time across the map as GD-01 sets it; other drivers always brake for people.
+Finish: the way from the office to the chapel driven among traffic; the travel time across the map as GD-01 sets it; other drivers always brake for people; the car tail whole by pad: a target car held at two junctions is a doubt and at three is made, on G12's car line.
 Routes: H P S.
 
 ### C8 Fares by landmark
