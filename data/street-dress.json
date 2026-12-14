@@ -679,7 +679,7 @@
   {
    "id": "moorings",
    "what": "boats riding in the harbour and lying at the quay, and their buoys; size: length, beam, freeboard",
-   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (four cobles off the working quay, three off the landing, two trawlers alongside east of the street, ten buoys); the six boats between 246 and 384 m, lying across the view from the foot of Quay Street, and the three trawlers at the fish dock quay (493 to 529 m) are the builder's, on the same generator",
+   "src": "F01 (production/lane/blueprint/look/F01-fable-quay-street/src/60z-street.js), his pick of 14 Dec 13:39 (four cobles off the working quay, three off the landing, two trawlers alongside east of the street, ten buoys); the six boats between 246 and 384 m, lying across the view from the foot of Quay Street, and the three trawlers at the fish dock quay (493 to 529 m) are the builder's, on the same generator; so is the third trawler alongside the working quay, at 232 m (B-156)",
    "items": [
     {
      "kind": "coble",
