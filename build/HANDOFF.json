@@ -2,31 +2,26 @@
  "kind": "slice",
  "step": "C5b",
  "attempt": 2,
- "slice": 2,
- "run": "hb-20261214-2127-build",
+ "slice": 3,
+ "run": "hb-20261214-2246-build",
  "model": "Claude Fable 5.2",
- "written": "2026-12-14T22:35+01:00",
- "status": "oracle flagged",
+ "written": "2026-12-14T23:36+01:00",
+ "status": "paused",
  "what_changed": [
-  "The far end of the quay road is now a road on a bridge with water beside it. Before, ground paving lay over the Old Basin's mouth and over the bridge, and showed as one pale slab.",
-  "The Old Basin has water. It had none.",
-  "The far road past the built street is wet road like the near road. It mirrors the sky when seen flat.",
-  "A house end with no neighbour now has a window on each upper floor. Mickey's wall on Quay Street and Metcalfe's gable each have one.",
-  "The far sea now meets the sky with no dark line (one number, 0.8 to 0.92). The brick colour check still passes.",
-  "A third trawler lies at the working quay.",
-  "Found and flagged for the verifier (B-158): the far band's spread bar on the grey day comes from a picture one stop brighter than the game may draw the day. The game's own street, drawn a stop brighter in a scratch copy, passes that bar.",
-  "The far band's other grey line, structure, moved from 0.105 to 0.112 and 0.113 of 0.1156. It is still 0.003 short.",
-  "The runs the last slice owed were made on its build: C5's oracles and A1's frame test pass there. A1's tick budget failed once with the builder's own probe running beside it, and passes alone on the new build.",
-  "A new builder's probe names what a pixel of a stand really is. It found the paving over the bridge.",
-  "On the new build C5's six machine oracles pass at both seeds, and A1's tick budget and frame test pass alone.",
-  "Three decision lines, B-156 to B-158."
+  "The parked cars are now the driving study's car, as he asked. Each has a shaped body with a crease along its side, glass you can see through to seats and a steering wheel on the right, door mirrors, wipers, door lines, black rubbing strips, bumpers, wheel trims, lamp lenses and number plates you can read.",
+  "All four kinds are made this way: small hatch, family saloon, estate and van. Five cars stand on the street: three hatches and two saloons. The estate and the van were looked at on a test copy, since none is parked in the drawn part of town.",
+  "The cars this attempt made before are gone. There is one car code, not two.",
+  "The pale patch on the road under a car is gone. The road under a parked car is dry and dark.",
+  "The paint has a shine and the glass reflects the street.",
+  "One machine check is still red. The far end of the street in the grey day reads 0.112 to 0.116 against a bar of 0.1156, and passed one time in six. The reading moves with where the rain streaks fall. The street alone, with no streaks, reads 0.110.",
+  "The far end's other line, which the verifier ruled on, now passes.",
+  "Each car still needs its judge's verdict beside the study's own car. The builder cannot give it."
  ],
  "files_touched": [
+  "src/render/parkedcars.js",
   "src/render/maptown.js",
-  "src/render/dress.js",
-  "data/look.json",
   "data/street-dress.json",
-  "test/builder/c5b_what_is_there.mjs",
+  "data/look.json",
   "build/DECISIONS.md",
   "build/PROGRESS.md",
   "build/HANDOFF.json"
@@ -34,168 +29,135 @@
  "failing_oracles": [
   {
    "oracle": "C5b-O5",
-   "last_error": "build d3d696cca307, both seeds, the grey day at Quay Street from the quay. Spread 0.1664 and 0.1660, under 0.1767: flagged impossible (B-158), since the bar is 1.25 times the spread of a frame one stop brighter than the data's pin; the same street a stop brighter reads 0.1814 on a scratch copy. Structure 0.1124 and 0.1130, under 0.1156: not flagged, 0.003 short, the next slice's work. Passing on both seeds: bright structure 0.1695 of 0.1271; the band 0.18 (grey) and 0.15 (bright) from the sky, of 0.08."
+   "last_error": "build 34272f72761e, the grey day at Quay Street from the quay. Spread passes since the ruling on B-158: 0.1659 to 0.1675 of 0.1609. Structure, three runs by two seeds on this one build: 0.1126 and 0.1161; 0.1141 and 0.1139; 0.1123 and 0.1133, of 0.1156: one pass in six. The reading moves with the rain streaks' place, which rides the machine's clock (B-161); with no streaks drawn (a scratch copy) the street reads 0.1101, the same twice. Passing: bright structure 0.1682 of 0.1271; the band 0.18 (grey) and 0.15 (bright) from the sky, of 0.08."
   },
   {
    "oracle": "C5b-O3",
-   "last_error": "build d3d696cca307, both seeds: judge owed. The only misses are the five cars' pass records (pc_01 dunmere_tarn-d48b424b, pc_02 dunmere_tarn-eeb97b53, pc_03 harwick_carrow-c187cb50, pc_04 orsett_vale-776c36b2, pc_05 dunmere_fenn-5df26398; the hashes are the last slice's, the cars were not touched). Every machine screen passes: marked, listed, 12,998 or 13,190 triangles, none loose in a road, no stray car pixels."
+   "last_error": "build 34272f72761e, both seeds: only the five cars' pass records are missing (pc_01 to pc_05; every model hash is new with the port). Each is marked, listed, one of the four classes, right-hand drive, no badge, a prefix plate, 7,498 or 7,694 triangles; nothing loose in the road."
   },
   {
    "oracle": "C5b-O2",
-   "last_error": "judge owed: no verdicts record (C5B_VERDICTS). Not run. The builder's own view: the far end now reads as a road, a bridge and a dock; the grey day is still short of F01 in texture from the quay stand (the brick blurs, the boards' lettering is small), and the cars are plain close up."
-  }
- ],
- "flagged_oracles": [
+   "last_error": "not run: the blind judge's records (grey day, bright spell, the five faults, each class's close-ups beside the study's own car) are not the builder's to write."
+  },
   {
-   "oracle": "C5b-O5",
-   "decision_line": "B-158"
+   "oracle": "C5b-O7",
+   "last_error": "not run as an oracle. Its parts apart: C5's O1 to O5 and O7 pass at both seeds on build e7abf140de69 (the commit before the last, before the dry patch and the clear coat); A1's O2 and O10 pass alone on build 34272f72761e."
   }
  ],
+ "flagged_oracles": [],
  "open_items": {
   "not_designed": [
-   "A player will walk east onto the basin bridge. It now reads as a bridge with water both sides, and there is still nothing to stand on past the drawn zone.",
-   "He will look down into the Old Basin for boats or steps. It is bare water: no quay wall on its land sides, no boat, no ladder.",
-   "He will look for the room behind a gable window. There is none: an upper floor is solid, as behind the front's windows.",
    "A player will walk into a parked car and pass through it. The simulation does not know the cars stand there: nothing stops Frank or a driven car.",
-   "He will try a parked car's door, or try to take it (1.2.10 says every vehicle can be taken). These five are pictures only: no door, no owner's reaction, no alarm.",
-   "He will look for the same car again tomorrow at the same kerb. The cars never leave, by day or night, and their owners (street residents in the data) never use them.",
-   "He will look into a car for something on the back seat (load_spaces: seen through the window). The inside holds seats and a wheel and nothing else.",
-   "A player will read an A board and find only the shop's name and trade: no price, no offer, no hours. The board also stands out when its shop is shut: nobody takes it in.",
-   "He will walk into an A board, a bin or a bench and pass through it. The dressing still stops nobody and nothing on it can be used.",
-   "He will look for a television through a window under an aerial: the aerials are roof dressing only, and no room knows of them.",
-   "Still open from slices 1 to 3: a patch of cloud shade never moves or lifts while a spell lasts, and the sky's cloud does not match it; nothing is dry under cover; the ferry lies at the stage at every hour and no boat moves; only the oracles' switch lights a spell and it ends in one step; puddles do not splash; cars cast no shadow (there are none)."
+   "He will try a parked car's door, or try to take it (1.2.10 says every vehicle can be taken). These five are pictures only: no door opens, no owner reacts, no alarm.",
+   "He will look through the glass for something on a seat (load_spaces: seen through the window). There are seats, a shelf and a wheel, and nothing lies on them.",
+   "He will look for the same car gone tomorrow. The cars never leave, by day or night, and their owners (street residents in the data) never use them.",
+   "He will expect a parked car's lamps to light at dusk, its glass to bead with rain or its wipers to have cleared an arc. The lenses are unlit, the glass is clean and the wipers rest.",
+   "He will look for a car's picture in the wet road beside it. The wet ground mirrors the sky only; only the patch under the car is dry.",
+   "Still open from earlier slices: nothing to stand on past the drawn zone on the basin bridge; the Old Basin is bare water with no quay wall, boat or ladder; no room behind a gable window; A boards, bins and benches stop nobody and say only a name; a cloud's shade never moves while a spell lasts; nothing but a parked car's patch is dry under cover; the ferry lies at the stage at every hour; puddles do not splash."
   ],
   "cannots": [
    {
-    "what": "C5b-O5's grey spread line cannot pass at the data's exposure, as far as the builder can find (B-158, flagged).",
-    "workaround_tried": "Measured on real builds: the far sea meeting the sky +0.0004, a third trawler +0.0009, the land off the basin -0.0013, gable windows and the wet far road +0.0004. A scratch copy a stop brighter passes (0.1814). No exposure was touched and nothing re-toned."
+    "what": "C5b-O5's grey structure line could not be earned this slice: the street alone reads 0.1101 of 0.1156, and the rain's streaks add 0.002 to 0.006 by where they fall.",
+    "workaround_tried": "The ported cars did not move it (0.1120 to 0.1129 before and after, the stands tool). The street's own mirror in the wet ground was tried on a scratch copy (the game's existing mirror pass, F01's method): it changed nothing in the quay stand's picture, capped or not, so it is not wired right yet and says nothing of its worth. Weighed and left: a ground floor window on the gable (only its head would fall in the band); name plates and the bridge's lamp columns (drawn already, under a pixel there)."
    },
    {
-    "what": "C5b-O5's grey structure line is still 0.003 short (0.1124 and 0.1130 of 0.1156).",
-    "workaround_tried": "Gable windows and the wet far road gave 0.004, the far sea meeting the sky 0.006, a trawler 0.002. A painted gable sign was dropped: from the stand it hides behind Mickey's block unless set off centre for the measure."
+    "what": "C5b-O5's record cannot be the same twice: the rain's streaks ride the machine's clock even on the stepped clock (B-161).",
+    "workaround_tried": "Measured only: six readings on one build, and a scratch copy with no streaks that reads the same twice. Not mended this slice: the picture's time is main.js's, and a change there owes A1's and C5's runs again, which the clock did not leave."
    },
    {
-    "what": "The Old Basin's quay walls could not be drawn in the time: only level quay edges are walled.",
-    "workaround_tried": "The land's cells over the water are left out, so the land ends in a bare edge above the basin, behind the terrace from every stand (B-156)."
-   },
-   {
-    "what": "The door could not be made to ask the look after each step: src/door.js is guarded (the harness or the oracles import it).",
-    "workaround_tried": "The measure is drawn when a run of steps is presented, and a cut settles the eye at once (B-153). Left open: inside one long run of steps with no cut, the eye lags by the run's length."
-   },
-   {
-    "what": "The cars' shapes could not be checked against period photographs: none is in the copy and none may be fetched.",
-    "workaround_tried": "Class shapes set down from memory as builder's first values in data, each marked as waiting on the photographs (B-154)."
-   },
-   {
-    "what": "Cars cannot pass C5b-O3 from the builder's side alone: each needs a judge's record at its model hash.",
+    "what": "Cars cannot pass C5b-O3 from the builder's side alone: each needs a judge's record at its model hash, beside the study's own car.",
     "workaround_tried": "Everything a machine screens passes; a class a judge fails comes off by one number in data (car_classes_on_street)."
    },
    {
-    "what": "37 of the zone's 45 sign props still cannot be drawn honestly: no shop's door within 6 m, and the map gives a sign no words.",
-    "workaround_tried": "Eight became A boards with the plot's own name and use. F01's board lines (its own writing) were not copied; a road sign's face was thought of and left, since no row says which sign."
+    "what": "The estate and the van could not be seen in the game as it stands: the data parks no van, and its one estate is on a road outside the drawn zone.",
+    "workaround_tried": "Both were drawn on a scratch copy outside the repository with two cars' models swapped (never committed): listed, 7,888 and 7,728 triangles, no fault (B-160)."
    },
    {
-    "what": "Still true from slices 1 to 3: the cloud's shade cannot drift honestly under a still sky (B-142); a figure's shadow cannot be sharp in one shadow box 300 m across (B-144); the zone's east limit sits in guarded data/tune.json (B-128); a saved field cannot bump the save version (B-129); the Hook sheet is not in this copy; the materials are Lambert and carry no roughness; no graphics card here, so frame cost on his PC is unmeasured.",
-    "workaround_tried": "As the earlier hand-offs say for each; none was reopened. This slice adds 64 props and 10 lamp columns past the zone and an aerial on four in five built stacks (not counted), whose cost on a real card was not measured (A1-O2 and O10 pass here)."
+    "what": "The cars' shapes could not be checked against period photographs: none is in the copy and none may be fetched.",
+    "workaround_tried": "The shapes are the driving study's STYLES, unchanged, as the amended block asks; the study's own pictures were the reference by eye."
+   },
+   {
+    "what": "node build.mjs cannot run in the copy as checked out: build.mjs and package.json are outside the sparse set.",
+    "workaround_tried": "git show HEAD:build.mjs > build.mjs in the copy's root (the same bytes, never staged), as earlier slices must have done."
+   },
+   {
+    "what": "A scratch copy outside the repository cannot take the stands' pictures as it is: without the font files the lettering faults and the quay stand's picture comes out black.",
+    "workaround_tried": "The ten font and licence files of data/letters-and-print.json world_faces were written beside the scratch copy from git, as build.mjs reads them."
+   },
+   {
+    "what": "Still true from earlier slices: the Old Basin's quay walls are not drawn; src/door.js is guarded, so the eye is measured when steps are presented; 37 sign props have no words; a cloud's shade cannot drift under a still sky (B-142); one shadow box 300 m across (B-144); the zone's east limit sits in guarded data/tune.json (B-128); a saved field cannot bump the save version (B-129).",
+    "workaround_tried": "As B-128, B-129, B-142, B-144, B-147, B-153 and B-156 give them."
    }
   ],
   "number_sources": [
    {
-    "row": "look.json look.made_ground_cell_m (10), look.span_edge_m (0.2)",
-    "source": "builder's first values (B-156): the made ground's cell; how far a span reaches past its footway before water (with the road's own widths it gives the 6.7 m the map's water outlines leave the bridge)"
+    "row": "street-dress.json car_small_hatch, car_family_saloon, car_estate, car_van (objects: zR, zF, axle, halfW, arch, belt, top, side, front, rear, scuttle)",
+    "source": "the driving study's STYLES, unchanged (production/lane/blueprint/quay-run/source/src/gfx/carmodel.js); B-159. They replace the builder's first values of B-153."
    },
    {
-    "row": "look.json look.gable_window (1.5, 0.5)",
-    "source": "builder's first values (B-157): how clear a side wall must stand to be a gable end; where the sash sits between ridge and front"
+    "row": "street-dress.json car_fit: sill_m 0.2, tumble_deg 21, station_m 0.085, arch_centre_m 0.3, wheel_radius_m 0.283, wheel_width_m 0.165, plate_m 0.48 by 0.11",
+    "source": "the study's shell, wheel and lamp set, unchanged"
    },
    {
-    "row": "look.json look.mirror_horizon_share (0.92, was 0.8)",
-    "source": "builder's first value: where the sky's shader draws its own horizon (B-148, kept by B-156 now the eye is mended)"
+    "row": "street-dress.json car_fit: kerb_gap_m 0.2, dry_patch_lift_m 0.012",
+    "source": "builder's first values (B-153, B-160)"
    },
    {
-    "row": "street-dress.json moorings: a third trawler at 232 m (16 by 5.0 by 1.7 m, three tones)",
-    "source": "builder's first values, on F01's generator and the sizes of its two trawlers"
+    "row": "look.json look.car_finish (ten numbers): glass opacity 0.4, the glass's reflected share 1.6, clear coat 0.7 at roughness 0.14",
+    "source": "the study's own car (buildPlayerCar). The paint's and the trim's roughness and metalness and the glass's own stay builder's first values (B-153)."
    },
    {
-    "row": "numbers written in presentation code this slice, not rows (src/render/maptown.js): the gable sash's stand-off 0.03 m and its sill and lintel (the front's own sizes, copied), the upper sash's heights 0.85 and 0.9 m (the front's), the water flats' tile 6",
-    "source": "the front's existing numbers and builder's first values, owed to data rows"
+    "row": "a parked car's length",
+    "source": "data/vehicles.json models length_m (3.5 to 4.4 m on the street): the class's shape is scaled whole to it"
    },
    {
-    "row": "look.json look.stepped_measure_s (0.5), look.cut_m (5), look.cut_speed_m_s (30)",
-    "source": "builder's first values: the step time between two of the eye's measures on the stepped clock, and what counts as a cut (B-152, B-153)"
+    "row": "numbers written in presentation code, not rows (src/render/parkedcars.js): the ring's offsets, the bumper's section, the wheel's profile, the lenses' places and tones, the livery sheet's sizes and tones, the interior's boxes, the wipers' lengths and rest angles",
+    "source": "the study's code, ported unchanged"
    },
    {
-    "row": "street-dress.json car_small_hatch, car_family_saloon, car_estate, car_van (18 numbers each)",
-    "source": "builder's first values, from memory of ordinary British cars of 1985 to 1990; the period photographs are owed (B-154). Length and width come from data/vehicles.json models"
+    "row": "numbers written in presentation code, not rows (src/render/parkedcars.js): where the mirrors, slats, flaps, pipe, aerial, wipers and seats sit for classes other than the hatch; the van's bulkhead; the dry patch's insets (0.08 and 0.2 m) and tone; the part tones",
+    "source": "builder's first values, set from each style's own lines; owed to rows if a designer is to tune them"
    },
    {
-    "row": "street-dress.json car_fit (10 numbers), car_classes_on_street (1, 1, 1, 1)",
-    "source": "builder's first values: how every class is skinned and the kerb gap; which classes stand (C5b Finish, his ruling of 2 Oct)"
+    "row": "maptown.js fadeGlassByNight: 0.92",
+    "source": "the shop glass's own number (4.3.1), now one helper shared with the cars' glass and paint"
    },
    {
-    "row": "look.json look.car_finish (7 numbers), look.colour.car_glass_rgb; materials car_paint, car_trim",
-    "source": "builder's first values (B-154); the macro rows start from 5.12.5's default row"
-   },
-   {
-    "row": "numbers written in presentation code this slice, not rows (src/render/parkedcars.js): the ring's levels, the wheel's and the lamps' sizes, the plate 0.52 by 0.11 m and its 256 by 54 pixels and two colours, the seats, the steering wheel, the trim tones",
-    "source": "builder's first values, owed to data rows"
-   },
-   {
-    "row": "street-dress.json board_reach_m (6)",
-    "source": "builder's first value: how near a shop's front door a sign prop must stand to be that shop's A board (B-147)"
-   },
-   {
-    "row": "street-dress.json far_prop_reach_m (300)",
-    "source": "builder's first value: how far from the foot of Quay Street the map's props are drawn on the far pavements (B-147)"
-   },
-   {
-    "row": "street-dress.json aerial (0.8, 205, 16, 1.9)",
-    "source": "builder's first values: the share of stacks with an aerial, the bearing, its spread, the pole's height; the aerial's shape and sizes are F01's (60b-buildings.js) (B-147)"
-   },
-   {
-    "row": "numbers written in presentation code this slice, not rows: the A board's sizes (0.6 m wide, 0.92 m high, feet 0.44 m apart) and tones, the lettering's 256 by 384 pixels, the far lamp column's sizes (the near column's own), the aerial's tube sizes",
-    "source": "F01's shapes and builder's first values, owed to data if a designer is to tune them"
-   },
-   {
-    "row": "still owed from slices 1 to 3: the bright sky shader's constants, the light levels 2.9 and 3.1, the sun's stand-off, the fresnel floors, the ripple's frequency 7, the air colour's mixes, the shade's noise weights and scales, the streaks' slant; every shape and colour of the generators; the road paint's sizes (from memory of the 1981 regulations)",
-    "source": "presentation code and builder's recollection, as the earlier hand-offs listed"
+    "row": "earlier slices' rows, unchanged this slice: look.made_ground_cell_m, look.span_edge_m, look.gable_window, look.mirror_horizon_share, look.stepped_measure_s, look.cut_m, look.cut_speed_m_s; street-dress moorings, board_reach_m, far_prop_reach_m, aerial, car_classes_on_street",
+    "source": "builder's first values, as slices 1 and 2 of this attempt list them"
    }
   ],
   "proxies": [
-   "The oracle record is on build d3d696cca307 (commit c6c26dd98). The wrap-up commit changes only two src texts in data, which are in the bundle, so the last build's id differs (faf10e3b6e16) and was not run again.",
-   "The exposure finding rests on scratch copies of two builds with one shader line changed (the post chain's exposure times 2 and times 1.41), seed 1990, the stands tool: never committed, never a record.",
-   "F01's level was measured on its saved JPEG frame (production/previews/look-F01), not on its page run again.",
-   "A mirror of the street in the wet ground was worked out on a saved picture in a script (the map's plots as boxes), not built.",
-   "Read this slice before code: the brief, the working note, headings 2 to 4, build/CODEBASE-MAP.md, C5b's o5 oracle and c5blib's band measure, the README's head, B-124 to B-155 (heads), F01's JUDGING.md (both judges' faults). Read after the code and not before it, against the brief: SALTLINE-LOOK-NOTE whole, SALTLINE-CODE-NOTE 2.4 and 2.7 only.",
-   "Not read: SALTLINE-CODE-NOTE's other sections, F01's HANDOFF.md past its lines on mirrors, N09-13-CAR-COSTS (no car work this slice), reads.md, builds.md past the GROUND row.",
-   "Pictures were looked at in the test browser's software renderer at 1280 by 720: Quay Street from the quay in the grey day whole twice, its far end at three and four times size on five builds, the same in the bright spell once. The landing and Mickey's front were judged by their numbers only this slice.",
-   "The owed C5 run on the last slice's build ran with the builder's probes alongside (stepped clock, same record); A1-O2 on that build was disturbed by them and is not a record.",
-   "data_validator.py: 2,699 failures before and after, none naming look.json, street-dress.json or schemas.json."
+   "C5's O1 to O5 and O7 ran on build e7abf140de69, the commit before the last. The last build (34272f72761e) adds the dry patch under a car and the paint's clear coat, and was not given C5's run.",
+   "C5's run and C5b's run overlapped, and the builder's probes ran beside both (stepped clock). A1's O2 and O10 ran alone.",
+   "The estate and the van were seen on a scratch copy with two models swapped, not in the game's own data.",
+   "The study's car was compared by eye from its saved pictures (production/previews/look-quay-run-car), not run again. No judge has seen the new cars.",
+   "The cars' close pictures were the builder's own views (38 degrees, four a car), not CAR.md's corners (3.6 m along, 3.0 m out, eye 1.6 m, 50 degrees), and in the grey day only: no close picture in the bright spell.",
+   "The street's reading with no rain streaks (0.1101) and the mirror trial are scratch copies outside the repository with a few lines changed, seed 1990, the stands tool: never committed, never a record.",
+   "Pictures were looked at in the test browser's software renderer at 1280 by 720: 16 close car pictures in sheets, Quay Street from the quay in the grey day whole once, and its far band beside F01's at three times size.",
+   "Read before code this slice: the brief, headings 2 to 4, the builder's brief, CODEBASE-MAP, C5b-O5 whole, the README's owed list and last section, CAR.md, quay-run's README, carmodel.js (shell, bumper, livery, wheel, lamp set, its own car as far as the wheels) and the study's Geo. Read after: 5.3.1 as printed.",
+   "Not read, though the brief names them: SALTLINE-LOOK-NOTE and SALTLINE-CODE-NOTE (2.5 and 2.6 still unread), F01's HANDOFF.md, N09-13, 4.6.1 and the 5.12 parts as printed, carmodel.js's traffic, police and damage code.",
+   "data_validator.py: 2,699 failures before and after, none new."
   ],
   "player_moments": [
-   "From the quay road the bridge now reads as a bridge, and nothing and nobody is on it at any hour the builder saw.",
-   "Along Basin Road the land ends in a bare edge above the Old Basin's water: no quay wall there yet.",
    "A parked car can be walked through.",
-   "The cars' glass is dark: the wheel on the right shows only from close in front.",
    "From Mickey's door two hatchbacks stand nose to tail a few metres up the street at every hour.",
+   "A car's glass is clear: from across the road a cabin can read as open until the roof and pillars are seen.",
+   "In rain a car's glass is clean and its lamps are dull: it reads as parked and empty, never as just left.",
+   "From the quay road the bridge reads as a bridge, and nothing and nobody is on it at any hour the builder saw.",
    "The A boards' lettering is small: from across the road a board reads as a pale card with two faint lines.",
    "In a bright spell a patch of shade sits on the same stretch of street for the whole spell (2 to 6 real minutes).",
-   "At the zone's edge to the north and west the plain far blocks begin 150 m from the foot of Quay Street, with bare ground between.",
    "From the landing the ferry lies at the stage at every hour and nothing moves on the water."
   ]
  },
  "owed_art": [
-  {
-   "what": "The Hook sheet (production/reference/hook-sheet.png) in the builder's copy",
-   "why": "5.10: the Hook sheet governs palette, and C5b-O4 measures against it. It is not in this sparse copy, so colour stands on the advisor's numbers alone."
-  },
   {
    "what": "The sky photograph of 15 Sep",
    "why": "5.12.9 item 3: the sky is a photograph. Still owed: the grey day's sky is an even overcast and the bright spell's is drawn (B-127)."
   },
   {
    "what": "Period photographs of ordinary British cars of 1985 to 1990 (small hatch, family saloon, estate, van)",
-   "why": "The step's car rule and C5b-O3: each car is checked beside them and the class average for its kind. None is in the repository, and the builder may not fetch one. The far street's middle distance waits on cars too (B-147)."
+   "why": "The step's car rule names them. None is in the repository and the builder may not fetch one. The cars' shapes are now the driving study's, as the amended block asks, so the photographs would check them, not make them."
   }
  ],
  "decision_lines": [
@@ -222,99 +184,106 @@
   "B-155",
   "B-156",
   "B-157",
-  "B-158"
+  "B-158",
+  "B-159",
+  "B-160",
+  "B-161"
  ],
- "minutes": 68.0,
+ "minutes": 60.0,
  "faults": [],
- "next_action": "Attempt 2, slice 3 of 4, resumes on stage-1-wip/C5b at this slice's last commit. First read the verifier's ruling on B-158 if there is one: C5b-O5's grey spread line (0.1664 and 0.1660 of 0.1767) is flagged, since its bar comes from a frame one stop brighter than the data's pin. Not flagged and still red: the grey structure line (0.1124 and 0.1130 of 0.1156), 0.003 short; earn it in the picture (the Old Basin's quay walls and a boat in the basin, the bridge's lamp columns and parapet piers, a ground floor window or door on a gable end, chimney smoke). On build d3d696cca307 C5's O1 to O5 and O7 and A1 O2, O10 pass. After any change run C5b O1 to O6, C5's O1 to O5 and O7 and A1 O2, O10 on the last build, A1 alone. Then the cars for their judge, lettering, render and the brick tile.",
+ "next_action": "Attempt 2, slice 4 of 4, the last, resumes on stage-1-wip/C5b at this slice's last commit (build 34272f72761e). One machine line is red: C5b-O5's grey structure, 0.1123 to 0.1161 of 0.1156 over six readings, moving with the rain's streaks, which ride the machine's clock (B-161); the street alone reads 0.1101. First give the picture's time to the stepped clock so the oracle has one record, then earn about 0.006 in the picture honestly, or flag with B-161's numbers. Then on the last build, one browser at a time: C5b O1 to O6, C5's O1 to O5 and O7, A1's O2 and O10 alone. The cars are the driving study's car, ported (B-159, B-160): on build 34272f72761e C5b O1, O4 and O6 and A1 O2 and O10 pass, and C5's six pass on the build before it. The cars wait on their judge beside the study's own car.",
  "working_note": {
   "built": [
-   "Attempt 2 slice 2. Oracle runs were on build d3d696cca307 (commit c6c26dd98); the wrap-up commit changes two src texts in data only (build faf10e3b6e16, not rerun). Build: LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node build.mjs --out DIST. Times alone: stands tool 1 min (grey only 30 s), C5b's set 6, A1 O2, O10 7, C5's O1 to O5 and O7 16 to 22.",
-   "The basin (B-156): maptown.js wetAt(x, y) is true inside a map water outline or on a road's span. The made ground (cells of look.made_ground_cell_m) and the land leave such cells out; 'water old_basin' and 'water under span 0' are flats at the harbour's level. Before, wet setts lay over the Old Basin's mouth and the bridge: the pale slab at the far end.",
-   "The far carriageway (dress.js, bucket farroad) takes the asphalt row: wet road like the zone's own, a mirror of the sky seen flat. Kerbs, parapets, deck and piers stay far pieces.",
-   "Gable ends (B-157): maptown.js, just before the rainwater goods. A side wall with no building plot within look.gable_window[0] m takes a sash a floor above the ground at hd times look.gable_window[1], with sill and lintel. Mickey's wall on Quay Street and Metcalfe's west gable have one.",
-   "look.mirror_horizon_share is 0.92 (B-148's try, kept now the eye is mended): pink share 0.116 and 0.096 of 0.15 by C5b-O4. A third trawler lies at 232 m (moorings).",
-   "The exposure finding (B-158, flagged): F01's grey frame is one stop brighter than the game's grey day (frame mean 0.426 against 0.321; sky over the band 0.757 against 0.587). Scratch recipe, never committed: copy DIST and in ledger.js turn 'c *= uExposure;' into 'c *= uExposure * 2.0;'. That copy reads band spread 0.1814, structure 0.1141.",
-   "The far band by the oracle, both seeds: grey spread 0.1664 and 0.1660 (bar 0.1767, flagged); grey structure 0.1124 and 0.1130 (bar 0.1156, not flagged); bright structure 0.1695; set off from the sky 0.18 and 0.15.",
-   "What the band holds (columns 678 to 952, rows 248 to 352 of 1280 by 720): left quarter Metcalfe's west gable (only its south 5 m shows past Mickey's block) and roof; the shop fronts to 241 m in steep view; the road and the bridge to the fish dock; the quay's clutter, three trawlers, the sea; above, the beyond list's sheds, silo, crane and coaster.",
-   "Probe: test/builder/c5b_what_is_there.mjs DIST STAND x,y ... casts a ray from a stand through pixels and names the meshes met. Scratch helpers used and not kept: the band's measure in Python on a saved PNG (it gave the oracle's numbers), a projector from map points to the stand's pixels (c5blib projector, fov 50).",
-   "Weighed and dropped: a painted sign on Metcalfe's gable (hidden behind Mickey's block unless set off centre for the measure); a mirror of the street in the wet ground (it does not reach the band; still a look item); more boats (a trawler moves the band by 0.001 to 0.002).",
-   "Earlier slices stand as their notes say: the eye (look.js lookMeasured, main.js present; src/door.js guarded), the cars (parkedcars.js; each owes a judge's record), weather and light (clock.js setWeatherTo, look.js sunAt, spellNow, airNow), the dresser and dress.js, the kinds view (effects.js drawKinds).",
-   "Data habits: data/tune.json is guarded, never stage it. look.json and street-dress.json are json.dumps(indent=1, ensure_ascii=False) plus a newline. A street-dress item allows only kind, x, y, z, turn, n, seed, size, tones, text, far. A committed DECISIONS line cannot be changed. A data src string is in the bundle: changing one changes the build id."
+   "Attempt 2 slice 3. The last commit's build is 34272f72761e. To build: git show HEAD:build.mjs > build.mjs (it is outside the sparse set; same bytes, never stage it), then LEDGER_NODE_MODULES=/home/claude/ready-start/node_modules node build.mjs --out DIST. Times alone: stands grey 30 s, both 60 s; cars tool 40 s; C5b O5 90 s; C5b's set 5 min; A1 O2 O10 5 min; C5's six 16 min.",
+   "The cars (B-159): src/render/parkedcars.js ports the study's carmodel.js. class Geo is the study's builder in its frame (x left, y up, z forward); into(B, bucket, colour) hands a part to the Dresser's frame (x forward, y left, z up). shell(S, F), bumper(S, front), wheel(), wheelTex(), liveryOf(kind, doors), carBody(B, kind, look, lean). STYLES are the data rules car_small_hatch and so on.",
+   "carBody's order: shell (paint, dark, flat, glass), bumpers, four wheels, the dry patch, lamp lenses (bucket bright), plates, grille slats, mirrors, mud flaps, tail pipe, aerial, wipers (B.bar along the glass), then inside: tub, fascia, seats, a van's bulkhead or a bench and shelf, door cards, the wheel on the right (study x below 0). Buckets: paint, trim, glass, bright, wheel, plateF, plateR.",
+   "Car materials (maptown.js, at the parkCars call): paintOn(map) is MeshPhysical with the study's clear coat, one a livery sheet; wheel(map); glass; fadeGlass and fadePaint use fadeGlassByNight. Glass and paint take M.streetGlass.envMap once the cube is taken. A car is scaled whole by its model's length over the style's (B.at's last argument).",
+   "The dry patch (B-160): one matt quad in trim, 12 mm up, inside the sills. It stops the sky's mirror under a car. The glow came from the wet ground mirroring U.uWaterSky everywhere, and the contact shadow fades on lit pixels by its own rule.",
+   "C5b-O5 on build 34272f72761e: grey spread passes (0.1659 to 0.1675 of 0.1609). Grey structure, six readings: 0.1126, 0.1161, 0.1141, 0.1139, 0.1123, 0.1133 of 0.1156. It moves with the rain's streaks (B-161). With no streaks (scratch: uAmt 0 in effects.js where it is set from w.rain) the band reads 0.1101 and spread 0.1668, the same twice.",
+   "The band as 8 px blocks (34 by 12): the flat places are the gable (70 blocks near 0.14, one sash), the sky top right (40 near 0.60) and the road's far ramp (20 near 0.58). The ramp is the quay road from 130 to 250 m, not the bridge: the bridge is 8 rows. One lone block moved by d adds 8d to the sum; the bar wants the sum up by 2.5 (0.0055 by 455 blocks).",
+   "The mirror trial (scratch only): effects.js renderReflection already draws a mirror pass each frame on medium and high (reflRT, U.tRefl, U.uReflMat) and grime.js WET_LIGHT_F does not sample it. A patch that samples it changed nothing at the quay stand, capped or not: start from uReflOn and the projected point. The pass mirrors camera, not drawnCam; the ground is two-sided (hide it in the pass).",
+   "Scratch copies go outside the repository (the keeper checkpoints the copy's tree every 10 minutes): copy src, data and build.mjs, link harness and content, and write the ten font files from git (data/letters-and-print.json world_faces), or the lettering faults and the quay stand's picture comes out black.",
+   "Earlier slices stand as their notes say: the eye (look.js lookMeasured, main.js present; src/door.js guarded), weather and light (clock.js, look.js sunAt, spellNow, airNow), the dresser and dress.js, the kinds view (effects.js drawKinds), the basin (B-156), gable ends (B-157), the wet far road (dress.js farroad).",
+   "Data habits: data/tune.json is guarded, never stage it. look.json and street-dress.json are json.dumps(indent=1, ensure_ascii=False) plus a newline. A committed DECISIONS line cannot be changed (B-160 corrects B-159 on the vans). A data src string is in the bundle: changing one changes the build id."
   ],
   "next": [
-   "First: a verifier's ruling on B-158 (build/HANDOFF.json, or the head of test/oracles/C5b/o5-far-street-not-haze.mjs). Then read B-156 and B-157. On build d3d696cca307 C5's O1 to O5 and O7, A1 O2 and O10 and C5b O1, O4, O6 all pass; nothing is owed on it but the judges' halves.",
-   "C5b-O5 grey structure wants 0.003 more; aim 0.002 past the bar (the rain's place rides the machine's clock). Honest places in the band: the Old Basin's quay walls and a boat lying in the basin beyond the bridge; the bridge's lamp columns and parapet piers; a ground floor window or a side door and a downpipe on a gable end; chimney smoke (F01 has it).",
-   "If the verifier keeps the grey spread line as written: the band needs about a tenth more deep shade than the map's street holds. The builder found no honest way (B-158). Say so again, never re-tone (B-137).",
-   "The basin's loose ends (B-156): quay walls on the Old Basin's three land sides (maptown.js walls only level quay edges), so the land does not end in a bare edge; the span's first 5 m is still land (the cell 245 to 255 m).",
-   "Before the verifier, on the last build, both seeds, one browser at a time: C5b O1 to O6, C5's O1 to O5 and O7, A1 O2 and O10. Run nothing else during A1-O2: it is a timing, and a probe beside it cost the town step 0.2 ms (2.2 of 2 ms) on the last slice's build.",
-   "A4-O4 and A4a-O1 read mesh boxes and were not run: two water meshes are new and the ground's meshes are smaller (B-156); the cars add meshes in the roads (B-154). Run them if time allows, or tell the verifier.",
-   "The cars, for their judge: give the paint the sky (the wet sheen other materials take from U.uWaterSky), clean the arch tops (classOf paints a quad black when any corner is sunk), wipers, the dry patch and the mirror in the wet road (N09-13), lighter glass. Check with test/builder/c5b_cars.mjs. A failed class comes off by car_classes_on_street.",
-   "Lettering: 8 A boards carry the plot's name and use in small letters; 37 sign props have no words. F01 packs every sign on one sheet with a wear pass (40-textures.js). Words come from data only.",
-   "Render (B-150) wants its texture, stains and stone dressings before F01's five rendered fronts go back in. The brick tile is 512 px for 2.4 m and blurs from the quay stand: try 1,024 px in core.js brickTex and a paler joint.",
-   "The ground's mirror of the street, a second shadow box round the player, smoke and gulls, clay chimney pots, cloud drift: as attempt 1's slice 4 listed them; C6 and C7 own the proofs.",
-   "Tell the verifier of B-127, B-128, B-129, B-137, B-138, B-140, B-141 and B-142 to B-158, and that C5b-O3 lacks only the judge's records for the five cars.",
-   "Read first what this slice did not: SALTLINE-CODE-NOTE 2.5 (wet ground) and 2.6 (textures), F01's HANDOFF.md whole."
+   "First: the rain on the stepped clock. main.js adds dt to time on each drawn frame and hands it to frame(dt, time) (effects.js sets U.uTime); lookAfterSteps and the stepped path call frame(0, t). Give the picture a time counted from steps when the clock is stepped, then run C5b O5 twice: one record. A1's O2 and O10 and C5's six are owed after any change in main.js.",
+   "Then the grey structure, honestly: about 0.006 over the street's own 0.1101, so it does not lean on the rain. Not tried: chimney smoke at the terrace's stacks (F01 has it), rain stains down a gable end (F01's gable has them; render's stains are B-150's), the street's mirror once it works. If no honest way is found, flag the line with B-161's numbers. Never re-tone (B-137).",
+   "On the last build, both seeds, one browser at a time: C5b O1 to O6, C5's O1 to O5 and O7, A1 O2 and O10 alone (nothing else running during A1-O2: it is a timing).",
+   "A4-O4 and A4a-O1 read mesh boxes (the cars add meshes in the roads; two water meshes and smaller ground meshes since B-156). On build 34272f72761e: A4-O4 (the camera never inside): exit 0 (pass); A4a-O1 (places on plots): exit 0 (pass).",
+   "The cars for their judge: CAR.md's close-ups (front and rear corners, both weathers) beside production/previews/look-quay-run-car/quay-run-car-own-*.jpg. Known shortfalls: no beads of rain on the glass, no car's picture in the wet road, lamps dull in rain, grille slats thin, the estate and van unseen in the game's own data. Check with test/builder/c5b_cars.mjs.",
+   "Tell the verifier: every car's model hash is new with the port, so each owes a fresh record in C5B_VERDICTS; a class that fails comes off by car_classes_on_street and the step goes on.",
+   "Untouched this slice, as slice 2 listed them: lettering (8 A boards, 37 sign props with no words), render (B-150), the brick tile at 1,024 px, the Old Basin's quay walls, a second shadow box, smoke and gulls, clay chimney pots, cloud drift.",
+   "Read first what no slice of this attempt has: SALTLINE-CODE-NOTE 2.5 (wet ground) and 2.6 (textures), F01's HANDOFF.md whole, N09-13 on cars.",
+   "Tell the verifier of B-127 to B-129, B-137, B-138 and B-140 to B-161."
   ],
   "files": [
-   "src/render/maptown.js: wetAt, SPANS, the made ground in cells, the Old Basin's water (by 'the harbour'), the land's cells, the gable end's sash; put(); the house's frame (at, fq, hw, hd, n, r)",
-   "src/render/dress.js: dressStreet(c): the far road (bucket farroad, the asphalt row), far plots, the beyond list, moorings, boat(), aBoard, lettering; sinkFar",
-   "src/render/look.js: the eye (lookMeasured, lookStepDue, lookCut), sunAt, spellNow, airNow, lookNum",
-   "src/render/effects.js: the post chain ('c *= uExposure;' is the exposure's one line), MIRROR_HOR, frame(), drawKinds, MeasurePass",
-   "src/render/grime.js: grimed(mat, row): a row with wet numbers makes a wet ground; WET_LIGHT_F; surfacesWithout()",
-   "src/render/dressbuilder.js: class Dresser (buckets by name, v, quad, box, tube, loft, piece)",
-   "src/render/parkedcars.js, src/render/towncars.js: the five parked cars and the car list (not touched this slice)",
-   "src/main.js: present() calls lookAfterSteps(); hook.setWeather calls lookCut()",
+   "src/render/parkedcars.js: the study's car ported: Geo, topAt, widthAt, ringAt, shell, bumper, wheel, wheelTex, liveryOf, carBody, hashOf, parkCars",
+   "src/render/maptown.js: fadeGlassByNight; the car materials at the parkCars call (paintOn, wheel, glass, fadeGlass, fadePaint); the env picture given to glass and paint; wetAt, SPANS, the gable sash",
+   "src/render/towncars.js: the car list the look reports (not touched)",
+   "src/render/dress.js: dressStreet: the far road (bucket farroad), far plots, the beyond list, moorings, far lamp columns, the bridge's parapets and piers; sinkFar",
+   "src/render/grime.js: grimed(mat, row); WET_COLOUR_F and WET_LIGHT_F (the wet ground mirrors uWaterSky; the mirror pass is not sampled)",
+   "src/render/effects.js: frame(dt, t) sets U.uTime; renderReflection (the mirror pass, drawn and unused by the map town's ground); QUAL (refl 0, 0.4, 0.5); the rain's uAmt; MIRROR_HOR; drawnCam",
+   "src/render/contact.js: the contact shadow (it fades on lit pixels: why the sky's mirror showed under a car)",
+   "src/render/dressbuilder.js: class Dresser (bucket, v, idx, quad, box, cyl, tube, bar, at with scale, piece, geometries)",
+   "src/render/core.js: canvas, tex, textTex; U (tRefl, uReflMat, uReflOn, uWaterSky, uTime); the old ground's GROUND_APPLY shows how the mirror was sampled",
+   "src/main.js: time += dt and frame(dt, time); lookAfterSteps and present(): where the picture's time comes from (the rain's place)",
    "src/door.js: guarded, read only",
-   "data/look.json: look.made_ground_cell_m, look.span_edge_m, look.gable_window, look.mirror_horizon_share, look.zone_east_more_m, look.wet_grazing, look.air_density_share",
-   "data/street-dress.json: rules (far_plot, car_*, board_reach_m) and lists (moorings, quay_working, beyond)",
-   "data/map.json: water (sea, old_basin), roads (quay_road spans: the basin bridge 250 to 480 m), plots, quay_edges, lamp_columns",
-   "data/light-weather.json: the exposure pin, the air's curves and the weather profiles (read only for this step's purposes)",
-   "test/builder/c5b_stands.mjs: the stands with the oracles' measures (DIST OUT 1990 both 270; OUT outside the repository)",
+   "data/street-dress.json: rules car_small_hatch, car_family_saloon, car_estate, car_van (the study's STYLES), car_fit, car_classes_on_street; lists moorings, quay_working, beyond",
+   "data/look.json: look.car_finish (ten numbers), look.colour.car_glass_rgb, rows car_paint and car_trim; look.wet_grazing, look.mirror_horizon_share, look.gable_window",
+   "data/vehicles.json: parked_cars, parked_places, models (class, length_m, doors), colours: the authored list; no van is parked, the one estate is outside the zone",
+   "data/map.json: roads (quay_road spans: the basin bridge 250 to 480 m), lamp_columns (91, to 546 m), name_plates, quay_edges",
+   "production/lane/blueprint/quay-run/source/src/gfx/carmodel.js: the study's car code (read only): STYLES, buildShell, buildBumper, makeLivery, buildWheel, buildLampSet, buildPlayerCar",
+   "production/lane/blueprint/quay-run/CAR.md: the floor and the close-ups' camera",
+   "production/previews/look-quay-run-car/: the study's own car (quay-run-car-own-*.jpg) and the comparison beside attempt 2's first cars",
+   "production/lane/blueprint/look/F01-fable-quay-street/src/70-render.js: F01's renderMirror (the eye's mirror image under the plane, cut off at the plane, ground and water hidden)",
+   "test/builder/c5b_cars.mjs: the car list and four close pictures a car (DIST OUT seed; OUT outside the repository)",
+   "test/builder/c5b_stands.mjs: the three stands with the oracles' measures (DIST OUT 1990 both 270)",
    "test/builder/c5b_what_is_there.mjs: what a pixel of a stand is (DIST STAND x,y ...)",
-   "test/builder/c5b_cars.mjs: the car list and four close pictures a car",
-   "test/oracles/C5b/o5-far-street-not-haze.mjs (read only): the band and its bars; c5blib.mjs: analyse (kind band), projector, standAt, settle",
-   "test/oracles/A1/o2-tick-budget.mjs (read only): a timing over 6,000 ticks; the town step at most 2 ms",
-   "production/previews/look-F01/fable-quay_street_from_quay-grey.jpg: F01's faulted frame, one stop brighter than the game's grey day",
-   "production/lane/blueprint/look/F01-fable-quay-street/JUDGING.md, HANDOFF.md (guess 8: exposure by eye)",
-   "build/DECISIONS.md: B-156 (the basin), B-157 (gable ends), B-158 (the flag); B-137, B-141, B-145, B-148 behind them"
+   "test/oracles/C5b/o5-far-street-not-haze.mjs (read only): the band and its bars (grey spread 0.1609, structure 0.1156); o3: the cars' checks and CAR_TRIS_MIN",
+   "test/oracles/A1/o2-tick-budget.mjs (read only): a timing; run alone",
+   "build/DECISIONS.md: B-159 (the port), B-160 (the dry patch, the clear coat, a correction), B-161 (the rain's clock and O5's record)"
   ],
   "tests_ran": [
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3,O4,O5,O7 on build f9c856f0d776 (the last slice's build, owed), both seeds",
-    "result": "all six pass, exit 0, in 22 minutes with the builder's probes running beside it (stepped clock: the same record). O3's residual 4.98% and 4.94% of 6%."
+    "test": "node test/oracles/C5b/run.mjs DIST --only O5 on build faf10e3b6e16 (slice 2's last commit), both seeds",
+    "result": "spread passes under the ruled bar: 0.1656 and 0.1663 of 0.1609. Structure 0.1128 and 0.1124 of 0.1156: fail. Bright 0.1695."
    },
    {
-    "test": "node test/oracles/A1/run.mjs DIST --only O2,O10 on build f9c856f0d776 (owed), both seeds",
-    "result": "O10 pass. O2 fail at seed 1990 only: town step worst 2.2 of 2 ms (logic p999 3.4 of 4); seed 20261207 pass (2.3, 1.6). A stands probe, a build and three lints ran beside it: not a record."
+    "test": "node test/oracles/C5b/run.mjs DIST --only O1,O3,O4,O5,O6 on build 34272f72761e (the last commit), both seeds; C5's run and a probe ran beside it",
+    "result": "O1 pass (change 0.120, 0.148, 0.173). O4 pass (hue 45.6 to 45.9, chroma 12.0 and 12.2, pink 0.095 to 0.118). O6 pass (0 blown). O3 fail: only the five pass records. O5 fail at seed 1990 only: structure 0.1126; seed 20261207 read 0.1161."
    },
    {
-    "test": "node test/oracles/C5b/run.mjs DIST --only O1,O3,O4,O5,O6 on build d3d696cca307, both seeds, alone",
-    "result": "O1 pass (change 0.120, 0.148, 0.173; 749 pieces). O4 pass (hue 45.6 to 46.2, chroma 12.0 and 12.3, pink share 0.096 and 0.116 and 0.117). O6 pass (0 blown). O3 fail: only the five cars' pass records. O5 fail: grey spread 0.1664, 0.1660; grey structure 0.1124, 0.1130."
+    "test": "the same O5 twice more on build 34272f72761e, with A4's run beside it",
+    "result": "structure 0.1141 and 0.1139, then 0.1123 and 0.1133: fail at both seeds both times. Spread 0.1659 to 0.1668."
    },
    {
-    "test": "node test/oracles/A1/run.mjs DIST --only O2,O10 on build d3d696cca307, both seeds, alone (nothing else running)",
-    "result": "both pass, exit 0. O2: logic p999 2.8 and 2.3 of 4 ms, the town step's worst 1.0 and 1.1 of 2 ms. O10: 12 frames, at most 5 steps a frame, 60 steps counted."
+    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3,O4,O5,O7 on build e7abf140de69 (the port, before the dry patch and clear coat), both seeds, probes beside it",
+    "result": "all six pass, exit 0, 23:08 to 23:24. O1's worst lift 0.0006; O3's residual 5.0% of 6% at seed 1990."
    },
    {
-    "test": "node test/oracles/C5/run.mjs DIST --only O1,O2,O3,O4,O5,O7 on build d3d696cca307, both seeds, alone",
-    "result": "all six pass at both seeds, exit 0 at 22:34, in 21 minutes (O1's worst lift 0.0008; O3's residual 4.49% and 4.96% of 6%). O4, O5 and O7 finished after the hand-off's first writing; this entry was corrected then."
+    "test": "node test/oracles/A1/run.mjs DIST --only O2,O10 on build 34272f72761e, both seeds, alone (nothing else running)",
+    "result": "both pass, exit 0, 23:24 to 23:29."
    },
    {
-    "test": "node test/builder/c5b_stands.mjs DIST OUT 1990 grey 270 on scratch builds, one change at a time",
-    "result": "band spread, structure: the last slice's build 0.1647, 0.1004; mirror share 0.92: 0.1651, 0.1066; third trawler: 0.1660, 0.1086; land off the basin: 0.1647, 0.1069; wet far road and gable windows (d3d696cca307): 0.1651, 0.1111. No fault, no console error."
+    "test": "node test/oracles/A4/run.mjs DIST --only O4, then node test/oracles/A4a/run.mjs DIST --only O1, on build 34272f72761e, O5's runs and probes beside them",
+    "result": "A4-O4 (the camera never inside): exit 0 (pass); A4a-O1 (places on plots): exit 0 (pass)"
    },
    {
-    "test": "the same tool on scratch copies with the post chain's exposure raised (never committed)",
-    "result": "build 34c3e1fce09d: half a stop up spread 0.1794, structure 0.1085; one stop up 0.1834, 0.1056. Build d3d696cca307 one stop up: 0.1814, 0.1141; frame mean 0.4545 and sky 0.7549 against F01's 0.4264 and 0.7574."
+    "test": "node test/builder/c5b_cars.mjs DIST OUT 1990 on builds 2aae0914389d, e7abf140de69 and 34272f72761e",
+    "result": "five cars listed and drawn, 7,496 to 7,498 (hatch) and 7,692 to 7,694 (saloon) triangles, none loose, no fault, no console error. Looked at: 16 close pictures in sheets."
    },
    {
-    "test": "node test/builder/c5b_stands.mjs DIST OUT 1990 both 270 on build d3d696cca307",
-    "result": "no fault. Means: grey 0.2884, 0.3206, 0.2521; spell 0.3712, 0.3087, 0.3105. Bright band structure 0.1718. Nothing blown. Five cars listed and drawn, none loose."
+    "test": "the same tool on a scratch copy with pc_04 as the estate and pc_05 as the van (build d61e67c7da6c, never committed)",
+    "result": "both listed and drawn, 7,888 and 7,728 triangles, no fault from the cars (the copy's own font fault aside)."
    },
    {
-    "test": "node test/builder/c5b_what_is_there.mjs DIST quay_street_from_quay 834,322 ... on a scratch build before the mend",
-    "result": "pixel 834,322 met 'the land' (setts) at 310 m east, 0.2 m up, before the far road: the cause of the pale slab (B-156)."
+    "test": "node test/builder/c5b_stands.mjs DIST OUT 1990 both 270 on builds e7abf140de69 and 34272f72761e",
+    "result": "no fault. 754 pieces, none without grime or a macro row. Nothing blown. Grey band 0.1664, 0.1120 and 0.1651, 0.1122; bright structure 0.1705 and 0.1702. Change from grey 0.120, 0.148, 0.173."
+   },
+   {
+    "test": "the stands tool, grey, on scratch copies with no rain streaks drawn, with and without the mirror patch",
+    "result": "band structure 0.1101 and spread 0.1668 every time (three runs without, two with): the street alone, and a mirror patch that does nothing there yet."
    },
    {
     "test": "LEDGER_NODE_MODULES=... node harness/numbers.mjs; node harness/determinism_lint.mjs; node harness/dead_rules.mjs --src src --modules ... (the committed source)",
@@ -322,7 +291,7 @@
    },
    {
     "test": "python3 harness/data_validator.py (the committed data)",
-    "result": "2,699 failures in 289 files, the same count as before the slice; none names look.json, street-dress.json or schemas.json."
+    "result": "2,699 failures in 289 files, the same count as before the slice."
    },
    {
     "test": "the copy's commit hook, every commit of this slice",
@@ -330,7 +299,7 @@
    },
    {
     "test": "not run in this slice",
-    "result": "C5b-O2 and O7 as oracles; C5-O6, O8 (judges' records); any oracle on the wrap-up commit's build (two src texts differ); A4, A4a, A5, A6 (A4-O4 and A4a-O1 read mesh boxes); S01 beyond C5-O4's walk; the low and medium presets; any picture on a graphics card."
+    "result": "C5b-O2 and O7 as oracles; C5's six on the last build; C5-O6, O8 (judges' records); A4's and A4a's other oracles, A5, A6; S01 beyond C5-O4's walk; the low and medium presets; the cars' close pictures in the bright spell; any picture on a graphics card."
    }
   ]
  }
