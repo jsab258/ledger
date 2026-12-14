@@ -184,6 +184,13 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The carried blueprint validator fails 3 of its checks in the game's tree (paper-map.svg and temper/tempers.json not carried) and silently skips the key-book and wave 2 cross-file checks whose helpers were not carried; nothing runs it, so a builder or verifier who did would read a broken tool as a data fault. Either carry what it needs, cut the checks that belong to later steps with a word saying so, or remove it in favour of harness/data_validator.py."
+    },
+    {
+     "n": 2,
+     "from": "review 6",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "A3's lift of src/game/law.js's numbers into data/tune.json is mechanical: 29 rows named by value or by their call (code.law.t, code.law.d_1p25, code.law.metres_99, code.law.hour_now_17, code.law.max_arg_0) that say nothing of what they tune, and stage and kind numbers turned into tunables: code.law.stage (3) decides which Ellis stage sends the police car and code.law.owed (3) which owed step is 'witnessed killing', while their siblings in the same lines (stage === 1, owed === 2) stay in code. Changing either row in data would quietly rewire DS Ellis's steps. Identifiers belong in code or as named constants; tuning numbers need names that say what they tune."
     }
    ]
   },
@@ -239,7 +246,16 @@
     "at": "2026-12-09T04:21:20+01:00",
     "check": "4 and 5: dead rules zero (A2-O1)"
    },
-   "green_commit": "fe14dcb14eeb84131774a3ba56115e2015ec0a07"
+   "green_commit": "fe14dcb14eeb84131774a3ba56115e2015ec0a07",
+   "findings": [
+    {
+     "n": 1,
+     "from": "review 6",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "The two radio sets on the desk behind Mickey's counter read as a pair of large dice. src/render/maptown.js draws a radio's texture as a dark face with four cream circles in a square, on every face of a near-cube (0.2 to 0.4 m), so each shows four pips. The canon's content rule bars gambling shown, and the cab office's radio, the town's working link to the cabs, cannot be read as a radio. Rubric fail: scene readable, in every office frame of all three sets."
+    }
+   ]
   },
   {
    "id": "A4",
@@ -351,6 +367,13 @@
      "status": "open",
      "green_count": "out until a verifier writes its oracle and it is mended",
      "what": "The talk with Sheila does not show Sheila. In every office and talk frame of talk-H-20261207 (frames 3 to 6) and walk-N-1990 frame 6 the harness reads one head, Frank's back, while the prompt and the panel name her; by the monitor channel Frank stops 2.41 m from her where 5.2.4 asks about 1.5 m with both facing. While the talk is open the use prompt and her earlier bark subtitle stay drawn above the panel, and the free-text field's hint is cut to 'Say something in your'. Rubric fails: action matching state and interface unclipped."
+    },
+    {
+     "n": 2,
+     "from": "review 6",
+     "status": "open",
+     "green_count": "out until a verifier writes its oracle and it is mended",
+     "what": "A save made while Frank is inside Mickey's strands Sheila there for good. src/game/mapstand.js keeps each person's place in the town's own frame only in memory (BACK), while the save writes her as she stands in the map room (space mickeys_office, mapRoom set). After Save and quit to the title and Continue on a fresh page, Frank leaves the office and unstandRoom finds no record to put back: Sheila stays in space mickeys_office at the map room's counter (126.52, 11.82) with mapRoom cleared, where the rest of the town's systems never look, and an hour of game time later she is still there (seed 1990; build/artifacts/review-6/room-log.json). The autosave after every deed makes this a common path once deeds happen indoors."
     }
    ]
   },
@@ -2536,6 +2559,22 @@
    },
    "session_ms": "not reported",
    "note": "C6-O4 amended in part on the builder's flag B-139 (audit line in build/DECISIONS.md, measured values in test/oracles/C6/README.md): level floor and in-building camera accepted and mended; the control streak threshold kept. On build c172c125df69 (stage-1-wip/C6 938857b1c) both seeds the amended O4 reads wet over the line 0, control wetness 0.881, inside streaks 0, control streaks 0.08% (more than 0.2% wanted), so red on the rain not seen moving on the open street alone; slice 1's build saw 2.2% at the landing's east camera on the same probe. Planted share 1 caught (7,032 a seed). Other oracles not rerun here. Status building. Same session as hb-20261210-1842-build (its second role)."
+  },
+  {
+   "run": "hb-20261214-1442-review",
+   "role": "review",
+   "step": "review-6",
+   "start": "2026-12-14T14:42:00+01:00",
+   "end": "2026-12-14T14:55:00+01:00",
+   "minutes": 13,
+   "session_tokens": {
+    "fresh_input": 151,
+    "cache_read": 10231422,
+    "cache_write": 194355,
+    "output": 43953
+   },
+   "session_ms": "not reported",
+   "note": "review 6 on stage-1-build 1d5e825b4 (build 8830b4f22def, ready-made start matching its manifest): three green parts of S01 played off their routes by seed 20261220 (walk N, core S with Save and quit and Continue, the look N, all seed 20261207), 23 keyframes judged, five code pieces read (two thin, three real), and a save inside Mickey's continued on a fresh page. Three findings: A5 (Sheila stranded in the office's map frame after a save made inside and Continue), A3 (law.js's numbers lifted mechanically, stage numbers made tunable), A4a (the radio sets read as dice). Review 4's and 5's findings against A4, A5 and A6 seen again, still open; the title as launched now fits. Record build/REVIEWS/review-6.json."
   }
  ],
  "reviews": [
@@ -2641,6 +2680,42 @@
    ],
    "carried": "review 4's findings against A5 (Sheila not shown) and A4 (the title page cut) seen again, still open",
    "record": "build/REVIEWS/review-5.json"
+  },
+  {
+   "n": 6,
+   "at": "2026-12-14T15:05:00+01:00",
+   "by": "hb-20261214-1442-review",
+   "at_builder_minutes": 1210.1,
+   "played": "S01's walk at night (route N, seed 20261207), S01's core with a save and restore mid-walk then Save and quit and Continue on a fresh page (route S, seed 20261207), the grey-day look at night (route N, seed 20261207); 23 keyframes judged; and a save inside Mickey's continued (seed 1990, no keyframes)",
+   "code": "src/game/mapstand.js thin (A5); src/game/law.js thin (A3); src/player.js (A1 additions), src/render/maptown.js (C5 additions), src/audio.js (A6 additions) real",
+   "findings": [
+    {
+     "n": 1,
+     "step": "A5",
+     "kind": "thin",
+     "rows": "5.2.4 6.4 7.8 TP-06.5",
+     "what": "A save made while Frank is inside Mickey's strands Sheila there for good. src/game/mapstand.js keeps each person's place in the town's own frame only in memory (BACK), while the save writes her as she stands in the map room (space mickeys_office, mapRoom set). After Save and quit to the title and Continue on a fresh page, Frank leaves the office and unstandRoom finds no record to put back: Sheila stays in space mickeys_office at the map room's counter (126.52, 11.82) with mapRoom cleared, where the rest of the town's systems never look, and an hour of game time later she is still there (seed 1990; build/artifacts/review-6/room-log.json). The autosave after every deed makes this a common path once deeds happen indoors.",
+     "review": "build/REVIEWS/review-6.json"
+    },
+    {
+     "n": 2,
+     "step": "A3",
+     "kind": "thin",
+     "rows": "TP-03.x (numbers only in data files, each with its src)",
+     "what": "A3's lift of src/game/law.js's numbers into data/tune.json is mechanical: 29 rows named by value or by their call (code.law.t, code.law.d_1p25, code.law.metres_99, code.law.hour_now_17, code.law.max_arg_0) that say nothing of what they tune, and stage and kind numbers turned into tunables: code.law.stage (3) decides which Ellis stage sends the police car and code.law.owed (3) which owed step is 'witnessed killing', while their siblings in the same lines (stage === 1, owed === 2) stay in code. Changing either row in data would quietly rewire DS Ellis's steps. Identifiers belong in code or as named constants; tuning numbers need names that say what they tune.",
+     "review": "build/REVIEWS/review-6.json"
+    },
+    {
+     "n": 3,
+     "step": "A4a",
+     "kind": "rubric",
+     "rows": "5.12 canon content rule",
+     "what": "The two radio sets on the desk behind Mickey's counter read as a pair of large dice. src/render/maptown.js draws a radio's texture as a dark face with four cream circles in a square, on every face of a near-cube (0.2 to 0.4 m), so each shows four pips. The canon's content rule bars gambling shown, and the cab office's radio, the town's working link to the cabs, cannot be read as a radio. Rubric fail: scene readable, in every office frame of all three sets.",
+     "review": "build/REVIEWS/review-6.json"
+    }
+   ],
+   "carried": "review 4's findings against A5 (Sheila not seen) and A4 (the title cut: the title as launched now fits, the title after quitting still cut) and review 5's against A6 (the pause page unmarked) seen again, still open",
+   "record": "build/REVIEWS/review-6.json"
   }
  ],
  "failure_events": [
@@ -2671,6 +2746,10 @@
   {
    "at": "2026-12-10T15:13:30+01:00",
    "what": "review 5: one finding, against A6 (the pause page, the menus and the save pages carry no data-door marks, so the harness's screen() reads no panel while the game is paused); review 4's findings against A5 and A4 seen again, still open"
+  },
+  {
+   "at": "2026-12-14T15:05:00+01:00",
+   "what": "review 6: three findings, one against A5 (a save made inside Mickey's strands Sheila in the office's map frame after Continue: src/game/mapstand.js keeps where she belongs only in memory), one against A3 (law.js's numbers lifted to data mechanically, stage and kind numbers made tunable under names by value) and one against A4a (the cab office's radio sets read as dice); review 4's and 5's findings against A4, A5 and A6 seen again, still open"
   }
  ],
  "progress": [
