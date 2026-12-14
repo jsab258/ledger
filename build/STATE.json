@@ -499,11 +499,11 @@
     1.4
    ],
    "mark": "first, Fable",
-   "status": "red",
+   "status": "building",
    "attempts": 1,
-   "slices": 0,
-   "slices_left": 4,
-   "builder_minutes": 0,
+   "slices": 1,
+   "slices_left": 3,
+   "builder_minutes": 44,
    "need": 10,
    "builder": "fable",
    "attempt_builder": {
@@ -2601,6 +2601,35 @@
    },
    "session_ms": "not reported",
    "note": "C5b opened: the advisor's O1 to O7 checked against the block; O1 to O6 red on build 8830b4f22def (stage-1-build 684823cd8), both seeds, each on the missing capability; O1's least spell change amended 0.02 to 0.09 on a planted record-only setWeather (audit line in build/DECISIONS.md, values in test/oracles/C5b/README.md); a planted-good O3 and O4 owed to the first verification. Status red, attempt 1 on Fable as planned. Same session as hb-20261214-1442-review (its second role); session_tokens are the whole session's."
+  },
+  {
+   "run": "hb-20261214-1518-build",
+   "role": "build",
+   "step": "C5b",
+   "start": "2026-12-14T15:18:00+01:00",
+   "end": "2026-12-14T16:06:00+01:00",
+   "minutes": 48,
+   "builder": "fable",
+   "builder_model": "Claude Fable 5.2",
+   "builder_why": "attempt fable (this attempt began on Fable; PF 3.0 + one slice 9.3 < 95; reading 3% at 2026-12-14T14:13+01:00 + 0.00 Fable builder hours x f 7.0 (one interval measured (6.9), the higher of it and 7.0))",
+   "checkpoint": "1d48b4832",
+   "slice": 1,
+   "status": "paused",
+   "builder_tokens": 465133,
+   "builder_ms": 2634237,
+   "builder_tokens_split": {
+    "fresh_input": 253,
+    "cache_read": 39897773,
+    "cache_write": 463102,
+    "output": 193215
+   },
+   "session_tokens": {
+    "fresh_input": 55,
+    "cache_read": 2023160,
+    "cache_write": 64475,
+    "output": 10810
+   },
+   "note": "slice 1 paused (44 builder minutes, returned 16:04): LEDGER.setWeather with a bright spell held in the weather record and saved; the spell drawn with the real sun, view-fitted shadows and F01's bright sky (B-127, noise cloud, for the verifier); air from data in place of the fog wall; look kinds view and an empty car list, no car made; brick and flags from look.colour rows (B-128 zone row in look.json, tune.json guarded); a first wet ground; save fields with no version bump (B-129, for the verifier). Builder's own runs: C5b-O1, O3, O6 pass; O4 fails on paving share 0.0273 under 0.03 at the quay stand (hint box covers the pavement); O5 fails on structure and, in the spell, spread and haze; O2 judge owed; O7 not run whole (A1 O2 and O10 pass). Next: F01's generators to fill the far band. Guards clean before and after the push; hand-off valid."
   }
  ],
  "reviews": [
@@ -3070,8 +3099,8 @@
   "made_at": "2026-12-08T09:20:00+01:00",
   "extra": [],
   "last_reading": {
-   "at": "2026-12-10T18:14+01:00",
-   "percent": 72
+   "at": "2026-12-14T14:13+01:00",
+   "percent": 3
   }
  },
  "flash": {
