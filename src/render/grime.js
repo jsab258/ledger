@@ -44,8 +44,9 @@ const frac = (v) => v - Math.floor(v);
 const WET_BLEND = lookNum('look.wet_blend'),
   WET_PUD = lookNum('look.wet_puddles'),
   WET_GLINT = lookNum('look.wet_glint'),
-  WET_GRAZE = lookNum('look.wet_grazing');
-const WET_PARS_F = `uniform float uWet; uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec2 uWetZ; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunGlint;`;
+  WET_GRAZE = lookNum('look.wet_grazing'),
+  WET_SIDE = lookNum('look.wet_upright');
+const WET_PARS_F = `uniform vec3 uWetRow; uniform vec4 uWetK; uniform vec4 uWetN; uniform vec2 uWetM; uniform vec2 uWetZ; uniform vec3 uWaterSky; uniform vec3 uWaterSun; uniform vec2 uSunFlat; uniform float uGlareCap; uniform vec3 uSunGlint;`;
 const WET_COLOUR_F = `float wUp = smoothstep(0.5, 0.9, vGr.w);
   float wBlend = smoothstep(uWetK.x, uWetK.y, uWet) * wUp;
   float wHollow = gNoise(vec3(vGp.xz * uWetN.x, 2.7)) * 0.6 + gNoise(vec3(vGp.xz * uWetN.y, 9.1)) * 0.4;
@@ -90,7 +91,7 @@ const MAIN_V = `{ vec4 gp_ = vec4(transformed, 1.0);
 #endif
   vGp = (modelMatrix * gp_).xyz;
   vGr = vec4(transformed.y - aGrime.x, aGrime.y, aGrime.z, normalize(mat3(modelMatrix) * normal).y); }`;
-const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; varying vec3 vGp; varying vec4 vGr;
+const PARS_F = `uniform vec4 uMacro; uniform vec3 uFoot; uniform vec4 uGrimeK; uniform float uWet; uniform float uInside; uniform vec4 uSideWet; uniform vec4 uSideK; varying vec3 vGp; varying vec4 vGr;
 float gHash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float gNoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(gHash(i), gHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(gHash(i + vec3(0.0, 1.0, 0.0)), gHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
@@ -100,7 +101,12 @@ const MAIN_F = `float gFine = gNoise(vGp * uMacro.z), gWide = gNoise(vGp * uMacr
   diffuseColor.rgb *= 1.0 + uMacro.x * ((gFine * 0.5 + gWide * 0.5) * 2.0 - 1.0) + uGrimeK.z * vGr.y;`;
 const FOOT_F = `diffuseColor.rgb *= 1.0 - uMacro.w * uGrimeK.w * gWide;
   diffuseColor.rgb *= 1.0 + uGrimeK.y * max(vGr.w, 0.0) * vGr.z;
-  diffuseColor.rgb *= 1.0 - uFoot * uMacro.w * vGr.z * (1.0 - smoothstep(0.0, uGrimeK.x, vGr.x)) * (0.75 + 0.5 * gFine);`;
+  diffuseColor.rgb *= 1.0 - uFoot * uMacro.w * vGr.z * (1.0 - smoothstep(0.0, uGrimeK.x, vGr.x)) * (0.75 + 0.5 * gFine);
+  { float sSide = (1.0 - smoothstep(0.15, 0.85, abs(vGr.w))) * step(-0.5, vGr.w);   // C5b, rain on upright faces (look.wet_upright); faces that look down stay dry
+    float sStreak = gNoise(vec3((vGp.x + vGp.z * 0.83) * uSideK.x, vGp.y * uSideK.y, 4.3));
+    float sWet = clamp(uWet * (1.0 - uInside) * sSide * max(uSideWet.x * (uSideWet.z + uSideWet.w * sStreak), smoothstep(uSideK.z, 0.0, vGr.x) * vGr.z * step(0.001, uSideWet.x)), 0.0, 1.0);
+    float sL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+    diffuseColor.rgb = mix(vec3(sL), diffuseColor.rgb, 1.0 + uSideK.w * uSideWet.y * sWet) * (1.0 - uSideWet.y * sWet); }`;
 // The shared paint layer. uPaint: the row's chips, scratches, chalk and dirt. uChip: cluster frequency a metre, chip
 // frequency a metre, the share of the noise a full cluster chips, the halo's width in that noise. uPaintK: the run's
 // step in metres, the scratch's frequency along and across, the streak's frequency along. Scratches lie between knee
@@ -146,7 +152,10 @@ export function grimed(mat, name = 'default') {
     sh.uniforms.uMacro = { value: new THREE.Vector4(row[0], row[1], row[2], row[3]) };
     sh.uniforms.uFoot = { value: new THREE.Vector3(...FOOT_RGB.map((v) => (1 - v) / DEFAULT_GRIME)) };
     sh.uniforms.uGrimeK = { value: new THREE.Vector4(FOOT_M, UP_GAIN, PIECE_TINT, FILM) };
-    for (const k of ['uCloudShade', 'uCloudK', 'uSunDirW']) sh.uniforms[k] = U[k]; // C5b: the cloud's shade in a bright spell (core.js CLOUD_PARS)
+    for (const k of ['uCloudShade', 'uCloudK', 'uSunDirW', 'uWet', 'uInside']) sh.uniforms[k] = U[k];
+    // C5b (LOOK-F01-MAT): rain on upright faces; a painted material sheds most of it
+    sh.uniforms.uSideWet = { value: new THREE.Vector4(WET_SIDE[0], WET_SIDE[1] * (pr ? WET_SIDE[7] : 1), WET_SIDE[2], WET_SIDE[3]) };
+    sh.uniforms.uSideK = { value: new THREE.Vector4(WET_SIDE[4], WET_SIDE[5], WET_SIDE[6], WET_SIDE[8]) }; // C5b: the cloud's shade in a bright spell (core.js CLOUD_PARS)
     if (pr) {
       sh.uniforms.uPaint = { value: new THREE.Vector4(pr[0], pr[1], pr[2], pr[3]) };
       sh.uniforms.uChip = { value: new THREE.Vector4(P_CHIP[0], P_CHIP[1], P_CHIP[2], P_CHIP[3]) };
@@ -158,7 +167,7 @@ export function grimed(mat, name = 'default') {
       sh.uniforms.uRough = { value: new THREE.Vector2(P_ROUGH[0], P_ROUGH[1]) };
     }
     if (wr) {
-      for (const k of ['uWet', 'uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uSunGlint']) sh.uniforms[k] = U[k];
+      for (const k of ['uWaterSky', 'uWaterSun', 'uSunFlat', 'uGlareCap', 'uSunGlint']) sh.uniforms[k] = U[k];
       sh.uniforms.uWetRow = { value: new THREE.Vector3(wr[0], wr[1], wr[2]) };
       sh.uniforms.uWetK = { value: new THREE.Vector4(WET_BLEND[0], WET_BLEND[1], WET_PUD[1], WET_PUD[2]) };
       sh.uniforms.uWetN = { value: new THREE.Vector4(WET_PUD[3], WET_PUD[4], WET_GLINT[0], WET_GLINT[1]) };

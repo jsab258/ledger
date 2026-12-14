@@ -755,6 +755,22 @@
    "src": "builder's first value (C5b, LOOK-F01-GROUND; C5b-O4): how far behind a pavement's back a built plot's front may stand for the flags to run on to it. The map leaves 1 m between the quay road's north pavement (its back at 6.5 m) and the plots (7.5 m), which the land filled with setts; F01 flags its pavements to the wall"
   },
   {
+   "id": "look.wet_upright",
+   "value": [
+    0.55,
+    0.26,
+    0.55,
+    0.9,
+    4,
+    0.3,
+    0.5,
+    0.2,
+    0.5
+   ],
+   "unit": "",
+   "src": "C5b, LOOK-F01-MAT (build/DECISIONS.md B-143): rain on upright faces, as SALTLINE-CODE-NOTE 2.6 gives the method and F01's brick row its first values (production/lane/blueprint/look/F01-fable-quay-street/src/50-materials.js WET brick 0.26, 0.55, 0.55). In order: how wet an upright face gets, as a share of the one wetness value (0.55); how much a fully wet face darkens (0.26); the streaks, a base and a swing on stretched noise (0.55 and 0.9, the note's); the streaks' grain across and down a wall, a metre (builder's first values); the height of the splash band at a standing piece's foot, wet whole (0.5 m, the note's); the share of all this a painted material takes (builder's first value; F01's paint row darkens 0.05 against brick's 0.26); and how much the colour deepens with the darkening (the note's 0.25 times 2). Faces that look down stay dry; nothing is wet indoors"
+  },
+  {
    "id": "look.spell_cloud_shade",
    "value": [
     0.011,
@@ -762,7 +778,7 @@
     0.36,
     0.5,
     0,
-    0,
+    210,
     0
    ],
    "unit": "",
