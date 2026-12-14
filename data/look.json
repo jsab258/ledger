@@ -715,6 +715,12 @@
    "value": 0.6,
    "unit": "",
    "src": "builder's first value (C5b, LOOK-F01-GROUND): the sun's highlight on wet ground as a share of the sun's own light, before the cap (look.glare_cap)"
+  },
+  {
+   "id": "look.water_mirror_share",
+   "value": 0.72,
+   "unit": "",
+   "src": "builder's first value (C5b): how much of the sky's tone the harbour gives back, so the sea reads darker than the sky and the horizon shows (F01's sea has a near-black body)"
   }
  ],
  "materials": [

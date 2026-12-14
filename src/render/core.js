@@ -37,6 +37,7 @@ export const U = {
   uWaterSun: { value: new THREE.Vector3(0.4, 0.42, 0.44) },
   uSunFlat: { value: new THREE.Vector2(0, 1) },
   uGlareCap: { value: 1 },
+  uWaterShare: { value: 1 }, // how much of the sky's tone the harbour gives back (data/look.json look.water_mirror_share)
   // C5b, the wet ground (grime.js): the sun's direction in the world and its highlight's colour (black on a grey day)
   uSunDirW: { value: new THREE.Vector3(0, 1, 0) },
   uSunGlint: { value: new THREE.Vector3(0, 0, 0) },

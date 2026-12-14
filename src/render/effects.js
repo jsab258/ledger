@@ -74,7 +74,8 @@ const SPELL_SUN = lookNum('look.spell_sun_rgb'),
   SHADOW_RADIUS = lookNum('look.shadow_radius'),
   SPELL_WATER = lookNum('look.spell_water_rgb'),
   GLARE_CAP = lookNum('look.glare_cap'),
-  WET_SUN_GAIN = lookNum('look.wet_sun_gain');
+  WET_SUN_GAIN = lookNum('look.wet_sun_gain'),
+  WATER_SHARE = lookNum('look.water_mirror_share');
 const RAD = Math.PI / 180;
 const sunDir = new THREE.Vector3(),
   eyeAt = new THREE.Vector3(),
@@ -691,6 +692,7 @@ export function frame(dt, t, cost) {
   U.uWaterSky.value.set(hor.r, hor.g, hor.b).multiplyScalar(0.8);
   U.uWaterSun.value.copy(U.uWaterSky.value);
   U.uGlareCap.value = GLARE_CAP;
+  U.uWaterShare.value = WATER_SHARE;
   U.uSunGlint.value.set(0, 0, 0);
   if (spell) {
     U.uWaterSky.value.set(SPELL_WATER[0], SPELL_WATER[1], SPELL_WATER[2]).multiplyScalar(SPELL_SKY_GAIN);
