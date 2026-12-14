@@ -704,8 +704,10 @@ def begin(a):
         # the Artifact tool saves Saltline's raw page under the session's tool results even when its summary says
         # "no code" (12 Dec 09:15: the runner trusted the summary); take the saved page if this session read it already
         import glob
-        saved = [f for pat in ("/root/.claude/projects/*/tool-results/artifact-0bf14e33-*.html",
-                               os.path.expanduser("~/.claude/projects/*/tool-results/artifact-0bf14e33-*.html"))
+        saved = [f for pat in ("/root/.claude/projects/*/tool-results/artifact-0bf14e33-*.html",  # and one level down:
+                               "/root/.claude/projects/*/*/tool-results/artifact-0bf14e33-*.html",  # a session's own folder
+                               os.path.expanduser("~/.claude/projects/*/tool-results/artifact-0bf14e33-*.html"),
+                               os.path.expanduser("~/.claude/projects/*/*/tool-results/artifact-0bf14e33-*.html"))
                  for f in glob.glob(pat) if os.path.getsize(f) > 500000]
         if saved:
             os.makedirs(os.path.dirname(slp), exist_ok=True)
