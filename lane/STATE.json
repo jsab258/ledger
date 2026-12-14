@@ -2,7 +2,24 @@
  "id": "J21",
  "slices": 1,
  "status": "done",
- "runs": [],
+ "runs": [
+  {
+   "run": "lane-20261214-1443",
+   "slice": 1,
+   "exit": "0",
+   "minutes": 3.1,
+   "dollars": 0.0561,
+   "tokens": {
+    "fresh_input": 138171,
+    "cache_read": 2705152,
+    "cache_write": 0,
+    "output": 45421
+   },
+   "window": "off-peak",
+   "status": "done",
+   "note": ""
+  }
+ ],
  "minutes": 3.1,
  "dollars": 0.0561
 }
