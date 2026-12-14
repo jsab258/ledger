@@ -1,0 +1,16 @@
+{
+ "id": "J26-C1",
+ "slices": 1,
+ "status": "done",
+ "runs": [
+  {
+   "run": "lane-20261214-1703",
+   "slice": 1,
+   "status": "done"
+  }
+ ],
+ "result": {
+  "verdict": "PASS",
+  "line": ". No MUST finding: the pip face is removed at its cause, the new test fails on the baseline and passes after, O1, O2 and O4 still pass, and the build can take the work in, with O3's judge record still"
+ }
+}
