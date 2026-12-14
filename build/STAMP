@@ -1,8 +1,8 @@
 {
- "run": "hb-20261214-1700-build",
- "role": "build",
- "step": "C5b",
- "claimed": "2026-12-14T16:00:58+00:00",
- "refreshed": "2026-12-14T16:48:46+00:00",
- "state": "stopped"
+ "run": "advisor-20261214-c7pin",
+ "role": "advisor",
+ "step": "c7-pin",
+ "claimed": "2026-12-14T16:49:03+00:00",
+ "refreshed": "2026-12-14T16:49:03+00:00",
+ "state": "claimed"
 }
